@@ -785,7 +785,7 @@
     else if (/^be:/.test(k)) { P.course = BY['be-' + lv.toLowerCase()]; P.level = lv; P.voc = byId('voc-' + lv.toLowerCase()); }
     else if (k === 'ielts') { P.course = BY.ielts; P.voc = byId('band9'); P.test = byId('ielts-centre'); P.level = 'IELTS'; }
     else if (k === 'ket') { P.voc = byId('voc-ket'); P.game = byId('ket-quest'); P.test = byId('test-centre'); P.level = 'A2'; }
-    else if (k === 'pet') { P.voc = byId('voc-pet'); P.game = byId('pet-arcade'); P.test = byId('pet-tests'); P.level = 'B1'; }
+    else if (k === 'pet') { P.course = BY.pet; P.voc = byId('voc-pet'); P.game = byId('pet-arcade'); P.test = byId('pet-tests'); P.level = 'B1'; }
     else if (/^yl:/.test(k)) { var y = k.split(':')[1]; P.course = BY['yl-' + y]; P.voc = byId('voc-' + y) || byId('yl'); P.game = byId('kids-quest'); P.test = byId(y + '-t'); P.kids = true; }
     else if (k === 'maths') { P.course = BY.maths; P.game = byId('yl-games'); P.kids = true; }
     else if (/^book:/.test(k)) { var bk = k.slice(5), BL = { 'ef-a0': 'A1', 'ef-a1': 'A1', 'ef-a2': 'A2', 'ef-b1': 'B1', 'ef-b1p': 'B1', 'ef-b2': 'B2', 'ef-c1': 'C1', 'ef-c2': 'C2', 'teens-b1': 'B1', 'teens-b2': 'B2', giu: 'B1' }; P.level = BL[bk]; P.book = true;
@@ -839,7 +839,7 @@
     }
     return m.some(function (k) { return fitsKey(it, k); }); }
   /* Director's rule, 23 Nov 2026: a student whose level is A0 to B1 sees in Courses exactly the courses of their level:
-     General English of the level, the English Files book of the level (their class book if it is one) and, in a teen
+     General English of the level, the English Files book of the level (their class book if it is one), the PET course when the class studies PET and, in a teen
      class, the Teens course of the level where one exists. Nothing else is listed. Other levels still open by link. */
   var LOWLV = ['A0', 'A1', 'A2', 'B1'];
   function isTeenClass() {
@@ -857,6 +857,7 @@
     if (!lvs.length || lvs.some(function (l) { return LOWLV.indexOf(l) < 0; })) return null;
     lvs.sort(function (a, b) { return LOWLV.indexOf(a) - LOWLV.indexOf(b); });
     var teen = isTeenClass(), out = [], put = function (id) { var c = BY[id]; if (c && out.indexOf(c) < 0) out.push(c); };
+    if (keys.indexOf('pet') >= 0) put('pet');   // director, 29 Nov 2026: a PET student sees the PET course first
     lvs.forEach(function (l) {
       var lo = l.toLowerCase(), own = keys.filter(function (k) { return /^book:ef-/.test(k) && BL[k.slice(5)] === l; }).map(function (k) { return k.slice(5); });
       put('ge-' + (l === 'A0' ? 'a1' : lo));
@@ -1011,6 +1012,7 @@
     var has = function (lv) { return keys.indexOf('ge:' + lv) >= 0 || keys.indexOf('be:' + lv) >= 0; };
     var m = /^(ge|be)-(a1|a2|b1|b2|c1|c2)$/.exec(c.id);
     if (m) return !has(m[2].toUpperCase());
+    if (c.id === 'pet') return keys.indexOf('pet') < 0 && !has('B1');
     if (c.id === 'ielts' || c.id === 'cvi-ielts' || (c.track === 'ielts' && !/^(ket|pet)/.test(c.id))) return keys.indexOf('ielts') < 0;
     if (/^(ef|teens)-/.test(c.id)) return keys.indexOf('book:' + c.id) < 0 && !(c.id === 'ef-a0' && has('A1') && !keys.some(function (k) { return /^book:ef-/.test(k); }));
     if (c.track === 'general' && /^(A1|A2|B1|B2|C1|C2)$/.test(c.level || '')) return !has(c.level);
