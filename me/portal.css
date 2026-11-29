@@ -339,3 +339,4 @@ input,textarea,[contenteditable]{caret-color:currentColor}
 .pres:fullscreen .pcw{display:inline-block;line-height:0}
 .pstage:fullscreen .pcw{display:inline-block;line-height:0}
 @media (max-width:640px){.ptools{top:6px;right:6px;gap:2px;padding:3px}.ptools button{min-width:28px;height:28px;font-size:14px}.ptools .pcol{min-width:16px;width:16px;height:16px}}
+.ptools.view{display:none}
