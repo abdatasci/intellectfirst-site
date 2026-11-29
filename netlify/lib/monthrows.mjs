@@ -41,6 +41,10 @@ export async function ensureMonthRows(month, { dry = false } = {}) {
     const perm = /permanent/i.test(base.note || '') ? +base.disc || 0 : 0;
     let dd = dueIn[sid] || '';
     if (!dd && base.dd && bm) { const [y, mo, d] = base.dd.split('-').map(Number), gap = (+month.slice(0, 4) - y) * 12 + (+month.slice(5, 7) - mo); if (gap >= 1 && gap <= 2) { const x = new Date(Date.UTC(y, mo - 1 + gap, Math.min(d, 28))); dd = x.toISOString().slice(0, 10); } }
+    if (/^barter$/i.test(base.m || '')) {   // lessons paid by barter (e.g. deducted from a staff salary): settled the same way each month
+      doc.rows[sid] = { d: '', ...(dd ? { dd } : {}), disc: +base.disc || +base.due || 0, due: +base.due || 0, m: 'Barter', note: base.note || 'Barter', paid: 0, s: 'Paid' };
+      added.push({ sid, n: s.n, due: +base.due || 0, disc: +base.disc || 0, dd, note: 'barter' }); continue;
+    }
     doc.rows[sid] = { d: '', ...(dd ? { dd } : {}), disc: perm, due: +base.due || 0, m: '', note: [perm ? 'Permanent discount' : '', note].filter(Boolean).join(' · '), paid: 0, s: 'Pending' };
     added.push({ sid, n: s.n, due: +base.due || 0, disc: perm, dd, note });
   }
