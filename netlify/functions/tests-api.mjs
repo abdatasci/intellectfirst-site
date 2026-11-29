@@ -213,6 +213,43 @@ export default async (req) => {
     return m ? json({ s: m.s, total: m.total }) : json({});
   }
   // a test centre result can be sent without signing in (matched to the student by name and class): no code to copy
+  // Audio problems in the test centres (29 Nov 2026): the page reports every speaking answer that came back empty or
+  // too quiet, a blocked microphone, a failed transcription, and listening lines that fell back to the phone's own voice.
+  // No names: a random device id, the kind of phone/browser, the page, recording length/size/loudness. Staff read them back.
+  if (path === 'audiolog' && method_(req) === 'POST') {
+    const KINDS = ['empty', 'quiet', 'short', 'blocked', 'stt-error', 'ok', 'voice-fallback', 'voice-limit'];
+    const kind = KINDS.includes(body.kind) ? body.kind : null;
+    if (!kind) return fail(400, 'kind');
+    const ua = String(req.headers.get('user-agent') || '');
+    const dev = /iPhone|iPad|iPod/.test(ua) ? 'iOS' : /Android/.test(ua) ? 'Android' : /Mac OS X/.test(ua) ? 'Mac' : /Windows/.test(ua) ? 'Windows' : 'other';
+    const app = /Telegram/i.test(ua) || body.tg ? 'Telegram' : /CriOS|Chrome\//.test(ua) && !/Edg\//.test(ua) ? 'Chrome' : /Safari\//.test(ua) ? 'Safari' : /Edg\//.test(ua) ? 'Edge' : 'other';
+    const day = new Date(Date.now() + 5 * 3600e3).toISOString().slice(0, 10);
+    const n = +(await T().get(`audiolog/${day}/n`)) || 0;
+    if (n >= 2000) return json({ ok: true, skipped: true });
+    await T().set(`audiolog/${day}/n`, String(n + 1));
+    const rec = { at: new Date().toISOString(), kind, dev, app, page: str(body.page, 80), mode: str(body.mode, 10), secs: Math.round(+body.secs || 0) || null,
+      bytes: Math.round(+body.bytes || 0) || null, peak: body.peak == null ? null : Math.round(+body.peak * 100) / 100, words: Math.round(+body.words || 0) || null,
+      err: str(body.err, 60), user: user ? 'u' + String(user.id).slice(-6) : null, d: str(body.d, 12) };
+    await T().setJSON(`audiolog/${day}/${Date.now().toString(36)}-${randomInt(1e6).toString(36)}`, rec);
+    return json({ ok: true });
+  }
+  if (path === 'audiolog' && staff) {
+    const day = /^\d{4}-\d{2}-\d{2}$/.test(new URL(req.url).searchParams.get('day') || '') ? new URL(req.url).searchParams.get('day') : new Date(Date.now() + 5 * 3600e3).toISOString().slice(0, 10);
+    const { blobs } = await T().list({ prefix: `audiolog/${day}/` });
+    const rows = (await Promise.all(blobs.filter(b => !b.key.endsWith('/n')).slice(0, 2000).map(b => T().get(b.key, { type: 'json' }).catch(() => null)))).filter(Boolean);
+    const sum = {}; rows.forEach(r => { const k = `${r.kind} · ${r.dev} ${r.app}`; sum[k] = (sum[k] || 0) + 1; });
+    rows.sort((a, b) => a.at < b.at ? -1 : 1);
+    if (new URL(req.url).searchParams.get('html') != null) {
+      const e = x => String(x ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+      const html = `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Audio log ${day}</title><style>body{font:14px system-ui;margin:16px;color:#15213a}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #ddd;padding:5px 6px;text-align:left;font-size:13px}th{background:#f3f5fa}h1{font-size:20px}.k{font-weight:700}</style>
+<h1>Audio log · ${day} · ${rows.length} entries</h1><p>${Object.entries(sum).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<b>${v}</b> ${e(k)}`).join(' · ') || 'Nothing yet.'}</p>
+<p><a href="?html&day=${new Date(Date.parse(day) - 864e5).toISOString().slice(0, 10)}">← previous day</a></p>
+<table><tr><th>Time</th><th>What</th><th>Device</th><th>Page</th><th>Mode</th><th>Secs</th><th>KB</th><th>Loudness</th><th>Words</th><th>Error</th><th>Device id</th></tr>
+${rows.map(r => `<tr><td>${e(new Date(Date.parse(r.at) + 5 * 3600e3).toISOString().slice(11, 16))}</td><td class="k">${e(r.kind)}</td><td>${e(r.dev + ' ' + r.app)}</td><td>${e(r.page)}</td><td>${e(r.mode)}</td><td>${e(r.secs)}</td><td>${r.bytes ? Math.round(r.bytes / 1024) : ''}</td><td>${e(r.peak)}</td><td>${e(r.words)}</td><td>${e(r.err)}</td><td>${e(r.d)}</td></tr>`).join('')}</table>`;
+      return new Response(html, { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } });
+    }
+    return json({ day, total: rows.length, summary: sum, rows });
+  }
   if (!user && path !== 'legacy') return fail(401, 'login');
   if (!user && path === 'legacy') {
     const ip = (req.headers.get('x-nf-client-connection-ip') || req.headers.get('x-forwarded-for') || 'x').split(',')[0].trim();

@@ -552,7 +552,17 @@
   function topicById(id) { return SBANK && SBANK.topics.filter(function (t) { return t.id === id; })[0]; }
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  function canSpeak() { return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && SR); }
+  // iPhone/iPad and the Telegram mini-app refuse the browser's own speech recognition, so there the answer is recorded and
+  // turned into text on the server (/api/stt, the same service as the test centres) when the student finishes (29 Nov 2026)
+  var IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var TGW = !!(window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initData) || /Telegram/i.test(navigator.userAgent);
+  var CANREC = !!window.MediaRecorder;
+  function canSpeak() { return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && (SR || CANREC)); }
+  function devId() { try { var d = localStorage.getItem('ifDev'); if (!d) { d = Math.random().toString(36).slice(2, 10); localStorage.setItem('ifDev', d); } return d; } catch (e) { return ''; } }
+  function alog(kind, x) {
+    try { var b = { kind: kind, page: location.pathname + 'speaking', d: devId(), tg: TGW }; for (var k in (x || {})) b[k] = x[k];
+      fetch('/api/tests/audiolog', { method: 'POST', credentials: 'same-origin', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b) }).catch(function () {}); } catch (e) {}
+  }
 
   /* examiner voice */
   var VOICE = null;
@@ -584,9 +594,10 @@
     setTimeout(function () { clearInterval(calT); if (cal.length) { cal.sort(); floor = Math.max(0.006, cal[Math.floor(cal.length * 0.7)]); } }, 650);
     this.start = function (onText) {
       var rec = { text: '', interim: '', conf: [], started: Date.now(), speechMs: 0, pauses: 0, longPauses: 0, chunks: [] };
-      var silentMs = 0, spoke = false, tick = 100;
+      var silentMs = 0, spoke = false, tick = 100, loudMs = 0, peak = 0; rec.noSR = !SR || (CANREC && (IOS || TGW));
       rec.meter = setInterval(function () {
-        var loud = rms() > floor * 2.2;
+        var lvNow = rms(), loud = lvNow > floor * 2.2; peak = Math.max(peak, lvNow); rec.peak = peak; if (loud) loudMs += tick; rec.loudMs = loudMs;
+        if (rec.noSR && onText) { var el = Date.now() - rec.started; onText(el < 3000 || loudMs > 400 ? '🎙 Recording… ' + Math.round(el / 1000) + 's — I can hear you. Your words appear when you finish.' : '🔇 Too quiet: move closer to the microphone and speak louder.'); }
         if (loud) { if (spoke && silentMs >= 1000) { rec.pauses++; if (silentMs >= 3000) rec.longPauses++; } silentMs = 0; spoke = true; rec.speechMs += tick; }
         else silentMs += tick;
         rec.level = loud;
@@ -595,7 +606,8 @@
         var mr = new MediaRecorder(stream, { audioBitsPerSecond: 32000 });
         mr.ondataavailable = function (e) { if (e.data && e.data.size) rec.chunks.push(e.data); }; mr.start(1000); rec.mr = mr;
       } catch (e) {}
-      var r = new SR(); r.lang = 'en-GB'; r.continuous = true; r.interimResults = true; rec.r = r; rec.on = true;
+      rec.on = true; if (rec.noSR) return rec;
+      var r = new SR(); r.lang = 'en-GB'; r.continuous = true; r.interimResults = true; rec.r = r;
       r.onresult = function (ev) {
         var interim = '';
         for (var i = ev.resultIndex; i < ev.results.length; i++) {
@@ -613,12 +625,24 @@
     this.stop = function (rec) {
       return new Promise(function (res) {
         rec.on = false; clearInterval(rec.meter);
-        try { rec.r.stop(); } catch (e) {}
+        try { if (rec.r) rec.r.stop(); } catch (e) {}
         var finish = function () {
           var text = (rec.text + (rec.interim ? ' ' + rec.interim : '')).trim();
-          var url = rec.chunks.length ? URL.createObjectURL(new Blob(rec.chunks, { type: rec.chunks[0].type || 'audio/webm' })) : null;
-          res({ text: text, secs: (Date.now() - rec.started) / 1000, speechSecs: rec.speechMs / 1000, pauses: rec.pauses, longPauses: rec.longPauses,
-            conf: rec.conf.length ? rec.conf.reduce(function (a, b) { return a + b; }, 0) / rec.conf.length : null, audio: url, err: rec.err });
+          var blob = rec.chunks.length ? new Blob(rec.chunks, { type: (rec.chunks[0].type || 'audio/webm').split(';')[0] }) : null;
+          var url = blob ? URL.createObjectURL(blob) : null, secs = (Date.now() - rec.started) / 1000;
+          var out = function (t, sttErr) {
+            var info = { mode: rec.noSR ? 'rec' : 'sr', secs: Math.round(secs), bytes: blob ? blob.size : 0, peak: rec.peak != null ? Math.min(1, rec.peak * 5) : null };
+            if (sttErr) { info.err = String(sttErr); alog('stt-error', info); }
+            else if (!t) alog(rec.loudMs < 400 ? 'quiet' : 'empty', info); else { info.words = t.split(/\s+/).length; alog('ok', info); }
+            res({ text: t, secs: secs, speechSecs: rec.speechMs / 1000, pauses: rec.pauses, longPauses: rec.longPauses,
+              conf: rec.conf.length ? rec.conf.reduce(function (a, b) { return a + b; }, 0) / rec.conf.length : null, audio: url, err: rec.noSR ? null : rec.err, quiet: !t && rec.loudMs < 400 });
+          };
+          // no words from the browser (iPhone, Telegram, or it was blocked): turn the recording into text on the server
+          if ((rec.noSR || rec.err || !text) && blob && blob.size > 800) {
+            fetch('/api/stt', { method: 'POST', headers: { 'Content-Type': blob.type || 'audio/webm' }, body: blob })
+              .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+              .then(function (d) { out(String(d.text || '').trim()); }, function (e) { out(text, e); });
+          } else out(text);
         };
         if (rec.mr && rec.mr.state !== 'inactive') { rec.mr.onstop = function () { setTimeout(finish, 400); }; try { rec.mr.stop(); } catch (e) { setTimeout(finish, 600); } }
         else setTimeout(finish, 600);
@@ -715,6 +739,7 @@
         if (ended) return; ended = true; clearInterval(timer);
         var r = await mic.stop(rec); rec = null;
         if (r.err) toast('Speech recognition is blocked in this browser. Try Chrome or Safari.');
+        else if (!r.text) toast(r.quiet ? 'I could hardly hear that answer. Hold the phone closer and speak louder for the next one.' : 'No words were heard for that answer. Speak a little slower and louder for the next one.');
         answers.push({ part: s.part, q: s.q, text: r.text, secs: r.secs, speechSecs: r.speechSecs, pauses: r.pauses, longPauses: r.longPauses, conf: r.conf, audio: r.audio });
         i++;
         if (s.max >= 120) await say('Thank you.');
