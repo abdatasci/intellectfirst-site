@@ -1078,15 +1078,19 @@
      Linguahouse audio links. A "🎧" button on the slide toolbar shows the QR big, so students scan it from the board. */
   function audioQR(d) {
     fetch('/listen/index.json').then(function (r) { return r.ok ? r.json() : {}; }).then(function (ix) {
-      var L = ix[d.id], bar = document.querySelector('#pst .ptools'); if (!L || !bar || bar.querySelector('[data-aqr]')) return;
+      // a deck can have more than one listening (lid = deck, or deck-slide): the one at or before the current slide
+      var all = Object.keys(ix).map(function (k) { return Object.assign({ lid: k }, ix[k]); }).filter(function (x) { return (x.deck || x.lid) === d.id; }).sort(function (a, b) { return (a.slide || 0) - (b.slide || 0); });
+      var bar = document.querySelector('#pst .ptools'); if (!all.length || !bar || bar.querySelector('[data-aqr]')) return;
+      var curSlide = function () { var k = ($('#pk') || {}).textContent || ''; return parseInt(k, 10) || 1; };
       var b = document.createElement('button'); b.dataset.aqr = 1; b.title = 'Listening: audio, link and QR code'; b.textContent = '🎧';
       bar.insertBefore(b, bar.children[1]);
       b.onclick = function (e) {
         e.stopPropagation(); var pst = $('#pst'), old = pst.querySelector('.aqr'); if (old) return old.remove();
+        var L = all.filter(function (x) { return (x.slide || 0) <= curSlide(); }).pop() || all[0];
         var m = document.createElement('div'); m.className = 'aqr';
         m.innerHTML = '<div class="aqr-in"><button class="aqr-x" aria-label="Close">×</button><div class="eyebrow">Listening · scan to play</div><h3>' + esc(L.title) + '</h3>' +
-          '<img src="/listen/qr/' + esc(d.id) + '.svg" alt="QR code"><p><a href="' + esc(L.url) + '" target="_blank" rel="noopener">' + esc(L.url.replace('https://', '')) + '</a></p>' +
-          '<audio controls preload="none" src="/listen/audio/' + esc(d.id) + '.mp3"></audio></div>';
+          '<img src="/listen/qr/' + esc(L.lid) + '.svg" alt="QR code"><p><a href="' + esc(L.url) + '" target="_blank" rel="noopener">' + esc(L.url.replace('https://', '')) + '</a></p>' +
+          '<audio controls preload="none" src="/listen/audio/' + esc(L.lid) + '.mp3"></audio></div>';
         m.onclick = function (ev) { if (ev.target === m || ev.target.classList.contains('aqr-x')) m.remove(); ev.stopPropagation(); };
         pst.appendChild(m);
       };

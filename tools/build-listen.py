@@ -17,6 +17,10 @@ import qrcode, qrcode.image.svg
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = sys.argv[1]
+SRC_EF = sys.argv[2] if len(sys.argv) > 2 else None   # MP3s of the English File "IF script" listenings (ef-b1-4b.mp3 …)
+EFBOOK = {'b-ef-a0': 'English File Beginner (A0)', 'b-ef-a1': 'English File Elementary (A1)', 'b-ef-a2': 'English File Pre-intermediate (A2)',
+          'b-ef-b1': 'English File Intermediate (B1)', 'b-ef-b1p': 'English File Intermediate Plus (B1+)', 'b-ef-b2': 'English File Upper-intermediate (B2)',
+          'b-ef-c1': 'English File Advanced (C1)', 'b-ef-c1p': 'English File Advanced Plus (C1+)', 'b-gold-b2': 'Gold Experience (B2)'}
 BASE = 'https://intellectfirst.com/listen/'
 BOOK = {'pet': ('PET', 'B1 Preliminary', 'Unit'), 'ket': ('KET', 'A2 Key', 'Unit')}
 OUT = os.path.join(ROOT, 'listen')
@@ -89,8 +93,38 @@ for bid in ['ket', 'pet']:
         index[lid] = {'book': 'b-' + bid, 'deck': lid, 'unit': n, 'title': title, 'url': url}
         items.append((bid, n, lid, title, unit_t))
 
+# English File decks: IF's own listening scripts ("LISTENING · IF SCRIPT" slides), read from the slides into
+# tools/listen/ef-scripts.json (speakers, voices, lines). Only the ones with an MP3 in SRC_EF are published.
+if SRC_EF:
+    import re as _re
+    LIDX = {x['id']: x for x in json.load(open(os.path.join(ROOT, 'lessons', 'index.json')))['decks']}
+    EF = json.load(open(os.path.join(ROOT, 'tools', 'listen', 'ef-scripts.json')))
+    for x in EF:
+        many = sum(1 for y in EF if y['deck'] == x['deck']) > 1
+        lid = x['deck'] + ('-%d' % x['slide'] if many else '')
+        mp3 = os.path.join(SRC_EF, lid + '.mp3')
+        if not os.path.exists(mp3): continue
+        dk = LIDX.get(x['deck']); bookt = EFBOOK.get(dk['book'], '') if dk else ''
+        shutil.copy(mp3, os.path.join(OUT, 'audio', lid + '.mp3'))
+        url = BASE + lid + '/'
+        qrcode.make(url, image_factory=qrcode.image.svg.SvgPathImage, box_size=10, border=2).save(os.path.join(OUT, 'qr', lid + '.svg'))
+        qs = [q.strip(' :;|•-') + '?' for q in _re.split(r'\?', x.get('listen_for', '')) if q.strip(' :;|•-')]
+        title = 'Listening · ' + (dk['unit'] + ' ' + dk['title'] if dk else x['deck'])
+        page = HEAD.replace('{t}', e(f'{bookt} · {title}')) + '<main>' + \
+            f'<div class="eyebrow">{e(bookt)} · {e(dk["unit"] if dk else "")}: {e(dk["title"] if dk else "")}</div><h1>Listening</h1><p class="sit">{e(x["situation"])}</p>' + \
+            '<div class="card player"><audio id="au" preload="metadata" src="/listen/audio/' + lid + '.mp3"></audio>' + \
+            '<div class="row"><button class="play" id="pl" aria-label="Play">▶</button><div class="bar" id="bar"><i></i></div><span class="time" id="tm">0:00</span></div>' + \
+            '<div class="row"><button id="back">⟲ 5 s</button><span style="color:#56637a;font-size:15px">Speed</span><button data-r="0.75">0.75×</button><button data-r="1" class="on">1×</button><button data-r="1.15">1.15×</button></div></div>' + \
+            ('<div class="card"><b>Listen for</b><ul>' + ''.join(f'<li>{e(q)}</li>' for q in qs) + '</ul></div>' if qs else '') + \
+            f'<div class="card qrbox noprint"><img src="/listen/qr/{lid}.svg" alt="QR code for this page"><div><b>Share this listening</b><br><a href="{url}">{url.replace("https://", "")}</a></div></div>' + \
+            '<footer>IF Academy · Kostanay · original IF listening, voices by ElevenLabs</footer></main>' + PLAYER_JS + '</body></html>'
+        os.makedirs(os.path.join(OUT, lid), exist_ok=True)
+        open(os.path.join(OUT, lid, 'index.html'), 'w').write(page)
+        index[lid] = {'book': dk['book'] if dk else '', 'deck': x['deck'], 'slide': x['slide'], 'unit': dk['unit'] if dk else '', 'title': (dk['title'] if dk else '') + ' · listening', 'url': url}
+        items.append(('ef:' + (dk['book'] if dk else ''), dk['unit'] if dk else '', lid, dk['title'] if dk else '', ''))
+
 # all listenings, printable (QR sheet for worksheets and the classroom wall)
-body = HEAD.replace('{t}', 'IF Academy · KET and PET listening') + '<main style="max-width:1000px"><div class="eyebrow">IF Academy · original courses</div><h1>KET and PET listening</h1>' + \
+body = HEAD.replace('{t}', 'IF Academy · listening') + '<main style="max-width:1000px"><div class="eyebrow">IF Academy · original courses</div><h1>Listening</h1>' + \
     '<p class="sit">Scan a code or open the link: each listening plays on any phone, no sign-in needed. <button class="noprint" onclick="print()">🖨 Print the QR codes</button></p>'
 for bid in ['ket', 'pet']:
     name, full, unitw = BOOK[bid]
@@ -98,6 +132,11 @@ for bid in ['ket', 'pet']:
     for b2, n, lid, title, unit_t in items:
         if b2 != bid: continue
         body += f'<a class="item" href="/listen/{lid}/" style="text-decoration:none;color:inherit"><img src="/listen/qr/{lid}.svg" alt=""><b>{unitw} {n} · {e(title)}</b><small>intellectfirst.com/listen/{lid}</small></a>'
+    body += '</div>'
+for bk in sorted({i[0] for i in items if i[0].startswith('ef:')}):
+    body += f'<h2>{e(EFBOOK.get(bk[3:], bk[3:]))}</h2><div class="grid">'
+    for b2, n, lid, title, _ in sorted([i for i in items if i[0] == bk], key=lambda i: (int(_re.match(r'\d+', str(i[1])).group()) if _re.match(r'\d+', str(i[1])) else 0, str(i[1]))):
+        body += f'<a class="item" href="/listen/{lid}/" style="text-decoration:none;color:inherit"><img src="/listen/qr/{lid}.svg" alt=""><b>{e(str(n))} · {e(title)}</b><small>intellectfirst.com/listen/{lid}</small></a>'
     body += '</div>'
 body += '</main></body></html>'
 open(os.path.join(OUT, 'index.html'), 'w').write(body)
