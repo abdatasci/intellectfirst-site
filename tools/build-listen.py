@@ -4,7 +4,7 @@
 Builds the public listening pages of IF Academy's own exam courses (KET and PET), as in Linguahouse:
 each listening has its own page with the audio, a link and a QR code.
 
-    python3 tools/build-listen.py /path/to/final-mp3-folder
+    python3 tools/build-listen.py listen/audio listen/audio      (KET/PET MP3s, English File MP3s)
 
 Input: tools/<pet|ket>/exam-booster.json (the IF texts) and one MP3 per listening (pet-01.mp3 …), made from the
 site's ElevenLabs voices (/api/voice, the same clips the IF App plays): each line in the speaker's voice (women: Alice,
@@ -74,7 +74,7 @@ for bid in ['ket', 'pet']:
         mp3 = os.path.join(SRC, lid + '.mp3')
         if not os.path.exists(mp3):
             print('missing', lid); continue
-        shutil.copy(mp3, os.path.join(OUT, 'audio', lid + '.mp3'))
+        if os.path.abspath(mp3) != os.path.abspath(os.path.join(OUT, 'audio', lid + '.mp3')): shutil.copy(mp3, os.path.join(OUT, 'audio', lid + '.mp3'))
         url = BASE + lid + '/'
         img = qrcode.make(url, image_factory=qrcode.image.svg.SvgPathImage, box_size=10, border=2)
         img.save(os.path.join(OUT, 'qr', lid + '.svg'))
@@ -105,7 +105,7 @@ if SRC_EF:
         mp3 = os.path.join(SRC_EF, lid + '.mp3')
         if not os.path.exists(mp3): continue
         dk = LIDX.get(x['deck']); bookt = EFBOOK.get(dk['book'], '') if dk else ''
-        shutil.copy(mp3, os.path.join(OUT, 'audio', lid + '.mp3'))
+        if os.path.abspath(mp3) != os.path.abspath(os.path.join(OUT, 'audio', lid + '.mp3')): shutil.copy(mp3, os.path.join(OUT, 'audio', lid + '.mp3'))
         url = BASE + lid + '/'
         qrcode.make(url, image_factory=qrcode.image.svg.SvgPathImage, box_size=10, border=2).save(os.path.join(OUT, 'qr', lid + '.svg'))
         qs = [q.strip(' :;|•-') + '?' for q in _re.split(r'\?', x.get('listen_for', '')) if q.strip(' :;|•-')]
