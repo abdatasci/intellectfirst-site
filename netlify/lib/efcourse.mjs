@@ -1,7 +1,7 @@
 // English Files track (IF General English): who may open which coursebook unit.
 // Director's rule from 20 Nov 2026: an IF Academy student opens every unit of the books of their level. "Covered" is now
 // only a mark that shows where the class is; it no longer locks anything. Kept free of storage so the rule can be tested alone.
-export const BOOKS = ['ef-a0', 'ef-a1', 'ef-a2', 'ef-b1', 'ef-b1p', 'ef-b2', 'ef-c1', 'ef-c2', 'cvi-ielts'];
+export const BOOKS = ['ef-a0', 'ef-a1', 'ef-a2', 'ef-b1', 'ef-b1p', 'ef-b2', 'ef-c1', 'ef-c2', 'cvi-ielts', 'pet'];
 const levelIn = t => { const m = String(t || '').toUpperCase().match(/\b(PRE[- ]?A1|A0|A1|A2|B1|B2|C1|C2)\b/); return m ? (/PRE/.test(m[1]) ? 'A0' : m[1]) : ''; };
 /** The English Files book a class studies, from its coursebook title or its own name ('' if it uses another book). Same rule as /class-access.js. */
 export function bookKey(title) {

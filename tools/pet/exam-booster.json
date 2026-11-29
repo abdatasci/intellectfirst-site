@@ -1,0 +1,3150 @@
+{
+"U1": {
+"title": "All about me",
+"read": {
+"title": "My new school in Kostanay",
+"sub": "Read Daniyar’s post for an e-pal website. What is different about his new school?",
+"text": [
+"Hi everyone! I’m Daniyar, I’m fourteen and I’ve just moved from Almaty to Kostanay with my family. At the moment I’m **getting used to** a new school, and honestly, I’m enjoying it more than I expected. I usually **arrive** at 8.15, and the first thing I do is meet my **class buddy**, Aigerim, in the **playground**.",
+"My old school was huge, but this one is small and friendly. We **wear** a dark blue **uniform**, which I don’t mind, and we eat in a bright new **canteen**. I’m quite shy at first, so **joining** the chess club really helped. This term we’re **taking part** in a city competition, and I’m practising every evening.",
+"What can’t I stand? Getting up early on Saturdays for extra maths! But I’m good at science, so the **science lab** is my favourite place. I’m looking forward to **going on** a school trip to Burabay in May. If you like chess or science, write to me – I’m always happy to make new friends."
+],
+"glossary": [
+[
+"get used to",
+"slowly start to feel normal about something new"
+],
+[
+"class buddy",
+"a student who helps a new student in the first weeks"
+]
+],
+"task": {
+"kind": "gap",
+"heading": "Complete the sentences about Daniyar",
+"bank": [
+"Almaty",
+"chess",
+"science",
+"Burabay",
+"canteen",
+"music"
+],
+"items": [
+"Daniyar’s family moved from ____.",
+"Joining the ____ club helped him.",
+"He eats in a bright new ____.",
+"His best subject is ____.",
+"His school trip is to ____."
+],
+"answers": [
+"Daniyar’s family moved from [[Almaty]].",
+"Joining the [[chess]] club helped him.",
+"He eats in a bright new [[canteen]].",
+"His best subject is [[science]].",
+"His school trip is to [[Burabay]]."
+]
+},
+"discuss": [
+"Why do you think chess helped a shy student?",
+"Would you like Daniyar as an e-pal? Why?",
+"What would help YOU most at a new school?",
+"What are you looking forward to this term?"
+]
+},
+"listen": {
+"title": "The school radio interview",
+"situation": "Madina presents the school radio show. Today she interviews Sam, an exchange student from Canada.",
+"listen_for": [
+"How long is Sam staying?",
+"What does he find difficult?",
+"Which club has he joined?"
+],
+"task": {
+"kind": "gap",
+"heading": "Complete Madina’s notes",
+"bank": [
+"three",
+"six",
+"Russian",
+"volleyball",
+"plov",
+"hockey"
+],
+"items": [
+"Sam is staying for ____ months.",
+"He finds ____ grammar difficult.",
+"He has joined the ____ club.",
+"His favourite local food is ____.",
+"At home he usually plays ice ____."
+],
+"answers": [
+"Sam is staying for [[six]] months.",
+"He finds [[Russian]] grammar difficult.",
+"He has joined the [[volleyball]] club.",
+"His favourite local food is [[plov]].",
+"At home he usually plays ice [[hockey]]."
+]
+},
+"script": [
+[
+"Madina",
+"Good morning, School Radio! Today I’m talking to Sam from Toronto. Welcome, Sam!"
+],
+[
+"Sam",
+"Thanks, Madina. It’s great to be here."
+],
+[
+"Madina",
+"So, how long are you staying with us?"
+],
+[
+"Sam",
+"Six months. I arrived in September and I’m leaving in March."
+],
+[
+"Madina",
+"What’s the most difficult thing for you?"
+],
+[
+"Sam",
+"Russian grammar! I’m taking extra lessons twice a week, but the cases are hard."
+],
+[
+"Madina",
+"And what do you do after school?"
+],
+[
+"Sam",
+"I’ve joined the volleyball club. We’re training for a match this week, actually."
+],
+[
+"Madina",
+"Do you miss anything from home?"
+],
+[
+"Sam",
+"My dog, and ice hockey. I usually play every weekend in Canada."
+],
+[
+"Madina",
+"And what about the food here?"
+],
+[
+"Sam",
+"I love plov. My host mum makes it on Sundays and I can’t stop eating it!"
+],
+[
+"Madina",
+"Thanks, Sam. Good luck with the match!"
+]
+]
+},
+"part1": [
+"Where do you live, and who do you live with?",
+"How do you usually get to school?",
+"What do you enjoy doing at the weekend?",
+"Tell us about your best friend.",
+"What are you learning at the moment that’s new?",
+"What do you want to do in the future?"
+],
+"part2": {
+"head": "Describe a photo of students in a school canteen.",
+"say": [
+"where they are and who you can see",
+"what they are doing and wearing",
+"what is on the tables"
+],
+"explain": "and say how you think the students feel.",
+"lang": [
+"In this photo I can see…",
+"They’re probably…",
+"In the background there’s…",
+"They look… because…"
+]
+},
+"part4": {
+"title": "Part 4: school life and you",
+"cols": [
+{
+"h": "School",
+"b": [
+"What makes a school a good place to study?",
+"Should students choose their own subjects?",
+"Is it better to have a uniform or not?"
+]
+},
+{
+"h": "Friends & free time",
+"b": [
+"How do you make friends at a new school?",
+"Do teenagers have enough free time?",
+"Is an e-pal as good as a real friend?"
+]
+}
+]
+}
+},
+"U2": {
+"title": "Winning & losing",
+"read": {
+"title": "The final we lost",
+"sub": "Read Timur’s blog post. What did he learn from the final?",
+"text": [
+"Last spring our school futsal team reached the city final in Kostanay for the first time. I’m Timur, I’m thirteen, and I play in goal. For weeks our **coach**, Mr Serikov, made us train three evenings a week, even when it was snowing outside. Everyone was talking about the shiny silver **trophy** on his desk.",
+"On the day of the final, the sports hall was full. Our **opponents** were last year’s **champions**, and they were fast. We were winning 2–1 at half-time, but while I was looking at the crowd for one second, their captain **scored**. Then, in the last minute, the **referee** gave them a penalty. I dived the wrong way, and we lost 3–2.",
+"I was furious and I almost threw my gloves on the floor. I didn’t want to be a **bad loser**, but it was hard. Then my **team-mate** Arman put his arm round me and said we should shake hands. We did, and the other team clapped for us. We got silver **medals**, and I learned something important: **respect** is worth more than any prize. Next year, though, we’re going to win!"
+],
+"glossary": [
+[
+"futsal",
+"football played indoors, with five players in each team"
+],
+[
+"penalty",
+"a free shot at goal after a player breaks a rule"
+]
+],
+"task": {
+"kind": "gap",
+"heading": "Complete the sentences about Timur",
+"bank": [
+"goal",
+"week",
+"crowd",
+"hands",
+"medals",
+"gold"
+],
+"items": [
+"Timur plays in ____.",
+"The team trained three evenings a ____.",
+"Timur was looking at the ____.",
+"Arman said they should shake ____.",
+"The team got silver ____."
+],
+"answers": [
+"Timur plays in [[goal]].",
+"The team trained three evenings a [[week]].",
+"Timur was looking at the [[crowd]].",
+"Arman said they should shake [[hands]].",
+"The team got silver [[medals]]."
+]
+},
+"discuss": [
+"Why do you think Timur almost threw his gloves?",
+"What did Arman do right after the match?",
+"Are you a good loser or a bad loser? Give an example.",
+"Is winning the most important thing in sport? Why?"
+]
+},
+"listen": {
+"title": "One pole, one race",
+"situation": "Alikhan meets his friend Dana on Monday morning. She took part in a ski race at the weekend.",
+"listen_for": [
+"Where was the race?",
+"What happened while Dana was skiing?",
+"What position did she finish in?"
+],
+"task": {
+"kind": "gap",
+"heading": "Complete Alikhan’s notes",
+"bank": [
+"Burabay",
+"ice",
+"pole",
+"fifth",
+"Saturday",
+"third"
+],
+"items": [
+"The race was near ____.",
+"Dana hit a patch of ____.",
+"She finished with just one ____.",
+"Dana finished in ____ place.",
+"Alikhan’s judo competition is on ____."
+],
+"answers": [
+"The race was near [[Burabay]].",
+"Dana hit a patch of [[ice]].",
+"She finished with just one [[pole]].",
+"Dana finished in [[fifth]] place.",
+"Alikhan’s judo competition is on [[Saturday]]."
+]
+},
+"script": [
+[
+"Alikhan",
+"Hi Dana! How did the ski race go at the weekend?"
+],
+[
+"Dana",
+"It was crazy. The race was near Burabay, and it was freezing."
+],
+[
+"Alikhan",
+"So did you win a medal?"
+],
+[
+"Dana",
+"Not this time. I was skiing really fast when I hit a patch of ice."
+],
+[
+"Alikhan",
+"Oh no! Did you fall?"
+],
+[
+"Dana",
+"Yes, and I broke one of my poles. Everyone was watching!"
+],
+[
+"Alikhan",
+"That’s so embarrassing. What did you do?"
+],
+[
+"Dana",
+"I got up and finished the race with just one pole."
+],
+[
+"Alikhan",
+"Seriously? What position did you finish in?"
+],
+[
+"Dana",
+"Fifth, out of twenty. My coach said he was really proud of me."
+],
+[
+"Alikhan",
+"He’s right. That’s amazing with one pole!"
+],
+[
+"Dana",
+"Thanks. Anyway, isn’t your judo competition soon?"
+],
+[
+"Alikhan",
+"Yes, on Saturday. I just hope there isn’t any ice on the mat!"
+]
+]
+},
+"part1": [
+"What sports do you do at school?",
+"Do you prefer playing sport or watching it? Why?",
+"Tell us about a competition you took part in.",
+"Who is your favourite sportsperson?",
+"How do you feel before an important match or test?",
+"Which new sport would you like to try?"
+],
+"part2": {
+"head": "Describe a photo of a team celebrating after a match.",
+"say": [
+"where they are and who you can see",
+"what the players are doing and wearing",
+"what is happening in the background"
+],
+"explain": "and say how you think the players and the fans feel.",
+"lang": [
+"In the middle of the photo…",
+"They seem to be…",
+"Behind them there’s…",
+"They look… because…"
+]
+},
+"part4": {
+"title": "Part 4: winning, losing and you",
+"cols": [
+{
+"h": "Winning & losing",
+"b": [
+"Why do some people find it hard to lose?",
+"Should every player get a medal?",
+"Is it better to win alone or with a team?"
+]
+},
+{
+"h": "Sport in our lives",
+"b": [
+"Should schools have more PE lessons?",
+"Why do young people stop doing sport?",
+"Are sports stars good role models?"
+]
+}
+]
+}
+},
+"U3": {
+"title": "Let's shop!",
+"read": {
+"title": "The great birthday hunt",
+"sub": "Read Aruzhan’s story. What did she finally buy for her grandmother?",
+"text": [
+"Every year I buy my grandmother a birthday present with my own money, and every year it’s a challenge. This time I had 12,000 tenge, so last Saturday my cousin Zarina and I took the bus to the biggest **department store** in Astana. There was a huge **sale**, and the place was more crowded than a football stadium.",
+"First we looked at jewellery. I loved a thin silver **bracelet** and a pretty blue **necklace**, but they were far more expensive than I expected. Next we tried the clothes floor. I found a soft grey **wool** **jumper**, and Zarina tried on some leather **gloves** in the **changing room** just for fun. The jumper was cheaper than the jewellery, but it still wasn’t a **bargain**.",
+"In the end, we found the best present in a small shop near the exit: a warm, red, hand-knitted scarf for only 8,000 tenge. I asked the shop assistant to wrap it, and I kept the **receipt** in case Grandma wanted a different colour. She didn’t! She has worn it every day since her birthday."
+],
+"glossary": [
+[
+"hand-knitted",
+"made by a person with wool and two long needles, not by a machine"
+],
+[
+"wrap",
+"cover a present with paper"
+]
+],
+"task": {
+"kind": "gap",
+"heading": "Complete the sentences about Aruzhan",
+"bank": [
+"Zarina",
+"bracelet",
+"gloves",
+"scarf",
+"receipt",
+"sandals"
+],
+"items": [
+"Aruzhan went shopping with ____.",
+"She loved a thin silver ____.",
+"Zarina tried on some leather ____.",
+"The best present was a red ____.",
+"Aruzhan kept the ____."
+],
+"answers": [
+"Aruzhan went shopping with [[Zarina]].",
+"She loved a thin silver [[bracelet]].",
+"Zarina tried on some leather [[gloves]].",
+"The best present was a red [[scarf]].",
+"Aruzhan kept the [[receipt]]."
+]
+},
+"discuss": [
+"Why do you think the scarf was the best present?",
+"Was Aruzhan a good shopper? Why / why not?",
+"Do you prefer buying presents or making them?",
+"What’s the best bargain you’ve ever found?"
+]
+},
+"listen": {
+"title": "Can I get a refund?",
+"situation": "Daniyar goes back to a sports shop in Kostanay with a pair of trainers. He talks to the shop assistant.",
+"listen_for": [
+"What is wrong with the trainers?",
+"Has Daniyar got the receipt?",
+"What does he get in the end?"
+],
+"task": {
+"kind": "gap",
+"heading": "Complete the shop assistant’s notes",
+"bank": [
+"Tuesday",
+"small",
+"card",
+"black",
+"refund",
+"white"
+],
+"items": [
+"Daniyar bought the trainers on ____.",
+"The trainers are too ____.",
+"He paid by ____.",
+"He tries on a ____ pair in a bigger size.",
+"In the end he doesn’t need a ____."
+],
+"answers": [
+"Daniyar bought the trainers on [[Tuesday]].",
+"The trainers are too [[small]].",
+"He paid by [[card]].",
+"He tries on a [[black]] pair in a bigger size.",
+"In the end he doesn’t need a [[refund]]."
+]
+},
+"script": [
+[
+"Assistant",
+"Good afternoon! Can I help you?"
+],
+[
+"Daniyar",
+"Yes, please. I bought these trainers here on Tuesday, but there’s a problem."
+],
+[
+"Assistant",
+"Oh dear. What’s wrong with them?"
+],
+[
+"Daniyar",
+"They’re too small. They looked fine in the shop, but after school my feet really hurt."
+],
+[
+"Assistant",
+"I see. Have you got the receipt?"
+],
+[
+"Daniyar",
+"Yes, here it is. I paid by card. Can I get a refund?"
+],
+[
+"Assistant",
+"You can, but would you like to try a bigger size first?"
+],
+[
+"Daniyar",
+"Maybe. Have you got them in size 41?"
+],
+[
+"Assistant",
+"Not in white, I’m afraid. But we’ve got a black pair in 41."
+],
+[
+"Daniyar",
+"Black is even better, actually. Can I try them on?"
+],
+[
+"Assistant",
+"Of course. How do they feel?"
+],
+[
+"Daniyar",
+"Much more comfortable! I’ll take these instead, so I don’t need a refund."
+],
+[
+"Assistant",
+"Great. I’ll change them for you now."
+]
+]
+},
+"part1": [
+"Where do you usually go shopping?",
+"Do you like shopping for clothes? Why / why not?",
+"What did you last buy for yourself?",
+"Do you prefer shopping online or in shops?",
+"Who do you usually go shopping with?",
+"What do you like wearing at the weekend?"
+],
+"part2": {
+"head": "Describe a photo of two friends trying on clothes in a shop.",
+"say": [
+"where they are and what the shop looks like",
+"what they are wearing and holding",
+"what other people are doing"
+],
+"explain": "and say whether you think they will buy anything.",
+"lang": [
+"On the left, there’s…",
+"She’s wearing a…",
+"It looks more… than…",
+"I’d say they’re going to…"
+]
+},
+"part4": {
+"title": "Part 4: shopping and fashion",
+"cols": [
+{
+"h": "Shopping",
+"b": [
+"Is online shopping better than going to shops?",
+"Should teenagers have their own money?",
+"Why do people buy things they don’t need?"
+]
+},
+{
+"h": "Fashion",
+"b": [
+"Is it important to wear fashionable clothes?",
+"Are cheap clothes bad for the planet?",
+"Should famous brands cost so much?"
+]
+}
+]
+}
+},
+"U4": {
+"title": "Star quality",
+"read": {
+"title": "Three minutes on stage",
+"sub": "Read Madina’s diary. How did she feel before and after the show?",
+"text": [
+"I’ve always loved singing, but until last Friday I had never sung in front of an **audience**. My best friend Sofia persuaded me to enter our school’s **talent show** in Kostanay. I chose a song from my favourite **science fiction** **series**, and I practised it every evening for a month. My little brother said it was the most boring month of his life!",
+"On the night, I was so **nervous** that my hands were shaking. There were about two hundred people in the hall, and a local **celebrity**, a singer from the radio, was one of the judges. When the music started, I forgot the first line. It was really **embarrassing**, but the audience started clapping to help me, and suddenly the words came back.",
+"I didn’t win – a boy who did a **comedy** act came first – but I wasn’t **disappointed** at all. The judge said my voice was amazing and asked if she could take a photo with me. Can you believe it? Usually people ask celebrities for an **autograph**, not the other way round! I’ve already signed up for next year."
+],
+"glossary": [
+[
+"persuade",
+"make someone agree to do something"
+],
+[
+"judge",
+"a person who decides who wins a competition"
+],
+[
+"sign up",
+"put your name on a list to take part"
+]
+],
+"task": {
+"kind": "gap",
+"heading": "Complete the sentences about Madina",
+"bank": [
+"Sofia",
+"month",
+"line",
+"comedy",
+"photo",
+"dance"
+],
+"items": [
+"____ persuaded Madina to enter the show.",
+"She practised her song for a ____.",
+"On stage she forgot the first ____.",
+"A boy with a ____ act won.",
+"The judge wanted a ____ with Madina."
+],
+"answers": [
+"[[Sofia]] persuaded Madina to enter the show.",
+"She practised her song for a [[month]].",
+"On stage she forgot the first [[line]].",
+"A boy with a [[comedy]] act won.",
+"The judge wanted a [[photo]] with Madina."
+]
+},
+"discuss": [
+"Why do you think the audience started clapping?",
+"Why wasn’t Madina disappointed when she lost?",
+"Have you ever been nervous in front of other people?",
+"Would you enter a talent show? What would you do?"
+]
+},
+"listen": {
+"title": "I’ve met him!",
+"situation": "Daniyar has just come back from a fan event in Almaty. He tells his friend Aigerim about it.",
+"listen_for": [
+"Who did Daniyar meet?",
+"How long did he wait?",
+"What did he get?"
+],
+"task": {
+"kind": "gap",
+"heading": "Complete Aigerim’s notes",
+"bank": [
+"blogger",
+"four",
+"autograph",
+"cap",
+"December",
+"two"
+],
+"items": [
+"Daniyar met a famous travel ____.",
+"He waited in the queue for ____ hours.",
+"He got an ____ on his notebook.",
+"The star was wearing a red ____.",
+"The new series starts in ____."
+],
+"answers": [
+"Daniyar met a famous travel [[blogger]].",
+"He waited in the queue for [[four]] hours.",
+"He got an [[autograph]] on his notebook.",
+"The star was wearing a red [[cap]].",
+"The new series starts in [[December]]."
+]
+},
+"script": [
+[
+"Aigerim",
+"Daniyar! You’re back! How was the fan event in Almaty?"
+],
+[
+"Daniyar",
+"Amazing! I’ve met him, Aigerim! I’ve actually met Max Travels!"
+],
+[
+"Aigerim",
+"The travel blogger? No way! Was it crowded?"
+],
+[
+"Daniyar",
+"Very. I waited in the queue for four hours. I was so bored at first."
+],
+[
+"Aigerim",
+"Four hours? I’d go home after one!"
+],
+[
+"Daniyar",
+"But it was worth it. He signed an autograph on my school notebook."
+],
+[
+"Aigerim",
+"What was he like? Was he friendly?"
+],
+[
+"Daniyar",
+"Really friendly. He was wearing his famous red cap, like in all his videos."
+],
+[
+"Aigerim",
+"Did you say anything to him, or were you too nervous?"
+],
+[
+"Daniyar",
+"I asked him where he’s going next. He’s filming a new series in Kazakhstan!"
+],
+[
+"Aigerim",
+"That’s so exciting! When does it start?"
+],
+[
+"Daniyar",
+"In December. I haven’t stopped smiling since yesterday."
+],
+[
+"Aigerim",
+"I can see that! Next time, I’m coming with you."
+]
+]
+},
+"part1": [
+"What kind of films do you enjoy?",
+"Have you watched a good series recently?",
+"Who is your favourite singer or actor?",
+"How often do you go to the cinema?",
+"Have you ever performed on stage?",
+"Would you like to be famous one day? Why?"
+],
+"part2": {
+"head": "Describe a photo of a student performing on a school stage.",
+"say": [
+"where the student is and what the stage looks like",
+"what the student is doing and wearing",
+"who is in the audience"
+],
+"explain": "and say how you think the student feels.",
+"lang": [
+"The photo shows…",
+"He / She has probably just…",
+"The audience look…",
+"I think he / she feels… because…"
+]
+},
+"part4": {
+"title": "Part 4: stars, shows and you",
+"cols": [
+{
+"h": "Being famous",
+"b": [
+"What are the good and bad things about being famous?",
+"Do celebrities have an easy life?",
+"Should stars help people with their money?"
+]
+},
+{
+"h": "Entertainment",
+"b": [
+"Are talent shows a good way to find new stars?",
+"Is it better to watch films at home or at the cinema?",
+"Do teenagers watch too many series?"
+]
+}
+]
+}
+},
+"U5": {
+"title": "Extreme diets",
+"read": {
+"title": "Our takeaway-free month",
+"sub": "Read Alikhan’s post. What rules did his family make, and did they keep them?",
+"text": [
+"Last month my dad looked at our bank app and nearly fell off his chair. Our family was ordering a **takeaway** four or five times a week, usually **fried** chicken or pizza. So we made a deal: for thirty days, no takeaways at all. We wrote three rules on the fridge: we must cook dinner at home, we mustn’t buy crisps, and everyone has to cook once a week.",
+"The first week was hard. I’d never followed a **recipe** before, and my first dish, **boiled** rice with **frozen** vegetables, was a disaster. But my older sister Dana, who is **vegetarian**, taught me to make a great lentil soup. My mum cooked **salmon** on Fridays, and my dad became an expert at **turkey** burgers. For a **snack**, we had fruit or nuts instead of crisps.",
+"By the end of the month, we had saved a lot of money, and I felt more **fit** at football training. Did we keep every rule? Not quite – on my birthday we ordered one pizza! But we’re going to continue the challenge. Next month, I’m going to learn to make my grandmother’s beshbarmak."
+],
+"glossary": [
+[
+"make a deal",
+"agree on something together"
+],
+[
+"lentil",
+"a small round seed you cook in soups"
+]
+],
+"task": {
+"kind": "gap",
+"heading": "Complete the sentences about Alikhan’s family",
+"bank": [
+"thirty",
+"rice",
+"soup",
+"Fridays",
+"birthday",
+"burgers"
+],
+"items": [
+"The challenge lasted ____ days.",
+"Alikhan’s first dish was boiled ____.",
+"Dana taught him to make lentil ____.",
+"Mum cooked salmon on ____.",
+"They ordered one pizza on his ____."
+],
+"answers": [
+"The challenge lasted [[thirty]] days.",
+"Alikhan’s first dish was boiled [[rice]].",
+"Dana taught him to make lentil [[soup]].",
+"Mum cooked salmon on [[Fridays]].",
+"They ordered one pizza on his [[birthday]]."
+]
+},
+"discuss": [
+"Why did Alikhan’s dad want to stop takeaways?",
+"Was it OK to break the rule on his birthday? Why?",
+"Could your family do a takeaway-free month?",
+"Which dish would you like to learn to cook?"
+]
+},
+"listen": {
+"title": "Planning the class picnic",
+"situation": "Zarina and Arman are planning the food for their class picnic by the river on Saturday.",
+"listen_for": [
+"How many students are coming?",
+"Who is bringing the sandwiches?",
+"What will they do if it rains?"
+],
+"task": {
+"kind": "gap",
+"heading": "Complete the picnic plan",
+"bank": [
+"eighteen",
+"chicken",
+"fruit",
+"water",
+"café",
+"cake"
+],
+"items": [
+"The picnic is for ____ students.",
+"Arman’s mum will make ____ sandwiches.",
+"Zarina is going to bring ____ salad.",
+"Everyone should bring a bottle of ____.",
+"If it rains, they’ll go to a ____."
+],
+"answers": [
+"The picnic is for [[eighteen]] students.",
+"Arman’s mum will make [[chicken]] sandwiches.",
+"Zarina is going to bring [[fruit]] salad.",
+"Everyone should bring a bottle of [[water]].",
+"If it rains, they’ll go to a [[café]]."
+]
+},
+"script": [
+[
+"Zarina",
+"OK, Arman, let’s plan the food for Saturday. How many people are coming?"
+],
+[
+"Arman",
+"Eighteen students, and Ms Akhmetova, of course."
+],
+[
+"Zarina",
+"Right. What about sandwiches? Can your mum help?"
+],
+[
+"Arman",
+"Yes, she’s going to make chicken sandwiches. She’s already bought the bread."
+],
+[
+"Zarina",
+"Brilliant. I’ll bring a big fruit salad. Melon, apples, grapes…"
+],
+[
+"Arman",
+"Great. Should we buy fizzy drinks?"
+],
+[
+"Zarina",
+"I don’t think so. Everyone should just bring a bottle of water."
+],
+[
+"Arman",
+"Fair enough. And we mustn’t forget plates and bags for the rubbish."
+],
+[
+"Zarina",
+"Good point. What will we do if it rains?"
+],
+[
+"Arman",
+"The forecast says it’ll be sunny, but if it rains, we’ll go to the café near the park."
+],
+[
+"Zarina",
+"Perfect. The bus leaves school at ten, doesn’t it?"
+],
+[
+"Arman",
+"Yes, at ten o’clock. Don’t be late!"
+],
+[
+"Zarina",
+"Me? Never! See you on Saturday."
+]
+]
+},
+"part1": [
+"What do you usually have for breakfast?",
+"What’s your favourite dish? Why?",
+"Do you ever cook at home?",
+"Do you eat healthy food most of the time?",
+"How often does your family eat out?",
+"What food would you never try?"
+],
+"part2": {
+"head": "Describe a photo of a family cooking dinner together.",
+"say": [
+"where they are and who you can see",
+"what each person is doing",
+"what food you can see"
+],
+"explain": "and say whether you think they are enjoying themselves.",
+"lang": [
+"They’re in a…",
+"The boy is chopping / stirring…",
+"On the table there are…",
+"They seem to be enjoying… because…"
+]
+},
+"part4": {
+"title": "Part 4: food, health and you",
+"cols": [
+{
+"h": "Healthy eating",
+"b": [
+"Should schools ban fizzy drinks and crisps?",
+"Is it expensive to eat healthily?",
+"Are diets a good idea for teenagers?"
+]
+},
+{
+"h": "Cooking",
+"b": [
+"Should all teenagers learn to cook?",
+"Is home cooking better than a takeaway?",
+"Will people cook less in the future?"
+]
+}
+]
+}
+},
+"U6": {
+"title": "My home",
+"read": {
+"title": "From the city to the countryside",
+"sub": "Read Sofia’s blog post. What does she miss, and what does she love about her new home?",
+"text": [
+"Until last summer, my family lived in a small **apartment** on the ninth floor of a building in central Almaty. The city was **lively** and exciting, but our street was always **crowded** and noisy. I used to fall asleep to the sound of traffic, and I had to share a bedroom with my younger sister, Aigerim.",
+"Then my parents decided to move to my grandparents’ old house in the **countryside** near Kostanay. At first I refused to unpack. In winter it’s **freezing** here, the nearest shop is twenty minutes away by bike, and our only **neighbours** are cows! I really missed going to the cinema with my friends and having a **balcony** with a **view** of the mountains.",
+"Six months later, I can’t imagine living anywhere else. I’ve got my own room now, and my dad and I built a **tree house** in the garden. It’s small but **cosy**, and it’s my favourite place to read. Everything is so **peaceful** that I can hear birds in the morning. I still enjoy visiting Almaty, but the countryside is home now."
+],
+"glossary": [
+[
+"unpack",
+"take things out of bags or boxes after a journey or a move"
+],
+[
+"refuse",
+"say that you will not do something"
+]
+],
+"task": {
+"kind": "gap",
+"heading": "Complete the sentences about Sofia",
+"bank": [
+"ninth",
+"Aigerim",
+"bike",
+"cinema",
+"garden",
+"kitchen"
+],
+"items": [
+"Sofia’s old apartment was on the ____ floor.",
+"She shared a bedroom with ____.",
+"The nearest shop is twenty minutes by ____.",
+"She missed going to the ____.",
+"The tree house is in the ____."
+],
+"answers": [
+"Sofia’s old apartment was on the [[ninth]] floor.",
+"She shared a bedroom with [[Aigerim]].",
+"The nearest shop is twenty minutes by [[bike]].",
+"She missed going to the [[cinema]].",
+"The tree house is in the [[garden]]."
+]
+},
+"discuss": [
+"Why did Sofia refuse to unpack at first?",
+"What changed her mind about the countryside?",
+"Would you prefer to live in a city or in the countryside?",
+"What did you use to love about your home when you were small?"
+]
+},
+"listen": {
+"title": "The bedroom makeover",
+"situation": "Timur wants to redecorate his bedroom. He asks his older sister Madina for ideas.",
+"listen_for": [
+"What colour does Timur want?",
+"What does Madina suggest for the small room?",
+"When are they going to start?"
+],
+"task": {
+"kind": "gap",
+"heading": "Complete Timur’s plan",
+"bank": [
+"green",
+"mirror",
+"desk",
+"posters",
+"Sunday",
+"orange"
+],
+"items": [
+"Timur wants to paint his walls dark ____.",
+"Madina suggests a big ____ to make it look bigger.",
+"He’ll move his ____ next to the window.",
+"He’s going to take down his old ____.",
+"They’ll start painting on ____."
+],
+"answers": [
+"Timur wants to paint his walls dark [[green]].",
+"Madina suggests a big [[mirror]] to make it look bigger.",
+"He’ll move his [[desk]] next to the window.",
+"He’s going to take down his old [[posters]].",
+"They’ll start painting on [[Sunday]]."
+]
+},
+"script": [
+[
+"Timur",
+"Madina, can you help me? I want to redecorate my room."
+],
+[
+"Madina",
+"Finally! It hasn’t changed since you were seven. What colour do you want?"
+],
+[
+"Timur",
+"Dark green. I saw it in a video and it looked really cool."
+],
+[
+"Madina",
+"Dark green in a small room? It might look like a cave."
+],
+[
+"Timur",
+"Hmm. What do you suggest, then?"
+],
+[
+"Madina",
+"You could keep it, but put a big mirror on one wall. That makes a room look bigger."
+],
+[
+"Timur",
+"Good idea. And I want to move my desk next to the window."
+],
+[
+"Madina",
+"Yes, you’ll get more light for homework. What about all those old posters?"
+],
+[
+"Timur",
+"I’m going to take them down. I don’t like cartoons any more."
+],
+[
+"Madina",
+"I’m glad to hear it! So when do you want to start?"
+],
+[
+"Timur",
+"Dad promised to buy the paint on Saturday, so we can start painting on Sunday."
+],
+[
+"Madina",
+"OK, but I’m not cleaning the brushes!"
+],
+[
+"Timur",
+"Deal. I’ll do the washing-up for a week, too."
+]
+]
+},
+"part1": [
+"Do you live in a house or a flat?",
+"What’s your favourite room at home? Why?",
+"What can you see from your bedroom window?",
+"What do you like about the area where you live?",
+"Do you help with jobs at home?",
+"Where would you like to live in the future?"
+],
+"part2": {
+"head": "Describe a photo of a family moving into a new home.",
+"say": [
+"where they are and what the home looks like",
+"what each person is carrying or doing",
+"what you can see around the house"
+],
+"explain": "and say how you think the family feels about the move.",
+"lang": [
+"It looks like a…",
+"There are lots of boxes…",
+"In the background I can see…",
+"They probably feel… because…"
+]
+},
+"part4": {
+"title": "Part 4: homes and places",
+"cols": [
+{
+"h": "Homes",
+"b": [
+"Is it better to have your own room or to share?",
+"What makes a home feel cosy?",
+"Should teenagers help to decorate their homes?"
+]
+},
+{
+"h": "Places",
+"b": [
+"Is it better to grow up in a city or a village?",
+"What do towns need for young people?",
+"Will more people live in the countryside in the future?"
+]
+}
+]
+}
+},
+"U7": {
+"title": "In the wild",
+"read": {
+"title": "Three days in the wild",
+"sub": "Read Timur’s report for the school website. What surprised him most on the trip?",
+"text": [
+"Last May, our biology club spent three days at a nature reserve in the south of Kazakhstan. Before the trip, I had only seen wild animals in books and documentaries, so I was really excited. Our guide, Mr Nurlan, told us that the reserve protects more than two hundred kinds of animals and birds.",
+"On the first morning, we saw a group of wild **camels** walking slowly across the sand. Later, a small **snake** crossed the path right in front of Dana, and she screamed so loudly that every bird flew away! In the evening, we visited a cave full of **bats**. Our guide explained that they eat thousands of insects every night. I had expected to find a few big **spiders** there too, but luckily we didn’t see any.",
+"The biggest surprise, though, was the **litter**. Visitors had left plastic bottles and bags near the lake. Mr Nurlan said that animals sometimes eat plastic and die. So on our last day we collected six bags of rubbish to **recycle**. Now our club is planning a campaign to **protect** **wildlife** in our own town and to teach people about **climate change**."
+],
+"glossary": [
+[
+"nature reserve",
+"a large area where wild animals and plants are protected"
+],
+[
+"documentary",
+"a film or TV programme with facts about real life"
+]
+],
+"task": {
+"kind": "gap",
+"heading": "Complete the sentences about the trip",
+"bank": [
+"three",
+"camels",
+"Dana",
+"insects",
+"six",
+"penguins"
+],
+"items": [
+"The trip lasted ____ days.",
+"On the first morning they saw wild ____.",
+"A snake crossed the path in front of ____.",
+"The bats eat thousands of ____.",
+"They collected ____ bags of rubbish."
+],
+"answers": [
+"The trip lasted [[three]] days.",
+"On the first morning they saw wild [[camels]].",
+"A snake crossed the path in front of [[Dana]].",
+"The bats eat thousands of [[insects]].",
+"They collected [[six]] bags of rubbish."
+]
+},
+"discuss": [
+"Why do you think Dana screamed so loudly?",
+"Why was the litter the biggest surprise for Timur?",
+"Which wild animal would you most like to see? Why?",
+"What can students do to protect wildlife in your town?"
+]
+},
+"listen": {
+"title": "The beach clean-up",
+"situation": "Madina volunteered at a beach clean-up on the Caspian Sea. She tells her friend Arman about it.",
+"listen_for": [
+"How many volunteers were there?",
+"What did they find most of?",
+"What animal did Madina see?"
+],
+"task": {
+"kind": "gap",
+"heading": "Complete Arman’s notes",
+"bank": [
+"Aktau",
+"sixty",
+"caps",
+"seal",
+"plastic",
+"shark"
+],
+"items": [
+"The clean-up was on a beach near ____.",
+"There were about ____ volunteers.",
+"They found hundreds of bottle ____.",
+"Madina saw a ____ on the rocks.",
+"The leader said ____ is the biggest danger."
+],
+"answers": [
+"The clean-up was on a beach near [[Aktau]].",
+"There were about [[sixty]] volunteers.",
+"They found hundreds of bottle [[caps]].",
+"Madina saw a [[seal]] on the rocks.",
+"The leader said [[plastic]] is the biggest danger."
+]
+},
+"script": [
+[
+"Arman",
+"Hi Madina! You look very brown. Where have you been?"
+],
+[
+"Madina",
+"At a beach clean-up near Aktau, on the Caspian Sea. It was brilliant."
+],
+[
+"Arman",
+"A clean-up? On holiday? Was it just your family?"
+],
+[
+"Madina",
+"No, there were about sixty volunteers – students, parents, even some tourists."
+],
+[
+"Arman",
+"Wow. What kind of rubbish did you find?"
+],
+[
+"Madina",
+"Mostly bottle caps. Hundreds of them! And old fishing nets."
+],
+[
+"Arman",
+"That’s terrible. Did you see any animals?"
+],
+[
+"Madina",
+"Yes! On the second day I saw a seal lying on the rocks. I’d never seen one before."
+],
+[
+"Arman",
+"Lucky you! Weren’t you scared?"
+],
+[
+"Madina",
+"Not at all. But the leader told us we had to stay far away from it."
+],
+[
+"Arman",
+"What else did she say?"
+],
+[
+"Madina",
+"She said plastic was the biggest danger for the animals in the sea."
+],
+[
+"Arman",
+"Then let’s organise a clean-up by our river. I’ll bring the bags!"
+]
+]
+},
+"part1": [
+"What’s your favourite animal? Why?",
+"Do you or your friends have any pets?",
+"How often do you spend time in nature?",
+"Have you ever visited a zoo or a national park?",
+"What do you do to help the environment?",
+"Is your town clean? Why / why not?"
+],
+"part2": {
+"head": "Describe a photo of students cleaning up a park.",
+"say": [
+"where they are and what the park looks like",
+"what the students are doing and wearing",
+"what kind of rubbish you can see"
+],
+"explain": "and say how you think the students feel.",
+"lang": [
+"The photo was taken in…",
+"Some of them are picking up…",
+"Next to them there’s…",
+"They look… because…"
+]
+},
+"part4": {
+"title": "Part 4: animals and the planet",
+"cols": [
+{
+"h": "Animals",
+"b": [
+"Should zoos exist? Why / why not?",
+"Is it OK to keep wild animals as pets?",
+"Why are some animals in danger?"
+]
+},
+{
+"h": "The environment",
+"b": [
+"What is the biggest environmental problem today?",
+"Can young people really help the planet?",
+"Should plastic bags be banned?"
+]
+}
+]
+}
+},
+"U8": {
+"title": "We're off!",
+"read": {
+"title": "The flight I nearly missed",
+"sub": "Read Dana’s story. Why did she nearly miss her flight?",
+"text": [
+"Last August I flew alone for the first time, from Kostanay to visit my aunt in Istanbul. I had to change planes in Astana, and I was so excited that I packed my **luggage** a week early. My dad drove me to the **airport**, but we left home late because I couldn’t find my passport. It was in the fridge – don’t ask!",
+"Then we got stuck in a terrible **traffic jam** on the **motorway**. Every set of **traffic lights** seemed to turn red as we arrived. When we finally reached the airport, I ran to the desk with my **boarding pass** on my phone. The woman said, ‘If you had come five minutes later, you’d have missed it.’ I was the last passenger on the plane.",
+"The flight itself was amazing. The **pilot** told us the weather in Istanbul was sunny, and I watched the city lights as we started to **land**. My aunt took me on a boat trip from the **harbour**, and we watched the **waves** for hours. If I fly again, I’ll keep my passport somewhere sensible – and I’ll leave home an hour earlier!"
+],
+"glossary": [
+[
+"passport",
+"a small book you need to travel to another country"
+],
+[
+"sensible",
+"showing good judgement; not silly"
+]
+],
+"task": {
+"kind": "gap",
+"heading": "Complete the sentences about Dana",
+"bank": [
+"Astana",
+"fridge",
+"motorway",
+"last",
+"boat",
+"train"
+],
+"items": [
+"Dana changed planes in ____.",
+"Her passport was in the ____.",
+"They got stuck in traffic on the ____.",
+"Dana was the ____ passenger on the plane.",
+"Her aunt took her on a ____ trip."
+],
+"answers": [
+"Dana changed planes in [[Astana]].",
+"Her passport was in the [[fridge]].",
+"They got stuck in traffic on the [[motorway]].",
+"Dana was the [[last]] passenger on the plane.",
+"Her aunt took her on a [[boat]] trip."
+]
+},
+"discuss": [
+"Why do you think Dana packed a week early?",
+"What would you do if you missed a flight?",
+"Would you like to travel alone? Why / why not?",
+"What’s the best journey you’ve ever been on?"
+]
+},
+"listen": {
+"title": "Platform change!",
+"situation": "Arman and Sofia are at the train station in Astana. They are going to Burabay for the weekend.",
+"listen_for": [
+"What time does their train leave?",
+"Why do they have to hurry?",
+"What has Sofia forgotten?"
+],
+"task": {
+"kind": "gap",
+"heading": "Complete the travel notes",
+"bank": [
+"8.40",
+"platform",
+"seven",
+"charger",
+"snacks",
+"ticket"
+],
+"items": [
+"Their train leaves at ____.",
+"The ____ has changed.",
+"Now the train leaves from number ____.",
+"Sofia has forgotten her phone ____.",
+"Arman will buy some ____ on the train."
+],
+"answers": [
+"Their train leaves at [[8.40]].",
+"The [[platform]] has changed.",
+"Now the train leaves from number [[seven]].",
+"Sofia has forgotten her phone [[charger]].",
+"Arman will buy some [[snacks]] on the train."
+]
+},
+"script": [
+[
+"Sofia",
+"Arman, what time is it? Our train leaves at 8.40, doesn’t it?"
+],
+[
+"Arman",
+"Yes, and it’s 8.25 now. We’ve got fifteen minutes."
+],
+[
+"Sofia",
+"Good. Let’s check the board. Wait… the platform has changed!"
+],
+[
+"Arman",
+"You’re right. It was platform two, but now it’s seven. That’s at the other end of the station!"
+],
+[
+"Sofia",
+"Come on, we have to hurry. Have you got the tickets?"
+],
+[
+"Arman",
+"They’re on my phone. If my battery dies, we’re in trouble!"
+],
+[
+"Sofia",
+"Oh no. That reminds me… I’ve forgotten my charger."
+],
+[
+"Arman",
+"Don’t worry, you can use mine. Quick, down the stairs!"
+],
+[
+"Sofia",
+"Look, there it is. Platform seven, Burabay. We made it!"
+],
+[
+"Arman",
+"Just in time. I’m starving after all that running."
+],
+[
+"Sofia",
+"Me too. Is there a café on the train?"
+],
+[
+"Arman",
+"I think so. I’ll buy some snacks when we find our seats."
+],
+[
+"Sofia",
+"Perfect. If the weather’s good tomorrow, let’s climb the hill by the lake."
+]
+]
+},
+"part1": [
+"How do you usually travel around your town?",
+"What’s your favourite way to travel? Why?",
+"Where did you go on your last holiday?",
+"Do you prefer holidays in Kazakhstan or abroad?",
+"What do you always take with you on a trip?",
+"Where would you go if you could go anywhere?"
+],
+"part2": {
+"head": "Describe a photo of a family waiting at a busy airport.",
+"say": [
+"where they are and who you can see",
+"what they are doing and carrying",
+"what other people around them are doing"
+],
+"explain": "and say where you think the family is going.",
+"lang": [
+"This photo shows…",
+"They’re standing next to…",
+"Behind them, there’s…",
+"I guess they’re going to… because…"
+]
+},
+"part4": {
+"title": "Part 4: travel and holidays",
+"cols": [
+{
+"h": "Travel",
+"b": [
+"Is it better to travel by plane or by train? Why?",
+"Should teenagers travel alone?",
+"Will people travel more or less in the future?"
+]
+},
+{
+"h": "Holidays",
+"b": [
+"Is it better to visit new places or go back to old favourites?",
+"Are holidays with friends better than with family?",
+"What can you learn from travelling?"
+]
+}
+]
+}
+},
+"U9": {
+"title": "Tech Life",
+"read": null,
+"listen": {
+"title": "The broken phone",
+"situation": "Timur’s phone has stopped working. He goes to a small repair shop in Kostanay and talks to Zarina, who works there.",
+"listen_for": [
+"What happened to Timur’s phone?",
+"How long will the repair take?",
+"What does Zarina tell him to do with his photos?"
+],
+"task": {
+"kind": "gap",
+"heading": "Complete the repair form",
+"bank": [
+"bath",
+"screen",
+"Friday",
+"cloud",
+"password",
+"battery"
+],
+"items": [
+"The phone fell into the ____.",
+"Zarina needs to change the ____.",
+"Timur can collect the phone on ____.",
+"He should save his photos in the ____.",
+"He must write down his ____."
+],
+"answers": [
+"The phone fell into the [[bath]].",
+"Zarina needs to change the [[battery]].",
+"Timur can collect the phone on [[Friday]].",
+"He should save his photos in the [[cloud]].",
+"He must write down his [[password]]."
+]
+},
+"script": [
+[
+"Zarina",
+"Hi there. What’s the problem?"
+],
+[
+"Timur",
+"My phone won’t turn on. It’s the phone which I got for my birthday, so I’m really worried."
+],
+[
+"Zarina",
+"Did you drop it, or did it get wet?"
+],
+[
+"Timur",
+"Both, actually. It fell into the bath last night. I dried it with a hairdryer."
+],
+[
+"Zarina",
+"Oh no – never do that! The heat can make things worse. Let me have a look."
+],
+[
+"Timur",
+"Is the screen broken too?"
+],
+[
+"Zarina",
+"No, the screen’s fine. It’s the battery that’s damaged. I need to put in a new one."
+],
+[
+"Timur",
+"How long will that take? I need it for school."
+],
+[
+"Zarina",
+"I have to order the part, so you can collect it on Friday afternoon."
+],
+[
+"Timur",
+"OK. Will I lose all my photos?"
+],
+[
+"Zarina",
+"I hope not. But next time, save them in the cloud. Then they’re safe even if the phone dies."
+],
+[
+"Timur",
+"Good idea. Do you need anything else from me?"
+],
+[
+"Zarina",
+"Just write down your password on this form, please, so I can test it afterwards."
+]
+]
+},
+"part1": [
+"How much time do you spend on your phone every day?",
+"Which app do you use most, and what for?",
+"Who in your family is best with technology?",
+"Do you prefer reading on paper or on a screen? Why?",
+"What was the last thing you looked up online?",
+"Is there a gadget you would really like to have?"
+],
+"part2": {
+"head": "Describe a photo of a family in their living room, all looking at different screens.",
+"say": [
+"who you can see and where they are sitting",
+"what gadgets each person is using",
+"what else is in the room"
+],
+"explain": "and say whether you think this is a typical evening for them.",
+"lang": [
+"The man on the sofa is holding…",
+"It looks as if the girl is…",
+"Nobody seems to be…",
+"I think they might be…"
+]
+},
+"part4": {
+"title": "Part 4: technology in our lives",
+"cols": [
+{
+"h": "At home & school",
+"b": [
+"Should phones be allowed in the classroom?",
+"Do families spend too much time on screens?",
+"Can technology make homework easier?"
+]
+},
+{
+"h": "Online life",
+"b": [
+"Is it safe to share photos online?",
+"Why do people enjoy watching other people play games?",
+"Will robots do most jobs in the future?"
+]
+}
+]
+}
+},
+"U10": {
+"title": "Fit for Life",
+"read": null,
+"listen": {
+"title": "Training for the city race",
+"situation": "Aigerim wants to run in the 5 km Kostanay Youth Race. She talks to Coach Arman after her first training session.",
+"listen_for": [
+"When is the race?",
+"What mistake did Aigerim make today?",
+"What does the coach say about sleep?"
+],
+"task": {
+"kind": "gap",
+"heading": "Complete Aigerim’s training notes",
+"bank": [
+"May",
+"warm",
+"three",
+"water",
+"nine",
+"sugar"
+],
+"items": [
+"The race is at the end of ____.",
+"Always ____ up for ten minutes first.",
+"Train ____ times a week, not every day.",
+"Drink more ____ during training.",
+"Try to sleep ____ hours a night."
+],
+"answers": [
+"The race is at the end of [[May]].",
+"Always [[warm]] up for ten minutes first.",
+"Train [[three]] times a week, not every day.",
+"Drink more [[water]] during training.",
+"Try to sleep [[nine]] hours a night."
+]
+},
+"script": [
+[
+"Arman",
+"Well done, Aigerim! How do you feel?"
+],
+[
+"Aigerim",
+"Exhausted! My legs hurt. I don’t think I’m fit enough for a 5 km race."
+],
+[
+"Arman",
+"Don’t worry. The race isn’t until the end of May, so we’ve got plenty of time."
+],
+[
+"Aigerim",
+"I started running too fast, didn’t I?"
+],
+[
+"Arman",
+"Yes, and you didn’t warm up. Always warm up for ten minutes, or you could get an injury."
+],
+[
+"Aigerim",
+"OK. Should I run every day to get faster?"
+],
+[
+"Arman",
+"No – that’s too much for a beginner. Three times a week is enough. Your muscles need rest."
+],
+[
+"Aigerim",
+"What about food? I usually have a chocolate bar before training."
+],
+[
+"Arman",
+"That’s too much sugar. Try a banana instead. And you didn’t drink enough water today."
+],
+[
+"Aigerim",
+"I forgot my bottle. Sorry!"
+],
+[
+"Arman",
+"And sleep is really important. How many hours do you get?"
+],
+[
+"Aigerim",
+"About seven. I watch videos until late."
+],
+[
+"Arman",
+"That’s not enough at your age. Aim for nine, and you’ll feel the difference!"
+]
+]
+},
+"part1": [
+"What sports do you do at school?",
+"How do you usually keep fit?",
+"Do you prefer team sports or doing sport alone?",
+"What do you usually eat for breakfast?",
+"How many hours do you usually sleep?",
+"Is there a sport you would like to try? Why?"
+],
+"part2": {
+"head": "Describe a photo of teenagers doing sport in a park on a sunny day.",
+"say": [
+"where they are and what the weather is like",
+"what sport or exercise they are doing",
+"what they are wearing and carrying"
+],
+"explain": "and say how you think they feel.",
+"lang": [
+"In the foreground there are…",
+"Some of them seem to be…",
+"They’re wearing…",
+"They look tired but… because…"
+]
+},
+"part4": {
+"title": "Part 4: staying fit and healthy",
+"cols": [
+{
+"h": "Sport",
+"b": [
+"Should every student do sport after school?",
+"Is it better to watch sport or play it?",
+"Why do some teenagers stop doing sport?"
+]
+},
+{
+"h": "Healthy habits",
+"b": [
+"Do teenagers get enough sleep these days?",
+"Should schools sell sweets and fizzy drinks?",
+"What is the easiest healthy habit to start?"
+]
+}
+]
+}
+},
+"U11": {
+"title": "Dream Jobs",
+"read": null,
+"listen": {
+"title": "A day at the airport",
+"situation": "Daniyar is doing a school project about jobs. He interviews his aunt Madina, an aircraft mechanic at Astana airport.",
+"listen_for": [
+"What time does Madina start work?",
+"What could she do when she was a child?",
+"What does she like most about her job?"
+],
+"task": {
+"kind": "gap",
+"heading": "Complete Daniyar’s project notes",
+"bank": [
+"five",
+"bikes",
+"four",
+"English",
+"team",
+"salary"
+],
+"items": [
+"Madina’s shift starts at ____ in the morning.",
+"As a child she could repair ____.",
+"She studied for ____ years.",
+"She has to read manuals in ____.",
+"She loves working in a ____."
+],
+"answers": [
+"Madina’s shift starts at [[five]] in the morning.",
+"As a child she could repair [[bikes]].",
+"She studied for [[four]] years.",
+"She has to read manuals in [[English]].",
+"She loves working in a [[team]]."
+]
+},
+"script": [
+[
+"Daniyar",
+"Thanks for helping me, Aunt Madina. So, what’s a normal day like?"
+],
+[
+"Madina",
+"Busy! My shift starts at five in the morning, before the first flights leave."
+],
+[
+"Daniyar",
+"Five? I can’t even get up at seven!"
+],
+[
+"Madina",
+"You get used to it. I check the engines and make sure every plane is safe."
+],
+[
+"Daniyar",
+"Did you always want to be a mechanic?"
+],
+[
+"Madina",
+"Yes. When I was nine, I could already repair bikes. All the kids in our street brought them to me."
+],
+[
+"Daniyar",
+"Was it hard to get the job?"
+],
+[
+"Madina",
+"Quite hard. I studied for four years, and I wasn’t able to find work at first."
+],
+[
+"Daniyar",
+"Do you need any languages?"
+],
+[
+"Madina",
+"English, definitely. All the manuals are in English, so I have to read them carefully."
+],
+[
+"Daniyar",
+"What’s the best thing about your job?"
+],
+[
+"Madina",
+"Working in a team. We help each other, and together we can solve almost any problem."
+],
+[
+"Daniyar",
+"Great answer. That’s going on my first slide!"
+]
+]
+},
+"part1": [
+"What job do you want to do in the future?",
+"What job does someone in your family do?",
+"Would you prefer to work indoors or outdoors? Why?",
+"What are you really good at?",
+"Have you ever had a small job, like helping a neighbour?",
+"Would you like to work in another country one day?"
+],
+"part2": {
+"head": "Describe a photo of a person at work in a busy restaurant kitchen.",
+"say": [
+"who you can see and what they are wearing",
+"what the person is doing",
+"what is around them in the kitchen"
+],
+"explain": "and say whether you think this is a good job to have.",
+"lang": [
+"The person in the middle is…",
+"It must be very… because…",
+"Behind her there are…",
+"I’d / I wouldn’t like this job because…"
+]
+},
+"part4": {
+"title": "Part 4: work and the future",
+"cols": [
+{
+"h": "Choosing a job",
+"b": [
+"Is it better to have an interesting job or a well-paid job?",
+"Should parents help their children choose a job?",
+"Can you learn a job without going to university?"
+]
+},
+{
+"h": "The future",
+"b": [
+"Which jobs will be most important in twenty years?",
+"Would you like to work from home?",
+"Is it a good idea for teenagers to have part-time jobs?"
+]
+}
+]
+}
+},
+"U12": {
+"title": "Making Headlines",
+"read": null,
+"listen": {
+"title": "Breaking news on the school website",
+"situation": "Dana and Alikhan run the school news website. They are checking a story before they post it.",
+"listen_for": [
+"What is the story about?",
+"Why is Dana worried?",
+"How do they check the facts?"
+],
+"task": {
+"kind": "gap",
+"heading": "Complete the editors’ checklist",
+"bank": [
+"fox",
+"Tuesday",
+"caretaker",
+"photo",
+"headline",
+"camera"
+],
+"items": [
+"The animal in the story is a ____.",
+"It was seen early on ____ morning.",
+"They will interview the school ____.",
+"The ____ was taken by a Year 7 student.",
+"Alikhan will change the ____."
+],
+"answers": [
+"The animal in the story is a [[fox]].",
+"It was seen early on [[Tuesday]] morning.",
+"They will interview the school [[caretaker]].",
+"The [[photo]] was taken by a Year 7 student.",
+"Alikhan will change the [[headline]]."
+]
+},
+"script": [
+[
+"Alikhan",
+"Dana, look at this! ‘Wild fox found in school gym!’ It’ll be our most popular story ever."
+],
+[
+"Dana",
+"Wait. Who wrote it? And where does the information come from?"
+],
+[
+"Alikhan",
+"It was sent to us by a Year 7 student. The fox was seen early on Tuesday morning."
+],
+[
+"Dana",
+"Seen by who, though? We can’t post it if it isn’t true."
+],
+[
+"Alikhan",
+"Well, she says the caretaker saw it first."
+],
+[
+"Dana",
+"Then let’s interview the caretaker before we publish anything. That’s what real journalists do."
+],
+[
+"Alikhan",
+"Fair enough. And the photo? It’s a bit blurry."
+],
+[
+"Dana",
+"Who took it?"
+],
+[
+"Alikhan",
+"The photo was taken by the same student, on her phone, through the window."
+],
+[
+"Dana",
+"OK, that sounds real. But the headline is too dramatic. ‘Wild fox’ makes it sound dangerous."
+],
+[
+"Alikhan",
+"You’re right. I’ll change the headline to ‘Early visitor at the school gym’."
+],
+[
+"Dana",
+"Much better. Honest, but still fun to read."
+],
+[
+"Alikhan",
+"Great. I’ll find the caretaker at break."
+]
+]
+},
+"part1": [
+"How do you usually find out what’s happening in the world?",
+"Do people in your family watch the news on TV?",
+"What kind of stories do you like reading about?",
+"Do you ever listen to the radio? When?",
+"What was the last interesting story you heard about?",
+"Would you like to be a journalist? Why or why not?"
+],
+"part2": {
+"head": "Describe a photo of a TV presenter interviewing a teenager outside a school.",
+"say": [
+"where they are and who is around them",
+"what the presenter and the teenager are doing",
+"what equipment you can see"
+],
+"explain": "and say what you think the interview is about.",
+"lang": [
+"The presenter is holding…",
+"Behind them, a cameraman is…",
+"The girl looks a bit…",
+"Maybe the interview is about…"
+]
+},
+"part4": {
+"title": "Part 4: news and media",
+"cols": [
+{
+"h": "Getting the news",
+"b": [
+"Are newspapers still important today?",
+"Is news on social media as good as news on TV?",
+"Should young people follow the news every day?"
+]
+},
+{
+"h": "True or false?",
+"b": [
+"Why do people share stories that aren’t true?",
+"How can you check if a story is real?",
+"Should schools teach students about fake news?"
+]
+}
+]
+}
+},
+"U13": {
+"title": "Let's Celebrate!",
+"read": null,
+"listen": {
+"title": "Planning a surprise party",
+"situation": "Sofia and Arman are planning a surprise party for their friend Madina, who is moving to Almaty next month.",
+"listen_for": [
+"Where will the party be?",
+"What have they got enough of?",
+"What will the guests make for Madina?"
+],
+"task": {
+"kind": "gap",
+"heading": "Complete the party plan",
+"bank": [
+"Saturday",
+"balloons",
+"juice",
+"twelve",
+"album",
+"candles"
+],
+"items": [
+"The party is on ____ afternoon.",
+"They need a lot more ____.",
+"Sofia will buy some ____.",
+"They have invited ____ guests.",
+"The guests will make Madina a photo ____."
+],
+"answers": [
+"The party is on [[Saturday]] afternoon.",
+"They need a lot more [[balloons]].",
+"Sofia will buy some [[juice]].",
+"They have invited [[twelve]] guests.",
+"The guests will make Madina a photo [[album]]."
+]
+},
+"script": [
+[
+"Sofia",
+"So, the party’s at my flat on Saturday afternoon. Madina thinks we’re just going to the cinema."
+],
+[
+"Arman",
+"Perfect. How many people have we invited?"
+],
+[
+"Sofia",
+"Twelve. Not too many, because my flat isn’t very big."
+],
+[
+"Arman",
+"OK. What about decorations? I’ve got a few balloons from my brother’s birthday."
+],
+[
+"Sofia",
+"Only a few? We need a lot more balloons than that. Let’s get a big pack."
+],
+[
+"Arman",
+"Fine. And food? My mum said she can make some baursaks."
+],
+[
+"Sofia",
+"Brilliant! We’ve got plenty of cake, but there isn’t much to drink."
+],
+[
+"Arman",
+"Then you buy some juice, and I’ll bring water."
+],
+[
+"Sofia",
+"Deal. Now, the present. I don’t think we have enough money for anything expensive."
+],
+[
+"Arman",
+"What if every guest brings a photo of them with Madina? We could make a photo album."
+],
+[
+"Sofia",
+"Oh, that’s lovely! She can take a little piece of Kostanay with her."
+],
+[
+"Arman",
+"And some music – a little dancing at the end?"
+],
+[
+"Sofia",
+"Of course. It’s a party, not a meeting!"
+]
+]
+},
+"part1": [
+"How do you usually celebrate your birthday?",
+"What is your favourite festival or holiday? Why?",
+"Do you prefer big parties or small ones?",
+"What traditional food do you eat at celebrations?",
+"What’s the best present you have ever received?",
+"Do you like dressing up in costumes?"
+],
+"part2": {
+"head": "Describe a photo of a big family celebration outdoors in summer.",
+"say": [
+"where the people are and how many there are",
+"what food and decorations you can see",
+"what different people are doing"
+],
+"explain": "and say what you think they are celebrating.",
+"lang": [
+"There are lots of people…",
+"On the table there’s plenty of…",
+"A few children are…",
+"It might be a… because…"
+]
+},
+"part4": {
+"title": "Part 4: celebrations and traditions",
+"cols": [
+{
+"h": "Traditions",
+"b": [
+"Why is it important to keep old traditions?",
+"Do young people enjoy traditional festivals?",
+"Which tradition from another country would you like to try?"
+]
+},
+{
+"h": "Parties",
+"b": [
+"Do people spend too much money on parties?",
+"Is a homemade present better than a bought one?",
+"What makes a party really special?"
+]
+}
+]
+}
+},
+"U14": {
+"title": "Mind-blowing Science",
+"read": null,
+"listen": {
+"title": "A night under the stars",
+"situation": "Alikhan has just come back from a stargazing night in Burabay. He tells his classmate Zarina about it.",
+"listen_for": [
+"Who organised the trip?",
+"What did Alikhan see through the telescope?",
+"What has Zarina never done?"
+],
+"task": {
+"kind": "gap",
+"heading": "Complete Alikhan’s science diary",
+"bank": [
+"club",
+"Saturday",
+"Saturn",
+"comet",
+"midnight",
+"Mars"
+],
+"items": [
+"The trip was organised by the science ____.",
+"They went to Burabay last ____.",
+"Through the telescope he saw ____.",
+"He also saw a ____ in the sky.",
+"They stayed outside until ____."
+],
+"answers": [
+"The trip was organised by the science [[club]].",
+"They went to Burabay last [[Saturday]].",
+"Through the telescope he saw [[Saturn]].",
+"He also saw a [[comet]] in the sky.",
+"They stayed outside until [[midnight]]."
+]
+},
+"script": [
+[
+"Zarina",
+"You look tired, Alikhan. Have you been up late?"
+],
+[
+"Alikhan",
+"Yes! The science club took us to Burabay last Saturday for a stargazing night."
+],
+[
+"Zarina",
+"Lucky you! What did you see?"
+],
+[
+"Alikhan",
+"We used a big telescope, and I saw Saturn. You could actually see the rings!"
+],
+[
+"Zarina",
+"No way! I’ve never looked through a real telescope."
+],
+[
+"Alikhan",
+"You have to try it. And then, at about eleven, a comet appeared."
+],
+[
+"Zarina",
+"A comet? I thought you only saw those once in a lifetime."
+],
+[
+"Alikhan",
+"This one comes back every few years, the teacher said. It looked like a little white tail."
+],
+[
+"Zarina",
+"Weren’t you cold?"
+],
+[
+"Alikhan",
+"Freezing! We stayed outside until midnight, but we had hot tea and blankets."
+],
+[
+"Zarina",
+"Have you ever thought about becoming an astronomer?"
+],
+[
+"Alikhan",
+"I’ve thought about it a lot since Saturday, actually!"
+],
+[
+"Zarina",
+"Then next time, I’m coming with you."
+]
+]
+},
+"part1": [
+"Do you enjoy science lessons at school? Why or why not?",
+"Have you ever done an interesting experiment?",
+"Which invention do you use every day?",
+"Would you like to travel into space one day?",
+"Have you ever visited a science museum?",
+"What would you like to find out more about?"
+],
+"part2": {
+"head": "Describe a photo of students doing an experiment in a school science lab.",
+"say": [
+"where they are and who you can see",
+"what equipment they are using",
+"what they are wearing and why"
+],
+"explain": "and say whether you think the experiment is going well.",
+"lang": [
+"They’re standing around…",
+"One boy is looking through…",
+"They’re wearing goggles so that…",
+"I think it’s going… because…"
+]
+},
+"part4": {
+"title": "Part 4: science and discovery",
+"cols": [
+{
+"h": "Inventions",
+"b": [
+"What is the most important invention ever?",
+"Which invention would you happily live without?",
+"Will we have flying cars one day?"
+]
+},
+{
+"h": "Space & science",
+"b": [
+"Would you like to live on another planet?",
+"Should science lessons have more experiments?",
+"Why do so few people become scientists?"
+]
+}
+]
+}
+},
+"U15": {
+"title": "City Life",
+"read": null,
+"listen": {
+"title": "Lost at the bus stop",
+"situation": "Sofia, a tourist from Italy, is in Astana for the first time. She stops Timur at a bus stop near the station.",
+"listen_for": [
+"How will Sofia get to the museum?",
+"Where must she get off?",
+"What time does the museum close?"
+],
+"task": {
+"kind": "gap",
+"heading": "Complete Sofia's notes",
+"bank": [
+"bakery",
+"kiosk",
+"fourth",
+"fountain",
+"six",
+"library"
+],
+"items": [
+"Take the bus from opposite the ____.",
+"Buy a travel card at the ____.",
+"Get off at the ____ stop.",
+"Cross the road and walk past the ____.",
+"The museum closes at ____."
+],
+"answers": [
+"Take the bus from opposite the [[bakery]].",
+"Buy a travel card at the [[kiosk]].",
+"Get off at the [[fourth]] stop.",
+"Cross the road and walk past the [[fountain]].",
+"The museum closes at [[six]]."
+]
+},
+"script": [
+[
+"Sofia",
+"Excuse me, could you tell me where the National Museum is?"
+],
+[
+"Timur",
+"Sure. It's quite far from here, about twenty-five minutes on foot."
+],
+[
+"Sofia",
+"Oh dear. Do you know if there's a bus?"
+],
+[
+"Timur",
+"Yes, take the number 21. The stop is opposite that bakery."
+],
+[
+"Sofia",
+"Great. And do you know how much a ticket costs?"
+],
+[
+"Timur",
+"It's cheap, but you need a travel card. You can buy one at the kiosk over there."
+],
+[
+"Sofia",
+"Thanks. Could you tell me where I should get off?"
+],
+[
+"Timur",
+"Get off at the fourth stop, next to a tall blue skyscraper."
+],
+[
+"Sofia",
+"And then which way do I go?"
+],
+[
+"Timur",
+"Cross at the traffic lights and walk past the fountain. The museum is on your left."
+],
+[
+"Sofia",
+"Do you know what time it closes?"
+],
+[
+"Timur",
+"At six, I think, so you've got plenty of time."
+],
+[
+"Sofia",
+"Thank you so much. You've saved my afternoon!"
+]
+]
+},
+"part1": [
+"Do you live in a town, a city or a village?",
+"What's your favourite place in your town? Why?",
+"How do you usually travel around your town?",
+"Where do you like meeting your friends at the weekend?",
+"Which city in Kazakhstan would you like to visit? Why?",
+"What would you change about your street?"
+],
+"part2": {
+"head": "Describe a photo of a busy city square on a summer evening.",
+"say": [
+"where the people are and what buildings you can see",
+"what the people are doing",
+"the weather and the light"
+],
+"explain": "and say if you would like to be there and why.",
+"lang": [
+"In the middle of the square there's…",
+"Some people seem to be…",
+"Behind them I can see…",
+"It looks like a great place to…"
+]
+},
+"part4": {
+"title": "Part 4: life in towns and cities",
+"cols": [
+{
+"h": "Your town",
+"b": [
+"What is there for teenagers to do in your town?",
+"Is it easy to get around without a car?",
+"What would make your town a better place to live?"
+]
+},
+{
+"h": "Big cities",
+"b": [
+"Why do so many young people move to big cities?",
+"Would you like to live in a skyscraper? Why?",
+"What problems do big cities have?"
+]
+}
+]
+}
+},
+"U16": {
+"title": "Friends for Life",
+"read": null,
+"listen": {
+"title": "The secret party plan",
+"situation": "Aigerim and Dana are planning a surprise birthday party for their friend Zarina. They talk after school.",
+"listen_for": [
+"Why has Zarina been sad?",
+"Where will the party be?",
+"Who will bring Zarina to the party?"
+],
+"task": {
+"kind": "gap",
+"heading": "Complete the party plan",
+"bank": [
+"cousin",
+"close",
+"bowling",
+"album",
+"five",
+"sister"
+],
+"items": [
+"Zarina fell out with her ____.",
+"They'll invite six or seven ____ friends.",
+"The party is at the ____ centre.",
+"Dana will make a photo ____.",
+"Zarina's brother will bring her at ____."
+],
+"answers": [
+"Zarina fell out with her [[cousin]].",
+"They'll invite six or seven [[close]] friends.",
+"The party is at the [[bowling]] centre.",
+"Dana will make a photo [[album]].",
+"Zarina's brother will bring her at [[five]]."
+]
+},
+"script": [
+[
+"Aigerim",
+"Dana, it's Zarina's birthday on Friday. Shall we plan a surprise?"
+],
+[
+"Dana",
+"Yes! She's been a bit down since she fell out with her cousin."
+],
+[
+"Aigerim",
+"Have they made up yet?"
+],
+[
+"Dana",
+"Not really. So I think a party would cheer her up."
+],
+[
+"Aigerim",
+"I don't want anything too big, though."
+],
+[
+"Dana",
+"Neither do I. Just six or seven close friends."
+],
+[
+"Aigerim",
+"Where can we have it? My flat is too small."
+],
+[
+"Dana",
+"What about the bowling centre? It isn't expensive on Fridays."
+],
+[
+"Aigerim",
+"Perfect. I love bowling."
+],
+[
+"Dana",
+"So do I! And I'll make a photo album with all our pictures from summer camp."
+],
+[
+"Aigerim",
+"Brilliant. I'll ask her brother to bring her at five o'clock."
+],
+[
+"Dana",
+"Great. But remember, keep it a secret. She mustn't find out!"
+],
+[
+"Aigerim",
+"Don't worry. I'm really good at keeping secrets."
+]
+]
+},
+"part1": [
+"Who is your oldest friend? How did you meet?",
+"What do you and your friends usually do together?",
+"Do you prefer spending time with one friend or a group?",
+"What makes you laugh when you're with your friends?",
+"Do you keep in touch with friends who live far away? How?",
+"Who in your family do you get on with best?"
+],
+"part2": {
+"head": "Describe a photo of a group of friends having a picnic in a park.",
+"say": [
+"where they are and how many friends you can see",
+"what they are eating and doing",
+"what the weather is like"
+],
+"explain": "and say how the friends feel and why.",
+"lang": [
+"This photo shows…",
+"One of them is holding…",
+"It seems to be a… day",
+"They look happy because…"
+]
+},
+"part4": {
+"title": "Part 4: friends and feelings",
+"cols": [
+{
+"h": "Good friends",
+"b": [
+"What is the most important quality in a friend?",
+"Should friends always tell each other the truth?",
+"How do you make up after an argument?"
+]
+},
+{
+"h": "Friends today",
+"b": [
+"Is it easier to make friends now than in the past?",
+"Can you be good friends with someone much older?",
+"Do teenagers spend enough time with friends face to face?"
+]
+}
+]
+}
+},
+"U17": {
+"title": "Money Talks",
+"read": null,
+"listen": {
+"title": "Where are my headphones?",
+"situation": "Madina ordered headphones from an online shop. They haven't arrived, so she phones Alikhan in customer service.",
+"listen_for": [
+"What went wrong with Madina's order?",
+"How long will a new pair take?",
+"What extra thing will Madina get?"
+],
+"task": {
+"kind": "gap",
+"heading": "Complete the customer service notes",
+"bank": [
+"address",
+"Shymkent",
+"days",
+"January",
+"voucher",
+"refund"
+],
+"items": [
+"The parcel went to the wrong ____.",
+"It was sent to ____ by mistake.",
+"A new pair takes about three ____.",
+"Madina has been saving since ____.",
+"She'll get a ten per cent discount ____."
+],
+"answers": [
+"The parcel went to the wrong [[address]].",
+"It was sent to [[Shymkent]] by mistake.",
+"A new pair takes about three [[days]].",
+"Madina has been saving since [[January]].",
+"She'll get a ten per cent discount [[voucher]]."
+]
+},
+"script": [
+[
+"Madina",
+"Hello, I ordered some headphones from your website, but they haven't arrived."
+],
+[
+"Alikhan",
+"I'm sorry to hear that. What's your order number, please?"
+],
+[
+"Madina",
+"It's 4739. I've been waiting for two weeks now."
+],
+[
+"Alikhan",
+"Let me check. Ah, I see. They went to the wrong address, in Shymkent!"
+],
+[
+"Madina",
+"Shymkent? But I live in Kostanay!"
+],
+[
+"Alikhan",
+"I'm really sorry. Would you like a refund or a new pair?"
+],
+[
+"Madina",
+"How long will a new pair take?"
+],
+[
+"Alikhan",
+"About three days, and the delivery will be free."
+],
+[
+"Madina",
+"A new pair, please. I've been saving my pocket money since January for them."
+],
+[
+"Alikhan",
+"Then we'll also give you a discount voucher for your next order: ten per cent."
+],
+[
+"Madina",
+"That's kind. Will you send me an email?"
+],
+[
+"Alikhan",
+"Yes, and you'll get a text message when the parcel leaves."
+],
+[
+"Madina",
+"Thank you very much for your help."
+]
+]
+},
+"part1": [
+"Do you get pocket money? How do you usually spend it?",
+"Are you better at saving or spending? Why?",
+"What's the last thing you bought for yourself?",
+"Do you prefer shopping online or in real shops?",
+"What are you saving for at the moment?",
+"Have you ever earned money? How?"
+],
+"part2": {
+"head": "Describe a photo of teenagers shopping at a busy market stall.",
+"say": [
+"where they are and who you can see",
+"what is for sale on the stall",
+"what the teenagers are doing"
+],
+"explain": "and say if you think they are getting a good price.",
+"lang": [
+"On the stall there are…",
+"The girl on the right is probably…",
+"It looks quite crowded…",
+"I think it's a bargain because…"
+]
+},
+"part4": {
+"title": "Part 4: saving and spending",
+"cols": [
+{
+"h": "Teens and money",
+"b": [
+"Should teenagers get pocket money or earn it?",
+"What do young people waste money on?",
+"Is it a good idea to save from an early age?"
+]
+},
+{
+"h": "Shopping today",
+"b": [
+"Why is online shopping so popular?",
+"Is it better to buy cheap things or quality things?",
+"Do adverts make us spend too much?"
+]
+}
+]
+}
+},
+"U18": {
+"title": "Mysteries & Legends",
+"read": null,
+"listen": {
+"title": "Night noises at Burabay",
+"situation": "Daniyar and Zarina are on a school camping trip at Burabay. In the middle of the night, Daniyar hears something outside the tent.",
+"listen_for": [
+"What does Zarina think the noise is?",
+"What colour is the light in the trees?",
+"What has disappeared in the morning?"
+],
+"task": {
+"kind": "gap",
+"heading": "Complete Daniyar's diary",
+"bank": [
+"wind",
+"fox",
+"green",
+"mud",
+"biscuits",
+"ghost"
+],
+"items": [
+"At first Zarina thinks the noise is the ____.",
+"Then she says it might be a ____.",
+"The light between the trees was ____.",
+"In the morning they find footprints in the ____.",
+"Their ____ have gone from the bag."
+],
+"answers": [
+"At first Zarina thinks the noise is the [[wind]].",
+"Then she says it might be a [[fox]].",
+"The light between the trees was [[green]].",
+"In the morning they find footprints in the [[mud]].",
+"Their [[biscuits]] have gone from the bag."
+]
+},
+"script": [
+[
+"Daniyar",
+"Zarina, wake up! Can you hear that noise outside the tent?"
+],
+[
+"Zarina",
+"Mmm... it's probably the wind. Go back to sleep."
+],
+[
+"Daniyar",
+"It can't be the wind. There's no wind tonight. Listen, it's scratching."
+],
+[
+"Zarina",
+"OK, I hear it. It might be a fox. They sometimes come close to camps for food."
+],
+[
+"Daniyar",
+"Look! There's a light moving between the trees."
+],
+[
+"Zarina",
+"That must be a torch. Maybe one of the teachers is checking the tents."
+],
+[
+"Daniyar",
+"At three in the morning? And why is it green?"
+],
+[
+"Zarina",
+"Hmm, that is strange. Let's look around in the morning."
+],
+[
+"Daniyar",
+"Zarina, come here! Look at these footprints in the mud."
+],
+[
+"Zarina",
+"They're huge! They must be from a big dog, or a very hungry fox."
+],
+[
+"Daniyar",
+"And our biscuits have gone! The bag's open."
+],
+[
+"Zarina",
+"So the mystery monster just wanted a midnight snack!"
+],
+[
+"Daniyar",
+"Maybe. But the green light? I still can't explain that."
+]
+]
+},
+"part1": [
+"Do you enjoy mystery stories or films? Why?",
+"Do you know any old stories from your town or family?",
+"Have you ever heard a strange noise at night?",
+"Would you like to be a detective? Why or why not?",
+"What's the most mysterious place you've visited?",
+"Do you prefer funny stories or scary stories?"
+],
+"part2": {
+"head": "Describe a photo of teenagers exploring an old, empty castle with torches.",
+"say": [
+"where they are and what the place looks like",
+"what the teenagers are doing",
+"what they might be looking for"
+],
+"explain": "and say how you think they feel.",
+"lang": [
+"It must be a very old…",
+"They might be looking for…",
+"In the corner there's…",
+"They can't be very relaxed because…"
+]
+},
+"part4": {
+"title": "Part 4: mysteries and legends",
+"cols": [
+{
+"h": "Legends",
+"b": [
+"Why do people still tell old legends today?",
+"Which legend from Kazakhstan would you tell a tourist?",
+"Can a legend be good for a town? How?"
+]
+},
+{
+"h": "Strange stories",
+"b": [
+"Why do people believe strange stories online?",
+"How can you check if a story is true?",
+"Would you like scientists to solve every mystery? Why?"
+]
+}
+]
+}
+},
+"U19": {
+"title": "Our Planet",
+"read": null,
+"listen": {
+"title": "Checking the forecast",
+"situation": "Arman and his dad are planning a weekend camping trip to Burabay. They look at the weather forecast together.",
+"listen_for": [
+"What will the weather be like on Saturday?",
+"Why must Arman take only one bag?",
+"What did they do at the lake last year?"
+],
+"task": {
+"kind": "gap",
+"heading": "Complete the trip plan",
+"bank": [
+"thunderstorms",
+"twenty-four",
+"bag",
+"rubbish",
+"bottle",
+"snow"
+],
+"items": [
+"There will be ____ on Saturday afternoon.",
+"On Sunday it will be ____ degrees.",
+"Arman will pack only one ____.",
+"Last year they filled three bags of ____.",
+"Arman will bring a reusable ____."
+],
+"answers": [
+"There will be [[thunderstorms]] on Saturday afternoon.",
+"On Sunday it will be [[twenty-four]] degrees.",
+"Arman will pack only one [[bag]].",
+"Last year they filled three bags of [[rubbish]].",
+"Arman will bring a reusable [[bottle]]."
+]
+},
+"script": [
+[
+"Dad",
+"Arman, have you seen the forecast for the weekend?"
+],
+[
+"Arman",
+"Yes. It says there'll be thunderstorms on Saturday afternoon."
+],
+[
+"Dad",
+"Then we won't leave until the storm finishes."
+],
+[
+"Arman",
+"But Sunday looks great: sunny and twenty-four degrees."
+],
+[
+"Dad",
+"OK. As soon as the rain stops, we'll pack the car."
+],
+[
+"Arman",
+"Can we take the bikes this time?"
+],
+[
+"Dad",
+"Only if there's space. Unless we take fewer bags, they won't fit."
+],
+[
+"Arman",
+"Fine, I'll pack just one bag. And I'll bring my reusable bottle, so we don't buy plastic ones."
+],
+[
+"Dad",
+"Good idea. When we get to the lake, we'll pick up any rubbish near our tent too."
+],
+[
+"Arman",
+"Like last year? We filled three bags!"
+],
+[
+"Dad",
+"Exactly. And turn off your computer before we go. It's been on all week."
+],
+[
+"Arman",
+"I'll do it as soon as I finish my homework."
+],
+[
+"Dad",
+"Deal. Let's hope the forecast is right!"
+]
+]
+},
+"part1": [
+"What's the weather usually like in your town in winter?",
+"What's your favourite kind of weather? Why?",
+"What do you like doing on a rainy day?",
+"What do you and your family do to save energy?",
+"Do you recycle at home or at school?",
+"Where would you go to enjoy nature in Kazakhstan?"
+],
+"part2": {
+"head": "Describe a photo of young volunteers cleaning up a beach on the Caspian Sea.",
+"say": [
+"where they are and what the beach looks like",
+"what the volunteers are doing and wearing",
+"what the weather is like"
+],
+"explain": "and say why you think they are doing this.",
+"lang": [
+"In the foreground there are…",
+"They're picking up…",
+"It looks like a… day",
+"I think they want to… because…"
+]
+},
+"part4": {
+"title": "Part 4: protecting our planet",
+"cols": [
+{
+"h": "At home and school",
+"b": [
+"What is the easiest way for teenagers to help the planet?",
+"Should schools teach more about the environment?",
+"Is recycling enough to protect nature?"
+]
+},
+{
+"h": "The bigger picture",
+"b": [
+"How has the weather changed in recent years?",
+"Should people fly less on holiday? Why?",
+"Will cities be greener in twenty years?"
+]
+}
+]
+}
+},
+"U20": {
+"title": "The Big Finale",
+"read": null,
+"listen": {
+"title": "The end-of-year video",
+"situation": "Timur is filming interviews for the class end-of-year video. Today he asks Aigerim about her year and her summer plans.",
+"listen_for": [
+"What was Aigerim's best moment?",
+"What has she improved most?",
+"What is her goal for next year?"
+],
+"task": {
+"kind": "gap",
+"heading": "Complete Timur's notes",
+"bank": [
+"September",
+"debate",
+"speaking",
+"Burabay",
+"book",
+"film"
+],
+"items": [
+"Aigerim has been in the class since ____.",
+"Her best moment was the ____ in March.",
+"She has improved her ____ most.",
+"In July she's going to a camp in ____.",
+"She'll read one English ____ a month."
+],
+"answers": [
+"Aigerim has been in the class since [[September]].",
+"Her best moment was the [[debate]] in March.",
+"She has improved her [[speaking]] most.",
+"In July she's going to a camp in [[Burabay]].",
+"She'll read one English [[book]] a month."
+]
+},
+"script": [
+[
+"Timur",
+"OK, the camera's on. Aigerim, how long have you been in this English class?"
+],
+[
+"Aigerim",
+"Since last September, so about nine months."
+],
+[
+"Timur",
+"What was your best moment this year?"
+],
+[
+"Aigerim",
+"Probably the debate in March. I was really nervous, but our team won!"
+],
+[
+"Timur",
+"What have you improved most?"
+],
+[
+"Aigerim",
+"My speaking. I used to stop all the time, but now I can talk for two minutes easily."
+],
+[
+"Timur",
+"Were you worried about the practice exam?"
+],
+[
+"Aigerim",
+"A bit, but I'd revised a lot, so it went well."
+],
+[
+"Timur",
+"What are you going to do this summer?"
+],
+[
+"Aigerim",
+"I'm going to a language camp in Burabay in July, and then I'm visiting my grandparents in Shymkent."
+],
+[
+"Timur",
+"Have you set a goal for next year?"
+],
+[
+"Aigerim",
+"Yes, I'm going to read one English book every month."
+],
+[
+"Timur",
+"Great. Any advice for next year's students?"
+],
+[
+"Aigerim",
+"Don't be afraid of mistakes. Everyone makes them!"
+]
+]
+},
+"part1": [
+"What have you enjoyed most about this school year?",
+"What's the most useful thing you've learned in English?",
+"How do you usually prepare for an exam?",
+"What are you going to do this summer?",
+"What's one goal you have for next year?",
+"How will you keep practising your English in the holidays?"
+],
+"part2": {
+"head": "Describe a photo of students celebrating on the last day of the school year.",
+"say": [
+"where they are and who you can see",
+"what they are doing and holding",
+"what they are wearing"
+],
+"explain": "and say how you think they feel and why.",
+"lang": [
+"It looks like the last day of…",
+"Some of them are holding…",
+"They've probably just…",
+"They must feel… because…"
+]
+},
+"part4": {
+"title": "Part 4: looking back, looking forward",
+"cols": [
+{
+"h": "Looking back",
+"b": [
+"What makes a school year a good one?",
+"Is it more important to get good marks or to enjoy learning?",
+"How have you changed since September?"
+]
+},
+{
+"h": "Looking forward",
+"b": [
+"Why is it useful to set goals?",
+"Should teenagers study during the summer holidays?",
+"Where do you think English will take you in the future?"
+]
+}
+]
+}
+}
+}
