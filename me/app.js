@@ -1071,7 +1071,26 @@
     var bk = bookOf(d.book);
     view.innerHTML = '<div class="pres" id="pres"><div class="pvbar"><a class="btn ghost sm" href="#/classroom/' + d.book + '">← Lessons</a><div class="ptitle"><small>' + esc(bk ? bk.title : '') + ' · ' + esc(d.unit) + '</small><b>' + esc(d.title) + '</b></div>' +
       '<span class="spacer"></span><button class="btn ghost sm" id="pg" title="All slides (G)">Slides</button><button class="btn ghost sm" id="pf" title="Full screen (F)">' + (staff() ? 'Present' : 'Full screen') + ' ⛶</button></div>' + stageHtml(d) + '</div>';
-    mountDeck(d, key, { start: +(lsGet('ifc:pos:' + id) || 1) });
+    await mountDeck(d, key, { start: +(lsGet('ifc:pos:' + id) || 1) });
+    audioQR(d);
+  }
+  /* KET and PET (IF's own courses): the unit's listening as audio with a link and a QR code (/listen/<deck>/), like the
+     Linguahouse audio links. A "🎧" button on the slide toolbar shows the QR big, so students scan it from the board. */
+  function audioQR(d) {
+    fetch('/listen/index.json').then(function (r) { return r.ok ? r.json() : {}; }).then(function (ix) {
+      var L = ix[d.id], bar = document.querySelector('#pst .ptools'); if (!L || !bar || bar.querySelector('[data-aqr]')) return;
+      var b = document.createElement('button'); b.dataset.aqr = 1; b.title = 'Listening: audio, link and QR code'; b.textContent = '🎧';
+      bar.insertBefore(b, bar.children[1]);
+      b.onclick = function (e) {
+        e.stopPropagation(); var pst = $('#pst'), old = pst.querySelector('.aqr'); if (old) return old.remove();
+        var m = document.createElement('div'); m.className = 'aqr';
+        m.innerHTML = '<div class="aqr-in"><button class="aqr-x" aria-label="Close">×</button><div class="eyebrow">Listening · scan to play</div><h3>' + esc(L.title) + '</h3>' +
+          '<img src="/listen/qr/' + esc(d.id) + '.svg" alt="QR code"><p><a href="' + esc(L.url) + '" target="_blank" rel="noopener">' + esc(L.url.replace('https://', '')) + '</a></p>' +
+          '<audio controls preload="none" src="/listen/audio/' + esc(d.id) + '.mp3"></audio></div>';
+        m.onclick = function (ev) { if (ev.target === m || ev.target.classList.contains('aqr-x')) m.remove(); ev.stopPropagation(); };
+        pst.appendChild(m);
+      };
+    }).catch(function () {});
   }
   function stageHtml(d) {
     return '<div class="pstage" id="pst"><div class="pcw"><canvas id="pc" width="' + d.w + '" height="' + d.h + '"></canvas><canvas id="pdr" width="' + d.w + '" height="' + d.h + '"></canvas></div><button class="pnav l" id="pp" aria-label="Previous">‹</button><button class="pnav r" id="pn" aria-label="Next">›</button><div class="pcount" id="pk"></div></div>' +
@@ -1325,6 +1344,7 @@
       R.id = id; $('#rslides').innerHTML = stageHtml(d);
       if (!teach) { var st = $('#rstate'); if (st) st.textContent = d.unit + ' · ' + d.title; }
       R.deck = await mountDeck(d, key, teach ? { start: n || 1, noFs: true, onMove: function (i, x) { lsSet('ifc:pos:' + id, i); publish(i, x); }, onInk: function (m) { if (R.inkCh) { m.deck = R.id; R.inkCh.publish('ink', m).catch(function () {}); } } } : { start: n || 1, follow: true, noFs: true });
+      if (teach) audioQR(d);
       (R.inkWait || []).forEach(function (m) { if (m.deck === R.id && R.deck.ink) R.deck.ink(m); }); R.inkWait = [];
       if (!teach && k) R.deck.set(n, k);
     }

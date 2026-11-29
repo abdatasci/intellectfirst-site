@@ -340,3 +340,8 @@ input,textarea,[contenteditable]{caret-color:currentColor}
 .pstage:fullscreen .pcw{display:inline-block;line-height:0}
 @media (max-width:640px){.ptools{top:6px;right:6px;gap:2px;padding:3px}.ptools button{min-width:28px;height:28px;font-size:14px}.ptools .pcol{min-width:16px;width:16px;height:16px}}
 .ptools.view{display:none}
+.aqr{position:absolute;inset:0;z-index:5;background:rgba(11,31,58,.55);display:flex;align-items:center;justify-content:center}
+.aqr-in{position:relative;background:#fff;border-radius:18px;padding:18px 22px;text-align:center;max-width:min(92%,420px);max-height:96%;overflow:auto}
+.aqr-in h3{font-family:var(--serif);color:var(--navy);margin:4px 0 8px}.aqr-in img{width:min(52vh,300px);height:auto;display:block;margin:0 auto}
+.aqr-in audio{width:100%;margin-top:6px}.aqr-in a{font-weight:700;color:var(--navy)}
+.aqr-x{position:absolute;top:6px;right:10px;border:0;background:none;font-size:26px;cursor:pointer;color:var(--navy)}
