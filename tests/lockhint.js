@@ -35,6 +35,8 @@
 
   function mark() {
     var sec = document.getElementById('sec'); if (!sec) return;
+    // the real British voices (voice.js) play the recordings, so the list of the phone's own voices only confuses students
+    var vs = document.getElementById('voice'); if (vs && window.IFVoice && !vs.dataset.h) { vs.dataset.h = 1; var lb = vs.closest('label'); if (lb) lb.style.display = 'none'; }
     sec.querySelectorAll('button[disabled]').forEach(function (b) {
       if (!b.matches(SEL) || b.closest('.ifsa')) return;
       b.disabled = false; b.classList.add('lk'); b.setAttribute('aria-disabled', 'true'); b.style.cursor = '';

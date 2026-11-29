@@ -36,7 +36,7 @@
   // each listener can switch (saved on the device). A page can also choose per sentence: utterance.ifVoice = 'female' | 'male'.
   var pref = function () { try { var x = localStorage.getItem('ifVoice'); if (x === 'female' || x === 'male') return x; } catch (e) {} return kid() ? 'female' : 'male'; };
   window.IFVoice = { get: pref, set: function (x) { try { localStorage.setItem('ifVoice', x === 'male' ? 'male' : 'female'); } catch (e) {} }, toggle: function () { var n = pref() === 'male' ? 'female' : 'male'; window.IFVoice.set(n); return n; } };
-  var off = false, failedAt = -1e9;
+  var off = false, failedAt = -1e9, TESTP = /^\/a\/[a-z0-9-]*tests?\//.test(location.pathname);
   var player = new Audio(), current = null, queue = [];
   player.preload = 'auto';
   try { player.setAttribute('playsinline', ''); } catch (e) {}
@@ -82,7 +82,7 @@
     var r = +u.rate || 1;
     load(srcOf(u.text, gOf(u), u.lang)).then(function (url) {
       if (current !== u) return;
-      player.src = url; player.playbackRate = u.ifRate ? Math.max(.6, Math.min(2.2, +u.ifRate)) : r < 0.8 ? 0.85 : r > 1.3 ? 1.2 : 1;   // ifRate: an exact speed (the fast-speech game)
+      player.src = url; player.playbackRate = u.ifRate ? Math.max(.6, Math.min(2.2, +u.ifRate)) : TESTP ? Math.max(.8, Math.min(1.15, r < 0.9 ? r + 0.03 : r > 1 ? r : 1)) : r < 0.8 ? 0.85 : r > 1.3 ? 1.2 : 1;   // ifRate: an exact speed (the fast-speech game)
       try { player.preservesPitch = true; } catch (e) {}
       var p = player.play(); if (p && p.catch) p.catch(function (e) { if (current === u && e && e.name !== 'AbortError') fail(u, {}); });
       var n = queue[0]; if (n && real(n)) load(srcOf(n.text, gOf(n), n.lang)).catch(function () {});   // the next line, ready before it is needed
@@ -90,7 +90,14 @@
   }
   // A line could not be fetched (after one retry) or played. No key or the daily limit reached: the browser voice for the
   // rest of this visit. Anything else: only this line in the browser voice, then back to the real voice.
+  // Test pages report when the real voice could not be used (the student then hears the phone's own voice), once per visit.
+  var logged = {};
+  function vlog(kind, err) {
+    if (logged[kind] || !/^\/a\/[a-z0-9-]*(tests?|ielts[a-z-]*)\//.test(location.pathname)) return; logged[kind] = 1;
+    try { fetch('/api/tests/audiolog', { method: 'POST', credentials: 'same-origin', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kind: kind, page: location.pathname, mode: 'voice', err: String(err || '').slice(0, 60) }) }).catch(function () {}); } catch (x) {}
+  }
   function fail(u, e) {
+    vlog(e && e.hard ? 'voice-limit' : 'voice-fallback', e && (e.message || e.name));
     if (e.hard) { off = true; current = null; native.speak(u); var rest = queue.splice(0); rest.forEach(function (x) { native.speak(x); }); return; }
     var done = false, go = function () { if (done) return; done = true; if (current === u) next(); };
     try { u.addEventListener('end', go); u.addEventListener('error', go); } catch (e2) {}

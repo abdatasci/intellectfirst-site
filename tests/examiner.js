@@ -37,6 +37,7 @@
       '.ifexam .ifx-qc{display:block;margin:0 0 12px;padding:12px 14px;border-radius:14px;background:#ffffff14;border:1px solid #ffffff2e;text-align:left}.ifexam .ifx-qc small{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#9fb3e6;margin-bottom:4px}' +
       '.ifexam .ifx-qc .ifx-q{margin:0;font-size:20px}.ifexam .ifx-hear{all:unset;cursor:pointer;display:inline-block;margin-top:8px;font-size:14px;color:#9fd8ff;text-decoration:underline}' +
       '.ifexam .tr{min-height:64px;padding:10px 12px;border-radius:12px;background:#ffffff0d;border:1px solid #ffffff1f;color:#cfe0ff;font-size:15px;white-space:pre-wrap}' +
+      '.ifexam .ifx-lvl{height:10px;border-radius:6px;background:#ffffff1a;margin:8px 0 4px;overflow:hidden}.ifexam .ifx-lvl i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3ddc97,#c9a24a);transition:width .08s}.ifexam .ifx-lvh{margin:0 0 8px;font-size:13.5px;color:#9fb3e6;min-height:1em}.ifexam .ifx-lvh.warn{color:#ffcf6e;font-weight:700}' +
       '.ifexam textarea{width:100%;box-sizing:border-box;min-height:90px;border-radius:12px;border:1px solid #ffffff2a;background:#ffffff0d;color:#fff;font:inherit;padding:10px}' +
       '.ifexam .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}' +
       '.ifexam button{border:0;border-radius:99px;padding:10px 18px;font:600 15px system-ui,sans-serif;cursor:pointer}' +
@@ -100,18 +101,24 @@
         function ask(i) {
           if (i >= qs.length) return wrap();
           // SR: the browser hears speech itself (Chrome). REC: record and turn it into text on the server (Telegram mini-app, Safari).
-          var REC = !SR && canRec, q = qs[i], text = '', rec = null, t0 = 0, timer = null, speechStart = 0, mr = null, chunks = [], stream = null, busy = false;
-          frame(i, '<div class="ifx-qc"><small>Question ' + (i + 1) + ' of ' + qs.length + '</small><p class="ifx-q">' + esc(q) + '</p><button type="button" class="ifx-hear" id="ifx-hear">🔊 Hear it again</button></div>' + (SR || REC ? '<div class="tr" id="ifx-tr">…</div><textarea id="ifx-ta" placeholder="Type your answer" style="display:none"></textarea>' : '<textarea id="ifx-ta" placeholder="Type your answer"></textarea>') +
+          var REC = !SR && canRec, q = qs[i], text = '', rec = null, t0 = 0, timer = null, speechStart = 0, mr = null, chunks = [], stream = null, busy = false, typedMode = false, mt = null, r0 = 0;
+          frame(i, '<div class="ifx-qc"><small>Question ' + (i + 1) + ' of ' + qs.length + '</small><p class="ifx-q">' + esc(q) + '</p><button type="button" class="ifx-hear" id="ifx-hear">🔊 Hear it again</button></div>' + (SR || REC ? '<div class="tr" id="ifx-tr">…</div><div class="ifx-lvl" id="ifx-lvl" hidden><i></i></div><p class="ifx-lvh" id="ifx-lvh"></p><textarea id="ifx-ta" placeholder="Type your answer" style="display:none"></textarea>' : '<textarea id="ifx-ta" placeholder="Type your answer"></textarea>') +
             (SR || REC ? '<p style="margin:0 0 8px;color:#9fb3e6;font-size:13px">Not happy with your answer, or it was not heard? Press the microphone again. You can do it as many times as you need, more than twice if you want; each new answer is added to the last.</p>' : '') + '<div class="row">' + (SR || REC ? '<button class="mic" id="ifx-mic">🎙 Answer</button><span class="tm" id="ifx-tm"></span>' : '') + '<button class="nx" id="ifx-nx" ' + (SR || REC ? 'disabled' : '') + '>' + (i === qs.length - 1 ? 'Finish' : 'Next question') + '</button>' +
             (REC ? '<button class="sk" id="ifx-type">Type instead</button>' : '') + '</div>');
-          var nx = box.querySelector('#ifx-nx'), mic = box.querySelector('#ifx-mic'), tr = box.querySelector('#ifx-tr'), tm = box.querySelector('#ifx-tm'), ta = box.querySelector('#ifx-ta'), ty = box.querySelector('#ifx-type');
+          var nx = box.querySelector('#ifx-nx'), mic = box.querySelector('#ifx-mic'), tr = box.querySelector('#ifx-tr'), tm = box.querySelector('#ifx-tm'), ta = box.querySelector('#ifx-ta'), ty = box.querySelector('#ifx-type'), lvl = box.querySelector('#ifx-lvl'), lvh = box.querySelector('#ifx-lvh');
           say((i === 0 ? '' : ACK[i % ACK.length] + ' ') + q, g);
           var hear = box.querySelector('#ifx-hear'); if (hear) hear.onclick = function () { say(q, g); };
           function typing(msg) {
-            if (mic) mic.style.display = 'none'; if (ty) ty.style.display = 'none'; if (tm) tm.textContent = '';
+            typedMode = true; if (mic) mic.style.display = 'none'; if (ty) ty.style.display = 'none'; if (tm) tm.textContent = ''; if (lvh) lvh.textContent = '';
             if (tr) tr.textContent = msg || 'Type your answer below.';
             ta.style.display = ''; ta.value = text; ta.oninput = function () { nx.disabled = !ta.value.trim(); }; nx.disabled = !ta.value.trim(); try { ta.focus(); } catch (e) {}
           }
+          // what the AI heard is shown in a box the student can correct; the microphone adds more to it
+          function heard() {
+            tr.textContent = 'This is what I heard. Fix any wrong words, then press Next — or press the microphone to add more.';
+            ta.style.display = ''; ta.value = text; ta.oninput = function () { nx.disabled = !ta.value.trim(); }; nx.disabled = !ta.value.trim();
+          }
+          function cur() { return ta && ta.style.display !== 'none' ? ta.value.trim() : text; }
           if (ty) ty.onclick = function () { stop(); typing(); };
           function stop() {
             clearInterval(timer);
@@ -119,17 +126,26 @@
             if (mr && mr.state !== 'inactive') { try { mr.stop(); } catch (e) {} }
             if (mic) { mic.classList.remove('on'); mic.textContent = '🎙 Answer again'; }
           }
-          function send(blob) {
+          function send(blob, m, secs) {
             busy = true; nx.disabled = true; if (mic) mic.disabled = true; tr.textContent = 'Listening to your answer…';
+            var info = { mode: 'rec', secs: secs, bytes: blob.size, peak: m && m.peak };
             fetch('/api/stt', { method: 'POST', headers: { 'Content-Type': blob.type || 'audio/webm' }, body: blob })
               .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
               .then(function (d) {
                 var got = String(d.text || '').trim();
-                if (!got) { tr.textContent = 'I didn’t catch that. Press the microphone and try again, a bit louder.'; return; }
-                text = (text ? text + ' ' : '') + got; tr.textContent = text; nx.disabled = false;
+                if (!got) {
+                  var quiet = m && m.peak != null && m.loud < 400;
+                  alog(quiet ? 'quiet' : 'empty', info);
+                  tr.textContent = quiet ? 'I could hardly hear you. Hold the phone closer, speak louder, and press the microphone again — or press “Type instead”.'
+                    : 'I didn’t catch any words. Press the microphone and try again, a bit slower and louder — or press “Type instead”.';
+                  if (ta.style.display !== 'none') nx.disabled = !ta.value.trim();
+                  return;
+                }
+                info.words = got.split(/\s+/).length; alog('ok', info);
+                var base = cur(); text = (base ? base + ' ' : '') + got; heard();
               })
-              .catch(function () { typing('Sorry, I couldn’t hear the recording. Please type your answer.'); })
-              .then(function () { busy = false; if (mic) { mic.style.display = ''; mic.disabled = false; } });
+              .catch(function (e) { info.err = String(e); alog('stt-error', info); typing('Sorry, I couldn’t hear the recording. Please type your answer.'); })
+              .then(function () { busy = false; if (mic && !typedMode) { mic.style.display = ''; mic.disabled = false; } });
           }
           if (mic && REC) mic.onclick = function () {
             if (busy) return;
@@ -142,12 +158,12 @@
               mr.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
               mr.onstop = function () {
                 try { stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {}
-                var blob = new Blob(chunks, { type: (mr.mimeType || type || 'audio/webm').split(';')[0] });
-                if (blob.size > 800) send(blob); else tr.textContent = 'That was too short. Press the microphone and answer again.';
+                var blob = new Blob(chunks, { type: (mr.mimeType || type || 'audio/webm').split(';')[0] }), m = mt ? mt.stop() : null, secs = Math.round((Date.now() - r0) / 1000);
+                if (blob.size > 800) send(blob, m, secs); else { alog('short', { mode: 'rec', secs: secs, bytes: blob.size, peak: m && m.peak }); tr.textContent = 'That was too short. Press the microphone and answer again.'; }
               };
-              mr.start(); t0 = t0 || Date.now(); var r0 = Date.now(); mic.classList.add('on'); mic.textContent = '■ Stop'; tr.textContent = 'Recording… speak now, then press Stop.';
+              mr.start(); t0 = t0 || Date.now(); r0 = Date.now(); mt = meter(s, lvl, lvh); mic.classList.add('on'); mic.textContent = '■ Stop'; tr.textContent = 'Recording… speak now, then press Stop.';
               timer = setInterval(function () { var sec = Math.round((Date.now() - r0) / 1000); tm.textContent = sec + 's'; if (sec >= (opt.mins ? opt.mins * 60 + 30 : 120)) stop(); }, 500);
-            }).catch(function () { typing(IOS ? (TGW ? 'Telegram cannot use the microphone yet. On the iPhone: Settings → Telegram → turn on Microphone, then press the microphone again — or type your answer below.' : 'Allow the microphone: tap “aA” in the address bar → Website Settings → Microphone → Allow, then press the microphone again — or type your answer below.') : 'The microphone isn’t available here. Allow it in the browser, then press the microphone again — or type your answer below.'); if (mic) { mic.style.display = ''; mic.disabled = false; } });
+            }).catch(function (e) { alog('blocked', { mode: 'rec', err: e && e.name }); typing(IOS ? (TGW ? 'Telegram cannot use the microphone yet. On the iPhone: Settings → Telegram → turn on Microphone, then press the microphone again — or type your answer below.' : 'Allow the microphone: tap “aA” in the address bar → Website Settings → Microphone → Allow, then press the microphone again — or type your answer below.') : 'The microphone isn’t available here. Allow it in the browser, then press the microphone again — or type your answer below.'); if (mic) { mic.style.display = ''; mic.disabled = false; } });
           };
           if (mic && SR) mic.onclick = function () {
             if (mic.classList.contains('on')) return stop();
@@ -155,7 +171,7 @@
             rec = new SR(); rec.lang = 'en-GB'; rec.continuous = true; rec.interimResults = true;
             var base = text ? text + ' ' : '';
             rec.onresult = function (ev) { var fin = '', tmp = ''; for (var k = 0; k < ev.results.length; k++) { if (ev.results[k].isFinal) fin += ev.results[k][0].transcript + ' '; else tmp += ev.results[k][0].transcript; } text = (base + fin).trim(); tr.textContent = (text + ' ' + tmp).trim() || '…'; if (!speechStart) speechStart = Date.now(); nx.disabled = !(text || tmp); };
-            rec.onerror = function (e) { if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { if (canRec) { SR = null; stop(); answers.length = i; ask(i); return; } tr.textContent = 'The microphone is blocked. Allow it in the browser settings, or type your answer.'; } stop(); };
+            rec.onerror = function (e) { if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { alog('blocked', { mode: 'sr', err: e.error }); if (canRec) { SR = null; stop(); answers.length = i; ask(i); return; } tr.textContent = 'The microphone is blocked. Allow it in the browser settings, or type your answer.'; } stop(); };
             rec.onend = function () { if (mic.classList.contains('on')) { try { rec.start(); } catch (e) { stop(); } } };
             try { rec.start(); } catch (e) {}
             t0 = t0 || Date.now(); mic.classList.add('on'); mic.textContent = '■ Stop';
@@ -164,8 +180,8 @@
           nx.onclick = function () {
             if (busy) return;
             stop();
-            var typed = ta && ta.style.display !== 'none'; if (typed) text = ta.value.trim();
-            answers.push({ q: q, text: text, typed: typed, secs: t0 ? Math.round((Date.now() - t0) / 1000) : 0 });
+            text = cur();
+            answers.push({ q: q, text: text, typed: typedMode, secs: t0 ? Math.round((Date.now() - t0) / 1000) : 0 });
             ask(i + 1);
           };
         }
@@ -177,6 +193,42 @@
         intro();
       });
     });
+  }
+  /* Audio log (29 Nov 2026): every empty / too quiet / failed answer and a blocked microphone is reported, with no
+     names (a random id for this device, the phone and app type, the page, how long and how loud the recording was). */
+  function devId() { try { var d = localStorage.getItem('ifDev'); if (!d) { d = Math.random().toString(36).slice(2, 10); localStorage.setItem('ifDev', d); } return d; } catch (e) { return ''; } }
+  function alog(kind, x) {
+    try {
+      var b = { kind: kind, page: location.pathname, d: devId(), tg: !!(window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initData) };
+      for (var k in (x || {})) b[k] = x[k];
+      fetch('/api/tests/audiolog', { method: 'POST', credentials: 'same-origin', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b) }).catch(function () {});
+    } catch (e) {}
+  }
+  window.IFAudioLog = alog;
+  /* A live loudness bar while the student records. If almost nothing loud enough is heard after 3 seconds, it says so,
+     so the student moves closer or speaks up before the answer is sent (and lost as "I didn't catch that"). */
+  function meter(stream, bar, hint) {
+    var AC = window.AudioContext || window.webkitAudioContext, none = { stop: function () { if (bar) bar.hidden = true; return { peak: null, loud: 0 }; } };
+    if (!AC || !bar) return none;
+    try {
+      var ac = new AC(), an = ac.createAnalyser(); an.fftSize = 1024; ac.createMediaStreamSource(stream).connect(an);
+      if (ac.state === 'suspended' && ac.resume) ac.resume();
+      var buf = new Uint8Array(an.fftSize), peak = 0, loud = 0, t0 = Date.now(), last = t0, raf = 0, i = bar.querySelector('i'), warned = false;
+      bar.hidden = false; if (hint) { hint.textContent = ''; hint.className = 'ifx-lvh'; }
+      var tick = function () {
+        an.getByteTimeDomainData(buf); var sum = 0; for (var k = 0; k < buf.length; k++) { var v = (buf[k] - 128) / 128; sum += v * v; }
+        var lv = Math.min(1, Math.sqrt(sum / buf.length) * 5), now = Date.now(); if (i) i.style.width = Math.round(lv * 100) + '%';
+        peak = Math.max(peak, lv); if (lv > 0.12) loud += now - last; last = now;
+        if (hint && now - t0 > 3000) {
+          var quiet = loud < 400;
+          if (quiet && !warned) { warned = true; hint.className = 'ifx-lvh warn'; hint.textContent = '🔇 Too quiet: move the phone closer and speak louder.'; }
+          else if (!quiet && warned) { warned = false; hint.className = 'ifx-lvh'; hint.textContent = '✓ I can hear you.'; }
+        }
+        raf = requestAnimationFrame(tick);
+      };
+      tick();
+      return { stop: function () { cancelAnimationFrame(raf); try { ac.close(); } catch (e) {} bar.hidden = true; if (hint) { hint.textContent = ''; hint.className = 'ifx-lvh'; } return { peak: peak, loud: loud }; } };
+    } catch (e) { return none; }
   }
   window.IFExaminer = { run: run, level: lvOf };
 })();
