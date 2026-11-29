@@ -17,7 +17,11 @@ const VOICES = {
   am: process.env.ELEVENLABS_VOICE_MALE || 'onwK4e9ZLuTAKqWW03F9'           // Daniel — British English, news-presenter style
 };
 const LEGACY = { female: 'af', male: 'am', kid: 'kf', adult: 'am' };
-const MODEL = process.env.ELEVENLABS_MODEL || 'eleven_multilingual_v2';
+/* English: Flash v2.5 since 29 Nov 2026 (half the credits of Multilingual v2, nearly the same sound; the director chose it
+   because the Creator plan's 131,000 characters a month ran low). Lines already made with Multilingual v2 are still used:
+   OLD_MODEL is looked up first, so nothing already recorded is paid for twice. ELEVENLABS_MODEL_EN overrides. */
+const MODEL = process.env.ELEVENLABS_MODEL_EN || 'eleven_flash_v2_5';
+const OLD_MODEL = process.env.ELEVENLABS_MODEL || 'eleven_multilingual_v2';
 /* IF Lingo: Russian and Kazakh. Russian is in Multilingual v2; Kazakh is not, so it uses Eleven v3 (ElevenLabs
    language list, checked 22 Nov 2026). l = ru | kk. Optional: ELEVENLABS_MODEL_RU, ELEVENLABS_MODEL_KK, and a voice
    per language and gender (ELEVENLABS_VOICE_RU_FEMALE, …_RU_MALE, …_KK_FEMALE, …_KK_MALE); otherwise the adult voices. */
@@ -46,7 +50,7 @@ export default async (req) => {
   const url = new URL(req.url);
   if (url.pathname.endsWith('/status')) {
     const last = await V().get('last-error', { type: 'json' }).catch(() => null);
-    return Response.json({ ready: !!process.env.ELEVENLABS_API_KEY, model: MODEL, models: LANG_MODEL, lastError: last }, { headers: { 'Cache-Control': 'no-store' } });
+    return Response.json({ ready: !!process.env.ELEVENLABS_API_KEY, model: MODEL, oldModel: OLD_MODEL, models: LANG_MODEL, lastError: last }, { headers: { 'Cache-Control': 'no-store' } });
   }
   const text = String(url.searchParams.get('t') || '').replace(/\s+/g, ' ').trim();
   const v = url.searchParams.get('v') || '', kind = VOICES[v] ? v : LEGACY[v] || 'am';
@@ -55,7 +59,8 @@ export default async (req) => {
   const model = l ? LANG_MODEL[l] : MODEL, voice = l ? langVoice(l, kind) : VOICES[kind];
   const key = createHash('sha256').update(`${model}|${voice}|${l ? l + '|' : ''}${text}`).digest('hex');
   const store = V();
-  const have = await store.get('a/' + key, { type: 'arrayBuffer' }).catch(() => null);
+  let have = await store.get('a/' + key, { type: 'arrayBuffer' }).catch(() => null);
+  if (!have && !l && OLD_MODEL !== model) have = await store.get('a/' + createHash('sha256').update(`${OLD_MODEL}|${voice}|${text}`).digest('hex'), { type: 'arrayBuffer' }).catch(() => null);
   const range = req.headers.get('range');
   if (have) return audio(have, true, range);
 
