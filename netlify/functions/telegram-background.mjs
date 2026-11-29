@@ -5,7 +5,7 @@ import { S, getProfile, contextFor, reply, publicReply, allow, tgSecret, tgSend,
 import { handleReceipt, decideReceipt, cashInfo, cashClaim, mname } from '../lib/receipts.mjs';
 import { kaspiReady, kaspiTexts, kaspiInfo, createInvoice } from '../lib/kaspi.mjs';
 import { loadHomework, forClasses, isUpcoming } from '../lib/homework.mjs';
-import { isStaff, STAFF_KB, STAFF_HELP, staffHello, sendToday, staffCallback, ensureStaffKb, cancelReasonText, sendRegisterMenu, kbFor, helpFor, helloFor, isAdminP, sendSchoolDay, sendTodo, sendWeek, sendChanges, sendFilming } from '../lib/teachbot.mjs';
+import { isStaff, STAFF_KB, STAFF_HELP, staffHello, sendToday, staffCallback, ensureStaffKb, cancelReasonText, rescheduleText, startReschedule, sendRegisterMenu, kbFor, helpFor, helloFor, isAdminP, sendSchoolDay, sendTodo, sendWeek, sendChanges, sendFilming } from '../lib/teachbot.mjs';
 import { startCover, coverCallback } from '../lib/cover.mjs';
 import { startHomework, hwCallback, hwMessage } from '../lib/teachhw.mjs';
 import { startTask, ctCallback, ctMessage, ctAnswer, ctPollAnswer, studentTask, catchUp } from '../lib/classtask.mjs';
@@ -305,6 +305,8 @@ export default async (req) => {
     if (!isStaff(me) && await ctAnswer(chatId, m, lang)) return new Response('ok');
     if (m.photo || m.document) { tg('sendChatAction', { chat_id: chatId, action: 'typing' }).catch(() => {}); await handleReceipt({ chatId, uid, msg: m, lang }); return new Response('ok'); }
     if (isStaff(me) && await cancelReasonText(chatId, text)) return new Response('ok');
+    if (isStaff(me) && await rescheduleText(chatId, text)) return new Response('ok');
+    if (isStaff(me) && /^↪️? ?Reschedule|^\/reschedule\b/i.test(text)) { await startReschedule(chatId, me); return new Response('ok'); }
     if (isStaff(me) && /^🔁|^\/cover\b/i.test(text)) { await startCover(chatId, uid, me); return new Response('ok'); }
     if (isStaff(me) && (isAdminP(me) || me.smm)) {   // director, manager, SMM menus
       if (/^🏫|^\/school\b/i.test(text) && isAdminP(me)) { await sendSchoolDay(chatId, me); return new Response('ok'); }
