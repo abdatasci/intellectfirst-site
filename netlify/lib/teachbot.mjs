@@ -10,10 +10,10 @@ const S = () => getStore({ name: 'school', consistency: 'strong' });
 export const isStaff = p => !!p && (p.role === 'teacher' || p.role === 'admin');
 const canAll = p => p.role === 'admin' || !!p.manager;
 const APP_URL = (process.env.URL || 'https://intellectfirst.com').replace(/\/$/, '') + '/app/?tg=1';
-export const STAFF_KB = { keyboard: [[{ text: '🕑 Today\'s lessons' }, { text: '📋 Register' }], [{ text: '🎯 Class task' }, { text: '🧪 Send test' }], [{ text: '📝 Send homework' }, { text: '🔁 Cover a lesson' }], [{ text: '📅 Next lessons' }], [{ text: '📚 IF English' }, { text: '👤 My account' }, { text: '❓ Help' }]], resize_keyboard: true, is_persistent: true };
+export const STAFF_KB = { keyboard: [[{ text: '🕑 Today\'s lessons' }, { text: '📋 Register' }], [{ text: '🎯 Class task' }, { text: '🧪 Send test' }], [{ text: '📝 Send homework' }, { text: '🔁 Cover a lesson' }], [{ text: '📅 Next lessons' }, { text: '↪️ Reschedule a lesson' }], [{ text: '📚 IF English' }, { text: '👤 My account' }, { text: '❓ Help' }]], resize_keyboard: true, is_persistent: true };
 // Telegram keeps the old keyboard until the bot sends a new one: when the teacher menu changes, bump KBV and every
 // teacher gets the new keyboard (at once from the reminder job, or with their next message).
-export const KBV = '2026-11-22t';
+export const KBV = '2026-11-29r';
 // Three staff menus: teachers; the director and the manager (they teach too); the SMM (not a teacher)
 export const ADMIN_KB = { keyboard: [
   [{ text: '🏫 School today' }, { text: '📋 To-do' }],
@@ -21,7 +21,7 @@ export const ADMIN_KB = { keyboard: [
   [{ text: '🔁 Cover a lesson' }, { text: '💳 Payments due' }],
   [{ text: '📆 This week' }, { text: '🎯 Class task' }],
   [{ text: '📝 Send homework' }, { text: '🧪 Send test' }],
-  [{ text: '👤 Admin' }],
+  [{ text: '↪️ Reschedule a lesson' }, { text: '👤 Admin' }],
   [{ text: '📚 IF English' }, { text: '❓ Help' }]], resize_keyboard: true, is_persistent: true };
 export const SMM_KB = { keyboard: [
   [{ text: '🕑 Today at school' }, { text: '📆 This week' }],
@@ -29,7 +29,7 @@ export const SMM_KB = { keyboard: [
   [{ text: '👤 My account' }, { text: '❓ Help' }]], resize_keyboard: true, is_persistent: true };
 export const isAdminP = p => !!p && (p.role === 'admin' || !!p.manager);
 export const kbFor = p => p && p.smm && p.role !== 'admin' ? SMM_KB : isAdminP(p) ? ADMIN_KB : STAFF_KB;
-export const ADMIN_HELP = '🏫 Director / manager menu:\n• 🏫 School today — every lesson with its status: clocked in, late, not yet, register taken, cancelled, covered.\n• 📋 To-do — registers, make-up lessons, covers, receipts, payments and access requests waiting for you.\n• 🕑 My lessons — your own lessons with Clock in and Cancel.\n• 📋 Register — take or correct the register of any lesson today (yours, or for a teacher).\n• 🔁 Cover a lesson — arrange or confirm covers.\n• 💳 Payments due — overdue tuition and receipts to confirm.\n• 📆 This week — the timetable for the next 7 days.\n• 🎯 Class task and 📝 Send homework — as for teachers.\n• 🧪 Send test — an online test students do now (marked automatically), or a test date. Individual students are under 👤 Other (individual).\n• 👤 Admin — the full admin pages inside Telegram.\nYou also get a message for every cover, cancellation and late clock-in.';
+export const ADMIN_HELP = '🏫 Director / manager menu:\n• 🏫 School today — every lesson with its status: clocked in, late, not yet, register taken, cancelled, covered.\n• 📋 To-do — registers, make-up lessons, covers, receipts, payments and access requests waiting for you.\n• 🕑 My lessons — your own lessons with Clock in and Cancel.\n• 📋 Register — take or correct the register of any lesson today (yours, or for a teacher).\n• 🔁 Cover a lesson — arrange or confirm covers.\n• 💳 Payments due — overdue tuition and receipts to confirm.\n• 📆 This week — the timetable for the next 7 days.\n• 🎯 Class task and 📝 Send homework — as for teachers.\n• ↪️ Reschedule a lesson — move a lesson to another day or time; the students are told if you choose.\n• 🧪 Send test — an online test students do now (marked automatically), or a test date. Individual students are under 👤 Other (individual).\n• 👤 Admin — the full admin pages inside Telegram.\nYou also get a message for every cover, cancellation and late clock-in.';
 export const SMM_HELP = '🎬 SMM menu:\n• 🕑 Today at school — all lessons today: time, class, teacher, room.\n• 📆 This week — the next 7 days, to plan posts and shoots.\n• 🔔 Changes — cancellations, moved lessons and covers today and tomorrow.\n• 🎬 Filming plan — the best lessons to film today: groups with the most students, Young Learners, IELTS and new classes, with their rooms.\n• Every morning at 08:00 you get the day\'s lessons automatically, and a message whenever a lesson changes.';
 export const helpFor = p => p && p.smm && p.role !== 'admin' ? SMM_HELP : isAdminP(p) ? ADMIN_HELP + '\n\n' + STAFF_HELP : STAFF_HELP;
 export const helloFor = (p, n) => `Hi ${n}! 👋 You are connected to the IF Academy bot as ${p && p.smm && p.role !== 'admin' ? 'SMM' : p && p.teacherId === 't-abdoulie' ? 'director' : isAdminP(p) ? 'manager' : 'a teacher'}.\n\n` + helpFor(p);
@@ -41,7 +41,7 @@ export async function ensureStaffKb(chatId, who, force) {
   return true;
 }
 export const staffHello = n => `Hi ${n}! 👋 You are connected to the IF Academy bot as a teacher.\n\n` + STAFF_HELP;
-export const STAFF_HELP = '👩‍🏫 For teachers:\n• 🕑 Today\'s lessons — clock in (from 5 minutes before the start) and take the register with buttons.\n• 📋 Register — your lessons today: take or correct the register (it opens once you have clocked in).\n• Before each lesson I send you a reminder with a "✅ Clock in" button, and after it a "📋 Take register" button.\n• 🔁 Cover a lesson — can\'t teach a lesson? Choose it and ask a colleague (or all teachers). When someone accepts, the timetable changes and the admin is told.\n• 📚 IF English — the whole app inside Telegram, with Teach mode for the projector.\n• 👤 My account — your classes, registers, students\' results and (for the director and manager) Admin, inside Telegram.\n• 🎯 Class task — during the lesson, send a quiz (yours, or ✨ written by AI from a topic), a poll, a writing or a speaking task to the class. Students answer on their phones; your message shows who has answered and their scores, live.\n• 📝 Send homework — choose the class, homework or test, the date, then type the task (or send a photo of the worksheet). Every student in the class gets it at once, and it appears on the website.\n• 🧪 Send test — an online test students do now (marked automatically), or a test date. Individual students are under 👤 Other (individual).\n• Everything you press here is saved in the school system and shows on the admin pages straight away.\n• /stop disconnects this chat.';
+export const STAFF_HELP = '👩‍🏫 For teachers:\n• 🕑 Today\'s lessons — clock in (from 5 minutes before the start) and take the register with buttons.\n• 📋 Register — your lessons today: take or correct the register (it opens once you have clocked in).\n• Before each lesson I send you a reminder with a "✅ Clock in" button, and after it a "📋 Take register" button.\n• 🔁 Cover a lesson — can\'t teach a lesson? Choose it and ask a colleague (or all teachers). When someone accepts, the timetable changes and the admin is told.\n• 📚 IF English — the whole app inside Telegram, with Teach mode for the projector.\n• 👤 My account — your classes, registers, students\' results and (for the director and manager) Admin, inside Telegram.\n• 🎯 Class task — during the lesson, send a quiz (yours, or ✨ written by AI from a topic), a poll, a writing or a speaking task to the class. Students answer on their phones; your message shows who has answered and their scores, live.\n• 📝 Send homework — choose the class, homework or test, the date, then type the task (or send a photo of the worksheet). Every student in the class gets it at once, and it appears on the website.\n• ↪️ Reschedule a lesson — move a lesson to another day or time; the students are told if you choose.\n• 🧪 Send test — an online test students do now (marked automatically), or a test date. Individual students are under 👤 Other (individual).\n• Everything you press here is saved in the school system and shows on the admin pages straight away.\n• /stop disconnects this chat.';
 
 // the same marks as the website: absent = EA (excused), late cancellation = UA (charged). Nobody is marked in advance.
 const MARK = { '': '⬜', on: '✅', late: '⏰', exc: '❌', abs: '🟡' };
@@ -63,7 +63,7 @@ const mine = (p, l) => canAll(p) || (p.teacherId && p.teacherId === l.teacherId)
 /** Buttons for one lesson, by its state. */
 export function lessonButtons(l, e) {
   if (e?.cancelled) return [];
-  if (!e?.checkIn) return [[{ text: '✅ Clock in', callback_data: 'ci:' + l.key }, { text: '❌ Cancel lesson', callback_data: 'lx:' + l.key }]];
+  if (!e?.checkIn) return [[{ text: '✅ Clock in', callback_data: 'ci:' + l.key }, { text: '❌ Cancel lesson', callback_data: 'lx:' + l.key }], [{ text: '↪️ Reschedule', callback_data: 'mv:' + l.key }]];
   return [[{ text: e.takenAt ? '📋 Change register' : '📋 Take register', callback_data: 'ro:' + l.key }]];
 }
 function lessonLine(l, e, tName) {
@@ -155,6 +155,46 @@ export async function staffCallback(q, uid, p) {
     }
     return true;
   }
+  /* ↪️ Reschedule: mv:<key> → day (md:) → time (mt:, or typed) → tell the students? (mn:) → saved as a move in the timetable */
+  if (data.startsWith('mv:') || data.startsWith('md:') || data.startsWith('mt:') || data.startsWith('mn:') || data === 'mx') {
+    if (data === 'mx') { await S().delete(`bot/mv/${chatId}`).catch(() => {}); await answer(q, 'OK'); await edit(q, '👍 Nothing changed.'); return true; }
+    const st = data.startsWith('mv:') ? { key: data.slice(3) } : await S().get(`bot/mv/${chatId}`, { type: 'json' });
+    if (!st) { await answer(q, 'Expired. Press ↪️ Reschedule a lesson again.', true); return true; }
+    const f = await findLesson(st.key);
+    if (!f) { await answer(q, 'This lesson is not on the timetable any more.', true); return true; }
+    if (!mine(p, f.lesson)) { await answer(q, 'This is another teacher\'s lesson.', true); return true; }
+    const L0 = f.lesson, head = `↪️ Reschedule ${L0.label}\nNow: ${dmy(L0.date)} · ${L0.start}${L0.end ? '–' + L0.end : ''}`;
+    if (data.startsWith('mv:')) {
+      await S().setJSON(`bot/mv/${chatId}`, st); await answer(q, '');
+      const days = []; for (let i = 0; i < 14; i++) days.push(addD(today(), i));
+      const rows = []; for (let i = 0; i < days.length; i += 3) rows.push(days.slice(i, i + 3).map(d => ({ text: (d === L0.date ? '• ' : '') + dmy(d), callback_data: 'md:' + d })));
+      rows.push([{ text: '↩ Keep it as it is', callback_data: 'mx' }]);
+      await tgSend(chatId, `${head}\n\nWhich day?`, { reply_markup: { inline_keyboard: rows } });
+      return true;
+    }
+    if (data.startsWith('md:')) {
+      st.date = data.slice(3); st.awaiting = true; await S().setJSON(`bot/mv/${chatId}`, st); await answer(q, '');
+      const T = [...new Set([L0.start, '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '15:15', '16:00', '16:30', '16:50', '17:00', '18:00', '18:30', '19:00'])];
+      const rows = []; for (let i = 0; i < T.length; i += 4) rows.push(T.slice(i, i + 4).map(t => ({ text: (t === L0.start ? '• ' : '') + t, callback_data: 'mt:' + t })));
+      rows.push([{ text: '↩ Keep it as it is', callback_data: 'mx' }]);
+      await edit(q, `${head}\nNew day: ${dmy(st.date)}\n\nWhat time does it start? Tap one, or type it (e.g. 17:45).`, { inline_keyboard: rows });
+      return true;
+    }
+    if (data.startsWith('mt:')) { const r = await moveAsk(chatId, st, f, data.slice(3)); await answer(q, ''); await edit(q, r.text, r.kb); return true; }
+    // mn:yes / mn:no → save
+    const tell = data === 'mn:yes', len = L0.end ? mins(L0.end) - mins(L0.start) : 90, end = hhmm(mins(st.start) + len);
+    const CH = await loadChanges(), to = { date: st.date, start: st.start, end, note: '', by: p.name || '', at: new Date().toISOString() };
+    if (L0.kind === 'extra') { const x = (CH.extra || []).find(y => y.id === L0.extraId); if (x) Object.assign(x, { date: to.date, start: to.start, end: to.end }); }
+    else { const orig = L0.from || L0.key, [, od, os] = orig.split('|'); delete CH.cancel[orig]; if (to.date === od && to.start === os) delete CH.moves[orig]; else CH.moves[orig] = to; }
+    await saveChanges(CH); await S().delete(`bot/mv/${chatId}`).catch(() => {});
+    const was = `${dmy(L0.date)} ${L0.start}`, now2 = `${dmy(to.date)} ${to.start}–${to.end}`;
+    const told = tell ? await tellStudents(f.cls, { en: `↪️ Lesson moved: ${L0.label} — not ${was}, but ${now2}. See you then!`, ru: `↪️ Урок перенесён: ${L0.label} — не ${was}, а ${now2}. До встречи!` }) : 0;
+    const { tellAdmins } = await import('./cover.mjs');
+    await tellAdmins(`↪️ Lesson moved by ${p.name || 'a teacher'}: ${L0.label}\n${was} → ${now2}${tell ? '' : '\nStudents were not told.'}`, null, uid);
+    await answer(q, 'Moved ✓');
+    await edit(q, `✅ Moved: ${L0.label}\n${was} → ${now2}\n\n${tell ? `Students told: ${told}.` : 'Students were not told.'}\nThe timetable, reminders and the website show the new time now.`);
+    return true;
+  }
   /* ❌ Cancel a lesson from the bot: lx:<key> → reason → saved in the timetable (the website, reminders and the admins follow) */
   if (data.startsWith('lx:')) {
     const f = await findLesson(data.slice(3));
@@ -209,6 +249,35 @@ export async function staffCallback(q, uid, p) {
     return true;
   }
   return false;
+}
+const dmy = d => `${['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][new Date(d + 'T00:00:00Z').getUTCDay()]} ${d.slice(8)}.${d.slice(5, 7)}`;
+const addD = (d, n) => { const x = new Date(d + 'T00:00:00Z'); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
+const mins = t => +t.slice(0, 2) * 60 + +t.slice(3, 5), hhmm = m => String(Math.floor(m / 60) % 24).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+/** The chosen time: check the teacher's other lessons that day, then ask whether to tell the students. */
+async function moveAsk(chatId, st, f, t) {
+  st.start = t; st.awaiting = false; await S().setJSON(`bot/mv/${chatId}`, st);
+  const L0 = f.lesson, len = L0.end ? mins(L0.end) - mins(L0.start) : 90, a = mins(t), b = a + len;
+  const clash = lessonsOn(await doc('classes'), st.date, await loadChanges()).filter(x => x.key !== L0.key && !x.cancelled && !x.movedTo && x.teacherId === L0.teacherId && x.start && mins(x.start) < b && (x.end ? mins(x.end) : mins(x.start) + 90) > a);
+  const warn = clash.length ? `\n⚠️ Clash: ${clash.map(x => `${x.label} ${x.start}–${x.end}`).join(', ')} — same teacher, same time.` : '';
+  return { text: `↪️ Reschedule ${L0.label}\n${dmy(L0.date)} ${L0.start} → ${dmy(st.date)} ${t}–${hhmm(b)}${warn}\n\nTell the students?`, kb: { inline_keyboard: [[{ text: '📣 Yes, move it and tell them', callback_data: 'mn:yes' }], [{ text: '🤫 Move it, don\'t tell them', callback_data: 'mn:no' }], [{ text: '↩ Keep it as it is', callback_data: 'mx' }]] } };
+}
+/** A typed start time after choosing the day. Returns true if the message was used. */
+export async function rescheduleText(chatId, text) {
+  const st = await S().get(`bot/mv/${chatId}`, { type: 'json' });
+  const m = String(text || '').trim().match(/^(\d{1,2})[:.](\d{2})$/);
+  if (!st || !st.awaiting || !st.date || !m || +m[1] > 23 || +m[2] > 59) return false;
+  const f = await findLesson(st.key); if (!f) return false;
+  const r = await moveAsk(chatId, st, f, String(+m[1]).padStart(2, '0') + ':' + m[2]);
+  await tgSend(chatId, r.text, { reply_markup: r.kb });
+  return true;
+}
+/** "↪️ Reschedule a lesson": the lessons of the next 7 days to choose from (teachers: their own; director/manager: all). */
+export async function startReschedule(chatId, p) {
+  const classes = canAll(p) ? hidePrivate(await doc('classes'), p) : (await doc('classes')).filter(c => p.teacherId && c.teacherId === p.teacherId);
+  const CH = await loadChanges(), now = Date.now(), list = [];
+  for (let i = 0; i < 8 && list.length < 24; i++) for (const l of lessonsOn(classes, addD(today(), i), CH)) if (!l.cancelled && !l.movedTo && Date.parse(l.at) > now - 3600e3 && list.length < 24) list.push(l);
+  if (!list.length) return tgSend(chatId, 'No lessons in the next 7 days to reschedule.', { reply_markup: kbFor(p) });
+  return tgSend(chatId, '↪️ Which lesson do you want to move?', { reply_markup: { inline_keyboard: [...list.map(l => [{ text: `${dmy(l.date)} ${l.start} · ${l.label}`.slice(0, 60), callback_data: 'mv:' + l.key }]), [{ text: '↩ Close', callback_data: 'mx' }]] } });
 }
 /** The typed reason for a cancellation (after "✍️ Write the reason…"). Returns true if the message was used. */
 export async function cancelReasonText(chatId, text) {
