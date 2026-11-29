@@ -145,15 +145,17 @@ IFX.course({
   var k = IFX.k;
   IFX.make('kk-a1', [
     { id: 'u0', t: 'Әліпби. The alphabet', topic: 'Alphabet',
-      v: ['Words you already know', `
-такси | noun | taxi | Бұл такси. | | tak-SEE | This is a taxi.
-банк | noun | bank | Банк қайда? | | bank | Where is the bank?
-парк | noun | park | Бұл парк. | | park | This is a park.
-кафе | noun | café | Кафе осында. | | ka-FE | The café is here.
-студент | noun | student | Том студент. | | stoo-DENT | Tom is a student.
-паспорт | noun | passport | Бұл паспорт. | | PAS-port | This is a passport.
-футбол | noun | football | Мен футболды жақсы көремін. | | foot-BOL | I love football.
-компьютер | noun | computer | Бұл жаңа компьютер. | | kom-PYOO-ter | This is a new computer.`],
+      // Director, 29 Nov 2026: the first words were international ones (такси, банк, парк…) and felt like Russian.
+      // Now eight everyday Kazakh words, each with one of the letters Russian does not have.
+      v: ['First Kazakh words: the new letters', `
+әріп | noun | letter of the alphabet (letter Ә) | Бұл қандай әріп? | | a-RIP | Which letter is this?
+ағылшын | adjective | English (letter Ғ) | Том — ағылшын. | | a-ghyl-SHYN | Tom is English.
+қазақ | adjective | Kazakh (letter Қ) | Айгүл — қазақ. | | ka-ZAK | Aigul is Kazakh.
+сіңлі | noun | younger sister of a girl (letters Ң, І) | Бұл менің сіңлім. | | sing-LI | This is my younger sister.
+сөйлем | noun | sentence (letter Ө) | Бұл қысқа сөйлем. | | soy-LEM | This is a short sentence.
+ұйқы | noun | sleep (letter Ұ) | Менің ұйқым келеді. | | ooy-KY | I am sleepy.
+гүл | noun | flower (letter Ү) | Бұл әдемі гүл. | | gool | This is a beautiful flower.
+қағаз | noun | paper (letters Қ, Ғ) | Маған қағаз беріңізші. | | ka-GHAZ | Give me some paper, please.`],
       g: ['42 letters: the Russian 33 and nine more', '<p>Kazakh is written with <b>42 letters</b>: the 33 letters of the Russian alphabet and <b>nine</b> more.</p><table><tr><th>Letter</th><th>Sound</th><th>Example</th></tr><tr><td><b>Ә ә</b></td><td>a, as in “cat”</td><td>әке (father)</td></tr><tr><td><b>Ғ ғ</b></td><td>a soft g, deep in the throat</td><td>аға (older brother)</td></tr><tr><td><b>Қ қ</b></td><td>a deep k, far back in the mouth</td><td>қала (city)</td></tr><tr><td><b>Ң ң</b></td><td>ng, as in “sing”</td><td>жаңа (new)</td></tr><tr><td><b>Ө ө</b></td><td>like “ur” in “burn”</td><td>көше (street)</td></tr><tr><td><b>Ұ ұ</b></td><td>a short oo, as in “put”</td><td>ұл (son)</td></tr><tr><td><b>Ү ү</b></td><td>oo said with the lips forward</td><td>үй (house)</td></tr><tr><td><b>Һ һ</b></td><td>h</td><td>қаһарман (hero)</td></tr><tr><td><b>І і</b></td><td>a short i, as in “bit”</td><td>бір (one)</td></tr></table><p>The other letters, in three groups:</p><ul><li><b>Friends</b> (as in English): А · Е · К · М · О · Т</li><li><b>False friends</b>: В = v · Н = n · Р = r · С = s · У = oo or w · Х = kh</li><li><b>New shapes</b>: Б b · Г g · Д d · Ж zh · З z · И ee · Й y · Л l · П p · Ф f · Ш sh · Ы a short hard “i”</li></ul><p>The stress is usually on the <b>last</b> part of the word: са-ЛЕМ, рақ-МЕТ.</p>', [
         k.mc('Which sound is Қ?', ['a deep k, far back in the mouth', 'sh', 'ch'], 0),
         k.mc('Which sound is Ң?', ['ng, as in “sing”', 'n', 'g'], 0),
@@ -161,8 +163,8 @@ IFX.course({
         k.mc('Which sound is Ш?', ['sh', 's', 'w'], 0),
         k.mc('Which sound is Р?', ['p', 'r', 'd'], 1),
         k.tf('Kazakh uses nine letters that Russian does not have.', true)]],
-      r: ['Read the signs', 'ТАКСИ\n\nБАНК\n\nМЕЙРАМХАНА\n\nДӘРІХАНА\n\nДҮКЕН\n\nӘУЕЖАЙ\n\nӘЖЕТХАНА\n\n(мейрамхана = restaurant · дәріхана = pharmacy · дүкен = shop · әуежай = airport · әжетхана = toilet)', [
-        k.mc('Where do you buy medicine?', ['ДӘРІХАНА', 'БАНК', 'ТАКСИ'], 0), k.mc('ДҮКЕН is…', ['a shop', 'a station', 'a road'], 0), k.mc('Which sign takes you to a plane?', ['ӘУЕЖАЙ', 'ӘЖЕТХАНА', 'МЕЙРАМХАНА'], 0)]] },
+      r: ['Read the signs', 'АЯЛДАМА\n\nШЫҒУ\n\nМЕЙРАМХАНА\n\nДӘРІХАНА\n\nДҮКЕН\n\nӘУЕЖАЙ\n\nӘЖЕТХАНА\n\n(аялдама = bus stop · шығу = exit · мейрамхана = restaurant · дәріхана = pharmacy · дүкен = shop · әуежай = airport · әжетхана = toilet)', [
+        k.mc('Where do you buy medicine?', ['ДӘРІХАНА', 'АЯЛДАМА', 'ШЫҒУ'], 0), k.mc('Where do you wait for the bus?', ['АЯЛДАМА', 'ДҮКЕН', 'ӘЖЕТХАНА'], 0), k.mc('ДҮКЕН is…', ['a shop', 'a station', 'a road'], 0), k.mc('Which sign takes you to a plane?', ['ӘУЕЖАЙ', 'ӘЖЕТХАНА', 'МЕЙРАМХАНА'], 0)]] },
 
     { id: 'u9', t: 'Сағат неше? Days and time', topic: 'Time',
       v: ['Days of the week', `
