@@ -21,17 +21,28 @@ export async function ensureMonthRows(month, { dry = false } = {}) {
     const { paymentsAhead } = await import('./paysoon.mjs'), t = today(), days = Math.max(7, Math.round((Date.parse(lastDay(month)) - Date.parse(t)) / 864e5));
     for (const it of await paymentsAhead(Math.min(days, 60))) if (it.date.slice(0, 7) === month) for (const x of it.names) if (x.id && !dueIn[x.id]) dueIn[x.id] = it.date;
   } catch (e) { console.error('month rows: due dates', e.message); }
+  // each group's usual fee: the most common full fee (a multiple of 5 000) in its members' latest rows
+  const groupFee = {}, cnt = {};
+  for (const [sid, s] of Object.entries(St)) {
+    if (!s || !s.g) continue;
+    for (let i = 0; i <= 3; i++) { const r = ((P[addM(month, -i)] || {}).rows || {})[sid]; if (r && +r.due > 0 && !(+r.due % 5000)) { const c = (cnt[s.g] ||= {}); c[r.due] = (c[r.due] || 0) + 1; break; } }
+  }
+  for (const [g, c] of Object.entries(cnt)) groupFee[g] = +Object.entries(c).sort((a, b) => b[1] - a[1])[0][0];
   const added = [];
   for (const [sid, s] of Object.entries(St)) {
     if (!s || s.st !== 'active' || s.nofee || doc.rows[sid]) continue;
     let base = null, bm = null;
     for (let i = 1; i <= 12 && !base; i++) { const m = addM(month, -i), r = ((P[m] || {}).rows || {})[sid]; if (r && +r.due > 0) { base = r; bm = m; } }
-    if (!base) continue;   // no fee known yet (a new student): the first row is entered by hand
+    let note = '';
+    if (!base) {   // no fee of their own yet: the group's usual fee (individual lessons are priced one by one: entered by hand)
+      const g = s.g; if (!g || /^ind/.test(g) || !groupFee[g]) continue;
+      base = { due: groupFee[g] }; note = 'Fee from the group — check';
+    } else if (+base.due % 5000) note = 'Fee copied from a part month — check';   // e.g. 48 500 for a late start
     const perm = /permanent/i.test(base.note || '') ? +base.disc || 0 : 0;
     let dd = dueIn[sid] || '';
     if (!dd && base.dd && bm) { const [y, mo, d] = base.dd.split('-').map(Number), gap = (+month.slice(0, 4) - y) * 12 + (+month.slice(5, 7) - mo); if (gap >= 1 && gap <= 2) { const x = new Date(Date.UTC(y, mo - 1 + gap, Math.min(d, 28))); dd = x.toISOString().slice(0, 10); } }
-    doc.rows[sid] = { d: '', ...(dd ? { dd } : {}), disc: perm, due: +base.due || 0, m: '', note: perm ? 'Permanent discount' : '', paid: 0, s: 'Pending' };
-    added.push({ sid, n: s.n, due: +base.due || 0, disc: perm, dd });
+    doc.rows[sid] = { d: '', ...(dd ? { dd } : {}), disc: perm, due: +base.due || 0, m: '', note: [perm ? 'Permanent discount' : '', note].filter(Boolean).join(' · '), paid: 0, s: 'Pending' };
+    added.push({ sid, n: s.n, due: +base.due || 0, disc: perm, dd, note });
   }
   if (added.length && !dry) {
     P[month] = doc; await A().setJSON('c/payments', P);
