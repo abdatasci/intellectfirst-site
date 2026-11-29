@@ -22,8 +22,9 @@ import C1 from '../lib/ef/ef-c1.json';
 import C2 from '../lib/ef/ef-c2.json';
 import CVI from '../lib/ef/cvi-ielts.json';
 import PET from '../lib/ef/pet.json';
+import KET from '../lib/ef/ket.json';
 
-const DATA = { 'ef-a0': A0, 'ef-a1': A1, 'ef-a2': A2, 'ef-b1': B1, 'ef-b1p': B1P, 'ef-b2': B2, 'ef-c1': C1, 'ef-c2': C2, 'cvi-ielts': CVI, pet: PET };
+const DATA = { 'ef-a0': A0, 'ef-a1': A1, 'ef-a2': A2, 'ef-b1': B1, 'ef-b1p': B1P, 'ef-b2': B2, 'ef-c1': C1, 'ef-c2': C2, 'cvi-ielts': CVI, pet: PET, ket: KET };
 const U = () => getStore({ name: 'ielts', consistency: 'strong' });
 const json = (d, s = 200) => Response.json(d, { status: s, headers: { 'Cache-Control': 'no-store' } });
 const fail = (s, error) => json({ error }, s);
