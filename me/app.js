@@ -1074,8 +1074,75 @@
     mountDeck(d, key, { start: +(lsGet('ifc:pos:' + id) || 1) });
   }
   function stageHtml(d) {
-    return '<div class="pstage" id="pst"><canvas id="pc" width="' + d.w + '" height="' + d.h + '"></canvas><button class="pnav l" id="pp" aria-label="Previous">‹</button><button class="pnav r" id="pn" aria-label="Next">›</button><div class="pcount" id="pk"></div></div>' +
+    return '<div class="pstage" id="pst"><div class="pcw"><canvas id="pc" width="' + d.w + '" height="' + d.h + '"></canvas><canvas id="pdr" width="' + d.w + '" height="' + d.h + '"></canvas></div><button class="pnav l" id="pp" aria-label="Previous">‹</button><button class="pnav r" id="pn" aria-label="Next">›</button><div class="pcount" id="pk"></div></div>' +
       '<div class="pgrid" id="pgd" hidden>' + Array.from({ length: d.slides }, function (_, i) { return '<button data-go="' + (i + 1) + '">' + (i + 1) + '</button>'; }).join('') + '</div>';
+  }
+  /* Pen and whiteboard on the slides (director, 29 Nov 2026): a toolbar on the slide with full screen, pen, highlighter,
+     eraser, colours, clear and a blank whiteboard. What is drawn stays with its slide while the teacher moves around
+     the lesson (kept only on this screen, not saved, not sent to students). Keys: P pen, H highlighter, E eraser,
+     B whiteboard, C clear, Esc back to clicking through the slides. */
+  function inkLayer(d, pst, fsEl, cur) {
+    var dr = document.getElementById('pdr'), cv = document.getElementById('pc'); if (!dr || !pst) return null;
+    var g = dr.getContext('2d'), pages = {}, tool = '', col = '#d62828', drawing = null, me = { page: 0, board: false };
+    var COLS = [['#d62828', 'Red'], ['#0b1f3a', 'Navy'], ['#1f8a4c', 'Green'], ['#1f6feb', 'Blue'], ['#c9a24a', 'Gold']], U = d.w / 1440;
+    var bar = document.createElement('div'); bar.className = 'ptools';
+    bar.innerHTML = '<button data-t="fs" title="Full screen (F)">⛶</button><span class="psep"></span>' +
+      '<button data-t="pen" title="Pen (P)">✏️</button><button data-t="hl" title="Highlighter (H)">🖍️</button><button data-t="er" title="Eraser (E)">🧽</button>' +
+      COLS.map(function (c) { return '<button class="pcol" data-c="' + c[0] + '" title="' + c[1] + '" style="--c:' + c[0] + '"></button>'; }).join('') +
+      '<button data-t="clr" title="Clear this page (C)">🗑</button><span class="psep"></span><button data-t="board" title="Whiteboard (B)">⬜ Board</button>';
+    pst.appendChild(bar);
+    function key() { return me.board ? 'board' : String(me.page); }
+    function list() { return pages[key()] || (pages[key()] = []); }
+    function stroke(st) {
+      var p = st.pts; if (!p.length) return;
+      g.save(); g.lineCap = 'round'; g.lineJoin = 'round';
+      g.globalCompositeOperation = st.t === 'er' ? 'destination-out' : 'source-over';
+      g.globalAlpha = st.t === 'hl' ? 0.32 : 1; g.strokeStyle = st.c; g.lineWidth = st.w;
+      g.beginPath(); g.moveTo(p[0][0], p[0][1]); for (var i = 1; i < p.length; i++) g.lineTo(p[i][0], p[i][1]); if (p.length === 1) g.lineTo(p[0][0] + 0.1, p[0][1]);
+      g.stroke(); g.restore();
+    }
+    function redraw() {
+      g.clearRect(0, 0, d.w, d.h);
+      if (me.board) { g.fillStyle = '#fbfaf6'; g.fillRect(0, 0, d.w, d.h); g.strokeStyle = 'rgba(11,31,58,.06)'; g.lineWidth = 2 * U; for (var y = 60 * U; y < d.h; y += 60 * U) { g.beginPath(); g.moveTo(0, y); g.lineTo(d.w, y); g.stroke(); } }
+      list().forEach(stroke);
+    }
+    function ui() {
+      pst.classList.toggle('inking', !!tool); pst.classList.toggle('boarding', me.board);
+      bar.querySelectorAll('[data-t]').forEach(function (b) { b.classList.toggle('on', b.dataset.t === tool || (b.dataset.t === 'board' && me.board)); });
+    }
+    function setTool(t) { tool = tool === t ? '' : t; ui(); }   // the same button again: back to clicking through the slides
+    function setBoard(on) { me.board = on; if (on && !tool) tool = 'pen'; if (!on) me.page = cur(); ui(); redraw(); }
+    function pos(e) { var r = dr.getBoundingClientRect(); return [(e.clientX - r.left) * d.w / r.width, (e.clientY - r.top) * d.h / r.height]; }
+    dr.addEventListener('pointerdown', function (e) {
+      if (!tool) return; e.preventDefault(); dr.setPointerCapture(e.pointerId);
+      drawing = { t: tool, c: tool === 'er' ? '#000' : col, w: (tool === 'hl' ? 30 : tool === 'er' ? 46 : 7) * U, pts: [pos(e)] };
+      list().push(drawing); redraw();
+    });
+    dr.addEventListener('pointermove', function (e) { if (!drawing) return; drawing.pts.push(pos(e)); stroke({ t: drawing.t, c: drawing.c, w: drawing.w, pts: drawing.pts.slice(-2) }); });
+    ['pointerup', 'pointercancel'].forEach(function (ev) { dr.addEventListener(ev, function () { if (drawing) { drawing = null; redraw(); } }); });
+    function fs() { if (document.fullscreenElement || document.webkitFullscreenElement) (document.exitFullscreen || document.webkitExitFullscreen).call(document); else (fsEl.requestFullscreen || fsEl.webkitRequestFullscreen).call(fsEl); }
+    bar.onclick = function (e) {
+      var b = e.target.closest('button'); if (!b) return; e.stopPropagation();
+      if (b.dataset.c) { col = b.dataset.c; bar.querySelectorAll('.pcol').forEach(function (x) { x.classList.toggle('on', x === b); }); if (!tool || tool === 'er') setTool('pen'); return; }
+      var t = b.dataset.t;
+      if (t === 'fs') return fs();
+      if (t === 'clr') { pages[key()] = []; return redraw(); }
+      if (t === 'board') return setBoard(!me.board);
+      setTool(t);
+    };
+    bar.querySelector('.pcol').classList.add('on');
+    me.go = function (i) { me.page = i; redraw(); };
+    me.key = function (e) {
+      var k = e.key.toLowerCase();
+      if (e.key === 'Escape' && (tool || me.board)) { tool = ''; if (me.board) setBoard(false); else ui(); return true; }
+      if (e.metaKey || e.ctrlKey || e.altKey) return false;
+      if (k === 'p') { setTool('pen'); return true; } if (k === 'h') { setTool('hl'); return true; } if (k === 'e') { setTool('er'); return true; }
+      if (k === 'b') { setBoard(!me.board); return true; } if (k === 'c') { pages[key()] = []; redraw(); return true; }
+      if (me.board && /^(arrow|page|home|end| |enter|backspace)/i.test(e.key)) { setBoard(false); }
+      return false;
+    };
+    me.go(cur());
+    return me;
   }
   /** Draws a slide deck into #pc (with click animations). opts.start: first slide; opts.onMove(n, s): after every move;
       opts.follow: no controls of its own (a student in a live lesson) — the page calls .set(n, s). Returns { set, stop }. */
@@ -1158,7 +1225,8 @@
       if (s > 0) { var i = n, k = s - 1; queue(async function () { await compose(i, k); s = k; moved(); await present(0); }); }
       else if (n > 1) show(n - 1, true, false);
     }
-    function moved() { var pk = document.getElementById('pk'); if (pk) pk.textContent = n + ' / ' + d.slides; if (opts.onMove) opts.onMove(n, s); }
+    function moved() { var pk = document.getElementById('pk'); if (pk) pk.textContent = n + ' / ' + d.slides; if (ink && ink.page !== n && !ink.board) ink.go(n); if (opts.onMove) opts.onMove(n, s); }
+    var ink = null;
     /* a student in a live lesson: go straight to the teacher's slide and click */
     function set(i, k) {
       i = Math.min(Math.max(1, i | 0), d.slides);
@@ -1185,8 +1253,10 @@
     $('#pgd').onclick = function (e) { var b = e.target.closest('[data-go]'); if (b) { $('#pgd').hidden = true; show(+b.dataset.go); } };
     var stage = $('#pres') || $('#pst');
     if ($('#pf') && !opts.noFs) $('#pf').onclick = function () { if (document.fullscreenElement) document.exitFullscreen(); else (stage.requestFullscreen || stage.webkitRequestFullscreen).call(stage); };
+    ink = inkLayer(d, $('#pst'), stage, function () { return n; });
     document.onkeydown = function (e) {
       if (!document.getElementById('pc') || /input|textarea/i.test(e.target.tagName)) return;
+      if (ink && ink.key(e)) return;
       if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].indexOf(e.key) >= 0) { e.preventDefault(); fwd(); }
       else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].indexOf(e.key) >= 0) { e.preventDefault(); back(); }
       else if (e.key === 'Home') show(1); else if (e.key === 'End') show(d.slides);
