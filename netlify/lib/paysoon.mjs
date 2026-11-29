@@ -48,6 +48,8 @@ export async function paymentsAhead(days = 7) {
       if (own) {   // late joiner: own lessons (P/UA) since their own start
         const mk = (Att[g] || {})[id] || {}, n = Object.keys(mk).filter(d => d >= own && held(d) && (mk[d] === 'P' || mk[d] === 'UA')).length;
         const d = own > today ? null : next(n);
+        // a payment row due on the group's date (e.g. a student joining who pays with the group) puts them with the group
+        if ((!d || d > end) && gDue && gDue <= end) { const r = row(id, gDue); if (r && r.dd === gDue) { regular.push([id, s]); continue; } }
         if (d && d <= end && at(id, s, d).gs.includes(g)) items.push({ date: d, group: gr.n || cls.label, names: [{ id, n: s.n, paid: paidFor(id, d), amt: owed(id, d) }], own: `${n % size || (n ? size : 0)}/${size}` });
       } else regular.push([id, s]);
     }
