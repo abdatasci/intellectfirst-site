@@ -1,0 +1,153 @@
+// "✏️ Record a payment" in the staff bot (director and manager): pick a student from who owes now or this week (or any
+// student by group), see what is owed for the month, tap how it was paid (Kaspi, invoice, cash, card) for the full amount
+// or type another amount. Saved in IF Admin payments like a payment entered on the website, which stops the reminders.
+// A saved payment can be undone from the same message.
+//   callbacks: py (start) · pg (groups) · pG:<gid> · pa:<sid>:<YYYY-MM> · pm:<sid>:<YYYY-MM>:<method>[:<amount>]
+//              po:<sid>:<YYYY-MM> (type an amount) · pu (undo the last one) · px (close)
+//   state:     school store bot/pay/<chatId> {sid, month, awaiting}, bot/payundo/<chatId> {sid, month, prev}
+import { getStore } from '@netlify/blobs';
+import { tg, tgSend, money } from './bot-core.mjs';
+import { run } from './ifadmin-ai.mjs';
+
+const S = () => getStore({ name: 'school', consistency: 'strong' });
+const A = () => getStore({ name: 'ifadmin', consistency: 'strong' });
+const coll = async c => (await A().get('c/' + c, { type: 'json' })) || {};
+const today = () => new Date(Date.now() + 5 * 3600e3).toISOString().slice(0, 10);   // Kostanay
+const addM = (m, n) => { const d = new Date(Date.UTC(+m.slice(0, 4), +m.slice(5, 7) - 1 + n, 1)); return d.toISOString().slice(0, 7); };
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const mn = m => MON[+m.slice(5, 7) - 1] + ' ' + m.slice(0, 4);
+const METHOD = { K: 'Kaspi Transfer', I: 'Kaspi Invoice', C: 'Cash', D: 'Card' };
+const ICON = { K: '📲 Kaspi transfer', I: '🧾 Kaspi invoice', C: '💵 Cash', D: '💳 Card' };
+const answer = (q, text, alert) => tg('answerCallbackQuery', { callback_query_id: q.id, text, show_alert: !!alert }).catch(() => {});
+const edit = (q, text, markup) => q.message && tg('editMessageText', { chat_id: q.message.chat.id, message_id: q.message.message_id, text, reply_markup: markup || { inline_keyboard: [] } }).catch(() => {});
+const groupsOf = s => (s.gs && s.gs.length ? s.gs : [s.g]).filter(Boolean);
+const owedOf = r => r ? Math.max(0, (+r.due || 0) - (+r.disc || 0) - (+r.paid || 0)) : 0;
+
+export const PAY_BUTTON = [{ text: '✏️ Record a payment', callback_data: 'py' }];
+export const isPayData = d => /^(py$|pg$|pG:|pa:|pm:|po:|pu$|px$)/.test(String(d || ''));
+
+/** The month to record for a student: the earliest month (last 2 and next 1) with something still owed, else this month. */
+function monthFor(P, sid) {
+  const m0 = today().slice(0, 7);
+  for (const m of [addM(m0, -1), m0, addM(m0, 1)]) { const r = ((P[m] || {}).rows || {})[sid]; if (r && owedOf(r) > 0 && (!r.dd || r.dd <= addM(m0, 1) + '-31')) return m; }
+  return m0;
+}
+
+/** Who owes now (this and last month, due date passed or none) and who pays in the next 7 days. */
+async function candidates() {
+  const [St, P] = await Promise.all([coll('students'), coll('payments')]), t = today(), m0 = t.slice(0, 7), out = new Map();
+  for (const m of [addM(m0, -1), m0, addM(m0, 1)]) for (const [sid, r] of Object.entries((P[m] || {}).rows || {})) {
+    const s = St[sid]; if (!s || s.st !== 'active' || s.nofee || owedOf(r) <= 0 || out.has(sid)) continue;
+    const when = r.dd || (m <= m0 ? m + '-01' : null); if (!when) continue;
+    const days = Math.round((Date.parse(when) - Date.parse(t)) / 864e5); if (days > 7) continue;
+    out.set(sid, { sid, month: m, n: s.n, amt: owedOf(r), when, late: days < 0 });
+  }
+  try {   // packages ending this week (no row yet for the new month)
+    const { paymentsAhead } = await import('./paysoon.mjs');
+    for (const it of await paymentsAhead(7)) for (const x of it.names) if (x.id && !x.paid && !out.has(x.id) && St[x.id]) out.set(x.id, { sid: x.id, month: it.date.slice(0, 7), n: x.n, amt: x.amt || 0, when: it.date, late: false });
+  } catch (e) { console.error('pay candidates', e.message); }
+  return [...out.values()].sort((a, b) => a.when.localeCompare(b.when) || a.n.localeCompare(b.n));
+}
+
+async function card(sid, month) {
+  const [St, P, G] = await Promise.all([coll('students'), coll('payments'), coll('groups')]), s = St[sid];
+  if (!s) return { text: 'This student is not in IF Admin.', kb: { inline_keyboard: [[{ text: '↩ Close', callback_data: 'px' }]] } };
+  const r = ((P[month] || {}).rows || {})[sid], grp = groupsOf(s).map(g => (G[g] || {}).n || g).join(', ');
+  let base = r; if (!base) for (let i = 1; i <= 6 && !base; i++) base = ((P[addM(month, -i)] || {}).rows || {})[sid];
+  const fee = r ? +r.due || 0 : base ? +base.due || 0 : 0, disc = r ? +r.disc || 0 : 0, paid = r ? +r.paid || 0 : 0, owed = Math.max(0, fee - disc - paid);
+  const lines = [`💳 ${s.n} · ${grp}`, `${mn(month)}${r && r.dd ? ' · due ' + r.dd.slice(8) + '.' + r.dd.slice(5, 7) : ''}`,
+    `Fee ${money(fee)}${disc ? ' − discount ' + money(disc) : ''}${paid ? ` · paid ${money(paid)}${r.d ? ' on ' + r.d.slice(8) + '.' + r.d.slice(5, 7) : ''}${r.m ? ' (' + r.m + ')' : ''}` : ''}`,
+    owed ? `Still to pay: ${money(owed)}` : (r ? '✅ Paid in full for this month.' : 'No payment row for this month yet (fee from earlier months).')];
+  const k = `${sid}:${month}`, rows = [];
+  if (owed) { rows.push([{ text: `${ICON.K} · ${money(owed)}`, callback_data: `pm:${k}:K` }, { text: `${ICON.C} · ${money(owed)}`, callback_data: `pm:${k}:C` }]); rows.push([{ text: ICON.I, callback_data: `pm:${k}:I` }, { text: ICON.D, callback_data: `pm:${k}:D` }]); }
+  rows.push([{ text: '✍️ Another amount', callback_data: `po:${k}` }]);
+  rows.push([{ text: '◀ ' + mn(addM(month, -1)), callback_data: `pa:${sid}:${addM(month, -1)}` }, { text: mn(addM(month, 1)) + ' ▶', callback_data: `pa:${sid}:${addM(month, 1)}` }]);
+  rows.push([{ text: '↩ Back to the list', callback_data: 'py' }, { text: '✖ Close', callback_data: 'px' }]);
+  return { text: lines.join('\n') + (owed ? '\n\nHow was it paid? (the full amount, dated today)' : ''), kb: { inline_keyboard: rows }, owed };
+}
+
+async function save(sid, month, code, amount, who) {
+  const D = { students: await coll('students'), groups: await coll('groups'), payments: await coll('payments') };
+  const prev = D.payments[month]?.rows?.[sid] ? { ...D.payments[month].rows[sid] } : null;
+  const res = run(D, [{ op: 'payment', student: sid, month, ...(prev && +prev.paid > 0 ? { add_paid: amount } : { paid: amount }), method: METHOD[code] || 'Kaspi Transfer', date: today(), note: [prev && prev.note, `Recorded in the bot by ${who}`].filter(Boolean).join(' · ').slice(0, 300) }]);
+  if (!res.touched.has('payments')) throw new Error(res.lines.map(l => l.text).join('; ') || 'not saved');
+  await A().setJSON('c/payments', D.payments);
+  const st = (await A().get('stamp', { type: 'json' })) || {}; st.payments = Date.now(); await A().setJSON('stamp', st);
+  return { prev, row: D.payments[month].rows[sid], name: D.students[sid].n };
+}
+
+/** Inline buttons. Returns true when handled. */
+export async function payCallback(q, p) {
+  const data = String(q.data || ''), chatId = q.message?.chat?.id, who = (p.name || 'staff').split(' ')[0];
+  if (data === 'px') { await S().delete(`bot/pay/${chatId}`).catch(() => {}); await answer(q, ''); await edit(q, '💳 Closed.'); return true; }
+  if (data === 'py') {
+    const list = await candidates(); await answer(q, '');
+    const rows = list.slice(0, 24).map(x => [{ text: `${x.late ? '⚠️' : '📅'} ${x.when.slice(8)}.${x.when.slice(5, 7)} ${x.n}${x.amt ? ' · ' + money(x.amt) : ''}`.slice(0, 60), callback_data: `pa:${x.sid}:${x.month}` }]);
+    rows.push([{ text: '🔎 Another student (by group)', callback_data: 'pg' }], [{ text: '✖ Close', callback_data: 'px' }]);
+    await tgSend(chatId, `✏️ Record a payment — who paid?\n${list.length ? '⚠️ due already · 📅 due in the next 7 days' : 'Nobody owes now or this week.'}`, { reply_markup: { inline_keyboard: rows } });
+    return true;
+  }
+  if (data === 'pg') {
+    const [G, St] = await Promise.all([coll('groups'), coll('students')]); await answer(q, '');
+    const gids = Object.keys(G).filter(g => Object.values(St).some(s => s.st === 'active' && groupsOf(s).includes(g))).sort((a, b) => String(G[a].n || a).localeCompare(String(G[b].n || b)));
+    const rows = []; for (let i = 0; i < gids.length; i += 2) rows.push(gids.slice(i, i + 2).map(g => ({ text: String(G[g].n || g).slice(0, 30), callback_data: 'pG:' + g })));
+    rows.push([{ text: '↩ Back', callback_data: 'py' }]);
+    await edit(q, '🔎 Which group?', { inline_keyboard: rows }); return true;
+  }
+  if (data.startsWith('pG:')) {
+    const g = data.slice(3), [St, P] = await Promise.all([coll('students'), coll('payments')]); await answer(q, '');
+    const rows = Object.entries(St).filter(([, s]) => s.st === 'active' && groupsOf(s).includes(g)).sort((a, b) => a[1].n.localeCompare(b[1].n)).slice(0, 30).map(([sid, s]) => [{ text: s.n.slice(0, 40), callback_data: `pa:${sid}:${monthFor(P, sid)}` }]);
+    rows.push([{ text: '↩ Groups', callback_data: 'pg' }]);
+    await edit(q, '🔎 Which student?', { inline_keyboard: rows }); return true;
+  }
+  if (data.startsWith('pa:')) {
+    const [, sid, month] = data.split(':'); await answer(q, '');
+    const c = await card(sid, month); await edit(q, c.text, c.kb); return true;
+  }
+  if (data.startsWith('po:')) {
+    const [, sid, month] = data.split(':'); await answer(q, '');
+    await S().setJSON(`bot/pay/${chatId}`, { sid, month, awaiting: true, at: Date.now() });
+    await tgSend(chatId, '✍️ Type the amount paid, e.g. 30000 or 45 000.', { reply_markup: { force_reply: true } }); return true;
+  }
+  if (data.startsWith('pm:')) {
+    const [, sid, month, code, amt] = data.split(':');
+    const c = amt ? null : await card(sid, month), amount = amt ? +amt : c.owed;
+    if (!(amount > 0)) { await answer(q, 'Nothing to record: the month is already paid. Use "Another amount" to add more.', true); return true; }
+    try {
+      const r = await save(sid, month, code, amount, p.name || 'staff');
+      await S().setJSON(`bot/payundo/${chatId}`, { sid, month, prev: r.prev, at: Date.now() });
+      await answer(q, 'Saved ✓');
+      await edit(q, `✅ ${r.name} · ${mn(month)}: ${money(amount)} by ${METHOD[code]} recorded (${today().slice(8)}.${today().slice(5, 7)}).\nNow: paid ${money(r.row.paid)} of ${money((+r.row.due || 0) - (+r.row.disc || 0))} · ${r.row.s}.\nIt shows in IF Admin and stops the reminders.`,
+        { inline_keyboard: [[{ text: '↩ Undo', callback_data: 'pu' }, { text: '✏️ Record another', callback_data: 'py' }]] });
+      try { const { activity } = await import('./activity.mjs'); await activity(`💳 Payment recorded in the bot by ${who}: ${r.name}, ${mn(month)}, ${money(amount)} (${METHOD[code]})`); } catch (e) { /* log only */ }
+    } catch (e) { console.error('pay save', e.message); await answer(q, 'Could not save: ' + e.message.slice(0, 150), true); }
+    return true;
+  }
+  if (data === 'pu') {
+    const u = await S().get(`bot/payundo/${chatId}`, { type: 'json' });
+    if (!u || Date.now() - u.at > 24 * 3600e3) { await answer(q, 'Nothing to undo (only the last payment, within 24 hours).', true); return true; }
+    const P = await coll('payments'), doc = (P[u.month] ||= { rows: {} }); doc.rows ||= {};
+    if (u.prev) doc.rows[u.sid] = u.prev; else delete doc.rows[u.sid];
+    await A().setJSON('c/payments', P); const st = (await A().get('stamp', { type: 'json' })) || {}; st.payments = Date.now(); await A().setJSON('stamp', st);
+    await S().delete(`bot/payundo/${chatId}`).catch(() => {});
+    await answer(q, 'Undone ✓'); await edit(q, `↩ Undone: the ${mn(u.month)} payment is back as it was.`, { inline_keyboard: [[PAY_BUTTON[0]]] });
+    try { const { activity } = await import('./activity.mjs'); await activity(`↩ Payment undone in the bot by ${who} (${u.sid}, ${mn(u.month)})`); } catch (e) { /* log only */ }
+    return true;
+  }
+  return false;
+}
+
+/** A typed amount after "✍️ Another amount". Returns true if the message was used. */
+export async function payText(chatId, text) {
+  const st = await S().get(`bot/pay/${chatId}`, { type: 'json' });
+  if (!st || !st.awaiting || Date.now() - (st.at || 0) > 3600e3) return false;
+  const m = String(text || '').replace(/[\s ,₸тг.]/gi, '').match(/^(\d{3,7})$/);
+  if (!m) { await tgSend(chatId, 'Please type just the amount in tenge, e.g. 30000. Or press ✖ Close.', { reply_markup: { inline_keyboard: [[{ text: '✖ Close', callback_data: 'px' }]] } }); return true; }
+  const amt = +m[1]; await S().setJSON(`bot/pay/${chatId}`, { ...st, awaiting: false });
+  const k = `${st.sid}:${st.month}:`;
+  await tgSend(chatId, `${money(amt)} for ${mn(st.month)} — how was it paid?`, { reply_markup: { inline_keyboard: [
+    [{ text: ICON.K, callback_data: `pm:${k}K:${amt}` }, { text: ICON.C, callback_data: `pm:${k}C:${amt}` }],
+    [{ text: ICON.I, callback_data: `pm:${k}I:${amt}` }, { text: ICON.D, callback_data: `pm:${k}D:${amt}` }],
+    [{ text: '✖ Cancel', callback_data: 'px' }]] } });
+  return true;
+}
