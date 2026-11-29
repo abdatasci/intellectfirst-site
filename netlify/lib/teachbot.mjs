@@ -191,6 +191,10 @@ export async function staffCallback(q, uid, p) {
     const told = tell ? await tellStudents(f.cls, { en: `↪️ Lesson moved: ${L0.label} — not ${was}, but ${now2}. See you then!`, ru: `↪️ Урок перенесён: ${L0.label} — не ${was}, а ${now2}. До встречи!` }) : 0;
     const { tellAdmins } = await import('./cover.mjs');
     await tellAdmins(`↪️ Lesson moved by ${p.name || 'a teacher'}: ${L0.label}\n${was} → ${now2}${tell ? '' : '\nStudents were not told.'}`, null, uid);
+    if (L0.teacherId && L0.teacherId !== p.teacherId) {   // moved by the director or the manager: tell the lesson's teacher too
+      try { const t = (await doc('teachers')).find(x => x.id === L0.teacherId), lk = await getLinks(), l = t && t.uid && lk[t.uid];
+        if (l && l.chatId) await tgSend(l.chatId, `↪️ ${p.name || 'The school'} moved your lesson ${L0.label}:\n${was} → ${now2}${tell ? '\nThe students have been told.' : ''}`); } catch (e) { console.error('move tell teacher', e.message); }
+    }
     await answer(q, 'Moved ✓');
     await edit(q, `✅ Moved: ${L0.label}\n${was} → ${now2}\n\n${tell ? `Students told: ${told}.` : 'Students were not told.'}\nThe timetable, reminders and the website show the new time now.`);
     return true;

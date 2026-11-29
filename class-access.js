@@ -37,7 +37,9 @@
   function own(me) { var l = String((me && me.student && me.student.appLevel) || '').toUpperCase(); return ORDER.indexOf(l) >= 0 ? l : ''; }
   /** Study keys for one level: the AI-Generated course and every coursebook of that level. */
   var PRIMARY = { A0: 'ef-a0', A1: 'ef-a1', A2: 'ef-a2', B1: 'ef-b1', B2: 'ef-b2', C1: 'ef-c1', C2: 'ef-c2' };   // the English Files book of each level
-  function forLevel(lv) { return ['ge:' + (lv === 'A0' ? 'A1' : lv), 'book:' + PRIMARY[lv]].concat(/^(B2|C1|C2)$/.test(lv) ? ['ielts'] : []); }
+  // the Cambridge exam of the level comes with it (director, 29 Nov 2026: PET students choose B1 and must find PET):
+  // A2 → KET (A2 Key), B1 → PET (B1 Preliminary); B2 and up → IELTS. A student can switch any of them off under Materials.
+  function forLevel(lv) { return ['ge:' + (lv === 'A0' ? 'A1' : lv), 'book:' + PRIMARY[lv]].concat(lv === 'A2' ? ['ket'] : lv === 'B1' ? ['pet'] : /^(B2|C1|C2)$/.test(lv) ? ['ielts'] : []); }
   function nextLevel(lv) { var i = ORDER.indexOf(lv); return i >= 0 && i < ORDER.length - 1 ? ORDER[i + 1] : ''; }
   function keys(me) {
     if (!me || !me.profile || me.access === 'staff' || /teacher|admin/.test(me.profile.role || '')) return null;
