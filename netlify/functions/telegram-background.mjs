@@ -268,7 +268,7 @@ export default async (req) => {
       return new Response('ok');
     }
     // prices (2026–27 brochure + individual lesson packages): for everyone, connected or not
-    if (/^\/prices?\b|^💰|^\/цены?\b/i.test(text || '')) {
+    if (/^\/prices?\b|^💰(?! ?Pay salar)|^\/цены?\b/i.test(text || '')) {   // 💰 Pay salaries (director menu) is not prices
       const { priceText, priceButtons } = await import('../lib/prices.mjs');
       await tgSend(chatId, priceText(lang), { reply_markup: priceButtons(lang) }); return new Response('ok');
     }
