@@ -210,6 +210,11 @@ export default async (req) => {
       catch (e) { console.error('cancel button', e.message); await tg('answerCallbackQuery', { callback_query_id: q.id, text: 'Something went wrong. Try again.' }).catch(() => {}); }
       return new Response('ok');
     }
+    if (/^(py$|pg$|pG:|pa:|pm:|po:|pu$|px$)/.test(String(q.data || ''))) {   // ✏️ Record a payment (director and manager)
+      try { const uid = await S().get(`bot/chat/${q.message?.chat?.id || q.from?.id}`), p = uid && await getProfile(uid); if (!isAdminP(p)) await tg('answerCallbackQuery', { callback_query_id: q.id, text: 'Only the director and the manager can record payments.', show_alert: true }); else { const { payCallback } = await import('../lib/paybot.mjs'); await payCallback(q, p); } }
+      catch (e) { console.error('pay button', e.message); await tg('answerCallbackQuery', { callback_query_id: q.id, text: 'Something went wrong. Try again.' }).catch(() => {}); }
+      return new Response('ok');
+    }
     if (/^(ci:|ro:|rt:\d|ra$|rs$|lx:|lr:|lt:|lu$|lw$)/.test(String(q.data || ''))) {
       try { const uid = await S().get(`bot/chat/${q.message?.chat?.id || q.from?.id}`), p = uid && await getProfile(uid); await staffCallback(q, uid, p || null); }
       catch (e) { console.error('staff button', e.message); await tg('answerCallbackQuery', { callback_query_id: q.id, text: 'Something went wrong. Try again.' }).catch(() => {}); }
@@ -304,6 +309,7 @@ export default async (req) => {
     if (isStaff(me) && await ctMessage(chatId, me, m)) return new Response('ok');
     if (!isStaff(me) && await ctAnswer(chatId, m, lang)) return new Response('ok');
     if (m.photo || m.document) { tg('sendChatAction', { chat_id: chatId, action: 'typing' }).catch(() => {}); await handleReceipt({ chatId, uid, msg: m, lang }); return new Response('ok'); }
+    if (isAdminP(me) && text && await (await import('../lib/paybot.mjs')).payText(chatId, text)) return new Response('ok');
     if (isStaff(me) && await cancelReasonText(chatId, text)) return new Response('ok');
     if (isStaff(me) && await rescheduleText(chatId, text)) return new Response('ok');
     if (isStaff(me) && /^↪️? ?Reschedule|^\/reschedule\b/i.test(text)) { await startReschedule(chatId, me); return new Response('ok'); }

@@ -1071,11 +1071,117 @@
     var bk = bookOf(d.book);
     view.innerHTML = '<div class="pres" id="pres"><div class="pvbar"><a class="btn ghost sm" href="#/classroom/' + d.book + '">← Lessons</a><div class="ptitle"><small>' + esc(bk ? bk.title : '') + ' · ' + esc(d.unit) + '</small><b>' + esc(d.title) + '</b></div>' +
       '<span class="spacer"></span><button class="btn ghost sm" id="pg" title="All slides (G)">Slides</button><button class="btn ghost sm" id="pf" title="Full screen (F)">' + (staff() ? 'Present' : 'Full screen') + ' ⛶</button></div>' + stageHtml(d) + '</div>';
-    mountDeck(d, key, { start: +(lsGet('ifc:pos:' + id) || 1) });
+    await mountDeck(d, key, { start: +(lsGet('ifc:pos:' + id) || 1) });
+    audioQR(d);
+  }
+  /* KET and PET (IF's own courses): the unit's listening as audio with a link and a QR code (/listen/<deck>/), like the
+     Linguahouse audio links. A "🎧" button on the slide toolbar shows the QR big, so students scan it from the board. */
+  function audioQR(d) {
+    fetch('/listen/index.json').then(function (r) { return r.ok ? r.json() : {}; }).then(function (ix) {
+      // a deck can have more than one listening (lid = deck, or deck-slide): the one at or before the current slide
+      var all = Object.keys(ix).map(function (k) { return Object.assign({ lid: k }, ix[k]); }).filter(function (x) { return (x.deck || x.lid) === d.id; }).sort(function (a, b) { return (a.slide || 0) - (b.slide || 0); });
+      var bar = document.querySelector('#pst .ptools'); if (!all.length || !bar || bar.querySelector('[data-aqr]')) return;
+      var curSlide = function () { var k = ($('#pk') || {}).textContent || ''; return parseInt(k, 10) || 1; };
+      var b = document.createElement('button'); b.dataset.aqr = 1; b.title = 'Listening: audio, link and QR code'; b.textContent = '🎧';
+      bar.insertBefore(b, bar.children[1]);
+      b.onclick = function (e) {
+        e.stopPropagation(); var pst = $('#pst'), old = pst.querySelector('.aqr'); if (old) return old.remove();
+        var L = all.filter(function (x) { return (x.slide || 0) <= curSlide(); }).pop() || all[0];
+        var m = document.createElement('div'); m.className = 'aqr';
+        m.innerHTML = '<div class="aqr-in"><button class="aqr-x" aria-label="Close">×</button><div class="eyebrow">Listening · scan to play</div><h3>' + esc(L.title) + '</h3>' +
+          '<img src="/listen/qr/' + esc(L.lid) + '.svg" alt="QR code"><p><a href="' + esc(L.url) + '" target="_blank" rel="noopener">' + esc(L.url.replace('https://', '')) + '</a></p>' +
+          '<audio controls preload="none" src="/listen/audio/' + esc(L.lid) + '.mp3"></audio></div>';
+        m.onclick = function (ev) { if (ev.target === m || ev.target.classList.contains('aqr-x')) m.remove(); ev.stopPropagation(); };
+        pst.appendChild(m);
+      };
+    }).catch(function () {});
   }
   function stageHtml(d) {
-    return '<div class="pstage" id="pst"><canvas id="pc" width="' + d.w + '" height="' + d.h + '"></canvas><button class="pnav l" id="pp" aria-label="Previous">‹</button><button class="pnav r" id="pn" aria-label="Next">›</button><div class="pcount" id="pk"></div></div>' +
+    return '<div class="pstage" id="pst"><div class="pcw"><canvas id="pc" width="' + d.w + '" height="' + d.h + '"></canvas><canvas id="pdr" width="' + d.w + '" height="' + d.h + '"></canvas></div><button class="pnav l" id="pp" aria-label="Previous">‹</button><button class="pnav r" id="pn" aria-label="Next">›</button><div class="pcount" id="pk"></div></div>' +
       '<div class="pgrid" id="pgd" hidden>' + Array.from({ length: d.slides }, function (_, i) { return '<button data-go="' + (i + 1) + '">' + (i + 1) + '</button>'; }).join('') + '</div>';
+  }
+  /* Pen and whiteboard on the slides (director, 29 Nov 2026): a toolbar on the slide with full screen, pen, highlighter,
+     eraser, colours, clear and a blank whiteboard. What is drawn stays with its slide while the teacher moves around
+     the lesson (kept only on this screen, not saved, not sent to students). Keys: P pen, H highlighter, E eraser,
+     B whiteboard, C clear, Esc back to clicking through the slides. */
+  function inkLayer(d, pst, fsEl, cur, o) {
+    o = o || {};
+    var dr = document.getElementById('pdr'), cv = document.getElementById('pc'); if (!dr || !pst) return null;
+    var g = dr.getContext('2d'), pages = {}, tool = '', col = '#d62828', drawing = null, me = { page: 0, board: false };
+    var COLS = [['#d62828', 'Red'], ['#0b1f3a', 'Navy'], ['#1f8a4c', 'Green'], ['#1f6feb', 'Blue'], ['#c9a24a', 'Gold']], U = d.w / 1440;
+    /* live lessons: the teacher's strokes go to the students (o.emit); a student's layer only shows them (o.view) */
+    var emit = o.emit || null, sid = null, pend = [], ftm = 0, snapT = 0;
+    function flush() { ftm = 0; if (!emit || !drawing || !pend.length) return; emit({ op: 'seg', p: key(), id: sid, t: drawing.t, c: drawing.c, w: Math.round(drawing.w), pts: pend }); pend = []; }
+    function snap(k) { if (!emit) return; clearTimeout(snapT); snapT = setTimeout(function () { var m = { op: 'page', p: k, s: (pages[k] || []).map(function (x) { return { t: x.t, c: x.c, w: Math.round(x.w), pts: x.pts }; }) }; if (JSON.stringify(m).length < 60000) emit(m); }, 700); }
+    var bar = document.createElement('div'); bar.className = 'ptools' + (o.view ? ' view' : '');
+    bar.innerHTML = '<button data-t="fs" title="Full screen (F)">⛶</button><span class="psep"></span>' +
+      '<button data-t="pen" title="Pen (P)">✏️</button><button data-t="hl" title="Highlighter (H)">🖍️</button><button data-t="er" title="Eraser (E)">🧽</button>' +
+      COLS.map(function (c) { return '<button class="pcol" data-c="' + c[0] + '" title="' + c[1] + '" style="--c:' + c[0] + '"></button>'; }).join('') +
+      '<button data-t="clr" title="Clear this page (C)">🗑</button><span class="psep"></span><button data-t="board" title="Whiteboard (B)">⬜ Board</button>';
+    if (o.view) bar.innerHTML = '';
+    pst.appendChild(bar);
+    function key() { return me.board ? 'board' : String(me.page); }
+    function list() { return pages[key()] || (pages[key()] = []); }
+    function stroke(st) {
+      var p = st.pts; if (!p.length) return;
+      g.save(); g.lineCap = 'round'; g.lineJoin = 'round';
+      g.globalCompositeOperation = st.t === 'er' ? 'destination-out' : 'source-over';
+      g.globalAlpha = st.t === 'hl' ? 0.32 : 1; g.strokeStyle = st.c; g.lineWidth = st.w;
+      g.beginPath(); g.moveTo(p[0][0], p[0][1]); for (var i = 1; i < p.length; i++) g.lineTo(p[i][0], p[i][1]); if (p.length === 1) g.lineTo(p[0][0] + 0.1, p[0][1]);
+      g.stroke(); g.restore();
+    }
+    function redraw() {
+      g.clearRect(0, 0, d.w, d.h);
+      if (me.board) { g.fillStyle = '#fbfaf6'; g.fillRect(0, 0, d.w, d.h); g.strokeStyle = 'rgba(11,31,58,.06)'; g.lineWidth = 2 * U; for (var y = 60 * U; y < d.h; y += 60 * U) { g.beginPath(); g.moveTo(0, y); g.lineTo(d.w, y); g.stroke(); } }
+      list().forEach(stroke);
+    }
+    function ui() {
+      pst.classList.toggle('inking', !!tool); pst.classList.toggle('boarding', me.board);
+      bar.querySelectorAll('[data-t]').forEach(function (b) { b.classList.toggle('on', b.dataset.t === tool || (b.dataset.t === 'board' && me.board)); });
+    }
+    function setTool(t) { tool = tool === t ? '' : t; ui(); }   // the same button again: back to clicking through the slides
+    function setBoard(on) { me.board = on; if (on && !tool) tool = 'pen'; if (!on) me.page = cur(); ui(); redraw(); }
+    function pos(e) { var r = dr.getBoundingClientRect(); return [(e.clientX - r.left) * d.w / r.width, (e.clientY - r.top) * d.h / r.height]; }
+    dr.addEventListener('pointerdown', function (e) {
+      if (!tool) return; e.preventDefault(); dr.setPointerCapture(e.pointerId);
+      var p0 = pos(e).map(Math.round); drawing = { t: tool, c: tool === 'er' ? '#000' : col, w: (tool === 'hl' ? 30 : tool === 'er' ? 46 : 7) * U, pts: [p0] };
+      sid = Math.random().toString(36).slice(2, 9); pend = [p0]; list().push(drawing); redraw(); flush();
+    });
+    dr.addEventListener('pointermove', function (e) { if (!drawing) return; var q = pos(e).map(Math.round); drawing.pts.push(q); pend.push(q); stroke({ t: drawing.t, c: drawing.c, w: drawing.w, pts: drawing.pts.slice(-2) }); if (emit && !ftm) ftm = setTimeout(flush, 90); });
+    ['pointerup', 'pointercancel'].forEach(function (ev) { dr.addEventListener(ev, function () { if (drawing) { clearTimeout(ftm); flush(); drawing = null; redraw(); snap(key()); } }); });
+    function fs() { if (document.fullscreenElement || document.webkitFullscreenElement) (document.exitFullscreen || document.webkitExitFullscreen).call(document); else (fsEl.requestFullscreen || fsEl.webkitRequestFullscreen).call(fsEl); }
+    bar.onclick = function (e) {
+      var b = e.target.closest('button'); if (!b) return; e.stopPropagation();
+      if (b.dataset.c) { col = b.dataset.c; bar.querySelectorAll('.pcol').forEach(function (x) { x.classList.toggle('on', x === b); }); if (!tool || tool === 'er') setTool('pen'); return; }
+      var t = b.dataset.t;
+      if (t === 'fs') return fs();
+      if (t === 'clr') { pages[key()] = []; if (emit) emit({ op: 'clr', p: key() }); return redraw(); }
+      if (t === 'board') { setBoard(!me.board); if (emit) emit({ op: 'board', on: me.board }); return; }
+      setTool(t);
+    };
+    if (bar.querySelector('.pcol')) bar.querySelector('.pcol').classList.add('on');
+    me.go = function (i) { me.page = i; redraw(); };
+    // a student: the teacher's pen (live segments, a whole page when it is finished, clear, whiteboard on/off)
+    me.apply = function (m) {
+      if (!m || !m.op) return; var p = String(m.p);
+      if (m.op === 'seg') { var L = pages[p] || (pages[p] = []), st = null; for (var i = L.length - 1; i >= 0; i--) if (L[i].id === m.id) { st = L[i]; break; }
+        if (!st) { st = { id: m.id, t: m.t, c: m.c, w: +m.w, pts: [] }; L.push(st); } st.pts = st.pts.concat(m.pts || []); }
+      else if (m.op === 'page') pages[p] = (m.s || []).map(function (x) { return { t: x.t, c: x.c, w: +x.w, pts: x.pts || [] }; });
+      else if (m.op === 'clr') pages[p] = [];
+      else if (m.op === 'board') { me.board = !!m.on; if (!me.board) me.page = cur(); pst.classList.toggle('boarding', me.board); }
+      if (m.op === 'board' || p === key()) redraw();
+    };
+    me.key = function (e) {
+      var k = e.key.toLowerCase();
+      if (e.key === 'Escape' && (tool || me.board)) { tool = ''; if (me.board) { setBoard(false); if (emit) emit({ op: 'board', on: false }); } else ui(); return true; }
+      if (e.metaKey || e.ctrlKey || e.altKey) return false;
+      if (k === 'p') { setTool('pen'); return true; } if (k === 'h') { setTool('hl'); return true; } if (k === 'e') { setTool('er'); return true; }
+      if (k === 'b') { setBoard(!me.board); if (emit) emit({ op: 'board', on: me.board }); return true; } if (k === 'c') { pages[key()] = []; if (emit) emit({ op: 'clr', p: key() }); redraw(); return true; }
+      if (me.board && /^(arrow|page|home|end| |enter|backspace)/i.test(e.key)) { setBoard(false); if (emit) emit({ op: 'board', on: false }); }
+      return false;
+    };
+    me.go(cur());
+    return me;
   }
   /** Draws a slide deck into #pc (with click animations). opts.start: first slide; opts.onMove(n, s): after every move;
       opts.follow: no controls of its own (a student in a live lesson) — the page calls .set(n, s). Returns { set, stop }. */
@@ -1158,7 +1264,8 @@
       if (s > 0) { var i = n, k = s - 1; queue(async function () { await compose(i, k); s = k; moved(); await present(0); }); }
       else if (n > 1) show(n - 1, true, false);
     }
-    function moved() { var pk = document.getElementById('pk'); if (pk) pk.textContent = n + ' / ' + d.slides; if (opts.onMove) opts.onMove(n, s); }
+    function moved() { var pk = document.getElementById('pk'); if (pk) pk.textContent = n + ' / ' + d.slides; if (ink && ink.page !== n && !ink.board) ink.go(n); if (opts.onMove) opts.onMove(n, s); }
+    var ink = null;
     /* a student in a live lesson: go straight to the teacher's slide and click */
     function set(i, k) {
       i = Math.min(Math.max(1, i | 0), d.slides);
@@ -1173,11 +1280,12 @@
       });
     }
     if (opts.follow) {
+      ink = inkLayer(d, $('#pst'), $('#pst'), function () { return n; }, { view: true });
       ['pp', 'pn', 'pg'].forEach(function (x) { var el = document.getElementById(x); if (el) el.hidden = true; });
       var pf0 = document.getElementById('pf'), st0 = document.getElementById('pst');
       if (pf0 && !opts.noFs) pf0.onclick = function () { if (document.fullscreenElement) document.exitFullscreen(); else (st0.requestFullscreen || st0.webkitRequestFullscreen).call(st0); };
       set(n, 0);
-      return { set: set, stop: function () { live = false; } };
+      return { set: set, stop: function () { live = false; }, ink: function (m) { if (ink) ink.apply(m); } };
     }
     $('#pp').onclick = back; $('#pn').onclick = fwd;
     cv.onclick = function (e) { var r = cv.getBoundingClientRect(); if (e.clientX - r.left < r.width / 3) back(); else fwd(); };
@@ -1185,8 +1293,10 @@
     $('#pgd').onclick = function (e) { var b = e.target.closest('[data-go]'); if (b) { $('#pgd').hidden = true; show(+b.dataset.go); } };
     var stage = $('#pres') || $('#pst');
     if ($('#pf') && !opts.noFs) $('#pf').onclick = function () { if (document.fullscreenElement) document.exitFullscreen(); else (stage.requestFullscreen || stage.webkitRequestFullscreen).call(stage); };
+    ink = inkLayer(d, $('#pst'), stage, function () { return n; }, { emit: opts.onInk });
     document.onkeydown = function (e) {
       if (!document.getElementById('pc') || /input|textarea/i.test(e.target.tagName)) return;
+      if (ink && ink.key(e)) return;
       if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].indexOf(e.key) >= 0) { e.preventDefault(); fwd(); }
       else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].indexOf(e.key) >= 0) { e.preventDefault(); back(); }
       else if (e.key === 'Home') show(1); else if (e.key === 'End') show(d.slides);
@@ -1237,7 +1347,9 @@
       if (R.deck) R.deck.stop();
       R.id = id; $('#rslides').innerHTML = stageHtml(d);
       if (!teach) { var st = $('#rstate'); if (st) st.textContent = d.unit + ' · ' + d.title; }
-      R.deck = await mountDeck(d, key, teach ? { start: n || 1, noFs: true, onMove: function (i, x) { lsSet('ifc:pos:' + id, i); publish(i, x); } } : { start: n || 1, follow: true, noFs: true });
+      R.deck = await mountDeck(d, key, teach ? { start: n || 1, noFs: true, onMove: function (i, x) { lsSet('ifc:pos:' + id, i); publish(i, x); }, onInk: function (m) { if (R.inkCh) { m.deck = R.id; R.inkCh.publish('ink', m).catch(function () {}); } } } : { start: n || 1, follow: true, noFs: true });
+      if (teach) audioQR(d);
+      (R.inkWait || []).forEach(function (m) { if (m.deck === R.id && R.deck.ink) R.deck.ink(m); }); R.inkWait = [];
       if (!teach && k) R.deck.set(n, k);
     }
     var last = 0, timer = null;
@@ -1253,6 +1365,8 @@
         R.client = A.createClient ? A.createClient(o) : new A.Realtime(o);
         R.ch = R.client.channels.get(L.channel, teach ? undefined : { params: { rewind: '1' } });
         R.client.connection.on(function (x) { var el = $('#rsync'); if (el && ROOM === R) el.textContent = x.current === 'connected' ? (teach ? '● Live: students see the slide you show.' : '● Live: your slides follow the teacher.') : 'Reconnecting…'; });
+        R.inkCh = R.client.channels.get(L.channel + ':ink', teach ? undefined : { params: { rewind: '1' } });
+        if (!teach) R.inkCh.subscribe('ink', function (m) { var v = m.data || {}; if (ROOM !== R) return; if (v.deck === R.id && R.deck && R.deck.ink) R.deck.ink(v); else { R.inkWait = (R.inkWait || []).slice(-40); R.inkWait.push(v); } });
         if (!teach) R.ch.subscribe('state', function (m) { var v = m.data || {}; if (ROOM !== R || !v.deck) return; if (v.deck !== R.id) open(v.deck, v.n, v.s); else if (R.deck) R.deck.set(v.n, v.s); });
         else R.ch.presence.enter({ teacher: true }).catch(function () {});
       } catch (e) { $('#rsync').textContent = 'Live sync is not available right now — students can still follow on the shared screen.'; }

@@ -1098,7 +1098,8 @@ export default async (req) => {
       const c = mine.find(x => x.id === url.searchParams.get('class'));
       if (!c) return fail(404, 'missing');
       const staffNow = isStaff(profile.role), ch = 'class:' + c.meet;
-      const token = ablyToken((staffNow ? 'teach-' : 'stu-') + user.id, { [ch]: staffNow ? ['publish', 'subscribe', 'presence'] : ['subscribe', 'presence'] });
+      // <channel>:ink carries the teacher's pen and whiteboard (29 Nov 2026): staff draw, students watch
+      const token = ablyToken((staffNow ? 'teach-' : 'stu-') + user.id, { [ch]: staffNow ? ['publish', 'subscribe', 'presence'] : ['subscribe', 'presence'], [ch + ':ink']: staffNow ? ['publish', 'subscribe'] : ['subscribe'] });
       const video = jaasToken({ room: c.meet, name: profile.name, email: profile.email, id: user.id, moderator: staffNow });
       return json({ class: { id: c.id, label: c.label, bookId: c.bookId || '', meet: c.meet }, channel: ch, token, video, teacher: staffNow });
     }

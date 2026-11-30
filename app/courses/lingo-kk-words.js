@@ -1,19 +1,19 @@
-/* IF Lingo · Kazakh A1 word bank: 17 more words for every unit (340 words), studied in the Vocabulary tab.
+/* IF Lingo · Kazakh A1 word bank (unit 0: Kazakh words instead of international ones such as театр, интернет, since 29 Nov 2026): 17 more words for every unit (340 words), studied in the Vocabulary tab.
    With the 160 lesson words this makes 500 words.
    word | part of speech | meaning in English | example | (empty) | how to say it | the example in English */
 IFX.moreWords('kk-a1', {
 u0: `
 мейрамхана | noun | restaurant | Бұл мейрамхана. | | mey-ram-kha-NA | This is a restaurant.
-театр | noun | theatre | Театр қайда? | | te-ATR | Where is the theatre?
-музей | noun | museum | Бұл музей. | | moo-ZEY | This is a museum.
+сәбіз | noun | carrot | Бұл сәбіз. | | sa-BIZ | This is a carrot.
+пияз | noun | onion | Пияз қайда? | | pi-YAZ | Where is the onion?
 кеңсе | noun | office | Бұл менің кеңсем. | | keng-SE | This is my office.
-интернет | noun | internet | Осында интернет бар. | | in-ter-NET | There is internet here.
-радио | noun | radio | Бұл радио. | | RA-di-o | This is a radio.
+қасық | noun | spoon | Маған қасық беріңізші. | | ka-SYK | Give me a spoon, please.
+кесе | noun | cup, bowl (for tea) | Бір кесе шай беріңізші. | | ke-SE | A cup of tea, please.
 шам | noun | lamp | Бұл шам. | | sham | This is a lamp.
 мекенжай | noun | address | Бұл менің мекенжайым. | | me-ken-ZHAY | This is my address.
-шоколад | noun | chocolate | Мен шоколадты жақсы көремін. | | sho-ko-LAD | I love chocolate.
-лимон | noun | lemon | Шай мен лимон беріңізші. | | li-MON | Tea and lemon, please.
-университет | noun | university | Мен университетте оқимын. | | oo-ni-ver-si-TET | I study at the university.
+қаламсап | noun | pen | Бұл менің қаламсабым. | | ka-lam-SAP | This is my pen.
+оң | adjective | right (side) | Оң жақта дүкен бар. | | ong | There is a shop on the right.
+сол | adjective | left (side) | Сол жақта аялдама бар. | | sol | There is a bus stop on the left.
 дәптер | noun | notebook | Бұл менің дәптерім. | | dap-TER | This is my notebook.`,
 u1: `
 қайырлы таң | greeting | good morning | Қайырлы таң, Айгүл! | | qa-yyr-LY tang | Good morning, Aigul!

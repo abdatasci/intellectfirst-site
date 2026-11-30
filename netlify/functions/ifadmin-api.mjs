@@ -316,6 +316,7 @@ export default async (req) => {
       const k = (await getStore({ name: 'school', consistency: 'strong' }).get('lockKeys', { type: 'json' })) || {};
       return json({ ks: !!k.ks, kt: !!k.kt });
     }
+    if (path === 'monthrows' && (method === 'GET' || method === 'POST')) { const { ensureMonthRows } = await import('../lib/monthrows.mjs'), m = url.searchParams.get('month') || ''; if (!/^\d{4}-\d{2}$/.test(m)) return fail(400, 'month'); return json(await ensureMonthRows(m, { dry: method === 'GET' })); }
     if (path === 'paysoon' && method === 'GET') { const P = await import('../lib/paysoon.mjs'), it = await P.paymentsAhead(+url.searchParams.get('days') || 7); return json({ items: it, text: P.aheadText(it) }); }
     if (path === 'alerts' && method === 'GET') {
       const today = /^\d{4}-\d{2}-\d{2}$/.test(url.searchParams.get('date') || '') ? url.searchParams.get('date') : new Date(Date.now() + 5 * 3600e3).toISOString().slice(0, 10);

@@ -323,3 +323,25 @@ input,textarea,[contenteditable]{caret-color:currentColor}
 @media (max-width:1000px){.room{grid-template-columns:1fr}.rvideo{position:static}.rvideo .jaas{height:56vh}}
 .room .pvbar .ptitle{min-width:160px;flex:0 1 auto}
 .room .pvbar select{flex:1 1 220px}
+
+/* pen and whiteboard on the slides (29 Nov 2026) */
+.pcw{position:relative}
+#pdr{position:absolute!important;left:0;top:0;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;pointer-events:none;cursor:default}
+.pstage.inking #pdr{pointer-events:auto;cursor:crosshair;touch-action:none}
+.ptools{position:absolute;top:10px;right:10px;display:flex;align-items:center;gap:4px;padding:5px;border-radius:14px;background:rgba(11,31,58,.72);backdrop-filter:blur(6px);opacity:.25;transition:opacity .2s;z-index:3}
+.pstage:hover .ptools,.pstage.inking .ptools,.pstage.boarding .ptools,.ptools:focus-within{opacity:1}
+.ptools button{border:0;background:transparent;color:#fff;font-size:17px;line-height:1;min-width:34px;height:34px;border-radius:10px;cursor:pointer;padding:0 6px;font-weight:700}
+.ptools button:hover{background:rgba(255,255,255,.14)}
+.ptools button.on{background:#c9a24a;color:#0b1f3a}
+.ptools .pcol{min-width:22px;width:22px;height:22px;padding:0;border-radius:50%;background:var(--c);border:2px solid rgba(255,255,255,.55)}
+.ptools .pcol.on{outline:2px solid #fff;outline-offset:2px;background:var(--c)}
+.ptools .psep{width:1px;height:22px;background:rgba(255,255,255,.25);margin:0 3px}
+.pres:fullscreen .pcw{display:inline-block;line-height:0}
+.pstage:fullscreen .pcw{display:inline-block;line-height:0}
+@media (max-width:640px){.ptools{top:6px;right:6px;gap:2px;padding:3px}.ptools button{min-width:28px;height:28px;font-size:14px}.ptools .pcol{min-width:16px;width:16px;height:16px}}
+.ptools.view{display:none}
+.aqr{position:absolute;inset:0;z-index:5;background:rgba(11,31,58,.55);display:flex;align-items:center;justify-content:center}
+.aqr-in{position:relative;background:#fff;border-radius:18px;padding:18px 22px;text-align:center;max-width:min(92%,420px);max-height:96%;overflow:auto}
+.aqr-in h3{font-family:var(--serif);color:var(--navy);margin:4px 0 8px}.aqr-in img{width:min(52vh,300px);height:auto;display:block;margin:0 auto}
+.aqr-in audio{width:100%;margin-top:6px}.aqr-in a{font-weight:700;color:var(--navy)}
+.aqr-x{position:absolute;top:6px;right:10px;border:0;background:none;font-size:26px;cursor:pointer;color:var(--navy)}
