@@ -1038,13 +1038,13 @@
     view.innerHTML = '<p style="margin-top:30px"><span class="spin"></span></p>';
     var cl = (await api('classroom')).classes || [];
     var h = '<section class="hero" style="padding-bottom:6px"><div class="eyebrow">IF Classroom</div><h1>' + (staff() ? 'Teach online and present' : 'Your online lessons') + '</h1><p class="lead">' +
-      (staff() ? 'Start a live lesson for any of your classes: the video call and your slides on one page, and every student sees the slide you show.' : 'Join your class video lesson at lesson time. Your teacher opens the room first.') + '</p></section>';
+      (staff() ? 'Start a live lesson for any of your classes: the video call and your slides on one page, and every student sees the slide you show.' : 'Join your class video lesson at lesson time: ▶ Join live lesson puts the video, the slides and the chat on one page.') + '</p></section>';
     var online = '<h3 style="margin:' + (staff() ? '34px' : '18px') + ' 0 10px">Online lessons</h3>' + (cl.length ? (staff()
       ? '<p class="small" style="margin-bottom:10px"><b>Live lesson</b> puts the video call and your slides on one page: students see the slide you show, click by click — no screen sharing needed.</p><div class="mrows">' + cl.map(function (c) {
-          return '<div class="mrow"><div><b>' + esc(c.label) + '</b><small>' + esc(c.schedule || (/individual/i.test(c.label) ? 'Timetable not set yet' + (role() === 'admin' ? ' · add it in Admin → Classes' : '') : '')) + '</small></div><a class="btn sm" href="#/room/' + esc(c.id) + '">▶ Live lesson</a><a class="btn ghost sm" target="_blank" rel="noopener" href="' + esc(meetUrl(c)) + '">Call only ↗</a><button class="btn ghost sm" data-copy="' + esc('https://meet.jit.si/' + c.meet) + '">Copy link</button></div>';
+          return '<div class="mrow"><div><b>' + esc(c.label) + '</b><small>' + esc(c.schedule || (/individual/i.test(c.label) ? 'Timetable not set yet' + (role() === 'admin' ? ' · add it in Admin → Classes' : '') : '')) + '</small></div><a class="btn sm" href="#/room/' + esc(c.id) + '">▶ Live lesson</a><button class="btn ghost sm" data-copy="' + esc(location.origin + '/me/#/room/' + c.id) + '">🔗 Copy student link</button></div>';
         }).join('') + '</div>'
       : '<div class="grid">' + cl.map(function (c) {
-          return '<div class="card"><span class="tag">' + esc(c.schedule || 'Online room') + '</span><h3>' + esc(c.label) + '</h3><p>Video lesson room for your class.</p><div class="row" style="margin-top:10px"><a class="btn sm" href="#/room/' + esc(c.id) + '">▶ Join live lesson</a><a class="btn ghost sm" target="_blank" rel="noopener" href="' + esc(meetUrl(c)) + '">Call only ↗</a></div></div>';
+          return '<div class="card"><span class="tag">' + esc(c.schedule || 'Online room') + '</span><h3>' + esc(c.label) + '</h3><p>Video lesson room for your class.</p><div class="row" style="margin-top:10px"><a class="btn sm" href="#/room/' + esc(c.id) + '">▶ Join live lesson</a></div></div>';
         }).join('') + '</div>')
       : '<div class="empty">' + (staff() ? 'No classes are linked to your account yet.' : 'Your class is not linked yet. Ask the school to check your phone number.') + '</div>');
     var allowed = staff() ? null : studentBooks();
@@ -1335,54 +1335,52 @@
     var L; try { L = await api('classroom/live?class=' + encodeURIComponent(classId)); } catch (e) { view.innerHTML = '<div class="empty" style="margin-top:30px">This online room was not found. <a href="#/classroom">Back</a></div>'; return; }
     var c = L.class, teach = L.teacher, idx = await lessonsIndex(), R = ROOM = { deck: null, id: null, client: null, ch: null, jitsi: null };
     var bkOfClass = (ME.books || []).filter(function (b) { return b.id === c.bookId; })[0];
-    var decks = idx.decks.slice(), mineFirst = decks.filter(function (d) { return bkOfClass && bookOf(d.book) && bookOf(d.book).title === bkOfClass.title; });
+    var decks = idx.decks.slice(), mineFirst = decks.filter(function (d) { return c.deckBook ? d.book === c.deckBook : bkOfClass && bookOf(d.book) && bookOf(d.book).title === bkOfClass.title; });
+    var bookName = function (k) { var b = bookOf(k); return b ? b.title : k; };
     view.innerHTML = '<div class="room" id="room"><div class="rmain"><div class="pvbar"><a class="btn ghost sm" href="#/classroom">← IF Classroom</a><div class="ptitle"><small>Live lesson</small><b>' + esc(c.label) + '</b></div><span class="spacer"></span>' +
-      (teach ? '<select class="inp sm" id="rdeck" style="max-width:340px"><option value="">Choose lesson slides…</option>' + groupOptions(decks, mineFirst) + '</select>' : '<span class="tag" id="rstate">Waiting for the teacher’s slides…</span>') +
-      '<button class="btn ghost sm" id="rchatb" title="Chat">💬 Chat<span class="rbadge" id="rbadge" hidden></span></button><button class="btn ghost sm" id="rvshow" hidden>🎥 Show video</button><button class="btn ghost sm" id="pf" title="Full screen: slides and video (F)">⛶</button></div><div id="rslides"><div class="empty" style="padding:60px 10px">' + (teach ? 'Choose the lesson slides above. Every student in the room sees the slide you show, click by click, your pen and your pointer.' : 'The slides appear here when your teacher starts presenting.') + '</div></div>' +
+      (teach ? '<div class="rpick"><input class="inp sm" id="rdq" autocomplete="off" placeholder="🔍 Search slides: book, unit or title"><div class="rdl" id="rdl" hidden></div></div>' : '<span class="tag" id="rstate">Waiting for the teacher’s slides…</span>') +
+      (teach ? '<button class="btn ghost sm" id="rlink" title="Copy the link students open to join this lesson">🔗 Student link</button>' : '') + '<button class="btn ghost sm" id="rchatb" title="Chat">💬 Chat<span class="rbadge" id="rbadge" hidden></span></button><button class="btn ghost sm" id="rvshow" hidden>🎥 Show video</button><button class="btn ghost sm" id="pf" title="Full screen: slides and video (F)">⛶</button></div><div id="rslides"><div class="empty" style="padding:60px 10px">' + (teach ? 'Search the lesson slides above (the student’s book comes first). Every student in the room sees the slide you show, click by click, your pen and your pointer.' : 'The slides appear here when your teacher starts presenting.') + '</div></div>' +
       '<p class="small" id="rsync" style="margin-top:8px"></p></div>' +
-      '<div class="rvid" id="rvid"><div class="rvh" id="rvh"><span>🎥 Video</span><span class="spacer"></span><button data-vsz title="Bigger / smaller">⤢</button><button data-vmin title="Hide (the call keeps going)">–</button></div><div class="rvb" id="rvideo"></div></div>' +
+      '<aside class="rside"><div class="rvid" id="rvid"><div class="rvh" id="rvh"><span>🎥 Video</span><small id="rvst"></small><span class="spacer"></span><button data-vre title="Restart the video">⟳</button><button data-vsz title="Bigger / smaller">⤢</button><button data-vmin title="Hide (the call keeps going)">–</button></div><div class="rvb" id="rvideo"></div></div>' +
       '<div class="rchat" id="rchat" hidden><div class="rch"><b>💬 Class chat</b><span class="spacer"></span><button data-cx title="Close">✕</button></div><div class="rcl" id="rcl"><p class="small rce">Messages here go to everyone in the lesson.</p></div>' +
-      '<form class="rcf" id="rcf"><input class="inp sm" id="rci" maxlength="500" autocomplete="off" placeholder="Write a message…"><button class="btn sm">Send</button></form></div>' +
+      '<form class="rcf" id="rcf"><input class="inp sm" id="rci" maxlength="500" autocomplete="off" placeholder="Write a message…"><button class="btn sm">Send</button></form></div></aside>' +
       '<button class="rfschat" id="rfschat" title="Chat">💬<span class="rbadge" id="rbadge2" hidden></span></button></div>';
-    // the video: a floating window over the slides (drag it by its bar; size S / M / L; it stays in full screen too)
+    // the video: fixed at the top of the right-hand column (in full screen: pinned top right), like Zoom/Teams
     (function () {
-      var w = $('#rvid'), h = $('#rvh'), SZ = [[300, 210], [420, 300], [600, 420]], pos = {};
-      try { pos = JSON.parse(lsGet('ifc:rvid') || '{}') || {}; } catch (e) {}
-      function place() {
-        var z = SZ[pos.z == null ? 0 : pos.z] || SZ[0], room = $('#room'), W = room.clientWidth || innerWidth, Hh = (document.fullscreenElement ? innerHeight : Math.max(innerHeight - 20, 400));
-        w.style.width = z[0] + 'px'; w.style.height = (z[1] + 30) + 'px';
-        var x = pos.x == null ? W - z[0] - 16 : Math.min(Math.max(0, pos.x), Math.max(0, W - 80)), y = pos.y == null ? 70 : Math.min(Math.max(0, pos.y), Math.max(0, Hh - 60));
-        w.style.left = x + 'px'; w.style.top = y + 'px';
-      }
-      function save() { lsSet('ifc:rvid', JSON.stringify(pos)); }
-      h.addEventListener('pointerdown', function (e) {
-        if (e.target.closest('button')) return; e.preventDefault();
-        var r = w.getBoundingClientRect(), pr = $('#room').getBoundingClientRect(), dx = e.clientX - r.left, dy = e.clientY - r.top;
-        w.classList.add('drag');
-        function mv(ev) { pos.x = ev.clientX - pr.left - dx; pos.y = ev.clientY - pr.top - dy; place(); }
-        function up() { w.classList.remove('drag'); removeEventListener('pointermove', mv); removeEventListener('pointerup', up); save(); }
-        addEventListener('pointermove', mv); addEventListener('pointerup', up);
-      });
-      w.querySelector('[data-vsz]').onclick = function () { pos.z = ((pos.z || 0) + 1) % SZ.length; place(); save(); };
+      var w = $('#rvid');
+      if (lsGet('ifc:rvid-big') === '1') w.classList.add('big');
+      w.querySelector('[data-vsz]').onclick = function () { w.classList.toggle('big'); lsSet('ifc:rvid-big', w.classList.contains('big') ? '1' : '0'); };
       w.querySelector('[data-vmin]').onclick = function () { w.hidden = true; $('#rvshow').hidden = false; };
-      $('#rvshow').onclick = function () { w.hidden = false; $('#rvshow').hidden = true; place(); };
-      addEventListener('resize', function () { if (ROOM) place(); });
-      document.addEventListener('fullscreenchange', function () { if (ROOM) setTimeout(place, 60); });
-      place();
+      $('#rvshow').onclick = function () { w.hidden = false; $('#rvshow').hidden = true; };
     })();
-    // video
+    // video (JaaS inside the video box; ⟳ starts it again; the bar says how it is going)
     var rv = $('#rvideo');
-    if (L.video) {
-      rv.innerHTML = '<div id="jaas" class="jaas"></div>';
+    function vst(t, bad) { var e = $('#rvst'); if (e) { e.textContent = t ? ' · ' + t : ''; e.className = bad ? 'bad' : ''; } }
+    async function startVideo() {
+      try { R.jitsi && R.jitsi.dispose(); } catch (e) {} R.jitsi = null;
+      if (!L.video) { rv.innerHTML = videoFallback(c); bindVideoButtons(); return; }
+      rv.innerHTML = '<div id="jaas" class="jaas"></div>'; vst('connecting…');
       try {
+        if (R.vstarted) { var fresh = await api('classroom/live?class=' + encodeURIComponent(classId)); if (fresh.video) L.video = fresh.video; }   // a new sign-in token
+        R.vstarted = true;
         await loadJs('https://8x8.vc/' + L.video.appId + '/external_api.js');
         R.jitsi = new JitsiMeetExternalAPI(L.video.domain, { roomName: L.video.room, jwt: L.video.jwt, parentNode: $('#jaas'), width: '100%', height: '100%',
-          configOverwrite: { prejoinConfig: { enabled: false }, disableDeepLinking: true, toolbarButtons: ['microphone', 'camera', 'desktop', 'chat', 'raisehand', 'tileview', 'hangup', 'settings'] }, interfaceConfigOverwrite: { FILM_STRIP_MAX_HEIGHT: 90 },
+          configOverwrite: { prejoinConfig: { enabled: false }, prejoinPageEnabled: false, disableDeepLinking: true, startWithAudioMuted: false, startWithVideoMuted: false, toolbarButtons: ['microphone', 'camera', 'desktop', 'chat', 'raisehand', 'tileview', 'hangup', 'settings'] }, interfaceConfigOverwrite: { FILM_STRIP_MAX_HEIGHT: 90 },
           userInfo: { displayName: (ME.profile && ME.profile.name) || '' } });
-      } catch (e) { rv.innerHTML = videoFallback(c); }
-    } else rv.innerHTML = videoFallback(c);
-    rv.querySelectorAll('[data-pop]').forEach(function (b) { b.onclick = function () { window.open(meetUrl(c), 'ifmeet', 'popup,width=520,height=760,left=' + Math.max(0, screen.availWidth - 540) + ',top=40'); }; });
-    rv.querySelectorAll('[data-copy]').forEach(function (b) { b.onclick = function () { (navigator.clipboard ? navigator.clipboard.writeText(b.dataset.copy) : Promise.reject()).then(function () { toast('Link copied'); }, function () { prompt('Copy this link', b.dataset.copy); }); }; });
+        R.jitsi.addListener('videoConferenceJoined', function () { vst('connected'); if (teach) try { R.jitsi.executeCommand('toggleLobby', false); } catch (e) {} });   // nobody waits to be let in
+        R.jitsi.addListener('videoConferenceLeft', function () { vst('left the call — ⟳ to join again', true); });
+        R.jitsi.addListener('errorOccurred', function (e) { var x = (e && e.error) || e || {}; vst((x.name || x.type || 'error') + (x.message ? ': ' + String(x.message).slice(0, 80) : ''), true); });
+        R.jitsi.addListener('cameraError', function (e) { vst('camera: ' + ((e && e.message) || 'not allowed'), true); });
+        R.jitsi.addListener('micError', function (e) { vst('microphone: ' + ((e && e.message) || 'not allowed'), true); });
+      } catch (e) { vst('could not start: ' + String(e && e.message || e).slice(0, 60), true); rv.innerHTML = videoFallback(c); bindVideoButtons(); }
+    }
+    function bindVideoButtons() {
+      rv.querySelectorAll('[data-pop]').forEach(function (b) { b.onclick = function () { window.open(meetUrl(c), 'ifmeet', 'popup,width=520,height=760,left=' + Math.max(0, screen.availWidth - 540) + ',top=40'); }; });
+      rv.querySelectorAll('[data-copy]').forEach(function (b) { b.onclick = function () { (navigator.clipboard ? navigator.clipboard.writeText(b.dataset.copy) : Promise.reject()).then(function () { toast('Link copied'); }, function () { prompt('Copy this link', b.dataset.copy); }); }; });
+    }
+    $('#rvid [data-vre]').onclick = function () { startVideo(); };
+    if ($('#rlink')) $('#rlink').onclick = function () { var u = location.origin + '/me/#/room/' + classId; (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(function () { toast('Student link copied: they sign in and join the video and slides at once'); }, function () { prompt('Copy this link for your students', u); }); };
+    startVideo();
     // the teacher's mouse on the slide: students see it as a red dot (sent at most 10 times a second)
     var ptrT = 0, ptrTrail = 0, ptrDot = null, ptrHide = 0;
     function sendPtr(e) {
@@ -1421,9 +1419,11 @@
     }
     function myId() { return (USER && USER.id) || myName; }
     chatLog.forEach(function (m) { drawMsg(m); });
-    function toggleChat(on) { var c = $('#rchat'); c.hidden = on == null ? !c.hidden : !on; if (!c.hidden) { unread = 0; badge(); setTimeout(function () { var i = $('#rci'); if (i) i.focus(); var l = $('#rcl'); l.scrollTop = l.scrollHeight; }, 30); } }
+    if (innerWidth >= 900 && lsGet('ifc:chat-closed') !== '1') setTimeout(function () { toggleChat(true); }, 0);   // the chat shows from the start (closing it is remembered)
+    function toggleChat(on) { var c = $('#rchat'); c.hidden = on == null ? !c.hidden : !on; $('#room').classList.toggle('chaton', !c.hidden); if (!c.hidden) { unread = 0; badge(); setTimeout(function () { var i = $('#rci'); if (i) i.focus(); var l = $('#rcl'); l.scrollTop = l.scrollHeight; }, 30); } }
     $('#rchatb').onclick = function () { toggleChat(); }; $('#rfschat').onclick = function () { toggleChat(); };
-    $('#rchat').querySelector('[data-cx]').onclick = function () { toggleChat(false); };
+    $('#rchat').querySelector('[data-cx]').onclick = function () { toggleChat(false); lsSet('ifc:chat-closed', '1'); };
+    $('#rchatb').addEventListener('click', function () { if (!$('#rchat').hidden) lsSet('ifc:chat-closed', '0'); });
     $('#rci').addEventListener('keydown', function (e) { e.stopPropagation(); });   // typing does not move the slides
     $('#rcf').onsubmit = function (e) {
       e.preventDefault(); var i = $('#rci'), t = i.value.trim(); if (!t) return;
@@ -1473,8 +1473,39 @@
       } catch (e) { $('#rsync').textContent = 'Live sync is not available right now — students can still follow on the shared screen.'; }
     } else $('#rsync').textContent = teach ? 'Live sync needs the Ably key (the same one as IF Live).' : '';
     if (teach) {
-      var sel = $('#rdeck'); sel.onchange = function () { if (sel.value) { open(sel.value, 1); history.replaceState(null, '', location.pathname + location.search + '#/room/' + classId + '/' + sel.value); } };
-      if (deckId) { sel.value = deckId; open(deckId, +(lsGet('ifc:pos:' + deckId) || 1)); }
+      // the slide picker: the student's own book first (remembered for this class), search across every book
+      var q = $('#rdq'), dl = $('#rdl');
+      function label(d) { return d.unit + ' · ' + d.title; }
+      function list(term) {
+        term = String(term || '').toLowerCase().trim();
+        var words = term.split(/\s+/).filter(Boolean), hit = function (d) { var t = (bookName(d.book) + ' ' + d.book + ' ' + d.unit + ' ' + d.title).toLowerCase(); return words.every(function (w) { return t.indexOf(w) >= 0; }); };
+        var score = function (d) { var u = String(d.unit).toLowerCase(); return words.some(function (w) { return w === u; }) ? 0 : 1; };   // "1a" finds unit 1A before 11A
+        var mine = mineFirst.filter(hit), rest = decks.filter(function (d) { return mineFirst.indexOf(d) < 0 && hit(d); });
+        if (words.length) { mine.sort(function (a, b) { return score(a) - score(b); }); rest.sort(function (a, b) { return score(a) - score(b); }); }
+        if (!term) rest = [];   // empty search: only the class's book (type to search the others)
+        var by = {}, order = []; rest.forEach(function (d) { if (!by[d.book]) { by[d.book] = []; order.push(d.book); } by[d.book].push(d); });
+        var h = '';
+        if (mine.length) h += '<div class="rdg">⭐ ' + esc(bookName(mineFirst[0].book)) + ' · this class</div>' + mine.slice(0, 80).map(function (d) { return '<button data-d="' + esc(d.id) + '"' + (d.id === R.id ? ' class="on"' : '') + '>' + esc(label(d)) + '</button>'; }).join('');
+        order.slice(0, 12).forEach(function (b) { h += '<div class="rdg">' + esc(bookName(b)) + '</div>' + by[b].slice(0, 40).map(function (d) { return '<button data-d="' + esc(d.id) + '">' + esc(label(d)) + '</button>'; }).join(''); });
+        if (!h) h = '<p class="small" style="padding:10px">' + (term ? 'Nothing found for “' + esc(term) + '”.' : 'Type a book, unit or title, e.g. “gold 2a” or “bucket list”.') + '</p>';
+        if (!term && mine.length) h += '<p class="small" style="padding:8px 10px;opacity:.75">Type to search every book.</p>';
+        dl.innerHTML = h; dl.hidden = false;
+      }
+      function pick(id) {
+        var d = decks.filter(function (x) { return x.id === id; })[0]; if (!d) return;
+        dl.hidden = true; q.value = bookName(d.book) + ' · ' + label(d); q.blur();
+        open(id, id === c.lastDeck ? +(lsGet('ifc:pos:' + id) || 1) : 1); history.replaceState(null, '', location.pathname + location.search + '#/room/' + classId + '/' + id);
+        if (d.book !== c.deckBook) mineFirst = decks.filter(function (x) { return x.book === d.book; });
+        c.deckBook = d.book; c.lastDeck = id;
+        api('classroom/deck', { method: 'POST', body: { class: classId, deck: id, book: d.book } }).catch(function () {});
+      }
+      q.addEventListener('focus', function () { q.select(); list(''); });
+      q.addEventListener('input', function () { list(q.value); });
+      q.addEventListener('keydown', function (e) { e.stopPropagation(); if (e.key === 'Escape') { dl.hidden = true; q.blur(); } if (e.key === 'Enter') { var b = dl.querySelector('button[data-d]'); if (b) pick(b.dataset.d); } });
+      dl.addEventListener('mousedown', function (e) { var b = e.target.closest('[data-d]'); if (b) { e.preventDefault(); pick(b.dataset.d); } });
+      document.addEventListener('mousedown', function (e) { if (dl && !dl.hidden && !e.target.closest('.rpick')) dl.hidden = true; });
+      var first = deckId || c.lastDeck;
+      if (first && decks.some(function (x) { return x.id === first; })) { var d0 = decks.filter(function (x) { return x.id === first; })[0]; q.value = bookName(d0.book) + ' · ' + label(d0); open(first, +(lsGet('ifc:pos:' + first) || 1)); if (!deckId) history.replaceState(null, '', location.pathname + location.search + '#/room/' + classId + '/' + first); }
     }
     $('#pf').onclick = function () { var st = $('#room'); if (document.fullscreenElement) document.exitFullscreen(); else (st.requestFullscreen || st.webkitRequestFullscreen).call(st); };
   }
