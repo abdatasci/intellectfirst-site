@@ -14,6 +14,7 @@ header{background:var(--navy);color:#fff;padding:18px 28px;display:flex;align-it
 header img{width:46px;height:auto}
 .brand{font-family:Georgia,'Times New Roman',serif;font-size:22px;letter-spacing:.08em}
 .brand small{display:block;color:var(--gold);font:600 11px/1.4 Inter,system-ui,sans-serif;letter-spacing:.24em;text-transform:uppercase}
+.lang{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:6px 14px;font:600 13px/1 Inter,system-ui,sans-serif;letter-spacing:.06em;cursor:pointer}.lang:hover{background:rgba(255,255,255,.12)}
 .live{margin-left:auto;font-size:14px;opacity:.9;display:flex;align-items:center;gap:8px}
 .dot{width:10px;height:10px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.7);animation:p 2s infinite}
 @keyframes p{0%{box-shadow:0 0 0 0 rgba(34,197,94,.6)}70%{box-shadow:0 0 0 10px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
@@ -43,22 +44,30 @@ td{padding:10px 12px;border-bottom:1px solid var(--line)}td.n{text-align:right;f
 </style>
 </head>
 <body>
-<header><img src="/brand/favicon-64.png" alt=""><div class="brand">IF Academy<small>Investor dashboard</small></div><div class="live"><span class="dot"></span><span id="upd">Loading…</span></div></header>
+<header><img src="/brand/favicon-64.png" alt=""><div class="brand">IF Academy<small id="bsub">Investor dashboard</small></div><div class="live"><span class="dot"></span><span id="upd">Loading…</span></div><button class="lang" id="lang" title="Русский / English">RU</button></header>
 <main id="app"><div class="center">Loading the school's figures…</div></main>
 <script>
 (function () {
-  var app = document.getElementById('app'), CH = {}, MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var app = document.getElementById('app'), CH = {}, MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], LAST = null;
+  // English / Русский (1 Dec 2026): the choice is kept; a Russian browser starts in Russian
+  var RU = {"Investor dashboard": "Панель инвестора", "Loading…": "Загрузка…", "Loading the school's figures…": "Загружаем показатели школы…", "Jan": "янв", "Feb": "фев", "Mar": "мар", "Apr": "апр", "May": "май", "Jun": "июн", "Jul": "июл", "Aug": "авг", "Sep": "сен", "Oct": "окт", "Nov": "ноя", "Dec": "дек", "first month": "первый месяц", "● same as last month": "● как в прошлом месяце", "pts": "п.п.", "vs last month": "к прошлому месяцу", "Please sign in": "Войдите в аккаунт", "This page is for IF Academy's director and investors. Scan your personal QR code, or sign in to your account.": "Эта страница — для директора и инвесторов IF Academy. Отсканируйте свой личный QR-код или войдите в аккаунт.", "Sign in": "Войти", "Not signed in": "Вы не вошли", " (so far)": " (пока)", "Since September 2026": "С сентября 2026", "Income and cash flow": "Доходы и денежный поток", "Income, expenses and net cash flow by month": "Доходы, расходы и чистый денежный поток по месяцам", "Income is tuition actually collected. Net = income − all expenses. The dotted line leaves out one-off investor repayments.": "Доход — фактически полученная оплата за обучение. Чистый поток = доход − все расходы. Пунктирная линия — без разовых выплат инвесторам.", "Where the money goes": "Куда уходят деньги", "Expenses by type each month.": "Расходы по видам за каждый месяц.", "Tuition: collected vs still to collect": "Оплата обучения: получено и ещё к получению", "Profit share since September (agreed split)": "Доля прибыли с сентября (согласованное распределение)", "Students: growth and retention": "Студенты: рост и удержание", "Joining and leaving each month · active students": "Пришли и ушли за месяц · активные студенты", "Retention: students who stayed from the month before": "Удержание: студенты, оставшиеся с прошлого месяца", "Above 80% is healthy for a language school.": "Выше 80% — хороший показатель для языковой школы.", "Groups": "Группы", "Teachers: performance and cost": "Преподаватели: результаты и затраты", "Income brought in for every 1 ₸ of teacher pay": "Доход на каждый 1 ₸ зарплаты преподавателя", "Tuition paid by each teacher's students ÷ the teacher's pay for the month.": "Оплата от студентов преподавателя ÷ его зарплата за месяц.", "Punctuality and attendance": "Пунктуальность и посещаемость", "On time: lessons started within 2 minutes (bot clock-ins). Attendance: students present in their lessons.": "Вовремя: занятие начато в пределах 2 минут (отметки в боте). Посещаемость: студенты, присутствовавшие на занятиях.", "Outlook": "Прогноз", "Figures update live from the school records every minute. Records start in September 2026. Student names and individual salaries are not shown.": "Показатели обновляются из учёта школы каждую минуту. Учёт ведётся с сентября 2026. Имена студентов и зарплаты отдельных сотрудников не показываются.", "School performance · ": "Показатели школы · ", "active students": "активных студентов", "on pause": "на паузе", "groups": "групп", "individual students": "индивидуальных студентов", "Active students": "Активные студенты", "Income collected": "Получено оплаты", "Net cash flow": "Чистый денежный поток", "Profit margin": "Рентабельность", "kept": "осталось", "Retention": "Удержание", "Income per student": "Доход на студента", "Total income": "Всего доходов", "months of records": "мес. учёта", "Total expenses": "Всего расходов", "of it one-off repayments": "из них разовые выплаты", "all running costs": "все текущие расходы", "without one-offs: ": "без разовых выплат: ", "Students joined": "Пришло студентов", "since October (September is the start)": "с октября (сентябрь — начало учёта)", "Students left": "Ушло студентов", "average retention ": "среднее удержание ", "Your pay for ": "Ваша зарплата за ", ":</b> you are underpaid by ": ":</b> недоплачено ", "Due ": "Начислено ", " · received ": " · получено ", " of it is not covered by the month's income yet": " из них пока не покрыто доходом месяца", " is received in full</b> (": " получена полностью</b> (", "Only you see this box.": "Этот блок видите только вы.", "Income": "Доход", "Expenses": "Расходы", "Net without one-off repayments": "Чистый поток без разовых выплат", "Salaries": "Зарплаты", "Rent": "Аренда", "Partner withdrawals": "Выплаты партнёрам", "Investor repayments": "Возврат инвесторам", "Website, apps & marketing": "Сайт, приложения и маркетинг", "Taxes & bank fees": "Налоги и банковские комиссии", "Office, equipment & other": "Офис, оборудование и прочее", "Collected": "Получено", "Still to collect": "Ещё к получению", "Based on net cash flow since September without one-off repayments: ": "По чистому денежному потоку с сентября без разовых выплат: ", ". The agreed split applies to 12-month profit from December 2026.": ". Согласованное распределение применяется к прибыли за 12 месяцев с декабря 2026.", "No profit to share since September yet.": "С сентября пока нет прибыли для распределения.", "Joined": "Пришли", "Left": "Ушли", "Students that month": "Студентов в месяце", "joined ▲ / left ▼": "пришли ▲ / ушли ▼", "students": "студенты", "Retention %": "Удержание %", "Healthy (80%)": "Норма (80%)", "Groups · income in ": "Группы · доход за ", "Group": "Группа", "Teacher": "Преподаватель", "Students": "Студенты", "Seats filled": "Заполнено мест", " of ": " из ", "₸ income per 1 ₸ of pay": "₸ дохода на 1 ₸ зарплаты", "no data": "нет данных", " ₸ for every 1 ₸ of pay": " ₸ на каждый 1 ₸ зарплаты", "On time %": "Вовремя %", "Student attendance %": "Посещаемость %", "Teachers · ": "Преподаватели · ", "Lessons": "Занятия", "Hours": "Часы", "On time": "Вовремя", "Attendance": "Посещаемость", "Income from their students": "Доход от их студентов", "Pay": "Зарплата", "Income ÷ pay": "Доход ÷ зарплата", "(director)": "(директор)", "All staff pay (teachers, manager, SMM)": "Зарплаты всех сотрудников (преподаватели, менеджер, SMM)", "Expected tuition · ": "Ожидаемая оплата · ", "payments already scheduled": "платежи уже запланированы", "Still to collect · ": "Ещё к получению · ", "tuition due but not paid yet": "оплата начислена, но ещё не получена", "Students on pause": "Студенты на паузе", "expected back later": "ожидаем возвращения", "Live · updated ": "Онлайн · обновлено ", "Could not refresh — retrying": "Не удалось обновить — повторяем", "Could not load the figures. Retrying in a minute…": "Не удалось загрузить показатели. Повтор через минуту…"};
+  var MONL = { en: ['January','February','March','April','May','June','July','August','September','October','November','December'], ru: ['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'] };
+  var LANG = (function () { try { var v = localStorage.getItem('ifinv:lang'); if (v) return v; } catch (e) {} return /^(ru|kk)/i.test(navigator.language || '') ? 'ru' : 'en'; })();
+  var L = function (en) { return LANG === 'ru' && RU[en] != null ? RU[en] : en; };
+  function setLangUi() { document.documentElement.lang = LANG; document.getElementById('lang').textContent = LANG === 'ru' ? 'EN' : 'RU'; document.getElementById('bsub').textContent = L('Investor dashboard'); document.title = 'IF Academy · ' + L('Investor dashboard'); }
+  document.getElementById('lang').onclick = function () { LANG = LANG === 'ru' ? 'en' : 'ru'; try { localStorage.setItem('ifinv:lang', LANG); } catch (e) {} setLangUi(); if (LAST) { Object.keys(CH).forEach(function (k) { CH[k].destroy(); }); CH = {}; render(LAST); } };
+  setLangUi(); if (LANG === 'ru') { document.getElementById('upd').textContent = L('Loading…'); app.innerHTML = '<div class="center">' + L("Loading the school's figures…") + '</div>'; }
   var NAVY = '#13294B', GOLD = '#C9A227', GREEN = '#15803d', RED = '#b42318', SKY = '#6b8fc7', GREY = '#94a3b8';
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
-  var tg = function (n) { return (Math.round(+n || 0)).toLocaleString('en-US').replace(/,/g, ' ') + ' ₸'; };
-  var short = function (n) { n = +n || 0; var a = Math.abs(n); return (n < 0 ? '−' : '') + (a >= 1e6 ? (a / 1e6).toFixed(2).replace(/\.?0+$/, '') + 'M' : a >= 1e3 ? Math.round(a / 1e3) + 'k' : a) + ' ₸'; };
-  var ml = function (m) { return MON[+m.slice(5, 7) - 1] + ' ' + m.slice(2, 4); };
-  var mlong = function (m) { return ['January','February','March','April','May','June','July','August','September','October','November','December'][+m.slice(5, 7) - 1] + ' ' + m.slice(0, 4); };
+  var tg = function (n) { return (Math.round(+n || 0)).toLocaleString('en-US').replace(/,/g, '\u00a0') + '\u00a0₸'; };
+  var short = function (n) { n = +n || 0; var a = Math.abs(n), ru = LANG === 'ru'; return (n < 0 ? '−' : '') + (a >= 1e6 ? (a / 1e6).toFixed(2).replace(/\.?0+$/, '').replace('.', ru ? ',' : '.') + (ru ? '\u00a0млн' : 'M') : a >= 1e3 ? Math.round(a / 1e3) + (ru ? '\u00a0тыс.' : 'k') : a) + '\u00a0₸'; };
+  var ml = function (m) { return L(MON[+m.slice(5, 7) - 1]) + ' ' + m.slice(2, 4); };
+  var mlong = function (m) { return MONL[LANG === 'ru' ? 'ru' : 'en'][+m.slice(5, 7) - 1] + ' ' + m.slice(0, 4); };
   function delta(cur, prev, money, pts) {
-    if (prev == null || cur == null) return '<span class="flat">first month</span>';
-    var d = cur - prev; if (!d) return '<span class="flat">● same as last month</span>';
-    var up = d > 0, txt = pts ? Math.abs(d) + ' pts' : money ? short(Math.abs(d)) : Math.abs(d);
-    return '<span class="' + (up ? 'up' : 'down') + '">' + (up ? '▲ ' : '▼ ') + txt + '</span> <span class="flat">vs last month</span>';
+    if (prev == null || cur == null) return '<span class="flat">' + L('first month') + '</span>';
+    var d = cur - prev; if (!d) return '<span class="flat">' + L('● same as last month') + '</span>';
+    var up = d > 0, txt = pts ? Math.abs(d) + ' ' + L('pts') : money ? short(Math.abs(d)) : Math.abs(d);
+    return '<span class="' + (up ? 'up' : 'down') + '">' + (up ? '▲ ' : '▼ ') + txt + '</span> <span class="flat">' + L('vs last month') + '</span>';
   }
   function chart(id, cfg) { if (CH[id]) { CH[id].data = cfg.data; CH[id].options = cfg.options; CH[id].update('none'); return; } CH[id] = new Chart(document.getElementById(id), cfg); }
   var money = function (v) { return short(v); };
@@ -67,108 +76,108 @@ td{padding:10px 12px;border-bottom:1px solid var(--line)}td.n{text-align:right;f
   async function load() {
     var r = await fetch('/api/school/investor', { credentials: 'same-origin', cache: 'no-store' });
     if (r.status === 401 || r.status === 403) {
-      app.innerHTML = '<div class="center"><h1>Please sign in</h1><p class="sub">This page is for IF Academy\'s director and investors. Scan your personal QR code, or sign in to your account.</p><a class="btn" href="/me/#/login?next=/investor/">Sign in</a></div>';
-      document.getElementById('upd').textContent = 'Not signed in'; return false;
+      app.innerHTML = '<div class="center"><h1>' + L('Please sign in') + '</h1><p class="sub">' + L("This page is for IF Academy's director and investors. Scan your personal QR code, or sign in to your account.") + '</p><a class="btn" href="/me/#/login?next=/investor/">' + L('Sign in') + '</a></div>';
+      document.getElementById('upd').textContent = L('Not signed in'); return false;
     }
     if (!r.ok) throw new Error(r.status);
-    render(await r.json()); return true;
+    LAST = await r.json(); render(LAST); return true;
   }
 
   function render(D) {
     var M = D.months, idx = M.findIndex(function (x) { return x.month === D.payMonth; }); if (idx < 0) idx = M.length - 1;
-    var F = M[idx], P = idx > 0 ? M[idx - 1] : null, labels = M.map(function (x) { return ml(x.month) + (x.partial ? ' (so far)' : ''); });
+    var F = M[idx], P = idx > 0 ? M[idx - 1] : null, labels = M.map(function (x) { return ml(x.month) + (x.partial ? L(' (so far)') : ''); });
     var first = !CH.money;
     if (first) app.innerHTML =
-      '<h1 id="ttl"></h1><p class="sub" id="lead"></p><div class="tiles" id="tiles"></div><h2 style="margin-top:26px">Since September 2026</h2><div class="tiles" id="cum"></div><div id="me"></div>' +
-      '<h2>Income and cash flow</h2><div class="grid2"><div class="card"><h3>Income, expenses and net cash flow by month</h3><div class="ch tall"><canvas id="money"></canvas></div><p class="note">Income is tuition actually collected. Net = income − all expenses. The dotted line leaves out one-off investor repayments.</p></div>' +
-      '<div class="card"><h3>Where the money goes</h3><div class="ch tall"><canvas id="cats"></canvas></div><p class="note">Expenses by type each month.</p></div></div>' +
-      '<div class="grid2" style="margin-top:18px"><div class="card"><h3>Tuition: collected vs still to collect</h3><div class="ch"><canvas id="collect"></canvas></div></div><div class="card"><h3>Profit share since September (agreed split)</h3><div class="ch"><canvas id="split"></canvas></div><p class="note" id="splitnote"></p></div></div>' +
-      '<h2>Students: growth and retention</h2><div class="grid2"><div class="card"><h3>Joining and leaving each month · active students</h3><div class="ch tall"><canvas id="flow"></canvas></div></div>' +
-      '<div class="card"><h3>Retention: students who stayed from the month before</h3><div class="ch tall"><canvas id="ret"></canvas></div><p class="note">Above 80% is healthy for a language school.</p></div></div>' +
-      '<div class="card" style="margin-top:18px"><h3 id="gh">Groups</h3><div id="groups"></div></div>' +
-      '<h2>Teachers: performance and cost</h2><div class="grid2"><div class="card"><h3>Income brought in for every 1 ₸ of teacher pay</h3><div class="ch"><canvas id="ratio"></canvas></div><p class="note">Tuition paid by each teacher\'s students ÷ the teacher\'s pay for the month.</p></div>' +
-      '<div class="card"><h3>Punctuality and attendance</h3><div class="ch"><canvas id="punct"></canvas></div><p class="note">On time: lessons started within 2 minutes (bot clock-ins). Attendance: students present in their lessons.</p></div></div>' +
+      '<h1 id="ttl"></h1><p class="sub" id="lead"></p><div class="tiles" id="tiles"></div><h2 style="margin-top:26px">' + L('Since September 2026') + '</h2><div class="tiles" id="cum"></div><div id="me"></div>' +
+      '<h2>' + L('Income and cash flow') + '</h2><div class="grid2"><div class="card"><h3>' + L('Income, expenses and net cash flow by month') + '</h3><div class="ch tall"><canvas id="money"></canvas></div><p class="note">' + L('Income is tuition actually collected. Net = income − all expenses. The dotted line leaves out one-off investor repayments.') + '</p></div>' +
+      '<div class="card"><h3>' + L('Where the money goes') + '</h3><div class="ch tall"><canvas id="cats"></canvas></div><p class="note">' + L('Expenses by type each month.') + '</p></div></div>' +
+      '<div class="grid2" style="margin-top:18px"><div class="card"><h3>' + L('Tuition: collected vs still to collect') + '</h3><div class="ch"><canvas id="collect"></canvas></div></div><div class="card"><h3>' + L('Profit share since September (agreed split)') + '</h3><div class="ch"><canvas id="split"></canvas></div><p class="note" id="splitnote"></p></div></div>' +
+      '<h2>' + L('Students: growth and retention') + '</h2><div class="grid2"><div class="card"><h3>' + L('Joining and leaving each month · active students') + '</h3><div class="ch tall"><canvas id="flow"></canvas></div></div>' +
+      '<div class="card"><h3>' + L('Retention: students who stayed from the month before') + '</h3><div class="ch tall"><canvas id="ret"></canvas></div><p class="note">' + L('Above 80% is healthy for a language school.') + '</p></div></div>' +
+      '<div class="card" style="margin-top:18px"><h3 id="gh">' + L('Groups') + '</h3><div id="groups"></div></div>' +
+      '<h2>' + L('Teachers: performance and cost') + '</h2><div class="grid2"><div class="card"><h3>' + L('Income brought in for every 1 ₸ of teacher pay') + '</h3><div class="ch"><canvas id="ratio"></canvas></div><p class="note">' + L("Tuition paid by each teacher's students ÷ the teacher's pay for the month.") + '</p></div>' +
+      '<div class="card"><h3>' + L('Punctuality and attendance') + '</h3><div class="ch"><canvas id="punct"></canvas></div><p class="note">' + L('On time: lessons started within 2 minutes (bot clock-ins). Attendance: students present in their lessons.') + '</p></div></div>' +
       '<div class="card" style="margin-top:18px"><div id="teach"></div></div>' +
-      '<h2>Outlook</h2><div class="tiles" id="out"></div>' +
-      '<p class="note" style="margin-top:28px">Figures update live from the school records every minute. Records start in September 2026. Student names and individual salaries are not shown.</p>';
+      '<h2>' + L('Outlook') + '</h2><div class="tiles" id="out"></div>' +
+      '<p class="note" style="margin-top:28px">' + L('Figures update live from the school records every minute. Records start in September 2026. Student names and individual salaries are not shown.') + '</p>';
 
-    document.getElementById('ttl').textContent = 'School performance · ' + mlong(F.month);
-    document.getElementById('lead').textContent = D.active + ' active students' + (D.frozen ? ' (+' + D.frozen + ' on pause)' : '') + ' · ' + D.groups.length + ' groups · ' + D.individual + ' individual students';
+    document.getElementById('ttl').textContent = L('School performance · ') + mlong(F.month);
+    document.getElementById('lead').textContent = D.active + ' ' + L('active students') + (D.frozen ? ' (+' + D.frozen + ' ' + L('on pause') + ')' : '') + ' · ' + D.groups.length + ' ' + L('groups') + ' · ' + D.individual + ' ' + L('individual students');
     var tiles = [
-      ['Active students', D.active, delta(F.students, P && P.students)],
-      ['Income collected', short(F.income), delta(F.income, P && P.income, true)],
-      ['Net cash flow', '<span class="' + (F.net >= 0 ? 'up' : 'down') + '">' + short(F.net) + '</span>', delta(F.net, P && P.net, true)],
-      ['Profit margin', F.margin == null ? '—' : F.margin + '%', '<span class="flat">' + (F.margin == null ? '' : tg(Math.max(0, F.net)) + ' kept') + '</span>'],
-      ['Retention', F.retention == null ? '—' : F.retention + '%', delta(F.retention, P && P.retention, false, true)],
-      ['Income per student', short(F.perStudent), delta(F.perStudent, P && P.perStudent, true)]
+      [L('Active students'), D.active, delta(F.students, P && P.students)],
+      [L('Income collected'), short(F.income), delta(F.income, P && P.income, true)],
+      [L('Net cash flow'), '<span class="' + (F.net >= 0 ? 'up' : 'down') + '">' + short(F.net) + '</span>', delta(F.net, P && P.net, true)],
+      [L('Profit margin'), F.margin == null ? '—' : F.margin + '%', '<span class="flat">' + (F.margin == null ? '' : tg(Math.max(0, F.net)) + ' ' + L('kept')) + '</span>'],
+      [L('Retention'), F.retention == null ? '—' : F.retention + '%', delta(F.retention, P && P.retention, false, true)],
+      [L('Income per student'), short(F.perStudent), delta(F.perStudent, P && P.perStudent, true)]
     ];
     document.getElementById('tiles').innerHTML = tiles.map(function (t) { return '<div class="tile"><div class="k">' + t[0] + '</div><div class="v">' + t[1] + '</div><div class="d">' + t[2] + '</div></div>'; }).join('');
     var sum = function (k) { return M.reduce(function (a, x) { return a + (+x[k] || 0); }, 0); }, inc = sum('income'), exp = sum('expenses'), oo = sum('oneOff');
     document.getElementById('cum').innerHTML = [
-      ['Total income', short(inc), M.length + ' months of records'],
-      ['Total expenses', short(exp), oo ? short(oo) + ' of it one-off repayments' : 'all running costs'],
-      ['Net cash flow', '<span class="' + (inc - exp >= 0 ? 'up' : 'down') + '">' + short(inc - exp) + '</span>', 'without one-offs: ' + short(inc - exp + oo)],
-      ['Students joined', sum('joined'), 'since October (September is the start)'],
-      ['Students left', sum('left'), 'average retention ' + (function () { var r = M.filter(function (x) { return x.retention != null; }); return r.length ? Math.round(r.reduce(function (a, x) { return a + x.retention; }, 0) / r.length) + '%' : '—'; })()]
+      [L('Total income'), short(inc), M.length + ' ' + L('months of records')],
+      [L('Total expenses'), short(exp), oo ? short(oo) + ' ' + L('of it one-off repayments') : L('all running costs')],
+      [L('Net cash flow'), '<span class="' + (inc - exp >= 0 ? 'up' : 'down') + '">' + short(inc - exp) + '</span>', L('without one-offs: ') + short(inc - exp + oo)],
+      [L('Students joined'), sum('joined'), L('since October (September is the start)')],
+      [L('Students left'), sum('left'), L('average retention ') + (function () { var r = M.filter(function (x) { return x.retention != null; }); return r.length ? Math.round(r.reduce(function (a, x) { return a + x.retention; }, 0) / r.length) + '%' : '—'; })()]
     ].map(function (t) { return '<div class="tile" style="border-top-color:var(--gold)"><div class="k">' + t[0] + '</div><div class="v">' + t[1] + '</div><div class="d flat">' + t[2] + '</div></div>'; }).join('');
-    var me = D.me; document.getElementById('me').innerHTML = me ? '<div class="me">' + (me.underpaid > 0 ? '⚠️ <b>Your pay for ' + mlong(me.month) + ':</b> you are underpaid by <b class="big">' + tg(me.underpaid) + '</b><br>Due ' + tg(me.due) + ' · received ' + tg(me.received) + (me.notCovered > 0 ? ' · ' + tg(me.notCovered) + ' of it is not covered by the month\'s income yet' : '') : '✅ <b>Your pay for ' + mlong(me.month) + ' is received in full</b> (' + tg(me.due) + ').') + '<div class="note">Only you see this box.</div></div>' : '';
+    var me = D.me; document.getElementById('me').innerHTML = me ? '<div class="me">' + (me.underpaid > 0 ? '⚠️ <b>' + L('Your pay for ') + mlong(me.month) + L(':</b> you are underpaid by ') + '<b class="big">' + tg(me.underpaid) + '</b><br>' + L('Due ') + tg(me.due) + L(' · received ') + tg(me.received) + (me.notCovered > 0 ? ' · ' + tg(me.notCovered) + L(' of it is not covered by the month\'s income yet') : '') : '✅ <b>' + L('Your pay for ') + mlong(me.month) + L(' is received in full</b> (') + tg(me.due) + ').') + '<div class="note">' + L('Only you see this box.') + '</div></div>' : '';
 
     var axisMoney = { ticks: { callback: function (v) { return short(v); } }, grid: { color: '#efe9d8' } };
     chart('money', { type: 'bar', data: { labels: labels, datasets: [
-      { label: 'Income', data: M.map(function (x) { return x.income; }), backgroundColor: NAVY, borderRadius: 6, order: 2 },
-      { label: 'Expenses', data: M.map(function (x) { return x.expenses; }), backgroundColor: GOLD, borderRadius: 6, order: 2 },
-      { label: 'Net cash flow', type: 'line', data: M.map(function (x) { return x.net; }), borderColor: GREEN, backgroundColor: GREEN, borderWidth: 3, pointRadius: 6, tension: .3, order: 1 },
-      { label: 'Net without one-off repayments', type: 'line', data: M.map(function (x) { return x.netUnderlying; }), borderColor: GREEN, borderDash: [6, 6], borderWidth: 2, pointRadius: 3, tension: .3, order: 1 }] },
+      { label: L('Income'), data: M.map(function (x) { return x.income; }), backgroundColor: NAVY, borderRadius: 6, order: 2 },
+      { label: L('Expenses'), data: M.map(function (x) { return x.expenses; }), backgroundColor: GOLD, borderRadius: 6, order: 2 },
+      { label: L('Net cash flow'), type: 'line', data: M.map(function (x) { return x.net; }), borderColor: GREEN, backgroundColor: GREEN, borderWidth: 3, pointRadius: 6, tension: .3, order: 1 },
+      { label: L('Net without one-off repayments'), type: 'line', data: M.map(function (x) { return x.netUnderlying; }), borderColor: GREEN, borderDash: [6, 6], borderWidth: 2, pointRadius: 3, tension: .3, order: 1 }] },
       options: { maintainAspectRatio: false, plugins: { tooltip: { callbacks: { label: function (c) { return c.dataset.label + ': ' + tg(c.raw); } } }, legend: { position: 'bottom' } }, scales: { y: axisMoney } } });
     var CATS = ['Salaries', 'Rent', 'Partner withdrawals', 'Investor repayments', 'Website, apps & marketing', 'Taxes & bank fees', 'Office, equipment & other'], CC = [NAVY, '#3b5b8f', '#a16207', '#7c3aed', GOLD, GREY, '#cbb26a'];
-    chart('cats', { type: 'bar', data: { labels: labels, datasets: CATS.map(function (c, i) { return { label: c, data: M.map(function (x) { return x.cats[c] || 0; }), backgroundColor: CC[i] }; }) },
+    chart('cats', { type: 'bar', data: { labels: labels, datasets: CATS.map(function (c, i) { return { label: L(c), data: M.map(function (x) { return x.cats[c] || 0; }), backgroundColor: CC[i] }; }) },
       options: { maintainAspectRatio: false, plugins: { tooltip: { callbacks: { label: function (c) { return c.dataset.label + ': ' + tg(c.raw); } } }, legend: { position: 'bottom' } }, scales: { x: { stacked: true }, y: Object.assign({ stacked: true }, axisMoney) } } });
     chart('collect', { type: 'bar', data: { labels: labels, datasets: [
-      { label: 'Collected', data: M.map(function (x) { return x.income; }), backgroundColor: NAVY, borderRadius: 6 },
-      { label: 'Still to collect', data: M.map(function (x) { return x.unpaid; }), backgroundColor: '#e8c96a', borderRadius: 6 }] },
+      { label: L('Collected'), data: M.map(function (x) { return x.income; }), backgroundColor: NAVY, borderRadius: 6 },
+      { label: L('Still to collect'), data: M.map(function (x) { return x.unpaid; }), backgroundColor: '#e8c96a', borderRadius: 6 }] },
       options: { maintainAspectRatio: false, plugins: { tooltip: { callbacks: { label: function (c) { return c.dataset.label + ': ' + tg(c.raw); } } }, legend: { position: 'bottom' } }, scales: { x: { stacked: true }, y: Object.assign({ stacked: true }, axisMoney) } } });
     var cumU = M.reduce(function (a, x) { return a + (+x.netUnderlying || 0); }, 0), base = Math.max(0, cumU);
     chart('split', { type: 'doughnut', data: { labels: D.split.map(function (s) { return s.who + ' ' + s.share + '%'; }), datasets: [{ data: D.split.map(function (s) { return Math.round(base * s.share / 100); }), backgroundColor: [NAVY, GOLD, SKY], borderWidth: 2 }] },
       options: { maintainAspectRatio: false, cutout: '58%', plugins: { legend: { position: 'right' }, tooltip: { callbacks: { label: function (c) { return c.label + ': ' + tg(c.raw); } } } } } });
-    document.getElementById('splitnote').textContent = base > 0 ? 'Based on net cash flow since September without one-off repayments: ' + tg(base) + '. The agreed split applies to 12-month profit from December 2026.' : 'No profit to share since September yet.';
+    document.getElementById('splitnote').textContent = base > 0 ? L('Based on net cash flow since September without one-off repayments: ') + tg(base) + L('. The agreed split applies to 12-month profit from December 2026.') : L('No profit to share since September yet.');
 
     var M2 = M.slice(1);
-    chart('flow', { type: 'bar', data: { labels: M2.map(function (x) { return ml(x.month) + (x.partial ? ' (so far)' : ''); }), datasets: [
-      { label: 'Joined', data: M2.map(function (x) { return x.joined; }), backgroundColor: GREEN, borderRadius: 6, order: 2 },
-      { label: 'Left', data: M2.map(function (x) { return -(x.left || 0); }), backgroundColor: RED, borderRadius: 6, order: 2 },
-      { label: 'Students that month', type: 'line', data: M2.map(function (x) { return x.students; }), borderColor: NAVY, backgroundColor: NAVY, borderWidth: 3, pointRadius: 6, yAxisID: 'y2', order: 1 }] },
-      options: { maintainAspectRatio: false, plugins: { legend: { position: 'bottom' }, tooltip: { callbacks: { label: function (c) { return c.dataset.label + ': ' + Math.abs(c.raw); } } } }, scales: { y: { ticks: { callback: function (v) { return Math.abs(v); } }, title: { display: true, text: 'joined ▲ / left ▼' } }, y2: { position: 'right', grid: { display: false }, beginAtZero: true, title: { display: true, text: 'students' } } } } });
-    chart('ret', { type: 'line', data: { labels: M2.map(function (x) { return ml(x.month); }), datasets: [{ label: 'Retention %', data: M2.map(function (x) { return x.retention; }), borderColor: GOLD, backgroundColor: 'rgba(201,162,39,.18)', fill: true, borderWidth: 3, pointRadius: 7, tension: .3 }, { label: 'Healthy (80%)', data: M2.map(function () { return 80; }), borderColor: GREY, borderDash: [6, 6], pointRadius: 0, borderWidth: 2 }] },
+    chart('flow', { type: 'bar', data: { labels: M2.map(function (x) { return ml(x.month) + (x.partial ? L(' (so far)') : ''); }), datasets: [
+      { label: L('Joined'), data: M2.map(function (x) { return x.joined; }), backgroundColor: GREEN, borderRadius: 6, order: 2 },
+      { label: L('Left'), data: M2.map(function (x) { return -(x.left || 0); }), backgroundColor: RED, borderRadius: 6, order: 2 },
+      { label: L('Students that month'), type: 'line', data: M2.map(function (x) { return x.students; }), borderColor: NAVY, backgroundColor: NAVY, borderWidth: 3, pointRadius: 6, yAxisID: 'y2', order: 1 }] },
+      options: { maintainAspectRatio: false, plugins: { legend: { position: 'bottom' }, tooltip: { callbacks: { label: function (c) { return c.dataset.label + ': ' + Math.abs(c.raw); } } } }, scales: { y: { ticks: { callback: function (v) { return Math.abs(v); } }, title: { display: true, text: L('joined ▲ / left ▼') } }, y2: { position: 'right', grid: { display: false }, beginAtZero: true, title: { display: true, text: L('students') } } } } });
+    chart('ret', { type: 'line', data: { labels: M2.map(function (x) { return ml(x.month); }), datasets: [{ label: L('Retention %'), data: M2.map(function (x) { return x.retention; }), borderColor: GOLD, backgroundColor: 'rgba(201,162,39,.18)', fill: true, borderWidth: 3, pointRadius: 7, tension: .3 }, { label: L('Healthy (80%)'), data: M2.map(function () { return 80; }), borderColor: GREY, borderDash: [6, 6], pointRadius: 0, borderWidth: 2 }] },
       options: { maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } }, scales: { y: { min: 0, max: 100, ticks: { callback: function (v) { return v + '%'; } } } } } });
 
-    document.getElementById('gh').textContent = 'Groups · income in ' + mlong(D.groupMonth || D.payMonth);
+    document.getElementById('gh').textContent = L('Groups · income in ') + mlong(D.groupMonth || D.payMonth);
     var gmax = Math.max.apply(null, D.groups.map(function (g) { return g.income; }).concat([1]));
-    document.getElementById('groups').innerHTML = '<table><tr><th>Group</th><th>Teacher</th><th>Students</th><th>Seats filled</th><th style="text-align:right">Income</th></tr>' + D.groups.map(function (g) {
-      return '<tr><td><b>' + esc(g.group) + '</b></td><td>' + esc(g.teacher) + '</td><td class="n">' + g.students + '</td><td><div class="bar"><i style="width:' + Math.min(100, Math.round(g.students / g.seats * 100)) + '%"></i></div><span class="note">' + g.students + ' of ' + g.seats + '</span></td><td class="n">' + tg(g.income) + '</td></tr>';
+    document.getElementById('groups').innerHTML = '<table><tr><th>' + L('Group') + '</th><th>' + L('Teacher') + '</th><th>' + L('Students') + '</th><th>' + L('Seats filled') + '</th><th style="text-align:right">' + L('Income') + '</th></tr>' + D.groups.map(function (g) {
+      return '<tr><td><b>' + esc(g.group) + '</b></td><td>' + esc(g.teacher) + '</td><td class="n">' + g.students + '</td><td><div class="bar"><i style="width:' + Math.min(100, Math.round(g.students / g.seats * 100)) + '%"></i></div><span class="note">' + g.students + L(' of ') + g.seats + '</span></td><td class="n">' + tg(g.income) + '</td></tr>';
     }).join('') + '</table>';
 
     var T = D.teachers.filter(function (t) { return !t.director; });
-    chart('ratio', { type: 'bar', data: { labels: T.map(function (t) { return t.name.split(' ')[0]; }), datasets: [{ label: '₸ income per 1 ₸ of pay', data: T.map(function (t) { return t.ratio; }), backgroundColor: T.map(function (t) { return (t.ratio || 0) >= 2 ? GREEN : (t.ratio || 0) >= 1 ? GOLD : RED; }), borderRadius: 6 }] },
-      options: { indexAxis: 'y', maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { callbacks: { label: function (c) { return c.raw == null ? 'no data' : c.raw + ' ₸ for every 1 ₸ of pay'; } } } }, scales: { x: { beginAtZero: true } } } });
+    chart('ratio', { type: 'bar', data: { labels: T.map(function (t) { return t.name.split(' ')[0]; }), datasets: [{ label: L('₸ income per 1 ₸ of pay'), data: T.map(function (t) { return t.ratio; }), backgroundColor: T.map(function (t) { return (t.ratio || 0) >= 2 ? GREEN : (t.ratio || 0) >= 1 ? GOLD : RED; }), borderRadius: 6 }] },
+      options: { indexAxis: 'y', maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { callbacks: { label: function (c) { return c.raw == null ? L('no data') : c.raw + L(' ₸ for every 1 ₸ of pay'); } } } }, scales: { x: { beginAtZero: true } } } });
     chart('punct', { type: 'bar', data: { labels: D.teachers.map(function (t) { return t.name.split(' ')[0]; }), datasets: [
-      { label: 'On time %', data: D.teachers.map(function (t) { return t.onTime; }), backgroundColor: NAVY, borderRadius: 6 },
-      { label: 'Student attendance %', data: D.teachers.map(function (t) { return t.attendance; }), backgroundColor: GOLD, borderRadius: 6 }] },
+      { label: L('On time %'), data: D.teachers.map(function (t) { return t.onTime; }), backgroundColor: NAVY, borderRadius: 6 },
+      { label: L('Student attendance %'), data: D.teachers.map(function (t) { return t.attendance; }), backgroundColor: GOLD, borderRadius: 6 }] },
       options: { maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } }, scales: { y: { min: 0, max: 100, ticks: { callback: function (v) { return v + '%'; } } } } } });
     var showPay = D.director;
-    document.getElementById('teach').innerHTML = '<h3>Teachers · ' + mlong(D.payMonth) + '</h3><table><tr><th>Teacher</th><th style="text-align:right">Lessons</th><th style="text-align:right">Hours</th><th style="text-align:right">On time</th><th style="text-align:right">Attendance</th><th style="text-align:right">Income from their students</th>' + (showPay ? '<th style="text-align:right">Pay</th>' : '') + '<th style="text-align:right">Income ÷ pay</th></tr>' +
-      D.teachers.map(function (t) { return '<tr><td><b>' + esc(t.name) + '</b>' + (t.director ? ' <span class="note">(director)</span>' : '') + '</td><td class="n">' + (t.lessons || 0) + '</td><td class="n">' + (t.hours || 0) + '</td><td class="n">' + (t.onTime == null ? '—' : t.onTime + '%') + '</td><td class="n">' + (t.attendance == null ? '—' : t.attendance + '%') + '</td><td class="n">' + tg(t.income) + '</td>' + (showPay ? '<td class="n">' + (t.pay == null ? '—' : tg(t.pay)) + '</td>' : '') + '<td class="n">' + (t.ratio == null ? '—' : t.ratio + '×') + '</td></tr>'; }).join('') +
-      '<tr><td colspan="' + (showPay ? 6 : 5) + '"><b>All staff pay (teachers, manager, SMM)</b></td><td class="n" colspan="2"><b>' + tg(D.staffTotal) + '</b></td></tr></table>';
+    document.getElementById('teach').innerHTML = '<h3>' + L('Teachers · ') + mlong(D.payMonth) + '</h3><table><tr><th>' + L('Teacher') + '</th><th style="text-align:right">' + L('Lessons') + '</th><th style="text-align:right">' + L('Hours') + '</th><th style="text-align:right">' + L('On time') + '</th><th style="text-align:right">' + L('Attendance') + '</th><th style="text-align:right">' + L('Income from their students') + '</th>' + (showPay ? '<th style="text-align:right">' + L('Pay') + '</th>' : '') + '<th style="text-align:right">' + L('Income ÷ pay') + '</th></tr>' +
+      D.teachers.map(function (t) { return '<tr><td><b>' + esc(t.name) + '</b>' + (t.director ? ' <span class="note">' + L('(director)') + '</span>' : '') + '</td><td class="n">' + (t.lessons || 0) + '</td><td class="n">' + (t.hours || 0) + '</td><td class="n">' + (t.onTime == null ? '—' : t.onTime + '%') + '</td><td class="n">' + (t.attendance == null ? '—' : t.attendance + '%') + '</td><td class="n">' + tg(t.income) + '</td>' + (showPay ? '<td class="n">' + (t.pay == null ? '—' : tg(t.pay)) + '</td>' : '') + '<td class="n">' + (t.ratio == null ? '—' : t.ratio + '×') + '</td></tr>'; }).join('') +
+      '<tr><td colspan="' + (showPay ? 6 : 5) + '"><b>' + L('All staff pay (teachers, manager, SMM)') + '</b></td><td class="n" colspan="2"><b>' + tg(D.staffTotal) + '</b></td></tr></table>';
 
     var O = D.outlook;
     document.getElementById('out').innerHTML = [
-      ['Expected tuition · ' + mlong(O.nextMonth), short(O.nextExpected), 'payments already scheduled'],
-      ['Still to collect · ' + mlong(D.current), short(O.unpaidNow), 'tuition due but not paid yet'],
-      ['Students on pause', D.frozen, 'expected back later']
+      [L('Expected tuition · ') + mlong(O.nextMonth), short(O.nextExpected), L('payments already scheduled')],
+      [L('Still to collect · ') + mlong(D.current), short(O.unpaidNow), L('tuition due but not paid yet')],
+      [L('Students on pause'), D.frozen, L('expected back later')]
     ].map(function (t) { return '<div class="tile"><div class="k">' + t[0] + '</div><div class="v">' + t[1] + '</div><div class="d flat">' + t[2] + '</div></div>'; }).join('');
-    var u = new Date(D.updated); document.getElementById('upd').textContent = 'Live · updated ' + u.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    var u = new Date(D.updated); document.getElementById('upd').textContent = L('Live · updated ') + u.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
   }
 
-  function tick() { load().then(function (ok) { if (ok) setTimeout(tick, 60000); }).catch(function (e) { console.error(e); document.getElementById('upd').textContent = 'Could not refresh — retrying'; setTimeout(tick, 60000); if (!CH.money) app.innerHTML = '<div class="center">Could not load the figures. Retrying in a minute…</div>'; }); }
+  function tick() { load().then(function (ok) { if (ok) setTimeout(tick, 60000); }).catch(function (e) { console.error(e); document.getElementById('upd').textContent = L('Could not refresh — retrying'); setTimeout(tick, 60000); if (!CH.money) app.innerHTML = '<div class="center">' + L('Could not load the figures. Retrying in a minute…') + '</div>'; }); }
   tick();
 })();
 </script>
