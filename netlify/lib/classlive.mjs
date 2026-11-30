@@ -14,12 +14,20 @@ export function ablyToken(clientId, capability) {
   return { keyName, ttl, capability: cap, clientId, timestamp, nonce, mac };
 }
 
+/** A private key pasted into Netlify in any shape (one line, \n written out, spaces for line breaks): back to PEM. */
+function pem(k) {
+  k = String(k).replace(/\\n/g, '\n').trim();
+  const m = k.match(/-----BEGIN ([A-Z ]+)-----([\s\S]*?)-----END \1-----/);
+  if (!m) return k;
+  const body = m[2].replace(/\s+/g, '').match(/.{1,64}/g) || [];
+  return `-----BEGIN ${m[1]}-----\n${body.join('\n')}\n-----END ${m[1]}-----\n`;
+}
 const b64u = v => Buffer.from(typeof v === 'string' ? v : JSON.stringify(v)).toString('base64url');
 /** A JaaS meeting token (RS256), or null when JaaS is not set up. Teachers are moderators. */
 export function jaasToken({ room, name, email, id, moderator }) {
   const appId = env('JAAS_APP_ID'), kid = env('JAAS_KID'); let key = env('JAAS_PRIVATE_KEY');
   if (!appId || !kid || !key) return null;
-  key = key.replace(/\\n/g, '\n');
+  key = pem(key);
   const now = Math.floor(Date.now() / 1000);
   const head = { alg: 'RS256', typ: 'JWT', kid };
   const body = { aud: 'jitsi', iss: 'chat', sub: appId, room: '*', iat: now, nbf: now - 10, exp: now + 4 * 3600,
