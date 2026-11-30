@@ -214,7 +214,7 @@ export default async (req) => {
       try { const uid = await S().get(`bot/chat/${q.message?.chat?.id || q.from?.id}`), p = uid && await getProfile(uid); const { salCallback } = await import('../lib/salbot.mjs'); await salCallback(q, p || {}); } catch (e) { console.error('salary callback', e.message); }
       return new Response('ok');
     }
-    if (/^(py$|pg$|pG:|pa:|pm:|po:|pu$|px$|pr:|pR:)/.test(String(q.data || ''))) {   // ✏️ Record a payment (director and manager)
+    if (/^(py$|pg$|pG:|pa:|pm:|po:|pu$|px$|pr:|pR:|pf:)/.test(String(q.data || ''))) {   // ✏️ Record a payment (director and manager)
       try { const uid = await S().get(`bot/chat/${q.message?.chat?.id || q.from?.id}`), p = uid && await getProfile(uid); if (!isAdminP(p)) await tg('answerCallbackQuery', { callback_query_id: q.id, text: 'Only the director and the manager can record payments.', show_alert: true }); else { const { payCallback } = await import('../lib/paybot.mjs'); await payCallback(q, p); } }
       catch (e) { console.error('pay button', e.message); await tg('answerCallbackQuery', { callback_query_id: q.id, text: 'Something went wrong. Try again.' }).catch(() => {}); }
       return new Response('ok');

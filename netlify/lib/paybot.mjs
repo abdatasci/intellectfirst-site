@@ -4,6 +4,7 @@
 // A saved payment can be undone from the same message.
 //   callbacks: py (start) · pg (groups) · pG:<gid> · pa:<sid>:<YYYY-MM> · pm:<sid>:<YYYY-MM>:<method>[:<amount>]
 //              po:<sid>:<YYYY-MM> (type an amount) · pu (undo the last one) · px (close)
+//              pf:<sid>:<YYYY-MM> (change the month's fee, e.g. a part month after excused absences)
 //              pr:<receipt no> (show me the receipt PDF) · pR:<sid>:<YYYY-MM> (send the receipt to the student again)
 // Every saved payment gets a signed PDF receipt sent to the student by the bot (lib/payreceipt.mjs); Undo cancels it.
 //   state:     school store bot/pay/<chatId> {sid, month, awaiting}, bot/payundo/<chatId> {sid, month, prev}
@@ -26,7 +27,7 @@ const groupsOf = s => (s.gs && s.gs.length ? s.gs : [s.g]).filter(Boolean);
 const owedOf = r => r ? Math.max(0, (+r.due || 0) - (+r.disc || 0) - (+r.paid || 0)) : 0;
 
 export const PAY_BUTTON = [{ text: '✏️ Record a payment', callback_data: 'py' }];
-export const isPayData = d => /^(py$|pg$|pG:|pa:|pm:|po:|pu$|px$|pr:|pR:)/.test(String(d || ''));
+export const isPayData = d => /^(py$|pg$|pG:|pa:|pm:|po:|pu$|px$|pr:|pR:|pf:)/.test(String(d || ''));
 
 /** The month to record for a student: the earliest month (last 2 and next 1) with something still owed, else this month. */
 function monthFor(P, sid) {
@@ -63,6 +64,7 @@ async function card(sid, month) {
   const k = `${sid}:${month}`, rows = [];
   if (owed) { rows.push([{ text: `${ICON.K} · ${money(owed)}`, callback_data: `pm:${k}:K` }, { text: `${ICON.C} · ${money(owed)}`, callback_data: `pm:${k}:C` }]); rows.push([{ text: ICON.I, callback_data: `pm:${k}:I` }, { text: ICON.D, callback_data: `pm:${k}:D` }]); }
   rows.push([{ text: '✍️ Another amount', callback_data: `po:${k}` }, ...(paid > 0 ? [{ text: '🧾 Resend receipt', callback_data: `pR:${k}` }] : [])]);
+  rows.push([{ text: `💲 Change the fee (${money(fee) || '₸0'})`, callback_data: `pf:${k}` }]);
   rows.push([{ text: '◀ ' + mn(addM(month, -1)), callback_data: `pa:${sid}:${addM(month, -1)}` }, { text: mn(addM(month, 1)) + ' ▶', callback_data: `pa:${sid}:${addM(month, 1)}` }]);
   rows.push([{ text: '↩ Back to the list', callback_data: 'py' }, { text: '✖ Close', callback_data: 'px' }]);
   return { text: lines.join('\n') + (owed ? '\n\nHow was it paid? (the full amount, dated today)' : ''), kb: { inline_keyboard: rows }, owed };
@@ -115,6 +117,11 @@ export async function payCallback(q, p) {
   if (data.startsWith('pa:')) {
     const [, sid, month] = data.split(':'); await answer(q, '');
     const c = await card(sid, month); await edit(q, c.text, c.kb); return true;
+  }
+  if (data.startsWith('pf:')) {
+    const [, sid, month] = data.split(':'); await answer(q, '');
+    await S().setJSON(`bot/pay/${chatId}`, { sid, month, awaiting: true, fee: true, at: Date.now() });
+    await tgSend(chatId, `💲 Type ${mn(month)}'s fee for this student, e.g. 80000 (or 53333 for a part month).`, { reply_markup: { force_reply: true } }); return true;
   }
   if (data.startsWith('po:')) {
     const [, sid, month] = data.split(':'); await answer(q, '');
@@ -177,6 +184,13 @@ export async function payText(chatId, text) {
   const m = String(text || '').replace(/[\s ,₸тг.]/gi, '').match(/^(\d{3,7})$/);
   if (!m) { await tgSend(chatId, 'Please type just the amount in tenge, e.g. 30000. Or press ✖ Close.', { reply_markup: { inline_keyboard: [[{ text: '✖ Close', callback_data: 'px' }]] } }); return true; }
   const amt = +m[1]; await S().setJSON(`bot/pay/${chatId}`, { ...st, awaiting: false });
+  if (st.fee) {   // 💲 Change the fee: the month's fee only (what is paid stays)
+    const D = { students: await coll('students'), groups: await coll('groups'), payments: await coll('payments') };
+    const res = run(D, [{ op: 'payment', student: st.sid, month: st.month, due: amt, note: [D.payments[st.month]?.rows?.[st.sid]?.note, `Fee set in the bot`].filter(Boolean).join(' · ').slice(0, 300) }]);
+    if (!res.touched.has('payments')) { await tgSend(chatId, 'Could not change the fee: ' + res.lines.map(l => l.text).join('; ')); return true; }
+    await A().setJSON('c/payments', D.payments); const sp = (await A().get('stamp', { type: 'json' })) || {}; sp.payments = Date.now(); await A().setJSON('stamp', sp);
+    const c = await card(st.sid, st.month); await tgSend(chatId, `💲 Fee for ${mn(st.month)} set to ${money(amt)}.\n\n` + c.text, { reply_markup: c.kb }); return true;
+  }
   const k = `${st.sid}:${st.month}:`;
   await tgSend(chatId, `${money(amt)} for ${mn(st.month)} — how was it paid?`, { reply_markup: { inline_keyboard: [
     [{ text: ICON.K, callback_data: `pm:${k}K:${amt}` }, { text: ICON.C, callback_data: `pm:${k}C:${amt}` }],
