@@ -46,7 +46,17 @@ export async function staffDue(month) {
     else out.set(key, { key, name: f.name, role: DUTY[f.duty] || f.duty, due: Math.round(f.total || 0), fixed: f.total, uid: f.uid });
   }
   const paid = await paidList(month);
-  return { from: P.from, to: P.to, list: [...out.values()].map(x => { const p = paid.filter(y => y.key === x.key).reduce((a, y) => a + y.amount, 0); return { ...x, paid: p, left: Math.max(0, x.due - p) }; }).sort((a, b) => b.due - a.due || a.name.localeCompare(b.name)) };
+  // salaries entered straight in IF Admin → Expenses (staff set, a salary category) count as paid too, by name
+  const [E, Staff] = await Promise.all(['expenses', 'staff'].map(async c => (await A().get('c/' + c, { type: 'json' })) || {}));
+  const fromBot = new Set(paid.map(y => y.exp)), byName = {};
+  for (const [id, i] of Object.entries(((E[month] || {}).items) || {})) {
+    if (!i || fromBot.has(id) || !/salar/i.test(i.cat || '') || !i.staff || !Staff[i.staff]) continue;
+    const n = String(Staff[i.staff].n || '').trim().toLowerCase(); byName[n] = (byName[n] || 0) + (+i.amt || 0);
+  }
+  const extra = name => byName[String(name || '').trim().toLowerCase()] || 0;
+  const dT = P.teachers.find(T => T.teacherId === DIRECTOR_TID && T.salary);
+  const director = dT ? { due: Math.round(dT.total || 0), received: extra(dT.name), short: Math.round(dT.salary.short || 0) } : null;
+  return { from: P.from, to: P.to, director, list: [...out.values()].map(x => { const p = paid.filter(y => y.key === x.key).reduce((a, y) => a + y.amount, 0) + extra(x.name); return { ...x, paid: p, left: Math.max(0, x.due - p) }; }).sort((a, b) => b.due - a.due || a.name.localeCompare(b.name)) };
 }
 
 async function listView(month) {
@@ -55,7 +65,8 @@ async function listView(month) {
   rows.push([{ text: '◀ ' + mn(addM(month, -1)), callback_data: 'sa:' + addM(month, -1) }, { text: mn(addM(month, 1)) + ' ▶', callback_data: 'sa:' + addM(month, 1) }]);
   rows.push([{ text: '✖ Close', callback_data: 'sx' }]);
   const fd = d => d.slice(8) + '.' + d.slice(5, 7);
-  return { text: `💰 Salaries · ${mn(month)} (lessons ${fd(D.from)}–${fd(D.to)})\nTo pay ${money(tot) || '₸0'} · paid ${money(paid) || '₸0'} · left ${money(Math.max(0, tot - paid)) || '₸0'}\n○ not paid · ◐ part paid · ✅ paid\nWho did you pay?`, kb: { inline_keyboard: rows } };
+  const d = D.director, me = d ? `\n👤 Your pay: ${money(d.due) || '₸0'} · received ${money(d.received) || '₸0'}` + (d.received < d.due ? `\n⚠️ You are underpaid by ${money(d.due - d.received)}${d.short > 0 ? ` (${money(d.short)} of it not covered by the month's income yet)` : ''}` : '\n✅ You are paid in full.') + '\n' : '';
+  return { text: `💰 Salaries · ${mn(month)} (lessons ${fd(D.from)}–${fd(D.to)})${me}\nStaff — to pay ${money(tot) || '₸0'} · paid ${money(paid) || '₸0'} · left ${money(Math.max(0, tot - paid)) || '₸0'}\n○ not paid · ◐ part paid · ✅ paid\nWho did you pay?`, kb: { inline_keyboard: rows } };
 }
 
 async function personView(month, key) {
