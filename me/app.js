@@ -1327,10 +1327,10 @@
      so late joiners land on the current slide). Video: JaaS embedded when set up, otherwise the call opens in its own window. */
   var ROOM = null;
   function loadJs(src) { return new Promise(function (ok, no) { if (document.querySelector('script[src="' + src + '"]')) return ok(); var t = document.createElement('script'); t.src = src; t.onload = ok; t.onerror = no; document.head.appendChild(t); }); }
-  function leaveRoom() { if (!ROOM) return; try { ROOM.deck && ROOM.deck.stop(); } catch (e) {} try { ROOM.client && ROOM.client.close(); } catch (e) {} try { ROOM.jitsi && ROOM.jitsi.dispose(); } catch (e) {} ROOM = null; }
+  function leaveRoom() { document.body.classList.remove('inroom'); if (!ROOM) return; try { ROOM.deck && ROOM.deck.stop(); } catch (e) {} try { ROOM.client && ROOM.client.close(); } catch (e) {} try { ROOM.jitsi && ROOM.jitsi.dispose(); } catch (e) {} ROOM = null; }
   async function vRoom(classId, deckId) {
     setNav('classroom'); if (!role()) return go('#/');
-    leaveRoom();
+    leaveRoom(); document.body.classList.add('inroom');   // the AI assistant button stays out of the lesson
     view.innerHTML = '<p style="margin-top:30px"><span class="spin"></span></p>';
     var L; try { L = await api('classroom/live?class=' + encodeURIComponent(classId)); } catch (e) { view.innerHTML = '<div class="empty" style="margin-top:30px">This online room was not found. <a href="#/classroom">Back</a></div>'; return; }
     var c = L.class, teach = L.teacher, idx = await lessonsIndex(), R = ROOM = { deck: null, id: null, client: null, ch: null, jitsi: null };
@@ -1365,9 +1365,12 @@
         R.vstarted = true;
         await loadJs('https://8x8.vc/' + L.video.appId + '/external_api.js');
         R.jitsi = new JitsiMeetExternalAPI(L.video.domain, { roomName: L.video.room, jwt: L.video.jwt, parentNode: $('#jaas'), width: '100%', height: '100%',
-          configOverwrite: { prejoinConfig: { enabled: false }, prejoinPageEnabled: false, disableDeepLinking: true, startWithAudioMuted: false, startWithVideoMuted: false, toolbarButtons: ['microphone', 'camera', 'desktop', 'chat', 'raisehand', 'tileview', 'hangup', 'settings'] }, interfaceConfigOverwrite: { FILM_STRIP_MAX_HEIGHT: 90 },
+          configOverwrite: { prejoinConfig: { enabled: false }, prejoinPageEnabled: false, tileView: { numberOfVisibleTiles: 9 }, disableSelfViewSettings: false, disableDeepLinking: true, startWithAudioMuted: false, startWithVideoMuted: false, toolbarButtons: ['microphone', 'camera', 'desktop', 'chat', 'raisehand', 'tileview', 'hangup', 'settings'] }, interfaceConfigOverwrite: { FILM_STRIP_MAX_HEIGHT: 90 },
           userInfo: { displayName: (ME.profile && ME.profile.name) || '' } });
-        R.jitsi.addListener('videoConferenceJoined', function () { vst('connected'); if (teach) try { R.jitsi.executeCommand('toggleLobby', false); } catch (e) {} });   // nobody waits to be let in
+        R.jitsi.addListener('videoConferenceJoined', function () { vst('connected'); tiles(); if (teach) try { R.jitsi.executeCommand('toggleLobby', false); } catch (e) {} });
+        // both of you side by side (tile view), also when someone joins later
+        function tiles() { try { R.jitsi.executeCommand('setTileView', true); } catch (e) {} }
+        R.jitsi.addListener('participantJoined', function () { setTimeout(tiles, 400); });   // nobody waits to be let in
         R.jitsi.addListener('videoConferenceLeft', function () { vst('left the call — ⟳ to join again', true); });
         R.jitsi.addListener('errorOccurred', function (e) { var x = (e && e.error) || e || {}; vst((x.name || x.type || 'error') + (x.message ? ': ' + String(x.message).slice(0, 80) : ''), true); });
         R.jitsi.addListener('cameraError', function (e) { vst('camera: ' + ((e && e.message) || 'not allowed'), true); });
