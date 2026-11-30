@@ -312,18 +312,24 @@ input,textarea,[contenteditable]{caret-color:currentColor}
 /* IF Live Lesson: slides + video call on one page */
 .room{position:relative;margin-top:16px}
 .room .rmain{min-width:0}
-/* the video: a floating window over the slides (30 Nov 2026), dragged by its bar, also in full screen */
-.rvid{position:absolute;z-index:40;background:#0b1f3a;border-radius:14px;overflow:hidden;box-shadow:0 18px 44px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.14);display:flex;flex-direction:column}
+/* video + chat: a fixed column on the right (30 Nov 2026, like Zoom/Teams/Practicum) */
+.room{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
+.rside{position:sticky;top:12px;display:flex;flex-direction:column;gap:12px;height:calc(100vh - 24px);min-height:420px}
+.rvid{flex:0 0 auto;background:#0b1f3a;border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.18);display:flex;flex-direction:column;height:260px}
+.rvid.big{height:420px}
 .rvid[hidden]{display:none}
-.rvid.drag{opacity:.85;user-select:none}
-.rvh{display:flex;align-items:center;gap:6px;height:30px;padding:0 6px 0 12px;color:#fff;font:600 12px/1 system-ui,sans-serif;cursor:move;background:rgba(255,255,255,.06);flex:0 0 30px}
+.rvh{display:flex;align-items:center;gap:6px;height:30px;padding:0 6px 0 12px;color:#fff;font:600 12px/1 system-ui,sans-serif;background:rgba(255,255,255,.06);flex:0 0 30px}
 .rvh .spacer{flex:1}
 .rvh button{background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:7px;width:26px;height:22px;cursor:pointer;font-size:13px}
 .rvb{flex:1;min-height:0;background:var(--card)}
 .rvb .jaas{width:100%;height:100%}
 .rvb .rcall{padding:14px;overflow:auto;height:100%}
 .rvb .rcall .btn{display:block;width:100%;text-align:center}
-.room:fullscreen{background:#000;padding:0;margin:0;overflow:hidden}
+@media (max-width:899px){.room{grid-template-columns:1fr}.rside{position:static;height:auto}.rvid{height:300px}}
+.room:fullscreen{background:#000;padding:0;margin:0;overflow:hidden;display:block}
+.room:fullscreen .rside{position:absolute;top:12px;right:12px;width:320px;height:auto;min-height:0;z-index:40}
+.room:fullscreen .rvid{height:220px}.room:fullscreen .rvid.big{height:360px}
+.room:fullscreen .rchat{height:min(420px,calc(100vh - 330px));flex:none}
 .room:fullscreen .pvbar,.room:fullscreen #rsync{display:none}
 .room:fullscreen .rmain{height:100vh;display:flex;align-items:center;justify-content:center}
 .room:fullscreen #rslides{display:flex;align-items:center;justify-content:center;width:100%;height:100%}
@@ -336,7 +342,7 @@ input,textarea,[contenteditable]{caret-color:currentColor}
 .rptr[hidden]{display:none}
 #rsync.live-bad{color:#b42318}
 /* class chat: a panel on the right, also in full screen */
-.rchat{position:fixed;right:16px;bottom:16px;z-index:45;width:min(340px,calc(100vw - 32px));height:min(460px,70vh);background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 44px rgba(0,0,0,.25);display:flex;flex-direction:column;overflow:hidden}
+.rchat{flex:1 1 auto;min-height:220px;background:var(--card);border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;overflow:hidden}
 .rchat[hidden]{display:none}
 .rch{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line)}
 .rch .spacer{flex:1}.rch button{border:0;background:none;cursor:pointer;font-size:15px;color:var(--ink)}
@@ -351,7 +357,7 @@ input,textarea,[contenteditable]{caret-color:currentColor}
 .rfschat{display:none;position:absolute;right:16px;bottom:16px;z-index:44;width:48px;height:48px;border-radius:50%;border:0;background:#0b1f3a;color:#fff;font-size:20px;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.4)}
 .rfschat .rbadge{position:absolute;top:-4px;right:-4px;margin:0}
 .room:fullscreen .rfschat{display:block}
-.room:fullscreen .rchat{position:absolute;bottom:76px}
+
 .room .pvbar .ptitle{min-width:160px;flex:0 1 auto}
 .room .pvbar select{flex:1 1 220px}
 
@@ -376,3 +382,13 @@ input,textarea,[contenteditable]{caret-color:currentColor}
 .aqr-in h3{font-family:var(--serif);color:var(--navy);margin:4px 0 8px}.aqr-in img{width:min(52vh,300px);height:auto;display:block;margin:0 auto}
 .aqr-in audio{width:100%;margin-top:6px}.aqr-in a{font-weight:700;color:var(--navy)}
 .aqr-x{position:absolute;top:6px;right:10px;border:0;background:none;font-size:26px;cursor:pointer;color:var(--navy)}
+
+/* live room: slide search (30 Nov 2026) */
+.rpick{position:relative;flex:1 1 300px;max-width:460px}
+.rpick .inp{width:100%}
+.rdl{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:60;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 16px 40px rgba(0,0,0,.18);max-height:60vh;overflow:auto;padding:6px}
+.rdl[hidden]{display:none}
+.rdg{font:700 11px/1.2 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#9a7b2c;padding:10px 10px 4px}
+.rdl button{display:block;width:100%;text-align:left;border:0;background:none;padding:7px 10px;border-radius:8px;font-size:14px;cursor:pointer;color:var(--ink)}
+.rdl button:hover,.rdl button.on{background:rgba(11,31,58,.07)}
+#rvst{font-weight:400;opacity:.8;margin-left:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:60%}#rvst.bad{color:#ffb4b4;opacity:1}
