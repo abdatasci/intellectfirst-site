@@ -74,12 +74,12 @@ export async function tgAccount(req) {
 // so the store cannot be read back into working links; making a new code for a child switches the old one off.
 export const DEV_COOKIE = 'if_dev';
 const qhash = c => createHash('sha256').update(String(c)).digest('hex');
-export async function makeQr(uid, sid, name) {
+export async function makeQr(uid, sid, name, go) {
   const code = randomBytes(18).toString('base64url');
   const idx = (await S().get('qr/index', { type: 'json' })) || {};
   if (idx[uid]) await S().delete('qr/' + idx[uid]).catch(() => {});
   const h = qhash(code); idx[uid] = h;
-  await S().setJSON('qr/' + h, { uid, sid: sid || '', name: name || '', at: new Date().toISOString() });
+  await S().setJSON('qr/' + h, { uid, sid: sid || '', name: name || '', ...(go && /^\/[\w\/-]*$/.test(go) ? { go } : {}), at: new Date().toISOString() });
   await S().setJSON('qr/index', idx);
   return code;
 }
