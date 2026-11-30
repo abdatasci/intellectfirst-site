@@ -38,6 +38,7 @@ export default async () => {
   // lesson clock-in nudges, late alerts and register reminders: every 5 minutes in lesson-watch.mjs
   try { const n = await sendDayDigest(); if (n) console.log('day digest sent', n); } catch (e) { console.error('day digest', e.message); }
   try { const r = await chaseManager(); if (r.sent) console.log('manager tasks', r.open, 'open,', r.sent, 'messages'); } catch (e) { console.error('manager tasks', e.message); }
+  try { const { sweep } = await import('../lib/payreceipt.mjs'); const n = await sweep(); if (n) console.log('payment receipts', n); } catch (e) { console.error('payment receipts', e.message); }
   try { const n = await syncOpen(); if (n) console.log('kaspi invoices checked', n); } catch (e) { console.error('kaspi sync', e.message); }
   const now = new Date();
   const [students, classes, links, homework, receipts] = await Promise.all([doc('students'), doc('classes'), getLinks(), loadHomework(), S().get('receipts/pending', { type: 'json' }).then(x => x || {})]);

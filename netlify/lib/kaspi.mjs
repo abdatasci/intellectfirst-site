@@ -187,6 +187,7 @@ async function paid(rec) {
   const lang = await langOf(rec), tag = rec.test || sandbox() ? '🧪 TEST · ' : '';
   await tell(rec, tag + kaspiTexts(lang).paid(money(rec.amount), mname(rec.month, lang)));
   try { if (rec.uid && !String(rec.uid).startsWith('sid:')) await addNote(rec.uid, { kind: 'payOk', text: tag + T.en.paid(money(rec.amount), mname(rec.month, 'en')) }); } catch (e) { console.error('kaspi note', e.message); }
+  if (!tag && saved) try { const { settle } = await import('./payreceipt.mjs'); await settle(rec.studentId, rec.month, { by: 'Kaspi' }); } catch (e) { console.error('pdf receipt', e.message); }
   await tellAdmins(`${tag}💳 Kaspi invoice paid: ${rec.name}, ${mname(rec.month, 'en')}, ${money(rec.amount)}${saved ? '\nSaved in IF Admin: ' + saved : tag ? '\nTest mode: nothing was written to IF Admin.' : ''}`);
   return out;
 }

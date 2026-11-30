@@ -11,7 +11,15 @@
 
 # study PDFs handed out by /api/school/download/<name> to signed-in students and teachers
 [functions."school-api"]
-  included_files = ["netlify/files/pdf/*.pdf"]
+  included_files = ["netlify/files/pdf/*.pdf", "netlify/files/fonts/*.ttf", "netlify/files/receipt/*.png"]
+
+# signed PDF payment receipts (lib/payreceipt.mjs): fonts, shield and the director's signature
+[functions."telegram-background"]
+  included_files = ["netlify/files/fonts/*.ttf", "netlify/files/receipt/*.png"]
+[functions."kaspi-background"]
+  included_files = ["netlify/files/fonts/*.ttf", "netlify/files/receipt/*.png"]
+[functions."reminders"]
+  included_files = ["netlify/files/fonts/*.ttf", "netlify/files/receipt/*.png"]
 
 # Lesson slides are encrypted and versioned (?v=), so browsers may keep them.
 [[headers]]

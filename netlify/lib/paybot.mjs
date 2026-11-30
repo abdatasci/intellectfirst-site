@@ -4,6 +4,9 @@
 // A saved payment can be undone from the same message.
 //   callbacks: py (start) · pg (groups) · pG:<gid> · pa:<sid>:<YYYY-MM> · pm:<sid>:<YYYY-MM>:<method>[:<amount>]
 //              po:<sid>:<YYYY-MM> (type an amount) · pu (undo the last one) · px (close)
+//              pf:<sid>:<YYYY-MM> (change the month's fee, e.g. a part month after excused absences)
+//              pr:<receipt no> (show me the receipt PDF) · pR:<sid>:<YYYY-MM> (send the receipt to the student again)
+// Every saved payment gets a signed PDF receipt sent to the student by the bot (lib/payreceipt.mjs); Undo cancels it.
 //   state:     school store bot/pay/<chatId> {sid, month, awaiting}, bot/payundo/<chatId> {sid, month, prev}
 import { getStore } from '@netlify/blobs';
 import { tg, tgSend, money } from './bot-core.mjs';
@@ -24,7 +27,7 @@ const groupsOf = s => (s.gs && s.gs.length ? s.gs : [s.g]).filter(Boolean);
 const owedOf = r => r ? Math.max(0, (+r.due || 0) - (+r.disc || 0) - (+r.paid || 0)) : 0;
 
 export const PAY_BUTTON = [{ text: '✏️ Record a payment', callback_data: 'py' }];
-export const isPayData = d => /^(py$|pg$|pG:|pa:|pm:|po:|pu$|px$)/.test(String(d || ''));
+export const isPayData = d => /^(py$|pg$|pG:|pa:|pm:|po:|pu$|px$|pr:|pR:|pf:)/.test(String(d || ''));
 
 /** The month to record for a student: the earliest month (last 2 and next 1) with something still owed, else this month. */
 function monthFor(P, sid) {
@@ -60,7 +63,8 @@ async function card(sid, month) {
     owed ? `Still to pay: ${money(owed)}` : (r ? '✅ Paid in full for this month.' : 'No payment row for this month yet (fee from earlier months).')];
   const k = `${sid}:${month}`, rows = [];
   if (owed) { rows.push([{ text: `${ICON.K} · ${money(owed)}`, callback_data: `pm:${k}:K` }, { text: `${ICON.C} · ${money(owed)}`, callback_data: `pm:${k}:C` }]); rows.push([{ text: ICON.I, callback_data: `pm:${k}:I` }, { text: ICON.D, callback_data: `pm:${k}:D` }]); }
-  rows.push([{ text: '✍️ Another amount', callback_data: `po:${k}` }]);
+  rows.push([{ text: '✍️ Another amount', callback_data: `po:${k}` }, ...(paid > 0 ? [{ text: '🧾 Resend receipt', callback_data: `pR:${k}` }] : [])]);
+  rows.push([{ text: `💲 Change the fee (${money(fee) || '₸0'})`, callback_data: `pf:${k}` }]);
   rows.push([{ text: '◀ ' + mn(addM(month, -1)), callback_data: `pa:${sid}:${addM(month, -1)}` }, { text: mn(addM(month, 1)) + ' ▶', callback_data: `pa:${sid}:${addM(month, 1)}` }]);
   rows.push([{ text: '↩ Back to the list', callback_data: 'py' }, { text: '✖ Close', callback_data: 'px' }]);
   return { text: lines.join('\n') + (owed ? '\n\nHow was it paid? (the full amount, dated today)' : ''), kb: { inline_keyboard: rows }, owed };
@@ -74,6 +78,16 @@ async function save(sid, month, code, amount, who) {
   await A().setJSON('c/payments', D.payments);
   const st = (await A().get('stamp', { type: 'json' })) || {}; st.payments = Date.now(); await A().setJSON('stamp', st);
   return { prev, row: D.payments[month].rows[sid], name: D.students[sid].n };
+}
+
+/** After a payment is saved or undone: issue/cancel the receipt, say what happened. */
+async function receiptFor(sid, month, by, chatId) {
+  try {
+    const { settle } = await import('./payreceipt.mjs'); const o = await settle(sid, month, { by, staffChat: chatId });
+    if (o.issued[0]) { const r = o.issued[0]; return { no: r.no, line: r.sent ? `🧾 Receipt ${r.no} sent to the student's Telegram.` : `🧾 Receipt ${r.no}: no Telegram connected, the PDF is below to forward.` }; }
+    if (o.voided.length) return { line: `🧾 Receipt ${o.voided.map(x => x.no).join(', ')} cancelled; the student was told.` };
+    return { line: o.error ? '⚠️ The receipt could not be made: ' + o.error.slice(0, 120) : '' };
+  } catch (e) { console.error('pay receipt', e.message); return { line: '⚠️ The receipt could not be made.' }; }
 }
 
 /** Inline buttons. Returns true when handled. */
@@ -104,6 +118,11 @@ export async function payCallback(q, p) {
     const [, sid, month] = data.split(':'); await answer(q, '');
     const c = await card(sid, month); await edit(q, c.text, c.kb); return true;
   }
+  if (data.startsWith('pf:')) {
+    const [, sid, month] = data.split(':'); await answer(q, '');
+    await S().setJSON(`bot/pay/${chatId}`, { sid, month, awaiting: true, fee: true, at: Date.now() });
+    await tgSend(chatId, `💲 Type ${mn(month)}'s fee for this student, e.g. 80000 (or 53333 for a part month).`, { reply_markup: { force_reply: true } }); return true;
+  }
   if (data.startsWith('po:')) {
     const [, sid, month] = data.split(':'); await answer(q, '');
     await S().setJSON(`bot/pay/${chatId}`, { sid, month, awaiting: true, at: Date.now() });
@@ -117,10 +136,29 @@ export async function payCallback(q, p) {
       const r = await save(sid, month, code, amount, p.name || 'staff');
       await S().setJSON(`bot/payundo/${chatId}`, { sid, month, prev: r.prev, at: Date.now() });
       await answer(q, 'Saved ✓');
-      await edit(q, `✅ ${r.name} · ${mn(month)}: ${money(amount)} by ${METHOD[code]} recorded (${today().slice(8)}.${today().slice(5, 7)}).\nNow: paid ${money(r.row.paid)} of ${money((+r.row.due || 0) - (+r.row.disc || 0))} · ${r.row.s}.\nIt shows in IF Admin and stops the reminders.`,
-        { inline_keyboard: [[{ text: '↩ Undo', callback_data: 'pu' }, { text: '✏️ Record another', callback_data: 'py' }]] });
+      const okText = `✅ ${r.name} · ${mn(month)}: ${money(amount)} by ${METHOD[code]} recorded (${today().slice(8)}.${today().slice(5, 7)}).\nNow: paid ${money(r.row.paid)} of ${money((+r.row.due || 0) - (+r.row.disc || 0))} · ${r.row.s}.\nIt shows in IF Admin and stops the reminders.`;
+      const kb = rn => ({ inline_keyboard: [[{ text: '↩ Undo', callback_data: 'pu' }, { text: '✏️ Record another', callback_data: 'py' }], ...(rn ? [[{ text: '📄 See the receipt', callback_data: 'pr:' + rn }]] : [])] });
+      await edit(q, okText + '\n🧾 Making the receipt…', kb());
+      const rc = await receiptFor(sid, month, p.name || 'staff', chatId);
+      await edit(q, okText + (rc.line ? '\n' + rc.line : ''), kb(rc.no));
       try { const { activity } = await import('./activity.mjs'); await activity(`💳 Payment recorded in the bot by ${who}: ${r.name}, ${mn(month)}, ${money(amount)} (${METHOD[code]})`); } catch (e) { /* log only */ }
     } catch (e) { console.error('pay save', e.message); await answer(q, 'Could not save: ' + e.message.slice(0, 150), true); }
+    return true;
+  }
+  if (data.startsWith('pr:')) {
+    const { resend } = await import('./payreceipt.mjs'); await answer(q, '');
+    if (!(await resend(data.slice(3), chatId).catch(() => 0))) await tgSend(chatId, 'That receipt was not found.');
+    return true;
+  }
+  if (data.startsWith('pR:')) {
+    const [, sid, month] = data.split(':'), R = await import('./payreceipt.mjs');
+    const o = await R.settle(sid, month, { by: p.name || 'staff', staffChat: chatId });   // anything not covered yet gets a new receipt
+    if (o.issued[0]) { await answer(q, o.issued[0].sent ? `Receipt ${o.issued[0].no} sent ✓` : 'No Telegram: PDF sent to you', !o.issued[0].sent); return true; }
+    const last = await R.lastFor(sid, month);
+    if (!last) { await answer(q, 'No receipt for this month yet (payments saved before receipts started have none). Record the payment to make one.', true); return true; }
+    const n = await R.resend(last.no);
+    await answer(q, n ? `Receipt ${last.no} sent again ✓` : 'The student has no Telegram connected: the PDF is below to forward.', !n);
+    if (!n) await R.resend(last.no, chatId);
     return true;
   }
   if (data === 'pu') {
@@ -130,7 +168,9 @@ export async function payCallback(q, p) {
     if (u.prev) doc.rows[u.sid] = u.prev; else delete doc.rows[u.sid];
     await A().setJSON('c/payments', P); const st = (await A().get('stamp', { type: 'json' })) || {}; st.payments = Date.now(); await A().setJSON('stamp', st);
     await S().delete(`bot/payundo/${chatId}`).catch(() => {});
-    await answer(q, 'Undone ✓'); await edit(q, `↩ Undone: the ${mn(u.month)} payment is back as it was.`, { inline_keyboard: [[PAY_BUTTON[0]]] });
+    await answer(q, 'Undone ✓');
+    const rc = await receiptFor(u.sid, u.month, p.name || 'staff', chatId);
+    await edit(q, `↩ Undone: the ${mn(u.month)} payment is back as it was.${rc.line ? '\n' + rc.line : ''}`, { inline_keyboard: [[PAY_BUTTON[0]]] });
     try { const { activity } = await import('./activity.mjs'); await activity(`↩ Payment undone in the bot by ${who} (${u.sid}, ${mn(u.month)})`); } catch (e) { /* log only */ }
     return true;
   }
@@ -144,6 +184,13 @@ export async function payText(chatId, text) {
   const m = String(text || '').replace(/[\s ,₸тг.]/gi, '').match(/^(\d{3,7})$/);
   if (!m) { await tgSend(chatId, 'Please type just the amount in tenge, e.g. 30000. Or press ✖ Close.', { reply_markup: { inline_keyboard: [[{ text: '✖ Close', callback_data: 'px' }]] } }); return true; }
   const amt = +m[1]; await S().setJSON(`bot/pay/${chatId}`, { ...st, awaiting: false });
+  if (st.fee) {   // 💲 Change the fee: the month's fee only (what is paid stays)
+    const D = { students: await coll('students'), groups: await coll('groups'), payments: await coll('payments') };
+    const res = run(D, [{ op: 'payment', student: st.sid, month: st.month, due: amt, note: [D.payments[st.month]?.rows?.[st.sid]?.note, `Fee set in the bot`].filter(Boolean).join(' · ').slice(0, 300) }]);
+    if (!res.touched.has('payments')) { await tgSend(chatId, 'Could not change the fee: ' + res.lines.map(l => l.text).join('; ')); return true; }
+    await A().setJSON('c/payments', D.payments); const sp = (await A().get('stamp', { type: 'json' })) || {}; sp.payments = Date.now(); await A().setJSON('stamp', sp);
+    const c = await card(st.sid, st.month); await tgSend(chatId, `💲 Fee for ${mn(st.month)} set to ${money(amt)}.\n\n` + c.text, { reply_markup: c.kb }); return true;
+  }
   const k = `${st.sid}:${st.month}:`;
   await tgSend(chatId, `${money(amt)} for ${mn(st.month)} — how was it paid?`, { reply_markup: { inline_keyboard: [
     [{ text: ICON.K, callback_data: `pm:${k}K:${amt}` }, { text: ICON.C, callback_data: `pm:${k}C:${amt}` }],

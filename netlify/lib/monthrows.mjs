@@ -34,10 +34,13 @@ export async function ensureMonthRows(month, { dry = false } = {}) {
     let base = null, bm = null;
     for (let i = 1; i <= 12 && !base; i++) { const m = addM(month, -i), r = ((P[m] || {}).rows || {})[sid]; if (r && +r.due > 0) { base = r; bm = m; } }
     let note = '';
+    // a part month (e.g. 53 333 = 8 of 12 lessons after excused absences or a late start) is not the usual fee:
+    // use the latest full fee (a multiple of 5 000) from the last 12 months when there is one
+    if (base && +base.due % 5000) for (let i = 1; i <= 12; i++) { const m = addM(month, -i), r = ((P[m] || {}).rows || {})[sid]; if (r && +r.due > 0 && !(+r.due % 5000)) { base = { ...base, due: +r.due }; note = 'Usual fee (last month was a part month)'; break; } }
     if (!base) {   // no fee of their own yet: the group's usual fee (individual lessons are priced one by one: entered by hand)
       const g = s.g; if (!g || /^ind/.test(g) || !groupFee[g]) continue;
       base = { due: groupFee[g] }; note = 'Fee from the group — check';
-    } else if (+base.due % 5000) note = 'Fee copied from a part month — check';   // e.g. 48 500 for a late start
+    } else if (+base.due % 5000 && !note) note = 'Fee copied from a part month — check';   // e.g. 48 500 for a late start
     const perm = /permanent/i.test(base.note || '') ? +base.disc || 0 : 0;
     let dd = dueIn[sid] || '';
     if (!dd && base.dd && bm) { const [y, mo, d] = base.dd.split('-').map(Number), gap = (+month.slice(0, 4) - y) * 12 + (+month.slice(5, 7) - mo); if (gap >= 1 && gap <= 2) { const x = new Date(Date.UTC(y, mo - 1 + gap, Math.min(d, 28))); dd = x.toISOString().slice(0, 10); } }

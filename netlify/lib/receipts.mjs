@@ -128,6 +128,8 @@ export async function decideReceipt(id, ok, by) {
     try { const st = (await loadStudents()).find(x => x.id === rec.studentId); for (const n of [...new Set([st?.phone, st?.parentPhone].map(waNumber).filter(Boolean))]) await waSend(n, 'IF Academy\n' + text); } catch (e) { console.error('receipt whatsapp', e.message); }
   }
   try { if (l) await tgSend(l.chatId, text); if (rec.uid) await addNote(rec.uid, { kind: ok ? 'payOk' : 'payNo', text: ok ? T.en.ok(mname(rec.month, 'en')) : T.en.no }); } catch (e) { console.error('receipt reply', e.message); }
+  // the signed PDF receipt (lib/payreceipt.mjs) follows the confirmation
+  if (ok && rec.studentId) try { const { settle } = await import('./payreceipt.mjs'); await settle(rec.studentId, rec.month, { by }); } catch (e) { console.error('pdf receipt', e.message); }
   return rec;
 }
 export async function receiptFile(id) { return R().getWithMetadata(id, { type: 'arrayBuffer' }); }

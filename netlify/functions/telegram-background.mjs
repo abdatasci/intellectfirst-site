@@ -210,7 +210,11 @@ export default async (req) => {
       catch (e) { console.error('cancel button', e.message); await tg('answerCallbackQuery', { callback_query_id: q.id, text: 'Something went wrong. Try again.' }).catch(() => {}); }
       return new Response('ok');
     }
-    if (/^(py$|pg$|pG:|pa:|pm:|po:|pu$|px$)/.test(String(q.data || ''))) {   // ✏️ Record a payment (director and manager)
+    if (/^(sa$|sa:|sp:|sm:|so:|su$|sx$)/.test(String(q.data || ''))) {   // 💰 Pay salaries (the director)
+      try { const uid = await S().get(`bot/chat/${q.message?.chat?.id || q.from?.id}`), p = uid && await getProfile(uid); const { salCallback } = await import('../lib/salbot.mjs'); await salCallback(q, p || {}); } catch (e) { console.error('salary callback', e.message); }
+      return new Response('ok');
+    }
+    if (/^(py$|pg$|pG:|pa:|pm:|po:|pu$|px$|pr:|pR:|pf:)/.test(String(q.data || ''))) {   // ✏️ Record a payment (director and manager)
       try { const uid = await S().get(`bot/chat/${q.message?.chat?.id || q.from?.id}`), p = uid && await getProfile(uid); if (!isAdminP(p)) await tg('answerCallbackQuery', { callback_query_id: q.id, text: 'Only the director and the manager can record payments.', show_alert: true }); else { const { payCallback } = await import('../lib/paybot.mjs'); await payCallback(q, p); } }
       catch (e) { console.error('pay button', e.message); await tg('answerCallbackQuery', { callback_query_id: q.id, text: 'Something went wrong. Try again.' }).catch(() => {}); }
       return new Response('ok');
@@ -310,6 +314,7 @@ export default async (req) => {
     if (!isStaff(me) && await ctAnswer(chatId, m, lang)) return new Response('ok');
     if (m.photo || m.document) { tg('sendChatAction', { chat_id: chatId, action: 'typing' }).catch(() => {}); await handleReceipt({ chatId, uid, msg: m, lang }); return new Response('ok'); }
     if (isAdminP(me) && text && await (await import('../lib/paybot.mjs')).payText(chatId, text)) return new Response('ok');
+    if (me?.role === 'admin' && me.teacherId === 't-abdoulie' && text && await (await import('../lib/salbot.mjs')).salText(chatId, text)) return new Response('ok');
     if (isStaff(me) && await cancelReasonText(chatId, text)) return new Response('ok');
     if (isStaff(me) && await rescheduleText(chatId, text)) return new Response('ok');
     if (isStaff(me) && /^↪️? ?Reschedule|^\/reschedule\b/i.test(text)) { await startReschedule(chatId, me); return new Response('ok'); }
@@ -318,6 +323,7 @@ export default async (req) => {
       if (/^🏫|^\/school\b/i.test(text) && isAdminP(me)) { await sendSchoolDay(chatId, me); return new Response('ok'); }
       if (/^📋 To-do|^\/todo\b/i.test(text) && isAdminP(me)) { await sendTodo(chatId, me); return new Response('ok'); }
       if (/^💳 Payments due|^\/due\b/i.test(text) && isAdminP(me)) { await sendTodo(chatId, me, 'payment'); return new Response('ok'); }
+      if (/^💰 ?Pay salar|^\/salar/i.test(text) && me?.role === 'admin' && me.teacherId === 't-abdoulie') { const { salCallback } = await import('../lib/salbot.mjs'); await salCallback({ data: 'sa', message: { chat: { id: chatId } } }, me); return new Response('ok'); }
       if (/^✏️ ?Record a payment|^\/paid\b/i.test(text) && isAdminP(me)) { const { payCallback } = await import('../lib/paybot.mjs'); await payCallback({ data: 'py', message: { chat: { id: chatId } } }, me); return new Response('ok'); }
       if (/^🕑 My lessons|^\/mine\b/i.test(text) && isAdminP(me)) { await sendToday(chatId, uid, me, true); return new Response('ok'); }
       if (/^📆|^\/week\b/i.test(text)) { await sendWeek(chatId, me); return new Response('ok'); }

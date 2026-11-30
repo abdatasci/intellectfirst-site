@@ -412,6 +412,11 @@ export default async (req) => {
   const path = url.pathname.replace(/^\/api\/school\/?/, '').replace(/\/$/, '');
   const method = req.method;
 
+  // the QR code on a payment receipt: shows whether the receipt is real (no sign-in; the link carries a check code)
+  if (path.startsWith('rcpt/') && method === 'GET') {
+    const { verifyPage } = await import('../lib/payreceipt.mjs');
+    return new Response(await verifyPage(decodeURIComponent(path.slice(5)), url.searchParams.get('k') || ''), { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' } });
+  }
   if (path === 'books' && method === 'GET') return json({ books: await doc('books') });
 
   // personal QR sign-in: /api/school/qr/<code> keeps this device signed in to the child's account; qr/out signs it out
@@ -1064,7 +1069,9 @@ export default async (req) => {
     }
     if (!ok) return fail(403, 'staff');
     const k = await S().get('contentKey', { type: 'json' });
-    return json({ key: k?.key || null, viewer: { name: profile.name, email: profile.email } });
+    // keys: second keys for purchased lessons, kept only in Netlify environment variables (ESLB_KEY: the ESL Brains lessons, director 30 Nov 2026)
+    const keys = {}; if (process.env.ESLB_KEY) keys.eslb = process.env.ESLB_KEY;
+    return json({ key: k?.key || null, keys, viewer: { name: profile.name, email: profile.email } });
   }
   if (path === 'materials/unlock' && method === 'POST') {
     if (!isStaff(profile?.role)) return fail(403, 'staff');
