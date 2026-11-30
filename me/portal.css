@@ -314,7 +314,7 @@ input,textarea,[contenteditable]{caret-color:currentColor}
 .room .rmain{min-width:0}
 /* video + chat: a fixed column on the right (30 Nov 2026, like Zoom/Teams/Practicum) */
 .room{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
-.rside{position:sticky;top:12px;display:flex;flex-direction:column;gap:12px;height:calc(100vh - 24px);min-height:420px}
+.rside{position:sticky;top:12px;display:flex;flex-direction:column;gap:12px;height:calc(100vh - 24px);min-height:380px}
 .rvid{flex:0 0 auto;background:#0b1f3a;border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.18);display:flex;flex-direction:column;height:260px}
 .rvid.big{height:420px}
 .rvid[hidden]{display:none}
@@ -342,7 +342,7 @@ input,textarea,[contenteditable]{caret-color:currentColor}
 .rptr[hidden]{display:none}
 #rsync.live-bad{color:#b42318}
 /* class chat: a panel on the right, also in full screen */
-.rchat{flex:1 1 auto;min-height:220px;background:var(--card);border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;overflow:hidden}
+.rchat{flex:1 1 auto;min-height:150px;background:var(--card);border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;overflow:hidden}
 .rchat[hidden]{display:none}
 .rch{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line)}
 .rch .spacer{flex:1}.rch button{border:0;background:none;cursor:pointer;font-size:15px;color:var(--ink)}
