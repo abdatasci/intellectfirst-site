@@ -1293,7 +1293,7 @@
       });
     }
     if (opts.follow) {
-      ink = inkLayer(d, $('#pst'), $('#pst'), function () { return n; }, { view: true });
+      ink = inkLayer(d, $('#pst'), opts.fsEl || $('#pst'), function () { return n; }, { view: true });
       ['pp', 'pn', 'pg'].forEach(function (x) { var el = document.getElementById(x); if (el) el.hidden = true; });
       var pf0 = document.getElementById('pf'), st0 = document.getElementById('pst');
       if (pf0 && !opts.noFs) pf0.onclick = function () { if (document.fullscreenElement) document.exitFullscreen(); else (st0.requestFullscreen || st0.webkitRequestFullscreen).call(st0); };
@@ -1304,7 +1304,7 @@
     cv.onclick = function (e) { var r = cv.getBoundingClientRect(); if (e.clientX - r.left < r.width / 3) back(); else fwd(); };
     if ($('#pg')) $('#pg').onclick = function () { $('#pgd').hidden = !$('#pgd').hidden; };
     $('#pgd').onclick = function (e) { var b = e.target.closest('[data-go]'); if (b) { $('#pgd').hidden = true; show(+b.dataset.go); } };
-    var stage = $('#pres') || $('#pst');
+    var stage = opts.fsEl || $('#pres') || $('#pst');
     if ($('#pf') && !opts.noFs) $('#pf').onclick = function () { if (document.fullscreenElement) document.exitFullscreen(); else (stage.requestFullscreen || stage.webkitRequestFullscreen).call(stage); };
     ink = inkLayer(d, $('#pst'), stage, function () { return n; }, { emit: opts.onInk });
     document.onkeydown = function (e) {
@@ -1336,10 +1336,40 @@
     var c = L.class, teach = L.teacher, idx = await lessonsIndex(), R = ROOM = { deck: null, id: null, client: null, ch: null, jitsi: null };
     var bkOfClass = (ME.books || []).filter(function (b) { return b.id === c.bookId; })[0];
     var decks = idx.decks.slice(), mineFirst = decks.filter(function (d) { return bkOfClass && bookOf(d.book) && bookOf(d.book).title === bkOfClass.title; });
-    view.innerHTML = '<div class="room"><div class="rmain"><div class="pvbar"><a class="btn ghost sm" href="#/classroom">← IF Classroom</a><div class="ptitle"><small>Live lesson</small><b>' + esc(c.label) + '</b></div><span class="spacer"></span>' +
+    view.innerHTML = '<div class="room" id="room"><div class="rmain"><div class="pvbar"><a class="btn ghost sm" href="#/classroom">← IF Classroom</a><div class="ptitle"><small>Live lesson</small><b>' + esc(c.label) + '</b></div><span class="spacer"></span>' +
       (teach ? '<select class="inp sm" id="rdeck" style="max-width:340px"><option value="">Choose lesson slides…</option>' + groupOptions(decks, mineFirst) + '</select>' : '<span class="tag" id="rstate">Waiting for the teacher’s slides…</span>') +
-      '<button class="btn ghost sm" id="pf" title="Full screen (F)">⛶</button></div><div id="rslides"><div class="empty" style="padding:60px 10px">' + (teach ? 'Choose the lesson slides above. Every student in the room sees the slide you show, click by click.' : 'The slides appear here when your teacher starts presenting.') + '</div></div>' +
-      '<p class="small" id="rsync" style="margin-top:8px"></p></div><aside class="rvideo" id="rvideo"></aside></div>';
+      '<button class="btn ghost sm" id="rchatb" title="Chat">💬 Chat<span class="rbadge" id="rbadge" hidden></span></button><button class="btn ghost sm" id="rvshow" hidden>🎥 Show video</button><button class="btn ghost sm" id="pf" title="Full screen: slides and video (F)">⛶</button></div><div id="rslides"><div class="empty" style="padding:60px 10px">' + (teach ? 'Choose the lesson slides above. Every student in the room sees the slide you show, click by click, your pen and your pointer.' : 'The slides appear here when your teacher starts presenting.') + '</div></div>' +
+      '<p class="small" id="rsync" style="margin-top:8px"></p></div>' +
+      '<div class="rvid" id="rvid"><div class="rvh" id="rvh"><span>🎥 Video</span><span class="spacer"></span><button data-vsz title="Bigger / smaller">⤢</button><button data-vmin title="Hide (the call keeps going)">–</button></div><div class="rvb" id="rvideo"></div></div>' +
+      '<div class="rchat" id="rchat" hidden><div class="rch"><b>💬 Class chat</b><span class="spacer"></span><button data-cx title="Close">✕</button></div><div class="rcl" id="rcl"><p class="small rce">Messages here go to everyone in the lesson.</p></div>' +
+      '<form class="rcf" id="rcf"><input class="inp sm" id="rci" maxlength="500" autocomplete="off" placeholder="Write a message…"><button class="btn sm">Send</button></form></div>' +
+      '<button class="rfschat" id="rfschat" title="Chat">💬<span class="rbadge" id="rbadge2" hidden></span></button></div>';
+    // the video: a floating window over the slides (drag it by its bar; size S / M / L; it stays in full screen too)
+    (function () {
+      var w = $('#rvid'), h = $('#rvh'), SZ = [[300, 210], [420, 300], [600, 420]], pos = {};
+      try { pos = JSON.parse(lsGet('ifc:rvid') || '{}') || {}; } catch (e) {}
+      function place() {
+        var z = SZ[pos.z == null ? 0 : pos.z] || SZ[0], room = $('#room'), W = room.clientWidth || innerWidth, Hh = (document.fullscreenElement ? innerHeight : Math.max(innerHeight - 20, 400));
+        w.style.width = z[0] + 'px'; w.style.height = (z[1] + 30) + 'px';
+        var x = pos.x == null ? W - z[0] - 16 : Math.min(Math.max(0, pos.x), Math.max(0, W - 80)), y = pos.y == null ? 70 : Math.min(Math.max(0, pos.y), Math.max(0, Hh - 60));
+        w.style.left = x + 'px'; w.style.top = y + 'px';
+      }
+      function save() { lsSet('ifc:rvid', JSON.stringify(pos)); }
+      h.addEventListener('pointerdown', function (e) {
+        if (e.target.closest('button')) return; e.preventDefault();
+        var r = w.getBoundingClientRect(), pr = $('#room').getBoundingClientRect(), dx = e.clientX - r.left, dy = e.clientY - r.top;
+        w.classList.add('drag');
+        function mv(ev) { pos.x = ev.clientX - pr.left - dx; pos.y = ev.clientY - pr.top - dy; place(); }
+        function up() { w.classList.remove('drag'); removeEventListener('pointermove', mv); removeEventListener('pointerup', up); save(); }
+        addEventListener('pointermove', mv); addEventListener('pointerup', up);
+      });
+      w.querySelector('[data-vsz]').onclick = function () { pos.z = ((pos.z || 0) + 1) % SZ.length; place(); save(); };
+      w.querySelector('[data-vmin]').onclick = function () { w.hidden = true; $('#rvshow').hidden = false; };
+      $('#rvshow').onclick = function () { w.hidden = false; $('#rvshow').hidden = true; place(); };
+      addEventListener('resize', function () { if (ROOM) place(); });
+      document.addEventListener('fullscreenchange', function () { if (ROOM) setTimeout(place, 60); });
+      place();
+    })();
     // video
     var rv = $('#rvideo');
     if (L.video) {
@@ -1347,11 +1377,62 @@
       try {
         await loadJs('https://8x8.vc/' + L.video.appId + '/external_api.js');
         R.jitsi = new JitsiMeetExternalAPI(L.video.domain, { roomName: L.video.room, jwt: L.video.jwt, parentNode: $('#jaas'), width: '100%', height: '100%',
-          configOverwrite: { prejoinConfig: { enabled: false }, disableDeepLinking: true }, userInfo: { displayName: (ME.profile && ME.profile.name) || '' } });
+          configOverwrite: { prejoinConfig: { enabled: false }, disableDeepLinking: true, toolbarButtons: ['microphone', 'camera', 'desktop', 'chat', 'raisehand', 'tileview', 'hangup', 'settings'] }, interfaceConfigOverwrite: { FILM_STRIP_MAX_HEIGHT: 90 },
+          userInfo: { displayName: (ME.profile && ME.profile.name) || '' } });
       } catch (e) { rv.innerHTML = videoFallback(c); }
     } else rv.innerHTML = videoFallback(c);
     rv.querySelectorAll('[data-pop]').forEach(function (b) { b.onclick = function () { window.open(meetUrl(c), 'ifmeet', 'popup,width=520,height=760,left=' + Math.max(0, screen.availWidth - 540) + ',top=40'); }; });
     rv.querySelectorAll('[data-copy]').forEach(function (b) { b.onclick = function () { (navigator.clipboard ? navigator.clipboard.writeText(b.dataset.copy) : Promise.reject()).then(function () { toast('Link copied'); }, function () { prompt('Copy this link', b.dataset.copy); }); }; });
+    // the teacher's mouse on the slide: students see it as a red dot (sent at most 10 times a second)
+    var ptrT = 0, ptrTrail = 0, ptrDot = null, ptrHide = 0;
+    function sendPtr(e) {
+      if (!teach || !R.inkCh) return;
+      var pst = $('#pst'), cv = $('#pc'); if (!pst || !cv || pst.classList.contains('inking')) return;
+      var r = cv.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height, now = Date.now();
+      var out = x < 0 || x > 1 || y < 0 || y > 1;
+      clearTimeout(ptrTrail);
+      if (!out && now - ptrT < 100) { ptrTrail = setTimeout(function () { sendPtr(e); }, 110 - (now - ptrT)); return; }   // the last position always goes
+      ptrT = now;
+      R.inkCh.publish('ink', out ? { op: 'ptr', deck: R.id, hide: 1 } : { op: 'ptr', deck: R.id, x: Math.round(x * 1000) / 1000, y: Math.round(y * 1000) / 1000 }).catch(function () {});
+    }
+    function showPtr(v) {
+      var cw = document.querySelector('#pst .pcw'); if (!cw) return;
+      if (!ptrDot || !cw.contains(ptrDot)) { ptrDot = document.createElement('div'); ptrDot.className = 'rptr'; cw.appendChild(ptrDot); }
+      if (v.hide) { ptrDot.hidden = true; return; }
+      ptrDot.hidden = false; ptrDot.style.left = (v.x * 100) + '%'; ptrDot.style.top = (v.y * 100) + '%';
+      clearTimeout(ptrHide); ptrHide = setTimeout(function () { if (ptrDot) ptrDot.hidden = true; }, 4000);
+    }
+    // class chat (30 Nov 2026): everyone in the room writes; kept on this device for the lesson (Ably <channel>:chat)
+    var chatKey = 'ifc:chat:' + classId, chatLog = [], unread = 0, myName = (ME.profile && ME.profile.name) || (teach ? 'Teacher' : 'Student');
+    try { chatLog = JSON.parse(sessionStorage.getItem(chatKey) || '[]') || []; } catch (e) {}
+    function chatOpen() { return !$('#rchat').hidden; }
+    function badge() { ['rbadge', 'rbadge2'].forEach(function (id) { var b = $('#' + id); if (b) { b.hidden = !unread; b.textContent = unread > 9 ? '9+' : unread; } }); }
+    function addMsg(m, mine) {
+      if (!m || !m.t || chatLog.some(function (x) { return x.id === m.id; })) return;
+      chatLog.push(m); chatLog = chatLog.slice(-200); try { sessionStorage.setItem(chatKey, JSON.stringify(chatLog)); } catch (e) {}
+      drawMsg(m, mine);
+      if (!mine && !chatOpen()) { unread++; badge(); }
+    }
+    function drawMsg(m, mine) {
+      var l = $('#rcl'); if (!l) return; var e0 = l.querySelector('.rce'); if (e0) e0.remove();
+      var d = document.createElement('div'); d.className = 'rcm' + (m.u === myId() ? ' me' : '') + (m.teach ? ' tch' : '');
+      var t = new Date(m.at || Date.now()); d.innerHTML = '<small>' + esc(m.u === myId() ? 'You' : m.n || '') + (m.teach ? ' · teacher' : '') + ' · ' + ('0' + t.getHours()).slice(-2) + ':' + ('0' + t.getMinutes()).slice(-2) + '</small><div>' + esc(m.t) + '</div>';
+      l.appendChild(d); l.scrollTop = l.scrollHeight;
+    }
+    function myId() { return (USER && USER.id) || myName; }
+    chatLog.forEach(function (m) { drawMsg(m); });
+    function toggleChat(on) { var c = $('#rchat'); c.hidden = on == null ? !c.hidden : !on; if (!c.hidden) { unread = 0; badge(); setTimeout(function () { var i = $('#rci'); if (i) i.focus(); var l = $('#rcl'); l.scrollTop = l.scrollHeight; }, 30); } }
+    $('#rchatb').onclick = function () { toggleChat(); }; $('#rfschat').onclick = function () { toggleChat(); };
+    $('#rchat').querySelector('[data-cx]').onclick = function () { toggleChat(false); };
+    $('#rci').addEventListener('keydown', function (e) { e.stopPropagation(); });   // typing does not move the slides
+    $('#rcf').onsubmit = function (e) {
+      e.preventDefault(); var i = $('#rci'), t = i.value.trim(); if (!t) return;
+      var m = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), u: myId(), n: myName, t: t.slice(0, 500), at: Date.now(), teach: !!teach };
+      i.value = ''; addMsg(m, true);
+      if (R.chatCh) R.chatCh.publish('msg', m).catch(function () { toast('Message not sent: no connection'); });
+      else toast('Chat needs the live connection');
+    };
+    if (teach) { $('#rslides').addEventListener('pointermove', sendPtr); $('#rslides').addEventListener('pointerleave', function () { if (R.inkCh && R.id) R.inkCh.publish('ink', { op: 'ptr', deck: R.id, hide: 1 }).catch(function () {}); }); }
     // slides
     async function open(id, n, k) {
       var d = idx.decks.filter(function (x) { return x.id === id; })[0]; if (!d) return;
@@ -1360,7 +1441,7 @@
       if (R.deck) R.deck.stop();
       R.id = id; $('#rslides').innerHTML = stageHtml(d);
       if (!teach) { var st = $('#rstate'); if (st) st.textContent = d.unit + ' · ' + d.title; }
-      R.deck = await mountDeck(d, key, teach ? { start: n || 1, noFs: true, onMove: function (i, x) { lsSet('ifc:pos:' + id, i); publish(i, x); }, onInk: function (m) { if (R.inkCh) { m.deck = R.id; R.inkCh.publish('ink', m).catch(function () {}); } } } : { start: n || 1, follow: true, noFs: true });
+      R.deck = await mountDeck(d, key, teach ? { start: n || 1, noFs: true, fsEl: $('#room'), onMove: function (i, x) { lsSet('ifc:pos:' + id, i); publish(i, x); }, onInk: function (m) { if (R.inkCh) { m.deck = R.id; R.inkCh.publish('ink', m).catch(function () {}); } } } : { start: n || 1, follow: true, noFs: true, fsEl: $('#room') });
       if (teach) audioQR(d);
       (R.inkWait || []).forEach(function (m) { if (m.deck === R.id && R.deck.ink) R.deck.ink(m); }); R.inkWait = [];
       if (!teach && k) R.deck.set(n, k);
@@ -1377,9 +1458,16 @@
         var A = window.AblyPubSub || window.Ably, o = { authCallback: function (p, cb) { api('classroom/live?class=' + encodeURIComponent(classId)).then(function (x) { cb(null, x.token); }, function (e) { cb(String(e), null); }); }, echoMessages: false, disconnectedRetryTimeout: 2000 };
         R.client = A.createClient ? A.createClient(o) : new A.Realtime(o);
         R.ch = R.client.channels.get(L.channel, teach ? undefined : { params: { rewind: '1' } });
-        R.client.connection.on(function (x) { var el = $('#rsync'); if (el && ROOM === R) el.textContent = x.current === 'connected' ? (teach ? '● Live: students see the slide you show.' : '● Live: your slides follow the teacher.') : 'Reconnecting…'; });
+        R.client.connection.on(function (x) {
+          var el = $('#rsync'); if (!el || ROOM !== R) return;
+          if (x.current === 'connected') { el.textContent = teach ? '● Live: students see your slide, pen and pointer.' : '● Live: your slides follow the teacher.'; el.className = 'small live-ok'; return; }
+          var why = x.reason ? ' (' + (x.reason.code ? x.reason.code + ': ' : '') + String(x.reason.message || '').slice(0, 120) + ')' : '';
+          el.className = 'small live-bad';
+          el.textContent = x.current === 'connecting' ? 'Connecting the live slides…' : x.current === 'failed' || x.current === 'suspended' ? '⚠️ Live slides are not connected' + why + '. Reload the page; if it stays, tell the director.' : 'Reconnecting…' + why;
+        });
         R.inkCh = R.client.channels.get(L.channel + ':ink', teach ? undefined : { params: { rewind: '1' } });
-        if (!teach) R.inkCh.subscribe('ink', function (m) { var v = m.data || {}; if (ROOM !== R) return; if (v.deck === R.id && R.deck && R.deck.ink) R.deck.ink(v); else { R.inkWait = (R.inkWait || []).slice(-40); R.inkWait.push(v); } });
+        if (L.chat !== false) { R.chatCh = R.client.channels.get(L.channel + ':chat', { params: { rewind: '50' } }); R.chatCh.subscribe('msg', function (m) { if (ROOM === R) addMsg(m.data || {}, (m.data || {}).u === myId()); }); }
+        if (!teach) R.inkCh.subscribe('ink', function (m) { var v = m.data || {}; if (ROOM !== R) return; if (v.op === 'ptr') { if (v.deck === R.id) showPtr(v); return; } if (v.deck === R.id && R.deck && R.deck.ink) R.deck.ink(v); else { R.inkWait = (R.inkWait || []).slice(-40); R.inkWait.push(v); } });
         if (!teach) R.ch.subscribe('state', function (m) { var v = m.data || {}; if (ROOM !== R || !v.deck) return; if (v.deck !== R.id) open(v.deck, v.n, v.s); else if (R.deck) R.deck.set(v.n, v.s); });
         else R.ch.presence.enter({ teacher: true }).catch(function () {});
       } catch (e) { $('#rsync').textContent = 'Live sync is not available right now — students can still follow on the shared screen.'; }
@@ -1388,7 +1476,7 @@
       var sel = $('#rdeck'); sel.onchange = function () { if (sel.value) { open(sel.value, 1); history.replaceState(null, '', location.pathname + location.search + '#/room/' + classId + '/' + sel.value); } };
       if (deckId) { sel.value = deckId; open(deckId, +(lsGet('ifc:pos:' + deckId) || 1)); }
     }
-    $('#pf').onclick = function () { var st = $('#pst') || $('.room'); if (document.fullscreenElement) document.exitFullscreen(); else (st.requestFullscreen || st.webkitRequestFullscreen).call(st); };
+    $('#pf').onclick = function () { var st = $('#room'); if (document.fullscreenElement) document.exitFullscreen(); else (st.requestFullscreen || st.webkitRequestFullscreen).call(st); };
   }
   function groupOptions(decks, first) {
     var by = {}, order = [];
@@ -1396,9 +1484,9 @@
     return order.map(function (b) { var bk = bookOf(b); return '<optgroup label="' + esc(bk ? bk.title : b) + '">' + by[b].map(function (d) { return '<option value="' + esc(d.id) + '">' + esc(d.unit + ' · ' + d.title) + '</option>'; }).join('') + '</optgroup>'; }).join('');
   }
   function videoFallback(c) {
-    return '<div class="rcall"><div class="eyebrow">Video call</div><h3>Join the class call</h3><p class="small">The call opens in a small window next to the slides. Keep this page open: the slides here follow the teacher.</p>' +
+    return '<div class="rcall"><p class="small">The call opens in its own small window. Keep this page open: the slides here follow the teacher.</p>' +
       '<button class="btn" data-pop>🎥 Open video call</button><button class="btn ghost sm" style="margin-top:8px" data-copy="' + esc('https://meet.jit.si/' + c.meet) + '">Copy call link</button>' +
-      (staff() ? '<p class="small" style="margin-top:14px;opacity:.8">To show the call inside this page, add a free Jitsi as a Service key (jaas.8x8.vc) in Netlify: JAAS_APP_ID, JAAS_KID, JAAS_PRIVATE_KEY.</p>' : '') + '</div>';
+      (staff() ? '<p class="small" style="margin-top:10px;opacity:.8">To have the video right here (like Zoom), the director adds the free Jitsi as a Service key (jaas.8x8.vc) in Netlify: JAAS_APP_ID, JAAS_KID, JAAS_PRIVATE_KEY.</p>' : '') + '</div>';
   }
 
   /* ---------- admin ---------- */

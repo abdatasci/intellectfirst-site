@@ -1104,9 +1104,9 @@ export default async (req) => {
       // one class's live lesson: an Ably token for the slide sync (staff publish, students listen) and, when JaaS is set up, a video token
       const c = mine.find(x => x.id === url.searchParams.get('class'));
       if (!c) return fail(404, 'missing');
-      const staffNow = isStaff(profile.role), ch = 'class:' + c.meet;
+      const staffNow = isStaff(profile.role), ch = 'live:class:' + c.meet;   // under live:* like IF Live (30 Nov 2026: class:* stayed on "Reconnecting…")
       // <channel>:ink carries the teacher's pen and whiteboard (29 Nov 2026): staff draw, students watch
-      const token = ablyToken((staffNow ? 'teach-' : 'stu-') + user.id, { [ch]: staffNow ? ['publish', 'subscribe', 'presence'] : ['subscribe', 'presence'], [ch + ':ink']: staffNow ? ['publish', 'subscribe'] : ['subscribe'] });
+      const token = ablyToken((staffNow ? 'teach-' : 'stu-') + user.id, { [ch]: staffNow ? ['publish', 'subscribe', 'presence'] : ['subscribe', 'presence'], [ch + ':ink']: staffNow ? ['publish', 'subscribe'] : ['subscribe'], [ch + ':chat']: ['publish', 'subscribe'] });   // :chat — the class chat, everyone writes
       const video = jaasToken({ room: c.meet, name: profile.name, email: profile.email, id: user.id, moderator: staffNow });
       return json({ class: { id: c.id, label: c.label, bookId: c.bookId || '', meet: c.meet }, channel: ch, token, video, teacher: staffNow });
     }
