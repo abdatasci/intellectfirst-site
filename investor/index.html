@@ -85,7 +85,7 @@ td{padding:10px 12px;border-bottom:1px solid var(--line)}td.n{text-align:right;f
       '<div class="grid2" style="margin-top:18px"><div class="card"><h3>Tuition: collected vs still to collect</h3><div class="ch"><canvas id="collect"></canvas></div></div><div class="card"><h3>Profit share since September (agreed split)</h3><div class="ch"><canvas id="split"></canvas></div><p class="note" id="splitnote"></p></div></div>' +
       '<h2>Students: growth and retention</h2><div class="grid2"><div class="card"><h3>Joining and leaving each month · active students</h3><div class="ch tall"><canvas id="flow"></canvas></div></div>' +
       '<div class="card"><h3>Retention: students who stayed from the month before</h3><div class="ch tall"><canvas id="ret"></canvas></div><p class="note">Above 80% is healthy for a language school.</p></div></div>' +
-      '<div class="card" style="margin-top:18px"><h3>Groups this month</h3><div id="groups"></div></div>' +
+      '<div class="card" style="margin-top:18px"><h3 id="gh">Groups</h3><div id="groups"></div></div>' +
       '<h2>Teachers: performance and cost</h2><div class="grid2"><div class="card"><h3>Income brought in for every 1 ₸ of teacher pay</h3><div class="ch"><canvas id="ratio"></canvas></div><p class="note">Tuition paid by each teacher\'s students ÷ the teacher\'s pay for the month.</p></div>' +
       '<div class="card"><h3>Punctuality and attendance</h3><div class="ch"><canvas id="punct"></canvas></div><p class="note">On time: lessons started within 2 minutes (bot clock-ins). Attendance: students present in their lessons.</p></div></div>' +
       '<div class="card" style="margin-top:18px"><div id="teach"></div></div>' +
@@ -141,8 +141,9 @@ td{padding:10px 12px;border-bottom:1px solid var(--line)}td.n{text-align:right;f
     chart('ret', { type: 'line', data: { labels: M2.map(function (x) { return ml(x.month); }), datasets: [{ label: 'Retention %', data: M2.map(function (x) { return x.retention; }), borderColor: GOLD, backgroundColor: 'rgba(201,162,39,.18)', fill: true, borderWidth: 3, pointRadius: 7, tension: .3 }, { label: 'Healthy (80%)', data: M2.map(function () { return 80; }), borderColor: GREY, borderDash: [6, 6], pointRadius: 0, borderWidth: 2 }] },
       options: { maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } }, scales: { y: { min: 0, max: 100, ticks: { callback: function (v) { return v + '%'; } } } } } });
 
+    document.getElementById('gh').textContent = 'Groups · income in ' + mlong(D.groupMonth || D.payMonth);
     var gmax = Math.max.apply(null, D.groups.map(function (g) { return g.income; }).concat([1]));
-    document.getElementById('groups').innerHTML = '<table><tr><th>Group</th><th>Teacher</th><th>Students</th><th>Seats filled</th><th style="text-align:right">Income this month</th></tr>' + D.groups.map(function (g) {
+    document.getElementById('groups').innerHTML = '<table><tr><th>Group</th><th>Teacher</th><th>Students</th><th>Seats filled</th><th style="text-align:right">Income</th></tr>' + D.groups.map(function (g) {
       return '<tr><td><b>' + esc(g.group) + '</b></td><td>' + esc(g.teacher) + '</td><td class="n">' + g.students + '</td><td><div class="bar"><i style="width:' + Math.min(100, Math.round(g.students / g.seats * 100)) + '%"></i></div><span class="note">' + g.students + ' of ' + g.seats + '</span></td><td class="n">' + tg(g.income) + '</td></tr>';
     }).join('') + '</table>';
 
