@@ -30,7 +30,8 @@ export async function paymentsAhead(days = 7) {
   const classOf = g => classes.find(c => c.id === 'c-' + g) || classes.find(c => c.group === g && !/\(individual/i.test(c.label || ''));
   // the row for that payment date: a row whose due date (dd) is that day (e.g. December's row due 30.11) comes first
   const row = (id, d) => Object.values(P).map(m => (m.rows || {})[id]).find(r => r && r.dd === d) || ((P[d.slice(0, 7)] || {}).rows || {})[id];
-  const paidFor = (id, d) => { const r = row(id, d); return !!(r && +r.paid > 0 && (+r.paid >= (+r.due || 0) - (+r.disc || 0)) && r.d && r.d >= addDays(d, -10)); };
+  const paidFor = (id, d) => { const r = row(id, d); if (r && (+r.due || 0) - (+r.disc || 0) <= 0) return true;   // nothing to pay (waived month, barter)
+    return !!(r && +r.paid > 0 && (+r.paid >= (+r.due || 0) - (+r.disc || 0)) && r.d && r.d >= addDays(d, -10)); };
   const owed = (id, d) => { const r = row(id, d) || Object.values(P).map(m => (m.rows || {})[id]).filter(Boolean).pop(); return r ? (+r.due || 0) - (+r.disc || 0) : 0; };
   const items = [];
   for (const [g, gr] of Object.entries(G)) {
