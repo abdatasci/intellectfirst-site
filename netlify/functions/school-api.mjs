@@ -1064,7 +1064,9 @@ export default async (req) => {
     }
     if (!ok) return fail(403, 'staff');
     const k = await S().get('contentKey', { type: 'json' });
-    return json({ key: k?.key || null, viewer: { name: profile.name, email: profile.email } });
+    // keys: second keys for purchased lessons, kept only in Netlify environment variables (ESLB_KEY: the ESL Brains lessons, director 30 Nov 2026)
+    const keys = {}; if (process.env.ESLB_KEY) keys.eslb = process.env.ESLB_KEY;
+    return json({ key: k?.key || null, keys, viewer: { name: profile.name, email: profile.email } });
   }
   if (path === 'materials/unlock' && method === 'POST') {
     if (!isStaff(profile?.role)) return fail(403, 'staff');

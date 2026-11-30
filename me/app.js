@@ -171,7 +171,9 @@
     var lv = $('[data-nav=live]'); if (lv) { lv.hidden = !role(); lv.href = staff() ? '/live/host/' : '/live/'; }
   }
   function setNav(k) { document.querySelectorAll('.nav a').forEach(function (a) { a.classList.toggle('on', a.dataset.nav === k); }); }
-  var BOOK_NAMES = { 'b-ef-a0': 'English File Beginner (A0)', 'b-ef-b1p': 'English File Intermediate Plus (B1+)', 'b-ef-c1p': 'English File Advanced Plus (C1+)', 'b-flyers': 'A2 Flyers (Fun for Flyers)', 'b-pet': 'B1 Preliminary (PET)', 'b-ket': 'A2 Key (KET)', 'b-gold-b2': 'Gold Experience B2', 'b-teens-b1': 'IF Teens B1 (13–15)' };
+  var BOOK_NAMES = { 'b-ef-a0': 'English File Beginner (A0)', 'b-ef-b1p': 'English File Intermediate Plus (B1+)', 'b-ef-c1p': 'English File Advanced Plus (C1+)', 'b-flyers': 'A2 Flyers (Fun for Flyers)', 'b-pet': 'B1 Preliminary (PET)', 'b-ket': 'A2 Key (KET)', 'b-gold-b2': 'Gold Experience B2', 'b-teens-b1': 'IF Teens B1 (13–15)',
+    'b-eslb-a1': 'IF Conversation A1', 'b-eslb-a2': 'IF Conversation A2', 'b-eslb-a2b1-biz': 'IF Conversation A2–B1 Business', 'b-eslb-b1': 'IF Conversation B1', 'b-eslb-b1b2-teen': 'IF Conversation B1–B2 Teens',
+    'b-eslb-b2': 'IF Conversation B2', 'b-eslb-b2c1': 'IF Conversation B2–C1', 'b-eslb-c1': 'IF Conversation C1', 'b-eslb-c1c2': 'IF Conversation C1–C2' };
   function bookOf(id) { return ((ME && ME.books) || []).filter(function (b) { return b.id === id; })[0] || (BOOK_NAMES[id] ? { id: id, title: BOOK_NAMES[id] } : undefined); }
   function teacherOf(id) { return ((ME && ME.teachers) || []).filter(function (t) { return t.id === id; })[0]; }
   function modal(html) { $('#modalBody').innerHTML = html; $('#modal').hidden = false; }
@@ -994,8 +996,8 @@
   }
 
   /* ---------- IF Classroom: online lessons (Jitsi) + lesson slides (view-only) ---------- */
-  var LESSONS = null, CKEY = null, VIEWER = null;
-  var BOOKS_ORDER = ['b-teens-a2', 'b-teens-b1', 'b-ef-a0', 'b-ef-a1', 'b-ef-a2', 'b-ef-b1', 'b-ef-b1p', 'b-ef-b2', 'b-ef-c1', 'b-ef-c1p', 'b-gold-b2', 'b-teens-b2', 'b-ge-a1', 'b-ge-a2', 'b-ge-b1', 'b-ge-b2', 'b-ge-c1', 'b-ge-c2', 'b-wl', 'b-flyers', 'b-ket', 'b-pet', 'b-ielts', 'b-giu'];
+  var LESSONS = null, CKEYS = {}, VIEWER = null;
+  var BOOKS_ORDER = ['b-teens-a2', 'b-teens-b1', 'b-ef-a0', 'b-ef-a1', 'b-ef-a2', 'b-ef-b1', 'b-ef-b1p', 'b-ef-b2', 'b-ef-c1', 'b-ef-c1p', 'b-gold-b2', 'b-teens-b2', 'b-ge-a1', 'b-ge-a2', 'b-ge-b1', 'b-ge-b2', 'b-ge-c1', 'b-ge-c2', 'b-wl', 'b-flyers', 'b-ket', 'b-pet', 'b-ielts', 'b-giu', 'b-eslb-a1', 'b-eslb-a2', 'b-eslb-a2b1-biz', 'b-eslb-b1', 'b-eslb-b1b2-teen', 'b-eslb-b2', 'b-eslb-b2c1', 'b-eslb-c1', 'b-eslb-c1c2'];
   var COURSEBOOKS = { 'b-teens-a2': 1, 'b-ge-a1': 1, 'b-ge-a2': 1, 'b-ge-b1': 1, 'b-ge-b2': 1, 'b-ge-c1': 1, 'b-ge-c2': 1 };   // IF's own courses: online + PDF coursebook
   function meetUrl(c) { return 'https://meet.jit.si/' + encodeURIComponent(c.meet) + '#userInfo.displayName=%22' + encodeURIComponent((ME && ME.profile && ME.profile.name) || '') + '%22'; }
   /** study PDF from /api/school/download/<id>: Telegram's own downloader in the mini-app, a normal download elsewhere */
@@ -1007,18 +1009,28 @@
     } catch (e) { toast('The PDF could not be downloaded. Please try again.'); }
   }
   async function lessonsIndex() { if (!LESSONS) { var r = await fetch('/lessons/index.json', { cache: 'no-cache' }); LESSONS = r.ok ? await r.json() : { decks: [] }; } return LESSONS; }
-  async function contentKey() {
-    if (CKEY) return CKEY;
+  /** the AES key of a deck's slides: d.k names a second key (e.g. 'eslb', purchased lessons; set in Netlify), none = IF's own key */
+  async function contentKey(kind) {
+    kind = kind || 'main';
+    if (CKEYS[kind]) return CKEYS[kind];
     var d = await api('materials'); VIEWER = d.viewer;
-    if (!d.key) return null;
-    var raw = Uint8Array.from(atob(d.key), function (c) { return c.charCodeAt(0); });
-    CKEY = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
-    return CKEY;
+    var b = kind === 'main' ? d.key : (d.keys || {})[kind];
+    if (!b) return null;
+    var raw = Uint8Array.from(atob(b), function (c) { return c.charCodeAt(0); });
+    CKEYS[kind] = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
+    return CKEYS[kind];
   }
   /* Slide lessons a student may open: the books of their own level (the same keys IF App uses). */
+  var BOOK_LEVEL = { 'ef-a0': 'A1', 'ef-a1': 'A1', 'ef-a2': 'A2', 'ef-b1': 'B1', 'ef-b1p': 'B1', 'ef-b2': 'B2', 'ef-c1': 'C1', 'ef-c1p': 'C1', 'teens-a2': 'A2', 'teens-b1': 'B1', 'teens-b2': 'B2', 'gold-b2': 'B2' };
+  var ESLB_BY_LEVEL = { A1: ['b-eslb-a1'], A2: ['b-eslb-a2', 'b-eslb-a2b1-biz'], B1: ['b-eslb-b1', 'b-eslb-b1b2-teen', 'b-eslb-a2b1-biz'], B2: ['b-eslb-b2', 'b-eslb-b2c1', 'b-eslb-b1b2-teen'], C1: ['b-eslb-c1', 'b-eslb-b2c1', 'b-eslb-c1c2'], C2: ['b-eslb-c1c2'] };
   function studentBooks() {
     var keys = (window.IFClass && IFClass.keys(ME)) || [], out = [];
     keys.forEach(function (k) { var b = /^book:/.test(k) ? 'b-' + k.slice(5) : /^ge:/.test(k) ? 'b-ge-' + k.slice(3).toLowerCase() : k === 'ket' ? 'b-ket' : k === 'pet' ? 'b-pet' : k === 'yl:flyers' ? 'b-flyers' : k === 'ielts' ? 'b-ielts' : ''; if (b && out.indexOf(b) < 0) out.push(b); });
+    // IF Conversation (ESL Brains lessons, director 30 Nov 2026): the conversation books of the student's level
+    keys.forEach(function (k) {
+      var lv = /^(ge|be):/.test(k) ? k.split(':')[1].toUpperCase() : /^book:/.test(k) ? BOOK_LEVEL[k.slice(5)] : { ket: 'A2', pet: 'B1', 'yl:flyers': 'A2', ielts: 'B2' }[k];
+      (ESLB_BY_LEVEL[lv] || []).concat(k === 'ielts' ? ESLB_BY_LEVEL.C1 : []).forEach(function (b) { if (out.indexOf(b) < 0) out.push(b); });
+    });
     return out;
   }
   async function vClassroom(tab) {
@@ -1061,11 +1073,12 @@
     var idx = await lessonsIndex(), d = idx.decks.filter(function (x) { return x.id === id; })[0];
     if (d && !staff() && studentBooks().indexOf(d.book) < 0) return go('#/classroom');   // students: their own level only
     if (!d) { view.innerHTML = '<div class="empty" style="margin-top:30px">This lesson was not found. <a href="#/classroom">Back</a></div>'; return; }
-    var key = null; try { key = d.plain ? null : await contentKey(); } catch (e) { key = null; }   // plain: IF's own AI-written slides are not encrypted
+    var key = null; try { key = d.plain ? null : await contentKey(d.k); } catch (e) { key = null; }   // plain: IF's own AI-written slides are not encrypted
     if (!key && !d.plain && !staff()) { view.innerHTML = '<div class="row" style="margin-top:18px"><a class="btn ghost sm" href="#/classroom">← IF Classroom</a></div><div class="empty" style="margin-top:20px">These slides are not open yet. Please tell your teacher.</div>'; return; }
+    if (!key && !d.plain && d.k) { view.innerHTML = '<div class="row" style="margin-top:18px"><a class="btn ghost sm" href="#/classroom">← IF Classroom</a></div><div class="empty" style="margin-top:20px">These slides need their key in Netlify (' + esc(d.k.toUpperCase()) + '_KEY). Please tell the director.</div>'; return; }
     if (!key && !d.plain) {
       view.innerHTML = '<div class="row" style="margin-top:18px"><a class="btn ghost sm" href="#/classroom">← IF Classroom</a></div>' + unlockBox();
-      $('#uf').onsubmit = async function (ev) { ev.preventDefault(); try { await api('materials/unlock', { method: 'POST', body: { code: $('#uc').value } }); CKEY = null; toast('Slides unlocked'); vPresent(id); } catch (e) { err(ev.target, 'That code did not work.'); } };
+      $('#uf').onsubmit = async function (ev) { ev.preventDefault(); try { await api('materials/unlock', { method: 'POST', body: { code: $('#uc').value } }); CKEYS = {}; toast('Slides unlocked'); vPresent(id); } catch (e) { err(ev.target, 'That code did not work.'); } };
       return;
     }
     var bk = bookOf(d.book);
@@ -1340,9 +1353,9 @@
     rv.querySelectorAll('[data-pop]').forEach(function (b) { b.onclick = function () { window.open(meetUrl(c), 'ifmeet', 'popup,width=520,height=760,left=' + Math.max(0, screen.availWidth - 540) + ',top=40'); }; });
     rv.querySelectorAll('[data-copy]').forEach(function (b) { b.onclick = function () { (navigator.clipboard ? navigator.clipboard.writeText(b.dataset.copy) : Promise.reject()).then(function () { toast('Link copied'); }, function () { prompt('Copy this link', b.dataset.copy); }); }; });
     // slides
-    var key = null; try { key = await contentKey(); } catch (e) {}
     async function open(id, n, k) {
       var d = idx.decks.filter(function (x) { return x.id === id; })[0]; if (!d) return;
+      var key = null; try { key = d.plain ? null : await contentKey(d.k); } catch (e) {}
       if (!d.plain && !key) { $('#rslides').innerHTML = '<div class="empty" style="padding:40px 10px">' + (teach ? 'Unlock the lesson slides once in <a href="#/present/' + d.id + '">IF Classroom</a>, then come back.' : 'These slides are not open yet. Please tell your teacher.') + '</div>'; return; }
       if (R.deck) R.deck.stop();
       R.id = id; $('#rslides').innerHTML = stageHtml(d);
