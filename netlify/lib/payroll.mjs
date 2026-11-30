@@ -108,12 +108,12 @@ export async function payroll(month, only = null, now = new Date()) {
       if (l.entry && l.entry.teacherId && l.entry.teacherId !== l.teacherId && !l.coverFor) l.teacherId = l.entry.teacherId;
       else if (!l.entry && changedFrom[l.classId] && l.date < changedFrom[l.classId]) all.splice(i, 1);
     }
-    const seen = new Set(all.map(l => l.key));
+    const seen = new Set(all.map(l => l.key)), taughtDay = new Set(all.filter(l => l.entry && l.entry.checkIn).map(l => l.classId + '|' + l.date));   // one register per class a day: an older entry at the old time is the same lesson
     for (const L of Object.values(logs)) for (const [k, e] of Object.entries(L)) {
-      if (seen.has(k) || !e || !e.checkIn || !e.teacherId || !e.date || e.date < from || e.date > to || e.date > td || !e.start) continue;
+      if (seen.has(k) || !e || taughtDay.has(e.classId + '|' + e.date) || !e.checkIn || !e.teacherId || !e.date || e.date < from || e.date > to || e.date > td || !e.start) continue;
       const end = e.end || e.start, l = { key: k, classId: e.classId, label: e.label || '', date: e.date, start: e.start, end, teacherId: e.teacherId,
         at: `${e.date}T${e.start}:00+05:00`, endAt: `${e.date}T${end}:00+05:00`, kind: 'register' };
-      all.push({ ...l, entry: e, state: e.cancelled ? 'cancelled' : (e.lateMin > 2 ? 'in-late' : 'in') });
+      all.push({ ...l, entry: e, state: e.cancelled ? 'cancelled' : (e.lateMin > 2 ? 'in-late' : 'in') }); taughtDay.add(e.classId + '|' + e.date);
     }
   } catch (err) { console.error('payroll: register lessons', err.message); }
   const [y, m] = month.split('-').map(Number), last = new Date(Date.UTC(y, m, 0)).getUTCDate();
