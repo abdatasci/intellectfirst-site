@@ -318,6 +318,7 @@ export default async (req) => {
       if (/^🏫|^\/school\b/i.test(text) && isAdminP(me)) { await sendSchoolDay(chatId, me); return new Response('ok'); }
       if (/^📋 To-do|^\/todo\b/i.test(text) && isAdminP(me)) { await sendTodo(chatId, me); return new Response('ok'); }
       if (/^💳 Payments due|^\/due\b/i.test(text) && isAdminP(me)) { await sendTodo(chatId, me, 'payment'); return new Response('ok'); }
+      if (/^✏️ ?Record a payment|^\/paid\b/i.test(text) && isAdminP(me)) { const { payCallback } = await import('../lib/paybot.mjs'); await payCallback({ data: 'py', message: { chat: { id: chatId } } }, me); return new Response('ok'); }
       if (/^🕑 My lessons|^\/mine\b/i.test(text) && isAdminP(me)) { await sendToday(chatId, uid, me, true); return new Response('ok'); }
       if (/^📆|^\/week\b/i.test(text)) { await sendWeek(chatId, me); return new Response('ok'); }
       if (/^🔔|^\/changes\b/i.test(text)) { await sendChanges(chatId, me); return new Response('ok'); }

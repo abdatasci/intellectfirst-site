@@ -13,23 +13,24 @@ const APP_URL = (process.env.URL || 'https://intellectfirst.com').replace(/\/$/,
 export const STAFF_KB = { keyboard: [[{ text: '🕑 Today\'s lessons' }, { text: '📋 Register' }], [{ text: '🎯 Class task' }, { text: '🧪 Send test' }], [{ text: '📝 Send homework' }, { text: '🔁 Cover a lesson' }], [{ text: '📅 Next lessons' }, { text: '↪️ Reschedule a lesson' }], [{ text: '📚 IF English' }, { text: '👤 My account' }, { text: '❓ Help' }]], resize_keyboard: true, is_persistent: true };
 // Telegram keeps the old keyboard until the bot sends a new one: when the teacher menu changes, bump KBV and every
 // teacher gets the new keyboard (at once from the reminder job, or with their next message).
-export const KBV = '2026-11-29r';
+export const KBV = '2026-11-30p';
 // Three staff menus: teachers; the director and the manager (they teach too); the SMM (not a teacher)
 export const ADMIN_KB = { keyboard: [
   [{ text: '🏫 School today' }, { text: '📋 To-do' }],
   [{ text: '🕑 My lessons' }, { text: '📋 Register' }],
-  [{ text: '🔁 Cover a lesson' }, { text: '💳 Payments due' }],
-  [{ text: '📆 This week' }, { text: '🎯 Class task' }],
-  [{ text: '📝 Send homework' }, { text: '🧪 Send test' }],
-  [{ text: '↪️ Reschedule a lesson' }, { text: '👤 Admin' }],
-  [{ text: '📚 IF English' }, { text: '❓ Help' }]], resize_keyboard: true, is_persistent: true };
+  [{ text: '💳 Payments due' }, { text: '✏️ Record a payment' }],   // director, 30 Nov 2026: recording a payment is a menu button
+  [{ text: '🔁 Cover a lesson' }, { text: '📆 This week' }],
+  [{ text: '🎯 Class task' }, { text: '📝 Send homework' }],
+  [{ text: '🧪 Send test' }, { text: '↪️ Reschedule a lesson' }],
+  [{ text: '👤 Admin' }, { text: '📚 IF English' }],
+  [{ text: '❓ Help' }]], resize_keyboard: true, is_persistent: true };
 export const SMM_KB = { keyboard: [
   [{ text: '🕑 Today at school' }, { text: '📆 This week' }],
   [{ text: '🔔 Changes' }, { text: '🎬 Filming plan' }],
   [{ text: '👤 My account' }, { text: '❓ Help' }]], resize_keyboard: true, is_persistent: true };
 export const isAdminP = p => !!p && (p.role === 'admin' || !!p.manager);
 export const kbFor = p => p && p.smm && p.role !== 'admin' ? SMM_KB : isAdminP(p) ? ADMIN_KB : STAFF_KB;
-export const ADMIN_HELP = '🏫 Director / manager menu:\n• 🏫 School today — every lesson with its status: clocked in, late, not yet, register taken, cancelled, covered.\n• 📋 To-do — registers, make-up lessons, covers, receipts, payments and access requests waiting for you.\n• 🕑 My lessons — your own lessons with Clock in and Cancel.\n• 📋 Register — take or correct the register of any lesson today (yours, or for a teacher).\n• 🔁 Cover a lesson — arrange or confirm covers.\n• 💳 Payments due — overdue tuition, receipts to confirm and who pays this week; ✏️ Record a payment to mark a payment as paid (Kaspi, cash, card or another amount).\n• 📆 This week — the timetable for the next 7 days.\n• 🎯 Class task and 📝 Send homework — as for teachers.\n• ↪️ Reschedule a lesson — move a lesson to another day or time; the students are told if you choose.\n• 🧪 Send test — an online test students do now (marked automatically), or a test date. Individual students are under 👤 Other (individual).\n• 👤 Admin — the full admin pages inside Telegram.\nYou also get a message for every cover, cancellation and late clock-in.';
+export const ADMIN_HELP = '🏫 Director / manager menu:\n• 🏫 School today — every lesson with its status: clocked in, late, not yet, register taken, cancelled, covered.\n• ✏️ Record a payment — pick who paid (owes now or this week, or any student by group), the amount and the month; it goes to IF Admin.\n• 📋 To-do — registers, make-up lessons, covers, receipts, payments and access requests waiting for you.\n• 🕑 My lessons — your own lessons with Clock in and Cancel.\n• 📋 Register — take or correct the register of any lesson today (yours, or for a teacher).\n• 🔁 Cover a lesson — arrange or confirm covers.\n• 💳 Payments due — overdue tuition, receipts to confirm and who pays this week; ✏️ Record a payment to mark a payment as paid (Kaspi, cash, card or another amount).\n• 📆 This week — the timetable for the next 7 days.\n• 🎯 Class task and 📝 Send homework — as for teachers.\n• ↪️ Reschedule a lesson — move a lesson to another day or time; the students are told if you choose.\n• 🧪 Send test — an online test students do now (marked automatically), or a test date. Individual students are under 👤 Other (individual).\n• 👤 Admin — the full admin pages inside Telegram.\nYou also get a message for every cover, cancellation and late clock-in.';
 export const SMM_HELP = '🎬 SMM menu:\n• 🕑 Today at school — all lessons today: time, class, teacher, room.\n• 📆 This week — the next 7 days, to plan posts and shoots.\n• 🔔 Changes — cancellations, moved lessons and covers today and tomorrow.\n• 🎬 Filming plan — the best lessons to film today: groups with the most students, Young Learners, IELTS and new classes, with their rooms.\n• Every morning at 08:00 you get the day\'s lessons automatically, and a message whenever a lesson changes.';
 export const helpFor = p => p && p.smm && p.role !== 'admin' ? SMM_HELP : isAdminP(p) ? ADMIN_HELP + '\n\n' + STAFF_HELP : STAFF_HELP;
 export const helloFor = (p, n) => `Hi ${n}! 👋 You are connected to the IF Academy bot as ${p && p.smm && p.role !== 'admin' ? 'SMM' : p && p.teacherId === 't-abdoulie' ? 'director' : isAdminP(p) ? 'manager' : 'a teacher'}.\n\n` + helpFor(p);
