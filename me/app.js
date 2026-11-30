@@ -1399,6 +1399,13 @@
       rv.querySelectorAll('[data-copy]').forEach(function (b) { b.onclick = function () { (navigator.clipboard ? navigator.clipboard.writeText(b.dataset.copy) : Promise.reject()).then(function () { toast('Link copied'); }, function () { prompt('Copy this link', b.dataset.copy); }); }; });
     }
     $('#rvid [data-vre]').onclick = function () { startVideo(); };
+    // the right-hand column always fits the screen, so the chat's typing line stays in view
+    function fitSide() {
+      var sd = document.querySelector('.rside'); if (!sd || ROOM !== R) return;
+      if (document.fullscreenElement || innerWidth < 900) { sd.style.height = ''; return; }
+      var top = Math.max(12, sd.getBoundingClientRect().top); sd.style.height = Math.max(380, innerHeight - top - 12) + 'px';
+    }
+    addEventListener('scroll', fitSide, { passive: true }); addEventListener('resize', fitSide); document.addEventListener('fullscreenchange', function () { setTimeout(fitSide, 60); }); setTimeout(fitSide, 50);
     // the lesson record: check in now and once a minute while the room is open (who was there and for how long)
     function here() { if (ROOM !== R) return clearInterval(R.hereT); api('classroom/here', { method: 'POST', body: { class: classId, video: !!R.jitsi, deck: R.id || '' } }).catch(function () {}); }
     here(); R.hereT = setInterval(here, 60000);
