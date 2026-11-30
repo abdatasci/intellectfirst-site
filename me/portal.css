@@ -392,3 +392,4 @@ input,textarea,[contenteditable]{caret-color:currentColor}
 .rdl button{display:block;width:100%;text-align:left;border:0;background:none;padding:7px 10px;border-radius:8px;font-size:14px;cursor:pointer;color:var(--ink)}
 .rdl button:hover,.rdl button.on{background:rgba(11,31,58,.07)}
 #rvst{font-weight:400;opacity:.8;margin-left:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:60%}#rvst.bad{color:#ffb4b4;opacity:1}
+body.inroom #ifa-ai-b{display:none!important}
