@@ -56,7 +56,7 @@ export async function investorData({ director = false } = {}) {
   const active = Object.values(St).filter(s => s.st === 'active' && !s.nofee).length, frozen = Object.values(St).filter(s => s.st === 'frozen').length;
 
   // ---- groups (this month): students, seats, income
-  const lastM = cur, rowsCur = Object.fromEntries(rowsOf(lastM));
+  const gm = +t.slice(8) >= 25 ? cur : addM(cur, -1), rowsCur = Object.fromEntries(rowsOf(gm));   // income of the last full month (the 1st of a month has hardly any payments yet)
   const teachers = await doc('teachers').catch(() => []), tn = id => ((teachers.find(x => x.id === id) || {}).name || id);
   const groups = Object.entries(G).filter(([g]) => !/^ind/.test(g)).map(([g, gr]) => {
     const mem = Object.entries(St).filter(([, s]) => s.st === 'active' && !s.nofee && ((s.gs && s.gs.length ? s.gs : [s.g]).includes(g)));
@@ -75,11 +75,16 @@ export async function investorData({ director = false } = {}) {
       const mine = Object.values(log).filter(e => e && e.teacherId === T.teacherId && e.checkIn && e.date >= PR.from && e.date <= PR.to);
       const onTime = mine.length ? Math.round(mine.filter(e => !(e.lateMin > 2)).length / mine.length * 100) : null;
       // attendance in their groups (P and late marks vs absences) during the month
-      const gids = [...new Set(classes.filter(c => c.teacherId === T.teacherId).map(c => (c.id || '').replace(/^c-/, '')))];
+      // group classes (c-<group>) and individual ones (c-<group>-<student id>, e.g. c-ind-s79)
+      const mineC = classes.filter(c => c.teacherId === T.teacherId), gids = [], solo = [];
+      for (const c of mineC) { const id = (c.id || '').replace(/^c-/, ''); if (c.group && id.startsWith(c.group + '-')) solo.push([c.group, id.slice(c.group.length + 1)]); else if (!c.group) gids.push(id); }
       let pres = 0, all = 0;
-      for (const g of gids) for (const marks of Object.values(Att[g] || {})) for (const [d, v] of Object.entries(marks || {})) if (d >= PR.from && d <= PR.to && /^(P|UA|EA|L)$/.test(v)) { all++; if (v === 'P' || v === 'L') pres++; }
-      const studs = Object.entries(St).filter(([, s]) => !s.nofee && (s.gs && s.gs.length ? s.gs : [s.g]).some(g => gids.includes(g)));
-      const income = studs.reduce((a, [id]) => a + (+((rowsPm[id] || {}).paid) || 0), 0);
+      const count = (marks) => { for (const [d, v] of Object.entries(marks || {})) if (d >= PR.from && d <= PR.to && /^(P|UA|EA|L)$/.test(v)) { all++; if (v === 'P' || v === 'L') pres++; } };
+      for (const g of gids) for (const marks of Object.values(Att[g] || {})) count(marks);
+      for (const [g, sid] of solo) count((Att[g] || {})[sid]);
+      const ids = new Set(Object.entries(St).filter(([, s]) => !s.nofee && (s.gs && s.gs.length ? s.gs : [s.g]).some(g => gids.includes(g))).map(([id]) => id));
+      for (const [, sid] of solo) if (St[sid] && !St[sid].nofee) ids.add(sid);
+      const income = [...ids].reduce((a, id) => a + (+((rowsPm[id] || {}).paid) || 0), 0);
       const pay = r0(T.total);
       if (T.teacherId === DIRECTOR_TID) { director0 = { lessons: T.lessons, hours: T.hours, pay, short: r0(T.salary && T.salary.short) }; }
       staffRows.push({ id: T.teacherId, name: T.name, lessons: T.lessons, hours: T.hours, onTime, attendance: all ? Math.round(pres / all * 100) : null, income: r0(income), pay: T.teacherId === DIRECTOR_TID ? null : pay, ratio: pay && T.teacherId !== DIRECTOR_TID ? Math.round(income / pay * 10) / 10 : null, director: T.teacherId === DIRECTOR_TID });
@@ -101,6 +106,6 @@ export async function investorData({ director = false } = {}) {
   }
   const last = byMonth.length > 1 ? byMonth[byMonth.length - 2] : null, now = byMonth[byMonth.length - 1];
   return { updated: new Date().toISOString(), today: t, current: cur, payMonth: pm, director, active, frozen, individual: indiv,
-    months: byMonth, last, now, groups, teachers: staffRows, staffTotal: r0(staffTotal), outlook, me,
+    months: byMonth, last, now, groups, groupMonth: gm, teachers: staffRows, staffTotal: r0(staffTotal), outlook, me,
     split: [{ who: 'Abdoulie', share: 62 }, { who: 'Ruslan', share: 30 }, { who: 'Dana', share: 8 }] };
 }
