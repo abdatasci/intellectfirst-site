@@ -164,6 +164,8 @@
     var an = $('[data-nav=activity]'); if (an) an.hidden = !staff();
     var fbn = $('[data-nav=feedback]'); if (fbn) fbn.hidden = !role() || staff();
     $('[data-nav=admin]').hidden = role() !== 'admin';
+    var inv = $('[data-nav=investor]'); if (inv) inv.hidden = role() !== 'admin' && role() !== 'investor';
+    if (role() === 'investor' && !/^#\/(login|register)/.test(location.hash)) { location.replace('/investor/'); return; }
     if (role() === 'admin' && !window.__ifaAIload) { window.__ifaAIload = true; var sc = document.createElement('script'); sc.src = '/me/ifadmin/ai-chat.js'; document.body.appendChild(sc); }
     var ifa = $('[data-nav=ifadmin]'); if (ifa) ifa.hidden = true;   // merged into Admin
     $('[data-nav=classroom]').hidden = !role();

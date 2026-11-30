@@ -423,7 +423,7 @@ export default async (req) => {
   if (path.startsWith('qr/') && method === 'GET') {
     const code = path.slice(3), secure = '; Path=/; HttpOnly; Secure; SameSite=Lax';
     if (code === 'out') return new Response(null, { status: 302, headers: { Location: '/app/', 'Set-Cookie': `${DEV_COOKIE}=; Max-Age=0` + secure } });
-    let q = await qrLookup(code), go = '/app/';
+    let q = await qrLookup(code), go = (q && q.go) || '/app/';
     if (!q) { const c = await claimQr(code, putProfile); if (c) { q = c; go = c.go; } }   // a child's QR made before the account: the first scan creates it
     if (!q) return new Response('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><body style="font:18px system-ui;padding:32px;text-align:center"><h2>This QR code no longer works</h2><p>Please ask your teacher at IF Academy for a new one.</p><p>Этот QR-код больше не действует. Попросите у учителя новый.</p>', { status: 404, headers: { 'Content-Type': 'text/html; charset=utf-8' } });
     return new Response(null, { status: 302, headers: { Location: go, 'Set-Cookie': `${DEV_COOKIE}=${code}; Max-Age=31536000` + secure, 'Cache-Control': 'no-store' } });
@@ -494,6 +494,12 @@ export default async (req) => {
   let profile = await getProfile(uid);
   if (await ensureTrial(uid, profile)) await putProfile(uid, profile);   // free accounts made before the trial existed
 
+  // the investor dashboard (/investor/): the director and the investor (role "investor", a QR account made by the director)
+  if (path === 'investor' && method === 'GET') {
+    const r = profile && profile.role; if (r !== 'admin' && r !== 'investor') return fail(403, 'role');
+    const { investorData } = await import('../lib/investor.mjs');
+    return Response.json(await investorData({ director: r === 'admin' && profile.teacherId === 't-abdoulie' }), { headers: { 'Cache-Control': 'private, no-store' } });
+  }
   if (path === 'me' && method === 'GET') {
     // Alumni year and leavers' month: dates are stamped the first time they apply, so every page sees the same access
     if (profile && profile.role === 'student') {

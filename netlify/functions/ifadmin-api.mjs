@@ -182,6 +182,15 @@ export default async (req) => {
       return json({ ok: true, profile: { name: p.name, role: p.role, studentId: p.studentId, phone }, record: { id: rec.id, name: `${rec.first} ${rec.last}`.trim(), ph: S2[rec.id] && S2[rec.id].ph } });
     }
     // personal QR sign-in codes for students' accounts: {sids} → [{sid, name, link}] (a new code switches the old one off)
+    // the investor's account and QR sign-in (opens /investor/ only): {name} → {link} (a new code switches the old one off)
+    if (path === 'investor/qr' && method === 'POST') {
+      const b = await req.json().catch(() => ({})), U2 = getStore({ name: 'ielts', consistency: 'strong' }), uid = 'inv-' + String(b.key || 'ruslan').replace(/[^a-z0-9-]/gi, '').toLowerCase().slice(0, 30);
+      const name = String(b.name || 'Ruslan').slice(0, 80);
+      const prof = (await U2.get(`u/${uid}/profile`, { type: 'json' })) || { createdAt: new Date().toISOString() };
+      Object.assign(prof, { role: 'investor', name, via: 'qr' }); await U2.setJSON(`u/${uid}/profile`, prof);
+      const code = await makeQr(uid, '', name, '/investor/');
+      return json({ ok: true, uid, name, link: 'https://intellectfirst.com/api/school/qr/' + code });
+    }
     if (path === 'qr' && method === 'POST') {
       const b = await req.json().catch(() => ({})), U2 = getStore({ name: 'ielts', consistency: 'strong' });
       const dir = (await U2.get('directory', { type: 'json' })) || {}, out = [];
