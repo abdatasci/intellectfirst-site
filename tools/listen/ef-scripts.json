@@ -1294,7 +1294,7 @@
   "listen_for": ": How did Timur travel to Almaty? : What did he lose? : Who found it?",
   "speakers": {
    "L": "Dana",
-   "R": "After"
+   "R": "Timur"
   },
   "voices": {
    "L": "af",
@@ -1542,11 +1542,11 @@
   "listen_for": "What has Timur already done? : What hasn’t he done yet? What has Mum just bought?",
   "speakers": {
    "L": "Timur",
-   "R": "Is"
+   "R": "Mum"
   },
   "voices": {
    "L": "am",
-   "R": "km"
+   "R": "af"
   },
   "lines": [
    [
@@ -5093,12 +5093,12 @@
   "situation": "Aigerim phones her mum in the evening. Her mum asks about her day.",
   "listen_for": ": What time did Aigerim get up? Where did she have breakfast? Did she do her homework?",
   "speakers": {
-   "L": "?",
+   "L": "Mum",
    "R": "Aigerim"
   },
   "voices": {
-   "L": "am",
-   "R": "af"
+   "L": "af",
+   "R": "kf"
   },
   "lines": [
    [
