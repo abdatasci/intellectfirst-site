@@ -310,17 +310,48 @@ input,textarea,[contenteditable]{caret-color:currentColor}
 .lvpick .lvo input:checked+span small{color:#e9e3d6!important}.lvpick .lvo input:checked+span::before{content:""}
 .lvpick .ns{grid-column:1/-1}
 /* IF Live Lesson: slides + video call on one page */
-.room{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:16px;margin-top:16px;align-items:start}
+.room{position:relative;margin-top:16px}
 .room .rmain{min-width:0}
-.rvideo{position:sticky;top:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;min-height:300px}
-.rvideo .jaas{height:min(78vh,720px)}
-.rvideo .rcall{padding:22px}
-.rvideo .rcall .btn{display:block;width:100%;text-align:center}
-.room:fullscreen{background:#0b1f3a;padding:12px;margin:0;grid-template-columns:minmax(0,1fr) 340px}
-.room:fullscreen .pvbar{display:none}
-.pstage:fullscreen{display:flex;align-items:center;justify-content:center;background:#000;border-radius:0}
-.pstage:fullscreen canvas{max-height:100vh;width:auto;max-width:100%}
-@media (max-width:1000px){.room{grid-template-columns:1fr}.rvideo{position:static}.rvideo .jaas{height:56vh}}
+/* the video: a floating window over the slides (30 Nov 2026), dragged by its bar, also in full screen */
+.rvid{position:absolute;z-index:40;background:#0b1f3a;border-radius:14px;overflow:hidden;box-shadow:0 18px 44px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.14);display:flex;flex-direction:column}
+.rvid[hidden]{display:none}
+.rvid.drag{opacity:.85;user-select:none}
+.rvh{display:flex;align-items:center;gap:6px;height:30px;padding:0 6px 0 12px;color:#fff;font:600 12px/1 system-ui,sans-serif;cursor:move;background:rgba(255,255,255,.06);flex:0 0 30px}
+.rvh .spacer{flex:1}
+.rvh button{background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:7px;width:26px;height:22px;cursor:pointer;font-size:13px}
+.rvb{flex:1;min-height:0;background:var(--card)}
+.rvb .jaas{width:100%;height:100%}
+.rvb .rcall{padding:14px;overflow:auto;height:100%}
+.rvb .rcall .btn{display:block;width:100%;text-align:center}
+.room:fullscreen{background:#000;padding:0;margin:0;overflow:hidden}
+.room:fullscreen .pvbar,.room:fullscreen #rsync{display:none}
+.room:fullscreen .rmain{height:100vh;display:flex;align-items:center;justify-content:center}
+.room:fullscreen #rslides{display:flex;align-items:center;justify-content:center;width:100%;height:100%}
+.room:fullscreen .pstage{border-radius:0;box-shadow:none;background:#000;display:flex;align-items:center;justify-content:center;width:100%;height:100%}
+.room:fullscreen .pcw{display:inline-block;line-height:0}
+.room:fullscreen #pc{width:auto;height:auto;max-width:100vw;max-height:100vh}
+.room:fullscreen .pgrid{display:none}
+/* the teacher's pointer, as students see it */
+.rptr{position:absolute;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#ff2d2d;box-shadow:0 0 0 4px rgba(255,45,45,.28),0 0 14px rgba(255,45,45,.8);pointer-events:none;z-index:5;transition:left .06s linear,top .06s linear}
+.rptr[hidden]{display:none}
+#rsync.live-bad{color:#b42318}
+/* class chat: a panel on the right, also in full screen */
+.rchat{position:fixed;right:16px;bottom:16px;z-index:45;width:min(340px,calc(100vw - 32px));height:min(460px,70vh);background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 44px rgba(0,0,0,.25);display:flex;flex-direction:column;overflow:hidden}
+.rchat[hidden]{display:none}
+.rch{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.rch .spacer{flex:1}.rch button{border:0;background:none;cursor:pointer;font-size:15px;color:var(--ink)}
+.rcl{flex:1;overflow:auto;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.rcm{max-width:85%;align-self:flex-start;background:rgba(11,31,58,.06);border-radius:12px;padding:6px 10px;font-size:14px;line-height:1.35;word-wrap:break-word}
+.rcm.me{align-self:flex-end;background:#0b1f3a;color:#fff}.rcm.me small{color:rgba(255,255,255,.7)}
+.rcm.tch:not(.me){background:rgba(201,162,74,.18)}
+.rcm small{display:block;font-size:11px;opacity:.75;margin-bottom:2px}
+.rcf{display:flex;gap:6px;padding:10px;border-top:1px solid var(--line)}.rcf .inp{flex:1;min-width:0}
+.rbadge{display:inline-block;min-width:18px;height:18px;line-height:18px;border-radius:9px;background:#d62828;color:#fff;font-size:11px;font-weight:700;text-align:center;margin-left:6px;padding:0 4px}
+.rbadge[hidden]{display:none}
+.rfschat{display:none;position:absolute;right:16px;bottom:16px;z-index:44;width:48px;height:48px;border-radius:50%;border:0;background:#0b1f3a;color:#fff;font-size:20px;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.4)}
+.rfschat .rbadge{position:absolute;top:-4px;right:-4px;margin:0}
+.room:fullscreen .rfschat{display:block}
+.room:fullscreen .rchat{position:absolute;bottom:76px}
 .room .pvbar .ptitle{min-width:160px;flex:0 1 auto}
 .room .pvbar select{flex:1 1 220px}
 
