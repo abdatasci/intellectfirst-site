@@ -96,6 +96,26 @@ export async function payroll(month, only = null, now = new Date()) {
     const mo = date.slice(0, 7), L = logs[mo] || (logs[mo] = await loadLog(mo));
     all.push(...withEntry(lessonsOn(classes, date, CH), L, now, cutoff));
   }
+  // Past lessons follow the register, not today's timetable. A class changed from a date (teacher or times, see
+  // lib/pending.mjs) keeps its earlier lessons with the teacher who taught them: the register entry's teacher wins, a
+  // timetable lesson with no entry before the change date is left out, and a register entry the timetable no longer
+  // shows (the old times) is added back.
+  try {
+    const changedFrom = {};
+    for (const x of ((await A().get('pending', { type: 'json' })) || [])) if (x.kind === 'class' && x.done && x.set && (x.set.teacherId || x.set.schedule)) changedFrom[x.classId] = changedFrom[x.classId] && changedFrom[x.classId] > x.from ? changedFrom[x.classId] : x.from;
+    for (let i = all.length - 1; i >= 0; i--) {
+      const l = all[i];
+      if (l.entry && l.entry.teacherId && l.entry.teacherId !== l.teacherId && !l.coverFor) l.teacherId = l.entry.teacherId;
+      else if (!l.entry && changedFrom[l.classId] && l.date < changedFrom[l.classId]) all.splice(i, 1);
+    }
+    const seen = new Set(all.map(l => l.key));
+    for (const L of Object.values(logs)) for (const [k, e] of Object.entries(L)) {
+      if (seen.has(k) || !e || !e.checkIn || !e.teacherId || !e.date || e.date < from || e.date > to || e.date > td || !e.start) continue;
+      const end = e.end || e.start, l = { key: k, classId: e.classId, label: e.label || '', date: e.date, start: e.start, end, teacherId: e.teacherId,
+        at: `${e.date}T${e.start}:00+05:00`, endAt: `${e.date}T${end}:00+05:00`, kind: 'register' };
+      all.push({ ...l, entry: e, state: e.cancelled ? 'cancelled' : (e.lateMin > 2 ? 'in-late' : 'in') });
+    }
+  } catch (err) { console.error('payroll: register lessons', err.message); }
   const [y, m] = month.split('-').map(Number), last = new Date(Date.UTC(y, m, 0)).getUTCDate();
   const ttCount = {};   // timetable lessons of a class in the month (for packages with no stated number of lessons)
   const countFor = c => {
