@@ -1060,7 +1060,24 @@
       if (tab) lsSet('ifc:book', tab);
     }
     h += online;
+    if (staff()) h += '<h3 style="margin:30px 0 6px">📋 Online lesson records</h3><p class="small">Who joined each online lesson and for how long (counted while the lesson room is open).</p><div class="row" style="gap:8px;margin:8px 0"><input type="month" class="inp sm" id="orm" value="' + new Date(Date.now() + 5 * 3600e3).toISOString().slice(0, 7) + '" style="max-width:180px"></div><div id="orl"><span class="spin"></span></div>';
     view.innerHTML = h;
+    if (staff()) {
+      var loadRec = async function () {
+        var box = $('#orl'); if (!box) return; box.innerHTML = '<span class="spin"></span>';
+        try {
+          var r = await api('classroom/records?month=' + encodeURIComponent($('#orm').value));
+          var hh = function (m) { return m >= 60 ? Math.floor(m / 60) + ' h ' + (m % 60) + ' min' : m + ' min'; };
+          box.innerHTML = r.list.length ? '<div class="tscroll"><table class="t orec"><thead><tr><th>Date</th><th>Class</th><th>Teacher</th><th>Students</th><th>Time</th></tr></thead><tbody>' + r.list.map(function (x) {
+            var t = x.people.filter(function (p) { return p.staff; }), st = x.people.filter(function (p) { return !p.staff; });
+            var who = function (p) { return '<div>' + esc(p.n) + ' <small>' + esc(p.first) + '–' + esc(p.last) + ' · ' + hh(p.mins) + (p.video ? ' · 🎥' : '') + '</small></div>'; };
+            var start = x.people.map(function (p) { return p.first; }).sort()[0], end = x.people.map(function (p) { return p.last; }).sort().pop(), lead = t[0] ? t[0].mins : Math.max.apply(null, x.people.map(function (p) { return p.mins; }));
+            return '<tr><td>' + esc(x.date.slice(8) + '.' + x.date.slice(5, 7)) + '</td><td>' + esc(x.label) + '</td><td>' + (t.map(who).join('') || '<small>—</small>') + '</td><td>' + (st.map(who).join('') || '<small>no student joined</small>') + '</td><td><b>' + hh(lead) + '</b><br><small>' + esc(start) + '–' + esc(end) + '</small></td></tr>';
+          }).join('') + '</tbody></table></div><p class="small" style="margin-top:6px">' + r.list.length + ' online lesson' + (r.list.length === 1 ? '' : 's') + ' · 🎥 = was in the video call</p>' : '<div class="empty">No online lessons recorded this month yet.</div>';
+        } catch (e) { box.innerHTML = '<div class="empty">Could not load the records.</div>'; }
+      };
+      $('#orm').onchange = loadRec; loadRec();
+    }
     var cbp = $('#cbpdf'); if (cbp) cbp.onclick = function () { pdfDownload('coursebook-' + cbp.dataset.c); };
     view.querySelectorAll('[data-copy]').forEach(function (b) { b.onclick = function () { (navigator.clipboard ? navigator.clipboard.writeText(b.dataset.copy) : Promise.reject()).then(function () { toast('Link copied'); }, function () { prompt('Copy this link', b.dataset.copy); }); }; });
   }
@@ -1327,7 +1344,7 @@
      so late joiners land on the current slide). Video: JaaS embedded when set up, otherwise the call opens in its own window. */
   var ROOM = null;
   function loadJs(src) { return new Promise(function (ok, no) { if (document.querySelector('script[src="' + src + '"]')) return ok(); var t = document.createElement('script'); t.src = src; t.onload = ok; t.onerror = no; document.head.appendChild(t); }); }
-  function leaveRoom() { document.body.classList.remove('inroom'); if (!ROOM) return; try { ROOM.deck && ROOM.deck.stop(); } catch (e) {} try { ROOM.client && ROOM.client.close(); } catch (e) {} try { ROOM.jitsi && ROOM.jitsi.dispose(); } catch (e) {} ROOM = null; }
+  function leaveRoom() { document.body.classList.remove('inroom'); if (!ROOM) return; clearInterval(ROOM.hereT); try { ROOM.deck && ROOM.deck.stop(); } catch (e) {} try { ROOM.client && ROOM.client.close(); } catch (e) {} try { ROOM.jitsi && ROOM.jitsi.dispose(); } catch (e) {} ROOM = null; }
   async function vRoom(classId, deckId) {
     setNav('classroom'); if (!role()) return go('#/');
     leaveRoom(); document.body.classList.add('inroom');   // the AI assistant button stays out of the lesson
@@ -1382,6 +1399,9 @@
       rv.querySelectorAll('[data-copy]').forEach(function (b) { b.onclick = function () { (navigator.clipboard ? navigator.clipboard.writeText(b.dataset.copy) : Promise.reject()).then(function () { toast('Link copied'); }, function () { prompt('Copy this link', b.dataset.copy); }); }; });
     }
     $('#rvid [data-vre]').onclick = function () { startVideo(); };
+    // the lesson record: check in now and once a minute while the room is open (who was there and for how long)
+    function here() { if (ROOM !== R) return clearInterval(R.hereT); api('classroom/here', { method: 'POST', body: { class: classId, video: !!R.jitsi, deck: R.id || '' } }).catch(function () {}); }
+    here(); R.hereT = setInterval(here, 60000);
     if ($('#rlink')) $('#rlink').onclick = function () { var u = location.origin + '/me/#/room/' + classId; (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(function () { toast('Student link copied: they sign in and join the video and slides at once'); }, function () { prompt('Copy this link for your students', u); }); };
     startVideo();
     // the teacher's mouse on the slide: students see it as a red dot (sent at most 10 times a second)
