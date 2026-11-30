@@ -1079,6 +1079,38 @@ export default async (req) => {
     const k = await storeKeyFrom(b.code);
     return k ? json({ key: k }) : fail(403, 'code');
   }
+  // online lesson records (30 Nov 2026): every room page checks in once a minute; a record per class and day says who was
+  // there (teacher, students), from when to when and for how many minutes. Gaps over 3 minutes are not counted.
+  //   store "school": online/<YYYY-MM> { '<classId>|<date>': { label, people: { uid: { n, staff, first, last, mins, slides } } } }
+  if (path === 'classroom/here' && method === 'POST') {
+    if (!profile) return fail(403, 'profile');
+    const b = await req.json().catch(() => ({})), id = String(b.class || '');
+    const staffNow = isStaff(profile.role);
+    let mine = [];
+    if (staffNow) { mine = await classesForTeacher(profile); mine = mine.concat(await soloRooms(profile, mine)); }
+    else if (profile.studentId) { const st = (await doc('students')).find(x => x.id === profile.studentId); mine = (await doc('classes')).filter(c => inClass(c, st)); }
+    else if (profile.track === 'private') mine = (await doc('classes')).filter(c => Array.isArray(c.uids) && c.uids.includes(user.id));
+    const c = mine.find(x => x.id === id); if (!c) return fail(404, 'missing');
+    const now = new Date(Date.now() + 5 * 3600e3), date = now.toISOString().slice(0, 10), hm = now.toISOString().slice(11, 16), key = 'online/' + date.slice(0, 7);
+    const D = (await S().get(key, { type: 'json' })) || {}, rec = D[id + '|' + date] || (D[id + '|' + date] = { label: c.label, people: {} });
+    const me = rec.people[user.id] || (rec.people[user.id] = { n: profile.name || user.email || 'Someone', staff: staffNow, first: hm, last: hm, mins: 0, at: 0 });
+    const gap = (Date.now() - (me.at || 0)) / 60000;
+    if (me.at && gap > 0 && gap <= 3) me.mins = Math.round((me.mins + gap) * 10) / 10;
+    me.at = Date.now(); me.last = hm; if (b.video) me.video = true; if (b.deck) me.deck = String(b.deck).slice(0, 60);
+    await S().setJSON(key, D);
+    return json({ ok: true });
+  }
+  if (path === 'classroom/records' && method === 'GET') {
+    if (!profile || !isStaff(profile.role)) return fail(403, 'staff only');
+    const month = /^\d{4}-\d{2}$/.test(url.searchParams.get('month') || '') ? url.searchParams.get('month') : new Date(Date.now() + 5 * 3600e3).toISOString().slice(0, 7);
+    const D = (await S().get('online/' + month, { type: 'json' })) || {};
+    let allowed = null;
+    if (profile.role !== 'admin') { let mine = await classesForTeacher(profile); mine = mine.concat(await soloRooms(profile, mine)); allowed = new Set(mine.map(c => c.id)); }
+    const list = Object.entries(D).filter(([k]) => !allowed || allowed.has(k.split('|')[0])).map(([k, r]) => ({ class: k.split('|')[0], date: k.split('|')[1], label: r.label,
+      people: Object.values(r.people).map(x => ({ n: x.n, staff: !!x.staff, first: x.first, last: x.last, mins: Math.round(x.mins), video: !!x.video })).sort((a, b) => b.staff - a.staff || a.n.localeCompare(b.n)) }))
+      .sort((a, b) => b.date.localeCompare(a.date) || a.label.localeCompare(b.label));
+    return json({ month, list });
+  }
   // the live room remembers the class's book and last lesson (30 Nov 2026): the next time it opens on them
   if (path === 'classroom/deck' && method === 'POST') {
     if (!profile || !isStaff(profile.role)) return fail(403, 'staff only');
