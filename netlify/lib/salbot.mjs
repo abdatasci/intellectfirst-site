@@ -1,7 +1,7 @@
 // "💰 Pay salaries" in the staff bot (the director only): the month's pay for every member of staff, worked out by the
 // payroll (lib/payroll.mjs: lessons taught, covers, deductions, the manager's and SMM's fixed pay), what has been paid
 // out already and what is left. Pick a person, tap how it was paid (Kaspi, cash, card) for what is left or type another
-// amount. Each payout is saved as a "Salary" expense in IF Admin and the person gets a short Telegram message.
+// amount. Each payout is saved as a "Salary" expense in IF Admin; the person and the manager get a short Telegram message.
 // The last payout can be undone from the same message. Amounts are never in this public repo; they come from the store.
 //   callbacks: sa[:YYYY-MM] (list) · sp:<YYYY-MM>:<key> (person) · sm:<YYYY-MM>:<key>:<K|C|D>[:amount] (paid)
 //              so:<YYYY-MM>:<key> (type an amount) · su (undo the last one) · sx (close)
@@ -89,6 +89,15 @@ async function save(month, x, code, amount, by) {
 }
 
 /** The person's own Telegram chat(s), to tell them the salary was paid. */
+/** The manager's Telegram chats (staff with manager rights who are not the director). */
+async function managerChats() {
+  const links = await getLinks(), out = new Set();
+  for (const [u, l] of Object.entries(links)) {
+    if (!l?.chatId || u.startsWith('sid:') || u.startsWith('tid:')) continue;
+    const p = await getProfile(u).catch(() => null); if (p && p.manager && !isDirector(p)) out.add(l.chatId);
+  }
+  return [...out];
+}
 async function chatsOf(key) {
   const links = await getLinks(), out = new Set();
   for (const [u, l] of Object.entries(links)) {
@@ -127,6 +136,10 @@ export async function salCallback(q, p) {
       await answer(q, 'Saved ✓');
       let told = 0;
       for (const c of await chatsOf(key)) { try { await tgSend(c, `💰 Your salary for ${mn(m)}: ${money(amount)} paid by ${rec.method.toLowerCase()} (${rec.date.slice(8)}.${rec.date.slice(5, 7)}).\n💰 Зарплата за ${MON_RU[+m.slice(5, 7) - 1]}: ${money(amount)} выплачена.\nThank you for your work! — IF Academy`); told++; } catch (e) { console.error('salary tell', e.message); } }
+      try {   // the manager is told of every payout (not twice when the payout is her own)
+        const own = new Set(await chatsOf(key));
+        for (const c of await managerChats()) if (!own.has(c)) await tgSend(c, `💰 Salary paid: ${x.name} · ${mn(m)} · ${money(amount)} by ${rec.method.toLowerCase()} (${rec.date.slice(8)}.${rec.date.slice(5, 7)}).`).catch(() => {});
+      } catch (e) { console.error('salary: tell manager', e.message); }
       const left = Math.max(0, x.left - amount);
       await edit(q, `✅ ${x.name} · ${mn(m)}: ${money(amount)} by ${rec.method} recorded.\n${left ? 'Still to pay: ' + money(left) : 'Paid in full.'}\nSaved in IF Admin as a Salary expense.\n${told ? `${x.name.split(' ')[0]} was told on Telegram.` : `${x.name.split(' ')[0]} has no Telegram connected: not told.`}`,
         { inline_keyboard: [[{ text: '↩ Undo', callback_data: 'su' }, { text: '💰 Pay someone else', callback_data: 'sa:' + m }]] });
