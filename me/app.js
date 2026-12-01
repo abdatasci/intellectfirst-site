@@ -1388,9 +1388,9 @@
     async function startVideo() {
       if (R.jitsi) { try { R.jitsi.executeCommand('hangup'); } catch (e) {} await new Promise(function (r) { setTimeout(r, 500); }); try { R.jitsi.dispose(); } catch (e) {} }   // leave the call before joining again (no copies of you)
       R.jitsi = null;
-      // only one tab joins the video: a tab that starts it tells the others in the same room to leave
+      // one video call per person: a tab that starts the video tells every other room tab to leave its call
       try { R.vbc = R.vbc || new BroadcastChannel('ifc-video'); R.vtab = R.vtab || Math.random().toString(36).slice(2); R.vbc.postMessage({ room: classId, tab: R.vtab });
-        R.vbc.onmessage = function (m) { var v = m.data || {}; if (v.room === classId && v.tab !== R.vtab && R.jitsi && ROOM === R) { try { R.jitsi.executeCommand('hangup'); R.jitsi.dispose(); } catch (e) {} R.jitsi = null; rv.innerHTML = '<div class="rcall"><p class="small">The video is open in another tab.</p><button class="btn" id="rvhere">🎥 Use the video here</button></div>'; $('#rvhere').onclick = startVideo; vst('in another tab'); } };
+        R.vbc.onmessage = function (m) { var v = m.data || {}; if (v.tab !== R.vtab && R.jitsi && ROOM === R) { try { R.jitsi.executeCommand('hangup'); R.jitsi.dispose(); } catch (e) {} R.jitsi = null; rv.innerHTML = '<div class="rcall"><p class="small">You joined a video call in another tab' + (v.room !== classId ? ' (another lesson)' : '') + ', so this one was closed.</p><button class="btn" id="rvhere">🎥 Use the video here</button></div>'; $('#rvhere').onclick = startVideo; vst('in another tab'); } };
       } catch (e) {}
       if (!L.video) { rv.innerHTML = videoFallback(c); bindVideoButtons(); return; }
       rv.innerHTML = '<div id="jaas" class="jaas"></div>'; vst('connecting…');
