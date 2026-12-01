@@ -326,10 +326,13 @@ input,textarea,[contenteditable]{caret-color:currentColor}
 .rvb .rcall{padding:14px;overflow:auto;height:100%}
 .rvb .rcall .btn{display:block;width:100%;text-align:center}
 @media (max-width:899px){.room{grid-template-columns:1fr}.rside{position:static;height:auto}.rvid{height:300px}}
-.room:fullscreen{background:#000;padding:0;margin:0;overflow:hidden;display:block}
-.room:fullscreen .rside{position:absolute;top:12px;right:12px;width:320px;height:auto;min-height:0;z-index:40}
-.room:fullscreen .rvid{height:220px}.room:fullscreen .rvid.big{height:360px}
-.room:fullscreen .rchat{height:min(420px,calc(100vh - 330px));flex:none}
+.room:fullscreen{background:#000;padding:0;margin:0;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:0;width:100vw;height:100vh}
+/* full screen: the slide fills the left, video and chat stay in their own column on the right (nothing covers the slide) */
+.room:fullscreen .rside{position:static;height:100vh;padding:10px;gap:10px;background:#0b1424;min-height:0}
+.room:fullscreen .rvid{height:260px}.room:fullscreen .rvid.big{height:380px}
+.room:fullscreen .rchat{flex:1 1 auto;height:auto;min-height:0}
+.room:fullscreen .rfschat{display:none!important}
+.room:fullscreen #pc{max-width:calc(100vw - 340px)!important}
 .room:fullscreen .pvbar,.room:fullscreen #rsync{display:none}
 .room:fullscreen .rmain{height:100vh;display:flex;align-items:center;justify-content:center}
 .room:fullscreen #rslides{display:flex;align-items:center;justify-content:center;width:100%;height:100%}
