@@ -205,6 +205,11 @@ export default async (req) => {
       catch (e) { console.error('cover button', e.message); await tg('answerCallbackQuery', { callback_query_id: q.id, text: 'Something went wrong. Try again.' }).catch(() => {}); }
       return new Response('ok');
     }
+    if (/^ol:\d/.test(String(q.data || ''))) {   // a student joins a lesson online (lib/onlinelink.mjs)
+      try { const uid = await S().get(`bot/chat/${q.message?.chat?.id || q.from?.id}`), lk = uid && (await getLinks())[uid]; const { onlineCallback } = await import('../lib/onlinelink.mjs'); await onlineCallback(q, uid, (lk && lk.lang) || langOf(q.from?.language_code)); }
+      catch (e) { console.error('online button', e.message); }
+      return new Response('ok');
+    }
     if (/^lc:/.test(String(q.data || ''))) {   // a student cancels a lesson (lib/cancel.mjs)
       try { const uid = await S().get(`bot/chat/${q.message?.chat?.id || q.from?.id}`), lk = uid && (await getLinks())[uid]; const { botCallback } = await import('../lib/cancel.mjs'); await botCallback(q, uid, (lk && lk.lang) || langOf(q.from?.language_code)); }
       catch (e) { console.error('cancel button', e.message); await tg('answerCallbackQuery', { callback_query_id: q.id, text: 'Something went wrong. Try again.' }).catch(() => {}); }
@@ -365,7 +370,7 @@ export default async (req) => {
     if (!ctx) { await tgSend(chatId, L[lang].unlinked, { reply_markup: PHONE_KB(lang) }); return new Response('ok'); }
     if (!isStaff(ctx.profile) && await (await import('../lib/cancel.mjs')).botReason(chatId, uid, text, lang)) return new Response('ok');   // the reason for a cancellation
     if (!isStaff(ctx.profile) && /^🎯|^\/task\b/i.test(text)) { await studentTask(chatId, ctx, lang); return new Response('ok'); }
-    if (/^\/next\b|^📅|^\/cancel\b/i.test(text)) { await tgSend(chatId, ctx.student || ctx.classes.length ? nextText(ctx, lang) : L[lang].unlinkedRecord, { reply_markup: isStaff(ctx.profile) ? kbFor(ctx.profile) : KB }); if (!isStaff(ctx.profile)) await (await import('../lib/cancel.mjs')).botOffer(chatId, ctx, lang).catch(e => console.error('cancel offer', e.message)); return new Response('ok'); }
+    if (/^\/next\b|^📅|^\/cancel\b/i.test(text)) { await tgSend(chatId, ctx.student || ctx.classes.length ? nextText(ctx, lang) : L[lang].unlinkedRecord, { reply_markup: isStaff(ctx.profile) ? kbFor(ctx.profile) : KB }); if (!isStaff(ctx.profile)) { await (await import('../lib/cancel.mjs')).botOffer(chatId, ctx, lang).catch(e => console.error('cancel offer', e.message)); await (await import('../lib/onlinelink.mjs')).offerOnline(chatId, ctx, lang).catch(e => console.error('online offer', e.message)); } return new Response('ok'); }
     if (/^\/hw\b|^\/homework\b|^📝/i.test(text)) {
       const items = ctx.classes.length ? forClasses(await loadHomework(), ctx.classes.map(c => c.id), { past: 0 }).filter(isUpcoming) : [];
       const sid0 = ctx.student && ctx.student.id, checked = sid0 ? forClasses(await loadHomework(), ctx.classes.map(c => c.id), { past: 7 }).filter(h => !isUpcoming(h) && h.checks && h.checks[sid0]) : [];

@@ -1117,6 +1117,16 @@ export default async (req) => {
       .sort((a, b) => b.date.localeCompare(a.date) || a.label.localeCompare(b.label));
     return json({ month, list });
   }
+  // "💻 Online class" in the live room (1 Dec 2026): its students get the room link from the bot 15 minutes before each lesson
+  if (path === 'classroom/online' && method === 'POST') {
+    if (!profile || !isStaff(profile.role)) return fail(403, 'staff only');
+    const b = await req.json().catch(() => ({})), id = String(b.class || '');
+    let mine = await classesForTeacher(profile); mine = mine.concat(await soloRooms(profile, mine));
+    if (!mine.some(c => c.id === id)) return fail(404, 'missing');
+    const all = await doc('classes'), c = all.find(x => x.id === id); if (!c) return fail(404, 'missing');
+    if (b.on) c.online = true; else delete c.online; await save('classes', all);
+    return json({ ok: true, online: !!c.online });
+  }
   // the live room remembers the class's book and last lesson (30 Nov 2026): the next time it opens on them
   if (path === 'classroom/deck' && method === 'POST') {
     if (!profile || !isStaff(profile.role)) return fail(403, 'staff only');
@@ -1156,7 +1166,7 @@ export default async (req) => {
       // <channel>:ink carries the teacher's pen and whiteboard (29 Nov 2026): staff draw, students watch
       const token = ablyToken((staffNow ? 'teach-' : 'stu-') + user.id, { [ch]: staffNow ? ['publish', 'subscribe', 'presence'] : ['subscribe', 'presence'], [ch + ':ink']: staffNow ? ['publish', 'subscribe'] : ['subscribe'], [ch + ':chat']: ['publish', 'subscribe'] });   // :chat — the class chat, everyone writes
       const video = jaasToken({ room: c.meet, name: profile.name, email: profile.email, id: user.id, moderator: staffNow });
-      return json({ class: { id: c.id, label: c.label, bookId: c.bookId || '', meet: c.meet, deckBook: c.deckBook || '', lastDeck: c.lastDeck || '' }, channel: ch, token, video, teacher: staffNow });
+      return json({ class: { id: c.id, label: c.label, bookId: c.bookId || '', meet: c.meet, deckBook: c.deckBook || '', lastDeck: c.lastDeck || '', online: !!c.online }, channel: ch, token, video, teacher: staffNow });
     }
     return json({ classes: mine.map(c => ({ id: c.id, label: c.label, schedule: c.schedule || '', room: c.room || '', bookId: c.bookId || '', teacherId: c.teacherId || '', meet: c.meet })) });
   }
