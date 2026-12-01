@@ -1360,7 +1360,7 @@
       (teach ? '<div class="rpick"><input class="inp sm" id="rdq" autocomplete="off" placeholder="🔍 Search slides: book, unit or title"><div class="rdl" id="rdl" hidden></div></div>' : '<span class="tag" id="rstate">Waiting for the teacher’s slides…</span>') +
       (teach ? '<button class="btn ghost sm" id="rlink" title="Copy the link students open to join this lesson">🔗 Student link</button>' : '') + '<button class="btn ghost sm" id="rchatb" title="Chat">💬 Chat<span class="rbadge" id="rbadge" hidden></span></button><button class="btn ghost sm" id="rvshow" hidden>🎥 Show video</button><button class="btn ghost sm" id="pf" title="Full screen: slides and video (F)">⛶</button></div><div id="rslides"><div class="empty" style="padding:60px 10px">' + (teach ? 'Search the lesson slides above (the student’s book comes first). Every student in the room sees the slide you show, click by click, your pen and your pointer.' : 'The slides appear here when your teacher starts presenting.') + '</div></div>' +
       '<p class="small" id="rsync" style="margin-top:8px"></p></div>' +
-      '<aside class="rside"><div class="rvid" id="rvid"><div class="rvh" id="rvh"><span>🎥 Video</span><small id="rvst"></small><span class="spacer"></span><button data-vre title="Restart the video">⟳</button><button data-vsz title="Bigger / smaller">⤢</button><button data-vmin title="Hide (the call keeps going)">–</button></div><div class="rvb" id="rvideo"></div></div>' +
+      '<aside class="rside"><div class="rvid" id="rvid"><div class="rvh" id="rvh"><span>🎥 Video</span><small id="rvst"></small><span class="spacer"></span><button id="rvmic" title="Microphone on/off" hidden>🎤</button><button data-vre title="Restart the video">⟳</button><button data-vsz title="Bigger / smaller">⤢</button><button data-vmin title="Hide (the call keeps going)">–</button></div><div class="rvb" id="rvideo"></div></div>' +
       '<div class="rchat" id="rchat" hidden><div class="rch"><b>💬 Class chat</b><span class="spacer"></span><button data-cx title="Close">✕</button></div><div class="rcl" id="rcl"><p class="small rce">Messages here go to everyone in the lesson.</p></div>' +
       '<form class="rcf" id="rcf"><input class="inp sm" id="rci" maxlength="500" autocomplete="off" placeholder="Write a message…"><button class="btn sm">Send</button></form></div></aside>' +
       '<button class="rfschat" id="rfschat" title="Chat">💬<span class="rbadge" id="rbadge2" hidden></span></button></div>';
@@ -1384,12 +1384,18 @@
         R.vstarted = true;
         await loadJs('https://8x8.vc/' + L.video.appId + '/external_api.js');
         R.jitsi = new JitsiMeetExternalAPI(L.video.domain, { roomName: L.video.room, jwt: L.video.jwt, parentNode: $('#jaas'), width: '100%', height: '100%',
-          configOverwrite: { prejoinConfig: { enabled: false }, prejoinPageEnabled: false, tileView: { numberOfVisibleTiles: 9 }, disableSelfViewSettings: false, disableDeepLinking: true, startWithAudioMuted: false, startWithVideoMuted: false, toolbarButtons: ['microphone', 'camera', 'desktop', 'chat', 'raisehand', 'tileview', 'hangup', 'settings'] }, interfaceConfigOverwrite: { FILM_STRIP_MAX_HEIGHT: 90 },
+          configOverwrite: { prejoinConfig: { enabled: false }, prejoinPageEnabled: false, tileView: { numberOfVisibleTiles: 9 }, disableSelfViewSettings: false, disableDeepLinking: true, startWithAudioMuted: false, startWithVideoMuted: false, toolbarButtons: ['microphone', 'camera', 'desktop', 'settings', 'hangup'], hideConferenceSubject: true, hideConferenceTimer: true, hideParticipantsStats: true, disableReactions: true, notifications: [], disableSelfViewSettings: true, toolbarConfig: { initialTimeout: 2500, timeout: 2500 } }, interfaceConfigOverwrite: { FILM_STRIP_MAX_HEIGHT: 90, SHOW_JITSI_WATERMARK: false, SHOW_WATERMARK_FOR_GUESTS: false, SHOW_BRAND_WATERMARK: false, DISABLE_JOIN_LEAVE_NOTIFICATIONS: true },
           userInfo: { displayName: (ME.profile && ME.profile.name) || '' } });
         R.jitsi.addListener('videoConferenceJoined', function () { vst('connected'); tiles(); if (teach) try { R.jitsi.executeCommand('toggleLobby', false); } catch (e) {} });
         // both of you side by side (tile view), also when someone joins later
         function tiles() { try { R.jitsi.executeCommand('setTileView', true); } catch (e) {} }
-        R.jitsi.addListener('participantJoined', function () { setTimeout(tiles, 400); });   // nobody waits to be let in
+        R.jitsi.addListener('participantJoined', function () { setTimeout(tiles, 400); });
+        // the microphone: a button in the bar shows whether the others can hear you (🔇 = they cannot)
+        var mic = $('#rvmic'); mic.hidden = false;
+        function micUi(muted) { mic.textContent = muted ? '🔇' : '🎤'; mic.classList.toggle('off', !!muted); mic.title = muted ? 'Your microphone is OFF: the others cannot hear you. Click to turn it on.' : 'Microphone on. Click to mute.'; if (muted) vst('your microphone is off — click 🔇', true); else if (($('#rvst') || {}).textContent.indexOf('microphone') >= 0) vst('connected'); }
+        mic.onclick = function () { try { R.jitsi.executeCommand('toggleAudio'); } catch (e) {} };
+        R.jitsi.addListener('audioMuteStatusChanged', function (e) { micUi(e && e.muted); });
+        R.jitsi.addListener('videoConferenceJoined', function () { R.jitsi.isAudioMuted().then(micUi).catch(function () {}); });   // nobody waits to be let in
         R.jitsi.addListener('videoConferenceLeft', function () { vst('left the call — ⟳ to join again', true); });
         R.jitsi.addListener('errorOccurred', function (e) { var x = (e && e.error) || e || {}; vst((x.name || x.type || 'error') + (x.message ? ': ' + String(x.message).slice(0, 80) : ''), true); });
         R.jitsi.addListener('cameraError', function (e) { vst('camera: ' + ((e && e.message) || 'not allowed'), true); });

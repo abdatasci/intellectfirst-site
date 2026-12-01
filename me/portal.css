@@ -315,7 +315,7 @@ input,textarea,[contenteditable]{caret-color:currentColor}
 /* video + chat: a fixed column on the right (30 Nov 2026, like Zoom/Teams/Practicum) */
 .room{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
 .rside{position:sticky;top:12px;display:flex;flex-direction:column;gap:12px;height:calc(100vh - 24px);min-height:380px}
-.rvid{flex:0 0 auto;background:#0b1f3a;border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.18);display:flex;flex-direction:column;height:260px}
+.rvid{flex:0 0 auto;background:#0b1f3a;border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.18);display:flex;flex-direction:column;height:300px}
 .rvid.big{height:420px}
 .rvid[hidden]{display:none}
 .rvh{display:flex;align-items:center;gap:6px;height:30px;padding:0 6px 0 12px;color:#fff;font:600 12px/1 system-ui,sans-serif;background:rgba(255,255,255,.06);flex:0 0 30px}
@@ -394,3 +394,10 @@ input,textarea,[contenteditable]{caret-color:currentColor}
 #rvst{font-weight:400;opacity:.8;margin-left:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:60%}#rvst.bad{color:#ffb4b4;opacity:1}
 body.inroom #ifa-ai-b{display:none!important}
 .orec td{vertical-align:top}.orec td small{opacity:.7;font-size:12px}.orec td div{margin-bottom:3px}
+/* 1 Dec 2026: the room uses the whole screen width (video + chat at the right edge); the slide fits the screen height */
+@media (min-width:900px){
+.room:not(:fullscreen){width:calc(100vw - 40px);margin-left:calc(50% - 50vw + 20px);grid-template-columns:minmax(0,1fr) 380px}
+.room:not(:fullscreen) #rslides .pcw{width:min(100%, calc((100vh - 200px) * 1.7778));margin:0 auto}
+.room:not(:fullscreen) #rslides #pc{width:100%;height:auto}
+}
+.rvh button.off{background:#d62828}
