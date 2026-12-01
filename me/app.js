@@ -1346,7 +1346,7 @@
      so late joiners land on the current slide). Video: JaaS embedded when set up, otherwise the call opens in its own window. */
   var ROOM = null;
   function loadJs(src) { return new Promise(function (ok, no) { if (document.querySelector('script[src="' + src + '"]')) return ok(); var t = document.createElement('script'); t.src = src; t.onload = ok; t.onerror = no; document.head.appendChild(t); }); }
-  function leaveRoom() { document.body.classList.remove('inroom'); if (!ROOM) return; clearInterval(ROOM.hereT); try { ROOM.deck && ROOM.deck.stop(); } catch (e) {} try { ROOM.client && ROOM.client.close(); } catch (e) {} try { ROOM.jitsi && ROOM.jitsi.dispose(); } catch (e) {} ROOM = null; }
+  function leaveRoom() { document.body.classList.remove('inroom'); if (!ROOM) return; clearInterval(ROOM.hereT); try { ROOM.deck && ROOM.deck.stop(); } catch (e) {} try { ROOM.client && ROOM.client.close(); } catch (e) {} try { if (ROOM.jitsi) { ROOM.jitsi.executeCommand('hangup'); var J0 = ROOM.jitsi; setTimeout(function () { try { J0.dispose(); } catch (e) {} }, 300); } } catch (e) {} ROOM = null; }
   async function vRoom(classId, deckId) {
     setNav('classroom'); if (!role()) return go('#/');
     leaveRoom(); document.body.classList.add('inroom');   // the AI assistant button stays out of the lesson
@@ -1360,7 +1360,7 @@
       (teach ? '<div class="rpick"><input class="inp sm" id="rdq" autocomplete="off" placeholder="🔍 Search slides: book, unit or title"><div class="rdl" id="rdl" hidden></div></div>' : '<span class="tag" id="rstate">Waiting for the teacher’s slides…</span>') +
       (teach ? '<button class="btn ghost sm" id="rlink" title="Copy the link students open to join this lesson">🔗 Student link</button>' : '') + '<button class="btn ghost sm" id="rchatb" title="Chat">💬 Chat<span class="rbadge" id="rbadge" hidden></span></button><button class="btn ghost sm" id="rvshow" hidden>🎥 Show video</button><button class="btn ghost sm" id="pf" title="Full screen: slides and video (F)">⛶</button></div><div id="rslides"><div class="empty" style="padding:60px 10px">' + (teach ? 'Search the lesson slides above (the student’s book comes first). Every student in the room sees the slide you show, click by click, your pen and your pointer.' : 'The slides appear here when your teacher starts presenting.') + '</div></div>' +
       '<p class="small" id="rsync" style="margin-top:8px"></p></div>' +
-      '<aside class="rside"><div class="rvid" id="rvid"><div class="rvh" id="rvh"><span>🎥 Video</span><small id="rvst"></small><span class="spacer"></span><button id="rvmic" title="Microphone on/off" hidden>🎤</button><button data-vre title="Restart the video">⟳</button><button data-vsz title="Bigger / smaller">⤢</button><button data-vmin title="Hide (the call keeps going)">–</button></div><div class="rvb" id="rvideo"></div></div>' +
+      '<aside class="rside"><div class="rvid" id="rvid"><div class="rvh" id="rvh"><span>🎥 Video</span><small id="rvst"></small><span class="spacer"></span><button id="rvmic" title="Microphone on/off" hidden>🎤</button><button id="rvcam" title="Camera on/off" hidden>📷</button><button data-vre title="Restart the video">⟳</button><button data-vsz title="Bigger / smaller">⤢</button><button data-vmin title="Hide (the call keeps going)">–</button></div><div class="rvb" id="rvideo"></div></div>' +
       '<div class="rchat" id="rchat" hidden><div class="rch"><b>💬 Class chat</b><span class="spacer"></span><button data-cx title="Close">✕</button></div><div class="rcl" id="rcl"><p class="small rce">Messages here go to everyone in the lesson.</p></div>' +
       '<form class="rcf" id="rcf"><input class="inp sm" id="rci" maxlength="500" autocomplete="off" placeholder="Write a message…"><button class="btn sm">Send</button></form></div></aside>' +
       '<button class="rfschat" id="rfschat" title="Chat">💬<span class="rbadge" id="rbadge2" hidden></span></button></div>';
@@ -1376,7 +1376,12 @@
     var rv = $('#rvideo');
     function vst(t, bad) { var e = $('#rvst'); if (e) { e.textContent = t ? ' · ' + t : ''; e.className = bad ? 'bad' : ''; } }
     async function startVideo() {
-      try { R.jitsi && R.jitsi.dispose(); } catch (e) {} R.jitsi = null;
+      if (R.jitsi) { try { R.jitsi.executeCommand('hangup'); } catch (e) {} await new Promise(function (r) { setTimeout(r, 500); }); try { R.jitsi.dispose(); } catch (e) {} }   // leave the call before joining again (no copies of you)
+      R.jitsi = null;
+      // only one tab joins the video: a tab that starts it tells the others in the same room to leave
+      try { R.vbc = R.vbc || new BroadcastChannel('ifc-video'); R.vtab = R.vtab || Math.random().toString(36).slice(2); R.vbc.postMessage({ room: classId, tab: R.vtab });
+        R.vbc.onmessage = function (m) { var v = m.data || {}; if (v.room === classId && v.tab !== R.vtab && R.jitsi && ROOM === R) { try { R.jitsi.executeCommand('hangup'); R.jitsi.dispose(); } catch (e) {} R.jitsi = null; rv.innerHTML = '<div class="rcall"><p class="small">The video is open in another tab.</p><button class="btn" id="rvhere">🎥 Use the video here</button></div>'; $('#rvhere').onclick = startVideo; vst('in another tab'); } };
+      } catch (e) {}
       if (!L.video) { rv.innerHTML = videoFallback(c); bindVideoButtons(); return; }
       rv.innerHTML = '<div id="jaas" class="jaas"></div>'; vst('connecting…');
       try {
@@ -1395,6 +1400,11 @@
         function micUi(muted) { mic.textContent = muted ? '🔇' : '🎤'; mic.classList.toggle('off', !!muted); mic.title = muted ? 'Your microphone is OFF: the others cannot hear you. Click to turn it on.' : 'Microphone on. Click to mute.'; if (muted) vst('your microphone is off — click 🔇', true); else if (($('#rvst') || {}).textContent.indexOf('microphone') >= 0) vst('connected'); }
         mic.onclick = function () { try { R.jitsi.executeCommand('toggleAudio'); } catch (e) {} };
         R.jitsi.addListener('audioMuteStatusChanged', function (e) { micUi(e && e.muted); });
+        var cam = $('#rvcam'); cam.hidden = false;
+        function camUi(off) { cam.textContent = off ? '🚫' : '📷'; cam.classList.toggle('off', !!off); cam.title = off ? 'Your camera is OFF: click to turn it on (allow the camera if the browser asks).' : 'Camera on. Click to turn it off.'; }
+        cam.onclick = function () { try { R.jitsi.executeCommand('toggleVideo'); } catch (e) {} };
+        R.jitsi.addListener('videoMuteStatusChanged', function (e) { camUi(e && e.muted); });
+        R.jitsi.addListener('videoConferenceJoined', function () { R.jitsi.isVideoMuted().then(camUi).catch(function () {}); });
         R.jitsi.addListener('videoConferenceJoined', function () { R.jitsi.isAudioMuted().then(micUi).catch(function () {}); });   // nobody waits to be let in
         R.jitsi.addListener('videoConferenceLeft', function () { vst('left the call — ⟳ to join again', true); });
         R.jitsi.addListener('errorOccurred', function (e) { var x = (e && e.error) || e || {}; vst((x.name || x.type || 'error') + (x.message ? ': ' + String(x.message).slice(0, 80) : ''), true); });
@@ -1419,6 +1429,7 @@
     here(); R.hereT = setInterval(here, 60000);
     if ($('#rlink')) $('#rlink').onclick = function () { var u = location.origin + '/me/#/room/' + classId; (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(function () { toast('Student link copied: they sign in and join the video and slides at once'); }, function () { prompt('Copy this link for your students', u); }); };
     startVideo();
+    addEventListener('pagehide', function () { try { R.jitsi && R.jitsi.executeCommand('hangup'); } catch (e) {} });
     // the teacher's mouse on the slide: students see it as a red dot (sent at most 10 times a second)
     var ptrT = 0, ptrTrail = 0, ptrDot = null, ptrHide = 0;
     function sendPtr(e) {
