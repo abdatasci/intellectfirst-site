@@ -450,6 +450,19 @@ export default async (req) => {
     const cl = hidePrivate(await doc('classes'), null).filter(c => !c.left);   // closed classes are not offered at sign-up
     return json({ classes: [...cl.map(c => ({ id: c.id, label: c.label, schedule: c.schedule || '', kind: c.kind || '' })), { id: 'alumni', label: 'IF Alumni', schedule: 'Former students who finished their course', kind: 'alumni' }], membership: await membership() });
   }
+  /* the public class catalogue (/a/class-catalog/): group classes only, from the live timetable (director, 3 Dec 2026).
+     Individual and private lessons are never listed; no student names. */
+  if (path === 'catalog' && method === 'GET') {
+    const { parseSchedule } = await import('../lib/bot-core.mjs');
+    const [all, teachers, books] = await Promise.all([doc('classes'), doc('teachers'), doc('books')]);
+    const cl = hidePrivate(all, null).filter(c => !c.left && !/individual|индив|\(pv\)/i.test(c.label || '') && !/^c-(pv|ind)/.test(c.id) && c.kind !== 'private');
+    const DN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], out = [];
+    for (const c of cl) {
+      const t = teachers.find(x => x.id === c.teacherId), bk = (books || []).find(b => b.id === c.bookId);
+      for (const sl of parseSchedule(c.schedule)) if (sl.start) out.push({ className: c.label, dayOfWeek: DN[sl.dow], startTime: sl.start, endTime: sl.end || '', teacherName: t ? t.name : '', room: c.room || '', book: bk ? bk.title : '' });
+    }
+    return new Response(JSON.stringify({ updated: new Date().toISOString(), classes: out }), { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=300' } });
+  }
   // new self-registered accounts: skip the email-confirmation step (students rarely open that email)
   if (path === 'confirm' && method === 'POST') {
     const b = await req.json().catch(() => ({}));
