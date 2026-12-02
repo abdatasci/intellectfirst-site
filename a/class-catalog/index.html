@@ -3,14 +3,14 @@
 <head><script src="../../if-runtime.js"></script><link rel="manifest" href="../../manifest.webmanifest"><link rel="apple-touch-icon" href="../../brand/apple-touch-icon.png"><meta name="theme-color" content="#0B2545"><style>select{max-width:100%}</style><link rel="icon" href="../../brand/favicon-64.png">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Intellect First — Class Catalog</title>
+<title>IF Academy — Class Catalogue</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --navy: #0B2545; --navy-deep: #071A33; --ice: #61A5C2; --ice-light: #A9D6E5;
-    --silver: #C9D2DB; --paper: #FBFCFD; --paper-dim: #F2F4F6; --ink: #10233F; --ink-soft: #4C5B70;
+    --navy: #0B1930; --navy-deep: #071226; --ice: #C8A55B; --ice-light: #E3CC93; --gold: #C8A55B;
+    --silver: #C9D2DB; --paper: #F7F6F2; --paper-dim: #EFEDE6; --ink: #0B1930; --ink-soft: #4C5B70;
     --line: rgba(11,37,69,0.14);
     --bg: var(--paper); --bg-raised: #FFFFFF; --text: var(--ink); --text-soft: var(--ink-soft);
     --border-c: var(--line); --accent: var(--ice);
@@ -26,8 +26,8 @@
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-  body { margin:0; background:var(--bg); color:var(--text); font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif; font-size:16px; line-height:1.6; -webkit-font-smoothing:antialiased; }
-  .serif, h1, h2, h3 { font-family:'Fraunces',Georgia,serif; font-weight:500; letter-spacing:-0.01em; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:'Source Sans 3',-apple-system,BlinkMacSystemFont,sans-serif; font-size:16px; line-height:1.6; -webkit-font-smoothing:antialiased; }
+  .serif, h1, h2, h3 { font-family:'Source Serif 4',Georgia,serif; font-weight:500; letter-spacing:-0.01em; }
   a { color:inherit; }
   .wrap { max-width:1120px; margin:0 auto; padding:0 32px; }
   @media (max-width:640px){ .wrap{ padding:0 20px; } }
@@ -35,8 +35,8 @@
   header.site { position:sticky; top:0; z-index:40; background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:blur(10px); border-bottom:1px solid var(--border-c); }
   nav { display:flex; align-items:center; justify-content:space-between; padding:18px 0; }
   .brand { display:flex; align-items:center; gap:10px; text-decoration:none; }
-  .brand-word { font-family:'Fraunces',serif; font-weight:600; font-size:19px; color:var(--text); }
-  .brand-word small { display:block; font-family:'Inter',sans-serif; font-weight:400; font-size:10.5px; letter-spacing:0.06em; color:var(--text-soft); margin-top:1px; }
+  .brand-word { font-family:'Source Serif 4',serif; font-weight:600; font-size:19px; color:var(--text); }
+  .brand-word small { display:block; font-family:'Source Sans 3',sans-serif; font-weight:400; font-size:10.5px; letter-spacing:0.06em; color:var(--text-soft); margin-top:1px; }
   .cta { display:inline-block; background:var(--navy); color:#fff; font-size:14px; font-weight:500; padding:10px 20px; border-radius:3px; text-decoration:none; border:1px solid var(--navy); transition:background .15s ease,color .15s ease; white-space:nowrap; }
   .cta:hover { background:transparent; color:var(--navy); }
   .cta.outline { background:transparent; color:var(--text); border:1px solid var(--border-c); }
@@ -51,13 +51,13 @@
 
   .controls { display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; padding:22px 0; border-bottom:1px solid var(--border-c); }
   .daytabs { display:flex; gap:4px; background:var(--paper-dim); border:1px solid var(--border-c); border-radius:4px; padding:4px; overflow-x:auto; }
-  .daytabs button { border:none; background:none; font-family:'Inter',sans-serif; font-size:13px; padding:8px 14px; border-radius:3px; color:var(--text-soft); cursor:pointer; white-space:nowrap; }
+  .daytabs button { border:none; background:none; font-family:'Source Sans 3',sans-serif; font-size:13px; padding:8px 14px; border-radius:3px; color:var(--text-soft); cursor:pointer; white-space:nowrap; }
   .daytabs button.active { background:var(--navy); color:#fff; }
   @media (prefers-color-scheme: dark) { .daytabs button.active { background:var(--accent); color:var(--navy-deep); } }
   :root[data-theme="dark"] .daytabs button.active { background:var(--accent); color:var(--navy-deep); }
 
   .filters { display:flex; gap:10px; flex-wrap:wrap; }
-  .filters select { padding:9px 12px; border:1px solid var(--border-c); border-radius:3px; background:var(--bg-raised); color:var(--text); font-family:'Inter',sans-serif; font-size:13.5px; }
+  .filters select { padding:9px 12px; border:1px solid var(--border-c); border-radius:3px; background:var(--bg-raised); color:var(--text); font-family:'Source Sans 3',sans-serif; font-size:13.5px; }
 
   .legend { display:flex; gap:18px; font-size:12.5px; color:var(--text-soft); padding:18px 0 0; flex-wrap:wrap; }
   .legend span { display:inline-flex; align-items:center; gap:6px; }
@@ -67,11 +67,11 @@
   .class-list { display:flex; flex-direction:column; gap:0; margin-top:18px; border-top:1px solid var(--border-c); }
   .class-row { display:grid; grid-template-columns:110px 3px 1.6fr 1fr auto; gap:18px; align-items:center; padding:18px 4px; border-bottom:1px solid var(--border-c); }
   @media (max-width:760px) { .class-row { grid-template-columns:1fr; gap:6px; padding:16px 4px; } .class-row .room-bar { display:none; } }
-  .time { font-family:'Fraunces',serif; font-size:14.5px; white-space:nowrap; }
+  .time { font-family:'Source Serif 4',serif; font-size:14.5px; white-space:nowrap; }
   .room-bar { width:3px; height:30px; border-radius:2px; }
   .room-bar.bl { background:var(--room-bl); } .room-bar.hub { background:var(--room-hub); } .room-bar.st { background:var(--room-st); }
-  .class-name { font-family:'Fraunces',serif; font-size:16.5px; }
-  .class-name .tag { font-family:'Inter',sans-serif; font-size:11.5px; color:var(--text-soft); margin-left:8px; border:1px solid var(--border-c); border-radius:20px; padding:2px 9px; }
+  .class-name { font-family:'Source Serif 4',serif; font-size:16.5px; }
+  .class-name .tag { font-family:'Source Sans 3',sans-serif; font-size:11.5px; color:var(--text-soft); margin-left:8px; border:1px solid var(--border-c); border-radius:20px; padding:2px 9px; }
   .teacher { font-size:13.5px; color:var(--text-soft); }
   .room-tag { font-size:11px; padding:3px 9px; border-radius:20px; border:1px solid var(--border-c); color:var(--text-soft); white-space:nowrap; text-align:right; }
   .empty-state { border:1px dashed var(--border-c); border-radius:4px; padding:40px 24px; text-align:center; color:var(--text-soft); margin-top:18px; }
@@ -89,12 +89,8 @@
   <div class="wrap">
     <nav>
       <a href="../../index.html" class="brand" id="homeLink">
-        <svg width="30" height="34" viewBox="0 0 30 34" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M15 1L28 6.5V16C28 24.5 22.5 30.5 15 33C7.5 30.5 2 24.5 2 16V6.5L15 1Z" stroke="var(--navy)" stroke-width="1.6" fill="none"/>
-          <path d="M15 1L28 6.5V16C28 24.5 22.5 30.5 15 33" stroke="var(--accent)" stroke-width="1.6" fill="none"/>
-          <text x="15" y="21" text-anchor="middle" font-family="Fraunces, serif" font-size="12" font-weight="600" fill="var(--navy)">IF</text>
-        </svg>
-        <span class="brand-word">Intellect First<small>Kostanay, Kazakhstan</small></span>
+        <img src="../../brand/if-shield-3d-180.webp" alt="" width="40" height="40" style="width:40px;height:40px;filter:drop-shadow(0 3px 6px rgba(11,25,48,.3))">
+        <span class="brand-word">IF Academy<small>INTELLECT FIRST · KOSTANAY</small></span>
       </a>
       <a href="../../index.html#contact" class="cta" id="bookLink">Book a free placement test</a>
     </nav>
@@ -104,7 +100,7 @@
 <main>
   <section class="hero">
     <div class="wrap">
-      <p class="kicker"><span class="dot"></span>Class Catalog</p>
+      <p class="kicker"><span class="dot"></span>Class Catalogue · <span id="upd">current timetable</span></p>
       <h1 class="headline">Find your class, at a glance.</h1>
       <p class="lede">Every recurring class currently running at the academy — browse by day or by programme, see the teacher and room, and book a free placement test to join. Individual and corporate lessons are scheduled directly with the academy and aren't listed here.</p>
     </div>
@@ -141,7 +137,7 @@
 
 <footer>
   <div class="wrap foot-row">
-    <span class="serif" style="font-size:15px;">Intellect First — Learn. Think. Lead.</span>
+    <span class="serif" style="font-size:15px;">IF Academy — Learn. Think. Lead.</span>
     <a href="../../index.html#contact" class="cta" id="bookLink2">Book a free placement test</a>
   </div>
 </footer>
@@ -186,6 +182,18 @@
     { teacherName: 'Joseph', dayOfWeek: 'Sun', startTime: '17:15', endTime: '18:45', className: 'Movers', tag: 'Dual-format', room: 'IF Hub', category: 'Young Learners' }
   ];
 
+  /* Live timetable (director, 3 Dec 2026): the list comes from the school's timetable (/api/school/catalog);
+     the list above is only the fallback if that cannot be reached. Individual lessons are never listed. */
+  function E(x) { return String(x == null ? '' : x).replace(/[&<>"']/g, function (m) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]; }); }
+  function catOf(n) { n = n.toLowerCase(); if (/starter|mover|flyer|young/.test(n)) return 'Young Learners'; if (/ket|pet|ielts|fce|exam/.test(n)) return 'Exam Preparation'; if (/teen/.test(n)) return 'Teens'; return 'Adults'; }
+  function roomName(r) { r = String(r || ''); if (/hub/i.test(r) && /studio/i.test(r)) return 'IF Hub · IF Studio'; if (/business/i.test(r)) return 'IF Business Lab'; if (/hub/i.test(r)) return 'IF Hub'; if (/studio/i.test(r)) return 'IF Studio'; if (/online/i.test(r)) return 'Online'; return r ? (/^IF /.test(r) ? r : 'IF ' + r) : ''; }
+  function shortBook(b) { return String(b || '').replace(/\s*\(.*\)$/, ''); }
+  fetch('/api/school/catalog').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+    if (!d || !d.classes || !d.classes.length) return;
+    CLASSES = d.classes.map(function (c) { return { teacherName: c.teacherName || '', dayOfWeek: c.dayOfWeek, startTime: c.startTime, endTime: c.endTime || '', className: c.className, tag: shortBook(c.book), room: roomName(c.room), category: catOf(c.className + ' ' + (c.book || '')) }; });
+    var u = document.getElementById('upd'); if (u) u.textContent = 'updated ' + new Date(d.updated).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+    renderList();
+  }).catch(function () {});
   function roomClass(room) {
     if (room === 'IF Business Lab') return 'bl';
     if (room === 'IF Hub') return 'hub';
@@ -237,11 +245,11 @@
     var html = '<div class="class-list">';
     list.forEach(function (c) {
       html += '<div class="class-row">' +
-        '<span class="time">' + c.dayOfWeek + ' ' + c.startTime + '–' + c.endTime + '</span>' +
+        '<span class="time">' + c.dayOfWeek + ' ' + c.startTime + (c.endTime ? '–' + c.endTime : '') + '</span>' +
         '<span class="room-bar ' + roomClass(c.room) + '"></span>' +
-        '<span class="class-name serif">' + c.className + (c.tag ? '<span class="tag">' + c.tag + '</span>' : '') + '</span>' +
-        '<span class="teacher">' + c.teacherName + '</span>' +
-        '<span class="room-tag">' + c.room + '</span>' +
+        '<span class="class-name serif">' + E(c.className) + (c.tag ? '<span class="tag">' + E(c.tag) + '</span>' : '') + '</span>' +
+        '<span class="teacher">' + E(c.teacherName) + '</span>' +
+        (c.room ? '<span class="room-tag">' + E(c.room) + '</span>' : '<span></span>') +
         '</div>';
     });
     html += '</div>';
