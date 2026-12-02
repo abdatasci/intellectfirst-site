@@ -37,8 +37,9 @@ const fail = (status, error, more = {}) => json({ error, ...more }, status);
 const newId = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 const str = (v, n = 200) => (v == null ? '' : String(v)).trim().slice(0, n);
 /** Last 10 digits: +7 701 234 56 78, 8 701..., 701... all become 7012345678. */
-/** Online teachers see students' profiles but not their contacts (director, 3 Dec 2026); the director and manager see everything. */
-const noContacts = p => !!p && p.role !== 'admin' && !!p.online;
+/** Teachers see students' profiles but not their contacts (director, 3 Dec 2026): only administrator accounts (the director, the manager,
+    future admins) see phone numbers and emails. */
+const noContacts = p => !!p && p.role !== 'admin';
 const hideContacts = v => { const r = { ...v }; if (r.record) r.record = { ...r.record, phone: '', parentPhone: '', email: '', parent: r.record.parent ? r.record.parent : '' };
   if (r.profile) r.profile = { ...r.profile, phone: '', email: '', parentPhone: '' }; r.contactsHidden = true; return r; };
 export const phoneKey = p => { const d = String(p || '').replace(/\D/g, ''); return d.length >= 10 ? d.slice(-10) : d; };
