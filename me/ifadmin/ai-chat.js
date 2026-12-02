@@ -36,7 +36,7 @@
     '<div class="att" hidden></div><form><label class="clip" title="Attach a photo or PDF (receipt, attendance sheet, list)">📎<input type="file" accept="image/*,application/pdf" multiple hidden></label><textarea rows="1" placeholder="e.g. Aru paid 45 000 for November by Kaspi"></textarea><button class="btn" type="submit">Send</button></form>';
   document.body.appendChild(p);
   var ms = p.querySelector('.ms'), ta = p.querySelector('textarea'), form = p.querySelector('form');
-  var EX = ['Ameliya has paid: start her new package', 'A2 Teen: move the 26.10 lesson to 27.10', 'Aru paid 45 000 for November by Kaspi', 'B1 Teen-B today: all present except Dana; Ali excused', 'Who has not paid for November yet?', 'Expense today: 12 000 for printer paper, cash', 'Zere moves to B2 Group A', 'Freeze Liza until January'];
+  var EX = ['Ameliya has paid: start her new package', 'A2 Teen: move the 26.10 lesson to 27.10', 'Aru paid 45 000 for November by Kaspi', 'B1-Teen A today: all present except Dana; Ali excused', 'Who has not paid for November yet?', 'Expense today: 12 000 for printer paper, cash', 'Zere moves to B2 Group A', 'Freeze Liza until January'];
 
   function draw() {
     ms.innerHTML = '';

@@ -1,5 +1,5 @@
 // IF Admin AI assistant: the director writes what happened ("Aru paid 45 000 by Kaspi for November",
-// "B1 Teen-B today: all present except Dana, Ali excused") and Claude turns it into a list of exact changes.
+// "B1-Teen A today: all present except Dana, Ali excused") and Claude turns it into a list of exact changes.
 // Nothing is written until the director presses Apply; every change is checked again on the server,
 // and the collections it touched are saved first so the change can be undone.
 import Anthropic from '@anthropic-ai/sdk';
