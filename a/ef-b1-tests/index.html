@@ -786,6 +786,7 @@ window.IFLK={cur:()=>{const t=T();return t?{t,st:ts(t.id)}:null},student:()=>stu
 const slug=s=>ifTr(String(s||'').toLowerCase()).normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'x';
 /* answers and marks are stored as JSON strings so each write replaces them (the class record merges nested objects) */
 function recA(r){if(!r)return {};if(typeof r.aj==='string'){try{return JSON.parse(r.aj)}catch(e){}}return r.a||{}}
+function recSJ(r){if(!r||typeof r.sj!=='string')return {};try{return JSON.parse(r.sj)||{}}catch(e){return {}}}
 function recTM(r){if(!r)return null;if(typeof r.tmj==='string'){try{return JSON.parse(r.tmj)}catch(e){}}return r.tm||null}
 const teacherSec=k=>k==='s'||k==='w';
 
@@ -894,7 +895,7 @@ async function showCode(){
 /* ---------- saving to the class record ---------- */
 let saveTimer=null,syncing=false,syncAgain=false,lastSent={};const docExists={};
 function recordFor(t){const st=ts(t.id);const r={aj:JSON.stringify(st.a||{}),wt:isF(t)?(fw(t).text||''):'',marked:!!st.marked,handed:!!st.handed,mode:state.mode};
-  if(RT.owner)r.tmj=JSON.stringify({s:st.s||{},w:isF(t)?(fw(t).mark==null?null:fw(t).mark):null});return r}
+  if(RT.owner)r.tmj=JSON.stringify({s:st.s||{},w:isF(t)?(fw(t).mark==null?null:fw(t).mark):null});else r.sj=JSON.stringify(st.s||{});return r}
 function currentKey(){if(RT.owner){if(!state.name.trim())return null;return 'dev-'+slug(state.name)+'--'+slug(state.cls)}return RT.uid}
 function queueSync(now){if(!RT.db||(RT.sync!=='live'&&!RT.owner))return;clearTimeout(saveTimer);saveTimer=setTimeout(doSync,now?50:2500)}
 async function doSync(){
@@ -920,8 +921,8 @@ async function doSync(){
 }
 function applyTeacherMarks(){
   if(!studentLocked()||!RT.remote||!RT.remote.tests)return false;let changed=false;
-  for(const id in RT.remote.tests){const t=TESTS.find(x=>x.id===id);if(!t)continue;const tm=recTM(RT.remote.tests[id]);if(!tm)continue;
-    const st=ts(id);const s=tm.s||{};if(JSON.stringify(st.s||{})!==JSON.stringify(s)){st.s=Object.assign({},s);changed=true}
+  for(const id in RT.remote.tests){const t=TESTS.find(x=>x.id===id);if(!t)continue;const tm=recTM(RT.remote.tests[id]);if(!tm){const sv=recSJ(RT.remote.tests[id]);if(Object.keys(sv).length){const s0=ts(id),m0=Object.assign({},sv,s0.s||{});if(JSON.stringify(m0)!==JSON.stringify(s0.s||{})){s0.s=m0;changed=true}}continue}
+    const st=ts(id);const s=tm.s||{};/* teacher marks win, but speaking marks given on this device (AI examiner) or saved earlier are kept on reload (director, 2 Dec 2026) */const mine=st.s||{},saved=recSJ(RT.remote.tests[id]),ms=Object.assign({},saved,mine,s);if(JSON.stringify(mine)!==JSON.stringify(ms)){st.s=ms;changed=true}
     if(isF(t)){const W=fw(t),wm=tm.w==null?null:tm.w;if(W.mark!==wm){W.mark=wm;changed=true}}}
   return changed;
 }
