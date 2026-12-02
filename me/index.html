@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="/brand/favicon-64.png">
 <link rel="stylesheet" href="/a/ielts/style.css">
-<link rel="stylesheet" href="portal.css?v=20261201e">
+<link rel="stylesheet" href="portal.css?v=20261202a">
 </head>
 <body>
 <header class="top">
@@ -19,19 +19,24 @@
     </a>
     <span class="spacer"></span>
     <nav class="nav" id="nav" aria-label="Account">
-      <a href="#/" data-nav="home">Profile</a>
-      <a href="#/classes" data-nav="classes" hidden>My classes</a>
+      <a href="#/" data-nav="home">Home</a>
+      <a href="#/classes" data-nav="classes" hidden>Classes</a>
+      <a href="#/classroom" data-nav="classroom" hidden>Classroom</a>
       <a href="#/calendar" data-nav="calendar" hidden>Calendar</a>
-      <a href="#/results" data-nav="results" hidden>Results</a>
-      <a href="#/activity" data-nav="activity" hidden>Activity</a>
-      <a href="#/feedback" data-nav="feedback" hidden>Feedback</a>
-      <a href="#/assistant" data-nav="assistant" hidden>Assistant</a>
-      <a href="#/classroom" data-nav="classroom" hidden>IF Classroom</a>
-      <a href="/live/" data-nav="live" hidden>IF Live</a>
       <a href="/tests/" data-nav="tests">Tests</a>
-      <a href="/a/ielts/" data-nav="ielts">IELTS</a>
       <a href="#/admin" data-nav="admin" hidden>Admin</a>
-      <a href="/investor/" data-nav="investor" hidden>📈 Performance</a>
+      <details class="nav-more" id="navMore">
+        <summary>More</summary>
+        <div class="nav-more-menu">
+          <a href="#/results" data-nav="results" hidden>Results</a>
+          <a href="#/activity" data-nav="activity" hidden>Activity</a>
+          <a href="#/feedback" data-nav="feedback" hidden>Feedback</a>
+          <a href="#/assistant" data-nav="assistant" hidden>Assistant</a>
+          <a href="/live/" data-nav="live" hidden>IF Live</a>
+          <a href="/a/ielts/" data-nav="ielts">IELTS</a>
+          <a href="/investor/" data-nav="investor" hidden>Performance</a>
+        </div>
+      </details>
     </nav>
     <div class="who" id="who"></div>
   </div>
@@ -46,7 +51,7 @@
 <script src="/app/articles-low.js?v=2"></script>
 <script src="/app/articles-high.js?v=2"></script>
 <script src="/me/activity-view.js?v=2"></script>
-<script src="app.js?v=20261201e"></script>
+<script src="app.js?v=20261202a"></script>
 <script src="/if-lock.js" defer></script>
 </body>
 </html>

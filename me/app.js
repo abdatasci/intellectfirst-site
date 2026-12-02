@@ -172,11 +172,11 @@
     $('[data-nav=assistant]').hidden = !role();
     var lv = $('[data-nav=live]'); if (lv) { lv.hidden = !role(); lv.href = staff() ? '/live/host/' : '/live/'; }
   }
-  function setNav(k) { document.querySelectorAll('.nav a').forEach(function (a) { a.classList.toggle('on', a.dataset.nav === k); }); }
+  function setNav(k) { document.querySelectorAll('.nav a').forEach(function (a) { a.classList.toggle('on', a.dataset.nav === k); }); var mo = document.getElementById('navMore'); if (mo) { mo.open = false; mo.classList.toggle('on', !!mo.querySelector('a.on')); } }
   var BOOK_NAMES = { 'b-ef-a0': 'English File Beginner (A0)', 'b-ef-b1p': 'English File Intermediate Plus (B1+)', 'b-ef-c1p': 'English File Advanced Plus (C1+)', 'b-flyers': 'A2 Flyers (Fun for Flyers)', 'b-pet': 'B1 Preliminary (PET)', 'b-ket': 'A2 Key (KET)', 'b-gold-b2': 'Gold Experience B2', 'b-teens-b1': 'IF Teens B1 (13–15)',
     'b-eslb-a1': 'IF Conversation A1', 'b-eslb-a2': 'IF Conversation A2', 'b-eslb-a2b1-biz': 'IF Conversation A2–B1 Business', 'b-eslb-b1': 'IF Conversation B1', 'b-eslb-b1b2-teen': 'IF Conversation B1–B2 Teens',
     'b-eslb-b2': 'IF Conversation B2', 'b-eslb-b2c1': 'IF Conversation B2–C1', 'b-eslb-c1': 'IF Conversation C1', 'b-eslb-c1c2': 'IF Conversation C1–C2' };
-  function bookOf(id) { return ((ME && ME.books) || []).filter(function (b) { return b.id === id; })[0] || (BOOK_NAMES[id] ? { id: id, title: BOOK_NAMES[id] } : undefined); }
+  function bookOf(id) { return ((ME && ME.books) || []).filter(function (b) { return b.id === id; })[0] || (BOOK_NAMES[id] ? { id: id, title: BOOK_NAMES[id] } : /^b-(ge|ef|teens)-[a-c][0-2]$/.test(id || '') ? { id: id, title: { ge: 'IF General English ', ef: 'English File ', teens: 'IF Teens ' }[id.split('-')[1]] + id.split('-')[2].toUpperCase() } : undefined); }
   function teacherOf(id) { return ((ME && ME.teachers) || []).filter(function (t) { return t.id === id; })[0]; }
   function modal(html) { $('#modalBody').innerHTML = html; $('#modal').hidden = false; }
   function closeModal() { $('#modal').hidden = true; $('#modalBody').innerHTML = ''; if (closeModal.stop) { closeModal.stop(); closeModal.stop = null; } }
@@ -1039,9 +1039,9 @@
     setNav('classroom'); if (!role()) return go('#/');
     view.innerHTML = '<p style="margin-top:30px"><span class="spin"></span></p>';
     var cl = (await api('classroom')).classes || [];
-    var h = '<section class="hero" style="padding-bottom:6px"><div class="eyebrow">IF Classroom</div><h1>' + (staff() ? 'Teach online and present' : 'Your online lessons') + '</h1><p class="lead">' +
-      (staff() ? 'Start a live lesson for any of your classes: the video call and your slides on one page, and every student sees the slide you show.' : 'Join your class video lesson at lesson time: ▶ Join live lesson puts the video, the slides and the chat on one page.') + '</p></section>';
-    var online = '<h3 style="margin:' + (staff() ? '34px' : '18px') + ' 0 10px">Online lessons</h3>' + (cl.length ? (staff()
+    var h = '<section class="hero" style="padding-bottom:6px"><div class="eyebrow">IF Classroom</div><h1>' + (staff() ? 'Classroom' : 'Your lessons') + '</h1><p class="lead">' +
+      (staff() ? 'Your classes, their books and live lessons.' : 'Your course book and your live lessons.') + '</p></section>';
+    var online = '<h3 style="margin:34px 0 10px">Online lessons</h3>' + (cl.length ? (staff()
       ? '<p class="small" style="margin-bottom:10px"><b>Live lesson</b> puts the video call and your slides on one page: students see the slide you show, click by click — no screen sharing needed.</p><div class="mrows">' + cl.map(function (c) {
           return '<div class="mrow"><div><b>' + esc(c.label) + '</b><small>' + esc(c.schedule || (/individual/i.test(c.label) ? 'Timetable not set yet' + (role() === 'admin' ? ' · add it in Admin → Classes' : '') : '')) + '</small></div><a class="btn sm" href="#/room/' + esc(c.id) + '">▶ Live lesson</a><button class="btn ghost sm" data-copy="' + esc(location.origin + '/me/#/room/' + c.id) + '">🔗 Copy student link</button></div>';
         }).join('') + '</div>'
@@ -1049,19 +1049,51 @@
           return '<div class="card"><span class="tag">' + esc(c.schedule || 'Online room') + '</span><h3>' + esc(c.label) + '</h3><p>Video lesson room for your class.</p><div class="row" style="margin-top:10px"><a class="btn sm" href="#/room/' + esc(c.id) + '">▶ Join live lesson</a></div></div>';
         }).join('') + '</div>')
       : '<div class="empty">' + (staff() ? 'No classes are linked to your account yet.' : 'Your class is not linked yet. Ask the school to check your phone number.') + '</div>');
-    var allowed = staff() ? null : studentBooks();
-    if (staff() || allowed.length) {
-      var idx = await lessonsIndex(), books = {};
-      idx.decks.forEach(function (d) { if (!allowed || allowed.indexOf(d.book) >= 0) (books[d.book] = books[d.book] || []).push(d); });
-      var ids = Object.keys(books).sort(function (a, b) { return (BOOKS_ORDER.indexOf(a) + 99) % 99 - (BOOKS_ORDER.indexOf(b) + 99) % 99; });
-      tab = tab && books[tab] ? tab : (lsGet('ifc:book') && books[lsGet('ifc:book')] ? lsGet('ifc:book') : ids[0]);
-      if (ids.length) h += '<h3 style="margin:22px 0 4px">' + (staff() ? 'Lesson slides' : 'Your lesson slides') + '</h3><p class="small">' + (staff() ? idx.decks.length + ' lessons · updated ' + esc(idx.updated || '') + '. Slides open here for presenting and are not downloadable.' : 'The slides from your lessons, for your level. They open here and are not downloadable.') + '</p>' +
-        '<div class="tabs2">' + ids.map(function (b) { var bk = bookOf(b); return '<a href="#/classroom/' + b + '" class="' + (b === tab ? 'on' : '') + '">' + esc(bk ? bk.title.replace(/\s*\(.*\)$/, '') : b) + ' <small>' + books[b].length + '</small></a>'; }).join('') + '</div>' +
-        (staff() && tab && COURSEBOOKS[tab] ? '<div class="row" style="margin:12px 0 4px;gap:8px;flex-wrap:wrap"><a class="btn sm" target="_blank" rel="noopener" href="/a/coursebook/?c=' + tab.slice(2) + '">📘 Online coursebook ↗</a><button class="btn ghost sm" id="cbpdf" data-c="' + tab.slice(2) + '">⬇ Printable PDF</button><a class="btn ghost sm" target="_blank" rel="noopener" href="/a/block-quest/?course=' + tab.slice(2) + '">⛏️ Block Quest</a><a class="btn ghost sm" target="_blank" rel="noopener" href="/live/host/?bank=v-' + tab.slice(2) + '">🎮 IF Live</a></div>' : '') +
-        (tab ? '<div class="decks">' + books[tab].map(function (d) { return '<a class="deck" href="#/present/' + d.id + '"><b>' + esc(d.unit) + '</b><span>' + esc(d.title) + '</span><small>' + d.slides + ' slides</small></a>'; }).join('') + '</div>' : '<div class="empty">No lesson slides yet.</div>');
-      if (tab) lsSet('ifc:book', tab);
-    }
-    h += online;
+    /* Director, 2 Dec 2026: each class (or individual student) has its own book pinned at the top, with the lessons
+       already taught ticked, for the teacher and the students alike; the whole library stays one search away. */
+    var idx = await lessonsIndex(), byBook = {};
+    idx.decks.forEach(function (d) { (byBook[d.book] = byBook[d.book] || []).push(d); });
+    var bname = function (b) { var bk = bookOf(b); return bk ? bk.title.replace(/\s*\(.*\)$/, '') : b; };
+    var mineBooks = staff() ? [] : studentBooks();
+    var pinned = cl.map(function (c) {
+      var b = (c.deckBook && byBook[c.deckBook]) ? c.deckBook : (c.bookId && byBook[c.bookId]) ? c.bookId : (!staff() && mineBooks.filter(function (x) { return byBook[x]; })[0]) || '';
+      return { c: c, book: b, list: b ? byBook[b] : [], taught: c.taught || {} };
+    });
+    h += '<h3 style="margin:24px 0 4px">' + (staff() ? 'Your classes' : 'Your course') + '</h3><p class="small">' + (staff() ? 'Each class shows its own book. Lessons you present to a class are ticked ✓ for you and for the students.' : 'The book your class uses. ✓ = done in class.') + '</p>';
+    h += pinned.length ? '<div class="pins">' + pinned.map(function (p) {
+      var done = p.list.filter(function (d) { return p.taught[d.id]; }).length, next = p.list.filter(function (d) { return !p.taught[d.id]; })[0];
+      var pct = p.list.length ? Math.round(100 * done / p.list.length) : 0;
+      return '<details class="pin"' + (pinned.length === 1 ? ' open' : '') + '><summary><div class="pin-h"><b>' + esc(p.c.label) + '</b><small>' + esc(p.book ? bname(p.book) : 'No book set yet') + (p.c.schedule ? ' · ' + esc(p.c.schedule) : '') + '</small></div>' +
+        (p.list.length ? '<div class="pin-p"><span>' + done + ' of ' + p.list.length + ' lessons</span><i><u style="width:' + pct + '%"></u></i></div>' : '') + '</summary>' +
+        '<div class="pin-b"><div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:10px">' +
+        (next ? '<a class="btn sm" href="#/present/' + esc(next.id) + '/' + esc(p.c.id) + '">' + (staff() ? 'Present next: ' : 'Next: ') + esc(next.unit) + ' ' + esc(next.title) + '</a>' : '') +
+        '<a class="btn ' + (next ? 'ghost ' : '') + 'sm" href="#/room/' + esc(p.c.id) + '">▶ ' + (staff() ? 'Live lesson' : 'Join live lesson') + '</a>' +
+        (staff() ? '<button class="btn ghost sm" data-copy="' + esc(location.origin + '/me/#/room/' + p.c.id) + '">🔗 Student link</button>' : '') + '</div>' +
+        (p.list.length ? '<div class="decks">' + p.list.map(function (d) { var t = p.taught[d.id]; return '<a class="deck' + (t ? ' done' : '') + '" href="#/present/' + d.id + '/' + esc(p.c.id) + '"><b>' + (t ? '✓' : esc(d.unit)) + '</b><span>' + (t ? esc(d.unit) + ' · ' : '') + esc(d.title) + '</span><small>' + (t ? 'Done ' + esc(t.slice(8) + '.' + t.slice(5, 7)) : d.slides + ' slides') + '</small></a>'; }).join('') + '</div>' : '<div class="empty">Open any lesson from the library while teaching this class and its book is pinned here.</div>') +
+        '</div></details>';
+    }).join('') + '</div>' : '<div class="empty">' + (staff() ? 'No classes are linked to your account yet.' : 'Your class is not linked yet. Ask the school to check your phone number.') + '</div>';
+    // the library: grouped by kind of course, with a search across every lesson
+    var GROUPS = [['IF Coursebook', /^b-(ge-|teens-a2$)/], ['English File', /^b-ef-/], ['Teens & Young Learners', /^b-(teens-b|gold-|flyers)/], ['Exams', /^b-(ket|pet|ielts)$/], ['Conversation', /^b-eslb-/], ['Grammar & Business', /^b-(giu|wl)$/]];
+    var groupOf = function (b) { for (var g = 0; g < GROUPS.length; g++) if (GROUPS[g][1].test(b)) return g; return GROUPS.length - 1; };
+    var ids = Object.keys(byBook).sort(function (a, b) { return (BOOKS_ORDER.indexOf(a) + 99) % 99 - (BOOKS_ORDER.indexOf(b) + 99) % 99; });
+    tab = tab && byBook[tab] ? tab : (lsGet('ifc:book') && byBook[lsGet('ifc:book')] ? lsGet('ifc:book') : ids[0]);
+    var gOn = groupOf(tab || '');
+    h += '<h3 style="margin:34px 0 4px">Library</h3><p class="small">' + idx.decks.length + ' lessons. Slides open here and are not downloadable.</p>' +
+      '<input class="inp" id="libq" type="search" placeholder="Search every lesson: book, unit or title" style="max-width:520px;margin:10px 0 4px"><div id="libr"></div>' +
+      '<div id="libb"><div class="tabs2 grp">' + GROUPS.map(function (g, n) { return ids.some(function (b) { return groupOf(b) === n; }) ? '<a href="#/classroom/' + ids.filter(function (b) { return groupOf(b) === n; })[0] + '" class="' + (n === gOn ? 'on' : '') + '">' + esc(g[0]) + '</a>' : ''; }).join('') + '</div>' +
+      '<div class="tabs2 sub">' + ids.filter(function (b) { return groupOf(b) === gOn; }).map(function (b) { return '<a href="#/classroom/' + b + '" class="' + (b === tab ? 'on' : '') + '">' + esc(bname(b)) + ' <small>' + byBook[b].length + '</small></a>'; }).join('') + '</div>' +
+      (staff() && tab && COURSEBOOKS[tab] ? '<div class="row" style="margin:12px 0 4px;gap:8px;flex-wrap:wrap"><a class="btn sm" target="_blank" rel="noopener" href="/a/coursebook/?c=' + tab.slice(2) + '">📘 Online coursebook ↗</a><button class="btn ghost sm" id="cbpdf" data-c="' + tab.slice(2) + '">⬇ Printable PDF</button><a class="btn ghost sm" target="_blank" rel="noopener" href="/a/block-quest/?course=' + tab.slice(2) + '">⛏️ Block Quest</a><a class="btn ghost sm" target="_blank" rel="noopener" href="/live/host/?bank=v-' + tab.slice(2) + '">🎮 IF Live</a></div>' : '') +
+      (tab ? '<div class="decks">' + byBook[tab].map(function (d) { return '<a class="deck" href="#/present/' + d.id + '"><b>' + esc(d.unit) + '</b><span>' + esc(d.title) + '</span><small>' + d.slides + ' slides</small></a>'; }).join('') + '</div>' : '') + '</div>';
+    if (tab) lsSet('ifc:book', tab);
+    setTimeout(function () {
+      var q = $('#libq'), r = $('#libr'), lb = $('#libb'); if (!q) return;
+      q.oninput = function () {
+        var t = q.value.trim().toLowerCase(); lb.hidden = !!t;
+        if (!t) { r.innerHTML = ''; return; }
+        var ws = t.split(/\s+/), hit = idx.decks.filter(function (d) { var hay = (bname(d.book) + ' ' + d.unit + ' ' + d.title).toLowerCase(); return ws.every(function (w) { return hay.indexOf(w) >= 0; }); }).slice(0, 60);
+        r.innerHTML = hit.length ? '<div class="decks" style="margin-top:10px">' + hit.map(function (d) { return '<a class="deck" href="#/present/' + d.id + '"><b>' + esc(d.unit) + '</b><span>' + esc(d.title) + '</span><small>' + esc(bname(d.book)) + '</small></a>'; }).join('') + '</div>' : '<div class="empty">Nothing found for “' + esc(q.value) + '”.</div>';
+      };
+    }, 0);
     if (staff()) h += '<h3 style="margin:30px 0 6px">📋 Online lesson records</h3><p class="small">Who joined each online lesson and for how long (counted while the lesson room is open).</p><div class="row" style="gap:8px;margin:8px 0"><input type="month" class="inp sm" id="orm" value="' + new Date(Date.now() + 5 * 3600e3).toISOString().slice(0, 7) + '" style="max-width:180px"></div><div id="orl"><span class="spin"></span></div>';
     view.innerHTML = h;
     if (staff()) {
@@ -1086,11 +1118,14 @@
   function unlockBox() {
     return '<div class="panel" style="max-width:560px;margin-top:24px"><h2>Unlock lesson slides</h2><p class="sub">Slides are stored encrypted. Enter the staff or admin code once and they open for every teacher.</p><form id="uf"><label class="f" for="uc">Staff or admin code</label><input class="inp" id="uc" autocomplete="off" required><button class="btn" style="margin-top:12px">Unlock</button></form></div>';
   }
-  async function vPresent(id) {
+  async function vPresent(id, cls) {
     setNav('classroom'); if (!role()) return go('#/');
     view.innerHTML = '<p style="margin-top:30px"><span class="spin"></span></p>';
     var idx = await lessonsIndex(), d = idx.decks.filter(function (x) { return x.id === id; })[0];
-    if (d && !staff() && studentBooks().indexOf(d.book) < 0) return go('#/classroom');   // students: their own level only
+    // students: their own books, and IF's own lessons from the library (director, 2 Dec 2026: they may look up other materials)
+    if (d && !staff() && studentBooks().indexOf(d.book) < 0 && !d.plain) { view.innerHTML = '<div class="row" style="margin-top:18px"><a class="btn ghost sm" href="#/classroom">← IF Classroom</a></div><div class="empty" style="margin-top:20px">This lesson belongs to another course. Ask your teacher if you would like to study it.</div>'; return; }
+    // a teacher presenting from a class's pinned book: the lesson is ticked as done for that class
+    if (d && staff() && cls) api('classroom/deck', { method: 'POST', body: { class: cls, deck: d.id, book: d.book } }).then(function () { var b = $('#ptaught'); if (b) b.hidden = false; }).catch(function () {});
     if (!d) { view.innerHTML = '<div class="empty" style="margin-top:30px">This lesson was not found. <a href="#/classroom">Back</a></div>'; return; }
     var key = null; try { key = d.plain ? null : await contentKey(d.k); } catch (e) { key = null; }   // plain: IF's own AI-written slides are not encrypted
     if (!key && !d.plain && !staff()) { view.innerHTML = '<div class="row" style="margin-top:18px"><a class="btn ghost sm" href="#/classroom">← IF Classroom</a></div><div class="empty" style="margin-top:20px">These slides are not open yet. Please tell your teacher.</div>'; return; }
@@ -1101,8 +1136,9 @@
       return;
     }
     var bk = bookOf(d.book);
-    view.innerHTML = '<div class="pres" id="pres"><div class="pvbar"><a class="btn ghost sm" href="#/classroom/' + d.book + '">← Lessons</a><div class="ptitle"><small>' + esc(bk ? bk.title : '') + ' · ' + esc(d.unit) + '</small><b>' + esc(d.title) + '</b></div>' +
-      '<span class="spacer"></span><button class="btn ghost sm" id="pg" title="All slides (G)">Slides</button><button class="btn ghost sm" id="pf" title="Full screen (F)">' + (staff() ? 'Present' : 'Full screen') + ' ⛶</button></div>' + stageHtml(d) + '</div>';
+    view.innerHTML = '<div class="pres" id="pres"><div class="pvbar"><a class="btn ghost sm" href="#/classroom' + (cls ? '' : '/' + d.book) + '">← Lessons</a><div class="ptitle"><small>' + esc(bk ? bk.title : '') + ' · ' + esc(d.unit) + '</small><b>' + esc(d.title) + '</b></div>' +
+      '<span class="spacer"></span>' + (staff() && cls ? '<button class="btn ghost sm" id="ptaught" hidden title="Remove the ✓ for this class">✓ Done with this class · undo</button>' : '') + '<button class="btn ghost sm" id="pg" title="All slides (G)">Slides</button><button class="btn ghost sm" id="pf" title="Full screen (F)">' + (staff() ? 'Present' : 'Full screen') + ' ⛶</button></div>' + stageHtml(d) + '</div>';
+    var pt = $('#ptaught'); if (pt) pt.onclick = function () { api('classroom/deck', { method: 'POST', body: { class: cls, deck: d.id, undo: true } }).then(function () { pt.hidden = true; toast('Unticked for this class'); }).catch(function () { toast('Could not save'); }); };
     await mountDeck(d, key, { start: +(lsGet('ifc:pos:' + id) || 1) });
     audioQR(d);
   }
@@ -2867,7 +2903,7 @@
         case 'activity': return vActivity(parts[1]);
         case 'admin': return vAdmin(parts[1]);
         case 'classroom': return vClassroom(parts[1]);
-        case 'present': return vPresent(parts[1]);
+        case 'present': return vPresent(parts[1], parts[2]);
         case 'room': return vRoom(parts[1], parts[2]);
         case 'assistant': return vAssistant();
         case 'upgrade': return vUpgrade();
