@@ -10058,5 +10058,503 @@
     "Come on the day — and reduce plastic the rest of the year!"
    ]
   ]
+ },
+ {
+  "deck": "speak-a2b1-1",
+  "slide": 15,
+  "kind": "listening",
+  "situation": "A radio host asks Dana how she celebrates special days.",
+  "listen_for": "Who bakes Dana's birthday cake? Where does she spend New Year's Eve?",
+  "speakers": {
+   "A": "Host",
+   "B": "Dana"
+  },
+  "voices": {
+   "A": "am",
+   "B": "af"
+  },
+  "lines": [
+   [
+    "A",
+    "Dana, do you enjoy your birthday?"
+   ],
+   [
+    "B",
+    "Yes, but I keep it simple. I dress up and go out with two or three friends."
+   ],
+   [
+    "A",
+    "Do you have a cake?"
+   ],
+   [
+    "B",
+    "Always! My sister bakes a chocolate cake. It's a family tradition."
+   ],
+   [
+    "A",
+    "What about New Year's Eve?"
+   ],
+   [
+    "B",
+    "We stay at home with my parents. We cook a big meal and watch the fireworks from the balcony."
+   ],
+   [
+    "A",
+    "And weddings? Do you like them?"
+   ],
+   [
+    "B",
+    "I love them. Kazakh weddings are huge — sometimes four hundred guests!"
+   ],
+   [
+    "A",
+    "Four hundred! Do you dance?"
+   ],
+   [
+    "B",
+    "All night. But I never sing. I have a terrible voice."
+   ]
+  ]
+ },
+ {
+  "deck": "speak-a2b1-2",
+  "slide": 12,
+  "kind": "listening",
+  "situation": "Arman tells a new colleague about his life.",
+  "listen_for": "Where was Arman born? What did he study first?",
+  "speakers": {
+   "A": "Colleague",
+   "B": "Arman"
+  },
+  "voices": {
+   "A": "af",
+   "B": "am"
+  },
+  "lines": [
+   [
+    "A",
+    "So, Arman, are you from Kostanay?"
+   ],
+   [
+    "B",
+    "No, I was born in a small village near Rudny in 1995."
+   ],
+   [
+    "A",
+    "When did you move here?"
+   ],
+   [
+    "B",
+    "In 2013. I came to study at the university. I studied engineering."
+   ],
+   [
+    "A",
+    "Did you like it?"
+   ],
+   [
+    "B",
+    "Not really! After two years I changed to economics."
+   ],
+   [
+    "A",
+    "And what was your first job?"
+   ],
+   [
+    "B",
+    "I worked in a bank for four years. Then I got this job in 2021."
+   ],
+   [
+    "A",
+    "Are you married?"
+   ],
+   [
+    "B",
+    "Yes, I got married last year. We have a cat, but no children yet."
+   ]
+  ]
+ },
+ {
+  "deck": "speak-a2b1-3",
+  "slide": 5,
+  "kind": "listening",
+  "situation": "Timur arrives late to meet his friend Aliya.",
+  "listen_for": "How late is Timur? Why didn't he call?",
+  "speakers": {
+   "A": "Aliya",
+   "B": "Timur"
+  },
+  "voices": {
+   "A": "af",
+   "B": "am"
+  },
+  "lines": [
+   [
+    "A",
+    "Timur! It's twenty past six. We said six o'clock."
+   ],
+   [
+    "B",
+    "I'm really sorry, Aliya. The bus didn't come, so I walked."
+   ],
+   [
+    "A",
+    "You walked? From the university?"
+   ],
+   [
+    "B",
+    "Yes, and my phone died, so I couldn't call you."
+   ],
+   [
+    "A",
+    "OK, don't worry about it. But the film starts in five minutes."
+   ],
+   [
+    "B",
+    "Let me buy the tickets and the popcorn. I'll be quick."
+   ],
+   [
+    "A",
+    "Deal! Large popcorn, please."
+   ]
+  ]
+ },
+ {
+  "deck": "speak-a2b1-4",
+  "slide": 9,
+  "kind": "listening",
+  "situation": "Saule describes the people in her building.",
+  "listen_for": "How old is Galina? What does Galina do for Saule?",
+  "speakers": {
+   "A": "Friend",
+   "B": "Saule"
+  },
+  "voices": {
+   "A": "am",
+   "B": "af"
+  },
+  "lines": [
+   [
+    "A",
+    "Do you like your new flat, Saule?"
+   ],
+   [
+    "B",
+    "I love the flat. The neighbours are a mix!"
+   ],
+   [
+    "A",
+    "Tell me."
+   ],
+   [
+    "B",
+    "Next door there's an old lady, Galina. She's in her seventies and very helpful. She waters my plants."
+   ],
+   [
+    "A",
+    "Nice. And upstairs?"
+   ],
+   [
+    "B",
+    "A young couple with a baby. They're polite, but the baby cries at three in the morning!"
+   ],
+   [
+    "A",
+    "Oh no. Anyone else?"
+   ],
+   [
+    "B",
+    "A man on the first floor. He's a bit nosy. He always asks where I'm going."
+   ]
+  ]
+ },
+ {
+  "deck": "speak-a2b1-5",
+  "slide": 7,
+  "kind": "listening",
+  "situation": "Two new students meet in the IF Academy café.",
+  "listen_for": "Which group are they in? When does Madi study?",
+  "speakers": {
+   "A": "Madi",
+   "B": "Kamila"
+  },
+  "voices": {
+   "A": "am",
+   "B": "af"
+  },
+  "lines": [
+   [
+    "A",
+    "Hi, I'm Madi. I'm in the B1 group."
+   ],
+   [
+    "B",
+    "So am I! I'm Kamila. Do you study here every day?"
+   ],
+   [
+    "A",
+    "No, just Monday and Wednesday. I work in the mornings."
+   ],
+   [
+    "B",
+    "So do I. I work in a pharmacy."
+   ],
+   [
+    "A",
+    "I don't like mornings at all."
+   ],
+   [
+    "B",
+    "Neither do I! But I love coffee, so it's OK."
+   ],
+   [
+    "A",
+    "Really? I don't drink coffee. Only tea."
+   ],
+   [
+    "B",
+    "Well, we can't agree on everything."
+   ]
+  ]
+ },
+ {
+  "deck": "speak-a2b1-6",
+  "slide": 9,
+  "kind": "listening",
+  "situation": "Erlan tells a friend about his terrible Monday.",
+  "listen_for": "What happened first? How late was he?",
+  "speakers": {
+   "A": "Friend",
+   "B": "Erlan"
+  },
+  "voices": {
+   "A": "af",
+   "B": "am"
+  },
+  "lines": [
+   [
+    "A",
+    "You look tired, Erlan."
+   ],
+   [
+    "B",
+    "Yesterday was the worst Monday ever. First, I overslept."
+   ],
+   [
+    "A",
+    "Oh no."
+   ],
+   [
+    "B",
+    "Then I missed the bus, so I took a taxi and got stuck in traffic."
+   ],
+   [
+    "A",
+    "Were you late for work?"
+   ],
+   [
+    "B",
+    "Forty minutes. After that, I spilled coffee on my laptop."
+   ],
+   [
+    "A",
+    "Did it still work?"
+   ],
+   [
+    "B",
+    "No! In the end, my boss lent me her old one. She was really kind."
+   ]
+  ]
+ },
+ {
+  "deck": "speak-a2b1-7",
+  "slide": 8,
+  "kind": "listening",
+  "situation": "Zhanna asks her colleague about his weekend trip.",
+  "listen_for": "When did Daniyar go? How long was the drive?",
+  "speakers": {
+   "A": "Zhanna",
+   "B": "Daniyar"
+  },
+  "voices": {
+   "A": "af",
+   "B": "am"
+  },
+  "lines": [
+   [
+    "A",
+    "Have you ever been to Burabay, Daniyar?"
+   ],
+   [
+    "B",
+    "Yes, I went last weekend with my family."
+   ],
+   [
+    "A",
+    "How did you get there?"
+   ],
+   [
+    "B",
+    "By car. It took about eight hours. It was exhausting for the kids."
+   ],
+   [
+    "A",
+    "Where did you stay?"
+   ],
+   [
+    "B",
+    "In a small wooden house near the lake. It was so relaxing."
+   ],
+   [
+    "A",
+    "Was it crowded?"
+   ],
+   [
+    "B",
+    "A little, but the views were amazing. We climbed a hill and saw five lakes."
+   ]
+  ]
+ },
+ {
+  "deck": "speak-a2b1-8",
+  "slide": 9,
+  "kind": "listening",
+  "situation": "Two friends plan a weekend away.",
+  "listen_for": "Why doesn't Aida want to go camping? How will they travel?",
+  "speakers": {
+   "A": "Aida",
+   "B": "Nurlan"
+  },
+  "voices": {
+   "A": "af",
+   "B": "am"
+  },
+  "lines": [
+   [
+    "A",
+    "We're free on Saturday and Sunday. Let's go somewhere!"
+   ],
+   [
+    "B",
+    "Good idea. How about going camping by the lake?"
+   ],
+   [
+    "A",
+    "I'm not sure. It's cold at night in May."
+   ],
+   [
+    "B",
+    "OK. Why don't we take the train to Astana?"
+   ],
+   [
+    "A",
+    "That sounds great. We could visit the new museum."
+   ],
+   [
+    "B",
+    "And try the restaurants on the left bank."
+   ],
+   [
+    "A",
+    "I'd rather find a cheap hotel near the centre."
+   ],
+   [
+    "B",
+    "Fine. I'll book the train tickets tonight."
+   ]
+  ]
+ },
+ {
+  "deck": "speak-a2b1-9",
+  "slide": 7,
+  "kind": "listening",
+  "situation": "Two colleagues talk at lunch.",
+  "listen_for": "What is Ruslan reading? Where does he read?",
+  "speakers": {
+   "A": "Asel",
+   "B": "Ruslan"
+  },
+  "voices": {
+   "A": "af",
+   "B": "am"
+  },
+  "lines": [
+   [
+    "A",
+    "What are you reading, Ruslan?"
+   ],
+   [
+    "B",
+    "A biography of Elon Musk. It's long, but it's fascinating."
+   ],
+   [
+    "A",
+    "Paper or e-book?"
+   ],
+   [
+    "B",
+    "E-book. I read on the bus every morning. And you?"
+   ],
+   [
+    "A",
+    "Honestly, I mostly read news on my phone. Just the headlines."
+   ],
+   [
+    "B",
+    "Don't you like novels?"
+   ],
+   [
+    "A",
+    "I used to. Now I'm too tired in the evening. I listen to audiobooks instead."
+   ],
+   [
+    "B",
+    "That's reading too!"
+   ]
+  ]
+ },
+ {
+  "deck": "speak-a2b1-10",
+  "slide": 6,
+  "kind": "listening",
+  "situation": "Gulnara shows a photo to her English class.",
+  "listen_for": "When did they take the photo? What is the grandmother holding?",
+  "speakers": {
+   "A": "Gulnara",
+   "B": "Teacher"
+  },
+  "voices": {
+   "A": "af",
+   "B": "am"
+  },
+  "lines": [
+   [
+    "A",
+    "This is my favourite photo. We took it at my grandmother's house in 2018."
+   ],
+   [
+    "B",
+    "Who's in it?"
+   ],
+   [
+    "A",
+    "My whole family. My grandmother is in the middle. She's holding a big plate of baursaks."
+   ],
+   [
+    "B",
+    "And who's on the left?"
+   ],
+   [
+    "A",
+    "That's my little brother. He's laughing because the dog is eating his cake."
+   ],
+   [
+    "B",
+    "Ha! What's in the background?"
+   ],
+   [
+    "A",
+    "The old apple tree. My grandfather planted it. This photo reminds me of summer holidays."
+   ]
+  ]
  }
 ]

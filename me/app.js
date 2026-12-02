@@ -174,7 +174,7 @@
   }
   function setNav(k) { document.querySelectorAll('.nav a').forEach(function (a) { a.classList.toggle('on', a.dataset.nav === k); }); var mo = document.getElementById('navMore'); if (mo) { mo.open = false; mo.classList.toggle('on', !!mo.querySelector('a.on')); } }
   var BOOK_NAMES = { 'b-ef-a0': 'English File Beginner (A0)', 'b-ef-b1p': 'English File Intermediate Plus (B1+)', 'b-ef-c1p': 'English File Advanced Plus (C1+)', 'b-flyers': 'A2 Flyers (Fun for Flyers)', 'b-pet': 'B1 Preliminary (PET)', 'b-ket': 'A2 Key (KET)', 'b-gold-b2': 'Gold Experience B2', 'b-teens-b1': 'IF Teens B1 (13–15)',
-    'b-eslb-a1': 'IF Conversation A1', 'b-eslb-a2': 'IF Conversation A2', 'b-eslb-a2b1-biz': 'IF Conversation A2–B1 Business', 'b-eslb-b1': 'IF Conversation B1', 'b-eslb-b1b2-teen': 'IF Conversation B1–B2 Teens',
+    'b-speak-a2b1': 'IF Speak A2–B1', 'b-eslb-a1': 'IF Conversation A1', 'b-eslb-a2': 'IF Conversation A2', 'b-eslb-a2b1-biz': 'IF Conversation A2–B1 Business', 'b-eslb-b1': 'IF Conversation B1', 'b-eslb-b1b2-teen': 'IF Conversation B1–B2 Teens',
     'b-eslb-b2': 'IF Conversation B2', 'b-eslb-b2c1': 'IF Conversation B2–C1', 'b-eslb-c1': 'IF Conversation C1', 'b-eslb-c1c2': 'IF Conversation C1–C2' };
   function bookOf(id) { return ((ME && ME.books) || []).filter(function (b) { return b.id === id; })[0] || (BOOK_NAMES[id] ? { id: id, title: BOOK_NAMES[id] } : /^b-(ge|ef|teens)-[a-c][0-2]$/.test(id || '') ? { id: id, title: { ge: 'IF General English ', ef: 'English File ', teens: 'IF Teens ' }[id.split('-')[1]] + id.split('-')[2].toUpperCase() } : undefined); }
   function teacherOf(id) { return ((ME && ME.teachers) || []).filter(function (t) { return t.id === id; })[0]; }
@@ -999,7 +999,7 @@
 
   /* ---------- IF Classroom: online lessons (Jitsi) + lesson slides (view-only) ---------- */
   var LESSONS = null, CKEYS = {}, VIEWER = null;
-  var BOOKS_ORDER = ['b-teens-a2', 'b-teens-b1', 'b-ef-a0', 'b-ef-a1', 'b-ef-a2', 'b-ef-b1', 'b-ef-b1p', 'b-ef-b2', 'b-ef-c1', 'b-ef-c1p', 'b-gold-b2', 'b-teens-b2', 'b-ge-a1', 'b-ge-a2', 'b-ge-b1', 'b-ge-b2', 'b-ge-c1', 'b-ge-c2', 'b-wl', 'b-flyers', 'b-ket', 'b-pet', 'b-ielts', 'b-giu', 'b-eslb-a1', 'b-eslb-a2', 'b-eslb-a2b1-biz', 'b-eslb-b1', 'b-eslb-b1b2-teen', 'b-eslb-b2', 'b-eslb-b2c1', 'b-eslb-c1', 'b-eslb-c1c2'];
+  var BOOKS_ORDER = ['b-speak-a2b1', 'b-teens-a2', 'b-teens-b1', 'b-ef-a0', 'b-ef-a1', 'b-ef-a2', 'b-ef-b1', 'b-ef-b1p', 'b-ef-b2', 'b-ef-c1', 'b-ef-c1p', 'b-gold-b2', 'b-teens-b2', 'b-ge-a1', 'b-ge-a2', 'b-ge-b1', 'b-ge-b2', 'b-ge-c1', 'b-ge-c2', 'b-wl', 'b-flyers', 'b-ket', 'b-pet', 'b-ielts', 'b-giu', 'b-eslb-a1', 'b-eslb-a2', 'b-eslb-a2b1-biz', 'b-eslb-b1', 'b-eslb-b1b2-teen', 'b-eslb-b2', 'b-eslb-b2c1', 'b-eslb-c1', 'b-eslb-c1c2'];
   var COURSEBOOKS = { 'b-teens-a2': 1, 'b-ge-a1': 1, 'b-ge-a2': 1, 'b-ge-b1': 1, 'b-ge-b2': 1, 'b-ge-c1': 1, 'b-ge-c2': 1 };   // IF's own courses: online + PDF coursebook
   function meetUrl(c) { return 'https://meet.jit.si/' + encodeURIComponent(c.meet) + '#userInfo.displayName=%22' + encodeURIComponent((ME && ME.profile && ME.profile.name) || '') + '%22'; }
   /** study PDF from /api/school/download/<id>: Telegram's own downloader in the mini-app, a normal download elsewhere */
@@ -1073,7 +1073,7 @@
         '</div></details>';
     }).join('') + '</div>' : '<div class="empty">' + (staff() ? 'No classes are linked to your account yet.' : 'Your class is not linked yet. Ask the school to check your phone number.') + '</div>';
     // the library: grouped by kind of course, with a search across every lesson
-    var GROUPS = [['IF Coursebook', /^b-(ge-|teens-a2$)/], ['English File', /^b-ef-/], ['Teens & Young Learners', /^b-(teens-b|gold-|flyers)/], ['Exams', /^b-(ket|pet|ielts)$/], ['Conversation', /^b-eslb-/], ['Grammar & Business', /^b-(giu|wl)$/]];
+    var GROUPS = [['IF Coursebook', /^b-(ge-|teens-a2$)/], ['English File', /^b-ef-/], ['Teens & Young Learners', /^b-(teens-b|gold-|flyers)/], ['Exams', /^b-(ket|pet|ielts)$/], ['Speaking & Conversation', /^b-(eslb-|speak-)/], ['Grammar & Business', /^b-(giu|wl)$/]];
     var groupOf = function (b) { for (var g = 0; g < GROUPS.length; g++) if (GROUPS[g][1].test(b)) return g; return GROUPS.length - 1; };
     var ids = Object.keys(byBook).sort(function (a, b) { return (BOOKS_ORDER.indexOf(a) + 99) % 99 - (BOOKS_ORDER.indexOf(b) + 99) % 99; });
     tab = tab && byBook[tab] ? tab : (lsGet('ifc:book') && byBook[lsGet('ifc:book')] ? lsGet('ifc:book') : ids[0]);
