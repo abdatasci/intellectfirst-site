@@ -1080,6 +1080,10 @@ function rtOnRemote(){
     if(cur&&cur.clearTM&&ratt>=latt){cur.clearTM=false;ch=true}
     if(ratt>latt||(ratt===latt&&(((R.marked||R.handed)&&!(cur&&(cur.marked||cur.handed)))||(R.t0>0&&!(cur&&cur.t0))))){AD.restore(t,R);const n=state.tests[id];n.t0=R.t0||null;n.tout=!!R.tout;ch=true}
     const st=state.tests[id];
+    /* teacher pressed Reset listening (director, 2 Dec 2026): listening answers and plays cleared, the test opens again with time for the listening */
+    if(st&&ratt===tAtt(st)&&(R.lr||0)>(st.lr||0)){st.lr=R.lr||0;st.a=st.a||{};Object.keys(st.a).forEach(k=>{if(k==='l'||/^l\d/.test(k))st.a[k]={}});if(!st.a.l)st.a.l={};st.plays=0;if(st.pp)delete st.pp.l;
+      st.tout=false;st.marked=false;st.handed=false;st.seen=false;delete st.tend;st.tpz=0;const pl=timePlan(t).secs.find(x=>x.k==='l'),mins=((pl&&pl.mins)||5)+1;
+      const over=tmUsed(st)-(tmLimit(t)-mins*60000);if(over>0)st.tpd=(st.tpd||0)+over;if(state.cur===id)state.sec='l';ch=true;setTimeout(()=>{try{renderAll();queueSync(true)}catch(e){}},0)}
     if(st&&ratt===tAtt(st)&&(R.tx||0)!==(st.txs||0)){st.txs=R.tx||0;ch=true;
       if(st.tout){delete st.tend;if(tmLeft(t)>0){st.tout=false;st.marked=false;st.handed=false}else st.tend=Date.now()}}}
   if(ch)rtLocal();
@@ -1095,6 +1099,7 @@ detailHtml=function(r){let h=_rtDetail(r);if(!r)return h;
     if(R.ok===att)p+='<div class="rtact"><b>Retake approved.</b> <span class="meta">The student can start it now.</span><button class="ghost" id="rtcancel">Cancel approval</button></div>';
     else p+='<div class="rtact">'+(R.rq===att?'<b>The student has asked for a retake.</b>':'')+'<button class="go" id="rtok">Approve a retake</button></div>';
     p+='<div class="rtact"><span class="meta">Extra time: '+(R.tx||0)+' min</span><button class="ghost" id="rtx">Give 5 more minutes</button></div>';
+    if(AD.secInfo(TESTS.find(x=>x.id===r.id)||TESTS[0]).some(x=>x.k==='l'))p+='<div class="rtact"><span class="meta">Listening only: clears the listening answers and plays, opens the test again with time for listening, and the student hands in again.</span><button class="ghost" id="rtlr">Reset listening</button></div>';
   }
   p+='<p class="meta">'+esc(r.name)+'’s retake code: <span class="rtcode">'+rtCode(r.name)+'</span><br>The same code works for every test and every retake, so you only give it once. The student types it into the retake box; each retake updates this record with the new attempt.</p></div>';
   const i=h.lastIndexOf('</section>');return i>-1?h.slice(0,i)+p+h.slice(i):h+p};
@@ -1103,7 +1108,9 @@ bindDetail=function(all){_rtBind(all);if(!TV.sel)return;const r=all.find(x=>x.do
   const put=async(o,msg)=>{Object.assign(r.r,o);try{await RT.db.doc('results/'+r.doc).update({tests:{[r.id]:o}});TV.msg=''}catch(e){TV.msg=msg}renderTeacher(true)};
   const ok=$('#rtok');if(ok)ok.onclick=()=>put({ok:att},'Couldn’t save the approval. Try again.');
   const cn=$('#rtcancel');if(cn)cn.onclick=()=>put({ok:0},'Couldn’t save that. Try again.');
-  const tx=$('#rtx');if(tx)tx.onclick=()=>put({tx:(r.r.tx||0)+5},'Couldn’t save the extra time. Try again.')};
+  const tx=$('#rtx');if(tx)tx.onclick=()=>put({tx:(r.r.tx||0)+5},'Couldn’t save the extra time. Try again.');
+  const lr=$('#rtlr');if(lr)lr.onclick=async()=>{if(!await uiConfirm('Reset only the listening for '+r.name+'? Her other answers stay. She can do the listening again and hand in.','Reset listening'))return;
+    const a=recA(r.r);Object.keys(a).forEach(k=>{if(k==='l'||/^l\d/.test(k))a[k]={}});put({lr:(r.r.lr||0)+1,aj:JSON.stringify(a),marked:false,handed:false,tout:false},'Couldn’t reset the listening. Try again.')}};
 function rtFiltered(){return rows().filter(r=>(!TV.test||r.id===TV.test)&&(!TV.cls||r.cls===TV.cls)&&(!TV.q||r.name.toLowerCase().includes(TV.q.toLowerCase())))}
 async function rtCsv(list){
   const names=[],keys=[];TESTS.forEach(t=>AD.secInfo(t).forEach(s=>{if(!keys.includes(s.k)){keys.push(s.k);names.push(s.name)}}));
