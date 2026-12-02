@@ -141,10 +141,17 @@ const mkLesson = (c, date, start, end, key, extra) => {
 // Normally set as "First lesson" on the class (Admin → Classes); these are the dates already known.
 const FIRST_LESSON = { 'A2 Teen B': '2026-11-17' };
 export const firstLesson = c => c.startDate || FIRST_LESSON[c.label] || '';
+// A rolling timetable (e.g. a teacher who works shifts): cycle = { from:'YYYY-MM-DD', on:2, off:2, start:'15:00', end:'16:00', until? }
+// → lessons on the first `on` days of every (on + off)-day cycle, counted from `from`. One-off changes still use move / cancel.
+export function cycleSlot(c, date, dow) {
+  const y = c && c.cycle; if (!y || !y.from || !y.start || date < y.from || (y.until && date > y.until)) return [];
+  const on = +y.on || 2, len = on + (+y.off || 2), n = Math.round((Date.parse(date) - Date.parse(y.from)) / 864e5);
+  return n % len < on ? [{ dow, start: y.start, end: y.end || null }] : [];
+}
 export function dayLessons(classes, date, CH = NO_CHANGES) {
   const [y, m, d] = date.split('-').map(Number), dow = new Date(Date.UTC(y, m - 1, d)).getUTCDay(), out = [];
   for (const c of classes) {
-    for (const s of parseSchedule(c.schedule)) {
+    for (const s of [...parseSchedule(c.schedule), ...cycleSlot(c, date, dow)]) {
       if (s.dow !== dow || !s.start || (firstLesson(c) && date < firstLesson(c))) continue;
       const key = `${c.id}|${date}|${s.start}`, mv = CH.moves[key], cn = CH.cancel[key];
       out.push(mkLesson(c, date, s.start, s.end, key, { kind: 'timetable', ...(cn ? { cancelled: true, note: cn.note || '' } : {}), ...(mv && !cn ? { movedTo: { date: mv.date, start: mv.start, end: mv.end || '' }, note: mv.note || '' } : {}) }));
