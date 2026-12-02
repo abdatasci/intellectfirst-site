@@ -9186,5 +9186,69 @@
     "And this is the only object you may touch. Feel the corner: it took two women a whole winter to make."
    ]
   ]
+ },
+ {
+  "deck": "ef-b2-1a",
+  "slide": 19,
+  "situation": "Aigerim, a student in Kostanay, asks Mr Bekov, a careers adviser, what to ask at the end of a job interview.",
+  "listen_for": "What mistake do many candidates make? Which kind of question sounds more polite? Which question should you never ask first?",
+  "speakers": {
+   "L": "Aigerim",
+   "R": "Mr Bekov"
+  },
+  "voices": {
+   "L": "af",
+   "R": "am"
+  },
+  "lines": [
+   [
+    "L",
+    "Mr Bekov, I have a job interview on Friday. What should I say when they ask if I have any questions?"
+   ],
+   [
+    "R",
+    "Good question. Many candidates make a big mistake here. They just say, “No, I don’t have any questions.”"
+   ],
+   [
+    "L",
+    "Is that really so bad? I don’t want to waste their time."
+   ],
+   [
+    "R",
+    "It sounds as if you aren’t interested in the job. Always prepare two or three questions before you go."
+   ],
+   [
+    "L",
+    "OK. Can I ask, “What will I do every day?”"
+   ],
+   [
+    "R",
+    "You can, but try an indirect question. For example, “Could you tell me what a typical day looks like?”"
+   ],
+   [
+    "L",
+    "Why is that better?"
+   ],
+   [
+    "R",
+    "Indirect questions are softer. They sound more polite, so they are perfect for interviews."
+   ],
+   [
+    "L",
+    "I see. And what about money? I’d like to know how much they pay."
+   ],
+   [
+    "R",
+    "Of course you would, but you shouldn’t ask about the salary as your first question. Ask about the job first."
+   ],
+   [
+    "L",
+    "So I could say, “Do you know when you will make a decision?”"
+   ],
+   [
+    "R",
+    "Exactly. That’s a great question to finish with. Good luck on Friday!"
+   ]
+  ]
  }
 ]
