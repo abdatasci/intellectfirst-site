@@ -1134,8 +1134,13 @@ export default async (req) => {
     let mine = await classesForTeacher(profile); mine = mine.concat(await soloRooms(profile, mine));
     if (!mine.some(c => c.id === id)) return fail(404, 'missing');
     const all = await doc('classes'), c = all.find(x => x.id === id); if (!c) return fail(404, 'missing');
-    c.lastDeck = deck; if (book) c.deckBook = book; await save('classes', all);
-    return json({ ok: true });
+    // lessons done with this class (director, 2 Dec 2026): first date each deck was taught, online or in class; {undo:true} takes one off
+    c.taught = c.taught && typeof c.taught === 'object' ? c.taught : {};
+    if (b.undo) delete c.taught[deck];
+    else { c.lastDeck = deck; if (book) c.deckBook = book; if (deck && !c.taught[deck]) c.taught[deck] = new Date(Date.now() + 5 * 3600e3).toISOString().slice(0, 10); }
+    const keys = Object.keys(c.taught); if (keys.length > 400) keys.slice(0, keys.length - 400).forEach(k => delete c.taught[k]);
+    await save('classes', all);
+    return json({ ok: true, taught: c.taught });
   }
   if ((path === 'classroom' || path === 'classroom/live') && method === 'GET') {
     if (!profile) return fail(403, 'profile');
@@ -1168,7 +1173,7 @@ export default async (req) => {
       const video = jaasToken({ room: c.meet, name: profile.name, email: profile.email, id: user.id, moderator: staffNow });
       return json({ class: { id: c.id, label: c.label, bookId: c.bookId || '', meet: c.meet, deckBook: c.deckBook || '', lastDeck: c.lastDeck || '', online: !!c.online }, channel: ch, token, video, teacher: staffNow });
     }
-    return json({ classes: mine.map(c => ({ id: c.id, label: c.label, schedule: c.schedule || '', room: c.room || '', bookId: c.bookId || '', teacherId: c.teacherId || '', meet: c.meet })) });
+    return json({ classes: mine.map(c => ({ id: c.id, label: c.label, schedule: c.schedule || '', room: c.room || '', bookId: c.bookId || '', teacherId: c.teacherId || '', meet: c.meet, deckBook: c.deckBook || '', lastDeck: c.lastDeck || '', taught: c.taught || {} })) });
   }
 
   /* ---- export (admin: everything; teachers: their own classes) ---- */

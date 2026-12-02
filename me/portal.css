@@ -454,3 +454,34 @@ body.inroom .room:not(:fullscreen):not(.fsx) #rslides .ptools{position:static;or
 .rvh button{width:32px;height:28px;font-size:15px}
 @media (max-width:899px){body.inroom .room .pvbar{flex-wrap:wrap}body.inroom .room .pvbar .ptitle b{max-width:60vw}}
 .ronl{display:inline-flex;align-items:center;gap:6px;font-size:13px;white-space:nowrap;padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:var(--card);cursor:pointer}
+
+/* account menu: few top items, the rest under More (director, 2 Dec 2026) */
+header.top .nav{align-items:center;flex-wrap:nowrap}
+header.top .nav a,header.top .nav summary{white-space:nowrap}
+.nav-more{position:relative}
+.nav-more summary{list-style:none;cursor:pointer;font-weight:600;font-size:15px;color:var(--muted);padding:8px 12px;border-radius:999px}
+.nav-more summary::-webkit-details-marker{display:none}
+.nav-more summary::after{content:"";display:inline-block;width:6px;height:6px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg);margin:0 0 3px 8px}
+.nav-more[open] summary{background:rgba(11,25,48,.06)}
+.nav-more-menu{position:absolute;right:0;top:calc(100% + 6px);min-width:190px;background:#fff;border:1px solid rgba(11,25,48,.12);border-radius:8px;box-shadow:0 14px 34px -16px rgba(11,25,48,.35);padding:6px;display:flex;flex-direction:column;z-index:50}
+.nav-more-menu a{border-radius:6px!important;padding:9px 12px!important}
+.nav-more-menu a:hover{background:rgba(11,25,48,.05)}
+@media (max-width:900px){.nav-more-menu{position:fixed;right:12px;top:auto}}
+/* IF Classroom: pinned class books with lessons done, and the grouped library (2 Dec 2026) */
+.pins{display:grid;gap:10px;margin-top:10px}
+.pin{background:#fff;border:1px solid var(--line);border-radius:10px}
+.pin summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:18px;padding:14px 16px;flex-wrap:wrap}
+.pin summary::-webkit-details-marker{display:none}
+.pin-h{flex:1 1 260px;min-width:0}
+.pin-h b{display:block;font-size:16.5px}
+.pin-h small{color:var(--muted)}
+.pin-p{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--muted);white-space:nowrap}
+.pin-p i{display:block;width:140px;height:6px;background:#E6EAF1;border-radius:6px;overflow:hidden}
+.pin-p u{display:block;height:6px;background:var(--navy);text-decoration:none}
+.pin-b{padding:0 16px 16px}
+.deck.done{background:#F3F7F2;border-color:#CFE3CC}
+.deck.done b{color:#2E7D32}
+.tabs2.grp{margin:14px 0 6px}
+.tabs2.sub{margin:6px 0 14px}
+.tabs2.sub a{font-size:13.5px;padding:6px 12px;background:transparent}
+.tabs2.sub a.on{background:var(--navy-2,#203650);border-color:var(--navy-2,#203650)}
