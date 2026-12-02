@@ -300,8 +300,14 @@ export default async (req) => {
     // slate = late cancellation by the student (< 8 h): IF Admin UA, no make-up; teacher paid half only if at school waiting
     if (path === 'lessoncancel' && method === 'POST') {
       const b = await req.json().catch(() => ({})), m = String(b.key || '').match(/^([^|]+)\|(\d{4}-\d{2}-\d{2})\|(\d{2}:\d{2})$/), why = String(b.reason || '');
-      if (!m || !['slate', 'son', 'teacher'].includes(why)) return fail(400, 'bad');
+      if (!m || (!b.undo && !['slate', 'son', 'teacher'].includes(why))) return fail(400, 'bad');
       const { doc, loadChanges, saveChanges, inClass } = await import('../lib/bot-core.mjs');
+      if (b.undo) {   // the cancellation was a mistake: the lesson is back on the timetable and its register is cleared
+        const CH = await loadChanges(); delete CH.cancel[b.key]; await saveChanges(CH);
+        const st = getStore({ name: 'school', consistency: 'strong' }), lk = 'lessonlog/' + m[2].slice(0, 7), L = (await st.get(lk, { type: 'json' })) || {}, e = L[b.key];
+        if (e) { for (const f of ['cancelled', 'cancelReason', 'note', 'marks', 'lateBy', 'takenAt', 'takenBy', 'alerted']) delete e[f]; e.correctedAt = new Date().toISOString(); e.correctedBy = 'Director (via Claude): cancellation undone'; await st.setJSON(lk, L); }
+        return json({ ok: true, undone: b.key });
+      }
       const cls = (await doc('classes')).find(c => c.id === m[1]); if (!cls) return fail(404, 'class');
       const NOTE = { son: 'Cancelled by the student on time — no charge, make-up to arrange', slate: 'Late cancellation by the student (less than 8 hours) — charged (UA)', teacher: 'Cancelled by the teacher / school — make-up to arrange' };
       const note = String(b.note || NOTE[why]).slice(0, 200), CH = await loadChanges();
