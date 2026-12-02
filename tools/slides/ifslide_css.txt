@@ -82,7 +82,7 @@ ol.q.xs>li{margin-bottom:12px;font-size:25px}
 .tcard i{font-style:normal;font-family:'Source Serif 4',serif;color:#9A7B3C;margin-right:10px}
 .dlg{font-size:25px;line-height:1.45}
 .dlg p{margin:0 0 9px}
-.dlg b{display:inline-block;min-width:120px;color:#9A7B3C;font-weight:700}
+.dlg b{display:inline-block;min-width:150px;margin-right:14px;color:#9A7B3C;font-weight:700}
 .role{display:grid;grid-template-columns:1fr 1fr;gap:26px}
 .role .card{border-top:4px solid #0B1930;font-size:27px}
 .role h3{font-family:'Source Serif 4',serif;font-size:32px;margin-bottom:10px}

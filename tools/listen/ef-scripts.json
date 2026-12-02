@@ -10556,5 +10556,459 @@
     "The old apple tree. My grandfather planted it. This photo reminds me of summer holidays."
    ]
   ]
+ },
+ {
+  "deck": "conv-b2-1",
+  "slide": 7,
+  "kind": "listening",
+  "situation": "A communication coach gives advice on a radio show.",
+  "listen_for": "What is the main problem, according to Marat? What should you ask after someone mentions a hike?",
+  "speakers": {
+   "A": "Host",
+   "B": "Marat"
+  },
+  "voices": {
+   "A": "af",
+   "B": "am"
+  },
+  "lines": [
+   [
+    "A",
+    "So, Marat, why are so many conversations boring?"
+   ],
+   [
+    "B",
+    "Mostly because people listen only to reply. They're waiting for their turn, not really hearing you."
+   ],
+   [
+    "A",
+    "What should we do instead?"
+   ],
+   [
+    "B",
+    "Ask one good follow-up question. If someone says they went hiking, don't jump to your own trip. Ask what surprised them."
+   ],
+   [
+    "A",
+    "And phones on the table?"
+   ],
+   [
+    "B",
+    "Put them away. Research shows that a phone on the table makes people share less, even if nobody touches it."
+   ],
+   [
+    "A",
+    "Any tip for shy people?"
+   ],
+   [
+    "B",
+    "Yes: you don't have to be interesting. Be interested. People love talking to someone who's curious about them."
+   ]
+  ]
+ },
+ {
+  "deck": "conv-b2-2",
+  "slide": 7,
+  "kind": "listening",
+  "situation": "Two parents talk at a playground in Kostanay.",
+  "listen_for": "What will the boy learn if he falls? What can happen to kids who never fail?",
+  "speakers": {
+   "A": "Aliya",
+   "B": "Ruslan"
+  },
+  "voices": {
+   "A": "af",
+   "B": "am"
+  },
+  "lines": [
+   [
+    "A",
+    "Look at your son — he's at the top of that frame! Aren't you worried?"
+   ],
+   [
+    "B",
+    "A bit. But if he falls, he'll learn where his limits are."
+   ],
+   [
+    "A",
+    "I could never do that. I'd rather he broke nothing until he's eighteen."
+   ],
+   [
+    "B",
+    "I understand. But I read that kids who are never allowed to fail get more anxious later."
+   ],
+   [
+    "A",
+    "Maybe. What else do you let him do?"
+   ],
+   [
+    "B",
+    "He uses a real knife when we cook, and he walks to the shop alone. It's two minutes away."
+   ],
+   [
+    "A",
+    "A real knife? At seven?"
+   ],
+   [
+    "B",
+    "With supervision! He's very careful. Honestly, he's more careful than me."
+   ]
+  ]
+ },
+ {
+  "deck": "conv-b2-3",
+  "slide": 7,
+  "kind": "listening",
+  "situation": "A news report about a new law idea.",
+  "listen_for": "Who would never be able to buy cigarettes? What kills more people than road accidents?",
+  "speakers": {
+   "A": "Reporter",
+   "B": "Doctor",
+   "C": "Shop owner"
+  },
+  "voices": {
+   "A": "af",
+   "B": "am",
+   "C": "am"
+  },
+  "lines": [
+   [
+    "A",
+    "Imagine a law that bans cigarette sales to anyone born after 2010 — for life."
+   ],
+   [
+    "A",
+    "Supporters say it would create the first smoke-free generation. Smoking kills more people each year than road accidents."
+   ],
+   [
+    "B",
+    "We see the results every day: lung disease, heart attacks. If young people never start, they never need to quit."
+   ],
+   [
+    "A",
+    "But not everyone agrees. Shop owners worry about lost income."
+   ],
+   [
+    "C",
+    "People will just buy cigarettes online or across the border. The government loses tax money and criminals win."
+   ],
+   [
+    "A",
+    "Others call it a question of freedom: adults should decide for themselves."
+   ],
+   [
+    "A",
+    "The debate continues. What do you think?"
+   ]
+  ]
+ },
+ {
+  "deck": "conv-b2-4",
+  "slide": 7,
+  "kind": "listening",
+  "situation": "Three people describe where they work best.",
+  "listen_for": "Why does Dana like cafés? What does Arman use in the library?",
+  "speakers": {
+   "A": "Dana",
+   "B": "Arman",
+   "C": "Saule"
+  },
+  "voices": {
+   "A": "af",
+   "B": "am",
+   "C": "af"
+  },
+  "lines": [
+   [
+    "A",
+    "I'm a designer. I need a café — a quiet one. Total silence makes me sleepy, so the background noise actually helps."
+   ],
+   [
+    "B",
+    "I'm the opposite. I study in the library with noise-cancelling headphones. If I hear people talking, I lose focus."
+   ],
+   [
+    "C",
+    "I work from home, but not at home, if you know what I mean. I rented a desk in a co-working space. At home I end up cleaning the kitchen instead of working!"
+   ],
+   [
+    "B",
+    "Ha, that's procrastination in disguise."
+   ],
+   [
+    "C",
+    "Exactly. Paying for the desk makes me take it seriously."
+   ]
+  ]
+ },
+ {
+  "deck": "conv-b2-5",
+  "slide": 7,
+  "kind": "listening",
+  "situation": "A student interviews an astronomy teacher.",
+  "listen_for": "How many stars are there, compared with sand? How far is the nearest star?",
+  "speakers": {
+   "A": "Student",
+   "B": "Teacher"
+  },
+  "voices": {
+   "A": "af",
+   "B": "am"
+  },
+  "lines": [
+   [
+    "A",
+    "Do you believe there's life out there?"
+   ],
+   [
+    "B",
+    "There must be. There are more stars in the universe than grains of sand on all the beaches on Earth."
+   ],
+   [
+    "A",
+    "So why haven't we found anyone?"
+   ],
+   [
+    "B",
+    "Distance. The nearest star is about four light years away. Our fastest spacecraft would need thousands of years."
+   ],
+   [
+    "A",
+    "Could life be very different from us?"
+   ],
+   [
+    "B",
+    "It might be just bacteria under the ice of a moon like Europa. That would still change everything."
+   ],
+   [
+    "A",
+    "Is it worth the money to look?"
+   ],
+   [
+    "B",
+    "Space research gave us GPS, weather forecasts and even better cameras in phones. So yes, I think so."
+   ]
+  ]
+ },
+ {
+  "deck": "conv-b2-6",
+  "slide": 7,
+  "kind": "listening",
+  "situation": "Part of an interview for a marketing job.",
+  "listen_for": "What was Nurlan's weakness? What did he change?",
+  "speakers": {
+   "A": "Interviewer",
+   "B": "Nurlan"
+  },
+  "voices": {
+   "A": "af",
+   "B": "am"
+  },
+  "lines": [
+   [
+    "A",
+    "What would you say is your biggest weakness?"
+   ],
+   [
+    "B",
+    "I used to say yes to every task, so I sometimes missed deadlines."
+   ],
+   [
+    "A",
+    "Used to?"
+   ],
+   [
+    "B",
+    "Yes. Last year I started planning my week every Monday and saying no politely when my list was full. My deadlines have been fine since then."
+   ],
+   [
+    "A",
+    "Good. And why do you want to leave your current job?"
+   ],
+   [
+    "B",
+    "I've learned a lot there, but I'd like to work on bigger campaigns, and your company works with international brands."
+   ],
+   [
+    "A",
+    "Do you have any questions for us?"
+   ],
+   [
+    "B",
+    "Yes — what would success look like in this role after six months?"
+   ]
+  ]
+ },
+ {
+  "deck": "conv-b2-7",
+  "slide": 7,
+  "kind": "listening",
+  "situation": "The founder of a small coffee chain talks to business students.",
+  "listen_for": "Why didn't they advertise at first? What do staff learn?",
+  "speakers": {
+   "A": "Founder",
+   "B": "Student"
+  },
+  "voices": {
+   "A": "af",
+   "B": "am"
+  },
+  "lines": [
+   [
+    "A",
+    "When we opened our first coffee shop in Kostanay, we had no money for advertising."
+   ],
+   [
+    "A",
+    "So we asked ourselves: why would anyone remember us? Our answer was service. We learn every regular's name."
+   ],
+   [
+    "B",
+    "Just names?"
+   ],
+   [
+    "A",
+    "Names, and their usual order. People told their friends. Word of mouth did what adverts couldn't."
+   ],
+   [
+    "B",
+    "What about your logo?"
+   ],
+   [
+    "A",
+    "Simple: a steppe horizon in one colour. It looks good on a cup, a sign and an Instagram post."
+   ],
+   [
+    "B",
+    "What's the biggest mistake new brands make?"
+   ],
+   [
+    "A",
+    "Trying to please everyone. Know your target audience and speak only to them."
+   ]
+  ]
+ },
+ {
+  "deck": "conv-b2-8",
+  "slide": 8,
+  "kind": "listening",
+  "situation": "A start-up founder presents a new product.",
+  "listen_for": "What problem does he describe? What does LinguaLens do?",
+  "speakers": {
+   "A": "Presenter"
+  },
+  "voices": {
+   "A": "am"
+  },
+  "lines": [
+   [
+    "A",
+    "Good evening! Today I'm going to show you something that will change how you learn languages."
+   ],
+   [
+    "A",
+    "Every day, millions of people download a language app and stop after a week. Why? Because it's boring."
+   ],
+   [
+    "A",
+    "Let's move on to our answer: LinguaLens. Point your phone at anything — a menu, a street sign — and it teaches you the words in a 30-second game."
+   ],
+   [
+    "A",
+    "It's user-friendly: no sign-up, no typing. And it works offline."
+   ],
+   [
+    "A",
+    "And there's one more thing… it remembers which words you forget and brings them back exactly when you need them."
+   ],
+   [
+    "A",
+    "To sum up: learn from the world around you, in seconds a day. Thank you!"
+   ]
+  ]
+ },
+ {
+  "deck": "conv-b2-9",
+  "slide": 7,
+  "kind": "listening",
+  "situation": "Two colleagues talk after a misunderstanding.",
+  "listen_for": "What did Zhanna reply with? How did Pavel feel?",
+  "speakers": {
+   "A": "Zhanna",
+   "B": "Pavel"
+  },
+  "voices": {
+   "A": "af",
+   "B": "am"
+  },
+  "lines": [
+   [
+    "A",
+    "Why are you upset with me?"
+   ],
+   [
+    "B",
+    "I sent you my whole report and you just replied with a thumbs-up."
+   ],
+   [
+    "A",
+    "That means 'great, thank you'!"
+   ],
+   [
+    "B",
+    "For me it means 'OK, whatever'. It felt cold."
+   ],
+   [
+    "A",
+    "Interesting. My younger sister says the smiling face is passive-aggressive now."
+   ],
+   [
+    "B",
+    "See? Emojis aren't a language. Everyone reads them differently."
+   ],
+   [
+    "A",
+    "Fine. Next time I'll write: 'Thanks, Pavel, the report is excellent.'"
+   ],
+   [
+    "B",
+    "Perfect. You can add one emoji if you want."
+   ]
+  ]
+ },
+ {
+  "deck": "conv-b2-10",
+  "slide": 10,
+  "kind": "listening",
+  "situation": "A podcast host shares a habit tip.",
+  "listen_for": "Why do people usually fail? What is the tiny habit example?",
+  "speakers": {
+   "A": "Host"
+  },
+  "voices": {
+   "A": "af"
+  },
+  "lines": [
+   [
+    "A",
+    "Most people fail with new habits because they start too big. They say: I'll run five kilometres every day."
+   ],
+   [
+    "A",
+    "Here's a better idea: make it so small it feels silly. Put on your running shoes. That's it."
+   ],
+   [
+    "A",
+    "Then link it to a trigger you already have. After I make my morning tea, I put on my shoes."
+   ],
+   [
+    "A",
+    "Most days you'll go for a run anyway. And on bad days you still did the habit, so you don't break the chain."
+   ],
+   [
+    "A",
+    "After about two months, it becomes second nature. You won't need willpower any more."
+   ]
+  ]
  }
 ]
