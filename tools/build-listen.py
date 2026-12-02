@@ -20,7 +20,8 @@ SRC = sys.argv[1]
 SRC_EF = sys.argv[2] if len(sys.argv) > 2 else None   # MP3s of the English File "IF script" listenings (ef-b1-4b.mp3 …)
 EFBOOK = {'b-ef-a0': 'English File Beginner (A0)', 'b-ef-a1': 'English File Elementary (A1)', 'b-ef-a2': 'English File Pre-intermediate (A2)',
           'b-ef-b1': 'English File Intermediate (B1)', 'b-ef-b1p': 'English File Intermediate Plus (B1+)', 'b-ef-b2': 'English File Upper-intermediate (B2)',
-          'b-ef-c1': 'English File Advanced (C1)', 'b-ef-c1p': 'English File Advanced Plus (C1+)', 'b-gold-b2': 'Gold Experience (B2)'}
+          'b-ef-c1': 'English File Advanced (C1)', 'b-ef-c1p': 'English File Advanced Plus (C1+)', 'b-gold-b2': 'Gold Experience (B2)',
+          'b-ge-a1': 'IF General English A1', 'b-ge-a2': 'IF General English A2', 'b-ge-b1': 'IF General English B1', 'b-ge-b2': 'IF General English B2', 'b-ge-c1': 'IF General English C1', 'b-ge-c2': 'IF General English C2'}
 BASE = 'https://intellectfirst.com/listen/'
 BOOK = {'pet': ('PET', 'B1 Preliminary', 'Unit'), 'ket': ('KET', 'A2 Key', 'Unit')}
 OUT = os.path.join(ROOT, 'listen')
@@ -109,9 +110,10 @@ if SRC_EF:
         url = BASE + lid + '/'
         qrcode.make(url, image_factory=qrcode.image.svg.SvgPathImage, box_size=10, border=2).save(os.path.join(OUT, 'qr', lid + '.svg'))
         qs = [q.strip(' :;|•-') + '?' for q in _re.split(r'\?', x.get('listen_for', '')) if q.strip(' :;|•-')]
-        title = 'Listening · ' + (dk['unit'] + ' ' + dk['title'] if dk else x['deck'])
+        kind = 'Reading' if x.get('kind') == 'reading' else 'Listening'
+        title = kind + ' · ' + (dk['unit'] + ' ' + dk['title'] if dk else x['deck'])
         page = HEAD.replace('{t}', e(f'{bookt} · {title}')) + '<main>' + \
-            f'<div class="eyebrow">{e(bookt)} · {e(dk["unit"] if dk else "")}: {e(dk["title"] if dk else "")}</div><h1>Listening</h1><p class="sit">{e(x["situation"])}</p>' + \
+            f'<div class="eyebrow">{e(bookt)} · {e(dk["unit"] if dk else "")}: {e(dk["title"] if dk else "")}</div><h1>{kind}</h1><p class="sit">{e(x["situation"])}</p>' + \
             '<div class="card player"><audio id="au" preload="metadata" src="/listen/audio/' + lid + '.mp3"></audio>' + \
             '<div class="row"><button class="play" id="pl" aria-label="Play">▶</button><div class="bar" id="bar"><i></i></div><span class="time" id="tm">0:00</span></div>' + \
             '<div class="row"><button id="back">⟲ 5 s</button><span style="color:#56637a;font-size:15px">Speed</span><button data-r="0.75">0.75×</button><button data-r="1" class="on">1×</button><button data-r="1.15">1.15×</button></div></div>' + \
@@ -120,8 +122,8 @@ if SRC_EF:
             '<footer>IF Academy · Kostanay · original IF listening, voices by ElevenLabs</footer></main>' + PLAYER_JS + '</body></html>'
         os.makedirs(os.path.join(OUT, lid), exist_ok=True)
         open(os.path.join(OUT, lid, 'index.html'), 'w').write(page)
-        index[lid] = {'book': dk['book'] if dk else '', 'deck': x['deck'], 'slide': x['slide'], 'unit': dk['unit'] if dk else '', 'title': (dk['title'] if dk else '') + ' · listening', 'url': url}
-        items.append(('ef:' + (dk['book'] if dk else ''), dk['unit'] if dk else '', lid, dk['title'] if dk else '', ''))
+        index[lid] = {'book': dk['book'] if dk else '', 'deck': x['deck'], 'slide': x['slide'], 'unit': dk['unit'] if dk else '', 'title': (dk['title'] if dk else '') + ' · ' + kind.lower(), 'url': url}
+        items.append(('ef:' + (dk['book'] if dk else ''), dk['unit'] if dk else '', lid, (dk['title'] if dk else '') + (' · reading' if kind == 'Reading' else ''), ''))
 
 # all listenings, printable (QR sheet for worksheets and the classroom wall)
 body = HEAD.replace('{t}', 'IF Academy · listening') + '<main style="max-width:1000px"><div class="eyebrow">IF Academy · original courses</div><h1>Listening</h1>' + \
