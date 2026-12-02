@@ -170,6 +170,7 @@
     var ifa = $('[data-nav=ifadmin]'); if (ifa) ifa.hidden = true;   // merged into Admin
     $('[data-nav=classroom]').hidden = !role();
     $('[data-nav=assistant]').hidden = !role();
+    var otn = $('[data-nav=teachers]'); if (otn) otn.hidden = !role();
     var lv = $('[data-nav=live]'); if (lv) { lv.hidden = !role(); lv.href = staff() ? '/live/host/' : '/live/'; }
   }
   function setNav(k) { document.querySelectorAll('.nav a').forEach(function (a) { a.classList.toggle('on', a.dataset.nav === k); }); var mo = document.getElementById('navMore'); if (mo) { mo.open = false; mo.classList.toggle('on', !!mo.querySelector('a.on')); } }
@@ -466,8 +467,8 @@
     var e = $('#proEdit'); if (!e) return;
     e.onclick = function () {
       var p = ME.profile;
-      modal('<h2>Professional profile</h2><form id="pf" novalidate>' + PRO.map(function (f) { return '<label class="f">' + f[1] + '</label><textarea class="inp" name="' + f[0] + '" rows="3" placeholder="' + esc(f[2]) + '">' + esc(p[f[0]] || '') + '</textarea>'; }).join('') + '<button class="btn" type="submit" style="margin-top:14px">Save</button></form>');
-      $('#pf').onsubmit = async function (ev) { ev.preventDefault(); var body = {}; new FormData(ev.target).forEach(function (v, k) { body[k] = v; }); try { await api('profile', { method: 'PUT', body: body }); await loadMe(); closeModal(); toast('Professional profile saved'); route(); } catch (x) { toast('Could not save. Try again.'); } };
+      modal('<h2>Professional profile</h2><form id="pf" novalidate>' + PRO.map(function (f) { return '<label class="f">' + f[1] + '</label><textarea class="inp" name="' + f[0] + '" rows="3" placeholder="' + esc(f[2]) + '">' + esc(p[f[0]] || '') + '</textarea>'; }).join('') + '<div class="box" style="margin-top:14px"><label style="display:flex;gap:10px;align-items:center;font-weight:600"><input type="checkbox" name="online"' + (p.online ? ' checked' : '') + '> I teach online (students can choose me)</label><label class="f">Online levels / courses</label><input class="inp" name="onlineLevels" value="' + esc(p.onlineLevels || '') + '" placeholder="e.g. A2–C1 · IELTS · Business English"><label class="f">One line for students</label><input class="inp" name="onlineIntro" value="' + esc(p.onlineIntro || '') + '" placeholder="e.g. Speaking-first lessons for busy adults"><p class="small">Students see your professional profile and photo, never your phone or email.</p></div>' + '<button class="btn" type="submit" style="margin-top:14px">Save</button></form>');
+      $('#pf').onsubmit = async function (ev) { ev.preventDefault(); var body = {}; new FormData(ev.target).forEach(function (v, k) { body[k] = v; }); body.online = !!ev.target.online.checked; try { await api('profile', { method: 'PUT', body: body }); await loadMe(); closeModal(); toast('Professional profile saved'); route(); } catch (x) { toast('Could not save. Try again.'); } };
     };
     $('#certAdd').onclick = function () {
       modal('<h2>Add a certificate</h2><form id="cf2" novalidate><label class="f">Certificate or training</label><input class="inp" name="title" placeholder="e.g. CELTA, TKT Module 1, IELTS Examiner training"><div class="grid2"><div><label class="f">Issued by</label><input class="inp" name="issuer" placeholder="e.g. Cambridge English"></div><div><label class="f">Year</label><input class="inp" name="year" inputmode="numeric" placeholder="2024"></div></div>' +
@@ -484,6 +485,32 @@
       };
     };
     view.querySelectorAll('[data-cdel]').forEach(function (b) { b.onclick = async function () { if (!(await ask('Remove this certificate?'))) return; await api('cert/' + b.dataset.cdel, { method: 'DELETE' }); await loadMe(); route(); }; });
+  }
+  /* Online teachers (director, 3 Dec 2026): students and new clients see the teachers who teach online and choose one;
+     the director and the manager are told in the bot and arrange the lessons. No phone numbers or emails on either side. */
+  async function vTeachers(open) {
+    setNav('teachers'); if (!USER) return go('#/login'); if (!role()) return go('#/activate');
+    view.innerHTML = '<p style="margin-top:30px"><span class="spin"></span></p>';
+    var d; try { d = await api('online-teachers'); } catch (e) { view.innerHTML = '<div class="empty" style="margin-top:30px">Could not load the teachers. Try again.</div>'; return; }
+    var T = d.teachers || [], mine = d.mine;
+    var ph = function (t, size) { return '<span class="avatar ' + (size || '') + '">' + (t.photo ? '<img src="/api/school/online-teachers/photo/' + t.uid + '?v=' + t.photo + '" alt="" onerror="this.remove()">' : '') + esc(initials(t.name)) + '</span>'; };
+    var show = function (t) {
+      var PF = [['education', 'Qualifications & education'], ['experience', 'Teaching experience'], ['skillsHard', 'Skills'], ['skillsSoft', 'Strengths'], ['hobbies', 'Interests']];
+      // the profile pops up over the list, like the staff profiles on the homepage (director, 3 Dec 2026)
+      modal('<div class="tpop"><div class="tpop-h">' + ph(t) + '<div><div class="eyebrow">Online teacher' + (t.levels ? ' · ' + esc(t.levels) : '') + '</div><h2>' + esc(t.name) + '</h2>' + (t.intro ? '<p class="small">' + esc(t.intro) + '</p>' : '') + '</div></div>' +
+        '<div>' + (t.about ? '<h3>About</h3><p>' + lines(t.about) + '</p>' : '') + PF.map(function (f) { return t[f[0]] ? '<h3 style="margin-top:14px">' + f[1] + '</h3><p>' + lines(t[f[0]]) + '</p>' : ''; }).join('') +
+        (t.certs.length ? '<h3 style="margin-top:14px">Certificates</h3><ul class="certs">' + t.certs.map(function (c) { return '<li><div><b>' + esc(c.title) + '</b><span class="small">' + esc([c.issuer, c.year].filter(Boolean).join(' · ')) + '</span></div></li>'; }).join('') + '</ul>' : '') + '</div>' +
+        '<div class="box"><h3>' + (mine && mine.uid === t.uid ? 'Your teacher' : 'Study with ' + esc(t.name.split(' ')[0])) + '</h3>' +
+        (mine && mine.uid === t.uid ? '<p class="small">You chose ' + esc(t.name) + '. IF Academy will contact you to arrange your first online lesson.</p>' :
+          '<form id="chf" novalidate><label class="f">Good days and times for you</label><input class="inp" name="times" placeholder="e.g. Mon and Wed after 18:00"><label class="f">Your goal (optional)</label><textarea class="inp" name="note" rows="3" placeholder="e.g. speaking for work, IELTS 7.0"></textarea><button class="btn" type="submit" style="margin-top:12px">Choose ' + esc(t.name.split(' ')[0]) + '</button></form><p class="small" style="margin-top:10px">Lessons are in IF Classroom: video, slides and chat on one page. IF Academy confirms the time and the price with you.</p>') + '</div></div>');
+      var f = $('#chf'); if (f) f.onsubmit = async function (ev) { ev.preventDefault(); var fd = new FormData(f); try { await api('online-teachers/choose', { method: 'POST', body: { teacher: t.uid, times: fd.get('times'), note: fd.get('note') } }); await loadMe(); closeModal(); toast('Sent. IF Academy will contact you soon.'); go('#/teachers'); vTeachers(); } catch (x) { toast('Could not send. Try again.'); } };
+    };
+    view.innerHTML = '<div class="hero"><div class="eyebrow">IF Academy online</div><h1>Choose your teacher</h1><p class="lead">Online lessons with video, slides and chat in IF Classroom. Open a profile and choose who you would like to study with.</p></div>' +
+      (mine ? '<div class="banner">You chose <b>' + esc(mine.name) + '</b>. IF Academy will contact you to arrange your lessons. You can choose another teacher at any time.</div>' : '') +
+      (T.length ? '<div class="tgrid">' + T.map(function (x) { return '<a class="tcardp" href="#/teachers/' + x.uid + '" data-t="' + esc(x.uid) + '">' + ph(x) + '<b>' + esc(x.name) + '</b>' + (x.levels ? '<small>' + esc(x.levels) + '</small>' : '') + (x.intro ? '<p>' + esc(x.intro) + '</p>' : '') + (mine && mine.uid === x.uid ? '<span class="chip2 ok">Your choice</span>' : '<span class="linkbtn">View profile →</span>') + '</a>'; }).join('') + '</div>'
+        : '<div class="empty" style="margin-top:20px">Online teachers will appear here soon.</div>');
+    document.querySelectorAll('.tcardp[data-t]').forEach(function (c) { c.onclick = function (ev) { ev.preventDefault(); show(T.filter(function (x) { return x.uid === c.dataset.t; })[0]); }; });
+    var t0 = open && T.filter(function (x) { return x.uid === open; })[0]; if (t0) show(t0);   // a shared link opens that profile
   }
   async function vTeacher(uid) {
     setNav('admin'); if (!staff()) return go('#/');
@@ -615,6 +642,7 @@
     h += '<section class="section cols">';
     if (r === 'student' || r === 'guest') {
       h += goalBox(p);
+      h += '<div class="box"><h3>Online lessons</h3><p class="small" style="margin-bottom:12px">' + (p.teacherChoice ? 'You chose <b>' + esc(p.teacherChoice.name) + '</b> on ' + esc(String(p.teacherChoice.at).slice(8, 10) + '.' + String(p.teacherChoice.at).slice(5, 7)) + '. IF Academy will contact you to set up your first lesson.' : 'Study with IF Academy online: see our teachers\' profiles and choose who you would like to work with.') + '</p><a class="btn sm" href="#/teachers">' + (p.teacherChoice ? 'See teachers' : 'Choose a teacher') + '</a></div>';
       h += articleBox(p);
       h += '<div class="box"><h3>' + (p.track === 'parent' ? 'My child\'s study report' : 'My study report') + '</h3><p class="small" style="margin-bottom:12px">Time in the IF App, what was finished and progress by course. IF Academy and your teachers can see this report too, and the school can share it with your parents. <a href="/privacy/">Privacy</a></p><a class="btn sm" href="#/activity/me">Open the report</a></div>';
       if (r === 'student' || st) h += classBox(ME.classes);
@@ -952,7 +980,7 @@
       var h = '<div class="row" style="margin-top:18px"><a class="btn ghost sm" href="javascript:history.back()">← Back</a></div>' +
         '<section class="prof">' + avatar(s.uid, s.first + ' ' + s.last, p && p.photo) + '<div><div class="eyebrow">Student · ' + esc((s.classes || []).join(', ')) + '</div><h1>' + esc(s.first + ' ' + s.last) + '</h1>' +
         '<div class="chips">' + statusChip(s.status) + (p ? '<span class="chip2 ok">Registered</span>' : '<span class="chip2 mute">Not registered</span>') + (s.level ? '<span class="chip2">Level ' + esc(s.level) + '</span>' : '') + (s.appLevel ? '<span class="chip2">App level ' + esc(s.appLevel) + '</span>' : '') + (p && p.goals ? '<span class="chip2">Goal: ' + esc(p.goals) + '</span>' : '') + '</div></div></section>' +
-        '<section class="section cols"><div class="box"><h3>Contact</h3><dl class="kv"><dt>Phone</dt><dd>' + esc(s.phone || '–') + '</dd><dt>Parent</dt><dd>' + esc(s.parent || '–') + '</dd><dt>Parent phone</dt><dd>' + esc(s.parentPhone || '–') + '</dd><dt>Email</dt><dd>' + esc((p && p.email) || s.email || '–') + '</dd><dt>Birthday</dt><dd>' + esc(s.birth || '–') + '</dd></dl>' + (p && p.about ? '<p style="margin-top:10px" class="small">' + esc(p.about) + '</p>' : '') + '</div>' +
+        '<section class="section cols">' + (v.contactsHidden ? '<div class="box"><h3>Contact</h3><p class="small">Teachers do not see students\' contacts. Write to the student in IF Classroom chat, or ask the manager.</p></div>' : '<div class="box"><h3>Contact</h3><dl class="kv"><dt>Phone</dt><dd>' + esc(s.phone || '–') + '</dd><dt>Parent</dt><dd>' + esc(s.parent || '–') + '</dd><dt>Parent phone</dt><dd>' + esc(s.parentPhone || '–') + '</dd><dt>Email</dt><dd>' + esc((p && p.email) || s.email || '–') + '</dd><dt>Birthday</dt><dd>' + esc(s.birth || '–') + '</dd></dl>' + (p && p.about ? '<p style="margin-top:10px" class="small">' + esc(p.about) + '</p>' : '') + '</div>') +
         '<div class="box"><h3>Test results</h3>' + testsTable(s.tests) + '</div>' + attBox(v.attendance) + ieltsBox(v.ielts) +
         '<div class="box" style="grid-column:1/-1"><h3>IF App activity</h3>' + (s.uid && window.IFActView ? IFActView.html(v.activity, 'en') + '<p style="margin-top:14px"><button class="btn ghost sm" id="actShare">Copy the report link for parents</button> <span class="small">A private page in Russian, Kazakh and English, with no sign-in. The link works for 90 days.</span></p>' : '<p class="small">This student has no account yet, so there is nothing to show. Activity is recorded once they sign in to the IF App.</p>') + '</div>' +
         '<div class="box"><h3>Teacher comments</h3><div id="cm">' + ((s.comments || []).slice().reverse().map(function (c) { return '<div class="comment">' + esc(c.text) + '<small>' + esc(c.by) + ' · ' + when(c.at) + '</small></div>'; }).join('') || '<p class="small">No comments yet.</p>') + '</div>' +
@@ -2910,6 +2938,7 @@
         case 'results': return vResults();
         case 'feedback': return vFeedback();
         case 'teacher': return vTeacher(parts[1]);
+        case 'teachers': return vTeachers(parts[1]);
         default: return go('#/');
       }
     } catch (e) { console.error(e); view.innerHTML = '<div class="empty" style="margin-top:30px">Something went wrong loading this page. <a href="#/">Back</a></div>'; }

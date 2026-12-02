@@ -485,3 +485,17 @@ header.top .nav a,header.top .nav summary{white-space:nowrap}
 .tabs2.sub{margin:6px 0 14px}
 .tabs2.sub a{font-size:13.5px;padding:6px 12px;background:transparent}
 .tabs2.sub a.on{background:var(--navy-2,#203650);border-color:var(--navy-2,#203650)}
+/* online teachers (3 Dec 2026) */
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:18px}
+.tcardp{display:flex;flex-direction:column;gap:6px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px;color:inherit;text-decoration:none}
+.tcardp:hover{border-color:var(--navy)}
+.tcardp b{font-size:18px;margin-top:6px}
+.tcardp small{color:var(--muted)}
+.tcardp p{font-size:14.5px;margin:2px 0 6px;color:#33415c}
+.tcardp .linkbtn,.tcardp .chip2{margin-top:auto;align-self:flex-start}
+.tcardp .avatar{width:72px;height:72px;font-size:24px}
+.tpop-h{display:flex;gap:16px;align-items:center;margin-bottom:16px}
+.tpop-h .avatar{width:84px;height:84px;font-size:28px;flex:none}
+.tpop-h h2{margin:2px 0}
+.tpop h3{font-size:17px;margin:12px 0 4px}
+.tpop .box{margin-top:16px}
