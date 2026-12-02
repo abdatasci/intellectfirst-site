@@ -25,6 +25,16 @@ export async function waSend(phone, text) {
   const n = waNumber(phone); if (!n) throw new Error('bad phone');
   return call('sendMessage', { chatId: `${n}@c.us`, message: String(text).slice(0, 4000) });
 }
+/** A file (e.g. a PDF receipt) with a caption, uploaded to Green API's sendFileByUpload. */
+export async function waSendFile(phone, bytes, fileName, caption = '') {
+  const n = waNumber(phone); if (!n) throw new Error('bad phone');
+  const c = cfg(), f = new FormData();
+  f.append('chatId', `${n}@c.us`); f.append('fileName', fileName); if (caption) f.append('caption', String(caption).slice(0, 1000));
+  f.append('file', new Blob([bytes], { type: 'application/pdf' }), fileName);
+  const r = await fetch(`${c.url}/waInstance${c.id}/sendFileByUpload/${c.token}`, { method: 'POST', body: f });
+  if (!r.ok) throw new Error(`WhatsApp sendFileByUpload ${r.status}: ${(await r.text()).slice(0, 160)}`);
+  return r.json().catch(() => null);
+}
 export async function waState() {
   if (!waReady()) return { ready: false };
   try { const s = await call('getStateInstance'); return { ready: true, state: s?.stateInstance || 'unknown' }; }
