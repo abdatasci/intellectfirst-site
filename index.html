@@ -2321,7 +2321,7 @@ const L=k=>{try{const l=document.documentElement.lang||'en';return (window.I18N&
 box.innerHTML='<a href="/me/" class="nav-reg" data-i18n="nav_account">'+(L('nav_account')||'My account')+'</a>';
 fetch('/api/school/me',{credentials:'same-origin'}).then(r=>r.ok?r.json():null).then(d=>{const r=d&&d.profile&&d.profile.role;
 if(r==='teacher'||r==='admin'){const c=document.createElement('a');c.href='/me/#/classroom';c.className='nav-signin';c.setAttribute('data-i18n','nav_classroom');c.textContent='IF Classroom';box.prepend(c)}
-if(r==='admin'){const a=document.createElement('a');a.href='/me/#/admin';a.className='nav-signin';a.setAttribute('data-i18n','nav_admin');a.textContent=L('nav_admin')||'Admin panel';box.prepend(a)}}).catch(()=>{});})();
+/* director, 3 Dec 2026: no Admin panel link on the landing page; admins find Admin on their own page (My account) */}).catch(()=>{});})();
 </script>
 <script>
 (()=>{const w=document.getElementById('chatWrap');if(!w)return;const b=document.getElementById('chatBtn');
