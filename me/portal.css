@@ -499,3 +499,30 @@ header.top .nav a,header.top .nav summary{white-space:nowrap}
 .tpop-h h2{margin:2px 0}
 .tpop h3{font-size:17px;margin:12px 0 4px}
 .tpop .box{margin-top:16px}
+/* IF Classroom navigation (director, 3 Dec 2026): two views switched in place, dropdowns, 3D cards */
+.seg3d{position:sticky;top:76px;z-index:20;display:flex;gap:6px;padding:6px;margin:18px 0 6px;background:linear-gradient(#fff,#F4F2EC);border:1px solid var(--line);border-radius:16px;box-shadow:0 1px 0 #fff inset,0 12px 26px -18px rgba(11,25,48,.45);max-width:560px}
+.seg3d button{flex:1;border:0;background:transparent;border-radius:12px;padding:14px 18px;font:700 17px/1 var(--sans,inherit);color:var(--navy-2,#203650);cursor:pointer;transition:transform .15s,box-shadow .15s,background .15s}
+.seg3d button small{font-weight:600;opacity:.6;margin-left:4px;font-size:13px}
+.seg3d button.on{background:linear-gradient(#18294A,#0B1930);color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 8px 16px -8px rgba(11,25,48,.7),0 2px 0 #C8A55B;transform:translateY(-1px)}
+.seg3d button:not(.on):hover{background:#fff;box-shadow:0 6px 14px -10px rgba(11,25,48,.5)}
+.libbar{position:sticky;top:150px;z-index:15;display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:12px;margin:20px 0 6px;padding:14px;background:rgba(250,249,245,.94);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:16px;box-shadow:0 14px 30px -24px rgba(11,25,48,.6)}
+.dd{display:flex;flex-direction:column;gap:6px;margin:0}
+.dd span{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#9A7B3C}
+.dd select,.dd input{appearance:none;-webkit-appearance:none;width:100%;font:600 17px/1.2 inherit;color:var(--navy);padding:14px 44px 14px 16px;border:1px solid #D9D4C7;border-radius:12px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%230B1930' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 16px center;box-shadow:0 1px 0 #fff inset,0 4px 10px -8px rgba(11,25,48,.5);cursor:pointer}
+.dd input{background-image:none;padding-right:16px;cursor:text;font-weight:500}
+.dd select:focus,.dd input:focus{outline:2px solid #C8A55B;outline-offset:1px}
+.libhead{display:flex;gap:26px;align-items:center;margin:22px 0 18px}
+.libhead h2{margin:4px 0 4px}
+.cover3d{flex:none;position:relative;width:112px;height:150px;border-radius:4px 10px 10px 4px;padding:16px 12px 12px 18px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(135deg,#203650,#0B1930);transform:perspective(600px) rotateY(-18deg);transform-origin:left;box-shadow:14px 14px 24px -12px rgba(11,25,48,.6),inset 6px 0 0 rgba(255,255,255,.08);transition:transform .3s}
+.cover3d:hover{transform:perspective(600px) rotateY(-4deg)}
+.cover3d i{position:absolute;left:0;top:0;bottom:0;width:7px;background:linear-gradient(90deg,rgba(0,0,0,.35),rgba(255,255,255,.12));border-radius:4px 0 0 4px}
+.cover3d b{font-family:var(--serif,Georgia);font-size:15px;line-height:1.15}
+.cover3d small{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:#C8A55B}
+.cover3d.g1{background:linear-gradient(135deg,#7A2E2E,#4B1717)}.cover3d.g2{background:linear-gradient(135deg,#2E5E4E,#183A2F)}.cover3d.g3{background:linear-gradient(135deg,#4B3F7A,#2A2350)}.cover3d.g4{background:linear-gradient(135deg,#8A6A2E,#5A4217)}.cover3d.g5{background:linear-gradient(135deg,#3C4A5C,#1E2733)}
+#seglib .deck,#segcls .deck{transition:transform .18s ease,box-shadow .18s ease;transform-style:preserve-3d;box-shadow:0 1px 0 #fff inset,0 6px 14px -12px rgba(11,25,48,.5)}
+#seglib .deck:hover,#segcls .deck:hover{box-shadow:0 18px 30px -18px rgba(11,25,48,.55);border-color:#C8A55B}
+.pin summary{padding:18px 20px}.pin-h b{font-size:18px}
+@media (max-width:720px){.libbar{grid-template-columns:1fr;top:118px;padding:10px;gap:8px}.seg3d{top:64px}.seg3d button{font-size:15.5px;padding:12px}.libhead{gap:16px}.cover3d{width:84px;height:112px}}
+/* bigger top menu (3 Dec 2026) */
+@media (min-width:721px){.nav a,.nav-more summary{font-size:16.5px;padding:10px 15px}.nav-more-menu a{font-size:16px;padding:11px 16px}}
+@media (max-width:720px){.libbar{position:static}.cover3d small{display:none}.nav a,.nav-more summary{font-size:15.5px}}

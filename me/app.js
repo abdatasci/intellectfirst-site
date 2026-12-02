@@ -467,8 +467,8 @@
     var e = $('#proEdit'); if (!e) return;
     e.onclick = function () {
       var p = ME.profile;
-      modal('<h2>Professional profile</h2><form id="pf" novalidate>' + PRO.map(function (f) { return '<label class="f">' + f[1] + '</label><textarea class="inp" name="' + f[0] + '" rows="3" placeholder="' + esc(f[2]) + '">' + esc(p[f[0]] || '') + '</textarea>'; }).join('') + '<div class="box" style="margin-top:14px"><label style="display:flex;gap:10px;align-items:center;font-weight:600"><input type="checkbox" name="online"' + (p.online ? ' checked' : '') + '> I teach online (students can choose me)</label><label class="f">Online levels / courses</label><input class="inp" name="onlineLevels" value="' + esc(p.onlineLevels || '') + '" placeholder="e.g. A2–C1 · IELTS · Business English"><label class="f">One line for students</label><input class="inp" name="onlineIntro" value="' + esc(p.onlineIntro || '') + '" placeholder="e.g. Speaking-first lessons for busy adults"><p class="small">Students see your professional profile and photo, never your phone or email.</p></div>' + '<button class="btn" type="submit" style="margin-top:14px">Save</button></form>');
-      $('#pf').onsubmit = async function (ev) { ev.preventDefault(); var body = {}; new FormData(ev.target).forEach(function (v, k) { body[k] = v; }); body.online = !!ev.target.online.checked; try { await api('profile', { method: 'PUT', body: body }); await loadMe(); closeModal(); toast('Professional profile saved'); route(); } catch (x) { toast('Could not save. Try again.'); } };
+      modal('<h2>Professional profile</h2><form id="pf" novalidate>' + PRO.map(function (f) { return '<label class="f">' + f[1] + '</label><textarea class="inp" name="' + f[0] + '" rows="3" placeholder="' + esc(f[2]) + '">' + esc(p[f[0]] || '') + '</textarea>'; }).join('') + '<div class="box" style="margin-top:14px"><label class="f">Where I teach</label><select class="inp" name="teachMode">' + [['offline', 'I teach offline (at the school)'], ['online', 'I teach online'], ['both', 'Both: online and offline']].map(function (o) { var cur = p.teachMode || (p.online ? 'online' : 'offline'); return '<option value="' + o[0] + '"' + (cur === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select><p class="small">Online or both: students can see your profile and choose you for online lessons.</p><label class="f">Online levels / courses</label><input class="inp" name="onlineLevels" value="' + esc(p.onlineLevels || '') + '" placeholder="e.g. A2–C1 · IELTS · Business English"><label class="f">One line for students</label><input class="inp" name="onlineIntro" value="' + esc(p.onlineIntro || '') + '" placeholder="e.g. Speaking-first lessons for busy adults"><p class="small">Students see your professional profile and photo, never your phone or email.</p></div>' + '<button class="btn" type="submit" style="margin-top:14px">Save</button></form>');
+      $('#pf').onsubmit = async function (ev) { ev.preventDefault(); var body = {}; new FormData(ev.target).forEach(function (v, k) { body[k] = v; }); body.online = body.teachMode !== 'offline'; try { await api('profile', { method: 'PUT', body: body }); await loadMe(); closeModal(); toast('Professional profile saved'); route(); } catch (x) { toast('Could not save. Try again.'); } };
     };
     $('#certAdd').onclick = function () {
       modal('<h2>Add a certificate</h2><form id="cf2" novalidate><label class="f">Certificate or training</label><input class="inp" name="title" placeholder="e.g. CELTA, TKT Module 1, IELTS Examiner training"><div class="grid2"><div><label class="f">Issued by</label><input class="inp" name="issuer" placeholder="e.g. Cambridge English"></div><div><label class="f">Year</label><input class="inp" name="year" inputmode="numeric" placeholder="2024"></div></div>' +
@@ -507,7 +507,7 @@
     };
     view.innerHTML = '<div class="hero"><div class="eyebrow">IF Academy online</div><h1>Choose your teacher</h1><p class="lead">Online lessons with video, slides and chat in IF Classroom. Open a profile and choose who you would like to study with.</p></div>' +
       (mine ? '<div class="banner">You chose <b>' + esc(mine.name) + '</b>. IF Academy will contact you to arrange your lessons. You can choose another teacher at any time.</div>' : '') +
-      (T.length ? '<div class="tgrid">' + T.map(function (x) { return '<a class="tcardp" href="#/teachers/' + x.uid + '" data-t="' + esc(x.uid) + '">' + ph(x) + '<b>' + esc(x.name) + '</b>' + (x.levels ? '<small>' + esc(x.levels) + '</small>' : '') + (x.intro ? '<p>' + esc(x.intro) + '</p>' : '') + (mine && mine.uid === x.uid ? '<span class="chip2 ok">Your choice</span>' : '<span class="linkbtn">View profile →</span>') + '</a>'; }).join('') + '</div>'
+      (T.length ? '<div class="tgrid">' + T.map(function (x) { return '<a class="tcardp" href="#/teachers/' + x.uid + '" data-t="' + esc(x.uid) + '">' + ph(x) + '<b>' + esc(x.name) + '</b>' + '<small>' + (x.mode === 'both' ? 'Online · also at the school' : 'Online') + (x.levels ? ' · ' + esc(x.levels) : '') + '</small>' + (x.intro ? '<p>' + esc(x.intro) + '</p>' : '') + (mine && mine.uid === x.uid ? '<span class="chip2 ok">Your choice</span>' : '<span class="linkbtn">View profile →</span>') + '</a>'; }).join('') + '</div>'
         : '<div class="empty" style="margin-top:20px">Online teachers will appear here soon.</div>');
     document.querySelectorAll('.tcardp[data-t]').forEach(function (c) { c.onclick = function (ev) { ev.preventDefault(); show(T.filter(function (x) { return x.uid === c.dataset.t; })[0]); }; });
     var t0 = open && T.filter(function (x) { return x.uid === open; })[0]; if (t0) show(t0);   // a shared link opens that profile
@@ -1087,6 +1087,11 @@
       var b = (c.deckBook && byBook[c.deckBook]) ? c.deckBook : (c.bookId && byBook[c.bookId]) ? c.bookId : (!staff() && mineBooks.filter(function (x) { return byBook[x]; })[0]) || '';
       return { c: c, book: b, list: b ? byBook[b] : [], taught: c.taught || {} };
     });
+    /* Director, 3 Dec 2026: "the page loads and scrolls me back to the top … a dropdown menu would be better". Two views
+       (classes, library) switched in place; the library is picked from two dropdowns and redrawn without a page load. */
+    var seg = (tab && tab !== 'classes') || lsGet('ifc:seg') === 'lib' ? 'lib' : 'cls';
+    h += '<div class="seg3d" id="seg"><button type="button" data-seg="cls" class="' + (seg === 'cls' ? 'on' : '') + '">' + (staff() ? 'Your classes' : 'Your course') + ' <small>' + cl.length + '</small></button><button type="button" data-seg="lib" class="' + (seg === 'lib' ? 'on' : '') + '">Library <small>' + idx.decks.length + '</small></button></div>';
+    h += '<div id="segcls"' + (seg === 'cls' ? '' : ' hidden') + '>';
     h += '<h3 style="margin:24px 0 4px">' + (staff() ? 'Your classes' : 'Your course') + '</h3><p class="small">' + (staff() ? 'Each class shows its own book. Lessons you present to a class are ticked ✓ for you and for the students.' : 'The book your class uses. ✓ = done in class.') + '</p>';
     h += pinned.length ? '<div class="pins">' + pinned.map(function (p) {
       var done = p.list.filter(function (d) { return p.taught[d.id]; }).length, next = p.list.filter(function (d) { return !p.taught[d.id]; })[0];
@@ -1100,27 +1105,48 @@
         (p.list.length ? '<div class="decks">' + p.list.map(function (d) { var t = p.taught[d.id]; return '<a class="deck' + (t ? ' done' : '') + '" href="#/present/' + d.id + '/' + esc(p.c.id) + '"><b>' + (t ? '✓' : esc(d.unit)) + '</b><span>' + (t ? esc(d.unit) + ' · ' : '') + esc(d.title) + '</span><small>' + (t ? 'Done ' + esc(t.slice(8) + '.' + t.slice(5, 7)) : d.slides + ' slides') + '</small></a>'; }).join('') + '</div>' : '<div class="empty">Open any lesson from the library while teaching this class and its book is pinned here.</div>') +
         '</div></details>';
     }).join('') + '</div>' : '<div class="empty">' + (staff() ? 'No classes are linked to your account yet.' : 'Your class is not linked yet. Ask the school to check your phone number.') + '</div>';
-    // the library: grouped by kind of course, with a search across every lesson
+    h += '</div>';
+    // the library: two dropdowns (kind of course, book) and a search; changing them redraws only the lesson grid
     var GROUPS = [['IF Coursebook', /^b-(ge-|teens-a2$)/], ['English File', /^b-ef-/], ['Teens & Young Learners', /^b-(teens-b|gold-|flyers)/], ['Exams', /^b-(ket|pet|ielts)$/], ['Speaking & Conversation', /^b-(eslb-|speak-)/], ['Grammar & Business', /^b-(giu|wl)$/]];
     var groupOf = function (b) { for (var g = 0; g < GROUPS.length; g++) if (GROUPS[g][1].test(b)) return g; return GROUPS.length - 1; };
     var ids = Object.keys(byBook).sort(function (a, b) { return (BOOKS_ORDER.indexOf(a) + 99) % 99 - (BOOKS_ORDER.indexOf(b) + 99) % 99; });
-    tab = tab && byBook[tab] ? tab : (lsGet('ifc:book') && byBook[lsGet('ifc:book')] ? lsGet('ifc:book') : ids[0]);
-    var gOn = groupOf(tab || '');
-    h += '<h3 style="margin:34px 0 4px">Library</h3><p class="small">' + idx.decks.length + ' lessons. Slides open here and are not downloadable.</p>' +
-      '<input class="inp" id="libq" type="search" placeholder="Search every lesson: book, unit or title" style="max-width:520px;margin:10px 0 4px"><div id="libr"></div>' +
-      '<div id="libb"><div class="tabs2 grp">' + GROUPS.map(function (g, n) { return ids.some(function (b) { return groupOf(b) === n; }) ? '<a href="#/classroom/' + ids.filter(function (b) { return groupOf(b) === n; })[0] + '" class="' + (n === gOn ? 'on' : '') + '">' + esc(g[0]) + '</a>' : ''; }).join('') + '</div>' +
-      '<div class="tabs2 sub">' + ids.filter(function (b) { return groupOf(b) === gOn; }).map(function (b) { return '<a href="#/classroom/' + b + '" class="' + (b === tab ? 'on' : '') + '">' + esc(bname(b)) + ' <small>' + byBook[b].length + '</small></a>'; }).join('') + '</div>' +
-      (staff() && tab && COURSEBOOKS[tab] ? '<div class="row" style="margin:12px 0 4px;gap:8px;flex-wrap:wrap"><a class="btn sm" target="_blank" rel="noopener" href="/a/coursebook/?c=' + tab.slice(2) + '">📘 Online coursebook ↗</a><button class="btn ghost sm" id="cbpdf" data-c="' + tab.slice(2) + '">⬇ Printable PDF</button><a class="btn ghost sm" target="_blank" rel="noopener" href="/a/block-quest/?course=' + tab.slice(2) + '">⛏️ Block Quest</a><a class="btn ghost sm" target="_blank" rel="noopener" href="/live/host/?bank=v-' + tab.slice(2) + '">🎮 IF Live</a></div>' : '') +
-      (tab ? '<div class="decks">' + byBook[tab].map(function (d) { return '<a class="deck" href="#/present/' + d.id + '"><b>' + esc(d.unit) + '</b><span>' + esc(d.title) + '</span><small>' + d.slides + ' slides</small></a>'; }).join('') + '</div>' : '') + '</div>';
-    if (tab) lsSet('ifc:book', tab);
+    var book = tab && byBook[tab] ? tab : (lsGet('ifc:book') && byBook[lsGet('ifc:book')] ? lsGet('ifc:book') : ids[0]);
+    var booksIn = function (g) { return ids.filter(function (b) { return groupOf(b) === g; }); };
+    h += '<div id="seglib"' + (seg === 'lib' ? '' : ' hidden') + '><div class="libbar">' +
+      '<label class="dd"><span>Course type</span><select id="libg">' + GROUPS.map(function (g, n) { return booksIn(n).length ? '<option value="' + n + '">' + esc(g[0]) + ' (' + booksIn(n).length + ')</option>' : ''; }).join('') + '</select></label>' +
+      '<label class="dd"><span>Book</span><select id="libk"></select></label>' +
+      '<label class="dd q"><span>Search</span><input id="libq" type="search" placeholder="Book, unit or title"></label></div>' +
+      '<div id="libd"></div></div>';
+    var cover = function (b) { var g = groupOf(b); return '<div class="cover3d g' + g + '"><i></i><b>' + esc(bname(b)) + '</b><small>' + esc(GROUPS[g][0]) + '</small></div>'; };
+    var deckHTML = function (d, sub) { return '<a class="deck" href="#/present/' + d.id + '"><b>' + esc(d.unit) + '</b><span>' + esc(d.title) + '</span><small>' + esc(sub || d.slides + ' slides') + '</small></a>'; };
+    var drawLib = function () {
+      var gS = $('#libg'), kS = $('#libk'), out = $('#libd'), q = $('#libq'); if (!gS) return;
+      var t = q.value.trim().toLowerCase();
+      if (t) {
+        var ws = t.split(/\s+/), hit = idx.decks.filter(function (d) { var hay = (bname(d.book) + ' ' + d.unit + ' ' + d.title).toLowerCase(); return ws.every(function (w) { return hay.indexOf(w) >= 0; }); }).slice(0, 80);
+        out.innerHTML = '<p class="small" style="margin:14px 0 8px">' + hit.length + (hit.length === 80 ? '+' : '') + ' lessons found</p>' + (hit.length ? '<div class="decks">' + hit.map(function (d) { return deckHTML(d, bname(d.book)); }).join('') + '</div>' : '<div class="empty">Nothing found for “' + esc(q.value) + '”.</div>');
+        return tilt();
+      }
+      lsSet('ifc:book', book);
+      try { history.replaceState(null, '', '#/classroom/' + book); } catch (e) {}
+      out.innerHTML = '<div class="libhead">' + cover(book) + '<div><div class="eyebrow">' + esc(GROUPS[groupOf(book)][0]) + '</div><h2>' + esc(bname(book)) + '</h2><p class="small">' + byBook[book].length + ' lessons · slides open here and are not downloadable</p>' +
+        (staff() && COURSEBOOKS[book] ? '<div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap"><a class="btn sm" target="_blank" rel="noopener" href="/a/coursebook/?c=' + book.slice(2) + '">📘 Online coursebook ↗</a><button class="btn ghost sm" id="cbpdf" data-c="' + book.slice(2) + '">⬇ Printable PDF</button><a class="btn ghost sm" target="_blank" rel="noopener" href="/a/block-quest/?course=' + book.slice(2) + '">⛏️ Block Quest</a><a class="btn ghost sm" target="_blank" rel="noopener" href="/live/host/?bank=v-' + book.slice(2) + '">🎮 IF Live</a></div>' : '') + '</div></div>' +
+        '<div class="decks">' + byBook[book].map(function (d) { return deckHTML(d); }).join('') + '</div>';
+      wirePdf(); tilt();
+    };
+    var fillBooks = function () { var g = +$('#libg').value; $('#libk').innerHTML = booksIn(g).map(function (b) { return '<option value="' + b + '"' + (b === book ? ' selected' : '') + '>' + esc(bname(b)) + ' · ' + byBook[b].length + '</option>'; }).join(''); if (groupOf(book) !== g) book = booksIn(g)[0]; };
+    // a gentle 3D tilt on the lesson cards (desktop pointer only)
+    var tilt = function () { if (!window.matchMedia || !matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      document.querySelectorAll('#seglib .deck, #segcls .deck').forEach(function (c) { c.onmousemove = function (e) { var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; c.style.transform = 'perspective(700px) rotateX(' + (-y * 7) + 'deg) rotateY(' + (x * 9) + 'deg) translateZ(6px)'; }; c.onmouseleave = function () { c.style.transform = ''; }; }); };
+    var wirePdf = function () { var cbp = $('#cbpdf'); if (cbp) cbp.onclick = function () { pdfDownload('coursebook-' + cbp.dataset.c); }; };
     setTimeout(function () {
-      var q = $('#libq'), r = $('#libr'), lb = $('#libb'); if (!q) return;
-      q.oninput = function () {
-        var t = q.value.trim().toLowerCase(); lb.hidden = !!t;
-        if (!t) { r.innerHTML = ''; return; }
-        var ws = t.split(/\s+/), hit = idx.decks.filter(function (d) { var hay = (bname(d.book) + ' ' + d.unit + ' ' + d.title).toLowerCase(); return ws.every(function (w) { return hay.indexOf(w) >= 0; }); }).slice(0, 60);
-        r.innerHTML = hit.length ? '<div class="decks" style="margin-top:10px">' + hit.map(function (d) { return '<a class="deck" href="#/present/' + d.id + '"><b>' + esc(d.unit) + '</b><span>' + esc(d.title) + '</span><small>' + esc(bname(d.book)) + '</small></a>'; }).join('') + '</div>' : '<div class="empty">Nothing found for “' + esc(q.value) + '”.</div>';
-      };
+      var gS = $('#libg'); if (!gS) return;
+      gS.value = String(groupOf(book)); fillBooks(); drawLib();
+      gS.onchange = function () { fillBooks(); drawLib(); };
+      $('#libk').onchange = function () { book = this.value; drawLib(); };
+      $('#libq').oninput = drawLib;
+      document.querySelectorAll('#seg [data-seg]').forEach(function (b) { b.onclick = function () { var v = b.dataset.seg; lsSet('ifc:seg', v); document.querySelectorAll('#seg [data-seg]').forEach(function (x) { x.classList.toggle('on', x === b); }); $('#segcls').hidden = v !== 'cls'; $('#seglib').hidden = v !== 'lib'; try { history.replaceState(null, '', v === 'lib' ? '#/classroom/' + book : '#/classroom'); } catch (e) {} tilt(); }; });
+      tilt();
     }, 0);
     if (staff()) h += '<h3 style="margin:30px 0 6px">📋 Online lesson records</h3><p class="small">Who joined each online lesson and for how long (counted while the lesson room is open).</p><div class="row" style="gap:8px;margin:8px 0"><input type="month" class="inp sm" id="orm" value="' + new Date(Date.now() + 5 * 3600e3).toISOString().slice(0, 7) + '" style="max-width:180px"></div><div id="orl"><span class="spin"></span></div>';
     view.innerHTML = h;
