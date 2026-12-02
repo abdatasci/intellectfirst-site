@@ -302,7 +302,7 @@ export default async (req) => {
       const b = await req.json().catch(() => ({})), min = Math.max(1, Math.min(60, Math.round(+b.min || 0))), st = getStore({ name: 'school', consistency: 'strong' });
       const d = new Date(Date.now() + 5 * 3600e3).toISOString().slice(0, 10), all = ((await st.get('testtime', { type: 'json' })) || []).filter(g => g.day >= d);
       const add = (Array.isArray(b.names) ? b.names : []).slice(0, 40).map(n => String(n).trim().split(/\s+/)[0].toLowerCase()).filter(Boolean)
-        .map(n => ({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), n, min, day: d, by: 'Director' }));
+        .map(n => ({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), n, min, day: d, by: 'Director', ...(b.reset === 'l' ? { reset: 'l' } : {}) }));   // reset:'l' = do the listening again (2 Dec 2026)
       all.push(...add); await st.setJSON('testtime', all); return json({ ok: true, added: add });
     }
     if (path === 'receipt/resend' && method === 'POST') {   // {sid, month, waOnly?}: the latest receipt of that month, again
