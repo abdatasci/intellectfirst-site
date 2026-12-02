@@ -37,6 +37,10 @@ const fail = (status, error, more = {}) => json({ error, ...more }, status);
 const newId = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 const str = (v, n = 200) => (v == null ? '' : String(v)).trim().slice(0, n);
 /** Last 10 digits: +7 701 234 56 78, 8 701..., 701... all become 7012345678. */
+/** Online teachers see students' profiles but not their contacts (director, 3 Dec 2026); the director and manager see everything. */
+const noContacts = p => !!p && p.role !== 'admin' && !!p.online;
+const hideContacts = v => { const r = { ...v }; if (r.record) r.record = { ...r.record, phone: '', parentPhone: '', email: '', parent: r.record.parent ? r.record.parent : '' };
+  if (r.profile) r.profile = { ...r.profile, phone: '', email: '', parentPhone: '' }; r.contactsHidden = true; return r; };
 export const phoneKey = p => { const d = String(p || '').replace(/\D/g, ''); return d.length >= 10 ? d.slice(-10) : d; };
 const RANK = { guest: 0.5, student: 1, teacher: 2, admin: 3 };
 
@@ -695,6 +699,8 @@ export default async (req) => {
     if (Array.isArray(b.hide)) profile.hide = [...new Set(b.hide.map(x => String(x || '').trim()).filter(x => STUDY.test(x)))].slice(0, 12);   // materials the student switched off in IF App
     // teachers' professional profile
     if (isStaff(profile.role)) for (const k of ['education', 'experience', 'skillsHard', 'skillsSoft', 'hobbies']) if (k in b) profile[k] = String(b[k] == null ? '' : b[k]).slice(0, 3000);
+    // online teaching (director, 3 Dec 2026): a teacher who teaches online is listed for students to choose
+    if (isStaff(profile.role)) { if ('online' in b) profile.online = !!b.online; for (const k of ['onlineLevels', 'onlineIntro']) if (k in b) profile[k] = str(b[k], k === 'onlineIntro' ? 400 : 120); }
     profile = await linkByPhone(uid, profile);
     await putProfile(uid, profile);
     return json({ profile });
@@ -754,6 +760,47 @@ export default async (req) => {
     const r = await P().getWithMetadata(ph[1], { type: 'arrayBuffer' });
     if (!r) return new Response('Not found', { status: 404 });
     return new Response(r.data, { headers: { 'Content-Type': r.metadata?.type || 'image/jpeg', 'Cache-Control': 'private, max-age=300' } });
+  }
+
+  /* ---- online teachers: students and new clients choose who they study with (director, 3 Dec 2026, "like Yandex Practicum").
+     Students see a teacher's professional profile, never their phone or email; the director and the manager hear of every choice. */
+  if (path === 'online-teachers' && method === 'GET') {
+    const dir = (await U().get('directory', { type: 'json' })) || {}, out = [];
+    for (const [id, d] of Object.entries(dir)) {
+      if (d.role !== 'teacher' && d.role !== 'admin') continue;
+      const t = await getProfile(id); if (!t || !t.online || !isStaff(t.role)) continue;
+      out.push({ uid: id, name: t.name || '', photo: t.photo || null, levels: t.onlineLevels || '', intro: t.onlineIntro || '', about: t.about || '', education: t.education || '', experience: t.experience || '',
+        skillsHard: t.skillsHard || '', skillsSoft: t.skillsSoft || '', hobbies: t.hobbies || '', certs: (t.certs || []).map(c => ({ title: c.title, issuer: c.issuer || '', year: c.year || '' })) });
+    }
+    out.sort((a, b) => a.name.localeCompare(b.name));
+    return json({ teachers: out, mine: profile.teacherChoice || null });
+  }
+  const otp = path.match(/^online-teachers\/photo\/([A-Za-z0-9-]+)$/);
+  if (otp && method === 'GET') {
+    const t = await getProfile(otp[1]); if (!t || !t.online || !isStaff(t.role)) return new Response('Not found', { status: 404 });
+    const r = await P().getWithMetadata(otp[1], { type: 'arrayBuffer' }); if (!r) return new Response('Not found', { status: 404 });
+    return new Response(r.data, { headers: { 'Content-Type': r.metadata?.type || 'image/jpeg', 'Cache-Control': 'private, max-age=300' } });
+  }
+  if (path === 'online-teachers/choose' && method === 'POST') {
+    const b = await req.json().catch(() => ({})), tid = String(b.teacher || '');
+    const t = await getProfile(tid); if (!t || !t.online || !isStaff(t.role)) return fail(404, 'teacher');
+    const last = profile.teacherChoice; if (last && last.uid === tid && Date.now() - Date.parse(last.at) < 10 * 60e3) return json({ ok: true, mine: last, already: true });
+    const choice = { uid: tid, name: t.name || '', at: new Date().toISOString(), note: str(b.note, 400), times: str(b.times, 160) };
+    profile.teacherChoice = choice; await putProfile(uid, profile);
+    const all = (await U().get('teacher-choices', { type: 'json' })) || [];
+    all.push({ ...choice, student: uid, studentName: profile.name || '', role: profile.role, studentId: profile.studentId || '' }); await U().setJSON('teacher-choices', all.slice(-500));
+    const who = profile.studentId ? 'IF student' : profile.role === 'guest' ? 'new client' : 'student';
+    const text = [`👩‍🏫 Online teacher chosen: ${profile.name || 'A student'} (${who}) → ${t.name}`, choice.times ? `Good times: ${choice.times}` : '', choice.note ? `Note: ${choice.note}` : '',
+      'Arrange the first online lesson: intellectfirst.com/me/#/admin'].filter(Boolean).join('\n');
+    try {
+      const dir = (await U().get('directory', { type: 'json' })) || {}, links = await getLinks();
+      for (const [aid, a] of Object.entries(dir)) {
+        if (a.role !== 'admin') continue;   // the director and the manager (administrator accounts)
+        await addNote(aid, { kind: 'teacher-choice', text }).catch(() => {});
+        const l = links[aid]; if (l && l.chatId && tgToken()) await tgSend(l.chatId, text).catch(e => console.error('choice tg', e.message));
+      }
+    } catch (e) { console.error('choice notify', e.message); }
+    return json({ ok: true, mine: choice });
   }
 
   /* ---- teachers ---- */
@@ -1019,7 +1066,8 @@ export default async (req) => {
     if (!isStaff(profile.role)) return fail(403, 'staff');
     const s = (await doc('students')).find(x => x.id === ts[1]);
     if (!s || !(await canSeeStudent(profile, s))) return fail(404, 'missing');
-    return json(await studentView(s));
+    const v = await studentView(s);
+    return json(noContacts(profile) ? hideContacts(v) : v);
   }
   // everyone this member of staff may see, with their study activity: the director and the manager all students, a teacher their own classes
   if (path === 'teach/activity' && method === 'GET') {
@@ -1202,6 +1250,7 @@ export default async (req) => {
           registered: true, email: d.email || '', since: p?.since || null, lastActive: p?.lastActive || null, tests: [], ielts: await ieltsOf(id) });
       }
     }
+    if (noContacts(profile)) rows.forEach(r => { r.phone = ''; r.parentPhone = ''; r.email = ''; });
     return json({ generatedAt: new Date().toISOString(), by: profile.name, scope: want ? pick[0].label : (all ? 'Whole school' : 'My classes'), rows });
   }
 
