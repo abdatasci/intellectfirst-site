@@ -44,7 +44,11 @@
   function keys(me) {
     if (!me || !me.profile || me.access === 'staff' || /teacher|admin/.test(me.profile.role || '')) return null;
     var cls = me.classes || [], st = me.student; if (!st) return null;
-    if (own(me)) return forLevel(own(me));   // a personal level: that level only, whatever the class is studying
+    /* a personal level set by staff: that level only, whatever the class is studying. Director, 1 Dec 2026: a class student
+       then sees General English and the English File book of the level only; PET or KET only when the class itself studies it. */
+    if (own(me)) { var pk = forLevel(own(me)); if (!(me.classes || []).length) return pk;
+      var examTxt = (me.classes || []).map(function (c) { var b = (me.books || []).filter(function (x) { return x.id === c.bookId; })[0]; return ((b && b.title) || '') + ' ' + (c.label || ''); }).join(' ').toLowerCase();
+      return pk.filter(function (k) { return k === 'pet' ? /\bpet\b|preliminary/.test(examTxt) : k === 'ket' ? /\bket\b|a2 key/.test(examTxt) : true; }); }
     if (!cls.length) return null;
     // individual students (with a local or a native teacher) may use every level A1–C1
     var indiv = function (c) { return /^c-ind-/.test(c.id || '') || /individual|1[- ]?(to|on)[- ]?1/i.test(c.label || ''); };

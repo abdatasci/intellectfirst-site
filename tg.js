@@ -101,13 +101,13 @@
   }
   try { Object.defineProperty(window, 'NFIdentity', { configurable: true, get: function () { return real; }, set: function (v) { real = wrap(v); } }); } catch (e) {}
 
-  // 3. Telegram's own script (full height, ready signal), then a clean address for the page's own navigation
+  // 3. Telegram's own script (full height, ready signal, no swipe-down-to-close while scrolling up: 1 Dec 2026), then a clean address for the page's own navigation
   if (top) {
     var go = (location.search.match(/[?&]go=([a-z0-9\/-]+)/i) || [])[1];
-    document.write('<script src="https://telegram.org/js/telegram-web-app.js"><\/script><script>(function(){try{var W=Telegram.WebApp;W.ready();W.expand();}catch(e){}' +
+    document.write('<script src="https://telegram.org/js/telegram-web-app.js"><\/script><script>(function(){try{var W=Telegram.WebApp;W.ready();W.expand();try{if(W.disableVerticalSwipes)W.disableVerticalSwipes();}catch(e){}}catch(e){}' +
       'if(/tgWebApp/.test(location.hash))history.replaceState(null,"",location.pathname+location.search+"#/' + (go || '') + '")})()<\/script>');
   }
   var st = document.createElement('style');
-  st.textContent = '.in-tg #out{display:none!important}';
+  st.textContent = '.in-tg #out{display:none!important}' + (top ? 'html,body{overscroll-behavior:none}' : '');
   (document.head || document.documentElement).appendChild(st);
 })();

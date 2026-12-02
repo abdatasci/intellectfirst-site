@@ -1368,7 +1368,7 @@
     var bookName = function (k) { var b = bookOf(k); return b ? b.title : k; };
     view.innerHTML = '<div class="room" id="room"><div class="rmain"><div class="pvbar"><a class="btn ghost sm" href="#/classroom">← IF Classroom</a><div class="ptitle"><small>Live lesson</small><b>' + esc(c.label) + '</b></div><span class="spacer"></span>' +
       (teach ? '<div class="rpick"><input class="inp sm" id="rdq" autocomplete="off" placeholder="🔍 Search slides: book, unit or title"><div class="rdl" id="rdl" hidden></div></div>' : '<span class="tag" id="rstate">Waiting for the teacher’s slides…</span>') +
-      (teach ? '<button class="btn ghost sm" id="rlink" title="Copy the link students open to join this lesson">🔗 Student link</button>' : '') + '<button class="btn ghost sm" id="rchatb" title="Chat">💬 Chat<span class="rbadge" id="rbadge" hidden></span></button><button class="btn ghost sm" id="rvshow" hidden>🎥 Show video</button><button class="btn ghost sm" id="pf" title="Full screen: slides and video (F)">⛶</button></div><div id="rslides"><div class="empty" style="padding:60px 10px">' + (teach ? 'Search the lesson slides above (the student’s book comes first). Every student in the room sees the slide you show, click by click, your pen and your pointer.' : 'The slides appear here when your teacher starts presenting.') + '</div></div>' +
+      (teach ? '<label class="ronl" title="Students of this class get the room link from the Telegram bot 15 minutes before each lesson"><input type="checkbox" id="ronl"' + (c.online ? ' checked' : '') + '> 💻 Online class</label><button class="btn ghost sm" id="rlink" title="Copy the link students open to join this lesson">🔗 Student link</button>' : '') + '<button class="btn ghost sm" id="rchatb" title="Chat">💬 Chat<span class="rbadge" id="rbadge" hidden></span></button><button class="btn ghost sm" id="rvshow" hidden>🎥 Show video</button><button class="btn ghost sm" id="pf" title="Full screen: slides and video (F)">⛶</button></div><div id="rslides"><div class="empty" style="padding:60px 10px">' + (teach ? 'Search the lesson slides above (the student’s book comes first). Every student in the room sees the slide you show, click by click, your pen and your pointer.' : 'The slides appear here when your teacher starts presenting.') + '</div></div>' +
       '<p class="small" id="rsync" style="margin-top:8px"></p></div>' +
       '<aside class="rside"><div class="rvid" id="rvid"><div class="rvh" id="rvh"><span>🎥 Video</span><small id="rvst"></small><span class="spacer"></span><button id="rvmic" title="Microphone on/off" hidden>🎤</button><button id="rvcam" title="Camera on/off" hidden>📷</button><button data-vre title="Restart the video">⟳</button><button data-vsz title="Bigger / smaller">⤢</button><button data-vmin title="Hide (the call keeps going)">–</button></div><div class="rvb" id="rvideo"></div></div>' +
       '<div class="rchat" id="rchat" hidden><div class="rch"><b>💬 Class chat</b><span class="spacer"></span><button data-cx title="Close">✕</button></div><div class="rcl" id="rcl"><p class="small rce">Messages here go to everyone in the lesson.</p></div>' +
@@ -1437,6 +1437,7 @@
     // the lesson record: check in now and once a minute while the room is open (who was there and for how long)
     function here() { if (ROOM !== R) return clearInterval(R.hereT); api('classroom/here', { method: 'POST', body: { class: classId, video: !!R.jitsi, deck: R.id || '' } }).catch(function () {}); }
     here(); R.hereT = setInterval(here, 60000);
+    if ($('#ronl')) $('#ronl').onchange = function () { var on = this.checked; api('classroom/online', { method: 'POST', body: { class: classId, on: on } }).then(function () { c.online = on; toast(on ? 'Online class: students get the room link in Telegram 15 minutes before each lesson' : 'Online class switched off'); }, function () { toast('Could not save'); }); };
     if ($('#rlink')) $('#rlink').onclick = function () { var u = location.origin + '/me/#/room/' + classId; (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(function () { toast('Student link copied: they sign in and join the video and slides at once'); }, function () { prompt('Copy this link for your students', u); }); };
     startVideo();
     addEventListener('pagehide', function () { try { R.jitsi && R.jitsi.executeCommand('hangup'); } catch (e) {} });
@@ -1856,6 +1857,7 @@
     setNav('admin'); if (role() !== 'admin') return go('#/');
     if (!tab) tab = 'overview';
     if (tab === 'finance' || tab === 'import') tab = 'payments';
+    if (tab === 'results') { view.innerHTML = '<section class="hero" style="padding-bottom:4px"><div class="eyebrow">Administrator</div><h1>School admin</h1></section>' + adminTabs(tab); return aResultsAll(); }
     if (REC.some(function (t) { return t[0] === tab; })) {
       view.innerHTML = '<section class="hero" style="padding-bottom:4px"><div class="eyebrow">Administrator</div><h1>School admin</h1></section>' + adminTabs(tab);
       showRec(tab); return;
@@ -1865,6 +1867,60 @@
     var head = '<section class="hero" style="padding-bottom:4px"><div class="eyebrow">Administrator</div><h1>School admin</h1><p class="lead">' + ADMIN.students.length + ' students · ' + ADMIN.classes.length + ' classes · ' + ADMIN.teachers.length + ' teachers · ' + ADMIN.accounts.length + ' accounts</p></section>' +
       '<div id="todo">' + tasksHTML() + '</div><div id="hrs">' + hoursHTML() + '</div>' + adminTabs(tab);
     ({ lessons: aLessons, telegram: aTelegram, receipts: aReceipts, feedback: aFeedback, students: aStudents, classes: aClasses, teachers: aTeachers, books: aBooks, accounts: aAccounts, logins: aLogins, import: aImport, export: aExport, placement: aPlacement, finance: aFinance, bot: aBot, hours: aHours, staff: aStaff }[tab] || aAccounts)(head);
+  }
+
+  /* ---------- test results: every test a student took, one column per test (File Test 1, 2, 3 …), per level ---------- */
+  var RES = { lv: null, g: '', q: '' };
+  async function aResultsAll() {
+    var box = document.createElement('div'); box.id = 'resAll'; view.appendChild(box);
+    box.innerHTML = '<p><span class="spin"></span> Loading results…</p>';
+    var d; try { var r = await fetch('/api/ifadmin/all', { credentials: 'same-origin' }); if (r.status === 401) { await ID.refreshSession(); r = await fetch('/api/ifadmin/all', { credentials: 'same-origin' }); } d = (await r.json()).collections; } catch (e) { box.innerHTML = '<div class="empty">Could not load the results.</div>'; return; }
+    var St = d.students || {}, G = d.groups || {}, rows = Object.values(d.results || {}).filter(function (x) { return x && x.max && x.tot != null; });
+    var grp = function (x) { var s = St[x.sid]; return s && G[s.g] ? (G[s.g].n || s.g) : (x.cls || ''); };
+    var nm = function (x) { var s = St[x.sid]; return s ? s.n : x.name; };
+    var num = function (t) { var m = String(t).match(/(\d+)/); return m ? +m[1] : 999; };
+    var lvls = {}; rows.forEach(function (x) { var l = x.centre || 'Other'; (lvls[l] = lvls[l] || []).push(x); });
+    var order = ['Starters', 'Movers', 'Flyers', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2', 'IELTS'];
+    var L = Object.keys(lvls).sort(function (a, b) { var i = order.indexOf(a), j = order.indexOf(b); return (i < 0 ? 99 : i) - (j < 0 ? 99 : j) || a.localeCompare(b); });
+    if (!rows.length) { box.innerHTML = '<div class="empty">No test results yet.</div>'; return; }
+    if (!RES.lv || !lvls[RES.lv]) RES.lv = rows.slice().sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); })[0].centre || L[0];
+    function draw() {
+      var R = lvls[RES.lv] || [], byS = {}, tests = {};
+      R.forEach(function (x) {
+        var k = x.sid || String(x.name).toLowerCase(), t = x.title || x.test;
+        var s = byS[k] = byS[k] || { name: nm(x), g: grp(x), t: {} };
+        if (!s.t[t] || String(x.date) > String(s.t[t].date)) s.t[t] = x;
+        tests[t] = 1;
+      });
+      var T = Object.keys(tests).sort(function (a, b) { return num(a) - num(b) || a.localeCompare(b); });
+      var groups = {}; Object.values(byS).forEach(function (s) { if (s.g) groups[s.g] = 1; });
+      var list = Object.values(byS).filter(function (s) { return (!RES.g || s.g === RES.g) && (!RES.q || s.name.toLowerCase().indexOf(RES.q.toLowerCase()) >= 0); });
+      list.forEach(function (s) {
+        var done = T.filter(function (t) { return s.t[t]; }), p = done.map(function (t) { var x = s.t[t]; return Math.round(x.tot / x.max * 100); });
+        s.n = done.length; s.avg = p.length ? Math.round(p.reduce(function (a, b) { return a + b; }, 0) / p.length) : null;
+        s.ch = p.length > 1 ? p[p.length - 1] - p[p.length - 2] : null;
+      });
+      list.sort(function (a, b) { return (b.avg || 0) - (a.avg || 0) || a.name.localeCompare(b.name); });
+      var col = function (v) { return v >= 85 ? '#15803d' : v >= 70 ? '#14213D' : v >= 60 ? '#a16207' : '#b42318'; };
+      var cell = function (x) {
+        if (!x) return '<td style="text-align:center;color:#94a3b8">—</td>';
+        var v = Math.round(x.tot / x.max * 100), tip = (x.S || []).map(function (q) { return q.n + ' ' + ((x.secs || {})[q.k] != null ? x.secs[q.k] : '–') + '/' + q.max; }).join(' · ');
+        return '<td title="' + esc(tip + (x.date ? ' · ' + String(x.date).slice(8, 10) + '.' + String(x.date).slice(5, 7) : '')) + '" style="text-align:center;white-space:nowrap"><b style="color:' + col(v) + '">' + v + '%</b><br><small class="muted">' + x.tot + '/' + x.max + '</small></td>';
+      };
+      box.innerHTML =
+        '<div class="row" style="flex-wrap:wrap;gap:6px;margin:14px 0 8px">' + L.map(function (l) { return '<button class="btn ' + (l === RES.lv ? '' : 'ghost ') + 'sm" data-rlv="' + esc(l) + '">' + esc(l) + ' · ' + lvls[l].length + '</button>'; }).join('') + '</div>' +
+        '<div class="row" style="flex-wrap:wrap;gap:8px;margin-bottom:10px"><select id="rg"><option value="">All groups</option>' + Object.keys(groups).sort().map(function (g) { return '<option' + (g === RES.g ? ' selected' : '') + '>' + esc(g) + '</option>'; }).join('') + '</select><input id="rq" placeholder="Search a student" value="' + esc(RES.q) + '" style="max-width:240px"></div>' +
+        '<p class="small" style="margin:0 0 10px">' + list.length + ' students · ' + T.length + ' tests. Every test has its own column; hover a score for its sections and date. Change = last test vs the one before.</p>' +
+        '<div style="overflow-x:auto"><table class="t"><thead><tr><th>#</th><th>Student</th><th>Group</th>' + T.map(function (t) { return '<th style="text-align:center">' + esc(t) + '</th>'; }).join('') + '<th style="text-align:center">Change</th><th style="text-align:center">Average</th></tr></thead><tbody>' +
+        list.map(function (s, i) {
+          return '<tr><td>' + (i + 1) + '</td><td><b>' + esc(s.name) + '</b><br><small class="muted">' + s.n + ' of ' + T.length + ' tests</small></td><td>' + esc(s.g) + '</td>' + T.map(function (t) { return cell(s.t[t]); }).join('') +
+            '<td style="text-align:center;font-weight:700;color:' + (s.ch == null ? '#94a3b8' : s.ch >= 0 ? '#15803d' : '#b42318') + '">' + (s.ch == null ? '—' : (s.ch > 0 ? '+' : s.ch < 0 ? '−' : '') + Math.abs(s.ch) + ' pts') + '</td><td style="text-align:center;font-weight:700">' + (s.avg == null ? '—' : s.avg + '%') + '</td></tr>';
+        }).join('') + '</tbody></table></div>';
+      box.querySelectorAll('[data-rlv]').forEach(function (b) { b.onclick = function () { RES.lv = b.dataset.rlv; RES.g = ''; draw(); }; });
+      box.querySelector('#rg').onchange = function () { RES.g = this.value; draw(); };
+      var q = box.querySelector('#rq'); q.oninput = function () { RES.q = this.value; var pos = this.selectionStart; draw(); var n = box.querySelector('#rq'); n.focus(); n.setSelectionRange(pos, pos); };
+    }
+    draw();
   }
 
   /* ---------- lessons monitor: every lesson of a day, teachers' check-ins and registers, punctuality this month ---------- */

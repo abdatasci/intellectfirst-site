@@ -856,7 +856,7 @@
     if (keys.indexOf('book:ef-a0') >= 0) lvs = lvs.filter(function (l) { return l !== 'A1' || keys.indexOf('book:ef-a1') >= 0; });   // a Beginner class: A0, not A1 as well
     if (!lvs.length || lvs.some(function (l) { return LOWLV.indexOf(l) < 0; })) return null;
     lvs.sort(function (a, b) { return LOWLV.indexOf(a) - LOWLV.indexOf(b); });
-    var teen = isTeenClass(), out = [], put = function (id) { var c = BY[id]; if (c && out.indexOf(c) < 0) out.push(c); };
+    var teen = !S.own && isTeenClass(), out = [], put = function (id) { var c = BY[id]; if (c && out.indexOf(c) < 0) out.push(c); };
     if (keys.indexOf('pet') >= 0) put('pet');   // director, 29 Nov 2026: a PET or KET student sees the exam course first
     if (keys.indexOf('ket') >= 0) put('ket');
     lvs.forEach(function (l) {
