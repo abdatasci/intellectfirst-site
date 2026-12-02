@@ -77,7 +77,7 @@ async function managers() {
   for (const [uid, a] of Object.entries(dir)) {
     if (a.role !== 'admin' && a.role !== 'teacher') continue;
     const p = await U().get(`u/${uid}/profile`, { type: 'json' }).catch(() => null); if (!p) continue;
-    if (p.manager || (p.role === 'admin' && p.teacherId !== DIRECTOR)) out.push({ uid, name: p.name || '', phone: p.phone || '' });
+    if (p.manager || (p.role === 'admin' && p.teacherId !== DIRECTOR)) out.push({ uid, name: p.name || '', phone: p.phone || '', p });
   }
   return out;
 }
@@ -102,7 +102,8 @@ export async function chaseManager(now = new Date()) {
     const text = digest(tasks, fresh.length > 0), links = await getLinks(), wa = waReady();
     for (const m of await managers()) {
       await addNote(m.uid, { kind: 'task', text }).catch(() => {});
-      const l = links[m.uid]; if (l && tgToken()) { try { await tgSend(l.chatId, text); sent++; } catch (e) { console.error('task tg', e.message); } }
+      const l = links[m.uid]; if (l && tgToken()) { try { const { kbFor } = await import('./teachbot.mjs'); await tgSend(l.chatId, text, { reply_markup: kbFor(m.p) }); sent++; }   // the menu comes back with every reminder (director, 2 Dec 2026)
+ catch (e) { console.error('task tg', e.message); } }
       if (wa && m.phone) { try { await waSend(m.phone, text); sent++; } catch (e) { console.error('task wa', e.message); } }
     }
     st.lastAt = now.getTime();
