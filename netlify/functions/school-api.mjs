@@ -701,7 +701,7 @@ export default async (req) => {
     // teachers' professional profile
     if (isStaff(profile.role)) for (const k of ['education', 'experience', 'skillsHard', 'skillsSoft', 'hobbies']) if (k in b) profile[k] = String(b[k] == null ? '' : b[k]).slice(0, 3000);
     // online teaching (director, 3 Dec 2026): a teacher who teaches online is listed for students to choose
-    if (isStaff(profile.role)) { if ('online' in b) profile.online = !!b.online; for (const k of ['onlineLevels', 'onlineIntro']) if (k in b) profile[k] = str(b[k], k === 'onlineIntro' ? 400 : 120); }
+    if (isStaff(profile.role)) { if (['online', 'offline', 'both'].includes(b.teachMode)) { profile.teachMode = b.teachMode; profile.online = b.teachMode !== 'offline'; } else if ('online' in b) profile.online = !!b.online; for (const k of ['onlineLevels', 'onlineIntro']) if (k in b) profile[k] = str(b[k], k === 'onlineIntro' ? 400 : 120); }
     profile = await linkByPhone(uid, profile);
     await putProfile(uid, profile);
     return json({ profile });
@@ -770,7 +770,7 @@ export default async (req) => {
     for (const [id, d] of Object.entries(dir)) {
       if (d.role !== 'teacher' && d.role !== 'admin') continue;
       const t = await getProfile(id); if (!t || !t.online || !isStaff(t.role)) continue;
-      out.push({ uid: id, name: t.name || '', photo: t.photo || null, levels: t.onlineLevels || '', intro: t.onlineIntro || '', about: t.about || '', education: t.education || '', experience: t.experience || '',
+      out.push({ uid: id, name: t.name || '', photo: t.photo || null, mode: t.teachMode || 'online', levels: t.onlineLevels || '', intro: t.onlineIntro || '', about: t.about || '', education: t.education || '', experience: t.experience || '',
         skillsHard: t.skillsHard || '', skillsSoft: t.skillsSoft || '', hobbies: t.hobbies || '', certs: (t.certs || []).map(c => ({ title: c.title, issuer: c.issuer || '', year: c.year || '' })) });
     }
     out.sort((a, b) => a.name.localeCompare(b.name));
