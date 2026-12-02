@@ -1,0 +1,60 @@
+/* IF Academy — hybrid style (director, 2 Dec 2026): academic serif headings, navy, muted gold used sparingly,
+   ivory surfaces, square corners and fine rules. Loaded last on the home page; it only restyles, it changes no function. */
+:root{
+  --navy:#0B1930;--navy-deep:#0B1930;--navy-2:#203650;
+  --oak:#C8A55B;--oak-deep:#A47C58;--oak-light:#E9D7AE;--oak-wash:#F5F4F0;
+  --paper-dim:#F5F4F0;--ink:#0B1930;--ink-soft:#3A4D66;--line:rgba(11,25,48,.13);
+  --display:'Source Serif 4',Cambria,Georgia,serif;--serif:'Source Serif 4',Cambria,Georgia,serif;--sans:'Source Sans 3',Calibri,'Segoe UI',system-ui,sans-serif;
+  --r-lg:4px;--r-md:3px;--r-sm:2px;
+  --wood:#C8A55B;
+}
+body{font-family:var(--sans);font-size:17px}
+h1,h2,h3,.serif,.voice{font-family:var(--display)!important;letter-spacing:-.01em!important}
+
+/* header */
+header.site{background:rgba(11,25,48,.96)!important}
+.brand-word{font-family:var(--display)!important;font-weight:600}
+.navlinks a{font-weight:600!important;font-size:14.5px!important}
+.cta{border-radius:2px!important;font-weight:700!important;letter-spacing:.01em}
+.cta.wood,.navlinks a.cta,.navlinks a.cta:visited{background:#C8A55B!important;color:#0B1930!important;box-shadow:none!important}
+.cta.wood:hover,.navlinks a.cta:hover{background:#D6B877!important;filter:none!important}
+.cta.glass{border-radius:2px!important;backdrop-filter:none!important}
+.nav-reg,.nav-signin{border-radius:2px!important}
+.lang-toggle,.lang-btn{border-radius:2px!important}
+
+/* hero: a real IF photograph, calm and editorial */
+.x-hero .x-intro,.x-hero .x-doodles,.x-hero .x-bot{display:none!important}
+.x-hero-media img{object-position:50% 45%!important;transform:none!important;animation:none!important}
+.x-hero-media::after{background:linear-gradient(90deg,rgba(11,25,48,.95) 0%,rgba(11,25,48,.8) 40%,rgba(11,25,48,.25) 100%),linear-gradient(0deg,rgba(11,25,48,.7) 0%,transparent 40%)!important}
+.x-display{font-family:var(--display)!important;font-weight:400!important;font-size:clamp(46px,6.4vw,92px)!important;line-height:1.02!important;letter-spacing:-.02em!important;max-width:16ch!important}
+.x-display span,.x-display em{display:block!important}
+.x-display em{color:#E9D7AE!important;font-family:var(--display)!important}
+.x-hero .kicker{max-width:none!important;color:#C8A55B!important;letter-spacing:.22em!important;font-weight:700!important}
+.x-hero .kicker .dot{background:#C8A55B!important;box-shadow:none!important;border-radius:0!important;width:22px!important;height:2px!important}
+.x-tag{max-width:40ch!important;color:#D8DFEA!important}
+.x-facts{border-top-color:rgba(216,223,234,.22)!important}
+.x-facts b{color:#C8A55B!important;font-family:var(--sans)!important}
+
+/* numbers band under the hero */
+.hy-stats{background:#fff;border-bottom:1px solid var(--line)}
+.hy-stats .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding-top:26px;padding-bottom:26px}
+.hy-stats div{padding:0 24px}
+.hy-stats div+div{border-left:1px solid var(--line)}
+.hy-stats div:first-child{padding-left:0}
+.hy-stats b{display:block;font-family:var(--display);font-weight:400;font-size:44px;line-height:1.1;color:#0B1930}
+.hy-stats span{color:var(--ink-soft);font-size:15.5px}
+@media (max-width:760px){.hy-stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:18px}.hy-stats div{padding:0 16px}.hy-stats div:nth-child(3){border-left:0;padding-left:0}.hy-stats b{font-size:34px}}
+
+/* section heads: editorial serif, no squiggle */
+.section-title{font-family:var(--display)!important;font-weight:400!important;letter-spacing:-.02em!important;line-height:1.04!important}
+.section-title::after{display:none!important}
+.section-num{color:#A47C58!important;letter-spacing:.22em!important;font-weight:700!important}
+.section-num::before{background:#C8A55B!important;height:1px!important}
+
+/* cards, panels and pills: square corners, fine lines, no heavy shadows */
+.eco-card,.card,.x-team-btn,.teacher-card,.price-card,.program-row,.faq-item,details{border-radius:3px!important}
+.eco-card{box-shadow:none!important}
+#courses .eco-card::before{border-radius:0!important;background:#C8A55B!important;height:2px!important}
+.pill,.chip,.filter-btn,[class*="chip"]{border-radius:2px!important}
+img{border-radius:0}
+.x-photo img,#gallery img,#ecosystem img,.teacher-portrait{border-radius:2px!important}
