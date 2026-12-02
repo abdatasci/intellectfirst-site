@@ -21,7 +21,7 @@ SRC_EF = sys.argv[2] if len(sys.argv) > 2 else None   # MP3s of the English File
 EFBOOK = {'b-ef-a0': 'English File Beginner (A0)', 'b-ef-a1': 'English File Elementary (A1)', 'b-ef-a2': 'English File Pre-intermediate (A2)',
           'b-ef-b1': 'English File Intermediate (B1)', 'b-ef-b1p': 'English File Intermediate Plus (B1+)', 'b-ef-b2': 'English File Upper-intermediate (B2)',
           'b-ef-c1': 'English File Advanced (C1)', 'b-ef-c1p': 'English File Advanced Plus (C1+)', 'b-gold-b2': 'Gold Experience (B2)',
-          'b-ge-a1': 'IF General English A1', 'b-ge-a2': 'IF General English A2', 'b-ge-b1': 'IF General English B1', 'b-ge-b2': 'IF General English B2', 'b-ge-c1': 'IF General English C1', 'b-ge-c2': 'IF General English C2'}
+          'b-ge-a1': 'IF General English A1', 'b-ge-a2': 'IF General English A2', 'b-ge-b1': 'IF General English B1', 'b-ge-b2': 'IF General English B2', 'b-ge-c1': 'IF General English C1', 'b-ge-c2': 'IF General English C2', 'b-speak-a2b1': 'IF Speak A2–B1'}
 BASE = 'https://intellectfirst.com/listen/'
 BOOK = {'pet': ('PET', 'B1 Preliminary', 'Unit'), 'ket': ('KET', 'A2 Key', 'Unit')}
 OUT = os.path.join(ROOT, 'listen')
@@ -101,7 +101,7 @@ if SRC_EF:
     LIDX = {x['id']: x for x in json.load(open(os.path.join(ROOT, 'lessons', 'index.json')))['decks']}
     EF = json.load(open(os.path.join(ROOT, 'tools', 'listen', 'ef-scripts.json')))
     for x in EF:
-        many = sum(1 for y in EF if y['deck'] == x['deck']) > 1
+        many = sum(1 for y in EF if y['deck'] == x['deck']) > 1 or bool(x.get('kind'))   # IF-built decks always name the slide (their QR codes do)
         lid = x['deck'] + ('-%d' % x['slide'] if many else '')
         mp3 = os.path.join(SRC_EF, lid + '.mp3')
         if not os.path.exists(mp3): continue

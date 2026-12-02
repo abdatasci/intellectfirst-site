@@ -17,7 +17,7 @@ def silence(name, secs):
 gap, lead = silence('gap.mp3', 0.7), silence('lead.mp3', 1.2)
 for x in D:
     if not any(x['deck'].startswith(p) for p in sys.argv[1:]): continue
-    lid = x['deck'] + ('' if sum(1 for y in D if y['deck'] == x['deck']) == 1 else '-%d' % x['slide'])
+    lid = x['deck'] + ('' if sum(1 for y in D if y['deck'] == x['deck']) == 1 and not x.get('kind') else '-%d' % x['slide'])
     if os.path.exists(os.path.join(OUT, lid + '.mp3')): continue
     d = os.path.join(W, lid); os.makedirs(d, exist_ok=True); files = []
     for i, (s, t) in enumerate(x['lines']):
