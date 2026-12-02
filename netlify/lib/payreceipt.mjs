@@ -216,9 +216,18 @@ async function details(sid, month, P) {
   const gs = (s.gs && s.gs.length ? s.gs : [s.g]).filter(Boolean).map(g => (G[g] || {}).n || g).join(', ');
   return { name: s.n || 'Student', group: gs, row };
 }
-async function deliver(rec, bytes, { staffChat, quiet } = {}) {
-  const chats = await chatsFor(rec.sid), file = `IF-Academy-receipt-${rec.no}.pdf`;
+async function deliver(rec, bytes, { staffChat, quiet, waOnly } = {}) {
+  const chats = waOnly ? [] : await chatsFor(rec.sid), file = `IF-Academy-receipt-${rec.no}.pdf`;
   let sent = 0;
+  // WhatsApp: always to the parent / guardian's phone on the record, and to the student's own phone when no Telegram is connected
+  try {
+    const { waReady, waSendFile, waNumber } = await import('./whatsapp.mjs');
+    if (waReady()) {
+      const { loadStudents } = await import('./students.mjs'), st = (await loadStudents()).find(x => x.id === rec.sid);
+      const nums = [...new Set([st?.parentPhone, chats.length ? null : st?.phone].map(waNumber).filter(Boolean))];
+      for (const n of nums) { try { await waSendFile(n, bytes, file, 'IF Academy\n' + TXT.ru.sent(rec.no, tenge(rec.amount), monthName(rec.month, 'ru'))); sent++; } catch (e) { console.error('receipt whatsapp', e.message); } }
+    }
+  } catch (e) { console.error('receipt whatsapp', e.message); }
   for (const c of chats) {
     const t = TXT[c.lang] || TXT.ru;
     try { await sendPdf(c.chatId, bytes, file, t.sent(rec.no, tenge(rec.amount), monthName(rec.month, c.lang))); sent++; } catch (e) { console.error('receipt send', e.message); }
@@ -285,6 +294,12 @@ export async function resend(no, chatId) {
   if (!rec || !bytes) return 0;
   if (chatId) { await sendPdf(chatId, bytes, `IF-Academy-receipt-${no}.pdf`, `🧾 Receipt ${no} · ${rec.name} · ${tenge(rec.amount)} · ${monthName(rec.month)}${rec.void ? '\n❌ Cancelled' : ''}`); return 1; }
   return deliver(rec, bytes, { quiet: true });
+}
+/** Send the latest receipt of a student's month again (e.g. to a guardian added later): waOnly = WhatsApp only. */
+export async function resendFor(sid, month, waOnly) {
+  const rec = await lastFor(sid, month), bytes = rec && await pdfOf(rec.no);
+  if (!rec || !bytes) return { sent: 0, error: 'no receipt' };
+  return { no: rec.no, sent: await deliver(rec, bytes, { quiet: true, waOnly: !!waOnly }) };
 }
 
 /** The page behind the QR code. */

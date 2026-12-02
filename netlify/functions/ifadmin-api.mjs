@@ -298,6 +298,10 @@ export default async (req) => {
     }
     // cancel one lesson for the director: {key:'<classId>|YYYY-MM-DD|HH:MM', reason:'slate'|'son'|'teacher', note?, atSchool?}
     // slate = late cancellation by the student (< 8 h): IF Admin UA, no make-up; teacher paid half only if at school waiting
+    if (path === 'receipt/resend' && method === 'POST') {   // {sid, month, waOnly?}: the latest receipt of that month, again
+      const b = await req.json().catch(() => ({})); if (!/^[\w-]+$/.test(b.sid || '') || !/^\d{4}-\d{2}$/.test(b.month || '')) return fail(400, 'bad');
+      const { resendFor } = await import('../lib/payreceipt.mjs'); return json(await resendFor(b.sid, b.month, b.waOnly));
+    }
     if (path === 'lessoncancel' && method === 'POST') {
       const b = await req.json().catch(() => ({})), m = String(b.key || '').match(/^([^|]+)\|(\d{4}-\d{2}-\d{2})\|(\d{2}:\d{2})$/), why = String(b.reason || '');
       if (!m || (!b.undo && !['slate', 'son', 'teacher'].includes(why))) return fail(400, 'bad');
