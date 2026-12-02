@@ -494,23 +494,23 @@
     var d; try { d = await api('online-teachers'); } catch (e) { view.innerHTML = '<div class="empty" style="margin-top:30px">Could not load the teachers. Try again.</div>'; return; }
     var T = d.teachers || [], mine = d.mine;
     var ph = function (t, size) { return '<span class="avatar ' + (size || '') + '">' + (t.photo ? '<img src="/api/school/online-teachers/photo/' + t.uid + '?v=' + t.photo + '" alt="" onerror="this.remove()">' : '') + esc(initials(t.name)) + '</span>'; };
-    var t = open && T.filter(function (x) { return x.uid === open; })[0];
-    if (t) {
+    var show = function (t) {
       var PF = [['education', 'Qualifications & education'], ['experience', 'Teaching experience'], ['skillsHard', 'Skills'], ['skillsSoft', 'Strengths'], ['hobbies', 'Interests']];
-      view.innerHTML = '<div class="row" style="margin-top:18px"><a class="btn ghost sm" href="#/teachers">← All teachers</a></div>' +
-        '<section class="prof">' + ph(t) + '<div><div class="eyebrow">Online teacher' + (t.levels ? ' · ' + esc(t.levels) : '') + '</div><h1>' + esc(t.name) + '</h1>' + (t.intro ? '<p class="lead">' + esc(t.intro) + '</p>' : '') + '</div></section>' +
-        '<section class="section cols"><div class="box">' + (t.about ? '<h3>About</h3><p>' + lines(t.about) + '</p>' : '') + PF.map(function (f) { return t[f[0]] ? '<h3 style="margin-top:14px">' + f[1] + '</h3><p>' + lines(t[f[0]]) + '</p>' : ''; }).join('') +
+      // the profile pops up over the list, like the staff profiles on the homepage (director, 3 Dec 2026)
+      modal('<div class="tpop"><div class="tpop-h">' + ph(t) + '<div><div class="eyebrow">Online teacher' + (t.levels ? ' · ' + esc(t.levels) : '') + '</div><h2>' + esc(t.name) + '</h2>' + (t.intro ? '<p class="small">' + esc(t.intro) + '</p>' : '') + '</div></div>' +
+        '<div>' + (t.about ? '<h3>About</h3><p>' + lines(t.about) + '</p>' : '') + PF.map(function (f) { return t[f[0]] ? '<h3 style="margin-top:14px">' + f[1] + '</h3><p>' + lines(t[f[0]]) + '</p>' : ''; }).join('') +
         (t.certs.length ? '<h3 style="margin-top:14px">Certificates</h3><ul class="certs">' + t.certs.map(function (c) { return '<li><div><b>' + esc(c.title) + '</b><span class="small">' + esc([c.issuer, c.year].filter(Boolean).join(' · ')) + '</span></div></li>'; }).join('') + '</ul>' : '') + '</div>' +
         '<div class="box"><h3>' + (mine && mine.uid === t.uid ? 'Your teacher' : 'Study with ' + esc(t.name.split(' ')[0])) + '</h3>' +
         (mine && mine.uid === t.uid ? '<p class="small">You chose ' + esc(t.name) + '. IF Academy will contact you to arrange your first online lesson.</p>' :
-          '<form id="chf" novalidate><label class="f">Good days and times for you</label><input class="inp" name="times" placeholder="e.g. Mon and Wed after 18:00"><label class="f">Your goal (optional)</label><textarea class="inp" name="note" rows="3" placeholder="e.g. speaking for work, IELTS 7.0"></textarea><button class="btn" type="submit" style="margin-top:12px">Choose ' + esc(t.name.split(' ')[0]) + '</button></form><p class="small" style="margin-top:10px">Lessons are in IF Classroom: video, slides and chat on one page. IF Academy confirms the time and the price with you.</p>') + '</div></section>';
-      var f = $('#chf'); if (f) f.onsubmit = async function (ev) { ev.preventDefault(); var fd = new FormData(f); try { await api('online-teachers/choose', { method: 'POST', body: { teacher: t.uid, times: fd.get('times'), note: fd.get('note') } }); await loadMe(); toast('Sent. IF Academy will contact you soon.'); route(); } catch (x) { toast('Could not send. Try again.'); } };
-      return;
-    }
+          '<form id="chf" novalidate><label class="f">Good days and times for you</label><input class="inp" name="times" placeholder="e.g. Mon and Wed after 18:00"><label class="f">Your goal (optional)</label><textarea class="inp" name="note" rows="3" placeholder="e.g. speaking for work, IELTS 7.0"></textarea><button class="btn" type="submit" style="margin-top:12px">Choose ' + esc(t.name.split(' ')[0]) + '</button></form><p class="small" style="margin-top:10px">Lessons are in IF Classroom: video, slides and chat on one page. IF Academy confirms the time and the price with you.</p>') + '</div></div>');
+      var f = $('#chf'); if (f) f.onsubmit = async function (ev) { ev.preventDefault(); var fd = new FormData(f); try { await api('online-teachers/choose', { method: 'POST', body: { teacher: t.uid, times: fd.get('times'), note: fd.get('note') } }); await loadMe(); closeModal(); toast('Sent. IF Academy will contact you soon.'); go('#/teachers'); vTeachers(); } catch (x) { toast('Could not send. Try again.'); } };
+    };
     view.innerHTML = '<div class="hero"><div class="eyebrow">IF Academy online</div><h1>Choose your teacher</h1><p class="lead">Online lessons with video, slides and chat in IF Classroom. Open a profile and choose who you would like to study with.</p></div>' +
       (mine ? '<div class="banner">You chose <b>' + esc(mine.name) + '</b>. IF Academy will contact you to arrange your lessons. You can choose another teacher at any time.</div>' : '') +
-      (T.length ? '<div class="tgrid">' + T.map(function (x) { return '<a class="tcardp" href="#/teachers/' + x.uid + '">' + ph(x) + '<b>' + esc(x.name) + '</b>' + (x.levels ? '<small>' + esc(x.levels) + '</small>' : '') + (x.intro ? '<p>' + esc(x.intro) + '</p>' : '') + (mine && mine.uid === x.uid ? '<span class="chip2 ok">Your choice</span>' : '<span class="linkbtn">View profile →</span>') + '</a>'; }).join('') + '</div>'
+      (T.length ? '<div class="tgrid">' + T.map(function (x) { return '<a class="tcardp" href="#/teachers/' + x.uid + '" data-t="' + esc(x.uid) + '">' + ph(x) + '<b>' + esc(x.name) + '</b>' + (x.levels ? '<small>' + esc(x.levels) + '</small>' : '') + (x.intro ? '<p>' + esc(x.intro) + '</p>' : '') + (mine && mine.uid === x.uid ? '<span class="chip2 ok">Your choice</span>' : '<span class="linkbtn">View profile →</span>') + '</a>'; }).join('') + '</div>'
         : '<div class="empty" style="margin-top:20px">Online teachers will appear here soon.</div>');
+    document.querySelectorAll('.tcardp[data-t]').forEach(function (c) { c.onclick = function (ev) { ev.preventDefault(); show(T.filter(function (x) { return x.uid === c.dataset.t; })[0]); }; });
+    var t0 = open && T.filter(function (x) { return x.uid === open; })[0]; if (t0) show(t0);   // a shared link opens that profile
   }
   async function vTeacher(uid) {
     setNav('admin'); if (!staff()) return go('#/');
