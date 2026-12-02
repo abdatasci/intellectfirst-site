@@ -422,6 +422,13 @@ export default async (req) => {
     if (r.ops && r.ops.length) { const pv = run(JSON.parse(JSON.stringify(D)), r.ops); r.lines = pv.lines; r.errors = pv.errors; }
     return json(r);
   }
+  if (path === 'testtime' && method === 'POST') {   // the signed-in director or manager: extra test minutes / reopen the listening today (2 Dec 2026)
+    const b = await req.json().catch(() => ({})), min = Math.max(1, Math.min(60, Math.round(+b.min || 0))), st = getStore({ name: 'school', consistency: 'strong' });
+    const d = new Date(Date.now() + 5 * 3600e3).toISOString().slice(0, 10), all = ((await st.get('testtime', { type: 'json' })) || []).filter(g => g.day >= d);
+    const add = (Array.isArray(b.names) ? b.names : []).slice(0, 40).map(n => String(n).trim().split(/\s+/)[0].toLowerCase()).filter(Boolean)
+      .map(n => ({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), n, min, day: d, by: 'Director', ...(b.reset === 'l' ? { reset: 'l' } : {}) }));
+    all.push(...add); await st.setJSON('testtime', all); return json({ ok: true, added: add });
+  }
   if (path === 'ai/apply' && method === 'POST') {
     const b = await req.json().catch(() => ({}));
     if (!Array.isArray(b.ops) || !b.ops.length) return fail(400, 'ops');
