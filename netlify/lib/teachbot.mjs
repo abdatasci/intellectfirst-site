@@ -13,7 +13,7 @@ const APP_URL = (process.env.URL || 'https://intellectfirst.com').replace(/\/$/,
 export const STAFF_KB = { keyboard: [[{ text: '🕑 Today\'s lessons' }, { text: '📋 Register' }], [{ text: '🎯 Class task' }, { text: '🧪 Send test' }], [{ text: '📝 Send homework' }, { text: '🔁 Cover a lesson' }], [{ text: '📅 Next lessons' }, { text: '↪️ Reschedule a lesson' }], [{ text: '📚 IF English' }, { text: '👤 My account' }, { text: '❓ Help' }]], resize_keyboard: true, is_persistent: true };
 // Telegram keeps the old keyboard until the bot sends a new one: when the teacher menu changes, bump KBV and every
 // teacher gets the new keyboard (at once from the reminder job, or with their next message).
-export const KBV = '2026-11-30f';
+export const KBV = '2026-12-02a';
 // Three staff menus: teachers; the director and the manager (they teach too); the SMM (not a teacher)
 export const ADMIN_KB = { keyboard: [
   [{ text: '🏫 School today' }, { text: '📋 To-do' }],
