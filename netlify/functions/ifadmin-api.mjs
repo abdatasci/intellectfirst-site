@@ -296,6 +296,30 @@ export default async (req) => {
       const { setCover } = await import('../lib/cover.mjs');
       return json({ ok: true, lesson: await setCover(String(b.key), b.teacherId ? String(b.teacherId) : null, 'Director (via Claude)') });
     }
+    // cancel one lesson for the director: {key:'<classId>|YYYY-MM-DD|HH:MM', reason:'slate'|'son'|'teacher', note?, atSchool?}
+    // slate = late cancellation by the student (< 8 h): IF Admin UA, no make-up; teacher paid half only if at school waiting
+    if (path === 'lessoncancel' && method === 'POST') {
+      const b = await req.json().catch(() => ({})), m = String(b.key || '').match(/^([^|]+)\|(\d{4}-\d{2}-\d{2})\|(\d{2}:\d{2})$/), why = String(b.reason || '');
+      if (!m || !['slate', 'son', 'teacher'].includes(why)) return fail(400, 'bad');
+      const { doc, loadChanges, saveChanges, inClass } = await import('../lib/bot-core.mjs');
+      const cls = (await doc('classes')).find(c => c.id === m[1]); if (!cls) return fail(404, 'class');
+      const NOTE = { son: 'Cancelled by the student on time — no charge, make-up to arrange', slate: 'Late cancellation by the student (less than 8 hours) — charged (UA)', teacher: 'Cancelled by the teacher / school — make-up to arrange' };
+      const note = String(b.note || NOTE[why]).slice(0, 200), CH = await loadChanges();
+      delete CH.moves[b.key];
+      CH.cancel[b.key] = { note, by: 'Director (via Claude)', at: new Date().toISOString(), reason: why, ...(why === 'slate' ? { noMakeup: true, lateCancel: true } : {}), ...(b.atSchool ? { atSchool: true } : {}) };
+      await saveChanges(CH);
+      let reg = null;
+      if (why !== 'teacher') {
+        const marks = {}; (await doc('students')).filter(s => inClass(cls, s) && !/withdrawn|finished|frozen/i.test(s.status || '')).forEach(s => { marks[s.id] = why === 'son' ? 'exc' : 'abs'; });
+        const tm = (/(\d{1,2}:\d{2})\s*[–-]\s*(\d{1,2}:\d{2})/.exec(cls.schedule || '') || [])[2];
+        reg = await saveRegister({ key: b.key, classId: cls.id, label: cls.label, date: m[2], start: m[3], end: tm, teacherId: cls.teacherId }, marks, {}, { uid: 'director', name: 'Director (via Claude)', role: 'admin', quiet: true });
+      }
+      const st = getStore({ name: 'school', consistency: 'strong' }), lk = 'lessonlog/' + m[2].slice(0, 7), L = (await st.get(lk, { type: 'json' })) || {};
+      const e = L[b.key] || (L[b.key] = { classId: cls.id, label: cls.label, date: m[2], start: m[3], teacherId: cls.teacherId });
+      e.cancelled = true; e.cancelReason = why; e.note = note; delete e.checkIn; delete e.lateMin; e.correctedAt = new Date().toISOString(); e.correctedBy = 'Director (via Claude)';
+      await st.setJSON(lk, L);
+      return json({ ok: true, cancel: CH.cancel[b.key], register: reg && { ifadmin: reg.ifadmin } });
+    }
     const ll = path.match(/^lessonlog\/(\d{4}-\d{2})(?:\/(.+))?$/);
     if (ll) {
       const st = getStore({ name: 'school', consistency: 'strong' }), key = 'lessonlog/' + ll[1];
