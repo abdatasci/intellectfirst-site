@@ -4,6 +4,7 @@ import { getStore } from '@netlify/blobs';
 import { doc, getProfile, loadChanges, tgSend, tgToken } from './bot-core.mjs';
 import { lessonsOn, loadLog, today as todayStr } from './lessons.mjs';
 import { lessonButtons } from './teachbot.mjs';
+import { loadHomework } from './homework.mjs';
 
 /** Teachers: a nudge to clock in about 20 minutes before the lesson and a second one 5 minutes before (if still not clocked in); the director and managers: an alert when a lesson started
     10 minutes ago and nobody checked in. Each sent once per lesson (flags in the lesson log). */
@@ -29,10 +30,21 @@ export async function lessonWatch(classes, links) {
   const extra = l => { const N = tOf(l.teacherId).notify || []; return staff.filter(x => !(x.teacherId && x.teacherId === l.teacherId) && (N.includes(x.uid) || (x.teacherId && N.includes(x.teacherId)))); };
   let n = 0, dirty = false;
   const entry = l => L[l.key] || (L[l.key] = { classId: l.classId, label: l.label, date: l.date, start: l.start, end: l.end, teacherId: l.teacherId });
+  // the homework the class had for this lesson, in the first reminder (director, 2 Dec 2026): what to check when the lesson starts
+  const HW = soon.length ? await loadHomework().catch(() => []) : [];
+  const hwFor = l => {
+    const due = HW.filter(h => h.classId === l.classId && h.due === l.date);
+    if (!due.length) { const last = HW.filter(h => h.classId === l.classId && h.due < l.date).sort((a, b) => b.due.localeCompare(a.due))[0];
+      return '\n\n📝 No homework was set for this lesson.' + (last ? `\nLast homework (due ${last.due.slice(8)}.${last.due.slice(5, 7)}): ${String(last.text).slice(0, 300)}` : ''); }
+    return '\n\n📝 Homework for this lesson — check it at the start:\n' + due.map(h => {
+      const c = Object.values(h.checks || {}), said = c.filter(x => x.s === 'claimed').length;
+      return `• ${h.kind === 'test' ? '🧪 ' : ''}${String(h.text).slice(0, 400)}${said ? ` (${said} student${said === 1 ? '' : 's'} said they have done it)` : ''}`;
+    }).join('\n');
+  };
   for (const l of soon) {
     const e = entry(l); if (e.checkIn || e.cancelled || e.pinged) continue;
-    for (const s of staff.filter(x => x.teacherId && x.teacherId === l.teacherId)) { try { await tgSend(s.chatId, `🕑 ${l.label} starts at ${l.start}${l.room ? ' (' + l.room + ')' : ''}.\nPress ✅ Clock in when you start (from 5 minutes before), then take the register here or on the website.`, { reply_markup: { inline_keyboard: lessonButtons(l, e) } }); n++; } catch (x) {} }
-    for (const s of extra(l)) { try { await tgSend(s.chatId, `🕑 ${first(l.teacherId)}’s lesson: ${l.label} starts at ${l.start}${l.room ? ' (' + l.room + ')' : ''}.\nYou can ✅ Clock in for ${first(l.teacherId)} when it starts (from 5 minutes before), then take the register here or on the website.`, { reply_markup: { inline_keyboard: lessonButtons(l, e) } }); n++; } catch (x) {} }
+    for (const s of staff.filter(x => x.teacherId && x.teacherId === l.teacherId)) { try { await tgSend(s.chatId, `🕑 ${l.label} starts at ${l.start}${l.room ? ' (' + l.room + ')' : ''}.\nPress ✅ Clock in when you start (from 5 minutes before), then take the register here or on the website.` + hwFor(l), { reply_markup: { inline_keyboard: lessonButtons(l, e) } }); n++; } catch (x) {} }
+    for (const s of extra(l)) { try { await tgSend(s.chatId, `🕑 ${first(l.teacherId)}’s lesson: ${l.label} starts at ${l.start}${l.room ? ' (' + l.room + ')' : ''}.\nYou can ✅ Clock in for ${first(l.teacherId)} when it starts (from 5 minutes before), then take the register here or on the website.` + hwFor(l), { reply_markup: { inline_keyboard: lessonButtons(l, e) } }); n++; } catch (x) {} }
     e.pinged = true; dirty = true;
   }
   for (const l of soon2) {   // second reminder, when clock-in opens (5 minutes before)

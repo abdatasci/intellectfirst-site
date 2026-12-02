@@ -204,6 +204,23 @@ export default async (req) => {
     }
     // the director's own private student (not IF Academy's): account track "private", a private class c-pv-<uid> taught by the
     // director, and no IF Admin record. {label, schedule, bookId, unlinkSid} — unlinkSid: an IF Admin record to detach from the account
+    // make an account staff: {position:'teacher'|'manager'|'smm'|'reception'|'other', teacherId?} (same as Admin → access → approve staff)
+    const sa = path.match(/^accounts\/([A-Za-z0-9-]+)\/staff$/);
+    if (sa && method === 'POST') {
+      const b = await req.json().catch(() => ({})), U = getStore({ name: 'ielts', consistency: 'strong' }), uid = sa[1];
+      const dir = (await U.get('directory', { type: 'json' })) || {}, p = await U.get(`u/${uid}/profile`, { type: 'json' });
+      if (!p) return fail(404, 'account');
+      const pos = ['teacher', 'manager', 'smm', 'reception', 'other'].includes(b.position) ? b.position : 'teacher';
+      p.role = pos === 'manager' ? 'admin' : 'teacher'; p.staffPos = pos; p.track = ''; p.manager = pos === 'manager'; p.smm = pos === 'smm'; delete p.request; delete p.declined;
+      if (b.teacherId) {
+        const S4 = getStore({ name: 'school', consistency: 'strong' }), list = (await S4.get('teachers', { type: 'json' })) || [];
+        list.forEach(t => { if (t.uid === uid) t.uid = null; }); const t = list.find(x => x.id === b.teacherId);
+        if (t) { t.uid = uid; if (!t.phone && p.phone) t.phone = p.phone; p.teacherId = t.id; } await S4.setJSON('teachers', list);
+      }
+      await U.setJSON(`u/${uid}/profile`, p);
+      dir[uid] = { ...(dir[uid] || {}), role: p.role, staffPos: pos, duty: p.smm ? 'smm' : p.manager ? 'manager' : '', track: '', request: null, teacherId: p.teacherId || null }; await U.setJSON('directory', dir);
+      return json({ ok: true, profile: { name: p.name, role: p.role, staffPos: pos, teacherId: p.teacherId || null } });
+    }
     const pa = path.match(/^accounts\/([A-Za-z0-9-]+)\/private$/);
     if (pa && method === 'POST') {
       const b = await req.json().catch(() => ({})), U = getStore({ name: 'ielts', consistency: 'strong' }), uid = pa[1];
