@@ -285,6 +285,29 @@ export async function sweep(max = 15) {
   return n;
 }
 
+/**
+ * Receipts for payments made before the receipt system existed (they sit in rcpt/base, so sweep() skips them).
+ * For each paid row of the given months with no receipt yet: take it out of the base and settle it (quiet: no staff
+ * fallback, WhatsApp to guardians as usual). dry = only count. Works through at most `max` per call.
+ */
+export async function backfill(months, { max = 8, dry = false, sids = null } = {}) {
+  const P = await coll('payments'), B = await base(P), L = await listAll(), todo = [];
+  for (const m of months) for (const [sid, r] of Object.entries((P[m] || {}).rows || {})) {
+    if (sids && !sids.includes(sid)) continue;
+    if (!(+r.paid > 0) || !((B[m] || {})[sid] > 0)) continue;
+    if (L.some(x => x.sid === sid && x.month === m && !x.void)) continue;
+    todo.push([sid, m]);
+  }
+  if (dry) return { left: todo.length, todo };
+  const done = [];
+  for (const [sid, m] of todo.slice(0, max)) {
+    const b = (await S().get('rcpt/base', { type: 'json' })) || {}; if (b[m]) { delete b[m][sid]; await S().setJSON('rcpt/base', b); }
+    const o = await settle(sid, m, { quiet: true, by: 'backfill' });
+    done.push({ sid, month: m, no: o.issued[0]?.no || null, sent: o.sent, error: o.error || null });
+  }
+  return { done, left: todo.length - done.length };
+}
+
 /** The last receipt for a student and month (to send again), or null. */
 export async function lastFor(sid, month) { return (await listAll()).filter(x => x.sid === sid && x.month === month && !x.void).at(-1) || null; }
 export async function pdfOf(no) { const b = await R().get('pdf/' + no, { type: 'arrayBuffer' }); return b ? new Uint8Array(b) : null; }

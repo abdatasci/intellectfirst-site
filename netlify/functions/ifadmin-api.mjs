@@ -322,6 +322,12 @@ export default async (req) => {
         .map(n => ({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), n, min, day: d, by: 'Director', ...(b.reset === 'l' ? { reset: 'l' } : {}) }));   // reset:'l' = do the listening again (2 Dec 2026)
       all.push(...add); await st.setJSON('testtime', all); return json({ ok: true, added: add });
     }
+    if (path === 'receipt/backfill' && method === 'POST') {   // {months:['2026-11'], max?, dry?, sids?}: receipts for payments made before receipts existed
+      const b = await req.json().catch(() => ({})), months = (Array.isArray(b.months) ? b.months : []).filter(m => /^\d{4}-\d{2}$/.test(m)).slice(0, 3);
+      if (!months.length) return fail(400, 'months');
+      const { backfill } = await import('../lib/payreceipt.mjs');
+      return json(await backfill(months, { max: Math.max(1, Math.min(15, +b.max || 8)), dry: !!b.dry, sids: Array.isArray(b.sids) ? b.sids : null }));
+    }
     if (path === 'receipt/resend' && method === 'POST') {   // {sid, month, waOnly?}: the latest receipt of that month, again
       const b = await req.json().catch(() => ({})); if (!/^[\w-]+$/.test(b.sid || '') || !/^\d{4}-\d{2}$/.test(b.month || '')) return fail(400, 'bad');
       const { resendFor } = await import('../lib/payreceipt.mjs'); return json(await resendFor(b.sid, b.month, b.waOnly));
