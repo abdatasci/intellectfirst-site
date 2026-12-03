@@ -24,7 +24,7 @@ button{cursor:pointer}
 .brand small{display:block;font-size:12.5px;letter-spacing:.08em;color:var(--gold);text-transform:uppercase;font-weight:700}
 .spacer{flex:1}
 .nav{display:flex;gap:4px}
-.nav a{text-decoration:none;font-weight:600;font-size:15px;color:var(--muted);padding:8px 12px;border-radius:999px}
+.nav a{text-decoration:none;white-space:nowrap;font-weight:600;font-size:15px;color:var(--muted);padding:8px 12px;border-radius:999px}
 .nav a.on{background:var(--navy);color:#fff}
 .who{display:flex;align-items:center;gap:8px;font-size:14px}
 .who .chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;font-weight:600;color:var(--navy);text-decoration:none;white-space:nowrap}
@@ -303,3 +303,5 @@ figure.ch svg{width:100%;height:auto;display:block}
 .badge.lis{background:#dfeaf6;color:var(--navy)}.badge.rea{background:#e8f0e2;color:#2e5a2e}
 /* iPhone in dark mode drew a white caret on light fields: the caret now follows the text colour */
 input,textarea,[contenteditable]{caret-color:currentColor}
+
+.panel.wide{max-width:none}
