@@ -206,6 +206,28 @@ export default async (req) => {
 
   if (profile && await ensureTrial(uid, profile)) await putProfile(uid, profile);
   if (!profile?.role) return fail(403, 'activate');
+  // The student's IELTS goal (target band, exam date, daily study time, format), shown on the account card (3 Dec 2026)
+  if (path === 'goal' && method === 'POST') {
+    const b = await req.json().catch(() => ({}));
+    const t = Number(b.target), g = { ...(profile.goal || {}) };
+    if ('target' in b) { if (t >= 1 && t <= 9) g.target = Math.round(t * 2) / 2; else delete g.target; }
+    if ('date' in b) { if (/^\d{4}-\d{2}-\d{2}$/.test(String(b.date || ''))) g.date = String(b.date); else delete g.date; }
+    if ('daily' in b) { const d = String(b.daily || '').slice(0, 20); if (d) g.daily = d; else delete g.daily; }
+    if ('format' in b) g.format = b.format === 'General Training' ? 'General Training' : 'Academic';
+    g.at = new Date().toISOString(); profile.goal = g; await putProfile(uid, profile);
+    return json({ goal: g });
+  }
+  // A full mock exam (Listening, Reading, Writing and Speaking in one sitting): the four bands and the overall band (3 Dec 2026)
+  if (path === 'full' && method === 'POST') {
+    const b = await req.json().catch(() => ({}));
+    const id = String(b.id || '').replace(/[^a-z0-9]/gi, '').slice(0, 24); if (!id) return fail(400, 'id');
+    const bands = {}; for (const k of ['listening', 'reading', 'writing', 'speaking']) { const v = Number(b.bands?.[k]); if (b.bands?.[k] != null && v >= 0 && v <= 9) bands[k] = Math.round(v * 2) / 2; }
+    const vals = Object.values(bands), overall = vals.length === 4 ? Math.round(vals.reduce((a, x) => a + x, 0) / 4 * 2) / 2 : null;
+    const row = { id, n: Math.max(1, Math.min(99, Math.round(+b.n || 1))), at: new Date().toISOString(), bands, overall, refs: Object.fromEntries(Object.entries(b.refs || {}).slice(0, 4).map(([k, v]) => [String(k).slice(0, 12), String(v).slice(0, 40)])) };
+    profile.full = [...(profile.full || []).filter(x => x.id !== id), row].slice(-40); await putProfile(uid, profile);
+    if (profile.role === 'student' || profile.role === 'guest') { try { const { activity } = await import('../lib/activity.mjs'); await activity(`🎓 ${profile.name || 'A student'} finished a full IELTS mock exam ${row.n}: ${overall != null ? 'overall ' + overall : vals.length + ' of 4 skills'}`); } catch {} }
+    return json({ full: row });
+  }
   // writing that is late, too short, or could not be marked (no full access, daily limit, AI error) is still kept:
   // saved unmarked with the minutes it was late, so the student and the teacher always have it (27 Nov 2026)
   if (path === 'keep' && method === 'POST') {

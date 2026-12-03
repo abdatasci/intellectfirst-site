@@ -188,7 +188,7 @@
       $('#sub').onclick = function () { var left = 40 - answered(all, ans); if (confirm(left ? 'You have ' + left + ' unanswered question' + (left > 1 ? 's' : '') + '. Submit anyway?' : 'Submit your answers?')) finish(false); };
       function finish(timeUp) {
         if (done) return; done = true; endT(); window.onbeforeunload = null;
-        var s = score(all, ans), b = toBand('reading', s.score); saveResult('rmock:' + t.id, s.score, s.total, b); setTimeout(function () { record('svn', { skill: 'reading', taskId: t.id, title: t.name, mock: true, score: s.score, total: s.total, band: b, seconds: Math.round((Date.now() - t0) / 1000), answers: ans }); });
+        var s = score(all, ans), b = toBand('reading', s.score); saveResult('rmock:' + t.id, s.score, s.total, b); if (window.IFFULL) IFFULL.done('reading', b, t.id); setTimeout(function () { record('svn', { skill: 'reading', taskId: t.id, title: t.name, mock: true, score: s.score, total: s.total, band: b, seconds: Math.round((Date.now() - t0) / 1000), answers: ans }); });
         var per = ps.map(function (p, i) { var x = score(p.groups, ans); return '<div><span>Passage ' + (i + 1) + '</span><b>' + x.score + ' / ' + x.total + '</b></div>'; }).join('');
         view.innerHTML = '<section class="hero" style="padding-bottom:6px"><div class="eyebrow">' + (timeUp ? 'Time is up' : 'Test complete') + '</div><h1>' + esc(t.name) + '</h1></section>' + resultBox(s, b, per) + saveNote('svn') +
           '<p class="hint">The band is an estimate from the usual Academic Reading conversion table. Below, every answer is marked: ✓ correct, ✗ with the right answer.</p>' +
@@ -305,7 +305,7 @@
       $('#sub').onclick = function () { finish(); };
       function finish() {
         if (done) return; done = true; pl.kill(); window.onbeforeunload = null; stop.forEach(function (f) { try { f(); } catch (e) {} });
-        var s = score(all, ans), b = toBand('listening', s.score); saveResult('lmock:' + t.id, s.score, s.total, b); setTimeout(function () { record('svn', { skill: 'listening', taskId: t.id, title: t.name, mock: true, score: s.score, total: s.total, band: b, answers: ans }); });
+        var s = score(all, ans), b = toBand('listening', s.score); saveResult('lmock:' + t.id, s.score, s.total, b); if (window.IFFULL) IFFULL.done('listening', b, t.id); setTimeout(function () { record('svn', { skill: 'listening', taskId: t.id, title: t.name, mock: true, score: s.score, total: s.total, band: b, answers: ans }); });
         var per = ps.map(function (p, i) { var x = score(p.groups, ans); return '<div><span>Part ' + (i + 1) + '</span><b>' + x.score + ' / ' + x.total + '</b></div>'; }).join('');
         view.innerHTML = '<section class="hero" style="padding-bottom:6px"><div class="eyebrow">Test complete</div><h1>' + esc(t.name) + '</h1></section>' + resultBox(s, b, per) + saveNote('svn') +
           '<p class="hint">The band is an estimate from the usual Listening conversion table. Review each part below and read the transcript.</p>' +

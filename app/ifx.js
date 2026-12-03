@@ -88,13 +88,13 @@
   function trialHTML() {
     var p = ME && ME.profile;
     // Free access earned by activity (director, 3 Dec 2026): free for students until the end of December 2026; from January 2027
-    // a month of free access needs 90% activity (lessons attended + homework done) the month before. Below that: the student plan.
+    // a month of free access needs 90% activity (lessons + homework + app use) the month before. Below that: the student plan.
     if (p && !p.forever && p.role === 'student') {
       var A = ME.activity, need = A ? A.need : 90, now = A && A.month || '';
-      var sofar = A && A.score != null ? 'This month so far: <b>' + A.score + '% active</b>' + (A.att.of ? ' · lessons ' + A.att.done + '/' + A.att.of : '') + (A.hw.of ? ' · homework ' + A.hw.pct + '%' : '') + '.' : '';
-      if (ME.access === 'free') return '<div class="taster trial"><div><b>⏸ Free access is paused this month</b><span>Last month you were ' + (p.act && p.act.score != null ? p.act.score + '%' : 'under ' + need + '%') + ' active. Be ' + need + '% active this month to get it back next month, or take the student plan (5 000 ₸ a month). ' + sofar + '</span></div><a class="btn gold" href="/me/#/upgrade" target="_top">Student plan</a></div>';
-      if (A && now < A.from) return '<div class="taster trial"><div><b>🎓 Everything is free for you until 31 December</b><span>From January, free access depends on your activity: be at least ' + need + '% active (lessons attended + homework done) each month to keep it free the next month. ' + sofar + '</span></div></div>';
-      if (A) return '<div class="taster trial"><div><b>🎓 Free access: be ' + need + '% active to keep it next month</b><span>' + (sofar || 'Attend your lessons and do your homework to keep everything free.') + '</span></div></div>';
+      var sofar = A && A.score != null ? 'This month so far: <b>' + A.score + '% active</b>' + (A.att.of ? ' · lessons ' + A.att.done + '/' + A.att.of : '') + (A.hw.of ? ' · homework ' + A.hw.pct + '%' : '') + (A.app && A.app.days != null ? ' · app ' + A.app.days + '/' + A.app.of + ' days' : '') + '.' : '';
+      if (ME.access === 'free') return '<div class="taster trial"><div><b>⏸ Free access is paused this month</b><span>Last month you were ' + (p.act && p.act.score != null ? p.act.score + '%' : 'under ' + need + '%') + ' active. Be ' + need + '% active this month to get it back next month, or take the student plan (4 990 ₸ a month). ' + sofar + '</span></div><a class="btn gold" href="/me/#/upgrade" target="_top">Student plan</a></div>';
+      if (A && now < A.from) return '<div class="taster trial"><div><b>🎓 Everything is free for you until 31 December</b><span>From January, free access depends on your activity: be at least ' + need + '% active (lessons in class or online, homework, and the app at least 3 days a week) each month to keep it free the next month. ' + sofar + '</span></div></div>';
+      if (A) return '<div class="taster trial"><div><b>🎓 Free access: be ' + need + '% active to keep it next month</b><span>' + (sofar || 'Attend your lessons (in class or online), do your homework and use the app at least 3 days a week to keep everything free.') + '</span></div></div>';
       return '';
     }
     if (!p || p.role !== 'guest' || !p.trialUntil) return '';
@@ -312,6 +312,7 @@
     } else {
       var c = BY.ielts, tools = IFX_DIR.filter(function (x) { return x.s === 'ielts'; }), usedU = {};
       h = appHero('IF IELTS', 'Four skills. In each one: learn the language and the strategy first, then practise with real-format tasks.', list);
+      h += '<div id="ielts-band"></div>'; setTimeout(ieltsBand, 0);
       var books = COURSES.filter(function (k) { return k.track === 'ielts' && k.ef; });
       if (books.length) h += '<div class="sec"><h2>📘 Coursebook vocabulary</h2><p class="sec-d">Cambridge Vocabulary for IELTS, unit by unit: words, reading, listening, speaking and a unit check.</p></div><div class="grid">' + books.map(courseCard).join('') + '</div>';
       if (slidesOK('ielts')) { h += '<div id="ielts-slides"></div>'; setTimeout(ieltsSlides, 0); }
@@ -333,6 +334,16 @@
      in the My account viewer, which checks the level again and gives the key only to staff and to students in a class. */
   var SLIDES = null;
   function slidesOK(key) { return !!(access().staff || S.teacher || (ME && ME.student && (S.cls || []).indexOf(key) >= 0)); }
+  /* The student's account card and band ladder (lowest → 9.0) from the IELTS Centre, with the way into the full mock exams (3 Dec 2026). */
+  function ieltsBand() {
+    var box = $('#ielts-band'); if (!box || !ME || !ME.profile) return;
+    var load = window.IFLadder ? Promise.resolve() : new Promise(function (ok) { var sc = document.createElement('script'); sc.src = '/a/ielts/ladder.js?v=2'; sc.onload = ok; sc.onerror = ok; document.head.appendChild(sc); });
+    Promise.all([load, fetch('/api/ielts/me', { credentials: 'same-origin', headers: hdrs() }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })]).then(function (r) {
+      var d = r[1], box2 = $('#ielts-band'); if (!box2 || !window.IFLadder) return;
+      var p = (d && d.profile) || {}, cta = '<div class="ifl-cta"><a class="btn gold" href="/a/ielts/#/exam">Full mock exam · 4 skills</a><a class="btn ghost" href="/a/ielts/#/progress">Set my target</a></div>';
+      box2.innerHTML = IFLadder.html(IFLadder.compute(d ? d.attempts : [], p), { name: p.name || ME.profile.name || '', email: (d && d.user && d.user.email) || '', access: ME.access === 'free' ? 'Free account' : 'Full access', cta: cta });
+    });
+  }
   function ieltsSlides() {
     if (!$('#ielts-slides')) return;
     (SLIDES ? Promise.resolve(SLIDES) : fetch('/lessons/index.json').then(function (r) { return r.json(); }).then(function (d) { SLIDES = d; return d; })).then(function (d) {

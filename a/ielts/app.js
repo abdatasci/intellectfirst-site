@@ -49,6 +49,7 @@
     return ME;
   }
   function role() { return ME && ME.profile && ME.profile.role; }
+  window.IFC = { me: function () { return ME; }, api: function (p, o) { return api(p, o); }, loadMe: function () { return loadMe(); }, needAccount: function (n) { return needAccount(n); } };
   function staff() { return role() === 'teacher' || role() === 'admin'; }
   function needAccount(next) {
     if (!USER) { lsSet('ielts.next', next || location.hash); go('#/login'); return true; }
@@ -94,7 +95,7 @@
     var snap = '';
     if (USER && role()) {
       var last = scored.slice(-5), avg = last.length ? half(last.reduce(function (s, a) { return s + a.band; }, 0) / last.length) : null;
-      snap = '<section class="section"><div class="sec-head"><div><h2>Welcome back, ' + esc((ME.profile.name || '').split(' ')[0]) + '</h2><p>Your Writing so far.</p></div><a class="btn ghost sm" href="#/progress">Full progress →</a></div>' +
+      snap = window.IFLadder ? '<section class="section">' + ladderHtml(false) + '</section>' : '<section class="section"><div class="sec-head"><div><h2>Welcome back, ' + esc((ME.profile.name || '').split(' ')[0]) + '</h2><p>Your Writing so far.</p></div><a class="btn ghost sm" href="#/progress">Full progress →</a></div>' +
         '<div class="stats" style="margin-top:0"><div class="stat"><span>Essays marked</span><b>' + scored.length + '</b></div>' +
         '<div class="stat"><span>Latest band</span><b>' + band(scored.length ? scored[scored.length - 1].band : null) + '</b></div>' +
         '<div class="stat"><span>Average (last 5)</span><b>' + band(avg) + '</b></div></div></section>';
@@ -103,7 +104,7 @@
     }
     view.innerHTML =
       '<section class="hero"><div class="eyebrow">IF Academy · Academic IELTS</div><h1>IELTS Centre</h1>' +
-      '<p class="lead">Everything for IELTS in one place: Listening, Reading, Writing and Speaking, each with practice and a full mock test, plus vocabulary apps and your progress over time.</p></section>' + snap +
+      '<p class="lead">Everything for IELTS in one place: Listening, Reading, Writing and Speaking, each with practice and a full mock test, plus vocabulary apps and your progress over time.</p><div class="row" style="margin-top:16px"><a class="btn gold" href="#/exam">Full mock exams · all 4 skills</a><a class="btn ghost" href="#/progress">My band ladder</a></div></section>' + snap +
       (window.IFRL ? IFRL.skillsHTML() : '') +
       '<section class="section"><div class="sec-head"><div><h2>Study and practise</h2><p>Each place has one job: practise the four skills, study the vocabulary book, or play and revise grammar. Marked tests are above.</p></div></div><div class="grid">' +
       APPS.filter(function (a) { return !a.hidden; }).map(function (a) { return '<a class="card" href="#/app/' + a.slug + '"><span class="tag">' + esc(a.tag) + '</span><h3>' + esc(a.name) + '</h3><p>' + esc(a.desc) + '</p><span class="go">Open →</span></a>'; }).join('') +
@@ -448,6 +449,7 @@
     var att = ((ME && ME.attempts) || []).filter(function (a) { return a.mock === mid; });
     var t1 = att.filter(function (a) { return a.part === 1; })[0], t2 = att.filter(function (a) { return a.part === 2; })[0];
     var b1 = t1 ? t1.band : 0, b2 = t2 ? t2.band : 0, overall = typeof b1 === 'number' || typeof b2 === 'number' ? half(((b1 || 0) + 2 * (b2 || 0)) / 3) : null;
+    if (window.IFFULL) IFFULL.done('writing', att.some(function (a) { return typeof a.band === 'number'; }) ? overall : null, mid);
     view.innerHTML = '<div class="report-head"><div class="big"><small>Writing band</small>' + band(overall) + '</div><div><div class="eyebrow" style="color:var(--gold-soft)">Mock test · ' + when((t2 || t1 || {}).at) + '</div><p style="margin-top:6px">Task 1 scored ' + band(t1 ? b1 : null) + ' and Task 2 scored ' + band(t2 ? b2 : null) + '. In IELTS, Task 2 counts twice as much as Task 1.</p></div></div>' +
       '<div class="grid" style="margin-top:16px">' + [t1, t2].map(function (a, i) {
         return a ? '<a class="card" href="#/report/' + a.id + '"><span class="tag">Task ' + (i + 1) + ' · ' + a.words + ' words' + (a.saved ? ' · not marked' : '') + lateNote(a) + '</span><h3>' + esc(a.title) + '</h3><div style="font-family:var(--serif);font-size:34px;color:var(--navy);font-weight:700">' + band(a.band) + '</div><span class="go">Full report →</span></a>'
@@ -506,14 +508,32 @@
       };
     });
   }
+  /* ---------- account card and band ladder (lowest → 9.0), goal settings ---------- */
+  function ladderHtml(edit) {
+    if (!window.IFLadder || !ME || !ME.profile) return '';
+    var d = IFLadder.compute(ME.attempts || [], ME.profile), g = ME.profile.goal || {}, days = null;
+    if (g.date) { days = Math.ceil((new Date(g.date + 'T09:00:00') - Date.now()) / 864e5); if (days < 0) days = null; }
+    return IFLadder.html(d, { name: ME.profile.name || (USER && USER.name) || '', email: (USER && USER.email) || ME.profile.email || '', edit: edit, daysTo: days,
+      access: role() === 'student' ? 'IF Academy student' : staff() ? 'Teacher' : '',
+      cta: '<div class="ifl-cta"><a class="btn gold" href="#/exam">Take a full mock exam</a>' + (edit ? '' : '<a class="btn ghost" href="#/progress">My progress</a>') + '</div>' });
+  }
+  function wireGoal(again) {
+    view.querySelectorAll('[data-goal]').forEach(function (el) {
+      el.onchange = async function () {
+        var b = {}; b[el.dataset.goal] = el.dataset.goal === 'target' ? (el.value ? +el.value : null) : el.value;
+        try { await api('goal', { method: 'POST', body: b }); await loadMe(); toast('Saved'); again(); } catch (e) { toast('Could not save. Please try again.'); }
+      };
+    });
+  }
   async function vProgress() {
     setNav('progress'); await loadBank();
     if (needAccount('#/progress')) return;
     await loadMe(); header();
     view.innerHTML = '<section class="hero" style="padding-bottom:6px"><div class="eyebrow">' + esc(ME.profile.name) + '</div><h1>My progress</h1><p class="lead">Every Listening and Reading test, marked essay and speaking test, your band over time and how each criterion is developing.</p></section>' +
+      ladderHtml(true) +
       progressHtml(ME.profile, ME.attempts || [], '#/report/') +
       ((ME.attempts || []).length ? '<div class="row" style="margin-top:22px"><button class="btn ghost sm" id="clearall">Clear all my results</button></div>' : '');
-    wireDeletes('attempt/', vProgress);
+    wireDeletes('attempt/', vProgress); wireGoal(vProgress);
     var ca = $('#clearall');
     if (ca) ca.onclick = async function () {
       if (!confirm('Delete ALL your marked work and progress? This cannot be undone.')) return;
@@ -765,6 +785,7 @@
       try {
         var r = await api('speak', { method: 'POST', body: { topicId: topicId, scope: scope, answers: payload } });
         LAST_AUDIO[r.attempt.id] = answers.map(function (a) { return a.audio; });
+        if (window.IFFULL && scope === 'full') IFFULL.done('speaking', r.attempt.result && r.attempt.result.overall, topicId, r.attempt.id);
         await loadMe(); go('#/report/' + r.attempt.id);
       } catch (e) {
         view.innerHTML = '<div class="panel"><h2>Marking failed</h2><p class="sub">' + (e.code === 'members' ? 'AI marking is part of full access. IF Academy students: ask your teacher to confirm your account (or enter your class code in My account). Your answer is saved on this device.' : e.code === 'quota' ? 'You have used today\'s speaking markings. Try again tomorrow.' : 'Something went wrong. Please try again.') + '</p><button class="btn" id="again">Try again</button></div>';
@@ -802,6 +823,7 @@
     window.scrollTo(0, 0);
     try {
       if (window.IFRL && IFRL.route(parts)) return;
+      if (window.IFFULL && IFFULL.route(parts)) return;
       switch (parts[0]) {
         case '': return vHome();
         case 'login': return USER && role() ? go('#/') : vLogin();
