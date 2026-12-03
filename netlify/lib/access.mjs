@@ -6,9 +6,12 @@
 // ('tutor' = a teacher from outside IF Academy on the Teacher plan: a guest account that pays, with Teach mode in IF English);
 // profile.paidUntil: ISO date for paid outside learners. profile.alumniUntil: end of an IF Alumni year.
 // profile.leftUntil: a student who left IF Academy keeps full access until this date (a month after leaving).
-// Free period for students, counted from 20.11.2026 (director, 21.11.2026): IF Academy (class) students six months,
-// individual students three. Shown as a notice in IF App (app/ifx.js trialHTML). Nothing here ends access on these dates yet.
-export const STUDENT_FREE_UNTIL = { if: '2027-05-20', private: '2027-02-20' };
+// Free access for students (director, 3 Dec 2026, replacing the free period to May/February 2027): everything is free
+// until the end of December 2026; from January 2027 a student keeps free full access for a month only when they were
+// at least 90% active the month before (attendance + homework, lib/activity-score.mjs). Below that: a free account
+// until they are active again, or the student plan (5 000 ₸ a month).
+import { lostFree } from './activity-score.mjs';
+export const STUDENT_FREE_UNTIL = { if: '2026-12-31', private: '2026-12-31' };
 export const TRACKS = ['if', 'private', 'alumni', 'outside', 'tutor', 'parent', 'staff'];
 export const TRACK_LABEL = { if: 'IF Academy student', private: 'Individual student', alumni: 'IF Alumni', outside: 'Outside learner', tutor: 'Teacher (Teacher plan)', staff: 'IF Academy staff', parent: 'Parent (Young Learners)' };
 export function paidActive(p) { return !!(p?.paidUntil && Date.parse(p.paidUntil) > Date.now()); }
@@ -29,6 +32,7 @@ export function tier(p) {
     const now = Date.now();
     if (p.track === 'alumni') return p.alumniUntil && Date.parse(p.alumniUntil) < now && !paidActive(p) ? 'free' : 'member';
     if (p.leftUntil && Date.parse(p.leftUntil) < now && !paidActive(p)) return 'free';
+    if (lostFree(p) && !paidActive(p)) return 'free';   // less than 90% active last month (from January 2027)
     return 'member';
   }
   if (p.role === 'guest' && (paidActive(p) || trialActive(p))) return 'member';

@@ -95,6 +95,7 @@ async function putProfile(uid, p) {
 // so self-study online access sits at about a fifth of it (6 months ≈ one month of group lessons).
 const MEMBERSHIP = {
   plans: { 1: 9900, 3: 24900, 6: 44900, 12: 79900 },   // the year costs less a month than 6 months (about 4 months free against paying monthly)
+  studentPlan: 5000,   // IF Academy students below 90% activity (director, 3 Dec 2026): full access for a month
   teacherPlans: { 1: 4000, 3: 8000, 6: 10000, 12: 20000 },   // Teacher plan: Teach mode, class games, all lessons for use in class
   trialDays: TRIAL_DAYS,
   offer: '',
@@ -540,7 +541,14 @@ export default async (req) => {
       const ck = (req.headers.get('cookie') || '').match(/(?:^|;\s*)if_dev=([\w-]{16,64})/), x = ck && pendingQr(ck[1]);
       if (x && Array.isArray(x.st) && JSON.stringify(x.st) !== JSON.stringify(profile.study || [])) { profile.study = x.st.slice(0, 8); if (x.lv) profile.level = String(x.lv).slice(0, 40); await putProfile(uid, profile); }
     }
-    const out = { user: { id: uid, email: user.email, name: profile?.name || user.name || '' }, profile, access: tier(profile), membership: await membership() };
+    // free access earned by activity (from January 2027): last month's result is stamped once a month, this month's shown live
+    let actNow = null;
+    if (profile && profile.role === 'student') {
+      const AS = await import('../lib/activity-score.mjs'), s0 = profile.studentId ? (await doc('students')).find(x => x.id === profile.studentId) : null;
+      if (await AS.stampActivity(profile, s0)) await putProfile(uid, profile);
+      if (s0) { const r = await AS.activityOf(s0, AS.thisMonth()); actNow = { ...r, need: AS.ACT_NEED, from: AS.ACT_FROM, last: profile.act || null }; }
+    }
+    const out = { user: { id: uid, email: user.email, name: profile?.name || user.name || '' }, profile, access: tier(profile), membership: await membership(), ...(actNow ? { activity: actNow } : {}) };
     if (profile?.studentId) {
       const s = (await doc('students')).find(x => x.id === profile.studentId);
       const classes = (await doc('classes')).filter(c => inClass(c, s));
@@ -598,6 +606,10 @@ export default async (req) => {
     if (!profile?.role) return fail(403, 'activate');
     if (isMember(profile)) return json({ profile, access: tier(profile) });
     const b = await req.json().catch(() => ({}));
+    if (profile.role === 'student') {   // a student below 90% activity asks for the student plan (5 000 ₸ a month)
+      profile.request = { track: profile.track || 'if', paid: true, plan: 'student', months: Math.max(1, Math.min(12, +b.months || 1)), note: str(b.note, 300), at: new Date().toISOString() };
+      await putProfile(uid, profile); return json({ profile, access: tier(profile) });
+    }
     const track = TRACKS.includes(b.track) ? b.track : (profile.track || 'outside');
     profile.request = { track, paid: ['outside', 'tutor', 'parent'].includes(track), months: Math.max(1, Math.min(12, +b.months || 1)), note: str(b.note, 300), at: new Date().toISOString() };
     profile.track = track;
@@ -1364,7 +1376,7 @@ export default async (req) => {
         const from = paidActive(p) ? new Date(p.paidUntil) : new Date();
         from.setMonth(from.getMonth() + months);
         p.paidUntil = from.toISOString(); p.track = p.track || 'outside'; delete p.request;
-        const amount = Math.round(+String(b.amount || '').replace(/[^\d.]/g, '') || 0) || (b.amount === '' || b.amount == null ? +((await membership())[p.track === 'tutor' ? 'teacherPlans' : 'plans'][months] || 0) : 0);
+        const amount = Math.round(+String(b.amount || '').replace(/[^\d.]/g, '') || 0) || (b.amount === '' || b.amount == null ? (p.role === 'student' ? (+(await membership()).studentPlan || 5000) * months : +((await membership())[p.track === 'tutor' ? 'teacherPlans' : 'plans'][months] || 0)) : 0);
         if (amount > 0) {
           const fin = await finDoc(), today = new Date().toISOString().slice(0, 10);
           fin.push({ id: newId('f'), month: today.slice(0, 7), date: today, type: 'income', category: p.track === 'tutor' ? 'Teacher plan' : 'Online membership', amount, note: `${p.name} · ${months} month${months > 1 ? 's' : ''}`, source: `member:${b.uid}:${Date.now()}` });

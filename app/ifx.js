@@ -87,14 +87,15 @@
   /* Full-access trial countdown (guests in their 7-day trial, not paid). */
   function trialHTML() {
     var p = ME && ME.profile;
-    // Free full access, counted from 20.11.2026 (director, 21.11.2026): IF Academy (class) students six months, to 20 May 2027;
-    // the director's individual students three months, to 20 February 2027. A student with both kinds of lesson gets the longer one.
-    // This is the notice only: nothing ends access on those dates yet (see claude/access-rules.md).
-    if (p && !p.forever && (p.role === 'student' || (p.role === 'guest' && (p.track === 'if' || p.track === 'private') && !p.declined))) {
-      var cl = (ME && ME.classes) || [], ind = function (c) { return /^c-ind-/.test(c.id || '') || /individual|1[- ]?(to|on)[- ]?1/i.test(c.label || ''); };
-      var solo = cl.length ? cl.every(ind) : p.track === 'private';
-      var F = solo ? ['2027-02-21', '20 February 2027', 'As an individual student'] : ['2027-05-21', '20 May 2027', 'As an IF Academy student'];
-      if (Date.now() < Date.parse(F[0])) return '<div class="taster trial"><div><b>🎓 Everything is free for you until ' + F[1] + '</b><span>' + F[2] + ' you have full access to every course, game and test in IF App.</span></div></div>';
+    // Free access earned by activity (director, 3 Dec 2026): free for students until the end of December 2026; from January 2027
+    // a month of free access needs 90% activity (lessons attended + homework done) the month before. Below that: the student plan.
+    if (p && !p.forever && p.role === 'student') {
+      var A = ME.activity, need = A ? A.need : 90, now = A && A.month || '';
+      var sofar = A && A.score != null ? 'This month so far: <b>' + A.score + '% active</b>' + (A.att.of ? ' · lessons ' + A.att.done + '/' + A.att.of : '') + (A.hw.of ? ' · homework ' + A.hw.pct + '%' : '') + '.' : '';
+      if (ME.access === 'free') return '<div class="taster trial"><div><b>⏸ Free access is paused this month</b><span>Last month you were ' + (p.act && p.act.score != null ? p.act.score + '%' : 'under ' + need + '%') + ' active. Be ' + need + '% active this month to get it back next month, or take the student plan (5 000 ₸ a month). ' + sofar + '</span></div><a class="btn gold" href="/me/#/upgrade" target="_top">Student plan</a></div>';
+      if (A && now < A.from) return '<div class="taster trial"><div><b>🎓 Everything is free for you until 31 December</b><span>From January, free access depends on your activity: be at least ' + need + '% active (lessons attended + homework done) each month to keep it free the next month. ' + sofar + '</span></div></div>';
+      if (A) return '<div class="taster trial"><div><b>🎓 Free access: be ' + need + '% active to keep it next month</b><span>' + (sofar || 'Attend your lessons and do your homework to keep everything free.') + '</span></div></div>';
+      return '';
     }
     if (!p || p.role !== 'guest' || !p.trialUntil) return '';
     if (p.paidUntil && Date.parse(p.paidUntil) > Date.now()) return '';
