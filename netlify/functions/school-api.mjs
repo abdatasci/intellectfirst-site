@@ -88,7 +88,7 @@ async function getProfile(uid) { return (await U().get(`u/${uid}/profile`, { typ
 async function putProfile(uid, p) {
   await U().setJSON(`u/${uid}/profile`, p);
   const dir = (await U().get('directory', { type: 'json' })) || {};
-  dir[uid] = { staffPos: p.staffPos || '', duty: p.smm ? 'smm' : p.manager ? 'manager' : '', trialUntil: p.trialUntil || null, goals: p.goals || '', track: p.track || '', request: p.request || null, paidUntil: p.paidUntil || null, alumni: !!p.alumni, name: p.name, email: p.email, role: p.role, studentId: p.studentId || null, teacherId: p.teacherId || null, photo: !!p.photo, phone: p.phone || '', level: p.level || '', classChoice: p.classChoice || '' };
+  dir[uid] = { studyMode: p.studyMode || '', staffPos: p.staffPos || '', duty: p.smm ? 'smm' : p.manager ? 'manager' : '', trialUntil: p.trialUntil || null, goals: p.goals || '', track: p.track || '', request: p.request || null, paidUntil: p.paidUntil || null, alumni: !!p.alumni, name: p.name, email: p.email, role: p.role, studentId: p.studentId || null, teacherId: p.teacherId || null, photo: !!p.photo, phone: p.phone || '', level: p.level || '', classChoice: p.classChoice || '' };
   await U().setJSON('directory', dir);
 }
 // Online access plans, set against the 2026–27 brochure: the cheapest course is ₸45,000 a month (8 lessons with a teacher),
@@ -588,6 +588,7 @@ export default async (req) => {
       level: str(b.level, 30) || profile?.level || '', classChoice: str(b.classChoice, 80) || profile?.classChoice || '',
       goals: str(b.goals, 600) || profile?.goals || '',
       study: Array.isArray(b.study) ? cleanStudy(b.study) : (profile?.study || []),
+      ...(['online', 'offline', 'both'].includes(b.studyMode) ? { studyMode: b.studyMode } : profile?.studyMode ? { studyMode: profile.studyMode } : {}),
       ...(b.child || profile?.child ? { child: str(b.child, 80) || profile?.child } : {}),
       ...(/^\d{4}-\d{2}-\d{2}$/.test(b.birth || '') ? { birth: b.birth } : {}), ...(b.city ? { city: str(b.city, 60) } : {}), ...(b.parent ? { parent: str(b.parent, 80) } : {}), ...(b.parentPhone ? { parentPhone: str(b.parentPhone, 40) } : {}),
       alumni: track === 'alumni' || b.classChoice === 'IF Alumni' ? true : !!profile?.alumni, since: profile?.since || new Date().toISOString(), attempts: profile?.attempts || 0 };
@@ -726,6 +727,7 @@ export default async (req) => {
     const b = await req.json().catch(() => ({}));
     for (const k of ['name', 'phone', 'about', 'goals', 'birth', 'parent', 'parentPhone', 'city']) if (k in b) profile[k] = str(b[k], k === 'about' || k === 'goals' ? 600 : 120);
     if (Array.isArray(b.study)) profile.study = cleanStudy(b.study);
+    if (['online', 'offline', 'both'].includes(b.studyMode)) profile.studyMode = b.studyMode;   // how the learner studies (director, 3 Dec 2026)
     if (typeof b.level === 'string' && /^(A0|A1|A2|B1|B2|C1|C2)$/.test(b.level)) profile.level = b.level;   // the English level chosen in IF App (24 Nov 2026)
     if (Array.isArray(b.hide)) profile.hide = [...new Set(b.hide.map(x => String(x || '').trim()).filter(x => STUDY.test(x)))].slice(0, 12);   // materials the student switched off in IF App
     // teachers' professional profile

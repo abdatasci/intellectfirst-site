@@ -328,7 +328,7 @@
     $$('[data-say]').forEach(function (b) { b.onclick = function () { say(b.dataset.say); }; });
   }
 
-  /* ---------- IELTS app: the vocabulary slide lessons from IF Classroom ----------
+  /* ---------- IELTS app: the vocabulary slide lessons from IF Online Classroom ----------
      The same encrypted presentations teachers show in class (lessons/index.json, book b-ielts, units V1 to V25). They open
      in the My account viewer, which checks the level again and gives the key only to staff and to students in a class. */
   var SLIDES = null;
@@ -339,7 +339,7 @@
       var all = (d.decks || []).filter(function (x) { return x.book === 'b-ielts'; });
       var card = function (x, name) { return '<a class="card" href="/me/#/present/' + esc(x.id) + '"><span class="ic">🖥️</span><h3>' + esc(name) + '</h3><p>' + x.slides + ' slides</p><div class="meta"><span class="tag ex">IELTS</span><span class="tag">Slides</span></div></a>'; };
       var box = $('#ielts-slides'), list = all.filter(function (x) { return /^V\d+$/.test(x.unit); });
-      if (box && list.length) box.innerHTML = '<div class="sec"><h2>🖥️ Vocabulary presentations</h2><p class="sec-d">Cambridge Vocabulary for IELTS: the ' + list.length + ' slide lessons from class, one per unit. They open in IF Classroom and cannot be downloaded.</p></div><div class="grid">' +
+      if (box && list.length) box.innerHTML = '<div class="sec"><h2>🖥️ Vocabulary presentations</h2><p class="sec-d">Cambridge Vocabulary for IELTS: the ' + list.length + ' slide lessons from class, one per unit. They open in IF Online Classroom and cannot be downloaded.</p></div><div class="grid">' +
         list.map(function (x) { return card(x, x.unit.replace('V', 'Unit ') + ' · ' + x.title); }).join('') + '</div>';
       /* the four skills presentations (M1 to M4) sit with the video course */
       var mods = $('#ielts-mods'), ml = all.filter(function (x) { return /^M\d+$/.test(x.unit); });

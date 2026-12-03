@@ -1,5 +1,5 @@
 /* A2 English for Teens: original IF Academy course for 12–16 year olds (not based on a textbook).
-   8 units: words, grammar, reading, speaking. Each unit also has IF Classroom slides (A, B, C), a page in the printable
+   8 units: words, grammar, reading, speaking. Each unit also has IF Online Classroom slides (A, B, C), a page in the printable
    coursebook and its own Block Quest and IF Live games. Extra fields read by the slide and book builders:
    wu = warm-up question, sp = speaking questions, task = mini project. */
 IFX.course({
