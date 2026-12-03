@@ -33,7 +33,22 @@
     sun: '<g ' + O + ' stroke="#ffb703" stroke-width="5">' + [0, 45, 90, 135, 180, 225, 270, 315].map(function (a) { var r = a * Math.PI / 180; return '<line x1="' + (50 + 32 * Math.cos(r)).toFixed(1) + '" y1="' + (50 + 32 * Math.sin(r)).toFixed(1) + '" x2="' + (50 + 44 * Math.cos(r)).toFixed(1) + '" y2="' + (50 + 44 * Math.sin(r)).toFixed(1) + '"/>'; }).join('') + '</g><circle cx="50" cy="50" r="25" fill="#ffd23f" ' + O + '/>' + face(50, 47, .8)
   };
   /** One picture as inline SVG. */
-  window.IFX_PIC = function (name, cls) { var b = P[name]; return b ? '<svg class="' + (cls || 'pic') + '" viewBox="0 0 100 100" role="img" aria-label="' + name + '">' + b + '</svg>' : ''; };
-  window.IFX_PIC.has = function (n) { return !!P[n]; };
+  /* Order (director, 3 Dec 2026): an uploaded cartoon card (media/books/pics/<name>.webp, listed in app/pics-img.js),
+     then the drawn picture above, then a colour emoji so every Young Learners word still has a picture. */
+  var EM = {bag:'🎒',book:'📕',pen:'🖊️',pencil:'✏️',ruler:'📏',crayon:'🖍️',chair:'🪑',computer:'💻',red:'🔴',blue:'🔵',green:'🟢',yellow:'🟡',
+    mum:'👩',dad:'👨',brother:'👦',sister:'👧',grandma:'👵',grandpa:'👴',baby:'👶',friend:'🧒',horse:'🐴',duck:'🦆',eyes:'👀',ears:'👂',nose:'👃',mouth:'👄',hands:'✋',arms:'💪',legs:'🦵',monster:'👾',
+    hat:'👒',tshirt:'👕',dress:'👗',trousers:'👖',jacket:'🧥',socks:'🧦',shoes:'👟',glasses:'👓',bread:'🍞',milk:'🥛',doll:'🪆',train:'🚂',house:'🏠',door:'🚪',window:'🪟',bed:'🛏️',sofa:'🛋️',bath:'🛁',clock:'🕰️',mirror:'🪞',
+    bus:'🚌',bike:'🚲',boat:'⛵',plane:'✈️',lorry:'🚚',motorbike:'🏍️',helicopter:'🚁',jeep:'🚙',tree:'🌳',flower:'🌸',cloud:'☁️',sea:'🌊',beach:'🏖️',shell:'🐚',frog:'🐸',run:'🏃',jump:'🤸',swim:'🏊',sing:'🎤',dance:'💃',ridebike:'🚴',football:'⚽',draw:'🎨',
+    cat:'🐱',dog:'🐶',fish:'🐟',bird:'🐦',snake:'🐍',spider:'🕷️',apple:'🍎',banana:'🍌',cake:'🎂',icecream:'🍦',egg:'🥚',carrot:'🥕',ball:'⚽',kite:'🪁',car:'🚗',robot:'🤖',balloon:'🎈',teddy:'🧸',star:'⭐',heart:'❤️',sun:'☀️'};
+  var IMG = {}; (window.IFX_PIC_IMG || []).forEach(function (n) { IMG[n] = 1; });
+  if (!document.getElementById('pic-emo-css')) { var st = document.createElement('style'); st.id = 'pic-emo-css'; st.textContent = '.pic.emo{display:flex;align-items:center;justify-content:center;aspect-ratio:1;font-size:clamp(40px,12vw,96px);line-height:1;font-style:normal}.pic.big.emo{font-size:min(150px,34vw)}.sc-i .pic.emo{font-size:34px}img.pic{object-fit:contain;aspect-ratio:1}'; (document.head || document.documentElement).appendChild(st); }
+  window.IFX_PIC = function (name, cls) {
+    var c = cls || 'pic';
+    if (IMG[name]) return '<img class="' + c + '" src="/media/books/pics/' + name + '.webp" alt="' + name + '" loading="lazy">';
+    var b = P[name]; if (b) return '<svg class="' + c + '" viewBox="0 0 100 100" role="img" aria-label="' + name + '">' + b + '</svg>';
+    return EM[name] ? '<span class="' + c + ' emo" role="img" aria-label="' + name + '">' + EM[name] + '</span>' : '';
+  };
+  window.IFX_PIC.has = function (n) { return !!(IMG[n] || P[n] || EM[n]); };
+  window.IFX_PIC.add = function (map) { for (var k in map) EM[k] = map[k]; };
   window.IFX_PIC.names = Object.keys(P);
 })();

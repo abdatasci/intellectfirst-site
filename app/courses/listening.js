@@ -394,40 +394,7 @@
     { t: 'gap', q: 'Growing fastest among teenagers: ___', a: ['audiobooks'] }
   ]});
 
-  /* ---------------- Young Learners: Starters (children's voices) ---------------- */
-  A('yl-starters', 'u1', { title: 'Tom and his pets', intro: 'Listen to Tom.', task: 'Listen and choose the picture.', script: [
-    m('Tom', "Hello! I'm Tom. I've got a cat. Its name is Pickle. It's orange!"),
-    f('Lucy', "Hi Tom! I'm Lucy. I haven't got a cat. I've got a fish. It's very small."),
-    m('Tom', "My grandma has got a dog. It's big and brown."),
-    f('Lucy', "Look! A bird in the tree!")
-  ], ex: [
-    { t: 'picmc', q: 'What has Tom got?', o: ['dog', 'cat', 'fish'], a: 1 },
-    { t: 'picmc', q: 'What has Lucy got?', o: ['fish', 'bird', 'spider'], a: 0 },
-    { t: 'picmc', q: "What has Tom's grandma got?", o: ['cat', 'snake', 'dog'], a: 2 },
-    { t: 'picmc', q: 'What is in the tree?', o: ['bird', 'cat', 'fish'], a: 0 }
-  ]});
-  A('yl-starters', 'u2', { title: 'Lunch time', intro: 'Listen to Lucy and Tom at lunch.', task: 'Listen and choose the picture.', script: [
-    f('Lucy', "I'm hungry! I've got a banana and an apple."),
-    m('Tom', "I've got an egg and a carrot. I don't like carrots!"),
-    f('Lucy', "Do you like cake?"),
-    m('Tom', "Yes, I do! And I love ice cream!")
-  ], ex: [
-    { t: 'picmc', q: 'Which fruit has Lucy got?', o: ['banana', 'carrot', 'egg'], a: 0 },
-    { t: 'picmc', q: "What doesn't Tom like?", o: ['cake', 'carrot', 'icecream'], a: 1 },
-    { t: 'picmc', q: 'What does Tom love?', o: ['apple', 'egg', 'icecream'], a: 2 }
-  ]});
-  A('yl-starters', 'u3', { title: 'At the toy shop', intro: 'Listen to Lucy in the toy shop.', task: 'Listen and choose the picture.', script: [
-    f('Lucy', "Wow! Look at all the toys!"),
-    m('Shopkeeper', "Hello! What would you like?"),
-    f('Lucy', "I'd like a kite, please. A red kite."),
-    m('Shopkeeper', "Here you are. And for your brother?"),
-    f('Lucy', "He likes robots. A robot, please!")
-  ], ex: [
-    { t: 'picmc', q: 'What does Lucy want?', o: ['ball', 'kite', 'teddy'], a: 1 },
-    { t: 'picmc', q: 'What does her brother like?', o: ['robot', 'car', 'balloon'], a: 0 },
-    { t: 'mc', q: 'What colour is the kite?', o: ['blue', 'red', 'green'], a: 1 }
-  ]});
-
+  /* Young Learners listening lessons now live inside app/courses/yl-*.js (12 modules, Dec 2026). */
   /* ---------------- Maths in English (children's voices) ---------------- */
   A('maths', 'u1', { title: 'Count with Ben', intro: 'Listen to Ben counting.', task: 'Listen and answer.', script: [
     m('Ben', "Let's count! One, two, three, four, five apples."),
