@@ -557,6 +557,9 @@ export default async (req) => {
       out.student = publicStudent(s); out.classes = classes; out.attendance = await attendanceOf(profile.studentId);
       out.homework = forClasses(await loadHomework(), classes.map(c => c.id), { past: 14 }).map(h => forStudent(h, profile.studentId));
     }
+    // the director's private students without an IF Admin record: their own class (by account), so IF App and IF Classroom
+    // know their course (e.g. an individual IELTS class opens the IELTS slides)
+    if (profile && !profile.studentId && profile.role === 'student' && profile.track === 'private') out.classes = (await doc('classes')).filter(c => Array.isArray(c.uids) && c.uids.includes(uid) && !c.left);
     if (profile && isStaff(profile.role)) out.teaching = await classesForTeacher(profile);
     if (profile) out.ielts = await ieltsSummary(uid);
     out.teachers = (await doc('teachers')).map(t => ({ id: t.id, name: t.name, photoUid: t.uid || null }));
@@ -1149,6 +1152,7 @@ export default async (req) => {
       const s = (await doc('students')).find(x => x.id === profile.studentId);
       ok = !!s && !/withdrawn|finished/i.test(s.status || '') && (await doc('classes')).some(c => inClass(c, s));
     }
+    if (!ok && profile?.role === 'student' && profile.track === 'private') ok = (await doc('classes')).some(c => Array.isArray(c.uids) && c.uids.includes(uid) && !c.left);
     if (!ok) return fail(403, 'staff');
     const k = await S().get('contentKey', { type: 'json' });
     // keys: second keys for purchased lessons, kept only in Netlify environment variables (ESLB_KEY: the ESL Brains lessons, director 30 Nov 2026)
@@ -1373,6 +1377,8 @@ export default async (req) => {
         delete p.declined; p.role = 'student'; p.track = TRACKS.includes(b.track) ? b.track : (p.request?.track && p.request.track !== 'outside' ? p.request.track : 'private');
         if (p.track === 'alumni') { p.alumni = true; p.alumniUntil = new Date(Date.now() + 365 * 864e5).toISOString(); }
         delete p.request; Object.assign(p, await linkByPhone(b.uid, p));
+      } else if (b.action === 'level') {   // the director sets a student's level / course on their profile (e.g. IELTS)
+        p.level = str(b.level, 40); if (b.goals != null) p.goals = str(b.goals, 600);
       } else if (b.action === 'paid') {
         const months = Math.max(1, Math.min(24, Math.round(+b.months || 1)));
         const from = paidActive(p) ? new Date(p.paidUntil) : new Date();
