@@ -26,6 +26,10 @@
   function canOpen(ui) { if (PRINT) return true; var t = ME && ME.access; return t === 'staff' || t === 'member' || ui < (ME && ME.profile ? 2 : 1); }
   var staff = function () { return ME && ME.access === 'staff'; };
 
+  /* pictures (director, 3 Dec 2026): media/books/<course>/cover.webp, u<n>.webp (unit opener), u<n>-read.webp (reading),
+     u<n>-w<k>.webp (word cards, young learners). media/books/index.json lists the files that exist; missing ones fall back to the colour design. */
+  var IMGS = {};
+  var img = function (c, name) { return (IMGS[c] || []).indexOf(name) >= 0 ? '/media/books/' + c + '/' + name + '.webp' : null; };
   var KEY = [];   // answer key for print: [unit, section, answers[]]
   function exercise(x, i, id) {
     var n = '<span class="n">' + (i + 1) + '</span>';
@@ -46,7 +50,8 @@
   function unitHTML(c, u, ui) {
     var n = ui + 1, em = emoOf(u), L = function (t) { return u.lessons.filter(function (l) { return l.type === t || (t === 'grammar' && l.type === 'skill'); })[0]; };
     var V = L('vocab'), G = L('grammar'), R = L('reading'), K = L('check'), W = V ? V.words : [];
-    var h = '<article class="unit" id="u' + n + '"><header class="uh"><div><span class="un">Unit ' + n + '</span><h2>' + esc(u.title) + '</h2><p>' + esc(u.topic || '') + '</p></div><span class="ue">' + em + '</span></header>';
+    var hero = img(c.id, 'u' + n), rimg = img(c.id, 'u' + n + '-read');
+    var h = '<article class="unit" id="u' + n + '"><header class="uh' + (hero ? ' pic' : '') + '"' + (hero ? ' style="--pic:url(' + hero + ')"' : '') + '><div><span class="un">Unit ' + n + '</span><h2>' + esc(u.title) + '</h2><p>' + esc(u.topic || '') + '</p></div>' + (hero ? '' : '<span class="ue">' + em + '</span>') + '</header>';
     if (!canOpen(ui)) return h + '<div class="lock"><b>🔒 Unit ' + n + ' is for IF Academy students</b><p>' + (ME && ME.profile ? 'Your free account opens units 1 and 2. Join a class or IF App membership to open the whole book.' : 'Unit 1 is free. Create a free account to open unit 2, or join IF Academy for the whole book.') + '</p><a class="btn" href="/me/' + (ME && ME.profile ? '#/upgrade' : '') + '">' + (ME && ME.profile ? 'See membership' : 'Sign in or create an account') + '</a></div></article>';
     if (!PRINT) {
       h += '<nav class="ulinks">' + (staff() ? ['a', 'b', 'c'].map(function (k) { return '<a href="/me/#/present/' + c.id + '-' + n + k + '">▶ Slides ' + n + k.toUpperCase() + '</a>'; }).join('') : '') +
@@ -55,14 +60,14 @@
     if (u.wu) h += '<p class="wu"><b>Warm-up.</b> ' + esc(u.wu) + '</p>';
     // A · words
     if (V) {
-      h += block(esc(V.title), 'A · Words', '<table class="words"><thead><tr><th>Word</th><th>Meaning</th><th>Example</th></tr></thead><tbody>' + W.map(function (w) { return '<tr><td><b>' + esc(w.w) + '</b><small>' + esc(w.p || '') + '</small>' + (w.ru ? '<em>' + esc(w.ru) + '</em>' : '') + '</td><td>' + esc(w.d) + '</td><td>' + esc(w.e) + '</td></tr>'; }).join('') + '</tbody></table>');
+      h += block(esc(V.title), 'A · Words', '<table class="words"><thead><tr><th>Word</th><th>Meaning</th><th>Example</th></tr></thead><tbody>' + W.map(function (w) { var wi = img(c.id, 'u' + n + '-w' + (W.indexOf(w) + 1)); return '<tr><td>' + (wi ? '<img class="wpic" src="' + wi + '" alt="" loading="lazy">' : '') + '<b>' + esc(w.w) + '</b><small>' + esc(w.p || '') + '</small>' + (w.ru ? '<em>' + esc(w.ru) + '</em>' : '') + '</td><td>' + esc(w.d) + '</td><td>' + esc(w.e) + '</td></tr>'; }).join('') + '</tbody></table>');
       var gaps = []; W.forEach(function (w) { var re = new RegExp('\\b' + w.w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'i'); if (re.test(w.e) && gaps.length < 6) gaps.push({ t: 'gap', q: w.e.replace(re, '_____'), a: [w.e.match(re)[0]] }); });
       if (gaps.length >= 3) h += block('Complete the sentences with words from the list.', 'A · Practice', '<p class="bank">' + shuffle(gaps.map(function (g) { return g.a[0]; }), u.title).map(function (b) { return '<span>' + esc(b) + '</span>'; }).join('') + '</p>' + exList(gaps, c.id + n + 'w', n, 'A Words practice'));
     }
     // B · grammar
     if (G) h += block(esc(G.title), 'B · Grammar', '<div class="rule">' + G.rule + '</div>' + exList(G.ex || [], c.id + n + 'g', n, 'B Grammar'));
     // C · reading, speaking, project
-    if (R) h += block(esc(R.title), 'C · Reading', '<div class="text">' + R.text.split(/\n\n+/).map(function (p) { return '<p>' + esc(p).replace(/\n/g, '<br>') + '</p>'; }).join('') + '</div>' + exList(R.ex || [], c.id + n + 'r', n, 'C Reading'), 'read');
+    if (R) h += block(esc(R.title), 'C · Reading', (rimg ? '<figure class="rpic"><img src="' + rimg + '" alt="" loading="lazy"></figure>' : '') + '<div class="text">' + R.text.split(/\n\n+/).map(function (p) { return '<p>' + esc(p).replace(/\n/g, '<br>') + '</p>'; }).join('') + '</div>' + exList(R.ex || [], c.id + n + 'r', n, 'C Reading'), 'read');
     var sp = u.sp && u.sp.length ? u.sp : (R ? ['What did you think of “' + R.title + '”?', 'Has anything like this happened to you or someone you know?', 'Use three words from this unit to talk about ' + (u.topic || u.title).toLowerCase() + '.', 'Ask your partner a question with ' + (G ? G.title.toLowerCase() : 'today\'s grammar') + '.'] : []);
     if (sp.length) h += block('Let’s talk', 'C · Speaking', '<ol class="talk">' + sp.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>' + (u.task ? '<p class="proj"><b>Mini project.</b> ' + esc(u.task) + '</p>' : ''));
     if (K) { var ck = K.ex.filter(function (x) { return x.t !== 'match'; }); if (ck.length) h += block('Unit ' + n + ' review', 'Check', exList(ck, c.id + n + 'k', n, 'Unit review'), 'rev'); }
@@ -74,7 +79,7 @@
     r.setProperty('--a', T[0]); r.setProperty('--b', T[1]); r.setProperty('--c', T[2]);
     document.title = c.title + ' · IF Coursebook';
     KEY = [];
-    var h = '<div class="cover"><div class="cv-in"><img src="/brand/if-shield-256.webp" alt="" class="cv-logo"><p class="cv-k">IF Academy Coursebook · ' + esc(c.level) + '</p><h1>' + esc(c.title) + '</h1><p class="cv-s">' + esc(c.sub || '') + '</p><p class="cv-b">' + esc(c.blurb || '') + '</p><p class="cv-f">' + c.units.length + ' units · words · grammar · reading · speaking · review<br>With IF Classroom slides, IF App lessons and IF games for every unit.</p></div><div class="cv-emo">' + emoOf(c.units[0]) + '</div></div>';
+    var cv = img(c.id, 'cover'); var h = '<div class="cover' + (cv ? ' pic' : '') + '"' + (cv ? ' style="--pic:url(' + cv + ')"' : '') + '><div class="cv-in"><img src="/brand/if-shield-256.webp" alt="" class="cv-logo"><p class="cv-k">IF Academy Coursebook · ' + esc(c.level) + '</p><h1>' + esc(c.title) + '</h1><p class="cv-s">' + esc(c.sub || '') + '</p><p class="cv-b">' + esc(c.blurb || '') + '</p><p class="cv-f">' + c.units.length + ' units · words · grammar · reading · speaking · review<br>With IF Classroom slides, IF App lessons and IF games for every unit.</p></div><div class="cv-emo">' + emoOf(c.units[0]) + '</div></div>';
     h += '<section class="toc"><h2>Contents</h2><table><thead><tr><th></th><th>Unit</th><th>Words</th><th>Grammar</th><th>Reading</th></tr></thead><tbody>' + c.units.map(function (u, i) {
       var g = u.lessons.filter(function (l) { return l.type === 'grammar' || l.type === 'skill'; })[0], v = u.lessons.filter(function (l) { return l.type === 'vocab'; })[0], rd = u.lessons.filter(function (l) { return l.type === 'reading'; })[0];
       return '<tr><td class="te">' + emoOf(u) + '</td><td><a href="#u' + (i + 1) + '"><b>' + (i + 1) + ' ' + esc(u.title) + '</b></a></td><td>' + esc(v ? v.title : '') + '</td><td>' + esc(g ? g.title : '') + '</td><td>' + esc(rd ? rd.title : '') + '</td></tr>';
@@ -125,6 +130,7 @@
   (async function () {
     var id = Q.get('c'); if (ORDER.indexOf(id) < 0) id = 'teens-a2';
     var c = IFX_BANK.courses.filter(function (x) { return x.id === id; })[0];
+    try { IMGS = await (await fetch('/media/books/index.json', { cache: 'no-cache' })).json(); } catch (e) {}
     if (!PRINT) {
       try { var tg = window.Telegram && Telegram.WebApp && Telegram.WebApp.initData, hd = tg ? { 'X-TG-Init': tg } : {}; var r = await fetch('/api/school/me', { credentials: 'same-origin', headers: hd }); if (r.ok) ME = await r.json(); } catch (e) {}
       picker(id);
