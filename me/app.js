@@ -140,6 +140,15 @@
     return '<div class="box"><h3>📰 Today\'s article · ' + lv + '</h3><p style="margin:0 0 6px"><b>' + esc(a.t) + '</b></p><p class="small" style="margin-bottom:12px">' + esc(intro) + '</p>' +
       '<a class="btn sm" href="/app/#/lesson/art-' + lv.toLowerCase() + '/' + a.id + '/r">Read · ' + A.minutes(a) + ' min</a> <a class="btn ghost sm" href="/app/#/articles/' + lv + '">All articles</a></div>';
   }
+  /* How the learner studies (director, 3 Dec 2026): online, offline at IF Academy, or both. Asked at registration; shown on the profile. */
+  var MODES = [['online', '💻 Online', 'Video lessons in IF Online Classroom'], ['offline', '🏫 Offline', 'In class at IF Academy, Al-Farabi 19'], ['both', '🔁 Both', 'In class and online']];
+  function modePicker(val, id) { return '<div class="lvpick mdpick" id="' + (id || 'mdpick') + '">' + MODES.map(function (m) { return '<label class="schip lvo"><input type="radio" name="' + (id || 'mdpick') + '" value="' + m[0] + '"' + (val === m[0] ? ' checked' : '') + '><span><b>' + m[1] + '</b><small style="display:block;font-weight:400;color:var(--muted)">' + esc(m[2]) + '</small></span></label>'; }).join('') + '</div>'; }
+  function modeValue(id) { var r = document.querySelector('#' + (id || 'mdpick') + ' input:checked'); return r ? r.value : ''; }
+  function modeBox(p) {
+    return '<div class="box"><h3>How I study</h3><p class="small" style="margin:0 0 8px">' + (p.studyMode ? 'You chose: <b>' + esc((MODES.filter(function (m) { return m[0] === p.studyMode; })[0] || [0, p.studyMode])[1]) + '</b>. Change it any time.' : 'Online, offline or both? Tell us how you want to study.') + '</p>' +
+      modePicker(p.studyMode || '', 'mdbox') + '<div class="row" style="margin-top:10px"><button class="btn" id="mdsave" style="width:auto">Save</button></div></div>';
+  }
+  function wireMode() { var b = $('#mdsave'); if (b) b.onclick = async function () { var v = modeValue('mdbox'); if (!v) return toast('Choose online, offline or both.'); b.disabled = true; try { await api('profile', { method: 'PUT', body: { studyMode: v } }); await loadMe(); toast('Saved'); } catch (e) { toast('Could not save. Please try again.'); } b.disabled = false; }; }
   function goalBox(p) {
     var st = p.study || [];
     return '<div class="box"><h3>' + (p.track === 'parent' ? 'My child\'s courses' + (p.child ? ': ' + esc(p.child) : '') : 'My courses and levels') + '</h3><p class="small" style="margin:0 0 8px">Choose one or more. Change them any time — IF App shows lessons, words, games and tests for what you choose.</p>' +
@@ -269,6 +278,7 @@
           '<label class="f" style="margin-top:14px">Type of course</label>' + kindPicker() +
           '<label class="f" style="margin-top:14px">Your course <span style="font-weight:400;color:var(--muted)">Choose one</span></label><div id="crw">' + coursePicker([]) + '</div>' +
           '<p class="hint">You can change your course any time in the app.</p></div>' +
+        '<div id="mdw"><label class="f">How do you want to study?</label>' + modePicker('') + '</div>' +
         '<div class="grid2">' +
         '<div id="clw"><label class="f">Your class</label><select class="inp" id="cl"><option value="">Loading…</option></select></div></div><p class="hint" id="clh">Not in a class yet? Choose “New student”.</p>') +
       '<div id="ccw"><label class="f">' + (isStaff ? 'Staff code' : 'Code <span style="font-weight:400;color:var(--muted)">(optional)</span>') + '</label><input class="inp" id="cc" name="school-code" type="text" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" data-1p-ignore data-lpignore="true"><p class="hint">' + (isStaff ? 'Given to you by the school director.' : 'From your teacher: it gives full access straight away. No code? Abdoulie confirms you after you register.') + '</p></div>' +
@@ -285,6 +295,7 @@
       if ($('#lvl')) $('#lvl').textContent = t === 'parent' ? 'Your child\'s English level' : 'Your English level';
       drawCourses();
       $('#chw').style.display = t === 'parent' ? '' : 'none';
+      if ($('#mdw')) $('#mdw').style.display = t === 'tutor' || t === 'staff' ? 'none' : '';
       $('#clw').closest('.grid2').style.display = t === 'if' ? '' : 'none';
     }
     function drawCourses() {
@@ -315,6 +326,8 @@
       if (cl === '__pv') trk = 'private';   // "Other (individual)" in the class list: Abdoulie's own private students
       if (trk === 'alumni') cl = 'IF Alumni'; else if (trk === 'private') cl = 'Individual (Abdoulie Manneh)'; else if (trk === 'outside' || trk === 'tutor' || trk === 'parent' || trk === 'staff') cl = '';
       if (!isStaff && trk !== 'tutor' && trk !== 'staff' && !study.length && !notSure) return err(f, !elv ? (trk === 'parent' ? 'Please choose your child\'s English level, or “Not sure”.' : 'Please choose your English level, or “Not sure”.') : 'Please choose one course.');
+      var smode = isStaff ? '' : modeValue();
+      if (!isStaff && trk !== 'tutor' && trk !== 'staff' && !smode) return err(f, 'Please choose how you want to study: online, offline or both.');
       if (trk === 'if' && !cl) return err(f, 'Please choose your class, or “New student”.');
       if (ph.replace(/\D/g, '').length < 10) return err(f, 'Please type the full phone number, for example +7 701 234 56 78.');
       if (em && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) return err(f, 'That email does not look right. Check it, or leave it empty.');
@@ -331,7 +344,7 @@
           }
           if (!u) throw new Error('This phone number already has accounts. Sign in instead, or add an email.');
         } else u = await ID.signup(em, pw, { full_name: name });
-        var actBody = { code: cc, name: name, phone: ph, level: lv, classChoice: cl, birth: $('#bd') ? $('#bd').value : '', city: $('#ct') ? $('#ct').value.trim() : '', parent: $('#pn') ? $('#pn').value.trim() : '', parentPhone: $('#pp') ? $('#pp').value.trim() : '', track: trk || undefined, staffPos: trk === 'staff' && $('#pos') ? $('#pos').value : undefined, study: study, child: $('#ch') ? $('#ch').value.trim() : '', goals: studySummary(study) || (notSure ? 'Placement test first' : '') };
+        var actBody = { code: cc, name: name, phone: ph, level: lv, classChoice: cl, birth: $('#bd') ? $('#bd').value : '', city: $('#ct') ? $('#ct').value.trim() : '', parent: $('#pn') ? $('#pn').value.trim() : '', parentPhone: $('#pp') ? $('#pp').value.trim() : '', track: trk || undefined, staffPos: trk === 'staff' && $('#pos') ? $('#pos').value : undefined, study: study, child: $('#ch') ? $('#ch').value.trim() : '', goals: studySummary(study) || (notSure ? 'Placement test first' : ''), studyMode: smode || undefined };
         lsSet('if.pending', actBody);
         if (u && !u.confirmedAt && u.id) {   // confirm straight away so the student can sign in now
           try { var cr = await fetch('/api/school/confirm', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: u.id, email: em }) }); if (cr.ok) u.confirmedAt = new Date().toISOString(); } catch (e3) {}
@@ -545,10 +558,10 @@
         (t.certs.length ? '<h3 style="margin-top:14px">Certificates</h3><ul class="certs">' + t.certs.map(function (c) { return '<li><div><b>' + esc(c.title) + '</b><span class="small">' + esc([c.issuer, c.year].filter(Boolean).join(' · ')) + '</span></div></li>'; }).join('') + '</ul>' : '') + '</div>' +
         '<div class="box"><h3>' + (mine && mine.uid === t.uid ? 'Your teacher' : 'Study with ' + esc(t.name.split(' ')[0])) + '</h3>' +
         (mine && mine.uid === t.uid ? '<p class="small">You chose ' + esc(t.name) + '. IF Academy will contact you to arrange your first online lesson.</p>' :
-          '<form id="chf" novalidate><label class="f">Good days and times for you</label><input class="inp" name="times" placeholder="e.g. Mon and Wed after 18:00"><label class="f">Your goal (optional)</label><textarea class="inp" name="note" rows="3" placeholder="e.g. speaking for work, IELTS 7.0"></textarea><button class="btn" type="submit" style="margin-top:12px">Choose ' + esc(t.name.split(' ')[0]) + '</button></form><p class="small" style="margin-top:10px">Lessons are in IF Classroom: video, slides and chat on one page. IF Academy confirms the time and the price with you.</p>') + '</div></div>');
+          '<form id="chf" novalidate><label class="f">Good days and times for you</label><input class="inp" name="times" placeholder="e.g. Mon and Wed after 18:00"><label class="f">Your goal (optional)</label><textarea class="inp" name="note" rows="3" placeholder="e.g. speaking for work, IELTS 7.0"></textarea><button class="btn" type="submit" style="margin-top:12px">Choose ' + esc(t.name.split(' ')[0]) + '</button></form><p class="small" style="margin-top:10px">Lessons are in IF Online Classroom: video, slides and chat on one page. IF Academy confirms the time and the price with you.</p>') + '</div></div>');
       var f = $('#chf'); if (f) f.onsubmit = async function (ev) { ev.preventDefault(); var fd = new FormData(f); try { await api('online-teachers/choose', { method: 'POST', body: { teacher: t.uid, times: fd.get('times'), note: fd.get('note') } }); await loadMe(); closeModal(); toast('Sent. IF Academy will contact you soon.'); go('#/teachers'); vTeachers(); } catch (x) { toast('Could not send. Try again.'); } };
     };
-    view.innerHTML = '<div class="hero"><div class="eyebrow">IF Academy online</div><h1>Choose your teacher</h1><p class="lead">Online lessons with video, slides and chat in IF Classroom. Open a profile and choose who you would like to study with.</p></div>' +
+    view.innerHTML = '<div class="hero"><div class="eyebrow">IF Academy online</div><h1>Choose your teacher</h1><p class="lead">Online lessons with video, slides and chat in IF Online Classroom. Open a profile and choose who you would like to study with.</p></div>' +
       (mine ? '<div class="banner">You chose <b>' + esc(mine.name) + '</b>. IF Academy will contact you to arrange your lessons. You can choose another teacher at any time.</div>' : '') +
       (T.length ? '<div class="tgrid">' + T.map(function (x) { return '<a class="tcardp" href="#/teachers/' + x.uid + '" data-t="' + esc(x.uid) + '">' + ph(x) + '<b>' + esc(x.name) + '</b>' + '<small>' + (x.mode === 'both' ? 'Online · also at the school' : 'Online') + (x.levels ? ' · ' + esc(x.levels) : '') + '</small>' + (x.intro ? '<p>' + esc(x.intro) + '</p>' : '') + (mine && mine.uid === x.uid ? '<span class="chip2 ok">Your choice</span>' : '<span class="linkbtn">View profile →</span>') + '</a>'; }).join('') + '</div>'
         : '<div class="empty" style="margin-top:20px">Online teachers will appear here soon.</div>');
@@ -691,7 +704,7 @@
     h += '<div id="tgband"></div>';
     h += '<section class="section cols">';
     if (r === 'student' || r === 'guest') {
-      h += goalBox(p);
+      h += modeBox(p) + goalBox(p);
       h += '<div class="box"><h3>Online lessons</h3><p class="small" style="margin-bottom:12px">' + (p.teacherChoice ? 'You chose <b>' + esc(p.teacherChoice.name) + '</b> on ' + esc(String(p.teacherChoice.at).slice(8, 10) + '.' + String(p.teacherChoice.at).slice(5, 7)) + '. IF Academy will contact you to set up your first lesson.' : 'Study with IF Academy online: see our teachers\' profiles and choose who you would like to work with.') + '</p><a class="btn sm" href="#/teachers">' + (p.teacherChoice ? 'See teachers' : 'Choose a teacher') + '</a></div>';
       h += articleBox(p);
       h += '<div class="box"><h3>' + (p.track === 'parent' ? 'My child\'s study report' : 'My study report') + '</h3><p class="small" style="margin-bottom:12px">Time in the IF App, what was finished and progress by course. IF Academy and your teachers can see this report too, and the school can share it with your parents. <a href="/privacy/">Privacy</a></p><a class="btn sm" href="#/activity/me">Open the report</a></div>';
@@ -711,11 +724,11 @@
       h += '<div class="box"><h3>' + (r === 'admin' || p.smm ? 'All classes' : 'My classes') + '</h3>' + (tc.length ? tc.slice(0, 8).map(function (c) { return '<div class="cls"><div style="flex:1"><b><a href="#/class/' + c.id + '" style="text-decoration:none">' + esc(c.label) + '</a></b><p>' + esc(c.schedule || '') + (c.room ? ' · ' + esc(c.room) : '') + '</p></div></div>'; }).join('') + (tc.length > 8 ? '<a class="btn ghost sm" href="#/classes">All ' + tc.length + ' classes</a>' : '') :
         '<p class="small">No classes are linked to your account yet. The administrator can assign them.</p>') + '</div>';
       h += ieltsBox(ME.ielts, true);
-      h += '<div class="box"><h3>Teaching materials</h3><p class="small" style="margin-bottom:12px">Lesson presentations for every book, with animations: present them full-screen in class.</p><a class="btn sm" href="#/classroom">Open IF Classroom</a></div>';
+      h += '<div class="box"><h3>Teaching materials</h3><p class="small" style="margin-bottom:12px">Lesson presentations for every book, with animations: present them full-screen in class.</p><a class="btn sm" href="#/classroom">Open IF Online Classroom</a></div>';
     }
     h += '</section><details class="editp" id="editp"><summary><span>✏️ Edit profile</span><small>Name, phone, date of birth, city' + (staff() ? ', teaching focus, about me, public teacher page' : '') + '</small></summary>' + (staff() ? '<section class="section">' + proView(p, true) + '</section>' : '') + '<section class="section">' + detailsForm(p) + '<p class="small" style="margin-top:12px">Have a staff or administrator code? <a href="#/activate">Enter it here</a>.</p></section></details>';
     view.innerHTML = h;
-    $('#ph').onclick = photoDialog; if ($('#editbtn')) $('#editbtn').onclick = function () { var d = $('#editp'); d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'start' }); }; wireDetails(); tgBand(); wirePro(); wireGoal();
+    $('#ph').onclick = photoDialog; if ($('#editbtn')) $('#editbtn').onclick = function () { var d = $('#editp'); d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'start' }); }; wireDetails(); tgBand(); wirePro(); wireGoal(); wireMode();
     if (staff()) todayBox($('#todaybox'));
     if ($('#tuibox')) tuitionBox($('#tuibox'));
     if ($('#lsnbox')) lessonsBox($('#lsnbox'));
@@ -1030,7 +1043,7 @@
       var h = '<div class="row" style="margin-top:18px"><a class="btn ghost sm" href="javascript:history.back()">← Back</a></div>' +
         '<section class="prof">' + avatar(s.uid, s.first + ' ' + s.last, p && p.photo) + '<div><div class="eyebrow">Student · ' + esc((s.classes || []).join(', ')) + '</div><h1>' + esc(s.first + ' ' + s.last) + '</h1>' +
         '<div class="chips">' + statusChip(s.status) + (p ? '<span class="chip2 ok">Registered</span>' : '<span class="chip2 mute">Not registered</span>') + (s.level ? '<span class="chip2">Level ' + esc(s.level) + '</span>' : '') + (s.appLevel ? '<span class="chip2">App level ' + esc(s.appLevel) + '</span>' : '') + (p && p.goals ? '<span class="chip2">Goal: ' + esc(p.goals) + '</span>' : '') + '</div></div></section>' +
-        '<section class="section cols">' + (v.contactsHidden ? '<div class="box"><h3>Contact</h3><p class="small">Teachers do not see students\' contacts. Write to the student in IF Classroom chat, or ask the manager.</p></div>' : '<div class="box"><h3>Contact</h3><dl class="kv"><dt>Phone</dt><dd>' + esc(s.phone || '–') + '</dd><dt>Parent</dt><dd>' + esc(s.parent || '–') + '</dd><dt>Parent phone</dt><dd>' + esc(s.parentPhone || '–') + '</dd><dt>Email</dt><dd>' + esc((p && p.email) || s.email || '–') + '</dd><dt>Birthday</dt><dd>' + esc(s.birth || '–') + '</dd></dl>' + (p && p.about ? '<p style="margin-top:10px" class="small">' + esc(p.about) + '</p>' : '') + '</div>') +
+        '<section class="section cols">' + (v.contactsHidden ? '<div class="box"><h3>Contact</h3><p class="small">Teachers do not see students\' contacts. Write to the student in IF Online Classroom chat, or ask the manager.</p></div>' : '<div class="box"><h3>Contact</h3><dl class="kv"><dt>Phone</dt><dd>' + esc(s.phone || '–') + '</dd><dt>Parent</dt><dd>' + esc(s.parent || '–') + '</dd><dt>Parent phone</dt><dd>' + esc(s.parentPhone || '–') + '</dd><dt>Email</dt><dd>' + esc((p && p.email) || s.email || '–') + '</dd><dt>Birthday</dt><dd>' + esc(s.birth || '–') + '</dd></dl>' + (p && p.about ? '<p style="margin-top:10px" class="small">' + esc(p.about) + '</p>' : '') + '</div>') +
         '<div class="box"><h3>Test results</h3>' + testsTable(s.tests) + '</div>' + attBox(v.attendance) + ieltsBox(v.ielts) +
         '<div class="box" style="grid-column:1/-1"><h3>IF App activity</h3>' + (s.uid && window.IFActView ? IFActView.html(v.activity, 'en') + '<p style="margin-top:14px"><button class="btn ghost sm" id="actShare">Copy the report link for parents</button> <span class="small">A private page in Russian, Kazakh and English, with no sign-in. The link works for 90 days.</span></p>' : '<p class="small">This student has no account yet, so there is nothing to show. Activity is recorded once they sign in to the IF App.</p>') + '</div>' +
         '<div class="box"><h3>Teacher comments</h3><div id="cm">' + ((s.comments || []).slice().reverse().map(function (c) { return '<div class="comment">' + esc(c.text) + '<small>' + esc(c.by) + ' · ' + when(c.at) + '</small></div>'; }).join('') || '<p class="small">No comments yet.</p>') + '</div>' +
@@ -1075,7 +1088,7 @@
     draw();
   }
 
-  /* ---------- IF Classroom: online lessons (Jitsi) + lesson slides (view-only) ---------- */
+  /* ---------- IF Online Classroom: online lessons (Jitsi) + lesson slides (view-only) ---------- */
   var LESSONS = null, CKEYS = {}, VIEWER = null;
   var BOOKS_ORDER = ['b-speak-a2b1', 'b-conv-b2', 'b-teens-a2', 'b-teens-b1', 'b-ef-a0', 'b-ef-a1', 'b-ef-a2', 'b-ef-b1', 'b-ef-b1p', 'b-ef-b2', 'b-ef-c1', 'b-ef-c1p', 'b-gold-b2', 'b-teens-b2', 'b-ge-a1', 'b-ge-a2', 'b-ge-b1', 'b-ge-b2', 'b-ge-c1', 'b-ge-c2', 'b-wl', 'b-flyers', 'b-ket', 'b-pet', 'b-ielts', 'b-giu', 'b-eslb-a1', 'b-eslb-a2', 'b-eslb-a2b1-biz', 'b-eslb-b1', 'b-eslb-b1b2-teen', 'b-eslb-b2', 'b-eslb-b2c1', 'b-eslb-c1', 'b-eslb-c1c2'];
   var COURSEBOOKS = { 'b-teens-a2': 1, 'b-ge-a1': 1, 'b-ge-a2': 1, 'b-ge-b1': 1, 'b-ge-b2': 1, 'b-ge-c1': 1, 'b-ge-c2': 1 };   // IF's own courses: online + PDF coursebook
@@ -1117,7 +1130,7 @@
     setNav('classroom'); if (!role()) return go('#/');
     view.innerHTML = '<p style="margin-top:30px"><span class="spin"></span></p>';
     var cl = (await api('classroom')).classes || [];
-    var h = '<section class="hero" style="padding-bottom:6px"><div class="eyebrow">IF Classroom</div><h1>' + (staff() ? 'Classroom' : 'Your lessons') + '</h1><p class="lead">' +
+    var h = '<section class="hero" style="padding-bottom:6px"><div class="eyebrow">IF Online Classroom</div><h1>' + (staff() ? 'Classroom' : 'Your lessons') + '</h1><p class="lead">' +
       (staff() ? 'Your classes, their books and live lessons.' : 'Your course book and your live lessons.') + '</p></section>';
     var online = '<h3 style="margin:34px 0 10px">Online lessons</h3>' + (cl.length ? (staff()
       ? '<p class="small" style="margin-bottom:10px"><b>Live lesson</b> puts the video call and your slides on one page: students see the slide you show, click by click — no screen sharing needed.</p><div class="mrows">' + cl.map(function (c) {
@@ -1231,15 +1244,15 @@
     view.innerHTML = '<p style="margin-top:30px"><span class="spin"></span></p>';
     var idx = await lessonsIndex(), d = idx.decks.filter(function (x) { return x.id === id; })[0];
     // students: their own books, and IF's own lessons from the library (director, 2 Dec 2026: they may look up other materials)
-    if (d && !staff() && studentBooks().indexOf(d.book) < 0 && !d.plain) { view.innerHTML = '<div class="row" style="margin-top:18px"><a class="btn ghost sm" href="#/classroom">← IF Classroom</a></div><div class="empty" style="margin-top:20px">This lesson belongs to another course. Ask your teacher if you would like to study it.</div>'; return; }
+    if (d && !staff() && studentBooks().indexOf(d.book) < 0 && !d.plain) { view.innerHTML = '<div class="row" style="margin-top:18px"><a class="btn ghost sm" href="#/classroom">← IF Online Classroom</a></div><div class="empty" style="margin-top:20px">This lesson belongs to another course. Ask your teacher if you would like to study it.</div>'; return; }
     // a teacher presenting from a class's pinned book: the lesson is ticked as done for that class
     if (d && staff() && cls) api('classroom/deck', { method: 'POST', body: { class: cls, deck: d.id, book: d.book } }).then(function () { var b = $('#ptaught'); if (b) b.hidden = false; }).catch(function () {});
     if (!d) { view.innerHTML = '<div class="empty" style="margin-top:30px">This lesson was not found. <a href="#/classroom">Back</a></div>'; return; }
     var key = null; try { key = d.plain ? null : await contentKey(d.k); } catch (e) { key = null; }   // plain: IF's own AI-written slides are not encrypted
-    if (!key && !d.plain && !staff()) { view.innerHTML = '<div class="row" style="margin-top:18px"><a class="btn ghost sm" href="#/classroom">← IF Classroom</a></div><div class="empty" style="margin-top:20px">These slides are not open yet. Please tell your teacher.</div>'; return; }
-    if (!key && !d.plain && d.k) { view.innerHTML = '<div class="row" style="margin-top:18px"><a class="btn ghost sm" href="#/classroom">← IF Classroom</a></div><div class="empty" style="margin-top:20px">These slides need their key in Netlify (' + esc(d.k.toUpperCase()) + '_KEY). Please tell the director.</div>'; return; }
+    if (!key && !d.plain && !staff()) { view.innerHTML = '<div class="row" style="margin-top:18px"><a class="btn ghost sm" href="#/classroom">← IF Online Classroom</a></div><div class="empty" style="margin-top:20px">These slides are not open yet. Please tell your teacher.</div>'; return; }
+    if (!key && !d.plain && d.k) { view.innerHTML = '<div class="row" style="margin-top:18px"><a class="btn ghost sm" href="#/classroom">← IF Online Classroom</a></div><div class="empty" style="margin-top:20px">These slides need their key in Netlify (' + esc(d.k.toUpperCase()) + '_KEY). Please tell the director.</div>'; return; }
     if (!key && !d.plain) {
-      view.innerHTML = '<div class="row" style="margin-top:18px"><a class="btn ghost sm" href="#/classroom">← IF Classroom</a></div>' + unlockBox();
+      view.innerHTML = '<div class="row" style="margin-top:18px"><a class="btn ghost sm" href="#/classroom">← IF Online Classroom</a></div>' + unlockBox();
       $('#uf').onsubmit = async function (ev) { ev.preventDefault(); try { await api('materials/unlock', { method: 'POST', body: { code: $('#uc').value } }); CKEYS = {}; toast('Slides unlocked'); vPresent(id); } catch (e) { err(ev.target, 'That code did not work.'); } };
       return;
     }
@@ -1515,7 +1528,7 @@
     var bkOfClass = (ME.books || []).filter(function (b) { return b.id === c.bookId; })[0];
     var decks = idx.decks.slice(), mineFirst = decks.filter(function (d) { return c.deckBook ? d.book === c.deckBook : bkOfClass && bookOf(d.book) && bookOf(d.book).title === bkOfClass.title; });
     var bookName = function (k) { var b = bookOf(k); return b ? b.title : k; };
-    view.innerHTML = '<div class="room" id="room"><div class="rmain"><div class="pvbar"><a class="btn ghost sm" href="#/classroom">← IF Classroom</a><div class="ptitle"><small>Live lesson</small><b>' + esc(c.label) + '</b></div><span class="spacer"></span>' +
+    view.innerHTML = '<div class="room" id="room"><div class="rmain"><div class="pvbar"><a class="btn ghost sm" href="#/classroom">← IF Online Classroom</a><div class="ptitle"><small>Live lesson</small><b>' + esc(c.label) + '</b></div><span class="spacer"></span>' +
       (teach ? '<div class="rpick"><input class="inp sm" id="rdq" autocomplete="off" placeholder="🔍 Search slides: book, unit or title"><div class="rdl" id="rdl" hidden></div></div>' : '<span class="tag" id="rstate">Waiting for the teacher’s slides…</span>') +
       (teach ? '<label class="ronl" title="Students of this class get the room link from the Telegram bot 15 minutes before each lesson"><input type="checkbox" id="ronl"' + (c.online ? ' checked' : '') + '> 💻 Online class</label><button class="btn ghost sm" id="rlink" title="Copy the link students open to join this lesson">🔗 Student link</button>' : '') + '<button class="btn ghost sm" id="rchatb" title="Chat">💬 Chat<span class="rbadge" id="rbadge" hidden></span></button><button class="btn ghost sm" id="rvshow" hidden>🎥 Show video</button><button class="btn ghost sm" id="pf" title="Full screen: slides and video (F)">⛶</button></div><div id="rslides"><div class="empty" style="padding:60px 10px">' + (teach ? 'Search the lesson slides above (the student’s book comes first). Every student in the room sees the slide you show, click by click, your pen and your pointer.' : 'The slides appear here when your teacher starts presenting.') + '</div></div>' +
       '<p class="small" id="rsync" style="margin-top:8px"></p></div>' +
@@ -1683,7 +1696,7 @@
     async function open(id, n, k) {
       var d = idx.decks.filter(function (x) { return x.id === id; })[0]; if (!d) return;
       var key = null; try { key = d.plain ? null : await contentKey(d.k); } catch (e) {}
-      if (!d.plain && !key) { $('#rslides').innerHTML = '<div class="empty" style="padding:40px 10px">' + (teach ? 'Unlock the lesson slides once in <a href="#/present/' + d.id + '">IF Classroom</a>, then come back.' : 'These slides are not open yet. Please tell your teacher.') + '</div>'; return; }
+      if (!d.plain && !key) { $('#rslides').innerHTML = '<div class="empty" style="padding:40px 10px">' + (teach ? 'Unlock the lesson slides once in <a href="#/present/' + d.id + '">IF Online Classroom</a>, then come back.' : 'These slides are not open yet. Please tell your teacher.') + '</div>'; return; }
       if (R.deck) R.deck.stop();
       R.id = id; $('#rslides').innerHTML = stageHtml(d);
       if (!teach) { var st = $('#rstate'); if (st) st.textContent = d.unit + ' · ' + d.title; }
