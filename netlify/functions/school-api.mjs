@@ -503,6 +503,22 @@ export default async (req) => {
     return pdfResponse(id);
   }
 
+  // Re-sealing edited slide images (director, 3 Dec 2026): while a staff member has opened a short window (admin/seal-open),
+  // POST a webp here and get it back encrypted with the slide key, ready to publish as /lessons/<deck>/<n>.bin.
+  // The key never leaves the server; outside the window this answers 403.
+  if (path === 'seal' && method === 'POST') {
+    const w = (await S().get('sealOpen', { type: 'json' })) || {};
+    if (!(w.until > Date.now()) || (w.left | 0) <= 0) return fail(403, 'closed');
+    const buf = new Uint8Array(await req.arrayBuffer());
+    if (!buf.length || buf.length > 3e6 || String.fromCharCode(...buf.subarray(8, 12)) !== 'WEBP') return fail(400, 'webp');
+    const k = await S().get('contentKey', { type: 'json' }); if (!k?.key) return fail(503, 'key');
+    const subtle = globalThis.crypto.subtle, key = await subtle.importKey('raw', Buffer.from(k.key, 'base64'), 'AES-GCM', false, ['encrypt']);
+    const iv = globalThis.crypto.getRandomValues(new Uint8Array(12)), ct = new Uint8Array(await subtle.encrypt({ name: 'AES-GCM', iv }, key, buf));
+    w.left = (w.left | 0) - 1; await S().setJSON('sealOpen', w);
+    const out = new Uint8Array(12 + ct.length); out.set(iv); out.set(ct, 12);
+    return new Response(out, { headers: { 'Content-Type': 'application/octet-stream', 'Cache-Control': 'no-store' } });
+  }
+
   let user = await tgAccount(req);   // inside the Telegram bot (Mini App): signed in through the bot connection
   if (!user) {
     try { await refreshSession(); } catch {}   // an expired 1-hour token is renewed from the refresh cookie: people stay signed in
@@ -1147,6 +1163,11 @@ export default async (req) => {
   }
 
   /* ---- IF Classroom: lesson slides key + online rooms ---- */
+  if (path === 'admin/seal-open' && method === 'POST') {   // director/admin: allow up to 600 slide images to be sealed in the next 20 minutes
+    if (!profile || profile.role !== 'admin') return fail(403, 'admin');
+    await S().setJSON('sealOpen', { until: Date.now() + 20 * 60e3, left: 600, by: profile.name || uid });
+    return json({ ok: true });
+  }
   if (path === 'materials' && method === 'GET') {
     // staff, and every IF Academy student who is in a class (they open the slide lessons of their own level in IF Classroom)
     let ok = isStaff(profile?.role);
