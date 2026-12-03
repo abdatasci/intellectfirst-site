@@ -20,6 +20,8 @@
   included_files = ["netlify/files/fonts/*.ttf", "netlify/files/receipt/*.png"]
 [functions."reminders"]
   included_files = ["netlify/files/fonts/*.ttf", "netlify/files/receipt/*.png"]
+[functions."ifadmin-api"]
+  included_files = ["netlify/files/fonts/*.ttf", "netlify/files/receipt/*.png"]
 
 # Lesson slides are encrypted and versioned (?v=), so browsers may keep them.
 [[headers]]

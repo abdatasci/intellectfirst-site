@@ -280,7 +280,9 @@ export async function sweep(max = 15) {
   let n = 0;
   for (const m of [addM(m0, -1), m0, addM(m0, 1)]) for (const [sid, r] of Object.entries((P[m] || {}).rows || {})) {
     if (n >= max) return n;
-    if ((+r.paid || 0) !== covered(B, L, sid, m)) { const o = await settle(sid, m); n += o.issued.length + o.voided.length; }
+    // payments dated more than a day ago (e.g. the backfill of older payments) go only to the student, never to the staff to forward
+    const old = r.d && r.d < new Date(Date.now() + 5 * 3600e3 - 864e5).toISOString().slice(0, 10);
+    if ((+r.paid || 0) !== covered(B, L, sid, m)) { const o = await settle(sid, m, old ? { quiet: true } : {}); n += o.issued.length + o.voided.length; }
   }
   return n;
 }
@@ -294,7 +296,7 @@ export async function backfill(months, { max = 8, dry = false, sids = null } = {
   const P = await coll('payments'), B = await base(P), L = await listAll(), todo = [];
   for (const m of months) for (const [sid, r] of Object.entries((P[m] || {}).rows || {})) {
     if (sids && !sids.includes(sid)) continue;
-    if (!(+r.paid > 0) || !((B[m] || {})[sid] > 0)) continue;
+    if (!(+r.paid > 0)) continue;
     if (L.some(x => x.sid === sid && x.month === m && !x.void)) continue;
     todo.push([sid, m]);
   }
