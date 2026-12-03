@@ -1456,7 +1456,7 @@
     var sv = function (d) { return '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; };
     var IC = { mic: sv('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>'), micOff: sv('<path d="M3 3l18 18M9 9v2a3 3 0 0 0 5 2.2M15 9.3V6a3 3 0 0 0-5.7-1.3M5 11a7 7 0 0 0 11.5 5.4M19 11a7 7 0 0 1-.6 2.8M12 18v3"/>'),
       cam: sv('<rect x="3" y="6" width="13" height="12" rx="3"/><path d="M16 10l5-3v10l-5-3"/>'), camOff: sv('<path d="M3 3l18 18M16 16v0a3 3 0 0 1-3 2H6a3 3 0 0 1-3-3V9a3 3 0 0 1 2-2.8M9 6h4a3 3 0 0 1 3 3v1l5-3v10"/>'),
-      chat: sv('<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"/>'), re: sv('<path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/>'), sz: sv('<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>'), min: sv('<path d="M5 12h14"/>') };
+      chat: sv('<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"/>'), re: sv('<path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/>'), sz: sv('<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>'), min: sv('<path d="M5 12h14"/>'), rec: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.5" fill="#ff5a5f"/></svg>', stop: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/></svg>' };
     var c = L.class, teach = L.teacher, idx = await lessonsIndex(), R = ROOM = { deck: null, id: null, client: null, ch: null, jitsi: null };
     var bkOfClass = (ME.books || []).filter(function (b) { return b.id === c.bookId; })[0];
     var decks = idx.decks.slice(), mineFirst = decks.filter(function (d) { return c.deckBook ? d.book === c.deckBook : bkOfClass && bookOf(d.book) && bookOf(d.book).title === bkOfClass.title; });
@@ -1465,7 +1465,7 @@
       (teach ? '<div class="rpick"><input class="inp sm" id="rdq" autocomplete="off" placeholder="🔍 Search slides: book, unit or title"><div class="rdl" id="rdl" hidden></div></div>' : '<span class="tag" id="rstate">Waiting for the teacher’s slides…</span>') +
       (teach ? '<label class="ronl" title="Students of this class get the room link from the Telegram bot 15 minutes before each lesson"><input type="checkbox" id="ronl"' + (c.online ? ' checked' : '') + '> 💻 Online class</label><button class="btn ghost sm" id="rlink" title="Copy the link students open to join this lesson">🔗 Student link</button>' : '') + '<button class="btn ghost sm" id="rchatb" title="Chat">💬 Chat<span class="rbadge" id="rbadge" hidden></span></button><button class="btn ghost sm" id="rvshow" hidden>🎥 Show video</button><button class="btn ghost sm" id="pf" title="Full screen: slides and video (F)">⛶</button></div><div id="rslides"><div class="empty" style="padding:60px 10px">' + (teach ? 'Search the lesson slides above (the student’s book comes first). Every student in the room sees the slide you show, click by click, your pen and your pointer.' : 'The slides appear here when your teacher starts presenting.') + '</div></div>' +
       '<p class="small" id="rsync" style="margin-top:8px"></p></div>' +
-      '<aside class="rside"><div class="rvid" id="rvid"><div class="rvh" id="rvh"><span class="rvdot"></span><b>Live</b><small id="rvst"></small><span class="spacer"></span><button id="rvmic" class="ic" title="Microphone on/off" hidden>' + IC.mic + '</button><button id="rvcam" class="ic" title="Camera on/off" hidden>' + IC.cam + '</button><button id="rvchat" class="ic" title="Chat">' + IC.chat + '<span class="rbadge" id="rbadge3" hidden></span></button><button class="ic" data-vre title="Restart the video">' + IC.re + '</button><button class="ic" data-vsz title="Bigger / smaller">' + IC.sz + '</button><button class="ic" data-vmin title="Hide (the call keeps going)">' + IC.min + '</button></div><div class="rvb" id="rvideo"></div></div>' +
+      '<aside class="rside"><div class="rvid" id="rvid"><div class="rvh" id="rvh"><span class="rvdot"></span><b>Live</b><small id="rvst"></small><span class="spacer"></span><button id="rvmic" class="ic" title="Microphone on/off" hidden>' + IC.mic + '</button><button id="rvcam" class="ic" title="Camera on/off" hidden>' + IC.cam + '</button>' + (teach ? '<button id="rvrec" class="ic rec" title="Record the lesson">' + IC.rec + '</button><span class="rvtime" id="rvtime" hidden></span>' : '') + '<button id="rvchat" class="ic" title="Chat">' + IC.chat + '<span class="rbadge" id="rbadge3" hidden></span></button><button class="ic" data-vre title="Restart the video">' + IC.re + '</button><button class="ic" data-vsz title="Bigger / smaller">' + IC.sz + '</button><button class="ic" data-vmin title="Hide (the call keeps going)">' + IC.min + '</button></div><div class="rvb" id="rvideo"></div></div>' +
       '<div class="rchat" id="rchat" hidden><div class="rch"><b>💬 Class chat</b><span class="spacer"></span><button data-cx title="Close">✕</button></div><div class="rcl" id="rcl"><p class="small rce">Messages here go to everyone in the lesson.</p></div>' +
       '<form class="rcf" id="rcf"><input class="inp sm" id="rci" maxlength="500" autocomplete="off" placeholder="Write a message…"><button class="btn sm">Send</button></form></div></aside>' +
       '<button class="rfsx" id="rfsx" title="Leave full screen">✕</button><button class="rfschat" id="rfschat" title="Chat">💬<span class="rbadge" id="rbadge2" hidden></span></button></div>';
@@ -1580,6 +1580,43 @@
     $('#rchat').querySelector('[data-cx]').onclick = function () { toggleChat(false); lsSet('ifc:chat-closed', '1'); };
     $('#rchatb').addEventListener('click', function () { if (!$('#rchat').hidden) lsSet('ifc:chat-closed', '0'); });
     $('#rci').addEventListener('keydown', function (e) { e.stopPropagation(); });   // typing does not move the slides
+    /* Recording (director, 3 Dec 2026): the teacher records the lesson tab (slides, video call, sound) together with their
+       microphone, in the browser; the file is saved on the teacher's computer when the recording stops. Everyone in the
+       lesson is told in the chat when recording starts and stops. Nothing is uploaded. */
+    (function () {
+      var b = $('#rvrec'); if (!b) return;
+      var rec = null, parts = [], streams = [], t0 = 0, tick = null, tm = $('#rvtime');
+      var say = function (t) { var m = { id: Date.now().toString(36), u: myId(), n: myName, t: t, at: Date.now(), teach: true }; addMsg(m, true); if (R.chatCh) R.chatCh.publish('msg', m).catch(function () {}); };
+      var stopAll = function () { streams.forEach(function (st) { st.getTracks().forEach(function (k) { try { k.stop(); } catch (e) {} }); }); streams = []; clearInterval(tick); tm.hidden = true; b.innerHTML = IC.rec; b.classList.remove('on'); b.title = 'Record the lesson'; };
+      var mmss = function (x) { x = Math.floor(x / 1000); return (x >= 3600 ? Math.floor(x / 3600) + ':' : '') + String(Math.floor(x / 60) % 60).padStart(2, '0') + ':' + String(x % 60).padStart(2, '0'); };
+      b.onclick = async function () {
+        if (rec) { try { rec.stop(); } catch (e) {} return; }
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia || !window.MediaRecorder) { toast('Recording needs Chrome, Edge or Firefox on a computer'); return; }
+        try {
+          toast('Choose “This tab” and tick “Share tab audio” to record the slides and the call');
+          var scr = await navigator.mediaDevices.getDisplayMedia({ video: { frameRate: 24 }, audio: true, preferCurrentTab: true, selfBrowserSurface: 'include', systemAudio: 'include' }); streams.push(scr);
+          var mic = null; try { mic = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }); streams.push(mic); } catch (e) {}
+          var ac = new (window.AudioContext || window.webkitAudioContext)(), dst = ac.createMediaStreamDestination();
+          [scr, mic].forEach(function (st) { if (st && st.getAudioTracks().length) ac.createMediaStreamSource(st).connect(dst); });
+          var mix = new MediaStream(scr.getVideoTracks().concat(dst.stream.getAudioTracks()));
+          var type = ['video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm', 'video/mp4'].filter(function (x) { return MediaRecorder.isTypeSupported(x); })[0] || '';
+          rec = new MediaRecorder(mix, type ? { mimeType: type, videoBitsPerSecond: 2500000 } : undefined); parts = [];
+          rec.ondataavailable = function (ev) { if (ev.data && ev.data.size) parts.push(ev.data); };
+          rec.onstop = function () {
+            var ext = /mp4/.test(rec.mimeType) ? 'mp4' : 'webm', blob = new Blob(parts, { type: rec.mimeType || 'video/webm' }), a = document.createElement('a');
+            a.href = URL.createObjectURL(blob); a.download = 'IF lesson ' + c.label.replace(/[^\w\- ]+/g, '') + ' ' + new Date().toISOString().slice(0, 16).replace('T', ' ').replace(':', '-') + '.' + ext;
+            document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 60000);
+            try { ac.close(); } catch (e) {} rec = null; stopAll(); say('⏹ Recording stopped.'); toast('Recording saved to your Downloads');
+          };
+          scr.getVideoTracks()[0].addEventListener('ended', function () { if (rec && rec.state !== 'inactive') rec.stop(); });   // "Stop sharing" in the browser bar
+          rec.start(5000); t0 = Date.now(); tm.hidden = false; tm.textContent = '00:00'; tick = setInterval(function () { tm.textContent = mmss(Date.now() - t0); }, 1000);
+          b.innerHTML = IC.stop; b.classList.add('on'); b.title = 'Stop recording (the file is saved on this computer)';
+          say('⏺ This lesson is being recorded by the teacher.');
+          if (!scr.getAudioTracks().length) toast('No tab sound shared: only your microphone is recorded. Stop and choose “Share tab audio” to include the students.');
+        } catch (e) { rec = null; stopAll(); if (e && e.name !== 'NotAllowedError') toast('Recording could not start'); }
+      };
+      window.addEventListener('beforeunload', function (ev) { if (rec) { ev.preventDefault(); ev.returnValue = ''; } });
+    })();
     $('#rcf').onsubmit = function (e) {
       e.preventDefault(); var i = $('#rci'), t = i.value.trim(); if (!t) return;
       var m = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), u: myId(), n: myName, t: t.slice(0, 500), at: Date.now(), teach: !!teach };

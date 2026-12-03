@@ -11024,10 +11024,10 @@
   ]
  },
  {
-  "deck": "ge-b1-1c",
+  "deck": "ge-a1-9c",
   "slide": 4,
   "kind": "reading",
-  "situation": "Read along: “Is the office dead?”",
+  "situation": "Read along: “My best friend”",
   "listen_for": "",
   "speakers": {
    "L": "Reader"
@@ -11038,283 +11038,271 @@
   "lines": [
    [
     "L",
-    "Five years ago, most people in Kazakhstan worked in an office from nine to six."
+    "My name is Aruzhan and I live in Kostanay."
    ],
    [
     "L",
-    "Today, many companies — especially in IT, design and marketing — let their staff work remotely for part of the week."
+    "My best friend is Dina."
    ],
    [
     "L",
-    "But is it really better?"
+    "We are in the same English class at IF Academy."
    ],
    [
     "L",
-    "Supporters say remote work saves time and money."
+    "Dina is very funny and kind."
    ],
    [
     "L",
-    "\"I used to spend two hours a day in traffic,\" says Ruslan, a programmer from Astana."
+    "She always helps me with my homework, and I help her with maths."
    ],
    [
     "L",
-    "\"Now I use that time for sport and my family.\""
+    "We don't live in the same street, but we meet every Saturday."
    ],
    [
     "L",
-    "Flexible hours also help parents and students who need to organise their own day."
+    "We go to the park or to a café."
    ],
    [
     "L",
-    "However, not everyone is happy."
+    "On weekdays I send her messages and we call each other in the evening."
    ],
    [
     "L",
-    "Some workers feel lonely, and it can be difficult to stop working when your office is your kitchen table."
+    "Dina has two brothers."
    ],
    [
     "L",
-    "Managers also worry that it is harder to build a team when colleagues rarely meet."
+    "They are very loud, but I like them."
    ],
    [
     "L",
-    "Many experts now recommend a mix: two or three days at home and the rest in the office."
+    "Her mum makes great baursaks."
    ],
    [
     "L",
-    "As one HR manager put it, \"The office isn't dead — it has simply changed its job.\""
+    "I love them!"
    ]
   ]
  },
  {
-  "deck": "ge-b1-1c",
-  "slide": 8,
-  "kind": "listening",
-  "situation": "Aigerim has an interview for a job in marketing.",
-  "listen_for": "How long has Aigerim worked in marketing? Why does she want a new job?",
-  "speakers": {
-   "A": "Manager",
-   "B": "Aigerim"
-  },
-  "voices": {
-   "A": "am",
-   "B": "af"
-  },
-  "lines": [
-   [
-    "A",
-    "Thanks for coming in, Aigerim. So, tell me about your experience."
-   ],
-   [
-    "B",
-    "I've worked in marketing for three years. At the moment I'm working for a small IT company in Kostanay."
-   ],
-   [
-    "A",
-    "Why do you want to leave?"
-   ],
-   [
-    "B",
-    "I enjoy my job, but I'd like more responsibility. I've never managed a team, and I'd love to learn."
-   ],
-   [
-    "A",
-    "This job is remote three days a week. Have you ever worked from home?"
-   ],
-   [
-    "B",
-    "Yes, during the pandemic. I'm very organised, so I don't find it stressful."
-   ],
-   [
-    "A",
-    "Good. And the salary — is that OK for you?"
-   ],
-   [
-    "B",
-    "Yes, it's fine. When can I expect to hear from you?"
-   ],
-   [
-    "A",
-    "We'll call you by Friday."
-   ]
-  ]
- },
- {
-  "deck": "ge-b1-2c",
-  "slide": 4,
-  "kind": "reading",
-  "situation": "Read along: “My week without a smartphone”",
-  "listen_for": "",
-  "speakers": {
-   "L": "Reader"
-  },
-  "voices": {
-   "L": "af"
-  },
-  "lines": [
-   [
-    "L",
-    "Last month, nineteen-year-old student Dana tried an experiment: one week without her smartphone."
-   ],
-   [
-    "L",
-    "\"My screen time was more than six hours a day,\" she says."
-   ],
-   [
-    "L",
-    "\"I was addicted to notifications.\""
-   ],
-   [
-    "L",
-    "The first two days were the hardest."
-   ],
-   [
-    "L",
-    "She didn't know the time, she couldn't check the bus timetable and she felt that she was missing something important."
-   ],
-   [
-    "L",
-    "\"I kept touching my pocket,\" she laughs."
-   ],
-   [
-    "L",
-    "But on day three things started to change."
-   ],
-   [
-    "L",
-    "She read a whole book, talked more with her family and noticed small things on her walk to university."
-   ],
-   [
-    "L",
-    "Was it all positive?"
-   ],
-   [
-    "L",
-    "Not exactly."
-   ],
-   [
-    "L",
-    "Dana missed a group message about a change to her timetable and arrived at an empty classroom."
-   ],
-   [
-    "L",
-    "Now she is using her phone again, but with new rules: no phone during meals, notifications off after ten, and one offline day every Sunday."
-   ],
-   [
-    "L",
-    "\"I'm not going to throw my phone away,\" she says, \"but I'm going to be its boss — not the other way round.\""
-   ]
-  ]
- },
- {
-  "deck": "ge-b1-2c",
-  "slide": 8,
-  "kind": "listening",
-  "situation": "A father and his teenage daughter disagree about phones.",
-  "listen_for": "How long has Kamila been on her phone? What does Kamila say she is doing?",
-  "speakers": {
-   "A": "Dad",
-   "B": "Kamila"
-  },
-  "voices": {
-   "A": "am",
-   "B": "af"
-  },
-  "lines": [
-   [
-    "A",
-    "Kamila, you've been on your phone for three hours. Can you put it down?"
-   ],
-   [
-    "B",
-    "Dad, I'm not just playing. I'm doing my homework on it!"
-   ],
-   [
-    "A",
-    "With forty notifications a minute? Honestly, I think you're addicted to it."
-   ],
-   [
-    "B",
-    "That's not fair. You check your emails at dinner every night."
-   ],
-   [
-    "A",
-    "Hmm. OK, that's true. What if we both try something? No phones at dinner and none after ten."
-   ],
-   [
-    "B",
-    "Fine — but only if you turn yours off too. And I want to download one more app first!"
-   ],
-   [
-    "A",
-    "Deal. Starting tonight."
-   ]
-  ]
- },
- {
-  "deck": "ge-b1-3c",
-  "slide": 4,
-  "kind": "reading",
-  "situation": "Read along: “Friends for thirty years”",
-  "listen_for": "",
-  "speakers": {
-   "L": "Reader"
-  },
-  "voices": {
-   "L": "af"
-  },
-  "lines": [
-   [
-    "L",
-    "Gulnara and Svetlana have been best friends since they were six."
-   ],
-   [
-    "L",
-    "They met on their first day at school in Kostanay, when Svetlana lent Gulnara a pencil."
-   ],
-   [
-    "L",
-    "They have been close ever since."
-   ],
-   [
-    "L",
-    "Of course, they haven't always agreed."
-   ],
-   [
-    "L",
-    "When they were teenagers, they fell out for a whole month about a boy!"
-   ],
-   [
-    "L",
-    "But they apologised, and now they laugh about it."
-   ],
-   [
-    "L",
-    "Svetlana moved to Germany fifteen years ago, but they have kept in touch."
-   ],
-   [
-    "L",
-    "'We've talked on the phone every Sunday for fifteen years,' says Gulnara."
-   ],
-   [
-    "L",
-    "'I know I can always rely on her."
-   ],
-   [
-    "L",
-    "'"
-   ]
-  ]
- },
- {
-  "deck": "ge-b1-3c",
+  "deck": "ge-a1-9c",
   "slide": 7,
   "kind": "listening",
-  "situation": "Two former classmates meet by chance.",
-  "listen_for": "When did they last see each other? How long has Zarina lived in Astana?",
+  "situation": "Aruzhan calls her friend Dana.",
+  "listen_for": "When do they want to meet? Where do they meet?",
   "speakers": {
-   "A": "Zarina",
-   "B": "Ruslan"
+   "A": "Aruzhan",
+   "B": "Dana"
+  },
+  "voices": {
+   "A": "af",
+   "B": "af"
+  },
+  "lines": [
+   [
+    "A",
+    "Hi Dana! Did you get my message?"
+   ],
+   [
+    "B",
+    "Yes, I did. Do you want to meet tomorrow?"
+   ],
+   [
+    "A",
+    "Yes! Can we meet at the café at five?"
+   ],
+   [
+    "B",
+    "OK. Can my brother come with us? He wants to see you."
+   ],
+   [
+    "A",
+    "Of course! I like him. He's really funny."
+   ],
+   [
+    "B",
+    "Great. See you tomorrow!"
+   ]
+  ]
+ },
+ {
+  "deck": "ge-a1-10c",
+  "slide": 4,
+  "kind": "reading",
+  "situation": "Read along: “Nauryz in our family”",
+  "listen_for": "",
+  "speakers": {
+   "L": "Reader"
+  },
+  "voices": {
+   "L": "af"
+  },
+  "lines": [
+   [
+    "L",
+    "Nauryz is on the twenty-second of March."
+   ],
+   [
+    "L",
+    "It's the start of spring and the new year for many people in Kazakhstan."
+   ],
+   [
+    "L",
+    "In my family, we celebrate it at my grandparents' house."
+   ],
+   [
+    "L",
+    "My grandmother makes nauryz kozhe, a traditional soup with seven things in it."
+   ],
+   [
+    "L",
+    "We invite our neighbours and friends, and we have twenty guests!"
+   ],
+   [
+    "L",
+    "The children wear traditional clothes and sing songs."
+   ],
+   [
+    "L",
+    "In the afternoon we go to the square in the city centre."
+   ],
+   [
+    "L",
+    "There is music, dancing and horse games."
+   ],
+   [
+    "L",
+    "This year I'd like to help my grandmother in the kitchen."
+   ],
+   [
+    "L",
+    "I want to learn how to make baursaks."
+   ]
+  ]
+ },
+ {
+  "deck": "ge-a1-10c",
+  "slide": 7,
+  "kind": "listening",
+  "situation": "Marat invites Aliya to his birthday party.",
+  "listen_for": "When is the party? Where is the party?",
+  "speakers": {
+   "A": "Marat",
+   "B": "Aliya"
+  },
+  "voices": {
+   "A": "am",
+   "B": "af"
+  },
+  "lines": [
+   [
+    "A",
+    "Aliya, it's my birthday on Saturday. Would you like to come to my party?"
+   ],
+   [
+    "B",
+    "I'd love to! What time?"
+   ],
+   [
+    "A",
+    "At seven o'clock, at my flat. My mum is going to make a big cake."
+   ],
+   [
+    "B",
+    "Lovely! Would you like a book for a present?"
+   ],
+   [
+    "A",
+    "Oh, you don't need to bring a present! But I want to play games, so bring your guitar!"
+   ],
+   [
+    "B",
+    "OK, see you on Saturday!"
+   ]
+  ]
+ },
+ {
+  "deck": "ge-a1-11c",
+  "slide": 4,
+  "kind": "reading",
+  "situation": "Read along: “Ask Dr Aigerim”",
+  "listen_for": "",
+  "speakers": {
+   "L": "Reader"
+  },
+  "voices": {
+   "L": "af"
+  },
+  "lines": [
+   [
+    "L",
+    "Every week, Dr Aigerim answers your questions."
+   ],
+   [
+    "L",
+    "Dear Dr Aigerim, I'm a student and I often have headaches in the evening."
+   ],
+   [
+    "L",
+    "I study for six hours every day on my computer."
+   ],
+   [
+    "L",
+    "What should I do?"
+   ],
+   [
+    "L",
+    "— Timur, 19"
+   ],
+   [
+    "L",
+    "Dear Timur, Don't sit at your computer for six hours!"
+   ],
+   [
+    "L",
+    "Stop every hour and walk for five minutes."
+   ],
+   [
+    "L",
+    "You should drink more water — two litres a day."
+   ],
+   [
+    "L",
+    "Go outside in the afternoon and get some fresh air."
+   ],
+   [
+    "L",
+    "And don't use your phone in bed."
+   ],
+   [
+    "L",
+    "You should sleep for eight hours."
+   ],
+   [
+    "L",
+    "If the headaches don't stop, you should see a doctor."
+   ],
+   [
+    "L",
+    "Good luck with your studies!"
+   ],
+   [
+    "L",
+    "— Dr Aigerim"
+   ]
+  ]
+ },
+ {
+  "deck": "ge-a1-11c",
+  "slide": 7,
+  "kind": "listening",
+  "situation": "Timur is at the doctor's.",
+  "listen_for": "What's the matter with Timur? How long should he stay in bed?",
+  "speakers": {
+   "A": "Doctor",
+   "B": "Timur"
   },
   "voices": {
    "A": "af",
@@ -11323,43 +11311,39 @@
   "lines": [
    [
     "A",
-    "Ruslan? Is that you? I haven't seen you since school!"
+    "Good morning. What's the matter?"
    ],
    [
     "B",
-    "Zarina! Wow, it's been about ten years. How are you?"
+    "I've got a headache and a bad cold."
    ],
    [
     "A",
-    "I'm great. I've lived in Astana for five years now. And you?"
+    "Let me see. You've got a temperature too. You should stay in bed for two days."
    ],
    [
     "B",
-    "I've been in Kostanay all this time. I've worked at the same bank since 2019."
+    "Should I take some medicine?"
    ],
    [
     "A",
-    "Do you still keep in touch with anyone from our class?"
+    "Yes. Take this medicine three times a day, after food. And drink a lot of water."
    ],
    [
     "B",
-    "Only Marat. We fell out once, but we're close again now."
+    "Can I go to the gym?"
    ],
    [
     "A",
-    "We should all meet up!"
-   ],
-   [
-    "B",
-    "Definitely. Let's keep in touch this time."
+    "No! Don't go to the gym this week. Rest!"
    ]
   ]
  },
  {
-  "deck": "ge-b1-4c",
+  "deck": "ge-a1-12c",
   "slide": 4,
   "kind": "reading",
-  "situation": "Read along: “How to save money as a student”",
+  "situation": "Read along: “Our summer plans”",
   "listen_for": "",
   "speakers": {
    "L": "Reader"
@@ -11370,47 +11354,51 @@
   "lines": [
    [
     "L",
-    "Most students don't have much money, but a few simple habits can make a big difference."
+    "This summer my family is going to visit Burabay."
    ],
    [
     "L",
-    "First, make a budget."
+    "It's a beautiful place in the north of Kazakhstan, with lakes, mountains and forests."
    ],
    [
     "L",
-    "Write down everything you spend for one month — you'll be surprised how much you waste on coffee and snacks!"
+    "We're going to take the train from Kostanay to Kokshetau, and then a bus to the lake."
    ],
    [
     "L",
-    "Second, never go shopping when you're hungry."
+    "We aren't going to stay in a hotel — we're going to sleep in a tent!"
    ],
    [
     "L",
-    "If you do, you'll buy things you don't need."
+    "My dad is going to fish every morning, and my mum is going to read and relax."
    ],
    [
     "L",
-    "Third, always ask about student discounts: cinemas, museums and even some cafés offer them."
+    "My little brother and I are going to swim in the lake and walk in the mountains."
    ],
    [
     "L",
-    "Finally, think twice before you borrow money."
+    "I'm going to take a lot of photos."
    ],
    [
     "L",
-    "If you borrow from friends, pay it back quickly, or you might lose a friend as well as your money!"
+    "I'm going to pack my bag next week."
+   ],
+   [
+    "L",
+    "I can't wait!"
    ]
   ]
  },
  {
-  "deck": "ge-b1-4c",
+  "deck": "ge-a1-12c",
   "slide": 7,
   "kind": "listening",
-  "situation": "A brother asks his sister for help.",
-  "listen_for": "How much does Aidos want to borrow? What does he want to buy?",
+  "situation": "Two friends talk about the summer.",
+  "listen_for": "Who is Saule going to visit? How is Saule going to travel?",
   "speakers": {
-   "A": "Aidos",
-   "B": "Aigerim"
+   "A": "Arman",
+   "B": "Saule"
   },
   "voices": {
    "A": "am",
@@ -11419,415 +11407,31 @@
   "lines": [
    [
     "A",
-    "Aigerim, can I borrow twenty thousand tenge?"
+    "What are you going to do this summer, Saule?"
    ],
    [
     "B",
-    "Again? What's it for this time?"
+    "I'm going to visit my cousins in Almaty. We're going to walk in the mountains."
    ],
    [
     "A",
-    "There's a big discount on these headphones. If I don't buy them today, I'll miss the bargain."
+    "Are you going to fly?"
    ],
    [
     "B",
-    "You never pay me back on time."
+    "No, we're going to take the train. It's cheaper. And you?"
    ],
    [
     "A",
-    "I will this time — I get paid on Friday. I promise."
+    "I'm not going to travel. I'm going to work in my uncle's café in July."
    ],
    [
     "B",
-    "OK, but I won't lend you anything else unless you make a budget."
+    "Oh! And in August?"
    ],
    [
     "A",
-    "Deal. You're the best!"
-   ]
-  ]
- },
- {
-  "deck": "ge-b1-5c",
-  "slide": 4,
-  "kind": "reading",
-  "situation": "Read along: “School then and now”",
-  "listen_for": "",
-  "speakers": {
-   "L": "Reader"
-  },
-  "voices": {
-   "L": "af"
-  },
-  "lines": [
-   [
-    "L",
-    "Mr Akhmetov has taught English at the same school in Kostanay for thirty years, and a lot has changed."
-   ],
-   [
-    "L",
-    "'When I started, students had to stand up when a teacher came into the room,' he says."
-   ],
-   [
-    "L",
-    "'They weren't allowed to speak unless the teacher asked a question."
-   ],
-   [
-    "L",
-    "'"
-   ],
-   [
-    "L",
-    "Today, lessons are more relaxed."
-   ],
-   [
-    "L",
-    "Students work in groups and they can use tablets to find information."
-   ],
-   [
-    "L",
-    "They don't have to wear a strict uniform any more, but they mustn't use their phones during lessons."
-   ],
-   [
-    "L",
-    "'Some things never change,' laughs Mr Akhmetov."
-   ],
-   [
-    "L",
-    "'Students still have to revise before exams — and they still don't like it!"
-   ],
-   [
-    "L",
-    "'"
-   ]
-  ]
- },
- {
-  "deck": "ge-b1-5c",
-  "slide": 7,
-  "kind": "listening",
-  "situation": "A head teacher talks to parents.",
-  "listen_for": "Students must still wear a formal uniform. What will happen to phones during lessons?",
-  "speakers": {
-   "A": "Head teacher",
-   "B": "Parent"
-  },
-  "voices": {
-   "A": "af",
-   "B": "am"
-  },
-  "lines": [
-   [
-    "A",
-    "Good evening, everyone. I'd like to explain some changes for next term."
-   ],
-   [
-    "A",
-    "First, students won't have to wear a formal uniform any more — a school T-shirt will be enough."
-   ],
-   [
-    "B",
-    "That's good news. What about phones?"
-   ],
-   [
-    "A",
-    "Students are allowed to bring phones, but they mustn't use them during lessons. They'll be kept in a box."
-   ],
-   [
-    "B",
-    "And exams?"
-   ],
-   [
-    "A",
-    "Students will have to take a practice exam in March, so they should start revising after the winter holidays."
-   ]
-  ]
- },
- {
-  "deck": "ge-b1-6c",
-  "slide": 4,
-  "kind": "reading",
-  "situation": "Read along: “The secrets of long life”",
-  "listen_for": "",
-  "speakers": {
-   "L": "Reader"
-  },
-  "voices": {
-   "L": "af"
-  },
-  "lines": [
-   [
-    "L",
-    "In some parts of the world, many people live to be a hundred."
-   ],
-   [
-    "L",
-    "Scientists have studied these places to find out why."
-   ],
-   [
-    "L",
-    "The first secret seems to be food."
-   ],
-   [
-    "L",
-    "People eat a lot of vegetables and beans, and they avoid eating processed food."
-   ],
-   [
-    "L",
-    "Their portions are smaller, and most meals are homemade."
-   ],
-   [
-    "L",
-    "The second secret is movement: they don't go to the gym, but they walk, work in the garden and keep active all day."
-   ],
-   [
-    "L",
-    "Finally, they don't seem to feel stressed."
-   ],
-   [
-    "L",
-    "They enjoy spending time with family and friends, and they have a reason to get up every morning."
-   ],
-   [
-    "L",
-    "Perhaps living longer isn't about giving up everything we love — it's about enjoying life in a healthy way."
-   ]
-  ]
- },
- {
-  "deck": "ge-b1-6c",
-  "slide": 8,
-  "kind": "listening",
-  "situation": "A radio presenter interviews a nutritionist.",
-  "listen_for": "What is the most important change? She recommends giving up sugar completely.",
-  "speakers": {
-   "A": "Presenter",
-   "B": "Nutritionist"
-  },
-  "voices": {
-   "A": "am",
-   "B": "af"
-  },
-  "lines": [
-   [
-    "A",
-    "So, what's the most important change people can make?"
-   ],
-   [
-    "B",
-    "Honestly? Cut down on sugar. Most people don't realise how much they eat."
-   ],
-   [
-    "A",
-    "Should we give up sugar completely?"
-   ],
-   [
-    "B",
-    "No, I don't recommend that. Just try to avoid sugary drinks and eat more homemade food."
-   ],
-   [
-    "A",
-    "And exercise?"
-   ],
-   [
-    "B",
-    "Walking thirty minutes a day is enough to keep fit. And sleep — people forget how important sleep is when they feel stressed."
-   ]
-  ]
- },
- {
-  "deck": "ge-b1-7c",
-  "slide": 4,
-  "kind": "reading",
-  "situation": "Read along: “The missing Mona Lisa”",
-  "listen_for": "",
-  "speakers": {
-   "L": "Reader"
-  },
-  "voices": {
-   "L": "af"
-  },
-  "lines": [
-   [
-    "L",
-    "On the morning of 22 August 1911, a painter arrived at the Louvre museum in Paris to copy the Mona Lisa."
-   ],
-   [
-    "L",
-    "But when he went to the room, he saw only four metal hooks on the wall."
-   ],
-   [
-    "L",
-    "The painting had disappeared!"
-   ],
-   [
-    "L",
-    "At first, the guards thought it had gone to the photography department."
-   ],
-   [
-    "L",
-    "By the time they realised it had been stolen, more than a day had passed."
-   ],
-   [
-    "L",
-    "The police questioned hundreds of people — even the artist Pablo Picasso — but they found no evidence."
-   ],
-   [
-    "L",
-    "Two years later, a man tried to sell the painting in Florence."
-   ],
-   [
-    "L",
-    "His name was Vincenzo Peruggia, and he had worked at the Louvre."
-   ],
-   [
-    "L",
-    "He had simply hidden in a cupboard, taken the painting and walked out under his coat."
-   ]
-  ]
- },
- {
-  "deck": "ge-b1-7c",
-  "slide": 8,
-  "kind": "listening",
-  "situation": "A detective questions a witness.",
-  "listen_for": "When did she notice the laptop was missing? She had locked the office.",
-  "speakers": {
-   "A": "Detective",
-   "B": "Witness"
-  },
-  "voices": {
-   "A": "am",
-   "B": "af"
-  },
-  "lines": [
-   [
-    "A",
-    "When did you notice the laptop was missing?"
-   ],
-   [
-    "B",
-    "At about six. I'd left it on my desk while I went for coffee."
-   ],
-   [
-    "A",
-    "Had you locked the office?"
-   ],
-   [
-    "B",
-    "No, I hadn't. I was only away for ten minutes."
-   ],
-   [
-    "A",
-    "Did you see anyone near your desk?"
-   ],
-   [
-    "B",
-    "Yes — a man in a blue jacket. I'd never seen him before. He said he had come to fix the printer."
-   ],
-   [
-    "A",
-    "Interesting. Nobody had called a technician today."
-   ]
-  ]
- },
- {
-  "deck": "ge-b1-8c",
-  "slide": 4,
-  "kind": "reading",
-  "situation": "Read along: “A city that cleaned its air”",
-  "listen_for": "",
-  "speakers": {
-   "L": "Reader"
-  },
-  "voices": {
-   "L": "af"
-  },
-  "lines": [
-   [
-    "L",
-    "Twenty years ago, the air in our city was so polluted that on some winter days you couldn't see the end of the street."
-   ],
-   [
-    "L",
-    "Most houses were heated with coal, and old buses filled the roads."
-   ],
-   [
-    "L",
-    "Then things began to change."
-   ],
-   [
-    "L",
-    "Many homes were connected to gas, and the old buses were replaced with electric ones."
-   ],
-   [
-    "L",
-    "A new cycle path was built along the river, and thousands of trees were planted by schoolchildren."
-   ],
-   [
-    "L",
-    "Today the air is much cleaner, although the problem hasn't been solved completely."
-   ],
-   [
-    "L",
-    "'Every small action matters,' says one of the volunteers."
-   ],
-   [
-    "L",
-    "'If everyone recycles and uses less energy, our children will breathe cleaner air."
-   ],
-   [
-    "L",
-    "'"
-   ]
-  ]
- },
- {
-  "deck": "ge-b1-8c",
-  "slide": 7,
-  "kind": "listening",
-  "situation": "A volunteer talks about a city project.",
-  "listen_for": "When is the clean-up day? How many volunteers take part?",
-  "speakers": {
-   "A": "Host",
-   "B": "Volunteer"
-  },
-  "voices": {
-   "A": "af",
-   "B": "am"
-  },
-  "lines": [
-   [
-    "A",
-    "Tell us about your clean-up day."
-   ],
-   [
-    "B",
-    "Every April, the riverbank is cleaned by about three hundred volunteers."
-   ],
-   [
-    "A",
-    "What do you find?"
-   ],
-   [
-    "B",
-    "Mostly plastic. Last year, two tonnes of waste were collected in one day!"
-   ],
-   [
-    "A",
-    "What happens to it?"
-   ],
-   [
-    "B",
-    "The plastic is taken to a recycling centre, and the rest is sorted."
-   ],
-   [
-    "A",
-    "How can people help?"
-   ],
-   [
-    "B",
-    "Come on the day — and reduce plastic the rest of the year!"
+    "In August I'm going to relax at the lake with my family."
    ]
   ]
  },
@@ -12668,6 +12272,1778 @@
   ]
  },
  {
+  "deck": "ge-a2-9c",
+  "slide": 4,
+  "kind": "reading",
+  "situation": "Read along: “Black Friday: bargain or trap?”",
+  "listen_for": "",
+  "speakers": {
+   "L": "Reader"
+  },
+  "voices": {
+   "L": "af"
+  },
+  "lines": [
+   [
+    "L",
+    "Every November, shops in Kazakhstan have big discounts for Black Friday."
+   ],
+   [
+    "L",
+    "Prices are 30, 50, sometimes even 70 percent lower."
+   ],
+   [
+    "L",
+    "Many people wait all year for it."
+   ],
+   [
+    "L",
+    "Asel, 24, from Kostanay, is a fan."
+   ],
+   [
+    "L",
+    "\"Last year I bought a winter coat for half price."
+   ],
+   [
+    "L",
+    "It was a real bargain."
+   ],
+   [
+    "L",
+    "I save money all autumn so I have enough to spend on that day.\""
+   ],
+   [
+    "L",
+    "But not everyone agrees."
+   ],
+   [
+    "L",
+    "Daniyar, 31, thinks Black Friday is a trap."
+   ],
+   [
+    "L",
+    "\"People buy too many things that they don't need."
+   ],
+   [
+    "L",
+    "Last year I bought three T-shirts because they were cheap."
+   ],
+   [
+    "L",
+    "Two of them didn't fit me!"
+   ],
+   [
+    "L",
+    "The shops were too busy, so I couldn't try them on.\""
+   ],
+   [
+    "L",
+    "His advice?"
+   ],
+   [
+    "L",
+    "\"Make a list before you go."
+   ],
+   [
+    "L",
+    "If something isn't on the list, don't buy it."
+   ],
+   [
+    "L",
+    "And always keep your receipt.\""
+   ]
+  ]
+ },
+ {
+  "deck": "ge-a2-9c",
+  "slide": 8,
+  "kind": "listening",
+  "situation": "A customer takes some jeans back to a shop.",
+  "listen_for": "What's the problem with the jeans? When did she buy them?",
+  "speakers": {
+   "A": "Assistant",
+   "B": "Customer"
+  },
+  "voices": {
+   "A": "am",
+   "B": "af"
+  },
+  "lines": [
+   [
+    "A",
+    "Hello. Can I help you?"
+   ],
+   [
+    "B",
+    "Yes, I bought these jeans on Saturday, but they're too small. They don't fit."
+   ],
+   [
+    "A",
+    "No problem. Have you got the receipt?"
+   ],
+   [
+    "B",
+    "Yes, here it is. Have you got them in a bigger size?"
+   ],
+   [
+    "A",
+    "Let me look… Sorry, we haven't got a 40. But these black ones are on discount — 30 percent off."
+   ],
+   [
+    "B",
+    "Hmm, they're nice. And they're big enough. OK, I'll take them!"
+   ]
+  ]
+ },
+ {
+  "deck": "ge-a2-10c",
+  "slide": 4,
+  "kind": "reading",
+  "situation": "Read along: “Our first flat”",
+  "listen_for": "",
+  "speakers": {
+   "L": "Reader"
+  },
+  "voices": {
+   "L": "af"
+  },
+  "lines": [
+   [
+    "L",
+    "Last month Madi and his wife Gulnur moved to their first flat."
+   ],
+   [
+    "L",
+    "It's in a new building in a quiet neighbourhood near the Tobol river."
+   ],
+   [
+    "L",
+    "They rent it from a friendly landlord who lives on the same floor."
+   ],
+   [
+    "L",
+    "\"We've already bought a bed and a sofa,\" says Gulnur, \"but we haven't found a good table yet."
+   ],
+   [
+    "L",
+    "We eat on the sofa!\""
+   ],
+   [
+    "L",
+    "They share the housework."
+   ],
+   [
+    "L",
+    "Madi does the washing-up and vacuums the floors."
+   ],
+   [
+    "L",
+    "Gulnur cooks and tidies the kitchen."
+   ],
+   [
+    "L",
+    "\"We've just made a list of jobs for every day,\" Madi laughs."
+   ],
+   [
+    "L",
+    "\"Before, we argued about it a lot!\""
+   ],
+   [
+    "L",
+    "Have they met their neighbours yet?"
+   ],
+   [
+    "L",
+    "\"Yes, we've already had dinner with the family next door."
+   ],
+   [
+    "L",
+    "They have two children and a very loud cat.\""
+   ]
+  ]
+ },
+ {
+  "deck": "ge-a2-10c",
+  "slide": 8,
+  "kind": "listening",
+  "situation": "Gulnur phones Madi before guests arrive.",
+  "listen_for": "What time are the guests coming? What has Madi just done?",
+  "speakers": {
+   "A": "Gulnur",
+   "B": "Madi"
+  },
+  "voices": {
+   "A": "af",
+   "B": "am"
+  },
+  "lines": [
+   [
+    "A",
+    "Madi, our guests are coming at seven. Have you tidied the living room yet?"
+   ],
+   [
+    "B",
+    "Yes, I've already done it. And I've just vacuumed the floor."
+   ],
+   [
+    "A",
+    "Great! Have you bought the bread?"
+   ],
+   [
+    "B",
+    "Not yet. I'm going to the shop now."
+   ],
+   [
+    "A",
+    "And the washing-up?"
+   ],
+   [
+    "B",
+    "Oh no, I haven't done it yet! I'll do it when I get back."
+   ],
+   [
+    "A",
+    "OK. I've just left work. See you in twenty minutes!"
+   ]
+  ]
+ },
+ {
+  "deck": "ge-a2-11c",
+  "slide": 4,
+  "kind": "reading",
+  "situation": "Read along: “Not all heroes are famous”",
+  "listen_for": "",
+  "speakers": {
+   "L": "Reader"
+  },
+  "voices": {
+   "L": "af"
+  },
+  "lines": [
+   [
+    "L",
+    "When we think of heroes, we often think of famous people: athletes who win gold medals or singers who fill stadiums."
+   ],
+   [
+    "L",
+    "But this month, IF Academy students wrote about ordinary people who inspire them."
+   ],
+   [
+    "L",
+    "Erasyl, 17, wrote about his grandmother: \"She was a teacher in a small village where there was no electricity."
+   ],
+   [
+    "L",
+    "She was patient and hard-working, and she taught three generations of children to read.\""
+   ],
+   [
+    "L",
+    "Kamila, 22, chose her neighbour, a nurse: \"During a terrible winter storm, she walked two kilometres in the snow to help an old man who was ill."
+   ],
+   [
+    "L",
+    "That was very brave.\""
+   ],
+   [
+    "L",
+    "And Lina, 15, wrote about her best friend: \"She's the most generous person I know."
+   ],
+   [
+    "L",
+    "She always shares everything — her lunch, her notes, her time.\""
+   ]
+  ]
+ },
+ {
+  "deck": "ge-a2-11c",
+  "slide": 8,
+  "kind": "listening",
+  "situation": "Two students talk about a person who inspires them.",
+  "listen_for": "Who did Erasyl write about? Where were the lessons?",
+  "speakers": {
+   "A": "Kamila",
+   "B": "Erasyl"
+  },
+  "voices": {
+   "A": "af",
+   "B": "am"
+  },
+  "lines": [
+   [
+    "A",
+    "Who did you write about for the project, Erasyl?"
+   ],
+   [
+    "B",
+    "My grandmother. She's the person who taught me to read."
+   ],
+   [
+    "A",
+    "That's nice. Was she a teacher?"
+   ],
+   [
+    "B",
+    "Yes, in a village where there was no school building. The lessons were in her house!"
+   ],
+   [
+    "A",
+    "Wow, she was very hard-working."
+   ],
+   [
+    "B",
+    "And very patient. Who did you choose?"
+   ],
+   [
+    "A",
+    "My neighbour. She's the nurse who walked through the snow to help an old man."
+   ]
+  ]
+ },
+ {
+  "deck": "ge-a2-12c",
+  "slide": 4,
+  "kind": "reading",
+  "situation": "Read along: “The year that changes everything”",
+  "listen_for": "",
+  "speakers": {
+   "L": "Reader"
+  },
+  "voices": {
+   "L": "af"
+  },
+  "lines": [
+   [
+    "L",
+    "For many young people in Kazakhstan, the last year at school is the year of big decisions."
+   ],
+   [
+    "L",
+    "In June, students take the UNT, the national exam."
+   ],
+   [
+    "L",
+    "Their results decide which universities they can apply to."
+   ],
+   [
+    "L",
+    "Aidana, 17, from Kostanay, is worried."
+   ],
+   [
+    "L",
+    "\"If I get a high score, I'll get a grant and study IT in Astana."
+   ],
+   [
+    "L",
+    "If I don't, my parents will have to pay, and that's very expensive.\""
+   ],
+   [
+    "L",
+    "Her friend Nurlan has a different plan."
+   ],
+   [
+    "L",
+    "\"I want to study abroad."
+   ],
+   [
+    "L",
+    "I'm taking the IELTS exam in March."
+   ],
+   [
+    "L",
+    "If I pass with a 6."
+   ],
+   [
+    "L",
+    "5, I'll apply to universities in Korea and the UK.\""
+   ],
+   [
+    "L",
+    "Their teacher has simple advice: \"Don't be too worried."
+   ],
+   [
+    "L",
+    "If you plan your time and rest well, you'll do your best."
+   ],
+   [
+    "L",
+    "And if one door closes, another will open.\""
+   ]
+  ]
+ },
+ {
+  "deck": "ge-a2-12c",
+  "slide": 8,
+  "kind": "listening",
+  "situation": "Nurlan talks to his mum about university.",
+  "listen_for": "When is Nurlan taking IELTS first? What will he do if he doesn't get 6.5?",
+  "speakers": {
+   "A": "Mum",
+   "B": "Nurlan"
+  },
+  "voices": {
+   "A": "af",
+   "B": "am"
+  },
+  "lines": [
+   [
+    "A",
+    "Nurlan, what will you do if you don't get 6.5 in IELTS?"
+   ],
+   [
+    "B",
+    "If I don't get it in March, I'll take the exam again in May."
+   ],
+   [
+    "A",
+    "And if you get it?"
+   ],
+   [
+    "B",
+    "Then I'll apply to universities in Korea. If they offer me a place, I'll start in September."
+   ],
+   [
+    "A",
+    "Korea is very far. I'll be worried."
+   ],
+   [
+    "B",
+    "Don't worry, Mum. If I go, I'll call you every day!"
+   ]
+  ]
+ },
+ {
+  "deck": "ge-b1-1c",
+  "slide": 4,
+  "kind": "reading",
+  "situation": "Read along: “Is the office dead?”",
+  "listen_for": "",
+  "speakers": {
+   "L": "Reader"
+  },
+  "voices": {
+   "L": "af"
+  },
+  "lines": [
+   [
+    "L",
+    "Five years ago, most people in Kazakhstan worked in an office from nine to six."
+   ],
+   [
+    "L",
+    "Today, many companies — especially in IT, design and marketing — let their staff work remotely for part of the week."
+   ],
+   [
+    "L",
+    "But is it really better?"
+   ],
+   [
+    "L",
+    "Supporters say remote work saves time and money."
+   ],
+   [
+    "L",
+    "\"I used to spend two hours a day in traffic,\" says Ruslan, a programmer from Astana."
+   ],
+   [
+    "L",
+    "\"Now I use that time for sport and my family.\""
+   ],
+   [
+    "L",
+    "Flexible hours also help parents and students who need to organise their own day."
+   ],
+   [
+    "L",
+    "However, not everyone is happy."
+   ],
+   [
+    "L",
+    "Some workers feel lonely, and it can be difficult to stop working when your office is your kitchen table."
+   ],
+   [
+    "L",
+    "Managers also worry that it is harder to build a team when colleagues rarely meet."
+   ],
+   [
+    "L",
+    "Many experts now recommend a mix: two or three days at home and the rest in the office."
+   ],
+   [
+    "L",
+    "As one HR manager put it, \"The office isn't dead — it has simply changed its job.\""
+   ]
+  ]
+ },
+ {
+  "deck": "ge-b1-1c",
+  "slide": 8,
+  "kind": "listening",
+  "situation": "Aigerim has an interview for a job in marketing.",
+  "listen_for": "How long has Aigerim worked in marketing? Why does she want a new job?",
+  "speakers": {
+   "A": "Manager",
+   "B": "Aigerim"
+  },
+  "voices": {
+   "A": "am",
+   "B": "af"
+  },
+  "lines": [
+   [
+    "A",
+    "Thanks for coming in, Aigerim. So, tell me about your experience."
+   ],
+   [
+    "B",
+    "I've worked in marketing for three years. At the moment I'm working for a small IT company in Kostanay."
+   ],
+   [
+    "A",
+    "Why do you want to leave?"
+   ],
+   [
+    "B",
+    "I enjoy my job, but I'd like more responsibility. I've never managed a team, and I'd love to learn."
+   ],
+   [
+    "A",
+    "This job is remote three days a week. Have you ever worked from home?"
+   ],
+   [
+    "B",
+    "Yes, during the pandemic. I'm very organised, so I don't find it stressful."
+   ],
+   [
+    "A",
+    "Good. And the salary — is that OK for you?"
+   ],
+   [
+    "B",
+    "Yes, it's fine. When can I expect to hear from you?"
+   ],
+   [
+    "A",
+    "We'll call you by Friday."
+   ]
+  ]
+ },
+ {
+  "deck": "ge-b1-2c",
+  "slide": 4,
+  "kind": "reading",
+  "situation": "Read along: “My week without a smartphone”",
+  "listen_for": "",
+  "speakers": {
+   "L": "Reader"
+  },
+  "voices": {
+   "L": "af"
+  },
+  "lines": [
+   [
+    "L",
+    "Last month, nineteen-year-old student Dana tried an experiment: one week without her smartphone."
+   ],
+   [
+    "L",
+    "\"My screen time was more than six hours a day,\" she says."
+   ],
+   [
+    "L",
+    "\"I was addicted to notifications.\""
+   ],
+   [
+    "L",
+    "The first two days were the hardest."
+   ],
+   [
+    "L",
+    "She didn't know the time, she couldn't check the bus timetable and she felt that she was missing something important."
+   ],
+   [
+    "L",
+    "\"I kept touching my pocket,\" she laughs."
+   ],
+   [
+    "L",
+    "But on day three things started to change."
+   ],
+   [
+    "L",
+    "She read a whole book, talked more with her family and noticed small things on her walk to university."
+   ],
+   [
+    "L",
+    "Was it all positive?"
+   ],
+   [
+    "L",
+    "Not exactly."
+   ],
+   [
+    "L",
+    "Dana missed a group message about a change to her timetable and arrived at an empty classroom."
+   ],
+   [
+    "L",
+    "Now she is using her phone again, but with new rules: no phone during meals, notifications off after ten, and one offline day every Sunday."
+   ],
+   [
+    "L",
+    "\"I'm not going to throw my phone away,\" she says, \"but I'm going to be its boss — not the other way round.\""
+   ]
+  ]
+ },
+ {
+  "deck": "ge-b1-2c",
+  "slide": 8,
+  "kind": "listening",
+  "situation": "A father and his teenage daughter disagree about phones.",
+  "listen_for": "How long has Kamila been on her phone? What does Kamila say she is doing?",
+  "speakers": {
+   "A": "Dad",
+   "B": "Kamila"
+  },
+  "voices": {
+   "A": "am",
+   "B": "af"
+  },
+  "lines": [
+   [
+    "A",
+    "Kamila, you've been on your phone for three hours. Can you put it down?"
+   ],
+   [
+    "B",
+    "Dad, I'm not just playing. I'm doing my homework on it!"
+   ],
+   [
+    "A",
+    "With forty notifications a minute? Honestly, I think you're addicted to it."
+   ],
+   [
+    "B",
+    "That's not fair. You check your emails at dinner every night."
+   ],
+   [
+    "A",
+    "Hmm. OK, that's true. What if we both try something? No phones at dinner and none after ten."
+   ],
+   [
+    "B",
+    "Fine — but only if you turn yours off too. And I want to download one more app first!"
+   ],
+   [
+    "A",
+    "Deal. Starting tonight."
+   ]
+  ]
+ },
+ {
+  "deck": "ge-b1-3c",
+  "slide": 4,
+  "kind": "reading",
+  "situation": "Read along: “Friends for thirty years”",
+  "listen_for": "",
+  "speakers": {
+   "L": "Reader"
+  },
+  "voices": {
+   "L": "af"
+  },
+  "lines": [
+   [
+    "L",
+    "Gulnara and Svetlana have been best friends since they were six."
+   ],
+   [
+    "L",
+    "They met on their first day at school in Kostanay, when Svetlana lent Gulnara a pencil."
+   ],
+   [
+    "L",
+    "They have been close ever since."
+   ],
+   [
+    "L",
+    "Of course, they haven't always agreed."
+   ],
+   [
+    "L",
+    "When they were teenagers, they fell out for a whole month about a boy!"
+   ],
+   [
+    "L",
+    "But they apologised, and now they laugh about it."
+   ],
+   [
+    "L",
+    "Svetlana moved to Germany fifteen years ago, but they have kept in touch."
+   ],
+   [
+    "L",
+    "'We've talked on the phone every Sunday for fifteen years,' says Gulnara."
+   ],
+   [
+    "L",
+    "'I know I can always rely on her."
+   ],
+   [
+    "L",
+    "'"
+   ]
+  ]
+ },
+ {
+  "deck": "ge-b1-3c",
+  "slide": 7,
+  "kind": "listening",
+  "situation": "Two former classmates meet by chance.",
+  "listen_for": "When did they last see each other? How long has Zarina lived in Astana?",
+  "speakers": {
+   "A": "Zarina",
+   "B": "Ruslan"
+  },
+  "voices": {
+   "A": "af",
+   "B": "am"
+  },
+  "lines": [
+   [
+    "A",
+    "Ruslan? Is that you? I haven't seen you since school!"
+   ],
+   [
+    "B",
+    "Zarina! Wow, it's been about ten years. How are you?"
+   ],
+   [
+    "A",
+    "I'm great. I've lived in Astana for five years now. And you?"
+   ],
+   [
+    "B",
+    "I've been in Kostanay all this time. I've worked at the same bank since 2019."
+   ],
+   [
+    "A",
+    "Do you still keep in touch with anyone from our class?"
+   ],
+   [
+    "B",
+    "Only Marat. We fell out once, but we're close again now."
+   ],
+   [
+    "A",
+    "We should all meet up!"
+   ],
+   [
+    "B",
+    "Definitely. Let's keep in touch this time."
+   ]
+  ]
+ },
+ {
+  "deck": "ge-b1-4c",
+  "slide": 4,
+  "kind": "reading",
+  "situation": "Read along: “How to save money as a student”",
+  "listen_for": "",
+  "speakers": {
+   "L": "Reader"
+  },
+  "voices": {
+   "L": "af"
+  },
+  "lines": [
+   [
+    "L",
+    "Most students don't have much money, but a few simple habits can make a big difference."
+   ],
+   [
+    "L",
+    "First, make a budget."
+   ],
+   [
+    "L",
+    "Write down everything you spend for one month — you'll be surprised how much you waste on coffee and snacks!"
+   ],
+   [
+    "L",
+    "Second, never go shopping when you're hungry."
+   ],
+   [
+    "L",
+    "If you do, you'll buy things you don't need."
+   ],
+   [
+    "L",
+    "Third, always ask about student discounts: cinemas, museums and even some cafés offer them."
+   ],
+   [
+    "L",
+    "Finally, think twice before you borrow money."
+   ],
+   [
+    "L",
+    "If you borrow from friends, pay it back quickly, or you might lose a friend as well as your money!"
+   ]
+  ]
+ },
+ {
+  "deck": "ge-b1-4c",
+  "slide": 7,
+  "kind": "listening",
+  "situation": "A brother asks his sister for help.",
+  "listen_for": "How much does Aidos want to borrow? What does he want to buy?",
+  "speakers": {
+   "A": "Aidos",
+   "B": "Aigerim"
+  },
+  "voices": {
+   "A": "am",
+   "B": "af"
+  },
+  "lines": [
+   [
+    "A",
+    "Aigerim, can I borrow twenty thousand tenge?"
+   ],
+   [
+    "B",
+    "Again? What's it for this time?"
+   ],
+   [
+    "A",
+    "There's a big discount on these headphones. If I don't buy them today, I'll miss the bargain."
+   ],
+   [
+    "B",
+    "You never pay me back on time."
+   ],
+   [
+    "A",
+    "I will this time — I get paid on Friday. I promise."
+   ],
+   [
+    "B",
+    "OK, but I won't lend you anything else unless you make a budget."
+   ],
+   [
+    "A",
+    "Deal. You're the best!"
+   ]
+  ]
+ },
+ {
+  "deck": "ge-b1-5c",
+  "slide": 4,
+  "kind": "reading",
+  "situation": "Read along: “School then and now”",
+  "listen_for": "",
+  "speakers": {
+   "L": "Reader"
+  },
+  "voices": {
+   "L": "af"
+  },
+  "lines": [
+   [
+    "L",
+    "Mr Akhmetov has taught English at the same school in Kostanay for thirty years, and a lot has changed."
+   ],
+   [
+    "L",
+    "'When I started, students had to stand up when a teacher came into the room,' he says."
+   ],
+   [
+    "L",
+    "'They weren't allowed to speak unless the teacher asked a question."
+   ],
+   [
+    "L",
+    "'"
+   ],
+   [
+    "L",
+    "Today, lessons are more relaxed."
+   ],
+   [
+    "L",
+    "Students work in groups and they can use tablets to find information."
+   ],
+   [
+    "L",
+    "They don't have to wear a strict uniform any more, but they mustn't use their phones during lessons."
+   ],
+   [
+    "L",
+    "'Some things never change,' laughs Mr Akhmetov."
+   ],
+   [
+    "L",
+    "'Students still have to revise before exams — and they still don't like it!"
+   ],
+   [
+    "L",
+    "'"
+   ]
+  ]
+ },
+ {
+  "deck": "ge-b1-5c",
+  "slide": 7,
+  "kind": "listening",
+  "situation": "A head teacher talks to parents.",
+  "listen_for": "Students must still wear a formal uniform. What will happen to phones during lessons?",
+  "speakers": {
+   "A": "Head teacher",
+   "B": "Parent"
+  },
+  "voices": {
+   "A": "af",
+   "B": "am"
+  },
+  "lines": [
+   [
+    "A",
+    "Good evening, everyone. I'd like to explain some changes for next term."
+   ],
+   [
+    "A",
+    "First, students won't have to wear a formal uniform any more — a school T-shirt will be enough."
+   ],
+   [
+    "B",
+    "That's good news. What about phones?"
+   ],
+   [
+    "A",
+    "Students are allowed to bring phones, but they mustn't use them during lessons. They'll be kept in a box."
+   ],
+   [
+    "B",
+    "And exams?"
+   ],
+   [
+    "A",
+    "Students will have to take a practice exam in March, so they should start revising after the winter holidays."
+   ]
+  ]
+ },
+ {
+  "deck": "ge-b1-6c",
+  "slide": 4,
+  "kind": "reading",
+  "situation": "Read along: “The secrets of long life”",
+  "listen_for": "",
+  "speakers": {
+   "L": "Reader"
+  },
+  "voices": {
+   "L": "af"
+  },
+  "lines": [
+   [
+    "L",
+    "In some parts of the world, many people live to be a hundred."
+   ],
+   [
+    "L",
+    "Scientists have studied these places to find out why."
+   ],
+   [
+    "L",
+    "The first secret seems to be food."
+   ],
+   [
+    "L",
+    "People eat a lot of vegetables and beans, and they avoid eating processed food."
+   ],
+   [
+    "L",
+    "Their portions are smaller, and most meals are homemade."
+   ],
+   [
+    "L",
+    "The second secret is movement: they don't go to the gym, but they walk, work in the garden and keep active all day."
+   ],
+   [
+    "L",
+    "Finally, they don't seem to feel stressed."
+   ],
+   [
+    "L",
+    "They enjoy spending time with family and friends, and they have a reason to get up every morning."
+   ],
+   [
+    "L",
+    "Perhaps living longer isn't about giving up everything we love — it's about enjoying life in a healthy way."
+   ]
+  ]
+ },
+ {
+  "deck": "ge-b1-6c",
+  "slide": 8,
+  "kind": "listening",
+  "situation": "A radio presenter interviews a nutritionist.",
+  "listen_for": "What is the most important change? She recommends giving up sugar completely.",
+  "speakers": {
+   "A": "Presenter",
+   "B": "Nutritionist"
+  },
+  "voices": {
+   "A": "am",
+   "B": "af"
+  },
+  "lines": [
+   [
+    "A",
+    "So, what's the most important change people can make?"
+   ],
+   [
+    "B",
+    "Honestly? Cut down on sugar. Most people don't realise how much they eat."
+   ],
+   [
+    "A",
+    "Should we give up sugar completely?"
+   ],
+   [
+    "B",
+    "No, I don't recommend that. Just try to avoid sugary drinks and eat more homemade food."
+   ],
+   [
+    "A",
+    "And exercise?"
+   ],
+   [
+    "B",
+    "Walking thirty minutes a day is enough to keep fit. And sleep — people forget how important sleep is when they feel stressed."
+   ]
+  ]
+ },
+ {
+  "deck": "ge-b1-7c",
+  "slide": 4,
+  "kind": "reading",
+  "situation": "Read along: “The missing Mona Lisa”",
+  "listen_for": "",
+  "speakers": {
+   "L": "Reader"
+  },
+  "voices": {
+   "L": "af"
+  },
+  "lines": [
+   [
+    "L",
+    "On the morning of 22 August 1911, a painter arrived at the Louvre museum in Paris to copy the Mona Lisa."
+   ],
+   [
+    "L",
+    "But when he went to the room, he saw only four metal hooks on the wall."
+   ],
+   [
+    "L",
+    "The painting had disappeared!"
+   ],
+   [
+    "L",
+    "At first, the guards thought it had gone to the photography department."
+   ],
+   [
+    "L",
+    "By the time they realised it had been stolen, more than a day had passed."
+   ],
+   [
+    "L",
+    "The police questioned hundreds of people — even the artist Pablo Picasso — but they found no evidence."
+   ],
+   [
+    "L",
+    "Two years later, a man tried to sell the painting in Florence."
+   ],
+   [
+    "L",
+    "His name was Vincenzo Peruggia, and he had worked at the Louvre."
+   ],
+   [
+    "L",
+    "He had simply hidden in a cupboard, taken the painting and walked out under his coat."
+   ]
+  ]
+ },
+ {
+  "deck": "ge-b1-7c",
+  "slide": 8,
+  "kind": "listening",
+  "situation": "A detective questions a witness.",
+  "listen_for": "When did she notice the laptop was missing? She had locked the office.",
+  "speakers": {
+   "A": "Detective",
+   "B": "Witness"
+  },
+  "voices": {
+   "A": "am",
+   "B": "af"
+  },
+  "lines": [
+   [
+    "A",
+    "When did you notice the laptop was missing?"
+   ],
+   [
+    "B",
+    "At about six. I'd left it on my desk while I went for coffee."
+   ],
+   [
+    "A",
+    "Had you locked the office?"
+   ],
+   [
+    "B",
+    "No, I hadn't. I was only away for ten minutes."
+   ],
+   [
+    "A",
+    "Did you see anyone near your desk?"
+   ],
+   [
+    "B",
+    "Yes — a man in a blue jacket. I'd never seen him before. He said he had come to fix the printer."
+   ],
+   [
+    "A",
+    "Interesting. Nobody had called a technician today."
+   ]
+  ]
+ },
+ {
+  "deck": "ge-b1-8c",
+  "slide": 4,
+  "kind": "reading",
+  "situation": "Read along: “A city that cleaned its air”",
+  "listen_for": "",
+  "speakers": {
+   "L": "Reader"
+  },
+  "voices": {
+   "L": "af"
+  },
+  "lines": [
+   [
+    "L",
+    "Twenty years ago, the air in our city was so polluted that on some winter days you couldn't see the end of the street."
+   ],
+   [
+    "L",
+    "Most houses were heated with coal, and old buses filled the roads."
+   ],
+   [
+    "L",
+    "Then things began to change."
+   ],
+   [
+    "L",
+    "Many homes were connected to gas, and the old buses were replaced with electric ones."
+   ],
+   [
+    "L",
+    "A new cycle path was built along the river, and thousands of trees were planted by schoolchildren."
+   ],
+   [
+    "L",
+    "Today the air is much cleaner, although the problem hasn't been solved completely."
+   ],
+   [
+    "L",
+    "'Every small action matters,' says one of the volunteers."
+   ],
+   [
+    "L",
+    "'If everyone recycles and uses less energy, our children will breathe cleaner air."
+   ],
+   [
+    "L",
+    "'"
+   ]
+  ]
+ },
+ {
+  "deck": "ge-b1-8c",
+  "slide": 7,
+  "kind": "listening",
+  "situation": "A volunteer talks about a city project.",
+  "listen_for": "When is the clean-up day? How many volunteers take part?",
+  "speakers": {
+   "A": "Host",
+   "B": "Volunteer"
+  },
+  "voices": {
+   "A": "af",
+   "B": "am"
+  },
+  "lines": [
+   [
+    "A",
+    "Tell us about your clean-up day."
+   ],
+   [
+    "B",
+    "Every April, the riverbank is cleaned by about three hundred volunteers."
+   ],
+   [
+    "A",
+    "What do you find?"
+   ],
+   [
+    "B",
+    "Mostly plastic. Last year, two tonnes of waste were collected in one day!"
+   ],
+   [
+    "A",
+    "What happens to it?"
+   ],
+   [
+    "B",
+    "The plastic is taken to a recycling centre, and the rest is sorted."
+   ],
+   [
+    "A",
+    "How can people help?"
+   ],
+   [
+    "B",
+    "Come on the day — and reduce plastic the rest of the year!"
+   ]
+  ]
+ },
+ {
+  "deck": "ge-b1-9c",
+  "slide": 4,
+  "kind": "reading",
+  "situation": "Read along: “Three generations, one city”",
+  "listen_for": "",
+  "speakers": {
+   "L": "Reader"
+  },
+  "voices": {
+   "L": "af"
+  },
+  "lines": [
+   [
+    "L",
+    "We asked three people from the same Kostanay family about growing up in their city."
+   ],
+   [
+    "L",
+    "Akhmet, 78: \"When I was a boy, there used to be fields where the shopping centres are now."
+   ],
+   [
+    "L",
+    "We didn't use to have a television, so we played football in the street until it was dark."
+   ],
+   [
+    "L",
+    "In winter we used to go skating on the frozen river.\""
+   ],
+   [
+    "L",
+    "Raushan, 49, his daughter: \"I grew up in the 1980s."
+   ],
+   [
+    "L",
+    "We used to queue for hours to buy bread and sugar."
+   ],
+   [
+    "L",
+    "But I remember that everybody knew their neighbours."
+   ],
+   [
+    "L",
+    "We used to leave our doors open!\""
+   ],
+   [
+    "L",
+    "Alina, 16, his granddaughter: \"My childhood was very different."
+   ],
+   [
+    "L",
+    "I used to spend hours on my tablet, and I still do."
+   ],
+   [
+    "L",
+    "Nowadays I order food and clothes online."
+   ],
+   [
+    "L",
+    "But I envy my grandfather a little."
+   ],
+   [
+    "L",
+    "His childhood sounds more exciting than mine."
+   ],
+   [
+    "L",
+    "I miss going outside — and I'm only sixteen!\""
+   ],
+   [
+    "L",
+    "What has changed most?"
+   ],
+   [
+    "L",
+    "All three agree: technology."
+   ],
+   [
+    "L",
+    "What hasn't changed?"
+   ],
+   [
+    "L",
+    "\"The winters,\" laughs Akhmet."
+   ],
+   [
+    "L",
+    "\"They are still very, very cold.\""
+   ]
+  ]
+ },
+ {
+  "deck": "ge-b1-9c",
+  "slide": 8,
+  "kind": "listening",
+  "situation": "Alina interviews her grandfather for a school project.",
+  "listen_for": "Where did Grandpa use to play football? How did he use to do homework?",
+  "speakers": {
+   "A": "Alina",
+   "B": "Grandpa"
+  },
+  "voices": {
+   "A": "af",
+   "B": "am"
+  },
+  "lines": [
+   [
+    "A",
+    "Grandpa, what did you use to do after school?"
+   ],
+   [
+    "B",
+    "We used to play football in the street. There weren't many cars then."
+   ],
+   [
+    "A",
+    "Did you use to have homework?"
+   ],
+   [
+    "B",
+    "Of course! But we didn't use to have computers. I used to write everything by hand."
+   ],
+   [
+    "A",
+    "What do you miss most?"
+   ],
+   [
+    "B",
+    "I miss the long summer evenings by the river. We used to swim and fish until it was dark."
+   ],
+   [
+    "A",
+    "And what's better nowadays?"
+   ],
+   [
+    "B",
+    "Video calls! I can see your cousins in Germany every Sunday."
+   ]
+  ]
+ },
+ {
+  "deck": "ge-b1-10c",
+  "slide": 4,
+  "kind": "reading",
+  "situation": "Read along: “What would you do with a million?”",
+  "listen_for": "",
+  "speakers": {
+   "L": "Reader"
+  },
+  "voices": {
+   "L": "af"
+  },
+  "lines": [
+   [
+    "L",
+    "Every week, the radio programme \"Morning Kostanay\" asks listeners one question."
+   ],
+   [
+    "L",
+    "This week it was: \"What would you do if you won a million dollars?\""
+   ],
+   [
+    "L",
+    "Here are some of the answers."
+   ],
+   [
+    "L",
+    "\"I wouldn't quit my job — I love being a doctor."
+   ],
+   [
+    "L",
+    "But I'd buy my parents a house with a big garden, because they've worked hard all their lives.\""
+   ],
+   [
+    "L",
+    "— Saule, 34"
+   ],
+   [
+    "L",
+    "\"If I won that much money, I'd travel around the world for a year."
+   ],
+   [
+    "L",
+    "I'd start in Japan and finish in Brazil."
+   ],
+   [
+    "L",
+    "Then I'd come home and open a small café.\""
+   ],
+   [
+    "L",
+    "— Ruslan, 26"
+   ],
+   [
+    "L",
+    "\"Honestly?"
+   ],
+   [
+    "L",
+    "I'd be worried."
+   ],
+   [
+    "L",
+    "I've read that a lot of lottery winners are unhappier after five years."
+   ],
+   [
+    "L",
+    "If I were rich, my friends wouldn't be sure if they liked me or my money."
+   ],
+   [
+    "L",
+    "I'd give most of it to charity.\""
+   ],
+   [
+    "L",
+    "— Dina, 41"
+   ],
+   [
+    "L",
+    "And our favourite answer came from eight-year-old Timur: \"I'd buy a superpower."
+   ],
+   [
+    "L",
+    "I'd be invisible so nobody could see me eating sweets.\""
+   ]
+  ]
+ },
+ {
+  "deck": "ge-b1-10c",
+  "slide": 8,
+  "kind": "listening",
+  "situation": "Two colleagues talk during a coffee break.",
+  "listen_for": "What superpower would Ruslan choose? Why?",
+  "speakers": {
+   "A": "Dana",
+   "B": "Ruslan"
+  },
+  "voices": {
+   "A": "af",
+   "B": "am"
+  },
+  "lines": [
+   [
+    "A",
+    "Here's a question. If you could have one superpower, what would it be?"
+   ],
+   [
+    "B",
+    "Easy. I'd be able to fly. I wouldn't need to sit in traffic every morning!"
+   ],
+   [
+    "A",
+    "Ha! I'd choose to speak every language in the world."
+   ],
+   [
+    "B",
+    "Really? Why?"
+   ],
+   [
+    "A",
+    "If I spoke every language, I'd travel everywhere and talk to everyone. And I wouldn't need to study grammar!"
+   ],
+   [
+    "B",
+    "If I were you, I'd choose to be invisible. Then you could take longer coffee breaks."
+   ]
+  ]
+ },
+ {
+  "deck": "ge-b1-11c",
+  "slide": 4,
+  "kind": "reading",
+  "situation": "Read along: “From Kostanay to the podium”",
+  "listen_for": "",
+  "speakers": {
+   "L": "Reader"
+  },
+  "voices": {
+   "L": "af"
+  },
+  "lines": [
+   [
+    "L",
+    "When Elnura was eight, she couldn't swim at all."
+   ],
+   [
+    "L",
+    "Today, at twenty-two, she is one of the best open-water swimmers in Central Asia."
+   ],
+   [
+    "L",
+    "\"My parents took me to the pool because I was always ill,\" she remembers."
+   ],
+   [
+    "L",
+    "\"I hated it at first."
+   ],
+   [
+    "L",
+    "I couldn't put my face in the water!\""
+   ],
+   [
+    "L",
+    "But her coach, Viktor Sergeyevich, saw something special."
+   ],
+   [
+    "L",
+    "\"She wasn't the fastest, but she never gave up."
+   ],
+   [
+    "L",
+    "That's more important than talent.\""
+   ],
+   [
+    "L",
+    "The road wasn't easy."
+   ],
+   [
+    "L",
+    "At seventeen, Elnura had a serious shoulder injury and couldn't train for eight months."
+   ],
+   [
+    "L",
+    "\"I thought I would never be able to compete again,\" she says."
+   ],
+   [
+    "L",
+    "But after a long recovery, she was able to return to the pool stronger than before."
+   ],
+   [
+    "L",
+    "Last year she beat swimmers from twelve countries to win a gold medal in the 10-kilometre race."
+   ],
+   [
+    "L",
+    "Now she trains twice a day, six days a week."
+   ],
+   [
+    "L",
+    "Her next dream?"
+   ],
+   [
+    "L",
+    "\"If everything goes well, I'll be able to compete at the Olympics."
+   ],
+   [
+    "L",
+    "That's what I think about every time I get tired.\""
+   ]
+  ]
+ },
+ {
+  "deck": "ge-b1-11c",
+  "slide": 8,
+  "kind": "listening",
+  "situation": "A radio presenter talks to hockey coach Asylbek.",
+  "listen_for": "What did the team win? How many players were injured?",
+  "speakers": {
+   "A": "Presenter",
+   "B": "Coach"
+  },
+  "voices": {
+   "A": "af",
+   "B": "am"
+  },
+  "lines": [
+   [
+    "A",
+    "Asylbek, your junior team won the regional cup. Congratulations!"
+   ],
+   [
+    "B",
+    "Thank you. The boys trained really hard all season."
+   ],
+   [
+    "A",
+    "Two of your best players were injured, weren't they?"
+   ],
+   [
+    "B",
+    "Yes, but the other players were able to play brilliantly. Nobody gave up."
+   ],
+   [
+    "A",
+    "What can young players learn from this?"
+   ],
+   [
+    "B",
+    "That you don't need to be the best. If you work as a team, you'll be able to beat anyone."
+   ],
+   [
+    "A",
+    "What's next?"
+   ],
+   [
+    "B",
+    "The national championship in Astana in March."
+   ]
+  ]
+ },
+ {
+  "deck": "ge-b1-12c",
+  "slide": 4,
+  "kind": "reading",
+  "situation": "Read along: “Are voice messages killing conversation?”",
+  "listen_for": "",
+  "speakers": {
+   "L": "Reader"
+  },
+  "voices": {
+   "L": "af"
+  },
+  "lines": [
+   [
+    "L",
+    "Voice messages are now the most popular way to communicate for many young people in Kazakhstan."
+   ],
+   [
+    "L",
+    "But not everyone is a fan."
+   ],
+   [
+    "L",
+    "We asked our readers what they thought."
+   ],
+   [
+    "L",
+    "Gulmira, 52, told us that her son sent her voice messages that were five minutes long."
+   ],
+   [
+    "L",
+    "\"I asked him why he didn't just call me."
+   ],
+   [
+    "L",
+    "He said that calling was 'too stressful'!\""
+   ],
+   [
+    "L",
+    "Marat, 19, explained that he preferred voice messages because he could reply when he wanted."
+   ],
+   [
+    "L",
+    "\"My friends said that phone calls were for emergencies only,\" he admitted."
+   ],
+   [
+    "L",
+    "But a psychologist we spoke to mentioned a problem."
+   ],
+   [
+    "L",
+    "She said that people were losing the skill of real conversation — listening, waiting and responding in real time."
+   ],
+   [
+    "L",
+    "\"A voice message is a speech, not a conversation,\" she explained."
+   ],
+   [
+    "L",
+    "\"Nobody can interrupt you or ask a question.\""
+   ],
+   [
+    "L",
+    "So what should we do?"
+   ],
+   [
+    "L",
+    "Her advice was simple: \"Call someone you love this week."
+   ],
+   [
+    "L",
+    "Don't send a message."
+   ],
+   [
+    "L",
+    "Just talk.\""
+   ]
+  ]
+ },
+ {
+  "deck": "ge-b1-12c",
+  "slide": 8,
+  "kind": "listening",
+  "situation": "Two friends talk about a message from a classmate.",
+  "listen_for": "How did Dina contact Ben? Why is Dina leaving the course?",
+  "speakers": {
+   "A": "Aruzhan",
+   "B": "Ben"
+  },
+  "voices": {
+   "A": "af",
+   "B": "am"
+  },
+  "lines": [
+   [
+    "A",
+    "Did you hear from Dina?"
+   ],
+   [
+    "B",
+    "Yes, she sent me a voice message last night. She said she was leaving the course."
+   ],
+   [
+    "A",
+    "What? Why?"
+   ],
+   [
+    "B",
+    "She told me she had got a job in Astana and she would start next month."
+   ],
+   [
+    "A",
+    "Wow! Did she say anything about a party?"
+   ],
+   [
+    "B",
+    "She asked if we wanted to meet on Friday before she leaves."
+   ],
+   [
+    "A",
+    "Of course! Tell her I'll be there."
+   ]
+  ]
+ },
+ {
   "deck": "ge-b2-1c",
   "slide": 4,
   "kind": "reading",
@@ -13464,6 +14840,492 @@
   ]
  },
  {
+  "deck": "ge-b2-9c",
+  "slide": 4,
+  "kind": "reading",
+  "situation": "Read along: “The outsourced life”",
+  "listen_for": "",
+  "speakers": {
+   "L": "Reader"
+  },
+  "voices": {
+   "L": "af"
+  },
+  "lines": [
+   [
+    "L",
+    "A generation ago, most families in Kazakhstan did almost everything themselves."
+   ],
+   [
+    "L",
+    "Mothers cooked every meal, fathers repaired the car on Sunday afternoons, and nobody had their groceries delivered."
+   ],
+   [
+    "L",
+    "Today, a growing number of young professionals are choosing to outsource the hassle of daily life."
+   ],
+   [
+    "L",
+    "Aidar, a 32-year-old IT manager in Astana, is a typical example."
+   ],
+   [
+    "L",
+    "He has his shirts washed and ironed by a laundry service, gets his meals delivered four times a week and has his flat cleaned every Friday."
+   ],
+   [
+    "L",
+    "\"I work ten hours a day,\" he explains."
+   ],
+   [
+    "L",
+    "\"If I can pay someone reliable to do these jobs, I get my weekends back."
+   ],
+   [
+    "L",
+    "That's worth more than money.\""
+   ],
+   [
+    "L",
+    "Critics argue that this convenience comes at a cost."
+   ],
+   [
+    "L",
+    "Economists point out that a family that outsources cooking, cleaning and repairs may spend a quarter of its income on services."
+   ],
+   [
+    "L",
+    "Others worry that young people are losing practical skills."
+   ],
+   [
+    "L",
+    "\"My students can build an app, but they can't change a light bulb,\" one university lecturer complained."
+   ],
+   [
+    "L",
+    "Yet DIY is also making a comeback."
+   ],
+   [
+    "L",
+    "Online videos showing how to fix a tap or paint a room get millions of views, and DIY shops report record sales."
+   ],
+   [
+    "L",
+    "Perhaps the future isn't about choosing between doing everything and doing nothing, but about deciding which jobs are worth our time — and which we would rather have done for us."
+   ]
+  ]
+ },
+ {
+  "deck": "ge-b2-9c",
+  "slide": 10,
+  "kind": "listening",
+  "situation": "Two colleagues talk on Monday morning.",
+  "listen_for": "What was Daniyar having renovated? What happened to the kitchen?",
+  "speakers": {
+   "A": "Aliya",
+   "B": "Daniyar"
+  },
+  "voices": {
+   "A": "af",
+   "B": "am"
+  },
+  "lines": [
+   [
+    "A",
+    "You look exhausted. Busy weekend?"
+   ],
+   [
+    "B",
+    "Terrible. I was having the bathroom renovated, and the builders flooded the kitchen."
+   ],
+   [
+    "A",
+    "Oh no! Did you get it fixed?"
+   ],
+   [
+    "B",
+    "Not yet. I'm having a plumber come round on Wednesday. And to make things worse, I had my bike stolen on Saturday."
+   ],
+   [
+    "A",
+    "You should get a better lock. I had mine stolen last year too."
+   ],
+   [
+    "B",
+    "Next time I'll do the repairs myself. DIY can't be worse than this!"
+   ]
+  ]
+ },
+ {
+  "deck": "ge-b2-10c",
+  "slide": 4,
+  "kind": "reading",
+  "situation": "Read along: “Happy accidents”",
+  "listen_for": "",
+  "speakers": {
+   "L": "Reader"
+  },
+  "voices": {
+   "L": "af"
+  },
+  "lines": [
+   [
+    "L",
+    "Science is usually imagined as a careful, planned process: a hypothesis is formed, experiments are designed and results are checked."
+   ],
+   [
+    "L",
+    "But some of the greatest breakthroughs in history were made by accident."
+   ],
+   [
+    "L",
+    "The most famous example is penicillin."
+   ],
+   [
+    "L",
+    "In 1928, Alexander Fleming returned from holiday to find that one of his dishes of bacteria had been ruined by mould."
+   ],
+   [
+    "L",
+    "Instead of throwing it away, he noticed that the bacteria around the mould had been killed."
+   ],
+   [
+    "L",
+    "His discovery led to antibiotics, which have since saved hundreds of millions of lives."
+   ],
+   [
+    "L",
+    "The microwave oven was invented in a similar way."
+   ],
+   [
+    "L",
+    "In 1945, an engineer called Percy Spencer was working on radar equipment when he realised that a chocolate bar in his pocket had melted."
+   ],
+   [
+    "L",
+    "Within two years, the first microwave ovens were being sold — although they were almost two metres tall."
+   ],
+   [
+    "L",
+    "Even the sweetener saccharin was discovered because a chemist forgot to wash his hands before dinner."
+   ],
+   [
+    "L",
+    "However, scientists warn that these stories can be misleading."
+   ],
+   [
+    "L",
+    "\"Luck only helps a prepared mind,\" says Dr Saule Bekova, a researcher at a university in Almaty."
+   ],
+   [
+    "L",
+    "\"Fleming wasn't the first person whose experiment was ruined by mould."
+   ],
+   [
+    "L",
+    "He was the first who asked why.\""
+   ],
+   [
+    "L",
+    "Today, she adds, accidental discoveries still happen — but only if research is properly funded and scientists are given the freedom to be curious."
+   ]
+  ]
+ },
+ {
+  "deck": "ge-b2-10c",
+  "slide": 9,
+  "kind": "listening",
+  "situation": "A science journalist describes a new study.",
+  "listen_for": "What is the battery made from? How long has it been tested in the lab?",
+  "speakers": {
+   "A": "Host",
+   "B": "Journalist"
+  },
+  "voices": {
+   "A": "af",
+   "B": "am"
+  },
+  "lines": [
+   [
+    "A",
+    "So what's this new study about?"
+   ],
+   [
+    "B",
+    "A new type of battery is being developed in Astana. It's made from salt instead of lithium."
+   ],
+   [
+    "A",
+    "Has it been tested yet?"
+   ],
+   [
+    "B",
+    "Yes, it has been tested in the lab for two years, and the results have just been published."
+   ],
+   [
+    "A",
+    "When will it be used in phones?"
+   ],
+   [
+    "B",
+    "Not soon. It must be tested on a much larger scale first. But it could be used in electric buses within five years."
+   ]
+  ]
+ },
+ {
+  "deck": "ge-b2-11c",
+  "slide": 4,
+  "kind": "reading",
+  "situation": "Read along: “The art of a good argument”",
+  "listen_for": "",
+  "speakers": {
+   "L": "Reader"
+  },
+  "voices": {
+   "L": "af"
+  },
+  "lines": [
+   [
+    "L",
+    "Most of us were taught that arguing is bad."
+   ],
+   [
+    "L",
+    "Yet researchers who study relationships say that conflict, handled well, can actually make relationships stronger."
+   ],
+   [
+    "L",
+    "According to a well-known study of married couples, the happiest pairs did not argue less than unhappy ones."
+   ],
+   [
+    "L",
+    "In fact, some of them argued quite often."
+   ],
+   [
+    "L",
+    "The difference was how they did it."
+   ],
+   [
+    "L",
+    "Although happy couples disagreed, they avoided insults and kept talking about the problem, not about each other's personality."
+   ],
+   [
+    "L",
+    "Despite raising their voices at times, they also used humour, apologised quickly and looked for common ground."
+   ],
+   [
+    "L",
+    "The same is true at work."
+   ],
+   [
+    "L",
+    "A manager in Kostanay told us about a conflict between her sales and IT teams."
+   ],
+   [
+    "L",
+    "\"Even though both teams wanted the same thing — happy customers — they blamed each other for every problem,\" she said."
+   ],
+   [
+    "L",
+    "\"Nobody was willing to back down.\""
+   ],
+   [
+    "L",
+    "The solution came when she asked each team to explain the other team's point of view."
+   ],
+   [
+    "L",
+    "\"It sounded simple, but it changed everything."
+   ],
+   [
+    "L",
+    "They realised they weren't enemies.\""
+   ],
+   [
+    "L",
+    "Experts suggest a few rules for better arguments: focus on one issue at a time, listen to understand rather than to reply, and accept that the goal is not to win but to resolve the problem."
+   ],
+   [
+    "L",
+    "However, they also warn that compromise isn't always possible."
+   ],
+   [
+    "L",
+    "Sometimes, the healthiest thing to do is to agree to disagree."
+   ]
+  ]
+ },
+ {
+  "deck": "ge-b2-11c",
+  "slide": 9,
+  "kind": "listening",
+  "situation": "A manager talks to two team leaders about a conflict.",
+  "listen_for": "What does the sales lead complain about? How many people are in the IT team?",
+  "speakers": {
+   "A": "Manager",
+   "B": "Sales lead",
+   "C": "IT lead"
+  },
+  "voices": {
+   "A": "af",
+   "B": "am",
+   "C": "af"
+  },
+  "lines": [
+   [
+    "A",
+    "I know there's been some conflict. Let's try to resolve it today."
+   ],
+   [
+    "B",
+    "Although we've asked many times, IT never fixes customer problems quickly."
+   ],
+   [
+    "C",
+    "Despite having only three people, we fix most problems within a day. However, sales sends us every small question."
+   ],
+   [
+    "A",
+    "OK. Can we find some common ground? You both want happy customers."
+   ],
+   [
+    "B",
+    "True. Maybe we could send only urgent problems directly."
+   ],
+   [
+    "C",
+    "And we could give sales a list of simple solutions. That's a fair compromise."
+   ]
+  ]
+ },
+ {
+  "deck": "ge-b2-12c",
+  "slide": 4,
+  "kind": "reading",
+  "situation": "Read along: “The day I said yes”",
+  "listen_for": "",
+  "speakers": {
+   "L": "Reader"
+  },
+  "voices": {
+   "L": "af"
+  },
+  "lines": [
+   [
+    "L",
+    "Five years ago, Zarina Akhmetova had been working as an accountant in a bank in Kostanay for almost a decade."
+   ],
+   [
+    "L",
+    "The job was safe and well paid, and she had never seriously thought about leaving."
+   ],
+   [
+    "L",
+    "Then, out of the blue, she received a message that changed everything."
+   ],
+   [
+    "L",
+    "\"I had been baking cakes for friends' birthdays for years — just as a hobby,\" she remembers."
+   ],
+   [
+    "L",
+    "\"One evening I was scrolling through my phone when a hotel manager wrote to me."
+   ],
+   [
+    "L",
+    "Someone had shown him a photo of one of my cakes, and he wanted me to make desserts for his wedding season.\""
+   ],
+   [
+    "L",
+    "Zarina took the plunge."
+   ],
+   [
+    "L",
+    "She left the bank, rented a tiny kitchen and started her own business."
+   ],
+   [
+    "L",
+    "The first year was full of setbacks."
+   ],
+   [
+    "L",
+    "Her oven broke twice, a large order was cancelled at the last minute, and she had spent most of her savings by the summer."
+   ],
+   [
+    "L",
+    "\"There were nights when I sat in my kitchen and cried,\" she admits."
+   ],
+   [
+    "L",
+    "\"I kept asking myself whether I had made a terrible mistake.\""
+   ],
+   [
+    "L",
+    "But she was determined."
+   ],
+   [
+    "L",
+    "Slowly, word spread."
+   ],
+   [
+    "L",
+    "Today, her bakery employs eleven people and supplies cafés across the region."
+   ],
+   [
+    "L",
+    "When she looks back, does she have any regrets?"
+   ],
+   [
+    "L",
+    "\"Only one,\" she laughs."
+   ],
+   [
+    "L",
+    "\"I wish I had taken the gamble earlier.\""
+   ]
+  ]
+ },
+ {
+  "deck": "ge-b2-12c",
+  "slide": 8,
+  "kind": "listening",
+  "situation": "A podcast guest tells her story.",
+  "listen_for": "What was the guest studying? Why did he have to teach?",
+  "speakers": {
+   "A": "Host",
+   "B": "Guest"
+  },
+  "voices": {
+   "A": "af",
+   "B": "am"
+  },
+  "lines": [
+   [
+    "A",
+    "Tell us about your turning point."
+   ],
+   [
+    "B",
+    "I'd been studying law for three years when I went on a volunteer trip to a village school."
+   ],
+   [
+    "A",
+    "What happened there?"
+   ],
+   [
+    "B",
+    "The teacher had been ill for weeks, so I was asked to teach. I'd never taught before, but I loved it."
+   ],
+   [
+    "A",
+    "So you changed courses?"
+   ],
+   [
+    "B",
+    "Yes. My parents were shocked — they had been saving for years to pay for law school. But I've never regretted it."
+   ]
+  ]
+ },
+ {
   "deck": "ge-c1-1c",
   "slide": 4,
   "kind": "reading",
@@ -14164,6 +16026,470 @@
    [
     "A",
     "Exactly. Pause, then check."
+   ]
+  ]
+ },
+ {
+  "deck": "ge-c1-9c",
+  "slide": 4,
+  "kind": "reading",
+  "situation": "Read along: “Are we really so different?”",
+  "listen_for": "",
+  "speakers": {
+   "L": "Reader"
+  },
+  "voices": {
+   "L": "af"
+  },
+  "lines": [
+   [
+    "L",
+    "Every generation, it seems, is convinced that the one after it is in decline."
+   ],
+   [
+    "L",
+    "Ancient Greek writers complained that the young had bad manners and no respect for their elders; today, headlines describe young people as entitled, fragile and addicted to their phones."
+   ],
+   [
+    "L",
+    "Yet a growing body of research suggests that the generation gap is narrower than we think."
+   ],
+   [
+    "L",
+    "What surveys consistently show is that people of all ages want broadly the same things: secure work, close relationships and a sense of purpose."
+   ],
+   [
+    "L",
+    "It is circumstances, rather than values, that differ."
+   ],
+   [
+    "L",
+    "A 25-year-old in Almaty today faces housing costs that her parents could hardly have imagined at the same age, while also navigating a job market reshaped by automation."
+   ],
+   [
+    "L",
+    "What looks like a lack of commitment, sociologists argue, is often a rational response to instability."
+   ],
+   [
+    "L",
+    "Nor is the influence one-way."
+   ],
+   [
+    "L",
+    "Older people increasingly learn from the young — about technology, but also about mental health and work-life balance."
+   ],
+   [
+    "L",
+    "The reason many companies now run \"reverse mentoring\" schemes, in which junior staff advise senior managers, is that both sides benefit."
+   ],
+   [
+    "L",
+    "This is not to say there are no differences."
+   ],
+   [
+    "L",
+    "Upbringing shapes expectations, and each generation is marked by the events of its youth."
+   ],
+   [
+    "L",
+    "But what divides us is often less important than what we share."
+   ],
+   [
+    "L",
+    "All it may take to bridge the gap is the willingness to listen before passing judgement."
+   ]
+  ]
+ },
+ {
+  "deck": "ge-c1-9c",
+  "slide": 9,
+  "kind": "listening",
+  "situation": "A senior manager and a junior employee discuss a mentoring scheme.",
+  "listen_for": "How did Gulnara feel at first? What did Gulnara struggle with?",
+  "speakers": {
+   "A": "Gulnara",
+   "B": "Arman"
+  },
+  "voices": {
+   "A": "af",
+   "B": "am"
+  },
+  "lines": [
+   [
+    "A",
+    "I'll be honest — I was sceptical. What could a 23-year-old teach me after thirty years in banking?"
+   ],
+   [
+    "B",
+    "And what surprised me was how much you already knew. You just hadn't had time to use the tools."
+   ],
+   [
+    "A",
+    "It was the social media side that I struggled with. You made it feel manageable."
+   ],
+   [
+    "B",
+    "And it's you who taught me how to handle difficult clients. I used to take every complaint personally."
+   ],
+   [
+    "A",
+    "What we both learned, I think, is that the stereotypes are mostly wrong."
+   ],
+   [
+    "B",
+    "Exactly. All it took was an hour a week."
+   ]
+  ]
+ },
+ {
+  "deck": "ge-c1-10c",
+  "slide": 4,
+  "kind": "reading",
+  "situation": "Read along: “When good science goes bad”",
+  "listen_for": "",
+  "speakers": {
+   "L": "Reader"
+  },
+  "voices": {
+   "L": "af"
+  },
+  "lines": [
+   [
+    "L",
+    "In 2011, a group of psychologists published a paper suggesting that people could sense future events before they happened."
+   ],
+   [
+    "L",
+    "The study had been carried out according to accepted methods and passed peer review in a respected journal."
+   ],
+   [
+    "L",
+    "Its conclusions, however, were almost certainly wrong — and the controversy that followed helped trigger what is now called the \"replication crisis\"."
+   ],
+   [
+    "L",
+    "When researchers tried to replicate dozens of well-known studies in psychology and medicine, they found that many results could not be reproduced."
+   ],
+   [
+    "L",
+    "In most cases, nobody had committed fraud."
+   ],
+   [
+    "L",
+    "Rather, small samples, flexible analysis and the pressure to publish surprising findings meant that chance results had been mistaken for real effects."
+   ],
+   [
+    "L",
+    "As one statistician put it, the scientists didn't lie; they simply fooled themselves."
+   ],
+   [
+    "L",
+    "In hindsight, the warning signs should have been obvious."
+   ],
+   [
+    "L",
+    "Journals preferred exciting positive results and rarely published failed replications."
+   ],
+   [
+    "L",
+    "Researchers whose careers depended on publications had little incentive to check their own work too carefully."
+   ],
+   [
+    "L",
+    "Some studies were funded by companies with a clear conflict of interest."
+   ],
+   [
+    "L",
+    "Yet the crisis may also have been science's finest hour."
+   ],
+   [
+    "L",
+    "Scientists themselves exposed the problem, and reforms followed: many journals now require researchers to register their methods before collecting data and to share it openly."
+   ],
+   [
+    "L",
+    "Critics who claim the crisis proves science cannot be trusted have missed the point."
+   ],
+   [
+    "L",
+    "What it really shows is that science's ability to correct itself, though slow and sometimes painful, still works."
+   ]
+  ]
+ },
+ {
+  "deck": "ge-c1-10c",
+  "slide": 10,
+  "kind": "listening",
+  "situation": "Two researchers discuss a colleague's retracted study.",
+  "listen_for": "What caused the problem? Who contacted the journal?",
+  "speakers": {
+   "A": "Timur",
+   "B": "Dana"
+  },
+  "voices": {
+   "A": "am",
+   "B": "af"
+  },
+  "lines": [
+   [
+    "A",
+    "Did you hear the journal has retracted Nurlan's paper?"
+   ],
+   [
+    "B",
+    "I did. He can't have committed fraud, surely?"
+   ],
+   [
+    "A",
+    "No, it was an oversight. Someone must have mixed up two data files. The results simply couldn't be replicated."
+   ],
+   [
+    "B",
+    "The reviewers should have spotted it. The numbers were almost too perfect."
+   ],
+   [
+    "A",
+    "In hindsight, yes. But he's handled it well. He contacted the journal himself as soon as he found the error."
+   ],
+   [
+    "B",
+    "Then he needn't have worried so much about his reputation. That's exactly what a good scientist does."
+   ]
+  ]
+ },
+ {
+  "deck": "ge-c1-11c",
+  "slide": 4,
+  "kind": "reading",
+  "situation": "Read along: “Can creativity be taught?”",
+  "listen_for": "",
+  "speakers": {
+   "L": "Reader"
+  },
+  "voices": {
+   "L": "af"
+  },
+  "lines": [
+   [
+    "L",
+    "For centuries, creativity was seen as a mysterious gift: a well-known composer hearing a symphony in a dream, a brilliant scientist struck by a sudden idea."
+   ],
+   [
+    "L",
+    "Today, however, a growing number of psychologists argue that creativity is less about rare genius than about habits that almost anyone can learn."
+   ],
+   [
+    "L",
+    "One of the most widely cited findings is that creative breakthroughs rarely come from nowhere."
+   ],
+   [
+    "L",
+    "They usually follow long periods of focused work, followed by a break in which the mind is allowed to wander."
+   ],
+   [
+    "L",
+    "This is why so many people report having their best ideas in the shower or on a walk."
+   ],
+   [
+    "L",
+    "The time-consuming preparation is essential; the breakthrough moment simply reveals what the brain has been working on unconsciously."
+   ],
+   [
+    "L",
+    "Another key factor is quantity."
+   ],
+   [
+    "L",
+    "In a famous experiment, a ceramics teacher divided his class into two groups."
+   ],
+   [
+    "L",
+    "One would be graded on a single perfect pot, the other purely on the number of pots produced."
+   ],
+   [
+    "L",
+    "At the end of term, the best pots all came from the quantity group."
+   ],
+   [
+    "L",
+    "Through trial and error, they had learned more than those who spent their time planning perfection."
+   ],
+   [
+    "L",
+    "If creativity can be developed, why do many organisations stifle it?"
+   ],
+   [
+    "L",
+    "Researchers point to fear of failure."
+   ],
+   [
+    "L",
+    "In environments where mistakes are punished, people stop proposing far-fetched ideas — and with them, the original ones."
+   ],
+   [
+    "L",
+    "The most innovative companies, by contrast, treat failure as data."
+   ],
+   [
+    "L",
+    "As one designer at a Kazakh tech start-up told us: \"What we reward is not being right."
+   ],
+   [
+    "L",
+    "It's being curious.\""
+   ]
+  ]
+ },
+ {
+  "deck": "ge-c1-11c",
+  "slide": 10,
+  "kind": "listening",
+  "situation": "An award-winning illustrator talks about her work.",
+  "listen_for": "Where do Aisulu's ideas mostly come from? How does she plan illustrations?",
+  "speakers": {
+   "A": "Interviewer",
+   "B": "Aisulu"
+  },
+  "voices": {
+   "A": "am",
+   "B": "af"
+  },
+  "lines": [
+   [
+    "A",
+    "Where do your ideas come from?"
+   ],
+   [
+    "B",
+    "Honestly, mostly from boredom. I take long walks without my phone, and my mind starts making connections."
+   ],
+   [
+    "A",
+    "Do you plan every illustration in detail?"
+   ],
+   [
+    "B",
+    "Not at all. I do dozens of quick sketches. It's a time-consuming process, but most of the good ideas appear by trial and error."
+   ],
+   [
+    "A",
+    "What stifles creativity, in your view?"
+   ],
+   [
+    "B",
+    "Fear. When I worked at a large agency, every idea had to be safe. I left to work freelance, and that was my breakthrough moment."
+   ]
+  ]
+ },
+ {
+  "deck": "ge-c1-12c",
+  "slide": 4,
+  "kind": "reading",
+  "situation": "Read along: “What will you be remembered for?”",
+  "listen_for": "",
+  "speakers": {
+   "L": "Reader"
+  },
+  "voices": {
+   "L": "af"
+  },
+  "lines": [
+   [
+    "L",
+    "Towards the end of their lives, many people begin to ask a question they may have avoided for decades: what will I leave behind?"
+   ],
+   [
+    "L",
+    "For some, the answer is obvious — a business, a body of work, a fortune given to good causes."
+   ],
+   [
+    "L",
+    "For most of us, however, legacy is far less visible, and arguably far more important."
+   ],
+   [
+    "L",
+    "Psychologists who study ageing describe a stage of life in which people become increasingly concerned with \"generativity\": the desire to nurture and guide the next generation."
+   ],
+   [
+    "L",
+    "Those who find ways to do so — through teaching, mentoring, volunteering or simply raising children with care — tend to report greater wellbeing than those who focus on personal achievement alone."
+   ],
+   [
+    "L",
+    "Admittedly, the research cannot prove cause and effect."
+   ],
+   [
+    "L",
+    "That said, the pattern appears across very different cultures."
+   ],
+   [
+    "L",
+    "In Kazakhstan, the idea is deeply rooted."
+   ],
+   [
+    "L",
+    "The tradition of knowing one's ancestors back seven generations — \"zheti ata\" — reflects a belief that each life is a link in a much longer chain."
+   ],
+   [
+    "L",
+    "Elders are expected to pass down not only property but stories, values and a sense of belonging."
+   ],
+   [
+    "L",
+    "Philanthropists are often celebrated for their posthumous impact, and rightly so."
+   ],
+   [
+    "L",
+    "Yet the most enduring legacies may be the least recorded: the teacher who changed a student's direction, the neighbour whose kindness was paid forward many times over."
+   ],
+   [
+    "L",
+    "As one retired doctor in Kostanay put it: \"Nobody will put up a statue of me, and frankly, I don't want one."
+   ],
+   [
+    "L",
+    "What I hope is that somebody, somewhere, is a little better at their job because I once took the time to explain something.\""
+   ]
+  ]
+ },
+ {
+  "deck": "ge-c1-12c",
+  "slide": 10,
+  "kind": "listening",
+  "situation": "Two former students talk at a school reunion.",
+  "listen_for": "What subject did Mr Bekov teach? How old is Mr Bekov now?",
+  "speakers": {
+   "A": "Saule",
+   "B": "Erlan"
+  },
+  "voices": {
+   "A": "af",
+   "B": "am"
+  },
+  "lines": [
+   [
+    "A",
+    "Do you remember Mr Bekov, our physics teacher?"
+   ],
+   [
+    "B",
+    "How could I forget? Frankly, he's the reason I became an engineer."
+   ],
+   [
+    "A",
+    "As it happens, I visited him last month. He's ninety now."
+   ],
+   [
+    "B",
+    "Really? How is he?"
+   ],
+   [
+    "A",
+    "Sharp as ever. Mind you, he still complained about my handwriting!"
+   ],
+   [
+    "B",
+    "Ha! Anyway, I'd love to see him. I want to tell him I now mentor students myself — paying it forward, in a way."
    ]
   ]
  },
@@ -14872,6 +17198,1484 @@
    [
     "B",
     "Only that change is bound to surprise us."
+   ]
+  ]
+ },
+ {
+  "deck": "ge-c2-9c",
+  "slide": 4,
+  "kind": "reading",
+  "situation": "Read along: “The quiet architecture of influence”",
+  "listen_for": "",
+  "speakers": {
+   "L": "Reader"
+  },
+  "voices": {
+   "L": "af"
+  },
+  "lines": [
+   [
+    "L",
+    "We tend to imagine power as something visible: a president signing a decree, a chief executive announcing redundancies."
+   ],
+   [
+    "L",
+    "Yet much of the influence that shapes our lives is exercised far more quietly — through the design of choices rather than the issuing of commands."
+   ],
+   [
+    "L",
+    "Consider the concept of the \"nudge\", popularised by behavioural economists."
+   ],
+   [
+    "L",
+    "Were a government to require citizens to save for retirement, many would resent the coercion."
+   ],
+   [
+    "L",
+    "Should it instead enrol everyone automatically while allowing them to opt out, participation rises dramatically, yet freedom of choice is formally preserved."
+   ],
+   [
+    "L",
+    "Defaults, the order in which options are presented and the wording of a form all wield remarkable sway over our decisions."
+   ],
+   [
+    "L",
+    "Advocates argue that nudges are a benign, inexpensive way of helping people act in their own long-term interests."
+   ],
+   [
+    "L",
+    "Critics are less sanguine."
+   ],
+   [
+    "L",
+    "The very subtlety that makes nudges effective, they contend, also makes them difficult to scrutinise."
+   ],
+   [
+    "L",
+    "A law is debated in parliament; a default setting is chosen behind closed doors by a designer whose name we will never know."
+   ],
+   [
+    "L",
+    "And the techniques are hardly confined to public policy: technology companies deploy them with considerable clout to keep users scrolling, spending and sharing."
+   ],
+   [
+    "L",
+    "The question, then, is not whether choices will be shaped — some framing is unavoidable — but who does the shaping, in whose interest, and how they are held accountable."
+   ],
+   [
+    "L",
+    "Had citizens been aware of how extensively their decisions were being steered, they might well have demanded more transparency long ago."
+   ],
+   [
+    "L",
+    "That such awareness is now growing may itself be the most significant shift in the balance of power."
+   ]
+  ]
+ },
+ {
+  "deck": "ge-c2-9c",
+  "slide": 10,
+  "kind": "listening",
+  "situation": "A journalist interviews a former lobbyist.",
+  "listen_for": "How did the lobbyist mainly exercise influence? What does he think would have caused an outcry?",
+  "speakers": {
+   "A": "Journalist",
+   "B": "Former lobbyist"
+  },
+  "voices": {
+   "A": "af",
+   "B": "am"
+  },
+  "lines": [
+   [
+    "A",
+    "How much real influence do lobbyists wield?"
+   ],
+   [
+    "B",
+    "More than most people imagine, though rarely in the way they picture it. We didn't buy votes; we shaped the options on the table."
+   ],
+   [
+    "A",
+    "Isn't that more troubling?"
+   ],
+   [
+    "B",
+    "In a sense, yes. Had the public seen how early we were involved in drafting legislation, I suspect there would have been an outcry."
+   ],
+   [
+    "A",
+    "So why did you leave?"
+   ],
+   [
+    "B",
+    "I realised I'd become complicit in a system that wasn't accountable to anyone. Were I starting again, I'd work on transparency instead."
+   ]
+  ]
+ },
+ {
+  "deck": "ge-c2-10c",
+  "slide": 4,
+  "kind": "reading",
+  "situation": "Read along: “The unreliable witness inside us”",
+  "listen_for": "",
+  "speakers": {
+   "L": "Reader"
+  },
+  "voices": {
+   "L": "af"
+  },
+  "lines": [
+   [
+    "L",
+    "Most of us treat memory as a kind of recording: imperfect, perhaps, and prone to fading, but fundamentally faithful to what happened."
+   ],
+   [
+    "L",
+    "Decades of research suggest that this assumption is profoundly mistaken."
+   ],
+   [
+    "L",
+    "Every time we recall an event, the brain does not simply play back a stored file."
+   ],
+   [
+    "L",
+    "It reconstructs the experience from fragments, filling gaps with expectations, later knowledge and current emotions."
+   ],
+   [
+    "L",
+    "The memory is then stored again, subtly altered."
+   ],
+   [
+    "L",
+    "Over years, a recollection can drift so far from reality that it bears only a loose resemblance to the original — while feeling every bit as vivid."
+   ],
+   [
+    "L",
+    "The implications are most troubling in the courtroom."
+   ],
+   [
+    "L",
+    "Eyewitness testimony has long been regarded as among the most persuasive forms of evidence, yet studies of wrongful convictions later overturned by DNA evidence have found that mistaken identification played a role in the majority of cases."
+   ],
+   [
+    "L",
+    "Witnesses were not lying; they were sincerely recalling memories that had been distorted by leading questions, stress or exposure to photographs."
+   ],
+   [
+    "L",
+    "Yet fallibility may not be a flaw so much as a feature."
+   ],
+   [
+    "L",
+    "A memory system that rigidly preserved every detail would be inefficient and, arguably, unbearable."
+   ],
+   [
+    "L",
+    "By retaining the gist rather than the specifics, the brain allows us to generalise, to imagine the future and to revise painful experiences into stories we can live with."
+   ],
+   [
+    "L",
+    "Researchers are now on the verge of understanding how memories are physically rewritten — knowledge that is bound to raise ethical questions."
+   ],
+   [
+    "L",
+    "Were it possible to soften traumatic memories with a pill, should we?"
+   ],
+   [
+    "L",
+    "That debate is only just beginning."
+   ]
+  ]
+ },
+ {
+  "deck": "ge-c2-10c",
+  "slide": 9,
+  "kind": "listening",
+  "situation": "A psychologist describes an experiment on a podcast.",
+  "listen_for": "What did the doctored photo show? Roughly how many participants came to recall the event?",
+  "speakers": {
+   "A": "Host",
+   "B": "Psychologist"
+  },
+  "voices": {
+   "A": "am",
+   "B": "af"
+  },
+  "lines": [
+   [
+    "A",
+    "You claim you can implant a false memory. How?"
+   ],
+   [
+    "B",
+    "In one study, participants were shown a doctored photo of themselves as children on a hot-air balloon ride."
+   ],
+   [
+    "A",
+    "And they believed it?"
+   ],
+   [
+    "B",
+    "About half came to recall the ride, some in vivid detail. Each time they were interviewed, the memory was reconstructed and became richer."
+   ],
+   [
+    "A",
+    "That's unsettling."
+   ],
+   [
+    "B",
+    "It is. A follow-up study is due to start next year, and it's bound to be controversial — we're looking at whether the effect can be reversed."
+   ]
+  ]
+ },
+ {
+  "deck": "ge-c2-11c",
+  "slide": 4,
+  "kind": "reading",
+  "situation": "Read along: “Citizens of everywhere?”",
+  "listen_for": "",
+  "speakers": {
+   "L": "Reader"
+  },
+  "voices": {
+   "L": "af"
+  },
+  "lines": [
+   [
+    "L",
+    "\"If you believe you are a citizen of the world,\" a British prime minister once declared, \"you are a citizen of nowhere.\""
+   ],
+   [
+    "L",
+    "The remark provoked outrage among the growing number of people whose lives straddle several countries, languages and identities."
+   ],
+   [
+    "L",
+    "Yet it touched on a genuine tension at the heart of globalisation."
+   ],
+   [
+    "L",
+    "For its champions, the global village represents unprecedented opportunity."
+   ],
+   [
+    "L",
+    "A software developer in Kostanay can collaborate with colleagues in Berlin and Seoul before lunch; students routinely complete degrees on two continents."
+   ],
+   [
+    "L",
+    "Exposure to other cultures, the argument runs, breeds empathy and erodes the parochial prejudices that have fuelled so much conflict."
+   ],
+   [
+    "L",
+    "Sceptics counter that the benefits are unevenly distributed."
+   ],
+   [
+    "L",
+    "The cosmopolitan elite who move effortlessly between capitals constitute a small minority; for many others, globalisation has meant factory closures, cultural homogenisation and a sense that decisions affecting their lives are made far away."
+   ],
+   [
+    "L",
+    "Moreover, those who move frequently sometimes report feeling rootless — at home everywhere and nowhere."
+   ],
+   [
+    "L",
+    "The experience of diasporas complicates both positions."
+   ],
+   [
+    "L",
+    "The Kazakh communities of Mongolia, China and Turkey, for instance, have often preserved traditions with remarkable fidelity while assimilating to varying degrees into their host societies."
+   ],
+   [
+    "L",
+    "Identity, these communities suggest, need not be a zero-sum choice between the local and the global."
+   ],
+   [
+    "L",
+    "It is perfectly possible to have roots and wings."
+   ],
+   [
+    "L",
+    "Perhaps, then, the more useful question is not whether one is a citizen of the world or of a particular place, but what obligations each kind of belonging entails — and how they might be reconciled."
+   ]
+  ]
+ },
+ {
+  "deck": "ge-c2-11c",
+  "slide": 10,
+  "kind": "listening",
+  "situation": "A researcher talks about growing up between two countries.",
+  "listen_for": "Where did the researcher grow up? How were traditions preserved in his community?",
+  "speakers": {
+   "A": "Host",
+   "B": "Researcher"
+  },
+  "voices": {
+   "A": "af",
+   "B": "am"
+  },
+  "lines": [
+   [
+    "A",
+    "You grew up in Mongolia but now live in Almaty. Where is home?"
+   ],
+   [
+    "B",
+    "Both, and occasionally neither. My family are part of the Kazakh diaspora in Bayan-Ölgii."
+   ],
+   [
+    "A",
+    "Did you feel rootless?"
+   ],
+   [
+    "B",
+    "Not as a child. Our traditions were preserved remarkably faithfully — sometimes more so than in Kazakhstan itself."
+   ],
+   [
+    "A",
+    "And now?"
+   ],
+   [
+    "B",
+    "I straddle two worlds. Professionally, it's an asset. Personally, I've accepted that belonging isn't a zero-sum choice."
+   ]
+  ]
+ },
+ {
+  "deck": "ge-c2-12c",
+  "slide": 4,
+  "kind": "reading",
+  "situation": "Read along: “The art of ending well”",
+  "listen_for": "",
+  "speakers": {
+   "L": "Reader"
+  },
+  "voices": {
+   "L": "af"
+  },
+  "lines": [
+   [
+    "L",
+    "Our culture lavishes attention on beginnings."
+   ],
+   [
+    "L",
+    "We celebrate launches, openings and first days; libraries are full of advice on starting a business, a relationship or a new habit."
+   ],
+   [
+    "L",
+    "Endings, by contrast, tend to be handled awkwardly, avoided or rushed."
+   ],
+   [
+    "L",
+    "Yet how something ends can shape how we remember it in its entirety."
+   ],
+   [
+    "L",
+    "Psychologists have long observed what is known as the \"peak-end rule\": when evaluating an experience, people give disproportionate weight to its most intense moment and to its final moments."
+   ],
+   [
+    "L",
+    "A holiday with a miserable last day may be recalled as disappointing overall; a difficult medical procedure that ends gently is remembered as less painful than a shorter one that ends abruptly."
+   ],
+   [
+    "L",
+    "Endings, in other words, rewrite the story."
+   ],
+   [
+    "L",
+    "This has practical implications."
+   ],
+   [
+    "L",
+    "Organisations that let employees go with dignity, through honest conversation and genuine acknowledgement of their contribution, find that former staff remain advocates rather than critics."
+   ],
+   [
+    "L",
+    "Leaders who relinquish power gracefully — winding down their responsibilities and visibly supporting their successors — tend to preserve their legacy far better than those who cling on."
+   ],
+   [
+    "L",
+    "Personal endings matter too."
+   ],
+   [
+    "L",
+    "Rituals such as farewell dinners, graduation ceremonies or even the simple act of writing a letter to someone we are leaving help provide closure."
+   ],
+   [
+    "L",
+    "They allow nostalgia without regret and create a boundary between one chapter and the next."
+   ],
+   [
+    "L",
+    "None of this makes endings painless."
+   ],
+   [
+    "L",
+    "Most remain bittersweet."
+   ],
+   [
+    "L",
+    "But approached with intention, an ending can become something more than a loss: an opportunity to turn the page with gratitude, and perhaps to recognise that every fresh start is built on what came before."
+   ]
+  ]
+ },
+ {
+  "deck": "ge-c2-12c",
+  "slide": 10,
+  "kind": "listening",
+  "situation": "A retiring director speaks to her staff.",
+  "listen_for": "How long has the director worked there? What word sums up her feelings?",
+  "speakers": {
+   "A": "Director"
+  },
+  "voices": {
+   "A": "af"
+  },
+  "lines": [
+   [
+    "A",
+    "I'd been hoping to keep this short, but after twenty-two years, that may be ambitious."
+   ],
+   [
+    "A",
+    "It's a bittersweet moment. I'm relinquishing a role I've loved, but I leave the institute in extraordinary hands."
+   ],
+   [
+    "A",
+    "I was wondering how to sum it all up, and I kept coming back to one word: gratitude."
+   ],
+   [
+    "A",
+    "In a sense, I've come full circle — I started here as a junior researcher, and I'll be returning as a volunteer mentor."
+   ],
+   [
+    "A",
+    "So this isn't really goodbye. It's simply time to turn the page."
+   ]
+  ]
+ },
+ {
+  "deck": "teens-a2-1c",
+  "slide": 4,
+  "kind": "reading",
+  "situation": "Read along: “Meet Timur”",
+  "listen_for": "",
+  "speakers": {
+   "L": "Reader"
+  },
+  "voices": {
+   "L": "af"
+  },
+  "lines": [
+   [
+    "L",
+    "Hi!"
+   ],
+   [
+    "L",
+    "I'm Timur and I'm fourteen."
+   ],
+   [
+    "L",
+    "I live in Kostanay with my mum, my dad and my little sister, Aya."
+   ],
+   [
+    "L",
+    "I'm in Year 8."
+   ],
+   [
+    "L",
+    "I'm really into football and video games."
+   ],
+   [
+    "L",
+    "I play football with my friends three times a week, and at the weekend we hang out in the park or at the mall."
+   ],
+   [
+    "L",
+    "I also collect football cards — I've got more than 300!"
+   ],
+   [
+    "L",
+    "My friends say I'm funny and friendly, but I'm a bit shy with new people."
+   ],
+   [
+    "L",
+    "I love listening to music, but I hate cleaning my room."
+   ],
+   [
+    "L",
+    "My mum says I'm lazy."
+   ],
+   [
+    "L",
+    "Maybe she's right!"
+   ],
+   [
+    "L",
+    "My secret talent?"
+   ],
+   [
+    "L",
+    "I can draw really well."
+   ],
+   [
+    "L",
+    "I draw cartoons of my teachers… but I don't show them!"
+   ]
+  ]
+ },
+ {
+  "deck": "teens-a2-2c",
+  "slide": 4,
+  "kind": "reading",
+  "situation": "Read along: “Two schools, two worlds”",
+  "listen_for": "",
+  "speakers": {
+   "L": "Reader"
+  },
+  "voices": {
+   "L": "af"
+  },
+  "lines": [
+   [
+    "L",
+    "Madi lives in Kostanay and Lily lives in London."
+   ],
+   [
+    "L",
+    "Both are thirteen, but their school days are very different."
+   ],
+   [
+    "L",
+    "Madi starts school at eight o'clock."
+   ],
+   [
+    "L",
+    "He has to wear a uniform — a white shirt and dark trousers."
+   ],
+   [
+    "L",
+    "He studies fifteen subjects, and he has a lot of homework."
+   ],
+   [
+    "L",
+    "He can't use his phone in lessons, but he can use it at break."
+   ],
+   [
+    "L",
+    "Lily starts at nine and finishes at half past three."
+   ],
+   [
+    "L",
+    "She also has to wear a uniform, with a school tie!"
+   ],
+   [
+    "L",
+    "At lunchtime, students eat together in the school canteen."
+   ],
+   [
+    "L",
+    "Lily doesn't have to take exams this year, but she has to do a big science project."
+   ],
+   [
+    "L",
+    "What do they both love?"
+   ],
+   [
+    "L",
+    "Friday afternoons — sport and clubs!"
+   ]
+  ]
+ },
+ {
+  "deck": "teens-a2-3c",
+  "slide": 4,
+  "kind": "reading",
+  "situation": "Read along: “My week without a phone”",
+  "listen_for": "",
+  "speakers": {
+   "L": "Reader"
+  },
+  "voices": {
+   "L": "af"
+  },
+  "lines": [
+   [
+    "L",
+    "Last month our English teacher gave us a challenge: no phones for a week."
+   ],
+   [
+    "L",
+    "Here is my diary."
+   ],
+   [
+    "L",
+    "Monday: It's terrible!"
+   ],
+   [
+    "L",
+    "I usually check my phone thirty times a day."
+   ],
+   [
+    "L",
+    "Now I'm sitting in my room and I don't know what to do."
+   ],
+   [
+    "L",
+    "Wednesday: It's a bit better."
+   ],
+   [
+    "L",
+    "Today I'm reading a real book — a paper one!"
+   ],
+   [
+    "L",
+    "My friends are messaging me, but I can't answer."
+   ],
+   [
+    "L",
+    "They think I'm angry."
+   ],
+   [
+    "L",
+    "Friday: I'm playing basketball with my dad."
+   ],
+   [
+    "L",
+    "He usually works late, but today he's home."
+   ],
+   [
+    "L",
+    "We're laughing a lot."
+   ],
+   [
+    "L",
+    "Sunday: The week is over."
+   ],
+   [
+    "L",
+    "I'm charging my phone… but I'm not opening my apps."
+   ],
+   [
+    "L",
+    "I'm not addicted any more — I think!"
+   ],
+   [
+    "L",
+    "— Dana, 15"
+   ]
+  ]
+ },
+ {
+  "deck": "teens-a2-4c",
+  "slide": 4,
+  "kind": "reading",
+  "situation": "Read along: “The worst (and best) Saturday”",
+  "listen_for": "",
+  "speakers": {
+   "L": "Reader"
+  },
+  "voices": {
+   "L": "af"
+  },
+  "lines": [
+   [
+    "L",
+    "Last Saturday was a crazy day."
+   ],
+   [
+    "L",
+    "In the morning I woke up late and I missed my bus to football practice."
+   ],
+   [
+    "L",
+    "My coach wasn't happy!"
+   ],
+   [
+    "L",
+    "In the afternoon I went to the mall with my friends Ali and Sanzhar."
+   ],
+   [
+    "L",
+    "We wanted to see a new film, but we lost the tickets."
+   ],
+   [
+    "L",
+    "We looked everywhere — in our pockets, in our bags, under the chairs… nothing!"
+   ],
+   [
+    "L",
+    "I was so bored and angry."
+   ],
+   [
+    "L",
+    "But then something amazing happened."
+   ],
+   [
+    "L",
+    "A man came to us and said, “Are these yours?”"
+   ],
+   [
+    "L",
+    "He had our tickets!"
+   ],
+   [
+    "L",
+    "He found them near the café."
+   ],
+   [
+    "L",
+    "We saw the film, and it was brilliant."
+   ],
+   [
+    "L",
+    "After that we had a sleepover at Ali's house and played games until two o'clock."
+   ],
+   [
+    "L",
+    "Crazy day — but a happy ending!"
+   ]
+  ]
+ },
+ {
+  "deck": "teens-a2-5c",
+  "slide": 4,
+  "kind": "reading",
+  "situation": "Read along: “The Friday food challenge”",
+  "listen_for": "",
+  "speakers": {
+   "L": "Reader"
+  },
+  "voices": {
+   "L": "af"
+  },
+  "lines": [
+   [
+    "L",
+    "Every Friday, Kamila and her friends have a food challenge."
+   ],
+   [
+    "L",
+    "They meet at a different café and everyone orders something new."
+   ],
+   [
+    "L",
+    "Last Friday they went to a Korean café."
+   ],
+   [
+    "L",
+    "Kamila ordered spicy ramen."
+   ],
+   [
+    "L",
+    "“It was delicious, but very, very spicy!”"
+   ],
+   [
+    "L",
+    "she says."
+   ],
+   [
+    "L",
+    "“I needed a lot of water.”"
+   ],
+   [
+    "L",
+    "Her friend Lina is vegetarian, so she had kimbap with vegetables."
+   ],
+   [
+    "L",
+    "Erasyl ordered three different snacks — and he didn't share any!"
+   ],
+   [
+    "L",
+    "The challenge has a rule: you can't order junk food."
+   ],
+   [
+    "L",
+    "“We want to try healthy food from other countries,” says Kamila."
+   ],
+   [
+    "L",
+    "At the end, they look at the bill and everyone pays the same."
+   ],
+   [
+    "L",
+    "How much do they spend?"
+   ],
+   [
+    "L",
+    "“About 3,000 tenge each."
+   ],
+   [
+    "L",
+    "Not much for a trip around the world!”"
+   ]
+  ]
+ },
+ {
+  "deck": "teens-a2-6c",
+  "slide": 4,
+  "kind": "reading",
+  "situation": "Read along: “The girl who never stops”",
+  "listen_for": "",
+  "speakers": {
+   "L": "Reader"
+  },
+  "voices": {
+   "L": "af"
+  },
+  "lines": [
+   [
+    "L",
+    "Aisulu is fifteen and she is the youngest member of a running club in Kostanay."
+   ],
+   [
+    "L",
+    "Three years ago she couldn't run more than one kilometre."
+   ],
+   [
+    "L",
+    "Now she runs ten kilometres every Sunday!"
+   ],
+   [
+    "L",
+    "“At first it was the hardest thing in the world,” she says."
+   ],
+   [
+    "L",
+    "“My legs hurt and I was always the slowest in the group."
+   ],
+   [
+    "L",
+    "But my coach said: practise a little every day.”"
+   ],
+   [
+    "L",
+    "Now Aisulu is fitter and stronger than ever."
+   ],
+   [
+    "L",
+    "Last year she won a city race for teenagers."
+   ],
+   [
+    "L",
+    "Her friends and family were there to cheer."
+   ],
+   [
+    "L",
+    "“It was the best day of my life,” she says."
+   ],
+   [
+    "L",
+    "What's next?"
+   ],
+   [
+    "L",
+    "“A half marathon — twenty-one kilometres."
+   ],
+   [
+    "L",
+    "It will be longer and more difficult, but I'm ready!”"
+   ]
+  ]
+ },
+ {
+  "deck": "teens-a2-7c",
+  "slide": 4,
+  "kind": "reading",
+  "situation": "Read along: “Jobs of the future”",
+  "listen_for": "",
+  "speakers": {
+   "L": "Reader"
+  },
+  "voices": {
+   "L": "af"
+  },
+  "lines": [
+   [
+    "L",
+    "What jobs will you and your friends have in 2040?"
+   ],
+   [
+    "L",
+    "Some of them don't exist today!"
+   ],
+   [
+    "L",
+    "Experts say robots will probably do many boring jobs, like checking tickets or packing boxes."
+   ],
+   [
+    "L",
+    "But people will still be important."
+   ],
+   [
+    "L",
+    "We will need engineers to build robots, programmers to write their code and designers to make them look friendly."
+   ],
+   [
+    "L",
+    "There will be new jobs too."
+   ],
+   [
+    "L",
+    "Maybe you'll be a space tour guide, a drone pilot or a doctor who works online with patients in different countries."
+   ],
+   [
+    "L",
+    "And animals will still need vets — robots can't love a sick dog!"
+   ],
+   [
+    "L",
+    "We asked three students about their plans."
+   ],
+   [
+    "L",
+    "Nurlan (14) is going to study engineering."
+   ],
+   [
+    "L",
+    "Sofia (15) is going to be a game designer."
+   ],
+   [
+    "L",
+    "And Arman (13)?"
+   ],
+   [
+    "L",
+    "“I'm going to be a footballer."
+   ],
+   [
+    "L",
+    "I'll earn millions — and buy my mum a house!”"
+   ]
+  ]
+ },
+ {
+  "deck": "teens-a2-8c",
+  "slide": 4,
+  "kind": "reading",
+  "situation": "Read along: “Burabay: a teen travel blog”",
+  "listen_for": "",
+  "speakers": {
+   "L": "Reader"
+  },
+  "voices": {
+   "L": "af"
+  },
+  "lines": [
+   [
+    "L",
+    "Have you ever heard of Burabay?"
+   ],
+   [
+    "L",
+    "It's a national park in the north of Kazakhstan, and people call it “the Kazakh Switzerland”."
+   ],
+   [
+    "L",
+    "I've just come back from a school trip there, and it was the best experience of my life!"
+   ],
+   [
+    "L",
+    "We packed our bags and travelled there by bus."
+   ],
+   [
+    "L",
+    "It took five hours."
+   ],
+   [
+    "L",
+    "We stayed in small wooden houses near a lake."
+   ],
+   [
+    "L",
+    "Every day we explored the forest and climbed the hills."
+   ],
+   [
+    "L",
+    "The view from the top of Bolektau mountain was amazing!"
+   ],
+   [
+    "L",
+    "The scariest moment?"
+   ],
+   [
+    "L",
+    "One night we heard a strange noise near our house."
+   ],
+   [
+    "L",
+    "We were so scared… but it was only a big, friendly dog!"
+   ],
+   [
+    "L",
+    "I've been to Turkey and Russia, but I've never seen a place like Burabay."
+   ],
+   [
+    "L",
+    "Have you ever been there?"
+   ],
+   [
+    "L",
+    "If not — go!"
+   ],
+   [
+    "L",
+    "— Alina, 14"
+   ]
+  ]
+ },
+ {
+  "deck": "teens-a2-9c",
+  "slide": 4,
+  "kind": "reading",
+  "situation": "Read along: “My online mistake”",
+  "listen_for": "",
+  "speakers": {
+   "L": "Reader"
+  },
+  "voices": {
+   "L": "af"
+  },
+  "lines": [
+   [
+    "L",
+    "Hi, I'm Madina and I'm fourteen."
+   ],
+   [
+    "L",
+    "Last year I made a big mistake online, and I want to tell you about it so you don't do the same."
+   ],
+   [
+    "L",
+    "I had a public account with about three hundred followers."
+   ],
+   [
+    "L",
+    "One day I posted a photo in my new school uniform."
+   ],
+   [
+    "L",
+    "You could see the name of my school and the street behind me."
+   ],
+   [
+    "L",
+    "A few days later, a stranger sent me a message."
+   ],
+   [
+    "L",
+    "He knew my school and asked me to meet him after class."
+   ],
+   [
+    "L",
+    "I was really scared."
+   ],
+   [
+    "L",
+    "I told my mum, and she called the school."
+   ],
+   [
+    "L",
+    "We blocked the man and reported him."
+   ],
+   [
+    "L",
+    "Now my account is private and I only accept friends that I know in real life."
+   ],
+   [
+    "L",
+    "My advice?"
+   ],
+   [
+    "L",
+    "You mustn't post photos that show where you live or study."
+   ],
+   [
+    "L",
+    "You should check your settings every month."
+   ],
+   [
+    "L",
+    "And if something online makes you feel bad, you must tell an adult."
+   ],
+   [
+    "L",
+    "It isn't your fault!"
+   ]
+  ]
+ },
+ {
+  "deck": "teens-a2-9c",
+  "slide": 8,
+  "kind": "listening",
+  "situation": "Timur asks his sister for advice.",
+  "listen_for": "What does the stranger want? What does Aigerim say about his account?",
+  "speakers": {
+   "A": "Timur",
+   "B": "Aigerim"
+  },
+  "voices": {
+   "A": "am",
+   "B": "af"
+  },
+  "lines": [
+   [
+    "A",
+    "Aigerim, someone I don't know has sent me a message. He wants a photo of my new phone."
+   ],
+   [
+    "B",
+    "You mustn't send it! Is your account private?"
+   ],
+   [
+    "A",
+    "No, it's public."
+   ],
+   [
+    "B",
+    "You should make it private right now. And block him."
+   ],
+   [
+    "A",
+    "Should I tell Mum?"
+   ],
+   [
+    "B",
+    "Yes, you must. And change your password too — it's still your birthday, isn't it?"
+   ]
+  ]
+ },
+ {
+  "deck": "teens-a2-10c",
+  "slide": 4,
+  "kind": "reading",
+  "situation": "Read along: “Our class playlist”",
+  "listen_for": "",
+  "speakers": {
+   "L": "Reader"
+  },
+  "voices": {
+   "L": "af"
+  },
+  "lines": [
+   [
+    "L",
+    "This month our English class made a playlist of our favourite songs and a list of films we recommend."
+   ],
+   [
+    "L",
+    "Here are some of our choices!"
+   ],
+   [
+    "L",
+    "Aruzhan: \"I've just discovered a Kazakh band called Ninety One."
+   ],
+   [
+    "L",
+    "Their songs are a mix of Q-pop and hip-hop."
+   ],
+   [
+    "L",
+    "I've already listened to their new album ten times!\""
+   ],
+   [
+    "L",
+    "Timur: \"I'm a big fan of film soundtracks."
+   ],
+   [
+    "L",
+    "My favourite is from an old space film."
+   ],
+   [
+    "L",
+    "I haven't seen the film yet, but I love the music.\""
+   ],
+   [
+    "L",
+    "Dana: \"I recommend a Korean series about a school for young chefs."
+   ],
+   [
+    "L",
+    "I've watched all sixteen episodes."
+   ],
+   [
+    "L",
+    "Some of them are funny and some are really sad.\""
+   ],
+   [
+    "L",
+    "Erlan: \"I don't like scary films, but my brother has just made me watch one."
+   ],
+   [
+    "L",
+    "I didn't sleep all night!\""
+   ],
+   [
+    "L",
+    "What's on your playlist?"
+   ],
+   [
+    "L",
+    "Have you found anything new this month?"
+   ]
+  ]
+ },
+ {
+  "deck": "teens-a2-10c",
+  "slide": 8,
+  "kind": "listening",
+  "situation": "Two friends talk about a new film.",
+  "listen_for": "When is Erlan going to see the film? How many times has Dana seen it?",
+  "speakers": {
+   "A": "Dana",
+   "B": "Erlan"
+  },
+  "voices": {
+   "A": "af",
+   "B": "am"
+  },
+  "lines": [
+   [
+    "A",
+    "Have you seen the new Spider film yet?"
+   ],
+   [
+    "B",
+    "Not yet. I've just bought the tickets for Saturday!"
+   ],
+   [
+    "A",
+    "I've already seen it twice. The soundtrack is amazing."
+   ],
+   [
+    "B",
+    "Don't tell me anything! No spoilers!"
+   ],
+   [
+    "A",
+    "OK, OK. Have you downloaded the new Ninety One song?"
+   ],
+   [
+    "B",
+    "Yes, I've just listened to it on the bus. I love it!"
+   ]
+  ]
+ },
+ {
+  "deck": "teens-a2-11c",
+  "slide": 4,
+  "kind": "reading",
+  "situation": "Read along: “Teens who help the saiga”",
+  "listen_for": "",
+  "speakers": {
+   "L": "Reader"
+  },
+  "voices": {
+   "L": "af"
+  },
+  "lines": [
+   [
+    "L",
+    "The saiga is a strange-looking animal with a big nose."
+   ],
+   [
+    "L",
+    "It lives on the steppe in Kazakhstan."
+   ],
+   [
+    "L",
+    "Twenty years ago, saigas were endangered — there were only about twenty thousand of them."
+   ],
+   [
+    "L",
+    "Today there are more than two million!"
+   ],
+   [
+    "L",
+    "Part of this success is thanks to young volunteers."
+   ],
+   [
+    "L",
+    "In a village near Uralsk, a group of teenagers started an eco-club."
+   ],
+   [
+    "L",
+    "They teach younger children about the saiga, collect plastic on the steppe and help scientists count the animals in spring."
+   ],
+   [
+    "L",
+    "\"If we don't take care of the steppe, the saiga won't have a home,\" says Asel, fifteen, the leader of the club."
+   ],
+   [
+    "L",
+    "\"Plastic is a big problem."
+   ],
+   [
+    "L",
+    "If an animal eats a plastic bag, it can die.\""
+   ],
+   [
+    "L",
+    "The club has recycled more than two tonnes of plastic this year."
+   ],
+   [
+    "L",
+    "Their next plan?"
+   ],
+   [
+    "L",
+    "\"If we get enough money, we'll make a film about the saiga and show it in schools all over Kazakhstan,\" Asel explains."
+   ]
+  ]
+ },
+ {
+  "deck": "teens-a2-11c",
+  "slide": 8,
+  "kind": "listening",
+  "situation": "Asel talks about her club on school radio.",
+  "listen_for": "What animal does Asel's club help? What happens if animals eat plastic?",
+  "speakers": {
+   "A": "Presenter",
+   "B": "Asel"
+  },
+  "voices": {
+   "A": "am",
+   "B": "af"
+  },
+  "lines": [
+   [
+    "A",
+    "Asel, what does your eco-club do?"
+   ],
+   [
+    "B",
+    "We collect plastic on the steppe and teach younger children about the saiga."
+   ],
+   [
+    "A",
+    "Why is plastic a problem?"
+   ],
+   [
+    "B",
+    "If animals eat plastic, they'll get ill. Some of them will die."
+   ],
+   [
+    "A",
+    "How can students help?"
+   ],
+   [
+    "B",
+    "If everyone brings a metal bottle to school, we'll use a lot less plastic. And if you want to volunteer, come on Saturdays!"
+   ]
+  ]
+ },
+ {
+  "deck": "teens-a2-12c",
+  "slide": 4,
+  "kind": "reading",
+  "situation": "Read along: “The night we got lost”",
+  "listen_for": "",
+  "speakers": {
+   "L": "Reader"
+  },
+  "voices": {
+   "L": "af"
+  },
+  "lines": [
+   [
+    "L",
+    "Last July I went to summer camp near Burabay for two weeks."
+   ],
+   [
+    "L",
+    "On the first night I was really homesick, but then I made friends with three girls from Almaty, Pavlodar and Shymkent."
+   ],
+   [
+    "L",
+    "The best — and worst — day was our long hike."
+   ],
+   [
+    "L",
+    "We were walking through the forest with our counsellor, Daniyar, when it started to rain."
+   ],
+   [
+    "L",
+    "Everyone was running to find a dry place, and somehow my group went the wrong way."
+   ],
+   [
+    "L",
+    "When we stopped, we couldn't see the others."
+   ],
+   [
+    "L",
+    "We were lost!"
+   ],
+   [
+    "L",
+    "It was getting dark and my friend Zhanel was crying."
+   ],
+   [
+    "L",
+    "I took out my torch and we waited under a big tree."
+   ],
+   [
+    "L",
+    "While we were waiting, I remembered something from our training: \"If you get lost, stay in one place.\""
+   ],
+   [
+    "L",
+    "After about an hour, we heard Daniyar shouting our names."
+   ],
+   [
+    "L",
+    "That evening, we were sitting around the campfire when Daniyar gave us a special prize — \"The Bravest Team\"."
+   ],
+   [
+    "L",
+    "It's still on my wall!"
+   ]
+  ]
+ },
+ {
+  "deck": "teens-a2-12c",
+  "slide": 8,
+  "kind": "listening",
+  "situation": "Two friends remember a night at summer camp.",
+  "listen_for": "What were they doing when they heard the noise? Where was Zhanel hiding?",
+  "speakers": {
+   "A": "Zhanel",
+   "B": "Madina"
+  },
+  "voices": {
+   "A": "af",
+   "B": "af"
+  },
+  "lines": [
+   [
+    "A",
+    "Do you remember the night with the noise?"
+   ],
+   [
+    "B",
+    "Of course! We were telling scary stories in the cabin when we heard it."
+   ],
+   [
+    "A",
+    "I was so scared. Someone was walking outside!"
+   ],
+   [
+    "B",
+    "And while you were hiding under your blanket, I took my torch and opened the door."
+   ],
+   [
+    "A",
+    "And it was Daniyar! He was bringing us hot chocolate."
+   ],
+   [
+    "B",
+    "Best counsellor ever!"
    ]
   ]
  }

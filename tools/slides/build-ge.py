@@ -77,6 +77,12 @@ CSS = open(os.path.join(ROOT, 'tools/slides/ifslide_css.txt')).read() + """
 
 DN = ['Before you start', 'Practice', 'Wrap-up']
 
+def pic(name):
+    """a picture from media/books/<course>/<name>.webp (made from the prompt pack), as a data URI, or None"""
+    f = os.path.join(ROOT, 'media/books', CID, name + '.webp')
+    return 'data:image/webp;base64,' + base64.b64encode(open(f, 'rb').read()).decode() if os.path.exists(f) else None
+
+
 def page(inner, cls=''):
     return f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body><div class="s {cls}">{inner}</div></body></html>'
 
@@ -91,7 +97,8 @@ def part(n, title, sub, tags):
     return page(f'<div class="num">{n}</div><div class="txt"><div class="eb">Part {n} of 3</div><h1>{e(title)}</h1><p>{e(sub)}</p><div class="dots">' + ''.join(f'<span>{e(t)}</span>' for t in tags) + '</div></div><div class="bar"></div>', 'part')
 
 def title_slide(n, kind, unit_t, sub, focus, mins=90):
-    cubes = '<div class="scene" style="right:150px;top:120px"><div class="cube"><i></i><i></i><i></i></div></div><div class="scene" style="right:330px;top:300px;transform:scale(.6)"><div class="cube n"><i></i><i></i><i></i></div></div><div class="scene" style="right:120px;top:430px;transform:scale(.45)"><div class="cube"><i></i><i></i><i></i></div></div>'
+    hero = pic(f'u{n}')
+    cubes = f'<div style="position:absolute;right:70px;top:70px;width:520px;height:330px;border-radius:18px;background:url({hero}) center/cover;box-shadow:0 24px 50px -24px rgba(11,25,48,.6)"></div>' if hero else  '<div class="scene" style="right:150px;top:120px"><div class="cube"><i></i><i></i><i></i></div></div><div class="scene" style="right:330px;top:300px;transform:scale(.6)"><div class="cube n"><i></i><i></i><i></i></div></div><div class="scene" style="right:120px;top:430px;transform:scale(.45)"><div class="cube"><i></i><i></i><i></i></div></div>'
     return page(f'<div class="l"><img src="{SHIELD}"><div class="nm">IF Academy</div><div class="sm">Kostanay</div><div class="bt">{COURSE}<br>Unit {n} · {e(kind)}</div></div>'
                 f'<div class="r" style="position:relative">{cubes}<div class="eb">Unit {n} · {e(kind)}</div><h1>{e(unit_t)}</h1><div class="sub">{e(sub)}</div><div class="rl"></div>'
                 f'<div class="meta"><b>Module</b><span>{e(focus)}</span><b>Lesson</b><span>{mins}-minute lesson · in class or online</span><b>Source</b><span>IF Coursebook {e(LEVEL)} · IF App, Unit {n}</span></div></div>', 'title')
@@ -212,7 +219,8 @@ def decks_for(ui, u):
         S.append(part(1, DN[0], 'Predict, then read.', ['Predict', 'Read']))
         if R:
             pw = list(dict.fromkeys([w['w'] for w in words if w['w'].split()[0][:5].lower() in R['text'].lower()] + [w['w'] for w in words]))[:3]
-            S.append(page(hd('Reading · predict', 'Before you read', f'The text is called <b>“{e(R["title"])}”</b>. What is it about? Use the words.', 4, 'Pairs') + '<div class="body"><div class="bank">' + ''.join(f'<span class="chip" style="font-size:30px;padding:8px 22px" data-k="{i + 1}">{e(w)}</span>' for i, w in enumerate(pw)) + '</div></div>'))
+            rp = pic(f'u{n}-read')
+            S.append(page(hd('Reading · predict', 'Before you read', f'The text is called <b>“{e(R["title"])}”</b>. What is it about? Use the words.', 4, 'Pairs') + (f'<div style="position:absolute;right:96px;bottom:90px;width:620px;height:400px;border-radius:16px;background:url({rp}) center/cover;box-shadow:0 20px 40px -24px rgba(11,25,48,.6)"></div>' if rp else '') + '<div class="body"><div class="bank" style="max-width:600px">' + ''.join(f'<span class="chip" style="font-size:30px;padding:8px 22px" data-k="{i + 1}">{e(w)}</span>' for i, w in enumerate(pw)) + '</div></div>'))
             pages, cur = [], []
             for p in paras(R['text']):
                 if cur and sum(len(x) for x in cur) + len(p) > 640: pages.append(cur); cur = []
