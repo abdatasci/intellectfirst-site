@@ -389,7 +389,7 @@ window.IFAIW=(function(){
 
 function aiwStrip(x){const d=document.createElement('div');d.innerHTML=String(x||'');return d.textContent.replace(/\s+\n/g,'\n').trim()}
 function aiwCfg(t,s,wt){const W=s.writing;let task=(W.html||[]).map(aiwStrip).join('\n');
- if(W.tasks){task+=(task?'\n':'')+(wt!=null&&W.tasks[wt]!=null?'The learner chose this task: '+aiwStrip(W.tasks[wt]):'The learner chose ONE of these tasks (work out which from the answer):\n- '+W.tasks.map(aiwStrip).join('\n- '))}
+ if(W.tasks){task+=(task?'\n':'')+(wt!=null&&W.tasks[wt]!=null?'The learner ticked this task: '+aiwStrip(W.tasks[wt])+'\nThe tasks on offer were:\n- '+W.tasks.map(aiwStrip).join('\n- ')+'\nLearners sometimes tick the wrong box. If the answer clearly does one of the other tasks on offer, mark it against that task as fully on-task (never 0 for choosing a different task from the list); say which task you marked in one short sentence.':'The learner chose ONE of these tasks (work out which from the answer):\n- '+W.tasks.map(aiwStrip).join('\n- '))}
  return {exam:'an English for Teenagers B2–C1 course test ('+t.title+')',who:'a teenager (about 14–18) studying at B2–C1 level',words:'about 150–250 words, as the task says',task:task,min:40,crit:W.crit.map(c=>[c[0],c[1],c[0]==='Task completion'?'task fully completed, all points covered, appropriate register, easy to understand':c[0]==='Grammar'?'a range of structures appropriate to the level; minor errors do not obscure meaning':c[0]==='Vocabulary'?'a sufficient and precise range of vocabulary to communicate clearly':''])}}
 </script>
 
@@ -785,20 +785,21 @@ function renderSpeaking(t,s){
     h+='<div class="bands"><table><tr><td>Communication</td><td>Asks and answers questions, starts and responds naturally, uses strategies to complete the task.</td></tr><tr><td>Grammar and vocabulary</td><td>A sufficient range to communicate clearly; minor errors don’t block communication.</td></tr><tr><td>Pronunciation</td><td>Intonation, stress and sounds make the message clear.</td></tr></table></div>';
   }
   tasks.forEach((tk,i)=>{
-    h+='<div class="task"><h3>'+(S.mode==='task'?'Task '+(i+1)+': ':'')+esc(tk.name)+'</h3><div class="meta">About '+tk.mins+' minute'+(tk.mins>1?'s':'')+'. '+esc(tk.lead)+'</div>';
+    h+='<div class="task"><h3>'+'Task '+(i+1)+': '+esc(tk.name)+'</h3><div class="meta">About '+tk.mins+' minute'+(tk.mins>1?'s':'')+'. '+esc(tk.lead)+'</div>';
     if(tk.card)h+='<div class="card">'+esc(tk.card)+'</div>';
     if(tk.talk)h+='<div class="meta" style="margin:0 0 4px;color:var(--gold);font-weight:700">Ask your partner</div>';
     h+='<ol>'+tk.prompts.map(p=>'<li>'+esc(p)+'</li>').join('')+'</ol>';
     if(tk.talk)h+='<div class="meta" style="margin:0 0 4px;color:var(--gold);font-weight:700">Talk about one statement. Agree or disagree, and give reasons.</div><ul>'+tk.talk.map(p=>'<li>‘'+esc(p)+'’</li>').join('')+'</ul>';
     const left=timerTask===i?timerLeft:tk.mins*60;
     h+='<div class="timer"><span class="clock" id="clock'+i+'">'+mmss(left)+'</span><button data-tstart="'+i+'">'+(timerTask===i&&timer?'Pause':'Start timer')+'</button><button data-treset="'+i+'">Reset</button></div>';
-    if(S.mode==='task'&&teacherUI())h+=rateRow('data-task',i,10,st.s[i],'Mark');
+    if(S.mode==='task')h+=rateRow('data-task',i,10,st.s[i],'Mark');
     h+='</div>';
   });
-  if(teacherUI()){
-    if(S.mode==='overall')h+='<div class="task"><h3>Teacher’s mark</h3>'+rateRow('data-task',0,S.max,st.s[0],'Mark (0–'+S.max+')')+'</div>';
-    if(S.mode==='crit')h+='<div class="task"><h3>Teacher’s marks</h3>'+S.crit.map((c,i)=>rateRow('data-task',i,c[1],st.s[i],c[0]+' (0–'+c[1]+')')).join('<div style="height:8px"></div>')+'</div>';
-  }else h+=teacherMarksView(t,s,'s');
+  /* the speaking examiner (NOVA / ATLAS, /tests/speakai.js) works here too, as in the English File tests (director, 3 Dec 2026):
+     students see the mark rows; the examiner fills them and the teacher can change them */
+  const own=teacherUI(),hd=own?'Teacher’s mark':'Speaking mark <span class="meta">(the AI examiner fills it; your teacher can change it)</span>';
+  if(S.mode==='overall')h+='<div class="task"><h3>'+hd+'</h3>'+rateRow('data-task',0,S.max,st.s[0],'Mark (0–'+S.max+')').replace('class="rate','class="rate crit')+'</div>';
+  if(S.mode==='crit')h+='<div class="task"><h3>'+hd+'</h3>'+S.crit.map((c,i)=>rateRow('data-task',i,c[1],st.s[i],c[0]+' (0–'+c[1]+')').replace('class="rate','class="rate crit')).join('<div style="height:8px"></div>')+'</div>';
   return h;
 }
 function bindSpeaking(t,s){
@@ -1037,4 +1038,4 @@ initRuntime();
 </body>
 </html>
 
-<script src="/a/ielts/identity.js"></script><script src="/tests/deeplink.js?v=1"></script><script src="/tests/autosave.js?v=13"></script><script src="/tests/speakai.js?v=10"></script><script src="/tests/lockhint.js?v=3"></script></body></html>
+<script src="/a/ielts/identity.js"></script><script src="/tests/deeplink.js?v=1"></script><script src="/tests/autosave.js?v=13"></script><script src="/tests/speakai.js?v=11"></script><script src="/tests/lockhint.js?v=3"></script></body></html>

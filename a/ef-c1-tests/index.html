@@ -425,7 +425,7 @@ window.IFAIW=(function(){
 
 function aiwStrip(x){const d=document.createElement('div');d.innerHTML=String(x||'');return d.textContent.replace(/\s+\n/g,'\n').trim()}
 function aiwCfg(t,s,wt){const W=s.writing;let task=(W.html||[]).map(aiwStrip).join('\n');
- if(W.tasks){task+=(task?'\n':'')+(wt!=null&&W.tasks[wt]!=null?'The learner chose this task: '+aiwStrip(W.tasks[wt]):'The learner chose ONE of these tasks (work out which from the answer):\n- '+W.tasks.map(aiwStrip).join('\n- '))}
+ if(W.tasks){task+=(task?'\n':'')+(wt!=null&&W.tasks[wt]!=null?'The learner ticked this task: '+aiwStrip(W.tasks[wt])+'\nThe tasks on offer were:\n- '+W.tasks.map(aiwStrip).join('\n- ')+'\nLearners sometimes tick the wrong box. If the answer clearly does one of the other tasks on offer, mark it against that task as fully on-task (never 0 for choosing a different task from the list); say which task you marked in one short sentence.':'The learner chose ONE of these tasks (work out which from the answer):\n- '+W.tasks.map(aiwStrip).join('\n- '))}
  return {exam:'an English File Advanced (C1) test ('+t.title+')',who:'an adult or older teenage learner studying at C1 level',words:'about 250 words',task:task,min:40,crit:W.crit.map(c=>[c[0],c[1],c[0]==='Task completion'?'task fully completed, all points covered, appropriate register, easy to understand':c[0]==='Grammar'?'a range of structures appropriate to the level; minor errors do not obscure meaning':c[0]==='Vocabulary'?'a sufficient and precise range of vocabulary to communicate clearly':''])}}
 </script>
 
@@ -1348,4 +1348,4 @@ window.__ifTC={state:()=>state,TESTS:TESTS,save:()=>save(),render:()=>renderAll(
 </body>
 </html>
 
-<script src="/a/ielts/identity.js"></script><script src="/tests/deeplink.js?v=1"></script><script src="/tests/autosave.js?v=13"></script><script src="/tests/extratime.js?v=4"></script><script src="/tests/speakai.js?v=10"></script><script src="/tests/lockhint.js?v=3"></script></body></html>
+<script src="/a/ielts/identity.js"></script><script src="/tests/deeplink.js?v=1"></script><script src="/tests/autosave.js?v=13"></script><script src="/tests/extratime.js?v=4"></script><script src="/tests/speakai.js?v=11"></script><script src="/tests/lockhint.js?v=3"></script></body></html>
