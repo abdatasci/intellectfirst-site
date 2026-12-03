@@ -526,8 +526,10 @@ export default async (req) => {
       if (profile.track === 'alumni' && !profile.alumniUntil) { profile.alumniUntil = new Date(Date.now() + 365 * 864e5).toISOString(); ch = true; }
       if (profile.studentId && profile.track !== 'alumni') {
         const st = (await doc('students')).find(x => x.id === profile.studentId);
-        if (st && st.status === 'withdrawn' && !profile.leftUntil) { profile.leftUntil = new Date(Date.now() + 30 * 864e5).toISOString(); ch = true; }
-        else if (st && st.status !== 'withdrawn' && profile.leftUntil) { delete profile.leftUntil; ch = true; }
+        // paused or left in IF Admin → limited access (IF Alumni and the director's individual students are not affected)
+        const lim = !st || profile.alumni || profile.track === 'private' ? '' : st.status === 'withdrawn' ? 'left' : st.status === 'frozen' ? 'paused' : '';
+        if ((profile.limited || '') !== lim) { if (lim) { profile.limited = lim; profile.limitedFrom = new Date().toISOString(); } else { delete profile.limited; delete profile.limitedFrom; } ch = true; }
+        if (profile.leftUntil) { delete profile.leftUntil; ch = true; }
       }
       if (ch) await putProfile(uid, profile);
     }
