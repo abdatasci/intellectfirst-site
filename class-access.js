@@ -43,7 +43,7 @@
   function nextLevel(lv) { var i = ORDER.indexOf(lv); return i >= 0 && i < ORDER.length - 1 ? ORDER[i + 1] : ''; }
   function keys(me) {
     if (!me || !me.profile || me.access === 'staff' || /teacher|admin/.test(me.profile.role || '')) return null;
-    var cls = me.classes || [], st = me.student; if (!st) return null;
+    var cls = me.classes || [], st = me.student || (me.profile.track === 'private' && cls.length ? { level: me.profile.level || '' } : null); if (!st) return null;   // private students: their account's own class
     /* a personal level set by staff: that level only, whatever the class is studying. Director, 1 Dec 2026: a class student
        then sees General English and the English File book of the level only; PET or KET only when the class itself studies it. */
     if (own(me)) { var pk = forLevel(own(me)); if (!(me.classes || []).length) return pk;
