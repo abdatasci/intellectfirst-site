@@ -589,7 +589,10 @@
     var full = ['Everything in the free account', 'Every unit of every IF App course', 'Unlimited games', 'All Test Centres: A1–C1, KET, PET, Young Learners, Teens', 'IF App: 12 vocabulary courses with audio and games', 'IELTS Centre: AI marking of Writing and Speaking', 'Unlimited AI tests and AI practice', 'AI study assistant', 'Results saved on your profile'];
     if (tutor) full = ['Every IF App course and lesson, for you and in class', 'Teach mode: big text for the projector, answers shown when you choose', 'IF Live: host class games with a PIN or QR code, with AI questions', 'All Test Centres and the IELTS lessons, Studio and Speaking Lab', 'Vocabulary, grammar and game banks for every level'];
     var L = plansOf(m), base = L.length ? L[0].per : 0, fp = fromPrice(m);
-    var lead = student ? 'As ' + (p.track === 'private' ? 'Abdoulie\'s individual student' : 'an IF Academy student') + ', full access is included free with your lessons.' :
+    var act = ME.activity || null, lost = student && ME.access === 'free', need = act ? act.need : 90;
+    var actLine = act ? 'This month so far: ' + (act.score == null ? 'nothing recorded yet' : act.score + '% active') + (act.att.of ? ' · attendance ' + act.att.done + '/' + act.att.of : '') + (act.hw.of ? ' · homework ' + act.hw.pct + '%' : '') + '.' : '';
+    var lead = lost ? 'Last month you were ' + (p.act && p.act.score != null ? p.act.score + '%' : 'less than ' + need + '%') + ' active, so free access is paused this month. Be ' + need + '% active (lessons attended + homework done) to get it back next month, or take the student plan now. ' + actLine :
+      student ? 'As ' + (p.track === 'private' ? 'Abdoulie\'s individual student' : 'an IF Academy student') + ', full access is free while you are active: at least ' + need + '% of your lessons and homework each month keeps it free for the next month. ' + actLine :
       paid ? 'Your access runs until ' + when(p.paidUntil) + '. You can extend it below.' :
       trial ? 'Your free trial ends in ' + daysLeft(p.trialUntil) + ' day' + (daysLeft(p.trialUntil) > 1 ? 's' : '') + '. Choose a plan to keep everything open.' :
       'IF Academy students and Abdoulie\'s individual students get full access free with their lessons. Everyone else can join online.';
@@ -604,8 +607,12 @@
         '<span class="tot">' + (x.months > 1 ? '≈ ' + kzt(x.per) + ' a month' + (save > 0 ? ' · save ' + save + '%' : '') + (base ? '<s>' + kzt(base * x.months) + '</s>' : '') : 'Pay monthly, stop any time') + '</span></label>';
     }).join('');
     view.innerHTML = '<section class="hero" style="padding-bottom:4px"><div class="eyebrow">' + (tutor ? 'Teacher plan' : 'IF Academy online') + '</div><h1>' + (student || paid ? 'You have full access' : trial ? 'Keep full access' : tutor ? 'Teach with IF App' : 'Get full access') + '</h1><p class="lead">' + lead + '</p></section>' +
-      '<section class="section plans"><div class="box"><h3>Free account</h3>' + tick(free) + '</div><div class="box hl"><h3>' + (tutor ? 'Teacher plan' : 'Full access') + '</h3>' + (student ? '<p class="price">Included with your lessons</p>' : fp ? '<p class="price">from ' + kzt(fp) + ' <small>a month</small></p>' : '') + tick(full) + '</div></section>' +
-      (student ? '' :
+      '<section class="section plans"><div class="box"><h3>Free account</h3>' + tick(free) + '</div><div class="box hl"><h3>' + (tutor ? 'Teacher plan' : 'Full access') + '</h3>' + (lost ? '<p class="price">' + kzt(+(m0.studentPlan || 5000)) + ' <small>a month · student plan</small></p>' : student ? '<p class="price">Free while you are ' + need + '% active</p>' : fp ? '<p class="price">from ' + kzt(fp) + ' <small>a month</small></p>' : '') + tick(full) + '</div></section>' +
+      (lost ? '<section class="section"><div class="panel wide"><h2>Student plan: ' + kzt(+(m0.studentPlan || 5000)) + ' a month</h2><p class="sub">Full access to IF App, the IELTS platform and every test until you are active again.</p>' +
+        '<form id="pf" class="payrow"><h3 style="margin:12px 0 4px">How to pay</h3><p class="sub" style="white-space:pre-line">' + esc(m.how || '') + '</p>' +
+        '<label class="f">Note for the school <span style="font-weight:400;color:var(--muted)">(optional)</span></label><input class="inp" id="nt" maxlength="300">' +
+        '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button class="btn" type="submit">I have paid: switch on my access</button></div></form></div></section>' :
+      student ? '' :
       '<section class="section"><div class="panel wide"><h2>Choose your plan</h2>' + (m.offer ? '<p class="offer">' + esc(m.offer) + '</p>' : '') +
         '<form id="pf" class="payrow"><div class="plancards">' + cards + '</div>' +
         '<h3 style="margin:18px 0 4px">How to pay</h3><p class="sub" style="white-space:pre-line">' + esc(m.how || '') + '</p>' +
@@ -616,7 +623,7 @@
     var tg = $('#tgq'); if (tg) tg.href = 'https://t.me/abliem?text=' + encodeURIComponent('Hello! I would like full access to the IF Academy website. My name: ' + (p.name || '') + ', phone: ' + (p.phone || ''));
     var pf = $('#pf'); if (pf) pf.onsubmit = async function (ev) {
       ev.preventDefault(); var b = $('button', pf); b.disabled = true;
-      try { await api('upgrade', { method: 'POST', body: { track: 'outside', months: +((view.querySelector('input[name=pl]:checked') || {}).value || 1), note: $('#nt').value.trim() } }); await loadMe(); toast('Thank you! Your access starts when the school confirms the payment.'); go('#/'); }
+      try { await api('upgrade', { method: 'POST', body: lost ? { months: 1, note: $('#nt').value.trim() } : { track: 'outside', months: +((view.querySelector('input[name=pl]:checked') || {}).value || 1), note: $('#nt').value.trim() } }); await loadMe(); toast('Thank you! Your access starts when the school confirms the payment.'); go('#/'); }
       catch (e) { b.disabled = false; err(pf, 'Could not send. Please try again.'); }
     };
     ['askp', 'aski'].forEach(function (id) { var el = $('#' + id); if (el) el.onclick = async function () {
@@ -2385,7 +2392,7 @@
         (a.request ? '<button class="btn ghost sm" data-acc="decline" data-u="' + a.id + '">Decline</button>' : '') + (a.paidUntil ? '<button class="btn ghost sm" data-acc="stop" data-u="' + a.id + '">Stop access</button>' : '') + '</div>';
     };
     var row = function (a) {
-      var rq = a.request, what = rq ? (rq.paid ? '💳 Says they paid · ' + rq.months + ' mo' + (rq.note ? ' · “' + esc(rq.note) + '”' : '') : (rq.track === 'staff' ? '🏫 Staff sign-up · ' + esc(STAFF_POS[rq.position] || 'Staff') : 'Asks to be confirmed as: ' + esc(trk(rq.track)))) : a.paidUntil && Date.parse(a.paidUntil) > Date.now() ? 'Full access until ' + when(a.paidUntil) : a.trialUntil && Date.parse(a.trialUntil) > Date.now() ? 'Trial until ' + when(a.trialUntil) : a.trialUntil ? 'Free account (trial ended)' : 'Free account';
+      var rq = a.request, what = rq ? (rq.paid ? (rq.plan === 'student' ? '🎓 Student plan (below 90% active) · ' : '') + '💳 Says they paid · ' + rq.months + ' mo' + (rq.note ? ' · “' + esc(rq.note) + '”' : '') : (rq.track === 'staff' ? '🏫 Staff sign-up · ' + esc(STAFF_POS[rq.position] || 'Staff') : 'Asks to be confirmed as: ' + esc(trk(rq.track)))) : a.paidUntil && Date.parse(a.paidUntil) > Date.now() ? 'Full access until ' + when(a.paidUntil) : a.trialUntil && Date.parse(a.trialUntil) > Date.now() ? 'Trial until ' + when(a.trialUntil) : a.trialUntil ? 'Free account (trial ended)' : 'Free account';
       return '<tr><td><b>' + esc(a.name) + '</b><div class="small">' + esc([a.phone, a.level, a.goals].filter(Boolean).join(' · ')) + '</div></td><td>' + what + (rq ? '<div class="small">' + when(rq.at) + '</div>' : '') + '</td><td>' + acts(a) + '</td></tr>';
     };
     var M = ADMIN.membership || ME.membership || {};
