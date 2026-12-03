@@ -30,6 +30,7 @@
     var rows = [].slice.call(box.querySelectorAll('.rate.crit')).filter(function (g) { return g.querySelector('button[data-task]'); }); if (!rows.length) return;
     var crit = rows.map(function (g) { return txt(g.querySelector('.lab')) || g.getAttribute('aria-label') || 'Speaking'; });
     var max = Math.max.apply(null, [].slice.call(rows[0].querySelectorAll('button[data-task]')).map(function (b) { return +b.dataset.n || 0; }));
+    var maxes = rows.map(function (g) { return Math.max.apply(null, [].slice.call(g.querySelectorAll('button[data-task]')).map(function (b) { return +b.dataset.n || 0; })); });
     var tasks = [].slice.call((box.parentNode || document).querySelectorAll('.task')).filter(function (t) { return t !== box && /task\s*\d/i.test(txt(t.querySelector('h3,h4'))); });
     var qs = [], mins = 0;
     tasks.forEach(function (t) {
@@ -58,7 +59,7 @@
         if (!ans) return null;
         note('', '<b>Marking your speaking…</b>');
         var post = function () { return fetch('/api/tests/speakmark', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ lv: levelOf(), title: document.title, task: 'Speaking', max: max, crit: crit, answers: ans }) })
+          body: JSON.stringify({ lv: levelOf(), title: document.title, task: 'Speaking', max: max, maxes: maxes, crit: crit, answers: ans }) })
           .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, status: r.status, d: d }; }); }); };
         return post().then(function (x) { return x.ok || x.status === 401 || x.status === 400 ? x : post(); });
       }).then(function (x) {
@@ -72,7 +73,7 @@
           if (b && b.getAttribute('aria-pressed') !== 'true') { var dis = b.disabled, lk = b.classList.contains('lk'); b.disabled = false; b.classList.remove('lk'); b.click(); b.disabled = dis; if (lk) b.classList.add('lk'); }
         });
         var tot = x.d.marks.reduce(function (a, v) { return a + (v || 0); }, 0);
-        note('', '<b>✓ AI marks: ' + got.join(' · ') + ' (' + tot + ' / ' + (x.d.max * crit.length) + ')</b> ' + (x.d.comment ? esc(x.d.comment) : '') + ' <small>(your teacher can change them)</small>');
+        note('', '<b>✓ AI marks: ' + got.join(' · ') + ' (' + tot + ' / ' + (x.d.maxes ? x.d.maxes.reduce(function (a, v) { return a + v; }, 0) : x.d.max * crit.length) + ')</b> ' + (x.d.comment ? esc(x.d.comment) : '') + ' <small>(your teacher can change them)</small>');
       }).catch(function () { note('no', '<b>The examiner could not start.</b> Your teacher will mark the speaking.'); })
         .then(function () { delete busy.crit; go.disabled = false; });
     };
