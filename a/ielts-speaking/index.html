@@ -92,6 +92,49 @@ main.wrap{padding-block:26px 60px}
 .btn.primary{background:var(--btn);border-color:var(--btn);color:var(--btn-fg)}
 .btn.dark{background:var(--indigo);border-color:var(--indigo);color:#fff}
 .btn:disabled{opacity:.45;cursor:default}
+
+/* microphone + AI examiner on the practice card (3 Dec 2026) */
+.btn.mic{width:100%;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-color:var(--coral);color:var(--coral);font-weight:600}
+.btn.mic .mdot{width:10px;height:10px;border-radius:50%;background:currentColor}
+.btn.mic.on{background:#B42318;border-color:#B42318;color:#fff}
+.btn.mic.on .mdot{border-radius:2px;animation:mpulse 1s infinite}
+@keyframes mpulse{50%{opacity:.35}}
+.btn.gold{background:var(--coral);border-color:var(--coral);color:#fff}
+:root[data-theme="dark"] .btn.gold{color:#0B1630}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn.gold{color:#0B1630}}
+.mic-box{margin:4px 0 16px;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:14px 16px}
+.mic-box.live{border-color:#B42318}
+.mic-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.mic-h .lvl{display:inline-flex;gap:2px;align-items:flex-end;height:14px}
+.mic-h .lvl i{width:3px;background:var(--line);border-radius:1px;height:4px;transition:height .1s}
+.mic-h .lvl.on i{background:#B42318}
+.mic-t{font-size:15px;line-height:1.6;margin:0;white-space:pre-wrap;word-break:break-word}
+.mic-t .int{color:var(--muted)}
+.mic-meta{font-size:12.5px;color:var(--muted);margin-top:6px}
+.mic-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.mic-box audio{width:100%;max-width:360px;height:36px;margin-top:10px}
+.mic-msg{font-size:13.5px;margin-top:10px;padding:9px 12px;border-radius:8px;background:var(--coral-soft);color:var(--fg)}
+.mic-msg a{color:var(--coral);font-weight:600}
+.ai-rep{margin-top:14px;border-top:1px solid var(--line);padding-top:14px}
+.ai-top{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.ai-band{background:var(--ink);color:#fff;border-radius:12px;padding:10px 16px;text-align:center;min-width:92px}
+.ai-band b{display:block;font-family:var(--f-display);font-size:34px;line-height:1}
+.ai-band span{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#E0B25A}
+.ai-sum{flex:1;min-width:200px;margin:0}
+.ai-crit{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+@media (max-width:620px){.ai-crit{grid-template-columns:1fr}}
+.ai-crit div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--surface)}
+.ai-crit h5{margin:0 0 4px;font-size:13px;display:flex;justify-content:space-between;gap:8px}
+.ai-crit h5 b{font-family:var(--f-mono);color:var(--coral)}
+.ai-crit p{margin:0;font-size:13.5px;color:var(--muted)}
+.ai-l{margin-top:14px}
+.ai-l h6{font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.ai-l ul{margin:0;padding-left:18px;font-size:14px}
+.ai-fix{font-size:14px;margin:0 0 8px}
+.ai-fix s{color:#B42318}
+.ai-fix ins{text-decoration:none;color:var(--ok);font-weight:600}
+.ai-fix small{display:block;color:var(--muted)}
+.ai-up{font-size:14px;background:var(--surface);border-left:3px solid var(--coral);padding:8px 12px;border-radius:0 8px 8px 0;margin:0 0 8px}
 .vocab{margin-top:6px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:999px;padding:5px 11px;font-size:13.5px}
@@ -219,7 +262,7 @@ main.wrap{padding-block:26px 60px}
           <div id="spk"></div>
           <div class="frame" id="frame"></div>
           <div class="stage">
-            <div class="qcol"><div id="qArea"></div><div id="sampleBox"></div></div>
+            <div class="qcol"><div id="qArea"></div><div id="micBox"></div><div id="sampleBox"></div></div>
             <div class="timer">
               <div class="ring">
                 <svg width="132" height="132" viewBox="0 0 132 132"><circle class="track" cx="66" cy="66" r="58" fill="none" stroke-width="8"/><circle class="arc" id="arc" cx="66" cy="66" r="58" fill="none" stroke-width="8" stroke-linecap="round" stroke-dasharray="364.4" stroke-dashoffset="0"/></svg>
@@ -230,6 +273,7 @@ main.wrap{padding-block:26px 60px}
                 <button class="btn primary" id="tStart">Start</button>
                 <button class="btn" id="tReset">Reset</button>
               </div>
+              <button class="btn mic" id="tMic" type="button"><span class="mdot" aria-hidden="true"></span>Record answer</button>
             </div>
           </div>
           <div class="vocab">
@@ -562,6 +606,7 @@ const dt=makeTimer({num:$("tNum"),arc:$("arc"),label:$("tLabel"),
   onSpeak:d=>{state.spoken+=d;renderStats();},
   onState:r=>{$("tStart").textContent=r?"Pause":"Start";},
   onEnd:k=>{
+    if(k!=="prep"&&MIC.cur)micStop();
     if(state.part===2&&k==="prep"){dt.set(120,"answer");dt.start();}
     else{state.answered.add(key(state.qi));renderStats();renderDots();renderBank();}
   }});
@@ -620,7 +665,7 @@ function renderDrill(){
   $("gloss").textContent="Hover or tap a word to see its meaning.";
   $("prevQ").disabled=state.part===1&&state.qi===0;
   $("nextQ").textContent=(state.qi===steps()-1)?(state.part<3?"Go to Part "+(state.part+1)+" →":"Finish & score ↓"):"Next question →";
-  renderSpeaker();renderDots();renderBank();renderSample();resetTimer();
+  renderSpeaker();renderDots();renderBank();renderSample();resetTimer();micOnQuestion();
 }
 function renderDots(){let d="";for(let i=0;i<steps();i++){d+=`<span class="dot ${i===state.qi?"on":state.answered.has(key(i))?"seen":""}"></span>`;}$("dots").innerHTML=d;}
 let bankItems=[];
@@ -760,6 +805,192 @@ function finishMock(){
 $("mAgain").onclick=()=>{$("mockDone").hidden=true;$("mockIntro").hidden=false;};
 
 /* Progress is kept on this device, so ticks and scores are still there next time (added 20 Nov 2026). */
+/* ---------- Microphone + AI examiner (3 Dec 2026) ----------
+   Record answers out loud on the practice card: the words appear as the student speaks (the browser's own speech
+   recognition), or, where the browser cannot listen (iPhone, the Telegram mini-app), the recording becomes text on the
+   server (/api/stt). AI marking uses the same examiner as the IELTS Centre (/api/ielts/speak), so every marked answer is
+   also saved to the student's IELTS results. */
+const TOPIC_IDS=["hometown","work-study","technology","environment","travel","food","health-fitness","education","media-news","people-friendship","shopping-money","arts-culture"];
+const SRX=window.SpeechRecognition||window.webkitSpeechRecognition;
+const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+function tgApp(){try{for(const w of [window,parent,top]){const T=w.Telegram&&w.Telegram.WebApp;if(T&&T.initData)return T;}}catch(e){}return null;}
+const TGW=!!tgApp()||/Telegram/i.test(navigator.userAgent);
+const CANREC=!!window.MediaRecorder;
+const canMic=()=>!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&(SRX||CANREC));
+const MIC={stream:null,ctx:null,an:null,buf:null,floor:0.01,cur:null,busy:false,ans:{},rep:{},msg:{}};
+const BAR_N=5;
+
+function micRms(){MIC.an.getFloatTimeDomainData(MIC.buf);let s=0;for(let i=0;i<MIC.buf.length;i++)s+=MIC.buf[i]*MIC.buf[i];return Math.sqrt(s/MIC.buf.length);}
+async function micOpen(){
+  if(MIC.stream&&MIC.stream.active)return;
+  MIC.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}});
+  MIC.ctx=new (window.AudioContext||window.webkitAudioContext)();
+  const src=MIC.ctx.createMediaStreamSource(MIC.stream);MIC.an=MIC.ctx.createAnalyser();MIC.an.fftSize=1024;src.connect(MIC.an);
+  MIC.buf=new Float32Array(MIC.an.fftSize);
+  // measure the room's background noise for half a second so pauses are counted fairly
+  const cal=[];await new Promise(r=>{const t=setInterval(()=>cal.push(micRms()),50);setTimeout(()=>{clearInterval(t);r();},550);});
+  if(cal.length){cal.sort((a,b)=>a-b);MIC.floor=Math.max(0.006,cal[Math.floor(cal.length*0.7)]);}
+}
+function micClose(){try{MIC.stream&&MIC.stream.getTracks().forEach(t=>t.stop());MIC.ctx&&MIC.ctx.close();}catch(e){}MIC.stream=null;MIC.ctx=null;}
+
+function micQKey(){return state.topic+"|"+state.part+"|"+qText(state.qi);}
+async function micStart(){
+  if(MIC.busy||MIC.cur)return;
+  if(!canMic()){MIC.msg[micQKey()]="This browser cannot use the microphone. Please open the page in <b>Chrome</b>, <b>Edge</b> or <b>Safari</b>.";renderMic();return;}
+  MIC.busy=true;$("tMic").disabled=true;$("tMic").lastChild.textContent="Getting ready…";
+  try{await micOpen();}
+  catch(e){MIC.busy=false;$("tMic").disabled=false;MIC.msg[micQKey()]="The microphone is blocked. Allow the microphone for this site in your browser settings, then press <b>Record answer</b> again.";renderMic();return;}
+  MIC.busy=false;$("tMic").disabled=false;
+  const k=micQKey();delete MIC.msg[k];delete MIC.rep[k];
+  const rec={key:k,part:state.part,q:qText(state.qi),qi:state.qi,text:"",interim:"",conf:[],started:Date.now(),speechMs:0,pauses:0,longPauses:0,loudMs:0,peak:0,chunks:[],on:true};
+  rec.noSR=!SRX||(CANREC&&(IOS||TGW));
+  let silent=0,spoke=false;const tick=100;
+  rec.meter=setInterval(()=>{
+    const lv=micRms(),loud=lv>MIC.floor*2.2;rec.peak=Math.max(rec.peak,lv);
+    if(loud){rec.loudMs+=tick;if(spoke&&silent>=1000){rec.pauses++;if(silent>=3000)rec.longPauses++;}silent=0;spoke=true;rec.speechMs+=tick;}else silent+=tick;
+    const bars=document.querySelectorAll("#micLvl i"),h=Math.min(1,lv/(MIC.floor*8));
+    bars.forEach((b,i)=>{b.style.height=(4+Math.max(0,h*14-Math.abs(i-2)*3))+"px";});
+    const L=$("micLvl");if(L)L.classList.toggle("on",loud);
+    if(rec.noSR)micLive(rec);
+  },tick);
+  try{const mr=new MediaRecorder(MIC.stream,{audioBitsPerSecond:32000});mr.ondataavailable=e=>{if(e.data&&e.data.size)rec.chunks.push(e.data);};mr.start(1000);rec.mr=mr;}catch(e){}
+  if(!rec.noSR){
+    const r=new SRX();r.lang="en-GB";r.continuous=true;r.interimResults=true;rec.r=r;
+    r.onresult=ev=>{let it="";for(let i=ev.resultIndex;i<ev.results.length;i++){const x=ev.results[i];if(x.isFinal){rec.text+=(rec.text?" ":"")+x[0].transcript.trim();if(x[0].confidence)rec.conf.push(x[0].confidence);}else it+=x[0].transcript;}rec.interim=it;micLive(rec);};
+    r.onend=()=>{if(rec.on){try{r.start();}catch(e){}}};
+    r.onerror=e=>{if(e.error==="not-allowed"||e.error==="service-not-allowed")rec.err=e.error;};
+    try{r.start();}catch(e){}
+  }
+  MIC.cur=rec;
+  // the answer timer runs with the recording; in Part 2 the minute of preparation is skipped once the student starts talking
+  if(state.part===2&&state.qi===0)dt.set(120,"answer");else resetTimer();
+  dt.start();
+  micButton();renderMic();
+}
+function micStop(){
+  const rec=MIC.cur;if(!rec)return Promise.resolve();
+  MIC.cur=null;rec.on=false;clearInterval(rec.meter);
+  try{rec.r&&rec.r.stop();}catch(e){}
+  if(dt.running())dt.stop();
+  micButton();
+  const wrap=$("micBox");if(wrap&&rec.key===micQKey())wrap.innerHTML=`<div class="mic-box"><div class="mic-h">Finishing… turning your answer into text</div></div>`;
+  return new Promise(res=>{
+    const finish=()=>{
+      let text=(rec.text+(rec.interim?" "+rec.interim:"")).trim();
+      const blob=rec.chunks.length?new Blob(rec.chunks,{type:(rec.chunks[0].type||"audio/webm").split(";")[0]}):null;
+      const secs=(Date.now()-rec.started)/1000;
+      const done=(t,why)=>{
+        const a={part:rec.part,q:rec.q,text:t,secs,speechSecs:rec.speechMs/1000,pauses:rec.pauses,longPauses:rec.longPauses,
+          conf:rec.conf.length?rec.conf.reduce((x,y)=>x+y,0)/rec.conf.length:null,audio:blob?URL.createObjectURL(blob):null,topic:state.topic};
+        const old=MIC.ans[rec.key];if(old&&old.audio)try{URL.revokeObjectURL(old.audio);}catch(e){}
+        MIC.ans[rec.key]=a;
+        if(!t)MIC.msg[rec.key]=rec.loudMs<400?"I couldn't hear you. Move closer to the microphone, speak a little louder and try again.":why?"Your recording was saved, but the words could not be recognised just now. Please try again.":"No words were recognised. Please try again a little more slowly.";
+        state.answered.add(state.topic+"|"+rec.q);renderStats();renderDots();renderBank();
+        if(rec.key===micQKey()){micButton();renderMic();}
+        res();
+      };
+      if((rec.noSR||rec.err||!text)&&blob&&blob.size>800){
+        fetch("/api/stt",{method:"POST",headers:{"Content-Type":blob.type||"audio/webm"},body:blob})
+          .then(r=>r.ok?r.json():Promise.reject(r.status)).then(d=>done(String(d.text||"").trim()),e=>done(text,e));
+      }else done(text);
+    };
+    if(rec.mr&&rec.mr.state!=="inactive"){rec.mr.onstop=()=>setTimeout(finish,350);try{rec.mr.stop();}catch(e){setTimeout(finish,500);}}
+    else setTimeout(finish,500);
+  });
+}
+function micCancel(){const rec=MIC.cur;if(!rec)return;MIC.cur=null;rec.on=false;clearInterval(rec.meter);try{rec.r&&rec.r.abort();}catch(e){}try{rec.mr&&rec.mr.state!=="inactive"&&rec.mr.stop();}catch(e){}micButton();}
+function micButton(){const b=$("tMic");if(!b)return;b.classList.toggle("on",!!MIC.cur);b.lastChild.textContent=MIC.cur?"Stop recording":(MIC.ans[micQKey()]?"Record again":"Record answer");}
+$("tMic").onclick=()=>MIC.cur?micStop():micStart();
+// the plain timer buttons pause or reset a recording too
+const _tStart=$("tStart").onclick;$("tStart").onclick=()=>{if(MIC.cur){micStop();return;}_tStart();};
+$("tReset").onclick=()=>{if(MIC.cur)micCancel();resetTimer();renderMic();};
+
+function micLive(rec){
+  const t=$("micLive");if(!t)return;
+  if(rec.noSR){const el=Math.round((Date.now()-rec.started)/1000);t.innerHTML=el<3||rec.loudMs>400?`Recording… ${fmt(el)}. I can hear you; your words appear when you stop.`:"Too quiet: move closer to the microphone and speak louder.";return;}
+  t.innerHTML=(rec.text||rec.interim)?esc(rec.text)+(rec.interim?` <span class="int">${esc(rec.interim)}</span>`:""):`<span class="int">Start speaking… your words will appear here.</span>`;
+}
+function micOnQuestion(){if(MIC.cur&&MIC.cur.key!==micQKey())micCancel();micButton();renderMic();}
+
+const words=t=>(String(t).match(/[A-Za-z0-9'’-]+/g)||[]).length;
+function partAnswers(){const out=[];for(const[k,a]of Object.entries(MIC.ans)){if(a.topic===state.topic&&a.part===state.part&&words(a.text))out.push([k,a]);}return out;}
+function renderMic(){
+  const box=$("micBox");if(!box)return;
+  const k=micQKey(),rec=MIC.cur&&MIC.cur.key===k?MIC.cur:null,a=MIC.ans[k],rep=MIC.rep[k],msg=MIC.msg[k];
+  if(rec){
+    box.innerHTML=`<div class="mic-box live"><div class="mic-h"><span class="lvl" id="micLvl">${"<i></i>".repeat(BAR_N)}</span>Recording your answer</div><p class="mic-t" id="micLive"></p><div class="mic-row"><button class="btn primary" id="micStopB">■ Stop and see my answer</button></div></div>`;
+    $("micStopB").onclick=()=>micStop();micLive(rec);return;
+  }
+  if(!a){
+    box.innerHTML=msg?`<div class="mic-box"><div class="mic-msg">${msg}</div></div>`:
+      `<div class="mic-box"><div class="mic-h">Speak your answer</div><p class="mic-meta" style="margin:0">Press <b>Record answer</b> and answer out loud. Your words appear as you speak, then the AI examiner can mark them.${canMic()?"":" <b>This browser cannot use the microphone; please use Chrome, Edge or Safari.</b>"}</p></div>`;
+    return;
+  }
+  const n=words(a.text),wpm=Math.round(n/Math.max(0.1,(a.speechSecs||a.secs)/60)),all=partAnswers();
+  let h=`<div class="mic-box"><div class="mic-h">Your answer · ${n} words · ${fmt(a.secs)}${n?` · about ${wpm} words a minute`:""}</div>`+
+    (a.text?`<p class="mic-t">${esc(a.text)}</p>`:"")+(a.audio?`<audio controls preload="metadata" src="${a.audio}"></audio>`:"")+
+    (msg?`<div class="mic-msg">${msg}</div>`:"");
+  if(n){
+    h+=`<div class="mic-row"><button class="btn gold" id="aiOne">✨ Mark with AI</button>`+
+      (all.length>1?`<button class="btn" id="aiAll">Mark all ${all.length} Part ${state.part} answers together</button>`:"")+
+      `<span class="mic-meta" id="aiWait"></span></div>`;
+    if(n<15)h+=`<p class="mic-meta">Tip: the examiner needs at least 15 words to mark. Try a longer answer: answer, give a reason, then add an example.</p>`;
+  }
+  if(rep)h+=repHTML(rep);
+  box.innerHTML=h+`</div>`;
+  if($("aiOne"))$("aiOne").onclick=()=>aiMark([[k,a]]);
+  if($("aiAll"))$("aiAll").onclick=()=>aiMark(all);
+  if($("aiApply"))$("aiApply").onclick=()=>{const c=rep.result.criteria,cl=b=>Math.max(4,Math.min(9,b));state.scores[state.topic]=[cl(c.FC.band),cl(c.LR.band),cl(c.GRA.band),cl(c.P.band)];renderScores();saveLab();$("aiApply").textContent="Added to your scorecard ✓";$("aiApply").disabled=true;};
+}
+
+let ID_LOADED=null;
+function loadIdentity(){return ID_LOADED||(ID_LOADED=new Promise(r=>{if(window.NFIdentity)return r();const s=document.createElement("script");s.src="/a/ielts/identity.js";s.onload=r;s.onerror=r;document.head.appendChild(s);}));}
+async function aiPost(body,retried){
+  const h={"Content-Type":"application/json"},T=tgApp();if(T)h["x-tg-init"]=T.initData;
+  const r=await fetch("/api/ielts/speak",{method:"POST",credentials:"same-origin",headers:h,body:JSON.stringify(body)});
+  if(r.status===401&&!retried){try{await loadIdentity();await window.NFIdentity.refreshSession();}catch(e){}return aiPost(body,true);}
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok){const e=new Error(d.error||"HTTP "+r.status);e.status=r.status;e.code=d.error;e.data=d;throw e;}
+  return d;
+}
+const CENTRE="/a/ielts/index.html";
+function aiErr(e){
+  if(e.status===401)return`Sign in to get AI marking. <a href="${CENTRE}#/login" target="_top">Sign in to the IELTS Centre</a>, then come back to this question.`;
+  if(e.code==="activate")return`Your account isn't activated yet. <a href="${CENTRE}#/activate" target="_top">Enter your class code</a> to turn on AI marking.`;
+  if(e.code==="members")return"AI marking is part of full access for IF Academy students. Ask your teacher to activate your account.";
+  if(e.code==="quota")return`You've used today's ${e.data&&e.data.limit||""} AI marks. Keep practising and come back tomorrow.`;
+  if(e.code==="short")return"Say a bit more first: the examiner needs at least 15 words to give a fair mark.";
+  return"The AI examiner couldn't mark this just now. Check your connection and try again.";
+}
+async function aiMark(list){
+  const k=micQKey(),wait=$("aiWait");
+  const total=list.reduce((n,[,a])=>n+words(a.text),0);
+  if(total<15){MIC.msg[k]=aiErr({code:"short"});renderMic();return;}
+  document.querySelectorAll("#aiOne,#aiAll").forEach(b=>b.disabled=true);
+  if(wait)wait.textContent="The examiner is listening to your answer… (about 15 seconds)";
+  try{
+    const d=await aiPost({topicId:TOPIC_IDS[state.topic],scope:"p"+state.part,
+      answers:list.map(([,a])=>({part:a.part,q:a.q,text:a.text,secs:Math.round(a.secs),speechSecs:Math.round(a.speechSecs),pauses:a.pauses,longPauses:a.longPauses,conf:a.conf}))});
+    const rep={result:d.attempt.result,n:list.length};
+    list.forEach(([kk])=>{MIC.rep[kk]=rep;delete MIC.msg[kk];});MIC.rep[k]=rep;delete MIC.msg[k];
+  }catch(e){MIC.msg[k]=aiErr(e);}
+  renderMic();
+  const r=document.querySelector(".ai-rep");if(r)r.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function repHTML(rep){
+  const R=rep.result,c=R.criteria||{},N={FC:"Fluency & Coherence",LR:"Lexical Resource",GRA:"Grammatical Range & Accuracy",P:"Pronunciation"};
+  const li=xs=>xs&&xs.length?`<ul>${xs.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"";
+  return`<div class="ai-rep"><div class="ai-top"><div class="ai-band"><span>AI band</span><b>${Number(R.overall).toFixed(1)}</b></div><p class="ai-sum">${esc(R.summary||bandNote(R.overall))}${rep.n>1?` <span class="mic-meta">(${rep.n} answers marked together)</span>`:""}</p></div>`+
+    `<div class="ai-crit">${Object.keys(N).map(x=>c[x]?`<div><h5>${N[x]}<b>${Number(c[x].band).toFixed(1)}</b></h5><p>${esc(c[x].comment||"")}</p></div>`:"").join("")}</div>`+
+    (R.strengths&&R.strengths.length?`<div class="ai-l"><h6>What you did well</h6>${li(R.strengths)}</div>`:"")+
+    (R.improve&&R.improve.length?`<div class="ai-l"><h6>Next steps</h6>${li(R.improve)}</div>`:"")+
+    (R.corrections&&R.corrections.length?`<div class="ai-l"><h6>Corrections</h6>${R.corrections.map(x=>`<p class="ai-fix"><s>${esc(x.original)}</s> → <ins>${esc(x.better)}</ins><small>${esc(x.why)}</small></p>`).join("")}</div>`:"")+
+    (R.upgrades&&R.upgrades.length?`<div class="ai-l"><h6>A Band 8 version of your answer</h6>${R.upgrades.map(u=>`<p class="ai-up">${esc(u.better)}</p>`).join("")}</div>`:"")+
+    `<div class="mic-row"><button class="btn" id="aiApply">Add these bands to my scorecard</button><span class="mic-meta">Saved to your IELTS Centre results.</span></div>`+
+    `<p class="mic-meta">Pronunciation is an estimate from the recording; your teacher's mark is final.</p></div>`;
+}
+addEventListener("pagehide",()=>{micCancel();micClose();});
+
 const LSK="if-speaking-lab";
 function saveLab(){try{localStorage.setItem(LSK,JSON.stringify({done:[...state.done],answered:[...state.answered],vocab:state.vocab.map(v=>[...v]),spoken:state.spoken,scores:state.scores}));}catch(e){}}
 (function(){try{const d=JSON.parse(localStorage.getItem(LSK)||"null");if(!d)return;
