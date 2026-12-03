@@ -89,6 +89,38 @@
     return P;
   }
   function levelValue() { var r = document.querySelector('#lvpick input:checked'); return r ? r.value : ''; }
+  /* Registration, director's rule 3 Dec 2026: do not show every course. Ask the level and the kind of course (General,
+     Business or Exam preparation), then suggest the courses that fit and let the learner choose ONE. */
+  var KINDS = [['gen', 'General English', 'Everyday English, speaking and grammar'], ['biz', 'Business English', 'English for work and careers'], ['exam', 'Exam preparation', 'IELTS, KET, PET or Young Learners exams']];
+  function kindPicker() { return '<div class="lvpick" id="kdpick">' + KINDS.map(function (k, i) { return '<label class="schip lvo"><input type="radio" name="crskind" value="' + k[0] + '"' + (i ? '' : ' checked') + '><span><b>' + esc(k[1]) + '</b><small style="display:block;font-weight:400;color:var(--muted)">' + esc(k[2]) + '</small></span></label>'; }).join('') + '</div>'; }
+  function kindValue() { var r = document.querySelector('#kdpick input:checked'); return r ? r.value : 'gen'; }
+  var EFN = { A0: 'English File Beginner', A1: 'English File Elementary', A2: 'English File Pre-intermediate', B1: 'English File Intermediate', B2: 'English File Upper-intermediate', C1: 'English File Advanced', C2: 'English File Advanced Plus' };
+  /* the courses to suggest for a level, a kind of course and an age (first = recommended) */
+  function suggestCourses(lv, kind, age) {
+    if (!lv || lv === 'placement') return [];
+    var ge = lv === 'A0' ? 'A1' : lv, kid = age < 12, teen = age >= 12 && age < 18, out = [];
+    var yl = lv === 'A0' || lv === 'A1' ? 'starters' : lv === 'A2' ? 'movers' : 'flyers';
+    if (kind === 'biz') { var bl = lv === 'A0' || lv === 'A1' ? 'A2' : lv === 'C2' ? 'C1' : lv; out.push(['be:' + bl, 'Business English ' + bl, 'IF Academy business course: meetings, emails, presentations']); }
+    else if (kind === 'exam') {
+      if (kid) out.push(['yl:' + yl, 'Young Learners ' + yl.charAt(0).toUpperCase() + yl.slice(1), 'Cambridge Young Learners exam course (ages 6–12)']);
+      if (/^(B2|C1|C2)$/.test(lv)) out.push(['ielts', 'IELTS', 'Academic and General Training: all four skills, AI marking']);
+      if (lv === 'B1') out.push(['pet', 'PET (B1 Preliminary)', 'Cambridge B1 exam course']);
+      if (lv === 'A2' || lv === 'A1' || lv === 'A0') out.push(['ket', 'KET (A2 Key)', 'Cambridge A2 exam course']);
+      if (lv === 'B1') out.push(['ielts', 'IELTS (from B1, for later)', 'Start preparing early: skills and vocabulary']);
+      if (lv === 'A2') out.push(['pet', 'PET (B1 Preliminary, next step)', 'For when you reach B1']);
+    } else {
+      if (kid) out.push(['yl:' + yl, 'Young Learners ' + yl.charAt(0).toUpperCase() + yl.slice(1), 'Pictures, songs and games (ages 6–12)']);
+      out.push(['ge:' + ge, 'General English ' + ge, 'IF Academy course: 12 modules with video lessons and practice']);
+      if (EFN[lv]) out.push(['book:' + (window.IFClass && IFClass.PRIMARY ? IFClass.PRIMARY[lv] : 'ef-' + lv.toLowerCase()), EFN[lv], 'Coursebook lessons, unit by unit']);
+      if (teen && (lv === 'B1' || lv === 'B2')) out.splice(1, 0, ['book:teens-' + lv.toLowerCase(), 'English for Teenagers B1–B2', 'For 12–17-year-olds']);
+    }
+    return out;
+  }
+  function coursePicker(list) {
+    if (!list.length) return '<p class="hint" style="margin:0">Choose your level above (or the placement test) and we will suggest a course.</p>';
+    return '<div class="lvpick" id="crpick">' + list.map(function (c, i) { return '<label class="schip lvo"><input type="radio" name="crs" value="' + esc(c[0]) + '"' + (i ? '' : ' checked') + '><span><b>' + esc(c[1]) + (i ? '' : ' <small style="color:var(--gold,#b08d46)">· suggested</small>') + '</b><small style="display:block;font-weight:400;color:var(--muted)">' + esc(c[2]) + '</small></span></label>'; }).join('') + '</div>';
+  }
+  function courseValue() { var r = document.querySelector('#crpick input:checked'); return r ? r.value : ''; }
   function studyValue() { return [].slice.call(document.querySelectorAll('#study input:checked')).map(function (i) { return i.value; }).filter(function (v) { return v !== 'placement'; }); }
   function studySummary(a) { return (a || []).map(function (k) { return STUDY_NAME[k] || k; }).join(', '); }
   /* Today's article at the student's level (from their class, or the courses chosen in their account). Young learners have none. */
@@ -233,8 +265,10 @@
       (isStaff ? '' : '<div id="parw" style="display:none"><div class="grid2"><div><label class="f">Parent / guardian</label><input class="inp" id="pn" autocomplete="off" placeholder="Name"></div><div><label class="f">Parent\'s phone</label><input class="inp" id="pp" type="tel" placeholder="+7 7__ ___ __ __"></div></div><p class="hint">For students under 18.</p></div>') +
       (isStaff ? '' : whoPicker(as === 'teacher' ? 'tutor' : as === 'parent' ? 'parent' : 'if') +
         '<div id="chw"><label class="f">Your child\'s name</label><input class="inp" id="ch" autocomplete="off" placeholder="e.g. Amina"></div>' +
-        '<div id="lvw"><label class="f">Your English level</label>' + levelPicker() + '<p class="hint">We give you the courses and materials of your level straight away. You can change your level any time in the app.</p></div>' +
-        '<div id="stw"><label class="f" id="stl">What should your child study? <span style="font-weight:400;color:var(--muted)">Choose one or more</span></label>' + studyPicker([], true) + '<p class="hint">You can change the courses any time.</p></div>' +
+        '<div id="lvw"><label class="f" id="lvl">Your English level</label>' + levelPicker() +
+          '<label class="f" style="margin-top:14px">Type of course</label>' + kindPicker() +
+          '<label class="f" style="margin-top:14px">Your course <span style="font-weight:400;color:var(--muted)">Choose one</span></label><div id="crw">' + coursePicker([]) + '</div>' +
+          '<p class="hint">You can change your course any time in the app.</p></div>' +
         '<div class="grid2">' +
         '<div id="clw"><label class="f">Your class</label><select class="inp" id="cl"><option value="">Loading…</option></select></div></div><p class="hint" id="clh">Not in a class yet? Choose “New student”.</p>') +
       '<div id="ccw"><label class="f">' + (isStaff ? 'Staff code' : 'Code <span style="font-weight:400;color:var(--muted)">(optional)</span>') + '</label><input class="inp" id="cc" name="school-code" type="text" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" data-1p-ignore data-lpignore="true"><p class="hint">' + (isStaff ? 'Given to you by the school director.' : 'From your teacher: it gives full access straight away. No code? Abdoulie confirms you after you register.') + '</p></div>' +
@@ -247,11 +281,20 @@
       if ($('#parw')) { var bd = $('#bd').value, age = bd ? (Date.now() - Date.parse(bd)) / 31557600000 : 99; $('#parw').style.display = (t !== 'parent' && t !== 'staff' && t !== 'tutor' && age < 18) ? '' : 'none'; }
       $('#clw').style.display = t === 'if' ? '' : 'none'; $('#clh').style.display = t === 'if' ? '' : 'none';
       $('#ccw').style.display = t === 'outside' || t === 'tutor' || t === 'parent' || t === 'staff' ? 'none' : '';
-      $('#stw').style.display = t === 'parent' ? '' : 'none';
-      $('#lvw').style.display = t === 'tutor' || t === 'staff' || t === 'parent' ? 'none' : '';
+      $('#lvw').style.display = t === 'tutor' || t === 'staff' ? 'none' : '';
+      if ($('#lvl')) $('#lvl').textContent = t === 'parent' ? 'Your child\'s English level' : 'Your English level';
+      drawCourses();
       $('#chw').style.display = t === 'parent' ? '' : 'none';
       $('#clw').closest('.grid2').style.display = t === 'if' ? '' : 'none';
     }
+    function drawCourses() {
+      if (isStaff || !$('#crw')) return;
+      var bd = $('#bd').value, age = bd ? (Date.now() - Date.parse(bd)) / 31557600000 : (track() === 'parent' ? 9 : 99);
+      var keep = courseValue(), list = suggestCourses(levelValue(), kindValue(), age);
+      $('#crw').innerHTML = coursePicker(list);
+      if (keep) { var k = document.querySelector('#crpick input[value="' + keep + '"]'); if (k) k.checked = true; }
+    }
+    view.querySelectorAll('input[name=englv], input[name=crskind]').forEach(function (r) { r.addEventListener('change', drawCourses); });
     view.querySelectorAll('input[name=trk]').forEach(function (r) { r.onchange = syncWho; }); if ($('#bd')) $('#bd').addEventListener('change', syncWho); syncWho();
     if ($('#cl')) fetch('/api/school/classes').then(function (r) { return r.json(); }).then(function (d) {
       var cls = (d.classes || []).filter(function (c) { return c.kind !== 'alumni'; }), ind = function (c) { return c.kind === 'individual' || /\(individual/i.test(c.label) || /^c-ind/.test(c.id || ''); };
@@ -267,11 +310,11 @@
       if (!name || !ph || (isStaff && !cc)) return err(f, isStaff ? 'Please fill in your name, phone number and staff code.' : 'Please fill in your name and phone number.');
       if (trk === 'outside' || trk === 'tutor' || trk === 'parent' || trk === 'staff') cc = '';
       var bdv = $('#bd') ? $('#bd').value : '', age = bdv ? (Date.now() - Date.parse(bdv)) / 31557600000 : 99, elv = levelValue();
-      var study = isStaff ? [] : trk === 'parent' ? studyValue() : levelKeys(elv, age), notSure = trk === 'parent' ? !!document.querySelector('#study input[value=placement]:checked') : elv === 'placement';
-      var lv = elv && elv !== 'placement' && trk !== 'parent' ? elv : (study.filter(function (k) { return /^(ge|be):|^yl:/.test(k); })[0] || '').replace(/^ge:|^be:/, '').replace(/^yl:(\w)/, function (_, c) { return c.toUpperCase(); }) || (notSure ? 'Not sure' : ''), cl = $('#cl') ? $('#cl').value : '';
+      var crs = isStaff ? '' : courseValue(), study = isStaff || !crs ? [] : [crs], notSure = elv === 'placement';   // one course (director, 3 Dec 2026)
+      var lv = elv && elv !== 'placement' ? elv : (notSure ? 'Not sure' : ''), cl = $('#cl') ? $('#cl').value : '';
       if (cl === '__pv') trk = 'private';   // "Other (individual)" in the class list: Abdoulie's own private students
       if (trk === 'alumni') cl = 'IF Alumni'; else if (trk === 'private') cl = 'Individual (Abdoulie Manneh)'; else if (trk === 'outside' || trk === 'tutor' || trk === 'parent' || trk === 'staff') cl = '';
-      if (!isStaff && trk !== 'tutor' && trk !== 'staff' && !study.length && !notSure) return err(f, trk === 'parent' ? 'Please choose what your child should study.' : 'Please choose your English level, or “Not sure”.');
+      if (!isStaff && trk !== 'tutor' && trk !== 'staff' && !study.length && !notSure) return err(f, !elv ? (trk === 'parent' ? 'Please choose your child\'s English level, or “Not sure”.' : 'Please choose your English level, or “Not sure”.') : 'Please choose one course.');
       if (trk === 'if' && !cl) return err(f, 'Please choose your class, or “New student”.');
       if (ph.replace(/\D/g, '').length < 10) return err(f, 'Please type the full phone number, for example +7 701 234 56 78.');
       if (em && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) return err(f, 'That email does not look right. Check it, or leave it empty.');
@@ -1061,7 +1104,7 @@
   var BOOK_LEVEL = { 'ef-a0': 'A1', 'ef-a1': 'A1', 'ef-a2': 'A2', 'ef-b1': 'B1', 'ef-b1p': 'B1', 'ef-b2': 'B2', 'ef-c1': 'C1', 'ef-c1p': 'C1', 'teens-a2': 'A2', 'teens-b1': 'B1', 'teens-b2': 'B2', 'gold-b2': 'B2' };
   var ESLB_BY_LEVEL = { A1: ['b-eslb-a1'], A2: ['b-eslb-a2', 'b-eslb-a2b1-biz'], B1: ['b-eslb-b1', 'b-eslb-b1b2-teen', 'b-eslb-a2b1-biz'], B2: ['b-eslb-b2', 'b-eslb-b2c1', 'b-eslb-b1b2-teen'], C1: ['b-eslb-c1', 'b-eslb-b2c1', 'b-eslb-c1c2'], C2: ['b-eslb-c1c2'] };
   function studentBooks() {
-    var keys = (window.IFClass && IFClass.keys(ME)) || [], out = [];
+    var keys = (window.IFClass && IFClass.keys(ME)) || (ME && ME.profile && ME.profile.study) || [], out = [];   // no class: the course chosen at registration
     keys.forEach(function (k) { var b = /^book:/.test(k) ? 'b-' + k.slice(5) : /^ge:/.test(k) ? 'b-ge-' + k.slice(3).toLowerCase() : k === 'ket' ? 'b-ket' : k === 'pet' ? 'b-pet' : k === 'yl:flyers' ? 'b-flyers' : k === 'ielts' ? 'b-ielts' : ''; if (b && out.indexOf(b) < 0) out.push(b); });
     // IF Conversation (ESL Brains lessons, director 30 Nov 2026): the conversation books of the student's level
     keys.forEach(function (k) {
@@ -1097,7 +1140,7 @@
     /* Director, 3 Dec 2026: "the page loads and scrolls me back to the top … a dropdown menu would be better". Two views
        (classes, library) switched in place; the library is picked from two dropdowns and redrawn without a page load. */
     var seg = (tab && tab !== 'classes') || lsGet('ifc:seg') === 'lib' ? 'lib' : 'cls';
-    h += '<div class="seg3d" id="seg"><button type="button" data-seg="cls" class="' + (seg === 'cls' ? 'on' : '') + '">' + (staff() ? 'Your classes' : 'Your course') + ' <small>' + cl.length + '</small></button><button type="button" data-seg="lib" class="' + (seg === 'lib' ? 'on' : '') + '">Library <small>' + idx.decks.length + '</small></button></div>';
+    h += '<div class="seg3d" id="seg"><button type="button" data-seg="cls" class="' + (seg === 'cls' ? 'on' : '') + '">' + (staff() ? 'Your classes' : 'Your course') + ' <small>' + cl.length + '</small></button><button type="button" data-seg="lib" class="' + (seg === 'lib' ? 'on' : '') + '">' + (staff() ? 'Library' : 'My course book') + ' <small>' + (staff() ? idx.decks.length : '') + '</small></button></div>';
     h += '<div id="segcls"' + (seg === 'cls' ? '' : ' hidden') + '>';
     h += '<h3 style="margin:24px 0 4px">' + (staff() ? 'Your classes' : 'Your course') + '</h3><p class="small">' + (staff() ? 'Each class shows its own book. Lessons you present to a class are ticked ✓ for you and for the students.' : 'The book your class uses. ✓ = done in class.') + '</p>';
     h += pinned.length ? '<div class="pins">' + pinned.map(function (p) {
@@ -1117,7 +1160,10 @@
     var GROUPS = [['IF Coursebook', /^b-(ge-|teens-a2$)/], ['English File', /^b-ef-/], ['Teens & Young Learners', /^b-(teens-b|gold-|flyers)/], ['Exams', /^b-(ket|pet|ielts)$/], ['Speaking & Conversation', /^b-(eslb-|speak-|conv-)/], ['Grammar & Business', /^b-(giu|wl)$/]];
     var groupOf = function (b) { for (var g = 0; g < GROUPS.length; g++) if (GROUPS[g][1].test(b)) return g; return GROUPS.length - 1; };
     var ids = Object.keys(byBook).sort(function (a, b) { return (BOOKS_ORDER.indexOf(a) + 99) % 99 - (BOOKS_ORDER.indexOf(b) + 99) % 99; });
+    /* Director, 3 Dec 2026: a student's classroom shows their own course only (the class book, or the one course they chose) */
+    if (!staff()) { var ownB = pinned.map(function (p) { return p.book; }).filter(Boolean); if (!ownB.length) ownB = mineBooks.filter(function (x) { return byBook[x]; }).slice(0, 1); ids = ids.filter(function (b) { return ownB.indexOf(b) >= 0; }); }
     var book = tab && byBook[tab] ? tab : (lsGet('ifc:book') && byBook[lsGet('ifc:book')] ? lsGet('ifc:book') : ids[0]);
+    if (!staff() && ids.indexOf(book) < 0) book = ids[0];
     var booksIn = function (g) { return ids.filter(function (b) { return groupOf(b) === g; }); };
     h += '<div id="seglib"' + (seg === 'lib' ? '' : ' hidden') + '><div class="libbar">' +
       '<label class="dd"><span>Course type</span><select id="libg">' + GROUPS.map(function (g, n) { return booksIn(n).length ? '<option value="' + n + '">' + esc(g[0]) + ' (' + booksIn(n).length + ')</option>' : ''; }).join('') + '</select></label>' +
@@ -1128,9 +1174,10 @@
     var deckHTML = function (d, sub) { return '<a class="deck" href="#/present/' + d.id + '"><b>' + esc(d.unit) + '</b><span>' + esc(d.title) + '</span><small>' + esc(sub || d.slides + ' slides') + '</small></a>'; };
     var drawLib = function () {
       var gS = $('#libg'), kS = $('#libk'), out = $('#libd'), q = $('#libq'); if (!gS) return;
+      if (!book) { out.innerHTML = '<div class="empty" style="margin-top:14px">Your course book appears here once your course or class is set. Ask your teacher.</div>'; return; }
       var t = q.value.trim().toLowerCase();
       if (t) {
-        var ws = t.split(/\s+/), hit = idx.decks.filter(function (d) { var hay = (bname(d.book) + ' ' + d.unit + ' ' + d.title).toLowerCase(); return ws.every(function (w) { return hay.indexOf(w) >= 0; }); }).slice(0, 80);
+        var ws = t.split(/\s+/), hit = idx.decks.filter(function (d) { if (!staff() && ids.indexOf(d.book) < 0) return false; var hay = (bname(d.book) + ' ' + d.unit + ' ' + d.title).toLowerCase(); return ws.every(function (w) { return hay.indexOf(w) >= 0; }); }).slice(0, 80);
         out.innerHTML = '<p class="small" style="margin:14px 0 8px">' + hit.length + (hit.length === 80 ? '+' : '') + ' lessons found</p>' + (hit.length ? '<div class="decks">' + hit.map(function (d) { return deckHTML(d, bname(d.book)); }).join('') + '</div>' : '<div class="empty">Nothing found for “' + esc(q.value) + '”.</div>');
         return tilt();
       }
