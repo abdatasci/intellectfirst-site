@@ -2,3 +2,7 @@
 .netlify
 node_modules
 dist
+
+# Python caches from the slide tools
+__pycache__/
+*.pyc

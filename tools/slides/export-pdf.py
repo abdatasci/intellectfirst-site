@@ -28,6 +28,7 @@ IDX = json.load(open(os.path.join(ROOT, 'lessons/index.json')))
 BOOKS = {}
 try: BOOKS = {b['id']: b['title'] for b in json.load(open(os.environ['BOOKS_JSON']))}   # GET /api/ifadmin/school/books
 except Exception: pass
+for k, v in {'b-ef-a0': 'English File Beginner (A0)', 'b-ef-b1p': 'English File Intermediate Plus (B1+)', 'b-ef-c1p': 'English File Advanced Plus (C1+)'}.items(): BOOKS.setdefault(k, v)
 
 def safe(s): return re.sub(r'[\\/:*?"<>|]+', '-', s).strip()[:90]
 

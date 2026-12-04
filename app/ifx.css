@@ -397,3 +397,13 @@ input,textarea,[contenteditable]{caret-color:currentColor}
 .ctable{padding:4px 0 6px;overflow-x:auto}.ctable>b{display:block;text-align:center;font-size:14px;margin-bottom:8px}
 .ctable table{width:100%;border-collapse:collapse;font-size:14px}.ctable th,.ctable td{border:1px solid var(--line);padding:8px 10px;text-align:right}
 .ctable thead th{background:var(--navy);color:#fff;font-weight:700}.ctable th[scope=row]{text-align:left;font-weight:600;background:var(--card)}.ctable thead th:first-child{text-align:left}
+
+/* IF Lingo: Chinese and Arabic (director, 4 Dec 2026). Fonts fall back per character; each paragraph takes its direction from
+   its first letter, so Arabic lines read right to left inside English lessons. Arabic is set larger: Naskh runs small. */
+.lingo body{font-family:Inter,'Noto Sans SC','Noto Sans TC','Noto Naskh Arabic',system-ui,sans-serif}
+.lingo h1,.lingo h2,.lingo h3,.lingo .learn-card .w,.lingo .qh{font-family:Fraunces,'Noto Sans SC','Noto Sans TC','Noto Naskh Arabic',Georgia,serif}
+.lingo p,.lingo li,.lingo td,.lingo th,.lingo button,.lingo .e,.lingo .w,.lingo .d,.lingo .patt b,.lingo .vrow b,.lingo label{unicode-bidi:plaintext}
+.lingo .ar,.lingo [lang^=ar]{font-family:'Noto Naskh Arabic',serif;font-size:1.25em;line-height:1.9}
+.lingo ruby rt{font-size:.5em;color:var(--soft);font-family:Inter,sans-serif}
+.lingo .txt .rom{display:block;direction:ltr;text-align:left;unicode-bidi:isolate;font-size:.82em;color:var(--soft);margin-top:2px;font-family:Inter,sans-serif}
+.lingo .txt p.gl{unicode-bidi:isolate;direction:ltr;text-align:left;font-size:.9em;color:var(--soft)}
