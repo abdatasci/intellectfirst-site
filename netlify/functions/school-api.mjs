@@ -209,6 +209,10 @@ async function soloRooms(profile, mine) {
   return hideDirectorsLessons(add, profile).filter(a => !mineIds.has(a.id) && (profile.role === 'admin' || profile.smm || a.teacherId === profile.teacherId));
 }
 const DIRECTOR_ID = 't-abdoulie';
+/** Classes attached to a student's own account (the director's private classes, c-pv-<uid>). A student can have these and an IF
+    Admin record at once (e.g. an individual IELTS student linked by phone): both count (director, 4 Dec 2026). */
+const accountClasses = (classes, uid) => classes.filter(c => Array.isArray(c.uids) && c.uids.includes(uid) && !c.left);
+const addAccountClasses = (mine, classes, uid) => mine.concat(accountClasses(classes, uid).filter(c => !mine.some(m => m.id === c.id)));
 const plusCover = (list, extra) => list.concat(extra.filter(c => !list.some(x => x.id === c.id)));
 async function canSeeStudent(profile, student) {
   if (profile.role === 'admin') return true;
@@ -569,13 +573,13 @@ export default async (req) => {
     const out = { user: { id: uid, email: user.email, name: profile?.name || user.name || '' }, profile, access: tier(profile), membership: await membership(), ...(actNow ? { activity: actNow } : {}) };
     if (profile?.studentId) {
       const s = (await doc('students')).find(x => x.id === profile.studentId);
-      const classes = (await doc('classes')).filter(c => inClass(c, s));
+      const all = await doc('classes'), classes = addAccountClasses(all.filter(c => inClass(c, s)), all, uid);
       out.student = publicStudent(s); out.classes = classes; out.attendance = await attendanceOf(profile.studentId);
       out.homework = forClasses(await loadHomework(), classes.map(c => c.id), { past: 14 }).map(h => forStudent(h, profile.studentId));
     }
     // the director's private students without an IF Admin record: their own class (by account), so IF App and IF Classroom
     // know their course (e.g. an individual IELTS class opens the IELTS slides)
-    if (profile && !profile.studentId && profile.role === 'student' && profile.track === 'private') out.classes = (await doc('classes')).filter(c => Array.isArray(c.uids) && c.uids.includes(uid) && !c.left);
+    if (profile && !profile.studentId && profile.role === 'student' && profile.track === 'private') out.classes = accountClasses(await doc('classes'), uid);
     if (profile && isStaff(profile.role)) out.teaching = await classesForTeacher(profile);
     if (profile) out.ielts = await ieltsSummary(uid);
     out.teachers = (await doc('teachers')).map(t => ({ id: t.id, name: t.name, photoUid: t.uid || null }));
@@ -695,7 +699,7 @@ export default async (req) => {
     const me = await getProfile(uid);
     if (!me?.studentId) return json({ class: false });
     const students = await doc('students'), s = students.find(x => x.id === me.studentId);
-    const classes = s ? (await doc('classes')).filter(c => inClass(c, s)) : [];
+    const all = await doc('classes'), classes = s ? addAccountClasses(all.filter(c => inClass(c, s)), all, uid) : [];
     if (!classes.length) return json({ class: false });
     const live = x => !/withdrawn|finished|frozen/i.test(x.status || '');
     const uids = [...new Set(students.filter(x => x.uid && live(x) && classes.some(c => inClass(c, x))).map(x => x.uid).concat([uid]))].slice(0, 80);
@@ -1200,8 +1204,8 @@ export default async (req) => {
     const staffNow = isStaff(profile.role);
     let mine = [];
     if (staffNow) { mine = await classesForTeacher(profile); mine = mine.concat(await soloRooms(profile, mine)); }
-    else if (profile.studentId) { const st = (await doc('students')).find(x => x.id === profile.studentId); mine = (await doc('classes')).filter(c => inClass(c, st)); }
-    else if (profile.track === 'private') mine = (await doc('classes')).filter(c => Array.isArray(c.uids) && c.uids.includes(user.id));
+    else if (profile.studentId) { const st = (await doc('students')).find(x => x.id === profile.studentId), all = await doc('classes'); mine = addAccountClasses(all.filter(c => inClass(c, st)), all, user.id); }
+    else if (profile.track === 'private') mine = accountClasses(await doc('classes'), user.id);
     const c = mine.find(x => x.id === id); if (!c) return fail(404, 'missing');
     const now = new Date(Date.now() + 5 * 3600e3), date = now.toISOString().slice(0, 10), hm = now.toISOString().slice(11, 16), key = 'online/' + date.slice(0, 7);
     const D = (await S().get(key, { type: 'json' })) || {}, rec = D[id + '|' + date] || (D[id + '|' + date] = { label: c.label, people: {} });
@@ -1265,10 +1269,10 @@ export default async (req) => {
     let mine = [];
     if (isStaff(profile.role)) mine = await classesForTeacher(profile);
     else if (profile.studentId) {
-      const s = (await doc('students')).find(x => x.id === profile.studentId);
-      mine = (await doc('classes')).filter(c => inClass(c, s));
+      const s = (await doc('students')).find(x => x.id === profile.studentId), all = await doc('classes');
+      mine = addAccountClasses(all.filter(c => inClass(c, s)), all, user.id);
     }
-    else if (profile.track === 'private') mine = (await doc('classes')).filter(c => Array.isArray(c.uids) && c.uids.includes(user.id));
+    else if (profile.track === 'private') mine = accountClasses(await doc('classes'), user.id);
     // individual students who have no class of their own yet (no timetable given): one room each, so every
     // teacher (the director included) sees all their private students here
     if (isStaff(profile.role)) mine = mine.concat(await soloRooms(profile, mine));
