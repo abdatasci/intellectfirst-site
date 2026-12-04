@@ -935,11 +935,17 @@
     view.innerHTML = '<p style="margin-top:30px"><span class="spin"></span></p>';
     var d = await api('teach/classes');
     view.innerHTML = '<section class="hero" style="padding-bottom:10px"><div class="eyebrow">' + (role() === 'admin' ? 'All classes' : 'Teacher') + '</div><h1>My classes</h1><div class="row" style="margin-top:12px"><button class="btn sm" id="exp">Export test results (Excel)</button></div></section>' +
-      (d.classes.length ? '<div class="grid">' + d.classes.map(function (c) {
-        var b = bookOf(c.bookId), t = teacherOf(c.teacherId);
-        return '<a class="card" href="#/class/' + c.id + '"><span class="tag">' + esc(c.room || '') + ' · ' + c.count + ' students</span><h3>' + esc(c.label) + '</h3><p>' + esc(c.schedule || '') + '</p><p>' + (t ? esc(t.name) : '') + (b ? ' · ' + esc(b.title) : '') + '</p><span class="go">Open →</span></a>';
+      // 3D square class blocks (director, 4 Dec 2026): one tile per class, coloured by room, tilting gently on hover
+      (d.classes.length ? '<div class="cls3d">' + d.classes.map(function (c) {
+        var b = bookOf(c.bookId), t = teacherOf(c.teacherId), rm = String(c.room || ''), tone = /hub/i.test(rm) ? 'hub' : /lab/i.test(rm) ? 'lab' : /studio/i.test(rm) ? 'studio' : c.online ? 'online' : 'other';
+        return '<a class="cls-tile t-' + tone + '" href="#/class/' + c.id + '" aria-label="' + esc(c.label + ', ' + c.count + ' students') + '"><span class="cls-face"><span class="cls-top"><span class="cls-room">' + esc(rm || (c.online ? 'Online' : 'Class')) + '</span><span class="cls-n" title="Students">' + c.count + '</span></span>' +
+          '<b class="cls-name">' + esc(c.label) + '</b><span class="cls-when">' + esc(c.schedule || 'No timetable yet') + '</span><span class="cls-foot">' + (t ? esc(t.name) : '') + (b ? '<br><small>' + esc(b.title) + '</small>' : '') + '</span></span></a>';
       }).join('') + '</div>' : '<div class="empty">No classes linked to your account yet.</div>');
     $('#exp').onclick = function () { exportDialog('', d.classes); };
+    view.querySelectorAll('.cls-tile').forEach(function (el) {
+      el.addEventListener('pointermove', function (e) { var r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; el.style.setProperty('--ry', (x * 14) + 'deg'); el.style.setProperty('--rx', (-y * 14) + 'deg'); });
+      el.addEventListener('pointerleave', function () { el.style.setProperty('--ry', '0deg'); el.style.setProperty('--rx', '0deg'); });
+    });
   }
   function studentCard(v) {
     var s = v.record, p = v.profile, i = v.ielts || {}, w = i.writing, sp = i.speaking;
