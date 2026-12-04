@@ -33,13 +33,15 @@ export function tier(p) {
     // Director, 03.12.2026: students who pause or quit IF Academy get limited (free-account) access straight away;
     // IF Alumni (finished) keep theirs. In IELTS that leaves listening and reading open; writing/speaking marking is paid.
     if (p.limited && !paidActive(p)) return 'free';
+    // free access given for a set time (e.g. 3 months for a private student, director 4 Dec 2026): after freeUntil, a free account unless paid
+    if (p.freeUntil && Date.parse(p.freeUntil) < now && !paidActive(p)) return 'free';
     if (lostFree(p) && !paidActive(p)) return 'free';   // less than 90% active last month (from January 2027)
     return 'member';
   }
   if (p.role === 'guest' && (paidActive(p) || trialActive(p))) return 'member';
   // IF Academy students and the director's individual students: everything is free, straight away.
   // (Their request stays in Admin → Accounts; declining it ends the access.)
-  if (p.role === 'guest' && (p.track === 'if' || p.track === 'private') && !p.declined) return 'member';
+  if (p.role === 'guest' && (p.track === 'if' || p.track === 'private') && !p.declined && !(p.freeUntil && Date.parse(p.freeUntil) < Date.now())) return 'member';
   return 'free';
 }
 export const isMember = p => { const t = tier(p); return t === 'staff' || t === 'member'; };

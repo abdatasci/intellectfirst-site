@@ -226,7 +226,10 @@ export default async (req) => {
       const b = await req.json().catch(() => ({})), U = getStore({ name: 'ielts', consistency: 'strong' }), uid = pa[1];
       const dir = (await U.get('directory', { type: 'json' })) || {}, p = await U.get(`u/${uid}/profile`, { type: 'json' });
       if (!p) return fail(404, 'account');
-      p.track = 'private'; p.role = 'student'; delete p.studentId; delete p.request; await U.setJSON(`u/${uid}/profile`, p);
+      p.track = 'private'; p.role = 'student'; delete p.studentId; delete p.request;
+      if (+b.freeMonths > 0) { const d = new Date(); d.setMonth(d.getMonth() + Math.min(24, Math.round(+b.freeMonths))); p.freeUntil = d.toISOString(); }   // free access for a set time
+      if (b.level) p.level = String(b.level).slice(0, 40);
+      await U.setJSON(`u/${uid}/profile`, p);
       dir[uid] = { ...(dir[uid] || {}), track: 'private', role: 'student' }; delete dir[uid].studentId; await U.setJSON('directory', dir);
       if (b.unlinkSid) { const list = await loadStudents(), rec = list.find(x => x.id === b.unlinkSid); if (rec && rec.uid === uid) { rec.uid = ''; await saveStudents(list); } }
       const S3 = getStore({ name: 'school', consistency: 'strong' }), classes = await S3.get('classes', { type: 'json' });
@@ -237,7 +240,7 @@ export default async (req) => {
       if (!c.meet) c.meet = 'IFAcademy-' + String(c.label).replace(/[^A-Za-z0-9]/g, '') + '-' + Math.random().toString(36).slice(2, 8);
       delete c.left; delete c.leftOn;
       await S3.setJSON('classes', classes);
-      return json({ ok: true, profile: { name: p.name, track: p.track, role: p.role }, class: c });
+      return json({ ok: true, profile: { name: p.name, track: p.track, role: p.role, level: p.level || '', classChoice: p.classChoice || '', study: p.study || [], freeUntil: p.freeUntil || null }, class: c });
     }
     // lesson clock-in log: read a month, or correct one lesson's clock-in time (the director's corrections)
     // resend a class's latest online test to the students who connected to the bot after it was sent: {classId, id?}
