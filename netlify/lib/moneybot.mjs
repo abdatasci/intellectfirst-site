@@ -79,7 +79,7 @@ export async function moCallback(q, p) {
   if (data.startsWith('fc:')) {
     const st = await S().get('bot/mo/' + chatId, { type: 'json' }); if (!st) { await answer(q, 'Start again.', true); return true; }
     st.cat = st.cats[+data.slice(3)] || 'Other'; st.step = 'amt'; st.at = Date.now(); await S().setJSON('bot/mo/' + chatId, st);
-    await answer(q, ''); await tgSend(chatId, `➕ ${st.cat}: type the amount in tenge, e.g. 25000.`, { reply_markup: { force_reply: true } }); return true;
+    await answer(q, ''); await tgSend(chatId, `➕ ${st.cat}: type the amount in tenge, e.g. 25000.`); return true;
   }
   if (data.startsWith('fp:')) {
     const st = await S().get('bot/mo/' + chatId, { type: 'json' }); if (!st || st.step !== 'how') { await answer(q, 'Start again.', true); return true; }
@@ -114,7 +114,7 @@ export async function moText(chatId, text) {
     const m = String(text || '').replace(/[\s ,₸тг.]/gi, '').match(/^(\d{2,9})$/);
     if (!m) { await tgSend(chatId, 'Please type just the amount in tenge, e.g. 25000.', { reply_markup: { inline_keyboard: [[{ text: '✖ Cancel', callback_data: 'fx' }]] } }); return true; }
     st.amt = +m[1]; st.step = 'desc'; st.at = Date.now(); await S().setJSON('bot/mo/' + chatId, st);
-    await tgSend(chatId, `${T(st.amt)} · ${st.cat}. Add a short note (what it was for), or send "-" for none.`, { reply_markup: { force_reply: true } }); return true;
+    await tgSend(chatId, `${T(st.amt)} · ${st.cat}. Add a short note (what it was for), or send "-" for none.`); return true;
   }
   st.desc = String(text || '').trim() === '-' ? '' : String(text || '').trim().slice(0, 120); st.step = 'how'; st.at = Date.now(); await S().setJSON('bot/mo/' + chatId, st);
   await tgSend(chatId, `${T(st.amt)} · ${st.cat}${st.desc ? ' — ' + st.desc : ''}\nHow was it paid?`, { reply_markup: { inline_keyboard: [

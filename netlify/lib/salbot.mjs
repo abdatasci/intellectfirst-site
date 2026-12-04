@@ -134,7 +134,7 @@ export async function salCallback(q, p) {
   if (data.startsWith('so:')) {
     const [, m, key] = data.split(':'); await answer(q, '');
     await S().setJSON('bot/sal/' + chatId, { month: m, key, awaiting: true, at: Date.now() });
-    await tgSend(chatId, '✍️ Type the amount you paid, e.g. 150000.', { reply_markup: { force_reply: true } }); return true;
+    await tgSend(chatId, '✍️ Type the amount you paid, e.g. 150000.'); return true;
   }
   if (data.startsWith('sm:')) {
     const [, m, key, code, amt] = data.split(':');

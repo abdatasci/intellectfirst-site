@@ -121,12 +121,12 @@ export async function payCallback(q, p) {
   if (data.startsWith('pf:')) {
     const [, sid, month] = data.split(':'); await answer(q, '');
     await S().setJSON(`bot/pay/${chatId}`, { sid, month, awaiting: true, fee: true, at: Date.now() });
-    await tgSend(chatId, `💲 Type ${mn(month)}'s fee for this student, e.g. 80000 (or 53333 for a part month).`, { reply_markup: { force_reply: true } }); return true;
+    await tgSend(chatId, `💲 Type ${mn(month)}'s fee for this student, e.g. 80000 (or 53333 for a part month).`); return true;
   }
   if (data.startsWith('po:')) {
     const [, sid, month] = data.split(':'); await answer(q, '');
     await S().setJSON(`bot/pay/${chatId}`, { sid, month, awaiting: true, at: Date.now() });
-    await tgSend(chatId, '✍️ Type the amount paid, e.g. 30000 or 45 000.', { reply_markup: { force_reply: true } }); return true;
+    await tgSend(chatId, '✍️ Type the amount paid, e.g. 30000 or 45 000.'); return true;
   }
   if (data.startsWith('pm:')) {
     const [, sid, month, code, amt] = data.split(':');
