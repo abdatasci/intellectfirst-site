@@ -27,6 +27,9 @@ export const isPrivateClass = c => !!c && (c.private === true || /^c-pv-/.test(c
 export const hidePrivate = (classes, p) => p && p.teacherId === DIRECTOR_TID ? classes : classes.filter(c => !isPrivateClass(c));
 /** Individual lessons (IF individual students and the director's private students outside IF Academy). */
 export const isIndividualClass = c => !!c && (isPrivateClass(c) || c.kind === 'individual' || /^c-ind/.test(c.id || '') || /\(individual/i.test(c.label || ''));
+/** What other staff see on the website (IF Classroom, online-lesson records, the day's lessons): no private students and none
+    of the director's own individual lessons (director, 4 Dec 2026). Payroll, the lesson watch and IF Admin keep using hidePrivate. */
+export const hideDirectorsLessons = (classes, p) => p && p.teacherId === DIRECTOR_TID ? classes : classes.filter(c => !isPrivateClass(c) && !(c.teacherId === DIRECTOR_TID && isIndividualClass(c)));
 /** The classes a staff member can send to from the bot: groups first; individual students under "👤 Other (individual)".
     Returns { ids, rows } — ids holds every class (groups, then individuals) so the button index stays valid in both lists. */
 export function classPicker(classes, pre, showInd, cancel) {
