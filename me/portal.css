@@ -566,3 +566,4 @@ header.top .nav a,header.top .nav summary{white-space:nowrap}
 .t-other{--c1:#2A3A55;--c2:#172338;--edge:#0f1828}
 @media (max-width:520px){.cls3d{grid-template-columns:repeat(2,1fr);gap:16px}.cls-name{font-size:16px}.cls-face{padding:12px}}
 @media (prefers-reduced-motion:reduce){.cls-tile{transition:none;transform:none}}
+#view h2.cls-h{font-size:20px;margin:26px 0 12px;display:flex;align-items:baseline;gap:8px}#view h2.cls-h small{font-size:13px;color:#7a889a;font-weight:700}

@@ -934,13 +934,25 @@
     setNav('classes'); if (!staff()) return go('#/');
     view.innerHTML = '<p style="margin-top:30px"><span class="spin"></span></p>';
     var d = await api('teach/classes');
-    view.innerHTML = '<section class="hero" style="padding-bottom:10px"><div class="eyebrow">' + (role() === 'admin' ? 'All classes' : 'Teacher') + '</div><h1>My classes</h1><div class="row" style="margin-top:12px"><button class="btn sm" id="exp">Export test results (Excel)</button></div></section>' +
+    view.innerHTML = '<section class="hero" style="padding-bottom:10px"><div class="eyebrow">' + (role() === 'admin' ? 'All classes · ' + d.classes.length : 'Teacher') + '</div><h1>' + (role() === 'admin' ? 'Classes' : 'My classes') + '</h1><div class="row" style="margin-top:12px"><button class="btn sm" id="exp">Export test results (Excel)</button></div></section>' +
       // 3D square class blocks (director, 4 Dec 2026): one tile per class, coloured by room, tilting gently on hover
-      (d.classes.length ? '<div class="cls3d">' + d.classes.map(function (c) {
+      // the director sees every class: his own first, then each teacher's classes (4 Dec 2026)
+      (function () {
+        if (!d.classes.length) return '<div class="empty">No classes linked to your account yet.</div>';
+        var tile = function (c) {
         var b = bookOf(c.bookId), t = teacherOf(c.teacherId), rm = String(c.room || ''), tone = /hub/i.test(rm) ? 'hub' : /lab/i.test(rm) ? 'lab' : /studio/i.test(rm) ? 'studio' : c.online ? 'online' : 'other';
         return '<a class="cls-tile t-' + tone + '" href="#/class/' + c.id + '" aria-label="' + esc(c.label + ', ' + c.count + ' students') + '"><span class="cls-face"><span class="cls-top"><span class="cls-room">' + esc(rm || (c.online ? 'Online' : 'Class')) + '</span><span class="cls-n" title="Students">' + c.count + '</span></span>' +
           '<b class="cls-name">' + esc(c.label) + '</b><span class="cls-when">' + esc(c.schedule || 'No timetable yet') + '</span><span class="cls-foot">' + (t ? esc(t.name) : '') + (b ? '<br><small>' + esc(b.title) + '</small>' : '') + '</span></span></a>';
-      }).join('') + '</div>' : '<div class="empty">No classes linked to your account yet.</div>');
+      };
+        var mine = (ME && ME.profile && ME.profile.teacherId) || '', groups = {}, order = [];
+        d.classes.forEach(function (c) { var k = c.teacherId || ''; if (!groups[k]) { groups[k] = []; order.push(k); } groups[k].push(c); });
+        if (role() !== 'admin' || order.length < 2) return '<div class="cls3d">' + d.classes.map(tile).join('') + '</div>';
+        order.sort(function (x, y) { return (x === mine ? -1 : y === mine ? 1 : 0) || (x ? 0 : 1) - (y ? 0 : 1) || groups[y].length - groups[x].length; });
+        return order.map(function (k) {
+          var t = teacherOf(k), h = k === mine ? 'My classes' : t ? esc(t.name) + '\u2019s classes' : 'No teacher assigned';
+          return '<h2 class="cls-h">' + h + ' <small>' + groups[k].length + '</small></h2><div class="cls3d">' + groups[k].map(tile).join('') + '</div>';
+        }).join('');
+      })();
     $('#exp').onclick = function () { exportDialog('', d.classes); };
     view.querySelectorAll('.cls-tile').forEach(function (el) {
       el.addEventListener('pointermove', function (e) { var r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; el.style.setProperty('--ry', (x * 14) + 'deg'); el.style.setProperty('--rx', (-y * 14) + 'deg'); });
