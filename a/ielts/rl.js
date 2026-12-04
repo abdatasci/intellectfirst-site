@@ -68,11 +68,12 @@
   function groupHTML(g, ans, reveal) {
     var h = '<div class="rl-group"><p class="rl-head"><b>Questions ' + g.from + '–' + g.to + '</b></p><p class="rl-instr">' + esc(g.instr) + '</p>';
     if (g.title) h += '<p class="rl-title">' + esc(g.title) + '</p>';
+    if (g.text) h += '<p class="rl-text" style="background:#f6f1e3;border-radius:12px;padding:12px 14px;line-height:1.6">' + esc(g.text) + '</p>';
     if (g.type === 'match') h += '<div class="rl-opts">' + g.options.map(function (o) { return '<div><b>' + esc(o[0]) + '</b> ' + esc(o[1]) + '</div>'; }).join('') + '</div>';
     g.items.forEach(function (it) {
       if (!Array.isArray(it)) { h += '<p class="rl-sub">' + esc(it.h) + '</p>'; return; }
       var n = it[0], v = ans[n] || '', mark = '';
-      if (reveal) { var ok = isRight(g, it, v); mark = '<span class="rl-mark ' + (ok ? 'ok' : 'no') + '">' + (ok ? '✓' : '✗ ' + esc(correctAns(g, it))) + '</span>'; }
+      if (reveal) { var ok = isRight(g, it, v); mark = '<span class="rl-mark ' + (ok ? 'ok' : 'no') + '">' + (ok ? '✓' : '✗ ' + esc(correctAns(g, it))) + '</span>' + (g.why && g.why[n] ? '<small class="rl-why" style="display:block;flex-basis:100%;color:#5b6b80;margin:4px 0 0 34px">💡 ' + esc(g.why[n]) + '</small>' : ''); }
       var dis = reveal ? ' disabled' : '';
       if (g.type === 'gap') {
         var parts = String(it[1]).split('___');

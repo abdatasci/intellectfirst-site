@@ -12,7 +12,7 @@
     if (document.getElementById('ifl-css')) return;
     var s = document.createElement('style'); s.id = 'ifl-css';
     s.textContent = '.ifl{border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 10px 30px rgba(11,37,69,.12);border:1px solid rgba(11,37,69,.08);margin:14px 0;font-family:inherit;color:#0B2545}' +
-      '.ifl-top{background:linear-gradient(135deg,#0B2545,#13315C);color:#fff;padding:20px 20px 18px;display:flex;gap:14px;align-items:center}' +
+      '.ifl-top{background:linear-gradient(135deg,#0B2545,#13315C);color:#fff;padding:22px 22px 22px;display:flex;gap:22px;align-items:center}' +
       '.ifl-av{width:58px;height:58px;border-radius:16px;background:rgba(255,255,255,.12);display:grid;place-items:center;font-size:24px;font-weight:800;color:#E3C77E;flex:none}' +
       '.ifl-top small{display:block;letter-spacing:.14em;font-size:11px;color:#E3C77E;font-weight:700}' +
       '.ifl-top h3{margin:2px 0 0;font-size:22px;color:#fff;line-height:1.15;word-break:break-word}.ifl-top .em{font-size:13px;opacity:.8;word-break:break-all}' +
@@ -31,6 +31,7 @@
       '.ifl-rows{margin-top:14px;border-top:1px solid #EEF1F6}.ifl-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #EEF1F6}.ifl-row .k{flex:1;min-width:0}.ifl-row .k small{display:block;color:#7a889a;font-size:12px;font-weight:700}.ifl-row .k b{font-size:15px}' +
       '.ifl-row select,.ifl-row input{border:1px solid #d5dce6;border-radius:10px;padding:8px 10px;font:inherit;font-size:14px;background:#fff;max-width:170px}' +
       '.ifl-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}' +
+      '.ifl-top .ifai{margin:12px 28px 12px 18px}@media(max-width:620px){.ifl-top{flex-direction:column;align-items:flex-start;gap:16px}.ifl-top .ifai{margin:16px 0 10px 18px}}' +
       '@media(max-width:520px){.ifl-skills{grid-template-columns:repeat(2,1fr)}.ifl-big{font-size:38px}.ifl-tk{font-size:11px}}';
     document.head.appendChild(s);
   }
@@ -51,9 +52,19 @@
     var est = have.length ? half(have.reduce(function (a, x) { return a + x; }, 0) / have.length) : null;
     var overall = lf && typeof lf.overall === 'number' ? lf.overall : est;
     var g = (profile && profile.goal) || {};
-    return { skills: sk, overall: overall, fromFull: !!(lf && typeof lf.overall === 'number'), skillsDone: have.length, target: typeof g.target === 'number' ? g.target : null, goal: g, full: full };
+    var wk = Date.now() - 7 * 864e5, week = attempts.filter(function (a) { return Date.parse(a.at) > wk; }).length;
+    return { week: week, skills: sk, overall: overall, fromFull: !!(lf && typeof lf.overall === 'number'), skillsDone: have.length, target: typeof g.target === 'number' ? g.target : null, goal: g, full: full };
   }
 
+  /** Small progress alerts that pop out of the app icon: band change since the last full exam, distance to target, work this week. */
+  function alerts(d) {
+    var a = [], f = d.full.filter(function (x) { return typeof x.overall === 'number'; });
+    if (f.length >= 2) { var ch = f[f.length - 1].overall - f[f.length - 2].overall; if (ch) a.push((ch > 0 ? '▲ +' : '▼ ') + b(Math.abs(ch)).replace(/^-/, '') + ' band'); }
+    if (d.overall != null && d.target != null) a.push(d.overall >= d.target ? '🎯 Target reached' : '🎯 ' + b(d.target - d.overall) + ' to go');
+    else if (d.overall == null) a.push('🎓 Start a mock');
+    if (d.week) a.push('✍️ ' + d.week + ' this week');
+    return a;
+  }
   function pos(x) { return Math.max(0, Math.min(100, x / 9 * 100)); }
   function html(d, opts) {
     css(); opts = opts || {};
@@ -76,7 +87,7 @@
         '<div class="ifl-row"><div class="k"><small>IELTS format</small><b>' + esc(g.format || 'Academic') + '</b></div>' + sel('format', [['Academic', 'Academic'], ['General Training', 'General Training']], g.format || 'Academic') + '</div></div>';
     }
     return '<div class="ifl">' +
-      '<div class="ifl-top"><div class="ifl-av">' + esc((name.trim()[0] || 'S').toUpperCase()) + '</div><div style="min-width:0"><small>YOUR ACCOUNT</small><h3>' + esc(name) + '</h3>' + (email ? '<div class="em">' + esc(email) + '</div>' : '') +
+      '<div class="ifl-top">' + (window.IFAppIcon ? IFAppIcon.html(opts.icon || 'ielts-centre', alerts(d), 124) : '<div class="ifl-av">' + esc((name.trim()[0] || 'S').toUpperCase()) + '</div>') + '<div style="min-width:0"><small>YOUR ACCOUNT</small><h3>' + esc(name) + '</h3>' + (email ? '<div class="em">' + esc(email) + '</div>' : '') +
       '<div class="ifl-chips"><span class="ifl-chip g">🎯 Target ' + (tgt != null ? b(tgt) : '–') + '</span>' + (opts.access ? '<span class="ifl-chip">' + esc(opts.access) + '</span>' : '') + (d.full.length ? '<span class="ifl-chip">' + d.full.length + ' full mock' + (d.full.length > 1 ? 's' : '') + '</span>' : '') + '</div></div></div>' +
       '<div class="ifl-body"><div class="ifl-h"><div><b>Your band journey</b><div style="font-size:13px;color:#5b6b80">' + (cur == null ? 'Not on the ladder yet' : (d.fromFull ? 'From your last full mock exam' : 'Estimate from ' + d.skillsDone + ' of 4 skills') + ' · ' + NAMES[Math.floor(cur)] + ' user') + '</div></div><div class="ifl-big">' + b(cur) + '<small>/ 9.0</small></div></div>' +
       '<div class="ifl-track"><div class="ifl-rail"><div class="ifl-fill" style="width:' + (cur == null ? 0 : pos(cur)) + '%"></div></div>' + ticks +

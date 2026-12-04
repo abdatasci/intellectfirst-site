@@ -30,7 +30,8 @@
   function exam(n) {
     // exams 1–6 use tasks 0, 3, 6 … / 0, 4, 8 … / topics 0, 2, 4 …; exams 7+ take the ones in between, so no two exams share a task
     var W = D.W, S = D.S.topics, k = n > 6 ? 1 : 0;
-    var a = W.task1[((n - 1) * 3 + 2 * k) % W.task1.length], b = W.task2[((n - 1) * 4 + 2 * k) % W.task2.length], c = S[((n - 1) * 2 + k) % S.length];
+    var n1 = Math.min(16, W.task1.length), n2 = Math.min(24, W.task2.length);   // the first 16 / 24 tasks, so exams keep the same paper when tasks are added
+    var a = W.task1[((n - 1) * 3 + 2 * k) % n1], b = W.task2[((n - 1) * 4 + 2 * k) % n2], c = S[((n - 1) * 2 + k) % S.length];
     return { n: n, lt: 'lt' + n, rt: 'rt' + n, t1: a.id, t2: b.id, topic: c.id, t1Title: a.title, t2Title: b.title, topicName: c.name };
   }
   function count() { return Math.min(D.L.tests.length, D.R.tests.length); }

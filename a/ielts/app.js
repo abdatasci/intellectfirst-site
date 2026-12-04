@@ -26,7 +26,7 @@
   function critNames(part) { return part === 1 ? { TA: 'Task Achievement', CC: 'Coherence & Cohesion', LR: 'Lexical Resource', GRA: 'Grammar' } : { TR: 'Task Response', CC: 'Coherence & Cohesion', LR: 'Lexical Resource', GRA: 'Grammar' }; }
   function task(id) { return BANK && (BANK.task1.concat(BANK.task2)).filter(function (t) { return t.id === id; })[0]; }
   function partOf(id) { return String(id).indexOf('T1') === 0 ? 1 : 2; }
-  var KIND = { bar: 'Bar chart', line: 'Line graph', pie: 'Pie charts', table: 'Table', process: 'Process', opinion: 'Opinion', discussion: 'Discussion', problem_solution: 'Problem & solution', advantages: 'Advantages & disadvantages', two_part: 'Two-part question' };
+  var KIND = { bar: 'Bar chart', line: 'Line graph', pie: 'Pie charts', table: 'Table', process: 'Process', map: 'Maps', opinion: 'Opinion', discussion: 'Discussion', problem_solution: 'Problem & solution', advantages: 'Advantages & disadvantages', two_part: 'Two-part question' };
 
   async function api(path, opts) {
     opts = opts || {};
@@ -70,7 +70,6 @@
 
   /* ---------------- apps (existing IELTS tools) ---------------- */
   var APPS = [
-    { slug: 'ielts-studio', path: '/a/ielts-studio/index.html', name: 'IF IELTS Studio', tag: 'Practise · four skills', desc: 'Practise the four skills: listenings by topic, full reading tests, writing tasks with models, and speaking questions.' },
     { slug: 'ielts-vocabulary', path: '/app/?embed=1#/course/cvi-ielts', name: 'Cambridge Vocabulary for IELTS', tag: 'Study · vocabulary course', desc: 'The coursebook unit by unit: words, a reading, a listening, speaking and a unit check, plus 5 mock tests.' },
     { slug: 'if-english-ielts', path: '/a/if-english/courses/IELTS/index.html', name: 'IELTS Grammar & Games', tag: 'Grammar · games', desc: '12 grammar topics with rule sheets and quizzes, and team word games: Alias, Charades and Taboo.' },
     { slug: 'band9-lexis', path: '/a/band9-lexis/index.html', name: 'Band 9 Lexis', tag: 'Daily words · Band 7+', desc: 'Ten minutes a day of higher-level vocabulary for writing and speaking.' },
@@ -227,7 +226,7 @@
     var best = bestByTask(), list = BANK[tab];
     view.innerHTML = '<section class="hero"><div class="eyebrow">Writing · AI marked</div><h1>Writing practice</h1>' +
       '<p class="lead">Choose a task. While you write, a live band estimate updates each time you pause; submit for a full report with corrections and a model answer.</p>' +
-      '<div class="row" style="margin-top:16px"><a class="btn gold" href="#/mock">Take a full mock test (60 min)</a><a class="btn ghost" href="#/app/ielts-studio">Model answers, language bank and more charts: IELTS Studio</a></div></section>' +
+      '<div class="row" style="margin-top:16px"><a class="btn gold" href="#/mock">Take a full mock test (60 min)</a><a class="btn ghost" href="/app/ielts/">IELTS lessons in the IF IELTS app</a></div></section>' +
       '<div class="filters" role="group"><button data-t="task1" aria-pressed="' + (tab === 'task1') + '">Task 1 · Charts (' + BANK.task1.length + ')</button><button data-t="task2" aria-pressed="' + (tab === 'task2') + '">Task 2 · Essays (' + BANK.task2.length + ')</button></div>' +
       '<div class="task-list">' + list.map(function (t) {
         return '<a class="task" href="#/write/' + t.id + '"><div><span class="id">' + t.id + ' · ' + esc(KIND[t.kind] || t.kind) + '</span><b>' + esc(t.title) + '</b><span class="k">' + (tab === 'task1' ? '20 min · 150+ words' : '40 min · 250+ words') + '</span></div>' +
@@ -284,7 +283,12 @@
   function qPanel(t) {
     var p = partOf(t.id), extra = '';
     if (p === 1) extra = IELTSChart(t);
-    return '<div class="eyebrow">' + (p === 1 ? 'Writing Task 1' : 'Writing Task 2') + ' · ' + esc(KIND[t.kind] || '') + '</div><h3 style="margin:6px 0 10px">' + esc(t.title) + '</h3><p class="q">' + esc(t.prompt) + '</p>' + extra;
+    // planning help (from the former IELTS Studio, 4 Dec 2026): a plan, ideas and useful phrases for Task 2, key features for Task 1
+    var ul = function (l) { return '<ul class="list" style="margin:6px 0 0">' + l.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'; };
+    var help = '';
+    if (p === 2 && (t.plan || t.ideas || t.phrases)) help = '<details class="model"><summary>Plan, ideas and useful phrases</summary><div>' + (t.plan ? '<b>Plan</b>' + ul(t.plan) : '') + (t.ideas ? '<b style="display:block;margin-top:10px">Ideas</b>' + ul(t.ideas) : '') + (t.phrases ? '<b style="display:block;margin-top:10px">Useful phrases</b>' + ul(t.phrases) : '') + '</div></details>';
+    if (p === 1 && t.features && t.features.length) help = '<details class="model"><summary>Key features to report</summary><div>' + ul(t.features) + '</div></details>';
+    return '<div class="eyebrow">' + (p === 1 ? 'Writing Task 1' : 'Writing Task 2') + ' · ' + esc(KIND[t.kind] || '') + '</div><h3 style="margin:6px 0 10px">' + esc(t.title) + '</h3><p class="q">' + esc(t.prompt) + '</p>' + extra + help;
   }
 
   function membersBox(where) {

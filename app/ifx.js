@@ -270,7 +270,9 @@
   function appHero(title, lead, list) {
     var best = null; list.forEach(function (c) { var s = courseStats(c), nx = nextLesson(c); if (nx && s.d && (!best || s.d > best.s.d)) best = { c: c, s: s, nx: nx }; });
     if (!best) { var P = mine().map(planOf).filter(function (p) { return p.course && list.indexOf(p.course) >= 0; })[0], c0 = (P && P.course) || list[0]; if (c0 && nextLesson(c0)) best = { c: c0, s: courseStats(c0), nx: nextLesson(c0) }; }
-    return '<div class="page-h"><div><p class="h-eyebrow">IF ACADEMY</p><h1>' + esc(title) + '</h1><p>' + esc(lead) + '</p></div></div>' +
+    var ik = { ge: 'english', be: 'business', ielts: 'ielts', lang: 'lingo' }[APP] || 'app', bs = best ? courseStats(best.c) : null;
+    var al = [S.streak ? '🔥 ' + S.streak + '-day streak' : '🔥 Start a streak', S.today && S.today.xp ? '⚡ +' + S.today.xp + ' XP today' : (S.xp ? '⚡ ' + S.xp + ' XP' : ''), bs && bs.d ? '📘 ' + bs.d + '/' + bs.n + ' lessons' : ''];
+    return '<div class="page-h"><div><p class="h-eyebrow">IF ACADEMY</p><h1>' + esc(title) + '</h1><p>' + esc(lead) + '</p></div>' + (window.IFAppIcon ? '<div style="padding:10px 18px 14px 0">' + IFAppIcon.html(ik, al, 110) + '</div>' : '') + '</div>' +
       (best ? '<div class="hello"><div class="plan"><p class="h-eyebrow" style="color:var(--gold2)">' + esc(best.c.title) + '</p><h2>' + esc(best.nx.l.title) + '</h2><p>' + best.s.d + ' / ' + best.s.n + ' lessons</p><a class="btn gold" href="#/course/' + best.c.id + '">' + (best.s.d ? t('cont') : t('start')) + ' →</a><div class="lvbar"><div class="bar"><i style="width:' + best.s.p + '%"></i></div></div></div></div>' : '');
   }
   var BE_TASKS = [
@@ -337,11 +339,11 @@
   /* The student's account card and band ladder (lowest → 9.0) from the IELTS Centre, with the way into the full mock exams (3 Dec 2026). */
   function ieltsBand() {
     var box = $('#ielts-band'); if (!box || !ME || !ME.profile) return;
-    var load = window.IFLadder ? Promise.resolve() : new Promise(function (ok) { var sc = document.createElement('script'); sc.src = '/a/ielts/ladder.js?v=3'; sc.onload = ok; sc.onerror = ok; document.head.appendChild(sc); });
+    var load = window.IFLadder ? Promise.resolve() : new Promise(function (ok) { var sc = document.createElement('script'); sc.src = '/a/ielts/ladder.js?v=6'; sc.onload = ok; sc.onerror = ok; document.head.appendChild(sc); });
     Promise.all([load, fetch('/api/ielts/me', { credentials: 'same-origin', headers: hdrs() }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })]).then(function (r) {
       var d = r[1], box2 = $('#ielts-band'); if (!box2 || !window.IFLadder) return;
       var p = (d && d.profile) || {}, cta = '<div class="ifl-cta"><a class="btn gold" href="/a/ielts/#/exam">Full mock exam · 4 skills</a><a class="btn ghost" href="/a/ielts/#/progress">Set my target</a></div>';
-      box2.innerHTML = IFLadder.html(IFLadder.compute(d ? d.attempts : [], p), { name: p.name || ME.profile.name || '', email: (d && d.user && d.user.email) || '', access: ME.access === 'free' ? 'Free account' : 'Full access', cta: cta });
+      box2.innerHTML = IFLadder.html(IFLadder.compute(d ? d.attempts : [], p), { icon: 'ielts', name: p.name || ME.profile.name || '', email: (d && d.user && d.user.email) || '', access: ME.access === 'free' ? 'Free account' : 'Full access', cta: cta });
     });
   }
   function ieltsSlides() {
