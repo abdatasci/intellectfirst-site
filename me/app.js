@@ -215,7 +215,7 @@
     var lv = $('[data-nav=live]'); if (lv) { lv.hidden = !role(); lv.href = staff() ? '/live/host/' : '/live/'; }
   }
   function setNav(k) { document.querySelectorAll('.nav a').forEach(function (a) { a.classList.toggle('on', a.dataset.nav === k); }); var mo = document.getElementById('navMore'); if (mo) { mo.open = false; mo.classList.toggle('on', !!mo.querySelector('a.on')); } }
-  var BOOK_NAMES = { 'b-yl-starters': 'IF Young Learners: Starters', 'b-yl-movers': 'IF Young Learners: Movers', 'b-yl-flyers': 'IF Young Learners: Flyers', 'b-ff': 'Family and Friends (Oxford)', 'b-yl': 'Fun for Starters / Movers (Cambridge)', 'b-ef-a0': 'English File Beginner (A0)', 'b-ef-b1p': 'English File Intermediate Plus (B1+)', 'b-ef-c1p': 'English File Advanced Plus (C1+)', 'b-flyers': 'A2 Flyers (Fun for Flyers)', 'b-pet': 'B1 Preliminary (PET)', 'b-ket': 'A2 Key (KET)', 'b-gold-b2': 'Gold Experience B2', 'b-teens-b1': 'IF Teens B1 (13–15)',
+  var BOOK_NAMES = { 'b-yl-starters': 'IF Young Learners: Starters', 'b-yl-movers': 'IF Young Learners: Movers', 'b-yl-flyers': 'IF Young Learners: Flyers', 'b-ff': 'Family and Friends (Oxford)', 'b-ff1': 'Family and Friends 1 (Oxford)', 'b-ff2': 'Family and Friends 2 (Oxford)', 'b-yl': 'Fun for Starters / Movers (Cambridge)', 'b-ef-a0': 'English File Beginner (A0)', 'b-ef-b1p': 'English File Intermediate Plus (B1+)', 'b-ef-c1p': 'English File Advanced Plus (C1+)', 'b-flyers': 'A2 Flyers (Fun for Flyers)', 'b-pet': 'B1 Preliminary (PET)', 'b-ket': 'A2 Key (KET)', 'b-gold-b2': 'Gold Experience B2', 'b-teens-b1': 'IF Teens B1 (13–15)',
     'b-speak-a2b1': 'IF Speak A2–B1', 'b-conv-b2': 'IF Conversation B2 · new', 'b-eslb-a1': 'IF Conversation A1', 'b-eslb-a2': 'IF Conversation A2', 'b-eslb-a2b1-biz': 'IF Conversation A2–B1 Business', 'b-eslb-b1': 'IF Conversation B1', 'b-eslb-b1b2-teen': 'IF Conversation B1–B2 Teens',
     'b-eslb-b2': 'IF Conversation B2 · old slides', 'b-eslb-b2c1': 'IF Conversation B2–C1', 'b-eslb-c1': 'IF Conversation C1', 'b-eslb-c1c2': 'IF Conversation C1–C2' };
   function bookOf(id) { return ((ME && ME.books) || []).filter(function (b) { return b.id === id; })[0] || (BOOK_NAMES[id] ? { id: id, title: BOOK_NAMES[id] } : /^b-(ge|ef|teens)-[a-c][0-2]$/.test(id || '') ? { id: id, title: { ge: 'IF General English ', ef: 'English File ', teens: 'IF Teens ' }[id.split('-')[1]] + id.split('-')[2].toUpperCase() } : undefined); }
@@ -1168,8 +1168,8 @@
        the app as well). Young learners: Family and Friends, Fun for Starters/Movers/Flyers or IF Young Learners. */
     var bookPick = function (c, cur) {
       var t = String(c.label || '').toLowerCase(), yl = (t.match(/starters|movers|flyers/) || [''])[0], list;
-      if (yl) list = ['b-yl-' + yl, 'b-ff', yl === 'flyers' ? 'b-flyers' : 'b-yl'];
-      else list = Object.keys(byBook).filter(function (b) { return !/^b-(yl-|ff$)/.test(b); });
+      if (yl) list = ['b-yl-' + yl, yl === 'starters' ? 'b-ff1' : yl === 'movers' ? 'b-ff2' : 'b-ff', yl === 'flyers' ? 'b-flyers' : 'b-yl'];
+      else list = Object.keys(byBook).filter(function (b) { return !/^b-(yl-|ff\d*$)/.test(b); });
       if (cur && list.indexOf(cur) < 0) list.unshift(cur);
       return '<label class="dd" style="margin-left:auto"><span>Book</span><select data-bookfor="' + esc(c.id) + '">' + (cur ? '' : '<option value="">— choose —</option>') +
         list.map(function (b) { return '<option value="' + esc(b) + '"' + (b === cur ? ' selected' : '') + '>' + esc(bname(b)) + (byBook[b] ? '' : ' (no slides yet)') + '</option>'; }).join('') + '</select></label>';
