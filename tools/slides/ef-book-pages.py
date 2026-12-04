@@ -93,6 +93,10 @@ def part2(dd, n):
         im = read_slide(dd, i).convert('L'); w, h = im.size
         t = pytesseract.image_to_string(im.crop((int(w * .22), int(h * .3), int(w * .75), int(h * .5))), config='--psm 6')
         if re.search(r'\bbooks?\s+open', t, re.I): return i
+    for i in range(2, min(n, 40) + 1):   # Advanced decks: no divider, the Part 2 slides carry "PART 2 · OPEN THE BOOK" on top
+        im = read_slide(dd, i).convert('L'); w, h = im.size
+        t = pytesseract.image_to_string(im.crop((0, 0, w, int(h * .16))), config='--psm 6')
+        if re.search(r'open\s+the\s+book', t, re.I): return i - 1
     return None
 
 def files_of(dd):
