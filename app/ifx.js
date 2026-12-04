@@ -214,15 +214,23 @@
       } catch (e) {}
     });
   }
-  /* IF Lingo (Russian and Kazakh courses): the voice follows the language of the text. English stays en-GB; Cyrillic text
-     is read in the language of the open course (course.lang), or in Kazakh when it has Kazakh-only letters, else Russian. */
+  /* IF Lingo: the voice follows the language of the text. Chinese characters and Arabic script are read in the open course's
+     variety (zh-CN / zh-TW, ar-SA / ar-EG); Cyrillic in the course language, or Kazakh when it has Kazakh-only letters; Latin
+     text in a Spanish course is Spanish unless it reads as English (meanings, instructions). Everything else: en-GB. */
+  function courseLang() { var m = /^#\/(?:lesson|course|words|set)\/([^/]+)/.exec(location.hash), c = m && BY[m[1]]; return (c && c.lang) || ''; }
+  var EN_WORDS = /\b(the|is|are|you|what|this|that|my|your|it|of|to|do|does|have|has|with|and|she|they|we|was|where|how|please|thank|hello|who|which|I'm|it's)\b/i;
   function langOf(text) {
-    if (!/[\u0400-\u04FF]/.test(text || '')) return 'en-GB';
-    if (/[әғқңөұүһіӘҒҚҢӨҰҮҺІ]/.test(text)) return 'kk-KZ';
-    var m = /^#\/(?:lesson|course|words|set)\/([^/]+)/.exec(location.hash), c = m && BY[m[1]];
-    return (c && c.lang) || 'ru-RU';
+    text = text || ''; var cl = courseLang();
+    if (/[\u3400-\u9FFF]/.test(text)) return /^zh/.test(cl) ? cl : 'zh-CN';
+    if (/[\u0600-\u06FF]/.test(text)) return /^ar/.test(cl) ? cl : 'ar-SA';
+    if (/[\u0400-\u04FF]/.test(text)) {
+      if (/[әғқңөұүһіӘҒҚҢӨҰҮҺІ]/.test(text)) return 'kk-KZ';
+      return /^(ru|kk)/.test(cl) ? cl : 'ru-RU';
+    }
+    if (/^es/.test(cl) && /[a-záéíóúñü]/i.test(text) && (/[áéíóúñü¿¡]/i.test(text) || !EN_WORDS.test(text))) return cl;
+    return 'en-GB';
   }
-  function say(text) { try { var u = new SpeechSynthesisUtterance(text), lg = langOf(text); u.lang = lg; u.rate = lg === 'en-GB' ? .92 : .85; var v = speechSynthesis.getVoices().filter(function (x) { return lg === 'en-GB' ? /^en-(GB|US)/.test(x.lang) : x.lang.replace('_', '-').toLowerCase().indexOf(lg.slice(0, 2)) === 0; }); if (v.length) u.voice = v.find(function (x) { return /Google|Natural|Daniel|Samantha/.test(x.name); }) || v[0]; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {} }
+  function say(text) { try { var u = new SpeechSynthesisUtterance(text), lg = langOf(text); u.lang = lg; u.rate = lg === 'en-GB' ? .92 : .85; var v = speechSynthesis.getVoices().filter(function (x) { return lg === 'en-GB' ? /^en-(GB|US)/.test(x.lang) : x.lang.replace('_', '-').toLowerCase().indexOf(lg.slice(0, 2)) === 0; }), ex = v.filter(function (x) { return x.lang.replace('_', '-').toLowerCase() === lg.toLowerCase(); }); if (ex.length) v = ex; if (v.length) u.voice = v.find(function (x) { return /Google|Natural|Daniel|Samantha/.test(x.name); }) || v[0]; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {} }
   var AC; function beep(ok) { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); var o = AC.createOscillator(), g = AC.createGain(); o.connect(g); g.connect(AC.destination); var n = AC.currentTime; if (ok) { o.frequency.setValueAtTime(660, n); o.frequency.setValueAtTime(880, n + .09); } else { o.type = 'square'; o.frequency.setValueAtTime(220, n); o.frequency.setValueAtTime(180, n + .1); } g.gain.setValueAtTime(.08, n); g.gain.exponentialRampToValueAtTime(.001, n + .28); o.start(n); o.stop(n + .3); } catch (e) {} }
   function photo(id, alt) {
     if (!id) return '';
@@ -287,10 +295,14 @@
     setNav('home');
     var list = appCourses().filter(function (c) { return !ownLocked(c); }), h = '';
     if (APP === 'lang') {
-      var LG = [['ru-RU', '🇷🇺 Russian', 'Русский язык'], ['kk-KZ', '🇰🇿 Kazakh', 'Қазақ тілі']];
-      h = appHero('IF Lingo', 'Russian and Kazakh from zero. Every word has its sound, its meaning in English and an example; grammar is explained in English.', list) +
+      var LG = [['ru-RU', '🇷🇺 Russian', 'Русский язык'], ['kk-KZ', '🇰🇿 Kazakh', 'Қазақ тілі'],
+        ['zh-CN', '🀄 Mandarin Chinese · Simplified', '中文 · 简体字 (mainland China, Singapore) · HSK 3.0'], ['zh-TW', '🀄 Mandarin Chinese · Traditional', '中文 · 繁體字 (Taiwan, Hong Kong) · HSK 3.0 / TOCFL'],
+        ['es-ES', '🇪🇸 Spanish · Spain', 'Español de España · CEFR (Instituto Cervantes)'], ['es-MX', '🌎 Spanish · Latin America', 'Español de América Latina · CEFR (Instituto Cervantes)'],
+        ['ar-SA', '🌙 Arabic · Modern Standard', 'العربية الفصحى · CEFR'], ['ar-EG', '🇪🇬 Arabic · Egyptian', 'العامية المصرية · spoken Arabic']];
+      h = appHero('IF Lingo', 'Russian, Kazakh, Mandarin Chinese, Spanish and Arabic from zero. Every word has its sound, its meaning in English and an example; grammar is explained in English.', list) +
         LG.map(function (g) { var cs = list.filter(function (c) { return c.lang === g[0]; }); return cs.length ? '<div class="sec"><h2>' + g[1] + '</h2><p class="sec-d">' + g[2] + '</p></div><div class="grid">' + cs.map(courseCard).join('') + '</div>' : ''; }).join('') +
-        '<p class="note" style="margin-top:18px">🔊 The voice is your device\'s own Russian or Kazakh voice. If a word is silent, add that language in your phone\'s text-to-speech settings. Read the pronunciation line under each word.</p>';
+        '<p class="note" style="margin-top:18px">🔊 The voice is your device\'s own voice for that language (Russian, Kazakh, Chinese, Spanish or Arabic). If a word is silent, add that language in your phone\'s text-to-speech settings. Read the pronunciation line under each word: pinyin with tones for Chinese, a Latin spelling for Arabic.</p>' +
+        '<p class="note">🌍 Live online lessons in Chinese, Spanish and Arabic, and the teachers’ guide: <a href="/languages/">IF World Languages</a>.</p>';
     } else if (APP === 'ge') {
       var myLv = (S.cls || []).filter(function (k) { return /^ge:/.test(k); }).map(function (k) { return 'ge-' + k.slice(3).toLowerCase(); }), ai = list.filter(function (c) { return /^ge-/.test(c.id); }).sort(function (a, b) { return (myLv.indexOf(b.id) >= 0) - (myLv.indexOf(a.id) >= 0); }), bookOfMine = mine().filter(function (k) { return /^book:/.test(k); }).map(function (k) { return k.slice(5); });
       var ef = list.filter(function (c) { return c.ef || c.book; }).sort(function (a, b) { return (bookOfMine.indexOf(b.id) >= 0) - (bookOfMine.indexOf(a.id) >= 0); });
@@ -1046,7 +1058,7 @@
     if (ownLocked(c)) return ownWall(c);
     if (c.ef) return vEfCourse(c);
     var s = courseStats(c), nx = nextLesson(c), a = access();
-    var html = '<div class="course-head"><span class="ic">' + c.icon + '</span><div class="grow"><p class="h-eyebrow">' + esc(c.level) + ' · ' + esc(c.track === 'exam' ? 'Exam' : c.track === 'business' ? 'Business English' : c.track === 'kids' ? 'Young learners' : 'General English') + '</p><h1 style="font-size:28px">' + esc(c.title) + '</h1><p style="margin:4px 0 8px;color:var(--soft)">' + esc(c.blurb) + '</p><div class="bar" style="height:12px"><i style="width:' + s.p + '%"></i></div><p style="margin:6px 0 0;font-size:13.5px;color:var(--soft)">' + s.d + ' / ' + s.n + ' lessons · ' + s.p + '%' + (c.next ? ' · then: ' + esc(c.next) : '') + '</p></div></div>';
+    var html = '<div class="course-head"><span class="ic">' + c.icon + '</span><div class="grow"><p class="h-eyebrow">' + esc(c.level) + ' · ' + esc(c.track === 'exam' ? 'Exam' : c.track === 'business' ? 'Business English' : c.track === 'lang' ? 'IF Lingo' : c.track === 'kids' ? 'Young learners' : 'General English') + '</p><h1 style="font-size:28px">' + esc(c.title) + '</h1><p style="margin:4px 0 8px;color:var(--soft)">' + esc(c.blurb) + '</p><div class="bar" style="height:12px"><i style="width:' + s.p + '%"></i></div><p style="margin:6px 0 0;font-size:13.5px;color:var(--soft)">' + s.d + ' / ' + s.n + ' lessons · ' + s.p + '%' + (c.next ? ' · then: ' + esc(c.next) : '') + '</p></div></div>';
     var sd = window.IFStd && IFStd.course(c.id);
     if (/^(teens-a2|ge-(a1|a2|b1|b2|c1|c2))$/.test(c.id)) html += '<p style="margin:4px 0 14px;display:flex;gap:8px;flex-wrap:wrap"><a class="btn ghost" href="/a/coursebook/?c=' + c.id + '">📘 Coursebook (online · print)</a><a class="btn ghost" href="/a/block-quest/?course=' + c.id + '">⛏️ Block Quest</a></p>';
     if (sd) html += '<div class="std"><div class="std-l"><b>' + esc(sd.level) + '</b><span>Standard</span></div><div class="grow"><p class="std-ref">📐 Referenced to the ' + esc(sd.ref) + '</p><p>' + esc(sd.desc) + '</p><div class="std-m">' + sd.modes.map(function (m) { return '<span>' + esc(m) + '</span>'; }).join('') + '</div></div></div>';
@@ -1278,7 +1290,12 @@
     drawEx(it.e);
   }
   /* a text split into sentences, so "Listen" can highlight each sentence while it is read aloud */
-  var parasS = function (s) { var n = 0; return String(s).split(/\n\s*\n/).map(function (p) { return '<p>' + (p.replace(/\n/g, ' ').match(/[^.!?]+[.!?]+["”’)]*\s*|[^.!?]+$/g) || [p]).map(function (x) { return '<span class="rs" data-s="' + (n++) + '">' + esc(x) + '</span>'; }).join('') + '</p>'; }).join(''); };
+  /* IF Lingo readings: a Chinese or Arabic line followed by its pinyin / Latin line shows the romanization under it, left to right */
+  var NONLAT = /[\u3400-\u9FFF\u0600-\u06FF]/;
+  var parasS = function (s) { var n = 0; return String(s).split(/\n\s*\n/).map(function (p) {
+    var ln = p.split('\n'), rom = '';
+    if (ln.length === 2 && NONLAT.test(ln[0]) && !NONLAT.test(ln[1])) { p = ln[0]; rom = '<span class="rom" dir="ltr">' + esc(ln[1]) + '</span>'; }
+    return '<p' + (/^\s*\(/.test(p) ? ' class="gl"' : '') + '>' + (p.replace(/\n/g, ' ').match(/[^.!?。！？؟]+[.!?。！？؟]+["”’)」]*\s*|[^.!?。！？؟]+$/g) || [p]).map(function (x) { return '<span class="rs" data-s="' + (n++) + '">' + esc(x) + '</span>'; }).join('') + rom + '</p>'; }).join(''); };
   function readAloud(root, btn) {
     var on = false, tok = 0, spans = $$('.rs', root);
     var clear = function () { spans.forEach(function (x) { x.classList.remove('on'); }); };
