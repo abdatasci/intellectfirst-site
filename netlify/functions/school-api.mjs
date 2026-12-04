@@ -13,7 +13,7 @@ import { refreshSession } from '../lib/refresh.mjs';   // never deletes the sign
 import { roleForCode, isStaff, lockKeysFromCode, verifyLockKeys, isPrivateCode } from '../lib/codes.mjs';
 import { listReceipts, decideReceipt, receiptFile, cashInfo, cashClaim } from '../lib/receipts.mjs';
 import { kaspiInfo, createInvoice } from '../lib/kaspi.mjs';
-import { publicFeedback, mine as myFeedback, submit as submitFeedback, removeMine as removeFeedback, decide as decideFeedback, loadFeedback } from '../lib/feedback.mjs';
+import { publicFeedback, mine as myFeedback, submit as submitFeedback, removeMine as removeFeedback, decide as decideFeedback, loadFeedback, publicResults, loadResults, editResult } from '../lib/feedback.mjs';
 import { loadHomework, addHomework, removeHomework, forClasses, clean as cleanHw, hwText, setCheck, forStudent } from '../lib/homework.mjs';
 import { getLinks, tgSend, tgToken, addNote, uidsByStudent, inClass, loadChanges, saveChanges, hidePrivate } from '../lib/bot-core.mjs';
 import { waReady, waSend, waNumber } from '../lib/whatsapp.mjs';
@@ -445,7 +445,7 @@ export default async (req) => {
   }
 
   // student feedback approved by the director (homepage)
-  if (path === 'feedback/public' && method === 'GET') return Response.json({ feedback: await publicFeedback() }, { headers: { 'Cache-Control': 'public, max-age=120' } });
+  if (path === 'feedback/public' && method === 'GET') return Response.json({ feedback: await publicFeedback(), results: await publicResults() }, { headers: { 'Cache-Control': 'public, max-age=120' } });
   // classes for the registration form (names and times only)
   if (path === 'classes' && method === 'GET') {
     const cl = hidePrivate(await doc('classes'), null).filter(c => !c.left);   // closed classes are not offered at sign-up
@@ -1419,6 +1419,8 @@ export default async (req) => {
       await putProfile(b.uid, p);
       return json({ profile: p });
     }
+    if (path === 'admin/results' && method === 'GET') return json({ results: await loadResults() });
+    if (path === 'admin/results' && method === 'POST') { const r = await editResult(b); return r ? json({ result: r }) : fail(400, 'name-and-score'); }
     if (path === 'admin/feedback' && method === 'GET') return json({ feedback: (await loadFeedback()).slice().sort((x, y) => (y.editedAt || y.at).localeCompare(x.editedAt || x.at)) });
     const fbk = path.match(/^admin\/feedback\/([a-z0-9]+)$/);
     if (fbk && method === 'POST') { const r = await decideFeedback(fbk[1], b, profile.name); return r ? json({ feedback: r }) : fail(404, 'missing'); }

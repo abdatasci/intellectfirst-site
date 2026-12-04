@@ -3055,6 +3055,17 @@
     };
     view.innerHTML = head + '<div class="panel wide"><h2>Student feedback</h2><p class="sub">Students write feedback in their account (menu “Feedback”). Nothing appears on the homepage until you press “Show on website”.</p>' +
       '<div class="tabs2" style="margin:10px 0">' + [['pending', 'Waiting (' + n('pending') + ')'], ['shown', 'On the website (' + n('shown') + ')'], ['hidden', 'Hidden (' + n('hidden') + ')'], ['all', 'All (' + L.length + ')']].map(function (t) { return '<a href="#" data-f="' + t[0] + '" class="' + (f === t[0] ? 'on' : '') + '">' + t[1] + '</a>'; }).join('') + '</div><div id="fbl"></div></div>';
+    view.insertAdjacentHTML('beforeend', '<div class="panel wide" id="resp"><h2>Exam results on the website</h2><p class="sub">Add a result only with the student’s permission. First name only, e.g. Anzhelika · IELTS · 7.5.</p><div id="resl"><span class="spin"></span></div><div class="row" style="margin-top:10px"><button class="btn sm" id="resadd">+ Add a result</button></div></div>');
+    var resDraw = async function () {
+      var R = []; try { R = (await api('admin/results')).results || []; } catch (e) { $('#resl').innerHTML = '<div class="empty">Could not load results.</div>'; return; }
+      $('#resl').innerHTML = R.length ? R.map(function (r) { return '<div class="fb-admin" data-id="' + r.id + '"><div class="fb-top"><b>' + esc(r.name) + '</b> · ' + esc(r.exam) + ' <b>' + esc(r.score) + '</b> <button class="btn ghost sm" data-rdel style="color:#b42318;margin-left:auto">Remove</button></div></div>'; }).join('') : '<div class="empty">No results on the website yet.</div>';
+      view.querySelectorAll('[data-rdel]').forEach(function (b) { b.onclick = async function () { if (!(await ask('Remove this result from the website?'))) return; try { await api('admin/results', { method: 'POST', body: { id: b.closest('.fb-admin').dataset.id, delete: true } }); toast('Removed.'); resDraw(); } catch (e) { toast('Could not save.'); } }; });
+    };
+    $('#resadd').onclick = async function () {
+      var nm = window.prompt('First name shown on the website'); if (!nm) return; var ex = window.prompt('Exam', 'IELTS'); if (ex == null) return; var sc = window.prompt('Score or band, e.g. 7.5'); if (!sc) return;
+      try { await api('admin/results', { method: 'POST', body: { name: nm, exam: ex, score: sc } }); toast('Now on the website.'); resDraw(); } catch (e) { toast('Could not save.'); }
+    };
+    resDraw();
     view.querySelectorAll('[data-f]').forEach(function (a) { a.onclick = function (e) { e.preventDefault(); aFeedback.f = f = a.dataset.f; view.querySelectorAll('[data-f]').forEach(function (b) { b.classList.toggle('on', b === a); }); draw(); }; });
     draw();
   }
