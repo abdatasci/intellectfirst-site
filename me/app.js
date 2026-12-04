@@ -50,7 +50,7 @@
   // main goal → the apps that fit it (lock = part of full access)
   var GOALS = [
     ['General English', [['IF App vocabulary', '/app/#/vocab', 1], ['IF Skill Games', '/a/skill-games/'], ['Grammar Game Centre', '/a/grammar-game-centre/'], ['Grammar in Use Quest', '/a/grammar-in-use-quest/'], ['Test Centres A1–C1', '/a/ef-b1-tests/', 1], ['AI practice', '/live/'], ['AI tests', '/tests/']]],
-    ['IELTS', [['IELTS Centre (AI marking)', '/a/ielts/', 1], ['IELTS Speaking Lab', '/a/ielts-speaking/'], ['IF IELTS Studio', '/a/ielts-studio/'], ['Band 9 Lexis', '/a/band9-lexis/'], ['AI tests', '/tests/']]],
+    ['IELTS', [['IELTS Centre (AI marking)', '/a/ielts/', 1], ['IELTS Speaking Lab', '/a/ielts-speaking/'], ['Band 9 Lexis', '/a/band9-lexis/'], ['AI tests', '/tests/']]],
     ['Cambridge exams (KET, PET, Flyers)', [['KET Quest', '/a/ket-quest/'], ['KET Booster Arcade', '/a/ket-booster/'], ['PET Quest', '/a/pet-quest/'], ['PET Arcade', '/a/pet-arcade/'], ['Flyers Arcade', '/a/flyers-arcade/'], ['IF Kids Quest', '/a/kids-quest/'], ['PET Test Centre', '/a/pet-tests/', 1], ['Young Learners tests', '/a/yl-tests/', 1]]],
     ['English for children', [['IF Kids Quest (story game)', '/a/kids-quest/'], ['IF Kids English', '/a/kids-english/'], ['Young Learners Centre', '/a/young-learners/'], ['Flyers Arcade', '/a/flyers-arcade/'], ['Young Learners tests', '/a/yl-tests/', 1]]],
     ['Business English', [['IF App vocabulary', '/app/#/vocab', 1], ['IF Skill Games', '/a/skill-games/'], ['AI tests', '/tests/'], ['AI practice', '/live/']]],
@@ -934,12 +934,30 @@
     setNav('classes'); if (!staff()) return go('#/');
     view.innerHTML = '<p style="margin-top:30px"><span class="spin"></span></p>';
     var d = await api('teach/classes');
-    view.innerHTML = '<section class="hero" style="padding-bottom:10px"><div class="eyebrow">' + (role() === 'admin' ? 'All classes' : 'Teacher') + '</div><h1>My classes</h1><div class="row" style="margin-top:12px"><button class="btn sm" id="exp">Export test results (Excel)</button></div></section>' +
-      (d.classes.length ? '<div class="grid">' + d.classes.map(function (c) {
-        var b = bookOf(c.bookId), t = teacherOf(c.teacherId);
-        return '<a class="card" href="#/class/' + c.id + '"><span class="tag">' + esc(c.room || '') + ' · ' + c.count + ' students</span><h3>' + esc(c.label) + '</h3><p>' + esc(c.schedule || '') + '</p><p>' + (t ? esc(t.name) : '') + (b ? ' · ' + esc(b.title) : '') + '</p><span class="go">Open →</span></a>';
-      }).join('') + '</div>' : '<div class="empty">No classes linked to your account yet.</div>');
+    view.innerHTML = '<section class="hero" style="padding-bottom:10px"><div class="eyebrow">' + (role() === 'admin' ? 'All classes · ' + d.classes.length : 'Teacher') + '</div><h1>' + (role() === 'admin' ? 'Classes' : 'My classes') + '</h1><div class="row" style="margin-top:12px"><button class="btn sm" id="exp">Export test results (Excel)</button></div></section>' +
+      // 3D square class blocks (director, 4 Dec 2026): one tile per class, coloured by room, tilting gently on hover
+      // the director sees every class: his own first, then each teacher's classes (4 Dec 2026)
+      (function () {
+        if (!d.classes.length) return '<div class="empty">No classes linked to your account yet.</div>';
+        var tile = function (c) {
+        var b = bookOf(c.bookId), t = teacherOf(c.teacherId), rm = String(c.room || ''), tone = /hub/i.test(rm) ? 'hub' : /lab/i.test(rm) ? 'lab' : /studio/i.test(rm) ? 'studio' : c.online ? 'online' : 'other';
+        return '<a class="cls-tile t-' + tone + '" href="#/class/' + c.id + '" aria-label="' + esc(c.label + ', ' + c.count + ' students') + '"><span class="cls-face"><span class="cls-top"><span class="cls-room">' + esc(rm || (c.online ? 'Online' : 'Class')) + '</span><span class="cls-n" title="Students">' + c.count + '</span></span>' +
+          '<b class="cls-name">' + esc(c.label) + '</b><span class="cls-when">' + esc(c.schedule || 'No timetable yet') + '</span><span class="cls-foot">' + (t ? esc(t.name) : '') + (b ? '<br><small>' + esc(b.title) + '</small>' : '') + '</span></span></a>';
+      };
+        var mine = (ME && ME.profile && ME.profile.teacherId) || '', groups = {}, order = [];
+        d.classes.forEach(function (c) { var k = c.teacherId || ''; if (!groups[k]) { groups[k] = []; order.push(k); } groups[k].push(c); });
+        if (role() !== 'admin' || order.length < 2) return '<div class="cls3d">' + d.classes.map(tile).join('') + '</div>';
+        order.sort(function (x, y) { return (x === mine ? -1 : y === mine ? 1 : 0) || (x ? 0 : 1) - (y ? 0 : 1) || groups[y].length - groups[x].length; });
+        return order.map(function (k) {
+          var t = teacherOf(k), h = k === mine ? 'My classes' : t ? esc(t.name) + '\u2019s classes' : 'No teacher assigned';
+          return '<h2 class="cls-h">' + h + ' <small>' + groups[k].length + '</small></h2><div class="cls3d">' + groups[k].map(tile).join('') + '</div>';
+        }).join('');
+      })();
     $('#exp').onclick = function () { exportDialog('', d.classes); };
+    view.querySelectorAll('.cls-tile').forEach(function (el) {
+      el.addEventListener('pointermove', function (e) { var r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; el.style.setProperty('--ry', (x * 14) + 'deg'); el.style.setProperty('--rx', (-y * 14) + 'deg'); });
+      el.addEventListener('pointerleave', function () { el.style.setProperty('--ry', '0deg'); el.style.setProperty('--rx', '0deg'); });
+    });
   }
   function studentCard(v) {
     var s = v.record, p = v.profile, i = v.ielts || {}, w = i.writing, sp = i.speaking;

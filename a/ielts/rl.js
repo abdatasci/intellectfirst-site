@@ -9,7 +9,7 @@
   var view = $('#view');
   var R = null, L = null, SPK = null, stop = [];
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  function setNav(k) { $$('.nav a').forEach(function (a) { a.classList.toggle('on', a.dataset.nav === k); }); }
+  function setNav(k) { if (window.IFNAV) return window.IFNAV(); $$('.nav a').forEach(function (a) { a.classList.toggle('on', a.dataset.nav === k); }); }
   function go(h) { location.hash = h; }
   function lsGet(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
   function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
@@ -68,11 +68,12 @@
   function groupHTML(g, ans, reveal) {
     var h = '<div class="rl-group"><p class="rl-head"><b>Questions ' + g.from + '–' + g.to + '</b></p><p class="rl-instr">' + esc(g.instr) + '</p>';
     if (g.title) h += '<p class="rl-title">' + esc(g.title) + '</p>';
+    if (g.text) h += '<p class="rl-text" style="background:#f6f1e3;border-radius:12px;padding:12px 14px;line-height:1.6">' + esc(g.text) + '</p>';
     if (g.type === 'match') h += '<div class="rl-opts">' + g.options.map(function (o) { return '<div><b>' + esc(o[0]) + '</b> ' + esc(o[1]) + '</div>'; }).join('') + '</div>';
     g.items.forEach(function (it) {
       if (!Array.isArray(it)) { h += '<p class="rl-sub">' + esc(it.h) + '</p>'; return; }
       var n = it[0], v = ans[n] || '', mark = '';
-      if (reveal) { var ok = isRight(g, it, v); mark = '<span class="rl-mark ' + (ok ? 'ok' : 'no') + '">' + (ok ? '✓' : '✗ ' + esc(correctAns(g, it))) + '</span>'; }
+      if (reveal) { var ok = isRight(g, it, v); mark = '<span class="rl-mark ' + (ok ? 'ok' : 'no') + '">' + (ok ? '✓' : '✗ ' + esc(correctAns(g, it))) + '</span>' + (g.why && g.why[n] ? '<small class="rl-why" style="display:block;flex-basis:100%;color:#5b6b80;margin:4px 0 0 34px">💡 ' + esc(g.why[n]) + '</small>' : ''); }
       var dis = reveal ? ' disabled' : '';
       if (g.type === 'gap') {
         var parts = String(it[1]).split('___');
@@ -98,6 +99,16 @@
   }
   function score(groups, ans) { var s = 0, t = 0; itemsOf(groups).forEach(function (x) { t++; if (isRight(x.g, x.it, ans[x.n])) s++; }); return { score: s, total: t }; }
   function answered(groups, ans) { return itemsOf(groups).filter(function (x) { return ans[x.n] != null && ans[x.n] !== ''; }).length; }
+  /* Interruption-safe tests (4 Dec 2026): a running Listening or Reading test is saved on this device after every answer
+     (answers, the test, when it ends). After a refresh or a lost connection it opens where it was: Reading with the time
+     that is really left (the clock does not stop), Listening from the start of the part that was playing. */
+  function runGet(k) { var r = lsGet('ielts.run.' + k); return r && r.v === 1 ? r : null; }
+  function runSet(k, r) { r.v = 1; r.saved = Date.now(); lsSet('ielts.run.' + k, r); }
+  function runClear(k) { try { localStorage.removeItem('ielts.run.' + k); } catch (e) {} }
+  /** In a full mock exam, a finished section shows no answers or score: everything comes in the final report. */
+  function examSubmittedHTML(skill, t, extra) {
+    return '<section class="hero"><div class="eyebrow">Full mock exam · section submitted</div><h1>' + skill + ' submitted</h1><p class="lead">Your answers to ' + esc(t.name) + ' are saved. Scores and answers for all four sections come together in the final report, after Speaking.</p>' + (extra || '') + '<p class="hint" style="margin-top:12px">Use the bar at the bottom of the screen to start the next section when you are ready.</p></section>';
+  }
   function fmt(sec) { sec = Math.max(0, Math.round(sec)); return Math.floor(sec / 60) + ':' + ('0' + sec % 60).slice(-2); }
   function timer(el, seconds, onEnd) {
     var end = Date.now() + seconds * 1000, t = setInterval(function () {
@@ -108,7 +119,7 @@
   }
   function passageHTML(p) { return '<h2 class="rl-ptitle">' + esc(p.title) + '</h2>' + p.paras.map(function (x) { return '<p class="rl-para"><b>' + esc(x[0]) + '</b> ' + esc(x[1]) + '</p>'; }).join(''); }
   function resultBox(s, band, extra) {
-    return '<div class="rl-result"><div><span>Score</span><b>' + s.score + ' / ' + s.total + '</b></div>' + (band != null ? '<div><span>IELTS band (approx.)</span><b>' + bandStr(band) + '</b></div>' : '') + (extra || '') + '</div>';
+    return '<div class="rl-result"><div><span>Score</span><b>' + s.score + ' / ' + s.total + '</b></div>' + (band != null ? '<div><span>Estimated band (answer key)</span><b>' + bandStr(band) + '</b></div>' : '') + (extra || '') + '</div>';
   }
 
   /* ---------- skill pages ---------- */
@@ -117,7 +128,7 @@
   async function vReading() {
     setNav('reading'); await loadR();
     view.innerHTML = '<section class="hero"><div class="eyebrow">Reading · Academic</div><h1>Reading</h1><p class="lead">Three passages, 40 questions, 60 minutes. Practise one passage at a time with instant marking, or sit a full timed mock test for a band score.</p></section>' +
-      '<section class="section"><div class="sec-head"><div><h2>Mock tests</h2><p>Exam conditions: 60 minutes, all three passages, scored out of 40.</p></div></div><div class="task-list">' +
+      '<section class="section"><div class="sec-head"><div><h2>Skill tests</h2><p>Exam conditions: 60 minutes, all three passages, scored out of 40.</p></div></div><div class="task-list">' +
       R.tests.map(function (t) { return '<a class="task" href="#/rmock/' + t.id + '"><div><span class="id">60 minutes · 40 questions</span><b>' + esc(t.name) + '</b><span class="k">' + t.passages.map(function (id) { return esc(passage(id).title); }).join(' · ') + '</span></div>' + bandBadge('rmock:' + t.id) + '</a>'; }).join('') + '</div></section>' +
       '<section class="section"><div class="sec-head"><div><h2>Practice</h2><p>One passage, no time pressure. Check your answers when you are ready.</p></div></div>' +
       R.tests.map(function (t) {
@@ -131,7 +142,7 @@
     setNav('listening'); await loadL();
     view.innerHTML = '<section class="hero"><div class="eyebrow">Listening · 4 parts</div><h1>Listening</h1><p class="lead">Four recordings, 40 questions, about 30 minutes, with British voices. Practise one part at a time (replay as often as you like, then read the transcript), or sit a full mock test where you hear everything once.</p>' +
       '<p class="hint">Use headphones. The first time a recording plays it may take a few seconds to load.</p></section>' +
-      '<section class="section"><div class="sec-head"><div><h2>Mock tests</h2><p>Exam conditions: each recording is played once, then you have 2 minutes to check.</p></div></div><div class="task-list">' +
+      '<section class="section"><div class="sec-head"><div><h2>Skill tests</h2><p>Exam conditions: each recording is played once, then you have 2 minutes to check.</p></div></div><div class="task-list">' +
       L.tests.map(function (t) { return '<a class="task" href="#/lmock/' + t.id + '"><div><span class="id">About 30 minutes · 40 questions</span><b>' + esc(t.name) + '</b><span class="k">' + t.parts.map(function (id) { return esc(part(id).title); }).join(' · ') + '</span></div>' + bandBadge('lmock:' + t.id) + '</a>'; }).join('') + '</div></section>' +
       '<section class="section"><div class="sec-head"><div><h2>Practice</h2><p>One part at a time. Pause and replay, then check your answers and read the transcript.</p></div></div>' +
       L.tests.map(function (t) {
@@ -169,13 +180,24 @@
     view.innerHTML = '<div class="panel" style="max-width:620px"><h2>' + esc(t.name) + '</h2><p class="sub">Academic Reading · 60 minutes · 40 questions</p>' +
       '<ul class="rl-rules"><li>There are three passages. Move between them with the tabs; your answers are kept.</li><li>The clock counts down from 60 minutes. When it reaches zero, your answers are submitted.</li><li>Spelling counts in completion questions.</li><li>You get your score out of 40 and an approximate IELTS band, then you can review every answer.</li></ul>' +
       '<button class="btn gold" id="go">Start the test</button></div>';
+    var saved = runGet('rmock');
+    if (saved && saved.id === t.id) {
+      var leftS = Math.round((saved.end - Date.now()) / 1000);
+      view.innerHTML = '<div class="panel" style="max-width:620px"><h2>' + esc(t.name) + ' · in progress</h2><p class="sub">' + (leftS > 0 ? 'Your test was interrupted. ' + Object.keys(saved.ans || {}).length + ' answers are saved and ' + fmt(leftS) + ' minutes are left: the clock kept running while you were away.' : 'Your test was interrupted and the 60 minutes have run out. Your saved answers will now be submitted.') + '</p>' +
+        '<button class="btn gold" id="go">' + (leftS > 0 ? 'Resume the test' : 'Submit my saved answers') + '</button></div>';
+      $('#go').onclick = function () { run(saved); };
+      return;
+    }
     $('#go').onclick = function () { run(); };
-    function run() {
-      var ans = {}, cur = 0, done = false;
+    function run(sv) {
+      var ans = (sv && sv.ans) || {}, cur = 0, done = false, end = sv ? sv.end : Date.now() + t.minutes * 60000, resumed = !!sv;
+      if (sv) t0 = sv.t0 || t0;
+      var keep = function () { if (!done) runSet('rmock', { id: t.id, end: end, t0: t0, ans: ans, resumed: resumed }); };
+      keep();
       window.onbeforeunload = function () { return 'Your test is in progress.'; };
       view.innerHTML = '<div class="rl-top rl-sticky"><b>' + esc(t.name) + '</b><div class="rl-tabs" id="tabs">' + ps.map(function (p, i) { return '<button data-i="' + i + '">Passage ' + (i + 1) + '</button>'; }).join('') + '</div><span class="spacer"></span><span class="rl-count" id="cnt"></span><span class="rl-clock" id="clk"></span><button class="btn sm" id="sub">Submit</button></div><div id="body"></div>';
-      var endT = timer($('#clk'), t.minutes * 60, function () { finish(true); });
-      function cnt() { $('#cnt').textContent = answered(all, ans) + ' / 40'; }
+      var endT = timer($('#clk'), Math.max(0, (end - Date.now()) / 1000), function () { finish(true); });
+      function cnt() { $('#cnt').textContent = answered(all, ans) + ' / 40'; keep(); }
       function show(i) {
         cur = i; $$('#tabs button').forEach(function (b) { b.setAttribute('aria-pressed', String(+b.dataset.i === i)); });
         var p = ps[i];
@@ -188,7 +210,9 @@
       $('#sub').onclick = function () { var left = 40 - answered(all, ans); if (confirm(left ? 'You have ' + left + ' unanswered question' + (left > 1 ? 's' : '') + '. Submit anyway?' : 'Submit your answers?')) finish(false); };
       function finish(timeUp) {
         if (done) return; done = true; endT(); window.onbeforeunload = null;
-        var s = score(all, ans), b = toBand('reading', s.score); saveResult('rmock:' + t.id, s.score, s.total, b); if (window.IFFULL) IFFULL.done('reading', b, t.id); setTimeout(function () { record('svn', { skill: 'reading', taskId: t.id, title: t.name, mock: true, score: s.score, total: s.total, band: b, seconds: Math.round((Date.now() - t0) / 1000), answers: ans }); });
+        runClear('rmock');
+        var s = score(all, ans), b = toBand('reading', s.score); saveResult('rmock:' + t.id, s.score, s.total, b); var inExam = window.IFFULL && IFFULL.done('reading', b, t.id); setTimeout(function () { record('svn', { skill: 'reading', taskId: t.id, title: t.name + (resumed ? ' (resumed)' : ''), mock: true, score: s.score, total: s.total, band: b, seconds: Math.round((Date.now() - t0) / 1000), answers: ans }); });
+        if (inExam) { view.innerHTML = examSubmittedHTML('Reading', t, saveNote('svn')); window.scrollTo(0, 0); return; }
         var per = ps.map(function (p, i) { var x = score(p.groups, ans); return '<div><span>Passage ' + (i + 1) + '</span><b>' + x.score + ' / ' + x.total + '</b></div>'; }).join('');
         view.innerHTML = '<section class="hero" style="padding-bottom:6px"><div class="eyebrow">' + (timeUp ? 'Time is up' : 'Test complete') + '</div><h1>' + esc(t.name) + '</h1></section>' + resultBox(s, b, per) + saveNote('svn') +
           '<p class="hint">The band is an estimate from the usual Academic Reading conversion table. Below, every answer is marked: ✓ correct, ✗ with the right answer.</p>' +
@@ -197,6 +221,7 @@
         window.scrollTo(0, 0);
       }
       show(0);
+      if (end <= Date.now()) finish(true);
     }
   }
 
@@ -283,13 +308,23 @@
     view.innerHTML = '<div class="panel" style="max-width:620px"><h2>' + esc(t.name) + '</h2><p class="sub">Four parts · 40 questions · about 30 minutes</p>' +
       '<ul class="rl-rules"><li>Each recording is played <b>once</b>. You cannot pause or replay it.</li><li>Before each part you have time to read the questions. The question tabs move on with the recording, but you can look at any part.</li><li>After Part 4 you have 2 minutes to check your answers, then they are submitted.</li><li>Use headphones and a quiet room. Spelling counts.</li></ul>' +
       '<button class="btn gold" id="go">Start the test</button></div>';
+    var lsv = runGet('lmock');
+    if (lsv && lsv.id === t.id) {
+      view.innerHTML = '<div class="panel" style="max-width:620px"><h2>' + esc(t.name) + ' · in progress</h2><p class="sub">Your test was interrupted during Part ' + (lsv.part + 1) + '. ' + Object.keys(lsv.ans || {}).length + ' answers are saved. The test continues from the start of Part ' + (lsv.part + 1) + '; the recording is not repeated for the parts before it.</p>' +
+        '<div class="row"><button class="btn gold" id="go">Resume from Part ' + (lsv.part + 1) + '</button><button class="btn ghost" id="fin">Submit my saved answers</button></div></div>';
+      $('#go').onclick = function () { run(lsv); };
+      $('#fin').onclick = function () { run(lsv, true); };
+      return;
+    }
     $('#go').onclick = function () { run(); };
-    function run() {
-      var ans = {}, done = false, pi = 0, script = [];
-      ps.forEach(function (p, k) { p.script.forEach(function (l) { script.push(Object.assign({ part: k }, l)); }); });
+    function run(sv, submitNow) {
+      var ans = (sv && sv.ans) || {}, done = false, start = sv ? sv.part : 0, pi = start, script = [], resumed = !!sv;
+      ps.forEach(function (p, k) { if (k >= start) p.script.forEach(function (l) { script.push(Object.assign({ part: k }, l)); }); });
+      var keep = function () { if (!done) runSet('lmock', { id: t.id, part: pi, ans: ans, resumed: resumed }); };
+      keep();
       window.onbeforeunload = function () { return 'Your test is in progress.'; };
       view.innerHTML = '<div class="rl-top rl-sticky"><b>' + esc(t.name) + '</b><div class="rl-tabs" id="tabs">' + ps.map(function (p, i) { return '<button data-i="' + i + '">Part ' + (i + 1) + '</button>'; }).join('') + '</div><span class="spacer"></span><span class="rl-now" id="now">Starting…</span><span class="rl-count" id="cnt"></span><span class="rl-clock" id="clk" hidden></span><button class="btn sm" id="sub" hidden>Submit</button></div><div id="body"></div>';
-      function cnt() { $('#cnt').textContent = answered(all, ans) + ' / 40'; }
+      function cnt() { $('#cnt').textContent = answered(all, ans) + ' / 40'; keep(); }
       function show(i) {
         $$('#tabs button').forEach(function (b) { b.setAttribute('aria-pressed', String(+b.dataset.i === i)); });
         $('#body').innerHTML = '<p class="hint" style="margin:10px 0 0">Part ' + (i + 1) + ': ' + esc(ps[i].desc) + '</p><div class="rl-qs rl-wide" id="qs">' + ps[i].groups.map(function (g) { return groupHTML(g, ans, false); }).join('') + '</div>';
@@ -297,7 +332,7 @@
       }
       $$('#tabs button').forEach(function (b) { b.onclick = function () { show(+b.dataset.i); }; });
       var now = $('#now'), pl = Player(script, {
-        onLine: function (i, l) { if (l.part !== pi) { pi = l.part; show(pi); window.scrollTo(0, 0); } now.textContent = l.pause ? 'Reading time' : '● Part ' + (l.part + 1) + ' playing'; },
+        onLine: function (i, l) { if (l.part !== pi) { pi = l.part; keep(); show(pi); window.scrollTo(0, 0); } now.textContent = l.pause ? 'Reading time' : '● Part ' + (l.part + 1) + ' playing'; },
         onEnd: function () { now.textContent = 'Check your answers'; $('#clk').hidden = false; $('#sub').hidden = false; timer($('#clk'), 120, function () { finish(); }); },
         onBlocked: function () { now.innerHTML = '<button class="btn sm" id="unb">▶ Press to start the audio</button>'; $('#unb').onclick = function () { pl.resume(); }; }
       });
@@ -305,7 +340,9 @@
       $('#sub').onclick = function () { finish(); };
       function finish() {
         if (done) return; done = true; pl.kill(); window.onbeforeunload = null; stop.forEach(function (f) { try { f(); } catch (e) {} });
-        var s = score(all, ans), b = toBand('listening', s.score); saveResult('lmock:' + t.id, s.score, s.total, b); if (window.IFFULL) IFFULL.done('listening', b, t.id); setTimeout(function () { record('svn', { skill: 'listening', taskId: t.id, title: t.name, mock: true, score: s.score, total: s.total, band: b, answers: ans }); });
+        runClear('lmock');
+        var s = score(all, ans), b = toBand('listening', s.score); saveResult('lmock:' + t.id, s.score, s.total, b); var inExam = window.IFFULL && IFFULL.done('listening', b, t.id); setTimeout(function () { record('svn', { skill: 'listening', taskId: t.id, title: t.name + (resumed ? ' (resumed)' : ''), mock: true, score: s.score, total: s.total, band: b, answers: ans }); });
+        if (inExam) { view.innerHTML = examSubmittedHTML('Listening', t, saveNote('svn')); window.scrollTo(0, 0); return; }
         var per = ps.map(function (p, i) { var x = score(p.groups, ans); return '<div><span>Part ' + (i + 1) + '</span><b>' + x.score + ' / ' + x.total + '</b></div>'; }).join('');
         view.innerHTML = '<section class="hero" style="padding-bottom:6px"><div class="eyebrow">Test complete</div><h1>' + esc(t.name) + '</h1></section>' + resultBox(s, b, per) + saveNote('svn') +
           '<p class="hint">The band is an estimate from the usual Listening conversion table. Review each part below and read the transcript.</p>' +
@@ -313,7 +350,7 @@
           ps.map(function (p, i) { return '<details class="rl-review"' + (i === 0 ? ' open' : '') + '><summary>Part ' + (i + 1) + ' · ' + esc(p.title) + '</summary><div class="rl-qs rl-wide">' + p.groups.map(function (g) { return groupHTML(g, ans, true); }).join('') + '</div>' + transcriptHTML(p) + '</details>'; }).join('');
         window.scrollTo(0, 0);
       }
-      show(0); pl.start();
+      show(start); if (submitNow) finish(); else pl.start();
     }
   }
 
@@ -348,7 +385,7 @@
     var s = score(groups, ans);
     var per = ps.length > 1 ? ps.map(function (p, i) { var x = score(p.groups, ans); return '<div><span>' + (R_ ? 'Passage ' : 'Part ') + (i + 1) + '</span><b>' + x.score + ' / ' + x.total + '</b></div>'; }).join('') : '';
     var when = new Date(a.at).toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
-    var h = '<section class="hero" style="padding-bottom:6px"><div class="eyebrow">' + (R_ ? 'Reading' : 'Listening') + (a.mockId ? ' · mock test' : ' · practice') + ' · ' + esc(when) + '</div><h1>' + esc(a.title) + '</h1></section>' +
+    var h = '<section class="hero" style="padding-bottom:6px"><div class="eyebrow">' + (R_ ? 'Reading' : 'Listening') + (a.mockId ? ' · skill test · answer-key score' : ' · practice') + ' · ' + esc(when) + '</div><h1>' + esc(a.title) + '</h1></section>' +
       resultBox({ score: a.score != null ? a.score : s.score, total: a.total || s.total }, a.band != null ? a.band : (a.result && a.result.overall != null ? a.result.overall : null), per + (a.seconds ? '<div><span>Time</span><b>' + Math.round(a.seconds / 60) + ' min</b></div>' : ''));
     h += ps.map(function (p, i) {
       return '<details class="rl-review"' + (i === 0 ? ' open' : '') + '><summary>' + (R_ ? 'Passage ' : 'Part ') + p.part + ' · ' + esc(p.title) + '</summary>' +

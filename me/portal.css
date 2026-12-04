@@ -544,3 +544,26 @@ header.top .nav a,header.top .nav summary{white-space:nowrap}
 .rvh button.ic.rec.on{background:#e5484d;border-color:#e5484d;animation:rvrec 1.6s infinite}
 @keyframes rvrec{50%{box-shadow:0 0 0 6px rgba(229,72,77,.25)}}
 .rvtime{font:700 12px/1 'Source Sans 3',system-ui,sans-serif;color:#fff;background:#e5484d;border-radius:999px;padding:5px 9px;letter-spacing:.04em}
+
+/* "My classes" as 3D square blocks (4 Dec 2026) */
+.cls3d{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:22px;margin:8px 0 30px;perspective:900px}
+.cls-tile{--rx:0deg;--ry:0deg;display:block;aspect-ratio:1/1;text-decoration:none;color:#fff;border-radius:22px;transform-style:preserve-3d;transform:rotateX(var(--rx)) rotateY(var(--ry));transition:transform .25s ease,box-shadow .25s ease;
+  background:linear-gradient(145deg,var(--c1),var(--c2));box-shadow:0 2px 0 rgba(255,255,255,.18) inset,0 -6px 0 rgba(0,0,0,.22) inset,0 10px 0 var(--edge),0 22px 30px rgba(11,37,69,.28)}
+.cls-tile:hover,.cls-tile:focus-visible{box-shadow:0 2px 0 rgba(255,255,255,.18) inset,0 -6px 0 rgba(0,0,0,.22) inset,0 12px 0 var(--edge),0 30px 40px rgba(11,37,69,.34)}
+.cls-tile:focus-visible{outline:3px solid #E3C77E;outline-offset:6px}
+.cls-face{height:100%;display:flex;flex-direction:column;padding:16px 16px 14px;box-sizing:border-box}
+.cls-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.cls-room{font:700 11px/1 'Source Sans 3',system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#E3C77E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cls-n{flex:none;min-width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:rgba(255,255,255,.16);box-shadow:0 0 0 2px rgba(227,199,126,.6) inset}
+.cls-name{margin-top:auto;font-family:Fraunces,Georgia,serif;font-size:19px;line-height:1.15;font-weight:600;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.cls-when{margin-top:6px;font-size:13px;opacity:.85}
+.cls-foot{margin-top:auto;padding-top:8px;border-top:1px solid rgba(255,255,255,.16);font-size:12.5px;opacity:.85;line-height:1.3}
+.cls-foot small{opacity:.8}
+.t-hub{--c1:#173A6B;--c2:#0B2545;--edge:#081a33}
+.t-lab{--c1:#1F4D5C;--c2:#0E2E3A;--edge:#0a2129}
+.t-studio{--c1:#5B3F2A;--c2:#3A2718;--edge:#291b10}
+.t-online{--c1:#3D3A72;--c2:#24224F;--edge:#181637}
+.t-other{--c1:#2A3A55;--c2:#172338;--edge:#0f1828}
+@media (max-width:520px){.cls3d{grid-template-columns:repeat(2,1fr);gap:16px}.cls-name{font-size:16px}.cls-face{padding:12px}}
+@media (prefers-reduced-motion:reduce){.cls-tile{transition:none;transform:none}}
+#view h2.cls-h{font-size:20px;margin:26px 0 12px;display:flex;align-items:baseline;gap:8px}#view h2.cls-h small{font-size:13px;color:#7a889a;font-weight:700}
