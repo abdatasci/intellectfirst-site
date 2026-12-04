@@ -75,6 +75,8 @@ CSS = open(os.path.join(ROOT, 'tools/slides/ifslide_css.txt')).read() + """
 .ticks li .bx i{font-style:normal;color:#1F5C3A;font-weight:800;font-size:26px}
 """
 
+CSS += open(os.path.join(ROOT, 'tools/slides/ifslide_dark.css')).read()   # English File look (director, 4 Dec 2026)
+
 DN = ['Before you start', 'Practice', 'Wrap-up']
 
 def pic(name):
@@ -87,21 +89,26 @@ def page(inner, cls=''):
     return f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body><div class="s {cls}">{inner}</div></body></html>'
 
 def foot_fn(unit):
-    return lambda n: f'<div class="ft"><img src="{SHIELD}"><b>IF Academy</b><span>· {COURSE} · Unit {e(unit)}</span><span class="n">{n}</span></div>'
+    return lambda n: f'<div class="ft"><b>IF Academy</b><span>· {COURSE} · Unit {e(unit)}</span><span class="lv">{e(LEVEL)} · IF Course</span><span class="fm"><span>Group</span><span>Solo 1-to-1</span><span>Online</span><span>Offline</span></span><span class="n">{n}</span></div>'
 
 def hd(eb, title, instr='', mins=None, mode=None):
     chips = (f'<span>{mins} min</span>' if mins else '') + (f'<span class="g">{e(mode)}</span>' if mode else '')
     return f'<div class="hd"><div class="t"><div class="eb">{e(eb)}</div><h1>{title}</h1>' + (f'<p class="instr">{instr}</p>' if instr else '') + f'<div class="rule2"></div></div><div class="chips">{chips}<img src="{SHIELD}"></div></div>'
 
 def part(n, title, sub, tags):
-    return page(f'<div class="num">{n}</div><div class="txt"><div class="eb">Part {n} of 3</div><h1>{e(title)}</h1><p>{e(sub)}</p><div class="dots">' + ''.join(f'<span>{e(t)}</span>' for t in tags) + '</div></div><div class="bar"></div>', 'part')
+    pips = ''.join(f'<i class="{"on" if k == n else ""}"></i>' for k in (1, 2, 3))
+    return page(f'<div class="num">{n}</div><div class="txt"><div class="eb">Part {n} of 3</div><h1>{e(title)}</h1><p>{e(sub)}</p><div class="dots">' + ''.join(f'<span>{e(t)}</span>' for t in tags) + f'</div><div class="pips">{pips}</div></div>', 'part')
 
 def title_slide(n, kind, unit_t, sub, focus, mins=90):
-    hero = pic(f'u{n}')
-    cubes = f'<div style="position:absolute;right:70px;top:70px;width:520px;height:330px;border-radius:18px;background:url({hero}) center/cover;box-shadow:0 24px 50px -24px rgba(11,25,48,.6)"></div>' if hero else  '<div class="scene" style="right:150px;top:120px"><div class="cube"><i></i><i></i><i></i></div></div><div class="scene" style="right:330px;top:300px;transform:scale(.6)"><div class="cube n"><i></i><i></i><i></i></div></div><div class="scene" style="right:120px;top:430px;transform:scale(.45)"><div class="cube"><i></i><i></i><i></i></div></div>'
-    return page(f'<div class="l"><img src="{SHIELD}"><div class="nm">IF Academy</div><div class="sm">Kostanay</div><div class="bt">{COURSE}<br>Unit {n} · {e(kind)}</div></div>'
-                f'<div class="r" style="position:relative">{cubes}<div class="eb">Unit {n} · {e(kind)}</div><h1>{e(unit_t)}</h1><div class="sub">{e(sub)}</div><div class="rl"></div>'
-                f'<div class="meta"><b>Module</b><span>{e(focus)}</span><b>Lesson</b><span>{mins}-minute lesson · in class or online</span><b>Source</b><span>IF Coursebook {e(LEVEL)} · IF App, Unit {n}</span></div></div>', 'title')
+    cubes = ('<div class="scene" style="right:150px;top:110px"><div class="cube g"><i></i><i></i><i></i></div></div>'
+             '<div class="scene" style="right:330px;top:200px;transform:scale(.42)"><div class="cube g"><i></i><i></i><i></i></div></div>'
+             '<div class="scene" style="right:110px;top:300px;transform:scale(.62)"><div class="cube b"><i></i><i></i><i></i></div></div>'
+             '<div class="scene" style="right:250px;top:470px;transform:scale(1.1)"><div class="cube t"><i></i><i></i><i></i></div></div>'
+             '<div class="scene" style="right:90px;top:560px;transform:scale(.55)"><div class="cube g"><i></i><i></i><i></i></div></div>')
+    return page(f'{cubes}<div class="sh"><img src="{SHIELD}"></div><div class="tx"><div class="eb">Unit {n} · {e(kind)}</div><h1>{e(unit_t)}</h1><div class="sub">{e(sub)}</div><div class="rl"></div>'
+                f'<div class="wh">{mins}-minute lesson · {e(kind.lower())} · online or in class</div>'
+                f'<div class="meta"><b>MODULE</b><span>{e(focus)}</span><b>LESSON</b><span>{e(COURSE)} · Unit {n}</span><b>SOURCE</b><span>IF Coursebook {e(LEVEL)} · IF App, Unit {n}</span></div></div>'
+                f'<div class="bt">IF ACADEMY · INTELLECT FIRST · KOSTANAY</div>', 'tt')
 
 def qr_data(url):
     buf = io.BytesIO(); qrcode.make(url, image_factory=qrcode.image.svg.SvgPathImage, box_size=10, border=1).save(buf)

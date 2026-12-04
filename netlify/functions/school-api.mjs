@@ -1180,6 +1180,9 @@ export default async (req) => {
     const k = await S().get('contentKey', { type: 'json' });
     // keys: second keys for purchased lessons, kept only in Netlify environment variables (ESLB_KEY: the ESL Brains lessons, director 30 Nov 2026)
     const keys = {}; if (process.env.ESLB_KEY) keys.eslb = process.env.ESLB_KEY;
+    // BOOKS_KEY: decks that carry pages of the director's coursebooks (Family and Friends, English File) are encrypted with it,
+    // for IF Academy teachers and class students only (director, 4 Dec 2026)
+    if (process.env.BOOKS_KEY) keys.bk = process.env.BOOKS_KEY;
     return json({ key: k?.key || null, keys, viewer: { name: profile.name, email: profile.email } });
   }
   if (path === 'materials/unlock' && method === 'POST') {
@@ -1229,6 +1232,18 @@ export default async (req) => {
     const all = await doc('classes'), c = all.find(x => x.id === id); if (!c) return fail(404, 'missing');
     if (b.on) c.online = true; else delete c.online; await save('classes', all);
     return json({ ok: true, online: !!c.online });
+  }
+  // the teacher chooses the class's book (director, 4 Dec 2026): students then see that book; young learners keep the IF course in the app
+  if (path === 'classroom/book' && method === 'POST') {
+    if (!profile || !isStaff(profile.role)) return fail(403, 'staff only');
+    const b = await req.json().catch(() => ({})), id = String(b.class || ''), book = String(b.book || '').slice(0, 60);
+    let mine = await classesForTeacher(profile); mine = mine.concat(await soloRooms(profile, mine));
+    if (!mine.some(c => c.id === id) && profile.role !== 'admin') return fail(404, 'missing');
+    if (book && !/^b-[a-z0-9-]{1,40}$/.test(book)) return fail(400, 'book');
+    const all = await doc('classes'), c = all.find(x => x.id === id); if (!c) return fail(404, 'missing');
+    if (book) c.deckBook = book; else delete c.deckBook;
+    await save('classes', all);
+    return json({ ok: true, deckBook: c.deckBook || '' });
   }
   // the live room remembers the class's book and last lesson (30 Nov 2026): the next time it opens on them
   if (path === 'classroom/deck' && method === 'POST') {

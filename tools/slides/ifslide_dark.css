@@ -1,0 +1,100 @@
+
+/* English File look for IF's own course decks (director, 4 Dec 2026): deep navy with soft circles, blue accent bar,
+   white serif headings, gold kicker, gold / outlined chips, white cards; Lora + Carlito. Appended after the light CSS. */
+html,body{background:#0E1D3A}
+body{color:#E9EEF7;font-family:'Carlito','Lato',sans-serif}
+.s{background:
+  radial-gradient(circle at 86% 6%, rgba(58,98,186,.30) 0 210px, rgba(58,98,186,.12) 255px, rgba(58,98,186,0) 300px),
+  radial-gradient(circle at 6% 104%, rgba(150,125,60,.16) 0 230px, rgba(150,125,60,.06) 280px, rgba(150,125,60,0) 320px),
+  linear-gradient(135deg,#0B1631 0%,#12234A 55%,#172C5C 100%)}
+.s:before,.s:after{display:none}
+h1,.big,.word .w,.wg .w,.part .num,.read,.role h3,.goal i,.ft .n{font-family:'Lora',serif}
+h1{color:#fff;font-weight:700;letter-spacing:-.005em}
+h1 em{color:#E7C55A}
+.eb{color:#D9B24A}
+.lead,.instr{color:#C3CDE0}
+.hd{position:relative}
+.hd:before{content:'';position:absolute;left:-30px;top:6px;bottom:20px;width:7px;border-radius:4px;background:#3E6CD6}
+.rule2{width:100%;height:2px;margin-top:18px;background:linear-gradient(90deg,#3E6CD6 0 18%,rgba(201,162,39,.55) 18% 100%)}
+.hd .chips span{background:rgba(255,255,255,.04);border:1.5px solid #6A86C0;color:#fff}
+.hd .chips span.g{background:#D4A72C;border-color:#D4A72C;color:#0B1630}
+.hd .chips img{width:58px;height:58px}
+/* footer: course line · level pill · formats · page */
+.ft{color:#8C9AB8;font-size:14px;bottom:22px}
+.ft b{color:#C3CDE0}
+.ft img{display:none}
+.ft .lv{position:absolute;left:50%;transform:translateX(-50%);background:#3E6CD6;color:#fff;font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:5px 26px;border-radius:999px}
+.ft .fm{margin-left:auto;display:flex;gap:8px}
+.ft .fm span{border:1.2px solid #5F79B0;color:#C3CDE0;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 12px;border-radius:999px}
+.ft .n{margin-left:22px;color:#8C9AB8;font-size:15px}
+/* white cards on navy, like the English File decks */
+.card,.wg,.qc,.tcard,.tbl,.rule table,.qr,.role .card{background:#fff;color:#0B1930;border-color:#DCE3F0;border-radius:12px;box-shadow:0 16px 34px -22px rgba(0,0,0,.7)}
+.wg,.role .card{border-top:4px solid #3E6CD6}
+.tcard{border-left:5px solid #3E6CD6}
+.word{color:#0B1930}
+.qc .n{background:#D4A72C}
+.qc .o,.opts{color:#4A5568}
+.chip{background:#fff;color:#0B1930;border-color:#fff;border-radius:8px}
+.bank .chip{box-shadow:0 8px 18px -14px rgba(0,0,0,.8)}
+ol.q>li{color:#fff}
+ol.q>li:before{border-color:#8FA6D6;color:#fff;background:rgba(62,108,214,.25)}
+.gap,.gapk{border-bottom-color:#E7C55A}
+ol.q .ans,.gapk .ans{color:#9BE2B3;background:rgba(31,92,58,.35);padding:0 8px;border-radius:4px}
+.qc .gapk{border-bottom-color:#0B1930}
+.qc .gapk .ans{color:#1F5C3A;background:transparent}
+.big{color:#fff}
+.big b{color:#E7C55A}
+.goal{border-bottom-color:rgba(255,255,255,.14);color:#fff}
+.goal i{color:#D9B24A}
+.rule{color:#E9EEF7}
+.rule td{color:#0B1930}
+.rule td:first-child{background:#F4F6FB}
+.read{color:#E9EEF7}
+.read b{color:#E7C55A}
+.tip{color:#C3CDE0}
+.tip b{color:#fff}
+.done li,.ticks li{border-bottom-color:rgba(255,255,255,.14);color:#fff}
+.done li i,.ticks li .bx i{color:#7FD6A0}
+.ticks li .bx{border-color:#8FA6D6}
+.hw{background:rgba(62,108,214,.22);border:1.5px solid #3E6CD6;border-radius:12px}
+.dlg{color:#E9EEF7}
+.dlg b{color:#E7C55A}
+.lines li,.ml li,.script{color:#E9EEF7}
+.qr b{color:#9A7B3C}
+/* part dividers */
+.s.part{background:
+  radial-gradient(circle at 88% 4%, rgba(58,98,186,.30) 0 240px, rgba(58,98,186,.12) 290px, rgba(58,98,186,0) 340px),
+  radial-gradient(circle at 4% 102%, rgba(150,125,60,.16) 0 250px, rgba(150,125,60,.06) 300px, rgba(150,125,60,0) 340px),
+  linear-gradient(135deg,#0B1631 0%,#12234A 55%,#172C5C 100%)}
+.part .num{color:#3E6CD6;font-weight:700;left:96px;top:150px;font-size:250px}
+.part .txt{left:340px;top:200px}
+.part .txt h1{color:#fff;font-size:72px}
+.part .txt h1:after{content:'';display:block;width:240px;height:4px;border-radius:2px;background:#3E6CD6;margin-top:22px}
+.part .txt p{color:#C3CDE0}
+.part .dots span{background:rgba(255,255,255,.05);border:1.5px solid #5F79B0;color:#fff;border-radius:999px}
+.part .bar{display:none}
+.part .pips{display:flex;gap:12px;margin-top:34px}
+.part .pips i{width:22px;height:22px;border-radius:50%;background:#2A3F6E}
+.part .pips i.on{background:#3E6CD6}
+/* title slide */
+.s.tt{padding:0;background:
+  radial-gradient(circle at 90% 8%, rgba(58,98,186,.28) 0 270px, rgba(58,98,186,.10) 320px, rgba(58,98,186,0) 370px),
+  radial-gradient(circle at 2% 100%, rgba(150,125,60,.15) 0 270px, rgba(150,125,60,.05) 320px, rgba(150,125,60,0) 360px),
+  linear-gradient(135deg,#0B1631 0%,#13285A 60%,#1A3268 100%)}
+.tt .sh{position:absolute;left:84px;top:110px;width:250px;height:316px;border:2.5px solid #C9A227;border-radius:22px;background:rgba(10,22,48,.55);display:flex;align-items:center;justify-content:center}
+.tt .sh img{width:210px;height:210px}
+.tt .tx{position:absolute;left:392px;top:118px;right:430px}
+.tt .tx .eb{font-size:17px}
+.tt .tx h1{font-size:72px;line-height:1.05;margin-top:16px;text-shadow:0 4px 18px rgba(0,0,0,.35)}
+.tt .tx .sub{font-family:'Lora',serif;font-style:italic;font-size:28px;color:#C3CDE0;margin-top:14px}
+.tt .tx .rl{width:210px;height:4px;border-radius:2px;background:#D4A72C;margin-top:30px}
+.tt .tx .wh{font-size:19px;color:#C3CDE0;margin-top:16px}
+.tt .meta{margin-top:30px;display:grid;grid-template-columns:150px 1fr;gap:12px 18px;font-size:19px;color:#E9EEF7}
+.tt .meta b{background:#D4A72C;color:#0B1630;font-size:12px;letter-spacing:.14em;text-align:center;padding:6px 0;border-radius:999px;justify-self:stretch}
+.tt .bt{position:absolute;left:84px;bottom:30px;font-size:14px;letter-spacing:.18em;color:#8C9AB8}
+.cube i{border:none}
+.cube.g i:nth-child(1){background:linear-gradient(135deg,#B9982E,#8D7322)}.cube.g i:nth-child(2){background:#6E5A1B}.cube.g i:nth-child(3){background:#D7B856}
+.cube.b i:nth-child(1){background:linear-gradient(135deg,#5677BD,#3A5795)}.cube.b i:nth-child(2){background:#2C4476}.cube.b i:nth-child(3){background:#7795D2}
+.cube.t i:nth-child(1){background:linear-gradient(135deg,#3F8E98,#2B6B73)}.cube.t i:nth-child(2){background:#205158}.cube.t i:nth-child(3){background:#66AEB7}
+
+.tt .ft{display:none}
