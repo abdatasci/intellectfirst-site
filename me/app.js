@@ -215,7 +215,7 @@
     var lv = $('[data-nav=live]'); if (lv) { lv.hidden = !role(); lv.href = staff() ? '/live/host/' : '/live/'; }
   }
   function setNav(k) { document.querySelectorAll('.nav a').forEach(function (a) { a.classList.toggle('on', a.dataset.nav === k); }); var mo = document.getElementById('navMore'); if (mo) { mo.open = false; mo.classList.toggle('on', !!mo.querySelector('a.on')); } }
-  var BOOK_NAMES = { 'b-ef-a0': 'English File Beginner (A0)', 'b-ef-b1p': 'English File Intermediate Plus (B1+)', 'b-ef-c1p': 'English File Advanced Plus (C1+)', 'b-flyers': 'A2 Flyers (Fun for Flyers)', 'b-pet': 'B1 Preliminary (PET)', 'b-ket': 'A2 Key (KET)', 'b-gold-b2': 'Gold Experience B2', 'b-teens-b1': 'IF Teens B1 (13–15)',
+  var BOOK_NAMES = { 'b-yl-starters': 'IF Young Learners: Starters', 'b-yl-movers': 'IF Young Learners: Movers', 'b-yl-flyers': 'IF Young Learners: Flyers', 'b-ff': 'Family and Friends (Oxford)', 'b-yl': 'Fun for Starters / Movers (Cambridge)', 'b-ef-a0': 'English File Beginner (A0)', 'b-ef-b1p': 'English File Intermediate Plus (B1+)', 'b-ef-c1p': 'English File Advanced Plus (C1+)', 'b-flyers': 'A2 Flyers (Fun for Flyers)', 'b-pet': 'B1 Preliminary (PET)', 'b-ket': 'A2 Key (KET)', 'b-gold-b2': 'Gold Experience B2', 'b-teens-b1': 'IF Teens B1 (13–15)',
     'b-speak-a2b1': 'IF Speak A2–B1', 'b-conv-b2': 'IF Conversation B2 · new', 'b-eslb-a1': 'IF Conversation A1', 'b-eslb-a2': 'IF Conversation A2', 'b-eslb-a2b1-biz': 'IF Conversation A2–B1 Business', 'b-eslb-b1': 'IF Conversation B1', 'b-eslb-b1b2-teen': 'IF Conversation B1–B2 Teens',
     'b-eslb-b2': 'IF Conversation B2 · old slides', 'b-eslb-b2c1': 'IF Conversation B2–C1', 'b-eslb-c1': 'IF Conversation C1', 'b-eslb-c1c2': 'IF Conversation C1–C2' };
   function bookOf(id) { return ((ME && ME.books) || []).filter(function (b) { return b.id === id; })[0] || (BOOK_NAMES[id] ? { id: id, title: BOOK_NAMES[id] } : /^b-(ge|ef|teens)-[a-c][0-2]$/.test(id || '') ? { id: id, title: { ge: 'IF General English ', ef: 'English File ', teens: 'IF Teens ' }[id.split('-')[1]] + id.split('-')[2].toUpperCase() } : undefined); }
@@ -1164,6 +1164,16 @@
     idx.decks.forEach(function (d) { (byBook[d.book] = byBook[d.book] || []).push(d); });
     var bname = function (b) { var bk = bookOf(b); return bk ? bk.title.replace(/\s*\(.*\)$/, '') : b; };
     var mineBooks = staff() ? [] : studentBooks();
+    /* Director, 4 Dec 2026: the teacher chooses the class's book; students see that book (young learners keep the IF course in
+       the app as well). Young learners: Family and Friends, Fun for Starters/Movers/Flyers or IF Young Learners. */
+    var bookPick = function (c, cur) {
+      var t = String(c.label || '').toLowerCase(), yl = (t.match(/starters|movers|flyers/) || [''])[0], list;
+      if (yl) list = ['b-yl-' + yl, 'b-ff', yl === 'flyers' ? 'b-flyers' : 'b-yl'];
+      else list = Object.keys(byBook).filter(function (b) { return !/^b-(yl-|ff$)/.test(b); });
+      if (cur && list.indexOf(cur) < 0) list.unshift(cur);
+      return '<label class="dd" style="margin-left:auto"><span>Book</span><select data-bookfor="' + esc(c.id) + '">' + (cur ? '' : '<option value="">— choose —</option>') +
+        list.map(function (b) { return '<option value="' + esc(b) + '"' + (b === cur ? ' selected' : '') + '>' + esc(bname(b)) + (byBook[b] ? '' : ' (no slides yet)') + '</option>'; }).join('') + '</select></label>';
+    };
     var pinned = cl.map(function (c) {
       var b = (c.deckBook && byBook[c.deckBook]) ? c.deckBook : (c.bookId && byBook[c.bookId]) ? c.bookId : (!staff() && mineBooks.filter(function (x) { return byBook[x]; })[0]) || '';
       return { c: c, book: b, list: b ? byBook[b] : [], taught: c.taught || {} };
@@ -1182,13 +1192,13 @@
         '<div class="pin-b"><div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:10px">' +
         (next ? '<a class="btn sm" href="#/present/' + esc(next.id) + '/' + esc(p.c.id) + '">' + (staff() ? 'Present next: ' : 'Next: ') + esc(next.unit) + ' ' + esc(next.title) + '</a>' : '') +
         '<a class="btn ' + (next ? 'ghost ' : '') + 'sm" href="#/room/' + esc(p.c.id) + '">▶ ' + (staff() ? 'Live lesson' : 'Join live lesson') + '</a>' +
-        (staff() ? '<button class="btn ghost sm" data-copy="' + esc(location.origin + '/me/#/room/' + p.c.id) + '">🔗 Student link</button>' : '') + '</div>' +
+        (staff() ? '<button class="btn ghost sm" data-copy="' + esc(location.origin + '/me/#/room/' + p.c.id) + '">🔗 Student link</button>' + bookPick(p.c, p.book) : '') + '</div>' +
         (p.list.length ? '<div class="decks">' + p.list.map(function (d) { var t = p.taught[d.id]; return '<a class="deck' + (t ? ' done' : '') + '" href="#/present/' + d.id + '/' + esc(p.c.id) + '"><b>' + (t ? '✓' : esc(d.unit)) + '</b><span>' + (t ? esc(d.unit) + ' · ' : '') + esc(d.title) + '</span><small>' + (t ? 'Done ' + esc(t.slice(8) + '.' + t.slice(5, 7)) : d.slides + ' slides') + '</small></a>'; }).join('') + '</div>' : '<div class="empty">Open any lesson from the library while teaching this class and its book is pinned here.</div>') +
         '</div></details>';
     }).join('') + '</div>' : '<div class="empty">' + (staff() ? 'No classes are linked to your account yet.' : 'Your class is not linked yet. Ask the school to check your phone number.') + '</div>';
     h += '</div>';
     // the library: two dropdowns (kind of course, book) and a search; changing them redraws only the lesson grid
-    var GROUPS = [['IF Coursebook', /^b-(ge-|teens-a2$)/], ['English File', /^b-ef-/], ['Teens & Young Learners', /^b-(teens-b|gold-|flyers)/], ['Exams', /^b-(ket|pet|ielts)$/], ['Speaking & Conversation', /^b-(eslb-|speak-|conv-)/], ['Grammar & Business', /^b-(giu|wl)$/]];
+    var GROUPS = [['IF Coursebook', /^b-(ge-|teens-a2$)/], ['English File', /^b-ef-/], ['Teens & Young Learners', /^b-(teens-b|gold-|flyers|yl-|ff$)/], ['Exams', /^b-(ket|pet|ielts)$/], ['Speaking & Conversation', /^b-(eslb-|speak-|conv-)/], ['Grammar & Business', /^b-(giu|wl)$/]];
     var groupOf = function (b) { for (var g = 0; g < GROUPS.length; g++) if (GROUPS[g][1].test(b)) return g; return GROUPS.length - 1; };
     var ids = Object.keys(byBook).sort(function (a, b) { return (BOOKS_ORDER.indexOf(a) + 99) % 99 - (BOOKS_ORDER.indexOf(b) + 99) % 99; });
     /* Director, 3 Dec 2026: a student's classroom shows their own course only (the class book, or the one course they chose) */
@@ -1253,6 +1263,7 @@
     }
     var cbp = $('#cbpdf'); if (cbp) cbp.onclick = function () { pdfDownload('coursebook-' + cbp.dataset.c); };
     view.querySelectorAll('[data-copy]').forEach(function (b) { b.onclick = function () { (navigator.clipboard ? navigator.clipboard.writeText(b.dataset.copy) : Promise.reject()).then(function () { toast('Link copied'); }, function () { prompt('Copy this link', b.dataset.copy); }); }; });
+    view.querySelectorAll('[data-bookfor]').forEach(function (sel) { sel.onclick = function (ev) { ev.stopPropagation(); }; sel.onchange = function () { api('classroom/book', { method: 'POST', body: { class: sel.dataset.bookfor, book: sel.value } }).then(function () { toast('Book set — students will see it'); route(); }).catch(function () { toast('Could not change the book'); }); }; });
   }
   function unlockBox() {
     return '<div class="panel" style="max-width:560px;margin-top:24px"><h2>Unlock lesson slides</h2><p class="sub">Slides are stored encrypted. Enter the staff or admin code once and they open for every teacher.</p><form id="uf"><label class="f" for="uc">Staff or admin code</label><input class="inp" id="uc" autocomplete="off" required><button class="btn" style="margin-top:12px">Unlock</button></form></div>';

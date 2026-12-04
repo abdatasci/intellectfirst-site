@@ -1230,6 +1230,18 @@ export default async (req) => {
     if (b.on) c.online = true; else delete c.online; await save('classes', all);
     return json({ ok: true, online: !!c.online });
   }
+  // the teacher chooses the class's book (director, 4 Dec 2026): students then see that book; young learners keep the IF course in the app
+  if (path === 'classroom/book' && method === 'POST') {
+    if (!profile || !isStaff(profile.role)) return fail(403, 'staff only');
+    const b = await req.json().catch(() => ({})), id = String(b.class || ''), book = String(b.book || '').slice(0, 60);
+    let mine = await classesForTeacher(profile); mine = mine.concat(await soloRooms(profile, mine));
+    if (!mine.some(c => c.id === id) && profile.role !== 'admin') return fail(404, 'missing');
+    if (book && !/^b-[a-z0-9-]{1,40}$/.test(book)) return fail(400, 'book');
+    const all = await doc('classes'), c = all.find(x => x.id === id); if (!c) return fail(404, 'missing');
+    if (book) c.deckBook = book; else delete c.deckBook;
+    await save('classes', all);
+    return json({ ok: true, deckBook: c.deckBook || '' });
+  }
   // the live room remembers the class's book and last lesson (30 Nov 2026): the next time it opens on them
   if (path === 'classroom/deck' && method === 'POST') {
     if (!profile || !isStaff(profile.role)) return fail(403, 'staff only');
