@@ -43,3 +43,19 @@ export async function decide(id, b, by) {
   if ('course' in b) f.course = str(b.course, 80);
   await save(list); return f;
 }
+
+/* Exam results the director adds by hand (with the student's permission), shown on the homepage:
+   store "school": results → [{ id, name, exam, score, at }] */
+export const loadResults = async () => (await S().get('results', { type: 'json' })) || [];
+export async function publicResults() {
+  return (await loadResults()).sort((a, b) => (parseFloat(b.score) || 0) - (parseFloat(a.score) || 0)).map(r => ({ id: r.id, name: r.name, exam: r.exam, score: r.score }));
+}
+/** The director adds a result ({ name, exam, score }) or removes one ({ id, delete: true }). */
+export async function editResult(b) {
+  const list = await loadResults();
+  if (b.delete) { await S().setJSON('results', list.filter(r => r.id !== b.id)); return { deleted: true }; }
+  const name = str(b.name, 40), exam = str(b.exam, 40) || 'IELTS', score = str(b.score, 12);
+  if (!name || !score) return null;
+  const r = { id: 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), name: name[0].toUpperCase() + name.slice(1), exam, score, at: new Date().toISOString() };
+  list.push(r); await S().setJSON('results', list); return r;
+}
