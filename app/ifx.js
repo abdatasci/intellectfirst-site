@@ -339,11 +339,11 @@
   /* The student's account card and band ladder (lowest → 9.0) from the IELTS Centre, with the way into the full mock exams (3 Dec 2026). */
   function ieltsBand() {
     var box = $('#ielts-band'); if (!box || !ME || !ME.profile) return;
-    var load = window.IFLadder ? Promise.resolve() : new Promise(function (ok) { var sc = document.createElement('script'); sc.src = '/a/ielts/ladder.js?v=6'; sc.onload = ok; sc.onerror = ok; document.head.appendChild(sc); });
+    var load = window.IFLadder ? Promise.resolve() : new Promise(function (ok) { var sc = document.createElement('script'); sc.src = '/a/ielts/ladder.js?v=7'; sc.onload = ok; sc.onerror = ok; document.head.appendChild(sc); });
     Promise.all([load, fetch('/api/ielts/me', { credentials: 'same-origin', headers: hdrs() }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })]).then(function (r) {
       var d = r[1], box2 = $('#ielts-band'); if (!box2 || !window.IFLadder) return;
       var p = (d && d.profile) || {}, cta = '<div class="ifl-cta"><a class="btn gold" href="/a/ielts/#/exam">Full mock exam · 4 skills</a><a class="btn ghost" href="/a/ielts/#/progress">Set my target</a></div>';
-      box2.innerHTML = IFLadder.html(IFLadder.compute(d ? d.attempts : [], p), { icon: 'ielts', name: p.name || ME.profile.name || '', email: (d && d.user && d.user.email) || '', access: ME.access === 'free' ? 'Free account' : 'Full access', cta: cta });
+      box2.innerHTML = IFLadder.html(IFLadder.compute(d ? d.attempts : [], p), { icon: 'ielts', goalHref: '/a/ielts/#/progress', name: p.name || ME.profile.name || '', email: (d && d.user && d.user.email) || '', access: ME.access === 'free' ? 'Free account' : 'Full access', cta: cta });
     });
   }
   function ieltsSlides() {

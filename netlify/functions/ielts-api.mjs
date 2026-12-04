@@ -11,6 +11,7 @@ import bank from '../../a/ielts/data/writing.json';
 import speakBank from '../../a/ielts/data/speaking.json';
 import { roleForCode, isStaff } from '../lib/codes.mjs';
 import { isMember, ensureTrial } from '../lib/access.mjs';
+import { doc as schoolDoc, inClass } from '../lib/bot-core.mjs';
 
 const MODEL_LIVE = process.env.IELTS_MODEL_LIVE || 'claude-haiku-5-5';
 const MODEL_FINAL = process.env.IELTS_MODEL_FINAL || 'claude-sonnet-5-5';
@@ -222,10 +223,17 @@ export default async (req) => {
     const b = await req.json().catch(() => ({}));
     const id = String(b.id || '').replace(/[^a-z0-9]/gi, '').slice(0, 24); if (!id) return fail(400, 'id');
     const bands = {}; for (const k of ['listening', 'reading', 'writing', 'speaking']) { const v = Number(b.bands?.[k]); if (b.bands?.[k] != null && v >= 0 && v <= 9) bands[k] = Math.round(v * 2) / 2; }
+    // One record per exam from the moment it starts (4 Dec 2026): status in_progress → submitted (all four sections done or
+    // skipped) → completed (all four have a band, so there is an overall band). The overall band is only ever set when all
+    // four skills have a result; the same exam id is updated, never duplicated, and a finished exam cannot go back.
     const vals = Object.values(bands), overall = vals.length === 4 ? Math.round(vals.reduce((a, x) => a + x, 0) / 4 * 2) / 2 : null;
-    const row = { id, n: Math.max(1, Math.min(99, Math.round(+b.n || 1))), at: new Date().toISOString(), bands, overall, refs: Object.fromEntries(Object.entries(b.refs || {}).slice(0, 4).map(([k, v]) => [String(k).slice(0, 12), String(v).slice(0, 40)])) };
+    const prev = (profile.full || []).find(x => x.id === id);
+    if (prev && prev.status && prev.status !== 'in_progress' && b.status === 'in_progress') return json({ full: prev });
+    const status = overall != null ? 'completed' : b.status === 'submitted' ? 'submitted' : 'in_progress';
+    const now = new Date().toISOString();
+    const row = { id, n: Math.max(1, Math.min(99, Math.round(+b.n || 1))), at: prev?.at || now, updated: now, status, step: Math.max(0, Math.min(4, Math.round(+b.step || 0))), bands, overall, refs: Object.fromEntries(Object.entries(b.refs || {}).slice(0, 4).map(([k, v]) => [String(k).slice(0, 12), String(v).slice(0, 40)])) };
     profile.full = [...(profile.full || []).filter(x => x.id !== id), row].slice(-40); await putProfile(uid, profile);
-    if (profile.role === 'student' || profile.role === 'guest') { try { const { activity } = await import('../lib/activity.mjs'); await activity(`🎓 ${profile.name || 'A student'} finished a full IELTS mock exam ${row.n}: ${overall != null ? 'overall ' + overall : vals.length + ' of 4 skills'}`); } catch {} }
+    if (status !== 'in_progress' && (profile.role === 'student' || profile.role === 'guest')) { try { const { activity } = await import('../lib/activity.mjs'); await activity(`🎓 ${profile.name || 'A student'} finished a full IELTS mock exam ${row.n}: ${overall != null ? 'overall ' + overall : vals.length + ' of 4 skills'}`); } catch {} }
     return json({ full: row });
   }
   // writing that is late, too short, or could not be marked (no full access, daily limit, AI error) is still kept:
@@ -316,9 +324,18 @@ export default async (req) => {
 
   if (path.startsWith('teacher')) {
     if (!isStaff(profile.role)) return fail(403, 'teacher');
+    // Who a teacher may see (4 Dec 2026): the admin (the director) sees every student; a teacher only the students in
+    // the classes they teach (IF Admin classes with their teacherId, by student record or by account for private classes).
+    const dirAll = (await store().get('directory', { type: 'json' })) || {};
+    let maysee = () => true;
+    if (profile.role !== 'admin') {
+      const [classes, students] = await Promise.all([schoolDoc('classes'), schoolDoc('students')]);
+      const mine = (classes || []).filter(c => profile.teacherId && c.teacherId === profile.teacherId && !c.left);
+      const byId = new Map((students || []).map(x => [x.id, x]));
+      maysee = (id) => { const d = dirAll[id] || {}, st = d.studentId ? byId.get(d.studentId) : null; return mine.some(c => (Array.isArray(c.uids) && c.uids.includes(id)) || (st && inClass(c, st))); };
+    }
     if (path === 'teacher/students') {
-      const dir = (await store().get('directory', { type: 'json' })) || {};
-      const rows = await Promise.all(Object.entries(dir).filter(([, d]) => d.role === 'student').map(async ([id, d]) => {
+      const rows = await Promise.all(Object.entries(dirAll).filter(([id, d]) => d.role === 'student' && maysee(id)).map(async ([id, d]) => {
         const idx = await listAttempts(id);
         const scored = idx.filter(x => typeof x.band === 'number');
         const last5 = scored.slice(-5);
@@ -333,6 +350,7 @@ export default async (req) => {
     }
     const sm = path.match(/^teacher\/student\/([A-Za-z0-9-]+)(?:\/([a-z0-9]+))?$/);
     if (sm) {
+      if (!maysee(sm[1])) return fail(403, 'not-your-student');
       if (sm[2] && method === 'DELETE') return json({ attempts: await removeAttempts(sm[1], [sm[2]]) });
       if (sm[2]) {
         const a = await store().get(`u/${sm[1]}/a/${sm[2]}`, { type: 'json' });

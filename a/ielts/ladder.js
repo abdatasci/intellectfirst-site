@@ -41,15 +41,17 @@
     attempts = (attempts || []).filter(function (a) { return typeof a.band === 'number'; }).slice().sort(function (x, y) { return String(x.at).localeCompare(String(y.at)); });
     var last = function (f) { var l = attempts.filter(f); return l.length ? l[l.length - 1] : null; };
     var sk = {};
+    // assessed results only (4 Dec 2026): complete skill tests, not practice. Writing = the 60-minute paper (Task 1 + 2 × Task 2).
     ['listening', 'reading'].forEach(function (k) { var a = last(function (a) { return a.skill === k && a.mock; }); sk[k] = a ? a.band : null; });
-    var t1 = last(function (a) { return (!a.skill || a.skill === 'writing') && a.part === 1; }), t2 = last(function (a) { return (!a.skill || a.skill === 'writing') && a.part === 2; });
-    sk.writing = t1 && t2 ? half((t1.band + 2 * t2.band) / 3) : t2 ? t2.band : t1 ? t1.band : null;
-    var sp = last(function (a) { return a.skill === 'speaking' && (a.part === 0 || a.scope === 'full'); }) || last(function (a) { return a.skill === 'speaking'; });
+    var wm = last(function (a) { return (!a.skill || a.skill === 'writing') && a.mock; });
+    if (wm) { var pr = attempts.filter(function (a) { return a.mock === wm.mock; }), t1 = pr.filter(function (a) { return a.part === 1; })[0], t2 = pr.filter(function (a) { return a.part === 2; })[0]; sk.writing = t1 && t2 ? half((t1.band + 2 * t2.band) / 3) : wm.band; } else sk.writing = null;
+    var sp = last(function (a) { return a.skill === 'speaking' && a.part === 0; });
     sk.speaking = sp ? sp.band : null;
-    var full = ((profile && profile.full) || []).slice().sort(function (x, y) { return String(x.at).localeCompare(String(y.at)); });
+    var full = ((profile && profile.full) || []).filter(function (x) { return x.status !== 'in_progress'; }).slice().sort(function (x, y) { return String(x.at).localeCompare(String(y.at)); });
     var lf = full.length ? full[full.length - 1] : null;
     var have = SK.map(function (s) { return sk[s[0]]; }).filter(function (x) { return typeof x === 'number'; });
-    var est = have.length ? half(have.reduce(function (a, x) { return a + x; }, 0) / have.length) : null;
+    // a skill profile only gives an overall estimate when all four skills have a test result; it is never called a mock result
+    var est = have.length === 4 ? half(have.reduce(function (a, x) { return a + x; }, 0) / 4) : null;
     var overall = lf && typeof lf.overall === 'number' ? lf.overall : est;
     var g = (profile && profile.goal) || {};
     var wk = Date.now() - 7 * 864e5, week = attempts.filter(function (a) { return Date.parse(a.at) > wk; }).length;
@@ -59,7 +61,8 @@
   /** Small progress alerts that pop out of the app icon: band change since the last full exam, distance to target, work this week. */
   function alerts(d) {
     var a = [], f = d.full.filter(function (x) { return typeof x.overall === 'number'; });
-    if (f.length >= 2) { var ch = f[f.length - 1].overall - f[f.length - 2].overall; if (ch) a.push((ch > 0 ? '▲ +' : '▼ ') + b(Math.abs(ch)).replace(/^-/, '') + ' band'); }
+    // only a change of a whole band between full mocks is shown: half a band up or down is normal variation
+    if (f.length >= 2) { var ch = f[f.length - 1].overall - f[f.length - 2].overall; if (Math.abs(ch) >= 1) a.push((ch > 0 ? '▲ +' : '▼ −') + b(Math.abs(ch)) + ' band'); }
     if (d.overall != null && d.target != null) a.push(d.overall >= d.target ? '🎯 Target reached' : '🎯 ' + b(d.target - d.overall) + ' to go');
     else if (d.overall == null) a.push('🎓 Start a mock');
     if (d.week) a.push('✍️ ' + d.week + ' this week');
@@ -71,9 +74,9 @@
     var name = opts.name || 'Student', email = opts.email || '', tgt = d.target, cur = d.overall;
     var weak = SK.filter(function (s) { return typeof d.skills[s[0]] === 'number'; }).sort(function (x, y) { return d.skills[x[0]] - d.skills[y[0]]; })[0];
     var tip;
-    if (cur == null) tip = 'Take a full mock exam (all four skills) to put yourself on the ladder. Until then, every Listening or Reading mock, essay and speaking test adds a skill.';
+    if (cur == null) tip = d.skillsDone ? 'Your skill profile so far: ' + d.skillsDone + ' of 4 skills tested. Take a test in the other skill' + (d.skillsDone === 3 ? '' : 's') + ', or a full mock exam, to get an overall estimate.' : 'Complete your first assessment to establish your starting point: a Listening or Reading test is a good diagnostic.';
     else if (tgt != null && cur >= tgt) tip = '🎉 You are at your target of <b>' + b(tgt) + '</b>. Keep it steady with a full mock exam every two weeks, or raise your target.';
-    else tip = (tgt != null ? '<b>' + b(Math.max(0, tgt - cur)) + '</b> to go to reach <b>' + b(tgt) + '</b>. ' : '') + (weak ? 'Your lowest skill is <b>' + weak[1] + ' (' + b(d.skills[weak[0]]) + ')</b>: half a band there lifts your overall the fastest.' : '');
+    else tip = (tgt != null ? '<b>' + b(Math.max(0, tgt - cur)) + '</b> to go to reach <b>' + b(tgt) + '</b>. ' : '') + (weak ? 'Your lowest skill is <b>' + weak[1] + ' (' + b(d.skills[weak[0]]) + ')</b>: half a band there lifts your overall the fastest.' : '') + ' Half a band up or down between two tests is normal; look at the trend over several tests.';
     var ticks = ''; for (var i = 0; i <= 9; i++) ticks += '<span class="ifl-tk" style="left:' + pos(i) + '%"><i></i>' + i + '</span>';
     var dots = SK.map(function (s, k) { var v = d.skills[s[0]]; return typeof v === 'number' ? '<span class="ifl-dot" title="' + s[1] + ' ' + b(v) + '" style="left:calc(' + pos(v) + '% + ' + ((k - 1.5) * 6) + 'px);background:' + s[3] + '">' + s[2] + '</span>' : ''; }).join('');
     var rows = '';
@@ -88,13 +91,13 @@
     }
     return '<div class="ifl">' +
       '<div class="ifl-top">' + (window.IFAppIcon ? IFAppIcon.html(opts.icon || 'ielts-centre', alerts(d), 124) : '<div class="ifl-av">' + esc((name.trim()[0] || 'S').toUpperCase()) + '</div>') + '<div style="min-width:0"><small>YOUR ACCOUNT</small><h3>' + esc(name) + '</h3>' + (email ? '<div class="em">' + esc(email) + '</div>' : '') +
-      '<div class="ifl-chips"><span class="ifl-chip g">🎯 Target ' + (tgt != null ? b(tgt) : '–') + '</span>' + (opts.access ? '<span class="ifl-chip">' + esc(opts.access) + '</span>' : '') + (d.full.length ? '<span class="ifl-chip">' + d.full.length + ' full mock' + (d.full.length > 1 ? 's' : '') + '</span>' : '') + '</div></div></div>' +
-      '<div class="ifl-body"><div class="ifl-h"><div><b>Your band journey</b><div style="font-size:13px;color:#5b6b80">' + (cur == null ? 'Not on the ladder yet' : (d.fromFull ? 'From your last full mock exam' : 'Estimate from ' + d.skillsDone + ' of 4 skills') + ' · ' + NAMES[Math.floor(cur)] + ' user') + '</div></div><div class="ifl-big">' + b(cur) + '<small>/ 9.0</small></div></div>' +
+      '<div class="ifl-chips">' + (tgt != null ? '<span class="ifl-chip g">🎯 Target ' + b(tgt) + '</span>' : '<a class="ifl-chip g" style="text-decoration:none" href="' + (opts.goalHref || '#/progress') + '">🎯 Set your target band and exam date</a>') + (opts.access ? '<span class="ifl-chip">' + esc(opts.access) + '</span>' : '') + (d.full.length ? '<span class="ifl-chip">' + d.full.length + ' full mock' + (d.full.length > 1 ? 's' : '') + '</span>' : '') + '</div></div></div>' +
+      '<div class="ifl-body"><div class="ifl-h"><div><b>Your band journey</b><div style="font-size:13px;color:#5b6b80">' + (cur == null ? (d.skillsDone ? 'Skill profile · ' + d.skillsDone + ' of 4 skills tested' : 'Complete your first assessment to establish your starting point.') : (d.fromFull ? 'Latest full mock exam' : 'Skill profile from 4 separate skill tests (not a full mock)') + ' · ' + NAMES[Math.floor(cur)] + ' user') + '</div></div><div class="ifl-big">' + b(cur) + '<small>/ 9.0</small></div></div>' +
       '<div class="ifl-track"><div class="ifl-rail"><div class="ifl-fill" style="width:' + (cur == null ? 0 : pos(cur)) + '%"></div></div>' + ticks +
       (tgt != null ? '<div class="ifl-tg" style="left:' + pos(tgt) + '%"><i></i><span>🎯 ' + b(tgt) + '</span></div>' : '') +
       (cur != null ? '<div class="ifl-me" style="left:' + pos(cur) + '%"><span>You ' + b(cur) + '</span><i></i></div>' : '') + '</div>' +
       '<div class="ifl-ends"><span>Lowest</span><span>9.0 Expert</span></div>' +
-      '<div class="ifl-skills">' + SK.map(function (s) { var v = d.skills[s[0]]; return '<div class="ifl-sk"><span>' + s[1] + '</span><b>' + b(v) + '</b><div class="bar"><i style="width:' + (typeof v === 'number' ? pos(v) : 0) + '%;background:' + s[3] + '"></i></div></div>'; }).join('') + '</div>' +
+      '<div class="ifl-skills">' + SK.map(function (s) { var v = d.skills[s[0]]; return '<div class="ifl-sk"><span>' + s[1] + ' · latest test</span><b>' + b(v) + '</b><div class="bar"><i style="width:' + (typeof v === 'number' ? pos(v) : 0) + '%;background:' + s[3] + '"></i></div></div>'; }).join('') + '</div>' +
       '<p class="ifl-tip">' + tip + '</p>' + rows + (opts.cta || '') + '</div></div>';
   }
   window.IFLadder = { compute: compute, html: html, half: half, band: b };

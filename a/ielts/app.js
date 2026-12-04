@@ -48,8 +48,26 @@
     try { ME = await api('me'); } catch (e) { ME = null; if (e.status === 401) USER = null; }
     return ME;
   }
-  function role() { return ME && ME.profile && ME.profile.role; }
-  window.IFC = { me: function () { return ME; }, api: function (p, o) { return api(p, o); }, loadMe: function () { return loadMe(); }, needAccount: function (n) { return needAccount(n); } };
+  /* Preview as student (staff only, 4 Dec 2026): the Centre shows the student view, and nothing is saved: every request
+     that would write (results, essays, speaking, goals, exams) is stopped here before it leaves the browser. It gives no
+     extra permissions: the server still sees the staff account, and staff work is never in the student lists. */
+  var PREVIEW = (function () { try { return sessionStorage.getItem('ielts.preview') === '1'; } catch (e) { return false; } })();
+  function realRole() { return ME && ME.profile && ME.profile.role; }
+  function role() { var r = realRole(); return PREVIEW && (r === 'admin' || r === 'teacher') ? 'student' : r; }
+  function setPreview(on) { try { if (on) sessionStorage.setItem('ielts.preview', '1'); else sessionStorage.removeItem('ielts.preview'); } catch (e) {} location.hash = '#/'; location.reload(); }
+  if (PREVIEW) {
+    var _f = window.fetch.bind(window);
+    window.fetch = function (u, o) {
+      var m = ((o && o.method) || 'GET').toUpperCase();
+      if (m !== 'GET' && /\/api\/ielts\//.test(String(u)) && !/\/api\/ielts\/(live|score-live)/.test(String(u))) {
+        toast('Preview as student: nothing is saved.');
+        return Promise.resolve(new Response(JSON.stringify({ error: 'preview' }), { status: 409, headers: { 'Content-Type': 'application/json' } }));
+      }
+      return _f(u, o);
+    };
+  }
+  function roleLabel() { var r = realRole(); return r === 'admin' ? 'Admin · Teacher' : r === 'teacher' ? 'Teacher' : r === 'student' ? 'Student' : ''; }
+  window.IFC = { preview: function () { return PREVIEW; }, roleLabel: function () { return roleLabel(); }, me: function () { return ME; }, api: function (p, o) { return api(p, o); }, loadMe: function () { return loadMe(); }, needAccount: function (n) { return needAccount(n); } };
   function staff() { return role() === 'teacher' || role() === 'admin'; }
   function needAccount(next) {
     if (!USER) { lsSet('ielts.next', next || location.hash); go('#/login'); return true; }
@@ -60,12 +78,34 @@
     var who = $('#who');
     if (USER) {
       var n = (ME && ME.profile && ME.profile.name) || USER.name || USER.email;
-      who.innerHTML = '<a class="chip" href="#/progress" title="' + esc(USER.email) + '">' + esc(n.split(' ')[0]) + (role() === 'admin' ? ' · Admin' : role() === 'teacher' ? ' · Teacher' : '') + '</a><button class="btn ghost sm" id="out">Sign out</button>';
+      var rl = roleLabel();
+      who.innerHTML = '<a class="chip" href="#/progress" title="' + esc(USER.email) + '">' + esc(n.split(' ')[0]) + (rl && rl !== 'Student' ? ' · ' + esc(rl) : '') + '</a><button class="btn ghost sm" id="out">Sign out</button>';
+      var pb = $('#previewbar');
+      if (PREVIEW && !pb) { pb = document.createElement('div'); pb.id = 'previewbar'; pb.setAttribute('role', 'status'); pb.style.cssText = 'background:#E3C77E;color:#0B2545;font-weight:700;text-align:center;padding:8px 12px;font-size:14px'; pb.innerHTML = '👁 Preview as student · nothing you do here is saved <button class="btn sm" id="pvx" style="margin-left:10px">Exit preview</button>'; document.body.insertBefore(pb, document.body.firstChild); $('#pvx').onclick = function () { setPreview(false); }; }
       $('#out').onclick = async function () { try { await ID.logout(); } catch (e) {} USER = null; ME = null; header(); go('#/'); toast('Signed out'); };
     } else who.innerHTML = '<a class="btn sm" href="#/login">Sign in</a>';
     $('[data-nav=teacher]').hidden = !staff();
+    setNav();
+    var hb = document.querySelector('.ifnav a.home'); if (hb && !hb.dataset.ielts) { hb.dataset.ielts = 1; hb.title = 'IF Academy home page (leaves the IELTS Centre)'; var sp = hb.querySelector('span'); if (sp) sp.textContent = 'Academy'; }
   }
-  function setNav(k) { document.querySelectorAll('.nav a').forEach(function (a) { a.classList.toggle('on', a.dataset.nav === k); }); }
+  /* The menu (4 Dec 2026): Overview · Skill Practice · Skill Tests · Full Mock Exams · My Progress · Study Resources (· Students).
+     Which item is lit depends only on the address, so every page (also those in rl.js and full.js) lights the right one. */
+  function navKey() {
+    var p = location.hash.replace(/^#\/?/, '').split('/'), a = p[0];
+    if (!a) return 'home';
+    if (/^(practice|listening|lprac|reading|rprac|writing|write|report)$/.test(a)) return 'practice';
+    if (a === 'speaking') return 'practice';
+    if (a === 'speak') return p[2] === 'full' ? 'tests' : 'practice';
+    if (/^(tests|lmock|rmock|mock|mockreport|speakmock)$/.test(a)) return 'tests';
+    if (/^(exam|examreport|examcheck)$/.test(a)) return 'exam';
+    if (a === 'progress') return 'progress';
+    if (a === 'resources' || a === 'app') return 'resources';
+    if (a === 'teacher') return 'teacher';
+    return '';
+  }
+  function setNav() { var k = navKey(); document.querySelectorAll('.nav a').forEach(function (a) { var on = a.dataset.nav === k; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }); }
+  window.IFNAV = setNav;
+  window.addEventListener('hashchange', function () { setTimeout(setNav, 0); });
   function cleanup() { stopFns.forEach(function (f) { try { f(); } catch (e) {} }); stopFns = []; }
 
   /* ---------------- apps (existing IELTS tools) ---------------- */
@@ -84,31 +124,108 @@
     $('#ptitle').textContent = a.name; $('#pnew').href = a.path; document.title = a.name + ' · IF Academy';
     stopFns.push(function () { p.classList.remove('on'); p.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; f.removeAttribute('src'); });
   }
-  $('#pback').onclick = function () { go('#/'); };
+  $('#pback').onclick = function () { go('#/resources'); };
 
   /* ---------------- views ---------------- */
+  /* ---------------- what each result is (4 Dec 2026) ----------------
+     practice  = one part, one task, one topic (hints and answers allowed)
+     test      = a complete, timed test of one skill: Listening/Reading test, the 60-minute Writing paper, a full Speaking test
+     full mock = all four skills in one sitting (profile.full, see full.js)
+     Listening and Reading are scored with the answer key and the usual band table; Writing and Speaking are AI estimates. */
+  function kindOf(a) { return a.mock || (a.skill === 'speaking' && a.part === 0) ? 'test' : 'practice'; }
+  function skillOf(a) { return a.skill || 'writing'; }
+  function methodOf(a) { return skillOf(a) === 'listening' || skillOf(a) === 'reading' ? 'Answer key' : 'AI-estimated'; }
+  function statusOf(a) {
+    if (typeof a.band === 'number') return methodOf(a) === 'Answer key' ? 'Scored' : 'AI-estimated band';
+    if (a.score != null) return 'Scored (practice, no band)';
+    return a.saved || a.late ? 'Saved, not marked' : 'Not marked';
+  }
+  var SKN = { listening: 'Listening', reading: 'Reading', writing: 'Writing', speaking: 'Speaking' };
+  /** Latest result of a complete skill test, per skill (practice does not count). Writing: the 60-minute paper (T1 + 2 × T2). */
+  function testBands(att) {
+    var out = {}, last = function (f) { var l = att.filter(f); return l.length ? l[l.length - 1] : null; };
+    ['listening', 'reading'].forEach(function (k) { var a = last(function (a) { return a.skill === k && a.mock && typeof a.band === 'number'; }); out[k] = a ? { band: a.band, at: a.at, id: a.id } : null; });
+    var wm = last(function (a) { return skillOf(a) === 'writing' && a.mock && typeof a.band === 'number'; });
+    if (wm) { var pair = att.filter(function (a) { return a.mock === wm.mock && typeof a.band === 'number'; }), t1 = pair.filter(function (a) { return a.part === 1; })[0], t2 = pair.filter(function (a) { return a.part === 2; })[0];
+      out.writing = { band: t1 && t2 ? half((t1.band + 2 * t2.band) / 3) : wm.band, at: wm.at, mock: wm.mock }; } else out.writing = null;
+    var sp = last(function (a) { return a.skill === 'speaking' && a.part === 0 && typeof a.band === 'number'; }); out.speaking = sp ? { band: sp.band, at: sp.at, id: sp.id } : null;
+    return out;
+  }
+  /** The next thing to do, from real results only. No results → a diagnostic test, never an invented weakness. */
+  function nextStep(att, prof) {
+    var run = window.IFFULL && IFFULL.active();
+    if (run) return { href: '#/exam', title: 'Continue Full Mock Exam ' + run.n, why: 'You stopped after ' + run.step + ' of 4 sections. Your exam is waiting.' };
+    var wm = lsGet('ielts.mock'); if (wm && wm.status === 'running') return { href: '#/mock/run', title: 'Finish your Writing test', why: 'Your 60-minute Writing paper is still open.' };
+    var tb = testBands(att), have = Object.keys(tb).filter(function (k) { return tb[k]; });
+    if (!have.length) return { href: '#/lmock/lt1', title: 'Diagnostic: Listening Test 1', why: 'You have no assessed results yet. A first test shows your starting point; Reading Test 1 is a good second step.' };
+    var missing = ['listening', 'reading', 'writing', 'speaking'].filter(function (k) { return !tb[k]; });
+    if (missing.length) { var m = missing[0], h = { listening: '#/lmock/lt1', reading: '#/rmock/rt1', writing: '#/mock', speaking: '#/tests#speaking' }[m]; return { href: h, title: 'Take a ' + SKN[m] + ' test', why: 'You have results in ' + have.map(function (k) { return SKN[k]; }).join(', ') + '. A ' + SKN[m] + ' test completes your skill profile.' }; }
+    var weak = have.sort(function (a, b) { return tb[a].band - tb[b].band; })[0];
+    var full = (prof.full || []).filter(function (x) { return typeof x.overall === 'number'; });
+    if (!full.length) return { href: '#/exam', title: 'Take your first Full Mock Exam', why: 'You have a result in all four skills. A full mock shows how you do across a whole test day.' };
+    return { href: { listening: '#/listening', reading: '#/reading', writing: '#/writing', speaking: '#/speaking' }[weak], title: 'Practise ' + SKN[weak], why: 'Your lowest latest test result is ' + SKN[weak] + ' (' + band(tb[weak].band) + ').' };
+  }
+  function entryCards() {
+    return '<section class="section"><div class="grid">' +
+      '<a class="card" href="#/practice"><span class="tag">Learn and improve</span><h3>1 · Practise a skill</h3><p>One part, task or topic at a time, with hints, explanations, transcripts and retries. Saved as practice.</p><span class="go">Skill Practice →</span></a>' +
+      '<a class="card" href="#/tests"><span class="tag">Assess one skill</span><h3>2 · Take a skill test</h3><p>A complete, timed Listening, Reading, Writing or Speaking test. No hints; the result comes after you submit.</p><span class="go">Skill Tests →</span></a>' +
+      '<a class="card" href="#/exam"><span class="tag">All four skills</span><h3>3 · Start a full mock exam</h3><p>Listening, Reading, Writing and Speaking in one sitting, about 2 h 45 min, with one overall estimated band.</p><span class="go">Full Mock Exams →</span></a>' +
+      '</div></section>';
+  }
   function vHome() {
-    setNav('home');
-    var att = (ME && ME.attempts) || [];
-    var scored = att.filter(function (a) { return typeof a.band === 'number'; });
-    var snap = '';
+    setNav();
+    var att = (ME && ME.attempts) || [], dash = '';
     if (USER && role()) {
-      var last = scored.slice(-5), avg = last.length ? half(last.reduce(function (s, a) { return s + a.band; }, 0) / last.length) : null;
-      snap = window.IFLadder ? '<section class="section">' + ladderHtml(false) + '</section>' : '<section class="section"><div class="sec-head"><div><h2>Welcome back, ' + esc((ME.profile.name || '').split(' ')[0]) + '</h2><p>Your Writing so far.</p></div><a class="btn ghost sm" href="#/progress">Full progress →</a></div>' +
-        '<div class="stats" style="margin-top:0"><div class="stat"><span>Essays marked</span><b>' + scored.length + '</b></div>' +
-        '<div class="stat"><span>Latest band</span><b>' + band(scored.length ? scored[scored.length - 1].band : null) + '</b></div>' +
-        '<div class="stat"><span>Average (last 5)</span><b>' + band(avg) + '</b></div></div></section>';
+      var nx = nextStep(att, ME.profile), fb = att.filter(function (a) { return typeof a.band === 'number' && (skillOf(a) === 'writing' || a.skill === 'speaking'); }).slice(-1)[0];
+      var fbH = fb ? '<a class="card" href="#/report/' + fb.id + '" style="min-height:0"><span class="tag">Recent feedback · ' + esc(when(fb.at)) + '</span><h3 style="font-size:17px">' + esc(fb.title || SKN[skillOf(fb)]) + '</h3><p>' + SKN[skillOf(fb)] + ' · AI-estimated practice band ' + band(fb.band) + '. Open the report for corrections and the next step.</p><span class="go">Open feedback →</span></a>'
+        : '<div class="card" style="min-height:0"><span class="tag">Recent feedback</span><p>Feedback appears here after your first marked essay or speaking test.</p></div>';
+      dash = '<section class="section">' + ladderHtml(false) + '</section>' +
+        '<section class="section"><div class="grid"><div class="card" style="min-height:0;border:2px solid var(--gold,#b08a3e)"><span class="tag">Next recommended activity</span><h3 style="font-size:19px">' + esc(nx.title) + '</h3><p>' + esc(nx.why) + '</p><a class="btn gold" href="' + nx.href + '" style="align-self:flex-start">Continue learning →</a></div>' + fbH + '</div></section>';
     } else if (!USER) {
-      snap = '<section class="section"><div class="card" style="flex-direction:row;flex-wrap:wrap;align-items:center;gap:16px"><div style="flex:1;min-width:240px"><h3>Create your IELTS account</h3><p>IF students register with their class code. Your essays, bands and progress are saved to your account on any device.</p></div><div class="row"><a class="btn" href="#/register">Create account</a><a class="btn ghost" href="#/login">Sign in</a></div></div></section>';
+      dash = '<section class="section"><div class="card" style="flex-direction:row;flex-wrap:wrap;align-items:center;gap:16px"><div style="flex:1;min-width:240px"><h3>Create your IELTS account</h3><p>IF students register with their class code. Your results and progress are saved to your account on any device.</p></div><div class="row"><a class="btn gold" href="#/register">Create account</a><a class="btn ghost" href="#/login">Sign in</a></div></div></section>';
     }
-    view.innerHTML =
-      '<section class="hero"><div class="eyebrow">IF Academy · Academic IELTS</div><h1>IELTS Centre</h1>' +
-      '<p class="lead">Everything for IELTS in one place: Listening, Reading, Writing and Speaking, each with practice and a full mock test, plus vocabulary apps and your progress over time.</p><div class="row" style="margin-top:16px"><a class="btn gold" href="#/exam">Full mock exams · all 4 skills</a><a class="btn ghost" href="#/progress">My band ladder</a></div></section>' + snap +
-      (window.IFRL ? IFRL.skillsHTML() : '') +
-      '<section class="section"><div class="sec-head"><div><h2>Study and practise</h2><p>Each place has one job: practise the four skills, study the vocabulary book, or play and revise grammar. Marked tests are above.</p></div></div><div class="grid">' +
+    view.innerHTML = '<section class="hero" style="padding-bottom:4px"><div class="eyebrow">IF Academy · Academic IELTS</div><h1>IELTS Centre</h1>' +
+      '<p class="lead">Practise each skill, test one skill at a time, or sit a full mock exam. Our tests are original, written in the IELTS format; results are estimates, not official IELTS scores.</p>' +
+      (staff() && !PREVIEW ? '<div class="row" style="margin-top:12px"><button class="btn ghost sm" id="pv">👁 Preview as student</button><a class="btn ghost sm" href="#/teacher">Students</a></div>' : '') + '</section>' +
+      dash + entryCards();
+    var pv = $('#pv'); if (pv) pv.onclick = function () { setPreview(true); };
+  }
+  function vPractice() {
+    setNav();
+    var c = function (tag, h, p, links) { return '<div class="card"><span class="tag">' + tag + '</span><h3>' + h + ' <span class="badge">Practice</span></h3><p>' + p + '</p><div class="row" style="margin-top:auto;gap:6px">' + links.map(function (l, i) { return '<a class="btn ' + (i ? 'ghost ' : '') + 'sm" href="' + l[1] + '">' + l[0] + '</a>'; }).join('') + '</div></div>'; };
+    view.innerHTML = '<section class="hero"><div class="eyebrow">Learn and improve</div><h1>Skill Practice</h1><p class="lead">Work on one part, task, topic or question type at a time. Practice has hints, explanations, transcripts and retries, and it is saved separately from your tests.</p></section>' +
+      '<section class="section"><div class="grid">' +
+      c('Listening · by part', 'Listening', 'Practise one part (forms, maps, discussions, lectures). Replay the recording and read the transcript after checking.', [['Choose a part', '#/listening']]) +
+      c('Reading · by passage', 'Reading', 'One passage at a time with every question type. Check your answers and read why each answer is right.', [['Choose a passage', '#/reading']]) +
+      c('Writing · Task 1 & 2', 'Writing', 'One chart, map or essay at a time, with key features, a plan, useful phrases and a model answer. Marked with an AI-estimated practice band.', [['Task 1', '#/writing/task1'], ['Task 2', '#/writing/task2']]) +
+      c('Speaking · Parts 1–3', 'Speaking', 'Answer one part on a topic out loud. You get an AI-estimated practice band and corrections.', [['Choose a topic', '#/speaking']]) +
+      '</div></section>' +
+      '<section class="section"><div class="sec-head"><div><h2>More study</h2><p>Vocabulary, grammar and lessons are in <a href="#/resources">Study Resources</a>.</p></div></div></section>';
+  }
+  async function vTests() {
+    setNav();
+    view.innerHTML = '<p style="margin-top:30px"><span class="spin"></span> Loading…</p>';
+    var L = await (await fetch('data/listening.json')).json(), R = await (await fetch('data/reading.json')).json(); await loadSpeak();
+    var att = (ME && ME.attempts) || [], tb = testBands(att);
+    var lastOf = function (sk, id) { var l = att.filter(function (a) { return a.skill === sk && a.mock === id && typeof a.band === 'number'; }); return l.length ? l[l.length - 1] : null; };
+    var list = function (tests, sk, base) { return '<div class="task-list">' + tests.map(function (t) { var r = lastOf(sk, t.id); return '<a class="task" href="' + base + t.id + '"><div><span class="id">' + esc(t.id.toUpperCase()) + '</span><b>' + esc(t.name) + '</b><span class="k">' + (sk === 'listening' ? '4 parts · 40 questions · about 30 min' : '3 passages · 40 questions · 60 min') + '</span></div>' + (r ? '<div class="best"><span>Last</span><strong>' + band(r.band) + '</strong></div>' : '') + '<span class="go">Start →</span></a>'; }).join('') + '</div>'; };
+    var sec = function (id, h, rules, inner) { return '<section class="section" id="' + id + '"><div class="sec-head"><div><h2>' + h + '</h2><p>' + rules + '</p></div></div>' + inner + '</section>'; };
+    view.innerHTML = '<section class="hero"><div class="eyebrow">Assess one skill</div><h1>Skill Tests</h1><p class="lead">A complete, timed test of one skill. There are no hints or answers during the test; your score and feedback come after you submit. Results are kept apart from practice and from full mock exams.</p>' +
+      '<div class="stats" style="margin-top:14px">' + ['listening', 'reading', 'writing', 'speaking'].map(function (k) { return '<div class="stat"><span>' + SKN[k] + ' · latest test</span><b>' + band(tb[k] && tb[k].band) + '</b></div>'; }).join('') + '</div></section>' +
+      sec('listening', 'Listening tests', 'About 30 minutes, 4 recordings, 40 questions. Each recording plays once, with reading time before each part and 2 minutes to check at the end (as in IELTS on computer). Scored with the answer key; the band comes from the usual conversion table.', list(L.tests, 'listening', '#/lmock/')) +
+      sec('reading', 'Reading tests', '60 minutes, 3 passages, 40 questions. Scored with the answer key; the band comes from the usual Academic conversion table.', list(R.tests, 'reading', '#/rmock/')) +
+      sec('writing', 'Writing test', '60 minutes for Task 1 (150+ words, about 20 min) and Task 2 (250+ words, about 40 min). Submitted automatically when time runs out. Marked by AI on the four official criteria: an AI-estimated practice band, not an examiner\'s score.', '<a class="btn gold" href="#/mock">Start the Writing test</a>') +
+      sec('speaking', 'Speaking tests', '11–14 minutes: Part 1 interview, Part 2 long turn (1 minute to prepare, up to 2 minutes to speak), Part 3 discussion. Needs a microphone and Chrome, Edge or Safari. AI-estimated practice band.', '<div class="row" style="gap:6px;flex-wrap:wrap">' + SBANK.topics.map(function (t) { return '<a class="btn ghost sm" href="#/speak/' + t.id + '/full">' + esc(t.name) + '</a>'; }).join('') + '</div>');
+    if (location.hash.indexOf('#', 1) > 0) { var el = document.getElementById(location.hash.split('#')[2]); if (el) el.scrollIntoView(); }
+  }
+  function vResources() {
+    setNav();
+    view.innerHTML = '<section class="hero"><div class="eyebrow">Study Resources</div><h1>Study Resources</h1><p class="lead">Courses, vocabulary, grammar and games that support your IELTS preparation.</p></section>' +
+      '<section class="section"><div class="grid">' +
+      '<a class="card" href="/app/ielts/"><span class="tag">Lessons · IF IELTS app</span><h3>IELTS lessons</h3><p>The IELTS course lesson by lesson, with the slides used in class.</p><span class="go">Open →</span></a>' +
       APPS.filter(function (a) { return !a.hidden; }).map(function (a) { return '<a class="card" href="#/app/' + a.slug + '"><span class="tag">' + esc(a.tag) + '</span><h3>' + esc(a.name) + '</h3><p>' + esc(a.desc) + '</p><span class="go">Open →</span></a>'; }).join('') +
       '</div></section>' +
-      '<section class="section"><div class="sec-head"><div><h2>Official free samples</h2><p>Real IELTS papers are copyrighted, so our tasks are original, written in the exact IELTS format on topics that recur in the exam. For official sample questions, use the free materials from the test owners.</p></div></div>' +
+      '<section class="section"><div class="sec-head"><div><h2>Official free samples</h2><p>Real IELTS papers are copyrighted, so our tasks are original, written in the IELTS format. For official sample questions, use the free materials from the test owners.</p></div></div>' +
       '<div class="row"><a class="btn ghost sm" href="https://ielts.org/take-a-test/preparation-resources/sample-test-questions/academic-test" target="_blank" rel="noopener">IELTS.org samples ↗</a><a class="btn ghost sm" href="https://takeielts.britishcouncil.org/take-ielts/prepare/free-ielts-practice-tests/writing" target="_blank" rel="noopener">British Council practice ↗</a></div></section>';
   }
 
@@ -224,7 +341,7 @@
     await loadBank();
     tab = tab === 'task1' ? 'task1' : 'task2';
     var best = bestByTask(), list = BANK[tab];
-    view.innerHTML = '<section class="hero"><div class="eyebrow">Writing · AI marked</div><h1>Writing practice</h1>' +
+    view.innerHTML = '<section class="hero"><div class="eyebrow">Writing · AI-estimated practice band</div><h1>Writing practice</h1>' +
       '<p class="lead">Choose a task. While you write, a live band estimate updates each time you pause; submit for a full report with corrections and a model answer.</p>' +
       '<div class="row" style="margin-top:16px"><a class="btn gold" href="#/mock">Take a full mock test (60 min)</a><a class="btn ghost" href="/app/ielts/">IELTS lessons in the IF IELTS app</a></div></section>' +
       '<div class="filters" role="group"><button data-t="task1" aria-pressed="' + (tab === 'task1') + '">Task 1 · Charts (' + BANK.task1.length + ')</button><button data-t="task2" aria-pressed="' + (tab === 'task2') + '">Task 2 · Essays (' + BANK.task2.length + ')</button></div>' +
@@ -343,13 +460,14 @@
     var r = a.result, t = task(a.taskId), n = critNames(a.part);
     if (!r) {
       var WHY = { late: 'It was handed in late.', short: 'It was too short to mark (under 20 words).', members: 'AI marking needs full access, so it was saved without a band.', quota: 'The daily marking limit was reached, so it was saved without a band.', ai: 'The AI marking did not work at that moment, so it was saved without a band.' };
-      return '<div class="report-head"><div class="big"><small>Band</small>–</div><div><div class="eyebrow" style="color:var(--gold-soft)">Writing Task ' + a.part + ' · ' + esc(a.title) + lateNote(a) + '</div><p style="margin-top:6px">Your writing is saved and your teacher can see it. ' + esc(WHY[a.saved] || '') + '</p></div></div>' +
+      return '<div class="report-head"><div class="big"><small>AI-estimated band</small>–</div><div><div class="eyebrow" style="color:var(--gold-soft)">Writing Task ' + a.part + ' · ' + esc(a.title) + lateNote(a) + '</div><p style="margin-top:6px">Your writing is saved and your teacher can see it. ' + esc(WHY[a.saved] || '') + '</p></div></div>' +
         '<section class="section"><h3>Your answer · ' + (a.words || 0) + ' words</h3><div class="essay-view" style="margin-top:8px">' + esc(a.text || '') + '</div>' +
         (t ? '<details class="model"><summary>The question</summary><div>' + esc(t.prompt) + '</div>' + (a.part === 1 ? IELTSChart(t) : '') + '</details>' : '') + '</section>' +
         (opts.teacher ? '' : '<div class="row" style="margin-top:22px"><a class="btn" href="#/write/' + a.taskId + '">Try this task again</a><a class="btn ghost" href="#/progress">My progress</a></div>');
     }
-    var h = '<div class="report-head"><div class="big"><small>Band</small>' + band(r.overall) + '</div><div><div class="eyebrow" style="color:var(--gold-soft)">Writing Task ' + a.part + ' · ' + esc(a.title) + '</div><p style="margin-top:6px">' + esc(r.summary || '') + '</p><p style="margin-top:6px;font-size:14px">' + a.words + ' words' + (a.seconds ? ' · ' + Math.round(a.seconds / 60) + ' min' : '') + ' · ' + when(a.at) + '</p></div></div>';
+    var h = '<div class="report-head"><div class="big"><small>AI-estimated band</small>' + band(r.overall) + '</div><div><div class="eyebrow" style="color:var(--gold-soft)">Writing Task ' + a.part + ' · ' + esc(a.title) + '</div><p style="margin-top:6px">' + esc(r.summary || '') + '</p><p style="margin-top:6px;font-size:14px">' + a.words + ' words' + (a.seconds ? ' · ' + Math.round(a.seconds / 60) + ' min' : '') + ' · ' + when(a.at) + '</p></div></div>';
     h += '<div class="rcrit">' + Object.keys(n).map(function (k) { var c = r.criteria[k] || {}; return '<div class="card"><span class="tag">' + n[k] + '</span><div class="band">' + band(c.band) + '</div><p>' + esc(c.comment || '') + '</p></div>'; }).join('') + '</div>';
+    h += '<p class="hint" style="margin-top:10px">AI-estimated practice band: an AI marker\'s estimate against the four IELTS criteria. It is not an examiner\'s mark or an official IELTS score.</p>';
     if (r.strengths && r.strengths.length) h += '<section class="section"><h3>What went well</h3><ul class="list">' + r.strengths.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul></section>';
     if (r.improve && r.improve.length) h += '<section class="section"><h3>How to raise your band</h3><ul class="list">' + r.improve.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul></section>';
     if (r.corrections && r.corrections.length) h += '<section class="section"><h3>Corrections</h3><div class="corr">' + r.corrections.map(function (c) { return '<div><del>' + esc(c.original) + '</del> → <ins>' + esc(c.better) + '</ins><small>' + esc(c.why) + '</small></div>'; }).join('') + '</div></section>';
@@ -453,8 +571,12 @@
     var att = ((ME && ME.attempts) || []).filter(function (a) { return a.mock === mid; });
     var t1 = att.filter(function (a) { return a.part === 1; })[0], t2 = att.filter(function (a) { return a.part === 2; })[0];
     var b1 = t1 ? t1.band : 0, b2 = t2 ? t2.band : 0, overall = typeof b1 === 'number' || typeof b2 === 'number' ? half(((b1 || 0) + 2 * (b2 || 0)) / 3) : null;
-    if (window.IFFULL) IFFULL.done('writing', att.some(function (a) { return typeof a.band === 'number'; }) ? overall : null, mid);
-    view.innerHTML = '<div class="report-head"><div class="big"><small>Writing band</small>' + band(overall) + '</div><div><div class="eyebrow" style="color:var(--gold-soft)">Mock test · ' + when((t2 || t1 || {}).at) + '</div><p style="margin-top:6px">Task 1 scored ' + band(t1 ? b1 : null) + ' and Task 2 scored ' + band(t2 ? b2 : null) + '. In IELTS, Task 2 counts twice as much as Task 1.</p></div></div>' +
+    if (window.IFFULL && IFFULL.done('writing', att.some(function (a) { return typeof a.band === 'number'; }) ? overall : null, mid)) {
+      // in a full mock exam the marking stays hidden until the final report
+      view.innerHTML = '<section class="hero"><div class="eyebrow">Full mock exam · section submitted</div><h1>Writing submitted</h1><p class="lead">Both tasks are saved and ' + (att.some(function (a) { return typeof a.band === 'number'; }) ? 'marked' : 'stored (marking could not be completed, so Writing will show as not marked)') + '. Scores and feedback for all four sections come together in the final report, after Speaking.</p><p class="hint" style="margin-top:12px">Use the bar at the bottom of the screen to start Speaking when you are ready.</p></section>';
+      return;
+    }
+    view.innerHTML = '<div class="report-head"><div class="big"><small>AI-estimated Writing band</small>' + band(overall) + '</div><div><div class="eyebrow" style="color:var(--gold-soft)">Mock test · ' + when((t2 || t1 || {}).at) + '</div><p style="margin-top:6px">Task 1 scored ' + band(t1 ? b1 : null) + ' and Task 2 scored ' + band(t2 ? b2 : null) + '. In IELTS, Task 2 counts twice as much as Task 1.</p></div></div>' +
       '<div class="grid" style="margin-top:16px">' + [t1, t2].map(function (a, i) {
         return a ? '<a class="card" href="#/report/' + a.id + '"><span class="tag">Task ' + (i + 1) + ' · ' + a.words + ' words' + (a.saved ? ' · not marked' : '') + lateNote(a) + '</span><h3>' + esc(a.title) + '</h3><div style="font-family:var(--serif);font-size:34px;color:var(--navy);font-weight:700">' + band(a.band) + '</div><span class="go">Full report →</span></a>'
           : '<div class="card dim"><span class="tag">Task ' + (i + 1) + '</span><h3>Not answered</h3><p>An unanswered task scores 0.</p></div>';
@@ -496,11 +618,26 @@
       var v = crit[k].filter(function (x) { return typeof x === 'number'; }); var m = v.length ? half(v.reduce(function (s, x) { return s + x; }, 0) / v.length) : null;
       return '<div class="stat"><span>' + k + '</span><b>' + band(m) + '</b></div>';
     }).join('') + '</div></section>';
-    h += '<section class="section"><h3>All work</h3>' + (att.length ? '<div class="tscroll" style="margin-top:8px"><table class="t"><thead><tr><th>Date</th><th>Task</th><th>Words / score</th><th>Band</th><th></th></tr></thead><tbody>' +
-      att.slice().reverse().map(function (a) {
-        return '<tr><td>' + when(a.at) + '</td><td>' + (a.mock ? '<span class="badge">Mock</span> ' : '') + (a.skill === 'speaking' ? '<span class="badge ai">Speaking</span> ' + esc(a.title) : a.skill === 'listening' ? '<span class="badge lis">Listening</span> ' + esc(a.title) : a.skill === 'reading' ? '<span class="badge rea">Reading</span> ' + esc(a.title) : 'Task ' + a.part + ' · ' + esc(a.title)) + lateNote(a) + (a.saved ? ' <span class="badge">Saved · not marked</span>' : '') + '</td><td>' + (a.total ? a.score + ' / ' + a.total : (a.words || '–')) + '</td><td><b>' + band(a.band) + '</b></td><td style="white-space:nowrap"><a href="' + base + a.id + '">Report</a> · <button class="linkbtn" data-del="' + a.id + '">Delete</button></td></tr>';
-      }).join('') + '</tbody></table></div>' : '<div class="empty" style="margin-top:8px">No marked work yet. <a href="#/writing">Start with a writing task</a>.</div>') + '</section>';
+    // All work, with filters (4 Dec 2026): practice, skill tests and full mock exams are kept apart; each row says how it was assessed.
+    var full = (prof.full || []).slice().reverse(), KL = { practice: 'Practice', test: 'Skill test' };
+    var rows = att.slice().reverse().map(function (a) {
+      var k = kindOf(a), sk = skillOf(a);
+      return '<tr data-k="' + k + '"><td>' + when(a.at) + '</td><td><span class="badge' + (k === 'test' ? ' ai' : '') + '">' + KL[k] + '</span></td><td>' + SKN[sk] + ' · ' + (sk === 'writing' ? 'Task ' + a.part + ' · ' : '') + esc(a.title) + lateNote(a) + '</td><td>' + (a.total ? a.score + ' / ' + a.total : (a.words ? a.words + ' words' : '–')) + '</td><td><b>' + band(a.band) + '</b></td><td><small>' + statusOf(a) + (typeof a.band === 'number' ? ' · ' + methodOf(a) : '') + '</small></td><td style="white-space:nowrap"><a href="' + base + a.id + '">Report</a>' + (base === '#/report/' ? ' · <button class="linkbtn" data-del="' + a.id + '">Delete</button>' : '') + '</td></tr>';
+    }).concat(full.map(function (x) {
+      var st = x.overall != null ? 'Completed · all four skills' : x.status === 'in_progress' ? 'In progress' : x.status === 'interrupted' ? 'Interrupted' : 'Submitted · not all four skills';
+      return '<tr data-k="full"><td>' + when(x.at) + '</td><td><span class="badge gold">Full mock</span></td><td>Mock Exam ' + x.n + ' · L ' + band(x.bands && x.bands.listening) + ' · R ' + band(x.bands && x.bands.reading) + ' · W ' + band(x.bands && x.bands.writing) + ' · S ' + band(x.bands && x.bands.speaking) + '</td><td>–</td><td><b>' + band(x.overall) + '</b></td><td><small>' + st + '</small></td><td>' + (base === '#/report/' ? '<a href="#/examreport/' + x.id + '">Report</a>' : '') + '</td></tr>';
+    }));
+    h += '<section class="section"><h3>All work</h3><div class="filters" role="group" aria-label="Show" id="pfilt"><button data-f="all" aria-pressed="true">All</button><button data-f="practice" aria-pressed="false">Practice</button><button data-f="test" aria-pressed="false">Skill tests</button><button data-f="full" aria-pressed="false">Full mock exams</button></div>' +
+      (rows.length ? '<div class="tscroll" style="margin-top:8px"><table class="t"><thead><tr><th>Date</th><th>Type</th><th>Task</th><th>Words / score</th><th>Band</th><th>Assessment</th><th></th></tr></thead><tbody>' + rows.join('') + '</tbody></table></div>' : '<div class="empty" style="margin-top:8px">No results yet. <a href="#/practice">Start with Skill Practice</a> or <a href="#/tests">take a skill test</a>.</div>') +
+      '<p class="hint" style="margin-top:8px">Listening and Reading: answer-key score, band from the usual conversion table. Writing and Speaking: AI-estimated practice band. None of these are official IELTS results. Results from before 4 Dec 2026 are kept unchanged; Writing and Speaking practice done before then is listed as practice.</p></section>';
     return h;
+  }
+  function wireFilters() {
+    var f = view.querySelector('#pfilt'); if (!f) return;
+    f.querySelectorAll('button').forEach(function (b) { b.onclick = function () {
+      f.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      view.querySelectorAll('tr[data-k]').forEach(function (r) { r.hidden = b.dataset.f !== 'all' && r.dataset.k !== b.dataset.f; });
+    }; });
   }
   function wireDeletes(prefix, refresh) {
     view.querySelectorAll('[data-del]').forEach(function (b) {
@@ -518,8 +655,8 @@
     var d = IFLadder.compute(ME.attempts || [], ME.profile), g = ME.profile.goal || {}, days = null;
     if (g.date) { days = Math.ceil((new Date(g.date + 'T09:00:00') - Date.now()) / 864e5); if (days < 0) days = null; }
     return IFLadder.html(d, { name: ME.profile.name || (USER && USER.name) || '', email: (USER && USER.email) || ME.profile.email || '', edit: edit, daysTo: days,
-      access: role() === 'student' ? 'IF Academy student' : staff() ? 'Teacher' : '',
-      cta: '<div class="ifl-cta"><a class="btn gold" href="#/exam">Take a full mock exam</a>' + (edit ? '' : '<a class="btn ghost" href="#/progress">My progress</a>') + '</div>' });
+      access: PREVIEW ? 'Preview as student' : role() === 'student' ? 'IF Academy student' : roleLabel(),
+      cta: edit ? '<div class="ifl-cta"><a class="btn gold" href="#/exam">Full Mock Exams</a><a class="btn ghost" href="#/tests">Skill Tests</a></div>' : '' });
   }
   function wireGoal(again) {
     view.querySelectorAll('[data-goal]').forEach(function (el) {
@@ -537,7 +674,7 @@
       ladderHtml(true) +
       progressHtml(ME.profile, ME.attempts || [], '#/report/') +
       ((ME.attempts || []).length ? '<div class="row" style="margin-top:22px"><button class="btn ghost sm" id="clearall">Clear all my results</button></div>' : '');
-    wireDeletes('attempt/', vProgress); wireGoal(vProgress);
+    wireDeletes('attempt/', vProgress); wireGoal(vProgress); wireFilters();
     var ca = $('#clearall');
     if (ca) ca.onclick = async function () {
       if (!confirm('Delete ALL your marked work and progress? This cannot be undone.')) return;
@@ -559,10 +696,10 @@
         var d = await api('teacher/student/' + uid);
         view.innerHTML = '<div class="row" style="margin-top:18px"><a class="btn ghost sm" href="#/teacher">← All students</a></div><section class="hero" style="padding:18px 0 6px"><div class="eyebrow">Student</div><h1>' + esc(d.profile.name) + '</h1><p class="lead">' + esc(d.profile.email) + ' · joined ' + when(d.profile.since) + '</p></section>' +
           progressHtml(d.profile, d.attempts || [], '#/teacher/' + uid + '/');
-        wireDeletes('teacher/student/' + uid + '/', function () { vTeacher(uid); });
+        wireDeletes('teacher/student/' + uid + '/', function () { vTeacher(uid); }); wireFilters();
       } else {
         var s = (await api('teacher/students')).students;
-        view.innerHTML = '<section class="hero" style="padding-bottom:6px"><div class="eyebrow">Teacher view</div><h1>Students</h1><p class="lead">Everyone registered in the IELTS Centre, most recently active first. Bands are each student\'s latest result in each skill (Listening and Reading: full mock tests).</p></section>' +
+        view.innerHTML = '<section class="hero" style="padding-bottom:6px"><div class="eyebrow">Teacher view</div><h1>Students</h1><p class="lead">' + (realRole() === 'admin' ? 'All IELTS students (you are the director)' : 'The students in your classes') + ', most recently active first. Bands are each student\'s latest result in each skill (Listening and Reading: full mock tests).</p></section>' +
           (s.length ? '<div class="tscroll"><table class="t"><thead><tr><th>Student</th><th>Work saved</th><th>Listening</th><th>Reading</th><th>Writing</th><th>Speaking</th><th>Last active</th></tr></thead><tbody>' +
             s.map(function (r) { return '<tr><td><a href="#/teacher/' + r.id + '">' + esc(r.name) + '</a><br><small style="color:var(--muted)">' + esc(r.email) + '</small></td><td>' + r.attempts + '</td>' + ['listening', 'reading', 'writing', 'speaking'].map(function (k) { return '<td><b>' + band((r.skills || {})[k]) + '</b></td>'; }).join('') + '<td>' + when(r.lastActive) + '</td></tr>'; }).join('') +
             '</tbody></table></div>' : '<div class="empty">No students have registered yet. Share this page and your class code with them.</div>');
@@ -678,7 +815,7 @@
   async function vSpeaking() {
     setNav('speaking'); await loadSpeak();
     var best = {}; ((ME && ME.attempts) || []).forEach(function (a) { if (a.skill === 'speaking' && typeof a.band === 'number' && (!best[a.task] || a.band > best[a.task])) best[a.task] = a.band; });
-    view.innerHTML = '<section class="hero"><div class="eyebrow">Speaking · AI examiner</div><h1>Speaking test</h1>' +
+    view.innerHTML = '<section class="hero"><div class="eyebrow">Speaking · AI-estimated practice band</div><h1>Speaking practice</h1>' +
       '<p class="lead">An examiner voice asks the questions and you answer out loud. Your answers are transcribed as you speak, and when you finish, AI marks Fluency, Vocabulary, Grammar and Pronunciation.</p>' +
       (canSpeak() ? '' : '<div class="err" style="max-width:680px">This browser cannot listen to speech. Please use <b>Chrome</b> or <b>Edge</b> on a computer or Android phone, or <b>Safari</b> on iPhone.</div>') +
       '<p class="hint" style="margin-top:12px">Use headphones or a quiet room. Full test: about 12 minutes (Part 1 · 4 questions, Part 2 · 1 minute to prepare and up to 2 minutes to speak, Part 3 · 4 questions).</p></section>' +
@@ -784,13 +921,13 @@
         view.innerHTML = '<div class="panel"><h2>We could not hear enough</h2><p class="sub">Only ' + spoken + ' words were recognised. Check that the microphone works and speak a little louder, then try again.</p><a class="btn" href="#/speak/' + topicId + '/' + scope + '">Try again</a></div>';
         return;
       }
-      view.innerHTML = '<div class="panel" style="text-align:center"><h2>Marking your speaking</h2><p class="sub">The examiner is listening back to your answers. This takes about 20 seconds.</p><span class="spin"></span></div>';
+      view.innerHTML = '<div class="panel" style="text-align:center"><h2>Marking your speaking</h2><p class="sub">The AI marker is listening back to your answers. This takes about 20 seconds.</p><span class="spin"></span></div>';
       var payload = answers.map(function (a) { var c = Object.assign({}, a); delete c.audio; return c; });
       try {
         var r = await api('speak', { method: 'POST', body: { topicId: topicId, scope: scope, answers: payload } });
         LAST_AUDIO[r.attempt.id] = answers.map(function (a) { return a.audio; });
-        if (window.IFFULL && scope === 'full') IFFULL.done('speaking', r.attempt.result && r.attempt.result.overall, topicId, r.attempt.id);
-        await loadMe(); go('#/report/' + r.attempt.id);
+        var inExam = window.IFFULL && scope === 'full' && IFFULL.done('speaking', r.attempt.result && r.attempt.result.overall, topicId, r.attempt.id);
+        await loadMe(); if (inExam) go('#/examreport/' + ((IFFULL.current() || {}).id || '')); else go('#/report/' + r.attempt.id);
       } catch (e) {
         view.innerHTML = '<div class="panel"><h2>Marking failed</h2><p class="sub">' + (e.code === 'members' ? 'AI marking is part of full access. IF Academy students: ask your teacher to confirm your account (or enter your class code in My account). Your answer is saved on this device.' : e.code === 'quota' ? 'You have used today\'s speaking markings. Try again tomorrow.' : 'Something went wrong. Please try again.') + '</p><button class="btn" id="again">Try again</button></div>';
         $('#again').onclick = finish;
@@ -802,9 +939,9 @@
   function speakingReportHtml(a, opts) {
     opts = opts || {};
     var r = a.result, audio = LAST_AUDIO[a.id] || [];
-    var h = '<div class="report-head"><div class="big"><small>Band</small>' + band(r.overall) + '</div><div><div class="eyebrow" style="color:var(--gold-soft)">Speaking · ' + esc(a.title) + '</div><p style="margin-top:6px">' + esc(r.summary || '') + '</p><p style="margin-top:6px;font-size:14px">' + a.words + ' words spoken · ' + Math.round((a.seconds || 0) / 60) + ' min · ' + when(a.at) + '</p></div></div>';
+    var h = '<div class="report-head"><div class="big"><small>AI-estimated band</small>' + band(r.overall) + '</div><div><div class="eyebrow" style="color:var(--gold-soft)">Speaking · ' + esc(a.title) + '</div><p style="margin-top:6px">' + esc(r.summary || '') + '</p><p style="margin-top:6px;font-size:14px">' + a.words + ' words spoken · ' + Math.round((a.seconds || 0) / 60) + ' min · ' + when(a.at) + '</p></div></div>';
     h += '<div class="rcrit">' + Object.keys(SNAMES).map(function (k) { var c = r.criteria[k] || {}; return '<div class="card"><span class="tag">' + SNAMES[k] + '</span><div class="band">' + band(c.band) + '</div><p>' + esc(c.comment || '') + '</p></div>'; }).join('') + '</div>';
-    h += '<p class="hint" style="margin-top:10px">Pronunciation is estimated from how clearly the speech recogniser understood you, so treat it as a guide.</p>';
+    h += '<p class="hint" style="margin-top:10px">AI-estimated practice band, not an examiner\'s mark or an official IELTS score. Pronunciation is estimated from how clearly the speech recogniser understood you, so treat it as a guide.</p>';
     if (r.strengths && r.strengths.length) h += '<section class="section"><h3>What went well</h3><ul class="list">' + r.strengths.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul></section>';
     if (r.improve && r.improve.length) h += '<section class="section"><h3>How to raise your band</h3><ul class="list">' + r.improve.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul></section>';
     if (r.corrections && r.corrections.length) h += '<section class="section"><h3>Corrections</h3><div class="corr">' + r.corrections.map(function (c) { return '<div><del>' + esc(c.original) + '</del> → <ins>' + esc(c.better) + '</ins><small>' + esc(c.why) + '</small></div>'; }).join('') + '</div></section>';
@@ -830,6 +967,9 @@
       if (window.IFFULL && IFFULL.route(parts)) return;
       switch (parts[0]) {
         case '': return vHome();
+        case 'practice': return vPractice();
+        case 'tests': return vTests();
+        case 'resources': return vResources();
         case 'login': return USER && role() ? go('#/') : vLogin();
         case 'register': return USER && role() ? go('#/') : vRegister();
         case 'activate': return vActivate();
@@ -844,7 +984,7 @@
         case 'speak': return vSpeak(parts[1], parts[2]);
         case 'progress': return vProgress();
         case 'teacher': return vTeacher(parts[1], parts[2]);
-        case 'app': setNav(''); vHome(); return openApp(parts[1]);
+        case 'app': vResources(); return openApp(parts[1]);
         default: return go('#/');
       }
     } catch (e) {
