@@ -1180,6 +1180,9 @@ export default async (req) => {
     const k = await S().get('contentKey', { type: 'json' });
     // keys: second keys for purchased lessons, kept only in Netlify environment variables (ESLB_KEY: the ESL Brains lessons, director 30 Nov 2026)
     const keys = {}; if (process.env.ESLB_KEY) keys.eslb = process.env.ESLB_KEY;
+    // BOOKS_KEY: decks that carry pages of the director's coursebooks (Family and Friends, English File) are encrypted with it,
+    // for IF Academy teachers and class students only (director, 4 Dec 2026)
+    if (process.env.BOOKS_KEY) keys.bk = process.env.BOOKS_KEY;
     return json({ key: k?.key || null, keys, viewer: { name: profile.name, email: profile.email } });
   }
   if (path === 'materials/unlock' && method === 'POST') {

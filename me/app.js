@@ -1279,7 +1279,7 @@
     if (!d) { view.innerHTML = '<div class="empty" style="margin-top:30px">This lesson was not found. <a href="#/classroom">Back</a></div>'; return; }
     var key = null; try { key = d.plain ? null : await contentKey(d.k); } catch (e) { key = null; }   // plain: IF's own AI-written slides are not encrypted
     if (!key && !d.plain && !staff()) { view.innerHTML = '<div class="row" style="margin-top:18px"><a class="btn ghost sm" href="#/classroom">← IF Online Classroom</a></div><div class="empty" style="margin-top:20px">These slides are not open yet. Please tell your teacher.</div>'; return; }
-    if (!key && !d.plain && d.k) { view.innerHTML = '<div class="row" style="margin-top:18px"><a class="btn ghost sm" href="#/classroom">← IF Online Classroom</a></div><div class="empty" style="margin-top:20px">These slides need their key in Netlify (' + esc(d.k.toUpperCase()) + '_KEY). Please tell the director.</div>'; return; }
+    if (!key && !d.plain && d.k) { view.innerHTML = '<div class="row" style="margin-top:18px"><a class="btn ghost sm" href="#/classroom">← IF Online Classroom</a></div><div class="empty" style="margin-top:20px">These slides need their key in Netlify (' + esc(d.k === 'bk' ? 'BOOKS' : d.k.toUpperCase()) + '_KEY). Please tell the director.</div>'; return; }
     if (!key && !d.plain) {
       view.innerHTML = '<div class="row" style="margin-top:18px"><a class="btn ghost sm" href="#/classroom">← IF Online Classroom</a></div>' + unlockBox();
       $('#uf').onsubmit = async function (ev) { ev.preventDefault(); try { await api('materials/unlock', { method: 'POST', body: { code: $('#uc').value } }); CKEYS = {}; toast('Slides unlocked'); vPresent(id); } catch (e) { err(ev.target, 'That code did not work.'); } };

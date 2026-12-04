@@ -7,8 +7,9 @@ a word game and "Who won today?". Units, pages and language come from the book's
     python3 tools/slides/build-ff.py ff1          (all decks)
     python3 tools/slides/build-ff.py ff2 3 4      (only these units)
 
-No pages of the Oxford book go into the decks (public repo, original content only): the book-pages slides tell the class which
-pages to open and what to do there; teachers and students use their own copy (the director's Yandex folder).
+Each lesson pair gets a guide slide (which pages, what to do) and the Class Book spread itself, with its source on the slide.
+The repo is public, so the slides are stored only encrypted (.bin, key BOOKS_KEY): IF Classroom gives the key to staff and
+class students (/api/school/materials → keys.bk). Class Book PDFs: the director's Yandex Disk (FF_PDF overrides).
 
 Writes lessons/<ff1|ff2>-<unit>/ (N.webp, N-k.webp, steps.json; 1920 x 1080) and updates lessons/index.json (book b-ff1 / b-ff2).
 """
@@ -21,6 +22,11 @@ from ifrender import render
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 CID = sys.argv[1]
 ONLY = set(sys.argv[2:])
+KIDS = '/mnt/user-data/uploads/Yandex.Disk.localized/1_Language Project/3.1.Kids and Teens/'
+PDF = os.environ.get('FF_PDF') or {'ff1': KIDS + '2.1-starters/friends&family 1/Family_and_Friends_1_2nd_CB.pdf',
+                                   'ff2': KIDS + '2.2 movers/friends&family 2/Family_and_Friends_2_2nd_CB.pdf'}[CID]
+# the decks carry the Class Book pages, so every slide is stored encrypted (AES-GCM, key BOOKS_KEY: Netlify + ~/.if-books-key, never in the repo)
+KEY = base64.b64decode(os.environ.get('BOOKS_KEY') or open(os.path.expanduser('~/.if-books-key')).read().strip())
 B = json.load(open(os.path.join(ROOT, 'tools/slides/ff-units.json')))[CID]
 BOOK = B['title']
 LEVEL = {'ff1': 'Starters', 'ff2': 'Movers'}.get(CID, '')
@@ -68,6 +74,28 @@ def tpics(u, P):
         if w in P and w not in out: out.append(w)
     return out[:4]
 
+PAGES = {}
+def page_img(n):
+    """Class Book page n (as printed) → data URI (PDF page = printed page + 1)"""
+    if n not in PAGES:
+        with tempfile.TemporaryDirectory() as t:
+            subprocess.run(['pdftoppm', '-r', '110', '-f', str(n + 1), '-l', str(n + 1), '-jpeg', '-jpegopt', 'quality=85', PDF, os.path.join(t, 'p')], check=True)
+            f = [x for x in os.listdir(t) if x.endswith('.jpg')][0]
+            PAGES[n] = 'data:image/jpeg;base64,' + base64.b64encode(open(os.path.join(t, f), 'rb').read()).decode()
+    return PAGES[n]
+
+def encrypt_dir(d):
+    """every N.webp / N-k.webp → .bin (12-byte IV + AES-GCM ciphertext), as the IF Classroom viewer expects"""
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+    a = AESGCM(KEY)
+    for f in os.listdir(d):
+        if f.endswith('.bin'): os.remove(os.path.join(d, f))
+    for f in os.listdir(d):
+        if f.endswith('.webp'):
+            iv = os.urandom(12); src = os.path.join(d, f)
+            open(src[:-5] + '.bin', 'wb').write(iv + a.encrypt(iv, open(src, 'rb').read(), None))
+            os.remove(src)
+
 COL = ['#E8584A', '#23A08F', '#D6A72A', '#7E5BD6', '#3E7BD8', '#F08A35', '#2FA35B']
 
 def page(inner, cls=''):
@@ -112,6 +140,10 @@ def deck(u, P):
         S.append(page(hd(e(labels[i // 2]), f'Book pp. {a}' + (f'–{b}' if b else ''), tags[i // 2][1], '📖', 'Open your Class Book. Click for each step.') +
                       f'<div class="body"><div class="go" style="font-size:44px;margin:0 0 30px">📖 Open your book at page {a}' + (f' and {b}' if b else '') + '!</div>' +
                       '<div class="qgrid" style="grid-template-columns:1fr">' + ''.join(f'<div class="q" data-k="{k + 1}"><span class="n" style="background:{COL[(k + i) % len(COL)]}">{ic}</span>{e(t)}</div>' for k, (ic, t) in enumerate(st)) + '</div></div>'))
+        src = f'{BOOK}, 2nd edition · Oxford University Press · Class Book p{"p" if b else ""}. {a}' + (f'–{b}' if b else '')
+        S.append(page(f'<div class="hd" style="height:60px"><div class="t"><h1 style="font-size:32px">{e(labels[i // 2])}</h1><div class="ul"></div></div><div class="pill {tags[i // 2][1]}"><b>📖</b>Book pp. {a}{"–" + str(b) if b else ""}</div></div>'
+                      f'<div class="sp" style="bottom:70px"><img src="{page_img(a)}">' + (f'<img src="{page_img(b)}">' if b else '') + '</div>'
+                      f'<div style="position:absolute;left:0;right:0;bottom:44px;text-align:center;font-size:15px;color:#5A6A85">Source: {e(src)}. For IF Academy teachers and students only.</div>'))
     lines = [x.strip() for x in gram.split('/') if x.strip()]
     if lines:
         prs = [(lines[k], lines[k + 1] if k + 1 < len(lines) else '') for k in range(0, len(lines), 2)]
@@ -144,10 +176,11 @@ def main():
             did = f'{CID}-{uid.lower()}'
             pp = f'{u[2]}–{u[2] + u[3] - 1}'
             ns, nst, v = render(pg, deck(u, P), os.path.join(ROOT, 'lessons', did), did, foot_fn(uid, pp))
+            encrypt_dir(os.path.join(ROOT, 'lessons', did))
             rec = byid.get(did)
             if not rec: rec = {'id': did, 'book': 'b-' + CID}; IDX['decks'].append(rec); byid[did] = rec
             unit = 'Starter' if uid == 'S' else (u[1].split('·')[0].strip() if uid.startswith('F') else f'Unit {uid}')
-            rec.update({'unit': unit, 'title': u[1], 'slides': ns, 'w': 1920, 'h': 1080, 'v': v, 'steps': nst, 'plain': True})
+            rec.update({'unit': unit, 'title': u[1], 'slides': ns, 'w': 1920, 'h': 1080, 'v': v, 'steps': nst, 'plain': False, 'k': 'bk'})
             print(did, ns, 'slides', nst, 'clicks', flush=True)
         b.close()
     if not os.environ.get('NOIDX'): json.dump(IDX, open(idxp, 'w'), ensure_ascii=False, separators=(',', ':'))
