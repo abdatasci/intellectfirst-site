@@ -15,7 +15,7 @@ import { listReceipts, decideReceipt, receiptFile, cashInfo, cashClaim } from '.
 import { kaspiInfo, createInvoice } from '../lib/kaspi.mjs';
 import { publicFeedback, mine as myFeedback, submit as submitFeedback, removeMine as removeFeedback, decide as decideFeedback, loadFeedback, publicResults, loadResults, editResult } from '../lib/feedback.mjs';
 import { loadHomework, addHomework, removeHomework, forClasses, clean as cleanHw, hwText, setCheck, forStudent } from '../lib/homework.mjs';
-import { getLinks, tgSend, tgToken, addNote, uidsByStudent, inClass, loadChanges, saveChanges, hidePrivate } from '../lib/bot-core.mjs';
+import { getLinks, tgSend, tgToken, addNote, uidsByStudent, inClass, loadChanges, saveChanges, hidePrivate, hideDirectorsLessons } from '../lib/bot-core.mjs';
 import { waReady, waSend, waNumber } from '../lib/whatsapp.mjs';
 import { tellClass } from '../lib/hwsend.mjs';
 import { tier, isMember, TRACKS, paidActive, accessUntil, TRIAL_DAYS, ensureTrial } from '../lib/access.mjs';
@@ -166,7 +166,7 @@ async function tellLesson(c, textFor) {
 }
 async function classesForTeacher(profile) {
   const [classes, teachers] = await Promise.all([doc('classes'), doc('teachers')]);
-  if (profile.role === 'admin' || profile.smm) return hidePrivate(classes, profile).filter(c => !c.left);
+  if (profile.role === 'admin' || profile.smm) return hideDirectorsLessons(classes, profile).filter(c => !c.left);
   const t = teachers.find(x => x.id === profile.teacherId);
   return classes.filter(c => t && (c.teacherId === t.id) && !c.left);
 }
@@ -206,7 +206,7 @@ async function soloRooms(profile, mine) {
   const fresh = add.filter(a => !classes.some(c => c.id === a.id));
   if (fresh.length) { const all = await doc('classes'); for (const a of fresh) if (!all.some(c => c.id === a.id)) all.push(a); await save('classes', all); }
   const mineIds = new Set(mine.map(c => c.id));
-  return hidePrivate(add, profile).filter(a => !mineIds.has(a.id) && (profile.role === 'admin' || profile.smm || a.teacherId === profile.teacherId));
+  return hideDirectorsLessons(add, profile).filter(a => !mineIds.has(a.id) && (profile.role === 'admin' || profile.smm || a.teacherId === profile.teacherId));
 }
 const DIRECTOR_ID = 't-abdoulie';
 const plusCover = (list, extra) => list.concat(extra.filter(c => !list.some(x => x.id === c.id)));
@@ -1030,7 +1030,7 @@ export default async (req) => {
     if (profile.role !== 'admin') return fail(403, 'admin');
     const date = /^\d{4}-\d{2}-\d{2}$/.test(url.searchParams.get('date') || '') ? url.searchParams.get('date') : todayStr();
     const [classes0, teachers, students] = await Promise.all([doc('classes'), doc('teachers'), doc('students')]);
-    const classes = hidePrivate(classes0, profile);
+    const classes = hideDirectorsLessons(classes0, profile);
     const now = new Date(), L = await loadLog(date.slice(0, 7)), cutoff = await checkSince(), CH = await loadChanges();
     const count = cid => students.filter(s => inClass(classes.find(c => c.id === cid), s) && s.status === 'active').length;
     const roster = cid => students.filter(s => inClass(classes.find(c => c.id === cid), s) && !/withdrawn|finished|frozen/i.test(s.status || '')).map(s => ({ sid: s.id, name: `${s.first} ${s.last}`.trim(), frozen: s.status === 'frozen' })).sort((a, b) => a.name.localeCompare(b.name));
@@ -1217,7 +1217,7 @@ export default async (req) => {
     const month = /^\d{4}-\d{2}$/.test(url.searchParams.get('month') || '') ? url.searchParams.get('month') : new Date(Date.now() + 5 * 3600e3).toISOString().slice(0, 7);
     const D = (await S().get('online/' + month, { type: 'json' })) || {};
     let allowed = null;
-    if (profile.role !== 'admin') { let mine = await classesForTeacher(profile); mine = mine.concat(await soloRooms(profile, mine)); allowed = new Set(mine.map(c => c.id)); }
+    if (profile.teacherId !== DIRECTOR_ID) { let mine = await classesForTeacher(profile); mine = mine.concat(await soloRooms(profile, mine)); allowed = new Set(mine.map(c => c.id)); }   // the manager: everything but the director's own lessons
     const list = Object.entries(D).filter(([k]) => !allowed || allowed.has(k.split('|')[0])).map(([k, r]) => ({ class: k.split('|')[0], date: k.split('|')[1], label: r.label,
       people: Object.values(r.people).map(x => ({ n: x.n, staff: !!x.staff, first: x.first, last: x.last, mins: Math.round(x.mins), video: !!x.video })).sort((a, b) => b.staff - a.staff || a.n.localeCompare(b.n)) }))
       .sort((a, b) => b.date.localeCompare(a.date) || a.label.localeCompare(b.label));

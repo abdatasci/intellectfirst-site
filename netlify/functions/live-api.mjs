@@ -10,7 +10,7 @@ import { tgAccount } from '../lib/tgauth.mjs';
 import { getUser } from '@netlify/identity';
 import { refreshSession } from '../lib/refresh.mjs';   // never deletes the sign-in cookies (parallel requests)
 import { isStaff } from '../lib/codes.mjs';
-import { doc, hidePrivate, loadChanges } from '../lib/bot-core.mjs';
+import { doc, hidePrivate, hideDirectorsLessons, loadChanges } from '../lib/bot-core.mjs';
 import { createHmac, randomBytes, randomInt } from 'node:crypto';
 
 import { isMember, FREE, ensureTrial } from '../lib/access.mjs';
@@ -45,7 +45,7 @@ const alive = r => r && r.status !== 'ended' && Date.now() - r.created < ROOM_HO
 async function myGroups(profile) {
   const [all, books] = await Promise.all([doc('classes'), doc('books')]);
   const everything = profile.role === 'admin' || profile.smm;
-  const mine = everything ? hidePrivate(all, profile) : all.filter(c => profile.teacherId && c.teacherId === profile.teacherId);
+  const mine = everything ? hideDirectorsLessons(all, profile) : all.filter(c => profile.teacherId && c.teacherId === profile.teacherId);
   // groups this teacher covers a lesson for (yesterday to two weeks ahead), marked cover: true
   if (!everything && profile.teacherId) {
     const day = d => new Date(Date.now() + d * 864e5).toISOString().slice(0, 10), from = day(-1), to = day(14);

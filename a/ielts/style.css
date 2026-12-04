@@ -18,12 +18,15 @@ button{cursor:pointer}
 .top{position:sticky;top:0;z-index:5;background:rgba(255,253,249,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .top::after{content:"";display:block;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold-soft) 70%,transparent)}
 .bar{max-width:1120px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:14px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:0}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex-shrink:0;white-space:nowrap}
 .brand img{width:36px;height:44px;object-fit:contain}
 .brand b{display:block;font-family:var(--serif);font-size:20px;color:var(--navy);line-height:1.1}
 .brand small{display:block;font-size:12.5px;letter-spacing:.08em;color:var(--gold);text-transform:uppercase;font-weight:700}
 .spacer{flex:1}
-.nav{display:flex;gap:4px}
+.nav{display:flex;gap:4px;min-width:0;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+/* the tabs need about 1100px beside the logo: below that they get their own row (no overlap with the logo, 4 Dec 2026) */
+@media (max-width:1100px){.bar{flex-wrap:wrap;row-gap:6px}.nav{order:3;width:100%}}
 .nav a{text-decoration:none;white-space:nowrap;font-weight:600;font-size:15px;color:var(--muted);padding:8px 12px;border-radius:999px}
 .nav a.on{background:var(--navy);color:#fff}
 .who{display:flex;align-items:center;gap:8px;font-size:14px}
