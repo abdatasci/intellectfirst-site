@@ -628,3 +628,13 @@ header.top .nav a,header.top .nav summary{white-space:nowrap}
 .room.chaton:fullscreen .rchat,.room.chaton.fsx .rchat{flex:1 1 auto!important;height:auto!important;box-shadow:none}
 .room.chaton:fullscreen .rfschat,.room.chaton.fsx .rfschat{right:356px}
 }
+/* full screen: the annotation bar at the top centre like Zoom's, always visible, never under the video */
+@media (min-width:900px){
+.room:fullscreen .ptools,.room.fsx .ptools{top:10px;left:50%;right:auto;transform:translateX(-50%);opacity:1;background:rgba(26,26,26,.9);z-index:45}
+.room:fullscreen .rvid,.room.fsx .rvid{height:250px!important}
+.room:fullscreen .rside,.room.fsx .rside{width:340px}
+}
+.ptools.stu[hidden]{display:none!important}
+.ptools.stu{opacity:1}
+.ptools .plbl{color:#E3C77E;font-size:13px;font-weight:700;padding:0 6px;white-space:nowrap}
+.ptools .pallow{font-size:13px;white-space:nowrap}

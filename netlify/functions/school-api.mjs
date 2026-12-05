@@ -1316,7 +1316,7 @@ export default async (req) => {
       if (!c) return fail(404, 'missing');
       const staffNow = isStaff(profile.role), ch = 'live:class:' + c.meet;   // under live:* like IF Live (30 Nov 2026: class:* stayed on "Reconnecting…")
       // <channel>:ink carries the teacher's pen and whiteboard (29 Nov 2026): staff draw, students watch
-      const token = ablyToken((staffNow ? 'teach-' : 'stu-') + user.id, { [ch]: staffNow ? ['publish', 'subscribe', 'presence'] : ['subscribe', 'presence'], [ch + ':ink']: staffNow ? ['publish', 'subscribe'] : ['subscribe'], [ch + ':chat']: ['publish', 'subscribe'] });   // :chat — the class chat, everyone writes
+      const token = ablyToken((staffNow ? 'teach-' : 'stu-') + user.id, { [ch]: staffNow ? ['publish', 'subscribe', 'presence'] : ['subscribe', 'presence'], [ch + ':ink']: ['publish', 'subscribe'], [ch + ':chat']: ['publish', 'subscribe'] });   // :chat — the class chat, everyone writes
       const video = jaasToken({ room: c.meet, name: profile.name, email: profile.email, id: user.id, moderator: staffNow });
       return json({ class: { id: c.id, label: c.label, bookId: c.bookId || '', meet: c.meet, deckBook: c.deckBook || '', lastDeck: c.lastDeck || '', online: !!c.online }, channel: ch, token, video, teacher: staffNow });
     }
