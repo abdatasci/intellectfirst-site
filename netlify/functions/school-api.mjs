@@ -1249,6 +1249,21 @@ export default async (req) => {
     await save('classes', all);
     return json({ ok: true, deckBook: c.deckBook || '' });
   }
+  // the slide the teacher stopped at, per class and lesson (director, 5 Dec 2026): the next lesson opens there, in class or online
+  if (path === 'classroom/pos' && method === 'POST') {
+    if (!profile || !isStaff(profile.role)) return fail(403, 'staff only');
+    const b = await req.json().catch(() => ({})), id = String(b.class || ''), deck = String(b.deck || '').slice(0, 80), n = Math.round(Number(b.n) || 0);
+    if (!/^[a-z0-9-]{1,80}$/.test(deck) || !(n >= 1 && n <= 500)) return fail(400, 'pos');
+    let mine = await classesForTeacher(profile); mine = mine.concat(await soloRooms(profile, mine));
+    if (!mine.some(c => c.id === id)) return fail(404, 'missing');
+    const all = await doc('classes'), c = all.find(x => x.id === id); if (!c) return fail(404, 'missing');
+    c.pos = c.pos && typeof c.pos === 'object' ? c.pos : {};
+    delete c.pos[deck]; c.pos[deck] = n;   // newest last; keep the last 30 lessons
+    const ks = Object.keys(c.pos); if (ks.length > 30) ks.slice(0, ks.length - 30).forEach(k => delete c.pos[k]);
+    c.lastDeck = deck;
+    await save('classes', all);
+    return json({ ok: true });
+  }
   // the live room remembers the class's book and last lesson (30 Nov 2026): the next time it opens on them
   if (path === 'classroom/deck' && method === 'POST') {
     if (!profile || !isStaff(profile.role)) return fail(403, 'staff only');
@@ -1259,6 +1274,8 @@ export default async (req) => {
     // lessons done with this class (director, 2 Dec 2026): first date each deck was taught, online or in class; {undo:true} takes one off
     c.taught = c.taught && typeof c.taught === 'object' ? c.taught : {};
     if (b.undo) delete c.taught[deck];
+    // lessons finished in class before the online classroom existed (director, 5 Dec 2026): ticked as "earlier", nothing else changes
+    else if (Array.isArray(b.fill)) { b.fill.slice(0, 150).map(x => String(x)).filter(x => /^[a-z0-9-]{1,80}$/.test(x)).forEach(x => { if (!c.taught[x]) c.taught[x] = 'earlier'; }); }
     else { c.lastDeck = deck; if (book) c.deckBook = book; if (deck && !c.taught[deck]) c.taught[deck] = new Date(Date.now() + 5 * 3600e3).toISOString().slice(0, 10); }
     const keys = Object.keys(c.taught); if (keys.length > 400) keys.slice(0, keys.length - 400).forEach(k => delete c.taught[k]);
     await save('classes', all);
@@ -1318,9 +1335,9 @@ export default async (req) => {
       // <channel>:ink carries the teacher's pen and whiteboard (29 Nov 2026): staff draw, students watch
       const token = ablyToken((staffNow ? 'teach-' : 'stu-') + user.id, { [ch]: staffNow ? ['publish', 'subscribe', 'presence'] : ['subscribe', 'presence'], [ch + ':ink']: ['publish', 'subscribe'], [ch + ':chat']: ['publish', 'subscribe'] });   // :chat — the class chat, everyone writes
       const video = jaasToken({ room: c.meet, name: profile.name, email: profile.email, id: user.id, moderator: staffNow });
-      return json({ class: { id: c.id, label: c.label, bookId: c.bookId || '', meet: c.meet, deckBook: c.deckBook || '', lastDeck: c.lastDeck || '', online: !!c.online }, channel: ch, token, video, teacher: staffNow });
+      return json({ class: { id: c.id, label: c.label, bookId: c.bookId || '', meet: c.meet, deckBook: c.deckBook || '', lastDeck: c.lastDeck || '', pos: c.pos || {}, online: !!c.online }, channel: ch, token, video, teacher: staffNow });
     }
-    return json({ classes: mine.map(c => ({ id: c.id, label: c.label, schedule: c.schedule || '', room: c.room || '', bookId: c.bookId || '', teacherId: c.teacherId || '', meet: c.meet, deckBook: c.deckBook || '', lastDeck: c.lastDeck || '', taught: c.taught || {} })) });
+    return json({ classes: mine.map(c => ({ id: c.id, label: c.label, schedule: c.schedule || '', room: c.room || '', bookId: c.bookId || '', teacherId: c.teacherId || '', meet: c.meet, deckBook: c.deckBook || '', lastDeck: c.lastDeck || '', taught: c.taught || {}, pos: c.pos || {} })) });
   }
 
   /* ---- export (admin: everything; teachers: their own classes) ---- */
