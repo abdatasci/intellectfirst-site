@@ -1550,6 +1550,11 @@
   // full screen that also works on iPhone/iPad (they have no full-screen for pages): the element then covers the window (.fsx)
   function fsToggle(el) {
     if (!el) return;
+    // the page kept its full-screen look after a browser prompt (recording) closed full screen: this click makes it real again
+    if (el.classList.contains('fsx-temp') && !document.fullscreenElement && (el.requestFullscreen || el.webkitRequestFullscreen)) {
+      try { var p0 = (el.requestFullscreen || el.webkitRequestFullscreen).call(el); if (p0 && p0.then) p0.then(function () { el.classList.remove('fsx', 'fsx-temp'); document.body.classList.remove('fsx-on'); }).catch(function () {}); } catch (e) {}
+      return;
+    }
     var on = document.fullscreenElement || document.webkitFullscreenElement || document.querySelector('.fsx');
     if (on) { if (document.querySelector('.fsx')) { document.querySelectorAll('.fsx').forEach(function (x) { x.classList.remove('fsx'); }); document.body.classList.remove('fsx-on'); document.dispatchEvent(new Event('fullscreenchange')); } else (document.exitFullscreen || document.webkitExitFullscreen).call(document); return; }
     var req = el.requestFullscreen || el.webkitRequestFullscreen;
@@ -1714,8 +1719,19 @@
         if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia || !window.MediaRecorder) { toast('Recording needs Chrome, Edge or Firefox on a computer'); return; }
         try {
           toast('Choose “This tab” and tick “Share tab audio” to record the slides and the call');
+          // the browser's "choose what to share" prompt closes full screen (5 Dec 2026): keep the full-screen look, and go back to real full screen if allowed
+          var wasFs = !!(document.fullscreenElement || document.querySelector('.room.fsx')), roomEl = $('#room');
+          var keepLook = function () { if (wasFs && !document.fullscreenElement && roomEl && !roomEl.classList.contains('fsx')) { roomEl.classList.add('fsx', 'fsx-temp'); document.body.classList.add('fsx-on'); document.dispatchEvent(new Event('fullscreenchange')); } };
+          var backToFs = function () {
+            if (!wasFs || document.fullscreenElement || !roomEl) return;
+            keepLook();
+            try { var pr = (roomEl.requestFullscreen || roomEl.webkitRequestFullscreen).call(roomEl); if (pr && pr.then) pr.then(function () { roomEl.classList.remove('fsx', 'fsx-temp'); document.body.classList.remove('fsx-on'); }).catch(function () { toast('Recording. Press F or ⛶ to fill the whole screen again'); }); } catch (e) {}
+          };
+          var onFs = function () { if (!document.fullscreenElement && wasFs) { document.removeEventListener('fullscreenchange', onFs); setTimeout(keepLook, 0); } };
+          document.addEventListener('fullscreenchange', onFs); setTimeout(function () { document.removeEventListener('fullscreenchange', onFs); }, 60000);
           var scr = await navigator.mediaDevices.getDisplayMedia({ video: { frameRate: 24 }, audio: true, preferCurrentTab: true, selfBrowserSurface: 'include', systemAudio: 'include' }); streams.push(scr);
           var mic = null; try { mic = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }); streams.push(mic); } catch (e) {}
+          backToFs();
           var ac = new (window.AudioContext || window.webkitAudioContext)(), dst = ac.createMediaStreamDestination();
           [scr, mic].forEach(function (st) { if (st && st.getAudioTracks().length) ac.createMediaStreamSource(st).connect(dst); });
           var mix = new MediaStream(scr.getVideoTracks().concat(dst.stream.getAudioTracks()));
@@ -1845,7 +1861,7 @@
       if (first && decks.some(function (x) { return x.id === first; })) { var d0 = decks.filter(function (x) { return x.id === first; })[0]; q.value = bookName(d0.book) + ' · ' + label(d0); open(first, +(lsGet('ifc:pos:' + first) || 1)); if (!deckId) history.replaceState(null, '', location.pathname + location.search + '#/room/' + classId + '/' + first); }
     }
     $('#pf').onclick = function () { fsToggle($('#room')); };
-    $('#rfsx').onclick = function () { fsToggle($('#room')); };
+    $('#rfsx').onclick = function () { var r0 = $('#room'); if (r0.classList.contains('fsx-temp')) { r0.classList.remove('fsx', 'fsx-temp'); document.body.classList.remove('fsx-on'); document.dispatchEvent(new Event('fullscreenchange')); } else fsToggle(r0); };
   }
   function groupOptions(decks, first) {
     var by = {}, order = [];
