@@ -29,6 +29,16 @@ SHIELD = 'data:image/webp;base64,' + base64.b64encode(open(os.path.join(ROOT, 'b
 
 CSS = open(os.path.join(ROOT, 'tools/slides/ifkids.css')).read()   # shared with build-ff.py (Fun for Flyers style)
 
+SPK = {}
+for _l in open(os.path.join(ROOT, 'tools/slides/yl-speak.txt'), encoding='utf-8'):
+    if _l.startswith('yl'):
+        _a = _l.rstrip('\n').split('|'); _i = _a.index('')
+        SPK[(_a[0], int(_a[1]))] = (_a[2:_i], _a[_i + 1:])
+OTHER = {}                                   # first word of each module, for the Movers odd-one-out
+for _i, _u in enumerate(C['units']):
+    _V = next((l for l in _u['lessons'] if l['type'] == 'vocab'), None)
+    if _V and _V['words']: OTHER[_i + 1] = _V['words'][0]
+
 COL = ['#E8584A', '#23A08F', '#D6A72A', '#7E5BD6', '#3E7BD8', '#F08A35', '#2FA35B']
 
 def pic(name):
@@ -79,7 +89,8 @@ def deck(n, u):
     # 4 picture talk
     if words:
         w = words[min(1, len(words) - 1)]
-        asks = [('👁️', '#E8584A', 'What can you see?'), ('🏃', '#23A08F', 'What is it doing? Where is it?'), ('🎨', '#F2B92B', 'What colour is it? Is it big or small?'), ('❤️', '#7E5BD6', 'Do you like it? Why?')]
+        qq = SPK.get((CID, n), (['What can you see?', 'What is it like?', 'Where can you see it?', 'Do you like it? Why?'], []))[0]
+        asks = list(zip(['👁️', '🔎', '📍', '❤️'], ['#E8584A', '#23A08F', '#F2B92B', '#7E5BD6'], qq))  # questions about this picture (director, 5 Dec 2026)
         S.append(page(hd('Picture talk: what can you see?', 'Speaking', 'teal', '🖼️') +
                       f'<div class="body pt"><div class="big">{wpic(w)}</div><div class="asks">' + ''.join(f'<div class="ask" data-k="{i + 1}"><i style="background:{c}">{a}</i>{e(t)}</div>' for i, (a, c, t) in enumerate(asks)) + '</div></div>'))
     # 5 word wall (click: word appears)
@@ -122,6 +133,29 @@ def deck(n, u):
                           f'<div class="c" data-k="1">① {e(w["d"])}</div><div class="c" data-k="2">② “{blank(w)}”</div><div class="c" data-k="3">③ It starts with <b>{e(w["w"][0].upper())}</b> · {len(w["w"].replace(" ", ""))} letters</div>'
                           f'<div class="box">= ?<div class="a" data-k="4"><span class="im">{wpic(w)}</span>{e(w["w"])}</div></div></div>' for i, w in enumerate(gw)) + '</div>'
                       '<div class="bar">Click = next clue for ALL cards. Guess after clue 1 = 3 points · clue 2 = 2 · clue 3 = 1!</div>'))
+    # 9b exam-style speaking for the level (Cambridge YLE, director 5 Dec 2026)
+    p4 = SPK.get((CID, n), ([], []))[1]
+    if len(words) >= 5 and p4:
+        if LEVEL == 'Starters':
+            cards = words[1:5]; ttl, ins = 'Starters Speaking: what’s this?', 'Part 3: point and say “It’s a …”. Click to check. Part 4: answer the questions.'
+            left = ''.join(f'<div class="wc"><div class="im">{wpic(w)}</div><div class="w" data-k="{i + 1}">{e(w["w"])}</div></div>' for i, w in enumerate(cards))
+            lt = 'Part 3 · What’s this?'
+        elif LEVEL == 'Movers':
+            r = rnd(f'{CID}{n}o'); odd = OTHER.get((n + 5) % 12 + 1) or words[5]
+            cards = words[:3] + [odd]; r.shuffle(cards)
+            ttl, ins = 'Movers Speaking: odd one out', 'Part 3: which one is different? Say why. Click to check. Part 4: answer the questions.'
+            left = ''.join(f'<div class="wc"><div class="im">{wpic(w)}</div><div class="w">{e(w["w"])}</div></div>' for w in cards)
+            left += f'<div class="ok" data-k="1" style="grid-column:1/-1;font-size:24px;font-weight:700;color:#1E8E5A">✓ {e(odd["w"])} – the others are {e(topic.lower())}.</div>'
+            lt = 'Part 3 · Which one is different?'
+        else:
+            cards = words[2:6]; ttl, ins = 'Flyers Speaking: questions about you', 'Look at the pictures and say one sentence about each. Then answer the questions (Part 4).'
+            left = ''.join(f'<div class="wc"><div class="im">{wpic(w)}</div><div class="w">{e(w["w"])}</div></div>' for w in cards)
+            lt = 'Look and say'
+        S.append(page(hd(ttl, f'{LEVEL} speaking', 'teal', '🗣️', ins) +
+                      '<div class="body" style="display:grid;grid-template-columns:600px 1fr;gap:40px;align-items:start">'
+                      f'<div><div style="font-weight:700;color:#5B6A85;margin-bottom:10px">{lt}</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">{left}</div></div>'
+                      '<div><div style="font-weight:700;color:#5B6A85;margin-bottom:10px">Part 4 · Questions about you</div><div class="asks">' +
+                      ''.join(f'<div class="ask"><i style="background:{COL[i]};color:#fff">{i + 1}</i>{e(q)}</div>' for i, q in enumerate(p4)) + '</div></div></div>'))
     # 10 winners + homework
     S.append(page(hd('Who won today?', 'Points', 'gold', '🏆', 'Count the points. The winners choose the first game next time!') +
                   '<div class="win"><div class="team"><b>Team A</b><div class="sc">' + '<i></i>' * 6 + '</div></div><div class="team"><b>Team B</b><div class="sc">' + '<i></i>' * 6 + '</div></div></div>'

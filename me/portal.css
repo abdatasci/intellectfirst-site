@@ -661,3 +661,24 @@ header.top .nav a,header.top .nav summary{white-space:nowrap}
 .rendov{position:absolute;inset:0;z-index:50;display:grid;place-items:center;background:rgba(6,16,31,.82);backdrop-filter:blur(3px);color:#fff;text-align:center}
 .rendov>div{max-width:420px;padding:28px}.rendov h2{color:#fff;margin:12px 0 6px}.rendov p{color:rgba(255,255,255,.8);margin:0 0 14px}
 .rendov .rend-ic{margin:0 auto;width:60px;height:60px;line-height:60px;font-size:30px}
+
+/* 5 Dec 2026: Jitsi hides every video when its frame is narrower than about 300px (that made the full-screen video
+   black), so the full-screen video column is 380px wide. 3+ people: a taller box so the tiles keep their shape. */
+@media (min-width:900px){
+.room:fullscreen .rmain,.room.fsx .rmain{right:380px}
+.room:fullscreen .pcw,.room.fsx .pcw{width:min(calc(100vw - 380px),calc(100vh * 1.7778))!important}
+.room:fullscreen .rside,.room.fsx .rside{width:380px}
+.room:fullscreen .rvid,.room.fsx .rvid{height:260px!important}
+.room:fullscreen .rvid.many,.room.fsx .rvid.many{height:420px!important}
+.room:fullscreen .rfschat,.room.fsx .rfschat{right:396px}
+.room.chaton:fullscreen .rmain,.room.chaton.fsx .rmain{right:380px}
+.room.chaton:fullscreen .pcw,.room.chaton.fsx .pcw{width:min(calc(100vw - 380px),calc(100vh * 1.7778))!important}
+.room.chaton:fullscreen .rside,.room.chaton.fsx .rside{width:380px}
+}
+.room:not(:fullscreen):not(.fsx) .rvid.many{height:420px!important}
+.rvid{position:relative}
+.rvpop{position:absolute;top:44px;right:8px;z-index:60;width:280px;max-height:360px;overflow:auto;background:#fff;color:#232333;border-radius:12px;padding:10px 12px;box-shadow:0 14px 40px rgba(0,0,0,.45);font-size:14px}
+.rvpop-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.rvpop-r{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;border-top:1px solid #eee}
+.rvpop-r span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rvpop .small{color:#6b6b7b;margin:8px 0 0}

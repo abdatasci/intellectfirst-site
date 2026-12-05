@@ -214,6 +214,12 @@
     var otn = $('[data-nav=teachers]'); if (otn) otn.hidden = !role();
     var lv = $('[data-nav=live]'); if (lv) { lv.hidden = !role(); lv.href = staff() ? '/live/host/' : '/live/'; }
   }
+  // "More" menu (5 Dec 2026): the nav bar scrolls sideways (overflow-x:auto), which cut the dropdown off, so it opens
+  // as a fixed panel under the button instead
+  (function () { var mo = document.getElementById('navMore'); if (!mo) return; var mm = mo.querySelector('.nav-more-menu');
+    function place() { if (!mo.open) return; var r = mo.querySelector('summary').getBoundingClientRect(); mm.style.position = 'fixed'; mm.style.top = (r.bottom + 6) + 'px'; mm.style.right = Math.max(8, innerWidth - r.right) + 'px'; mm.style.left = 'auto'; mm.style.zIndex = 1000; }
+    mo.addEventListener('toggle', place); addEventListener('resize', place); addEventListener('scroll', place, { passive: true });
+    document.addEventListener('click', function (e) { if (mo.open && !mo.contains(e.target)) mo.open = false; }); })();
   function setNav(k) { document.querySelectorAll('.nav a').forEach(function (a) { a.classList.toggle('on', a.dataset.nav === k); }); var mo = document.getElementById('navMore'); if (mo) { mo.open = false; mo.classList.toggle('on', !!mo.querySelector('a.on')); } }
   var BOOK_NAMES = { 'b-yl-starters': 'IF Young Learners: Starters', 'b-yl-movers': 'IF Young Learners: Movers', 'b-yl-flyers': 'IF Young Learners: Flyers', 'b-ff': 'Family and Friends (Oxford)', 'b-ff1': 'Family and Friends 1 (Oxford)', 'b-ff2': 'Family and Friends 2 (Oxford)', 'b-yl': 'Fun for Starters / Movers (Cambridge)', 'b-ef-a0': 'English File Beginner (A0)', 'b-ef-b1p': 'English File Intermediate Plus (B1+)', 'b-ef-c1p': 'English File Advanced Plus (C1+)', 'b-flyers': 'A2 Flyers (Fun for Flyers)', 'b-pet': 'B1 Preliminary (PET)', 'b-ket': 'A2 Key (KET)', 'b-gold-b2': 'Gold Experience B2', 'b-teens-b1': 'IF Teens B1 (13–15)',
     'b-speak-a2b1': 'IF Speak A2–B1', 'b-conv-b2': 'IF Conversation B2 · new', 'b-eslb-a1': 'IF Conversation A1', 'b-eslb-a2': 'IF Conversation A2', 'b-eslb-a2b1-biz': 'IF Conversation A2–B1 Business', 'b-eslb-b1': 'IF Conversation B1', 'b-eslb-b1b2-teen': 'IF Conversation B1–B2 Teens',
@@ -1654,19 +1660,50 @@
         R.vstarted = true;
         await loadJs('https://8x8.vc/' + L.video.appId + '/external_api.js');
         R.jitsi = new JitsiMeetExternalAPI(L.video.domain, { roomName: L.video.room, jwt: L.video.jwt, parentNode: $('#jaas'), width: '100%', height: '100%',
-          configOverwrite: { prejoinConfig: { enabled: false }, prejoinPageEnabled: false, tileView: { numberOfVisibleTiles: 9 }, disableSelfViewSettings: false, disableDeepLinking: true, startWithAudioMuted: false, startWithVideoMuted: false, toolbarButtons: ['microphone', 'camera', 'desktop', 'settings', 'hangup'], hideConferenceSubject: true, hideConferenceTimer: true, hideParticipantsStats: true, disableReactions: true, notifications: [], disableSelfViewSettings: true, toolbarConfig: { initialTimeout: 2500, timeout: 2500 } }, interfaceConfigOverwrite: { FILM_STRIP_MAX_HEIGHT: 90, SHOW_JITSI_WATERMARK: false, SHOW_WATERMARK_FOR_GUESTS: false, SHOW_BRAND_WATERMARK: false, DISABLE_JOIN_LEAVE_NOTIFICATIONS: true },
+          configOverwrite: { prejoinConfig: { enabled: false }, prejoinPageEnabled: false, tileView: { numberOfVisibleTiles: 9 }, disableTileEnlargement: true, disableResponsiveTiles: false, disableSelfViewSettings: false, disableDeepLinking: true, startWithAudioMuted: false, startWithVideoMuted: false, toolbarButtons: ['microphone', 'camera', 'desktop', 'settings', 'hangup'], hideConferenceSubject: true, hideConferenceTimer: true, hideParticipantsStats: true, disableReactions: true, notifications: [], disableSelfViewSettings: true, toolbarConfig: { initialTimeout: 2500, timeout: 2500 } }, interfaceConfigOverwrite: { FILM_STRIP_MAX_HEIGHT: 90, SHOW_JITSI_WATERMARK: false, SHOW_WATERMARK_FOR_GUESTS: false, SHOW_BRAND_WATERMARK: false, DISABLE_JOIN_LEAVE_NOTIFICATIONS: true },
           userInfo: { displayName: (ME.profile && ME.profile.name) || '' } });
         R.jitsi.addListener('videoConferenceJoined', function () { vst('connected'); tiles(); if (teach) try { R.jitsi.executeCommand('toggleLobby', false); } catch (e) {} });
         // both of you side by side (tile view), also when someone joins later
         function tiles() { try { R.jitsi.executeCommand('setTileView', true); } catch (e) {} }
         // full screen / chat opened: the videos went dark (5 Dec 2026). Tile view off and on again makes Jitsi draw them in the new size.
         R.redrawVideo = function () { try { R.jitsi.executeCommand('setTileView', false); setTimeout(tiles, 180); } catch (e) {} };
-        R.jitsi.addListener('participantJoined', function () { setTimeout(tiles, 400); });
+        var sizeBox = function () { try { var n = R.jitsi.getNumberOfParticipants(); $('#rvid').classList.toggle('many', n >= 3); } catch (x) {} };   // 3 or more people: a taller video box so every tile keeps its shape
+        R.jitsi.addListener('participantJoined', function () { setTimeout(tiles, 400); setTimeout(sizeBox, 600); });
+        R.jitsi.addListener('participantLeft', function () { setTimeout(sizeBox, 600); });
         // the microphone: a button in the bar shows whether the others can hear you (🔇 = they cannot)
         var mic = $('#rvmic'); mic.hidden = false;
         function micUi(muted) { mic.innerHTML = muted ? IC.micOff : IC.mic; mic.classList.toggle('off', !!muted); mic.title = muted ? 'Your microphone is OFF: the others cannot hear you. Click to turn it on.' : 'Microphone on. Click to mute.'; if (muted) vst('your microphone is off — click 🔇', true); else if (($('#rvst') || {}).textContent.indexOf('microphone') >= 0) vst('connected'); }
         mic.onclick = function () { try { R.jitsi.executeCommand('toggleAudio'); } catch (e) {} };
-        R.jitsi.addListener('audioMuteStatusChanged', function (e) { micUi(e && e.muted); });
+        R.jitsi.addListener('audioMuteStatusChanged', function (e) { micUi(e && e.muted); R.micMuted = !!(e && e.muted); if (!teach && R.micLocked && !R.micMuted) { try { R.jitsi.executeCommand('toggleAudio'); } catch (x) {} toast('Your teacher has muted you. Wait until the teacher lets you speak.'); } });
+        R.jitsi.addListener('videoConferenceJoined', function (e) { R.myPid = e && e.id; });
+        if (!teach) {
+          var micClick = mic.onclick; mic.onclick = function () { if (R.micLocked && R.micMuted) { toast('Your teacher has muted you. Wait until the teacher lets you speak.'); return; } micClick(); };
+          R.applyMic = function (was) { if (R.micLocked) { if (!R.micMuted) try { R.jitsi.executeCommand('toggleAudio'); } catch (x) {} if (!was) toast('🔇 Your teacher muted your microphone.'); } else if (was) toast('🎤 You can speak now: click the microphone.'); };
+        } else {
+          // the teacher: 👥 people list, mute one student (he cannot unmute) or everyone, and allow them again
+          R.micLocks = R.micLocks || []; R.micAll = !!R.micAll;
+          var sendMic = function () { if (R.ch) R.ch.publish('mic', { locks: R.micLocks, all: R.micAll }).catch(function () {}); };
+          clearInterval(R.micT); R.micT = setInterval(function () { if (ROOM === R && (R.micAll || R.micLocks.length)) sendMic(); }, 10000);
+          var pb = document.getElementById('rvppl');
+          if (!pb) { pb = document.createElement('button'); pb.id = 'rvppl'; pb.className = 'ic'; pb.title = 'People: mute a student'; pb.textContent = '👥'; mic.parentNode.insertBefore(pb, mic); }
+          pb.onclick = async function () {
+            var old = document.getElementById('rvpop'); if (old) { old.remove(); return; }
+            var ps = []; try { ps = await R.jitsi.getRoomsInfo().then(function (r) { return ((r && r.rooms && r.rooms[0]) || {}).participants || []; }); } catch (x) {}
+            if (!ps.length) try { ps = R.jitsi.getParticipantsInfo(); } catch (x) {}
+            ps = ps.map(function (p) { return { id: p.participantId || p.id, name: p.displayName || p.formattedDisplayName || 'Guest' }; }).filter(function (p) { return p.id && p.id !== R.myPid; });
+            var pop = document.createElement('div'); pop.id = 'rvpop'; pop.className = 'rvpop';
+            var draw = function () {
+              pop.innerHTML = '<div class="rvpop-h"><b>People</b><button data-all="1" class="btn sm ' + (R.micAll ? '' : 'ghost') + '">' + (R.micAll ? '🎤 Allow everyone' : '🔇 Mute everyone') + '</button></div>' +
+                (ps.length ? ps.map(function (p) { var l = R.micAll || R.micLocks.indexOf(p.id) >= 0; return '<div class="rvpop-r"><span>' + esc(p.name) + '</span><button data-id="' + esc(p.id) + '" class="btn sm ' + (l ? '' : 'ghost') + '">' + (l ? '🎤 Allow' : '🔇 Mute') + '</button></div>'; }).join('') : '<p class="small">No students in the call yet.</p>') +
+                '<p class="small">A muted student cannot turn the microphone on until you allow it.</p>';
+              pop.querySelectorAll('button').forEach(function (b) { b.onclick = function () {
+                if (b.dataset.all) { R.micAll = !R.micAll; if (!R.micAll) R.micLocks = []; else try { R.jitsi.executeCommand('muteEveryone', 'audio'); } catch (x) {} }
+                else { var id = b.dataset.id, i = R.micLocks.indexOf(id); if (R.micAll) { R.micAll = false; R.micLocks = ps.map(function (p) { return p.id; }); i = R.micLocks.indexOf(id); } if (i >= 0) R.micLocks.splice(i, 1); else R.micLocks.push(id); }
+                sendMic(); draw(); }; });
+            };
+            draw(); $('#rvid').appendChild(pop);
+          };
+        }
         var cam = $('#rvcam'); cam.hidden = false;
         function camUi(off) { cam.innerHTML = off ? IC.camOff : IC.cam; cam.classList.toggle('off', !!off); cam.title = off ? 'Your camera is OFF: click to turn it on (allow the camera if the browser asks).' : 'Camera on. Click to turn it off.'; }
         cam.onclick = function () { try { R.jitsi.executeCommand('toggleVideo'); } catch (e) {} };
@@ -1871,6 +1908,8 @@
           if (teach) { if (v.deck === R.id && R.deck && R.deck.ink) R.deck.ink(v); return; }
           if (v.op === 'ptr') { if (v.deck === R.id) showPtr(v); return; } if (v.deck === R.id && R.deck && R.deck.ink) R.deck.ink(v); else { R.inkWait = (R.inkWait || []).slice(-40); R.inkWait.push(v); } });
         if (teach) R.permT = setInterval(function () { if (ROOM === R && R.allow) sendPerm(); }, 15000);
+        // mic lock (5 Dec 2026): a student the teacher muted cannot unmute until the teacher allows it
+        if (!teach) R.ch.subscribe('mic', function (m) { var v = m.data || {}; if (ROOM !== R) return; var was = !!R.micLocked; R.micLocked = !!v.all || (v.locks || []).indexOf(R.myPid) >= 0; if (R.applyMic) R.applyMic(was); });
         if (!teach) R.ch.subscribe('end', function (m) { if (ROOM === R && m.data && m.data.at && Date.now() - m.data.at < 20 * 60e3) endedCard('teacher', m.data.at); });
         if (!teach) R.ch.subscribe('state', function (m) { var v = m.data || {}; if (ROOM !== R || !v.deck) return; if (v.deck !== R.id) open(v.deck, v.n, v.s); else if (R.deck) R.deck.set(v.n, v.s); });
         else R.ch.presence.enter({ teacher: true }).catch(function () {});
