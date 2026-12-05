@@ -1619,7 +1619,7 @@
       (teach ? '<div class="rpick"><input class="inp sm" id="rdq" autocomplete="off" placeholder="🔍 Search slides: book, unit or title"><div class="rdl" id="rdl" hidden></div></div>' : '<span class="tag" id="rstate">Waiting for the teacher’s slides…</span>') +
       (teach ? '<label class="ronl" title="Students of this class get the room link from the Telegram bot 15 minutes before each lesson"><input type="checkbox" id="ronl"' + (c.online ? ' checked' : '') + '> 💻 Online class</label><button class="btn ghost sm" id="rlink" title="Copy the link students open to join this lesson">🔗 Student link</button>' : '') + '<button class="btn ghost sm" id="rchatb" title="Chat">💬 Chat<span class="rbadge" id="rbadge" hidden></span></button><button class="btn ghost sm" id="rvshow" hidden>🎥 Show video</button><button class="btn ghost sm" id="pf" title="Full screen: slides and video (F)">⛶</button></div><div id="rslides"><div class="empty" style="padding:60px 10px">' + (teach ? 'Search the lesson slides above (the student’s book comes first). Every student in the room sees the slide you show, click by click, your pen and your pointer.' : 'The slides appear here when your teacher starts presenting.') + '</div></div>' +
       '<p class="small" id="rsync" style="margin-top:8px"></p></div>' +
-      '<aside class="rside"><div class="rvid" id="rvid"><div class="rvh" id="rvh"><span class="rvdot"></span><b>Live</b><small id="rvst"></small><span class="spacer"></span><button id="rvmic" class="ic" title="Microphone on/off" hidden>' + IC.mic + '</button><button id="rvcam" class="ic" title="Camera on/off" hidden>' + IC.cam + '</button>' + (teach ? '<button id="rvrec" class="ic rec" title="Record the lesson">' + IC.rec + '</button><span class="rvtime" id="rvtime" hidden></span>' : '') + '<button id="rvchat" class="ic" title="Chat">' + IC.chat + '<span class="rbadge" id="rbadge3" hidden></span></button><button class="ic" data-vre title="Restart the video">' + IC.re + '</button><button class="ic" data-vsz title="Bigger / smaller">' + IC.sz + '</button><button class="ic" data-vmin title="Hide (the call keeps going)">' + IC.min + '</button></div><div class="rvb" id="rvideo"></div></div>' +
+      '<aside class="rside"><div class="rvid" id="rvid"><div class="rvh" id="rvh"><span class="rvdot"></span><b>Live</b><small id="rvst"></small><span class="spacer"></span><button id="rvmic" class="ic" title="Microphone on/off" hidden>' + IC.mic + '</button><button id="rvcam" class="ic" title="Camera on/off" hidden>' + IC.cam + '</button>' + (teach ? '<button id="rvrec" class="ic rec" title="Record the lesson">' + IC.rec + '</button><span class="rvtime" id="rvtime" hidden></span>' : '') + '<button id="rvchat" class="ic" title="Chat">' + IC.chat + '<span class="rbadge" id="rbadge3" hidden></span></button><button class="ic" data-vre title="Restart the video">' + IC.re + '</button><button class="ic rvlay" data-vlay title="Video layout: side by side / stacked / strip at the bottom">▭</button><button class="ic" data-vsz title="Bigger / smaller">' + IC.sz + '</button><button class="ic" data-vmin title="Hide (the call keeps going)">' + IC.min + '</button></div><div class="rvb" id="rvideo"></div></div>' +
       '<div class="rchat" id="rchat" hidden><div class="rch"><b>Chat</b><span class="spacer"></span><button data-cx title="Close">✕</button></div><div class="rcl" id="rcl"><p class="small rce">Messages and files here go to everyone in the lesson.</p></div>' +
       '<form class="rcf" id="rcf"><div class="rcto">To: <b>Everyone</b></div><textarea class="rci" id="rci" rows="2" maxlength="500" autocomplete="off" placeholder="Type message here…"></textarea><div class="rctools"><label class="rcatt" title="Send a file (5 MB max)"><input type="file" id="rcfile" hidden>📎 File</label><span id="rcup" class="small"></span><span class="spacer"></span><button class="rcsend" title="Send" aria-label="Send"><svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M3 20.5 21 12 3 3.5l.01 6.6L15 12 3.01 13.9z"/></svg></button></div></form></div></aside>' +
       '<button class="rfsx" id="rfsx" title="Leave full screen">✕</button><button class="rfschat" id="rfschat" title="Chat">💬<span class="rbadge" id="rbadge2" hidden></span></button></div>';
@@ -1630,6 +1630,36 @@
       w.querySelector('[data-vsz]').onclick = function () { w.classList.toggle('big'); lsSet('ifc:rvid-big', w.classList.contains('big') ? '1' : '0'); };
       w.querySelector('[data-vmin]').onclick = function () { w.hidden = true; $('#rvshow').hidden = false; };
       $('#rvshow').onclick = function () { w.hidden = false; $('#rvshow').hidden = true; };
+      // full screen like Zoom's screen-share view (5 Dec 2026): the slide fills the screen and the video floats on top,
+      // side by side at the top right (h), stacked at the bottom right (v) or as a strip along the bottom (s).
+      // Drag it by its bar; the layout and the place are remembered on this computer.
+      var room = $('#room'), LAY = ['h', 'v', 's'], ICON = { h: '▭', v: '▯', s: '▁' };
+      var lay = LAY.indexOf(lsGet('ifc:vlay')) >= 0 ? lsGet('ifc:vlay') : 'h';
+      var pos = null; try { pos = JSON.parse(lsGet('ifc:vpos-' + lay) || 'null'); } catch (e) {}
+      function fs() { return !!(document.fullscreenElement || room.classList.contains('fsx')) && innerWidth >= 900 && !room.classList.contains('chaton'); }
+      function place() {
+        room.dataset.vlay = lay; w.querySelector('[data-vlay]').textContent = ICON[lay];
+        if (!fs() || lay === 's' || !pos) { w.style.left = w.style.top = ''; return; }
+        var r = w.getBoundingClientRect(), x = Math.min(Math.max(0, pos.x * innerWidth), innerWidth - r.width), y = Math.min(Math.max(0, pos.y * innerHeight), innerHeight - r.height);
+        w.style.left = x + 'px'; w.style.top = y + 'px';
+      }
+      w.querySelector('[data-vlay]').onclick = function () {
+        lay = LAY[(LAY.indexOf(lay) + 1) % 3]; lsSet('ifc:vlay', lay); pos = null; try { pos = JSON.parse(lsGet('ifc:vpos-' + lay) || 'null'); } catch (e) {}
+        place(); setTimeout(function () { if (ROOM && ROOM.redrawVideo) ROOM.redrawVideo(); }, 250);
+      };
+      var bar = w.querySelector('.rvh');
+      bar.addEventListener('pointerdown', function (e) {
+        if (!fs() || lay === 's' || e.target.closest('button')) return;
+        e.preventDefault(); var r = w.getBoundingClientRect(), dx = e.clientX - r.left, dy = e.clientY - r.top; w.classList.add('drag');
+        // the video iframe would swallow the mouse while dragging: a cover over it
+        function mv(ev) { var x = Math.min(Math.max(0, ev.clientX - dx), innerWidth - r.width), y = Math.min(Math.max(0, ev.clientY - dy), innerHeight - r.height); w.style.left = x + 'px'; w.style.top = y + 'px'; }
+        function up() { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); w.classList.remove('drag');
+          var q = w.getBoundingClientRect(); pos = { x: q.left / innerWidth, y: q.top / innerHeight }; lsSet('ifc:vpos-' + lay, JSON.stringify(pos)); }
+        addEventListener('pointermove', mv); addEventListener('pointerup', up);
+      });
+      document.addEventListener('fullscreenchange', function () { setTimeout(place, 80); });
+      addEventListener('resize', place); new MutationObserver(function () { setTimeout(place, 30); }).observe(room, { attributes: true, attributeFilter: ['class'] });
+      place();
     })();
     // video (JaaS inside the video box; ⟳ starts it again; the bar says how it is going)
     var rv = $('#rvideo');
