@@ -214,6 +214,12 @@
     var otn = $('[data-nav=teachers]'); if (otn) otn.hidden = !role();
     var lv = $('[data-nav=live]'); if (lv) { lv.hidden = !role(); lv.href = staff() ? '/live/host/' : '/live/'; }
   }
+  // "More" menu (5 Dec 2026): the nav bar scrolls sideways (overflow-x:auto), which cut the dropdown off, so it opens
+  // as a fixed panel under the button instead
+  (function () { var mo = document.getElementById('navMore'); if (!mo) return; var mm = mo.querySelector('.nav-more-menu');
+    function place() { if (!mo.open) return; var r = mo.querySelector('summary').getBoundingClientRect(); mm.style.position = 'fixed'; mm.style.top = (r.bottom + 6) + 'px'; mm.style.right = Math.max(8, innerWidth - r.right) + 'px'; mm.style.left = 'auto'; mm.style.zIndex = 1000; }
+    mo.addEventListener('toggle', place); addEventListener('resize', place); addEventListener('scroll', place, { passive: true });
+    document.addEventListener('click', function (e) { if (mo.open && !mo.contains(e.target)) mo.open = false; }); })();
   function setNav(k) { document.querySelectorAll('.nav a').forEach(function (a) { a.classList.toggle('on', a.dataset.nav === k); }); var mo = document.getElementById('navMore'); if (mo) { mo.open = false; mo.classList.toggle('on', !!mo.querySelector('a.on')); } }
   var BOOK_NAMES = { 'b-yl-starters': 'IF Young Learners: Starters', 'b-yl-movers': 'IF Young Learners: Movers', 'b-yl-flyers': 'IF Young Learners: Flyers', 'b-ff': 'Family and Friends (Oxford)', 'b-ff1': 'Family and Friends 1 (Oxford)', 'b-ff2': 'Family and Friends 2 (Oxford)', 'b-yl': 'Fun for Starters / Movers (Cambridge)', 'b-ef-a0': 'English File Beginner (A0)', 'b-ef-b1p': 'English File Intermediate Plus (B1+)', 'b-ef-c1p': 'English File Advanced Plus (C1+)', 'b-flyers': 'A2 Flyers (Fun for Flyers)', 'b-pet': 'B1 Preliminary (PET)', 'b-ket': 'A2 Key (KET)', 'b-gold-b2': 'Gold Experience B2', 'b-teens-b1': 'IF Teens B1 (13–15)',
     'b-speak-a2b1': 'IF Speak A2–B1', 'b-conv-b2': 'IF Conversation B2 · new', 'b-eslb-a1': 'IF Conversation A1', 'b-eslb-a2': 'IF Conversation A2', 'b-eslb-a2b1-biz': 'IF Conversation A2–B1 Business', 'b-eslb-b1': 'IF Conversation B1', 'b-eslb-b1b2-teen': 'IF Conversation B1–B2 Teens',
