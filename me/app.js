@@ -1193,7 +1193,9 @@
     h += '<div id="segcls"' + (seg === 'cls' ? '' : ' hidden') + '>';
     h += '<h3 style="margin:24px 0 4px">' + (staff() ? 'Your classes' : 'Your course') + '</h3><p class="small">' + (staff() ? 'Each class shows its own book. Lessons you present to a class are ticked ✓ for you and for the students.' : 'The book your class uses. ✓ = done in class.') + '</p>';
     h += pinned.length ? '<div class="pins">' + pinned.map(function (p) {
-      var done = p.list.filter(function (d) { return p.taught[d.id]; }).length, next = p.list.filter(function (d) { return !p.taught[d.id]; })[0];
+      // the next lesson: the first one not done after the last lesson taught (Orkhan started IELTS with Writing, 5 Dec 2026), else the first not done
+      var li = p.list.map(function (d) { return d.id; }).indexOf(p.c.lastDeck), undone = function (d) { return !p.taught[d.id]; };
+      var done = p.list.filter(function (d) { return p.taught[d.id]; }).length, next = (li >= 0 && p.list.slice(li + 1).filter(undone)[0]) || p.list.filter(undone)[0];
       // a lesson stopped part-way (director, 5 Dec 2026): carry on from that slide
       var ld = p.list.filter(function (d) { return d.id === p.c.lastDeck; })[0], lp = ld && p.c.pos && +p.c.pos[ld.id], cont = ld && lp > 1 && lp < ld.slides ? ld : null;
       var pct = p.list.length ? Math.round(100 * done / p.list.length) : 0;
