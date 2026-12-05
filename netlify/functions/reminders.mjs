@@ -2,6 +2,11 @@
 // (evening before and that morning) and tuition reminders (3 days before, due day, 3 days overdue; paused while a
 // receipt waits for confirmation). Saved as website notifications for students with an account, sent on Telegram to students who
 // connected the bot, and on WhatsApp to the student's (and parent's) phone number from IF Admin.
+const JOIN = {
+  en: ["💻 Can't come in person? You can join this lesson online.", '💻 Join online'],
+  ru: ['💻 Не получается прийти? К занятию можно подключиться онлайн.', '💻 Подключиться онлайн'],
+  kk: ['💻 Келе алмайсыз ба? Сабаққа онлайн қосылуға болады.', '💻 Онлайн қосылу'],
+};
 import { S, doc, getLinks, getProfile, uidsByStudent, loadChanges, dueReminders, reminderText, tgSend, tgToken, tg, tgSecret, addNote, ymd, hidePrivate, isPrivateClass, DIRECTOR_TID, money } from '../lib/bot-core.mjs';
 import { waReady, waSend, waNumber } from '../lib/whatsapp.mjs';
 import { loadHomework } from '../lib/homework.mjs';
@@ -75,7 +80,12 @@ export default async () => {
     const l = r.uid && links[r.uid], lang = l?.lang || prefs[r.studentId]?.lang || 'ru';
     if (r.uid) { await addNote(r.uid, { kind: r.kind, text: reminderText(r, l ? lang : 'en') }); siteCount++; }
     if (l && tgToken()) {
-      try { await tgSend(l.chatId, reminderText(r, lang), /^pay/.test(r.kind) && kaspiReady() ? { reply_markup: { inline_keyboard: [[{ text: kaspiTexts(lang).btn, callback_data: 'kp:start' }]] } } : {}); tgCount++; }
+      // in-class groups (director, 5 Dec 2026): the lesson reminder also says the student may join online, with the room button
+      const cl = /^lesson(2h|Eve)$/.test(r.kind) && r.lesson && classes.find(c => c.id === r.lesson.classId);
+      const jo = cl && !cl.online ? (JOIN[lang] || JOIN.ru) : null;
+      const kb = /^pay/.test(r.kind) && kaspiReady() ? { reply_markup: { inline_keyboard: [[{ text: kaspiTexts(lang).btn, callback_data: 'kp:start' }]] } }
+        : jo ? { reply_markup: { inline_keyboard: [[{ text: jo[1], url: `https://intellectfirst.com/me/#/room/${encodeURIComponent(cl.id)}` }]] } } : {};
+      try { await tgSend(l.chatId, reminderText(r, lang) + (jo ? '\n' + jo[0] : ''), kb); tgCount++; }
       catch (e) { console.error('reminder send failed', r.uid, e.message); }
     }
     if (wa && !prefs[r.studentId]?.off) {
