@@ -311,7 +311,7 @@ input,textarea,[contenteditable]{caret-color:currentColor}
 .lvpick .ns{grid-column:1/-1}
 /* IF Live Lesson: slides + video call on one page */
 .room{position:relative;margin-top:16px}
-.room .rmain{min-width:0}
+.room .rmain{min-width:0;position:relative}
 /* video + chat: a fixed column on the right (30 Nov 2026, like Zoom/Teams/Practicum) */
 .room{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
 .rside{position:sticky;top:12px;display:flex;flex-direction:column;gap:12px;height:calc(100vh - 24px);min-height:380px}
@@ -654,3 +654,10 @@ header.top .nav a,header.top .nav summary{white-space:nowrap}
 .room:fullscreen:has(#rvid[hidden]):not(.chaton) .rside,.room.fsx:has(#rvid[hidden]):not(.chaton) .rside{width:auto;height:auto!important;background:none!important;box-shadow:none}
 .room:fullscreen:has(#rvid[hidden]):not(.chaton) .rfschat,.room.fsx:has(#rvid[hidden]):not(.chaton) .rfschat{right:16px}
 }
+/* lesson ended (5 Dec 2026) */
+.rcall.rend{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px;height:100%;min-height:200px;padding:10px;color:#fff;overflow:auto}
+.rcall.rend b{font-size:18px}.rcall.rend .small{color:rgba(255,255,255,.75);margin:0 0 6px}
+.rend-ic{width:34px;height:34px;flex:none;border-radius:50%;background:#1f8a4c;color:#fff;font-size:17px;line-height:34px;text-align:center}
+.rendov{position:absolute;inset:0;z-index:50;display:grid;place-items:center;background:rgba(6,16,31,.82);backdrop-filter:blur(3px);color:#fff;text-align:center}
+.rendov>div{max-width:420px;padding:28px}.rendov h2{color:#fff;margin:12px 0 6px}.rendov p{color:rgba(255,255,255,.8);margin:0 0 14px}
+.rendov .rend-ic{margin:0 auto;width:60px;height:60px;line-height:60px;font-size:30px}

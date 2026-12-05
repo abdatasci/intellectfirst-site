@@ -1604,9 +1604,21 @@
     // video (JaaS inside the video box; ⟳ starts it again; the bar says how it is going)
     var rv = $('#rvideo');
     function vst(t, bad) { var e = $('#rvst'); if (e) { e.textContent = t ? ' · ' + t : ''; e.className = bad ? 'bad' : ''; } }
+    // the lesson has ended (director, 5 Dec 2026): a clear "Lesson ended" card instead of a dark video box
+    function hm(t) { var d = new Date(t); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
+    function endedCard(kind, at) {
+      if (R.jitsi) { var j = R.jitsi; R.jitsi = null; R.vRestart = true; try { j.executeCommand('hangup'); } catch (e) {} setTimeout(function () { try { j.dispose(); } catch (e) {} R.vRestart = false; }, 600); }
+      var mins = R.t0 ? Math.max(1, Math.round((at - R.t0) / 60000)) : 0;
+      var title = kind === 'left' ? 'You left the lesson' : 'Lesson ended', sub = kind === 'teacher' ? 'Your teacher ended the lesson at ' + hm(at) + '. See you next time!' : kind === 'left' ? 'The lesson may still be going on.' : 'Ended at ' + hm(at) + (mins ? ' · ' + mins + ' min' : '') + '. Students see that the lesson has ended.';
+      rv.innerHTML = '<div class="rcall rend"><div class="rend-ic">' + (kind === 'left' ? '👋' : '✓') + '</div><b>' + title + '</b><p class="small">' + sub + '</p><div class="row" style="justify-content:center;gap:8px;flex-wrap:wrap"><button class="btn sm" id="rvrejoin">⟳ ' + (teach ? 'Start again' : 'Join again') + '</button><a class="btn ghost sm" href="' + (teach ? '#/classroom' : '#/') + '">' + (teach ? '← IF Online Classroom' : '← My page') + '</a></div></div>';
+      vst(kind === 'left' ? 'you left' : 'lesson ended', true);
+      $('#rvrejoin').onclick = function () { var o = $('#rendov'); if (o) o.remove(); startVideo(); };
+      if (kind === 'teacher' && !$('#rendov')) { var ov = document.createElement('div'); ov.id = 'rendov'; ov.className = 'rendov'; ov.innerHTML = '<div><div class="rend-ic">✓</div><h2>The lesson has ended</h2><p>' + esc(sub) + '</p><button class="btn ghost sm" type="button">Close</button></div>'; ov.querySelector('button').onclick = function () { ov.remove(); }; var rm = $('#room .rmain'); (rm || $('#room')).appendChild(ov); }
+    }
+    R.endedCard = endedCard;
     async function startVideo() {
-      if (R.jitsi) { try { R.jitsi.executeCommand('hangup'); } catch (e) {} await new Promise(function (r) { setTimeout(r, 500); }); try { R.jitsi.dispose(); } catch (e) {} }   // leave the call before joining again (no copies of you)
-      R.jitsi = null;
+      if (R.jitsi) { R.vRestart = true; try { R.jitsi.executeCommand('hangup'); } catch (e) {} await new Promise(function (r) { setTimeout(r, 500); }); try { R.jitsi.dispose(); } catch (e) {} }   // leave the call before joining again (no copies of you)
+      R.jitsi = null; R.vRestart = false;
       // one video call per person: a tab that starts the video tells every other room tab to leave its call
       try { R.vbc = R.vbc || new BroadcastChannel('ifc-video'); R.vtab = R.vtab || Math.random().toString(36).slice(2); R.vbc.postMessage({ room: classId, tab: R.vtab });
         R.vbc.onmessage = function (m) { var v = m.data || {}; if (v.tab !== R.vtab && R.jitsi && ROOM === R) { try { R.jitsi.executeCommand('hangup'); R.jitsi.dispose(); } catch (e) {} R.jitsi = null; rv.innerHTML = '<div class="rcall"><p class="small">You joined a video call in another tab' + (v.room !== classId ? ' (another lesson)' : '') + ', so this one was closed.</p><button class="btn" id="rvhere">🎥 Use the video here</button></div>'; $('#rvhere').onclick = startVideo; vst('in another tab'); } };
@@ -1637,7 +1649,13 @@
         R.jitsi.addListener('videoMuteStatusChanged', function (e) { camUi(e && e.muted); });
         R.jitsi.addListener('videoConferenceJoined', function () { R.jitsi.isVideoMuted().then(camUi).catch(function () {}); });
         R.jitsi.addListener('videoConferenceJoined', function () { R.jitsi.isAudioMuted().then(micUi).catch(function () {}); });   // nobody waits to be let in
-        R.jitsi.addListener('videoConferenceLeft', function () { vst('left the call — ⟳ to join again', true); });
+        R.jitsi.addListener('videoConferenceJoined', function () { R.t0 = R.t0 || Date.now(); });
+        R.jitsi.addListener('videoConferenceLeft', function () {
+          if (R.vRestart || ROOM !== R) return;
+          var at = Date.now();
+          if (teach) { if (R.ch) R.ch.publish('end', { at: at }).catch(function () {}); endedCard('ended', at); }   // the teacher left: the lesson is over for everyone
+          else endedCard('left', at);
+        });
         R.jitsi.addListener('errorOccurred', function (e) { var x = (e && e.error) || e || {}; vst((x.name || x.type || 'error') + (x.message ? ': ' + String(x.message).slice(0, 80) : ''), true); });
         R.jitsi.addListener('cameraError', function (e) { vst('camera: ' + ((e && e.message) || 'not allowed'), true); });
         R.jitsi.addListener('micError', function (e) { vst('microphone: ' + ((e && e.message) || 'not allowed'), true); });
@@ -1829,6 +1847,7 @@
           if (teach) { if (v.deck === R.id && R.deck && R.deck.ink) R.deck.ink(v); return; }
           if (v.op === 'ptr') { if (v.deck === R.id) showPtr(v); return; } if (v.deck === R.id && R.deck && R.deck.ink) R.deck.ink(v); else { R.inkWait = (R.inkWait || []).slice(-40); R.inkWait.push(v); } });
         if (teach) R.permT = setInterval(function () { if (ROOM === R && R.allow) sendPerm(); }, 15000);
+        if (!teach) R.ch.subscribe('end', function (m) { if (ROOM === R && m.data && m.data.at && Date.now() - m.data.at < 20 * 60e3) endedCard('teacher', m.data.at); });
         if (!teach) R.ch.subscribe('state', function (m) { var v = m.data || {}; if (ROOM !== R || !v.deck) return; if (v.deck !== R.id) open(v.deck, v.n, v.s); else if (R.deck) R.deck.set(v.n, v.s); });
         else R.ch.presence.enter({ teacher: true }).catch(function () {});
       } catch (e) { $('#rsync').textContent = 'Live sync is not available right now — students can still follow on the shared screen.'; }
