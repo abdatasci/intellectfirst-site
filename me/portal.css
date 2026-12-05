@@ -311,7 +311,7 @@ input,textarea,[contenteditable]{caret-color:currentColor}
 .lvpick .ns{grid-column:1/-1}
 /* IF Live Lesson: slides + video call on one page */
 .room{position:relative;margin-top:16px}
-.room .rmain{min-width:0}
+.room .rmain{min-width:0;position:relative}
 /* video + chat: a fixed column on the right (30 Nov 2026, like Zoom/Teams/Practicum) */
 .room{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
 .rside{position:sticky;top:12px;display:flex;flex-direction:column;gap:12px;height:calc(100vh - 24px);min-height:380px}
@@ -638,3 +638,26 @@ header.top .nav a,header.top .nav summary{white-space:nowrap}
 .ptools.stu{opacity:1}
 .ptools .plbl{color:#E3C77E;font-size:13px;font-weight:700;padding:0 6px;white-space:nowrap}
 .ptools .pallow{font-size:13px;white-space:nowrap}
+/* full screen, 5 Dec 2026 (director: the video covered the slide): like Zoom's side-by-side view the video sits in its own
+   column on the right and the slide fits the space to its left, so nothing covers it. Chat opens under the video.
+   Video hidden (—) and chat closed: the slide takes the whole screen. */
+@media (min-width:900px){
+.room:fullscreen .rmain,.room.fsx .rmain{right:320px;width:auto}
+.room:fullscreen .pcw,.room.fsx .pcw{width:min(calc(100vw - 320px),calc(100vh * 1.7778))!important}
+.room:fullscreen .rside,.room.fsx .rside{top:0;right:0;width:320px;height:100vh!important;max-height:none;padding:10px!important;background:#141414!important;gap:10px;box-shadow:-1px 0 0 rgba(255,255,255,.08)}
+.room:fullscreen .rvid,.room.fsx .rvid{height:240px!important;box-shadow:none}
+.room:fullscreen .rvid.big,.room.fsx .rvid.big{height:340px!important}
+.room:fullscreen .rchat,.room.fsx .rchat{flex:1 1 auto!important;height:auto!important;box-shadow:none}
+.room:fullscreen .rfschat,.room.fsx .rfschat{right:336px}
+.room:fullscreen:has(#rvid[hidden]):not(.chaton) .rmain,.room.fsx:has(#rvid[hidden]):not(.chaton) .rmain{right:0}
+.room:fullscreen:has(#rvid[hidden]):not(.chaton) .pcw,.room.fsx:has(#rvid[hidden]):not(.chaton) .pcw{width:min(100vw,calc(100vh * 1.7778))!important}
+.room:fullscreen:has(#rvid[hidden]):not(.chaton) .rside,.room.fsx:has(#rvid[hidden]):not(.chaton) .rside{width:auto;height:auto!important;background:none!important;box-shadow:none}
+.room:fullscreen:has(#rvid[hidden]):not(.chaton) .rfschat,.room.fsx:has(#rvid[hidden]):not(.chaton) .rfschat{right:16px}
+}
+/* lesson ended (5 Dec 2026) */
+.rcall.rend{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px;height:100%;min-height:200px;padding:10px;color:#fff;overflow:auto}
+.rcall.rend b{font-size:18px}.rcall.rend .small{color:rgba(255,255,255,.75);margin:0 0 6px}
+.rend-ic{width:34px;height:34px;flex:none;border-radius:50%;background:#1f8a4c;color:#fff;font-size:17px;line-height:34px;text-align:center}
+.rendov{position:absolute;inset:0;z-index:50;display:grid;place-items:center;background:rgba(6,16,31,.82);backdrop-filter:blur(3px);color:#fff;text-align:center}
+.rendov>div{max-width:420px;padding:28px}.rendov h2{color:#fff;margin:12px 0 6px}.rendov p{color:rgba(255,255,255,.8);margin:0 0 14px}
+.rendov .rend-ic{margin:0 auto;width:60px;height:60px;line-height:60px;font-size:30px}

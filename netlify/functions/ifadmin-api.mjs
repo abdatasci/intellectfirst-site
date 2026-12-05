@@ -384,6 +384,7 @@ export default async (req) => {
         if (b.end) e.end = String(b.end); if (b.teacherId) e.teacherId = String(b.teacherId);
         e.checkIn = new Date(b.checkIn).toISOString(); e.lateMin = Math.round((Date.parse(b.checkIn) - at) / 60000);
         if (b.by) e.by = b.by; delete e.noShow; delete e.alerted; e.cancelled = false;
+        if (b.min != null) { if (+b.min > 0) e.min = Math.round(+b.min); else delete e.min; }   // the length actually taught, when it differs from the timetable (payroll)
         e.correctedAt = new Date().toISOString(); e.correctedBy = 'Director (via Claude)'; if (b.note) e.note = String(b.note).slice(0, 200);
         await st.setJSON(key, L); return json({ ok: true, entry: e });
       }

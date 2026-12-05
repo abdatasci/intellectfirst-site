@@ -987,9 +987,33 @@
       $('#exp').onclick = function () { exportDialog(c.id, [c]); };
       wireHw(c, act);
       var tdy = document.createElement('div'); tdy.id = 'ctoday'; var hero = view.querySelector('.hero'); if (hero) hero.after(tdy); todayBox(tdy, c.id);
+      var lsb = document.createElement('div'); lsb.id = 'clessons'; tdy.after(lsb); classLessonsBox(lsb, c.id);
       var eb = document.createElement('div'); eb.id = 'cef'; view.appendChild(eb); efCoverBox(eb, c);
       var ab = document.createElement('div'); ab.id = 'catt'; var hw = view.querySelector('.hwset'); if (hw) hw.after(ab); else view.appendChild(ab); classAttBox(ab, c.id);
     } catch (e) { view.innerHTML = '<div class="empty" style="margin-top:30px">This class could not be loaded.</div>'; }
+  }
+  /* The class's lessons and slides on its own page (director, 5 Dec 2026: for lessons in class): continue where the class stopped,
+     present the next lesson, or open any lesson of the book; the whole library is one click away. */
+  async function classLessonsBox(el, cid) {
+    el.innerHTML = '<section class="panel wide" style="margin-top:18px"><h3 style="margin:0">Lessons and slides</h3><p class="small"><span class="spin"></span></p></section>';
+    try {
+      var c = ((await api('classroom')).classes || []).filter(function (x) { return x.id === cid; })[0];
+      var idx = await lessonsIndex(), byBook = {}; idx.decks.forEach(function (d) { (byBook[d.book] = byBook[d.book] || []).push(d); });
+      var bk = c && (c.deckBook && byBook[c.deckBook] ? c.deckBook : c.bookId && byBook[c.bookId] ? c.bookId : ''), list = bk ? byBook[bk] : [], taught = (c && c.taught) || {};
+      var lib = '<a class="btn ghost sm" href="#/classroom/library">📚 Library</a>';
+      if (!c || !list.length) { el.innerHTML = '<section class="panel wide" style="margin-top:18px"><h3 style="margin:0 0 6px">Lessons and slides</h3><p class="small">No book with slides is set for this class yet. Choose it in <a href="#/classroom">IF Online Classroom</a> (Book), or open any lesson from the library.</p><div class="row" style="margin-top:10px">' + lib + '</div></section>'; return; }
+      var ids = list.map(function (d) { return d.id; }), li = ids.indexOf(c.lastDeck), undone = function (d) { return !taught[d.id]; };
+      var next = (li >= 0 && list.slice(li + 1).filter(undone)[0]) || list.filter(undone)[0];
+      var ld = li >= 0 ? list[li] : null, lp = ld && c.pos ? +c.pos[ld.id] : 0, cont = ld && lp > 1 && lp < ld.slides ? ld : null;
+      var done = list.filter(function (d) { return taught[d.id]; }).length, bkt = bookOf(bk), url = function (d) { return '#/present/' + esc(d.id) + '/' + esc(cid); };
+      el.innerHTML = '<section class="panel wide" style="margin-top:18px"><div class="row" style="justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px"><h3 style="margin:0">Lessons and slides</h3><span class="small">' + esc(bkt ? bkt.title.replace(/\s*\(.*\)$/, '') : bk) + ' · ' + done + ' of ' + list.length + ' done</span></div>' +
+        '<div class="row" style="gap:8px;flex-wrap:wrap;margin:12px 0">' +
+        (cont ? '<a class="btn sm" href="' + url(cont) + '">▶ Continue: ' + esc(cont.unit) + ' ' + esc(cont.title) + ' · slide ' + lp + '</a>' : '') +
+        (next ? '<a class="btn ' + (cont ? 'ghost ' : '') + 'sm" href="' + url(next) + '">' + (cont ? '' : '▶ ') + 'Present next: ' + esc(next.unit) + ' ' + esc(next.title) + '</a>' : '') +
+        '<a class="btn ghost sm" href="#/room/' + esc(cid) + '">🎥 Join online lesson</a>' + lib + '</div>' +
+        '<details class="clsdecks"><summary class="small" style="cursor:pointer;font-weight:700">All lessons in this book (' + list.length + ')</summary><div class="decks" style="margin-top:10px">' + list.map(function (d) { var t = taught[d.id]; return '<a class="deck' + (t ? ' done' : '') + '" href="' + url(d) + '"><b>' + (t ? '✓' : esc(d.unit)) + '</b><span>' + (t ? esc(d.unit) + ' · ' : '') + esc(d.title) + '</span><small>' + (t === 'earlier' ? 'Done earlier' : t ? 'Done ' + esc(t.slice(8) + '.' + t.slice(5, 7)) : d.slides + ' slides') + '</small></a>'; }).join('') + '</div></details>' +
+        '<p class="small" style="margin-top:8px">Presenting a lesson from here ticks it ✓ for this class and remembers the slide you stop at.</p></section>';
+    } catch (e) { el.innerHTML = ''; }
   }
   /* English Files (IF General English): the teacher ticks a unit as Covered to show the class where they are. Since 20 Nov 2026 every unit is open to students anyway. */
   async function efCoverBox(el, c) {
@@ -1193,15 +1217,20 @@
     h += '<div id="segcls"' + (seg === 'cls' ? '' : ' hidden') + '>';
     h += '<h3 style="margin:24px 0 4px">' + (staff() ? 'Your classes' : 'Your course') + '</h3><p class="small">' + (staff() ? 'Each class shows its own book. Lessons you present to a class are ticked ✓ for you and for the students.' : 'The book your class uses. ✓ = done in class.') + '</p>';
     h += pinned.length ? '<div class="pins">' + pinned.map(function (p) {
-      var done = p.list.filter(function (d) { return p.taught[d.id]; }).length, next = p.list.filter(function (d) { return !p.taught[d.id]; })[0];
+      // the next lesson: the first one not done after the last lesson taught (Orkhan started IELTS with Writing, 5 Dec 2026), else the first not done
+      var li = p.list.map(function (d) { return d.id; }).indexOf(p.c.lastDeck), undone = function (d) { return !p.taught[d.id]; };
+      var done = p.list.filter(function (d) { return p.taught[d.id]; }).length, next = (li >= 0 && p.list.slice(li + 1).filter(undone)[0]) || p.list.filter(undone)[0];
+      // a lesson stopped part-way (director, 5 Dec 2026): carry on from that slide
+      var ld = p.list.filter(function (d) { return d.id === p.c.lastDeck; })[0], lp = ld && p.c.pos && +p.c.pos[ld.id], cont = ld && lp > 1 && lp < ld.slides ? ld : null;
       var pct = p.list.length ? Math.round(100 * done / p.list.length) : 0;
       return '<details class="pin"' + (pinned.length === 1 ? ' open' : '') + '><summary><div class="pin-h"><b>' + esc(p.c.label) + '</b><small>' + esc(p.book ? bname(p.book) : 'No book set yet') + (p.c.schedule ? ' · ' + esc(p.c.schedule) : '') + '</small></div>' +
         (p.list.length ? '<div class="pin-p"><span>' + done + ' of ' + p.list.length + ' lessons</span><i><u style="width:' + pct + '%"></u></i></div>' : '') + '</summary>' +
         '<div class="pin-b"><div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:10px">' +
-        (next ? '<a class="btn sm" href="#/present/' + esc(next.id) + '/' + esc(p.c.id) + '">' + (staff() ? 'Present next: ' : 'Next: ') + esc(next.unit) + ' ' + esc(next.title) + '</a>' : '') +
+        (staff() && cont ? '<a class="btn sm" href="#/present/' + esc(cont.id) + '/' + esc(p.c.id) + '">Continue: ' + esc(cont.unit) + ' ' + esc(cont.title) + ' · slide ' + lp + '</a>' : '') +
+        (next ? '<a class="btn ' + (staff() && cont ? 'ghost ' : '') + 'sm" href="#/present/' + esc(next.id) + '/' + esc(p.c.id) + '">' + (staff() ? 'Present next: ' : 'Next: ') + esc(next.unit) + ' ' + esc(next.title) + '</a>' : '') +
         '<a class="btn ' + (next ? 'ghost ' : '') + 'sm" href="#/room/' + esc(p.c.id) + '">▶ ' + 'Join online lesson' + '</a>' +
         (staff() ? '<button class="btn ghost sm" data-copy="' + esc(location.origin + '/me/#/room/' + p.c.id) + '">🔗 Student link</button>' + bookPick(p.c, p.book) : '') + '</div>' +
-        (p.list.length ? '<div class="decks">' + p.list.map(function (d) { var t = p.taught[d.id]; return '<a class="deck' + (t ? ' done' : '') + '" href="#/present/' + d.id + '/' + esc(p.c.id) + '"><b>' + (t ? '✓' : esc(d.unit)) + '</b><span>' + (t ? esc(d.unit) + ' · ' : '') + esc(d.title) + '</span><small>' + (t ? 'Done ' + esc(t.slice(8) + '.' + t.slice(5, 7)) : d.slides + ' slides') + '</small></a>'; }).join('') + '</div>' : '<div class="empty">Open any lesson from the library while teaching this class and its book is pinned here.</div>') +
+        (p.list.length ? '<div class="decks">' + p.list.map(function (d) { var t = p.taught[d.id]; return '<a class="deck' + (t ? ' done' : '') + '" href="#/present/' + d.id + '/' + esc(p.c.id) + '"><b>' + (t ? '✓' : esc(d.unit)) + '</b><span>' + (t ? esc(d.unit) + ' · ' : '') + esc(d.title) + '</span><small>' + (t === 'earlier' ? 'Done earlier' : t ? 'Done ' + esc(t.slice(8) + '.' + t.slice(5, 7)) : d.slides + ' slides') + '</small></a>'; }).join('') + '</div>' : '<div class="empty">Open any lesson from the library while teaching this class and its book is pinned here.</div>') +
         '</div></details>';
     }).join('') + '</div>' : '<div class="empty">' + (staff() ? 'No classes are linked to your account yet.' : 'Your class is not linked yet. Ask the school to check your phone number.') + '</div>';
     h += '</div>';
@@ -1297,7 +1326,10 @@
     view.innerHTML = '<div class="pres" id="pres"><div class="pvbar"><a class="btn ghost sm" href="#/classroom' + (cls ? '' : '/' + d.book) + '">← Lessons</a><div class="ptitle"><small>' + esc(bk ? bk.title : '') + ' · ' + esc(d.unit) + '</small><b>' + esc(d.title) + '</b></div>' +
       '<span class="spacer"></span>' + (staff() && cls ? '<button class="btn ghost sm" id="ptaught" hidden title="Remove the ✓ for this class">✓ Done with this class · undo</button>' : '') + '<button class="btn ghost sm" id="pg" title="All slides (G)">Slides</button><button class="btn ghost sm" id="pf" title="Full screen (F)">' + (staff() ? 'Present' : 'Full screen') + ' ⛶</button></div>' + stageHtml(d) + '</div>';
     var pt = $('#ptaught'); if (pt) pt.onclick = function () { api('classroom/deck', { method: 'POST', body: { class: cls, deck: d.id, undo: true } }).then(function () { pt.hidden = true; toast('Unticked for this class'); }).catch(function () { toast('Could not save'); }); };
-    await mountDeck(d, key, { start: +(lsGet('ifc:pos:' + id) || 1) });
+    var cpos = 0; if (staff() && cls) { try { var cr = (await api('classroom')).classes.filter(function (x) { return x.id === cls; })[0]; cpos = cr && cr.pos ? +cr.pos[id] || 0 : 0; } catch (e) {} }
+    var posT = 0, savePos = function (n) { if (!(staff() && cls)) return; clearTimeout(posT); posT = setTimeout(function () { api('classroom/pos', { method: 'POST', body: { class: cls, deck: id, n: n } }).catch(function () {}); }, 2500); };
+    await mountDeck(d, key, { start: cpos || +(lsGet('ifc:pos:' + id) || 1), onMove: function (n) { savePos(n); } });
+    if (cpos > 1) toast('Opened at slide ' + cpos + ', where this class stopped');
     audioQR(d);
   }
   /* KET and PET (IF's own courses): the unit's listening as audio with a link and a QR code (/listen/<deck>/), like the
@@ -1596,9 +1628,21 @@
     // video (JaaS inside the video box; ⟳ starts it again; the bar says how it is going)
     var rv = $('#rvideo');
     function vst(t, bad) { var e = $('#rvst'); if (e) { e.textContent = t ? ' · ' + t : ''; e.className = bad ? 'bad' : ''; } }
+    // the lesson has ended (director, 5 Dec 2026): a clear "Lesson ended" card instead of a dark video box
+    function hm(t) { var d = new Date(t); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
+    function endedCard(kind, at) {
+      if (R.jitsi) { var j = R.jitsi; R.jitsi = null; R.vRestart = true; try { j.executeCommand('hangup'); } catch (e) {} setTimeout(function () { try { j.dispose(); } catch (e) {} R.vRestart = false; }, 600); }
+      var mins = R.t0 ? Math.max(1, Math.round((at - R.t0) / 60000)) : 0;
+      var title = kind === 'left' ? 'You left the lesson' : 'Lesson ended', sub = kind === 'teacher' ? 'Your teacher ended the lesson at ' + hm(at) + '. See you next time!' : kind === 'left' ? 'The lesson may still be going on.' : 'Ended at ' + hm(at) + (mins ? ' · ' + mins + ' min' : '') + '. Students see that the lesson has ended.';
+      rv.innerHTML = '<div class="rcall rend"><div class="rend-ic">' + (kind === 'left' ? '👋' : '✓') + '</div><b>' + title + '</b><p class="small">' + sub + '</p><div class="row" style="justify-content:center;gap:8px;flex-wrap:wrap"><button class="btn sm" id="rvrejoin">⟳ ' + (teach ? 'Start again' : 'Join again') + '</button><a class="btn ghost sm" href="' + (teach ? '#/classroom' : '#/') + '">' + (teach ? '← IF Online Classroom' : '← My page') + '</a></div></div>';
+      vst(kind === 'left' ? 'you left' : 'lesson ended', true);
+      $('#rvrejoin').onclick = function () { var o = $('#rendov'); if (o) o.remove(); startVideo(); };
+      if (kind === 'teacher' && !$('#rendov')) { var ov = document.createElement('div'); ov.id = 'rendov'; ov.className = 'rendov'; ov.innerHTML = '<div><div class="rend-ic">✓</div><h2>The lesson has ended</h2><p>' + esc(sub) + '</p><button class="btn ghost sm" type="button">Close</button></div>'; ov.querySelector('button').onclick = function () { ov.remove(); }; var rm = $('#room .rmain'); (rm || $('#room')).appendChild(ov); }
+    }
+    R.endedCard = endedCard;
     async function startVideo() {
-      if (R.jitsi) { try { R.jitsi.executeCommand('hangup'); } catch (e) {} await new Promise(function (r) { setTimeout(r, 500); }); try { R.jitsi.dispose(); } catch (e) {} }   // leave the call before joining again (no copies of you)
-      R.jitsi = null;
+      if (R.jitsi) { R.vRestart = true; try { R.jitsi.executeCommand('hangup'); } catch (e) {} await new Promise(function (r) { setTimeout(r, 500); }); try { R.jitsi.dispose(); } catch (e) {} }   // leave the call before joining again (no copies of you)
+      R.jitsi = null; R.vRestart = false;
       // one video call per person: a tab that starts the video tells every other room tab to leave its call
       try { R.vbc = R.vbc || new BroadcastChannel('ifc-video'); R.vtab = R.vtab || Math.random().toString(36).slice(2); R.vbc.postMessage({ room: classId, tab: R.vtab });
         R.vbc.onmessage = function (m) { var v = m.data || {}; if (v.tab !== R.vtab && R.jitsi && ROOM === R) { try { R.jitsi.executeCommand('hangup'); R.jitsi.dispose(); } catch (e) {} R.jitsi = null; rv.innerHTML = '<div class="rcall"><p class="small">You joined a video call in another tab' + (v.room !== classId ? ' (another lesson)' : '') + ', so this one was closed.</p><button class="btn" id="rvhere">🎥 Use the video here</button></div>'; $('#rvhere').onclick = startVideo; vst('in another tab'); } };
@@ -1629,7 +1673,13 @@
         R.jitsi.addListener('videoMuteStatusChanged', function (e) { camUi(e && e.muted); });
         R.jitsi.addListener('videoConferenceJoined', function () { R.jitsi.isVideoMuted().then(camUi).catch(function () {}); });
         R.jitsi.addListener('videoConferenceJoined', function () { R.jitsi.isAudioMuted().then(micUi).catch(function () {}); });   // nobody waits to be let in
-        R.jitsi.addListener('videoConferenceLeft', function () { vst('left the call — ⟳ to join again', true); });
+        R.jitsi.addListener('videoConferenceJoined', function () { R.t0 = R.t0 || Date.now(); });
+        R.jitsi.addListener('videoConferenceLeft', function () {
+          if (R.vRestart || ROOM !== R) return;
+          var at = Date.now();
+          if (teach) { if (R.ch) R.ch.publish('end', { at: at }).catch(function () {}); endedCard('ended', at); }   // the teacher left: the lesson is over for everyone
+          else endedCard('left', at);
+        });
         R.jitsi.addListener('errorOccurred', function (e) { var x = (e && e.error) || e || {}; vst((x.name || x.type || 'error') + (x.message ? ': ' + String(x.message).slice(0, 80) : ''), true); });
         R.jitsi.addListener('cameraError', function (e) { vst('camera: ' + ((e && e.message) || 'not allowed'), true); });
         R.jitsi.addListener('micError', function (e) { vst('microphone: ' + ((e && e.message) || 'not allowed'), true); });
@@ -1784,7 +1834,7 @@
       if (R.deck) R.deck.stop();
       R.id = id; $('#rslides').innerHTML = stageHtml(d);
       if (!teach) { var st = $('#rstate'); if (st) st.textContent = d.unit + ' · ' + d.title; }
-      R.deck = await mountDeck(d, key, teach ? { start: n || 1, noFs: true, fsEl: $('#room'), onMove: function (i, x) { lsSet('ifc:pos:' + id, i); publish(i, x); }, onInk: function (m) { if (R.inkCh) { m.deck = R.id; R.inkCh.publish('ink', m).catch(function () {}); } }, allowed: !!R.allow, onAllow: function (on) { R.allow = on; sendPerm(); toast(on ? 'Students can now draw on the slide' : 'Students can no longer draw'); } }
+      R.deck = await mountDeck(d, key, teach ? { start: n || 1, noFs: true, fsEl: $('#room'), onMove: function (i, x) { lsSet('ifc:pos:' + id, i); publish(i, x); clearTimeout(R.posT); R.posT = setTimeout(function () { api('classroom/pos', { method: 'POST', body: { class: classId, deck: id, n: i } }).catch(function () {}); }, 2500); }, onInk: function (m) { if (R.inkCh) { m.deck = R.id; R.inkCh.publish('ink', m).catch(function () {}); } }, allowed: !!R.allow, onAllow: function (on) { R.allow = on; sendPerm(); toast(on ? 'Students can now draw on the slide' : 'Students can no longer draw'); } }
         : { start: n || 1, follow: true, noFs: true, fsEl: $('#room'), onInk: function (m) { if (R.inkCh && R.allow) { m.deck = R.id; R.inkCh.publish('ink', m).catch(function () {}); } }, onAllowed: function () { toast('Your teacher lets you draw on the slide ✏️'); } });
       if (!teach && R.deck.allow) R.deck.allow(!!R.allow);
       if (teach) audioQR(d);
@@ -1821,6 +1871,7 @@
           if (teach) { if (v.deck === R.id && R.deck && R.deck.ink) R.deck.ink(v); return; }
           if (v.op === 'ptr') { if (v.deck === R.id) showPtr(v); return; } if (v.deck === R.id && R.deck && R.deck.ink) R.deck.ink(v); else { R.inkWait = (R.inkWait || []).slice(-40); R.inkWait.push(v); } });
         if (teach) R.permT = setInterval(function () { if (ROOM === R && R.allow) sendPerm(); }, 15000);
+        if (!teach) R.ch.subscribe('end', function (m) { if (ROOM === R && m.data && m.data.at && Date.now() - m.data.at < 20 * 60e3) endedCard('teacher', m.data.at); });
         if (!teach) R.ch.subscribe('state', function (m) { var v = m.data || {}; if (ROOM !== R || !v.deck) return; if (v.deck !== R.id) open(v.deck, v.n, v.s); else if (R.deck) R.deck.set(v.n, v.s); });
         else R.ch.presence.enter({ teacher: true }).catch(function () {});
       } catch (e) { $('#rsync').textContent = 'Live sync is not available right now — students can still follow on the shared screen.'; }
@@ -1858,7 +1909,7 @@
       dl.addEventListener('mousedown', function (e) { var b = e.target.closest('[data-d]'); if (b) { e.preventDefault(); pick(b.dataset.d); } });
       document.addEventListener('mousedown', function (e) { if (dl && !dl.hidden && !e.target.closest('.rpick')) dl.hidden = true; });
       var first = deckId || c.lastDeck;
-      if (first && decks.some(function (x) { return x.id === first; })) { var d0 = decks.filter(function (x) { return x.id === first; })[0]; q.value = bookName(d0.book) + ' · ' + label(d0); open(first, +(lsGet('ifc:pos:' + first) || 1)); if (!deckId) history.replaceState(null, '', location.pathname + location.search + '#/room/' + classId + '/' + first); }
+      if (first && decks.some(function (x) { return x.id === first; })) { var d0 = decks.filter(function (x) { return x.id === first; })[0]; q.value = bookName(d0.book) + ' · ' + label(d0); open(first, +((L.class.pos || {})[first] || lsGet('ifc:pos:' + first) || 1)); if (!deckId) history.replaceState(null, '', location.pathname + location.search + '#/room/' + classId + '/' + first); }
     }
     $('#pf').onclick = function () { fsToggle($('#room')); };
     $('#rfsx').onclick = function () { var r0 = $('#room'); if (r0.classList.contains('fsx-temp')) { r0.classList.remove('fsx', 'fsx-temp'); document.body.classList.remove('fsx-on'); document.dispatchEvent(new Event('fullscreenchange')); } else fsToggle(r0); };

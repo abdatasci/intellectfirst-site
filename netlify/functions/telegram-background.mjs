@@ -237,6 +237,7 @@ export default async (req) => {
       catch (e) { console.error('staff button', e.message); await tg('answerCallbackQuery', { callback_query_id: q.id, text: 'Something went wrong. Try again.' }).catch(() => {}); }
       return new Response('ok');
     }
+    if (q.data === 'rc:done') { await tg('answerCallbackQuery', { callback_query_id: q.id, text: 'Already done — this receipt is saved in IF Admin.' }); return new Response('ok'); }   // the button left after a decision
     try {
       const uid = await S().get(`bot/chat/${q.from?.id}`), p = uid && await getProfile(uid);
       if (!mm || p?.role !== 'admin') { await tg('answerCallbackQuery', { callback_query_id: q.id, text: 'Only the administrator can do this.' }); return new Response('ok'); }
