@@ -47,7 +47,7 @@
     /* a personal level set by staff: that level only, whatever the class is studying. Director, 1 Dec 2026: a class student
        then sees General English and the English File book of the level only; PET or KET only when the class itself studies it. */
     if (own(me)) { var pk = forLevel(own(me)); if (!(me.classes || []).length) return pk;
-      var examTxt = (me.classes || []).map(function (c) { var b = (me.books || []).filter(function (x) { return x.id === c.bookId; })[0]; return ((b && b.title) || '') + ' ' + (c.label || ''); }).join(' ').toLowerCase();
+      var examTxt = (me.classes || []).map(function (c) { var b = (me.books || []).filter(function (x) { return x.id === (c.bookId || c.deckBook); })[0]; return ((b && b.title) || '') + ' ' + (c.label || ''); }).join(' ').toLowerCase();
       return pk.filter(function (k) { return k === 'pet' ? /\bpet\b|preliminary/.test(examTxt) : k === 'ket' ? /\bket\b|a2 key/.test(examTxt) : true; }); }
     if (!cls.length) return null;
     // individual students (with a local or a native teacher) may use every level A1–C1
@@ -55,7 +55,7 @@
     var books = me.books || [], out = [], add = function (k) { if (k && out.indexOf(k) < 0) out.push(k); };
     var lv = '', kids = false, biz = false;   // the class decides the level (its coursebook, then its name); the student's own level only if the class has none
     cls.forEach(function (c) {
-      var b = books.filter(function (x) { return x.id === c.bookId; })[0], text = ((b && b.title) || '') + ' ' + (c.label || ''), t = text.toLowerCase();
+      var b = books.filter(function (x) { return x.id === (c.bookId || c.deckBook); })[0], text = ((b && b.title) || '') + ' ' + (c.label || ''), t = text.toLowerCase();
       var bk = bookKey(b && b.title); if (bk) { add('book:' + bk); if (!lv) lv = BL[bk]; }
       ['starters', 'movers', 'flyers'].forEach(function (y) { if (t.indexOf(y) >= 0) { add('yl:' + y); kids = true; } });
       if (/\bket\b|a2 key/.test(t)) { add('ket'); }
