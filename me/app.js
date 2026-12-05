@@ -1338,13 +1338,16 @@
     /* live lessons: the teacher's strokes go to the students (o.emit); a student's layer only shows them (o.view) */
     var emit = o.emit || null, sid = null, pend = [], ftm = 0, snapT = 0;
     function flush() { ftm = 0; if (!emit || !drawing || !pend.length) return; emit({ op: 'seg', p: key(), id: sid, t: drawing.t, c: drawing.c, w: Math.round(drawing.w), pts: pend }); pend = []; }
-    function snap(k) { if (!emit) return; clearTimeout(snapT); snapT = setTimeout(function () { var m = { op: 'page', p: k, s: (pages[k] || []).map(function (x) { return { t: x.t, c: x.c, w: Math.round(x.w), pts: x.pts }; }) }; if (JSON.stringify(m).length < 60000) emit(m); }, 700); }
-    var bar = document.createElement('div'); bar.className = 'ptools' + (o.view ? ' view' : '');
+    function snap(k) { if (!emit || o.student) return; clearTimeout(snapT); snapT = setTimeout(function () { var m = { op: 'page', p: k, s: (pages[k] || []).map(function (x) { return { t: x.t, c: x.c, w: Math.round(x.w), pts: x.pts }; }) }; if (JSON.stringify(m).length < 60000) emit(m); }, 700); }
+    var bar = document.createElement('div'); bar.className = 'ptools' + (o.view && !o.student ? ' view' : '') + (o.student ? ' stu' : '');
     bar.innerHTML = '<button data-t="fs" title="Full screen (F)">⛶</button><span class="psep"></span>' +
       '<button data-t="pen" title="Pen (P)">✏️</button><button data-t="hl" title="Highlighter (H)">🖍️</button><button data-t="er" title="Eraser (E)">🧽</button>' +
       COLS.map(function (c) { return '<button class="pcol" data-c="' + c[0] + '" title="' + c[1] + '" style="--c:' + c[0] + '"></button>'; }).join('') +
-      '<button data-t="clr" title="Clear this page (C)">🗑</button><span class="psep"></span><button data-t="board" title="Whiteboard (B)">⬜ Board</button>';
-    if (o.view) bar.innerHTML = '';
+      '<button data-t="clr" title="Clear this page (C)">🗑</button><span class="psep"></span><button data-t="board" title="Whiteboard (B)">⬜ Board</button>' +
+      (o.live ? '<span class="psep"></span><button data-t="allow" class="pallow" title="Let students draw on the slide">✋ Students draw</button>' : '');
+    if (o.view && !o.student) bar.innerHTML = '';
+    // a student whom the teacher lets draw: pen, highlighter, eraser and colours only (no clear, no whiteboard)
+    if (o.student) { bar.innerHTML = '<span class="plbl">✏️ You can draw</span><button data-t="pen" title="Pen">✏️</button><button data-t="hl" title="Highlighter">🖍️</button><button data-t="er" title="Eraser">🧽</button>' + COLS.map(function (c) { return '<button class="pcol" data-c="' + c[0] + '" title="' + c[1] + '" style="--c:' + c[0] + '"></button>'; }).join(''); bar.hidden = true; }
     pst.appendChild(bar);
     function key() { return me.board ? 'board' : String(me.page); }
     function list() { return pages[key()] || (pages[key()] = []); }
@@ -1383,10 +1386,13 @@
       if (t === 'fs') return fs();
       if (t === 'clr') { pages[key()] = []; if (emit) emit({ op: 'clr', p: key() }); return redraw(); }
       if (t === 'board') { setBoard(!me.board); if (emit) emit({ op: 'board', on: me.board }); return; }
+      if (t === 'allow') { me.allowed = !me.allowed; b.classList.toggle('on', me.allowed); b.textContent = me.allowed ? '✋ Students draw: ON' : '✋ Students draw'; if (o.onAllow) o.onAllow(me.allowed); return; }
       setTool(t);
     };
     if (bar.querySelector('.pcol')) bar.querySelector('.pcol').classList.add('on');
     me.go = function (i) { me.page = i; redraw(); };
+    // the teacher turned student drawing on or off (students only)
+    me.allow = function (on) { if (!o.student) return; on = !!on; if (bar.hidden === !on) return; bar.hidden = !on; if (!on) { tool = ''; drawing = null; ui(); } else if (o.onAllowed) o.onAllowed(); };
     // a student: the teacher's pen (live segments, a whole page when it is finished, clear, whiteboard on/off)
     me.apply = function (m) {
       if (!m || !m.op) return; var p = String(m.p);
@@ -1397,6 +1403,7 @@
       else if (m.op === 'board') { me.board = !!m.on; if (!me.board) me.page = cur(); pst.classList.toggle('boarding', me.board); }
       if (m.op === 'board' || p === key()) redraw();
     };
+    if (o.live && o.allowed0) { me.allowed = true; var ab = bar.querySelector('.pallow'); if (ab) { ab.classList.add('on'); ab.textContent = '✋ Students draw: ON'; } }
     me.key = function (e) {
       var k = e.key.toLowerCase();
       if (e.key === 'Escape' && (tool || me.board)) { tool = ''; if (me.board) { setBoard(false); if (emit) emit({ op: 'board', on: false }); } else ui(); return true; }
@@ -1506,12 +1513,12 @@
       });
     }
     if (opts.follow) {
-      ink = inkLayer(d, $('#pst'), opts.fsEl || $('#pst'), function () { return n; }, { view: true });
+      ink = inkLayer(d, $('#pst'), opts.fsEl || $('#pst'), function () { return n; }, { view: true, student: !!opts.onInk, emit: opts.onInk, onAllowed: opts.onAllowed });
       ['pp', 'pn', 'pg'].forEach(function (x) { var el = document.getElementById(x); if (el) el.hidden = true; });
       var pf0 = document.getElementById('pf'), st0 = document.getElementById('pst');
       if (pf0 && !opts.noFs) pf0.onclick = function () { fsToggle(st0); };
       set(n, 0);
-      return { set: set, stop: function () { live = false; }, ink: function (m) { if (ink) ink.apply(m); } };
+      return { set: set, stop: function () { live = false; }, ink: function (m) { if (ink) ink.apply(m); }, allow: function (on) { if (ink) ink.allow(on); } };
     }
     $('#pp').onclick = back; $('#pn').onclick = fwd;
     cv.onclick = function (e) { var r = cv.getBoundingClientRect(); if (e.clientX - r.left < r.width / 3) back(); else fwd(); };
@@ -1519,7 +1526,7 @@
     $('#pgd').onclick = function (e) { var b = e.target.closest('[data-go]'); if (b) { $('#pgd').hidden = true; show(+b.dataset.go); } };
     var stage = opts.fsEl || $('#pres') || $('#pst');
     if ($('#pf') && !opts.noFs) $('#pf').onclick = function () { fsToggle(stage); };
-    ink = inkLayer(d, $('#pst'), stage, function () { return n; }, { emit: opts.onInk });
+    ink = inkLayer(d, $('#pst'), stage, function () { return n; }, { emit: opts.onInk, live: !!opts.onAllow, onAllow: opts.onAllow, allowed0: opts.allowed });
     document.onkeydown = function (e) {
       if (!document.getElementById('pc') || /input|textarea/i.test(e.target.tagName)) return;
       if (ink && ink.key(e)) return;
@@ -1550,7 +1557,7 @@
     if (!req) return fallback();
     try { var pr = req.call(el); if (pr && pr.catch) pr.catch(fallback); } catch (e) { fallback(); }
   }
-  function leaveRoom() { document.body.classList.remove('inroom', 'fsx-on'); document.querySelectorAll('.fsx').forEach(function (x) { x.classList.remove('fsx'); }); if (!ROOM) return; clearInterval(ROOM.hereT); try { ROOM.deck && ROOM.deck.stop(); } catch (e) {} try { ROOM.client && ROOM.client.close(); } catch (e) {} try { if (ROOM.jitsi) { ROOM.jitsi.executeCommand('hangup'); var J0 = ROOM.jitsi; setTimeout(function () { try { J0.dispose(); } catch (e) {} }, 300); } } catch (e) {} ROOM = null; }
+  function leaveRoom() { document.body.classList.remove('inroom', 'fsx-on'); document.querySelectorAll('.fsx').forEach(function (x) { x.classList.remove('fsx'); }); if (!ROOM) return; clearInterval(ROOM.hereT); clearInterval(ROOM.permT); try { ROOM.deck && ROOM.deck.stop(); } catch (e) {} try { ROOM.client && ROOM.client.close(); } catch (e) {} try { if (ROOM.jitsi) { ROOM.jitsi.executeCommand('hangup'); var J0 = ROOM.jitsi; setTimeout(function () { try { J0.dispose(); } catch (e) {} }, 300); } } catch (e) {} ROOM = null; }
   async function vRoom(classId, deckId) {
     setNav('classroom'); if (!role()) return go('#/');
     leaveRoom(); document.body.classList.add('inroom');   // the AI assistant button stays out of the lesson
@@ -1603,6 +1610,8 @@
         R.jitsi.addListener('videoConferenceJoined', function () { vst('connected'); tiles(); if (teach) try { R.jitsi.executeCommand('toggleLobby', false); } catch (e) {} });
         // both of you side by side (tile view), also when someone joins later
         function tiles() { try { R.jitsi.executeCommand('setTileView', true); } catch (e) {} }
+        // full screen / chat opened: the videos went dark (5 Dec 2026). Tile view off and on again makes Jitsi draw them in the new size.
+        R.redrawVideo = function () { try { R.jitsi.executeCommand('setTileView', false); setTimeout(tiles, 180); } catch (e) {} };
         R.jitsi.addListener('participantJoined', function () { setTimeout(tiles, 400); });
         // the microphone: a button in the bar shows whether the others can hear you (🔇 = they cannot)
         var mic = $('#rvmic'); mic.hidden = false;
@@ -1632,7 +1641,7 @@
       if (document.fullscreenElement || document.querySelector('.fsx') || innerWidth < 900) { sd.style.height = ''; return; }
       var top = Math.max(12, sd.getBoundingClientRect().top); sd.style.height = Math.max(380, innerHeight - top - 12) + 'px';
     }
-    addEventListener('scroll', fitSide, { passive: true }); addEventListener('resize', fitSide); document.addEventListener('fullscreenchange', function () { setTimeout(fitSide, 60); setTimeout(function () { try { if (ROOM === R && R.jitsi) R.jitsi.executeCommand('setTileView', true); } catch (e) {} }, 400); });   // full screen: Jitsi redraws the videos in the new size (they went dark before) setTimeout(fitSide, 50);
+    addEventListener('scroll', fitSide, { passive: true }); addEventListener('resize', fitSide); document.addEventListener('fullscreenchange', function () { setTimeout(fitSide, 60); [450, 1500].forEach(function (t) { setTimeout(function () { if (ROOM === R) R.redrawVideo && R.redrawVideo(); }, t); }); });   // full screen: Jitsi redraws the videos in the new size (they went dark before) setTimeout(fitSide, 50);
     // the lesson record: check in now and once a minute while the room is open (who was there and for how long)
     function here() { if (ROOM !== R) return clearInterval(R.hereT); api('classroom/here', { method: 'POST', body: { class: classId, video: !!R.jitsi, deck: R.id || '' } }).catch(function () {}); }
     here(); R.hereT = setInterval(here, 60000);
@@ -1686,7 +1695,7 @@
     function myId() { return (USER && USER.id) || myName; }
     chatLog.forEach(function (m) { drawMsg(m); });
     if (lsGet('ifc:chat-closed') !== '1') setTimeout(function () { toggleChat(true); }, 0);   // the chat shows from the start (closing it is remembered)
-    function toggleChat(on) { var c = $('#rchat'); c.hidden = on == null ? !c.hidden : !on; $('#room').classList.toggle('chaton', !c.hidden); if (!c.hidden) { unread = 0; badge(); setTimeout(function () { var i = $('#rci'); if (i) i.focus(); var l = $('#rcl'); l.scrollTop = l.scrollHeight; }, 30); } }
+    function toggleChat(on) { var c = $('#rchat'); c.hidden = on == null ? !c.hidden : !on; $('#room').classList.toggle('chaton', !c.hidden); if ((document.fullscreenElement || document.querySelector('.room.fsx')) && R.redrawVideo) setTimeout(R.redrawVideo, 300); if (!c.hidden) { unread = 0; badge(); setTimeout(function () { var i = $('#rci'); if (i) i.focus(); var l = $('#rcl'); l.scrollTop = l.scrollHeight; }, 30); } }
     $('#rchatb').onclick = function () { toggleChat(); }; $('#rfschat').onclick = function () { toggleChat(); }; $('#rvchat').onclick = function () { toggleChat(); if (!$('#rchat').hidden) lsSet('ifc:chat-closed', '0'); };
     $('#rchat').querySelector('[data-cx]').onclick = function () { toggleChat(false); lsSet('ifc:chat-closed', '1'); };
     $('#rchatb').addEventListener('click', function () { if (!$('#rchat').hidden) lsSet('ifc:chat-closed', '0'); });
@@ -1759,12 +1768,15 @@
       if (R.deck) R.deck.stop();
       R.id = id; $('#rslides').innerHTML = stageHtml(d);
       if (!teach) { var st = $('#rstate'); if (st) st.textContent = d.unit + ' · ' + d.title; }
-      R.deck = await mountDeck(d, key, teach ? { start: n || 1, noFs: true, fsEl: $('#room'), onMove: function (i, x) { lsSet('ifc:pos:' + id, i); publish(i, x); }, onInk: function (m) { if (R.inkCh) { m.deck = R.id; R.inkCh.publish('ink', m).catch(function () {}); } } } : { start: n || 1, follow: true, noFs: true, fsEl: $('#room') });
+      R.deck = await mountDeck(d, key, teach ? { start: n || 1, noFs: true, fsEl: $('#room'), onMove: function (i, x) { lsSet('ifc:pos:' + id, i); publish(i, x); }, onInk: function (m) { if (R.inkCh) { m.deck = R.id; R.inkCh.publish('ink', m).catch(function () {}); } }, allowed: !!R.allow, onAllow: function (on) { R.allow = on; sendPerm(); toast(on ? 'Students can now draw on the slide' : 'Students can no longer draw'); } }
+        : { start: n || 1, follow: true, noFs: true, fsEl: $('#room'), onInk: function (m) { if (R.inkCh && R.allow) { m.deck = R.id; R.inkCh.publish('ink', m).catch(function () {}); } }, onAllowed: function () { toast('Your teacher lets you draw on the slide ✏️'); } });
+      if (!teach && R.deck.allow) R.deck.allow(!!R.allow);
       if (teach) audioQR(d);
       (R.inkWait || []).forEach(function (m) { if (m.deck === R.id && R.deck.ink) R.deck.ink(m); }); R.inkWait = [];
       if (!teach && k) R.deck.set(n, k);
     }
     var last = 0, timer = null;
+    function sendPerm() { if (R.inkCh) R.inkCh.publish('ink', { op: 'perm', on: !!R.allow }).catch(function () {}); }
     function publish(i, x) {
       if (!R.ch) return;
       var send = function () { last = Date.now(); R.ch.publish('state', { deck: R.id, n: i, s: x }).catch(function () {}); };
@@ -1785,7 +1797,14 @@
         });
         R.inkCh = R.client.channels.get(L.channel + ':ink', teach ? undefined : { params: { rewind: '1' } });
         if (L.chat !== false) { R.chatCh = R.client.channels.get(L.channel + ':chat', { params: { rewind: '50' } }); R.chatCh.subscribe('msg', function (m) { if (ROOM === R) addMsg(m.data || {}, (m.data || {}).u === myId()); }); }
-        if (!teach) R.inkCh.subscribe('ink', function (m) { var v = m.data || {}; if (ROOM !== R) return; if (v.op === 'ptr') { if (v.deck === R.id) showPtr(v); return; } if (v.deck === R.id && R.deck && R.deck.ink) R.deck.ink(v); else { R.inkWait = (R.inkWait || []).slice(-40); R.inkWait.push(v); } });
+        // students' pen (5 Dec 2026): only while the teacher allows it; the teacher's "perm" message says so (and is repeated for late joiners)
+        R.inkCh.subscribe('ink', function (m) { var v = m.data || {}, fromStu = /^stu-/.test(m.clientId || ''); if (ROOM !== R) return;
+          if (v.op === 'perm') { if (fromStu) return; R.allow = !!v.on; if (R.deck && R.deck.allow) R.deck.allow(R.allow); return; }
+          if (fromStu && (!R.allow || v.op !== 'seg')) return;
+          if (teach && !fromStu) return;
+          if (teach) { if (v.deck === R.id && R.deck && R.deck.ink) R.deck.ink(v); return; }
+          if (v.op === 'ptr') { if (v.deck === R.id) showPtr(v); return; } if (v.deck === R.id && R.deck && R.deck.ink) R.deck.ink(v); else { R.inkWait = (R.inkWait || []).slice(-40); R.inkWait.push(v); } });
+        if (teach) R.permT = setInterval(function () { if (ROOM === R && R.allow) sendPerm(); }, 15000);
         if (!teach) R.ch.subscribe('state', function (m) { var v = m.data || {}; if (ROOM !== R || !v.deck) return; if (v.deck !== R.id) open(v.deck, v.n, v.s); else if (R.deck) R.deck.set(v.n, v.s); });
         else R.ch.presence.enter({ teacher: true }).catch(function () {});
       } catch (e) { $('#rsync').textContent = 'Live sync is not available right now — students can still follow on the shared screen.'; }
