@@ -488,6 +488,13 @@
       };
     });
   }
+  /* the student's online lesson, first on their page and on its own (director, 5 Dec 2026: students found it hard to join) */
+  function joinBand(classes) {
+    classes = (classes || []).filter(function (c) { return c && c.id; });
+    if (!classes.length) return '';
+    return '<section class="joinband"><div class="jb-ic">🎥</div><div class="jb-tx"><div class="eyebrow">Online lesson</div><h2>Join your lesson from here</h2><p>Open it at lesson time: video, slides and chat on one page. Allow the camera and microphone when your browser asks.</p></div><div class="jb-go">' +
+      classes.map(function (c) { return '<a class="jb-btn" href="#/room/' + esc(c.id) + '">▶ Join online lesson' + (classes.length > 1 ? '<small>' + esc(c.label) + (c.schedule ? ' · ' + esc(c.schedule) : '') + '</small>' : (c.schedule ? '<small>' + esc(c.schedule) + '</small>' : '')) + '</a>'; }).join('') + '</div></section>';
+  }
   function classBox(classes) {
     if (!classes || !classes.length) return '';
     return '<div class="box"><h3>My classes</h3>' + classes.map(function (c) {
@@ -696,6 +703,7 @@
     var h = '<section class="prof"><div style="position:relative">' + avatar(ME.user.id, p.name, p.photo) + '<button class="avbtn" id="ph" style="border-radius:0 0 60px 60px">Change</button></div>' +
       '<div><div class="eyebrow">' + roleLbl + (st ? ' · ' + esc((st.classes || []).join(', ')) : '') + '</div><h1>' + esc(p.name) + '</h1><p class="lead" style="font-size:15.5px">' + (/@students\.intellectfirst\.com$/.test(ME.user.email) ? 'Login: ' + esc(ME.user.email.split('@')[0]) : esc(ME.user.email)) + (p.phone ? ' · ' + esc(p.phone) : '') + '</p>' +
       '<div class="chips">' + (st ? statusChip(st.status) : '') + (st && st.appLevel && window.IFClass ? '<span class="chip2">App level: ' + esc(st.appLevel) + ' ' + esc(IFClass.levelName(st.appLevel)) + '</span>' : '') + (p.goals ? '<span class="chip2">Goal: ' + esc(p.goals) + '</span>' : '') + (p.since ? '<span class="chip2 mute">Member since ' + when(p.since) + '</span>' : '') + '<button class="btn ghost sm" id="editbtn" type="button">✏️ Edit profile</button></div></div></section>';
+    if (r === 'student' || r === 'guest') h += joinBand(ME.classes);
     if (r === 'admin') { h += '<div id="todo"></div>'; loadTasks().then(drawTasks); }
     if (p.smm && r !== 'admin') h += '<div class="panel wide" style="margin:14px 0"><div class="eyebrow">SMM</div><h2 style="margin:4px 0 6px">Today at IF Academy</h2><p class="small" style="margin:0 0 12px">Every lesson with its teacher and room — to plan filming and posts. Every morning at 08:00 the day\'s lessons also come to you on Telegram, and any change during the day.</p><div class="row" style="gap:8px;flex-wrap:wrap"><a class="btn sm" href="#/calendar">📆 Week calendar</a><a class="btn ghost sm" href="/live/">🎮 IF Live (class games to film)</a><a class="btn ghost sm" href="/#apps">IF App</a></div></div>';
     if ((r === 'teacher' || r === 'admin') && !(p.smm && r !== 'admin')) { h += '<div id="hrs"><p class="sub"><span class="spin"></span> Loading your hours…</p></div>'; loadHours().then(drawHours); }
@@ -1149,13 +1157,13 @@
     view.innerHTML = '<p style="margin-top:30px"><span class="spin"></span></p>';
     var cl = (await api('classroom')).classes || [];
     var h = '<section class="hero" style="padding-bottom:6px"><div class="eyebrow">IF Online Classroom</div><h1>' + (staff() ? 'Classroom' : 'Your lessons') + '</h1><p class="lead">' +
-      (staff() ? 'Your classes, their books and live lessons.' : 'Your course book and your live lessons.') + '</p></section>';
+      (staff() ? 'Your classes, their books and online lessons.' : 'Your course book and your online lessons.') + '</p></section>';
     var online = '<h3 style="margin:34px 0 10px">Online lessons</h3>' + (cl.length ? (staff()
-      ? '<p class="small" style="margin-bottom:10px"><b>Live lesson</b> puts the video call and your slides on one page: students see the slide you show, click by click — no screen sharing needed.</p><div class="mrows">' + cl.map(function (c) {
-          return '<div class="mrow"><div><b>' + esc(c.label) + '</b><small>' + esc(c.schedule || (/individual/i.test(c.label) ? 'Timetable not set yet' + (role() === 'admin' ? ' · add it in Admin → Classes' : '') : '')) + '</small></div><a class="btn sm" href="#/room/' + esc(c.id) + '">▶ Live lesson</a><button class="btn ghost sm" data-copy="' + esc(location.origin + '/me/#/room/' + c.id) + '">🔗 Copy student link</button></div>';
+      ? '<p class="small" style="margin-bottom:10px"><b>Join online lesson</b> puts the video call and your slides on one page: students see the slide you show, click by click — no screen sharing needed.</p><div class="mrows">' + cl.map(function (c) {
+          return '<div class="mrow"><div><b>' + esc(c.label) + '</b><small>' + esc(c.schedule || (/individual/i.test(c.label) ? 'Timetable not set yet' + (role() === 'admin' ? ' · add it in Admin → Classes' : '') : '')) + '</small></div><a class="btn sm" href="#/room/' + esc(c.id) + '">▶ Join online lesson</a><button class="btn ghost sm" data-copy="' + esc(location.origin + '/me/#/room/' + c.id) + '">🔗 Copy student link</button></div>';
         }).join('') + '</div>'
       : '<div class="grid">' + cl.map(function (c) {
-          return '<div class="card"><span class="tag">' + esc(c.schedule || 'Online room') + '</span><h3>' + esc(c.label) + '</h3><p>Video lesson room for your class.</p><div class="row" style="margin-top:10px"><a class="btn sm" href="#/room/' + esc(c.id) + '">▶ Join live lesson</a></div></div>';
+          return '<div class="card"><span class="tag">' + esc(c.schedule || 'Online room') + '</span><h3>' + esc(c.label) + '</h3><p>Video lesson room for your class.</p><div class="row" style="margin-top:10px"><a class="btn sm" href="#/room/' + esc(c.id) + '">▶ Join online lesson</a></div></div>';
         }).join('') + '</div>')
       : '<div class="empty">' + (staff() ? 'No classes are linked to your account yet.' : 'Your class is not linked yet. Ask the school to check your phone number.') + '</div>');
     /* Director, 2 Dec 2026: each class (or individual student) has its own book pinned at the top, with the lessons
@@ -1191,7 +1199,7 @@
         (p.list.length ? '<div class="pin-p"><span>' + done + ' of ' + p.list.length + ' lessons</span><i><u style="width:' + pct + '%"></u></i></div>' : '') + '</summary>' +
         '<div class="pin-b"><div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:10px">' +
         (next ? '<a class="btn sm" href="#/present/' + esc(next.id) + '/' + esc(p.c.id) + '">' + (staff() ? 'Present next: ' : 'Next: ') + esc(next.unit) + ' ' + esc(next.title) + '</a>' : '') +
-        '<a class="btn ' + (next ? 'ghost ' : '') + 'sm" href="#/room/' + esc(p.c.id) + '">▶ ' + (staff() ? 'Live lesson' : 'Join live lesson') + '</a>' +
+        '<a class="btn ' + (next ? 'ghost ' : '') + 'sm" href="#/room/' + esc(p.c.id) + '">▶ ' + 'Join online lesson' + '</a>' +
         (staff() ? '<button class="btn ghost sm" data-copy="' + esc(location.origin + '/me/#/room/' + p.c.id) + '">🔗 Student link</button>' + bookPick(p.c, p.book) : '') + '</div>' +
         (p.list.length ? '<div class="decks">' + p.list.map(function (d) { var t = p.taught[d.id]; return '<a class="deck' + (t ? ' done' : '') + '" href="#/present/' + d.id + '/' + esc(p.c.id) + '"><b>' + (t ? '✓' : esc(d.unit)) + '</b><span>' + (t ? esc(d.unit) + ' · ' : '') + esc(d.title) + '</span><small>' + (t ? 'Done ' + esc(t.slice(8) + '.' + t.slice(5, 7)) : d.slides + ' slides') + '</small></a>'; }).join('') + '</div>' : '<div class="empty">Open any lesson from the library while teaching this class and its book is pinned here.</div>') +
         '</div></details>';
@@ -1557,13 +1565,13 @@
     var bkOfClass = (ME.books || []).filter(function (b) { return b.id === c.bookId; })[0];
     var decks = idx.decks.slice(), mineFirst = decks.filter(function (d) { return c.deckBook ? d.book === c.deckBook : bkOfClass && bookOf(d.book) && bookOf(d.book).title === bkOfClass.title; });
     var bookName = function (k) { var b = bookOf(k); return b ? b.title : k; };
-    view.innerHTML = '<div class="room" id="room"><div class="rmain"><div class="pvbar"><a class="btn ghost sm" href="#/classroom">← IF Online Classroom</a><div class="ptitle"><small>Live lesson</small><b>' + esc(c.label) + '</b></div><span class="spacer"></span>' +
+    view.innerHTML = '<div class="room" id="room"><div class="rmain"><div class="pvbar"><a class="btn ghost sm" href="#/classroom">← IF Online Classroom</a><div class="ptitle"><small>Online lesson</small><b>' + esc(c.label) + '</b></div><span class="spacer"></span>' +
       (teach ? '<div class="rpick"><input class="inp sm" id="rdq" autocomplete="off" placeholder="🔍 Search slides: book, unit or title"><div class="rdl" id="rdl" hidden></div></div>' : '<span class="tag" id="rstate">Waiting for the teacher’s slides…</span>') +
       (teach ? '<label class="ronl" title="Students of this class get the room link from the Telegram bot 15 minutes before each lesson"><input type="checkbox" id="ronl"' + (c.online ? ' checked' : '') + '> 💻 Online class</label><button class="btn ghost sm" id="rlink" title="Copy the link students open to join this lesson">🔗 Student link</button>' : '') + '<button class="btn ghost sm" id="rchatb" title="Chat">💬 Chat<span class="rbadge" id="rbadge" hidden></span></button><button class="btn ghost sm" id="rvshow" hidden>🎥 Show video</button><button class="btn ghost sm" id="pf" title="Full screen: slides and video (F)">⛶</button></div><div id="rslides"><div class="empty" style="padding:60px 10px">' + (teach ? 'Search the lesson slides above (the student’s book comes first). Every student in the room sees the slide you show, click by click, your pen and your pointer.' : 'The slides appear here when your teacher starts presenting.') + '</div></div>' +
       '<p class="small" id="rsync" style="margin-top:8px"></p></div>' +
       '<aside class="rside"><div class="rvid" id="rvid"><div class="rvh" id="rvh"><span class="rvdot"></span><b>Live</b><small id="rvst"></small><span class="spacer"></span><button id="rvmic" class="ic" title="Microphone on/off" hidden>' + IC.mic + '</button><button id="rvcam" class="ic" title="Camera on/off" hidden>' + IC.cam + '</button>' + (teach ? '<button id="rvrec" class="ic rec" title="Record the lesson">' + IC.rec + '</button><span class="rvtime" id="rvtime" hidden></span>' : '') + '<button id="rvchat" class="ic" title="Chat">' + IC.chat + '<span class="rbadge" id="rbadge3" hidden></span></button><button class="ic" data-vre title="Restart the video">' + IC.re + '</button><button class="ic" data-vsz title="Bigger / smaller">' + IC.sz + '</button><button class="ic" data-vmin title="Hide (the call keeps going)">' + IC.min + '</button></div><div class="rvb" id="rvideo"></div></div>' +
-      '<div class="rchat" id="rchat" hidden><div class="rch"><b>💬 Class chat</b><span class="spacer"></span><button data-cx title="Close">✕</button></div><div class="rcl" id="rcl"><p class="small rce">Messages here go to everyone in the lesson.</p></div>' +
-      '<form class="rcf" id="rcf"><input class="inp sm" id="rci" maxlength="500" autocomplete="off" placeholder="Write a message…"><button class="btn sm">Send</button></form></div></aside>' +
+      '<div class="rchat" id="rchat" hidden><div class="rch"><b>Chat</b><span class="spacer"></span><button data-cx title="Close">✕</button></div><div class="rcl" id="rcl"><p class="small rce">Messages and files here go to everyone in the lesson.</p></div>' +
+      '<form class="rcf" id="rcf"><div class="rcto">To: <b>Everyone</b></div><textarea class="rci" id="rci" rows="2" maxlength="500" autocomplete="off" placeholder="Type message here…"></textarea><div class="rctools"><label class="rcatt" title="Send a file (5 MB max)"><input type="file" id="rcfile" hidden>📎 File</label><span id="rcup" class="small"></span><span class="spacer"></span><button class="rcsend" title="Send" aria-label="Send"><svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M3 20.5 21 12 3 3.5l.01 6.6L15 12 3.01 13.9z"/></svg></button></div></form></div></aside>' +
       '<button class="rfsx" id="rfsx" title="Leave full screen">✕</button><button class="rfschat" id="rfschat" title="Chat">💬<span class="rbadge" id="rbadge2" hidden></span></button></div>';
     // the video: fixed at the top of the right-hand column (in full screen: pinned top right), like Zoom/Teams
     (function () {
@@ -1657,15 +1665,22 @@
     function chatOpen() { return !$('#rchat').hidden; }
     function badge() { ['rbadge', 'rbadge2', 'rbadge3'].forEach(function (id) { var b = $('#' + id); if (b) { b.hidden = !unread; b.textContent = unread > 9 ? '9+' : unread; } }); }
     function addMsg(m, mine) {
-      if (!m || !m.t || chatLog.some(function (x) { return x.id === m.id; })) return;
+      if (!m || !(m.t || m.f) || chatLog.some(function (x) { return x.id === m.id; })) return;
       chatLog.push(m); chatLog = chatLog.slice(-200); try { sessionStorage.setItem(chatKey, JSON.stringify(chatLog)); } catch (e) {}
       drawMsg(m, mine);
       if (!mine && !chatOpen()) { unread++; badge(); }
     }
     function drawMsg(m, mine) {
       var l = $('#rcl'); if (!l) return; var e0 = l.querySelector('.rce'); if (e0) e0.remove();
-      var d = document.createElement('div'); d.className = 'rcm' + (m.u === myId() ? ' me' : '') + (m.teach ? ' tch' : '');
-      var t = new Date(m.at || Date.now()); d.innerHTML = '<small>' + esc(m.u === myId() ? 'You' : m.n || '') + (m.teach ? ' · teacher' : '') + ' · ' + ('0' + t.getHours()).slice(-2) + ':' + ('0' + t.getMinutes()).slice(-2) + '</small><div>' + esc(m.t) + '</div>';
+      var me = m.u === myId(), d = document.createElement('div'); d.className = 'rcm' + (me ? ' me' : '') + (m.teach ? ' tch' : '');
+      var t = new Date(m.at || Date.now()), nm = me ? 'Me' : (m.n || ''), ini = (nm.replace(/[^\p{L} ]/gu, '').trim().split(/\s+/).map(function (w) { return w[0]; }).join('').slice(0, 2) || '?').toUpperCase();
+      var body = m.t ? '<div class="rct">' + esc(m.t) + '</div>' : '';
+      if (m.f && m.f.id) {
+        var fu = '/api/school/classroom/file?class=' + encodeURIComponent(classId) + '&id=' + encodeURIComponent(m.f.id), kb = m.f.size > 1048576 ? (m.f.size / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(m.f.size / 1024)) + ' KB';
+        body += /^image\//.test(m.f.type || '') ? '<a class="rcimg" href="' + fu + '" target="_blank" rel="noopener"><img src="' + fu + '" alt="' + esc(m.f.name) + '" loading="lazy"></a>'
+          : '<a class="rcfile" href="' + fu + '&dl=1"><span class="rcfi">' + esc((m.f.name.split('.').pop() || 'file').slice(0, 4).toUpperCase()) + '</span><span><b>' + esc(m.f.name) + '</b><small>' + kb + ' · Download</small></span></a>';
+      }
+      d.innerHTML = '<span class="rcav">' + esc(ini) + '</span><div class="rcbx"><small><b>' + esc(nm) + '</b>' + (m.teach && !me ? ' · Teacher' : '') + ' <span>' + ('0' + t.getHours()).slice(-2) + ':' + ('0' + t.getMinutes()).slice(-2) + '</span></small>' + body + '</div>';
       l.appendChild(d); l.scrollTop = l.scrollHeight;
     }
     function myId() { return (USER && USER.id) || myName; }
@@ -1713,6 +1728,21 @@
       };
       window.addEventListener('beforeunload', function (ev) { if (rec) { ev.preventDefault(); ev.returnValue = ''; } });
     })();
+    $('#rci').addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('#rcf').requestSubmit(); } });
+    $('#rcfile').onchange = async function () {
+      var f = this.files && this.files[0]; this.value = ''; if (!f) return;
+      if (f.size > 5 * 1024 * 1024) { toast('Files up to 5 MB'); return; }
+      if (!R.chatCh) { toast('Chat needs the live connection'); return; }
+      var up = $('#rcup'); up.innerHTML = '<span class="spin"></span> ' + esc(f.name);
+      try {
+        var send = function () { return fetch('/api/school/classroom/file?class=' + encodeURIComponent(classId), { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': f.type || 'application/octet-stream', 'X-File-Name': encodeURIComponent(f.name) }, body: f }); };
+        var res = await send(); if (res.status === 401) { try { await ID.refreshSession(); } catch (e) {} res = await send(); }
+        var d = await res.json().catch(function () { return {}; }); if (!res.ok || !d.file) throw new Error(d.error || res.status);
+        var m = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), u: myId(), n: myName, t: '', f: d.file, at: Date.now(), teach: !!teach };
+        addMsg(m, true); R.chatCh.publish('msg', m).catch(function () { toast('File not sent: no connection'); });
+        up.textContent = '';
+      } catch (e) { up.textContent = ''; toast(e.message === 'too-big' ? 'Files up to 5 MB' : 'The file could not be sent. Please try again.'); }
+    };
     $('#rcf').onsubmit = function (e) {
       e.preventDefault(); var i = $('#rci'), t = i.value.trim(); if (!t) return;
       var m = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), u: myId(), n: myName, t: t.slice(0, 500), at: Date.now(), teach: !!teach };

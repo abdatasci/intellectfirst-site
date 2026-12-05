@@ -567,3 +567,64 @@ header.top .nav a,header.top .nav summary{white-space:nowrap}
 @media (max-width:520px){.cls3d{grid-template-columns:repeat(2,1fr);gap:16px}.cls-name{font-size:16px}.cls-face{padding:12px}}
 @media (prefers-reduced-motion:reduce){.cls-tile{transition:none;transform:none}}
 #view h2.cls-h{font-size:20px;margin:26px 0 12px;display:flex;align-items:baseline;gap:8px}#view h2.cls-h small{font-size:13px;color:#7a889a;font-weight:700}
+
+/* ===== 5 Dec 2026 (director): online lesson first on the student page; Zoom-style chat with files; Zoom-style full screen ===== */
+.joinband{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin:18px 0 6px;padding:24px 26px;border-radius:22px;background:linear-gradient(135deg,#0b1f3a,#13305a);color:#fff;box-shadow:0 18px 40px rgba(11,31,58,.25)}
+.joinband .jb-ic{font-size:44px;line-height:1}
+.joinband .jb-tx{flex:1 1 300px}
+.joinband .eyebrow{color:#E3C77E}
+.joinband h2{color:#fff;margin:4px 0 6px;font-size:clamp(22px,3vw,28px)}
+.joinband p{margin:0;color:rgba(255,255,255,.8);font-size:15px}
+.joinband .jb-go{display:flex;flex-direction:column;gap:10px;flex:0 1 auto}
+.jb-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:58px;padding:14px 30px;border-radius:999px;background:#C9A227;color:#0b1f3a;font-weight:800;font-size:19px;text-decoration:none;box-shadow:0 10px 26px rgba(201,162,39,.4);text-align:center}
+.jb-btn:hover{background:#d8b23a}
+.jb-btn small{font-weight:600;font-size:13px;opacity:.85;margin-top:2px}
+@media (max-width:600px){.joinband{padding:20px}.joinband .jb-go{width:100%}.jb-btn{width:100%}}
+
+/* chat in the style of Zoom: name and time above each message, your own on the right in blue, a typing box with a file button */
+.rchat{background:#fff;color:#232333;border:1px solid #e4e4ea}
+.rch{padding:12px 14px;border-bottom:1px solid #ededf2}.rch b{font-size:15px}
+.rcl{gap:12px;padding:12px 14px;background:#fff}
+.rcm{display:flex;gap:9px;align-items:flex-start;max-width:100%;background:none!important;padding:0;align-self:stretch;color:#232333}
+.rcm .rcav{flex:0 0 30px;width:30px;height:30px;border-radius:8px;background:#e8eefc;color:#0E72ED;font:700 12px/30px system-ui,sans-serif;text-align:center}
+.rcm.tch .rcav{background:#fbf1d6;color:#8a6a12}
+.rcm .rcbx{min-width:0;flex:1}
+.rcm small{display:block;font-size:12px;color:#747487;margin-bottom:3px;opacity:1}
+.rcm small b{color:#232333;font-weight:700}.rcm small span{margin-left:4px}
+.rcm .rct{display:inline-block;max-width:100%;background:#f1f1f4;border-radius:4px 12px 12px 12px;padding:7px 11px;font-size:14px;line-height:1.4;white-space:pre-wrap;word-wrap:break-word}
+.rcm.me{flex-direction:row-reverse}.rcm.me .rcbx{text-align:right}.rcm.me small{color:#747487}
+.rcm.me .rct{background:#0E72ED;color:#fff;border-radius:12px 4px 12px 12px;text-align:left}
+.rcimg{display:inline-block;margin-top:4px}.rcimg img{display:block;max-width:220px;max-height:180px;border-radius:10px;border:1px solid #e4e4ea}
+.rcfile{display:inline-flex;align-items:center;gap:10px;margin-top:4px;padding:8px 12px;border:1px solid #e4e4ea;border-radius:10px;background:#fff;text-decoration:none;color:#232333;max-width:100%;text-align:left}
+.rcfile:hover{border-color:#0E72ED}
+.rcfi{flex:0 0 38px;height:38px;border-radius:8px;background:#0E72ED;color:#fff;font:700 11px/38px system-ui,sans-serif;text-align:center}
+.rcfile b{display:block;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:190px}.rcfile small{display:block;font-size:12px;color:#747487}
+.rcf{flex-direction:column;gap:6px;padding:10px 12px 10px;border-top:1px solid #ededf2;background:#fff}
+.rcto{font-size:12px;color:#747487}.rcto b{display:inline-block;background:#0E72ED;color:#fff;border-radius:5px;padding:1px 8px;font-weight:600;margin-left:2px}
+.rci{width:100%;border:1px solid #d6d6de;border-radius:8px;padding:8px 10px;font:14px/1.4 inherit;resize:none;min-height:44px;max-height:120px;color:#232333;background:#fff;outline:none}
+.rci:focus{border-color:#0E72ED;box-shadow:0 0 0 2px rgba(14,114,237,.15)}
+.rctools{display:flex;align-items:center;gap:10px}.rctools .spacer{flex:1}
+.rcatt{cursor:pointer;font-size:13px;font-weight:600;color:#39394d;padding:6px 10px;border-radius:8px}.rcatt:hover{background:#f1f1f4}
+.rcsend{width:36px;height:32px;border:0;border-radius:8px;background:#0E72ED;color:#fff;cursor:pointer;display:grid;place-items:center}
+.rcsend:hover{background:#0b5cd5}
+
+/* full screen like Zoom: the slide fills the whole screen; the video sits on top at the top right and the chat
+   opens as a panel under it (💬 button bottom right). Same for teacher and students. */
+@media (min-width:900px){
+.room:fullscreen,.room.fsx{display:block!important;position:relative}
+.room:fullscreen .rmain,.room.fsx .rmain{position:absolute;inset:0;height:100%!important;width:100%}
+.room:fullscreen #pc,.room.fsx #pc{max-width:none!important;max-height:none!important;width:100%!important;height:auto!important}
+.room:fullscreen .pcw,.room.fsx .pcw{display:block!important;width:min(100vw,calc(100vh * 1.7778))!important;margin:0 auto;position:relative}
+.room:fullscreen .rside,.room.fsx .rside{position:absolute!important;top:12px;right:12px;width:300px;height:auto!important;max-height:calc(100vh - 24px);padding:0!important;background:none!important;gap:8px;z-index:40;pointer-events:none}
+.room:fullscreen .rside>*,.room.fsx .rside>*{pointer-events:auto}
+.room:fullscreen .rvid,.room.fsx .rvid{height:190px!important;box-shadow:0 10px 30px rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.12)}
+.room:fullscreen .rvid.big,.room.fsx .rvid.big{height:300px!important}
+.room:fullscreen .rchat,.room.fsx .rchat{flex:0 1 auto!important;height:min(460px,calc(100vh - 240px))!important;min-height:0;box-shadow:0 14px 40px rgba(0,0,0,.5)}
+.room:fullscreen .rfschat,.room.fsx .rfschat{display:block!important}
+/* chat open: like Zoom's side panel, the slide moves left and shrinks to fit; video and chat dock on the right */
+.room.chaton:fullscreen .rmain,.room.chaton.fsx .rmain{right:340px;width:auto}
+.room.chaton:fullscreen .pcw,.room.chaton.fsx .pcw{width:min(calc(100vw - 340px),calc(100vh * 1.7778))!important}
+.room.chaton:fullscreen .rside,.room.chaton.fsx .rside{top:0;right:0;width:340px;height:100vh!important;max-height:none;padding:10px!important;background:#1a1a1a!important;gap:10px}
+.room.chaton:fullscreen .rchat,.room.chaton.fsx .rchat{flex:1 1 auto!important;height:auto!important;box-shadow:none}
+.room.chaton:fullscreen .rfschat,.room.chaton.fsx .rfschat{right:356px}
+}
