@@ -987,9 +987,33 @@
       $('#exp').onclick = function () { exportDialog(c.id, [c]); };
       wireHw(c, act);
       var tdy = document.createElement('div'); tdy.id = 'ctoday'; var hero = view.querySelector('.hero'); if (hero) hero.after(tdy); todayBox(tdy, c.id);
+      var lsb = document.createElement('div'); lsb.id = 'clessons'; tdy.after(lsb); classLessonsBox(lsb, c.id);
       var eb = document.createElement('div'); eb.id = 'cef'; view.appendChild(eb); efCoverBox(eb, c);
       var ab = document.createElement('div'); ab.id = 'catt'; var hw = view.querySelector('.hwset'); if (hw) hw.after(ab); else view.appendChild(ab); classAttBox(ab, c.id);
     } catch (e) { view.innerHTML = '<div class="empty" style="margin-top:30px">This class could not be loaded.</div>'; }
+  }
+  /* The class's lessons and slides on its own page (director, 5 Dec 2026: for lessons in class): continue where the class stopped,
+     present the next lesson, or open any lesson of the book; the whole library is one click away. */
+  async function classLessonsBox(el, cid) {
+    el.innerHTML = '<section class="panel wide" style="margin-top:18px"><h3 style="margin:0">Lessons and slides</h3><p class="small"><span class="spin"></span></p></section>';
+    try {
+      var c = ((await api('classroom')).classes || []).filter(function (x) { return x.id === cid; })[0];
+      var idx = await lessonsIndex(), byBook = {}; idx.decks.forEach(function (d) { (byBook[d.book] = byBook[d.book] || []).push(d); });
+      var bk = c && (c.deckBook && byBook[c.deckBook] ? c.deckBook : c.bookId && byBook[c.bookId] ? c.bookId : ''), list = bk ? byBook[bk] : [], taught = (c && c.taught) || {};
+      var lib = '<a class="btn ghost sm" href="#/classroom/library">📚 Library</a>';
+      if (!c || !list.length) { el.innerHTML = '<section class="panel wide" style="margin-top:18px"><h3 style="margin:0 0 6px">Lessons and slides</h3><p class="small">No book with slides is set for this class yet. Choose it in <a href="#/classroom">IF Online Classroom</a> (Book), or open any lesson from the library.</p><div class="row" style="margin-top:10px">' + lib + '</div></section>'; return; }
+      var ids = list.map(function (d) { return d.id; }), li = ids.indexOf(c.lastDeck), undone = function (d) { return !taught[d.id]; };
+      var next = (li >= 0 && list.slice(li + 1).filter(undone)[0]) || list.filter(undone)[0];
+      var ld = li >= 0 ? list[li] : null, lp = ld && c.pos ? +c.pos[ld.id] : 0, cont = ld && lp > 1 && lp < ld.slides ? ld : null;
+      var done = list.filter(function (d) { return taught[d.id]; }).length, bkt = bookOf(bk), url = function (d) { return '#/present/' + esc(d.id) + '/' + esc(cid); };
+      el.innerHTML = '<section class="panel wide" style="margin-top:18px"><div class="row" style="justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px"><h3 style="margin:0">Lessons and slides</h3><span class="small">' + esc(bkt ? bkt.title.replace(/\s*\(.*\)$/, '') : bk) + ' · ' + done + ' of ' + list.length + ' done</span></div>' +
+        '<div class="row" style="gap:8px;flex-wrap:wrap;margin:12px 0">' +
+        (cont ? '<a class="btn sm" href="' + url(cont) + '">▶ Continue: ' + esc(cont.unit) + ' ' + esc(cont.title) + ' · slide ' + lp + '</a>' : '') +
+        (next ? '<a class="btn ' + (cont ? 'ghost ' : '') + 'sm" href="' + url(next) + '">' + (cont ? '' : '▶ ') + 'Present next: ' + esc(next.unit) + ' ' + esc(next.title) + '</a>' : '') +
+        '<a class="btn ghost sm" href="#/room/' + esc(cid) + '">🎥 Join online lesson</a>' + lib + '</div>' +
+        '<details class="clsdecks"><summary class="small" style="cursor:pointer;font-weight:700">All lessons in this book (' + list.length + ')</summary><div class="decks" style="margin-top:10px">' + list.map(function (d) { var t = taught[d.id]; return '<a class="deck' + (t ? ' done' : '') + '" href="' + url(d) + '"><b>' + (t ? '✓' : esc(d.unit)) + '</b><span>' + (t ? esc(d.unit) + ' · ' : '') + esc(d.title) + '</span><small>' + (t === 'earlier' ? 'Done earlier' : t ? 'Done ' + esc(t.slice(8) + '.' + t.slice(5, 7)) : d.slides + ' slides') + '</small></a>'; }).join('') + '</div></details>' +
+        '<p class="small" style="margin-top:8px">Presenting a lesson from here ticks it ✓ for this class and remembers the slide you stop at.</p></section>';
+    } catch (e) { el.innerHTML = ''; }
   }
   /* English Files (IF General English): the teacher ticks a unit as Covered to show the class where they are. Since 20 Nov 2026 every unit is open to students anyway. */
   async function efCoverBox(el, c) {
