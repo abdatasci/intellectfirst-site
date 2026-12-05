@@ -35,8 +35,16 @@
   }
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') push(true); });
   async function serverState(phone, name) {
-    try { var r = await fetch('/api/placement/resume', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ phone: phone || '', name: name || '' }) }); var d = await r.json(); return d && d.state || null; } catch (e) { return null; }
+    try { var r = await fetch('/api/placement/resume', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ phone: phone || '', name: name || '' }) }); var d = await r.json(); SEEN_SRV = (d && d.seen) || []; return d && d.state || null; } catch (e) { return null; }
   }
+  /* Retakes (director, 5 Dec 2026): a large bank, and every question, text and task a person has already had
+     (on this device, or with the same phone number or account) is avoided while unseen ones are left. */
+  var SEEN_SRV = [];
+  function seenIds() { var l = (lsGet('pt:seen') || []).concat(SEEN_SRV || []); return l.filter(function (x, i) { return x && l.indexOf(x) === i; }); }
+  function avoided(id) { return !!(T && T.avoid && T.avoid.indexOf(id) >= 0); }
+  function usedIds(t) { return [].concat(t.used || [], t.readingIds || [], t.listenIds || [], t.writingId ? [t.writingId] : [], (t.speakQs || []).map(function (q) { return 'sp:' + q.slice(0, 40); })); }
+  function rememberSeen() { if (!T) return; var l = usedIds(T).concat(lsGet('pt:seen') || []); lsSet('pt:seen', l.filter(function (x, i) { return l.indexOf(x) === i; }).slice(0, 800)); }
+  function pickFresh(list) { var f = list.filter(function (x) { return !avoided(x.id); }); var L = f.length ? f : list; return L[Math.floor(Math.random() * L.length)]; }
   var fresh = function (x) { return x && x.stage && x.stage !== 'done' && x.started && Date.now() - x.started < 7 * 864e5; };
 
   /* ---------- scoring: 3-parameter logistic model, expected a posteriori ability ---------- */
@@ -123,7 +131,7 @@
         return;
       }
       begin();
-      function begin() { T = { started: Date.now(), name: nm, age: ag, phone: ph, stage: 'gv', gv: [], used: [], reading: [], listening: [], writing: null, speaking: [] }; save(); resume(); }
+      function begin() { T = { started: Date.now(), name: nm, age: ag, phone: ph, stage: 'gv', gv: [], used: [], reading: [], listening: [], writing: null, speaking: [], avoid: seenIds() }; save(); resume(); }
     };
   }
   function resume() {
@@ -143,9 +151,10 @@
     var kind = n % 2 ? 'vocab' : 'grammar', th = gvTheta();
     var target = Math.max(1, Math.min(5, Math.round(th + 3)));
     var pool = BANK[kind].filter(function (it) { return T.used.indexOf(it.id) < 0; });
-    // closest level to the current estimate; ties broken at random
-    var best = Math.min.apply(null, pool.map(function (it) { return Math.abs(it.lv - target); }));
-    var cands = pool.filter(function (it) { return Math.abs(it.lv - target) === best; });
+    // closest level to the current estimate (a question seen in an earlier test counts as further away); ties at random
+    var dist = function (it) { return Math.abs(it.lv - target) + (avoided(it.id) ? 1.5 : 0); };
+    var best = Math.min.apply(null, pool.map(dist));
+    var cands = pool.filter(function (it) { return dist(it) === best; });
     var it = cands[Math.floor(Math.random() * cands.length)];
     var opts = shuffle(it.o.map(function (o, i) { return { t: o, ok: i === it.a }; }));
     view.innerHTML = '<section class="qcard"><div class="eyebrow">' + (kind === 'grammar' ? 'Grammar' : 'Vocabulary') + ' · question ' + (n + 1) + ' of ' + N_GV + '</div>' +
@@ -165,7 +174,7 @@
   function pickTwo(list, est) {
     var lvls = list.map(function (x) { return x.lv; }), max = Math.max.apply(null, lvls), min = Math.min.apply(null, lvls);
     var a = Math.max(min, Math.min(max, Math.round(est))), b = a + 1 > max ? a - 1 : a + 1;
-    return [a, b].sort().map(function (l) { return list.filter(function (x) { return x.lv === l; })[0]; });
+    return [a, b].sort().map(function (l) { return pickFresh(list.filter(function (x) { return x.lv === l; })); });
   }
   function vReading() {
     if (!T.readingIds) { T.readingIds = pickTwo(BANK.reading, gvTheta() + 3).map(function (x) { return x.id; }); save(); }
@@ -229,7 +238,7 @@
   /* ---------- 4. writing ---------- */
   function vWriting() {
     step(4);
-    if (!T.writingId) { var e = estSoFar() + 3; T.writingId = e < 2.5 ? 'w1' : e < 4.5 ? 'w2' : 'w3'; save(); }
+    if (!T.writingId) { var e = estSoFar() + 3, band = e < 2.5 ? 'low' : e < 4.5 ? 'mid' : 'high'; T.writingId = pickFresh(BANK.writing.filter(function (x) { return x.band === band; })).id; save(); }
     var w = BANK.writing.filter(function (x) { return x.id === T.writingId; })[0];
     var draft = lsGet('pt:draft') || '';
     view.innerHTML = '<section class="qcard wide"><div class="eyebrow">Writing · about 10 minutes</div><h2>Your task</h2><p class="qtext" style="font-size:20px">' + esc(w.prompt) + '</p>' +
@@ -316,7 +325,7 @@
       var e = Math.round(Math.max(1, Math.min(5, estSoFar() + 3))), S = BANK.speaking;
       var lv = [Math.max(1, e - 1), e, Math.min(5, e + 1)];
       if (lv[1] === lv[2]) lv = [Math.max(1, e - 2), Math.max(1, e - 1), e];
-      T.speakQs = lv.map(function (l, k) { var arr = S[String(l)]; return arr[(k + Math.floor(Math.random() * arr.length)) % arr.length]; });
+      T.speakQs = lv.map(function (l) { var arr = S[String(l)], f = arr.filter(function (q) { return !avoided('sp:' + q.slice(0, 40)); }); arr = f.length ? f : arr; return arr[Math.floor(Math.random() * arr.length)]; });
       T.speakQs = T.speakQs.filter(function (q, k) { return T.speakQs.indexOf(q) === k; });
       while (T.speakQs.length < 3) { var all = [].concat(S['2'], S['3'], S['4']); var q = all[Math.floor(Math.random() * all.length)]; if (T.speakQs.indexOf(q) < 0) T.speakQs.push(q); }
       save();
@@ -386,7 +395,7 @@
       } catch (e) { ai = { error: 'network' }; }
       T.ai = ai; save();
     }
-    T.result = compute(); T.stage = 'done'; save();
+    T.result = compute(); T.stage = 'done'; rememberSeen(); T.seen = usedIds(T); save();
     showResult();
     saveResult();
   }

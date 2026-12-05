@@ -96,13 +96,20 @@ export default async (req, context) => {
       const raw = JSON.stringify(st); if (raw.length > 200000) return fail(413, 'big');
       const ph = phoneKey(st.phone); if (ph.length >= 10) keys.push('pl/progress/p:' + ph);
       for (const k of keys) { if (st.stage === 'done') await S().delete(k).catch(() => {}); else await S().setJSON(k, { ...st, savedAt: Date.now() }); }
+      // a finished test: remember which questions this person has had, so a retake gets different ones (5 Dec 2026)
+      if (st.stage === 'done' && Array.isArray(st.seen)) for (const k of keys) {
+        const sk = k.replace('pl/progress/', 'pl/seen/'), old = (await S().get(sk, { type: 'json' }).catch(() => null)) || [];
+        await S().setJSON(sk, [...new Set(st.seen.map(x => str(x, 60)).filter(Boolean).concat(old))].slice(0, 800));
+      }
       return json({ ok: true, kept: keys.length });
     }
     const ph = phoneKey(b.phone); if (ph.length >= 10) keys.push('pl/progress/p:' + ph);
     const nm = str(b.name, 80).toLowerCase();   // by phone only together with the same name
     let best = null;
     for (const k of keys) { const v = await S().get(k, { type: 'json' }).catch(() => null); if (k.includes('/p:') && String(v?.name || '').trim().toLowerCase() !== nm) continue; if (v && v.stage !== 'done' && Date.now() - (v.started || 0) < 7 * 864e5 && (!best || (v.saved || 0) > (best.saved || 0))) best = v; }
-    return json({ state: best });
+    let seen = [];   // questions already had in earlier tests (by account and by phone): only ids, no answers
+    for (const k of keys) { const v = await S().get(k.replace('pl/progress/', 'pl/seen/'), { type: 'json' }).catch(() => null); if (Array.isArray(v)) seen = seen.concat(v); }
+    return json({ state: best, seen: [...new Set(seen)].slice(0, 800) });
   }
   if (path === 'score') {
     const task = TASKS.get(str(b.writing?.taskId, 10));
