@@ -682,3 +682,29 @@ header.top .nav a,header.top .nav summary{white-space:nowrap}
 .rvpop-r{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;border-top:1px solid #eee}
 .rvpop-r span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rvpop .small{color:#6b6b7b;margin:8px 0 0}
+
+/* full screen, 5 Dec 2026 (director: "make it fit", video like Zoom): the slide fills the whole screen; the video floats
+   over it and can be dragged. h = side by side, top right (default); v = stacked, bottom right; s = strip along the bottom.
+   Chat open: the side panel as before (video at the top of it). Jitsi needs a frame at least ~300px wide. */
+.rvlay{display:none!important}
+@media (min-width:900px){
+.room:fullscreen:not(.chaton) .rvlay,.room.fsx:not(.chaton) .rvlay{display:grid!important}
+.room:fullscreen:not(.chaton) .rmain,.room.fsx:not(.chaton) .rmain{right:0!important;width:100%!important}
+.room:fullscreen:not(.chaton) .pcw,.room.fsx:not(.chaton) .pcw{width:min(100vw,calc(100vh * 1.7778))!important}
+.room:fullscreen:not(.chaton) .rside,.room.fsx:not(.chaton) .rside{position:static!important;width:0!important;height:0!important;padding:0!important;background:none!important;box-shadow:none!important;overflow:visible}
+.room:fullscreen:not(.chaton) .rvid,.room.fsx:not(.chaton) .rvid{position:fixed!important;z-index:60;top:16px;right:16px;left:auto;width:440px;height:230px!important;border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.6)!important;border:1px solid rgba(255,255,255,.14);pointer-events:auto}
+.room:fullscreen:not(.chaton) .rvid[style*="left"],.room.fsx:not(.chaton) .rvid[style*="left"]{right:auto}
+.room:fullscreen:not(.chaton) .rvid.big,.room.fsx:not(.chaton) .rvid.big{width:600px;height:320px!important}
+.room:fullscreen:not(.chaton) .rvid.many,.room.fsx:not(.chaton) .rvid.many{height:300px!important}
+.room[data-vlay="v"]:fullscreen:not(.chaton) .rvid,.room.fsx[data-vlay="v"]:not(.chaton) .rvid{top:auto;bottom:16px;width:320px;height:440px!important}
+.room[data-vlay="v"]:fullscreen:not(.chaton) .rvid.big,.room.fsx[data-vlay="v"]:not(.chaton) .rvid.big{width:380px;height:600px!important}
+.room[data-vlay="v"]:fullscreen:not(.chaton) .rvid[style*="top"],.room.fsx[data-vlay="v"]:not(.chaton) .rvid[style*="top"]{bottom:auto}
+.room[data-vlay="s"]:fullscreen:not(.chaton) .rvid,.room.fsx[data-vlay="s"]:not(.chaton) .rvid{top:auto!important;left:0!important;right:0!important;bottom:0;width:auto;height:190px!important;border-radius:0;border-width:1px 0 0}
+.room[data-vlay="s"]:fullscreen:not(.chaton):has(#rvid:not([hidden])) .rmain,.room.fsx[data-vlay="s"]:not(.chaton):has(#rvid:not([hidden])) .rmain{bottom:190px;height:auto!important}
+.room[data-vlay="s"]:fullscreen:not(.chaton):has(#rvid:not([hidden])) .pcw,.room.fsx[data-vlay="s"]:not(.chaton):has(#rvid:not([hidden])) .pcw{width:min(100vw,calc((100vh - 190px) * 1.7778))!important}
+.room[data-vlay="s"]:fullscreen:not(.chaton) .rfschat,.room.fsx[data-vlay="s"]:not(.chaton) .rfschat{bottom:206px}
+.room:fullscreen:not(.chaton) .rvh,.room.fsx:not(.chaton) .rvh{cursor:move}
+.room[data-vlay="s"]:fullscreen .rvh,.room.fsx[data-vlay="s"] .rvh{cursor:default}
+.room:fullscreen:not(.chaton) .rfschat,.room.fsx:not(.chaton) .rfschat{right:16px}
+.rvid.drag{opacity:.92}.rvid.drag .rvb{pointer-events:none}
+}
