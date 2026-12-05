@@ -1264,7 +1264,7 @@ export default async (req) => {
     await save('classes', all);
     return json({ ok: true, taught: c.taught });
   }
-  if ((path === 'classroom' || path === 'classroom/live') && method === 'GET') {
+  if ((path === 'classroom' || path === 'classroom/live') && method === 'GET' || path === 'classroom/file' && (method === 'GET' || method === 'POST')) {
     if (!profile) return fail(403, 'profile');
     let mine = [];
     if (isStaff(profile.role)) mine = await classesForTeacher(profile);
@@ -1285,6 +1285,31 @@ export default async (req) => {
     // the catch-all "Individual (local / native teacher)" groups are not a class anyone teaches together: each student has a row
     mine = mine.filter(c => !(SOLO_RX.test(c.label || '') && /^individual\b/i.test(c.label || '') && !(c.studentIds || []).length && !(c.uids || []).length));
     mine.sort((a, b) => (/individual/i.test(a.label) - /individual/i.test(b.label)) || String(a.label).localeCompare(String(b.label)));
+    // Class chat attachments (director, 5 Dec 2026): anyone in the lesson sends a file (5 MB max); only that class's
+    // members can open it. Kept in the "roomfiles" store under <class>/<id>.
+    if (path === 'classroom/file') {
+      const c = mine.find(x => x.id === url.searchParams.get('class'));
+      if (!c) return fail(404, 'missing');
+      const RF = getStore({ name: 'roomfiles', consistency: 'strong' });
+      if (method === 'POST') {
+        const buf = new Uint8Array(await req.arrayBuffer());
+        if (!buf.length) return fail(400, 'empty');
+        if (buf.length > 5 * 1024 * 1024) return fail(413, 'too-big');
+        let name = ''; try { name = decodeURIComponent(req.headers.get('x-file-name') || ''); } catch {}
+        name = name.replace(/[\\/\r\n"<>]/g, '_').slice(0, 120) || 'file';
+        const type = String(req.headers.get('content-type') || 'application/octet-stream').slice(0, 100);
+        const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+        const meta = { name, type, size: buf.length, by: user.id, at: new Date().toISOString() };
+        await RF.set(`${c.id}/${id}`, buf, { metadata: meta });
+        return json({ file: { id, name, type, size: buf.length } });
+      }
+      const id = String(url.searchParams.get('id') || '').replace(/[^a-z0-9]/g, '');
+      const r = id ? await RF.getWithMetadata(`${c.id}/${id}`, { type: 'arrayBuffer' }) : null;
+      if (!r) return new Response('Not found', { status: 404 });
+      const m = r.metadata || {}, safe = /^(image\/(png|jpe?g|gif|webp)|application\/pdf|audio\/[a-z0-9.+-]+|video\/(mp4|webm))$/i.test(m.type || '');
+      const dl = url.searchParams.get('dl') === '1' || !safe;
+      return new Response(r.data, { headers: { 'Content-Type': safe ? m.type : 'application/octet-stream', 'Content-Disposition': `${dl ? 'attachment' : 'inline'}; filename*=UTF-8''${encodeURIComponent(m.name || 'file')}`, 'X-Content-Type-Options': 'nosniff', 'Cache-Control': 'private, max-age=86400' } });
+    }
     if (path === 'classroom/live') {
       // one class's live lesson: an Ably token for the slide sync (staff publish, students listen) and, when JaaS is set up, a video token
       const c = mine.find(x => x.id === url.searchParams.get('class'));
