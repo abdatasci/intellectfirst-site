@@ -287,6 +287,16 @@ export default async (req) => {
     // class tasks still open: send them to students who connected to the bot after the task was sent ({classId?})
     if (path === 'ctask/status' && method === 'GET') { const { taskStatus } = await import('../lib/classtask.mjs'); return json(await taskStatus()); }
     if (path === 'ctask/sendlate' && method === 'POST') { const b = await req.json().catch(() => ({})), { sendLate } = await import('../lib/classtask.mjs'); return json({ ok: true, sent: await sendLate(String(b.classId || ''), !!b.force) }); }
+    // a lesson taught outside the timetable (e.g. a teacher covering part of another class), paid by its length: store "school" → payextra
+    if (path === 'payextra' && method === 'POST') {
+      const b = await req.json().catch(() => ({}));
+      if (!/^t-[\w-]+$/.test(String(b.teacherId || '')) || !/^\d{4}-\d{2}-\d{2}$/.test(String(b.date || '')) || !(+b.min > 0)) return fail(400, 'bad');
+      const st = getStore({ name: 'school', consistency: 'strong' }), X = (await st.get('payextra', { type: 'json' })) || [];
+      const id = String(b.id || `x-${b.teacherId}-${b.date}-${String(b.start || '').replace(':', '')}`);
+      const it = { id, teacherId: b.teacherId, date: b.date, start: String(b.start || ''), end: String(b.end || ''), label: String(b.label || 'Lesson (recorded by the director)').slice(0, 120), min: Math.round(+b.min), note: String(b.note || 'Recorded by the director').slice(0, 200), ...(b.factor != null ? { factor: +b.factor } : {}) };
+      const i = X.findIndex(x => x.id === id); if (i >= 0) X[i] = it; else X.push(it);
+      await st.setJSON('payextra', X); return json({ ok: true, item: it });
+    }
     const pm = path.match(/^payroll\/(\d{4}-\d{2})\/(t-[\w-]+)$/);   // one teacher's month (totals and deductions) — sync key only
     if (pm && method === 'GET') { const { payroll } = await import('../lib/payroll.mjs'), P = await payroll(pm[1], pm[2]), T = (P.teachers || []).find(x => x.teacherId === pm[2]) || {}; return json({ total: T.total, hours: T.hours, lessons: T.lessons, late: T.late, rule: T.rule, deduct: (T.items || []).filter(x => x.kind === 'deduct'), ...(url.searchParams.get('items') ? { items: T.items || [] } : {}) }); }
     // changes planned for a date (see lib/pending.mjs): GET the list, POST {items} to add, POST {apply:true} to apply what is due
