@@ -836,6 +836,8 @@
     return false;
   }
   /* full view: staff, teachers, or anyone who hasn't chosen goals yet. Everyone else sees only what fits their goals. */
+  /* young learner (director, 6 Dec 2026): only children's courses, so no adult Mind Lab, no adult apps or courses */
+  function kidOnly() { var m = mine(); return !fullView() && m.length > 0 && m.every(function (k) { return /^(yl:|maths$)/.test(k); }); }
   function fullView() { var a = access(); return a.staff || a.teacher || S.teacher || !mine().length; }
   function addOns() {
     var m = mine(), hasGE = m.some(function (k) { return /^ge:/.test(k); }), hasBE = m.some(function (k) { return /^be:/.test(k); }), hasI = m.indexOf('ielts') >= 0;
@@ -1022,7 +1024,7 @@
   var CTRACK = [['all', 'All'], ['general', 'General English'], ['business', 'Business English'], ['exam', 'IELTS'], ['kids', 'Young learners']];
   function vCourses(f) {
     setNav('courses'); f = f || 'all';
-    var full = fullView(), lc = (!APP || APP === 'ge') ? levelCourses() : null, list = lc || (APP ? appCourses() : full ? COURSES.filter(function (c) { return !c.daily && (f === 'all' || c.track === f); }) : myCourses());
+    var full = fullView(), lc = (!APP || APP === 'ge') && !kidOnly() ? levelCourses() : null, list = lc || (APP ? appCourses() : full ? COURSES.filter(function (c) { return !c.daily && (f === 'all' || c.track === f); }) : myCourses());
     view().innerHTML = '<div class="page-h"><div><p class="h-eyebrow">' + esc(t('courses')) + '</p><h1>Real English courses</h1><p>Each unit: new words, the grammar, a reading with photos, and a unit check. Finish a level to unlock the next one.</p></div></div>' +
       (APP ? (ME && ME.student ? '<div class="goalbar">🎚 <span>Level: <b>' + esc(myLevel() || '—') + '</b></span><a href="#/level">Change level & materials</a></div>' : '') : full && !lc ? '<div class="chips">' + CTRACK.map(function (x) { return '<button class="chip' + (x[0] === f ? ' on' : '') + '" data-f="' + x[0] + '">' + esc(x[1]) + '</button>'; }).join('') + '</div>' : goalBar()) +
       '<div class="grid">' + list.map(courseCard).join('') + '</div>' ;
@@ -1539,7 +1541,7 @@
     var EDITION = /^(kart|bq|obby|kq)-(ket|pet|flyers)$/;   // KET / PET / Flyers editions of the young learners' games
     if (k === 'games') {   // eight games in three groups; the exam and age editions are a level choice on the game itself
       var kidsOK = fullView() || mine().some(function (q) { return /^(yl:|maths|ket|pet)/.test(q); });   // children's games only for young learners, staff and visitors
-      var gl = function (ids) { return ids.map(byId).filter(function (x) { return x && (kidsOK || !/^(mind-lab-kids|if-kart|kids-quest)$/.test(x.id)); }); };
+      var gl = function (ids) { return ids.map(byId).filter(function (x) { return x && (kidsOK || !/^(mind-lab-kids|if-kart|kids-quest)$/.test(x.id)) && !(kidOnly() && x.id === 'mind-lab'); }); };
       var grp = function (title, d, list, more) { return list.length ? '<div class="sec"><h2>' + title + '</h2><p class="sec-d">' + d + '</p></div><div class="grid">' + list.map(itemCard).join('') + '</div>' + (more || '') : ''; };
       var adv = gl(['if-kart', 'block-quest', 'kids-quest']);
       view().innerHTML = '<div class="page-h"><div><p class="h-eyebrow">' + esc(t(k)) + '</p><h1>' + esc(sc.h) + '</h1><p>' + esc(sc.p) + '</p></div></div>' + (full ? '' : goalBar()) + gamesChip(k) +
@@ -1738,7 +1740,7 @@
     setTimeout(function () { try { wireAddOns(); } catch (e) {} }, 0);
     switch (p[0]) {
       case '': if (APP) return vAppHome(); vHome();
-        if ((mine().length || S.teacher) && !$('.apps3')) { if (S.teacher || access().staff) { if (view().firstElementChild) view().firstElementChild.insertAdjacentHTML('afterend', appsStrip()); } else view().insertAdjacentHTML('beforeend', appsStrip().replace('<h2>IF Academy apps</h2>', '<h2>More IF Academy apps</h2>')); }
+        if ((mine().length || S.teacher) && !$('.apps3') && !kidOnly()) { if (S.teacher || access().staff) { if (view().firstElementChild) view().firstElementChild.insertAdjacentHTML('afterend', appsStrip()); } else view().insertAdjacentHTML('beforeend', appsStrip().replace('<h2>IF Academy apps</h2>', '<h2>More IF Academy apps</h2>')); }
         return;
       case 'onboard': return vOnboard();
       case 'level': return vLevel();
