@@ -1180,6 +1180,9 @@
       var lv = /^(ge|be):/.test(k) ? k.split(':')[1].toUpperCase() : /^book:/.test(k) ? BOOK_LEVEL[k.slice(5)] : { ket: 'A2', pet: 'B1', 'yl:flyers': 'A2', ielts: 'B2' }[k];
       (ESLB_BY_LEVEL[lv] || []).concat(k === 'ielts' ? ESLB_BY_LEVEL.C1 : []).forEach(function (b) { if (out.indexOf(b) < 0) out.push(b); });
     });
+    /* 6 Dec 2026: the books the student's classes use (the teacher's choice: deckBook, then bookId) always open, so a
+       lesson listed under "Your course" never says "belongs to another course" (C1 Teen saw that for English File Advanced) */
+    ((ME && ME.classes) || []).forEach(function (c) { [c.deckBook, c.bookId].forEach(function (b) { if (b && out.indexOf(b) < 0) out.push(b); }); });
     return out;
   }
   async function vClassroom(tab) {
