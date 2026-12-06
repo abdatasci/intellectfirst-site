@@ -4,7 +4,7 @@
 //   store "school" – students, classes, teachers, books (one JSON document each)
 //   store "photos" – profile photos by account id
 import { getStore } from '@netlify/blobs';
-import { DEV_COOKIE, qrLookup, tgAccount, claimQr, pendingQr } from '../lib/tgauth.mjs';
+import { DEV_COOKIE, qrLookup, tgAccount, claimQr, pendingQr, makeQr } from '../lib/tgauth.mjs';
 import { readFile } from 'node:fs/promises';
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import { join } from 'node:path';
@@ -1604,6 +1604,13 @@ export default async (req) => {
       }) });
     }
     if ((path === 'admin/logins/create' || path === 'admin/logins/reset') && method === 'POST') return json(await makeLogins(b.sids, path === 'admin/logins/reset'));
+    // a personal QR sign-in for a student's account (6 Dec 2026): scanning it keeps that phone signed in; a new code switches the old one off
+    if (path === 'admin/logins/qr' && method === 'POST') {
+      const sid = String((b.sids || [])[0] || ''), st = (await doc('students')).find(x => x.id === sid), L = (await S().get('logins', { type: 'json' })) || {};
+      const uid = (st && st.uid) || L[sid]?.uid; if (!st || !uid) return fail(400, 'no account');
+      const code = await makeQr(uid, sid, `${st.first || ''} ${st.last || ''}`.trim());
+      return json({ ok: true, name: `${st.first || ''} ${st.last || ''}`.trim(), link: 'https://intellectfirst.com/api/school/qr/' + code });
+    }
     if (path === 'admin/attendance' && method === 'GET') return json({ attendance: await loadAttendance() });
     if (path === 'admin/finance' && method === 'GET') return json({ entries: await finDoc() });
     if (path === 'admin/finance' && method === 'PUT') {
