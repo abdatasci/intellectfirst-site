@@ -155,7 +155,7 @@ export function dayLessons(classes, date, CH = NO_CHANGES) {
   const [y, m, d] = date.split('-').map(Number), dow = new Date(Date.UTC(y, m - 1, d)).getUTCDay(), out = [];
   for (const c of classes) {
     for (const s of [...parseSchedule(c.schedule), ...cycleSlot(c, date, dow)]) {
-      if (s.dow !== dow || !s.start || (firstLesson(c) && date < firstLesson(c))) continue;
+      if (s.dow !== dow || !s.start || (firstLesson(c) && date < firstLesson(c)) || (c.endDate && date >= c.endDate)) continue;   // endDate: the class stopped (student left); earlier lessons stay for payroll
       const key = `${c.id}|${date}|${s.start}`, mv = CH.moves[key], cn = CH.cancel[key];
       out.push(mkLesson(c, date, s.start, s.end, key, { kind: 'timetable', ...(cn ? { cancelled: true, note: cn.note || '' } : {}), ...(mv && !cn ? { movedTo: { date: mv.date, start: mv.start, end: mv.end || '' }, note: mv.note || '' } : {}) }));
     }
