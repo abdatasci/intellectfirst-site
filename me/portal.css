@@ -708,3 +708,10 @@ header.top .nav a,header.top .nav summary{white-space:nowrap}
 .room:fullscreen:not(.chaton) .rfschat,.room.fsx:not(.chaton) .rfschat{right:16px}
 .rvid.drag{opacity:.92}.rvid.drag .rvb{pointer-events:none}
 }
+
+/* QR sign-in card (admin → Student logins → QR) */
+.qrcard-ov{position:fixed;inset:0;z-index:300;background:rgba(10,20,40,.55);display:grid;place-items:center;padding:20px}
+.qrcard{position:relative;background:#fff;color:#0E1E3F;border-radius:18px;padding:24px 26px;max-width:380px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.qrcard h2{margin:8px 0 4px;font-family:Fraunces,Georgia,serif}.qrcard p{margin:0 0 12px;font-size:14px;color:#5b6a85}
+.qrcard .qrimg svg{width:260px;height:260px}.qrcard .qrx{position:absolute;top:8px;right:12px;border:0;background:none;font-size:26px;cursor:pointer}
+@media print{body.printqr>*:not(.qrcard-ov){display:none!important}body.printqr .qrcard-ov{position:static;background:none}body.printqr .qrcard{box-shadow:none}body.printqr .noprint,body.printqr .qrx{display:none!important}}

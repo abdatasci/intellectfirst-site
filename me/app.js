@@ -2473,7 +2473,7 @@
         var w = r.pw && wa(r);
         return '<tr><td><b>' + esc(r.name) + '</b><div class="small">' + esc((r.classes || []).join(', ')) + '</div></td><td>' + esc(r.phone || '–') + '</td><td><code>' + esc(r.login || (r.email || '–')) + '</code></td><td>' + (r.pw ? '<code style="font-size:15px">' + esc(r.pw) + '</code>' : '–') + '</td><td>' + st + '</td><td style="white-space:nowrap">' +
           (r.pw ? (w ? '<a class="linkbtn" target="_blank" rel="noopener" href="' + w + '">WhatsApp</a> · ' : '') + '<button class="linkbtn" data-cp="' + esc(r.sid) + '">Copy</button> · ' : '') +
-          (!r.uid ? '<button class="linkbtn" data-mk="' + esc(r.sid) + '">Create</button>' : '<button class="linkbtn" data-rs="' + esc(r.sid) + '">New password</button>') + '</td></tr>';
+          (!r.uid ? '<button class="linkbtn" data-mk="' + esc(r.sid) + '">Create</button>' : '<button class="linkbtn" data-rs="' + esc(r.sid) + '">New password</button> · <button class="linkbtn" data-qrs="' + esc(r.sid) + '">QR</button>') + '</td></tr>';
       }).join('') + '</tbody></table></div></div>';
     var byId = {}; rows.forEach(function (r) { byId[r.sid] = r; });
     async function run(path, ids) {
@@ -2486,6 +2486,20 @@
     }
     var mk = $('#mkall'); if (mk) mk.onclick = async function () { if (await ask('Create accounts for ' + none.length + ' students?')) run('admin/logins/create', none.map(function (r) { return r.sid; })); };
     view.querySelectorAll('[data-mk]').forEach(function (b) { b.onclick = function () { run('admin/logins/create', [b.dataset.mk]); }; });
+    // QR sign-in card (6 Dec 2026): the student scans it with the phone camera and stays signed in on that phone
+    view.querySelectorAll('[data-qrs]').forEach(function (b) { b.onclick = async function () {
+      var st = byId[b.dataset.qrs]; if (!(await ask('Make a QR sign-in code for ' + st.name + '? An older QR code for this student stops working.'))) return;
+      var r; try { r = await api('admin/logins/qr', { method: 'POST', body: { sids: [b.dataset.qrs] } }); } catch (e) { toast('Could not make the QR code.'); return; }
+      if (!window.qrcode) await new Promise(function (ok) { var sc = document.createElement('script'); sc.src = '/live/vendor/qrcode.js'; sc.onload = ok; sc.onerror = ok; document.head.appendChild(sc); });
+      var img = ''; try { var q = qrcode(0, 'M'); q.addData(r.link); q.make(); img = q.createSvgTag({ cellSize: 8, margin: 2, scalable: true }); } catch (e) {}
+      var ov = document.createElement('div'); ov.className = 'qrcard-ov';
+      ov.innerHTML = '<div class="qrcard"><button class="qrx" aria-label="Close">×</button><img src="/brand/if-shield-3d-180.webp" alt="" style="width:54px"><h2>' + esc(r.name) + '</h2><p>IF Academy · scan with the phone camera to sign in<br>Отсканируйте камерой телефона, чтобы войти</p><div class="qrimg">' + img + '</div>' +
+        '<div class="row noprint" style="justify-content:center;gap:10px"><button class="btn" data-p>Print</button><button class="btn ghost" data-c>Copy link</button></div></div>';
+      document.body.appendChild(ov);
+      ov.querySelector('.qrx').onclick = function () { ov.remove(); };
+      ov.querySelector('[data-p]').onclick = function () { document.body.classList.add('printqr'); print(); setTimeout(function () { document.body.classList.remove('printqr'); }, 500); };
+      ov.querySelector('[data-c]').onclick = function () { try { navigator.clipboard.writeText(r.link); toast('Link copied'); } catch (e) {} };
+    }; });
     view.querySelectorAll('[data-rs]').forEach(function (b) { b.onclick = async function () { if (await ask('Give ' + byId[b.dataset.rs].name + ' a new one-time password? Their current password stops working.')) run('admin/logins/reset', [b.dataset.rs]); }; });
     view.querySelectorAll('[data-cp]').forEach(function (b) { b.onclick = function () { try { navigator.clipboard.writeText(msg(byId[b.dataset.cp])); toast('Message copied'); } catch (e) {} }; });
     var cp = $('#cpall'); if (cp) cp.onclick = function () { try { navigator.clipboard.writeText(pending.map(msg).join('\n\n———\n\n')); toast('All messages copied'); } catch (e) {} };
