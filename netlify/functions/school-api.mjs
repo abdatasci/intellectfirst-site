@@ -1462,6 +1462,10 @@ export default async (req) => {
         delete p.declined; p.role = 'student'; p.track = TRACKS.includes(b.track) ? b.track : (p.request?.track && p.request.track !== 'outside' ? p.request.track : 'private');
         if (p.track === 'alumni') { p.alumni = true; p.alumniUntil = new Date(Date.now() + 365 * 864e5).toISOString(); }
         delete p.request; Object.assign(p, await linkByPhone(b.uid, p));
+      } else if (b.action === 'subscriber') {   // not an IF student: an online subscriber with the free 7-day trial, then a paid plan (7 Dec 2026)
+        delete p.declined; delete p.request; p.role = 'guest'; p.track = 'outside';
+        const days = +(await membership()).trialDays || TRIAL_DAYS, until = Date.now() + days * 864e5;
+        if (!paidActive(p) && !(p.trialUntil && Date.parse(p.trialUntil) > until)) p.trialUntil = new Date(until).toISOString();
       } else if (b.action === 'level') {   // the director sets a student's level / course on their profile (e.g. IELTS)
         p.level = str(b.level, 40); if (b.goals != null) p.goals = str(b.goals, 600);
       } else if (b.action === 'paid') {
