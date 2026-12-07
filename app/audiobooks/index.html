@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" data-no-nav>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0B2545">
+<title>IF Audiobooks</title>
+<link rel="manifest" href="/app/audiobooks/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
+<link rel="icon" href="/brand/favicon-64.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="IF Audiobooks">
+<style>
+  html,body{height:100%;margin:0}
+  body{background:#F5F0E6;color:#0B2545;font-family:Georgia,'Times New Roman',serif;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;box-sizing:border-box}
+  main{max-width:340px}
+  img{width:112px;height:112px;display:block;margin:0 auto 18px}
+  h1{font-size:28px;margin:0 0 6px;font-weight:700}
+  p{font:15.5px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;color:#44506a;margin:0 0 20px;min-height:24px}
+  a.btn{display:none;font:600 16px system-ui,-apple-system,'Segoe UI',sans-serif;background:#0B2545;color:#fff;text-decoration:none;padding:13px 26px;border:1px solid #0B2545}
+  a.btn:focus-visible{outline:3px solid #B8923A;outline-offset:3px}
+  small{display:block;margin-top:26px;font:12px system-ui,sans-serif;letter-spacing:.14em;color:#B8923A}
+</style>
+</head>
+<body>
+<main>
+  <img src="/brand/if-shield-256.webp" alt="IF Academy">
+  <h1>IF Audiobooks</h1>
+  <p id="msg" role="status">Opening…</p>
+  <a class="btn" id="go" href="/app/"></a>
+  <small>IF ACADEMY</small>
+</main>
+<script>
+/* Owner-only launcher. The address is not in this page: /api/school/me sends it to the director's own account only
+   (netlify/lib/owner-apps.mjs). Everyone else is asked to sign in or sent back to IF App. */
+(async function () {
+  var msg = document.getElementById('msg'), go = document.getElementById('go'), me = null;
+  function show(text, label, href) { msg.textContent = text; go.textContent = label; go.href = href; go.style.display = 'inline-block'; }
+  try {
+    var h = {}; try { var tg = window.Telegram && Telegram.WebApp && Telegram.WebApp.initData; if (tg) h['X-TG-Init'] = tg; } catch (e) {}
+    var r = await fetch('/api/school/me', { credentials: 'same-origin', headers: h, cache: 'no-store' });
+    if (r.ok) me = await r.json();
+  } catch (e) { return show('No connection. Check the internet and try again.', 'Try again', '/app/audiobooks/'); }
+  var app = me && me.profile && Array.isArray(me.ownerApps) ? me.ownerApps.filter(function (a) { return a && a.id === 'audiobooks' && /^https:\/\//.test(a.url || ''); })[0] : null;
+  if (app) { show('Opening…', 'Open IF Audiobooks', app.url); location.replace(app.url); return; }
+  if (!me || !me.profile) return show('Sign in to continue.', 'Sign in', '/me/#/login?next=' + encodeURIComponent('/app/audiobooks/'));
+  show('This page is private.', 'Go to IF App', '/app/');
+})();
+</script>
+</body>
+</html>
