@@ -35,7 +35,7 @@
       if (x.ok) {
         var d = x.d;
         note(container, '', '<b>\u2713 ' + (d.matched ? 'Saved to your profile and your teacher\u2019s results' : 'Sent to your teacher\u2019s results') + '</b>' + (d.matched || !d.anon ? '' : 'Check that your full name is written at the top of the test, so it is added to your profile. ') + 'Score ' + d.score + ' / ' + d.max +
-          (d.aiSpeak ? '. Your speaking was marked by AI' + (d.aiMarked ? ', and your writing too.' : '.') + (d.comment ? ' ' + d.comment : '') : d.aiMarked ? '. Your writing was marked by AI.' : d.pending ? '. Your teacher will mark the writing.' : '.') + ' No need to send anything.');
+          (d.aiSpeak ? '. Your speaking was marked by AI' + (d.aiMarked ? ', and your writing too.' : '.') + (d.comment ? ' ' + d.comment : '') : d.aiMarked ? '. Your writing was marked by AI.' : d.pending ? '. Your teacher will mark the ' + (d.spOut ? 'speaking' : 'writing') + '.' : '.') + ' No need to send anything.');
         var box = container.querySelector('.ifr'); if (box) box.classList.add('ifas-done');
         toast('\u2713 Sent to your teacher. Score ' + d.score + ' / ' + d.max + (d.pending ? ' (speaking or writing still to be marked)' : '') + '. It is in your account and the bot\u2019s \u201cMy results\u201d.');
       } else if (x.status === 401) {
@@ -47,10 +47,11 @@
       }
     }).catch(function () { delete sent[key]; note(container, 'no', '<b>No internet?</b> Send the message below to your teacher, or try again.'); });
   }
-  function fill(p) { return p; }
+  // answers typed while the voice service was down (speakai.js keeps them) go with the test for the teacher to mark
+  function fill(p) { if (p && !p.sp && Array.isArray(window.__ifSpTyped)) p.sp = window.__ifSpTyped; return p; }
   function examiner() {
     if (window.IFExaminer) return Promise.resolve(window.IFExaminer);
-    return new Promise(function (ok) { var x = document.createElement('script'); x.src = '/tests/examiner.js?v=8'; x.onload = function () { ok(window.IFExaminer || null); }; x.onerror = function () { ok(null); }; document.head.appendChild(x); });
+    return new Promise(function (ok) { var x = document.createElement('script'); x.src = '/tests/examiner.js?v=9'; x.onload = function () { ok(window.IFExaminer || null); }; x.onerror = function () { ok(null); }; document.head.appendChild(x); });
   }
   function hook() {
     if (!window.IFR || window.IFR.__as) return !!window.IFR;

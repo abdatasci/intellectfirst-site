@@ -67,6 +67,9 @@
     var lv = lvOf(opt.lv + ' ' + (opt.title || '')), kid = lv === 'YL';
     var qs = opt.qs && opt.qs.length ? opt.qs.slice(0, 5) : pick(BANK[lv] || BANK.B1, 3), g = kid ? 'f' : (Math.random() < 0.5 ? 'f' : 'm'), name = g === 'm' ? 'ATLAS' : 'NOVA';
     var SR = window.SpeechRecognition || window.webkitSpeechRecognition, answers = [];
+    // the server could not turn speech into text (voice service out of credit or down, 7 Dec 2026): say so plainly,
+    // let the student type the rest, and mark those answers so AI does not score them: the teacher marks the speaking
+    var down = false, DOWN = 'Speaking by voice isn’t available today. Please type your answers: your teacher will read them and mark the speaking.';
     var canRec = !!(window.MediaRecorder && navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
     // iPhone/iPad and the Telegram mini-app: the browser's own speech recognition is refused there ("service not allowed"),
     // so record the answer and transcribe it on the server (/api/stt) instead
@@ -144,7 +147,7 @@
                 info.words = got.split(/\s+/).length; alog('ok', info);
                 var base = cur(); text = (base ? base + ' ' : '') + got; heard();
               })
-              .catch(function (e) { info.err = String(e); alog('stt-error', info); typing('Sorry, I couldn’t hear the recording. Please type your answer.'); })
+              .catch(function (e) { info.err = String(e); if (typeof e === 'number' && (e >= 500 || e === 429 || e === 402)) { down = true; info.down = 1; } alog('stt-error', info); typing(down ? DOWN : 'Sorry, I couldn’t send the recording (check your internet). Press the microphone to try again, or type your answer.'); if (!down && mic) { mic.style.display = ''; mic.disabled = false; typedMode = false; } })
               .then(function () { busy = false; if (mic && !typedMode) { mic.style.display = ''; mic.disabled = false; } });
           }
           if (mic && REC) mic.onclick = function () {
@@ -177,11 +180,12 @@
             t0 = t0 || Date.now(); mic.classList.add('on'); mic.textContent = '■ Stop';
             timer = setInterval(function () { var s2 = Math.round((Date.now() - t0) / 1000); tm.textContent = s2 + 's'; if (s2 >= (opt.mins ? opt.mins * 60 + 30 : 120)) stop(); }, 500);
           };
+          if (down && REC) typing(DOWN);
           nx.onclick = function () {
             if (busy) return;
             stop();
             text = cur();
-            answers.push({ q: q, text: text, typed: typedMode, secs: t0 ? Math.round((Date.now() - t0) / 1000) : 0 });
+            answers.push({ q: q, text: text, typed: typedMode, outage: down && REC, secs: t0 ? Math.round((Date.now() - t0) / 1000) : 0 });
             ask(i + 1);
           };
         }

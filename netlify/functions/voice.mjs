@@ -63,6 +63,8 @@ export default async (req) => {
   if (!have && !l && OLD_MODEL !== model) have = await store.get('a/' + createHash('sha256').update(`${OLD_MODEL}|${voice}|${text}`).digest('hex'), { type: 'arrayBuffer' }).catch(() => null);
   const range = req.headers.get('range');
   if (have) return audio(have, true, range);
+  // peek=1: only say whether the line is already kept (the test-listening check, tools/voice/test-listening.mjs)
+  if (url.searchParams.get('peek')) return no(404, 'not-saved');
 
   // New text: only for pages of this site, within the daily limit, and only with a key.
   const apiKey = process.env.ELEVENLABS_API_KEY;
