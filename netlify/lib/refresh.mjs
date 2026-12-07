@@ -14,9 +14,10 @@ export async function refreshSession() {
   const cookies = globalThis.Netlify?.context?.cookies;
   if (!cookies || typeof cookies.get !== 'function') return null;
   const access = cookies.get(JWT), refresh = cookies.get(REF);
-  if (!access || !refresh) return null;
-  const exp = decode(access)?.exp;
-  if (!exp || exp - Math.floor(Date.now() / 1000) > MARGIN_S) return null;
+  if (!refresh) return null;
+  // the 1-hour token cookie can be gone while the refresh cookie is still there (a browser that dropped it, or one signed in before
+  // the cookies had an expiry): renew from the refresh cookie then too, instead of answering "sign in" (7 Dec 2026)
+  if (access) { const exp = decode(access)?.exp; if (exp && exp - Math.floor(Date.now() / 1000) > MARGIN_S) return null; }
   const base = globalThis.netlifyIdentityContext?.url || (globalThis.Netlify?.context?.url ? new URL('/.netlify/identity', globalThis.Netlify.context.url).href : process.env.URL ? new URL('/.netlify/identity', process.env.URL).href : null);
   if (!base) return null;
   let res;
@@ -34,4 +35,18 @@ export async function refreshSession() {
   cookies.set({ name: JWT, value: d.access_token, ...opt });
   if (d.refresh_token) cookies.set({ name: REF, value: d.refresh_token, ...opt });
   return d.access_token;
+}
+
+/** The signed-in user for a token just renewed above: the identity library reads only the token the request came with, so
+    without this the first request after a renewal still answered "sign in" (7 Dec 2026). */
+export async function userFromToken(token) {
+  const base = globalThis.netlifyIdentityContext?.url || (globalThis.Netlify?.context?.url ? new URL('/.netlify/identity', globalThis.Netlify.context.url).href : process.env.URL ? new URL('/.netlify/identity', process.env.URL).href : null);
+  if (!base || !token) return null;
+  try {
+    const ac = new AbortController(), t = setTimeout(() => ac.abort(), 8000);
+    const r = await fetch(`${base}/user`, { headers: { Authorization: `Bearer ${token}` }, signal: ac.signal }); clearTimeout(t);
+    if (!r.ok) return null;
+    const d = await r.json(), m = d.user_metadata || {};
+    return d && d.id ? { id: d.id, email: d.email, name: typeof (m.full_name || m.name) === 'string' ? (m.full_name || m.name) : undefined } : null;
+  } catch { return null; }
 }
