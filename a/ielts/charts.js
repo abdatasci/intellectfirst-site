@@ -84,6 +84,8 @@
       }).join('') + '</tbody></table>' + (c.unit ? '<p class="ch-unit">Figures: ' + esc(c.unit) + '</p>' : '') + '</div>';
   }
   function process(c) {
+    // a drawn diagram like the real exam (7 Dec 2026): pictures, short labels and arrows; the numbered list stays for screen readers
+    if (c.img) return '<figure class="ch-procimg"><img src="' + esc(c.img) + '" alt="' + esc(c.title || 'Process diagram') + '" loading="lazy"><figcaption class="sr-only">' + c.steps.map(function (s, i) { return (i + 1) + '. ' + esc(s); }).join(' ') + '</figcaption></figure>';
     return '<ol class="ch-process">' + c.steps.map(function (s, i) {
       return '<li><span class="n">' + (i + 1) + '</span><span>' + esc(s) + '</span></li>';
     }).join('') + '</ol>';

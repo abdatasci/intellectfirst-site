@@ -308,3 +308,6 @@ figure.ch svg{width:100%;height:auto;display:block}
 input,textarea,[contenteditable]{caret-color:currentColor}
 
 .panel.wide{max-width:none}
+
+.ch-procimg{margin:0}.ch-procimg img{display:block;width:100%;height:auto;border-radius:10px;background:#fff;border:1px solid #E5E7EB}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}

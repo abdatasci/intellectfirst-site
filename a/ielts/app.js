@@ -41,7 +41,7 @@
     if (!res.ok) { var err = new Error(data.error || ('HTTP ' + res.status)); err.code = data.error; err.status = res.status; err.data = data; throw err; }
     return data;
   }
-  async function loadBank() { if (!BANK) BANK = await (await fetch('data/writing.json')).json(); return BANK; }
+  async function loadBank() { if (!BANK) BANK = await (await fetch('data/writing.json?v=20261207')).json(); return BANK; }
   async function loadMe() {
     try { USER = await ID.getUser(); } catch (e) { USER = null; }
     if (!USER) { ME = null; return null; }
