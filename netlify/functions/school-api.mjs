@@ -583,6 +583,8 @@ export default async (req) => {
     if (profile && !profile.studentId && profile.role === 'student' && profile.track === 'private') out.classes = accountClasses(await doc('classes'), uid);
     if (profile && isStaff(profile.role)) out.teaching = await classesForTeacher(profile);
     if (profile) out.ielts = await ieltsSummary(uid);
+    // owner-only tiles on the IF Apps hub (IF Audiobooks): sent to the director's own account and to nobody else
+    { const { ownerApps } = await import('../lib/owner-apps.mjs'); const oa = ownerApps(profile); if (oa) out.ownerApps = oa; }
     out.teachers = (await doc('teachers')).map(t => ({ id: t.id, name: t.name, photoUid: t.uid || null }));
     out.books = await doc('books');
     // a device signed in by a personal QR code stays signed in: each visit renews the year-long cookie
