@@ -14,7 +14,7 @@
   }
   function examiner() {
     if (window.IFExaminer) return Promise.resolve(window.IFExaminer);
-    return new Promise(function (ok) { var x = document.createElement('script'); x.src = '/tests/examiner.js?v=8'; x.onload = function () { ok(window.IFExaminer || null); }; x.onerror = function () { ok(null); }; document.head.appendChild(x); });
+    return new Promise(function (ok) { var x = document.createElement('script'); x.src = '/tests/examiner.js?v=9'; x.onload = function () { ok(window.IFExaminer || null); }; x.onerror = function () { ok(null); }; document.head.appendChild(x); });
   }
   var txt = function (el) { return el ? String(el.textContent || '').replace(/\s+/g, ' ').trim() : ''; };
   function levelOf() {
@@ -57,6 +57,7 @@
         return E.run(document.body, { lv: levelOf(), title: document.title, qs: qs, mins: mins ? Math.min(mins, 3) : 0, skip: 'Cancel' });
       }).then(function (ans) {
         if (!ans) return null;
+        if (outage(ans, note)) return null;
         note('', '<b>Marking your speaking…</b>');
         var post = function () { return fetch('/api/tests/speakmark', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ lv: levelOf(), title: document.title, task: 'Speaking', max: max, maxes: maxes, crit: crit, answers: ans }) })
@@ -105,7 +106,8 @@
         if (!E) throw new Error('load');
         return E.run(document.body, { lv: levelOf(), title: document.title, qs: qs, mins: longTurn ? (mins || 2) : 0, skip: 'Cancel' });
       }).then(function (ans) {
-                if (!ans) return null;
+        if (!ans) return null;
+        if (outage(ans, note)) return null;
         note('', '<b>Marking your speaking…</b>');
         var post = function () { return fetch('/api/tests/speakmark', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ lv: levelOf(), title: document.title, task: head, max: max, answers: ans }) })
@@ -125,6 +127,14 @@
     function note(cls, html) { var g = document.querySelector('.rate button[data-task="' + btns[0].dataset.task + '"]'), grp = g ? g.closest('.rate') : group, b2 = grp.previousElementSibling && grp.previousElementSibling.classList.contains('ifsa') ? grp.previousElementSibling : bar; var n = b2.parentNode.querySelector('.ifsa-res'); if (!n) { n = document.createElement('div'); b2.parentNode.insertBefore(n, b2.nextSibling); } n.className = 'ifsa-res ' + cls; n.innerHTML = html; lastNote[btns[0].dataset.task] = [cls, html]; }
   }
   var lastNote = {};
+  /* Voice service down (7 Dec 2026): answers typed because speech could not be turned into text get no AI mark.
+     They are kept and sent with the test, so the teacher reads them and gives the speaking mark. */
+  function outage(ans, note) {
+    if (!ans.some(function (a) { return a && a.outage; })) return false;
+    window.__ifSpTyped = ans;
+    note('no', '<b>No AI mark today: speaking by voice isn’t available.</b> Your typed answers go to your teacher with the test, and your teacher will mark the speaking.');
+    return true;
+  }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function scan() {
     [].slice.call(document.querySelectorAll('.rate')).forEach(function (g) {
