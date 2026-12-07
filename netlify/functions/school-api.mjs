@@ -9,7 +9,7 @@ import { readFile } from 'node:fs/promises';
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import { join } from 'node:path';
 import { getUser, admin as idAdmin } from '@netlify/identity';
-import { refreshSession } from '../lib/refresh.mjs';   // never deletes the sign-in cookies (parallel requests)
+import { refreshSession, userFromToken } from '../lib/refresh.mjs';   // never deletes the sign-in cookies (parallel requests)
 import { roleForCode, isStaff, lockKeysFromCode, verifyLockKeys, isPrivateCode } from '../lib/codes.mjs';
 import { listReceipts, decideReceipt, receiptFile, cashInfo, cashClaim } from '../lib/receipts.mjs';
 import { kaspiInfo, createInvoice } from '../lib/kaspi.mjs';
@@ -525,8 +525,9 @@ export default async (req) => {
 
   let user = await tgAccount(req);   // inside the Telegram bot (Mini App): signed in through the bot connection
   if (!user) {
-    try { await refreshSession(); } catch {}   // an expired 1-hour token is renewed from the refresh cookie: people stay signed in
+    let fresh = null; try { fresh = await refreshSession(); } catch {}   // an expired 1-hour token is renewed from the refresh cookie: people stay signed in
     try { user = await getUser(); } catch { user = null; }
+    if (!user && fresh) user = await userFromToken(fresh);
   }
   if (!user) return fail(401, 'signin', req.tgWhy ? { tg: req.tgWhy } : {});
   const uid = user.id;
