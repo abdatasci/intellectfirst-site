@@ -271,6 +271,13 @@
   var appCourses = function () { return COURSES.filter(function (c) { return !c.daily && c.track === APPS[APP].track && !/^(ket|pet)/.test(c.id); }); };
   var appItem = function (x) { return APP === 'lang' ? false : APP === 'ge' ? x.tr === 'general' : APP === 'ielts' ? (x.tags || []).indexOf('ielts') >= 0 : x.tr === 'business'; };
   function appsStrip() { return '<div class="sec"><h2>IF Academy apps</h2></div><div class="grid apps3">' + ['ge', 'be', 'ielts', 'lang'].map(function (k) { var a = APPS[k]; return '<a class="card" href="' + a.path + '"><span class="ic">' + a.icon + '</span><h3>' + esc(a.name) + '</h3><p>' + esc(a.d) + '</p></a>'; }).join('') + '</div>'; }
+  /* Owner-only tiles (IF Audiobooks): the list comes from /api/school/me and only for the director's own account, so there is
+     no link here for anyone else. Shown on the hub home only, never in the menu or in course content. */
+  function ownerStrip() {
+    var L = ME && ME.profile && Array.isArray(ME.ownerApps) ? ME.ownerApps.filter(function (a) { return a && /^https:\/\//.test(a.url || '') && /^\/brand\/[\w.-]+$/.test(a.icon || ''); }) : [];
+    if (!L.length) return '';
+    return '<div class="sec own-apps"><h2>Only for you</h2></div><div class="grid apps3 own-apps">' + L.map(function (a) { return '<a class="card" data-own="' + esc(a.id) + '" href="' + esc(a.url) + '" target="_blank" rel="noopener noreferrer"><span class="ic"><img src="' + esc(a.icon) + '" alt="" width="44" height="44" style="display:block;border-radius:10px"></span><h3>' + esc(a.name) + '</h3><p>' + esc(a.d || '') + '</p><div class="meta"><span class="tag">🔒 Owner only</span></div></a>'; }).join('') + '</div>';
+  }
   function unitCard(c, u, ui) {
     var n = u.lessons.length, d = u.lessons.filter(function (l) { return isDone(c.id, u.id, l.id); }).length, open = unlocked(ui, c.id), nx = u.lessons.filter(function (l) { return !isDone(c.id, u.id, l.id); })[0] || u.lessons[0];
     return '<a class="card" href="' + (open ? '#/lesson/' + c.id + '/' + u.id + '/' + nx.id : '#/course/' + c.id) + '"><span class="ic">' + (open ? c.icon : '🔒') + '</span><h3>' + esc(u.title) + '</h3><p>' + esc(c.title) + '</p><div class="bar" style="height:10px;margin-top:6px"><i style="width:' + Math.round(d / n * 100) + '%"></i></div><div class="meta"><span class="tag ' + tagFor(c.track) + '">' + esc(c.level) + '</span><span class="tag">' + d + ' / ' + n + ' lessons</span></div></a>';
@@ -1741,6 +1748,7 @@
     switch (p[0]) {
       case '': if (APP) return vAppHome(); vHome();
         if ((mine().length || S.teacher) && !$('.apps3') && !kidOnly()) { if (S.teacher || access().staff) { if (view().firstElementChild) view().firstElementChild.insertAdjacentHTML('afterend', appsStrip()); } else view().insertAdjacentHTML('beforeend', appsStrip().replace('<h2>IF Academy apps</h2>', '<h2>More IF Academy apps</h2>')); }
+        if (!$('.own-apps')) { var os = ownerStrip(), a3 = $('.apps3'); if (os) { if (a3) a3.insertAdjacentHTML('afterend', os); else view().insertAdjacentHTML('beforeend', os); } }
         return;
       case 'onboard': return vOnboard();
       case 'level': return vLevel();
