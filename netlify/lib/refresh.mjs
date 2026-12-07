@@ -28,7 +28,9 @@ export async function refreshSession() {
   if (!res.ok) return null;   // refused (probably a parallel request already used this refresh token): keep the cookies
   const d = await res.json().catch(() => null);
   if (!d || !d.access_token) return null;
-  const opt = { httpOnly: false, secure: true, path: '/', sameSite: 'Lax' };
+  // 60 days (6 Dec 2026): without an expiry these were session cookies, so closing the browser (the Claude app's browser, a phone's
+  // in-app browser) signed people out; each renewal moves the 60 days forward
+  const opt = { httpOnly: false, secure: true, path: '/', sameSite: 'Lax', expires: new Date(Date.now() + 60 * 864e5) };
   cookies.set({ name: JWT, value: d.access_token, ...opt });
   if (d.refresh_token) cookies.set({ name: REF, value: d.refresh_token, ...opt });
   return d.access_token;

@@ -944,7 +944,7 @@ function renderMic(){
 }
 
 let ID_LOADED=null;
-function loadIdentity(){return ID_LOADED||(ID_LOADED=new Promise(r=>{if(window.NFIdentity)return r();const s=document.createElement("script");s.src="/a/ielts/identity.js";s.onload=r;s.onerror=r;document.head.appendChild(s);}));}
+function loadIdentity(){return ID_LOADED||(ID_LOADED=new Promise(r=>{if(window.NFIdentity)return r();const s=document.createElement("script");s.src="/a/ielts/identity.js?v=20261206";s.onload=r;s.onerror=r;document.head.appendChild(s);}));}
 async function aiPost(body,retried){
   const h={"Content-Type":"application/json"},T=tgApp();if(T)h["x-tg-init"]=T.initData;
   const r=await fetch("/api/ielts/speak",{method:"POST",credentials:"same-origin",headers:h,body:JSON.stringify(body)});

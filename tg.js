@@ -11,7 +11,7 @@
   var raw = window.fetch.bind(window), busy = null;
   function lib() {
     if (window.NFIdentity) return Promise.resolve(window.NFIdentity);
-    return new Promise(function (ok) { var s = document.createElement('script'); s.src = '/a/ielts/identity.js'; s.onload = function () { ok(window.NFIdentity || null); }; s.onerror = function () { ok(null); }; (document.head || document.documentElement).appendChild(s); });
+    return new Promise(function (ok) { var s = document.createElement('script'); s.src = '/a/ielts/identity.js?v=20261206'; s.onload = function () { ok(window.NFIdentity || null); }; s.onerror = function () { ok(null); }; (document.head || document.documentElement).appendChild(s); });
   }
   function renew() {
     if (!busy) busy = lib().then(function (I) { if (!I || !I.refreshSession) return null; return Promise.resolve(I.getUser ? I.getUser() : null).catch(function () {}).then(function () { return I.refreshSession(); }); }).catch(function () { return null; }).then(function (r) { setTimeout(function () { busy = null; }, 3000); return r; });
