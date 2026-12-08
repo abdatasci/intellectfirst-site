@@ -1010,8 +1010,16 @@
   /* Director, 24 Nov 2026: a student's home starts with their own courses ("Students should not see all these on the
      first page of their app as it overwhelms them"). The other IF apps are listed at the bottom, small. */
   function myCoursesHTML() {
-    var cs = levelCourses() || myCourses(); if (!cs.length) return '';   // the same list as the Courses tab
-    return '<div class="sec"><h2>My courses</h2><a href="#/courses">' + esc(t('all')) + ' →</a></div><div class="grid">' + cs.slice(0, 6).map(courseCard).join('') + '</div>';
+    var cs = levelCourses() || myCourses(), tb = teensCards(); if (!cs.length && !tb) return '';   // the same list as the Courses tab
+    return '<div class="sec"><h2>My courses</h2><a href="#/courses">' + esc(t('all')) + ' →</a></div><div class="grid">' + tb + cs.slice(0, tb ? 5 : 6).map(courseCard).join('') + '</div>';
+  }
+  /* English for Teenagers B1–B2 / B2–C1 (director, 8 Dec 2026): the class book's lessons and slides live in IF Online Classroom,
+     its tests and words here — a student who chose it sees it in My courses. */
+  function teensCards() {
+    var T = { 'book:teens-b1': ['b-teens-b1', 'English for Teenagers B1–B2', 'B1', 'voc-tb1', 'teens-b1'], 'book:teens-b2': ['b-teens-b2', 'English for Teenagers B2–C1', 'B2', 'voc-tb2', 'teens-b2'] };
+    return mine().filter(function (k) { return T[k]; }).map(function (k) { var x = T[k];
+      return '<div class="card"><a href="/me/#/classroom/' + x[0] + '" style="text-decoration:none;color:inherit"><span class="ic">🧑‍🎓</span><h3>' + x[1] + '</h3><p>Your class book: every lesson with its slides, in IF Online Classroom.</p></a>' +
+        '<div class="meta"><span class="tag">' + x[2] + '</span><a class="tag" href="/me/#/classroom/' + x[0] + '">📖 Lessons</a><a class="tag" href="#/play/' + x[3] + '">🔤 Words</a><a class="tag" href="#/play/' + x[4] + '">📝 Tests</a></div></div>'; }).join('');
   }
   function step(n, x, label) {
     if (!x) return '';
@@ -1034,7 +1042,7 @@
     var full = fullView(), lc = (!APP || APP === 'ge') && !kidOnly() ? levelCourses() : null, list = lc || (APP ? appCourses() : full ? COURSES.filter(function (c) { return !c.daily && (f === 'all' || c.track === f); }) : myCourses());
     view().innerHTML = '<div class="page-h"><div><p class="h-eyebrow">' + esc(t('courses')) + '</p><h1>Real English courses</h1><p>Each unit: new words, the grammar, a reading with photos, and a unit check. Finish a level to unlock the next one.</p></div></div>' +
       (APP ? (ME && ME.student ? '<div class="goalbar">🎚 <span>Level: <b>' + esc(myLevel() || '—') + '</b></span><a href="#/level">Change level & materials</a></div>' : '') : full && !lc ? '<div class="chips">' + CTRACK.map(function (x) { return '<button class="chip' + (x[0] === f ? ' on' : '') + '" data-f="' + x[0] + '">' + esc(x[1]) + '</button>'; }).join('') + '</div>' : goalBar()) +
-      '<div class="grid">' + list.map(courseCard).join('') + '</div>' ;
+      '<div class="grid">' + teensCards() + list.map(courseCard).join('') + '</div>' ;
     $$('[data-f]').forEach(function (b) { b.onclick = function () { vCourses(b.dataset.f); }; });
   }
   /* A level course outside this student's level. Class students see their own level only (class-access.js gives the keys);
