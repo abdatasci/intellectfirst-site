@@ -1343,10 +1343,10 @@
     // a teacher presenting from a class's pinned book: the lesson is ticked as done for that class
     if (d && staff() && cls) api('classroom/deck', { method: 'POST', body: { class: cls, deck: d.id, book: d.book } }).then(function () { var b = $('#ptaught'); if (b) b.hidden = false; }).catch(function () {});
     if (!d) { view.innerHTML = '<div class="empty" style="margin-top:30px">This lesson was not found. <a href="#/classroom">Back</a></div>'; return; }
-    var key = null; try { key = d.plain ? null : await contentKey(d.k); } catch (e) { key = null; }   // plain: IF's own AI-written slides are not encrypted
-    if (!key && !d.plain && !staff()) { view.innerHTML = '<div class="row" style="margin-top:18px"><a class="btn ghost sm" href="#/classroom">← IF Online Classroom</a></div><div class="empty" style="margin-top:20px">These slides are not open yet. Please tell your teacher.</div>'; return; }
-    if (!key && !d.plain && d.k) { view.innerHTML = '<div class="row" style="margin-top:18px"><a class="btn ghost sm" href="#/classroom">← IF Online Classroom</a></div><div class="empty" style="margin-top:20px">These slides need their key in Netlify (' + esc(d.k === 'bk' ? 'BOOKS' : d.k.toUpperCase()) + '_KEY). Please tell the director.</div>'; return; }
-    if (!key && !d.plain) {
+    var key = null; try { key = (d.plain || d.store) ? null : await contentKey(d.k); } catch (e) { key = null; }   // plain: IF's own AI-written slides are not encrypted
+    if (!key && !d.plain && !d.store && !staff()) { view.innerHTML = '<div class="row" style="margin-top:18px"><a class="btn ghost sm" href="#/classroom">← IF Online Classroom</a></div><div class="empty" style="margin-top:20px">These slides are not open yet. Please tell your teacher.</div>'; return; }
+    if (!key && !d.plain && !d.store && d.k) { view.innerHTML = '<div class="row" style="margin-top:18px"><a class="btn ghost sm" href="#/classroom">← IF Online Classroom</a></div><div class="empty" style="margin-top:20px">These slides need their key in Netlify (' + esc(d.k === 'bk' ? 'BOOKS' : d.k.toUpperCase()) + '_KEY). Please tell the director.</div>'; return; }
+    if (!key && !d.plain && !d.store) {
       view.innerHTML = '<div class="row" style="margin-top:18px"><a class="btn ghost sm" href="#/classroom">← IF Online Classroom</a></div>' + unlockBox();
       $('#uf').onsubmit = async function (ev) { ev.preventDefault(); try { await api('materials/unlock', { method: 'POST', body: { code: $('#uc').value } }); CKEYS = {}; toast('Slides unlocked'); vPresent(id); } catch (e) { err(ev.target, 'That code did not work.'); } };
       return;
@@ -1570,7 +1570,7 @@
     function audPlay(a) {
       var pst = $('#pst'); if (!pst) return;
       if (!AU) { AU = document.createElement('div'); AU.className = 'paud'; pst.appendChild(AU); }
-      AU.innerHTML = '<span>🎧 Track ' + esc(a.t) + '</span><audio controls autoplay src="/api/school/media/' + esc(a.f) + '"></audio><button aria-label="Close">×</button>';
+      AU.innerHTML = '<span>🎧 Track ' + esc(a.t) + '</span><audio controls autoplay src="/api/school/media/' + esc(a.f) + '?v=' + esc(d.v) + '"></audio><button aria-label="Close">×</button>';
       AU.hidden = false; AU.querySelector('button').onclick = function (ev) { ev.stopPropagation(); AU.querySelector('audio').pause(); AU.hidden = true; };
       AU.onclick = function (ev) { ev.stopPropagation(); };
     }
@@ -1959,8 +1959,8 @@
     // slides
     async function open(id, n, k) {
       var d = idx.decks.filter(function (x) { return x.id === id; })[0]; if (!d) return;
-      var key = null; try { key = d.plain ? null : await contentKey(d.k); } catch (e) {}
-      if (!d.plain && !key) { $('#rslides').innerHTML = '<div class="empty" style="padding:40px 10px">' + (teach ? 'Unlock the lesson slides once in <a href="#/present/' + d.id + '">IF Online Classroom</a>, then come back.' : 'These slides are not open yet. Please tell your teacher.') + '</div>'; return; }
+      var key = null; try { key = (d.plain || d.store) ? null : await contentKey(d.k); } catch (e) {}
+      if (!d.plain && !d.store && !key) { $('#rslides').innerHTML = '<div class="empty" style="padding:40px 10px">' + (teach ? 'Unlock the lesson slides once in <a href="#/present/' + d.id + '">IF Online Classroom</a>, then come back.' : 'These slides are not open yet. Please tell your teacher.') + '</div>'; return; }
       if (R.deck) R.deck.stop();
       R.id = id; $('#rslides').innerHTML = stageHtml(d);
       if (!teach) { var st = $('#rstate'); if (st) st.textContent = d.unit + ' · ' + d.title; }
