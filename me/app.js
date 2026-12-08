@@ -149,6 +149,26 @@
       modePicker(p.studyMode || '', 'mdbox') + '<div class="row" style="margin-top:10px"><button class="btn" id="mdsave" style="width:auto">Save</button></div></div>';
   }
   function wireMode() { var b = $('#mdsave'); if (b) b.onclick = async function () { var v = modeValue('mdbox'); if (!v) return toast('Choose online, offline or both.'); b.disabled = true; try { await api('profile', { method: 'PUT', body: { studyMode: v } }); await loadMe(); toast('Saved'); } catch (e) { toast('Could not save. Please try again.'); } b.disabled = false; }; }
+  /* My courses (director, 8 Dec 2026): the student's courses as 3D books they click to open — the class book (slides in
+     IF Online Classroom) and every course they chose (IF App). */
+  function myCoursesBox(p, classes) {
+    var out = [], seen = {}, add = function (key, title, sub, href, g) { if (seen[key]) return; seen[key] = 1; out.push('<a class="mycrs" href="' + href + '"><div class="cover3d g' + g + '"><i></i><b>' + esc(title) + '</b><small>' + esc(sub) + '</small></div><span>Open →</span></a>'); };
+    (classes || []).forEach(function (c) {
+      var bk = c.bookId || c.deckBook; if (!bk) return; var b = bookOf(bk);
+      add(bk, b ? b.title.replace(/\s*\(.*\)$/, '') : c.label, 'My class', '#/classroom/' + encodeURIComponent(bk), /^b-ef-/.test(bk) ? 1 : /^b-(teens|gold|flyers|yl|ff)/.test(bk) ? 2 : /^b-(ket|pet|ielts)$/.test(bk) ? 3 : 0);
+    });
+    (p.study || []).forEach(function (k) {
+      var nm = STUDY_NAME[k] || k, m;
+      if ((m = /^ge:(\w+)$/.exec(k))) add(k, nm, 'IF App · course', '/app/general/#/course/ge-' + (m[1] === 'A0' ? 'a1' : m[1].toLowerCase()), 0);
+      else if ((m = /^book:(ef-\w+)$/.exec(k))) add('b-' + m[1], nm, 'IF App · English File', '/app/general/#/course/' + m[1], 1);
+      else if ((m = /^book:(teens-b[12])$/.exec(k))) add('b-' + m[1], nm, 'Lessons and slides', '#/classroom/b-' + m[1], 2);
+      else if (/^be:/.test(k)) add(k, nm, 'IF App · Business', '/app/business/', 4);
+      else if (k === 'ielts') add(k, 'IELTS', 'IF App · Exam', '/app/ielts/', 3);
+      else add(k, nm, 'IF App', '/app/', 5);
+    });
+    return '<div class="box wide2"><h3>My courses</h3>' + (out.length ? '<p class="small" style="margin:0 0 12px">Tap a course to open it.</p><div class="mycourses">' + out.join('') + '</div>'
+      : '<p class="small">Choose your courses below and they will appear here.</p>') + '</div>';
+  }
   function goalBox(p) {
     var st = p.study || [];
     return '<div class="box"><h3>' + (p.track === 'parent' ? 'My child\'s courses' + (p.child ? ': ' + esc(p.child) : '') : 'My courses and levels') + '</h3><p class="small" style="margin:0 0 8px">Choose one or more. Change them any time — IF App shows lessons, words, games and tests for what you choose.</p>' +
@@ -718,7 +738,7 @@
     h += '<div id="tgband"></div>';
     h += '<section class="section cols">';
     if (r === 'student' || r === 'guest') {
-      h += modeBox(p) + goalBox(p);
+      h += myCoursesBox(p, ME.classes) + modeBox(p) + goalBox(p);
       h += '<div class="box"><h3>Online lessons</h3><p class="small" style="margin-bottom:12px">' + (p.teacherChoice ? 'You chose <b>' + esc(p.teacherChoice.name) + '</b> on ' + esc(String(p.teacherChoice.at).slice(8, 10) + '.' + String(p.teacherChoice.at).slice(5, 7)) + '. IF Academy will contact you to set up your first lesson.' : 'Study with IF Academy online: see our teachers\' profiles and choose who you would like to work with.') + '</p><a class="btn sm" href="#/teachers">' + (p.teacherChoice ? 'See teachers' : 'Choose a teacher') + '</a></div>';
       h += articleBox(p);
       h += '<div class="box"><h3>' + (p.track === 'parent' ? 'My child\'s study report' : 'My study report') + '</h3><p class="small" style="margin-bottom:12px">Time in the IF App, what was finished and progress by course. IF Academy and your teachers can see this report too, and the school can share it with your parents. <a href="/privacy/">Privacy</a></p><a class="btn sm" href="#/activity/me">Open the report</a></div>';
