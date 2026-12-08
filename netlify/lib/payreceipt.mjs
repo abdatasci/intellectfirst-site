@@ -154,7 +154,8 @@ export async function makePdf(r) {
   T('PERIOD  ·  ПЕРИОД', M + 210, y + 2, sansB, 6.8, rgb(1, 1, 1));
   T('AMOUNT  ·  СУММА', W - M - 8, y + 2, sansB, 6.8, rgb(1, 1, 1), { align: 'right' });
   y -= 24;
-  T('Tuition fee', M + 8, y, serif, 10, INK); T('Оплата обучения', M + 8, y - 11, serifI, 7.6, SOFT);
+  const ln = +r.lessons || 0, ruL = n => n % 10 === 1 && n % 100 !== 11 ? 'занятие' : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? 'занятия' : 'занятий';
+  T(ln ? `Tuition fee · ${ln} lesson${ln === 1 ? '' : 's'}` : 'Tuition fee', M + 8, y, serif, 10, INK); T(ln ? `Оплата обучения · ${ln} ${ruL(ln)}` : 'Оплата обучения', M + 8, y - 11, serifI, 7.6, SOFT);
   T(monthName(r.month, 'en'), M + 210, y, serif, 10, INK); T(monthName(r.month, 'ru'), M + 210, y - 11, serifI, 7.6, SOFT);
   T(tenge(r.amount), W - M - 8, y, serifB, 10.5, INK, { align: 'right' });
   y -= 22; pg.drawRectangle({ x: M, y, width: W - 2 * M, height: 0.7, color: LINE });
@@ -174,7 +175,7 @@ export async function makePdf(r) {
   pg.drawRectangle({ x: R0 - 8, y: y - 66, width: W - M - R0 + 8, height: 84, color: rgb(1, 1, 1), borderColor: LINE, borderWidth: 0.7 });
   T(monthName(r.month, 'en').toUpperCase(), R0, y + 6, sansB, 6.6, GOLD);
   const rr = (yy, k, v, b) => { T(k, R0, yy, sans, 7.2, SOFT); T(v, W - M - 6, yy, b ? sansB : sans, 7.6, b ? NAVY : INK, { align: 'right' }); };
-  rr(y - 9, 'Monthly fee', tenge(r.fee)); if (+r.disc) rr(y - 22, 'Discount', '− ' + tenge(r.disc));
+  rr(y - 9, ln ? `Fee (${ln} lessons)` : 'Monthly fee', tenge(r.fee)); if (+r.disc) rr(y - 22, 'Discount', '− ' + tenge(r.disc));
   rr(y - (+r.disc ? 35 : 22), 'Paid to date', tenge(r.paidTotal));
   pg.drawRectangle({ x: R0, y: y - 46, width: W - M - R0 - 6, height: 0.6, color: LINE });
   rr(y - 58, 'Balance due', bal ? tenge(bal) : '0 ₸', true);
@@ -253,6 +254,7 @@ export async function settle(sid, month, opt = {}) {
     if (paid > cov) {
       const d = await details(sid, month, P), no = await nextNo();
       const rec = { no, sid, month, amount: paid - cov, method: row.m || '', payDate: row.d || today(), date: today(), name: d.name, at: new Date().toISOString(), by: opt.by || '' };
+      if (+row.lessons) rec.lessons = +row.lessons;
       const bytes = await makePdf({ ...rec, group: d.group, fee: +row.due || 0, disc: +row.disc || 0, paidTotal: paid });
       await R().set('pdf/' + no, bytes, { metadata: { type: 'application/pdf' } });
       L.push(rec); await saveList(L);
@@ -271,6 +273,25 @@ export async function settle(sid, month, opt = {}) {
   } catch (e) { console.error('receipt settle', sid, month, e.message); out.error = e.message; }
   finally { await unlock(key); }
   return out;
+}
+
+/** The director's correction: cancel the month's receipts for this student and issue ONE receipt for everything paid that month
+ *  (e.g. two part payments → one receipt "48 750 ₸ for 6 lessons"). The student gets the new PDF; the old numbers are cancelled. */
+export async function reissue(sid, month, opt = {}) {
+  const key = sid + '~' + month; if (!(await lock(key))) return { error: 'busy' };
+  try {
+    const P = await coll('payments'), B = await base(P), L = await listAll(), row = ((P[month] || {}).rows || {})[sid], paid = +(row?.paid) || 0;
+    if (!paid) return { error: 'nothing paid' };
+    const old = L.filter(x => x.sid === sid && x.month === month && !x.void), d = await details(sid, month, P), no = await nextNo();
+    old.forEach(x => { x.void = new Date().toISOString(); x.replacedBy = no; });
+    if ((B[month] || {})[sid]) { delete B[month][sid]; await S().setJSON('rcpt/base', B); }
+    const rec = { no, sid, month, amount: paid, method: row.m || '', payDate: row.d || today(), date: today(), name: d.name, at: new Date().toISOString(), by: opt.by || 'Director', replaces: old.map(x => x.no), ...(+row.lessons ? { lessons: +row.lessons } : {}) };
+    const bytes = await makePdf({ ...rec, group: d.group, fee: +row.due || 0, disc: +row.disc || 0, paidTotal: paid });
+    await R().set('pdf/' + no, bytes, { metadata: { type: 'application/pdf' } });
+    L.push(rec); await saveList(L);
+    rec.sent = await deliver(rec, bytes, opt); await saveList(L.map(x => x.no === no ? rec : x));
+    return { ok: true, issued: rec, voided: old.map(x => x.no) };
+  } catch (e) { return { error: e.message }; } finally { await unlock(key); }
 }
 
 /** Every 15 minutes: payments typed on the website (or anywhere else) in the last, this and next month. */

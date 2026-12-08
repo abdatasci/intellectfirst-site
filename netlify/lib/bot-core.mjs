@@ -142,7 +142,7 @@ const mkLesson = (c, date, start, end, key, extra) => {
     stays with movedTo: {date, start, end} (the calendar shows both; reminders skip them). */
 // A class that started later than the timetable says: its timetable lessons before the first lesson do not exist.
 // Normally set as "First lesson" on the class (Admin → Classes); these are the dates already known.
-const FIRST_LESSON = { 'A2 Teen B': '2026-11-17' };
+const FIRST_LESSON = { 'A2 Teen B': '2026-11-17', 'B1-Teen B-Morning': '2026-11-17' };
 export const firstLesson = c => c.startDate || FIRST_LESSON[c.label] || '';
 // A rolling timetable (e.g. a teacher who works shifts): cycle = { from:'YYYY-MM-DD', on:2, off:2, start:'15:00', end:'16:00', until? }
 // → lessons on the first `on` days of every (on + off)-day cycle, counted from `from`. One-off changes still use move / cancel.

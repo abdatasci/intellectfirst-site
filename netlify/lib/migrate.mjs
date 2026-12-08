@@ -389,7 +389,78 @@ async function addDeductions(list) {
   await W.setJSON('paydeduct', X);
   return lines;
 }
-const MIGRATIONS = [['deduct-2026-11-22', () => addDeductions(DEDUCT_2026_11_22)], ['deduct-2026-11-22b', () => fixDeduction(DEDUCT_FIX_2026_11_22)], ['extra-2026-11-22', () => addExtra(EXTRA_2026_11_22)], ['timetable-2026-11-14', () => applyTimetable(TT_2026_11_14)], ['timetable-2026-11-14-pending', () => applyPending(PENDING_2026_11_14), true], ['private-2026-11-15', () => grantPrivate(PRIVATE_2026_11_15)], ['schedule-2026-11-15', schedule20261115], ['ontime-2026-11-15', onTime20261115], ['teacher-phones-2026-11-15', teacherPhones], ['cover-2026-11-16', cover20261116], ['smm-2026-11-16', smm20261116], ['aitach-record-2026-11-16', () => recordLessons(AITACH_REC)], ['alina-record-2026-11-17', () => recordByTime(ALINA_REC)], ['olya-record-2026-11-17', () => recordByStudent(OLYA_REC, OLYA_FP)], ['fixed-pay-2026-11-17', fixedPay], ['manager-starters-2026-11-22', managerStarters]];
+/* Director, 8 Dec 2026: the group "A2 Teen B" moves up to English for Teenagers B1–B2 (13–15) and is now called
+   "B1-Teen B-Morning". Renames the IF Admin group and its website class (students follow the class name), sets the class
+   book, and keeps its first-lesson date. Waits (returns null) until the group is found. */
+async function moveA2TeenB() {
+  const key = t => String(t || '').toLowerCase().replace(/[^a-z0-9]/g, ''), NEW = 'B1-Teen B-Morning', BOOK = 'b-teens-b1';
+  const W = S(), groups = (await A().get('c/groups', { type: 'json' })) || {}, classes = (await W.get('classes', { type: 'json' })) || [];
+  const gid = Object.keys(groups).find(g => key(groups[g].n) === 'a2teenb' || key((classes.find(c => c.id === 'c-' + g) || {}).label) === 'a2teenb');
+  const cls = gid ? classes.find(c => c.id === 'c-' + gid) : classes.find(c => key(c.label) === 'a2teenb');
+  if (!gid && !cls) return null;
+  const lines = [];
+  if (gid && groups[gid].n !== NEW) {
+    groups[gid].n = NEW; await A().setJSON('c/groups', groups);
+    const st = (await A().get('stamp', { type: 'json' })) || {}; st.groups = Date.now(); await A().setJSON('stamp', st);
+    lines.push('IF Admin group ' + gid + ' renamed');
+  }
+  if (cls) {
+    if (!cls.startDate) cls.startDate = '2026-11-17';
+    Object.assign(cls, { label: NEW, bookId: BOOK, deckBook: BOOK });
+    await W.setJSON('classes', classes); lines.push('website class ' + cls.id + ': renamed, book ' + BOOK);
+  }
+  return lines;
+}
+/* Director, 8 Dec 2026: he taught his lessons of 2–8 Dec on time and only forgot to clock in. His lessons in those days
+   (up to now) that show no clock-in or a late one are marked on time; marked cancellations and no-shows stay. The list
+   of corrected lessons goes to the activity feed. */
+async function directorOnTime20261208() {
+  const W = S(), classes = (await W.get('classes', { type: 'json' })) || [], CH = await loadChanges(), now = Date.now(), fixed = [];
+  const who = { uid: 'director', name: 'Abdoulie Manneh' };
+  for (let d = 2; d <= 8; d++) {
+    const date = '2026-12-' + String(d).padStart(2, '0'), month = date.slice(0, 7);
+    const L = (await W.get('lessonlog/' + month, { type: 'json' })) || {};
+    for (const l of lessonsOn(classes, date, CH)) {
+      if (l.teacherId !== 't-abdoulie' || l.cancelled || l.movedTo || new Date(l.at).getTime() > now) continue;
+      const e = L[l.key];
+      if (e && (e.cancelled || e.noShow || (e.checkIn && !(e.lateMin > 2)))) continue;
+      await correct(l, { set: 'on', note: 'Taught on time; forgot to clock in (director, 8 Dec)' }, who);
+      fixed.push(`${date.slice(8)}.12 ${l.start} ${l.label}`);
+    }
+  }
+  if (fixed.length) { const { activity } = await import('./activity.mjs'); await activity('✅ Clock-ins corrected (taught on time, forgot to clock in): ' + fixed.join('; ')); }
+  return fixed.length ? fixed : ['no change'];
+}
+/* Director, 8 Dec 2026: the B1 teen groups (B1-Teen A, B1 Teen-C, B1 Teen-D) study English File Intermediate (B1),
+   not English for Teenagers B1–B2 (only B1-Teen B-Morning uses that). Sets their class book; the deck set follows. */
+async function b1TeensEF20261208() {
+  const key = t => String(t || '').toLowerCase().replace(/[^a-z0-9]/g, ''), WANT = new Set(['b1teena', 'b1teenc', 'b1teend']);
+  const W = S(), classes = (await W.get('classes', { type: 'json' })) || [], lines = [];
+  for (const c of classes) {
+    if (!WANT.has(key(c.label)) || c.bookId === 'b-ef-b1') continue;
+    const was = c.bookId || '(none)'; c.bookId = 'b-ef-b1';
+    if (!c.deckBook || c.deckBook === was) c.deckBook = 'b-ef-b1';
+    lines.push(`${c.id}: book ${was} → b-ef-b1`);
+  }
+  if (lines.length) await W.setJSON('classes', classes);
+  return lines.length ? lines : ['no change'];
+}
+/* Director, 8 Dec 2026 (rule): every B1 group uses English File Intermediate (5th edition), except B1-Teen B-Morning
+   (English for Teens 13–15). Any open class whose name starts with "B1" (not B1-B2 groups, not closed ones) gets book b-ef-b1. */
+async function b1AllEF20261208() {
+  const key = t => String(t || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  const W = S(), classes = (await W.get('classes', { type: 'json' })) || [], lines = [];
+  for (const c of classes) {
+    const k = key(c.label);
+    if (!/^b1/.test(k) || /^b1b2/.test(k) || k === 'b1teenbmorning' || /closed/i.test(c.label || '') || c.closed || c.endDate || c.bookId === 'b-ef-b1') continue;
+    const was = c.bookId || '(none)'; c.bookId = 'b-ef-b1';
+    if (!c.deckBook || c.deckBook === was) c.deckBook = 'b-ef-b1';
+    lines.push(`${c.id}: book ${was} → b-ef-b1`);
+  }
+  if (lines.length) await W.setJSON('classes', classes);
+  return lines.length ? lines : ['no change'];
+}
+const MIGRATIONS = [['b1-all-ef-2026-12-08', () => b1AllEF20261208()], ['b1-teens-ef-2026-12-08', () => b1TeensEF20261208()], ['director-ontime-2026-12-08', () => directorOnTime20261208()], ['b1-teen-b-morning-2026-12-08', () => moveA2TeenB()], ['deduct-2026-11-22', () => addDeductions(DEDUCT_2026_11_22)], ['deduct-2026-11-22b', () => fixDeduction(DEDUCT_FIX_2026_11_22)], ['extra-2026-11-22', () => addExtra(EXTRA_2026_11_22)], ['timetable-2026-11-14', () => applyTimetable(TT_2026_11_14)], ['timetable-2026-11-14-pending', () => applyPending(PENDING_2026_11_14), true], ['private-2026-11-15', () => grantPrivate(PRIVATE_2026_11_15)], ['schedule-2026-11-15', schedule20261115], ['ontime-2026-11-15', onTime20261115], ['teacher-phones-2026-11-15', teacherPhones], ['cover-2026-11-16', cover20261116], ['smm-2026-11-16', smm20261116], ['aitach-record-2026-11-16', () => recordLessons(AITACH_REC)], ['alina-record-2026-11-17', () => recordByTime(ALINA_REC)], ['olya-record-2026-11-17', () => recordByStudent(OLYA_REC, OLYA_FP)], ['fixed-pay-2026-11-17', fixedPay], ['manager-starters-2026-11-22', managerStarters]];
 let running = null;
 /** Run any migration that has not run yet. Safe to call on every request (cached per instance). */
 let checkedAt = 0;

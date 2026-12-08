@@ -194,7 +194,7 @@
    "schedule": "Mon–Wed 16:50",
    "kind": "group",
    "teacherId": "t-abdoulie",
-   "bookId": "b-teens-b1",
+   "bookId": "b-ef-b1",
    "room": "Business Lab"
   },
   {
@@ -203,7 +203,7 @@
    "schedule": "Mon–Fri",
    "kind": "group",
    "teacherId": "t-abdoulie",
-   "bookId": "b-teens-b1",
+   "bookId": "b-ef-b1",
    "room": "Business Lab"
   },
   {
@@ -212,7 +212,7 @@
    "schedule": "Tue–Thu 18:00",
    "kind": "group",
    "teacherId": "t-abdoulie",
-   "bookId": "b-teens-b1",
+   "bookId": "b-ef-b1",
    "room": "Business Lab"
   },
   {

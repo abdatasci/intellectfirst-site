@@ -127,6 +127,10 @@ export default async (req) => {
         if (!b || typeof b !== 'object' || !/^[A-Za-z0-9_-]{2,60}$/.test(b.id || '') || list.some(x => x.id === b.id)) return fail(400, 'bad');
         list.push(b); await st.setJSON(sd[1], list); return json({ ok: true, record: b });
       }
+      if (method === 'DELETE' && sd[2] && sd[1] === 'students') {   // the director removes someone who was never an IF student
+        const i = list.findIndex(x => x.id === sd[2]); if (i < 0) return fail(404, 'record');
+        list.splice(i, 1); await st.setJSON(sd[1], list); return json({ ok: true });
+      }
       if (method === 'PATCH' && sd[2]) {
         const b = await req.json().catch(() => null), r = list.find(x => x.id === sd[2]);
         if (!r || !b || typeof b !== 'object' || Array.isArray(b)) return fail(400, 'bad');
@@ -340,6 +344,10 @@ export default async (req) => {
       if (!months.length) return fail(400, 'months');
       const { backfill } = await import('../lib/payreceipt.mjs');
       return json(await backfill(months, { max: Math.max(1, Math.min(15, +b.max || 8)), dry: !!b.dry, sids: Array.isArray(b.sids) ? b.sids : null }));
+    }
+    if (path === 'receipt/reissue' && method === 'POST') {   // {sid, month}: one receipt for everything paid that month (old ones cancelled)
+      const b = await req.json().catch(() => ({})); if (!/^[\w-]+$/.test(String(b.sid || '')) || !/^\d{4}-\d{2}$/.test(String(b.month || ''))) return fail(400, 'bad');
+      const { reissue } = await import('../lib/payreceipt.mjs'); return json(await reissue(b.sid, b.month));
     }
     if (path === 'receipt/resend' && method === 'POST') {   // {sid, month, waOnly?}: the latest receipt of that month, again
       const b = await req.json().catch(() => ({})); if (!/^[\w-]+$/.test(b.sid || '') || !/^\d{4}-\d{2}$/.test(b.month || '')) return fail(400, 'bad');
