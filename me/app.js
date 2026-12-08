@@ -1713,8 +1713,18 @@
         R.vstarted = true;
         await loadJs('https://8x8.vc/' + L.video.appId + '/external_api.js');
         R.jitsi = new JitsiMeetExternalAPI(L.video.domain, { roomName: L.video.room, jwt: L.video.jwt, parentNode: $('#jaas'), width: '100%', height: '100%',
-          configOverwrite: { prejoinConfig: { enabled: false }, prejoinPageEnabled: false, tileView: { numberOfVisibleTiles: 9 }, disableTileEnlargement: true, disableResponsiveTiles: false, disableSelfViewSettings: false, disableDeepLinking: true, startWithAudioMuted: false, startWithVideoMuted: false, toolbarButtons: ['microphone', 'camera', 'desktop', 'settings', 'hangup'], hideConferenceSubject: true, hideConferenceTimer: true, hideParticipantsStats: true, disableReactions: true, notifications: [], disableSelfViewSettings: true, toolbarConfig: { initialTimeout: 2500, timeout: 2500 } }, interfaceConfigOverwrite: { FILM_STRIP_MAX_HEIGHT: 90, SHOW_JITSI_WATERMARK: false, SHOW_WATERMARK_FOR_GUESTS: false, SHOW_BRAND_WATERMARK: false, DISABLE_JOIN_LEAVE_NOTIFICATIONS: true },
+          configOverwrite: { prejoinConfig: { enabled: false },
+            /* clearer sound (director, 8 Dec 2026): the browser's echo cancelling, noise removal, level control and low-hum filter stay on,
+               lost sound packets are sent twice (Opus RED: less robotic or broken speech on weak connections), mono voice at a steady
+               bit rate, a warning when a microphone only picks up noise. AI noise removal stays off: on top of the browser's own it made voices shake (8 Dec) */
+            disableAP: false, disableAEC: false, disableNS: false, disableAGC: false, disableHPF: false, enableOpusRed: true, enableNoisyMicDetection: true,
+            audioQuality: { stereo: false, opusMaxAverageBitrate: 40000, enableOpusDtx: false },
+            /* voices shaking on both ends (8 Dec): video was taking the bandwidth the voice needs. Cameras now send at most 360p
+               (about 0.5 Mbps instead of up to 2.5), only the 4 most recent speakers' videos are received */
+            resolution: 360, constraints: { video: { height: { ideal: 360, max: 360 }, width: { ideal: 640, max: 640 }, frameRate: { max: 20 } } },
+            videoQuality: { maxBitratesVideo: { low: 150000, standard: 450000, high: 600000 } }, channelLastN: 4, enableLayerSuspension: true, prejoinPageEnabled: false, tileView: { numberOfVisibleTiles: 9 }, disableTileEnlargement: true, disableResponsiveTiles: false, disableSelfViewSettings: false, disableDeepLinking: true, startWithAudioMuted: false, startWithVideoMuted: false, toolbarButtons: ['microphone', 'camera', 'desktop', 'settings', 'hangup'], hideConferenceSubject: true, hideConferenceTimer: true, hideParticipantsStats: true, disableReactions: true, notifications: [], disableSelfViewSettings: true, toolbarConfig: { initialTimeout: 2500, timeout: 2500 } }, interfaceConfigOverwrite: { FILM_STRIP_MAX_HEIGHT: 90, SHOW_JITSI_WATERMARK: false, SHOW_WATERMARK_FOR_GUESTS: false, SHOW_BRAND_WATERMARK: false, DISABLE_JOIN_LEAVE_NOTIFICATIONS: true },
           userInfo: { displayName: (ME.profile && ME.profile.name) || '' } });
+        R.jitsi.addListener('videoConferenceJoined', function () { try { R.jitsi.executeCommand('setNoiseSuppressionEnabled', { enabled: false }); } catch (e) {} });   // the call remembers this per device: make sure it is off again after the 8 Dec test
         R.jitsi.addListener('videoConferenceJoined', function () { vst('connected'); tiles(); if (teach) try { R.jitsi.executeCommand('toggleLobby', false); } catch (e) {} });
         // both of you side by side (tile view), also when someone joins later
         function tiles() { try { R.jitsi.executeCommand('setTileView', true); } catch (e) {} }
