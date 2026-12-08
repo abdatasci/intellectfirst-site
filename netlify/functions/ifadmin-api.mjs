@@ -345,6 +345,10 @@ export default async (req) => {
       const { backfill } = await import('../lib/payreceipt.mjs');
       return json(await backfill(months, { max: Math.max(1, Math.min(15, +b.max || 8)), dry: !!b.dry, sids: Array.isArray(b.sids) ? b.sids : null }));
     }
+    if (path === 'receipt/reissue' && method === 'POST') {   // {sid, month}: one receipt for everything paid that month (old ones cancelled)
+      const b = await req.json().catch(() => ({})); if (!/^[\w-]+$/.test(String(b.sid || '')) || !/^\d{4}-\d{2}$/.test(String(b.month || ''))) return fail(400, 'bad');
+      const { reissue } = await import('../lib/payreceipt.mjs'); return json(await reissue(b.sid, b.month));
+    }
     if (path === 'receipt/resend' && method === 'POST') {   // {sid, month, waOnly?}: the latest receipt of that month, again
       const b = await req.json().catch(() => ({})); if (!/^[\w-]+$/.test(b.sid || '') || !/^\d{4}-\d{2}$/.test(b.month || '')) return fail(400, 'bad');
       const { resendFor } = await import('../lib/payreceipt.mjs'); return json(await resendFor(b.sid, b.month, b.waOnly));
