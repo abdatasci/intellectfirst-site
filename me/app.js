@@ -151,12 +151,18 @@
   function wireMode() { var b = $('#mdsave'); if (b) b.onclick = async function () { var v = modeValue('mdbox'); if (!v) return toast('Choose online, offline or both.'); b.disabled = true; try { await api('profile', { method: 'PUT', body: { studyMode: v } }); await loadMe(); toast('Saved'); } catch (e) { toast('Could not save. Please try again.'); } b.disabled = false; }; }
   /* My courses (director, 8 Dec 2026): the student's courses as 3D books they click to open — the class book (slides in
      IF Online Classroom) and every course they chose (IF App). */
+  /* Extra books for a class beside its own (director, 8 Dec 2026: A2 Teen B also studies English for Teenagers B1–B2,
+     13–15). Matched on the class name without spaces or dashes, so "A2 Teen B" and "A2-Teen B" both count. */
+  var CLASS_EXTRA_BOOKS = { a2teenb: ['b-teens-b1'] };
+  var EXTRA_TITLE = { 'b-teens-b1': 'English for Teenagers B1–B2 (13–15)' };
+  function classExtraBooks(c) { return CLASS_EXTRA_BOOKS[String((c && c.label) || '').toLowerCase().replace(/[^a-z0-9]/g, '')] || []; }
   function myCoursesBox(p, classes) {
     var out = [], seen = {}, add = function (key, title, sub, href, g) { if (seen[key]) return; seen[key] = 1; out.push('<a class="mycrs" href="' + href + '"><div class="cover3d g' + g + '"><i></i><b>' + esc(title) + '</b><small>' + esc(sub) + '</small></div><span>Open →</span></a>'); };
     (classes || []).forEach(function (c) {
       var bk = c.bookId || c.deckBook; if (!bk) return; var b = bookOf(bk);
       add(bk, b ? b.title.replace(/\s*\(.*\)$/, '') : c.label, 'My class', '#/classroom/' + encodeURIComponent(bk), /^b-ef-/.test(bk) ? 1 : /^b-(teens|gold|flyers|yl|ff)/.test(bk) ? 2 : /^b-(ket|pet|ielts)$/.test(bk) ? 3 : 0);
     });
+    (classes || []).forEach(function (c) { classExtraBooks(c).forEach(function (bk) { var b = bookOf(bk); add(bk, EXTRA_TITLE[bk] || (b ? b.title : bk), 'My class', '#/classroom/' + encodeURIComponent(bk), 2); }); });
     (p.study || []).forEach(function (k) {
       var nm = STUDY_NAME[k] || k, m;
       if ((m = /^ge:(\w+)$/.exec(k))) add(k, nm, 'IF App · course', '/app/general/#/course/ge-' + (m[1] === 'A0' ? 'a1' : m[1].toLowerCase()), 0);
@@ -1202,7 +1208,7 @@
     });
     /* 6 Dec 2026: the books the student's classes use (the teacher's choice: deckBook, then bookId) always open, so a
        lesson listed under "Your course" never says "belongs to another course" (C1 Teen saw that for English File Advanced) */
-    ((ME && ME.classes) || []).forEach(function (c) { [c.deckBook, c.bookId].forEach(function (b) { if (b && out.indexOf(b) < 0) out.push(b); }); });
+    ((ME && ME.classes) || []).forEach(function (c) { [c.deckBook, c.bookId].concat(classExtraBooks(c)).forEach(function (b) { if (b && out.indexOf(b) < 0) out.push(b); }); });
     return out;
   }
   async function vClassroom(tab) {
