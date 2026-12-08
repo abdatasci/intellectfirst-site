@@ -427,6 +427,19 @@ export default async (req) => {
     const { verifyPage } = await import('../lib/payreceipt.mjs');
     return new Response(await verifyPage(decodeURIComponent(path.slice(5)), url.searchParams.get('k') || ''), { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' } });
   }
+  // private media store (director, 8 Dec 2026): book pages and book audio for IF Classroom live in Netlify Blobs, never in
+  // the public repository. Upload: PUT /api/school/media-up/<path> with the x-media-token header (MEDIA_UPLOAD_TOKEN, a
+  // Netlify environment variable). Reading: GET /api/school/media/<path>, for the people who may open lesson materials.
+  if (path.startsWith('media-up/') && method === 'PUT') {
+    const tok = (globalThis.Netlify?.env?.get('MEDIA_UPLOAD_TOKEN')) || process.env.MEDIA_UPLOAD_TOKEN || '';
+    const got = req.headers.get('x-media-token') || '';
+    const { timingSafeEqual } = await import('node:crypto');
+    if (!tok || tok.length < 24 || got.length !== tok.length || !timingSafeEqual(Buffer.from(got), Buffer.from(tok))) return new Response('no', { status: 403 });
+    const key = path.slice(9);
+    if (!/^[\w./-]{1,200}$/.test(key) || key.includes('..')) return new Response('bad name', { status: 400 });
+    await getStore({ name: 'media', consistency: 'strong' }).set(key, await req.arrayBuffer());
+    return new Response('ok');
+  }
   if (path === 'books' && method === 'GET') return json({ books: await doc('books') });
 
   // personal QR sign-in: /api/school/qr/<code> keeps this device signed in to the child's account; qr/out signs it out
@@ -1174,6 +1187,21 @@ export default async (req) => {
     if (!profile || profile.role !== 'admin') return fail(403, 'admin');
     await S().setJSON('sealOpen', { until: Date.now() + 20 * 60e3, left: 600, by: profile.name || uid });
     return json({ ok: true });
+  }
+  if (path.startsWith('media/') && method === 'GET') {
+    let ok = isStaff(profile?.role);
+    if (!ok && profile?.studentId) {
+      const s = (await doc('students')).find(x => x.id === profile.studentId);
+      ok = !!s && !/withdrawn|finished/i.test(s.status || '') && (await doc('classes')).some(c => inClass(c, s));
+    }
+    if (!ok && profile?.role === 'student' && profile.track === 'private') ok = (await doc('classes')).some(c => Array.isArray(c.uids) && c.uids.includes(uid) && !c.left);
+    if (!ok) return fail(403, 'staff');
+    const key = path.slice(6);
+    if (!/^[\w./-]{1,200}$/.test(key) || key.includes('..')) return fail(400, 'name');
+    const buf = await getStore({ name: 'media', consistency: 'strong' }).get(key, { type: 'arrayBuffer' });
+    if (!buf) return fail(404, 'missing');
+    const ext = key.split('.').pop(), type = { webp: 'image/webp', json: 'application/json', mp3: 'audio/mpeg', m4a: 'audio/mp4', mp4: 'video/mp4' }[ext] || 'application/octet-stream';
+    return new Response(buf, { headers: { 'Content-Type': type, 'Cache-Control': 'private, max-age=86400', 'X-Robots-Tag': 'noindex' } });
   }
   if (path === 'materials' && method === 'GET') {
     // staff, and every IF Academy student who is in a class (they open the slide lessons of their own level in IF Classroom)
