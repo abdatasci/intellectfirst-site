@@ -715,3 +715,10 @@ header.top .nav a,header.top .nav summary{white-space:nowrap}
 .qrcard h2{margin:8px 0 4px;font-family:Fraunces,Georgia,serif}.qrcard p{margin:0 0 12px;font-size:14px;color:#5b6a85}
 .qrcard .qrimg svg{width:260px;height:260px}.qrcard .qrx{position:absolute;top:8px;right:12px;border:0;background:none;font-size:26px;cursor:pointer}
 @media print{body.printqr>*:not(.qrcard-ov){display:none!important}body.printqr .qrcard-ov{position:static;background:none}body.printqr .qrcard{box-shadow:none}body.printqr .noprint,body.printqr .qrx{display:none!important}}
+/* My courses on the profile: clickable 3D books (8 Dec 2026) */
+.mycourses{display:flex;gap:22px;flex-wrap:wrap;padding:4px 0 6px 6px}
+.mycrs{display:flex;flex-direction:column;align-items:center;gap:10px;text-decoration:none;color:var(--navy)}
+.mycrs span{font-size:13px;font-weight:700;color:#9A7B3C}
+.mycrs:hover .cover3d,.mycrs:focus-visible .cover3d{transform:perspective(600px) rotateY(-4deg) translateY(-3px)}
+.mycrs:focus-visible{outline:2px solid #C8A55B;outline-offset:6px;border-radius:8px}
+@media (max-width:720px){.mycourses{gap:16px}.mycrs .cover3d small{display:block}}
