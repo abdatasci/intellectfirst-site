@@ -177,6 +177,78 @@ export default async (req) => {
     return json({ ok: true, app: appView(a, await settings()) });
   }
 
+  /* ---------- speaking sessions (15 or 30 minutes, director 8 Dec 2026) ----------
+     Online teachers open 30-minute slots; a student with a speaking plan books one for 15 or 30 minutes (minutes come off their plan),
+     picks the self-study unit they finished, and both meet in a video room with that unit's speaking deck. */
+  const teacherOn = !!(profile && profile.online && isStaff(profile.role));
+  const nowMs = Date.now();
+  const sess = async () => (await listOf('sessions'));
+  const sessView = (x, forTeacher) => ({ id: x.id, at: x.at, mins: x.mins, status: x.status, deck: x.deck, teacherName: x.teacherName, teacher: x.teacher,
+    studentName: forTeacher ? x.studentName : undefined, level: x.level || '', goal: forTeacher ? (x.goal || '') : undefined });
+  if (path === 'speak' && method === 'GET') {
+    const slots = (await listOf('spSlots')).filter(x => Date.parse(x.at) > nowMs + 2 * 3600e3 && !x.taken);
+    const all = await sess(), plan = profile?.onlinePlan || null;
+    const active = !!(plan && profile.paidUntil && Date.parse(profile.paidUntil) > nowMs);
+    return json({
+      student: { plan: plan ? { plan: plan.plan, kind: plan.kind, teacher: plan.teacher, teacherName: plan.teacherName, credits: plan.credits || 0, until: profile.paidUntil } : null, active,
+        sessions: all.filter(x => x.uid === user.id && Date.parse(x.at) > nowMs - 7 * 864e5).map(x => sessView(x)) },
+      teacher: teacherOn ? { mine: (await listOf('spSlots')).filter(x => x.uid === user.id && Date.parse(x.at) > nowMs - 864e5).map(x => ({ id: x.id, at: x.at, taken: !!x.taken })),
+        sessions: all.filter(x => x.teacher === user.id && Date.parse(x.at) > nowMs - 7 * 864e5).map(x => sessView(x, true)) } : null,
+      slots: slots.map(x => ({ id: x.id, at: x.at, teacher: x.uid, teacherName: x.name })), level: profile?.appLevel || profile?.level || '' });
+  }
+  if (path === 'speak/slots' && method === 'POST') {   // a teacher opens or removes their own slots
+    if (!teacherOn) return fail(403, 'teacher');
+    const sl = await listOf('spSlots');
+    for (const a of [].concat(body.add || []).slice(0, 40)) { const d = Date.parse(a); if (!(d > nowMs)) continue; const iso = new Date(d).toISOString();
+      if (!sl.some(x => x.uid === user.id && Math.abs(Date.parse(x.at) - d) < 30 * 60e3)) sl.push({ id: newId('sp'), uid: user.id, name: profile.name || '', at: iso }); }
+    for (const id of [].concat(body.remove || [])) { const i = sl.findIndex(x => x.id === id && x.uid === user.id && !x.taken); if (i >= 0) sl.splice(i, 1); }
+    await O().setJSON('spSlots', sl.filter(x => Date.parse(x.at) > nowMs - 30 * 864e5).sort((a, b) => a.at.localeCompare(b.at)));
+    return json({ ok: true });
+  }
+  if (path === 'speak/book' && method === 'POST') {
+    const plan = profile?.onlinePlan; if (!plan || !(profile.paidUntil && Date.parse(profile.paidUntil) > nowMs)) return fail(402, 'plan');
+    const mins = +body.mins === 15 ? 15 : 30; if ((plan.credits || 0) < mins) return fail(402, 'minutes');
+    const sl = await listOf('spSlots'), s = sl.find(x => x.id === body.slot && !x.taken); if (!s || Date.parse(s.at) < nowMs + 2 * 3600e3) return fail(409, 'taken');
+    const deck = /^ge-(a1|a2|b1|b2|c1|c2)\/u\d{1,2}$/.test(String(body.deck || '')) ? body.deck : '';
+    const x = { id: newId('ss'), at: s.at, slot: s.id, mins, deck, uid: user.id, studentName: profile.name || '', teacher: s.uid, teacherName: s.name, status: 'booked', level: str(body.level, 10), goal: str(body.goal, 200), made: new Date().toISOString() };
+    s.taken = x.id; plan.credits = (plan.credits || 0) - mins; profile.onlinePlan = plan;
+    const all = await sess(); all.push(x);
+    await O().setJSON('spSlots', sl); await saveList('sessions', all); await U().setJSON(`u/${user.id}/profile`, profile);
+    const when = new Date(s.at).toLocaleString('en-GB', { timeZone: 'Asia/Qostanay', weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+    const text = `🗣 Speaking session booked: ${x.studentName} — ${when} (Kostanay), ${mins} min${deck ? ', deck ' + deck.toUpperCase().replace('GE-', 'GE ').replace('/U', ' unit ') : ''}\nJoin from ${SITE}/online/speak/`;
+    await addNote(s.uid, { kind: 'online', text }).catch(() => {});
+    try { const links = await getLinks(), l = links[s.uid]; if (l && l.chatId && tgToken()) await tgSend(l.chatId, text); } catch (e) {}
+    return json({ ok: true, session: sessView(x), credits: plan.credits });
+  }
+  const sc = path.match(/^speak\/(cancel|room|done)\/([a-z0-9]+)$/);
+  if (sc) {
+    const all = await sess(), x = all.find(y => y.id === sc[2]); if (!x) return fail(404, 'missing');
+    const isT = x.teacher === user.id, isS = x.uid === user.id; if (!isT && !isS && !admin) return fail(403, 'not yours');
+    if (sc[1] === 'room' && method === 'GET') {   // opens 10 minutes before and closes an hour after the start
+      const d = Date.parse(x.at) - nowMs; if (d > 10 * 60e3 || d < -3600e3) return fail(425, 'early', { at: x.at });
+      const v = jaasToken({ room: 'ifspeak-' + x.id, name: profile?.name || 'IF', email: profile?.email || '', id: user.id, moderator: isT || admin });
+      return v ? json({ video: v, session: sessView(x, isT || admin), teacher: isT || admin }) : fail(503, 'video');
+    }
+    if (sc[1] === 'cancel' && method === 'POST') {   // students: until 4 hours before, minutes back; teachers: any time, minutes back
+      if (x.status !== 'booked') return fail(409, 'state');
+      if (isS && !isT && !admin && Date.parse(x.at) - nowMs < 4 * 3600e3) return fail(409, 'late');
+      x.status = 'cancelled'; x.cancelledBy = isT ? 'teacher' : isS ? 'student' : 'admin';
+      const sl = await listOf('spSlots'), s = sl.find(y => y.id === x.slot); if (s) delete s.taken; await O().setJSON('spSlots', sl);
+      const sp = await U().get(`u/${x.uid}/profile`, { type: 'json' }).catch(() => null);
+      if (sp && sp.onlinePlan) { sp.onlinePlan.credits = (sp.onlinePlan.credits || 0) + x.mins; await U().setJSON(`u/${x.uid}/profile`, sp); }
+      await saveList('sessions', all);
+      await addNote(isT ? x.uid : x.teacher, { kind: 'online', text: `❌ Speaking session on ${new Date(x.at).toLocaleString('en-GB', { timeZone: 'Asia/Qostanay', dateStyle: 'medium', timeStyle: 'short' })} was cancelled by the ${x.cancelledBy}.` }).catch(() => {});
+      return json({ ok: true });
+    }
+    if (sc[1] === 'done' && method === 'POST') {   // the teacher's short feedback after the session
+      if (!isT && !admin) return fail(403, 'teacher');
+      x.status = 'done'; x.feedback = { good: str(body.good, 400), fix: str(body.fix, 400), words: str(body.words, 400) };
+      await saveList('sessions', all);
+      await addNote(x.uid, { kind: 'online', text: `🗣 Feedback from ${x.teacherName}: 👍 ${x.feedback.good || '—'} · 🔧 ${x.feedback.fix || '—'}${x.feedback.words ? ' · 📝 ' + x.feedback.words : ''}` }).catch(() => {});
+      return json({ ok: true });
+    }
+  }
+
   /* ---------- administrators ---------- */
   if (!admin) return fail(403, 'admin');
   if (path === 'admin' && method === 'GET') {
