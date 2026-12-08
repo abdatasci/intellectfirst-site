@@ -127,6 +127,10 @@ export default async (req) => {
         if (!b || typeof b !== 'object' || !/^[A-Za-z0-9_-]{2,60}$/.test(b.id || '') || list.some(x => x.id === b.id)) return fail(400, 'bad');
         list.push(b); await st.setJSON(sd[1], list); return json({ ok: true, record: b });
       }
+      if (method === 'DELETE' && sd[2] && sd[1] === 'students') {   // the director removes someone who was never an IF student
+        const i = list.findIndex(x => x.id === sd[2]); if (i < 0) return fail(404, 'record');
+        list.splice(i, 1); await st.setJSON(sd[1], list); return json({ ok: true });
+      }
       if (method === 'PATCH' && sd[2]) {
         const b = await req.json().catch(() => null), r = list.find(x => x.id === sd[2]);
         if (!r || !b || typeof b !== 'object' || Array.isArray(b)) return fail(400, 'bad');
