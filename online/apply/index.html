@@ -21,6 +21,7 @@
   K.top(t('Start studying', 'Начать учиться'), function () { ST ? ST.redraw() : status(); });
   try { CFG = await K.api('settings'); } catch (e) {}
   var S = { country: '', level: '', goals: [], goalText: '', plan: '', teacher: '', days: [], parts: [], name: '', contact: '', note: '' };
+  try { var qp = new URLSearchParams(location.search).get('plan'); if (qp && /^[a-z0-9]{2,12}$/.test(qp)) S.plan = qp; } catch (e) {}
   var cur = function () { return S.country === 'ru' ? 'rub' : 'kzt'; };
   var plan = function () { return CFG.plans.find(function (p) { return p.id === S.plan; }); };
   var priceOf = function (p) { return K.money(p[cur()], cur()) + '<small>' + (p.kind === 'one' ? t(' / 8 lessons', ' / 8 уроков') : t(' / month', ' / мес')) + '</small>'; };

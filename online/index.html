@@ -146,6 +146,15 @@ details p{color:var(--ink-soft);margin:12px 0 0;max-width:760px}
 footer{padding:48px 0 60px;color:var(--ink-soft);font-size:14px}
 footer .wrap{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between}
 footer a{text-decoration:none}
+.plans .card.price h3{margin:6px 0 2px;font-size:21px}
+.plans .amt small{font-size:14px;font-weight:400;opacity:.7;margin-left:3px}
+.plans .card.price p{flex:1}
+.plans-note{margin:18px 0 0;font-size:15.5px}.plans-note a{font-weight:700;color:inherit;text-decoration:underline;text-underline-offset:3px}
+.hdr-apply{background:var(--oak);color:var(--navy);font-weight:700;padding:9px 16px;border-radius:10px;text-decoration:none;font-size:15px;white-space:nowrap}
+.hdr-apply:hover{background:var(--oak-light)}
+@media(max-width:1100px){.plans{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.plans{grid-template-columns:1fr}.plans .best{order:-1}}
+@media(max-width:420px){.signin{display:none}.brand{min-width:0;flex:1}.brand span{min-width:0}.brand b{font-size:15px;overflow:hidden;text-overflow:ellipsis;display:block}.hdr-apply{padding:8px 12px}}
 </style>
 </head>
 <body>
@@ -155,12 +164,13 @@ footer a{text-decoration:none}
     <nav class="links">
       <a href="#lesson" data-i="nav_lesson">Live lessons</a>
       <a href="#how" data-i="nav_how">How it works</a>
-      <a href="#prices" data-i="nav_prices">Formats</a>
+      <a href="#prices" data-i="nav_plans">Plans &amp; prices</a>
       <a href="#teacher" data-i="nav_teacher">Teacher</a>
       <a href="#faq">FAQ</a>
     </nav>
     <div class="lang"><button data-l="en" class="on">EN</button><button data-l="ru">RU</button></div>
     <a class="signin" href="/me/" data-i="signin">Sign in</a>
+    <a class="hdr-apply" href="/online/apply/" data-i="hdr_apply">Apply</a>
   </div>
 </header>
 
@@ -216,7 +226,7 @@ footer a{text-decoration:none}
     <div class="sec-head"><div class="eyebrow" data-i="h_eyebrow">How it works</div><h2 data-i="h_h2">From first message to fluent in three steps.</h2></div>
     <div class="cols3">
       <div class="card"><div class="num">1</div><h3 data-i="s1t">Check your level</h3><p data-i="s1">Take the free level test online and get your CEFR level, from A1 to C2.</p></div>
-      <div class="card"><div class="num">2</div><h3 data-i="s2t">Try a free lesson</h3><p data-i="s2">Meet your teacher in IF Online Classroom. We talk about your goals — work, IELTS, travel, school — and choose your course book.</p></div>
+      <div class="card"><div class="num">2</div><h3 data-i="s2b_t">Choose a plan and a teacher</h3><p data-i="s2b">Apply in a few minutes: pick self-study, speaking sessions or 1-to-1 lessons, then choose your teacher from their profiles.</p></div>
       <div class="card"><div class="num">3</div><h3 data-i="s3t">Learn and see progress</h3><p data-i="s3">Regular live lessons, homework in the IF English app, and progress tests with marks you can see after every unit.</p></div>
     </div>
   </div>
@@ -236,13 +246,14 @@ footer a{text-decoration:none}
 
 <section id="prices" class="dim">
   <div class="wrap">
-    <div class="sec-head"><div class="eyebrow" data-i="p_eyebrow">Formats</div><h2 data-i="p_h2">Choose how you learn.</h2><p data-i="p_lead">Every format includes the IF English app, homework and progress tests. Pay by Kaspi; you get a signed receipt for every payment.</p></div>
-    <p style="margin:0 0 18px"><a class="btn btn-gold" href="/online/apply/" data-i="p_apply">See all online plans and choose your teacher →</a></p>
-    <div class="cols3">
-      <div class="card price"><span class="tag" data-i="p1tag">Try it</span><div class="amt">₸14,000</div><p data-i="p1">One 60-minute online lesson with a native teacher.</p><ul><li data-i="p1a">Any level, any goal</li><li data-i="p1b">Good for a one-off speaking session</li></ul><a class="btn btn-ghost" target="_blank" rel="noopener" href="https://t.me/abliem?text=Hello%21%20I%20would%20like%20to%20book%20one%20online%20lesson%20%28IF%20%C2%B7%20IL-N1%29." data-i="book">Book</a></div>
-      <div class="card price best"><span class="tag" data-i="p2tag">Most chosen</span><div class="amt" data-i="p2amt">1-to-1 online</div><p data-i="p2">With a native teacher, 2 or 3 times a week, 60 minutes each.</p><ul><li data-i="p2a">Your own course book and pace</li><li data-i="p2b">General, Business or IELTS</li><li data-i="p2c">Lesson link sent to you every time</li></ul><a class="btn btn-gold" target="_blank" rel="noopener" href="https://t.me/abliem?text=Hello%21%20I%20would%20like%20to%20know%20the%20price%20for%20online%20lessons%20%28IF%20%C2%B7%20IL-N2%29." data-i="ask">Ask for your price</a></div>
-      <div class="card price"><span class="tag" data-i="p3tag">Together</span><div class="amt" data-i="p3amt">Small groups</div><p data-i="p3">Join one of our classes online from home.</p><ul><li data-i="p3a">Same timetable as the school</li><li data-i="p3b">Speaking with classmates every lesson</li></ul><a class="btn btn-ghost" target="_blank" rel="noopener" href="https://t.me/abliem?text=Hello%21%20I%20would%20like%20to%20join%20a%20group%20online%20at%20IF%20Academy." data-i="ask">Ask for your price</a></div>
+    <div class="sec-head"><div class="eyebrow" data-i="p_eyebrow">Formats</div><h2 data-i="p_h2">Choose your plan.</h2><p data-i="p_lead2">Every plan includes the IF English app, homework and progress tests. Pay by Kaspi or bank transfer from Russia; you get a receipt for every payment.</p></div>
+    <div class="cols4 plans">
+      <div class="card price"><span class="tag" data-i="pl1tag">Start</span><h3 data-i="pl1t">Self-study</h3><div class="amt">₸4,990<small data-i="pm">/month</small></div><p data-i="pl1">All IF apps and courses at your level, with AI speaking practice and marking.</p><a class="btn btn-ghost" href="/online/apply/?plan=self" data-i="choose">Choose</a></div>
+      <div class="card price"><span class="tag" data-i="pl2tag">Speak every week</span><h3 data-i="pl2t">Self-study + speaking</h3><div class="amt">₸17,900<small data-i="pm">/month</small></div><p data-i="pl2">Everything in self-study, plus 4 × 30-minute speaking sessions with a teacher you choose.</p><a class="btn btn-ghost" href="/online/apply/?plan=speak4" data-i="choose">Choose</a></div>
+      <div class="card price best"><span class="tag" data-i="pl3tag">Most chosen</span><h3 data-i="pl3t">1-to-1 online</h3><div class="amt">₸36,000<small data-i="pm">/month</small></div><p data-i="pl3">8 × 60-minute lessons a month on IF Online Classroom with a local teacher, plus all apps.</p><a class="btn btn-gold" href="/online/apply/?plan=one8" data-i="choose">Choose</a></div>
+      <div class="card price"><span class="tag" data-i="pl4tag">Native speaker</span><h3 data-i="pl4t">1-to-1 with a native teacher</h3><div class="amt">₸88,000<small data-i="pm">/month</small></div><p data-i="pl4">8 × 60-minute lessons a month with a native English teacher, plus all apps.</p><a class="btn btn-ghost" href="/online/apply/?plan=one8n" data-i="choose">Choose</a></div>
     </div>
+    <p class="plans-note"><span data-i="pl_note">Also: 8 speaking sessions for ₸32,900, or join a school group online.</span> <a href="/online/apply/" data-i="p_apply">See all online plans and choose your teacher →</a></p>
     <h3 style="margin:34px 0 14px" data-i="lx_h">Also online: Chinese and Spanish</h3>
     <div class="cols3">
       <div class="card"><b style="font-size:19px" data-i="zh_t">🇨🇳 Chinese (Mandarin)</b><p data-i="zh_p">From zero (A1): pinyin, tones, first characters and everyday conversation, in the IF Lingo app.</p><a href="/app/lingo/" data-i="lx_open">Open IF Lingo →</a></div>
@@ -313,7 +324,7 @@ footer a{text-decoration:none}
   s3t:'Учитесь и видите прогресс',s3:'Регулярные живые уроки, домашние задания в приложении IF English и тесты с оценками после каждого юнита.',
   t_eyebrow:'Всё в одном аккаунте',t_h2:'Инструменты, которые помогают учиться между уроками.',t1:'Живые уроки с видео, слайдами, ручкой и чатом.',t2:'Курсы, игры и новые слова для вашего уровня — в телефоне.',
   t3t:'ИИ-экзаменатор по говорению',t3:'NOVA и ATLAS задают вопросы вслух и сразу оценивают вашу речь.',t4t:'Бот IF в Telegram',t4:'Расписание, ссылки на уроки, домашние задания и чеки — в одном чате.',
-  lx_h:'Также онлайн: китайский и испанский',zh_t:'🇨🇳 Китайский (путунхуа)',zh_p:'С нуля (A1): пиньинь, тоны, первые иероглифы и бытовое общение — в приложении IF Lingo.',es_t:'🇪🇸 Испанский',es_p:'С нуля (A1), испанский или латиноамериканский вариант: произношение, бытовые фразы и грамматика — в приложении IF Lingo.',lx_open:'Открыть IF Lingo →',p_eyebrow:'Форматы',p_h2:'Выберите, как учиться.',p_lead:'Во всех форматах — приложение IF English, домашние задания и тесты. Оплата через Kaspi; за каждую оплату — электронный чек с подписью.',
+  lx_h:'Также онлайн: китайский и испанский',zh_t:'🇨🇳 Китайский (путунхуа)',zh_p:'С нуля (A1): пиньинь, тоны, первые иероглифы и бытовое общение — в приложении IF Lingo.',es_t:'🇪🇸 Испанский',es_p:'С нуля (A1), испанский или латиноамериканский вариант: произношение, бытовые фразы и грамматика — в приложении IF Lingo.',lx_open:'Открыть IF Lingo →',p_eyebrow:'Форматы',pl1tag:'Начало',pl1t:'Самостоятельно',pm:'/мес',pl1:'Все приложения и курсы IF вашего уровня, ИИ-практика речи и проверка.',choose:'Выбрать',pl2tag:'Говорите каждую неделю',pl2t:'Самостоятельно + разговор',pl2:'Всё из самостоятельного, плюс 4 разговорные сессии по 30 минут с выбранным преподавателем.',pl3tag:'Выбирают чаще всего',pl3t:'Индивидуально онлайн',pl3:'8 уроков по 60 минут в месяц в IF Online Classroom с местным преподавателем + все приложения.',pl4tag:'Носитель языка',pl4t:'Индивидуально с носителем',pl4:'8 уроков по 60 минут в месяц с носителем английского + все приложения.',pl_note:'Также: 8 разговорных сессий за ₸32 900 или занятия в группе школы онлайн.',p_lead2:'В каждый тариф входят приложение IF English, домашние задания и тесты. Оплата через Kaspi или переводом из России; на каждый платёж — чек.',nav_plans:'Тарифы и цены',hdr_apply:'Записаться',s2b_t:'Выберите тариф и преподавателя',s2b:'Заявка за пару минут: самостоятельное обучение, разговорные сессии или индивидуальные уроки, затем выбор преподавателя по профилю.',p_h2:'Выберите тариф.',p_lead:'Во всех форматах — приложение IF English, домашние задания и тесты. Оплата через Kaspi; за каждую оплату — электронный чек с подписью.',
   p1tag:'Попробовать',p1:'Один онлайн-урок 60 минут с носителем языка.',p1a:'Любой уровень и цель',p1b:'Подходит для разовой разговорной практики',book:'Записаться',
   p2tag:'Чаще всего выбирают',p2amt:'Индивидуально онлайн',p2:'С носителем языка 2 или 3 раза в неделю, по 60 минут.',p2a:'Свой учебник и свой темп',p2b:'General, Business или IELTS',p2c:'Ссылка на урок приходит каждый раз',ask:'Узнать цену',
   p3tag:'Вместе',p3amt:'Маленькие группы',p3:'Занимайтесь с одной из наших групп онлайн из дома.',p3a:'То же расписание, что в школе',p3b:'Разговорная практика с одногруппниками',

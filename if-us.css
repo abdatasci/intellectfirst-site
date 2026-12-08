@@ -1,0 +1,55 @@
+/* Homepage sections in the style of US language schools (Lingoda, Berlitz, Preply), director 8 Dec 2026:
+   a "what do you want to learn" finder in the hero, three ways to learn with starting prices, and three simple steps.
+   IF colours and fonts are kept (navy, oak gold, Source Serif / Sans). */
+.us-find{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:20px 0 6px;max-width:760px}
+.us-find span{font-weight:700;font-size:14px;letter-spacing:.02em;margin-right:4px;opacity:.85}
+.us-find a{display:inline-flex;align-items:center;padding:8px 15px;border-radius:999px;font-size:14.5px;font-weight:600;text-decoration:none;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);color:inherit;backdrop-filter:blur(6px);transition:background .15s,border-color .15s,transform .1s}
+.us-find a:hover{background:#C8A55B;border-color:#C8A55B;color:#0B1930}
+.us-find a:active{transform:scale(.97)}
+
+.us-ways,.us-steps{padding:clamp(56px,8vw,96px) 0}
+.us-ways{background:var(--paper-dim,#F5F4F0)}
+.us-ways .section-title,.us-steps .section-title{margin-bottom:clamp(24px,4vw,40px)}
+.us-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.us-card{position:relative;display:flex;flex-direction:column;gap:10px;padding:28px 26px 24px;background:var(--bg-raised,#fff);border:1px solid var(--line,rgba(11,25,48,.13));
+  border-radius:16px;text-decoration:none;color:var(--text,#0B1930);transition:transform .18s ease,box-shadow .18s ease,border-color .18s}
+.us-card:hover{transform:translateY(-3px);box-shadow:0 18px 40px -24px rgba(11,25,48,.45);border-color:#C8A55B}
+.us-card.best{border:2px solid #0B1930;box-shadow:0 18px 40px -26px rgba(11,25,48,.5)}
+.us-card .us-tag{position:absolute;top:-12px;left:24px;background:#C8A55B;color:#0B1930;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
+.us-card .us-ic{font-size:30px;line-height:1}
+.us-card b{font-family:var(--display,'Source Serif 4',Georgia,serif);font-weight:400;font-size:24px;line-height:1.15}
+.us-card p{margin:0;color:var(--text-soft,#3A4D66);font-size:15.5px;line-height:1.5;flex:1}
+.us-card .us-price{font-weight:700;font-size:20px;margin-top:6px}
+.us-card .us-price small{font-weight:400;font-size:13.5px;color:var(--text-soft,#3A4D66)}
+.us-card .us-go{display:inline-flex;align-items:center;justify-content:center;margin-top:8px;padding:12px 16px;border-radius:10px;background:#0B1930;color:#fff;font-weight:700;font-size:15px}
+.us-card:not(.best) .us-go{background:transparent;color:#0B1930;border:1.5px solid #0B1930}
+.us-card:hover .us-go{background:#C8A55B;border-color:#C8A55B;color:#0B1930}
+
+.us-steplist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}
+.us-steplist li{position:relative;padding:26px 24px;border-radius:16px;background:var(--bg-raised,#fff);border:1px solid var(--line,rgba(11,25,48,.13))}
+.us-steplist li span{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:#0B1930;color:#fff;font-weight:700;font-size:17px;margin-bottom:14px}
+.us-steplist li b{display:block;font-family:var(--display,'Source Serif 4',Georgia,serif);font-weight:400;font-size:22px;line-height:1.2;margin-bottom:6px}
+.us-steplist li p{margin:0;color:var(--text-soft,#3A4D66);font-size:15.5px;line-height:1.5}
+.us-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.us-actions .cta.outline{background:transparent;border:1.5px solid currentColor}
+
+@media (max-width:860px){
+  .us-cards,.us-steplist{grid-template-columns:1fr}
+  .us-card.best{order:-1}
+  .us-find{gap:6px}.us-find a{padding:7px 12px;font-size:13.5px}
+}
+@media (prefers-color-scheme:dark){
+  html:not([data-theme="light"]) .us-card:not(.best) .us-go{color:var(--text,#EAF0F6);border-color:currentColor}
+  html:not([data-theme="light"]) .us-card.best{border-color:#C8A55B}
+  html:not([data-theme="light"]) .us-steplist li span{background:#C8A55B;color:#0B1930}
+}
+.us-ways h2.section-title,.us-steps h2.section-title{margin:6px 0 36px!important;max-width:none!important}
+/* keep the finder clear of the floating quick bar at the bottom of the screen */
+.x-hero .us-find{margin-bottom:92px}
+@media (max-width:860px){.x-hero .us-find{margin-bottom:24px}}
+@media (max-width:860px){
+  .us-find{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-22px;padding-right:22px;-webkit-overflow-scrolling:touch}
+  .us-find::-webkit-scrollbar{display:none}
+  .us-find a,.us-find span{flex:none;white-space:nowrap}
+}
