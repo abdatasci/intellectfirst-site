@@ -411,7 +411,27 @@ async function moveA2TeenB() {
   }
   return lines;
 }
-const MIGRATIONS = [['b1-teen-b-morning-2026-12-08', () => moveA2TeenB()], ['deduct-2026-11-22', () => addDeductions(DEDUCT_2026_11_22)], ['deduct-2026-11-22b', () => fixDeduction(DEDUCT_FIX_2026_11_22)], ['extra-2026-11-22', () => addExtra(EXTRA_2026_11_22)], ['timetable-2026-11-14', () => applyTimetable(TT_2026_11_14)], ['timetable-2026-11-14-pending', () => applyPending(PENDING_2026_11_14), true], ['private-2026-11-15', () => grantPrivate(PRIVATE_2026_11_15)], ['schedule-2026-11-15', schedule20261115], ['ontime-2026-11-15', onTime20261115], ['teacher-phones-2026-11-15', teacherPhones], ['cover-2026-11-16', cover20261116], ['smm-2026-11-16', smm20261116], ['aitach-record-2026-11-16', () => recordLessons(AITACH_REC)], ['alina-record-2026-11-17', () => recordByTime(ALINA_REC)], ['olya-record-2026-11-17', () => recordByStudent(OLYA_REC, OLYA_FP)], ['fixed-pay-2026-11-17', fixedPay], ['manager-starters-2026-11-22', managerStarters]];
+/* Director, 8 Dec 2026: he taught his lessons of 2–8 Dec on time and only forgot to clock in. His lessons in those days
+   (up to now) that show no clock-in or a late one are marked on time; marked cancellations and no-shows stay. The list
+   of corrected lessons goes to the activity feed. */
+async function directorOnTime20261208() {
+  const W = S(), classes = (await W.get('classes', { type: 'json' })) || [], CH = await loadChanges(), now = Date.now(), fixed = [];
+  const who = { uid: 'director', name: 'Abdoulie Manneh' };
+  for (let d = 2; d <= 8; d++) {
+    const date = '2026-12-' + String(d).padStart(2, '0'), month = date.slice(0, 7);
+    const L = (await W.get('lessonlog/' + month, { type: 'json' })) || {};
+    for (const l of lessonsOn(classes, date, CH)) {
+      if (l.teacherId !== 't-abdoulie' || l.cancelled || l.movedTo || new Date(l.at).getTime() > now) continue;
+      const e = L[l.key];
+      if (e && (e.cancelled || e.noShow || (e.checkIn && !(e.lateMin > 2)))) continue;
+      await correct(l, { set: 'on', note: 'Taught on time; forgot to clock in (director, 8 Dec)' }, who);
+      fixed.push(`${date.slice(8)}.12 ${l.start} ${l.label}`);
+    }
+  }
+  if (fixed.length) { const { activity } = await import('./activity.mjs'); await activity('✅ Clock-ins corrected (taught on time, forgot to clock in): ' + fixed.join('; ')); }
+  return fixed.length ? fixed : ['no change'];
+}
+const MIGRATIONS = [['director-ontime-2026-12-08', () => directorOnTime20261208()], ['b1-teen-b-morning-2026-12-08', () => moveA2TeenB()], ['deduct-2026-11-22', () => addDeductions(DEDUCT_2026_11_22)], ['deduct-2026-11-22b', () => fixDeduction(DEDUCT_FIX_2026_11_22)], ['extra-2026-11-22', () => addExtra(EXTRA_2026_11_22)], ['timetable-2026-11-14', () => applyTimetable(TT_2026_11_14)], ['timetable-2026-11-14-pending', () => applyPending(PENDING_2026_11_14), true], ['private-2026-11-15', () => grantPrivate(PRIVATE_2026_11_15)], ['schedule-2026-11-15', schedule20261115], ['ontime-2026-11-15', onTime20261115], ['teacher-phones-2026-11-15', teacherPhones], ['cover-2026-11-16', cover20261116], ['smm-2026-11-16', smm20261116], ['aitach-record-2026-11-16', () => recordLessons(AITACH_REC)], ['alina-record-2026-11-17', () => recordByTime(ALINA_REC)], ['olya-record-2026-11-17', () => recordByStudent(OLYA_REC, OLYA_FP)], ['fixed-pay-2026-11-17', fixedPay], ['manager-starters-2026-11-22', managerStarters]];
 let running = null;
 /** Run any migration that has not run yet. Safe to call on every request (cached per instance). */
 let checkedAt = 0;
