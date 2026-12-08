@@ -11,7 +11,7 @@ Students in Russia use **https://ru.intellectfirst.com**, with no VPN. Nothing i
 3. **On the server**, as root:
    ```
    curl -fsSL https://raw.githubusercontent.com/abdatasci/intellectfirst-site/main/tools/relay/setup.sh -o setup.sh
-   sh setup.sh your-email@example.com
+   sh setup.sh
    ```
 4. Ask a student in Russia to open https://ru.intellectfirst.com with the VPN off.
 
