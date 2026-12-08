@@ -1486,13 +1486,15 @@
     cv.oncontextmenu = function (e) { e.preventDefault(); };
     // click animations: base image per slide + one patch per click (steps.json: {slide: [[x, y], ...]})
     var steps = {}, s = 0, busy = Promise.resolve(), still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    try { var sr = await fetch('/lessons/' + id + '/steps.json?v=' + d.v); if (sr.ok) steps = await sr.json(); } catch (e) {}
+    var SRC = d.store ? '/api/school/media/lessons/' + id + '/' : '/lessons/' + id + '/';   // d.store: private media store (book pages, audio), never in the public repo
+    try { var sr = await fetch(SRC + 'steps.json?v=' + d.v); if (sr.ok) steps = await sr.json(); } catch (e) {}
+    var AUD = {}; if (d.store) { try { var ar = await fetch(SRC + 'audio.json?v=' + d.v); if (ar.ok) AUD = await ar.json(); } catch (e) {} }
     var fr = document.createElement('canvas'), fx; fr.width = d.w; fr.height = d.h; fx = fr.getContext('2d');   // the current frame, no watermark
     var old = document.createElement('canvas'), ox; old.width = d.w; old.height = d.h; ox = old.getContext('2d');
     function img(name) {
       if (cache[name]) return cache[name];
       cache[name] = (async function () {
-        if (d.plain) { var rp = await fetch('/lessons/' + id + '/' + name + '.webp?v=' + d.v); if (!rp.ok) throw new Error('slide ' + name); return createImageBitmap(await rp.blob()); }
+        if (d.plain || d.store) { var rp = await fetch(SRC + name + '.webp?v=' + d.v); if (!rp.ok) throw new Error('slide ' + name); return createImageBitmap(await rp.blob()); }
         var r = await fetch('/lessons/' + id + '/' + name + '.bin?v=' + d.v); if (!r.ok) throw new Error('slide ' + name);
         var buf = new Uint8Array(await r.arrayBuffer());
         var plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: buf.slice(0, 12) }, key, buf.slice(12));
@@ -1558,7 +1560,34 @@
       if (s > 0) { var i = n, k = s - 1; queue(async function () { await compose(i, k); s = k; moved(); await present(0); }); }
       else if (n > 1) show(n - 1, true, false);
     }
-    function moved() { var pk = document.getElementById('pk'); if (pk) pk.textContent = n + ' / ' + d.slides; if (ink && ink.page !== n && !ink.board) ink.go(n); if (opts.onMove) opts.onMove(n, s); }
+    /* audio of the slide (audio.json: {slide: [{t: label, f: file in the media store, r: [x, y, w, h] on the slide image]}]}):
+       click the headphones on the slide, or the 🎧 button above it; one player, the same for teacher and students */
+    var AU = null;
+    function audHit(e) {
+      var L = AUD[n]; if (!L) return null; var r = cv.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * d.w, y = (e.clientY - r.top) / r.height * d.h;
+      return L.filter(function (a) { return a.r && x >= a.r[0] && x <= a.r[0] + a.r[2] && y >= a.r[1] && y <= a.r[1] + a.r[3]; })[0] || null;
+    }
+    function audPlay(a) {
+      var pst = $('#pst'); if (!pst) return;
+      if (!AU) { AU = document.createElement('div'); AU.className = 'paud'; pst.appendChild(AU); }
+      AU.innerHTML = '<span>🎧 Track ' + esc(a.t) + '</span><audio controls autoplay src="/api/school/media/' + esc(a.f) + '"></audio><button aria-label="Close">×</button>';
+      AU.hidden = false; AU.querySelector('button').onclick = function (ev) { ev.stopPropagation(); AU.querySelector('audio').pause(); AU.hidden = true; };
+      AU.onclick = function (ev) { ev.stopPropagation(); };
+    }
+    function audUi() {
+      var bar = document.querySelector('#pst .ptools'), L = (AUD[n] || []).filter(function (a, i, A) { return A.findIndex(function (b) { return b.t === a.t; }) === i; });
+      if (AU && !AU.hidden && !L.some(function (a) { return AU.innerHTML.indexOf('Track ' + a.t + '<') >= 0; })) { AU.querySelector('audio').pause(); AU.hidden = true; }
+      if (!bar) return; var old = bar.querySelector('[data-aud]'); if (old) old.remove();
+      if (!L.length) return;
+      var b = document.createElement('button'); b.dataset.aud = 1; b.title = 'Play the audio of this slide'; b.textContent = '🎧 ' + L.map(function (a) { return a.t; }).join(' · ');
+      b.onclick = function (ev) { ev.stopPropagation(); if (L.length === 1) return audPlay(L[0]); var m = document.createElement('div'); m.className = 'paud-pick';
+        m.innerHTML = L.map(function (a, i) { return '<button data-i="' + i + '">▶ Track ' + esc(a.t) + '</button>'; }).join('');
+        m.onclick = function (e2) { e2.stopPropagation(); var t = e2.target.closest('[data-i]'); if (t) audPlay(L[+t.dataset.i]); m.remove(); };
+        var o = $('#pst .paud-pick'); if (o) o.remove(); $('#pst').appendChild(m); };
+      bar.insertBefore(b, bar.children[1]);
+    }
+    if (d.store) cv.addEventListener('mousemove', function (e) { cv.style.cursor = audHit(e) ? 'pointer' : ''; });
+    function moved() { audUi(); var pk = document.getElementById('pk'); if (pk) pk.textContent = n + ' / ' + d.slides; if (ink && ink.page !== n && !ink.board) ink.go(n); if (opts.onMove) opts.onMove(n, s); }
     var ink = null;
     /* a student in a live lesson: go straight to the teacher's slide and click */
     function set(i, k) {
@@ -1578,11 +1607,12 @@
       ['pp', 'pn', 'pg'].forEach(function (x) { var el = document.getElementById(x); if (el) el.hidden = true; });
       var pf0 = document.getElementById('pf'), st0 = document.getElementById('pst');
       if (pf0 && !opts.noFs) pf0.onclick = function () { fsToggle(st0); };
+      cv.onclick = function (e) { var a = audHit(e); if (a) audPlay(a); };   // students can play the slide's audio themselves
       set(n, 0);
       return { set: set, stop: function () { live = false; }, ink: function (m) { if (ink) ink.apply(m); }, allow: function (on) { if (ink) ink.allow(on); } };
     }
     $('#pp').onclick = back; $('#pn').onclick = fwd;
-    cv.onclick = function (e) { var r = cv.getBoundingClientRect(); if (e.clientX - r.left < r.width / 3) back(); else fwd(); };
+    cv.onclick = function (e) { var a = audHit(e); if (a) return audPlay(a); var r = cv.getBoundingClientRect(); if (e.clientX - r.left < r.width / 3) back(); else fwd(); };
     if ($('#pg')) $('#pg').onclick = function () { $('#pgd').hidden = !$('#pgd').hidden; };
     $('#pgd').onclick = function (e) { var b = e.target.closest('[data-go]'); if (b) { $('#pgd').hidden = true; show(+b.dataset.go); } };
     var stage = opts.fsEl || $('#pres') || $('#pst');
