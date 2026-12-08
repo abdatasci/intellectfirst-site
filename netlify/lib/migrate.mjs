@@ -445,7 +445,22 @@ async function b1TeensEF20261208() {
   if (lines.length) await W.setJSON('classes', classes);
   return lines.length ? lines : ['no change'];
 }
-const MIGRATIONS = [['b1-teens-ef-2026-12-08', () => b1TeensEF20261208()], ['director-ontime-2026-12-08', () => directorOnTime20261208()], ['b1-teen-b-morning-2026-12-08', () => moveA2TeenB()], ['deduct-2026-11-22', () => addDeductions(DEDUCT_2026_11_22)], ['deduct-2026-11-22b', () => fixDeduction(DEDUCT_FIX_2026_11_22)], ['extra-2026-11-22', () => addExtra(EXTRA_2026_11_22)], ['timetable-2026-11-14', () => applyTimetable(TT_2026_11_14)], ['timetable-2026-11-14-pending', () => applyPending(PENDING_2026_11_14), true], ['private-2026-11-15', () => grantPrivate(PRIVATE_2026_11_15)], ['schedule-2026-11-15', schedule20261115], ['ontime-2026-11-15', onTime20261115], ['teacher-phones-2026-11-15', teacherPhones], ['cover-2026-11-16', cover20261116], ['smm-2026-11-16', smm20261116], ['aitach-record-2026-11-16', () => recordLessons(AITACH_REC)], ['alina-record-2026-11-17', () => recordByTime(ALINA_REC)], ['olya-record-2026-11-17', () => recordByStudent(OLYA_REC, OLYA_FP)], ['fixed-pay-2026-11-17', fixedPay], ['manager-starters-2026-11-22', managerStarters]];
+/* Director, 8 Dec 2026 (rule): every B1 group uses English File Intermediate (5th edition), except B1-Teen B-Morning
+   (English for Teens 13–15). Any open class whose name starts with "B1" (not B1-B2 groups, not closed ones) gets book b-ef-b1. */
+async function b1AllEF20261208() {
+  const key = t => String(t || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  const W = S(), classes = (await W.get('classes', { type: 'json' })) || [], lines = [];
+  for (const c of classes) {
+    const k = key(c.label);
+    if (!/^b1/.test(k) || /^b1b2/.test(k) || k === 'b1teenbmorning' || /closed/i.test(c.label || '') || c.closed || c.endDate || c.bookId === 'b-ef-b1') continue;
+    const was = c.bookId || '(none)'; c.bookId = 'b-ef-b1';
+    if (!c.deckBook || c.deckBook === was) c.deckBook = 'b-ef-b1';
+    lines.push(`${c.id}: book ${was} → b-ef-b1`);
+  }
+  if (lines.length) await W.setJSON('classes', classes);
+  return lines.length ? lines : ['no change'];
+}
+const MIGRATIONS = [['b1-all-ef-2026-12-08', () => b1AllEF20261208()], ['b1-teens-ef-2026-12-08', () => b1TeensEF20261208()], ['director-ontime-2026-12-08', () => directorOnTime20261208()], ['b1-teen-b-morning-2026-12-08', () => moveA2TeenB()], ['deduct-2026-11-22', () => addDeductions(DEDUCT_2026_11_22)], ['deduct-2026-11-22b', () => fixDeduction(DEDUCT_FIX_2026_11_22)], ['extra-2026-11-22', () => addExtra(EXTRA_2026_11_22)], ['timetable-2026-11-14', () => applyTimetable(TT_2026_11_14)], ['timetable-2026-11-14-pending', () => applyPending(PENDING_2026_11_14), true], ['private-2026-11-15', () => grantPrivate(PRIVATE_2026_11_15)], ['schedule-2026-11-15', schedule20261115], ['ontime-2026-11-15', onTime20261115], ['teacher-phones-2026-11-15', teacherPhones], ['cover-2026-11-16', cover20261116], ['smm-2026-11-16', smm20261116], ['aitach-record-2026-11-16', () => recordLessons(AITACH_REC)], ['alina-record-2026-11-17', () => recordByTime(ALINA_REC)], ['olya-record-2026-11-17', () => recordByStudent(OLYA_REC, OLYA_FP)], ['fixed-pay-2026-11-17', fixedPay], ['manager-starters-2026-11-22', managerStarters]];
 let running = null;
 /** Run any migration that has not run yet. Safe to call on every request (cached per instance). */
 let checkedAt = 0;
