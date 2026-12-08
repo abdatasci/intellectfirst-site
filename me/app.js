@@ -2086,7 +2086,7 @@
     var acc = (ADMIN && ADMIN.accounts) || [];
     return '<div class="tabs2 rec">' + REC.map(function (t) { return '<a href="#/admin/' + t[0] + '" class="' + (on === t[0] ? 'on' : '') + '">' + t[1] + '</a>'; }).join('') + '</div><div class="tabs2">' + [['lessons', 'Lessons'], ['staff', 'Staff'], ['hours', 'Hours'], ['telegram', 'Telegram'], ['receipts', 'Receipts'], ['feedback', 'Feedback'], ['logins', 'Student logins'], ['accounts', 'Accounts' + (acc.filter(function (x) { return x.request; }).length ? ' (' + acc.filter(function (x) { return x.request; }).length + ' waiting)' : '')], ['classes', 'Classes'], ['teachers', 'Teachers'], ['books', 'Books'], ['export', 'Export results'], ['placement', 'Placement tests'], ['bot', 'Bot & reminders']].map(function (t) {
       return '<a href="#/admin/' + t[0] + '" class="' + (on === t[0] ? 'on' : '') + '">' + t[1] + '</a>';
-    }).join('') + '<a href="#" onclick="window.IFAdminAI&&IFAdminAI.open();return false" style="border-color:#C9A227">✨ AI assistant</a></div>';
+    }).join('') + '<a href="/online/admin/">🌐 IF Online</a><a href="#" onclick="window.IFAdminAI&&IFAdminAI.open();return false" style="border-color:#C9A227">✨ AI assistant</a></div>';
   }
 
   /* ---------- working hours: teaching hours (lessons that took place) and administrative hours (shifts) ---------- */

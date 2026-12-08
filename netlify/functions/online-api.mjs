@@ -1,0 +1,252 @@
+// IF Online (director, 8 Dec 2026): a Yandex Practicum-style online school.
+//   • Students apply step by step: level, goal, plan (self-study on the apps / self-study + speaking sessions / 1-to-1 online),
+//     a teacher chosen from profiles (never contacts), good times, and payment (Kaspi, or a bank transfer for clients in Russia).
+//     They upload the receipt; the director or the manager confirms it with one tap, and access opens.
+//   • Teachers apply to teach online. The director invites an applicant, the applicant picks one of the director's interview slots,
+//     and the interview runs in IF Online Classroom video.
+// Data: Netlify Blobs store "online". Payment details (Kaspi, the Russian number) live only in Blobs, set in the admin page.
+import { getStore } from '@netlify/blobs';
+import { getUser } from '@netlify/identity';
+import { randomBytes } from 'node:crypto';
+import { refreshSession, userFromToken } from '../lib/refresh.mjs';
+import { tgAccount } from '../lib/tgauth.mjs';
+import { getLinks, tgSend, tgToken, addNote } from '../lib/bot-core.mjs';
+import { jaasToken } from '../lib/classlive.mjs';
+import { isStaff } from '../lib/codes.mjs';
+
+const O = () => getStore({ name: 'online', consistency: 'strong' });
+const U = () => getStore({ name: 'ielts', consistency: 'strong' });
+const S = () => getStore({ name: 'school', consistency: 'strong' });
+const P = () => getStore({ name: 'photos', consistency: 'strong' });
+const json = (d, s = 200) => Response.json(d, { status: s, headers: { 'Cache-Control': 'no-store' } });
+const fail = (s, error, more = {}) => json({ error, ...more }, s);
+const str = (v, n = 200) => (v == null ? '' : String(v)).trim().slice(0, n);
+const tok = () => randomBytes(18).toString('base64url');
+const newId = p => p + Date.now().toString(36) + randomBytes(3).toString('hex');
+const SITE = 'https://intellectfirst.com';
+
+/* Market prices (8 Dec 2026): Kostanay / Kazakhstan online tutors 3,500–4,500 ₸ for 60 min with a local teacher; IF native lesson 14,000 ₸.
+   Self-study matches the existing IF app membership (4,990 ₸). Editable in /online/admin/. Rubles for clients in Russia. */
+export const DEFAULT_PLANS = [
+  { id: 'self', kind: 'self', kzt: 4990, rub: 790, sessions: 0, en: 'Self-study', ru: 'Самостоятельно',
+    sub_en: 'All IF apps and courses at your level, AI speaking practice and marking', sub_ru: 'Все приложения и курсы IF вашего уровня, ИИ-практика речи и проверка' },
+  { id: 'speak4', kind: 'speak', kzt: 17900, rub: 2890, sessions: 4, en: 'Self-study + 4 speaking sessions', ru: 'Самостоятельно + 4 разговорные сессии',
+    sub_en: 'Everything in self-study, plus 4 × 30 min with a teacher of your choice a month', sub_ru: 'Всё из самостоятельного + 4 × 30 мин с выбранным преподавателем в месяц' },
+  { id: 'speak8', kind: 'speak', kzt: 32900, rub: 5290, sessions: 8, en: 'Self-study + 8 speaking sessions', ru: 'Самостоятельно + 8 разговорных сессий',
+    sub_en: 'Everything in self-study, plus 8 × 30 min a month — about twice a week', sub_ru: 'Всё из самостоятельного + 8 × 30 мин в месяц — примерно дважды в неделю' },
+  { id: 'one8', kind: 'one', kzt: 36000, rub: 5790, lessons: 8, en: '1-to-1 online, local teacher', ru: 'Индивидуально онлайн, местный преподаватель',
+    sub_en: '8 × 60 min a month on IF Online Classroom, plus all apps', sub_ru: '8 × 60 мин в месяц в IF Online Classroom + все приложения' },
+  { id: 'one8n', kind: 'one', kzt: 88000, rub: 13900, lessons: 8, en: '1-to-1 online, native speaker', ru: 'Индивидуально онлайн, носитель языка',
+    sub_en: '8 × 60 min a month with a native teacher, plus all apps', sub_ru: '8 × 60 мин в месяц с носителем языка + все приложения' }
+];
+async function settings() {
+  const s = (await O().get('settings', { type: 'json' })) || {};
+  return { plans: Array.isArray(s.plans) && s.plans.length ? s.plans : DEFAULT_PLANS, kaspi: s.kaspi || '', ru: s.ru || '', interviewMins: s.interviewMins || 30 };
+}
+const listOf = async k => (await O().get(k, { type: 'json' })) || [];
+const saveList = (k, v) => O().setJSON(k, v.slice(-1000));
+
+async function account(req) {
+  let user = await tgAccount(req).catch(() => null);
+  if (!user) {
+    let fresh = null; try { fresh = await refreshSession(); } catch {}
+    try { user = await getUser(); } catch { user = null; }
+    if (!user && fresh) user = await userFromToken(fresh);
+  }
+  if (!user) return null;
+  const profile = (await U().get(`u/${user.id}/profile`, { type: 'json' })) || null;
+  return { user, profile };
+}
+/** The director and the manager (administrator accounts): a site note and a Telegram message. */
+async function tellAdmins(text) {
+  try {
+    const dir = (await U().get('directory', { type: 'json' })) || {}, links = await getLinks();
+    for (const [aid, a] of Object.entries(dir)) {
+      if (a.role !== 'admin') continue;
+      await addNote(aid, { kind: 'online', text }).catch(() => {});
+      const l = links[aid]; if (l && l.chatId && tgToken()) await tgSend(l.chatId, text).catch(e => console.error('online tg', e.message));
+    }
+  } catch (e) { console.error('online notify', e.message); }
+}
+async function onlineTeachers() {
+  const dir = (await U().get('directory', { type: 'json' })) || {}, out = [];
+  for (const [id, d] of Object.entries(dir)) {
+    if (d.role !== 'teacher' && d.role !== 'admin') continue;
+    const t = await U().get(`u/${id}/profile`, { type: 'json' }).catch(() => null);
+    if (!t || !t.online || !isStaff(t.role)) continue;
+    out.push({ uid: id, name: t.name || '', photo: !!t.photo, levels: t.onlineLevels || '', intro: t.onlineIntro || '', about: t.about || '', education: t.education || '',
+      experience: t.experience || '', native: !!t.native || /abdoulie/i.test(t.name || ''), hobbies: t.hobbies || '',
+      certs: (t.certs || []).map(c => ({ title: c.title, issuer: c.issuer || '', year: c.year || '' })) });
+  }
+  return out.sort((a, b) => a.name.localeCompare(b.name));
+}
+// what a student sees about their own application (never the receipt file itself)
+const appView = (a, s) => ({ id: a.id, status: a.status, plan: a.plan, planName: a.planName, amount: a.amount, cur: a.cur, teacherName: a.teacherName || '', pay: a.pay,
+  at: a.at, paidAt: a.paidAt || null, receipt: !!a.receipt, payInfo: a.status === 'paid' ? '' : (a.pay === 'ru' ? s.ru : s.kaspi) });
+const teachView = (t, slots) => ({ id: t.id, name: t.name, status: t.status, slot: t.slot || null, at: t.at,
+  slots: t.status === 'invited' || t.status === 'booked' ? slots.filter(x => !x.taken && Date.parse(x.at) > Date.now() + 3600e3).map(x => x.at) : [] });
+
+export default async (req) => {
+  const url = new URL(req.url), path = url.pathname.replace(/^\/api\/online\/?/, ''), method = req.method;
+  const body = method === 'POST' ? await req.json().catch(() => ({})) : {};
+
+  /* ---------- public ---------- */
+  if (path === 'settings' && method === 'GET') {
+    const s = await settings();
+    return json({ plans: s.plans, kaspi: !!s.kaspi, ru: !!s.ru });
+  }
+  if (path === 'teachers' && method === 'GET') return json({ teachers: await onlineTeachers() });
+  const ph = path.match(/^photo\/([A-Za-z0-9-]+)$/);
+  if (ph && method === 'GET') {
+    const t = await U().get(`u/${ph[1]}/profile`, { type: 'json' }).catch(() => null);
+    if (!t || !t.online || !isStaff(t.role)) return new Response('Not found', { status: 404 });
+    const r = await P().getWithMetadata(ph[1], { type: 'arrayBuffer' }); if (!r) return new Response('Not found', { status: 404 });
+    return new Response(r.data, { headers: { 'Content-Type': r.metadata?.type || 'image/jpeg', 'Cache-Control': 'public, max-age=600' } });
+  }
+
+  // a teacher applies to teach online (no account needed): a private link (token) lets them follow it and pick an interview slot
+  if (path === 'teach' && method === 'POST') {
+    const name = str(body.name, 80), contact = str(body.contact, 120), email = str(body.email, 120);
+    if (!name || (!contact && !email)) return fail(400, 'details');
+    const t = { id: newId('ta'), token: tok(), at: new Date().toISOString(), status: 'new', name, email, contact, country: str(body.country, 60), native: str(body.native, 60),
+      english: str(body.english, 60), years: str(body.years, 20), levels: str(body.levels, 160), formats: str(body.formats, 160), certs: str(body.certs, 300),
+      about: str(body.about, 1500), video: str(body.video, 300), cv: str(body.cv, 300), hours: str(body.hours, 300), lang: body.lang === 'ru' ? 'ru' : 'en' };
+    const all = await listOf('teachApps'); all.push(t); await saveList('teachApps', all);
+    await tellAdmins([`🧑‍🏫 New online teacher application: ${t.name}${t.country ? ' (' + t.country + ')' : ''}`, t.english ? `English: ${t.english}` : '', t.years ? `Experience: ${t.years} years` : '',
+      t.levels ? `Levels: ${t.levels}` : '', `Review and invite to an interview: ${SITE}/online/admin/#t-${t.id}`].filter(Boolean).join('\n'));
+    return json({ ok: true, token: t.token, link: `${SITE}/online/teach/?t=${t.token}` });
+  }
+  const tv = path.match(/^teach\/([A-Za-z0-9_-]{20,40})(\/slot|\/room)?$/);
+  if (tv) {
+    const all = await listOf('teachApps'), t = all.find(x => x.token === tv[1]); if (!t) return fail(404, 'missing');
+    const slots = await listOf('slots');
+    if (!tv[2] && method === 'GET') return json(teachView(t, slots));
+    if (tv[2] === '/slot' && method === 'POST') {
+      if (t.status !== 'invited' && t.status !== 'booked') return fail(409, 'state');
+      const at = str(body.at, 40), sl = slots.find(x => x.at === at && (!x.taken || x.taken === t.id));
+      if (!sl || Date.parse(at) < Date.now() + 3600e3) return fail(409, 'taken');
+      for (const x of slots) if (x.taken === t.id) delete x.taken;
+      sl.taken = t.id; t.slot = at; t.status = 'booked';
+      await O().setJSON('slots', slots); await saveList('teachApps', all);
+      await tellAdmins(`📅 Interview booked: ${t.name} — ${new Date(at).toLocaleString('en-GB', { timeZone: 'Asia/Qostanay', dateStyle: 'medium', timeStyle: 'short' })} (Kostanay time)\nJoin: ${SITE}/online/admin/#t-${t.id}`);
+      return json(teachView(t, slots));
+    }
+    if (tv[2] === '/room' && method === 'GET') {   // the video room opens 15 minutes before the slot and closes 2 hours after
+      if (t.status !== 'booked' || !t.slot) return fail(409, 'state');
+      const d = Date.parse(t.slot) - Date.now(); if (d > 15 * 60e3 || d < -2 * 3600e3) return fail(425, 'early', { slot: t.slot });
+      const v = jaasToken({ room: 'ifinterview-' + t.id, name: t.name, email: t.email, id: t.id, moderator: false });
+      return v ? json({ video: v }) : fail(503, 'video');
+    }
+  }
+
+  /* ---------- signed in ---------- */
+  const me = await account(req);
+  if (!me) return fail(401, 'signin');
+  const { user, profile } = me, admin = profile && profile.role === 'admin';
+
+  // a student's application: one plan, an optional teacher, good times and a way to pay
+  if (path === 'apply' && method === 'POST') {
+    const s = await settings(), plan = s.plans.find(p => p.id === body.plan); if (!plan) return fail(400, 'plan');
+    const cur = body.pay === 'ru' ? 'rub' : 'kzt';
+    let teacher = null;
+    if (plan.kind !== 'self' && body.teacher && body.teacher !== 'any') { teacher = (await onlineTeachers()).find(t => t.uid === body.teacher) || null; }
+    const a = { id: newId('oa'), at: new Date().toISOString(), status: 'new', uid: user.id, name: str(body.name, 80) || profile?.name || '', email: profile?.email || user.email || '',
+      contact: str(body.contact, 120), country: str(body.country, 40), level: str(body.level, 20), goal: str(body.goal, 200), times: str(body.times, 200), note: str(body.note, 500),
+      plan: plan.id, planName: plan.en, kind: plan.kind, sessions: plan.sessions || 0, lessons: plan.lessons || 0, amount: plan[cur], cur, pay: cur === 'rub' ? 'ru' : 'kaspi',
+      teacher: teacher ? teacher.uid : '', teacherName: teacher ? teacher.name : '', lang: body.lang === 'ru' ? 'ru' : 'en' };
+    const all = await listOf('apps'); all.push(a); await saveList('apps', all);
+    if (profile) { profile.onlineApp = a.id; await U().setJSON(`u/${user.id}/profile`, profile); }
+    const money = a.cur === 'rub' ? `${a.amount.toLocaleString('ru-RU')} ₽ (transfer, Russia)` : `${a.amount.toLocaleString('ru-RU')} ₸ (Kaspi)`;
+    await tellAdmins([`🌐 New IF Online application: ${a.name || 'a student'}${a.country ? ' (' + a.country + ')' : ''}`, `Plan: ${plan.en} — ${money}`, a.level ? `Level: ${a.level}` : '',
+      a.teacherName ? `Teacher chosen: ${a.teacherName}` : (plan.kind !== 'self' ? 'Teacher: any' : ''), a.times ? `Good times: ${a.times}` : '', a.goal ? `Goal: ${a.goal}` : '',
+      `Waiting for the receipt. Confirm in one tap: ${SITE}/online/admin/#a-${a.id}`].filter(Boolean).join('\n'));
+    return json({ ok: true, app: appView(a, s) });
+  }
+  if (path === 'mine' && method === 'GET') {
+    const s = await settings(), all = await listOf('apps'), a = [...all].reverse().find(x => x.uid === user.id);
+    return json({ app: a ? appView(a, s) : null, name: profile?.name || '', signedIn: true });
+  }
+  if (path === 'receipt' && method === 'POST') {   // a photo or PDF of the payment, as a data URL
+    const all = await listOf('apps'), a = [...all].reverse().find(x => x.uid === user.id && x.status !== 'paid' && x.status !== 'declined');
+    if (!a) return fail(404, 'missing');
+    const m = String(body.file || '').match(/^data:(image\/(?:jpeg|png|webp|heic)|application\/pdf);base64,(.+)$/); if (!m) return fail(400, 'file');
+    const buf = Buffer.from(m[2], 'base64'); if (buf.length > 6e6) return fail(413, 'big');
+    await O().set('receipt/' + a.id, buf, { metadata: { type: m[1] } });
+    a.receipt = true; a.status = 'receipt'; a.receiptAt = new Date().toISOString(); await saveList('apps', all);
+    await tellAdmins(`🧾 Receipt uploaded: ${a.name} — ${a.planName}, ${a.amount.toLocaleString('ru-RU')} ${a.cur === 'rub' ? '₽' : '₸'}\nCheck and confirm in one tap: ${SITE}/online/admin/#a-${a.id}`);
+    return json({ ok: true, app: appView(a, await settings()) });
+  }
+
+  /* ---------- administrators ---------- */
+  if (!admin) return fail(403, 'admin');
+  if (path === 'admin' && method === 'GET') {
+    const s = await settings();
+    return json({ settings: s, apps: (await listOf('apps')).slice(-300).reverse(), teach: (await listOf('teachApps')).slice(-300).reverse().map(t => ({ ...t, token: undefined, link: `${SITE}/online/teach/?t=${t.token}` })),
+      slots: (await listOf('slots')).filter(x => Date.parse(x.at) > Date.now() - 864e5).sort((a, b) => a.at.localeCompare(b.at)) });
+  }
+  if (path === 'admin/settings' && method === 'POST') {
+    const cur = (await O().get('settings', { type: 'json' })) || {};
+    if (Array.isArray(body.plans)) cur.plans = body.plans.slice(0, 12).map(p => ({ ...DEFAULT_PLANS.find(d => d.id === p.id) || {}, ...p, kzt: Math.max(0, Math.round(+p.kzt || 0)), rub: Math.max(0, Math.round(+p.rub || 0)) }));
+    if (body.kaspi != null) cur.kaspi = str(body.kaspi, 600);
+    if (body.ru != null) cur.ru = str(body.ru, 600);
+    await O().setJSON('settings', cur); return json({ ok: true, settings: await settings() });
+  }
+  const ar = path.match(/^admin\/receipt\/([a-z0-9]+)$/);
+  if (ar && method === 'GET') {
+    const r = await O().getWithMetadata('receipt/' + ar[1], { type: 'arrayBuffer' }); if (!r) return new Response('Not found', { status: 404 });
+    return new Response(r.data, { headers: { 'Content-Type': r.metadata?.type || 'image/jpeg', 'Cache-Control': 'private, no-store' } });
+  }
+  const aa = path.match(/^admin\/app\/([a-z0-9]+)$/);
+  if (aa && method === 'POST') {
+    const all = await listOf('apps'), a = all.find(x => x.id === aa[1]); if (!a) return fail(404, 'missing');
+    if (body.action === 'paid') {
+      if (a.status === 'paid') return json({ ok: true, app: a });
+      a.status = 'paid'; a.paidAt = new Date().toISOString(); a.paidBy = profile.name || 'admin';
+      // access to the apps for a month (as Admin → accounts "paid"), and the speaking sessions of the plan
+      const p = await U().get(`u/${a.uid}/profile`, { type: 'json' }).catch(() => null);
+      if (p) {
+        const from = p.paidUntil && Date.parse(p.paidUntil) > Date.now() ? new Date(p.paidUntil) : new Date(); from.setMonth(from.getMonth() + 1);
+        p.paidUntil = from.toISOString(); p.track = p.track || 'outside'; delete p.request;
+        p.onlinePlan = { ...(p.onlinePlan || {}), plan: a.plan, kind: a.kind, teacher: a.teacher || '', teacherName: a.teacherName || '', until: p.paidUntil,
+          credits: (a.kind === 'speak' ? (a.sessions || 0) * 30 : 0) + (+(p.onlinePlan?.credits) || 0), lessons: (a.lessons || 0) + (+(p.onlinePlan?.lessons) || 0) };   // credits in minutes: a 15-min session uses 15
+        if (a.teacher) p.teacherChoice = { uid: a.teacher, name: a.teacherName, at: a.at, times: a.times, note: a.goal };
+        await U().setJSON(`u/${a.uid}/profile`, p);
+      }
+      if (a.cur === 'kzt') {   // the school's income list (rubles are recorded by hand, with the exchange rate of the day)
+        const fin = (await S().get('finance', { type: 'json' })) || [], today = new Date().toISOString().slice(0, 10);
+        fin.push({ id: newId('f'), month: today.slice(0, 7), date: today, type: 'income', category: 'IF Online', amount: a.amount, note: `${a.name} · ${a.planName}`, source: `online:${a.id}` });
+        await S().setJSON('finance', fin);
+      }
+      await addNote(a.uid, { kind: 'online', text: a.lang === 'ru' ? `✅ Оплата подтверждена. Тариф «${a.planName}» открыт до ${p ? p.paidUntil.slice(0, 10) : ''}.` : `✅ Payment confirmed. Your plan "${a.planName}" is open until ${p ? p.paidUntil.slice(0, 10) : ''}.` }).catch(() => {});
+    } else if (body.action === 'decline') { a.status = 'declined'; a.reason = str(body.reason, 300); }
+    else if (body.action === 'note') a.adminNote = str(body.note, 500);
+    else return fail(400, 'action');
+    await saveList('apps', all); return json({ ok: true, app: a });
+  }
+  const at = path.match(/^admin\/teach\/([a-z0-9]+)(\/room)?$/);
+  if (at) {
+    const all = await listOf('teachApps'), t = all.find(x => x.id === at[1]); if (!t) return fail(404, 'missing');
+    if (at[2] && method === 'GET') {
+      const v = jaasToken({ room: 'ifinterview-' + t.id, name: profile.name, email: profile.email, id: user.id, moderator: true });
+      return v ? json({ video: v }) : fail(503, 'video');
+    }
+    if (method === 'POST') {
+      if (body.action === 'invite') t.status = t.slot ? 'booked' : 'invited';
+      else if (body.action === 'decline') { t.status = 'declined'; const sl = await listOf('slots'); for (const x of sl) if (x.taken === t.id) delete x.taken; await O().setJSON('slots', sl); }
+      else if (body.action === 'hired') t.status = 'hired';
+      else if (body.action === 'note') t.adminNote = str(body.note, 500);
+      else return fail(400, 'action');
+      await saveList('teachApps', all); return json({ ok: true, teach: { ...t, token: undefined, link: `${SITE}/online/teach/?t=${t.token}` } });
+    }
+  }
+  if (path === 'admin/slots' && method === 'POST') {
+    const sl = await listOf('slots');
+    for (const x of [].concat(body.add || [])) { const d = Date.parse(x); if (d > Date.now() && !sl.some(y => y.at === new Date(d).toISOString())) sl.push({ at: new Date(d).toISOString() }); }
+    for (const x of [].concat(body.remove || [])) { const i = sl.findIndex(y => y.at === x && !y.taken); if (i >= 0) sl.splice(i, 1); }
+    const keep = sl.filter(x => Date.parse(x.at) > Date.now() - 30 * 864e5).sort((a, b) => a.at.localeCompare(b.at));
+    await O().setJSON('slots', keep); return json({ ok: true, slots: keep });
+  }
+  return fail(404, 'route');
+};
+
+export const config = { path: ['/api/online', '/api/online/*'] };
