@@ -1591,7 +1591,7 @@
       pst.appendChild(m);
     }
     function audUi() {
-      var bar = document.querySelector('#pst .ptools'), L = (AUD[n] || []).filter(function (a, i, A) { return A.findIndex(function (b) { return b.f === a.f; }) === i; });
+      var bar = document.querySelector('#pst .ptools'), L = (AUD[n] || AUD['*'] || []).filter(function (a, i, A) { return A.findIndex(function (b) { return b.f === a.f; }) === i; });   // '*': media for the whole lesson (on every slide)
       if (AU && !AU.hidden && !L.some(function (a) { return AU.dataset.f === a.f; })) { AU.querySelector('audio,video').pause(); AU.hidden = true; var q0 = $('#pst .paud-qr'); if (q0) q0.remove(); }
       if (!bar) return; var old = bar.querySelector('[data-aud]'); if (old) old.remove();
       if (!L.length) return;
@@ -3367,9 +3367,10 @@
     var A = null; try { var r = await fetch('/api/school/media/lessons/' + id + '/audio.json?v=' + (d ? d.v : '')); if (r.status === 403) A = 403; else if (r.ok) A = await r.json(); } catch (e) {}
     if (A === 403) { view.innerHTML = '<div class="empty" style="margin-top:30px">This audio is for IF Academy students and teachers. Please sign in with your school account.</div>'; return; }
     if (!d || !A) { view.innerHTML = '<div class="empty" style="margin-top:30px">No audio found for this lesson. <a href="#/">Back</a></div>'; return; }
-    var keys = Object.keys(A).map(Number).sort(function (a, b) { return a - b; }), here = +sn || keys[0], seen = {};
+    var keys = Object.keys(A).filter(function (k) { return k !== '*'; }).map(Number).sort(function (a, b) { return a - b; }), here = +sn || keys[0], seen = {};
     var item = function (a) { var src = '/api/school/media/' + esc(a.f) + '?v=' + esc(d.v); return '<div class="play-it"><b>' + (a.v ? '🎬 ' : '🎧 ') + esc(a.l || (a.v ? 'Video ' : 'Track ') + a.t) + '</b>' + (a.v ? '<video controls playsinline preload="metadata" src="' + src + '"></video>' : '<audio controls preload="none" src="' + src + '"></audio>') + '</div>'; };
     var bk = bookOf(d.book), mine = (A[here] || []).filter(function (a) { if (seen[a.f]) return false; seen[a.f] = 1; return true; });
+    if (!mine.length && A['*']) mine = A['*'].filter(function (a) { if (seen[a.f]) return false; seen[a.f] = 1; return true; });
     var rest = []; keys.forEach(function (k) { if (k === here) return; A[k].forEach(function (a) { if (!seen[a.f]) { seen[a.f] = 1; rest.push(a); } }); });
     view.innerHTML = '<div class="play"><small>' + esc(bk ? bk.title : '') + ' · ' + esc(d.unit) + '</small><h2>' + esc(d.title) + '</h2>' + mine.map(item).join('') +
       (rest.length ? '<details' + (mine.length ? '' : ' open') + '><summary>All audio and video of this lesson (' + rest.length + ')</summary>' + rest.map(item).join('') + '</details>' : '') + '</div>';
