@@ -1567,7 +1567,8 @@
     var AU = null;
     function audHit(e) {
       var L = AUD[n]; if (!L) return null; var r = cv.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * d.w, y = (e.clientY - r.top) / r.height * d.h;
-      return L.filter(function (a) { return a.r && x >= a.r[0] && x <= a.r[0] + a.r[2] && y >= a.r[1] && y <= a.r[1] + a.r[3]; })[0] || null;
+      var inb = function (q) { return q && x >= q[0] && x <= q[0] + q[2] && y >= q[1] && y <= q[1] + q[3]; };   // rs: more buttons for the same track
+      return L.filter(function (a) { return inb(a.r) || (a.rs || []).some(inb); })[0] || null;
     }
     function audPlay(a) {
       var pst = $('#pst'); if (!pst) return;
