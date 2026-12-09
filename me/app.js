@@ -1494,6 +1494,8 @@
     function img(name) {
       if (cache[name]) return cache[name];
       cache[name] = (async function () {
+        // sp: slides replaced from the private store in a locked deck (answer slides with the book page, director 9 Dec 2026)
+        if (d.sp && d.sp.indexOf(parseInt(name, 10)) >= 0) { var rs = await fetch('/api/school/media/lessons/' + id + '/' + name + '.webp?v=' + d.v); if (!rs.ok) throw new Error('slide ' + name); return createImageBitmap(await rs.blob()); }
         if (d.plain || d.store) { var rp = await fetch(SRC + name + '.webp?v=' + d.v); if (!rp.ok) throw new Error('slide ' + name); return createImageBitmap(await rp.blob()); }
         var r = await fetch('/lessons/' + id + '/' + name + '.bin?v=' + d.v); if (!r.ok) throw new Error('slide ' + name);
         var buf = new Uint8Array(await r.arrayBuffer());
