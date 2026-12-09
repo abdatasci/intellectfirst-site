@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B1930">
+<title>Teach English online with IF Academy · IF Online</title>
+<meta name="description" content="Apply to teach English online with IF Academy: speaking sessions of 15–30 minutes and 1-to-1 lessons on IF Online Classroom. Short form, then an online interview.">
+<link rel="icon" href="/brand/favicon-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Source+Sans+3:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="/online/kit.css?v=1">
+</head>
+<body>
+<main></main>
+<script src="/online/kit.js?v=1"></script>
+<script>
+(function () {
+  var K = IFK, t = K.t, esc = K.esc, $ = K.$, ST = null;
+  var token = new URLSearchParams(location.search).get('t') || (function () { try { return localStorage.getItem('if.online.teachToken'); } catch (e) { return null; } })();
+  K.top(t('Teach with IF', 'Преподавать в IF'), function () { token ? track() : ST && ST.redraw(); });
+  if (token) return track();
+
+  var S = { name: '', country: '', native: '', english: '', years: '', levels: [], formats: [], certs: [], certText: '', about: '', video: '', cv: '', hours: '', contact: '', email: '' };
+  var txt = function (id, label, hint, key, opt) { return '<label class="f"><span>' + label + '</span>' + (opt && opt.area ? '<textarea class="t" id="' + id + '" maxlength="' + (opt.max || 1400) + '">' + esc(S[key]) + '</textarea>' : '<input class="t" id="' + id + '" maxlength="' + ((opt && opt.max) || 120) + '" value="' + esc(S[key]) + '"' + (opt && opt.type ? ' type="' + opt.type + '"' : '') + '>') + (hint ? '<em>' + hint + '</em>' : '') + '</label>'; };
+  var bind = function (refresh, map) { Object.keys(map).forEach(function (id) { $('#' + id).oninput = function () { S[map[id]] = this.value; refresh(); }; }); };
+  var steps = [
+    { id: 'hello', btn: function () { return t('Start', 'Начать'); }, render: function (el) {
+        el.innerHTML = '<h1>' + t('Teach English online with IF Academy', 'Преподавайте английский онлайн с IF Academy') + '</h1><p class="lead">' + t('Students study on the IF apps, then book you for 15–30 minute speaking sessions or 1-to-1 lessons on IF Online Classroom: video, slides and chat in one place. You set your hours; students never see your contacts.', 'Студенты учатся в приложениях IF, а затем бронируют вас на разговорные сессии 15–30 минут или индивидуальные уроки в IF Online Classroom: видео, слайды и чат в одном месте. Вы сами задаёте часы; контакты студентам не видны.') + '</p>' +
+          '<div class="card"><b>' + t('How it works', 'Как это устроено') + '</b><ol style="margin:8px 0 0;padding-left:20px"><li>' + t('Fill in this form — about 5 minutes', 'Заполните анкету — около 5 минут') + '</li><li>' + t('We invite you to a 30-minute online interview: you pick the time', 'Пригласим на онлайн-интервью 30 минут — время выбираете вы') + '</li><li>' + t('A short demo lesson, then you start getting students', 'Короткий демо-урок — и вы начинаете получать студентов') + '</li></ol></div>';
+      } },
+    { id: 'who', render: function (el, s, next, refresh) {
+        el.innerHTML = '<h1>' + t('About you', 'О вас') + '</h1>' + txt('a1', t('Full name', 'Имя и фамилия'), '', 'name', { max: 80 }) + txt('a2', t('Country and city', 'Страна и город'), '', 'country', { max: 60 }) + txt('a3', t('Native language(s)', 'Родной язык'), '', 'native', { max: 60 });
+        bind(refresh, { a1: 'name', a2: 'country', a3: 'native' });
+      }, ok: function (s) { return s.name.trim().length > 2 && s.country.trim().length > 1; } },
+    { id: 'english', render: function (el, s, next) {
+        el.innerHTML = '<h1>' + t('Your English', 'Ваш английский') + '</h1>';
+        K.choice(el, [['Native', t('Native speaker', 'Носитель языка')], ['C2', 'C2 — Proficient'], ['C1', 'C1 — Advanced'], ['B2', 'B2 — Upper-intermediate']].map(function (x) { return { v: x[0], b: x[1] }; }), s.english, function (v) { s.english = v; next(); });
+      }, ok: function (s) { return !!s.english; } },
+    { id: 'exp', render: function (el, s, next) {
+        el.innerHTML = '<h1>' + t('How long have you taught English?', 'Сколько лет вы преподаёте английский?') + '</h1>';
+        K.choice(el, [['0', t('Not yet — I want to start', 'Пока нет — хочу начать')], ['1', t('Less than 2 years', 'Меньше 2 лет')], ['2-5', t('2–5 years', '2–5 лет')], ['5+', t('More than 5 years', 'Больше 5 лет')]].map(function (x) { return { v: x[0], b: x[1] }; }), s.years, function (v) { s.years = v; next(); });
+      }, ok: function (s) { return !!s.years; } },
+    { id: 'what', render: function (el, s, next, refresh) {
+        el.innerHTML = '<h1>' + t('What would you like to teach?', 'Что вы хотите преподавать?') + '</h1><div class="group">' + t('Levels', 'Уровни') + '</div><div id="w1"></div><div class="group">' + t('Formats', 'Форматы') + '</div><div id="w2"></div><div class="group">' + t('Certificates', 'Сертификаты') + '</div><div id="w3"></div>';
+        K.chips($('#w1'), ['A0–A1', 'A2', 'B1', 'B2', 'C1', 'IELTS', t('Kids', 'Дети'), 'Business'].map(function (v) { return { v: v, b: v }; }), s.levels, refresh);
+        K.chips($('#w2'), [['speak', t('Speaking sessions 15–30 min', 'Разговорные сессии 15–30 мин')], ['one', t('1-to-1 lessons 60 min', 'Индивидуальные уроки 60 мин')], ['group', t('Small groups', 'Мини-группы')]].map(function (x) { return { v: x[0], b: x[1] }; }), s.formats, refresh);
+        K.chips($('#w3'), ['CELTA', 'DELTA', 'TEFL/TESOL', 'IELTS 7+', t('Teaching degree', 'Пед. образование'), t('None yet', 'Пока нет')].map(function (v) { return { v: v, b: v }; }), s.certs, refresh);
+      }, ok: function (s) { return s.levels.length > 0 && s.formats.length > 0; } },
+    { id: 'about', render: function (el, s, next, refresh) {
+        el.innerHTML = '<h1>' + t('Tell students about yourself', 'Расскажите о себе студентам') + '</h1>' +
+          txt('b1', t('A few sentences: how you teach and what you enjoy', 'Пара предложений: как вы преподаёте и что любите'), t('In English, please. This becomes your profile if you join.', 'На английском, пожалуйста. Это станет вашим профилем.'), 'about', { area: 1 }) +
+          txt('b2', t('Short video introduction (link, optional)', 'Видео-знакомство (ссылка, необязательно)'), t('YouTube, Google Drive, Telegram — 1–2 minutes is perfect', 'YouTube, Google Drive, Telegram — 1–2 минуты идеально'), 'video', { max: 300, type: 'url' }) +
+          txt('b3', t('CV or LinkedIn (link, optional)', 'Резюме или LinkedIn (ссылка, необязательно)'), '', 'cv', { max: 300, type: 'url' });
+        bind(refresh, { b1: 'about', b2: 'video', b3: 'cv' });
+      }, ok: function (s) { return s.about.trim().length > 40; } },
+    { id: 'reach', btn: function () { return t('Send application', 'Отправить анкету'); }, render: function (el, s, next, refresh) {
+        el.innerHTML = '<h1>' + t('Hours and contacts', 'Часы и контакты') + '</h1>' +
+          txt('c1', t('When can you teach? (Kostanay time, UTC+5)', 'Когда вы можете преподавать? (время Костаная, UTC+5)'), t('e.g. weekdays 18–22, Saturday mornings', 'например, будни 18–22, субботы утром'), 'hours', { max: 300 }) +
+          txt('c2', t('Telegram or WhatsApp', 'Telegram или WhatsApp'), t('For the interview invitation only', 'Только для приглашения на интервью'), 'contact', { max: 120 }) +
+          txt('c3', t('Email', 'Email'), '', 'email', { max: 120, type: 'email' });
+        bind(refresh, { c1: 'hours', c2: 'contact', c3: 'email' });
+      }, ok: function (s) { return s.hours.trim().length > 2 && (s.contact.trim().length > 3 || /@/.test(s.email)); },
+      submit: async function (s) {
+        var b = $('#kn'); b.disabled = true;
+        try {
+          var r = await K.api('teach', { body: { name: s.name, country: s.country, native: s.native, english: s.english, years: s.years, levels: s.levels.join(', '), formats: s.formats.join(', '), certs: s.certs.join(', '),
+            about: s.about, video: s.video, cv: s.cv, hours: s.hours, contact: s.contact, email: s.email, lang: K.lang } });
+          try { localStorage.setItem('if.online.teachToken', r.token); } catch (e) {}
+          ST.clear(); location.href = '/online/teach/?t=' + r.token;
+        } catch (e) { b.disabled = false; K.toast(t('Could not send. Please try again.', 'Не удалось отправить. Попробуйте ещё раз.')); }
+      } }
+  ];
+  ST = K.stepper({ key: 'if.online.teach', state: S, steps: steps });
+
+  /* the applicant's private page: status, interview slot, the video room */
+  async function track() {
+    K.progress(1);
+    var a; try { a = await K.api('teach/' + token); } catch (e) { $('main').innerHTML = '<h1>' + t('Link not found', 'Ссылка не найдена') + '</h1><p><a href="/online/teach/" onclick="localStorage.removeItem(\'if.online.teachToken\')">' + t('Apply again', 'Подать анкету снова') + '</a></p>'; return; }
+    var head = '<div class="step-n">' + t('Your application', 'Ваша анкета') + '</div><h1>' + esc(a.name) + '</h1>';
+    var link = '<p class="muted">' + t('Keep this page: it is your private link.', 'Сохраните эту страницу: это ваша личная ссылка.') + ' <a href="' + location.pathname + '?t=' + token + '">' + location.host + '/online/teach/?t=…</a></p>';
+    if (a.status === 'new') $('main').innerHTML = head + '<div class="card">⏳ ' + t('Thank you! IF Academy is reviewing your application — usually within 2 working days. When you are invited, this page shows interview times to choose from.', 'Спасибо! IF Academy рассматривает анкету — обычно до 2 рабочих дней. Когда вас пригласят, здесь появится выбор времени интервью.') + '</div>' + link;
+    else if (a.status === 'declined') $('main').innerHTML = head + '<div class="card">' + t('Thank you for applying. We cannot offer a place right now, and we will keep your details for the future.', 'Спасибо за анкету. Сейчас мы не можем предложить место, но сохраним ваши данные на будущее.') + '</div>';
+    else if (a.status === 'hired') $('main').innerHTML = head + '<div class="card ok">🎉 ' + t('Welcome to IF Academy! You will receive your account details.', 'Добро пожаловать в IF Academy! Вы получите данные для входа.') + '</div>';
+    else if (a.status === 'invited') {
+      $('main').innerHTML = head + '<p class="lead">' + t('You are invited to a 30-minute online interview. Choose a time (shown in your time zone):', 'Приглашаем вас на онлайн-интервью 30 минут. Выберите время (в вашем часовом поясе):') + '</p><div id="sl"></div>' + link;
+      if (!a.slots.length) $('#sl').innerHTML = '<div class="card">' + t('New times are being added — please check this page again later today.', 'Скоро появятся новые слоты — загляните на эту страницу позже сегодня.') + '</div>';
+      else K.choice($('#sl'), a.slots.map(function (s) { return { v: s, ic: '📅', b: K.when(s) }; }), '', async function (v) { try { await K.api('teach/' + token + '/slot', { body: { at: v } }); track(); } catch (e) { K.toast(t('That time was just taken — choose another.', 'Это время только что заняли — выберите другое.')); track(); } }, 'two');
+    } else if (a.status === 'booked') {
+      $('main').innerHTML = head + '<div class="card"><b>📅 ' + t('Interview', 'Интервью') + ': ' + K.when(a.slot) + '</b><p class="muted">' + t('The room opens 15 minutes before. Use a computer or phone with a camera and headphones.', 'Комната откроется за 15 минут. Нужен компьютер или телефон с камерой и наушники.') + '</p><button class="btn go" id="join">' + t('Join the interview', 'Войти на интервью') + '</button></div>' +
+        '<p><button class="btn ghost sm" id="chg">' + t('Change the time', 'Изменить время') + '</button></p>' + link;
+      $('#join').onclick = async function () { try { var r = await K.api('teach/' + token + '/room'); K.room(r.video, a.name); } catch (e) { K.toast(e.status === 425 ? t('The room opens 15 minutes before the interview.', 'Комната откроется за 15 минут до интервью.') : t('Video is not available right now.', 'Видео сейчас недоступно.')); } };
+      $('#chg').onclick = function () {
+        $('main').innerHTML = head + '<p class="lead">' + t('Choose a new time:', 'Выберите новое время:') + '</p><div id="sl"></div>';
+        if (!a.slots.length) $('#sl').innerHTML = '<div class="card">' + t('No other times right now.', 'Других слотов пока нет.') + '</div>';
+        else K.choice($('#sl'), a.slots.map(function (s) { return { v: s, ic: '📅', b: K.when(s) }; }), '', async function (v) { try { await K.api('teach/' + token + '/slot', { body: { at: v } }); track(); } catch (e) { K.toast(t('That time was just taken.', 'Это время заняли.')); track(); } }, 'two');
+      };
+    }
+  }
+})();
+</script>
+</body>
+</html>

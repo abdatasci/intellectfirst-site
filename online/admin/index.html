@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B1930">
+<meta name="robots" content="noindex">
+<title>IF Online · Admin</title>
+<link rel="icon" href="/brand/favicon-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Source+Sans+3:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="/online/kit.css?v=1">
+<style>
+main{max-width:980px;padding-bottom:60px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 18px}
+.tabs button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 15px;font-weight:700;cursor:pointer}
+.tabs button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.tabs .n{display:inline-block;min-width:20px;padding:0 6px;margin-left:6px;border-radius:999px;background:var(--oak);color:#fff;font-size:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.st{display:inline-block;font-size:12.5px;font-weight:700;border-radius:999px;padding:3px 10px;background:var(--wash);border:1px solid var(--line)}
+.st.paid,.st.hired,.st.booked{background:#e6f4ec;border-color:#b9dfc8;color:var(--ok)}
+.st.receipt,.st.new,.st.invited{background:#fff3d6;border-color:var(--oak-light);color:#6b4d16}
+.st.declined{color:var(--bad)}
+.card.hl{box-shadow:0 0 0 3px var(--oak)}
+.kv{display:grid;grid-template-columns:150px 1fr;gap:4px 12px;font-size:15px;margin-top:10px}
+.kv dt{color:var(--ink-soft)}.kv dd{margin:0;white-space:pre-line;word-break:break-word}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left}
+td input{width:100px;padding:7px 9px;border:1.5px solid var(--line);border-radius:8px;font:inherit}
+.rc{max-width:100%;max-height:420px;border-radius:10px;border:1px solid var(--line);margin-top:10px}
+</style>
+</head>
+<body>
+<main><p class="muted">…</p></main>
+<script src="/online/kit.js?v=1"></script>
+<script>
+(async function () {
+  var K = IFK, esc = K.esc, $ = K.$, D = null, TAB = 'apps';
+  K.lang = 'en'; K.top('Admin', function () {}); K.progress(1);
+  try { D = await K.api('admin'); } catch (e) { $('main').innerHTML = e.status === 401 ? '<h1>Please sign in</h1><p><a class="btn go" href="/me/#/login?next=/online/admin/">Sign in</a></p>' : '<h1>Administrators only</h1><p class="muted">Sign in with the director or manager account.</p>'; return; }
+  var hash = location.hash.slice(1); if (/^t-/.test(hash)) TAB = 'teach';
+  function draw() {
+    var waitA = D.apps.filter(function (a) { return a.status === 'new' || a.status === 'receipt'; }).length, waitT = D.teach.filter(function (x) { return x.status === 'new' || x.status === 'booked'; }).length;
+    $('main').innerHTML = '<h1>IF Online</h1><p class="lead">Student applications, teacher applications, interview times and prices. Contacts here are for administrators only.</p>' +
+      '<div class="tabs">' + [['apps', '🎓 Students', waitA], ['teach', '🧑‍🏫 Teachers', waitT], ['slots', '📅 Interview times', 0], ['set', '💰 Prices & payment', 0]].map(function (x) { return '<button data-t="' + x[0] + '" class="' + (TAB === x[0] ? 'on' : '') + '">' + x[1] + (x[2] ? '<span class="n">' + x[2] + '</span>' : '') + '</button>'; }).join('') + '</div><div id="tb"></div>';
+    K.$$('.tabs button').forEach(function (b) { b.onclick = function () { TAB = b.dataset.t; draw(); }; });
+    ({ apps: apps, teach: teach, slots: slots, set: set })[TAB]($('#tb'));
+    var h = hash && document.getElementById(hash); if (h) { h.classList.add('hl'); h.scrollIntoView({ block: 'center' }); hash = ''; }
+  }
+  var dt = function (iso) { return iso ? new Date(iso).toLocaleString('en-GB', { timeZone: 'Asia/Qostanay', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : ''; };
+  var kv = function (rows) { return '<dl class="kv">' + rows.filter(function (r) { return r[1]; }).map(function (r) { return '<dt>' + r[0] + '</dt><dd>' + esc(r[1]) + '</dd>'; }).join('') + '</dl>'; };
+
+  function apps(el) {
+    if (!D.apps.length) { el.innerHTML = '<p class="muted">No applications yet. Students apply at <a href="/online/apply/">intellectfirst.com/online/apply/</a>.</p>'; return; }
+    el.innerHTML = D.apps.map(function (a) {
+      return '<div class="card" id="a-' + a.id + '"><div class="row" style="margin:0"><b style="font-size:18px">' + esc(a.name || 'Student') + '</b><span class="st ' + (a.status === 'paid' && a.auto && !a.checked ? 'receipt' : a.status) + '">' + (a.status === 'paid' && a.auto && !a.checked ? 'open — check the money arrived' : ({ new: 'waiting for payment', receipt: 'receipt to check', paid: 'paid', declined: 'declined' }[a.status] || a.status)) + '</span><span class="muted" style="margin-left:auto">' + dt(a.at) + '</span></div>' +
+        kv([['Plan', a.planName + ' — ' + K.money(a.amount, a.cur)], ['Pays by', a.pay === 'ru' ? 'Bank transfer (Russia)' : 'Kaspi'], ['Teacher', a.teacherName || (a.kind === 'self' ? '' : 'any')], ['Level', a.level], ['Goal', a.goal], ['Good times', a.times], ['Country', a.country],
+          ['Contact', a.contact], ['Email', a.email], ['Note', a.note], ['Confirmed', a.paidAt ? dt(a.paidAt) + ' by ' + (a.paidBy || '') : '']]) +
+        (a.receipt ? '<div id="rc-' + a.id + '"><button class="btn ghost sm" data-rc="' + a.id + '">🧾 Show receipt</button></div>' : '') +
+        (a.status === 'paid' && a.auto && !a.checked ? '<div class="row"><button class="btn go sm" style="flex:none" data-ok="' + a.id + '">✓ Money arrived</button><button class="btn red sm" data-rv="' + a.id + '">✗ Not paid — remove access</button></div>' : '') +
+        (a.status !== 'paid' && a.status !== 'declined' ? '<div class="row"><button class="btn go sm" style="flex:none" data-paid="' + a.id + '">✓ Payment received — open access</button><button class="btn red sm" data-dec="' + a.id + '">Decline</button></div>' : '') + '</div>';
+    }).join('');
+    K.$$('[data-rc]', el).forEach(function (b) { b.onclick = async function () { var r = await fetch('/api/online/admin/receipt/' + b.dataset.rc, { credentials: 'same-origin' }); var bl = await r.blob(), u = URL.createObjectURL(bl);
+      $('#rc-' + b.dataset.rc).innerHTML = /pdf/.test(bl.type) ? '<a class="btn ghost sm" href="' + u + '" target="_blank">Open PDF receipt</a>' : '<img class="rc" src="' + u + '" alt="receipt">'; }; });
+    K.$$('[data-paid]', el).forEach(function (b) { b.onclick = async function () { var a = D.apps.find(function (x) { return x.id === b.dataset.paid; }); if (!confirm('Confirm ' + K.money(a.amount, a.cur) + ' from ' + a.name + ' and open "' + a.planName + '" for a month?')) return; b.disabled = true;
+      try { var r = await K.api('admin/app/' + a.id, { body: { action: 'paid' } }); Object.assign(a, r.app); K.toast('Confirmed — access is open'); draw(); } catch (e) { b.disabled = false; K.toast('Could not confirm'); } }; });
+    K.$$('[data-ok]', el).forEach(function (b) { b.onclick = async function () { b.disabled = true; var a = D.apps.find(function (x) { return x.id === b.dataset.ok; }); try { var r = await K.api('admin/app/' + a.id, { body: { action: 'checked' } }); Object.assign(a, r.app); draw(); } catch (e) { b.disabled = false; K.toast('Could not save'); } }; });
+    K.$$('[data-rv]', el).forEach(function (b) { b.onclick = async function () { var a = D.apps.find(function (x) { return x.id === b.dataset.rv; }); if (!confirm('Remove "' + a.planName + '" from ' + a.name + '? Their account goes back to how it was, and the income line is taken out.')) return; b.disabled = true;
+      try { var r = await K.api('admin/app/' + a.id, { body: { action: 'revoke' } }); Object.assign(a, r.app); K.toast('Access removed'); draw(); } catch (e) { b.disabled = false; K.toast('Could not remove'); } }; });
+    K.$$('[data-dec]', el).forEach(function (b) { b.onclick = async function () { var why = prompt('Decline — reason (only you see it):'); if (why == null) return; var a = D.apps.find(function (x) { return x.id === b.dataset.dec; }); var r = await K.api('admin/app/' + a.id, { body: { action: 'decline', reason: why } }); Object.assign(a, r.app); draw(); }; });
+  }
+
+  function teach(el) {
+    if (!D.teach.length) { el.innerHTML = '<p class="muted">No teacher applications yet. Share <a href="/online/teach/">intellectfirst.com/online/teach/</a>.</p>'; return; }
+    el.innerHTML = D.teach.map(function (x) {
+      return '<div class="card" id="t-' + x.id + '"><div class="row" style="margin:0"><b style="font-size:18px">' + esc(x.name) + '</b><span class="st ' + x.status + '">' + x.status + '</span><span class="muted" style="margin-left:auto">' + dt(x.at) + '</span></div>' +
+        kv([['Country', x.country], ['Native language', x.native], ['English', x.english], ['Experience', x.years ? x.years + ' years' : ''], ['Levels', x.levels], ['Formats', x.formats], ['Certificates', x.certs], ['About', x.about], ['Hours', x.hours],
+          ['Video', x.video], ['CV', x.cv], ['Contact', x.contact], ['Email', x.email], ['Interview', x.slot ? dt(x.slot) + ' (Kostanay)' : '']]) +
+        '<div class="row">' + (x.status === 'new' ? '<button class="btn go sm" style="flex:none" data-act="invite" data-id="' + x.id + '">Invite to interview</button><button class="btn red sm" data-act="decline" data-id="' + x.id + '">Decline</button>' : '') +
+        (x.status === 'invited' || x.status === 'booked' ? '<button class="btn ghost sm" data-copy="' + x.id + '">📋 Copy invitation message</button>' : '') +
+        (x.status === 'booked' ? '<button class="btn gold sm" data-room="' + x.id + '">🎥 Join interview</button><button class="btn ghost sm" data-act="hired" data-id="' + x.id + '">✓ Hired</button><button class="btn red sm" data-act="decline" data-id="' + x.id + '">Decline</button>' : '') + '</div></div>';
+    }).join('');
+    K.$$('[data-act]', el).forEach(function (b) { b.onclick = async function () { var x = D.teach.find(function (y) { return y.id === b.dataset.id; }); if (b.dataset.act === 'decline' && !confirm('Decline ' + x.name + '?')) return;
+      var r = await K.api('admin/teach/' + x.id, { body: { action: b.dataset.act } }); Object.assign(x, r.teach); draw(); if (b.dataset.act === 'invite') copyMsg(x); }; });
+    K.$$('[data-copy]', el).forEach(function (b) { b.onclick = function () { copyMsg(D.teach.find(function (y) { return y.id === b.dataset.copy; })); }; });
+    K.$$('[data-room]', el).forEach(function (b) { b.onclick = async function () { try { var r = await K.api('admin/teach/' + b.dataset.room + '/room'); K.room(r.video, 'IF Academy'); } catch (e) { K.toast('Video is not available'); } }; });
+  }
+  function copyMsg(x) {
+    var free = D.slots.filter(function (s) { return !s.taken && Date.parse(s.at) > Date.now() + 3600e3; }).length;
+    var msg = 'Hello ' + x.name.split(' ')[0] + '! Thank you for applying to teach online with IF Academy. We would like to invite you to a 30-minute online interview. Please choose a time that suits you here: ' + x.link + '\n\nBest regards,\nIF Academy';
+    (navigator.clipboard ? navigator.clipboard.writeText(msg) : Promise.reject()).then(function () { K.toast('Invitation copied — send it to ' + (x.contact || x.email) + (free ? '' : '. Add interview times first!')); }, function () { prompt('Copy and send:', msg); });
+  }
+
+  function slots(el) {
+    el.innerHTML = '<div class="card"><b>Add interview times</b><p class="muted">Kostanay time. Invited teachers choose one of the free times; each lasts 30 minutes.</p><div class="row"><input class="t" type="date" id="sd" style="width:auto"><input class="t" type="time" id="st" step="900" style="width:auto"><button class="btn go sm" style="flex:none" id="sa">Add</button></div>' +
+      '<div class="row"><span class="muted">Quick add for the chosen day:</span>' + ['10:00', '12:00', '15:00', '17:00', '19:00'].map(function (h) { return '<button class="chip" data-q="' + h + '">' + h + '</button>'; }).join('') + '</div></div>' +
+      '<div class="card"><b>Upcoming</b>' + (D.slots.length ? '<table>' + D.slots.map(function (s) { var x = s.taken && D.teach.find(function (y) { return y.id === s.taken; });
+        return '<tr><td>' + dt(s.at) + '</td><td>' + (x ? '📅 ' + esc(x.name) : '<span class="muted">free</span>') + '</td><td style="text-align:right">' + (x ? '' : '<button class="btn red sm" data-del="' + s.at + '">Remove</button>') + '</td></tr>'; }).join('') + '</table>' : '<p class="muted">No times yet.</p>') + '</div>';
+    var d0 = new Date(Date.now() + 5 * 3600e3 + 864e5).toISOString().slice(0, 10); $('#sd').value = d0;
+    var add = async function (hm) { var d = $('#sd').value; if (!d || !hm) return; var iso = d + 'T' + hm + ':00+05:00'; var r = await K.api('admin/slots', { body: { add: [iso] } }); D.slots = r.slots; draw(); };
+    $('#sa').onclick = function () { add($('#st').value); };
+    K.$$('[data-q]', el).forEach(function (b) { b.onclick = function () { add(b.dataset.q); }; });
+    K.$$('[data-del]', el).forEach(function (b) { b.onclick = async function () { var r = await K.api('admin/slots', { body: { remove: [b.dataset.del] } }); D.slots = r.slots; draw(); }; });
+  }
+
+  function set(el) {
+    var s = D.settings;
+    el.innerHTML = '<div class="card"><b>Plans and prices</b><p class="muted">Tenge for Kazakhstan and other countries, rubles for Russia. Set from Kostanay market prices on 8 Dec 2026 — change any time.</p><table><tr><th>Plan</th><th>₸</th><th>₽</th></tr>' +
+      s.plans.map(function (p, i) { return '<tr><td>' + esc(p.en) + '</td><td><input data-i="' + i + '" data-k="kzt" value="' + p.kzt + '" inputmode="numeric"></td><td><input data-i="' + i + '" data-k="rub" value="' + p.rub + '" inputmode="numeric"></td></tr>'; }).join('') + '</table></div>' +
+      '<div class="card"><b>Kaspi Pay link (business account)</b><p class="muted">The main way to pay for Kazakhstan and other countries — a big "Pay with Kaspi Pay" button.</p><input class="t" id="kl" value="' + esc(s.kaspiLink) + '"></div>' +
+      '<div class="card"><b>Phone transfer in Kazakhstan</b><p class="muted">Shown under the Kaspi Pay button as the second way.</p><textarea class="t" id="kp">' + esc(s.kaspi) + '</textarea></div>' +
+      '<div class="card"><b>Transfer details for Russia</b><p class="muted">Shown only to applicants from Russia: bank, card or phone number (СБП), name. Kept in the school database, not in the website code.</p><textarea class="t" id="rp">' + esc(s.ru) + '</textarea></div>' +
+      '<button class="btn go" id="sv" style="max-width:260px">Save</button>';
+    $('#sv').onclick = async function () {
+      var plans = s.plans.map(function (p) { return Object.assign({}, p); });
+      K.$$('[data-i]', el).forEach(function (i) { plans[+i.dataset.i][i.dataset.k] = +i.value.replace(/\D/g, '') || 0; });
+      try { var r = await K.api('admin/settings', { body: { plans: plans, kaspiLink: $('#kl').value, kaspi: $('#kp').value, ru: $('#rp').value } }); D.settings = r.settings; K.toast('Saved'); } catch (e) { K.toast('Could not save'); }
+    };
+  }
+  draw();
+})();
+</script>
+</body>
+</html>

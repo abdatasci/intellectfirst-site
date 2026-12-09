@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B1930">
+<title>Speaking sessions · IF Online</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/brand/favicon-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Source+Sans+3:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="/online/kit.css?v=1">
+<style>
+main{max-width:900px}
+.big{font:400 44px var(--display);line-height:1}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.slots .chip{border-radius:12px;text-align:left;padding:10px 12px}
+.sess{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.sess .when{font-weight:700;min-width:170px}
+/* the room: video + speaking deck side by side (stacked on phones) */
+.room{position:fixed;inset:0;background:#0B1930;z-index:50;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr}
+.room .rh{grid-column:1/-1;display:flex;align-items:center;gap:10px;padding:8px 12px;color:#fff}
+.room .rh .sp{flex:1}
+.room #rv{background:#000}
+.deck{background:var(--wash);display:flex;flex-direction:column;min-height:0}
+.slide{flex:1;overflow:auto;padding:28px 30px;background:#fff;margin:12px;border-radius:14px;box-shadow:0 10px 30px -20px rgba(0,0,0,.5)}
+.slide .k{font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--oak-deep)}
+.slide h2{font:400 34px var(--display);line-height:1.1;margin:8px 0 16px}
+.slide ol,.slide ul{font-size:21px;line-height:1.45;padding-left:24px}
+.slide li{margin:6px 0}
+.slide .words{display:flex;flex-wrap:wrap;gap:8px}
+.slide .words span{background:var(--wash);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:19px;font-weight:600}
+.slide .frame{font:italic 400 26px var(--display);background:#fff8e6;border-left:4px solid var(--oak);padding:14px 18px;border-radius:8px}
+.slide .roles{display:grid;gap:12px}
+.slide .roles div{border:1px solid var(--line);border-radius:12px;padding:14px;font-size:19px}
+.deck .dn{display:flex;gap:8px;align-items:center;padding:0 12px 12px}
+.deck .dn .sp{flex:1;text-align:center;color:var(--ink-soft);font-size:14px}
+@media(max-width:820px){.room{grid-template-columns:1fr;grid-template-rows:auto 38vh 1fr}.slide h2{font-size:26px}.slide ol,.slide ul{font-size:18px}}
+</style>
+</head>
+<body>
+<main><p class="muted">…</p></main>
+<script src="/online/kit.js?v=1"></script>
+<script>
+(async function () {
+  var K = IFK, t = K.t, esc = K.esc, $ = K.$, D = null, DECKS = null;
+  K.top(t('Speaking sessions', 'Разговорные сессии'), function () { draw(); }); K.progress(1);
+  async function load() { try { D = await K.api('speak'); } catch (e) { $('main').innerHTML = e.status === 401 ? '<h1>' + t('Please sign in', 'Войдите') + '</h1><p><a class="btn go" href="/me/#/login?next=/online/speak/">' + t('Sign in', 'Войти') + '</a></p>' : '<p>' + t('Something went wrong.', 'Что-то пошло не так.') + '</p>'; return false; } return true; }
+  async function decks() { if (!DECKS) { try { DECKS = await (await fetch('/online/speaking-decks.json?v=1')).json(); } catch (e) { DECKS = {}; } } return DECKS; }
+  var deckName = function (k) { var d = DECKS && DECKS[k]; return d ? d.level + ' · ' + t('Unit', 'Урок') + ' ' + d.unit + ': ' + d.title : (k || t('Free conversation', 'Свободная беседа')); };
+  if (!(await load())) return; await decks();
+
+  function draw() {
+    var s = D.student, T = D.teacher, h = '';
+    if (T) {
+      h += '<div class="step-n">' + t('Teacher', 'Преподаватель') + '</div><h1>' + t('Your speaking sessions', 'Ваши разговорные сессии') + '</h1>';
+      var up = T.sessions.filter(function (x) { return x.status === 'booked'; }).sort(function (a, b) { return a.at.localeCompare(b.at); });
+      h += '<div class="card"><b>' + t('Booked', 'Записи') + '</b>' + (up.length ? up.map(function (x) { return '<div class="sess" style="margin-top:10px"><span class="when">' + K.when(x.at) + ' · ' + x.mins + ' ' + t('min', 'мин') + '</span><span>' + esc(x.studentName) + ' — ' + esc(deckName(x.deck)) + '</span><span style="flex:1"></span><button class="btn gold sm" data-join="' + x.id + '">🎥 ' + t('Join', 'Войти') + '</button><button class="btn red sm" data-cancel="' + x.id + '">' + t('Cancel', 'Отменить') + '</button></div>'; }).join('') : '<p class="muted">' + t('No bookings yet.', 'Пока нет записей.') + '</p>') + '</div>';
+      h += '<div class="card"><b>' + t('Open slots (30 min each, Kostanay time)', 'Открытые слоты (по 30 мин, время Костаная)') + '</b><p class="muted">' + t('Students book them up to 2 hours before. Add the times you are free.', 'Студенты бронируют не позднее чем за 2 часа. Добавьте свободное время.') + '</p>' +
+        '<div class="row" style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0"><input class="t" type="date" id="sd" style="width:auto"><input class="t" type="time" id="stm" step="1800" style="width:auto"><button class="btn go sm" style="flex:none" id="sadd">' + t('Add', 'Добавить') + '</button><button class="btn ghost sm" id="sadd4">' + t('+ 4 slots from this time', '+ 4 слота с этого времени') + '</button></div>' +
+        '<div class="slots">' + (T.mine.length ? T.mine.map(function (x) { return '<span class="chip' + (x.taken ? ' on' : '') + '">' + K.when(x.at) + (x.taken ? ' · ' + t('booked', 'занято') : ' <a href="#" data-rm="' + x.id + '" title="remove">✕</a>') + '</span>'; }).join('') : '<p class="muted">' + t('No slots yet.', 'Слотов пока нет.') + '</p>') + '</div></div>';
+    }
+    if (!T || s.plan) {
+      h += '<div class="step-n" style="margin-top:' + (T ? '30px' : '0') + '">IF Online</div><h1>' + t('Speaking sessions', 'Разговорные сессии') + '</h1>';
+      if (!s.plan || s.plan.kind !== 'speak' || !s.active) {
+        h += '<div class="card">' + (s.plan && !s.active ? t('Your plan has ended. Renew it to book sessions.', 'Ваш тариф закончился. Продлите его, чтобы бронировать сессии.') : t('Speaking sessions come with the "Self-study + speaking" plans: study a unit in the app, then speak about it with a teacher for 15 or 30 minutes.', 'Разговорные сессии входят в тарифы «Самостоятельно + разговорные сессии»: пройдите урок в приложении и поговорите о нём с преподавателем 15 или 30 минут.')) + '<p><a class="btn go" href="/online/apply/?new=1" style="display:inline-flex">' + t('Choose a plan', 'Выбрать тариф') + '</a></p></div>';
+      } else {
+        h += '<div class="card" style="display:flex;gap:18px;align-items:center;flex-wrap:wrap"><div><div class="big">' + s.plan.credits + '</div><div class="muted">' + t('minutes left this month', 'минут осталось в этом месяце') + '</div></div><div class="muted">= ' + Math.floor(s.plan.credits / 30) + ' × 30 ' + t('min', 'мин') + (s.plan.credits % 30 ? ' + 15' : '') + '<br>' + t('Plan open until', 'Тариф до') + ' ' + K.when(s.plan.until).split(',')[0] + '</div></div>';
+        var mine = s.sessions.filter(function (x) { return x.status === 'booked'; }).sort(function (a, b) { return a.at.localeCompare(b.at); });
+        if (mine.length) h += '<div class="card"><b>' + t('Your sessions', 'Ваши сессии') + '</b>' + mine.map(function (x) { return '<div class="sess" style="margin-top:10px"><span class="when">' + K.when(x.at) + ' · ' + x.mins + ' ' + t('min', 'мин') + '</span><span>' + esc(x.teacherName) + ' — ' + esc(deckName(x.deck)) + '</span><span style="flex:1"></span><button class="btn gold sm" data-join="' + x.id + '">🎥 ' + t('Join', 'Войти') + '</button><button class="btn red sm" data-cancel="' + x.id + '">' + t('Cancel', 'Отменить') + '</button></div>'; }).join('') + '<p class="muted">' + t('You can cancel up to 4 hours before; the minutes come back.', 'Отменить можно за 4 часа до начала — минуты вернутся.') + '</p></div>';
+        var done = s.sessions.filter(function (x) { return x.status === 'done'; });
+        if (s.plan.credits >= 15) h += '<button class="btn go" id="book" style="width:100%;max-width:360px">🗓 ' + t('Book a speaking session', 'Записаться на разговорную сессию') + '</button>';
+        else h += '<div class="note">' + t('No minutes left this month. They renew with your plan.', 'Минуты на этот месяц закончились. Они обновятся с продлением тарифа.') + '</div>';
+      }
+    }
+    $('main').innerHTML = h;
+    K.$$('[data-join]').forEach(function (b) { b.onclick = function () { join(b.dataset.join); }; });
+    K.$$('[data-cancel]').forEach(function (b) { b.onclick = async function () { if (!confirm(t('Cancel this session?', 'Отменить сессию?'))) return; try { await K.api('speak/cancel/' + b.dataset.cancel, { body: {} }); await load(); draw(); K.toast(t('Cancelled — minutes returned', 'Отменено — минуты возвращены')); } catch (e) { K.toast(e.data && e.data.error === 'late' ? t('Less than 4 hours left — please write to IF Academy.', 'Осталось меньше 4 часов — напишите в IF Academy.') : t('Could not cancel', 'Не удалось отменить')); } }; });
+    K.$$('[data-rm]').forEach(function (a) { a.onclick = async function (e) { e.preventDefault(); await K.api('speak/slots', { body: { remove: [a.dataset.rm] } }); await load(); draw(); }; });
+    if ($('#sd')) { $('#sd').value = new Date(Date.now() + 5 * 3600e3 + 864e5).toISOString().slice(0, 10); $('#stm').value = '18:00';
+      var addN = async function (n) { var d = $('#sd').value, hm = $('#stm').value; if (!d || !hm) return; var base = Date.parse(d + 'T' + hm + ':00+05:00'), add = []; for (var i = 0; i < n; i++) add.push(new Date(base + i * 30 * 60e3).toISOString()); await K.api('speak/slots', { body: { add: add } }); await load(); draw(); K.toast(t('Slots added', 'Слоты добавлены')); };
+      $('#sadd').onclick = function () { addN(1); }; $('#sadd4').onclick = function () { addN(4); }; }
+    if ($('#book')) $('#book').onclick = book;
+  }
+
+  /* booking: teacher → time → length → unit, one screen each */
+  function book() {
+    var s = D.student, B = { teacher: s.plan.teacher || '', slot: '', mins: 30, deck: '', lv: (D.level || 'B1').toUpperCase().slice(0, 2) };
+    var teachers = {}; D.slots.forEach(function (x) { teachers[x.teacher] = x.teacherName; });
+    if (B.teacher && !teachers[B.teacher]) B.teacher = '';
+    function step(n) {
+      var h = '<div class="step-n">' + t('Booking', 'Запись') + ' · ' + n + ' / 4</div>'; K.progress(n / 4);
+      if (n === 1) {
+        h += '<h1>' + t('Who do you want to speak with?', 'С кем вы хотите поговорить?') + '</h1><p class="lead">' + t('Different teachers help you get used to different accents — just like real life.', 'Разные преподаватели помогают привыкнуть к разным акцентам — как в жизни.') + '</p><div id="o"></div>';
+        $('main').innerHTML = h;
+        var ids = Object.keys(teachers); if (!ids.length) { $('#o').innerHTML = '<div class="card">' + t('No free times this week yet — teachers add new ones every day. Please check again later.', 'Свободного времени пока нет — преподаватели добавляют слоты каждый день. Загляните позже.') + '</div><button class="btn back" id="bk">← ' + t('Back', 'Назад') + '</button>'; $('#bk').onclick = draw; return; }
+        K.choice($('#o'), ids.map(function (id) { return { v: id, ic: '👤', b: teachers[id], s: (id === s.plan.teacher ? t('Your teacher · ', 'Ваш преподаватель · ') : '') + D.slots.filter(function (x) { return x.teacher === id; }).length + ' ' + t('free times', 'свободных слотов') }; }), B.teacher, function (v) { B.teacher = v; step(2); });
+      } else if (n === 2) {
+        var list = D.slots.filter(function (x) { return x.teacher === B.teacher; });
+        h += '<h1>' + t('Choose a time', 'Выберите время') + '</h1><p class="lead">' + t('Shown in your time zone.', 'Показано в вашем часовом поясе.') + '</p><div id="o"></div>';
+        $('main').innerHTML = h; K.choice($('#o'), list.map(function (x) { return { v: x.id, ic: '📅', b: K.when(x.at) }; }), B.slot, function (v) { B.slot = v; step(3); }, 'two');
+      } else if (n === 3) {
+        h += '<h1>' + t('How long?', 'Сколько минут?') + '</h1><div id="o"></div>'; $('main').innerHTML = h;
+        var o = [{ v: '15', ic: '⚡', b: t('15 minutes', '15 минут'), s: t('Quick practice: warm-up and discussion', 'Быстрая практика: разминка и обсуждение') }];
+        if (s.plan.credits >= 30) o.unshift({ v: '30', ic: '🗣', b: t('30 minutes', '30 минут'), s: t('Full session: warm-up, new words, role-play, discussion', 'Полная сессия: разминка, слова, ролевая игра, обсуждение') });
+        K.choice($('#o'), o, String(B.mins), function (v) { B.mins = +v; step(4); });
+      } else {
+        h += '<h1>' + t('Which unit did you study?', 'Какой урок вы прошли?') + '</h1><p class="lead">' + t('The session deck uses its words and grammar. Choose your level, then the unit.', 'Карточки сессии используют слова и грамматику этого урока. Выберите уровень, затем урок.') + '</p><div id="lv"></div><div id="o" style="margin-top:14px"></div>';
+        $('main').innerHTML = h;
+        K.chips($('#lv'), [], []);
+        $('#lv').innerHTML = '<div class="chips">' + ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'].map(function (l) { return '<button class="chip' + (B.lv === l ? ' on' : '') + '" data-l="' + l + '">' + l + '</button>'; }).join('') + '</div>';
+        K.$$('#lv .chip').forEach(function (c) { c.onclick = function () { B.lv = c.dataset.l; step(4); }; });
+        var keys = Object.keys(DECKS).filter(function (k) { return DECKS[k].level === B.lv; }).sort(function (a, b) { return DECKS[a].unit - DECKS[b].unit; });
+        K.choice($('#o'), keys.map(function (k) { return { v: k, ic: '<b style="font-size:14px">' + DECKS[k].unit + '</b>', b: DECKS[k].title, s: DECKS[k].grammar }; }).concat([{ v: '', ic: '💬', b: t('Free conversation', 'Свободная беседа'), s: t('No unit — just talk', 'Без урока — просто поговорить') }]), B.deck, async function (v) {
+          B.deck = v; try { await K.api('speak/book', { body: { slot: B.slot, mins: B.mins, deck: B.deck, level: B.lv } }); await load(); draw(); K.toast(t('Booked! You will find the Join button here.', 'Записано! Кнопка «Войти» появится здесь.')); }
+          catch (e) { K.toast(e.status === 409 ? t('That time was just taken — choose another.', 'Это время только что заняли — выберите другое.') : t('Could not book.', 'Не удалось записаться.')); await load(); step(2); }
+        });
+      }
+      var nav = document.createElement('div'); nav.innerHTML = '<p style="margin-top:20px"><button class="btn back sm">← ' + t('Back', 'Назад') + '</button></p>'; $('main').appendChild(nav);
+      nav.querySelector('button').onclick = function () { n > 1 ? step(n - 1) : draw(); };
+    }
+    step(B.teacher ? 2 : 1);
+  }
+
+  /* the session room: video and the speaking deck; the teacher moves the slides for both */
+  async function join(id) {
+    var r; try { r = await K.api('speak/room/' + id); } catch (e) { return K.toast(e.status === 425 ? t('The room opens 10 minutes before the session.', 'Комната откроется за 10 минут до начала.') : t('Video is not available right now.', 'Видео сейчас недоступно.')); }
+    var x = r.session, d = DECKS[x.deck], slides = deckSlides(d, x.mins), i = 0, J = null;
+    var room = document.createElement('div'); room.className = 'room';
+    room.innerHTML = '<div class="rh"><b>' + esc(deckName(x.deck)) + '</b><span class="muted" style="color:#a9bad0">' + x.mins + ' ' + t('min', 'мин') + ' · ' + esc(r.teacher ? x.studentName : x.teacherName) + '</span><span class="sp"></span>' + (r.teacher ? '<button class="btn gold sm" id="fb">✓ ' + t('Finish & feedback', 'Завершить и отзыв') + '</button>' : '') + '<button class="btn back sm" id="lv">✕ ' + t('Leave', 'Выйти') + '</button></div>' +
+      '<div id="rv"></div><div class="deck"><div class="slide" id="sl"></div><div class="dn"><button class="btn back sm" id="pv">←</button><span class="sp" id="pg"></span><button class="btn go sm" style="flex:none" id="nx">→</button></div></div>';
+    document.body.appendChild(room);
+    function show(n, send) { i = Math.max(0, Math.min(slides.length - 1, n)); $('#sl').innerHTML = slides[i]; $('#pg').textContent = (i + 1) + ' / ' + slides.length; if (send && J) try { J.executeCommand('sendEndpointTextMessage', '', JSON.stringify({ ifslide: i })); } catch (e) {} }
+    $('#pv').onclick = function () { show(i - 1, r.teacher); }; $('#nx').onclick = function () { show(i + 1, r.teacher); };
+    show(0);
+    $('#lv').onclick = bye;
+    if ($('#fb')) $('#fb').onclick = function () {
+      var m = K.modal('<h2>' + t('Feedback for the student', 'Отзыв для студента') + '</h2><label class="f"><span>👍 ' + t('What went well', 'Что получилось') + '</span><textarea class="t" id="f1"></textarea></label><label class="f"><span>🔧 ' + t('One thing to fix', 'Что исправить') + '</span><textarea class="t" id="f2"></textarea></label><label class="f"><span>📝 ' + t('New words / corrections', 'Новые слова / исправления') + '</span><textarea class="t" id="f3"></textarea></label><button class="btn go" id="fs">' + t('Send and finish', 'Отправить и завершить') + '</button>');
+      $('#fs').onclick = async function () { try { await K.api('speak/done/' + x.id, { body: { good: $('#f1').value, fix: $('#f2').value, words: $('#f3').value } }); m.remove(); K.toast(t('Feedback sent', 'Отзыв отправлен')); bye(); } catch (e) { K.toast(t('Could not send', 'Не удалось отправить')); } };
+    };
+    async function bye() { try { J && J.dispose(); } catch (e) {} room.remove(); await load(); draw(); }
+    try {
+      var v = r.video;
+      await new Promise(function (ok, no) { if (window.JitsiMeetExternalAPI) return ok(); var s = document.createElement('script'); s.src = 'https://8x8.vc/' + v.appId + '/external_api.js'; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
+      J = new window.JitsiMeetExternalAPI(v.domain, { roomName: v.room, jwt: v.jwt, parentNode: $('#rv'), width: '100%', height: '100%',
+        configOverwrite: { prejoinPageEnabled: false, prejoinConfig: { enabled: false }, disableDeepLinking: true, enableOpusRed: true, disableAP: false, disableNS: false, disableAEC: false, resolution: 360, toolbarButtons: ['microphone', 'camera', 'chat', 'settings', 'hangup'] },
+        interfaceConfigOverwrite: { SHOW_JITSI_WATERMARK: false, SHOW_BRAND_WATERMARK: false } });
+      J.addListener('endpointTextMessageReceived', function (e) { try { var m = JSON.parse(e.data.eventData.text); if (typeof m.ifslide === 'number') show(m.ifslide, false); } catch (x) {} });
+      J.addListener('participantJoined', function () { if (r.teacher) setTimeout(function () { show(i, true); }, 1500); });
+      J.addListener('readyToClose', bye);
+    } catch (e) { $('#rv').innerHTML = '<p style="color:#fff;padding:20px">' + t('Video could not start.', 'Видео не запустилось.') + '</p>'; }
+  }
+  function deckSlides(d, mins) {
+    var L = function (a) { return '<ol>' + a.map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('') + '</ol>'; };
+    if (!d) return ['<div class="k">' + t('Free conversation', 'Свободная беседа') + '</div><h2>' + t("Let's talk!", 'Давайте поговорим!') + '</h2>' + L([t('How was your week?', 'Как прошла неделя?'), t('What have you been learning?', 'Что вы изучали?'), t('What would you like to practise today?', 'Что хотите потренировать сегодня?')]),
+      '<div class="k">' + t('Wrap-up', 'Итог') + '</div><h2>' + t('Today you said…', 'Сегодня вы сказали…') + '</h2><ul><li>' + t('👍 One thing you did well', '👍 Что получилось') + '</li><li>' + t('🔧 One thing to fix', '🔧 Что исправить') + '</li><li>' + t('📝 New words', '📝 Новые слова') + '</li></ul>'];
+    var head = '<div class="k">' + d.level + ' · ' + t('Unit', 'Урок') + ' ' + d.unit + ' · ' + esc(d.topic) + '</div>';
+    var s = [
+      head + '<h2>' + esc(d.title) + '</h2><p style="font-size:20px">' + t('Speaking session', 'Разговорная сессия') + ' · ' + mins + ' ' + t('minutes', 'минут') + '</p><p class="muted" style="font-size:17px">' + t('Only speaking today. The teacher listens, helps and notes your best sentences and mistakes.', 'Сегодня только говорим. Преподаватель слушает, помогает и записывает ваши лучшие фразы и ошибки.') + '</p>',
+      head + '<h2>' + t('Warm-up', 'Разминка') + '</h2>' + L(d.warm),
+      head + '<h2>' + t('Use these words', 'Используйте эти слова') + '</h2><div class="words">' + d.words.map(function (w) { return '<span>' + esc(w) + '</span>'; }).join('') + '</div><p style="font-size:19px;margin-top:18px">' + t('Make a sentence about YOUR life with each word.', 'Составьте предложение о СВОЕЙ жизни с каждым словом.') + '</p>',
+      head + '<h2>' + esc(d.grammar) + '</h2><div class="frame">' + esc(d.frame) + '</div><p style="font-size:19px;margin-top:18px">' + t('Answer the warm-up questions again using this grammar.', 'Ответьте на вопросы разминки ещё раз, используя эту грамматику.') + '</p>',
+      head + '<h2>' + t('Role-play', 'Ролевая игра') + '</h2><div class="roles"><div><b>A · ' + t('Student', 'Студент') + '</b><br>' + esc(d.role[0]) + '</div><div><b>B · ' + t('Teacher', 'Преподаватель') + '</b><br>' + esc(d.role[1]) + '</div></div><p class="muted" style="margin-top:14px">' + t('Then swap roles.', 'Затем поменяйтесь ролями.') + '</p>',
+      head + '<h2>' + t("Let's discuss", 'Обсудим') + '</h2>' + L(d.discuss),
+      head + '<h2>' + t('Wrap-up', 'Итог') + '</h2><ul><li>' + t('👍 One thing you did well', '👍 Что получилось') + '</li><li>' + t('🔧 One thing to fix', '🔧 Что исправить') + '</li><li>' + t('📝 Your best sentence today', '📝 Ваша лучшая фраза сегодня') + '</li></ul><p class="muted">' + t('Your teacher sends this to your page after the session.', 'Преподаватель отправит это на вашу страницу после сессии.') + '</p>'
+    ];
+    return mins === 15 ? [s[0], s[1], s[5], s[6]] : s;   // 15 minutes: warm-up and discussion only
+  }
+  draw();
+})();
+</script>
+</body>
+</html>

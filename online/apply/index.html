@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B1930">
+<title>Start studying online · IF Online</title>
+<meta name="description" content="Choose how you study English online with IF Academy: self-study on the IF apps, self-study with 15–30 minute speaking sessions, or 1-to-1 lessons. Pick your teacher.">
+<link rel="icon" href="/brand/favicon-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Source+Sans+3:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="/online/kit.css?v=1">
+</head>
+<body>
+<main></main>
+<script src="/online/kit.js?v=1"></script>
+<script>
+(async function () {
+  var K = IFK, t = K.t, esc = K.esc, $ = K.$;
+  var CFG = { plans: [] }, TEACHERS = null, ST = null;
+  K.top(t('Start studying', 'Начать учиться'), function () { ST ? ST.redraw() : status(); });
+  try { CFG = await K.api('settings'); } catch (e) {}
+  var S = { country: '', level: '', goals: [], goalText: '', plan: '', teacher: '', days: [], parts: [], name: '', contact: '', note: '' };
+  try { var qp = new URLSearchParams(location.search).get('plan'); if (qp && /^[a-z0-9]{2,12}$/.test(qp)) S.plan = qp; } catch (e) {}
+  var cur = function () { return S.country === 'ru' ? 'rub' : 'kzt'; };
+  var plan = function () { return CFG.plans.find(function (p) { return p.id === S.plan; }); };
+  var priceOf = function (p) { return K.money(p[cur()], cur()) + '<small>' + (p.kind === 'one' ? t(' / 8 lessons', ' / 8 уроков') : t(' / month', ' / мес')) + '</small>'; };
+
+  // already applied? show where it stands
+  var mine = null; try { mine = await K.api('mine'); } catch (e) {}
+  if (mine && mine.app && mine.app.status !== 'declined' && !/new=1/.test(location.search)) return status();
+
+  var steps = [
+    { id: 'country', render: function (el, s, next) {
+        el.innerHTML = '<h1>' + t('Where do you live?', 'Где вы живёте?') + '</h1><p class="lead">' + t('So we show prices in your currency and the right way to pay.', 'Чтобы показать цены в вашей валюте и удобный способ оплаты.') + '</p>';
+        K.choice(el, [{ v: 'kz', ic: '🇰🇿', b: t('Kazakhstan', 'Казахстан'), s: t('Prices in tenge · Kaspi', 'Цены в тенге · Kaspi') }, { v: 'ru', ic: '🇷🇺', b: t('Russia', 'Россия'), s: t('Prices in rubles · bank transfer', 'Цены в рублях · перевод на карту') },
+          { v: 'other', ic: '🌍', b: t('Another country', 'Другая страна'), s: t('Prices in tenge · we agree how you pay', 'Цены в тенге · способ оплаты обсудим') }], s.country, function (v) { s.country = v; next(); });
+      }, ok: function (s) { return !!s.country; } },
+    { id: 'level', render: function (el, s, next) {
+        el.innerHTML = '<h1>' + t('What is your English level?', 'Какой у вас уровень английского?') + '</h1><p class="lead">' + t('Not sure? The free level test takes about 35 minutes — come back here after it.', 'Не уверены? Бесплатный тест уровня — около 35 минут, потом вернитесь сюда.') + ' <a href="/a/placement-test/" target="_blank" rel="noopener">' + t('Take the test', 'Пройти тест') + ' ↗</a></p>';
+        K.choice(el, [['A0', t('Beginner — from zero', 'Начинающий — с нуля')], ['A1', t('Elementary — simple phrases', 'Elementary — простые фразы')], ['A2', t('Pre-intermediate — everyday topics', 'Pre-intermediate — бытовые темы')],
+          ['B1', t('Intermediate — I can talk about most things', 'Intermediate — могу говорить на многие темы')], ['B2', t('Upper-intermediate — I speak fairly freely', 'Upper-intermediate — говорю довольно свободно')], ['C1', t('Advanced', 'Advanced')], ['?', t("I don't know yet", 'Пока не знаю')]]
+          .map(function (x) { return { v: x[0], ic: '<b style="font-size:15px">' + (x[0] === '?' ? '?' : x[0]) + '</b>', b: x[1] }; }), s.level, function (v) { s.level = v; next(); });
+      }, ok: function (s) { return !!s.level; } },
+    { id: 'goal', render: function (el, s, next, refresh) {
+        el.innerHTML = '<h1>' + t('What do you want English for?', 'Для чего вам английский?') + '</h1><p class="lead">' + t('Choose all that fit — your teacher plans around it.', 'Выберите всё подходящее — преподаватель учтёт это.') + '</p>';
+        K.chips(el, [['speak', t('Speak confidently', 'Уверенно говорить')], ['work', t('Work and career', 'Работа и карьера')], ['travel', t('Travel', 'Путешествия')], ['ielts', 'IELTS'], ['school', t('School or university', 'Школа или вуз')],
+          ['move', t('Moving abroad', 'Переезд за границу')], ['fun', t('For myself', 'Для себя')]].map(function (x) { return { v: x[0], b: x[1] }; }), s.goals, refresh);
+        el.insertAdjacentHTML('beforeend', '<label class="f" style="margin-top:18px"><span>' + t('Anything else? (optional)', 'Что-то ещё? (необязательно)') + '</span><input class="t" id="gt" maxlength="180" value="' + esc(s.goalText) + '"></label>');
+        $('#gt').oninput = function () { s.goalText = this.value; refresh(); };
+      }, ok: function (s) { return s.goals.length > 0 || !!s.goalText.trim(); } },
+    { id: 'plan', render: function (el, s, next) {
+        el.innerHTML = '<h1>' + t('How do you want to study?', 'Как вы хотите учиться?') + '</h1><p class="lead">' + t('You can change your plan every month.', 'Тариф можно менять каждый месяц.') + '</p>';
+        var g = function (kind) { return CFG.plans.filter(function (p) { return p.kind === kind; }).map(function (p) { return { v: p.id, b: t(p.en, p.ru), s: t(p.sub_en, p.sub_ru), price: priceOf(p) }; }); };
+        el.insertAdjacentHTML('beforeend', '<div class="group">📱 ' + t('On your own', 'Самостоятельно') + '</div>'); K.choice(el, g('self'), s.plan, pick);
+        el.insertAdjacentHTML('beforeend', '<div class="group">🗣 ' + t('Self-study + speaking sessions (15 or 30 min)', 'Самостоятельно + разговорные сессии (15 или 30 мин)') + '</div>'); K.choice(el, g('speak'), s.plan, pick);
+        el.insertAdjacentHTML('beforeend', '<div class="group">👩‍🏫 ' + t('1-to-1 online lessons', 'Индивидуальные онлайн-уроки') + '</div>'); K.choice(el, g('one'), s.plan, pick);
+        el.insertAdjacentHTML('beforeend', '<p class="muted" style="margin-top:16px">' + t('Speaking sessions: you study the unit in the app, then book 15 or 30 minutes with a teacher and only speak. A 15-minute session uses half of a 30-minute one.', 'Разговорные сессии: вы проходите урок в приложении, затем бронируете 15 или 30 минут с преподавателем и только говорите. 15-минутная сессия — половина 30-минутной.') + '</p>');
+        function pick(v) { s.plan = v; K.$$('#kst .opt').forEach(function (b) { b.classList.toggle('on', b.dataset.v === v); }); if (plan() && plan().kind === 'self') s.teacher = ''; next(); }
+      }, ok: function (s) { return !!plan(); } },
+    { id: 'teacher', show: function (s) { return plan() && plan().kind !== 'self'; }, render: async function (el, s, next, refresh) {
+        el.innerHTML = '<h1>' + t('Choose your teacher', 'Выберите преподавателя') + '</h1><p class="lead">' + t('Tap a card to read about them. All lessons run on IF Online Classroom — you never need to share phone numbers.', 'Нажмите на карточку, чтобы узнать о преподавателе. Все занятия проходят в IF Online Classroom — номерами телефонов обмениваться не нужно.') + '</p><div class="tch" id="tl"><p class="muted">…</p></div>';
+        if (!TEACHERS) { try { TEACHERS = (await K.api('teachers')).teachers; } catch (e) { TEACHERS = []; } }
+        var native = plan().id === 'one8n', list = TEACHERS.filter(function (x) { return !native || x.native; });
+        var box = $('#tl'); if (!box) return;
+        box.innerHTML = list.map(function (x) {
+          return '<div class="opt' + (s.teacher === x.uid ? ' on' : '') + '" data-v="' + x.uid + '" role="button" tabindex="0"><div class="ph" style="' + (x.photo ? "background-image:url('/api/online/photo/" + x.uid + "')" : '') + '">' + (x.photo ? '' : esc((x.name || '?')[0])) + '</div><div class="bd"><b>' + esc(x.name) + '</b>' +
+            (x.levels ? '<small>' + esc(x.levels) + '</small>' : '') + (x.intro ? '<small style="margin-top:6px">' + esc(x.intro) + '</small>' : '') + '<button type="button" class="more" data-more="' + x.uid + '">' + t('About', 'Подробнее') + ' →</button></div><span class="tick">✓</span></div>';
+        }).join('') + '<div class="opt' + (s.teacher === 'any' ? ' on' : '') + '" data-v="any" role="button" tabindex="0"><div class="ph">✦</div><div class="bd"><b>' + t('Any teacher', 'Любой преподаватель') + '</b><small>' + t('IF Academy matches you with the best fit for your level and times', 'IF Academy подберёт лучший вариант под ваш уровень и время') + '</small></div><span class="tick">✓</span></div>';
+        K.$$('.opt', box).forEach(function (b) { b.onclick = function (e) { if (e.target.dataset.more) return about(e.target.dataset.more); s.teacher = b.dataset.v; K.$$('.opt', box).forEach(function (x) { x.classList.toggle('on', x === b); }); refresh(); setTimeout(next, 180); }; });
+        function about(uid) {
+          var x = TEACHERS.find(function (y) { return y.uid === uid; }); if (!x) return;
+          var m = K.modal((x.photo ? '<img src="/api/online/photo/' + x.uid + '" alt="" style="width:96px;height:96px;border-radius:50%;object-fit:cover;float:right;margin-left:12px">' : '') + '<h2>' + esc(x.name) + '</h2>' + (x.levels ? '<p class="muted">' + esc(x.levels) + '</p>' : '') +
+            [['', x.intro], [t('About', 'О себе'), x.about], [t('Education', 'Образование'), x.education], [t('Experience', 'Опыт'), x.experience], [t('Interests', 'Интересы'), x.hobbies]].filter(function (r) { return r[1]; }).map(function (r) { return '<p>' + (r[0] ? '<b>' + r[0] + '.</b> ' : '') + esc(r[1]) + '</p>'; }).join('') +
+            (x.certs && x.certs.length ? '<p><b>' + t('Certificates', 'Сертификаты') + '.</b> ' + x.certs.map(function (c) { return esc(c.title + (c.year ? ' (' + c.year + ')' : '')); }).join(' · ') + '</p>' : '') +
+            '<div style="display:flex;gap:10px;margin-top:18px"><button class="btn go" id="pickt">' + t('Choose', 'Выбрать') + ' ' + esc(x.name.split(' ')[0]) + '</button><button class="btn back" id="closet">' + t('Back', 'Назад') + '</button></div>');
+          $('#closet').onclick = function () { m.remove(); }; $('#pickt').onclick = function () { m.remove(); s.teacher = uid; next(); };
+        }
+      }, ok: function (s) { return !!s.teacher; } },
+    { id: 'times', show: function (s) { return plan() && plan().kind !== 'self'; }, render: function (el, s, next, refresh) {
+        el.innerHTML = '<h1>' + t('When is good for you?', 'Когда вам удобно?') + '</h1><p class="lead">' + t('Kostanay time (UTC+5). We find slots that fit.', 'Время Костаная (UTC+5). Подберём удобные слоты.') + '</p><div class="group">' + t('Days', 'Дни') + '</div><div id="d1"></div><div class="group">' + t('Time of day', 'Время') + '</div><div id="d2"></div>';
+        var D = K.lang === 'ru' ? ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'] : ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+        K.chips($('#d1'), ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'].map(function (v, i) { return { v: v, b: D[i] }; }), s.days, refresh);
+        K.chips($('#d2'), [['morning', t('Morning 8–12', 'Утро 8–12')], ['day', t('Day 12–17', 'День 12–17')], ['evening', t('Evening 17–22', 'Вечер 17–22')]].map(function (x) { return { v: x[0], b: x[1] }; }), s.parts, refresh);
+      }, ok: function (s) { return s.days.length > 0 && s.parts.length > 0; } },
+    { id: 'you', render: function (el, s, next, refresh) {
+        el.innerHTML = '<h1>' + t('How should we reach you?', 'Как с вами связаться?') + '</h1><p class="lead">' + t('Only IF Academy sees this — never your teacher.', 'Это видит только IF Academy — преподаватель не видит.') + '</p>' +
+          '<label class="f"><span>' + t('Your name', 'Ваше имя') + '</span><input class="t" id="nm" maxlength="80" autocomplete="name" value="' + esc(s.name) + '"></label>' +
+          '<label class="f"><span>' + t('Telegram, WhatsApp or phone', 'Telegram, WhatsApp или телефон') + '</span><input class="t" id="ct" maxlength="120" value="' + esc(s.contact) + '" placeholder="@username / +7 …"></label>' +
+          '<label class="f"><span>' + t('Anything we should know? (optional)', 'Что нам стоит знать? (необязательно)') + '</span><textarea class="t" id="nt" maxlength="480">' + esc(s.note) + '</textarea></label>';
+        $('#nm').oninput = function () { s.name = this.value; refresh(); }; $('#ct').oninput = function () { s.contact = this.value; refresh(); }; $('#nt').oninput = function () { s.note = this.value; refresh(); };
+      }, ok: function (s) { return s.name.trim().length > 1 && s.contact.trim().length > 3; } },
+    { id: 'check', btn: function () { return t('Send and go to payment', 'Отправить и перейти к оплате'); }, render: function (el, s) {
+        var p = plan(), T = TEACHERS && TEACHERS.find(function (x) { return x.uid === s.teacher; });
+        el.innerHTML = '<h1>' + t('Check and send', 'Проверьте и отправьте') + '</h1><div class="card"><dl class="sum">' +
+          '<dt>' + t('Plan', 'Тариф') + '</dt><dd>' + esc(t(p.en, p.ru)) + '</dd><dt>' + t('Price', 'Цена') + '</dt><dd>' + priceOf(p) + '</dd>' +
+          '<dt>' + t('Level', 'Уровень') + '</dt><dd>' + esc(s.level) + '</dd>' + (p.kind !== 'self' ? '<dt>' + t('Teacher', 'Преподаватель') + '</dt><dd>' + esc(T ? T.name : t('Any teacher', 'Любой')) + '</dd><dt>' + t('Times', 'Время') + '</dt><dd>' + esc(s.days.join(', ') + ' · ' + s.parts.join(', ')) + '</dd>' : '') +
+          '<dt>' + t('Payment', 'Оплата') + '</dt><dd>' + (s.country === 'ru' ? t('Bank transfer (Russia)', 'Перевод на карту (Россия)') : 'Kaspi') + '</dd></dl></div>' +
+          '<p class="muted">' + t('Next: we show where to pay. Upload the receipt and your access opens straight away.', 'Дальше: покажем, куда оплатить. Загрузите чек — доступ откроется сразу.') + '</p>' +
+          '<p class="muted">' + t('You need an IF account to study. If you are not signed in, we take you to create one and bring you back here.', 'Для учёбы нужен аккаунт IF. Если вы не вошли, мы откроем регистрацию и вернём вас сюда.') + '</p>';
+      }, submit: async function (s) {
+        var b = $('#kn'); b.disabled = true;
+        try {
+          var T = TEACHERS && TEACHERS.find(function (x) { return x.uid === s.teacher; });
+          await K.api('apply', { body: { plan: s.plan, country: s.country === 'ru' ? 'Russia' : s.country === 'kz' ? 'Kazakhstan' : 'other', pay: s.country === 'ru' ? 'ru' : 'kaspi', level: s.level,
+            goal: s.goals.join(', ') + (s.goalText ? ' — ' + s.goalText : ''), teacher: s.teacher, times: s.days.join(' ') + ' · ' + s.parts.join(' '), name: s.name, contact: s.contact, note: s.note, lang: K.lang } });
+          ST.clear(); location.search = '';
+        } catch (e) {
+          b.disabled = false;
+          if (e.status === 401) { location.href = '/me/#/register?next=' + encodeURIComponent('/online/apply/'); return; }
+          K.toast(t('Could not send. Please try again.', 'Не удалось отправить. Попробуйте ещё раз.'));
+        }
+      } }
+  ];
+  ST = K.stepper({ key: 'if.online.apply', state: S, steps: steps });
+
+  /* after applying: where it stands, where to pay, the receipt */
+  async function status() {
+    if (ST) { ST.hideNav(); ST = null; }
+    var a; try { a = (await K.api('mine')).app; } catch (e) { a = null; } if (!a) return;
+    K.progress(1);
+    var st = { new: t('Waiting for payment', 'Ожидает оплаты'), receipt: t('Receipt sent', 'Чек отправлен'), paid: t('Paid — your plan is open', 'Оплачено — тариф открыт'), declined: t('Declined', 'Отклонено') }[a.status] || a.status;
+    $('main').innerHTML = '<div class="step-n">IF Online</div><h1>' + (a.status === 'paid' ? t('You are in!', 'Добро пожаловать!') : t('Thank you! One last step', 'Спасибо! Остался один шаг')) + '</h1>' +
+      '<div class="card"><dl class="sum"><dt>' + t('Plan', 'Тариф') + '</dt><dd>' + esc(a.planName) + '</dd><dt>' + t('Amount', 'Сумма') + '</dt><dd>' + K.money(a.amount, a.cur) + '</dd>' + (a.teacherName ? '<dt>' + t('Teacher', 'Преподаватель') + '</dt><dd>' + esc(a.teacherName) + '</dd>' : '') +
+      '<dt>' + t('Status', 'Статус') + '</dt><dd class="' + (a.status === 'paid' ? 'ok' : '') + '">' + st + '</dd></dl></div>' +
+      (a.status === 'paid' ? '<p>' + t('Open your apps and courses from your page. Your teacher and IF Academy will set up your first session.', 'Откройте приложения и курсы на своей странице. Преподаватель и IF Academy назначат первое занятие.') + '</p><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn go" href="/me/">' + t('Go to My IF Academy', 'Перейти в My IF Academy') + ' →</a>' + (/^speak/.test(a.plan) ? '<a class="btn gold" href="/online/speak/">🗣 ' + t('Book a speaking session', 'Записаться на разговорную сессию') + '</a>' : '') + '</div>' :
+       '<div class="card"><b>' + (a.pay === 'ru' ? t('Pay by bank transfer (Russia)', 'Оплата переводом (Россия)') : t('Pay with Kaspi', 'Оплата через Kaspi')) + '</b>' +
+       (a.payLink ? '<p style="margin:12px 0 6px"><a class="btn gold" href="' + esc(a.payLink) + '" target="_blank" rel="noopener">' + t('Pay with Kaspi Pay', 'Оплатить через Kaspi Pay') + ' →</a></p>' + (a.payInfo ? '<p class="muted" style="margin:10px 0 0">' + t('Or transfer by phone number:', 'Или переводом по номеру телефона:') + '</p>' : '') : '') +
+       (a.payInfo && !a.payLink ? '<p class="muted" style="margin:10px 0 0">' + t('Transfer by phone number:', 'Перевод по номеру телефона:') + '</p>' : '') +
+       (a.payInfo ? '<p style="white-space:pre-line;margin:6px 0 0;font-weight:700;font-size:18px">' + esc(a.payInfo) + '</p>' : (a.payLink ? '' : '<p>' + t('IF Academy will send you the payment details in a message shortly.', 'IF Academy скоро пришлёт реквизиты в сообщении.') + '</p>')) +
+       '<p class="muted">' + t('Amount', 'Сумма') + ': <b>' + K.money(a.amount, a.cur) + '</b>. ' + t('Please write your name in the payment comment. Then upload the receipt below — your plan opens at once.', 'Укажите своё имя в комментарии к платежу. Затем загрузите чек ниже — тариф откроется сразу.') + '</p></div>' +
+       '<div class="drop" id="dz"><b>' + (a.receipt ? t('✓ Receipt sent. Send another', '✓ Чек отправлен. Отправить другой') : t('Upload the receipt', 'Загрузить чек')) + '</b><div class="muted">' + t('Photo, screenshot or PDF', 'Фото, скриншот или PDF') + '</div></div><input type="file" id="rf" accept="image/*,application/pdf" hidden>' +
+       '<p class="muted" style="margin-top:18px">' + t('Questions?', 'Вопросы?') + ' <a href="https://t.me/abliem" target="_blank" rel="noopener">Telegram</a></p>');
+    var dz = $('#dz'); if (!dz) return;
+    dz.onclick = function () { $('#rf').click(); };
+    $('#rf').onchange = function () {
+      var f = this.files[0]; if (!f) return; if (f.size > 6e6) return K.toast(t('The file is too big (max 6 MB).', 'Файл слишком большой (до 6 МБ).'));
+      var r = new FileReader(); r.onload = async function () { dz.innerHTML = '…'; try { await K.api('receipt', { body: { file: r.result } }); K.toast(t('Thank you! Your plan is open.', 'Спасибо! Тариф открыт.')); } catch (e) { K.toast(t('Could not upload. Try again.', 'Не удалось загрузить. Попробуйте ещё раз.')); } status(); };
+      r.readAsDataURL(f);
+    };
+  }
+})();
+</script>
+</body>
+</html>
