@@ -96,7 +96,7 @@
           '<dt>' + t('Plan', 'Тариф') + '</dt><dd>' + esc(t(p.en, p.ru)) + '</dd><dt>' + t('Price', 'Цена') + '</dt><dd>' + priceOf(p) + '</dd>' +
           '<dt>' + t('Level', 'Уровень') + '</dt><dd>' + esc(s.level) + '</dd>' + (p.kind !== 'self' ? '<dt>' + t('Teacher', 'Преподаватель') + '</dt><dd>' + esc(T ? T.name : t('Any teacher', 'Любой')) + '</dd><dt>' + t('Times', 'Время') + '</dt><dd>' + esc(s.days.join(', ') + ' · ' + s.parts.join(', ')) + '</dd>' : '') +
           '<dt>' + t('Payment', 'Оплата') + '</dt><dd>' + (s.country === 'ru' ? t('Bank transfer (Russia)', 'Перевод на карту (Россия)') : 'Kaspi') + '</dd></dl></div>' +
-          '<p class="muted">' + t('Next: we show where to pay. Upload the receipt and your access opens as soon as IF Academy confirms it — usually within a few hours.', 'Дальше: покажем, куда оплатить. Загрузите чек — доступ откроется, как только IF Academy его подтвердит, обычно в течение нескольких часов.') + '</p>' +
+          '<p class="muted">' + t('Next: we show where to pay. Upload the receipt and your access opens straight away.', 'Дальше: покажем, куда оплатить. Загрузите чек — доступ откроется сразу.') + '</p>' +
           '<p class="muted">' + t('You need an IF account to study. If you are not signed in, we take you to create one and bring you back here.', 'Для учёбы нужен аккаунт IF. Если вы не вошли, мы откроем регистрацию и вернём вас сюда.') + '</p>';
       }, submit: async function (s) {
         var b = $('#kn'); b.disabled = true;
@@ -119,20 +119,23 @@
     if (ST) { ST.hideNav(); ST = null; }
     var a; try { a = (await K.api('mine')).app; } catch (e) { a = null; } if (!a) return;
     K.progress(1);
-    var st = { new: t('Waiting for payment', 'Ожидает оплаты'), receipt: t('Receipt sent — IF Academy is checking it', 'Чек отправлен — IF Academy проверяет'), paid: t('Paid — your plan is open', 'Оплачено — тариф открыт'), declined: t('Declined', 'Отклонено') }[a.status] || a.status;
+    var st = { new: t('Waiting for payment', 'Ожидает оплаты'), receipt: t('Receipt sent', 'Чек отправлен'), paid: t('Paid — your plan is open', 'Оплачено — тариф открыт'), declined: t('Declined', 'Отклонено') }[a.status] || a.status;
     $('main').innerHTML = '<div class="step-n">IF Online</div><h1>' + (a.status === 'paid' ? t('You are in!', 'Добро пожаловать!') : t('Thank you! One last step', 'Спасибо! Остался один шаг')) + '</h1>' +
       '<div class="card"><dl class="sum"><dt>' + t('Plan', 'Тариф') + '</dt><dd>' + esc(a.planName) + '</dd><dt>' + t('Amount', 'Сумма') + '</dt><dd>' + K.money(a.amount, a.cur) + '</dd>' + (a.teacherName ? '<dt>' + t('Teacher', 'Преподаватель') + '</dt><dd>' + esc(a.teacherName) + '</dd>' : '') +
       '<dt>' + t('Status', 'Статус') + '</dt><dd class="' + (a.status === 'paid' ? 'ok' : '') + '">' + st + '</dd></dl></div>' +
       (a.status === 'paid' ? '<p>' + t('Open your apps and courses from your page. Your teacher and IF Academy will set up your first session.', 'Откройте приложения и курсы на своей странице. Преподаватель и IF Academy назначат первое занятие.') + '</p><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn go" href="/me/">' + t('Go to My IF Academy', 'Перейти в My IF Academy') + ' →</a>' + (/^speak/.test(a.plan) ? '<a class="btn gold" href="/online/speak/">🗣 ' + t('Book a speaking session', 'Записаться на разговорную сессию') + '</a>' : '') + '</div>' :
-       '<div class="card"><b>' + (a.pay === 'ru' ? t('Pay by bank transfer (Russia)', 'Оплата переводом (Россия)') : t('Pay with Kaspi', 'Оплата через Kaspi')) + '</b><p style="white-space:pre-line;margin:8px 0 0">' + (a.payInfo ? esc(a.payInfo) : t('IF Academy will send you the payment details in a message shortly.', 'IF Academy скоро пришлёт реквизиты в сообщении.')) + '</p>' +
-       '<p class="muted">' + t('Amount', 'Сумма') + ': <b>' + K.money(a.amount, a.cur) + '</b>. ' + t('Please write your name in the payment comment.', 'Укажите своё имя в комментарии к платежу.') + '</p></div>' +
+       '<div class="card"><b>' + (a.pay === 'ru' ? t('Pay by bank transfer (Russia)', 'Оплата переводом (Россия)') : t('Pay with Kaspi', 'Оплата через Kaspi')) + '</b>' +
+       (a.payLink ? '<p style="margin:12px 0 6px"><a class="btn gold" href="' + esc(a.payLink) + '" target="_blank" rel="noopener">' + t('Pay with Kaspi Pay', 'Оплатить через Kaspi Pay') + ' →</a></p>' + (a.payInfo ? '<p class="muted" style="margin:10px 0 0">' + t('Or transfer by phone number:', 'Или переводом по номеру телефона:') + '</p>' : '') : '') +
+       (a.payInfo && !a.payLink ? '<p class="muted" style="margin:10px 0 0">' + t('Transfer by phone number:', 'Перевод по номеру телефона:') + '</p>' : '') +
+       (a.payInfo ? '<p style="white-space:pre-line;margin:6px 0 0;font-weight:700;font-size:18px">' + esc(a.payInfo) + '</p>' : (a.payLink ? '' : '<p>' + t('IF Academy will send you the payment details in a message shortly.', 'IF Academy скоро пришлёт реквизиты в сообщении.') + '</p>')) +
+       '<p class="muted">' + t('Amount', 'Сумма') + ': <b>' + K.money(a.amount, a.cur) + '</b>. ' + t('Please write your name in the payment comment. Then upload the receipt below — your plan opens at once.', 'Укажите своё имя в комментарии к платежу. Затем загрузите чек ниже — тариф откроется сразу.') + '</p></div>' +
        '<div class="drop" id="dz"><b>' + (a.receipt ? t('✓ Receipt sent. Send another', '✓ Чек отправлен. Отправить другой') : t('Upload the receipt', 'Загрузить чек')) + '</b><div class="muted">' + t('Photo, screenshot or PDF', 'Фото, скриншот или PDF') + '</div></div><input type="file" id="rf" accept="image/*,application/pdf" hidden>' +
        '<p class="muted" style="margin-top:18px">' + t('Questions?', 'Вопросы?') + ' <a href="https://t.me/abliem" target="_blank" rel="noopener">Telegram</a></p>');
     var dz = $('#dz'); if (!dz) return;
     dz.onclick = function () { $('#rf').click(); };
     $('#rf').onchange = function () {
       var f = this.files[0]; if (!f) return; if (f.size > 6e6) return K.toast(t('The file is too big (max 6 MB).', 'Файл слишком большой (до 6 МБ).'));
-      var r = new FileReader(); r.onload = async function () { dz.innerHTML = '…'; try { await K.api('receipt', { body: { file: r.result } }); K.toast(t('Receipt sent. Thank you!', 'Чек отправлен. Спасибо!')); } catch (e) { K.toast(t('Could not upload. Try again.', 'Не удалось загрузить. Попробуйте ещё раз.')); } status(); };
+      var r = new FileReader(); r.onload = async function () { dz.innerHTML = '…'; try { await K.api('receipt', { body: { file: r.result } }); K.toast(t('Thank you! Your plan is open.', 'Спасибо! Тариф открыт.')); } catch (e) { K.toast(t('Could not upload. Try again.', 'Не удалось загрузить. Попробуйте ещё раз.')); } status(); };
       r.readAsDataURL(f);
     };
   }

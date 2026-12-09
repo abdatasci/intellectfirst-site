@@ -1,7 +1,8 @@
 // IF Online (director, 8 Dec 2026): a Yandex Practicum-style online school.
 //   • Students apply step by step: level, goal, plan (self-study on the apps / self-study + speaking sessions / 1-to-1 online),
 //     a teacher chosen from profiles (never contacts), good times, and payment (Kaspi, or a bank transfer for clients in Russia).
-//     They upload the receipt; the director or the manager confirms it with one tap, and access opens.
+//     They upload the receipt and access opens at once (director, 9 Dec 2026); the director checks the receipt afterwards and can remove access with one tap.
+//     Kazakhstan: Kaspi Pay link to the business account first, a phone transfer second. Phone numbers live in env ONLINE_PAY_KZ / ONLINE_PAY_RU (public repo).
 //   • Teachers apply to teach online. The director invites an applicant, the applicant picks one of the director's interview slots,
 //     and the interview runs in IF Online Classroom video.
 // Data: Netlify Blobs store "online". Payment details (Kaspi, the Russian number) live only in Blobs, set in the admin page.
@@ -27,6 +28,7 @@ const SITE = 'https://intellectfirst.com';
 
 /* Market prices (8 Dec 2026): Kostanay / Kazakhstan online tutors 3,500–4,500 ₸ for 60 min with a local teacher; IF native lesson 14,000 ₸.
    Self-study matches the existing IF app membership (4,990 ₸). Editable in /online/admin/. Rubles for clients in Russia. */
+const KASPI_PAY = 'https://pay.kaspi.kz/pay/mpzu5cjx';   // IF Academy business account
 export const DEFAULT_PLANS = [
   { id: 'self', kind: 'self', kzt: 4990, rub: 790, sessions: 0, en: 'Self-study', ru: 'Самостоятельно',
     sub_en: 'All IF apps and courses at your level, AI speaking practice and marking', sub_ru: 'Все приложения и курсы IF вашего уровня, ИИ-практика речи и проверка' },
@@ -41,10 +43,32 @@ export const DEFAULT_PLANS = [
 ];
 async function settings() {
   const s = (await O().get('settings', { type: 'json' })) || {};
-  return { plans: Array.isArray(s.plans) && s.plans.length ? s.plans : DEFAULT_PLANS, kaspi: s.kaspi || '', ru: s.ru || '', interviewMins: s.interviewMins || 30 };
+  return { plans: Array.isArray(s.plans) && s.plans.length ? s.plans : DEFAULT_PLANS, kaspiLink: s.kaspiLink || KASPI_PAY, kaspi: s.kaspi || process.env.ONLINE_PAY_KZ || '',
+    ru: s.ru || process.env.ONLINE_PAY_RU || '', interviewMins: s.interviewMins || 30 };
 }
 const listOf = async k => (await O().get(k, { type: 'json' })) || [];
 const saveList = (k, v) => O().setJSON(k, v.slice(-1000));
+
+async function grant(a, by) {   // open the plan for a month: apps access, speaking minutes, income list, a note to the student
+  a.status = 'paid'; a.paidAt = new Date().toISOString(); a.paidBy = by;
+  // access to the apps for a month (as Admin → accounts "paid"), and the speaking sessions of the plan
+  const p = await U().get(`u/${a.uid}/profile`, { type: 'json' }).catch(() => null);
+  if (p) {
+    a.prev = { paidUntil: p.paidUntil || null, onlinePlan: p.onlinePlan || null, track: p.track || null };   // to undo if the receipt is wrong
+    const from = p.paidUntil && Date.parse(p.paidUntil) > Date.now() ? new Date(p.paidUntil) : new Date(); from.setMonth(from.getMonth() + 1);
+    p.paidUntil = from.toISOString(); p.track = p.track || 'outside'; delete p.request;
+    p.onlinePlan = { ...(p.onlinePlan || {}), plan: a.plan, kind: a.kind, teacher: a.teacher || '', teacherName: a.teacherName || '', until: p.paidUntil,
+      credits: (a.kind === 'speak' ? (a.sessions || 0) * 30 : 0) + (+(p.onlinePlan?.credits) || 0), lessons: (a.lessons || 0) + (+(p.onlinePlan?.lessons) || 0) };   // credits in minutes: a 15-min session uses 15
+    if (a.teacher) p.teacherChoice = { uid: a.teacher, name: a.teacherName, at: a.at, times: a.times, note: a.goal };
+    await U().setJSON(`u/${a.uid}/profile`, p);
+  }
+  if (a.cur === 'kzt') {   // the school's income list (rubles are recorded by hand, with the exchange rate of the day)
+    const fin = (await S().get('finance', { type: 'json' })) || [], today = new Date().toISOString().slice(0, 10);
+    fin.push({ id: newId('f'), month: today.slice(0, 7), date: today, type: 'income', category: 'IF Online', amount: a.amount, note: `${a.name} · ${a.planName}`, source: `online:${a.id}` });
+    await S().setJSON('finance', fin);
+  }
+  await addNote(a.uid, { kind: 'online', text: a.lang === 'ru' ? `✅ Спасибо! Тариф «${a.planName}» открыт до ${p ? p.paidUntil.slice(0, 10) : ''}.` : `✅ Thank you! Your plan "${a.planName}" is open until ${p ? p.paidUntil.slice(0, 10) : ''}.` }).catch(() => {});
+}
 
 async function account(req) {
   let user = await tgAccount(req).catch(() => null);
@@ -82,7 +106,7 @@ async function onlineTeachers() {
 }
 // what a student sees about their own application (never the receipt file itself)
 const appView = (a, s) => ({ id: a.id, status: a.status, plan: a.plan, planName: a.planName, amount: a.amount, cur: a.cur, teacherName: a.teacherName || '', pay: a.pay,
-  at: a.at, paidAt: a.paidAt || null, receipt: !!a.receipt, payInfo: a.status === 'paid' ? '' : (a.pay === 'ru' ? s.ru : s.kaspi) });
+  at: a.at, paidAt: a.paidAt || null, receipt: !!a.receipt, payInfo: a.status === 'paid' ? '' : (a.pay === 'ru' ? s.ru : s.kaspi), payLink: a.status === 'paid' || a.pay === 'ru' ? '' : s.kaspiLink });
 const teachView = (t, slots) => ({ id: t.id, name: t.name, status: t.status, slot: t.slot || null, at: t.at,
   slots: t.status === 'invited' || t.status === 'booked' ? slots.filter(x => !x.taken && Date.parse(x.at) > Date.now() + 3600e3).map(x => x.at) : [] });
 
@@ -93,7 +117,7 @@ export default async (req) => {
   /* ---------- public ---------- */
   if (path === 'settings' && method === 'GET') {
     const s = await settings();
-    return json({ plans: s.plans, kaspi: !!s.kaspi, ru: !!s.ru });
+    return json({ plans: s.plans, kaspi: !!(s.kaspi || s.kaspiLink), ru: !!s.ru });
   }
   if (path === 'teachers' && method === 'GET') return json({ teachers: await onlineTeachers() });
   const ph = path.match(/^photo\/([A-Za-z0-9-]+)$/);
@@ -172,8 +196,9 @@ export default async (req) => {
     const m = String(body.file || '').match(/^data:(image\/(?:jpeg|png|webp|heic)|application\/pdf);base64,(.+)$/); if (!m) return fail(400, 'file');
     const buf = Buffer.from(m[2], 'base64'); if (buf.length > 6e6) return fail(413, 'big');
     await O().set('receipt/' + a.id, buf, { metadata: { type: m[1] } });
-    a.receipt = true; a.status = 'receipt'; a.receiptAt = new Date().toISOString(); await saveList('apps', all);
-    await tellAdmins(`🧾 Receipt uploaded: ${a.name} — ${a.planName}, ${a.amount.toLocaleString('ru-RU')} ${a.cur === 'rub' ? '₽' : '₸'}\nCheck and confirm in one tap: ${SITE}/online/admin/#a-${a.id}`);
+    a.receipt = true; a.receiptAt = new Date().toISOString();
+    await grant(a, 'receipt (automatic)'); a.auto = true; a.checked = false; await saveList('apps', all);
+    await tellAdmins(`🧾 Receipt uploaded — access opened automatically: ${a.name} — ${a.planName}, ${a.amount.toLocaleString('ru-RU')} ${a.cur === 'rub' ? '₽' : '₸'} (${a.pay === 'ru' ? 'transfer from Russia' : 'Kaspi'})\nPlease check the money arrived. If not, remove access in one tap: ${SITE}/online/admin/#a-${a.id}`);
     return json({ ok: true, app: appView(a, await settings()) });
   }
 
@@ -260,6 +285,7 @@ export default async (req) => {
     const cur = (await O().get('settings', { type: 'json' })) || {};
     if (Array.isArray(body.plans)) cur.plans = body.plans.slice(0, 12).map(p => ({ ...DEFAULT_PLANS.find(d => d.id === p.id) || {}, ...p, kzt: Math.max(0, Math.round(+p.kzt || 0)), rub: Math.max(0, Math.round(+p.rub || 0)) }));
     if (body.kaspi != null) cur.kaspi = str(body.kaspi, 600);
+    if (body.kaspiLink != null) cur.kaspiLink = /^https:\/\/[\w.-]+\//.test(body.kaspiLink) ? str(body.kaspiLink, 300) : '';
     if (body.ru != null) cur.ru = str(body.ru, 600);
     await O().setJSON('settings', cur); return json({ ok: true, settings: await settings() });
   }
@@ -273,24 +299,23 @@ export default async (req) => {
     const all = await listOf('apps'), a = all.find(x => x.id === aa[1]); if (!a) return fail(404, 'missing');
     if (body.action === 'paid') {
       if (a.status === 'paid') return json({ ok: true, app: a });
-      a.status = 'paid'; a.paidAt = new Date().toISOString(); a.paidBy = profile.name || 'admin';
-      // access to the apps for a month (as Admin → accounts "paid"), and the speaking sessions of the plan
+      await grant(a, profile.name || 'admin'); a.checked = true;
+    } else if (body.action === 'checked') { a.checked = true; a.checkedBy = profile.name || 'admin'; }
+    else if (body.action === 'revoke') {   // the receipt was wrong: put the account back as it was and take the income line out
+      if (a.status !== 'paid') return fail(400, 'state');
       const p = await U().get(`u/${a.uid}/profile`, { type: 'json' }).catch(() => null);
-      if (p) {
-        const from = p.paidUntil && Date.parse(p.paidUntil) > Date.now() ? new Date(p.paidUntil) : new Date(); from.setMonth(from.getMonth() + 1);
-        p.paidUntil = from.toISOString(); p.track = p.track || 'outside'; delete p.request;
-        p.onlinePlan = { ...(p.onlinePlan || {}), plan: a.plan, kind: a.kind, teacher: a.teacher || '', teacherName: a.teacherName || '', until: p.paidUntil,
-          credits: (a.kind === 'speak' ? (a.sessions || 0) * 30 : 0) + (+(p.onlinePlan?.credits) || 0), lessons: (a.lessons || 0) + (+(p.onlinePlan?.lessons) || 0) };   // credits in minutes: a 15-min session uses 15
-        if (a.teacher) p.teacherChoice = { uid: a.teacher, name: a.teacherName, at: a.at, times: a.times, note: a.goal };
+      if (p && a.prev) {
+        p.paidUntil = a.prev.paidUntil; if (!p.paidUntil) delete p.paidUntil;
+        if (a.prev.onlinePlan) p.onlinePlan = a.prev.onlinePlan; else delete p.onlinePlan;
+        if (a.prev.track) p.track = a.prev.track;
         await U().setJSON(`u/${a.uid}/profile`, p);
       }
-      if (a.cur === 'kzt') {   // the school's income list (rubles are recorded by hand, with the exchange rate of the day)
-        const fin = (await S().get('finance', { type: 'json' })) || [], today = new Date().toISOString().slice(0, 10);
-        fin.push({ id: newId('f'), month: today.slice(0, 7), date: today, type: 'income', category: 'IF Online', amount: a.amount, note: `${a.name} · ${a.planName}`, source: `online:${a.id}` });
-        await S().setJSON('finance', fin);
-      }
-      await addNote(a.uid, { kind: 'online', text: a.lang === 'ru' ? `✅ Оплата подтверждена. Тариф «${a.planName}» открыт до ${p ? p.paidUntil.slice(0, 10) : ''}.` : `✅ Payment confirmed. Your plan "${a.planName}" is open until ${p ? p.paidUntil.slice(0, 10) : ''}.` }).catch(() => {});
-    } else if (body.action === 'decline') { a.status = 'declined'; a.reason = str(body.reason, 300); }
+      const fin = (await S().get('finance', { type: 'json' })) || [], left = fin.filter(f => f.source !== `online:${a.id}`);
+      if (left.length !== fin.length) await S().setJSON('finance', left);
+      a.status = 'declined'; a.reason = str(body.reason, 300) || 'payment not received'; a.revokedAt = new Date().toISOString();
+      await addNote(a.uid, { kind: 'online', text: a.lang === 'ru' ? '⚠️ Мы не нашли вашу оплату, поэтому доступ к тарифу закрыт. Если вы оплатили, напишите нам в Telegram: t.me/abliem' : '⚠️ We could not find your payment, so the plan has been closed. If you did pay, message us on Telegram: t.me/abliem' }).catch(() => {});
+    }
+    else if (body.action === 'decline') { a.status = 'declined'; a.reason = str(body.reason, 300); }
     else if (body.action === 'note') a.adminNote = str(body.note, 500);
     else return fail(400, 'action');
     await saveList('apps', all); return json({ ok: true, app: a });

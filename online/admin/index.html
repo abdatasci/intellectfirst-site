@@ -53,16 +53,20 @@ td input{width:100px;padding:7px 9px;border:1.5px solid var(--line);border-radiu
   function apps(el) {
     if (!D.apps.length) { el.innerHTML = '<p class="muted">No applications yet. Students apply at <a href="/online/apply/">intellectfirst.com/online/apply/</a>.</p>'; return; }
     el.innerHTML = D.apps.map(function (a) {
-      return '<div class="card" id="a-' + a.id + '"><div class="row" style="margin:0"><b style="font-size:18px">' + esc(a.name || 'Student') + '</b><span class="st ' + a.status + '">' + ({ new: 'waiting for payment', receipt: 'receipt to check', paid: 'paid', declined: 'declined' }[a.status] || a.status) + '</span><span class="muted" style="margin-left:auto">' + dt(a.at) + '</span></div>' +
+      return '<div class="card" id="a-' + a.id + '"><div class="row" style="margin:0"><b style="font-size:18px">' + esc(a.name || 'Student') + '</b><span class="st ' + (a.status === 'paid' && a.auto && !a.checked ? 'receipt' : a.status) + '">' + (a.status === 'paid' && a.auto && !a.checked ? 'open — check the money arrived' : ({ new: 'waiting for payment', receipt: 'receipt to check', paid: 'paid', declined: 'declined' }[a.status] || a.status)) + '</span><span class="muted" style="margin-left:auto">' + dt(a.at) + '</span></div>' +
         kv([['Plan', a.planName + ' — ' + K.money(a.amount, a.cur)], ['Pays by', a.pay === 'ru' ? 'Bank transfer (Russia)' : 'Kaspi'], ['Teacher', a.teacherName || (a.kind === 'self' ? '' : 'any')], ['Level', a.level], ['Goal', a.goal], ['Good times', a.times], ['Country', a.country],
           ['Contact', a.contact], ['Email', a.email], ['Note', a.note], ['Confirmed', a.paidAt ? dt(a.paidAt) + ' by ' + (a.paidBy || '') : '']]) +
         (a.receipt ? '<div id="rc-' + a.id + '"><button class="btn ghost sm" data-rc="' + a.id + '">🧾 Show receipt</button></div>' : '') +
+        (a.status === 'paid' && a.auto && !a.checked ? '<div class="row"><button class="btn go sm" style="flex:none" data-ok="' + a.id + '">✓ Money arrived</button><button class="btn red sm" data-rv="' + a.id + '">✗ Not paid — remove access</button></div>' : '') +
         (a.status !== 'paid' && a.status !== 'declined' ? '<div class="row"><button class="btn go sm" style="flex:none" data-paid="' + a.id + '">✓ Payment received — open access</button><button class="btn red sm" data-dec="' + a.id + '">Decline</button></div>' : '') + '</div>';
     }).join('');
     K.$$('[data-rc]', el).forEach(function (b) { b.onclick = async function () { var r = await fetch('/api/online/admin/receipt/' + b.dataset.rc, { credentials: 'same-origin' }); var bl = await r.blob(), u = URL.createObjectURL(bl);
       $('#rc-' + b.dataset.rc).innerHTML = /pdf/.test(bl.type) ? '<a class="btn ghost sm" href="' + u + '" target="_blank">Open PDF receipt</a>' : '<img class="rc" src="' + u + '" alt="receipt">'; }; });
     K.$$('[data-paid]', el).forEach(function (b) { b.onclick = async function () { var a = D.apps.find(function (x) { return x.id === b.dataset.paid; }); if (!confirm('Confirm ' + K.money(a.amount, a.cur) + ' from ' + a.name + ' and open "' + a.planName + '" for a month?')) return; b.disabled = true;
       try { var r = await K.api('admin/app/' + a.id, { body: { action: 'paid' } }); Object.assign(a, r.app); K.toast('Confirmed — access is open'); draw(); } catch (e) { b.disabled = false; K.toast('Could not confirm'); } }; });
+    K.$$('[data-ok]', el).forEach(function (b) { b.onclick = async function () { b.disabled = true; var a = D.apps.find(function (x) { return x.id === b.dataset.ok; }); try { var r = await K.api('admin/app/' + a.id, { body: { action: 'checked' } }); Object.assign(a, r.app); draw(); } catch (e) { b.disabled = false; K.toast('Could not save'); } }; });
+    K.$$('[data-rv]', el).forEach(function (b) { b.onclick = async function () { var a = D.apps.find(function (x) { return x.id === b.dataset.rv; }); if (!confirm('Remove "' + a.planName + '" from ' + a.name + '? Their account goes back to how it was, and the income line is taken out.')) return; b.disabled = true;
+      try { var r = await K.api('admin/app/' + a.id, { body: { action: 'revoke' } }); Object.assign(a, r.app); K.toast('Access removed'); draw(); } catch (e) { b.disabled = false; K.toast('Could not remove'); } }; });
     K.$$('[data-dec]', el).forEach(function (b) { b.onclick = async function () { var why = prompt('Decline — reason (only you see it):'); if (why == null) return; var a = D.apps.find(function (x) { return x.id === b.dataset.dec; }); var r = await K.api('admin/app/' + a.id, { body: { action: 'decline', reason: why } }); Object.assign(a, r.app); draw(); }; });
   }
 
@@ -103,13 +107,14 @@ td input{width:100px;padding:7px 9px;border:1.5px solid var(--line);border-radiu
     var s = D.settings;
     el.innerHTML = '<div class="card"><b>Plans and prices</b><p class="muted">Tenge for Kazakhstan and other countries, rubles for Russia. Set from Kostanay market prices on 8 Dec 2026 — change any time.</p><table><tr><th>Plan</th><th>₸</th><th>₽</th></tr>' +
       s.plans.map(function (p, i) { return '<tr><td>' + esc(p.en) + '</td><td><input data-i="' + i + '" data-k="kzt" value="' + p.kzt + '" inputmode="numeric"></td><td><input data-i="' + i + '" data-k="rub" value="' + p.rub + '" inputmode="numeric"></td></tr>'; }).join('') + '</table></div>' +
-      '<div class="card"><b>Kaspi payment details</b><p class="muted">Shown to the student after they apply (Kazakhstan and other countries). For example: Kaspi Gold number or a Kaspi Pay link, and the name.</p><textarea class="t" id="kp">' + esc(s.kaspi) + '</textarea></div>' +
+      '<div class="card"><b>Kaspi Pay link (business account)</b><p class="muted">The main way to pay for Kazakhstan and other countries — a big "Pay with Kaspi Pay" button.</p><input class="t" id="kl" value="' + esc(s.kaspiLink) + '"></div>' +
+      '<div class="card"><b>Phone transfer in Kazakhstan</b><p class="muted">Shown under the Kaspi Pay button as the second way.</p><textarea class="t" id="kp">' + esc(s.kaspi) + '</textarea></div>' +
       '<div class="card"><b>Transfer details for Russia</b><p class="muted">Shown only to applicants from Russia: bank, card or phone number (СБП), name. Kept in the school database, not in the website code.</p><textarea class="t" id="rp">' + esc(s.ru) + '</textarea></div>' +
       '<button class="btn go" id="sv" style="max-width:260px">Save</button>';
     $('#sv').onclick = async function () {
       var plans = s.plans.map(function (p) { return Object.assign({}, p); });
       K.$$('[data-i]', el).forEach(function (i) { plans[+i.dataset.i][i.dataset.k] = +i.value.replace(/\D/g, '') || 0; });
-      try { var r = await K.api('admin/settings', { body: { plans: plans, kaspi: $('#kp').value, ru: $('#rp').value } }); D.settings = r.settings; K.toast('Saved'); } catch (e) { K.toast('Could not save'); }
+      try { var r = await K.api('admin/settings', { body: { plans: plans, kaspiLink: $('#kl').value, kaspi: $('#kp').value, ru: $('#rp').value } }); D.settings = r.settings; K.toast('Saved'); } catch (e) { K.toast('Could not save'); }
     };
   }
   draw();
