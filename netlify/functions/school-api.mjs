@@ -437,7 +437,11 @@ export default async (req) => {
     if (!tok || tok.length < 24 || got.length !== tok.length || !timingSafeEqual(Buffer.from(got), Buffer.from(tok))) return new Response('no', { status: 403 });
     const key = path.slice(9);
     if (!/^[\w./-]{1,200}$/.test(key) || key.includes('..')) return new Response('bad name', { status: 400 });
-    await getStore({ name: 'media', consistency: 'strong' }).set(key, await req.arrayBuffer());
+    const st = getStore({ name: 'media', consistency: 'strong' }), part = url.searchParams.get('part'), parts = url.searchParams.get('parts');
+    // a big file (video) comes in pieces of at most 4 MB: ?part=0, 1, … then ?parts=<count>&size=<bytes> writes its index
+    if (part != null) { if (!/^\d{1,4}$/.test(part)) return new Response('bad part', { status: 400 }); await st.set(key + '~' + part, await req.arrayBuffer()); return new Response('ok'); }
+    if (parts != null) { await st.setJSON(key + '~meta', { n: +parts, size: +url.searchParams.get('size'), cs: 4 * 1024 * 1024 }); await st.delete(key).catch(() => {}); return new Response('ok'); }
+    await st.set(key, await req.arrayBuffer());
     return new Response('ok');
   }
   if (path === 'books' && method === 'GET') return json({ books: await doc('books') });
@@ -1198,10 +1202,27 @@ export default async (req) => {
     if (!ok) return fail(403, 'staff');
     const key = path.slice(6);
     if (!/^[\w./-]{1,200}$/.test(key) || key.includes('..')) return fail(400, 'name');
-    const buf = await getStore({ name: 'media', consistency: 'strong' }).get(key, { type: 'arrayBuffer' });
-    if (!buf) return fail(404, 'missing');
+    const st = getStore({ name: 'media', consistency: 'strong' });
     const ext = key.split('.').pop(), type = { webp: 'image/webp', json: 'application/json', mp3: 'audio/mpeg', m4a: 'audio/mp4', mp4: 'video/mp4' }[ext] || 'application/octet-stream';
-    return new Response(buf, { headers: { 'Content-Type': type, 'Cache-Control': 'private, max-age=86400', 'X-Robots-Tag': 'noindex' } });
+    const hd = { 'Content-Type': type, 'Cache-Control': 'private, max-age=86400', 'X-Robots-Tag': 'noindex', 'Accept-Ranges': 'bytes' };
+    // audio and video are played in ranges (Safari needs them); a big file is kept in 4 MB pieces, and a reply never
+    // crosses a piece, so every answer stays under the 6 MB function limit
+    const rg = /^bytes=(\d*)-(\d*)$/.exec(req.headers.get('range') || '');
+    let buf = await st.get(key, { type: 'arrayBuffer' }), size, base = 0, cs;
+    if (buf) size = buf.byteLength;
+    else {
+      const m = await st.get(key + '~meta', { type: 'json' }); if (!m) return fail(404, 'missing');
+      size = m.size; cs = m.cs;
+      let a0 = rg && rg[1] !== '' ? +rg[1] : rg && rg[2] !== '' ? Math.max(0, size - +rg[2]) : 0, i = Math.floor(a0 / cs);
+      buf = await st.get(key + '~' + i, { type: 'arrayBuffer' }); if (!buf) return fail(404, 'missing');
+      base = i * cs;
+    }
+    if (!rg && base === 0 && buf.byteLength === size) return new Response(buf, { headers: hd });
+    let a = rg && rg[1] !== '' ? +rg[1] : rg && rg[2] !== '' ? Math.max(0, size - +rg[2]) : 0;
+    let b = rg && rg[1] !== '' && rg[2] !== '' ? +rg[2] : size - 1;
+    if (a >= size) return new Response(null, { status: 416, headers: { 'Content-Range': `bytes */${size}` } });
+    b = Math.min(b, size - 1, base + buf.byteLength - 1, a + 4 * 1024 * 1024 - 1);
+    return new Response(buf.slice(a - base, b - base + 1), { status: 206, headers: { ...hd, 'Content-Range': `bytes ${a}-${b}/${size}`, 'Content-Length': String(b - a + 1) } });
   }
   if (path === 'materials' && method === 'GET') {
     // staff, and every IF Academy student who is in a class (they open the slide lessons of their own level in IF Classroom)

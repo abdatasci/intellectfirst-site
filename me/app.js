@@ -1488,7 +1488,7 @@
     var steps = {}, s = 0, busy = Promise.resolve(), still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     var SRC = d.store ? '/api/school/media/lessons/' + id + '/' : '/lessons/' + id + '/';   // d.store: private media store (book pages, audio), never in the public repo
     try { var sr = await fetch(SRC + 'steps.json?v=' + d.v); if (sr.ok) steps = await sr.json(); } catch (e) {}
-    var AUD = {}; if (d.store) { try { var ar = await fetch(SRC + 'audio.json?v=' + d.v); if (ar.ok) AUD = await ar.json(); } catch (e) {} }
+    var AUD = {}; if (d.store || d.aud) { try { var ar = await fetch('/api/school/media/lessons/' + id + '/audio.json?v=' + d.v); if (ar.ok) AUD = await ar.json(); } catch (e) {} }
     var fr = document.createElement('canvas'), fx; fr.width = d.w; fr.height = d.h; fx = fr.getContext('2d');   // the current frame, no watermark
     var old = document.createElement('canvas'), ox; old.width = d.w; old.height = d.h; ox = old.getContext('2d');
     function img(name) {
@@ -1570,23 +1570,39 @@
     function audPlay(a) {
       var pst = $('#pst'); if (!pst) return;
       if (!AU) { AU = document.createElement('div'); AU.className = 'paud'; pst.appendChild(AU); }
-      AU.innerHTML = '<span>🎧 Track ' + esc(a.t) + '</span><audio controls autoplay src="/api/school/media/' + esc(a.f) + '?v=' + esc(d.v) + '"></audio><button aria-label="Close">×</button>';
-      AU.hidden = false; AU.querySelector('button').onclick = function (ev) { ev.stopPropagation(); AU.querySelector('audio').pause(); AU.hidden = true; };
+      var src = '/api/school/media/' + esc(a.f) + '?v=' + esc(d.v);
+      AU.className = 'paud' + (a.v ? ' pvid' : '');
+      AU.innerHTML = '<span>' + (a.v ? '🎬 ' : '🎧 ') + esc(audLabel(a)) + '</span>' + (a.v ? '<video controls autoplay playsinline src="' + src + '"></video>' : '<audio controls autoplay src="' + src + '"></audio>') +
+        '<button data-qr title="Play on a phone: QR code" aria-label="QR code">▦</button><button data-x aria-label="Close">×</button>';
+      AU.hidden = false; AU.dataset.f = a.f;
+      AU.querySelector('[data-x]').onclick = function (ev) { ev.stopPropagation(); AU.querySelector('audio,video').pause(); AU.hidden = true; var q = $('#pst .paud-qr'); if (q) q.remove(); };
+      AU.querySelector('[data-qr]').onclick = function (ev) { ev.stopPropagation(); audQr(); };
       AU.onclick = function (ev) { ev.stopPropagation(); };
     }
+    function audLabel(a) { return a.l || (a.v ? 'Video ' : 'Track ') + a.t; }
+    /* QR code: the slide's audio and video on a phone (intellectfirst.com/me/#/play/<lesson>/<slide>; signed-in students) */
+    async function audQr() {
+      var pst = $('#pst'), o = pst.querySelector('.paud-qr'); if (o) return o.remove();
+      if (!window.qrcode) await new Promise(function (ok) { var sc = document.createElement('script'); sc.src = '/live/vendor/qrcode.js'; sc.onload = ok; sc.onerror = ok; document.head.appendChild(sc); });
+      var link = location.origin + '/me/#/play/' + id + '/' + n, img = ''; try { var q = qrcode(0, 'M'); q.addData(link); q.make(); img = q.createSvgTag({ cellSize: 6, margin: 2, scalable: true }); } catch (e) {}
+      var m = document.createElement('div'); m.className = 'paud-qr';
+      m.innerHTML = '<button aria-label="Close">×</button><b>Scan to play on your phone</b>' + img + '<a href="' + esc(link) + '" target="_blank" rel="noopener">' + esc(link.replace(/^https?:\/\//, '')) + '</a>';
+      m.onclick = function (ev) { ev.stopPropagation(); if (ev.target.tagName === 'BUTTON') m.remove(); };
+      pst.appendChild(m);
+    }
     function audUi() {
-      var bar = document.querySelector('#pst .ptools'), L = (AUD[n] || []).filter(function (a, i, A) { return A.findIndex(function (b) { return b.t === a.t; }) === i; });
-      if (AU && !AU.hidden && !L.some(function (a) { return AU.innerHTML.indexOf('Track ' + a.t + '<') >= 0; })) { AU.querySelector('audio').pause(); AU.hidden = true; }
+      var bar = document.querySelector('#pst .ptools'), L = (AUD[n] || []).filter(function (a, i, A) { return A.findIndex(function (b) { return b.f === a.f; }) === i; });
+      if (AU && !AU.hidden && !L.some(function (a) { return AU.dataset.f === a.f; })) { AU.querySelector('audio,video').pause(); AU.hidden = true; var q0 = $('#pst .paud-qr'); if (q0) q0.remove(); }
       if (!bar) return; var old = bar.querySelector('[data-aud]'); if (old) old.remove();
       if (!L.length) return;
-      var b = document.createElement('button'); b.dataset.aud = 1; b.title = 'Play the audio of this slide'; b.textContent = '🎧 ' + L.map(function (a) { return a.t; }).join(' · ');
+      var b = document.createElement('button'); b.dataset.aud = 1; b.title = 'Play the audio or video of this slide'; b.textContent = (L.every(function (a) { return a.v; }) ? '🎬 ' : '🎧 ') + L.map(function (a) { return a.v ? 'Video' : a.t; }).join(' · ');
       b.onclick = function (ev) { ev.stopPropagation(); if (L.length === 1) return audPlay(L[0]); var m = document.createElement('div'); m.className = 'paud-pick';
-        m.innerHTML = L.map(function (a, i) { return '<button data-i="' + i + '">▶ Track ' + esc(a.t) + '</button>'; }).join('');
+        m.innerHTML = L.map(function (a, i) { return '<button data-i="' + i + '">▶ ' + esc(audLabel(a)) + '</button>'; }).join('');
         m.onclick = function (e2) { e2.stopPropagation(); var t = e2.target.closest('[data-i]'); if (t) audPlay(L[+t.dataset.i]); m.remove(); };
         var o = $('#pst .paud-pick'); if (o) o.remove(); $('#pst').appendChild(m); };
       bar.insertBefore(b, bar.children[1]);
     }
-    if (d.store) cv.addEventListener('mousemove', function (e) { cv.style.cursor = audHit(e) ? 'pointer' : ''; });
+    if (d.store || d.aud) cv.addEventListener('mousemove', function (e) { cv.style.cursor = audHit(e) ? 'pointer' : ''; });
     function moved() { audUi(); var pk = document.getElementById('pk'); if (pk) pk.textContent = n + ' / ' + d.slides; if (ink && ink.page !== n && !ink.board) ink.go(n); if (opts.onMove) opts.onMove(n, s); }
     var ink = null;
     /* a student in a live lesson: go straight to the teacher's slide and click */
@@ -3344,6 +3360,20 @@
   }
 
   /* ---------- router ---------- */
+  /* a slide's coursebook audio and video on a phone (QR code in the lesson player): #/play/<lesson>/<slide> */
+  async function vPlay(id, sn) {
+    view.innerHTML = '<div class="empty" style="margin-top:30px">Loading…</div>';
+    var d = ((await lessonsIndex()).decks || []).filter(function (x) { return x.id === id; })[0];
+    var A = null; try { var r = await fetch('/api/school/media/lessons/' + id + '/audio.json?v=' + (d ? d.v : '')); if (r.status === 403) A = 403; else if (r.ok) A = await r.json(); } catch (e) {}
+    if (A === 403) { view.innerHTML = '<div class="empty" style="margin-top:30px">This audio is for IF Academy students and teachers. Please sign in with your school account.</div>'; return; }
+    if (!d || !A) { view.innerHTML = '<div class="empty" style="margin-top:30px">No audio found for this lesson. <a href="#/">Back</a></div>'; return; }
+    var keys = Object.keys(A).map(Number).sort(function (a, b) { return a - b; }), here = +sn || keys[0], seen = {};
+    var item = function (a) { var src = '/api/school/media/' + esc(a.f) + '?v=' + esc(d.v); return '<div class="play-it"><b>' + (a.v ? '🎬 ' : '🎧 ') + esc(a.l || (a.v ? 'Video ' : 'Track ') + a.t) + '</b>' + (a.v ? '<video controls playsinline preload="metadata" src="' + src + '"></video>' : '<audio controls preload="none" src="' + src + '"></audio>') + '</div>'; };
+    var bk = bookOf(d.book), mine = (A[here] || []).filter(function (a) { if (seen[a.f]) return false; seen[a.f] = 1; return true; });
+    var rest = []; keys.forEach(function (k) { if (k === here) return; A[k].forEach(function (a) { if (!seen[a.f]) { seen[a.f] = 1; rest.push(a); } }); });
+    view.innerHTML = '<div class="play"><small>' + esc(bk ? bk.title : '') + ' · ' + esc(d.unit) + '</small><h2>' + esc(d.title) + '</h2>' + mine.map(item).join('') +
+      (rest.length ? '<details' + (mine.length ? '' : ' open') + '><summary>All audio and video of this lesson (' + rest.length + ')</summary>' + rest.map(item).join('') + '</details>' : '') + '</div>';
+  }
   async function route() {
     closeModal(); window.scrollTo(0, 0);
     // "#/login?next=/app/" or "#/register?next=…": remember where to go after signing in, then drop the query
@@ -3369,6 +3399,7 @@
         case 'admin': return vAdmin(parts[1]);
         case 'classroom': return vClassroom(parts[1]);
         case 'present': return vPresent(parts[1], parts[2]);
+        case 'play': return vPlay(parts[1], parts[2]);
         case 'room': return vRoom(parts[1], parts[2]);
         case 'assistant': return vAssistant();
         case 'upgrade': return vUpgrade();
@@ -3389,7 +3420,8 @@
     }
     await loadMe();
     if (USER && !role()) { var p = lsGet('if.pending'); if (p && p.code) { try { await api('activate', { method: 'POST', body: p }); lsSet('if.pending', null); await loadMe(); } catch (e) {} } }
-    if (!USER && !/^#\/(login|register|staff|forgot|reset)/.test(location.hash)) history.replaceState(null, '', location.pathname + '#/login');
+    if (!USER && /^#\/play\//.test(location.hash)) history.replaceState(null, '', location.pathname + '#/login?next=' + encodeURIComponent('/me/' + location.hash));   // a QR code from a lesson: sign in, then play
+    else if (!USER && !/^#\/(login|register|staff|forgot|reset)/.test(location.hash)) history.replaceState(null, '', location.pathname + '#/login');
     header(); window.addEventListener('hashchange', route); route();
   }
   boot();
