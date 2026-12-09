@@ -419,6 +419,9 @@ export function dueReminders({ students, classes, homework = [], receipts = {}, 
         if (x && mins > 60 && mins <= 300) out.push({ ...base, hw: { ...h, at: x.start }, kind: 'hw5h', key: `h:5:${h.id}:${x.start}` });
       }
       if (h.kind === 'test' && hour >= 8 && hour < 10 && h.due === todayD) out.push({ ...base, kind: 'testDay', key: `h:d:${h.id}` });
+      // daily nudge (homework set with daily: true, director 9 Dec 2026): every day 17:00–19:00 from dailyFrom until the evening
+      // reminder takes over the day before it is due; stops once the student has marked it done
+      if (h.kind !== 'test' && h.daily && !mineDone && hour >= 17 && hour < 19 && todayD >= (h.dailyFrom || '') && h.due > tomorrow) out.push({ ...base, kind: 'hwDay', key: `h:dd:${h.id}:${todayD}` });
     }
     const p = payStatus(s, now);
     if (p && !p.paid && receipts[s.id]?.month === p.month) continue;   // a receipt is waiting for the school to confirm

@@ -460,7 +460,27 @@ async function b1AllEF20261208() {
   if (lines.length) await W.setJSON('classes', classes);
   return lines.length ? lines : ['no change'];
 }
-const MIGRATIONS = [['b1-all-ef-2026-12-08', () => b1AllEF20261208()], ['b1-teens-ef-2026-12-08', () => b1TeensEF20261208()], ['director-ontime-2026-12-08', () => directorOnTime20261208()], ['b1-teen-b-morning-2026-12-08', () => moveA2TeenB()], ['deduct-2026-11-22', () => addDeductions(DEDUCT_2026_11_22)], ['deduct-2026-11-22b', () => fixDeduction(DEDUCT_FIX_2026_11_22)], ['extra-2026-11-22', () => addExtra(EXTRA_2026_11_22)], ['timetable-2026-11-14', () => applyTimetable(TT_2026_11_14)], ['timetable-2026-11-14-pending', () => applyPending(PENDING_2026_11_14), true], ['private-2026-11-15', () => grantPrivate(PRIVATE_2026_11_15)], ['schedule-2026-11-15', schedule20261115], ['ontime-2026-11-15', onTime20261115], ['teacher-phones-2026-11-15', teacherPhones], ['cover-2026-11-16', cover20261116], ['smm-2026-11-16', smm20261116], ['aitach-record-2026-11-16', () => recordLessons(AITACH_REC)], ['alina-record-2026-11-17', () => recordByTime(ALINA_REC)], ['olya-record-2026-11-17', () => recordByStudent(OLYA_REC, OLYA_FP)], ['fixed-pay-2026-11-17', fixedPay], ['manager-starters-2026-11-22', managerStarters]];
+/* B1 Teen A: a reminder every day from 10 Dec until the next lesson to do the homework (director, 9 Dec 2026).
+   The class's upcoming homework gets daily: true; if none is set, one is added for the next lesson. */
+async function b1TeenADailyHw() {
+  const key = t => String(t || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  const W = S(), classes = (await W.get('classes', { type: 'json' })) || [];
+  const c = classes.find(x => key(x.label) === 'b1teena' && !x.left);
+  if (!c) return null;
+  const { upcomingLessons } = await import('./bot-core.mjs');
+  const next = upcomingLessons([c], new Date('2026-12-10T00:00:00+05:00'), 10)[0];
+  const list = (await W.get('homework', { type: 'json' })) || [], lines = [];
+  let open = list.filter(h => h.classId === c.id && h.kind !== 'test' && h.due >= '2026-12-10');
+  if (!open.length && next) {
+    const h = { id: 'h' + Date.now().toString(36) + 'dly', classId: c.id, classLabel: c.label, kind: 'hw', text: 'Do the homework from your last lesson and bring it to class. Сделайте домашнее задание с прошлого урока.', due: next.date, time: '', by: 'IF Academy', at: new Date().toISOString() };
+    list.push(h); open = [h]; lines.push(`${c.id}: homework added for ${next.date}`);
+  }
+  for (const h of open) { h.daily = true; h.dailyFrom = '2026-12-10'; lines.push(`${c.id}: daily reminder on ${h.id} (due ${h.due})`); }
+  if (!open.length) return ['no lesson or homework found'];
+  await W.setJSON('homework', list);
+  return lines;
+}
+const MIGRATIONS = [['b1-teen-a-daily-hw-2026-12-09', () => b1TeenADailyHw()], ['b1-all-ef-2026-12-08', () => b1AllEF20261208()], ['b1-teens-ef-2026-12-08', () => b1TeensEF20261208()], ['director-ontime-2026-12-08', () => directorOnTime20261208()], ['b1-teen-b-morning-2026-12-08', () => moveA2TeenB()], ['deduct-2026-11-22', () => addDeductions(DEDUCT_2026_11_22)], ['deduct-2026-11-22b', () => fixDeduction(DEDUCT_FIX_2026_11_22)], ['extra-2026-11-22', () => addExtra(EXTRA_2026_11_22)], ['timetable-2026-11-14', () => applyTimetable(TT_2026_11_14)], ['timetable-2026-11-14-pending', () => applyPending(PENDING_2026_11_14), true], ['private-2026-11-15', () => grantPrivate(PRIVATE_2026_11_15)], ['schedule-2026-11-15', schedule20261115], ['ontime-2026-11-15', onTime20261115], ['teacher-phones-2026-11-15', teacherPhones], ['cover-2026-11-16', cover20261116], ['smm-2026-11-16', smm20261116], ['aitach-record-2026-11-16', () => recordLessons(AITACH_REC)], ['alina-record-2026-11-17', () => recordByTime(ALINA_REC)], ['olya-record-2026-11-17', () => recordByStudent(OLYA_REC, OLYA_FP)], ['fixed-pay-2026-11-17', fixedPay], ['manager-starters-2026-11-22', managerStarters]];
 let running = null;
 /** Run any migration that has not run yet. Safe to call on every request (cached per instance). */
 let checkedAt = 0;

@@ -59,11 +59,11 @@ export function forClasses(list, classIds, { past = 7 } = {}) {
 export const isUpcoming = h => h.due >= today();
 
 const T = {
-  en: { hwNew: h => `📝 New homework for ${h.classLabel} (due ${h.due}):\n${h.text}`, testNew: h => `🧪 Test for ${h.classLabel} on ${h.due}${h.time ? ' at ' + h.time : ''}:\n${h.text}`,
+  en: { hwDay: h => `📝 Daily reminder (${h.classLabel}): do your homework for the next lesson (${h.due}):\n${h.text}`, hwNew: h => `📝 New homework for ${h.classLabel} (due ${h.due}):\n${h.text}`, testNew: h => `🧪 Test for ${h.classLabel} on ${h.due}${h.time ? ' at ' + h.time : ''}:\n${h.text}`,
     hwEve: h => `📝 Homework reminder: due tomorrow for ${h.classLabel}:\n${h.text}`, hw5h: h => `📝 Homework reminder: your ${h.classLabel} lesson is today at ${h.at}. Homework for this lesson:\n${h.text}`, testEve: h => `🧪 Reminder: test tomorrow${h.time ? ' at ' + h.time : ''} in ${h.classLabel}:\n${h.text}\nGood luck!`, testDay: h => `🧪 Test today${h.time ? ' at ' + h.time : ''} in ${h.classLabel}: ${h.text}. You've got this!` },
-  ru: { hwNew: h => `📝 Новое домашнее задание для ${h.classLabel} (срок ${h.due}):\n${h.text}`, testNew: h => `🧪 Тест в группе ${h.classLabel} ${h.due}${h.time ? ' в ' + h.time : ''}:\n${h.text}`,
+  ru: { hwDay: h => `📝 Ежедневное напоминание (${h.classLabel}): сделайте домашнее задание к следующему уроку (${h.due}):\n${h.text}`, hwNew: h => `📝 Новое домашнее задание для ${h.classLabel} (срок ${h.due}):\n${h.text}`, testNew: h => `🧪 Тест в группе ${h.classLabel} ${h.due}${h.time ? ' в ' + h.time : ''}:\n${h.text}`,
     hwEve: h => `📝 Напоминание: завтра сдаём домашнее задание (${h.classLabel}):\n${h.text}`, hw5h: h => `📝 Напоминание: сегодня в ${h.at} урок (${h.classLabel}). Домашнее задание к этому уроку:\n${h.text}`, testEve: h => `🧪 Напоминание: завтра${h.time ? ' в ' + h.time : ''} тест (${h.classLabel}):\n${h.text}\nУдачи!`, testDay: h => `🧪 Сегодня${h.time ? ' в ' + h.time : ''} тест (${h.classLabel}): ${h.text}. У вас всё получится!` },
-  kk: { hwNew: h => `📝 ${h.classLabel} үшін жаңа үй тапсырмасы (мерзімі ${h.due}):\n${h.text}`, testNew: h => `🧪 ${h.classLabel} тобында ${h.due}${h.time ? ' ' + h.time : ''} тест:\n${h.text}`,
+  kk: { hwDay: h => `📝 Күнделікті еске салу (${h.classLabel}): келесі сабаққа (${h.due}) үй тапсырмасын орындаңыз:\n${h.text}`, hwNew: h => `📝 ${h.classLabel} үшін жаңа үй тапсырмасы (мерзімі ${h.due}):\n${h.text}`, testNew: h => `🧪 ${h.classLabel} тобында ${h.due}${h.time ? ' ' + h.time : ''} тест:\n${h.text}`,
     hwEve: h => `📝 Еске салу: ертең үй тапсырмасын тапсыру керек (${h.classLabel}):\n${h.text}`, hw5h: h => `📝 Еске салу: бүгін сағат ${h.at}-де сабақ (${h.classLabel}). Осы сабаққа үй тапсырмасы:\n${h.text}`, testEve: h => `🧪 Еске салу: ертең${h.time ? ' ' + h.time : ''} тест (${h.classLabel}):\n${h.text}\nСәттілік!`, testDay: h => `🧪 Бүгін${h.time ? ' ' + h.time : ''} тест (${h.classLabel}): ${h.text}. Сіз бәрін жасай аласыз!` }
 };
 const ONLINE = {
