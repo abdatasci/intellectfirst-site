@@ -1,0 +1,146 @@
+{
+ "id": "teensbook-a2b1",
+ "book": "b-teensbook-a2b1",
+ "course": "IF Teens A2–B1 · Coursebook",
+ "level": "A2–B1",
+ "about": "IF Academy's 90-minute lessons for the IF coursebook 'English for Teenagers, Pre-Intermediate (A2–B1)'. Each lesson has three parts: Before the book, Book open (page numbers of the coursebook) and Wrap-up. Every text and task on the slides is original IF material; the licensed coursebook gives the syllabus and the pages to open.",
+ "units": [
+  {
+   "n": "1.1", "title": "Speaking games", "sub": "Classrooms, people and a little about me",
+   "can": ["describe a classroom with there is / there are", "describe a word without saying it", "tell a new friend five things about yourself"],
+   "hw": "Coursebook page 22: write a message about yourself, your country or your classroom to Anita, Gatimu or Busama (60–80 words).",
+   "blocks": [
+    {"t": "part", "n": 1, "title": "Before the book", "sub": "Warm up, learn the words and start talking.", "time": "About 25 minutes"},
+    {"t": "warm", "title": "Thirty-second classroom", "q": ["Look around for 30 seconds. Close your eyes. How many things can you name?", "What is the oldest thing in this room? What is the newest?", "What is missing from our classroom? What would you add?"]},
+    {"t": "vocab", "title": "In the classroom", "words": [
+     {"w": "a whiteboard", "p": "noun", "d": "the big white board the teacher writes on", "e": "Write your name on the whiteboard."},
+     {"w": "a shelf", "p": "noun · plural: shelves", "d": "a flat board on the wall for books and things", "e": "The dictionaries are on the top shelf."},
+     {"w": "a bin", "p": "noun", "d": "a container for rubbish", "e": "Put the paper in the bin, please."},
+     {"w": "a ruler", "p": "noun", "d": "a straight tool for measuring and drawing lines", "e": "Can I borrow your ruler?"},
+     {"w": "a poster", "p": "noun", "d": "a big picture or notice on the wall", "e": "There is a map poster next to the door."},
+     {"w": "scissors", "p": "noun · always plural", "d": "a tool with two blades for cutting paper", "e": "The scissors are in the drawer."}
+    ]},
+    {"t": "lang", "title": "there is / there are", "html": "<p><b>There is</b> a clock on the wall. &nbsp; <b>There isn't</b> a computer.</p><p><b>There are</b> twelve desks. &nbsp; <b>There aren't</b> any plants.</p><p><b>Is there</b> a bin? &nbsp; <b>Are there</b> any posters?</p><p>Where? <b>next to · behind · in front of · between · near · on · under</b></p>"},
+    {"t": "gaps", "title": "is, isn't, are or aren't?", "items": [["There ___ a big window behind the teacher's desk.", "is"], ["There ___ any computers in our classroom. We use tablets.", "aren't"], ["___ there a bin near the door?", "Is"], ["There ___ two shelves next to the whiteboard.", "are"], ["There ___ a carpet. The floor is wood.", "isn't"], ["___ there any posters on the walls?", "Are"]], "showbank": false},
+    {"t": "game", "title": "Describe it, don't say it", "steps": ["One student sits with their back to the board. The teacher writes a classroom word.", "The team describes the word. No pointing, no miming, no drawing.", "Two words are forbidden each time: the teacher writes them under the word.", "One point for every word guessed in 40 seconds. Change the student."], "note": "Useful: It's a thing you use for… · You can find it… · It's made of… · It's bigger than…"},
+    {"t": "part", "n": 2, "title": "Book open", "sub": "Coursebook pages 11–22: Speaking games.", "time": "About 45 minutes"},
+    {"t": "book", "pages": "11–14", "title": "Classrooms and Taboo", "tasks": ["Page 11: circle the objects you can see, then play Bingo.", "Pages 12–13: three classrooms. Guess the continent, then describe each photo with There is / There are / The children are…", "Page 14: read the rules of Taboo and play in two teams."], "note": "Photo descriptions: say at least three sentences before your partner speaks."},
+    {"t": "book", "pages": "15–17", "title": "Find the person · Voices from two continents", "tasks": ["Page 15: read and find Gatimu, Busama and Anita in the photos.", "Page 16: listen and choose Busama, Gatimu or both.", "Page 17: listen again and complete the sentences, then write about yourself."]},
+    {"t": "key", "title": "Page 17, Part B: the missing words", "items": [["Busama 1: Music is my…", "favourite subject"], ["Busama 2: I'm not… sports or maths.", "good at"], ["Busama 3: I prefer… and history.", "reading"], ["Busama 4: I… two younger brothers.", "have"], ["Busama 5: I don't… rain.", "like"], ["Gatimu 1: In Kenya,… is very nice.", "the weather"], ["Gatimu 2: I love… to birds.", "listening"], ["Gatimu 3: After school, I… football.", "play"], ["Gatimu 4: My sister… in Sudan.", "lives"], ["Gatimu 5: She is 13 years… than me.", "older"]], "note": "Page 16 (who…?): check your answers with the recording."},
+    {"t": "book", "pages": "19–21", "title": "Reading: two messages", "tasks": ["Before you read: what do you know about Thailand and Kenya?", "Read both messages and answer the two questions in Part A.", "Part B: true or false? Correct the false sentences.", "Page 21: write your questions and find somebody who…"]},
+    {"t": "key", "title": "Pages 19–20: reading", "items": [["Part A1: the countries", "Thailand and Kenya"], ["Part A2: why tourists come", "Thailand: nature, warm weather, food · Kenya: safaris and wild animals"], ["B1 Busama has a small family.", "False: she lives with a big family"], ["B2 She likes Thai food.", "True"], ["B3 There are giraffes in Thailand.", "False: the giraffes are in Kenya"], ["B4 Gatimu lives near the sea.", "False: he has never seen the sea"], ["B5 He speaks three languages.", "True: Maa, Swahili and English"], ["B6 Tourists come to look at wild animals.", "True"]]},
+    {"t": "part", "n": 3, "title": "Wrap-up", "sub": "Use it: talk, argue and build something.", "time": "About 20 minutes"},
+    {"t": "talk", "eb": "Speaking · one minute each", "title": "All about me", "lead": "Speak for one minute. Your partner asks two questions at the end.", "q": ["Me: name, age, where I live", "My favourite school subject and why", "Something I am good at", "Something I don't like", "My family in three sentences", "A place I want to visit"]},
+    {"t": "debate", "s": ["A classroom without desks is better for learning.", "Every school should teach three languages.", "Phones should stay in a box during lessons.", "It is easier to make friends online than at school."]},
+    {"t": "project", "title": "Our dream classroom", "task": "Design a classroom that students would run to every morning.", "steps": ["Draw the room: where do people sit, read, play and rest?", "Label ten things with there is / there are.", "Choose one rule for the room and one thing that is forbidden.", "Pitch it to the class. The class votes for the room they want."]}
+   ]
+  },
+  {
+   "n": "1.2", "title": "Happy Holidays", "sub": "Winter holidays and strange traditions",
+   "can": ["name 12 winter holiday words", "talk about a family tradition", "retell a short story in order"],
+   "hw": "Design a holiday card for someone in your family and write four lines inside. Bring it to the next lesson.",
+   "blocks": [
+    {"t": "part", "n": 1, "title": "Before the book", "sub": "Winter is here. What do we do with it?", "time": "About 25 minutes"},
+    {"t": "warm", "title": "Winter: love it or hate it?", "q": ["What is the first thing you do when it snows?", "What do you do in winter that you never do in summer?", "Which is better: New Year at home or New Year in another city?"]},
+    {"t": "vocab", "title": "Holiday words", "words": [
+     {"w": "decorations", "p": "noun · plural", "d": "pretty things you put up for a holiday", "e": "We hang decorations on the tree."},
+     {"w": "a tradition", "p": "noun", "d": "something a family or a country does every year", "e": "Our tradition is to cook together on 31 December."},
+     {"w": "fireworks", "p": "noun · plural", "d": "lights and loud colours in the night sky", "e": "We watch fireworks at midnight."},
+     {"w": "a sleigh", "p": "noun", "d": "a vehicle that moves over snow, pulled by animals", "e": "Ded Moroz travels in a sleigh."},
+     {"w": "to wrap", "p": "verb", "d": "to cover a present with paper", "e": "I wrap the presents the night before."},
+     {"w": "a wish", "p": "noun", "d": "something you hope will happen", "e": "Make a wish at midnight."}
+    ]},
+    {"t": "match", "title": "Holiday verbs", "lead": "Match the verbs with the words. Which three do you do every year?", "pairs": [["decorate", "the tree"], ["wrap", "presents"], ["make", "a wish"], ["send", "a card"], ["build", "a snowman"], ["throw", "snowballs"]]},
+    {"t": "read", "title": "New Year at my grandmother's", "text": ["Every year on 31 December my family drives to my grandmother's village. The road is white and my little brother counts the snowmen on the way. Last year he counted nineteen.", "My grandmother has one strange tradition. At eleven o'clock everybody writes a wish on a small piece of paper. Then we put the papers inside a big old boot by the door. Nobody may read them.", "On 31 December of the next year we open the boot and read last year's wishes. Some are funny. My uncle wished for a horse. He got a bicycle."], "q": [["Where does the family go on 31 December?", "To the grandmother's village"], ["What does the little brother count?", "Snowmen"], ["Where do they put the wishes?", "Inside a big old boot by the door"], ["When do they read the wishes?", "One year later, on 31 December"], ["What did the uncle get?", "A bicycle (he wished for a horse)"]]},
+    {"t": "part", "n": 2, "title": "Book open", "sub": "Coursebook pages 23–32: Happy Holidays.", "time": "About 45 minutes"},
+    {"t": "book", "pages": "23–25", "title": "Warm up, vocabulary and Bingo", "tasks": ["Page 23: look at the pictures and finish the two statements.", "Page 24: match the twelve pictures with the words.", "Page 25: What is it? Then add your words and play Bingo."]},
+    {"t": "book", "pages": "26–28", "title": "Reading: strange traditions around the world", "tasks": ["Page 26: look at the six photos. Guess the tradition and the country.", "Page 27: skim the text and match each photo to a tradition (a–f).", "Page 28: discuss the three questions in pairs."]},
+    {"t": "key", "title": "Pages 26–27: photos and traditions", "items": [["1 surfboard", "f · Australia"], ["2 broomstick", "b · Norway"], ["3 Colonel Sanders", "a · Japan"], ["4 bonfire", "e · Guatemala"], ["5 spiderweb", "d · Ukraine"], ["6 roller skates", "c · Venezuela"]]},
+    {"t": "book", "pages": "28–30", "title": "The snowman video", "tasks": ["Page 28: match the six images to the words. What happens in the video?", "Watch and check your predictions.", "Page 29: watch again and put the ten sentences in order.", "Discuss the five questions. Give the film a title."]},
+    {"t": "key", "title": "Page 29: the story in order", "items": [["1", "A young girl makes a snowman and he comes alive."], ["2", "The snowman makes shadow puppets with his twig hands."], ["3", "The puppets create a magical world for the girl."], ["4", "He starts to melt, so she puts him in the freezer."], ["5", "She plays with him every year."], ["6", "As a teenager she loses interest."], ["7", "Many years pass. She is grown up."], ["8", "At work she sees the shadow of her snow globe."], ["9", "She goes home and opens the freezer."], ["10", "She takes him out for her and her daughter."]]},
+    {"t": "part", "n": 3, "title": "Wrap-up", "sub": "Your traditions, your opinions, your idea.", "time": "About 20 minutes"},
+    {"t": "talk", "eb": "Speaking · groups of 3", "title": "Our traditions", "lead": "Everybody answers. Choose the most unusual answer in your group and tell the class.", "q": ["What does your family always eat on New Year's Eve?", "Who gives the best presents in your family?", "What was the best present you ever got?", "Which tradition from the book would you like to try?", "What do you do on 1 January?", "What will your family tradition be when you are a parent?"]},
+    {"t": "debate", "s": ["A present you make is better than a present you buy.", "Winter holidays should be one month long.", "Old traditions are boring for teenagers.", "It is better to give than to get."]},
+    {"t": "project", "title": "Invent a tradition", "task": "Invent a new winter tradition for our school.", "steps": ["Give it a name and a date.", "What do people do, wear and eat?", "Draw a poster that explains it in five steps.", "Pitch it. The class votes for the tradition we try this year."]}
+   ]
+  },
+  {
+   "n": "1.3", "title": "The wonders of winter", "sub": "Winter with five senses and some unusual sports",
+   "can": ["describe winter with five senses", "use six words for winter sports", "say what you would and would never try"],
+   "hw": "Write six sentences about your perfect winter day. Use at least four words from today's lesson.",
+   "blocks": [
+    {"t": "part", "n": 1, "title": "Before the book", "sub": "Feel the winter before you open the book.", "time": "About 25 minutes"},
+    {"t": "warm", "title": "Minus twenty-five", "q": ["What is the coldest day you remember? What did you do?", "What do you wear when it is very cold? Start from your feet.", "Snow in the city or snow in the forest: which is better?"]},
+    {"t": "vocab", "title": "Winter and the senses", "words": [
+     {"w": "to freeze", "p": "verb · froze · frozen", "d": "to become ice, or to feel very cold", "e": "The river freezes in November."},
+     {"w": "slippery", "p": "adjective", "d": "difficult to walk on because it is wet or icy", "e": "Be careful, the steps are slippery."},
+     {"w": "a snowflake", "p": "noun", "d": "one small piece of falling snow", "e": "A snowflake landed on my nose."},
+     {"w": "to crunch", "p": "verb", "d": "to make a short loud sound, like snow under your boots", "e": "The snow crunches when I walk."},
+     {"w": "frost", "p": "noun", "d": "thin white ice on the ground or the window", "e": "There was frost on the window this morning."},
+     {"w": "cosy", "p": "adjective", "d": "warm and comfortable", "e": "It is cosy by the heater."}
+    ]},
+    {"t": "gaps", "title": "Complete the sentences", "items": [["Walk slowly. The road is very ___ today.", "slippery"], ["I love the sound when the snow ___ under my feet.", "crunches"], ["In January the lake ___ and people go fishing on the ice.", "freezes"], ["With hot tea and a blanket, my room is really ___.", "cosy"], ["Every ___ has a different shape.", "snowflake"], ["In the morning the car windows are white with ___.", "frost"]]},
+    {"t": "talk", "eb": "Speaking · pairs", "title": "Winter with five senses", "lead": "Finish each sentence in two different ways. Your partner chooses the better one.", "q": ["In winter I can hear…", "In winter I can see…", "In winter I can feel…", "In winter I can smell…", "In winter I can taste…", "The best winter sound in my town is…"]},
+    {"t": "part", "n": 2, "title": "Book open", "sub": "Coursebook pages 33–38: The wonders of winter.", "time": "About 45 minutes"},
+    {"t": "book", "pages": "33–34", "title": "Warm up, vocabulary and Find someone who", "tasks": ["Page 33: finish the five sentences about winter.", "Page 34: put each winter image on the correct definition.", "Find someone who: talk to at least five classmates."]},
+    {"t": "book", "pages": "34–35", "title": "Adventure podcast: vocabulary", "tasks": ["Part A: match each word with its definition.", "Part B: complete the six sentences.", "Look at the photos of unusual winter activities. What do people do in each one?"]},
+    {"t": "key", "title": "Pages 34–35: vocabulary", "items": [["A1 helmet", "a · a hard hat that protects the head"], ["A2 sledge", "f · a vehicle for travelling over snow and ice"], ["A3 creative", "d · good at thinking of new ideas"], ["A4 slope", "b · a surface that is higher at one end"], ["A5 unusual", "c · interesting and different from others"], ["A6 slide", "e · move easily over a smooth or wet surface"], ["B1–B3", "helmet · sledge · creative"], ["B4–B6", "slope · slide · unusual"]]},
+    {"t": "book", "pages": "36–37", "title": "Listening: unusual winter activities", "tasks": ["Listen and put the five activities in the order you hear them.", "Listen again and match each activity with what people do.", "Discuss the three questions in pairs."]},
+    {"t": "key", "title": "Page 36: what is each activity?", "items": [["1 polar bear swimming", "a · swimming in very cold water"], ["2 ice karting", "b · racing around on the ice"], ["3 dog sledging", "d · being pulled by huskies"], ["4 snow tubing", "e · going down a snowy hill on a round plastic object"], ["5 snow tagging", "c · creating artwork"]], "note": "The order of the activities: check with the recording."},
+    {"t": "part", "n": 3, "title": "Wrap-up", "sub": "Would you try it?", "time": "About 20 minutes"},
+    {"t": "game", "title": "What is it? Act it out", "steps": ["Coursebook page 38. One student takes a winter word and acts it out without speaking.", "The class asks yes or no questions: Are you sliding? Is it a sledge?", "The first correct guess acts next.", "Last round: act two words at the same time."]},
+    {"t": "debate", "s": ["Winter is the best season for sport.", "Polar bear swimming is a crazy idea.", "Schools should close when it is colder than minus 25.", "A winter without snow is not a real winter."]},
+    {"t": "project", "title": "A new winter sport", "task": "Invent an unusual winter activity for our city.", "steps": ["Name it. Where do people do it?", "What do you need? List the equipment and one safety rule.", "Explain how to play or how to win in four steps.", "Pitch it to the class. Would they pay to try it?"]}
+   ]
+  },
+  {
+   "n": "1.4", "title": "Spring is coming", "sub": "Signs of spring and words for character",
+   "can": ["describe spring with eight collocations", "use nine adjectives for character", "write a three-line poem"],
+   "hw": "Coursebook page 46: finish your spring haiku and learn it. Then describe one person in your family with three adjectives from page 44.",
+   "blocks": [
+    {"t": "part", "n": 1, "title": "Before the book", "sub": "The snow is going. What changes?", "time": "About 25 minutes"},
+    {"t": "warm", "title": "The first day of spring", "q": ["How do you know that spring is here? Name three signs.", "What do you stop wearing first: your hat, your gloves or your coat?", "What can you do outside in April that you cannot do in February?"]},
+    {"t": "vocab", "title": "Spring is here", "words": [
+     {"w": "to melt", "p": "verb", "d": "to change from ice or snow to water", "e": "The snow melts in March."},
+     {"w": "a puddle", "p": "noun", "d": "a small pool of water on the ground", "e": "My brother jumps in every puddle."},
+     {"w": "to bloom", "p": "verb", "d": "when a flower opens", "e": "The apple trees bloom in May."},
+     {"w": "a bud", "p": "noun", "d": "a new, small leaf or flower before it opens", "e": "There are green buds on the trees."},
+     {"w": "to hop", "p": "verb", "d": "to jump on one foot, or like a rabbit", "e": "The rabbit hopped across the garden."},
+     {"w": "a nest", "p": "noun", "d": "the home a bird builds for its eggs", "e": "There is a nest under our roof."}
+    ]},
+    {"t": "read", "title": "The street that woke up", "text": ["In February our street is quiet. The cars move slowly and nobody stays outside for long. Then one morning in March something changes.", "First I hear water. The snow on the roof is melting and it falls drop by drop into a puddle. Next I see my neighbour. She is cleaning her bicycle. Then two small birds start building a nest above the shop.", "By April the street is loud again. Children are outside until eight, the trees have green buds and my grandfather is planting tomatoes on the balcony. He says the same thing every year: spring is short, so don't sit at home."], "q": [["What is the street like in February?", "Quiet; nobody stays outside for long"], ["What does the writer hear first?", "Water: the snow on the roof is melting"], ["What is the neighbour doing?", "Cleaning her bicycle"], ["Where are the birds building a nest?", "Above the shop"], ["What does the grandfather plant?", "Tomatoes, on the balcony"]]},
+    {"t": "part", "n": 2, "title": "Book open", "sub": "Coursebook pages 39–46: Spring is coming.", "time": "About 45 minutes"},
+    {"t": "book", "pages": "39–42", "title": "Collocations, describe and draw, scavenger hunt", "tasks": ["Page 39: finish the three sentences about spring.", "Page 40: match the words with the phrases, then play the card game.", "Pages 41–42: Student A and Student B. Describe your picture; your partner draws it.", "Page 43: read the clues, find the images and write the words."]},
+    {"t": "key", "title": "Page 40: spring collocations", "items": [["1 frogs", "d · croaking"], ["2 birds", "e · singing"], ["3 kites", "g · flying"], ["4 rabbits", "h · hopping"], ["5 flowers", "f · blooming"], ["6 rain", "c · falling"], ["7 people", "b · gardening"], ["8 bees", "a · buzzing"]]},
+    {"t": "book", "pages": "43–45", "title": "Adjectives and three famous rabbits", "tasks": ["Page 43, Part A: listen and tick the rabbit for each adjective. Listen again and check.", "Page 44, Part B: match the nine adjectives to the definitions.", "Part C: complete the three sentences with your ideas.", "Page 45: listen, put the rabbits in order and decide true or false. Then answer Part D."]},
+    {"t": "key", "title": "Page 44, Part B: adjectives", "items": [["1 wise", "a · showing experience and good judgement"], ["2 mischievous", "c · slightly bad but not serious"], ["3 smart", "h · intelligent"], ["4 confident", "b · certain about your ability"], ["5 charming", "d · delightful"], ["6 resourceful", "f · skilled at solving problems"], ["7 adorable", "i · sweet and lovely"], ["8 adventurous", "e · willing to try new, exciting things"], ["9 curious", "g · wanting to know or learn"]]},
+    {"t": "key", "title": "Page 45, Part D: the underlined words", "items": [["1 positive", "you feel good"], ["2 sneak", "quietly"], ["3 steal", "no, you do not plan to return it"], ["4 outsmart", "you trick them"], ["5 enemy", "you dislike them"]], "note": "Page 43 Part A and page 45 Parts B–C: check your answers with the recording."},
+    {"t": "part", "n": 3, "title": "Wrap-up", "sub": "Character, opinions and a spring idea.", "time": "About 20 minutes"},
+    {"t": "talk", "eb": "Speaking · pairs", "title": "Which adjective?", "lead": "Answer and give one real example from your life.", "q": ["Who is the most adventurous person you know?", "When were you mischievous as a small child?", "Are you more curious or more confident?", "Which animal is the most resourceful?", "Who in your class is charming? Why?", "What makes a person wise?"]},
+    {"t": "debate", "s": ["Spring is better than summer.", "Every student should plant one tree a year.", "Rabbits are better pets than cats.", "A curious person learns more than a smart person."]},
+    {"t": "project", "title": "A spring day for our class", "task": "Plan one spring day outside for the whole class.", "steps": ["Choose the place and the date.", "Plan three activities: one sport, one game and one thing to make.", "Write what everybody must bring.", "Pitch your day. The class chooses one plan to do for real."]}
+   ]
+  },
+  {
+   "n": "1.5", "title": "Summer fun", "sub": "Summer activities and the past simple",
+   "can": ["name twelve summer activities", "say what you did last summer in the past simple", "ask a friend five questions about their holiday"],
+   "hw": "Coursebook page 52: write about what you did last summer (80 words). Use at least six past simple verbs.",
+   "blocks": [
+    {"t": "part", "n": 1, "title": "Before the book", "sub": "Three months of freedom. What did you do?", "time": "About 25 minutes"},
+    {"t": "warm", "title": "Summer in three words", "q": ["Describe your last summer in three words. Explain one of them.", "Where is the best place to be on a very hot day?", "What do you miss about summer when it is winter?"]},
+    {"t": "lang", "title": "Past simple: what happened?", "html": "<p>Regular verbs: add <b>-ed</b> &nbsp; visit → <b>visited</b> · play → <b>played</b> · travel → <b>travelled</b></p><p>Irregular verbs: learn them &nbsp; go → <b>went</b> · have → <b>had</b> · eat → <b>ate</b> · fly → <b>flew</b> · swim → <b>swam</b> · meet → <b>met</b></p><p>Negative: I <b>didn't go</b> abroad. &nbsp; Question: <b>Did</b> you <b>go</b> camping?</p>"},
+    {"t": "gaps", "title": "Put the verb in the past simple", "items": [["Last July we ___ (go) to Burabay for a week.", "went"], ["I ___ (swim) in the lake every morning.", "swam"], ["My sister ___ (not like) the cold water.", "didn't like"], ["We ___ (eat) fish by the fire.", "ate"], ["___ you ___ (meet) any new friends?", "Did · meet"], ["My dad ___ (fly) a kite for the first time.", "flew"], ["We ___ (play) cards when it rained.", "played"]], "showbank": false},
+    {"t": "read", "title": "The summer I learned to ride", "text": ["Last summer I stayed with my aunt in a village near Kostanay. I thought it would be boring. There was no good internet and the nearest shop was three kilometres away.", "On the second day my cousin Dias gave me his old bicycle. I was twelve and I couldn't ride. I fell four times on the first morning. Dias didn't laugh. He just said: again.", "After five days I rode to the shop and back without stopping. We bought ice cream and ate it by the river. It was the best ice cream of my life. This year I asked my parents for a bicycle, not a phone."], "q": [["Where did the writer stay last summer?", "With an aunt in a village near Kostanay"], ["Why did the writer think it would be boring?", "No good internet and the shop was far away"], ["How many times did the writer fall on the first morning?", "Four times"], ["What did they do after riding to the shop?", "They bought ice cream and ate it by the river"], ["What did the writer ask for this year?", "A bicycle, not a phone"]]},
+    {"t": "part", "n": 2, "title": "Book open", "sub": "Coursebook pages 47–52: Summer fun.", "time": "About 45 minutes"},
+    {"t": "book", "pages": "47–48", "title": "Warm up and summertime collocations", "tasks": ["Page 47: write three examples for each category.", "Page 48: match the words in Group 1 and Group 2 to make summer activities.", "Game: Past Tense Run and Race. Follow your teacher's instructions."]},
+    {"t": "key", "title": "Page 48: summertime collocations", "items": [["Group 1", "visit an amusement park · pick strawberries · have a picnic"], ["Group 1", "play games · go swimming · travel abroad"], ["Group 2", "go camping · go to the beach · fly a kite"], ["Group 2", "eat ice cream · visit family · hang out with friends"], ["Past forms", "visited · picked · had · played · went · travelled"], ["Past forms", "flew · ate · hung out"]]},
+    {"t": "book", "pages": "49–50", "title": "Jack, Amy and Jim: what did they do?", "tasks": ["Look at pictures A–D for each person and guess the collocation.", "Complete the three texts with the collocations in the past simple.", "Read one text aloud to your partner. Your partner asks two questions."], "note": "Use each collocation from page 48 once. The pictures tell you which one."},
+    {"t": "book", "pages": "51–52", "title": "A short film and Find someone who", "tasks": ["Watch the short film and choose the best title.", "Use pictures A–G to say what the friends did last summer.", "Page 52: complete the questions, add two of your own and ask your classmates."]},
+    {"t": "part", "n": 3, "title": "Wrap-up", "sub": "Tell it, argue it, plan it.", "time": "About 20 minutes"},
+    {"t": "talk", "eb": "Speaking · one minute each", "title": "My best summer day", "lead": "Tell the story of one day. Use the past simple. Your partner counts your verbs.", "q": ["Where were you and who was with you?", "What did you do in the morning?", "What did you eat?", "What went wrong or what was funny?", "How did the day finish?", "Why do you remember it?"]},
+    {"t": "debate", "s": ["Summer holidays are too long.", "A holiday without a phone is a better holiday.", "It is better to travel abroad than to stay in your own country.", "Teenagers should work for two weeks every summer."]},
+    {"t": "project", "title": "The perfect summer camp", "task": "Design a one-week summer camp for teenagers aged 10 to 12.", "steps": ["Choose the place and give the camp a name.", "Plan the week: one main activity for every day.", "Write three camp rules and the price.", "Pitch your camp. The class votes for the camp they would go to."]}
+   ]
+  }
+ ]
+}
