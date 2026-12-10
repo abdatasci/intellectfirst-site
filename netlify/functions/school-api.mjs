@@ -552,6 +552,19 @@ export default async (req) => {
   let profile = await getProfile(uid);
   if (await ensureTrial(uid, profile)) await putProfile(uid, profile);   // free accounts made before the trial existed
 
+  // Business Intelligence (/bi/): the director only. GET = the figures; POST bi/sync = copy them to the analytics mirror now
+  if (path === 'bi' || path === 'bi/sync') {
+    if (!(profile && profile.role === 'admin' && profile.teacherId === 't-abdoulie')) return fail(403, 'role');
+    const BI = await import('../lib/bi.mjs');
+    if (path === 'bi/sync' && method === 'POST') return Response.json(await BI.syncMirror(), { headers: { 'Cache-Control': 'private, no-store' } });
+    if (path === 'bi' && method === 'GET') {
+      const { inv, rows } = await BI.biRows();
+      return Response.json({ updated: inv.updated, today: inv.today, current: inv.current, payMonth: inv.payMonth, groupMonth: inv.groupMonth, outlook: inv.outlook,
+        ...rows, availability: BI.AVAILABILITY, mirror: { ready: BI.mirrorReady(), last: await BI.lastSync() } }, { headers: { 'Cache-Control': 'private, no-store' } });
+    }
+    return fail(405, 'method');
+  }
+
   // the investor dashboard (/investor/): the director and the investor (role "investor", a QR account made by the director)
   if (path === 'investor' && method === 'GET') {
     const r = profile && profile.role; if (r !== 'admin' && r !== 'investor') return fail(403, 'role');
