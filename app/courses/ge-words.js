@@ -64,7 +64,7 @@ boarding pass | noun | a card you need to get on a plane | Show your boarding pa
 gate | noun | the door you go through to get on a plane | The flight leaves from gate twelve. | выход на посадку
 arrive | verb | to get to a place | The train arrives at midday. | прибывать
 leave | verb | to go away from a place | The bus leaves in five minutes. | отправляться, уезжать
-return ticket | noun | a ticket to go to a place and come back | A return ticket to Astana, please. | билет туда и обратно
+return ticket | noun | a ticket to go to a place and come back | A return ticket to London, please. | билет туда и обратно
 single ticket | noun | a ticket to go one way only | I need a single ticket to the centre. | билет в один конец
 timetable | noun | a list of times of trains or buses | Check the timetable online. | расписание
 station | noun | a place where trains or buses stop | The station is near our hotel. | вокзал, станция
@@ -339,7 +339,7 @@ destination | noun | the place you are going to | Our destination is a small isl
 departure | noun | the time when a plane or train leaves | Check the departure time on the board. | отправление
 arrival | noun | the time when a plane or train comes in | The arrival time is half past four. | прибытие
 take off | phrasal verb | to leave the ground in a plane | The plane took off at midnight. | взлетать
-land | verb | to come down to the ground in a plane | We landed in Almaty at six. | приземляться
+land | verb | to come down to the ground in a plane | We landed in Edinburgh at six. | приземляться
 seat | noun | a place to sit | Is this seat free? | место
 window seat | noun | a seat next to the window | I'd like a window seat, please. | место у окна
 passenger | noun | a person travelling in a bus, train or plane | The passengers waited at the gate. | пассажир
@@ -359,7 +359,7 @@ motorway | noun | a wide fast road between cities | There was an accident on the
 petrol station | noun | a place where you buy fuel for a car | We stopped at a petrol station. | заправка
 get on | phrasal verb | to climb onto a bus or train | We got on the train at nine. | садиться в
 get off | phrasal verb | to leave a bus or train | Get off at the next stop. | выходить из
-change trains | phrase | to get off one train and onto another | You have to change trains in Astana. | делать пересадку
+change trains | phrase | to get off one train and onto another | You have to change trains in London. | делать пересадку
 bus stop | noun | a place where buses stop for people | Wait for me at the bus stop. | автобусная остановка
 ticket office | noun | a place where you buy tickets | The ticket office closes at eight. | билетная касса
 on holiday | phrase | not working and travelling or resting | They are on holiday in Spain. | в отпуске
@@ -397,11 +397,11 @@ ago | adverb | before now | We moved here five years ago. | назад
 the day before yesterday | phrase | two days before today | I saw her the day before yesterday. | позавчера
 in those days | phrase | at that time in the past | In those days, we had no internet. | в те времена
 as a child | phrase | when I was young | As a child, I lived in a village. | в детстве
-be born | phrase | to come into the world | I was born in Kostanay. | родиться
+be born | phrase | to come into the world | I was born in Manchester. | родиться
 grow up | phrasal verb | to change from a child to an adult | She grew up in a big family. | вырасти
 childhood | noun | the time when you are a child | He had a happy childhood. | детство
 teenager | noun | a person between thirteen and nineteen | As a teenager, I played in a band. | подросток
-go to university | phrase | to study after school | My sister went to university in Astana. | поступить в университет
+go to university | phrase | to study after school | My sister went to university in London. | поступить в университет
 graduate | verb | to finish university | He graduated in 2015. | окончить университет
 get a job | phrase | to start working for a company | I got my first job at eighteen. | получить работу
 retire | verb | to stop working because you are old | My father retired last year. | выйти на пенсию
@@ -529,7 +529,7 @@ theatre | noun | a building where you watch plays | The theatre is in the main s
 cinema | noun | a place where you watch films | There are two cinemas in our town. | кинотеатр
 stadium | noun | a large place for sports events | The stadium holds thirty thousand people. | стадион
 post office | noun | a place where you send letters | The post office is next to the bank. | почта
-police station | noun | the building where police work | The police station is on Abay Street. | полицейский участок
+police station | noun | the building where police work | The police station is on Oxford Street. | полицейский участок
 town hall | noun | the building where a town's leaders work | The town hall is two hundred years old. | мэрия
 car park | noun | a place to leave your car | There is a car park behind the shop. | парковка
 block of flats | noun | a tall building with many homes | We live in a block of flats. | многоквартирный дом

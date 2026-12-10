@@ -24,7 +24,7 @@ export default async () => {
   const wanted = (await store.get('wanted', { type: 'json' }).catch(() => null)) || {};
   const done = new Set((await store.get('seed-done', { type: 'json' }).catch(() => null)) || []);
   const jobs = SEED.lines.filter(x => !done.has(x.v + '|' + x.t)).map(x => ({ seed: true, v: x.v, l: '', t: x.t }))
-    .concat(Object.entries(wanted).sort((a, b) => b[1].n - a[1].n).map(([k, x]) => ({ k, v: x.v, l: x.l || '', t: x.t })));
+    .concat(Object.entries(wanted).sort((a, b) => b[1].n - a[1].n).map(([k, x]) => ({ k, v: x.v, l: x.l || '', a: x.a || '', t: x.t })));
   if (!jobs.length) return;
   const left = await creditLeft();
   if (left !== null && left < RESERVE) { console.log('voice-backfill: waiting for credit,', left, 'characters left'); return; }
@@ -34,7 +34,7 @@ export default async () => {
   const gone = [], seeded = [];
   for (const j of jobs) {
     if (Date.now() - start > 22000 || budget < j.t.length) break;
-    const r = await fetch(`${site}/api/voice?v=${j.v}${j.l ? '&l=' + j.l : ''}&t=${encodeURIComponent(j.t)}`, { headers: { Referer: site + '/' } }).catch(() => null);
+    const r = await fetch(`${site}/api/voice?v=${j.v}${j.l ? '&l=' + j.l : ''}${j.a ? '&a=' + j.a : ''}&t=${encodeURIComponent(j.t)}`, { headers: { Referer: site + '/' } }).catch(() => null);
     if (r && r.ok) {
       const fresh = r.headers.get('X-Voice-Cache') !== 'hit';
       await r.arrayBuffer().catch(() => {});

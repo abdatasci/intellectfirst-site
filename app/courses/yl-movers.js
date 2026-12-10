@@ -79,13 +79,13 @@
         m('Sam', 'Who’s that man with the beard?'),
         f('Mia', 'That’s Mr Smith, our music teacher. He’s very tall.'),
         m('Sam', 'And the woman with curly hair?'),
-        f('Mia', 'That’s Miss Aliya, our English teacher. She’s got a lovely smile.'),
+        f('Mia', 'That’s Miss Amira, our English teacher. She’s got a lovely smile.'),
         m('Sam', 'Who’s the boy with fair hair?'),
         f('Mia', 'That’s my friend Ben.')
       ], ex: [
         { t: 'mc', q: 'Mr Smith teaches …', o: ['English', 'music', 'sport'], a: 1 },
         { t: 'picmc', q: 'What has Mr Smith got?', o: ['beard', 'moustache', 'bald'], a: 0 },
-        { t: 'mc', q: 'Miss Aliya has got … hair.', o: ['curly', 'grey', 'fair'], a: 0 },
+        { t: 'mc', q: 'Miss Amira has got … hair.', o: ['curly', 'grey', 'fair'], a: 0 },
         { t: 'mc', q: 'Who has got fair hair?', o: ['Sam', 'Ben', 'Mr Smith'], a: 1 }
       ] }),
 
@@ -152,7 +152,7 @@
         W('rainy', 'rainy', 'with a lot of rain', 'Take your umbrella. It’s rainy.', 'дождливо'),
         W('windy', 'windy', 'with a lot of wind', 'It’s windy. Let’s fly a kite!', 'ветрено'),
         W('cloudy', 'cloudy', 'with a lot of clouds', 'It’s cloudy and grey.', 'облачно'),
-        W('snowy', 'snowy', 'with a lot of snow', 'In Kostanay, January is snowy.', 'снежно'),
+        W('snowy', 'snowy', 'with a lot of snow', 'In Manchester, January is snowy.', 'снежно'),
         W('cold', 'cold', 'not warm', 'It’s very cold. Put on your hat.', 'холодно'),
         W('hot', 'hot', 'very warm', 'It’s hot in July.', 'жарко'),
         W('rainbow', 'rainbow', 'colours in the sky after rain', 'Look! A rainbow!', 'радуга')
@@ -164,7 +164,7 @@
         { t: 'picmc', q: 'Listen and choose.', listen: 'rainbow', o: ['cloudy', 'rainbow', 'sunny'], a: 1 },
         { t: 'order', a: 'When it is hot, I go swimming.' }
       ] }, { title: 'The weather report', intro: 'Mia listens to the weather on the radio.', script: [
-        f('Radio', 'Good morning! Here’s the weather for Kostanay. This morning it’s cloudy and cold.'),
+        f('Radio', 'Good morning! Here’s the weather for Edinburgh. This morning it’s cloudy and cold.'),
         f('Radio', 'This afternoon it’s going to be windy, so hold on to your hats!'),
         f('Mia', 'Dad, can we go to the park?'),
         m('Dad', 'Yes, but put on your coat. And take your kite — it’s windy!'),
@@ -210,7 +210,7 @@
         W('basketball', 'basketball', 'a game where you throw a ball into a high net', 'We play basketball in the school gym.', 'баскетбол'),
         W('tennis', 'tennis', 'a game with a small ball and rackets', 'My mum plays tennis on Saturdays.', 'теннис'),
         W('badminton', 'badminton', 'a game with rackets and a light shuttlecock', 'Let’s play badminton in the garden.', 'бадминтон'),
-        W('hockey', 'hockey', 'a game on ice with sticks', 'Ice hockey is very popular in Kazakhstan.', 'хоккей'),
+        W('hockey', 'hockey', 'a game on ice with sticks', 'Ice hockey is very popular in Canada.', 'хоккей'),
         W('skating', 'skating', 'moving on ice in special boots', 'We go skating in winter.', 'катание на коньках'),
         W('skiing', 'skiing', 'moving on snow with long boards', 'Skiing in the mountains is fun.', 'катание на лыжах'),
         W('climbing', 'climbing', 'going up rocks or a wall', 'Climbing is difficult but exciting.', 'скалолазание'),
@@ -299,7 +299,7 @@
         W('nurse', 'nurse', 'a person who looks after sick people', 'My aunt is a nurse.', 'медсестра'),
         W('teacher', 'teacher', 'a person who helps you learn at school', 'Our teacher is very kind.', 'учитель'),
         W('farmer', 'farmer', 'a person who works on a farm', 'The farmer has got fifty sheep.', 'фермер'),
-        W('pilot', 'pilot', 'a person who flies a plane', 'The pilot flies to Astana every day.', 'пилот'),
+        W('pilot', 'pilot', 'a person who flies a plane', 'The pilot flies to London every day.', 'пилот'),
         W('cook', 'cook', 'a person who makes food in a restaurant', 'The cook makes great pancakes.', 'повар'),
         W('firefighter', 'firefighter', 'a person who stops fires', 'Firefighters are very brave.', 'пожарный'),
         W('dentist', 'dentist', 'a doctor for your teeth', 'I go to the dentist twice a year.', 'стоматолог')
@@ -312,7 +312,7 @@
         { t: 'order', a: 'My dad works in a hospital.' }
       ] }, { title: 'Family jobs', intro: 'Sam and Mia talk about their families’ jobs.', script: [
         f('Mia', 'What does your dad do, Sam?'),
-        m('Sam', 'He’s a pilot. He flies to Almaty and Astana.'),
+        m('Sam', 'He’s a pilot. He flies to Paris and Rome.'),
         f('Mia', 'Cool! My mum is a dentist and my uncle is a farmer.'),
         m('Sam', 'What do you want to be?'),
         f('Mia', 'I want to be a doctor. And you?'),
@@ -326,7 +326,7 @@
 
       U(11, 'In the countryside', 'Countryside', [
         W('mountain', 'mountain', 'a very high hill', 'There’s snow on the mountain.', 'гора'),
-        W('river', 'river', 'water that goes across the land to the sea', 'The Tobol is a river in Kostanay.', 'река'),
+        W('river', 'river', 'water that goes across the land to the sea', 'The Thames is a river in London.', 'река'),
         W('forest', 'forest', 'a place with a lot of trees', 'There are bears in the forest.', 'лес'),
         W('field', 'field', 'a big area of grass or plants on a farm', 'The cows are in the field.', 'поле'),
         W('farm', 'farm', 'land with animals and plants, and a house', 'My uncle lives on a farm.', 'ферма'),
@@ -363,7 +363,7 @@
         W('island', 'island', 'land with water all round it', 'We went to a small island by boat.', 'остров'),
         W('passport', 'passport', 'a small book you need to go to other countries', 'Don’t forget your passport!', 'паспорт'),
         W('sunglasses', 'sunglasses', 'dark glasses for when it is sunny', 'Put on your sunglasses.', 'солнечные очки')
-      ], { title: 'Look and say: I want to…', rule: R([['Where do you want to go?', 'I want to go to Burabay.'], ['What do you want to do?', 'I want to swim in the lake.'], ['Let’s take the camera!', 'Don’t forget your passport!']]), ex: [
+      ], { title: 'Look and say: I want to…', rule: R([['Where do you want to go?', 'I want to go to the lake.'], ['What do you want to do?', 'I want to swim in the lake.'], ['Let’s take the camera!', 'Don’t forget your passport!']]), ex: [
         { t: 'mc', q: 'I want … a castle.', o: ['see', 'to see', 'seeing'], a: 1 },
         { t: 'picmc', q: 'You need it to go to another country.', o: ['ticket', 'passport', 'map'], a: 1 },
         { t: 'mc', q: '… forget your sunglasses!', o: ['Don’t', 'Not', 'No'], a: 0 },

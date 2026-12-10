@@ -5,6 +5,7 @@
 //   callbacks: py (start) · pg (groups) · pG:<gid> · pa:<sid>:<YYYY-MM> · pm:<sid>:<YYYY-MM>:<method>[:<amount>]
 //              po:<sid>:<YYYY-MM> (type an amount) · pu (undo the last one) · px (close)
 //              pf:<sid>:<YYYY-MM> (change the month's fee, e.g. a part month after excused absences)
+//              pm:…:<amount>:s (another amount saved without a note; with no :s the bot first asks for a note, e.g. "6 lessons")
 //              pr:<receipt no> (show me the receipt PDF) · pR:<sid>:<YYYY-MM> (send the receipt to the student again)
 // Every saved payment gets a signed PDF receipt sent to the student by the bot (lib/payreceipt.mjs); Undo cancels it.
 //   state:     school store bot/pay/<chatId> {sid, month, awaiting}, bot/payundo/<chatId> {sid, month, prev}
@@ -70,15 +71,21 @@ async function card(sid, month) {
   return { text: lines.join('\n') + (owed ? '\n\nHow was it paid? (the full amount, dated today)' : ''), kb: { inline_keyboard: rows }, owed };
 }
 
-async function save(sid, month, code, amount, who) {
+async function save(sid, month, code, amount, who, extra = {}) {
   const D = { students: await coll('students'), groups: await coll('groups'), payments: await coll('payments') };
   const prev = D.payments[month]?.rows?.[sid] ? { ...D.payments[month].rows[sid] } : null;
-  const res = run(D, [{ op: 'payment', student: sid, month, ...(prev && +prev.paid > 0 ? { add_paid: amount } : { paid: amount }), method: METHOD[code] || 'Kaspi Transfer', date: today(), note: [prev && prev.note, `Recorded in the bot by ${who}`].filter(Boolean).join(' · ').slice(0, 300) }]);
+  const res = run(D, [{ op: 'payment', student: sid, month, ...(prev && +prev.paid > 0 ? { add_paid: amount } : { paid: amount }), method: METHOD[code] || 'Kaspi Transfer', date: today(), note: [extra.note, prev && prev.note, `Recorded in the bot by ${who}`].filter(Boolean).join(' · ').slice(0, 300) }]);
   if (!res.touched.has('payments')) throw new Error(res.lines.map(l => l.text).join('; ') || 'not saved');
+  if (extra.lessons) D.payments[month].rows[sid].lessons = extra.lessons;   // shown on the receipt: "Tuition fee · 6 lessons"
   await A().setJSON('c/payments', D.payments);
   const st = (await A().get('stamp', { type: 'json' })) || {}; st.payments = Date.now(); await A().setJSON('stamp', st);
   return { prev, row: D.payments[month].rows[sid], name: D.students[sid].n };
 }
+
+/** A typed note: "6 lessons", "6 уроков", "6" or free text. The number of lessons (if any) goes on the receipt. */
+const parseNote = t => { const x = String(t || '').trim().slice(0, 200), m = x.match(/^(\d{1,2})(?:\s*(?:lessons?|уро\S*|занят\S*))?\b/i) || x.match(/(\d{1,2})\s*(?:lessons?|уро\S*|занят\S*)/i);
+  return { note: /^\d{1,2}$/.test(x) ? `${x} lessons` : x, lessons: m ? +m[1] : 0 }; };
+const NOTE_ASK = '📝 Add a note for this payment, e.g. "6 lessons" (the number of lessons it pays for goes on the receipt) — or tap Skip.';
 
 /** After a payment is saved or undone: issue/cancel the receipt, say what happened. */
 async function receiptFor(sid, month, by, chatId) {
@@ -115,7 +122,7 @@ export async function payCallback(q, p) {
     await edit(q, '🔎 Which student?', { inline_keyboard: rows }); return true;
   }
   if (data.startsWith('pa:')) {
-    const [, sid, month] = data.split(':'); await answer(q, '');
+    const [, sid, month] = data.split(':'); await answer(q, ''); await S().delete(`bot/pay/${chatId}`).catch(() => {});
     const c = await card(sid, month); await edit(q, c.text, c.kb); return true;
   }
   if (data.startsWith('pf:')) {
@@ -129,7 +136,13 @@ export async function payCallback(q, p) {
     await tgSend(chatId, '✍️ Type the amount paid, e.g. 30000 or 45 000.'); return true;
   }
   if (data.startsWith('pm:')) {
-    const [, sid, month, code, amt] = data.split(':');
+    const [, sid, month, code, amt, skip] = data.split(':');
+    if (amt && !skip) {   // another amount: ask for a note (e.g. the number of lessons) before saving
+      await S().setJSON(`bot/pay/${chatId}`, { sid, month, code, amt: +amt, noteAsk: true, by: p.name || 'staff', at: Date.now() }); await answer(q, '');
+      await edit(q, `${money(+amt)} by ${METHOD[code]}.\n` + NOTE_ASK, { inline_keyboard: [[{ text: '⏭ Skip', callback_data: `pm:${sid}:${month}:${code}:${amt}:s` }, { text: '✖ Cancel', callback_data: 'px' }]] });
+      return true;
+    }
+    await S().delete(`bot/pay/${chatId}`).catch(() => {});
     const c = amt ? null : await card(sid, month), amount = amt ? +amt : c.owed;
     if (!(amount > 0)) { await answer(q, 'Nothing to record: the month is already paid. Use "Another amount" to add more.', true); return true; }
     try {
@@ -180,6 +193,25 @@ export async function payCallback(q, p) {
 /** A typed amount after "✍️ Another amount". Returns true if the message was used. */
 export async function payText(chatId, text) {
   const st = await S().get(`bot/pay/${chatId}`, { type: 'json' });
+  if (st && st.noteAsk && Date.now() - (st.at || 0) <= 3600e3) {   // the note after another amount → save the payment with it
+    await S().delete(`bot/pay/${chatId}`).catch(() => {});
+    const n = parseNote(text), p = st.by || 'staff';
+    try {
+      const r = await save(st.sid, st.month, st.code, st.amt, p, n);
+      await S().setJSON(`bot/payundo/${chatId}`, { sid: st.sid, month: st.month, prev: r.prev, at: Date.now() });
+      const rc = await receiptFor(st.sid, st.month, p, chatId);
+      await tgSend(chatId, `✅ ${r.name} · ${mn(st.month)}: ${money(st.amt)} by ${METHOD[st.code]} recorded (${today().slice(8)}.${today().slice(5, 7)}).\n📝 ${n.note}\nNow: paid ${money(r.row.paid)} of ${money((+r.row.due || 0) - (+r.row.disc || 0))} · ${r.row.s}.${rc.line ? '\n' + rc.line : ''}`,
+        { reply_markup: { inline_keyboard: [[{ text: '↩ Undo', callback_data: 'pu' }, { text: '✏️ Record another', callback_data: 'py' }], ...(rc.no ? [[{ text: '📄 See the receipt', callback_data: 'pr:' + rc.no }]] : [])] } });
+      try { const { activity } = await import('./activity.mjs'); await activity(`💳 Payment recorded in the bot by ${String(p).split(' ')[0]}: ${r.name}, ${mn(st.month)}, ${money(st.amt)} (${METHOD[st.code]}) — ${n.note}`); } catch (e) { /* log only */ }
+    } catch (e) { await tgSend(chatId, 'Could not save: ' + e.message.slice(0, 150)); }
+    return true;
+  }
+  if (st && st.feeNote && Date.now() - (st.at || 0) <= 3600e3) {   // the note after a changed fee
+    await S().delete(`bot/pay/${chatId}`).catch(() => {});
+    const n = parseNote(text), P = await coll('payments'), row = P[st.month]?.rows?.[st.sid];
+    if (row) { row.note = [n.note, row.note].filter(Boolean).join(' · ').slice(0, 300); if (n.lessons) row.lessons = n.lessons; await A().setJSON('c/payments', P); const sp = (await A().get('stamp', { type: 'json' })) || {}; sp.payments = Date.now(); await A().setJSON('stamp', sp); }
+    const c = await card(st.sid, st.month); await tgSend(chatId, `📝 Note saved: ${n.note}\n\n` + c.text, { reply_markup: c.kb }); return true;
+  }
   if (!st || !st.awaiting || Date.now() - (st.at || 0) > 3600e3) return false;
   const m = String(text || '').replace(/[\s ,₸тг.]/gi, '').match(/^(\d{3,7})$/);
   if (!m) { await tgSend(chatId, 'Please type just the amount in tenge, e.g. 30000. Or press ✖ Close.', { reply_markup: { inline_keyboard: [[{ text: '✖ Close', callback_data: 'px' }]] } }); return true; }
@@ -189,7 +221,8 @@ export async function payText(chatId, text) {
     const res = run(D, [{ op: 'payment', student: st.sid, month: st.month, due: amt, note: [D.payments[st.month]?.rows?.[st.sid]?.note, `Fee set in the bot`].filter(Boolean).join(' · ').slice(0, 300) }]);
     if (!res.touched.has('payments')) { await tgSend(chatId, 'Could not change the fee: ' + res.lines.map(l => l.text).join('; ')); return true; }
     await A().setJSON('c/payments', D.payments); const sp = (await A().get('stamp', { type: 'json' })) || {}; sp.payments = Date.now(); await A().setJSON('stamp', sp);
-    const c = await card(st.sid, st.month); await tgSend(chatId, `💲 Fee for ${mn(st.month)} set to ${money(amt)}.\n\n` + c.text, { reply_markup: c.kb }); return true;
+    await S().setJSON(`bot/pay/${chatId}`, { sid: st.sid, month: st.month, feeNote: true, at: Date.now() });
+    await tgSend(chatId, `💲 Fee for ${mn(st.month)} set to ${money(amt)}.\n📝 Add a note, e.g. "6 lessons" (the lessons this fee is for) — or tap Skip.`, { reply_markup: { inline_keyboard: [[{ text: '⏭ Skip', callback_data: `pa:${st.sid}:${st.month}` }]] } }); return true;
   }
   const k = `${st.sid}:${st.month}:`;
   await tgSend(chatId, `${money(amt)} for ${mn(st.month)} — how was it paid?`, { reply_markup: { inline_keyboard: [

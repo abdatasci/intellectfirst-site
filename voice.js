@@ -53,8 +53,28 @@
   var real = function (u) { var t = String(u && u.text || '').trim(); return !off && t && t.length <= 3000 && (english(u) || !!lingoLang(t, u.lang)) && Date.now() - failedAt > 60000; };
 
   // tmp: a one-off line (u.ifTemp, e.g. a player's name in a game), not worth recording later when there is no credit
-  var srcOf = function (text, g, hint, tmp) { var lg = lingoLang(text, hint); return '/api/voice?v=' + (kid() && !lg ? 'k' : 'a') + (g === 'male' ? 'm' : 'f') + (lg ? '&l=' + lg : '') + (tmp ? '&tmp=1' : '') + '&t=' + encodeURIComponent(String(text).replace(/\s+/g, ' ').trim()); };
-  var gOf = function (u) { return u.ifVoice === 'female' || u.ifVoice === 'male' ? u.ifVoice : pref(); };
+  // g: 'male' | 'female', or a cast voice 'male2' … 'female4' (a 2nd, 3rd, 4th man or woman in the same dialogue)
+  var srcOf = function (text, g, hint, tmp, ac) { var lg = lingoLang(text, hint), m = /^(male|female)([2-4])?$/.exec(g) || [0, 'female', ''], slot = lg ? '' : (m[2] || ''); return '/api/voice?v=' + (kid() && !lg ? 'k' : 'a') + (m[1] === 'male' ? 'm' : 'f') + slot + (lg ? '&l=' + lg : ac && /^[a-z]{2}$/.test(ac) ? '&a=' + ac : '') + (tmp ? '&tmp=1' : '') + '&t=' + encodeURIComponent(String(text).replace(/\s+/g, ' ').trim()); };
+  var gOf = function (u) { return /^(male|female)([2-4])?$/.test(u.ifVoice || '') ? u.ifVoice : pref(); };
+  /* Multi-cast: give every speaker of a dialogue their own voice. lines: [{ s: speaker name, g: 'm' | 'f' }]. The first man
+     and the first woman keep the usual voices; a second, third or fourth man or woman gets a different voice. Sets x.v
+     ('male', 'female2', …) on each line and returns the lines. Speakers without a gender alternate man, woman, man 2, … */
+  /* IF's own characters are international (director, 10 Dec 2026) and speak English with their country's accent.
+     Name → accent code; /api/voice reads the line with that accent (ElevenLabs v3). Other names: the usual British voice. */
+  var ACCENT = { Priya: 'in', Arjun: 'in', Diego: 'es', Ana: 'es', Kenji: 'jp', Yuki: 'jp', Hiroshi: 'jp', Amira: 'eg', Ahmed: 'eg', Lukas: 'de', Mateo: 'ar',
+    Pierre: 'fr', Chloe: 'fr', Omar: 'ma', Fatima: 'ma', Jin: 'kr', Hana: 'kr', Sofia: 'it', Marco: 'it', Isabel: 'br', Leo: 'br', Layla: 'lb', Mei: 'cn',
+    Carlos: 'mx', Zoe: 'au', Kwame: 'gh', Ingrid: 'se' };
+  window.IFVoice.ACCENT = ACCENT;
+  window.IFVoice.cast = function (lines) {
+    var who = {}, n = { m: 0, f: 0 }, order = 0;
+    (lines || []).forEach(function (x) {
+      var k = String(x.s || '').trim().toLowerCase() || '#' + (x.g || '');
+      if (!who[k]) { var g = x.g === 'm' || x.g === 'f' ? x.g : (order % 2 ? 'f' : 'm'); order++; n[g]++; who[k] = (g === 'm' ? 'male' : 'female') + (n[g] > 1 ? Math.min(n[g], 4) : ''); }
+      x.v = who[k]; var ac = ACCENT[String(x.s || '').trim()]; if (ac) x.a = ac;
+    });
+    return lines;
+  };
+  window.IFVoice.castOf = function (i) { return ['male', 'female', 'male2', 'female2', 'male3', 'female3', 'male4', 'female4'][i % 8]; };   // by speaker order
   // Every line is downloaded whole before it is played and kept for this visit, and the next line is fetched while the
   // current one is speaking. So there is no wait between the lines of a dialogue or the sentences of a text.
   var clips = {}, order = [], loading = {};
@@ -72,7 +92,7 @@
   // Fetch the lines of a dialogue before it is played. lines: [{ t: text, g: 'm' | 'f' }]. Resolves with true when every line is ready.
   window.IFVoice.warm = function (lines, onStep) {
     var i = 0;
-    var step = function () { if (off) return Promise.resolve(false); if (i >= lines.length) return Promise.resolve(true); var x = lines[i]; return load(srcOf(x.t, x.g === 'm' ? 'male' : x.g === 'f' ? 'female' : pref())).then(function () { i++; if (onStep) onStep(i, lines.length); return step(); }, function (e) { if (e && e.hard) off = true; return false; }); };
+    var step = function () { if (off) return Promise.resolve(false); if (i >= lines.length) return Promise.resolve(true); var x = lines[i]; return load(srcOf(x.t, x.v || (x.g === 'm' ? 'male' : x.g === 'f' ? 'female' : pref()), null, false, x.a)).then(function () { i++; if (onStep) onStep(i, lines.length); return step(); }, function (e) { if (e && e.hard) off = true; return false; }); };
     return step();
   };
   function next() {
@@ -81,12 +101,12 @@
     if (!real(u)) { native.speak(u); return next(); }
     current = u;
     var r = +u.rate || 1;
-    load(srcOf(u.text, gOf(u), u.lang, u.ifTemp)).then(function (url) {
+    load(srcOf(u.text, gOf(u), u.lang, u.ifTemp, u.ifAccent)).then(function (url) {
       if (current !== u) return;
       player.src = url; player.playbackRate = u.ifRate ? Math.max(.6, Math.min(2.2, +u.ifRate)) : TESTP ? Math.max(.8, Math.min(1.15, r < 0.9 ? r + 0.03 : r > 1 ? r : 1)) : r < 0.8 ? 0.85 : r > 1.3 ? 1.2 : 1;   // ifRate: an exact speed (the fast-speech game)
       try { player.preservesPitch = true; } catch (e) {}
       var p = player.play(); if (p && p.catch) p.catch(function (e) { if (current === u && e && e.name !== 'AbortError') fail(u, {}); });
-      var n = queue[0]; if (n && real(n)) load(srcOf(n.text, gOf(n), n.lang, n.ifTemp)).catch(function () {});   // the next line, ready before it is needed
+      var n = queue[0]; if (n && real(n)) load(srcOf(n.text, gOf(n), n.lang, n.ifTemp, n.ifAccent)).catch(function () {});   // the next line, ready before it is needed
     }, function (e) { if (current === u) fail(u, e || {}); });
   }
   // A line could not be fetched (after one retry) or played. No key: the browser voice for the rest of this visit.

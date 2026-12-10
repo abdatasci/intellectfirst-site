@@ -10,8 +10,8 @@ company | noun | a business that sells goods or services | She works for a big c
 product | noun | something that is made and sold | Our main product is software. | продукт
 customer | noun | a person who buys something | We have customers in ten countries. | клиент
 employee | noun | a person who works for a company | The firm has 200 employees. | сотрудник
-head office | noun | the main office of a company | Our head office is in Astana. | головной офис
-branch | noun | one office or shop of a larger company | The bank has a branch in Kostanay. | филиал
+head office | noun | the main office of a company | Our head office is in London. | головной офис
+branch | noun | one office or shop of a larger company | The bank has a branch in Manchester. | филиал
 produce | verb | to make goods | The factory produces furniture. | производить
 sell | verb | to give something for money | We sell our products online. | продавать`],
       g: ['Comparing products', "<table><tr><td>Short adjectives</td><td>cheap → cheap<b>er</b> → the cheap<b>est</b> · big → big<b>ger</b></td></tr><tr><td>Long adjectives</td><td>reliable → <b>more</b> reliable → <b>the most</b> reliable</td></tr><tr><td>Irregular</td><td>good → <b>better</b> → <b>the best</b> · bad → <b>worse</b> → <b>the worst</b></td></tr><tr><td>Compare</td><td>Model A is <b>lighter than</b> Model B. It's <b>not as expensive as</b> the old one.</td></tr></table>",
@@ -21,16 +21,16 @@ sell | verb | to give something for money | We sell our products online. | пр�
          K.mc('Model B isn\'t as cheap ___ Model A.', ['than', 'as', 'that'], 1),
          K.gap('This is the ___ (reliable) printer we sell.', 'most reliable'),
          K.ord('Our head office is bigger than the branch.')]],
-      r: ['Company profile: SteppeTech', "SteppeTech is a small technology company from Kostanay. It started in 2018 with three employees. Now it has forty-five employees, a head office in Kostanay and a branch in Astana.\n\nThe company produces apps for schools and small businesses. Its most popular product is 'ClassBook', an app that teachers use to plan lessons and send homework. SteppeTech sells its products in Kazakhstan, Uzbekistan and Kyrgyzstan. 'Our apps are cheaper than international apps, and they work in Kazakh, Russian and English,' says the director, Arman Bekov.",
-        [K.mc('When did SteppeTech start?', ['2008', '2018', '2020'], 1),
+      r: ['Company profile: BrightApps', "BrightApps is a small technology company from Manchester. It started in 2018 with three employees. Now it has forty-five employees, a head office in Manchester and a branch in London.\n\nThe company produces apps for schools and small businesses. Its most popular product is 'ClassBook', an app that teachers use to plan lessons and send homework. BrightApps sells its products in the UK, Ireland and the Netherlands. 'Our apps are cheaper than the big international apps, and they work in English, Dutch and Irish,' says the director, Diego Silva.",
+        [K.mc('When did BrightApps start?', ['2008', '2018', '2020'], 1),
          K.mc('How many employees does it have now?', ['three', 'forty-five', 'two hundred'], 1),
-         K.mc('Where is its branch?', ['Kostanay', 'Astana', 'Almaty'], 1),
+         K.mc('Where is its branch?', ['Manchester', 'London', 'Edinburgh'], 1),
          K.mc('What is ClassBook?', ['a school', 'an app for teachers', 'a book'], 1),
-         K.tf('SteppeTech\'s apps are more expensive than international apps.', false)]] },
+         K.tf('BrightApps\'s apps are more expensive than the big international apps.', false)]] },
 
     { id: 'u4', t: 'Business travel', topic: 'Travel',
       v: ['Travelling for work', `
-business trip | noun | a journey for work | I'm going on a business trip to Almaty. | командировка
+business trip | noun | a journey for work | I'm going on a business trip to Edinburgh. | командировка
 flight | noun | a journey by plane | My flight leaves at 8:30. | рейс
 check in | phrasal verb | to show your ticket at the airport or arrive at a hotel | Please check in two hours before the flight. | регистрироваться
 boarding pass | noun | a card you show to get on the plane | Have your boarding pass ready. | посадочный талон
@@ -38,15 +38,15 @@ reservation | noun | an arrangement to keep a room or table | I have a reservati
 receipt | noun | a paper that shows you paid | Keep all your receipts for expenses. | чек, квитанция
 expenses | noun | money you spend for work that the company pays back | The company pays my travel expenses. | расходы
 schedule | noun | a plan of times and activities | Here's the schedule for the visit. | расписание`],
-      g: ['Present continuous for arrangements', "<p>Use the <b>present continuous</b> for future plans that are already arranged — with a time and place.</p><table><tr><td>Positive</td><td>I<b>'m flying</b> to Almaty on Monday. We<b>'re meeting</b> the client at 10.</td></tr><tr><td>Negative</td><td>She <b>isn't coming</b> to the conference.</td></tr><tr><td>Question</td><td>When <b>are</b> you <b>leaving</b>? Where <b>are</b> you <b>staying</b>?</td></tr></table>",
+      g: ['Present continuous for arrangements', "<p>Use the <b>present continuous</b> for future plans that are already arranged — with a time and place.</p><table><tr><td>Positive</td><td>I<b>'m flying</b> to Edinburgh on Monday. We<b>'re meeting</b> the client at 10.</td></tr><tr><td>Negative</td><td>She <b>isn't coming</b> to the conference.</td></tr><tr><td>Question</td><td>When <b>are</b> you <b>leaving</b>? Where <b>are</b> you <b>staying</b>?</td></tr></table>",
         [K.mc('I ___ the director at 3 pm tomorrow.', ['meet', "'m meeting", 'met'], 1),
-         K.mc('Where ___ you staying in Astana?', ['do', 'are', 'is'], 1),
+         K.mc('Where ___ you staying in London?', ['do', 'are', 'is'], 1),
          K.mc('She ___ to the conference — she\'s ill.', ["isn't coming", "doesn't come", "not coming"], 0),
          K.gap('We ___ (fly) to Tashkent next Tuesday.', "'re flying", 'are flying'),
          K.mc('"What are you doing on Friday?" "I ___ a presentation."', ["'m giving", 'give', 'gave'], 0),
          K.ord('When are you leaving for the airport?')]],
-      r: ['Email: your trip schedule', "Dear Ms Petrova,\n\nThank you for agreeing to visit our factory next week. Here is your schedule.\n\nOn Monday 14 April you are flying from Kostanay to Almaty on flight KC 812, which leaves at 7:40. Our driver, Yerlan, is meeting you at the airport. You are staying at the Grand Hotel; the reservation is in your name for two nights.\n\nOn Monday afternoon you are visiting the factory, and in the evening our director is taking you to dinner. On Tuesday morning you are meeting the sales team. Your flight home leaves at 18:15. Please keep all receipts — we will pay your expenses.\n\nBest regards,\nDana Seitova, Office Manager",
-        [K.mc('Which day is Ms Petrova flying to Almaty?', ['Sunday', 'Monday', 'Tuesday'], 1),
+      r: ['Email: your trip schedule', "Dear Ms Petrova,\n\nThank you for agreeing to visit our factory next week. Here is your schedule.\n\nOn Monday 14 April you are flying from Manchester to Edinburgh on flight KC 812, which leaves at 7:40. Our driver, Marco, is meeting you at the airport. You are staying at the Grand Hotel; the reservation is in your name for two nights.\n\nOn Monday afternoon you are visiting the factory, and in the evening our director is taking you to dinner. On Tuesday morning you are meeting the sales team. Your flight home leaves at 18:15. Please keep all receipts — we will pay your expenses.\n\nBest regards,\nDana Rossi, Office Manager",
+        [K.mc('Which day is Ms Petrova flying to Edinburgh?', ['Sunday', 'Monday', 'Tuesday'], 1),
          K.mc('Who is meeting her at the airport?', ['the director', 'the driver', 'Dana'], 1),
          K.mc('How many nights is the hotel reservation?', ['one', 'two', 'three'], 1),
          K.mc('What is happening on Tuesday morning?', ['a factory visit', 'a meeting with the sales team', 'dinner'], 1),
@@ -69,12 +69,12 @@ task | noun | a piece of work to do | I have three tasks to finish today. | за
          K.mc('"Mr Ali isn\'t here." "OK, I ___ call back later."', ["'ll", "'m going to", 'call'], 0),
          K.gap('The conference starts ___ 9 o\'clock.', 'at'),
          K.ord('Can we postpone the meeting until next week?')]],
-      r: ['Message thread: moving a meeting', "Asel (9:05): Hi Timur, I'm sorry, but I can't make our meeting on Wednesday at 11. I have an urgent call with a client.\n\nTimur (9:12): No problem. Are you available on Thursday morning?\n\nAsel (9:14): I'm busy until 10, but I'm free after that.\n\nTimur (9:15): OK, let's say 10:30 on Thursday. I'll book the small meeting room.\n\nAsel (9:16): Perfect. Can you send me the sales figures by Wednesday evening, so I can read them before we meet?\n\nTimur (9:18): Sure. I'll send you a reminder on Thursday morning too.",
-        [K.mc('Why can\'t Asel meet on Wednesday?', ['she is ill', 'she has an urgent client call', 'she is on holiday'], 1),
+      r: ['Message thread: moving a meeting', "Yuki (9:05): Hi Kenji, I'm sorry, but I can't make our meeting on Wednesday at 11. I have an urgent call with a client.\n\nKenji (9:12): No problem. Are you available on Thursday morning?\n\nYuki (9:14): I'm busy until 10, but I'm free after that.\n\nKenji (9:15): OK, let's say 10:30 on Thursday. I'll book the small meeting room.\n\nYuki (9:16): Perfect. Can you send me the sales figures by Wednesday evening, so I can read them before we meet?\n\nKenji (9:18): Sure. I'll send you a reminder on Thursday morning too.",
+        [K.mc('Why can\'t Yuki meet on Wednesday?', ['she is ill', 'she has an urgent client call', 'she is on holiday'], 1),
          K.mc('When is the new meeting?', ['Wednesday at 11', 'Thursday at 10', 'Thursday at 10:30'], 2),
-         K.mc('Who is booking the room?', ['Asel', 'Timur', 'the manager'], 1),
-         K.mc('When does Asel want the sales figures?', ['by Wednesday evening', 'on Thursday', 'next week'], 0),
-         K.tf('Timur will send a reminder.', true)]] },
+         K.mc('Who is booking the room?', ['Yuki', 'Kenji', 'the manager'], 1),
+         K.mc('When does Yuki want the sales figures?', ['by Wednesday evening', 'on Thursday', 'next week'], 0),
+         K.tf('Kenji will send a reminder.', true)]] },
 
     { id: 'u6', t: 'Solving problems', topic: 'Customer service',
       v: ['Problems and solutions', `
@@ -93,8 +93,8 @@ inconvenience | noun | a small problem or trouble | Sorry for any inconvenience.
          K.mc('We ___ offer you a 10% discount. (a suggestion)', ['could', 'shall', 'must'], 0),
          K.gap('I apologise ___ the inconvenience.', 'for'),
          K.ord("I'll replace the damaged item today.")]],
-      r: ['A complaint and a reply', "Customer: Hello, I ordered a desk chair from your website two weeks ago. It arrived yesterday, but the box was damaged and one leg is broken. I'm not happy — I need the chair for my new office.\n\nCustomer service: I'm very sorry about this, Mr Nurlanov. Thank you for telling us. We can solve this in two ways: we'll send you a new chair, and the delivery will take two days, or we can give you a full refund. You don't need to send the broken chair back. And for the inconvenience, we'll give you a 15% discount on your next order. Which do you prefer?",
-        [K.mc('What did Mr Nurlanov order?', ['a desk', 'a desk chair', 'a lamp'], 1),
+      r: ['A complaint and a reply', "Customer: Hello, I ordered a desk chair from your website two weeks ago. It arrived yesterday, but the box was damaged and one leg is broken. I'm not happy — I need the chair for my new office.\n\nCustomer service: I'm very sorry about this, Mr Kowalski. Thank you for telling us. We can solve this in two ways: we'll send you a new chair, and the delivery will take two days, or we can give you a full refund. You don't need to send the broken chair back. And for the inconvenience, we'll give you a 15% discount on your next order. Which do you prefer?",
+        [K.mc('What did Mr Kowalski order?', ['a desk', 'a desk chair', 'a lamp'], 1),
          K.mc('What is the problem?', ['it arrived late', 'one leg is broken', 'wrong colour'], 1),
          K.mc('How long will a new delivery take?', ['one day', 'two days', 'two weeks'], 1),
          K.tf('He must send the broken chair back.', false),
@@ -144,11 +144,11 @@ promote | verb | to help sell by advertising | We promote our products at trade 
          K.mc('It\'s the most popular app ___ the country.', ['of', 'in', 'than'], 1),
          K.gap('This is the best launch we\'ve ___ had.', 'ever'),
          K.ord('Our brand is far more famous than theirs.')]],
-      r: ['How a small brand grew', "Five years ago, Qazaq Tea was a tiny family company selling tea in markets in Shymkent. Today it is one of the fastest-growing brands in the country.\n\nThe owners did a survey and found that their target market — young people in cities — thought tea was 'old-fashioned'. So they changed everything. They launched colourful packaging, new flavours such as apple and mint, and a much stronger presence on social media. Instead of expensive TV adverts, they promoted the tea through local food bloggers.\n\nTheir competitors are much bigger, but Qazaq Tea's sales are now far higher among people under thirty. 'We're not as big as the international brands,' says the founder, 'but we understand our customers better.'",
-        [K.mc('Where did Qazaq Tea start?', ['in Almaty', 'in Shymkent', 'in Kostanay'], 1),
+      r: ['How a small brand grew', "Five years ago, Bloom Tea was a tiny family company selling tea in markets in Bristol. Today it is one of the fastest-growing brands in the country.\n\nThe owners did a survey and found that their target market — young people in cities — thought tea was 'old-fashioned'. So they changed everything. They launched colourful packaging, new flavours such as apple and mint, and a much stronger presence on social media. Instead of expensive TV adverts, they promoted the tea through local food bloggers.\n\nTheir competitors are much bigger, but Bloom Tea's sales are now far higher among people under thirty. 'We're not as big as the international brands,' says the founder, 'but we understand our customers better.'",
+        [K.mc('Where did Bloom Tea start?', ['in Edinburgh', 'in Bristol', 'in Manchester'], 1),
          K.mc('What did young people think about tea?', ['it was too expensive', 'it was old-fashioned', 'it was healthy'], 1),
          K.mc('How did they promote the tea?', ['TV adverts', 'local food bloggers', 'newspapers'], 1),
-         K.tf('Qazaq Tea is bigger than its competitors.', false),
+         K.tf('Bloom Tea is bigger than its competitors.', false),
          K.mc('What is the founder\'s main point?', ['they have the lowest prices', 'they understand their customers better', 'they are international'], 1)]] },
 
     { id: 'u5', t: 'Calls and video meetings', topic: 'Communication',
@@ -192,7 +192,7 @@ on behalf of | phrase | representing someone | On behalf of the company, welcome
          K.gap('If you like, I ___ (take) you to the museum.', "'ll take", 'will take'),
          K.mc('"I look forward ___ meeting you."', ['to', 'for', 'at'], 0),
          K.ord('If you arrive early, our driver will meet you.')]],
-      r: ['Hosting international guests', "When we host foreign partners in Kostanay, we always plan carefully. A week before the visit, we send an itinerary and ask about dietary requirements — some guests don't eat meat, others don't drink alcohol, and some need halal food.\n\nOn the first evening, we usually choose a venue that shows local culture, such as a restaurant serving beshbarmak. Small talk is important: guests enjoy talking about the city, the weather — always a popular topic in our winters! — and their journey. We avoid politics and money.\n\nAt the end of the visit, the director thanks the guests on behalf of the company and gives them a small present. If the visit goes well, the business relationship will be much stronger.",
+      r: ['Hosting international guests', "When we host foreign partners in Manchester, we always plan carefully. A week before the visit, we send an itinerary and ask about dietary requirements — some guests don't eat meat, others don't drink alcohol, and some need halal food.\n\nOn the first evening, we usually choose a venue that shows local culture, such as a restaurant serving traditional British food. Small talk is important: guests enjoy talking about the city, the weather — always a popular topic in our winters! — and their journey. We avoid politics and money.\n\nAt the end of the visit, the director thanks the guests on behalf of the company and gives them a small present. If the visit goes well, the business relationship will be much stronger.",
         [K.mc('When does the company send the itinerary?', ['on the first day', 'a week before', 'after the visit'], 1),
          K.mc('Why do they ask about dietary requirements?', ['to save money', 'guests have different food needs', 'for the hotel'], 1),
          K.mc('What kind of venue do they choose on the first evening?', ['a fast-food café', 'a restaurant showing local culture', 'the office'], 1),
@@ -243,7 +243,7 @@ invest | verb | to put money into something to make a profit | We plan to invest
          K.mc('If sales go from 100 to 50, they have…', ['doubled', 'halved', 'tripled'], 1),
          K.gap('25% is a ___ of the total.', 'quarter'),
          K.ord('Costs fell by roughly a third last year.')]],
-      r: ['Quarterly results summary', "In the third quarter, revenue rose by 8% to just over 410 million tenge, mainly due to strong online sales, which nearly doubled compared with the same period last year. However, the profit margin fell slightly, from 11% to 9.5%, because of higher delivery costs and an increase in overheads after the opening of the new warehouse.\n\nCash flow remains healthy, and the board has approved a plan to invest approximately 60 million tenge in automation, which is forecast to reduce delivery costs by around a quarter within two years. The company still expects to break even on the new warehouse by the end of next year.",
+      r: ['Quarterly results summary', "In the third quarter, revenue rose by 8% to just over 410 million euros, mainly due to strong online sales, which nearly doubled compared with the same period last year. However, the profit margin fell slightly, from 11% to 9.5%, because of higher delivery costs and an increase in overheads after the opening of the new warehouse.\n\nCash flow remains healthy, and the board has approved a plan to invest approximately 60 million euros in automation, which is forecast to reduce delivery costs by around a quarter within two years. The company still expects to break even on the new warehouse by the end of next year.",
         [K.mc('How much did revenue rise?', ['by 8%', 'by 11%', 'by 25%'], 0),
          K.mc('What nearly doubled?', ['overheads', 'online sales', 'the profit margin'], 1),
          K.mc('Why did the profit margin fall?', ['lower sales', 'higher delivery costs and overheads', 'new staff'], 1),
@@ -366,9 +366,9 @@ misalignment | noun | a lack of agreement on goals or expectations | The delay w
          K.mc('We\'re ___ behind schedule.', ['a little', 'very much', 'completely'], 0),
          K.gap('I was ___ whether you had time to review the draft.', 'wondering'),
          K.ord('We might want to reconsider the timeline.')]],
-      r: ['The silence that wasn\'t agreement', "A Kazakh-German engineering team was preparing a major bid. In the final video call, the German project lead presented the plan and asked, 'Any objections?' Silence followed, which she interpreted as consensus. Two weeks later, she discovered that the Almaty team had serious concerns about the timeline but had not felt it appropriate to contradict a senior colleague in front of the whole group.\n\nThe misalignment was not about competence but about communication style. In more hierarchical, high-context settings, disagreement is often expressed indirectly or privately, so that no one loses face. In lower-context cultures, silence tends to be read as approval.\n\nThe team changed its approach: before decisions, the lead now asks members to send comments asynchronously, and she holds brief one-to-one calls. 'I've learned that the absence of objections is not the same as agreement,' she says.",
+      r: ['The silence that wasn\'t agreement', "A Japanese-German engineering team was preparing a major bid. In the final video call, the German project lead presented the plan and asked, 'Any objections?' Silence followed, which she interpreted as consensus. Two weeks later, she discovered that the Osaka team had serious concerns about the timeline but had not felt it appropriate to contradict a senior colleague in front of the whole group.\n\nThe misalignment was not about competence but about communication style. In more hierarchical, high-context settings, disagreement is often expressed indirectly or privately, so that no one loses face. In lower-context cultures, silence tends to be read as approval.\n\nThe team changed its approach: before decisions, the lead now asks members to send comments asynchronously, and she holds brief one-to-one calls. 'I've learned that the absence of objections is not the same as agreement,' she says.",
         [K.mc('How did the German lead interpret the silence?', ['as disagreement', 'as consensus', 'as a technical problem'], 1),
-         K.mc('Why didn\'t the Almaty team object?', ['they agreed', 'it seemed inappropriate to contradict a senior colleague publicly', 'they did not understand'], 1),
+         K.mc('Why didn\'t the Osaka team object?', ['they agreed', 'it seemed inappropriate to contradict a senior colleague publicly', 'they did not understand'], 1),
          K.tf('The problem was caused by a lack of technical skill.', false),
          K.mc('In lower-context cultures, silence is usually read as…', ['approval', 'disagreement', 'confusion'], 0),
          K.mc('What did the team change?', ['they stopped meeting', 'comments in writing and one-to-one calls before decisions', 'they hired a translator'], 1)]] },
@@ -390,7 +390,7 @@ rhetorical question | noun | a question asked for effect, not an answer | Who wo
          K.mc('Which is a rhetorical question?', ['What time is it?', 'Who wouldn\'t want to pay less?', 'Where is the office?'], 1),
          K.gap('We don\'t sell software — ___ sell peace of mind.', 'we'),
          K.ord('Not only is it cheaper, but it is also faster.')]],
-      r: ['Anatomy of a winning pitch', "Investors hear dozens of pitches a week, and most of them blur together. The ones that stand out tend to share a structure.\n\nThey open with a pain point, often through a brief anecdote: 'Last spring, a farmer near Kostanay lost a third of his harvest because he didn't know a storm was coming.' Only then do they introduce the solution and its value proposition, stated in a single sentence. Next comes evidence — not projections, but traction: paying customers, growth rates, partnerships.\n\nFinally, the best presenters end with a clear call to action. Never do they leave the room without saying exactly what they want: the amount of investment, what it will be used for, and what it will achieve. As one investor put it, 'A compelling pitch isn't the one with the most slides — it's the one I can repeat to my partners in thirty seconds.'",
+      r: ['Anatomy of a winning pitch', "Investors hear dozens of pitches a week, and most of them blur together. The ones that stand out tend to share a structure.\n\nThey open with a pain point, often through a brief anecdote: 'Last spring, a farmer near Manchester lost a third of his harvest because he didn't know a storm was coming.' Only then do they introduce the solution and its value proposition, stated in a single sentence. Next comes evidence — not projections, but traction: paying customers, growth rates, partnerships.\n\nFinally, the best presenters end with a clear call to action. Never do they leave the room without saying exactly what they want: the amount of investment, what it will be used for, and what it will achieve. As one investor put it, 'A compelling pitch isn't the one with the most slides — it's the one I can repeat to my partners in thirty seconds.'",
         [K.mc('How do strong pitches usually open?', ['with financial projections', 'with a pain point, often through an anecdote', 'with the team\'s CVs'], 1),
          K.mc('What kind of evidence do investors prefer?', ['projections', 'traction such as paying customers', 'awards'], 1),
          K.tf('The best presenters end without asking for anything specific.', false),

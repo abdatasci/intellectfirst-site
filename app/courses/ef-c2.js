@@ -30,7 +30,7 @@
         "<tr><td><b>should</b> — after <i>if</i>/<i>in case</i> (formal), subjunctive use</td><td><b>Should</b> you need help, call me. · It's vital that he <b>should</b> be told.</td></tr></table>",
         [mc('My flatmate ___ leave the lights on — it drives me mad!', ['would', 'will', 'should'], 1, 'Stressed will = an irritating habit now.'),
          mc('When we were kids, Dad ___ take us fishing every Sunday.', ['would', 'will', 'should'], 0),
-         mc('Someone at the door? That ___ be Aidos — he said he\'d come at six.', ['would', 'will', 'should'], 1),
+         mc('Someone at the door? That ___ be Carlos — he said he\'d come at six.', ['would', 'will', 'should'], 1),
          gap('___ you require further information, do not hesitate to contact us.', ['Should']),
          mc('I ___ say that the plan is a little ambitious. (polite opinion)', ['will', 'would', 'should'], 1),
          order('The parcel should arrive by the end of the week.')]),
@@ -133,7 +133,7 @@
         W('wander', 'verb', 'to walk around slowly without a clear direction', 'We wandered round the old town.', 'бродить'),
         W('scramble', 'verb', 'to climb or move quickly using hands and feet', 'They scrambled up the rocks.', 'карабкаться')]),
       L('A cyclist\'s journey across Central Asia', 'A traveller describes the hardest day of her trip.', [
-        m('Interviewer', "You cycled from Almaty to Istanbul. What was the toughest moment?"),
+        m('Interviewer', "You cycled from Edinburgh to Istanbul. What was the toughest moment?"),
         f('Elena', "Day forty, in the desert. My back wheel broke, and having been warned there were no villages for eighty kilometres, I panicked."),
         m('Interviewer', "What did you do?"),
         f('Elena', "I pushed the bike — well, trudged, really — for six hours. Then a truck driver stopped. He couldn't speak English and I couldn't speak Turkmen, but we were able to fix the wheel together with wire."),
@@ -263,11 +263,11 @@
         W('TBC', 'initialism', 'to be confirmed', 'Date: 12 May, venue TBC.', 'уточняется')]),
       L('Can a four-day week work?', 'A manager and an employee discuss a trial at their company.', [
         f('Dana', "So, six months into the four-day-week trial — what's the verdict from HR?"),
-        m('Marat', "By and large, positive. Productivity hasn't dropped; in fact our main KPI, customer satisfaction, has gone up slightly."),
+        m('Lukas', "By and large, positive. Productivity hasn't dropped; in fact our main KPI, customer satisfaction, has gone up slightly."),
         f('Dana', "And sick days?"),
-        m('Marat', "Down by almost a third. People have been coming in rested. The cons? Some clients expect replies on Fridays, so we've had to rota a small team."),
+        m('Lukas', "Down by almost a third. People have been coming in rested. The cons? Some clients expect replies on Fridays, so we've had to rota a small team."),
         f('Dana', "Will the CEO make it permanent?"),
-        m('Marat', "The board meets in March — that's TBC. But I'd be surprised if they reversed it. Staff turnover has fallen too, which saves a fortune in recruitment.")
+        m('Lukas', "The board meets in March — that's TBC. But I'd be surprised if they reversed it. Staff turnover has fallen too, which saves a fortune in recruitment.")
       ], [
         mc('What happened to productivity?', ['It dropped.', 'It stayed the same or improved.', 'It halved.'], 1),
         mc('By how much did sick days fall?', ['by about a third', 'by half', 'not at all'], 0),
@@ -311,7 +311,7 @@
         "<tr><td>similarity</td><td><b>Similarly</b>, … · <b>likewise</b> · <b>just as</b> … <b>so</b> …</td></tr></table>",
         [mc('___ more you travel, the more tolerant you become.', ['The', 'More', 'So'], 0),
          mc('British English is ___ near as direct as Dutch.', ['nowhere', 'not', 'far'], 0),
-         gap('___ the British, Kazakhs often greet everyone in the room.', ['Unlike']),
+         gap('___ the British, Italians often greet everyone in the room with a kiss.', ['Unlike']),
          mc('___ I admire their punctuality, I find it a little rigid.', ['Despite', 'Much as', 'Unlike'], 1),
          mc('In Japan, bowing is common, ___ in Russia people usually shake hands.', ['whereas', 'despite', 'unlike'], 0),
          order('The longer you stay, the harder it is to leave.')]),
@@ -320,20 +320,20 @@
         W('ethnicity', 'noun', 'belonging to a group with a shared culture or origin', 'The survey asked about ethnicity.', 'этническая принадлежность'),
         W('expatriate', 'noun', 'someone living outside their own country (expat)', 'a large expatriate community', 'экспат'),
         W('migrant', 'noun', 'a person who moves to another place to find work or better conditions', 'seasonal migrants', 'мигрант'),
-        W('native', 'noun / adj', 'a person born in a particular place', 'a native of Kostanay', 'уроженец'),
+        W('native', 'noun / adj', 'a person born in a particular place', 'a native of Manchester', 'уроженец'),
         W('community', 'noun', 'people living in one area or sharing interests', 'a close-knit community', 'сообщество'),
         W('stereotype', 'noun', 'a fixed, simplified idea about a type of person', 'The film challenges stereotypes.', 'стереотип'),
         W('assimilate', 'verb', 'to become part of a society and accept its customs', 'Children assimilate faster than adults.', 'ассимилироваться')]),
       L('Culture shock in reverse', 'Two people discuss coming home after years abroad.', [
-        m('Arman', "Everyone warns you about culture shock abroad. Nobody warned me about coming home."),
+        m('Diego', "Everyone warns you about culture shock abroad. Nobody warned me about coming home."),
         f('Sofia', "Reverse culture shock! I felt it after Spain. The longer I'd been away, the stranger everything seemed — even queuing."),
-        m('Arman', "Exactly. In London people apologise constantly, whereas here we're more direct. At first I found it almost rude — my own culture!"),
+        m('Diego', "Exactly. In London people apologise constantly, whereas here we're more direct. At first I found it almost rude — my own culture!"),
         f('Sofia', "And friends weren't nearly as interested in my stories as I expected. That made me feel quite resentful, honestly."),
-        m('Arman', "Much as I love being back, I miss being anonymous. Here everyone knows your business."),
+        m('Diego', "Much as I love being back, I miss being anonymous. Here everyone knows your business."),
         f('Sofia', "It took me about a year to feel content again. You end up somewhere in between — not fully either.")
       ], [
-        mc('What surprised Arman?', ['culture shock abroad', 'culture shock when returning home', 'the weather'], 1),
-        mc('How does Arman compare London and home?', ['London is more direct.', 'People at home are more direct.', 'They are the same.'], 1),
+        mc('What surprised Diego?', ['culture shock abroad', 'culture shock when returning home', 'the weather'], 1),
+        mc('How does Diego compare London and home?', ['London is more direct.', 'People at home are more direct.', 'They are the same.'], 1),
         mc('Why did Sofia feel resentful?', ['Friends weren\'t very interested in her stories.', 'She lost her job.', 'Prices had risen.'], 0),
         tf('Sofia felt completely settled within a month.', false)
       ]),
@@ -370,7 +370,7 @@
         "<table><tr><td>collective nouns (BrE)</td><td>The team <b>is / are</b> training. (singular = unit; plural = members)</td></tr>" +
         "<tr><td>always plural</td><td>The police <b>are</b>… · People <b>were</b>… · Cattle <b>graze</b>…</td></tr>" +
         "<tr><td>uncountable, look plural</td><td>The news <b>is</b>… · Mathematics <b>is</b>… · Economics <b>is</b>…</td></tr>" +
-        "<tr><td>amounts as one unit</td><td>Ten kilometres <b>is</b> a long way. · Five thousand tenge <b>isn't</b> much.</td></tr>" +
+        "<tr><td>amounts as one unit</td><td>Ten kilometres <b>is</b> a long way. · Five thousand euros <b>isn't</b> much for a car.</td></tr>" +
         "<tr><td>a number of / the number of</td><td><b>A number of</b> students <b>are</b>… · <b>The number of</b> students <b>is</b>…</td></tr>" +
         "<tr><td>each / every / neither / none</td><td><b>Each</b> of the answers <b>is</b> correct. · None of us <b>is / are</b> sure (both used).</td></tr></table>",
         [mc('Mathematics ___ my favourite subject.', ['is', 'are'], 0),
@@ -492,7 +492,7 @@
         W('wolf down', 'phrasal verb', 'to eat very quickly', 'The kids wolfed down their pizza.', 'проглотить'),
         W('peckish', 'adjective', 'slightly hungry (informal, BrE)', "I'm feeling a bit peckish.", 'немного голодный'),
         W('mouth-watering', 'adjective', 'looking or smelling delicious', 'a mouth-watering dessert', 'аппетитный'),
-        W('acquired taste', 'noun', 'something you only learn to like after trying it several times', 'Kumis is an acquired taste.', 'дело вкуса (не сразу нравится)')]),
+        W('acquired taste', 'noun', 'something you only learn to like after trying it several times', 'Blue cheese is an acquired taste.', 'дело вкуса (не сразу нравится)')]),
       G('gb', '8B · Adjective order',
         "<p>Before a noun, adjectives usually follow this order (you rarely need more than three):</p>" +
         "<p><b>opinion → size → age → shape → colour → origin → material → purpose → NOUN</b></p>" +
@@ -521,12 +521,12 @@
         f('Writer', "So it wasn't the food that won her over!"),
         m('Chef', "Not that night. But food is about attention. If you notice someone sipping their tea slowly, savouring it, you learn what they love."),
         f('Writer', "And acquired tastes?"),
-        m('Chef', "Ah — she couldn't stand kumis when we met. Had you told me she'd be drinking it every morning ten years later, I wouldn't have believed you.")
+        m('Chef', "Ah — she couldn't stand blue cheese when we met. Had you told me she'd be eating it every morning ten years later, I wouldn't have believed you.")
       ], [
         mc('What went wrong at the first meal?', ['He burnt the rice.', 'She was late.', 'The restaurant was closed.'], 0),
         mc('Why was there a second date?', ['the delicious food', 'her sense of humour', 'a friend\'s advice'], 1),
         mc('According to the chef, food is about…', ['money', 'attention', 'presentation'], 1),
-        tf('His wife loved kumis from the start.', false)
+        tf('His wife loved blue cheese from the start.', false)
       ]),
       C([mc('___ you need anything, just call.', ['Should', 'Had', 'Were'], 0),
          mc('Choose the correct order.', ['an old charming stone cottage', 'a charming old stone cottage'], 1),

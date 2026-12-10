@@ -19,10 +19,10 @@ cyberbullying | noun | being unkind to someone online | Cyberbullying is a serio
          K.mc('It\'s the weekend, so we ___ get up early.', ['mustn\'t', 'don\'t have to', 'must'], 1),
          K.gap('You ___ use a strong password with letters and numbers.', 'must', 'should'),
          K.ord('You should make your account private.')]],
-      r: ['My online mistake', "Hi, I'm Madina and I'm fourteen. Last year I made a big mistake online, and I want to tell you about it so you don't do the same.\n\nI had a public account with about three hundred followers. One day I posted a photo in my new school uniform. You could see the name of my school and the street behind me. A few days later, a stranger sent me a message. He knew my school and asked me to meet him after class. I was really scared.\n\nI told my mum, and she called the school. We blocked the man and reported him. Now my account is private and I only accept friends that I know in real life.\n\nMy advice? You mustn't post photos that show where you live or study. You should check your settings every month. And if something online makes you feel bad, you must tell an adult. It isn't your fault!",
-        [K.mc('How many followers did Madina have?', ['about thirty', 'about three hundred', 'about three thousand'], 1),
+      r: ['My online mistake', "Hi, I'm Fatima and I'm fourteen. Last year I made a big mistake online, and I want to tell you about it so you don't do the same.\n\nI had a public account with about three hundred followers. One day I posted a photo in my new school uniform. You could see the name of my school and the street behind me. A few days later, a stranger sent me a message. He knew my school and asked me to meet him after class. I was really scared.\n\nI told my mum, and she called the school. We blocked the man and reported him. Now my account is private and I only accept friends that I know in real life.\n\nMy advice? You mustn't post photos that show where you live or study. You should check your settings every month. And if something online makes you feel bad, you must tell an adult. It isn't your fault!",
+        [K.mc('How many followers did Fatima have?', ['about thirty', 'about three hundred', 'about three thousand'], 1),
          K.mc('What could people see in her photo?', ['her house', 'her school and street', 'her phone number'], 1),
-         K.mc('Who did Madina tell?', ['her friend', 'her teacher', 'her mum'], 2),
+         K.mc('Who did Fatima tell?', ['her friend', 'her teacher', 'her mum'], 2),
          K.tf('Now her account is public.', false),
          K.tf('She says you should check your settings every month.', true)]] },
 
@@ -43,19 +43,19 @@ scary | adjective | making you afraid | The film was too scary for me. | стр�
          K.mc('He\'s ___ seen that film five times!', ['yet', 'already', 'ever'], 1),
          K.gap('They ___ (just / release) a new song.', "'ve just released", 'have just released'),
          K.ord('Have you finished the series yet?')]],
-      r: ['Our class playlist', "This month our English class made a playlist of our favourite songs and a list of films we recommend. Here are some of our choices!\n\nAruzhan: \"I've just discovered a Kazakh band called Ninety One. Their songs are a mix of Q-pop and hip-hop. I've already listened to their new album ten times!\"\n\nTimur: \"I'm a big fan of film soundtracks. My favourite is from an old space film. I haven't seen the film yet, but I love the music.\"\n\nDana: \"I recommend a Korean series about a school for young chefs. I've watched all sixteen episodes. Some of them are funny and some are really sad.\"\n\nErlan: \"I don't like scary films, but my brother has just made me watch one. I didn't sleep all night!\"\n\nWhat's on your playlist? Have you found anything new this month?",
-        [K.mc('What kind of music does Ninety One play?', ['rock and jazz', 'Q-pop and hip-hop', 'classical'], 1),
-         K.mc('What hasn\'t Timur done yet?', ['listened to the soundtrack', 'seen the space film', 'downloaded the album'], 1),
+      r: ['Our class playlist', "This month our English class made a playlist of our favourite songs and a list of films we recommend. Here are some of our choices!\n\nPriya: \"I've just discovered a Korean band called Day6. Their songs are a mix of pop and rock. I've already listened to their new album ten times!\"\n\nKenji: \"I'm a big fan of film soundtracks. My favourite is from an old space film. I haven't seen the film yet, but I love the music.\"\n\nDana: \"I recommend a Korean series about a school for young chefs. I've watched all sixteen episodes. Some of them are funny and some are really sad.\"\n\nMateo: \"I don't like scary films, but my brother has just made me watch one. I didn't sleep all night!\"\n\nWhat's on your playlist? Have you found anything new this month?",
+        [K.mc('What kind of music does Day6 play?', ['jazz and blues', 'pop and rock', 'classical'], 1),
+         K.mc('What hasn\'t Kenji done yet?', ['listened to the soundtrack', 'seen the space film', 'downloaded the album'], 1),
          K.mc('How many episodes has Dana watched?', ['six', 'ten', 'sixteen'], 2),
-         K.tf('Erlan loves scary films.', false),
-         K.tf('Aruzhan has listened to the new album many times.', true)]] },
+         K.tf('Mateo loves scary films.', false),
+         K.tf('Priya has listened to the new album many times.', true)]] },
 
     { id: 'u11', t: 'Wild world', topic: 'Animals and nature',
       v: ['Animals and the environment', `
-wildlife | noun | wild animals and plants | Kazakhstan has amazing wildlife. | дикая природа
+wildlife | noun | wild animals and plants | Australia has amazing wildlife. | дикая природа
 endangered | adjective | in danger of disappearing for ever | The snow leopard is endangered. | вымирающий
 habitat | noun | the natural home of an animal | Forests are the habitat of many birds. | среда обитания
-protect | verb | to keep safe from danger | We must protect the steppe. | защищать
+protect | verb | to keep safe from danger | We must protect the oceans. | защищать
 pollution | noun | dirty air, water or land | Pollution kills fish in the river. | загрязнение
 plastic | noun | a light material used for bottles and bags | Plastic bags are bad for animals. | пластик
 recycle | verb | to use again to make something new | We recycle paper at school. | перерабатывать
@@ -66,12 +66,12 @@ volunteer | verb / noun | to work for free to help others | I volunteer at an an
          K.mc('Snow leopards will disappear if we ___ protect them.', ['won\'t', 'don\'t', 'didn\'t'], 1),
          K.mc('If it ___ tomorrow, we won\'t go to the lake.', ['rains', 'will rain', 'rain'], 0),
          K.gap('If everyone ___ (recycle), the city will be cleaner.', 'recycles'),
-         K.ord('If we protect the steppe, the saiga will survive.')]],
-      r: ['Teens who help the saiga', "The saiga is a strange-looking animal with a big nose. It lives on the steppe in Kazakhstan. Twenty years ago, saigas were endangered — there were only about twenty thousand of them. Today there are more than two million!\n\nPart of this success is thanks to young volunteers. In a village near Uralsk, a group of teenagers started an eco-club. They teach younger children about the saiga, collect plastic on the steppe and help scientists count the animals in spring.\n\n\"If we don't take care of the steppe, the saiga won't have a home,\" says Asel, fifteen, the leader of the club. \"Plastic is a big problem. If an animal eats a plastic bag, it can die.\"\n\nThe club has recycled more than two tonnes of plastic this year. Their next plan? \"If we get enough money, we'll make a film about the saiga and show it in schools all over Kazakhstan,\" Asel explains.",
-        [K.mc('How many saigas were there twenty years ago?', ['about 2,000', 'about 20,000', 'about 2 million'], 1),
-         K.mc('What do the volunteers do in spring?', ['plant trees', 'help count the animals', 'make films'], 1),
+         K.ord('If we protect the beaches, the turtles will survive.')]],
+      r: ['Teens who help the turtles', "The loggerhead turtle is a big sea turtle with a large head. In summer, the females come to the beaches of Greece to lay their eggs in the sand. Some years ago, there were only about two thousand nests a year. Today there are more than four thousand!\n\nPart of this success is thanks to young volunteers. In a village on the island of Zakynthos, a group of teenagers started an eco-club. They teach younger children about the turtles, collect plastic on the beach and help scientists count the nests in summer.\n\n\"If we don't take care of the beach, the turtles won't have a home,\" says Yuki, fifteen, the leader of the club. \"Plastic is a big problem. If a turtle eats a plastic bag, it can die.\"\n\nThe club has recycled more than two tonnes of plastic this year. Their next plan? \"If we get enough money, we'll make a film about the turtles and show it in schools all over Europe,\" Yuki explains.",
+        [K.mc('How many nests were there some years ago?', ['about 200', 'about 2,000', 'about 2 million'], 1),
+         K.mc('What do the volunteers do in summer?', ['plant trees', 'help count the nests', 'make films'], 1),
          K.mc('How much plastic has the club recycled this year?', ['two kilos', 'two tonnes', 'twenty tonnes'], 1),
-         K.tf('Asel is the leader of the eco-club.', true),
+         K.tf('Yuki is the leader of the eco-club.', true),
          K.tf('The club has already made a film.', false)]] },
 
     { id: 'u12', t: 'Summer camp', topic: 'Camp and adventure',
@@ -91,35 +91,35 @@ make friends | phrase | to start a friendship | I made friends from five cities.
          K.mc('What ___ you doing at ten o\'clock last night?', ['was', 'were', 'did'], 1),
          K.gap('It ___ (rain) when we left the cabin.', 'was raining'),
          K.ord('We were sitting around the campfire when we heard a noise.')]],
-      r: ['The night we got lost', "Last July I went to summer camp near Burabay for two weeks. On the first night I was really homesick, but then I made friends with three girls from Almaty, Pavlodar and Shymkent.\n\nThe best — and worst — day was our long hike. We were walking through the forest with our counsellor, Daniyar, when it started to rain. Everyone was running to find a dry place, and somehow my group went the wrong way. When we stopped, we couldn't see the others. We were lost!\n\nIt was getting dark and my friend Zhanel was crying. I took out my torch and we waited under a big tree. While we were waiting, I remembered something from our training: \"If you get lost, stay in one place.\" After about an hour, we heard Daniyar shouting our names.\n\nThat evening, we were sitting around the campfire when Daniyar gave us a special prize — \"The Bravest Team\". It's still on my wall!",
+      r: ['The night we got lost', "Last July I went to summer camp in the Alps for two weeks. On the first night I was really homesick, but then I made friends with three girls from Edinburgh, Newcastle and Bristol.\n\nThe best — and worst — day was our long hike. We were walking through the forest with our counsellor, Omar, when it started to rain. Everyone was running to find a dry place, and somehow my group went the wrong way. When we stopped, we couldn't see the others. We were lost!\n\nIt was getting dark and my friend Zoe was crying. I took out my torch and we waited under a big tree. While we were waiting, I remembered something from our training: \"If you get lost, stay in one place.\" After about an hour, we heard Omar shouting our names.\n\nThat evening, we were sitting around the campfire when Omar gave us a special prize — \"The Bravest Team\". It's still on my wall!",
         [K.mc('How long was the camp?', ['one week', 'two weeks', 'one month'], 1),
          K.mc('What happened during the hike?', ['It started to snow.', 'It started to rain.', 'Someone fell.'], 1),
          K.mc('What did the writer remember from training?', ['to stay in one place', 'to run back to camp', 'to call the police'], 0),
          K.tf('They waited for about an hour.', true),
          K.tf('The group got a prize for being the fastest.', false)]] }
   ]);
-  IFX.listening('teens-a2', 'u9', { title: 'A strange message', intro: 'Timur asks his sister for advice.', script: [
-    m('Timur', 'Aigerim, someone I don\'t know has sent me a message. He wants a photo of my new phone.'), f('Aigerim', 'You mustn\'t send it! Is your account private?'),
-    m('Timur', 'No, it\'s public.'), f('Aigerim', 'You should make it private right now. And block him.'),
-    m('Timur', 'Should I tell Mum?'), f('Aigerim', 'Yes, you must. And change your password too — it\'s still your birthday, isn\'t it?')], ex: [
-    K.mc('What does the stranger want?', ['Timur\'s address', 'a photo of his phone', 'his password'], 1), K.mc('What does Aigerim say about his account?', ['Delete it.', 'Make it private.', 'Post more photos.'], 1),
-    K.mc('Who should Timur tell?', ['his teacher', 'his friends', 'his mum'], 2), K.mc('What is Timur\'s password now?', ['his name', 'his birthday', 'his phone number'], 1)] });
+  IFX.listening('teens-a2', 'u9', { title: 'A strange message', intro: 'Kenji asks his sister for advice.', script: [
+    m('Kenji', 'Chloe, someone I don\'t know has sent me a message. He wants a photo of my new phone.'), f('Chloe', 'You mustn\'t send it! Is your account private?'),
+    m('Kenji', 'No, it\'s public.'), f('Chloe', 'You should make it private right now. And block him.'),
+    m('Kenji', 'Should I tell Mum?'), f('Chloe', 'Yes, you must. And change your password too — it\'s still your birthday, isn\'t it?')], ex: [
+    K.mc('What does the stranger want?', ['Kenji\'s address', 'a photo of his phone', 'his password'], 1), K.mc('What does Chloe say about his account?', ['Delete it.', 'Make it private.', 'Post more photos.'], 1),
+    K.mc('Who should Kenji tell?', ['his teacher', 'his friends', 'his mum'], 2), K.mc('What is Kenji\'s password now?', ['his name', 'his birthday', 'his phone number'], 1)] });
   IFX.listening('teens-a2', 'u10', { title: 'Have you seen it yet?', intro: 'Two friends talk about a new film.', script: [
-    f('Dana', 'Have you seen the new Spider film yet?'), m('Erlan', 'Not yet. I\'ve just bought the tickets for Saturday!'),
-    f('Dana', 'I\'ve already seen it twice. The soundtrack is amazing.'), m('Erlan', 'Don\'t tell me anything! No spoilers!'),
-    f('Dana', 'OK, OK. Have you downloaded the new Ninety One song?'), m('Erlan', 'Yes, I\'ve just listened to it on the bus. I love it!')], ex: [
-    K.mc('When is Erlan going to see the film?', ['on Friday', 'on Saturday', 'on Sunday'], 1), K.mc('How many times has Dana seen it?', ['once', 'twice', 'three times'], 1),
-    K.mc('What does Dana like about the film?', ['the soundtrack', 'the actors', 'the ending'], 0), K.mc('Where did Erlan listen to the new song?', ['at home', 'on the bus', 'at school'], 1)] });
-  IFX.listening('teens-a2', 'u11', { title: 'The eco-club', intro: 'Asel talks about her club on school radio.', script: [
-    m('Presenter', 'Asel, what does your eco-club do?'), f('Asel', 'We collect plastic on the steppe and teach younger children about the saiga.'),
-    m('Presenter', 'Why is plastic a problem?'), f('Asel', 'If animals eat plastic, they\'ll get ill. Some of them will die.'),
-    m('Presenter', 'How can students help?'), f('Asel', 'If everyone brings a metal bottle to school, we\'ll use a lot less plastic. And if you want to volunteer, come on Saturdays!')], ex: [
-    K.mc('What animal does Asel\'s club help?', ['the snow leopard', 'the saiga', 'the eagle'], 1), K.mc('What happens if animals eat plastic?', ['They get ill.', 'They get stronger.', 'Nothing.'], 0),
+    f('Dana', 'Have you seen the new Spider film yet?'), m('Mateo', 'Not yet. I\'ve just bought the tickets for Saturday!'),
+    f('Dana', 'I\'ve already seen it twice. The soundtrack is amazing.'), m('Mateo', 'Don\'t tell me anything! No spoilers!'),
+    f('Dana', 'OK, OK. Have you downloaded the new Ninety One song?'), m('Mateo', 'Yes, I\'ve just listened to it on the bus. I love it!')], ex: [
+    K.mc('When is Mateo going to see the film?', ['on Friday', 'on Saturday', 'on Sunday'], 1), K.mc('How many times has Dana seen it?', ['once', 'twice', 'three times'], 1),
+    K.mc('What does Dana like about the film?', ['the soundtrack', 'the actors', 'the ending'], 0), K.mc('Where did Mateo listen to the new song?', ['at home', 'on the bus', 'at school'], 1)] });
+  IFX.listening('teens-a2', 'u11', { title: 'The eco-club', intro: 'Yuki talks about her club on school radio.', script: [
+    m('Presenter', 'Yuki, what does your eco-club do?'), f('Yuki', 'We collect plastic on the beach and teach younger children about sea turtles.'),
+    m('Presenter', 'Why is plastic a problem?'), f('Yuki', 'If animals eat plastic, they\'ll get ill. Some of them will die.'),
+    m('Presenter', 'How can students help?'), f('Yuki', 'If everyone brings a metal bottle to school, we\'ll use a lot less plastic. And if you want to volunteer, come on Saturdays!')], ex: [
+    K.mc('What animal does Yuki\'s club help?', ['the dolphin', 'the sea turtle', 'the eagle'], 1), K.mc('What happens if animals eat plastic?', ['They get ill.', 'They get stronger.', 'Nothing.'], 0),
     K.mc('What should students bring to school?', ['a plastic bag', 'a metal bottle', 'a sandwich'], 1), K.mc('When can students volunteer?', ['on Fridays', 'on Saturdays', 'every day'], 1)] });
   IFX.listening('teens-a2', 'u12', { title: 'A noise in the night', intro: 'Two friends remember a night at summer camp.', script: [
-    f('Zhanel', 'Do you remember the night with the noise?'), f('Madina', 'Of course! We were telling scary stories in the cabin when we heard it.'),
-    f('Zhanel', 'I was so scared. Someone was walking outside!'), f('Madina', 'And while you were hiding under your blanket, I took my torch and opened the door.'),
-    f('Zhanel', 'And it was Daniyar! He was bringing us hot chocolate.'), f('Madina', 'Best counsellor ever!')], ex: [
-    K.mc('What were they doing when they heard the noise?', ['sleeping', 'telling scary stories', 'singing songs'], 1), K.mc('Where was Zhanel hiding?', ['under the bed', 'under her blanket', 'behind the door'], 1),
-    K.mc('Who opened the door?', ['Zhanel', 'Madina', 'Daniyar'], 1), K.mc('What was Daniyar bringing?', ['pizza', 'hot chocolate', 'a torch'], 1)] });
+    f('Zoe', 'Do you remember the night with the noise?'), f('Fatima', 'Of course! We were telling scary stories in the cabin when we heard it.'),
+    f('Zoe', 'I was so scared. Someone was walking outside!'), f('Fatima', 'And while you were hiding under your blanket, I took my torch and opened the door.'),
+    f('Zoe', 'And it was Omar! He was bringing us hot chocolate.'), f('Fatima', 'Best counsellor ever!')], ex: [
+    K.mc('What were they doing when they heard the noise?', ['sleeping', 'telling scary stories', 'singing songs'], 1), K.mc('Where was Zoe hiding?', ['under the bed', 'under her blanket', 'behind the door'], 1),
+    K.mc('Who opened the door?', ['Zoe', 'Fatima', 'Omar'], 1), K.mc('What was Omar bringing?', ['pizza', 'hot chocolate', 'a torch'], 1)] });
 })();

@@ -25,12 +25,12 @@ IFX.course({
         { t: 'order', a: 'I usually have lunch at one o\'clock.' },
         { t: 'order', a: 'They never watch TV in the morning.' }
       ]},
-    { id: 'r', type: 'reading', title: 'A day in Kostanay', photo: 'NBzV5F_4bPA', alt: 'People walking in a city street in the morning',
-      text: 'Aigerim is twenty-four and she works at a travel agency in the centre of Kostanay. She usually wakes up at half past six. She has a quick breakfast — tea and bread with honey — and then she commutes to work by bus. The journey takes about twenty minutes.\n\nShe starts work at eight thirty. In the morning she answers emails and phone calls from customers. She has a break at one o\'clock and often eats lunch with her colleagues in a small café near the office.\n\nAigerim finishes work at six. Three evenings a week she goes to English classes, because she wants to work with tourists from other countries. On the other evenings she cooks dinner with her mother or meets friends. She rarely watches TV — she prefers reading. She goes to bed at about eleven.',
+    { id: 'r', type: 'reading', title: 'A day in Manchester', photo: 'NBzV5F_4bPA', alt: 'People walking in a city street in the morning',
+      text: 'Chloe is twenty-four and she works at a travel agency in the centre of Manchester. She usually wakes up at half past six. She has a quick breakfast — tea and bread with honey — and then she commutes to work by bus. The journey takes about twenty minutes.\n\nShe starts work at eight thirty. In the morning she answers emails and phone calls from customers. She has a break at one o\'clock and often eats lunch with her colleagues in a small café near the office.\n\nChloe finishes work at six. Three evenings a week she goes to English classes, because she wants to work with tourists from other countries. On the other evenings she cooks dinner with her mother or meets friends. She rarely watches TV — she prefers reading. She goes to bed at about eleven.',
       ex: [
-        { t: 'mc', q: 'How does Aigerim go to work?', o: ['She walks.', 'She takes the bus.', 'She drives.'], a: 1 },
+        { t: 'mc', q: 'How does Chloe go to work?', o: ['She walks.', 'She takes the bus.', 'She drives.'], a: 1 },
         { t: 'mc', q: 'What does she do in the morning at work?', o: ['She meets tourists.', 'She answers emails and calls.', 'She cooks lunch.'], a: 1 },
-        { t: 'tf', q: 'Aigerim goes to English classes every evening.', a: false, why: 'Three evenings a week.' },
+        { t: 'tf', q: 'Chloe goes to English classes every evening.', a: false, why: 'Three evenings a week.' },
         { t: 'tf', q: 'She wants to work with tourists.', a: true },
         { t: 'mc', q: 'What does she rarely do?', o: ['read', 'watch TV', 'meet friends'], a: 1 }
       ]},
@@ -65,13 +65,13 @@ IFX.course({
         { t: 'order', a: 'We don\'t have much time.' }
       ]},
     { id: 'r', type: 'reading', title: 'The best coffee in town', photo: 'w06oJlBLc58', alt: 'A barista serving coffee to a customer',
-      text: 'Daniyar opened his small café two years ago. "At first I didn\'t have much money," he says, "so I bought only one coffee machine and six tables." Now the café is one of the most popular places on the street.\n\nThe menu is short. There are some cakes, a few sandwiches and, of course, a lot of different coffees. "People don\'t want a long menu. They want good food and friendly service," Daniyar explains. His most popular dessert is a honey cake from his grandmother\'s recipe.\n\nStudents often come in the afternoon to study, and in the morning there are many office workers who order coffee as a takeaway. On Saturdays there is live music. Daniyar\'s plan for next year? "A second café — but not too big!"',
+      text: 'Omar opened his small café two years ago. "At first I didn\'t have much money," he says, "so I bought only one coffee machine and six tables." Now the café is one of the most popular places on the street.\n\nThe menu is short. There are some cakes, a few sandwiches and, of course, a lot of different coffees. "People don\'t want a long menu. They want good food and friendly service," Omar explains. His most popular dessert is a honey cake from his grandmother\'s recipe.\n\nStudents often come in the afternoon to study, and in the morning there are many office workers who order coffee as a takeaway. On Saturdays there is live music. Omar\'s plan for next year? "A second café — but not too big!"',
       ex: [
-        { t: 'mc', q: 'Why did Daniyar buy only one coffee machine?', o: ['He didn\'t have much money.', 'The café was very big.', 'He didn\'t like coffee.'], a: 0 },
+        { t: 'mc', q: 'Why did Omar buy only one coffee machine?', o: ['He didn\'t have much money.', 'The café was very big.', 'He didn\'t like coffee.'], a: 0 },
         { t: 'tf', q: 'The café has a very long menu.', a: false },
         { t: 'mc', q: 'Where is the honey cake recipe from?', o: ['a cookbook', 'his grandmother', 'a customer'], a: 1 },
         { t: 'mc', q: 'Who buys takeaway coffee in the morning?', o: ['students', 'musicians', 'office workers'], a: 2 },
-        { t: 'tf', q: 'Daniyar wants to open a very big café.', a: false }
+        { t: 'tf', q: 'Omar wants to open a very big café.', a: false }
       ]},
     { id: 'c', type: 'check', title: 'Unit check', ex: [
       { t: 'mc', q: 'Could we have the ___, please? We want to pay.', o: ['menu', 'bill', 'tip'], a: 1 },
@@ -89,14 +89,14 @@ IFX.course({
       { w: 'luggage', p: 'noun', d: 'the bags you take when you travel', e: 'How much luggage do you have?', ru: 'багаж' },
       { w: 'book', p: 'verb', d: 'to arrange a hotel room or ticket before you go', e: 'We booked a hotel near the sea.', ru: 'бронировать' },
       { w: 'abroad', p: 'adverb', d: 'in or to another country', e: 'Have you ever been abroad?', ru: 'за границей' },
-      { w: 'sightseeing', p: 'noun', d: 'visiting famous places as a tourist', e: 'We did some sightseeing in Almaty.', ru: 'осмотр достопримечательностей' },
+      { w: 'sightseeing', p: 'noun', d: 'visiting famous places as a tourist', e: 'We did some sightseeing in Edinburgh.', ru: 'осмотр достопримечательностей' },
       { w: 'delay', p: 'noun', d: 'when something happens later than planned', e: 'There was a two-hour delay.', ru: 'задержка' },
-      { w: 'journey', p: 'noun', d: 'travelling from one place to another', e: 'The journey to Astana takes ten hours.', ru: 'поездка' }
+      { w: 'journey', p: 'noun', d: 'travelling from one place to another', e: 'The journey to London takes ten hours.', ru: 'поездка' }
     ]},
     { id: 'g', type: 'grammar', title: 'Past simple: regular and irregular verbs',
       rule: '<p>Use the <b>past simple</b> for finished actions in the past: <i>yesterday, last week, in 2020, two days ago</i>.</p><table><tr><td>regular</td><td>visit → visit<b>ed</b> · stop → stop<b>ped</b> · study → stud<b>ied</b></td></tr><tr><td>irregular</td><td>go → <b>went</b> · see → <b>saw</b> · buy → <b>bought</b> · take → <b>took</b></td></tr><tr><td>negative</td><td>We <b>didn\'t</b> stay long. (didn\'t + base verb)</td></tr><tr><td>question</td><td><b>Did</b> you enjoy it?</td></tr></table>',
       ex: [
-        { t: 'gap', q: 'Last summer we ___ (go) to Burabay.', a: ['went'] },
+        { t: 'gap', q: 'Last summer we ___ (go) to Rome.', a: ['went'] },
         { t: 'gap', q: 'I ___ (book) the tickets two weeks ago.', a: ['booked'] },
         { t: 'gap', q: 'She ___ (not / take) much luggage.', a: ["didn't take", 'did not take'] },
         { t: 'mc', q: '___ you see the mountains?', o: ['Do', 'Did', 'Were'], a: 1 },
@@ -104,7 +104,7 @@ IFX.course({
         { t: 'order', a: 'We didn\'t have time for sightseeing.' }
       ]},
     { id: 'r', type: 'reading', title: 'A trip that went wrong — and right', photo: 'w66RJBGihks', alt: 'A traveller with a suitcase on a train platform',
-      text: 'Last March, Timur and his friend Asel decided to travel to Almaty for a long weekend. They booked their train tickets online and found a cheap hotel near the mountains.\n\nOn Friday evening they arrived at the station with their luggage, but there was a problem: a four-hour delay. "We were tired and a bit angry," Timur remembers. "But then we met a family from Shymkent on the platform. They had a big bag of food and they shared it with us!"\n\nThe journey took almost a whole day, so they had only two days for sightseeing. They went up to Shymbulak, walked around the city centre and tried a lot of new food. "We didn\'t see everything," says Asel, "but it was a great trip. Next time we\'ll fly!"',
+      text: 'Last March, Kenji and his friend Yuki decided to travel to Edinburgh for a long weekend. They booked their train tickets online and found a cheap hotel near the mountains.\n\nOn Friday evening they arrived at the station with their luggage, but there was a problem: a four-hour delay. "We were tired and a bit angry," Kenji remembers. "But then we met a family from Bristol on the platform. They had a big bag of food and they shared it with us!"\n\nThe journey took almost a whole day, so they had only two days for sightseeing. They went up to Shymbulak, walked around the city centre and tried a lot of new food. "We didn\'t see everything," says Yuki, "but it was a great trip. Next time we\'ll fly!"',
       ex: [
         { t: 'mc', q: 'How did they book the tickets?', o: ['at the station', 'online', 'by phone'], a: 1 },
         { t: 'mc', q: 'What was the problem at the station?', o: ['They lost their luggage.', 'The train was late.', 'There were no tickets.'], a: 1 },

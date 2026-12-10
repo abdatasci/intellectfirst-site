@@ -205,9 +205,10 @@
   /** Play a listening script: each line in the speaker's voice (woman / man), one after another. */
   function playScript(lines, onLine, onDone) {
     try { speechSynthesis.cancel(); } catch (e) {}
+    if (lines.length > 1 && window.IFVoice && IFVoice.cast && !lines.some(function (x) { return x.v; })) IFVoice.cast(lines);   // multi-cast: each speaker their own voice
     lines.forEach(function (x, i) {
       try {
-        var u = new SpeechSynthesisUtterance(x.t); u.lang = langOf(x.t); u.rate = .95; u.ifVoice = x.g === 'm' ? 'male' : 'female';
+        var u = new SpeechSynthesisUtterance(x.t); u.lang = langOf(x.t); u.rate = .95; u.ifVoice = x.v || (x.g === 'm' ? 'male' : 'female'); if (x.a) u.ifAccent = x.a;
         u.onstart = function () { onLine && onLine(x); };
         if (i === lines.length - 1) u.onend = function () { onLine && onLine(null); onDone && onDone(); };
         speechSynthesis.speak(u);
@@ -1258,7 +1259,7 @@
       // subtitles, a timeline, play/pause, replay and full screen. Each speaker gets a presenter (by voice).
       var sp = {}, names = []; L.l.script.forEach(function (x) { if (!sp[x.s]) { sp[x.s] = x.g; names.push(x.s); } });
       var cast = names.slice(0, 3), botOf = function (n) { var k = cast.indexOf(n); if (k >= 0) return k; var same = cast.filter(function (c) { return sp[c] === sp[n]; })[0]; return same ? cast.indexOf(same) : 0; };
-      var lines = L.l.script, V = L.v = { i: 0, on: false, cc: true, done: false, tok: 0 };
+      var lines = L.l.script; if (window.IFVoice && IFVoice.cast) IFVoice.cast(lines); var V = L.v = { i: 0, on: false, cc: true, done: false, tok: 0 };
       var skyline = '<svg class="vsky" viewBox="0 0 800 200" preserveAspectRatio="none" aria-hidden="true">' + [[0, 120, 60], [55, 70, 40], [100, 100, 70], [175, 40, 35], [215, 90, 60], [280, 60, 45], [330, 20, 30], [365, 80, 70], [440, 50, 40], [485, 110, 55], [545, 30, 45], [595, 85, 60], [660, 55, 40], [705, 100, 95]].map(function (b) { var w = '', x0 = b[0], top = b[1], wd = b[2]; for (var yy = top + 10; yy < 190; yy += 14) for (var xx = x0 + 6; xx < x0 + wd - 6; xx += 10) if ((xx * 7 + yy * 3) % 5 < 2) w += '<rect x="' + xx + '" y="' + yy + '" width="3" height="5" class="w' + ((xx + yy) % 3) + '"/>'; return '<rect x="' + x0 + '" y="' + top + '" width="' + wd + '" height="' + (200 - top) + '" class="b"/>' + w; }).join('') + '</svg>';
       v.innerHTML = '<div class="player">' + pTop() + '<article class="listen-v"><div class="lv-head"><span class="lv-ep">🎬 ' + (L.c.lang ? 'IF LINGO' : 'IF ENGLISH') + ' · LISTENING</span><h3>' + esc(L.l.title) + '</h3><p>' + esc(L.l.intro || '') + '</p></div>' +
         '<div class="vplayer" id="vp"><div class="vscene"><div class="vbg"></div>' + skyline + '<div class="vring"></div><div class="vgrid"></div>' +
@@ -1564,7 +1565,7 @@
         grp('🧠 Mind Lab', 'Daily mind training that uses every skill: words, grammar, memory and logic.', gl(['mind-lab', 'mind-lab-kids'])) +
         grp('⚔️ Play online', 'See who is online and challenge them: Chess, Connect Four, a Word Duel, or any IF Live game (Treasure Hunt, Cyber Heist, Kart Quest, Tug of War, Boss Battle and more), 1 vs 1 or up to 8 players.', gl(['arena'])) +
         grp('👥 Play together', 'For the class or a group of friends: one screen or everyone on their phones.', gl(['live', 'mafia-live', 'mystery-live'])) +
-        grp('♟️ Board games', 'Card and board games for the class or friends on one screen: Alias, Taboo, Spyfall, Alibi and chess.', gl(['alias', 'taboo', 'spyfall', 'alibi', 'chess-lessons', 'chess'])) +
+        grp('♟️ Board games', 'Card and board games for the class or friends on one screen: Word Tiles (like Scrabble), the business games City Tycoon (like Monopoly) and Money Map (like Cashflow), Alias, Taboo, Spyfall, Alibi and chess.', gl(['word-tiles', 'city-tycoon', 'money-map', 'alias', 'taboo', 'spyfall', 'alibi', 'chess-lessons', 'chess'])) +
         grp('🏁 Adventure and racing', 'Play alone at your own level.', adv, adv.map(function (x) { return levelRow(x.id, x.id, true, kidsOK); }).join(''));
       return;
     }

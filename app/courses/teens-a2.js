@@ -20,7 +20,7 @@ hang out | phrasal verb | to spend free time with friends | We hang out in the p
 chill | verb | to relax | On Sundays I just chill at home. | отдыхать, расслабляться
 draw | verb | to make a picture with a pencil or pen | She draws cartoons in her notebook. | рисовать
 collect | verb | to get and keep things of one type | My brother collects football cards. | коллекционировать
-funny | adjective | making people laugh | Daniyar is really funny. | смешной
+funny | adjective | making people laugh | Omar is really funny. | смешной
 shy | adjective | nervous about talking to new people | I'm a bit shy in a new class. | застенчивый
 friendly | adjective | kind and nice to other people | Our new classmate is very friendly. | дружелюбный
 lazy | adjective | not wanting to work or do things | I'm lazy in the morning! | ленивый
@@ -30,12 +30,12 @@ talent | noun | something you can do very well | Her talent is singing. | тал
          K.mc('I love ___ video games with my cousins.', ['play', 'plays', 'playing'], 2),
          K.gap('He ___ (not / like) getting up early.', "doesn't like", 'does not like'),
          K.mc('___ your friends hang out at the mall?', ['Do', 'Does', 'Are'], 0),
-         K.gap('Aruzhan enjoys ___ (draw) anime characters.', 'drawing'),
+         K.gap('Priya enjoys ___ (draw) anime characters.', 'drawing'),
          K.ord('We hate doing homework on Sundays.')]],
-      r: ['Meet Timur', "Hi! I'm Timur and I'm fourteen. I live in Kostanay with my mum, my dad and my little sister, Aya. I'm in Year 8.\n\nI'm really into football and video games. I play football with my friends three times a week, and at the weekend we hang out in the park or at the mall. I also collect football cards — I've got more than 300!\n\nMy friends say I'm funny and friendly, but I'm a bit shy with new people. I love listening to music, but I hate cleaning my room. My mum says I'm lazy. Maybe she's right!\n\nMy secret talent? I can draw really well. I draw cartoons of my teachers… but I don't show them!",
-        [K.mc('How old is Timur?', ['twelve', 'fourteen', 'fifteen'], 1),
+      r: ['Meet Kenji', "Hi! I'm Kenji and I'm fourteen. I live in Manchester with my mum, my dad and my little sister, Aya. I'm in Year 8.\n\nI'm really into football and video games. I play football with my friends three times a week, and at the weekend we hang out in the park or at the mall. I also collect football cards — I've got more than 300!\n\nMy friends say I'm funny and friendly, but I'm a bit shy with new people. I love listening to music, but I hate cleaning my room. My mum says I'm lazy. Maybe she's right!\n\nMy secret talent? I can draw really well. I draw cartoons of my teachers… but I don't show them!",
+        [K.mc('How old is Kenji?', ['twelve', 'fourteen', 'fifteen'], 1),
          K.mc('How often does he play football?', ['every day', 'three times a week', 'at the weekend only'], 1),
-         K.tf('Timur collects football cards.', true),
+         K.tf('Kenji collects football cards.', true),
          K.tf('He is shy with his friends.', false),
          K.mc('What is his secret talent?', ['singing', 'drawing', 'dancing'], 1)]] },
 
@@ -51,7 +51,7 @@ homework | noun | school work you do at home | I do my homework after dinner. | 
 exam | noun | an important test | We have a maths exam on Friday. | экзамен
 pass | verb | to get a good enough mark in a test | I hope I pass the exam! | сдать (экзамен)
 fail | verb | to not pass a test | Don't worry if you fail — try again. | провалить
-be good at | phrase | to do something well | Asel is good at chemistry. | хорошо получаться, быть сильным в
+be good at | phrase | to do something well | Yuki is good at chemistry. | хорошо получаться, быть сильным в
 rule | noun | something you must or mustn't do | There is a rule: no phones in class. | правило`],
       g: ['can / can\'t · have to / don\'t have to', "<table><tr><td><b>can</b></td><td>it is OK, it is allowed: We <b>can</b> use a dictionary.</td></tr><tr><td><b>can't</b></td><td>it is not allowed: You <b>can't</b> eat in class.</td></tr><tr><td><b>have to / has to</b></td><td>it is necessary: I <b>have to</b> wear a uniform. She <b>has to</b> get up at 7.</td></tr><tr><td><b>don't have to</b></td><td>it is not necessary (but you can): We <b>don't have to</b> go to school on Sunday.</td></tr></table><p class=\"ex\">Question: <b>Do</b> you <b>have to</b> …? · <b>Can</b> we …?</p>",
         [K.mc('We ___ wear a uniform. It\'s a school rule.', ['can', 'have to', "don't have to"], 1),
@@ -60,9 +60,9 @@ rule | noun | something you must or mustn't do | There is a rule: no phones in c
          K.mc('It\'s Saturday! I ___ get up early.', ["don't have to", 'have to', "can't"], 0),
          K.mc('___ we leave early today, please?', ['Have', 'Can', 'Do'], 1),
          K.ord('Do you have to wear a uniform?')]],
-      r: ['Two schools, two worlds', "Madi lives in Kostanay and Lily lives in London. Both are thirteen, but their school days are very different.\n\nMadi starts school at eight o'clock. He has to wear a uniform — a white shirt and dark trousers. He studies fifteen subjects, and he has a lot of homework. He can't use his phone in lessons, but he can use it at break.\n\nLily starts at nine and finishes at half past three. She also has to wear a uniform, with a school tie! At lunchtime, students eat together in the school canteen. Lily doesn't have to take exams this year, but she has to do a big science project.\n\nWhat do they both love? Friday afternoons — sport and clubs!",
-        [K.mc('What time does Madi start school?', ['at seven', 'at eight', 'at nine'], 1),
-         K.tf('Madi can use his phone at break.', true),
+      r: ['Two schools, two worlds', "Leo lives in Manchester and Lily lives in London. Both are thirteen, but their school days are very different.\n\nLeo starts school at eight o'clock. He has to wear a uniform — a white shirt and dark trousers. He studies fifteen subjects, and he has a lot of homework. He can't use his phone in lessons, but he can use it at break.\n\nLily starts at nine and finishes at half past three. She also has to wear a uniform, with a school tie! At lunchtime, students eat together in the school canteen. Lily doesn't have to take exams this year, but she has to do a big science project.\n\nWhat do they both love? Friday afternoons — sport and clubs!",
+        [K.mc('What time does Leo start school?', ['at seven', 'at eight', 'at nine'], 1),
+         K.tf('Leo can use his phone at break.', true),
          K.tf('Lily doesn\'t have to wear a uniform.', false),
          K.mc('What does Lily have to do this year?', ['take exams', 'a science project', 'learn Russian'], 1),
          K.mc('What do they both love?', ['Monday mornings', 'exams', 'Friday afternoons'], 2)]] },
@@ -102,7 +102,7 @@ addicted | adjective | not able to stop doing something | I think I'm addicted t
 go out | phrasal verb | to leave home to do something fun | We went out for pizza on Saturday. | выходить (куда-то развлечься)
 stay in | phrasal verb | to stay at home | It was cold, so I stayed in. | оставаться дома
 sleepover | noun | a night when friends sleep at your house | I had a sleepover for my birthday. | ночёвка у друга
-concert | noun | a music show | We went to a concert in Astana. | концерт
+concert | noun | a music show | We went to a concert in London. | концерт
 lose | verb | to not be able to find something | I lost my keys at the cinema. | терять
 win | verb | to be first in a game or competition | Our team won 3–1! | выигрывать
 bored | adjective | not interested; with nothing to do | I was bored on Sunday. | скучающий
@@ -116,23 +116,23 @@ last | adjective | the one before now: last night, last week | Last night I went
          K.mc('___ you go to the concert?', ['Do', 'Did', 'Were'], 1),
          K.gap('She ___ (lose) her phone on the bus.', 'lost'),
          K.ord('What did you do last weekend?')]],
-      r: ['The worst (and best) Saturday', "Last Saturday was a crazy day. In the morning I woke up late and I missed my bus to football practice. My coach wasn't happy!\n\nIn the afternoon I went to the mall with my friends Ali and Sanzhar. We wanted to see a new film, but we lost the tickets. We looked everywhere — in our pockets, in our bags, under the chairs… nothing! I was so bored and angry.\n\nBut then something amazing happened. A man came to us and said, “Are these yours?” He had our tickets! He found them near the café.\n\nWe saw the film, and it was brilliant. After that we had a sleepover at Ali's house and played games until two o'clock. Crazy day — but a happy ending!",
+      r: ['The worst (and best) Saturday', "Last Saturday was a crazy day. In the morning I woke up late and I missed my bus to football practice. My coach wasn't happy!\n\nIn the afternoon I went to the mall with my friends Ali and Rafael. We wanted to see a new film, but we lost the tickets. We looked everywhere — in our pockets, in our bags, under the chairs… nothing! I was so bored and angry.\n\nBut then something amazing happened. A man came to us and said, “Are these yours?” He had our tickets! He found them near the café.\n\nWe saw the film, and it was brilliant. After that we had a sleepover at Ali's house and played games until two o'clock. Crazy day — but a happy ending!",
         [K.mc('Why did the writer miss the bus?', ['he lost his ticket', 'he woke up late', 'he was ill'], 1),
          K.tf('The boys lost their cinema tickets.', true),
          K.mc('Where did the man find the tickets?', ['near the café', 'under the chairs', 'in a bag'], 0),
          K.tf('The film was boring.', false),
-         K.mc('Where did they have a sleepover?', ["at Sanzhar's house", "at Ali's house", "at the writer's house"], 1)]] },
+         K.mc('Where did they have a sleepover?', ["at Rafael's house", "at Ali's house", "at the writer's house"], 1)]] },
 
-    { id: 'u5', t: 'Food and friends', topic: 'Food and eating out', wu: 'Pizza or plov? Burgers or baursaks? Choose and say why.',
+    { id: 'u5', t: 'Food and friends', topic: 'Food and eating out', wu: 'Pizza or pasta? Burgers or sushi? Choose and say why.',
       sp: ['What did you have for breakfast today?', 'What food can you cook?', 'Describe your favourite café or restaurant.', 'Is there any food you never eat?'],
-      task: 'Plan a party menu for 10 friends with a budget of 20,000 tenge. Write a shopping list with some / any / how much / how many.',
+      task: 'Plan a party menu for 10 friends with a budget of 100 euros. Write a shopping list with some / any / how much / how many.',
       v: ['Food and drink', `
 snack | noun | a small amount of food between meals | I have a snack after school. | перекус
 meal | noun | breakfast, lunch or dinner | Dinner is my favourite meal. | приём пищи
 healthy | adjective | good for your body | Fruit is a healthy snack. | полезный, здоровый
 junk food | noun | food that is not healthy, like chips and burgers | I try not to eat junk food. | вредная еда, фастфуд
 spicy | adjective | with a hot taste, like chilli | I love spicy noodles. | острый
-delicious | adjective | very, very tasty | Grandma's baursaks are delicious! | очень вкусный
+delicious | adjective | very, very tasty | Grandma's apple pie is delicious! | очень вкусный
 order | verb | to ask for food in a café | Can we order now, please? | заказывать
 bill | noun | a paper that shows how much you must pay | Can we have the bill, please? | счёт
 recipe | noun | instructions for cooking something | Can you send me the recipe? | рецепт
@@ -144,12 +144,12 @@ vegetarian | noun / adjective | (a person who) doesn't eat meat | My friend Lina
          K.mc('How ___ money have you got?', ['many', 'much', 'some'], 1),
          K.mc('We haven\'t got ___ crisps. Let\'s buy some.', ['some', 'any', 'many'], 1),
          K.ord('Would you like some juice?')]],
-      r: ['The Friday food challenge', "Every Friday, Kamila and her friends have a food challenge. They meet at a different café and everyone orders something new.\n\nLast Friday they went to a Korean café. Kamila ordered spicy ramen. “It was delicious, but very, very spicy!” she says. “I needed a lot of water.” Her friend Lina is vegetarian, so she had kimbap with vegetables. Erasyl ordered three different snacks — and he didn't share any!\n\nThe challenge has a rule: you can't order junk food. “We want to try healthy food from other countries,” says Kamila. At the end, they look at the bill and everyone pays the same. How much do they spend? “About 3,000 tenge each. Not much for a trip around the world!”",
+      r: ['The Friday food challenge', "Every Friday, Kamila and her friends have a food challenge. They meet at a different café and everyone orders something new.\n\nLast Friday they went to a Korean café. Kamila ordered spicy ramen. “It was delicious, but very, very spicy!” she says. “I needed a lot of water.” Her friend Lina is vegetarian, so she had kimbap with vegetables. Arjun ordered three different snacks — and he didn't share any!\n\nThe challenge has a rule: you can't order junk food. “We want to try healthy food from other countries,” says Kamila. At the end, they look at the bill and everyone pays the same. How much do they spend? “About ten euros each. Not much for a trip around the world!”",
         [K.mc('When do the friends have their food challenge?', ['every Monday', 'every Friday', 'every month'], 1),
          K.mc('What did Kamila order?', ['kimbap', 'spicy ramen', 'snacks'], 1),
          K.tf('Lina doesn\'t eat meat.', true),
-         K.tf('Erasyl shared his snacks.', false),
-         K.mc('How much does each person usually spend?', ['about 1,000 tenge', 'about 3,000 tenge', 'about 30,000 tenge'], 1)]] },
+         K.tf('Arjun shared his snacks.', false),
+         K.mc('How much does each person usually spend?', ['about three euros', 'about ten euros', 'about a hundred euros'], 1)]] },
 
     { id: 'u6', t: 'Faster, higher, stronger', topic: 'Sport and challenges', wu: 'What is the most exciting sport to watch? Why?',
       sp: ['Which is harder: football or basketball? Why?', 'Who is the best sportsperson in the world?', 'What is the most difficult thing you can do?', 'Compare two sports you know.'],
@@ -172,8 +172,8 @@ dangerous | adjective | that can hurt you | Mountain climbing is dangerous. | о
          K.mc('Yesterday was the ___ day of my life. I lost everything!', ['bad', 'worse', 'worst'], 2),
          K.gap('Is boxing ___ (dangerous) than football?', 'more dangerous'),
          K.ord('She is the strongest girl in our class.')]],
-      r: ['The girl who never stops', "Aisulu is fifteen and she is the youngest member of a running club in Kostanay. Three years ago she couldn't run more than one kilometre. Now she runs ten kilometres every Sunday!\n\n“At first it was the hardest thing in the world,” she says. “My legs hurt and I was always the slowest in the group. But my coach said: practise a little every day.”\n\nNow Aisulu is fitter and stronger than ever. Last year she won a city race for teenagers. Her friends and family were there to cheer. “It was the best day of my life,” she says.\n\nWhat's next? “A half marathon — twenty-one kilometres. It will be longer and more difficult, but I'm ready!”",
-        [K.tf('Aisulu is the oldest member of the club.', false),
+      r: ['The girl who never stops', "Hana is fifteen and she is the youngest member of a running club in Manchester. Three years ago she couldn't run more than one kilometre. Now she runs ten kilometres every Sunday!\n\n“At first it was the hardest thing in the world,” she says. “My legs hurt and I was always the slowest in the group. But my coach said: practise a little every day.”\n\nNow Hana is fitter and stronger than ever. Last year she won a city race for teenagers. Her friends and family were there to cheer. “It was the best day of my life,” she says.\n\nWhat's next? “A half marathon — twenty-one kilometres. It will be longer and more difficult, but I'm ready!”",
+        [K.tf('Hana is the oldest member of the club.', false),
          K.mc('How far does she run every Sunday now?', ['one kilometre', 'ten kilometres', 'twenty-one kilometres'], 1),
          K.mc('What did her coach tell her?', ['stop running', 'practise a little every day', 'run faster'], 1),
          K.tf('She won a race last year.', true),
@@ -189,7 +189,7 @@ programmer | noun | a person who writes computer code | Programmers can work fro
 designer | noun | a person who plans how things look | She's a fashion designer. | дизайнер
 earn | verb | to get money for work | Footballers earn a lot of money. | зарабатывать
 skill | noun | something you learn to do well | Speaking English is a useful skill. | навык
-university | noun | a place where you study after school | My sister is at university in Almaty. | университет
+university | noun | a place where you study after school | My sister is at university in Edinburgh. | университет
 dream | noun / verb | something you really want to happen | My dream is to travel around the world. | мечта, мечтать
 probably | adverb | almost certainly | I'll probably study IT. | вероятно
 abroad | adverb | in another country | I want to study abroad. | за границей`],
@@ -200,18 +200,18 @@ abroad | adverb | in another country | I want to study abroad. | за грани
          K.gap("Don't worry, it ___ (not / rain) tomorrow.", "won't", 'will not'),
          K.gap('What ___ you going to do this weekend?', 'are'),
          K.ord('She is going to be a vet.')]],
-      r: ['Jobs of the future', "What jobs will you and your friends have in 2040? Some of them don't exist today!\n\nExperts say robots will probably do many boring jobs, like checking tickets or packing boxes. But people will still be important. We will need engineers to build robots, programmers to write their code and designers to make them look friendly.\n\nThere will be new jobs too. Maybe you'll be a space tour guide, a drone pilot or a doctor who works online with patients in different countries. And animals will still need vets — robots can't love a sick dog!\n\nWe asked three students about their plans. Nurlan (14) is going to study engineering. Sofia (15) is going to be a game designer. And Arman (13)? “I'm going to be a footballer. I'll earn millions — and buy my mum a house!”",
+      r: ['Jobs of the future', "What jobs will you and your friends have in 2040? Some of them don't exist today!\n\nExperts say robots will probably do many boring jobs, like checking tickets or packing boxes. But people will still be important. We will need engineers to build robots, programmers to write their code and designers to make them look friendly.\n\nThere will be new jobs too. Maybe you'll be a space tour guide, a drone pilot or a doctor who works online with patients in different countries. And animals will still need vets — robots can't love a sick dog!\n\nWe asked three students about their plans. Jin (14) is going to study engineering. Sofia (15) is going to be a game designer. And Diego (13)? “I'm going to be a footballer. I'll earn millions — and buy my mum a house!”",
         [K.mc('What jobs will robots probably do?', ['boring jobs', 'all jobs', 'vet jobs'], 0),
          K.tf('Some jobs of 2040 don\'t exist today.', true),
          K.mc('Which job is NOT in the text?', ['drone pilot', 'space tour guide', 'chef'], 2),
          K.mc('What is Sofia going to be?', ['an engineer', 'a game designer', 'a vet'], 1),
-         K.tf('Arman wants to buy a house for his dad.', false)]] },
+         K.tf('Diego wants to buy a house for his dad.', false)]] },
 
     { id: 'u8', t: 'Adventure time', topic: 'Travel and experiences', wu: 'What is the most beautiful place you have ever seen?',
       sp: ['Have you ever been on a plane?', 'Which countries have you visited?', 'Have you ever tried something really scary?', 'Where would you like to go next? Why?'],
       task: '“Find someone who…” — ask 10 classmates Have you ever…? questions and report the results.',
       v: ['Travel and experiences', `
-trip | noun | a short journey to a place and back | We went on a school trip to Burabay. | поездка
+trip | noun | a short journey to a place and back | We went on a school trip to the mountains. | поездка
 abroad | adverb | in or to another country | Have you ever been abroad? | за границу
 passport | noun | a document you need to travel to other countries | Don't forget your passport! | паспорт
 pack | verb | to put things in a bag for a trip | I always pack my bag the night before. | собирать вещи
@@ -225,11 +225,11 @@ experience | noun | something that happens to you | Camping was a great experien
         [K.mc('Have you ever ___ a camel?', ['ride', 'rode', 'ridden'], 2),
          K.mc('She ___ never been abroad.', ['have', 'has', 'is'], 1),
          K.gap("I've never ___ (eat) Japanese food.", 'eaten'),
-         K.mc('___ you ever seen the Caspian Sea?', ['Did', 'Have', 'Are'], 1),
-         K.mc('I ___ to Almaty last year.', ['went', 'have been', 'have gone'], 0),
+         K.mc('___ you ever seen the Mediterranean Sea?', ['Did', 'Have', 'Are'], 1),
+         K.mc('I ___ to Edinburgh last year.', ['went', 'have been', 'have gone'], 0),
          K.ord('Have you ever been on a plane?')]],
-      r: ['Burabay: a teen travel blog', "Have you ever heard of Burabay? It's a national park in the north of Kazakhstan, and people call it “the Kazakh Switzerland”. I've just come back from a school trip there, and it was the best experience of my life!\n\nWe packed our bags and travelled there by bus. It took five hours. We stayed in small wooden houses near a lake. Every day we explored the forest and climbed the hills. The view from the top of Bolektau mountain was amazing!\n\nThe scariest moment? One night we heard a strange noise near our house. We were so scared… but it was only a big, friendly dog!\n\nI've been to Turkey and Russia, but I've never seen a place like Burabay. Have you ever been there? If not — go!\n\n— Alina, 14",
-        [K.mc('Where is Burabay?', ['in the south of Kazakhstan', 'in the north of Kazakhstan', 'in Switzerland'], 1),
+      r: ['Plitvice: a teen travel blog', "Have you ever heard of Plitvice? It's a national park in the centre of Croatia, and people call it “the land of falling lakes”. I've just come back from a school trip there, and it was the best experience of my life!\n\nWe packed our bags and travelled there by bus. It took five hours. We stayed in small wooden houses near a lake. Every day we explored the forest and climbed the hills. The view from the top of the waterfalls was amazing!\n\nThe scariest moment? One night we heard a strange noise near our house. We were so scared… but it was only a big, friendly dog!\n\nI've been to Turkey and Italy, but I've never seen a place like Plitvice. Have you ever been there? If not — go!\n\n— Alina, 14",
+        [K.mc('Where is Plitvice?', ['in the south of Italy', 'in the centre of Croatia', 'in Switzerland'], 1),
          K.mc('How did they travel there?', ['by plane', 'by train', 'by bus'], 2),
          K.tf('They stayed in a big hotel.', false),
          K.mc('What made the strange noise?', ['a bear', 'a dog', 'their teacher'], 1),
