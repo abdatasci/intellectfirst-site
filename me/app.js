@@ -1571,7 +1571,7 @@
       var inb = function (q) { return q && x >= q[0] && x <= q[0] + q[2] && y >= q[1] && y <= q[1] + q[3]; };   // rs: more buttons for the same track
       return L.filter(function (a) { return inb(a.r) || (a.rs || []).some(inb); })[0] || null;
     }
-    function audPlay(a) {
+    function audPlay(a, silent) {
       var pst = $('#pst'); if (!pst) return;
       if (!AU) { AU = document.createElement('div'); AU.className = 'paud'; pst.appendChild(AU); }
       var src = '/api/school/media/' + esc(a.f) + '?v=' + esc(d.v);
@@ -1579,7 +1579,16 @@
       AU.innerHTML = '<span>' + (a.v ? '🎬 ' : '🎧 ') + esc(audLabel(a)) + '</span>' + (a.v ? '<video controls autoplay playsinline src="' + src + '"></video>' : '<audio controls autoplay src="' + src + '"></audio>') +
         '<button data-qr title="Play on a phone: QR code" aria-label="QR code">▦</button><button data-x aria-label="Close">×</button>';
       AU.hidden = false; AU.dataset.f = a.f;
-      AU.querySelector('[data-x]').onclick = function (ev) { ev.stopPropagation(); AU.querySelector('audio,video').pause(); AU.hidden = true; var q = $('#pst .paud-qr'); if (q) q.remove(); };
+      AU.querySelector('[data-x]').onclick = function (ev) { ev.stopPropagation(); AU.querySelector('audio,video').pause(); AU.hidden = true; var q = $('#pst .paud-qr'); if (q) q.remove(); if (opts.onAudio && !silent) opts.onAudio({ op: 'stop' }); };
+      /* online lesson (director, 10 Dec 2026): the call does not carry this sound, so the teacher's play / pause / seek
+         is sent to the students and their own browser plays the same track in step */
+      var me = AU.querySelector('audio,video');
+      if (opts.onAudio && !silent) {
+        var tell = function (op) { opts.onAudio({ op: op, f: a.f, tr: a.t, l: a.l || '', v: a.v ? 1 : 0, t: me.currentTime, at: Date.now() }); };
+        me.addEventListener('play', function () { tell('play'); }); me.addEventListener('pause', function () { if (!me.ended) tell('pause'); });
+        me.addEventListener('seeked', function () { tell(me.paused ? 'pause' : 'play'); });
+      }
+      return me;
       AU.querySelector('[data-qr]').onclick = function (ev) { ev.stopPropagation(); audQr(); };
       AU.onclick = function (ev) { ev.stopPropagation(); };
     }
@@ -1629,7 +1638,19 @@
       if (pf0 && !opts.noFs) pf0.onclick = function () { fsToggle(st0); };
       cv.onclick = function (e) { var a = audHit(e); if (a) audPlay(a); };   // students can play the slide's audio themselves
       set(n, 0);
-      return { set: set, stop: function () { live = false; }, ink: function (m) { if (ink) ink.apply(m); }, allow: function (on) { if (ink) ink.allow(on); } };
+      // the teacher's audio, played here in step (see onAudio)
+      var audio = function (m) {
+        if (m.op === 'stop') { if (AU && !AU.hidden) { AU.querySelector('audio,video').pause(); AU.hidden = true; } return; }
+        if (!m.f) return;
+        var el = AU && !AU.hidden && AU.dataset.f === m.f ? AU.querySelector('audio,video') : audPlay({ f: m.f, t: m.tr, l: m.l, v: m.v }, true);
+        if (!el) return;
+        var t = (m.t || 0) + (m.op === 'play' ? Math.max(0, Math.min(5, (Date.now() - (m.at || Date.now())) / 1000)) : 0);
+        var go = function () { try { if (Math.abs(el.currentTime - t) > 0.6) el.currentTime = t; } catch (e) {}
+          if (m.op === 'pause') return el.pause();
+          var p = el.play(); if (p && p.catch) p.catch(function () { if (AU.querySelector('.paud-tap')) return; var b = document.createElement('button'); b.className = 'paud-tap'; b.textContent = '🔊 Tap to hear the audio'; b.onclick = function (ev) { ev.stopPropagation(); b.remove(); el.play().catch(function () {}); }; AU.appendChild(b); }); };
+        if (el.readyState >= 1) go(); else el.addEventListener('loadedmetadata', go, { once: true });
+      };
+      return { set: set, stop: function () { live = false; }, ink: function (m) { if (ink) ink.apply(m); }, allow: function (on) { if (ink) ink.allow(on); }, audio: audio };
     }
     $('#pp').onclick = back; $('#pn').onclick = fwd;
     cv.onclick = function (e) { var a = audHit(e); if (a) return audPlay(a); var r = cv.getBoundingClientRect(); if (e.clientX - r.left < r.width / 3) back(); else fwd(); };
@@ -1984,7 +2005,7 @@
       if (R.deck) R.deck.stop();
       R.id = id; $('#rslides').innerHTML = stageHtml(d);
       if (!teach) { var st = $('#rstate'); if (st) st.textContent = d.unit + ' · ' + d.title; }
-      R.deck = await mountDeck(d, key, teach ? { start: n || 1, noFs: true, fsEl: $('#room'), onMove: function (i, x) { lsSet('ifc:pos:' + id, i); publish(i, x); clearTimeout(R.posT); R.posT = setTimeout(function () { api('classroom/pos', { method: 'POST', body: { class: classId, deck: id, n: i } }).catch(function () {}); }, 2500); }, onInk: function (m) { if (R.inkCh) { m.deck = R.id; R.inkCh.publish('ink', m).catch(function () {}); } }, allowed: !!R.allow, onAllow: function (on) { R.allow = on; sendPerm(); toast(on ? 'Students can now draw on the slide' : 'Students can no longer draw'); } }
+      R.deck = await mountDeck(d, key, teach ? { start: n || 1, noFs: true, fsEl: $('#room'), onAudio: function (m) { if (R.ch) { m.deck = R.id; R.ch.publish('aud', m).catch(function () {}); } }, onMove: function (i, x) { lsSet('ifc:pos:' + id, i); publish(i, x); clearTimeout(R.posT); R.posT = setTimeout(function () { api('classroom/pos', { method: 'POST', body: { class: classId, deck: id, n: i } }).catch(function () {}); }, 2500); }, onInk: function (m) { if (R.inkCh) { m.deck = R.id; R.inkCh.publish('ink', m).catch(function () {}); } }, allowed: !!R.allow, onAllow: function (on) { R.allow = on; sendPerm(); toast(on ? 'Students can now draw on the slide' : 'Students can no longer draw'); } }
         : { start: n || 1, follow: true, noFs: true, fsEl: $('#room'), onInk: function (m) { if (R.inkCh && R.allow) { m.deck = R.id; R.inkCh.publish('ink', m).catch(function () {}); } }, onAllowed: function () { toast('Your teacher lets you draw on the slide ✏️'); } });
       if (!teach && R.deck.allow) R.deck.allow(!!R.allow);
       if (teach) audioQR(d);
@@ -2024,6 +2045,7 @@
         // mic lock (5 Dec 2026): a student the teacher muted cannot unmute until the teacher allows it
         if (!teach) R.ch.subscribe('mic', function (m) { var v = m.data || {}; if (ROOM !== R) return; var was = !!R.micLocked; R.micLocked = !!v.all || (v.locks || []).indexOf(R.myPid) >= 0; if (R.applyMic) R.applyMic(was); });
         if (!teach) R.ch.subscribe('end', function (m) { if (ROOM === R && m.data && m.data.at && Date.now() - m.data.at < 20 * 60e3) endedCard('teacher', m.data.at); });
+        if (!teach) R.ch.subscribe('aud', function (m) { var v = m.data || {}; if (ROOM !== R || v.deck !== R.id || !R.deck || !R.deck.audio) return; R.deck.audio(v); });
         if (!teach) R.ch.subscribe('state', function (m) { var v = m.data || {}; if (ROOM !== R || !v.deck) return; if (v.deck !== R.id) open(v.deck, v.n, v.s); else if (R.deck) R.deck.set(v.n, v.s); });
         else R.ch.presence.enter({ teacher: true }).catch(function () {});
       } catch (e) { $('#rsync').textContent = 'Live sync is not available right now — students can still follow on the shared screen.'; }
