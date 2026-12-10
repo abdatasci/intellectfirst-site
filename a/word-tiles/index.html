@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>IF Word Tiles — a crossword tile game</title>
+<meta name="description" content="IF Word Tiles: build crossing English words on a board, like Scrabble. 2–4 players on one screen or play the computer. IF Academy.">
+<meta name="theme-color" content="#0B1930">
+<link rel="icon" href="/brand/favicon-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B1930;--oak:#C8A55B;--oak-l:#E9D7AE;--paper:#F5F1E8;--ink:#0B1930;--soft:#4b5b70;--tile:#F3E3BC;--tile-d:#C9A86A}
+*{box-sizing:border-box}html,body{margin:0}body{font-family:'Source Sans 3',system-ui,sans-serif;background:var(--paper);color:var(--ink);min-height:100vh}
+header{display:flex;align-items:center;gap:12px;padding:10px 16px;background:var(--navy);color:#fff}
+header a{color:#fff;text-decoration:none}header .x{margin-left:auto;font-size:15px;opacity:.85}
+header b{font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:20px}
+.view{max-width:1200px;margin:0 auto;padding:16px}
+h1,h2,h3{font-family:'Source Serif 4',Georgia,serif;font-weight:600;margin:.3em 0}
+.lead{font-size:18px;color:var(--soft)}.mini{font-size:13.5px;color:var(--soft)}
+.setup{max-width:640px;margin:0 auto}
+.card{background:#fff;border:1px solid rgba(11,25,48,.12);border-radius:14px;padding:16px 18px;margin:14px 0}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}.seg button{border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:8px 14px;font:600 15px inherit;font-family:inherit;cursor:pointer}
+.seg button.on{background:var(--navy);color:#fff}
+.field{display:block;width:100%;padding:11px 12px;margin:6px 0;border:1px solid rgba(11,25,48,.25);border-radius:10px;font:16px inherit;font-family:inherit}
+.chk{display:flex;gap:8px;align-items:flex-start;margin:10px 0;font-size:15px}
+.btn{border:0;border-radius:10px;padding:11px 16px;font:700 15px inherit;font-family:inherit;cursor:pointer;background:var(--navy);color:#fff}
+.btn.gold{background:var(--oak);color:var(--navy)}.btn.ghost{background:#fff;color:var(--navy);border:1.5px solid rgba(11,25,48,.3)}
+.btn.big{font-size:18px;padding:14px 22px}.btn.sm{padding:7px 12px;font-size:13.5px}.btn:disabled{opacity:.45;cursor:default}
+.game{display:grid;grid-template-columns:250px 1fr;gap:18px;align-items:start}
+.scores .sc,.card .sc{display:flex;justify-content:space-between;padding:9px 12px;border-radius:10px;background:#fff;border:1px solid rgba(11,25,48,.1);margin-bottom:6px;font-size:17px}
+.sc.on{background:var(--navy);color:#fff}.sc span{font-weight:800}
+.log{background:#fff;border-radius:12px;padding:10px 12px;border:1px solid rgba(11,25,48,.1);font-size:14.5px;max-height:330px;overflow:auto}
+.log h3{font-size:16px}.log div{padding:3px 0;border-bottom:1px dashed rgba(11,25,48,.1)}.log a{color:#1f4f8f;font-weight:700}.pts{color:#2f7a4f;font-weight:800}
+.board{display:grid;grid-template-columns:repeat(15,1fr);gap:2px;background:#a9b6c4;padding:3px;border-radius:10px;width:min(100%,640px,calc(100vh - 230px));aspect-ratio:1;margin:0 auto}
+.sq{position:relative;border:0;padding:0;background:#E9EEF2;border-radius:3px;font-size:clamp(7px,1.3vw,11px);color:rgba(11,25,48,.7);cursor:pointer;display:flex;align-items:center;justify-content:center;aspect-ratio:1}
+.sq em{font-style:normal;font-weight:800}
+.sq.b2l,.b2l{background:#BFE0F2}.sq.b3l,.b3l{background:#5FA8D8;color:#fff}.sq.b2w,.b2w{background:#F3C3C9}.sq.b3w,.b3w{background:#D2485A;color:#fff}.sq.bst{background:#F3C3C9;font-size:clamp(12px,2vw,20px);color:#7a1f2b}
+b.b2l,b.b3l,b.b2w,b.b3w{padding:1px 5px;border-radius:4px}
+.tile{position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:100%;background:linear-gradient(#F8EBCB,var(--tile));border-radius:4px;box-shadow:inset 0 -2px 0 var(--tile-d);font-family:'Source Serif 4',Georgia,serif;font-weight:600;color:var(--navy);font-size:clamp(11px,2.2vw,22px)}
+.tile small{position:absolute;right:2px;bottom:1px;font-family:'Source Sans 3',sans-serif;font-size:.45em;font-weight:700}
+.tile.blank{color:#8a5a12}.sq.mine .tile{background:linear-gradient(#FFF6D9,#F1D27C);box-shadow:0 0 0 2px var(--oak)}.sq.last .tile{box-shadow:inset 0 -2px 0 var(--tile-d),0 0 0 2px #2f7a4f}
+.turn{text-align:center;margin:10px 0;font-size:17px}.turn .ok{color:#2f7a4f;font-weight:700}.turn .no{color:#b13a2e}
+.rack{display:flex;justify-content:center;gap:6px;margin:8px 0}
+.tile.r{width:52px;height:52px;border:0;cursor:pointer;font-size:26px}.tile.r.sel{transform:translateY(-6px);box-shadow:0 0 0 3px var(--navy)}.tile.r.used{opacity:.25}
+.ctrl{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.thinking{text-align:center;font-size:20px;padding:18px}
+.loading{text-align:center;padding:60px;font-size:18px}
+.modal{position:fixed;inset:0;background:rgba(11,25,48,.55);display:flex;align-items:center;justify-content:center;z-index:30;padding:16px}
+.modal[hidden]{display:none}.mbox{background:#fff;border-radius:16px;padding:20px;max-width:460px;width:100%}.mbox .row{display:flex;gap:8px;margin-top:12px}
+.abc{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.abc .tile{height:44px;border:0;cursor:pointer;font-size:20px}
+.mbox .rack .tile.r.sel{background:var(--oak)}
+.toast{position:fixed;left:50%;top:70px;transform:translate(-50%,-20px);opacity:0;background:var(--navy);color:#fff;padding:12px 18px;border-radius:12px;font-weight:700;z-index:40;transition:.25s;pointer-events:none;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}.toast.bad{background:#b13a2e}
+details summary{cursor:pointer;font-weight:700}
+@media(max-width:860px){.game{grid-template-columns:1fr}.side{order:2}.board{width:100%}.tile.r{width:44px;height:48px;font-size:22px}}
+</style>
+</head>
+<body>
+<header><a href="/app/#/games" aria-label="Back to IF App"><b>IF Word Tiles</b></a><a class="x" href="/app/#/games">✕ Close</a></header>
+<main id="view" class="view"></main>
+<div id="modal" class="modal" hidden></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="game.js?v=1"></script>
+</body>
+</html>

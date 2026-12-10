@@ -1564,7 +1564,7 @@
         grp('🧠 Mind Lab', 'Daily mind training that uses every skill: words, grammar, memory and logic.', gl(['mind-lab', 'mind-lab-kids'])) +
         grp('⚔️ Play online', 'See who is online and challenge them: Chess, Connect Four, a Word Duel, or any IF Live game (Treasure Hunt, Cyber Heist, Kart Quest, Tug of War, Boss Battle and more), 1 vs 1 or up to 8 players.', gl(['arena'])) +
         grp('👥 Play together', 'For the class or a group of friends: one screen or everyone on their phones.', gl(['live', 'mafia-live', 'mystery-live'])) +
-        grp('♟️ Board games', 'Card and board games for the class or friends on one screen: Alias, Taboo, Spyfall, Alibi and chess.', gl(['alias', 'taboo', 'spyfall', 'alibi', 'chess-lessons', 'chess'])) +
+        grp('♟️ Board games', 'Card and board games for the class or friends on one screen: Word Tiles (like Scrabble), the business games City Tycoon (like Monopoly) and Money Map (like Cashflow), Alias, Taboo, Spyfall, Alibi and chess.', gl(['word-tiles', 'city-tycoon', 'money-map', 'alias', 'taboo', 'spyfall', 'alibi', 'chess-lessons', 'chess'])) +
         grp('🏁 Adventure and racing', 'Play alone at your own level.', adv, adv.map(function (x) { return levelRow(x.id, x.id, true, kidsOK); }).join(''));
       return;
     }
