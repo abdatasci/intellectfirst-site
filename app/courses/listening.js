@@ -6,30 +6,30 @@
   var f = function (s, t) { return { s: s, g: 'f', t: t }; }, m = function (s, t) { return { s: s, g: 'm', t: t }; };
 
   /* ---------------- General English A1 ---------------- */
-  A('ge-a1', 'u1', { title: 'First day at IF Academy', intro: 'Aliya meets a new student before class.', script: [
-    f('Aliya', "Hi! Are you a new student?"),
+  A('ge-a1', 'u1', { title: 'First day at IF Academy', intro: 'Amira meets a new student before class.', script: [
+    f('Amira', "Hi! Are you a new student?"),
     m('Tom', "Yes, I am. I'm Tom. What's your name?"),
-    f('Aliya', "My name is Aliya. Nice to meet you, Tom. Where are you from?"),
+    f('Amira', "My name is Amira. Nice to meet you, Tom. Where are you from?"),
     m('Tom', "I'm from Manchester, in England. And you?"),
-    f('Aliya', "I'm from Kostanay. I'm a student at the university. Are you a student too?"),
+    f('Amira', "I'm from Cairo. I'm a student at the university. Are you a student too?"),
     m('Tom', "No, I'm not. I'm a teacher. I teach music at a school here."),
-    f('Aliya', "Oh, great! Is your wife here too?"),
-    m('Tom', "No, I'm not married. Oh — the class is starting. See you later, Aliya!")
+    f('Amira', "Oh, great! Is your wife here too?"),
+    m('Tom', "No, I'm not married. Oh — the class is starting. See you later, Amira!")
   ], ex: [
-    { t: 'mc', q: 'Where is Tom from?', o: ['Kostanay', 'Manchester', 'London'], a: 1 },
-    { t: 'tf', q: 'Aliya is a university student.', a: true },
+    { t: 'mc', q: 'Where is Tom from?', o: ['Cairo', 'Manchester', 'London'], a: 1 },
+    { t: 'tf', q: 'Amira is a university student.', a: true },
     { t: 'mc', q: "What is Tom's job?", o: ['student', 'doctor', 'music teacher'], a: 2 },
     { t: 'tf', q: 'Tom is married.', a: false },
     { t: 'gap', q: 'Nice to ___ you, Tom.', a: ['meet'] }
   ]});
   A('ge-a1', 'u2', { title: 'A new flat', intro: 'Dana phones her brother about her new flat.', script: [
-    m('Arman', "Hi, Dana! How is your new flat?"),
+    m('Diego', "Hi, Dana! How is your new flat?"),
     f('Dana', "It's great! It's small, but it's very nice. It's got two bedrooms and a big kitchen."),
-    m('Arman', "Two bedrooms? Who lives with you?"),
-    f('Dana', "My sister, Madina. Her bedroom is next to the kitchen."),
-    m('Arman', "Is it near your work?"),
+    m('Diego', "Two bedrooms? Who lives with you?"),
+    f('Dana', "My sister, Fatima. Her bedroom is next to the kitchen."),
+    m('Diego', "Is it near your work?"),
     f('Dana', "Yes, it's ten minutes on foot. Come and visit on Saturday! Mum and Dad are coming too."),
-    m('Arman', "OK, see you on Saturday!")
+    m('Diego', "OK, see you on Saturday!")
   ], ex: [
     { t: 'mc', q: 'How many bedrooms has the flat got?', o: ['one', 'two', 'three'], a: 1 },
     { t: 'mc', q: 'Who lives with Dana?', o: ['her brother', 'her mother', 'her sister'], a: 2 },
@@ -40,19 +40,19 @@
 
   /* ---------------- General English A2 ---------------- */
   A('ge-a2', 'u1', { title: 'A podcast about routines', intro: 'Two people talk about their daily routine on a radio show.', script: [
-    f('Host', "Welcome back to Morning Kostanay. Today we're talking about routines. Erlan, you're a nurse. What time do you get up?"),
-    m('Erlan', "Very early! I usually get up at half past five, because my shift starts at seven."),
+    f('Host', "Welcome back to Morning Dublin. Today we're talking about routines. Mateo, you're a nurse. What time do you get up?"),
+    m('Mateo', "Very early! I usually get up at half past five, because my shift starts at seven."),
     f('Host', "Do you have breakfast?"),
-    m('Erlan', "Not at home. I have a coffee and a sandwich at the hospital at about ten."),
+    m('Mateo', "Not at home. I have a coffee and a sandwich at the hospital at about ten."),
     f('Host', "And what do you do after work?"),
-    m('Erlan', "I finish at four. Then I go to the gym three times a week, and I always read before bed."),
+    m('Mateo', "I finish at four. Then I go to the gym three times a week, and I always read before bed."),
     f('Host', "That sounds healthy! What time do you go to bed?"),
-    m('Erlan', "Never after ten o'clock.")
+    m('Mateo', "Never after ten o'clock.")
   ], ex: [
-    { t: 'mc', q: 'What time does Erlan get up?', o: ['5:30', '7:00', '10:00'], a: 0 },
+    { t: 'mc', q: 'What time does Mateo get up?', o: ['5:30', '7:00', '10:00'], a: 0 },
     { t: 'mc', q: 'Where does he have breakfast?', o: ['at home', 'at a café', 'at the hospital'], a: 2 },
     { t: 'mc', q: 'How often does he go to the gym?', o: ['every day', 'three times a week', 'at weekends'], a: 1 },
-    { t: 'tf', q: 'Erlan reads before bed.', a: true },
+    { t: 'tf', q: 'Mateo reads before bed.', a: true },
     { t: 'gap', q: 'He never goes to bed after ___ o\'clock.', a: ['ten', '10'] }
   ]});
   A('ge-a2', 'u2', { title: 'Ordering in a café', intro: 'A customer orders at a coffee shop.', script: [
@@ -62,24 +62,24 @@
     f('Customer', "Yes, I'd like a piece of chocolate cake. Oh — have you got any soup?"),
     m('Waiter', "Sorry, we haven't got any soup today. We've got some chicken sandwiches."),
     f('Customer', "No, thanks. Just the cake. How much is that?"),
-    m('Waiter', "That's two thousand four hundred tenge, please."),
+    m('Waiter', "That's seven pounds fifty, please."),
     f('Customer', "Can I pay by card?"),
     m('Waiter', "Yes, of course.")
   ], ex: [
     { t: 'mc', q: 'What does the customer drink?', o: ['tea', 'a cappuccino', 'juice'], a: 1 },
     { t: 'tf', q: 'The café has got soup today.', a: false },
     { t: 'mc', q: 'What does she eat?', o: ['a sandwich', 'soup', 'chocolate cake'], a: 2 },
-    { t: 'mc', q: 'How much does she pay?', o: ['1,400 tenge', '2,400 tenge', '2,800 tenge'], a: 1 },
+    { t: 'mc', q: 'How much does she pay?', o: ['£4.50', '£7.50', '£8.50'], a: 1 },
     { t: 'gap', q: 'Can I pay by ___?', a: ['card'] }
   ]});
   A('ge-a2', 'u3', { title: 'A holiday story', intro: 'Two friends talk about a holiday.', script: [
-    m('Nurlan', "Hi Sara! How was your holiday in Turkey?"),
+    m('Jin', "Hi Sara! How was your holiday in Turkey?"),
     f('Sara', "It was amazing, but the first day was terrible! Our flight was four hours late."),
-    m('Nurlan', "Oh no! What did you do?"),
+    m('Jin', "Oh no! What did you do?"),
     f('Sara', "We waited at the airport and played cards. Then, when we arrived, the hotel didn't have our booking!"),
-    m('Nurlan', "Really? Where did you sleep?"),
+    m('Jin', "Really? Where did you sleep?"),
     f('Sara', "They gave us a room in another hotel — next to the sea! It was much better."),
-    m('Nurlan', "Lucky you! Did you swim every day?"),
+    m('Jin', "Lucky you! Did you swim every day?"),
     f('Sara', "Yes, and we went on a boat trip. I took hundreds of photos.")
   ], ex: [
     { t: 'mc', q: 'Where did Sara go?', o: ['Spain', 'Turkey', 'Egypt'], a: 1 },
@@ -90,20 +90,20 @@
   ]});
 
   /* ---------------- General English B1 ---------------- */
-  A('ge-b1', 'u1', { title: 'A job interview', intro: 'Aigerim has an interview for a job in marketing.', script: [
-    m('Manager', "Thanks for coming in, Aigerim. So, tell me about your experience."),
-    f('Aigerim', "I've worked in marketing for three years. At the moment I'm working for a small IT company in Kostanay."),
+  A('ge-b1', 'u1', { title: 'A job interview', intro: 'Chloe has an interview for a job in marketing.', script: [
+    m('Manager', "Thanks for coming in, Chloe. So, tell me about your experience."),
+    f('Chloe', "I've worked in marketing for three years. At the moment I'm working for a small IT company in Madrid."),
     m('Manager', "Why do you want to leave?"),
-    f('Aigerim', "I enjoy my job, but I'd like more responsibility. I've never managed a team, and I'd love to learn."),
+    f('Chloe', "I enjoy my job, but I'd like more responsibility. I've never managed a team, and I'd love to learn."),
     m('Manager', "This job is remote three days a week. Have you ever worked from home?"),
-    f('Aigerim', "Yes, during the pandemic. I'm very organised, so I don't find it stressful."),
+    f('Chloe', "Yes, during the pandemic. I'm very organised, so I don't find it stressful."),
     m('Manager', "Good. And the salary — is that OK for you?"),
-    f('Aigerim', "Yes, it's fine. When can I expect to hear from you?"),
+    f('Chloe', "Yes, it's fine. When can I expect to hear from you?"),
     m('Manager', "We'll call you by Friday.")
   ], ex: [
-    { t: 'mc', q: 'How long has Aigerim worked in marketing?', o: ['one year', 'three years', 'five years'], a: 1 },
+    { t: 'mc', q: 'How long has Chloe worked in marketing?', o: ['one year', 'three years', 'five years'], a: 1 },
     { t: 'mc', q: 'Why does she want a new job?', o: ['She wants a higher salary.', 'She wants more responsibility.', 'She doesn\'t like her colleagues.'], a: 1 },
-    { t: 'tf', q: 'Aigerim has managed a team before.', a: false },
+    { t: 'tf', q: 'Chloe has managed a team before.', a: false },
     { t: 'mc', q: 'How many days a week is the job remote?', o: ['two', 'three', 'five'], a: 1 },
     { t: 'gap', q: 'We\'ll call you by ___.', a: ['Friday'] }
   ]});
@@ -125,35 +125,35 @@
 
   /* ---------------- General English B2 ---------------- */
   A('ge-b2', 'u1', { title: 'Breaking a habit', intro: 'A radio interview with a sports coach about changing habits.', script: [
-    f('Presenter', "My guest today is coach Ruslan Bekov. Ruslan, why do most New Year's resolutions fail?"),
-    m('Ruslan', "Because people rely on willpower. Willpower is like a battery — by the evening it's empty."),
+    f('Presenter', "My guest today is coach Pierre Bekov. Pierre, why do most New Year's resolutions fail?"),
+    m('Pierre', "Because people rely on willpower. Willpower is like a battery — by the evening it's empty."),
     f('Presenter', "So what should we do instead?"),
-    m('Ruslan', "Make the new habit easy and tiny. If you want to take up running, don't start with ten kilometres. Put your trainers by the door and run for five minutes."),
+    m('Pierre', "Make the new habit easy and tiny. If you want to take up running, don't start with ten kilometres. Put your trainers by the door and run for five minutes."),
     f('Presenter', "And if you want to give something up, like sugar?"),
-    m('Ruslan', "Make it harder to get. I used to keep chocolate in my desk. Now I don't buy it, so I've got used to not having it."),
+    m('Pierre', "Make it harder to get. I used to keep chocolate in my desk. Now I don't buy it, so I've got used to not having it."),
     f('Presenter', "How long does it take?"),
-    m('Ruslan', "Longer than people think — about two months. And missing one day doesn't matter. Just don't miss two.")
+    m('Pierre', "Longer than people think — about two months. And missing one day doesn't matter. Just don't miss two.")
   ], ex: [
-    { t: 'mc', q: 'Why do resolutions fail, according to Ruslan?', o: ['People are lazy.', 'People depend on willpower.', 'The goals are too small.'], a: 1 },
+    { t: 'mc', q: 'Why do resolutions fail, according to Pierre?', o: ['People are lazy.', 'People depend on willpower.', 'The goals are too small.'], a: 1 },
     { t: 'mc', q: 'What does he compare willpower to?', o: ['a muscle', 'a battery', 'a clock'], a: 1 },
     { t: 'tf', q: 'He advises beginners to run ten kilometres.', a: false },
-    { t: 'mc', q: 'How did Ruslan cut down on chocolate?', o: ['He stopped buying it.', 'He ate it only at weekends.', 'He gave it to colleagues.'], a: 0 },
+    { t: 'mc', q: 'How did Pierre cut down on chocolate?', o: ['He stopped buying it.', 'He ate it only at weekends.', 'He gave it to colleagues.'], a: 0 },
     { t: 'gap', q: 'Missing one day doesn\'t matter. Just don\'t miss ___.', a: ['two'] }
   ]});
   A('ge-b2', 'u2', { title: 'Is it fake?', intro: 'Two journalists check a story before it is published.', script: [
-    f('Editor', "Marat, this video of the flood is going viral. Can we use it?"),
-    m('Marat', "Not yet. It's said to be from Kostanay, but I'm not convinced. Look at the cars — they're driving on the left."),
+    f('Editor', "Lukas, this video of the flood is going viral. Can we use it?"),
+    m('Lukas', "Not yet. It's said to be from Vancouver, but I'm not convinced. Look at the cars — they're driving on the left."),
     f('Editor', "Good point. Where did it come from?"),
-    m('Marat', "The source is an anonymous account created two days ago. That's not reliable."),
+    m('Lukas', "The source is an anonymous account created two days ago. That's not reliable."),
     f('Editor', "Did you do a reverse image search?"),
-    m('Marat', "Yes. The same video appeared in 2019 — it's thought to have been filmed in Australia."),
+    m('Lukas', "Yes. The same video appeared in 2019 — it's thought to have been filmed in Australia."),
     f('Editor', "So the headline is completely misleading. Let's write about that instead: how fake videos spread."),
-    m('Marat', "I'll have it ready in an hour.")
+    m('Lukas', "I'll have it ready in an hour.")
   ], ex: [
-    { t: 'mc', q: 'Why does Marat doubt the video first?', o: ['The quality is bad.', 'The cars drive on the left.', 'There is no sound.'], a: 1 },
+    { t: 'mc', q: 'Why does Lukas doubt the video first?', o: ['The quality is bad.', 'The cars drive on the left.', 'There is no sound.'], a: 1 },
     { t: 'tf', q: 'The source is a well-known news agency.', a: false },
-    { t: 'mc', q: 'Where was the video probably filmed?', o: ['Kostanay', 'Australia', 'the UK'], a: 1 },
-    { t: 'mc', q: 'What will they write about?', o: ['the flood in Kostanay', 'how fake videos spread', 'the weather in Australia'], a: 1 },
+    { t: 'mc', q: 'Where was the video probably filmed?', o: ['Vancouver', 'Australia', 'the UK'], a: 1 },
+    { t: 'mc', q: 'What will they write about?', o: ['the flood in Vancouver', 'how fake videos spread', 'the weather in Australia'], a: 1 },
     { t: 'gap', q: 'The video is thought to have been ___ in Australia.', a: ['filmed'] }
   ]});
 
@@ -173,16 +173,16 @@
     { t: 'gap', q: 'Rarely ___ I seen a worksheet change anything.', a: ['have'] }
   ]});
   A('ge-c1', 'u2', { title: 'Will AI take my job?', intro: 'A careers adviser talks to a translator.', script: [
-    f('Asel', "I've been a translator for twelve years, and half my clients now use machine translation. I'm worried my job will be obsolete."),
+    f('Yuki', "I've been a translator for twelve years, and half my clients now use machine translation. I'm worried my job will be obsolete."),
     m('Adviser', "It's a fair worry. But automation tends to replace tasks, not whole professions. Which parts of your work are still in demand?"),
-    f('Asel', "Legal documents, mostly — clients need someone to take responsibility for accuracy."),
+    f('Yuki', "Legal documents, mostly — clients need someone to take responsibility for accuracy."),
     m('Adviser', "Exactly. If you had specialised earlier, you'd probably feel safer now. The good news is it's not too late to upskill."),
-    f('Asel', "You mean a legal qualification?"),
+    f('Yuki', "You mean a legal qualification?"),
     m('Adviser', "Possibly, or training in editing machine output. Many translators now work as post-editors. Those who adapt quickly will have plenty of work.")
   ], ex: [
-    { t: 'mc', q: 'How long has Asel been a translator?', o: ['six years', 'ten years', 'twelve years'], a: 2 },
+    { t: 'mc', q: 'How long has Yuki been a translator?', o: ['six years', 'ten years', 'twelve years'], a: 2 },
     { t: 'mc', q: 'Which work is still in demand for her?', o: ['marketing texts', 'legal documents', 'film subtitles'], a: 1 },
-    { t: 'tf', q: 'The adviser thinks it is too late for Asel to change.', a: false },
+    { t: 'tf', q: 'The adviser thinks it is too late for Yuki to change.', a: false },
     { t: 'mc', q: '"If you had specialised earlier, you\'d probably feel safer now" is…', o: ['a mixed conditional', 'a first conditional', 'reported speech'], a: 0 },
     { t: 'gap', q: 'Many translators now work as post-___.', a: ['editors'] }
   ]});
@@ -202,74 +202,74 @@
     { t: 'gap', q: 'What the novel ___ is any real tension.', a: ['lacks'] }
   ]});
   A('ge-c2', 'u2', { title: 'Growing up with three languages', intro: 'A linguist interviews a trilingual student.', script: [
-    f('Linguist', "You grew up speaking Kazakh, Russian and English. Do you feel like a different person in each?"),
-    m('Daniyar', "Somewhat. Having learnt English through films and online gaming, my English register is quite colloquial — I sometimes sound too informal in emails."),
+    f('Linguist', "You grew up speaking Arabic, French and English. Do you feel like a different person in each?"),
+    m('Omar', "Somewhat. Having learnt English through films and online gaming, my English register is quite colloquial — I sometimes sound too informal in emails."),
     f('Linguist', "And when do you code-switch?"),
-    m('Daniyar', "Constantly with friends — mid-sentence, even. It isn't laziness; some ideas simply have the right connotation in one language and not another."),
+    m('Omar', "Constantly with friends — mid-sentence, even. It isn't laziness; some ideas simply have the right connotation in one language and not another."),
     f('Linguist', "Have you ever felt pressure to drop one of them?"),
-    m('Daniyar', "At school, yes. Not wanting to stand out, I avoided speaking Kazakh for years. It's only recently that I've reclaimed it — my grandmother's vernacular, her idioms. Losing that would have meant losing part of myself.")
+    m('Omar', "At school, yes. Not wanting to stand out, I avoided speaking Arabic for years. It's only recently that I've reclaimed it — my grandmother's vernacular, her idioms. Losing that would have meant losing part of myself.")
   ], ex: [
-    { t: 'mc', q: 'How did Daniyar mainly learn English?', o: ['at university', 'through films and gaming', 'from his grandmother'], a: 1 },
+    { t: 'mc', q: 'How did Omar mainly learn English?', o: ['at university', 'through films and gaming', 'from his grandmother'], a: 1 },
     { t: 'mc', q: 'What problem does he mention with his English?', o: ['It is too formal.', 'It is sometimes too informal for emails.', 'His pronunciation.'], a: 1 },
     { t: 'tf', q: 'He sees code-switching as a sign of laziness.', a: false },
-    { t: 'mc', q: 'Why did he avoid speaking Kazakh at school?', o: ['He had forgotten it.', 'He didn\'t want to stand out.', 'It was not allowed.'], a: 1 },
+    { t: 'mc', q: 'Why did he avoid speaking Arabic at school?', o: ['He had forgotten it.', 'He didn\'t want to stand out.', 'It was not allowed.'], a: 1 },
     { t: 'gap', q: 'It\'s only recently ___ I\'ve reclaimed it.', a: ['that'] }
   ]});
 
   /* ---------------- Business English A2 ---------------- */
   A('be-a2', 'u1', { title: 'A new colleague', intro: 'A manager shows a new employee around the office.', script: [
-    f('Manager', "Welcome to Steppe Foods, Timur. I'm Gulnara, the sales manager."),
-    m('Timur', "Nice to meet you. Thank you."),
+    f('Manager', "Welcome to Harbour Foods, Kenji. I'm Isabel, the sales manager."),
+    m('Kenji', "Nice to meet you. Thank you."),
     f('Manager', "This is the sales department. There are six people in the team. Your desk is next to the window."),
-    m('Timur', "Great. What time do we usually start?"),
-    f('Manager', "At nine. We have a team meeting every Monday at ten. Today we're preparing a big order for a customer in Astana, so everyone is very busy."),
-    m('Timur', "Who do I ask if I have a problem with my computer?"),
+    m('Kenji', "Great. What time do we usually start?"),
+    f('Manager', "At nine. We have a team meeting every Monday at ten. Today we're preparing a big order for a customer in Hamburg, so everyone is very busy."),
+    m('Kenji', "Who do I ask if I have a problem with my computer?"),
     f('Manager', "Ask Bolat in the IT department, on the second floor.")
   ], ex: [
-    { t: 'mc', q: "What is Gulnara's job?", o: ['IT manager', 'sales manager', 'customer'], a: 1 },
+    { t: 'mc', q: "What is Isabel's job?", o: ['IT manager', 'sales manager', 'customer'], a: 1 },
     { t: 'mc', q: 'How many people are in the sales team?', o: ['four', 'six', 'ten'], a: 1 },
     { t: 'mc', q: 'When is the team meeting?', o: ['every day at nine', 'Mondays at ten', 'Fridays at ten'], a: 1 },
-    { t: 'tf', q: 'Today the team is preparing an order for Astana.', a: true },
+    { t: 'tf', q: 'Today the team is preparing an order for Hamburg.', a: true },
     { t: 'gap', q: 'The IT department is on the ___ floor.', a: ['second', '2nd'] }
   ]});
-  A('be-a2', 'u2', { title: 'Taking a phone message', intro: 'A customer calls Steppe Foods.', script: [
-    f('Madina', "Good morning, Steppe Foods, Madina speaking. How can I help?"),
-    m('Mr Wilson', "Hello. Could I speak to Arman Seitkali, please?"),
-    f('Madina', "I'm sorry, he isn't available. He's in a meeting. Would you like to leave a message?"),
+  A('be-a2', 'u2', { title: 'Taking a phone message', intro: 'A customer calls Harbour Foods.', script: [
+    f('Fatima', "Good morning, Harbour Foods, Fatima speaking. How can I help?"),
+    m('Mr Wilson', "Hello. Could I speak to Diego Seitkali, please?"),
+    f('Fatima', "I'm sorry, he isn't available. He's in a meeting. Would you like to leave a message?"),
     m('Mr Wilson', "Yes, please. My name is David Wilson, from Northway Shops."),
-    f('Madina', "Could you spell your surname, please?"),
+    f('Fatima', "Could you spell your surname, please?"),
     m('Mr Wilson', "W-I-L-S-O-N. Could he call me back this afternoon? My number is 8 701 555 3420."),
-    f('Madina', "So that's 8 701 555 3420. I'll give him the message."),
+    f('Fatima', "So that's 8 701 555 3420. I'll give him the message."),
     m('Mr Wilson', "Thank you very much.")
   ], ex: [
-    { t: 'mc', q: 'Why can\'t Arman speak?', o: ['He is on holiday.', 'He is in a meeting.', 'He is ill.'], a: 1 },
-    { t: 'mc', q: 'Which company is Mr Wilson from?', o: ['Steppe Foods', 'Northway Shops', 'Wilson and Co'], a: 1 },
+    { t: 'mc', q: 'Why can\'t Diego speak?', o: ['He is on holiday.', 'He is in a meeting.', 'He is ill.'], a: 1 },
+    { t: 'mc', q: 'Which company is Mr Wilson from?', o: ['Harbour Foods', 'Northway Shops', 'Wilson and Co'], a: 1 },
     { t: 'gap', q: 'The caller\'s surname is ___.', a: ['Wilson'] },
-    { t: 'mc', q: 'When should Arman call back?', o: ['this morning', 'this afternoon', 'tomorrow'], a: 1 },
+    { t: 'mc', q: 'When should Diego call back?', o: ['this morning', 'this afternoon', 'tomorrow'], a: 1 },
     { t: 'gap', q: 'The phone number ends in 555 ___.', a: ['3420'] }
   ]});
 
   /* ---------------- Business English B1 ---------------- */
   A('be-b1', 'u1', { title: 'A project meeting', intro: 'A team plans the opening of a new shop.', script: [
-    f('Chair', "OK, let's start. We've got three items on the agenda: the opening date, the budget and staff. Ruslan, the date?"),
-    m('Ruslan', "The builders say the shop will be ready on 20th March, so I suggest we open on the 25th."),
-    f('Chair', "Does everyone agree? … Good. Next, the budget. Aliya?"),
-    f('Aliya', "We're about ten percent over budget because of the new lights. I'd recommend cutting the advertising, not the lights."),
-    m('Ruslan', "I'm not sure I agree. Without advertising, nobody will know we've opened."),
-    f('Chair', "Let's come back to that on Friday with exact numbers. Finally, staff — we need four people. Ruslan, can you put the job advert online this week?"),
-    m('Ruslan', "Sure, I'll do it tomorrow.")
+    f('Chair', "OK, let's start. We've got three items on the agenda: the opening date, the budget and staff. Pierre, the date?"),
+    m('Pierre', "The builders say the shop will be ready on 20th March, so I suggest we open on the 25th."),
+    f('Chair', "Does everyone agree? … Good. Next, the budget. Amira?"),
+    f('Amira', "We're about ten percent over budget because of the new lights. I'd recommend cutting the advertising, not the lights."),
+    m('Pierre', "I'm not sure I agree. Without advertising, nobody will know we've opened."),
+    f('Chair', "Let's come back to that on Friday with exact numbers. Finally, staff — we need four people. Pierre, can you put the job advert online this week?"),
+    m('Pierre', "Sure, I'll do it tomorrow.")
   ], ex: [
     { t: 'mc', q: 'How many items are on the agenda?', o: ['two', 'three', 'four'], a: 1 },
     { t: 'mc', q: 'When will the shop open?', o: ['20th March', '25th March', '30th March'], a: 1 },
     { t: 'mc', q: 'Why is the project over budget?', o: ['staff costs', 'advertising', 'new lights'], a: 2 },
-    { t: 'tf', q: 'Ruslan agrees with cutting the advertising.', a: false },
+    { t: 'tf', q: 'Pierre agrees with cutting the advertising.', a: false },
     { t: 'gap', q: 'They need ___ new staff.', a: ['four', '4'] }
   ]});
   A('be-b1', 'u2', { title: 'A customer complaint', intro: 'A customer calls about a late delivery.', script: [
     m('Customer', "Hello, I ordered a sofa three weeks ago and it still hasn't arrived. You promised delivery in ten days."),
     f('Agent', "I'm very sorry to hear that, Mr Nurov. Could you give me your order number?"),
     m('Customer', "It's 4-5-8-2-1."),
-    f('Agent', "Thank you. I can see the problem — the sofa was sent to our Almaty warehouse by mistake. I do apologise."),
+    f('Agent', "Thank you. I can see the problem — the sofa was sent to our Rotterdam warehouse by mistake. I do apologise."),
     m('Customer', "So when will I get it?"),
     f('Agent', "It will arrive on Thursday. And to say sorry, we'd like to offer you free delivery and a fifteen percent discount."),
     m('Customer', "Well, that's fair. Thank you for sorting it out.")
@@ -283,17 +283,17 @@
 
   /* ---------------- Business English B2 ---------------- */
   A('be-b2', 'u1', { title: 'Negotiating a supply deal', intro: 'A buyer and a supplier negotiate the price of furniture.', script: [
-    f('Buyer', "Your price of eighty thousand tenge per chair is too high for us. Our bottom line is sixty-five."),
+    f('Buyer', "Your price of eighty euros per chair is too high for us. Our bottom line is sixty-five."),
     m('Supplier', "Sixty-five is below our costs, I'm afraid. But if you ordered two hundred chairs instead of one hundred, we could go down to seventy-two."),
     f('Buyer', "Two hundred is a big commitment. What about seventy, provided that delivery is included?"),
     m('Supplier', "We could include delivery as long as you pay half in advance."),
     f('Buyer', "Half in advance is difficult. Thirty percent?"),
-    m('Supplier', "Forty, and we have a deal — seventy thousand, delivery included, two hundred chairs."),
+    m('Supplier', "Forty, and we have a deal — seventy euros, delivery included, two hundred chairs."),
     f('Buyer', "Agreed. That's a win-win, I think.")
   ], ex: [
-    { t: 'mc', q: "What was the supplier's first price per chair?", o: ['65,000', '72,000', '80,000'], a: 2 },
+    { t: 'mc', q: "What was the supplier's first price per chair?", o: ['€65', '€72', '€80'], a: 2 },
     { t: 'mc', q: 'How many chairs do they finally agree on?', o: ['100', '150', '200'], a: 2 },
-    { t: 'mc', q: 'What is the final price?', o: ['65,000', '70,000', '72,000'], a: 1 },
+    { t: 'mc', q: 'What is the final price?', o: ['€65', '€70', '€72'], a: 1 },
     { t: 'gap', q: 'The buyer pays ___ percent in advance.', a: ['forty', '40'] },
     { t: 'tf', q: 'Delivery is included in the final deal.', a: true }
   ]});
@@ -314,23 +314,23 @@
 
   /* ---------------- Business English C1 ---------------- */
   A('be-c1', 'u1', { title: 'A difficult conversation', intro: 'A director gives feedback to a team leader.', script: [
-    f('Director', "Arman, I wanted to talk about the Astana project. I'm not entirely convinced the team is getting enough space."),
-    m('Arman', "What do you mean?"),
+    f('Director', "Diego, I wanted to talk about the Singapore project. I'm not entirely convinced the team is getting enough space."),
+    m('Diego', "What do you mean?"),
     f('Director', "Two people have mentioned that every decision has to go through you. It might be worth delegating some of that."),
-    m('Arman', "I suppose I do micromanage a little. The client is important, and I don't want mistakes."),
+    m('Diego', "I suppose I do micromanage a little. The client is important, and I don't want mistakes."),
     f('Director', "That's understandable. But wouldn't it be better to agree clear goals and let them take the initiative? You'd still have accountability — just at a different level."),
-    m('Arman', "Fair enough. I'll try giving Dana full responsibility for the next client report."),
+    m('Diego', "Fair enough. I'll try giving Dana full responsibility for the next client report."),
     f('Director', "Good. Let's review how it went in two weeks.")
   ], ex: [
-    { t: 'mc', q: "What is the director's main concern?", o: ['The client is unhappy.', 'Arman controls every decision.', 'The team is too small.'], a: 1 },
-    { t: 'mc', q: 'Why does Arman say he micromanages?', o: ['He doesn\'t trust Dana.', 'The client is important.', 'He is new.'], a: 1 },
+    { t: 'mc', q: "What is the director's main concern?", o: ['The client is unhappy.', 'Diego controls every decision.', 'The team is too small.'], a: 1 },
+    { t: 'mc', q: 'Why does Diego say he micromanages?', o: ['He doesn\'t trust Dana.', 'The client is important.', 'He is new.'], a: 1 },
     { t: 'tf', q: 'The director speaks in a direct, critical way without softening.', a: false },
     { t: 'mc', q: 'What will Dana be responsible for?', o: ['the budget', 'the next client report', 'hiring'], a: 1 },
     { t: 'gap', q: 'They will review it in two ___.', a: ['weeks'] }
   ]});
   A('be-c1', 'u2', { title: 'Board discussion: expansion', intro: 'Two board members discuss entering a new market.', script: [
-    m('CFO', "The Uzbek market is on the verge of opening up. If we move now, by 2028 we'll have built a five percent market share."),
-    f('CEO', "And the risk? We've never operated outside Kazakhstan."),
+    m('CFO', "The Brazilian market is on the verge of opening up. If we move now, by 2028 we'll have built a five percent market share."),
+    f('CEO', "And the risk? We've never operated outside Europe."),
     m('CFO', "That's why I'd propose a partnership with a local distributor rather than an acquisition. We leverage their network and mitigate most of the regulatory risk."),
     f('CEO', "Due diligence on the distributor first, then. And a contingency plan if the currency falls."),
     m('CFO', "Agreed. The report is due to be finished by the end of the month."),
@@ -367,10 +367,10 @@
   ]});
   A('ielts', 'u2', { title: 'Listening Part 3: discussing an essay', intro: 'Two students discuss their essay plan with a tutor.', task: 'IELTS Part 3: choose the correct answer.', script: [
     m('Tutor', "So, your essay question is whether cities should ban cars from their centres. What's your position?"),
-    f('Zarina', "We agree with the ban, mostly. But Tom thinks we should mention the effect on small shops."),
+    f('Layla', "We agree with the ban, mostly. But Tom thinks we should mention the effect on small shops."),
     m('Tom', "Right — because if customers can't drive in, some shops might lose business. That's the strongest counter-argument."),
     m('Tutor', "Good. A balanced essay needs that. Where will you put it?"),
-    f('Zarina', "In the third paragraph, and then we'll answer it with evidence from Oslo, where shop sales actually went up."),
+    f('Layla', "In the third paragraph, and then we'll answer it with evidence from Oslo, where shop sales actually went up."),
     m('Tutor', "Excellent — specific examples like that impress examiners. Just make sure your conclusion clearly repeats your opinion. Many students forget that.")
   ], ex: [
     { t: 'mc', q: "What is the students' opinion?", o: ['They mostly support a ban.', 'They are against a ban.', 'They have no opinion yet.'], a: 0 },

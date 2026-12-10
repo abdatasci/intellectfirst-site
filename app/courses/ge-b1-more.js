@@ -6,22 +6,22 @@
       v: ['Friends and family', `
 get on well with | phrasal verb | to have a friendly relationship with | I get on well with my brother. | ладить с
 fall out with | phrasal verb | to stop being friendly after an argument | She fell out with her best friend. | поссориться с
-rely on | phrasal verb | to trust someone to help you | You can always rely on Asel. | полагаться на
+rely on | phrasal verb | to trust someone to help you | You can always rely on Yuki. | полагаться на
 close | adjective | knowing someone very well and liking them | We've been close friends for years. | близкий
 keep in touch | phrase | to continue to talk or write to someone | Let's keep in touch after the course. | поддерживать связь
 colleague | noun | a person you work with | My colleagues are very friendly. | коллега
 trust | verb / noun | to believe that someone is honest | I trust her completely. | доверять
 apologise | verb | to say you are sorry | He apologised for being late. | извиняться`],
       g: ['Present perfect with for and since', "<p>Use the <b>present perfect</b> for situations that started in the past and continue <b>now</b>.</p><table><tr><td><b>for</b> + a period</td><td>I've known her <b>for</b> ten years / <b>for</b> a long time.</td></tr><tr><td><b>since</b> + a point in time</td><td>We've lived here <b>since</b> 2019 / <b>since</b> I was a child.</td></tr><tr><td>Question</td><td><b>How long have</b> you <b>been</b> friends?</td></tr></table><p>Not: <s>I know her for ten years.</s> · <s>I am here since Monday.</s></p>",
-        [K.mc('I\'ve known Marat ___ 2015.', ['for', 'since', 'from'], 1),
+        [K.mc('I\'ve known Lukas ___ 2015.', ['for', 'since', 'from'], 1),
          K.mc('They\'ve been married ___ twenty years.', ['for', 'since', 'during'], 0),
          K.mc('How long ___ you lived in Kostanay?', ['do', 'have', 'are'], 1),
          K.mc('Choose the correct sentence.', ['I know him since school.', 'I\'ve known him since school.', 'I\'m knowing him since school.'], 1),
          K.gap('She ___ (work) here since March.', 'has worked', "'s worked"),
          K.ord('We have been friends for a long time.')]],
-      r: ['Friends for thirty years', "Gulnara and Svetlana have been best friends since they were six. They met on their first day at school in Kostanay, when Svetlana lent Gulnara a pencil. They have been close ever since.\n\nOf course, they haven't always agreed. When they were teenagers, they fell out for a whole month about a boy! But they apologised, and now they laugh about it. Svetlana moved to Germany fifteen years ago, but they have kept in touch. 'We've talked on the phone every Sunday for fifteen years,' says Gulnara. 'I know I can always rely on her.'",
+      r: ['Friends for thirty years', "Isabel and Svetlana have been best friends since they were six. They met on their first day at school in Kostanay, when Svetlana lent Isabel a pencil. They have been close ever since.\n\nOf course, they haven't always agreed. When they were teenagers, they fell out for a whole month about a boy! But they apologised, and now they laugh about it. Svetlana moved to Germany fifteen years ago, but they have kept in touch. 'We've talked on the phone every Sunday for fifteen years,' says Isabel. 'I know I can always rely on her.'",
         [K.mc('How did the friends meet?', ['at university', 'at school', 'at work'], 1),
-         K.mc('What did Svetlana lend Gulnara?', ['a book', 'a pencil', 'money'], 1),
+         K.mc('What did Svetlana lend Isabel?', ['a book', 'a pencil', 'money'], 1),
          K.tf('They have never had an argument.', false),
          K.mc('Where does Svetlana live now?', ['in Kostanay', 'in Germany', 'in Almaty'], 1),
          K.mc('How often do they talk on the phone?', ['every day', 'every Sunday', 'once a month'], 1)]] },

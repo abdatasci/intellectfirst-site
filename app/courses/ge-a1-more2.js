@@ -13,18 +13,18 @@ help | verb | to do something for someone | Can you help me with my homework? | 
 funny | adjective | making you laugh | My brother is very funny. | смешной
 kind | adjective | nice and friendly to other people | Our teacher is very kind. | добрый`],
       g: ['Object pronouns: me, you, him, her, us, them', "<p>Use <b>object pronouns</b> after a verb or a preposition.</p><table><tr><td>I → <b>me</b></td><td>Call <b>me</b> tonight.</td></tr><tr><td>he → <b>him</b> · she → <b>her</b></td><td>I like <b>him</b>. I sent <b>her</b> a message.</td></tr><tr><td>we → <b>us</b> · they → <b>them</b></td><td>Come with <b>us</b>! I see <b>them</b> every day.</td></tr><tr><td>it → <b>it</b> · you → <b>you</b></td><td>I love <b>it</b>. I can help <b>you</b>.</td></tr></table><p>Not: <s>She helps I.</s> → She helps <b>me</b>.</p>",
-        [K.mc('Marat is my friend. I like ___ a lot.', ['he', 'him', 'his'], 1),
-         K.mc('Aliya and Dana are here. Let\'s go with ___.', ['they', 'their', 'them'], 2),
+        [K.mc('Lukas is my friend. I like ___ a lot.', ['he', 'him', 'his'], 1),
+         K.mc('Amira and Dana are here. Let\'s go with ___.', ['they', 'their', 'them'], 2),
          K.mc('Can you help ___? I\'m lost.', ['me', 'I', 'my'], 0),
          K.mc('My sister is in Astana. I call ___ every Sunday.', ['she', 'her', 'hers'], 1),
          K.gap('We\'re at the park. Come and meet ___!', 'us'),
          K.ord('I send him a message every day.')]],
-      r: ['My best friend', "My name is Aruzhan and I live in Kostanay. My best friend is Dina. We are in the same English class at IF Academy. Dina is very funny and kind. She always helps me with my homework, and I help her with maths.\n\nWe don't live in the same street, but we meet every Saturday. We go to the park or to a café. On weekdays I send her messages and we call each other in the evening.\n\nDina has two brothers. They are very loud, but I like them. Her mum makes great baursaks. I love them!",
-        [K.mc('Where do Aruzhan and Dina study English?', ['at school', 'at IF Academy', 'online'], 1),
-         K.mc('Dina helps Aruzhan with …', ['maths', 'homework', 'cooking'], 1),
+      r: ['My best friend', "My name is Priya and I live in Kostanay. My best friend is Dina. We are in the same English class at IF Academy. Dina is very funny and kind. She always helps me with my homework, and I help her with maths.\n\nWe don't live in the same street, but we meet every Saturday. We go to the park or to a café. On weekdays I send her messages and we call each other in the evening.\n\nDina has two brothers. They are very loud, but I like them. Her mum makes great baursaks. I love them!",
+        [K.mc('Where do Priya and Dina study English?', ['at school', 'at IF Academy', 'online'], 1),
+         K.mc('Dina helps Priya with …', ['maths', 'homework', 'cooking'], 1),
          K.mc('When do they meet?', ['every Saturday', 'every Sunday', 'every day'], 0),
          K.tf('Dina lives in the same street.', false),
-         K.tf('Aruzhan likes Dina\'s brothers.', true)]] },
+         K.tf('Priya likes Dina\'s brothers.', true)]] },
 
     { id: 'u10', t: 'Celebrations', topic: 'Holidays and parties',
       v: ['Special days', `
@@ -67,11 +67,11 @@ healthy | adjective | good for your body | Fruit is healthy. | полезный,
          K.mc('I\'ve got a headache. ___ I take some medicine?', ['Do', 'Should', 'Am'], 1),
          K.gap('You ___ (not) play football today. You\'re ill.', "shouldn't", 'should not'),
          K.ord('You should go to bed early.')]],
-      r: ['Ask Dr Aigerim', "Every week, Dr Aigerim answers your questions.\n\nDear Dr Aigerim, I'm a student and I often have headaches in the evening. I study for six hours every day on my computer. What should I do? — Timur, 19\n\nDear Timur, Don't sit at your computer for six hours! Stop every hour and walk for five minutes. You should drink more water — two litres a day. Go outside in the afternoon and get some fresh air. And don't use your phone in bed. You should sleep for eight hours. If the headaches don't stop, you should see a doctor. Good luck with your studies! — Dr Aigerim",
-        [K.mc('When does Timur have headaches?', ['in the morning', 'in the evening', 'at night'], 1),
+      r: ['Ask Dr Chloe', "Every week, Dr Chloe answers your questions.\n\nDear Dr Chloe, I'm a student and I often have headaches in the evening. I study for six hours every day on my computer. What should I do? — Kenji, 19\n\nDear Kenji, Don't sit at your computer for six hours! Stop every hour and walk for five minutes. You should drink more water — two litres a day. Go outside in the afternoon and get some fresh air. And don't use your phone in bed. You should sleep for eight hours. If the headaches don't stop, you should see a doctor. Good luck with your studies! — Dr Chloe",
+        [K.mc('When does Kenji have headaches?', ['in the morning', 'in the evening', 'at night'], 1),
          K.mc('How many hours does he study on his computer?', ['four', 'six', 'eight'], 1),
          K.mc('How much water should he drink?', ['one litre', 'two litres', 'three litres'], 1),
-         K.tf('Dr Aigerim says he should use his phone in bed.', false),
+         K.tf('Dr Chloe says he should use his phone in bed.', false),
          K.tf('He should stop every hour and walk.', true)]] },
 
     { id: 'u12', t: 'Next summer', topic: 'Plans',
@@ -98,30 +98,30 @@ relax | verb | to rest and enjoy yourself | I want to relax on the beach. | ра
          K.tf('Mum is going to fish every morning.', false),
          K.tf('The writer is going to pack next week.', true)]] }
   ]);
-  IFX.listening('ge-a1', 'u9', { title: 'A message from Dana', intro: 'Aruzhan calls her friend Dana.', script: [
-    f('Aruzhan', 'Hi Dana! Did you get my message?'), f('Dana', 'Yes, I did. Do you want to meet tomorrow?'),
-    f('Aruzhan', 'Yes! Can we meet at the café at five?'), f('Dana', 'OK. Can my brother come with us? He wants to see you.'),
-    f('Aruzhan', 'Of course! I like him. He\'s really funny.'), f('Dana', 'Great. See you tomorrow!')], ex: [
+  IFX.listening('ge-a1', 'u9', { title: 'A message from Dana', intro: 'Priya calls her friend Dana.', script: [
+    f('Priya', 'Hi Dana! Did you get my message?'), f('Dana', 'Yes, I did. Do you want to meet tomorrow?'),
+    f('Priya', 'Yes! Can we meet at the café at five?'), f('Dana', 'OK. Can my brother come with us? He wants to see you.'),
+    f('Priya', 'Of course! I like him. He\'s really funny.'), f('Dana', 'Great. See you tomorrow!')], ex: [
     K.mc('When do they want to meet?', ['today', 'tomorrow', 'on Sunday'], 1), K.mc('Where do they meet?', ['at the park', 'at the café', 'at school'], 1),
     K.mc('What time?', ['four o\'clock', 'five o\'clock', 'six o\'clock'], 1), K.mc('Who is going to come with Dana?', ['her sister', 'her brother', 'her mum'], 1)] });
-  IFX.listening('ge-a1', 'u10', { title: 'A birthday invitation', intro: 'Marat invites Aliya to his birthday party.', script: [
-    m('Marat', 'Aliya, it\'s my birthday on Saturday. Would you like to come to my party?'), f('Aliya', 'I\'d love to! What time?'),
-    m('Marat', 'At seven o\'clock, at my flat. My mum is going to make a big cake.'), f('Aliya', 'Lovely! Would you like a book for a present?'),
-    m('Marat', 'Oh, you don\'t need to bring a present! But I want to play games, so bring your guitar!'), f('Aliya', 'OK, see you on Saturday!')], ex: [
-    K.mc('When is the party?', ['on Friday', 'on Saturday', 'on Sunday'], 1), K.mc('Where is the party?', ['at a café', 'at Marat\'s flat', 'at school'], 1),
-    K.mc('Who is going to make the cake?', ['Marat', 'Aliya', 'Marat\'s mum'], 2), K.mc('What should Aliya bring?', ['a book', 'her guitar', 'a cake'], 1)] });
-  IFX.listening('ge-a1', 'u11', { title: 'At the doctor\'s', intro: 'Timur is at the doctor\'s.', script: [
-    f('Doctor', 'Good morning. What\'s the matter?'), m('Timur', 'I\'ve got a headache and a bad cold.'),
-    f('Doctor', 'Let me see. You\'ve got a temperature too. You should stay in bed for two days.'), m('Timur', 'Should I take some medicine?'),
-    f('Doctor', 'Yes. Take this medicine three times a day, after food. And drink a lot of water.'), m('Timur', 'Can I go to the gym?'),
+  IFX.listening('ge-a1', 'u10', { title: 'A birthday invitation', intro: 'Lukas invites Amira to his birthday party.', script: [
+    m('Lukas', 'Amira, it\'s my birthday on Saturday. Would you like to come to my party?'), f('Amira', 'I\'d love to! What time?'),
+    m('Lukas', 'At seven o\'clock, at my flat. My mum is going to make a big cake.'), f('Amira', 'Lovely! Would you like a book for a present?'),
+    m('Lukas', 'Oh, you don\'t need to bring a present! But I want to play games, so bring your guitar!'), f('Amira', 'OK, see you on Saturday!')], ex: [
+    K.mc('When is the party?', ['on Friday', 'on Saturday', 'on Sunday'], 1), K.mc('Where is the party?', ['at a café', 'at Lukas\'s flat', 'at school'], 1),
+    K.mc('Who is going to make the cake?', ['Lukas', 'Amira', 'Lukas\'s mum'], 2), K.mc('What should Amira bring?', ['a book', 'her guitar', 'a cake'], 1)] });
+  IFX.listening('ge-a1', 'u11', { title: 'At the doctor\'s', intro: 'Kenji is at the doctor\'s.', script: [
+    f('Doctor', 'Good morning. What\'s the matter?'), m('Kenji', 'I\'ve got a headache and a bad cold.'),
+    f('Doctor', 'Let me see. You\'ve got a temperature too. You should stay in bed for two days.'), m('Kenji', 'Should I take some medicine?'),
+    f('Doctor', 'Yes. Take this medicine three times a day, after food. And drink a lot of water.'), m('Kenji', 'Can I go to the gym?'),
     f('Doctor', 'No! Don\'t go to the gym this week. Rest!')], ex: [
-    K.mc('What\'s the matter with Timur?', ['a bad back', 'a headache and a cold', 'a broken arm'], 1), K.mc('How long should he stay in bed?', ['one day', 'two days', 'a week'], 1),
-    K.mc('How often should he take the medicine?', ['once a day', 'twice a day', 'three times a day'], 2), K.tf('Timur can go to the gym this week.', false)] });
+    K.mc('What\'s the matter with Kenji?', ['a bad back', 'a headache and a cold', 'a broken arm'], 1), K.mc('How long should he stay in bed?', ['one day', 'two days', 'a week'], 1),
+    K.mc('How often should he take the medicine?', ['once a day', 'twice a day', 'three times a day'], 2), K.tf('Kenji can go to the gym this week.', false)] });
   IFX.listening('ge-a1', 'u12', { title: 'Summer plans', intro: 'Two friends talk about the summer.', script: [
-    m('Arman', 'What are you going to do this summer, Saule?'), f('Saule', 'I\'m going to visit my cousins in Almaty. We\'re going to walk in the mountains.'),
-    m('Arman', 'Are you going to fly?'), f('Saule', 'No, we\'re going to take the train. It\'s cheaper. And you?'),
-    m('Arman', 'I\'m not going to travel. I\'m going to work in my uncle\'s café in July.'), f('Saule', 'Oh! And in August?'),
-    m('Arman', 'In August I\'m going to relax at the lake with my family.')], ex: [
-    K.mc('Who is Saule going to visit?', ['her cousins', 'her grandmother', 'her friends'], 0), K.mc('How is Saule going to travel?', ['by plane', 'by train', 'by bus'], 1),
-    K.mc('What is Arman going to do in July?', ['travel', 'work in a café', 'study'], 1), K.mc('Where is Arman going to be in August?', ['at the lake', 'in Almaty', 'at home'], 0)] });
+    m('Diego', 'What are you going to do this summer, Sofia?'), f('Sofia', 'I\'m going to visit my cousins in Barcelona. We\'re going to walk in the mountains.'),
+    m('Diego', 'Are you going to fly?'), f('Sofia', 'No, we\'re going to take the train. It\'s cheaper. And you?'),
+    m('Diego', 'I\'m not going to travel. I\'m going to work in my uncle\'s café in July.'), f('Sofia', 'Oh! And in August?'),
+    m('Diego', 'In August I\'m going to relax at the lake with my family.')], ex: [
+    K.mc('Who is Sofia going to visit?', ['her cousins', 'her grandmother', 'her friends'], 0), K.mc('How is Sofia going to travel?', ['by plane', 'by train', 'by bus'], 1),
+    K.mc('What is Diego going to do in July?', ['travel', 'work in a café', 'study'], 1), K.mc('Where is Diego going to be in August?', ['at the lake', 'in Barcelona', 'at home'], 0)] });
 })();

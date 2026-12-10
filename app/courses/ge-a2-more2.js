@@ -19,12 +19,12 @@ bargain | noun | something that is cheaper than usual | This jacket was a real b
          K.mc('There are ___ people in the shop. Let\'s come back later.', ['too much', 'too many', 'enough'], 1),
          K.gap('She\'s only fifteen. She isn\'t old ___ to drive.', 'enough'),
          K.ord('This phone is too expensive for me.')]],
-      r: ['Black Friday: bargain or trap?', "Every November, shops in Kazakhstan have big discounts for Black Friday. Prices are 30, 50, sometimes even 70 percent lower. Many people wait all year for it.\n\nAsel, 24, from Kostanay, is a fan. \"Last year I bought a winter coat for half price. It was a real bargain. I save money all autumn so I have enough to spend on that day.\"\n\nBut not everyone agrees. Daniyar, 31, thinks Black Friday is a trap. \"People buy too many things that they don't need. Last year I bought three T-shirts because they were cheap. Two of them didn't fit me! The shops were too busy, so I couldn't try them on.\"\n\nHis advice? \"Make a list before you go. If something isn't on the list, don't buy it. And always keep your receipt.\"",
-        [K.mc('How much cheaper was Asel\'s coat?', ['30 percent', 'half price', '70 percent'], 1),
-         K.mc('When does Asel save money?', ['all year', 'in the autumn', 'in the summer'], 1),
-         K.mc('Why couldn\'t Daniyar try the T-shirts on?', ['They were too cheap.', 'The shop was too busy.', 'He didn\'t have time.'], 1),
-         K.tf('Daniyar thinks people buy too many things.', true),
-         K.tf('Daniyar says you should throw away the receipt.', false)]] },
+      r: ['Black Friday: bargain or trap?', "Every November, shops in Kazakhstan have big discounts for Black Friday. Prices are 30, 50, sometimes even 70 percent lower. Many people wait all year for it.\n\nAsel, 24, from Kostanay, is a fan. \"Last year I bought a winter coat for half price. It was a real bargain. I save money all autumn so I have enough to spend on that day.\"\n\nBut not everyone agrees. Omar, 31, thinks Black Friday is a trap. \"People buy too many things that they don't need. Last year I bought three T-shirts because they were cheap. Two of them didn't fit me! The shops were too busy, so I couldn't try them on.\"\n\nHis advice? \"Make a list before you go. If something isn't on the list, don't buy it. And always keep your receipt.\"",
+        [K.mc('How much cheaper was Yuki\'s coat?', ['30 percent', 'half price', '70 percent'], 1),
+         K.mc('When does Yuki save money?', ['all year', 'in the autumn', 'in the summer'], 1),
+         K.mc('Why couldn\'t Omar try the T-shirts on?', ['They were too cheap.', 'The shop was too busy.', 'He didn\'t have time.'], 1),
+         K.tf('Omar thinks people buy too many things.', true),
+         K.tf('Omar says you should throw away the receipt.', false)]] },
 
     { id: 'u10', t: 'At home', topic: 'Home and housework',
       v: ['Housework and moving house', `
@@ -43,10 +43,10 @@ neighbourhood | noun | the area around your home | It's a quiet neighbourhood. |
          K.mc('She hasn\'t paid the rent ___.', ['just', 'already', 'yet'], 2),
          K.gap('They ___ (just / move) to a new flat.', "'ve just moved", 'have just moved'),
          K.ord('Have you done the washing-up yet?')]],
-      r: ['Our first flat', "Last month Madi and his wife Gulnur moved to their first flat. It's in a new building in a quiet neighbourhood near the Tobol river. They rent it from a friendly landlord who lives on the same floor.\n\n\"We've already bought a bed and a sofa,\" says Gulnur, \"but we haven't found a good table yet. We eat on the sofa!\"\n\nThey share the housework. Madi does the washing-up and vacuums the floors. Gulnur cooks and tidies the kitchen. \"We've just made a list of jobs for every day,\" Madi laughs. \"Before, we argued about it a lot!\"\n\nHave they met their neighbours yet? \"Yes, we've already had dinner with the family next door. They have two children and a very loud cat.\"",
+      r: ['Our first flat', "Last month Leo and his wife Mei moved to their first flat. It's in a new building in a quiet neighbourhood near the Tobol river. They rent it from a friendly landlord who lives on the same floor.\n\n\"We've already bought a bed and a sofa,\" says Mei, \"but we haven't found a good table yet. We eat on the sofa!\"\n\nThey share the housework. Leo does the washing-up and vacuums the floors. Mei cooks and tidies the kitchen. \"We've just made a list of jobs for every day,\" Leo laughs. \"Before, we argued about it a lot!\"\n\nHave they met their neighbours yet? \"Yes, we've already had dinner with the family next door. They have two children and a very loud cat.\"",
         [K.mc('Where is the flat?', ['in the city centre', 'near the river', 'in a village'], 1),
          K.mc('What haven\'t they bought yet?', ['a bed', 'a sofa', 'a table'], 2),
-         K.mc('Who does the washing-up?', ['Madi', 'Gulnur', 'the landlord'], 0),
+         K.mc('Who does the washing-up?', ['Leo', 'Mei', 'the landlord'], 0),
          K.tf('They have already had dinner with their neighbours.', true),
          K.tf('The landlord lives in another city.', false)]] },
 
@@ -69,7 +69,7 @@ inspire | verb | to make someone want to do something good | My grandmother insp
          K.ord('She is the doctor who works at the new hospital.')]],
       r: ['Not all heroes are famous', "When we think of heroes, we often think of famous people: athletes who win gold medals or singers who fill stadiums. But this month, IF Academy students wrote about ordinary people who inspire them.\n\nErasyl, 17, wrote about his grandmother: \"She was a teacher in a small village where there was no electricity. She was patient and hard-working, and she taught three generations of children to read.\"\n\nKamila, 22, chose her neighbour, a nurse: \"During a terrible winter storm, she walked two kilometres in the snow to help an old man who was ill. That was very brave.\"\n\nAnd Lina, 15, wrote about her best friend: \"She's the most generous person I know. She always shares everything — her lunch, her notes, her time.\"",
         [K.mc('Who did the students write about?', ['famous athletes', 'ordinary people', 'singers'], 1),
-         K.mc('What was Erasyl\'s grandmother\'s job?', ['a nurse', 'a teacher', 'a doctor'], 1),
+         K.mc('What was Arjun\'s grandmother\'s job?', ['a nurse', 'a teacher', 'a doctor'], 1),
          K.mc('How far did Kamila\'s neighbour walk?', ['one kilometre', 'two kilometres', 'ten kilometres'], 1),
          K.tf('The village had no electricity.', true),
          K.tf('Lina wrote about her sister.', false)]] },
@@ -91,11 +91,11 @@ apply | verb | to ask officially for a job or a place | I'm going to apply to th
          K.mc('She ___ angry if you\'re late again.', ['is', 'will be', 'be'], 1),
          K.gap('If I ___ (have) enough money, I\'ll travel abroad.', 'have'),
          K.ord('If you apply early, you will get a place.')]],
-      r: ['The year that changes everything', "For many young people in Kazakhstan, the last year at school is the year of big decisions. In June, students take the UNT, the national exam. Their results decide which universities they can apply to.\n\nAidana, 17, from Kostanay, is worried. \"If I get a high score, I'll get a grant and study IT in Astana. If I don't, my parents will have to pay, and that's very expensive.\"\n\nHer friend Nurlan has a different plan. \"I want to study abroad. I'm taking the IELTS exam in March. If I pass with a 6.5, I'll apply to universities in Korea and the UK.\"\n\nTheir teacher has simple advice: \"Don't be too worried. If you plan your time and rest well, you'll do your best. And if one door closes, another will open.\"",
+      r: ['The year that changes everything', "For many young people in Kazakhstan, the last year at school is the year of big decisions. In June, students take the UNT, the national exam. Their results decide which universities they can apply to.\n\nAidana, 17, from Kostanay, is worried. \"If I get a high score, I'll get a grant and study IT in Astana. If I don't, my parents will have to pay, and that's very expensive.\"\n\nHer friend Jin has a different plan. \"I want to study abroad. I'm taking the IELTS exam in March. If I pass with a 6.5, I'll apply to universities in Korea and the UK.\"\n\nTheir teacher has simple advice: \"Don't be too worried. If you plan your time and rest well, you'll do your best. And if one door closes, another will open.\"",
         [K.mc('When do students take the UNT?', ['in March', 'in June', 'in September'], 1),
          K.mc('What will Aidana study if she gets a grant?', ['English', 'IT', 'medicine'], 1),
-         K.mc('What score does Nurlan need in IELTS?', ['5.5', '6.5', '7.5'], 1),
-         K.tf('Nurlan wants to study in Korea or the UK.', true),
+         K.mc('What score does Jin need in IELTS?', ['5.5', '6.5', '7.5'], 1),
+         K.tf('Jin wants to study in Korea or the UK.', true),
          K.tf('The teacher says students should study all night.', false)]] }
   ]);
   IFX.listening('ge-a2', 'u9', { title: 'Can I return these?', intro: 'A customer takes some jeans back to a shop.', script: [
@@ -105,24 +105,24 @@ apply | verb | to ask officially for a job or a place | I'm going to apply to th
     f('Customer', 'Hmm, they\'re nice. And they\'re big enough. OK, I\'ll take them!')], ex: [
     K.mc('What\'s the problem with the jeans?', ['They\'re too big.', 'They\'re too small.', 'They\'re dirty.'], 1), K.mc('When did she buy them?', ['on Friday', 'on Saturday', 'yesterday'], 1),
     K.mc('How much is the discount on the black jeans?', ['20 percent', '30 percent', '50 percent'], 1), K.tf('In the end she buys the black jeans.', true)] });
-  IFX.listening('ge-a2', 'u10', { title: 'Have you done it yet?', intro: 'Gulnur phones Madi before guests arrive.', script: [
-    f('Gulnur', 'Madi, our guests are coming at seven. Have you tidied the living room yet?'), m('Madi', 'Yes, I\'ve already done it. And I\'ve just vacuumed the floor.'),
-    f('Gulnur', 'Great! Have you bought the bread?'), m('Madi', 'Not yet. I\'m going to the shop now.'),
-    f('Gulnur', 'And the washing-up?'), m('Madi', 'Oh no, I haven\'t done it yet! I\'ll do it when I get back.'),
-    f('Gulnur', 'OK. I\'ve just left work. See you in twenty minutes!')], ex: [
-    K.mc('What time are the guests coming?', ['six', 'seven', 'eight'], 1), K.mc('What has Madi just done?', ['vacuumed', 'cooked', 'bought bread'], 0),
-    K.mc('What hasn\'t Madi done yet?', ['the tidying', 'the washing-up', 'the vacuuming'], 1), K.mc('When will Gulnur be home?', ['in ten minutes', 'in twenty minutes', 'in an hour'], 1)] });
+  IFX.listening('ge-a2', 'u10', { title: 'Have you done it yet?', intro: 'Mei phones Leo before guests arrive.', script: [
+    f('Mei', 'Leo, our guests are coming at seven. Have you tidied the living room yet?'), m('Leo', 'Yes, I\'ve already done it. And I\'ve just vacuumed the floor.'),
+    f('Mei', 'Great! Have you bought the bread?'), m('Leo', 'Not yet. I\'m going to the shop now.'),
+    f('Mei', 'And the washing-up?'), m('Leo', 'Oh no, I haven\'t done it yet! I\'ll do it when I get back.'),
+    f('Mei', 'OK. I\'ve just left work. See you in twenty minutes!')], ex: [
+    K.mc('What time are the guests coming?', ['six', 'seven', 'eight'], 1), K.mc('What has Leo just done?', ['vacuumed', 'cooked', 'bought bread'], 0),
+    K.mc('What hasn\'t Leo done yet?', ['the tidying', 'the washing-up', 'the vacuuming'], 1), K.mc('When will Mei be home?', ['in ten minutes', 'in twenty minutes', 'in an hour'], 1)] });
   IFX.listening('ge-a2', 'u11', { title: 'My hero', intro: 'Two students talk about a person who inspires them.', script: [
-    f('Kamila', 'Who did you write about for the project, Erasyl?'), m('Erasyl', 'My grandmother. She\'s the person who taught me to read.'),
-    f('Kamila', 'That\'s nice. Was she a teacher?'), m('Erasyl', 'Yes, in a village where there was no school building. The lessons were in her house!'),
-    f('Kamila', 'Wow, she was very hard-working.'), m('Erasyl', 'And very patient. Who did you choose?'),
+    f('Kamila', 'Who did you write about for the project, Arjun?'), m('Arjun', 'My grandmother. She\'s the person who taught me to read.'),
+    f('Kamila', 'That\'s nice. Was she a teacher?'), m('Arjun', 'Yes, in a village where there was no school building. The lessons were in her house!'),
+    f('Kamila', 'Wow, she was very hard-working.'), m('Arjun', 'And very patient. Who did you choose?'),
     f('Kamila', 'My neighbour. She\'s the nurse who walked through the snow to help an old man.')], ex: [
-    K.mc('Who did Erasyl write about?', ['his teacher', 'his grandmother', 'his neighbour'], 1), K.mc('Where were the lessons?', ['in a school', 'in her house', 'in a library'], 1),
-    K.mc('What is Kamila\'s neighbour\'s job?', ['a teacher', 'a doctor', 'a nurse'], 2), K.tf('Erasyl says his grandmother was patient.', true)] });
-  IFX.listening('ge-a2', 'u12', { title: 'Plan A and plan B', intro: 'Nurlan talks to his mum about university.', script: [
-    f('Mum', 'Nurlan, what will you do if you don\'t get 6.5 in IELTS?'), m('Nurlan', 'If I don\'t get it in March, I\'ll take the exam again in May.'),
-    f('Mum', 'And if you get it?'), m('Nurlan', 'Then I\'ll apply to universities in Korea. If they offer me a place, I\'ll start in September.'),
-    f('Mum', 'Korea is very far. I\'ll be worried.'), m('Nurlan', 'Don\'t worry, Mum. If I go, I\'ll call you every day!')], ex: [
-    K.mc('When is Nurlan taking IELTS first?', ['in March', 'in May', 'in September'], 0), K.mc('What will he do if he doesn\'t get 6.5?', ['study in Kazakhstan', 'take the exam again', 'find a job'], 1),
+    K.mc('Who did Arjun write about?', ['his teacher', 'his grandmother', 'his neighbour'], 1), K.mc('Where were the lessons?', ['in a school', 'in her house', 'in a library'], 1),
+    K.mc('What is Kamila\'s neighbour\'s job?', ['a teacher', 'a doctor', 'a nurse'], 2), K.tf('Arjun says his grandmother was patient.', true)] });
+  IFX.listening('ge-a2', 'u12', { title: 'Plan A and plan B', intro: 'Jin talks to his mum about university.', script: [
+    f('Mum', 'Jin, what will you do if you don\'t get 6.5 in IELTS?'), m('Jin', 'If I don\'t get it in March, I\'ll take the exam again in May.'),
+    f('Mum', 'And if you get it?'), m('Jin', 'Then I\'ll apply to universities in Korea. If they offer me a place, I\'ll start in September.'),
+    f('Mum', 'Korea is very far. I\'ll be worried.'), m('Jin', 'Don\'t worry, Mum. If I go, I\'ll call you every day!')], ex: [
+    K.mc('When is Jin taking IELTS first?', ['in March', 'in May', 'in September'], 0), K.mc('What will he do if he doesn\'t get 6.5?', ['study in Kazakhstan', 'take the exam again', 'find a job'], 1),
     K.mc('Where does he want to study?', ['in the UK', 'in Korea', 'in Astana'], 1), K.mc('What does he promise his mum?', ['to come home every month', 'to call every day', 'to study hard'], 1)] });
 })();

@@ -43,12 +43,12 @@ realistic | adjective | possible to achieve | Is your plan realistic? | реал
          K.mc('If I ___ you, I\'d talk to the manager.', ['am', 'was being', 'were'], 2),
          K.gap('If we lived by the sea, we ___ (swim) every day.', "'d swim", 'would swim'),
          K.ord('What would you do if you could fly?')]],
-      r: ['What would you do with a million?', "Every week, the radio programme \"Morning Kostanay\" asks listeners one question. This week it was: \"What would you do if you won a million dollars?\" Here are some of the answers.\n\n\"I wouldn't quit my job — I love being a doctor. But I'd buy my parents a house with a big garden, because they've worked hard all their lives.\" — Saule, 34\n\n\"If I won that much money, I'd travel around the world for a year. I'd start in Japan and finish in Brazil. Then I'd come home and open a small café.\" — Ruslan, 26\n\n\"Honestly? I'd be worried. I've read that a lot of lottery winners are unhappier after five years. If I were rich, my friends wouldn't be sure if they liked me or my money. I'd give most of it to charity.\" — Dina, 41\n\nAnd our favourite answer came from eight-year-old Timur: \"I'd buy a superpower. I'd be invisible so nobody could see me eating sweets.\"",
-        [K.mc('Why wouldn\'t Saule quit her job?', ['She needs the money.', 'She loves her job.', 'Her parents work there.'], 1),
-         K.mc('Where would Ruslan start his trip?', ['Brazil', 'Japan', 'Kazakhstan'], 1),
+      r: ['What would you do with a million?', "Every week, the radio programme \"Morning Kostanay\" asks listeners one question. This week it was: \"What would you do if you won a million dollars?\" Here are some of the answers.\n\n\"I wouldn't quit my job — I love being a doctor. But I'd buy my parents a house with a big garden, because they've worked hard all their lives.\" — Sofia, 34\n\n\"If I won that much money, I'd travel around the world for a year. I'd start in Japan and finish in Brazil. Then I'd come home and open a small café.\" — Pierre, 26\n\n\"Honestly? I'd be worried. I've read that a lot of lottery winners are unhappier after five years. If I were rich, my friends wouldn't be sure if they liked me or my money. I'd give most of it to charity.\" — Dina, 41\n\nAnd our favourite answer came from eight-year-old Kenji: \"I'd buy a superpower. I'd be invisible so nobody could see me eating sweets.\"",
+        [K.mc('Why wouldn\'t Sofia quit her job?', ['She needs the money.', 'She loves her job.', 'Her parents work there.'], 1),
+         K.mc('Where would Pierre start his trip?', ['Brazil', 'Japan', 'Kazakhstan'], 1),
          K.mc('What would Dina do with most of the money?', ['give it to charity', 'buy a house', 'travel'], 0),
          K.tf('Dina thinks lottery winners are always happier.', false),
-         K.tf('Timur would use his superpower to eat sweets secretly.', true)]] },
+         K.tf('Kenji would use his superpower to eat sweets secretly.', true)]] },
 
     { id: 'u11', t: 'Sport and competition', topic: 'Sport',
       v: ['Training and competing', `
@@ -93,9 +93,9 @@ voice message | noun | a recorded spoken message | She sent me a three-minute vo
          K.ord('She asked me if I wanted to join the team.')]],
       r: ['Are voice messages killing conversation?', "Voice messages are now the most popular way to communicate for many young people in Kazakhstan. But not everyone is a fan.\n\nWe asked our readers what they thought. Gulmira, 52, told us that her son sent her voice messages that were five minutes long. \"I asked him why he didn't just call me. He said that calling was 'too stressful'!\"\n\nMarat, 19, explained that he preferred voice messages because he could reply when he wanted. \"My friends said that phone calls were for emergencies only,\" he admitted.\n\nBut a psychologist we spoke to mentioned a problem. She said that people were losing the skill of real conversation — listening, waiting and responding in real time. \"A voice message is a speech, not a conversation,\" she explained. \"Nobody can interrupt you or ask a question.\"\n\nSo what should we do? Her advice was simple: \"Call someone you love this week. Don't send a message. Just talk.\"",
         [K.mc('How long are the voice messages from Gulmira\'s son?', ['one minute', 'five minutes', 'ten minutes'], 1),
-         K.mc('Why does Marat prefer voice messages?', ['They are cheaper.', 'He can reply when he wants.', 'They are shorter.'], 1),
+         K.mc('Why does Lukas prefer voice messages?', ['They are cheaper.', 'He can reply when he wants.', 'They are shorter.'], 1),
          K.mc('According to the psychologist, a voice message is like …', ['a speech', 'a letter', 'a phone call'], 0),
-         K.tf('Marat\'s friends think phone calls are for emergencies.', true),
+         K.tf('Lukas\'s friends think phone calls are for emergencies.', true),
          K.tf('The psychologist advises sending more messages.', false)]] }
   ]);
   IFX.listening('ge-b1', 'u9', { title: 'Grandpa\'s Kostanay', intro: 'Alina interviews her grandfather for a school project.', script: [
@@ -106,24 +106,24 @@ voice message | noun | a recorded spoken message | She sent me a three-minute vo
     K.mc('Where did Grandpa use to play football?', ['in a park', 'in the street', 'at school'], 1), K.mc('How did he use to do homework?', ['on a computer', 'by hand', 'with friends'], 1),
     K.mc('What does he miss most?', ['football', 'summer evenings by the river', 'his school'], 1), K.mc('What does he like about life nowadays?', ['video calls', 'cars', 'shopping centres'], 0)] });
   IFX.listening('ge-b1', 'u10', { title: 'If you could have a superpower…', intro: 'Two colleagues talk during a coffee break.', script: [
-    f('Dana', 'Here\'s a question. If you could have one superpower, what would it be?'), m('Ruslan', 'Easy. I\'d be able to fly. I wouldn\'t need to sit in traffic every morning!'),
-    f('Dana', 'Ha! I\'d choose to speak every language in the world.'), m('Ruslan', 'Really? Why?'),
+    f('Dana', 'Here\'s a question. If you could have one superpower, what would it be?'), m('Pierre', 'Easy. I\'d be able to fly. I wouldn\'t need to sit in traffic every morning!'),
+    f('Dana', 'Ha! I\'d choose to speak every language in the world.'), m('Pierre', 'Really? Why?'),
     f('Dana', 'If I spoke every language, I\'d travel everywhere and talk to everyone. And I wouldn\'t need to study grammar!'),
-    m('Ruslan', 'If I were you, I\'d choose to be invisible. Then you could take longer coffee breaks.')], ex: [
-    K.mc('What superpower would Ruslan choose?', ['to fly', 'to be invisible', 'to speak every language'], 0), K.mc('Why?', ['to travel', 'to avoid traffic', 'to see friends'], 1),
-    K.mc('What would Dana choose?', ['to fly', 'to be invisible', 'to speak every language'], 2), K.tf('Ruslan suggests Dana should be invisible.', true)] });
+    m('Pierre', 'If I were you, I\'d choose to be invisible. Then you could take longer coffee breaks.')], ex: [
+    K.mc('What superpower would Pierre choose?', ['to fly', 'to be invisible', 'to speak every language'], 0), K.mc('Why?', ['to travel', 'to avoid traffic', 'to see friends'], 1),
+    K.mc('What would Dana choose?', ['to fly', 'to be invisible', 'to speak every language'], 2), K.tf('Pierre suggests Dana should be invisible.', true)] });
   IFX.listening('ge-b1', 'u11', { title: 'Interview with a coach', intro: 'A radio presenter talks to hockey coach Asylbek.', script: [
     f('Presenter', 'Asylbek, your junior team won the regional cup. Congratulations!'), m('Coach', 'Thank you. The boys trained really hard all season.'),
     f('Presenter', 'Two of your best players were injured, weren\'t they?'), m('Coach', 'Yes, but the other players were able to play brilliantly. Nobody gave up.'),
     f('Presenter', 'What can young players learn from this?'), m('Coach', 'That you don\'t need to be the best. If you work as a team, you\'ll be able to beat anyone.'),
-    f('Presenter', 'What\'s next?'), m('Coach', 'The national championship in Astana in March.')], ex: [
+    f('Presenter', 'What\'s next?'), m('Coach', 'The national championship in Madrid in March.')], ex: [
     K.mc('What did the team win?', ['the national championship', 'the regional cup', 'a gold medal'], 1), K.mc('How many players were injured?', ['one', 'two', 'three'], 1),
-    K.mc('What is the coach\'s main message?', ['Train every day.', 'Work as a team.', 'Find the best players.'], 1), K.mc('Where is the next competition?', ['Almaty', 'Kostanay', 'Astana'], 2)] });
+    K.mc('What is the coach\'s main message?', ['Train every day.', 'Work as a team.', 'Find the best players.'], 1), K.mc('Where is the next competition?', ['Lisbon', 'Paris', 'Madrid'], 2)] });
   IFX.listening('ge-b1', 'u12', { title: 'What did she say?', intro: 'Two friends talk about a message from a classmate.', script: [
-    f('Aruzhan', 'Did you hear from Dina?'), m('Ben', 'Yes, she sent me a voice message last night. She said she was leaving the course.'),
-    f('Aruzhan', 'What? Why?'), m('Ben', 'She told me she had got a job in Astana and she would start next month.'),
-    f('Aruzhan', 'Wow! Did she say anything about a party?'), m('Ben', 'She asked if we wanted to meet on Friday before she leaves.'),
-    f('Aruzhan', 'Of course! Tell her I\'ll be there.')], ex: [
+    f('Priya', 'Did you hear from Dina?'), m('Ben', 'Yes, she sent me a voice message last night. She said she was leaving the course.'),
+    f('Priya', 'What? Why?'), m('Ben', 'She told me she had got a job in Toronto and she would start next month.'),
+    f('Priya', 'Wow! Did she say anything about a party?'), m('Ben', 'She asked if we wanted to meet on Friday before she leaves.'),
+    f('Priya', 'Of course! Tell her I\'ll be there.')], ex: [
     K.mc('How did Dina contact Ben?', ['a phone call', 'a voice message', 'an email'], 1), K.mc('Why is Dina leaving the course?', ['She is ill.', 'She has a new job.', 'She is moving abroad.'], 1),
-    K.mc('When will she start?', ['next week', 'next month', 'next year'], 1), K.mc('What did Dina ask?', ['if they could help her move', 'if they wanted to meet on Friday', 'if they knew Astana'], 1)] });
+    K.mc('When will she start?', ['next week', 'next month', 'next year'], 1), K.mc('What did Dina ask?', ['if they could help her move', 'if they wanted to meet on Friday', 'if they knew Toronto'], 1)] });
 })();

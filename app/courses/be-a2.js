@@ -25,12 +25,12 @@ IFX.course({
         { t: 'mc', q: '___ your manager speak English?', o: ['Is', 'Does', 'Do'], a: 1 },
         { t: 'order', a: 'What are you working on at the moment?' }
       ]},
-    { id: 'r', type: 'reading', title: 'A day at Steppe Foods', photo: '/media/spaces/lab-5.webp', alt: 'A desk in the IF Business Lab',
-      text: "Madina is twenty-four. She works in the customer service department of Steppe Foods, a company that makes bread and biscuits in Kostanay.\n\nShe usually starts work at 8:30. First she reads the customer emails and deals with any problems. At eleven she has a short meeting with her manager and colleagues. They talk about the schedule for the week.\n\nThis month is different. The company is opening a new shop in Astana, so Madina is helping the marketing department too. She is learning a lot, but she is very busy! \"I like my job,\" she says. \"Every day I speak to new people.\"",
+    { id: 'r', type: 'reading', title: 'A day at Harbour Foods', photo: '/media/spaces/lab-5.webp', alt: 'A desk in the IF Business Lab',
+      text: "Fatima is twenty-four. She works in the customer service department of Harbour Foods, a company that makes bread and biscuits in Kostanay.\n\nShe usually starts work at 8:30. First she reads the customer emails and deals with any problems. At eleven she has a short meeting with her manager and colleagues. They talk about the schedule for the week.\n\nThis month is different. The company is opening a new shop in Astana, so Fatima is helping the marketing department too. She is learning a lot, but she is very busy! \"I like my job,\" she says. \"Every day I speak to new people.\"",
       ex: [
-        { t: 'mc', q: 'Which department does Madina work in?', o: ['marketing', 'customer service', 'sales'], a: 1 },
+        { t: 'mc', q: 'Which department does Fatima work in?', o: ['marketing', 'customer service', 'sales'], a: 1 },
         { t: 'mc', q: 'What does she do first every day?', o: ['She has a meeting.', 'She reads customer emails.', 'She visits shops.'], a: 1 },
-        { t: 'tf', q: 'Madina has a meeting with her manager in the afternoon.', a: false },
+        { t: 'tf', q: 'Fatima has a meeting with her manager in the afternoon.', a: false },
         { t: 'mc', q: 'Why is this month different?', o: ['She is on holiday.', 'The company is opening a new shop.', 'She has a new manager.'], a: 1 }
       ]},
     { id: 'c', type: 'check', title: 'Unit check', ex: [
@@ -51,7 +51,7 @@ IFX.course({
       { w: 'attach', p: 'verb', d: 'to add a file to an email', e: "I've attached the price list.", ru: 'прикрепить' },
       { w: 'confirm', p: 'verb', d: 'to say that something is definitely true or arranged', e: "Please confirm the time of the meeting.", ru: 'подтвердить' },
       { w: 'spell', p: 'verb', d: 'to say the letters of a word in order', e: "Could you spell your name, please?", ru: 'произнести по буквам' },
-      { w: 'regards', p: 'noun', d: 'used to end a polite email', e: "Best regards, Aidos", ru: 'с уважением' }
+      { w: 'regards', p: 'noun', d: 'used to end a polite email', e: "Best regards, Carlos", ru: 'с уважением' }
     ]},
     { id: 'g', type: 'grammar', title: 'Polite requests: can, could, would you mind',
       rule: "<table><tr><td><b>Can</b> I / you…? (neutral)</td><td><b>Can</b> I speak to Ms Lee?</td></tr><tr><td><b>Could</b> you…? (more polite)</td><td><b>Could</b> you send me the file?</td></tr><tr><td><b>Would you mind</b> + -ing? (very polite)</td><td><b>Would you mind calling</b> back later?</td></tr></table><p>Answers: Sure. / Of course. / No problem. — To <i>Would you mind…?</i>: <b>Not at all.</b> (= yes, I'll do it)</p>",
@@ -63,12 +63,12 @@ IFX.course({
         { t: 'order', a: 'Could you call me back this afternoon?' }
       ]},
     { id: 'r', type: 'reading', title: 'An email to a new customer', photo: '/media/spaces/lab-3.webp', alt: 'A laptop on a meeting table',
-      text: "Subject: Your order — price list attached\n\nDear Ms Petrova,\n\nThank you for your call this morning. As we discussed, I have attached our price list for 2026. Could you check the sizes and confirm your order by Friday?\n\nI am not available on Thursday, but my colleague Arman can answer your questions. His number is 8 714 555 0192. If he is busy, please leave a message and he will call you back the same day.\n\nWould you mind sending us your company address for the delivery?\n\nBest regards,\nMadina Akhmetova\nCustomer Service, Steppe Foods",
+      text: "Subject: Your order — price list attached\n\nDear Ms Petrova,\n\nThank you for your call this morning. As we discussed, I have attached our price list for 2026. Could you check the sizes and confirm your order by Friday?\n\nI am not available on Thursday, but my colleague Diego can answer your questions. His number is 8 714 555 0192. If he is busy, please leave a message and he will call you back the same day.\n\nWould you mind sending us your company address for the delivery?\n\nBest regards,\nMadina Akhmetova\nCustomer Service, Harbour Foods",
       ex: [
         { t: 'mc', q: 'What is attached to the email?', o: ['an invoice', 'a price list', 'a contract'], a: 1 },
         { t: 'mc', q: 'When should Ms Petrova confirm her order?', o: ['by Thursday', 'by Friday', 'today'], a: 1 },
-        { t: 'tf', q: 'Madina is available on Thursday.', a: false },
-        { t: 'mc', q: 'What does Madina ask for at the end?', o: ['the company address', 'a phone number', 'the price list'], a: 0 }
+        { t: 'tf', q: 'Fatima is available on Thursday.', a: false },
+        { t: 'mc', q: 'What does Fatima ask for at the end?', o: ['the company address', 'a phone number', 'the price list'], a: 0 }
       ]},
     { id: 'c', type: 'check', title: 'Unit check', ex: [
       { t: 'mc', q: '"___ on, please. I\'ll connect you."', o: ['Hold', 'Call', 'Leave'], a: 0 },

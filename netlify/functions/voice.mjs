@@ -30,6 +30,10 @@ const VOICES = {
   kf4: 'EXAVITQu4vr4xnSDxMaL',   // Sarah
   km4: 'IKne3meq5aSn9XLyUdCD'    // Charlie
 };
+// Accents for IF's international characters (voice.js IFVoice.ACCENT): read by Eleven v3 with an accent tag.
+const ACCENTS = { in: 'Indian', es: 'Spanish', jp: 'Japanese', eg: 'Egyptian', de: 'German', ar: 'Argentinian', fr: 'French', ma: 'Moroccan', kr: 'Korean',
+  it: 'Italian', br: 'Brazilian', lb: 'Lebanese', cn: 'Chinese', mx: 'Mexican', au: 'Australian', gh: 'Ghanaian', se: 'Swedish' };
+const ACCENT_MODEL = process.env.ELEVENLABS_MODEL_ACCENT || 'eleven_v3';
 const LEGACY = { female: 'af', male: 'am', kid: 'kf', adult: 'am' };
 /* English: Flash v2.5 since 29 Nov 2026 (half the credits of Multilingual v2, nearly the same sound; the director chose it
    because the Creator plan's 131,000 characters a month ran low). Lines already made with Multilingual v2 are still used:
@@ -56,16 +60,16 @@ const audio = (buf, hit, range) => {
   return new Response(part ? buf.slice(start, end + 1) : buf, { status: part ? 206 : 200, headers: {
   'Accept-Ranges': 'bytes', ...(part ? { 'Content-Range': `bytes ${start}-${end}/${size}` } : {}),
   'Content-Type': 'audio/mpeg', 'Cache-Control': 'public, max-age=31536000, immutable',
-  'Netlify-CDN-Cache-Control': 'public, max-age=31536000, immutable', 'Netlify-Vary': 'query=t|v|l,header=range', 'X-Voice-Cache': hit ? 'hit' : 'new' } });
+  'Netlify-CDN-Cache-Control': 'public, max-age=31536000, immutable', 'Netlify-Vary': 'query=t|v|l|a,header=range', 'X-Voice-Cache': hit ? 'hit' : 'new' } });
 };
 /* Lines that could not be recorded (no ElevenLabs credit left, the daily limit, an outage) are written down in 'wanted'
    and recorded later by voice-backfill.mjs once credit is back, so every line the site has asked for is eventually kept
    and then plays for ever with no credit at all (director, 10 Dec 2026). tmp=1 marks a one-off line (a player's name in
    a game) that is not worth recording later. */
-const want = async (store, kind, l, text) => {
+const want = async (store, kind, l, text, ac) => {
   try {
-    const w = (await store.get('wanted', { type: 'json' })) || {}, k = `${kind}|${l}|${text}`;
-    if (w[k]) w[k].n++; else { if (Object.keys(w).length >= 5000) return; w[k] = { v: kind, l, t: text, n: 1, at: new Date().toISOString() }; }
+    const w = (await store.get('wanted', { type: 'json' })) || {}, k = `${kind}|${l}|${ac ? ac + '|' : ''}${text}`;
+    if (w[k]) w[k].n++; else { if (Object.keys(w).length >= 5000) return; w[k] = { v: kind, l, ...(ac ? { a: ac } : {}), t: text, n: 1, at: new Date().toISOString() }; }
     await store.setJSON('wanted', w);
   } catch (e) {}
 };
@@ -81,11 +85,12 @@ export default async (req) => {
   const v = url.searchParams.get('v') || '', kind = VOICES[v] ? v : LEGACY[v] || 'am';
   if (!text || text.length > MAX_LEN) return no(400, 'text');
   const l = ['ru', 'kk'].includes(url.searchParams.get('l')) ? url.searchParams.get('l') : '';
-  const model = l ? LANG_MODEL[l] : MODEL, voice = l ? langVoice(l, kind) : VOICES[kind];
-  const key = createHash('sha256').update(`${model}|${voice}|${l ? l + '|' : ''}${text}`).digest('hex');
+  const ac = !l && ACCENTS[url.searchParams.get('a')] ? url.searchParams.get('a') : '';
+  const model = l ? LANG_MODEL[l] : ac ? ACCENT_MODEL : MODEL, voice = l ? langVoice(l, kind) : VOICES[kind];
+  const key = createHash('sha256').update(`${model}|${voice}|${l ? l + '|' : ''}${ac ? 'accent:' + ac + '|' : ''}${text}`).digest('hex');
   const store = V();
   let have = await store.get('a/' + key, { type: 'arrayBuffer' }).catch(() => null);
-  if (!have && !l && OLD_MODEL !== model) have = await store.get('a/' + createHash('sha256').update(`${OLD_MODEL}|${voice}|${text}`).digest('hex'), { type: 'arrayBuffer' }).catch(() => null);
+  if (!have && !l && !ac && OLD_MODEL !== model) have = await store.get('a/' + createHash('sha256').update(`${OLD_MODEL}|${voice}|${text}`).digest('hex'), { type: 'arrayBuffer' }).catch(() => null);
   const range = req.headers.get('range');
   if (have) return audio(have, true, range);
   // peek=1: only say whether the line is already kept (the test-listening check, tools/voice/test-listening.mjs)
@@ -100,14 +105,14 @@ export default async (req) => {
   if (from && !SITE.test(from) && !/^http:\/\/localhost/.test(from)) return no(403, 'site');
   const day = new Date(Date.now() + 5 * 3600e3).toISOString().slice(0, 10);
   const used = +(await store.get('usage/' + day).catch(() => 0) || 0);
-  if (used + text.length > DAILY_CHARS) { if (!tmp) await want(store, kind, l, text); return no(503, 'daily-limit'); }
+  if (used + text.length > DAILY_CHARS) { if (!tmp) await want(store, kind, l, text, ac); return no(503, 'daily-limit'); }
 
   // Eleven v3 takes fewer voice settings than v2 (stability only); if it refuses the settings, the call is repeated without them.
   const v3 = /_v3/.test(model);
   const call = settings => fetch(`https://api.elevenlabs.io/v1/text-to-speech/${voice}?output_format=mp3_44100_64`, {
     method: 'POST',
     headers: { 'xi-api-key': apiKey, 'Content-Type': 'application/json', Accept: 'audio/mpeg' },
-    body: JSON.stringify({ text, model_id: model, language_code: l ? (model.includes('multilingual_v2') ? undefined : l) : (model.includes('multilingual_v2') ? undefined : 'en'), ...(settings ? { voice_settings: settings } : {}) })
+    body: JSON.stringify({ text: ac ? `[${ACCENTS[ac]} accent] ${text}` : text, model_id: model, language_code: l ? (model.includes('multilingual_v2') ? undefined : l) : (model.includes('multilingual_v2') ? undefined : 'en'), ...(settings ? { voice_settings: settings } : {}) })
   }).catch(() => null);
   let r = await call(v3 ? { stability: 0.5 } : { stability: 0.55, similarity_boost: 0.75, style: kind[0] === 'k' ? 0.35 : 0.15, use_speaker_boost: true });
   if (r && !r.ok && v3 && r.status >= 400 && r.status < 500 && r.status !== 401 && r.status !== 429) r = await call(null);
@@ -116,13 +121,13 @@ export default async (req) => {
     console.log('ElevenLabs error', r && r.status, why);
     await store.setJSON('last-error', { at: new Date().toISOString(), status: r ? r.status : 0, message: why.replace(/sk_[A-Za-z0-9]+/g, 'sk_…') }).catch(() => {});
     const credit = /quota|credit|limit/i.test(why) || (r && (r.status === 402 || r.status === 429));
-    if (!tmp && (credit || !r || r.status >= 500)) await want(store, kind, l, text);
+    if (!tmp && (credit || !r || r.status >= 500)) await want(store, kind, l, text, ac);
     if (credit) return no(503, 'no-credit');
     return no(r && r.status >= 400 && r.status < 500 ? r.status : 502, 'tts:' + (r ? r.status : 'network') + ':' + why.slice(0, 120));
   }
   const buf = await r.arrayBuffer();
   await Promise.all([
-    store.set('a/' + key, buf, { metadata: { text: text.slice(0, 200), kind, lang: l || 'en', model, at: new Date().toISOString() } }),
+    store.set('a/' + key, buf, { metadata: { text: text.slice(0, 200), kind, lang: l || 'en', accent: ac || undefined, model, at: new Date().toISOString() } }),
     store.set('usage/' + day, String(used + text.length))
   ]);
   return audio(buf, false, range);

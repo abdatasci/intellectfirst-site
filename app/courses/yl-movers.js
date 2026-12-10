@@ -79,13 +79,13 @@
         m('Sam', 'Who’s that man with the beard?'),
         f('Mia', 'That’s Mr Smith, our music teacher. He’s very tall.'),
         m('Sam', 'And the woman with curly hair?'),
-        f('Mia', 'That’s Miss Aliya, our English teacher. She’s got a lovely smile.'),
+        f('Mia', 'That’s Miss Amira, our English teacher. She’s got a lovely smile.'),
         m('Sam', 'Who’s the boy with fair hair?'),
         f('Mia', 'That’s my friend Ben.')
       ], ex: [
         { t: 'mc', q: 'Mr Smith teaches …', o: ['English', 'music', 'sport'], a: 1 },
         { t: 'picmc', q: 'What has Mr Smith got?', o: ['beard', 'moustache', 'bald'], a: 0 },
-        { t: 'mc', q: 'Miss Aliya has got … hair.', o: ['curly', 'grey', 'fair'], a: 0 },
+        { t: 'mc', q: 'Miss Amira has got … hair.', o: ['curly', 'grey', 'fair'], a: 0 },
         { t: 'mc', q: 'Who has got fair hair?', o: ['Sam', 'Ben', 'Mr Smith'], a: 1 }
       ] }),
 
@@ -164,7 +164,7 @@
         { t: 'picmc', q: 'Listen and choose.', listen: 'rainbow', o: ['cloudy', 'rainbow', 'sunny'], a: 1 },
         { t: 'order', a: 'When it is hot, I go swimming.' }
       ] }, { title: 'The weather report', intro: 'Mia listens to the weather on the radio.', script: [
-        f('Radio', 'Good morning! Here’s the weather for Kostanay. This morning it’s cloudy and cold.'),
+        f('Radio', 'Good morning! Here’s the weather for Edinburgh. This morning it’s cloudy and cold.'),
         f('Radio', 'This afternoon it’s going to be windy, so hold on to your hats!'),
         f('Mia', 'Dad, can we go to the park?'),
         m('Dad', 'Yes, but put on your coat. And take your kite — it’s windy!'),
@@ -299,7 +299,7 @@
         W('nurse', 'nurse', 'a person who looks after sick people', 'My aunt is a nurse.', 'медсестра'),
         W('teacher', 'teacher', 'a person who helps you learn at school', 'Our teacher is very kind.', 'учитель'),
         W('farmer', 'farmer', 'a person who works on a farm', 'The farmer has got fifty sheep.', 'фермер'),
-        W('pilot', 'pilot', 'a person who flies a plane', 'The pilot flies to Astana every day.', 'пилот'),
+        W('pilot', 'pilot', 'a person who flies a plane', 'The pilot flies to London every day.', 'пилот'),
         W('cook', 'cook', 'a person who makes food in a restaurant', 'The cook makes great pancakes.', 'повар'),
         W('firefighter', 'firefighter', 'a person who stops fires', 'Firefighters are very brave.', 'пожарный'),
         W('dentist', 'dentist', 'a doctor for your teeth', 'I go to the dentist twice a year.', 'стоматолог')
@@ -312,7 +312,7 @@
         { t: 'order', a: 'My dad works in a hospital.' }
       ] }, { title: 'Family jobs', intro: 'Sam and Mia talk about their families’ jobs.', script: [
         f('Mia', 'What does your dad do, Sam?'),
-        m('Sam', 'He’s a pilot. He flies to Almaty and Astana.'),
+        m('Sam', 'He’s a pilot. He flies to Paris and Rome.'),
         f('Mia', 'Cool! My mum is a dentist and my uncle is a farmer.'),
         m('Sam', 'What do you want to be?'),
         f('Mia', 'I want to be a doctor. And you?'),

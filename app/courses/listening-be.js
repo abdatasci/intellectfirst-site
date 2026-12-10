@@ -5,11 +5,11 @@
 
   /* ----- Business A2 ----- */
   A('be-a2', 'u3', { title: 'At a trade fair', intro: 'A visitor asks about a company\'s products.', script: [
-    m('Visitor', 'Hello. What does your company make?'), f('Sales rep', 'We make smart lights for homes and offices. Our head office is in Almaty.'),
-    m('Visitor', 'How many people work for you?'), f('Sales rep', 'About eighty. We export to Russia and Uzbekistan.'),
+    m('Visitor', 'Hello. What does your company make?'), f('Sales rep', 'We make smart lights for homes and offices. Our head office is in Dublin.'),
+    m('Visitor', 'How many people work for you?'), f('Sales rep', 'About eighty. We export to the UK and France.'),
     m('Visitor', 'Which is your best-selling product?'), f('Sales rep', 'This one — the Sky lamp. It\'s cheaper than our other lamps and it uses less energy.'),
     m('Visitor', 'Can I have a brochure?'), f('Sales rep', 'Of course. Here\'s my business card too.')],
-    ex: [K.mc('What does the company make?', ['smart lights', 'phones', 'furniture'], 0), K.mc('Where is the head office?', ['Astana', 'Almaty', 'Kostanay'], 1), K.mc('How many employees are there?', ['about 18', 'about 80', 'about 800'], 1), K.tf('The Sky lamp uses more energy than the other lamps.', false)] });
+    ex: [K.mc('What does the company make?', ['smart lights', 'phones', 'furniture'], 0), K.mc('Where is the head office?', ['Cork', 'Dublin', 'Galway'], 1), K.mc('How many employees are there?', ['about 18', 'about 80', 'about 800'], 1), K.tf('The Sky lamp uses more energy than the other lamps.', false)] });
   A('be-a2', 'u4', { title: 'Checking in', intro: 'A business traveller arrives at a hotel.', script: [
     f('Receptionist', 'Good evening. Welcome to the Grand Hotel.'), m('Guest', 'Hi. I have a reservation. My name is Serik Akhmetov.'),
     f('Receptionist', 'Yes, a single room for three nights. Can I see your passport, please?'), m('Guest', 'Here you are. What time is breakfast?'),
@@ -17,10 +17,10 @@
     f('Receptionist', 'No problem. I\'ll book it for you.')],
     ex: [K.mc('How many nights is he staying?', ['one', 'two', 'three'], 2), K.mc('What does the receptionist ask to see?', ['his passport', 'his ticket', 'his credit card'], 0), K.mc('What is his room number?', ['214', '412', '421'], 1), K.mc('When does he need a taxi?', ['Friday 6 a.m.', 'Thursday 6 p.m.', 'Friday 10 a.m.'], 0)] });
   A('be-a2', 'u5', { title: 'Moving a meeting', intro: 'Two colleagues rearrange a meeting.', script: [
-    m('Daniyar', 'Hi Anna. Can we move Thursday\'s meeting? I\'m visiting a client that day.'), f('Anna', 'Sure. Are you free on Wednesday afternoon?'),
-    m('Daniyar', 'I\'m afraid not. How about Friday morning?'), f('Anna', 'Friday at ten is fine. But the report deadline is Friday at twelve.'),
-    m('Daniyar', 'Then let\'s meet at nine. We\'ll finish by half past ten.'), f('Anna', 'Perfect. I\'ll send a calendar invitation.')],
-    ex: [K.mc('Why can\'t Daniyar meet on Thursday?', ['he is ill', 'he is visiting a client', 'he is on holiday'], 1), K.tf('Daniyar is free on Wednesday afternoon.', false), K.mc('When is the report deadline?', ['Friday 10:00', 'Friday 12:00', 'Thursday 12:00'], 1), K.mc('What time is the new meeting?', ['9:00', '10:00', '10:30'], 0)] });
+    m('Omar', 'Hi Anna. Can we move Thursday\'s meeting? I\'m visiting a client that day.'), f('Anna', 'Sure. Are you free on Wednesday afternoon?'),
+    m('Omar', 'I\'m afraid not. How about Friday morning?'), f('Anna', 'Friday at ten is fine. But the report deadline is Friday at twelve.'),
+    m('Omar', 'Then let\'s meet at nine. We\'ll finish by half past ten.'), f('Anna', 'Perfect. I\'ll send a calendar invitation.')],
+    ex: [K.mc('Why can\'t Omar meet on Thursday?', ['he is ill', 'he is visiting a client', 'he is on holiday'], 1), K.tf('Omar is free on Wednesday afternoon.', false), K.mc('When is the report deadline?', ['Friday 10:00', 'Friday 12:00', 'Thursday 12:00'], 1), K.mc('What time is the new meeting?', ['9:00', '10:00', '10:30'], 0)] });
   A('be-a2', 'u6', { title: 'A wrong delivery', intro: 'A customer calls a supplier.', script: [
     f('Customer', 'Hello, I\'m calling about order 5523. You sent the wrong chairs.'), m('Supplier', 'I\'m very sorry. What did you receive?'),
     f('Customer', 'Black chairs. We ordered grey ones, and two of them are broken.'), m('Supplier', 'I apologise. We\'ll send the grey chairs tomorrow, and we\'ll collect the black ones.'),
@@ -37,29 +37,29 @@
   A('be-b1', 'u4', { title: 'Launching a campaign', intro: 'A marketing team plans an advert.', script: [
     f('Manager', 'Our target market is students aged eighteen to twenty-five. Where should we advertise?'), m('Assistant', 'Definitely online. Short videos work better than banners with that age group.'),
     f('Manager', 'What about influencers?'), m('Assistant', 'If we use local influencers, it\'ll cost less and feel more authentic.'),
-    f('Manager', 'Good. And the budget?'), m('Assistant', 'Two million tenge for the first month. We\'ll measure the results before we spend more.')],
+    f('Manager', 'Good. And the budget?'), m('Assistant', 'Twenty thousand euros for the first month. We\'ll measure the results before we spend more.')],
     ex: [K.mc('Who is the target market?', ['children', 'students aged 18–25', 'retired people'], 1), K.mc('What works best with this age group?', ['banners', 'short videos', 'newspaper ads'], 1), K.mc('Why use local influencers?', ['cheaper and more authentic', 'more famous', 'faster'], 0), K.mc('What is the first month\'s budget?', ['1 million', '2 million', '5 million'], 1)] });
   A('be-b1', 'u5', { title: 'A video call', intro: 'A team starts an online meeting.', script: [
-    m('Host', 'Hi everyone. Can you all hear me?'), f('Aigul', 'Sorry, you\'re breaking up a bit. Could you say that again?'),
-    m('Host', 'Can you hear me now?'), f('Aigul', 'Yes, much better, thanks.'),
+    m('Host', 'Hi everyone. Can you all hear me?'), f('Ana', 'Sorry, you\'re breaking up a bit. Could you say that again?'),
+    m('Host', 'Can you hear me now?'), f('Ana', 'Yes, much better, thanks.'),
     m('Host', 'Great. Before we start, Ben, could you mute your microphone? There\'s some background noise.'), m('Ben', 'Oops, sorry! Done.'),
-    m('Host', 'Thanks. First item: the sales figures. Aigul, could you share your screen?')],
-    ex: [K.mc('What is the first problem?', ['the host is breaking up', 'nobody joined', 'the camera is off'], 0), K.mc('Why should Ben mute?', ['background noise', 'he is late', 'he is speaking too much'], 0), K.mc('What is the first item?', ['the budget', 'the sales figures', 'the new office'], 1), K.mc('What is Aigul asked to do?', ['take notes', 'share her screen', 'leave'], 1)] });
+    m('Host', 'Thanks. First item: the sales figures. Ana, could you share your screen?')],
+    ex: [K.mc('What is the first problem?', ['the host is breaking up', 'nobody joined', 'the camera is off'], 0), K.mc('Why should Ben mute?', ['background noise', 'he is late', 'he is speaking too much'], 0), K.mc('What is the first item?', ['the budget', 'the sales figures', 'the new office'], 1), K.mc('What is Ana asked to do?', ['take notes', 'share her screen', 'leave'], 1)] });
   A('be-b1', 'u6', { title: 'Looking after a client', intro: 'A host welcomes a visiting client.', script: [
-    f('Host', 'Mr Grant, welcome to Kostanay! How was your flight?'), m('Client', 'Long, but fine, thank you.'),
+    f('Host', 'Mr Grant, welcome to Istanbul! How was your flight?'), m('Client', 'Long, but fine, thank you.'),
     f('Host', 'Would you like to go to the hotel first, or straight to the office?'), m('Client', 'The hotel first, if that\'s OK. I\'d like to freshen up.'),
-    f('Host', 'Of course. Tonight we\'ve booked a table at a traditional Kazakh restaurant. Do you have any dietary requirements?'), m('Client', 'I don\'t eat pork, but otherwise I\'ll try anything!'),
-    f('Host', 'Then you must try beshbarmak.')],
-    ex: [K.mc('Where does the client want to go first?', ['the office', 'the hotel', 'a restaurant'], 1), K.mc('What has the host booked?', ['a tour', 'a table at a Kazakh restaurant', 'a concert'], 1), K.mc('What doesn\'t the client eat?', ['fish', 'pork', 'meat'], 1), K.tf('The client\'s flight was short.', false)] });
+    f('Host', 'Of course. Tonight we\'ve booked a table at a traditional Turkish restaurant. Do you have any dietary requirements?'), m('Client', 'I don\'t eat pork, but otherwise I\'ll try anything!'),
+    f('Host', 'Then you must try the lamb kebab.')],
+    ex: [K.mc('Where does the client want to go first?', ['the office', 'the hotel', 'a restaurant'], 1), K.mc('What has the host booked?', ['a tour', 'a table at a Turkish restaurant', 'a concert'], 1), K.mc('What doesn\'t the client eat?', ['fish', 'pork', 'meat'], 1), K.tf('The client\'s flight was short.', false)] });
 
   /* ----- Business B2 ----- */
   A('be-b2', 'u3', { title: 'Hiring for the future', intro: 'Two HR managers discuss recruitment.', script: [
     m('HR 1', 'We\'ve shortlisted five candidates for the data role, but none of them has much leadership experience.'), f('HR 2', 'Should we widen the search, or develop someone internally?'),
     m('HR 1', 'Internal candidates are already familiar with the culture. Retention would be better too.'), f('HR 2', 'True. But we\'d need to invest in a mentoring programme.'),
-    m('HR 1', 'Which is still cheaper than a headhunter\'s fee.'), f('HR 2', 'Agreed. Let\'s interview the shortlist and talk to Aliya in finance — she\'s keen to move into analytics.')],
-    ex: [K.mc('How many candidates are shortlisted?', ['three', 'five', 'ten'], 1), K.mc('What do the candidates lack?', ['qualifications', 'leadership experience', 'languages'], 1), K.mc('What is cheaper than a headhunter?', ['a mentoring programme', 'advertising', 'a new office'], 0), K.mc('Who is Aliya?', ['a candidate from outside', 'an employee in finance', 'a headhunter'], 1)] });
+    m('HR 1', 'Which is still cheaper than a headhunter\'s fee.'), f('HR 2', 'Agreed. Let\'s interview the shortlist and talk to Amira in finance — she\'s keen to move into analytics.')],
+    ex: [K.mc('How many candidates are shortlisted?', ['three', 'five', 'ten'], 1), K.mc('What do the candidates lack?', ['qualifications', 'leadership experience', 'languages'], 1), K.mc('What is cheaper than a headhunter?', ['a mentoring programme', 'advertising', 'a new office'], 0), K.mc('Who is Amira?', ['a candidate from outside', 'an employee in finance', 'a headhunter'], 1)] });
   A('be-b2', 'u4', { title: 'Quarterly results', intro: 'A finance director presents the figures.', script: [
-    f('Director', 'Revenue rose by twelve per cent this quarter, to four hundred million tenge.'), f('Director', 'However, costs increased sharply because of higher fuel prices, so our profit margin fell slightly, from fifteen to thirteen per cent.'),
+    f('Director', 'Revenue rose by twelve per cent this quarter, to four million euros.'), f('Director', 'However, costs increased sharply because of higher fuel prices, so our profit margin fell slightly, from fifteen to thirteen per cent.'),
     m('CEO', 'What\'s the outlook for next quarter?'), f('Director', 'We expect sales to level off. If fuel prices stabilise, margins should recover.'),
     m('CEO', 'And cash flow?'), f('Director', 'Healthy. We\'re well within budget.')],
     ex: [K.mc('By how much did revenue rise?', ['2%', '12%', '20%'], 1), K.mc('Why did costs increase?', ['higher salaries', 'higher fuel prices', 'new offices'], 1), K.mc('What happened to the profit margin?', ['it rose to 15%', 'it fell from 15% to 13%', 'it stayed the same'], 1), K.mc('What does she expect next quarter?', ['sales to level off', 'sales to double', 'a loss'], 0)] });
@@ -92,7 +92,7 @@
     ex: [K.mc('In high-context cultures, much meaning is…', ['written down', 'in what isn\'t said', 'in numbers'], 1), K.mc('What can "maybe" sometimes mean?', ['yes', 'no', 'later'], 1), K.mc('Silence may signal…', ['reflection', 'anger', 'boredom'], 0), K.mc('Which is NOT the trainer\'s advice?', ['build rapport', 'ask open questions', 'assume your norms are the default'], 2)] });
   A('be-c1', 'u6', { title: 'Two minutes to pitch', intro: 'A founder pitches to investors.', script: [
     m('Founder', 'One in three farmers in our region loses part of their harvest to poor storage. Our sensors cut that loss by half.'), m('Founder', 'We already have two hundred paying customers and we\'re growing twenty per cent a month.'),
-    f('Investor', 'What are you asking for?'), m('Founder', 'Three hundred thousand dollars for fifteen per cent equity, to expand into Uzbekistan.'),
+    f('Investor', 'What are you asking for?'), m('Founder', 'Three hundred thousand dollars for fifteen per cent equity, to expand into Brazil.'),
     f('Investor', 'What\'s stopping a bigger competitor from copying you?'), m('Founder', 'Our data. Four years of local harvest data that nobody else has.')],
     ex: [K.mc('How many farmers lose part of their harvest?', ['one in two', 'one in three', 'one in ten'], 1), K.mc('How fast is the company growing?', ['10% a month', '20% a month', '20% a year'], 1), K.mc('How much equity is offered?', ['5%', '15%', '30%'], 1), K.mc('What protects them from competitors?', ['patents', 'their data', 'low prices'], 1)] });
 
@@ -106,12 +106,12 @@
     ex: [K.gap('Surname: ____', 'Wells', 'wells'), K.mc('Cost of off-peak membership?', ['£24', '£32', '£42'], 0), K.mc('Off-peak means before…', ['10 a.m.', '4 p.m.', '6 p.m.'], 1), K.mc('Induction date and time?', ['Tuesday 14th, 10:15', 'Thursday 14th, 10:50', 'Tuesday 4th, 10:15'], 0)] });
   A('ielts', 'u5', { title: 'Speaking Part 2: a model answer', intro: 'Listen to a candidate answer the cue card "Describe a place you enjoy visiting".', script: [
     f('Examiner', 'You have one minute to prepare. Describe a place you enjoy visiting. Please begin.'),
-    m('Candidate', 'I\'d like to talk about Burabay, a lake district about four hours from my home town. I first went there with my family when I was about ten.'),
+    m('Candidate', 'I\'d like to talk about the Lake District, about four hours from my home town. I first went there with my family when I was about ten.'),
     m('Candidate', 'What I love most is the contrast — you have these strange granite rocks rising straight out of pine forest, and the lakes are incredibly clear.'),
     m('Candidate', 'I usually go in late summer, when it\'s warm but not crowded. We hike, swim, and in the evenings we just sit by the water.'),
     m('Candidate', 'I suppose the reason I enjoy it so much is that it\'s the one place where I completely switch off my phone.'),
     f('Examiner', 'Thank you. Would you recommend it to tourists?')],
-    ex: [K.mc('How long does the candidate have to prepare?', ['30 seconds', 'one minute', 'two minutes'], 1), K.mc('How far is Burabay from his home town?', ['one hour', 'four hours', 'a day'], 1), K.mc('What contrast does he describe?', ['rocks and forest', 'city and village', 'snow and sand'], 0), K.mc('Why does he enjoy it most?', ['the food', 'he switches off his phone', 'it is cheap'], 1), K.tf('He usually goes in winter.', false)] });
+    ex: [K.mc('How long does the candidate have to prepare?', ['30 seconds', 'one minute', 'two minutes'], 1), K.mc('How far is the Lake District from his home town?', ['one hour', 'four hours', 'a day'], 1), K.mc('What contrast does he describe?', ['rocks and forest', 'city and village', 'snow and sand'], 0), K.mc('Why does he enjoy it most?', ['the food', 'he switches off his phone', 'it is cheap'], 1), K.tf('He usually goes in winter.', false)] });
   A('ielts', 'u6', { title: 'Planning a discussion essay', intro: 'A teacher and student plan a Writing Task 2 essay.', script: [
     f('Teacher', 'The question: some people think university should be free; others think students should pay. Discuss both views and give your opinion.'), m('Student', 'So I need both sides, plus my own view?'),
     f('Teacher', 'Exactly. Body paragraph one: free education widens access. Body two: fees fund quality and make students value it.'), m('Student', 'And where does my opinion go?'),

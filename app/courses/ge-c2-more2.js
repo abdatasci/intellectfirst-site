@@ -111,10 +111,10 @@ turn the page | idiom | to start a new period after a difficult one | It's time 
     K.mc('What did the doctored photo show?', ['a birthday party', 'a hot-air balloon ride', 'a school trip'], 1), K.mc('Roughly how many participants came to recall the event?', ['a few', 'about half', 'almost all'], 1),
     K.mc('What happened with each interview?', ['The memory faded.', 'The memory became richer.', 'Participants realised it was false.'], 1), K.mc('When is the follow-up study due to start?', ['next month', 'next year', 'in five years'], 1)] });
   IFX.listening('ge-c2', 'u11', { title: 'Two homes', intro: 'A researcher talks about growing up between two countries.', script: [
-    f('Host', 'You grew up in Mongolia but now live in Almaty. Where is home?'), m('Researcher', 'Both, and occasionally neither. My family are part of the Kazakh diaspora in Bayan-Ölgii.'),
-    f('Host', 'Did you feel rootless?'), m('Researcher', 'Not as a child. Our traditions were preserved remarkably faithfully — sometimes more so than in Kazakhstan itself.'),
+    f('Host', 'You grew up in Argentina but now live in Cardiff. Where is home?'), m('Researcher', 'Both, and occasionally neither. My family are part of the Welsh community in Patagonia.'),
+    f('Host', 'Did you feel rootless?'), m('Researcher', 'Not as a child. Our traditions were preserved remarkably faithfully — sometimes more so than in Wales itself.'),
     f('Host', 'And now?'), m('Researcher', 'I straddle two worlds. Professionally, it\'s an asset. Personally, I\'ve accepted that belonging isn\'t a zero-sum choice.')], ex: [
-    K.mc('Where did the researcher grow up?', ['China', 'Mongolia', 'Turkey'], 1), K.mc('How were traditions preserved in his community?', ['poorly', 'remarkably faithfully', 'only by elders'], 1),
+    K.mc('Where did the researcher grow up?', ['Chile', 'Argentina', 'Turkey'], 1), K.mc('How were traditions preserved in his community?', ['poorly', 'remarkably faithfully', 'only by elders'], 1),
     K.mc('How does he see living between two worlds professionally?', ['as a disadvantage', 'as an asset', 'as irrelevant'], 1), K.tf('He believes belonging must be one place or the other.', false)] });
   IFX.listening('ge-c2', 'u12', { title: 'A farewell speech', intro: 'A retiring director speaks to her staff.', script: [
     f('Director', 'I\'d been hoping to keep this short, but after twenty-two years, that may be ambitious.'), f('Director', 'It\'s a bittersweet moment. I\'m relinquishing a role I\'ve loved, but I leave the institute in extraordinary hands.'),

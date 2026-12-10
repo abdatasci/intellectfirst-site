@@ -99,28 +99,28 @@ pay it forward | idiom | to repay kindness by being kind to someone else | My te
          K.tf('The writer suggests the most lasting legacies are often unrecorded.', true)]] }
   ]);
   IFX.listening('ge-c1', 'u9', { title: 'Reverse mentoring', intro: 'A senior manager and a junior employee discuss a mentoring scheme.', script: [
-    f('Gulnara', 'I\'ll be honest — I was sceptical. What could a 23-year-old teach me after thirty years in banking?'), m('Arman', 'And what surprised me was how much you already knew. You just hadn\'t had time to use the tools.'),
-    f('Gulnara', 'It was the social media side that I struggled with. You made it feel manageable.'), m('Arman', 'And it\'s you who taught me how to handle difficult clients. I used to take every complaint personally.'),
-    f('Gulnara', 'What we both learned, I think, is that the stereotypes are mostly wrong.'), m('Arman', 'Exactly. All it took was an hour a week.')], ex: [
-    K.mc('How did Gulnara feel at first?', ['excited', 'sceptical', 'nervous'], 1), K.mc('What did Gulnara struggle with?', ['managing staff', 'social media', 'difficult clients'], 1),
-    K.mc('What did Arman learn?', ['how to handle difficult clients', 'how to use new tools', 'banking law'], 0), K.mc('How much time did the scheme take?', ['an hour a day', 'an hour a week', 'a day a month'], 1)] });
+    f('Isabel', 'I\'ll be honest — I was sceptical. What could a 23-year-old teach me after thirty years in banking?'), m('Diego', 'And what surprised me was how much you already knew. You just hadn\'t had time to use the tools.'),
+    f('Isabel', 'It was the social media side that I struggled with. You made it feel manageable.'), m('Diego', 'And it\'s you who taught me how to handle difficult clients. I used to take every complaint personally.'),
+    f('Isabel', 'What we both learned, I think, is that the stereotypes are mostly wrong.'), m('Diego', 'Exactly. All it took was an hour a week.')], ex: [
+    K.mc('How did Isabel feel at first?', ['excited', 'sceptical', 'nervous'], 1), K.mc('What did Isabel struggle with?', ['managing staff', 'social media', 'difficult clients'], 1),
+    K.mc('What did Diego learn?', ['how to handle difficult clients', 'how to use new tools', 'banking law'], 0), K.mc('How much time did the scheme take?', ['an hour a day', 'an hour a week', 'a day a month'], 1)] });
   IFX.listening('ge-c1', 'u10', { title: 'A retracted paper', intro: 'Two researchers discuss a colleague\'s retracted study.', script: [
-    m('Timur', 'Did you hear the journal has retracted Nurlan\'s paper?'), f('Dana', 'I did. He can\'t have committed fraud, surely?'),
-    m('Timur', 'No, it was an oversight. Someone must have mixed up two data files. The results simply couldn\'t be replicated.'),
-    f('Dana', 'The reviewers should have spotted it. The numbers were almost too perfect.'), m('Timur', 'In hindsight, yes. But he\'s handled it well. He contacted the journal himself as soon as he found the error.'),
+    m('Kenji', 'Did you hear the journal has retracted Jin\'s paper?'), f('Dana', 'I did. He can\'t have committed fraud, surely?'),
+    m('Kenji', 'No, it was an oversight. Someone must have mixed up two data files. The results simply couldn\'t be replicated.'),
+    f('Dana', 'The reviewers should have spotted it. The numbers were almost too perfect.'), m('Kenji', 'In hindsight, yes. But he\'s handled it well. He contacted the journal himself as soon as he found the error.'),
     f('Dana', 'Then he needn\'t have worried so much about his reputation. That\'s exactly what a good scientist does.')], ex: [
-    K.mc('What caused the problem?', ['fraud', 'mixed-up data files', 'a conflict of interest'], 1), K.mc('Who contacted the journal?', ['a reviewer', 'Nurlan himself', 'Timur'], 1),
-    K.mc('Dana thinks the reviewers …', ['did a good job', 'should have spotted the error', 'were biased'], 1), K.tf('Dana believes Nurlan\'s reputation is ruined.', false)] });
+    K.mc('What caused the problem?', ['fraud', 'mixed-up data files', 'a conflict of interest'], 1), K.mc('Who contacted the journal?', ['a reviewer', 'Jin himself', 'Kenji'], 1),
+    K.mc('Dana thinks the reviewers …', ['did a good job', 'should have spotted the error', 'were biased'], 1), K.tf('Dana believes Jin\'s reputation is ruined.', false)] });
   IFX.listening('ge-c1', 'u11', { title: 'The creative process', intro: 'An award-winning illustrator talks about her work.', script: [
-    m('Interviewer', 'Where do your ideas come from?'), f('Aisulu', 'Honestly, mostly from boredom. I take long walks without my phone, and my mind starts making connections.'),
-    m('Interviewer', 'Do you plan every illustration in detail?'), f('Aisulu', 'Not at all. I do dozens of quick sketches. It\'s a time-consuming process, but most of the good ideas appear by trial and error.'),
-    m('Interviewer', 'What stifles creativity, in your view?'), f('Aisulu', 'Fear. When I worked at a large agency, every idea had to be safe. I left to work freelance, and that was my breakthrough moment.')], ex: [
-    K.mc('Where do Aisulu\'s ideas mostly come from?', ['other artists', 'boredom and walks', 'her clients'], 1), K.mc('How does she plan illustrations?', ['in great detail', 'with many quick sketches', 'with software'], 1),
+    m('Interviewer', 'Where do your ideas come from?'), f('Hana', 'Honestly, mostly from boredom. I take long walks without my phone, and my mind starts making connections.'),
+    m('Interviewer', 'Do you plan every illustration in detail?'), f('Hana', 'Not at all. I do dozens of quick sketches. It\'s a time-consuming process, but most of the good ideas appear by trial and error.'),
+    m('Interviewer', 'What stifles creativity, in your view?'), f('Hana', 'Fear. When I worked at a large agency, every idea had to be safe. I left to work freelance, and that was my breakthrough moment.')], ex: [
+    K.mc('Where do Hana\'s ideas mostly come from?', ['other artists', 'boredom and walks', 'her clients'], 1), K.mc('How does she plan illustrations?', ['in great detail', 'with many quick sketches', 'with software'], 1),
     K.mc('What stifles creativity, in her view?', ['fear', 'money', 'technology'], 0), K.mc('What was her breakthrough moment?', ['winning an award', 'leaving to work freelance', 'joining an agency'], 1)] });
   IFX.listening('ge-c1', 'u12', { title: 'A teacher remembered', intro: 'Two former students talk at a school reunion.', script: [
-    f('Saule', 'Do you remember Mr Bekov, our physics teacher?'), m('Erlan', 'How could I forget? Frankly, he\'s the reason I became an engineer.'),
-    f('Saule', 'As it happens, I visited him last month. He\'s ninety now.'), m('Erlan', 'Really? How is he?'),
-    f('Saule', 'Sharp as ever. Mind you, he still complained about my handwriting!'), m('Erlan', 'Ha! Anyway, I\'d love to see him. I want to tell him I now mentor students myself — paying it forward, in a way.')], ex: [
+    f('Sofia', 'Do you remember Mr Bekov, our physics teacher?'), m('Mateo', 'How could I forget? Frankly, he\'s the reason I became an engineer.'),
+    f('Sofia', 'As it happens, I visited him last month. He\'s ninety now.'), m('Mateo', 'Really? How is he?'),
+    f('Sofia', 'Sharp as ever. Mind you, he still complained about my handwriting!'), m('Mateo', 'Ha! Anyway, I\'d love to see him. I want to tell him I now mentor students myself — paying it forward, in a way.')], ex: [
     K.mc('What subject did Mr Bekov teach?', ['maths', 'physics', 'chemistry'], 1), K.mc('How old is Mr Bekov now?', ['eighty', 'eighty-five', 'ninety'], 2),
-    K.mc('What did he still complain about?', ['Saule\'s handwriting', 'Erlan\'s job', 'modern schools'], 0), K.mc('What does Erlan do now?', ['He teaches physics.', 'He mentors students.', 'He runs a school.'], 1)] });
+    K.mc('What did he still complain about?', ['Sofia\'s handwriting', 'Mateo\'s job', 'modern schools'], 0), K.mc('What does Mateo do now?', ['He teaches physics.', 'He mentors students.', 'He runs a school.'], 1)] });
 })();

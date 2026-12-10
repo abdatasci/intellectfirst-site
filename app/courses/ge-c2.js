@@ -19,7 +19,7 @@ IFX.course({
       rule: "<p>Cleft sentences split one idea into two parts to put <b>focus</b> on the most important information.</p><table><tr><td><b>It</b> + be + focus + <b>that / who</b></td><td><b>It was</b> the tone, not the words, <b>that</b> offended her.</td></tr><tr><td><b>What</b> + clause + be</td><td><b>What</b> I find surprising <b>is</b> how quickly it spread.</td></tr><tr><td><b>All</b> (= the only thing)</td><td><b>All</b> we need <b>is</b> a little more time.</td></tr><tr><td><b>The reason why / The place where</b></td><td><b>The reason why</b> it failed <b>was</b> poor timing.</td></tr></table>",
       ex: [
         { t: 'mc', q: '___ annoys me is the constant noise.', o: ['That', 'What', 'It'], a: 1 },
-        { t: 'mc', q: 'It was Aliya ___ found the mistake.', o: ['which', 'who', 'what'], a: 1 },
+        { t: 'mc', q: 'It was Amira ___ found the mistake.', o: ['which', 'who', 'what'], a: 1 },
         { t: 'gap', q: '___ I want is a straight answer.', a: ['All', 'What'] },
         { t: 'mc', q: 'Choose the sentence that focuses on the time.', o: ['It was in 2019 that we met.', 'We met in 2019, it was.', 'What we met was 2019.'], a: 0 },
         { t: 'order', a: 'What really matters is how you say it.' }

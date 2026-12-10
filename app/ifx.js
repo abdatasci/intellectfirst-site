@@ -208,7 +208,7 @@
     if (lines.length > 1 && window.IFVoice && IFVoice.cast && !lines.some(function (x) { return x.v; })) IFVoice.cast(lines);   // multi-cast: each speaker their own voice
     lines.forEach(function (x, i) {
       try {
-        var u = new SpeechSynthesisUtterance(x.t); u.lang = langOf(x.t); u.rate = .95; u.ifVoice = x.v || (x.g === 'm' ? 'male' : 'female');
+        var u = new SpeechSynthesisUtterance(x.t); u.lang = langOf(x.t); u.rate = .95; u.ifVoice = x.v || (x.g === 'm' ? 'male' : 'female'); if (x.a) u.ifAccent = x.a;
         u.onstart = function () { onLine && onLine(x); };
         if (i === lines.length - 1) u.onend = function () { onLine && onLine(null); onDone && onDone(); };
         speechSynthesis.speak(u);

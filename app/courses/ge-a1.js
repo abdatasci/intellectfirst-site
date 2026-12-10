@@ -6,7 +6,7 @@ IFX.course({
   units: [
   { id: 'u1', title: 'Hello!', topic: 'People', lessons: [
     { id: 'v', type: 'vocab', title: 'Names, countries and jobs', words: [
-      { w: 'name', p: 'noun', d: 'what people call you', e: "My name is Aliya.", ru: 'имя' },
+      { w: 'name', p: 'noun', d: 'what people call you', e: "My name is Amira.", ru: 'имя' },
       { w: 'country', p: 'noun', d: 'a nation, for example Kazakhstan or Italy', e: "What country are you from?", ru: 'страна' },
       { w: 'from', p: 'preposition', d: 'used to say where a person was born or lives', e: "I'm from Kostanay.", ru: 'из' },
       { w: 'job', p: 'noun', d: 'the work you do for money', e: "What's your job?", ru: 'работа' },
@@ -16,7 +16,7 @@ IFX.course({
       { w: 'phone number', p: 'noun', d: 'the numbers you use to call someone', e: "What's your phone number?", ru: 'номер телефона' }
     ]},
     { id: 'g', type: 'grammar', title: 'The verb be: am, is, are',
-      rule: "<p>Use <b>be</b> to say who or what someone is.</p><table><tr><td>I</td><td><b>am</b> ('m) — I'm Aliya.</td></tr><tr><td>he / she / it</td><td><b>is</b> ('s) — She's a teacher.</td></tr><tr><td>you / we / they</td><td><b>are</b> ('re) — We're students.</td></tr></table><p>Negative: I'm <b>not</b>, he <b>isn't</b>, they <b>aren't</b>. Question: <b>Are</b> you married? <b>Is</b> he from Almaty?</p>",
+      rule: "<p>Use <b>be</b> to say who or what someone is.</p><table><tr><td>I</td><td><b>am</b> ('m) — I'm Amira.</td></tr><tr><td>he / she / it</td><td><b>is</b> ('s) — She's a teacher.</td></tr><tr><td>you / we / they</td><td><b>are</b> ('re) — We're students.</td></tr></table><p>Negative: I'm <b>not</b>, he <b>isn't</b>, they <b>aren't</b>. Question: <b>Are</b> you married? <b>Is</b> he from Almaty?</p>",
       ex: [
         { t: 'mc', q: 'I ___ a student.', o: ['am', 'is', 'are'], a: 0 },
         { t: 'mc', q: 'She ___ from Astana.', o: ['am', 'is', 'are'], a: 1 },
@@ -26,16 +26,16 @@ IFX.course({
         { t: 'order', a: 'Where are you from?' }
       ]},
     { id: 'r', type: 'reading', title: 'Meet the class', photo: '/media/spaces/studio-1.webp', alt: 'A small English class at IF Academy',
-      text: "Hello! My name is Dana. I'm twenty years old and I'm from Rudny. I'm a student at the university. My phone number is in the class group.\n\nThis is Marat. He's my classmate. He isn't a student — he's a doctor! He's thirty-two and he's married.\n\nOur teacher is Mr Ben. He's from England, but he lives in Kostanay now. Our class is small and friendly. We're all happy to learn English.",
+      text: "Hello! My name is Dana. I'm twenty years old and I'm from Rudny. I'm a student at the university. My phone number is in the class group.\n\nThis is Lukas. He's my classmate. He isn't a student — he's a doctor! He's thirty-two and he's married.\n\nOur teacher is Mr Ben. He's from England, but he lives in Kostanay now. Our class is small and friendly. We're all happy to learn English.",
       ex: [
         { t: 'mc', q: 'Where is Dana from?', o: ['Kostanay', 'Rudny', 'England'], a: 1 },
-        { t: 'tf', q: 'Marat is a student.', a: false },
-        { t: 'mc', q: "What is Marat's job?", o: ['teacher', 'doctor', 'student'], a: 1 },
+        { t: 'tf', q: 'Lukas is a student.', a: false },
+        { t: 'mc', q: "What is Lukas's job?", o: ['teacher', 'doctor', 'student'], a: 1 },
         { t: 'tf', q: 'The teacher is from England.', a: true },
         { t: 'mc', q: 'The class is…', o: ['big', 'small and friendly', 'boring'], a: 1 }
       ]},
     { id: 'c', type: 'check', title: 'Unit check', ex: [
-      { t: 'mc', q: 'My ___ is Timur.', o: ['name', 'job', 'country'], a: 0 },
+      { t: 'mc', q: 'My ___ is Kenji.', o: ['name', 'job', 'country'], a: 0 },
       { t: 'mc', q: 'We ___ from Kazakhstan.', o: ['is', 'are', 'am'], a: 1 },
       { t: 'gap', q: 'I ___ (not) a teacher.', a: ["'m not", 'am not'] },
       { t: 'mc', q: 'A person who studies is a…', o: ['teacher', 'student', 'doctor'], a: 1 },
@@ -65,12 +65,12 @@ IFX.course({
         { t: 'order', a: 'She has got two brothers.' }
       ]},
     { id: 'r', type: 'reading', title: 'My home', photo: '/media/spaces/reading-1.webp', alt: 'A cosy room with books and lamps',
-      text: "Hi, I'm Asel. I live with my family in a flat in Kostanay. It isn't very big, but it's nice.\n\nI've got one brother and one sister. My brother's name is Daulet. He's sixteen. My sister is Aruzhan. She's eight and she's very funny.\n\nOur flat has got three bedrooms, a kitchen and a living room. My favourite room is the kitchen — my mother cooks there every evening and we eat together. My father hasn't got a lot of free time, but at weekends we watch films.",
+      text: "Hi, I'm Yuki. I live with my family in a flat in Kostanay. It isn't very big, but it's nice.\n\nI've got one brother and one sister. My brother's name is Daulet. He's sixteen. My sister is Priya. She's eight and she's very funny.\n\nOur flat has got three bedrooms, a kitchen and a living room. My favourite room is the kitchen — my mother cooks there every evening and we eat together. My father hasn't got a lot of free time, but at weekends we watch films.",
       ex: [
-        { t: 'tf', q: 'Asel lives in a house.', a: false },
+        { t: 'tf', q: 'Yuki lives in a house.', a: false },
         { t: 'mc', q: 'How old is Daulet?', o: ['eight', 'sixteen', 'ten'], a: 1 },
         { t: 'mc', q: 'How many bedrooms has the flat got?', o: ['two', 'three', 'four'], a: 1 },
-        { t: 'mc', q: "What is Asel's favourite room?", o: ['the bedroom', 'the living room', 'the kitchen'], a: 2 },
+        { t: 'mc', q: "What is Yuki's favourite room?", o: ['the bedroom', 'the living room', 'the kitchen'], a: 2 },
         { t: 'tf', q: 'The family watch films at weekends.', a: true }
       ]},
     { id: 'c', type: 'check', title: 'Unit check', ex: [

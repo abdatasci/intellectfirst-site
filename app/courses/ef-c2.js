@@ -30,7 +30,7 @@
         "<tr><td><b>should</b> — after <i>if</i>/<i>in case</i> (formal), subjunctive use</td><td><b>Should</b> you need help, call me. · It's vital that he <b>should</b> be told.</td></tr></table>",
         [mc('My flatmate ___ leave the lights on — it drives me mad!', ['would', 'will', 'should'], 1, 'Stressed will = an irritating habit now.'),
          mc('When we were kids, Dad ___ take us fishing every Sunday.', ['would', 'will', 'should'], 0),
-         mc('Someone at the door? That ___ be Aidos — he said he\'d come at six.', ['would', 'will', 'should'], 1),
+         mc('Someone at the door? That ___ be Carlos — he said he\'d come at six.', ['would', 'will', 'should'], 1),
          gap('___ you require further information, do not hesitate to contact us.', ['Should']),
          mc('I ___ say that the plan is a little ambitious. (polite opinion)', ['will', 'would', 'should'], 1),
          order('The parcel should arrive by the end of the week.')]),
@@ -263,11 +263,11 @@
         W('TBC', 'initialism', 'to be confirmed', 'Date: 12 May, venue TBC.', 'уточняется')]),
       L('Can a four-day week work?', 'A manager and an employee discuss a trial at their company.', [
         f('Dana', "So, six months into the four-day-week trial — what's the verdict from HR?"),
-        m('Marat', "By and large, positive. Productivity hasn't dropped; in fact our main KPI, customer satisfaction, has gone up slightly."),
+        m('Lukas', "By and large, positive. Productivity hasn't dropped; in fact our main KPI, customer satisfaction, has gone up slightly."),
         f('Dana', "And sick days?"),
-        m('Marat', "Down by almost a third. People have been coming in rested. The cons? Some clients expect replies on Fridays, so we've had to rota a small team."),
+        m('Lukas', "Down by almost a third. People have been coming in rested. The cons? Some clients expect replies on Fridays, so we've had to rota a small team."),
         f('Dana', "Will the CEO make it permanent?"),
-        m('Marat', "The board meets in March — that's TBC. But I'd be surprised if they reversed it. Staff turnover has fallen too, which saves a fortune in recruitment.")
+        m('Lukas', "The board meets in March — that's TBC. But I'd be surprised if they reversed it. Staff turnover has fallen too, which saves a fortune in recruitment.")
       ], [
         mc('What happened to productivity?', ['It dropped.', 'It stayed the same or improved.', 'It halved.'], 1),
         mc('By how much did sick days fall?', ['by about a third', 'by half', 'not at all'], 0),
@@ -325,15 +325,15 @@
         W('stereotype', 'noun', 'a fixed, simplified idea about a type of person', 'The film challenges stereotypes.', 'стереотип'),
         W('assimilate', 'verb', 'to become part of a society and accept its customs', 'Children assimilate faster than adults.', 'ассимилироваться')]),
       L('Culture shock in reverse', 'Two people discuss coming home after years abroad.', [
-        m('Arman', "Everyone warns you about culture shock abroad. Nobody warned me about coming home."),
+        m('Diego', "Everyone warns you about culture shock abroad. Nobody warned me about coming home."),
         f('Sofia', "Reverse culture shock! I felt it after Spain. The longer I'd been away, the stranger everything seemed — even queuing."),
-        m('Arman', "Exactly. In London people apologise constantly, whereas here we're more direct. At first I found it almost rude — my own culture!"),
+        m('Diego', "Exactly. In London people apologise constantly, whereas here we're more direct. At first I found it almost rude — my own culture!"),
         f('Sofia', "And friends weren't nearly as interested in my stories as I expected. That made me feel quite resentful, honestly."),
-        m('Arman', "Much as I love being back, I miss being anonymous. Here everyone knows your business."),
+        m('Diego', "Much as I love being back, I miss being anonymous. Here everyone knows your business."),
         f('Sofia', "It took me about a year to feel content again. You end up somewhere in between — not fully either.")
       ], [
-        mc('What surprised Arman?', ['culture shock abroad', 'culture shock when returning home', 'the weather'], 1),
-        mc('How does Arman compare London and home?', ['London is more direct.', 'People at home are more direct.', 'They are the same.'], 1),
+        mc('What surprised Diego?', ['culture shock abroad', 'culture shock when returning home', 'the weather'], 1),
+        mc('How does Diego compare London and home?', ['London is more direct.', 'People at home are more direct.', 'They are the same.'], 1),
         mc('Why did Sofia feel resentful?', ['Friends weren\'t very interested in her stories.', 'She lost her job.', 'Prices had risen.'], 0),
         tf('Sofia felt completely settled within a month.', false)
       ]),

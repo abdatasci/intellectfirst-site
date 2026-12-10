@@ -26,11 +26,11 @@ IFX.course({
         { t: 'order', a: 'They never watch TV in the morning.' }
       ]},
     { id: 'r', type: 'reading', title: 'A day in Kostanay', photo: 'NBzV5F_4bPA', alt: 'People walking in a city street in the morning',
-      text: 'Aigerim is twenty-four and she works at a travel agency in the centre of Kostanay. She usually wakes up at half past six. She has a quick breakfast — tea and bread with honey — and then she commutes to work by bus. The journey takes about twenty minutes.\n\nShe starts work at eight thirty. In the morning she answers emails and phone calls from customers. She has a break at one o\'clock and often eats lunch with her colleagues in a small café near the office.\n\nAigerim finishes work at six. Three evenings a week she goes to English classes, because she wants to work with tourists from other countries. On the other evenings she cooks dinner with her mother or meets friends. She rarely watches TV — she prefers reading. She goes to bed at about eleven.',
+      text: 'Chloe is twenty-four and she works at a travel agency in the centre of Kostanay. She usually wakes up at half past six. She has a quick breakfast — tea and bread with honey — and then she commutes to work by bus. The journey takes about twenty minutes.\n\nShe starts work at eight thirty. In the morning she answers emails and phone calls from customers. She has a break at one o\'clock and often eats lunch with her colleagues in a small café near the office.\n\nAigerim finishes work at six. Three evenings a week she goes to English classes, because she wants to work with tourists from other countries. On the other evenings she cooks dinner with her mother or meets friends. She rarely watches TV — she prefers reading. She goes to bed at about eleven.',
       ex: [
-        { t: 'mc', q: 'How does Aigerim go to work?', o: ['She walks.', 'She takes the bus.', 'She drives.'], a: 1 },
+        { t: 'mc', q: 'How does Chloe go to work?', o: ['She walks.', 'She takes the bus.', 'She drives.'], a: 1 },
         { t: 'mc', q: 'What does she do in the morning at work?', o: ['She meets tourists.', 'She answers emails and calls.', 'She cooks lunch.'], a: 1 },
-        { t: 'tf', q: 'Aigerim goes to English classes every evening.', a: false, why: 'Three evenings a week.' },
+        { t: 'tf', q: 'Chloe goes to English classes every evening.', a: false, why: 'Three evenings a week.' },
         { t: 'tf', q: 'She wants to work with tourists.', a: true },
         { t: 'mc', q: 'What does she rarely do?', o: ['read', 'watch TV', 'meet friends'], a: 1 }
       ]},
@@ -65,13 +65,13 @@ IFX.course({
         { t: 'order', a: 'We don\'t have much time.' }
       ]},
     { id: 'r', type: 'reading', title: 'The best coffee in town', photo: 'w06oJlBLc58', alt: 'A barista serving coffee to a customer',
-      text: 'Daniyar opened his small café two years ago. "At first I didn\'t have much money," he says, "so I bought only one coffee machine and six tables." Now the café is one of the most popular places on the street.\n\nThe menu is short. There are some cakes, a few sandwiches and, of course, a lot of different coffees. "People don\'t want a long menu. They want good food and friendly service," Daniyar explains. His most popular dessert is a honey cake from his grandmother\'s recipe.\n\nStudents often come in the afternoon to study, and in the morning there are many office workers who order coffee as a takeaway. On Saturdays there is live music. Daniyar\'s plan for next year? "A second café — but not too big!"',
+      text: 'Omar opened his small café two years ago. "At first I didn\'t have much money," he says, "so I bought only one coffee machine and six tables." Now the café is one of the most popular places on the street.\n\nThe menu is short. There are some cakes, a few sandwiches and, of course, a lot of different coffees. "People don\'t want a long menu. They want good food and friendly service," Omar explains. His most popular dessert is a honey cake from his grandmother\'s recipe.\n\nStudents often come in the afternoon to study, and in the morning there are many office workers who order coffee as a takeaway. On Saturdays there is live music. Omar\'s plan for next year? "A second café — but not too big!"',
       ex: [
-        { t: 'mc', q: 'Why did Daniyar buy only one coffee machine?', o: ['He didn\'t have much money.', 'The café was very big.', 'He didn\'t like coffee.'], a: 0 },
+        { t: 'mc', q: 'Why did Omar buy only one coffee machine?', o: ['He didn\'t have much money.', 'The café was very big.', 'He didn\'t like coffee.'], a: 0 },
         { t: 'tf', q: 'The café has a very long menu.', a: false },
         { t: 'mc', q: 'Where is the honey cake recipe from?', o: ['a cookbook', 'his grandmother', 'a customer'], a: 1 },
         { t: 'mc', q: 'Who buys takeaway coffee in the morning?', o: ['students', 'musicians', 'office workers'], a: 2 },
-        { t: 'tf', q: 'Daniyar wants to open a very big café.', a: false }
+        { t: 'tf', q: 'Omar wants to open a very big café.', a: false }
       ]},
     { id: 'c', type: 'check', title: 'Unit check', ex: [
       { t: 'mc', q: 'Could we have the ___, please? We want to pay.', o: ['menu', 'bill', 'tip'], a: 1 },
@@ -104,7 +104,7 @@ IFX.course({
         { t: 'order', a: 'We didn\'t have time for sightseeing.' }
       ]},
     { id: 'r', type: 'reading', title: 'A trip that went wrong — and right', photo: 'w66RJBGihks', alt: 'A traveller with a suitcase on a train platform',
-      text: 'Last March, Timur and his friend Asel decided to travel to Almaty for a long weekend. They booked their train tickets online and found a cheap hotel near the mountains.\n\nOn Friday evening they arrived at the station with their luggage, but there was a problem: a four-hour delay. "We were tired and a bit angry," Timur remembers. "But then we met a family from Shymkent on the platform. They had a big bag of food and they shared it with us!"\n\nThe journey took almost a whole day, so they had only two days for sightseeing. They went up to Shymbulak, walked around the city centre and tried a lot of new food. "We didn\'t see everything," says Asel, "but it was a great trip. Next time we\'ll fly!"',
+      text: 'Last March, Kenji and his friend Yuki decided to travel to Almaty for a long weekend. They booked their train tickets online and found a cheap hotel near the mountains.\n\nOn Friday evening they arrived at the station with their luggage, but there was a problem: a four-hour delay. "We were tired and a bit angry," Kenji remembers. "But then we met a family from Shymkent on the platform. They had a big bag of food and they shared it with us!"\n\nThe journey took almost a whole day, so they had only two days for sightseeing. They went up to Shymbulak, walked around the city centre and tried a lot of new food. "We didn\'t see everything," says Yuki, "but it was a great trip. Next time we\'ll fly!"',
       ex: [
         { t: 'mc', q: 'How did they book the tickets?', o: ['at the station', 'online', 'by phone'], a: 1 },
         { t: 'mc', q: 'What was the problem at the station?', o: ['They lost their luggage.', 'The train was late.', 'There were no tickets.'], a: 1 },
