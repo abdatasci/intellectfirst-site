@@ -1167,6 +1167,7 @@
   /* ---------- IF Online Classroom: online lessons (Jitsi) + lesson slides (view-only) ---------- */
   var LESSONS = null, CKEYS = {}, VIEWER = null;
   var BOOKS_ORDER = ['b-speak-a2b1', 'b-conv-b2', 'b-teensbook-a2b1', 'b-teens-a2', 'b-teens-b1', 'b-ef-a0', 'b-ef-a1', 'b-ef-a2', 'b-ef-b1', 'b-ef-b1p', 'b-ef-b2', 'b-ef-c1', 'b-ef-c1p', 'b-gold-b2', 'b-teens-b2', 'b-ge-a1', 'b-ge-a2', 'b-ge-b1', 'b-ge-b2', 'b-ge-c1', 'b-ge-c2', 'b-wl', 'b-flyers', 'b-ket', 'b-pet', 'b-ielts', 'b-giu', 'b-eslb-a1', 'b-eslb-a2', 'b-eslb-a2b1-biz', 'b-eslb-b1', 'b-eslb-b1b2-teen', 'b-eslb-b2', 'b-eslb-b2c1', 'b-eslb-c1', 'b-eslb-c1c2'];
+  var REPLACED_BY = { 'b-teens-a2': 'b-teensbook-a2b1', 'b-ge-a2': 'b-speak-a2b1', 'b-ge-b2': 'b-conv-b2' };   // AI-written slides and coursebook give way to the IF coursebook and its lessons (the app course stays)
   var COURSEBOOKS = { 'b-teens-a2': 1, 'b-ge-a1': 1, 'b-ge-a2': 1, 'b-ge-b1': 1, 'b-ge-b2': 1, 'b-ge-c1': 1, 'b-ge-c2': 1 };   // IF's own courses: online + PDF coursebook
   function meetUrl(c) { return 'https://meet.jit.si/' + encodeURIComponent(c.meet) + '#userInfo.displayName=%22' + encodeURIComponent((ME && ME.profile && ME.profile.name) || '') + '%22'; }
   /** study PDF from /api/school/download/<id>: Telegram's own downloader in the mini-app, a normal download elsewhere */
@@ -1293,6 +1294,7 @@
       try { history.replaceState(null, '', '#/classroom/' + book); } catch (e) {}
       out.innerHTML = '<div class="libhead">' + cover(book) + '<div><div class="eyebrow">' + esc(GROUPS[groupOf(book)][0]) + '</div><h2>' + esc(bname(book)) + '</h2><p class="small">' + byBook[book].length + ' lessons · slides open here and are not downloadable</p>' +
         (staff() && COURSEBOOKS[book] ? '<div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap"><a class="btn sm" target="_blank" rel="noopener" href="/a/coursebook/?c=' + book.slice(2) + '">📘 Online coursebook ↗</a><button class="btn ghost sm" id="cbpdf" data-c="' + book.slice(2) + '">⬇ Printable PDF</button><a class="btn ghost sm" target="_blank" rel="noopener" href="/a/block-quest/?course=' + book.slice(2) + '">⛏️ Block Quest</a><a class="btn ghost sm" target="_blank" rel="noopener" href="/live/host/?bank=v-' + book.slice(2) + '">🎮 IF Live</a></div>' : '') + '</div></div>' +
+        (REPLACED_BY[book] && byBook[REPLACED_BY[book]] ? '<div class="empty" style="margin:12px 0;text-align:left">These slides and this coursebook are being replaced by <b>' + esc(bname(REPLACED_BY[book])) + '</b> (' + byBook[REPLACED_BY[book]].length + ' lessons ready so far). The course in the IF App stays. <a href="#/classroom/' + REPLACED_BY[book] + '">Open the new lessons →</a></div>' : '') +
         '<div class="decks">' + byBook[book].map(function (d) { return deckHTML(d); }).join('') + '</div>';
       wirePdf(); tilt();
     };
