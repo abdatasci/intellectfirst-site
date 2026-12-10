@@ -33,7 +33,7 @@ const RU_GEN = ['воскресенья', 'понедельника', 'втор�
 TXT.ru = (f, last, n, by) => `🔔 Здравствуйте, ${f}! Напоминаю: занятие ${RU_ON[dow(last)]} ${dm(last)} — ${n}/${n}, последнее в вашем пакете.\nПожалуйста, оплатите новый пакет ${by ? `до ${RU_GEN[dow(by)]} ${dm(by)}` : 'до следующего занятия'}. Спасибо!\n— Abdoulie, IF Academy`;
 
 /** The director's individual students: [{cls, name, first, uids, sids}] */
-async function myStudents() {
+export async function myStudents() {
   const [classes, roster, dir] = await Promise.all([doc('classes'), doc('students'), getStore({ name: 'ielts', consistency: 'strong' }).get('directory', { type: 'json' }).catch(() => null)]);
   const out = [];
   for (const c of classes) {
@@ -47,7 +47,7 @@ async function myStudents() {
   return out.sort((a, b) => a.name.localeCompare(b.name));
 }
 /** Where the message goes: Telegram chats (student + parents) and website accounts. */
-async function targets(st) {
+export async function targets(st) {
   const links = await getLinks(), chats = new Map(), accounts = new Set(st.uids);
   for (const [u, l] of Object.entries(links)) {
     if (!l?.chatId) continue;
