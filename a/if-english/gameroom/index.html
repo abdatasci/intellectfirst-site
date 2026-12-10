@@ -601,8 +601,8 @@ const GAMES=[
  ['clues','mystery','Detective Clues','Улики на стенах','Running dictation: clues on the walls, then match five people with their names and ages.','A2–B1','Groups','15–25 min'],
  ['puzzles','mystery','Detective puzzles','Детективные задачи','Short cases. Students choose an answer and get a score.','A2–B1','Any','10–20 min'],
  ['riddles','mystery','Riddles','Загадки','Easy riddles for A1–A2 and tricky lateral-thinking riddles for B1+, with a 2-minute timer and team points.','A1–C1','Teams','10–20 min'],
- ['alias','word','Alias','Алиас','Explain the word to your team without saying it. Timed rounds and team scores.','A1–C1','Teams','15–30 min'],
- ['taboo','word','Taboo','Табу','Explain the word without the taboo words under it. The other team listens.','A2–C1','Teams','15–30 min'],
+ ['alias','word','Alias','Алиас','Explain the word to your team without saying it. Timed rounds and team scores.','A1–C2','Teams','15–30 min'],
+ ['taboo','word','Taboo','Табу','Explain the word without the taboo words under it. The other team listens.','A1–C2','Teams','15–30 min'],
  ['hotseat','word','Hot Seat','Горячий стул','One student sits with their back to the board; the team explains.','A1–C1','Teams','10–20 min'],
  ['snowman','word','Snowman','Снеговик','Guess the hidden word letter by letter before the snowman melts.','A1–C1','Teams','10–15 min'],
  ['race','board','Board Race','Гонка по полю','Roll the dice and move on a 30-square board. Every square is a task. Ladders and snakes.','A1–C1','2–4 teams','20–40 min'],
@@ -714,7 +714,7 @@ function home(cat){
 
 /* =================== VOCABULARY BANK =================== */
 const TOPIC={food:'Food & drink',travel:'Travel & holidays',tech:'Technology',society:'Society & issues',home:'Home',work:'Work & jobs',school:'School & study',health:'Health & body',sport:'Sport & free time',shopping:'Shopping & money',nature:'Nature & weather',people:'People & feelings',city:'Town & city',culture:'Culture & media'};
-const LV={A:'A1–A2',B:'B1–B2',C:'C1'};
+const LV={A:'A1–A2',B:'B1–B2',C:'C1–C2'};
 const BOOK=Object.fromEntries(BOOKS.map(b=>[b.id,b]));
 const WORDCOUNT=Object.values(DECKS).reduce((s,d)=>s+d.length,0)+BOOKS.reduce((s,b)=>s+b.units.reduce((t,u)=>t+u[2].length,0),0);
 const SRC=[['gen','General English · levels & topics'],['ef','English File A1–C1'],['ex','Young learners, teens & exams']];

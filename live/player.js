@@ -313,8 +313,8 @@
   function outcome(m) {
     var r = Math.random(), cnt = S.race ? S.race.ok : 0, lvl = 1 + Math.floor(cnt / 6);
     if (m === 'hack') {
-      if (r < .62) { var v = pick([100, 150, 200, 300, 400, 500]) * lvl; return { k: 'add', v: v, l: '+' + v + ' ₿', ic: '💾' }; }
-      if (r < .72) return { k: 'mul', v: 2, l: 'Double!', ic: '⚡' };
+      if (r < .57) { var v = pick([100, 150, 200, 300, 400, 500]) * lvl; return { k: 'add', v: v, l: '+' + v + ' ₿', ic: '💾' }; }
+      if (r < .65) return { k: 'mul', v: 2, l: 'Double!', ic: '⚡' };
       return { k: 'hack', l: 'HACK!', ic: '🕵️' };
     }
     if (r < .42) { var g = pick([10, 20, 25, 30, 40, 50, 75, 100]) * lvl; return { k: 'add', v: g, l: '+' + g + ' 🪙', ic: '🪙' }; }
@@ -360,17 +360,18 @@
   /** Anonymous servers: names and scores hidden, order shuffled every time. */
   function mystery(list, done) {
     var pick = L.shuffle(list).slice(0, Math.min(5, list.length)), ic = ['🖥️', '💾', '📡', '🗄️', '🛰️', '💽'];
-    if (Math.random() < .35) pick.splice(Math.floor(Math.random() * (pick.length + 1)), 0, ['honeypot']);   // a trap server: it costs you
+    if (Math.random() < .2) pick.splice(Math.floor(Math.random() * (pick.length + 1)), 0, ['honeypot']);   // a trap server: it costs you
     show('<div class="pw"><h2>💻 Pick a server to hack</h2><p style="color:rgba(255,255,255,.75)">Every server belongs to another player — you\'ll only find out whose after the hack.</p><div class="chests">' +
       pick.map(function (e, i) { return '<button class="chest anon" data-i="' + i + '"><span style="font-size:42px">' + ic[i % ic.length] + '</span><b>Server ' + String.fromCharCode(65 + i) + '</b></button>'; }).join('') + '</div></div>');
     view.querySelectorAll('.anon').forEach(function (b) { b.onclick = function () {
       var e = pick[+b.dataset.i];
-      if (e[0] === 'honeypot') { S.bus.pub('p', 'gain', { pid: S.pid, k: 'lose', v: .1 }); L.sfx('bad'); if (navigator.vibrate) navigator.vibrate([80, 50, 80]); show('<div class="res bad"><div class="big">🍯 Honeypot!</div><p>That server was a trap set by the network. You lost 10% of your ₿.</p></div>'); return cont(1800); }
+      if (e[0] === 'honeypot') { S.bus.pub('p', 'gain', { pid: S.pid, k: 'lose', v: .05 }); L.sfx('bad'); if (navigator.vibrate) navigator.vibrate([80, 50, 80]); show('<div class="res bad"><div class="big">🍯 Honeypot!</div><p>That server was a trap set by the network. You lost 5% of your ₿.</p></div>'); return cont(1800); }
       e = e.slice(); e.anon = 'Server ' + String.fromCharCode(65 + +b.dataset.i); done(e); }; });
   }
-  function guess(e) {
-    var opts = e[4] || L.PASSWORDS.slice(0, 3);
-    show('<div class="pw"><h2>Hack ' + esc(e.anon || e[1]) + '</h2><p style="color:rgba(255,255,255,.75)">Guess their password:</p><div class="tlist">' + opts.map(function (o) { return '<button class="tg pwg" data-v="' + esc(o) + '"><b>🔑 ' + esc(o) + '</b></button>'; }).join('') + '</div></div>');
+  /* Two tries: a wrong first guess crosses that password out and gives one more go (the target gets an anonymous alert). */
+  function guess(e, tried) {
+    var opts = (e[4] || L.PASSWORDS.slice(0, 3)).filter(function (o) { return o !== tried; });
+    show('<div class="pw"><h2>Hack ' + esc(e.anon || e[1]) + '</h2><p style="color:rgba(255,255,255,.75)">' + (tried ? '❌ <s>' + esc(tried) + '</s> was wrong. <b>Last try</b> before the firewall locks:' : 'Guess their password (2 tries):') + '</p><div class="tlist">' + opts.map(function (o) { return '<button class="tg pwg" data-v="' + esc(o) + '"><b>🔑 ' + esc(o) + '</b></button>'; }).join('') + '</div></div>');
     view.querySelectorAll('.pwg').forEach(function (b) {
       b.onclick = function () {
         show('<div class="wait"><div class="pulse hackp"></div><h2>Hacking…</h2></div>'); L.sfx('hack');
@@ -379,9 +380,10 @@
         S.hackWait = function (ev) {
           if (ev.k === 'trace') { done = true; S.hackWait = null; L.sfx('bad'); show('<div class="res bad"><div class="big">🚨 Traced!</div><p>You hacked ' + esc(e[1]) + ' too many times. Their firewall traced you and took ' + L.fmtN(ev.v) + ' ₿ back. Pick new targets!</p></div>'); return cont(2200); }
           if (done || ev.b !== e[0]) return; done = true; S.hackWait = null;
-          if (ev.ok) { L.sfx('win'); show('<div class="res good"><div class="big">Hacked!</div><div class="gain">+' + L.fmtN(ev.v) + ' ₿ from ' + esc(e[1]) + '</div></div>'); }
-          else if (ev.why === 'shield') { L.sfx('bad'); show('<div class="res bad"><div class="big">🛡️ Firewall up</div><p>' + esc(e[1]) + ' was just hacked — their server is protected for a few seconds. Try someone else!</p></div>'); }
-          else { L.sfx('bad'); show('<div class="res bad"><div class="big">Access denied</div><p>That was ' + esc(e[1]) + '\'s server — wrong password. Keep mining!</p></div>'); }
+          if (ev.ok) { L.sfx('win'); show('<div class="res good"><div class="big">Hacked!</div><div class="gain">+' + L.fmtN(ev.v) + ' ₿ from ' + esc(e[1]) + '</div><p>' + esc(e[1]) + ' can strike back for 20 seconds… 👀</p></div>'); }
+          else if (ev.why === 'shield') { L.sfx('bad'); show('<div class="res bad"><div class="big">🛡️ Firewall up</div><p>That server was just hacked and is protected for a few seconds. Try another one next time!</p></div>'); }
+          else if (!tried) { L.sfx('bad'); return guess(e, b.dataset.v); }
+          else { L.sfx('bad'); show('<div class="res bad"><div class="big">Access denied</div><p>That was ' + esc(e[1]) + '\'s server — the firewall locked you out. Keep mining!</p></div>'); }
           cont(1600);
         };
         setTimeout(function () { if (!done) { done = true; S.hackWait = null; vPlay(); } }, 6000);
@@ -391,7 +393,7 @@
   function vPassword() {
     S.busy = true;
     var opts = L.shuffle(L.PASSWORDS).slice(0, 6);
-    show('<div class="pw"><h2>💻 Choose your password</h2><p style="color:rgba(255,255,255,.75)">Others will try to guess it to hack you. If you are hacked, your firewall gives you a new password and a shield — and every 90 seconds the network changes everyone\'s password, so sharing passwords is useless!</p><div class="tlist two">' + opts.map(function (o) { return '<button class="tg pwp" data-v="' + o + '"><b>🔒 ' + o + '</b></button>'; }).join('') + '</div></div>');
+    show('<div class="pw"><h2>💻 Choose your password</h2><p style="color:rgba(255,255,255,.75)">Others will try to guess it to hack you. If you are hacked, your firewall gives you a new password and a shield, and you can strike back — and every 60 seconds the network changes everyone\'s password, so sharing passwords is useless!</p><div class="tlist two">' + opts.map(function (o) { return '<button class="tg pwp" data-v="' + o + '"><b>🔒 ' + o + '</b></button>'; }).join('') + '</div></div>');
     view.querySelectorAll('.pwp').forEach(function (b) { b.onclick = function () { S.pwSet = b.dataset.v; S.bus.pub('p', 'pw', { pid: S.pid, pw: S.pwSet }); L.sfx('ok'); vPlay(); }; });
   }
   var FISH = [['👢', 'an old boot', 0, 0, 8], ['🐟', 'a sardine', 1, 3, 30], ['🐠', 'a clownfish', 2, 6, 22], ['🐡', 'a pufferfish', 4, 9, 14], ['🦑', 'a squid', 6, 15, 10], ['🐙', 'an octopus', 10, 25, 7], ['🐬', 'a dolphin', 20, 40, 4], ['🦈', 'a shark', 30, 60, 3], ['🐋', 'a whale', 60, 120, 1.2], ['🧜', 'a golden mermaid', 100, 200, .3]];
@@ -408,11 +410,22 @@
       var t = setTimeout(vPlay, 2200); $('#nx').onclick = function () { clearTimeout(t); vPlay(); };
     }, 900);
   }
+  /* Revenge: for 20 seconds after being hacked, one tap strikes back at the hacker (no password needed). */
+  function revenge(e) {
+    var who = (S.st && S.st.all || []).filter(function (x) { return x[0] === e.a; })[0], name = who ? who[1] : 'the hacker';
+    var old = document.getElementById('revbtn'); if (old) old.remove();
+    var b = document.createElement('button'); b.id = 'revbtn'; b.className = 'btn revbtn'; document.body.appendChild(b);
+    var end = Date.now() + 20000, tick = function () { var s = Math.ceil((end - Date.now()) / 1000); if (s <= 0 || !b.isConnected) { b.remove(); return clearInterval(iv); } b.textContent = '⚡ Strike back at ' + name + ' (' + s + 's)'; };
+    var iv = setInterval(tick, 250); tick();
+    b.onclick = function () { clearInterval(iv); b.remove(); L.sfx('hack'); S.bus.pub('p', 'hack', { pid: S.pid, to: e.a, revenge: 1 }); };
+  }
   function onEvent(e) {
+    if (e && e.k === 'hack' && e.rev && e.a === S.pid) { if (e.ok) { L.sfx('win'); toast('⚡ Revenge! You took back ' + L.fmtN(e.v) + ' ₿', 'gold'); } else toast('Too late — the trace was lost.', 'bad'); return; }
     if (!e || !S.pid) return;
     if (e.a === S.pid && e.k === 'hack' && S.hackWait) return S.hackWait(e);
     if (e.k === 'trace' && e.b === S.pid && S.hackWait) return S.hackWait(e);
-    if (e.b === S.pid && !e.quiet && e.t) { toast(e.k === 'hack' ? '🚨 ' + e.t : e.t, 'bad'); L.sfx('bad'); if (navigator.vibrate) navigator.vibrate([80, 50, 80]); return; }
+    if (e.k === 'hack' && e.b === S.pid && !e.ok && e.why !== 'shield' && e.why !== 'late' && !e.rev) { toast('⚠️ Someone just tried to break into your server — wrong password!', 'gold'); return; }   // anonymous
+    if (e.b === S.pid && !e.quiet && e.t) { toast(e.k === 'hack' ? '🚨 ' + e.t : e.t, 'bad'); L.sfx('bad'); if (navigator.vibrate) navigator.vibrate([80, 50, 80]); if (e.k === 'hack' && e.ok && !e.rev && e.a) revenge(e); return; }
     if (e.k === 'fz') { toast(e.t, 'gold'); L.sfx('win'); }
   }
 

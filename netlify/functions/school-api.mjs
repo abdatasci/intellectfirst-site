@@ -25,6 +25,7 @@ import { ablyToken, jaasToken } from '../lib/classlive.mjs';
 import { loadStudents, saveStudents, loadAttendance, setAppLevel } from '../lib/students.mjs';
 import { migrate as runMigrations } from '../lib/migrate.mjs';
 import { openTasks, dismissTask } from '../lib/tasks.mjs';
+import { libraryRoute } from '../lib/library.mjs';
 import { teaching as teachingHours, adminHours, shift as workShift, addManual as addWork, removeEntry as removeWork, teamAdmin } from '../lib/hours.mjs';
 import { lessonsOn, loadLog, withEntry, checkIn, saveRegister, setCancelled, correct, since as checkSince, monthLessons, punctuality, classAttendance, today as todayStr, GRACE_MIN, EARLY_MIN } from '../lib/lessons.mjs';
 
@@ -1288,6 +1289,19 @@ export default async (req) => {
     const all = await doc('classes'), c = all.find(x => x.id === id); if (!c) return fail(404, 'missing');
     if (b.on) c.online = true; else delete c.online; await save('classes', all);
     return json({ ok: true, online: !!c.online });
+  }
+  // IF Library (director, 10 Dec 2026): PDF coursebooks paired with their slides; teachers assign them to groups and students (lib/library.mjs)
+  if (path === 'library' || path.startsWith('library/')) {
+    const myClasses = async () => {
+      if (!profile) return [];
+      const all = await doc('classes');
+      if (isStaff(profile.role)) { const m = await classesForTeacher(profile); return m.concat(await soloRooms(profile, m)); }
+      if (profile.studentId) { const st = (await doc('students')).find(x => x.id === profile.studentId); return st && !/withdrawn|finished/i.test(st.status || '') ? addAccountClasses(all.filter(c => inClass(c, st)), all, user.id) : []; }
+      if (profile.track === 'private') return accountClasses(all, user.id);
+      return [];
+    };
+    const r = await libraryRoute({ path: path.slice(8), method, req, url, profile, S, doc, save, myClasses });
+    if (r) return r;
   }
   // the teacher chooses the class's book (director, 4 Dec 2026): students then see that book; young learners keep the IF course in the app
   if (path === 'classroom/book' && method === 'POST') {

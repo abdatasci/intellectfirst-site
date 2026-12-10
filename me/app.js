@@ -1243,6 +1243,7 @@
        (classes, library) switched in place; the library is picked from two dropdowns and redrawn without a page load. */
     var seg = (tab && tab !== 'classes') || lsGet('ifc:seg') === 'lib' ? 'lib' : 'cls';
     h += '<div class="seg3d" id="seg"><button type="button" data-seg="cls" class="' + (seg === 'cls' ? 'on' : '') + '">' + (staff() ? 'Your classes' : 'Your course') + ' <small>' + cl.length + '</small></button><button type="button" data-seg="lib" class="' + (seg === 'lib' ? 'on' : '') + '">' + (staff() ? 'Library' : 'My course book') + ' <small>' + (staff() ? idx.decks.length : '') + '</small></button></div>';
+    h += '<div class="row" style="margin:12px 0 0"><a class="btn gold sm" href="#/books">📚 ' + (staff() ? 'IF Library: coursebooks (PDF) to read and assign' : 'My coursebooks (PDF)') + '</a></div>';
     h += '<div id="segcls"' + (seg === 'cls' ? '' : ' hidden') + '>';
     h += '<h3 style="margin:24px 0 4px">' + (staff() ? 'Your classes' : 'Your course') + '</h3><p class="small">' + (staff() ? 'Each class shows its own book. Lessons you present to a class are ticked ✓ for you and for the students.' : 'The book your class uses. ✓ = done in class.') + '</p>';
     h += pinned.length ? '<div class="pins">' + pinned.map(function (p) {
@@ -3378,6 +3379,8 @@
     view.innerHTML = '<div class="play"><small>' + esc(bk ? bk.title : '') + ' · ' + esc(d.unit) + '</small><h2>' + esc(d.title) + '</h2>' + mine.map(item).join('') +
       (rest.length ? '<details' + (mine.length ? '' : ' open') + '><summary>All audio and video of this lesson (' + rest.length + ')</summary>' + rest.map(item).join('') + '</details>' : '') + '</div>';
   }
+  /* what me/books.js (IF Library) uses from this page */
+  window.IFME = { api: api, view: view, esc: esc, toast: toast, modal: modal, closeModal: closeModal, setNav: setNav, go: go, bname: function (b) { var x = bookOf(b); return x ? String(x.title).replace(/\s*\(.*\)$/, '') : b; } };
   async function route() {
     closeModal(); window.scrollTo(0, 0);
     // "#/login?next=/app/" or "#/register?next=…": remember where to go after signing in, then drop the query
@@ -3402,6 +3405,7 @@
         case 'activity': return vActivity(parts[1]);
         case 'admin': return vAdmin(parts[1]);
         case 'classroom': return vClassroom(parts[1]);
+        case 'books': return role() && window.IFBooks ? window.IFBooks.view(parts[1], parts[2]) : go('#/');   // IF Library: PDF coursebooks (me/books.js)
         case 'present': return vPresent(parts[1], parts[2]);
         case 'play': return vPlay(parts[1], parts[2]);
         case 'room': return vRoom(parts[1], parts[2]);
