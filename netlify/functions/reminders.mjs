@@ -138,6 +138,7 @@ export default async () => {
       await tgSend(dl.chatId, `💳 Your private student ${who}: ${what}${r.pay.fee ? ' — ' + money(r.pay.fee) : ''} for ${r.pay.month}. They have been reminded.`).catch(() => {});
     }
   } catch (e) { console.error('private copy', e.message); }
+  try { await (await import('../lib/party.mjs')).partyTick(); } catch (e) { console.error('party tick', e.message); }   // Game Night reminders (20, 25, 26 Dec)
   await S().setJSON(sentKey, sent);
   return new Response(`sent ${tgCount} telegram, ${waCount} whatsapp, ${siteCount} website`);
 };

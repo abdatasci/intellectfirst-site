@@ -314,6 +314,11 @@ export default async (req) => {
       const b = await req.json().catch(() => ({})), { catchUp } = await import('../lib/classtask.mjs');
       return json({ ok: true, sent: await catchUp(b.classId || null) });
     }
+    if (path === 'party' && method === 'GET') { const { summary } = await import('../lib/party.mjs'), x = await summary(); return json({ text: x.text, coming: x.yes.length, no: x.no.length, none: x.none.length, pizza: x.pizza }); }
+    if (path === 'party/send' && method === 'POST') {   // Game Night invitation: {dry:true} counts, {only:[uid]} a test send
+      const b = await req.json().catch(() => ({})), { sendInvite } = await import('../lib/party.mjs');
+      return json(await sendInvite({ dry: !!b.dry, only: Array.isArray(b.only) ? b.only.map(String) : null }));
+    }
     if (path === 'staffmsg' && method === 'POST') {
       const b = await req.json().catch(() => ({}));
       if (!b.uid || !b.text) return fail(400, 'bad');
