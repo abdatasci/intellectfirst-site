@@ -14,7 +14,21 @@ const VOICES = {
   kf: process.env.ELEVENLABS_VOICE_KIDS_FEMALE || 'pFZP5JQG7iQjIQuC4Bku',   // Lily — warm British storyteller
   km: process.env.ELEVENLABS_VOICE_KIDS_MALE || 'JBFqnCBsd6RMkjVDRZzb',     // George — warm, friendly British storyteller
   af: process.env.ELEVENLABS_VOICE_FEMALE || 'Xb7hH8MSUJpSbSDYk0k2',        // Alice — clear, confident British English
-  am: process.env.ELEVENLABS_VOICE_MALE || 'onwK4e9ZLuTAKqWW03F9'           // Daniel — British English, news-presenter style
+  am: process.env.ELEVENLABS_VOICE_MALE || 'onwK4e9ZLuTAKqWW03F9',          // Daniel — British English, news-presenter style
+  /* Multi-cast (director, 10 Dec 2026): a dialogue with more than one man or more than one woman gives each speaker
+     their own voice. 2nd, 3rd and 4th voices of each kind (ElevenLabs premade voices, checked 10 Dec 2026). */
+  af2: 'EXAVITQu4vr4xnSDxMaL',   // Sarah — young, confident (American)
+  am2: 'iP95p4xoKVk53GoZ742B',   // Chris — charming, down-to-earth (American)
+  af3: 'XrExE9yKIg1WjnnlVkGX',   // Matilda — professional, middle-aged (American)
+  am3: 'pqHfZKP75CvOlQylNhV4',   // Bill — wise, older man (American)
+  af4: 'cgSgspJ2msm6clMCkdW9',   // Jessica — playful, young (American)
+  am4: 'IKne3meq5aSn9XLyUdCD',   // Charlie — deep, energetic (Australian)
+  kf2: 'cgSgspJ2msm6clMCkdW9',   // Jessica — playful, bright
+  km2: 'TX3LPaxmHKxFdv7VOQHJ',   // Liam — energetic, young
+  kf3: 'FGY2WhTYpPnrIDTdsKH5',   // Laura — quirky, enthusiastic
+  km3: 'bIHbv24MWmeRgasZH58o',   // Will — relaxed, optimistic
+  kf4: 'EXAVITQu4vr4xnSDxMaL',   // Sarah
+  km4: 'IKne3meq5aSn9XLyUdCD'    // Charlie
 };
 const LEGACY = { female: 'af', male: 'am', kid: 'kf', adult: 'am' };
 /* English: Flash v2.5 since 29 Nov 2026 (half the credits of Multilingual v2, nearly the same sound; the director chose it

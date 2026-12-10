@@ -28,13 +28,13 @@ const url = (text, v) => `${SITE}/api/voice?v=${v}&t=${encodeURIComponent(norm(t
 const lines = new Map();   // url → characters
 const add = (text, v) => { const t = norm(text); if (t && t.length <= 3000 && !/[Ѐ-ӿ]/.test(t)) lines.set(url(t, v), t.length); };
 
-// English File A1–B2 and Young Learners: one voice per speaker (first speaker male, second female, …)
+// English File A1–B2 and Young Learners: one voice per speaker (male, female, male 2, female 2, … up to 4 of each)
 for (const [dir, kid] of [['ef-a1', 0], ['ef-a2', 0], ['ef-b1', 0], ['ef-b2', 0], ['yl', 1]]) {
   const s = fs.readFileSync(`${root}a/${dir}-tests/index.html`, 'utf8');
   for (const sc of arrays(s, 'script')) {
     if (!Array.isArray(sc) || !sc.every(l => Array.isArray(l) && typeof l[1] === 'string')) continue;
     const spk = [...new Set(sc.map(l => l[0]))];
-    for (const l of sc) { const g = spk.indexOf(l[0]) % 2 ? 'f' : 'm'; for (const x of (l[1].match(SPLIT_EF) || [l[1]])) add(x, (kid ? 'k' : 'a') + g); }
+    for (const l of sc) { const si = spk.indexOf(l[0]) % 8, g = (si % 2 ? 'f' : 'm') + (si >= 2 ? 1 + (si >> 1) : ''); for (const x of (l[1].match(SPLIT_EF) || [l[1]])) add(x, (kid ? 'k' : 'a') + g); }
   }
 }
 // English File C1 and Teens B1: the page sets no voice, so the listener's voice (male unless they switched)

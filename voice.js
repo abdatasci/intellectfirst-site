@@ -53,8 +53,22 @@
   var real = function (u) { var t = String(u && u.text || '').trim(); return !off && t && t.length <= 3000 && (english(u) || !!lingoLang(t, u.lang)) && Date.now() - failedAt > 60000; };
 
   // tmp: a one-off line (u.ifTemp, e.g. a player's name in a game), not worth recording later when there is no credit
-  var srcOf = function (text, g, hint, tmp) { var lg = lingoLang(text, hint); return '/api/voice?v=' + (kid() && !lg ? 'k' : 'a') + (g === 'male' ? 'm' : 'f') + (lg ? '&l=' + lg : '') + (tmp ? '&tmp=1' : '') + '&t=' + encodeURIComponent(String(text).replace(/\s+/g, ' ').trim()); };
-  var gOf = function (u) { return u.ifVoice === 'female' || u.ifVoice === 'male' ? u.ifVoice : pref(); };
+  // g: 'male' | 'female', or a cast voice 'male2' … 'female4' (a 2nd, 3rd, 4th man or woman in the same dialogue)
+  var srcOf = function (text, g, hint, tmp) { var lg = lingoLang(text, hint), m = /^(male|female)([2-4])?$/.exec(g) || [0, 'female', ''], slot = lg ? '' : (m[2] || ''); return '/api/voice?v=' + (kid() && !lg ? 'k' : 'a') + (m[1] === 'male' ? 'm' : 'f') + slot + (lg ? '&l=' + lg : '') + (tmp ? '&tmp=1' : '') + '&t=' + encodeURIComponent(String(text).replace(/\s+/g, ' ').trim()); };
+  var gOf = function (u) { return /^(male|female)([2-4])?$/.test(u.ifVoice || '') ? u.ifVoice : pref(); };
+  /* Multi-cast: give every speaker of a dialogue their own voice. lines: [{ s: speaker name, g: 'm' | 'f' }]. The first man
+     and the first woman keep the usual voices; a second, third or fourth man or woman gets a different voice. Sets x.v
+     ('male', 'female2', …) on each line and returns the lines. Speakers without a gender alternate man, woman, man 2, … */
+  window.IFVoice.cast = function (lines) {
+    var who = {}, n = { m: 0, f: 0 }, order = 0;
+    (lines || []).forEach(function (x) {
+      var k = String(x.s || '').trim().toLowerCase() || '#' + (x.g || '');
+      if (!who[k]) { var g = x.g === 'm' || x.g === 'f' ? x.g : (order % 2 ? 'f' : 'm'); order++; n[g]++; who[k] = (g === 'm' ? 'male' : 'female') + (n[g] > 1 ? Math.min(n[g], 4) : ''); }
+      x.v = who[k];
+    });
+    return lines;
+  };
+  window.IFVoice.castOf = function (i) { return ['male', 'female', 'male2', 'female2', 'male3', 'female3', 'male4', 'female4'][i % 8]; };   // by speaker order
   // Every line is downloaded whole before it is played and kept for this visit, and the next line is fetched while the
   // current one is speaking. So there is no wait between the lines of a dialogue or the sentences of a text.
   var clips = {}, order = [], loading = {};
@@ -72,7 +86,7 @@
   // Fetch the lines of a dialogue before it is played. lines: [{ t: text, g: 'm' | 'f' }]. Resolves with true when every line is ready.
   window.IFVoice.warm = function (lines, onStep) {
     var i = 0;
-    var step = function () { if (off) return Promise.resolve(false); if (i >= lines.length) return Promise.resolve(true); var x = lines[i]; return load(srcOf(x.t, x.g === 'm' ? 'male' : x.g === 'f' ? 'female' : pref())).then(function () { i++; if (onStep) onStep(i, lines.length); return step(); }, function (e) { if (e && e.hard) off = true; return false; }); };
+    var step = function () { if (off) return Promise.resolve(false); if (i >= lines.length) return Promise.resolve(true); var x = lines[i]; return load(srcOf(x.t, x.v || (x.g === 'm' ? 'male' : x.g === 'f' ? 'female' : pref()))).then(function () { i++; if (onStep) onStep(i, lines.length); return step(); }, function (e) { if (e && e.hard) off = true; return false; }); };
     return step();
   };
   function next() {
