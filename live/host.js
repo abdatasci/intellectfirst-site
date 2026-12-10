@@ -372,9 +372,14 @@
     var pool = L.PASSWORDS.filter(function (x) { return x !== pw; });
     return L.shuffle([pw].concat(L.shuffle(pool).slice(0, 3)));
   }
-  /* Cyber Heist fair play: passwords do not stay secret-shared. A hacked player's firewall reboots with a new password
-     and a 25-second shield; every 90 seconds the whole network resets all passwords; hacking the same classmate again
-     earns less, and a third time the firewall traces you back. So telling friends passwords or ganging up stops paying. */
+  /* Cyber Heist (made livelier, director 10 Dec 2026). Hacking stays anonymous until it works; then the name is shown.
+     - Every 60 seconds the network resets every password (a countdown on the big screen), so shared passwords go stale.
+     - A hacked player's firewall reboots with a new password and a 12-second shield.
+     - Hacking the same classmate again before the next reset pays less (60%, then 35%) — no punishment any more.
+     - Bounty: hacking the player in 1st place pays 50% more, so nobody can hide at the top.
+     - Revenge: for 20 seconds after being hacked, the victim can strike back once at the hacker with no password,
+       taking back what was stolen plus 25%. A revenge cannot be revenged.
+     - A failed attempt sends the target an anonymous alert ("someone tried your password"). */
   function newPw(P, why) {
     var pool = L.PASSWORDS.filter(function (x) { return x !== P.pw; });
     P.pw = pool[Math.floor(Math.random() * pool.length)]; P.pwo = pwOptions(P.pw); P.pwAt = Date.now();
@@ -431,22 +436,27 @@
       scheduleRender(); return;
     }
     if (name === 'hack' && live) {
-      var nowH = Date.now(), fail = function (why) { BUS.pub('h', 'ev', { id: ++H.evn, t: '', a: pid, b: d.to, k: 'hack', ok: 0, v: 0, quiet: 1, why: why }); scheduleRender(); };
+      var nowH = Date.now(), fail = function (why) { BUS.pub('h', 'ev', { id: ++H.evn, t: '', a: pid, b: d.to, k: 'hack', ok: 0, v: 0, quiet: 1, why: why, rev: d.revenge ? 1 : 0 }); scheduleRender(); };
+      if (d.revenge) {   // strike back at the hacker: no password needed, within 20 seconds, once
+        if (!p.rev || p.rev.pid !== d.to || p.rev.until < nowH) return fail('late');
+        var back = Math.min(T.score, Math.round(p.rev.amt * 1.25)); p.rev = null;
+        T.score -= back; p.score += back;
+        feed('⚡ REVENGE! ' + p.name + ' traced ' + T.name + ' and took back ' + L.fmtN(back) + ' ₿!', pid, d.to, 'hack', { v: back, ok: 1, rev: 1 });
+        return scheduleRender();
+      }
       if (T.shield && T.shield > nowH) return fail('shield');                         // just hacked: firewall up
       var ok = !!T.pw && String(d.guess || '') === T.pw;
       if (!T.pw) ok = Math.random() < .5;
       if (!ok) return fail('');
       H.pairs = H.pairs || {}; var pk = pid + '>' + d.to, times = (H.pairs[pk] || 0) + 1; H.pairs[pk] = times;
-      if (times >= 3) {   // the same victim again and again: the firewall traces the hacker back
-        var back = Math.min(p.score, Math.max(25, Math.round(p.score * 0.1))); p.score -= back; T.score += back;
-        newPw(T); T.shield = nowH + 25000;
-        feed('🚨 ' + T.name + '\'s firewall traced ' + p.name + ' — ' + L.fmtN(back) + ' ₿ sent back!', d.to, pid, 'trace', { v: back });
-        return scheduleRender();
-      }
-      var amt2 = Math.round(T.score * (.15 + Math.random() * .25) / times);
+      var lead = list().filter(function (x) { return !x.kicked; }).sort(function (a, b) { return b.score - a.score; })[0];
+      var bounty = lead && lead.pid === d.to && H.order.length >= 3 && T.score > 0;
+      var amt2 = Math.round(T.score * (.15 + Math.random() * .25) * [1, .6, .35][Math.min(times, 3) - 1] * (bounty ? 1.5 : 1));
+      amt2 = Math.min(amt2, T.score);
       T.score -= amt2; p.score += amt2;
-      newPw(T); T.shield = nowH + 25000;   // the victim's firewall reboots: new password, shield for 25 seconds
-      feed(p.name + ' hacked ' + T.name + ' and took ' + L.fmtN(amt2) + ' ₿!' + (times === 2 ? ' (2nd time: half)' : '') + ' 🔒 New password set.', pid, d.to, 'hack', { v: amt2, ok: 1 });
+      newPw(T); T.shield = nowH + 12000;   // the victim's firewall reboots: new password, shield for 12 seconds
+      T.rev = { pid: pid, until: nowH + 20000, amt: amt2 };
+      feed((bounty ? '💰 BOUNTY! ' : '') + p.name + ' hacked ' + T.name + ' and took ' + L.fmtN(amt2) + ' ₿!' + (times > 1 ? ' (again: ' + (times === 2 ? '60%' : '35%') + ')' : '') + ' 🔒 New password set.', pid, d.to, 'hack', { v: amt2, ok: 1 });
       scheduleRender(); return;
     }
   }
@@ -503,7 +513,7 @@
     if (H.drive) s.drive = 1;
     if (L.mode(H.mode).power) {
       s.all = rk.map(function (p) { return [p.pid, p.name, p.score, p.team, H.mode === 'hack' ? (p.pwo || pwOptions(L.PASSWORDS[p.name.length % L.PASSWORDS.length])) : 0]; });
-      s.feed = H.feed.slice(-6); if (H.mode === 'hack') s.haspw = rk.filter(function (p) { return p.pw; }).map(function (p) { return p.pid; });
+      s.feed = H.feed.slice(-6); if (H.mode === 'hack') { s.haspw = rk.filter(function (p) { return p.pw; }).map(function (p) { return p.pid; }); s.pwr = H.pwResetAt ? Math.max(0, H.pwResetAt - Date.now()) : 60000; s.bounty = rk.length >= 3 && rk[0].score > 0 ? rk[0].name : ''; }
       if (H.mode === 'fish') s.fz = Math.max(0, H.fzEnd - Date.now());
       if (H.mode === 'kart') s.kartGoal = H.kartGoal;
     }
@@ -569,9 +579,10 @@
     timers.race = setInterval(function () {
       if (H.phase !== 'race' && H.phase !== 'match') return clearInterval(timers.race);
       var now = Date.now(), left = H.raceEnd - now, el = $('#rtime'); if (el) el.textContent = fmt(left);
-      if (H.mode === 'hack') {   // network reset: every 90 seconds all passwords change, so shared passwords go stale
-        if (!H.pwResetAt) H.pwResetAt = now + 90000;
-        if (now >= H.pwResetAt) { H.pwResetAt = now + 90000; H.order.forEach(function (id) { var P = H.players[id]; if (P && !P.kicked && P.pw) newPw(P); }); feed('🔄 NETWORK RESET — every password just changed!', null, null, 'big'); push(true); }
+      if (H.mode === 'hack') {   // network reset: every 60 seconds all passwords change, so shared passwords go stale
+        if (!H.pwResetAt) H.pwResetAt = now + 60000;
+        if (now >= H.pwResetAt) { H.pwResetAt = now + 60000; H.pairs = {}; H.order.forEach(function (id) { var P = H.players[id]; if (P && !P.kicked && P.pw) newPw(P); }); feed('🔄 NETWORK RESET — every password just changed!', null, null, 'big'); push(true); }
+        var pr = $('#pwr'); if (pr) pr.textContent = fmt(Math.max(0, H.pwResetAt - now));
       }
       if (H.mode === 'fish') {   // a 20-second Frenzy about every 75 seconds
         if (!H.fzAt) H.fzAt = now + 45000;
@@ -698,7 +709,7 @@
       var cy = s.mode === 'hack' && race;
       if (cy) h += '<div class="cyhud"><span>▣ IF-NET // SECURE SERVER CLUSTER</span><span class="blink">● LIVE INTRUSION MONITOR</span><span>NODES ONLINE: ' + s.board.length + '</span></div>';
       if (MM.power) h += '<div class="pgrid">';
-      h += '<div class="board' + (race && s.mode === 'race' && L.Race3D ? ' r3' : '') + '"><h2' + (cy ? ' class="glitch" data-t="' + esc('> ' + s.title.toUpperCase()) + '"' : '') + '>' + (cy ? esc('> ' + s.title.toUpperCase()) : (race ? (MM.power ? MM.icon + ' ' : '') + esc(s.title) : 'Scoreboard')) + '</h2>' + (race ? '<div style="text-align:center;margin-bottom:6px"><span class="pill" style="font-size:22px">⏱ <span id="rtime">' + fmt(s.left) + '</span></span>' + (s.mode === 'fish' ? ' <span class="pill fz" id="fzbar"' + (s.fz ? '' : ' hidden') + '>🌊 FRENZY ×2</span>' : '') + '</div>' : '');
+      h += '<div class="board' + (race && s.mode === 'race' && L.Race3D ? ' r3' : '') + '"><h2' + (cy ? ' class="glitch" data-t="' + esc('> ' + s.title.toUpperCase()) + '"' : '') + '>' + (cy ? esc('> ' + s.title.toUpperCase()) : (race ? (MM.power ? MM.icon + ' ' : '') + esc(s.title) : 'Scoreboard')) + '</h2>' + (race ? '<div style="text-align:center;margin-bottom:6px"><span class="pill" style="font-size:22px">⏱ <span id="rtime">' + fmt(s.left) + '</span></span>' + (s.mode === 'hack' ? ' <span class="pill" title="Every password changes when this reaches zero">🔄 Reset <span id="pwr">' + fmt(s.pwr || 60000) + '</span></span>' + (s.bounty ? ' <span class="pill">💰 Bounty on ' + esc(s.bounty) + '</span>' : '') : '') + (s.mode === 'fish' ? ' <span class="pill fz" id="fzbar"' + (s.fz ? '' : ' hidden') + '>🌊 FRENZY ×2</span>' : '') + '</div>' : '');
       if (s.tboard.length) { var tm = Math.max(1, s.tboard[0][1]); h += s.tboard.map(function (t, i) { return '<div class="brow t" style="--c:' + L.HEX[t[2]] + '"><span class="fill" style="width:' + (t[1] / tm * 100) + '%;background:' + L.HEX[t[2]] + '40"></span><span class="r">' + (i + 1) + '</span><span class="n">' + esc(t[0]) + ' <small style="opacity:.6">· ' + t[3] + ' players · average</small></span><span class="s">' + t[1] + '</span></div>'; }).join('') + '<div style="height:8px"></div>'; }
       if (race && s.mode === 'fish') h += lake(s, s.board.slice(0, 10)); else
       if (race && (s.mode === 'race' || s.mode === 'mine' || s.mode === 'gold' || s.mode === 'cash') && L.Race3D) h += '<div class="r3slot" id="r3slot"></div></div>'; else

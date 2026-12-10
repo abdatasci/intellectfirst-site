@@ -414,3 +414,6 @@ body.heist .cashshop button:not([disabled]){border-color:#4fa35a;box-shadow:0 0 
 .teachbar small{display:block;font-size:13px;line-height:1.35;color:rgba(255,255,255,.78);margin-top:2px}
 .teachbar .tg{margin-left:auto;font-size:20px;color:#e3bd62}
 #cls{font-weight:600}
+
+/* Cyber Heist: strike back after being hacked */
+.revbtn{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:60;background:linear-gradient(90deg,#e0453a,#f2a516);color:#fff;font-weight:900;font-size:18px;padding:16px 22px;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.45);animation:drop .35s ease-out;white-space:nowrap}
