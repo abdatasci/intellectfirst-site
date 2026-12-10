@@ -20,7 +20,7 @@
   };
   function say(text) {
     if (L.ls.get('mystery.voice') === false || !window.speechSynthesis) return;
-    try { speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(text), vs = speechSynthesis.getVoices(); u.lang = 'en-GB'; u.rate = .92; u.voice = vs.filter(function (v) { return /en-GB/i.test(v.lang); })[0] || vs.filter(function (v) { return /^en/i.test(v.lang); })[0] || null; speechSynthesis.speak(u); } catch (e) {}
+    try { speechSynthesis.cancel(); L.speak(text, [], { rate: .92 }); } catch (e) {}
   }
   var statement = function (c, ch) { return '<p><i>Who:</i> ' + esc(ch.s.why) + '</p><p><i>' + esc(c.times[0]) + ':</i> ' + esc(ch.s.t1) + '</p><p><i>' + esc(c.times[1]) + ':</i> ' + esc(ch.s.t2) + '</p><p><i>Also:</i> ' + esc(ch.s.extra) + '</p>'; };
 

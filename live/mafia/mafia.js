@@ -278,8 +278,7 @@
   var saveG = function () { G.at = Date.now(); L.ls.set('mafia.host', G); };
   function say(text) {
     if (!voiceOn || !window.speechSynthesis) return;
-    try { speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(text), vs = speechSynthesis.getVoices(); u.lang = 'en-GB'; u.rate = .92; u.pitch = .9;
-      u.voice = vs.filter(function (v) { return /en-GB/i.test(v.lang); })[0] || vs.filter(function (v) { return /^en/i.test(v.lang); })[0] || null; speechSynthesis.speak(u); } catch (e) {}
+    try { speechSynthesis.cancel(); L.speak(text, G.players.map(function (p) { return p.name; }), { rate: .92, pitch: .9 }); } catch (e) {}
   }
   function deck(n) {
     var m = mafiaCount(n), d = [], room = n - m, i;

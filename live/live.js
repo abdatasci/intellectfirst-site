@@ -243,12 +243,26 @@
   /* The narrator on the big screen: reads what happens in the game aloud, in English. One line at a time, with a
      pause between lines so it never talks non-stop. Switched on and off with the Narrator button (kept on this device). */
   LIVE.narr = { on: LIVE.ls.get('live.narr') !== false, last: 0, text: '' };
+  /* Speak one sentence at a time (/voice.js gives each sentence the recorded IF voice, kept on the server for ever).
+     Sentences without a player's name are the same every game, so they are recorded once and then play even when there is
+     no ElevenLabs credit; a sentence with a name is marked one-off (ifTemp) and uses the browser voice if it cannot be recorded.
+     tools/voice/live-lines.mjs lists the fixed sentences so they can be recorded ahead (split the same way as here). */
+  LIVE.sentences = function (t) { return String(t || '').replace(/\s+/g, ' ').trim().split(/(?<=[.!?])\s+(?=[A-Z0-9‘'"“(])/).filter(Boolean); };
+  LIVE.speak = function (text, names, o) {
+    if (!window.speechSynthesis) return; o = o || {};
+    var ns = (names || []).map(function (n) { return String(n || '').trim().toLowerCase(); }).filter(function (n) { return n.length > 1; });
+    LIVE.sentences(text).forEach(function (s) {
+      var u = new SpeechSynthesisUtterance(s), low = s.toLowerCase(); u.lang = 'en-GB'; u.rate = o.rate || 1; if (o.pitch) u.pitch = o.pitch;
+      if (ns.some(function (n) { return low.indexOf(n) >= 0; })) u.ifTemp = true;
+      speechSynthesis.speak(u);
+    });
+  };
   LIVE.narrate = function (text, urgent) {
     if (!LIVE.narr.on || !window.speechSynthesis) return;
     var t = String(text || '').replace(/[^\w\s.,!?'’:;-]/g, ' ').replace(/\s+/g, ' ').trim(), now = Date.now();
     if (!t || t === LIVE.narr.text && now - LIVE.narr.last < 20000) return;
     if (!urgent && (now - LIVE.narr.last < 5000 || speechSynthesis.speaking)) return;
-    try { if (urgent) speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(t); u.lang = 'en-GB'; u.rate = 1.02; u.pitch = 1.05; speechSynthesis.speak(u); LIVE.narr.last = now; LIVE.narr.text = t; } catch (e) {}
+    try { if (urgent) speechSynthesis.cancel(); LIVE.speak(t, typeof LIVE.narrNames === 'function' ? LIVE.narrNames() : [], { rate: 1.02, pitch: 1.05 }); LIVE.narr.last = now; LIVE.narr.text = t; } catch (e) {}
   };
   LIVE.sfx = function (kind) {
     if (LIVE.sfx.off) return;

@@ -1,0 +1,417 @@
+{
+ "about": "Fixed IF Live narrator sentences, recorded ahead by voice-backfill.mjs (voice am = the default male voice on the host screen).",
+ "lines": [
+  {
+   "v": "am",
+   "t": "A blue folder was found in the head teacher’s office."
+  },
+  {
+   "v": "am",
+   "t": "A business card was found on the floor of room 214."
+  },
+  {
+   "v": "am",
+   "t": "A new clue."
+  },
+  {
+   "v": "am",
+   "t": "A receipt from ‘Sweet Dreams Cake Shop’ was found in a jacket."
+  },
+  {
+   "v": "am",
+   "t": "A shot rang out in the dark, but the Doctor saved the target."
+  },
+  {
+   "v": "am",
+   "t": "Answer on your phones."
+  },
+  {
+   "v": "am",
+   "t": "At 3:00 p.m. there was a beautiful chocolate cake on the kitchen table."
+  },
+  {
+   "v": "am",
+   "t": "At 4:00 p.m. the cake was gone!"
+  },
+  {
+   "v": "am",
+   "t": "At 6:55 p.m. she left her room for dinner with friends in town."
+  },
+  {
+   "v": "am",
+   "t": "At 9:15 p.m. all the lights in the school went out."
+  },
+  {
+   "v": "am",
+   "t": "Choose on your phone."
+  },
+  {
+   "v": "am",
+   "t": "Dana Volkova, a famous pianist, is staying in room 214."
+  },
+  {
+   "v": "am",
+   "t": "David Grant killed Mr Harlow."
+  },
+  {
+   "v": "am",
+   "t": "Find the thief before they do!"
+  },
+  {
+   "v": "am",
+   "t": "Good luck!"
+  },
+  {
+   "v": "am",
+   "t": "Grandpa heard a crash in the kitchen at 3:30."
+  },
+  {
+   "v": "am",
+   "t": "Grandpa says the TV was off all afternoon."
+  },
+  {
+   "v": "am",
+   "t": "He said he didn’t see Mr Harlow all evening, but Peter and Sam both saw them arguing at 8:50."
+  },
+  {
+   "v": "am",
+   "t": "He said he was having dinner in the restaurant at 7:30, but Daniel and Sofia were the only people there."
+  },
+  {
+   "v": "am",
+   "t": "He said he was swimming with a woman at 7:00, but Emma was alone in the pool, and at 7:40 she saw him with dry hair."
+  },
+  {
+   "v": "am",
+   "t": "He said he was watching football, but Grandpa was asleep in the living room and the TV was off."
+  },
+  {
+   "v": "am",
+   "t": "Inside were bank papers: money is missing from the school charity fund."
+  },
+  {
+   "v": "am",
+   "t": "It is Saturday evening at the Hotel Aurora."
+  },
+  {
+   "v": "am",
+   "t": "It was a quiet night."
+  },
+  {
+   "v": "am",
+   "t": "It wasn’t in the piano room."
+  },
+  {
+   "v": "am",
+   "t": "It’s Aunt Saule’s 50th birthday party."
+  },
+  {
+   "v": "am",
+   "t": "It’s arriving at 4:30!"
+  },
+  {
+   "v": "am",
+   "t": "Look at your phone."
+  },
+  {
+   "v": "am",
+   "t": "Maria saw a man in a grey suit asking for Dana’s room, and the business card in room 214 was from an ANTIQUES dealer."
+  },
+  {
+   "v": "am",
+   "t": "Mr Harlow knew Grant took money from the charity fund and wanted to tell everyone."
+  },
+  {
+   "v": "am",
+   "t": "Mr Harlow’s blue folder is missing."
+  },
+  {
+   "v": "am",
+   "t": "Mr Robert Harlow, the old head teacher, was found dead in the piano room."
+  },
+  {
+   "v": "am",
+   "t": "Narrator on."
+  },
+  {
+   "v": "am",
+   "t": "Night 1."
+  },
+  {
+   "v": "am",
+   "t": "Night 2."
+  },
+  {
+   "v": "am",
+   "t": "Night 3."
+  },
+  {
+   "v": "am",
+   "t": "Night 4."
+  },
+  {
+   "v": "am",
+   "t": "Night 5."
+  },
+  {
+   "v": "am",
+   "t": "Night 6."
+  },
+  {
+   "v": "am",
+   "t": "Night 7."
+  },
+  {
+   "v": "am",
+   "t": "Night 8."
+  },
+  {
+   "v": "am",
+   "t": "Nobody leaves the town today."
+  },
+  {
+   "v": "am",
+   "t": "Nobody voted."
+  },
+  {
+   "v": "am",
+   "t": "Nobody was hurt."
+  },
+  {
+   "v": "am",
+   "t": "Old students and teachers are in the main hall."
+  },
+  {
+   "v": "am",
+   "t": "One of you is the thief."
+  },
+  {
+   "v": "am",
+   "t": "Only the letters ‘…TIQUES’ can be read."
+  },
+  {
+   "v": "am",
+   "t": "Press and hold your card to read your character."
+  },
+  {
+   "v": "am",
+   "t": "Press and hold your card to see your secret role."
+  },
+  {
+   "v": "am",
+   "t": "Ready, steady, go!"
+  },
+  {
+   "v": "am",
+   "t": "Sam saw Grant leaving the piano room corridor at 9:18, and the blue folder was found in his office."
+  },
+  {
+   "v": "am",
+   "t": "Say your reason aloud before you confirm."
+  },
+  {
+   "v": "am",
+   "t": "She forgot to lock the door."
+  },
+  {
+   "v": "am",
+   "t": "Somebody hit him on the head with a heavy metronome."
+  },
+  {
+   "v": "am",
+   "t": "Somebody in the house took the cake."
+  },
+  {
+   "v": "am",
+   "t": "Someone turned off the main light switch by hand."
+  },
+  {
+   "v": "am",
+   "t": "The Mafia came in the night, but the Doctor was there first."
+  },
+  {
+   "v": "am",
+   "t": "The broken cake is in the garage, and the receipt shows he bought a new cake at 3:52."
+  },
+  {
+   "v": "am",
+   "t": "The camera on the 2nd floor wasn’t working on Saturday."
+  },
+  {
+   "v": "am",
+   "t": "The door of room 214 was not damaged."
+  },
+  {
+   "v": "am",
+   "t": "The doors of the school were locked, so the murderer is still here."
+  },
+  {
+   "v": "am",
+   "t": "The game starts now."
+  },
+  {
+   "v": "am",
+   "t": "The hotel manager has asked everyone in the hotel to stay in the meeting room."
+  },
+  {
+   "v": "am",
+   "t": "The last of the Mafia is gone."
+  },
+  {
+   "v": "am",
+   "t": "The light switch was turned off by hand, next to Grant’s office."
+  },
+  {
+   "v": "am",
+   "t": "The metronome was wiped clean."
+  },
+  {
+   "v": "am",
+   "t": "The murderer was careful."
+  },
+  {
+   "v": "am",
+   "t": "The necklace is in room 118."
+  },
+  {
+   "v": "am",
+   "t": "The party starts at 5:00."
+  },
+  {
+   "v": "am",
+   "t": "The police will arrive in 45 minutes."
+  },
+  {
+   "v": "am",
+   "t": "The sun rises over the town."
+  },
+  {
+   "v": "am",
+   "t": "The switch is next to the head teacher’s office."
+  },
+  {
+   "v": "am",
+   "t": "The thief knew which room was Dana’s."
+  },
+  {
+   "v": "am",
+   "t": "The thief walked in."
+  },
+  {
+   "v": "am",
+   "t": "The town is safe!"
+  },
+  {
+   "v": "am",
+   "t": "The vote is tied."
+  },
+  {
+   "v": "am",
+   "t": "There are only a few crumbs on the table."
+  },
+  {
+   "v": "am",
+   "t": "There is chocolate cake on the garage floor."
+  },
+  {
+   "v": "am",
+   "t": "Time is up!"
+  },
+  {
+   "v": "am",
+   "t": "Time is up."
+  },
+  {
+   "v": "am",
+   "t": "Time: 3:52 p.m."
+  },
+  {
+   "v": "am",
+   "t": "Tonight is the 20-year reunion party at Riverside Music School."
+  },
+  {
+   "v": "am",
+   "t": "Two minutes later they came back on, and then everyone heard a scream."
+  },
+  {
+   "v": "am",
+   "t": "Uncle Ruslan took the cake."
+  },
+  {
+   "v": "am",
+   "t": "Victor Hale took the necklace."
+  },
+  {
+   "v": "am",
+   "t": "Vote on your phone."
+  },
+  {
+   "v": "am",
+   "t": "Welcome to the town."
+  },
+  {
+   "v": "am",
+   "t": "Well done, everyone!"
+  },
+  {
+   "v": "am",
+   "t": "When she came back at 7:45 p.m., her grandmother’s gold necklace was not on the table."
+  },
+  {
+   "v": "am",
+   "t": "Who did it?"
+  },
+  {
+   "v": "am",
+   "t": "Who is the thief?"
+  },
+  {
+   "v": "am",
+   "t": "Who killed Mr Harlow?"
+  },
+  {
+   "v": "am",
+   "t": "Who took the cake?"
+  },
+  {
+   "v": "am",
+   "t": "Who was it, and where is it now?"
+  },
+  {
+   "v": "am",
+   "t": "You have 10 minutes."
+  },
+  {
+   "v": "am",
+   "t": "You have 15 minutes."
+  },
+  {
+   "v": "am",
+   "t": "You have 2 minutes to talk."
+  },
+  {
+   "v": "am",
+   "t": "You have 20 minutes."
+  },
+  {
+   "v": "am",
+   "t": "You have 3 minutes to talk."
+  },
+  {
+   "v": "am",
+   "t": "You have 30 minutes."
+  },
+  {
+   "v": "am",
+   "t": "You have 4 minutes to talk."
+  },
+  {
+   "v": "am",
+   "t": "You have 5 minutes to talk."
+  },
+  {
+   "v": "am",
+   "t": "Zara’s video and Mrs Petrova show Ruslan’s car leaving at 3:35 and coming back at 4:05."
+  }
+ ]
+}

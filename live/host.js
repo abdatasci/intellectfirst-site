@@ -301,6 +301,7 @@
   }
   function save() { if (H && !H.arena) L.ls.set('live.host', H); }
   function list() { return H.order.map(function (pid) { return Object.assign({ pid: pid }, H.players[pid]); }); }
+  L.narrNames = function () { return list().map(function (p) { return p.name; }); };   // sentences with these are one-off (not recorded ahead)
   function ranked() { return list().sort(function (a, b) { return b.score - a.score || b.correct - a.correct; }); }
   function teamSizes() { var s = []; for (var t = 0; t < H.teamsN; t++) s.push(0); list().forEach(function (p) { if (p.team >= 0) s[p.team]++; }); return s; }
   function teamBoard() {

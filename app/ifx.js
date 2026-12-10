@@ -1027,8 +1027,8 @@
     return '<a class="step" href="' + esc(x.href) + '"><span class="n">' + n + '</span><span><b>' + esc(x.t) + '</b><span>' + esc(label + ' · ' + x.d) + '</span></span><span class="go">›</span></a>';
   }
   function teacherBox(a) {
-    return '<div class="sec"><h2>👩‍🏫 For teachers</h2></div><div class="card" style="flex-direction:row;gap:16px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:240px"><h3>Teach with IF App</h3><p>Open any lesson in <b>Teach mode</b>: big text for the projector, answers shown when you choose, and class games in IF Live.</p></div>' +
-      (a.teacher ? '<span class="tbadge">TEACHER PLAN ACTIVE</span>' : '<a class="btn gold" href="/me/#/register/teacher">Get the Teacher plan</a>') + '</div>';
+    return '<div class="sec"><h2>👩‍🏫 For teachers</h2></div><div class="card" style="flex-direction:row;gap:16px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:240px"><h3>Teach with IF App</h3><p>Choose a lesson, then press <b>👩‍🏫 Teach mode</b> at the top: big text for the projector, answers shown when you choose. Or host a class game in IF Live.</p></div>' +
+      (a.teacher ? '<div style="display:flex;flex-direction:column;gap:8px;align-items:stretch"><span class="tbadge" style="text-align:center">TEACHER PLAN ACTIVE</span><a class="btn gold" href="#/courses">📚 Choose a lesson to teach</a><a class="btn ghost" href="/live/host/">🎮 Host an IF Live game</a></div>' : '<a class="btn gold" href="/me/#/register/teacher">Get the Teacher plan</a>') + '</div>';
   }
   function courseCard(c) {
     var s = courseStats(c);

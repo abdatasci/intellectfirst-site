@@ -44,6 +44,17 @@ const audio = (buf, hit, range) => {
   'Content-Type': 'audio/mpeg', 'Cache-Control': 'public, max-age=31536000, immutable',
   'Netlify-CDN-Cache-Control': 'public, max-age=31536000, immutable', 'Netlify-Vary': 'query=t|v|l,header=range', 'X-Voice-Cache': hit ? 'hit' : 'new' } });
 };
+/* Lines that could not be recorded (no ElevenLabs credit left, the daily limit, an outage) are written down in 'wanted'
+   and recorded later by voice-backfill.mjs once credit is back, so every line the site has asked for is eventually kept
+   and then plays for ever with no credit at all (director, 10 Dec 2026). tmp=1 marks a one-off line (a player's name in
+   a game) that is not worth recording later. */
+const want = async (store, kind, l, text) => {
+  try {
+    const w = (await store.get('wanted', { type: 'json' })) || {}, k = `${kind}|${l}|${text}`;
+    if (w[k]) w[k].n++; else { if (Object.keys(w).length >= 5000) return; w[k] = { v: kind, l, t: text, n: 1, at: new Date().toISOString() }; }
+    await store.setJSON('wanted', w);
+  } catch (e) {}
+};
 const no = (status, error) => Response.json({ error }, { status, headers: { 'Cache-Control': 'no-store' } });
 
 export default async (req) => {
@@ -69,12 +80,13 @@ export default async (req) => {
   // New text: only for pages of this site, within the daily limit, and only with a key.
   const apiKey = process.env.ELEVENLABS_API_KEY;
   if (!apiKey) return no(503, 'no-key');
+  const tmp = !!url.searchParams.get('tmp');
   const from = req.headers.get('referer') || req.headers.get('origin') || '';
   // Telegram's in-app browser often sends no Referer at all, so an empty one is allowed (the daily limit still protects the account).
   if (from && !SITE.test(from) && !/^http:\/\/localhost/.test(from)) return no(403, 'site');
   const day = new Date(Date.now() + 5 * 3600e3).toISOString().slice(0, 10);
   const used = +(await store.get('usage/' + day).catch(() => 0) || 0);
-  if (used + text.length > DAILY_CHARS) return no(503, 'daily-limit');
+  if (used + text.length > DAILY_CHARS) { if (!tmp) await want(store, kind, l, text); return no(503, 'daily-limit'); }
 
   // Eleven v3 takes fewer voice settings than v2 (stability only); if it refuses the settings, the call is repeated without them.
   const v3 = /_v3/.test(model);
@@ -89,6 +101,9 @@ export default async (req) => {
     const why = r ? (await r.text().catch(() => '')).slice(0, 300) : 'network';
     console.log('ElevenLabs error', r && r.status, why);
     await store.setJSON('last-error', { at: new Date().toISOString(), status: r ? r.status : 0, message: why.replace(/sk_[A-Za-z0-9]+/g, 'sk_…') }).catch(() => {});
+    const credit = /quota|credit|limit/i.test(why) || (r && (r.status === 402 || r.status === 429));
+    if (!tmp && (credit || !r || r.status >= 500)) await want(store, kind, l, text);
+    if (credit) return no(503, 'no-credit');
     return no(r && r.status >= 400 && r.status < 500 ? r.status : 502, 'tts:' + (r ? r.status : 'network') + ':' + why.slice(0, 120));
   }
   const buf = await r.arrayBuffer();

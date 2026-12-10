@@ -52,7 +52,8 @@
   };
   var real = function (u) { var t = String(u && u.text || '').trim(); return !off && t && t.length <= 3000 && (english(u) || !!lingoLang(t, u.lang)) && Date.now() - failedAt > 60000; };
 
-  var srcOf = function (text, g, hint) { var lg = lingoLang(text, hint); return '/api/voice?v=' + (kid() && !lg ? 'k' : 'a') + (g === 'male' ? 'm' : 'f') + (lg ? '&l=' + lg : '') + '&t=' + encodeURIComponent(String(text).replace(/\s+/g, ' ').trim()); };
+  // tmp: a one-off line (u.ifTemp, e.g. a player's name in a game), not worth recording later when there is no credit
+  var srcOf = function (text, g, hint, tmp) { var lg = lingoLang(text, hint); return '/api/voice?v=' + (kid() && !lg ? 'k' : 'a') + (g === 'male' ? 'm' : 'f') + (lg ? '&l=' + lg : '') + (tmp ? '&tmp=1' : '') + '&t=' + encodeURIComponent(String(text).replace(/\s+/g, ' ').trim()); };
   var gOf = function (u) { return u.ifVoice === 'female' || u.ifVoice === 'male' ? u.ifVoice : pref(); };
   // Every line is downloaded whole before it is played and kept for this visit, and the next line is fetched while the
   // current one is speaking. So there is no wait between the lines of a dialogue or the sentences of a text.
@@ -60,8 +61,8 @@
   function load(src) {
     if (clips[src]) return Promise.resolve(clips[src]);
     if (loading[src]) return loading[src];
-    var once = function () { return fetch(src).then(function (r) { if (!r.ok) return r.json().catch(function () { return {}; }).then(function (d) { var e = new Error(d.error || ('http ' + r.status)); e.hard = /daily-limit|no-key/.test(d.error || '') || r.status === 400; throw e; }); return r.blob(); }); };
-    loading[src] = once().catch(function (e) { if (e && e.hard) throw e; return new Promise(function (res) { setTimeout(res, 900); }).then(once); }).then(function (b) {
+    var once = function () { return fetch(src).then(function (r) { if (!r.ok) return r.json().catch(function () { return {}; }).then(function (d) { var e = new Error(d.error || ('http ' + r.status)); e.hard = /no-key/.test(d.error || '') || r.status === 400; e.skip = /daily-limit|no-credit/.test(d.error || ''); throw e; }); return r.blob(); }); };
+    loading[src] = once().catch(function (e) { if (e && (e.hard || e.skip)) throw e; return new Promise(function (res) { setTimeout(res, 900); }).then(once); }).then(function (b) {
       var url = URL.createObjectURL(b); clips[src] = url; order.push(src);
       if (order.length > 80) { var old = order.shift(); try { URL.revokeObjectURL(clips[old]); } catch (e) {} delete clips[old]; }
       delete loading[src]; return url;
@@ -80,16 +81,16 @@
     if (!real(u)) { native.speak(u); return next(); }
     current = u;
     var r = +u.rate || 1;
-    load(srcOf(u.text, gOf(u), u.lang)).then(function (url) {
+    load(srcOf(u.text, gOf(u), u.lang, u.ifTemp)).then(function (url) {
       if (current !== u) return;
       player.src = url; player.playbackRate = u.ifRate ? Math.max(.6, Math.min(2.2, +u.ifRate)) : TESTP ? Math.max(.8, Math.min(1.15, r < 0.9 ? r + 0.03 : r > 1 ? r : 1)) : r < 0.8 ? 0.85 : r > 1.3 ? 1.2 : 1;   // ifRate: an exact speed (the fast-speech game)
       try { player.preservesPitch = true; } catch (e) {}
       var p = player.play(); if (p && p.catch) p.catch(function (e) { if (current === u && e && e.name !== 'AbortError') fail(u, {}); });
-      var n = queue[0]; if (n && real(n)) load(srcOf(n.text, gOf(n), n.lang)).catch(function () {});   // the next line, ready before it is needed
+      var n = queue[0]; if (n && real(n)) load(srcOf(n.text, gOf(n), n.lang, n.ifTemp)).catch(function () {});   // the next line, ready before it is needed
     }, function (e) { if (current === u) fail(u, e || {}); });
   }
-  // A line could not be fetched (after one retry) or played. No key or the daily limit reached: the browser voice for the
-  // rest of this visit. Anything else: only this line in the browser voice, then back to the real voice.
+  // A line could not be fetched (after one retry) or played. No key: the browser voice for the rest of this visit.
+  // Anything else (also no credit or the daily limit): only this line in the browser voice; lines already recorded keep the real voice.
   // Test pages report when the real voice could not be used (the student then hears the phone's own voice), once per visit.
   var logged = {};
   function vlog(kind, err) {
