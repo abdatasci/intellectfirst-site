@@ -772,3 +772,5 @@ header.top .nav a,header.top .nav summary{white-space:nowrap}
 .bkpage canvas{display:block;width:100%;height:auto}
 @media (max-width:720px){.bkgrid{grid-template-columns:1fr}.bkcard{padding:12px;gap:12px}.bkcover{width:84px;height:118px}.bkrbar{top:58px}}
 @media print{.bkread{display:none}}
+/* online lesson: the student's browser may need one tap before it may play the teacher's audio */
+.paud-tap{position:absolute;left:50%;top:calc(100% + 8px);transform:translateX(-50%);white-space:nowrap;background:#C8A55B!important;color:#0B1930!important;font-size:16px!important;font-weight:800;padding:10px 16px!important;border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,.35)}
