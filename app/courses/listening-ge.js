@@ -18,7 +18,7 @@
     m('Seller', 'Sorry, we haven\'t got any today. That\'s three euros twenty, please.')],
     ex: [K.mc('What colour apples does she want?', ['red', 'green', 'yellow'], 1), K.mc('How much are the tomatoes?', ['€2 a kilo', '€3.20 a kilo', '€1.50 a kilo'], 0), K.tf('The seller has bananas today.', false), K.mc('How much does she pay?', ['€2', '€2.50', '€3.20'], 2)] });
   A('ge-a1', 'u5', { title: 'Excuse me, where\'s the bank?', intro: 'A tourist asks for directions.', script: [
-    f('Tourist', 'Excuse me, is there a bank near here?'), m('Man', 'Yes, there\'s a bank in Abay Street.'),
+    f('Tourist', 'Excuse me, is there a bank near here?'), m('Man', 'Yes, there\'s a bank in Oxford Street.'),
     f('Tourist', 'Is it far?'), m('Man', 'No, it\'s five minutes. Go straight on, then turn left.'),
     f('Tourist', 'Straight on, then left. OK.'), m('Man', 'The bank is next to a big pharmacy, opposite the park.'),
     f('Tourist', 'Thank you very much!'), m('Man', 'You\'re welcome.')],
@@ -26,7 +26,7 @@
   A('ge-a1', 'u6', { title: 'Can you swim?', intro: 'Two friends talk about what they can do.', script: [
     m('Kenji', 'Priya, can you swim?'), f('Priya', 'Yes, I can. I love swimming. Can you?'),
     m('Kenji', 'No, I can\'t. But I can ride a bike and I can play the guitar.'), f('Priya', 'Really? I can\'t play any instruments.'),
-    m('Kenji', 'What do you like doing at the weekend?'), f('Priya', 'I like dancing and cooking. I can make great plov!'),
+    m('Kenji', 'What do you like doing at the weekend?'), f('Priya', 'I like dancing and cooking. I can make great curry!'),
     m('Kenji', 'Can you teach me?'), f('Priya', 'Sure! Come on Saturday.')],
     ex: [K.tf('Kenji can swim.', false), K.mc('What instrument can Kenji play?', ['piano', 'guitar', 'violin'], 1), K.mc('What does Priya like doing?', ['dancing and cooking', 'swimming only', 'playing football'], 0), K.mc('When can Kenji come?', ['on Friday', 'on Saturday', 'on Sunday'], 1)] });
   A('ge-a1', 'u7', { title: 'What are you wearing?', intro: 'Two friends talk on a video call.', script: [
@@ -124,7 +124,7 @@
     m('Kwame', 'You know, ten years ago I was offered a job in Dubai.'), f('Elena', 'Really? Why didn\'t you take it?'),
     m('Kwame', 'I was scared. If I had gone, I would have earned twice as much.'), f('Elena', 'But if you had gone, you wouldn\'t have met your wife!'),
     m('Kwame', 'That\'s true. In hindsight, maybe it was the right choice.'), f('Elena', 'You shouldn\'t blame yourself. Every decision has consequences — some of them good.')],
-    ex: [K.mc('Where was the job?', ['Dubai', 'London', 'Almaty'], 0), K.mc('Why didn\'t he take it?', ['he was scared', 'the salary was low', 'his wife said no'], 0), K.mc('What would have happened if he had gone?', ['he would have earned twice as much', 'he would have lost money', 'nothing'], 0), K.tf('Elena thinks he should blame himself.', false)] });
+    ex: [K.mc('Where was the job?', ['Dubai', 'London', 'Edinburgh'], 0), K.mc('Why didn\'t he take it?', ['he was scared', 'the salary was low', 'his wife said no'], 0), K.mc('What would have happened if he had gone?', ['he would have earned twice as much', 'he would have lost money', 'nothing'], 0), K.tf('Elena thinks he should blame himself.', false)] });
   A('ge-b2', 'u6', { title: 'Film review show', intro: 'Two critics discuss a new film.', script: [
     f('Critic 1', 'So, the new film by the director whose last movie won at Cannes. What did you think?'), m('Critic 2', 'Honestly? Overrated. The plot, which takes forty minutes to start, is hard to follow.'),
     f('Critic 1', 'I disagree. The lead actress, who\'s only twenty, gives a really moving performance.'), m('Critic 2', 'She\'s brilliant, I admit. But a great performance doesn\'t make a masterpiece.'),
@@ -137,10 +137,10 @@
     m('Diego', 'The window\'s closed too.'), f('Aya', 'OK. You go and check!')],
     ex: [K.mc('Where does Diego think someone is?', ['in the bedroom', 'in the kitchen', 'outside'], 1), K.mc('Why does Aya say it can\'t be a person?', ['the door is locked', 'there\'s an alarm', 'they live on the 10th floor'], 0), K.tf('They have their own cat.', false), K.mc('Who will check?', ['Aya', 'Diego', 'the neighbour'], 1)] });
   A('ge-b2', 'u8', { title: 'A travel story', intro: 'A traveller tells a friend about a trip.', script: [
-    f('Ingrid', 'So how was Kyrgyzstan?'), m('Hiroshi', 'Breathtaking! But the journey was a disaster. Our flight was cancelled.'),
+    f('Ingrid', 'So how was Peru?'), m('Hiroshi', 'Breathtaking! But the journey was a disaster. Our flight was cancelled.'),
     f('Ingrid', 'What did the airline say?'), m('Hiroshi', 'They told us there would be a twelve-hour delay. A local man asked us where we were going and said he would drive us.'),
     f('Ingrid', 'Did you trust him?'), m('Hiroshi', 'He said he\'d driven tourists for years — and he was the best guide we\'ve ever had!')],
-    ex: [K.mc('Where did Hiroshi travel?', ['Uzbekistan', 'Kyrgyzstan', 'Georgia'], 1), K.mc('What happened to the flight?', ['it was cancelled', 'it was early', 'it was full'], 0), K.mc('How long was the delay?', ['two hours', 'six hours', 'twelve hours'], 2), K.mc('What was the local man like?', ['the best guide they\'ve ever had', 'unfriendly', 'a taxi driver'], 0)] });
+    ex: [K.mc('Where did Hiroshi travel?', ['Chile', 'Peru', 'Georgia'], 1), K.mc('What happened to the flight?', ['it was cancelled', 'it was early', 'it was full'], 0), K.mc('How long was the delay?', ['two hours', 'six hours', 'twelve hours'], 2), K.mc('What was the local man like?', ['the best guide they\'ve ever had', 'unfriendly', 'a taxi driver'], 0)] });
 
   /* ----- C1 ----- */
   A('ge-c1', 'u3', { title: 'Building resilience', intro: 'A psychologist on a morning radio show.', script: [
@@ -196,11 +196,11 @@
     m('Host', 'And now?'), f('Guest', 'I do believe talent exists. But what kept me going was tenacity, not genius.'),
     m('Host', 'What would you tell young prodigies?'), f('Guest', 'That the accolades are by no means the point. The work is.')],
     ex: [K.mc('At what age was she champion?', ['eight', 'eleven', 'fifteen'], 1), K.mc('How did early success feel later?', ['like a weight', 'like nothing', 'like luck'], 0), K.mc('What kept her going?', ['genius', 'tenacity', 'money'], 1), K.mc('Her advice is that what matters is…', ['the accolades', 'the work', 'winning'], 1)] });
-  A('ge-c2', 'u7', { title: 'Saiga on the steppe', intro: 'A conservation scientist reports from the field.', script: [
-    f('Scientist', 'Twenty years ago the saiga population was thought to have collapsed by ninety-five per cent.'), m('Reporter', 'And today?'),
-    f('Scientist', 'It\'s estimated to have recovered to well over a million. Anti-poaching patrols and huge protected areas made the difference.'), m('Reporter', 'So the job is done?'),
-    f('Scientist', 'Far from it. As herds encroach on farmland, conflicts with farmers need resolving — and fences need rethinking.'), m('Reporter', 'A new kind of challenge, then.')],
-    ex: [K.mc('How much had the population fallen?', ['50%', '75%', '95%'], 2), K.mc('What is the population today?', ['under 40,000', 'around 100,000', 'well over a million'], 2), K.mc('What made the difference?', ['patrols and protected areas', 'zoos', 'hunting bans abroad'], 0), K.tf('The scientist thinks the job is finished.', false)] });
+  A('ge-c2', 'u7', { title: 'The lynx comes back', intro: 'A conservation scientist reports from the Spanish countryside.', script: [
+    f('Scientist', 'Twenty years ago there were thought to be fewer than a hundred Iberian lynx left in the wild.'), m('Reporter', 'And today?'),
+    f('Scientist', 'The population is estimated to have recovered to more than two thousand. Breeding centres and bringing back rabbits made the difference.'), m('Reporter', 'So the job is done?'),
+    f('Scientist', 'Far from it. As the cats spread, road deaths need reducing — and some roads need rethinking.'), m('Reporter', 'A new kind of challenge, then.')],
+    ex: [K.mc('How many lynx were left twenty years ago?', ['fewer than 100', 'about 1,000', 'about 40,000'], 0), K.mc('What is the population today?', ['under 100', 'around 500', 'more than 2,000'], 2), K.mc('What made the difference?', ['breeding centres and rabbits', 'zoos', 'hunting bans abroad'], 0), K.tf('The scientist thinks the job is finished.', false)] });
   A('ge-c2', 'u8', { title: 'Forecasting the future', intro: 'A futurist answers listeners\' questions.', script: [
     m('Listener', 'What will the world look like in fifty years?'), f('Futurist', 'I needn\'t pretend to know — and nor should anyone else. Forecasters once confidently predicted flying cars and missed the internet.'),
     m('Listener', 'So what\'s the point of futurism?'), f('Futurist', 'Scenarios rather than predictions. We ask what might happen, and what contingency plans would serve us across many outcomes.'),

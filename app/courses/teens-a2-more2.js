@@ -43,8 +43,8 @@ scary | adjective | making you afraid | The film was too scary for me. | стр�
          K.mc('He\'s ___ seen that film five times!', ['yet', 'already', 'ever'], 1),
          K.gap('They ___ (just / release) a new song.', "'ve just released", 'have just released'),
          K.ord('Have you finished the series yet?')]],
-      r: ['Our class playlist', "This month our English class made a playlist of our favourite songs and a list of films we recommend. Here are some of our choices!\n\nAruzhan: \"I've just discovered a Kazakh band called Ninety One. Their songs are a mix of Q-pop and hip-hop. I've already listened to their new album ten times!\"\n\nTimur: \"I'm a big fan of film soundtracks. My favourite is from an old space film. I haven't seen the film yet, but I love the music.\"\n\nDana: \"I recommend a Korean series about a school for young chefs. I've watched all sixteen episodes. Some of them are funny and some are really sad.\"\n\nErlan: \"I don't like scary films, but my brother has just made me watch one. I didn't sleep all night!\"\n\nWhat's on your playlist? Have you found anything new this month?",
-        [K.mc('What kind of music does Ninety One play?', ['rock and jazz', 'Q-pop and hip-hop', 'classical'], 1),
+      r: ['Our class playlist', "This month our English class made a playlist of our favourite songs and a list of films we recommend. Here are some of our choices!\n\nPriya: \"I've just discovered a Korean band called Day6. Their songs are a mix of pop and rock. I've already listened to their new album ten times!\"\n\nKenji: \"I'm a big fan of film soundtracks. My favourite is from an old space film. I haven't seen the film yet, but I love the music.\"\n\nDana: \"I recommend a Korean series about a school for young chefs. I've watched all sixteen episodes. Some of them are funny and some are really sad.\"\n\nMateo: \"I don't like scary films, but my brother has just made me watch one. I didn't sleep all night!\"\n\nWhat's on your playlist? Have you found anything new this month?",
+        [K.mc('What kind of music does Day6 play?', ['jazz and blues', 'pop and rock', 'classical'], 1),
          K.mc('What hasn\'t Kenji done yet?', ['listened to the soundtrack', 'seen the space film', 'downloaded the album'], 1),
          K.mc('How many episodes has Dana watched?', ['six', 'ten', 'sixteen'], 2),
          K.tf('Mateo loves scary films.', false),
@@ -52,10 +52,10 @@ scary | adjective | making you afraid | The film was too scary for me. | стр�
 
     { id: 'u11', t: 'Wild world', topic: 'Animals and nature',
       v: ['Animals and the environment', `
-wildlife | noun | wild animals and plants | Kazakhstan has amazing wildlife. | дикая природа
+wildlife | noun | wild animals and plants | Australia has amazing wildlife. | дикая природа
 endangered | adjective | in danger of disappearing for ever | The snow leopard is endangered. | вымирающий
 habitat | noun | the natural home of an animal | Forests are the habitat of many birds. | среда обитания
-protect | verb | to keep safe from danger | We must protect the steppe. | защищать
+protect | verb | to keep safe from danger | We must protect the oceans. | защищать
 pollution | noun | dirty air, water or land | Pollution kills fish in the river. | загрязнение
 plastic | noun | a light material used for bottles and bags | Plastic bags are bad for animals. | пластик
 recycle | verb | to use again to make something new | We recycle paper at school. | перерабатывать
@@ -66,10 +66,10 @@ volunteer | verb / noun | to work for free to help others | I volunteer at an an
          K.mc('Snow leopards will disappear if we ___ protect them.', ['won\'t', 'don\'t', 'didn\'t'], 1),
          K.mc('If it ___ tomorrow, we won\'t go to the lake.', ['rains', 'will rain', 'rain'], 0),
          K.gap('If everyone ___ (recycle), the city will be cleaner.', 'recycles'),
-         K.ord('If we protect the steppe, the saiga will survive.')]],
-      r: ['Teens who help the saiga', "The saiga is a strange-looking animal with a big nose. It lives on the steppe in Kazakhstan. Twenty years ago, saigas were endangered — there were only about twenty thousand of them. Today there are more than two million!\n\nPart of this success is thanks to young volunteers. In a village near Uralsk, a group of teenagers started an eco-club. They teach younger children about the saiga, collect plastic on the steppe and help scientists count the animals in spring.\n\n\"If we don't take care of the steppe, the saiga won't have a home,\" says Yuki, fifteen, the leader of the club. \"Plastic is a big problem. If an animal eats a plastic bag, it can die.\"\n\nThe club has recycled more than two tonnes of plastic this year. Their next plan? \"If we get enough money, we'll make a film about the saiga and show it in schools all over Kazakhstan,\" Yuki explains.",
-        [K.mc('How many saigas were there twenty years ago?', ['about 2,000', 'about 20,000', 'about 2 million'], 1),
-         K.mc('What do the volunteers do in spring?', ['plant trees', 'help count the animals', 'make films'], 1),
+         K.ord('If we protect the beaches, the turtles will survive.')]],
+      r: ['Teens who help the turtles', "The loggerhead turtle is a big sea turtle with a large head. In summer, the females come to the beaches of Greece to lay their eggs in the sand. Some years ago, there were only about two thousand nests a year. Today there are more than four thousand!\n\nPart of this success is thanks to young volunteers. In a village on the island of Zakynthos, a group of teenagers started an eco-club. They teach younger children about the turtles, collect plastic on the beach and help scientists count the nests in summer.\n\n\"If we don't take care of the beach, the turtles won't have a home,\" says Yuki, fifteen, the leader of the club. \"Plastic is a big problem. If a turtle eats a plastic bag, it can die.\"\n\nThe club has recycled more than two tonnes of plastic this year. Their next plan? \"If we get enough money, we'll make a film about the turtles and show it in schools all over Europe,\" Yuki explains.",
+        [K.mc('How many nests were there some years ago?', ['about 200', 'about 2,000', 'about 2 million'], 1),
+         K.mc('What do the volunteers do in summer?', ['plant trees', 'help count the nests', 'make films'], 1),
          K.mc('How much plastic has the club recycled this year?', ['two kilos', 'two tonnes', 'twenty tonnes'], 1),
          K.tf('Yuki is the leader of the eco-club.', true),
          K.tf('The club has already made a film.', false)]] },
@@ -91,7 +91,7 @@ make friends | phrase | to start a friendship | I made friends from five cities.
          K.mc('What ___ you doing at ten o\'clock last night?', ['was', 'were', 'did'], 1),
          K.gap('It ___ (rain) when we left the cabin.', 'was raining'),
          K.ord('We were sitting around the campfire when we heard a noise.')]],
-      r: ['The night we got lost', "Last July I went to summer camp near Burabay for two weeks. On the first night I was really homesick, but then I made friends with three girls from Almaty, Pavlodar and Shymkent.\n\nThe best — and worst — day was our long hike. We were walking through the forest with our counsellor, Omar, when it started to rain. Everyone was running to find a dry place, and somehow my group went the wrong way. When we stopped, we couldn't see the others. We were lost!\n\nIt was getting dark and my friend Zoe was crying. I took out my torch and we waited under a big tree. While we were waiting, I remembered something from our training: \"If you get lost, stay in one place.\" After about an hour, we heard Omar shouting our names.\n\nThat evening, we were sitting around the campfire when Omar gave us a special prize — \"The Bravest Team\". It's still on my wall!",
+      r: ['The night we got lost', "Last July I went to summer camp in the Alps for two weeks. On the first night I was really homesick, but then I made friends with three girls from Edinburgh, Newcastle and Bristol.\n\nThe best — and worst — day was our long hike. We were walking through the forest with our counsellor, Omar, when it started to rain. Everyone was running to find a dry place, and somehow my group went the wrong way. When we stopped, we couldn't see the others. We were lost!\n\nIt was getting dark and my friend Zoe was crying. I took out my torch and we waited under a big tree. While we were waiting, I remembered something from our training: \"If you get lost, stay in one place.\" After about an hour, we heard Omar shouting our names.\n\nThat evening, we were sitting around the campfire when Omar gave us a special prize — \"The Bravest Team\". It's still on my wall!",
         [K.mc('How long was the camp?', ['one week', 'two weeks', 'one month'], 1),
          K.mc('What happened during the hike?', ['It started to snow.', 'It started to rain.', 'Someone fell.'], 1),
          K.mc('What did the writer remember from training?', ['to stay in one place', 'to run back to camp', 'to call the police'], 0),

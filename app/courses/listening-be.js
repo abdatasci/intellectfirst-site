@@ -11,7 +11,7 @@
     m('Visitor', 'Can I have a brochure?'), f('Sales rep', 'Of course. Here\'s my business card too.')],
     ex: [K.mc('What does the company make?', ['smart lights', 'phones', 'furniture'], 0), K.mc('Where is the head office?', ['Cork', 'Dublin', 'Galway'], 1), K.mc('How many employees are there?', ['about 18', 'about 80', 'about 800'], 1), K.tf('The Sky lamp uses more energy than the other lamps.', false)] });
   A('be-a2', 'u4', { title: 'Checking in', intro: 'A business traveller arrives at a hotel.', script: [
-    f('Receptionist', 'Good evening. Welcome to the Grand Hotel.'), m('Guest', 'Hi. I have a reservation. My name is Serik Akhmetov.'),
+    f('Receptionist', 'Good evening. Welcome to the Grand Hotel.'), m('Guest', 'Hi. I have a reservation. My name is Andre Martin.'),
     f('Receptionist', 'Yes, a single room for three nights. Can I see your passport, please?'), m('Guest', 'Here you are. What time is breakfast?'),
     f('Receptionist', 'From seven to ten in the restaurant on the first floor. Your room is 412.'), m('Guest', 'Can I order a taxi to the airport for Friday at six a.m.?'),
     f('Receptionist', 'No problem. I\'ll book it for you.')],

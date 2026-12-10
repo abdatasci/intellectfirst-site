@@ -10,7 +10,7 @@ IFX.course({
       { w: 'counter-offer', p: 'noun', d: 'an offer made in reply to another offer', e: "They rejected our price and made a counter-offer.", ru: 'встречное предложение' },
       { w: 'compromise', p: 'noun / verb', d: 'an agreement where both sides accept less than they wanted', e: "In the end, we reached a compromise.", ru: 'компромисс' },
       { w: 'concession', p: 'noun', d: 'something you give or allow to reach agreement', e: "Free delivery was our main concession.", ru: 'уступка' },
-      { w: 'bottom line', p: 'noun', d: 'the lowest price or most important point you will accept', e: "Our bottom line is 4,000 tenge per unit.", ru: 'минимальная планка' },
+      { w: 'bottom line', p: 'noun', d: 'the lowest price or most important point you will accept', e: "Our bottom line is 40 euros per unit.", ru: 'минимальная планка' },
       { w: 'win-win', p: 'adjective', d: 'good for both sides', e: "We're looking for a win-win solution.", ru: 'взаимовыгодный' },
       { w: 'deadlock', p: 'noun', d: 'a situation where neither side will change its position', e: "The talks ended in deadlock.", ru: 'тупик' },
       { w: 'close a deal', p: 'phrase', d: 'to finish a negotiation successfully', e: "We closed the deal before lunch.", ru: 'заключить сделку' }
@@ -63,7 +63,7 @@ IFX.course({
         { t: 'order', a: 'There was a steady rise of ten percent.' }
       ]},
     { id: 'r', type: 'reading', title: 'Quarterly results: a model presentation', photo: '/media/spaces/lab-4.webp', alt: 'A presentation in the IF Business Lab',
-      text: "Good morning, everyone. Today I'd like to give you an outline of our results for the year and highlight three key points.\n\nFirst, sales. As you can see on this slide, sales fluctuated in the first quarter, then rose sharply in the second quarter after the launch of our new product line. They peaked in August at 14 million tenge, and then levelled off for the rest of the year.\n\nSecond, costs. Thanks to our new supplier, costs declined steadily, falling by 8% overall. Third, customers: the number of regular customers grew from 1,200 to 1,750 — a rise of almost 46%.\n\nTo wrap up: a strong year, and a solid base for expansion into Astana. I'm happy to take any questions.",
+      text: "Good morning, everyone. Today I'd like to give you an outline of our results for the year and highlight three key points.\n\nFirst, sales. As you can see on this slide, sales fluctuated in the first quarter, then rose sharply in the second quarter after the launch of our new product line. They peaked in August at 1.4 million euros, and then levelled off for the rest of the year.\n\nSecond, costs. Thanks to our new supplier, costs declined steadily, falling by 8% overall. Third, customers: the number of regular customers grew from 1,200 to 1,750 — a rise of almost 46%.\n\nTo wrap up: a strong year, and a solid base for expansion into London. I'm happy to take any questions.",
       ex: [
         { t: 'mc', q: 'What happened to sales in the first quarter?', o: ['They rose sharply.', 'They went up and down.', 'They peaked.'], a: 1 },
         { t: 'mc', q: 'When did sales reach their highest point?', o: ['in the first quarter', 'in August', 'at the end of the year'], a: 1 },

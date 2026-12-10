@@ -26,9 +26,9 @@ IFX.course({
         { t: 'order', a: 'How long have you worked here?' }
       ]},
     { id: 'r', type: 'reading', title: 'Is the office dead?', photo: 'TP5zfBbUox0', alt: 'A man working on a laptop at home',
-      text: 'Five years ago, most people in Kazakhstan worked in an office from nine to six. Today, many companies — especially in IT, design and marketing — let their staff work remotely for part of the week. But is it really better?\n\nSupporters say remote work saves time and money. "I used to spend two hours a day in traffic," says Pierre, a programmer from Astana. "Now I use that time for sport and my family." Flexible hours also help parents and students who need to organise their own day.\n\nHowever, not everyone is happy. Some workers feel lonely, and it can be difficult to stop working when your office is your kitchen table. Managers also worry that it is harder to build a team when colleagues rarely meet. Many experts now recommend a mix: two or three days at home and the rest in the office. As one HR manager put it, "The office isn\'t dead — it has simply changed its job."',
+      text: 'Five years ago, most people in Europe worked in an office from nine to six. Today, many companies — especially in IT, design and marketing — let their staff work remotely for part of the week. But is it really better?\n\nSupporters say remote work saves time and money. "I used to spend two hours a day in traffic," says Pierre, a programmer from London. "Now I use that time for sport and my family." Flexible hours also help parents and students who need to organise their own day.\n\nHowever, not everyone is happy. Some workers feel lonely, and it can be difficult to stop working when your office is your kitchen table. Managers also worry that it is harder to build a team when colleagues rarely meet. Many experts now recommend a mix: two or three days at home and the rest in the office. As one HR manager put it, "The office isn\'t dead — it has simply changed its job."',
       ex: [
-        { t: 'mc', q: 'What is the main topic of the text?', o: ['how to find a job in IT', 'the advantages and disadvantages of remote work', 'traffic problems in Astana'], a: 1 },
+        { t: 'mc', q: 'What is the main topic of the text?', o: ['how to find a job in IT', 'the advantages and disadvantages of remote work', 'traffic problems in London'], a: 1 },
         { t: 'tf', q: 'Pierre now spends more time with his family.', a: true },
         { t: 'mc', q: 'Which problem of remote work is NOT mentioned?', o: ['feeling lonely', 'low salaries', 'difficulty stopping work'], a: 1 },
         { t: 'mc', q: 'What do many experts recommend?', o: ['working only at home', 'working only in the office', 'a mix of both'], a: 2 },
@@ -36,7 +36,7 @@ IFX.course({
       ]},
     { id: 'c', type: 'check', title: 'Unit check', ex: [
       { t: 'mc', q: 'The ___ for applications is 30 November.', o: ['salary', 'deadline', 'balance'], a: 1 },
-      { t: 'gap', q: 'He ___ (live) in Kostanay since 2018.', a: ["'s lived", 'has lived'] },
+      { t: 'gap', q: 'He ___ (live) in Manchester since 2018.', a: ["'s lived", 'has lived'] },
       { t: 'mc', q: 'I ___ to Turkey twice.', o: ['have been', 'went', 'have gone'], a: 0 },
       { t: 'mc', q: 'Work done from home is…', o: ['remote', 'stressful', 'flexible'], a: 0 },
       { t: 'order', a: 'She has applied for three jobs this month.' },
@@ -55,7 +55,7 @@ IFX.course({
       { w: 'offline', p: 'adjective', d: 'not connected to the internet', e: 'I like to stay offline at weekends.', ru: 'офлайн' }
     ]},
     { id: 'g', type: 'grammar', title: 'Future forms: will, going to, present continuous',
-      rule: '<table><tr><td><b>going to</b></td><td>plans and intentions: <i>I\'m going to delete some apps.</i></td></tr><tr><td><b>present continuous</b></td><td>fixed arrangements with a time: <i>I\'m meeting Aru at six.</i></td></tr><tr><td><b>will</b></td><td>decisions now, predictions, offers: <i>I\'ll help you. · Robots will do many jobs.</i></td></tr></table><p>Evidence now → <b>going to</b>: <i>Look at those clouds. It\'s going to rain.</i></p>',
+      rule: '<table><tr><td><b>going to</b></td><td>plans and intentions: <i>I\'m going to delete some apps.</i></td></tr><tr><td><b>present continuous</b></td><td>fixed arrangements with a time: <i>I\'m meeting Lina at six.</i></td></tr><tr><td><b>will</b></td><td>decisions now, predictions, offers: <i>I\'ll help you. · Robots will do many jobs.</i></td></tr></table><p>Evidence now → <b>going to</b>: <i>Look at those clouds. It\'s going to rain.</i></p>',
       ex: [
         { t: 'mc', q: 'The phone is ringing. — I ___ answer it!', o: ["'ll", "'m going to", "'m answering"], a: 0, why: 'A decision made at the moment of speaking.' },
         { t: 'mc', q: 'We ___ our grandparents on Sunday — it\'s all arranged.', o: ['will visit', 'are visiting', 'visit'], a: 1 },

@@ -37,7 +37,7 @@
         W('art', 'art', 'the subject where you draw and paint', 'We painted a picture in art.', 'изобразительное искусство'),
         W('music', 'music', 'the subject where you sing and play instruments', 'We sing songs in music.', 'музыка'),
         W('PE', 'pe', 'sport at school (physical education)', 'We play basketball in PE.', 'физкультура'),
-        W('languages', 'languages', 'English, Kazakh, Russian and others', 'I learn three languages at school.', 'языки')
+        W('languages', 'languages', 'English, Spanish, French and others', 'I learn three languages at school.', 'языки')
       ], { title: 'Language focus: my week (present simple)', rule: R([['On Mondays we have maths and science.', 'I usually walk to school.'], ['What’s your favourite subject?', 'It’s art, because I love drawing.'], ['Does she like history?', 'Yes, she does. / No, she doesn’t.']]), ex: [
         { t: 'mc', q: '… Tuesdays we have PE.', o: ['On', 'In', 'At'], a: 0 },
         { t: 'mc', q: 'My brother … like geography.', o: ['don’t', 'doesn’t', 'isn’t'], a: 1 },
@@ -63,17 +63,17 @@
         W('jungle', 'jungle', 'a hot wet forest with a lot of plants', 'There are parrots in the jungle.', 'джунгли'),
         W('volcano', 'volcano', 'a mountain that can throw out fire and hot rock', 'Japan has a lot of volcanoes.', 'вулкан'),
         W('bridge', 'bridge', 'it goes over a river so you can cross', 'We walked over the old bridge.', 'мост'),
-        W('city', 'city', 'a very big town', 'Astana is the capital city of Kazakhstan.', 'город'),
+        W('city', 'city', 'a very big town', 'London is the capital city of the UK.', 'город'),
         W('ocean', 'ocean', 'a very big sea', 'Whales live in the ocean.', 'океан'),
         W('compass', 'compass', 'it shows you north, south, east and west', 'Use the compass to find north.', 'компас'),
         W('flag', 'flag', 'a piece of cloth with the colours of a country', 'The flag of Japan is red and white.', 'флаг')
-      ], { title: 'Language focus: in the north of…', rule: R([['Kostanay is in the north of Kazakhstan.', 'north · south · east · west'], ['There’s a desert in the south.', 'There are high mountains in the east.'], ['Where is it?', 'It’s near the ocean / on the river.']]), ex: [
-        { t: 'mc', q: 'Kostanay is … the north of Kazakhstan.', o: ['in', 'on', 'at'], a: 0 },
+      ], { title: 'Language focus: in the north of…', rule: R([['Manchester is in the north of England.', 'north · south · east · west'], ['There’s a desert in the south.', 'There are high mountains in the east.'], ['Where is it?', 'It’s near the ocean / on the river.']]), ex: [
+        { t: 'mc', q: 'Manchester is … the north of England.', o: ['in', 'on', 'at'], a: 0 },
         { t: 'picmc', q: 'It’s very dry and there’s a lot of sand.', o: ['jungle', 'desert', 'ocean'], a: 1 },
         { t: 'mc', q: 'A … can throw out fire.', o: ['bridge', 'volcano', 'compass'], a: 1 },
-        { t: 'gap', q: 'Astana is the capital ___ of Kazakhstan.', a: ['city'] },
+        { t: 'gap', q: 'London is the capital ___ of the UK.', a: ['city'] },
         { t: 'picmc', q: 'Listen and choose.', listen: 'compass', o: ['flag', 'compass', 'bridge'], a: 1 },
-        { t: 'order', a: 'There are mountains in the east of Kazakhstan.' }
+        { t: 'order', a: 'There are mountains in the north of Scotland.' }
       ] }, { title: 'The geography quiz', intro: 'Ben and Priya do a quiz in class.', script: [
         f('Teacher', 'Question one: where do camels live?'),
         m('Ben', 'In the desert!'),
@@ -96,7 +96,7 @@
         W('photographer', 'photographer', 'a person who takes photos for work', 'The photographer took our class photo.', 'фотограф'),
         W('mechanic', 'mechanic', 'a person who repairs cars', 'The mechanic fixed our car.', 'механик'),
         W('businessperson', 'businessperson', 'a person who works in business', 'She’s a businessperson with her own company.', 'предприниматель'),
-        W('singer', 'singer', 'a person who sings for work', 'The singer gave a concert in Almaty.', 'певец, певица')
+        W('singer', 'singer', 'a person who sings for work', 'The singer gave a concert in Edinburgh.', 'певец, певица')
       ], { title: 'Language focus: I’m going to be…', rule: R([['I’m going to be a scientist.', 'She’s going to study art.'], ['What are you going to be?', 'I’m going to be an engineer.'], ['an engineer · an artist', 'a mechanic · a singer']]), ex: [
         { t: 'mc', q: 'I’m going … a journalist.', o: ['be', 'to be', 'being'], a: 1 },
         { t: 'mc', q: 'She wants to be … artist.', o: ['a', 'an', 'the'], a: 1 },
@@ -149,7 +149,7 @@
       U(5, 'Space', 'Space and the future', [
         W('planet', 'planet', 'a very big round thing that goes round a star', 'Mars is a red planet.', 'планета'),
         W('moon', 'moon', 'it goes round the Earth and shines at night', 'The moon is full tonight.', 'луна'),
-        W('rocket', 'rocket', 'a machine that flies into space', 'The rocket went up from Baikonur.', 'ракета'),
+        W('rocket', 'rocket', 'a machine that flies into space', 'The rocket went up from Florida.', 'ракета'),
         W('astronaut', 'astronaut', 'a person who travels into space', 'The astronaut lived in space for six months.', 'космонавт'),
         W('alien', 'alien', 'a creature from another planet in stories', 'The alien had green skin.', 'инопланетянин'),
         W('Earth', 'earth', 'the planet we live on', 'The Earth goes round the sun.', 'Земля'),
@@ -159,7 +159,7 @@
         { t: 'mc', q: 'In the future, people … go to Mars.', o: ['will', 'are', 'did'], a: 0 },
         { t: 'mc', q: 'I think aliens … visit us. They’re too far away.', o: ['will', 'won’t', 'don’t'], a: 1 },
         { t: 'picmc', q: 'You look at stars with it.', o: ['rocket', 'telescope', 'compass'], a: 1 },
-        { t: 'gap', q: 'Kazakhstan’s rockets go up from ___.', a: ['Baikonur'] },
+        { t: 'gap', q: 'Many American rockets go up from ___.', a: ['Florida'] },
         { t: 'picmc', q: 'Listen and choose.', listen: 'astronaut', o: ['alien', 'astronaut', 'scientist'], a: 1 },
         { t: 'order', a: 'One day people will live on the Moon.' }
       ] }, { title: 'Space camp', intro: 'Priya talks to an astronaut on a video call.', script: [
@@ -213,7 +213,7 @@
         W('diving', 'diving', 'swimming under the water with special equipment', 'I’ve seen turtles when I was diving.', 'дайвинг'),
         W('canoe', 'canoe', 'a long light boat you move with a paddle', 'We went down the river in a canoe.', 'каноэ'),
         W('snowboard', 'snowboard', 'a board for going down snowy mountains', 'She’s got a new snowboard.', 'сноуборд'),
-        W('horse riding', 'horseriding', 'sitting on a horse and going places', 'I’ve been horse riding in the steppe.', 'верховая езда')
+        W('horse riding', 'horseriding', 'sitting on a horse and going places', 'I’ve been horse riding on the beach.', 'верховая езда')
       ], { title: 'Language focus: Have you ever…?', rule: R([['Have you ever been in a canoe?', 'Yes, I have. / No, I haven’t.'], ['I’ve never ridden a horse.', 'She has flown in a hot-air balloon.'], ['go → gone/been · fly → flown · ride → ridden · see → seen', 'try → tried · visit → visited']]), ex: [
         { t: 'mc', q: 'Have you ever … a roller coaster?', o: ['ride', 'rode', 'ridden'], a: 2 },
         { t: 'mc', q: 'I’ve … been surfing.', o: ['ever', 'never', 'yet'], a: 1 },

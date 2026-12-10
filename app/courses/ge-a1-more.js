@@ -19,7 +19,7 @@ go to bed | phrase | to go to sleep at night | I usually go to bed at eleven. | 
          K.mc('___ your father work at the weekend?', ['Do', 'Does', 'Is'], 1),
          K.gap('Dana ___ (have) a shower in the morning.', 'has'),
          K.ord('What time does the lesson start?')]],
-      r: ['A day in the life of a nurse', "Chloe is a nurse. She works at a hospital in Kostanay. She gets up at half past five every morning, has a quick shower and drinks a cup of tea. She doesn't have breakfast at home — she has breakfast at the hospital with her friends.\n\nHer work starts at seven and finishes at three. After work, she goes to the gym or meets her sister. She gets home at about six, cooks dinner and watches TV. She goes to bed early, at ten o'clock, because she is always tired!",
+      r: ['A day in the life of a nurse', "Chloe is a nurse. She works at a hospital in Manchester. She gets up at half past five every morning, has a quick shower and drinks a cup of tea. She doesn't have breakfast at home — she has breakfast at the hospital with her friends.\n\nHer work starts at seven and finishes at three. After work, she goes to the gym or meets her sister. She gets home at about six, cooks dinner and watches TV. She goes to bed early, at ten o'clock, because she is always tired!",
         [K.mc('Where does Chloe work?', ['at a school', 'at a hospital', 'at a gym'], 1),
          K.mc('What time does she get up?', ['5:30', '6:30', '7:00'], 0),
          K.tf('She has breakfast at home.', false),
@@ -34,7 +34,7 @@ vegetables | noun | plants like carrots and potatoes that we eat | We need some 
 fruit | noun | apples, bananas, oranges and so on | Fruit is good for you. | фрукты
 a bottle of | phrase | a container for water, milk, juice | Can I have a bottle of water? | бутылка
 a kilo of | phrase | 1,000 grams of something | A kilo of apples, please. | килограмм
-How much is it? | phrase | a question about the price | How much is it? — It's 500 tenge. | Сколько стоит?
+How much is it? | phrase | a question about the price | How much is it? — It's five euros. | Сколько стоит?
 expensive | adjective | costing a lot of money | Coffee here is very expensive. | дорогой`],
       g: ['some, any, How much / How many', "<table><tr><td><b>some</b></td><td>positive: There's <b>some</b> cheese. I need <b>some</b> eggs.</td></tr><tr><td><b>any</b></td><td>negative and questions: We haven't got <b>any</b> milk. Is there <b>any</b> bread?</td></tr><tr><td><b>How many</b> + plural</td><td><b>How many</b> apples do you want?</td></tr><tr><td><b>How much</b> + uncountable / price</td><td><b>How much</b> rice? <b>How much</b> is it?</td></tr></table>",
         [K.mc('We need ___ potatoes.', ['some', 'any', 'a'], 0),
@@ -67,8 +67,8 @@ between | preposition | in the space in the middle of two things | The shop is b
          K.mc('The bank is ___ the café and the shop.', ['between', 'opposite', 'next'], 0),
          K.gap('There ___ (not) any hotels in my village.', "aren't", 'are not'),
          K.ord('Is there a bus stop near the school?')]],
-      r: ['My town: Rudny', "I live in Rudny. It's a small town near Kostanay. There are about 120,000 people here. In the centre, there's a big square with a fountain, and opposite the square there's a theatre. There are a lot of shops and cafés.\n\nMy flat is in a quiet street. There's a pharmacy next to my building and a bus stop opposite it. There isn't a cinema in my street, but there's a big one in the centre. My favourite place is the park between the school and the hospital — it's beautiful in summer.",
-        [K.mc('Where is Rudny?', ['near Almaty', 'near Kostanay', 'near Astana'], 1),
+      r: ['My town: Rudny', "I live in Rudny. It's a small town near Manchester. There are about 120,000 people here. In the centre, there's a big square with a fountain, and opposite the square there's a theatre. There are a lot of shops and cafés.\n\nMy flat is in a quiet street. There's a pharmacy next to my building and a bus stop opposite it. There isn't a cinema in my street, but there's a big one in the centre. My favourite place is the park between the school and the hospital — it's beautiful in summer.",
+        [K.mc('Where is Rudny?', ['near Edinburgh', 'near Manchester', 'near London'], 1),
          K.mc('What is opposite the square?', ['a theatre', 'a hospital', 'a pharmacy'], 0),
          K.tf('There is a cinema in the writer\'s street.', false),
          K.mc('What is next to the writer\'s building?', ['a bus stop', 'a pharmacy', 'a park'], 1),
@@ -91,8 +91,8 @@ go for a walk | phrase | to walk for pleasure | Let's go for a walk after lunch.
          K.mc('He ___ swim. He is afraid of water.', ["can't", "doesn't", 'not'], 0),
          K.gap('Do you like ___ (cook)?', 'cooking'),
          K.ord('She can play the guitar very well.')]],
-      r: ['Our free time', "Hi, I'm Kenji and this is my family. In our free time we do different things.\n\nMy mum loves cooking. She can make fantastic plov! My dad likes going for walks with our dog. My sister Priya is twelve. She can dance and she can draw really well. She hates watching football.\n\nAnd me? I can play the guitar and I can ride a bike, but I can't swim. I'd like to learn this summer. On Friday evenings we all watch films together — that's my favourite time of the week.",
-        [K.mc('What can Kenji\'s mum cook?', ['soup', 'plov', 'pizza'], 1),
+      r: ['Our free time', "Hi, I'm Kenji and this is my family. In our free time we do different things.\n\nMy mum loves cooking. She can make fantastic sushi! My dad likes going for walks with our dog. My sister Priya is twelve. She can dance and she can draw really well. She hates watching football.\n\nAnd me? I can play the guitar and I can ride a bike, but I can't swim. I'd like to learn this summer. On Friday evenings we all watch films together — that's my favourite time of the week.",
+        [K.mc('What can Kenji\'s mum cook?', ['soup', 'sushi', 'pizza'], 1),
          K.mc('Who likes going for walks?', ['Kenji', 'his dad', 'his sister'], 1),
          K.tf('Priya loves watching football.', false),
          K.mc('What can\'t Kenji do?', ['swim', 'ride a bike', 'play the guitar'], 0),
@@ -106,7 +106,7 @@ hat | noun | something you wear on your head | It's snowing — put on your hat.
 sunny | adjective | with a lot of sun | It's sunny today. | солнечный
 raining | verb (now) | water is falling from the sky | Take an umbrella — it's raining. | идёт дождь
 snowing | verb (now) | snow is falling from the sky | Look! It's snowing! | идёт снег
-cold | adjective | with a low temperature | Kostanay is very cold in January. | холодный
+cold | adjective | with a low temperature | Manchester is very cold in January. | холодный
 wear | verb | to have clothes on your body | She's wearing a red dress. | носить, быть одетым`],
       g: ['Present continuous: now', "<p>Use <b>am / is / are + -ing</b> for actions happening <b>now</b>.</p><table><tr><td>Positive</td><td>I<b>'m wearing</b> a coat. It<b>'s raining</b>.</td></tr><tr><td>Negative</td><td>She <b>isn't working</b> today.</td></tr><tr><td>Question</td><td>What <b>are</b> you <b>doing</b>? <b>Is</b> it <b>snowing</b>?</td></tr><tr><td>Spelling</td><td>sit → si<b>tt</b>ing · make → ma<b>k</b>ing</td></tr></table>",
         [K.mc('Look! It ___.', ['snows', 'is snowing', 'snowing'], 1),
@@ -115,8 +115,8 @@ wear | verb | to have clothes on your body | She's wearing a red dress. | нос
          K.gap('We ___ (not / watch) TV now.', "aren't watching", 'are not watching', "'re not watching"),
          K.mc('Spelling: run → ___', ['runing', 'running', 'runnning'], 1),
          K.ord('Are you listening to me?')]],
-      r: ['A message from Almaty', "Hi Dana! I'm writing this message from a café in Almaty. It's very different from Kostanay! The sun is shining and it isn't cold at all. I'm not wearing my winter coat — just a jacket.\n\nRight now, I'm sitting by the window and drinking hot chocolate. Outside, people are walking in the park and children are playing. Some tourists are taking photos of the mountains. What are you doing? Is it snowing in Kostanay? Write soon! — Amira",
-        [K.mc('Where is Amira now?', ['in Kostanay', 'in a café in Almaty', 'at home'], 1),
+      r: ['A message from Edinburgh', "Hi Dana! I'm writing this message from a café in Edinburgh. It's very different from Manchester! The sun is shining and it isn't cold at all. I'm not wearing my winter coat — just a jacket.\n\nRight now, I'm sitting by the window and drinking hot chocolate. Outside, people are walking in the park and children are playing. Some tourists are taking photos of the mountains. What are you doing? Is it snowing in Manchester? Write soon! — Amira",
+        [K.mc('Where is Amira now?', ['in Manchester', 'in a café in Edinburgh', 'at home'], 1),
          K.mc('What\'s the weather like?', ['snowing', 'sunny', 'raining'], 1),
          K.tf('Amira is wearing her winter coat.', false),
          K.mc('What is she drinking?', ['coffee', 'tea', 'hot chocolate'], 2),
@@ -139,9 +139,9 @@ ago | adverb | before now | I started English two years ago. | назад`],
          K.mc('___ you see the match?', ['Do', 'Did', 'Were'], 1),
          K.gap('They ___ (not / buy) anything.', "didn't buy", 'did not buy'),
          K.ord('What did you do last weekend?')]],
-      r: ['My weekend', "Last weekend was great. On Saturday morning I visited my grandparents in their village. My grandmother made baursaks and we had tea in the garden. In the afternoon, I went to the shopping centre with my cousin. I bought a new phone case and she bought some books.\n\nOn Sunday it was cold and rainy, so we stayed at home. In the evening we saw an old comedy on TV — it was very funny. I didn't do my homework, so on Monday morning I was busy!",
+      r: ['My weekend', "Last weekend was great. On Saturday morning I visited my grandparents in their village. My grandmother made pancakes and we had tea in the garden. In the afternoon, I went to the shopping centre with my cousin. I bought a new phone case and she bought some books.\n\nOn Sunday it was cold and rainy, so we stayed at home. In the evening we saw an old comedy on TV — it was very funny. I didn't do my homework, so on Monday morning I was busy!",
         [K.mc('Who did the writer visit on Saturday?', ['friends', 'grandparents', 'a teacher'], 1),
-         K.mc('What did the grandmother make?', ['plov', 'baursaks', 'a cake'], 1),
+         K.mc('What did the grandmother make?', ['pizza', 'pancakes', 'a cake'], 1),
          K.mc('What did the writer buy?', ['books', 'a phone case', 'shoes'], 1),
          K.tf('The weather was nice on Sunday.', false),
          K.tf('The writer did the homework on Sunday.', false)]] }

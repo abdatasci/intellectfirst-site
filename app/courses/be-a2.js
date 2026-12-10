@@ -26,7 +26,7 @@ IFX.course({
         { t: 'order', a: 'What are you working on at the moment?' }
       ]},
     { id: 'r', type: 'reading', title: 'A day at Harbour Foods', photo: '/media/spaces/lab-5.webp', alt: 'A desk in the IF Business Lab',
-      text: "Fatima is twenty-four. She works in the customer service department of Harbour Foods, a company that makes bread and biscuits in Kostanay.\n\nShe usually starts work at 8:30. First she reads the customer emails and deals with any problems. At eleven she has a short meeting with her manager and colleagues. They talk about the schedule for the week.\n\nThis month is different. The company is opening a new shop in Astana, so Fatima is helping the marketing department too. She is learning a lot, but she is very busy! \"I like my job,\" she says. \"Every day I speak to new people.\"",
+      text: "Fatima is twenty-four. She works in the customer service department of Harbour Foods, a company that makes bread and biscuits in Manchester.\n\nShe usually starts work at 8:30. First she reads the customer emails and deals with any problems. At eleven she has a short meeting with her manager and colleagues. They talk about the schedule for the week.\n\nThis month is different. The company is opening a new shop in London, so Fatima is helping the marketing department too. She is learning a lot, but she is very busy! \"I like my job,\" she says. \"Every day I speak to new people.\"",
       ex: [
         { t: 'mc', q: 'Which department does Fatima work in?', o: ['marketing', 'customer service', 'sales'], a: 1 },
         { t: 'mc', q: 'What does she do first every day?', o: ['She has a meeting.', 'She reads customer emails.', 'She visits shops.'], a: 1 },
@@ -58,12 +58,12 @@ IFX.course({
       ex: [
         { t: 'mc', q: '___ you spell that, please?', o: ['Could', 'Would you mind', 'Do'], a: 0 },
         { t: 'mc', q: 'Would you mind ___ the report again?', o: ['send', 'sending', 'to send'], a: 1 },
-        { t: 'gap', q: '___ I leave a message for Mr Saparov?', a: ['Can', 'Could', 'May'] },
+        { t: 'gap', q: '___ I leave a message for Mr Moreau?', a: ['Can', 'Could', 'May'] },
         { t: 'mc', q: '"Would you mind waiting?" — "___"', o: ['Yes, I mind.', 'Not at all.', 'No, thanks.'], a: 1 },
         { t: 'order', a: 'Could you call me back this afternoon?' }
       ]},
     { id: 'r', type: 'reading', title: 'An email to a new customer', photo: '/media/spaces/lab-3.webp', alt: 'A laptop on a meeting table',
-      text: "Subject: Your order — price list attached\n\nDear Ms Petrova,\n\nThank you for your call this morning. As we discussed, I have attached our price list for 2026. Could you check the sizes and confirm your order by Friday?\n\nI am not available on Thursday, but my colleague Diego can answer your questions. His number is 8 714 555 0192. If he is busy, please leave a message and he will call you back the same day.\n\nWould you mind sending us your company address for the delivery?\n\nBest regards,\nMadina Akhmetova\nCustomer Service, Harbour Foods",
+      text: "Subject: Your order — price list attached\n\nDear Ms Petrova,\n\nThank you for your call this morning. As we discussed, I have attached our price list for 2026. Could you check the sizes and confirm your order by Friday?\n\nI am not available on Thursday, but my colleague Diego can answer your questions. His number is 8 714 555 0192. If he is busy, please leave a message and he will call you back the same day.\n\nWould you mind sending us your company address for the delivery?\n\nBest regards,\nFatima Martin\nCustomer Service, Harbour Foods",
       ex: [
         { t: 'mc', q: 'What is attached to the email?', o: ['an invoice', 'a price list', 'a contract'], a: 1 },
         { t: 'mc', q: 'When should Ms Petrova confirm her order?', o: ['by Thursday', 'by Friday', 'today'], a: 1 },

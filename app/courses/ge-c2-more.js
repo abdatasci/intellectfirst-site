@@ -105,22 +105,22 @@ encroach | verb | to gradually take over land belonging to something else | Farm
 biodiversity | noun | the variety of living things in an area | Wetlands support remarkable biodiversity.
 rewilding | noun | returning land to its natural state | Rewilding projects have brought back beavers.
 habitat | noun | the natural home of an animal or plant | Habitat loss is the main threat to the species.
-poaching | noun | illegal hunting | Poaching of saiga antelope has declined.
+poaching | noun | illegal hunting | Poaching of rhinos has declined in some parks.
 dwindle | verb | to become gradually smaller | The population had dwindled to a few thousand.
-resurgence | noun | a return after a period of decline | The saiga's resurgence is a conservation success.`],
+resurgence | noun | a return after a period of decline | The lynx's resurgence is a conservation success.`],
       g: ['Complex passives and causatives', "<table><tr><td>Passive infinitive / perfect</td><td>The area <b>needs to be protected</b>. The species <b>is believed to have been</b> saved.</td></tr><tr><td>Passive -ing</td><td>The animals dislike <b>being watched</b>.</td></tr><tr><td>Causative <b>have / get</b> sth done</td><td>The reserve <b>had</b> new fences <b>built</b>. We <b>got</b> the samples <b>analysed</b>.</td></tr><tr><td><b>need + -ing</b> (= needs to be done)</td><td>The signs <b>need replacing</b>.</td></tr></table>",
-        [K.mc('The saiga is thought ___ almost extinct in 2003.', ['to be', 'to have been', 'being'], 1),
+        [K.mc('The Iberian lynx is thought ___ almost extinct in 2002.', ['to be', 'to have been', 'being'], 1),
          K.mc('The rangers had cameras ___ along the river.', ['install', 'installed', 'installing'], 1),
          K.mc('The fences need ___.', ['repair', 'repairing', 'to repair'], 1),
          K.mc('Wild animals hate ___ by tourists.', ['being followed', 'following', 'to be follow'], 0),
          K.gap('The forest is said ___ (have) been cut down in the 1960s.', 'to have'),
          K.ord('The reserve must be protected from development.')]],
-      r: ['The return of the saiga', "In the early 2000s, the saiga antelope of the Kazakh steppe appeared to be heading for extinction. Decades of poaching, driven by demand for the males' horns, had caused numbers to dwindle by around 95 per cent, and the species was thought to have fewer than 40,000 individuals left.\n\nWhat followed is one of the great conservation stories of the century. Anti-poaching patrols were strengthened, protected areas were created on a vast scale, and local communities were involved in monitoring herds. The results have been remarkable: by the early 2020s, the population was estimated to have recovered to well over a million animals.\n\nThis resurgence has brought new challenges. As herds encroach on farmland, conflicts with farmers have increased, and the question is no longer simply how to save the saiga, but how humans and a recovering species can share the steppe.",
-        [K.mc('Why did saiga numbers fall?', ['disease', 'poaching for horns', 'climate change only'], 1),
-         K.mc('By how much did the population fall?', ['about 50%', 'about 75%', 'about 95%'], 2),
-         K.tf('Local communities were involved in monitoring herds.', true),
-         K.mc('By the early 2020s, the population was estimated at…', ['under 40,000', 'around 100,000', 'well over a million'], 2),
-         K.mc('What is the new challenge?', ['renewed poaching', 'conflict with farmers', 'lack of water'], 1)]] },
+      r: ['The return of the Iberian lynx', "In the early 2000s, the Iberian lynx of Spain and Portugal appeared to be heading for extinction. Decades of habitat loss, together with diseases that wiped out rabbits — the lynx's main prey — had caused numbers to dwindle, and the species was thought to have fewer than 100 individuals left in the wild.\n\nWhat followed is one of the great conservation stories of the century. Breeding centres were built, rabbits were reintroduced on a vast scale, and farmers and landowners were involved in protecting the cats' habitat. The results have been remarkable: by 2023, the population was estimated to have recovered to more than 2,000 animals.\n\nThis resurgence has brought new challenges. As the cats spread into new areas, hundreds have been killed on busy roads, and the question is no longer simply how to save the lynx, but how humans and a recovering species can share the countryside.",
+        [K.mc('Why did lynx numbers fall?', ['hunting for fur', 'loss of habitat and of rabbits', 'climate change only'], 1),
+         K.mc('How many were left in the wild in the early 2000s?', ['fewer than 100', 'about 1,000', 'about 40,000'], 0),
+         K.tf('Farmers and landowners were involved in protecting the habitat.', true),
+         K.mc('By 2023, the population was estimated at…', ['under 100', 'around 500', 'more than 2,000'], 2),
+         K.mc('What is the new challenge?', ['renewed hunting', 'deaths on the roads', 'lack of water'], 1)]] },
 
     { id: 'u8', t: 'What lies ahead', topic: 'The future of humanity',
       v: ['Thinking about the future', `

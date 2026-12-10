@@ -125,7 +125,7 @@
 
   /* ---------------- General English B2 ---------------- */
   A('ge-b2', 'u1', { title: 'Breaking a habit', intro: 'A radio interview with a sports coach about changing habits.', script: [
-    f('Presenter', "My guest today is coach Pierre Bekov. Pierre, why do most New Year's resolutions fail?"),
+    f('Presenter', "My guest today is coach Pierre Silva. Pierre, why do most New Year's resolutions fail?"),
     m('Pierre', "Because people rely on willpower. Willpower is like a battery — by the evening it's empty."),
     f('Presenter', "So what should we do instead?"),
     m('Pierre', "Make the new habit easy and tiny. If you want to take up running, don't start with ten kilometres. Put your trainers by the door and run for five minutes."),
@@ -224,7 +224,7 @@
     m('Kenji', "Great. What time do we usually start?"),
     f('Manager', "At nine. We have a team meeting every Monday at ten. Today we're preparing a big order for a customer in Hamburg, so everyone is very busy."),
     m('Kenji', "Who do I ask if I have a problem with my computer?"),
-    f('Manager', "Ask Bolat in the IT department, on the second floor.")
+    f('Manager', "Ask Felix in the IT department, on the second floor.")
   ], ex: [
     { t: 'mc', q: "What is Isabel's job?", o: ['IT manager', 'sales manager', 'customer'], a: 1 },
     { t: 'mc', q: 'How many people are in the sales team?', o: ['four', 'six', 'ten'], a: 1 },
@@ -267,7 +267,7 @@
   ]});
   A('be-b1', 'u2', { title: 'A customer complaint', intro: 'A customer calls about a late delivery.', script: [
     m('Customer', "Hello, I ordered a sofa three weeks ago and it still hasn't arrived. You promised delivery in ten days."),
-    f('Agent', "I'm very sorry to hear that, Mr Nurov. Could you give me your order number?"),
+    f('Agent', "I'm very sorry to hear that, Mr Becker. Could you give me your order number?"),
     m('Customer', "It's 4-5-8-2-1."),
     f('Agent', "Thank you. I can see the problem — the sofa was sent to our Rotterdam warehouse by mistake. I do apologise."),
     m('Customer', "So when will I get it?"),

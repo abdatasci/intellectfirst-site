@@ -16,10 +16,10 @@ kind | adjective | nice and friendly to other people | Our teacher is very kind.
         [K.mc('Lukas is my friend. I like ___ a lot.', ['he', 'him', 'his'], 1),
          K.mc('Amira and Dana are here. Let\'s go with ___.', ['they', 'their', 'them'], 2),
          K.mc('Can you help ___? I\'m lost.', ['me', 'I', 'my'], 0),
-         K.mc('My sister is in Astana. I call ___ every Sunday.', ['she', 'her', 'hers'], 1),
+         K.mc('My sister is in London. I call ___ every Sunday.', ['she', 'her', 'hers'], 1),
          K.gap('We\'re at the park. Come and meet ___!', 'us'),
          K.ord('I send him a message every day.')]],
-      r: ['My best friend', "My name is Priya and I live in Kostanay. My best friend is Dina. We are in the same English class at IF Academy. Dina is very funny and kind. She always helps me with my homework, and I help her with maths.\n\nWe don't live in the same street, but we meet every Saturday. We go to the park or to a café. On weekdays I send her messages and we call each other in the evening.\n\nDina has two brothers. They are very loud, but I like them. Her mum makes great baursaks. I love them!",
+      r: ['My best friend', "My name is Priya and I live in Manchester. My best friend is Dina. We are in the same English class at IF Academy. Dina is very funny and kind. She always helps me with my homework, and I help her with maths.\n\nWe don't live in the same street, but we meet every Saturday. We go to the park or to a café. On weekdays I send her messages and we call each other in the evening.\n\nDina has two brothers. They are very loud, but I like them. Her mum makes great pancakes. I love them!",
         [K.mc('Where do Priya and Dina study English?', ['at school', 'at IF Academy', 'online'], 1),
          K.mc('Dina helps Priya with …', ['maths', 'homework', 'cooking'], 1),
          K.mc('When do they meet?', ['every Saturday', 'every Sunday', 'every day'], 0),
@@ -32,10 +32,10 @@ birthday | noun | the day you were born, every year | My birthday is in May. | �
 party | noun | a time when people eat, drink and dance together | Come to my party on Friday! | вечеринка
 present | noun | something you give on a special day | Thank you for the present! | подарок
 invite | verb | to ask someone to come to a party | I want to invite all my friends. | приглашать
-celebrate | verb | to do something special on an important day | We celebrate Nauryz in March. | праздновать
+celebrate | verb | to do something special on an important day | We celebrate Nowruz in March. | праздновать
 guest | noun | a person you invite to your home | We have ten guests tonight. | гость
 cake | noun | sweet food for a birthday | Let's make a chocolate cake. | торт
-traditional | adjective | done in the same way for a long time | Beshbarmak is a traditional dish. | традиционный`],
+traditional | adjective | done in the same way for a long time | Paella is a traditional dish. | традиционный`],
       g: ['would like and want to', "<p>Use <b>would like</b> to ask and say what people want politely.</p><table><tr><td><b>Would you like</b> + noun?</td><td><b>Would you like</b> some tea? — Yes, please. / No, thank you.</td></tr><tr><td><b>I'd like</b> + noun / <b>to</b> + verb</td><td><b>I'd like</b> a piece of cake. <b>I'd like to</b> dance.</td></tr><tr><td><b>want to</b> + verb</td><td>I <b>want to</b> invite my friends. Do you <b>want to</b> come?</td></tr></table><p>Not: <s>I'd like dance.</s> → I'd like <b>to</b> dance.</p>",
         [K.mc('___ you like some juice?', ['Do', 'Would', 'Are'], 1),
          K.mc('I\'d like ___ my grandparents.', ['visit', 'to visit', 'visiting'], 1),
@@ -43,9 +43,9 @@ traditional | adjective | done in the same way for a long time | Beshbarmak is a
          K.mc('Would you like to come? — Yes, ___!', ['I would like', 'I\'d love to', 'I want'], 1),
          K.gap('I ___ like a cup of tea, please.', "'d", 'would'),
          K.ord('Would you like to come to my party?')]],
-      r: ['Nauryz in our family', "Nauryz is on the twenty-second of March. It's the start of spring and the new year for many people in Kazakhstan. In my family, we celebrate it at my grandparents' house.\n\nMy grandmother makes nauryz kozhe, a traditional soup with seven things in it. We invite our neighbours and friends, and we have twenty guests! The children wear traditional clothes and sing songs. In the afternoon we go to the square in the city centre. There is music, dancing and horse games.\n\nThis year I'd like to help my grandmother in the kitchen. I want to learn how to make baursaks.",
-        [K.mc('When is Nauryz?', ['1 January', '22 March', '25 December'], 1),
-         K.mc('Nauryz kozhe is …', ['a cake', 'a soup', 'a dance'], 1),
+      r: ['Nowruz in our family', "Nowruz is on the twenty-first of March. It's the start of spring and the new year for many people in Iran and other countries. In my family, we celebrate it at my grandparents' house in Tehran.\n\nMy grandmother makes ash reshteh, a traditional soup with noodles and green herbs. We invite our neighbours and friends, and we have twenty guests! The children wear new clothes and sing songs. In the afternoon we go to the park in the city centre. There is music, dancing and a big picnic.\n\nThis year I'd like to help my grandmother in the kitchen. I want to learn how to make sweet cookies.",
+        [K.mc('When is Nowruz?', ['1 January', '21 March', '25 December'], 1),
+         K.mc('Ash reshteh is …', ['a cake', 'a soup', 'a dance'], 1),
          K.mc('How many guests come?', ['ten', 'twenty', 'seven'], 1),
          K.tf('The family goes to the city centre in the afternoon.', true),
          K.tf('The writer wants to learn to make a cake.', false)]] },
@@ -84,16 +84,16 @@ ticket | noun | a paper you need to travel by train or plane | I've got the trai
 pack | verb | to put things in a bag for a trip | Pack your bag tonight! | собирать вещи
 stay | verb | to live somewhere for a short time | We're going to stay in a hotel. | останавливаться
 relax | verb | to rest and enjoy yourself | I want to relax on the beach. | расслабляться`],
-      g: ['be going to for plans', "<p>Use <b>be going to</b> + verb for plans and things you decided before.</p><table><tr><td>+</td><td>I'<b>m going to</b> visit Burabay. They'<b>re going to</b> stay in a tent.</td></tr><tr><td>−</td><td>She <b>isn't going to</b> work in August.</td></tr><tr><td>?</td><td><b>Are</b> you <b>going to</b> travel this summer? — Yes, I am. / No, I'm not.</td></tr><tr><td>Time</td><td>next week · next summer · this weekend · tomorrow</td></tr></table>",
+      g: ['be going to for plans', "<p>Use <b>be going to</b> + verb for plans and things you decided before.</p><table><tr><td>+</td><td>I'<b>m going to</b> visit the Lake District. They'<b>re going to</b> stay in a tent.</td></tr><tr><td>−</td><td>She <b>isn't going to</b> work in August.</td></tr><tr><td>?</td><td><b>Are</b> you <b>going to</b> travel this summer? — Yes, I am. / No, I'm not.</td></tr><tr><td>Time</td><td>next week · next summer · this weekend · tomorrow</td></tr></table>",
         [K.mc('We ___ going to visit my aunt next week.', ['is', 'am', 'are'], 2),
          K.mc('I\'m going ___ in a hotel.', ['stay', 'to stay', 'staying'], 1),
          K.mc('___ she going to come with us?', ['Is', 'Are', 'Does'], 0),
          K.mc('They ___ going to fly. They\'re going to take the train.', ['aren\'t', 'don\'t', 'isn\'t'], 0),
          K.gap('What ___ you going to do next summer?', 'are'),
          K.ord('I am going to relax by the lake.')]],
-      r: ['Our summer plans', "This summer my family is going to visit Burabay. It's a beautiful place in the north of Kazakhstan, with lakes, mountains and forests.\n\nWe're going to take the train from Kostanay to Kokshetau, and then a bus to the lake. We aren't going to stay in a hotel — we're going to sleep in a tent! My dad is going to fish every morning, and my mum is going to read and relax. My little brother and I are going to swim in the lake and walk in the mountains.\n\nI'm going to take a lot of photos. I'm going to pack my bag next week. I can't wait!",
-        [K.mc('Where is Burabay?', ['in the south', 'in the north', 'in the east'], 1),
-         K.mc('How are they going to travel to Kokshetau?', ['by plane', 'by car', 'by train'], 2),
+      r: ['Our summer plans', "This summer my family is going to visit the Lake District. It's a beautiful place in the north of England, with lakes, mountains and forests.\n\nWe're going to take the train from London to Windermere, and then a bus to the lake. We aren't going to stay in a hotel — we're going to sleep in a tent! My dad is going to fish every morning, and my mum is going to read and relax. My little brother and I are going to swim in the lake and walk in the mountains.\n\nI'm going to take a lot of photos. I'm going to pack my bag next week. I can't wait!",
+        [K.mc('Where is the Lake District?', ['in the south', 'in the north', 'in the east'], 1),
+         K.mc('How are they going to travel to Windermere?', ['by plane', 'by car', 'by train'], 2),
          K.mc('Where are they going to sleep?', ['in a hotel', 'in a tent', 'in a flat'], 1),
          K.tf('Mum is going to fish every morning.', false),
          K.tf('The writer is going to pack next week.', true)]] }

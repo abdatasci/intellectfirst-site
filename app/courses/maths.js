@@ -11,7 +11,7 @@
   function add(max) { return function () { var a = r(1, max - 1), b = r(1, max - a), t = THINGS[r(0, THINGS.length - 1)], q = near(a + b, 1, max + 2); return { t: 'mc', scene: { pic: t[0], n: a, op: '+', m: b }, q: W[a] + ' plus ' + W[b] + ' equals…', o: q.o, a: q.a, why: a + ' + ' + b + ' = ' + (a + b) + ' (' + W[a] + ' plus ' + W[b] + ' equals ' + W[a + b] + ')' }; }; }
   function take(max) { return function () { var a = r(3, max), b = r(1, a - 1), t = THINGS[r(0, THINGS.length - 1)], q = near(a - b, 0, max); return { t: 'mc', scene: { pic: t[0], n: a, op: '−', m: b }, q: W[a] + ' minus ' + W[b] + ' equals…', o: q.o, a: q.a, why: a + ' − ' + b + ' = ' + (a - b) + ' (' + W[a] + ' minus ' + W[b] + ' equals ' + W[a - b] + ')' }; }; }
   function story(kind) { return function () {
-    var names = ['Aru', 'Kenji', 'Dana', 'Ali', 'Mira', 'Sam'], nm = names[r(0, 5)], t = THINGS[r(0, 4)];
+    var names = ['Lina', 'Kenji', 'Dana', 'Ali', 'Mira', 'Sam'], nm = names[r(0, 5)], t = THINGS[r(0, 4)];
     if (kind === '+') { var a = r(2, 6), b = r(1, 4), q = near(a + b, 1, 12); return { t: 'mc', scene: { pic: t[0], n: a, op: '+', m: b }, q: nm + ' has ' + W[a] + ' ' + t[1] + '. Mum gives ' + W[b] + ' more. How many ' + t[1] + ' now?', o: q.o, a: q.a }; }
     var c = r(4, 9), d = r(1, c - 1), q2 = near(c - d, 0, 10); return { t: 'mc', scene: { pic: t[0], n: c, op: '−', m: d }, q: nm + ' has ' + W[c] + ' ' + t[1] + '. ' + nm + ' gives ' + W[d] + ' to a friend. How many are left?', o: q2.o, a: q2.a };
   }; }
