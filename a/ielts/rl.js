@@ -17,8 +17,8 @@
   function cleanup() { stop.forEach(function (f) { try { f(); } catch (e) {} }); stop = []; window.onbeforeunload = null; }
   window.addEventListener('hashchange', cleanup);
 
-  async function loadR() { if (!R) R = await (await fetch('data/reading.json')).json(); return R; }
-  async function loadL() { if (!L) L = await (await fetch('data/listening.json')).json(); return L; }
+  async function loadR() { if (!R) R = await (await fetch('data/reading.json?v=20261211')).json(); return R; }
+  async function loadL() { if (!L) L = await (await fetch('data/listening.json?v=20261211')).json(); return L; }
   function passage(id) { return R.passages.filter(function (p) { return p.id === id; })[0]; }
   function part(id) { return L.parts.filter(function (p) { return p.id === id; })[0]; }
 

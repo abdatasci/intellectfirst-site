@@ -41,7 +41,7 @@
     if (!res.ok) { var err = new Error(data.error || ('HTTP ' + res.status)); err.code = data.error; err.status = res.status; err.data = data; throw err; }
     return data;
   }
-  async function loadBank() { if (!BANK) BANK = await (await fetch('data/writing.json?v=20261207')).json(); return BANK; }
+  async function loadBank() { if (!BANK) BANK = await (await fetch('data/writing.json?v=20261211')).json(); return BANK; }
   async function loadMe() {
     try { USER = await ID.getUser(); } catch (e) { USER = null; }
     if (!USER) { ME = null; return null; }
@@ -205,7 +205,7 @@
   async function vTests() {
     setNav();
     view.innerHTML = '<p style="margin-top:30px"><span class="spin"></span> Loading…</p>';
-    var L = await (await fetch('data/listening.json')).json(), R = await (await fetch('data/reading.json')).json(); await loadSpeak();
+    var L = await (await fetch('data/listening.json?v=20261211')).json(), R = await (await fetch('data/reading.json?v=20261211')).json(); await loadSpeak();
     var att = (ME && ME.attempts) || [], tb = testBands(att);
     var lastOf = function (sk, id) { var l = att.filter(function (a) { return a.skill === sk && a.mock === id && typeof a.band === 'number'; }); return l.length ? l[l.length - 1] : null; };
     var list = function (tests, sk, base) { return '<div class="task-list">' + tests.map(function (t) { var r = lastOf(sk, t.id); return '<a class="task" href="' + base + t.id + '"><div><span class="id">' + esc(t.id.toUpperCase()) + '</span><b>' + esc(t.name) + '</b><span class="k">' + (sk === 'listening' ? '4 parts · 40 questions · about 30 min' : '3 passages · 40 questions · 60 min') + '</span></div>' + (r ? '<div class="best"><span>Last</span><strong>' + band(r.band) + '</strong></div>' : '') + '<span class="go">Start →</span></a>'; }).join('') + '</div>'; };
