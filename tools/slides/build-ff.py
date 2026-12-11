@@ -24,12 +24,15 @@ CID = sys.argv[1]
 ONLY = set(sys.argv[2:])
 KIDS = '/mnt/user-data/uploads/Yandex.Disk.localized/1_Language Project/3.1.Kids and Teens/'
 PDF = os.environ.get('FF_PDF') or {'ff1': KIDS + '2.1-starters/friends&family 1/Family_and_Friends_1_2nd_CB.pdf',
-                                   'ff2': KIDS + '2.2 movers/friends&family 2/Family_and_Friends_2_2nd_CB.pdf'}[CID]
+                                   'ff2': KIDS + '2.2 movers/friends&family 2/Family_and_Friends_2_2nd_CB.pdf',
+                                   'ff3': KIDS + '2.2 movers/friends&family 3/Family_and_Friends_3_2nd_CB_2014.pdf'}[CID]
 # the decks carry the Class Book pages, so every slide is stored encrypted (AES-GCM, key BOOKS_KEY: Netlify + ~/.if-books-key, never in the repo)
-KEY = base64.b64decode(os.environ.get('BOOKS_KEY') or open(os.path.expanduser('~/.if-books-key')).read().strip())
+# without the key (STORE=<dir>), the slides go to the private media store instead (served only to staff and class students)
+STORE = os.environ.get('STORE')
+KEY = None if STORE else base64.b64decode(os.environ.get('BOOKS_KEY') or open(os.path.expanduser('~/.if-books-key')).read().strip())
 B = json.load(open(os.path.join(ROOT, 'tools/slides/ff-units.json')))[CID]
 BOOK = B['title']
-LEVEL = {'ff1': 'Starters', 'ff2': 'Movers'}.get(CID, '')
+LEVEL = {'ff1': 'Starters', 'ff2': 'Movers', 'ff3': 'Movers'}.get(CID, '')
 e = html.escape
 CSS = open(os.path.join(ROOT, 'tools/slides/ifkids.css')).read() + """
 .sp{position:absolute;left:0;right:0;top:118px;bottom:40px;display:flex;justify-content:center;gap:10px}
@@ -125,7 +128,8 @@ def deck(u, P):
     qs = [f'Look at the title: “{title}”. What is the lesson about?', f'Which {words.split("·")[0].strip().lower()} words do you know? Say three!', 'Look around the classroom. What can you see?', 'What did we learn last time? Show me!']
     S.append(page(hd('Books closed!', 'Warm-up', 'red', '💬', 'Teams answer. Click for the next question.') +
                   '<div class="body qgrid">' + ''.join(f'<div class="q" data-k="{i + 1}"><span class="n" style="background:{COL[i]}">{i + 1}</span>{e(q)}</div>' for i, q in enumerate(qs)) + '</div>'))
-    labels = (['Lessons 1–2 · Words, story & grammar', 'Lessons 3–4 · Song & phonics', 'Lessons 5–6 · Skills'] if np_ == 6 else
+    labels = (['Fluency Time', 'Review', 'Extensive reading'] if uid.startswith('F') and np_ == 6 else
+              ['Lessons 1–2 · Words, story & grammar', 'Lessons 3–4 · Song & phonics', 'Lessons 5–6 · Skills'] if np_ == 6 else
               ['Fluency Time · Review'] * 2 if uid.startswith('F') else ['Lessons 1–2', 'Lessons 3–4'])
     tags = [('Class Book', 'teal', '📖'), ('Class Book', 'purple', '📖'), ('Class Book', 'blue', '📖')]
     STEPS = {0: [('🎧', 'Listen, point and repeat the new words.'), ('📖', 'Listen and read the story. Act it out!'), ('💬', 'Let’s learn: say the grammar, then write.')],
@@ -133,7 +137,8 @@ def deck(u, P):
              2: [('📖', 'Skills Time: read and answer.'), ('🎧', 'Listen and tick the right picture.'), ('✍️', 'Speak with a partner, then write.')]}
     if uid.startswith('F'):
         STEPS = {0: [('🗣️', 'Fluency Time: listen and act the dialogue.'), ('🎭', 'Role-play with your partner.'), ('🛠️', 'Make the project.')],
-                 1: [('🔁', 'Review: words and grammar.'), ('✅', 'Do the exercises. Check with your partner.'), ('⭐', 'What can you do now? Say it!')]}
+                 1: [('🔁', 'Review: words and grammar.'), ('✅', 'Do the exercises. Check with your partner.'), ('⭐', 'What can you do now? Say it!')],
+                 2: [('📖', 'Extensive reading: read and listen.'), ('💬', 'Answer the questions with your partner.'), ('⭐', 'Tell the class one new thing.')]}
     for i in range(0, np_, 2):
         a, b = pages[i], pages[i + 1] if i + 1 < np_ else None
         st = STEPS.get(i // 2, STEPS[0])
@@ -175,12 +180,14 @@ def main():
             if ONLY and uid not in ONLY: continue
             did = f'{CID}-{uid.lower()}'
             pp = f'{u[2]}–{u[2] + u[3] - 1}'
-            ns, nst, v = render(pg, deck(u, P), os.path.join(ROOT, 'lessons', did), did, foot_fn(uid, pp))
-            encrypt_dir(os.path.join(ROOT, 'lessons', did))
+            ns, nst, v = render(pg, deck(u, P), os.path.join(STORE or os.path.join(ROOT, 'lessons'), did), did, foot_fn(uid, pp))
+            if not STORE: encrypt_dir(os.path.join(ROOT, 'lessons', did))
             rec = byid.get(did)
             if not rec: rec = {'id': did, 'book': 'b-' + CID}; IDX['decks'].append(rec); byid[did] = rec
             unit = 'Starter' if uid == 'S' else (u[1].split('·')[0].strip() if uid.startswith('F') else f'Unit {uid}')
-            rec.update({'unit': unit, 'title': u[1], 'slides': ns, 'w': 1920, 'h': 1080, 'v': v, 'steps': nst, 'plain': False, 'k': 'bk'})
+            rec.update({'unit': unit, 'title': u[1], 'slides': ns, 'w': 1920, 'h': 1080, 'v': v, 'steps': nst})
+            if STORE: rec.update({'store': True}); rec.pop('k', None); rec.pop('plain', None)
+            else: rec.update({'plain': False, 'k': 'bk'})
             print(did, ns, 'slides', nst, 'clicks', flush=True)
         b.close()
     if not os.environ.get('NOIDX'): json.dump(IDX, open(idxp, 'w'), ensure_ascii=False, separators=(',', ':'))

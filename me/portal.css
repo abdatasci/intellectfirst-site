@@ -518,7 +518,7 @@ header.top .nav a,header.top .nav summary{white-space:nowrap}
 .cover3d i{position:absolute;left:0;top:0;bottom:0;width:7px;background:linear-gradient(90deg,rgba(0,0,0,.35),rgba(255,255,255,.12));border-radius:4px 0 0 4px}
 .cover3d b{font-family:var(--serif,Georgia);font-size:15px;line-height:1.15}
 .cover3d small{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:#C8A55B}
-.cover3d.g1{background:linear-gradient(135deg,#7A2E2E,#4B1717)}.cover3d.g2{background:linear-gradient(135deg,#2E5E4E,#183A2F)}.cover3d.g3{background:linear-gradient(135deg,#4B3F7A,#2A2350)}.cover3d.g4{background:linear-gradient(135deg,#8A6A2E,#5A4217)}.cover3d.g5{background:linear-gradient(135deg,#3C4A5C,#1E2733)}
+.cover3d.g1{background:linear-gradient(135deg,#7A2E2E,#4B1717)}.cover3d.g2{background:linear-gradient(135deg,#2E5E4E,#183A2F)}.cover3d.g3{background:linear-gradient(135deg,#4B3F7A,#2A2350)}.cover3d.g4{background:linear-gradient(135deg,#8A6A2E,#5A4217)}.cover3d.g5{background:linear-gradient(135deg,#3C4A5C,#1E2733)}.cover3d.g6{background:linear-gradient(135deg,#2E4A7A,#172A4B)}
 #seglib .deck,#segcls .deck{transition:transform .18s ease,box-shadow .18s ease;transform-style:preserve-3d;box-shadow:0 1px 0 #fff inset,0 6px 14px -12px rgba(11,25,48,.5)}
 #seglib .deck:hover,#segcls .deck:hover{box-shadow:0 18px 30px -18px rgba(11,25,48,.55);border-color:#C8A55B}
 .pin summary{padding:18px 20px}.pin-h b{font-size:18px}
