@@ -1717,7 +1717,7 @@
     if (!req) return fallback();
     try { var pr = req.call(el); if (pr && pr.catch) pr.catch(fallback); } catch (e) { fallback(); }
   }
-  function leaveRoom() { document.body.classList.remove('inroom', 'fsx-on'); document.querySelectorAll('.fsx').forEach(function (x) { x.classList.remove('fsx'); }); if (!ROOM) return; clearInterval(ROOM.hereT); clearInterval(ROOM.permT); try { ROOM.deck && ROOM.deck.stop(); } catch (e) {} try { ROOM.client && ROOM.client.close(); } catch (e) {} try { if (ROOM.jitsi) { ROOM.jitsi.executeCommand('hangup'); var J0 = ROOM.jitsi; setTimeout(function () { try { J0.dispose(); } catch (e) {} }, 300); } } catch (e) {} ROOM = null; }
+  function leaveRoom() { document.body.classList.remove('inroom', 'fsx-on'); document.querySelectorAll('.fsx').forEach(function (x) { x.classList.remove('fsx'); }); if (!ROOM) return; clearInterval(ROOM.hereT); clearInterval(ROOM.permT); clearInterval(ROOM.stateT); try { ROOM.deck && ROOM.deck.stop(); } catch (e) {} try { ROOM.client && ROOM.client.close(); } catch (e) {} try { if (ROOM.jitsi) { ROOM.jitsi.executeCommand('hangup'); var J0 = ROOM.jitsi; setTimeout(function () { try { J0.dispose(); } catch (e) {} }, 300); } } catch (e) {} ROOM = null; }
   async function vRoom(classId, deckId) {
     setNav('classroom'); if (!role()) return go('#/');
     leaveRoom(); document.body.classList.add('inroom');   // the AI assistant button stays out of the lesson
@@ -2026,7 +2026,7 @@
       var key = null; try { key = (d.plain || d.store) ? null : await contentKey(d.k); } catch (e) {}
       if (!d.plain && !d.store && !key) { $('#rslides').innerHTML = '<div class="empty" style="padding:40px 10px">' + (teach ? 'Unlock the lesson slides once in <a href="#/present/' + d.id + '">IF Online Classroom</a>, then come back.' : 'These slides are not open yet. Please tell your teacher.') + '</div>'; return; }
       if (R.deck) R.deck.stop();
-      R.id = id; $('#rslides').innerHTML = stageHtml(d);
+      R.id = id; R.cur = { n: n || 1, s: undefined }; $('#rslides').innerHTML = stageHtml(d);
       if (!teach) { var st = $('#rstate'); if (st) st.textContent = d.unit + ' · ' + d.title; }
       R.deck = await mountDeck(d, key, teach ? { start: n || 1, noFs: true, fsEl: $('#room'), onAudio: function (m) { if (R.ch) { m.deck = R.id; R.ch.publish('aud', m).catch(function () {}); } }, onMove: function (i, x) { lsSet('ifc:pos:' + id, i); publish(i, x); clearTimeout(R.posT); R.posT = setTimeout(function () { api('classroom/pos', { method: 'POST', body: { class: classId, deck: id, n: i } }).catch(function () {}); }, 2500); }, onInk: function (m) { if (R.inkCh) { m.deck = R.id; R.inkCh.publish('ink', m).catch(function () {}); } }, allowed: !!R.allow, onAllow: function (on) { R.allow = on; sendPerm(); toast(on ? 'Students can now draw on the slide' : 'Students can no longer draw'); } }
         : { start: n || 1, follow: true, noFs: true, fsEl: $('#room'), onInk: function (m) { if (R.inkCh && R.allow) { m.deck = R.id; R.inkCh.publish('ink', m).catch(function () {}); } }, onAllowed: function () { toast('Your teacher lets you draw on the slide ✏️'); } });
@@ -2039,6 +2039,7 @@
     function sendPerm() { if (R.inkCh) R.inkCh.publish('ink', { op: 'perm', on: !!R.allow }).catch(function () {}); }
     function publish(i, x) {
       if (!R.ch) return;
+      R.cur = { n: i, s: x };
       var send = function () { last = Date.now(); R.ch.publish('state', { deck: R.id, n: i, s: x }).catch(function () {}); };
       clearTimeout(timer); if (Date.now() - last > 120) send(); else timer = setTimeout(send, 120);
     }
@@ -2065,12 +2066,21 @@
           if (teach) { if (v.deck === R.id && R.deck && R.deck.ink) R.deck.ink(v); return; }
           if (v.op === 'ptr') { if (v.deck === R.id) showPtr(v); return; } if (v.deck === R.id && R.deck && R.deck.ink) R.deck.ink(v); else { R.inkWait = (R.inkWait || []).slice(-40); R.inkWait.push(v); } });
         if (teach) R.permT = setInterval(function () { if (ROOM === R && R.allow) sendPerm(); }, 15000);
+        /* Director, 11 Dec 2026: a student who joined after the last slide change saw no slides until the teacher moved on.
+           The teacher now sends the current slide when a student comes in, and every 10 s for anyone still waiting. */
+        if (teach) {
+          var resend = function () { if (ROOM === R && R.ch && R.id && R.cur) R.ch.publish('state', { deck: R.id, n: R.cur.n, s: R.cur.s }).catch(function () {}); };
+          R.ch.presence.subscribe('enter', function () { setTimeout(resend, 300); });
+          R.stateT = setInterval(resend, 10000);
+          setTimeout(resend, 1500);
+        }
         // mic lock (5 Dec 2026): a student the teacher muted cannot unmute until the teacher allows it
         if (!teach) R.ch.subscribe('mic', function (m) { var v = m.data || {}; if (ROOM !== R) return; var was = !!R.micLocked; R.micLocked = !!v.all || (v.locks || []).indexOf(R.myPid) >= 0; if (R.applyMic) R.applyMic(was); });
         if (!teach) R.ch.subscribe('end', function (m) { if (ROOM === R && m.data && m.data.at && Date.now() - m.data.at < 20 * 60e3) endedCard('teacher', m.data.at); });
         if (!teach) R.ch.subscribe('aud', function (m) { var v = m.data || {}; if (ROOM !== R || v.deck !== R.id || !R.deck || !R.deck.audio) return; R.deck.audio(v); });
         if (!teach) R.ch.subscribe('state', function (m) { var v = m.data || {}; if (ROOM !== R || !v.deck) return; if (v.deck !== R.id) open(v.deck, v.n, v.s); else if (R.deck) R.deck.set(v.n, v.s); });
         else R.ch.presence.enter({ teacher: true }).catch(function () {});
+        if (!teach) R.ch.presence.enter({ student: true }).catch(function () {});
       } catch (e) { $('#rsync').textContent = 'Live sync is not available right now — students can still follow on the shared screen.'; }
     } else $('#rsync').textContent = teach ? 'Live sync needs the Ably key (the same one as IF Live).' : '';
     if (teach) {
