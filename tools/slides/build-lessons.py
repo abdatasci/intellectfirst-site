@@ -102,6 +102,22 @@ def unit_slides(u, deck):
             S.append(page(head('Speaking · whole class', 'Find someone who…') + '<div class="body"><table class="tbl"><tr><th>Find someone who…</th><th>Name</th></tr>' + ''.join(f'<tr><td>{e(x)}</td><td>__________</td></tr>' for x in b['items']) + '</table><p class="tip">Ask a follow-up question: <b>When? Why? How was it?</b></p></div>'))
         elif t == 'role':
             S.append(page(head('Speaking · roleplay', e(b.get('title', 'Roleplay'))) + '<div class="body role">' + ''.join(f'<div class="card"><h3>{e(x["title"])}</h3><p>{e(x["text"])}</p></div>' for x in (b['a'], b['b'])) + '</div>'))
+        elif t == 'part':   # the three parts of a full lesson: Before the book, Book open, Wrap-up (director's standard, Nov 2026)
+            S.append(page(head(f'Part {b["n"]} of 3', e(b['title'])) + f'<div class="body"><p class="big" style="font-size:44px">{e(b.get("sub", ""))}</p>' + (f'<p class="tip">{e(b["time"])}</p>' if b.get('time') else '') + '</div>'))
+        elif t == 'book':   # open the IF coursebook: pages and what to do there
+            S.append(page(head(f'Book open · pages {b["pages"]}', e(b['title'])) + '<div class="body">' + ''.join(f'<div class="goal"><i>0{i + 1}</i>{e(s_)}</div>' for i, s_ in enumerate(b['tasks'])) + (f'<p class="tip">{e(b["note"])}</p>' if b.get('note') else '') + '</div>'))
+        elif t == 'key':    # answers to a coursebook task
+            for part in chunks(b['items'], 8):
+                S.append(page(head(b.get('eb', 'Book open · answers'), e(b['title'])) + '<div class="body"><ol class="q sm">' + ''.join(f'<li>{e(q)} <span class="ans">{e(a_)}</span></li>' for q, a_ in part) + '</ol>' + (f'<p class="tip">{e(b["note"])}</p>' if b.get('note') else '') + '</div>'))
+        elif t == 'read':   # an original IF text, then questions and their answers
+            S.append(page(head(b.get('eb', 'Reading'), e(b['title'])) + '<div class="body read">' + ''.join(f'<p>{e(x)}</p>' for x in b['text']) + '</div>'))
+            S.append(page(head(b.get('eb', 'Reading'), e(b.get('qtitle', 'Read and answer'))) + '<div class="body"><ol class="q sm">' + ''.join(f'<li>{e(q)}</li>' for q, _ in b['q']) + '</ol></div>'))
+            S.append(page(head(b.get('eb', 'Reading') + ' · answers', 'Answers') + '<div class="body"><ol class="q sm">' + ''.join(f'<li>{e(q)} <span class="ans">{e(a_)}</span></li>' for q, a_ in b['q']) + '</ol></div>'))
+        elif t == 'debate':  # four statements; no model answers for opinions
+            S.append(page(head('Debate · whole class', e(b.get('title', 'Agree or disagree?'))) + '<p class="lead">Stand on the AGREE side or the DISAGREE side. Give one reason, then answer one question from the other side.</p><div class="body tcards">' + ''.join(f'<div class="tcard"><i>{i + 1}</i>{e(q)}</div>' for i, q in enumerate(b['s'])) + '</div>'))
+        elif t == 'project':
+            S.append(page(head('Project · teams of 3', e(b['title'])) + f'<div class="body"><p class="big" style="font-size:34px">{e(b["task"])}</p>' + ''.join(f'<div class="goal"><i>0{i + 1}</i>{e(s_)}</div>' for i, s_ in enumerate(b['steps'])) + '</div>'))
+            S.append(page(head('Project · how to pitch', 'Five moves, two minutes') + '<div class="body">' + ''.join(f'<div class="goal"><i>0{i + 1}</i>{x}</div>' for i, x in enumerate(['<b>Hook:</b> start with a question or a surprising fact.', '<b>Problem:</b> say what is missing or boring now.', '<b>Idea:</b> give your idea in one clear sentence.', '<b>Show it:</b> a picture, an example or a short demo.', '<b>Ask:</b> tell the class what you want them to do or vote for.'])) + '</div>'))
         elif t == 'write':
             S.append(page(head(b.get('eb', 'Writing'), e(b['title'])) + f'<div class="body"><p class="big" style="font-size:38px">{e(b["task"])}</p>' + (f'<p class="tip"><b>Use:</b> {e(", ".join(b["use"]))}</p>' if b.get('use') else '') + '</div>'))
     S.append(page(head('Wrap-up', 'Well done') + '<div class="body"><ul class="done">' + ''.join(f'<li><i>✓</i>{e(g)}</li>' for g in u.get('can', [])) + '</ul>' + (f'<div class="hw"><b>Homework</b> &nbsp;{e(u["hw"])}</div>' if u.get('hw') else '') + '</div>'))
@@ -110,9 +126,9 @@ def unit_slides(u, deck):
 def main():
     idxp = os.path.join(ROOT, 'lessons/index.json'); IDX = json.load(open(idxp)); byid = {d['id']: d for d in IDX['decks']}
     with sync_playwright() as p:
-        b = p.chromium.launch(); pg = b.new_page(viewport={'width': 1440, 'height': 810}, device_scale_factor=4 / 3)
+        b = p.chromium.launch(executable_path=os.environ.get('IF_CHROME') or None); pg = b.new_page(viewport={'width': 1440, 'height': 810}, device_scale_factor=4 / 3)
         for u in C['units']:
-            deck = f'{C["id"]}-{u["n"]}'
+            deck = f'{C["id"]}-{str(u["n"]).replace(".", "-")}'
             slides = unit_slides(u, deck)
             if ONLY and str(u['n']) not in ONLY: continue
             d = os.path.join(ROOT, 'lessons', deck); os.makedirs(d, exist_ok=True)

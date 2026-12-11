@@ -25,7 +25,7 @@ export const ADMIN_KB = { keyboard: [
   [{ text: '👤 Admin' }, { text: '📚 IF English' }],
   [{ text: '❓ Help' }]], resize_keyboard: true, is_persistent: true };
 // the director: the same menu plus 💰 Pay salaries (30 Nov 2026)
-export const DIRECTOR_KB = { ...ADMIN_KB, keyboard: [...ADMIN_KB.keyboard.slice(0, 3), [{ text: '💰 Pay salaries' }, { text: '🔔 Package reminder' }], [{ text: '📊 Income & expenses' }], ...ADMIN_KB.keyboard.slice(3)] };
+export const DIRECTOR_KB = { ...ADMIN_KB, keyboard: [...ADMIN_KB.keyboard.slice(0, 3), [{ text: '💰 Pay salaries' }, { text: '🔔 Package reminder' }], [{ text: '📊 Income & expenses' }, { text: '📗 Lesson done' }], ...ADMIN_KB.keyboard.slice(3)] };
 export const SMM_KB = { keyboard: [
   [{ text: '🕑 Today at school' }, { text: '📆 This week' }],
   [{ text: '🔔 Changes' }, { text: '🎬 Filming plan' }],

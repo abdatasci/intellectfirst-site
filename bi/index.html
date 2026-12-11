@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>IF Academy · Business Intelligence</title>
+<link rel="icon" href="/brand/favicon-64.png">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{--navy:#13294B;--navy2:#1e3a66;--gold:#C9A227;--cream:#FAF6EC;--ink:#1F2937;--mute:#64748B;--line:#E7E1CF;--ok:#15803d;--bad:#b42318;--warn:#a16207;--card:#fff}
+*{box-sizing:border-box}html,body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.45 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:var(--navy);color:#fff;padding:18px 28px;display:flex;align-items:center;gap:16px;border-bottom:4px solid var(--gold)}
+header img{width:46px;height:auto}
+.brand{font-family:Georgia,'Times New Roman',serif;font-size:22px;letter-spacing:.08em}
+.brand small{display:block;color:var(--gold);font:600 11px/1.4 Inter,system-ui,sans-serif;letter-spacing:.24em;text-transform:uppercase}
+.live{margin-left:auto;font-size:14px;opacity:.9}
+nav.tabs{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:0 20px;-webkit-overflow-scrolling:touch}
+nav.tabs a{flex:none;padding:13px 14px;color:var(--navy);text-decoration:none;font-weight:600;font-size:14px;border-bottom:3px solid transparent;white-space:nowrap}
+nav.tabs a:hover,nav.tabs a:focus-visible{border-bottom-color:var(--gold);outline:none}
+main{max-width:1400px;margin:0 auto;padding:24px 24px 60px}
+h1{font-family:Georgia,serif;color:var(--navy);font-size:36px;margin:6px 0 2px}
+h2{font-family:Georgia,serif;color:var(--navy);font-size:26px;margin:40px 0 12px;padding-bottom:6px;border-bottom:2px solid var(--gold);scroll-margin-top:60px}
+.sub{color:var(--mute);margin:0 0 18px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px}
+.tile{background:var(--card);border-radius:16px;padding:18px 20px;box-shadow:0 1px 3px rgba(19,41,75,.08);border-top:4px solid var(--navy)}
+.tile .k{font-size:13px;color:var(--mute);text-transform:uppercase;letter-spacing:.08em}
+.tile .v{font-family:Georgia,serif;font-size:34px;color:var(--navy);margin:6px 0 2px;line-height:1.1}
+.tile .d{font-size:14px}.up{color:var(--ok)}.down{color:var(--bad)}.flat{color:var(--mute)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card{background:var(--card);border-radius:16px;padding:18px 20px;box-shadow:0 1px 3px rgba(19,41,75,.08);min-width:0}
+.card h3{margin:0 0 10px;color:var(--navy);font-size:17px}
+.ch{position:relative;height:340px}
+.tscroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;background:var(--navy);color:#fff;font-weight:600;padding:10px 12px;font-size:13px;letter-spacing:.04em;white-space:nowrap}
+td{padding:10px 12px;border-bottom:1px solid var(--line)}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.note{font-size:13px;color:var(--mute);margin-top:8px}
+.nodata{color:var(--mute);font-style:italic}
+.alerts{display:grid;gap:10px}
+.alert{background:#fff;border-left:5px solid var(--gold);border-radius:10px;padding:12px 16px;box-shadow:0 1px 3px rgba(19,41,75,.08)}
+.alert.bad{border-left-color:var(--bad)}.alert.ok{border-left-color:var(--ok)}.alert.info{border-left-color:var(--mute)}
+.alert b{color:var(--navy)}.alert span{display:block;font-size:14px;color:var(--mute);margin-top:2px}
+.chip{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
+.chip.y{background:#dcfce7;color:var(--ok)}.chip.n{background:#f1f5f9;color:var(--mute)}
+.center{text-align:center;padding:80px 20px}
+.btn{display:inline-block;background:var(--navy);color:#fff;padding:11px 20px;border-radius:999px;text-decoration:none;font-weight:600;border:0;font-size:15px;cursor:pointer}
+.btn[disabled]{opacity:.5;cursor:default}
+@media (max-width:900px){.grid2{grid-template-columns:1fr}.tile .v{font-size:28px}h1{font-size:28px}h2{font-size:22px}.ch{height:280px}main{padding:16px 14px 50px}header{padding:14px 16px}.brand{font-size:19px}}
+@media (max-width:520px){.tiles{grid-template-columns:1fr 1fr;gap:10px}.tile{padding:14px}.tile .v{font-size:24px}.live{display:none}}
+</style>
+</head>
+<body>
+<header><img src="/brand/favicon-64.png" alt=""><div class="brand">IF Academy<small>Business Intelligence</small></div><div class="live" id="upd">Loading…</div></header>
+<nav class="tabs" aria-label="Sections"><a href="#overview">Overview</a><a href="#finance">Finance</a><a href="#students">Students</a><a href="#staff">Staff</a><a href="#marketing">Marketing &amp; sales</a><a href="#compare">Week &amp; month</a><a href="#alerts">Alerts</a><a href="#data">Data &amp; mirror</a><a href="/me/">← Dashboard</a></nav>
+<main id="app"><div class="center">Loading the school's figures…</div></main>
+<script>
+(function () {
+  var app = document.getElementById('app'), CH = {}, MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var num = function (v) { return v == null ? null : Math.round(v).toLocaleString('en-US'); };
+  var tg = function (v) { return v == null ? '<span class="nodata">no data</span>' : '₸' + num(v); };
+  var pc = function (v) { return v == null ? '<span class="nodata">no data</span>' : v + '%'; };
+  var nv = function (v) { return v == null ? '<span class="nodata">no data</span>' : num(v); };
+  var ml = function (d) { return MON[+d.slice(5, 7) - 1] + ' ' + d.slice(2, 4); };
+  var sum = function (a, k) { return a.reduce(function (t, x) { return t + (+x[k] || 0); }, 0); };
+  function delta(cur, prev, unit, goodUp) {
+    if (cur == null || prev == null) return '<span class="flat">no earlier figure</span>';
+    var d = cur - prev; if (!d) return '<span class="flat">● same as before</span>';
+    var good = goodUp === false ? d < 0 : d > 0;
+    return '<span class="' + (good ? 'up' : 'down') + '">' + (d > 0 ? '▲ ' : '▼ ') + (unit === '₸' ? '₸' : '') + num(Math.abs(d)) + (unit && unit !== '₸' ? ' ' + unit : '') + '</span> <span class="flat">vs previous</span>';
+  }
+  var tile = function (k, v, d) { return '<div class="tile"><div class="k">' + k + '</div><div class="v">' + v + '</div><div class="d">' + (d || '') + '</div></div>'; };
+  function chart(id, cfg) { var el = document.getElementById(id); if (!el || !window.Chart) return; if (CH[id]) CH[id].destroy(); CH[id] = new Chart(el, cfg); }
+  if (window.Chart) { Chart.defaults.font.family = 'Inter, system-ui, sans-serif'; Chart.defaults.color = '#475569'; }
+  var NAVY = '#13294B', GOLD = '#C9A227', GREY = '#94a3b8', RED = '#b42318';
+  var opts = function (money) { return { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } }, scales: { y: { beginAtZero: true, ticks: { callback: function (v) { return money ? '₸' + (v / 1000) + 'k' : v; } } } } }; };
+
+  async function load() {
+    var r = await fetch('/api/school/bi', { credentials: 'same-origin', cache: 'no-store' });
+    if (r.status === 401 || r.status === 403) {
+      app.innerHTML = '<div class="center"><h1>Director only</h1><p class="sub">This page is for IF Academy\'s director. Please sign in with the director\'s account.</p><a class="btn" href="/me/#/login?next=/bi/">Sign in</a></div>';
+      document.getElementById('upd').textContent = 'Not signed in'; return;
+    }
+    if (!r.ok) throw new Error(r.status);
+    render(await r.json());
+  }
+
+  function weeks(daily) {   // Monday-to-Sunday weeks that are finished, newest last
+    var by = {};
+    daily.forEach(function (d) { var t = new Date(d.day + 'T00:00:00Z'), dow = (t.getUTCDay() + 6) % 7, k = new Date(t - dow * 864e5).toISOString().slice(0, 10); (by[k] = by[k] || []).push(d); });
+    return Object.keys(by).sort().filter(function (k) { return by[k].length === 7; }).map(function (k) { var a = by[k];
+      var m = sum(a, 'attendance_marked'), p = sum(a, 'attendance_present'), ci = sum(a, 'lessons_checked_in');
+      return { week: k, lessons: ci, late: sum(a, 'lessons_late'), cancelled: sum(a, 'lessons_cancelled'), marked: m, attendance: m ? Math.round(p / m * 100) : null, onTime: ci ? Math.round((ci - sum(a, 'lessons_late')) / ci * 100) : null, tests: sum(a, 'placement_tests'), linked: sum(a, 'placement_linked') }; });
+  }
+
+  function alerts(D, F, P, W) {
+    var out = [], add = function (cls, t, s) { out.push('<div class="alert ' + cls + '"><b>' + t + '</b><span>' + s + '</span></div>'); };
+    if (F) {
+      if (F.unpaid > 0) add('bad', 'Outstanding payments: ₸' + num(F.unpaid) + ' for ' + ml(F.month), 'Expected ₸' + num(F.expected) + ', collected ₸' + num(F.income) + '. Send reminders from Admin → Payments.');
+      if (F.net < 0) add('bad', 'Expenses were higher than income in ' + ml(F.month), 'Net cash flow ₸' + num(F.net) + '. See the expense categories under Finance.');
+      if (F.retention_pct != null && F.retention_pct < 85) add('', 'Retention ' + F.retention_pct + '% in ' + ml(F.month), F.left_school + ' students did not continue from the previous month; ' + F.joined + ' joined.');
+      if (P && F.income < P.income) add('', 'Income fell by ₸' + num(P.income - F.income) + ' against ' + ml(P.month), 'Check withdrawals and unpaid tuition before the next billing date.');
+    }
+    var w = W[W.length - 1];
+    if (w) {
+      if (w.attendance != null && w.attendance < 80) add('', 'Attendance was ' + w.attendance + '% last week', w.marked + ' register marks in the week starting ' + w.week + '.');
+      if (w.onTime != null && w.onTime < 90) add('', 'Only ' + w.onTime + '% of lessons started on time last week', w.late + ' late check-ins out of ' + w.lessons + ' lessons.');
+      if (!w.marked) add('info', 'No registers were taken last week', 'This is missing data, not poor attendance.');
+    }
+    D.groups.filter(function (g) { return g.seats && g.students <= 2; }).forEach(function (g) { add('', esc(g.group_name) + ' has ' + g.students + ' of ' + g.seats + ' seats filled', 'Consider merging the group or promoting it.'); });
+    D.teachers.forEach(function (t) {
+      if (!t.lessons) add('info', esc(t.teacher_name || t.teacher_id) + ': no lessons recorded in ' + ml(t.month), 'No check-ins were made. This is missing data, not a performance result.');
+      else if (t.on_time_pct != null && t.on_time_pct < 90) add('', esc(t.teacher_name || t.teacher_id) + ' started ' + t.on_time_pct + '% of lessons on time', t.lessons + ' lessons in ' + ml(t.month) + '.');
+    });
+    if (!D.mirror.ready) add('info', 'The analytics mirror is not connected yet', 'Add the two Netlify settings described under Data & mirror; until then Windsor.ai and ChatGPT see no school figures.');
+    else if (D.mirror.last && !D.mirror.last.ok) add('bad', 'The last copy to the analytics mirror failed', esc(D.mirror.last.note));
+    if (!out.length) add('ok', 'Nothing needs attention', 'No rule was triggered by the current figures.');
+    return out.join('');
+  }
+
+  function render(D) {
+    var M = D.monthly, full = M.filter(function (x) { return !x.is_partial; }), F = full[full.length - 1] || M[M.length - 1] || null, P = full.length > 1 ? full[full.length - 2] : null;
+    var now = M[M.length - 1] || {}, today = D.daily[D.daily.length - 1] || {}, W = weeks(D.daily), w1 = W[W.length - 1], w0 = W[W.length - 2];
+    var tests = {}; D.daily.forEach(function (d) { var k = d.day.slice(0, 7); tests[k] = tests[k] || { t: 0, l: 0 }; tests[k].t += d.placement_tests; tests[k].l += d.placement_linked; });
+    var last = D.mirror.last;
+    document.getElementById('upd').textContent = 'Live · ' + D.today;
+    app.innerHTML =
+      '<h1>Business Intelligence</h1><p class="sub">Director only · figures from the school\'s own records since September 2026 · last full month: ' + (F ? ml(F.month) : '—') + '</p>' +
+      '<h2 id="overview">Executive overview</h2><div class="tiles">' +
+        tile('Income · ' + (F ? ml(F.month) : ''), F ? tg(F.income) : nv(null), F && P ? delta(F.income, P.income, '₸') : '') +
+        tile('Net cash flow', F ? tg(F.net) : nv(null), F && P ? delta(F.net, P.net, '₸') : '') +
+        tile('Outstanding', F ? tg(F.unpaid) : nv(null), F && P ? delta(F.unpaid, P.unpaid, '₸', false) : '') +
+        tile('Active students', nv(today.active_students), today.frozen_students != null ? '<span class="flat">' + today.frozen_students + ' frozen · ' + today.individual_students + ' individual</span>' : '') +
+        tile('Paying students', F ? nv(F.students) : nv(null), F && P ? delta(F.students, P.students, 'students') : '') +
+        tile('Retention', F ? pc(F.retention_pct) : pc(null), F && P && F.retention_pct != null && P.retention_pct != null ? delta(F.retention_pct, P.retention_pct, 'pts') : '') +
+      '</div><p class="note">' + ml(now.month || D.today) + ' so far: ' + tg(now.income) + ' collected of ' + tg(now.expected) + ' expected. Next month expected: ' + tg(D.outlook && D.outlook.nextExpected) + '.</p>' +
+
+      '<h2 id="finance">Financial analytics</h2><div class="grid2"><div class="card"><h3>Income, expenses and net by month</h3><div class="ch"><canvas id="cMoney"></canvas></div></div>' +
+        '<div class="card"><h3>Expenses by category · ' + (F ? ml(F.month) : '') + '</h3><div class="ch"><canvas id="cCats"></canvas></div></div></div>' +
+        '<div class="card" style="margin-top:18px"><div class="tscroll"><table><thead><tr><th>Month</th><th class="n">Income</th><th class="n">Expected</th><th class="n">Outstanding</th><th class="n">Expenses</th><th class="n">Net</th><th class="n">Margin</th><th class="n">Growth</th></tr></thead><tbody>' +
+        M.map(function (x, i) { var p = M[i - 1]; var g = p && p.income > 0 && !x.is_partial ? Math.round((x.income - p.income) / p.income * 1000) / 10 : null;
+          return '<tr><td>' + ml(x.month) + (x.is_partial ? ' <span class="flat">(so far)</span>' : '') + '</td><td class="n">' + tg(x.income) + '</td><td class="n">' + tg(x.expected) + '</td><td class="n">' + tg(x.unpaid) + '</td><td class="n">' + tg(x.expenses) + '</td><td class="n">' + tg(x.net) + '</td><td class="n">' + pc(x.margin_pct) + '</td><td class="n">' + (g == null ? '<span class="flat">—</span>' : (g > 0 ? '+' : '') + g + '%') + '</td></tr>'; }).join('') +
+        '</tbody></table></div><p class="note">Income is tuition actually collected. Daily and weekly revenue are not shown: payments are recorded per student per month, without a payment date.</p></div>' +
+
+      '<h2 id="students">Student analytics</h2><div class="grid2"><div class="card"><h3>Paying students, joined and left by month</h3><div class="ch"><canvas id="cStud"></canvas></div></div>' +
+        '<div class="card"><h3>Attendance by week</h3><div class="ch"><canvas id="cAtt"></canvas></div><p class="note">Share of register marks that were present or late. Weeks with no registers are left empty, not counted as zero.</p></div></div>' +
+        '<div class="card" style="margin-top:18px"><h3>Groups · ' + (D.groupMonth ? ml(D.groupMonth + '-01') : '') + '</h3><div class="tscroll"><table><thead><tr><th>Group</th><th>Teacher</th><th class="n">Students</th><th class="n">Seats</th><th class="n">Income</th><th class="n">Per student</th></tr></thead><tbody>' +
+        (D.groups.length ? D.groups.map(function (g) { return '<tr><td>' + esc(g.group_name) + '</td><td>' + esc(g.teacher || '—') + '</td><td class="n">' + nv(g.students) + '</td><td class="n">' + nv(g.seats) + '</td><td class="n">' + tg(g.income) + '</td><td class="n">' + (g.students ? tg(g.income / g.students) : nv(null)) + '</td></tr>'; }).join('') : '<tr><td colspan="6" class="nodata">No groups with students recorded.</td></tr>') +
+        '</tbody></table></div><p class="note">Not available yet: academic progress and upcoming app-subscription renewals.</p></div>' +
+
+      '<h2 id="staff">Employee performance</h2><div class="card"><h3>Teachers · ' + (D.payMonth ? ml(D.payMonth + '-01') : '') + '</h3><div class="tscroll"><table><thead><tr><th>Teacher</th><th class="n">Lessons</th><th class="n">Hours</th><th class="n">On time</th><th class="n">Attendance</th><th class="n">Tuition income</th></tr></thead><tbody>' +
+        (D.teachers.length ? D.teachers.map(function (t) { return '<tr><td>' + esc(t.teacher_name || t.teacher_id) + '</td><td class="n">' + nv(t.lessons) + '</td><td class="n">' + nv(t.hours) + '</td><td class="n">' + pc(t.on_time_pct) + '</td><td class="n">' + pc(t.attendance_pct) + '</td><td class="n">' + tg(t.income) + '</td></tr>'; }).join('') : '<tr><td colspan="6" class="nodata">No teacher figures for this month.</td></tr>') +
+        '</tbody></table></div><p class="note">"No data" means nothing was recorded (no check-ins or registers), not a poor result. Individual pay is on the Performance page and is never copied to the mirror. Not measurable yet: administrator performance, enquiry response times and SMM performance.</p></div>' +
+
+      '<h2 id="marketing">Marketing, sales and conversions</h2><div class="grid2"><div class="card"><h3>Placement tests by month</h3><div class="ch"><canvas id="cLead"></canvas></div><p class="note">"Matched" = the test belongs to someone with a student record, the closest measure of lead → enrolment the records support today.</p></div>' +
+        '<div class="card"><h3>Not connected yet</h3><div class="tscroll"><table><tbody>' +
+        ['Website traffic', 'Lead source (Instagram, Telegram, search, referral)', 'Trial lesson bookings', 'Marketing spend and cost per new student', 'Revenue by marketing channel'].map(function (x) { return '<tr><td>' + x + '</td><td class="n"><span class="chip n">no data</span></td></tr>'; }).join('') +
+        '</tbody></table></div><p class="note">Instagram figures for @intellect.first and @mr_manneh_coach live in Windsor.ai and are kept as two separate brands there. They can be read next to these figures once lead-source tracking is added to the site.</p></div></div>' +
+
+      '<h2 id="compare">Weekly and monthly comparisons</h2><div class="grid2"><div class="card"><h3>Last week vs the week before</h3>' + (w1 ? '<div class="tscroll"><table><thead><tr><th></th><th class="n">' + (w0 ? w0.week : '—') + '</th><th class="n">' + w1.week + '</th></tr></thead><tbody>' +
+          [['Lessons taught', 'lessons'], ['Late starts', 'late'], ['Lessons cancelled', 'cancelled'], ['Attendance %', 'attendance'], ['Placement tests', 'tests'], ['Matched to a student', 'linked']].map(function (r) { return '<tr><td>' + r[0] + '</td><td class="n">' + (w0 ? nv(w0[r[1]]) : '—') + '</td><td class="n">' + nv(w1[r[1]]) + '</td></tr>'; }).join('') + '</tbody></table></div>' : '<p class="nodata">No complete week recorded yet.</p>') + '</div>' +
+        '<div class="card"><h3>Last full month vs the month before</h3>' + (F ? '<div class="tscroll"><table><thead><tr><th></th><th class="n">' + (P ? ml(P.month) : '—') + '</th><th class="n">' + ml(F.month) + '</th></tr></thead><tbody>' +
+          [['Income', 'income', tg], ['Expenses', 'expenses', tg], ['Net', 'net', tg], ['Outstanding', 'unpaid', tg], ['Paying students', 'students', nv], ['Joined', 'joined', nv], ['Left', 'left_school', nv], ['Income per student', 'income_per_student', tg]].map(function (r) { return '<tr><td>' + r[0] + '</td><td class="n">' + (P ? r[2](P[r[1]]) : '—') + '</td><td class="n">' + r[2](F[r[1]]) + '</td></tr>'; }).join('') + '</tbody></table></div>' : '<p class="nodata">No complete month recorded yet.</p>') + '</div></div>' +
+
+      '<h2 id="alerts">Alerts and recommendations</h2><div class="alerts">' + alerts(D, F, P, W) + '</div><p class="note">Rules: outstanding payments, negative net, retention under 85%, falling income, weekly attendance under 80%, on-time starts under 90%, groups with 2 students or fewer.</p>' +
+
+      '<h2 id="data">Data and analytics mirror</h2><div class="grid2"><div class="card"><h3>What the records can answer</h3><div class="tscroll"><table><tbody>' +
+        D.availability.map(function (a) { return '<tr><td>' + esc(a[0]) + '<br><span class="note">' + esc(a[2]) + '</span></td><td class="n"><span class="chip ' + (a[1] ? 'y">available' : 'n">not yet') + '</span></td></tr>'; }).join('') + '</tbody></table></div></div>' +
+        '<div class="card"><h3>Analytics mirror (for Windsor.ai and ChatGPT)</h3><p>A separate reporting database that receives a copy of the totals on this page every night at 01:30. It holds no student names, phone numbers, logins or individual pay, and the website never reads from it.</p>' +
+        '<p><b>Status:</b> ' + (!D.mirror.ready ? '<span class="chip n">not connected</span> — add <code>BI_SUPABASE_URL</code> and <code>BI_SUPABASE_KEY</code> in Netlify → Environment variables.' : last ? (last.ok ? '<span class="chip y">working</span> ' : '<span class="chip n">failed</span> ') + 'last copy ' + esc(String(last.at).slice(0, 16).replace('T', ' ')) + ' UTC · ' + nv(last.rows) + ' rows · ' + esc(last.note) : '<span class="chip n">connected, not run yet</span>') + '</p>' +
+        '<p><button class="btn" id="sync"' + (D.mirror.ready ? '' : ' disabled') + '>Copy to the mirror now</button> <span class="note" id="syncmsg"></span></p></div></div>';
+
+    var labels = M.map(function (x) { return ml(x.month) + (x.is_partial ? '*' : ''); }), col = function (k) { return M.map(function (x) { return x[k]; }); };
+    chart('cMoney', { data: { labels: labels, datasets: [{ type: 'bar', label: 'Income', data: col('income'), backgroundColor: NAVY }, { type: 'bar', label: 'Expenses', data: col('expenses'), backgroundColor: GREY }, { type: 'line', label: 'Net', data: col('net'), borderColor: GOLD, backgroundColor: GOLD, tension: .25 }] }, options: opts(true) });
+    var cats = D.expenses.filter(function (e) { return F && e.month === F.month; }).sort(function (a, b) { return b.amount - a.amount; });
+    chart('cCats', { type: 'bar', data: { labels: cats.map(function (c) { return c.category; }), datasets: [{ label: 'Amount', data: cats.map(function (c) { return c.amount; }), backgroundColor: NAVY }] }, options: Object.assign(opts(true), { indexAxis: 'y', plugins: { legend: { display: false } }, scales: { x: { beginAtZero: true, ticks: { callback: function (v) { return '₸' + (v / 1000) + 'k'; } } } } }) });
+    chart('cStud', { data: { labels: labels, datasets: [{ type: 'line', label: 'Paying students', data: col('students'), borderColor: NAVY, backgroundColor: NAVY, tension: .25 }, { type: 'bar', label: 'Joined', data: col('joined'), backgroundColor: GOLD }, { type: 'bar', label: 'Left', data: col('left_school'), backgroundColor: RED }] }, options: opts(false) });
+    var W12 = W.slice(-12);
+    chart('cAtt', { type: 'line', data: { labels: W12.map(function (w) { return w.week.slice(5); }), datasets: [{ label: 'Attendance %', data: W12.map(function (w) { return w.attendance; }), borderColor: NAVY, backgroundColor: NAVY, tension: .25, spanGaps: false }] }, options: Object.assign(opts(false), { scales: { y: { min: 0, max: 100 } } }) });
+    var tk = Object.keys(tests).sort();
+    chart('cLead', { type: 'bar', data: { labels: tk.map(function (k) { return ml(k + '-01'); }), datasets: [{ label: 'Placement tests', data: tk.map(function (k) { return tests[k].t; }), backgroundColor: NAVY }, { label: 'Matched to a student record', data: tk.map(function (k) { return tests[k].l; }), backgroundColor: GOLD }] }, options: opts(false) });
+
+    var b = document.getElementById('sync'), msg = document.getElementById('syncmsg');
+    if (b) b.onclick = async function () {
+      b.disabled = true; msg.textContent = 'Copying…';
+      try { var r = await fetch('/api/school/bi/sync', { method: 'POST', credentials: 'same-origin' }), j = await r.json(); msg.textContent = j.ok ? 'Done: ' + j.rows + ' rows copied.' : 'Failed: ' + (j.note || r.status); }
+      catch (e) { msg.textContent = 'Failed: ' + e.message; }
+      b.disabled = false;
+    };
+  }
+
+  load().catch(function (e) { app.innerHTML = '<div class="center"><h1>Could not load the figures</h1><p class="sub">' + esc(e.message) + '</p><button class="btn" onclick="location.reload()">Try again</button></div>'; document.getElementById('upd').textContent = 'Error'; });
+})();
+</script>
+</body>
+</html>
