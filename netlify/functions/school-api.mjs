@@ -21,7 +21,7 @@ import { tellClass } from '../lib/hwsend.mjs';
 import { tier, isMember, TRACKS, paidActive, accessUntil, TRIAL_DAYS, ensureTrial } from '../lib/access.mjs';
 import seed from '../lib/school-seed.json';
 import ckey from '../lib/content-key.json';
-import { ablyToken, jaasToken } from '../lib/classlive.mjs';
+import { ablyToken, jaasToken, rtcConfig } from '../lib/classlive.mjs';
 import { loadStudents, saveStudents, loadAttendance, setAppLevel } from '../lib/students.mjs';
 import { migrate as runMigrations } from '../lib/migrate.mjs';
 import { openTasks, dismissTask } from '../lib/tasks.mjs';
@@ -1412,9 +1412,17 @@ export default async (req) => {
       if (!c) return fail(404, 'missing');
       const staffNow = isStaff(profile.role), ch = 'live:class:' + c.meet;   // under live:* like IF Live (30 Nov 2026: class:* stayed on "Reconnecting…")
       // <channel>:ink carries the teacher's pen and whiteboard (29 Nov 2026): staff draw, students watch
-      const token = ablyToken((staffNow ? 'teach-' : 'stu-') + user.id, { [ch]: staffNow ? ['publish', 'subscribe', 'presence'] : ['subscribe', 'presence'], [ch + ':ink']: ['publish', 'subscribe'], [ch + ':chat']: ['publish', 'subscribe'] });   // :chat — the class chat, everyone writes
+      const token = ablyToken((staffNow ? 'teach-' : 'stu-') + user.id, { [ch]: staffNow ? ['publish', 'subscribe', 'presence'] : ['subscribe', 'presence'], [ch + ':ink']: ['publish', 'subscribe'], [ch + ':chat']: ['publish', 'subscribe'], [ch + ':rtc']: ['publish', 'subscribe', 'presence'] });   // :rtc — IF Call connection messages   // :chat — the class chat, everyone writes
       const video = jaasToken({ room: c.meet, name: profile.name, email: profile.email, id: user.id, moderator: staffNow });
-      return json({ class: { id: c.id, label: c.label, bookId: c.bookId || '', meet: c.meet, deckBook: c.deckBook || '', lastDeck: c.lastDeck || '', pos: c.pos || {}, online: !!c.online }, channel: ch, token, video, teacher: staffNow });
+      /* IF Call (11 Dec 2026): a class switches to the call that works in Russia as soon as anyone opens it from
+         ru.intellectfirst.com (?ru=1), or when the teacher chooses it (?vmode=if / jaas); the choice is kept on the class */
+      const want = url.searchParams.get('vmode') || (url.searchParams.get('ru') === '1' ? 'if' : '');
+      if ((want === 'if' && !c.rtc) || (want === 'jaas' && staffNow && c.rtc)) {
+        const all = await doc('classes'), cc = all.find(x => x.id === c.id);
+        if (cc) { if (want === 'if') cc.rtc = true; else delete cc.rtc; await save('classes', all); c.rtc = want === 'if'; }
+      }
+      return json({ class: { id: c.id, label: c.label, bookId: c.bookId || '', meet: c.meet, deckBook: c.deckBook || '', lastDeck: c.lastDeck || '', pos: c.pos || {}, online: !!c.online }, channel: ch, token, video, teacher: staffNow,
+        vmode: c.rtc || !video ? 'if' : 'jaas', rtc: rtcConfig(user.id) });
     }
     // online: the class is taught online (the room's "Online class" box); mine: the signed-in teacher teaches it (the director's own
     // classes on his "My classes" tab, director 11 Dec 2026)
