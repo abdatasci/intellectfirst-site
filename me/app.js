@@ -1179,7 +1179,19 @@
       location.href = '/api/school/download/' + id;
     } catch (e) { toast('The PDF could not be downloaded. Please try again.'); }
   }
-  async function lessonsIndex() { if (!LESSONS) { var r = await fetch('/lessons/index.json', { cache: 'no-cache' }); LESSONS = r.ok ? await r.json() : { decks: [] }; } return LESSONS; }
+  /* lessons in book order: 1A, 1B, 2A … 10A (not 10A before 1A), a starter unit first (director, 11 Dec 2026) */
+  function unitKey(u) { u = String(u || '').toLowerCase(); if (/^(s|starter|intro|welcome)/.test(u)) return [-1, u]; var m = u.match(/\d+/); return [m ? +m[0] : 999, u.replace(/\d+/, '')]; }
+  async function lessonsIndex() {
+    if (!LESSONS) {
+      var r = await fetch('/lessons/index.json', { cache: 'no-cache' }); LESSONS = r.ok ? await r.json() : { decks: [] };
+      var first = {}; LESSONS.decks.forEach(function (d, i) { if (!(d.book in first)) first[d.book] = i; });
+      LESSONS.decks = LESSONS.decks.map(function (d, i) { return [d, i]; }).sort(function (x, y) {
+        var a = x[0], b = y[0]; if (a.book !== b.book) return first[a.book] - first[b.book];
+        var ka = unitKey(a.unit), kb = unitKey(b.unit); return ka[0] - kb[0] || (ka[1] < kb[1] ? -1 : ka[1] > kb[1] ? 1 : x[1] - y[1]);
+      }).map(function (x) { return x[0]; });
+    }
+    return LESSONS;
+  }
   /** the AES key of a deck's slides: d.k names a second key (e.g. 'eslb', purchased lessons; set in Netlify), none = IF's own key */
   async function contentKey(kind) {
     kind = kind || 'main';
@@ -1277,7 +1289,7 @@
     }).join('') + '</div>' : '<div class="empty">' + (staff() ? 'No classes are linked to your account yet.' : 'Your class is not linked yet. Ask the school to check your phone number.') + '</div>';
     h += '</div>';
     // the library: two dropdowns (kind of course, book) and a search; changing them redraws only the lesson grid
-    var GROUPS = [['IF Coursebook', /^b-(ge-|teens-a2$)/], ['English File', /^b-ef-/], ['Teens & Young Learners', /^b-(teensbook-|teens-b|gold-|flyers|yl-|ff$)/], ['Exams', /^b-(ket|pet|ielts)$/], ['Speaking & Conversation', /^b-(eslb-|speak-|conv-)/], ['Grammar & Business', /^b-(giu|wl)$/]];
+    var GROUPS = [['IF Coursebook', /^b-(ge-|teens-a2$)/], ['English File', /^b-ef-/], ['Teens & Young Learners', /^b-(teensbook-|teens-b|gold-|flyers|yl-|ff\d*$)/], ['Exams', /^b-(ket|pet|ielts)$/], ['Speaking & Conversation', /^b-(eslb-|speak-|conv-)/], ['Grammar & Business', /^b-(giu|wl)$/]];
     var groupOf = function (b) { for (var g = 0; g < GROUPS.length; g++) if (GROUPS[g][1].test(b)) return g; return GROUPS.length - 1; };
     var ids = Object.keys(byBook).sort(function (a, b) { return (BOOKS_ORDER.indexOf(a) + 99) % 99 - (BOOKS_ORDER.indexOf(b) + 99) % 99; });
     /* Director, 3 Dec 2026: a student's classroom shows their own course only (the class book, or the one course they chose) */
