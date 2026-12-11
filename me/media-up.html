@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Book audio upload · IF Academy</title>
+<style>
+body{font:15px/1.5 system-ui,sans-serif;background:#0f1d3a;color:#eef2fb;margin:0;padding:32px}
+main{max-width:760px;margin:auto}h1{font:600 26px Georgia,serif;margin:0 0 6px}
+p{color:#c3cde0}label.pick{display:inline-block;background:#3e6cd6;color:#fff;padding:12px 20px;border-radius:10px;cursor:pointer;font-weight:600}
+label.pick input{display:none}#log{white-space:pre-wrap;font:13px/1.5 ui-monospace,monospace;background:#0a1530;border-radius:10px;padding:14px;margin-top:18px;max-height:60vh;overflow:auto}
+b{color:#d9b24a}
+</style></head><body><main>
+<h1>Book audio and video upload</h1>
+<p>Director only. Pick the folder that holds the books' audio (for example <b>1_Language Project</b>). Only the tracks the
+lessons need are sent; tracks already on the site are skipped. Nothing leaves this computer except to intellectfirst.com.</p>
+<label class="pick">Choose the audio folder<input id="dir" type="file" webkitdirectory multiple></label>
+<div id="log">Waiting for a folder…</div>
+</main>
+<script>
+(function () {
+  var log = document.getElementById('log'), S = window.__up = { state: 'idle', sent: 0, skipped: 0, missing: [], decks: 0, errors: [] };
+  function say(t) { if (log.textContent.indexOf('Waiting') === 0) log.textContent = ''; log.textContent += t + '\n'; log.scrollTop = 1e9; }
+  function base(n) { return n.replace(/ \d{2}\.\d{2}\.\d{2}(?=\.\w+$)/, ''); }   // "…_1.11 19.40.48.mp3" → "…_1.11.mp3"
+  var CS = 4 * 1024 * 1024;
+  async function put(key, body, q) {
+    for (var t = 0; t < 3; t++) {
+      try { var r = await fetch('/api/school/media-admin/' + key + (q || ''), { method: 'PUT', body: body, credentials: 'same-origin' }); if (r.ok) return; if (r.status === 403 || r.status === 400) throw new Error(r.status + ' ' + key); } catch (e) { if (/^40[03]/.test(e.message)) throw e; }
+      await new Promise(function (ok) { setTimeout(ok, 1500 * (t + 1)); });
+    }
+    throw new Error('upload failed: ' + key);
+  }
+  async function have(key) { try { var r = await fetch('/api/school/media/' + key, { headers: { Range: 'bytes=0-0' }, credentials: 'same-origin' }); return r.ok; } catch (e) { return false; } }
+  async function send(key, f) {
+    if (f.size <= CS) return put(key, f);
+    var n = Math.ceil(f.size / CS);
+    for (var i = 0; i < n; i++) await put(key, f.slice(i * CS, (i + 1) * CS), '?part=' + i);
+    await put(key, new Blob([]), '?parts=' + n + '&size=' + f.size);
+  }
+  document.getElementById('dir').addEventListener('change', async function (e) {
+    var F = {}, all = [].filter.call(e.target.files, function (f) { return /\.(mp3|m4a|mp4)$/i.test(f.name); });
+    all.forEach(function (f) { F[base(f.name)] = f; });
+    // a plan entry names its source as "<folder>/<file>" (s), because two books can use the same file names
+    var find = function (a) { if (a.s) { for (var i = 0; i < all.length; i++) if ((all[i].webkitRelativePath || all[i].name).slice(-a.s.length - 1) === '/' + a.s) return all[i]; return null; } return F[a.f.split('/').pop()] || null; };
+    say(all.length + ' audio and video files found in the folder.');
+    S.state = 'running';
+    try {
+      var books = await (await fetch('/lessons/audio-plan/index.json', { cache: 'no-cache' })).json();
+      for (var bi = 0; bi < books.length; bi++) {
+        var plan = await (await fetch('/lessons/audio-plan/' + books[bi] + '.json', { cache: 'no-cache' })).json();
+        say('— ' + books[bi]);
+        for (var deck in plan) {
+          var cur = {}; try { var r = await fetch('/api/school/media/lessons/' + deck + '/audio.json?x=' + Date.now(), { credentials: 'same-origin' }); if (r.ok) cur = await r.json(); } catch (e2) {}
+          var add = 0, gone = [];
+          for (var sl in plan[deck]) {
+            var L = cur[sl] || (cur[sl] = []);
+            for (var k = 0; k < plan[deck][sl].length; k++) {
+              var a = plan[deck][sl][k];
+              if (L.some(function (b) { return b.f === a.f || (b.t === a.t && !b.v && !a.v); })) continue;
+              var nm = a.s || a.f.split('/').pop();
+              if (!(await have(a.f))) {
+                var fl = find(a);
+                if (!fl) { gone.push(nm); S.missing.push(nm); continue; }
+                await send(a.f, fl); S.sent++;
+              } else S.skipped++;
+              var c = {}; for (var q in a) if (q !== 's') c[q] = a[q];
+              L.push(c); add++;
+            }
+            if (!L.length) delete cur[sl];
+          }
+          if (add) await put('lessons/' + deck + '/audio.json', new Blob([JSON.stringify(cur)], { type: 'application/json' }));
+          S.decks++;
+          say(deck + ': +' + add + ' track' + (add === 1 ? '' : 's') + (gone.length ? ' · not in the folder: ' + gone.join(', ') : ''));
+        }
+      }
+      S.state = 'done'; say('Done. ' + S.sent + ' files sent, ' + S.skipped + ' already there.');
+    } catch (err) { S.state = 'error'; S.errors.push(String(err.message || err)); say('Stopped: ' + (err.message || err)); }
+  });
+})();
+</script>
+</body></html>
