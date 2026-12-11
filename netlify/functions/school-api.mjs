@@ -436,14 +436,7 @@ export default async (req) => {
     const got = req.headers.get('x-media-token') || '';
     const { timingSafeEqual } = await import('node:crypto');
     if (!tok || tok.length < 24 || got.length !== tok.length || !timingSafeEqual(Buffer.from(got), Buffer.from(tok))) return new Response('no', { status: 403 });
-    const key = path.slice(9);
-    if (!/^[\w./-]{1,200}$/.test(key) || key.includes('..')) return new Response('bad name', { status: 400 });
-    const st = getStore({ name: 'media', consistency: 'strong' }), part = url.searchParams.get('part'), parts = url.searchParams.get('parts');
-    // a big file (video) comes in pieces of at most 4 MB: ?part=0, 1, … then ?parts=<count>&size=<bytes> writes its index
-    if (part != null) { if (!/^\d{1,4}$/.test(part)) return new Response('bad part', { status: 400 }); await st.set(key + '~' + part, await req.arrayBuffer()); return new Response('ok'); }
-    if (parts != null) { await st.setJSON(key + '~meta', { n: +parts, size: +url.searchParams.get('size'), cs: 4 * 1024 * 1024 }); await st.delete(key).catch(() => {}); return new Response('ok'); }
-    await st.set(key, await req.arrayBuffer());
-    return new Response('ok');
+    return mediaPut(path.slice(9), url, req);
   }
   if (path === 'books' && method === 'GET') return json({ books: await doc('books') });
 
@@ -552,6 +545,14 @@ export default async (req) => {
   let profile = await getProfile(uid);
   if (await ensureTrial(uid, profile)) await putProfile(uid, profile);   // free accounts made before the trial existed
 
+  // book audio and video from the director's own sign-in (12 Dec 2026): the same store as media-up, without the key;
+  // only the director, and only lesson audio maps and book media folders
+  if (path.startsWith('media-admin/') && method === 'PUT') {
+    if (!(profile && profile.role === 'admin' && profile.teacherId === 't-abdoulie')) return fail(403, 'role');
+    const key = path.slice(12);
+    if (!/^(lessons\/[\w-]+\/audio\.json|(ef|ff|ket|pet|flyers|kids|teens)\/[\w./-]+)$/.test(key)) return new Response('bad name', { status: 400 });
+    return mediaPut(key, url, req);
+  }
   // Business Intelligence (/bi/): the director only. GET = the figures; POST bi/sync = copy them to the analytics mirror now
   if (path === 'bi' || path === 'bi/sync') {
     if (!(profile && profile.role === 'admin' && profile.teacherId === 't-abdoulie')) return fail(403, 'role');
@@ -1746,3 +1747,14 @@ export default async (req) => {
 };
 
 export const config = { path: ['/api/school', '/api/school/*'] };
+
+// one file into the private media store (media-up with the key, or media-admin with the director's sign-in)
+async function mediaPut(key, url, req) {
+  if (!/^[\w./-]{1,200}$/.test(key) || key.includes('..')) return new Response('bad name', { status: 400 });
+  const st = getStore({ name: 'media', consistency: 'strong' }), part = url.searchParams.get('part'), parts = url.searchParams.get('parts');
+  // a big file (video) comes in pieces of at most 4 MB: ?part=0, 1, … then ?parts=<count>&size=<bytes> writes its index
+  if (part != null) { if (!/^\d{1,4}$/.test(part)) return new Response('bad part', { status: 400 }); await st.set(key + '~' + part, await req.arrayBuffer()); return new Response('ok'); }
+  if (parts != null) { await st.setJSON(key + '~meta', { n: +parts, size: +url.searchParams.get('size'), cs: 4 * 1024 * 1024 }); await st.delete(key).catch(() => {}); return new Response('ok'); }
+  await st.set(key, await req.arrayBuffer());
+  return new Response('ok');
+}

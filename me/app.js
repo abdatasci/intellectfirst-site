@@ -1539,7 +1539,7 @@
     var steps = {}, s = 0, busy = Promise.resolve(), still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     var SRC = d.store ? '/api/school/media/lessons/' + id + '/' : '/lessons/' + id + '/';   // d.store: private media store (book pages, audio), never in the public repo
     try { var sr = await fetch(SRC + 'steps.json?v=' + d.v); if (sr.ok) steps = await sr.json(); } catch (e) {}
-    var AUD = {}; if (d.store || d.aud) { try { var ar = await fetch('/api/school/media/lessons/' + id + '/audio.json?v=' + d.v); if (ar.ok) AUD = await ar.json(); } catch (e) {} }
+    var AUD = {}; if (d.store || d.aud) { try { var ar = await fetch('/api/school/media/lessons/' + id + '/audio.json?v=' + (d.av || d.v)); if (ar.ok) AUD = await ar.json(); } catch (e) {} }
     var fr = document.createElement('canvas'), fx; fr.width = d.w; fr.height = d.h; fx = fr.getContext('2d');   // the current frame, no watermark
     var old = document.createElement('canvas'), ox; old.width = d.w; old.height = d.h; ox = old.getContext('2d');
     function img(name) {
@@ -3488,7 +3488,7 @@
   async function vPlay(id, sn) {
     view.innerHTML = '<div class="empty" style="margin-top:30px">Loading…</div>';
     var d = ((await lessonsIndex()).decks || []).filter(function (x) { return x.id === id; })[0];
-    var A = null; try { var r = await fetch('/api/school/media/lessons/' + id + '/audio.json?v=' + (d ? d.v : '')); if (r.status === 403) A = 403; else if (r.ok) A = await r.json(); } catch (e) {}
+    var A = null; try { var r = await fetch('/api/school/media/lessons/' + id + '/audio.json?v=' + (d ? d.av || d.v : '')); if (r.status === 403) A = 403; else if (r.ok) A = await r.json(); } catch (e) {}
     if (A === 403) { view.innerHTML = '<div class="empty" style="margin-top:30px">This audio is for IF Academy students and teachers. Please sign in with your school account.</div>'; return; }
     if (!d || !A) { view.innerHTML = '<div class="empty" style="margin-top:30px">No audio found for this lesson. <a href="#/">Back</a></div>'; return; }
     var keys = Object.keys(A).filter(function (k) { return k !== '*'; }).map(Number).sort(function (a, b) { return a - b; }), here = +sn || keys[0], seen = {};
