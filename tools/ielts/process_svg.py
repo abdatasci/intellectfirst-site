@@ -310,45 +310,47 @@ DIAGRAMS = {
     ('gum_pack', 'packaging: wrapped on a conveyor belt')]),
 }
 
-def wrap(t, n=24):
+def wrap(t, n=19):
     out, cur = [], ''
     for w in t.split():
         if cur and len(cur) + 1 + len(w) > n: out.append(cur); cur = w
         else: cur = (cur + ' ' + w).strip()
     if cur: out.append(cur)
-    return out[:3]
+    return out[:4]
 
-CW, CH = 210, 190         # one stage cell
-IW, IH = 170, 128          # drawing inside it (scaled from 120 x 90)
+# Director, 11 Dec 2026: "make the diagram better view and quality" — bigger pictures and labels, 4 stages per row,
+# so the words stay readable when the diagram fills the narrow question column (about 700 px wide).
+CW, CH = 270, 300         # one stage cell
+IW, IH = 232, 174          # drawing inside it (scaled from 120 x 90)
 def cell(x, y, n, ic, label):
     s = f'<g transform="translate({x + (CW - IW) / 2:.1f},{y + 6}) scale({IW/120:.4f})">{ICONS[ic]()}</g>'
-    s += f'<circle cx="{x+20}" cy="{y+18}" r="11" fill="{INK}"/>' + T(x + 20, y + 22, str(n), 11, '700', '#FFFFFF')
+    s += f'<circle cx="{x+20}" cy="{y+22}" r="17" fill="{INK}"/>' + T(x + 20, y + 29, str(n), 19, '700', '#FFFFFF')
     for i, ln in enumerate(wrap(label)):
-        s += T(x + CW / 2, y + IH + 24 + i * 16, ln.replace('&', '&amp;'), 13.5, '500')
+        s += T(x + CW / 2, y + IH + 34 + i * 24, ln.replace('&', '&amp;'), 21, '600')
     return s
 def big_arrow(x1, y1, x2, y2):
-    a = math.atan2(y2 - y1, x2 - x1); h = 12
+    a = math.atan2(y2 - y1, x2 - x1); h = 16
     p1 = (x2 - h * math.cos(a - .45), y2 - h * math.sin(a - .45)); p2 = (x2 - h * math.cos(a + .45), y2 - h * math.sin(a + .45))
-    return (f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="{INK}" stroke-width="3" stroke-linecap="round"/>' +
+    return (f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="{INK}" stroke-width="4" stroke-linecap="round"/>' +
             f'<path d="M{p1[0]:.1f} {p1[1]:.1f} L{x2:.1f} {y2:.1f} L{p2[0]:.1f} {p2[1]:.1f} Z" fill="{INK}"/>')
 
 def build(did):
-    d = DIAGRAMS[did]; st = d['steps']; n = len(st); G = 40; pos = []
+    d = DIAGRAMS[did]; st = d['steps']; n = len(st); G = 40; GR = 56; pos = []
     if d['layout'] == 'cycle':
         # a loop: top row left→right, down the right side, bottom row right→left, up the left side
         cols = 4; top = list(range(cols)); rows = 3
         pts = [(c, 0) for c in range(cols)] + [(cols - 1, 1)] + [(c, 2) for c in range(cols - 1, -1, -1)] + [(0, 1)]
         pts = pts[:n] if n <= len(pts) else pts
-        W, H = cols * (CW + G) - G + 40, rows * (CH + G) - G + 40
-        for (c, r) in pts: pos.append((20 + c * (CW + G), 20 + r * (CH + G)))
+        W, H = cols * (CW + G) - G + 40, rows * (CH + GR) - GR + 40
+        for (c, r) in pts: pos.append((20 + c * (CW + G), 20 + r * (CH + GR)))
     else:
-        cols = 4 if (n <= 8 or d['layout'] == 'snake4') else 5
+        cols = 4
         rows = math.ceil(n / cols)
-        W, H = cols * (CW + G) - G + 40, rows * (CH + G) - G + 40
+        W, H = cols * (CW + G) - G + 40, rows * (CH + GR) - GR + 40
         for i in range(n):
             r, c = divmod(i, cols)
             if r % 2: c = cols - 1 - c          # snake: right to left on every second row
-            pos.append((20 + c * (CW + G), 20 + r * (CH + G)))
+            pos.append((20 + c * (CW + G), 20 + r * (CH + GR)))
     body = f'<rect width="{W}" height="{H}" fill="{PAPER}"/>'   # the title is on the page or slide above the picture
     for i, (ic, lab) in enumerate(st):
         x, y = pos[i]; body += cell(x, y, i + 1, ic, lab)
@@ -361,11 +363,12 @@ def build(did):
             body += big_arrow(cx1 + d1 * (CW / 2 - 4), cy1, cx2 - d1 * (CW / 2 - 4), cy2)
         else:                 # down or up between rows
             d1 = 1 if y2 > y1 else -1
-            body += big_arrow(cx1, cy1 + d1 * (CH / 2 + 4) + (14 if d1 > 0 else -2), cx2, cy2 - d1 * (CH / 2 - 4) + (0 if d1 > 0 else 22))
+            # in the gap between the rows, clear of the labels
+            body += (big_arrow(cx1, y1 + CH - 2, cx2, y2 + 10) if d1 > 0 else big_arrow(cx1, y1 + 10, cx2, y2 + CH - 2))
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="{d["title"]}">{body}</svg>'
 
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
-    for did in DIAGRAMS:
+    for did in [k for k in DIAGRAMS if k.startswith('T1-')] if 'web' in sys.argv else DIAGRAMS:
         out = f'{OUT}/{did}.svg' if did.startswith('T1-') else f'tools/ielts/out/{did}.svg'
         os.makedirs(os.path.dirname(out), exist_ok=True); open(out, 'w').write(build(did)); print('wrote', out)
