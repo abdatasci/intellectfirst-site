@@ -11,7 +11,7 @@
   async function load(fresh) { if (!LIB || fresh) LIB = await M().api('library'); return LIB; }
   function cover(b) {
     var e = M().esc;
-    return '<div class="bkcover"><span class="bkc-k">Intellect First Academy</span><b>' + e(b.title) + '</b><span class="bkc-l">' + e(b.level) + '<br><i>CEFR ' + e(b.cefr) + '</i></span>' + (b.sub ? '<span class="bkc-s">' + e(b.sub) + '</span>' : '') + '</div>';
+    return '<div class="bkcover"><span class="bkc-k">Intellect First Academy</span><b>' + e(b.title) + '</b><span class="bkc-l">' + e(b.level) + (b.cefr ? '<br><i>CEFR ' + e(b.cefr) + '</i>' : '') + '</span>' + (b.sub ? '<span class="bkc-s">' + e(b.sub) + '</span>' : '') + '</div>';
   }
   function pairs(books) { var by = {}, out = []; books.forEach(function (b) { var p = by[b.pair]; if (!p) { p = by[b.pair] = { key: b.pair, s: null, t: null, any: b }; out.push(p); } p[b.ed] = b; }); return out; }
 
@@ -39,7 +39,7 @@
         return '<h3 class="bkfam">' + e(f) + '</h3><div class="bkgrid">' + list.filter(function (p) { return p.any.fam === f; }).map(function (p) {
           var b = p.any, s = p.s, t = p.t, deck = (s || t).deck, to = s ? L.classes.filter(function (c) { return c.library.indexOf(s.id) >= 0; }) : [];
           var read = function (x, label, cls) { return x ? (x.ready ? '<a class="btn ' + cls + 'sm" href="#/books/read/' + x.id + '">' + label + '</a>' : '<span class="btn ghost sm off" title="The PDF is not in the library yet">' + label + ' · soon</span>') : ''; };
-          return '<article class="bkcard">' + cover(b) + '<div class="bkinfo"><h4>' + e(b.title) + '</h4><p class="small">' + e(b.level) + ' · ' + e(b.cefr) + (b.sub ? ' · ' + e(b.sub) : '') + ((s || t).pages ? ' · ' + (s || t).pages + ' pages' : '') + '</p>' +
+          return '<article class="bkcard">' + cover(b) + '<div class="bkinfo"><h4>' + e(b.title) + '</h4><p class="small">' + e(b.level) + (b.cefr ? ' · ' + e(b.cefr) : '') + (b.sub ? ' · ' + e(b.sub) : '') + ((s || t).pages ? ' · ' + (s || t).pages + ' pages' : '') + '</p>' +
             '<div class="bkbtns">' + read(s, '📖 Student’s book', '') + (L.staff ? read(t, '🎓 Teacher’s book', 'ghost ') : '') +
             (deck ? '<a class="btn ghost sm" href="#/classroom/' + e(deck) + '">🖥 Slides: ' + e(me.bname(deck)) + '</a>' : (L.staff ? '<span class="small bknod">Slides: not made yet</span>' : '')) +
             (L.staff && s ? '<button class="btn gold sm" data-assign="' + s.id + '">Assign to a class</button>' : '') + '</div>' +
@@ -62,7 +62,7 @@
   function assign(id, done) {
     var me = M(), e = me.esc, L = LIB, b = L.books.filter(function (x) { return x.id === id; })[0]; if (!b) return;
     if (!L.classes.length) { me.modal('<h2>Assign “' + e(b.title) + '”</h2><p class="sub">You have no classes yet. The administrator adds your groups and individual students in IF Admin.</p>'); return; }
-    me.modal('<h2>Assign “' + e(b.title) + ' · ' + e(b.cefr) + '”</h2><p class="sub">Tick the groups and individual students who use this book. They can read it in IF Online Classroom straight away.</p>' +
+    me.modal('<h2>Assign “' + e(b.title) + (b.cefr ? ' · ' + e(b.cefr) : '') + '”</h2><p class="sub">Tick the groups and individual students who use this book. They can read it in IF Online Classroom straight away.</p>' +
       '<div class="bkcls">' + L.classes.map(function (c) { return '<label><input type="checkbox" value="' + e(c.id) + '"' + (c.library.indexOf(id) >= 0 ? ' checked' : '') + '> <span>' + e(c.label) + '</span>' + (c.library.length ? '<small>' + c.library.length + ' book' + (c.library.length === 1 ? '' : 's') + '</small>' : '') + '</label>'; }).join('') + '</div>' +
       (b.deck ? '<label class="bkdeck"><input type="checkbox" id="bkdk" checked> Also use the slides “' + e(me.bname(b.deck)) + '” for these classes</label>' : '<p class="small" style="margin-top:10px">This book has no slides yet; the class keeps its present slides.</p>') +
       '<div class="row" style="gap:8px;margin-top:16px"><button class="btn" id="bksave">Save</button><button class="btn ghost" id="bkcancel">Cancel</button></div>');
@@ -119,7 +119,7 @@
     var b = L.books.filter(function (x) { return x.id === id; })[0];
     if (!b) { me.view.innerHTML = '<div class="empty" style="margin-top:30px">This book is not in your library. <a href="#/books">Back to the library</a></div>'; return; }
     if (!b.ready) { me.view.innerHTML = '<div class="empty" style="margin-top:30px">The PDF of this book is not in the library yet. <a href="#/books">Back to the library</a></div>'; return; }
-    me.view.innerHTML = '<div class="bkread"><div class="bkrbar"><a class="btn ghost sm" href="#/books">← Library</a><b class="bkrt">' + e(b.title) + ' · ' + e(b.cefr) + (b.ed === 't' ? ' · Teacher’s book' : '') + '</b>' +
+    me.view.innerHTML = '<div class="bkread"><div class="bkrbar"><a class="btn ghost sm" href="#/books">← Library</a><b class="bkrt">' + e(b.title) + (b.cefr ? ' · ' + e(b.cefr) : '') + (b.ed === 't' ? ' · Teacher’s book' : '') + '</b>' +
       '<span class="bkrnav"><button class="btn ghost sm" id="bkzo" aria-label="Smaller">−</button><button class="btn ghost sm" id="bkzi" aria-label="Bigger">+</button><label class="small">Page <input id="bkpg" type="number" min="1" value="1" class="inp sm" style="width:74px"> / <span id="bkpn">…</span></label>' +
       (L.download ? '<button class="btn sm" id="bkdown">⬇ Download</button>' : '') + (b.deck ? '<a class="btn ghost sm" href="#/classroom/' + e(b.deck) + '">🖥 Slides</a>' : '') + '</span></div>' +
       '<div class="bkpages" id="bkpages"><p class="small" style="padding:30px"><span class="spin"></span> Opening the book…</p></div></div>';
