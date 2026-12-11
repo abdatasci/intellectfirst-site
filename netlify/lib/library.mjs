@@ -17,7 +17,8 @@ const fail = (status, error) => json({ error }, status);
 const isStaff = p => p?.role === 'teacher' || p?.role === 'admin';
 
 /** Student's-book ids a non-staff reader may open: the books assigned to their classes. */
-const assigned = classes => [...new Set(classes.flatMap(c => Array.isArray(c.library) ? c.library : []))].filter(id => BY[id] && BY[id].ed === 's');
+// (director, 11 Dec 2026) the book chosen for a class in the Classroom (deckBook) brings its student's book too
+const assigned = classes => [...new Set(classes.flatMap(c => (Array.isArray(c.library) ? c.library : []).concat(c.deckBook ? catalog.books.filter(b => b.deck === c.deckBook && b.ed === 's').map(b => b.id) : [])))].filter(id => BY[id] && BY[id].ed === 's');
 
 /**
  * @param ctx { path, method, req, url, profile, S, doc, save, myClasses }
