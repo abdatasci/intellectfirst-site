@@ -238,6 +238,24 @@ export default async (req) => {
   }
   // writing that is late, too short, or could not be marked (no full access, daily limit, AI error) is still kept:
   // saved unmarked with the minutes it was late, so the student and the teacher always have it (27 Nov 2026)
+  // Drafts kept on the server too (director, 11 Dec 2026: "save students' writing automatically when they accidentally leave
+  // the app or page"): one small JSON per person, { [key]: { text, secs, at } } for practice tasks and { mock: {...} } for an
+  // open Writing test. The page also keeps them on the device; the newer copy wins when a task is opened again.
+  if (path === 'drafts' && method === 'GET') return json({ drafts: (await store().get(`drafts/${uid}`, { type: 'json' })) || {} });
+  if (path === 'draft' && method === 'POST') {
+    const b = await req.json().catch(() => ({}));
+    const key = String(b.key || '');
+    if (!/^(T[12]-\d{2}|mock)$/.test(key)) return fail(400, 'key');
+    const all = (await store().get(`drafts/${uid}`, { type: 'json' })) || {};
+    if (b.clear) delete all[key];
+    else if (key === 'mock') { const m = b.mock; if (!m || typeof m !== 'object') return fail(400, 'mock'); const sj = JSON.stringify(m); if (sj.length > 60000) return fail(400, 'big'); all.mock = JSON.parse(sj); all.mock.at = Date.now(); }
+    else all[key] = { text: String(b.text || '').slice(0, 12000), secs: Math.max(0, Number(b.secs) || 0), at: Date.now() };
+    // keep the 30 most recent practice drafts
+    const ks = Object.keys(all).filter(k => k !== 'mock').sort((x, y) => (all[y].at || 0) - (all[x].at || 0));
+    ks.slice(30).forEach(k => delete all[k]);
+    await store().setJSON(`drafts/${uid}`, all);
+    return json({ ok: true });
+  }
   if (path === 'keep' && method === 'POST') {
     const body = await req.json().catch(() => ({}));
     const task = TASKS.get(body.taskId);
