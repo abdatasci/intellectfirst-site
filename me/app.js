@@ -1237,9 +1237,18 @@
        already taught ticked, for the teacher and the students alike; the whole library stays one search away. */
     var idx = await lessonsIndex(), byBook = {};
     /* Director, 11 Dec 2026: the IF coursebook (PDF, re-designed) paired with the class's slides opens from the class card too */
-    var libBooks = []; try { libBooks = ((await api('library')).books || []).filter(function (b) { return b.ed === 's' && b.deck; }); } catch (e) {}
+    var libAll = []; try { libAll = (await api('library')).books || []; } catch (e) {}
+    var libBooks = libAll.filter(function (b) { return b.ed === 's' && b.deck; });
     var cbFor = function (deck) { return libBooks.filter(function (b) { return b.deck === deck; })[0]; };
     idx.decks.forEach(function (d) { (byBook[d.book] = byBook[d.book] || []).push(d); });
+    /* Director, 11 Dec 2026: IELTS students see the four skills modules (M1–M4) and Cambridge Vocabulary for IELTS (V1–V25)
+       first, then the speaking toolkit; the IF IELTS course book speaking lessons (S, Linguahouse) only when an IF IELTS
+       course book is assigned to their class in the IF Library. Staff see everything in the same order. */
+    if (byBook['b-ielts']) {
+      var lhOn = staff() || libAll.some(function (b) { return b.fam === 'IELTS' && b.ed === 's'; }), rank = { M: 0, V: 1, T: 2, S: 3 };
+      byBook['b-ielts'] = byBook['b-ielts'].filter(function (d) { return lhOn || !/^S\d/.test(d.unit); })
+        .sort(function (a, b) { var x = rank[a.unit[0]], y = rank[b.unit[0]]; x = x == null ? 9 : x; y = y == null ? 9 : y; return x - y || (parseInt(a.unit.slice(1), 10) || 0) - (parseInt(b.unit.slice(1), 10) || 0); });
+    }
     var bname = function (b) { var bk = bookOf(b); return bk ? bk.title.replace(/\s*\(.*\)$/, '') : b; };
     var mineBooks = staff() ? [] : studentBooks();
     /* Director, 4 Dec 2026: the teacher chooses the class's book; students see that book (young learners keep the IF course in
@@ -1309,7 +1318,7 @@
       if (!book) { out.innerHTML = '<div class="empty" style="margin-top:14px">Your course book appears here once your course or class is set. Ask your teacher.</div>'; return; }
       var t = q.value.trim().toLowerCase();
       if (t) {
-        var ws = t.split(/\s+/), hit = idx.decks.filter(function (d) { if (!staff() && ids.indexOf(d.book) < 0) return false; var hay = (bname(d.book) + ' ' + d.unit + ' ' + d.title).toLowerCase(); return ws.every(function (w) { return hay.indexOf(w) >= 0; }); }).slice(0, 80);
+        var ws = t.split(/\s+/), hit = idx.decks.filter(function (d) { if (!staff() && ids.indexOf(d.book) < 0) return false; if (d.book === 'b-ielts' && byBook['b-ielts'].indexOf(d) < 0) return false; var hay = (bname(d.book) + ' ' + d.unit + ' ' + d.title).toLowerCase(); return ws.every(function (w) { return hay.indexOf(w) >= 0; }); }).slice(0, 80);
         out.innerHTML = '<p class="small" style="margin:14px 0 8px">' + hit.length + (hit.length === 80 ? '+' : '') + ' lessons found</p>' + (hit.length ? '<div class="decks">' + hit.map(function (d) { return deckHTML(d, bname(d.book)); }).join('') + '</div>' : '<div class="empty">Nothing found for “' + esc(q.value) + '”.</div>');
         return tilt();
       }
