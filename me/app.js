@@ -1224,6 +1224,9 @@
     /* Director, 2 Dec 2026: each class (or individual student) has its own book pinned at the top, with the lessons
        already taught ticked, for the teacher and the students alike; the whole library stays one search away. */
     var idx = await lessonsIndex(), byBook = {};
+    /* Director, 11 Dec 2026: the IF coursebook (PDF, re-designed) paired with the class's slides opens from the class card too */
+    var libBooks = []; try { libBooks = ((await api('library')).books || []).filter(function (b) { return b.ed === 's' && b.deck; }); } catch (e) {}
+    var cbFor = function (deck) { return libBooks.filter(function (b) { return b.deck === deck; })[0]; };
     idx.decks.forEach(function (d) { (byBook[d.book] = byBook[d.book] || []).push(d); });
     var bname = function (b) { var bk = bookOf(b); return bk ? bk.title.replace(/\s*\(.*\)$/, '') : b; };
     var mineBooks = staff() ? [] : studentBooks();
@@ -1266,6 +1269,7 @@
         '<div class="pin-b"><div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:10px">' +
         (staff() && cont ? '<a class="btn sm" href="#/present/' + esc(cont.id) + '/' + esc(p.c.id) + '">Continue: ' + esc(cont.unit) + ' ' + esc(cont.title) + ' · slide ' + lp + '</a>' : '') +
         (next ? '<a class="btn ' + (staff() && cont ? 'ghost ' : '') + 'sm" href="#/present/' + esc(next.id) + '/' + esc(p.c.id) + '">' + (staff() ? 'Present next: ' : 'Next: ') + esc(next.unit) + ' ' + esc(next.title) + '</a>' : '') +
+        (p.book && cbFor(p.book) ? (cbFor(p.book).ready ? '<a class="btn gold sm" href="#/books/read/' + esc(cbFor(p.book).id) + '">📖 ' + (staff() ? 'Student’s book' : 'Open my coursebook') + '</a>' : '<span class="btn ghost sm off" title="The PDF is not uploaded yet">📖 Coursebook coming soon</span>') : '') +
         '<a class="btn ' + (next ? 'ghost ' : '') + 'sm" href="#/room/' + esc(p.c.id) + '">▶ ' + 'Join online lesson' + '</a>' +
         (staff() ? '<button class="btn ghost sm" data-copy="' + esc(location.origin + '/me/#/room/' + p.c.id) + '">🔗 Student link</button>' + bookPick(p.c, p.book) : '') + '</div>' +
         (p.list.length ? '<div class="decks">' + p.list.map(function (d) { var t = p.taught[d.id]; return '<a class="deck' + (t ? ' done' : '') + '" href="#/present/' + d.id + '/' + esc(p.c.id) + '"><b>' + (t ? '✓' : esc(d.unit)) + '</b><span>' + (t ? esc(d.unit) + ' · ' : '') + esc(d.title) + '</span><small>' + (t === 'earlier' ? 'Done earlier' : t ? 'Done ' + esc(t.slice(8) + '.' + t.slice(5, 7)) : d.slides + ' slides') + '</small></a>'; }).join('') + '</div>' : '<div class="empty">Open any lesson from the library while teaching this class and its book is pinned here.</div>') +
