@@ -774,3 +774,9 @@ header.top .nav a,header.top .nav summary{white-space:nowrap}
 @media print{.bkread{display:none}}
 /* online lesson: the student's browser may need one tap before it may play the teacher's audio */
 .paud-tap{position:absolute;left:50%;top:calc(100% + 8px);transform:translateX(-50%);white-space:nowrap;background:#C8A55B!important;color:#0B1930!important;font-size:16px!important;font-weight:800;padding:10px 16px!important;border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+/* director's classroom (11 Dec 2026): three tabs, and All / Online / Offline chips */
+.seg3d.seg3{max-width:760px}
+#cfmode .chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-weight:700;font-size:15px;cursor:pointer;color:var(--navy-2,#203650)}
+#cfmode .chip small{opacity:.6;margin-left:3px}
+#cfmode .chip.on{background:var(--navy,#0B1930);border-color:var(--navy,#0B1930);color:#fff}
+@media (max-width:560px){.seg3d.seg3 button{padding:12px 8px;font-size:15px}}

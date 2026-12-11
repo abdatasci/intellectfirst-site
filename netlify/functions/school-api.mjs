@@ -1416,7 +1416,10 @@ export default async (req) => {
       const video = jaasToken({ room: c.meet, name: profile.name, email: profile.email, id: user.id, moderator: staffNow });
       return json({ class: { id: c.id, label: c.label, bookId: c.bookId || '', meet: c.meet, deckBook: c.deckBook || '', lastDeck: c.lastDeck || '', pos: c.pos || {}, online: !!c.online }, channel: ch, token, video, teacher: staffNow });
     }
-    return json({ classes: mine.map(c => ({ id: c.id, label: c.label, schedule: c.schedule || '', room: c.room || '', bookId: c.bookId || '', teacherId: c.teacherId || '', meet: c.meet, deckBook: c.deckBook || '', lastDeck: c.lastDeck || '', taught: c.taught || {}, pos: c.pos || {} })) });
+    // online: the class is taught online (the room's "Online class" box); mine: the signed-in teacher teaches it (the director's own
+    // classes on his "My classes" tab, director 11 Dec 2026)
+    const myT = profile.teacherId || (profile.role === 'admin' ? DIRECTOR_ID : '');
+    return json({ classes: mine.map(c => ({ id: c.id, label: c.label, schedule: c.schedule || '', room: c.room || '', bookId: c.bookId || '', teacherId: c.teacherId || '', meet: c.meet, deckBook: c.deckBook || '', lastDeck: c.lastDeck || '', taught: c.taught || {}, pos: c.pos || {}, online: !!c.online, mine: !!myT && c.teacherId === myT })) });
   }
 
   /* ---- export (admin: everything; teachers: their own classes) ---- */

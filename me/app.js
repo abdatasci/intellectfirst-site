@@ -1244,10 +1244,16 @@
     /* Director, 3 Dec 2026: "the page loads and scrolls me back to the top … a dropdown menu would be better". Two views
        (classes, library) switched in place; the library is picked from two dropdowns and redrawn without a page load. */
     var seg = (tab && tab !== 'classes') || lsGet('ifc:seg') === 'lib' ? 'lib' : 'cls';
-    h += '<div class="seg3d" id="seg"><button type="button" data-seg="cls" class="' + (seg === 'cls' ? 'on' : '') + '">' + (staff() ? 'Your classes' : 'Your course') + ' <small>' + cl.length + '</small></button><button type="button" data-seg="lib" class="' + (seg === 'lib' ? 'on' : '') + '">' + (staff() ? 'Library' : 'My course book') + ' <small>' + (staff() ? idx.decks.length : '') + '</small></button></div>';
+    /* Director, 11 Dec 2026: the director's page has My classes (the ones he teaches), All IF classes (Online / Offline) and the Library */
+    var dirView = role() === 'admin', mineN = pinned.filter(function (p) { return p.c.mine; }).length;
+    var cf = dirView ? (lsGet('ifc:cf') || (mineN ? 'mine' : 'all')) : 'all';
+    if (dirView) h += '<div class="seg3d seg3" id="seg"><button type="button" data-seg="cls" data-cf="mine" class="' + (seg === 'cls' && cf === 'mine' ? 'on' : '') + '">My classes <small>' + mineN + '</small></button><button type="button" data-seg="cls" data-cf="all" class="' + (seg === 'cls' && cf !== 'mine' ? 'on' : '') + '">All IF classes <small>' + cl.length + '</small></button><button type="button" data-seg="lib" class="' + (seg === 'lib' ? 'on' : '') + '">Library <small>' + idx.decks.length + '</small></button></div>';
+    else h += '<div class="seg3d" id="seg"><button type="button" data-seg="cls" class="' + (seg === 'cls' ? 'on' : '') + '">' + (staff() ? 'Your classes' : 'Your course') + ' <small>' + cl.length + '</small></button><button type="button" data-seg="lib" class="' + (seg === 'lib' ? 'on' : '') + '">' + (staff() ? 'Library' : 'My course book') + ' <small>' + (staff() ? idx.decks.length : '') + '</small></button></div>';
     h += '<div class="row" style="margin:12px 0 0"><a class="btn gold sm" href="#/books">📚 ' + (staff() ? 'IF Library: coursebooks (PDF) to read and assign' : 'My coursebooks (PDF)') + '</a></div>';
     h += '<div id="segcls"' + (seg === 'cls' ? '' : ' hidden') + '>';
-    h += '<h3 style="margin:24px 0 4px">' + (staff() ? 'Your classes' : 'Your course') + '</h3><p class="small">' + (staff() ? 'Each class shows its own book. Lessons you present to a class are ticked ✓ for you and for the students.' : 'The book your class uses. ✓ = done in class.') + '</p>';
+    var onN = pinned.filter(function (p) { return p.c.online; }).length, mode = lsGet('ifc:mode') || 'all';
+    if (dirView) h += '<div id="cfhead"></div>';
+    else h += '<h3 style="margin:24px 0 4px">' + (staff() ? 'Your classes' : 'Your course') + '</h3><p class="small">' + (staff() ? 'Each class shows its own book. Lessons you present to a class are ticked ✓ for you and for the students.' : 'The book your class uses. ✓ = done in class.') + '</p>';
     h += pinned.length ? '<div class="pins">' + pinned.map(function (p) {
       // the next lesson: the first one not done after the last lesson taught (Orkhan started IELTS with Writing, 5 Dec 2026), else the first not done
       var li = p.list.map(function (d) { return d.id; }).indexOf(p.c.lastDeck), undone = function (d) { return !p.taught[d.id]; };
@@ -1255,7 +1261,7 @@
       // a lesson stopped part-way (director, 5 Dec 2026): carry on from that slide
       var ld = p.list.filter(function (d) { return d.id === p.c.lastDeck; })[0], lp = ld && p.c.pos && +p.c.pos[ld.id], cont = ld && lp > 1 && lp < ld.slides ? ld : null;
       var pct = p.list.length ? Math.round(100 * done / p.list.length) : 0;
-      return '<details class="pin"' + (pinned.length === 1 ? ' open' : '') + '><summary><div class="pin-h"><b>' + esc(p.c.label) + '</b><small>' + esc(p.book ? bname(p.book) : 'No book set yet') + (p.c.schedule ? ' · ' + esc(p.c.schedule) : '') + '</small></div>' +
+      return '<details class="pin" data-mine="' + (p.c.mine ? 1 : 0) + '" data-online="' + (p.c.online ? 1 : 0) + '"' + (pinned.length === 1 ? ' open' : '') + '><summary><div class="pin-h"><b>' + esc(p.c.label) + '</b><small>' + esc(p.book ? bname(p.book) : 'No book set yet') + (p.c.schedule ? ' · ' + esc(p.c.schedule) : '') + '</small></div>' +
         (p.list.length ? '<div class="pin-p"><span>' + done + ' of ' + p.list.length + ' lessons</span><i><u style="width:' + pct + '%"></u></i></div>' : '') + '</summary>' +
         '<div class="pin-b"><div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:10px">' +
         (staff() && cont ? '<a class="btn sm" href="#/present/' + esc(cont.id) + '/' + esc(p.c.id) + '">Continue: ' + esc(cont.unit) + ' ' + esc(cont.title) + ' · slide ' + lp + '</a>' : '') +
@@ -1310,7 +1316,21 @@
       gS.onchange = function () { fillBooks(); drawLib(); };
       $('#libk').onchange = function () { book = this.value; drawLib(); };
       $('#libq').oninput = drawLib;
-      document.querySelectorAll('#seg [data-seg]').forEach(function (b) { b.onclick = function () { var v = b.dataset.seg; lsSet('ifc:seg', v); document.querySelectorAll('#seg [data-seg]').forEach(function (x) { x.classList.toggle('on', x === b); }); $('#segcls').hidden = v !== 'cls'; $('#seglib').hidden = v !== 'lib'; try { history.replaceState(null, '', v === 'lib' ? '#/classroom/' + book : '#/classroom'); } catch (e) {} tilt(); }; });
+      var applyCf = function () {
+        if (!dirView) return;
+        var head = $('#cfhead'); if (!head) return;
+        var offN = pinned.length - onN, show = function (el) { var m = el.dataset.mine === '1', o = el.dataset.online === '1'; return cf === 'mine' ? m : mode === 'online' ? o : mode === 'offline' ? !o : true; };
+        head.innerHTML = cf === 'mine'
+          ? '<h3 style="margin:24px 0 4px">My classes</h3><p class="small">The classes and individual students you teach yourself. Lessons you present are ticked ✓ for you and for the students.</p>'
+          : '<h3 style="margin:24px 0 4px">All IF classes</h3><p class="small">Every class at IF Academy. Online = the class has 💻 Online class switched on in its room.</p>' +
+            '<div class="chips" id="cfmode">' + [['all', 'All', pinned.length], ['online', '💻 Online', onN], ['offline', '🏫 Offline', offN]].map(function (x) { return '<button type="button" class="chip' + (mode === x[0] ? ' on' : '') + '" data-mode="' + x[0] + '">' + x[1] + ' <small>' + x[2] + '</small></button>'; }).join('') + '</div>';
+        var shown = 0; document.querySelectorAll('#segcls .pin').forEach(function (el) { var v = show(el); el.hidden = !v; if (v) shown++; });
+        var em = $('#cfempty'); if (!em) { em = document.createElement('div'); em.id = 'cfempty'; em.className = 'empty'; var pins = $('#segcls .pins'); if (pins) pins.after(em); }
+        em.hidden = !!shown; em.textContent = cf === 'mine' ? 'No classes are set to you as their teacher yet. In Admin → Classes, set Teacher to Abdoulie.' : mode === 'online' ? 'No class is marked online yet. Open a class room and tick 💻 Online class.' : 'No classes here.';
+        var cm = $('#cfmode'); if (cm) cm.onclick = function (e) { var b = e.target.closest('[data-mode]'); if (!b) return; mode = b.dataset.mode; lsSet('ifc:mode', mode); applyCf(); };
+      };
+      applyCf();
+      document.querySelectorAll('#seg [data-seg]').forEach(function (b) { b.onclick = function () { var v = b.dataset.seg; lsSet('ifc:seg', v); if (b.dataset.cf) { cf = b.dataset.cf; lsSet('ifc:cf', cf); applyCf(); } document.querySelectorAll('#seg [data-seg]').forEach(function (x) { x.classList.toggle('on', x === b); }); $('#segcls').hidden = v !== 'cls'; $('#seglib').hidden = v !== 'lib'; try { history.replaceState(null, '', v === 'lib' ? '#/classroom/' + book : '#/classroom'); } catch (e) {} tilt(); }; });
       tilt();
     }, 0);
     if (staff()) h += '<h3 style="margin:30px 0 6px">📋 Online lesson records</h3><p class="small">Who joined each online lesson and for how long (counted while the lesson room is open).</p><div class="row" style="gap:8px;margin:8px 0"><input type="month" class="inp sm" id="orm" value="' + new Date(Date.now() + 5 * 3600e3).toISOString().slice(0, 7) + '" style="max-width:180px"></div><div id="orl"><span class="spin"></span></div>';
