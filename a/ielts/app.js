@@ -41,6 +41,20 @@
     if (!res.ok) { var err = new Error(data.error || ('HTTP ' + res.status)); err.code = data.error; err.status = res.status; err.data = data; throw err; }
     return data;
   }
+  /* Director, 11 Dec 2026: writing is saved automatically, on the device and on the server, so nothing is lost when a
+     student leaves the page or the Telegram app by accident. sendDraft uses keepalive so it still arrives while the page closes. */
+  var DRAFT_T = {};
+  function sendDraft(key, body, now) {
+    clearTimeout(DRAFT_T[key]);
+    var go = function () { try { fetch('/api/ielts/draft', { method: 'POST', credentials: 'same-origin', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ key: key }, body)) }).catch(function () {}); } catch (e) {} };
+    if (now) go(); else DRAFT_T[key] = setTimeout(go, 4000);
+  }
+  var SERVER_DRAFTS = null;
+  async function serverDrafts() { if (!SERVER_DRAFTS) { try { SERVER_DRAFTS = (await api('drafts')).drafts || {}; } catch (e) { SERVER_DRAFTS = {}; } } return SERVER_DRAFTS; }
+  var onLeave = [];
+  function leaving() { onLeave.forEach(function (f) { try { f(); } catch (e) {} }); }
+  window.addEventListener('pagehide', leaving);
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') leaving(); });
   async function loadBank() { if (!BANK) BANK = await (await fetch('data/writing.json?v=20261211')).json(); return BANK; }
   async function loadMe() {
     try { USER = await ID.getUser(); } catch (e) { USER = null; }
@@ -403,6 +417,42 @@
     try { return (await api('keep', { method: 'POST', body: Object.assign({ taskId: taskId, text: text }, extra || {}) })).attempt; } catch (e) { return null; }
   }
   function lateNote(a) { return a && a.late ? ' <span class="badge" style="background:#fbe3d6;color:#8a3b12">Late ' + a.late + ' min</span>' : ''; }
+  /* Language bank (director, 11 Dec 2026): in Skill Practice every Task 1 chart, map or process and every Task 2 essay has its
+     own language bank, one tap away beside the task. Tapping a phrase puts it into the answer at the cursor. Not shown in tests. */
+  var KLANG = {
+    line: [['Trends', ['rose steadily', 'increased sharply', 'fell gradually', 'declined dramatically', 'fluctuated', 'remained stable', 'levelled off']], ['Points', ['peaked at', 'reached a low of', 'stood at', 'overtook', 'a gradual rise in', 'a sharp fall in']]],
+    bar: [['Comparing', ['the highest', 'the lowest', 'compared with', 'twice as many as', 'slightly more than', 'by far the largest']], ['Change between years', ['rose from … to …', 'fell by …', 'remained the same', 'more than doubled']]],
+    pie: [['Proportions', ['accounted for', 'made up', 'the largest share', 'a quarter', 'nearly half', 'just under a third', 'the smallest proportion']], ['Comparing charts', ['rose from …% to …%', 'halved', 'remained unchanged', 'in contrast']]],
+    table: [['Comparing figures', ['the highest figure', 'the lowest figure', 'compared with', 'respectively', 'whereas', 'in contrast']], ['Change', ['rose from … to …', 'fell to', 'remained stable', 'nearly doubled']]],
+    process: [['Sequence', ['First,', 'Next,', 'After that,', 'Once …,', 'At the following stage,', 'Finally,']], ['Passive verbs', ['is collected', 'is transported to', 'is heated', 'is then', 'is packed', 'is distributed']]],
+    map: [['Changes', ['was demolished', 'was replaced by', 'was converted into', 'was extended', 'to make way for', 'remained unchanged']], ['Location', ['to the north of', 'in the south-east corner', 'next to', 'opposite', 'along the river']]]
+  };
+  var ELANG = {
+    opinion: [['Your opinion', ['I strongly believe that', 'In my view,', 'I partly agree with this view because', 'I disagree that']]],
+    discussion: [['Both views', ['Some people argue that', 'Those who disagree believe that', 'On the one hand,', 'On the other hand,', 'In my opinion,']]],
+    advantages: [['Advantages and disadvantages', ['One major advantage is that', 'Another benefit is', 'A significant drawback is', 'However, the disadvantages']]],
+    problem_solution: [['Causes and solutions', ['One of the main causes is', 'This is largely because', 'One effective solution would be to', 'Governments could']]],
+    two_part: [['Answering both questions', ['There are several reasons for this.', 'Firstly,', 'In answer to the second question,', 'One way to address this is']]]
+  };
+  var LINKERS = ['Furthermore,', 'However,', 'For example,', 'As a result,', 'In addition,', 'Nevertheless,', 'In conclusion,'];
+  function langBank(t) {
+    var p = partOf(t.id), L = t.lang || {}, chips = function (a, cls) { return '<div class="lb-chips">' + a.map(function (x) { return '<button type="button" class="lb-chip' + (cls ? ' ' + cls : '') + '" data-ins="' + esc(x) + '">' + esc(x) + '</button>'; }).join('') + '</div>'; };
+    var sec = function (h, inner) { return '<div class="lb-sec"><h4>' + h + '</h4>' + inner + '</div>'; };
+    var h = '<p class="lb-tip">Tap a word or sentence to add it to your answer.</p>';
+    if (p === 1) {
+      if (L.open) h += sec('1 · Introduction <small>paraphrase the question</small>', chips([L.open], 'lb-sent'));
+      if (L.overview) h += sec('2 · Overview <small>the main trends, no numbers</small>', chips([L.overview, 'Overall, it is clear that', 'In general,'], 'lb-sent'));
+      if (L.words) h += sec('Words for this ' + (KIND[t.kind] || 'task').toLowerCase(), chips(L.words));
+      (KLANG[t.kind] || []).forEach(function (g) { h += sec(g[0], chips(g[1])); });
+      if (L.sentences) h += sec('3 · Details <small>model sentences with the numbers</small>', chips(L.sentences, 'lb-sent'));
+    } else {
+      if (L.words || t.phrases) h += sec('Topic vocabulary', chips((L.words || []).concat(t.phrases || []).filter(function (x, i, all) { var k = x.toLowerCase().replace(/^(a|an|the) /, ''); return all.findIndex(function (y) { return y.toLowerCase().replace(/^(a|an|the) /, '') === k; }) === i; })));
+      if (L.starters) h += sec('Sentence starters for this essay', chips(L.starters, 'lb-sent'));
+      (ELANG[t.kind] || []).forEach(function (g) { h += sec(g[0], chips(g[1], 'lb-sent')); });
+      h += sec('Linking words', chips(LINKERS));
+    }
+    return h;
+  }
   function qPanel(t) {
     var p = partOf(t.id), extra = '';
     if (p === 1) extra = IELTSChart(t);
@@ -428,9 +478,9 @@
     var p = partOf(id), min = p === 1 ? 150 : 250, key = 'ielts.draft.' + id;
     var draft = lsGet(key) || { text: '', secs: 0 };
     view.innerHTML = '<div style="margin-top:18px" class="row"><a class="btn ghost sm" href="#/writing/' + (p === 1 ? 'task1' : 'task2') + '">← All tasks</a></div>' +
-      '<div class="ws"><aside class="qbox">' + qPanel(t) + '</aside><div><div class="editor"><div class="ed-top"><span class="wc"><strong data-wc>0</strong> words · aim for ' + min + '+</span><span class="timer" data-tm>00:00</span></div>' +
+      '<div class="ws"><aside class="qbox"><div class="lb-tabs" role="tablist"><button type="button" class="on" data-lbt="q">📝 Task</button><button type="button" data-lbt="lb">💬 Language bank</button></div><div data-lbp="q">' + qPanel(t) + '</div><div data-lbp="lb" class="lbank" hidden>' + langBank(t) + '</div></aside><div><div class="editor"><div class="ed-top"><span class="wc"><strong data-wc>0</strong> words · aim for ' + min + '+</span><span class="timer" data-tm>00:00</span></div>' +
       '<textarea class="essay" id="essay" spellcheck="false" autocapitalize="sentences" placeholder="Start writing here…">' + esc(draft.text) + '</textarea>' +
-      '<div class="ed-foot"><button class="btn" id="sub">Submit for full marking</button><span class="note">Spell-check is off, as in the real exam. Your draft is saved on this device.</span></div></div>' + liveBox(p) + '</div></div>';
+      '<div class="ed-foot"><button class="btn" id="sub">Submit for full marking</button><span class="note">Spell-check is off, as in the real exam. <b>Your writing is saved automatically</b>, even if you leave the page.</span></div></div>' + liveBox(p) + '</div></div>';
     var ta = $('#essay'), secs = draft.secs || 0, started = Date.now() - secs * 1000;
     var live = makeLive(view.querySelector('.live'), id, function () { return ta.value; }, function () { return true; });
     function wc() { var n = words(ta.value); view.querySelector('[data-wc]').textContent = n; }
@@ -438,9 +488,23 @@
       secs = Math.floor((Date.now() - started) / 1000);
       view.querySelector('[data-tm]').textContent = String(Math.floor(secs / 60)).padStart(2, '0') + ':' + String(secs % 60).padStart(2, '0');
     }, 1000);
-    var saveT = null;
-    ta.addEventListener('input', function () { wc(); live.poke(); clearTimeout(saveT); saveT = setTimeout(function () { lsSet(key, { text: ta.value, secs: secs }); }, 600); });
-    stopFns.push(function () { clearInterval(tick); live.stop(); if (ta.value.trim()) lsSet(key, { text: ta.value, secs: secs }); });
+    view.querySelectorAll('[data-lbt]').forEach(function (b) { b.onclick = function () { var k = b.dataset.lbt; lsSet('ielts.lbt', k); view.querySelectorAll('[data-lbt]').forEach(function (x) { x.classList.toggle('on', x === b); }); view.querySelectorAll('[data-lbp]').forEach(function (x) { x.hidden = x.dataset.lbp !== k; }); }; });
+    if (lsGet('ielts.lbt') === 'lb') { var lbb = view.querySelector('[data-lbt="lb"]'); if (lbb) lbb.click(); }
+    view.querySelectorAll('[data-ins]').forEach(function (b) { b.onclick = function () {
+      var x = b.dataset.ins, a = ta.selectionStart != null ? ta.selectionStart : ta.value.length, z = ta.selectionEnd != null ? ta.selectionEnd : a, before = ta.value.slice(0, a), sp = before && !/\s$/.test(before) ? ' ' : '';
+      ta.value = before + sp + x + ' ' + ta.value.slice(z); var c = (before + sp + x + ' ').length; ta.focus(); try { ta.setSelectionRange(c, c); } catch (e) {}
+      ta.dispatchEvent(new Event('input')); b.classList.add('used');
+    }; });
+    var saveT = null, typed = false;
+    var saveNow = function (srv) { if (!ta.value.trim()) return; lsSet(key, { text: ta.value, secs: secs, at: Date.now() }); sendDraft(id, { text: ta.value, secs: secs }, srv); };
+    ta.addEventListener('input', function () { typed = true; wc(); live.poke(); lsSet(key, { text: ta.value, secs: secs, at: Date.now() }); clearTimeout(saveT); saveT = setTimeout(function () { sendDraft(id, { text: ta.value, secs: secs }); }, 300); });
+    onLeave = [function () { if (typed) saveNow(true); }];
+    stopFns.push(function () { clearInterval(tick); live.stop(); onLeave = []; if (typed) saveNow(true); });
+    // a newer copy on the server (another device, or the app closed before the last save reached this device) replaces the local one
+    serverDrafts().then(function (D) {
+      var sd = D[id]; if (!sd || !sd.text || typed || !document.body.contains(ta)) return;
+      if (!draft.text || (sd.at || 0) > (draft.at || 0)) { ta.value = sd.text; secs = sd.secs || secs; started = Date.now() - secs * 1000; wc(); if (words(ta.value) >= 50) live.poke(); }
+    });
     wc(); if (words(ta.value) >= 50) live.poke();
     $('#sub').onclick = async function () {
       var n = words(ta.value), b = this;
@@ -449,7 +513,7 @@
       b.disabled = true; b.innerHTML = '<span class="spin"></span> Marking… (about 20 seconds)';
       try {
         var r = await api('score', { method: 'POST', body: { taskId: id, text: ta.value, mode: 'final', seconds: secs } });
-        lsSet(key, null); stopFns = stopFns.filter(function () { return false; }); clearInterval(tick); live.stop();
+        lsSet(key, null); typed = false; onLeave = []; sendDraft(id, { clear: true }, true); if (SERVER_DRAFTS) delete SERVER_DRAFTS[id]; stopFns = stopFns.filter(function () { return false; }); clearInterval(tick); live.stop();
         await loadMe(); go('#/report/' + r.attempt.id);
       } catch (e) {
         b.disabled = false; b.textContent = 'Submit for full marking';
@@ -505,6 +569,7 @@
     setNav('writing'); await loadBank();
     if (needAccount('#/mock' + (wt ? '/' + wt : ''))) return;
     var m = lsGet('ielts.mock'), W = wt ? wTests().filter(function (x) { return x.id === wt; })[0] : null;
+    if (!m || m.status !== 'running') { var sm = (await serverDrafts()).mock; if (sm && sm.status === 'running') { m = sm; lsSet('ielts.mock', m); } }
     if (m && m.status === 'running' && (!W || m.wt === W.id)) return vMockRun();
     if (m && m.status === 'running') {
       view.innerHTML = '<section class="hero"><div class="eyebrow">Writing · ' + esc(W.name) + '</div><h1>You have a Writing test open</h1><p class="lead">Finish it first, or close it without marking and start ' + esc(W.name) + '.</p>' +
@@ -541,7 +606,8 @@
         (m.live ? liveBox(cur) : '') + '</div></div>';
       var ta = $('#essay');
       var live = m.live ? makeLive(view.querySelector('.live'), t.id, function () { return ta.value; }, function () { return true; }) : null;
-      function upd() { m.texts[cur] = ta.value; view.querySelector('[data-wc]').textContent = words(ta.value); view.querySelector('[data-w' + cur + ']').textContent = words(ta.value); lsSet('ielts.mock', m); }
+      function upd() { m.texts[cur] = ta.value; view.querySelector('[data-wc]').textContent = words(ta.value); view.querySelector('[data-w' + cur + ']').textContent = words(ta.value); lsSet('ielts.mock', m); sendDraft('mock', { mock: m }); }
+      onLeave = [function () { if (m.status === 'running') sendDraft('mock', { mock: m }, true); }];
       ta.addEventListener('input', function () { upd(); if (live) live.poke(); });
       upd(); if (live && words(ta.value) >= 50) live.poke();
       view.querySelectorAll('[data-go]').forEach(function (b) { b.onclick = function () { if (live) live.stop(); cur = m.cur = +b.dataset.go; lsSet('ielts.mock', m); render(); window.scrollTo(0, 0); }; });
@@ -557,7 +623,7 @@
     var finishing = false;
     async function finish() {
       if (finishing) return; finishing = true; clearInterval(tick);
-      m.status = 'marking'; lsSet('ielts.mock', m);
+      m.status = 'marking'; lsSet('ielts.mock', m); onLeave = []; sendDraft('mock', { clear: true }, true); if (SERVER_DRAFTS) delete SERVER_DRAFTS.mock;
       view.innerHTML = '<div class="panel" style="text-align:center"><h2>Marking your test</h2><p class="sub">Both tasks are being marked against the four criteria. This takes about 30 seconds.</p><span class="spin"></span></div>';
       var secs = Math.min(m.dur, Math.floor((Date.now() - m.start) / 1000)), ids = m.ids || {};
       // late: the student came back (or pressed Finish) after the 60 minutes were over; the writing is still kept

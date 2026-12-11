@@ -17,5 +17,10 @@ Students in Russia use **https://ru.intellectfirst.com**, with no VPN. Nothing i
 
 ## Notes
 - Signing in on ru.intellectfirst.com is separate from intellectfirst.com (students sign in once there).
-- Video calls use another provider (8x8) and may still be blocked in Russia.
+- Video calls: the standard call (8x8) is blocked in Russia. When anyone opens a lesson room from ru.intellectfirst.com, the class
+  switches to **IF Call** (browser to browser, set up through Ably). Its sound and picture go through this server when a direct
+  connection is impossible. To enable that, run once on this server:
+  `curl -fsSL https://raw.githubusercontent.com/abdatasci/intellectfirst-site/main/tools/relay/turn.sh -o turn.sh && sh turn.sh`
+  and add the TURN_SECRET it prints in Netlify (Environment variables, scope Functions). If the hosting company has its own
+  firewall panel, open UDP and TCP 3478 and UDP 49160–49999 there too.
 - No passwords or keys are stored on this server.

@@ -1749,7 +1749,9 @@
     setNav('classroom'); if (!role()) return go('#/');
     leaveRoom(); document.body.classList.add('inroom');   // the AI assistant button stays out of the lesson
     view.innerHTML = '<p style="margin-top:30px"><span class="spin"></span></p>';
-    var L; try { L = await api('classroom/live?class=' + encodeURIComponent(classId)); } catch (e) { view.innerHTML = '<div class="empty" style="margin-top:30px">This online room was not found. <a href="#/classroom">Back</a></div>'; return; }
+    /* IF Call (11 Dec 2026): opening the room from ru.intellectfirst.com switches the class to the call that works in Russia */
+    var RUQ = /^ru\./.test(location.hostname) ? '&ru=1' : '';
+    var L; try { L = await api('classroom/live?class=' + encodeURIComponent(classId) + RUQ); } catch (e) { view.innerHTML = '<div class="empty" style="margin-top:30px">This online room was not found. <a href="#/classroom">Back</a></div>'; return; }
     // line icons for the call bar (director, 3 Dec 2026: modern camera window, chat on the video)
     var sv = function (d) { return '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; };
     var IC = { mic: sv('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>'), micOff: sv('<path d="M3 3l18 18M9 9v2a3 3 0 0 0 5 2.2M15 9.3V6a3 3 0 0 0-5.7-1.3M5 11a7 7 0 0 0 11.5 5.4M19 11a7 7 0 0 1-.6 2.8M12 18v3"/>'),
@@ -1827,11 +1829,19 @@
       try { R.vbc = R.vbc || new BroadcastChannel('ifc-video'); R.vtab = R.vtab || Math.random().toString(36).slice(2); R.vbc.postMessage({ room: classId, tab: R.vtab });
         R.vbc.onmessage = function (m) { var v = m.data || {}; if (v.tab !== R.vtab && R.jitsi && ROOM === R) { try { R.jitsi.executeCommand('hangup'); R.jitsi.dispose(); } catch (e) {} R.jitsi = null; rv.innerHTML = '<div class="rcall"><p class="small">You joined a video call in another tab' + (v.room !== classId ? ' (another lesson)' : '') + ', so this one was closed.</p><button class="btn" id="rvhere">🎥 Use the video here</button></div>'; $('#rvhere').onclick = startVideo; vst('in another tab'); } };
       } catch (e) {}
-      if (!L.video) { rv.innerHTML = videoFallback(c); bindVideoButtons(); return; }
-      rv.innerHTML = '<div id="jaas" class="jaas"></div>'; vst('connecting…');
+      var ifc = L.vmode === 'if' || !L.video;
+      if (!ifc && !L.video) { rv.innerHTML = videoFallback(c); bindVideoButtons(); return; }
+      rv.innerHTML = '<div id="jaas" class="jaas' + (ifc ? ' ifc' : '') + '"></div>'; vst('connecting…');
       try {
-        if (R.vstarted) { var fresh = await api('classroom/live?class=' + encodeURIComponent(classId)); if (fresh.video) L.video = fresh.video; }   // a new sign-in token
+        if (R.vstarted) { var fresh = await api('classroom/live?class=' + encodeURIComponent(classId) + RUQ); if (fresh.video) L.video = fresh.video; if (fresh.rtc) L.rtc = fresh.rtc; if (fresh.vmode) L.vmode = fresh.vmode; }   // a new sign-in token
         R.vstarted = true;
+        if (ifc) {
+          await loadJs('/me/ifcall.js?v=1');
+          for (var w = 0; w < 60 && !(R.client && R.client.connection.state === 'connected'); w++) await new Promise(function (r) { setTimeout(r, 250); });
+          if (!R.client) throw new Error('the live connection is not ready');
+          R.myCallId = R.myCallId || (((ME.user && ME.user.id) || 'u') + '-' + Math.random().toString(36).slice(2, 7));
+          R.jitsi = new IFCall({ channel: R.client.channels.get(L.channel + ':rtc'), me: { id: R.myCallId, name: (ME.profile && ME.profile.name) || '' }, iceServers: (L.rtc || {}).iceServers, parentNode: $('#jaas') });
+        } else {
         await loadJs('https://8x8.vc/' + L.video.appId + '/external_api.js');
         R.jitsi = new JitsiMeetExternalAPI(L.video.domain, { roomName: L.video.room, jwt: L.video.jwt, parentNode: $('#jaas'), width: '100%', height: '100%',
           configOverwrite: { prejoinConfig: { enabled: false },
@@ -1845,6 +1855,8 @@
             resolution: 360, constraints: { video: { height: { ideal: 360, max: 360 }, width: { ideal: 640, max: 640 }, frameRate: { max: 20 } } },
             videoQuality: { maxBitratesVideo: { low: 150000, standard: 450000, high: 600000 } }, channelLastN: 4, enableLayerSuspension: true, prejoinPageEnabled: false, tileView: { numberOfVisibleTiles: 9 }, disableTileEnlargement: true, disableResponsiveTiles: false, disableSelfViewSettings: false, disableDeepLinking: true, startWithAudioMuted: false, startWithVideoMuted: false, toolbarButtons: ['microphone', 'camera', 'desktop', 'settings', 'hangup'], hideConferenceSubject: true, hideConferenceTimer: true, hideParticipantsStats: true, disableReactions: true, notifications: [], disableSelfViewSettings: true, toolbarConfig: { initialTimeout: 2500, timeout: 2500 } }, interfaceConfigOverwrite: { FILM_STRIP_MAX_HEIGHT: 90, SHOW_JITSI_WATERMARK: false, SHOW_WATERMARK_FOR_GUESTS: false, SHOW_BRAND_WATERMARK: false, DISABLE_JOIN_LEAVE_NOTIFICATIONS: true },
           userInfo: { displayName: (ME.profile && ME.profile.name) || '' } });
+        }
+        if (R.rtcMode) R.rtcMode();
         R.jitsi.addListener('videoConferenceJoined', function () { try { R.jitsi.executeCommand('setNoiseSuppressionEnabled', { enabled: false }); } catch (e) {} });   // the call remembers this per device: make sure it is off again after the 8 Dec test
         R.jitsi.addListener('videoConferenceJoined', function () { vst('connected'); tiles(); if (teach) try { R.jitsi.executeCommand('toggleLobby', false); } catch (e) {} });
         // both of you side by side (tile view), also when someone joins later
@@ -1911,6 +1923,19 @@
       rv.querySelectorAll('[data-copy]').forEach(function (b) { b.onclick = function () { (navigator.clipboard ? navigator.clipboard.writeText(b.dataset.copy) : Promise.reject()).then(function () { toast('Link copied'); }, function () { prompt('Copy this link', b.dataset.copy); }); }; });
     }
     $('#rvid [data-vre]').onclick = function () { startVideo(); };
+    /* IF Call: the teacher can switch the class between the two kinds of call; students follow automatically */
+    R.rtcMode = function () {
+      var old = $('#rvmode'); if (old) old.remove(); if (!teach) return;
+      var b = document.createElement('button'); b.id = 'rvmode'; b.type = 'button'; b.className = 'rvmode small';
+      b.textContent = L.vmode === 'if' ? '🌍 IF Call (works in Russia) · switch to the standard call' : 'Student in Russia? Switch to IF Call';
+      b.onclick = async function () {
+        var to = L.vmode === 'if' ? 'jaas' : 'if';
+        try { var x = await api('classroom/live?class=' + encodeURIComponent(classId) + '&vmode=' + to); L.vmode = x.vmode; if (x.video) L.video = x.video; if (x.rtc) L.rtc = x.rtc; } catch (e) { return toast('Could not switch'); }
+        if (R.client) R.client.channels.get(L.channel + ':rtc').publish('mode', { vmode: L.vmode }).catch(function () {});
+        startVideo();
+      };
+      var rv0 = $('#rvid'); if (rv0) rv0.appendChild(b);
+    };
     // the right-hand column always fits the screen, so the chat's typing line stays in view
     function fitSide() {
       var sd = document.querySelector('.rside'); if (!sd || ROOM !== R) return;
@@ -2076,6 +2101,13 @@
         var A = window.AblyPubSub || window.Ably, o = { authCallback: function (p, cb) { api('classroom/live?class=' + encodeURIComponent(classId)).then(function (x) { cb(null, x.token); }, function (e) { cb(String(e), null); }); }, echoMessages: false, disconnectedRetryTimeout: 2000 };
         R.client = A.createClient ? A.createClient(o) : new A.Realtime(o);
         R.ch = R.client.channels.get(L.channel, teach ? undefined : { params: { rewind: '1' } });
+        // IF Call: someone joined with IF Call (a student in Russia), or the teacher switched: everyone moves to the same kind of call
+        R.client.channels.get(L.channel + ':rtc').subscribe(function (m) {
+          if (ROOM !== R) return; var d = m.data || {};
+          var to = m.name === 'mode' ? d.vmode : (m.name === 'rtc' && d.t === 'hello' ? 'if' : '');
+          if (!to || to === L.vmode || (to === 'if' && L.vmode === 'if')) return;
+          L.vmode = to; if (to === 'if') toast('🌍 Someone joined from Russia: the video moves to IF Call.'); startVideo();
+        });
         R.client.connection.on(function (x) {
           var el = $('#rsync'); if (!el || ROOM !== R) return;
           if (x.current === 'connected') { el.textContent = teach ? '● Live: students see your slide, pen and pointer.' : '● Live: your slides follow the teacher.'; el.className = 'small live-ok'; return; }

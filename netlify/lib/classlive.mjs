@@ -37,3 +37,17 @@ export function jaasToken({ room, name, email, id, moderator }) {
   const sig = createSign('RSA-SHA256').update(data).sign(key).toString('base64url');
   return { domain: '8x8.vc', appId, room: `${appId}/${room}`, jwt: data + '.' + sig };
 }
+
+/** IF Call (director, 11 Dec 2026): the connection settings for the browser-to-browser call that also works in Russia.
+    STUN + TURN on the relay server in Kazakhstan (coturn, set up by tools/relay/setup.sh). TURN passwords are made for one
+    person and expire after 6 hours (coturn "use-auth-secret": HMAC-SHA1 of "<expiry>:<user>" with TURN_SECRET). */
+export function rtcConfig(id) {
+  const host = env('TURN_HOST') || 'ru.intellectfirst.com', secret = env('TURN_SECRET');
+  const iceServers = [{ urls: [`stun:${host}:3478`, 'stun:stun.l.google.com:19302'] }];
+  if (secret) {
+    const username = `${Math.floor(Date.now() / 1000) + 6 * 3600}:${String(id || 'guest').slice(0, 40)}`;
+    const credential = createHmac('sha1', secret).update(username).digest('base64');
+    iceServers.push({ urls: [`turn:${host}:3478?transport=udp`, `turn:${host}:3478?transport=tcp`], username, credential });
+  }
+  return { iceServers, turn: !!secret };
+}

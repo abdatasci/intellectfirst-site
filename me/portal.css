@@ -780,3 +780,17 @@ header.top .nav a,header.top .nav summary{white-space:nowrap}
 #cfmode .chip small{opacity:.6;margin-left:3px}
 #cfmode .chip.on{background:var(--navy,#0B1930);border-color:var(--navy,#0B1930);color:#fff}
 @media (max-width:560px){.seg3d.seg3 button{padding:12px 8px;font-size:15px}}
+/* IF Call (11 Dec 2026) */
+.jaas.ifc{position:relative;background:#0b1930}
+.ifc-grid{display:grid;gap:6px;width:100%;height:100%;padding:6px;box-sizing:border-box}
+.ifc-grid.n1{grid-template-columns:1fr}.ifc-grid.n2{grid-template-columns:1fr 1fr}.ifc-grid.n3,.ifc-grid.n4{grid-template-columns:1fr 1fr;grid-auto-rows:1fr}
+.ifc-tile{position:relative;background:#13294b;border-radius:10px;overflow:hidden;min-height:90px}
+.ifc-tile video{width:100%;height:100%;object-fit:cover;display:block}
+.ifc-tile.me video{transform:scaleX(-1)}
+.ifc-tile.camoff video{visibility:hidden}
+.ifc-tile.camoff::after{content:"📷 off";position:absolute;inset:0;display:grid;place-items:center;color:#cbd5e1;font-size:13px}
+.ifc-tile.weak{outline:2px solid #e0a43a}
+.ifc-name{position:absolute;left:6px;bottom:6px;background:rgba(11,25,48,.75);color:#fff;font-size:12px;padding:2px 7px;border-radius:6px}
+.ifc-st{position:absolute;right:6px;top:6px;font-size:13px}
+.ifc-tap{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;border:0;border-radius:999px;padding:10px 16px;font-weight:700;background:#c8a35a;color:#0b1930;cursor:pointer}
+.rvmode{display:block;width:100%;margin-top:6px;border:0;background:transparent;color:#cbd5e1;text-decoration:underline;cursor:pointer;font-size:12.5px}
