@@ -159,7 +159,7 @@
     var tb = testBands(att), have = Object.keys(tb).filter(function (k) { return tb[k]; });
     if (!have.length) return { href: '#/lmock/lt1', title: 'Diagnostic: Listening Test 1', why: 'You have no assessed results yet. A first test shows your starting point; Reading Test 1 is a good second step.' };
     var missing = ['listening', 'reading', 'writing', 'speaking'].filter(function (k) { return !tb[k]; });
-    if (missing.length) { var m = missing[0], h = { listening: '#/lmock/lt1', reading: '#/rmock/rt1', writing: '#/mock', speaking: '#/tests#speaking' }[m]; return { href: h, title: 'Take a ' + SKN[m] + ' test', why: 'You have results in ' + have.map(function (k) { return SKN[k]; }).join(', ') + '. A ' + SKN[m] + ' test completes your skill profile.' }; }
+    if (missing.length) { var m = missing[0], h = { listening: '#/lmock/lt1', reading: '#/rmock/rt1', writing: '#/tests#writing', speaking: '#/tests#speaking' }[m]; return { href: h, title: 'Take a ' + SKN[m] + ' test', why: 'You have results in ' + have.map(function (k) { return SKN[k]; }).join(', ') + '. A ' + SKN[m] + ' test completes your skill profile.' }; }
     var weak = have.sort(function (a, b) { return tb[a].band - tb[b].band; })[0];
     var full = (prof.full || []).filter(function (x) { return typeof x.overall === 'number'; });
     if (!full.length) return { href: '#/exam', title: 'Take your first Full Mock Exam', why: 'You have a result in all four skills. A full mock shows how you do across a whole test day.' };
@@ -209,12 +209,18 @@
     var att = (ME && ME.attempts) || [], tb = testBands(att);
     var lastOf = function (sk, id) { var l = att.filter(function (a) { return a.skill === sk && a.mock === id && typeof a.band === 'number'; }); return l.length ? l[l.length - 1] : null; };
     var list = function (tests, sk, base) { return '<div class="task-list">' + tests.map(function (t) { var r = lastOf(sk, t.id); return '<a class="task" href="' + base + t.id + '"><div><span class="id">' + esc(t.id.toUpperCase()) + '</span><b>' + esc(t.name) + '</b><span class="k">' + (sk === 'listening' ? '4 parts · 40 questions · about 30 min' : '3 passages · 40 questions · 60 min') + '</span></div>' + (r ? '<div class="best"><span>Last</span><strong>' + band(r.band) + '</strong></div>' : '') + '<span class="go">Start →</span></a>'; }).join('') + '</div>'; };
+    /* Director, 11 Dec 2026: the Writing tests are listed like the Reading and Listening tests (Task 1 + Task 2 each) */
+    await loadBank(); var run = lsGet('ielts.mock');
+    var wlist = function () { return '<div class="task-list">' + wTests().map(function (w) {
+      var r = wLast(w), open = run && run.status === 'running' && run.wt === w.id;
+      return '<a class="task" href="#/mock/' + w.id + '"><div><span class="id">' + w.id.toUpperCase() + '</span><b>' + esc(w.name) + '</b><span class="k">Task 1: ' + esc(w.t1.title) + ' · Task 2: ' + esc(w.t2.title) + ' · 60 min</span></div>' +
+        (open ? '<div class="best"><span>Open</span><strong>Continue →</strong></div>' : r != null ? '<div class="best"><span>Last</span><strong>' + band(r) + '</strong></div>' : '<span class="k" style="white-space:nowrap">Start →</span>') + '</a>'; }).join('') + '</div>'; };
     var sec = function (id, h, rules, inner) { return '<section class="section" id="' + id + '"><div class="sec-head"><div><h2>' + h + '</h2><p>' + rules + '</p></div></div>' + inner + '</section>'; };
     view.innerHTML = '<section class="hero"><div class="eyebrow">Assess one skill</div><h1>Skill Tests</h1><p class="lead">A complete, timed test of one skill. There are no hints or answers during the test; your score and feedback come after you submit. Results are kept apart from practice and from full mock exams.</p>' +
       '<div class="stats" style="margin-top:14px">' + ['listening', 'reading', 'writing', 'speaking'].map(function (k) { return '<div class="stat"><span>' + SKN[k] + ' · latest test</span><b>' + band(tb[k] && tb[k].band) + '</b></div>'; }).join('') + '</div></section>' +
       sec('listening', 'Listening tests', 'About 30 minutes, 4 recordings, 40 questions. Each recording plays once, with reading time before each part and 2 minutes to check at the end (as in IELTS on computer). Scored with the answer key; the band comes from the usual conversion table.', list(L.tests, 'listening', '#/lmock/')) +
       sec('reading', 'Reading tests', '60 minutes, 3 passages, 40 questions. Scored with the answer key; the band comes from the usual Academic conversion table.', list(R.tests, 'reading', '#/rmock/')) +
-      sec('writing', 'Writing test', '60 minutes for Task 1 (150+ words, about 20 min) and Task 2 (250+ words, about 40 min). Submitted automatically when time runs out. Marked by AI on the four official criteria: an AI-estimated practice band, not an examiner\'s score.', '<a class="btn gold" href="#/mock">Start the Writing test</a>') +
+      sec('writing', 'Writing tests', '60 minutes for Task 1 (150+ words, about 20 min) and Task 2 (250+ words, about 40 min). Submitted automatically when time runs out. Marked by AI on the four official criteria: an AI-estimated practice band, not an examiner\'s score.', wlist()) +
       sec('speaking', 'Speaking tests', '11–14 minutes: Part 1 interview, Part 2 long turn (1 minute to prepare, up to 2 minutes to speak), Part 3 discussion. Needs a microphone and Chrome, Edge or Safari. AI-estimated practice band.', '<div class="row" style="gap:6px;flex-wrap:wrap">' + SBANK.topics.map(function (t) { return '<a class="btn ghost sm" href="#/speak/' + t.id + '/full">' + esc(t.name) + '</a>'; }).join('') + '</div>');
     if (location.hash.indexOf('#', 1) > 0) { var el = document.getElementById(location.hash.split('#')[2]); if (el) el.scrollIntoView(); }
   }
@@ -488,20 +494,35 @@
 
   /* ---------- mock test ---------- */
   function pick(list, avoid) { var c = list.filter(function (t) { return (avoid || []).indexOf(t.id) < 0; }); if (!c.length) c = list; return c[Math.floor(Math.random() * c.length)]; }
-  async function vMock() {
+  /* Writing tests: Task 1 no. n with Task 2 no. n (WT1–WT24); the other Task 1 charts stay in Skill Practice */
+  function wTests() { var n = Math.min(BANK.task1.length, BANK.task2.length), out = []; for (var i = 0; i < n; i++) out.push({ id: 'wt' + (i + 1), name: 'Writing Test ' + (i + 1), t1: BANK.task1[i], t2: BANK.task2[i] }); return out; }
+  function wLast(w) {
+    var att = (ME && ME.attempts) || [], m2 = att.filter(function (a) { return a.task === w.t2.id && a.mock && typeof a.band === 'number'; }).pop(); if (!m2) return null;
+    var m1 = att.filter(function (a) { return a.task === w.t1.id && a.mock === m2.mock && typeof a.band === 'number'; }).pop();
+    return m1 ? half((m1.band + 2 * m2.band) / 3) : null;
+  }
+  async function vMock(wt) {
     setNav('writing'); await loadBank();
-    if (needAccount('#/mock')) return;
-    var m = lsGet('ielts.mock');
-    if (m && m.status === 'running') return vMockRun();
+    if (needAccount('#/mock' + (wt ? '/' + wt : ''))) return;
+    var m = lsGet('ielts.mock'), W = wt ? wTests().filter(function (x) { return x.id === wt; })[0] : null;
+    if (m && m.status === 'running' && (!W || m.wt === W.id)) return vMockRun();
+    if (m && m.status === 'running') {
+      view.innerHTML = '<section class="hero"><div class="eyebrow">Writing · ' + esc(W.name) + '</div><h1>You have a Writing test open</h1><p class="lead">Finish it first, or close it without marking and start ' + esc(W.name) + '.</p>' +
+        '<div class="row" style="margin-top:18px"><a class="btn gold" href="#/mock/run">Continue my open test</a><button class="btn ghost" id="drop">Close it and start ' + esc(W.name) + '</button><a class="btn ghost" href="#/tests#writing">← Writing tests</a></div></section>';
+      $('#drop').onclick = function () { if (!confirm('Close the open test? What you wrote there is not marked.')) return; lsSet('ielts.mock', null); vMock(wt); };
+      return;
+    }
     var done = {}; ((ME && ME.attempts) || []).forEach(function (a) { done[a.task] = 1; });
     view.innerHTML = '<section class="hero"><div class="eyebrow">Writing · Full paper</div><h1>Writing mock test</h1>' +
       '<p class="lead">60 minutes for both tasks, as in the real exam. Spend about 20 minutes on Task 1 and 40 on Task 2. You can switch between them at any time. When time runs out, your answers are submitted automatically.</p>' +
+      (W ? '<div class="steps"><span>' + esc(W.name) + '</span><span>Task 1 · ' + esc(W.t1.title) + '</span><span>Task 2 · ' + esc(W.t2.title) + '</span></div>' : '') +
+      '<p style="margin-top:8px"><a href="#/tests#writing">← All Writing tests</a></p>' +
       '<div class="steps"><span>Task 1 · 150+ words</span><span>Task 2 · 250+ words</span><span>Marked together · Task 2 counts double</span></div>' +
       '<div class="row" style="margin-top:20px"><button class="btn gold" id="start">Start the 60-minute test</button><label class="switch"><input type="checkbox" id="lv" checked> Show live band estimate</label></div>' +
       '<p class="hint" style="margin-top:10px">Tip: turn the live estimate off for real exam conditions.</p></section>';
     $('#start').onclick = function () {
-      var t1 = pick(BANK.task1, Object.keys(done)), t2 = pick(BANK.task2, Object.keys(done));
-      lsSet('ielts.mock', { id: 'm' + Date.now().toString(36), t1: t1.id, t2: t2.id, start: Date.now(), dur: 3600, texts: { 1: '', 2: '' }, live: $('#lv').checked, status: 'running' });
+      var t1 = W ? W.t1 : pick(BANK.task1, Object.keys(done)), t2 = W ? W.t2 : pick(BANK.task2, Object.keys(done));
+      lsSet('ielts.mock', { id: 'm' + Date.now().toString(36), wt: W ? W.id : '', t1: t1.id, t2: t2.id, start: Date.now(), dur: 3600, texts: { 1: '', 2: '' }, live: $('#lv').checked, status: 'running' });
       go('#/mock/run');
     };
   }
@@ -513,7 +534,7 @@
     var cur = m.cur || 1;
     function render() {
       var t = task(cur === 1 ? m.t1 : m.t2), min = cur === 1 ? 150 : 250;
-      view.innerHTML = '<div class="steps"><span class="' + (cur === 1 ? 'on' : '') + '" data-go="1" role="button" tabindex="0">Task 1 · <b data-w1>' + words(m.texts[1]) + '</b> words</span><span class="' + (cur === 2 ? 'on' : '') + '" data-go="2" role="button" tabindex="0">Task 2 · <b data-w2>' + words(m.texts[2]) + '</b> words</span></div>' +
+      view.innerHTML = '<p class="hint" style="margin:14px 0 6px"><a href="#/tests#writing">← All Writing tests</a> · ' + (m.wt ? 'Writing Test ' + esc(m.wt.slice(2)) + ' · ' : '') + 'your test keeps its time while you are away</p>' + '<div class="steps"><span class="' + (cur === 1 ? 'on' : '') + '" data-go="1" role="button" tabindex="0">Task 1 · <b data-w1>' + words(m.texts[1]) + '</b> words</span><span class="' + (cur === 2 ? 'on' : '') + '" data-go="2" role="button" tabindex="0">Task 2 · <b data-w2>' + words(m.texts[2]) + '</b> words</span></div>' +
         '<div class="ws"><aside class="qbox">' + qPanel(t) + '</aside><div><div class="editor"><div class="ed-top"><span class="wc"><strong data-wc>0</strong> words · aim for ' + min + '+</span><span class="timer" data-tm></span></div>' +
         '<textarea class="essay" id="essay" spellcheck="false" placeholder="Write your answer to Task ' + cur + ' here…">' + esc(m.texts[cur]) + '</textarea>' +
         '<div class="ed-foot">' + (cur === 1 ? '<button class="btn ghost" data-go="2">Go to Task 2 →</button>' : '<button class="btn ghost" data-go="1">← Back to Task 1</button>') + '<button class="btn" id="fin">Finish and submit both</button></div></div>' +
@@ -959,7 +980,7 @@
   /* ---------------- router ---------------- */
   async function route() {
     cleanup();
-    var h = location.hash.replace(/^#\/?/, ''), parts = h.split('/');
+    var h = location.hash.replace(/^#\/?/, '').split('#')[0], parts = h.split('/');
     document.title = 'IELTS Centre · IF Academy';
     window.scrollTo(0, 0);
     try {
@@ -978,7 +999,7 @@
         case 'writing': return vWriting(parts[1]);
         case 'write': return vWrite(parts[1]);
         case 'report': return vReport(parts[1]);
-        case 'mock': return parts[1] === 'run' ? vMockRun() : vMock();
+        case 'mock': return parts[1] === 'run' ? vMockRun() : vMock(/^wt\d+$/.test(parts[1] || '') ? parts[1] : '');
         case 'mockreport': return vMockReport(parts[1]);
         case 'speaking': return vSpeaking();
         case 'speak': return vSpeak(parts[1], parts[2]);
