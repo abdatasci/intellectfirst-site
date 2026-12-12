@@ -1210,7 +1210,7 @@
   }
   /* Slide lessons a student may open: the books of their own level (the same keys IF App uses). */
   var BOOK_LEVEL = { 'ef-a0': 'A1', 'ef-a1': 'A1', 'ef-a2': 'A2', 'ef-b1': 'B1', 'ef-b1p': 'B1', 'ef-b2': 'B2', 'ef-c1': 'C1', 'ef-c1p': 'C1', 'teens-a2': 'A2', 'teens-b1': 'B1', 'teens-b2': 'B2', 'gold-b2': 'B2' };
-  var ESLB_BY_LEVEL = { A1: ['b-eslb-a1'], A2: ['b-eslb-a2', 'b-eslb-a2b1-biz'], B1: ['b-eslb-b1', 'b-eslb-b1b2-teen', 'b-eslb-a2b1-biz'], B2: ['b-eslb-b2', 'b-eslb-b2c1', 'b-eslb-b1b2-teen'], C1: ['b-eslb-c1', 'b-eslb-b2c1', 'b-eslb-c1c2'], C2: ['b-eslb-c1c2'] };
+  var ESLB_BY_LEVEL = {};   // the ESL Brains conversation lessons were taken off the site (director, 12 Dec 2026)
   function studentBooks() {
     var keys = (window.IFClass && IFClass.keys(ME)) || (ME && ME.profile && ME.profile.study) || [], out = [];   // no class: the course chosen at registration
     keys.forEach(function (k) { var b = /^book:/.test(k) ? 'b-' + k.slice(5) : /^ge:/.test(k) ? 'b-ge-' + k.slice(3).toLowerCase() : k === 'ket' ? 'b-ket' : k === 'pet' ? 'b-pet' : k === 'yl:flyers' ? 'b-flyers' : k === 'yl:starters' ? 'b-starters' : k === 'yl:movers' ? 'b-movers' : k === 'ielts' ? 'b-ielts' : ''; if (b && out.indexOf(b) < 0) out.push(b); if (b === 'b-pet' && out.indexOf('b-ownit2') < 0) out.push('b-ownit2'); });
