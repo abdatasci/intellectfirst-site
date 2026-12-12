@@ -1499,7 +1499,7 @@
     }
     function setTool(t) { tool = tool === t ? '' : t; ui(); }   // the same button again: back to clicking through the slides
     function setBoard(on) { me.board = on; if (on && !tool) tool = 'pen'; if (!on) me.page = cur(); ui(); redraw(); }
-    function pos(e) { var r = dr.getBoundingClientRect(); return [(e.clientX - r.left) * d.w / r.width, (e.clientY - r.top) * d.h / r.height]; }
+    function pos(e) { var q = slideXY(dr, e); return [q[0] * d.w, q[1] * d.h]; }
     dr.addEventListener('pointerdown', function (e) {
       if (!tool) return; e.preventDefault(); dr.setPointerCapture(e.pointerId);
       var p0 = pos(e).map(Math.round); drawing = { t: tool, c: tool === 'er' ? '#000' : col, w: (tool === 'hl' ? 30 : tool === 'er' ? 46 : 7) * U, pts: [p0] };
@@ -1557,6 +1557,7 @@
     var SRC = d.store ? '/api/school/media/lessons/' + id + '/' + (d.sk ? d.sk + '/' : '') : '/lessons/' + id + '/';   // sk: a store folder per rebuild, so a new version never shows on the live deck before it is published   // d.store: private media store (book pages, audio), never in the public repo
     try { var sr = await fetch(SRC + 'steps.json?v=' + d.v); if (sr.ok) steps = await sr.json(); } catch (e) {}
     var AUD = {}; if (d.store || d.aud) { try { var ar = await fetch('/api/school/media/lessons/' + id + '/audio' + (d.ak ? '-' + d.ak : '') + '.json?v=' + (d.av || d.v)); if (ar.ok) AUD = audShift(await ar.json(), d); } catch (e) {} }
+    var SG = await signMedia(AUD);
     // ins: page-question slides from the private store put in after a slide (director 12 Dec 2026). {"16": 6} = six slides q/1…q/6 after
     // slide 16 of the deck as built; d.slides counts them. Everything else (sp, steps.json, audio, .bin) keeps the deck's own numbers.
     var VM = null, QST = {};
@@ -1648,14 +1649,14 @@
        click the headphones on the slide, or the 🎧 button above it; one player, the same for teacher and students */
     var AU = null;
     function audHit(e) {
-      var L = AUD[n]; if (!L) return null; var r = cv.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * d.w, y = (e.clientY - r.top) / r.height * d.h;
+      var L = AUD[n]; if (!L) return null; var q = slideXY(cv, e), x = q[0] * d.w, y = q[1] * d.h;
       var inb = function (q) { return q && x >= q[0] && x <= q[0] + q[2] && y >= q[1] && y <= q[1] + q[3]; };   // rs: more buttons for the same track
       return L.filter(function (a) { return inb(a.r) || (a.rs || []).some(inb); })[0] || null;
     }
     function audPlay(a, silent) {
       var pst = $('#pst'); if (!pst) return;
       if (!AU) { AU = document.createElement('div'); AU.className = 'paud'; pst.appendChild(AU); }
-      var src = '/api/school/media/' + esc(a.f) + '?v=' + esc(d.v);
+      var src = mediaSrc(a.f, d.v, SG);
       AU.className = 'paud' + (a.v ? ' pvid' : '');
       AU.innerHTML = '<span>' + (a.v ? '🎬 ' : '🎧 ') + esc(audLabel(a)) + '</span>' + (a.v ? '<video controls autoplay playsinline src="' + src + '"></video>' : '<audio controls autoplay src="' + src + '"></audio>') +
         '<button data-qr title="Play on a phone: QR code" aria-label="QR code">▦</button><button data-x aria-label="Close">×</button>';
@@ -1734,7 +1735,7 @@
       return { set: set, stop: function () { live = false; }, ink: function (m) { if (ink) ink.apply(m); }, allow: function (on) { if (ink) ink.allow(on); }, audio: audio };
     }
     $('#pp').onclick = back; $('#pn').onclick = fwd;
-    cv.onclick = function (e) { var a = audHit(e); if (a) return audPlay(a); var r = cv.getBoundingClientRect(); if (e.clientX - r.left < r.width / 3) back(); else fwd(); };
+    cv.onclick = function (e) { var a = audHit(e); if (a) return audPlay(a); if (slideXY(cv, e)[0] < 1 / 3) back(); else fwd(); };
     if ($('#pg')) $('#pg').onclick = function () { $('#pgd').hidden = !$('#pgd').hidden; };
     $('#pgd').onclick = function (e) { var b = e.target.closest('[data-go]'); if (b) { $('#pgd').hidden = true; show(+b.dataset.go); } };
     var stage = opts.fsEl || $('#pres') || $('#pst');
@@ -1748,8 +1749,9 @@
       else if (e.key === 'Home') show(1); else if (e.key === 'End') show(d.slides);
       else if (e.key === 'f' || e.key === 'F') $('#pf').click(); else if (e.key === 'g' || e.key === 'G') $('#pg').click();
     };
-    var tx = null; cv.addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; }, { passive: true });
-    cv.addEventListener('touchend', function (e) { if (tx == null) return; var dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 40) { if (dx < 0) fwd(); else back(); } tx = null; });
+    var tx = null, rotT = function () { return !!(cv.closest && cv.closest('.rot')); };   // turned sideways: a swipe along the slide is up/down on the glass
+    cv.addEventListener('touchstart', function (e) { tx = rotT() ? e.touches[0].clientY : e.touches[0].clientX; }, { passive: true });
+    cv.addEventListener('touchend', function (e) { if (tx == null) return; var dx = (rotT() ? e.changedTouches[0].clientY : e.changedTouches[0].clientX) - tx; if (Math.abs(dx) > 40) { if (dx < 0) fwd(); else back(); } tx = null; });
     show(n, false, false);
     return { set: function (i, k) { show(i).then(function () { var go = Math.min(k | 0, stepsOf(n).length); for (var x = 0; x < go; x++) fwd(); }); }, stop: function () { live = false; document.onkeydown = null; }, now: function () { return [n, s]; } };
   }
@@ -1761,6 +1763,24 @@
   var ROOM = null;
   function loadJs(src) { return new Promise(function (ok, no) { if (document.querySelector('script[src="' + src + '"]')) return ok(); var t = document.createElement('script'); t.src = src; t.onload = ok; t.onerror = no; document.head.appendChild(t); }); }
   // full screen that also works on iPhone/iPad (they have no full-screen for pages): the element then covers the window (.fsx)
+  /* phones (director, 12 Dec 2026): full-screen slides turn sideways when the phone is held upright, so a 16:9 slide
+     fills the screen; the Telegram Mini App cannot turn itself, so the page turns (.rot). Taps are mapped back (slideXY). */
+  var ROT_MQ = window.matchMedia ? matchMedia('(orientation: portrait) and (pointer: coarse) and (max-width: 900px)') : null;
+  function rotFit() {
+    var el = document.querySelector('.fsx') || document.fullscreenElement || document.webkitFullscreenElement;
+    document.querySelectorAll('.rot').forEach(function (x) { if (x !== el) x.classList.remove('rot'); });
+    if (!el || el.classList.contains('room')) return;
+    el.classList.toggle('rot', !!(ROT_MQ && ROT_MQ.matches));
+  }
+  if (ROT_MQ) { try { ROT_MQ.addEventListener('change', rotFit); } catch (e) { ROT_MQ.addListener && ROT_MQ.addListener(rotFit); } }
+  document.addEventListener('fullscreenchange', function () { setTimeout(rotFit, 0); });
+  document.addEventListener('webkitfullscreenchange', function () { setTimeout(rotFit, 0); });
+  // a point on a slide canvas (0–1), also when the page is turned sideways
+  function slideXY(el, e) {
+    var r = el.getBoundingClientRect();
+    if (el.closest && el.closest('.rot')) return [(e.clientY - r.top) / r.height, 1 - (e.clientX - r.left) / r.width];
+    return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height];
+  }
   function fsToggle(el) {
     if (!el) return;
     // the page kept its full-screen look after a browser prompt (recording) closed full screen: this click makes it real again
@@ -1773,7 +1793,7 @@
     var req = el.requestFullscreen || el.webkitRequestFullscreen;
     var fallback = function () { el.classList.add('fsx'); document.body.classList.add('fsx-on'); document.dispatchEvent(new Event('fullscreenchange')); };
     if (!req) return fallback();
-    try { var pr = req.call(el); if (pr && pr.catch) pr.catch(fallback); } catch (e) { fallback(); }
+    try { var pr = req.call(el); if (pr && pr.then) pr.then(function () { try { if (!el.classList.contains('room') && ROT_MQ && ROT_MQ.matches && screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(function () {}); } catch (e2) {} }, fallback); } catch (e) { fallback(); }
   }
   function leaveRoom() { document.body.classList.remove('inroom', 'fsx-on'); document.querySelectorAll('.fsx').forEach(function (x) { x.classList.remove('fsx'); }); if (!ROOM) return; clearInterval(ROOM.hereT); clearInterval(ROOM.permT); clearInterval(ROOM.stateT); try { ROOM.deck && ROOM.deck.stop(); } catch (e) {} try { ROOM.client && ROOM.client.close(); } catch (e) {} try { if (ROOM.jitsi) { ROOM.jitsi.executeCommand('hangup'); var J0 = ROOM.jitsi; setTimeout(function () { try { J0.dispose(); } catch (e) {} }, 300); } } catch (e) {} ROOM = null; }
   async function vRoom(classId, deckId) {
@@ -1988,7 +2008,7 @@
     function sendPtr(e) {
       if (!teach || !R.inkCh) return;
       var pst = $('#pst'), cv = $('#pc'); if (!pst || !cv || pst.classList.contains('inking')) return;
-      var r = cv.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height, now = Date.now();
+      var q = slideXY(cv, e), x = q[0], y = q[1], now = Date.now();
       var out = x < 0 || x > 1 || y < 0 || y > 1;
       clearTimeout(ptrTrail);
       if (!out && now - ptrT < 100) { ptrTrail = setTimeout(function () { sendPtr(e); }, 110 - (now - ptrT)); return; }   // the last position always goes
@@ -3519,6 +3539,14 @@
   /* ---------- router ---------- */
   /* a slide's coursebook audio and video on a phone (QR code in the lesson player): #/play/<lesson>/<slide> */
   /* bb [at, n]: n Grammar/Vocabulary Bank slides were put in at slide at (12 Dec 2026); audio.json keeps the old slide numbers */
+  /* signed links for the lesson's audio and video (12 Dec 2026): inside the Telegram Mini App the sign-in travels in a
+     header that <audio> and <video> cannot send, so they get links that work for 6 hours */
+  async function signMedia(A) {
+    var keys = []; Object.keys(A || {}).forEach(function (k) { (A[k] || []).forEach(function (a) { if (a && a.f && keys.indexOf(a.f) < 0) keys.push(a.f); }); });
+    if (!keys.length) return {};
+    try { var r = await api('media-sign', { method: 'POST', body: { keys: keys } }); return (r && r.s) || {}; } catch (e) { return {}; }
+  }
+  function mediaSrc(f, v, SG) { return '/api/school/media/' + esc(f) + '?v=' + esc(v) + (SG && SG[f] ? '&s=' + esc(SG[f]) : ''); }
   function audShift(A, d) {
     if (!d || !A || (!d.bb && !d.cut)) return A; var o = {}, cut = d.cut || [];
     // cut: slides taken out of the deck after its audio was mapped (12 Dec 2026), in the numbers audio.json uses
@@ -3535,10 +3563,11 @@
     view.innerHTML = '<div class="empty" style="margin-top:30px">Loading…</div>';
     var d = ((await lessonsIndex()).decks || []).filter(function (x) { return x.id === id; })[0];
     var A = null; try { var r = await fetch('/api/school/media/lessons/' + id + '/audio' + (d && d.ak ? '-' + d.ak : '') + '.json?v=' + (d ? d.av || d.v : '')); if (r.status === 403) A = 403; else if (r.ok) A = audShift(await r.json(), d); } catch (e) {}
+    var SG = A && A !== 403 ? await signMedia(A) : {};
     if (A === 403) { view.innerHTML = '<div class="empty" style="margin-top:30px">This audio is for IF Academy students and teachers. Please sign in with your school account.</div>'; return; }
     if (!d || !A) { view.innerHTML = '<div class="empty" style="margin-top:30px">No audio found for this lesson. <a href="#/">Back</a></div>'; return; }
     var keys = Object.keys(A).filter(function (k) { return k !== '*'; }).map(Number).sort(function (a, b) { return a - b; }), here = +sn || keys[0], seen = {};
-    var item = function (a) { var src = '/api/school/media/' + esc(a.f) + '?v=' + esc(d.v); return '<div class="play-it"><b>' + (a.v ? '🎬 ' : '🎧 ') + esc(a.l || (a.v ? 'Video ' : 'Track ') + a.t) + '</b>' + (a.v ? '<video controls playsinline preload="metadata" src="' + src + '"></video>' : '<audio controls preload="none" src="' + src + '"></audio>') + '</div>'; };
+    var item = function (a) { var src = mediaSrc(a.f, d.v, SG); return '<div class="play-it"><b>' + (a.v ? '🎬 ' : '🎧 ') + esc(a.l || (a.v ? 'Video ' : 'Track ') + a.t) + '</b>' + (a.v ? '<video controls playsinline preload="metadata" src="' + src + '"></video>' : '<audio controls preload="none" src="' + src + '"></audio>') + '</div>'; };
     var bk = bookOf(d.book), mine = (A[here] || []).filter(function (a) { if (seen[a.f]) return false; seen[a.f] = 1; return true; });
     if (!mine.length && A['*']) mine = A['*'].filter(function (a) { if (seen[a.f]) return false; seen[a.f] = 1; return true; });
     var rest = []; keys.forEach(function (k) { if (k === here) return; A[k].forEach(function (a) { if (!seen[a.f]) { seen[a.f] = 1; rest.push(a); } }); });
