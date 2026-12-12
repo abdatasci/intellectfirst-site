@@ -279,6 +279,23 @@
     if (!L.length) return '';
     return '<div class="sec own-apps"><h2>Only for you</h2></div><div class="grid apps3 own-apps">' + L.map(function (a) { return '<a class="card" data-own="' + esc(a.id) + '" href="' + esc(a.url) + '" target="_blank" rel="noopener noreferrer"><span class="ic"><img src="' + esc(a.icon) + '" alt="" width="44" height="44" style="display:block;border-radius:10px"></span><h3>' + esc(a.name) + '</h3><p>' + esc(a.d || '') + '</p><div class="meta"><span class="tag">🔒 Owner only</span></div></a>'; }).join('') + '</div>';
   }
+  /* Online classroom from the app (director, 12 Dec 2026): students and teachers join their class's online lesson here too,
+     not only from My IF Academy. Same rooms as /me/#/room/<class>. */
+  var CLS = null;
+  function classStrip() {
+    if (!ME || !ME.profile) return;
+    var put = function () {
+      if (!CLS || !CLS.length || $('.cls-strip') || !view()) return;
+      var h = '<div class="sec cls-strip"><h2>🎥 Online classroom</h2></div><div class="grid apps3 cls-strip">' + CLS.slice(0, 6).map(function (c) {
+        return '<a class="card" href="/me/#/room/' + encodeURIComponent(c.id) + '"><span class="ic">🎥</span><h3>' + esc(c.label || 'My class') + '</h3><p>' + esc(c.schedule || 'Join the online lesson') + '</p><span class="btn gold sm" style="margin-top:8px;display:inline-block">Join online lesson →</span></a>';
+      }).join('') + '<a class="card" href="/me/#/classroom"><span class="ic">📖</span><h3>Lessons and slides</h3><p>Your class’s book and lessons</p></a></div>';
+      var at = view().querySelector('.page-h') || view().querySelector('.hero') || view().firstElementChild;
+      if (at) at.insertAdjacentHTML('afterend', h); else view().insertAdjacentHTML('afterbegin', h);
+    };
+    if (CLS) return put();
+    fetch('/api/school/classroom', { credentials: 'same-origin', headers: hdrs() }).then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { CLS = (d && d.classes || []).filter(function (c) { return c && c.id; }); put(); }).catch(function () {});
+  }
   function unitCard(c, u, ui) {
     var n = u.lessons.length, d = u.lessons.filter(function (l) { return isDone(c.id, u.id, l.id); }).length, open = unlocked(ui, c.id), nx = u.lessons.filter(function (l) { return !isDone(c.id, u.id, l.id); })[0] || u.lessons[0];
     return '<a class="card" href="' + (open ? '#/lesson/' + c.id + '/' + u.id + '/' + nx.id : '#/course/' + c.id) + '"><span class="ic">' + (open ? c.icon : '🔒') + '</span><h3>' + esc(u.title) + '</h3><p>' + esc(c.title) + '</p><div class="bar" style="height:10px;margin-top:6px"><i style="width:' + Math.round(d / n * 100) + '%"></i></div><div class="meta"><span class="tag ' + tagFor(c.track) + '">' + esc(c.level) + '</span><span class="tag">' + d + ' / ' + n + ' lessons</span></div></a>';
@@ -1756,7 +1773,7 @@
     } catch (e) {}
     setTimeout(function () { try { wireAddOns(); } catch (e) {} }, 0);
     switch (p[0]) {
-      case '': if (APP) return vAppHome(); vHome();
+      case '': setTimeout(classStrip, 0); if (APP) return vAppHome(); vHome();
         if ((mine().length || S.teacher) && !$('.apps3') && !kidOnly()) { if (S.teacher || access().staff) { if (view().firstElementChild) view().firstElementChild.insertAdjacentHTML('afterend', appsStrip()); } else view().insertAdjacentHTML('beforeend', appsStrip().replace('<h2>IF Academy apps</h2>', '<h2>More IF Academy apps</h2>')); }
         if (!$('.own-apps')) { var os = ownerStrip(), a3 = $('.apps3'); if (os) { if (a3) a3.insertAdjacentHTML('afterend', os); else view().insertAdjacentHTML('beforeend', os); } }
         return;

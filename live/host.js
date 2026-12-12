@@ -377,8 +377,8 @@
      - A hacked player's firewall reboots with a new password and a 12-second shield.
      - Hacking the same classmate again before the next reset pays less (60%, then 35%) — no punishment any more.
      - Bounty: hacking the player in 1st place pays 50% more, so nobody can hide at the top.
-     - Revenge: for 20 seconds after being hacked, the victim can strike back once at the hacker with no password,
-       taking back what was stolen plus 25%. A revenge cannot be revenged.
+     - Revenge (no time limit since 12 Dec 2026): a hacked player can strike back at the hacker with no password,
+       taking back what was stolen plus 25%. The other player may then strike back in turn.
      - A failed attempt sends the target an anonymous alert ("someone tried your password"). */
   function newPw(P, why) {
     var pool = L.PASSWORDS.filter(function (x) { return x !== P.pw; });
@@ -438,9 +438,11 @@
     if (name === 'hack' && live) {
       var nowH = Date.now(), fail = function (why) { BUS.pub('h', 'ev', { id: ++H.evn, t: '', a: pid, b: d.to, k: 'hack', ok: 0, v: 0, quiet: 1, why: why, rev: d.revenge ? 1 : 0 }); scheduleRender(); };
       if (d.revenge) {   // strike back at the hacker: no password needed, within 20 seconds, once
-        if (!p.rev || p.rev.pid !== d.to || p.rev.until < nowH) return fail('late');
-        var back = Math.min(T.score, Math.round(p.rev.amt * 1.25)); p.rev = null;
+        // (director, 12 Dec 2026) no time limit, and the other player can strike back in turn
+        var owed = p.revs && p.revs[d.to]; if (!owed) return fail('late');
+        var back = Math.min(T.score, Math.round(owed * 1.25)); delete p.revs[d.to];
         T.score -= back; p.score += back;
+        if (back > 0) { T.revs = T.revs || {}; T.revs[pid] = (T.revs[pid] || 0) + back; }
         feed('⚡ REVENGE! ' + p.name + ' traced ' + T.name + ' and took back ' + L.fmtN(back) + ' ₿!', pid, d.to, 'hack', { v: back, ok: 1, rev: 1 });
         return scheduleRender();
       }
@@ -455,7 +457,7 @@
       amt2 = Math.min(amt2, T.score);
       T.score -= amt2; p.score += amt2;
       newPw(T); T.shield = nowH + 12000;   // the victim's firewall reboots: new password, shield for 12 seconds
-      T.rev = { pid: pid, until: nowH + 20000, amt: amt2 };
+      T.revs = T.revs || {}; T.revs[pid] = (T.revs[pid] || 0) + amt2;   // the victim can always strike back at this hacker once
       feed((bounty ? '💰 BOUNTY! ' : '') + p.name + ' hacked ' + T.name + ' and took ' + L.fmtN(amt2) + ' ₿!' + (times > 1 ? ' (again: ' + (times === 2 ? '60%' : '35%') + ')' : '') + ' 🔒 New password set.', pid, d.to, 'hack', { v: amt2, ok: 1 });
       scheduleRender(); return;
     }
