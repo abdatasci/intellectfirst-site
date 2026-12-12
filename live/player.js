@@ -248,6 +248,8 @@
   function cont(ms) { setTimeout(function () { if (S.st && S.st.phase === 'race') vPlay(); }, ms); }
   function reward() {
     var m = S.st.mode;
+    // every right answer earns something at once (director, 12 Dec 2026: "correct answer but no coin" at 0 — Double and Hack give nothing then)
+    if (m === 'gold' || m === 'hack') S.bus.pub('p', 'gain', { pid: S.pid, k: 'add', v: m === 'hack' ? 100 : 10 });
     if (m === 'gold') chests('gold'); else if (m === 'hack') chests('hack'); else if (m === 'fish') cast(); else if (m === 'cash') cashEarn();
     else if (m === 'tug' || m === 'boss' || m === 'balloon' || m === 'kart') quickHit(m);
     else if (m === 'mine') blocks();
@@ -344,6 +346,7 @@
   function apply(m, o) {
     var list = others();
     if ((o.k === 'steal' || o.k === 'swap' || o.k === 'hack') && !list.length) o = { k: 'add', v: 50, l: '+50' };
+    if (o.k === 'mul' && myScore() <= (m === 'hack' ? 100 : 10)) o = { k: 'add', v: m === 'hack' ? 200 : 25 };   // doubling nothing is no prize
     if (o.k === 'add' || o.k === 'mul' || o.k === 'lose') { S.bus.pub('p', 'gain', { pid: S.pid, k: o.k, v: o.v }); return cont(250); }
     if (o.k === 'none') return cont(200);
     if (o.k === 'hack') return mystery(list, guess);   // hacking is blind: you only find out whose server it was afterwards
