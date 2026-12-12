@@ -242,7 +242,7 @@
     mo.addEventListener('toggle', place); addEventListener('resize', place); addEventListener('scroll', place, { passive: true });
     document.addEventListener('click', function (e) { if (mo.open && !mo.contains(e.target)) mo.open = false; }); })();
   function setNav(k) { document.querySelectorAll('.nav a').forEach(function (a) { a.classList.toggle('on', a.dataset.nav === k); }); var mo = document.getElementById('navMore'); if (mo) { mo.open = false; mo.classList.toggle('on', !!mo.querySelector('a.on')); } }
-  var BOOK_NAMES = { 'b-yl-starters': 'IF Young Learners: Starters', 'b-yl-movers': 'IF Young Learners: Movers', 'b-yl-flyers': 'IF Young Learners: Flyers', 'b-ff': 'Family and Friends (Oxford)', 'b-ff1': 'Family and Friends 1 (Oxford)', 'b-ff2': 'Family and Friends 2 (Oxford)', 'b-ff3': 'Family and Friends 3 (Oxford)', 'b-yl': 'Fun for Starters / Movers (Cambridge)', 'b-ef-a0': 'English File Beginner (A0)', 'b-ef-b1p': 'English File Intermediate Plus (B1+)', 'b-ef-c1p': 'English File Advanced Plus (C1+)', 'b-flyers': 'A2 Flyers (Fun for Flyers)', 'b-pet': 'B1 Preliminary (PET)', 'b-ket': 'A2 Key (KET)', 'b-gold-b2': 'Gold Experience B2', 'b-teens-b1': 'English for Teens 13–15 (B1–B2)',
+  var BOOK_NAMES = { 'b-yl-starters': 'IF Young Learners: Starters', 'b-yl-movers': 'IF Young Learners: Movers', 'b-yl-flyers': 'IF Young Learners: Flyers', 'b-ff': 'Family and Friends (Oxford)', 'b-ff1': 'Family and Friends 1 (Oxford)', 'b-ff2': 'Family and Friends 2 (Oxford)', 'b-ff3': 'Family and Friends 3 (Oxford)', 'b-yl': 'Fun for Starters / Movers (Cambridge)', 'b-ef-a0': 'English File Beginner (A0)', 'b-ef-b1p': 'English File Intermediate Plus (B1+)', 'b-ef-c1p': 'English File Advanced Plus (C1+)', 'b-flyers': 'A2 Flyers (Fun for Flyers)', 'b-starters': 'Pre A1 Starters (Fun for Starters)', 'b-movers': 'A1 Movers (Fun for Movers)', 'b-ownit2': 'Own It! 2 (Cambridge) · PET', 'b-pet': 'B1 Preliminary (PET)', 'b-ket': 'A2 Key (KET)', 'b-gold-b2': 'Gold Experience B2', 'b-teens-b1': 'English for Teens 13–15 (B1–B2)',
     'b-speak-a2b1': 'IF Speak A2–B1', 'b-conv-b2': 'IF Conversation B2 · new', 'b-teensbook-a2b1': 'IF Teens A2–B1 · Coursebook lessons', 'b-tourism': 'IF Tourism and Hospitality · Coursebook lessons', 'b-eslb-a1': 'IF Conversation A1', 'b-eslb-a2': 'IF Conversation A2', 'b-eslb-a2b1-biz': 'IF Conversation A2–B1 Business', 'b-eslb-b1': 'IF Conversation B1', 'b-eslb-b1b2-teen': 'IF Conversation B1–B2 Teens',
     'b-eslb-b2': 'IF Conversation B2 · old slides', 'b-eslb-b2c1': 'IF Conversation B2–C1', 'b-eslb-c1': 'IF Conversation C1', 'b-eslb-c1c2': 'IF Conversation C1–C2' };
   function bookOf(id) { return ((ME && ME.books) || []).filter(function (b) { return b.id === id; })[0] || (BOOK_NAMES[id] ? { id: id, title: BOOK_NAMES[id] } : /^b-(ge|ef|teens)-[a-c][0-2]$/.test(id || '') ? { id: id, title: { ge: 'IF General English ', ef: 'English File ', teens: 'IF Teens ' }[id.split('-')[1]] + id.split('-')[2].toUpperCase() } : undefined); }
@@ -1167,7 +1167,7 @@
 
   /* ---------- IF Online Classroom: online lessons (Jitsi) + lesson slides (view-only) ---------- */
   var LESSONS = null, CKEYS = {}, VIEWER = null;
-  var BOOKS_ORDER = ['b-speak-a2b1', 'b-conv-b2', 'b-teensbook-a2b1', 'b-tourism', 'b-teens-a2', 'b-teens-b1', 'b-ef-a0', 'b-ef-a1', 'b-ef-a2', 'b-ef-b1', 'b-ef-b1p', 'b-ef-b2', 'b-ef-c1', 'b-ef-c1p', 'b-gold-b2', 'b-teens-b2', 'b-ge-a1', 'b-ge-a2', 'b-ge-b1', 'b-ge-b2', 'b-ge-c1', 'b-ge-c2', 'b-wl', 'b-flyers', 'b-ket', 'b-pet', 'b-ielts', 'b-giu', 'b-eslb-a1', 'b-eslb-a2', 'b-eslb-a2b1-biz', 'b-eslb-b1', 'b-eslb-b1b2-teen', 'b-eslb-b2', 'b-eslb-b2c1', 'b-eslb-c1', 'b-eslb-c1c2'];
+  var BOOKS_ORDER = ['b-speak-a2b1', 'b-conv-b2', 'b-teensbook-a2b1', 'b-tourism', 'b-teens-a2', 'b-teens-b1', 'b-ef-a0', 'b-ef-a1', 'b-ef-a2', 'b-ef-b1', 'b-ef-b1p', 'b-ef-b2', 'b-ef-c1', 'b-ef-c1p', 'b-gold-b2', 'b-teens-b2', 'b-ge-a1', 'b-ge-a2', 'b-ge-b1', 'b-ge-b2', 'b-ge-c1', 'b-ge-c2', 'b-wl', 'b-starters', 'b-movers', 'b-flyers', 'b-ket', 'b-ownit2', 'b-pet', 'b-ielts', 'b-giu', 'b-eslb-a1', 'b-eslb-a2', 'b-eslb-a2b1-biz', 'b-eslb-b1', 'b-eslb-b1b2-teen', 'b-eslb-b2', 'b-eslb-b2c1', 'b-eslb-c1', 'b-eslb-c1c2'];
   var REPLACED_BY = { 'b-teens-a2': 'b-teensbook-a2b1', 'b-ge-a2': 'b-speak-a2b1', 'b-ge-b2': 'b-conv-b2' };   // AI-written slides and coursebook give way to the IF coursebook and its lessons (the app course stays)
   var COURSEBOOKS = { 'b-teens-a2': 1, 'b-ge-a1': 1, 'b-ge-a2': 1, 'b-ge-b1': 1, 'b-ge-b2': 1, 'b-ge-c1': 1, 'b-ge-c2': 1 };   // IF's own courses: online + PDF coursebook
   function meetUrl(c) { return 'https://meet.jit.si/' + encodeURIComponent(c.meet) + '#userInfo.displayName=%22' + encodeURIComponent((ME && ME.profile && ME.profile.name) || '') + '%22'; }
@@ -1184,6 +1184,8 @@
   async function lessonsIndex() {
     if (!LESSONS) {
       var r = await fetch('/lessons/index.json', { cache: 'no-cache' }); LESSONS = r.ok ? await r.json() : { decks: [] };
+      // more decks kept in their own index (12 Dec 2026: Fun for Starters/Movers and Own It! 2 while another session is changing index.json)
+      try { var r2 = await fetch('/lessons/index-more.json', { cache: 'no-cache' }); if (r2.ok) { var have = {}; LESSONS.decks.forEach(function (d) { have[d.id] = 1; }); ((await r2.json()).decks || []).forEach(function (d) { if (!have[d.id]) LESSONS.decks.push(d); }); } } catch (e) {}
       // only books whose units are all like 1A, 2B, 10 are re-ordered; others (Starter, Fluency Time …) keep their own order
       var first = {}, plainU = {}; LESSONS.decks.forEach(function (d, i) { if (!(d.book in first)) { first[d.book] = i; plainU[d.book] = true; } if (!/^\d+[a-z]?$/i.test(String(d.unit || ''))) plainU[d.book] = false; });
       LESSONS.decks = LESSONS.decks.map(function (d, i) { return [d, i]; }).sort(function (x, y) {
@@ -1210,7 +1212,7 @@
   var ESLB_BY_LEVEL = { A1: ['b-eslb-a1'], A2: ['b-eslb-a2', 'b-eslb-a2b1-biz'], B1: ['b-eslb-b1', 'b-eslb-b1b2-teen', 'b-eslb-a2b1-biz'], B2: ['b-eslb-b2', 'b-eslb-b2c1', 'b-eslb-b1b2-teen'], C1: ['b-eslb-c1', 'b-eslb-b2c1', 'b-eslb-c1c2'], C2: ['b-eslb-c1c2'] };
   function studentBooks() {
     var keys = (window.IFClass && IFClass.keys(ME)) || (ME && ME.profile && ME.profile.study) || [], out = [];   // no class: the course chosen at registration
-    keys.forEach(function (k) { var b = /^book:/.test(k) ? 'b-' + k.slice(5) : /^ge:/.test(k) ? 'b-ge-' + k.slice(3).toLowerCase() : k === 'ket' ? 'b-ket' : k === 'pet' ? 'b-pet' : k === 'yl:flyers' ? 'b-flyers' : k === 'ielts' ? 'b-ielts' : ''; if (b && out.indexOf(b) < 0) out.push(b); });
+    keys.forEach(function (k) { var b = /^book:/.test(k) ? 'b-' + k.slice(5) : /^ge:/.test(k) ? 'b-ge-' + k.slice(3).toLowerCase() : k === 'ket' ? 'b-ket' : k === 'pet' ? 'b-pet' : k === 'yl:flyers' ? 'b-flyers' : k === 'yl:starters' ? 'b-starters' : k === 'yl:movers' ? 'b-movers' : k === 'ielts' ? 'b-ielts' : ''; if (b && out.indexOf(b) < 0) out.push(b); if (b === 'b-pet' && out.indexOf('b-ownit2') < 0) out.push('b-ownit2'); });
     // IF Conversation (ESL Brains lessons, director 30 Nov 2026): the conversation books of the student's level
     keys.forEach(function (k) {
       var lv = /^(ge|be):/.test(k) ? k.split(':')[1].toUpperCase() : /^book:/.test(k) ? BOOK_LEVEL[k.slice(5)] : { ket: 'A2', pet: 'B1', 'yl:flyers': 'A2', ielts: 'B2' }[k];
@@ -1257,7 +1259,7 @@
        the app as well). Young learners: Family and Friends, Fun for Starters/Movers/Flyers or IF Young Learners. */
     var bookPick = function (c, cur) {
       var t = String(c.label || '').toLowerCase(), yl = (t.match(/starters|movers|flyers/) || [''])[0], list;
-      if (yl) list = ['b-yl-' + yl].concat(yl === 'starters' ? ['b-ff1'] : yl === 'movers' ? ['b-ff2', 'b-ff3'] : ['b-ff3', 'b-ff'], [yl === 'flyers' ? 'b-flyers' : 'b-yl']);
+      if (yl) list = ['b-yl-' + yl].concat(yl === 'starters' ? ['b-ff1'] : yl === 'movers' ? ['b-ff2', 'b-ff3'] : ['b-ff3', 'b-ff'], [yl === 'flyers' ? 'b-flyers' : yl === 'starters' ? 'b-starters' : 'b-movers']);
       else list = Object.keys(byBook).filter(function (b) { return !/^b-(yl-|ff\d*$)/.test(b); });
       if (cur && list.indexOf(cur) < 0) list.unshift(cur);
       return '<label class="dd" style="margin-left:auto"><span>Book</span><select data-bookfor="' + esc(c.id) + '">' + (cur ? '' : '<option value="">— choose —</option>') +
@@ -1300,7 +1302,7 @@
     }).join('') + '</div>' : '<div class="empty">' + (staff() ? 'No classes are linked to your account yet.' : 'Your class is not linked yet. Ask the school to check your phone number.') + '</div>';
     h += '</div>';
     // the library: two dropdowns (kind of course, book) and a search; changing them redraws only the lesson grid
-    var GROUPS = [['IF Coursebook', /^b-(ge-|teens-a2$)/], ['English File', /^b-ef-/], ['Young Learners', /^b-(ff\d*|yl|yl-.*|flyers|starters|movers)$/], ['Teens', /^b-(teensbook-|teens-b|gold-)/], ['Exams', /^b-(ket|pet|ielts)$/], ['Speaking & Conversation', /^b-(eslb-|speak-|conv-)/], ['Grammar & Business', /^b-(giu|wl|tourism)$/]];
+    var GROUPS = [['IF Coursebook', /^b-(ge-|teens-a2$)/], ['English File', /^b-ef-/], ['Young Learners', /^b-(ff\d*|yl|yl-.*|flyers|starters|movers)$/], ['Teens', /^b-(teensbook-|teens-b|gold-)/], ['Exams', /^b-(ket|pet|ownit2|ielts)$/], ['Speaking & Conversation', /^b-(eslb-|speak-|conv-)/], ['Grammar & Business', /^b-(giu|wl|tourism)$/]];
     var groupOf = function (b) { for (var g = 0; g < GROUPS.length; g++) if (GROUPS[g][1].test(b)) return g; return GROUPS.length - 1; };
     var ids = Object.keys(byBook).sort(function (a, b) { return (BOOKS_ORDER.indexOf(a) + 99) % 99 - (BOOKS_ORDER.indexOf(b) + 99) % 99; });
     /* Director, 3 Dec 2026: a student's classroom shows their own course only (the class book, or the one course they chose) */
@@ -1537,9 +1539,9 @@
     cv.oncontextmenu = function (e) { e.preventDefault(); };
     // click animations: base image per slide + one patch per click (steps.json: {slide: [[x, y], ...]})
     var steps = {}, s = 0, busy = Promise.resolve(), still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var SRC = d.store ? '/api/school/media/lessons/' + id + '/' : '/lessons/' + id + '/';   // d.store: private media store (book pages, audio), never in the public repo
+    var SRC = d.store ? '/api/school/media/lessons/' + id + '/' + (d.sk ? d.sk + '/' : '') : '/lessons/' + id + '/';   // sk: a store folder per rebuild, so a new version never shows on the live deck before it is published   // d.store: private media store (book pages, audio), never in the public repo
     try { var sr = await fetch(SRC + 'steps.json?v=' + d.v); if (sr.ok) steps = await sr.json(); } catch (e) {}
-    var AUD = {}; if (d.store || d.aud) { try { var ar = await fetch('/api/school/media/lessons/' + id + '/audio.json?v=' + (d.av || d.v)); if (ar.ok) AUD = await ar.json(); } catch (e) {} }
+    var AUD = {}; if (d.store || d.aud) { try { var ar = await fetch('/api/school/media/lessons/' + id + '/audio' + (d.ak ? '-' + d.ak : '') + '.json?v=' + (d.av || d.v)); if (ar.ok) AUD = audShift(await ar.json(), d); } catch (e) {} }
     var fr = document.createElement('canvas'), fx; fr.width = d.w; fr.height = d.h; fx = fr.getContext('2d');   // the current frame, no watermark
     var old = document.createElement('canvas'), ox; old.width = d.w; old.height = d.h; ox = old.getContext('2d');
     function img(name) {
@@ -3485,10 +3487,16 @@
 
   /* ---------- router ---------- */
   /* a slide's coursebook audio and video on a phone (QR code in the lesson player): #/play/<lesson>/<slide> */
+  /* bb [at, n]: n Grammar/Vocabulary Bank slides were put in at slide at (12 Dec 2026); audio.json keeps the old slide numbers */
+  function audShift(A, d) {
+    if (!d || !d.bb || !A) return A; var o = {};
+    Object.keys(A).forEach(function (k) { o[k === '*' || +k < d.bb[0] ? k : String(+k + d.bb[1])] = A[k]; });
+    return o;
+  }
   async function vPlay(id, sn) {
     view.innerHTML = '<div class="empty" style="margin-top:30px">Loading…</div>';
     var d = ((await lessonsIndex()).decks || []).filter(function (x) { return x.id === id; })[0];
-    var A = null; try { var r = await fetch('/api/school/media/lessons/' + id + '/audio.json?v=' + (d ? d.av || d.v : '')); if (r.status === 403) A = 403; else if (r.ok) A = await r.json(); } catch (e) {}
+    var A = null; try { var r = await fetch('/api/school/media/lessons/' + id + '/audio' + (d && d.ak ? '-' + d.ak : '') + '.json?v=' + (d ? d.av || d.v : '')); if (r.status === 403) A = 403; else if (r.ok) A = audShift(await r.json(), d); } catch (e) {}
     if (A === 403) { view.innerHTML = '<div class="empty" style="margin-top:30px">This audio is for IF Academy students and teachers. Please sign in with your school account.</div>'; return; }
     if (!d || !A) { view.innerHTML = '<div class="empty" style="margin-top:30px">No audio found for this lesson. <a href="#/">Back</a></div>'; return; }
     var keys = Object.keys(A).filter(function (k) { return k !== '*'; }).map(Number).sort(function (a, b) { return a - b; }), here = +sn || keys[0], seen = {};
