@@ -490,7 +490,7 @@ async function flyersPet20261212() {
     if (/closed/i.test(c.label || '') || c.closed || c.endDate || c.left) continue;
     let want = null, lib = null;
     if (/flyers/.test(k)) want = ['b-flyers'];
-    else if (/(^|[^a-z])pet($|[^a-z])/i.test(c.label || '') || /^pet/.test(k)) { want = ['b-ownit2', 'b-pet']; lib = 'pet-a2b1-s'; }
+    else if (/(^|[^a-z])pet|pet/.test(k) && !/compet|carpet|peter/.test(k)) { want = ['b-ownit2', 'b-pet']; lib = 'pet-a2b1-s'; }
     if (!want) continue;
     const had = Array.isArray(c.deckBooks) ? c.deckBooks : (c.deckBook ? [c.deckBook] : []);
     c.deckBooks = [...new Set(want.concat(had))].slice(0, 8); c.deckBook = c.deckBooks[0];
