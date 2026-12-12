@@ -413,22 +413,22 @@
       var t = setTimeout(vPlay, 2200); $('#nx').onclick = function () { clearTimeout(t); vPlay(); };
     }, 900);
   }
-  /* Revenge: for 20 seconds after being hacked, one tap strikes back at the hacker (no password needed). */
+  /* Revenge: after being hacked, one tap strikes back at the hacker (no password needed, no time limit). */
   function revenge(e) {
     var who = (S.st && S.st.all || []).filter(function (x) { return x[0] === e.a; })[0], name = who ? who[1] : 'the hacker';
-    var old = document.getElementById('revbtn'); if (old) old.remove();
-    var b = document.createElement('button'); b.id = 'revbtn'; b.className = 'btn revbtn'; document.body.appendChild(b);
-    var end = Date.now() + 20000, tick = function () { var s = Math.ceil((end - Date.now()) / 1000); if (s <= 0 || !b.isConnected) { b.remove(); return clearInterval(iv); } b.textContent = '⚡ Strike back at ' + name + ' (' + s + 's)'; };
-    var iv = setInterval(tick, 250); tick();
-    b.onclick = function () { clearInterval(iv); b.remove(); L.sfx('hack'); S.bus.pub('p', 'hack', { pid: S.pid, to: e.a, revenge: 1 }); };
+    // one button per hacker, kept until used (director, 12 Dec 2026: players must always be able to hack back)
+    var box = document.getElementById('revbox'); if (!box) { box = document.createElement('div'); box.id = 'revbox'; box.style.cssText = 'position:fixed;left:0;right:0;bottom:12px;display:flex;flex-direction:column;align-items:center;gap:8px;z-index:50;pointer-events:none'; document.body.appendChild(box); }
+    if (document.getElementById('rev-' + e.a)) return;
+    var b = document.createElement('button'); b.id = 'rev-' + e.a; b.className = 'btn revbtn'; b.style.cssText = 'position:static;transform:none;pointer-events:auto'; b.textContent = '⚡ Strike back at ' + name; box.appendChild(b);
+    b.onclick = function () { b.remove(); L.sfx('hack'); S.bus.pub('p', 'hack', { pid: S.pid, to: e.a, revenge: 1 }); };
   }
   function onEvent(e) {
-    if (e && e.k === 'hack' && e.rev && e.a === S.pid) { if (e.ok) { L.sfx('win'); toast('⚡ Revenge! You took back ' + L.fmtN(e.v) + ' ₿', 'gold'); } else toast('Too late — the trace was lost.', 'bad'); return; }
+    if (e && e.k === 'hack' && e.rev && e.a === S.pid) { if (e.ok) { L.sfx('win'); toast('⚡ Revenge! You took back ' + L.fmtN(e.v) + ' ₿', 'gold'); } else toast('You already struck back at that player.', 'bad'); return; }
     if (!e || !S.pid) return;
     if (e.a === S.pid && e.k === 'hack' && S.hackWait) return S.hackWait(e);
     if (e.k === 'trace' && e.b === S.pid && S.hackWait) return S.hackWait(e);
     if (e.k === 'hack' && e.b === S.pid && !e.ok && e.why !== 'shield' && e.why !== 'late' && !e.rev) { toast('⚠️ Someone just tried to break into your server — wrong password!', 'gold'); return; }   // anonymous
-    if (e.b === S.pid && !e.quiet && e.t) { toast(e.k === 'hack' ? '🚨 ' + e.t : e.t, 'bad'); L.sfx('bad'); if (navigator.vibrate) navigator.vibrate([80, 50, 80]); if (e.k === 'hack' && e.ok && !e.rev && e.a) revenge(e); return; }
+    if (e.b === S.pid && !e.quiet && e.t) { toast(e.k === 'hack' ? '🚨 ' + e.t : e.t, 'bad'); L.sfx('bad'); if (navigator.vibrate) navigator.vibrate([80, 50, 80]); if (e.k === 'hack' && e.ok && e.a) revenge(e); return; }
     if (e.k === 'fz') { toast(e.t, 'gold'); L.sfx('win'); }
   }
 
