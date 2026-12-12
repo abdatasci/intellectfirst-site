@@ -11262,7 +11262,7 @@
    ],
    [
     "L",
-    "This is Marat."
+    "This is Lukas."
    ],
    [
     "L",
@@ -11282,7 +11282,7 @@
    ],
    [
     "L",
-    "He's from England, but he lives in Kostanay now."
+    "He's from England, but he lives in Manchester now."
    ],
    [
     "L",
@@ -11298,10 +11298,10 @@
   "deck": "ge-a1-1c",
   "slide": 7,
   "kind": "listening",
-  "situation": "Aliya meets a new student before class.",
-  "listen_for": "Where is Tom from? Aliya is a university student.",
+  "situation": "Amira meets a new student before class.",
+  "listen_for": "Where is Tom from? Amira is a university student.",
   "speakers": {
-   "A": "Aliya",
+   "A": "Amira",
    "B": "Tom"
   },
   "voices": {
@@ -11319,7 +11319,7 @@
    ],
    [
     "A",
-    "My name is Aliya. Nice to meet you, Tom. Where are you from?"
+    "My name is Amira. Nice to meet you, Tom. Where are you from?"
    ],
    [
     "B",
@@ -11327,7 +11327,7 @@
    ],
    [
     "A",
-    "I'm from Kostanay. I'm a student at the university. Are you a student too?"
+    "I'm from Cairo. I'm a student at the university. Are you a student too?"
    ],
    [
     "B",
@@ -11339,7 +11339,7 @@
    ],
    [
     "B",
-    "No, I'm not married. Oh — the class is starting. See you later, Aliya!"
+    "No, I'm not married. Oh — the class is starting. See you later, Amira!"
    ]
   ]
  },
@@ -11358,11 +11358,11 @@
   "lines": [
    [
     "L",
-    "Hi, I'm Asel."
+    "Hi, I'm Yuki."
    ],
    [
     "L",
-    "I live with my family in a flat in Kostanay."
+    "I live with my family in a flat in Manchester."
    ],
    [
     "L",
@@ -11382,7 +11382,7 @@
    ],
    [
     "L",
-    "My sister is Aruzhan."
+    "My sister is Priya."
    ],
    [
     "L",
@@ -11409,7 +11409,7 @@
   "situation": "Dana phones her brother about her new flat.",
   "listen_for": "How many bedrooms has the flat got? Who lives with Dana?",
   "speakers": {
-   "A": "Arman",
+   "A": "Diego",
    "B": "Dana"
   },
   "voices": {
@@ -11431,7 +11431,7 @@
    ],
    [
     "B",
-    "My sister, Madina. Her bedroom is next to the kitchen."
+    "My sister, Fatima. Her bedroom is next to the kitchen."
    ],
    [
     "A",
@@ -11462,11 +11462,11 @@
   "lines": [
    [
     "L",
-    "Aigerim is a nurse."
+    "Chloe is a nurse."
    ],
    [
     "L",
-    "She works at a hospital in Kostanay."
+    "She works at a hospital in Manchester."
    ],
    [
     "L",
@@ -11499,10 +11499,10 @@
   "slide": 7,
   "kind": "listening",
   "situation": "Two new classmates talk about their daily routines.",
-  "listen_for": "What time does Arman get up? Where does Arman go before work?",
+  "listen_for": "What time does Diego get up? Where does Diego go before work?",
   "speakers": {
    "A": "Dana",
-   "B": "Arman"
+   "B": "Diego"
   },
   "voices": {
    "A": "af",
@@ -11511,7 +11511,7 @@
   "lines": [
    [
     "A",
-    "Hi Arman! What time do you get up in the morning?"
+    "Hi Diego! What time do you get up in the morning?"
    ],
    [
     "B",
@@ -11554,7 +11554,7 @@
   "lines": [
    [
     "L",
-    "Every Saturday, Marat and his grandmother go to the central market."
+    "Every Saturday, Lukas and his grandmother go to the central market."
    ],
    [
     "L",
@@ -11562,7 +11562,7 @@
    ],
    [
     "L",
-    "Marat's grandmother always asks, 'How much is it?"
+    "Lukas's grandmother always asks, 'How much is it?"
    ],
    [
     "L",
@@ -11582,7 +11582,7 @@
    ],
    [
     "L",
-    "At the end, Marat buys a bottle of juice and some bread."
+    "At the end, Lukas buys a bottle of juice and some bread."
    ],
    [
     "L",
@@ -11623,7 +11623,7 @@
    ],
    [
     "A",
-    "The tomatoes are eight hundred tenge a kilo."
+    "The tomatoes are two euros a kilo."
    ],
    [
     "B",
@@ -11631,7 +11631,7 @@
    ],
    [
     "A",
-    "Sorry, we haven't got any today. That's one thousand three hundred tenge, please."
+    "Sorry, we haven't got any today. That's three euros twenty, please."
    ]
   ]
  },
@@ -11654,7 +11654,7 @@
    ],
    [
     "L",
-    "It's a small town near Kostanay."
+    "It's a small town near Manchester."
    ],
    [
     "L",
@@ -11707,7 +11707,7 @@
    ],
    [
     "B",
-    "Yes, there's a bank in Abay Street."
+    "Yes, there's a bank in Oxford Street."
    ],
    [
     "A",
@@ -11750,7 +11750,7 @@
   "lines": [
    [
     "L",
-    "Hi, I'm Timur and this is my family."
+    "Hi, I'm Kenji and this is my family."
    ],
    [
     "L",
@@ -11762,7 +11762,7 @@
    ],
    [
     "L",
-    "She can make fantastic plov!"
+    "She can make fantastic sushi!"
    ],
    [
     "L",
@@ -11770,7 +11770,7 @@
    ],
    [
     "L",
-    "My sister Aruzhan is twelve."
+    "My sister Priya is twelve."
    ],
    [
     "L",
@@ -11803,10 +11803,10 @@
   "slide": 7,
   "kind": "listening",
   "situation": "Two friends talk about what they can do.",
-  "listen_for": "Timur can swim. What instrument can Timur play?",
+  "listen_for": "Kenji can swim. What instrument can Kenji play?",
   "speakers": {
-   "A": "Timur",
-   "B": "Aruzhan"
+   "A": "Kenji",
+   "B": "Priya"
   },
   "voices": {
    "A": "am",
@@ -11815,7 +11815,7 @@
   "lines": [
    [
     "A",
-    "Aruzhan, can you swim?"
+    "Priya, can you swim?"
    ],
    [
     "B",
@@ -11835,7 +11835,7 @@
    ],
    [
     "B",
-    "I like dancing and cooking. I can make great plov!"
+    "I like dancing and cooking. I can make great curry!"
    ],
    [
     "A",
@@ -11851,7 +11851,7 @@
   "deck": "ge-a1-7c",
   "slide": 4,
   "kind": "reading",
-  "situation": "Read along: “A message from Almaty”",
+  "situation": "Read along: “A message from Edinburgh”",
   "listen_for": "",
   "speakers": {
    "L": "Reader"
@@ -11866,11 +11866,11 @@
    ],
    [
     "L",
-    "I'm writing this message from a café in Almaty."
+    "I'm writing this message from a café in Edinburgh."
    ],
    [
     "L",
-    "It's very different from Kostanay!"
+    "It's very different from Manchester!"
    ],
    [
     "L",
@@ -11898,7 +11898,7 @@
    ],
    [
     "L",
-    "Is it snowing in Kostanay?"
+    "Is it snowing in Manchester?"
    ],
    [
     "L",
@@ -11906,7 +11906,7 @@
    ],
    [
     "L",
-    "— Aliya"
+    "— Amira"
    ]
   ]
  },
@@ -11915,9 +11915,9 @@
   "slide": 7,
   "kind": "listening",
   "situation": "Two friends talk on a video call.",
-  "listen_for": "Where is Ben? What is the weather like in Kostanay?",
+  "listen_for": "Where is Ben? What is the weather like in Oslo?",
   "speakers": {
-   "A": "Aliya",
+   "A": "Amira",
    "B": "Ben"
   },
   "voices": {
@@ -11935,7 +11935,7 @@
    ],
    [
     "A",
-    "Lucky you! It's snowing here in Kostanay. I'm wearing my big coat and my boots."
+    "Lucky you! It's snowing here in Oslo. I'm wearing my big coat and my boots."
    ],
    [
     "B",
@@ -11978,7 +11978,7 @@
    ],
    [
     "L",
-    "My grandmother made baursaks and we had tea in the garden."
+    "My grandmother made pancakes and we had tea in the garden."
    ],
    [
     "L",
@@ -12007,10 +12007,10 @@
   "slide": 7,
   "kind": "listening",
   "situation": "Colleagues talk on Monday morning.",
-  "listen_for": "Where did Saule go? Who did she visit?",
+  "listen_for": "Where did Sofia go? Who did she visit?",
   "speakers": {
-   "A": "Marat",
-   "B": "Saule"
+   "A": "Lukas",
+   "B": "Sofia"
   },
   "voices": {
    "A": "am",
@@ -12019,11 +12019,11 @@
   "lines": [
    [
     "A",
-    "Morning, Saule! How was your weekend?"
+    "Morning, Sofia! How was your weekend?"
    ],
    [
     "B",
-    "It was great, thanks. I went to Almaty."
+    "It was great, thanks. I went to Rome."
    ],
    [
     "A",
@@ -12062,7 +12062,7 @@
   "lines": [
    [
     "L",
-    "My name is Aruzhan and I live in Kostanay."
+    "My name is Priya and I live in Manchester."
    ],
    [
     "L",
@@ -12102,7 +12102,7 @@
    ],
    [
     "L",
-    "Her mum makes great baursaks."
+    "Her mum makes great pancakes."
    ],
    [
     "L",
@@ -12114,10 +12114,10 @@
   "deck": "ge-a1-9c",
   "slide": 7,
   "kind": "listening",
-  "situation": "Aruzhan calls her friend Dana.",
+  "situation": "Priya calls her friend Dana.",
   "listen_for": "When do they want to meet? Where do they meet?",
   "speakers": {
-   "A": "Aruzhan",
+   "A": "Priya",
    "B": "Dana"
   },
   "voices": {
@@ -12155,7 +12155,7 @@
   "deck": "ge-a1-10c",
   "slide": 4,
   "kind": "reading",
-  "situation": "Read along: “Nauryz in our family”",
+  "situation": "Read along: “Nowruz in our family”",
   "listen_for": "",
   "speakers": {
    "L": "Reader"
@@ -12166,19 +12166,19 @@
   "lines": [
    [
     "L",
-    "Nauryz is on the twenty-second of March."
+    "Nowruz is on the twenty-first of March."
    ],
    [
     "L",
-    "It's the start of spring and the new year for many people in Kazakhstan."
+    "It's the start of spring and the new year for many people in Iran and other countries."
    ],
    [
     "L",
-    "In my family, we celebrate it at my grandparents' house."
+    "In my family, we celebrate it at my grandparents' house in Tehran."
    ],
    [
     "L",
-    "My grandmother makes nauryz kozhe, a traditional soup with seven things in it."
+    "My grandmother makes ash reshteh, a traditional soup with noodles and green herbs."
    ],
    [
     "L",
@@ -12186,15 +12186,15 @@
    ],
    [
     "L",
-    "The children wear traditional clothes and sing songs."
+    "The children wear new clothes and sing songs."
    ],
    [
     "L",
-    "In the afternoon we go to the square in the city centre."
+    "In the afternoon we go to the park in the city centre."
    ],
    [
     "L",
-    "There is music, dancing and horse games."
+    "There is music, dancing and a big picnic."
    ],
    [
     "L",
@@ -12202,7 +12202,7 @@
    ],
    [
     "L",
-    "I want to learn how to make baursaks."
+    "I want to learn how to make sweet cookies."
    ]
   ]
  },
@@ -12210,11 +12210,11 @@
   "deck": "ge-a1-10c",
   "slide": 7,
   "kind": "listening",
-  "situation": "Marat invites Aliya to his birthday party.",
+  "situation": "Lukas invites Amira to his birthday party.",
   "listen_for": "When is the party? Where is the party?",
   "speakers": {
-   "A": "Marat",
-   "B": "Aliya"
+   "A": "Lukas",
+   "B": "Amira"
   },
   "voices": {
    "A": "am",
@@ -12223,7 +12223,7 @@
   "lines": [
    [
     "A",
-    "Aliya, it's my birthday on Saturday. Would you like to come to my party?"
+    "Amira, it's my birthday on Saturday. Would you like to come to my party?"
    ],
    [
     "B",
@@ -12251,7 +12251,7 @@
   "deck": "ge-a1-11c",
   "slide": 4,
   "kind": "reading",
-  "situation": "Read along: “Ask Dr Aigerim”",
+  "situation": "Read along: “Ask Dr Chloe”",
   "listen_for": "",
   "speakers": {
    "L": "Reader"
@@ -12262,11 +12262,11 @@
   "lines": [
    [
     "L",
-    "Every week, Dr Aigerim answers your questions."
+    "Every week, Dr Chloe answers your questions."
    ],
    [
     "L",
-    "Dear Dr Aigerim, I'm a student and I often have headaches in the evening."
+    "Dear Dr Chloe, I'm a student and I often have headaches in the evening."
    ],
    [
     "L",
@@ -12278,11 +12278,11 @@
    ],
    [
     "L",
-    "— Timur, 19"
+    "— Kenji, 19"
    ],
    [
     "L",
-    "Dear Timur, Don't sit at your computer for six hours!"
+    "Dear Kenji, Don't sit at your computer for six hours!"
    ],
    [
     "L",
@@ -12314,7 +12314,7 @@
    ],
    [
     "L",
-    "— Dr Aigerim"
+    "— Dr Chloe"
    ]
   ]
  },
@@ -12322,11 +12322,11 @@
   "deck": "ge-a1-11c",
   "slide": 7,
   "kind": "listening",
-  "situation": "Timur is at the doctor's.",
-  "listen_for": "What's the matter with Timur? How long should he stay in bed?",
+  "situation": "Kenji is at the doctor's.",
+  "listen_for": "What's the matter with Kenji? How long should he stay in bed?",
   "speakers": {
    "A": "Doctor",
-   "B": "Timur"
+   "B": "Kenji"
   },
   "voices": {
    "A": "af",
@@ -12378,15 +12378,15 @@
   "lines": [
    [
     "L",
-    "This summer my family is going to visit Burabay."
+    "This summer my family is going to visit the Lake District."
    ],
    [
     "L",
-    "It's a beautiful place in the north of Kazakhstan, with lakes, mountains and forests."
+    "It's a beautiful place in the north of England, with lakes, mountains and forests."
    ],
    [
     "L",
-    "We're going to take the train from Kostanay to Kokshetau, and then a bus to the lake."
+    "We're going to take the train from London to Windermere, and then a bus to the lake."
    ],
    [
     "L",
@@ -12419,10 +12419,10 @@
   "slide": 7,
   "kind": "listening",
   "situation": "Two friends talk about the summer.",
-  "listen_for": "Who is Saule going to visit? How is Saule going to travel?",
+  "listen_for": "Who is Sofia going to visit? How is Sofia going to travel?",
   "speakers": {
-   "A": "Arman",
-   "B": "Saule"
+   "A": "Diego",
+   "B": "Sofia"
   },
   "voices": {
    "A": "am",
@@ -12431,11 +12431,11 @@
   "lines": [
    [
     "A",
-    "What are you going to do this summer, Saule?"
+    "What are you going to do this summer, Sofia?"
    ],
    [
     "B",
-    "I'm going to visit my cousins in Almaty. We're going to walk in the mountains."
+    "I'm going to visit my cousins in Barcelona. We're going to walk in the mountains."
    ],
    [
     "A",
@@ -12463,7 +12463,7 @@
   "deck": "ge-a2-1c",
   "slide": 4,
   "kind": "reading",
-  "situation": "Read along: “A day in Kostanay”",
+  "situation": "Read along: “A day in Manchester”",
   "listen_for": "",
   "speakers": {
    "L": "Reader"
@@ -12474,7 +12474,7 @@
   "lines": [
    [
     "L",
-    "Aigerim is twenty-four and she works at a travel agency in the centre of Kostanay."
+    "Chloe is twenty-four and she works at a travel agency in the centre of Manchester."
    ],
    [
     "L",
@@ -12502,7 +12502,7 @@
    ],
    [
     "L",
-    "Aigerim finishes work at six."
+    "Chloe finishes work at six."
    ],
    [
     "L",
@@ -12527,10 +12527,10 @@
   "slide": 8,
   "kind": "listening",
   "situation": "Two people talk about their daily routine on a radio show.",
-  "listen_for": "What time does Erlan get up? Where does he have breakfast?",
+  "listen_for": "What time does Mateo get up? Where does he have breakfast?",
   "speakers": {
    "A": "Host",
-   "B": "Erlan"
+   "B": "Mateo"
   },
   "voices": {
    "A": "af",
@@ -12539,7 +12539,7 @@
   "lines": [
    [
     "A",
-    "Welcome back to Morning Kostanay. Today we're talking about routines. Erlan, you're a nurse. What time do you get up?"
+    "Welcome back to Morning Dublin. Today we're talking about routines. Mateo, you're a nurse. What time do you get up?"
    ],
    [
     "B",
@@ -12586,7 +12586,7 @@
   "lines": [
    [
     "L",
-    "Daniyar opened his small café two years ago."
+    "Omar opened his small café two years ago."
    ],
    [
     "L",
@@ -12610,7 +12610,7 @@
    ],
    [
     "L",
-    "They want good food and friendly service,\" Daniyar explains."
+    "They want good food and friendly service,\" Omar explains."
    ],
    [
     "L",
@@ -12626,7 +12626,7 @@
    ],
    [
     "L",
-    "Daniyar's plan for next year?"
+    "Omar's plan for next year?"
    ],
    [
     "L",
@@ -12675,7 +12675,7 @@
    ],
    [
     "A",
-    "That's two thousand four hundred tenge, please."
+    "That's seven pounds fifty, please."
    ],
    [
     "B",
@@ -12702,7 +12702,7 @@
   "lines": [
    [
     "L",
-    "Last March, Timur and his friend Asel decided to travel to Almaty for a long weekend."
+    "Last March, Kenji and his friend Yuki decided to travel to Edinburgh for a long weekend."
    ],
    [
     "L",
@@ -12714,11 +12714,11 @@
    ],
    [
     "L",
-    "\"We were tired and a bit angry,\" Timur remembers."
+    "\"We were tired and a bit angry,\" Kenji remembers."
    ],
    [
     "L",
-    "\"But then we met a family from Shymkent on the platform."
+    "\"But then we met a family from Bristol on the platform."
    ],
    [
     "L",
@@ -12734,7 +12734,7 @@
    ],
    [
     "L",
-    "\"We didn't see everything,\" says Asel, \"but it was a great trip."
+    "\"We didn't see everything,\" says Yuki, \"but it was a great trip."
    ],
    [
     "L",
@@ -12749,7 +12749,7 @@
   "situation": "Two friends talk about a holiday.",
   "listen_for": "Where did Sara go? How late was the flight?",
   "speakers": {
-   "A": "Nurlan",
+   "A": "Jin",
    "B": "Sara"
   },
   "voices": {
@@ -12806,7 +12806,7 @@
   "lines": [
    [
     "L",
-    "Two years ago, Dina was travelling from Kostanay to Astana by train."
+    "Two years ago, Dina was travelling from Manchester to London by train."
    ],
    [
     "L",
@@ -12814,7 +12814,7 @@
    ],
    [
     "L",
-    "Suddenly, she realised the train was leaving Astana!"
+    "Suddenly, she realised the train was leaving London!"
    ],
    [
     "L",
@@ -12830,7 +12830,7 @@
    ],
    [
     "L",
-    "Her name was Saule, and she was a teacher, like Dina."
+    "Her name was Sofia, and she was a teacher, like Dina."
    ],
    [
     "L",
@@ -12838,7 +12838,7 @@
    ],
    [
     "L",
-    "In the end, Saule became Dina's best friend — and now they work at the same school!"
+    "In the end, Sofia became Dina's best friend — and now they work at the same school!"
    ]
   ]
  },
@@ -12847,10 +12847,10 @@
   "slide": 7,
   "kind": "listening",
   "situation": "A woman tells her friend what happened last night.",
-  "listen_for": "What was the weather like? What was Gulnara doing?",
+  "listen_for": "What was the weather like? What was Isabel doing?",
   "speakers": {
-   "A": "Gulnara",
-   "B": "Erlan"
+   "A": "Isabel",
+   "B": "Mateo"
   },
   "voices": {
    "A": "af",
@@ -12895,7 +12895,7 @@
   "deck": "ge-a2-5c",
   "slide": 4,
   "kind": "reading",
-  "situation": "Read along: “Arman's big year”",
+  "situation": "Read along: “Diego's big year”",
   "listen_for": "",
   "speakers": {
    "L": "Reader"
@@ -12906,11 +12906,11 @@
   "lines": [
    [
     "L",
-    "Next year is going to be a big year for Arman."
+    "Next year is going to be a big year for Diego."
    ],
    [
     "L",
-    "He's finishing school in May, and in September he's going to start university in Almaty."
+    "He's finishing school in May, and in September he's going to start university in Edinburgh."
    ],
    [
     "L",
@@ -12926,7 +12926,7 @@
    ],
    [
     "L",
-    "Arman thinks it will probably be difficult at first, but he's sure he'll make new friends."
+    "Diego thinks it will probably be difficult at first, but he's sure he'll make new friends."
    ],
    [
     "L",
@@ -12938,7 +12938,7 @@
    ],
    [
     "L",
-    "'Don't worry, Mum,' Arman answers."
+    "'Don't worry, Mum,' Diego answers."
    ],
    [
     "L",
@@ -12959,10 +12959,10 @@
   "slide": 7,
   "kind": "listening",
   "situation": "Two students talk about their plans.",
-  "listen_for": "Where is Asel going to work? Who is Nurlan going to visit?",
+  "listen_for": "Where is Yuki going to work? Who is Jin going to visit?",
   "speakers": {
-   "A": "Nurlan",
-   "B": "Asel"
+   "A": "Jin",
+   "B": "Yuki"
   },
   "voices": {
    "A": "am",
@@ -12975,7 +12975,7 @@
    ],
    [
     "B",
-    "I'm going to work in a café in Burabay. What about you?"
+    "I'm going to work in a café in Nice. What about you?"
    ],
    [
     "A",
@@ -13014,39 +13014,39 @@
   "lines": [
    [
     "L",
-    "Kazakhstan has had two famous capitals."
+    "Brazil has had two famous capitals."
    ],
    [
     "L",
-    "Almaty was the capital until 1997."
+    "Rio de Janeiro was the capital until 1960."
    ],
    [
     "L",
-    "It's still the biggest city in the country, with a population of over two million."
+    "It's still one of the biggest cities in the country, with a population of over six million."
    ],
    [
     "L",
-    "It's older and greener than Astana, and the mountains are very close."
+    "It's older and greener than Brasília, and the mountains and beaches are very close."
    ],
    [
     "L",
-    "But it's also more crowded and more polluted, especially in winter."
+    "But it's also more crowded and more polluted."
    ],
    [
     "L",
-    "Astana became the capital in 1997."
+    "Brasília became the capital in 1960."
    ],
    [
     "L",
-    "It's smaller than Almaty, but it's growing fast."
+    "It's smaller than Rio, but it's growing fast."
    ],
    [
     "L",
-    "It's one of the most modern cities in Central Asia, with amazing buildings."
+    "It's one of the most modern cities in South America, with amazing buildings."
    ],
    [
     "L",
-    "The winters there are much colder and windier — it's one of the coldest capitals in the world!"
+    "It was built in only four years — it's one of the newest capitals in the world!"
    ]
   ]
  },
@@ -13055,10 +13055,10 @@
   "slide": 7,
   "kind": "listening",
   "situation": "Two friends compare where they live.",
-  "listen_for": "Askar says the village is more… Which is quieter, according to Dina?",
+  "listen_for": "Ahmed says the village is more… Which is quieter, according to Dina?",
   "speakers": {
    "A": "Dina",
-   "B": "Askar"
+   "B": "Ahmed"
   },
   "voices": {
    "A": "af",
@@ -13075,7 +13075,7 @@
    ],
    [
     "A",
-    "I agree. Kostanay is quieter than Almaty, but it's not as quiet as my grandmother's village."
+    "I agree. Porto is quieter than Lisbon, but it's not as quiet as my grandmother's village."
    ],
    [
     "B",
@@ -13114,7 +13114,7 @@
    ],
    [
     "L",
-    "I've tried paragliding, and I've seen a famous band in concert in Almaty."
+    "I've tried paragliding, and I've seen a famous band in concert in Edinburgh."
    ],
    [
     "L",
@@ -13126,7 +13126,7 @@
    ],
    [
     "L",
-    "I've never seen the ocean, only the Caspian Sea."
+    "I've never seen the ocean, only the Baltic Sea."
    ],
    [
     "L",
@@ -13147,10 +13147,10 @@
   "slide": 7,
   "kind": "listening",
   "situation": "A short interview for a student magazine.",
-  "listen_for": "How many countries has Daniyar visited? What did he try in France?",
+  "listen_for": "How many countries has Omar visited? What did he try in France?",
   "speakers": {
    "A": "Reporter",
-   "B": "Daniyar"
+   "B": "Omar"
   },
   "voices": {
    "A": "af",
@@ -13310,7 +13310,7 @@
   "lines": [
    [
     "L",
-    "Every November, shops in Kazakhstan have big discounts for Black Friday."
+    "Every November, shops in the UK have big discounts for Black Friday."
    ],
    [
     "L",
@@ -13322,7 +13322,7 @@
    ],
    [
     "L",
-    "Asel, 24, from Kostanay, is a fan."
+    "Yuki, 24, from Manchester, is a fan."
    ],
    [
     "L",
@@ -13342,7 +13342,7 @@
    ],
    [
     "L",
-    "Daniyar, 31, thinks Black Friday is a trap."
+    "Omar, 31, thinks Black Friday is a trap."
    ],
    [
     "L",
@@ -13434,11 +13434,11 @@
   "lines": [
    [
     "L",
-    "Last month Madi and his wife Gulnur moved to their first flat."
+    "Last month Leo and his wife Mei moved to their first flat."
    ],
    [
     "L",
-    "It's in a new building in a quiet neighbourhood near the Tobol river."
+    "It's in a new building in a quiet neighbourhood near the river."
    ],
    [
     "L",
@@ -13446,7 +13446,7 @@
    ],
    [
     "L",
-    "\"We've already bought a bed and a sofa,\" says Gulnur, \"but we haven't found a good table yet."
+    "\"We've already bought a bed and a sofa,\" says Mei, \"but we haven't found a good table yet."
    ],
    [
     "L",
@@ -13458,15 +13458,15 @@
    ],
    [
     "L",
-    "Madi does the washing-up and vacuums the floors."
+    "Leo does the washing-up and vacuums the floors."
    ],
    [
     "L",
-    "Gulnur cooks and tidies the kitchen."
+    "Mei cooks and tidies the kitchen."
    ],
    [
     "L",
-    "\"We've just made a list of jobs for every day,\" Madi laughs."
+    "\"We've just made a list of jobs for every day,\" Leo laughs."
    ],
    [
     "L",
@@ -13490,11 +13490,11 @@
   "deck": "ge-a2-10c",
   "slide": 8,
   "kind": "listening",
-  "situation": "Gulnur phones Madi before guests arrive.",
-  "listen_for": "What time are the guests coming? What has Madi just done?",
+  "situation": "Mei phones Leo before guests arrive.",
+  "listen_for": "What time are the guests coming? What has Leo just done?",
   "speakers": {
-   "A": "Gulnur",
-   "B": "Madi"
+   "A": "Mei",
+   "B": "Leo"
   },
   "voices": {
    "A": "af",
@@ -13503,7 +13503,7 @@
   "lines": [
    [
     "A",
-    "Madi, our guests are coming at seven. Have you tidied the living room yet?"
+    "Leo, our guests are coming at seven. Have you tidied the living room yet?"
    ],
    [
     "B",
@@ -13554,7 +13554,7 @@
    ],
    [
     "L",
-    "Erasyl, 17, wrote about his grandmother: \"She was a teacher in a small village where there was no electricity."
+    "Arjun, 17, wrote about his grandmother: \"She was a teacher in a small village where there was no electricity."
    ],
    [
     "L",
@@ -13583,10 +13583,10 @@
   "slide": 8,
   "kind": "listening",
   "situation": "Two students talk about a person who inspires them.",
-  "listen_for": "Who did Erasyl write about? Where were the lessons?",
+  "listen_for": "Who did Arjun write about? Where were the lessons?",
   "speakers": {
    "A": "Kamila",
-   "B": "Erasyl"
+   "B": "Arjun"
   },
   "voices": {
    "A": "af",
@@ -13595,7 +13595,7 @@
   "lines": [
    [
     "A",
-    "Who did you write about for the project, Erasyl?"
+    "Who did you write about for the project, Arjun?"
    ],
    [
     "B",
@@ -13638,11 +13638,11 @@
   "lines": [
    [
     "L",
-    "For many young people in Kazakhstan, the last year at school is the year of big decisions."
+    "For many young people in Spain, the last year at school is the year of big decisions."
    ],
    [
     "L",
-    "In June, students take the UNT, the national exam."
+    "In June, students take the PAU, the national university exam."
    ],
    [
     "L",
@@ -13650,11 +13650,11 @@
    ],
    [
     "L",
-    "Aidana, 17, from Kostanay, is worried."
+    "Elif, 17, from Valencia, is worried."
    ],
    [
     "L",
-    "\"If I get a high score, I'll get a grant and study IT in Astana."
+    "\"If I get a high score, I'll get a grant and study IT in Madrid."
    ],
    [
     "L",
@@ -13662,7 +13662,7 @@
    ],
    [
     "L",
-    "Her friend Nurlan has a different plan."
+    "Her friend Jin has a different plan."
    ],
    [
     "L",
@@ -13698,11 +13698,11 @@
   "deck": "ge-a2-12c",
   "slide": 8,
   "kind": "listening",
-  "situation": "Nurlan talks to his mum about university.",
-  "listen_for": "When is Nurlan taking IELTS first? What will he do if he doesn't get 6.5?",
+  "situation": "Jin talks to his mum about university.",
+  "listen_for": "When is Jin taking IELTS first? What will he do if he doesn't get 6.5?",
   "speakers": {
    "A": "Mum",
-   "B": "Nurlan"
+   "B": "Jin"
   },
   "voices": {
    "A": "af",
@@ -13711,7 +13711,7 @@
   "lines": [
    [
     "A",
-    "Nurlan, what will you do if you don't get 6.5 in IELTS?"
+    "Jin, what will you do if you don't get 6.5 in IELTS?"
    ],
    [
     "B",
@@ -13750,7 +13750,7 @@
   "lines": [
    [
     "L",
-    "Five years ago, most people in Kazakhstan worked in an office from nine to six."
+    "Five years ago, most people in Europe worked in an office from nine to six."
    ],
    [
     "L",
@@ -13766,7 +13766,7 @@
    ],
    [
     "L",
-    "\"I used to spend two hours a day in traffic,\" says Ruslan, a programmer from Astana."
+    "\"I used to spend two hours a day in traffic,\" says Pierre, a programmer from London."
    ],
    [
     "L",
@@ -13802,11 +13802,11 @@
   "deck": "ge-b1-1c",
   "slide": 8,
   "kind": "listening",
-  "situation": "Aigerim has an interview for a job in marketing.",
-  "listen_for": "How long has Aigerim worked in marketing? Why does she want a new job?",
+  "situation": "Chloe has an interview for a job in marketing.",
+  "listen_for": "How long has Chloe worked in marketing? Why does she want a new job?",
   "speakers": {
    "A": "Manager",
-   "B": "Aigerim"
+   "B": "Chloe"
   },
   "voices": {
    "A": "am",
@@ -13815,11 +13815,11 @@
   "lines": [
    [
     "A",
-    "Thanks for coming in, Aigerim. So, tell me about your experience."
+    "Thanks for coming in, Chloe. So, tell me about your experience."
    ],
    [
     "B",
-    "I've worked in marketing for three years. At the moment I'm working for a small IT company in Kostanay."
+    "I've worked in marketing for three years. At the moment I'm working for a small IT company in Madrid."
    ],
    [
     "A",
@@ -13978,11 +13978,11 @@
   "lines": [
    [
     "L",
-    "Gulnara and Svetlana have been best friends since they were six."
+    "Isabel and Svetlana have been best friends since they were six."
    ],
    [
     "L",
-    "They met on their first day at school in Kostanay, when Svetlana lent Gulnara a pencil."
+    "They met on their first day at school in Manchester, when Svetlana lent Isabel a pencil."
    ],
    [
     "L",
@@ -14006,7 +14006,7 @@
    ],
    [
     "L",
-    "'We've talked on the phone every Sunday for fifteen years,' says Gulnara."
+    "'We've talked on the phone every Sunday for fifteen years,' says Isabel."
    ],
    [
     "L",
@@ -14023,10 +14023,10 @@
   "slide": 7,
   "kind": "listening",
   "situation": "Two former classmates meet by chance.",
-  "listen_for": "When did they last see each other? How long has Zarina lived in Astana?",
+  "listen_for": "When did they last see each other? How long has Layla lived in Berlin?",
   "speakers": {
-   "A": "Zarina",
-   "B": "Ruslan"
+   "A": "Layla",
+   "B": "Pierre"
   },
   "voices": {
    "A": "af",
@@ -14035,19 +14035,19 @@
   "lines": [
    [
     "A",
-    "Ruslan? Is that you? I haven't seen you since school!"
+    "Pierre? Is that you? I haven't seen you since school!"
    ],
    [
     "B",
-    "Zarina! Wow, it's been about ten years. How are you?"
+    "Layla! Wow, it's been about ten years. How are you?"
    ],
    [
     "A",
-    "I'm great. I've lived in Astana for five years now. And you?"
+    "I'm great. I've lived in Berlin for five years now. And you?"
    ],
    [
     "B",
-    "I've been in Kostanay all this time. I've worked at the same bank since 2019."
+    "I've been in Hamburg all this time. I've worked at the same bank since 2019."
    ],
    [
     "A",
@@ -14055,7 +14055,7 @@
    ],
    [
     "B",
-    "Only Marat. We fell out once, but we're close again now."
+    "Only Lukas. We fell out once, but we're close again now."
    ],
    [
     "A",
@@ -14119,10 +14119,10 @@
   "slide": 7,
   "kind": "listening",
   "situation": "A brother asks his sister for help.",
-  "listen_for": "How much does Aidos want to borrow? What does he want to buy?",
+  "listen_for": "How much does Carlos want to borrow? What does he want to buy?",
   "speakers": {
-   "A": "Aidos",
-   "B": "Aigerim"
+   "A": "Carlos",
+   "B": "Chloe"
   },
   "voices": {
    "A": "am",
@@ -14131,7 +14131,7 @@
   "lines": [
    [
     "A",
-    "Aigerim, can I borrow twenty thousand tenge?"
+    "Chloe, can I borrow fifty euros?"
    ],
    [
     "B",
@@ -14174,7 +14174,7 @@
   "lines": [
    [
     "L",
-    "Mr Akhmetov has taught English at the same school in Kostanay for thirty years, and a lot has changed."
+    "Mr Martin has taught English at the same school in Manchester for thirty years, and a lot has changed."
    ],
    [
     "L",
@@ -14202,7 +14202,7 @@
    ],
    [
     "L",
-    "'Some things never change,' laughs Mr Akhmetov."
+    "'Some things never change,' laughs Mr Martin."
    ],
    [
     "L",
@@ -14558,7 +14558,7 @@
   "lines": [
    [
     "L",
-    "We asked three people from the same Kostanay family about growing up in their city."
+    "We asked three people from the same Manchester family about growing up in their city."
    ],
    [
     "L",
@@ -14574,7 +14574,7 @@
    ],
    [
     "L",
-    "Raushan, 49, his daughter: \"I grew up in the 1980s."
+    "Aisha, 49, his daughter: \"I grew up in the 1980s."
    ],
    [
     "L",
@@ -14698,7 +14698,7 @@
   "lines": [
    [
     "L",
-    "Every week, the radio programme \"Morning Kostanay\" asks listeners one question."
+    "Every week, the radio programme \"Morning Manchester\" asks listeners one question."
    ],
    [
     "L",
@@ -14718,7 +14718,7 @@
    ],
    [
     "L",
-    "— Saule, 34"
+    "— Sofia, 34"
    ],
    [
     "L",
@@ -14734,7 +14734,7 @@
    ],
    [
     "L",
-    "— Ruslan, 26"
+    "— Pierre, 26"
    ],
    [
     "L",
@@ -14762,7 +14762,7 @@
    ],
    [
     "L",
-    "And our favourite answer came from eight-year-old Timur: \"I'd buy a superpower."
+    "And our favourite answer came from eight-year-old Kenji: \"I'd buy a superpower."
    ],
    [
     "L",
@@ -14775,10 +14775,10 @@
   "slide": 8,
   "kind": "listening",
   "situation": "Two colleagues talk during a coffee break.",
-  "listen_for": "What superpower would Ruslan choose? Why?",
+  "listen_for": "What superpower would Pierre choose? Why?",
   "speakers": {
    "A": "Dana",
-   "B": "Ruslan"
+   "B": "Pierre"
   },
   "voices": {
    "A": "af",
@@ -14815,7 +14815,7 @@
   "deck": "ge-b1-11c",
   "slide": 4,
   "kind": "reading",
-  "situation": "Read along: “From Kostanay to the podium”",
+  "situation": "Read along: “From Manchester to the podium”",
   "listen_for": "",
   "speakers": {
    "L": "Reader"
@@ -14898,7 +14898,7 @@
   "deck": "ge-b1-11c",
   "slide": 8,
   "kind": "listening",
-  "situation": "A radio presenter talks to hockey coach Asylbek.",
+  "situation": "A radio presenter talks to hockey coach Tomasz.",
   "listen_for": "What did the team win? How many players were injured?",
   "speakers": {
    "A": "Presenter",
@@ -14911,7 +14911,7 @@
   "lines": [
    [
     "A",
-    "Asylbek, your junior team won the regional cup. Congratulations!"
+    "Tomasz, your junior team won the regional cup. Congratulations!"
    ],
    [
     "B",
@@ -14939,7 +14939,7 @@
    ],
    [
     "B",
-    "The national championship in Astana in March."
+    "The national championship in Madrid in March."
    ]
   ]
  },
@@ -14958,7 +14958,7 @@
   "lines": [
    [
     "L",
-    "Voice messages are now the most popular way to communicate for many young people in Kazakhstan."
+    "Voice messages are now the most popular way to communicate for many young people around the world."
    ],
    [
     "L",
@@ -14970,7 +14970,7 @@
    ],
    [
     "L",
-    "Gulmira, 52, told us that her son sent her voice messages that were five minutes long."
+    "Rosa, 52, told us that her son sent her voice messages that were five minutes long."
    ],
    [
     "L",
@@ -14982,7 +14982,7 @@
    ],
    [
     "L",
-    "Marat, 19, explained that he preferred voice messages because he could reply when he wanted."
+    "Lukas, 19, explained that he preferred voice messages because he could reply when he wanted."
    ],
    [
     "L",
@@ -15029,7 +15029,7 @@
   "situation": "Two friends talk about a message from a classmate.",
   "listen_for": "How did Dina contact Ben? Why is Dina leaving the course?",
   "speakers": {
-   "A": "Aruzhan",
+   "A": "Priya",
    "B": "Ben"
   },
   "voices": {
@@ -15051,7 +15051,7 @@
    ],
    [
     "B",
-    "She told me she had got a job in Astana and she would start next month."
+    "She told me she had got a job in Toronto and she would start next month."
    ],
    [
     "A",
@@ -15127,10 +15127,10 @@
   "slide": 8,
   "kind": "listening",
   "situation": "A radio interview with a sports coach about changing habits.",
-  "listen_for": "Why do resolutions fail, according to Ruslan? What does he compare willpower to?",
+  "listen_for": "Why do resolutions fail, according to Pierre? What does he compare willpower to?",
   "speakers": {
    "A": "Presenter",
-   "B": "Ruslan"
+   "B": "Pierre"
   },
   "voices": {
    "A": "af",
@@ -15139,7 +15139,7 @@
   "lines": [
    [
     "A",
-    "My guest today is coach Ruslan Bekov. Ruslan, why do most New Year's resolutions fail?"
+    "My guest today is coach Pierre Silva. Pierre, why do most New Year's resolutions fail?"
    ],
    [
     "B",
@@ -15186,7 +15186,7 @@
   "lines": [
    [
     "L",
-    "A dramatic photo appears in your feed: a huge storm over the city, with the headline \"Kostanay under water!\""
+    "A dramatic photo appears in your feed: a huge storm over the city, with the headline \"Manchester under water!\""
    ],
    [
     "L",
@@ -15243,10 +15243,10 @@
   "slide": 8,
   "kind": "listening",
   "situation": "Two journalists check a story before it is published.",
-  "listen_for": "Why does Marat doubt the video first? The source is a well-known news agency.",
+  "listen_for": "Why does Lukas doubt the video first? The source is a well-known news agency.",
   "speakers": {
    "A": "Editor",
-   "B": "Marat"
+   "B": "Lukas"
   },
   "voices": {
    "A": "af",
@@ -15255,11 +15255,11 @@
   "lines": [
    [
     "A",
-    "Marat, this video of the flood is going viral. Can we use it?"
+    "Lukas, this video of the flood is going viral. Can we use it?"
    ],
    [
     "B",
-    "Not yet. It's said to be from Kostanay, but I'm not convinced. Look at the cars — they're driving on the left."
+    "Not yet. It's said to be from Vancouver, but I'm not convinced. Look at the cars — they're driving on the left."
    ],
    [
     "A",
@@ -15302,7 +15302,7 @@
   "lines": [
    [
     "L",
-    "For eight years, Aidana worked as an accountant in a large company in Almaty."
+    "For eight years, Elif worked as an accountant in a large company in Edinburgh."
    ],
    [
     "L",
@@ -15451,10 +15451,10 @@
   "slide": 8,
   "kind": "listening",
   "situation": "Two friends discuss a dilemma.",
-  "listen_for": "What would Yerlan do first? What does Madina wish?",
+  "listen_for": "What would Marco do first? What does Fatima wish?",
   "speakers": {
-   "A": "Madina",
-   "B": "Yerlan"
+   "A": "Fatima",
+   "B": "Marco"
   },
   "voices": {
    "A": "af",
@@ -15502,7 +15502,7 @@
   "lines": [
    [
     "L",
-    "Ten years ago, I narrowly missed the last bus home after a concert in Kostanay."
+    "Ten years ago, I narrowly missed the last bus home after a concert in Manchester."
    ],
    [
     "L",
@@ -15510,7 +15510,7 @@
    ],
    [
     "L",
-    "I had to walk to a friend's flat, and that's where I met Askar, his cousin, who was visiting from Pavlodar."
+    "I had to walk to a friend's flat, and that's where I met Ahmed, his cousin, who was visiting from Newcastle."
    ],
    [
     "L",
@@ -15549,7 +15549,7 @@
   "situation": "A man tells his colleague about a regret.",
   "listen_for": "Where was the job? Why didn't he take it?",
   "speakers": {
-   "A": "Kairat",
+   "A": "Kwame",
    "B": "Elena"
   },
   "voices": {
@@ -15598,19 +15598,19 @@
   "lines": [
    [
     "L",
-    "Last night's concert at the Kostanay Philharmonic, which was the first of this year's festival, was a triumph."
+    "Last night's concert at the Manchester Philharmonic, which was the first of this year's festival, was a triumph."
    ],
    [
     "L",
-    "The orchestra, whose young conductor is only 28, played a programme of Kazakh and European music to a full audience."
+    "The orchestra, whose young conductor is only 28, played a programme of Irish and European music to a full audience."
    ],
    [
     "L",
-    "The highlight was a new piece by a local composer who grew up in a village near Arkalyk."
+    "The highlight was a new piece by a young composer who grew up in a village near Galway."
    ],
    [
     "L",
-    "It mixed the sound of the dombra with a full orchestra, and many people in the audience were visibly moved."
+    "It mixed the sound of the Irish harp with a full orchestra, and many people in the audience were visibly moved."
    ],
    [
     "L",
@@ -15667,7 +15667,7 @@
   "deck": "ge-b2-7c",
   "slide": 4,
   "kind": "reading",
-  "situation": "Read along: “The lights over the steppe”",
+  "situation": "Read along: “The lights over the fjord”",
   "listen_for": "",
   "speakers": {
    "L": "Reader"
@@ -15678,7 +15678,7 @@
   "lines": [
    [
     "L",
-    "In September 2019, dozens of people in a small village in northern Kazakhstan reported seeing strange lights moving slowly across the night sky."
+    "In September 2019, dozens of people in a small village in northern Norway reported seeing strange lights moving slowly across the night sky."
    ],
    [
     "L",
@@ -15723,9 +15723,9 @@
   "slide": 8,
   "kind": "listening",
   "situation": "Two flatmates hear something at night.",
-  "listen_for": "Where does Arman think someone is? Why does Aya say it can't be a person?",
+  "listen_for": "Where does Diego think someone is? Why does Aya say it can't be a person?",
   "speakers": {
-   "A": "Arman",
+   "A": "Diego",
    "B": "Aya"
   },
   "voices": {
@@ -15771,7 +15771,7 @@
   "deck": "ge-b2-8c",
   "slide": 4,
   "kind": "reading",
-  "situation": "Read along: “A journey to Charyn”",
+  "situation": "Read along: “A journey to the canyon”",
   "listen_for": "",
   "speakers": {
    "L": "Reader"
@@ -15782,11 +15782,11 @@
   "lines": [
    [
     "L",
-    "Last summer, my friend Ainur and I decided to visit Charyn Canyon, which is off the beaten track for most tourists."
+    "Last summer, my friend Nadia and I decided to visit Sumidero Canyon in Mexico, which is off the beaten track for most tourists."
    ],
    [
     "L",
-    "Our itinerary was simple: Almaty, then two days in the canyon."
+    "Our itinerary was simple: Mexico City, then two days in the canyon."
    ],
    [
     "L",
@@ -15810,7 +15810,7 @@
    ],
    [
     "L",
-    "Ainur said it was the most beautiful place she had ever seen."
+    "Nadia said it was the most beautiful place she had ever seen."
    ],
    [
     "L",
@@ -15827,10 +15827,10 @@
   "slide": 8,
   "kind": "listening",
   "situation": "A traveller tells a friend about a trip.",
-  "listen_for": "Where did Bauyrzhan travel? What happened to the flight?",
+  "listen_for": "Where did Hiroshi travel? What happened to the flight?",
   "speakers": {
-   "A": "Saltanat",
-   "B": "Bauyrzhan"
+   "A": "Ingrid",
+   "B": "Hiroshi"
   },
   "voices": {
    "A": "af",
@@ -15839,7 +15839,7 @@
   "lines": [
    [
     "A",
-    "So how was Kyrgyzstan?"
+    "So how was Peru?"
    ],
    [
     "B",
@@ -15878,7 +15878,7 @@
   "lines": [
    [
     "L",
-    "A generation ago, most families in Kazakhstan did almost everything themselves."
+    "A generation ago, most families in Europe did almost everything themselves."
    ],
    [
     "L",
@@ -15890,7 +15890,7 @@
    ],
    [
     "L",
-    "Aidar, a 32-year-old IT manager in Astana, is a typical example."
+    "Aidar, a 32-year-old IT manager in London, is a typical example."
    ],
    [
     "L",
@@ -15940,13 +15940,13 @@
  },
  {
   "deck": "ge-b2-9c",
-  "slide": 10,
+  "slide": 9,
   "kind": "listening",
   "situation": "Two colleagues talk on Monday morning.",
-  "listen_for": "What was Daniyar having renovated? What happened to the kitchen?",
+  "listen_for": "What was Omar having renovated? What happened to the kitchen?",
   "speakers": {
-   "A": "Aliya",
-   "B": "Daniyar"
+   "A": "Amira",
+   "B": "Omar"
   },
   "voices": {
    "A": "af",
@@ -16038,7 +16038,7 @@
    ],
    [
     "L",
-    "\"Luck only helps a prepared mind,\" says Dr Saule Bekova, a researcher at a university in Almaty."
+    "\"Luck only helps a prepared mind,\" says Dr Sofia Silva, a researcher at a university in Edinburgh."
    ],
    [
     "L",
@@ -16075,7 +16075,7 @@
    ],
    [
     "B",
-    "A new type of battery is being developed in Astana. It's made from salt instead of lithium."
+    "A new type of battery is being developed in Helsinki. It's made from salt instead of lithium."
    ],
    [
     "A",
@@ -16142,7 +16142,7 @@
    ],
    [
     "L",
-    "A manager in Kostanay told us about a conflict between her sales and IT teams."
+    "A manager in Manchester told us about a conflict between her sales and IT teams."
    ],
    [
     "L",
@@ -16236,7 +16236,7 @@
   "lines": [
    [
     "L",
-    "Five years ago, Zarina Akhmetova had been working as an accountant in a bank in Kostanay for almost a decade."
+    "Five years ago, Layla Martin had been working as an accountant in a bank in Manchester for almost a decade."
    ],
    [
     "L",
@@ -16260,7 +16260,7 @@
    ],
    [
     "L",
-    "Zarina took the plunge."
+    "Layla took the plunge."
    ],
    [
     "L",
@@ -16346,1168 +16346,6 @@
    [
     "B",
     "Yes. My parents were shocked — they had been saving for years to pay for law school. But I've never regretted it."
-   ]
-  ]
- },
- {
-  "deck": "ge-c2-1c",
-  "slide": 4,
-  "kind": "reading",
-  "situation": "Read along: “The trouble with idioms”",
-  "listen_for": "",
-  "speakers": {
-   "L": "Reader"
-  },
-  "voices": {
-   "L": "af"
-  },
-  "lines": [
-   [
-    "L",
-    "Idioms are, by and large, the last frontier for advanced learners."
-   ],
-   [
-    "L",
-    "A student may write flawless academic prose and still be baffled when a colleague remarks that a proposal is \"a bit of a curate's egg\" — good in parts, if you were wondering."
-   ],
-   [
-    "L",
-    "What makes idioms so treacherous is not merely their opacity but their register: deployed in the wrong context, they sound either stilted or oddly flippant."
-   ],
-   [
-    "L",
-    "There is also the question of currency."
-   ],
-   [
-    "L",
-    "Many idioms that appear in older textbooks are, to all intents and purposes, extinct in everyday speech, while new ones emerge and spread at a speed that dictionaries struggle to match."
-   ],
-   [
-    "L",
-    "Whether learners should actively use idioms at all is, for some teachers, a moot point; what they must do is understand them."
-   ],
-   [
-    "L",
-    "It is perhaps this asymmetry — recognising far more than one produces — that best characterises mastery."
-   ],
-   [
-    "L",
-    "Native speakers themselves use only a fraction of the idioms they know, and they do so sparingly."
-   ],
-   [
-    "L",
-    "The jury is still out on how many a C2 speaker needs, but one thing seems clear: it is precision, not quantity, that impresses."
-   ]
-  ]
- },
- {
-  "deck": "ge-c2-1c",
-  "slide": 9,
-  "kind": "listening",
-  "situation": "Two critics discuss a new novel on a radio arts programme.",
-  "listen_for": "Julian's overall view of the novel is… According to Helen, what created the excitement?",
-  "speakers": {
-   "A": "Julian",
-   "B": "Helen"
-  },
-  "voices": {
-   "A": "am",
-   "B": "af"
-  },
-  "lines": [
-   [
-    "A",
-    "By and large, I admired it. The prose is meticulous, though the ending is a double-edged sword — daring, but it leaves half the plot unresolved."
-   ],
-   [
-    "B",
-    "I'd take the rave reviews with a pinch of salt. What the novel lacks is any real tension. It was the publicity, not the book, that created the excitement."
-   ],
-   [
-    "A",
-    "Now you're splitting hairs. Tension isn't everything; atmosphere is at a premium in fiction these days, and this has it in abundance."
-   ],
-   [
-    "B",
-    "Whether it deserves the prize is, frankly, a moot point — it's already a bestseller."
-   ],
-   [
-    "A",
-    "True. But the jury is still out on whether it'll be read in ten years."
-   ]
-  ]
- },
- {
-  "deck": "ge-c2-2c",
-  "slide": 4,
-  "kind": "reading",
-  "situation": "Read along: “Two languages, one self?”",
-  "listen_for": "",
-  "speakers": {
-   "L": "Reader"
-  },
-  "voices": {
-   "L": "af"
-  },
-  "lines": [
-   [
-    "L",
-    "Ask bilingual speakers whether they feel like a different person in each language, and a surprising number will say yes."
-   ],
-   [
-    "L",
-    "Speaking Russian at home and English at work, one Kostanay engineer describes herself as \"warmer but louder\" in one and \"precise but more reserved\" in the other."
-   ],
-   [
-    "L",
-    "Linguists are cautious about such claims, yet the experience is too widespread to dismiss."
-   ],
-   [
-    "L",
-    "Part of the explanation lies in register and connotation."
-   ],
-   [
-    "L",
-    "Having learned a language in a particular setting — school, business, family — we absorb not only its words but the social roles attached to them."
-   ],
-   [
-    "L",
-    "Code-switching, far from being a sign of weak command of either language, is often a highly articulate strategy, signalling closeness, distance or humour in ways a single language cannot."
-   ],
-   [
-    "L",
-    "The pressure to assimilate fully, abandoning the vernacular of one's childhood, can therefore carry a hidden cost."
-   ],
-   [
-    "L",
-    "What is lost is not merely vocabulary but an idiosyncratic way of being in the world."
-   ],
-   [
-    "L",
-    "Seen in this light, multilingualism is less a collection of languages than a repertoire of selves."
-   ]
-  ]
- },
- {
-  "deck": "ge-c2-2c",
-  "slide": 9,
-  "kind": "listening",
-  "situation": "A linguist interviews a trilingual student.",
-  "listen_for": "How did Daniyar mainly learn English? What problem does he mention with his English?",
-  "speakers": {
-   "A": "Linguist",
-   "B": "Daniyar"
-  },
-  "voices": {
-   "A": "af",
-   "B": "am"
-  },
-  "lines": [
-   [
-    "A",
-    "You grew up speaking Kazakh, Russian and English. Do you feel like a different person in each?"
-   ],
-   [
-    "B",
-    "Somewhat. Having learnt English through films and online gaming, my English register is quite colloquial — I sometimes sound too informal in emails."
-   ],
-   [
-    "A",
-    "And when do you code-switch?"
-   ],
-   [
-    "B",
-    "Constantly with friends — mid-sentence, even. It isn't laziness; some ideas simply have the right connotation in one language and not another."
-   ],
-   [
-    "A",
-    "Have you ever felt pressure to drop one of them?"
-   ],
-   [
-    "B",
-    "At school, yes. Not wanting to stand out, I avoided speaking Kazakh for years. It's only recently that I've reclaimed it — my grandmother's vernacular, her idioms. Losing that would have meant losing part of myself."
-   ]
-  ]
- },
- {
-  "deck": "ge-c2-3c",
-  "slide": 4,
-  "kind": "reading",
-  "situation": "Read along: “Who is responsible?”",
-  "listen_for": "",
-  "speakers": {
-   "L": "Reader"
-  },
-  "voices": {
-   "L": "af"
-  },
-  "lines": [
-   [
-    "L",
-    "When a self-driving car causes an accident, who bears the blame — the passenger, the manufacturer, or the programmers who wrote the code years earlier?"
-   ],
-   [
-    "L",
-    "The question, once confined to philosophy seminars, has acquired unprecedented urgency."
-   ],
-   [
-    "L",
-    "The difficulty is not merely legal."
-   ],
-   [
-    "L",
-    "Many modern systems learn from data rather than following explicit rules, so their decisions can be inscrutable even to their designers."
-   ],
-   [
-    "L",
-    "Were a court to demand an explanation, the honest answer might be that no single person knows."
-   ],
-   [
-    "L",
-    "Accountability, in other words, risks dissolving into a fog of shared and therefore absent responsibility."
-   ],
-   [
-    "L",
-    "Some ethicists propose that any system making high-stakes decisions be required to justify them in terms a human can scrutinise."
-   ],
-   [
-    "L",
-    "Others regard this as naïve: insisting on explanations, they argue, would sacrifice accuracy for a comforting illusion of understanding."
-   ],
-   [
-    "L",
-    "Suffice it to say that the debate is far from settled."
-   ]
-  ]
- },
- {
-  "deck": "ge-c2-3c",
-  "slide": 8,
-  "kind": "listening",
-  "situation": "An ethicist and an engineer debate accountability.",
-  "listen_for": "What does the ethicist insist on? Why are decisions inscrutable?",
-  "speakers": {
-   "A": "Ethicist",
-   "B": "Engineer"
-  },
-  "voices": {
-   "A": "af",
-   "B": "am"
-  },
-  "lines": [
-   [
-    "A",
-    "If an autonomous system causes harm, someone must be held accountable."
-   ],
-   [
-    "B",
-    "Agreed — but these systems learn from data. Their decisions can be inscrutable even to us."
-   ],
-   [
-    "A",
-    "Then I'd insist that any high-stakes system be required to explain itself."
-   ],
-   [
-    "B",
-    "Were we to demand that, we might sacrifice accuracy for a comforting illusion."
-   ],
-   [
-    "A",
-    "Better a little less accuracy than no accountability whatsoever."
-   ],
-   [
-    "B",
-    "Be that as it may, the trade-off is rarely that simple."
-   ]
-  ]
- },
- {
-  "deck": "ge-c2-4c",
-  "slide": 4,
-  "kind": "reading",
-  "situation": "Read along: “Who owns your attention?”",
-  "listen_for": "",
-  "speakers": {
-   "L": "Reader"
-  },
-  "voices": {
-   "L": "af"
-  },
-  "lines": [
-   [
-    "L",
-    "In an economy of information abundance, the scarce resource is no longer information but attention."
-   ],
-   [
-    "L",
-    "This insight, first articulated decades ago, now underpins the business models of the world's most valuable companies, which monetise attention by selling it to advertisers."
-   ],
-   [
-    "L",
-    "The consequences of this arrangement are increasingly documented."
-   ],
-   [
-    "L",
-    "The constant interruption of tasks by notifications results in a fragmented form of attention, in which sustained deliberation becomes difficult."
-   ],
-   [
-    "L",
-    "Moreover, the design of many applications — infinite scrolling, unpredictable rewards — appears to encourage compulsive use rather than considered choice."
-   ],
-   [
-    "L",
-    "Critics are careful not to overstate the case: correlation is not causation, and technology has also enabled unprecedented access to knowledge."
-   ],
-   [
-    "L",
-    "Nevertheless, there is growing support for the view that the protection of attention, like the protection of privacy, may require regulation rather than mere individual self-discipline."
-   ]
-  ]
- },
- {
-  "deck": "ge-c2-4c",
-  "slide": 8,
-  "kind": "listening",
-  "situation": "A writer discusses her book on focus.",
-  "listen_for": "According to the author, what is scarce? How do platforms make money, in her view?",
-  "speakers": {
-   "A": "Host",
-   "B": "Author"
-  },
-  "voices": {
-   "A": "am",
-   "B": "af"
-  },
-  "lines": [
-   [
-    "A",
-    "Your book argues that attention is the scarce resource of our age."
-   ],
-   [
-    "B",
-    "Precisely. Information is abundant; the capacity to engage with it deeply is not."
-   ],
-   [
-    "A",
-    "And the platforms are to blame?"
-   ],
-   [
-    "B",
-    "Their business model depends on the monetisation of our attention, so the incentives are clear."
-   ],
-   [
-    "A",
-    "What can individuals do?"
-   ],
-   [
-    "B",
-    "Something, certainly — but the protection of attention, like the protection of privacy, may ultimately require regulation."
-   ]
-  ]
- },
- {
-  "deck": "ge-c2-5c",
-  "slide": 4,
-  "kind": "reading",
-  "situation": "Read along: “The serious business of jokes”",
-  "listen_for": "",
-  "speakers": {
-   "L": "Reader"
-  },
-  "voices": {
-   "L": "af"
-  },
-  "lines": [
-   [
-    "L",
-    "Humour, it has often been observed, is notoriously difficult to translate."
-   ],
-   [
-    "L",
-    "A pun depends on a coincidence of sound that rarely survives in another language; irony relies on shared assumptions about what is normal; and deadpan delivery can be mistaken for genuine seriousness by anyone unfamiliar with the convention."
-   ],
-   [
-    "L",
-    "Yet humour is far from trivial."
-   ],
-   [
-    "L",
-    "Research on teams suggests that good-natured banter can build trust remarkably quickly, provided that everyone is included."
-   ],
-   [
-    "L",
-    "Self-deprecating humour, in particular, signals confidence: only those secure in their status can afford to laugh at themselves."
-   ],
-   [
-    "L",
-    "The risks, however, are real."
-   ],
-   [
-    "L",
-    "Teasing that one person regards as affectionate may strike another as wounding, and a tongue-in-cheek remark in an email, stripped of tone and facial expression, may be read quite literally."
-   ],
-   [
-    "L",
-    "As one researcher wryly put it: 'Humour is like a hedgehog — delightful, provided you know how to hold it."
-   ],
-   [
-    "L",
-    "'"
-   ]
-  ]
- },
- {
-  "deck": "ge-c2-5c",
-  "slide": 8,
-  "kind": "listening",
-  "situation": "A stand-up comedian on why humour matters.",
-  "listen_for": "Which type of humour is \"impossible\" to translate? Why is deadpan dangerous?",
-  "speakers": {
-   "A": "Interviewer",
-   "B": "Comedian"
-  },
-  "voices": {
-   "A": "af",
-   "B": "am"
-  },
-  "lines": [
-   [
-    "A",
-    "Is comedy hard to translate?"
-   ],
-   [
-    "B",
-    "Puns are impossible. Irony is risky. Deadpan is just dangerous — half the audience thinks you mean it."
-   ],
-   [
-    "A",
-    "You do a lot of self-deprecating humour."
-   ],
-   [
-    "B",
-    "I do. If I laugh at myself first, nobody else needs to!"
-   ],
-   [
-    "A",
-    "Have you ever offended anyone?"
-   ],
-   [
-    "B",
-    "I'd like to say no. I won't, because I have — and I learned more from that than from any applause."
-   ]
-  ]
- },
- {
-  "deck": "ge-c2-6c",
-  "slide": 4,
-  "kind": "reading",
-  "situation": "Read along: “The myth of the prodigy”",
-  "listen_for": "",
-  "speakers": {
-   "L": "Reader"
-  },
-  "voices": {
-   "L": "af"
-  },
-  "lines": [
-   [
-    "L",
-    "We are fascinated by prodigies: the child who composes symphonies at nine or wins international chess tournaments before reaching her teens."
-   ],
-   [
-    "L",
-    "Their meteoric rise seems to confirm that greatness is a gift bestowed at birth."
-   ],
-   [
-    "L",
-    "The evidence, however, tells a more complicated story."
-   ],
-   [
-    "L",
-    "Many celebrated prodigies do not go on to achieve extraordinary things as adults; the early accolades, it seems, can make the inevitable plateau feel like failure."
-   ],
-   [
-    "L",
-    "Conversely, a striking number of the most influential figures in science and the arts were by no means exceptional children."
-   ],
-   [
-    "L",
-    "What distinguished them was tenacity — a relentless, often unglamorous commitment to their work over decades."
-   ],
-   [
-    "L",
-    "None of this is to deny that talent exists."
-   ],
-   [
-    "L",
-    "It does, and it matters."
-   ],
-   [
-    "L",
-    "But it is the very ordinariness of persistence that makes it so easy to overlook — and so democratic: unlike genius, it is available to anyone prepared to keep going."
-   ]
-  ]
- },
- {
-  "deck": "ge-c2-6c",
-  "slide": 9,
-  "kind": "listening",
-  "situation": "A former chess prodigy reflects on her career.",
-  "listen_for": "At what age was she champion? How did early success feel later?",
-  "speakers": {
-   "A": "Host",
-   "B": "Guest"
-  },
-  "voices": {
-   "A": "am",
-   "B": "af"
-  },
-  "lines": [
-   [
-    "A",
-    "You were a national champion at eleven. Did that feel like a gift?"
-   ],
-   [
-    "B",
-    "At the time, yes. Later, it felt more like a weight. Every plateau looked like failure."
-   ],
-   [
-    "A",
-    "And now?"
-   ],
-   [
-    "B",
-    "I do believe talent exists. But what kept me going was tenacity, not genius."
-   ],
-   [
-    "A",
-    "What would you tell young prodigies?"
-   ],
-   [
-    "B",
-    "That the accolades are by no means the point. The work is."
-   ]
-  ]
- },
- {
-  "deck": "ge-c2-7c",
-  "slide": 4,
-  "kind": "reading",
-  "situation": "Read along: “The return of the saiga”",
-  "listen_for": "",
-  "speakers": {
-   "L": "Reader"
-  },
-  "voices": {
-   "L": "af"
-  },
-  "lines": [
-   [
-    "L",
-    "In the early 2000s, the saiga antelope of the Kazakh steppe appeared to be heading for extinction."
-   ],
-   [
-    "L",
-    "Decades of poaching, driven by demand for the males' horns, had caused numbers to dwindle by around 95 per cent, and the species was thought to have fewer than 40,000 individuals left."
-   ],
-   [
-    "L",
-    "What followed is one of the great conservation stories of the century."
-   ],
-   [
-    "L",
-    "Anti-poaching patrols were strengthened, protected areas were created on a vast scale, and local communities were involved in monitoring herds."
-   ],
-   [
-    "L",
-    "The results have been remarkable: by the early 2020s, the population was estimated to have recovered to well over a million animals."
-   ],
-   [
-    "L",
-    "This resurgence has brought new challenges."
-   ],
-   [
-    "L",
-    "As herds encroach on farmland, conflicts with farmers have increased, and the question is no longer simply how to save the saiga, but how humans and a recovering species can share the steppe."
-   ]
-  ]
- },
- {
-  "deck": "ge-c2-7c",
-  "slide": 8,
-  "kind": "listening",
-  "situation": "A conservation scientist reports from the field.",
-  "listen_for": "How much had the population fallen? What is the population today?",
-  "speakers": {
-   "A": "Scientist",
-   "B": "Reporter"
-  },
-  "voices": {
-   "A": "af",
-   "B": "am"
-  },
-  "lines": [
-   [
-    "A",
-    "Twenty years ago the saiga population was thought to have collapsed by ninety-five per cent."
-   ],
-   [
-    "B",
-    "And today?"
-   ],
-   [
-    "A",
-    "It's estimated to have recovered to well over a million. Anti-poaching patrols and huge protected areas made the difference."
-   ],
-   [
-    "B",
-    "So the job is done?"
-   ],
-   [
-    "A",
-    "Far from it. As herds encroach on farmland, conflicts with farmers need resolving — and fences need rethinking."
-   ],
-   [
-    "B",
-    "A new kind of challenge, then."
-   ]
-  ]
- },
- {
-  "deck": "ge-c2-8c",
-  "slide": 4,
-  "kind": "reading",
-  "situation": "Read along: “Forecasting the future”",
-  "listen_for": "",
-  "speakers": {
-   "L": "Reader"
-  },
-  "voices": {
-   "L": "af"
-  },
-  "lines": [
-   [
-    "L",
-    "Predictions about the long-term future have an unflattering track record."
-   ],
-   [
-    "L",
-    "Mid-twentieth-century forecasters confidently expected flying cars and holidays on the Moon, yet almost entirely failed to anticipate the internet — the very technology that would bring about a paradigm shift in how we live."
-   ],
-   [
-    "L",
-    "Part of the difficulty is that change rarely follows a smooth trajectory."
-   ],
-   [
-    "L",
-    "Developments that seem inexorable stall, while marginal ideas suddenly transform everything."
-   ],
-   [
-    "L",
-    "For this reason, many futurists now prefer to think in terms of scenarios rather than predictions: instead of asking what will happen, they ask what might happen, and what contingency plans would serve us across a range of outcomes."
-   ],
-   [
-    "L",
-    "This humility is not pessimism."
-   ],
-   [
-    "L",
-    "We needn't have perfect forecasts in order to act wisely; we need only recognise which risks are existential, which opportunities are real, and which of today's small developments may well turn out to be harbingers of tomorrow."
-   ]
-  ]
- },
- {
-  "deck": "ge-c2-8c",
-  "slide": 9,
-  "kind": "listening",
-  "situation": "A futurist answers listeners' questions.",
-  "listen_for": "What did forecasters miss? Futurists now prefer…",
-  "speakers": {
-   "A": "Listener",
-   "B": "Futurist"
-  },
-  "voices": {
-   "A": "am",
-   "B": "af"
-  },
-  "lines": [
-   [
-    "A",
-    "What will the world look like in fifty years?"
-   ],
-   [
-    "B",
-    "I needn't pretend to know — and nor should anyone else. Forecasters once confidently predicted flying cars and missed the internet."
-   ],
-   [
-    "A",
-    "So what's the point of futurism?"
-   ],
-   [
-    "B",
-    "Scenarios rather than predictions. We ask what might happen, and what contingency plans would serve us across many outcomes."
-   ],
-   [
-    "A",
-    "Is there anything you're sure of?"
-   ],
-   [
-    "B",
-    "Only that change is bound to surprise us."
-   ]
-  ]
- },
- {
-  "deck": "ge-c2-9c",
-  "slide": 4,
-  "kind": "reading",
-  "situation": "Read along: “The quiet architecture of influence”",
-  "listen_for": "",
-  "speakers": {
-   "L": "Reader"
-  },
-  "voices": {
-   "L": "af"
-  },
-  "lines": [
-   [
-    "L",
-    "We tend to imagine power as something visible: a president signing a decree, a chief executive announcing redundancies."
-   ],
-   [
-    "L",
-    "Yet much of the influence that shapes our lives is exercised far more quietly — through the design of choices rather than the issuing of commands."
-   ],
-   [
-    "L",
-    "Consider the concept of the \"nudge\", popularised by behavioural economists."
-   ],
-   [
-    "L",
-    "Were a government to require citizens to save for retirement, many would resent the coercion."
-   ],
-   [
-    "L",
-    "Should it instead enrol everyone automatically while allowing them to opt out, participation rises dramatically, yet freedom of choice is formally preserved."
-   ],
-   [
-    "L",
-    "Defaults, the order in which options are presented and the wording of a form all wield remarkable sway over our decisions."
-   ],
-   [
-    "L",
-    "Advocates argue that nudges are a benign, inexpensive way of helping people act in their own long-term interests."
-   ],
-   [
-    "L",
-    "Critics are less sanguine."
-   ],
-   [
-    "L",
-    "The very subtlety that makes nudges effective, they contend, also makes them difficult to scrutinise."
-   ],
-   [
-    "L",
-    "A law is debated in parliament; a default setting is chosen behind closed doors by a designer whose name we will never know."
-   ],
-   [
-    "L",
-    "And the techniques are hardly confined to public policy: technology companies deploy them with considerable clout to keep users scrolling, spending and sharing."
-   ],
-   [
-    "L",
-    "The question, then, is not whether choices will be shaped — some framing is unavoidable — but who does the shaping, in whose interest, and how they are held accountable."
-   ],
-   [
-    "L",
-    "Had citizens been aware of how extensively their decisions were being steered, they might well have demanded more transparency long ago."
-   ],
-   [
-    "L",
-    "That such awareness is now growing may itself be the most significant shift in the balance of power."
-   ]
-  ]
- },
- {
-  "deck": "ge-c2-9c",
-  "slide": 10,
-  "kind": "listening",
-  "situation": "A journalist interviews a former lobbyist.",
-  "listen_for": "How did the lobbyist mainly exercise influence? What does he think would have caused an outcry?",
-  "speakers": {
-   "A": "Journalist",
-   "B": "Former lobbyist"
-  },
-  "voices": {
-   "A": "af",
-   "B": "am"
-  },
-  "lines": [
-   [
-    "A",
-    "How much real influence do lobbyists wield?"
-   ],
-   [
-    "B",
-    "More than most people imagine, though rarely in the way they picture it. We didn't buy votes; we shaped the options on the table."
-   ],
-   [
-    "A",
-    "Isn't that more troubling?"
-   ],
-   [
-    "B",
-    "In a sense, yes. Had the public seen how early we were involved in drafting legislation, I suspect there would have been an outcry."
-   ],
-   [
-    "A",
-    "So why did you leave?"
-   ],
-   [
-    "B",
-    "I realised I'd become complicit in a system that wasn't accountable to anyone. Were I starting again, I'd work on transparency instead."
-   ]
-  ]
- },
- {
-  "deck": "ge-c2-10c",
-  "slide": 4,
-  "kind": "reading",
-  "situation": "Read along: “The unreliable witness inside us”",
-  "listen_for": "",
-  "speakers": {
-   "L": "Reader"
-  },
-  "voices": {
-   "L": "af"
-  },
-  "lines": [
-   [
-    "L",
-    "Most of us treat memory as a kind of recording: imperfect, perhaps, and prone to fading, but fundamentally faithful to what happened."
-   ],
-   [
-    "L",
-    "Decades of research suggest that this assumption is profoundly mistaken."
-   ],
-   [
-    "L",
-    "Every time we recall an event, the brain does not simply play back a stored file."
-   ],
-   [
-    "L",
-    "It reconstructs the experience from fragments, filling gaps with expectations, later knowledge and current emotions."
-   ],
-   [
-    "L",
-    "The memory is then stored again, subtly altered."
-   ],
-   [
-    "L",
-    "Over years, a recollection can drift so far from reality that it bears only a loose resemblance to the original — while feeling every bit as vivid."
-   ],
-   [
-    "L",
-    "The implications are most troubling in the courtroom."
-   ],
-   [
-    "L",
-    "Eyewitness testimony has long been regarded as among the most persuasive forms of evidence, yet studies of wrongful convictions later overturned by DNA evidence have found that mistaken identification played a role in the majority of cases."
-   ],
-   [
-    "L",
-    "Witnesses were not lying; they were sincerely recalling memories that had been distorted by leading questions, stress or exposure to photographs."
-   ],
-   [
-    "L",
-    "Yet fallibility may not be a flaw so much as a feature."
-   ],
-   [
-    "L",
-    "A memory system that rigidly preserved every detail would be inefficient and, arguably, unbearable."
-   ],
-   [
-    "L",
-    "By retaining the gist rather than the specifics, the brain allows us to generalise, to imagine the future and to revise painful experiences into stories we can live with."
-   ],
-   [
-    "L",
-    "Researchers are now on the verge of understanding how memories are physically rewritten — knowledge that is bound to raise ethical questions."
-   ],
-   [
-    "L",
-    "Were it possible to soften traumatic memories with a pill, should we?"
-   ],
-   [
-    "L",
-    "That debate is only just beginning."
-   ]
-  ]
- },
- {
-  "deck": "ge-c2-10c",
-  "slide": 9,
-  "kind": "listening",
-  "situation": "A psychologist describes an experiment on a podcast.",
-  "listen_for": "What did the doctored photo show? Roughly how many participants came to recall the event?",
-  "speakers": {
-   "A": "Host",
-   "B": "Psychologist"
-  },
-  "voices": {
-   "A": "am",
-   "B": "af"
-  },
-  "lines": [
-   [
-    "A",
-    "You claim you can implant a false memory. How?"
-   ],
-   [
-    "B",
-    "In one study, participants were shown a doctored photo of themselves as children on a hot-air balloon ride."
-   ],
-   [
-    "A",
-    "And they believed it?"
-   ],
-   [
-    "B",
-    "About half came to recall the ride, some in vivid detail. Each time they were interviewed, the memory was reconstructed and became richer."
-   ],
-   [
-    "A",
-    "That's unsettling."
-   ],
-   [
-    "B",
-    "It is. A follow-up study is due to start next year, and it's bound to be controversial — we're looking at whether the effect can be reversed."
-   ]
-  ]
- },
- {
-  "deck": "ge-c2-11c",
-  "slide": 4,
-  "kind": "reading",
-  "situation": "Read along: “Citizens of everywhere?”",
-  "listen_for": "",
-  "speakers": {
-   "L": "Reader"
-  },
-  "voices": {
-   "L": "af"
-  },
-  "lines": [
-   [
-    "L",
-    "\"If you believe you are a citizen of the world,\" a British prime minister once declared, \"you are a citizen of nowhere.\""
-   ],
-   [
-    "L",
-    "The remark provoked outrage among the growing number of people whose lives straddle several countries, languages and identities."
-   ],
-   [
-    "L",
-    "Yet it touched on a genuine tension at the heart of globalisation."
-   ],
-   [
-    "L",
-    "For its champions, the global village represents unprecedented opportunity."
-   ],
-   [
-    "L",
-    "A software developer in Kostanay can collaborate with colleagues in Berlin and Seoul before lunch; students routinely complete degrees on two continents."
-   ],
-   [
-    "L",
-    "Exposure to other cultures, the argument runs, breeds empathy and erodes the parochial prejudices that have fuelled so much conflict."
-   ],
-   [
-    "L",
-    "Sceptics counter that the benefits are unevenly distributed."
-   ],
-   [
-    "L",
-    "The cosmopolitan elite who move effortlessly between capitals constitute a small minority; for many others, globalisation has meant factory closures, cultural homogenisation and a sense that decisions affecting their lives are made far away."
-   ],
-   [
-    "L",
-    "Moreover, those who move frequently sometimes report feeling rootless — at home everywhere and nowhere."
-   ],
-   [
-    "L",
-    "The experience of diasporas complicates both positions."
-   ],
-   [
-    "L",
-    "The Kazakh communities of Mongolia, China and Turkey, for instance, have often preserved traditions with remarkable fidelity while assimilating to varying degrees into their host societies."
-   ],
-   [
-    "L",
-    "Identity, these communities suggest, need not be a zero-sum choice between the local and the global."
-   ],
-   [
-    "L",
-    "It is perfectly possible to have roots and wings."
-   ],
-   [
-    "L",
-    "Perhaps, then, the more useful question is not whether one is a citizen of the world or of a particular place, but what obligations each kind of belonging entails — and how they might be reconciled."
-   ]
-  ]
- },
- {
-  "deck": "ge-c2-11c",
-  "slide": 10,
-  "kind": "listening",
-  "situation": "A researcher talks about growing up between two countries.",
-  "listen_for": "Where did the researcher grow up? How were traditions preserved in his community?",
-  "speakers": {
-   "A": "Host",
-   "B": "Researcher"
-  },
-  "voices": {
-   "A": "af",
-   "B": "am"
-  },
-  "lines": [
-   [
-    "A",
-    "You grew up in Mongolia but now live in Almaty. Where is home?"
-   ],
-   [
-    "B",
-    "Both, and occasionally neither. My family are part of the Kazakh diaspora in Bayan-Ölgii."
-   ],
-   [
-    "A",
-    "Did you feel rootless?"
-   ],
-   [
-    "B",
-    "Not as a child. Our traditions were preserved remarkably faithfully — sometimes more so than in Kazakhstan itself."
-   ],
-   [
-    "A",
-    "And now?"
-   ],
-   [
-    "B",
-    "I straddle two worlds. Professionally, it's an asset. Personally, I've accepted that belonging isn't a zero-sum choice."
-   ]
-  ]
- },
- {
-  "deck": "ge-c2-12c",
-  "slide": 4,
-  "kind": "reading",
-  "situation": "Read along: “The art of ending well”",
-  "listen_for": "",
-  "speakers": {
-   "L": "Reader"
-  },
-  "voices": {
-   "L": "af"
-  },
-  "lines": [
-   [
-    "L",
-    "Our culture lavishes attention on beginnings."
-   ],
-   [
-    "L",
-    "We celebrate launches, openings and first days; libraries are full of advice on starting a business, a relationship or a new habit."
-   ],
-   [
-    "L",
-    "Endings, by contrast, tend to be handled awkwardly, avoided or rushed."
-   ],
-   [
-    "L",
-    "Yet how something ends can shape how we remember it in its entirety."
-   ],
-   [
-    "L",
-    "Psychologists have long observed what is known as the \"peak-end rule\": when evaluating an experience, people give disproportionate weight to its most intense moment and to its final moments."
-   ],
-   [
-    "L",
-    "A holiday with a miserable last day may be recalled as disappointing overall; a difficult medical procedure that ends gently is remembered as less painful than a shorter one that ends abruptly."
-   ],
-   [
-    "L",
-    "Endings, in other words, rewrite the story."
-   ],
-   [
-    "L",
-    "This has practical implications."
-   ],
-   [
-    "L",
-    "Organisations that let employees go with dignity, through honest conversation and genuine acknowledgement of their contribution, find that former staff remain advocates rather than critics."
-   ],
-   [
-    "L",
-    "Leaders who relinquish power gracefully — winding down their responsibilities and visibly supporting their successors — tend to preserve their legacy far better than those who cling on."
-   ],
-   [
-    "L",
-    "Personal endings matter too."
-   ],
-   [
-    "L",
-    "Rituals such as farewell dinners, graduation ceremonies or even the simple act of writing a letter to someone we are leaving help provide closure."
-   ],
-   [
-    "L",
-    "They allow nostalgia without regret and create a boundary between one chapter and the next."
-   ],
-   [
-    "L",
-    "None of this makes endings painless."
-   ],
-   [
-    "L",
-    "Most remain bittersweet."
-   ],
-   [
-    "L",
-    "But approached with intention, an ending can become something more than a loss: an opportunity to turn the page with gratitude, and perhaps to recognise that every fresh start is built on what came before."
-   ]
-  ]
- },
- {
-  "deck": "ge-c2-12c",
-  "slide": 10,
-  "kind": "listening",
-  "situation": "A retiring director speaks to her staff.",
-  "listen_for": "How long has the director worked there? What word sums up her feelings?",
-  "speakers": {
-   "A": "Director"
-  },
-  "voices": {
-   "A": "af"
-  },
-  "lines": [
-   [
-    "A",
-    "I'd been hoping to keep this short, but after twenty-two years, that may be ambitious."
-   ],
-   [
-    "A",
-    "It's a bittersweet moment. I'm relinquishing a role I've loved, but I leave the institute in extraordinary hands."
-   ],
-   [
-    "A",
-    "I was wondering how to sum it all up, and I kept coming back to one word: gratitude."
-   ],
-   [
-    "A",
-    "In a sense, I've come full circle — I started here as a junior researcher, and I'll be returning as a volunteer mentor."
-   ],
-   [
-    "A",
-    "So this isn't really goodbye. It's simply time to turn the page."
    ]
   ]
  },
@@ -17659,9 +16497,9 @@
   "slide": 9,
   "kind": "listening",
   "situation": "A careers adviser talks to a translator.",
-  "listen_for": "How long has Asel been a translator? Which work is still in demand for her?",
+  "listen_for": "How long has Yuki been a translator? Which work is still in demand for her?",
   "speakers": {
-   "A": "Asel",
+   "A": "Yuki",
    "B": "Adviser"
   },
   "voices": {
@@ -18250,7 +17088,7 @@
    ],
    [
     "L",
-    "A 25-year-old in Almaty today faces housing costs that her parents could hardly have imagined at the same age, while also navigating a job market reshaped by automation."
+    "A 25-year-old in Edinburgh today faces housing costs that her parents could hardly have imagined at the same age, while also navigating a job market reshaped by automation."
    ],
    [
     "L",
@@ -18291,10 +17129,10 @@
   "slide": 9,
   "kind": "listening",
   "situation": "A senior manager and a junior employee discuss a mentoring scheme.",
-  "listen_for": "How did Gulnara feel at first? What did Gulnara struggle with?",
+  "listen_for": "How did Isabel feel at first? What did Isabel struggle with?",
   "speakers": {
-   "A": "Gulnara",
-   "B": "Arman"
+   "A": "Isabel",
+   "B": "Diego"
   },
   "voices": {
    "A": "af",
@@ -18409,7 +17247,7 @@
   "situation": "Two researchers discuss a colleague's retracted study.",
   "listen_for": "What caused the problem? Who contacted the journal?",
   "speakers": {
-   "A": "Timur",
+   "A": "Kenji",
    "B": "Dana"
   },
   "voices": {
@@ -18419,7 +17257,7 @@
   "lines": [
    [
     "A",
-    "Did you hear the journal has retracted Nurlan's paper?"
+    "Did you hear the journal has retracted Jin's paper?"
    ],
    [
     "B",
@@ -18518,7 +17356,7 @@
    ],
    [
     "L",
-    "As one designer at a Kazakh tech start-up told us: \"What we reward is not being right."
+    "As one designer at a Finnish tech start-up told us: \"What we reward is not being right."
    ],
    [
     "L",
@@ -18531,10 +17369,10 @@
   "slide": 10,
   "kind": "listening",
   "situation": "An award-winning illustrator talks about her work.",
-  "listen_for": "Where do Aisulu's ideas mostly come from? How does she plan illustrations?",
+  "listen_for": "Where do Hana's ideas mostly come from? How does she plan illustrations?",
   "speakers": {
    "A": "Interviewer",
-   "B": "Aisulu"
+   "B": "Hana"
   },
   "voices": {
    "A": "am",
@@ -18610,11 +17448,11 @@
    ],
    [
     "L",
-    "In Kazakhstan, the idea is deeply rooted."
+    "In New Zealand, the idea is deeply rooted."
    ],
    [
     "L",
-    "The tradition of knowing one's ancestors back seven generations — \"zheti ata\" — reflects a belief that each life is a link in a much longer chain."
+    "The Māori tradition of knowing one's ancestors back many generations — \"whakapapa\" — reflects a belief that each life is a link in a much longer chain."
    ],
    [
     "L",
@@ -18630,7 +17468,7 @@
    ],
    [
     "L",
-    "As one retired doctor in Kostanay put it: \"Nobody will put up a statue of me, and frankly, I don't want one."
+    "As one retired doctor in Manchester put it: \"Nobody will put up a statue of me, and frankly, I don't want one."
    ],
    [
     "L",
@@ -18643,10 +17481,10 @@
   "slide": 10,
   "kind": "listening",
   "situation": "Two former students talk at a school reunion.",
-  "listen_for": "What subject did Mr Bekov teach? How old is Mr Bekov now?",
+  "listen_for": "What subject did Mr Silva teach? How old is Mr Silva now?",
   "speakers": {
-   "A": "Saule",
-   "B": "Erlan"
+   "A": "Sofia",
+   "B": "Mateo"
   },
   "voices": {
    "A": "af",
@@ -18655,7 +17493,7 @@
   "lines": [
    [
     "A",
-    "Do you remember Mr Bekov, our physics teacher?"
+    "Do you remember Mr Silva, our physics teacher?"
    ],
    [
     "B",
@@ -18676,6 +17514,1168 @@
    [
     "B",
     "Ha! Anyway, I'd love to see him. I want to tell him I now mentor students myself — paying it forward, in a way."
+   ]
+  ]
+ },
+ {
+  "deck": "ge-c2-1c",
+  "slide": 4,
+  "kind": "reading",
+  "situation": "Read along: “The trouble with idioms”",
+  "listen_for": "",
+  "speakers": {
+   "L": "Reader"
+  },
+  "voices": {
+   "L": "af"
+  },
+  "lines": [
+   [
+    "L",
+    "Idioms are, by and large, the last frontier for advanced learners."
+   ],
+   [
+    "L",
+    "A student may write flawless academic prose and still be baffled when a colleague remarks that a proposal is \"a bit of a curate's egg\" — good in parts, if you were wondering."
+   ],
+   [
+    "L",
+    "What makes idioms so treacherous is not merely their opacity but their register: deployed in the wrong context, they sound either stilted or oddly flippant."
+   ],
+   [
+    "L",
+    "There is also the question of currency."
+   ],
+   [
+    "L",
+    "Many idioms that appear in older textbooks are, to all intents and purposes, extinct in everyday speech, while new ones emerge and spread at a speed that dictionaries struggle to match."
+   ],
+   [
+    "L",
+    "Whether learners should actively use idioms at all is, for some teachers, a moot point; what they must do is understand them."
+   ],
+   [
+    "L",
+    "It is perhaps this asymmetry — recognising far more than one produces — that best characterises mastery."
+   ],
+   [
+    "L",
+    "Native speakers themselves use only a fraction of the idioms they know, and they do so sparingly."
+   ],
+   [
+    "L",
+    "The jury is still out on how many a C2 speaker needs, but one thing seems clear: it is precision, not quantity, that impresses."
+   ]
+  ]
+ },
+ {
+  "deck": "ge-c2-1c",
+  "slide": 9,
+  "kind": "listening",
+  "situation": "Two critics discuss a new novel on a radio arts programme.",
+  "listen_for": "Julian's overall view of the novel is… According to Helen, what created the excitement?",
+  "speakers": {
+   "A": "Julian",
+   "B": "Helen"
+  },
+  "voices": {
+   "A": "am",
+   "B": "af"
+  },
+  "lines": [
+   [
+    "A",
+    "By and large, I admired it. The prose is meticulous, though the ending is a double-edged sword — daring, but it leaves half the plot unresolved."
+   ],
+   [
+    "B",
+    "I'd take the rave reviews with a pinch of salt. What the novel lacks is any real tension. It was the publicity, not the book, that created the excitement."
+   ],
+   [
+    "A",
+    "Now you're splitting hairs. Tension isn't everything; atmosphere is at a premium in fiction these days, and this has it in abundance."
+   ],
+   [
+    "B",
+    "Whether it deserves the prize is, frankly, a moot point — it's already a bestseller."
+   ],
+   [
+    "A",
+    "True. But the jury is still out on whether it'll be read in ten years."
+   ]
+  ]
+ },
+ {
+  "deck": "ge-c2-2c",
+  "slide": 4,
+  "kind": "reading",
+  "situation": "Read along: “Two languages, one self?”",
+  "listen_for": "",
+  "speakers": {
+   "L": "Reader"
+  },
+  "voices": {
+   "L": "af"
+  },
+  "lines": [
+   [
+    "L",
+    "Ask bilingual speakers whether they feel like a different person in each language, and a surprising number will say yes."
+   ],
+   [
+    "L",
+    "Speaking Russian at home and English at work, one Manchester engineer describes herself as \"warmer but louder\" in one and \"precise but more reserved\" in the other."
+   ],
+   [
+    "L",
+    "Linguists are cautious about such claims, yet the experience is too widespread to dismiss."
+   ],
+   [
+    "L",
+    "Part of the explanation lies in register and connotation."
+   ],
+   [
+    "L",
+    "Having learned a language in a particular setting — school, business, family — we absorb not only its words but the social roles attached to them."
+   ],
+   [
+    "L",
+    "Code-switching, far from being a sign of weak command of either language, is often a highly articulate strategy, signalling closeness, distance or humour in ways a single language cannot."
+   ],
+   [
+    "L",
+    "The pressure to assimilate fully, abandoning the vernacular of one's childhood, can therefore carry a hidden cost."
+   ],
+   [
+    "L",
+    "What is lost is not merely vocabulary but an idiosyncratic way of being in the world."
+   ],
+   [
+    "L",
+    "Seen in this light, multilingualism is less a collection of languages than a repertoire of selves."
+   ]
+  ]
+ },
+ {
+  "deck": "ge-c2-2c",
+  "slide": 9,
+  "kind": "listening",
+  "situation": "A linguist interviews a trilingual student.",
+  "listen_for": "How did Omar mainly learn English? What problem does he mention with his English?",
+  "speakers": {
+   "A": "Linguist",
+   "B": "Omar"
+  },
+  "voices": {
+   "A": "af",
+   "B": "am"
+  },
+  "lines": [
+   [
+    "A",
+    "You grew up speaking Arabic, French and English. Do you feel like a different person in each?"
+   ],
+   [
+    "B",
+    "Somewhat. Having learnt English through films and online gaming, my English register is quite colloquial — I sometimes sound too informal in emails."
+   ],
+   [
+    "A",
+    "And when do you code-switch?"
+   ],
+   [
+    "B",
+    "Constantly with friends — mid-sentence, even. It isn't laziness; some ideas simply have the right connotation in one language and not another."
+   ],
+   [
+    "A",
+    "Have you ever felt pressure to drop one of them?"
+   ],
+   [
+    "B",
+    "At school, yes. Not wanting to stand out, I avoided speaking Arabic for years. It's only recently that I've reclaimed it — my grandmother's vernacular, her idioms. Losing that would have meant losing part of myself."
+   ]
+  ]
+ },
+ {
+  "deck": "ge-c2-3c",
+  "slide": 4,
+  "kind": "reading",
+  "situation": "Read along: “Who is responsible?”",
+  "listen_for": "",
+  "speakers": {
+   "L": "Reader"
+  },
+  "voices": {
+   "L": "af"
+  },
+  "lines": [
+   [
+    "L",
+    "When a self-driving car causes an accident, who bears the blame — the passenger, the manufacturer, or the programmers who wrote the code years earlier?"
+   ],
+   [
+    "L",
+    "The question, once confined to philosophy seminars, has acquired unprecedented urgency."
+   ],
+   [
+    "L",
+    "The difficulty is not merely legal."
+   ],
+   [
+    "L",
+    "Many modern systems learn from data rather than following explicit rules, so their decisions can be inscrutable even to their designers."
+   ],
+   [
+    "L",
+    "Were a court to demand an explanation, the honest answer might be that no single person knows."
+   ],
+   [
+    "L",
+    "Accountability, in other words, risks dissolving into a fog of shared and therefore absent responsibility."
+   ],
+   [
+    "L",
+    "Some ethicists propose that any system making high-stakes decisions be required to justify them in terms a human can scrutinise."
+   ],
+   [
+    "L",
+    "Others regard this as naïve: insisting on explanations, they argue, would sacrifice accuracy for a comforting illusion of understanding."
+   ],
+   [
+    "L",
+    "Suffice it to say that the debate is far from settled."
+   ]
+  ]
+ },
+ {
+  "deck": "ge-c2-3c",
+  "slide": 8,
+  "kind": "listening",
+  "situation": "An ethicist and an engineer debate accountability.",
+  "listen_for": "What does the ethicist insist on? Why are decisions inscrutable?",
+  "speakers": {
+   "A": "Ethicist",
+   "B": "Engineer"
+  },
+  "voices": {
+   "A": "af",
+   "B": "am"
+  },
+  "lines": [
+   [
+    "A",
+    "If an autonomous system causes harm, someone must be held accountable."
+   ],
+   [
+    "B",
+    "Agreed — but these systems learn from data. Their decisions can be inscrutable even to us."
+   ],
+   [
+    "A",
+    "Then I'd insist that any high-stakes system be required to explain itself."
+   ],
+   [
+    "B",
+    "Were we to demand that, we might sacrifice accuracy for a comforting illusion."
+   ],
+   [
+    "A",
+    "Better a little less accuracy than no accountability whatsoever."
+   ],
+   [
+    "B",
+    "Be that as it may, the trade-off is rarely that simple."
+   ]
+  ]
+ },
+ {
+  "deck": "ge-c2-4c",
+  "slide": 4,
+  "kind": "reading",
+  "situation": "Read along: “Who owns your attention?”",
+  "listen_for": "",
+  "speakers": {
+   "L": "Reader"
+  },
+  "voices": {
+   "L": "af"
+  },
+  "lines": [
+   [
+    "L",
+    "In an economy of information abundance, the scarce resource is no longer information but attention."
+   ],
+   [
+    "L",
+    "This insight, first articulated decades ago, now underpins the business models of the world's most valuable companies, which monetise attention by selling it to advertisers."
+   ],
+   [
+    "L",
+    "The consequences of this arrangement are increasingly documented."
+   ],
+   [
+    "L",
+    "The constant interruption of tasks by notifications results in a fragmented form of attention, in which sustained deliberation becomes difficult."
+   ],
+   [
+    "L",
+    "Moreover, the design of many applications — infinite scrolling, unpredictable rewards — appears to encourage compulsive use rather than considered choice."
+   ],
+   [
+    "L",
+    "Critics are careful not to overstate the case: correlation is not causation, and technology has also enabled unprecedented access to knowledge."
+   ],
+   [
+    "L",
+    "Nevertheless, there is growing support for the view that the protection of attention, like the protection of privacy, may require regulation rather than mere individual self-discipline."
+   ]
+  ]
+ },
+ {
+  "deck": "ge-c2-4c",
+  "slide": 8,
+  "kind": "listening",
+  "situation": "A writer discusses her book on focus.",
+  "listen_for": "According to the author, what is scarce? How do platforms make money, in her view?",
+  "speakers": {
+   "A": "Host",
+   "B": "Author"
+  },
+  "voices": {
+   "A": "am",
+   "B": "af"
+  },
+  "lines": [
+   [
+    "A",
+    "Your book argues that attention is the scarce resource of our age."
+   ],
+   [
+    "B",
+    "Precisely. Information is abundant; the capacity to engage with it deeply is not."
+   ],
+   [
+    "A",
+    "And the platforms are to blame?"
+   ],
+   [
+    "B",
+    "Their business model depends on the monetisation of our attention, so the incentives are clear."
+   ],
+   [
+    "A",
+    "What can individuals do?"
+   ],
+   [
+    "B",
+    "Something, certainly — but the protection of attention, like the protection of privacy, may ultimately require regulation."
+   ]
+  ]
+ },
+ {
+  "deck": "ge-c2-5c",
+  "slide": 4,
+  "kind": "reading",
+  "situation": "Read along: “The serious business of jokes”",
+  "listen_for": "",
+  "speakers": {
+   "L": "Reader"
+  },
+  "voices": {
+   "L": "af"
+  },
+  "lines": [
+   [
+    "L",
+    "Humour, it has often been observed, is notoriously difficult to translate."
+   ],
+   [
+    "L",
+    "A pun depends on a coincidence of sound that rarely survives in another language; irony relies on shared assumptions about what is normal; and deadpan delivery can be mistaken for genuine seriousness by anyone unfamiliar with the convention."
+   ],
+   [
+    "L",
+    "Yet humour is far from trivial."
+   ],
+   [
+    "L",
+    "Research on teams suggests that good-natured banter can build trust remarkably quickly, provided that everyone is included."
+   ],
+   [
+    "L",
+    "Self-deprecating humour, in particular, signals confidence: only those secure in their status can afford to laugh at themselves."
+   ],
+   [
+    "L",
+    "The risks, however, are real."
+   ],
+   [
+    "L",
+    "Teasing that one person regards as affectionate may strike another as wounding, and a tongue-in-cheek remark in an email, stripped of tone and facial expression, may be read quite literally."
+   ],
+   [
+    "L",
+    "As one researcher wryly put it: 'Humour is like a hedgehog — delightful, provided you know how to hold it."
+   ],
+   [
+    "L",
+    "'"
+   ]
+  ]
+ },
+ {
+  "deck": "ge-c2-5c",
+  "slide": 8,
+  "kind": "listening",
+  "situation": "A stand-up comedian on why humour matters.",
+  "listen_for": "Which type of humour is \"impossible\" to translate? Why is deadpan dangerous?",
+  "speakers": {
+   "A": "Interviewer",
+   "B": "Comedian"
+  },
+  "voices": {
+   "A": "af",
+   "B": "am"
+  },
+  "lines": [
+   [
+    "A",
+    "Is comedy hard to translate?"
+   ],
+   [
+    "B",
+    "Puns are impossible. Irony is risky. Deadpan is just dangerous — half the audience thinks you mean it."
+   ],
+   [
+    "A",
+    "You do a lot of self-deprecating humour."
+   ],
+   [
+    "B",
+    "I do. If I laugh at myself first, nobody else needs to!"
+   ],
+   [
+    "A",
+    "Have you ever offended anyone?"
+   ],
+   [
+    "B",
+    "I'd like to say no. I won't, because I have — and I learned more from that than from any applause."
+   ]
+  ]
+ },
+ {
+  "deck": "ge-c2-6c",
+  "slide": 4,
+  "kind": "reading",
+  "situation": "Read along: “The myth of the prodigy”",
+  "listen_for": "",
+  "speakers": {
+   "L": "Reader"
+  },
+  "voices": {
+   "L": "af"
+  },
+  "lines": [
+   [
+    "L",
+    "We are fascinated by prodigies: the child who composes symphonies at nine or wins international chess tournaments before reaching her teens."
+   ],
+   [
+    "L",
+    "Their meteoric rise seems to confirm that greatness is a gift bestowed at birth."
+   ],
+   [
+    "L",
+    "The evidence, however, tells a more complicated story."
+   ],
+   [
+    "L",
+    "Many celebrated prodigies do not go on to achieve extraordinary things as adults; the early accolades, it seems, can make the inevitable plateau feel like failure."
+   ],
+   [
+    "L",
+    "Conversely, a striking number of the most influential figures in science and the arts were by no means exceptional children."
+   ],
+   [
+    "L",
+    "What distinguished them was tenacity — a relentless, often unglamorous commitment to their work over decades."
+   ],
+   [
+    "L",
+    "None of this is to deny that talent exists."
+   ],
+   [
+    "L",
+    "It does, and it matters."
+   ],
+   [
+    "L",
+    "But it is the very ordinariness of persistence that makes it so easy to overlook — and so democratic: unlike genius, it is available to anyone prepared to keep going."
+   ]
+  ]
+ },
+ {
+  "deck": "ge-c2-6c",
+  "slide": 9,
+  "kind": "listening",
+  "situation": "A former chess prodigy reflects on her career.",
+  "listen_for": "At what age was she champion? How did early success feel later?",
+  "speakers": {
+   "A": "Host",
+   "B": "Guest"
+  },
+  "voices": {
+   "A": "am",
+   "B": "af"
+  },
+  "lines": [
+   [
+    "A",
+    "You were a national champion at eleven. Did that feel like a gift?"
+   ],
+   [
+    "B",
+    "At the time, yes. Later, it felt more like a weight. Every plateau looked like failure."
+   ],
+   [
+    "A",
+    "And now?"
+   ],
+   [
+    "B",
+    "I do believe talent exists. But what kept me going was tenacity, not genius."
+   ],
+   [
+    "A",
+    "What would you tell young prodigies?"
+   ],
+   [
+    "B",
+    "That the accolades are by no means the point. The work is."
+   ]
+  ]
+ },
+ {
+  "deck": "ge-c2-7c",
+  "slide": 4,
+  "kind": "reading",
+  "situation": "Read along: “The return of the Iberian lynx”",
+  "listen_for": "",
+  "speakers": {
+   "L": "Reader"
+  },
+  "voices": {
+   "L": "af"
+  },
+  "lines": [
+   [
+    "L",
+    "In the early 2000s, the Iberian lynx of Spain and Portugal appeared to be heading for extinction."
+   ],
+   [
+    "L",
+    "Decades of habitat loss, together with diseases that wiped out rabbits — the lynx's main prey — had caused numbers to dwindle, and the species was thought to have fewer than 100 individuals left in the wild."
+   ],
+   [
+    "L",
+    "What followed is one of the great conservation stories of the century."
+   ],
+   [
+    "L",
+    "Breeding centres were built, rabbits were reintroduced on a vast scale, and farmers and landowners were involved in protecting the cats' habitat."
+   ],
+   [
+    "L",
+    "The results have been remarkable: by 2023, the population was estimated to have recovered to more than 2,000 animals."
+   ],
+   [
+    "L",
+    "This resurgence has brought new challenges."
+   ],
+   [
+    "L",
+    "As the cats spread into new areas, hundreds have been killed on busy roads, and the question is no longer simply how to save the lynx, but how humans and a recovering species can share the countryside."
+   ]
+  ]
+ },
+ {
+  "deck": "ge-c2-7c",
+  "slide": 8,
+  "kind": "listening",
+  "situation": "A conservation scientist reports from the Spanish countryside.",
+  "listen_for": "How many lynx were left twenty years ago? What is the population today?",
+  "speakers": {
+   "A": "Scientist",
+   "B": "Reporter"
+  },
+  "voices": {
+   "A": "af",
+   "B": "am"
+  },
+  "lines": [
+   [
+    "A",
+    "Twenty years ago there were thought to be fewer than a hundred Iberian lynx left in the wild."
+   ],
+   [
+    "B",
+    "And today?"
+   ],
+   [
+    "A",
+    "The population is estimated to have recovered to more than two thousand. Breeding centres and bringing back rabbits made the difference."
+   ],
+   [
+    "B",
+    "So the job is done?"
+   ],
+   [
+    "A",
+    "Far from it. As the cats spread, road deaths need reducing — and some roads need rethinking."
+   ],
+   [
+    "B",
+    "A new kind of challenge, then."
+   ]
+  ]
+ },
+ {
+  "deck": "ge-c2-8c",
+  "slide": 4,
+  "kind": "reading",
+  "situation": "Read along: “Forecasting the future”",
+  "listen_for": "",
+  "speakers": {
+   "L": "Reader"
+  },
+  "voices": {
+   "L": "af"
+  },
+  "lines": [
+   [
+    "L",
+    "Predictions about the long-term future have an unflattering track record."
+   ],
+   [
+    "L",
+    "Mid-twentieth-century forecasters confidently expected flying cars and holidays on the Moon, yet almost entirely failed to anticipate the internet — the very technology that would bring about a paradigm shift in how we live."
+   ],
+   [
+    "L",
+    "Part of the difficulty is that change rarely follows a smooth trajectory."
+   ],
+   [
+    "L",
+    "Developments that seem inexorable stall, while marginal ideas suddenly transform everything."
+   ],
+   [
+    "L",
+    "For this reason, many futurists now prefer to think in terms of scenarios rather than predictions: instead of asking what will happen, they ask what might happen, and what contingency plans would serve us across a range of outcomes."
+   ],
+   [
+    "L",
+    "This humility is not pessimism."
+   ],
+   [
+    "L",
+    "We needn't have perfect forecasts in order to act wisely; we need only recognise which risks are existential, which opportunities are real, and which of today's small developments may well turn out to be harbingers of tomorrow."
+   ]
+  ]
+ },
+ {
+  "deck": "ge-c2-8c",
+  "slide": 9,
+  "kind": "listening",
+  "situation": "A futurist answers listeners' questions.",
+  "listen_for": "What did forecasters miss? Futurists now prefer…",
+  "speakers": {
+   "A": "Listener",
+   "B": "Futurist"
+  },
+  "voices": {
+   "A": "am",
+   "B": "af"
+  },
+  "lines": [
+   [
+    "A",
+    "What will the world look like in fifty years?"
+   ],
+   [
+    "B",
+    "I needn't pretend to know — and nor should anyone else. Forecasters once confidently predicted flying cars and missed the internet."
+   ],
+   [
+    "A",
+    "So what's the point of futurism?"
+   ],
+   [
+    "B",
+    "Scenarios rather than predictions. We ask what might happen, and what contingency plans would serve us across many outcomes."
+   ],
+   [
+    "A",
+    "Is there anything you're sure of?"
+   ],
+   [
+    "B",
+    "Only that change is bound to surprise us."
+   ]
+  ]
+ },
+ {
+  "deck": "ge-c2-9c",
+  "slide": 4,
+  "kind": "reading",
+  "situation": "Read along: “The quiet architecture of influence”",
+  "listen_for": "",
+  "speakers": {
+   "L": "Reader"
+  },
+  "voices": {
+   "L": "af"
+  },
+  "lines": [
+   [
+    "L",
+    "We tend to imagine power as something visible: a president signing a decree, a chief executive announcing redundancies."
+   ],
+   [
+    "L",
+    "Yet much of the influence that shapes our lives is exercised far more quietly — through the design of choices rather than the issuing of commands."
+   ],
+   [
+    "L",
+    "Consider the concept of the \"nudge\", popularised by behavioural economists."
+   ],
+   [
+    "L",
+    "Were a government to require citizens to save for retirement, many would resent the coercion."
+   ],
+   [
+    "L",
+    "Should it instead enrol everyone automatically while allowing them to opt out, participation rises dramatically, yet freedom of choice is formally preserved."
+   ],
+   [
+    "L",
+    "Defaults, the order in which options are presented and the wording of a form all wield remarkable sway over our decisions."
+   ],
+   [
+    "L",
+    "Advocates argue that nudges are a benign, inexpensive way of helping people act in their own long-term interests."
+   ],
+   [
+    "L",
+    "Critics are less sanguine."
+   ],
+   [
+    "L",
+    "The very subtlety that makes nudges effective, they contend, also makes them difficult to scrutinise."
+   ],
+   [
+    "L",
+    "A law is debated in parliament; a default setting is chosen behind closed doors by a designer whose name we will never know."
+   ],
+   [
+    "L",
+    "And the techniques are hardly confined to public policy: technology companies deploy them with considerable clout to keep users scrolling, spending and sharing."
+   ],
+   [
+    "L",
+    "The question, then, is not whether choices will be shaped — some framing is unavoidable — but who does the shaping, in whose interest, and how they are held accountable."
+   ],
+   [
+    "L",
+    "Had citizens been aware of how extensively their decisions were being steered, they might well have demanded more transparency long ago."
+   ],
+   [
+    "L",
+    "That such awareness is now growing may itself be the most significant shift in the balance of power."
+   ]
+  ]
+ },
+ {
+  "deck": "ge-c2-9c",
+  "slide": 10,
+  "kind": "listening",
+  "situation": "A journalist interviews a former lobbyist.",
+  "listen_for": "How did the lobbyist mainly exercise influence? What does he think would have caused an outcry?",
+  "speakers": {
+   "A": "Journalist",
+   "B": "Former lobbyist"
+  },
+  "voices": {
+   "A": "af",
+   "B": "am"
+  },
+  "lines": [
+   [
+    "A",
+    "How much real influence do lobbyists wield?"
+   ],
+   [
+    "B",
+    "More than most people imagine, though rarely in the way they picture it. We didn't buy votes; we shaped the options on the table."
+   ],
+   [
+    "A",
+    "Isn't that more troubling?"
+   ],
+   [
+    "B",
+    "In a sense, yes. Had the public seen how early we were involved in drafting legislation, I suspect there would have been an outcry."
+   ],
+   [
+    "A",
+    "So why did you leave?"
+   ],
+   [
+    "B",
+    "I realised I'd become complicit in a system that wasn't accountable to anyone. Were I starting again, I'd work on transparency instead."
+   ]
+  ]
+ },
+ {
+  "deck": "ge-c2-10c",
+  "slide": 4,
+  "kind": "reading",
+  "situation": "Read along: “The unreliable witness inside us”",
+  "listen_for": "",
+  "speakers": {
+   "L": "Reader"
+  },
+  "voices": {
+   "L": "af"
+  },
+  "lines": [
+   [
+    "L",
+    "Most of us treat memory as a kind of recording: imperfect, perhaps, and prone to fading, but fundamentally faithful to what happened."
+   ],
+   [
+    "L",
+    "Decades of research suggest that this assumption is profoundly mistaken."
+   ],
+   [
+    "L",
+    "Every time we recall an event, the brain does not simply play back a stored file."
+   ],
+   [
+    "L",
+    "It reconstructs the experience from fragments, filling gaps with expectations, later knowledge and current emotions."
+   ],
+   [
+    "L",
+    "The memory is then stored again, subtly altered."
+   ],
+   [
+    "L",
+    "Over years, a recollection can drift so far from reality that it bears only a loose resemblance to the original — while feeling every bit as vivid."
+   ],
+   [
+    "L",
+    "The implications are most troubling in the courtroom."
+   ],
+   [
+    "L",
+    "Eyewitness testimony has long been regarded as among the most persuasive forms of evidence, yet studies of wrongful convictions later overturned by DNA evidence have found that mistaken identification played a role in the majority of cases."
+   ],
+   [
+    "L",
+    "Witnesses were not lying; they were sincerely recalling memories that had been distorted by leading questions, stress or exposure to photographs."
+   ],
+   [
+    "L",
+    "Yet fallibility may not be a flaw so much as a feature."
+   ],
+   [
+    "L",
+    "A memory system that rigidly preserved every detail would be inefficient and, arguably, unbearable."
+   ],
+   [
+    "L",
+    "By retaining the gist rather than the specifics, the brain allows us to generalise, to imagine the future and to revise painful experiences into stories we can live with."
+   ],
+   [
+    "L",
+    "Researchers are now on the verge of understanding how memories are physically rewritten — knowledge that is bound to raise ethical questions."
+   ],
+   [
+    "L",
+    "Were it possible to soften traumatic memories with a pill, should we?"
+   ],
+   [
+    "L",
+    "That debate is only just beginning."
+   ]
+  ]
+ },
+ {
+  "deck": "ge-c2-10c",
+  "slide": 9,
+  "kind": "listening",
+  "situation": "A psychologist describes an experiment on a podcast.",
+  "listen_for": "What did the doctored photo show? Roughly how many participants came to recall the event?",
+  "speakers": {
+   "A": "Host",
+   "B": "Psychologist"
+  },
+  "voices": {
+   "A": "am",
+   "B": "af"
+  },
+  "lines": [
+   [
+    "A",
+    "You claim you can implant a false memory. How?"
+   ],
+   [
+    "B",
+    "In one study, participants were shown a doctored photo of themselves as children on a hot-air balloon ride."
+   ],
+   [
+    "A",
+    "And they believed it?"
+   ],
+   [
+    "B",
+    "About half came to recall the ride, some in vivid detail. Each time they were interviewed, the memory was reconstructed and became richer."
+   ],
+   [
+    "A",
+    "That's unsettling."
+   ],
+   [
+    "B",
+    "It is. A follow-up study is due to start next year, and it's bound to be controversial — we're looking at whether the effect can be reversed."
+   ]
+  ]
+ },
+ {
+  "deck": "ge-c2-11c",
+  "slide": 4,
+  "kind": "reading",
+  "situation": "Read along: “Citizens of everywhere?”",
+  "listen_for": "",
+  "speakers": {
+   "L": "Reader"
+  },
+  "voices": {
+   "L": "af"
+  },
+  "lines": [
+   [
+    "L",
+    "\"If you believe you are a citizen of the world,\" a British prime minister once declared, \"you are a citizen of nowhere.\""
+   ],
+   [
+    "L",
+    "The remark provoked outrage among the growing number of people whose lives straddle several countries, languages and identities."
+   ],
+   [
+    "L",
+    "Yet it touched on a genuine tension at the heart of globalisation."
+   ],
+   [
+    "L",
+    "For its champions, the global village represents unprecedented opportunity."
+   ],
+   [
+    "L",
+    "A software developer in Manchester can collaborate with colleagues in Berlin and Seoul before lunch; students routinely complete degrees on two continents."
+   ],
+   [
+    "L",
+    "Exposure to other cultures, the argument runs, breeds empathy and erodes the parochial prejudices that have fuelled so much conflict."
+   ],
+   [
+    "L",
+    "Sceptics counter that the benefits are unevenly distributed."
+   ],
+   [
+    "L",
+    "The cosmopolitan elite who move effortlessly between capitals constitute a small minority; for many others, globalisation has meant factory closures, cultural homogenisation and a sense that decisions affecting their lives are made far away."
+   ],
+   [
+    "L",
+    "Moreover, those who move frequently sometimes report feeling rootless — at home everywhere and nowhere."
+   ],
+   [
+    "L",
+    "The experience of diasporas complicates both positions."
+   ],
+   [
+    "L",
+    "The Welsh community of Patagonia and the Lebanese communities of Brazil, for instance, have often preserved traditions with remarkable fidelity while assimilating to varying degrees into their host societies."
+   ],
+   [
+    "L",
+    "Identity, these communities suggest, need not be a zero-sum choice between the local and the global."
+   ],
+   [
+    "L",
+    "It is perfectly possible to have roots and wings."
+   ],
+   [
+    "L",
+    "Perhaps, then, the more useful question is not whether one is a citizen of the world or of a particular place, but what obligations each kind of belonging entails — and how they might be reconciled."
+   ]
+  ]
+ },
+ {
+  "deck": "ge-c2-11c",
+  "slide": 10,
+  "kind": "listening",
+  "situation": "A researcher talks about growing up between two countries.",
+  "listen_for": "Where did the researcher grow up? How were traditions preserved in his community?",
+  "speakers": {
+   "A": "Host",
+   "B": "Researcher"
+  },
+  "voices": {
+   "A": "af",
+   "B": "am"
+  },
+  "lines": [
+   [
+    "A",
+    "You grew up in Argentina but now live in Cardiff. Where is home?"
+   ],
+   [
+    "B",
+    "Both, and occasionally neither. My family are part of the Welsh community in Patagonia."
+   ],
+   [
+    "A",
+    "Did you feel rootless?"
+   ],
+   [
+    "B",
+    "Not as a child. Our traditions were preserved remarkably faithfully — sometimes more so than in Wales itself."
+   ],
+   [
+    "A",
+    "And now?"
+   ],
+   [
+    "B",
+    "I straddle two worlds. Professionally, it's an asset. Personally, I've accepted that belonging isn't a zero-sum choice."
+   ]
+  ]
+ },
+ {
+  "deck": "ge-c2-12c",
+  "slide": 4,
+  "kind": "reading",
+  "situation": "Read along: “The art of ending well”",
+  "listen_for": "",
+  "speakers": {
+   "L": "Reader"
+  },
+  "voices": {
+   "L": "af"
+  },
+  "lines": [
+   [
+    "L",
+    "Our culture lavishes attention on beginnings."
+   ],
+   [
+    "L",
+    "We celebrate launches, openings and first days; libraries are full of advice on starting a business, a relationship or a new habit."
+   ],
+   [
+    "L",
+    "Endings, by contrast, tend to be handled awkwardly, avoided or rushed."
+   ],
+   [
+    "L",
+    "Yet how something ends can shape how we remember it in its entirety."
+   ],
+   [
+    "L",
+    "Psychologists have long observed what is known as the \"peak-end rule\": when evaluating an experience, people give disproportionate weight to its most intense moment and to its final moments."
+   ],
+   [
+    "L",
+    "A holiday with a miserable last day may be recalled as disappointing overall; a difficult medical procedure that ends gently is remembered as less painful than a shorter one that ends abruptly."
+   ],
+   [
+    "L",
+    "Endings, in other words, rewrite the story."
+   ],
+   [
+    "L",
+    "This has practical implications."
+   ],
+   [
+    "L",
+    "Organisations that let employees go with dignity, through honest conversation and genuine acknowledgement of their contribution, find that former staff remain advocates rather than critics."
+   ],
+   [
+    "L",
+    "Leaders who relinquish power gracefully — winding down their responsibilities and visibly supporting their successors — tend to preserve their legacy far better than those who cling on."
+   ],
+   [
+    "L",
+    "Personal endings matter too."
+   ],
+   [
+    "L",
+    "Rituals such as farewell dinners, graduation ceremonies or even the simple act of writing a letter to someone we are leaving help provide closure."
+   ],
+   [
+    "L",
+    "They allow nostalgia without regret and create a boundary between one chapter and the next."
+   ],
+   [
+    "L",
+    "None of this makes endings painless."
+   ],
+   [
+    "L",
+    "Most remain bittersweet."
+   ],
+   [
+    "L",
+    "But approached with intention, an ending can become something more than a loss: an opportunity to turn the page with gratitude, and perhaps to recognise that every fresh start is built on what came before."
+   ]
+  ]
+ },
+ {
+  "deck": "ge-c2-12c",
+  "slide": 10,
+  "kind": "listening",
+  "situation": "A retiring director speaks to her staff.",
+  "listen_for": "How long has the director worked there? What word sums up her feelings?",
+  "speakers": {
+   "A": "Director"
+  },
+  "voices": {
+   "A": "af"
+  },
+  "lines": [
+   [
+    "A",
+    "I'd been hoping to keep this short, but after twenty-two years, that may be ambitious."
+   ],
+   [
+    "A",
+    "It's a bittersweet moment. I'm relinquishing a role I've loved, but I leave the institute in extraordinary hands."
+   ],
+   [
+    "A",
+    "I was wondering how to sum it all up, and I kept coming back to one word: gratitude."
+   ],
+   [
+    "A",
+    "In a sense, I've come full circle — I started here as a junior researcher, and I'll be returning as a volunteer mentor."
+   ],
+   [
+    "A",
+    "So this isn't really goodbye. It's simply time to turn the page."
    ]
   ]
  }

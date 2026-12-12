@@ -1,0 +1,87 @@
+/* Light rotating IF look for IF's own course decks (director's brief, 12 Dec 2026): most of the slide off-white, faded navy
+   only as a band, a soft gradient behind the title or a side panel; three looks rotate unit by unit (th-magazine,
+   th-notebook, th-journal). Appended after ifslide_dark.css, which it overrides. */
+html,body{background:#FBFAF6}
+body{color:#1A2744}
+.s{background:#FBFAF6}
+.s.th-magazine{background:linear-gradient(90deg,rgba(49,69,111,.92) 0 14px,rgba(49,69,111,0) 14px),#FBFAF6}
+.s.th-notebook{background:
+  radial-gradient(circle at 100% 100%,rgba(49,69,111,.10) 0 190px,rgba(49,69,111,0) 191px),
+  radial-gradient(circle at 100% 100%,rgba(49,69,111,0) 0 246px,rgba(49,69,111,.30) 247px 250px,rgba(49,69,111,0) 251px),
+  radial-gradient(ellipse 900px 260px at 16% 0%,rgba(49,69,111,.20),rgba(49,69,111,0) 100%),#FBFAF6}
+.s.th-journal{background:
+  radial-gradient(ellipse 75% 64px at 50% 100%,rgba(49,69,111,.22) 0 99%,rgba(49,69,111,0) 100%),
+  linear-gradient(180deg,rgba(49,69,111,.20) 0,rgba(49,69,111,0) 150px),#FBFAF6}
+h1{color:#1A2744}
+h1 em{color:#B8902E}
+.eb{color:#B8902E}
+.lead,.instr{color:#4B5563}
+.hd:before{background:#31456F}
+.rule2{background:linear-gradient(90deg,#31456F 0 18%,rgba(184,144,46,.65) 18% 100%)}
+.hd .chips span{background:#fff;border:1.5px solid #31456F;color:#1A2744}
+.hd .chips span.g{background:#D4A72C;border-color:#D4A72C;color:#0B1630}
+.ft{color:#6B7280}
+.ft b{color:#1A2744}
+.ft .lv{background:#31456F}
+.ft .fm span{border-color:#9AA6BD;color:#4B5563}
+.ft .n{color:#6B7280}
+.card,.wg,.qc,.tcard,.tbl,.rule table,.qr,.role .card{border-color:#DCE3F0;box-shadow:0 14px 30px -22px rgba(26,39,68,.55)}
+.wg,.role .card{border-top-color:#31456F}
+.tcard{border-left-color:#31456F}
+.chip{border-color:#CBD3E3}
+.bank .chip{box-shadow:0 8px 18px -14px rgba(26,39,68,.5)}
+ol.q>li{color:#1A2744}
+ol.q>li:before{border-color:#31456F;color:#1A2744;background:rgba(49,69,111,.10)}
+.gap,.gapk{border-bottom-color:#B8902E}
+ol.q .ans,.gapk .ans{color:#1F5C3A;background:rgba(31,92,58,.12)}
+.big{color:#1A2744}
+.big b{color:#B8902E}
+.goal{border-bottom-color:rgba(26,39,68,.14);color:#1A2744}
+.goal i{color:#B8902E}
+.rule{color:#1A2744}
+.read{color:#1A2744}
+.read b{color:#9A7B3C}
+.tip{color:#4B5563}
+.tip b{color:#1A2744}
+.done li,.ticks li{border-bottom-color:rgba(26,39,68,.14);color:#1A2744}
+.done li i,.ticks li .bx i{color:#1F8A4C}
+.ticks li .bx{border-color:#31456F}
+.hw{background:rgba(49,69,111,.08);border-color:#31456F;color:#1A2744}
+.hw b{color:#9A7B3C}
+.dlg{color:#1A2744}
+.dlg b{color:#9A7B3C}
+.lines li,.ml li,.script{color:#1A2744}
+/* part dividers */
+.s.part{background:#FBFAF6}
+.s.part.th-magazine{background:linear-gradient(90deg,rgba(49,69,111,0) 0 74%,rgba(49,69,111,.90) 74%),#FBFAF6}
+.s.part.th-notebook{background:
+  radial-gradient(circle at 92% 50%,rgba(49,69,111,.14) 0 230px,rgba(49,69,111,0) 231px),
+  radial-gradient(circle at 92% 50%,rgba(49,69,111,0) 0 286px,rgba(49,69,111,.30) 287px 290px,rgba(49,69,111,0) 291px),
+  radial-gradient(ellipse 900px 300px at 20% 0%,rgba(49,69,111,.18),rgba(49,69,111,0) 100%),#FBFAF6}
+.s.part.th-journal{background:
+  radial-gradient(ellipse 80% 90px at 50% 100%,rgba(49,69,111,.26) 0 99%,rgba(49,69,111,0) 100%),
+  linear-gradient(180deg,rgba(49,69,111,.22) 0,rgba(49,69,111,0) 170px),#FBFAF6}
+.part .num{color:#31456F}
+.th-notebook.part .num{color:#B8902E}
+.part .txt h1{color:#1A2744}
+.part .txt h1:after{background:#B8902E}
+.part .txt p{color:#4B5563}
+.part .dots span{background:#1A2744;border-color:#1A2744;color:#fff}
+.part .pips i{background:#D5DAE5}
+.part .pips i.on{background:#31456F}
+/* title slide */
+.s.tt{background:#FBFAF6}
+.s.tt.th-magazine{background:linear-gradient(90deg,rgba(49,69,111,0) 0 72%,rgba(49,69,111,.92) 72%),#FBFAF6}
+.s.tt.th-notebook{background:
+  radial-gradient(circle at 86% 46%,rgba(49,69,111,.16) 0 300px,rgba(49,69,111,0) 301px),
+  radial-gradient(circle at 86% 46%,rgba(49,69,111,0) 0 356px,rgba(49,69,111,.30) 357px 360px,rgba(49,69,111,0) 361px),
+  radial-gradient(ellipse 1000px 320px at 30% 0%,rgba(49,69,111,.18),rgba(49,69,111,0) 100%),#FBFAF6}
+.s.tt.th-journal{background:
+  radial-gradient(ellipse 80% 110px at 50% 100%,rgba(49,69,111,.28) 0 99%,rgba(49,69,111,0) 100%),
+  linear-gradient(180deg,rgba(49,69,111,.24) 0,rgba(49,69,111,0) 190px),#FBFAF6}
+.tt .sh{background:#0E1D3A}
+.tt .tx h1{color:#1A2744;text-shadow:none}
+.tt .tx .sub{color:#4B5563}
+.tt .tx .wh{color:#4B5563}
+.tt .meta{color:#1A2744}
+.tt .bt{color:#6B7280}
