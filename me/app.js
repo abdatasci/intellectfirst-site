@@ -3505,8 +3505,15 @@
   /* a slide's coursebook audio and video on a phone (QR code in the lesson player): #/play/<lesson>/<slide> */
   /* bb [at, n]: n Grammar/Vocabulary Bank slides were put in at slide at (12 Dec 2026); audio.json keeps the old slide numbers */
   function audShift(A, d) {
-    if (!d || !d.bb || !A) return A; var o = {};
-    Object.keys(A).forEach(function (k) { o[k === '*' || +k < d.bb[0] ? k : String(+k + d.bb[1])] = A[k]; });
+    if (!d || !A || (!d.bb && !d.cut)) return A; var o = {}, cut = d.cut || [];
+    // cut: slides taken out of the deck after its audio was mapped (12 Dec 2026), in the numbers audio.json uses
+    Object.keys(A).forEach(function (k) {
+      if (k === '*') { o[k] = A[k]; return; }
+      var n = +k; if (cut.indexOf(n) >= 0) return;
+      n -= cut.filter(function (c) { return c < n; }).length;
+      if (d.bb && n >= d.bb[0]) n += d.bb[1];
+      o[String(n)] = A[k];
+    });
     return o;
   }
   async function vPlay(id, sn) {
