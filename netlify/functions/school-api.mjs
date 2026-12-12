@@ -1323,11 +1323,14 @@ export default async (req) => {
     const b = await req.json().catch(() => ({})), id = String(b.class || ''), book = String(b.book || '').slice(0, 60);
     let mine = await classesForTeacher(profile); mine = mine.concat(await soloRooms(profile, mine));
     if (!mine.some(c => c.id === id) && profile.role !== 'admin') return fail(404, 'missing');
-    if (book && !/^b-[a-z0-9-]{1,40}$/.test(book)) return fail(400, 'book');
+    // several lesson books per class (director, 12 Dec 2026): books: [ids], the first is the main one
+    const list = Array.isArray(b.books) ? [...new Set(b.books.map(x => String(x).slice(0, 60)))].slice(0, 8) : (book ? [book] : []);
+    if (list.some(x => !/^b-[a-z0-9-]{1,40}$/.test(x))) return fail(400, 'book');
     const all = await doc('classes'), c = all.find(x => x.id === id); if (!c) return fail(404, 'missing');
-    if (book) c.deckBook = book; else delete c.deckBook;
+    if (list.length) { const was = c.deckBook; c.deckBook = list[0]; if (Array.isArray(b.books)) c.deckBooks = list; else c.deckBooks = [list[0]].concat((c.deckBooks || []).filter(x => x !== list[0] && x !== was)).slice(0, 8); }
+    else { delete c.deckBook; delete c.deckBooks; }
     await save('classes', all);
-    return json({ ok: true, deckBook: c.deckBook || '' });
+    return json({ ok: true, deckBook: c.deckBook || '', deckBooks: Array.isArray(c.deckBooks) ? c.deckBooks : (c.deckBook ? [c.deckBook] : []), deckBooks: c.deckBooks || [] });
   }
   // the slide the teacher stopped at, per class and lesson (director, 5 Dec 2026): the next lesson opens there, in class or online
   if (path === 'classroom/pos' && method === 'POST') {
@@ -1356,7 +1359,7 @@ export default async (req) => {
     if (b.undo) delete c.taught[deck];
     // lessons finished in class before the online classroom existed (director, 5 Dec 2026): ticked as "earlier", nothing else changes
     else if (Array.isArray(b.fill)) { b.fill.slice(0, 150).map(x => String(x)).filter(x => /^[a-z0-9-]{1,80}$/.test(x)).forEach(x => { if (!c.taught[x]) c.taught[x] = 'earlier'; }); }
-    else { c.lastDeck = deck; if (book) c.deckBook = book; if (deck && !c.taught[deck]) c.taught[deck] = new Date(Date.now() + 5 * 3600e3).toISOString().slice(0, 10); }
+    else { c.lastDeck = deck; if (book && !(Array.isArray(c.deckBooks) && c.deckBooks.includes(book))) c.deckBook = book; if (deck && !c.taught[deck]) c.taught[deck] = new Date(Date.now() + 5 * 3600e3).toISOString().slice(0, 10); }
     const keys = Object.keys(c.taught); if (keys.length > 400) keys.slice(0, keys.length - 400).forEach(k => delete c.taught[k]);
     await save('classes', all);
     return json({ ok: true, taught: c.taught });
@@ -1422,13 +1425,13 @@ export default async (req) => {
         const all = await doc('classes'), cc = all.find(x => x.id === c.id);
         if (cc) { if (want === 'if') cc.rtc = true; else delete cc.rtc; await save('classes', all); c.rtc = want === 'if'; }
       }
-      return json({ class: { id: c.id, label: c.label, bookId: c.bookId || '', meet: c.meet, deckBook: c.deckBook || '', lastDeck: c.lastDeck || '', pos: c.pos || {}, online: !!c.online }, channel: ch, token, video, teacher: staffNow,
+      return json({ class: { id: c.id, label: c.label, bookId: c.bookId || '', meet: c.meet, deckBook: c.deckBook || '', deckBooks: Array.isArray(c.deckBooks) ? c.deckBooks : (c.deckBook ? [c.deckBook] : []), lastDeck: c.lastDeck || '', pos: c.pos || {}, online: !!c.online }, channel: ch, token, video, teacher: staffNow,
         vmode: c.rtc || !video ? 'if' : 'jaas', rtc: rtcConfig(user.id) });
     }
     // online: the class is taught online (the room's "Online class" box); mine: the signed-in teacher teaches it (the director's own
     // classes on his "My classes" tab, director 11 Dec 2026)
     const myT = profile.teacherId || (profile.role === 'admin' ? DIRECTOR_ID : '');
-    return json({ classes: mine.map(c => ({ id: c.id, label: c.label, schedule: c.schedule || '', room: c.room || '', bookId: c.bookId || '', teacherId: c.teacherId || '', meet: c.meet, deckBook: c.deckBook || '', lastDeck: c.lastDeck || '', taught: c.taught || {}, pos: c.pos || {}, online: !!c.online, mine: !!myT && c.teacherId === myT })) });
+    return json({ classes: mine.map(c => ({ id: c.id, label: c.label, schedule: c.schedule || '', room: c.room || '', bookId: c.bookId || '', teacherId: c.teacherId || '', meet: c.meet, deckBook: c.deckBook || '', deckBooks: Array.isArray(c.deckBooks) ? c.deckBooks : (c.deckBook ? [c.deckBook] : []), lastDeck: c.lastDeck || '', taught: c.taught || {}, pos: c.pos || {}, online: !!c.online, mine: !!myT && c.teacherId === myT })) });
   }
 
   /* ---- export (admin: everything; teachers: their own classes) ---- */

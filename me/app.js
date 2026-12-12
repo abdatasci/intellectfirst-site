@@ -1027,6 +1027,7 @@
       var c = ((await api('classroom')).classes || []).filter(function (x) { return x.id === cid; })[0];
       var idx = await lessonsIndex(), byBook = {}; idx.decks.forEach(function (d) { (byBook[d.book] = byBook[d.book] || []).push(d); });
       var bk = c && (c.deckBook && byBook[c.deckBook] ? c.deckBook : c.bookId && byBook[c.bookId] ? c.bookId : ''), list = bk ? byBook[bk] : [], taught = (c && c.taught) || {};
+      ((c && c.deckBooks) || []).forEach(function (x) { if (x !== bk && byBook[x]) list = list.concat(byBook[x]); });   // several lesson books (12 Dec 2026)
       var lib = '<a class="btn ghost sm" href="#/classroom/library">📚 Library</a>';
       if (!c || !list.length) { el.innerHTML = '<section class="panel wide" style="margin-top:18px"><h3 style="margin:0 0 6px">Lessons and slides</h3><p class="small">No book with slides is set for this class yet. Choose it in <a href="#/classroom">IF Online Classroom</a> (Book), or open any lesson from the library.</p><div class="row" style="margin-top:10px">' + lib + '</div></section>'; return; }
       var ids = list.map(function (d) { return d.id; }), li = ids.indexOf(c.lastDeck), undone = function (d) { return !taught[d.id]; };
@@ -1220,7 +1221,7 @@
     });
     /* 6 Dec 2026: the books the student's classes use (the teacher's choice: deckBook, then bookId) always open, so a
        lesson listed under "Your course" never says "belongs to another course" (C1 Teen saw that for English File Advanced) */
-    ((ME && ME.classes) || []).forEach(function (c) { [c.deckBook, c.bookId].forEach(function (b) { if (b && out.indexOf(b) < 0) out.push(b); }); });
+    ((ME && ME.classes) || []).forEach(function (c) { [c.deckBook, c.bookId].concat(c.deckBooks || []).forEach(function (b) { if (b && out.indexOf(b) < 0) out.push(b); }); });
     return out;
   }
   async function vClassroom(tab) {
@@ -1262,24 +1263,31 @@
       if (yl) list = ['b-yl-' + yl].concat(yl === 'starters' ? ['b-ff1'] : yl === 'movers' ? ['b-ff2', 'b-ff3'] : ['b-ff3', 'b-ff'], [yl === 'flyers' ? 'b-flyers' : yl === 'starters' ? 'b-starters' : 'b-movers']);
       else list = Object.keys(byBook).filter(function (b) { return !/^b-(yl-|ff\d*$)/.test(b); });
       if (cur && list.indexOf(cur) < 0) list.unshift(cur);
+      var have = (c.deckBooks && c.deckBooks.length ? c.deckBooks : [cur]).filter(Boolean), all = Object.keys(byBook).filter(function (b) { return have.indexOf(b) < 0; });
       return '<label class="dd" style="margin-left:auto"><span>Book</span><select data-bookfor="' + esc(c.id) + '">' + (cur ? '' : '<option value="">— choose —</option>') +
-        list.map(function (b) { return '<option value="' + esc(b) + '"' + (b === cur ? ' selected' : '') + '>' + esc(bname(b)) + (byBook[b] ? '' : ' (no slides yet)') + '</option>'; }).join('') + '</select></label>';
+        list.map(function (b) { return '<option value="' + esc(b) + '"' + (b === cur ? ' selected' : '') + '>' + esc(bname(b)) + (byBook[b] ? '' : ' (no slides yet)') + '</option>'; }).join('') + '</select></label>' +
+        (cur ? '<label class="dd"><span>+ Add a lesson book</span><select data-bookadd="' + esc(c.id) + '" data-have="' + esc(have.join(',')) + '"><option value="">— add —</option>' +
+          all.map(function (b) { return '<option value="' + esc(b) + '">' + esc(bname(b)) + '</option>'; }).join('') + '</select></label>' : '');
     };
-    var pinned = cl.map(function (c) {
+    var bookDrop = function (c, b) { return '<button class="btn ghost sm" style="margin-left:auto" data-bookdrop="' + esc(c.id) + '" data-book="' + esc(b) + '" data-have="' + esc((c.deckBooks || []).join(',')) + '">✕ Remove this book from the class</button>'; };
+    /* several lesson books per class (director, 12 Dec 2026): one card per book; the first is the class's main book */
+    var pinned = [];
+    cl.forEach(function (c) {
       var b = (c.deckBook && byBook[c.deckBook]) ? c.deckBook : (c.bookId && byBook[c.bookId]) ? c.bookId : (!staff() && mineBooks.filter(function (x) { return byBook[x]; })[0]) || '';
-      return { c: c, book: b, list: b ? byBook[b] : [], taught: c.taught || {} };
+      pinned.push({ c: c, book: b, list: b ? byBook[b] : [], taught: c.taught || {} });
+      (c.deckBooks || []).forEach(function (x) { if (x !== b && byBook[x]) pinned.push({ c: c, book: x, list: byBook[x], taught: c.taught || {}, extra: true }); });
     });
     /* Director, 3 Dec 2026: "the page loads and scrolls me back to the top … a dropdown menu would be better". Two views
        (classes, library) switched in place; the library is picked from two dropdowns and redrawn without a page load. */
     var seg = (tab && tab !== 'classes') || lsGet('ifc:seg') === 'lib' ? 'lib' : 'cls';
     /* Director, 11 Dec 2026: the director's page has My classes (the ones he teaches), All IF classes (Online / Offline) and the Library */
-    var dirView = role() === 'admin', mineN = pinned.filter(function (p) { return p.c.mine; }).length;
+    var pc = pinned.filter(function (p) { return !p.extra; }), dirView = role() === 'admin', mineN = pc.filter(function (p) { return p.c.mine; }).length;
     var cf = dirView ? (lsGet('ifc:cf') || (mineN ? 'mine' : 'all')) : 'all';
     if (dirView) h += '<div class="seg3d seg3" id="seg"><button type="button" data-seg="cls" data-cf="mine" class="' + (seg === 'cls' && cf === 'mine' ? 'on' : '') + '">My classes <small>' + mineN + '</small></button><button type="button" data-seg="cls" data-cf="all" class="' + (seg === 'cls' && cf !== 'mine' ? 'on' : '') + '">All IF classes <small>' + cl.length + '</small></button><button type="button" data-seg="lib" class="' + (seg === 'lib' ? 'on' : '') + '">Library <small>' + idx.decks.length + '</small></button></div>';
     else h += '<div class="seg3d" id="seg"><button type="button" data-seg="cls" class="' + (seg === 'cls' ? 'on' : '') + '">' + (staff() ? 'Your classes' : 'Your course') + ' <small>' + cl.length + '</small></button><button type="button" data-seg="lib" class="' + (seg === 'lib' ? 'on' : '') + '">' + (staff() ? 'Library' : 'My course book') + ' <small>' + (staff() ? idx.decks.length : '') + '</small></button></div>';
     h += '<div class="row" style="margin:12px 0 0"><a class="btn gold sm" href="#/books">📚 ' + (staff() ? 'IF Library: coursebooks (PDF) to read and assign' : 'My coursebooks (PDF)') + '</a></div>';
     h += '<div id="segcls"' + (seg === 'cls' ? '' : ' hidden') + '>';
-    var onN = pinned.filter(function (p) { return p.c.online; }).length, mode = lsGet('ifc:mode') || 'all';
+    var onN = pc.filter(function (p) { return p.c.online; }).length, mode = lsGet('ifc:mode') || 'all';
     if (dirView) h += '<div id="cfhead"></div>';
     else h += '<h3 style="margin:24px 0 4px">' + (staff() ? 'Your classes' : 'Your course') + '</h3><p class="small">' + (staff() ? 'Each class shows its own book. Lessons you present to a class are ticked ✓ for you and for the students.' : 'The book your class uses. ✓ = done in class.') + '</p>';
     h += pinned.length ? '<div class="pins">' + pinned.map(function (p) {
@@ -1296,7 +1304,7 @@
         (next ? '<a class="btn ' + (staff() && cont ? 'ghost ' : '') + 'sm" href="#/present/' + esc(next.id) + '/' + esc(p.c.id) + '">' + (staff() ? 'Present next: ' : 'Next: ') + esc(next.unit) + ' ' + esc(next.title) + '</a>' : '') +
         (p.book && cbFor(p.book) ? (cbFor(p.book).ready ? '<a class="btn gold sm" href="#/books/read/' + esc(cbFor(p.book).id) + '">📖 ' + (staff() ? 'Student’s book' : 'Open my coursebook') + '</a>' : '<span class="btn ghost sm off" title="The PDF is not uploaded yet">📖 Coursebook coming soon</span>') : '') +
         '<a class="btn ' + (next ? 'ghost ' : '') + 'sm" href="#/room/' + esc(p.c.id) + '">▶ ' + 'Join online lesson' + '</a>' +
-        (staff() ? '<button class="btn ghost sm" data-copy="' + esc(location.origin + '/me/#/room/' + p.c.id) + '">🔗 Student link</button>' + bookPick(p.c, p.book) : '') + '</div>' +
+        (staff() ? '<button class="btn ghost sm" data-copy="' + esc(location.origin + '/me/#/room/' + p.c.id) + '">🔗 Student link</button>' + (p.extra ? bookDrop(p.c, p.book) : bookPick(p.c, p.book)) : '') + '</div>' +
         (p.list.length ? '<div class="decks">' + p.list.map(function (d) { var t = p.taught[d.id]; return '<a class="deck' + (t ? ' done' : '') + '" href="#/present/' + d.id + '/' + esc(p.c.id) + '"><b>' + (t ? '✓' : esc(d.unit)) + '</b><span>' + (t ? esc(d.unit) + ' · ' : '') + esc(d.title) + '</span><small>' + (t === 'earlier' ? 'Done earlier' : t ? 'Done ' + esc(t.slice(8) + '.' + t.slice(5, 7)) : d.slides + ' slides') + '</small></a>'; }).join('') + '</div>' : '<div class="empty">Open any lesson from the library while teaching this class and its book is pinned here.</div>') +
         '</div></details>';
     }).join('') + '</div>' : '<div class="empty">' + (staff() ? 'No classes are linked to your account yet.' : 'Your class is not linked yet. Ask the school to check your phone number.') + '</div>';
@@ -1348,11 +1356,11 @@
       var applyCf = function () {
         if (!dirView) return;
         var head = $('#cfhead'); if (!head) return;
-        var offN = pinned.length - onN, show = function (el) { var m = el.dataset.mine === '1', o = el.dataset.online === '1'; return cf === 'mine' ? m : mode === 'online' ? o : mode === 'offline' ? !o : true; };
+        var offN = pc.length - onN, show = function (el) { var m = el.dataset.mine === '1', o = el.dataset.online === '1'; return cf === 'mine' ? m : mode === 'online' ? o : mode === 'offline' ? !o : true; };
         head.innerHTML = cf === 'mine'
           ? '<h3 style="margin:24px 0 4px">My classes</h3><p class="small">The classes and individual students you teach yourself. Lessons you present are ticked ✓ for you and for the students.</p>'
           : '<h3 style="margin:24px 0 4px">All IF classes</h3><p class="small">Every class at IF Academy. Online = the class has 💻 Online class switched on in its room.</p>' +
-            '<div class="chips" id="cfmode">' + [['all', 'All', pinned.length], ['online', '💻 Online', onN], ['offline', '🏫 Offline', offN]].map(function (x) { return '<button type="button" class="chip' + (mode === x[0] ? ' on' : '') + '" data-mode="' + x[0] + '">' + x[1] + ' <small>' + x[2] + '</small></button>'; }).join('') + '</div>';
+            '<div class="chips" id="cfmode">' + [['all', 'All', pc.length], ['online', '💻 Online', onN], ['offline', '🏫 Offline', offN]].map(function (x) { return '<button type="button" class="chip' + (mode === x[0] ? ' on' : '') + '" data-mode="' + x[0] + '">' + x[1] + ' <small>' + x[2] + '</small></button>'; }).join('') + '</div>';
         var shown = 0; document.querySelectorAll('#segcls .pin').forEach(function (el) { var v = show(el); el.hidden = !v; if (v) shown++; });
         var em = $('#cfempty'); if (!em) { em = document.createElement('div'); em.id = 'cfempty'; em.className = 'empty'; var pins = $('#segcls .pins'); if (pins) pins.after(em); }
         em.hidden = !!shown; em.textContent = cf === 'mine' ? 'No classes are set to you as their teacher yet. In Admin → Classes, set Teacher to Abdoulie.' : mode === 'online' ? 'No class is marked online yet. Open a class room and tick 💻 Online class.' : 'No classes here.';
@@ -1382,6 +1390,9 @@
     }
     var cbp = $('#cbpdf'); if (cbp) cbp.onclick = function () { pdfDownload('coursebook-' + cbp.dataset.c); };
     view.querySelectorAll('[data-copy]').forEach(function (b) { b.onclick = function () { (navigator.clipboard ? navigator.clipboard.writeText(b.dataset.copy) : Promise.reject()).then(function () { toast('Link copied'); }, function () { prompt('Copy this link', b.dataset.copy); }); }; });
+    var setBooks = function (cid, books, msg) { api('classroom/book', { method: 'POST', body: { class: cid, books: books } }).then(function () { toast(msg); route(); }).catch(function () { toast('Could not change the books'); }); };
+    view.querySelectorAll('[data-bookadd]').forEach(function (sel) { sel.onclick = function (ev) { ev.stopPropagation(); }; sel.onchange = function () { if (!sel.value) return; setBooks(sel.dataset.bookadd, sel.dataset.have.split(',').filter(Boolean).concat(sel.value), 'Book added — students will see it'); }; });
+    view.querySelectorAll('[data-bookdrop]').forEach(function (bt) { bt.onclick = function (ev) { ev.preventDefault(); ev.stopPropagation(); setBooks(bt.dataset.bookdrop, bt.dataset.have.split(',').filter(function (x) { return x && x !== bt.dataset.book; }), 'Book removed from the class'); }; });
     view.querySelectorAll('[data-bookfor]').forEach(function (sel) { sel.onclick = function (ev) { ev.stopPropagation(); }; sel.onchange = function () { api('classroom/book', { method: 'POST', body: { class: sel.dataset.bookfor, book: sel.value } }).then(function () { toast('Book set — students will see it'); route(); }).catch(function () { toast('Could not change the book'); }); }; });
   }
   function unlockBox() {
