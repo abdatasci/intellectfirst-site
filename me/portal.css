@@ -797,3 +797,16 @@ header.top .nav a,header.top .nav summary{white-space:nowrap}
 /* class card: one tab per lesson book (12 Dec 2026) */
 .pin .chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font-weight:700;font-size:14px;cursor:pointer;color:var(--navy-2,#203650)}
 .pin .chip.on{background:var(--navy,#13224a);color:#fff;border-color:var(--navy,#13224a)}
+/* video tiles in one row or one column (director, 12 Dec 2026): the floating box grows with the number of people (--vn, set by the page) */
+.room:fullscreen:not(.chaton) .rvid,.room.fsx:not(.chaton) .rvid,.room:fullscreen:not(.chaton) .rvid.many,.room.fsx:not(.chaton) .rvid.many{width:min(92vw,calc(var(--vn,2) * 250px + 24px));height:210px!important}
+.room:fullscreen:not(.chaton) .rvid.big,.room.fsx:not(.chaton) .rvid.big{width:min(94vw,calc(var(--vn,2) * 360px + 24px));height:290px!important}
+.room[data-vlay="v"]:fullscreen:not(.chaton) .rvid,.room.fsx[data-vlay="v"]:not(.chaton) .rvid,.room[data-vlay="v"]:fullscreen:not(.chaton) .rvid.many,.room.fsx[data-vlay="v"]:not(.chaton) .rvid.many{width:300px;height:min(88vh,calc(var(--vn,2) * 175px + 60px))!important}
+.room[data-vlay="v"]:fullscreen:not(.chaton) .rvid.big,.room.fsx[data-vlay="v"]:not(.chaton) .rvid.big{width:400px;height:min(90vh,calc(var(--vn,2) * 235px + 60px))!important}
+.room[data-vlay="s"]:fullscreen:not(.chaton) .rvid,.room.fsx[data-vlay="s"]:not(.chaton) .rvid{width:auto;height:190px!important}
+/* in the side column: one tile under the other */
+.room:not(:fullscreen):not(.fsx) .rvid.many{height:min(78vh,calc(var(--vn,3) * 165px + 60px))!important}
+/* bigger, at the very top in the middle (director, 12 Dec 2026); dragging still moves it (inline left/top) */
+.room:fullscreen:not(.chaton) .rvid,.room.fsx:not(.chaton) .rvid,.room:fullscreen:not(.chaton) .rvid.many,.room.fsx:not(.chaton) .rvid.many{--vw:min(96vw,calc(var(--vn,2) * 340px + 24px));width:var(--vw);height:250px!important;top:6px;right:auto;left:calc(50vw - var(--vw) / 2)}
+.room:fullscreen:not(.chaton) .rvid.big,.room.fsx:not(.chaton) .rvid.big{--vw:min(98vw,calc(var(--vn,2) * 460px + 24px));width:var(--vw);height:330px!important;left:calc(50vw - var(--vw) / 2)}
+.room[data-vlay="v"]:fullscreen:not(.chaton) .rvid,.room.fsx[data-vlay="v"]:not(.chaton) .rvid,.room[data-vlay="v"]:fullscreen:not(.chaton) .rvid.many,.room.fsx[data-vlay="v"]:not(.chaton) .rvid.many{left:auto;right:16px;top:6px;bottom:auto;width:360px;height:min(94vh,calc(var(--vn,2) * 210px + 60px))!important}
+.room[data-vlay="s"]:fullscreen:not(.chaton) .rvid,.room.fsx[data-vlay="s"]:not(.chaton) .rvid{left:0!important;width:auto;height:230px!important}

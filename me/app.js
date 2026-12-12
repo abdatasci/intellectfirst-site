@@ -1874,12 +1874,14 @@
         }
         if (R.rtcMode) R.rtcMode();
         R.jitsi.addListener('videoConferenceJoined', function () { try { R.jitsi.executeCommand('setNoiseSuppressionEnabled', { enabled: false }); } catch (e) {} });   // the call remembers this per device: make sure it is off again after the 8 Dec test
-        R.jitsi.addListener('videoConferenceJoined', function () { vst('connected'); tiles(); if (teach) try { R.jitsi.executeCommand('toggleLobby', false); } catch (e) {} });
+        R.jitsi.addListener('videoConferenceJoined', function () { vst('connected'); tiles(); setTimeout(sizeBox, 800); if (teach) try { R.jitsi.executeCommand('toggleLobby', false); } catch (e) {} });
         // both of you side by side (tile view), also when someone joins later
         function tiles() { try { R.jitsi.executeCommand('setTileView', true); } catch (e) {} }
         // full screen / chat opened: the videos went dark (5 Dec 2026). Tile view off and on again makes Jitsi draw them in the new size.
         R.redrawVideo = function () { try { R.jitsi.executeCommand('setTileView', false); setTimeout(tiles, 180); } catch (e) {} };
-        var sizeBox = function () { try { var n = R.jitsi.getNumberOfParticipants(); $('#rvid').classList.toggle('many', n >= 3); } catch (x) {} };   // 3 or more people: a taller video box so every tile keeps its shape
+        var lastN = 0, sizeBox = function () { try { var n = R.jitsi.getNumberOfParticipants(), w = $('#rvid'); w.classList.toggle('many', n >= 3);
+          // tiles in one row (▭ and ▁) or one column (▯), not a cut-off 2×2 grid (director, 12 Dec 2026): the box grows with the number of people
+          w.style.setProperty('--vn', Math.max(1, Math.min(n, 8))); if (n !== lastN) { lastN = n; if (R.redrawVideo) setTimeout(R.redrawVideo, 250); } } catch (x) {} };   // 3 or more people: a taller video box so every tile keeps its shape
         R.jitsi.addListener('participantJoined', function () { setTimeout(tiles, 400); setTimeout(sizeBox, 600); });
         R.jitsi.addListener('participantLeft', function () { setTimeout(sizeBox, 600); });
         // the microphone: a button in the bar shows whether the others can hear you (🔇 = they cannot)
@@ -3503,8 +3505,15 @@
   /* a slide's coursebook audio and video on a phone (QR code in the lesson player): #/play/<lesson>/<slide> */
   /* bb [at, n]: n Grammar/Vocabulary Bank slides were put in at slide at (12 Dec 2026); audio.json keeps the old slide numbers */
   function audShift(A, d) {
-    if (!d || !d.bb || !A) return A; var o = {};
-    Object.keys(A).forEach(function (k) { o[k === '*' || +k < d.bb[0] ? k : String(+k + d.bb[1])] = A[k]; });
+    if (!d || !A || (!d.bb && !d.cut)) return A; var o = {}, cut = d.cut || [];
+    // cut: slides taken out of the deck after its audio was mapped (12 Dec 2026), in the numbers audio.json uses
+    Object.keys(A).forEach(function (k) {
+      if (k === '*') { o[k] = A[k]; return; }
+      var n = +k; if (cut.indexOf(n) >= 0) return;
+      n -= cut.filter(function (c) { return c < n; }).length;
+      if (d.bb && n >= d.bb[0]) n += d.bb[1];
+      o[String(n)] = A[k];
+    });
     return o;
   }
   async function vPlay(id, sn) {
