@@ -407,3 +407,4 @@ input,textarea,[contenteditable]{caret-color:currentColor}
 .lingo ruby rt{font-size:.5em;color:var(--soft);font-family:Inter,sans-serif}
 .lingo .txt .rom{display:block;direction:ltr;text-align:left;unicode-bidi:isolate;font-size:.82em;color:var(--soft);margin-top:2px;font-family:Inter,sans-serif}
 .lingo .txt p.gl{unicode-bidi:isolate;direction:ltr;text-align:left;font-size:.9em;color:var(--soft)}
+.nav a[hidden]{display:none!important}
