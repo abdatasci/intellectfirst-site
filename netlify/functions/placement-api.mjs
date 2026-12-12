@@ -152,10 +152,24 @@ export default async (req, context) => {
         await saveStudents(students);
       }
     }
+    // not on the school list: the director's own individual student (private class), or a current / former IF Admin record
+    let who = null;
+    if (!linkedStudent) {
+      try {
+        const nm = entry.name.toLowerCase().replace(/\s+/g, ' ').trim(), key = phoneKey(entry.phone);
+        const classes = (await S().get('classes', { type: 'json' })) || [];
+        const pc = classes.find(c => (c.private || /^c-pv-/.test(c.id || '')) && ((entry.uid && (c.uids || []).includes(entry.uid)) || (nm && String(c.label || '').toLowerCase().includes(nm))));
+        if (pc) who = { private: true, text: `Your individual student${pc.left ? ' (former)' : ''}` };
+        const St = (await getStore({ name: 'ifadmin', consistency: 'strong' }).get('c/students', { type: 'json' })) || {};
+        const r = Object.values(St).find(x => (key.length >= 10 && (phoneKey(x.ph) === key || phoneKey(x.pph) === key)) || (nm && String(x.n || '').toLowerCase().replace(/\s+/g, ' ').trim() === nm));
+        if (r) { const was = r.st === 'left' ? 'Former IF Academy student' : 'IF Academy student'; who = who ? { private: true, text: `${who.text} · ${was.toLowerCase()}` } : { private: false, text: was }; }
+        if (who) entry.known = who.text;
+      } catch (e) { console.error('placement known', e.message); }
+    }
     const list = (await S().get('placements', { type: 'json' })) || [];
     list.push(entry);
     await S().setJSON('placements', list.slice(-3000));
-    await notifyPlacement(entry, linkedStudent);   // admins: website bell + Telegram bot
+    await notifyPlacement(entry, linkedStudent, who);   // admins: website bell + Telegram bot (the director's own students: the director only)
     return json({ id: entry.id, linked: !!entry.studentId });
   }
   return fail(404, 'route');
