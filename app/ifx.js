@@ -271,7 +271,15 @@
   if (APP && APPS[APP]) NAV = APPS[APP].nav; else APP = '';
   var appCourses = function () { return COURSES.filter(function (c) { return !c.daily && c.track === APPS[APP].track && !/^(ket|pet)/.test(c.id); }); };
   var appItem = function (x) { return APP === 'lang' ? false : APP === 'ge' ? x.tr === 'general' : APP === 'ielts' ? (x.tags || []).indexOf('ielts') >= 0 : x.tr === 'business'; };
-  function appsStrip() { return '<div class="sec"><h2>IF Academy apps</h2></div><div class="grid apps3">' + ['ge', 'be', 'ielts', 'lang'].map(function (k) { var a = APPS[k]; return '<a class="card" href="' + a.path + '"><span class="ic">' + a.icon + '</span><h3>' + esc(a.name) + '</h3><p>' + esc(a.d) + '</p></a>'; }).join('') + '</div>'; }
+  /* Young learners (Starters, Movers, Flyers, KET and PET, director 12 Dec 2026) only see the apps meant for them: no Business
+     English, IELTS or IF Lingo tiles and no IELTS tab. Staff and teachers still see everything. */
+  function youngLearner() {
+    if (fullView()) return false;
+    var YL = /starters|movers|flyers|\bket\b|\bpet\b|family and friends|young/i;
+    return S.who === 'child' || mine().some(function (k) { return /^(yl:|maths$|ket$|pet$)/.test(k); }) ||
+      ((ME && ME.classes) || []).some(function (c) { return YL.test((c.label || '') + ' ' + (c.bookId || '') + ' ' + (c.deckBook || '')); });
+  }
+  function appsStrip() { return '<div class="sec"><h2>IF Academy apps</h2></div><div class="grid apps3">' + (youngLearner() ? ['ge'] : ['ge', 'be', 'ielts', 'lang']).map(function (k) { var a = APPS[k]; return '<a class="card" href="' + a.path + '"><span class="ic">' + a.icon + '</span><h3>' + esc(a.name) + '</h3><p>' + esc(a.d) + '</p></a>'; }).join('') + '</div>'; }
   /* Owner-only tiles (IF Audiobooks): the list comes from /api/school/me and only for the director's own account, so there is
      no link here for anyone else. Shown on the hub home only, never in the menu or in course content. */
   function ownerStrip() {
@@ -815,7 +823,7 @@
     if ($('#vox')) $('#vox').onclick = function () { var n = IFVoice.toggle(); this.textContent = n === 'male' ? '👨' : '👩'; toast(n === 'male' ? 'British male voice' : 'British female voice'); say(n === 'male' ? 'Hello! This is the British male voice.' : 'Hello! This is the British female voice.'); };
     $('#lng').onclick = function () { lang = { en: 'ru', ru: 'kk', kk: 'en' }[lang]; try { localStorage.setItem('if.lang', lang); } catch (e) {} document.documentElement.lang = lang; frame(); route(); };
   }
-  function setNav(k) { $$('.nav a').forEach(function (a) { a.classList.toggle('on', a.dataset.k === k); }); var x = $('#stS'); if (x) { x.textContent = S.streak; $('#stX').textContent = S.xp; } }
+  function setNav(k) { var yl = !APP && youngLearner(); $$('.nav a').forEach(function (a) { a.classList.toggle('on', a.dataset.k === k); if (a.dataset.k === 'ielts') a.hidden = yl; }); var x = $('#stS'); if (x) { x.textContent = S.streak; $('#stX').textContent = S.xp; } }
   var view = function () { return $('#view'); };
 
   /* ---------- what each person studies: one or more courses and levels (from registration, changeable here) ---------- */
