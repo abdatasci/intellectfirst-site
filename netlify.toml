@@ -33,3 +33,7 @@
   for = "/lessons/index.json"
   [headers.values]
     Cache-Control = "no-cache"
+[[headers]]
+  for = "/lessons/index-more.json"
+  [headers.values]
+    Cache-Control = "no-cache"
