@@ -1274,8 +1274,10 @@
     var pinned = [];
     cl.forEach(function (c) {
       var b = (c.deckBook && byBook[c.deckBook]) ? c.deckBook : (c.bookId && byBook[c.bookId]) ? c.bookId : (!staff() && mineBooks.filter(function (x) { return byBook[x]; })[0]) || '';
-      pinned.push({ c: c, book: b, list: b ? byBook[b] : [], taught: c.taught || {} });
-      (c.deckBooks || []).forEach(function (x) { if (x !== b && byBook[x]) pinned.push({ c: c, book: x, list: byBook[x], taught: c.taught || {}, extra: true }); });
+      // one card per class (director, 12 Dec 2026: two PET cards looked like two classes); its books are tabs inside the card
+      var books = [b].concat((c.deckBooks || []).filter(function (x) { return x !== b && byBook[x]; })).filter(Boolean), sel = lsGet('ifc:bk:' + c.id);
+      var cur = books.indexOf(sel) >= 0 ? sel : b;
+      pinned.push({ c: c, book: cur, main: b, books: books, list: cur ? byBook[cur] : [], taught: c.taught || {} });
     });
     /* Director, 3 Dec 2026: "the page loads and scrolls me back to the top … a dropdown menu would be better". Two views
        (classes, library) switched in place; the library is picked from two dropdowns and redrawn without a page load. */
@@ -1297,14 +1299,14 @@
       // a lesson stopped part-way (director, 5 Dec 2026): carry on from that slide
       var ld = p.list.filter(function (d) { return d.id === p.c.lastDeck; })[0], lp = ld && p.c.pos && +p.c.pos[ld.id], cont = ld && lp > 1 && lp < ld.slides ? ld : null;
       var pct = p.list.length ? Math.round(100 * done / p.list.length) : 0;
-      return '<details class="pin" data-mine="' + (p.c.mine ? 1 : 0) + '" data-online="' + (p.c.online ? 1 : 0) + '"' + (pinned.length === 1 ? ' open' : '') + '><summary><div class="pin-h"><b>' + esc(p.c.label) + '</b><small>' + esc(p.book ? bname(p.book) : 'No book set yet') + (p.c.schedule ? ' · ' + esc(p.c.schedule) : '') + '</small></div>' +
+      return '<details class="pin" data-mine="' + (p.c.mine ? 1 : 0) + '" data-online="' + (p.c.online ? 1 : 0) + '"' + (pinned.length === 1 ? ' open' : '') + '><summary><div class="pin-h"><b>' + esc(p.c.label) + '</b><small>' + esc(p.books && p.books.length > 1 ? p.books.map(bname).join(' + ') : p.book ? bname(p.book) : 'No book set yet') + (p.c.schedule ? ' · ' + esc(p.c.schedule) : '') + '</small></div>' +
         (p.list.length ? '<div class="pin-p"><span>' + done + ' of ' + p.list.length + ' lessons</span><i><u style="width:' + pct + '%"></u></i></div>' : '') + '</summary>' +
-        '<div class="pin-b"><div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:10px">' +
+        '<div class="pin-b">' + (p.books && p.books.length > 1 ? '<div class="chips" style="margin-bottom:10px">' + p.books.map(function (x) { return '<button type="button" class="chip' + (x === p.book ? ' on' : '') + '" data-bksel="' + esc(p.c.id) + '" data-b="' + esc(x) + '">📘 ' + esc(bname(x)) + '</button>' + (staff() && x !== p.main ? '<button type="button" class="chip" title="Remove this book from the class" data-bookdrop="' + esc(p.c.id) + '" data-book="' + esc(x) + '" data-have="' + esc((p.c.deckBooks || []).join(',')) + '">✕</button>' : ''); }).join('') + '</div>' : '') + '<div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:10px">' +
         (staff() && cont ? '<a class="btn sm" href="#/present/' + esc(cont.id) + '/' + esc(p.c.id) + '">Continue: ' + esc(cont.unit) + ' ' + esc(cont.title) + ' · slide ' + lp + '</a>' : '') +
         (next ? '<a class="btn ' + (staff() && cont ? 'ghost ' : '') + 'sm" href="#/present/' + esc(next.id) + '/' + esc(p.c.id) + '">' + (staff() ? 'Present next: ' : 'Next: ') + esc(next.unit) + ' ' + esc(next.title) + '</a>' : '') +
         (p.book && cbFor(p.book) ? (cbFor(p.book).ready ? '<a class="btn gold sm" href="#/books/read/' + esc(cbFor(p.book).id) + '">📖 ' + (staff() ? 'Student’s book' : 'Open my coursebook') + '</a>' : '<span class="btn ghost sm off" title="The PDF is not uploaded yet">📖 Coursebook coming soon</span>') : '') +
         '<a class="btn ' + (next ? 'ghost ' : '') + 'sm" href="#/room/' + esc(p.c.id) + '">▶ ' + 'Join online lesson' + '</a>' +
-        (staff() ? '<button class="btn ghost sm" data-copy="' + esc(location.origin + '/me/#/room/' + p.c.id) + '">🔗 Student link</button>' + (p.extra ? bookDrop(p.c, p.book) : bookPick(p.c, p.book)) : '') + '</div>' +
+        (staff() ? '<button class="btn ghost sm" data-copy="' + esc(location.origin + '/me/#/room/' + p.c.id) + '">🔗 Student link</button>' + bookPick(p.c, p.main) : '') + '</div>' +
         (p.list.length ? '<div class="decks">' + p.list.map(function (d) { var t = p.taught[d.id]; return '<a class="deck' + (t ? ' done' : '') + '" href="#/present/' + d.id + '/' + esc(p.c.id) + '"><b>' + (t ? '✓' : esc(d.unit)) + '</b><span>' + (t ? esc(d.unit) + ' · ' : '') + esc(d.title) + '</span><small>' + (t === 'earlier' ? 'Done earlier' : t ? 'Done ' + esc(t.slice(8) + '.' + t.slice(5, 7)) : d.slides + ' slides') + '</small></a>'; }).join('') + '</div>' : '<div class="empty">Open any lesson from the library while teaching this class and its book is pinned here.</div>') +
         '</div></details>';
     }).join('') + '</div>' : '<div class="empty">' + (staff() ? 'No classes are linked to your account yet.' : 'Your class is not linked yet. Ask the school to check your phone number.') + '</div>';
@@ -1392,6 +1394,7 @@
     view.querySelectorAll('[data-copy]').forEach(function (b) { b.onclick = function () { (navigator.clipboard ? navigator.clipboard.writeText(b.dataset.copy) : Promise.reject()).then(function () { toast('Link copied'); }, function () { prompt('Copy this link', b.dataset.copy); }); }; });
     var setBooks = function (cid, books, msg) { api('classroom/book', { method: 'POST', body: { class: cid, books: books } }).then(function () { toast(msg); route(); }).catch(function () { toast('Could not change the books'); }); };
     view.querySelectorAll('[data-bookadd]').forEach(function (sel) { sel.onclick = function (ev) { ev.stopPropagation(); }; sel.onchange = function () { if (!sel.value) return; setBooks(sel.dataset.bookadd, sel.dataset.have.split(',').filter(Boolean).concat(sel.value), 'Book added — students will see it'); }; });
+    view.querySelectorAll('[data-bksel]').forEach(function (bt) { bt.onclick = function (ev) { ev.preventDefault(); ev.stopPropagation(); lsSet('ifc:bk:' + bt.dataset.bksel, bt.dataset.b); route(); }; });
     view.querySelectorAll('[data-bookdrop]').forEach(function (bt) { bt.onclick = function (ev) { ev.preventDefault(); ev.stopPropagation(); setBooks(bt.dataset.bookdrop, bt.dataset.have.split(',').filter(function (x) { return x && x !== bt.dataset.book; }), 'Book removed from the class'); }; });
     view.querySelectorAll('[data-bookfor]').forEach(function (sel) { sel.onclick = function (ev) { ev.stopPropagation(); }; sel.onchange = function () { api('classroom/book', { method: 'POST', body: { class: sel.dataset.bookfor, book: sel.value } }).then(function () { toast('Book set — students will see it'); route(); }).catch(function () { toast('Could not change the book'); }); }; });
   }
