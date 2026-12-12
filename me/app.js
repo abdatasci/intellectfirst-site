@@ -1685,7 +1685,7 @@
       pst.appendChild(m);
     }
     function audUi() {
-      var bar = document.querySelector('#pst .ptools'), L = (AUD[n] || AUD['*'] || []).filter(function (a, i, A) { return A.findIndex(function (b) { return b.f === a.f; }) === i; });   // '*': media for the whole lesson (on every slide)
+      var bar = document.querySelector('#pst .ptools'), L = (AUD[n] || []).concat(AUD['*'] || []).filter(function (a, i, A) { return A.findIndex(function (b) { return b.f === a.f; }) === i; });   // '*': media for the whole lesson (on every slide, after the slide's own tracks)
       if (AU && !AU.hidden && !L.some(function (a) { return AU.dataset.f === a.f; })) { AU.querySelector('audio,video').pause(); AU.hidden = true; var q0 = $('#pst .paud-qr'); if (q0) q0.remove(); }
       if (!bar) return; var old = bar.querySelector('[data-aud]'); if (old) old.remove();
       if (!L.length) return;

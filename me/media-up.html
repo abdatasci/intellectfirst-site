@@ -60,6 +60,7 @@ lessons need are sent; tracks already on the site are skipped. Nothing leaves th
     S.state = 'running';
     try {
       var books = await (await fetch('/lessons/audio-plan/index.json', { cache: 'no-cache' })).json();
+      var only = (new URLSearchParams(location.search).get('b') || '').split(',').filter(Boolean); if (only.length) books = only;   // ?b=ket,ff1: only these plans
       for (var bi = 0; bi < books.length; bi++) {
         var plan = await (await fetch('/lessons/audio-plan/' + books[bi] + '.json', { cache: 'no-cache' })).json();
         say('— ' + books[bi]);
