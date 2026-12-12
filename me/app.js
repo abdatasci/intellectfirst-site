@@ -1557,11 +1557,25 @@
     var SRC = d.store ? '/api/school/media/lessons/' + id + '/' + (d.sk ? d.sk + '/' : '') : '/lessons/' + id + '/';   // sk: a store folder per rebuild, so a new version never shows on the live deck before it is published   // d.store: private media store (book pages, audio), never in the public repo
     try { var sr = await fetch(SRC + 'steps.json?v=' + d.v); if (sr.ok) steps = await sr.json(); } catch (e) {}
     var AUD = {}; if (d.store || d.aud) { try { var ar = await fetch('/api/school/media/lessons/' + id + '/audio' + (d.ak ? '-' + d.ak : '') + '.json?v=' + (d.av || d.v)); if (ar.ok) AUD = audShift(await ar.json(), d); } catch (e) {} }
+    // ins: page-question slides from the private store put in after a slide (director 12 Dec 2026). {"16": 6} = six slides q/1…q/6 after
+    // slide 16 of the deck as built; d.slides counts them. Everything else (sp, steps.json, audio, .bin) keeps the deck's own numbers.
+    var VM = null, QST = {};
+    if (d.ins) {
+      VM = []; var qn = 0, os = d.slides - Object.keys(d.ins).reduce(function (a, k) { return a + d.ins[k]; }, 0);
+      for (var o = 1; o <= os; o++) { VM.push(o); for (var j = 0; j < (d.ins[o] || 0); j++) VM.push('q' + (++qn)); }
+      try { var qr = await fetch('/api/school/media/lessons/' + id + '/q/steps.json?v=' + (d.qv || d.v)); if (qr.ok) QST = await qr.json(); } catch (e) {}
+      var A2 = {}; Object.keys(AUD).forEach(function (k) { var at = k === '*' ? -1 : VM.indexOf(+k); A2[at < 0 ? k : String(at + 1)] = AUD[k]; }); AUD = A2;
+    }
     var fr = document.createElement('canvas'), fx; fr.width = d.w; fr.height = d.h; fx = fr.getContext('2d');   // the current frame, no watermark
     var old = document.createElement('canvas'), ox; old.width = d.w; old.height = d.h; ox = old.getContext('2d');
-    function img(name) {
-      if (cache[name]) return cache[name];
-      cache[name] = (async function () {
+    function img(name, raw) {
+      if (raw) { if (cache['o' + name]) return cache['o' + name]; } else if (cache[name]) return cache[name];
+      var vn = name, vq = null;
+      if (VM && !raw) { var mm = /^(\d+)(-\d+)?$/.exec(name), e0 = mm && VM[+mm[1] - 1]; if (typeof e0 === 'string') vq = e0.slice(1) + (mm[2] || ''); else if (e0) name = e0 + (mm[2] || ''); }
+      if (vq) { cache[vn] = (async function () { var rq = await fetch('/api/school/media/lessons/' + id + '/q/' + vq + '.webp?v=' + (d.qv || d.v)); if (!rq.ok) throw new Error('slide ' + vn); return createImageBitmap(await rq.blob()); })(); cache[vn].catch(function () { delete cache[vn]; }); return cache[vn]; }
+      if (VM && !raw) { cache[vn] = img(name, true); cache[vn].catch(function () { delete cache[vn]; }); return cache[vn]; }
+      var ck = raw ? 'o' + name : name;
+      cache[ck] = (async function () {
         // sp: slides replaced from the private store in a locked deck (answer slides with the book page, director 9 Dec 2026)
         if (d.sp && d.sp.indexOf(parseInt(name, 10)) >= 0) { var rs = await fetch('/api/school/media/lessons/' + id + '/' + name + '.webp?v=' + d.v); if (!rs.ok) throw new Error('slide ' + name); return createImageBitmap(await rs.blob()); }
         if (d.plain || d.store) { var rp = await fetch(SRC + name + '.webp?v=' + d.v); if (!rp.ok) throw new Error('slide ' + name); return createImageBitmap(await rp.blob()); }
@@ -1570,14 +1584,14 @@
         var plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: buf.slice(0, 12) }, key, buf.slice(12));
         return createImageBitmap(new Blob([plain], { type: 'image/webp' }));
       })();
-      cache[name].catch(function () { delete cache[name]; });
-      return cache[name];
+      cache[ck].catch(function () { delete cache[ck]; });
+      return cache[ck];
     }
     function slide(i) {
-      Object.keys(cache).forEach(function (k) { if (Math.abs(parseInt(k, 10) - i) > 6) delete cache[k]; });
+      Object.keys(cache).forEach(function (k) { if (!(Math.abs(parseInt(k.replace('o', ''), 10) - i) <= 6)) delete cache[k]; });
       return img(String(i));
     }
-    function stepsOf(i) { return steps[i] || []; }
+    function stepsOf(i) { if (VM) { var e1 = VM[i - 1]; return (typeof e1 === 'string' ? QST[e1.slice(1)] : steps[e1]) || []; } return steps[i] || []; }
     function mark() { /* no name watermark: the slides already carry the IF logo */ }
     // fade the new frame in over the old one
     function present(ms) {
