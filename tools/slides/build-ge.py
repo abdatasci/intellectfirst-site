@@ -76,6 +76,8 @@ CSS = open(os.path.join(ROOT, 'tools/slides/ifslide_css.txt')).read() + """
 """
 
 CSS += open(os.path.join(ROOT, 'tools/slides/ifslide_dark.css')).read()   # English File look (director, 4 Dec 2026)
+CSS += open(os.path.join(ROOT, 'tools/slides/ifslide_light.css')).read()  # light rotating look (director's brief, 12 Dec 2026)
+TH = ['magazine', 'notebook', 'journal']; THEME = TH[0]       # one look per unit, in rotation
 
 DN = ['Before you start', 'Practice', 'Wrap-up']
 
@@ -86,7 +88,7 @@ def pic(name):
 
 
 def page(inner, cls=''):
-    return f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body><div class="s {cls}">{inner}</div></body></html>'
+    return f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body><div class="s {cls} th-{THEME}">{inner}</div></body></html>'
 
 def foot_fn(unit):
     return lambda n: f'<div class="ft"><b>IF Academy</b><span>· {COURSE} · Unit {e(unit)}</span><span class="lv">{e(LEVEL)} · IF Course</span><span class="fm"><span>Group</span><span>Solo 1-to-1</span><span>Online</span><span>Offline</span></span><span class="n">{n}</span></div>'
@@ -175,6 +177,7 @@ def goals(items, hw):
                 '<div class="body"><ul class="ticks">' + ''.join(f'<li><span class="bx"><i data-k="{i + 1}">✓</i></span>{g}</li>' for i, g in enumerate(items)) + '</ul>' + f'<div class="hw" data-k="{len(items) + 1}"><b>Homework</b> &nbsp;{e(hw)}</div></div>')
 
 def decks_for(ui, u):
+    global THEME; THEME = TH[ui % 3]
     n = ui + 1; L = {l['type']: l for l in u['lessons']}
     V, G, R, LI, K = L.get('vocab'), L.get('grammar'), L.get('reading'), L.get('listen'), L.get('check')
     words = V['words'] if V else []; topic = u.get('topic', u['title']).lower(); out = {}
