@@ -550,7 +550,7 @@ export default async (req) => {
   if (path.startsWith('media-admin/') && method === 'PUT') {
     if (!(profile && profile.role === 'admin' && profile.teacherId === 't-abdoulie')) return fail(403, 'role');
     const key = path.slice(12);
-    if (!/^(lessons\/[\w-]+\/audio\.json|(ef|ff|ket|pet|flyers|kids|teens)\/[\w./-]+)$/.test(key)) return new Response('bad name', { status: 400 });
+    if (!/^(lessons\/[\w-]+\/audio\.json|lessons\/[\w-]+\/g\d{1,2}\/\d{1,3}(-\d{1,3})?\.webp|(ef|ff|ket|pet|flyers|kids|teens)\/[\w./-]+)$/.test(key)) return new Response('bad name', { status: 400 });
     return mediaPut(key, url, req);
   }
   // Business Intelligence (/bi/): the director only. GET = the figures; POST bi/sync = copy them to the analytics mirror now

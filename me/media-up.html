@@ -22,7 +22,7 @@ lessons need are sent; tracks already on the site are skipped. Nothing leaves th
   var CS = 4 * 1024 * 1024;
   async function put(key, body, q) {
     for (var t = 0; t < 3; t++) {
-      try { var r = await fetch('/api/school/media-admin/' + key + (q || ''), { method: 'PUT', body: body, credentials: 'same-origin' }); if (r.ok) return; if (r.status === 403 || r.status === 400) throw new Error(r.status + ' ' + key); } catch (e) { if (/^40[03]/.test(e.message)) throw e; }
+      try { var r = await fetch('/api/school/media-admin/' + key + (q || ''), { method: 'PUT', body: body, headers: { 'Content-Type': 'application/octet-stream' }, credentials: 'same-origin' }); if (r.ok) return; if (r.status === 403 || r.status === 400) throw new Error(r.status + ' ' + key); } catch (e) { if (/^40[03]/.test(e.message)) throw e; }
       await new Promise(function (ok) { setTimeout(ok, 1500 * (t + 1)); });
     }
     throw new Error('upload failed: ' + key);
@@ -39,6 +39,23 @@ lessons need are sent; tracks already on the site are skipped. Nothing leaves th
     all.forEach(function (f) { F[base(f.name)] = f; });
     // a plan entry names its source as "<folder>/<file>" (s), because two books can use the same file names
     var find = function (a) { if (a.s) { for (var i = 0; i < all.length; i++) if ((all[i].webkitRelativePath || all[i].name).slice(-a.s.length - 1) === '/' + a.s) return all[i]; return null; } return F[a.f.split('/').pop()] || null; };
+    // lesson slides for the private store (12 Dec 2026): a folder with _store-slides.json {"sk": "g1"} and one sub-folder per deck
+    var man = [].filter.call(e.target.files, function (f) { return f.name === '_store-slides.json'; })[0];
+    if (man) {
+      S.state = 'running';
+      try {
+        var M = JSON.parse(await man.text()), sk = M.sk, W = [].filter.call(e.target.files, function (f) { return /\.webp$/.test(f.name); });
+        say(W.length + ' slide images found (store folder ' + sk + ').');
+        var by = {};
+        W.forEach(function (f) { var pp = (f.webkitRelativePath || '').split('/'); var deck = pp[pp.length - 2]; if (/^[\w-]+$/.test(deck)) (by[deck] = by[deck] || []).push(f); });
+        var q = []; Object.keys(by).sort().forEach(function (dk) { by[dk].forEach(function (f) { q.push([dk, f]); }); });
+        var i = 0, done = {};
+        async function worker() { while (i < q.length) { var it = q[i++]; await send('lessons/' + it[0] + '/' + sk + '/' + it[1].name, it[1]); S.sent++; done[it[0]] = (done[it[0]] || 0) + 1; if (done[it[0]] === by[it[0]].length) { S.decks++; say(it[0] + ': ' + done[it[0]] + ' images'); } } }
+        await Promise.all([worker(), worker(), worker(), worker()]);
+        S.state = 'done'; say('Done. ' + S.sent + ' slide images sent.');
+      } catch (err) { S.state = 'error'; S.errors.push(String(err.message || err)); say('Stopped: ' + (err.message || err)); }
+      return;
+    }
     say(all.length + ' audio and video files found in the folder.');
     S.state = 'running';
     try {
