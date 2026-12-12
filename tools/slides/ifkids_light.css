@@ -1,0 +1,15 @@
+/* Light look for the dark slides of IF's own Young Learners decks (director's brief, 12 Dec 2026): off-white with faded navy
+   only as a side panel or a soft gradient. Appended after ifkids.css by build-yl.py. */
+.s.dk{background:radial-gradient(ellipse 950px 300px at 18% 0%,rgba(49,69,111,.20),rgba(49,69,111,0) 100%),
+  radial-gradient(circle at 100% 100%,rgba(49,69,111,.10) 0 200px,rgba(49,69,111,0) 201px),#FBFAF6;color:#13294B}
+.s.dk.tt{background:linear-gradient(90deg,rgba(49,69,111,0) 0 60%,rgba(49,69,111,.90) 60%),#FBFAF6}
+.dk h1{color:#13294B}
+.dk .ins{color:#4B5563}
+.dk .ft{color:#6B7280}
+.tt .kick{color:#B8902E}
+.tt .sub{color:#4B5563}
+.tt .addr{color:#6B7280}
+.dk .icons span{color:#13294B}
+.dk .pts{color:#4B5563}
+.dk .pts b{color:#B8902E}
+.dk .mode,.dk .team,.tt .card{box-shadow:0 14px 30px -18px rgba(26,39,68,.5)}

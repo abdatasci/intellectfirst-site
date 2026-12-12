@@ -28,6 +28,7 @@ e = html.escape
 SHIELD = 'data:image/webp;base64,' + base64.b64encode(open(os.path.join(ROOT, 'brand/if-shield-3d-180.webp'), 'rb').read()).decode()
 
 CSS = open(os.path.join(ROOT, 'tools/slides/ifkids.css')).read()   # shared with build-ff.py (Fun for Flyers style)
+CSS += open(os.path.join(ROOT, 'tools/slides/ifkids_light.css')).read()   # light look for the dark slides (director's brief, 12 Dec 2026)
 
 SPK = {}
 for _l in open(os.path.join(ROOT, 'tools/slides/yl-speak.txt'), encoding='utf-8'):
