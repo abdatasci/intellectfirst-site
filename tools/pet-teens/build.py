@@ -177,7 +177,8 @@ def slides_for(les, exn):
         eb = b['part']
         ws = ('Worksheet ex. ' + str(ex), '')
         if t == 'talk':
-            body = ''.join(f'<div class="card row qrow"{k(i + 1) if i else ""}><span class="n">{i + 1}</span>{e(q)}</div>' for i, q in enumerate(b['qs']))
+            st_ = '' if len(b['qs']) <= 4 else ' style="font-size:23px;padding:13px 22px;margin-bottom:8px"'
+            body = ''.join(f'<div class="card row qrow"{st_}{k(i + 1) if i else ""}><span class="n">{i + 1}</span>{e(q)}</div>' for i, q in enumerate(b['qs']))
             st = '<div class="st"><b>Sentence starters:</b>' + ''.join(f'<span>{e(x)}</span>' for x in b.get('starters', [])) + '</div>' if b.get('starters') else ''
             add(shead(eb, b['title'], b['instr'] + ' One question at a time: click for the next.', [('5 min', ''), ws]) + f'<div class="body">{body}</div>{st}')
         elif t == 'words':
@@ -190,6 +191,7 @@ def slides_for(les, exn):
             bank = ('<div class="bank"><span class="h">WORDS</span>' + ''.join(f'<span>{e(w)}</span>' for w in b['bank']) + '</div>') if b.get('bank') else ''
             rows = []
             for i, (s, a) in enumerate(b['items']):
+                a = a.split('|')[0]
                 if fix:
                     rows.append(f'<div class="card row" style="font-size:21px;flex-wrap:wrap;padding:10px 18px"><span class="n">{i + 1}</span><span style="text-decoration:line-through;text-decoration-color:#B4473C;color:#6B7280">{e(s)}</span><span{k(i + 1)} class="ans">{e(a)}</span></div>')
                 else:
@@ -440,7 +442,7 @@ def worksheet(les, exn):
             else:
                 rows = ''.join(f'<li><span class="i">{i + 1}</span><span>' + e(s).replace('___', '<span style="display:inline-block;width:32mm;border-bottom:1px solid #1A2744"></span>') + '</span></li>' for i, (s, a) in enumerate(b['items']))
             out.append(sec(no, b['title'], b['ex'], b['instr'], bank + f'<ol class="q">{rows}</ol>'))
-            key.append((no, b['title'], ' · '.join(f'{i + 1} {a}' for i, (s, a) in enumerate(b['items']))))
+            key.append((no, b['title'], ' · '.join(f'{i + 1} {a.replace("|", " / ")}' for i, (s, a) in enumerate(b['items']))))
         elif t == 'tf':
             rows = ''.join(f'<tr><td style="width:6mm"><b>{i + 1}</b></td><td>{e(s)}</td><td style="width:16mm;text-align:center"><span class="bx"></span></td><td style="width:16mm;text-align:center"><span class="bx"></span></td></tr>' for i, (s, a, w) in enumerate(b['items']))
             out.append(sec(no, b['title'], b['ex'], b['instr'], f'<table><tr><th></th><th>Statement</th><th style="text-align:center">Before</th><th style="text-align:center">After</th></tr>{rows}</table>'))
@@ -567,7 +569,7 @@ def app_course():
                     nxt = next((x for x in B[i + 1:] if x['t'] == 'gaps'), None)
                     rule = ''.join(f'<p><b>{e(h)}:</b> {e(", ".join(w_))} — <i>{e(x_)}</i></p>' for h, w_, x_ in b['cols'])
                     if nxt and nxt.get('fix'): ex = [{'t': 'mc', 'q': 'Choose the correct sentence.', 'o': ([a, s_] if j % 2 == 0 else [s_, a]), 'a': (0 if j % 2 == 0 else 1)} for j, (s_, a) in enumerate(nxt['items'])]
-                    elif nxt: ex = [{'t': 'gap', 'q': s_, 'a': [a]} for s_, a in nxt['items']]
+                    elif nxt: ex = [{'t': 'gap', 'q': s_, 'a': a.split('|')} for s_, a in nxt['items']]
                     else: ex = []
                     lessons.append({'id': n + 'g', 'type': 'grammar', 'title': f'{n} Grammar: {b["title"]}', 'rule': rule, 'ex': ex})
                 if b['t'] == 'cloze':

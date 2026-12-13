@@ -2276,5 +2276,138 @@
 "a basic material that is used to make things"
 ]
 ]
+},
+"pet-teens-5-1": {
+"article": {
+"url": "https://kids.frontiersin.org/articles/10.3389/frym.2023.1068248",
+"slides": [
+7,
+8,
+9
+],
+"title": "Exercise Keeps the Brain Healthy!"
+},
+"words": [
+[
+"physical activity",
+"any movement of your body that uses energy, like walking or playing"
+],
+[
+"fit",
+"healthy and strong because you exercise"
+],
+[
+"brisk",
+"quick and full of energy"
+],
+[
+"memory",
+"the ability to remember things"
+],
+[
+"ignore",
+"to pay no attention to something"
+],
+[
+"sensor",
+"a small device that notices and measures something"
+],
+[
+"efficient",
+"working well without wasting time or energy"
+],
+[
+"recommend",
+"to say that something is good or the right thing to do"
+]
+]
+},
+"pet-teens-5-2": {
+"video": {
+"yt": "vq2x7k_nofw",
+"slides": [
+6
+],
+"title": "Exercise for the lazy",
+"src": "BBC Learning English · YouTube"
+},
+"words": [
+[
+"New Year’s resolution",
+"a promise you make to yourself to do something good in the new year"
+],
+[
+"structured exercise",
+"exercise you plan and do on purpose, like a swim or a class"
+],
+[
+"push yourself",
+"to make a bigger effort than usual"
+],
+[
+"trade-off",
+"accepting something bad to get something good"
+],
+[
+"sedentary",
+"sitting a lot and not moving much"
+],
+[
+"active travel",
+"walking or cycling instead of going by car or bus"
+],
+[
+"an easy win",
+"something easy to do that brings good results"
+],
+[
+"more bang for your buck",
+"a better result for the same effort or money"
+]
+]
+},
+"pet-teens-5-3": {
+"video": {
+"yt": "hmFQqjMF_f0",
+"slides": [
+6
+],
+"title": "How playing sports benefits your body ... and your brain",
+"src": "TED-Ed · YouTube"
+},
+"words": [
+[
+"underdog",
+"the person or team that people expect to lose"
+],
+[
+"benefit",
+"a good result or advantage"
+],
+[
+"mood",
+"the way you feel at a particular time"
+],
+[
+"trust",
+"to believe that someone is good and will help you"
+],
+[
+"self-esteem",
+"how much you like and value yourself"
+],
+[
+"coach",
+"a person who trains a sports team or player"
+],
+[
+"defeat",
+"losing a game or competition"
+],
+[
+"competitive",
+"wanting very much to win"
+]
+]
 }
 }

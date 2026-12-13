@@ -3109,6 +3109,759 @@ IFX.course({
 ]
 }
 ]
+},
+{
+"id": "u5",
+"title": "Game on",
+"topic": "Lessons 5.1–5.3",
+"talk": [
+"Should every lesson start with two minutes of exercise? Why or why not?",
+"Would you like walking lessons outside? Which subjects?",
+"Which is more fun: playing sport or watching it?",
+"What is the most difficult sport you have tried?",
+"Part 3 · Which club should the school start? Talk about: basketball, climbing, dance, cycling, volleyball, running."
+],
+"lessons": [
+{
+"id": "5.1v",
+"type": "vocab",
+"title": "5.1 Key words",
+"words": [
+{
+"w": "physical activity",
+"p": "noun",
+"d": "any movement of your body that uses energy, like walking or playing",
+"e": "Children need an hour of physical activity a day.",
+"ru": "физическая активность"
+},
+{
+"w": "fit",
+"p": "adjective",
+"d": "healthy and strong because you exercise",
+"e": "She’s really fit: she runs every morning.",
+"ru": "в хорошей форме"
+},
+{
+"w": "brisk",
+"p": "adjective",
+"d": "quick and full of energy",
+"e": "We went for a brisk walk before breakfast.",
+"ru": "быстрый, энергичный"
+},
+{
+"w": "memory",
+"p": "noun",
+"d": "the ability to remember things",
+"e": "I have a good memory for faces.",
+"ru": "память"
+},
+{
+"w": "ignore",
+"p": "verb",
+"d": "to pay no attention to something",
+"e": "Try to ignore the noise and focus.",
+"ru": "игнорировать"
+},
+{
+"w": "sensor",
+"p": "noun",
+"d": "a small device that notices and measures something",
+"e": "The watch has a sensor that counts your heartbeat.",
+"ru": "датчик"
+},
+{
+"w": "efficient",
+"p": "adjective",
+"d": "working well without wasting time or energy",
+"e": "Her brain was faster and more efficient.",
+"ru": "эффективный"
+},
+{
+"w": "recommend",
+"p": "verb",
+"d": "to say that something is good or the right thing to do",
+"e": "Doctors recommend an hour of exercise a day.",
+"ru": "рекомендовать"
+}
+]
+},
+{
+"id": "5.1r",
+"type": "reading",
+"title": "5.1 Reading: Move your brain",
+"text": "Break time, PE lessons and sport are good for your body, but they help your brain too. Many years ago, scientists noticed that rats and mice that ran on wheels grew new brain cells and remembered their way through a maze better. Later, studies showed that fit children usually do better in maths and reading tests.\n\nWhy? Exercise helps a group of everyday thinking skills called executive functions. They help you focus and ignore distractions, keep information in your head while you use it, and switch from one task to another. These skills depend on the front part of the brain, which keeps developing until you are about twenty.\n\nIn one experiment, children wore a cap with 64 sensors that recorded the electrical activity of their brain. After 20 minutes of brisk walking, their brains worked faster and more efficiently, and they were better at ignoring distractions than after 20 minutes of sitting. When children did extra activity for a whole school year, their attention improved too.\n\nBrain scans tell a similar story. Fitter children had a larger hippocampus, a part of the brain shaped like a seahorse that is important for learning and memory. Even older adults who walked for an hour three times a week for a year saw their hippocampus grow, and their memory got better.\n\nExperts recommend at least 60 minutes of active play every day, but more than half of children don’t get that much. The good news is that almost anything counts: walking, cycling, swimming, skipping or push-ups. Add healthy food, music and enough sleep, and your brain will thank you.\n\nAdapted by IF Academy from “Exercise Keeps the Brain Healthy!” by L. B. Raine, N. E. Logan, J. H. Watrous, C. H. Hillman and A. F. Kramer, Frontiers for Young Minds, 2023 (CC BY 4.0).",
+"ex": [
+{
+"t": "tf",
+"q": "Exercise is only good for your body, not your brain.",
+"a": false,
+"why": "Myth: it helps attention, memory and learning"
+},
+{
+"t": "tf",
+"q": "Fit children often do better in maths and reading tests.",
+"a": true,
+"why": "Fact: the article says so"
+},
+{
+"t": "tf",
+"q": "The part of the brain that helps us plan and focus is fully developed at 12.",
+"a": false,
+"why": "Myth: it keeps developing until about college age"
+},
+{
+"t": "tf",
+"q": "Most children get at least 60 minutes of activity a day.",
+"a": false,
+"why": "Myth: more than half don’t"
+},
+{
+"t": "mc",
+"q": "What did scientists notice about rats and mice that ran on wheels?",
+"o": [
+"They slept more.",
+"They grew new brain cells.",
+"They ate less.",
+"They forgot the maze."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Executive functions help you to…",
+"o": [
+"run faster.",
+"focus and switch between tasks.",
+"grow taller.",
+"sleep better."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What happened after 20 minutes of brisk walking?",
+"o": [
+"The children were too tired to think.",
+"Their brains worked faster and more efficiently.",
+"They forgot what they had learned.",
+"Nothing changed."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What do we learn about the hippocampus?",
+"o": [
+"It is bigger in fitter children.",
+"It stops growing at ten.",
+"It controls the heart.",
+"It only exists in older people."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "How much active play do experts recommend each day?",
+"o": [
+"20 minutes",
+"30 minutes",
+"60 minutes",
+"2 hours"
+],
+"a": 2
+}
+]
+},
+{
+"id": "5.1o",
+"type": "grammar",
+"title": "5.1 Exam practice: PET Reading Part 6: my first parkrun",
+"rule": "<p>Last Saturday I did my first parkrun. It’s a free 5-kilometre run that takes place in parks all (1) ______ the world every weekend. I was quite nervous because I’d never run that far (2) ______. My dad came with me and we started slowly at the back. After about two kilometres I wanted to stop, but a woman next to (3) ______ said, “Come on, you can do it!” That really helped. I finished in 34 minutes, which was much faster (4) ______ I expected. Everyone clapped when we crossed the line. I’m going to do it again next week, and this time I want to finish in (5) ______ than 32 minutes. I’ve already asked my best friend (6) ______ come too.</p><p>Write one word in each gap.</p>",
+"ex": [
+{
+"t": "gap",
+"q": "Gap 1: ___",
+"a": [
+"over",
+"around"
+]
+},
+{
+"t": "gap",
+"q": "Gap 2: ___",
+"a": [
+"before"
+]
+},
+{
+"t": "gap",
+"q": "Gap 3: ___",
+"a": [
+"me"
+]
+},
+{
+"t": "gap",
+"q": "Gap 4: ___",
+"a": [
+"than"
+]
+},
+{
+"t": "gap",
+"q": "Gap 5: ___",
+"a": [
+"less"
+]
+},
+{
+"t": "gap",
+"q": "Gap 6: ___",
+"a": [
+"to"
+]
+}
+]
+},
+{
+"id": "5.2v",
+"type": "vocab",
+"title": "5.2 Key words",
+"words": [
+{
+"w": "New Year’s resolution",
+"p": "noun",
+"d": "a promise you make to yourself to do something good in the new year",
+"e": "My resolution is to read more.",
+"ru": "новогоднее обещание"
+},
+{
+"w": "structured exercise",
+"p": "noun",
+"d": "exercise you plan and do on purpose, like a swim or a class",
+"e": "My only structured exercise is football on Fridays.",
+"ru": "запланированная тренировка"
+},
+{
+"w": "push yourself",
+"p": "phrase",
+"d": "to make a bigger effort than usual",
+"e": "Push yourself in the last minute!",
+"ru": "выкладываться, заставлять себя"
+},
+{
+"w": "trade-off",
+"p": "noun",
+"d": "accepting something bad to get something good",
+"e": "Shorter workouts are a trade-off: less time, more effort.",
+"ru": "компромисс"
+},
+{
+"w": "sedentary",
+"p": "adjective",
+"d": "sitting a lot and not moving much",
+"e": "Office work is very sedentary.",
+"ru": "сидячий"
+},
+{
+"w": "active travel",
+"p": "noun",
+"d": "walking or cycling instead of going by car or bus",
+"e": "Active travel is good for you and the planet.",
+"ru": "активный способ передвижения"
+},
+{
+"w": "an easy win",
+"p": "phrase",
+"d": "something easy to do that brings good results",
+"e": "Taking the stairs is an easy win.",
+"ru": "лёгкая победа"
+},
+{
+"w": "more bang for your buck",
+"p": "phrase (informal)",
+"d": "a better result for the same effort or money",
+"e": "Fast walking gives you more bang for your buck.",
+"ru": "больше пользы за те же усилия"
+}
+]
+},
+{
+"id": "5.2l",
+"type": "video",
+"title": "5.2 Podcast: Exercise for the lazy",
+"yt": "vq2x7k_nofw",
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
+"intro": "BBC Learning English · 6 Minute English · 6 min. Listen once for the main idea, then again for the questions.",
+"ex": [
+{
+"t": "mc",
+"q": "What is the minimum number of steps a day that UK health advice now suggests for good health?",
+"o": [
+"5,000",
+"10,000",
+"20,000"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What is James Gallagher’s structured exercise?",
+"o": [
+"one swim a week",
+"a run every morning",
+"two gym classes a week"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "James was tested on…",
+"o": [
+"a bike.",
+"a treadmill.",
+"a swimming pool."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Dr Zoe Saynor is a…",
+"o": [
+"sports physiologist.",
+"football coach.",
+"BBC presenter."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "According to Dr Saynor, shorter exercise sessions are fine if you…",
+"o": [
+"do them at night.",
+"work harder during them.",
+"do them with friends."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which of these is NOT one of her ideas for office workers?",
+"o": [
+"park further away",
+"use the stairs",
+"buy a running machine"
+],
+"a": 2
+}
+]
+},
+{
+"id": "5.2g",
+"type": "grammar",
+"title": "5.2 Grammar: Comparatives and superlatives",
+"rule": "<p><b>short adjectives:</b> fast → faster → the fastest, fit → fitter → the fittest, easy → easier → the easiest — <i>Walking is easier than running.</i></p><p><b>long adjectives:</b> healthy → healthier, active → more active → the most active, tiring → more tiring — <i>Swimming is the most tiring sport for me.</i></p><p><b>irregular:</b> good → better → the best, bad → worse → the worst, far → further → the furthest — <i>This is my best time ever!</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "Cycling to school is ___ (healthy) than going by car.",
+"a": [
+"healthier"
+]
+},
+{
+"t": "gap",
+"q": "My brother is the ___ (fit) person in our family.",
+"a": [
+"fittest"
+]
+},
+{
+"t": "gap",
+"q": "Taking the stairs is ___ (good) for you than taking the lift.",
+"a": [
+"better"
+]
+},
+{
+"t": "gap",
+"q": "That was the ___ (bad) match of the season!",
+"a": [
+"worst"
+]
+},
+{
+"t": "gap",
+"q": "Swimming is ___ (tiring) than walking.",
+"a": [
+"more tiring"
+]
+},
+{
+"t": "gap",
+"q": "Who is the ___ (fast) runner in your class?",
+"a": [
+"fastest"
+]
+},
+{
+"t": "gap",
+"q": "The park is ___ (far) from my house than the gym.",
+"a": [
+"further",
+"farther"
+]
+},
+{
+"t": "gap",
+"q": "Football is the ___ (popular) sport in the world.",
+"a": [
+"most popular"
+]
+}
+]
+},
+{
+"id": "5.3v",
+"type": "vocab",
+"title": "5.3 Key words",
+"words": [
+{
+"w": "underdog",
+"p": "noun",
+"d": "the person or team that people expect to lose",
+"e": "Everyone loves it when the underdog wins.",
+"ru": "аутсайдер"
+},
+{
+"w": "benefit",
+"p": "noun",
+"d": "a good result or advantage",
+"e": "Sport has many benefits.",
+"ru": "польза"
+},
+{
+"w": "mood",
+"p": "noun",
+"d": "the way you feel at a particular time",
+"e": "Exercise always puts me in a good mood.",
+"ru": "настроение"
+},
+{
+"w": "trust",
+"p": "verb",
+"d": "to believe that someone is good and will help you",
+"e": "You have to trust your teammates.",
+"ru": "доверять"
+},
+{
+"w": "self-esteem",
+"p": "noun",
+"d": "how much you like and value yourself",
+"e": "Winning the race was great for her self-esteem.",
+"ru": "самооценка"
+},
+{
+"w": "coach",
+"p": "noun",
+"d": "a person who trains a sports team or player",
+"e": "Our coach makes us practise every day.",
+"ru": "тренер"
+},
+{
+"w": "defeat",
+"p": "noun",
+"d": "losing a game or competition",
+"e": "After the defeat, we trained harder.",
+"ru": "поражение"
+},
+{
+"w": "competitive",
+"p": "adjective",
+"d": "wanting very much to win",
+"e": "My sister is so competitive, even in board games.",
+"ru": "азартный, нацеленный на победу"
+}
+]
+},
+{
+"id": "5.3w",
+"type": "video",
+"title": "5.3 Video: How playing sports benefits your body ... and your brain",
+"yt": "hmFQqjMF_f0",
+"intro": "TED-Ed · Leah Lagos and Jaspal Ricky Singh · YouTube · 4 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ex": [
+{
+"t": "tf",
+"q": "When we exercise, our brain releases chemicals called endorphins.",
+"a": true,
+"why": "Fact: they can lead to a “runner’s high”"
+},
+{
+"t": "tf",
+"q": "A team sport gives exactly the same benefits as the gym.",
+"a": false,
+"why": "Myth: teams add psychological benefits"
+},
+{
+"t": "tf",
+"q": "Losing can be good for you.",
+"a": true,
+"why": "Fact: it builds resilience"
+},
+{
+"t": "tf",
+"q": "Everyone enjoys every sport.",
+"a": false,
+"why": "Myth: it can take time to find the right one"
+},
+{
+"t": "mc",
+"q": "Which of these is a benefit of exercise for the body, according to the video?",
+"o": [
+"stronger bones",
+"better eyesight",
+"longer hair"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Endorphins can improve your…",
+"o": [
+"height.",
+"focus, mood and memory.",
+"hearing."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Being in a team teaches you to…",
+"o": [
+"play alone.",
+"trust others and work towards a common goal.",
+"never accept help."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How long can school sport reduce the risk of depression, according to studies?",
+"o": [
+"up to one year",
+"up to four years",
+"up to ten years"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What is a “growth mindset”?",
+"o": [
+"believing you can improve through practice",
+"wanting to grow taller",
+"only playing easy games"
+],
+"a": 0
+}
+]
+},
+{
+"id": "5.3g",
+"type": "grammar",
+"title": "5.3 Grammar: (not) as … as and adverbs",
+"rule": "<p><b>as + adjective + as:</b> Tennis is as tiring as football., I’m not as fast as my brother. — <i>not as … as = less … than</i></p><p><b>comparative adverbs:</b> fast → faster, hard → harder, well → better, carefully → more carefully — <i>She runs faster than me.</i></p><p><b>as + adverb + as:</b> I can’t swim as well as you., Run as fast as you can! — <i>Adverbs describe actions.</i></p>",
+"ex": [
+{
+"t": "mc",
+"q": "Choose the correct sentence.",
+"o": [
+"Basketball is as popular as volleyball here.",
+"Basketball is as popular than volleyball here."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Choose the correct sentence.",
+"o": [
+"I’m not as fit like my sister.",
+"I’m not as fit as my sister."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Choose the correct sentence.",
+"o": [
+"She plays better than me.",
+"She plays more good than me."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Choose the correct sentence.",
+"o": [
+"We trained more hard this week.",
+"We trained harder this week."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Choose the correct sentence.",
+"o": [
+"Run as fast as you can!",
+"Run as fast as you can it!"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Choose the correct sentence.",
+"o": [
+"He speaks more careful than before.",
+"He speaks more carefully than before."
+],
+"a": 1
+}
+]
+},
+{
+"id": "s",
+"type": "speaking",
+"title": "Speaking: PET Parts 1, 3 and 4"
+},
+{
+"id": "c",
+"type": "check",
+"title": "Unit check",
+"ex": [
+{
+"t": "mc",
+"q": "Which word or phrase means: “any movement of your body that uses energy, like walking or playing”?",
+"o": [
+"fit",
+"physical activity",
+"active travel"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “quick and full of energy”?",
+"o": [
+"defeat",
+"New Year’s resolution",
+"brisk"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to pay no attention to something”?",
+"o": [
+"mood",
+"ignore",
+"active travel"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “working well without wasting time or energy”?",
+"o": [
+"brisk",
+"self-esteem",
+"efficient"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a promise you make to yourself to do something good in the new year”?",
+"o": [
+"competitive",
+"mood",
+"New Year’s resolution"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to make a bigger effort than usual”?",
+"o": [
+"push yourself",
+"an easy win",
+"ignore"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “sitting a lot and not moving much”?",
+"o": [
+"coach",
+"trust",
+"sedentary"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “something easy to do that brings good results”?",
+"o": [
+"an easy win",
+"push yourself",
+"sensor"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “the person or team that people expect to lose”?",
+"o": [
+"active travel",
+"fit",
+"underdog"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “the way you feel at a particular time”?",
+"o": [
+"mood",
+"trade-off",
+"sensor"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “how much you like and value yourself”?",
+"o": [
+"self-esteem",
+"sedentary",
+"coach"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “losing a game or competition”?",
+"o": [
+"sedentary",
+"coach",
+"defeat"
+],
+"a": 2
+}
+]
+}
+]
 }
 ]
 });
