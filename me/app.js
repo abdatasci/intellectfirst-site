@@ -1427,7 +1427,7 @@
     var posT = 0, savePos = function (n) { if (!(staff() && cls)) return; clearTimeout(posT); posT = setTimeout(function () { api('classroom/pos', { method: 'POST', body: { class: cls, deck: id, n: n } }).catch(function () {}); }, 2500); };
     await mountDeck(d, key, { start: cpos || +(lsGet('ifc:pos:' + id) || 1), onMove: function (n) { savePos(n); } });
     if (cpos > 1) toast('Opened at slide ' + cpos + ', where this class stopped');
-    audioQR(d);
+    audioQR(d); ifgeMedia(d);
   }
   /* KET and PET (IF's own courses): the unit's listening as audio with a link and a QR code (/listen/<deck>/), like the
      Linguahouse audio links. A "🎧" button on the slide toolbar shows the QR big, so students scan it from the board. */
@@ -1450,6 +1450,117 @@
         pst.appendChild(m);
       };
     }).catch(function () {});
+  }
+  /* IF General English C1 (director, 12 Dec 2026): each lesson's YouTube video and BBC podcast play right here in the
+     app, and a lesson opens with Duolingo-style flashcards of its key words. Data: /lessons/ifge-media.json, built from
+     the decks (video and podcast slides, MP3 links from the BBC pages, the key words). Nothing is copied: the video plays
+     from YouTube (youtube-nocookie), the audio from the BBC's own download server, the article opens on the Guardian. */
+  var IFGE = null;
+  function ifgeMedia(d) {
+    if (!d || !/^ifge-/.test(d.id)) return;
+    (IFGE ? Promise.resolve(IFGE) : fetch('/lessons/ifge-media.json?v=' + (d.v || 1)).then(function (r) { return r.ok ? r.json() : {}; })).then(function (ix) {
+      IFGE = ix; var M = ix[d.id], pst = $('#pst'), bar = pst && pst.querySelector('.ptools'); if (!M || !pst || pst.querySelector('.ifchip')) return;
+      var cur = function () { return parseInt((($('#pk') || {}).textContent || ''), 10) || 1; };
+      if (bar && !bar.querySelector('[data-ifge]')) {
+        var tb = function (t, label, title, fn) { var b = document.createElement('button'); b.dataset.ifge = t; b.title = title; b.textContent = label; b.onclick = function (e) { e.stopPropagation(); fn(); }; bar.insertBefore(b, bar.children[1]); };
+        if (M.podcast) tb('pod', '🎧', 'Play the podcast here', function () { ifgePod(pst, M.podcast); });
+        if (M.video) tb('vid', '▶', 'Play the video here', function () { ifgeVideo(pst, M.video); });
+        if (M.words && M.words.length) tb('fc', '🃏', 'Key words: flashcards', function () { ifgeCards(pst, d, M.words); });
+      }
+      // on the slides with the QR codes: a button to play it here instead of scanning
+      var chip = document.createElement('button'); chip.className = 'ifchip'; chip.hidden = true; pst.appendChild(chip);
+      function sync() {
+        var n = cur(), a = null;
+        if (M.video && M.video.slides.indexOf(n) >= 0) a = ['▶ Play the video here', function () { ifgeVideo(pst, M.video); }];
+        else if (M.podcast && M.podcast.slides.indexOf(n) >= 0) a = ['🎧 Play the podcast here', function () { ifgePod(pst, M.podcast); }];
+        else if (M.article && M.article.slides.indexOf(n) >= 0) a = ['📰 Open the article', function () { window.open(M.article.url, '_blank', 'noopener'); }];
+        chip.hidden = !a; if (a) { chip.textContent = a[0]; chip.onclick = function (e) { e.stopPropagation(); a[1](); }; }
+      }
+      var pk = $('#pk'); if (pk && window.MutationObserver) new MutationObserver(sync).observe(pk, { childList: true, characterData: true, subtree: true }); sync();
+      // the first time a lesson is opened on this screen: offer the words before slide 1
+      if (M.words && M.words.length && cur() <= 1 && !lsGet('ifc:fc:' + d.id)) {
+        var inv = document.createElement('div'); inv.className = 'ifinv';
+        inv.innerHTML = '<div><b>Start with the ' + M.words.length + ' key words</b><small>Flashcards and a quick check · about 3 minutes</small></div><button class="duo-btn" data-go>Start</button><button class="ifinv-x" data-no>Later</button>';
+        inv.onclick = function (e) { e.stopPropagation(); if (e.target.closest('[data-go]')) { inv.remove(); ifgeCards(pst, d, M.words); } else if (e.target.closest('[data-no]')) inv.remove(); };
+        pst.appendChild(inv);
+      }
+    }).catch(function () {});
+  }
+  // an overlay on the slide; while it is open the arrow keys and Enter belong to it, not to the slides
+  function ifgeLayer(pst, cls, html, keys) {
+    var old = pst.querySelector('.ifov'); if (old && old._close) old._close();
+    var m = document.createElement('div'); m.className = 'ifov ' + cls + (pst.clientHeight < 460 ? ' fix' : ''); m.innerHTML = html;   // a phone or a small window: the whole screen, not the small slide
+    function kd(e) { if (e.key === 'Escape') { e.preventDefault(); close(); } else if (keys) keys(e); e.stopImmediatePropagation(); if (/^(Arrow|Page| |Enter|Backspace|Home|End)/.test(e.key) || e.key === ' ') e.preventDefault(); }
+    function close() { removeEventListener('keydown', kd, true); var v = m.querySelector('iframe'); if (v) v.src = 'about:blank'; var a = m.querySelector('audio'); if (a) a.pause(); m.remove(); }
+    m._close = close; addEventListener('keydown', kd, true);
+    m.addEventListener('click', function (e) { e.stopPropagation(); if (e.target === m || e.target.closest('[data-x]')) close(); });
+    ['pointerdown', 'touchstart', 'touchend'].forEach(function (ev) { m.addEventListener(ev, function (e) { e.stopPropagation(); }, { passive: true }); });
+    pst.appendChild(m); return m;
+  }
+  function ifgeVideo(pst, V) {
+    ifgeLayer(pst, 'ifvid', '<div class="ifbox"><div class="ifhd"><span>▶ ' + esc(V.title) + '<small>TED-Ed · YouTube</small></span><a href="https://www.youtube.com/watch?v=' + esc(V.yt) + '" target="_blank" rel="noopener">Open on YouTube</a><button class="ifx" data-x aria-label="Close">×</button></div>' +
+      '<div class="ifframe"><iframe src="https://www.youtube-nocookie.com/embed/' + esc(V.yt) + '?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="' + esc(V.title) + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div></div>');
+  }
+  function ifgePod(pst, P) {
+    var m = ifgeLayer(pst, 'ifpod', '<div class="ifbox"><div class="ifhd"><span>🎧 ' + esc(P.title) + '<small>BBC Learning English · 6 Minute English</small></span><button class="ifx" data-x aria-label="Close">×</button></div>' +
+      (P.mp3 ? '<audio controls autoplay preload="auto" src="' + esc(P.mp3) + '"></audio><div class="ifspd">Speed <button data-r="0.8">0.8×</button><button data-r="1" class="on">1×</button><button data-r="1.2">1.2×</button><button data-b>↺ 10 s</button></div>'
+        : '<p class="ifnote">This episode has no download on the BBC site. Play it on the BBC page:</p>') +
+      '<p class="ifnote"><a href="' + esc(P.page) + '" target="_blank" rel="noopener">The BBC page: transcript, quiz and worksheet</a></p></div>',
+      function (e) { var a = m && m.querySelector('audio'); if (!a) return; if (e.key === ' ') { if (a.paused) a.play(); else a.pause(); } else if (e.key === 'ArrowLeft') a.currentTime = Math.max(0, a.currentTime - 10); else if (e.key === 'ArrowRight') a.currentTime += 10; });
+    m.addEventListener('click', function (e) {
+      var a = m.querySelector('audio'), b = e.target.closest('button'); if (!a || !b) return;
+      if (b.dataset.r) { a.playbackRate = +b.dataset.r; m.querySelectorAll('[data-r]').forEach(function (x) { x.classList.toggle('on', x === b); }); }
+      if (b.hasAttribute('data-b')) a.currentTime = Math.max(0, a.currentTime - 10);
+    });
+  }
+  /* Duolingo-style key words: first every card (word, then tap to see the meaning), then a check: for each meaning
+     choose the word from three. A wrong answer comes back at the end. Progress bar, green and red answer bars. */
+  function ifgeCards(pst, d, W) {
+    var words = W.map(function (w) { return { w: w[0], m: w[1] }; }), N = words.length;
+    var shuffle = function (a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
+    var queue = words.map(function (x) { return { k: 'learn', x: x }; }).concat(shuffle(words).map(function (x) { return { k: 'check', x: x } })), total = queue.length, doneN = 0, right = 0, tries = 0, pick = null, state = 'ask';
+    var m = ifgeLayer(pst, 'duo', '<div class="duo-top"><button class="duo-x" data-x aria-label="Close">×</button><div class="duo-bar"><i></i></div></div><div class="duo-body"></div><div class="duo-foot"></div>', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { var b = m.querySelector('.duo-foot .duo-btn:not([disabled])'); if (b) b.click(); }
+      var n = parseInt(e.key, 10); if (n >= 1 && n <= 3) { var t = m.querySelectorAll('.duo-opt')[n - 1]; if (t) t.click(); }
+    });
+    var body = m.querySelector('.duo-body'), foot = m.querySelector('.duo-foot'), barI = m.querySelector('.duo-bar i');
+    function prog() { barI.style.width = Math.round(100 * doneN / total) + '%'; }
+    function next() {
+      prog(); var q = queue.shift(); foot.className = 'duo-foot'; pick = null;
+      if (!q) return finish();
+      if (q.k === 'learn') {
+        body.innerHTML = '<div class="duo-h">New word</div><button class="duo-card" title="Tap to turn"><span class="duo-w">' + esc(q.x.w) + '</span><span class="duo-m" hidden>' + esc(q.x.m) + '</span><small>Tap the card to see the meaning</small></button>';
+        foot.innerHTML = '<button class="duo-btn">Continue</button>';
+        var card = body.querySelector('.duo-card'), btn = foot.querySelector('.duo-btn');
+        card.onclick = function () { var mm = card.querySelector('.duo-m'), on = mm.hidden; mm.hidden = !on; card.classList.toggle('flip', on); card.querySelector('small').textContent = on ? 'Say the word aloud, then continue' : 'Tap the card to see the meaning'; };
+        // Continue (or Enter) on a new card: first show the meaning, then move on
+        btn.onclick = function () { if (card.querySelector('.duo-m').hidden) return card.click(); doneN++; next(); };
+        return;
+      }
+      var others = shuffle(words.filter(function (x) { return x !== q.x; })).slice(0, 2), opts = shuffle([q.x].concat(others));
+      body.innerHTML = '<div class="duo-h">Which word means…</div><div class="duo-q">' + esc(q.x.m) + '</div><div class="duo-opts">' + opts.map(function (o, i) { return '<button class="duo-opt" data-i="' + i + '"><kbd>' + (i + 1) + '</kbd>' + esc(o.w) + '</button>'; }).join('') + '</div>';
+      foot.innerHTML = '<button class="duo-btn" disabled>Check</button>'; state = 'ask';
+      var btn2 = foot.querySelector('.duo-btn');
+      body.querySelectorAll('.duo-opt').forEach(function (b) { b.onclick = function () { if (state !== 'ask') return; pick = opts[+b.dataset.i]; body.querySelectorAll('.duo-opt').forEach(function (x) { x.classList.toggle('sel', x === b); }); btn2.disabled = false; }; });
+      btn2.onclick = function () {
+        if (state === 'ask') {
+          if (!pick) return; state = 'done'; tries++; var ok = pick === q.x;
+          body.querySelectorAll('.duo-opt').forEach(function (b) { var o = opts[+b.dataset.i]; if (o === q.x) b.classList.add('ok'); else if (o === pick) b.classList.add('bad'); b.disabled = true; });
+          if (ok) { right++; doneN++; } else { queue.push({ k: 'check', x: q.x }); total++; doneN++; }
+          foot.className = 'duo-foot ' + (ok ? 'good' : 'wrong');
+          foot.innerHTML = '<div class="duo-fb"><b>' + (ok ? ['Nice!', 'Correct!', 'Great job!', 'Excellent!'][right % 4] : 'Correct answer:') + '</b>' + (ok ? '' : '<span>' + esc(q.x.w) + '</span>') + '</div><button class="duo-btn">Continue</button>';
+          foot.querySelector('.duo-btn').onclick = next; prog();
+        }
+      };
+    }
+    function finish() {
+      lsSet('ifc:fc:' + d.id, String(Date.now()));
+      var acc = tries ? Math.round(100 * N / tries) : 100;
+      body.innerHTML = '<div class="duo-end"><div class="duo-badge">✓</div><h3>Lesson words complete!</h3><div class="duo-stats"><div><small>Words</small><b>' + N + '</b></div><div><small>Accuracy</small><b>' + Math.min(100, acc) + '%</b></div><div><small>Checks</small><b>' + tries + '</b></div></div></div>';
+      foot.className = 'duo-foot'; foot.innerHTML = '<button class="duo-btn">Start the lesson</button>'; foot.querySelector('.duo-btn').onclick = function () { m._close(); };
+      barI.style.width = '100%';
+    }
+    next();
   }
   function stageHtml(d) {
     return '<div class="pstage" id="pst"><div class="pcw"><canvas id="pc" width="' + d.w + '" height="' + d.h + '"></canvas><canvas id="pdr" width="' + d.w + '" height="' + d.h + '"></canvas></div><button class="pnav l" id="pp" aria-label="Previous">‹</button><button class="pnav r" id="pn" aria-label="Next">›</button><div class="pcount" id="pk"></div></div>' +
@@ -2162,7 +2273,7 @@
       R.deck = await mountDeck(d, key, teach ? { start: n || 1, noFs: true, fsEl: $('#room'), onAudio: function (m) { if (R.ch) { m.deck = R.id; R.ch.publish('aud', m).catch(function () {}); } }, onMove: function (i, x) { lsSet('ifc:pos:' + id, i); publish(i, x); clearTimeout(R.posT); R.posT = setTimeout(function () { api('classroom/pos', { method: 'POST', body: { class: classId, deck: id, n: i } }).catch(function () {}); }, 2500); }, onInk: function (m) { if (R.inkCh) { m.deck = R.id; R.inkCh.publish('ink', m).catch(function () {}); } }, allowed: !!R.allow, onAllow: function (on) { R.allow = on; sendPerm(); toast(on ? 'Students can now draw on the slide' : 'Students can no longer draw'); } }
         : { start: n || 1, follow: true, noFs: true, fsEl: $('#room'), onInk: function (m) { if (R.inkCh && R.allow) { m.deck = R.id; R.inkCh.publish('ink', m).catch(function () {}); } }, onAllowed: function () { toast('Your teacher lets you draw on the slide ✏️'); } });
       if (!teach && R.deck.allow) R.deck.allow(!!R.allow);
-      if (teach) audioQR(d);
+      if (teach) { audioQR(d); ifgeMedia(d); }
       (R.inkWait || []).forEach(function (m) { if (m.deck === R.id && R.deck.ink) R.deck.ink(m); }); R.inkWait = [];
       if (!teach && k) R.deck.set(n, k);
     }
