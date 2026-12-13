@@ -1839,28 +1839,42 @@
       // full screen like Zoom's screen-share view (5 Dec 2026): the slide fills the screen and the video floats on top,
       // side by side at the top right (h), stacked at the bottom right (v) or as a strip along the bottom (s).
       // Drag it by its bar; the layout and the place are remembered on this computer.
-      var room = $('#room'), LAY = ['h', 'v', 's'], ICON = { h: '▭', v: '▯', s: '▁' };
-      var lay = LAY.indexOf(lsGet('ifc:vlay')) >= 0 ? lsGet('ifc:vlay') : 'h';
+      var room = $('#room'), LAY = ['r', 'h', 'v', 's'], ICON = { r: '◨', h: '▭', v: '▯', s: '▁' };   // r (default, 13 Dec 2026): a column at the right, the slide moves left so nothing is covered
+      var lay = LAY.indexOf(lsGet('ifc:vlay2')) >= 0 ? lsGet('ifc:vlay2') : 'r';
       var pos = null; try { pos = JSON.parse(lsGet('ifc:vpos-' + lay) || 'null'); } catch (e) {}
       function fs() { return !!(document.fullscreenElement || room.classList.contains('fsx')) && innerWidth >= 900 && !room.classList.contains('chaton'); }
       function place() {
         room.dataset.vlay = lay; w.querySelector('[data-vlay]').textContent = ICON[lay];
-        if (!fs() || lay === 's' || !pos) { w.style.left = w.style.top = ''; return; }
+        if (!fs() || lay === 's' || lay === 'r' || !pos) { w.style.left = w.style.top = ''; if (lay === 'r' || lay === 's') w.style.width = w.style.height = ''; return; }
+        if (pos.w) { w.style.setProperty('width', pos.w + 'px', 'important'); w.style.setProperty('height', pos.h + 'px', 'important'); }
         var r = w.getBoundingClientRect(), x = Math.min(Math.max(0, pos.x * innerWidth), innerWidth - r.width), y = Math.min(Math.max(0, pos.y * innerHeight), innerHeight - r.height);
         w.style.left = x + 'px'; w.style.top = y + 'px';
       }
       w.querySelector('[data-vlay]').onclick = function () {
-        lay = LAY[(LAY.indexOf(lay) + 1) % 3]; lsSet('ifc:vlay', lay); pos = null; try { pos = JSON.parse(lsGet('ifc:vpos-' + lay) || 'null'); } catch (e) {}
+        lay = LAY[(LAY.indexOf(lay) + 1) % LAY.length]; lsSet('ifc:vlay2', lay); pos = null; try { pos = JSON.parse(lsGet('ifc:vpos-' + lay) || 'null'); } catch (e) {}
         place(); setTimeout(function () { if (ROOM && ROOM.redrawVideo) ROOM.redrawVideo(); }, 250);
       };
       var bar = w.querySelector('.rvh');
       bar.addEventListener('pointerdown', function (e) {
-        if (!fs() || lay === 's' || e.target.closest('button')) return;
+        if (!fs() || lay === 's' || lay === 'r' || e.target.closest('button')) return;
         e.preventDefault(); var r = w.getBoundingClientRect(), dx = e.clientX - r.left, dy = e.clientY - r.top; w.classList.add('drag');
         // the video iframe would swallow the mouse while dragging: a cover over it
         function mv(ev) { var x = Math.min(Math.max(0, ev.clientX - dx), innerWidth - r.width), y = Math.min(Math.max(0, ev.clientY - dy), innerHeight - r.height); w.style.left = x + 'px'; w.style.top = y + 'px'; }
         function up() { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); w.classList.remove('drag');
-          var q = w.getBoundingClientRect(); pos = { x: q.left / innerWidth, y: q.top / innerHeight }; lsSet('ifc:vpos-' + lay, JSON.stringify(pos)); }
+          var q = w.getBoundingClientRect(); pos = { x: q.left / innerWidth, y: q.top / innerHeight, w: w.style.width ? q.width : 0, h: w.style.height ? q.height : 0 }; lsSet('ifc:vpos-' + lay, JSON.stringify(pos)); }
+        addEventListener('pointermove', mv); addEventListener('pointerup', up);
+      });
+      // the floating box (▭ ▯) can be resized from the corner handle; the size is remembered with the place
+      var grip = document.createElement('div'); grip.className = 'rvgrip'; grip.title = 'Drag to resize'; w.appendChild(grip);
+      grip.addEventListener('pointerdown', function (e) {
+        if (!fs() || lay === 's' || lay === 'r') return;
+        e.preventDefault(); e.stopPropagation(); var r = w.getBoundingClientRect(); w.classList.add('drag');
+        w.style.left = r.left + 'px'; w.style.top = r.top + 'px';
+        function mv(ev) { var nw = Math.max(220, Math.min(innerWidth - r.left, ev.clientX - r.left)), nh = Math.max(160, Math.min(innerHeight - r.top, ev.clientY - r.top));
+          w.style.setProperty('width', nw + 'px', 'important'); w.style.setProperty('height', nh + 'px', 'important'); }
+        function up() { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); w.classList.remove('drag');
+          var q = w.getBoundingClientRect(); pos = { x: q.left / innerWidth, y: q.top / innerHeight, w: q.width, h: q.height }; lsSet('ifc:vpos-' + lay, JSON.stringify(pos));
+          if (ROOM && ROOM.redrawVideo) setTimeout(ROOM.redrawVideo, 150); }
         addEventListener('pointermove', mv); addEventListener('pointerup', up);
       });
       document.addEventListener('fullscreenchange', function () { setTimeout(place, 80); });

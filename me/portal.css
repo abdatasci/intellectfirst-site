@@ -814,3 +814,13 @@ header.top .nav a,header.top .nav summary{white-space:nowrap}
 .rot{inset:auto!important;position:fixed!important;top:0!important;left:100vw!important;width:100vh!important;width:100dvh!important;height:100vw!important;max-width:none!important;transform-origin:0 0;transform:rotate(90deg);z-index:2000}
 .rot canvas{max-width:100vh!important;max-width:100dvh!important;max-height:100vw!important}
 .rot .ptools{max-width:96vh}
+
+/* video beside the slide (◨, default, director 13 Dec 2026): a 300 px column at the right, the slide moves left and gets smaller, nothing is covered */
+.room[data-vlay="r"]:fullscreen:not(.chaton) .rvid,.room.fsx[data-vlay="r"]:not(.chaton) .rvid,.room[data-vlay="r"]:fullscreen:not(.chaton) .rvid.many,.room.fsx[data-vlay="r"]:not(.chaton) .rvid.many,.room[data-vlay="r"]:fullscreen:not(.chaton) .rvid.big,.room.fsx[data-vlay="r"]:not(.chaton) .rvid.big{top:0!important;right:0!important;left:auto!important;bottom:0!important;width:300px!important;height:auto!important;border-radius:0;border-width:0 0 0 1px;box-sizing:border-box!important;padding-left:0;padding-right:0}
+.room[data-vlay="r"]:fullscreen:not(.chaton):has(#rvid:not([hidden])) .rmain,.room.fsx[data-vlay="r"]:not(.chaton):has(#rvid:not([hidden])) .rmain{right:300px!important;width:calc(100% - 300px)!important}
+.room[data-vlay="r"]:fullscreen:not(.chaton):has(#rvid:not([hidden])) .pcw,.room.fsx[data-vlay="r"]:not(.chaton):has(#rvid:not([hidden])) .pcw{width:min(calc(100vw - 300px),calc(100vh * 1.7778))!important}
+.room[data-vlay="r"]:fullscreen .rvh,.room.fsx[data-vlay="r"] .rvh{cursor:default}
+.room[data-vlay="r"]:fullscreen:not(.chaton) .rfschat,.room.fsx[data-vlay="r"]:not(.chaton) .rfschat{right:316px}
+/* floating (▭ ▯): drag by the bar, resize from the corner handle */
+.rvgrip{display:none}
+.room[data-vlay="h"]:fullscreen:not(.chaton) .rvgrip,.room.fsx[data-vlay="h"]:not(.chaton) .rvgrip,.room[data-vlay="v"]:fullscreen:not(.chaton) .rvgrip,.room.fsx[data-vlay="v"]:not(.chaton) .rvgrip{display:block;position:absolute;right:0;bottom:0;width:22px;height:22px;cursor:nwse-resize;z-index:5;background:linear-gradient(135deg,transparent 50%,rgba(201,162,39,.9) 50%);border-bottom-right-radius:14px}
