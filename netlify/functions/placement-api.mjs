@@ -134,7 +134,8 @@ export default async (req, context) => {
       // a teacher may run the test for a walk-in student on their own account: never attach staff details
       name: str(c.name, 80) || (!staff && profile?.name) || '', phone: str(c.phone, 40) || (!staff && profile?.phone) || '', email: str(c.email, 120) || (!staff && user?.email) || '',
       age: str(c.age, 20), uid: (!staff && user?.id) || null, overall, level: LEVELS[Math.floor(overall)] || '', skills,
-      course: str(r.course, 160), minutes: Math.round(Number(r.minutes) || 0), studentId: null
+      course: str(r.course, 160), minutes: Math.round(Number(r.minutes) || 0), studentId: null,
+      ...(r.exam === 'ielts' ? { exam: 'ielts', band: str(r.band, 12) } : {})
     };
     // link to a school record: the signed-in student's record, or a record with the same phone number
     const students = await loadStudents();
