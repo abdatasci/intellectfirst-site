@@ -44,7 +44,7 @@ lessons need are sent; tracks already on the site are skipped. Nothing leaves th
     if (man) {
       S.state = 'running';
       try {
-        var M = JSON.parse(await man.text()), sk = M.sk, W = [].filter.call(e.target.files, function (f) { return /\.webp$/.test(f.name); });
+        var M = JSON.parse(await man.text()), sk = M.sk, W = [].filter.call(e.target.files, function (f) { return /\.webp$/.test(f.name) || (sk === 'q2' && f.name === 'steps.json'); });
         say(W.length + ' slide images found (store folder ' + sk + ').');
         var by = {};
         W.forEach(function (f) { var pp = (f.webkitRelativePath || '').split('/'); var deck = pp[pp.length - 2]; if (/^[\w-]+$/.test(deck)) (by[deck] = by[deck] || []).push(f); });

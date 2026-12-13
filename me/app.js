@@ -1567,7 +1567,10 @@
       var INS = d.ins || {}, BK = d.bnk || [0, 0];
       VM = []; var qn = 0, os = d.slides - BK[1] - Object.keys(INS).reduce(function (a, k) { return a + INS[k]; }, 0);
       for (var o = 1; o <= os; o++) { VM.push(o); for (var j = 0; j < (INS[o] || 0); j++) VM.push('q' + (++qn)); if (o === BK[0]) for (var jb = 1; jb <= BK[1]; jb++) VM.push('k' + jb); }
-      if (d.ins) try { var qr = await fetch('/api/school/media/lessons/' + id + '/q/steps.json?v=' + (d.qv || d.v)); if (qr.ok) QST = await qr.json(); } catch (e) {}
+      // qf: the redrawn page-question slides (bigger text, director 13 Dec 2026); the old folder q is used until they are uploaded
+      var QF = 'q', QV = d.qv || d.v;
+      if (d.ins && d.qf) try { var qr2 = await fetch('/api/school/media/lessons/' + id + '/' + d.qf + '/steps.json?v=' + d.qfv); if (qr2.ok) { QST = await qr2.json(); QF = d.qf; QV = d.qfv; } } catch (e) {}
+      if (d.ins && QF === 'q') try { var qr = await fetch('/api/school/media/lessons/' + id + '/q/steps.json?v=' + (d.qv || d.v)); if (qr.ok) QST = await qr.json(); } catch (e) {}
       var A2 = {}; Object.keys(AUD).forEach(function (k) { var at = k === '*' ? -1 : VM.indexOf(+k); A2[at < 0 ? k : String(at + 1)] = AUD[k]; });
       // a page-question slide plays the audio of the book page it asks about (director, 13 Dec 2026), not the lesson's videos
       var par = null; VM.forEach(function (e, i) { if (typeof e === 'number') par = String(i + 1); else if (e.charAt(0) === 'q' && par && A2[par] && !A2[String(i + 1)]) A2[String(i + 1)] = A2[par].map(function (a) { var c = Object.assign({}, a); delete c.r; return c; }); });
@@ -1579,7 +1582,7 @@
       if (raw) { if (cache['o' + name]) return cache['o' + name]; } else if (cache[name]) return cache[name];
       var vn = name, vq = null;
       if (VM && !raw) { var mm = /^(\d+)(-\d+)?$/.exec(name), e0 = mm && VM[+mm[1] - 1]; if (typeof e0 === 'string') vq = e0 + (mm[2] || ''); else if (e0) name = e0 + (mm[2] || ''); }
-      if (vq) { cache[vn] = (async function () { var bk = vq.charAt(0) === 'k', rq = await fetch('/api/school/media/lessons/' + id + (bk ? '/bk/' : '/q/') + vq.slice(1) + '.webp?v=' + ((bk ? d.bkv : d.qv) || d.v)); if (!rq.ok) throw new Error('slide ' + vn); return createImageBitmap(await rq.blob()); })(); cache[vn].catch(function () { delete cache[vn]; }); return cache[vn]; }
+      if (vq) { cache[vn] = (async function () { var bk = vq.charAt(0) === 'k', rq = await fetch('/api/school/media/lessons/' + id + (bk ? '/bk/' : '/' + QF + '/') + vq.slice(1) + '.webp?v=' + (bk ? (d.bkv || d.v) : QV)); if (!rq.ok) throw new Error('slide ' + vn); return createImageBitmap(await rq.blob()); })(); cache[vn].catch(function () { delete cache[vn]; }); return cache[vn]; }
       if (VM && !raw) { cache[vn] = img(name, true); cache[vn].catch(function () { delete cache[vn]; }); return cache[vn]; }
       var ck = raw ? 'o' + name : name;
       cache[ck] = (async function () {
