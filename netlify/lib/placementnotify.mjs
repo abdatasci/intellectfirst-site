@@ -10,7 +10,7 @@ const lab = v => v == null ? '' : LV[Math.floor(v)] + (v % 1 ? '+' : '');
 
 export function placementText(e, student, who) {
   const sk = Object.entries(e.skills || {}).map(([k, v]) => `${k[0].toUpperCase() + k.slice(1)} ${lab(v)}`).join(' · ');
-  return [`🆕 New placement result: ${e.name || 'Unnamed visitor'} → ${lab(e.overall)}`,
+  return [`🆕 New ${e.exam === 'ielts' ? 'IELTS ' : ''}placement result: ${e.name || 'Unnamed visitor'} → ${lab(e.overall)}${e.exam === 'ielts' && e.band ? ` · IELTS band ${e.band}` : ''}`,
     sk, e.course ? `Recommended: ${e.course}` : '',
     [e.phone, e.email, e.age && 'age ' + e.age].filter(Boolean).join(' · '),
     student ? `Linked to school record: ${student.name || student.n || ''}` : who ? who.text : 'Not a current student (new client)',

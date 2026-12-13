@@ -5,6 +5,11 @@
   'use strict';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var view = $('#view'), ID = window.NFIdentity, BANK = null, USER = null, PROFILE = null;
+  // IELTS placement (director, 13 Dec 2026): the same test, reported as an estimated IELTS band with an IELTS course (link: /ielts-placement)
+  var IELTS = /(^|[?&#])(exam=)?ielts\b/i.test(location.search + '&' + location.hash);
+  var BAND = ['below 3', '3', '3–3.5', '3.5–4', '4', '4.5', '4.5–5', '5.5', '5.5–6', '6.5', '7–7.5', '8', '8.5–9'];
+  var bandOf = function (x) { return BAND[Math.max(0, Math.min(12, Math.round(x * 2)))]; };
+  var ieltsCourse = function (x) { return x < 3 ? 'General English to B1 first, then IELTS (aim for band 5.5+)' : x < 4 ? 'IELTS preparation: Foundation (target band 5.5)' : x < 5 ? 'IELTS preparation (target band 6.5)' : 'IELTS preparation: Advanced (target band 7+)'; };
   var LEVELS = ['Pre-A1', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
   var NAMES = { grammar: 'Grammar', vocabulary: 'Vocabulary', reading: 'Reading', listening: 'Listening', writing: 'Writing', speaking: 'Speaking' };
   var STEPS = ['Start', 'Grammar & vocabulary', 'Reading', 'Listening', 'Writing', 'Speaking', 'Result'];
@@ -98,8 +103,8 @@
   function vStart() {
     step(0);
     var saved = lsGet('pt:state');
-    view.innerHTML = '<section class="hero"><div class="eyebrow">IF Academy · all ages</div><h1>English placement test</h1>' +
-      '<p class="lead">Find your level and the right course. The test adapts to you: questions get harder when you answer correctly and easier when you don\'t, so everyone finishes in about 35 minutes.</p></section>' +
+    view.innerHTML = '<section class="hero"><div class="eyebrow">IF Academy · ' + (IELTS ? 'IELTS' : 'all ages') + '</div><h1>' + (IELTS ? 'IELTS placement test' : 'English placement test') + '</h1>' +
+      (IELTS ? '<p class="lead">Find your estimated IELTS band and the right IELTS course. ' : '<p class="lead">Find your level and the right course. ') + 'The test adapts to you: questions get harder when you answer correctly and easier when you don\'t, so everyone finishes in about 35 minutes.</p></section>' +
       '<div class="ptsections">' + [
         ['Grammar & vocabulary', '24 questions that adapt to your level', '10 min'],
         ['Reading', '2 short texts', '7 min'],
@@ -131,7 +136,7 @@
         return;
       }
       begin();
-      function begin() { T = { started: Date.now(), name: nm, age: ag, phone: ph, stage: 'gv', gv: [], used: [], reading: [], listening: [], writing: null, speaking: [], avoid: seenIds() }; save(); resume(); }
+      function begin() { T = { started: Date.now(), exam: IELTS ? 'ielts' : '', name: nm, age: ag, phone: ph, stage: 'gv', gv: [], used: [], reading: [], listening: [], writing: null, speaking: [], avoid: seenIds() }; save(); resume(); }
     };
   }
   function resume() {
@@ -411,7 +416,9 @@
     var W = { grammar: .2, vocabulary: .2, reading: .15, listening: .15, writing: .15, speaking: .15 }, sum = 0, tw = 0;
     Object.keys(skills).forEach(function (k) { sum += skills[k] * W[k]; tw += W[k]; });
     var overall = Math.round(sum / tw * 2) / 2;
-    return { overall: overall, skills: skills, course: course(overall, T.age), minutes: Math.round((Date.now() - T.started) / 60000) };
+    var R0 = { overall: overall, skills: skills, course: course(overall, T.age), minutes: Math.round((Date.now() - T.started) / 60000) };
+    if (IELTS || T.exam === 'ielts') { R0.exam = 'ielts'; R0.band = bandOf(overall); R0.course = ieltsCourse(overall); }
+    return R0;
   }
   function course(x, age) {
     var f = Math.floor(x);
@@ -420,7 +427,7 @@
     return ['English File Elementary (A1), from the start', 'English File Elementary (A1)', 'English File Pre-intermediate (A2)', 'English File Intermediate (B1)', 'English File Upper-intermediate (B2) or Work & Life B2–C1', 'English File Advanced (C1), Work & Life B2–C1 or IELTS', 'English File Advanced (C1) or IELTS'][f];
   }
   function bar(k, x) {
-    return '<div class="sk"><span>' + NAMES[k] + '</span><div class="skb"><i style="width:' + Math.max(4, x / 6 * 100) + '%"></i>' + [1, 2, 3, 4, 5].map(function (t) { return '<em style="left:' + (t / 6 * 100) + '%"></em>'; }).join('') + '</div><b>' + label(x) + '</b></div>';
+    return '<div class="sk"><span>' + NAMES[k] + '</span><div class="skb"><i style="width:' + Math.max(4, x / 6 * 100) + '%"></i>' + [1, 2, 3, 4, 5].map(function (t) { return '<em style="left:' + (t / 6 * 100) + '%"></em>'; }).join('') + '</div><b>' + label(x) + (T && T.result && T.result.exam === 'ielts' ? ' · band ' + bandOf(x) : '') + '</b></div>';
   }
   function showResult() {
     step(6, 1);
@@ -434,7 +441,8 @@
         (o.evidence === 'limited' ? '<p class="small" style="margin-top:6px">This answer was short, so this level is less certain.</p>' : '') + '</div>';
     };
     view.innerHTML = '<section class="result"><div class="eyebrow">' + esc(T.name) + ' · ' + new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) + '</div>' +
-      '<div class="ptbig"><span>Your level</span><strong>' + label(R.overall) + '</strong></div><p class="lead">' + desc + '</p>' +
+      (R.exam === 'ielts' ? '<div class="ptbig"><span>Estimated IELTS band</span><strong>' + esc(R.band || bandOf(R.overall)) + '</strong></div><p class="lead">CEFR level ' + label(R.overall) + '. ' + desc + ' This is an estimate from a placement test, not an official IELTS score.</p>' :
+      '<div class="ptbig"><span>Your level</span><strong>' + label(R.overall) + '</strong></div><p class="lead">' + desc + '</p>') +
       '<div class="rec"><span>Recommended course</span><b>' + esc(R.course) + '</b></div></section>' +
       '<section class="cols2"><div class="box"><h3>Your skills</h3>' + Object.keys(NAMES).map(function (k) { return R.skills[k] != null ? bar(k, R.skills[k]) : ''; }).join('') +
       '<p class="small" style="margin-top:10px">Pre-A1 · A1 · A2 · B1 · B2 · C1 · C2 (Common European Framework). Grammar, vocabulary, reading and listening use the same question bank for every student; writing and speaking are rated by AI using CEFR descriptors.</p>' +
@@ -445,7 +453,7 @@
       var b = this, txt = b.textContent; if (!window.IFCert) return print();
       b.disabled = true; b.textContent = 'Preparing your certificate…';
       try {
-        await IFCert.download({ name: T.name, date: new Date(T.finished || Date.now()).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }), level: label(R.overall), desc: desc, course: R.course,
+        await IFCert.download({ name: T.name, date: new Date(T.finished || Date.now()).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }), level: R.exam === 'ielts' ? label(R.overall) + ' · IELTS band ' + (R.band || bandOf(R.overall)) : label(R.overall), desc: desc, course: R.course,
           skills: Object.keys(NAMES).filter(function (k) { return R.skills[k] != null; }).map(function (k) { return { name: NAMES[k], label: label(R.skills[k]) }; }), id: T.savedId ? String(T.savedId).slice(-8).toUpperCase() : '' });
       } catch (e) { toast('The certificate could not be made on this device. Try another browser, or use Print.'); }
       b.disabled = false; b.textContent = txt;

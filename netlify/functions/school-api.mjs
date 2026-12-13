@@ -366,6 +366,36 @@ function actSig(uid, exp) {
   const k = (globalThis.Netlify?.env?.get('IFADMIN_SYNC_KEY')) || process.env.IFADMIN_SYNC_KEY || '';
   return k.length >= 32 ? createHmac('sha256', k).update('act|' + uid + '|' + exp).digest('hex').slice(0, 40) : '';
 }
+// book audio and video from the private media store; ranges for Safari, big files kept in 4 MB pieces
+async function serveMedia(key, req) {
+    if (!/^[\w./-]{1,200}$/.test(key) || key.includes('..')) return failM(400, 'name');
+    const st = getStore({ name: 'media', consistency: 'strong' });
+    const ext = key.split('.').pop(), type = { webp: 'image/webp', json: 'application/json', mp3: 'audio/mpeg', m4a: 'audio/mp4', mp4: 'video/mp4' }[ext] || 'application/octet-stream';
+    const hd = { 'Content-Type': type, 'Cache-Control': 'private, max-age=86400', 'X-Robots-Tag': 'noindex', 'Accept-Ranges': 'bytes' };
+    // audio and video are played in ranges (Safari needs them); a big file is kept in 4 MB pieces, and a reply never
+    // crosses a piece, so every answer stays under the 6 MB function limit
+    const rg = /^bytes=(\d*)-(\d*)$/.exec(req.headers.get('range') || '');
+    let buf = await st.get(key, { type: 'arrayBuffer' }), size, base = 0, cs;
+    if (buf) size = buf.byteLength;
+    else {
+      const m = await st.get(key + '~meta', { type: 'json' }); if (!m) return failM(404, 'missing');
+      size = m.size; cs = m.cs;
+      let a0 = rg && rg[1] !== '' ? +rg[1] : rg && rg[2] !== '' ? Math.max(0, size - +rg[2]) : 0, i = Math.floor(a0 / cs);
+      buf = await st.get(key + '~' + i, { type: 'arrayBuffer' }); if (!buf) return failM(404, 'missing');
+      base = i * cs;
+    }
+    if (!rg && base === 0 && buf.byteLength === size) return new Response(buf, { headers: hd });
+    let a = rg && rg[1] !== '' ? +rg[1] : rg && rg[2] !== '' ? Math.max(0, size - +rg[2]) : 0;
+    let b = rg && rg[1] !== '' && rg[2] !== '' ? +rg[2] : size - 1;
+    if (a >= size) return new Response(null, { status: 416, headers: { 'Content-Range': `bytes */${size}` } });
+    b = Math.min(b, size - 1, base + buf.byteLength - 1, a + 4 * 1024 * 1024 - 1);
+    return new Response(buf.slice(a - base, b - base + 1), { status: 206, headers: { ...hd, 'Content-Range': `bytes ${a}-${b}/${size}`, 'Content-Length': String(b - a + 1) } });
+  }
+function failM(code, why) { return new Response(JSON.stringify({ error: why }), { status: code, headers: { 'Content-Type': 'application/json' } }); }
+function mediaSig(key, exp) {
+  const k = (globalThis.Netlify?.env?.get('IFADMIN_SYNC_KEY')) || process.env.IFADMIN_SYNC_KEY || '';
+  return k.length >= 32 ? createHmac('sha256', k).update('media|' + key + '|' + exp).digest('hex').slice(0, 32) : '';
+}
 function pdfSig(id, exp) {
   const k = (globalThis.Netlify?.env?.get('IFADMIN_SYNC_KEY')) || process.env.IFADMIN_SYNC_KEY || '';
   return k.length >= 32 ? createHmac('sha256', k).update('pdf|' + id + '|' + exp).digest('hex').slice(0, 32) : '';
@@ -508,6 +538,14 @@ export default async (req) => {
     return json(isStaff(role) && k.kt ? { ks: k.ks, kt: k.kt, role: 'teacher' } : { ks: k.ks, role: 'student' });
   }
 
+  // signed media link (see media-sign): works without the sign-in, for the Telegram Mini App's players
+  if (path.startsWith('media/') && method === 'GET' && /^\d+\.[a-f0-9]{32}$/.test(url.searchParams.get('s') || '')) {
+    const key = path.slice(6), [exp, sig] = url.searchParams.get('s').split('.');
+    if (+exp < Date.now() / 1000) return fail(410, 'expired');
+    const want = mediaSig(key, exp);
+    if (!want || !timingSafeEqual(Buffer.from(want), Buffer.from(sig))) return fail(403, 'link');
+    return serveMedia(key, req);
+  }
   // signed PDF link (10 minutes): Telegram's own downloader fetches it without the site's sign-in cookie
   const sdl = path.match(/^dl\/([a-z0-9-]+)\/(\d+)\.([a-f0-9]{32})\.pdf$/);
   if (sdl && method === 'GET') {
@@ -550,7 +588,7 @@ export default async (req) => {
   if (path.startsWith('media-admin/') && method === 'PUT') {
     if (!(profile && profile.role === 'admin' && profile.teacherId === 't-abdoulie')) return fail(403, 'role');
     const key = path.slice(12);
-    if (!/^(lessons\/[\w-]+\/audio\.json|lessons\/[\w-]+\/g\d{1,2}\/\d{1,3}(-\d{1,3})?\.webp|(ef|ff|ket|pet|flyers|kids|teens)\/[\w./-]+)$/.test(key)) return new Response('bad name', { status: 400 });
+    if (!/^(lessons\/[\w-]+\/audio\.json|lessons\/[\w-]+\/(g\d{1,2}|bk)\/\d{1,3}(-\d{1,3})?\.webp|(ef|ff|ket|pet|flyers|kids|teens)\/[\w./-]+)$/.test(key)) return new Response('bad name', { status: 400 });
     return mediaPut(key, url, req);
   }
   // Business Intelligence (/bi/): the director only. GET = the figures; POST bi/sync = copy them to the analytics mirror now
@@ -1215,29 +1253,23 @@ export default async (req) => {
     }
     if (!ok && profile?.role === 'student' && profile.track === 'private') ok = (await doc('classes')).some(c => Array.isArray(c.uids) && c.uids.includes(uid) && !c.left);
     if (!ok) return fail(403, 'staff');
-    const key = path.slice(6);
-    if (!/^[\w./-]{1,200}$/.test(key) || key.includes('..')) return fail(400, 'name');
-    const st = getStore({ name: 'media', consistency: 'strong' });
-    const ext = key.split('.').pop(), type = { webp: 'image/webp', json: 'application/json', mp3: 'audio/mpeg', m4a: 'audio/mp4', mp4: 'video/mp4' }[ext] || 'application/octet-stream';
-    const hd = { 'Content-Type': type, 'Cache-Control': 'private, max-age=86400', 'X-Robots-Tag': 'noindex', 'Accept-Ranges': 'bytes' };
-    // audio and video are played in ranges (Safari needs them); a big file is kept in 4 MB pieces, and a reply never
-    // crosses a piece, so every answer stays under the 6 MB function limit
-    const rg = /^bytes=(\d*)-(\d*)$/.exec(req.headers.get('range') || '');
-    let buf = await st.get(key, { type: 'arrayBuffer' }), size, base = 0, cs;
-    if (buf) size = buf.byteLength;
-    else {
-      const m = await st.get(key + '~meta', { type: 'json' }); if (!m) return fail(404, 'missing');
-      size = m.size; cs = m.cs;
-      let a0 = rg && rg[1] !== '' ? +rg[1] : rg && rg[2] !== '' ? Math.max(0, size - +rg[2]) : 0, i = Math.floor(a0 / cs);
-      buf = await st.get(key + '~' + i, { type: 'arrayBuffer' }); if (!buf) return fail(404, 'missing');
-      base = i * cs;
+    return serveMedia(path.slice(6), req);
+  }
+  // signed media links (12 Dec 2026): the Telegram Mini App signs in through a header, which a <video>/<audio> element
+  // cannot send, so the player asks here for links that work for 6 hours without the sign-in
+  if (path === 'media-sign' && method === 'POST') {
+    let ok = isStaff(profile?.role);
+    if (!ok && profile?.studentId) {
+      const s = (await doc('students')).find(x => x.id === profile.studentId);
+      ok = !!s && !/withdrawn|finished/i.test(s.status || '') && (await doc('classes')).some(c => inClass(c, s));
     }
-    if (!rg && base === 0 && buf.byteLength === size) return new Response(buf, { headers: hd });
-    let a = rg && rg[1] !== '' ? +rg[1] : rg && rg[2] !== '' ? Math.max(0, size - +rg[2]) : 0;
-    let b = rg && rg[1] !== '' && rg[2] !== '' ? +rg[2] : size - 1;
-    if (a >= size) return new Response(null, { status: 416, headers: { 'Content-Range': `bytes */${size}` } });
-    b = Math.min(b, size - 1, base + buf.byteLength - 1, a + 4 * 1024 * 1024 - 1);
-    return new Response(buf.slice(a - base, b - base + 1), { status: 206, headers: { ...hd, 'Content-Range': `bytes ${a}-${b}/${size}`, 'Content-Length': String(b - a + 1) } });
+    if (!ok && profile?.role === 'student' && profile.track === 'private') ok = (await doc('classes')).some(c => Array.isArray(c.uids) && c.uids.includes(uid) && !c.left);
+    if (!ok) return fail(403, 'staff');
+    let b = {}; try { b = await req.json(); } catch {}
+    const keys = (Array.isArray(b.keys) ? b.keys : []).filter(k => typeof k === 'string' && /^[\w./-]{1,200}$/.test(k) && !k.includes('..') && /\.(mp3|m4a|mp4)$/.test(k)).slice(0, 300);
+    const exp = Math.floor(Date.now() / 1000 / 3600) * 3600 + 6 * 3600, out = {};
+    for (const k of keys) { const g = mediaSig(k, exp); if (g) out[k] = exp + '.' + g; }
+    return json({ s: out });
   }
   if (path === 'materials' && method === 'GET') {
     // staff, and every IF Academy student who is in a class (they open the slide lessons of their own level in IF Classroom)

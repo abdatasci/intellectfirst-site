@@ -810,3 +810,7 @@ header.top .nav a,header.top .nav summary{white-space:nowrap}
 .room:fullscreen:not(.chaton) .rvid.big,.room.fsx:not(.chaton) .rvid.big{--vw:min(98vw,calc(var(--vn,2) * 460px + 24px));width:var(--vw);height:330px!important;left:calc(50vw - var(--vw) / 2)}
 .room[data-vlay="v"]:fullscreen:not(.chaton) .rvid,.room.fsx[data-vlay="v"]:not(.chaton) .rvid,.room[data-vlay="v"]:fullscreen:not(.chaton) .rvid.many,.room.fsx[data-vlay="v"]:not(.chaton) .rvid.many{left:auto;right:16px;top:6px;bottom:auto;width:360px;height:min(94vh,calc(var(--vn,2) * 210px + 60px))!important}
 .room[data-vlay="s"]:fullscreen:not(.chaton) .rvid,.room.fsx[data-vlay="s"]:not(.chaton) .rvid{left:0!important;width:auto;height:230px!important}
+/* phones held upright (12 Dec 2026): full-screen slides turn sideways (.rot, see rotFit in app.js) */
+.rot{inset:auto!important;position:fixed!important;top:0!important;left:100vw!important;width:100vh!important;width:100dvh!important;height:100vw!important;max-width:none!important;transform-origin:0 0;transform:rotate(90deg);z-index:2000}
+.rot canvas{max-width:100vh!important;max-width:100dvh!important;max-height:100vw!important}
+.rot .ptools{max-width:96vh}
