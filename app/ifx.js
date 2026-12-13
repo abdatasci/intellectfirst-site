@@ -238,10 +238,10 @@
     var local = id.charAt(0) === '/', src = local ? id : 'https://unsplash.com/photos/' + id + '/download?w=1200';
     return '<figure><img src="' + esc(src) + '" alt="' + esc(alt || '') + '" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()">' + (local ? '' : '<figcaption>Photo: Unsplash</figcaption>') + '</figure>';
   }
-  var COLORS = { test: '#b91c1c', context: '#7c3aed', listen: '#0891b2', vocab: 'var(--c-vocab)', grammar: 'var(--c-grammar)', skill: 'var(--c-skill)', reading: 'var(--c-reading)', check: 'var(--c-check)', look: '#0ea5e9', maths: '#f59e0b' };
-  var ICONS = { test: '📝', context: '🎯', listen: '🎧', vocab: '🔤', grammar: '🧠', skill: '🛠️', reading: '📖', check: '🏁', look: '👀', maths: '🔢' };
+  var COLORS = { video: '#b91c1c', podcast: '#0891b2', article: 'var(--c-reading)', test: '#b91c1c', context: '#7c3aed', listen: '#0891b2', vocab: 'var(--c-vocab)', grammar: 'var(--c-grammar)', skill: 'var(--c-skill)', reading: 'var(--c-reading)', check: 'var(--c-check)', look: '#0ea5e9', maths: '#f59e0b' };
+  var ICONS = { video: '🎬', podcast: '🎧', article: '📰', test: '📝', context: '🎯', listen: '🎧', vocab: '🔤', grammar: '🧠', skill: '🛠️', reading: '📖', check: '🏁', look: '👀', maths: '🔢' };
   COLORS.speaking = '#db2777'; ICONS.speaking = '🗣️';
-  var TYPE = { test: 'Mock test', context: 'In context', listen: 'Listening', vocab: 'Vocabulary', grammar: 'Grammar', skill: 'Skills', reading: 'Reading', check: 'Unit check', look: 'Look and choose', maths: 'Maths' };
+  var TYPE = { video: 'Video', podcast: 'Podcast', article: 'Reading', test: 'Mock test', context: 'In context', listen: 'Listening', vocab: 'Vocabulary', grammar: 'Grammar', skill: 'Skills', reading: 'Reading', check: 'Unit check', look: 'Look and choose', maths: 'Maths' };
   TYPE.speaking = 'Speaking';
   var UNIT_DOODLE = { 'ge-a2/u1': 'clock', 'ge-a2/u2': 'coffee', 'ge-a2/u3': 'suitcase', 'ge-b1/u1': 'laptop', 'ge-b1/u2': 'phone', 'be-b1/u1': 'talk', 'be-b1/u2': 'envelope', 'ielts/u1': 'chart', 'ielts/u2': 'pen', 'ielts/u3': 'book', 'ge-a1/u1': 'talk', 'ge-a1/u2': 'clock', 'ge-b2/u1': 'bulb', 'ge-b2/u2': 'phone', 'ge-c1/u1': 'talk', 'ge-c1/u2': 'laptop', 'ge-c2/u1': 'book', 'ge-c2/u2': 'globe', 'be-a2/u1': 'coffee', 'be-a2/u2': 'envelope', 'be-b2/u1': 'talk', 'be-b2/u2': 'chart', 'be-c1/u1': 'bulb', 'be-c1/u2': 'globe', 'ef-c2/u1': 'bulb', 'ef-c2/u2': 'suitcase', 'ef-c2/u3': 'book', 'ef-c2/u4': 'laptop', 'ef-c2/u5': 'globe', 'ef-c2/u6': 'chart', 'ef-c2/u7': 'pen', 'ef-c2/u8': 'coffee' };
   var DOODLE = function (c, u, cls) { var n = UNIT_DOODLE[c + '/' + u]; return n && window.IFX_DOODLE ? IFX_DOODLE(n, cls || 'doodle') : ''; };
@@ -339,9 +339,10 @@
     } else if (APP === 'ge') {
       var myLv = (S.cls || []).filter(function (k) { return /^ge:/.test(k); }).map(function (k) { return 'ge-' + k.slice(3).toLowerCase(); }), ai = list.filter(function (c) { return /^ge-/.test(c.id); }).sort(function (a, b) { return (myLv.indexOf(b.id) >= 0) - (myLv.indexOf(a.id) >= 0); }), bookOfMine = mine().filter(function (k) { return /^book:/.test(k); }).map(function (k) { return k.slice(5); });
       var ef = list.filter(function (c) { return c.ef || c.book; }).sort(function (a, b) { return (bookOfMine.indexOf(b.id) >= 0) - (bookOfMine.indexOf(a.id) >= 0); });
-      var rest = list.filter(function (c) { return ai.indexOf(c) < 0 && ef.indexOf(c) < 0; });
+      var vid = list.filter(function (c) { return c.video; }), rest = list.filter(function (c) { return ai.indexOf(c) < 0 && ef.indexOf(c) < 0 && vid.indexOf(c) < 0; });
       h = appHero('IF General English', 'Choose a track. You can follow both: your progress is kept for each.', list) +
         (teensCards() ? '<div class="sec"><h2>🧑‍🎓 English for Teenagers</h2><p class="sec-d">Your class book: lessons and slides in IF Online Classroom, words and tests here.</p></div><div class="grid">' + teensCards() + '</div>' : '') +
+        (vid.length ? '<div class="sec"><h2>🎬 IF General English · Video lessons</h2><p class="sec-d">The lessons you study in class: key words, the TED-Ed video, grammar, the Guardian article and the BBC podcast, with questions after each.</p></div><div class="grid">' + vid.map(courseCard).join('') + '</div>' : '') +
         '<div class="sec"><h2>🤖 AI-Generated General English</h2><p class="sec-d">Original IF Academy units for every level, built around everyday communication: vocabulary, grammar, reading, listening and speaking in a clear order.</p></div><div class="grid">' + ai.map(courseCard).join('') + '</div>' +
         '<div class="sec"><h2>📚 English Files</h2><p class="sec-d">The units of your coursebook, in the order you study them at IF Academy. Every unit of your level is open.</p></div><div class="grid">' + ef.map(function (c) { return courseCard(c).replace('<h3>', bookOfMine.indexOf(c.id) >= 0 ? '<span class="tag" style="float:right">Your class book</span><h3>' : '<h3>'); }).join('') + '</div>' +
         (rest.length ? '<div class="sec"><h2>More General English</h2></div><div class="grid">' + rest.map(courseCard).join('') + '</div>' : '');
@@ -1138,6 +1139,7 @@
     if (l.type === 'context') { L0c = c; items = contextEx(u).map(function (e) { return { k: 'ex', e: e }; }); }
     if (l.type === 'vocab' || l.type === 'context') {}
     else if (l.type === 'grammar' || l.type === 'skill' || l.type === 'maths') { items.push({ k: 'rule' }); items = items.concat(l.ex.map(function (e) { return { k: 'ex', e: e }; })); }
+    else if (l.type === 'video' || l.type === 'podcast' || l.type === 'article') { items.push({ k: 'media' }); items = items.concat(l.ex.map(function (e) { return { k: 'ex', e: e }; })); }
     else if (l.type === 'listen') { items.push({ k: 'listen' }); items = items.concat(l.ex.map(function (e) { return { k: 'ex', e: e }; })); }
     else if (l.type === 'reading') { items.push({ k: 'read' }); items = items.concat(l.ex.map(function (e) { return { k: 'ex', e: e }; })); }
     else items = l.ex.map(function (e) { return { k: 'ex', e: e }; });
@@ -1326,6 +1328,19 @@
       $('#vtl').onclick = function (ev) { var r = this.getBoundingClientRect(), k = Math.max(0, Math.min(lines.length - 1, Math.floor((ev.clientX - r.left) / r.width * lines.length))); try { speechSynthesis.cancel(); } catch (e) {} V.on = true; say(k); };
       $('#nx').onclick = function () { V.on = false; try { speechSynthesis.cancel(); } catch (e) {} L.i++; drawStep(); }; ui(); return;
     }
+    /* IF General English C1 · Video (13 Dec 2026): the TED-Ed video (YouTube), the BBC podcast (the BBC's own MP3) and the
+       Guardian article (opens on the Guardian) of a class lesson, then the questions. Nothing is copied into the app. */
+    if (it.k === 'media') {
+      var ml = L.l, mh = '';
+      if (ml.type === 'video') mh = '<div class="mframe"><iframe src="https://www.youtube-nocookie.com/embed/' + esc(ml.yt) + '?rel=0&modestbranding=1&playsinline=1" title="' + esc(ml.title) + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><p class="small" style="text-align:center;color:var(--muted);margin-top:8px">TED-Ed on YouTube · <a href="https://www.youtube.com/watch?v=' + esc(ml.yt) + '" target="_blank" rel="noopener">open on YouTube</a></p>';
+      else if (ml.type === 'podcast') mh = (ml.mp3 ? '<audio class="maud" controls preload="metadata" src="' + esc(ml.mp3) + '"></audio><div class="mspd">Speed <button class="chip" data-r="0.8">0.8×</button><button class="chip on" data-r="1">1×</button><button class="chip" data-r="1.2">1.2×</button></div>' : '<p class="note">This episode plays on the BBC page.</p>') + '<p class="small" style="text-align:center;margin-top:8px"><a href="' + esc(ml.page) + '" target="_blank" rel="noopener">BBC Learning English page: transcript and quiz</a></p>';
+      else mh = '<p style="text-align:center;margin:14px 0"><a class="btn gold" href="' + esc(ml.url) + '" target="_blank" rel="noopener">📰 Open the article</a></p><p class="small" style="text-align:center;color:var(--muted)">It opens on the Guardian in a new tab. Read it, then come back here for the questions.</p>';
+      v.innerHTML = '<div class="player">' + pTop() + '<article class="reading mlesson"><p class="h-eyebrow">' + (ml.type === 'video' ? '🎬 Video' : ml.type === 'podcast' ? '🎧 Podcast · BBC 6 Minute English' : '📰 Reading · The Guardian') + '</p><h3>' + esc(ml.title.replace(/^\d+\.\d+ \w+: /, '')) + '</h3><p>' + esc(ml.intro || '') + '</p>' + mh + '</article>' +
+        '<p style="text-align:center;margin-top:18px"><button class="btn" id="nx">Questions →</button></p></div>';
+      bindTop();
+      $$('.mspd [data-r]').forEach(function (b) { b.onclick = function () { var a = $('.maud'); if (a) a.playbackRate = +b.dataset.r; $$('.mspd [data-r]').forEach(function (x) { x.classList.toggle('on', x === b); }); }; });
+      $('#nx').onclick = function () { var a = $('.maud'); if (a) a.pause(); L.i++; drawStep(); }; return;
+    }
     if (it.k === 'read') {
       v.innerHTML = '<div class="player">' + pTop() + '<article class="reading">' + (L.l.chart ? '<div class="chart">' + (typeof L.l.chart === 'object' && window.IFXChart ? IFXChart(L.l.chart) : chartSVG()) + '</div>' : photo(L.l.photo, L.l.alt)) + '<h3>' + esc(L.l.title) + '</h3><div class="txt" id="rtxt">' + parasS(L.l.text) + '</div></article>' +
         '<p style="text-align:center;margin-top:18px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn ghost" id="sy">🔊 Listen</button><button class="btn" id="nx">Questions →</button></p></div>';
@@ -1360,7 +1375,7 @@
   }
   var paras = function (s) { return String(s).split(/\n\s*\n/).map(function (p) { return '<p>' + esc(p).replace(/\n/g, '<br>') + '</p>'; }).join(''); };
   function drawEx(e) {
-    var v = view(), peek = L.l.type === 'reading' ? '<details class="peek"><summary>📖 Look at the text</summary><div class="txt">' + paras(L.l.text) + '</div></details>' : L.l.type === 'listen' ? '<p style="text-align:center;margin:0 0 8px"><button class="btn ghost sm" id="replay">🎧 Listen again</button></p>' : '';
+    var v = view(), peek = L.l.type === 'video' ? '<details class="peek" id="mpk"><summary>Watch again</summary><div class="mframe" data-yt="' + esc(L.l.yt) + '"></div></details>' : L.l.type === 'podcast' && L.l.mp3 ? '<details class="peek"><summary>🎧 Listen again</summary><audio class="maud" controls preload="none" src="' + esc(L.l.mp3) + '" style="width:100%;margin-top:8px"></audio></details>' : L.l.type === 'article' ? '<p style="text-align:center;margin:0 0 8px"><a class="btn ghost sm" href="' + esc(L.l.url) + '" target="_blank" rel="noopener">📰 Open the article again</a></p>' : L.l.type === 'reading' ? '<details class="peek"><summary>📖 Look at the text</summary><div class="txt">' + paras(L.l.text) + '</div></details>' : L.l.type === 'listen' ? '<p style="text-align:center;margin:0 0 8px"><button class="btn ghost sm" id="replay">🎧 Listen again</button></p>' : '';
     var body = '';
     var vis = (e.pic ? '<div class="qpic">' + PIC(e.pic, 'pic big') + '</div>' : '') + (e.scene ? scene(e.scene) : '');
     var sayBtn = e.say || e.listen ? ' <button class="say" style="width:38px;height:38px;font-size:16px;vertical-align:middle" id="sq" aria-label="Listen">🔊</button>' : '';
@@ -1386,6 +1401,7 @@
     var teach = L.teach ? '<div class="teachbar"><button class="btn ghost sm" id="rv">👁 ' + esc(t('reveal')) + '</button><button class="btn sm" id="tn">' + esc(t('next')) + ' ›</button></div>' : '';
     v.innerHTML = '<div class="player">' + pTop() + peek + body + teach + '</div>' + (e.t === 'mc' || e.t === 'tf' || e.t === 'picmc' || e.t === 'match' || L.teach ? '' : '<div class="fb" id="fb"><div class="fb-in"><span class="msg"></span><button class="btn" id="ck" disabled>' + esc(t('check')) + '</button></div></div>');
     bindTop(); ruHint(e);
+    var mpk = $('#mpk'); if (mpk) mpk.addEventListener('toggle', function () { var f = mpk.querySelector('.mframe'); if (mpk.open && !f.innerHTML) f.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + esc(f.dataset.yt) + '?rel=0&modestbranding=1&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>'; });
     if ($('#replay')) $('#replay').onclick = function () { playScript(L.l.script); };
     if (e.say || e.listen) { $('#sq').onclick = function () { say(e.listen || e.say); }; if (e.listen || e.t === 'picmc') setTimeout(function () { say(e.listen || e.say); }, 250); }
     if (L.teach) {

@@ -31,6 +31,9 @@
     lock: '<path d="M20 30V22a12 12 0 0 1 24 0v8" fill="none" stroke="#7C8798" stroke-width="7" stroke-linecap="round"/><path d="M20 30V22a12 12 0 0 1 24 0v8" fill="none" stroke="' + ST + '" stroke-width="5" stroke-linecap="round"/>' + tile(12, 28, 40, 28, 8, '#AAB2C0', '#7C8798') + '<rect x="12" y="28" width="40" height="11" rx="8" fill="#fff" opacity=".3"/><circle cx="32" cy="40" r="4" fill="#5B6678"/><rect x="30.5" y="41" width="3" height="8" rx="1.5" fill="#5B6678"/>'
   };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  // IF General English C1 · Video (13 Dec 2026): a play button for the video; the podcast and the article use the listening and reading icons
+  ICON.video = tile(8, 10, 48, 44, 12, N, '#061630') + '<rect x="8" y="10" width="48" height="18" rx="12" fill="#fff" opacity=".14"/><path d="M27 22l15 10-15 10z" fill="#fff"/>';
+  ICON.podcast = ICON.listen; ICON.article = ICON.reading;
   function icon(type) { return '<svg aria-hidden="true" viewBox="0 0 64 64">' + (ICON[type] || ICON.context) + '</svg>'; }
   var XS = [20, 42, 80, 58];   // where each lesson's button sits across the map, in % (repeats every four)
   function html(nodes, goText) {
