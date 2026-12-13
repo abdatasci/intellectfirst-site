@@ -490,7 +490,7 @@ async function flyersPet20261212() {
     if (/closed/i.test(c.label || '') || c.closed || c.endDate || c.left) continue;
     let want = null, lib = null;
     if (/flyers/.test(k)) want = ['b-flyers'];
-    else if (/(^|[^a-z])pet|pet/.test(k) && !/compet|carpet|peter/.test(k)) { want = ['b-ownit2', 'b-pet']; lib = 'pet-a2b1-s'; }
+    else if (/(^|[^a-z])pet|pet/.test(k) && !/compet|carpet|peter/.test(k)) { want = ['b-teens-b1', 'b-pet']; lib = 'pet-a2b1-s'; }   // 13 Dec 2026: Own It! dropped, see petTeens20261213
     if (!want) continue;
     const had = Array.isArray(c.deckBooks) ? c.deckBooks : (c.deckBook ? [c.deckBook] : []);
     c.deckBooks = [...new Set(want.concat(had))].slice(0, 8); c.deckBook = c.deckBooks[0];
@@ -500,7 +500,26 @@ async function flyersPet20261212() {
   if (lines.length) await W.setJSON('classes', classes);
   return lines.length ? lines : ['no change'];
 }
-const MIGRATIONS = [['flyers-pet-books-2026-12-12', () => flyersPet20261212()], ['b1-teen-a-daily-hw-2026-12-09', () => b1TeenADailyHw()], ['b1-all-ef-2026-12-08', () => b1AllEF20261208()], ['b1-teens-ef-2026-12-08', () => b1TeensEF20261208()], ['director-ontime-2026-12-08', () => directorOnTime20261208()], ['b1-teen-b-morning-2026-12-08', () => moveA2TeenB()], ['deduct-2026-11-22', () => addDeductions(DEDUCT_2026_11_22)], ['deduct-2026-11-22b', () => fixDeduction(DEDUCT_FIX_2026_11_22)], ['extra-2026-11-22', () => addExtra(EXTRA_2026_11_22)], ['timetable-2026-11-14', () => applyTimetable(TT_2026_11_14)], ['timetable-2026-11-14-pending', () => applyPending(PENDING_2026_11_14), true], ['private-2026-11-15', () => grantPrivate(PRIVATE_2026_11_15)], ['schedule-2026-11-15', schedule20261115], ['ontime-2026-11-15', onTime20261115], ['teacher-phones-2026-11-15', teacherPhones], ['cover-2026-11-16', cover20261116], ['smm-2026-11-16', smm20261116], ['aitach-record-2026-11-16', () => recordLessons(AITACH_REC)], ['alina-record-2026-11-17', () => recordByTime(ALINA_REC)], ['olya-record-2026-11-17', () => recordByStudent(OLYA_REC, OLYA_FP)], ['fixed-pay-2026-11-17', fixedPay], ['manager-starters-2026-11-22', managerStarters]];
+/* Director, 13 Dec 2026: English for Teens 13–15 (B1–B2), the IF-Linguahouse book, replaces Own It! for every PET group.
+   The IF PET booklet (b-pet) stays as the exam practice. The Own It! 2 lessons are taken off the lesson list. */
+async function petTeens20261213() {
+  const key = t => String(t || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  const W = S(), classes = (await W.get('classes', { type: 'json' })) || [], lines = [];
+  for (const c of classes) {
+    const k = key(c.label);
+    if (/closed/i.test(c.label || '') || c.closed || c.endDate || c.left) continue;
+    if (!(/(^|[^a-z])pet|pet/.test(k) && !/compet|carpet|peter/.test(k))) continue;
+    const had = Array.isArray(c.deckBooks) ? c.deckBooks : (c.deckBook ? [c.deckBook] : []);
+    const books = [...new Set(['b-teens-b1'].concat(had.filter(b => b !== 'b-ownit2'), ['b-pet']))].slice(0, 8);
+    const lib = [...new Set(['teens-13-15-b1b2-s'].concat(Array.isArray(c.library) ? c.library : []))];
+    if (JSON.stringify(books) === JSON.stringify(had) && JSON.stringify(lib) === JSON.stringify(c.library || [])) continue;
+    c.deckBooks = books; c.deckBook = books[0]; c.library = lib;
+    lines.push(`${c.id} ${c.label}: ${books.join(', ')} + teens-13-15-b1b2-s`);
+  }
+  if (lines.length) await W.setJSON('classes', classes);
+  return lines.length ? lines : ['no change'];
+}
+const MIGRATIONS = [['flyers-pet-books-2026-12-12', () => flyersPet20261212()], ['pet-teens-b1-2026-12-13', () => petTeens20261213()], ['b1-teen-a-daily-hw-2026-12-09', () => b1TeenADailyHw()], ['b1-all-ef-2026-12-08', () => b1AllEF20261208()], ['b1-teens-ef-2026-12-08', () => b1TeensEF20261208()], ['director-ontime-2026-12-08', () => directorOnTime20261208()], ['b1-teen-b-morning-2026-12-08', () => moveA2TeenB()], ['deduct-2026-11-22', () => addDeductions(DEDUCT_2026_11_22)], ['deduct-2026-11-22b', () => fixDeduction(DEDUCT_FIX_2026_11_22)], ['extra-2026-11-22', () => addExtra(EXTRA_2026_11_22)], ['timetable-2026-11-14', () => applyTimetable(TT_2026_11_14)], ['timetable-2026-11-14-pending', () => applyPending(PENDING_2026_11_14), true], ['private-2026-11-15', () => grantPrivate(PRIVATE_2026_11_15)], ['schedule-2026-11-15', schedule20261115], ['ontime-2026-11-15', onTime20261115], ['teacher-phones-2026-11-15', teacherPhones], ['cover-2026-11-16', cover20261116], ['smm-2026-11-16', smm20261116], ['aitach-record-2026-11-16', () => recordLessons(AITACH_REC)], ['alina-record-2026-11-17', () => recordByTime(ALINA_REC)], ['olya-record-2026-11-17', () => recordByStudent(OLYA_REC, OLYA_FP)], ['fixed-pay-2026-11-17', fixedPay], ['manager-starters-2026-11-22', managerStarters]];
 let running = null;
 /** Run any migration that has not run yet. Safe to call on every request (cached per instance). */
 let checkedAt = 0;
