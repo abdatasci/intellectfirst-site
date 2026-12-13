@@ -920,7 +920,7 @@
     if (!lvs.length || lvs.some(function (l) { return LOWLV.indexOf(l) < 0; })) return null;
     lvs.sort(function (a, b) { return LOWLV.indexOf(a) - LOWLV.indexOf(b); });
     var teen = !S.own && isTeenClass(), out = [], put = function (id) { var c = BY[id]; if (c && out.indexOf(c) < 0) out.push(c); };
-    if (keys.indexOf('pet') >= 0) put('pet');   // director, 29 Nov 2026: a PET or KET student sees the exam course first
+    if (keys.indexOf('pet') >= 0) { put('pet'); put('pet-teens'); }   // director, 29 Nov 2026: a PET or KET student sees the exam course first; 13 Dec 2026: then IF PET Teens B1+
     if (keys.indexOf('ket') >= 0) put('ket');
     lvs.forEach(function (l) {
       var lo = l.toLowerCase(), own = keys.filter(function (k) { return /^book:ef-/.test(k) && BL[k.slice(5)] === l; }).map(function (k) { return k.slice(5); });
@@ -1332,7 +1332,7 @@
        Guardian article (opens on the Guardian) of a class lesson, then the questions. Nothing is copied into the app. */
     if (it.k === 'media') {
       var ml = L.l, mh = '';
-      if (ml.type === 'video') mh = '<div class="mframe"><iframe src="https://www.youtube-nocookie.com/embed/' + esc(ml.yt) + '?rel=0&modestbranding=1&playsinline=1" title="' + esc(ml.title) + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><p class="small" style="text-align:center;color:var(--muted);margin-top:8px">TED-Ed on YouTube · <a href="https://www.youtube.com/watch?v=' + esc(ml.yt) + '" target="_blank" rel="noopener">open on YouTube</a></p>';
+      if (ml.type === 'video') mh = '<div class="mframe"><iframe src="https://www.youtube-nocookie.com/embed/' + esc(ml.yt) + '?rel=0&modestbranding=1&playsinline=1" title="' + esc(ml.title) + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><p class="small" style="text-align:center;color:var(--muted);margin-top:8px">' + esc(ml.src || 'TED-Ed on YouTube') + ' · <a href="https://www.youtube.com/watch?v=' + esc(ml.yt) + '" target="_blank" rel="noopener">open on YouTube</a></p>';
       else if (ml.type === 'podcast') mh = (ml.mp3 ? '<audio class="maud" controls preload="metadata" src="' + esc(ml.mp3) + '"></audio><div class="mspd">Speed <button class="chip" data-r="0.8">0.8×</button><button class="chip on" data-r="1">1×</button><button class="chip" data-r="1.2">1.2×</button></div>' : '<p class="note">This episode plays on the BBC page.</p>') + '<p class="small" style="text-align:center;margin-top:8px"><a href="' + esc(ml.page) + '" target="_blank" rel="noopener">BBC Learning English page: transcript and quiz</a></p>';
       else mh = '<p style="text-align:center;margin:14px 0"><a class="btn gold" href="' + esc(ml.url) + '" target="_blank" rel="noopener">📰 Open the article</a></p><p class="small" style="text-align:center;color:var(--muted)">It opens on the Guardian in a new tab. Read it, then come back here for the questions.</p>';
       v.innerHTML = '<div class="player">' + pTop() + '<article class="reading mlesson"><p class="h-eyebrow">' + (ml.type === 'video' ? '🎬 Video' : ml.type === 'podcast' ? '🎧 Podcast · BBC 6 Minute English' : '📰 Reading · The Guardian') + '</p><h3>' + esc(ml.title.replace(/^\d+\.\d+ \w+: /, '')) + '</h3><p>' + esc(ml.intro || '') + '</p>' + mh + '</article>' +
