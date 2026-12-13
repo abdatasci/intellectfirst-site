@@ -391,6 +391,7 @@ async function serveMedia(key, req) {
     b = Math.min(b, size - 1, base + buf.byteLength - 1, a + 4 * 1024 * 1024 - 1);
     return new Response(buf.slice(a - base, b - base + 1), { status: 206, headers: { ...hd, 'Content-Range': `bytes ${a}-${b}/${size}`, 'Content-Length': String(b - a + 1) } });
   }
+function MEDIA_KEY_OK(key) { return /^(lessons\/[\w-]+\/audio\.json|lessons\/[\w-]+\/(g\d{1,2}|bk|q2)\/\d{1,3}(-\d{1,3})?\.webp|lessons\/[\w-]+\/q2\/steps\.json|(ef|ff|ket|pet|flyers|kids|teens)\/[\w./-]+)$/.test(key) && !key.includes('..'); }
 function failM(code, why) { return new Response(JSON.stringify({ error: why }), { status: code, headers: { 'Content-Type': 'application/json' } }); }
 function mediaSig(key, exp) {
   const k = (globalThis.Netlify?.env?.get('IFADMIN_SYNC_KEY')) || process.env.IFADMIN_SYNC_KEY || '';
@@ -538,6 +539,15 @@ export default async (req) => {
     return json(isStaff(role) && k.kt ? { ks: k.ks, kt: k.kt, role: 'teacher' } : { ks: k.ks, role: 'student' });
   }
 
+  // signed upload link (see media-up-sign)
+  if (path.startsWith('media-put/') && method === 'PUT' && /^\d+\.[a-f0-9]{32}$/.test(url.searchParams.get('s') || '')) {
+    const key = path.slice(10), [exp, sig] = url.searchParams.get('s').split('.');
+    if (!MEDIA_KEY_OK(key)) return new Response('bad name', { status: 400 });
+    if (+exp < Date.now() / 1000) return fail(410, 'expired');
+    const want = mediaSig('put|' + key, exp);
+    if (!want || !timingSafeEqual(Buffer.from(want), Buffer.from(sig))) return fail(403, 'link');
+    return mediaPut(key, url, req);
+  }
   // signed media link (see media-sign): works without the sign-in, for the Telegram Mini App's players
   if (path.startsWith('media/') && method === 'GET' && /^\d+\.[a-f0-9]{32}$/.test(url.searchParams.get('s') || '')) {
     const key = path.slice(6), [exp, sig] = url.searchParams.get('s').split('.');
@@ -588,8 +598,17 @@ export default async (req) => {
   if (path.startsWith('media-admin/') && method === 'PUT') {
     if (!(profile && profile.role === 'admin' && profile.teacherId === 't-abdoulie')) return fail(403, 'role');
     const key = path.slice(12);
-    if (!/^(lessons\/[\w-]+\/audio\.json|lessons\/[\w-]+\/(g\d{1,2}|bk|q2)\/\d{1,3}(-\d{1,3})?\.webp|lessons\/[\w-]+\/q2\/steps\.json|(ef|ff|ket|pet|flyers|kids|teens)\/[\w./-]+)$/.test(key)) return new Response('bad name', { status: 400 });
+    if (!MEDIA_KEY_OK(key)) return new Response('bad name', { status: 400 });
     return mediaPut(key, url, req);
+  }
+  // upload links (13 Dec 2026): the director's sign-in asks for links that let one upload each named file for 3 hours,
+  // so a long upload can run from a script without a browser holding the sign-in
+  if (path === 'media-up-sign' && method === 'POST') {
+    if (!(profile && profile.role === 'admin' && profile.teacherId === 't-abdoulie')) return fail(403, 'role');
+    let b = {}; try { b = await req.json(); } catch {}
+    const exp = Math.floor(Date.now() / 1000) + 3 * 3600, out = {};
+    for (const k of (Array.isArray(b.keys) ? b.keys : []).slice(0, 3000)) if (typeof k === 'string' && MEDIA_KEY_OK(k)) { const g = mediaSig('put|' + k, exp); if (g) out[k] = exp + '.' + g; }
+    return json({ s: out });
   }
   // Business Intelligence (/bi/): the director only. GET = the figures; POST bi/sync = copy them to the analytics mirror now
   if (path === 'bi' || path === 'bi/sync') {
