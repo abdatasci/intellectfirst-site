@@ -273,9 +273,9 @@ def slides_for(les, exn):
                 if n: cnt += 1
                 em += f'<p><span>{e(x)}</span>' + (f'<i{k(cnt)}>{e(n)}</i>' if n else '') + '</p>'
             add(shead(eb, b['title'], b['instr'], [('20 min', ''), ws]) + f'<div class="body"><div class="card mail"><div class="hd">From: {e(b["from"])} · Subject: {e(b["subject"])}</div>{em}</div></div>')
-            paras = [x for para in b['model'].split('\n') for x in (re.split(r'(?<=[.!?])\s+', para) if len(para) > 60 else [para])]
+            paras = [(x, len(para) <= 60) for para in b['model'].split('\n') for x in (re.split(r'(?<=[.!?])\s+', para) if len(para) > 60 else [para])]
             add(shead(eb, 'A model email', 'Read the model after you write. What did the writer do for each note? Click for each part.', [('Teacher', 'mu'), ws]) +
-                '<div class="body"><div class="card model">' + ''.join((f'<div style="font:700 26px Lora;margin-bottom:12px">{e(p[1:])}</div>' if p.startswith('§') else f'<div{k(i) if i else ""}>{e(p)}</div>' if len(p) < 30 else f'<span{k(i)}>{e(p)} </span>') + ('<div></div>' if len(p) >= 30 and (i + 1 == len(paras) or len(paras[i + 1]) < 30) else '') for i, p in enumerate(paras)) + '</div></div>')
+                '<div class="body"><div class="card model">' + ''.join((f'<div style="font:700 26px Lora;margin-bottom:12px">{e(p[1:])}</div>' if p.startswith('§') else f'<div{k(i) if i else ""}>{e(p)}</div>' if ln else f'<span{k(i)}>{e(p)} </span>') + ('<div></div>' if not ln and (i + 1 == len(paras) or paras[i + 1][1]) else '') for i, (p, ln) in enumerate(paras)) + '</div></div>')
         elif t == 'open':
             txt = e(b['text'])
             for i, a in enumerate(b['items']):
@@ -295,10 +295,10 @@ def slides_for(les, exn):
             tips = ''.join(f'<div class="card row" style="font-size:19px;padding:10px 16px;margin-bottom:8px"><span class="n">{j + 1}</span>{e(x)}</div>' for j, x in enumerate(b['tips']))
             add(shead(eb, b['title'], b['instr'], [('20 min', ''), ws]) +
                 f'<div class="body" style="display:grid;grid-template-columns:1fr 1fr;gap:20px"><div class="card mail" style="font-size:22px"><div class="hd">{e(b.get("source", "Task"))}</div>{pr}</div><div>{tips}</div></div>')
-            paras = [x for para in b['model'].split('\n') for x in (re.split(r'(?<=[.!?])\s+', para) if len(para) > 60 else [para])]
-            paras[0] = '§' + paras[0]
+            paras = [(x, len(para) <= 60) for para in b['model'].split('\n') for x in (re.split(r'(?<=[.!?])\s+', para) if len(para) > 60 else [para])]
+            paras[0] = ('§' + paras[0][0], True)
             add(shead(eb, 'A model answer', 'Read the model after you write. What makes it a good answer? Click for each part.', [('Teacher', 'mu'), ws]) +
-                '<div class="body"><div class="card model">' + ''.join((f'<div style="font:700 26px Lora;margin-bottom:12px">{e(p[1:])}</div>' if p.startswith('§') else f'<div{k(i) if i else ""}>{e(p)}</div>' if len(p) < 30 else f'<span{k(i)}>{e(p)} </span>') + ('<div></div>' if len(p) >= 30 and (i + 1 == len(paras) or len(paras[i + 1]) < 30) else '') for i, p in enumerate(paras)) + '</div></div>')
+                '<div class="body"><div class="card model">' + ''.join((f'<div style="font:700 26px Lora;margin-bottom:12px">{e(p[1:])}</div>' if p.startswith('§') else f'<div{k(i) if i else ""}>{e(p)}</div>' if ln else f'<span{k(i)}>{e(p)} </span>') + ('<div></div>' if not ln and (i + 1 == len(paras) or paras[i + 1][1]) else '') for i, (p, ln) in enumerate(paras)) + '</div></div>')
     # wrap-up
     add(shead('Wrap-up', 'What can you do now?', 'Look back at the goals. Tick what you can do. Then note your homework.', [('3 min', '')]) +
         '<div class="body">' + ''.join(f'<div class="card goal" style="font-size:23px;padding:15px 22px;margin-bottom:9px"><span style="width:26px;height:26px;border:2.5px solid #1A2744;border-radius:6px;flex:none"></span>{e(g)}</div>' for g in les['goals']) +
@@ -583,7 +583,7 @@ def app_course():
                                     'ex': [{'t': 'mc', 'q': f'Which sentence fits gap {j + 1}?', 'o': [f'{L[x]} {b["opts"][x]}' for x in range(len(b['opts']))], 'a': L.index(a)} for j, a in enumerate(b['ans'])]})
                 if b['t'] == 'talk' and b['part'] == 'Speak': talk += b['qs'][:2]
                 if b['t'] == 'p3': talk.append('Part 3 · ' + b['centre'] + ' Talk about: ' + ', '.join(b['items']) + '.')
-        lessons.append({'id': 's', 'type': 'speaking', 'title': 'Speaking: PET Parts 1, 3 and 4'})
+        lessons.append({'id': 's', 'type': 'speaking', 'title': 'Speaking: PET Parts 1, 3 and 4', 'ex': []})
         r = random.Random('check-' + M.UNIT['n']); pool = [w['w'] for w in allw]; chk = []
         for w in allw[::2]:
             o = [w['w']] + r.sample([p for p in pool if p != w['w']], 2); r.shuffle(o)

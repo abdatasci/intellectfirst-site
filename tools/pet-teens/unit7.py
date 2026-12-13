@@ -44,7 +44,7 @@ L1 = {
                ['Swimming is a ___ that can save your life.', 'skill'],
                ['Exams can cause a lot of ___.', 'stress'],
                ['I love this song: the ___ is so beautiful.', 'melody'],
-               ['Kazakh ___ has a long tradition of music and storytelling.', 'culture'],
+               ['Irish ___ has a long tradition of music and storytelling.', 'culture'],
                ['Happiness and fear are both ___.', 'emotions']]},
     {'t': 'tf', 'part': 'Read', 'title': 'Myth or fact?', 'ex': 'Before you read',
      'instr': 'Before you read, write M (myth) or F (fact). Check when you have read the article.',

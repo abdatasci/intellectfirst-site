@@ -665,7 +665,8 @@ IFX.course({
 {
 "id": "s",
 "type": "speaking",
-"title": "Speaking: PET Parts 1, 3 and 4"
+"title": "Speaking: PET Parts 1, 3 and 4",
+"ex": []
 },
 {
 "id": "c",
@@ -1429,7 +1430,8 @@ IFX.course({
 {
 "id": "s",
 "type": "speaking",
-"title": "Speaking: PET Parts 1, 3 and 4"
+"title": "Speaking: PET Parts 1, 3 and 4",
+"ex": []
 },
 {
 "id": "c",
@@ -2213,7 +2215,8 @@ IFX.course({
 {
 "id": "s",
 "type": "speaking",
-"title": "Speaking: PET Parts 1, 3 and 4"
+"title": "Speaking: PET Parts 1, 3 and 4",
+"ex": []
 },
 {
 "id": "c",
@@ -2979,7 +2982,8 @@ IFX.course({
 {
 "id": "s",
 "type": "speaking",
-"title": "Speaking: PET Parts 1, 3 and 4"
+"title": "Speaking: PET Parts 1, 3 and 4",
+"ex": []
 },
 {
 "id": "c",
@@ -3732,7 +3736,8 @@ IFX.course({
 {
 "id": "s",
 "type": "speaking",
-"title": "Speaking: PET Parts 1, 3 and 4"
+"title": "Speaking: PET Parts 1, 3 and 4",
+"ex": []
 },
 {
 "id": "c",
@@ -4516,7 +4521,8 @@ IFX.course({
 {
 "id": "s",
 "type": "speaking",
-"title": "Speaking: PET Parts 1, 3 and 4"
+"title": "Speaking: PET Parts 1, 3 and 4",
+"ex": []
 },
 {
 "id": "c",
@@ -5292,7 +5298,8 @@ IFX.course({
 {
 "id": "s",
 "type": "speaking",
-"title": "Speaking: PET Parts 1, 3 and 4"
+"title": "Speaking: PET Parts 1, 3 and 4",
+"ex": []
 },
 {
 "id": "c",
@@ -6078,7 +6085,8 @@ IFX.course({
 {
 "id": "s",
 "type": "speaking",
-"title": "Speaking: PET Parts 1, 3 and 4"
+"title": "Speaking: PET Parts 1, 3 and 4",
+"ex": []
 },
 {
 "id": "c",
@@ -6202,6 +6210,3149 @@ IFX.course({
 "survey",
 "be there for someone",
 "reward"
+],
+"a": 1
+}
+]
+}
+]
+},
+{
+"id": "u9",
+"title": "Out of this world",
+"topic": "Lessons 9.1–9.3",
+"talk": [
+"Part 3 · Who should join the Mars mission? Talk about: a doctor, an engineer, a cook, a scientist, a musician, a teacher.",
+"A strange light moves across the night sky. What could it be?",
+"Scientists find water on a planet. What might live there?",
+"What is the most amazing fact you learned about space today?",
+"What part of a space trip would be the most frightening for you?"
+],
+"lessons": [
+{
+"id": "9.1v",
+"type": "vocab",
+"title": "9.1 Key words",
+"words": [
+{
+"w": "gravity",
+"p": "noun",
+"d": "the force that pulls things down towards the Earth",
+"e": "Without gravity, everything floats.",
+"ru": "гравитация"
+},
+{
+"w": "float",
+"p": "verb",
+"d": "to stay in the air or on water without falling",
+"e": "In space, astronauts float around the station.",
+"ru": "парить, плавать"
+},
+{
+"w": "balance",
+"p": "noun",
+"d": "the ability to stay steady without falling",
+"e": "I lost my balance and fell off my bike.",
+"ru": "равновесие"
+},
+{
+"w": "adapt",
+"p": "verb",
+"d": "to change so you can live in a new situation",
+"e": "It took me a month to adapt to my new school.",
+"ru": "приспосабливаться"
+},
+{
+"w": "mission",
+"p": "noun",
+"d": "an important journey or job, often into space",
+"e": "The mission to Mars will take years.",
+"ru": "миссия, полёт"
+},
+{
+"w": "crew",
+"p": "noun",
+"d": "the people who work together on a ship or spacecraft",
+"e": "The crew of the space station has seven people.",
+"ru": "экипаж"
+},
+{
+"w": "recover",
+"p": "verb",
+"d": "to get better after an illness or a difficult time",
+"e": "It took her weeks to recover after the flight.",
+"ru": "восстанавливаться"
+},
+{
+"w": "fluid",
+"p": "noun",
+"d": "a liquid, like water or blood",
+"e": "Drink lots of fluids when it’s hot.",
+"ru": "жидкость"
+}
+]
+},
+{
+"id": "9.1r",
+"type": "reading",
+"title": "9.1 Reading: Brains in space",
+"text": "People have travelled to space for more than 60 years, and astronauts have lived on the International Space Station for more than 20. But life up there is very different. There is no gravity to pull you down, so you float. Your balance system, inside your ears, uses gravity to know which way is up, so astronauts often get confused about direction. They are also far from their families and often sleep badly.\n\nA team of scientists has studied what this does to the brain for about ten years. In one study, 15 astronauts spent between six months and a year on the space station. Each astronaut had brain scans twice before the flight and four times after it. They also did tests: walking round obstacles as fast as possible, standing on a moving platform and putting small pegs into holes.\n\nWhen the astronauts came back, they were worse at walking, balancing and the peg test than before. The scientists think that in space the brain learns to pay less attention to the balance system, because it isn’t useful there. Back on Earth, the brain has to learn to use it again.\n\nThe scans showed other changes too. During the flight, the brain moved up a little inside the head, and spaces in the brain that are full of fluid got bigger, maybe because without gravity the fluid can’t flow down. The changes were bigger after a year than after six months. The brain also started using the areas for seeing and touching more, and the astronauts who did this the most had better balance when they got home.\n\nSpaceflight seems to be mostly safe, but some changes take months to disappear. That matters, because a trip to Mars could take almost three years, longer than anyone has ever spent in space. Scientists can’t easily copy space on Earth, although they try with two months in bed, special flights with 20 seconds of weightlessness and long winters in Antarctica. Next, the team will follow astronauts for five years after they come home.\n\nAdapted by IF Academy from “What Happens To Astronauts’ Brains When They Travel To Space?” by K. E. Hupfeld, H. R. McGregor, G. D. Tays and R. D. Seidler, Frontiers for Young Minds, 2023 (CC BY 4.0).",
+"ex": [
+{
+"t": "tf",
+"q": "People have lived on the International Space Station for more than 20 years.",
+"a": true,
+"why": "Fact: and people have been to space for over 60 years"
+},
+{
+"t": "tf",
+"q": "In space, it is easy to know which way is up.",
+"a": false,
+"why": "Myth: the balance system needs gravity to feel “up”"
+},
+{
+"t": "tf",
+"q": "After a long time in space, the brain moves up a little inside the head.",
+"a": true,
+"why": "Fact: the brain shifts upward"
+},
+{
+"t": "tf",
+"q": "A trip to Mars would be shorter than the longest time anyone has spent in space.",
+"a": false,
+"why": "Myth: it could take almost three years"
+},
+{
+"t": "mc",
+"q": "Why do astronauts often get confused about direction?",
+"o": [
+"Their balance system needs gravity.",
+"The station is too dark.",
+"They don’t sleep at all.",
+"Their eyes stop working."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "How many times was each astronaut’s brain scanned after the flight?",
+"o": [
+"once",
+"twice",
+"four times",
+"six times"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What do the scientists think happens to the balance system in space?",
+"o": [
+"It gets stronger.",
+"The brain pays less attention to it.",
+"It stops for ever.",
+"It moves to the eyes."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which astronauts had better balance back on Earth?",
+"o": [
+"the youngest ones",
+"the ones who used seeing and touching areas more",
+"the ones who slept most",
+"the ones on short missions"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Why is a trip to Mars a problem?",
+"o": [
+"It is too expensive.",
+"It could take almost three years.",
+"There is no water on Mars.",
+"Astronauts can’t take scans there."
+],
+"a": 1
+}
+]
+},
+{
+"id": "9.1q",
+"type": "grammar",
+"title": "9.1 Exam practice: PET Reading Part 4: my day at space camp",
+"rule": "<p>For my fourteenth birthday, my parents gave me the best present ever: a day at a space camp. (1) ______ First we put on blue flight suits, just like real astronauts. Then we tried a special chair that spins in every direction. (2) ______ After lunch we worked in teams to build a small rocket from plastic bottles. Ours flew higher than all the others! (3) ______ The last activity was a “mission” in a model of a space station. (4) ______ We had to fix a broken machine while the instructor gave us new problems every few minutes. At the end of the day, everyone got a certificate. (5) ______ One day, I hope, I’ll see the Earth from space for real.</p><p><b>A</b> I had wanted to go since I was eight, so I could hardly believe it.</p><p><b>B</b> I felt dizzy afterwards, but it was really good fun.</p><p><b>C</b> Our instructor said it was the best one she had seen all summer.</p><p><b>D</b> Rockets are very expensive to build.</p><p><b>E</b> It looked so real that I forgot I was still on Earth.</p><p><b>F</b> I put mine on the wall next to my bed.</p><p><b>G</b> My little brother doesn’t like science.</p><p><b>H</b> The camp shop sold T-shirts and posters.</p>",
+"ex": [
+{
+"t": "mc",
+"q": "Which sentence fits gap 1?",
+"o": [
+"A I had wanted to go since I was eight, so I could hardly believe it.",
+"B I felt dizzy afterwards, but it was really good fun.",
+"C Our instructor said it was the best one she had seen all summer.",
+"D Rockets are very expensive to build.",
+"E It looked so real that I forgot I was still on Earth.",
+"F I put mine on the wall next to my bed.",
+"G My little brother doesn’t like science.",
+"H The camp shop sold T-shirts and posters."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which sentence fits gap 2?",
+"o": [
+"A I had wanted to go since I was eight, so I could hardly believe it.",
+"B I felt dizzy afterwards, but it was really good fun.",
+"C Our instructor said it was the best one she had seen all summer.",
+"D Rockets are very expensive to build.",
+"E It looked so real that I forgot I was still on Earth.",
+"F I put mine on the wall next to my bed.",
+"G My little brother doesn’t like science.",
+"H The camp shop sold T-shirts and posters."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which sentence fits gap 3?",
+"o": [
+"A I had wanted to go since I was eight, so I could hardly believe it.",
+"B I felt dizzy afterwards, but it was really good fun.",
+"C Our instructor said it was the best one she had seen all summer.",
+"D Rockets are very expensive to build.",
+"E It looked so real that I forgot I was still on Earth.",
+"F I put mine on the wall next to my bed.",
+"G My little brother doesn’t like science.",
+"H The camp shop sold T-shirts and posters."
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which sentence fits gap 4?",
+"o": [
+"A I had wanted to go since I was eight, so I could hardly believe it.",
+"B I felt dizzy afterwards, but it was really good fun.",
+"C Our instructor said it was the best one she had seen all summer.",
+"D Rockets are very expensive to build.",
+"E It looked so real that I forgot I was still on Earth.",
+"F I put mine on the wall next to my bed.",
+"G My little brother doesn’t like science.",
+"H The camp shop sold T-shirts and posters."
+],
+"a": 4
+},
+{
+"t": "mc",
+"q": "Which sentence fits gap 5?",
+"o": [
+"A I had wanted to go since I was eight, so I could hardly believe it.",
+"B I felt dizzy afterwards, but it was really good fun.",
+"C Our instructor said it was the best one she had seen all summer.",
+"D Rockets are very expensive to build.",
+"E It looked so real that I forgot I was still on Earth.",
+"F I put mine on the wall next to my bed.",
+"G My little brother doesn’t like science.",
+"H The camp shop sold T-shirts and posters."
+],
+"a": 5
+}
+]
+},
+{
+"id": "9.2v",
+"type": "vocab",
+"title": "9.2 Key words",
+"words": [
+{
+"w": "habitable",
+"p": "adjective",
+"d": "good enough for people or animals to live in",
+"e": "Is the old house still habitable?",
+"ru": "пригодный для жизни"
+},
+{
+"w": "zone",
+"p": "noun",
+"d": "an area with a special feature",
+"e": "Japan is in an earthquake zone.",
+"ru": "зона"
+},
+{
+"w": "exoplanet",
+"p": "noun",
+"d": "a planet that goes round a star that is not our Sun",
+"e": "Scientists have found thousands of exoplanets.",
+"ru": "экзопланета"
+},
+{
+"w": "potential",
+"p": "adjective",
+"d": "possible in the future",
+"e": "This planet is a potential home for life.",
+"ru": "потенциальный"
+},
+{
+"w": "rule out",
+"p": "phrasal verb",
+"d": "to decide that something is not possible",
+"e": "Scientists have ruled out a very hot atmosphere.",
+"ru": "исключать"
+},
+{
+"w": "dominated (by)",
+"p": "adjective",
+"d": "having one main part or thing",
+"e": "Our atmosphere is dominated by nitrogen.",
+"ru": "с преобладанием"
+},
+{
+"w": "atmosphere",
+"p": "noun",
+"d": "the gases around a planet",
+"e": "Mars has a very thin atmosphere.",
+"ru": "атмосфера"
+},
+{
+"w": "fingers crossed",
+"p": "phrase",
+"d": "we say this to hope for good luck",
+"e": "My exam results come out tomorrow. Fingers crossed!",
+"ru": "держим кулачки"
+}
+]
+},
+{
+"id": "9.2l",
+"type": "video",
+"title": "9.2 Podcast: Searching for life on another planet",
+"yt": "hhmNNs47PMo",
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
+"intro": "BBC Learning English · 6 Minute English · 6 min. Listen once for the main idea, then again for the questions.",
+"ex": [
+{
+"t": "tf",
+"q": "TRAPPIST-1e goes round our Sun.",
+"a": false,
+"why": "False: it goes round a star called TRAPPIST-1"
+},
+{
+"t": "tf",
+"q": "The planet is in the habitable zone around its star.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "There are some clues that its atmosphere is mostly nitrogen.",
+"a": true,
+"why": "True: another clue that there could be life"
+},
+{
+"t": "tf",
+"q": "Scientists already know the exact temperature on the planet.",
+"a": false,
+"why": "False: they will use models to work it out"
+},
+{
+"t": "mc",
+"q": "How long would it take to drive a car to the Sun at 100 kilometres an hour?",
+"o": [
+"70 years",
+"170 years",
+"1,700 years"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What did Becca guess in the quiz?",
+"o": [
+"70 years",
+"170 years",
+"1,700 years"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What does Becca think about life beyond Earth?",
+"o": [
+"It can’t exist.",
+"It may exist, but not like in alien films.",
+"It looks like little green men."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What kind of planet is TRAPPIST-1e?",
+"o": [
+"a gas giant",
+"a rocky planet about the size of Earth",
+"a frozen moon"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which gases have scientists ruled out in its atmosphere?",
+"o": [
+"hydrogen and carbon dioxide",
+"nitrogen and oxygen",
+"oxygen and water"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "How far away is the planet?",
+"o": [
+"4 light years",
+"40 light years",
+"400 light years"
+],
+"a": 1
+}
+]
+},
+{
+"id": "9.2g",
+"type": "grammar",
+"title": "9.2 Grammar: How sure are you?",
+"rule": "<p><b>must:</b> There must be water there: we can see clouds., You must be tired after the flight. — <i>I’m almost sure it’s true.</i></p><p><b>might / may / could:</b> There might be life on TRAPPIST-1e., It could be too cold for life. — <i>It’s possible.</i></p><p><b>can’t:</b> It can’t be very hot: there’s no carbon dioxide., That can’t be a star: it’s moving. — <i>I’m almost sure it’s NOT true.</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "That light is moving very fast. It ___ be a plane, but I’m not sure.",
+"a": [
+"might",
+"could",
+"may"
+]
+},
+{
+"t": "gap",
+"q": "She’s been in space for a year. She ___ miss her family a lot.",
+"a": [
+"must"
+]
+},
+{
+"t": "gap",
+"q": "He ___ be an astronaut: he’s only twelve!",
+"a": [
+"can’t"
+]
+},
+{
+"t": "gap",
+"q": "Take a coat. It ___ rain later.",
+"a": [
+"might",
+"could",
+"may"
+]
+},
+{
+"t": "gap",
+"q": "The planet has no water, so plants ___ grow there.",
+"a": [
+"can’t"
+]
+},
+{
+"t": "gap",
+"q": "They’re all wearing flight suits. They ___ be the crew.",
+"a": [
+"must"
+]
+},
+{
+"t": "gap",
+"q": "I don’t know where Tom is. He ___ be in the library.",
+"a": [
+"might",
+"could",
+"may"
+]
+},
+{
+"t": "gap",
+"q": "You ___ be hungry: you’ve just had a huge lunch!",
+"a": [
+"can’t"
+]
+}
+]
+},
+{
+"id": "9.3v",
+"type": "vocab",
+"title": "9.3 Key words",
+"words": [
+{
+"w": "vacuum",
+"p": "noun",
+"d": "a space with no air in it",
+"e": "Sound can’t travel in a vacuum.",
+"ru": "вакуум"
+},
+{
+"w": "oxygen",
+"p": "noun",
+"d": "the gas in the air that we need to breathe",
+"e": "Astronauts carry oxygen in a tank.",
+"ru": "кислород"
+},
+{
+"w": "pressure",
+"p": "noun",
+"d": "the force of air or liquid pushing on something",
+"e": "Air pressure is lower at the top of a mountain.",
+"ru": "давление"
+},
+{
+"w": "radiation",
+"p": "noun",
+"d": "dangerous energy that can damage your body",
+"e": "The Earth’s atmosphere protects us from radiation.",
+"ru": "радиация"
+},
+{
+"w": "spacecraft",
+"p": "noun",
+"d": "a vehicle that travels in space",
+"e": "The crew lived in the spacecraft for a month.",
+"ru": "космический корабль"
+},
+{
+"w": "faint",
+"p": "verb",
+"d": "to suddenly fall down because you become unconscious",
+"e": "It was so hot that a man fainted.",
+"ru": "падать в обморок"
+},
+{
+"w": "muscle",
+"p": "noun",
+"d": "a part of the body that makes it move",
+"e": "Your muscles get weaker if you don’t use them.",
+"ru": "мышца"
+},
+{
+"w": "recover",
+"p": "verb",
+"d": "to become healthy or strong again",
+"e": "His vision might take years to recover.",
+"ru": "восстанавливаться"
+}
+]
+},
+{
+"id": "9.3w",
+"type": "video",
+"title": "9.3 Video: Are you more likely to explode or freeze in space?",
+"yt": "uuc6bXxgvh8",
+"intro": "TED-Ed · Tejal Gala · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ex": [
+{
+"t": "tf",
+"q": "In space without a suit, you should hold your breath.",
+"a": false,
+"why": "Myth: the air in your lungs needs to come out"
+},
+{
+"t": "tf",
+"q": "A person in space without a suit would freeze in seconds.",
+"a": false,
+"why": "Myth: it would take hours to freeze"
+},
+{
+"t": "tf",
+"q": "Radiation can pass through a spacesuit.",
+"a": true,
+"why": "Fact: cosmic rays go straight through"
+},
+{
+"t": "tf",
+"q": "After a month in space, it can be hard to stand up without fainting.",
+"a": true,
+"why": "Fact: the body needs time to adjust"
+},
+{
+"t": "mc",
+"q": "Why wouldn’t the scientist freeze quickly in space?",
+"o": [
+"Space is warm.",
+"Body heat can only leave slowly, by radiating away.",
+"His clothes keep him warm."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What does a spacesuit NOT protect him from?",
+"o": [
+"cold",
+"lack of oxygen",
+"radiation"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What happens to his eyes after weeks in the spacecraft?",
+"o": [
+"They change colour.",
+"The back of the eyes flattens, so close vision gets worse.",
+"Nothing happens."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Why might he get kidney stones?",
+"o": [
+"He eats too much salt.",
+"His bones release minerals like calcium.",
+"He drinks too little water."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What can help reduce damage to bones and muscles?",
+"o": [
+"diet and exercise",
+"more sleep",
+"listening to music"
+],
+"a": 0
+}
+]
+},
+{
+"id": "9.3g",
+"type": "grammar",
+"title": "9.3 Grammar: -ed or -ing adjectives?",
+"rule": "<p><b>-ed: how you feel:</b> I was terrified when the lights went out., He felt confused about which way was up. — <i></i></p><p><b>-ing: what causes it:</b> Space is a terrifying place., Floating is a confusing feeling. — <i></i></p><p><b>common pairs:</b> bored / boring, excited / exciting, tired / tiring, amazed / amazing, frightened / frightening, interested / interesting — <i>The film was boring, so I was bored.</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "The video about space was really ___ (interest).",
+"a": [
+"interesting"
+]
+},
+{
+"t": "gap",
+"q": "I was ___ (amaze) by the photos of Saturn.",
+"a": [
+"amazed"
+]
+},
+{
+"t": "gap",
+"q": "A month in a tiny spacecraft must be ___ (bore).",
+"a": [
+"boring"
+]
+},
+{
+"t": "gap",
+"q": "The astronauts were ___ (exhaust) after the long flight.",
+"a": [
+"exhausted"
+]
+},
+{
+"t": "gap",
+"q": "Watching a rocket launch is so ___ (excite)!",
+"a": [
+"exciting"
+]
+},
+{
+"t": "gap",
+"q": "My little sister was ___ (frighten) by the alien film.",
+"a": [
+"frightened"
+]
+},
+{
+"t": "gap",
+"q": "Are you ___ (interest) in becoming an astronaut?",
+"a": [
+"interested"
+]
+},
+{
+"t": "gap",
+"q": "Standing up after months in space can be very ___ (tire).",
+"a": [
+"tiring"
+]
+}
+]
+},
+{
+"id": "s",
+"type": "speaking",
+"title": "Speaking: PET Parts 1, 3 and 4",
+"ex": []
+},
+{
+"id": "c",
+"type": "check",
+"title": "Unit check",
+"ex": [
+{
+"t": "mc",
+"q": "Which word or phrase means: “the force that pulls things down towards the Earth”?",
+"o": [
+"atmosphere",
+"radiation",
+"gravity"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “the ability to stay steady without falling”?",
+"o": [
+"balance",
+"atmosphere",
+"habitable"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “an important journey or job, often into space”?",
+"o": [
+"potential",
+"mission",
+"oxygen"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to get better after an illness or a difficult time”?",
+"o": [
+"pressure",
+"recover",
+"spacecraft"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “good enough for people or animals to live in”?",
+"o": [
+"balance",
+"habitable",
+"rule out"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a planet that goes round a star that is not our Sun”?",
+"o": [
+"crew",
+"exoplanet",
+"mission"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to decide that something is not possible”?",
+"o": [
+"rule out",
+"oxygen",
+"spacecraft"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “the gases around a planet”?",
+"o": [
+"exoplanet",
+"atmosphere",
+"recover"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a space with no air in it”?",
+"o": [
+"radiation",
+"vacuum",
+"gravity"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “the force of air or liquid pushing on something”?",
+"o": [
+"float",
+"recover",
+"pressure"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a vehicle that travels in space”?",
+"o": [
+"muscle",
+"spacecraft",
+"radiation"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a part of the body that makes it move”?",
+"o": [
+"fingers crossed",
+"habitable",
+"muscle"
+],
+"a": 2
+}
+]
+}
+]
+},
+{
+"id": "u10",
+"title": "Say it in two",
+"topic": "Lessons 10.1–10.3",
+"talk": [
+"Should every school student learn three languages?",
+"Is it better to learn a language with an app, a teacher or by living abroad?",
+"How long have you been learning English?",
+"How long have you been coming to IF Academy?",
+"Part 3 · What should the language club do? Talk about: watch films with subtitles, cook food from other countries, video calls with a school abroad, learn songs, play word games, invite guest speakers."
+],
+"lessons": [
+{
+"id": "10.1v",
+"type": "vocab",
+"title": "10.1 Key words",
+"words": [
+{
+"w": "bilingual",
+"p": "adjective",
+"d": "able to speak two languages very well",
+"e": "Many children in Canada are bilingual: they speak English and French.",
+"ru": "двуязычный"
+},
+{
+"w": "native speaker",
+"p": "noun",
+"d": "a person who learned a language as their first language",
+"e": "Our teacher is a native speaker of English.",
+"ru": "носитель языка"
+},
+{
+"w": "fluent",
+"p": "adjective",
+"d": "able to speak a language easily and well",
+"e": "She’s fluent in Italian and German.",
+"ru": "свободно владеющий"
+},
+{
+"w": "proficiency",
+"p": "noun",
+"d": "how good you are at something, like a language",
+"e": "PET tests your English proficiency.",
+"ru": "уровень владения"
+},
+{
+"w": "switch",
+"p": "verb",
+"d": "to change from one thing to another",
+"e": "He switches to English when his cousin visits.",
+"ru": "переключаться"
+},
+{
+"w": "distraction",
+"p": "noun",
+"d": "something that takes your attention away",
+"e": "My phone is my biggest distraction.",
+"ru": "отвлекающий фактор"
+},
+{
+"w": "questionnaire",
+"p": "noun",
+"d": "a list of questions people answer to give information",
+"e": "Please fill in this short questionnaire.",
+"ru": "анкета"
+},
+{
+"w": "benefit",
+"p": "noun",
+"d": "a good result or advantage",
+"e": "Speaking two languages has many benefits.",
+"ru": "польза, преимущество"
+}
+]
+},
+{
+"id": "10.1r",
+"type": "reading",
+"title": "10.1 Reading: Two languages, one brain",
+"text": "Most people on Earth speak at least two languages. Being bilingual makes it easier to travel, to study abroad and to work in other countries. But it may also change your brain. When a bilingual person speaks, both languages are active at the same time, so the brain has to stop the one it doesn’t need. Some scientists think this daily practice makes our thinking skills stronger. They call it the “bilingual advantage”.\n\nNot all scientists agree, though. One reason may be that bilinguals are all different. Some use their second language every day, others hardly ever. A teenager who speaks Mandarin and English in China has a different experience from one who studies in the UK. So the writers decided to measure each person’s language experience carefully.\n\nThey worked with 41 students aged 13 to 19 at an international high school in southern China. The students spoke Mandarin as their first language but had their lessons in English. First they answered a questionnaire about how well they spoke English, how long they had used it and how often they used it. They also answered questions about video games, musical instruments and stress.\n\nThen they did two computer tasks. In each one they had to press Q or P as fast as possible, while the screen tried to confuse them. The results were interesting. Students with better English were better at ignoring distractions and at noticing changes. Students who had played a musical instrument for more hours were also better at ignoring distractions. But, surprisingly, students who used English more often were a little slower in one task.\n\nThe writers say that learning a second language well may help our thinking skills, but it is only one of many experiences that can help the brain, like music. The study was small, so more research is needed, especially with teenagers. Their advice? Learn another language, and don’t give up your family’s home language either.\n\nAdapted by IF Academy from “What are the Benefits of Learning a Second Language?” by X. Xie, Y. Zhou, K. Lu and A. J. Privitera, Frontiers for Young Minds, 2023 (CC BY 4.0).",
+"ex": [
+{
+"t": "tf",
+"q": "Most people in the world speak only one language.",
+"a": false,
+"why": "Myth: most speak at least two"
+},
+{
+"t": "tf",
+"q": "When you speak one language, the other one is switched off in your brain.",
+"a": false,
+"why": "Myth: both are active at the same time"
+},
+{
+"t": "tf",
+"q": "All scientists agree that being bilingual is good for the brain.",
+"a": false,
+"why": "Myth: not all scientists agree"
+},
+{
+"t": "tf",
+"q": "Playing a musical instrument may help the same brain skills.",
+"a": true,
+"why": "Fact: the study found a link"
+},
+{
+"t": "mc",
+"q": "What happens in the brain when a bilingual person speaks?",
+"o": [
+"Only one language is active.",
+"Both languages are active.",
+"The brain gets tired.",
+"The brain translates every word."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Why might scientists disagree about the bilingual advantage?",
+"o": [
+"Bilinguals have very different experiences.",
+"The tests are too easy.",
+"Nobody speaks two languages.",
+"The studies are too long."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What was the students’ first language?",
+"o": [
+"English",
+"Mandarin",
+"Russian",
+"Spanish"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What did students with better English do well?",
+"o": [
+"press keys very slowly",
+"ignore distractions and notice changes",
+"play video games",
+"remember long lists"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What surprised the writers?",
+"o": [
+"Students who used English more were a little slower in one task.",
+"Music had no effect.",
+"Older students were faster.",
+"Nobody finished the tasks."
+],
+"a": 0
+}
+]
+},
+{
+"id": "10.1p",
+"type": "grammar",
+"title": "10.1 Exam practice: PET Reading Part 5: learning Spanish online",
+"rule": "<p>Last summer I decided to learn Spanish, because my family was (1) ______ to Spain for a holiday. I downloaded an app and practised for ten minutes every day. At first it was easy, but after a month I wanted to (2) ______ up, because the grammar was getting difficult. Then my teacher (3) ______ that I should watch cartoons in Spanish with subtitles. That really helped! In Spain I was able to (4) ______ food in a restaurant and ask for directions. One shop owner even asked me if I had lived there before! I was so (5) ______ that I’ve decided to carry (6) ______ learning this year.</p><p>Choose the word that fits each gap.</p>",
+"ex": [
+{
+"t": "mc",
+"q": "Gap 1",
+"o": [
+"going",
+"visiting",
+"leaving",
+"staying"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Gap 2",
+"o": [
+"give",
+"take",
+"make",
+"put"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Gap 3",
+"o": [
+"suggested",
+"told",
+"asked",
+"offered"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Gap 4",
+"o": [
+"order",
+"call",
+"tell",
+"pay"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Gap 5",
+"o": [
+"pleased",
+"surprising",
+"boring",
+"worried"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Gap 6",
+"o": [
+"on",
+"out",
+"up",
+"off"
+],
+"a": 0
+}
+]
+},
+{
+"id": "10.2v",
+"type": "vocab",
+"title": "10.2 Key words",
+"words": [
+{
+"w": "polyglot",
+"p": "noun",
+"d": "a person who knows many languages",
+"e": "My aunt is a polyglot: she speaks six languages.",
+"ru": "полиглот"
+},
+{
+"w": "tune into",
+"p": "phrasal verb",
+"d": "to listen to something and pay attention to it",
+"e": "Babies tune into the voices around them.",
+"ru": "настраиваться на"
+},
+{
+"w": "juggle",
+"p": "verb",
+"d": "to do several things at the same time",
+"e": "She juggles school, sport and music.",
+"ru": "жонглировать, совмещать"
+},
+{
+"w": "brain workout",
+"p": "noun",
+"d": "exercise for your brain",
+"e": "A crossword is a good brain workout.",
+"ru": "тренировка для мозга"
+},
+{
+"w": "pick up",
+"p": "phrasal verb",
+"d": "to learn something by practice, not lessons",
+"e": "I picked up some Turkish on holiday.",
+"ru": "нахвататься, освоить"
+},
+{
+"w": "soldier on",
+"p": "phrasal verb",
+"d": "to continue although something is difficult",
+"e": "The grammar was hard, but I soldiered on.",
+"ru": "не сдаваться"
+},
+{
+"w": "immerse yourself",
+"p": "phrase",
+"d": "to put yourself completely into something",
+"e": "Immerse yourself in the language: watch films, read, talk.",
+"ru": "погрузиться"
+},
+{
+"w": "mother tongue",
+"p": "noun",
+"d": "the first language you learned as a child",
+"e": "Her mother tongue is Portuguese.",
+"ru": "родной язык"
+}
+]
+},
+{
+"id": "10.2l",
+"type": "video",
+"title": "10.2 Podcast: Learning multiple languages",
+"yt": "9ifQ3xRz4hM",
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
+"intro": "BBC Learning English · 6 Minute English · 7 min. Listen once for the main idea, then again for the questions.",
+"ex": [
+{
+"t": "mc",
+"q": "Which country has the most official languages recognised by the government?",
+"o": [
+"Zimbabwe",
+"Switzerland",
+"Bolivia"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "When did Neil find learning languages easier?",
+"o": [
+"at primary school",
+"when he worked abroad",
+"at university"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "According to Frederique Liegeois, what do children who learn several languages have to do?",
+"o": [
+"focus on one and ignore the others",
+"speak them all at once",
+"forget their first language"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What does she say about bilingual adults with dementia?",
+"o": [
+"Their symptoms seem to start later.",
+"They forget both languages.",
+"They have no symptoms."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "How many languages does Victoria Uwonkunda speak?",
+"o": [
+"three",
+"five",
+"eight"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What is Victoria’s advice?",
+"o": [
+"Use an app every day.",
+"Go to a market or street where people speak the language.",
+"Learn grammar first."
+],
+"a": 1
+}
+]
+},
+{
+"id": "10.2g",
+"type": "grammar",
+"title": "10.2 Grammar: Present perfect continuous: for and since",
+"rule": "<p><b>form:</b> I have been learning English for five years., She has been living in Norway since she was a teenager., How long have you been studying Japanese? — <i>have / has + been + -ing</i></p><p><b>for + a period:</b> for ten minutes, for three years, for a long time — <i>How long?</i></p><p><b>since + a starting point:</b> since 2020, since Monday, since I was seven — <i>From when?</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "I ___ (learn) English for six years.",
+"a": [
+"have been learning",
+"’ve been learning"
+]
+},
+{
+"t": "gap",
+"q": "She ___ (play) the piano since she was five.",
+"a": [
+"has been playing",
+"’s been playing"
+]
+},
+{
+"t": "gap",
+"q": "We’ve been waiting for the bus ___ twenty minutes.",
+"a": [
+"for"
+]
+},
+{
+"t": "gap",
+"q": "They’ve been living in Toronto ___ 2022.",
+"a": [
+"since"
+]
+},
+{
+"t": "gap",
+"q": "How long have you ___ (study) Spanish?",
+"a": [
+"been studying"
+]
+},
+{
+"t": "gap",
+"q": "My brother ___ (watch) cartoons in English all morning.",
+"a": [
+"has been watching",
+"’s been watching"
+]
+},
+{
+"t": "gap",
+"q": "It’s been raining ___ Monday.",
+"a": [
+"since"
+]
+},
+{
+"t": "gap",
+"q": "I’ve been reading this book ___ two weeks.",
+"a": [
+"for"
+]
+}
+]
+},
+{
+"id": "10.3v",
+"type": "vocab",
+"title": "10.3 Key words",
+"words": [
+{
+"w": "monolingual",
+"p": "adjective",
+"d": "speaking only one language",
+"e": "My grandfather is monolingual: he only speaks Russian.",
+"ru": "одноязычный"
+},
+{
+"w": "acquire",
+"p": "verb",
+"d": "to learn or get a skill, often slowly",
+"e": "Children acquire language by listening.",
+"ru": "усваивать"
+},
+{
+"w": "accent",
+"p": "noun",
+"d": "the way people from a place pronounce words",
+"e": "She speaks English with a Scottish accent.",
+"ru": "акцент"
+},
+{
+"w": "pronunciation",
+"p": "noun",
+"d": "the way you say a word",
+"e": "English pronunciation can be tricky.",
+"ru": "произношение"
+},
+{
+"w": "handicap",
+"p": "noun",
+"d": "something that makes it harder to do things",
+"e": "Experts once saw bilingualism as a handicap.",
+"ru": "помеха, недостаток"
+},
+{
+"w": "delay",
+"p": "verb",
+"d": "to make something happen later",
+"e": "Exercise can delay some illnesses.",
+"ru": "откладывать, задерживать"
+},
+{
+"w": "flawed",
+"p": "adjective",
+"d": "having mistakes, so not completely right",
+"e": "The old studies were flawed.",
+"ru": "ошибочный"
+},
+{
+"w": "holistic",
+"p": "adjective",
+"d": "seeing the whole thing, not just parts",
+"e": "Children may get a holistic grasp of a language.",
+"ru": "целостный"
+}
+]
+},
+{
+"id": "10.3w",
+"type": "video",
+"title": "10.3 Video: The benefits of a bilingual brain",
+"yt": "MMmOLN5zBLY",
+"intro": "TED-Ed · Mia Nacamulli · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ex": [
+{
+"t": "tf",
+"q": "Most people in the world speak more than one language.",
+"a": true,
+"why": "Fact: bilinguals are the majority"
+},
+{
+"t": "tf",
+"q": "You can only become fully proficient if you have no accent.",
+"a": false,
+"why": "Myth: accent doesn’t decide proficiency"
+},
+{
+"t": "tf",
+"q": "Being bilingual can delay diseases like dementia by up to five years.",
+"a": true,
+"why": "Fact: the video says so"
+},
+{
+"t": "tf",
+"q": "Experts have always agreed that two languages are good for children.",
+"a": false,
+"why": "Myth: before the 1960s they called it a handicap"
+},
+{
+"t": "mc",
+"q": "Which side of the brain is more active in emotional and social processes?",
+"o": [
+"the left",
+"the right",
+"neither"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "According to the critical period idea, why do children learn languages more easily?",
+"o": [
+"They have more free time.",
+"Their brains can use both hemispheres for language.",
+"They are less shy."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "People who learned a language as adults tend to solve problems in it…",
+"o": [
+"more emotionally.",
+"more rationally.",
+"more slowly."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which visible difference can bilingual brains have?",
+"o": [
+"higher density of grey matter",
+"a bigger skull",
+"fewer neurons"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What does the video say at the end?",
+"o": [
+"It’s never too late to learn a language.",
+"Adults can’t learn languages.",
+"Bilinguals are always smarter."
+],
+"a": 0
+}
+]
+},
+{
+"id": "10.3g",
+"type": "grammar",
+"title": "10.3 Grammar: Linking ideas that contrast",
+"rule": "<p><b>although / while + clause:</b> Although she started late, she became fluent., While some experts agree, others don’t. — <i>Inside one sentence.</i></p><p><b>however + new sentence:</b> Bilinguals can be slower in some tests. However, their brains work harder. — <i>Start a new sentence. Use a comma.</i></p><p><b>despite + noun / -ing:</b> Despite her accent, she is completely fluent., Despite starting late, he passed PET. — <i>Not despite + subject + verb.</i></p>",
+"ex": [
+{
+"t": "mc",
+"q": "Choose the correct sentence.",
+"o": [
+"Although she was tired, she finished her homework.|Despite being tired, she finished her homework.",
+"Despite she was tired, she finished her homework."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Choose the correct sentence.",
+"o": [
+"Although it was hard, but I didn’t give up.",
+"Although it was hard, I didn’t give up."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Choose the correct sentence.",
+"o": [
+"I love Spanish. However, the grammar is difficult.",
+"I love Spanish. Although, the grammar is difficult."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Choose the correct sentence.",
+"o": [
+"Despite of the rain, we played football.",
+"Despite the rain, we played football."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Choose the correct sentence.",
+"o": [
+"Although he has an accent, everyone understands him.",
+"However he has an accent, everyone understands him."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Choose the correct sentence.",
+"o": [
+"She is fluent although she has started last year.",
+"She is fluent although she started last year."
+],
+"a": 1
+}
+]
+},
+{
+"id": "s",
+"type": "speaking",
+"title": "Speaking: PET Parts 1, 3 and 4",
+"ex": []
+},
+{
+"id": "c",
+"type": "check",
+"title": "Unit check",
+"ex": [
+{
+"t": "mc",
+"q": "Which word or phrase means: “able to speak two languages very well”?",
+"o": [
+"juggle",
+"delay",
+"bilingual"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “able to speak a language easily and well”?",
+"o": [
+"fluent",
+"benefit",
+"pick up"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to change from one thing to another”?",
+"o": [
+"pronunciation",
+"switch",
+"juggle"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a list of questions people answer to give information”?",
+"o": [
+"questionnaire",
+"pronunciation",
+"acquire"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a person who knows many languages”?",
+"o": [
+"pronunciation",
+"polyglot",
+"holistic"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to do several things at the same time”?",
+"o": [
+"juggle",
+"polyglot",
+"fluent"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to learn something by practice, not lessons”?",
+"o": [
+"proficiency",
+"pick up",
+"flawed"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to put yourself completely into something”?",
+"o": [
+"distraction",
+"polyglot",
+"immerse yourself"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “speaking only one language”?",
+"o": [
+"brain workout",
+"monolingual",
+"questionnaire"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “the way people from a place pronounce words”?",
+"o": [
+"monolingual",
+"accent",
+"handicap"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “something that makes it harder to do things”?",
+"o": [
+"flawed",
+"switch",
+"handicap"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “having mistakes, so not completely right”?",
+"o": [
+"tune into",
+"monolingual",
+"flawed"
+],
+"a": 2
+}
+]
+}
+]
+},
+{
+"id": "u11",
+"title": "Wear it well",
+"topic": "Lessons 11.1–11.3",
+"talk": [
+"Would you wear second-hand clothes? Why or why not?",
+"How can you make your clothes last longer?",
+"What would you do if you couldn’t buy new clothes for a year?",
+"If you had a fashion company, what would you make?",
+"Have you ever had clothes or shoes repaired? What happened?",
+"Is it better to repair clothes or buy new ones? Why?"
+],
+"lessons": [
+{
+"id": "11.1v",
+"type": "vocab",
+"title": "11.1 Key words",
+"words": [
+{
+"w": "fibre",
+"p": "noun",
+"d": "a very thin thread, like the ones in cloth",
+"e": "Cotton is a natural fibre.",
+"ru": "волокно"
+},
+{
+"w": "fluff",
+"p": "noun",
+"d": "small soft bits that come off cloth",
+"e": "There’s fluff all over my black jumper.",
+"ru": "катышки, пух"
+},
+{
+"w": "pollution",
+"p": "noun",
+"d": "dirty or harmful things in the air, water or land",
+"e": "Plastic pollution is a big problem for the oceans.",
+"ru": "загрязнение"
+},
+{
+"w": "wildlife",
+"p": "noun",
+"d": "animals, birds and plants that live in nature",
+"e": "The river is full of wildlife.",
+"ru": "дикая природа"
+},
+{
+"w": "second-hand",
+"p": "adjective",
+"d": "not new; owned by someone before",
+"e": "I bought a second-hand bike.",
+"ru": "подержанный, б/у"
+},
+{
+"w": "sample",
+"p": "noun",
+"d": "a small amount of something that is tested",
+"e": "Scientists took water samples from the river.",
+"ru": "проба, образец"
+},
+{
+"w": "digest",
+"p": "verb",
+"d": "to break down food in your stomach",
+"e": "Fish can’t digest plastic.",
+"ru": "переваривать"
+},
+{
+"w": "last",
+"p": "verb",
+"d": "to stay in good condition for a long time",
+"e": "Good shoes can last for years.",
+"ru": "служить долго"
+}
+]
+},
+{
+"id": "11.1r",
+"type": "reading",
+"title": "11.1 Reading: Fluffy rivers",
+"text": "Rivers are like nature’s highways. They carry water, and pollution, from towns and farms to the sea. One kind of pollution is microplastics: pieces of plastic smaller than 5 millimetres. Small animals can eat them, and the plastic can block their stomachs. Many microplastics are tiny fibres of polyester and nylon from our clothes.\n\nOur clothes are made of thousands of fibres, and they lose some all the time. You have probably seen little balls of fluff on a jumper. Some fibres float through the air and land in rivers, or on roads and fields, and the rain washes them in. In some parts of the world, people wash their clothes in rivers and lakes, so the fibres go straight into the water.\n\nWashing machines are another big source. One wash can release thousands of fibres. Water treatment plants catch many of them, but not all. Some end up in sludge, which is often spread on fields, and from there they can wash back into rivers. Clothes factories also produce a lot of dirty water.\n\nTo find out how many fibres there were, the scientists took samples 13 times in one year from 10 places on three rivers in England. They found fibres everywhere, even near the start of the rivers. But there was a surprise: 89% of the fibres were not plastic. Most were wool and cotton. In some places, hundreds of millions of fibres might flow down the river every day.\n\nWhy does it matter? Fibres stay in nature for a long time. Tiny animals and fish eat them but can’t digest them, and when bigger animals eat those animals, the fibres move up the food chain. Some fibres also carry harmful dyes. The good news is that this is a problem we can reduce: buy fewer clothes, buy second-hand, and look after the clothes you have so they last longer.\n\nAdapted by IF Academy from “Fluffy Rivers: How Our Clothes Can Harm Rivers and The Oceans” by T. Stanton, M. Johnson, R. L. Gomes, P. Nathanail, W. Macnaughtan and P. Kay, Frontiers for Young Minds, 2022 (CC BY 4.0).",
+"ex": [
+{
+"t": "tf",
+"q": "Microplastics are pieces of plastic smaller than 5 millimetres.",
+"a": true,
+"why": "Fact: the article says so"
+},
+{
+"t": "tf",
+"q": "Clothes only lose fibres in the washing machine.",
+"a": false,
+"why": "Myth: they also lose them when we wear them"
+},
+{
+"t": "tf",
+"q": "Most fibres the scientists found in the rivers were plastic.",
+"a": false,
+"why": "Myth: 89% were natural, mainly wool and cotton"
+},
+{
+"t": "tf",
+"q": "Buying second-hand clothes can help.",
+"a": true,
+"why": "Fact: so can buying less and caring for clothes"
+},
+{
+"t": "mc",
+"q": "Why does the writer call rivers “nature’s highways”?",
+"o": [
+"They are very long.",
+"They carry things from the land to the sea.",
+"Cars drive next to them.",
+"They are fast."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How can fibres reach a river from a road?",
+"o": [
+"Rain washes them in.",
+"Birds carry them.",
+"People throw them.",
+"They can’t."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What happens to some fibres in water treatment plants?",
+"o": [
+"They become clean water.",
+"They end up in sludge.",
+"They disappear.",
+"They are sold."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What surprised the scientists?",
+"o": [
+"There were no fibres at all.",
+"Most fibres were natural, not plastic.",
+"All the fibres were blue.",
+"The rivers were very clean."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What is the writer’s main message at the end?",
+"o": [
+"Stop wearing clothes.",
+"Only buy plastic clothes.",
+"We can all reduce the problem.",
+"Rivers can’t be saved."
+],
+"a": 2
+}
+]
+},
+{
+"id": "11.1o",
+"type": "grammar",
+"title": "11.1 Exam practice: PET Reading Part 6: the school swap shop",
+"rule": "<p>Last month our class organised a clothes swap at school. The idea was simple: you bring clothes you don’t wear any (1) ______, and you take home something “new” for free. At first we were worried that nobody (2) ______ come. But on the day, more than 80 students and teachers brought bags of clothes! I gave away two jumpers that were too small for (3) ______ and a pair of jeans I had never worn. In return, I found a great jacket that looked (4) ______ new. Everything that was left (5) ______ the end went to a local charity shop. Our teacher was so pleased that she wants (6) ______ make it a regular event.</p><p>Write one word in each gap.</p>",
+"ex": [
+{
+"t": "gap",
+"q": "Gap 1: ___",
+"a": [
+"more",
+"longer"
+]
+},
+{
+"t": "gap",
+"q": "Gap 2: ___",
+"a": [
+"would"
+]
+},
+{
+"t": "gap",
+"q": "Gap 3: ___",
+"a": [
+"me"
+]
+},
+{
+"t": "gap",
+"q": "Gap 4: ___",
+"a": [
+"almost",
+"nearly",
+"brand"
+]
+},
+{
+"t": "gap",
+"q": "Gap 5: ___",
+"a": [
+"at"
+]
+},
+{
+"t": "gap",
+"q": "Gap 6: ___",
+"a": [
+"to"
+]
+}
+]
+},
+{
+"id": "11.2v",
+"type": "vocab",
+"title": "11.2 Key words",
+"words": [
+{
+"w": "fast fashion",
+"p": "noun",
+"d": "cheap, trendy clothes that people buy, wear a few times and throw away",
+"e": "Fast fashion is bad for the planet.",
+"ru": "быстрая мода"
+},
+{
+"w": "landfill",
+"p": "noun",
+"d": "a place where rubbish is buried in the ground",
+"e": "Millions of clothes end up in landfill.",
+"ru": "свалка"
+},
+{
+"w": "outsource",
+"p": "verb",
+"d": "to send work to another company or country, often to save money",
+"e": "The company outsources its sewing to factories abroad.",
+"ru": "передавать на аутсорсинг"
+},
+{
+"w": "undercut",
+"p": "verb",
+"d": "to sell something more cheaply than a competitor",
+"e": "The new shop undercuts all the others.",
+"ru": "сбивать цену"
+},
+{
+"w": "stem from",
+"p": "phrasal verb",
+"d": "to be caused by",
+"e": "His stress stems from too much homework.",
+"ru": "происходить из-за"
+},
+{
+"w": "illogical",
+"p": "adjective",
+"d": "not sensible or reasonable",
+"e": "It’s illogical to buy clothes you never wear.",
+"ru": "нелогичный"
+},
+{
+"w": "backlash",
+"p": "noun",
+"d": "a strong negative reaction against something",
+"e": "There’s a backlash against fast fashion.",
+"ru": "ответная реакция, протест"
+},
+{
+"w": "pledge",
+"p": "verb",
+"d": "to promise publicly to do something",
+"e": "She pledged to buy no new clothes for a year.",
+"ru": "давать обещание"
+}
+]
+},
+{
+"id": "11.2l",
+"type": "video",
+"title": "11.2 Podcast: Could you give up fast fashion?",
+"yt": "3-icphihD6Y",
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
+"intro": "BBC Learning English · 6 Minute English · 6 min. Listen once for the main idea, then again for the questions.",
+"ex": [
+{
+"t": "mc",
+"q": "How many items of clothing were sent to landfill in the UK in 2017?",
+"o": [
+"23 million",
+"234 million",
+"2.3 billion"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How long ago did Neil buy the shirt he is wearing?",
+"o": [
+"seven months ago",
+"seven years ago",
+"last week"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Why are clothes cheap in the UK, according to the podcast?",
+"o": [
+"They are made in developing countries.",
+"They are made by robots.",
+"The government pays for them."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What does Lauren Bravo mean by “chasing the cheapest needle”?",
+"o": [
+"looking for the best sewing machine",
+"companies always looking for the cheapest place to make clothes",
+"buying clothes in sales"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Where does the pressure not to wear the same outfit twice come from?",
+"o": [
+"parents",
+"social media like Instagram",
+"teachers"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What are some people now promising to do?",
+"o": [
+"buy only designer clothes",
+"buy second-hand clothes and mend old ones",
+"stop washing clothes"
+],
+"a": 1
+}
+]
+},
+{
+"id": "11.2g",
+"type": "grammar",
+"title": "11.2 Grammar: The second conditional",
+"rule": "<p><b>form:</b> If + past simple, would + verb, If I had more money, I would buy better clothes., I would buy better clothes if I had more money. — <i>No comma when if is in the middle.</i></p><p><b>questions:</b> What would you do if you couldn’t buy new clothes for a year?, Would you wear second-hand jeans? — <i></i></p><p><b>If I were you…:</b> If I were you, I’d mend that jacket., If she were here, she’d agree. — <i>Use were for all persons, especially in advice.</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "If I ___ (have) a sewing machine, I would make my own clothes.",
+"a": [
+"had"
+]
+},
+{
+"t": "gap",
+"q": "If clothes were more expensive, people ___ (buy) fewer.",
+"a": [
+"would buy",
+"’d buy"
+]
+},
+{
+"t": "gap",
+"q": "I ___ (not / wear) that jacket if I were you.",
+"a": [
+"wouldn’t wear",
+"would not wear"
+]
+},
+{
+"t": "gap",
+"q": "If you ___ (can) design one item of clothing, what would it be?",
+"a": [
+"could"
+]
+},
+{
+"t": "gap",
+"q": "If you found 100 euros in a second-hand coat, what ___ you do?",
+"a": [
+"would"
+]
+},
+{
+"t": "gap",
+"q": "If I ___ (be) you, I’d give those old trainers to charity.",
+"a": [
+"were"
+]
+},
+{
+"t": "gap",
+"q": "We would save a lot of water if we ___ (not / wash) clothes so often.",
+"a": [
+"didn’t wash",
+"did not wash"
+]
+},
+{
+"t": "gap",
+"q": "If there ___ (be) no social media, would people buy fewer clothes?",
+"a": [
+"were",
+"was"
+]
+}
+]
+},
+{
+"id": "11.3v",
+"type": "vocab",
+"title": "11.3 Key words",
+"words": [
+{
+"w": "cotton",
+"p": "noun",
+"d": "a plant whose soft white fibres are used to make cloth",
+"e": "This T-shirt is 100% cotton.",
+"ru": "хлопок"
+},
+{
+"w": "pesticide",
+"p": "noun",
+"d": "a chemical used to kill insects that damage plants",
+"e": "Farmers spray pesticides on the fields.",
+"ru": "пестицид"
+},
+{
+"w": "organic",
+"p": "adjective",
+"d": "grown without artificial chemicals",
+"e": "Organic cotton is better for the soil.",
+"ru": "органический"
+},
+{
+"w": "dye",
+"p": "noun / verb",
+"d": "a substance that changes the colour of cloth; to colour cloth",
+"e": "They dyed the fabric bright blue.",
+"ru": "краска; красить"
+},
+{
+"w": "factory",
+"p": "noun",
+"d": "a building where things are made in large numbers",
+"e": "The jeans were sewn in a factory.",
+"ru": "фабрика"
+},
+{
+"w": "export",
+"p": "verb",
+"d": "to sell goods to another country",
+"e": "Bangladesh exports millions of T-shirts.",
+"ru": "экспортировать"
+},
+{
+"w": "carbon footprint",
+"p": "noun",
+"d": "how much CO₂ something produces",
+"e": "Flying has a big carbon footprint.",
+"ru": "углеродный след"
+},
+{
+"w": "rag",
+"p": "noun",
+"d": "an old piece of cloth used for cleaning",
+"e": "I use my old T-shirts as rags.",
+"ru": "тряпка"
+}
+]
+},
+{
+"id": "11.3w",
+"type": "video",
+"title": "11.3 Video: The life cycle of a t-shirt",
+"yt": "BiSYoeqb_VY",
+"intro": "TED-Ed · Angel Chang · YouTube · 6 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ex": [
+{
+"t": "tf",
+"q": "About two billion T-shirts are sold every year.",
+"a": true,
+"why": "Fact: one of the most common clothes in the world"
+},
+{
+"t": "tf",
+"q": "Machines do all the sewing of T-shirts.",
+"a": false,
+"why": "Myth: people sew them; machines can’t do this work"
+},
+{
+"t": "tf",
+"q": "A dryer uses more energy than a washing machine.",
+"a": true,
+"why": "Fact: five to six times more"
+},
+{
+"t": "tf",
+"q": "Most of the cotton in the world is organic.",
+"a": false,
+"why": "Myth: less than 1% is organic"
+},
+{
+"t": "mc",
+"q": "Which crop uses more pesticides than any other?",
+"o": [
+"cotton",
+"rice",
+"wheat"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which country is now the world’s biggest exporter of cotton T-shirts?",
+"o": [
+"China",
+"Bangladesh",
+"India"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Why does cotton have a big carbon footprint?",
+"o": [
+"T-shirts travel by ship, train and truck.",
+"Cotton burns easily.",
+"Shops use too much light."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "According to the video, fashion is the second biggest polluter after…",
+"o": [
+"oil",
+"cars",
+"plastic"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which is NOT one of the video’s ideas for us?",
+"o": [
+"shop second-hand",
+"dry clothes on a line",
+"buy a new T-shirt every week"
+],
+"a": 2
+}
+]
+},
+{
+"id": "11.3g",
+"type": "grammar",
+"title": "11.3 Grammar: have / get something done",
+"rule": "<p><b>have something done:</b> I had my jeans repaired., She’s having her dress shortened. — <i>A bit more formal.</i></p><p><b>get something done:</b> I got my jacket cleaned., We need to get the zip fixed. — <i>More common when we speak.</i></p><p><b>compare:</b> I repaired my jeans. = I did it myself., I had my jeans repaired. = Someone did it for me. — <i></i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "My trainers had a hole, so I had them ___ (repair).",
+"a": [
+"repaired"
+]
+},
+{
+"t": "gap",
+"q": "She doesn’t cut her own hair. She ___ it cut every month.",
+"a": [
+"has",
+"gets"
+]
+},
+{
+"t": "gap",
+"q": "We had our coats ___ (clean) before winter last year.",
+"a": [
+"cleaned"
+]
+},
+{
+"t": "gap",
+"q": "I’m going to ___ my old jacket made into a bag.",
+"a": [
+"have",
+"get"
+]
+},
+{
+"t": "gap",
+"q": "Where did you get your T-shirt ___ (print)?",
+"a": [
+"printed"
+]
+},
+{
+"t": "gap",
+"q": "He’s ___ his jeans shortened at the moment.",
+"a": [
+"having",
+"getting"
+]
+}
+]
+},
+{
+"id": "s",
+"type": "speaking",
+"title": "Speaking: PET Parts 1, 3 and 4",
+"ex": []
+},
+{
+"id": "c",
+"type": "check",
+"title": "Unit check",
+"ex": [
+{
+"t": "mc",
+"q": "Which word or phrase means: “a very thin thread, like the ones in cloth”?",
+"o": [
+"fibre",
+"pollution",
+"dye"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “dirty or harmful things in the air, water or land”?",
+"o": [
+"rag",
+"pollution",
+"organic"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “not new; owned by someone before”?",
+"o": [
+"organic",
+"undercut",
+"second-hand"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to break down food in your stomach”?",
+"o": [
+"export",
+"digest",
+"landfill"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “cheap, trendy clothes that people buy, wear a few times and throw away”?",
+"o": [
+"fast fashion",
+"cotton",
+"digest"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to send work to another company or country, often to save money”?",
+"o": [
+"outsource",
+"illogical",
+"landfill"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to be caused by”?",
+"o": [
+"fluff",
+"fast fashion",
+"stem from"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a strong negative reaction against something”?",
+"o": [
+"sample",
+"backlash",
+"last"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a plant whose soft white fibres are used to make cloth”?",
+"o": [
+"landfill",
+"cotton",
+"undercut"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “grown without artificial chemicals”?",
+"o": [
+"stem from",
+"organic",
+"fast fashion"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a building where things are made in large numbers”?",
+"o": [
+"rag",
+"factory",
+"undercut"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “how much CO₂ something produces”?",
+"o": [
+"carbon footprint",
+"fluff",
+"digest"
+],
+"a": 0
+}
+]
+}
+]
+},
+{
+"id": "u12",
+"title": "Tomorrow’s world",
+"topic": "Lessons 12.1–12.3",
+"talk": [
+"Should students be allowed to use AI for homework? When?",
+"Can AI be a good teacher? What can’t it do?",
+"Will every home have a robot in 2050?",
+"Will students still go to school, or learn at home with AI?",
+"Part 3 · Which robot should the school buy? Talk about: a cleaning robot, a library robot, a language-practice robot, a canteen robot, a security robot, a robot sports coach."
+],
+"lessons": [
+{
+"id": "12.1v",
+"type": "vocab",
+"title": "12.1 Key words",
+"words": [
+{
+"w": "artificial intelligence (AI)",
+"p": "noun",
+"d": "computer systems that can do things that usually need human intelligence",
+"e": "AI can translate a text in seconds.",
+"ru": "искусственный интеллект"
+},
+{
+"w": "algorithm",
+"p": "noun",
+"d": "a set of step-by-step instructions to solve a problem",
+"e": "The app uses an algorithm to choose your next video.",
+"ru": "алгоритм"
+},
+{
+"w": "data",
+"p": "noun",
+"d": "facts and information, especially stored on a computer",
+"e": "The program was trained on a lot of data.",
+"ru": "данные"
+},
+{
+"w": "pattern",
+"p": "noun",
+"d": "something that happens again and again in the same way",
+"e": "Can you see the pattern in these numbers?",
+"ru": "закономерность"
+},
+{
+"w": "network",
+"p": "noun",
+"d": "a system of connected parts",
+"e": "A neural network copies how brain cells connect.",
+"ru": "сеть"
+},
+{
+"w": "accurate",
+"p": "adjective",
+"d": "correct and exact, without mistakes",
+"e": "The forecast was very accurate.",
+"ru": "точный"
+},
+{
+"w": "partner",
+"p": "noun",
+"d": "someone who works with you to do something",
+"e": "AI should be a partner, not a replacement.",
+"ru": "партнёр"
+},
+{
+"w": "replace",
+"p": "verb",
+"d": "to take the place of something or someone",
+"e": "Will robots replace teachers?",
+"ru": "заменять"
+}
+]
+},
+{
+"id": "12.1r",
+"type": "reading",
+"title": "12.1 Reading: Learning machines",
+"text": "Computation means taking information in and giving an answer out. Computers do it with electricity on silicon chips, but your body does it all the time too. Your cells sense chemicals and react to them, and your eyes turn light into electrical signals for the brain. Brains and computers work differently in the details, but they follow similar basic rules.\n\nOne of the most powerful kinds of computation is learning. When you learn a name, a song or a new skill, the connections between your brain cells change: some get stronger and some get weaker. Scientists can write the rules for these changes as an algorithm, a list of steps, like a recipe.\n\nThe idea of building “neural networks” that copy the brain is more than 80 years old. In the 1980s, the writer and his colleagues built some of the first learning machines. Two other pioneers, John Hopfield and Geoffrey Hinton, won the Nobel Prize in Physics in 2024. Hopfield’s network could complete a pattern: give it “N _ U R _ N” and it answers “NEURON”.\n\nToday’s networks learn from thousands of examples. To recognise handwritten numbers, a network sees many labelled examples and changes the strength of its connections each time it makes a mistake, until it is usually right. Popular chatbots are built on the same idea, only much bigger.\n\nThe writer sees AI as a partner, not a replacement. In one review of studies about skin cancer, doctors alone and AI alone were each right 92% of the time, but doctors who used AI were right 98% of the time. And because scientists can watch everything inside an AI, studying it may even help us understand our own brains.\n\nAdapted by IF Academy from “The Power of Learning: From Brainpower to Artificial Intelligence” by T. Sejnowski, Frontiers for Young Minds, 2026 (CC BY).",
+"ex": [
+{
+"t": "tf",
+"q": "The idea of artificial neural networks is from the 1940s.",
+"a": true,
+"why": "Fact: it is more than 80 years old"
+},
+{
+"t": "tf",
+"q": "When we learn, the connections between our brain cells change.",
+"a": true,
+"why": "Fact: they get stronger or weaker"
+},
+{
+"t": "tf",
+"q": "AI is always more accurate than doctors.",
+"a": false,
+"why": "Myth: doctors working with AI did best"
+},
+{
+"t": "tf",
+"q": "Scientists can see everything that happens inside an AI.",
+"a": true,
+"why": "Fact: the writer says AI is easier to observe than a brain"
+},
+{
+"t": "mc",
+"q": "What does the writer say about brains and computers?",
+"o": [
+"They work in exactly the same way.",
+"They follow similar basic rules.",
+"They have nothing in common.",
+"Computers are cleverer."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What happens in your brain when you learn?",
+"o": [
+"New brain cells appear every second.",
+"Connections between cells change.",
+"Electricity stops.",
+"Cells become chips."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What could Hopfield’s network do?",
+"o": [
+"play chess",
+"complete a pattern",
+"drive a car",
+"write a song"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How does a network learn to recognise numbers?",
+"o": [
+"Someone writes every rule.",
+"It sees many examples and learns from its mistakes.",
+"It copies a book.",
+"It asks a teacher."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What do the skin cancer studies show?",
+"o": [
+"AI should replace doctors.",
+"Doctors and AI together did best.",
+"Doctors are always right.",
+"AI made more mistakes."
+],
+"a": 1
+}
+]
+},
+{
+"id": "12.1q",
+"type": "grammar",
+"title": "12.1 Exam practice: PET Reading Part 4: our robot project",
+"rule": "<p>This year our technology club entered a national robot competition. The task was to build a robot that could sort rubbish for recycling. (1) ______ First we built the body, with a camera at the front and a small arm. Then came the hard part: teaching it. We took hundreds of photos of bottles, cans and paper. (2) ______ At first the robot made lots of mistakes and put a paper cup with the cans! (3) ______ After two weeks it was right almost every time. On the day of the competition, we were very nervous. (4) ______ We didn’t win, but we came third out of twenty teams. (5) ______ Next year we want to build a robot that can water the school plants.</p><p><b>A</b> None of us had built a robot before, so we had a lot to learn.</p><p><b>B</b> Then we gave them all labels so the robot could learn from them.</p><p><b>C</b> But every mistake helped it learn, and it slowly got better.</p><p><b>D</b> Robots are used in many car factories today.</p><p><b>E</b> Our robot dropped a can, but then it sorted everything else perfectly.</p><p><b>F</b> The judges said our idea was the most useful in the competition.</p><p><b>G</b> My sister prefers art to technology.</p><p><b>H</b> The bus to the competition was very comfortable.</p>",
+"ex": [
+{
+"t": "mc",
+"q": "Which sentence fits gap 1?",
+"o": [
+"A None of us had built a robot before, so we had a lot to learn.",
+"B Then we gave them all labels so the robot could learn from them.",
+"C But every mistake helped it learn, and it slowly got better.",
+"D Robots are used in many car factories today.",
+"E Our robot dropped a can, but then it sorted everything else perfectly.",
+"F The judges said our idea was the most useful in the competition.",
+"G My sister prefers art to technology.",
+"H The bus to the competition was very comfortable."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which sentence fits gap 2?",
+"o": [
+"A None of us had built a robot before, so we had a lot to learn.",
+"B Then we gave them all labels so the robot could learn from them.",
+"C But every mistake helped it learn, and it slowly got better.",
+"D Robots are used in many car factories today.",
+"E Our robot dropped a can, but then it sorted everything else perfectly.",
+"F The judges said our idea was the most useful in the competition.",
+"G My sister prefers art to technology.",
+"H The bus to the competition was very comfortable."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which sentence fits gap 3?",
+"o": [
+"A None of us had built a robot before, so we had a lot to learn.",
+"B Then we gave them all labels so the robot could learn from them.",
+"C But every mistake helped it learn, and it slowly got better.",
+"D Robots are used in many car factories today.",
+"E Our robot dropped a can, but then it sorted everything else perfectly.",
+"F The judges said our idea was the most useful in the competition.",
+"G My sister prefers art to technology.",
+"H The bus to the competition was very comfortable."
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which sentence fits gap 4?",
+"o": [
+"A None of us had built a robot before, so we had a lot to learn.",
+"B Then we gave them all labels so the robot could learn from them.",
+"C But every mistake helped it learn, and it slowly got better.",
+"D Robots are used in many car factories today.",
+"E Our robot dropped a can, but then it sorted everything else perfectly.",
+"F The judges said our idea was the most useful in the competition.",
+"G My sister prefers art to technology.",
+"H The bus to the competition was very comfortable."
+],
+"a": 4
+},
+{
+"t": "mc",
+"q": "Which sentence fits gap 5?",
+"o": [
+"A None of us had built a robot before, so we had a lot to learn.",
+"B Then we gave them all labels so the robot could learn from them.",
+"C But every mistake helped it learn, and it slowly got better.",
+"D Robots are used in many car factories today.",
+"E Our robot dropped a can, but then it sorted everything else perfectly.",
+"F The judges said our idea was the most useful in the competition.",
+"G My sister prefers art to technology.",
+"H The bus to the competition was very comfortable."
+],
+"a": 5
+}
+]
+},
+{
+"id": "12.2v",
+"type": "vocab",
+"title": "12.2 Key words",
+"words": [
+{
+"w": "companion",
+"p": "noun",
+"d": "someone you spend time with and who keeps you company",
+"e": "Her dog is her best companion.",
+"ru": "компаньон"
+},
+{
+"w": "loneliness",
+"p": "noun",
+"d": "feeling sad because you are alone",
+"e": "Many old people suffer from loneliness.",
+"ru": "одиночество"
+},
+{
+"w": "humanoid",
+"p": "adjective",
+"d": "looking and behaving like a human",
+"e": "Abi is a humanoid robot.",
+"ru": "человекоподобный"
+},
+{
+"w": "sassy",
+"p": "adjective",
+"d": "confident, bold and a bit cheeky",
+"e": "The robot gave a sassy answer.",
+"ru": "дерзкий, бойкий"
+},
+{
+"w": "be taken aback",
+"p": "phrase",
+"d": "to be very surprised",
+"e": "I was taken aback by her rude reply.",
+"ru": "быть ошеломлённым"
+},
+{
+"w": "have a mind of its own",
+"p": "idiom",
+"d": "to seem to act by itself, without control",
+"e": "My printer has a mind of its own!",
+"ru": "жить своей жизнью"
+},
+{
+"w": "a splash of colour",
+"p": "phrase",
+"d": "a little colour that makes something brighter",
+"e": "The flowers add a splash of colour to the room.",
+"ru": "яркий акцент"
+},
+{
+"w": "expressive",
+"p": "adjective",
+"d": "clearly showing feelings or thoughts",
+"e": "The robot has big, expressive eyes.",
+"ru": "выразительный"
+}
+]
+},
+{
+"id": "12.2l",
+"type": "video",
+"title": "12.2 Podcast: Would you like a robot companion?",
+"yt": "MXCrPmVuXjs",
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
+"intro": "BBC Learning English · 6 Minute English · 6 min. Listen once for the main idea, then again for the questions.",
+"ex": [
+{
+"t": "mc",
+"q": "Which Pixar robot picks up rubbish on an empty Earth in the year 2805?",
+"o": [
+"Roz",
+"WALL-E",
+"R2-D2"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Why doesn’t Neil want to live with a robot?",
+"o": [
+"Robots are too expensive.",
+"He has enough people in his house.",
+"He is scared of them."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Where does Abi work?",
+"o": [
+"in a school in London",
+"with elderly people in Melbourne, Australia",
+"in a hospital in New York"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Why did Grace Brown build Abi?",
+"o": [
+"to win a competition",
+"to help people who feel lonely",
+"to clean houses"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What did Grace base Abi’s design on?",
+"o": [
+"a child of six or seven",
+"a teenager",
+"a cartoon cat"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "How do the residents feel about Abi?",
+"o": [
+"She brings them joy and a sense of community.",
+"She is too noisy.",
+"They are afraid of her."
+],
+"a": 0
+}
+]
+},
+{
+"id": "12.2g",
+"type": "grammar",
+"title": "12.2 Grammar: Predictions about the future",
+"rule": "<p><b>will / won’t:</b> Robots will definitely help in hospitals., Robots probably won’t replace teachers., I doubt robots will cook for us. — <i>Opinion, belief: I think…</i></p><p><b>might / may:</b> We might have robot friends one day., AI may change many jobs. — <i>It’s possible, but not sure.</i></p><p><b>be going to:</b> Look at that robot: it’s going to fall!, Prices are going to rise: everyone says so. — <i>We can see evidence now.</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "Look at those black clouds! It ___ rain.",
+"a": [
+"is going to",
+"’s going to"
+]
+},
+{
+"t": "gap",
+"q": "I’m not sure, but I ___ study engineering at university.",
+"a": [
+"might",
+"may"
+]
+},
+{
+"t": "gap",
+"q": "In 2050, I think most cars ___ drive themselves.",
+"a": [
+"will"
+]
+},
+{
+"t": "gap",
+"q": "Don’t worry, robots ___ take your job tomorrow!",
+"a": [
+"won’t",
+"will not"
+]
+},
+{
+"t": "gap",
+"q": "The robot is shaking. It ___ break!",
+"a": [
+"is going to",
+"’s going to"
+]
+},
+{
+"t": "gap",
+"q": "I doubt people ___ live on Mars by 2030.",
+"a": [
+"will"
+]
+},
+{
+"t": "gap",
+"q": "Take an umbrella: it ___ rain later, you never know.",
+"a": [
+"might",
+"may"
+]
+},
+{
+"t": "gap",
+"q": "Abi ___ probably visit more care homes next year.",
+"a": [
+"will"
+]
+}
+]
+},
+{
+"id": "12.3v",
+"type": "vocab",
+"title": "12.3 Key words",
+"words": [
+{
+"w": "diagnose",
+"p": "verb",
+"d": "to find out what illness someone has",
+"e": "The doctor diagnosed a broken arm.",
+"ru": "ставить диагноз"
+},
+{
+"w": "feedback",
+"p": "noun",
+"d": "information about how well you did",
+"e": "My teacher gives great feedback on my essays.",
+"ru": "обратная связь"
+},
+{
+"w": "supervise",
+"p": "verb",
+"d": "to watch and check what someone does",
+"e": "Teachers supervise the exam.",
+"ru": "контролировать"
+},
+{
+"w": "side effect",
+"p": "noun",
+"d": "an extra, usually bad, result of a medicine",
+"e": "This medicine has no side effects.",
+"ru": "побочный эффект"
+},
+{
+"w": "treatment",
+"p": "noun",
+"d": "something done to make an ill person better",
+"e": "The treatment took three months.",
+"ru": "лечение"
+},
+{
+"w": "transparent",
+"p": "adjective",
+"d": "easy to see through; easy to understand",
+"e": "We want AI decisions to be more transparent.",
+"ru": "прозрачный, понятный"
+},
+{
+"w": "ethically",
+"p": "adverb",
+"d": "in a way that is morally right",
+"e": "Companies must use our data ethically.",
+"ru": "этично"
+},
+{
+"w": "trial and error",
+"p": "phrase",
+"d": "learning by trying things and seeing what works",
+"e": "I learned to cook by trial and error.",
+"ru": "метод проб и ошибок"
+}
+]
+},
+{
+"id": "12.3w",
+"type": "video",
+"title": "12.3 Video: How does artificial intelligence learn?",
+"yt": "0yCJMt9Mx9c",
+"intro": "TED-Ed · Briana Brownell · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ex": [
+{
+"t": "tf",
+"q": "The people who build an AI always know exactly how it works.",
+"a": false,
+"why": "Myth: many AIs teach themselves their own rules"
+},
+{
+"t": "tf",
+"q": "One kind of machine learning is always the smartest.",
+"a": false,
+"why": "Myth: each kind has strengths and weaknesses"
+},
+{
+"t": "tf",
+"q": "Different kinds of machine learning can work together.",
+"a": true,
+"why": "Fact: programs can supervise and teach each other"
+},
+{
+"t": "tf",
+"q": "The more an AI teaches itself, the harder it is to explain its decisions.",
+"a": true,
+"why": "Fact: scientists want to make it more transparent"
+},
+{
+"t": "mc",
+"q": "Which of these is NOT an example of how AI helps people, from the start of the video?",
+"o": [
+"diagnosing patients",
+"flying planes",
+"cooking dinner"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What data do the researchers in the example use?",
+"o": [
+"thousands of patient profiles",
+"photos of cats",
+"football results"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "In supervised learning, who makes the final diagnosis?",
+"o": [
+"the computer",
+"doctors",
+"the patient"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Why do the doctors choose reinforcement learning for treatment plans?",
+"o": [
+"Treatment happens in stages and changes with each patient.",
+"It is the cheapest.",
+"It needs no data."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What question does the video end with?",
+"o": [
+"How can we make AI faster?",
+"How can we teach machines to act ethically?",
+"How can AI replace doctors?"
+],
+"a": 1
+}
+]
+},
+{
+"id": "12.3g",
+"type": "grammar",
+"title": "12.3 Grammar: Review: three conditionals",
+"rule": "<p><b>zero: always true:</b> If + present, present, If a network makes a mistake, it changes its connections. — <i>Facts and rules (Unit 3)</i></p><p><b>first: real future:</b> If + present, will, If you practise every day, you will pass PET. — <i>Possible future (Unit 4)</i></p><p><b>second: imaginary:</b> If + past, would, If I had a robot, I would teach it to cook. — <i>Unreal or unlikely (Unit 11)</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "If you heat ice, it ___ (melt).",
+"a": [
+"melts"
+]
+},
+{
+"t": "gap",
+"q": "If it rains tomorrow, we ___ (stay) at home.",
+"a": [
+"will stay",
+"’ll stay"
+]
+},
+{
+"t": "gap",
+"q": "If I ___ (be) a robot, I would never get tired.",
+"a": [
+"were",
+"was"
+]
+},
+{
+"t": "gap",
+"q": "If you don’t sleep enough, you ___ (feel) tired.",
+"a": [
+"feel"
+]
+},
+{
+"t": "gap",
+"q": "If I ___ (pass) PET in June, my parents will be very happy.",
+"a": [
+"pass"
+]
+},
+{
+"t": "gap",
+"q": "What would you do if you ___ (meet) a talking robot?",
+"a": [
+"met"
+]
+},
+{
+"t": "gap",
+"q": "If we ___ (not / hurry), we’ll miss the bus.",
+"a": [
+"don’t hurry",
+"do not hurry"
+]
+},
+{
+"t": "gap",
+"q": "If AI could do my homework, I ___ (have) more free time.",
+"a": [
+"would have",
+"’d have"
+]
+}
+]
+},
+{
+"id": "s",
+"type": "speaking",
+"title": "Speaking: PET Parts 1, 3 and 4",
+"ex": []
+},
+{
+"id": "c",
+"type": "check",
+"title": "Unit check",
+"ex": [
+{
+"t": "mc",
+"q": "Which word or phrase means: “computer systems that can do things that usually need human intelligence”?",
+"o": [
+"expressive",
+"sassy",
+"artificial intelligence (AI)"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “facts and information, especially stored on a computer”?",
+"o": [
+"have a mind of its own",
+"data",
+"companion"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a system of connected parts”?",
+"o": [
+"treatment",
+"humanoid",
+"network"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “someone who works with you to do something”?",
+"o": [
+"transparent",
+"partner",
+"supervise"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “someone you spend time with and who keeps you company”?",
+"o": [
+"companion",
+"algorithm",
+"loneliness"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “looking and behaving like a human”?",
+"o": [
+"humanoid",
+"expressive",
+"accurate"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to be very surprised”?",
+"o": [
+"pattern",
+"be taken aback",
+"diagnose"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a little colour that makes something brighter”?",
+"o": [
+"be taken aback",
+"a splash of colour",
+"replace"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to find out what illness someone has”?",
+"o": [
+"trial and error",
+"diagnose",
+"treatment"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to watch and check what someone does”?",
+"o": [
+"network",
+"supervise",
+"data"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “something done to make an ill person better”?",
+"o": [
+"treatment",
+"a splash of colour",
+"partner"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “in a way that is morally right”?",
+"o": [
+"humanoid",
+"ethically",
+"trial and error"
 ],
 "a": 1
 }

@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Editable PowerPoint versions of the IF PET Teens decks (real text boxes, the same slides and clicks as the site).
 
-    python3 tools/pet-teens/to-pptx-edit.py <out folder>
+    python3 tools/pet-teens/to-pptx-edit.py <out folder> [unit numbers]
 
 Fonts: Cambria (headings) and Calibri (text), the IF brand pair, so the files look right on any Mac or PC.
 Answers appear on click, as on the site: in the gap exercises the answer appears at the end of the line.
 """
-import os, sys, io, importlib.util
+import os, sys, io, re, importlib.util
 from PIL import Image
 from pptx import Presentation
 from pptx.util import Emu, Pt
@@ -16,7 +16,10 @@ from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
 from lxml import etree
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
-spec = importlib.util.spec_from_file_location('unit', os.path.join(HERE, 'unit1.py')); U = importlib.util.module_from_spec(spec); spec.loader.exec_module(U)
+def _load(f):
+    sp = importlib.util.spec_from_file_location(f[:-3], os.path.join(HERE, f)); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m); return m
+UNITS = [_load(f) for f in sorted((f for f in os.listdir(HERE) if re.match(r'unit\d+\.py$', f)), key=lambda f: int(re.findall(r'\d+', f)[0]))]
+U = UNITS[0]
 OUT = sys.argv[1]
 PX = 12192000 / 1440            # one site pixel in EMU
 def X(v): return Emu(int(v * PX))
@@ -120,6 +123,16 @@ def base(prs, les, n, part, title, ins, chips):
     text(s, 1300, 784, 80, 18, str(n), size=11, color='6B7280', align=PP_ALIGN.RIGHT)
     return s
 
+def model_slide(s, lines, G, titled):
+    box(s, 54, 166, 1320, 600); y = 184
+    for i, ln_ in enumerate(lines):
+        if i == 0 and titled:
+            text(s, 80, y, 1270, 44, ln_, size=28, font=HF, bold=True); y += 54; continue
+        h = 36 if len(ln_) < 105 else 36 * (len(ln_) // 105 + 1) + 6
+        tb = text(s, 80, y, 1270, h, ln_, size=21, lsp=1.2); y += h + 8
+        if i: G.append([tb])
+    clicks(s, G)
+
 def deck(les, exn):
     prs = Presentation(); prs.slide_width, prs.slide_height = Emu(12192000), Emu(6858000)
     md = les['media']; cnt = [0]
@@ -144,7 +157,7 @@ def deck(les, exn):
     text(s, 970, 240, 470, 30, f'UNIT {U.UNIT["n"]} · {U.UNIT["title"].upper()}', size=22, bold=True, color='E6C46A', align=PP_ALIGN.CENTER)
     text(s, 970, 280, 470, 140, les['n'], size=120, font=HF, bold=True, color='FFFFFF', align=PP_ALIGN.CENTER)
     box(s, 1115, 470, 170, 170, fill='FBF9F4', line=None, shape=MSO_SHAPE.OVAL)
-    ART[md['type']].seek(0); s.shapes.add_picture(ART[md['type']], X(1125), X(480), X(150), X(150))
+    art = ART[les.get('art', md['type'])]; art.seek(0); s.shapes.add_picture(art, X(1125), X(480), X(150), X(150))
     text(s, 970, 750, 470, 24, 'IF Academy · Kostanay', size=15, bold=True, color='E6C46A', align=PP_ALIGN.CENTER)
     # goals
     s = new(les['blocks'][0]['part'], 'Today’s lesson goals', 'Read the goals. Tick them at the end of the lesson.', [('2 min', ''), ('Unit ' + U.UNIT['n'] + ' · ' + U.UNIT['title'], 'mu')])
@@ -154,8 +167,9 @@ def deck(les, exn):
         t, eb, ws = b['t'], b['part'], ('Worksheet ex. ' + str(exn[bi]), '')
         if t == 'talk':
             s = new(eb, b['title'], b['instr'] + ' One question at a time: click for the next.', [('5 min', ''), ws]); G = []
+            st, hh = (92, 80) if len(b['qs']) <= 4 else (82, 72)
             for i, q in enumerate(b['qs']):
-                y = 170 + i * 92; g = [box(s, 54, y, 1320, 80), num(s, 78, y + 27, i + 1), text(s, 122, y, 1230, 80, q, size=27, anchor=MSO_ANCHOR.MIDDLE)]
+                y = 170 + i * st; g = [box(s, 54, y, 1320, hh), num(s, 78, y + hh / 2 - 13, i + 1), text(s, 122, y, 1230, hh, q, size=27 if hh == 80 else 25, anchor=MSO_ANCHOR.MIDDLE)]
                 if i: G.append(g)
             if b.get('starters'):
                 text(s, 54, 712, 200, 40, 'Sentence starters:', size=15, bold=True, color=GOLD, anchor=MSO_ANCHOR.MIDDLE)
@@ -185,10 +199,10 @@ def deck(les, exn):
                 box(s, 54, y, 1320, rh - 8); num(s, 74, y + (rh - 8) / 2 - 13, i + 1)
                 if fix:
                     text(s, 116, y, 620, rh - 8, [[(q, {'color': '8A8F99'})]], size=20, anchor=MSO_ANCHOR.MIDDLE)
-                    G.append([text(s, 740, y, 625, rh - 8, a, size=20, bold=True, color=GREEN, anchor=MSO_ANCHOR.MIDDLE)])
+                    G.append([text(s, 740, y, 625, rh - 8, a.split('|')[0], size=20, bold=True, color=GREEN, anchor=MSO_ANCHOR.MIDDLE)])
                 else:
                     text(s, 116, y, 1000, rh - 8, q.replace('___', '________'), size=22, anchor=MSO_ANCHOR.MIDDLE)
-                    G.append([text(s, 1110, y, 255, rh - 8, a, size=21, bold=True, color=GREEN, align=PP_ALIGN.RIGHT, anchor=MSO_ANCHOR.MIDDLE)])
+                    G.append([text(s, 1110, y, 255, rh - 8, a.split('|')[0], size=21, bold=True, color=GREEN, align=PP_ALIGN.RIGHT, anchor=MSO_ANCHOR.MIDDLE)])
             clicks(s, G)
         elif t == 'tf':
             s = new(eb, b['title'], b['instr'], [('4 min', ''), ('✓ Answers on click', 'gr'), ws]); G = []
@@ -217,9 +231,10 @@ def deck(les, exn):
             for ci, chunk in enumerate((ps[:3], ps[3:])):
                 s = new(eb, b['title'], 'Read the article. Paragraphs ' + ('A–C.' if ci == 0 else 'D–E.'), [('Worksheet p. 2', '')])
                 paras = [[(p[0] + '   ', {'font': HF, 'bold': True, 'color': GOLD, 'size': 24}), p[1]] for p in chunk]
-                text(s, 54, 166, 1320, 520 if ci == 0 else 360, paras, size=22.5, lsp=1.15)
+                nch = sum(len(p[1]) for p in chunk); fs = 22.5 if nch < 1000 else 21 if nch < 1150 else 19.5
+                text(s, 54, 166, 1320, 520 if ci == 0 else 380, paras, size=fs, lsp=1.15)
                 if ci == 1:
-                    text(s, 54, 560, 1320, 60, [[('Glossary: ', {'bold': True})] + [r for w, m in b['gloss'] for r in ((w + ' ', {'bold': True}), m + ' · ')]], size=16.5, color=GREY)
+                    text(s, 54, 575, 1320, 60, [[('Glossary: ', {'bold': True})] + [r for w, m in b['gloss'] for r in ((w + ' ', {'bold': True}), m + ' · ')]], size=16.5, color=GREY)
                     text(s, 54, 640, 1320, 40, b['credit'], size=13.5, italic=True, color='6B7280')
         elif t == 'heads':
             s = new(eb, b['title'], b['instr'], [('5 min', ''), ('✓ Answers on click', 'gr'), ws]); G = []
@@ -275,8 +290,9 @@ def deck(les, exn):
             clicks(s, G)
         elif t == 'order':
             s = new(eb, b['title'], b['instr'], [('4 min', ''), ('✓ Answers on click', 'gr'), ws]); G = []
+            st = 100 if len(b['show']) <= 5 else 94
             for n_, j in enumerate(b['show']):
-                y = 170 + n_ * 100; box(s, 54, y, 1320, 86)
+                y = 170 + n_ * st; box(s, 54, y, 1320, 86)
                 box(s, 76, y + 19, 48, 48, fill='FFFFFF', line=NAVY, radius=0.15, lw=2.5)
                 G.append([text(s, 76, y + 19, 48, 48, str(j + 1), size=24, font=HF, bold=True, color=GREEN, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)])
                 text(s, 144, y, 1200, 86, b['items'][j], size=27, anchor=MSO_ANCHOR.MIDDLE)
@@ -309,14 +325,37 @@ def deck(les, exn):
                     tg = box(s, 1180, y + 6, 175, 34, fill=GOLD, line=None, radius=0.2); text(s, 0, 0, 0, 0, n_, size=16, bold=True, color='FFFFFF', align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE, shape=tg); G.append([tg])
             clicks(s, G)
             s = new(eb, 'A model email', 'Read the model after you write. What did the writer do for each note? Click for each part.', [('Teacher', 'mu'), ws]); G = []
-            import re
-            lines = [x for para in b['model'].split('\n') for x in (re.split(r'(?<=[.!?])\s+', para) if len(para) > 60 else [para])]
-            box(s, 54, 166, 1320, 600); y = 180
-            for i, ln_ in enumerate(lines):
-                h = 34 if len(ln_) < 110 else 66
-                tb = text(s, 80, y, 1270, h, ln_, size=21); y += h + 4
-                if i: G.append([tb])
+            model_slide(s, b['model'].split('\n'), G, False)
+        elif t == 'open':
+            s = new(eb, b['title'], b['instr'], [('8 min', ''), ('✓ Answers on click', 'gr'), ws]); G = []
+            t_ = b['text']
+            for i in range(len(b['items'])): t_ = t_.replace(f'({i + 1}) ___', f'({i + 1}) ________')
+            box(s, 54, 166, 1320, 420); text(s, 80, 180, 1270, 400, t_, size=22, lsp=1.4)
+            for i, a in enumerate(b['items']):
+                ox, oy = 54 + (i % 3) * 444, 604 + (i // 3) * 74
+                box(s, ox, oy, 432, 62, fill=SAND, line=None, radius=0.15); text(s, ox + 16, oy, 60, 62, str(i + 1), size=22, font=HF, bold=True, color=GOLD, anchor=MSO_ANCHOR.MIDDLE)
+                G.append([text(s, ox + 64, oy, 360, 62, ' / '.join(a.split('|')), size=22, bold=True, color=GREEN, anchor=MSO_ANCHOR.MIDDLE)])
             clicks(s, G)
+        elif t == 'gapped':
+            s = new(eb, b['title'], b['instr'], [('10 min', ''), ('✓ Answers on click', 'gr'), ws]); G = []
+            t_ = b['text']
+            for i in range(len(b['ans'])): t_ = t_.replace(f'({i + 1}) ___', f'({i + 1}) ______')
+            box(s, 54, 166, 820, 520); text(s, 76, 178, 780, 500, t_, size=20, lsp=1.3)
+            for j, x in enumerate(b['opts']):
+                y = 166 + j * 66; box(s, 890, y, 484, 58); text(s, 904, y, 462, 58, [[(L[j] + '  ', {'bold': True, 'color': GOLD}), x]], size=16, anchor=MSO_ANCHOR.MIDDLE)
+            for i, a in enumerate(b['ans']):
+                ox = 54 + i * 166; box(s, ox, 700, 154, 56, fill=SAND, line=None, radius=0.15)
+                text(s, ox + 14, 700, 50, 56, str(i + 1), size=22, font=HF, bold=True, color=GOLD, anchor=MSO_ANCHOR.MIDDLE)
+                G.append([text(s, ox + 60, 700, 80, 56, a, size=24, bold=True, color=GREEN, anchor=MSO_ANCHOR.MIDDLE)])
+            clicks(s, G)
+        elif t == 'write2':
+            s = new(eb, b['title'], b['instr'], [('20 min', ''), ws])
+            box(s, 54, 168, 650, 560); text(s, 80, 182, 600, 30, b.get('source', 'Task'), size=16, color='6B7280')
+            text(s, 80, 222, 600, 480, [[(x, {'font': HF, 'bold': True, 'size': 27})] if j == 1 else x for j, x in enumerate(b['prompt'])], size=22, lsp=1.25)
+            for j, x in enumerate(b['tips']):
+                y = 168 + j * 78; box(s, 724, y, 650, 66); num(s, 744, y + 20, j + 1); text(s, 786, y, 580, 66, x, size=19, anchor=MSO_ANCHOR.MIDDLE)
+            s = new(eb, 'A model answer', 'Read the model after you write. What makes it a good answer? Click for each part.', [('Teacher', 'mu'), ws]); G = []
+            model_slide(s, b['model'].split('\n'), G, True)
     s = new('Wrap-up', 'What can you do now?', 'Look back at the goals. Tick what you can do. Then note your homework.', [('3 min', '')])
     for i, g in enumerate(les['goals']):
         y = 168 + i * 72; box(s, 54, y, 1320, 62); box(s, 76, y + 17, 28, 28, fill='FFFFFF', line=NAVY, radius=0.15, lw=2.5); text(s, 120, y, 1240, 62, g, size=23, anchor=MSO_ANCHOR.MIDDLE)
@@ -325,9 +364,12 @@ def deck(les, exn):
     return prs
 
 if __name__ == '__main__':
-    os.makedirs(OUT, exist_ok=True)
-    for les in U.LESSONS:
-        exn = {bi: bi + 1 for bi in range(len(les['blocks']))}
-        prs = deck(les, exn)
-        f = os.path.join(OUT, f'{les["n"]} {les["title"]} – slides (editable).pptx'); prs.save(f)
-        print(f, len(prs.slides), 'slides')
+    only = set(sys.argv[2:])
+    for UM in UNITS:
+        if only and UM.UNIT['n'] not in only: continue
+        U = UM; od = os.path.join(OUT, f'Unit {U.UNIT["n"]}'); os.makedirs(od, exist_ok=True)
+        for les in U.LESSONS:
+            exn = {bi: bi + 1 for bi in range(len(les['blocks']))}
+            prs = deck(les, exn)
+            f = os.path.join(od, f'{les["n"]} {les["title"]} – slides.pptx'); prs.save(f)
+            print(f, len(prs.slides), 'slides')
