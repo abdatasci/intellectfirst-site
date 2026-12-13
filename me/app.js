@@ -1568,7 +1568,10 @@
       VM = []; var qn = 0, os = d.slides - BK[1] - Object.keys(INS).reduce(function (a, k) { return a + INS[k]; }, 0);
       for (var o = 1; o <= os; o++) { VM.push(o); for (var j = 0; j < (INS[o] || 0); j++) VM.push('q' + (++qn)); if (o === BK[0]) for (var jb = 1; jb <= BK[1]; jb++) VM.push('k' + jb); }
       if (d.ins) try { var qr = await fetch('/api/school/media/lessons/' + id + '/q/steps.json?v=' + (d.qv || d.v)); if (qr.ok) QST = await qr.json(); } catch (e) {}
-      var A2 = {}; Object.keys(AUD).forEach(function (k) { var at = k === '*' ? -1 : VM.indexOf(+k); A2[at < 0 ? k : String(at + 1)] = AUD[k]; }); AUD = A2;
+      var A2 = {}; Object.keys(AUD).forEach(function (k) { var at = k === '*' ? -1 : VM.indexOf(+k); A2[at < 0 ? k : String(at + 1)] = AUD[k]; });
+      // a page-question slide plays the audio of the book page it asks about (director, 13 Dec 2026), not the lesson's videos
+      var par = null; VM.forEach(function (e, i) { if (typeof e === 'number') par = String(i + 1); else if (e.charAt(0) === 'q' && par && A2[par] && !A2[String(i + 1)]) A2[String(i + 1)] = A2[par].map(function (a) { var c = Object.assign({}, a); delete c.r; return c; }); });
+      AUD = A2;
     }
     var fr = document.createElement('canvas'), fx; fr.width = d.w; fr.height = d.h; fx = fr.getContext('2d');   // the current frame, no watermark
     var old = document.createElement('canvas'), ox; old.width = d.w; old.height = d.h; ox = old.getContext('2d');
@@ -1689,7 +1692,7 @@
       pst.appendChild(m);
     }
     function audUi() {
-      var bar = document.querySelector('#pst .ptools'), L = (AUD[n] || []).concat(AUD['*'] || []).filter(function (a, i, A) { return A.findIndex(function (b) { return b.f === a.f; }) === i; });   // '*': media for the whole lesson (on every slide, after the slide's own tracks)
+      var bar = document.querySelector('#pst .ptools'), L = (AUD[n] || AUD['*'] || []).filter(function (a, i, A) { return A.findIndex(function (b) { return b.f === a.f; }) === i; });   // '*': media for the whole lesson (on slides with no tracks of their own)
       if (AU && !AU.hidden && !L.some(function (a) { return AU.dataset.f === a.f; })) { AU.querySelector('audio,video').pause(); AU.hidden = true; var q0 = $('#pst .paud-qr'); if (q0) q0.remove(); }
       if (!bar) return; var old = bar.querySelector('[data-aud]'); if (old) old.remove();
       if (!L.length) return;
