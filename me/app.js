@@ -1834,8 +1834,11 @@
       var w = $('#rvid');
       if (lsGet('ifc:rvid-big') === '1') w.classList.add('big');
       w.querySelector('[data-vsz]').onclick = function () { w.classList.toggle('big'); lsSet('ifc:rvid-big', w.classList.contains('big') ? '1' : '0'); };
-      w.querySelector('[data-vmin]').onclick = function () { w.hidden = true; $('#rvshow').hidden = false; };
-      $('#rvshow').onclick = function () { w.hidden = false; $('#rvshow').hidden = true; };
+      // minimised video (13 Dec 2026): in full screen the top bar is gone, so a floating "Show video" button brings it back
+      var pill = document.createElement('button'); pill.className = 'rvpill'; pill.type = 'button'; pill.textContent = '🎥 Show video'; pill.hidden = true; $('#room').appendChild(pill);
+      function vshow(on) { w.hidden = !on; $('#rvshow').hidden = on; pill.hidden = on; setTimeout(function () { if (ROOM && ROOM.redrawVideo) ROOM.redrawVideo(); }, 250); }
+      w.querySelector('[data-vmin]').onclick = function () { vshow(false); };
+      $('#rvshow').onclick = pill.onclick = function () { vshow(true); };
       // full screen like Zoom's screen-share view (5 Dec 2026): the slide fills the screen and the video floats on top,
       // side by side at the top right (h), stacked at the bottom right (v) or as a strip along the bottom (s).
       // Drag it by its bar; the layout and the place are remembered on this computer.
