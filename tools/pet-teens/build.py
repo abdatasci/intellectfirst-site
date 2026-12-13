@@ -572,11 +572,15 @@ def main():
             wp.set_content(worksheet(les, exn)); wp.evaluate('document.fonts.ready')
             raw = wp.pdf(format='A4', print_background=True, display_header_footer=True, header_template=ws_header(les), footer_template=ws_footer(les),
                          margin={'top': '20mm', 'bottom': '17mm', 'left': '15mm', 'right': '15mm'})
-            w = PdfWriter(); [w.add_page(pg) for pg in PdfReader(io.BytesIO(raw)).pages]; w.add_metadata({'/Title': f'{U.COURSE} {les["n"]} {les["title"]} · worksheet', '/Author': 'IF Academy'})
-            w.write(os.path.join(out, 'worksheet.pdf'))
+            # the student worksheet ends before the teacher's answer key; the key is its own file (key.pdf)
+            pages_ = PdfReader(io.BytesIO(raw)).pages
+            kp = next(i for i, pg_ in enumerate(pages_) if 'Teacher’s answer key' in (pg_.extract_text() or ''))
+            for name, rng, ttl in (('worksheet.pdf', range(0, kp), 'worksheet'), ('key.pdf', range(kp, len(pages_)), 'teacher’s answer key')):
+                w = PdfWriter(); [w.add_page(pages_[i]) for i in rng]; w.add_metadata({'/Title': f'{U.COURSE} {les["n"]} {les["title"]} · {ttl}', '/Author': 'IF Academy'})
+                w.write(os.path.join(out, name))
             npages = len(PdfReader(os.path.join(out, 'worksheet.pdf')).pages)
             v = hashlib.md5((hv + str(os.path.getsize(os.path.join(out, 'worksheet.pdf')))).encode()).hexdigest()[:8]
-            entry = {'id': deck, 'book': 'b-pet-teens', 'unit': les['n'], 'title': les['title'], 'slides': cnt, 'w': 2880, 'h': 1620, 'v': v, 'steps': steps, 'plain': True, 'ws': True}
+            entry = {'id': deck, 'book': 'b-pet-teens', 'unit': les['n'], 'title': les['title'], 'slides': cnt, 'w': 2880, 'h': 1620, 'v': v, 'steps': steps, 'plain': True, 'ws': True, 'wk': True}
             decks = idx['decks'] if isinstance(idx, dict) else idx
             for i, d in enumerate(decks):
                 if d['id'] == deck: decks[i] = entry; break
@@ -588,7 +592,7 @@ def main():
                 m['article'] = {'url': md['url'], 'slides': M['article'], 'title': md['title']}
             if M.get('words'): m['words'] = M['words']
             media[deck] = m
-            print(deck, cnt, 'slides', steps, 'clicks', npages, 'worksheet pages', flush=True)
+            print(deck, cnt, 'slides', steps, 'clicks', npages, 'student pages', len(PdfReader(os.path.join(out, 'key.pdf')).pages), 'key pages', flush=True)
         br.close()
     json.dump(idx, open(idx_p, 'w'), ensure_ascii=False, separators=(',', ':'))
     open(media_p, 'w').write(json.dumps(media, ensure_ascii=False, indent=0) + '\n')
