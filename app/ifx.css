@@ -408,3 +408,7 @@ input,textarea,[contenteditable]{caret-color:currentColor}
 .lingo .txt .rom{display:block;direction:ltr;text-align:left;unicode-bidi:isolate;font-size:.82em;color:var(--soft);margin-top:2px;font-family:Inter,sans-serif}
 .lingo .txt p.gl{unicode-bidi:isolate;direction:ltr;text-align:left;font-size:.9em;color:var(--soft)}
 .nav a[hidden]{display:none!important}
+/* IF General English C1 · Video (13 Dec 2026): video, podcast and article lessons */
+.mframe{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;margin-top:12px}.mframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.maud{width:100%;margin-top:12px}.mspd{display:flex;gap:6px;align-items:center;justify-content:center;margin-top:8px;font-size:14px;color:var(--muted)}
+.mlesson h3{margin-top:4px}
