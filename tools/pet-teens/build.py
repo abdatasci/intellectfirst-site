@@ -19,7 +19,11 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 HERE = os.path.dirname(os.path.abspath(__file__))
 FONTS = os.environ.get('IF_FONTS', '/tmp/pt/node_modules/@fontsource')
 e = html.escape
-spec = importlib.util.spec_from_file_location('unit', os.path.join(HERE, 'unit1.py')); U = importlib.util.module_from_spec(spec); spec.loader.exec_module(U)
+def _load(f):
+    sp = importlib.util.spec_from_file_location(f[:-3], os.path.join(HERE, f)); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m); return m
+UNITS = [_load(f) for f in sorted((f for f in os.listdir(HERE) if re.match(r'unit\d+\.py$', f)), key=lambda f: int(re.findall(r'\d+', f)[0]))]
+U = UNITS[0]
+COURSE_NAME = U.COURSE
 
 def b64(path, mime):
     return f'data:{mime};base64,' + base64.b64encode(open(path, 'rb').read()).decode()
@@ -37,9 +41,11 @@ NAVY, GOLD = '#1A2744', '#B8902E'
 
 # small line drawings (IF's own), one per lesson type, for the title slide and the worksheet
 ART = {
- 'article': '<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="78" fill="none" stroke="#B8902E" stroke-width="3"/><path d="M128 52a52 52 0 1 0 22 70a42 42 0 1 1-22-70z" fill="#F3E7C6" stroke="#1A2744" stroke-width="4" stroke-linejoin="round"/><g fill="#B8902E"><path d="M150 48l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><path d="M60 54l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M160 100l2 4 4 2-4 2-2 4-2-4-4-2 4-2z"/></g><text x="112" y="114" font-family="Lora" font-weight="700" font-size="22" fill="#1A2744">z z</text></svg>',
+ 'moon': '<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="78" fill="none" stroke="#B8902E" stroke-width="3"/><path d="M128 52a52 52 0 1 0 22 70a42 42 0 1 1-22-70z" fill="#F3E7C6" stroke="#1A2744" stroke-width="4" stroke-linejoin="round"/><g fill="#B8902E"><path d="M150 48l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><path d="M60 54l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M160 100l2 4 4 2-4 2-2 4-2-4-4-2 4-2z"/></g><text x="112" y="114" font-family="Lora" font-weight="700" font-size="22" fill="#1A2744">z z</text></svg>',
  'podcast': '<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="78" fill="none" stroke="#B8902E" stroke-width="3"/><path d="M58 112v-14a42 42 0 0 1 84 0v14" fill="none" stroke="#1A2744" stroke-width="6" stroke-linecap="round"/><rect x="48" y="106" width="24" height="40" rx="10" fill="#F3E7C6" stroke="#1A2744" stroke-width="5"/><rect x="128" y="106" width="24" height="40" rx="10" fill="#F3E7C6" stroke="#1A2744" stroke-width="5"/><path d="M84 70h32M90 82h20" stroke="#B8902E" stroke-width="5" stroke-linecap="round"/></svg>',
- 'video': '<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="78" fill="none" stroke="#B8902E" stroke-width="3"/><circle cx="100" cy="100" r="46" fill="#F3E7C6" stroke="#1A2744" stroke-width="5"/><path d="M100 70v30l20 14" fill="none" stroke="#1A2744" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M66 46l-14-10M134 46l14-10" stroke="#B8902E" stroke-width="6" stroke-linecap="round"/><path d="M100 54v6M100 140v6M54 100h6M140 100h6" stroke="#1A2744" stroke-width="4" stroke-linecap="round"/></svg>',
+ 'clock': '<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="78" fill="none" stroke="#B8902E" stroke-width="3"/><circle cx="100" cy="100" r="46" fill="#F3E7C6" stroke="#1A2744" stroke-width="5"/><path d="M100 70v30l20 14" fill="none" stroke="#1A2744" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M66 46l-14-10M134 46l14-10" stroke="#B8902E" stroke-width="6" stroke-linecap="round"/><path d="M100 54v6M100 140v6M54 100h6M140 100h6" stroke="#1A2744" stroke-width="4" stroke-linecap="round"/></svg>',
+ 'article': '<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="78" fill="none" stroke="#B8902E" stroke-width="3"/><path d="M100 70c-14-10-34-12-50-8v70c16-4 36-2 50 8c14-10 34-12 50-8V62c-16-4-36-2-50 8z" fill="#F3E7C6" stroke="#1A2744" stroke-width="5" stroke-linejoin="round"/><path d="M100 70v70" stroke="#1A2744" stroke-width="4"/><path d="M62 82h24M62 96h24M62 110h20M114 82h24M114 96h24M114 110h20" stroke="#B8902E" stroke-width="4" stroke-linecap="round"/></svg>',
+ 'video': '<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="78" fill="none" stroke="#B8902E" stroke-width="3"/><rect x="48" y="62" width="104" height="72" rx="12" fill="#F3E7C6" stroke="#1A2744" stroke-width="5"/><path d="M90 82v32l28-16z" fill="#B8902E" stroke="#1A2744" stroke-width="4" stroke-linejoin="round"/><path d="M78 146h44" stroke="#1A2744" stroke-width="5" stroke-linecap="round"/></svg>',
 }
 
 # ============================== slides ==============================
@@ -85,7 +91,7 @@ h1:after{content:'';display:block;width:62px;height:5px;background:#B8902E;borde
 .tag{display:inline-block;font:900 15px Lato;color:#fff;background:#2E7D55;border-radius:6px;padding:4px 10px;margin-left:10px}
 .tag.no{background:#B4473C}
 .why{font:italic 17px Lato;color:#4B5563;margin-left:8px}
-.txt{font:400 22.5px/1.5 Lato;color:#1A2744}
+.txt{font:400 25px/1.5 Lato;color:#1A2744}
 .txt p{display:flex;gap:16px;margin-bottom:13px}
 .txt p b{font:700 22px Lora;color:#B8902E;flex:none;width:22px}
 .gl{font-size:16.5px;color:#4B5563;margin-top:6px}
@@ -162,7 +168,7 @@ def slides_for(les, exn):
     rings = '<div class="ring" style="width:520px;height:520px;left:150px;top:-160px"></div><div class="disc" style="width:340px;height:340px;left:40px;top:330px"></div>'
     add(f'<div class="lft"><div class="brand"><img src="{SHIELD}"><div><b>INTELLECT FIRST ACADEMY</b><small>{e(U.COURSE.upper())}</small></div></div>'
         f'<div class="num">{e(les["n"])}</div><h1>{e(les["title"])}</h1><div class="tags">{e(les["tags"])}</div><div class="pill">{e(les["kind"])} · {e(les["time"])}</div></div>'
-        f'<div class="bar"></div><div class="rt">{rings}<div class="u">UNIT {e(U.UNIT["n"])} · {e(U.UNIT["title"].upper())}</div><div class="big">{e(les["n"])}</div><div class="art">{ART[md["type"]]}</div><div class="k">IF Academy · Kostanay</div></div>', 'title')
+        f'<div class="bar"></div><div class="rt">{rings}<div class="u">UNIT {e(U.UNIT["n"])} · {e(U.UNIT["title"].upper())}</div><div class="big">{e(les["n"])}</div><div class="art">{ART[les.get("art", md["type"])]}</div><div class="k">IF Academy · Kostanay</div></div>', 'title')
     add(shead(les['blocks'][0]['part'] + ' ', 'Today’s lesson goals', 'Read the goals. Tick them at the end of the lesson.', [('2 min', ''), ('Unit ' + U.UNIT['n'] + ' · ' + U.UNIT['title'], 'mu')]) +
         '<div class="body">' + ''.join(f'<div class="card goal"><span class="n">{i + 1}</span>{e(g)}</div>' for i, g in enumerate(les['goals'])) + '</div>')
     for bi, b in enumerate(les['blocks']):
@@ -267,7 +273,30 @@ def slides_for(les, exn):
             add(shead(eb, b['title'], b['instr'], [('20 min', ''), ws]) + f'<div class="body"><div class="card mail"><div class="hd">From: {e(b["from"])} · Subject: {e(b["subject"])}</div>{em}</div></div>')
             paras = [x for para in b['model'].split('\n') for x in (re.split(r'(?<=[.!?])\s+', para) if len(para) > 60 else [para])]
             add(shead(eb, 'A model email', 'Read the model after you write. What did the writer do for each note? Click for each part.', [('Teacher', 'mu'), ws]) +
-                '<div class="body"><div class="card model">' + ''.join((f'<div{k(i) if i else ""}>{e(p)}</div>' if len(p) < 30 else f'<span{k(i)}>{e(p)} </span>') + ('<div></div>' if len(p) >= 30 and (i + 1 == len(paras) or len(paras[i + 1]) < 30) else '') for i, p in enumerate(paras)) + '</div></div>')
+                '<div class="body"><div class="card model">' + ''.join((f'<div style="font:700 26px Lora;margin-bottom:12px">{e(p[1:])}</div>' if p.startswith('§') else f'<div{k(i) if i else ""}>{e(p)}</div>' if len(p) < 30 else f'<span{k(i)}>{e(p)} </span>') + ('<div></div>' if len(p) >= 30 and (i + 1 == len(paras) or len(paras[i + 1]) < 30) else '') for i, p in enumerate(paras)) + '</div></div>')
+        elif t == 'open':
+            txt = e(b['text'])
+            for i, a in enumerate(b['items']):
+                a = a.split('|')[0]
+                txt = txt.replace(f'({i + 1}) ___', f'<b style="color:#B8902E">({i + 1})</b> <span style="position:relative"><span class="gap" style="min-width:{len(a) * 12 + 50}px"></span><span{k(i + 1)} class="ans" style="position:absolute;left:10px;bottom:9px;white-space:nowrap">{e(a)}</span></span>', 1)
+            add(shead(eb, b['title'], b['instr'], [('8 min', ''), ('✓ Answers on click', 'gr'), ws]) +
+                f'<div class="body"><div class="card" style="padding:24px 30px;font:400 23px/2.15 Lato">{txt}</div><p class="ins" style="margin-top:14px">Write ONE word in each gap. Then compare with a partner.</p></div>')
+        elif t == 'gapped':
+            txt = e(b['text'])
+            for i, a in enumerate(b['ans']):
+                txt = txt.replace(f'({i + 1}) ___', f'<b style="color:#B8902E">({i + 1})</b> <span style="display:inline-block;min-width:60px;border-bottom:2.5px solid #B8902E;text-align:center"><span{k(i + 1)} class="ans">{a}</span></span>', 1)
+            sents = ''.join(f'<div class="card" style="padding:9px 14px;margin-bottom:8px;font-size:19px;display:flex;gap:10px"><b style="color:#B8902E">{L[j]}</b><span>{e(x)}</span></div>' for j, x in enumerate(b['opts']))
+            add(shead(eb, b['title'], b['instr'], [('10 min', ''), ('✓ Answers on click', 'gr'), ws]) +
+                f'<div class="body" style="display:grid;grid-template-columns:1fr 500px;gap:18px"><div class="card" style="padding:20px 24px;font:400 21px/1.8 Lato">{txt}</div><div>{sents}</div></div>')
+        elif t == 'write2':
+            pr = ''.join(f'<p style="margin-bottom:10px;{"font:700 26px Lora" if j == 1 else ""}">{e(x)}</p>' for j, x in enumerate(b['prompt']))
+            tips = ''.join(f'<div class="card row" style="font-size:19px;padding:10px 16px;margin-bottom:8px"><span class="n">{j + 1}</span>{e(x)}</div>' for j, x in enumerate(b['tips']))
+            add(shead(eb, b['title'], b['instr'], [('20 min', ''), ws]) +
+                f'<div class="body" style="display:grid;grid-template-columns:1fr 1fr;gap:20px"><div class="card mail" style="font-size:22px"><div class="hd">{e(b.get("source", "Task"))}</div>{pr}</div><div>{tips}</div></div>')
+            paras = [x for para in b['model'].split('\n') for x in (re.split(r'(?<=[.!?])\s+', para) if len(para) > 60 else [para])]
+            paras[0] = '§' + paras[0]
+            add(shead(eb, 'A model answer', 'Read the model after you write. What makes it a good answer? Click for each part.', [('Teacher', 'mu'), ws]) +
+                '<div class="body"><div class="card model">' + ''.join((f'<div style="font:700 26px Lora;margin-bottom:12px">{e(p[1:])}</div>' if p.startswith('§') else f'<div{k(i) if i else ""}>{e(p)}</div>' if len(p) < 30 else f'<span{k(i)}>{e(p)} </span>') + ('<div></div>' if len(p) >= 30 and (i + 1 == len(paras) or len(paras[i + 1]) < 30) else '') for i, p in enumerate(paras)) + '</div></div>')
     # wrap-up
     add(shead('Wrap-up', 'What can you do now?', 'Look back at the goals. Tick what you can do. Then note your homework.', [('3 min', '')]) +
         '<div class="body">' + ''.join(f'<div class="card goal" style="font-size:23px;padding:15px 22px;margin-bottom:9px"><span style="width:26px;height:26px;border:2.5px solid #1A2744;border-radius:6px;flex:none"></span>{e(g)}</div>' for g in les['goals']) +
@@ -387,7 +416,7 @@ def worksheet(les, exn):
     r = random.Random(les['id'])
     hero = (f'<div class="hero"><div><div class="eb">{e(U.UNIT["title"])} · {e(les["kind"])}</div><h1>{e(les["title"])}</h1><p class="lead">{e(les["lead"])}</p><div class="goals"><b>In this lesson you will</b>' + ''.join(f'<div><span>{i + 1}</span>{e(g)}</div>' for i, g in enumerate(les['goals'])) + '</div>'
             '</div>'
-            f'<div class="qbox"><div class="art">{ART[md["type"]]}</div><img class="q" src="{qr(md["url"])}"><div class="k">{"READ THE ORIGINAL" if md["type"] == "article" else "WATCH THE VIDEO" if md["type"] == "video" else "LISTEN TO THE PODCAST"}</div>'
+            f'<div class="qbox"><div class="art">{ART[les.get("art", md["type"])]}</div><img class="q" src="{qr(md["url"])}"><div class="k">{"READ THE ORIGINAL" if md["type"] == "article" else "WATCH THE VIDEO" if md["type"] == "video" else "LISTEN TO THE PODCAST"}</div>'
             f'<div class="t">{e(md["title"])}</div><div class="s">{e(md["src"])}</div><div class="u">{e(md["short"])}</div></div></div>'
             f'<div class="meta"><div><b>Level</b>B1+ · PET · ages 12–14</div><div><b>Time</b>{e(les["time"])}</div><div><b>Language</b>{e(les["lang"])}</div><div><b>Skills</b>{e(les["skills"])}</div></div>')
     out.append(hero)
@@ -468,6 +497,24 @@ def worksheet(les, exn):
                     ''.join('<span class="wl"></span>' for _ in range(13)))
             out.append(f'<div class="sec pb"><div class="sh"><span class="no">{no}</span><h2>{e(b["title"])}</h2><span class="lb">{e(b["ex"])}</span></div><p class="in">{e(b["instr"])}</p>{body}</div>')
             key.append((no, b['title'] + ' (model answer)', None, b['model']))
+        elif t == 'open':
+            txt = e(b['text']).replace('___', '<span style="display:inline-block;width:22mm;border-bottom:1px solid #1A2744"></span>')
+            txt = re.sub(r'\((\d)\)', r'<b>(\1)</b>', txt)
+            out.append(sec(no, b['title'], b['ex'], b['instr'], f'<div class="cloze">{txt}</div>'))
+            key.append((no, b['title'], ' · '.join(f'{i + 1} {a.replace("|", " / ")}' for i, a in enumerate(b['items']))))
+        elif t == 'gapped':
+            txt = e(b['text']).replace('___', '<span style="display:inline-block;width:12mm;border-bottom:1px solid #1A2744"></span>')
+            txt = re.sub(r'\((\d)\)', r'<b>(\1)</b>', txt)
+            opts = ''.join(f'<tr><td class="lt">{L[j]}</td><td>{e(x)}</td></tr>' for j, x in enumerate(b['opts']))
+            out.append(sec(no, b['title'], b['ex'], b['instr'], f'<div class="cloze" style="line-height:1.75">{txt}</div><table style="margin-top:2mm">{opts}</table>'))
+            key.append((no, b['title'], ' · '.join(f'{i + 1} {a}' for i, a in enumerate(b['ans']))))
+        elif t == 'write2':
+            pr = ''.join(f'<p style="margin-bottom:1.5mm">{e(x)}</p>' for x in b['prompt'])
+            body = (f'<div class="mail"><div class="hd">{e(b.get("source", "Task"))}</div>{pr}</div>'
+                    '<div class="chk">' + ''.join(f'<div><span class="bx" style="width:4mm;height:4mm;margin-right:2mm"></span>{e(c)}</div>' for c in b['tips']) + '</div>' +
+                    ''.join('<span class="wl"></span>' for _ in range(14)))
+            out.append(f'<div class="sec pb"><div class="sh"><span class="no">{no}</span><h2>{e(b["title"])}</h2><span class="lb">{e(b["ex"])}</span></div><p class="in">{e(b["instr"])}</p>{body}</div>')
+            key.append((no, b['title'] + ' (model answer)', None, b['model']))
     # my words
     words = [w for b in les['blocks'] if b['t'] == 'words' for w in b['items']]
     out.append('<div class="sec pb"><div class="sh"><span class="no">★</span><h2>My word list</h2><span class="lb">Keep this page</span></div><p class="in">The key words of the lesson. Write a translation or your own example next to each one.</p><table>' +
@@ -495,73 +542,76 @@ def ws_footer(les):
 
 # ============================== IF App course ==============================
 def app_course():
-    units_l = []
-    l1, l2, l3 = U.LESSONS
-    def blk(les, t, title=None):
-        return [b for b in les['blocks'] if b['t'] == t and (title is None or title in b['title'])]
-    def words(les):
-        return [{'w': w[0], 'p': w[1], 'd': w[2], 'e': w[4], 'ru': w[3]} for b in blk(les, 'words') for w in b['items']]
+    def words(les): return [{'w': w[0], 'p': w[1], 'd': w[2], 'e': w[4], 'ru': w[3]} for b in les['blocks'] if b['t'] == 'words' for w in b['items']]
     def mcx(items): return [{'t': 'mc', 'q': q, 'o': o, 'a': a} for q, o, a in items]
-    def gapx(items, bank=None):
-        out = []
-        for s, a in items:
-            m = re.match(r'(.*)\(([^)]+)\)(.*)', s)
-            out.append({'t': 'gap', 'q': s.replace('___', '___'), 'a': [a]})
-        return out
     def tfx(items): return [{'t': 'tf', 'q': s, 'a': a, 'why': w} for s, a, w in items]
-    lessons = []
-    # 1.1
-    txt = blk(l1, 'text')[0]
-    lessons += [
-      {'id': '1.1v', 'type': 'vocab', 'title': '1.1 Key words: sleep', 'words': words(l1)},
-      {'id': '1.1r', 'type': 'reading', 'title': '1.1 Reading: Night owls', 'text': '\n\n'.join(p[1] for p in txt['paras']) + '\n\n' + txt['credit'],
-       'ex': tfx(blk(l1, 'tf')[0]['items']) + mcx(blk(l1, 'mc')[0]['items'])},
-      {'id': '1.1p', 'type': 'grammar', 'title': '1.1 Exam practice: PET Reading Part 5',
-       'rule': '<p>' + e(blk(l1, 'cloze')[0]['text']).replace('___', '______') + '</p><p>Choose the word that fits each gap.</p>',
-       'ex': [{'t': 'mc', 'q': f'Gap {i + 1}', 'o': o, 'a': a} for i, (o, a) in enumerate(blk(l1, 'cloze')[0]['items'])]},
-      {'id': '1.2v', 'type': 'vocab', 'title': '1.2 Key words: from the podcast', 'words': words(l2)},
-      {'id': '1.2l', 'type': 'video', 'title': '1.2 Podcast: Why you need a good night’s sleep', 'yt': l2['media']['yt'], 'src': 'BBC Learning English on YouTube · the BBC page has the transcript',
-       'intro': 'BBC Learning English · 6 Minute English · 31 October 2024 · 6 min. Listen once for the quiz answer, then again for the questions.',
-       'ex': mcx(blk(l2, 'mc', 'quiz')[0]['items'] + blk(l2, 'mc', 'detail')[0]['items'])},
-      {'id': '1.2g', 'type': 'grammar', 'title': '1.2 Grammar: verb + -ing or to + infinitive',
-       'rule': '<p><b>+ -ing:</b> enjoy, avoid, mind, finish, keep, can’t stand, suggest — <i>I avoid drinking cola in the evening.</i></p><p><b>+ to + infinitive:</b> want, decide, hope, plan, need, agree, promise — <i>I’ve decided to go to bed at ten.</i></p><p><b>The meaning changes:</b> stop, remember, forget, try — <i>I stopped checking my phone. / I stopped to check my phone.</i></p>',
-       'ex': [{'t': 'gap', 'q': s, 'a': [a]} for s, a in blk(l2, 'gaps', '-ing')[0]['items']]},
-      {'id': '1.3v', 'type': 'vocab', 'title': '1.3 Key words: tired brains', 'words': words(l3)},
-      {'id': '1.3w', 'type': 'video', 'title': '1.3 Video: What would happen if you didn’t sleep?', 'yt': l3['media']['yt'],
-       'intro': 'A TED-Ed video, about 4 minutes. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.',
-       'ex': tfx(blk(l3, 'tf')[0]['items']) + [
-         {'t': 'mc', 'q': 'How old was Randy Gardner in 1965?', 'o': ['15', '17', '21'], 'a': 1},
-         {'t': 'mc', 'q': 'How long did he stay awake?', 'o': ['64 hours', '164 hours', '264 hours'], 'a': 2},
-         {'t': 'mc', 'q': 'What happened first?', 'o': ['His eyes stopped focusing.', 'He became moody.', 'He couldn’t remember things.'], 'a': 0},
-         {'t': 'mc', 'q': 'How much sleep do adolescents need, according to the video?', 'o': ['7–8 hours', 'about 10 hours', '12 hours'], 'a': 1},
-         {'t': 'mc', 'q': 'What percentage of US adolescents are regularly sleep-deprived?', 'o': ['30%', '50%', '66%'], 'a': 2}]},
-      {'id': '1.3g', 'type': 'grammar', 'title': '1.3 Language: giving advice',
-       'rule': '<p><b>should / shouldn’t + verb:</b> <i>You should go to bed earlier.</i></p><p><b>ought to + verb:</b> <i>You ought to switch your phone off.</i></p><p><b>had better (not) + verb</b> (strong): <i>You’d better tell your teacher.</i></p><p><b>If I were you, I’d… / Why don’t you…?</b> (friendly): <i>If I were you, I’d take a short nap.</i></p>',
-       'ex': [{'t': 'mc', 'q': 'Choose the correct sentence.', 'o': [a, s], 'a': 0} if i % 2 == 0 else {'t': 'mc', 'q': 'Choose the correct sentence.', 'o': [s, a], 'a': 1} for i, (s, a) in enumerate(blk(l3, 'gaps', 'mistake')[0]['items'])]},
-      {'id': 's', 'type': 'speaking', 'title': 'Speaking: PET Parts 1, 3 and 4'},
-      {'id': 'c', 'type': 'check', 'title': 'Unit check',
-       'ex': [{'t': 'mc', 'q': f'Which word or phrase means: “{w[2]}”?', 'o': o, 'a': o.index(w[0])}
-              for w, o in ((w, (lambda r, w=w, pool=[x[0] for b in l for x in b['items']]: sorted(set([w[0]] + r.sample([p for p in pool if p != w[0]], 2)), key=lambda z: r.random()))(random.Random(w[0]))) for l in [[bb for les in U.LESSONS for bb in les['blocks'] if bb['t'] == 'words']] for b in l for w in b['items'][::2])]},
-    ]
-    talk = blk(l1, 'talk', 'opinion')[0]['qs'][:2] + blk(l2, 'talk', 'Talk about')[0]['qs'][:2] + ['Part 3 · ' + blk(l3, 'p3')[0]['centre'] + ' Talk about: ' + ', '.join(blk(l3, 'p3')[0]['items']) + '.']
+    units = []
+    for M in UNITS:
+        lessons = []; talk = []; allw = []
+        for les in M.LESSONS:
+            n, B, md = les['n'], les['blocks'], les['media']
+            ws = words(les); allw += ws
+            if ws: lessons.append({'id': n + 'v', 'type': 'vocab', 'title': f'{n} Key words', 'words': ws})
+            tf = [x for b in B if b['t'] == 'tf' for x in tfx(b['items'])]
+            mc = [x for b in B if b['t'] == 'mc' for x in mcx(b['items'])]
+            if md['type'] == 'article':
+                txt = [b for b in B if b['t'] == 'text'][0]
+                lessons.append({'id': n + 'r', 'type': 'reading', 'title': f'{n} Reading: {txt["title"]}', 'text': '\n\n'.join(p[1] for p in txt['paras']) + '\n\n' + txt['credit'], 'ex': tf + mc + les.get('app_ex', [])})
+            else:
+                lessons.append({'id': n + ('l' if md['type'] == 'podcast' else 'w'), 'type': 'video', 'title': f'{n} {"Podcast" if md["type"] == "podcast" else "Video"}: {md["title"]}', 'yt': md['yt'],
+                                **({'src': 'BBC Learning English on YouTube · the BBC page has the transcript'} if md['type'] == 'podcast' else {}),
+                                'intro': md['src'] + '. ' + ('Listen once for the main idea, then again for the questions.' if md['type'] == 'podcast' else 'Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.'),
+                                'ex': tf + mc + les.get('app_ex', [])})
+            for i, b in enumerate(B):
+                if b['t'] == 'rule':
+                    nxt = next((x for x in B[i + 1:] if x['t'] == 'gaps'), None)
+                    rule = ''.join(f'<p><b>{e(h)}:</b> {e(", ".join(w_))} — <i>{e(x_)}</i></p>' for h, w_, x_ in b['cols'])
+                    if nxt and nxt.get('fix'): ex = [{'t': 'mc', 'q': 'Choose the correct sentence.', 'o': ([a, s_] if j % 2 == 0 else [s_, a]), 'a': (0 if j % 2 == 0 else 1)} for j, (s_, a) in enumerate(nxt['items'])]
+                    elif nxt: ex = [{'t': 'gap', 'q': s_, 'a': [a]} for s_, a in nxt['items']]
+                    else: ex = []
+                    lessons.append({'id': n + 'g', 'type': 'grammar', 'title': f'{n} Grammar: {b["title"]}', 'rule': rule, 'ex': ex})
+                if b['t'] == 'cloze':
+                    lessons.append({'id': n + 'p', 'type': 'grammar', 'title': f'{n} Exam practice: {b["title"]}', 'rule': '<p>' + e(b['text']).replace('___', '______') + '</p><p>Choose the word that fits each gap.</p>',
+                                    'ex': [{'t': 'mc', 'q': f'Gap {j + 1}', 'o': o, 'a': a} for j, (o, a) in enumerate(b['items'])]})
+                if b['t'] == 'open':
+                    lessons.append({'id': n + 'o', 'type': 'grammar', 'title': f'{n} Exam practice: {b["title"]}', 'rule': '<p>' + e(b['text']).replace('___', '______') + '</p><p>Write one word in each gap.</p>',
+                                    'ex': [{'t': 'gap', 'q': f'Gap {j + 1}: ___', 'a': a.split('|')} for j, a in enumerate(b['items'])]})
+                if b['t'] == 'gapped':
+                    lessons.append({'id': n + 'q', 'type': 'grammar', 'title': f'{n} Exam practice: {b["title"]}', 'rule': '<p>' + e(b['text']).replace('___', '______') + '</p>' + ''.join(f'<p><b>{L[j]}</b> {e(x)}</p>' for j, x in enumerate(b['opts'])),
+                                    'ex': [{'t': 'mc', 'q': f'Which sentence fits gap {j + 1}?', 'o': [f'{L[x]} {b["opts"][x]}' for x in range(len(b['opts']))], 'a': L.index(a)} for j, a in enumerate(b['ans'])]})
+                if b['t'] == 'talk' and b['part'] == 'Speak': talk += b['qs'][:2]
+                if b['t'] == 'p3': talk.append('Part 3 · ' + b['centre'] + ' Talk about: ' + ', '.join(b['items']) + '.')
+        lessons.append({'id': 's', 'type': 'speaking', 'title': 'Speaking: PET Parts 1, 3 and 4'})
+        r = random.Random('check-' + M.UNIT['n']); pool = [w['w'] for w in allw]; chk = []
+        for w in allw[::2]:
+            o = [w['w']] + r.sample([p for p in pool if p != w['w']], 2); r.shuffle(o)
+            chk.append({'t': 'mc', 'q': f'Which word or phrase means: “{w["d"]}”?', 'o': o, 'a': o.index(w['w'])})
+        lessons.append({'id': 'c', 'type': 'check', 'title': 'Unit check', 'ex': chk})
+        nn = M.UNIT['n']
+        units.append({'id': 'u' + nn, 'title': M.UNIT['title'], 'topic': f'Lessons {nn}.1–{nn}.3', 'talk': talk, 'lessons': lessons})
     course = {'id': 'pet-teens', 'track': 'exam', 'level': 'B1', 'icon': '🌙', 'video': True,
               'title': 'IF PET Teens B1+', 'sub': 'Real articles, BBC podcasts and TED-Ed videos for 12–14s',
               'blurb': 'IF Academy’s own PET course for teenagers: each unit has a real science article, a BBC 6 Minute English podcast and a TED-Ed video, with the PET reading, listening, speaking and writing tasks around them.',
-              'units': [{'id': 'u1', 'title': U.UNIT['title'], 'topic': 'Lessons 1.1–1.3', 'talk': talk, 'lessons': lessons}]}
-    head = ('/* IF PET Teens B1+ (13 Dec 2026): the app side of the class course in IF Online Classroom (decks pet-teens-1-1…3).\n'
-            '   Built by tools/pet-teens/build.py — do not edit by hand. Videos and the podcast play from YouTube; the reading is an IF\n'
-            '   adaptation of a CC BY 4.0 article (credited). All questions are IF Academy\'s own. */\n')
+              'units': units}
+    head = ('/* IF PET Teens B1+ (13 Dec 2026): the app side of the class course in IF Online Classroom (decks pet-teens-<unit>-<lesson>).\n'
+            '   Built by tools/pet-teens/build.py — do not edit by hand. Videos and podcasts play from YouTube; the readings are IF\n'
+            '   adaptations of CC BY 4.0 articles (credited). All questions are IF Academy\'s own. */\n')
     open(os.path.join(ROOT, 'app/courses/pet-teens.js'), 'w').write(head + 'IFX.course(' + json.dumps(course, ensure_ascii=False, indent=0) + ');\n')
 
 # ============================== main ==============================
 def main():
+    global U
     idx_p = os.path.join(ROOT, 'lessons/index.json'); idx = json.load(open(idx_p))
     media_p = os.path.join(ROOT, 'lessons/ifge-media.json'); media = json.load(open(media_p))
     with sync_playwright() as p:
         br = p.chromium.launch()
         sp = br.new_page(viewport={'width': 1440, 'height': 810}, device_scale_factor=2)
         wp = br.new_page()
-        for les in U.LESSONS:
+        only = set(sys.argv[1:])
+        for UM in UNITS:
+          if only and UM.UNIT['n'] not in only: continue
+          U = UM
+          for les in UM.LESSONS:
             deck = 'pet-teens-' + les['id']; out = os.path.join(ROOT, 'lessons', deck)
             exn = {}; n = 0
             for bi, b in enumerate(les['blocks']):

@@ -9,7 +9,7 @@ COURSE = 'IF PET Teens B1+'
 UNIT = {'n': '1', 'title': 'Sleep mode', 'sub': 'Why teenagers are tired, and what to do about it'}
 
 L1 = {
-  'id': '1-1', 'n': '1.1', 'title': 'Night owls', 'kind': 'Reading lesson',
+  'id': '1-1', 'n': '1.1', 'title': 'Night owls', 'kind': 'Reading lesson', 'art': 'moon',
   'lead': 'Is it hard to fall asleep before eleven and even harder to get up at seven? Science says you are not lazy.',
   'time': '80 minutes', 'lang': 'Sleep words · phrasal verbs', 'skills': 'Reading · speaking',
   'tags': 'your body clock · a real science article for young people · PET Reading Parts 3 and 5 · a class sleep survey',
@@ -178,7 +178,7 @@ L2 = {
 }
 
 L3 = {
-  'id': '1-3', 'n': '1.3', 'title': 'Eleven days awake', 'kind': 'Video lesson',
+  'id': '1-3', 'n': '1.3', 'title': 'Eleven days awake', 'kind': 'Video lesson', 'art': 'clock',
   'lead': 'In 1965, a 17-year-old student stayed awake for 264 hours. What happened to his brain?',
   'time': '80 minutes', 'lang': 'Giving advice', 'skills': 'Listening · speaking · writing',
   'tags': 'a TED-Ed video · advice language · PET Speaking Part 3 · PET Writing Part 1: an email',
@@ -253,6 +253,11 @@ L3 = {
                ['Write soon! Sam', None]],
      'model': 'Hi Sam,\nSorry to hear you can’t sleep! Last year I felt really nervous the week before my exams, so I know how you feel. The night before each exam I read my notes once, then I stopped studying at nine and had a hot shower. If I were you, I’d go to bed at the same time every night, even at the weekend. You should also switch off your phone an hour before bed. And yes, I think you should stop gaming in the evenings, because it keeps your brain busy and the light from the screen makes you less sleepy.\nGood luck!\nAlex'},
   ],
+  'app_ex': [{'t': 'mc', 'q': 'How old was Randy Gardner in 1965?', 'o': ['15', '17', '21'], 'a': 1},
+             {'t': 'mc', 'q': 'How long did he stay awake?', 'o': ['64 hours', '164 hours', '264 hours'], 'a': 2},
+             {'t': 'mc', 'q': 'What happened first?', 'o': ['His eyes stopped focusing.', 'He became moody.', 'He couldn’t remember things.'], 'a': 0},
+             {'t': 'mc', 'q': 'How much sleep do adolescents need, according to the video?', 'o': ['7–8 hours', 'about 10 hours', '12 hours'], 'a': 1},
+             {'t': 'mc', 'q': 'What percentage of US adolescents are regularly sleep-deprived?', 'o': ['30%', '50%', '66%'], 'a': 2}],
   'homework': ['Finish your email to Sam (about 100 words) and check it with the checklist on your worksheet.', 'Do the Video lesson and the Unit check in the IF App (PET Teens · Unit 1).'],
 }
 

@@ -1,6 +1,6 @@
-/* IF PET Teens B1+ (13 Dec 2026): the app side of the class course in IF Online Classroom (decks pet-teens-1-1…3).
-   Built by tools/pet-teens/build.py — do not edit by hand. Videos and the podcast play from YouTube; the reading is an IF
-   adaptation of a CC BY 4.0 article (credited). All questions are IF Academy's own. */
+/* IF PET Teens B1+ (13 Dec 2026): the app side of the class course in IF Online Classroom (decks pet-teens-<unit>-<lesson>).
+   Built by tools/pet-teens/build.py — do not edit by hand. Videos and podcasts play from YouTube; the readings are IF
+   adaptations of CC BY 4.0 articles (credited). All questions are IF Academy's own. */
 IFX.course({
 "id": "pet-teens",
 "track": "exam",
@@ -26,7 +26,7 @@ IFX.course({
 {
 "id": "1.1v",
 "type": "vocab",
-"title": "1.1 Key words: sleep",
+"title": "1.1 Key words",
 "words": [
 {
 "w": "fall asleep",
@@ -89,7 +89,7 @@ IFX.course({
 {
 "id": "1.1r",
 "type": "reading",
-"title": "1.1 Reading: Night owls",
+"title": "1.1 Reading: Night owls: why your body clock runs late",
 "text": "Do you find it hard to fall asleep before eleven, and even harder to get out of bed at seven? You are not lazy: something real is happening inside your body. Sleep experts in the United States say that children aged 6 to 13 need nine to eleven hours of sleep a night, and teenagers aged 14 to 17 need eight to ten. But many teenagers get much less, and the sleep they do get is often broken.\n\nTwo systems decide when we sleep. The first is your body clock. It follows light and dark: when it gets dark, your brain starts producing a hormone called melatonin, which makes you feel sleepy. The second is sleep pressure. The longer you stay awake, the stronger it gets, a bit like a balloon slowly filling with air. Sleep empties the balloon again.\n\nAround the time of puberty, the body clock moves. Melatonin arrives later in the evening, so teenagers often don’t feel sleepy until long after their parents and younger brothers and sisters. The light from phones and tablets can push the clock even later. Then, at the weekend, many teens stay up late and sleep in until lunchtime. On Monday morning their body feels as if it has flown to another country. Scientists call this “social jet lag”.\n\nWhy does it matter? While you sleep, your brain organises and stores what you learned during the day, so poor sleep makes it harder to remember, concentrate and make good decisions. Tired people also feel stress and anger more strongly. Lack of sleep can even change your appetite and make your immune system weaker, so you catch colds more easily.\n\nThe good news is that small changes help. Try to go to bed and get up at the same time every day, even at the weekend. Switch off screens about an hour before bed, and keep your bedroom cool, quiet and dark. Avoid coffee, cola and energy drinks in the afternoon and evening. And if you need a nap, keep it short, 15 to 30 minutes, and take it early in the day.\n\nAdapted by IF Academy from “To Sleep or not to Sleep in Your Teens? Choose Sleep!” by H. Lara, A. Alkozei and R. L. Gómez, Frontiers for Young Minds, 2026 (CC BY 4.0).",
 "ex": [
 {
@@ -176,7 +176,7 @@ IFX.course({
 {
 "id": "1.1p",
 "type": "grammar",
-"title": "1.1 Exam practice: PET Reading Part 5",
+"title": "1.1 Exam practice: PET Reading Part 5: Mia’s blog",
 "rule": "<p>Last month our class did a sleep challenge. For a week, we had to (1) ______ our phones in the kitchen every night. On the first night I couldn’t (2) ______ asleep for ages. But by Wednesday I was (3) ______ to bed at ten and waking up before my alarm. My teacher said I could (4) ______ much better in lessons. At the weekend I didn’t (5) ______ until lunchtime like I usually do. I’m not sure I’ll (6) ______ doing it forever, but I feel great!</p><p>Choose the word that fits each gap.</p>",
 "ex": [
 {
@@ -250,7 +250,7 @@ IFX.course({
 {
 "id": "1.2v",
 "type": "vocab",
-"title": "1.2 Key words: from the podcast",
+"title": "1.2 Key words",
 "words": [
 {
 "w": "take a nap",
@@ -316,7 +316,7 @@ IFX.course({
 "title": "1.2 Podcast: Why you need a good night’s sleep",
 "yt": "j2PdEQpu5js",
 "src": "BBC Learning English on YouTube · the BBC page has the transcript",
-"intro": "BBC Learning English · 6 Minute English · 31 October 2024 · 6 min. Listen once for the quiz answer, then again for the questions.",
+"intro": "BBC Learning English · 6 Minute English · 31 Oct 2024 · 6 min. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
 "t": "mc",
@@ -393,7 +393,7 @@ IFX.course({
 {
 "id": "1.2g",
 "type": "grammar",
-"title": "1.2 Grammar: verb + -ing or to + infinitive",
+"title": "1.2 Grammar: Verb + -ing or to + infinitive",
 "rule": "<p><b>+ -ing:</b> enjoy, avoid, mind, finish, keep, can’t stand, suggest — <i>I avoid drinking cola in the evening.</i></p><p><b>+ to + infinitive:</b> want, decide, hope, plan, need, agree, promise — <i>I’ve decided to go to bed at ten.</i></p><p><b>The meaning changes:</b> stop, remember, forget, try — <i>I stopped checking my phone. / I stopped to check my phone.</i></p>",
 "ex": [
 {
@@ -457,7 +457,7 @@ IFX.course({
 {
 "id": "1.3v",
 "type": "vocab",
-"title": "1.3 Key words: tired brains",
+"title": "1.3 Key words",
 "words": [
 {
 "w": "stay awake",
@@ -522,7 +522,7 @@ IFX.course({
 "type": "video",
 "title": "1.3 Video: What would happen if you didn’t sleep?",
 "yt": "dqONk48l5vY",
-"intro": "A TED-Ed video, about 4 minutes. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"intro": "TED-Ed · Claudia Aguirre · YouTube · 4 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
@@ -603,8 +603,8 @@ IFX.course({
 {
 "id": "1.3g",
 "type": "grammar",
-"title": "1.3 Language: giving advice",
-"rule": "<p><b>should / shouldn’t + verb:</b> <i>You should go to bed earlier.</i></p><p><b>ought to + verb:</b> <i>You ought to switch your phone off.</i></p><p><b>had better (not) + verb</b> (strong): <i>You’d better tell your teacher.</i></p><p><b>If I were you, I’d… / Why don’t you…?</b> (friendly): <i>If I were you, I’d take a short nap.</i></p>",
+"title": "1.3 Grammar: Giving advice",
+"rule": "<p><b>should / shouldn’t + verb:</b> You should go to bed earlier., You shouldn’t drink cola at night. — <i>Most common, polite advice.</i></p><p><b>ought to + verb:</b> You ought to switch your phone off. — <i>The same meaning as should, a little more formal.</i></p><p><b>had better (not) + verb:</b> You’d better tell your teacher., You’d better not be late again. — <i>Strong advice: something bad will happen if you don’t.</i></p><p><b>If I were you, I’d… / Why don’t you…?:</b> If I were you, I’d take a short nap., Why don’t you try a sleep app? — <i>Friendly, informal advice.</i></p>",
 "ex": [
 {
 "t": "mc",
@@ -676,8 +676,8 @@ IFX.course({
 "t": "mc",
 "q": "Which word or phrase means: “to start sleeping”?",
 "o": [
-"stay up",
-"get some shut-eye",
+"knock-on effect",
+"fight or flight",
 "fall asleep"
 ],
 "a": 2
@@ -686,59 +686,59 @@ IFX.course({
 "t": "mc",
 "q": "Which word or phrase means: “to sleep later than usual in the morning”?",
 "o": [
-"waste",
-"focus",
-"sleep in"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "Which word or phrase means: “a chemical in your body that controls how it works”?",
-"o": [
-"take a nap",
-"recover",
-"hormone"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "Which word or phrase means: “a plan of what happens and when”?",
-"o": [
-"take in",
-"adolescent",
-"schedule"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "Which word or phrase means: “to have a short sleep during the day”?",
-"o": [
-"deprivation",
-"take a nap",
-"waste"
+"get some shut-eye",
+"sleep in",
+"sleep on it"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "Which word or phrase means: “to get some sleep”?",
+"q": "Which word or phrase means: “a chemical in your body that controls how it works”?",
 "o": [
-"get some shut-eye",
-"sleep in",
+"body clock",
+"hormone",
 "fight or flight"
 ],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a plan of what happens and when”?",
+"o": [
+"uncoordinated",
+"schedule",
+"fight or flight"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to have a short sleep during the day”?",
+"o": [
+"take a nap",
+"focus",
+"adolescent"
+],
 "a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to get some sleep”?",
+"o": [
+"uncoordinated",
+"get some shut-eye",
+"take in"
+],
+"a": 1
 },
 {
 "t": "mc",
 "q": "Which word or phrase means: “to wait until tomorrow before you decide something”?",
 "o": [
 "sleep on it",
-"waste",
-"focus"
+"deprivation",
+"stay up"
 ],
 "a": 0
 },
@@ -746,51 +746,2365 @@ IFX.course({
 "t": "mc",
 "q": "Which word or phrase means: “the body’s reaction to danger: you get ready to fight or to run”?",
 "o": [
-"uncoordinated",
-"concentrate",
-"fight or flight"
+"sleep-deprived",
+"fight or flight",
+"sleep on it"
 ],
-"a": 2
+"a": 1
 },
 {
 "t": "mc",
 "q": "Which word or phrase means: “to not go to sleep”?",
 "o": [
-"adolescent",
-"body clock",
-"stay awake"
+"fall asleep",
+"stay awake",
+"sleep on it"
 ],
-"a": 2
+"a": 1
 },
 {
 "t": "mc",
 "q": "Which word or phrase means: “often changing from happy to angry or sad”?",
 "o": [
 "stay up",
-"schedule",
-"moody"
+"moody",
+"take a nap"
 ],
-"a": 2
+"a": 1
 },
 {
 "t": "mc",
 "q": "Which word or phrase means: “to see clearly; to give your attention to one thing”?",
 "o": [
-"uncoordinated",
-"take in",
-"focus"
+"moody",
+"focus",
+"sleep in"
 ],
-"a": 2
+"a": 1
 },
 {
 "t": "mc",
 "q": "Which word or phrase means: “material that the body or a place doesn’t need and gets rid of”?",
 "o": [
+"recover",
 "waste",
-"adolescent",
-"doze"
+"fight or flight"
+],
+"a": 1
+}
+]
+}
+]
+},
+{
+"id": "u2",
+"title": "Food for thought",
+"topic": "Lessons 2.1–2.3",
+"talk": [
+"Should schools sell fizzy drinks and sweets? Why or why not?",
+"Which tip from the article would be easiest for you to follow?",
+"How much water do you drink in a day?",
+"How many hours a day do you spend on your phone?",
+"Part 3 · Which snacks should the school café sell? Talk about: fresh fruit cups, homemade popcorn, yoghurt with no added sugar, nuts and seeds, cheese and crackers, smoothies made in the café."
+],
+"lessons": [
+{
+"id": "2.1v",
+"type": "vocab",
+"title": "2.1 Key words",
+"words": [
+{
+"w": "label",
+"p": "noun",
+"d": "a piece of paper on a product that gives information about it",
+"e": "Check the label to see how much sugar is inside.",
+"ru": "этикетка"
+},
+{
+"w": "ingredient",
+"p": "noun",
+"d": "one of the foods that are used to make a dish or product",
+"e": "Sugar is the second ingredient in this cereal.",
+"ru": "ингредиент"
+},
+{
+"w": "serving",
+"p": "noun",
+"d": "the amount of food that one person usually eats at one time",
+"e": "One serving is 30 grams, but I usually eat more.",
+"ru": "порция"
+},
+{
+"w": "energy",
+"p": "noun",
+"d": "the power your body gets from food to move and think",
+"e": "Glucose gives your brain energy.",
+"ru": "энергия"
+},
+{
+"w": "habit",
+"p": "noun",
+"d": "something you do often, almost without thinking",
+"e": "Eating sweets after dinner has become a habit.",
+"ru": "привычка"
+},
+{
+"w": "hidden",
+"p": "adjective",
+"d": "difficult to see or find",
+"e": "There is hidden sugar in many sauces.",
+"ru": "скрытый"
+},
+{
+"w": "natural",
+"p": "adjective",
+"d": "coming from nature, not made by people",
+"e": "Fruit has natural sugar and also vitamins.",
+"ru": "натуральный, природный"
+},
+{
+"w": "tooth decay",
+"p": "noun",
+"d": "damage to your teeth that makes holes in them",
+"e": "Too many fizzy drinks can cause tooth decay.",
+"ru": "кариес"
+}
+]
+},
+{
+"id": "2.1r",
+"type": "reading",
+"title": "2.1 Reading: Sugar: the master of disguise",
+"text": "Why do we eat cake on our birthdays and not something sour or bitter? Most people simply like sugar, and for most of us “sweet” means “pleasant”. We learn this very early. A baby’s first food, milk, contains a sweet sugar called lactose, and newborn babies relax when they taste something sweet.\n\nSugar gives us glucose, the main source of energy for the cells in our brain. When we eat something sweet, the brain’s reward system releases a chemical called dopamine, which makes us feel good. Our brain remembers that pleasure and pushes us to go back for another bite. That is how eating sweets can become a habit.\n\nNot all sugar is the same. The natural sugar in fruit, vegetables and milk comes together with fibre, vitamins and minerals. “Free” sugar is the sugar that is added to food and drinks. The World Health Organization says that most people, especially children and teenagers, eat more free sugar than they need, and it is often hidden: in ketchup, breakfast cereals, yoghurt and even bread.\n\nSo how can you find it? Read the label. Sugar has many names, such as fructose, maltose, corn syrup, honey and fruit juice concentrate. “Low sugar” usually means 5 grams or less in one serving, and “sugar-free” means less than half a gram. “No added sugars” can still mean natural sugar. Be careful with low-fat yoghurt, which often has extra sugar, and check the size of a serving: most of us pour more cereal into the bowl than the label imagines.\n\nToo much sugar gives us lots of calories but very few nutrients. Over time, it increases the risk of putting on weight, heart disease and type 2 diabetes, and it is a main cause of tooth decay. Experts suggest that older children should eat no more than about 30 grams of free sugar a day, about seven sugar cubes. The best tips: choose whole foods, be careful with fizzy drinks, energy drinks and fruit juice, keep sweets for the weekend or special days, and cook at home when you can.\n\nAdapted by IF Academy from “Sugar: The Master of Disguise” by D. Guedes and M. Prada, Frontiers for Young Minds, 2025 (CC BY 4.0).",
+"ex": [
+{
+"t": "tf",
+"q": "Babies already like sweet tastes.",
+"a": true,
+"why": "Fact: milk contains a sweet sugar, lactose"
+},
+{
+"t": "tf",
+"q": "Sugar is only in sweets, cakes and drinks.",
+"a": false,
+"why": "Myth: it hides in ketchup, cereal, yoghurt and bread"
+},
+{
+"t": "tf",
+"q": "“Sugar-free” means there is no sugar at all.",
+"a": false,
+"why": "Myth: less than 0.5 g per serving"
+},
+{
+"t": "tf",
+"q": "Low-fat yoghurt often has extra sugar.",
+"a": true,
+"why": "Fact: sugar is added to improve the taste"
+},
+{
+"t": "mc",
+"q": "What does paragraph A say about babies?",
+"o": [
+"They don’t like any sugar.",
+"They relax when they taste something sweet.",
+"They prefer sour tastes.",
+"They need cake to grow."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Why can eating sweets become a habit?",
+"o": [
+"Our brain remembers the pleasure.",
+"Sweets are very cheap.",
+"We need sugar for our muscles.",
+"Our parents buy too many."
 ],
 "a": 0
+},
+{
+"t": "mc",
+"q": "What is the difference between natural and free sugar?",
+"o": [
+"Natural sugar has no calories.",
+"Free sugar is added to food and drinks.",
+"Free sugar is only in fruit.",
+"There is no difference."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "A food label says “sugar-free”. This means…",
+"o": [
+"it has no sugar at all.",
+"it has less than half a gram in one serving.",
+"it has 5 grams or less in one serving.",
+"it has only natural sugar."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How much free sugar a day is suggested for older children?",
+"o": [
+"about 3 sugar cubes",
+"about 5 sugar cubes",
+"about 7 sugar cubes",
+"about 12 sugar cubes"
+],
+"a": 2
+}
+]
+},
+{
+"id": "2.1o",
+"type": "grammar",
+"title": "2.1 Exam practice: PET Reading Part 6: the snack swap",
+"rule": "<p>Last week our class did a “snack swap”. Everybody brought a snack (1) ______ school and we read the labels together. I was really surprised. My favourite yoghurt had (2) ______ sugar than a chocolate biscuit! My friend Leo had a bottle of orange juice. He thought it was healthy, but (3) ______ was nearly as sweet as cola. Our teacher showed us (4) ______ to find the hidden names of sugar, like corn syrup. Now I always check the label (5) ______ I buy something. I haven’t given up sweets, but I eat them only (6) ______ the weekend.</p><p>Write one word in each gap.</p>",
+"ex": [
+{
+"t": "gap",
+"q": "Gap 1: ___",
+"a": [
+"to"
+]
+},
+{
+"t": "gap",
+"q": "Gap 2: ___",
+"a": [
+"more"
+]
+},
+{
+"t": "gap",
+"q": "Gap 3: ___",
+"a": [
+"it"
+]
+},
+{
+"t": "gap",
+"q": "Gap 4: ___",
+"a": [
+"how"
+]
+},
+{
+"t": "gap",
+"q": "Gap 5: ___",
+"a": [
+"before",
+"when",
+"whenever"
+]
+},
+{
+"t": "gap",
+"q": "Gap 6: ___",
+"a": [
+"at",
+"on"
+]
+}
+]
+},
+{
+"id": "2.2v",
+"type": "vocab",
+"title": "2.2 Key words",
+"words": [
+{
+"w": "a sweet tooth",
+"p": "phrase",
+"d": "a liking for sweet, sugary food and drink",
+"e": "My brother has a real sweet tooth.",
+"ru": "любовь к сладкому"
+},
+{
+"w": "luxury",
+"p": "noun",
+"d": "something expensive that you enjoy but do not need",
+"e": "In the past, sugar was a luxury.",
+"ru": "роскошь"
+},
+{
+"w": "commodity",
+"p": "noun",
+"d": "a product or natural material that people buy, sell and trade",
+"e": "Coffee and oil are important commodities.",
+"ru": "товар, сырьё"
+},
+{
+"w": "staggering",
+"p": "adjective",
+"d": "very shocking and surprising",
+"e": "The amount of sugar in that drink is staggering.",
+"ru": "ошеломляющий"
+},
+{
+"w": "fuel",
+"p": "noun",
+"d": "something that is burned to give heat or power, like oil or wood",
+"e": "Food is fuel for your body.",
+"ru": "топливо"
+},
+{
+"w": "flood the market",
+"p": "phrase",
+"d": "to sell a very large amount of a product, often cheaply",
+"e": "New phones flooded the market last year.",
+"ru": "наводнить рынок"
+},
+{
+"w": "eating habits",
+"p": "noun",
+"d": "what people eat, how much and how often",
+"e": "Our eating habits change when we are busy.",
+"ru": "пищевые привычки"
+},
+{
+"w": "obesity",
+"p": "noun",
+"d": "being very overweight in a way that is bad for your health",
+"e": "Doctors are worried about rising obesity.",
+"ru": "ожирение"
+}
+]
+},
+{
+"id": "2.2l",
+"type": "video",
+"title": "2.2 Podcast: Addicted to sugar",
+"yt": "FjU9qyTZ_OU",
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
+"intro": "BBC Learning English · 6 Minute English · 11 Jan 2024 · 6 min. Listen once for the main idea, then again for the questions.",
+"ex": [
+{
+"t": "mc",
+"q": "Which English monarch loved eating sugar so much that their teeth turned black?",
+"o": [
+"King Henry VIII",
+"Queen Elizabeth I",
+"Mary Queen of Scots"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "When did sugar arrive in England?",
+"o": [
+"in the 11th century",
+"in the 16th century",
+"in the 19th century"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "At that time, sugar was eaten by…",
+"o": [
+"farmers and workers.",
+"kings, queens and the very rich.",
+"children at school."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Professor Ulbe Bosma compares sugar to…",
+"o": [
+"gold.",
+"oil.",
+"water."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "According to the podcast, people ate more sugar when…",
+"o": [
+"their eating habits changed.",
+"sugar became healthier.",
+"doctors told them to."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "In the last 50 years, obesity and heart disease around the world have…",
+"o": [
+"doubled.",
+"tripled.",
+"stayed the same."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Who is hit hardest by sugar today?",
+"o": [
+"the richest people",
+"the poorest people",
+"older people"
+],
+"a": 1
+}
+]
+},
+{
+"id": "2.2g",
+"type": "grammar",
+"title": "2.2 Grammar: Quantifiers",
+"rule": "<p><b>countable: How many…?:</b> many, a few, not many, a lot of — <i>I eat a few biscuits. There aren’t many apples.</i></p><p><b>uncountable: How much…?:</b> much, a little, not much, a lot of — <i>I put a little sugar in my tea. There isn’t much juice.</i></p><p><b>both:</b> a lot of / lots of, some (+), any (– and ?), no — <i>There’s a lot of sugar in cola. Are there any sweets?</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "How ___ sugar do you put in your tea?",
+"a": [
+"much"
+]
+},
+{
+"t": "gap",
+"q": "How ___ cans of cola do you drink a week?",
+"a": [
+"many"
+]
+},
+{
+"t": "gap",
+"q": "I only eat ___ sweets at the weekend: two or three.",
+"a": [
+"a few"
+]
+},
+{
+"t": "gap",
+"q": "Could I have ___ milk in my coffee, please? Just a drop.",
+"a": [
+"a little"
+]
+},
+{
+"t": "gap",
+"q": "There isn’t ___ time. The film starts in five minutes!",
+"a": [
+"much"
+]
+},
+{
+"t": "gap",
+"q": "There are ___ hidden sugars in ketchup. Read the label!",
+"a": [
+"a lot of"
+]
+},
+{
+"t": "gap",
+"q": "Not ___ people in the past could buy sugar.",
+"a": [
+"many"
+]
+},
+{
+"t": "gap",
+"q": "We’ve got ___ fruit left: one apple and one banana.",
+"a": [
+"a little"
+]
+}
+]
+},
+{
+"id": "2.3v",
+"type": "vocab",
+"title": "2.3 Key words",
+"words": [
+{
+"w": "crave",
+"p": "verb",
+"d": "to want something very much",
+"e": "After school I always crave something sweet.",
+"ru": "жаждать, очень хотеть"
+},
+{
+"w": "taste buds",
+"p": "noun",
+"d": "the small parts on your tongue that let you taste",
+"e": "Your taste buds tell you if food is sweet or salty.",
+"ru": "вкусовые рецепторы"
+},
+{
+"w": "reward",
+"p": "noun",
+"d": "something good you get for doing something",
+"e": "The brain’s reward system makes us want more.",
+"ru": "награда"
+},
+{
+"w": "gut",
+"p": "noun",
+"d": "the long tube in your body that food goes through after your stomach",
+"e": "Your gut also sends messages to your brain.",
+"ru": "кишечник"
+},
+{
+"w": "variety",
+"p": "noun",
+"d": "a lot of different kinds of something",
+"e": "A healthy diet has a lot of variety.",
+"ru": "разнообразие"
+},
+{
+"w": "go bad",
+"p": "phrasal verb",
+"d": "to become old and not safe to eat",
+"e": "Milk goes bad if you leave it in the sun.",
+"ru": "испортиться"
+},
+{
+"w": "addictive",
+"p": "adjective",
+"d": "making you want to have more and more",
+"e": "Some games are really addictive.",
+"ru": "вызывающий привыкание"
+},
+{
+"w": "in moderation",
+"p": "phrase",
+"d": "not too much, not too often",
+"e": "Sweets are fine in moderation.",
+"ru": "в меру"
+}
+]
+},
+{
+"id": "2.3w",
+"type": "video",
+"title": "2.3 Video: How sugar affects the brain",
+"yt": "lEXBxijQREo",
+"intro": "TED-Ed · Nicole Avena · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ex": [
+{
+"t": "tf",
+"q": "Sugar is only added to sweets and desserts.",
+"a": false,
+"why": "Myth: also tomato sauce, yoghurt, granola bars"
+},
+{
+"t": "tf",
+"q": "Your gut has sugar receptors too.",
+"a": true,
+"why": "Fact: they tell the brain you are full"
+},
+{
+"t": "tf",
+"q": "Broccoli makes your brain release dopamine, like sugar.",
+"a": false,
+"why": "Myth: broccoli has no effect"
+},
+{
+"t": "tf",
+"q": "A piece of cake once in a while will hurt you.",
+"a": false,
+"why": "Myth: too much, too often is the problem"
+},
+{
+"t": "mc",
+"q": "What question does the reward system answer?",
+"o": [
+"Am I hungry?",
+"Should I do that again?",
+"Is this food safe?"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What do the sugar receptors in your gut tell the brain?",
+"o": [
+"that you are full",
+"that the food is cold",
+"that you need water"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "If you eat the same balanced meal many days in a row, dopamine…",
+"o": [
+"goes up more and more.",
+"spikes less and less.",
+"stops at once."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Why does the brain pay attention to new tastes?",
+"o": [
+"to find food that has gone bad and to get a variety of nutrients",
+"to make us eat faster",
+"to help us sleep"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What happens if you eat too much sugar?",
+"o": [
+"The dopamine response does not level out.",
+"You stop liking sugar.",
+"Your taste buds stop working."
+],
+"a": 0
+}
+]
+},
+{
+"id": "2.3g",
+"type": "grammar",
+"title": "2.3 Grammar: too and enough",
+"rule": "<p><b>too + adjective:</b> This tea is too sweet., I’m too tired to cook. — <i>More than you want.</i></p><p><b>too much / too many + noun:</b> too much sugar (uncountable), too many sweets (countable) — <i>More than is good.</i></p><p><b>adjective + enough:</b> Is it warm enough?, I’m not old enough to drive. — <i>enough comes AFTER an adjective.</i></p><p><b>enough + noun:</b> We have enough water., I don’t get enough sleep. — <i>enough comes BEFORE a noun.</i></p>",
+"ex": [
+{
+"t": "mc",
+"q": "Choose the correct sentence.",
+"o": [
+"There is too much sugar in this cola.",
+"There is too many sugar in this cola."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Choose the correct sentence.",
+"o": [
+"I don’t eat vegetables enough.",
+"I don’t eat enough vegetables."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Choose the correct sentence.",
+"o": [
+"This cake is sweet enough for me.",
+"This cake is enough sweet for me."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Choose the correct sentence.",
+"o": [
+"He ate too much biscuits and felt ill.",
+"He ate too many biscuits and felt ill."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Choose the correct sentence.",
+"o": [
+"The soup is too hot to eat.",
+"The soup is to hot to eat."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Choose the correct sentence.",
+"o": [
+"We haven’t got enough of time.",
+"We haven’t got enough time."
+],
+"a": 1
+}
+]
+},
+{
+"id": "s",
+"type": "speaking",
+"title": "Speaking: PET Parts 1, 3 and 4"
+},
+{
+"id": "c",
+"type": "check",
+"title": "Unit check",
+"ex": [
+{
+"t": "mc",
+"q": "Which word or phrase means: “a piece of paper on a product that gives information about it”?",
+"o": [
+"label",
+"reward",
+"obesity"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “the amount of food that one person usually eats at one time”?",
+"o": [
+"ingredient",
+"serving",
+"natural"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “something you do often, almost without thinking”?",
+"o": [
+"taste buds",
+"habit",
+"reward"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “coming from nature, not made by people”?",
+"o": [
+"gut",
+"natural",
+"label"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a liking for sweet, sugary food and drink”?",
+"o": [
+"a sweet tooth",
+"in moderation",
+"serving"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a product or natural material that people buy, sell and trade”?",
+"o": [
+"addictive",
+"habit",
+"commodity"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “something that is burned to give heat or power, like oil or wood”?",
+"o": [
+"gut",
+"fuel",
+"a sweet tooth"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “what people eat, how much and how often”?",
+"o": [
+"eating habits",
+"tooth decay",
+"luxury"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to want something very much”?",
+"o": [
+"reward",
+"variety",
+"crave"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “something good you get for doing something”?",
+"o": [
+"reward",
+"obesity",
+"crave"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a lot of different kinds of something”?",
+"o": [
+"commodity",
+"variety",
+"obesity"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “making you want to have more and more”?",
+"o": [
+"addictive",
+"variety",
+"crave"
+],
+"a": 0
+}
+]
+}
+]
+},
+{
+"id": "u3",
+"title": "Online lives",
+"topic": "Lessons 3.1–3.3",
+"talk": [
+"Should phones be allowed in the classroom? When?",
+"What is a good time to switch off your phone in the evening?",
+"Have you ever deleted an app because it took too much time?",
+"Have you ever met an online friend in real life?",
+"Part 3 · How can our friend focus better? Talk about: study in the library, put the phone in another room, take a 5-minute break every 30 minutes, go for a walk in the park, study with a friend, try a breathing exercise."
+],
+"lessons": [
+{
+"id": "3.1v",
+"type": "vocab",
+"title": "3.1 Key words",
+"words": [
+{
+"w": "device",
+"p": "noun",
+"d": "a phone, tablet, computer or other electronic machine",
+"e": "Please put your devices away during the test.",
+"ru": "устройство"
+},
+{
+"w": "screen time",
+"p": "noun",
+"d": "the time you spend looking at a phone, TV or computer",
+"e": "My screen time was six hours yesterday!",
+"ru": "экранное время"
+},
+{
+"w": "scroll",
+"p": "verb",
+"d": "to move up or down a page on a screen",
+"e": "I scrolled through videos for an hour.",
+"ru": "листать, прокручивать"
+},
+{
+"w": "notification",
+"p": "noun",
+"d": "a message on your phone that tells you something new has happened",
+"e": "Turn off notifications when you study.",
+"ru": "уведомление"
+},
+{
+"w": "multitask",
+"p": "verb",
+"d": "to do more than one thing at the same time",
+"e": "I can’t multitask: I make mistakes.",
+"ru": "делать несколько дел одновременно"
+},
+{
+"w": "distraction",
+"p": "noun",
+"d": "something that takes your attention away from what you are doing",
+"e": "My phone is my biggest distraction.",
+"ru": "отвлекающий фактор"
+},
+{
+"w": "self-control",
+"p": "noun",
+"d": "the ability to stop yourself doing something you want to do",
+"e": "It takes self-control to leave a game.",
+"ru": "самоконтроль"
+},
+{
+"w": "peer",
+"p": "noun",
+"d": "a person of the same age as you",
+"e": "Teenagers care a lot about what their peers think.",
+"ru": "сверстник"
+}
+]
+},
+{
+"id": "3.1r",
+"type": "reading",
+"title": "3.1 Reading: Your growing brain online",
+"text": "Today, teenagers grow up both online and offline. In the United States, for example, 95% of teenagers aged 13 to 17 have a smartphone, and 94% go online every day. Technology helps us stay in touch and learn new things, but it also brings risks, like distraction or posting something before we think.\n\nIs screen time bad for you? It is not that simple. Researchers found that people who use screens a moderate amount feel the best. Both very little and very heavy use are linked to problems. What really matters is quality. Chatting with friends, creating something or learning from a video is active, high-quality use. Scrolling for hours, comparing yourself to others or using your phone late at night is low-quality use. And doing two things at once makes both of them worse.\n\nThree systems in the brain are important here. Reward areas make us want nice things now. Control areas help us plan and stop ourselves. Socio-emotional areas help us understand other people. Between the ages of 10 and 24, the socio-emotional system develops faster than the control system. That is why likes and comments from friends feel so important to teenagers, and why it can be hard to stop and think in exciting moments.\n\nDevices can also steal your sleep. Using a phone in bed makes it harder to fall asleep, and notifications can wake you up in the night. Then, the next day, it is harder to pay attention, learn, remember and stay in a good mood.\n\nThe good news is that you can take back control. Turn off autoplay and notifications. Keep devices out of your bedroom and use an old-fashioned alarm clock. Switch off your phone while you do homework. And make your own rules with your family. Rules you choose yourself work better than rules other people give you, because you feel proud when you keep them.\n\nAdapted by IF Academy from “Technology and the Developing Brain” by L. Magis-Weinberg and E. L. Berger, Frontiers for Young Minds, 2020 (CC BY 4.0).",
+"ex": [
+{
+"t": "tf",
+"q": "The less screen time you have, the happier you are.",
+"a": false,
+"why": "Myth: moderate use is linked to the best well-being"
+},
+{
+"t": "tf",
+"q": "What you do online matters more than how long you are online.",
+"a": true,
+"why": "Fact: quality over quantity"
+},
+{
+"t": "tf",
+"q": "Teenagers care a lot about likes from their peers.",
+"a": true,
+"why": "Fact: the socio-emotional brain develops fast"
+},
+{
+"t": "tf",
+"q": "Multitasking makes both tasks better.",
+"a": false,
+"why": "Myth: it lowers the quality of both"
+},
+{
+"t": "mc",
+"q": "What does paragraph A say about technology?",
+"o": [
+"It only brings risks.",
+"It has good sides and risks.",
+"Teenagers rarely use it.",
+"It is not useful for learning."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which people feel the best, according to research?",
+"o": [
+"people who never use screens",
+"people who use screens a moderate amount",
+"people who use screens all day",
+"people who only watch videos"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which of these is high-quality use?",
+"o": [
+"scrolling for hours",
+"comparing yourself to others",
+"creating something",
+"using your phone late at night"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Why do likes feel so important to teenagers?",
+"o": [
+"The socio-emotional system develops faster than the control system.",
+"Teenagers have more friends than adults.",
+"Phones are designed for teenagers.",
+"Likes give teenagers money."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Why do rules you choose yourself work better?",
+"o": [
+"They are easier.",
+"Your parents check them.",
+"You feel proud when you keep them.",
+"They allow more screen time."
+],
+"a": 2
+}
+]
+},
+{
+"id": "3.1q",
+"type": "grammar",
+"title": "3.1 Exam practice: PET Reading Part 4: my phone-free weekend",
+"rule": "<p>Last month my school started a “phone-free weekend” challenge, and I decided to try it. (1) ______ On Friday evening I gave my phone to my mum and she put it in a drawer. The first morning was strange. (2) ______ Of course, there was nothing there. So I made breakfast and went for a long bike ride with my brother. (3) ______ In the afternoon I finished a book that I had started months ago. On Sunday my friends came round and we played an old board game. (4) ______ The best thing was my sleep: I went to bed early and didn’t wake up once. (5) ______ Now I keep my phone in the kitchen every night.</p><p><b>A</b> I wasn’t sure I could do it, because I use my phone all the time.</p><p><b>B</b> I kept putting my hand in my pocket to check it.</p><p><b>C</b> We hadn’t ridden our bikes together for years, and it was really fun.</p><p><b>D</b> Phones were first sold in shops in the 1980s.</p><p><b>E</b> We laughed so much that nobody wanted to stop playing.</p><p><b>F</b> On Monday I felt more awake than I had for weeks.</p><p><b>G</b> My phone has a very good camera.</p><p><b>H</b> My mum is a doctor at the local hospital.</p>",
+"ex": [
+{
+"t": "mc",
+"q": "Which sentence fits gap 1?",
+"o": [
+"A I wasn’t sure I could do it, because I use my phone all the time.",
+"B I kept putting my hand in my pocket to check it.",
+"C We hadn’t ridden our bikes together for years, and it was really fun.",
+"D Phones were first sold in shops in the 1980s.",
+"E We laughed so much that nobody wanted to stop playing.",
+"F On Monday I felt more awake than I had for weeks.",
+"G My phone has a very good camera.",
+"H My mum is a doctor at the local hospital."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which sentence fits gap 2?",
+"o": [
+"A I wasn’t sure I could do it, because I use my phone all the time.",
+"B I kept putting my hand in my pocket to check it.",
+"C We hadn’t ridden our bikes together for years, and it was really fun.",
+"D Phones were first sold in shops in the 1980s.",
+"E We laughed so much that nobody wanted to stop playing.",
+"F On Monday I felt more awake than I had for weeks.",
+"G My phone has a very good camera.",
+"H My mum is a doctor at the local hospital."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which sentence fits gap 3?",
+"o": [
+"A I wasn’t sure I could do it, because I use my phone all the time.",
+"B I kept putting my hand in my pocket to check it.",
+"C We hadn’t ridden our bikes together for years, and it was really fun.",
+"D Phones were first sold in shops in the 1980s.",
+"E We laughed so much that nobody wanted to stop playing.",
+"F On Monday I felt more awake than I had for weeks.",
+"G My phone has a very good camera.",
+"H My mum is a doctor at the local hospital."
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which sentence fits gap 4?",
+"o": [
+"A I wasn’t sure I could do it, because I use my phone all the time.",
+"B I kept putting my hand in my pocket to check it.",
+"C We hadn’t ridden our bikes together for years, and it was really fun.",
+"D Phones were first sold in shops in the 1980s.",
+"E We laughed so much that nobody wanted to stop playing.",
+"F On Monday I felt more awake than I had for weeks.",
+"G My phone has a very good camera.",
+"H My mum is a doctor at the local hospital."
+],
+"a": 4
+},
+{
+"t": "mc",
+"q": "Which sentence fits gap 5?",
+"o": [
+"A I wasn’t sure I could do it, because I use my phone all the time.",
+"B I kept putting my hand in my pocket to check it.",
+"C We hadn’t ridden our bikes together for years, and it was really fun.",
+"D Phones were first sold in shops in the 1980s.",
+"E We laughed so much that nobody wanted to stop playing.",
+"F On Monday I felt more awake than I had for weeks.",
+"G My phone has a very good camera.",
+"H My mum is a doctor at the local hospital."
+],
+"a": 5
+}
+]
+},
+{
+"id": "3.2v",
+"type": "vocab",
+"title": "3.2 Key words",
+"words": [
+{
+"w": "addicted",
+"p": "adjective",
+"d": "unable to stop doing or using something",
+"e": "He’s addicted to that game.",
+"ru": "зависимый"
+},
+{
+"w": "adolescent",
+"p": "noun",
+"d": "a young person between childhood and adulthood, about 10 to 19 years old",
+"e": "Adolescents need more sleep than adults.",
+"ru": "подросток"
+},
+{
+"w": "be fed (content)",
+"p": "phrase",
+"d": "to be given content automatically, not to search for it yourself",
+"e": "I’m fed football videos all day.",
+"ru": "получать (контент) автоматически"
+},
+{
+"w": "algorithm",
+"p": "noun",
+"d": "a set of rules a computer uses to choose and order what you see",
+"e": "The algorithm knows I love cats.",
+"ru": "алгоритм"
+},
+{
+"w": "revenue",
+"p": "noun",
+"d": "the money a company earns",
+"e": "Most of their revenue comes from adverts.",
+"ru": "доход, выручка"
+},
+{
+"w": "regulate",
+"p": "verb",
+"d": "to control something with rules or laws",
+"e": "Should governments regulate apps for teenagers?",
+"ru": "регулировать"
+},
+{
+"w": "onus",
+"p": "noun",
+"d": "the responsibility or duty to do something",
+"e": "The onus is on parents to check.",
+"ru": "ответственность"
+},
+{
+"w": "a losing battle",
+"p": "phrase",
+"d": "a fight you cannot win",
+"e": "Keeping my room tidy is a losing battle.",
+"ru": "безнадёжная борьба"
+}
+]
+},
+{
+"id": "3.2l",
+"type": "video",
+"title": "3.2 Podcast: Social media and teenage health",
+"yt": "g8q-Nq-ajx8",
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
+"intro": "BBC Learning English · 6 Minute English · 23 Nov 2023 · 6 min. Listen once for the main idea, then again for the questions.",
+"ex": [
+{
+"t": "mc",
+"q": "What percentage of 13- to 24-year-olds use Snapchat?",
+"o": [
+"70%",
+"80%",
+"90%"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What is the US doing about social media for teenagers?",
+"o": [
+"banning it completely",
+"starting to regulate it",
+"making it cheaper"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "According to US research, teenagers who spend over three hours a day on social media…",
+"o": [
+"have double the risk of depression and anxiety.",
+"get better marks at school.",
+"sleep two hours less."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What percentage of teenagers say they regularly see hate-based content?",
+"o": [
+"24%",
+"46%",
+"64%"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Professor Devi Sridhar works at…",
+"o": [
+"the University of Edinburgh.",
+"a social media company.",
+"a hospital in London."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Why do platforms want to keep users online?",
+"o": [
+"Their revenue comes from advertising.",
+"They want users to learn more.",
+"Parents ask them to."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Why is it hard for parents to limit social media?",
+"o": [
+"It is very expensive.",
+"It is their teenagers’ whole social network.",
+"Teenagers don’t have phones."
+],
+"a": 1
+}
+]
+},
+{
+"id": "3.2g",
+"type": "grammar",
+"title": "3.2 Grammar: Present perfect or past simple?",
+"rule": "<p><b>past simple: when?:</b> yesterday, last week, in 2023, two days ago, when I was ten — <i>I downloaded the app last week.</i></p><p><b>present perfect: ever / never / so far:</b> ever, never, just, already, yet, this week — <i>Have you ever deleted an app? I’ve never used Threads.</i></p><p><b>how long?:</b> for, since — <i>I’ve had my phone for two years / since 2024.</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "I ___ (download) this app last Saturday.",
+"a": [
+"downloaded"
+]
+},
+{
+"t": "gap",
+"q": "Have you ever ___ (post) a video online?",
+"a": [
+"posted"
+]
+},
+{
+"t": "gap",
+"q": "I ___ (not check) my messages yet. Is there anything important?",
+"a": [
+"haven’t checked"
+]
+},
+{
+"t": "gap",
+"q": "She ___ (get) her first phone when she was eleven.",
+"a": [
+"got"
+]
+},
+{
+"t": "gap",
+"q": "We ___ (have) this laptop since 2023.",
+"a": [
+"have had"
+]
+},
+{
+"t": "gap",
+"q": "My brother ___ (spend) four hours on games yesterday.",
+"a": [
+"spent"
+]
+},
+{
+"t": "gap",
+"q": "I’ve just ___ (turn) off my notifications. It feels great!",
+"a": [
+"turned"
+]
+},
+{
+"t": "gap",
+"q": "How long have you ___ (know) your best online friend?",
+"a": [
+"known"
+]
+}
+]
+},
+{
+"id": "3.3v",
+"type": "vocab",
+"title": "3.3 Key words",
+"words": [
+{
+"w": "attention span",
+"p": "noun",
+"d": "how long you can pay attention to one thing",
+"e": "Short videos are bad for my attention span.",
+"ru": "концентрация внимания"
+},
+{
+"w": "focus",
+"p": "verb",
+"d": "to give all your attention to one thing",
+"e": "I can’t focus with the TV on.",
+"ru": "сосредоточиться"
+},
+{
+"w": "get distracted",
+"p": "phrase",
+"d": "to stop paying attention because something else takes it",
+"e": "I get distracted by notifications.",
+"ru": "отвлекаться"
+},
+{
+"w": "challenge",
+"p": "verb",
+"d": "to test your skills in a way that is difficult but interesting",
+"e": "A hard puzzle challenges your brain.",
+"ru": "бросать вызов, требовать усилий"
+},
+{
+"w": "resource",
+"p": "noun",
+"d": "something useful that you can use up",
+"e": "Attention may be a limited resource.",
+"ru": "ресурс"
+},
+{
+"w": "take a break",
+"p": "phrase",
+"d": "to stop working for a short time",
+"e": "Take a short break every 30 minutes.",
+"ru": "сделать перерыв"
+},
+{
+"w": "stressed",
+"p": "adjective",
+"d": "worried and nervous because of problems or work",
+"e": "I feel stressed before exams.",
+"ru": "в стрессе"
+},
+{
+"w": "meditation",
+"p": "noun",
+"d": "sitting quietly and paying attention to your breathing and thoughts",
+"e": "Ten minutes of meditation calms me down.",
+"ru": "медитация"
+}
+]
+},
+{
+"id": "3.3w",
+"type": "video",
+"title": "3.3 Video: 4 ways to fix your attention span",
+"yt": "N2uQWfV6Jr4",
+"intro": "TED-Ed · Shannon Odell · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ex": [
+{
+"t": "tf",
+"q": "In 2016, people stayed on one computer task for about 40 seconds.",
+"a": true,
+"why": "Fact: down from 75 seconds five years earlier"
+},
+{
+"t": "tf",
+"q": "Getting distracted means something is wrong with your brain.",
+"a": false,
+"why": "Myth: getting distracted is normal"
+},
+{
+"t": "tf",
+"q": "A short break can help you focus again.",
+"a": true,
+"why": "Fact: it can reset your attention"
+},
+{
+"t": "tf",
+"q": "Americans check their phones about 20 times a day.",
+"a": false,
+"why": "Myth: about 200 times a day"
+},
+{
+"t": "mc",
+"q": "Which tasks hold our attention best?",
+"o": [
+"very easy tasks",
+"tasks that challenge us the right amount",
+"tasks we have done many times"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Why can multitasking be a problem?",
+"o": [
+"It uses up our attention faster.",
+"It makes tasks easier.",
+"It is only possible for adults."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What does the brain do during a break after learning something?",
+"o": [
+"It forgets it.",
+"It replays what you learned.",
+"It switches off completely."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which of these does NOT help us focus, according to the video?",
+"o": [
+"exercise",
+"a good night’s sleep",
+"stress"
+],
+"a": 2
+}
+]
+},
+{
+"id": "3.3g",
+"type": "grammar",
+"title": "3.3 Grammar: Zero conditional",
+"rule": "<p><b>If / When + present, present:</b> If you multitask, you make more mistakes., When I’m tired, I can’t focus. — <i>Always true, or a habit.</i></p><p><b>The order can change:</b> You make more mistakes if you multitask. — <i>No comma when if comes second.</i></p><p><b>Imperative for advice:</b> If you get distracted, take a short break. — <i>If + present, then an instruction.</i></p>",
+"ex": [
+{
+"t": "mc",
+"q": "Choose the correct sentence.",
+"o": [
+"If I study with music, I focus better.",
+"If I will study with music, I focus better."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Choose the correct sentence.",
+"o": [
+"When I’m stressed, I couldn’t sleep.",
+"When I’m stressed, I can’t sleep."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Choose the correct sentence.",
+"o": [
+"If you take a break, your brain remembers more.",
+"If you take a break, your brain remember more."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Choose the correct sentence.",
+"o": [
+"You make more mistakes, if you multitask.",
+"You make more mistakes if you multitask."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Choose the correct sentence.",
+"o": [
+"If you get distracted, close the extra tabs.",
+"If you gets distracted, close the extra tabs."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Choose the correct sentence.",
+"o": [
+"When I walk outside I feeling calmer.",
+"When I walk outside, I feel calmer."
+],
+"a": 1
+}
+]
+},
+{
+"id": "s",
+"type": "speaking",
+"title": "Speaking: PET Parts 1, 3 and 4"
+},
+{
+"id": "c",
+"type": "check",
+"title": "Unit check",
+"ex": [
+{
+"t": "mc",
+"q": "Which word or phrase means: “a phone, tablet, computer or other electronic machine”?",
+"o": [
+"device",
+"be fed (content)",
+"addicted"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to move up or down a page on a screen”?",
+"o": [
+"attention span",
+"scroll",
+"focus"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to do more than one thing at the same time”?",
+"o": [
+"multitask",
+"get distracted",
+"a losing battle"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “the ability to stop yourself doing something you want to do”?",
+"o": [
+"self-control",
+"addicted",
+"focus"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “unable to stop doing or using something”?",
+"o": [
+"take a break",
+"addicted",
+"a losing battle"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to be given content automatically, not to search for it yourself”?",
+"o": [
+"be fed (content)",
+"device",
+"attention span"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “the money a company earns”?",
+"o": [
+"addicted",
+"regulate",
+"revenue"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “the responsibility or duty to do something”?",
+"o": [
+"take a break",
+"onus",
+"revenue"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “how long you can pay attention to one thing”?",
+"o": [
+"regulate",
+"revenue",
+"attention span"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to stop paying attention because something else takes it”?",
+"o": [
+"get distracted",
+"onus",
+"algorithm"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “something useful that you can use up”?",
+"o": [
+"distraction",
+"notification",
+"resource"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “worried and nervous because of problems or work”?",
+"o": [
+"stressed",
+"self-control",
+"revenue"
+],
+"a": 0
+}
+]
+}
+]
+},
+{
+"id": "u4",
+"title": "Planet in danger",
+"topic": "Lessons 4.1–4.3",
+"talk": [
+"Which plastic things could our class stop using?",
+"Should shops charge more for plastic bags? Why?",
+"What will happen if all shops stop selling plastic bags?",
+"What will you do if it rains on Saturday?"
+],
+"lessons": [
+{
+"id": "4.1v",
+"type": "vocab",
+"title": "4.1 Key words",
+"words": [
+{
+"w": "pollution",
+"p": "noun",
+"d": "damage to air, water or land caused by harmful things",
+"e": "Plastic pollution is a problem in every ocean.",
+"ru": "загрязнение"
+},
+{
+"w": "litter",
+"p": "noun",
+"d": "rubbish that people leave on the ground or in water",
+"e": "We picked up litter in the park.",
+"ru": "мусор (на улице)"
+},
+{
+"w": "current",
+"p": "noun",
+"d": "water or air that moves in one direction",
+"e": "Ocean currents carry plastic north.",
+"ru": "течение"
+},
+{
+"w": "break down",
+"p": "phrasal verb",
+"d": "to slowly become smaller pieces",
+"e": "Plastic takes hundreds of years to break down.",
+"ru": "распадаться"
+},
+{
+"w": "microplastics",
+"p": "noun",
+"d": "very small pieces of plastic, a few millimetres or smaller",
+"e": "Microplastics were found in the sea ice.",
+"ru": "микропластик"
+},
+{
+"w": "melt",
+"p": "verb",
+"d": "to change from ice to water because of heat",
+"e": "The ice melts in summer.",
+"ru": "таять"
+},
+{
+"w": "recycle",
+"p": "verb",
+"d": "to use something again to make a new product",
+"e": "We recycle all our bottles.",
+"ru": "перерабатывать"
+},
+{
+"w": "reuse",
+"p": "verb",
+"d": "to use something again",
+"e": "Reuse your bag instead of buying a new one.",
+"ru": "использовать повторно"
+}
+]
+},
+{
+"id": "4.1r",
+"type": "reading",
+"title": "4.1 Reading: A message from the North Pole",
+"text": "The Arctic Ocean, around the North Pole, may seem far away from our rubbish bins. But plastic is found in every ocean on Earth, and the Arctic is no different. Most of it starts on land. The wind and rivers carry it to the sea, and some is dropped straight into the sea, like old fishing nets.\n\nHow does it travel so far north? Ocean and air currents bring it from the Atlantic and Pacific Oceans. But some plastic is local too. About four million people live in the Arctic, many tourists visit, and in many places the dirty water from houses is not cleaned before it goes into the sea.\n\nPlastic doesn’t disappear. Over hundreds of years it breaks down into smaller and smaller pieces. Pieces of a few millimetres or smaller are called microplastics. Some are even made that small on purpose, for example for some soaps and toothpastes.\n\nScientists have found microplastics in Arctic seawater, on the sea floor, in snow, on beaches and in sea ice. The sea ice held especially large amounts. When it melts in summer, the plastic goes back into the water, where many animals live. Fish, seabirds, starfish, crabs and mussels have all been found with plastic inside them. One seabird, the northern fulmar, seems to be especially affected.\n\nIs it dangerous? In laboratories, tiny sea animals ate less food when their stomachs were full of plastic. But the amount in the Arctic is much lower than in those experiments, so scientists are still not sure how big the problem is. What we do know is how to help: governments can improve recycling and the cleaning of dirty water, and each of us can avoid plastic we don’t need, reuse and recycle things, and pick up litter.\n\nAdapted by IF Academy from “A Message in a Bottle From the North Pole–How Plastic Pollutes the Arctic Ocean” by L. W. von Friesen, N. B. Hartmann, G. W. Gabrielsen and S. Rist, Frontiers for Young Minds, 2021 (CC BY 4.0).",
+"ex": [
+{
+"t": "tf",
+"q": "There is no plastic in the Arctic because nobody lives there.",
+"a": false,
+"why": "Myth: about 4 million people live in the Arctic"
+},
+{
+"t": "tf",
+"q": "Sea ice can hold a lot of microplastics.",
+"a": true,
+"why": "Fact: especially high amounts"
+},
+{
+"t": "tf",
+"q": "Some microplastics are made small on purpose.",
+"a": true,
+"why": "Fact: for some soaps and toothpastes"
+},
+{
+"t": "tf",
+"q": "Scientists know exactly how plastic harms Arctic animals.",
+"a": false,
+"why": "Myth: the real impact is still uncertain"
+},
+{
+"t": "mc",
+"q": "Where does most plastic in the oceans start?",
+"o": [
+"on ships",
+"on land",
+"in the Arctic",
+"in factories at sea"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Why is some plastic in the Arctic “local”?",
+"o": [
+"People and tourists there make rubbish.",
+"Arctic animals make plastic.",
+"Plastic grows in the ice.",
+"The North Pole has many factories."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What are microplastics?",
+"o": [
+"plastic made only for toothpaste",
+"pieces of plastic a few millimetres or smaller",
+"plastic that melts in summer",
+"new kinds of plastic bottles"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What happens when the sea ice melts?",
+"o": [
+"The plastic disappears.",
+"The plastic goes back into the water.",
+"The animals eat the ice.",
+"The plastic turns into water."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What do scientists say about the danger to Arctic animals?",
+"o": [
+"There is no danger at all.",
+"They are not sure yet how big the problem is.",
+"All the animals will die soon.",
+"Only polar bears are in danger."
+],
+"a": 1
+}
+]
+},
+{
+"id": "4.1p",
+"type": "grammar",
+"title": "4.1 Exam practice: PET Reading Part 5: the beach clean",
+"rule": "<p>Last Saturday our class (1) ______ part in a beach clean. We met at nine o’clock and the teacher (2) ______ us gloves and bags. In just two hours we collected 46 kilos of rubbish! Most of it was plastic: bottles, bags and lots of tiny pieces that were hard to (3) ______. We also found an old fishing net, which was so heavy that four of us had to (4) ______ it. At the end, we (5) ______ everything into plastic, glass and metal. I was tired, but I felt really (6) ______ of what we had done.</p><p>Choose the word that fits each gap.</p>",
+"ex": [
+{
+"t": "mc",
+"q": "Gap 1",
+"o": [
+"took",
+"made",
+"did",
+"had"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Gap 2",
+"o": [
+"gave",
+"told",
+"said",
+"spoke"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Gap 3",
+"o": [
+"put off",
+"pick up",
+"hold on",
+"look up"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Gap 4",
+"o": [
+"carry",
+"wear",
+"push up",
+"take off"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Gap 5",
+"o": [
+"sorted",
+"mixed",
+"chose",
+"made"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Gap 6",
+"o": [
+"proud",
+"pleased",
+"happy",
+"glad"
+],
+"a": 0
+}
+]
+},
+{
+"id": "4.2v",
+"type": "vocab",
+"title": "4.2 Key words",
+"words": [
+{
+"w": "single-use",
+"p": "adjective",
+"d": "made to be used once and then thrown away",
+"e": "Single-use cups are a big problem.",
+"ru": "одноразовый"
+},
+{
+"w": "microbeads",
+"p": "noun",
+"d": "tiny pieces of plastic in products like toothpaste and face scrubs",
+"e": "Many countries have banned microbeads.",
+"ru": "микрогранулы"
+},
+{
+"w": "synthetic",
+"p": "adjective",
+"d": "made from chemicals, not found in nature",
+"e": "My jacket is made of synthetic material.",
+"ru": "синтетический"
+},
+{
+"w": "biodegrade",
+"p": "verb",
+"d": "to break down naturally without harming the environment",
+"e": "Paper biodegrades quickly; plastic doesn’t.",
+"ru": "разлагаться (биологически)"
+},
+{
+"w": "decompose",
+"p": "verb",
+"d": "to slowly break into small parts in nature",
+"e": "Leaves decompose in the forest.",
+"ru": "разлагаться"
+},
+{
+"w": "few and far between",
+"p": "phrase",
+"d": "very rare",
+"e": "Good cafés here are few and far between.",
+"ru": "крайне редкий"
+},
+{
+"w": "unsightly",
+"p": "adjective",
+"d": "ugly and unpleasant to look at",
+"e": "The beach was covered in unsightly rubbish.",
+"ru": "неприглядный"
+},
+{
+"w": "packaging",
+"p": "noun",
+"d": "the boxes, bags and plastic that products are sold in",
+"e": "This toy has too much packaging.",
+"ru": "упаковка"
+}
+]
+},
+{
+"id": "4.2l",
+"type": "video",
+"title": "4.2 Podcast: Can we live without plastic?",
+"yt": "mpxwlItsDA8",
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
+"intro": "BBC Learning English · 6 Minute English · 14 Dec 2023 · 6 min. Listen once for the main idea, then again for the questions.",
+"ex": [
+{
+"t": "mc",
+"q": "Which item did plastic first replace?",
+"o": [
+"snooker balls",
+"shopping bags",
+"hairbrushes"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Dr Sherry Mason is…",
+"o": [
+"a chemistry professor in the US.",
+"a BBC journalist.",
+"a factory owner."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Her research helped to lead to a ban on…",
+"o": [
+"plastic bags.",
+"microbeads.",
+"plastic bottles."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Why doesn’t nature break plastic down easily?",
+"o": [
+"Plastic is synthetic, so nature hasn’t learned how.",
+"Plastic is too heavy.",
+"Plastic is always in the sea."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What do experts want most?",
+"o": [
+"more recycling only",
+"less plastic production, especially packaging",
+"stronger plastic"
+],
+"a": 1
+}
+]
+},
+{
+"id": "4.2g",
+"type": "grammar",
+"title": "4.2 Grammar: First conditional and unless",
+"rule": "<p><b>If + present, will + verb:</b> If we use less plastic, the oceans will be cleaner. — <i>A real possibility in the future.</i></p><p><b>unless = if … not:</b> Unless we act now, the problem will get worse., = If we don’t act now, … — <i>Use a positive verb after unless.</i></p><p><b>won’t / might / can:</b> If you leave it on the beach, it won’t biodegrade., If we recycle more, we might help. — <i>might = maybe; can = it is possible.</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "If we ___ (recycle) more, there will be less rubbish.",
+"a": [
+"recycle"
+]
+},
+{
+"t": "gap",
+"q": "If you leave that bottle on the beach, it ___ (stay) there for hundreds of years.",
+"a": [
+"will stay"
+]
+},
+{
+"t": "gap",
+"q": "The fish will eat the plastic ___ we clean the river.",
+"a": [
+"unless"
+]
+},
+{
+"t": "gap",
+"q": "___ you bring your own bag, you won’t need a plastic one.",
+"a": [
+"If"
+]
+},
+{
+"t": "gap",
+"q": "If the ice ___ (melt), the plastic will go back into the sea.",
+"a": [
+"melts"
+]
+},
+{
+"t": "gap",
+"q": "We ___ (not save) the planet unless we all help.",
+"a": [
+"won’t save"
+]
+},
+{
+"t": "gap",
+"q": "I’ll buy a new water bottle ___ I can’t find my old one.",
+"a": [
+"if"
+]
+},
+{
+"t": "gap",
+"q": "___ we stop now, it will be too late.",
+"a": [
+"Unless"
+]
+}
+]
+},
+{
+"id": "4.3v",
+"type": "vocab",
+"title": "4.3 Key words",
+"words": [
+{
+"w": "landfill",
+"p": "noun",
+"d": "a huge hole in the ground where rubbish is buried",
+"e": "Most of our rubbish goes to landfill.",
+"ru": "свалка"
+},
+{
+"w": "throw away",
+"p": "phrasal verb",
+"d": "to put something in the bin because you don’t want it",
+"e": "Don’t throw away that box. We can use it.",
+"ru": "выбрасывать"
+},
+{
+"w": "toxic",
+"p": "adjective",
+"d": "poisonous",
+"e": "Some chemicals in rubbish are toxic.",
+"ru": "ядовитый"
+},
+{
+"w": "ocean current",
+"p": "noun",
+"d": "a stream of water that moves through the ocean",
+"e": "Ocean currents carried the bottle far away.",
+"ru": "океаническое течение"
+},
+{
+"w": "food chain",
+"p": "noun",
+"d": "a series of animals where each one is eaten by the next",
+"e": "Plastic moves up the food chain.",
+"ru": "пищевая цепь"
+},
+{
+"w": "starve",
+"p": "verb",
+"d": "to become ill or die because you have no food",
+"e": "Birds can starve if their stomachs are full of plastic.",
+"ru": "голодать"
+},
+{
+"w": "shred",
+"p": "verb",
+"d": "to cut or tear into very small pieces",
+"e": "The plastic is shredded and washed.",
+"ru": "измельчать"
+},
+{
+"w": "raw material",
+"p": "noun",
+"d": "a basic material that is used to make things",
+"e": "Old bottles become raw material for new ones.",
+"ru": "сырьё"
+}
+]
+},
+{
+"id": "4.3w",
+"type": "video",
+"title": "4.3 Video: What really happens to the plastic you throw away",
+"yt": "_6xlNyWPpB8",
+"intro": "TED-Ed · Emma Bryce · YouTube · 4 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ex": [
+{
+"t": "tf",
+"q": "Plastic is made from oil and gas.",
+"a": true,
+"why": "Fact: oil and gas molecules are bonded together"
+},
+{
+"t": "tf",
+"q": "A bottle in a landfill breaks down in about ten years.",
+"a": false,
+"why": "Myth: it can take 1,000 years"
+},
+{
+"t": "tf",
+"q": "There are five plastic-filled gyres in the world’s seas.",
+"a": true,
+"why": "Fact: the Great Pacific Garbage Patch is one of them"
+},
+{
+"t": "tf",
+"q": "Recycled plastic can become something completely new.",
+"a": true,
+"why": "Fact: bottle three is “reborn”"
+},
+{
+"t": "mc",
+"q": "Where does bottle one end up?",
+"o": [
+"in a landfill",
+"in the ocean",
+"at a recycling plant"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What is leachate?",
+"o": [
+"a harmful liquid that comes from rubbish in a landfill",
+"a type of recycled plastic",
+"a sea animal"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "How does bottle two reach the ocean?",
+"o": [
+"by truck",
+"by a stream and a river",
+"by plane"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Why do seabirds starve?",
+"o": [
+"Plastic makes them feel full when they are not.",
+"They are too cold.",
+"They can’t find water."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What happens to bottle three at the plant?",
+"o": [
+"It is buried.",
+"It is squeezed, shredded, washed and melted.",
+"It is thrown into the sea."
+],
+"a": 1
+}
+]
+},
+{
+"id": "4.3g",
+"type": "grammar",
+"title": "4.3 Grammar: The passive",
+"rule": "<p><b>present simple passive:</b> am / is / are + past participle, Plastic is made from oil. — <i>Facts and processes.</i></p><p><b>past simple passive:</b> was / were + past participle, The bottles were filled with juice. — <i>Finished events.</i></p><p><b>by + who did it:</b> The bottle was taken to the plant by a truck. — <i>Only if it is important.</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "Plastic ___ (make) from oil and gas.",
+"a": [
+"is made"
+]
+},
+{
+"t": "gap",
+"q": "The bottles ___ (fill) with a sweet drink.",
+"a": [
+"were filled"
+]
+},
+{
+"t": "gap",
+"q": "Then they ___ (wrap) and shipped to shops.",
+"a": [
+"were wrapped"
+]
+},
+{
+"t": "gap",
+"q": "Millions of bottles ___ (throw) away every day.",
+"a": [
+"are thrown"
+]
+},
+{
+"t": "gap",
+"q": "Bottle three ___ (take) to a recycling plant by a truck.",
+"a": [
+"was taken"
+]
+},
+{
+"t": "gap",
+"q": "At the plant, the plastic ___ (shred) into tiny pieces.",
+"a": [
+"is shredded"
+]
+},
+{
+"t": "gap",
+"q": "The pieces ___ (wash) and melted.",
+"a": [
+"are washed"
+]
+},
+{
+"t": "gap",
+"q": "Last year our school’s bottles ___ (recycle) into new benches.",
+"a": [
+"were recycled"
+]
+}
+]
+},
+{
+"id": "s",
+"type": "speaking",
+"title": "Speaking: PET Parts 1, 3 and 4"
+},
+{
+"id": "c",
+"type": "check",
+"title": "Unit check",
+"ex": [
+{
+"t": "mc",
+"q": "Which word or phrase means: “damage to air, water or land caused by harmful things”?",
+"o": [
+"recycle",
+"starve",
+"pollution"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “water or air that moves in one direction”?",
+"o": [
+"starve",
+"current",
+"shred"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “very small pieces of plastic, a few millimetres or smaller”?",
+"o": [
+"landfill",
+"recycle",
+"microplastics"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to use something again to make a new product”?",
+"o": [
+"food chain",
+"melt",
+"recycle"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “made to be used once and then thrown away”?",
+"o": [
+"shred",
+"single-use",
+"microplastics"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “made from chemicals, not found in nature”?",
+"o": [
+"litter",
+"synthetic",
+"recycle"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to slowly break into small parts in nature”?",
+"o": [
+"toxic",
+"decompose",
+"litter"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “ugly and unpleasant to look at”?",
+"o": [
+"microbeads",
+"few and far between",
+"unsightly"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a huge hole in the ground where rubbish is buried”?",
+"o": [
+"packaging",
+"ocean current",
+"landfill"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “poisonous”?",
+"o": [
+"synthetic",
+"raw material",
+"toxic"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a series of animals where each one is eaten by the next”?",
+"o": [
+"food chain",
+"packaging",
+"litter"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to cut or tear into very small pieces”?",
+"o": [
+"unsightly",
+"shred",
+"toxic"
+],
+"a": 1
 }
 ]
 }
