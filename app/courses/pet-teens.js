@@ -3862,6 +3862,2352 @@ IFX.course({
 ]
 }
 ]
+},
+{
+"id": "u6",
+"title": "Wild minds",
+"topic": "Lessons 6.1–6.3",
+"talk": [
+"Which is cleverer: an octopus or a dog? Why?",
+"Is using tools the best sign of intelligence? What else is?",
+"Do zoos teach children anything that films can’t?",
+"Should zoos keep only endangered animals?"
+],
+"lessons": [
+{
+"id": "6.1v",
+"type": "vocab",
+"title": "6.1 Key words",
+"words": [
+{
+"w": "intelligent",
+"p": "adjective",
+"d": "able to learn, understand and solve problems",
+"e": "Crows are very intelligent birds.",
+"ru": "умный"
+},
+{
+"w": "camouflage",
+"p": "noun",
+"d": "colours or shapes that make an animal hard to see",
+"e": "Its camouflage makes it look like a rock.",
+"ru": "камуфляж, маскировка"
+},
+{
+"w": "predator",
+"p": "noun",
+"d": "an animal that kills and eats other animals",
+"e": "Sharks are dangerous predators.",
+"ru": "хищник"
+},
+{
+"w": "tool",
+"p": "noun",
+"d": "a thing you hold and use to do a job",
+"e": "Some birds use sticks as tools.",
+"ru": "инструмент"
+},
+{
+"w": "species",
+"p": "noun",
+"d": "a group of animals or plants of the same kind",
+"e": "There are hundreds of species of squid.",
+"ru": "вид"
+},
+{
+"w": "self-control",
+"p": "noun",
+"d": "the ability to stop yourself doing what you want now",
+"e": "It takes self-control to save your sweets for later.",
+"ru": "самоконтроль"
+},
+{
+"w": "memory",
+"p": "noun",
+"d": "something you remember from the past",
+"e": "I have a happy memory of that holiday.",
+"ru": "воспоминание"
+},
+{
+"w": "curious",
+"p": "adjective",
+"d": "wanting to know or learn about something",
+"e": "Cats are curious about everything.",
+"ru": "любопытный"
+}
+]
+},
+{
+"id": "6.1r",
+"type": "reading",
+"title": "6.1 Reading: Smarter than you think",
+"text": "When people think of clever animals, they usually think of dolphins, crows or chimpanzees. But scientists now believe that octopuses and cuttlefish belong on the list too. These sea animals are cephalopods, a Greek word that means “head-feet”. Their family split from animals with backbones, like us, more than 500 million years ago, so their brains are built in a completely different way.\n\nCephalopods are masters of camouflage. Their skin has three layers of special cells that change colour, shine and brightness, and tiny bumps that copy the texture of rocks or plants. An octopus can look like a rock, a sponge or even a dangerous lionfish. Cuttlefish, which people call the “chameleons of the sea”, can also flash big eye-spots to frighten a predator.\n\nOctopuses use tools, too. Veined octopuses carry coconut shells along the sea floor and hide inside them when danger comes. Other octopuses cover themselves with shells and stones to protect themselves from sharks. And when they feel safe, they play: they throw things from arm to arm or push floating bottles around with jets of water.\n\nCuttlefish have an excellent memory. They remember what they ate, where and how long ago. Scientists also gave them a test like the famous “marshmallow test” for children: a cooked prawn now, or a live shrimp, their favourite food, later. Many cuttlefish waited up to two minutes for the shrimp, and the ones with the best self-control also learned faster in another test.\n\nAn octopus has about half a billion neurons, about the same as a cat or a dog, and around half of them are in its arms. Amazingly, young octopuses learn everything on their own, without parents or teachers. Because their brains are so different from ours, scientists think intelligence has probably developed more than once on our planet.\n\nAdapted by IF Academy from “How Intelligent is an Octopus or a Cuttlefish? Even Smarter Than You Might Think!” by A. Schnell, L. Fein-Schaffer, J. B. Fritz and N. Clayton, Frontiers for Young Minds, 2023 (CC BY 4.0).",
+"ex": [
+{
+"t": "tf",
+"q": "Octopus parents teach their babies how to hunt.",
+"a": false,
+"why": "Myth: octopuses learn on their own, without parents"
+},
+{
+"t": "tf",
+"q": "Some octopuses carry coconut shells to hide in.",
+"a": true,
+"why": "Fact: veined octopuses use them as portable armour"
+},
+{
+"t": "tf",
+"q": "About half of an octopus’s neurons are in its arms.",
+"a": true,
+"why": "Fact: the article says so"
+},
+{
+"t": "tf",
+"q": "Only humans can wait now to get something better later.",
+"a": false,
+"why": "Myth: cuttlefish, crows and chimpanzees can too"
+},
+{
+"t": "mc",
+"q": "What does the word “cephalopod” mean?",
+"o": [
+"sea animal",
+"head-feet",
+"eight arms",
+"soft body"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Why are cuttlefish called the “chameleons of the sea”?",
+"o": [
+"They live in trees.",
+"They are very slow.",
+"They can change how they look.",
+"They have long tongues."
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What do veined octopuses do with coconut shells?",
+"o": [
+"eat from them",
+"hide inside them",
+"build nests",
+"play football"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "In the cuttlefish test, what did the patient cuttlefish get?",
+"o": [
+"a cooked prawn",
+"a live shrimp",
+"two prawns",
+"nothing"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What is surprising about how young octopuses learn?",
+"o": [
+"They learn from their mothers.",
+"They learn only at night.",
+"They learn without any parents or teachers.",
+"They never learn anything."
+],
+"a": 2
+}
+]
+},
+{
+"id": "6.1q",
+"type": "grammar",
+"title": "6.1 Exam practice: PET Reading Part 4: the octopus who escaped",
+"rule": "<p>Last summer my class visited a big aquarium by the sea. The guide told us a story about an octopus called Pablo, who lived there a few years ago. (1) ______ One night, he squeezed through a tiny gap in the top of his tank. Then he slid across the floor to a pipe that went down to the sea. (2) ______ In the morning, the workers found an empty tank and a wet line on the floor. (3) ______ The guide said octopuses are very good at solving problems like this. (4) ______ After the visit, I read everything I could find about octopuses. (5) ______ Now I want to study sea animals when I leave school.</p><p><b>A</b> Everyone said he was the cleverest animal in the building.</p><p><b>B</b> Nobody ever saw him again, but people think he reached the ocean.</p><p><b>C</b> They couldn’t believe that an animal could plan an escape.</p><p><b>D</b> Aquariums sell tickets online at a lower price.</p><p><b>E</b> Some can even open the lid of a jar to get food inside.</p><p><b>F</b> I learned that they have three hearts and blue blood.</p><p><b>G</b> My cousin is afraid of fish and never swims in the sea.</p><p><b>H</b> The café in the aquarium was very expensive.</p>",
+"ex": [
+{
+"t": "mc",
+"q": "Which sentence fits gap 1?",
+"o": [
+"A Everyone said he was the cleverest animal in the building.",
+"B Nobody ever saw him again, but people think he reached the ocean.",
+"C They couldn’t believe that an animal could plan an escape.",
+"D Aquariums sell tickets online at a lower price.",
+"E Some can even open the lid of a jar to get food inside.",
+"F I learned that they have three hearts and blue blood.",
+"G My cousin is afraid of fish and never swims in the sea.",
+"H The café in the aquarium was very expensive."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which sentence fits gap 2?",
+"o": [
+"A Everyone said he was the cleverest animal in the building.",
+"B Nobody ever saw him again, but people think he reached the ocean.",
+"C They couldn’t believe that an animal could plan an escape.",
+"D Aquariums sell tickets online at a lower price.",
+"E Some can even open the lid of a jar to get food inside.",
+"F I learned that they have three hearts and blue blood.",
+"G My cousin is afraid of fish and never swims in the sea.",
+"H The café in the aquarium was very expensive."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which sentence fits gap 3?",
+"o": [
+"A Everyone said he was the cleverest animal in the building.",
+"B Nobody ever saw him again, but people think he reached the ocean.",
+"C They couldn’t believe that an animal could plan an escape.",
+"D Aquariums sell tickets online at a lower price.",
+"E Some can even open the lid of a jar to get food inside.",
+"F I learned that they have three hearts and blue blood.",
+"G My cousin is afraid of fish and never swims in the sea.",
+"H The café in the aquarium was very expensive."
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which sentence fits gap 4?",
+"o": [
+"A Everyone said he was the cleverest animal in the building.",
+"B Nobody ever saw him again, but people think he reached the ocean.",
+"C They couldn’t believe that an animal could plan an escape.",
+"D Aquariums sell tickets online at a lower price.",
+"E Some can even open the lid of a jar to get food inside.",
+"F I learned that they have three hearts and blue blood.",
+"G My cousin is afraid of fish and never swims in the sea.",
+"H The café in the aquarium was very expensive."
+],
+"a": 4
+},
+{
+"t": "mc",
+"q": "Which sentence fits gap 5?",
+"o": [
+"A Everyone said he was the cleverest animal in the building.",
+"B Nobody ever saw him again, but people think he reached the ocean.",
+"C They couldn’t believe that an animal could plan an escape.",
+"D Aquariums sell tickets online at a lower price.",
+"E Some can even open the lid of a jar to get food inside.",
+"F I learned that they have three hearts and blue blood.",
+"G My cousin is afraid of fish and never swims in the sea.",
+"H The café in the aquarium was very expensive."
+],
+"a": 5
+}
+]
+},
+{
+"id": "6.2v",
+"type": "vocab",
+"title": "6.2 Key words",
+"words": [
+{
+"w": "conservation",
+"p": "noun",
+"d": "protecting animals, plants and nature from damage by people",
+"e": "The zoo spends money on conservation.",
+"ru": "охрана природы"
+},
+{
+"w": "controversial",
+"p": "adjective",
+"d": "causing strong arguments because people disagree",
+"e": "Zoos are a controversial topic.",
+"ru": "спорный"
+},
+{
+"w": "endangered",
+"p": "adjective",
+"d": "in danger of disappearing for ever",
+"e": "Pandas were an endangered species.",
+"ru": "исчезающий"
+},
+{
+"w": "reluctant",
+"p": "adjective",
+"d": "not wanting to do something",
+"e": "Pandas are reluctant to mate in zoos.",
+"ru": "неохотный"
+},
+{
+"w": "it takes two to tango",
+"p": "idiom",
+"d": "two people must both want something for it to happen",
+"e": "I can’t fix our friendship alone: it takes two to tango.",
+"ru": "для этого нужны двое"
+},
+{
+"w": "abnormal",
+"p": "adjective",
+"d": "different from normal, usually in a bad way",
+"e": "Walking up and down all day is abnormal behaviour.",
+"ru": "ненормальный"
+},
+{
+"w": "zoochosis",
+"p": "noun",
+"d": "repeated, purposeless behaviour of stressed animals in zoos, like pacing",
+"e": "The bear showed signs of zoochosis.",
+"ru": "зоохоз"
+},
+{
+"w": "mimic",
+"p": "verb",
+"d": "to copy something",
+"e": "A cage can’t mimic a forest.",
+"ru": "имитировать, копировать"
+}
+]
+},
+{
+"id": "6.2l",
+"type": "video",
+"title": "6.2 Podcast: Should animals be kept in zoos?",
+"yt": "d6BGuntMwCM",
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
+"intro": "BBC Learning English · 6 Minute English · 6 min. Listen once for the main idea, then again for the questions.",
+"ex": [
+{
+"t": "mc",
+"q": "In 2022, five animals escaped from Taronga Zoo in Sydney, Australia. Which animals were they?",
+"o": [
+"elephants",
+"lions",
+"zebras"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What answer did Georgie give to the quiz?",
+"o": [
+"elephants",
+"lions",
+"zebras"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "According to William Lee Adams, what is the main reason zoos give for existing?",
+"o": [
+"money",
+"education",
+"tourism"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What did William do every year as a child?",
+"o": [
+"visit gorillas at Zoo Atlanta",
+"feed pandas",
+"work at a zoo"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Why does he mention pandas?",
+"o": [
+"They are dangerous.",
+"Zoos help them breed.",
+"They escaped from a zoo."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What is Nikita Dhawan’s view?",
+"o": [
+"Zoos should be bigger.",
+"Zoos should not exist.",
+"Zoos are fine for young animals."
+],
+"a": 1
+}
+]
+},
+{
+"id": "6.2g",
+"type": "grammar",
+"title": "6.2 Grammar: Rules: must and have to",
+"rule": "<p><b>must / have to:</b> Visitors must stay on the path., Keepers have to clean the cages every day. — <i>It is necessary.</i></p><p><b>mustn’t:</b> You mustn’t feed the animals., You mustn’t touch the glass. — <i>It is not allowed. Don’t do it!</i></p><p><b>don’t have to:</b> You don’t have to pay: it’s free for children., We don’t have to wear a uniform. — <i>It is not necessary, but you can.</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "You ___ feed the animals. It makes them ill.",
+"a": [
+"mustn’t"
+]
+},
+{
+"t": "gap",
+"q": "Children under five ___ pay. They go in free.",
+"a": [
+"don’t have to"
+]
+},
+{
+"t": "gap",
+"q": "Visitors ___ leave by six o’clock, when the zoo closes.",
+"a": [
+"must"
+]
+},
+{
+"t": "gap",
+"q": "You ___ shout near the lions. It frightens them.",
+"a": [
+"mustn’t"
+]
+},
+{
+"t": "gap",
+"q": "You ___ book online. You can buy a ticket at the gate.",
+"a": [
+"don’t have to"
+]
+},
+{
+"t": "gap",
+"q": "Keepers ___ check the gates every evening.",
+"a": [
+"must",
+"have to"
+]
+},
+{
+"t": "gap",
+"q": "You ___ bring food. There’s a café.",
+"a": [
+"don’t have to"
+]
+},
+{
+"t": "gap",
+"q": "Dogs ___ come into the zoo.",
+"a": [
+"mustn’t"
+]
+}
+]
+},
+{
+"id": "6.3v",
+"type": "vocab",
+"title": "6.3 Key words",
+"words": [
+{
+"w": "spine",
+"p": "noun",
+"d": "the line of bones down the middle of your back",
+"e": "Sit up straight and keep your spine straight.",
+"ru": "позвоночник"
+},
+{
+"w": "skeleton",
+"p": "noun",
+"d": "all the bones in a body",
+"e": "Sharks have a skeleton made of cartilage.",
+"ru": "скелет"
+},
+{
+"w": "joint",
+"p": "noun",
+"d": "a place where two bones meet, like a knee",
+"e": "My knee joint hurts after running.",
+"ru": "сустав"
+},
+{
+"w": "muscle",
+"p": "noun",
+"d": "a part of the body that makes it move",
+"e": "Swimming uses every muscle in your body.",
+"ru": "мышца"
+},
+{
+"w": "signal",
+"p": "noun",
+"d": "a message that travels from one place to another",
+"e": "The brain sends a signal to your hand.",
+"ru": "сигнал"
+},
+{
+"w": "flexible",
+"p": "adjective",
+"d": "able to bend easily without breaking",
+"e": "Gymnasts are very flexible.",
+"ru": "гибкий"
+},
+{
+"w": "blend in",
+"p": "phrasal verb",
+"d": "to look the same as the things around you",
+"e": "The octopus blended in with the rocks.",
+"ru": "сливаться с фоном"
+},
+{
+"w": "inspire",
+"p": "verb",
+"d": "to give someone a new idea",
+"e": "Birds inspired the first planes.",
+"ru": "вдохновлять"
+}
+]
+},
+{
+"id": "6.3w",
+"type": "video",
+"title": "6.3 Video: Why the octopus brain is so extraordinary",
+"yt": "VLkKiVIBxXU",
+"intro": "TED-Ed · Cláudio L. Guerra · YouTube · 4 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ex": [
+{
+"t": "tf",
+"q": "An octopus has about as many neurons as a dog.",
+"a": true,
+"why": "Fact: about 500 million"
+},
+{
+"t": "tf",
+"q": "Most of an octopus’s neurons are in its central brain.",
+"a": false,
+"why": "Myth: only about 10% are there"
+},
+{
+"t": "tf",
+"q": "An octopus can bend its arms at any point.",
+"a": true,
+"why": "Fact: it has no bones"
+},
+{
+"t": "tf",
+"q": "Octopuses have inspired new kinds of robots.",
+"a": true,
+"why": "Fact: flexible robots made of soft materials"
+},
+{
+"t": "mc",
+"q": "What does “cephalopoda” mean in Greek?",
+"o": [
+"head-feet",
+"eight arms",
+"clever animal"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Instead of a map of its body, the octopus brain has…",
+"o": [
+"a list of colours.",
+"a behaviour library.",
+"a second brain."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which of these can humans NOT do, according to the video?",
+"o": [
+"bend the knee backwards",
+"bend the elbow",
+"grab an apple"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which of these is NOT in the video’s list of octopus skills?",
+"o": [
+"opening a bottle",
+"escaping from a maze",
+"counting to ten"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Why do scientists study octopus intelligence?",
+"o": [
+"to make better food",
+"to understand intelligence in general",
+"to train them as pets"
+],
+"a": 1
+}
+]
+},
+{
+"id": "6.3g",
+"type": "grammar",
+"title": "6.3 Grammar: Relative clauses",
+"rule": "<p><b>who / that: people:</b> A scientist is a person who studies the world., The guide that showed us round was funny. — <i></i></p><p><b>which / that: things and animals:</b> An octopus is an animal which has eight arms., This is the video that I liked. — <i></i></p><p><b>where: places:</b> This is the aquarium where Pablo lived., The sea is a place where octopuses hide. — <i>where + subject + verb</i></p>",
+"ex": [
+{
+"t": "mc",
+"q": "Choose the correct sentence.",
+"o": [
+"An octopus is an animal which has no bones.|An octopus is an animal that has no bones.",
+"An octopus is an animal who has no bones."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Choose the correct sentence.",
+"o": [
+"The scientist which made the video is from Brazil.",
+"The scientist who made the video is from Brazil.|The scientist that made the video is from Brazil."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Choose the correct sentence.",
+"o": [
+"This is the beach where we saw the octopus.",
+"This is the beach which we saw the octopus."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Choose the correct sentence.",
+"o": [
+"The robot that it moves like an octopus is soft.",
+"The robot that moves like an octopus is soft."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Choose the correct sentence.",
+"o": [
+"I have a friend who loves sea animals.",
+"I have a friend who she loves sea animals."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Choose the correct sentence.",
+"o": [
+"That’s the zoo where my sister works there.",
+"That’s the zoo where my sister works."
+],
+"a": 1
+}
+]
+},
+{
+"id": "s",
+"type": "speaking",
+"title": "Speaking: PET Parts 1, 3 and 4"
+},
+{
+"id": "c",
+"type": "check",
+"title": "Unit check",
+"ex": [
+{
+"t": "mc",
+"q": "Which word or phrase means: “able to learn, understand and solve problems”?",
+"o": [
+"intelligent",
+"skeleton",
+"endangered"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “an animal that kills and eats other animals”?",
+"o": [
+"intelligent",
+"predator",
+"inspire"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a group of animals or plants of the same kind”?",
+"o": [
+"tool",
+"controversial",
+"species"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “something you remember from the past”?",
+"o": [
+"memory",
+"muscle",
+"camouflage"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “protecting animals, plants and nature from damage by people”?",
+"o": [
+"conservation",
+"it takes two to tango",
+"species"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “in danger of disappearing for ever”?",
+"o": [
+"curious",
+"species",
+"endangered"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “two people must both want something for it to happen”?",
+"o": [
+"it takes two to tango",
+"skeleton",
+"endangered"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “repeated, purposeless behaviour of stressed animals in zoos, like pacing”?",
+"o": [
+"zoochosis",
+"inspire",
+"controversial"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “the line of bones down the middle of your back”?",
+"o": [
+"signal",
+"spine",
+"abnormal"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a place where two bones meet, like a knee”?",
+"o": [
+"joint",
+"abnormal",
+"muscle"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a message that travels from one place to another”?",
+"o": [
+"zoochosis",
+"signal",
+"tool"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to look the same as the things around you”?",
+"o": [
+"zoochosis",
+"it takes two to tango",
+"blend in"
+],
+"a": 2
+}
+]
+}
+]
+},
+{
+"id": "u7",
+"title": "Sound check",
+"topic": "Lessons 7.1–7.3",
+"talk": [
+"Should every child learn to play an instrument at school?",
+"Is it better to learn music alone or in a group?",
+"What music did you use to listen to?",
+"What did you use to do after school?",
+"Part 3 · What should our class do at the concert? Talk about: sing a song together, play instruments, do a dance, write our own song, have a karaoke competition, make a music video."
+],
+"lessons": [
+{
+"id": "7.1v",
+"type": "vocab",
+"title": "7.1 Key words",
+"words": [
+{
+"w": "rhythm",
+"p": "noun",
+"d": "a regular pattern of sounds or beats",
+"e": "Clap your hands to the rhythm.",
+"ru": "ритм"
+},
+{
+"w": "melody",
+"p": "noun",
+"d": "the tune of a song: notes one after another",
+"e": "I can’t remember the words, only the melody.",
+"ru": "мелодия"
+},
+{
+"w": "instrument",
+"p": "noun",
+"d": "a thing you play to make music, like a guitar",
+"e": "The piano is my favourite instrument.",
+"ru": "музыкальный инструмент"
+},
+{
+"w": "stress",
+"p": "noun",
+"d": "a feeling of worry because of problems or work",
+"e": "Music helps me deal with stress before exams.",
+"ru": "стресс"
+},
+{
+"w": "skill",
+"p": "noun",
+"d": "an ability to do something well because you practise",
+"e": "Reading music is a useful skill.",
+"ru": "навык"
+},
+{
+"w": "emotion",
+"p": "noun",
+"d": "a strong feeling like love, anger or fear",
+"e": "Music can show emotions that words can’t.",
+"ru": "эмоция"
+},
+{
+"w": "improve",
+"p": "verb",
+"d": "to get better or make something better",
+"e": "My guitar playing improved a lot this year.",
+"ru": "улучшать(ся)"
+},
+{
+"w": "culture",
+"p": "noun",
+"d": "the way of life, art and ideas of a group of people",
+"e": "Every culture in the world has music.",
+"ru": "культура"
+}
+]
+},
+{
+"id": "7.1r",
+"type": "reading",
+"title": "7.1 Reading: Does music make you smarter?",
+"text": "Music is a way of communicating with sound. Some cultures don’t even have a separate word for it, because for them music, dance and storytelling are one thing. Music can’t tell you that your left shoe is untied, but it can share feelings that are hard to put into words. Even when we speak, our voices have music in them: think of all the different ways you can say “huh?”.\n\nIn 1995, a famous study found that people did better in an IQ test after listening to Mozart. Soon many people believed that listening to music makes you smarter. The writers say this is too simple. Later studies showed that music mainly makes us enjoy ourselves and feel less stressed, and that can help us focus and do better in tests.\n\nPlaying music is different. It is like a workout for the brain, just as playing football does more for your fitness than watching it. Our brains change with experience, and brain scans show that expert musicians have special skills in the parts of the brain for hearing, seeing and movement. For example, musicians can hear smaller differences between notes.\n\nMusic may help with reading, too. Children who are better at music often get higher reading scores, perhaps because both need you to hear small differences in sounds. Music also helps us remember: that’s why so many children learn the alphabet with a song. And when people play music together, they often get on better. Even very young children are friendlier to people they have made music with.\n\nMusic is also part of who we are. In cultures without writing, singers kept the history of families and people alive. Today we hear music everywhere: in shops, on our phones and in the car. So, from the cradle to old age, music keeps on teaching us.\n\nAdapted by IF Academy from “Music and Learning: Does Music Make You Smarter?” by G. Musacchia and A. Khalil, Frontiers for Young Minds, 2020 (CC BY).",
+"ex": [
+{
+"t": "tf",
+"q": "Listening to Mozart makes you more intelligent.",
+"a": false,
+"why": "Myth: the writers say that idea is too simple"
+},
+{
+"t": "tf",
+"q": "Music can reduce stress.",
+"a": true,
+"why": "Fact: lower stress can help focus and test scores"
+},
+{
+"t": "tf",
+"q": "Playing music may do more for your brain than listening to it.",
+"a": true,
+"why": "Fact: like playing sport, not watching it"
+},
+{
+"t": "tf",
+"q": "Every culture has a separate word for music.",
+"a": false,
+"why": "Myth: some cultures don’t separate it from dance or stories"
+},
+{
+"t": "mc",
+"q": "What does the writer say music CAN do?",
+"o": [
+"give exact information",
+"share feelings that are hard to describe",
+"tell you the time",
+"replace speech"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What did later studies find about listening to music?",
+"o": [
+"It makes you a genius.",
+"It mainly helps you relax and enjoy yourself.",
+"It is bad for tests.",
+"It only works with Mozart."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Why does the writer mention football?",
+"o": [
+"to show that doing something has more effect than watching it",
+"to say musicians are good at sport",
+"to compare two kinds of music",
+"to explain the IQ test"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Why might music help children with reading?",
+"o": [
+"Songs have lots of words.",
+"Both need you to hear small differences in sounds.",
+"Musicians read more books.",
+"Music teachers also teach reading."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What did singers do in cultures without writing?",
+"o": [
+"They taught maths.",
+"They kept history alive.",
+"They wrote books.",
+"They made instruments."
+],
+"a": 1
+}
+]
+},
+{
+"id": "7.1p",
+"type": "grammar",
+"title": "7.1 Exam practice: PET Reading Part 5: the school band",
+"rule": "<p>Last year I (1) ______ the school band. I had played the drums at home for two years, but never in a band. At (2) ______ I was nervous, because the others were all older than me. But they were really friendly and (3) ______ me feel welcome. We practise every Wednesday after school, and before a concert we sometimes (4) ______ late. In June we played at the school summer festival. There were more than 300 people in the (5) ______! When we finished, everyone clapped and I felt incredibly (6) ______.</p><p>Choose the word that fits each gap.</p>",
+"ex": [
+{
+"t": "mc",
+"q": "Gap 1",
+"o": [
+"joined",
+"entered",
+"became",
+"went"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Gap 2",
+"o": [
+"first",
+"start",
+"beginning",
+"once"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Gap 3",
+"o": [
+"made",
+"let",
+"got",
+"gave"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Gap 4",
+"o": [
+"stay",
+"keep",
+"spend",
+"last"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Gap 5",
+"o": [
+"audience",
+"viewers",
+"readers",
+"players"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Gap 6",
+"o": [
+"proud",
+"bored",
+"worried",
+"nervous"
+],
+"a": 0
+}
+]
+},
+{
+"id": "7.2v",
+"type": "vocab",
+"title": "7.2 Key words",
+"words": [
+{
+"w": "open mic night",
+"p": "noun",
+"d": "an event where anyone can sing or play music",
+"e": "She sang at an open mic night in a café.",
+"ru": "открытый микрофон"
+},
+{
+"w": "songwriters’ circle",
+"p": "noun",
+"d": "a meeting of people who write their own songs",
+"e": "They share new songs at the songwriters’ circle.",
+"ru": "кружок авторов песен"
+},
+{
+"w": "a bunch of people",
+"p": "phrase (informal)",
+"d": "a group of people",
+"e": "A bunch of people from school came to watch.",
+"ru": "компания, группа людей"
+},
+{
+"w": "take someone under your wing",
+"p": "idiom",
+"d": "to look after and help someone younger or new",
+"e": "The older players took me under their wing.",
+"ru": "взять под крыло"
+},
+{
+"w": "busking",
+"p": "noun",
+"d": "playing music in the street to earn money",
+"e": "He earned money busking in the city centre.",
+"ru": "уличное выступление"
+},
+{
+"w": "main earner",
+"p": "noun",
+"d": "the main way you get money",
+"e": "Teaching is her main earner, not concerts.",
+"ru": "основной заработок"
+},
+{
+"w": "gig",
+"p": "noun (informal)",
+"d": "a concert, especially of pop or rock music",
+"e": "The band has three gigs this weekend.",
+"ru": "концерт, выступление"
+},
+{
+"w": "owe a lot to",
+"p": "phrase",
+"d": "to have success because of someone or something",
+"e": "I owe a lot to my first piano teacher.",
+"ru": "быть многим обязанным"
+}
+]
+},
+{
+"id": "7.2l",
+"type": "video",
+"title": "7.2 Podcast: Becoming a musician",
+"yt": "4KcXgXgSxDI",
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
+"intro": "BBC Learning English · 6 Minute English · 6 min. Listen once for the main idea, then again for the questions.",
+"ex": [
+{
+"t": "mc",
+"q": "Which artist has had the most number one songs in the UK?",
+"o": [
+"The Beatles",
+"Ed Sheeran",
+"Elvis Presley"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "How long has Neil played the guitar?",
+"o": [
+"since he was 14",
+"for two years",
+"since last year"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Why wouldn’t Pippa like to be a musician?",
+"o": [
+"She can’t sing.",
+"It would be stressful.",
+"Musicians don’t earn enough."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How old was Bailey when she started going to open mic nights?",
+"o": [
+"about 7",
+"about 11",
+"about 16"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What was unusual about Bailey at the songwriters’ circle?",
+"o": [
+"She was much younger than everyone else.",
+"She was the only singer.",
+"She played the drums."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What has been Josh’s main earner for about ten years?",
+"o": [
+"teaching guitar",
+"busking",
+"writing songs for TV"
+],
+"a": 1
+}
+]
+},
+{
+"id": "7.2g",
+"type": "grammar",
+"title": "7.2 Grammar: Past habits: used to and would",
+"rule": "<p><b>used to + verb:</b> Bailey used to go to a songwriters’ circle on Fridays., I didn’t use to like jazz., Did you use to play an instrument? — <i>Actions and states.</i></p><p><b>would + verb:</b> After school she would sit with older musicians., We would sing in the car every weekend. — <i>Only repeated actions, not states.</i></p><p><b>not with states:</b> ✗ I would have long hair., ✓ I used to have long hair. — <i>have, be, like, know → used to</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "I ___ (play) the recorder at primary school.",
+"a": [
+"used to play"
+]
+},
+{
+"t": "gap",
+"q": "My brother ___ (not / like) classical music, but now he loves it.",
+"a": [
+"didn’t use to like"
+]
+},
+{
+"t": "gap",
+"q": "Did you ___ (sing) in a choir?",
+"a": [
+"use to sing"
+]
+},
+{
+"t": "gap",
+"q": "We ___ (live) in a flat above a music shop.",
+"a": [
+"used to live"
+]
+},
+{
+"t": "gap",
+"q": "My dad ___ (have) long hair and play in a rock band!",
+"a": [
+"used to have"
+]
+},
+{
+"t": "gap",
+"q": "She ___ (not / be) confident, but busking changed her.",
+"a": [
+"didn’t use to be"
+]
+},
+{
+"t": "gap",
+"q": "They ___ (go) to open mic nights every Friday.",
+"a": [
+"used to go",
+"would go"
+]
+},
+{
+"t": "gap",
+"q": "Where did your parents ___ (buy) their music?",
+"a": [
+"use to buy"
+]
+}
+]
+},
+{
+"id": "7.3v",
+"type": "vocab",
+"title": "7.3 Key words",
+"words": [
+{
+"w": "neuroscientist",
+"p": "noun",
+"d": "a scientist who studies the brain and nerves",
+"e": "Neuroscientists use scanners to watch the brain.",
+"ru": "нейробиолог"
+},
+{
+"w": "scanner",
+"p": "noun",
+"d": "a machine that makes pictures of the inside of something",
+"e": "The hospital scanner shows the brain working.",
+"ru": "сканер"
+},
+{
+"w": "light up",
+"p": "phrasal verb",
+"d": "to become bright; here, to become very active",
+"e": "Parts of the brain light up on the screen.",
+"ru": "загораться"
+},
+{
+"w": "workout",
+"p": "noun",
+"d": "a session of physical exercise",
+"e": "Playing music is a workout for the brain.",
+"ru": "тренировка"
+},
+{
+"w": "hemisphere",
+"p": "noun",
+"d": "one of the two halves of the brain",
+"e": "The left hemisphere is more involved in language.",
+"ru": "полушарие"
+},
+{
+"w": "creative",
+"p": "adjective",
+"d": "good at making new and original things",
+"e": "She’s very creative: she writes her own songs.",
+"ru": "творческий"
+},
+{
+"w": "strengthen",
+"p": "verb",
+"d": "to make something stronger",
+"e": "Practice strengthens the connections in your brain.",
+"ru": "укреплять"
+},
+{
+"w": "retrieve",
+"p": "verb",
+"d": "to find and bring back, e.g. a memory",
+"e": "Musicians retrieve memories quickly.",
+"ru": "извлекать"
+}
+]
+},
+{
+"id": "7.3w",
+"type": "video",
+"title": "7.3 Video: How playing an instrument benefits your brain",
+"yt": "R0JKCYZ8hng",
+"intro": "TED-Ed · Anita Collins · YouTube · 4 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ex": [
+{
+"t": "tf",
+"q": "When we listen to music, only one small part of the brain is active.",
+"a": false,
+"why": "Myth: many areas light up at once"
+},
+{
+"t": "tf",
+"q": "Playing music uses almost every area of the brain at once.",
+"a": true,
+"why": "Fact: especially the visual, hearing and movement areas"
+},
+{
+"t": "tf",
+"q": "Musicians often have better memories.",
+"a": true,
+"why": "Fact: they create, store and find memories faster"
+},
+{
+"t": "tf",
+"q": "Scientists have shown that people who play music were just smarter from the start.",
+"a": false,
+"why": "Myth: studies with equal groups found music learning made the difference"
+},
+{
+"t": "mc",
+"q": "What does the video compare a musician’s brain to?",
+"o": [
+"a computer",
+"fireworks",
+"a library"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which machines do neuroscientists use to watch the brain?",
+"o": [
+"fMRI and PET scanners",
+"X-rays and cameras",
+"microphones"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What is the corpus callosum?",
+"o": [
+"the bridge between the two halves of the brain",
+"the part that controls hearing",
+"a muscle in the hand"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Musicians give each memory several “tags”. What does the video compare this to?",
+"o": [
+"a good internet search engine",
+"a photo album",
+"a diary"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What did the randomised studies find?",
+"o": [
+"Music learning improved several brain areas.",
+"Painting worked better than music.",
+"There was no difference."
+],
+"a": 0
+}
+]
+},
+{
+"id": "7.3g",
+"type": "grammar",
+"title": "7.3 Grammar: Verb patterns: -ing or to + verb?",
+"rule": "<p><b>verb + -ing:</b> enjoy, love, hate, practise, finish, mind, can’t stand, I enjoy playing the piano. — <i>Also after prepositions: good at singing</i></p><p><b>verb + to + verb:</b> want, decide, hope, learn, plan, need, would like, I want to learn the guitar. — <i></i></p><p><b>-ing as a subject:</b> Playing music is good for your brain., Busking was his main earner. — <i>The -ing form works like a noun.</i></p>",
+"ex": [
+{
+"t": "mc",
+"q": "Choose the correct sentence.",
+"o": [
+"I enjoy playing the guitar with my friends.",
+"I enjoy to play the guitar with my friends."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Choose the correct sentence.",
+"o": [
+"She decided learning the violin.",
+"She decided to learn the violin."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Choose the correct sentence.",
+"o": [
+"We want to join the school band.",
+"We want joining the school band."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Choose the correct sentence.",
+"o": [
+"He’s really good at sing.",
+"He’s really good at singing."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Choose the correct sentence.",
+"o": [
+"Playing an instrument is good for your memory.",
+"Play an instrument is good for your memory."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Choose the correct sentence.",
+"o": [
+"Have you finished to practise?",
+"Have you finished practising?"
+],
+"a": 1
+}
+]
+},
+{
+"id": "s",
+"type": "speaking",
+"title": "Speaking: PET Parts 1, 3 and 4"
+},
+{
+"id": "c",
+"type": "check",
+"title": "Unit check",
+"ex": [
+{
+"t": "mc",
+"q": "Which word or phrase means: “a regular pattern of sounds or beats”?",
+"o": [
+"workout",
+"rhythm",
+"open mic night"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a thing you play to make music, like a guitar”?",
+"o": [
+"workout",
+"instrument",
+"stress"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “an ability to do something well because you practise”?",
+"o": [
+"rhythm",
+"skill",
+"strengthen"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to get better or make something better”?",
+"o": [
+"scanner",
+"improve",
+"stress"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “an event where anyone can sing or play music”?",
+"o": [
+"instrument",
+"open mic night",
+"improve"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a group of people”?",
+"o": [
+"workout",
+"a bunch of people",
+"owe a lot to"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “playing music in the street to earn money”?",
+"o": [
+"main earner",
+"busking",
+"scanner"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a concert, especially of pop or rock music”?",
+"o": [
+"emotion",
+"gig",
+"stress"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a scientist who studies the brain and nerves”?",
+"o": [
+"neuroscientist",
+"stress",
+"culture"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to become bright; here, to become very active”?",
+"o": [
+"light up",
+"skill",
+"hemisphere"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “one of the two halves of the brain”?",
+"o": [
+"hemisphere",
+"stress",
+"instrument"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to make something stronger”?",
+"o": [
+"culture",
+"main earner",
+"strengthen"
+],
+"a": 2
+}
+]
+}
+]
+},
+{
+"id": "u8",
+"title": "Friends for life",
+"topic": "Lessons 8.1–8.3",
+"talk": [
+"Which groups are in your network? How did you meet them?",
+"Is there anyone who connects two of your groups?",
+"Who do you get on with best in your family?",
+"Do you think the oldest child is bossy? Why?",
+"Who do you look up to? Why?",
+"Where do you and your friends usually hang out?"
+],
+"lessons": [
+{
+"id": "8.1v",
+"type": "vocab",
+"title": "8.1 Key words",
+"words": [
+{
+"w": "network",
+"p": "noun",
+"d": "a group of people or things that are connected",
+"e": "She has a big network of friends.",
+"ru": "сеть"
+},
+{
+"w": "connection",
+"p": "noun",
+"d": "a link between people or things",
+"e": "There’s a strong connection between the two friends.",
+"ru": "связь"
+},
+{
+"w": "relationship",
+"p": "noun",
+"d": "the way two people feel about and behave towards each other",
+"e": "I have a good relationship with my cousin.",
+"ru": "отношения"
+},
+{
+"w": "influential",
+"p": "adjective",
+"d": "able to change what other people think or do",
+"e": "He’s the most influential student in our class.",
+"ru": "влиятельный"
+},
+{
+"w": "survey",
+"p": "noun",
+"d": "a set of questions you ask many people",
+"e": "We did a survey about free time.",
+"ru": "опрос"
+},
+{
+"w": "similar",
+"p": "adjective",
+"d": "almost the same",
+"e": "My best friend and I have similar tastes.",
+"ru": "похожий"
+},
+{
+"w": "opinion",
+"p": "noun",
+"d": "what you think about something",
+"e": "In my opinion, the film was too long.",
+"ru": "мнение"
+},
+{
+"w": "track",
+"p": "verb",
+"d": "to follow and keep information about something",
+"e": "This app tracks how many steps you walk.",
+"ru": "отслеживать"
+}
+]
+},
+{
+"id": "8.1r",
+"type": "reading",
+"title": "8.1 Reading: Your brain and your friends",
+"text": "Think about all the people you know: classmates, family, neighbours, people in your sports club. Your brain keeps track of all of them and of how they are connected to each other. For a long time, brain scientists studied people alone. Now they are working with mathematicians to study brains and friendships together.\n\nMathematicians study networks of all kinds: roads in a city, flights between airports and the internet. A group of friends is a network too. Each person is a point, and each friendship is a line between two points. Scientists can count how many friends a person has, how many steps there are between two people, and whether someone connects groups that would not meet otherwise.\n\nTo see the brain at work, scientists use fMRI, a scanner with powerful magnets. In one kind of study, people list their friends in a survey, and then look at photos of people they know inside the scanner. The results show that when we see someone we know, our brains automatically work out their place in our network, for example how popular they are. This probably helps us decide things like who to tell a secret to.\n\nIn another study, a group of university students watched film clips in the scanner. The students who were closer in the network had brain activity that was more similar, especially in the areas for emotions and for understanding the film. In other words, friends really do see the world in similar ways.\n\nBut which comes first: the brain or the friends? Scientists can’t choose people’s friends for them, because that would be wrong. In a study with monkeys, the ones that lived in bigger groups for about a year had changes in the brain areas for understanding others. Nobody knows yet if the same is true for people, so maybe one day you will find out!\n\nAdapted by IF Academy from “How Do Our Brains Support Our Friendships?” by E. C. Baek, R. Hyon, M. A. Porter and C. Parkinson, Frontiers for Young Minds, 2022 (CC BY 4.0).",
+"ex": [
+{
+"t": "tf",
+"q": "Scientists use maths to study friendships.",
+"a": true,
+"why": "Fact: they use network tools from maths and sociology"
+},
+{
+"t": "tf",
+"q": "Our brains notice who is popular without us trying.",
+"a": true,
+"why": "Fact: it happens automatically"
+},
+{
+"t": "tf",
+"q": "Friends’ brains react in completely different ways to the same film.",
+"a": false,
+"why": "Myth: friends’ brain activity is more similar"
+},
+{
+"t": "tf",
+"q": "Scientists know for sure that the brain decides how many friends we have.",
+"a": false,
+"why": "Myth: they don’t yet know which comes first"
+},
+{
+"t": "mc",
+"q": "Who are brain scientists now working with?",
+"o": [
+"doctors",
+"mathematicians",
+"teachers",
+"film makers"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "In a friendship network, what does a line between two points show?",
+"o": [
+"a road",
+"a friendship",
+"a flight",
+"a secret"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What does our brain do when we see someone we know?",
+"o": [
+"It forgets their name.",
+"It works out their place in our network.",
+"It stops working.",
+"It checks the time."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What did the film-clip study find about friends?",
+"o": [
+"They chose the same seats.",
+"They liked different films.",
+"Their brain activity was more similar.",
+"They talked during the film."
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Why don’t scientists choose people’s friends for an experiment?",
+"o": [
+"It would be wrong.",
+"It is too expensive.",
+"Nobody wants to take part.",
+"There aren’t enough scanners."
+],
+"a": 0
+}
+]
+},
+{
+"id": "8.1o",
+"type": "grammar",
+"title": "8.1 Exam practice: PET Reading Part 6: a friend in a new town",
+"rule": "<p>When my family moved to a new town last year, I didn’t know (1) ______ at my new school. For the first two weeks I ate lunch alone and felt really homesick. Then one day a girl called Dana sat down next to me and asked if I liked football. I said yes, and she invited me to play (2) ______ her team after school. I was nervous, but everyone was very friendly. Dana and I soon found out that we had a lot (3) ______ common. We both love the same series and we both want to (4) ______ vets one day. Now we see each other every day and we’ve never had a single argument. I’m so glad she was brave enough to talk to me, because I was too shy to speak to (5) ______ first. Without her, my first year would have been much (6) ______ difficult.</p><p>Write one word in each gap.</p>",
+"ex": [
+{
+"t": "gap",
+"q": "Gap 1: ___",
+"a": [
+"anyone",
+"anybody"
+]
+},
+{
+"t": "gap",
+"q": "Gap 2: ___",
+"a": [
+"for",
+"in",
+"with"
+]
+},
+{
+"t": "gap",
+"q": "Gap 3: ___",
+"a": [
+"in"
+]
+},
+{
+"t": "gap",
+"q": "Gap 4: ___",
+"a": [
+"be",
+"become"
+]
+},
+{
+"t": "gap",
+"q": "Gap 5: ___",
+"a": [
+"her",
+"anyone",
+"anybody"
+]
+},
+{
+"t": "gap",
+"q": "Gap 6: ___",
+"a": [
+"more"
+]
+}
+]
+},
+{
+"id": "8.2v",
+"type": "vocab",
+"title": "8.2 Key words",
+"words": [
+{
+"w": "sibling",
+"p": "noun",
+"d": "a brother or sister",
+"e": "I have three siblings: two brothers and a sister.",
+"ru": "брат или сестра"
+},
+{
+"w": "get on (with someone)",
+"p": "phrasal verb",
+"d": "to have a good relationship with someone",
+"e": "I get on really well with my sister.",
+"ru": "ладить"
+},
+{
+"w": "put someone on the spot",
+"p": "idiom",
+"d": "to ask someone a difficult question they must answer at once",
+"e": "The teacher put me on the spot with a hard question.",
+"ru": "поставить в неловкое положение"
+},
+{
+"w": "march to your own drum",
+"p": "idiom",
+"d": "to do things your own way, not like other people",
+"e": "She never follows fashion: she marches to her own drum.",
+"ru": "жить по-своему"
+},
+{
+"w": "independent",
+"p": "adjective",
+"d": "not needing help from other people",
+"e": "My brother is very independent: he cooks for himself.",
+"ru": "независимый"
+},
+{
+"w": "stereotype",
+"p": "noun",
+"d": "a fixed and too simple idea about a type of person",
+"e": "It’s a stereotype that all teenagers are lazy.",
+"ru": "стереотип"
+},
+{
+"w": "bossy",
+"p": "adjective",
+"d": "always telling other people what to do",
+"e": "My older sister can be really bossy.",
+"ru": "командующий"
+},
+{
+"w": "spoiled",
+"p": "adjective",
+"d": "allowed to have or do everything, so they behave badly",
+"e": "The youngest child is often called spoiled.",
+"ru": "избалованный"
+}
+]
+},
+{
+"id": "8.2l",
+"type": "video",
+"title": "8.2 Podcast: The bond between sisters",
+"yt": "KFajmtdj-J0",
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
+"intro": "BBC Learning English · 6 Minute English · 6 min. Listen once for the main idea, then again for the questions.",
+"ex": [
+{
+"t": "tf",
+"q": "Nuala moved from Ireland to New York and then to London.",
+"a": true,
+"why": "True: she works there as a journalist"
+},
+{
+"t": "tf",
+"q": "Nuala’s two sisters also live in London.",
+"a": false,
+"why": "False: they stayed in Ireland"
+},
+{
+"t": "tf",
+"q": "Vera found it easy to describe Nuala in one word.",
+"a": false,
+"why": "False: she couldn’t choose one word"
+},
+{
+"t": "tf",
+"q": "Georgie thinks her younger sister is the bossy one.",
+"a": true,
+"why": "True: the stereotype doesn’t fit her family"
+},
+{
+"t": "mc",
+"q": "Which government job does Rachel Reeves have?",
+"o": [
+"Home Secretary",
+"Foreign Secretary",
+"Chancellor of the Exchequer"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What does Georgie say about her sister?",
+"o": [
+"They never speak now.",
+"They get on well now, but didn’t when they were younger.",
+"They have always been best friends."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Where was Nuala McGovern born?",
+"o": [
+"London",
+"New York",
+"Dublin"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "How does Eileen describe the three sisters?",
+"o": [
+"very connected",
+"very different",
+"very competitive"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What does Vera say about Nuala?",
+"o": [
+"She is shy.",
+"She marches to her own drum.",
+"She is spoiled."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What does the psychotherapist Jennifer Gledhill say about family roles?",
+"o": [
+"Science has not proved them.",
+"They are always true.",
+"Only the oldest child is bossy."
+],
+"a": 0
+}
+]
+},
+{
+"id": "8.2g",
+"type": "grammar",
+"title": "8.2 Grammar: Reported speech",
+"rule": "<p><b>present → past:</b> “We get on well.” → Eileen said (that) they got on well., “She likes control.” → Vera said Nuala liked control. — <i></i></p><p><b>will → would, can → could:</b> “I’ll call you.” → He said he would call me., “I can’t choose.” → She said she couldn’t choose. — <i></i></p><p><b>say or tell?:</b> She said (that)…, She told me (that)… — <i>tell + person · say + no person</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "“I have a sister.” → Georgie said she ___ a sister.",
+"a": [
+"had"
+]
+},
+{
+"t": "gap",
+"q": "“We are very connected.” → Eileen said they ___ very connected.",
+"a": [
+"were"
+]
+},
+{
+"t": "gap",
+"q": "“I can’t give one word.” → Vera said she ___ give one word.",
+"a": [
+"couldn’t",
+"could not"
+]
+},
+{
+"t": "gap",
+"q": "“I will help you.” → My brother said he ___ help me.",
+"a": [
+"would"
+]
+},
+{
+"t": "gap",
+"q": "“I don’t like spiders.” → She said she ___ like spiders.",
+"a": [
+"didn’t",
+"did not"
+]
+},
+{
+"t": "gap",
+"q": "“Nuala likes to be in control.” → Vera said Nuala ___ to be in control.",
+"a": [
+"liked"
+]
+},
+{
+"t": "gap",
+"q": "She ___ me that she was tired.",
+"a": [
+"told"
+]
+},
+{
+"t": "gap",
+"q": "He ___ that he was hungry.",
+"a": [
+"said"
+]
+}
+]
+},
+{
+"id": "8.3v",
+"type": "vocab",
+"title": "8.3 Key words",
+"words": [
+{
+"w": "adolescence",
+"p": "noun",
+"d": "the time when a child becomes an adult, about 10 to 19",
+"e": "Adolescence is a time of big changes.",
+"ru": "подростковый возраст"
+},
+{
+"w": "peer",
+"p": "noun",
+"d": "a person of the same age as you",
+"e": "Teenagers often listen to their peers more than their parents.",
+"ru": "сверстник"
+},
+{
+"w": "reward",
+"p": "noun",
+"d": "something good you get for doing something",
+"e": "Spending time with friends feels like a reward.",
+"ru": "награда"
+},
+{
+"w": "intimate",
+"p": "adjective",
+"d": "very close and personal",
+"e": "They have an intimate friendship and share everything.",
+"ru": "близкий, доверительный"
+},
+{
+"w": "point of view",
+"p": "noun",
+"d": "the way someone thinks about something",
+"e": "Try to understand her point of view.",
+"ru": "точка зрения"
+},
+{
+"w": "in sync",
+"p": "phrase",
+"d": "doing the same thing at the same time",
+"e": "The two dancers moved perfectly in sync.",
+"ru": "синхронно"
+},
+{
+"w": "be there for someone",
+"p": "phrase",
+"d": "to help and support someone when they need it",
+"e": "My best friend is always there for me.",
+"ru": "быть рядом"
+},
+{
+"w": "be on the same page",
+"p": "idiom",
+"d": "to agree and understand each other",
+"e": "We’re always on the same page about films.",
+"ru": "понимать друг друга"
+}
+]
+},
+{
+"id": "8.3w",
+"type": "video",
+"title": "8.3 Video: How friendship affects your brain",
+"yt": "YmVpwXH4jhA",
+"intro": "TED-Ed · Shannon Odell · YouTube · 4 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ex": [
+{
+"t": "tf",
+"q": "Teenagers often spend as much time with friends as with their parents.",
+"a": true,
+"why": "Fact: scientists call it a social reorientation"
+},
+{
+"t": "tf",
+"q": "Understanding other people’s thoughts is fully developed by age five.",
+"a": false,
+"why": "Myth: it keeps improving in the teenage years"
+},
+{
+"t": "tf",
+"q": "Babies start to understand that others think differently at around 18 months.",
+"a": true,
+"why": "Fact: that is when Theory of Mind begins"
+},
+{
+"t": "tf",
+"q": "Close friends often walk at the same speed without thinking.",
+"a": true,
+"why": "Fact: this is interpersonal synchrony"
+},
+{
+"t": "mc",
+"q": "What did Priya do when her friend was very upset?",
+"o": [
+"She sent a long message.",
+"She came to her door and listened.",
+"She told her mum."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What is the ventral striatum?",
+"o": [
+"the brain’s reward centre",
+"a part of the ear",
+"a kind of friendship"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Why do teenagers place a high value on friends?",
+"o": [
+"Their reward centre is very reactive.",
+"They have more free time.",
+"Their parents are busy."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What is Theory of Mind?",
+"o": [
+"remembering lots of facts",
+"understanding that others may think and feel differently",
+"thinking very fast"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "When do we first show signs of syncing with others?",
+"o": [
+"as babies, with our parents",
+"at primary school",
+"in adolescence"
+],
+"a": 0
+}
+]
+},
+{
+"id": "8.3g",
+"type": "grammar",
+"title": "8.3 Grammar: Phrasal verbs for friendship",
+"rule": "<p><b>good times:</b> get on (with): have a good relationship, hang out (with): spend free time together, look up to: admire and respect — <i>I really look up to my cousin.</i></p><p><b>bad times:</b> fall out (with): stop being friends after an argument, let someone down: not do what you promised — <i>Don’t let your team down!</i></p><p><b>fixing things:</b> make up (with): be friends again, count on: trust someone to help, cheer someone up: make them happier — <i>You can always count on Priya.</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "We ___ after school at the park most days.",
+"a": [
+"hang out"
+]
+},
+{
+"t": "gap",
+"q": "I ___ my older brother: he’s kind and works hard.",
+"a": [
+"look up to"
+]
+},
+{
+"t": "gap",
+"q": "They ___ about a game, but the next day they made up.",
+"a": [
+"fell out"
+]
+},
+{
+"t": "gap",
+"q": "I was sad, but my friends took me for pizza. It really ___ me up.",
+"a": [
+"cheered"
+]
+},
+{
+"t": "gap",
+"q": "You promised to come, but you didn’t. You ___ me down.",
+"a": [
+"let"
+]
+},
+{
+"t": "gap",
+"q": "If you have a problem, you can always ___ me.",
+"a": [
+"count on"
+]
+},
+{
+"t": "gap",
+"q": "Do you ___ well with your neighbours?",
+"a": [
+"get on"
+]
+},
+{
+"t": "gap",
+"q": "After the argument, the two friends said sorry and ___.",
+"a": [
+"made up"
+]
+}
+]
+},
+{
+"id": "s",
+"type": "speaking",
+"title": "Speaking: PET Parts 1, 3 and 4"
+},
+{
+"id": "c",
+"type": "check",
+"title": "Unit check",
+"ex": [
+{
+"t": "mc",
+"q": "Which word or phrase means: “a group of people or things that are connected”?",
+"o": [
+"network",
+"put someone on the spot",
+"opinion"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “the way two people feel about and behave towards each other”?",
+"o": [
+"relationship",
+"march to your own drum",
+"influential"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a set of questions you ask many people”?",
+"o": [
+"survey",
+"point of view",
+"in sync"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “what you think about something”?",
+"o": [
+"be on the same page",
+"intimate",
+"opinion"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a brother or sister”?",
+"o": [
+"be there for someone",
+"sibling",
+"network"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to ask someone a difficult question they must answer at once”?",
+"o": [
+"be on the same page",
+"put someone on the spot",
+"relationship"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “not needing help from other people”?",
+"o": [
+"adolescence",
+"opinion",
+"independent"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “always telling other people what to do”?",
+"o": [
+"reward",
+"track",
+"bossy"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “the time when a child becomes an adult, about 10 to 19”?",
+"o": [
+"connection",
+"put someone on the spot",
+"adolescence"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “something good you get for doing something”?",
+"o": [
+"reward",
+"opinion",
+"be on the same page"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “the way someone thinks about something”?",
+"o": [
+"point of view",
+"adolescence",
+"spoiled"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to help and support someone when they need it”?",
+"o": [
+"survey",
+"be there for someone",
+"reward"
+],
+"a": 1
+}
+]
+}
+]
 }
 ]
 });
