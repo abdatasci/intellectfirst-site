@@ -253,7 +253,9 @@ def answer_slide(spec, num):
     s = clone(KEEP_ANS)
     set_text(by_name(s, 'TextBox 5'), spec['answers'].upper())
     set_text(by_name(s, 'TextBox 7'), spec['title'])
-    set_text(by_name(s, 'TextBox 8'), 'Check with a partner first. Then click: one answer at a time.')
+    set_text(by_name(s, 'TextBox 8'), spec.get('lead', 'Check with a partner first. Then click: one answer at a time.'))
+    if spec.get('chip'):
+        set_text(by_name(s, 'Rounded Rectangle 10'), spec['chip'])
     if spec.get('audio'):
         a = pill(s, 748, 92, 64, 20, '▶  ' + spec['audio'], 'E9C45A', color=INK, size=10.5)
         audio_spot(num, spec['audio'], 748, 92, 64, 20)
@@ -261,7 +263,7 @@ def answer_slide(spec, num):
     X0, Y0, W, H, G = 40, 132, 880, 354, 14
     weights = []
     for c in cards:
-        txt = sum(len(p) + len(a) for p, a in c['items'])
+        txt = sum(len(''.join(it)) for it in c['items'])
         weights.append(max(1.0, txt / 120.0) * (1.6 if c.get('cols', 1) > 1 else 1))
     tot = sum(weights)
     reveal = []
@@ -290,7 +292,20 @@ def answer_slide(spec, num):
         rh = min(80, (Y0 + H - 8 - top) / rows)
         side = colw >= 330 and not c.get('open')
         # one font size per card for prompts and one for answers, so the rows look even
-        PR = 0.42 if sum(len(p) for p, _ in items) < sum(len(a) for _, a in items) * 1.3 else 0.5
+        if items and len(items[0]) == 3:   # a rule table: name | form | example, all visible
+            ws = c.get('w3', [0.24, 0.34, 0.42])
+            rh = min(48, (Y0 + H - 8 - top) / len(items))
+            sz = min(min(fit(it[j], colw * ws[j] - 12, rh - 6, 16, 9) for it in items) for j in range(3))
+            for ri, it in enumerate(items):
+                iy = top + ri * rh
+                rect(s, x + 10, iy + 1, colw, rh - 2, fill='F3F6FB' if ri % 2 == 0 else 'FFFFFF', radius=0.18)
+                cx = x + 16
+                for j, (txt, col, b, it_) in enumerate(zip(it, (NAVY, '8A5A00', GREY), (True, True, False), (False, False, True))):
+                    box(s, cx, iy + 2, colw * ws[j] - 10, rh - 4, txt, size=sz, color=col, bold=b, italic=it_, anchor='m')
+                    cx += colw * ws[j]
+            x += cw + G
+            continue
+        PR = c.get('pr') or (0.42 if sum(len(p) for p, _ in items) < sum(len(a) for _, a in items) * 1.3 else 0.5)
         PS, AS = [], []
         for prompt, ans in items:
             if side:
@@ -300,6 +315,7 @@ def answer_slide(spec, num):
                 ph_ = (rh - 4) * 0.45
                 PS.append(fit(prompt, colw - 12, ph_, 15, 9)); AS.append(fit(ans, colw - 26, rh - ph_ - 6, 19, 9))
         PSZ, ASZ = min(PS), min(AS)
+        PSZ = min(PSZ, ASZ + 2)
         for i, (prompt, ans) in enumerate(items):
             ci, ri = (i // rows, i % rows)
             ix, iy = x + 10 + ci * (colw + 12), top + ri * rh
@@ -317,12 +333,17 @@ def answer_slide(spec, num):
                 box(s, ix + 6, iy + 1, colw - 12, ph_, prompt, size=ps, color=GREY, anchor='m')
                 aw = colw - 4
                 ash = rect(s, ix + 2, iy + ph_ + 2, aw - 2, rh - ph_ - 6, fill='DFF3E8', radius=0.3, line='8BC9A6')
+            if c.get('static'):
+                fill_el = ash._element.spPr.find(A + 'solidFill')
+                fill_el.find(A + 'srgbClr').set('val', 'E8EEF8')
+                ash._element.spPr.find(A + 'ln').find('.//' + A + 'srgbClr').set('val', 'B7C6DE')
             tf = ash.text_frame; tf.word_wrap = True; tf.vertical_anchor = MSO_ANCHOR.MIDDLE
             tf.margin_left = tf.margin_right = pt(8); tf.margin_top = tf.margin_bottom = 0
             asz = ASZ
             r = tf.paragraphs[0].add_run(); r.text = ans
-            f = r.font; f.size = Pt(asz); f.bold = True; f.name = 'Calibri'; f.color.rgb = RGBColor.from_string('1F6E4A')
-            reveal.append(ash.shape_id)
+            f = r.font; f.size = Pt(asz); f.bold = True; f.name = 'Calibri'; f.color.rgb = RGBColor.from_string(NAVY if c.get('static') else '1F6E4A')
+            if not c.get('static'):
+                reveal.append(ash.shape_id)
         x += cw + G
     clicks(s, reveal)
     return s
@@ -337,12 +358,13 @@ def runs_of(shapes):
             for p in sh.text_frame.paragraphs:
                 yield p
 fixed = 0
-for s in slides:
+for sn, s in enumerate(slides, 1):
     for p in runs_of(s.shapes):
         full = ''.join(r.text for r in p.runs)
         new = full
-        for a, b in C.get('text_fixes', []):
-            new = new.replace(a, b)
+        for fx in C.get('text_fixes', []):   # [old, new] everywhere, or [old, new, slide] on one slide only
+            if len(fx) < 3 or fx[2] == sn:
+                new = new.replace(fx[0], fx[1])
         if new != full and p.runs:
             p.runs[0].text = new
             for r in p.runs[1:]:
@@ -351,8 +373,9 @@ for s in slides:
     if s.has_notes_slide:
         for p in s.notes_slide.notes_text_frame.paragraphs:
             full = ''.join(r.text for r in p.runs); new = full
-            for a, b in C.get('text_fixes', []):
-                new = new.replace(a, b)
+            for fx in C.get('text_fixes', []):
+                if len(fx) < 3 or fx[2] == sn:
+                    new = new.replace(fx[0], fx[1])
             if new != full and p.runs:
                 p.runs[0].text = new
                 for r in p.runs[1:]:
@@ -360,23 +383,24 @@ for s in slides:
 
 # 2. new slides (appended, then moved)
 n_old = len(ids)
-drop = set(C['replace'])
-keep_before = [ids[i - 1] for i in range(1, C['insert_after'] + 1) if i not in drop]
-keep_after = [ids[i - 1] for i in range(C['insert_after'] + 1, n_old + 1) if i not in drop]
+moved = {spec['old'] for spec in C['slides'] if 'old' in spec}
+drop = set(C['replace']) | set(C.get('drop', []))
+keep_before = [ids[i - 1] for i in range(1, C['insert_after'] + 1) if i not in drop and i not in moved]
+keep_after = [ids[i - 1] for i in range(C['insert_after'] + 1, n_old + 1) if i not in drop and i not in moved]
 new_ids = []
 num = len(keep_before)
 for spec in C['slides']:
     num += 1
+    if 'old' in spec:
+        new_ids.append(ids[spec['old'] - 1]); continue
     s = page_slide(spec) if 'page' in spec else answer_slide(spec, num)
-    if spec.get('audio') and 'page' in spec:
-        pass
     new_ids.append(lst[-1])
 for e in list(lst):
     lst.remove(e)
 for e in keep_before + new_ids + keep_after:
     lst.append(e)
 # drop the old book-part slides from the package
-for i in sorted(drop):
+for i in sorted(drop - moved):
     rid = ids[i - 1].get(R + 'id')
     prs.part.drop_rel(rid)
 
