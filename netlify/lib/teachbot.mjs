@@ -168,15 +168,15 @@ export async function staffCallback(q, uid, p) {
     if (!mine(p, f.lesson)) { await answer(q, 'This is another teacher\'s lesson.', true); return true; }
     const L0 = f.lesson, head = `↪️ Reschedule ${L0.label}\nNow: ${dmy(L0.date)} · ${L0.start}${L0.end ? '–' + L0.end : ''}`;
     if (data.startsWith('mv:')) {
-      await S().setJSON(`bot/mv/${chatId}`, st); await answer(q, '');
+      st.awaitingAny = true; await S().setJSON(`bot/mv/${chatId}`, st); await answer(q, '');
       const days = []; for (let i = 0; i < 14; i++) days.push(addD(today(), i));
       const rows = []; for (let i = 0; i < days.length; i += 3) rows.push(days.slice(i, i + 3).map(d => ({ text: (d === L0.date ? '• ' : '') + dmy(d), callback_data: 'md:' + d })));
       rows.push([{ text: '↩ Keep it as it is', callback_data: 'mx' }]);
-      await tgSend(chatId, `${head}\n\nWhich day?`, { reply_markup: { inline_keyboard: rows } });
+      await tgSend(chatId, `${head}\n\nWhich day? Tap one — or type the new day and time in one message, e.g. “18.12 17:30”, “Thu 17:30”, “today 18:00” (or just the day: “22.12”).`, { reply_markup: { inline_keyboard: rows } });
       return true;
     }
     if (data.startsWith('md:')) {
-      st.date = data.slice(3); st.awaiting = true; await S().setJSON(`bot/mv/${chatId}`, st); await answer(q, '');
+      st.date = data.slice(3); st.awaiting = true; st.awaitingAny = false; await S().setJSON(`bot/mv/${chatId}`, st); await answer(q, '');
       const T = [...new Set([L0.start, '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '15:15', '16:00', '16:30', '16:50', '17:00', '18:00', '18:30', '19:00'])];
       const rows = []; for (let i = 0; i < T.length; i += 4) rows.push(T.slice(i, i + 4).map(t => ({ text: (t === L0.start ? '• ' : '') + t, callback_data: 'mt:' + t })));
       rows.push([{ text: '↩ Keep it as it is', callback_data: 'mx' }]);
@@ -268,15 +268,54 @@ async function moveAsk(chatId, st, f, t) {
   const warn = clash.length ? `\n⚠️ Clash: ${clash.map(x => `${x.label} ${x.start}–${x.end}`).join(', ')} — same teacher, same time.` : '';
   return { text: `↪️ Reschedule ${L0.label}\n${dmy(L0.date)} ${L0.start} → ${dmy(st.date)} ${t}–${hhmm(b)}${warn}\n\nTell the students?`, kb: { inline_keyboard: [[{ text: '📣 Yes, move it and tell them', callback_data: 'mn:yes' }], [{ text: '🤫 Move it, don\'t tell them', callback_data: 'mn:no' }], [{ text: '↩ Keep it as it is', callback_data: 'mx' }]] } };
 }
-/** A typed start time after choosing the day. Returns true if the message was used. */
+/** Typed day and/or time while rescheduling: "18.12 17:30", "Thu 17:30", "завтра 18:00", "today 18:00", "22.12" (day only), or "17:45" after a day was chosen.
+    Returns true if the message was used. */
+const WD = { sun: 0, sunday: 0, вс: 0, воскресенье: 0, mon: 1, monday: 1, пн: 1, понедельник: 1, tue: 2, tues: 2, tuesday: 2, вт: 2, вторник: 2, wed: 3, wednesday: 3, ср: 3, среда: 3, среду: 3,
+  thu: 4, thur: 4, thurs: 4, thursday: 4, чт: 4, четверг: 4, fri: 5, friday: 5, пт: 5, пятница: 5, пятницу: 5, sat: 6, saturday: 6, сб: 6, суббота: 6, субботу: 6 };
+export function parseWhen(text, base) {
+  let t = String(text || '').trim().toLowerCase().replace(/\s+/g, ' '), date = null, time = null;
+  const tm = t.match(/(?:^|\s|в\s)(\d{1,2}):(\d{2})$/) || (base ? t.match(/^(\d{1,2})[.](\d{2})$/) : null);
+  if (tm && +tm[1] < 24 && +tm[2] < 60) { time = String(+tm[1]).padStart(2, '0') + ':' + tm[2]; t = t.slice(0, tm.index).trim(); }
+  if (t) {
+    const td = today(), dm = t.match(/^(\d{1,2})[./](\d{1,2})(?:[./](\d{2,4}))?$/);
+    if (dm && +dm[2] >= 1 && +dm[2] <= 12 && +dm[1] >= 1 && +dm[1] <= 31) {
+      let y = dm[3] ? (+dm[3] < 100 ? 2000 + +dm[3] : +dm[3]) : +td.slice(0, 4), d = `${y}-${String(+dm[2]).padStart(2, '0')}-${String(+dm[1]).padStart(2, '0')}`;
+      if (!dm[3] && d < td) d = `${y + 1}${d.slice(4)}`;
+      date = d;
+    } else if (/^(today|сегодня)$/.test(t)) date = td;
+    else if (/^(tomorrow|завтра)$/.test(t)) date = addD(td, 1);
+    else if (WD[t] != null) { for (let i = 0; i < 8; i++) { const d = addD(td, i); if (new Date(d + 'T00:00:00Z').getUTCDay() === WD[t] && (i > 0 || !time || time > local().toISOString().slice(11, 16))) { date = d; break; } } }
+    else return null;   // not a day we understand
+  }
+  return date || time ? { date, time } : null;
+}
 export async function rescheduleText(chatId, text) {
   const st = await S().get(`bot/mv/${chatId}`, { type: 'json' });
-  const m = String(text || '').trim().match(/^(\d{1,2})[:.](\d{2})$/);
-  if (!st || !st.awaiting || !st.date || !m || +m[1] > 23 || +m[2] > 59) return false;
+  if (!st || (!st.awaiting && !st.awaitingAny) || /^\//.test(String(text || ''))) return false;
+  const w = parseWhen(text, !!st.date); if (!w) return false;
   const f = await findLesson(st.key); if (!f) return false;
-  const r = await moveAsk(chatId, st, f, String(+m[1]).padStart(2, '0') + ':' + m[2]);
-  await tgSend(chatId, r.text, { reply_markup: r.kb });
+  if (w.date) st.date = w.date;
+  if (!st.date) st.date = f.lesson.date;
+  if (w.time) { const r = await moveAsk(chatId, st, f, w.time); await tgSend(chatId, r.text, { reply_markup: r.kb }); return true; }
+  // a day only: ask for the time
+  st.awaiting = true; st.awaitingAny = false; await S().setJSON(`bot/mv/${chatId}`, st);
+  const L0 = f.lesson, T = [...new Set([L0.start, '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '15:15', '16:00', '16:30', '16:50', '17:00', '18:00', '18:30', '19:00'])];
+  const rows = []; for (let i = 0; i < T.length; i += 4) rows.push(T.slice(i, i + 4).map(t => ({ text: (t === L0.start ? '• ' : '') + t, callback_data: 'mt:' + t })));
+  rows.push([{ text: '↩ Keep it as it is', callback_data: 'mx' }]);
+  await tgSend(chatId, `↪️ Reschedule ${L0.label}\nNew day: ${dmy(st.date)}\n\nWhat time does it start? Tap one, or type it (e.g. 17:45).`, { reply_markup: { inline_keyboard: rows } });
   return true;
+}
+/** Move a lesson (the bot's reschedule and the admin API). Returns { was, now }. */
+export async function moveLesson(key, date, start, { by = '', tell = false } = {}) {
+  const f = await findLesson(key); if (!f) throw new Error('lesson not found');
+  const L0 = f.lesson, len = L0.end ? mins(L0.end) - mins(L0.start) : 90, end = hhmm(mins(start) + len);
+  const CH = await loadChanges(), to = { date, start, end, note: '', by, at: new Date().toISOString() };
+  if (L0.kind === 'extra') { const x = (CH.extra || []).find(y => y.id === L0.extraId); if (x) Object.assign(x, { date, start, end }); }
+  else { const orig = L0.from || L0.key, [, od, os] = orig.split('|'); delete CH.cancel[orig]; if (date === od && start === os) delete CH.moves[orig]; else CH.moves[orig] = to; }
+  await saveChanges(CH);
+  const was = `${dmy(L0.date)} ${L0.start}`, now = `${dmy(date)} ${start}–${end}`;
+  const told = tell ? await tellStudents(f.cls, { en: `↪️ Lesson moved: ${L0.label} — not ${was}, but ${now}. See you then!`, ru: `↪️ Урок перенесён: ${L0.label} — не ${was}, а ${now}. До встречи!` }) : 0;
+  return { label: L0.label, was, now, told };
 }
 /** "↪️ Reschedule a lesson": the lessons of the next 7 days to choose from (teachers: their own; director/manager: all). */
 export async function startReschedule(chatId, p) {
