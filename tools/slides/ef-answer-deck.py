@@ -189,6 +189,8 @@ def clicks(s, spids):
 def fit(text, w, h, big=17, small=10.5):
     """largest font size (pt) at which text fits a w x h box (Calibri, about 0.5 em per character)."""
     size = big
+    longest = max((len(wd) for wd in text.split()), default=1)
+    size = min(size, max(small, w / (0.56 * longest)))   # never break a word
     while size > small:
         per = max(1, int(w / (size * 0.5)))
         lines = sum(max(1, -(-len(part) // per)) for part in text.split('\n'))
@@ -305,7 +307,7 @@ def answer_slide(spec, num):
                     cx += colw * ws[j]
             x += cw + G
             continue
-        PR = c.get('pr') or (0.42 if sum(len(p) for p, _ in items) < sum(len(a) for _, a in items) * 1.3 else 0.5)
+        PR = c.get('pr') or (0.22 if max(len(p) for p, _ in items) <= 9 else 0.42 if sum(len(p) for p, _ in items) < sum(len(a) for _, a in items) * 1.3 else 0.5)
         PS, AS = [], []
         for prompt, ans in items:
             if side:
