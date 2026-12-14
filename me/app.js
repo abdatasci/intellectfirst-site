@@ -1679,7 +1679,7 @@
     var steps = {}, s = 0, busy = Promise.resolve(), still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     var SRC = d.store ? '/api/school/media/lessons/' + id + '/' + (d.sk ? d.sk + '/' : '') : '/lessons/' + id + '/';   // sk: a store folder per rebuild, so a new version never shows on the live deck before it is published   // d.store: private media store (book pages, audio), never in the public repo
     try { var sr = await fetch(SRC + 'steps.json?v=' + d.v); if (!sr.ok && d.store) sr = await fetch('/lessons/' + id + '/steps.json?v=' + d.v); if (sr.ok) steps = await sr.json(); } catch (e) {}   // store decks (English File B1, folder g1) keep their clicks in the public steps.json: without it every click jumped to the next slide and the slides looked empty (14 Dec 2026)
-    var AUD = {}; if (d.store || d.aud) { try { var ar = await fetch('/api/school/media/lessons/' + id + '/audio' + (d.ak ? '-' + d.ak : '') + '.json?v=' + (d.av || d.v)); if (ar.ok) AUD = audShift(await ar.json(), d); } catch (e) {} }
+    var AUD = {}; if (d.store || d.aud) { try { var ar = await fetch(d.pa ? '/lessons/' + id + '/audio.json?v=' + (d.av || d.v) : '/api/school/media/lessons/' + id + '/audio' + (d.ak ? '-' + d.ak : '') + '.json?v=' + (d.av || d.v)); if (ar.ok) AUD = audShift(await ar.json(), d); } catch (e) {} }   // pa: the audio map sits next to the public steps.json (rebuilt English File decks, 14 Dec 2026); the audio itself stays in the private store
     var SG = await signMedia(AUD);
     // ins: page-question slides from the private store put in after a slide (director 12 Dec 2026). {"16": 6} = six slides q/1…q/6 after
     // slide 16 of the deck as built; d.slides counts them. Everything else (sp, steps.json, audio, .bin) keeps the deck's own numbers.
@@ -3711,7 +3711,7 @@
   async function vPlay(id, sn) {
     view.innerHTML = '<div class="empty" style="margin-top:30px">Loading…</div>';
     var d = ((await lessonsIndex()).decks || []).filter(function (x) { return x.id === id; })[0];
-    var A = null; try { var r = await fetch('/api/school/media/lessons/' + id + '/audio' + (d && d.ak ? '-' + d.ak : '') + '.json?v=' + (d ? d.av || d.v : '')); if (r.status === 403) A = 403; else if (r.ok) A = audShift(await r.json(), d); } catch (e) {}
+    var A = null; try { var r = await fetch(d && d.pa ? '/lessons/' + id + '/audio.json?v=' + (d.av || d.v) : '/api/school/media/lessons/' + id + '/audio' + (d && d.ak ? '-' + d.ak : '') + '.json?v=' + (d ? d.av || d.v : '')); if (r.status === 403) A = 403; else if (r.ok) A = audShift(await r.json(), d); } catch (e) {}
     var SG = A && A !== 403 ? await signMedia(A) : {};
     if (A === 403) { view.innerHTML = '<div class="empty" style="margin-top:30px">This audio is for IF Academy students and teachers. Please sign in with your school account.</div>'; return; }
     if (!d || !A) { view.innerHTML = '<div class="empty" style="margin-top:30px">No audio found for this lesson. <a href="#/">Back</a></div>'; return; }
