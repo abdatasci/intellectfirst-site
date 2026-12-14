@@ -1286,13 +1286,15 @@
        (classes, library) switched in place; the library is picked from two dropdowns and redrawn without a page load. */
     var seg = (tab && tab !== 'classes') || lsGet('ifc:seg') === 'lib' ? 'lib' : 'cls';
     /* Director, 11 Dec 2026: the director's page has My classes (the ones he teaches), All IF classes (Online / Offline) and the Library */
-    var pc = pinned.filter(function (p) { return !p.extra; }), dirView = role() === 'admin', mineN = pc.filter(function (p) { return p.c.mine; }).length;
+    /* Director, 14 Dec 2026: his own individual students stay under My classes only, never under All IF classes (the server already hides them from other staff) */
+    var soloMine = function (c) { return !!c && (c.private === true || /^c-pv-/.test(c.id || '') || (c.mine && (c.kind === 'individual' || /^c-ind/.test(c.id || '') || /\(individual/i.test(c.label || '')))); };
+    var pc = pinned.filter(function (p) { return !p.extra; }), allPc = pc.filter(function (p) { return !soloMine(p.c); }), dirView = role() === 'admin', mineN = pc.filter(function (p) { return p.c.mine; }).length;
     var cf = dirView ? (lsGet('ifc:cf') || (mineN ? 'mine' : 'all')) : 'all';
-    if (dirView) h += '<div class="seg3d seg3" id="seg"><button type="button" data-seg="cls" data-cf="mine" class="' + (seg === 'cls' && cf === 'mine' ? 'on' : '') + '">My classes <small>' + mineN + '</small></button><button type="button" data-seg="cls" data-cf="all" class="' + (seg === 'cls' && cf !== 'mine' ? 'on' : '') + '">All IF classes <small>' + cl.length + '</small></button><button type="button" data-seg="lib" class="' + (seg === 'lib' ? 'on' : '') + '">Library <small>' + idx.decks.length + '</small></button></div>';
+    if (dirView) h += '<div class="seg3d seg3" id="seg"><button type="button" data-seg="cls" data-cf="mine" class="' + (seg === 'cls' && cf === 'mine' ? 'on' : '') + '">My classes <small>' + mineN + '</small></button><button type="button" data-seg="cls" data-cf="all" class="' + (seg === 'cls' && cf !== 'mine' ? 'on' : '') + '">All IF classes <small>' + allPc.length + '</small></button><button type="button" data-seg="lib" class="' + (seg === 'lib' ? 'on' : '') + '">Library <small>' + idx.decks.length + '</small></button></div>';
     else h += '<div class="seg3d" id="seg"><button type="button" data-seg="cls" class="' + (seg === 'cls' ? 'on' : '') + '">' + (staff() ? 'Your classes' : 'Your course') + ' <small>' + cl.length + '</small></button><button type="button" data-seg="lib" class="' + (seg === 'lib' ? 'on' : '') + '">' + (staff() ? 'Library' : 'My course book') + ' <small>' + (staff() ? idx.decks.length : '') + '</small></button></div>';
     h += '<div class="row" style="margin:12px 0 0"><a class="btn gold sm" href="#/books">📚 ' + (staff() ? 'IF Library: coursebooks (PDF) to read and assign' : 'My coursebooks (PDF)') + '</a></div>';
     h += '<div id="segcls"' + (seg === 'cls' ? '' : ' hidden') + '>';
-    var onN = pc.filter(function (p) { return p.c.online; }).length, mode = lsGet('ifc:mode') || 'all';
+    var onN = allPc.filter(function (p) { return p.c.online; }).length, mode = lsGet('ifc:mode') || 'all';
     if (dirView) h += '<div id="cfhead"></div>';
     else h += '<h3 style="margin:24px 0 4px">' + (staff() ? 'Your classes' : 'Your course') + '</h3><p class="small">' + (staff() ? 'Each class shows its own book. Lessons you present to a class are ticked ✓ for you and for the students.' : 'The book your class uses. ✓ = done in class.') + '</p>';
     h += pinned.length ? '<div class="pins">' + pinned.map(function (p) {
@@ -1304,7 +1306,7 @@
       var pct = p.list.length ? Math.round(100 * done / p.list.length) : 0;
       /* Director, 14 Dec 2026: class blocks like the Classes page (3D tiles), in IF Classroom colours: one colour per course type */
       var tone = p.book ? 'k' + groupOf(p.book) : 'kx', tag = p.c.online ? '💻 Online' : (p.c.room || (p.book ? GROUPS[groupOf(p.book)][0] : 'Class'));
-      return '<details class="pin ifc-tile ' + tone + '" data-mine="' + (p.c.mine ? 1 : 0) + '" data-online="' + (p.c.online ? 1 : 0) + '"' + (pinned.length === 1 ? ' open' : '') + '><summary aria-label="' + esc(p.c.label + ', ' + done + ' of ' + p.list.length + ' lessons done') + '"><span class="ifc-top"><span class="ifc-tag">' + esc(tag) + '</span><span class="ifc-n" title="Lessons done">' + done + '</span></span>' +
+      return '<details class="pin ifc-tile ' + tone + '" data-mine="' + (p.c.mine ? 1 : 0) + '" data-solo="' + (soloMine(p.c) ? 1 : 0) + '" data-online="' + (p.c.online ? 1 : 0) + '"' + (pinned.length === 1 ? ' open' : '') + '><summary aria-label="' + esc(p.c.label + ', ' + done + ' of ' + p.list.length + ' lessons done') + '"><span class="ifc-top"><span class="ifc-tag">' + esc(tag) + '</span><span class="ifc-n" title="Lessons done">' + done + '</span></span>' +
         '<span class="pin-h"><b>' + esc(p.c.label) + '</b><span class="ifc-when">' + esc(p.c.schedule || 'No timetable yet') + '</span></span>' +
         '<span class="ifc-foot"><span class="ifc-bk">' + esc(p.books && p.books.length > 1 ? p.books.map(bname).join(' + ') : p.book ? bname(p.book) : 'No book set yet') + '</span>' +
         (p.list.length ? '<span class="pin-p"><span>' + done + ' of ' + p.list.length + ' lessons</span><i><u style="width:' + pct + '%"></u></i></span>' : '') + '</span><span class="ifc-open" aria-hidden="true"></span></summary>' +
@@ -1364,11 +1366,11 @@
       var applyCf = function () {
         if (!dirView) return;
         var head = $('#cfhead'); if (!head) return;
-        var offN = pc.length - onN, show = function (el) { var m = el.dataset.mine === '1', o = el.dataset.online === '1'; return cf === 'mine' ? m : mode === 'online' ? o : mode === 'offline' ? !o : true; };
+        var offN = allPc.length - onN, show = function (el) { var m = el.dataset.mine === '1', o = el.dataset.online === '1'; if (cf === 'mine') return m; if (el.dataset.solo === '1') return false; return mode === 'online' ? o : mode === 'offline' ? !o : true; };
         head.innerHTML = cf === 'mine'
           ? '<h3 style="margin:24px 0 4px">My classes</h3><p class="small">The classes and individual students you teach yourself. Lessons you present are ticked ✓ for you and for the students.</p>'
-          : '<h3 style="margin:24px 0 4px">All IF classes</h3><p class="small">Every class at IF Academy. Online = the class has 💻 Online class switched on in its room.</p>' +
-            '<div class="chips" id="cfmode">' + [['all', 'All', pc.length], ['online', '💻 Online', onN], ['offline', '🏫 Offline', offN]].map(function (x) { return '<button type="button" class="chip' + (mode === x[0] ? ' on' : '') + '" data-mode="' + x[0] + '">' + x[1] + ' <small>' + x[2] + '</small></button>'; }).join('') + '</div>';
+          : '<h3 style="margin:24px 0 4px">All IF classes</h3><p class="small">Every class at IF Academy (your own individual students are under My classes only). Online = the class has 💻 Online class switched on in its room.</p>' +
+            '<div class="chips" id="cfmode">' + [['all', 'All', allPc.length], ['online', '💻 Online', onN], ['offline', '🏫 Offline', offN]].map(function (x) { return '<button type="button" class="chip' + (mode === x[0] ? ' on' : '') + '" data-mode="' + x[0] + '">' + x[1] + ' <small>' + x[2] + '</small></button>'; }).join('') + '</div>';
         var shown = 0; document.querySelectorAll('#segcls .pin').forEach(function (el) { var v = show(el); el.hidden = !v; if (v) shown++; });
         var em = $('#cfempty'); if (!em) { em = document.createElement('div'); em.id = 'cfempty'; em.className = 'empty'; var pins = $('#segcls .pins'); if (pins) pins.after(em); }
         em.hidden = !!shown; em.textContent = cf === 'mine' ? 'No classes are set to you as their teacher yet. In Admin → Classes, set Teacher to Abdoulie.' : mode === 'online' ? 'No class is marked online yet. Open a class room and tick 💻 Online class.' : 'No classes here.';
