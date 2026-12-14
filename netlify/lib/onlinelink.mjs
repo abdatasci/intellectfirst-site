@@ -2,7 +2,8 @@
 // Who joins online:
 //   - every student of a class marked "💻 Online class" (the teacher ticks it in the live room: classroom/online), or
 //   - a student who said so for that lesson: after 📅 in the bot they tap "💻 Online · Thu 03.12 15:00" (toggle).
-// The message has two buttons: the room in the browser (best for camera and sound) and the same room inside Telegram.
+// The message has one button (14 Dec 2026): it opens the bot for a moment, which opens the room in the phone's own browser
+// (Safari/Chrome) already signed in, because inside Telegram the camera does not work on iPhone/iPad.
 // Sent once per lesson and student; the lesson-watch run every 5 minutes calls sendOnlineLinks().
 //   store "school": online/plan { '<lessonKey>': { uids: [..] } } · online/sent { '<lessonKey>|<uid>': at } · bot/olx/<chatId>
 import { getStore } from '@netlify/blobs';
@@ -13,15 +14,16 @@ const S = () => getStore({ name: 'school', consistency: 'strong' });
 const SITE = 'https://intellectfirst.com';
 const roomUrl = id => `${SITE}/me/#/room/${encodeURIComponent(id)}`;
 const appUrl = id => `${SITE}/me/?go=room/${encodeURIComponent(id)}`;
+const joinUrl = id => appUrl(id) + '&ext=1';   // the Mini App opens the room in the browser at once (me/app.js)
 const DAY = { en: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], ru: ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'], kk: ['Жс', 'Дс', 'Сс', 'Ср', 'Бс', 'Жм', 'Сб'] };
 const when = (l, lang) => `${(DAY[lang] || DAY.en)[new Date(l.date + 'T00:00:00Z').getUTCDay()]} ${l.date.slice(8)}.${l.date.slice(5, 7)} ${l.start}`;
 const T = {
   en: { ask: '💻 Joining a lesson online? Tap it and I will send you the lesson link 15 minutes before (tap again to undo):', on: 'Online ✓ — the link comes 15 minutes before', off: 'Back to in person',
-    link: (l) => `💻 Your online lesson starts in 15 minutes: ${l.label}, ${l.start}.\nOpen the lesson room: video, slides and chat on one page. Allow the camera and microphone when asked.`, b1: '▶ Join the lesson (browser)', b2: 'Open in Telegram' },
+    link: (l) => `💻 Your online lesson starts in 15 minutes: ${l.label}, ${l.start}.\nOpen the lesson room: video, slides and chat on one page. Allow the camera and microphone when asked.`, b1: '▶ Join the lesson (opens in your browser)', b2: 'Open in Telegram' },
   ru: { ask: '💻 Будете на занятии онлайн? Нажмите на занятие — я пришлю ссылку за 15 минут до начала (нажмите ещё раз, чтобы отменить):', on: 'Онлайн ✓ — ссылка придёт за 15 минут', off: 'Снова очно',
-    link: (l) => `💻 Ваше онлайн-занятие начнётся через 15 минут: ${l.label}, ${l.start}.\nОткройте комнату занятия: видео, слайды и чат на одной странице. Разрешите камеру и микрофон, когда браузер спросит.`, b1: '▶ Войти на занятие (браузер)', b2: 'Открыть в Telegram' },
+    link: (l) => `💻 Ваше онлайн-занятие начнётся через 15 минут: ${l.label}, ${l.start}.\nОткройте комнату занятия: видео, слайды и чат на одной странице. Разрешите камеру и микрофон, когда браузер спросит.`, b1: '▶ Войти на занятие (откроется в браузере)', b2: 'Открыть в Telegram' },
   kk: { ask: '💻 Сабаққа онлайн қатысасыз ба? Сабақты басыңыз — сілтемені басталардан 15 минут бұрын жіберемін (бас тарту үшін қайта басыңыз):', on: 'Онлайн ✓ — сілтеме 15 минут бұрын келеді', off: 'Қайтадан бетпе-бет',
-    link: (l) => `💻 Онлайн сабағыңыз 15 минуттан кейін басталады: ${l.label}, ${l.start}.\nСабақ бөлмесін ашыңыз: бейне, слайдтар және чат бір бетте. Браузер сұрағанда камера мен микрофонға рұқсат беріңіз.`, b1: '▶ Сабаққа кіру (браузер)', b2: 'Telegram-да ашу' }
+    link: (l) => `💻 Онлайн сабағыңыз 15 минуттан кейін басталады: ${l.label}, ${l.start}.\nСабақ бөлмесін ашыңыз: бейне, слайдтар және чат бір бетте. Браузер сұрағанда камера мен микрофонға рұқсат беріңіз.`, b1: '▶ Сабаққа кіру (браузерде ашылады)', b2: 'Telegram-да ашу' }
 };
 const tx = lang => T[lang] || T.ru;
 
@@ -80,7 +82,7 @@ export async function sendOnlineLinks(classes, links) {
     for (const s of await chatsOfClass(c, links, roster)) {
       if (!c.online && !planned.includes(s.uid)) continue;
       const k = l.key + '|' + s.uid; if (sent[k]) continue;
-      try { await tgSend(s.chatId, tx(s.lang).link(l), { reply_markup: { inline_keyboard: [[{ text: tx(s.lang).b1, url: roomUrl(c.id) }], [{ text: tx(s.lang).b2, web_app: { url: appUrl(c.id) } }]] } }); sent[k] = now; n++; }
+      try { await tgSend(s.chatId, tx(s.lang).link(l), { reply_markup: { inline_keyboard: [[{ text: tx(s.lang).b1, web_app: { url: joinUrl(c.id) } }]] } }); sent[k] = now; n++; }
       catch (e) { console.error('online link', e.message); }
     }
   }

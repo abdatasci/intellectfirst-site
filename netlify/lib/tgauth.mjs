@@ -83,6 +83,16 @@ export async function makeQr(uid, sid, name, go) {
   await S().setJSON('qr/index', idx);
   return code;
 }
+/** A one-time link that signs a phone's normal browser in to the same account (14 Dec 2026): from the Telegram bot the
+    camera does not work on iPhone/iPad, so the lesson room opens in Safari/Chrome. Valid 10 minutes, for one opening;
+    it does not touch the child's printed QR code (no change to qr/index). go = /me/#/room/<class id> only. */
+export async function makeBrowserLink(uid, go) {
+  if (!/^\/me\/#\/room\/[0-9a-f-]{36}$/.test(String(go || ''))) return null;
+  const code = randomBytes(18).toString('base64url');
+  await S().setJSON('qr/' + qhash(code), { uid, go, once: true, exp: Date.now() + 10 * 60e3, at: new Date().toISOString() });
+  return code;
+}
+export async function useBrowserLink(code, q) { await S().setJSON('qr/' + qhash(code), { ...q, used: new Date().toISOString() }); }
 export async function qrLookup(code) {
   if (!/^[\w-]{16,64}$/.test(String(code || ''))) return null;
   return (await S().get('qr/' + qhash(code), { type: 'json' }).catch(() => null)) || null;

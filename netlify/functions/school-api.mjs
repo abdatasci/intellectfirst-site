@@ -4,7 +4,7 @@
 //   store "school" – students, classes, teachers, books (one JSON document each)
 //   store "photos" – profile photos by account id
 import { getStore } from '@netlify/blobs';
-import { DEV_COOKIE, qrLookup, tgAccount, claimQr, pendingQr, makeQr } from '../lib/tgauth.mjs';
+import { DEV_COOKIE, qrLookup, tgAccount, claimQr, pendingQr, makeQr, makeBrowserLink, useBrowserLink } from '../lib/tgauth.mjs';
 import { readFile } from 'node:fs/promises';
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import { join } from 'node:path';
@@ -476,6 +476,10 @@ export default async (req) => {
     const code = path.slice(3), secure = '; Path=/; HttpOnly; Secure; SameSite=Lax';
     if (code === 'out') return new Response(null, { status: 302, headers: { Location: '/app/', 'Set-Cookie': `${DEV_COOKIE}=; Max-Age=0` + secure } });
     let q = await qrLookup(code), go = (q && q.go) || '/app/';
+    if (q && q.once) {   // a one-time browser link from the bot: 10 minutes, one opening (then this device keeps the sign-in)
+      if (q.used || !(q.exp > Date.now())) q = null;
+      else await useBrowserLink(code, q);
+    }
     if (!q) { const c = await claimQr(code, putProfile); if (c) { q = c; go = c.go; } }   // a child's QR made before the account: the first scan creates it
     if (!q) return new Response('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><body style="font:18px system-ui;padding:32px;text-align:center"><h2>This QR code no longer works</h2><p>Please ask your teacher at IF Academy for a new one.</p><p>Этот QR-код больше не действует. Попросите у учителя новый.</p>', { status: 404, headers: { 'Content-Type': 'text/html; charset=utf-8' } });
     return new Response(null, { status: 302, headers: { Location: go, 'Set-Cookie': `${DEV_COOKIE}=${code}; Max-Age=31536000` + secure, 'Cache-Control': 'no-store' } });
@@ -1344,6 +1348,14 @@ export default async (req) => {
       people: Object.values(r.people).map(x => ({ n: x.n, staff: !!x.staff, first: x.first, last: x.last, mins: Math.round(x.mins), video: !!x.video })).sort((a, b) => b.staff - a.staff || a.n.localeCompare(b.n)) }))
       .sort((a, b) => b.date.localeCompare(a.date) || a.label.localeCompare(b.label));
     return json({ month, list });
+  }
+  // the lesson room in the phone's own browser (14 Dec 2026): from the Telegram bot the camera does not work on iPhone/iPad.
+  // Students only: a one-time link (10 minutes) that signs Safari/Chrome in and opens the room.
+  if (path === 'browser-link' && method === 'POST') {
+    if (!profile || profile.role !== 'student') return fail(403, 'students only');
+    const b = await req.json().catch(() => ({})), room = String(b.room || '');
+    const code = await makeBrowserLink(uid, '/me/#/room/' + room); if (!code) return fail(400, 'room');
+    return json({ link: 'https://intellectfirst.com/api/school/qr/' + code });
   }
   // "💻 Online class" in the live room (1 Dec 2026): its students get the room link from the bot 15 minutes before each lesson
   if (path === 'classroom/online' && method === 'POST') {

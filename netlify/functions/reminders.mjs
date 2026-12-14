@@ -84,7 +84,7 @@ export default async () => {
       const cl = /^lesson(2h|Eve)$/.test(r.kind) && r.lesson && classes.find(c => c.id === r.lesson.classId);
       const jo = cl && !cl.online ? (JOIN[lang] || JOIN.ru) : null;
       const kb = /^pay/.test(r.kind) && kaspiReady() ? { reply_markup: { inline_keyboard: [[{ text: kaspiTexts(lang).btn, callback_data: 'kp:start' }]] } }
-        : jo ? { reply_markup: { inline_keyboard: [[{ text: jo[1], url: `https://intellectfirst.com/me/#/room/${encodeURIComponent(cl.id)}` }]] } } : {};
+        : jo ? { reply_markup: { inline_keyboard: [[{ text: jo[1], web_app: { url: `https://intellectfirst.com/me/?go=room/${encodeURIComponent(cl.id)}&ext=1` } }]] } } : {};
       try { await tgSend(l.chatId, reminderText(r, lang) + (jo ? '\n' + jo[0] : ''), kb); tgCount++; }
       catch (e) { console.error('reminder send failed', r.uid, e.message); }
     }
