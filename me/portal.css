@@ -872,3 +872,51 @@ header.top .nav a,header.top .nav summary{white-space:nowrap}
 @media (max-width:600px){.duo-top,.duo-body{padding-left:14px;padding-right:14px}.duo-foot{padding:14px}.duo-btn{width:100%}.ifinv{flex-wrap:wrap}}
 .ifov.fix{position:fixed;z-index:1000}.ifov.fix .ifbox{width:96%}
 @media (max-width:600px){.ifinv{left:8px;right:8px;bottom:8px;padding:8px 10px;gap:8px}.ifinv small{display:none}.ifinv b{font-size:13px}.ifchip{left:8px;bottom:8px;padding:8px 12px;font-size:13px}}
+
+/* ===== IF Online Classroom redesign (director, 14 Dec 2026): class blocks like the Classes page, in their own colours =====
+   Palette: emerald, wine, coral, plum, amber, ocean, graphite (one per course type) with champagne accents on a warm ivory page. */
+.ifc{--ifc-ink:#14231F;--ifc-acc:#F3DDA6;--ifc-em:#0F6B57;--ifc-em2:#073B31}
+.ifc .ifc-hero .eyebrow{color:var(--ifc-em)}
+.ifc .seg3d button.on{background:linear-gradient(#13795F,#084234);box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 8px 16px -8px rgba(7,59,49,.7),0 2px 0 #E2B866}
+.ifc .seg3d button:not(.on){color:#0B4A3C}
+.ifc .btn.gold{background:#E2B866;color:#14231F}
+.ifc .pins{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:22px;margin:12px 0 30px;perspective:900px}
+.ifc-tile{--rx:0deg;--ry:0deg;border:0;border-radius:22px;color:#fff;background:linear-gradient(145deg,var(--c1),var(--c2));transform:rotateX(var(--rx)) rotateY(var(--ry));transform-style:preserve-3d;transition:transform .25s ease,box-shadow .25s ease;
+  box-shadow:0 2px 0 rgba(255,255,255,.2) inset,0 -6px 0 rgba(0,0,0,.2) inset,0 10px 0 var(--edge),0 22px 30px rgba(20,35,31,.26)}
+.ifc-tile:hover{box-shadow:0 2px 0 rgba(255,255,255,.2) inset,0 -6px 0 rgba(0,0,0,.2) inset,0 12px 0 var(--edge),0 30px 40px rgba(20,35,31,.32)}
+.ifc .ifc-tile summary{aspect-ratio:1/1;display:flex;flex-direction:column;align-items:stretch;flex-wrap:nowrap;gap:0;padding:16px 16px 14px;box-sizing:border-box;border-radius:22px}
+.ifc .ifc-tile summary:focus-visible{outline:3px solid var(--ifc-acc);outline-offset:6px}
+.ifc-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ifc-tag{font:700 11px/1 'Source Sans 3',system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--ifc-acc);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ifc-n{flex:none;min-width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:rgba(255,255,255,.16);box-shadow:0 0 0 2px rgba(243,221,166,.65) inset}
+.ifc .ifc-tile .pin-h{flex:none;margin-top:auto}
+.ifc .ifc-tile .pin-h b{font-family:Fraunces,Georgia,serif;font-size:19px;line-height:1.15;font-weight:600;color:#fff;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ifc-when{display:block;margin-top:6px;font-size:13px;opacity:.85}
+.ifc-foot{margin-top:auto;padding-top:8px;border-top:1px solid rgba(255,255,255,.18);font-size:12.5px;line-height:1.3}
+.ifc-bk{display:block;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ifc .ifc-tile .pin-p{margin-top:6px;color:rgba(255,255,255,.8);font-size:12px;gap:8px}
+.ifc .ifc-tile .pin-p i{flex:1;width:auto;height:5px;background:rgba(255,255,255,.18)}
+.ifc .ifc-tile .pin-p u{height:5px;background:var(--ifc-acc)}
+.ifc-open{display:none}
+/* opened: the tile becomes a full-width band with the lessons on an ivory panel below */
+.ifc .ifc-tile[open]{grid-column:1/-1;transform:none}
+.ifc .ifc-tile[open] summary{aspect-ratio:auto;display:grid;grid-template-columns:1fr auto;grid-template-areas:"name top" "foot foot";gap:10px 18px;padding:20px 22px 16px}
+.ifc .ifc-tile[open] .ifc-top{grid-area:top;align-self:start}
+.ifc .ifc-tile[open] .pin-h{grid-area:name;margin:0}
+.ifc .ifc-tile[open] .pin-h b{font-size:24px}
+.ifc .ifc-tile[open] .ifc-foot{grid-area:foot;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.ifc .ifc-tile[open] .pin-p{margin:0;flex:1 1 220px}
+.ifc .ifc-tile .pin-b{margin:0 8px 8px;padding:16px;border-radius:16px;background:#FBF8F1;color:var(--ifc-ink)}
+.ifc .ifc-tile .pin-b .deck b{background:#E4F1EC;color:#0B4A3C}
+.ifc .ifc-tile .pin-b .deck.done{background:#EEF7F1;border-color:#BFDCCB}
+.ifc .ifc-tile .pin-b .chip.on{background:var(--ifc-em);color:#fff;border-color:var(--ifc-em)}
+.ifc-tile.k0{--c1:#13795F;--c2:#073B31;--edge:#052a23}
+.ifc-tile.k1{--c1:#8C2848;--c2:#4C1027;--edge:#350a1b}
+.ifc-tile.k2{--c1:#D0613F;--c2:#83301C;--edge:#5c2012}
+.ifc-tile.k3{--c1:#6C3C8E;--c2:#3A1E54;--edge:#28143b}
+.ifc-tile.k4{--c1:#B98322;--c2:#6E470C;--edge:#4c3107}
+.ifc-tile.k5{--c1:#1F7290;--c2:#0D3C51;--edge:#092a39}
+.ifc-tile.k6,.ifc-tile.kx{--c1:#4B5262;--c2:#252932;--edge:#191c22}
+@media (max-width:520px){.ifc .pins{grid-template-columns:repeat(2,1fr);gap:16px}.ifc .ifc-tile summary{padding:12px}.ifc .ifc-tile .pin-h b{font-size:16px}.ifc .ifc-tile[open] .pin-h b{font-size:20px}}
+@media (prefers-reduced-motion:reduce){.ifc-tile{transition:none;transform:none}}
+.ifc .pin-b .btn:not(.ghost):not(.gold):not(.off){background:linear-gradient(#13795F,#084234);color:#fff;border-color:#084234}

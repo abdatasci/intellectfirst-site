@@ -1228,7 +1228,7 @@
     setNav('classroom'); if (!role()) return go('#/');
     view.innerHTML = '<p style="margin-top:30px"><span class="spin"></span></p>';
     var cl = (await api('classroom')).classes || [];
-    var h = '<section class="hero" style="padding-bottom:6px"><div class="eyebrow">IF Online Classroom</div><h1>' + (staff() ? 'Classroom' : 'Your lessons') + '</h1><p class="lead">' +
+    var h = '<div class="ifc"><section class="hero ifc-hero" style="padding-bottom:6px"><div class="eyebrow">IF Online Classroom</div><h1>' + (staff() ? 'Classroom' : 'Your lessons') + '</h1><p class="lead">' +
       (staff() ? 'Your classes, their books and online lessons.' : 'Your course book and your online lessons.') + '</p></section>';
     var online = '<h3 style="margin:34px 0 10px">Online lessons</h3>' + (cl.length ? (staff()
       ? '<p class="small" style="margin-bottom:10px"><b>Join online lesson</b> puts the video call and your slides on one page: students see the slide you show, click by click — no screen sharing needed.</p><div class="mrows">' + cl.map(function (c) {
@@ -1254,6 +1254,9 @@
       byBook['b-ielts'] = byBook['b-ielts'].filter(function (d) { return lhOn || !/^S\d/.test(d.unit); })
         .sort(function (a, b) { var x = rank[a.unit[0]], y = rank[b.unit[0]]; x = x == null ? 9 : x; y = y == null ? 9 : y; return x - y || (parseInt(a.unit.slice(1), 10) || 0) - (parseInt(b.unit.slice(1), 10) || 0); });
     }
+    // the library's course types; also colour the class tiles (director, 14 Dec 2026)
+    var GROUPS = [['IF Coursebook', /^b-(ifge-|ge-|teens-a2$)/], ['English File', /^b-ef-/], ['Young Learners', /^b-(ff\d*|yl|yl-.*|flyers|starters|movers)$/], ['Teens', /^b-(teensbook-|teens-b|gold-)/], ['Exams', /^b-(ket|pet|ownit2|ielts)$/], ['Speaking & Conversation', /^b-(eslb-|speak-|conv-)/], ['Grammar & Business', /^b-(giu|wl|tourism)$/]];
+    var groupOf = function (b) { for (var g = 0; g < GROUPS.length; g++) if (GROUPS[g][1].test(b)) return g; return GROUPS.length - 1; };
     var bname = function (b) { var bk = bookOf(b); return bk ? bk.title.replace(/\s*\(.*\)$/, '') : b; };
     var mineBooks = staff() ? [] : studentBooks();
     /* Director, 4 Dec 2026: the teacher chooses the class's book; students see that book (young learners keep the IF course in
@@ -1299,8 +1302,12 @@
       // a lesson stopped part-way (director, 5 Dec 2026): carry on from that slide
       var ld = p.list.filter(function (d) { return d.id === p.c.lastDeck; })[0], lp = ld && p.c.pos && +p.c.pos[ld.id], cont = ld && lp > 1 && lp < ld.slides ? ld : null;
       var pct = p.list.length ? Math.round(100 * done / p.list.length) : 0;
-      return '<details class="pin" data-mine="' + (p.c.mine ? 1 : 0) + '" data-online="' + (p.c.online ? 1 : 0) + '"' + (pinned.length === 1 ? ' open' : '') + '><summary><div class="pin-h"><b>' + esc(p.c.label) + '</b><small>' + esc(p.books && p.books.length > 1 ? p.books.map(bname).join(' + ') : p.book ? bname(p.book) : 'No book set yet') + (p.c.schedule ? ' · ' + esc(p.c.schedule) : '') + '</small></div>' +
-        (p.list.length ? '<div class="pin-p"><span>' + done + ' of ' + p.list.length + ' lessons</span><i><u style="width:' + pct + '%"></u></i></div>' : '') + '</summary>' +
+      /* Director, 14 Dec 2026: class blocks like the Classes page (3D tiles), in IF Classroom colours: one colour per course type */
+      var tone = p.book ? 'k' + groupOf(p.book) : 'kx', tag = p.c.online ? '💻 Online' : (p.c.room || (p.book ? GROUPS[groupOf(p.book)][0] : 'Class'));
+      return '<details class="pin ifc-tile ' + tone + '" data-mine="' + (p.c.mine ? 1 : 0) + '" data-online="' + (p.c.online ? 1 : 0) + '"' + (pinned.length === 1 ? ' open' : '') + '><summary aria-label="' + esc(p.c.label + ', ' + done + ' of ' + p.list.length + ' lessons done') + '"><span class="ifc-top"><span class="ifc-tag">' + esc(tag) + '</span><span class="ifc-n" title="Lessons done">' + done + '</span></span>' +
+        '<span class="pin-h"><b>' + esc(p.c.label) + '</b><span class="ifc-when">' + esc(p.c.schedule || 'No timetable yet') + '</span></span>' +
+        '<span class="ifc-foot"><span class="ifc-bk">' + esc(p.books && p.books.length > 1 ? p.books.map(bname).join(' + ') : p.book ? bname(p.book) : 'No book set yet') + '</span>' +
+        (p.list.length ? '<span class="pin-p"><span>' + done + ' of ' + p.list.length + ' lessons</span><i><u style="width:' + pct + '%"></u></i></span>' : '') + '</span><span class="ifc-open" aria-hidden="true"></span></summary>' +
         '<div class="pin-b">' + (p.books && p.books.length > 1 ? '<div class="chips" style="margin-bottom:10px">' + p.books.map(function (x) { return '<button type="button" class="chip' + (x === p.book ? ' on' : '') + '" data-bksel="' + esc(p.c.id) + '" data-b="' + esc(x) + '">📘 ' + esc(bname(x)) + '</button>' + (staff() && x !== p.main ? '<button type="button" class="chip" title="Remove this book from the class" data-bookdrop="' + esc(p.c.id) + '" data-book="' + esc(x) + '" data-have="' + esc((p.c.deckBooks || []).join(',')) + '">✕</button>' : ''); }).join('') + '</div>' : '') + '<div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:10px">' +
         (staff() && cont ? '<a class="btn sm" href="#/present/' + esc(cont.id) + '/' + esc(p.c.id) + '">Continue: ' + esc(cont.unit) + ' ' + esc(cont.title) + ' · slide ' + lp + '</a>' : '') +
         (next ? '<a class="btn ' + (staff() && cont ? 'ghost ' : '') + 'sm" href="#/present/' + esc(next.id) + '/' + esc(p.c.id) + '">' + (staff() ? 'Present next: ' : 'Next: ') + esc(next.unit) + ' ' + esc(next.title) + '</a>' : '') +
@@ -1312,8 +1319,6 @@
     }).join('') + '</div>' : '<div class="empty">' + (staff() ? 'No classes are linked to your account yet.' : 'Your class is not linked yet. Ask the school to check your phone number.') + '</div>';
     h += '</div>';
     // the library: two dropdowns (kind of course, book) and a search; changing them redraws only the lesson grid
-    var GROUPS = [['IF Coursebook', /^b-(ifge-|ge-|teens-a2$)/], ['English File', /^b-ef-/], ['Young Learners', /^b-(ff\d*|yl|yl-.*|flyers|starters|movers)$/], ['Teens', /^b-(teensbook-|teens-b|gold-)/], ['Exams', /^b-(ket|pet|ownit2|ielts)$/], ['Speaking & Conversation', /^b-(eslb-|speak-|conv-)/], ['Grammar & Business', /^b-(giu|wl|tourism)$/]];
-    var groupOf = function (b) { for (var g = 0; g < GROUPS.length; g++) if (GROUPS[g][1].test(b)) return g; return GROUPS.length - 1; };
     var ids = Object.keys(byBook).sort(function (a, b) { return (BOOKS_ORDER.indexOf(a) + 99) % 99 - (BOOKS_ORDER.indexOf(b) + 99) % 99; });
     /* Director, 3 Dec 2026: a student's classroom shows their own course only (the class book, or the one course they chose) */
     if (!staff()) { var ownB = pinned.map(function (p) { return p.book; }).filter(Boolean); if (!ownB.length) ownB = mineBooks.filter(function (x) { return byBook[x]; }).slice(0, 1); ids = ids.filter(function (b) { return ownB.indexOf(b) >= 0; }); }
@@ -1370,10 +1375,17 @@
         var cm = $('#cfmode'); if (cm) cm.onclick = function (e) { var b = e.target.closest('[data-mode]'); if (!b) return; mode = b.dataset.mode; lsSet('ifc:mode', mode); applyCf(); };
       };
       applyCf();
+      // closed class tiles tilt gently under the pointer, like the Classes page blocks
+      if (window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('#segcls .ifc-tile').forEach(function (el) {
+        el.addEventListener('pointermove', function (e) { if (el.open) return; var r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; el.style.setProperty('--ry', (x * 12) + 'deg'); el.style.setProperty('--rx', (-y * 12) + 'deg'); });
+        el.addEventListener('pointerleave', function () { el.style.setProperty('--ry', '0deg'); el.style.setProperty('--rx', '0deg'); });
+        el.addEventListener('toggle', function () { el.style.setProperty('--ry', '0deg'); el.style.setProperty('--rx', '0deg'); });
+      });
       document.querySelectorAll('#seg [data-seg]').forEach(function (b) { b.onclick = function () { var v = b.dataset.seg; lsSet('ifc:seg', v); if (b.dataset.cf) { cf = b.dataset.cf; lsSet('ifc:cf', cf); applyCf(); } document.querySelectorAll('#seg [data-seg]').forEach(function (x) { x.classList.toggle('on', x === b); }); $('#segcls').hidden = v !== 'cls'; $('#seglib').hidden = v !== 'lib'; try { history.replaceState(null, '', v === 'lib' ? '#/classroom/' + book : '#/classroom'); } catch (e) {} tilt(); }; });
       tilt();
     }, 0);
     if (staff()) h += '<h3 style="margin:30px 0 6px">📋 Online lesson records</h3><p class="small">Who joined each online lesson and for how long (counted while the lesson room is open).</p><div class="row" style="gap:8px;margin:8px 0"><input type="month" class="inp sm" id="orm" value="' + new Date(Date.now() + 5 * 3600e3).toISOString().slice(0, 7) + '" style="max-width:180px"></div><div id="orl"><span class="spin"></span></div>';
+    h += '</div>';
     view.innerHTML = h;
     if (staff()) {
       var loadRec = async function () {
@@ -1666,7 +1678,7 @@
     // click animations: base image per slide + one patch per click (steps.json: {slide: [[x, y], ...]})
     var steps = {}, s = 0, busy = Promise.resolve(), still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     var SRC = d.store ? '/api/school/media/lessons/' + id + '/' + (d.sk ? d.sk + '/' : '') : '/lessons/' + id + '/';   // sk: a store folder per rebuild, so a new version never shows on the live deck before it is published   // d.store: private media store (book pages, audio), never in the public repo
-    try { var sr = await fetch(SRC + 'steps.json?v=' + d.v); if (sr.ok) steps = await sr.json(); } catch (e) {}
+    try { var sr = await fetch(SRC + 'steps.json?v=' + d.v); if (!sr.ok && d.store) sr = await fetch('/lessons/' + id + '/steps.json?v=' + d.v); if (sr.ok) steps = await sr.json(); } catch (e) {}   // store decks (English File B1, folder g1) keep their clicks in the public steps.json: without it every click jumped to the next slide and the slides looked empty (14 Dec 2026)
     var AUD = {}; if (d.store || d.aud) { try { var ar = await fetch('/api/school/media/lessons/' + id + '/audio' + (d.ak ? '-' + d.ak : '') + '.json?v=' + (d.av || d.v)); if (ar.ok) AUD = audShift(await ar.json(), d); } catch (e) {} }
     var SG = await signMedia(AUD);
     // ins: page-question slides from the private store put in after a slide (director 12 Dec 2026). {"16": 6} = six slides q/1…q/6 after
