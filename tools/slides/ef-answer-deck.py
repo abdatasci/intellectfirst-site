@@ -256,7 +256,7 @@ def answer_slide(spec, num):
     set_text(by_name(s, 'TextBox 8'), spec.get('lead', 'Check with a partner first. Then click: one answer at a time.'))
     if spec.get('chip'):
         set_text(by_name(s, 'Rounded Rectangle 10'), spec['chip'])
-    if spec.get('audio'):
+    if spec.get('audio') in C.get('audio', {}):
         a = pill(s, 748, 92, 64, 20, '▶  ' + spec['audio'], 'E9C45A', color=INK, size=10.5)
         audio_spot(num, spec['audio'], 748, 92, 64, 20)
     cards = spec['cards']
@@ -290,7 +290,7 @@ def answer_slide(spec, num):
         rows = -(-len(items) // cols)
         colw = (cw - 20 - 12 * (cols - 1)) / cols
         rh = min(80, (Y0 + H - 8 - top) / rows)
-        side = colw >= 330 and not c.get('open')
+        side = (colw >= 330 or max(len(p) for p, _ in items) <= 12) and not c.get('open')
         # one font size per card for prompts and one for answers, so the rows look even
         if items and len(items[0]) == 3:   # a rule table: name | form | example, all visible
             ws = c.get('w3', [0.24, 0.34, 0.42])
@@ -409,7 +409,7 @@ order = list(prs.slides)
 for k, s in enumerate(order, 1):
     pass
 for k, spec in enumerate(C['slides']):
-    if 'page' in spec and spec.get('audio'):
+    if 'page' in spec and spec.get('audio') in C.get('audio', {}):
         s = order[len(keep_before) + k]
         sn = len(keep_before) + k + 1
         pill(s, 862, 80, 64, 20, '▶  ' + spec['audio'], 'E9C45A', color=INK, size=10.5)
