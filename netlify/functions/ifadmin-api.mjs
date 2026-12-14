@@ -358,6 +358,12 @@ export default async (req) => {
       const b = await req.json().catch(() => ({})); if (!/^[\w-]+$/.test(b.sid || '') || !/^\d{4}-\d{2}$/.test(b.month || '')) return fail(400, 'bad');
       const { resendFor } = await import('../lib/payreceipt.mjs'); return json(await resendFor(b.sid, b.month, b.waOnly));
     }
+    if (path === 'lessonmove' && method === 'POST') {   // move one lesson: {key, date: YYYY-MM-DD, start: HH:MM, tell}
+      const b = await req.json().catch(() => ({}));
+      if (!b.key || !/^\d{4}-\d{2}-\d{2}$/.test(b.date || '') || !/^\d{2}:\d{2}$/.test(b.start || '')) return json({ error: 'key, date and start needed' }, 400);
+      const { moveLesson } = await import('../lib/teachbot.mjs');
+      try { return json({ ok: true, ...(await moveLesson(b.key, b.date, b.start, { by: 'Director (via Claude)', tell: !!b.tell })) }); } catch (e) { return json({ error: e.message }, 404); }
+    }
     if (path === 'lessoncancel' && method === 'POST') {
       const b = await req.json().catch(() => ({})), m = String(b.key || '').match(/^([^|]+)\|(\d{4}-\d{2}-\d{2})\|(\d{2}:\d{2})$/), why = String(b.reason || '');
       if (!m || (!b.undo && !['slate', 'son', 'teacher'].includes(why))) return fail(400, 'bad');
