@@ -210,6 +210,9 @@
   }
   async function loadMe() {
     try { USER = await ID.getUser(); } catch (e) { USER = null; }
+    // signed in by a one-time link from the bot or a personal QR code (the device cookie, 14 Dec 2026): the server knows who it is
+    if (!USER) { try { ME = await fetch('/api/school/me', { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.json() : null; }); } catch (e) { ME = null; }
+      if (ME) { USER = { id: (ME.user && ME.user.id) || 'device', email: (ME.user && ME.user.email) || '', user_metadata: {}, app_metadata: {}, device: true }; return; } }
     if (!USER) { ME = null; return; }
     try { ME = await api('me'); } catch (e) { ME = null; if (e.status === 401) USER = null; }
   }
@@ -1954,6 +1957,32 @@
       '<div class="rchat" id="rchat" hidden><div class="rch"><b>Chat</b><span class="spacer"></span><button data-cx title="Close">✕</button></div><div class="rcl" id="rcl"><p class="small rce">Messages and files here go to everyone in the lesson.</p></div>' +
       '<form class="rcf" id="rcf"><div class="rcto">To: <b>Everyone</b></div><textarea class="rci" id="rci" rows="2" maxlength="500" autocomplete="off" placeholder="Type message here…"></textarea><div class="rctools"><label class="rcatt" title="Send a file (5 MB max)"><input type="file" id="rcfile" hidden>📎 File</label><span id="rcup" class="small"></span><span class="spacer"></span><button class="rcsend" title="Send" aria-label="Send"><svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M3 20.5 21 12 3 3.5l.01 6.6L15 12 3.01 13.9z"/></svg></button></div></form></div></aside>' +
       '<button class="rfsx" id="rfsx" title="Leave full screen">✕</button><button class="rfschat" id="rfschat" title="Chat">💬<span class="rbadge" id="rbadge2" hidden></span></button></div>';
+    /* inside the Telegram bot the camera does not work on iPhone/iPad (Kseniia, 14 Dec 2026): students get one tap to open
+       this room in Safari/Chrome, already signed in (a one-time link, browser-link). Android: a smaller hint. */
+    (function () {
+      if (teach) return;
+      var W = window.Telegram && Telegram.WebApp, mini = !!(window.IF_TG || (W && W.initData)), ua = navigator.userAgent || '';
+      var ios = /iPad|iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+      var inApp = mini || /Telegram/i.test(ua) || !!window.TelegramWebviewProxy;
+      if (!inApp) return;
+      var ru = !/^en/i.test(navigator.language || '');
+      var b = document.createElement('div'); b.className = 'rtgbar' + (ios ? ' big' : '');
+      b.innerHTML = '<b>📷 ' + (ios ? (ru ? 'В Telegram камера на iPhone/iPad не работает.' : 'The camera does not work inside Telegram on iPhone/iPad.') : (ru ? 'Камера не включается?' : 'Camera not working?')) + '</b> ' +
+        '<span>' + (ru ? 'Откройте урок в браузере — вы уже будете в своём аккаунте.' : 'Open the lesson in your browser — you will already be signed in.') + '</span>' +
+        '<button type="button" class="btn sm">' + (ios ? (ru ? '🧭 Открыть в Safari' : '🧭 Open in Safari') : (ru ? '🌐 Открыть в браузере' : '🌐 Open in the browser')) + '</button><button type="button" class="rtgx" title="Close">✕</button>';
+      b.querySelector('.rtgx').onclick = function () { b.remove(); };
+      b.querySelector('.btn').onclick = async function () {
+        var btn = this; btn.disabled = true;
+        var url = location.origin + '/me/#/room/' + classId;
+        try { var x = await api('browser-link', { method: 'POST', body: { room: classId } }); if (x && x.link) url = x.link; } catch (e) {}
+        if (W && W.openLink) { try { W.openLink(url); btn.disabled = false; if (/[?&]ext=1/.test(location.search) && W.close) setTimeout(function () { try { W.close(); } catch (e) {} }, 1200); return; } catch (e) {} }   // the bot's Join button: the room opens in the browser only (not twice)
+        if (ios) { location.href = 'x-safari-' + url; setTimeout(function () { btn.disabled = false; }, 1500); return; }
+        try { await navigator.clipboard.writeText(url); toast(ru ? 'Ссылка скопирована: вставьте её в Chrome или Safari' : 'Link copied: paste it into Chrome or Safari'); } catch (e) { prompt(ru ? 'Откройте эту ссылку в браузере' : 'Open this link in your browser', url); }
+        btn.disabled = false;
+      };
+      var main = $('#room .rmain'); if (main) main.insertBefore(b, main.firstChild.nextSibling);
+      if (/[?&]ext=1/.test(location.search) && mini) setTimeout(function () { try { b.querySelector('.btn').click(); } catch (e) {} }, 400);
+    })();
     // the video: fixed at the top of the right-hand column (in full screen: pinned top right), like Zoom/Teams
     (function () {
       var w = $('#rvid');
