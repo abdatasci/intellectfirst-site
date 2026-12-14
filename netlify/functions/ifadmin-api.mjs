@@ -329,6 +329,17 @@ export default async (req) => {
       await tgSend(l.chatId, String(b.text).slice(0, 1500), kb ? { reply_markup: kb } : {});
       return json({ ok: true });
     }
+    if (path === 'staffdoc' && method === 'POST') {   // send a file to a staff member in the bot: {uid, filename, b64, caption}
+      const b = await req.json().catch(() => ({}));
+      if (!b.uid || !b.b64 || !/^[^/\\]{1,120}\.(docx|pdf|xlsx|pptx|png|jpg)$/i.test(String(b.filename || ''))) return fail(400, 'bad');
+      const { getLinks, tgToken } = await import('../lib/bot-core.mjs'), l = (await getLinks())[String(b.uid)];
+      if (!l || !l.chatId || !tgToken()) return json({ ok: false, error: 'not-connected' });
+      const buf = Buffer.from(String(b.b64), 'base64'); if (!buf.length || buf.length > 20e6) return fail(400, 'size');
+      const fd = new FormData(); fd.append('chat_id', String(l.chatId)); if (b.caption) fd.append('caption', String(b.caption).slice(0, 1000));
+      fd.append('document', new Blob([buf]), String(b.filename));
+      const r = await fetch(`https://api.telegram.org/bot${tgToken()}/sendDocument`, { method: 'POST', body: fd }).then(x => x.json()).catch(e => ({ ok: false, description: e.message }));
+      return json({ ok: !!r.ok, error: r.ok ? undefined : r.description });
+    }
     if (path === 'cover' && method === 'POST') {
       const b = await req.json().catch(() => ({}));
       if (!/^[^|]+\|\d{4}-\d{2}-\d{2}\|\d{2}:\d{2}/.test(String(b.key || ''))) return fail(400, 'key');
