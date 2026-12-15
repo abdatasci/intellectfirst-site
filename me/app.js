@@ -1743,12 +1743,15 @@
         })(t0);
       });
     }
+    var SC = 1;
+    function pdraw(bm, p) { var w = bm.naturalWidth || bm.width, h = bm.naturalHeight || bm.height; fx.drawImage(bm, p[0] * SC, p[1] * SC, w * SC, h * SC); }
     async function compose(i, upto) {
       var list = [slide(i)], st = stepsOf(i);
       for (var k = 1; k <= upto; k++) list.push(img(i + '-' + k));
       var bms = await Promise.all(list);
       fx.clearRect(0, 0, d.w, d.h); fx.drawImage(bms[0], 0, 0, d.w, d.h);
-      for (k = 1; k <= upto; k++) fx.drawImage(bms[k], st[k - 1][0], st[k - 1][1]);
+      SC = d.w / (bms[0].naturalWidth || bms[0].width || d.w);   // rebuilt decks (g2) are drawn at 2x (2880 px wide): their click patches and positions are in that size, so scale them to the canvas (15 Dec 2026)
+      for (k = 1; k <= upto; k++) pdraw(bms[k], st[k - 1]);
     }
     function queue(fn) { busy = busy.then(fn, fn); return busy; }
     function show(i, end, fade) {
@@ -1773,7 +1776,7 @@
         try {
           var bm = await img(n + '-' + k);
           ox.clearRect(0, 0, d.w, d.h); ox.drawImage(fr, 0, 0);
-          fx.drawImage(bm, p[0], p[1]); s = k; moved();
+          pdraw(bm, p); s = k; moved();
           await present(220);
         } catch (e) { toast('Could not load the next step'); }
       });
