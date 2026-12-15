@@ -14,6 +14,7 @@ import { tgAccount, makeQr } from '../lib/tgauth.mjs';
 import { getUser } from '@netlify/identity';
 import { refreshSession } from '../lib/refresh.mjs';   // never deletes the sign-in cookies (parallel requests)
 import enc from '../lib/ifadmin-app.json';
+import libCatalog from '../lib/library.json';
 import { chat, run } from '../lib/ifadmin-ai.mjs';
 import { applyTimetable } from '../lib/migrate.mjs';
 import { saveRegister } from '../lib/lessons.mjs';
@@ -331,6 +332,25 @@ export default async (req) => {
     }
     // a message to every student of one class in the bot (director, 15 Dec 2026): {classId, text, button?: {text, url}, dry?}
     //   dry: who would get it (names) and who is not connected. Students who left, are frozen or finished are skipped.
+    // upload a library book with the sync key (director, 15 Dec 2026), the same way as the Library page:
+    //   PUT libup/<id>?part=0,1,… (4 MB pieces), then PUT libup/<id>?parts=<count>&size=<bytes>
+    const lu = /^libup\/([a-z0-9-]{1,60})$/.exec(path);
+    if (lu && method === 'PUT') {
+      const bk = libCatalog.books.find(x => x.id === lu[1]);
+      if (!bk) return fail(404, 'book');
+      const CS = 4 * 1024 * 1024, Md = getStore({ name: 'media', consistency: 'strong' }), key = 'library/' + bk.id + '.pdf';
+      const part = url.searchParams.get('part'), parts = url.searchParams.get('parts');
+      if (part != null) {
+        if (!/^\d{1,3}$/.test(part)) return fail(400, 'part');
+        const buf = await req.arrayBuffer(); if (!buf.byteLength || buf.byteLength > CS) return fail(413, 'piece');
+        await Md.set(key + '~' + part, buf); return json({ ok: true });
+      }
+      const n = +parts, size = +url.searchParams.get('size');
+      if (!(n >= 1 && n <= 200) || !(size > 0) || Math.ceil(size / CS) !== n) return fail(400, 'parts');
+      await Md.setJSON(key + '~meta', { n, size, cs: CS });
+      const have = (await S().get('libraryFiles', { type: 'json' })) || {}; have[bk.id] = { size, at: new Date().toISOString() }; await S().setJSON('libraryFiles', have);
+      return json({ ok: true, id: bk.id, size });
+    }
     if (path === 'classdoc' && method === 'GET') return json((await S().get('classdoc/last', { type: 'json' })) || {});   // result of classdoc-background
     if (path === 'classmsg' && method === 'POST') {
       const b = await req.json().catch(() => ({}));
