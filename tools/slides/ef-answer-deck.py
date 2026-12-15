@@ -208,17 +208,23 @@ def page_image(p):
         d = tempfile.mkdtemp()
         # a scanned book (one picture per page): take the picture itself. Some scans carry a wrong resolution
         # (1200 ppi on EF Pre-intermediate p.9), and rendering those makes a blurred page.
-        subprocess.run(['pdfimages', '-f', str(p + 1), '-l', str(p + 1), '-j', PDF, os.path.join(d, 'im')], check=True)
+        q = p + C.get('pdf_offset', 1)  # PDF page = printed page + offset (Beginner: -1)
+        subprocess.run(['pdfimages', '-f', str(q), '-l', str(q), '-j', PDF, os.path.join(d, 'im')], check=True)
         ims = [Image.open(os.path.join(d, f)) for f in sorted(os.listdir(d))]
         if len(ims) == 1 and ims[0].size[0] >= 1200:
             PAGES[p] = ims[0].convert('RGB')
         else:
-            subprocess.run(['pdftoppm', '-r', '200', '-f', str(p + 1), '-l', str(p + 1), '-png', PDF, os.path.join(d, 'pg')], check=True)
+            subprocess.run(['pdftoppm', '-r', '200', '-f', str(q), '-l', str(q), '-png', PDF, os.path.join(d, 'pg')], check=True)
             PAGES[p] = Image.open(os.path.join(d, [f for f in os.listdir(d) if f.startswith('pg')][0])).convert('RGB')
     return PAGES[p]
 
 
 AUDIO = {}  # new slide number -> hotspots
+
+
+def codes(spec):
+    a = spec.get('audio')
+    return [c for c in (a if isinstance(a, list) else [a] if a else []) if c in C.get('audio', {})]
 
 
 def audio_spot(num, code, x, y, w, h):
@@ -248,7 +254,7 @@ def page_slide(spec):
     box(s, rx + 12, 20, 140, 16, BOOK[spec['page']], size=10, color=GOLD2, bold=True)
     box(s, rx + 12, 36, 150, 44, 'p.%d' % spec['p'], size=34, color=NAVY, font='Cambria')
     box(s, rx + 12, 78, 160, 18, PART.get(spec.get('part', 'all'), ''), size=12, color=GREY)
-    ty = 112
+    ty = 112 + 24 * max(0, len(codes(spec)) - 1)  # room for several audio chips
     for i, t in enumerate(spec.get('tasks', [])):
         hh = 20 + 15 * (len(t) > 26) + 15 * (len(t) > 52)
         rect(s, rx, ty, 186, hh + 10, grad=('FFFFFF', 'E3EBF6'), radius=0.12, shadow=True)
@@ -265,9 +271,9 @@ def answer_slide(spec, num):
     set_text(by_name(s, 'TextBox 8'), spec.get('lead', 'Check with a partner first. Then click: one answer at a time.'))
     if spec.get('chip'):
         set_text(by_name(s, 'Rounded Rectangle 10'), spec['chip'])
-    if spec.get('audio') in C.get('audio', {}):
-        a = pill(s, 748, 92, 64, 20, '▶  ' + spec['audio'], 'E9C45A', color=INK, size=10.5)
-        audio_spot(num, spec['audio'], 748, 92, 64, 20)
+    for k, code in enumerate(codes(spec)):
+        pill(s, 748 - 70 * k, 92, 64, 20, '▶  ' + code, 'E9C45A', color=INK, size=10.5)
+        audio_spot(num, code, 748 - 70 * k, 92, 64, 20)
     cards = spec['cards']
     X0, Y0, W, H, G = 40, 132, 880, 354, 14
     weights = []
@@ -418,11 +424,12 @@ order = list(prs.slides)
 for k, s in enumerate(order, 1):
     pass
 for k, spec in enumerate(C['slides']):
-    if 'page' in spec and spec.get('audio') in C.get('audio', {}):
+    if 'page' in spec:
         s = order[len(keep_before) + k]
         sn = len(keep_before) + k + 1
-        pill(s, 862, 80, 64, 20, '▶  ' + spec['audio'], 'E9C45A', color=INK, size=10.5)
-        audio_spot(sn, spec['audio'], 862, 80, 64, 20)
+        for j, code in enumerate(codes(spec)):   # several tracks (Beginner pages): one chip each, down the rail
+            pill(s, 862, 80 + 24 * j, 64, 20, '▶  ' + code, 'E9C45A', color=INK, size=10.5)
+            audio_spot(sn, code, 862, 80 + 24 * j, 64, 20)
 
 # 3. slide numbers in the footer
 for k, s in enumerate(order, 1):
