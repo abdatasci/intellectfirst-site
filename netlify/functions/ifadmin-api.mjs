@@ -331,6 +331,7 @@ export default async (req) => {
     }
     // a message to every student of one class in the bot (director, 15 Dec 2026): {classId, text, button?: {text, url}, dry?}
     //   dry: who would get it (names) and who is not connected. Students who left, are frozen or finished are skipped.
+    if (path === 'classdoc' && method === 'GET') return json((await S().get('classdoc/last', { type: 'json' })) || {});   // result of classdoc-background
     if (path === 'classmsg' && method === 'POST') {
       const b = await req.json().catch(() => ({}));
       const { doc, tgSend, tgToken } = await import('../lib/bot-core.mjs'), { roster } = await import('../lib/classtask.mjs');
