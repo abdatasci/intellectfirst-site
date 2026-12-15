@@ -174,7 +174,7 @@ export async function ctMessage(chatId, p, m) {
 }
 
 /* ---------------- sending ---------------- */
-async function roster(cls) {
+export async function roster(cls) {
   const students = (await doc('students')).filter(s => inClass(cls, s) && !/withdrawn|finished|frozen/i.test(s.status || ''));
   const links = await getLinks(), bySid = await uidsByStudent(links);
   const out = students.map(s => {

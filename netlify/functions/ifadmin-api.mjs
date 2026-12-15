@@ -329,6 +329,20 @@ export default async (req) => {
       await tgSend(l.chatId, String(b.text).slice(0, 1500), kb ? { reply_markup: kb } : {});
       return json({ ok: true });
     }
+    // a message to every student of one class in the bot (director, 15 Dec 2026): {classId, text, button?: {text, url}, dry?}
+    //   dry: who would get it (names) and who is not connected. Students who left, are frozen or finished are skipped.
+    if (path === 'classmsg' && method === 'POST') {
+      const b = await req.json().catch(() => ({}));
+      const { doc, tgSend, tgToken } = await import('../lib/bot-core.mjs'), { roster } = await import('../lib/classtask.mjs');
+      const cls = (await doc('classes')).find(c => c.id === String(b.classId || ''));
+      if (!cls || !b.text) return fail(400, 'bad');
+      const people = await roster(cls), on = people.filter(x => x.chatId), off = people.filter(x => !x.chatId).map(x => x.name);
+      if (b.dry || !tgToken()) return json({ ok: true, dry: true, to: on.map(x => x.name), off, deckBook: cls.deckBook || '', library: (await S().get('libraryFiles', { type: 'json' })) || {} });
+      const btn = b.button && /^https:\/\/intellectfirst\.com\//.test(String(b.button.url || '')) ? { reply_markup: { inline_keyboard: [[{ text: String(b.button.text || 'Open').slice(0, 60), url: String(b.button.url) }]] } } : {};
+      const sent = [], failed = [];
+      for (const x of on) { try { await tgSend(x.chatId, String(b.text).slice(0, 3500), btn); sent.push(x.name); } catch (e) { failed.push(x.name); } }
+      return json({ ok: true, sent, failed, off });
+    }
     if (path === 'staffdoc' && method === 'POST') {   // send a file to a staff member in the bot: {uid, filename, b64, caption}
       const b = await req.json().catch(() => ({}));
       if (!b.uid || !b.b64 || !/^[^/\\]{1,120}\.(docx|pdf|xlsx|pptx|png|jpg)$/i.test(String(b.filename || ''))) return fail(400, 'bad');
