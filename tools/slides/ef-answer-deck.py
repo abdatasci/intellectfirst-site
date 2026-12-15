@@ -206,8 +206,15 @@ PAGES = {}
 def page_image(p):
     if p not in PAGES:
         d = tempfile.mkdtemp()
-        subprocess.run(['pdftoppm', '-r', '200', '-f', str(p + 1), '-l', str(p + 1), '-png', PDF, os.path.join(d, 'pg')], check=True)
-        PAGES[p] = Image.open(os.path.join(d, os.listdir(d)[0])).convert('RGB')
+        # a scanned book (one picture per page): take the picture itself. Some scans carry a wrong resolution
+        # (1200 ppi on EF Pre-intermediate p.9), and rendering those makes a blurred page.
+        subprocess.run(['pdfimages', '-f', str(p + 1), '-l', str(p + 1), '-j', PDF, os.path.join(d, 'im')], check=True)
+        ims = [Image.open(os.path.join(d, f)) for f in sorted(os.listdir(d))]
+        if len(ims) == 1 and ims[0].size[0] >= 1200:
+            PAGES[p] = ims[0].convert('RGB')
+        else:
+            subprocess.run(['pdftoppm', '-r', '200', '-f', str(p + 1), '-l', str(p + 1), '-png', PDF, os.path.join(d, 'pg')], check=True)
+            PAGES[p] = Image.open(os.path.join(d, [f for f in os.listdir(d) if f.startswith('pg')][0])).convert('RGB')
     return PAGES[p]
 
 
