@@ -8,7 +8,7 @@
 (function () {
   'use strict';
   function IFCall(o) {
-    var self = this, ch = o.channel, me = o.me, box = o.parentNode, peers = {}, L = {}, stream = null, aOn = false, vOn = false, closed = false;
+    var self = this, ch = o.channel, me = o.me, box = o.parentNode, peers = {}, L = {}, stream = null, aOn = false, vOn = false, closed = false, scr = null;
     var ICE = { iceServers: o.iceServers || [{ urls: 'stun:stun.l.google.com:19302' }] };
     function emit(ev, d) { (L[ev] || []).forEach(function (f) { try { f(d); } catch (e) {} }); }
     function send(m) { m.from = me.id; m.name = me.name; return ch.publish('rtc', m).catch(function () {}); }
@@ -28,8 +28,9 @@
       if (peers[id]) { if (name) peers[id].name = name; return peers[id]; }
       var pc = new RTCPeerConnection(ICE), t = tile(id, name), p = { pc: pc, name: name, t: t, v: t.querySelector('video'), q: [], polite: me.id > id };
       peers[id] = p;
-      if (stream) stream.getTracks().forEach(function (tr) { pc.addTrack(tr, stream); });
-      else { pc.addTransceiver('audio', { direction: 'recvonly' }); pc.addTransceiver('video', { direction: 'recvonly' }); }
+      if (stream) stream.getTracks().forEach(function (tr) { pc.addTrack(tr.kind === 'video' && scr ? scr : tr, stream); });
+      else { pc.addTransceiver('audio', { direction: 'recvonly' }); if (scr) pc.addTrack(scr, new MediaStream([scr])); else pc.addTransceiver('video', { direction: 'recvonly' }); }
+      if (stream && scr && !stream.getVideoTracks().length) pc.addTrack(scr, stream);
       pc.ontrack = function (e) { if (p.v.srcObject !== e.streams[0]) { p.v.srcObject = e.streams[0]; var pr = p.v.play(); if (pr && pr.catch) pr.catch(function () { tap.hidden = false; }); } };
       pc.onicecandidate = function (e) { if (e.candidate) send({ t: 'ice', to: id, c: e.candidate.toJSON ? e.candidate.toJSON() : e.candidate }); };
       pc.onconnectionstatechange = function () {
@@ -52,7 +53,7 @@
       if (m.t === 'here') { if (!peers[m.from]) { peer(m.from, m.name); if (me.id < m.from) offer(m.from); } return; }
       if (m.t === 'bye') { drop(m.from); return; }
       if (m.t === 'muteall') { if (aOn) self.executeCommand('toggleAudio'); return; }
-      if (m.t === 'state') { var ps = peers[m.from]; if (ps) ps.t.querySelector('.ifc-st').textContent = (m.mic ? '' : '🔇') + (m.cam ? '' : ' 📷✕'); return; }
+      if (m.t === 'state') { var ps = peers[m.from]; if (ps) { ps.t.querySelector('.ifc-st').textContent = (m.mic ? '' : '🔇') + (m.cam || m.scr ? '' : ' 📷✕'); ps.t.classList.toggle('scr', !!m.scr); ps.t.classList.toggle('camoff', !m.cam && !m.scr); } return; }
       var p = peer(m.from, m.name), pc = p.pc;
       if (m.t === 'sdp') {
         var d = m.d, glare = d.type === 'offer' && (p.making || pc.signalingState !== 'stable');
@@ -66,7 +67,31 @@
         if (!pc.remoteDescription) p.q.push(m.c); else try { await pc.addIceCandidate(m.c); } catch (e) {}
       }
     }
-    function state() { send({ t: 'state', mic: aOn, cam: vOn }); mineTile.classList.toggle('camoff', !vOn); }
+    function state() { send({ t: 'state', mic: aOn, cam: vOn, scr: !!scr }); mineTile.classList.toggle('camoff', !vOn && !scr); mineTile.classList.toggle('scr', !!scr); }
+    /* screen sharing (director, 16 Dec 2026): the screen takes the camera's place in the call; stopping it (or the browser's
+       own "Stop sharing" bar) brings the camera back. A person with no camera gets a new video track and the call is re-agreed. */
+    function sendVideo(track) {
+      Object.keys(peers).forEach(function (k) {
+        var p = peers[k], snd = p.pc.getSenders().find(function (x) { return x.track && x.track.kind === 'video'; })
+          || (p.pc.getTransceivers().find(function (x) { return x.receiver.track && x.receiver.track.kind === 'video' && !x.sender.track && x.direction !== 'recvonly'; }) || {}).sender;
+        if (snd) snd.replaceTrack(track).catch(function () {});
+        else if (track) { p.pc.addTrack(track, stream || new MediaStream([track])); offer(k); }
+      });
+    }
+    async function share(on) {
+      var md = navigator.mediaDevices, cam = stream && stream.getVideoTracks()[0];
+      if (on && !scr) {
+        if (!md || !md.getDisplayMedia) { emit('errorOccurred', { error: { name: 'screen', message: 'this browser cannot share the screen' } }); return; }
+        var ds; try { ds = await md.getDisplayMedia({ video: { frameRate: { max: 15 } }, audio: false }); } catch (e) { return; }   // cancelled
+        scr = ds.getVideoTracks()[0]; if (!scr) return;
+        scr.onended = function () { share(false); };
+        sendVideo(scr); mineTile.querySelector('video').srcObject = new MediaStream([scr]);
+      } else if (!on && scr) {
+        var t = scr; scr = null; try { t.stop(); } catch (e) {}
+        sendVideo(cam || null); mineTile.querySelector('video').srcObject = stream;
+      } else return;
+      state(); emit('screenSharingStatusChanged', { on: !!scr });
+    }
 
     // the interface the room page uses (a part of JitsiMeetExternalAPI)
     this.addListener = function (ev, f) { (L[ev] = L[ev] || []).push(f); };
@@ -79,12 +104,14 @@
       if (cmd === 'toggleAudio') { var a = stream && stream.getAudioTracks()[0]; if (!a) { emit('micError', { message: 'no microphone' }); return; } aOn = !aOn; a.enabled = aOn; emit('audioMuteStatusChanged', { muted: !aOn }); state(); }
       else if (cmd === 'toggleVideo') { var v = stream && stream.getVideoTracks()[0]; if (!v) { emit('cameraError', { message: 'no camera' }); return; } vOn = !vOn; v.enabled = vOn; emit('videoMuteStatusChanged', { muted: !vOn }); state(); }
       else if (cmd === 'muteEveryone') send({ t: 'muteall' });
+      else if (cmd === 'toggleShareScreen') share(!scr);
       else if (cmd === 'hangup') { leave(); emit('videoConferenceLeft', {}); }
     };
     function leave() {
       if (closed) return; closed = true; try { send({ t: 'bye' }); } catch (e) {}
       Object.keys(peers).forEach(function (k) { try { peers[k].pc.close(); } catch (e) {} }); peers = {};
       if (stream) stream.getTracks().forEach(function (t) { t.stop(); });
+      if (scr) { try { scr.stop(); } catch (e) {} scr = null; }
       try { ch.unsubscribe('rtc', onMsg); } catch (e) {}
       window.removeEventListener('pagehide', leave);
     }
