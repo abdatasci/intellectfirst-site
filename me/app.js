@@ -2065,7 +2065,7 @@
     R.endedCard = endedCard;
     async function startVideo() {
       if (R.jitsi) { R.vRestart = true; try { R.jitsi.executeCommand('hangup'); } catch (e) {} await new Promise(function (r) { setTimeout(r, 500); }); try { R.jitsi.dispose(); } catch (e) {} }   // leave the call before joining again (no copies of you)
-      R.jitsi = null; R.vRestart = false;
+      R.jitsi = null; R.vRestart = false; R.vJoined = false;
       // one video call per person: a tab that starts the video tells every other room tab to leave its call
       try { R.vbc = R.vbc || new BroadcastChannel('ifc-video'); R.vtab = R.vtab || Math.random().toString(36).slice(2); R.vbc.postMessage({ room: classId, tab: R.vtab });
         R.vbc.onmessage = function (m) { var v = m.data || {}; if (v.tab !== R.vtab && R.jitsi && ROOM === R) { try { R.jitsi.executeCommand('hangup'); R.jitsi.dispose(); } catch (e) {} R.jitsi = null; rv.innerHTML = '<div class="rcall"><p class="small">You joined a video call in another tab' + (v.room !== classId ? ' (another lesson)' : '') + ', so this one was closed.</p><button class="btn" id="rvhere">🎥 Use the video here</button></div>'; $('#rvhere').onclick = startVideo; vst('in another tab'); } };
@@ -2169,8 +2169,10 @@
         R.jitsi.addListener('videoConferenceJoined', function () { R.jitsi.isVideoMuted().then(camUi).catch(function () {}); });
         R.jitsi.addListener('videoConferenceJoined', function () { R.jitsi.isAudioMuted().then(micUi).catch(function () {}); });   // nobody waits to be let in
         R.jitsi.addListener('videoConferenceJoined', function () { R.t0 = R.t0 || Date.now(); });
+        R.jitsi.addListener('videoConferenceJoined', function () { R.vJoined = true; });
         R.jitsi.addListener('videoConferenceLeft', function () {
           if (R.vRestart || ROOM !== R) return;
+          if (!R.vJoined && L.vmode !== 'if') { L.vmode = 'if'; toast('The standard call failed: moving to IF Call.'); startVideo(); return; }   // 17 Dec 2026: a call that never started is not the end of the lesson
           var at = Date.now();
           if (teach) { if (R.ch) R.ch.publish('end', { at: at }).catch(function () {}); endedCard('ended', at); }   // the teacher left: the lesson is over for everyone
           else endedCard('left', at);
@@ -2194,7 +2196,7 @@
     $('#rvid [data-vre]').onclick = function () { startVideo(); };
     /* IF Call: the teacher can switch the class between the two kinds of call; students follow automatically */
     R.rtcMode = function () {
-      var old = $('#rvmode'); if (old) old.remove(); if (!teach) return;
+      var old = $('#rvmode'); if (old) old.remove(); return;   // 17 Dec 2026: 8x8 refuses every call, so there is nothing to switch to; IF Call only
       var b = document.createElement('button'); b.id = 'rvmode'; b.type = 'button'; b.className = 'rvmode small';
       b.textContent = L.vmode === 'if' ? '🌍 IF Call (works in Russia) · switch to the standard call' : 'Student in Russia? Switch to IF Call';
       b.onclick = async function () {
