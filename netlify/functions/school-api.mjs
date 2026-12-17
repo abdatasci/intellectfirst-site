@@ -522,8 +522,18 @@ export default async (req) => {
       if (mail) return em === mail;
       if (!key || key.length < 6) return false;
       return em === `${key}${tail}@students.intellectfirst.com` || (!tail && key.length >= 10 && phoneKey(d.phone) === key);
-    }).map(([u]) => u).filter(u => links[u]?.chatId).slice(0, 3);
-    for (const u of hits) {
+    }).map(([u]) => u).slice(0, 3);
+    // our own reset email (17 Dec 2026): Netlify's reset emails do not arrive. Sent through Resend when RESEND_API_KEY is set
+    // (sender RESEND_FROM, e.g. "IF Academy <no-reply@intellectfirst.com>", a domain verified in Resend).
+    const rkey = (globalThis.Netlify?.env?.get('RESEND_API_KEY')) || process.env.RESEND_API_KEY || '';
+    if (mail && rkey) for (const u of hits) {
+      const e = Math.floor(Date.now() / 1000) + 1800, sg = recSig(u, e); if (!sg) break;
+      const link = `${url.origin}/api/school/recover-ok?u=${encodeURIComponent(u)}&e=${e}&s=${sg}`;
+      const from = (globalThis.Netlify?.env?.get('RESEND_FROM')) || process.env.RESEND_FROM || 'IF Academy <no-reply@intellectfirst.com>';
+      const html = `<div style="font:16px/1.5 Arial,sans-serif;color:#13233f;max-width:520px"><h2 style="font-family:Georgia,serif">IF Academy · password reset</h2><p>Press the button within 30 minutes to get a one-time password, then sign in and choose your own password.</p><p>Нажмите кнопку в течение 30 минут, чтобы получить одноразовый пароль, затем войдите и выберите свой пароль.</p><p><a href="${link}" style="display:inline-block;background:#13233f;color:#fff;padding:12px 22px;border-radius:10px;text-decoration:none">Get a new password / Получить новый пароль</a></p><p style="color:#667">If you did not ask for this, ignore this email. / Если вы не запрашивали сброс, просто игнорируйте это письмо.</p></div>`;
+      await fetch('https://api.resend.com/emails', { method: 'POST', headers: { Authorization: `Bearer ${rkey}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ from, to: [mail], subject: 'IF Academy: reset your password / сброс пароля', html }) }).catch(e => console.error('reset email', e));
+    }
+    for (const u of hits.filter(u => links[u]?.chatId)) {
       const e = Math.floor(Date.now() / 1000) + 1800, sg = recSig(u, e); if (!sg) break;
       const ru = (links[u].lang || 'ru') !== 'en', link = `${url.origin}/api/school/recover-ok?u=${encodeURIComponent(u)}&e=${e}&s=${sg}`;
       await tgSend(links[u].chatId, ru ? '🔑 Сброс пароля на сайте IF Academy. Нажмите кнопку в течение 30 минут, чтобы получить одноразовый пароль. Если вы не просили сброс, просто ничего не делайте.' : '🔑 IF Academy password reset. Press the button within 30 minutes to get a one-time password. If you did not ask for this, do nothing.',
