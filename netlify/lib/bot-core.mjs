@@ -6,6 +6,7 @@ import { hwText, loadHomework, forClasses } from './homework.mjs';
 import KB from './public-kb.json';
 import { PRICE_KB } from './prices.mjs';
 import { getStore } from '@netlify/blobs';
+import { createHash } from 'node:crypto';
 import seed from './school-seed.json';
 import { loadStudents, loadAttendance } from './students.mjs';
 
@@ -76,11 +77,13 @@ export async function matchPhone(phone) {
   return out;
 }
 /** Connect a Telegram chat to an account (uid) or a school record ('sid:<id>'). */
-export async function linkChat(uid, chatId, username, lang) {
+/** The Telegram number a chat connected with, kept only as a fingerprint (for "reset my password with my Telegram number"). */
+export const phoneHash = p => { const d = String(p || '').replace(/\D/g, ''), k = d.length >= 10 ? d.slice(-10) : d; return k.length >= 10 ? createHash('sha256').update('if-tg|' + k).digest('hex').slice(0, 24) : ''; };
+export async function linkChat(uid, chatId, username, lang, ph) {
   const links = await getLinks();
   for (const [u, l] of Object.entries(links)) if (l.chatId === chatId && u !== uid) delete links[u];
   if (links[uid] && links[uid].chatId !== chatId) await S().delete(`bot/chat/${links[uid].chatId}`);
-  links[uid] = { chatId, username: username || '', lang, at: new Date().toISOString() };
+  links[uid] = { chatId, username: username || '', lang, at: new Date().toISOString(), ...(ph ? { ph } : (links[uid]?.chatId === chatId && links[uid]?.ph ? { ph: links[uid].ph } : {})) };
   await saveLinks(links); await S().set(`bot/chat/${chatId}`, uid);
 }
 

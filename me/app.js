@@ -409,16 +409,24 @@
       catch (e) { b.disabled = false; err(f, e.code === 'code' ? 'That code is not right. Check it with your teacher.' : 'Could not check the code. Try again.'); }
     };
   }
-  function vForgot() {
-    view.innerHTML = panel('Reset your password', 'Type your email, or the phone number you sign in with.',
-      '<form id="f" novalidate><label class="f">Email or phone number</label><input class="inp" id="em" autocomplete="username"><button class="btn" type="submit">Send reset link</button></form><p class="alt"><a href="#/login">Back to sign in</a></p>');
+  function vForgot(byTg) {
+    var tgm = byTg === true;
+    view.innerHTML = panel('Reset your password', tgm ? 'Get the reset link in the IF Academy Telegram bot.' : 'Type your email, or the phone number you sign in with.',
+      '<div class="row" style="gap:8px;margin-bottom:12px"><button type="button" class="btn ' + (tgm ? 'ghost' : '') + '" id="byEm" style="flex:1">📧 Email</button><button type="button" class="btn ' + (tgm ? '' : 'ghost') + '" id="byTg" style="flex:1">✈️ Telegram</button></div>' +
+      '<form id="f" novalidate><label class="f">' + (tgm ? 'Your Telegram phone number' : 'Email or phone number') + '</label><input class="inp" id="em" ' + (tgm ? 'type="tel" inputmode="tel" placeholder="+7 7__ ___ __ __"' : 'autocomplete="username"') + '>' +
+      (tgm ? '<p class="hint">The number your Telegram uses, connected to <a href="https://t.me/IF_Academy_bot" target="_blank" rel="noopener">@IF_Academy_bot</a>. Not connected yet? Open the bot, press “📱 Connect with my phone number”, then come back here.</p>' : '') +
+      '<button class="btn" type="submit">Send reset link</button></form><p class="alt"><a href="#/login">Back to sign in</a></p>');
+    $('#byEm').onclick = function () { vForgot(false); }; $('#byTg').onclick = function () { vForgot(true); };
     $('#f').onsubmit = async function (ev) {
-      ev.preventDefault(); var f = ev.target, v = $('#em').value.trim(), b = $('button', f); if (v.length < 5) return err(f, 'Type your email or phone number.');
-      b.disabled = true; var real = v.indexOf('@') > 0 && !/@students\.intellectfirst\.com$/i.test(v);
+      ev.preventDefault(); var f = ev.target, v = $('#em').value.trim(), b = $('button[type=submit]', f);
+      if (tgm && v.replace(/\D/g, '').length < 10) return err(f, 'Type your full phone number.');
+      if (v.length < 5) return err(f, 'Type your email or phone number.');
+      b.disabled = true; var real = !tgm && v.indexOf('@') > 0 && !/@students\.intellectfirst\.com$/i.test(v);
       try { await api('recover', { method: 'POST', body: { who: v } }); } catch (e) {}
       if (real) { try { await ID.requestPasswordRecovery(v); } catch (e) {} }
       b.disabled = false;
-      okm(f, (real ? 'If that email has an account, a reset link is on its way (check Spam too). ' : '') + 'If your account is connected to the IF Academy Telegram bot, the reset link is in the bot now. No message? Ask the school administrator to reset your password.');
+      okm(f, tgm ? 'If this number is connected to the IF Academy bot, the reset link is in Telegram now. Open the bot and press “Get a new password”.' :
+        (real ? 'If that email has an account, a reset link is on its way (check Spam too). ' : '') + 'If your account is connected to the IF Academy Telegram bot, the reset link is in the bot now. No message? Use ✈️ Telegram above, or ask the school administrator.');
     };
   }
   function vReset() {

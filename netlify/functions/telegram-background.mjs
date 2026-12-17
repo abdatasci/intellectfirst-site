@@ -1,7 +1,7 @@
 import { testLink } from '../lib/testcentres.mjs';
 // Telegram webhook for the IF Academy bot (background function: Telegram gets an immediate 202, the AI reply follows).
 // Webhook URL and secret are set from Admin → Bot ("Connect bot"), which calls setWebhook with a secret derived from the token.
-import { S, getProfile, contextFor, reply, publicReply, allow, tgSecret, tgSend, tg, getLinks, saveLinks, linkChat, matchPhone, local, money, langOf, localise } from '../lib/bot-core.mjs';
+import { S, getProfile, contextFor, reply, publicReply, allow, tgSecret, tgSend, tg, getLinks, saveLinks, linkChat, matchPhone, phoneHash, local, money, langOf, localise } from '../lib/bot-core.mjs';
 import { handleReceipt, decideReceipt, cashInfo, cashClaim, mname } from '../lib/receipts.mjs';
 import { kaspiReady, kaspiTexts, kaspiInfo, createInvoice } from '../lib/kaspi.mjs';
 import { loadHomework, forClasses, isUpcoming } from '../lib/homework.mjs';
@@ -184,7 +184,7 @@ export default async (req) => {
         const c = pend && pend.exp > Date.now() && pend.cands[+pk[1]];
         const lang = pend?.lang || 'ru';
         if (!c) { await tg('answerCallbackQuery', { callback_query_id: q.id, text: 'Expired. Share your number again.' }); return new Response('ok'); }
-        await linkChat(c.key, chatId, q.from?.username, lang); await S().delete(`bot/phonepick/${chatId}`);
+        await linkChat(c.key, chatId, q.from?.username, lang, pend.ph); await S().delete(`bot/phonepick/${chatId}`);
         await tg('answerCallbackQuery', { callback_query_id: q.id, text: '✓' });
         const pp = await getProfile(c.key), sp = isStaff(pp), f = c.name.split(' ')[0]; await tgSend(chatId, sp ? helloFor(pp, f) : L[lang].hello(f), { reply_markup: sp ? kbFor(pp) : KB }); await catchUp().catch(e => console.error('ct catchup', e.message));
       } catch (e) { console.error('phone pick', e.message); }
@@ -284,8 +284,8 @@ export default async (req) => {
       if (m.contact.user_id && m.contact.user_id !== m.from?.id) { await tgSend(chatId, L[lang].phoneOwn, { reply_markup: PHONE_KB(lang) }); return new Response('ok'); }
       const cands = await matchPhone(m.contact.phone_number);
       if (!cands.length) { await tgSend(chatId, L[lang].phoneNone('+' + String(m.contact.phone_number).replace(/^\+/, '')), { reply_markup: { remove_keyboard: true } }); return new Response('ok'); }
-      if (cands.length === 1) { await linkChat(cands[0].key, chatId, m.from?.username, lang); const pp = await getProfile(cands[0].key), sp = isStaff(pp), f = cands[0].name.split(' ')[0]; await tgSend(chatId, sp ? helloFor(pp, f) : L[lang].hello(f), { reply_markup: sp ? kbFor(pp) : KB }); await catchUp().catch(e => console.error('ct catchup', e.message)); return new Response('ok'); }
-      await S().setJSON(`bot/phonepick/${chatId}`, { cands: cands.slice(0, 8), lang, exp: Date.now() + 30 * 60e3 });
+      if (cands.length === 1) { await linkChat(cands[0].key, chatId, m.from?.username, lang, phoneHash(m.contact.phone_number)); const pp = await getProfile(cands[0].key), sp = isStaff(pp), f = cands[0].name.split(' ')[0]; await tgSend(chatId, sp ? helloFor(pp, f) : L[lang].hello(f), { reply_markup: sp ? kbFor(pp) : KB }); await catchUp().catch(e => console.error('ct catchup', e.message)); return new Response('ok'); }
+      await S().setJSON(`bot/phonepick/${chatId}`, { cands: cands.slice(0, 8), lang, ph: phoneHash(m.contact.phone_number), exp: Date.now() + 30 * 60e3 });
       await tgSend(chatId, L[lang].phonePick, { reply_markup: { inline_keyboard: cands.slice(0, 8).map((c, i) => [{ text: c.name + (c.classes ? ' · ' + c.classes : ''), callback_data: 'ph:' + i }]) } });
       return new Response('ok');
     }

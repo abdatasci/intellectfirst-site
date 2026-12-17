@@ -15,7 +15,7 @@ import { listReceipts, decideReceipt, receiptFile, cashInfo, cashClaim } from '.
 import { kaspiInfo, createInvoice } from '../lib/kaspi.mjs';
 import { publicFeedback, mine as myFeedback, submit as submitFeedback, removeMine as removeFeedback, decide as decideFeedback, loadFeedback, publicResults, loadResults, editResult } from '../lib/feedback.mjs';
 import { loadHomework, addHomework, removeHomework, forClasses, clean as cleanHw, hwText, setCheck, forStudent } from '../lib/homework.mjs';
-import { getLinks, tgSend, tgToken, addNote, uidsByStudent, inClass, loadChanges, saveChanges, hidePrivate, hideDirectorsLessons } from '../lib/bot-core.mjs';
+import { phoneHash, getLinks, tgSend, tgToken, addNote, uidsByStudent, inClass, loadChanges, saveChanges, hidePrivate, hideDirectorsLessons } from '../lib/bot-core.mjs';
 import { waReady, waSend, waNumber } from '../lib/whatsapp.mjs';
 import { tellClass } from '../lib/hwsend.mjs';
 import { tier, isMember, TRACKS, paidActive, accessUntil, TRIAL_DAYS, ensureTrial } from '../lib/access.mjs';
@@ -522,7 +522,15 @@ export default async (req) => {
       if (mail) return em === mail;
       if (!key || key.length < 6) return false;
       return em === `${key}${tail}@students.intellectfirst.com` || (!tail && key.length >= 10 && phoneKey(d.phone) === key);
-    }).map(([u]) => u).slice(0, 3);
+    }).map(([u]) => u);
+    // "reset with my Telegram number" (director, 17 Dec 2026): the number the chat was connected with, or the student's or
+    // parent's number on the school record (that is how older chats were connected)
+    if (!mail && !tail && key.length >= 10) {
+      const ph = phoneHash(key);
+      for (const [u, l] of Object.entries(links)) if (l.ph && l.ph === ph && !u.includes(':')) hits.push(u);
+      for (const st of (await doc('students')).filter(x => x.uid && (phoneKey(x.phone) === key || phoneKey(x.parentPhone) === key))) hits.push(st.uid);
+    }
+    hits.splice(0, hits.length, ...[...new Set(hits)].slice(0, 4));
     // our own reset email (17 Dec 2026): Netlify's reset emails do not arrive. Sent through Resend when RESEND_API_KEY is set
     // (sender RESEND_FROM, e.g. "IF Academy <no-reply@intellectfirst.com>", a domain verified in Resend).
     const rkey = (globalThis.Netlify?.env?.get('RESEND_API_KEY')) || process.env.RESEND_API_KEY || '';
