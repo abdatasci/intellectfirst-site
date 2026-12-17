@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Join the lesson · IF Academy</title>
+<link rel="icon" href="/brand/favicon-32.png">
+<style>
+  /* Guest page for a live lesson (director, 17 Dec 2026). Signed-in people can open the full room; guests join the video only. */
+  :root{--navy:#13233f;--navy2:#0b1930;--silver:#c7ced9;--gold:#c9a45c}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--navy2);color:#fff;font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .card{max-width:440px;margin:8vh auto 0;padding:28px 24px;background:var(--navy);border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.35);text-align:center}
+  .card h1{margin:4px 0 6px;font:600 24px/1.25 Georgia,"Times New Roman",serif}
+  .eyebrow{color:var(--gold);letter-spacing:.12em;text-transform:uppercase;font-size:12px;font-weight:700}
+  .small{color:var(--silver);font-size:14px}
+  .inp{width:100%;padding:12px 14px;border-radius:10px;border:1px solid #33496d;background:#0f2140;color:#fff;font-size:16px;margin:12px 0 10px}
+  .btn{display:block;width:100%;padding:13px 16px;border:0;border-radius:10px;background:#fff;color:var(--navy);font-weight:700;font-size:16px;cursor:pointer;text-decoration:none;margin-top:8px}
+  .btn.ghost{background:transparent;color:#fff;border:1px solid #5b6f91}
+  .btn:disabled{opacity:.6}
+  .or{margin:16px 0 4px;color:var(--silver);font-size:13px}
+  .err{color:#ffb4a8;font-size:14px;margin-top:8px}
+  #call{position:fixed;inset:0;display:none;flex-direction:column}
+  #call.on{display:flex}
+  .bar{display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--navy)}
+  .bar b{flex:1;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bar button{border:0;border-radius:999px;padding:9px 14px;font-weight:700;cursor:pointer;background:#2a3f63;color:#fff}
+  .bar button.off{background:#8a2b22}
+  .bar button.end{background:#c0392b}
+  #jaas{flex:1;position:relative;background:#0b1930;min-height:0}
+  .ifc-grid{display:grid;gap:6px;width:100%;height:100%;padding:6px}
+  .ifc-grid.n1{grid-template-columns:1fr}.ifc-grid.n2{grid-template-columns:1fr 1fr}.ifc-grid.n3,.ifc-grid.n4{grid-template-columns:1fr 1fr;grid-auto-rows:1fr}
+  @media (max-width:640px){.ifc-grid.n2{grid-template-columns:1fr;grid-auto-rows:1fr}}
+  .ifc-tile{position:relative;background:#13294b;border-radius:10px;overflow:hidden;min-height:90px}
+  .ifc-tile video{width:100%;height:100%;object-fit:cover;display:block}
+  .ifc-tile.me video{transform:scaleX(-1)}
+  .ifc-tile.scr video,.ifc-tile.me.scr video{object-fit:contain;background:#0b1a33;transform:none}
+  .ifc-tile.camoff video{visibility:hidden}
+  .ifc-tile.camoff::after{content:"📷 off";position:absolute;inset:0;display:grid;place-items:center;color:#cbd5e1;font-size:13px}
+  .ifc-tile.weak{outline:2px solid #e0a43a}
+  .ifc-name{position:absolute;left:6px;bottom:6px;background:rgba(11,25,48,.75);color:#fff;font-size:12px;padding:2px 7px;border-radius:6px}
+  .ifc-st{position:absolute;right:6px;top:6px;font-size:13px}
+  .ifc-tap{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;border:0;border-radius:999px;padding:10px 16px;font-weight:700;background:#fff;color:var(--navy)}
+</style>
+</head>
+<body>
+<main class="card" id="start">
+  <div class="eyebrow">IF Academy · Live lesson</div>
+  <h1 id="lbl">Join the lesson</h1>
+  <p class="small" id="msg">Checking the link…</p>
+  <div id="acct" hidden>
+    <a class="btn" id="mine" href="#">Join with my account</a>
+    <div class="or">or</div>
+  </div>
+  <form id="gf" hidden novalidate>
+    <input class="inp" id="nm" maxlength="40" placeholder="Your name / Ваше имя" autocomplete="name">
+    <button class="btn" id="go" type="submit">Join as a guest / Войти как гость</button>
+    <p class="small">Guests see and hear the lesson video. Allow the camera and microphone when the browser asks.</p>
+  </form>
+  <div class="err" id="er" hidden></div>
+</main>
+<section id="call">
+  <div class="bar"><b id="clbl">Lesson</b><button id="mic" type="button">🎤</button><button id="cam" type="button">📷</button><button id="end" class="end" type="button">Leave</button></div>
+  <div id="jaas"></div>
+</section>
+<script>
+(function () {
+  'use strict';
+  var g = new URLSearchParams(location.search).get('g') || '', $ = function (s) { return document.getElementById(s); };
+  function bad(t) { $('msg').textContent = t; $('gf').hidden = true; $('acct').hidden = true; }
+  function load(src) { return new Promise(function (ok, no) { var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
+  if (!g) return bad('This link is not complete. Ask the teacher for the guest link again.');
+  var Q = '/api/school/guest/info?g=' + encodeURIComponent(g), info = null;
+  fetch(Q, { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); }).then(function (x) {
+    info = x; $('lbl').textContent = x.label; $('clbl').textContent = x.label; document.title = x.label + ' · IF Academy';
+    $('msg').textContent = 'Join with your IF account, or type your name and join as a guest.';
+    $('gf').hidden = false;
+    try { $('nm').value = localStorage.getItem('if.guestName') || ''; } catch (e) {}
+    // signed in already? offer the full lesson room (nothing here signs anyone out)
+    fetch('/api/school/me', { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (me) {
+      if (!me || !me.profile) return;
+      $('mine').textContent = 'Join with my account' + (me.profile.name ? ' (' + me.profile.name + ')' : '');
+      $('mine').href = '/me/#/room/' + encodeURIComponent(x.classId); $('acct').hidden = false;
+    }).catch(function () {});
+  }).catch(function () { bad('This link has expired or is not valid. Ask the teacher for a new guest link.'); });
+
+  $('gf').onsubmit = async function (ev) {
+    ev.preventDefault(); var name = $('nm').value.trim(), er = $('er'); er.hidden = true;
+    if (name.length < 2) { er.textContent = 'Type your name first.'; er.hidden = false; return; }
+    try { localStorage.setItem('if.guestName', name); } catch (e) {}
+    $('go').disabled = true;
+    try {
+      var r = await fetch('/api/school/guest/join?g=' + encodeURIComponent(g), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: name }) });
+      if (!r.ok) throw new Error(r.status === 410 ? 'This link has expired. Ask the teacher for a new one.' : 'Could not join. Try again.');
+      var x = await r.json();
+      await load('/live/vendor/ably.min.js'); await load('/me/ifcall.js?v=2');
+      var A = window.AblyPubSub || window.Ably, tok = x.token;
+      var o = { authCallback: function (p, cb) {
+        if (tok) { var t = tok; tok = null; return cb(null, t); }
+        fetch('/api/school/guest/join?g=' + encodeURIComponent(g), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: name }) })
+          .then(function (r2) { return r2.json(); }).then(function (y) { cb(null, y.token); }, function (e) { cb(String(e), null); });
+      }, clientId: x.id, echoMessages: false, disconnectedRetryTimeout: 2000 };
+      var client = A.createClient ? A.createClient(o) : new A.Realtime(o);
+      for (var w = 0; w < 60 && client.connection.state !== 'connected'; w++) await new Promise(function (ok) { setTimeout(ok, 250); });
+      if (client.connection.state !== 'connected') throw new Error('No connection. Check the internet and try again.');
+      $('start').style.display = 'none'; $('call').classList.add('on');
+      var call = new window.IFCall({ channel: client.channels.get(x.channel + ':rtc'), me: { id: x.id, name: x.name }, iceServers: (x.rtc || {}).iceServers, parentNode: $('jaas') });
+      call.addListener('audioMuteStatusChanged', function (e) { $('mic').classList.toggle('off', !!(e && e.muted)); });
+      call.addListener('videoMuteStatusChanged', function (e) { $('cam').classList.toggle('off', !!(e && e.muted)); });
+      $('mic').onclick = function () { call.executeCommand('toggleAudio'); };
+      $('cam').onclick = function () { call.executeCommand('toggleVideo'); };
+      $('end').onclick = function () { call.executeCommand('hangup'); };
+      call.addListener('videoConferenceLeft', function () {
+        try { client.close(); } catch (e) {}
+        $('call').classList.remove('on'); $('start').style.display = '';
+        $('msg').textContent = 'You left the lesson. You can join again with the same link.'; $('go').disabled = false;
+      });
+    } catch (e) { $('go').disabled = false; er.textContent = e.message || 'Could not join. Try again.'; er.hidden = false; }
+  };
+})();
+</script>
+</body>
+</html>

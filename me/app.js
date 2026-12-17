@@ -410,9 +410,16 @@
     };
   }
   function vForgot() {
-    view.innerHTML = panel('Reset your password', 'We will email you a link to choose a new password.',
-      '<form id="f" novalidate><label class="f">Email</label><input class="inp" id="em" type="email"><button class="btn" type="submit">Send reset link</button></form><p class="alt"><a href="#/login">Back to sign in</a></p>');
-    $('#f').onsubmit = async function (ev) { ev.preventDefault(); try { await ID.requestPasswordRecovery($('#em').value.trim()); okm(ev.target, 'If that email has an account, a reset link is on its way.'); } catch (e) { err(ev.target, authMsg(e)); } };
+    view.innerHTML = panel('Reset your password', 'Type your email, or the phone number you sign in with.',
+      '<form id="f" novalidate><label class="f">Email or phone number</label><input class="inp" id="em" autocomplete="username"><button class="btn" type="submit">Send reset link</button></form><p class="alt"><a href="#/login">Back to sign in</a></p>');
+    $('#f').onsubmit = async function (ev) {
+      ev.preventDefault(); var f = ev.target, v = $('#em').value.trim(), b = $('button', f); if (v.length < 5) return err(f, 'Type your email or phone number.');
+      b.disabled = true; var real = v.indexOf('@') > 0 && !/@students\.intellectfirst\.com$/i.test(v);
+      try { await api('recover', { method: 'POST', body: { who: v } }); } catch (e) {}
+      if (real) { try { await ID.requestPasswordRecovery(v); } catch (e) {} }
+      b.disabled = false;
+      okm(f, (real ? 'If that email has an account, a reset link is on its way (check Spam too). ' : '') + 'If your account is connected to the IF Academy Telegram bot, the reset link is in the bot now. No message? Ask the school administrator to reset your password.');
+    };
   }
   function vReset() {
     if (!RECOVERY) return go('#/forgot');
@@ -1946,7 +1953,7 @@
     // line icons for the call bar (director, 3 Dec 2026: modern camera window, chat on the video)
     var sv = function (d) { return '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; };
     var IC = { mic: sv('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>'), micOff: sv('<path d="M3 3l18 18M9 9v2a3 3 0 0 0 5 2.2M15 9.3V6a3 3 0 0 0-5.7-1.3M5 11a7 7 0 0 0 11.5 5.4M19 11a7 7 0 0 1-.6 2.8M12 18v3"/>'),
-      cam: sv('<rect x="3" y="6" width="13" height="12" rx="3"/><path d="M16 10l5-3v10l-5-3"/>'), end: sv('<path d="M3 14.5c5-4.7 13-4.7 18 0l-2.4 2.4-3.3-1.6v-2.6a12 12 0 0 0-6.6 0v2.6l-3.3 1.6z"/>'), scr: sv('<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M12 13V7M9 10l3-3 3 3"/>'), camOff: sv('<path d="M3 3l18 18M16 16v0a3 3 0 0 1-3 2H6a3 3 0 0 1-3-3V9a3 3 0 0 1 2-2.8M9 6h4a3 3 0 0 1 3 3v1l5-3v10"/>'),
+      cam: sv('<rect x="3" y="6" width="13" height="12" rx="3"/><path d="M16 10l5-3v10l-5-3"/>'), link: sv('<path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/>'), end: sv('<path d="M3 14.5c5-4.7 13-4.7 18 0l-2.4 2.4-3.3-1.6v-2.6a12 12 0 0 0-6.6 0v2.6l-3.3 1.6z"/>'), scr: sv('<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M12 13V7M9 10l3-3 3 3"/>'), camOff: sv('<path d="M3 3l18 18M16 16v0a3 3 0 0 1-3 2H6a3 3 0 0 1-3-3V9a3 3 0 0 1 2-2.8M9 6h4a3 3 0 0 1 3 3v1l5-3v10"/>'),
       chat: sv('<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"/>'), re: sv('<path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/>'), sz: sv('<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>'), min: sv('<path d="M5 12h14"/>'), rec: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.5" fill="#ff5a5f"/></svg>', stop: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/></svg>' };
     var c = L.class, teach = L.teacher, idx = await lessonsIndex(), R = ROOM = { deck: null, id: null, client: null, ch: null, jitsi: null };
     var bkOfClass = (ME.books || []).filter(function (b) { return b.id === c.bookId; })[0];
@@ -1956,7 +1963,7 @@
       (teach ? '<div class="rpick"><input class="inp sm" id="rdq" autocomplete="off" placeholder="🔍 Search slides: book, unit or title"><div class="rdl" id="rdl" hidden></div></div><button type="button" class="btn ghost sm" id="rnext" hidden title="Open the next lesson of this book">Next lesson ▸</button>' : '<span class="tag" id="rstate">Waiting for the teacher’s slides…</span>') +
       (teach ? '<label class="ronl" title="Students of this class get the room link from the Telegram bot 15 minutes before each lesson"><input type="checkbox" id="ronl"' + (c.online ? ' checked' : '') + '> 💻 Online class</label><button class="btn ghost sm" id="rlink" title="Copy the link students open to join this lesson">🔗 Student link</button>' : '') + '<button class="btn ghost sm" id="rchatb" title="Chat">💬 Chat<span class="rbadge" id="rbadge" hidden></span></button><button class="btn ghost sm" id="rvshow" hidden>🎥 Show video</button><button class="btn ghost sm" id="pf" title="Full screen: slides and video (F)">⛶</button></div><div id="rslides"><div class="empty" style="padding:60px 10px">' + (teach ? 'Search the lesson slides above (the student’s book comes first). Every student in the room sees the slide you show, click by click, your pen and your pointer.' : 'The slides appear here when your teacher starts presenting.') + '</div></div>' +
       '<p class="small" id="rsync" style="margin-top:8px"></p></div>' +
-      '<aside class="rside"><div class="rvid" id="rvid"><div class="rvh" id="rvh"><span class="rvdot"></span><b>Live</b><small id="rvst"></small><span class="spacer"></span><button id="rvmic" class="ic" title="Microphone on/off" hidden>' + IC.mic + '</button><button id="rvcam" class="ic" title="Camera on/off" hidden>' + IC.cam + '</button><button id="rvscr" class="ic" title="Share your screen" hidden>' + IC.scr + '</button><button id="rvend" class="ic end" title="End the call" hidden>' + IC.end + '</button>' + (teach ? '<button id="rvrec" class="ic rec" title="Record the lesson">' + IC.rec + '</button><span class="rvtime" id="rvtime" hidden></span>' : '') + '<button id="rvchat" class="ic" title="Chat">' + IC.chat + '<span class="rbadge" id="rbadge3" hidden></span></button><button class="ic" data-vre title="Restart the video">' + IC.re + '</button><button class="ic rvlay" data-vlay title="Video layout: side by side / stacked / strip at the bottom">▭</button><button class="ic" data-vsz title="Bigger / smaller">' + IC.sz + '</button><button class="ic" data-vmin title="Hide (the call keeps going)">' + IC.min + '</button></div><div class="rvb" id="rvideo"></div></div>' +
+      '<aside class="rside"><div class="rvid" id="rvid"><div class="rvh" id="rvh"><span class="rvdot"></span><b>Live</b><small id="rvst"></small><span class="spacer"></span><button id="rvmic" class="ic" title="Microphone on/off" hidden>' + IC.mic + '</button><button id="rvcam" class="ic" title="Camera on/off" hidden>' + IC.cam + '</button><button id="rvscr" class="ic" title="Share your screen" hidden>' + IC.scr + '</button>' + (teach ? '<button id="rvguest" class="ic" title="Guest link: people join the video with or without an account">' + IC.link + '</button>' : '') + '<button id="rvend" class="ic end" title="End the call" hidden>' + IC.end + '</button>' + (teach ? '<button id="rvrec" class="ic rec" title="Record the lesson">' + IC.rec + '</button><span class="rvtime" id="rvtime" hidden></span>' : '') + '<button id="rvchat" class="ic" title="Chat">' + IC.chat + '<span class="rbadge" id="rbadge3" hidden></span></button><button class="ic" data-vre title="Restart the video">' + IC.re + '</button><button class="ic rvlay" data-vlay title="Video layout: side by side / stacked / strip at the bottom">▭</button><button class="ic" data-vsz title="Bigger / smaller">' + IC.sz + '</button><button class="ic" data-vmin title="Hide (the call keeps going)">' + IC.min + '</button></div><div class="rvb" id="rvideo"></div></div>' +
       '<div class="rchat" id="rchat" hidden><div class="rch"><b>Chat</b><span class="spacer"></span><button data-cx title="Close">✕</button></div><div class="rcl" id="rcl"><p class="small rce">Messages and files here go to everyone in the lesson.</p></div>' +
       '<form class="rcf" id="rcf"><div class="rcto">To: <b>Everyone</b></div><textarea class="rci" id="rci" rows="2" maxlength="500" autocomplete="off" placeholder="Type message here…"></textarea><div class="rctools"><label class="rcatt" title="Send a file (5 MB max)"><input type="file" id="rcfile" hidden>📎 File</label><span id="rcup" class="small"></span><span class="spacer"></span><button class="rcsend" title="Send" aria-label="Send"><svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M3 20.5 21 12 3 3.5l.01 6.6L15 12 3.01 13.9z"/></svg></button></div></form></div></aside>' +
       '<button class="rfsx" id="rfsx" title="Leave full screen">✕</button><button class="rfschat" id="rfschat" title="Chat">💬<span class="rbadge" id="rbadge2" hidden></span></button></div>';
@@ -2058,7 +2065,7 @@
     R.endedCard = endedCard;
     async function startVideo() {
       if (R.jitsi) { R.vRestart = true; try { R.jitsi.executeCommand('hangup'); } catch (e) {} await new Promise(function (r) { setTimeout(r, 500); }); try { R.jitsi.dispose(); } catch (e) {} }   // leave the call before joining again (no copies of you)
-      R.jitsi = null; R.vRestart = false;
+      R.jitsi = null; R.vRestart = false; R.vJoined = false;
       // one video call per person: a tab that starts the video tells every other room tab to leave its call
       try { R.vbc = R.vbc || new BroadcastChannel('ifc-video'); R.vtab = R.vtab || Math.random().toString(36).slice(2); R.vbc.postMessage({ room: classId, tab: R.vtab });
         R.vbc.onmessage = function (m) { var v = m.data || {}; if (v.tab !== R.vtab && R.jitsi && ROOM === R) { try { R.jitsi.executeCommand('hangup'); R.jitsi.dispose(); } catch (e) {} R.jitsi = null; rv.innerHTML = '<div class="rcall"><p class="small">You joined a video call in another tab' + (v.room !== classId ? ' (another lesson)' : '') + ', so this one was closed.</p><button class="btn" id="rvhere">🎥 Use the video here</button></div>'; $('#rvhere').onclick = startVideo; vst('in another tab'); } };
@@ -2144,6 +2151,13 @@
         var endb = $('#rvend');
         if (endb) { endb.hidden = false; endb.title = teach ? 'End the call (ends the lesson for everyone)' : 'Leave the call';
           endb.onclick = function () { if (teach && !confirm('End the call? The lesson ends for everyone.')) return; try { R.jitsi.executeCommand('hangup'); } catch (e) {} }; }
+        // guest link (director, 17 Dec 2026): anyone with the link joins the video; signed-in students can open the full room
+        var gb = $('#rvguest');
+        if (gb) gb.onclick = async function () {
+          try { var x = await api('classroom/guest-link?class=' + encodeURIComponent(classId)); var ok = false; try { await navigator.clipboard.writeText(x.link); ok = true; } catch (e) {}
+            modal('<h2>Guest link</h2><p class="small">' + (ok ? 'Copied. ' : '') + 'Send it to anyone who should join the video. People with an IF account can join with it; others type their name and join as a guest (video only, no slides or chat). It works for 24 hours.</p><input class="inp" readonly value="' + esc(x.link) + '" onclick="this.select()">');
+          } catch (e) { toast('Could not make the guest link. Try again.'); }
+        };
         // share the screen (director, 16 Dec 2026): both calls; not on phones (their browsers cannot share a screen)
         var scrb = $('#rvscr');
         if (scrb) {
@@ -2155,8 +2169,10 @@
         R.jitsi.addListener('videoConferenceJoined', function () { R.jitsi.isVideoMuted().then(camUi).catch(function () {}); });
         R.jitsi.addListener('videoConferenceJoined', function () { R.jitsi.isAudioMuted().then(micUi).catch(function () {}); });   // nobody waits to be let in
         R.jitsi.addListener('videoConferenceJoined', function () { R.t0 = R.t0 || Date.now(); });
+        R.jitsi.addListener('videoConferenceJoined', function () { R.vJoined = true; });
         R.jitsi.addListener('videoConferenceLeft', function () {
           if (R.vRestart || ROOM !== R) return;
+          if (!R.vJoined && L.vmode !== 'if') { L.vmode = 'if'; toast('The standard call failed: moving to IF Call.'); startVideo(); return; }   // 17 Dec 2026: a call that never started is not the end of the lesson
           var at = Date.now();
           if (teach) { if (R.ch) R.ch.publish('end', { at: at }).catch(function () {}); endedCard('ended', at); }   // the teacher left: the lesson is over for everyone
           else endedCard('left', at);
@@ -2180,7 +2196,7 @@
     $('#rvid [data-vre]').onclick = function () { startVideo(); };
     /* IF Call: the teacher can switch the class between the two kinds of call; students follow automatically */
     R.rtcMode = function () {
-      var old = $('#rvmode'); if (old) old.remove(); if (!teach) return;
+      var old = $('#rvmode'); if (old) old.remove(); return;   // 17 Dec 2026: 8x8 refuses every call, so there is nothing to switch to; IF Call only
       var b = document.createElement('button'); b.id = 'rvmode'; b.type = 'button'; b.className = 'rvmode small';
       b.textContent = L.vmode === 'if' ? '🌍 IF Call (works in Russia) · switch to the standard call' : 'Student in Russia? Switch to IF Call';
       b.onclick = async function () {
