@@ -6,7 +6,7 @@
 import { getStore } from '@netlify/blobs';
 import { DEV_COOKIE, qrLookup, tgAccount, claimQr, pendingQr, makeQr, makeBrowserLink, useBrowserLink } from '../lib/tgauth.mjs';
 import { readFile } from 'node:fs/promises';
-import { createHmac, timingSafeEqual } from 'node:crypto';
+import { createHmac, timingSafeEqual, randomUUID } from 'node:crypto';
 import { join } from 'node:path';
 import { getUser, admin as idAdmin } from '@netlify/identity';
 import { refreshSession, userFromToken } from '../lib/refresh.mjs';   // never deletes the sign-in cookies (parallel requests)
@@ -362,6 +362,14 @@ async function appProgress(uid, method, req) {
 const PDF_FILES = { 'ielts-vocabulary-bank': 'IF Academy - IELTS Vocabulary Bank.pdf', 'ielts-writing-language-bank': 'IF Academy - IELTS Writing Language Bank.pdf' };
 // IF's own coursebooks (made from the IF App courses by a/coursebook/?print=1)
 for (const [id, t] of [['yl-starters', 'Young Learners Starters'], ['yl-movers', 'Young Learners Movers'], ['yl-flyers', 'Young Learners Flyers'], ['teens-a2', 'A2 English for Teens'], ['ge-a1', 'General English A1'], ['ge-a2', 'General English A2'], ['ge-b1', 'General English B1'], ['ge-b2', 'General English B2'], ['ge-c1', 'General English C1'], ['ge-c2', 'General English C2']]) PDF_FILES['coursebook-' + id] = `IF Academy - ${t} Coursebook.pdf`;
+function guestSig(cid, exp) {
+  const k = (globalThis.Netlify?.env?.get('IFADMIN_SYNC_KEY')) || process.env.IFADMIN_SYNC_KEY || '';
+  return k.length >= 32 ? createHmac('sha256', k).update('guest|' + cid + '|' + exp).digest('hex').slice(0, 32) : '';
+}
+function recSig(uid, exp) {
+  const k = (globalThis.Netlify?.env?.get('IFADMIN_SYNC_KEY')) || process.env.IFADMIN_SYNC_KEY || '';
+  return k.length >= 32 ? createHmac('sha256', k).update('rec|' + uid + '|' + exp).digest('hex').slice(0, 40) : '';
+}
 function actSig(uid, exp) {
   const k = (globalThis.Netlify?.env?.get('IFADMIN_SYNC_KEY')) || process.env.IFADMIN_SYNC_KEY || '';
   return k.length >= 32 ? createHmac('sha256', k).update('act|' + uid + '|' + exp).digest('hex').slice(0, 40) : '';
@@ -492,6 +500,68 @@ export default async (req) => {
     const p = await getProfile(u); if (!p) return fail(404, 'missing');
     const { summary } = await import('../lib/studyact.mjs');
     return Response.json({ name: String(p.name || '').split(/\s+/)[0] || 'Student', until: e, activity: await summary(u) }, { headers: { 'Cache-Control': 'private, no-store' } });
+  }
+
+  // Forgot password through the Telegram bot (director, 17 Dec 2026): school-made logins (phone@students.intellectfirst.com)
+  // have no mailbox, and Netlify's reset emails often land in spam. POST recover {who: email or phone} sends a 30-minute,
+  // one-use link to the Telegram chat already linked to that account; opening it sets a one-time password (shown once),
+  // and the normal "choose your own password" screen follows at sign-in. The answer never says whether an account exists.
+  if (path === 'recover' && method === 'POST') {
+    const b = await req.json().catch(() => ({})), who = String(b.who || '').trim().toLowerCase().slice(0, 120);
+    if (who.length < 5) return fail(400, 'who');
+    const rk = 'rec/n/' + createHmac('sha256', 'rec').update(who).digest('hex').slice(0, 24), hr = Math.floor(Date.now() / 3600e3);
+    const rn = (await S().get(rk, { type: 'json' }).catch(() => null)) || {};
+    if (rn.h === hr && rn.n >= 3) return json({ ok: true });
+    await S().setJSON(rk, { h: hr, n: rn.h === hr ? rn.n + 1 : 1 });
+    const dir = (await U().get('directory', { type: 'json' })) || {}, links = await getLinks();
+    const mail = who.includes('@') && !/@students\.intellectfirst\.com$/.test(who) ? who : '';
+    const head = mail ? '' : who.split('@')[0].replace(/\s+/g, ''), m = head.match(/^(.*\d.*)(-[2-9])$/);
+    const key = mail ? '' : (/^if/.test(head) ? head.replace(/[^a-z0-9]/g, '') : phoneKey(m ? m[1] : head)), tail = m ? m[2] : '';
+    const hits = Object.entries(dir).filter(([, d]) => {
+      const em = String(d.email || '').toLowerCase();
+      if (mail) return em === mail;
+      if (!key || key.length < 6) return false;
+      return em === `${key}${tail}@students.intellectfirst.com` || (!tail && key.length >= 10 && phoneKey(d.phone) === key);
+    }).map(([u]) => u).filter(u => links[u]?.chatId).slice(0, 3);
+    for (const u of hits) {
+      const e = Math.floor(Date.now() / 1000) + 1800, sg = recSig(u, e); if (!sg) break;
+      const ru = (links[u].lang || 'ru') !== 'en', link = `${url.origin}/api/school/recover-ok?u=${encodeURIComponent(u)}&e=${e}&s=${sg}`;
+      await tgSend(links[u].chatId, ru ? '🔑 Сброс пароля на сайте IF Academy. Нажмите кнопку в течение 30 минут, чтобы получить одноразовый пароль. Если вы не просили сброс, просто ничего не делайте.' : '🔑 IF Academy password reset. Press the button within 30 minutes to get a one-time password. If you did not ask for this, do nothing.',
+        { reply_markup: { inline_keyboard: [[{ text: ru ? 'Получить новый пароль' : 'Get a new password', url: link }]] } }).catch(() => {});
+    }
+    return json({ ok: true });
+  }
+  if (path === 'recover-ok' && method === 'GET') {
+    const u = url.searchParams.get('u') || '', e = +url.searchParams.get('e') || 0, sg = url.searchParams.get('s') || '';
+    const page = (h, body) => new Response(`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>IF Academy</title><body style="font:18px system-ui;padding:28px;max-width:520px;margin:auto;text-align:center;color:#13233f"><h2>${h}</h2>${body}</body>`, { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' } });
+    const want = /^[\w-]{6,80}$/.test(u) && e * 1000 > Date.now() ? recSig(u, e) : '';
+    if (!want || sg.length !== want.length || !timingSafeEqual(Buffer.from(sg), Buffer.from(want))) return page('This link no longer works', '<p>Ask for a new one on the sign-in page: “Forgot password?”</p><p>Ссылка больше не действует. Запросите новую на странице входа.</p>');
+    const used = 'rec/used/' + sg;
+    if (await S().get(used)) return page('This link was already used', '<p>Ask for a new one on the sign-in page.</p><p>Ссылка уже использована. Запросите новую на странице входа.</p>');
+    await S().set(used, '1');
+    const pw = otp(); await idAdmin.updateUser(u, { password: pw });
+    const pr = await getProfile(u); if (pr) { pr.mustChange = true; await U().setJSON(`u/${u}/profile`, pr); }
+    const dir = (await U().get('directory', { type: 'json' })) || {}, em = String(dir[u]?.email || pr?.email || ''), login = /@students\.intellectfirst\.com$/.test(em) ? em.split('@')[0] : em;
+    const esc2 = x => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    return page('Your one-time password', `<p>Login / Логин:<br><b style="font-size:22px">${esc2(login)}</b></p><p>One-time password / Одноразовый пароль:<br><b style="font-size:26px;letter-spacing:1px">${pw}</b></p><p>Sign in with it, then choose your own password.<br>Войдите с ним и выберите свой пароль.</p><p><a href="/me/#/login" style="display:inline-block;background:#13233f;color:#fff;padding:12px 22px;border-radius:10px;text-decoration:none">Sign in / Войти</a></p>`);
+  }
+
+  // Guest link for a live lesson (director, 17 Dec 2026): /call/?g=<class>.<expiry>.<sig>, made by the teacher in the room.
+  // Signed-in people can open the normal room; anyone else types a name and joins the video only (IF Call), never the slides,
+  // chat or files. Nobody is signed out. The link works for 24 hours.
+  if ((path === 'guest/info' || path === 'guest/join') && (method === 'GET' || method === 'POST')) {
+    const g = String(url.searchParams.get('g') || ''), mm = g.match(/^([\w-]{1,80})\.([\w-]{4,80})\.(\d{10})\.([a-f0-9]{32})$/);
+    const want = mm && +mm[3] * 1000 > Date.now() ? guestSig(mm[1] + '|' + mm[2], mm[3]) : '';
+    if (!want || !timingSafeEqual(Buffer.from(mm[4]), Buffer.from(want))) return fail(410, 'link');
+    const c = (await doc('classes')).find(x => x.id === mm[1]) || { id: mm[1], label: 'IF Academy lesson' }; c.meet = mm[2];
+    if (path === 'guest/info') return json({ label: c.label || 'IF Academy lesson', classId: c.id, until: +mm[3] * 1000 });
+    if (method !== 'POST') return fail(405, 'post');
+    const b = await req.json().catch(() => ({})), name = String(b.name || '').replace(/[<>\r\n]/g, '').trim().slice(0, 40);
+    if (name.length < 2) return fail(400, 'name');
+    const gid = 'guest-' + randomUUID().slice(0, 12), ch = 'live:class:' + c.meet;
+    const token = ablyToken(gid, { [ch + ':rtc']: ['publish', 'subscribe', 'presence'] });
+    if (!token) return fail(503, 'live');
+    return json({ label: c.label || 'IF Academy lesson', channel: ch, token, id: gid, name: name + ' (guest)', rtc: rtcConfig(gid) });
   }
 
   // student feedback approved by the director (homepage)
@@ -1427,7 +1497,7 @@ export default async (req) => {
     await save('classes', all);
     return json({ ok: true, taught: c.taught });
   }
-  if ((path === 'classroom' || path === 'classroom/live') && method === 'GET' || path === 'classroom/file' && (method === 'GET' || method === 'POST')) {
+  if ((path === 'classroom' || path === 'classroom/live' || path === 'classroom/guest-link') && method === 'GET' || path === 'classroom/file' && (method === 'GET' || method === 'POST')) {
     if (!profile) return fail(403, 'profile');
     let mine = [];
     if (isStaff(profile.role)) mine = await classesForTeacher(profile);
@@ -1472,6 +1542,13 @@ export default async (req) => {
       const m = r.metadata || {}, safe = /^(image\/(png|jpe?g|gif|webp)|application\/pdf|audio\/[a-z0-9.+-]+|video\/(mp4|webm))$/i.test(m.type || '');
       const dl = url.searchParams.get('dl') === '1' || !safe;
       return new Response(r.data, { headers: { 'Content-Type': safe ? m.type : 'application/octet-stream', 'Content-Disposition': `${dl ? 'attachment' : 'inline'}; filename*=UTF-8''${encodeURIComponent(m.name || 'file')}`, 'X-Content-Type-Options': 'nosniff', 'Cache-Control': 'private, max-age=86400' } });
+    }
+    if (path === 'classroom/guest-link') {
+      if (!isStaff(profile.role)) return fail(403, 'staff only');
+      const c = mine.find(x => x.id === url.searchParams.get('class')); if (!c) return fail(404, 'missing');
+      if (!c.meet) return fail(409, 'open the lesson first');
+      const exp = String(Math.floor(Date.now() / 1000) + 24 * 3600), sg = guestSig(c.id + '|' + c.meet, exp); if (!sg) return fail(503, 'key');
+      return json({ link: `${url.origin}/call/?g=${encodeURIComponent(c.id)}.${c.meet}.${exp}.${sg}`, until: +exp * 1000 });
     }
     if (path === 'classroom/live') {
       // one class's live lesson: an Ably token for the slide sync (staff publish, students listen) and, when JaaS is set up, a video token
