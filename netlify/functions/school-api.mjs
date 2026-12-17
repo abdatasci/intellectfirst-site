@@ -1483,13 +1483,15 @@ export default async (req) => {
       const video = jaasToken({ room: c.meet, name: profile.name, email: profile.email, id: user.id, moderator: staffNow });
       /* IF Call (11 Dec 2026): a class switches to the call that works in Russia as soon as anyone opens it from
          ru.intellectfirst.com (?ru=1), or when the teacher chooses it (?vmode=if / jaas); the choice is kept on the class */
+      /* 17 Dec 2026: the standard call (8x8) stopped accepting calls for everyone ("conferenceRequestFailed"), so IF Call is now
+         the default for every class; a class uses 8x8 only when the teacher chooses "switch to the standard call" (c.vm = 'jaas') */
       const want = url.searchParams.get('vmode') || (url.searchParams.get('ru') === '1' ? 'if' : '');
-      if ((want === 'if' && !c.rtc) || (want === 'jaas' && staffNow && c.rtc)) {
+      if ((want === 'if' && c.vm === 'jaas') || (want === 'jaas' && staffNow && c.vm !== 'jaas')) {
         const all = await doc('classes'), cc = all.find(x => x.id === c.id);
-        if (cc) { if (want === 'if') cc.rtc = true; else delete cc.rtc; await save('classes', all); c.rtc = want === 'if'; }
+        if (cc) { if (want === 'if') delete cc.vm; else cc.vm = 'jaas'; delete cc.rtc; await save('classes', all); c.vm = cc.vm; }
       }
       return json({ class: { id: c.id, label: c.label, bookId: c.bookId || '', meet: c.meet, deckBook: c.deckBook || '', deckBooks: Array.isArray(c.deckBooks) ? c.deckBooks : (c.deckBook ? [c.deckBook] : []), lastDeck: c.lastDeck || '', pos: c.pos || {}, online: !!c.online }, channel: ch, token, video, teacher: staffNow,
-        vmode: c.rtc || !video ? 'if' : 'jaas', rtc: rtcConfig(user.id) });
+        vmode: c.vm === 'jaas' && video ? 'jaas' : 'if', rtc: rtcConfig(user.id) });
     }
     // online: the class is taught online (the room's "Online class" box); mine: the signed-in teacher teaches it (the director's own
     // classes on his "My classes" tab, director 11 Dec 2026)

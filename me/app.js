@@ -2157,7 +2157,14 @@
           if (teach) { if (R.ch) R.ch.publish('end', { at: at }).catch(function () {}); endedCard('ended', at); }   // the teacher left: the lesson is over for everyone
           else endedCard('left', at);
         });
-        R.jitsi.addListener('errorOccurred', function (e) { var x = (e && e.error) || e || {}; vst((x.name || x.type || 'error') + (x.message ? ': ' + String(x.message).slice(0, 80) : ''), true); });
+        R.jitsi.addListener('errorOccurred', function (e) { var x = (e && e.error) || e || {}; vst((x.name || x.type || 'error') + (x.message ? ': ' + String(x.message).slice(0, 80) : ''), true);
+          // 17 Dec 2026: when 8x8 refuses the call, move everyone to IF Call by itself (the teacher's page switches the class)
+          var nm = String(x.name || x.type || '') + ' ' + String(x.message || '');
+          if (L.vmode !== 'if' && /conferenceRequestFailed|connectionDropped|conference\.authenticationRequired|connection\.otherError|notAllowed/i.test(nm)) {
+            if (teach) { api('classroom/live?class=' + encodeURIComponent(classId) + '&vmode=if').then(function (x2) { L.vmode = 'if'; if (x2.rtc) L.rtc = x2.rtc; if (R.client) R.client.channels.get(L.channel + ':rtc').publish('mode', { vmode: 'if' }).catch(function () {}); toast('The standard call failed: moving to IF Call.'); startVideo(); if (R.rtcMode) R.rtcMode(); }).catch(function () {}); }
+            else { L.vmode = 'if'; toast('The standard call failed: moving to IF Call.'); startVideo(); }
+          }
+        });
         R.jitsi.addListener('cameraError', function (e) { vst('camera: ' + ((e && e.message) || 'not allowed'), true); });
         R.jitsi.addListener('micError', function (e) { vst('microphone: ' + ((e && e.message) || 'not allowed'), true); });
       } catch (e) { vst('could not start: ' + String(e && e.message || e).slice(0, 60), true); rv.innerHTML = videoFallback(c); bindVideoButtons(); }
