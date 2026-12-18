@@ -1,0 +1,52 @@
+increase|verb|to become larger in number or amount|Sales increased steadily over the decade.|увеличиваться
+rise|verb|to go up|Prices rose by ten percent.|расти
+grow|verb|to become larger|The population grew rapidly.|расти
+climb|verb|to rise gradually|Unemployment climbed to 8% in 2010.|постепенно расти
+soar|verb|to rise very quickly to a high level|House prices soared after 2015.|резко взлететь
+rocket|verb|to rise extremely fast|Online sales rocketed in 2020.|стремительно вырасти
+surge|noun|a sudden large increase|There was a surge in demand.|резкий рост
+decrease|verb|to become smaller|The number of smokers decreased.|уменьшаться
+decline|verb|to become less|Newspaper sales declined sharply.|снижаться
+fall|verb|to go down|Exports fell to 20 million.|падать
+drop|verb|to fall|Temperatures dropped in November.|падать
+plummet|verb|to fall very quickly|Profits plummeted during the crisis.|резко упасть
+plunge|verb|to fall suddenly and a lot|Visitor numbers plunged in 2020.|резко упасть
+dip|noun|a small, short fall|There was a slight dip in May.|небольшое снижение
+fluctuate|verb|to go up and down|Oil prices fluctuated throughout the year.|колебаться
+remain stable|phrase|to stay the same|The figure remained stable at 40%.|оставаться стабильным
+level off|phrasal verb|to stop rising or falling|Sales levelled off in 2019.|выровняться
+plateau|verb|to stay at the same level after rising|Growth plateaued at 5%.|выйти на плато
+peak|verb|to reach the highest point|Consumption peaked in July.|достигать пика
+reach a low|phrase|to fall to the lowest point|Production reached a low of 2 tonnes.|достичь минимума
+bottom out|phrasal verb|to stop falling and stay at the lowest point|Prices bottomed out in March.|достичь дна
+sharp|adjective|sudden and large|There was a sharp rise in costs.|резкий
+dramatic|adjective|very large and sudden|A dramatic fall followed.|резкий, значительный
+significant|adjective|large enough to be important|There was a significant increase.|значительный
+substantial|adjective|large in amount|Spending rose by a substantial amount.|существенный
+steady|adjective|developing gradually and evenly|There was steady growth.|устойчивый
+gradual|adjective|happening slowly|A gradual decline was seen.|постепенный
+slight|adjective|small|There was a slight increase.|незначительный
+marginal|adjective|very small|The change was marginal.|минимальный
+moderate|adjective|average in size|Moderate growth continued.|умеренный
+proportion|noun|a part of a whole|A large proportion of students were female.|доля
+percentage|noun|an amount out of a hundred|The percentage of renters rose.|процент
+the majority|noun|more than half|The majority of respondents agreed.|большинство
+a minority|noun|less than half|Only a minority used buses.|меньшинство
+account for|phrasal verb|to form a part of a total|Coal accounted for 30% of energy.|составлять
+respectively|adverb|in the order mentioned|Men and women spent 3 and 5 hours respectively.|соответственно
+whereas|conjunction|used to contrast two facts|Sales rose in May, whereas they fell in June.|тогда как
+in contrast|phrase|used to show a difference|In contrast, rural areas saw a decline.|напротив
+compared with|phrase|when considered next to|Compared with 2000, the figure doubled.|по сравнению с
+double|verb|to become twice as large|The number of users doubled.|удвоиться
+triple|verb|to become three times as large|Profits tripled in five years.|утроиться
+halve|verb|to reduce by half|Waste was halved.|сократиться вдвое
+overall|adverb|in general, looking at the whole|Overall, prices increased.|в целом
+trend|noun|a general direction of change|The trend was upward.|тенденция
+figure|noun|a number|The figure stood at 500.|показатель
+stand at|phrasal verb|to be at a particular level|Unemployment stood at 6%.|составлять
+approximately|adverb|about, not exactly|Approximately 60% of people agreed.|приблизительно
+roughly|adverb|about|Roughly half the land is forest.|примерно
+the period shown|phrase|the time covered by the chart|Over the period shown, demand rose.|за указанный период
+forecast|verb|to predict the future|Sales are forecast to rise.|прогнозировать
+projected|adjective|expected in the future|The projected figure for 2030 is 2 million.|прогнозируемый
+stages of a process|phrase|steps that happen in order|The diagram shows six stages of a process.|этапы процесса

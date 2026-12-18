@@ -1,0 +1,52 @@
+urbanisation|noun|the growth of towns and the movement of people into them|Rapid urbanisation puts pressure on housing.|урбанизация
+urban sprawl|noun|the spread of a city into the countryside|Urban sprawl destroys farmland.|разрастание городов
+overcrowded|adjective|with too many people in a place|Overcrowded trains are a daily problem.|переполненный
+densely populated|adjective|with many people living in a small area|Hong Kong is densely populated.|густонаселённый
+infrastructure|noun|basic systems such as roads, water and power|Poor infrastructure slows economic growth.|инфраструктура
+public transport|noun|buses and trains for everyone to use|Cheap public transport reduces traffic.|общественный транспорт
+traffic congestion|noun|too many vehicles on the roads|Traffic congestion costs time and money.|пробки
+rush hour|noun|the busy time when people travel to or from work|Avoid driving during rush hour.|час пик
+commuter|noun|a person who travels to work regularly|Commuters spend hours on trains.|человек, ездящий на работу
+pedestrian|noun|a person walking in a street|The city centre is now for pedestrians only.|пешеход
+cycle lane|noun|part of a road for bicycles|New cycle lanes encourage people to cycle.|велодорожка
+amenities|noun|useful facilities such as shops and parks|The area has excellent amenities.|удобства, инфраструктура
+facilities|noun|buildings or equipment provided for a purpose|Sports facilities are free for residents.|объекты, оборудование
+residential area|noun|a part of town where people live|The factory was built near a residential area.|жилой район
+suburb|noun|an area of houses outside the city centre|They moved to a quiet suburb.|пригород
+outskirts|noun|the outer parts of a town|The airport is on the outskirts.|окраины
+inner city|noun|the central, often poorer, parts of a city|Inner-city schools need more funding.|центральные (бедные) районы
+affordable housing|noun|homes that people on normal incomes can buy or rent|There is a shortage of affordable housing.|доступное жильё
+property prices|noun|the cost of buying houses and flats|Property prices have doubled in ten years.|цены на недвижимость
+homeownership|noun|owning the home you live in|Homeownership is falling among young people.|владение жильём
+rent|verb|to pay to live in a place owned by someone else|Most students rent flats.|снимать (жильё)
+tenant|noun|a person who rents a home|Tenants need better legal protection.|арендатор, жилец
+landlord|noun|a person who rents out property|The landlord raised the rent.|арендодатель
+high-rise|adjective|very tall, with many floors|High-rise flats save space.|высотный
+skyscraper|noun|a very tall building|The skyline is full of skyscrapers.|небоскрёб
+green space|noun|areas of grass and trees in a town|Green spaces improve residents' well-being.|зелёная зона
+urban planning|noun|designing how towns grow and are organised|Good urban planning reduces traffic.|градостроительство
+regenerate|verb|to improve a run-down area|The old docks were regenerated.|возрождать, реконструировать
+run-down|adjective|in bad condition|The run-down area needs investment.|запущенный, ветхий
+vibrant|adjective|full of energy and life|London has a vibrant nightlife.|яркий, оживлённый
+cosmopolitan|adjective|with people from many countries|Dubai is a cosmopolitan city.|космополитичный
+noise pollution|noun|harmful or annoying noise|Noise pollution affects sleep.|шумовое загрязнение
+cost of living|noun|the money needed for basic expenses|The cost of living is high in capital cities.|стоимость жизни
+rural|adjective|relating to the countryside|Rural areas often lack hospitals.|сельский
+migrate|verb|to move to live in another place|Young people migrate to cities for work.|мигрировать, переезжать
+homelessness|noun|the state of having no home|Homelessness has risen sharply.|бездомность
+neighbourhood|noun|the area around where you live|It's a friendly neighbourhood.|район, соседство
+community|noun|people living in one area|The library is the heart of the community.|сообщество
+landmark|noun|a famous building or place|The tower is the city's best-known landmark.|достопримечательность
+historic|adjective|important in history|The historic centre is protected.|исторический
+road network|noun|the system of roads in an area|The road network needs repair.|дорожная сеть
+car-free zone|noun|an area where cars are not allowed|The old town became a car-free zone.|зона без автомобилей
+congestion charge|noun|a fee for driving into a busy city area|London introduced a congestion charge.|плата за въезд в центр
+fuel-efficient|adjective|using little fuel|Fuel-efficient cars are cheaper to run.|экономичный (по топливу)
+traffic jam|noun|a long line of vehicles not moving|We were stuck in a traffic jam.|пробка
+underground|noun|a city railway system below ground|The underground is the fastest way to travel.|метро
+accessible|adjective|easy to reach or enter|Stations should be accessible for wheelchair users.|доступный
+relocate|verb|to move to a new place|The company relocated to the suburbs.|переехать
+quality of life|noun|how good someone's life is|Parks improve the quality of life.|качество жизни
+housing shortage|noun|not enough homes for the people who need them|The housing shortage pushes rents up.|нехватка жилья
+ghost town|noun|a town that most people have left|The mining town became a ghost town.|город-призрак
+hustle and bustle|phrase|busy noise and activity|I miss the hustle and bustle of the city.|суета, оживление

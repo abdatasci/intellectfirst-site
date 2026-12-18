@@ -112,6 +112,8 @@
     if (a === 'speak') return p[2] === 'full' ? 'tests' : 'practice';
     if (/^(tests|lmock|rmock|mock|mockreport|speakmock)$/.test(a)) return 'tests';
     if (/^(exam|examreport|examcheck)$/.test(a)) return 'exam';
+    if (a === 'vocab') return 'vocab';
+    if (a === 'topics') return 'practice';
     if (a === 'progress') return 'progress';
     if (a === 'resources' || a === 'app') return 'resources';
     if (a === 'teacher') return 'teacher';
@@ -213,6 +215,8 @@
       c('Reading · by passage', 'Reading', 'One passage at a time with every question type. Check your answers and read why each answer is right.', [['Choose a passage', '#/reading']]) +
       c('Writing · Task 1 & 2', 'Writing', 'One chart, map or essay at a time, with key features, a plan, useful phrases and a model answer. Marked with an AI-estimated practice band.', [['Task 1', '#/writing/task1'], ['Task 2', '#/writing/task2']]) +
       c('Speaking · Parts 1–3', 'Speaking', 'Answer one part on a topic out loud. You get an AI-estimated practice band and corrections.', [['Choose a topic', '#/speaking']]) +
+      c('By IELTS topic', 'Practice by topic', 'Pick one of 20 IELTS topics: learn its key words, then answer Speaking and Writing questions on it.', [['Choose a topic', '#/topics']]) +
+      c('Vocabulary · 1,000+ words', 'IELTS Vocabulary', 'Over 1,000 IELTS words in 20 topics with meanings, examples and Russian. Flashcards, quiz, gap-fill and spelling.', [['Start learning', '#/vocab']]) +
       '</div></section>' +
       '<section class="section"><div class="sec-head"><div><h2>More study</h2><p>Vocabulary, grammar and lessons are in <a href="#/resources">Study Resources</a>.</p></div></div></section>';
   }
@@ -1052,6 +1056,7 @@
     try {
       if (window.IFRL && IFRL.route(parts)) return;
       if (window.IFFULL && IFFULL.route(parts)) return;
+      if (window.IFVOC && IFVOC.route(parts)) return;
       switch (parts[0]) {
         case '': return vHome();
         case 'practice': return vPractice();

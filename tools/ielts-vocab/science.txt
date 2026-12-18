@@ -1,0 +1,52 @@
+scientific research|noun|careful study to discover new facts|Scientific research needs long-term funding.|научные исследования
+experiment|noun|a test to discover something|The experiment proved the theory.|эксперимент
+laboratory|noun|a room for scientific work|Samples were tested in the laboratory.|лаборатория
+hypothesis|noun|an idea that can be tested|The data supported the hypothesis.|гипотеза
+theory|noun|an explanation based on evidence|Darwin's theory changed biology.|теория
+evidence|noun|facts that show something is true|There is strong evidence for climate change.|доказательства
+discovery|noun|finding something new|The discovery of penicillin saved millions.|открытие
+invention|noun|something created for the first time|The printing press was a major invention.|изобретение
+scientist|noun|a person who works in science|Scientists warned about the risks.|учёный
+findings|noun|results of research|The findings were published in a journal.|результаты исследования
+data|noun|facts and figures collected for study|The data shows a clear trend.|данные
+analyse|verb|to study something in detail|Researchers analysed the samples.|анализировать
+conduct research|phrase|to do research|Universities conduct research into cancer.|проводить исследования
+funding|noun|money for a project|Space research receives huge funding.|финансирование
+space exploration|noun|the investigation of space|Space exploration is very expensive.|освоение космоса
+astronaut|noun|a person who travels into space|Astronauts trained for a year.|астронавт, космонавт
+satellite|noun|an object that goes around the earth|Satellites provide weather data.|спутник
+orbit|noun|the path of an object around a planet|The station is in orbit around the earth.|орбита
+planet|noun|a large body moving around a star|Mars is the fourth planet from the sun.|планета
+colonise|verb|to settle in a new place|Some hope to colonise Mars.|колонизировать
+genetic engineering|noun|changing the genes of living things|Genetic engineering can prevent disease.|генная инженерия
+genetically modified|adjective|with genes artificially changed|Genetically modified crops resist pests.|генетически модифицированный
+clone|verb|to make an exact genetic copy|Scientists cloned a sheep in 1996.|клонировать
+ethical|adjective|morally right|Is animal testing ethical?|этичный
+controversial|adjective|causing disagreement|Stem cell research is controversial.|спорный
+animal testing|noun|using animals in experiments|Animal testing of cosmetics is banned in the EU.|испытания на животных
+breakthrough|noun|an important new discovery|A breakthrough in cancer treatment was announced.|прорыв
+advance|noun|progress or development|Medical advances have extended life.|достижение, прогресс
+cure|noun|a treatment that ends a disease|Scientists are searching for a cure.|лекарство, излечение
+vaccine|noun|a substance that protects against disease|The vaccine was developed in a year.|вакцина
+renewable|adjective|able to be replaced naturally|Renewable energy research is a priority.|возобновляемый
+nuclear power|noun|energy from splitting atoms|Nuclear power produces little carbon.|атомная энергия
+peer review|noun|checking research by other experts|Papers are checked through peer review.|рецензирование
+academic journal|noun|a magazine publishing research|She published in an academic journal.|научный журнал
+microscope|noun|an instrument to see very small things|Cells are visible under a microscope.|микроскоп
+observe|verb|to watch carefully|Scientists observed the stars.|наблюдать
+measure|verb|to find the size or amount of something|We measured the temperature every hour.|измерять
+accurate|adjective|correct and exact|Accurate measurements are essential.|точный
+reliable|adjective|able to be trusted|The results are reliable.|надёжный
+prove|verb|to show that something is true|They proved the theory wrong.|доказать
+disprove|verb|to show that something is false|New data disproved the old idea.|опровергнуть
+innovation|noun|a new idea or method|Science thrives on innovation.|инновация
+technological advance|noun|progress in technology|Technological advances drive change.|технологический прогресс
+STEM subjects|noun|science, technology, engineering and maths|More girls are choosing STEM subjects.|предметы STEM
+practical application|noun|real-world use|The research has practical applications.|практическое применение
+benefit mankind|phrase|to help all people|Space research can benefit mankind.|приносить пользу человечеству
+waste of money|phrase|a poor use of money|Some say space travel is a waste of money.|пустая трата денег
+pioneer|noun|the first person to do something|She was a pioneer in computer science.|первопроходец
+universe|noun|everything that exists in space|The universe is still expanding.|вселенная
+gravity|noun|the force that pulls objects to the ground|Gravity keeps the moon in orbit.|гравитация
+sample|noun|a small amount for testing|Blood samples were taken.|образец
+side effect|noun|an unwanted result|The drug had serious side effects.|побочный эффект

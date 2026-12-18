@@ -1,0 +1,52 @@
+cutting-edge|adjective|the most modern and advanced|The lab uses cutting-edge equipment.|передовой
+innovation|noun|a new idea, method or invention|Innovation drives economic growth.|инновация
+breakthrough|noun|an important new discovery|Scientists made a breakthrough in battery design.|прорыв
+obsolete|adjective|no longer used because something newer exists|Many skills become obsolete within a decade.|устаревший
+automation|noun|the use of machines to do work done by people|Automation threatens many routine jobs.|автоматизация
+artificial intelligence|noun|computer systems that can perform tasks needing human intelligence|Artificial intelligence is changing medical diagnosis.|искусственный интеллект
+algorithm|noun|a set of rules a computer follows to solve a problem|Social media algorithms decide what we see.|алгоритм
+data privacy|noun|the protection of personal information|Data privacy laws are getting stricter.|конфиденциальность данных
+cybersecurity|noun|protection of computer systems from attack|Banks invest heavily in cybersecurity.|кибербезопасность
+hacker|noun|a person who gets into computer systems illegally|Hackers stole millions of passwords.|хакер
+digital divide|noun|the gap between people with and without access to technology|The digital divide limits rural students.|цифровое неравенство
+tech-savvy|adjective|good at using modern technology|Younger workers are usually more tech-savvy.|технически подкованный
+user-friendly|adjective|easy to use|The new app is very user-friendly.|удобный в использовании
+device|noun|a machine or tool made for a purpose|Most teenagers own at least one mobile device.|устройство
+gadget|noun|a small, clever piece of equipment|He loves buying the latest gadgets.|гаджет
+screen time|noun|time spent using a screen|Doctors recommend limiting children's screen time.|экранное время
+addictive|adjective|making people want more and hard to stop|Some games are designed to be addictive.|вызывающий зависимость
+connectivity|noun|the ability to connect to the internet or other systems|Rural areas still lack good connectivity.|подключение, связность
+bandwidth|noun|the amount of data a connection can carry|Video calls need high bandwidth.|пропускная способность
+software|noun|programs used by a computer|The company develops accounting software.|программное обеспечение
+hardware|noun|the physical parts of a computer|Old hardware cannot run new games.|аппаратное обеспечение
+upgrade|verb|to improve a machine or system with a newer version|We need to upgrade our servers.|обновить
+virtual reality|noun|a computer-made 3D world that seems real|Virtual reality is used to train pilots.|виртуальная реальность
+online platform|noun|a website or service where people interact|The course runs on an online platform.|онлайн-платформа
+e-commerce|noun|buying and selling online|E-commerce has hurt many small shops.|электронная коммерция
+surveillance|noun|close watching of people, often by cameras|Public surveillance raises privacy concerns.|наблюдение, слежка
+remote working|noun|working from home using technology|Remote working became common after 2020.|удалённая работа
+wearable technology|noun|electronic devices worn on the body|Wearable technology tracks heart rate and sleep.|носимые устройства
+cloud storage|noun|keeping data on internet servers|Cloud storage makes files available anywhere.|облачное хранилище
+encryption|noun|turning data into a code to keep it secret|Messages are protected by encryption.|шифрование
+misinformation|noun|false information spread by mistake or deliberately|Misinformation spreads quickly online.|дезинформация
+dependence on|noun|a need for something in order to function|Our dependence on smartphones is growing.|зависимость от
+revolutionise|verb|to change something completely|The internet revolutionised communication.|произвести революцию
+streamline|verb|to make a process simpler and more efficient|Software can streamline office tasks.|упростить, оптимизировать
+labour-saving|adjective|reducing the amount of work needed|Dishwashers are labour-saving devices.|облегчающий труд
+state-of-the-art|adjective|the most modern available|The hospital has state-of-the-art scanners.|самый современный
+outdated|adjective|old-fashioned and no longer useful|Many schools use outdated computers.|устаревший
+digital literacy|noun|the ability to use digital tools well|Digital literacy should be taught early.|цифровая грамотность
+innovative|adjective|using new methods or ideas|The firm is known for innovative design.|инновационный
+robotics|noun|the science of designing and using robots|Robotics is transforming car factories.|робототехника
+access to information|noun|the ability to find and use information|The internet has widened access to information.|доступ к информации
+interact|verb|to communicate or work together|Children interact less face to face.|взаимодействовать
+social isolation|noun|having little contact with other people|Heavy internet use may lead to social isolation.|социальная изоляция
+breach|noun|an act of breaking a rule or security|A data breach exposed customers' details.|утечка, нарушение
+malfunction|verb|to fail to work properly|The system malfunctioned during the test.|давать сбой
+power outage|noun|a period when there is no electricity|The power outage shut down the network.|отключение электричества
+tech giant|noun|a very large technology company|Tech giants face calls for tighter regulation.|технологический гигант
+regulate|verb|to control by rules|Governments struggle to regulate social media.|регулировать
+intrusive|adjective|affecting people's private lives in an unwelcome way|Some adverts are intrusive.|навязчивый
+convenience|noun|the quality of being easy and saving time|People pay for the convenience of delivery apps.|удобство
+transform|verb|to change completely|Smartphones transformed daily life.|преобразовать
+digital footprint|noun|the record of a person's online activity|Your digital footprint can affect job chances.|цифровой след

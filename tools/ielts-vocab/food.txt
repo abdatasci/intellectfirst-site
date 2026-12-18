@@ -1,0 +1,52 @@
+cuisine|noun|a style of cooking|Italian cuisine is popular everywhere.|кухня
+staple food|noun|a basic food eaten regularly|Rice is a staple food in Asia.|основной продукт питания
+diet|noun|the food a person usually eats|A Mediterranean diet is healthy.|рацион
+fast food|noun|food prepared and served quickly|Fast food is cheap but unhealthy.|фастфуд
+home-cooked|adjective|cooked at home|Home-cooked meals are healthier.|домашний (о еде)
+ready meal|noun|a prepared meal you only need to heat|Ready meals contain lots of salt.|готовое блюдо
+takeaway|noun|food bought to eat elsewhere|We ordered a takeaway.|еда на вынос
+eating habits|noun|the usual way someone eats|Eating habits form in childhood.|пищевые привычки
+nutrition|noun|the process of getting the right food for health|Good nutrition helps children learn.|питание
+nutrient|noun|a substance in food needed for health|Vegetables are full of nutrients.|питательное вещество
+protein|noun|a substance in meat and beans that builds muscle|Eggs are rich in protein.|белок
+carbohydrates|noun|substances in bread and rice that give energy|Pasta is high in carbohydrates.|углеводы
+vitamins|noun|natural substances needed for good health|Fruit is full of vitamins.|витамины
+sugar tax|noun|a tax on sugary drinks|A sugar tax reduced consumption.|налог на сахар
+vegetarian|adjective|not eating meat|More young people are going vegetarian.|вегетарианский
+vegan|adjective|not eating any animal products|Vegan food is now widely available.|веганский
+plant-based|adjective|made from plants|Plant-based meat is growing in popularity.|растительный
+food production|noun|growing and making food|Food production uses a lot of water.|производство продуктов
+agriculture|noun|farming|Agriculture employs a third of the population.|сельское хозяйство
+crop|noun|a plant grown for food|Wheat is the main crop.|сельхозкультура
+harvest|noun|gathering crops|A poor harvest raised prices.|урожай
+food security|noun|having reliable access to enough food|Climate change threatens food security.|продовольственная безопасность
+food waste|noun|food thrown away|Supermarkets produce huge food waste.|пищевые отходы
+locally grown|adjective|grown near where it is sold|Locally grown food has fewer air miles.|местного производства
+food miles|noun|the distance food travels to the consumer|Imported fruit has many food miles.|пищевые мили
+additive|noun|a substance added to food|Many snacks contain artificial additives.|добавка
+preservative|noun|a substance that keeps food fresh longer|Bread contains preservatives.|консервант
+artificial|adjective|not natural|Avoid artificial sweeteners.|искусственный
+fresh produce|noun|fresh fruit and vegetables|The market sells fresh produce.|свежие продукты
+nutritional value|noun|how much good food contains|Crisps have little nutritional value.|пищевая ценность
+portion|noun|an amount of food for one person|Restaurant portions are getting bigger.|порция
+overeat|verb|to eat too much|People overeat when stressed.|переедать
+appetite|noun|the desire to eat|Exercise increases appetite.|аппетит
+mouth-watering|adjective|looking or smelling delicious|The smell was mouth-watering.|аппетитный
+bland|adjective|without much taste|Hospital food is often bland.|пресный
+spicy|adjective|hot with spices|I love spicy food.|острый
+savoury|adjective|salty, not sweet|I prefer savoury snacks.|солёный, несладкий
+dine out|phrasal verb|to eat at a restaurant|We dine out once a week.|ужинать в ресторане
+food labelling|noun|information about food on the packet|Clear food labelling helps shoppers.|маркировка продуктов
+allergy|noun|a bad reaction of the body to something|Nut allergies can be dangerous.|аллергия
+food poisoning|noun|illness from eating bad food|He got food poisoning from chicken.|пищевое отравление
+hygiene standards|noun|rules for cleanliness|Restaurants must meet hygiene standards.|санитарные нормы
+traditional dish|noun|a meal typical of a culture|Plov is a traditional dish.|традиционное блюдо
+recipe|noun|instructions for cooking a dish|This recipe has been in my family for years.|рецепт
+ingredient|noun|one of the foods in a dish|Fresh ingredients make the difference.|ингредиент
+cooking skills|noun|ability to prepare food|Schools should teach cooking skills.|кулинарные навыки
+sugary drinks|noun|drinks with a lot of sugar|Sugary drinks cause tooth decay.|сладкие напитки
+moderation|noun|not too much|Enjoy sweets in moderation.|умеренность
+skip a meal|phrase|to not eat a meal|Try not to skip a meal when you are busy.|пропустить приём пищи
+organic farming|noun|farming without chemicals|Organic farming is better for soil.|органическое земледелие
+global food prices|noun|the cost of food around the world|Global food prices rose this year.|мировые цены на продовольствие
+nutritious meal|noun|a meal that is good for health|Every child deserves a nutritious meal.|полноценное питание
