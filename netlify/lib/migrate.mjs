@@ -519,7 +519,23 @@ async function petTeens20261213() {
   if (lines.length) await W.setJSON('classes', classes);
   return lines.length ? lines : ['no change'];
 }
-const MIGRATIONS = [['flyers-pet-books-2026-12-12', () => flyersPet20261212()], ['pet-teens-b1-2026-12-13', () => petTeens20261213()], ['b1-teen-a-daily-hw-2026-12-09', () => b1TeenADailyHw()], ['b1-all-ef-2026-12-08', () => b1AllEF20261208()], ['b1-teens-ef-2026-12-08', () => b1TeensEF20261208()], ['director-ontime-2026-12-08', () => directorOnTime20261208()], ['b1-teen-b-morning-2026-12-08', () => moveA2TeenB()], ['deduct-2026-11-22', () => addDeductions(DEDUCT_2026_11_22)], ['deduct-2026-11-22b', () => fixDeduction(DEDUCT_FIX_2026_11_22)], ['extra-2026-11-22', () => addExtra(EXTRA_2026_11_22)], ['timetable-2026-11-14', () => applyTimetable(TT_2026_11_14)], ['timetable-2026-11-14-pending', () => applyPending(PENDING_2026_11_14), true], ['private-2026-11-15', () => grantPrivate(PRIVATE_2026_11_15)], ['schedule-2026-11-15', schedule20261115], ['ontime-2026-11-15', onTime20261115], ['teacher-phones-2026-11-15', teacherPhones], ['cover-2026-11-16', cover20261116], ['smm-2026-11-16', smm20261116], ['aitach-record-2026-11-16', () => recordLessons(AITACH_REC)], ['alina-record-2026-11-17', () => recordByTime(ALINA_REC)], ['olya-record-2026-11-17', () => recordByStudent(OLYA_REC, OLYA_FP)], ['fixed-pay-2026-11-17', fixedPay], ['manager-starters-2026-11-22', managerStarters]];
+/* 19 Dec 2026 (director): send the updated brochure (new online prices on page 3) to the SMM and the manager in the bot.
+   Runs once, after the publish that carries it. Someone who has not connected the bot is listed, not messaged. */
+async function brochure20261219() {
+  const { dayWatchers } = await import('./daydigest.mjs'), { getLinks, tgToken } = await import('./bot-core.mjs');
+  if (!tgToken()) return null;   // no bot here (a test version): wait for the live site
+  const links = await getLinks(), out = [];
+  const caption = 'IF Academy · брошюра 2026–27 (обновлена 19.12.2026)\nНовые цены онлайн с местным преподавателем: 8 × 60 мин — 55 000 ₸, 12 × 60 мин или 8 × 90 мин — 80 000 ₸.\n\nBrochure 2026–27, updated 19 Dec 2026: new online prices with a local teacher (page 3).\nintellectfirst.com/brochure';
+  for (const w of await dayWatchers()) {
+    const l = links[w.uid];
+    if (!l || !l.chatId) { out.push(`${w.duty} ${w.uid}: bot not connected`); continue; }
+    const r = await fetch(`https://api.telegram.org/bot${tgToken()}/sendDocument`, { method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ chat_id: l.chatId, document: 'https://intellectfirst.com/media/brochure/IF-Academy-Brochure-2026-27.pdf?v=20261219', caption }) }).then(x => x.json()).catch(e => ({ ok: false, description: e.message }));
+    out.push(`${w.duty} ${w.uid}: ${r.ok ? 'sent' : 'failed (' + (r.description || '') + ')'}`);
+  }
+  return out.length ? out : ['no SMM or manager account found'];
+}
+const MIGRATIONS = [['brochure-to-smm-manager-2026-12-19', () => brochure20261219()], ['flyers-pet-books-2026-12-12', () => flyersPet20261212()], ['pet-teens-b1-2026-12-13', () => petTeens20261213()], ['b1-teen-a-daily-hw-2026-12-09', () => b1TeenADailyHw()], ['b1-all-ef-2026-12-08', () => b1AllEF20261208()], ['b1-teens-ef-2026-12-08', () => b1TeensEF20261208()], ['director-ontime-2026-12-08', () => directorOnTime20261208()], ['b1-teen-b-morning-2026-12-08', () => moveA2TeenB()], ['deduct-2026-11-22', () => addDeductions(DEDUCT_2026_11_22)], ['deduct-2026-11-22b', () => fixDeduction(DEDUCT_FIX_2026_11_22)], ['extra-2026-11-22', () => addExtra(EXTRA_2026_11_22)], ['timetable-2026-11-14', () => applyTimetable(TT_2026_11_14)], ['timetable-2026-11-14-pending', () => applyPending(PENDING_2026_11_14), true], ['private-2026-11-15', () => grantPrivate(PRIVATE_2026_11_15)], ['schedule-2026-11-15', schedule20261115], ['ontime-2026-11-15', onTime20261115], ['teacher-phones-2026-11-15', teacherPhones], ['cover-2026-11-16', cover20261116], ['smm-2026-11-16', smm20261116], ['aitach-record-2026-11-16', () => recordLessons(AITACH_REC)], ['alina-record-2026-11-17', () => recordByTime(ALINA_REC)], ['olya-record-2026-11-17', () => recordByStudent(OLYA_REC, OLYA_FP)], ['fixed-pay-2026-11-17', fixedPay], ['manager-starters-2026-11-22', managerStarters]];
 let running = null;
 /** Run any migration that has not run yet. Safe to call on every request (cached per instance). */
 let checkedAt = 0;
