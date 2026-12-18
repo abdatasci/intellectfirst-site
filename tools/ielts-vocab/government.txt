@@ -1,0 +1,52 @@
+government spending|noun|money spent by the state|Government spending on health has risen.|государственные расходы
+public services|noun|services provided by the state|Taxes pay for public services.|государственные услуги
+allocate|verb|to give money for a purpose|The council allocated funds to parks.|выделять (средства)
+funding|noun|money for a purpose|Schools need more funding.|финансирование
+policy|noun|a plan of action by a government|The new policy reduced unemployment.|политика (курс)
+legislation|noun|laws|The government passed new legislation.|законодательство
+regulation|noun|an official rule|Stricter regulations protect consumers.|регулирование, норма
+ban|verb|to officially forbid|The city banned cars from the centre.|запрещать
+impose|verb|to officially introduce a rule or tax|The state imposed a tax on sugar.|вводить (налог, правило)
+subsidy|noun|money the state pays to reduce costs|Farmers receive subsidies.|субсидия
+subsidise|verb|to pay part of the cost|Public transport should be subsidised.|субсидировать
+welfare|noun|help given to people in need|The welfare system supports the unemployed.|социальное обеспечение
+benefits|noun|money from the state for people in need|He lives on unemployment benefits.|пособия
+the state|noun|the government of a country|The state should provide free healthcare.|государство
+citizen|noun|a member of a country|Citizens have the right to vote.|гражданин
+election|noun|choosing representatives by voting|Elections are held every five years.|выборы
+vote|verb|to choose by marking a paper|Young people should vote.|голосовать
+democracy|noun|government by the people|Free media is vital in a democracy.|демократия
+authorities|noun|people in control|The authorities closed the bridge.|власти
+local council|noun|the government of a town|The local council runs libraries.|местный совет
+priority|noun|something most important|Education should be a priority.|приоритет
+infrastructure|noun|roads, power and water systems|Investment in infrastructure creates jobs.|инфраструктура
+public sector|noun|organisations run by the state|Wages in the public sector are lower.|государственный сектор
+private sector|noun|businesses not owned by the state|The private sector creates most jobs.|частный сектор
+privatise|verb|to sell a state company to private owners|The railways were privatised.|приватизировать
+accountable|adjective|responsible for explaining actions|Politicians must be accountable.|подотчётный
+transparency|noun|openness about decisions|Transparency reduces corruption.|прозрачность
+bureaucracy|noun|complicated official rules|Bureaucracy slows down business.|бюрократия
+intervene|verb|to become involved to change something|The government intervened to stop price rises.|вмешиваться
+initiative|noun|a new plan to solve a problem|A new initiative helps young farmers.|инициатива
+campaign|noun|organised actions to achieve a goal|A campaign against smoking began.|кампания
+raise awareness|phrase|to make people know more|The campaign raised awareness of recycling.|повышать осведомлённость
+volunteering|noun|working without pay to help others|Volunteering builds community spirit.|волонтёрство
+charity|noun|an organisation that helps people in need|She works for a children's charity.|благотворительная организация
+non-profit|adjective|not aiming to make money|Non-profit groups run food banks.|некоммерческий
+civic duty|noun|a responsibility of a citizen|Voting is a civic duty.|гражданский долг
+social responsibility|noun|duty to act for society's benefit|Companies have a social responsibility.|социальная ответственность
+public opinion|noun|what most people think|Public opinion supports the ban.|общественное мнение
+controversial|adjective|causing disagreement|The tax was controversial.|спорный
+enforce|verb|to make people obey a law|Police enforce speed limits.|обеспечивать соблюдение
+compulsory|adjective|required by law|Military service is compulsory in some countries.|обязательный
+long-term|adjective|lasting a long time|We need long-term solutions.|долгосрочный
+short-sighted|adjective|not thinking about the future|Cutting education is short-sighted.|недальновидный
+pressing issue|noun|an urgent problem|Housing is a pressing issue.|насущная проблема
+address|verb|to deal with a problem|The plan addresses youth unemployment.|решать (проблему)
+public money|noun|money from taxes|Public money should not be wasted.|бюджетные деньги
+national defence|noun|protecting a country militarily|National defence takes a large share of the budget.|национальная оборона
+pension system|noun|the way pensions are provided|The pension system needs reform.|пенсионная система
+reform|noun|a change to improve a system|Education reform is long overdue.|реформа
+social security|noun|state payments to people in need|Social security protects the elderly.|социальное обеспечение
+grassroots|adjective|involving ordinary people|Grassroots campaigns changed the law.|низовой, народный
+lobby|verb|to try to influence politicians|Oil companies lobby against green laws.|лоббировать

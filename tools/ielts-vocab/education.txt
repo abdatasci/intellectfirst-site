@@ -1,0 +1,52 @@
+curriculum|noun|the subjects that are taught in a school or college|The national curriculum now includes coding from primary school.|учебная программа
+compulsory|adjective|required by law or a rule|Education is compulsory until the age of sixteen in many countries.|обязательный
+tuition fees|noun|money paid for teaching at a college or university|Rising tuition fees put many young people off university.|плата за обучение
+literacy|noun|the ability to read and write|Adult literacy rates have improved dramatically.|грамотность
+numeracy|noun|basic skill with numbers|Employers complain about weak numeracy among school leavers.|умение считать
+rote learning|noun|learning by repeating facts until you remember them|Rote learning does little to develop critical thinking.|зубрёжка
+critical thinking|noun|the ability to judge information carefully and logically|Universities should train students in critical thinking.|критическое мышление
+vocational|adjective|connected with skills for a particular job|Vocational courses prepare students directly for work.|профессиональный
+academic achievement|noun|success in school or university studies|Parental support strongly affects academic achievement.|академическая успеваемость
+higher education|noun|education at college or university level|Access to higher education has widened in recent decades.|высшее образование
+graduate|verb|to complete a university degree|She graduated with a degree in economics.|окончить вуз
+undergraduate|noun|a university student studying for a first degree|Most undergraduates live away from home.|студент бакалавриата
+postgraduate|adjective|relating to study after a first degree|He is doing a postgraduate course in law.|магистерский, аспирантский
+scholarship|noun|money given to a student to pay for study|She won a scholarship to study abroad.|стипендия (грант)
+drop out|phrasal verb|to leave school or a course before finishing|Students who fall behind are more likely to drop out.|бросить учёбу
+attainment|noun|the level someone reaches in learning|Attainment gaps between rich and poor pupils remain wide.|уровень достижений
+assessment|noun|the process of judging a student's work or ability|Continuous assessment reduces exam stress.|оценивание
+coursework|noun|work done during a course that counts towards the final mark|Coursework allows students to show research skills.|курсовые работы
+extracurricular|adjective|outside the normal school timetable|Extracurricular activities build confidence and teamwork.|внеклассный
+discipline|noun|control of behaviour by rules|Some argue that discipline in schools has declined.|дисциплина
+pedagogy|noun|the methods and theory of teaching|Modern pedagogy puts the learner at the centre.|педагогика
+mixed-ability|adjective|including students of different levels together|Teaching mixed-ability classes is challenging.|разноуровневый
+single-sex school|noun|a school for only boys or only girls|Single-sex schools claim better exam results.|раздельная школа
+boarding school|noun|a school where students live during term|Boarding schools can encourage independence.|школа-интернат
+lifelong learning|noun|continuing to learn throughout life|Lifelong learning is essential in a changing job market.|обучение в течение всей жизни
+distance learning|noun|studying from home with materials sent or online|Distance learning suits people who work full time.|дистанционное обучение
+e-learning|noun|learning through electronic media and the internet|E-learning platforms make courses cheaper.|электронное обучение
+self-discipline|noun|the ability to make yourself work without being told|Online courses demand a high degree of self-discipline.|самодисциплина
+qualification|noun|an official record of a skill or course passed|Formal qualifications still matter to employers.|квалификация, диплом
+enrol|verb|to officially join a course or school|More adults are enrolling on evening classes.|записаться, зачислиться
+syllabus|noun|the topics covered in a particular course|The syllabus was updated to include climate science.|программа курса
+academic pressure|noun|stress caused by the demands of study|Academic pressure is linked to anxiety among teenagers.|учебная нагрузка, давление
+standardised test|noun|a test given in the same way to all students|Standardised tests make comparison between schools easier.|стандартизированный тест
+memorise|verb|to learn something so that you remember it exactly|Students memorise facts but forget them after the exam.|заучивать
+grasp|verb|to understand something fully|Some pupils need more time to grasp abstract ideas.|понять, усвоить
+gifted|adjective|having a natural high ability|Gifted children may become bored in ordinary classes.|одарённый
+underachieve|verb|to do less well than you are able to|Boys tend to underachieve in reading.|учиться ниже своих возможностей
+truancy|noun|staying away from school without permission|Truancy is often a sign of deeper problems.|прогулы
+class size|noun|the number of students in a class|Smaller class sizes allow more individual attention.|наполняемость класса
+state school|noun|a school paid for by the government|Most children attend state schools.|государственная школа
+private education|noun|education paid for by families, not the state|Private education can deepen social inequality.|частное образование
+skill set|noun|the range of skills a person has|Graduates need a broad skill set to succeed.|набор навыков
+hands-on|adjective|involving practical experience|Hands-on experiments make science memorable.|практический
+theoretical|adjective|based on ideas rather than practice|Some courses are too theoretical for the workplace.|теоретический
+intellectual curiosity|noun|a strong wish to learn and understand|Good teachers spark intellectual curiosity.|любознательность
+peer pressure|noun|influence from people of your own age|Peer pressure can affect how hard students work.|давление сверстников
+role model|noun|a person others admire and copy|Teachers act as role models for young people.|пример для подражания
+gap year|noun|a year off between school and university|A gap year can give students valuable life experience.|год перерыва перед вузом
+tertiary|adjective|relating to education after secondary school|Tertiary education is free in some European countries.|высший (о ступени образования)
+equip|verb|to give someone the skills they need|Schools must equip students for a digital economy.|снабдить, подготовить
+foster|verb|to encourage the development of something|Group projects foster cooperation.|развивать, поощрять
+well-rounded|adjective|having a wide range of skills and interests|Schools aim to produce well-rounded individuals.|всесторонне развитый

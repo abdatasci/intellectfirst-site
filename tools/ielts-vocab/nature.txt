@@ -1,0 +1,52 @@
+wildlife conservation|noun|protecting wild animals and their habitats|Wildlife conservation needs public support.|охрана дикой природы
+endangered|adjective|at risk of disappearing|The snow leopard is endangered.|находящийся под угрозой
+species|noun|a group of animals or plants of the same kind|Thousands of species are threatened.|вид
+habitat loss|noun|the destruction of natural homes|Habitat loss is the main threat to wildlife.|утрата среды обитания
+poaching|noun|illegal hunting|Poaching has reduced elephant numbers.|браконьерство
+national park|noun|a protected area of natural beauty|Yellowstone was the first national park.|национальный парк
+nature reserve|noun|an area where wildlife is protected|Birds nest in the nature reserve.|заповедник
+zoo|noun|a place where animals are kept for people to see|Modern zoos breed rare animals.|зоопарк
+captivity|noun|being kept and not free|Animals in captivity may suffer stress.|неволя
+in the wild|phrase|in natural conditions|Pandas are rare in the wild.|в дикой природе
+breeding programme|noun|a plan to help animals reproduce|The breeding programme saved the species.|программа разведения
+animal welfare|noun|the health and treatment of animals|Animal welfare laws protect pets.|благополучие животных
+animal rights|noun|the belief that animals should be protected from harm|Animal rights groups oppose fur farms.|права животных
+cruelty|noun|causing pain deliberately|Cruelty to animals is a crime.|жестокость
+domestic animal|noun|an animal kept at home or on a farm|Dogs are domestic animals.|домашнее животное
+livestock|noun|farm animals|Livestock produce methane.|скот
+predator|noun|an animal that hunts others|Wolves are predators.|хищник
+prey|noun|an animal hunted by others|Mice are prey for owls.|добыча
+food chain|noun|the order in which living things eat each other|Plastic enters the food chain.|пищевая цепь
+migrate|verb|to move with the seasons|Birds migrate south in winter.|мигрировать
+hibernate|verb|to sleep through winter|Bears hibernate in caves.|впадать в спячку
+marine life|noun|animals and plants in the sea|Plastic harms marine life.|морская жизнь
+coral reef|noun|a structure in warm seas made by tiny animals|Coral reefs are dying.|коралловый риф
+rainforest|noun|a thick tropical forest|The Amazon is the largest rainforest.|тропический лес
+wetland|noun|land covered with water such as a marsh|Wetlands absorb floodwater.|водно-болотные угодья
+desert|noun|a dry area with little rain|Deserts are spreading.|пустыня
+vegetation|noun|plants in an area|The land has little vegetation.|растительность
+fertile|adjective|able to produce good crops|The valley has fertile soil.|плодородный
+soil erosion|noun|the loss of the top layer of soil|Trees prevent soil erosion.|эрозия почвы
+natural world|noun|nature, not made by people|Children should explore the natural world.|природный мир
+outdoors|noun|places outside, in nature|I love spending time outdoors.|природа, улица
+scenery|noun|natural features of an area|The scenery was stunning.|пейзаж
+fauna|noun|the animals of a region|The island's fauna is unique.|фауна
+flora|noun|the plants of a region|The park protects local flora.|флора
+ecosystem|noun|living things and their environment|Bees are vital to the ecosystem.|экосистема
+pollinate|verb|to carry pollen between flowers|Bees pollinate crops.|опылять
+invasive species|noun|a species that spreads and harms others|Invasive species push out native animals.|инвазивный вид
+native species|noun|a species naturally found in a place|Native species are protected.|местный вид
+reintroduce|verb|to bring back an animal to an area|Wolves were reintroduced to the park.|реинтродуцировать, вернуть
+protected area|noun|land where nature is protected by law|Hunting is banned in protected areas.|охраняемая территория
+balance of nature|noun|the stable relationship among living things|Overfishing upsets the balance of nature.|природный баланс
+overfishing|noun|catching too many fish|Overfishing has emptied the seas.|перелов рыбы
+hunting|noun|chasing and killing animals|Hunting for sport should be banned.|охота
+ivory|noun|the material from elephant tusks|The ivory trade is illegal.|слоновая кость
+pet ownership|noun|keeping animals as pets|Pet ownership improves mental health.|содержание питомцев
+stray|adjective|without a home|Stray dogs roam the streets.|бездомный (о животном)
+vet|noun|an animal doctor|We took the cat to the vet.|ветеринар
+companionship|noun|the pleasure of company|Pets provide companionship.|общение, компания
+ecological balance|noun|a healthy state of the environment|Removing predators damages ecological balance.|экологический баланс
+fragile|adjective|easily damaged|Arctic ecosystems are fragile.|хрупкий
+thrive|verb|to grow and do well|Wildlife thrives without human interference.|процветать
+die out|phrasal verb|to stop existing|Many species could die out this century.|вымирать

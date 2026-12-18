@@ -241,6 +241,22 @@ export default async (req) => {
   // Drafts kept on the server too (director, 11 Dec 2026: "save students' writing automatically when they accidentally leave
   // the app or page"): one small JSON per person, { [key]: { text, secs, at } } for practice tasks and { mock: {...} } for an
   // open Writing test. The page also keeps them on the device; the newer copy wins when a task is opened again.
+  // IELTS Vocabulary 1000+ (director, 18 Dec 2026): each person's word progress, { [word]: [box 0-5, due day] }, kept on the
+  // server so it follows the student between devices; the page keeps a copy too and the higher box wins on merge
+  if (path === 'vocab' && method === 'GET') return json({ v: (await store().get(`vocab/${uid}`, { type: 'json' })) || {} });
+  if (path === 'vocab' && method === 'POST') {
+    const b = await req.json().catch(() => ({})), inc = b && typeof b.v === 'object' && b.v ? b.v : null;
+    if (!inc) return fail(400, 'v');
+    const all = (await store().get(`vocab/${uid}`, { type: 'json' })) || {};
+    for (const [k, v] of Object.entries(inc).slice(0, 1500)) {
+      if (typeof k !== 'string' || k.length > 60 || !Array.isArray(v)) continue;
+      const box = Math.max(0, Math.min(5, Math.round(+v[0] || 0))), due = Math.max(0, Math.min(99999, Math.round(+v[1] || 0)));
+      if (!all[k] || box >= all[k][0] || b.replace) all[k] = [box, due];
+    }
+    if (Object.keys(all).length > 3000) return fail(400, 'big');
+    await store().setJSON(`vocab/${uid}`, all);
+    return json({ ok: true, n: Object.keys(all).length });
+  }
   if (path === 'drafts' && method === 'GET') return json({ drafts: (await store().get(`drafts/${uid}`, { type: 'json' })) || {} });
   if (path === 'draft' && method === 'POST') {
     const b = await req.json().catch(() => ({}));

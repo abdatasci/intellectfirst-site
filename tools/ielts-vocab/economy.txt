@@ -1,0 +1,52 @@
+economic growth|noun|an increase in a country's wealth|Tourism drives economic growth.|экономический рост
+recession|noun|a period when the economy shrinks|Many firms closed during the recession.|рецессия, спад
+inflation|noun|a general rise in prices|Inflation reduces the value of savings.|инфляция
+standard of living|noun|the level of wealth and comfort people have|The standard of living has improved.|уровень жизни
+income|noun|money received regularly|Household income has fallen.|доход
+disposable income|noun|money left after taxes and bills|Young people have little disposable income.|располагаемый доход
+poverty|noun|the state of being very poor|Millions live in poverty.|бедность
+wealth gap|noun|the difference between rich and poor|The wealth gap is widening.|разрыв в благосостоянии
+inequality|noun|unfair difference between groups|Income inequality causes social tension.|неравенство
+tax|noun|money paid to the government|Higher taxes fund public services.|налог
+taxpayer|noun|a person who pays tax|Taxpayers' money should be spent wisely.|налогоплательщик
+budget|noun|a plan for spending money|We need to stick to a budget.|бюджет
+afford|verb|to have enough money for|Few young people can afford a house.|позволить себе
+expenditure|noun|money spent|Government expenditure on health rose.|расходы
+debt|noun|money owed|Students leave university with large debts.|долг
+loan|noun|money borrowed that must be paid back|He took out a loan to start a business.|кредит, заём
+mortgage|noun|a loan to buy a home|They pay a monthly mortgage.|ипотека
+savings|noun|money kept for the future|She spent her savings on travel.|сбережения
+invest|verb|to put money into something to make a profit|Governments should invest in education.|инвестировать
+investment|noun|money put into something for profit|Foreign investment creates jobs.|инвестиции
+profit|noun|money gained after costs|The company made a large profit.|прибыль
+loss|noun|money lost|The shop made a loss last year.|убыток
+consumerism|noun|the belief that buying goods is good|Consumerism encourages waste.|потребительство
+materialistic|adjective|caring too much about possessions|Advertising makes children materialistic.|материалистичный
+impulse buying|noun|buying things without planning|Online shopping encourages impulse buying.|импульсивные покупки
+bargain|noun|something bought cheaply|The coat was a real bargain.|выгодная покупка
+discount|noun|a reduction in price|Students get a ten percent discount.|скидка
+retail|noun|the sale of goods to the public|Retail jobs are disappearing.|розничная торговля
+cashless society|noun|a society where people pay without cash|Sweden is close to a cashless society.|безналичное общество
+online banking|noun|managing bank accounts on the internet|Online banking is convenient.|онлайн-банкинг
+financial literacy|noun|understanding money and finance|Schools should teach financial literacy.|финансовая грамотность
+cost-effective|adjective|giving good value for the money spent|Solar panels are cost-effective in the long term.|экономически выгодный
+expensive|adjective|costing a lot|Living in the capital is expensive.|дорогой
+overpriced|adjective|costing more than it is worth|Airport food is overpriced.|завышенный в цене
+value for money|phrase|worth what it costs|The course offers good value for money.|соотношение цены и качества
+fast fashion|noun|cheap clothes made quickly and thrown away|Fast fashion harms the environment.|быстрая мода
+brand loyalty|noun|always buying the same brand|Advertising builds brand loyalty.|приверженность бренду
+supply and demand|noun|the amount available and the amount wanted|Prices depend on supply and demand.|спрос и предложение
+market|noun|an area of trade or the people who buy|The market for electric cars is growing.|рынок
+competition|noun|rivalry between businesses|Competition keeps prices low.|конкуренция
+monopoly|noun|complete control of a market by one company|The company has a monopoly on rail travel.|монополия
+export|verb|to sell goods to another country|Kazakhstan exports oil.|экспортировать
+import|verb|to bring goods from another country|We import most of our fruit.|импортировать
+trade|noun|buying and selling between countries|International trade increased.|торговля
+currency|noun|the money used in a country|The local currency fell in value.|валюта
+economic downturn|noun|a period when the economy gets worse|Jobs were lost in the economic downturn.|экономический спад
+prosperity|noun|success and wealth|Education leads to prosperity.|процветание
+financial burden|noun|a heavy cost that is hard to pay|Rent is a financial burden for students.|финансовое бремя
+make ends meet|phrase|to have just enough money to live|Many families struggle to make ends meet.|сводить концы с концами
+well-off|adjective|rich|Well-off families can pay for private tutors.|состоятельный
+low-income|adjective|earning little money|Low-income families need support.|малообеспеченный
+spend money on|phrase|to use money to buy something|Teenagers spend money on clothes.|тратить деньги на

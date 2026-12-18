@@ -1,0 +1,52 @@
+sedentary lifestyle|noun|a way of life with little physical activity|A sedentary lifestyle increases the risk of heart disease.|малоподвижный образ жизни
+obesity|noun|the state of being very overweight|Childhood obesity is rising in many countries.|ожирение
+balanced diet|noun|a diet with the right amounts of different foods|A balanced diet includes fruit and vegetables.|сбалансированное питание
+nutritious|adjective|containing substances good for health|School meals should be nutritious.|питательный
+processed food|noun|food changed by industrial methods|Processed food often contains too much salt.|полуфабрикаты, обработанная еда
+life expectancy|noun|how long a person is expected to live|Life expectancy has risen by ten years.|продолжительность жизни
+chronic|adjective|lasting a long time|Diabetes is a chronic illness.|хронический
+illness|noun|a disease or period of being ill|Stress can lead to illness.|болезнь
+prevention|noun|stopping something bad from happening|Prevention is better than cure.|профилактика
+vaccination|noun|giving a vaccine to protect against disease|Vaccination has wiped out smallpox.|вакцинация
+epidemic|noun|a disease affecting many people at the same time|The flu epidemic closed schools.|эпидемия
+infectious|adjective|able to spread from person to person|Measles is highly infectious.|инфекционный
+immune system|noun|the body's defence against illness|Sleep strengthens the immune system.|иммунная система
+mental health|noun|a person's emotional and psychological well-being|Exercise benefits mental health.|психическое здоровье
+well-being|noun|the state of being healthy and happy|Employers should care about staff well-being.|благополучие
+stress-related|adjective|caused by stress|Stress-related illness is common among managers.|связанный со стрессом
+anxiety|noun|a feeling of worry and nervousness|Exams cause anxiety for many students.|тревожность
+burnout|noun|extreme tiredness from working too hard|Nurses are at high risk of burnout.|выгорание
+healthcare system|noun|the organisation of medical services in a country|The healthcare system is under pressure.|система здравоохранения
+medical treatment|noun|care given by doctors to cure illness|Medical treatment is free in some countries.|лечение
+GP|noun|a general practitioner, a family doctor|You should see your GP if the pain continues.|терапевт, семейный врач
+prescription|noun|a doctor's written order for medicine|Antibiotics are available only on prescription.|рецепт
+side effect|noun|an unwanted effect of a medicine|Drowsiness is a common side effect.|побочный эффект
+recover|verb|to become well again|She recovered quickly after surgery.|выздоравливать
+cardiovascular|adjective|relating to the heart and blood vessels|Running improves cardiovascular fitness.|сердечно-сосудистый
+work out|phrasal verb|to do physical exercise|He works out at the gym three times a week.|тренироваться
+physical activity|noun|movement of the body that uses energy|Adults need 150 minutes of physical activity a week.|физическая активность
+fitness|noun|being physically strong and healthy|Swimming is good for overall fitness.|физическая форма
+junk food|noun|food high in fat, sugar or salt|Advertising junk food to children should be banned.|вредная еда
+calorie intake|noun|the amount of energy eaten in food|Reduce your calorie intake to lose weight.|потребление калорий
+cut down on|phrasal verb|to eat or do less of something|I'm trying to cut down on sugar.|сократить (потребление)
+addiction|noun|being unable to stop taking or doing something|Smoking addiction is hard to break.|зависимость
+harmful|adjective|causing damage|Smoking is harmful to health.|вредный
+preventable|adjective|able to be stopped from happening|Many cancers are preventable.|предотвратимый
+public health|noun|the health of the population as a whole|Clean water is vital for public health.|общественное здоровье
+health awareness|noun|knowledge about how to stay healthy|Campaigns raise health awareness.|осведомлённость о здоровье
+diagnose|verb|to identify an illness|The disease was diagnosed early.|диагностировать
+symptom|noun|a sign of illness|A high fever is a symptom of flu.|симптом
+surgery|noun|medical treatment by cutting the body|He needs knee surgery.|операция
+waiting list|noun|a list of people waiting for treatment|Waiting lists for operations are long.|очередь (на лечение)
+alternative medicine|noun|treatments outside conventional medicine|Some patients try alternative medicine.|альтернативная медицина
+holistic|adjective|treating the whole person, not just symptoms|A holistic approach looks at diet and sleep.|целостный
+hygiene|noun|keeping yourself and places clean|Good hygiene stops infections spreading.|гигиена
+sleep deprivation|noun|not getting enough sleep|Sleep deprivation affects concentration.|недосыпание
+overweight|adjective|heavier than is healthy|Nearly half of adults are overweight.|с лишним весом
+ageing|noun|the process of getting older|Exercise slows the effects of ageing.|старение
+medical research|noun|scientific study to improve medicine|Medical research needs more funding.|медицинские исследования
+cure|noun|a treatment that ends an illness|There is no cure for the common cold.|излечение, лекарство
+access to healthcare|noun|the ability to get medical services|Rural areas have poor access to healthcare.|доступ к медпомощи
+health insurance|noun|insurance that pays for medical treatment|Many workers get health insurance from employers.|медицинская страховка
+boost|verb|to increase or improve|Fresh fruit can boost your energy.|повысить, укрепить
+fit and healthy|phrase|in good physical condition|Cycling keeps me fit and healthy.|в хорошей форме

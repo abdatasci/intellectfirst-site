@@ -1,0 +1,52 @@
+crime rate|noun|the number of crimes in an area|The crime rate has fallen.|уровень преступности
+offender|noun|a person who has committed a crime|Young offenders need support.|правонарушитель
+commit a crime|phrase|to do something illegal|Poverty may push someone to commit a crime.|совершить преступление
+juvenile delinquency|noun|crime committed by young people|Juvenile delinquency is linked to poverty.|подростковая преступность
+petty crime|noun|minor crime such as stealing small things|Petty crime is common in tourist areas.|мелкое преступление
+violent crime|noun|crime involving force against people|Violent crime is rare in this city.|насильственное преступление
+theft|noun|the crime of stealing|Bicycle theft is increasing.|кража
+burglary|noun|entering a building illegally to steal|Burglary rates rise in winter.|кража со взломом
+fraud|noun|cheating someone to get money|Online fraud costs billions.|мошенничество
+cybercrime|noun|crime committed using computers|Cybercrime is hard to trace.|киберпреступность
+vandalism|noun|deliberate damage to property|Vandalism of bus stops costs the city.|вандализм
+law enforcement|noun|police and others who make people obey the law|Law enforcement needs more resources.|правоохранительные органы
+deterrent|noun|something that stops people doing something|Prison is a deterrent to crime.|сдерживающий фактор
+deter|verb|to discourage someone from doing something|Cameras deter thieves.|удерживать, отпугивать
+punishment|noun|a penalty for doing wrong|The punishment should fit the crime.|наказание
+penalty|noun|a punishment for breaking a rule or law|The penalty for speeding is a fine.|штраф, наказание
+fine|noun|money paid as a punishment|He paid a fine for parking illegally.|штраф
+prison sentence|noun|a period of time in prison|She received a two-year prison sentence.|тюремный срок
+imprisonment|noun|being kept in prison|Life imprisonment replaced the death penalty.|лишение свободы
+rehabilitation|noun|helping someone return to normal life|Rehabilitation reduces reoffending.|реабилитация
+reoffend|verb|to commit another crime|Many prisoners reoffend after release.|совершить повторное преступление
+community service|noun|unpaid work as a punishment|He was ordered to do community service.|общественные работы
+capital punishment|noun|punishment by death|Capital punishment is banned in Europe.|смертная казнь
+legislation|noun|laws made by a government|New legislation targets online crime.|законодательство
+legal system|noun|the courts and laws of a country|The legal system is slow.|правовая система
+court|noun|a place where legal cases are decided|The case went to court.|суд
+trial|noun|a legal process to decide if someone is guilty|The trial lasted three weeks.|судебный процесс
+judge|noun|a person who decides cases in court|The judge sentenced him to prison.|судья
+jury|noun|a group of people who decide a verdict|The jury found him guilty.|присяжные
+verdict|noun|the decision in a court case|The verdict was not guilty.|вердикт
+guilty|adjective|having done something wrong|He was found guilty of theft.|виновный
+innocent|adjective|not guilty|She claims she is innocent.|невиновный
+victim|noun|a person harmed by a crime|Victims deserve support.|жертва
+witness|noun|a person who sees a crime|A witness called the police.|свидетель
+evidence|noun|facts that prove something|There was not enough evidence.|доказательство
+arrest|verb|to take someone to the police station|Police arrested two men.|арестовать
+suspect|noun|a person thought to be guilty|The suspect was questioned.|подозреваемый
+police patrol|noun|police officers moving around an area|More police patrols make people feel safe.|патрулирование
+CCTV|noun|cameras that record public places|CCTV helped catch the thief.|камеры видеонаблюдения
+root cause|noun|the basic reason for a problem|Poverty is a root cause of crime.|первопричина
+tackle|verb|to deal with a problem|The government must tackle knife crime.|бороться с
+crack down on|phrasal verb|to deal with something more strictly|Police are cracking down on drink-driving.|принять жёсткие меры против
+lenient|adjective|not strict in punishing|Sentences are too lenient.|мягкий (о наказании)
+harsh|adjective|very severe|Harsh punishments do not always work.|суровый
+law-abiding|adjective|obeying the law|Most citizens are law-abiding.|законопослушный
+illegal|adjective|against the law|Selling alcohol to children is illegal.|незаконный
+obey the law|phrase|to follow the law|Everyone must obey the law.|соблюдать закон
+break the law|phrase|to do something illegal|Teenagers who break the law need guidance.|нарушать закон
+gang|noun|a group of criminals|Gangs control parts of the city.|банда
+anti-social behaviour|noun|behaviour that harms or upsets others|Anti-social behaviour ruins neighbourhoods.|антиобщественное поведение
+corruption|noun|dishonest behaviour by people in power|Corruption damages trust in government.|коррупция
+public safety|noun|the protection of people from danger|Public safety is the police's priority.|общественная безопасность

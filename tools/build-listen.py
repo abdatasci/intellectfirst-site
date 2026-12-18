@@ -18,7 +18,7 @@ import qrcode, qrcode.image.svg
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = sys.argv[1]
 SRC_EF = sys.argv[2] if len(sys.argv) > 2 else None   # MP3s of the English File "IF script" listenings (ef-b1-4b.mp3 …)
-EFBOOK = {'b-ef-a0': 'English File Beginner (A0)', 'b-ef-a1': 'English File Elementary (A1)', 'b-ef-a2': 'English File Pre-intermediate (A2)',
+EFBOOK = {'b-teens-a2': 'English for Teens A2–B1', 'b-teens-b1': 'English for Teens 13–15 (B1–B2)', 'b-teens-b2': 'English for Teens 16–18 (B2–C1)', 'b-yl-starters': 'IF Young Learners: Starters', 'b-yl-movers': 'IF Young Learners: Movers', 'b-yl-flyers': 'IF Young Learners: Flyers', 'b-ef-a0': 'English File Beginner (A0)', 'b-ef-a1': 'English File Elementary (A1)', 'b-ef-a2': 'English File Pre-intermediate (A2)',
           'b-ef-b1': 'English File Intermediate (B1)', 'b-ef-b1p': 'English File Intermediate Plus (B1+)', 'b-ef-b2': 'English File Upper-intermediate (B2)',
           'b-ef-c1': 'English File Advanced (C1)', 'b-ef-c1p': 'English File Advanced Plus (C1+)', 'b-gold-b2': 'Gold Experience (B2)',
           'b-ge-a1': 'IF General English A1', 'b-ge-a2': 'IF General English A2', 'b-ge-b1': 'IF General English B1', 'b-ge-b2': 'IF General English B2', 'b-ge-c1': 'IF General English C1', 'b-ge-c2': 'IF General English C2', 'b-speak-a2b1': 'IF Speak A2–B1', 'b-conv-b2': 'IF Conversation B2'}
