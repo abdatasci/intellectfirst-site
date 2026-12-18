@@ -10,7 +10,7 @@
       self:   { kzt: 4990 },                               // self-study: apps only, no live teacher
       speak4: { kzt: 17900, sessions: 4, minutes: 30 },    // self-study + 4 live speaking sessions
       speak8: { kzt: 32900, sessions: 8, minutes: 30 },
-      one8:   { kzt: 60000, lessons: 8, minutes: 60 },     // 1-to-1, local teacher: the brochure price for lessons in class
+      one8:   { kzt: 55000, lessons: 8, minutes: 60 },     // 1-to-1, local teacher (in class the brochure price is 60 000)
       one12:  { kzt: 80000, lessons: 12, minutes: 60 },    // 3 lessons a week
       one8x90:{ kzt: 80000, lessons: 8, minutes: 90 },     // the same 12 hours
       one8n:  { kzt: 88000, lessons: 8, minutes: 60 }      // 1-to-1, native speaker
