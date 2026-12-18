@@ -104,7 +104,7 @@
     step(0);
     var saved = lsGet('pt:state');
     view.innerHTML = '<section class="hero"><div class="eyebrow">IF Academy · ' + (IELTS ? 'IELTS' : 'all ages') + '</div><h1>' + (IELTS ? 'IELTS placement test' : 'English placement test') + '</h1>' +
-      (IELTS ? '<p class="lead">Find your estimated IELTS band and the right IELTS course. ' : '<p class="lead">Find your level and the right course. ') + 'The test adapts to you: questions get harder when you answer correctly and easier when you don\'t, so everyone finishes in about 35 minutes.</p></section>' +
+      (IELTS ? '<p class="lead">Find your estimated IELTS band and the right IELTS course. ' : '<p class="lead">Find your level and the right course. ') + 'The test adapts to you: questions get harder when you answer correctly and easier when you don\'t, so everyone finishes in about 35–40 minutes.</p></section>' +
       '<div class="ptsections">' + [
         ['Grammar & vocabulary', '24 questions that adapt to your level', '10 min'],
         ['Reading', '2 short texts', '7 min'],
