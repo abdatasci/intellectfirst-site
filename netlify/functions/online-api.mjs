@@ -36,8 +36,14 @@ export const DEFAULT_PLANS = [
     sub_en: 'Everything in self-study, plus 4 × 30 min with a teacher of your choice a month', sub_ru: 'Всё из самостоятельного + 4 × 30 мин с выбранным преподавателем в месяц' },
   { id: 'speak8', kind: 'speak', kzt: 32900, rub: 5290, sessions: 8, en: 'Self-study + 8 speaking sessions', ru: 'Самостоятельно + 8 разговорных сессий',
     sub_en: 'Everything in self-study, plus 8 × 30 min a month — about twice a week', sub_ru: 'Всё из самостоятельного + 8 × 30 мин в месяц — примерно дважды в неделю' },
-  { id: 'one8', kind: 'one', kzt: 52000, rub: 9900, lessons: 8, en: '1-to-1 online, local teacher', ru: 'Индивидуально онлайн, местный преподаватель',
+  // 19 Dec 2026 (director): online with a local teacher is 55 000 ₸ for 8 × 60 min (9 900 ₽ unchanged); 12 × 60 min and
+  // 8 × 90 min (the same 12 hours) are 80 000 ₸ / 13 900 ₽. In class the brochure price for 8 × 60 min stays 60 000 ₸.
+  { id: 'one8', kind: 'one', kzt: 55000, rub: 9900, lessons: 8, mins: 60, en: '1-to-1 online, local teacher', ru: 'Индивидуально онлайн, местный преподаватель',
     sub_en: '8 × 60 min a month on IF Online Classroom, plus all apps', sub_ru: '8 × 60 мин в месяц в IF Online Classroom + все приложения' },
+  { id: 'one12', kind: 'one', kzt: 80000, rub: 13900, lessons: 12, mins: 60, en: '1-to-1 online, local teacher, 3 lessons a week', ru: 'Индивидуально онлайн, местный преподаватель, 3 урока в неделю',
+    sub_en: '12 × 60 min a month on IF Online Classroom, plus all apps', sub_ru: '12 × 60 мин в месяц в IF Online Classroom + все приложения' },
+  { id: 'one8x90', kind: 'one', kzt: 80000, rub: 13900, lessons: 8, mins: 90, en: '1-to-1 online, local teacher, 90-minute lessons', ru: 'Индивидуально онлайн, местный преподаватель, уроки по 90 минут',
+    sub_en: '8 × 90 min a month on IF Online Classroom, plus all apps', sub_ru: '8 × 90 мин в месяц в IF Online Classroom + все приложения' },
   { id: 'one8n', kind: 'one', kzt: 88000, rub: 19900, lessons: 8, en: '1-to-1 online, native speaker', ru: 'Индивидуально онлайн, носитель языка',
     sub_en: '8 × 60 min a month with a native teacher, plus all apps', sub_ru: '8 × 60 мин в месяц с носителем языка + все приложения' }
 ];
@@ -45,9 +51,14 @@ async function settings() {
   const s = (await O().get('settings', { type: 'json' })) || {};
   // 16 Dec 2026: 1-to-1 online with a local teacher went from 36 000 to 52 000 ₸ (director); an old saved price is replaced
   // ruble prices set against Russian online schools (Skyford, Skyeng, Englex): 9 900 ₽ local, 19 900 ₽ native
-  const fix = p => p.id === 'one8' && (+p.kzt === 36000 || +p.rub === 5790) ? { ...p, kzt: 52000, rub: 9900 }
+  // 19 Dec 2026: 55 000 ₸ / 9 900 ₽; the two earlier saved prices are replaced, any other saved price is kept
+  const fix = p => p.id === 'one8' ? { ...p, kzt: [36000, 52000].includes(+p.kzt) ? 55000 : p.kzt, rub: +p.rub === 5790 ? 9900 : p.rub }
     : p.id === 'one8n' && +p.rub === 13900 ? { ...p, rub: 19900 } : p;
-  return { plans: Array.isArray(s.plans) && s.plans.length ? s.plans.map(fix) : DEFAULT_PLANS, kaspiLink: s.kaspiLink || KASPI_PAY, kaspi: s.kaspi || process.env.ONLINE_PAY_KZ || '',
+  // a price list saved in /online/admin/ before a plan existed still gets the new plan, in the order of DEFAULT_PLANS
+  const merged = saved => { const out = saved.map(fix), at = id => DEFAULT_PLANS.findIndex(d => d.id === id);
+    for (const d of DEFAULT_PLANS) if (!out.some(p => p.id === d.id)) out.push(d);
+    return out.map((p, i) => [p, at(p.id) < 0 ? 100 + i : at(p.id)]).sort((x, y) => x[1] - y[1]).map(x => x[0]); };
+  return { plans: Array.isArray(s.plans) && s.plans.length ? merged(s.plans) : DEFAULT_PLANS, kaspiLink: s.kaspiLink || KASPI_PAY, kaspi: s.kaspi || process.env.ONLINE_PAY_KZ || '',
     ru: s.ru || process.env.ONLINE_PAY_RU || '', interviewMins: s.interviewMins || 30 };
 }
 const listOf = async k => (await O().get(k, { type: 'json' })) || [];
