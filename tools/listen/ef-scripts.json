@@ -18678,5 +18678,1434 @@
     "So this isn't really goodbye. It's simply time to turn the page."
    ]
   ]
+ },
+ {
+  "deck": "teens-b1-1-5",
+  "slide": 48,
+  "kind": "listening",
+  "situation": "App Hour: model podcast episode",
+  "listen_for": "Which app can’t the guest live without? What does she advise the caller?",
+  "speakers": {
+   "A": "Host",
+   "B": "Guest",
+   "C": "Caller"
+  },
+  "voices": {
+   "A": "am",
+   "B": "af",
+   "C": "am2"
+  },
+  "lines": [
+   [
+    "A",
+    "Welcome to App Hour! I’m here with Aliya, our app expert."
+   ],
+   [
+    "B",
+    "Hi! Expert is a big word, but I do test a lot of apps."
+   ],
+   [
+    "A",
+    "So which app couldn’t you live without?"
+   ],
+   [
+    "B",
+    "Honestly? My study planner. It’s personalised, so it knows my timetable."
+   ],
+   [
+    "A",
+    "Nice. And how do you choose new apps?"
+   ],
+   [
+    "B",
+    "I read reviews, then register and test it for a week."
+   ],
+   [
+    "A",
+    "Do you ever check your privacy settings?"
+   ],
+   [
+    "B",
+    "Always! Some apps want to take over your whole phone."
+   ],
+   [
+    "C",
+    "Hi, it’s Nurlan. I want to learn guitar but I have no teacher. Ideas?"
+   ],
+   [
+    "B",
+    "If I were you, I'd try a guitar app with video clips. Why don’t you start with ten minutes a day?"
+   ],
+   [
+    "A",
+    "Great tip! That’s all from App Hour — see you next week."
+   ]
+  ]
+ },
+ {
+  "deck": "yl-starters-1",
+  "slide": 11,
+  "kind": "listening",
+  "situation": "Lucy and Tom are at school.",
+  "listen_for": "Listen and choose.",
+  "speakers": {
+   "A": "Lucy",
+   "B": "Tom"
+  },
+  "voices": {
+   "A": "kf",
+   "B": "km"
+  },
+  "lines": [
+   [
+    "A",
+    "Hello! I’m Lucy. What’s your name?"
+   ],
+   [
+    "B",
+    "Hi Lucy! I’m Tom. Look, this is my new bag."
+   ],
+   [
+    "A",
+    "Wow! It’s green. What’s this?"
+   ],
+   [
+    "B",
+    "It’s my pencil. And this is my ruler."
+   ],
+   [
+    "A",
+    "I’ve got a book and three crayons."
+   ]
+  ]
+ },
+ {
+  "deck": "yl-starters-2",
+  "slide": 11,
+  "kind": "listening",
+  "situation": "Tom and Lucy are painting.",
+  "listen_for": "Listen and choose.",
+  "speakers": {
+   "A": "Tom",
+   "B": "Lucy"
+  },
+  "voices": {
+   "A": "km",
+   "B": "kf"
+  },
+  "lines": [
+   [
+    "A",
+    "Look, Lucy! I’ve got a red circle."
+   ],
+   [
+    "B",
+    "Nice! My square is blue."
+   ],
+   [
+    "A",
+    "What’s that? Is it a triangle?"
+   ],
+   [
+    "B",
+    "Yes, it is. It’s a green triangle. And this is a yellow star."
+   ]
+  ]
+ },
+ {
+  "deck": "yl-starters-3",
+  "slide": 11,
+  "kind": "listening",
+  "situation": "Tom shows Lucy a family photo.",
+  "listen_for": "Listen and choose.",
+  "speakers": {
+   "A": "Lucy",
+   "B": "Tom"
+  },
+  "voices": {
+   "A": "kf",
+   "B": "km"
+  },
+  "lines": [
+   [
+    "A",
+    "Who’s this, Tom?"
+   ],
+   [
+    "B",
+    "This is my grandpa. He’s funny!"
+   ],
+   [
+    "A",
+    "And who’s this?"
+   ],
+   [
+    "B",
+    "That’s my sister, Anna. She’s seven. And this is our baby brother."
+   ],
+   [
+    "A",
+    "Oh, he’s small!"
+   ]
+  ]
+ },
+ {
+  "deck": "yl-starters-4",
+  "slide": 11,
+  "kind": "listening",
+  "situation": "Listen to Tom and Lucy.",
+  "listen_for": "Listen and choose.",
+  "speakers": {
+   "A": "Tom",
+   "B": "Lucy"
+  },
+  "voices": {
+   "A": "km",
+   "B": "kf"
+  },
+  "lines": [
+   [
+    "A",
+    "Hello! I’m Tom. I’ve got a cat. Its name is Pickle. It’s orange!"
+   ],
+   [
+    "B",
+    "I haven’t got a cat. I’ve got a fish. It’s very small."
+   ],
+   [
+    "A",
+    "My grandma has got a dog and two ducks."
+   ],
+   [
+    "B",
+    "Look! A bird in the tree!"
+   ]
+  ]
+ },
+ {
+  "deck": "yl-starters-5",
+  "slide": 11,
+  "kind": "listening",
+  "situation": "Lucy tells Tom how to draw a monster.",
+  "listen_for": "Listen and choose.",
+  "speakers": {
+   "A": "Lucy",
+   "B": "Tom"
+  },
+  "voices": {
+   "A": "kf",
+   "B": "km"
+  },
+  "lines": [
+   [
+    "A",
+    "Let’s draw a monster! It’s got a big green head."
+   ],
+   [
+    "B",
+    "OK. How many eyes?"
+   ],
+   [
+    "A",
+    "Three eyes! And a very big mouth."
+   ],
+   [
+    "B",
+    "Has it got a nose?"
+   ],
+   [
+    "A",
+    "No, it hasn’t. But it’s got four long arms!"
+   ]
+  ]
+ },
+ {
+  "deck": "yl-starters-6",
+  "slide": 11,
+  "kind": "listening",
+  "situation": "Tom and Lucy are getting ready for a party.",
+  "listen_for": "Listen and choose.",
+  "speakers": {
+   "A": "Tom",
+   "B": "Lucy"
+  },
+  "voices": {
+   "A": "km",
+   "B": "kf"
+  },
+  "lines": [
+   [
+    "A",
+    "Lucy, what are you wearing to the party?"
+   ],
+   [
+    "B",
+    "I’m wearing my new purple dress and white shoes."
+   ],
+   [
+    "A",
+    "I’m wearing a blue T-shirt and black trousers."
+   ],
+   [
+    "B",
+    "And a hat?"
+   ],
+   [
+    "A",
+    "Yes! A big funny hat!"
+   ]
+  ]
+ },
+ {
+  "deck": "yl-starters-7",
+  "slide": 11,
+  "kind": "listening",
+  "situation": "Listen to Lucy and Tom at lunch.",
+  "listen_for": "Listen and choose.",
+  "speakers": {
+   "A": "Lucy",
+   "B": "Tom"
+  },
+  "voices": {
+   "A": "kf",
+   "B": "km"
+  },
+  "lines": [
+   [
+    "A",
+    "I’m hungry! I’ve got a banana and an apple."
+   ],
+   [
+    "B",
+    "I’ve got bread and an egg. I don’t like carrots!"
+   ],
+   [
+    "A",
+    "Do you like cake?"
+   ],
+   [
+    "B",
+    "Yes, I do! And I love ice cream!"
+   ],
+   [
+    "A",
+    "Can I have some milk, please?"
+   ]
+  ]
+ },
+ {
+  "deck": "yl-starters-8",
+  "slide": 11,
+  "kind": "listening",
+  "situation": "Listen to Lucy in the toy shop.",
+  "listen_for": "Listen and choose.",
+  "speakers": {
+   "A": "Lucy",
+   "B": "Tom"
+  },
+  "voices": {
+   "A": "kf",
+   "B": "km"
+  },
+  "lines": [
+   [
+    "A",
+    "Wow! Look at all the toys!"
+   ],
+   [
+    "B",
+    "I like the robot. It can talk!"
+   ],
+   [
+    "A",
+    "Have you got a kite, Tom?"
+   ],
+   [
+    "B",
+    "No, I haven’t. But I’ve got a train."
+   ],
+   [
+    "A",
+    "I want the brown teddy. It’s so soft!"
+   ]
+  ]
+ },
+ {
+  "deck": "yl-starters-9",
+  "slide": 11,
+  "kind": "listening",
+  "situation": "Tom can’t find his cat.",
+  "listen_for": "Listen and choose.",
+  "speakers": {
+   "A": "Tom",
+   "B": "Mum"
+  },
+  "voices": {
+   "A": "km",
+   "B": "kf"
+  },
+  "lines": [
+   [
+    "A",
+    "Mum! Where’s Pickle?"
+   ],
+   [
+    "B",
+    "Is he on your bed?"
+   ],
+   [
+    "A",
+    "No, he isn’t. Is he under the sofa?"
+   ],
+   [
+    "B",
+    "No… Look! He’s in the bath!"
+   ],
+   [
+    "A",
+    "Pickle! You funny cat!"
+   ]
+  ]
+ },
+ {
+  "deck": "yl-starters-10",
+  "slide": 11,
+  "kind": "listening",
+  "situation": "Lucy’s family visits Grandpa in the village.",
+  "listen_for": "Listen and choose.",
+  "speakers": {
+   "A": "Lucy",
+   "B": "Mum"
+  },
+  "voices": {
+   "A": "kf",
+   "B": "af"
+  },
+  "lines": [
+   [
+    "A",
+    "Mum, how do we go to Grandpa’s house?"
+   ],
+   [
+    "B",
+    "We go by train, and then by bus."
+   ],
+   [
+    "A",
+    "Look! A helicopter in the sky!"
+   ],
+   [
+    "B",
+    "And there’s Grandpa with his green jeep!"
+   ],
+   [
+    "A",
+    "Hello, Grandpa! Can we go in the boat on the lake?"
+   ]
+  ]
+ },
+ {
+  "deck": "yl-starters-11",
+  "slide": 11,
+  "kind": "listening",
+  "situation": "Tom and Lucy are at the lake.",
+  "listen_for": "Listen and choose.",
+  "speakers": {
+   "A": "Tom",
+   "B": "Lucy"
+  },
+  "voices": {
+   "A": "km",
+   "B": "kf"
+  },
+  "lines": [
+   [
+    "A",
+    "It’s sunny today! What can you see, Lucy?"
+   ],
+   [
+    "B",
+    "I can see a frog! It’s on a big flower."
+   ],
+   [
+    "A",
+    "And I can see two ducks in the water."
+   ],
+   [
+    "B",
+    "Look, I’ve got three shells!"
+   ],
+   [
+    "A",
+    "Oh no, a big grey cloud. Let’s go home!"
+   ]
+  ]
+ },
+ {
+  "deck": "yl-starters-12",
+  "slide": 11,
+  "kind": "listening",
+  "situation": "Children at IF Academy show what they can do.",
+  "listen_for": "Listen and choose.",
+  "speakers": {
+   "A": "Tom",
+   "B": "Lucy"
+  },
+  "voices": {
+   "A": "km",
+   "B": "kf"
+  },
+  "lines": [
+   [
+    "A",
+    "Hello! I’m Tom. I can play football and I can run very fast!"
+   ],
+   [
+    "B",
+    "I’m Lucy. I can’t sing, but I can dance!"
+   ],
+   [
+    "A",
+    "Can you draw, Lucy?"
+   ],
+   [
+    "B",
+    "Yes, I can! Look, this is my picture of a horse."
+   ],
+   [
+    "A",
+    "Wow! Well done!"
+   ]
+  ]
+ },
+ {
+  "deck": "yl-movers-1",
+  "slide": 11,
+  "kind": "listening",
+  "situation": "Mia asks Sam about his day.",
+  "listen_for": "Listen and choose.",
+  "speakers": {
+   "A": "Mia",
+   "B": "Sam"
+  },
+  "voices": {
+   "A": "kf",
+   "B": "km"
+  },
+  "lines": [
+   [
+    "A",
+    "Sam, what time do you get up?"
+   ],
+   [
+    "B",
+    "At half past six. Then I have breakfast with my dad."
+   ],
+   [
+    "A",
+    "Do you go to school by bus?"
+   ],
+   [
+    "B",
+    "No, I walk. After school I play football and then I do my homework."
+   ],
+   [
+    "A",
+    "And do you watch TV?"
+   ],
+   [
+    "B",
+    "Only on Saturdays! I go to bed at nine."
+   ]
+  ]
+ },
+ {
+  "deck": "yl-movers-2",
+  "slide": 11,
+  "kind": "listening",
+  "situation": "Mia shows Sam a photo of her class.",
+  "listen_for": "Listen and choose.",
+  "speakers": {
+   "A": "Sam",
+   "B": "Mia"
+  },
+  "voices": {
+   "A": "km",
+   "B": "kf"
+  },
+  "lines": [
+   [
+    "A",
+    "Who’s that man with the beard?"
+   ],
+   [
+    "B",
+    "That’s Mr Smith, our music teacher. He’s very tall."
+   ],
+   [
+    "A",
+    "And the woman with curly hair?"
+   ],
+   [
+    "B",
+    "That’s Miss Amira, our English teacher. She’s got a lovely smile."
+   ],
+   [
+    "A",
+    "Who’s the boy with fair hair?"
+   ],
+   [
+    "B",
+    "That’s my friend Ben."
+   ]
+  ]
+ },
+ {
+  "deck": "yl-movers-3",
+  "slide": 11,
+  "kind": "listening",
+  "situation": "A girl asks Sam the way.",
+  "listen_for": "Listen and choose.",
+  "speakers": {
+   "A": "Girl",
+   "B": "Sam"
+  },
+  "voices": {
+   "A": "kf",
+   "B": "km"
+  },
+  "lines": [
+   [
+    "A",
+    "Excuse me, where’s the cinema, please?"
+   ],
+   [
+    "B",
+    "Go straight on and turn left at the park."
+   ],
+   [
+    "A",
+    "Is it next to the library?"
+   ],
+   [
+    "B",
+    "No, it’s between the café and the supermarket."
+   ],
+   [
+    "A",
+    "Thank you very much!"
+   ]
+  ]
+ },
+ {
+  "deck": "yl-movers-4",
+  "slide": 11,
+  "kind": "listening",
+  "situation": "Sam and Mia are at the zoo with their class.",
+  "listen_for": "Listen and choose.",
+  "speakers": {
+   "A": "Mia",
+   "B": "Sam"
+  },
+  "voices": {
+   "A": "kf",
+   "B": "km"
+  },
+  "lines": [
+   [
+    "A",
+    "Look at the giraffe! It’s taller than the tree!"
+   ],
+   [
+    "B",
+    "I like the monkeys. They’re funnier than the bears."
+   ],
+   [
+    "A",
+    "What’s the elephant doing?"
+   ],
+   [
+    "B",
+    "It’s washing the baby elephant with its long nose!"
+   ],
+   [
+    "A",
+    "Let’s go and see the penguins now. They’re my favourite."
+   ]
+  ]
+ },
+ {
+  "deck": "yl-movers-5",
+  "slide": 11,
+  "kind": "listening",
+  "situation": "Mia listens to the weather on the radio.",
+  "listen_for": "Listen and choose.",
+  "speakers": {
+   "A": "Radio",
+   "B": "Mia",
+   "C": "Dad"
+  },
+  "voices": {
+   "A": "kf",
+   "B": "af",
+   "C": "km"
+  },
+  "lines": [
+   [
+    "A",
+    "Good morning! Here’s the weather for Edinburgh. This morning it’s cloudy and cold."
+   ],
+   [
+    "A",
+    "This afternoon it’s going to be windy, so hold on to your hats!"
+   ],
+   [
+    "B",
+    "Dad, can we go to the park?"
+   ],
+   [
+    "C",
+    "Yes, but put on your coat. And take your kite — it’s windy!"
+   ],
+   [
+    "B",
+    "Look, Dad! The sun is out and there’s a rainbow!"
+   ]
+  ]
+ },
+ {
+  "deck": "yl-movers-6",
+  "slide": 11,
+  "kind": "listening",
+  "situation": "Sam is at the doctor’s with his mum.",
+  "listen_for": "Listen and choose.",
+  "speakers": {
+   "A": "Doctor",
+   "B": "Sam",
+   "C": "Mum"
+  },
+  "voices": {
+   "A": "kf",
+   "B": "km",
+   "C": "af"
+  },
+  "lines": [
+   [
+    "A",
+    "Hello, Sam. What’s the matter?"
+   ],
+   [
+    "B",
+    "I’ve got a headache and I’m very tired."
+   ],
+   [
+    "A",
+    "Have you got a cold? Let me look… Yes, you have."
+   ],
+   [
+    "A",
+    "Drink a lot of water and go to bed early. Don’t go to school tomorrow."
+   ],
+   [
+    "B",
+    "Can I watch TV?"
+   ],
+   [
+    "C",
+    "Only a little!"
+   ]
+  ]
+ },
+ {
+  "deck": "yl-movers-7",
+  "slide": 11,
+  "kind": "listening",
+  "situation": "Mia and Sam talk about the school sports club.",
+  "listen_for": "Listen and choose.",
+  "speakers": {
+   "A": "Mia",
+   "B": "Sam"
+  },
+  "voices": {
+   "A": "kf",
+   "B": "km"
+  },
+  "lines": [
+   [
+    "A",
+    "Sam, how often do you go to the sports club?"
+   ],
+   [
+    "B",
+    "Three times a week. I play basketball on Mondays and hockey on Fridays."
+   ],
+   [
+    "A",
+    "Are you good at hockey?"
+   ],
+   [
+    "B",
+    "Yes, I am! And you?"
+   ],
+   [
+    "A",
+    "I never play hockey. I go climbing on Wednesdays. It’s great!"
+   ]
+  ]
+ },
+ {
+  "deck": "yl-movers-8",
+  "slide": 11,
+  "kind": "listening",
+  "situation": "Sam and Mia talk about their weekend.",
+  "listen_for": "Listen and choose.",
+  "speakers": {
+   "A": "Mia",
+   "B": "Sam"
+  },
+  "voices": {
+   "A": "kf",
+   "B": "km"
+  },
+  "lines": [
+   [
+    "A",
+    "Hi Sam! What did you do at the weekend?"
+   ],
+   [
+    "B",
+    "On Saturday I went fishing with my grandpa. I caught three fish!"
+   ],
+   [
+    "A",
+    "Wow! Did you eat them?"
+   ],
+   [
+    "B",
+    "Yes, we did. Grandma cooked them. What about you?"
+   ],
+   [
+    "A",
+    "I went to my cousin’s party on Saturday, and on Sunday we went to the museum."
+   ]
+  ]
+ },
+ {
+  "deck": "yl-movers-9",
+  "slide": 11,
+  "kind": "listening",
+  "situation": "Mia and her dad order lunch.",
+  "listen_for": "Listen and choose.",
+  "speakers": {
+   "A": "Waiter",
+   "B": "Mia",
+   "C": "Dad"
+  },
+  "voices": {
+   "A": "km",
+   "B": "kf",
+   "C": "am"
+  },
+  "lines": [
+   [
+    "A",
+    "Hello! What would you like?"
+   ],
+   [
+    "B",
+    "I’d like a pizza with cheese and tomato, please."
+   ],
+   [
+    "C",
+    "And I’d like the soup and a salad."
+   ],
+   [
+    "A",
+    "Would you like something to drink?"
+   ],
+   [
+    "B",
+    "Can I have an apple juice, please?"
+   ],
+   [
+    "C",
+    "And a tea for me, please. With lemon."
+   ]
+  ]
+ },
+ {
+  "deck": "yl-movers-10",
+  "slide": 11,
+  "kind": "listening",
+  "situation": "Sam and Mia talk about their families’ jobs.",
+  "listen_for": "Listen and choose.",
+  "speakers": {
+   "A": "Mia",
+   "B": "Sam"
+  },
+  "voices": {
+   "A": "kf",
+   "B": "km"
+  },
+  "lines": [
+   [
+    "A",
+    "What does your dad do, Sam?"
+   ],
+   [
+    "B",
+    "He’s a pilot. He flies to Paris and Rome."
+   ],
+   [
+    "A",
+    "Cool! My mum is a dentist and my uncle is a farmer."
+   ],
+   [
+    "B",
+    "What do you want to be?"
+   ],
+   [
+    "A",
+    "I want to be a doctor. And you?"
+   ],
+   [
+    "B",
+    "A firefighter! They’re so brave."
+   ]
+  ]
+ },
+ {
+  "deck": "yl-movers-11",
+  "slide": 11,
+  "kind": "listening",
+  "situation": "Sam tells Mia about his grandma’s village.",
+  "listen_for": "Listen and choose.",
+  "speakers": {
+   "A": "Mia",
+   "B": "Sam"
+  },
+  "voices": {
+   "A": "kf",
+   "B": "km"
+  },
+  "lines": [
+   [
+    "A",
+    "Is your grandma’s village big?"
+   ],
+   [
+    "B",
+    "No, it’s very small. There isn’t a cinema or a supermarket."
+   ],
+   [
+    "A",
+    "Is there a river?"
+   ],
+   [
+    "B",
+    "Yes, there is, and there’s a big forest. My uncle has got a farm with ten cows."
+   ],
+   [
+    "A",
+    "Are there any sheep?"
+   ],
+   [
+    "B",
+    "Yes, there are lots!"
+   ]
+  ]
+ },
+ {
+  "deck": "yl-movers-12",
+  "slide": 11,
+  "kind": "listening",
+  "situation": "Mia is packing with her mum.",
+  "listen_for": "Listen and choose.",
+  "speakers": {
+   "A": "Mum",
+   "B": "Mia"
+  },
+  "voices": {
+   "A": "kf",
+   "B": "af"
+  },
+  "lines": [
+   [
+    "A",
+    "Mia, is your suitcase ready? We go to the airport at eight."
+   ],
+   [
+    "B",
+    "Nearly! I’ve got my T-shirts, my swimsuit and my sunglasses."
+   ],
+   [
+    "A",
+    "Have you got your camera?"
+   ],
+   [
+    "B",
+    "Yes! I want to take photos of the island and the sea."
+   ],
+   [
+    "A",
+    "Good. I’ve got the tickets and the passports. Let’s go!"
+   ]
+  ]
+ },
+ {
+  "deck": "yl-flyers-1",
+  "slide": 11,
+  "kind": "listening",
+  "situation": "Priya and Ben look at their new school timetable.",
+  "listen_for": "Listen and answer.",
+  "speakers": {
+   "A": "Priya",
+   "B": "Ben"
+  },
+  "voices": {
+   "A": "kf",
+   "B": "km"
+  },
+  "lines": [
+   [
+    "A",
+    "Look, Ben! Our new timetable. On Monday we have maths, English and PE."
+   ],
+   [
+    "B",
+    "Great, I love PE. What do we have on Wednesday?"
+   ],
+   [
+    "A",
+    "Science and history. Then art in the afternoon."
+   ],
+   [
+    "B",
+    "History is boring for me. My favourite subject is science."
+   ],
+   [
+    "A",
+    "I prefer art. On Friday we have music — we’re learning a song for the school concert!"
+   ]
+  ]
+ },
+ {
+  "deck": "yl-flyers-2",
+  "slide": 11,
+  "kind": "listening",
+  "situation": "Ben and Priya do a quiz in class.",
+  "listen_for": "Listen and answer.",
+  "speakers": {
+   "A": "Teacher",
+   "B": "Ben",
+   "C": "Priya"
+  },
+  "voices": {
+   "A": "kf",
+   "B": "km",
+   "C": "af"
+  },
+  "lines": [
+   [
+    "A",
+    "Question one: where do camels live?"
+   ],
+   [
+    "B",
+    "In the desert!"
+   ],
+   [
+    "A",
+    "Correct. Question two: what colour is the flag of Japan?"
+   ],
+   [
+    "C",
+    "Red and white. There’s a big red circle on it."
+   ],
+   [
+    "A",
+    "Very good! Last question: what’s the biggest ocean?"
+   ],
+   [
+    "B",
+    "The Pacific Ocean!"
+   ]
+  ]
+ },
+ {
+  "deck": "yl-flyers-3",
+  "slide": 11,
+  "kind": "listening",
+  "situation": "A visitor talks to Priya’s class.",
+  "listen_for": "Listen and answer.",
+  "speakers": {
+   "A": "Visitor",
+   "B": "Ben",
+   "C": "Priya"
+  },
+  "voices": {
+   "A": "kf",
+   "B": "km",
+   "C": "af"
+  },
+  "lines": [
+   [
+    "A",
+    "Hello! I’m Dana. I’m a scientist. I study plants that grow in the desert."
+   ],
+   [
+    "B",
+    "Is your job difficult?"
+   ],
+   [
+    "A",
+    "Sometimes, but it’s really interesting. What are you going to be, Ben?"
+   ],
+   [
+    "B",
+    "I’m going to be an engineer. I want to build bridges."
+   ],
+   [
+    "C",
+    "And I’m going to be a photographer. I love taking photos of animals."
+   ]
+  ]
+ },
+ {
+  "deck": "yl-flyers-4",
+  "slide": 11,
+  "kind": "listening",
+  "situation": "Ben reads his story to the class.",
+  "listen_for": "Listen and answer.",
+  "speakers": {
+   "A": "Ben"
+  },
+  "voices": {
+   "A": "km"
+  },
+  "lines": [
+   [
+    "A",
+    "One night, there was a terrible storm. The king and queen were sleeping in the castle."
+   ],
+   [
+    "A",
+    "Suddenly, a young girl called Zara saw a light in the mountains."
+   ],
+   [
+    "A",
+    "She went to a cave. A green dragon was sitting on a box of treasure."
+   ],
+   [
+    "A",
+    "The dragon wasn’t angry. It was crying! “I’m lonely,” it said."
+   ],
+   [
+    "A",
+    "So Zara took the dragon home, and they were friends for ever."
+   ]
+  ]
+ },
+ {
+  "deck": "yl-flyers-5",
+  "slide": 11,
+  "kind": "listening",
+  "situation": "Priya talks to an astronaut on a video call.",
+  "listen_for": "Listen and answer.",
+  "speakers": {
+   "A": "Priya",
+   "B": "Astronaut"
+  },
+  "voices": {
+   "A": "kf",
+   "B": "km"
+  },
+  "lines": [
+   [
+    "A",
+    "What was the best thing about space?"
+   ],
+   [
+    "B",
+    "Looking at the Earth from the window. It’s so blue and beautiful!"
+   ],
+   [
+    "A",
+    "Will people live on Mars one day?"
+   ],
+   [
+    "B",
+    "I think they will, in about fifty years. But it will be very cold!"
+   ],
+   [
+    "A",
+    "Will you go to space again?"
+   ],
+   [
+    "B",
+    "Yes, I will. Next year I’m going to the space station again."
+   ]
+  ]
+ },
+ {
+  "deck": "yl-flyers-6",
+  "slide": 11,
+  "kind": "listening",
+  "situation": "Ben goes to see the school nurse.",
+  "listen_for": "Listen and answer.",
+  "speakers": {
+   "A": "Nurse",
+   "B": "Ben"
+  },
+  "voices": {
+   "A": "kf",
+   "B": "km"
+  },
+  "lines": [
+   [
+    "A",
+    "Hello Ben. What’s the matter?"
+   ],
+   [
+    "B",
+    "I fell over in PE. I’ve cut my knee."
+   ],
+   [
+    "A",
+    "Let me see… It’s not bad. I’ll put a plaster on it."
+   ],
+   [
+    "B",
+    "Should I go home?"
+   ],
+   [
+    "A",
+    "No, you shouldn’t. But you shouldn’t play football today. Sit down and have some water."
+   ]
+  ]
+ },
+ {
+  "deck": "yl-flyers-7",
+  "slide": 11,
+  "kind": "listening",
+  "situation": "Priya asks Ben questions for a class survey.",
+  "listen_for": "Listen and answer.",
+  "speakers": {
+   "A": "Priya",
+   "B": "Ben"
+  },
+  "voices": {
+   "A": "kf",
+   "B": "km"
+  },
+  "lines": [
+   [
+    "A",
+    "Ben, have you ever been on a roller coaster?"
+   ],
+   [
+    "B",
+    "Yes, I have. Lots of times! I love them."
+   ],
+   [
+    "A",
+    "Have you ever been horse riding?"
+   ],
+   [
+    "B",
+    "Yes — last summer in my grandpa’s village. But I’ve never been surfing."
+   ],
+   [
+    "A",
+    "Me neither. But I’ve been diving in Turkey. I saw a turtle!"
+   ]
+  ]
+ },
+ {
+  "deck": "yl-flyers-8",
+  "slide": 11,
+  "kind": "listening",
+  "situation": "Ben and Priya bring things for the class museum.",
+  "listen_for": "Listen and answer.",
+  "speakers": {
+   "A": "Ben",
+   "B": "Priya"
+  },
+  "voices": {
+   "A": "km",
+   "B": "kf"
+  },
+  "lines": [
+   [
+    "A",
+    "This is my great-grandpa’s cup. It’s made of metal and it’s very old."
+   ],
+   [
+    "B",
+    "And I’ve got a wooden box from my grandma. Inside there’s a small gold ring."
+   ],
+   [
+    "A",
+    "Wow! What’s this, Priya?"
+   ],
+   [
+    "B",
+    "It’s a toy horse. It’s made of wool. My grandma made it."
+   ],
+   [
+    "A",
+    "It’s beautiful!"
+   ]
+  ]
+ },
+ {
+  "deck": "yl-flyers-9",
+  "slide": 11,
+  "kind": "listening",
+  "situation": "Ben and Priya watch a nature programme.",
+  "listen_for": "Listen and answer.",
+  "speakers": {
+   "A": "Presenter",
+   "B": "Priya",
+   "C": "Ben"
+  },
+  "voices": {
+   "A": "km",
+   "B": "kf",
+   "C": "am"
+  },
+  "lines": [
+   [
+    "A",
+    "Did you know? The blue whale is the biggest animal that has ever lived — bigger than any dinosaur!"
+   ],
+   [
+    "B",
+    "Wow! Is it the heaviest too?"
+   ],
+   [
+    "A",
+    "Yes. And the oldest animals in the world are tortoises. Some live for more than 150 years."
+   ],
+   [
+    "C",
+    "What’s the strongest animal?"
+   ],
+   [
+    "A",
+    "For its size, the ant! It can carry fifty times its own weight."
+   ]
+  ]
+ },
+ {
+  "deck": "yl-flyers-10",
+  "slide": 11,
+  "kind": "listening",
+  "situation": "The school green team makes new rules.",
+  "listen_for": "Listen and answer.",
+  "speakers": {
+   "A": "Priya",
+   "B": "Ben"
+  },
+  "voices": {
+   "A": "kf",
+   "B": "km"
+  },
+  "lines": [
+   [
+    "A",
+    "OK, green team. Rule one: we must recycle all paper and plastic bottles."
+   ],
+   [
+    "B",
+    "Rule two: we mustn’t leave the lights on in empty classrooms."
+   ],
+   [
+    "A",
+    "Good. And rule three: everyone should bring a metal water bottle."
+   ],
+   [
+    "B",
+    "Can we plant some trees next to the school too?"
+   ],
+   [
+    "A",
+    "Great idea! Let’s ask the director."
+   ]
+  ]
+ },
+ {
+  "deck": "yl-flyers-11",
+  "slide": 11,
+  "kind": "listening",
+  "situation": "Ben and Priya want to start a band.",
+  "listen_for": "Listen and answer.",
+  "speakers": {
+   "A": "Ben",
+   "B": "Priya"
+  },
+  "voices": {
+   "A": "km",
+   "B": "kf"
+  },
+  "lines": [
+   [
+    "A",
+    "Let’s start a band for the school concert!"
+   ],
+   [
+    "B",
+    "Good idea. I can play the piano. I’ve played it for four years."
+   ],
+   [
+    "A",
+    "I’m learning the guitar. And my friend Kenji is great at the drums."
+   ],
+   [
+    "B",
+    "Who’s going to sing?"
+   ],
+   [
+    "A",
+    "Not me! I’m terrible at singing. Let’s ask Lina — she loves singing."
+   ]
+  ]
+ },
+ {
+  "deck": "yl-flyers-12",
+  "slide": 11,
+  "kind": "listening",
+  "situation": "Priya and Ben plan the class party.",
+  "listen_for": "Listen and answer.",
+  "speakers": {
+   "A": "Priya",
+   "B": "Ben"
+  },
+  "voices": {
+   "A": "kf",
+   "B": "km"
+  },
+  "lines": [
+   [
+    "A",
+    "The end-of-year party is on the twenty-fifth of May. Shall we have a costume party?"
+   ],
+   [
+    "B",
+    "Yes! I’m going to be an astronaut."
+   ],
+   [
+    "A",
+    "I’m going to make the invitations. Can you buy the decorations?"
+   ],
+   [
+    "B",
+    "OK. And what about food?"
+   ],
+   [
+    "A",
+    "Everyone is going to bring something. But not too many sweets!"
+   ]
+  ]
  }
 ]
