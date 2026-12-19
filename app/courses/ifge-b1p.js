@@ -8286,8 +8286,8 @@ IFX.course({
 "Discuss and decide · What should we do in Friendship Week? Talk about: a “talk to someone new” challenge, write a thank-you note to a friend, a class picnic, team games with other classes, a video call with a school abroad, a kindness wall.",
 "Photo talk · Imagine a photo of two friends walking up a grassy hill on a path. Describe it for one minute: who, where, what is happening, how they feel.",
 "Photo talk · Imagine a photo of a long path leading towards snowy mountains with two walkers far away. Describe it for one minute: who, where, what is happening, how they feel.",
-"Do you think the “liking gap” is true for you?",
-"Is it harder to make friends as you get older? Why?"
+"Do you think friendships made as a teenager last longer? Why?",
+"Is it harder to make friends as you get older?"
 ],
 "lessons": [
 {
@@ -8741,153 +8741,153 @@ IFX.course({
 "title": "11.3 Key words",
 "words": [
 {
-"w": "steep",
-"p": "adjective",
-"d": "(of a hill) rising very quickly",
-"e": "The road up the mountain is very steep.",
-"ru": "крутой"
-},
-{
-"w": "estimate",
-"p": "verb",
-"d": "to guess a number or amount",
-"e": "Can you estimate how long it will take?",
-"ru": "оценивать"
-},
-{
-"w": "rejection",
+"w": "adolescence",
 "p": "noun",
-"d": "when someone does not accept or want you",
-"e": "Fear of rejection stops many people from asking.",
-"ru": "отказ, отвержение"
+"d": "the time when a child is becoming an adult",
+"e": "Adolescence can be an exciting time.",
+"ru": "подростковый возраст"
 },
 {
-"w": "confident",
-"p": "adjective",
-"d": "sure of yourself and your abilities",
-"e": "She’s a confident speaker.",
-"ru": "уверенный"
-},
-{
-"w": "companionship",
+"w": "peer",
 "p": "noun",
-"d": "the good feeling of being with friends",
-"e": "Dogs offer great companionship.",
-"ru": "дружеское общение"
+"d": "a person of the same age or position as you",
+"e": "Teenagers often listen to their peers.",
+"ru": "сверстник"
 },
 {
-"w": "consistent",
-"p": "adjective",
-"d": "always behaving in the same way",
-"e": "Be consistent and practise every day.",
-"ru": "последовательный, постоянный"
-},
-{
-"w": "setback",
+"w": "reward",
 "p": "noun",
-"d": "a problem that stops progress",
-"e": "Losing the match was a small setback.",
-"ru": "неудача"
+"d": "something good you get for doing something",
+"e": "A good mark is a reward for hard work.",
+"ru": "награда"
 },
 {
-"w": "judgement",
+"w": "perspective",
 "p": "noun",
-"d": "deciding that something is good or bad, often too quickly",
-"e": "Listen without judgement.",
-"ru": "осуждение"
+"d": "a way of seeing or thinking about something",
+"e": "Try to see it from my perspective.",
+"ru": "точка зрения"
+},
+{
+"w": "bond",
+"p": "noun",
+"d": "a close connection between people",
+"e": "The trip created a strong bond between them.",
+"ru": "связь, узы"
+},
+{
+"w": "infant",
+"p": "noun",
+"d": "a baby or very young child",
+"e": "Infants sleep for most of the day.",
+"ru": "младенец"
+},
+{
+"w": "unconsciously",
+"p": "adverb",
+"d": "without knowing that you are doing it",
+"e": "I unconsciously touch my hair when I’m nervous.",
+"ru": "бессознательно"
+},
+{
+"w": "in sync",
+"p": "phrase",
+"d": "moving or happening at the same time",
+"e": "The dancers were perfectly in sync.",
+"ru": "синхронно"
 }
 ]
 },
 {
 "id": "11.3w",
 "type": "video",
-"title": "11.3 Video: How some friendships last — and others don’t",
-"yt": "kOVdiDUlNsg",
-"intro": "TED-Ed · Iseult Gillespie · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"title": "11.3 Video: How friendship affects your brain",
+"yt": "YmVpwXH4jhA",
+"intro": "TED-Ed · Shannon Odell · YouTube · 6 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "A hill can look less steep when you are with a good friend.",
-"a": true,
-"why": "Fact: from a 2008 study"
-},
-{
-"t": "tf",
-"q": "People usually think strangers like them more than they really do.",
-"a": false,
-"why": "Myth: they think they are liked less"
-},
-{
-"t": "tf",
-"q": "Long-distance friendships can work.",
+"q": "Teenagers often spend as much time with friends as with their parents.",
 "a": true,
 "why": "Fact"
 },
 {
 "t": "tf",
-"q": "The best way to deal with a problem between friends is to ignore it.",
+"q": "The brain’s reward centre is less active in the teenage years.",
 "a": false,
-"why": "Myth: talking about it works best"
+"why": "Myth: it is more active"
+},
+{
+"t": "tf",
+"q": "Our ability to understand other people is finished by age five.",
+"a": false,
+"why": "Myth: it keeps developing in the teen years"
+},
+{
+"t": "tf",
+"q": "Friends often walk at the same speed without noticing.",
+"a": true,
+"why": "Fact"
 },
 {
 "t": "mc",
-"q": "What did psychologists ask people to do in the 2008 study?",
+"q": "What did the speaker’s friend Priya do after a breakup?",
 "o": [
-"run up a hill",
-"say how steep a hill was",
-"draw a hill"
+"She went on holiday.",
+"She came over and listened.",
+"She sent a long letter."
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What is the “liking gap”?",
+"q": "What do scientists call the big change in teenagers’ social lives?",
 "o": [
-"We think others like us less than they really do.",
-"We like people who look like us.",
-"We like old friends more than new ones."
+"a social reorientation",
+"a friendship test",
+"a brain holiday"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What happened to people who talked to one new person every day for a week?",
+"q": "What does the ventral striatum do?",
 "o": [
-"They felt more afraid.",
-"They felt more confident.",
-"They stopped talking to old friends."
+"It controls movement.",
+"It is the brain’s reward centre.",
+"It stores memories of school."
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "Which two things do psychologists say close friendships need?",
+"q": "What is “Theory of Mind”?",
 "o": [
-"money and time",
-"companionship and closeness",
-"sport and music"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "What helps long-distance friendships work?",
-"o": [
-"meeting every week",
-"staying consistent and trusting",
-"never arguing"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "How should you start a difficult conversation with a friend?",
-"o": [
-"without judgement",
-"with a list of problems",
-"in a group"
+"understanding other people’s thoughts and feelings",
+"remembering lots of facts",
+"thinking very quickly"
 ],
 "a": 0
+},
+{
+"t": "mc",
+"q": "When does Theory of Mind begin?",
+"o": [
+"at about 18 months",
+"at about five years",
+"at about thirteen"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What is “interpersonal synchrony”?",
+"o": [
+"arguing with friends",
+"people’s actions and feelings becoming coordinated",
+"making new friends online"
+],
+"a": 1
 }
 ]
 },
@@ -8895,7 +8895,7 @@ IFX.course({
 "id": "11.3g",
 "type": "grammar",
 "title": "11.3 Grammar: Reported questions and requests",
-"rule": "<p><b>yes/no questions: if / whether:</b> “Are you OK?” → She asked if I was OK., “Do you like it?” → He asked whether I liked it. — <i>no do/does/did; normal word order</i></p><p><b>wh- questions:</b> “Where do you live?” → She asked where I lived., “How steep is it?” → They asked how steep it was. — <i>question word + subject + verb</i></p><p><b>requests and orders:</b> “Please help me.” → He asked me to help him., “Don’t be late.” → She told us not to be late. — <i>ask / tell + person + (not) to + verb</i></p>",
+"rule": "<p><b>yes/no questions: if / whether:</b> “Are you OK?” → She asked if I was OK., “Do you like it?” → He asked whether I liked it. — <i>no do/does/did; normal word order</i></p><p><b>wh- questions:</b> “Where do you live?” → She asked where I lived., “What are you thinking?” → He asked what I was thinking. — <i>question word + subject + verb</i></p><p><b>requests and orders:</b> “Please help me.” → He asked me to help him., “Don’t be late.” → She told us not to be late. — <i>ask / tell + person + (not) to + verb</i></p>",
 "ex": [
 {
 "t": "gap",
@@ -8972,7 +8972,7 @@ IFX.course({
 "o": [
 "participant",
 "satisfied",
-"confident"
+"perspective"
 ],
 "a": 0
 },
@@ -8980,9 +8980,9 @@ IFX.course({
 "t": "mc",
 "q": "Which word or phrase means: “pleased because you have what you wanted”?",
 "o": [
-"judgement",
+"in sync",
 "satisfied",
-"rejection"
+"reward"
 ],
 "a": 1
 },
@@ -8990,7 +8990,7 @@ IFX.course({
 "t": "mc",
 "q": "Which word or phrase means: “being known by many people”?",
 "o": [
-"rejection",
+"reward",
 "well disposed to",
 "fame"
 ],
@@ -9000,7 +9000,7 @@ IFX.course({
 "t": "mc",
 "q": "Which word or phrase means: “the ability to remember things”?",
 "o": [
-"consistent",
+"infant",
 "memory",
 "innit"
 ],
@@ -9011,7 +9011,7 @@ IFX.course({
 "q": "Which word or phrase means: “a word you use when you can’t remember a name (informal)”?",
 "o": [
 "thingy",
-"steep",
+"adolescence",
 "memory"
 ],
 "a": 0
@@ -9048,39 +9048,39 @@ IFX.course({
 },
 {
 "t": "mc",
-"q": "Which word or phrase means: “(of a hill) rising very quickly”?",
+"q": "Which word or phrase means: “the time when a child is becoming an adult”?",
 "o": [
 "innit",
-"steep",
+"adolescence",
 "well disposed to"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "Which word or phrase means: “when someone does not accept or want you”?",
+"q": "Which word or phrase means: “something good you get for doing something”?",
 "o": [
 "make excuses for",
-"rejection",
+"reward",
 "thingy"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "Which word or phrase means: “the good feeling of being with friends”?",
+"q": "Which word or phrase means: “a close connection between people”?",
 "o": [
-"judgement",
-"companionship",
+"in sync",
+"bond",
 "well disposed to"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "Which word or phrase means: “a problem that stops progress”?",
+"q": "Which word or phrase means: “without knowing that you are doing it”?",
 "o": [
-"setback",
+"unconsciously",
 "relationship",
 "memory"
 ],
