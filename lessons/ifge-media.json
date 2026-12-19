@@ -7181,5 +7181,138 @@
 "to use something again"
 ]
 ]
+},
+"ifge-b1-9-1": {
+"article": {
+"url": "https://news-archive.exeter.ac.uk/2020/february/title_778479_en.html",
+"slides": [
+7,
+8,
+9
+],
+"title": "Trial finds benefits to people and wildlife from beavers living wild in English countryside"
+},
+"words": [
+[
+"wildlife",
+"wild animals and plants"
+],
+[
+"extinct",
+"no longer existing anywhere"
+],
+[
+"release",
+"to let an animal go free"
+],
+[
+"dam",
+"a wall that stops water and makes a pool or lake"
+],
+[
+"flood",
+"a lot of water that covers land that is usually dry"
+],
+[
+"pollution",
+"dirty or harmful substances in air, water or soil"
+],
+[
+"trial",
+"a test to see how well something works"
+],
+[
+"benefit",
+"a good result or advantage"
+]
+]
+},
+"ifge-b1-9-2": {
+"podcast": {
+"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-251023",
+"slides": [
+7
+],
+"title": "Did a civilisation exist on Earth before humans?",
+"series": "6 Minute English"
+},
+"words": [
+[
+"civilisation",
+"a developed society with cities, laws and culture"
+],
+[
+"someone’s jaw dropped",
+"someone looked very shocked and surprised"
+],
+[
+"hypothesis",
+"an idea that can be tested to see if it is true"
+],
+[
+"fossil",
+"the remains of an old plant or animal kept in rock"
+],
+[
+"a tiny fraction",
+"a very small part"
+],
+[
+"the blink of an eye",
+"a very short time"
+],
+[
+"consensus",
+"general agreement"
+],
+[
+"trace",
+"a small sign that something existed"
+]
+]
+},
+"ifge-b1-9-3": {
+"video": {
+"yt": "VdZd5zYTKAw",
+"slides": [
+7
+],
+"title": "How the world’s first metro system was built",
+"src": "TED-Ed · YouTube"
+},
+"words": [
+[
+"traffic jam",
+"a long line of vehicles that cannot move"
+],
+[
+"tunnel",
+"a long passage under the ground"
+],
+[
+"dig",
+"to make a hole in the ground"
+],
+[
+"trench",
+"a long, narrow hole in the ground"
+],
+[
+"brick",
+"a block of hard material used to build walls"
+],
+[
+"setback",
+"a problem that stops progress for a time"
+],
+[
+"suburb",
+"an area where people live, outside the centre of a city"
+],
+[
+"passenger",
+"a person who travels in a vehicle but doesn’t drive it"
+]
+]
 }
 }

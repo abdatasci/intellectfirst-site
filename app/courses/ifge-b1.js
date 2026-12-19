@@ -6570,6 +6570,826 @@ IFX.course({
 ]
 }
 ]
+},
+{
+"id": "u9",
+"title": "Then and now",
+"topic": "Lessons 9.1–9.3",
+"talk": [
+"Photo talk · Imagine a photo of a beaver swimming with a stick in its mouth. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a quiet stream running through a green forest. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · How can the town help wildlife? Talk about: clean the river, plant wild flowers in parks, build bird houses, turn off street lights at night, protect old trees, bring back a lost animal.",
+"Do you think the Silurian hypothesis is possible?",
+"What traces will our civilisation leave in a million years?",
+"Photo talk · Imagine a photo of the shape of a very old sea animal pressed into a grey rock. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a huge dinosaur skeleton in a museum hall with visitors. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · What should go in the time capsule? Talk about: a smartphone, a class photo, a newspaper, a letter to the future, a popular toy, a coin and a banknote.",
+"Discuss and decide · How can we improve transport in our town? Talk about: a metro line, more electric buses, free bikes to rent, a tram, wider pavements for walking, park-and-ride car parks.",
+"Photo talk · Imagine a photo of a railway line going into a dark stone tunnel in a green hill. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of railway tracks curving through a dark brick tunnel towards a light. Describe it for one minute: who, where, what is happening, how they feel.",
+"Why do people often say “it will never work” about new ideas?",
+"Should public transport be free?"
+],
+"lessons": [
+{
+"id": "9.1v",
+"type": "vocab",
+"title": "9.1 Key words",
+"words": [
+{
+"w": "wildlife",
+"p": "noun",
+"d": "wild animals and plants",
+"e": "The park is full of wildlife.",
+"ru": "дикая природа"
+},
+{
+"w": "extinct",
+"p": "adjective",
+"d": "no longer existing anywhere",
+"e": "Dinosaurs are extinct.",
+"ru": "вымерший"
+},
+{
+"w": "release",
+"p": "verb",
+"d": "to let an animal go free",
+"e": "The birds were released into the forest.",
+"ru": "выпускать"
+},
+{
+"w": "dam",
+"p": "noun",
+"d": "a wall that stops water and makes a pool or lake",
+"e": "Beavers build dams from sticks and mud.",
+"ru": "плотина"
+},
+{
+"w": "flood",
+"p": "noun",
+"d": "a lot of water that covers land that is usually dry",
+"e": "The flood damaged many houses.",
+"ru": "наводнение"
+},
+{
+"w": "pollution",
+"p": "noun",
+"d": "dirty or harmful substances in air, water or soil",
+"e": "River pollution kills fish.",
+"ru": "загрязнение"
+},
+{
+"w": "trial",
+"p": "noun",
+"d": "a test to see how well something works",
+"e": "The new medicine is in a trial.",
+"ru": "испытание, эксперимент"
+},
+{
+"w": "benefit",
+"p": "noun",
+"d": "a good result or advantage",
+"e": "Exercise has many benefits.",
+"ru": "польза"
+}
+]
+},
+{
+"id": "9.1r",
+"type": "reading",
+"title": "9.1 Reading: The beavers are back",
+"text": "Beavers once lived all over England. But more than 400 years ago, they were hunted until there were none left in the wild. For centuries, English rivers had no beavers at all. Then, in 2015, something new happened on the River Otter in Devon, in the south-west of England.\n\nA five-year trial was started there. It was led by Devon Wildlife Trust, and the beavers were studied by scientists from the University of Exeter, led by Professor Richard Brazier. First, the river’s beavers were caught and checked by vets. Then they were released again with an official licence — the first legal release of wild beavers in England.\n\nThe trial began with two breeding pairs. By 2020, there were at least eight. The beavers built dams, and in October 2019, 28 dams were counted. Above one village, East Budleigh, six dams were built by one beaver family. They slowed down the water and reduced the risk of flooding.\n\nThe beavers helped other wildlife too. The pools behind their dams had 37% more fish than other parts of the river. Frogs, birds and water voles also benefited. The dams even helped to clean the water by holding back soil and other pollution from farms.\n\nNot everything was perfect. At five places, farmland was damaged. But most problems were solved, for example by removing a dam. In a survey, 86% of more than 3,000 people supported the beavers. In 2020, the government decided that the beavers could stay.\n\nWritten by IF Academy from “Trial finds benefits to people and wildlife from beavers living wild in English countryside”, University of Exeter (17 February 2020), about the River Otter Beaver Trial.",
+"ex": [
+{
+"t": "tf",
+"q": "Beavers were hunted until they disappeared from the wild in England.",
+"a": true,
+"why": "Fact: more than 400 years ago"
+},
+{
+"t": "tf",
+"q": "The trial started with ten pairs of beavers.",
+"a": false,
+"why": "Myth: it started with two pairs"
+},
+{
+"t": "tf",
+"q": "Beaver dams can help reduce floods.",
+"a": true,
+"why": "Fact"
+},
+{
+"t": "tf",
+"q": "Beavers caused no problems at all.",
+"a": false,
+"why": "Myth: some farmers had problems"
+},
+{
+"t": "mc",
+"q": "When did the trial start?",
+"o": [
+"2005",
+"2015",
+"2019",
+"2020"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What happened to the beavers before they were released?",
+"o": [
+"They were checked by vets.",
+"They were taken to a zoo.",
+"They were given names.",
+"They were sold."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "How many dams were counted in October 2019?",
+"o": [
+"6",
+"8",
+"28",
+"37"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "How did the dams help the village of East Budleigh?",
+"o": [
+"They reduced the risk of flooding.",
+"They brought tourists.",
+"They gave it electricity.",
+"They made a new lake for swimming."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What did the government decide in 2020?",
+"o": [
+"The beavers had to leave.",
+"The beavers could stay.",
+"The trial would start again.",
+"Beavers would be moved to a zoo."
+],
+"a": 1
+}
+]
+},
+{
+"id": "9.1g",
+"type": "grammar",
+"title": "9.1 Grammar: The past simple passive",
+"rule": "<p><b>was / were + past participle:</b> The last wild beavers were hunted., The trial was started in 2015. — <i>focus on what happened</i></p><p><b>negative and questions:</b> The dam wasn’t removed., When were the beavers released? — <i>wasn’t / weren’t · Was / Were …?</i></p><p><b>by + the doer:</b> The beavers were studied by scientists. — <i>when it’s important who did it</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "The beavers ___ released in 2015.",
+"a": [
+"were"
+]
+},
+{
+"t": "gap",
+"q": "The report was ___ in 2020. (publish)",
+"a": [
+"published"
+]
+},
+{
+"t": "gap",
+"q": "This bridge was built ___ a famous engineer.",
+"a": [
+"by"
+]
+},
+{
+"t": "gap",
+"q": "___ the village flooded last year?",
+"a": [
+"Was"
+]
+},
+{
+"t": "gap",
+"q": "The trees ___ cut down. They are still there.",
+"a": [
+"weren’t"
+]
+},
+{
+"t": "gap",
+"q": "Six dams were ___ by one family of beavers. (build)",
+"a": [
+"built"
+]
+},
+{
+"t": "gap",
+"q": "The photo was ___ by my grandfather. (take)",
+"a": [
+"taken"
+]
+},
+{
+"t": "gap",
+"q": "When ___ this castle built?",
+"a": [
+"was"
+]
+}
+]
+},
+{
+"id": "9.2v",
+"type": "vocab",
+"title": "9.2 Key words",
+"words": [
+{
+"w": "civilisation",
+"p": "noun",
+"d": "a developed society with cities, laws and culture",
+"e": "Ancient Egypt was a great civilisation.",
+"ru": "цивилизация"
+},
+{
+"w": "someone’s jaw dropped",
+"p": "phrase",
+"d": "someone looked very shocked and surprised",
+"e": "When she saw the price, her jaw dropped.",
+"ru": "у кого-то отвисла челюсть"
+},
+{
+"w": "hypothesis",
+"p": "noun",
+"d": "an idea that can be tested to see if it is true",
+"e": "The scientists tested their hypothesis.",
+"ru": "гипотеза"
+},
+{
+"w": "fossil",
+"p": "noun",
+"d": "the remains of an old plant or animal kept in rock",
+"e": "We found a fossil of a shell on the beach.",
+"ru": "окаменелость"
+},
+{
+"w": "a tiny fraction",
+"p": "phrase",
+"d": "a very small part",
+"e": "Only a tiny fraction of the ocean has been explored.",
+"ru": "крошечная доля"
+},
+{
+"w": "the blink of an eye",
+"p": "phrase",
+"d": "a very short time",
+"e": "The holiday was over in the blink of an eye.",
+"ru": "мгновение ока"
+},
+{
+"w": "consensus",
+"p": "noun",
+"d": "general agreement",
+"e": "There is a consensus that exercise is healthy.",
+"ru": "единое мнение, консенсус"
+},
+{
+"w": "trace",
+"p": "noun",
+"d": "a small sign that something existed",
+"e": "The thief left no trace.",
+"ru": "след"
+}
+]
+},
+{
+"id": "9.2l",
+"type": "podcast",
+"title": "9.2 Podcast: Did a civilisation exist on Earth before humans?",
+"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-251023",
+"series": "6 Minute English",
+"intro": "BBC Learning English · 6 Minute English · 23 Oct 2025 · 6 min. Listen once for the main idea, then again for the questions.",
+"ex": [
+{
+"t": "tf",
+"q": "Gavin Schmidt works at NASA.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "The conversation comes from the programme CrowdScience.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "Adam says 10,000 years is a very long time in geology.",
+"a": false,
+"why": "False: it is the blink of an eye"
+},
+{
+"t": "tf",
+"q": "Phil answered the quiz correctly.",
+"a": false,
+"why": "False: he chose 5.5 billion"
+},
+{
+"t": "mc",
+"q": "How old do scientists think the Earth is?",
+"o": [
+"3.5 billion years",
+"4.5 billion years",
+"5.5 billion years"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Why does Phil think there is life on other planets?",
+"o": [
+"There are so many planets.",
+"He has seen a UFO.",
+"Scientists have proved it."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Who is Adam Frank?",
+"o": [
+"an American astrophysicist",
+"a BBC presenter",
+"a dinosaur expert"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Why did Adam’s jaw drop?",
+"o": [
+"Gavin Schmidt asked how he knew there had been no other civilisation.",
+"He saw a fossil.",
+"He won a prize."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What does the Silurian hypothesis say?",
+"o": [
+"An advanced civilisation might have existed long ago and left no trace.",
+"Dinosaurs built cities.",
+"Humans are 4.5 billion years old."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Why might a short civilisation leave few fossils?",
+"o": [
+"Most living things never become fossils.",
+"Fossils were all destroyed by humans.",
+"Fossils only form in water."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What human materials will last a long time in the Earth?",
+"o": [
+"plastic and concrete",
+"paper and wood",
+"food and clothes"
+],
+"a": 0
+}
+]
+},
+{
+"id": "9.2g",
+"type": "grammar",
+"title": "9.2 Grammar: The past perfect",
+"rule": "<p><b>had + past participle:</b> When humans appeared, the dinosaurs had disappeared. — <i>the earlier action</i></p><p><b>past perfect + past simple:</b> I had never thought about it before I heard the podcast., By the time we arrived, the film had started. — <i>when · before · after · by the time</i></p><p><b>negative and questions:</b> They hadn’t found any fossils., Had you heard of it before? — <i>hadn’t · Had …?</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "When we got to the station, the train ___ already left.",
+"a": [
+"had"
+]
+},
+{
+"t": "gap",
+"q": "She had never ___ a fossil before the trip. (see)",
+"a": [
+"seen"
+]
+},
+{
+"t": "gap",
+"q": "By the time the police arrived, the thief had ___. (go)",
+"a": [
+"gone"
+]
+},
+{
+"t": "gap",
+"q": "I was hungry because I ___ eaten breakfast.",
+"a": [
+"hadn’t"
+]
+},
+{
+"t": "gap",
+"q": "___ you ever been abroad before you moved here?",
+"a": [
+"Had"
+]
+},
+{
+"t": "gap",
+"q": "After he had ___ the book, he watched the film. (read)",
+"a": [
+"read"
+]
+},
+{
+"t": "gap",
+"q": "They had ___ married for ten years when they moved. (be)",
+"a": [
+"been"
+]
+},
+{
+"t": "gap",
+"q": "The dinosaurs had disappeared long ___ humans appeared.",
+"a": [
+"before"
+]
+}
+]
+},
+{
+"id": "9.3v",
+"type": "vocab",
+"title": "9.3 Key words",
+"words": [
+{
+"w": "traffic jam",
+"p": "noun",
+"d": "a long line of vehicles that cannot move",
+"e": "We were stuck in a traffic jam for an hour.",
+"ru": "пробка"
+},
+{
+"w": "tunnel",
+"p": "noun",
+"d": "a long passage under the ground",
+"e": "The train went into a long tunnel.",
+"ru": "туннель"
+},
+{
+"w": "dig",
+"p": "verb",
+"d": "to make a hole in the ground",
+"e": "The workers dug a deep hole.",
+"ru": "копать"
+},
+{
+"w": "trench",
+"p": "noun",
+"d": "a long, narrow hole in the ground",
+"e": "They dug a trench for the new pipes.",
+"ru": "траншея, ров"
+},
+{
+"w": "brick",
+"p": "noun",
+"d": "a block of hard material used to build walls",
+"e": "The old station is made of red brick.",
+"ru": "кирпич"
+},
+{
+"w": "setback",
+"p": "noun",
+"d": "a problem that stops progress for a time",
+"e": "Bad weather was a big setback for the builders.",
+"ru": "неудача, задержка"
+},
+{
+"w": "suburb",
+"p": "noun",
+"d": "an area where people live, outside the centre of a city",
+"e": "My aunt lives in a quiet suburb.",
+"ru": "пригород"
+},
+{
+"w": "passenger",
+"p": "noun",
+"d": "a person who travels in a vehicle but doesn’t drive it",
+"e": "The train carries 500 passengers.",
+"ru": "пассажир"
+}
+]
+},
+{
+"id": "9.3w",
+"type": "video",
+"title": "9.3 Video: How the world’s first metro system was built",
+"yt": "VdZd5zYTKAw",
+"intro": "TED-Ed · Christian Wolmar · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ex": [
+{
+"t": "tf",
+"q": "The world’s first underground railway opened in London.",
+"a": true,
+"why": "Fact: in 1863"
+},
+{
+"t": "tf",
+"q": "Everybody thought it was a great idea at first.",
+"a": false,
+"why": "Myth: many people doubted it"
+},
+{
+"t": "tf",
+"q": "The first tunnels were built by digging a trench and covering it.",
+"a": true,
+"why": "Fact: “cut and cover”"
+},
+{
+"t": "tf",
+"q": "Today only a few cities have a metro.",
+"a": false,
+"why": "Myth: more than 160 cities do"
+},
+{
+"t": "mc",
+"q": "Which sentence best summarises the video?",
+"o": [
+"Although many people doubted it, London built the first metro, and cities around the world copied it.",
+"The first metro was a failure.",
+"Metros were first built in New York."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "How many people travelled on the first day, 10 January 1863?",
+"o": [
+"3,000",
+"30,000",
+"300,000"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Why did London need a new kind of transport?",
+"o": [
+"The roads were always full.",
+"There were no roads.",
+"Trains were too expensive."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What delayed the building work for several months?",
+"o": [
+"a storm that flooded the sewers",
+"a war",
+"a lack of bricks"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What did the Greathead Shield allow?",
+"o": [
+"digging deep tunnels far below the street",
+"building bridges",
+"faster trains"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "When did the first deep “tube” line open?",
+"o": [
+"1863",
+"1890",
+"1920"
+],
+"a": 1
+}
+]
+},
+{
+"id": "9.3g",
+"type": "grammar",
+"title": "9.3 Grammar: Contrast: although, even though, however, but",
+"rule": "<p><b>although / even though:</b> Although people doubted it, the railway worked., Even though it was dirty, people loved it. — <i>in the same sentence · even though is stronger</i></p><p><b>but:</b> The work was hard, but they finished it. — <i>joins two parts of one sentence</i></p><p><b>however:</b> Building was slow. However, the line opened in 1863. — <i>starts a new sentence · comma after it</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "___ it was raining, we went for a walk.",
+"a": [
+"Although"
+]
+},
+{
+"t": "gap",
+"q": "The ticket was expensive, ___ the trip was worth it.",
+"a": [
+"but"
+]
+},
+{
+"t": "gap",
+"q": "The station is old. ___, it is very clean.",
+"a": [
+"However"
+]
+},
+{
+"t": "gap",
+"q": "Even ___ she was tired, she finished the race.",
+"a": [
+"though"
+]
+},
+{
+"t": "gap",
+"q": "I like the metro, ___ it is very crowded.",
+"a": [
+"but"
+]
+},
+{
+"t": "gap",
+"q": "___ he lives near the station, he always drives.",
+"a": [
+"Although"
+]
+},
+{
+"t": "gap",
+"q": "The plan was good. ___, it was too expensive.",
+"a": [
+"However"
+]
+},
+{
+"t": "gap",
+"q": "They kept digging even ___ the tunnel flooded.",
+"a": [
+"though"
+]
+}
+]
+},
+{
+"id": "s",
+"type": "speaking",
+"title": "Speaking: photos, discussion and opinions",
+"ex": []
+},
+{
+"id": "c",
+"type": "check",
+"title": "Unit check",
+"ex": [
+{
+"t": "mc",
+"q": "Which word or phrase means: “wild animals and plants”?",
+"o": [
+"consensus",
+"trench",
+"wildlife"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to let an animal go free”?",
+"o": [
+"release",
+"consensus",
+"civilisation"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a lot of water that covers land that is usually dry”?",
+"o": [
+"fossil",
+"flood",
+"tunnel"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a test to see how well something works”?",
+"o": [
+"dig",
+"trial",
+"brick"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a developed society with cities, laws and culture”?",
+"o": [
+"release",
+"civilisation",
+"a tiny fraction"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “an idea that can be tested to see if it is true”?",
+"o": [
+"pollution",
+"hypothesis",
+"flood"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a very small part”?",
+"o": [
+"a tiny fraction",
+"tunnel",
+"brick"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “general agreement”?",
+"o": [
+"hypothesis",
+"consensus",
+"passenger"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a long line of vehicles that cannot move”?",
+"o": [
+"trench",
+"traffic jam",
+"wildlife"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to make a hole in the ground”?",
+"o": [
+"extinct",
+"passenger",
+"dig"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a block of hard material used to build walls”?",
+"o": [
+"suburb",
+"brick",
+"trench"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “an area where people live, outside the centre of a city”?",
+"o": [
+"trace",
+"civilisation",
+"suburb"
+],
+"a": 2
+}
+]
+}
+]
 }
 ]
 });
