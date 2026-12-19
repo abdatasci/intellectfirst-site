@@ -4155,6 +4155,806 @@ IFX.course({
 ]
 }
 ]
+},
+{
+"id": "u6",
+"title": "Arts and culture",
+"topic": "Lessons 6.1–6.3",
+"talk": [
+"Photo talk · Imagine a photo of a man standing alone in a dark gallery, looking at old paintings in gold frames. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a watercolour painting of a flower on a table, with paints, brushes and a real orchid. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · Which art project would help patients most? Talk about: paintings in every room, a garden with sculptures, live music in the waiting area, art classes for patients, virtual-reality gallery visits, photos taken by local people.",
+"Should museums return artefacts to the countries they came from? Why?",
+"Who should decide where very old objects belong?",
+"Photo talk · Imagine a photo of the dinosaur model in the great hall of London’s Natural History Museum, with visitors below. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of an ancient marble statue without a head, in front of a red wall in a museum in Athens. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · Which museum would attract the most visitors? Talk about: a science museum with experiments, a museum of local history, a modern art gallery, a museum of games and toys, a food museum, a museum of music.",
+"Discuss and decide · Who should the new statue celebrate? Talk about: an artist, a scientist, a sports star, a nurse or doctor, a teacher, an ordinary local family.",
+"Photo talk · Imagine a photo of a bright yellow building with arches and colourful paper flags, in Izamal, Mexico. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of an artist painting large pink flowers on a canvas, with a palette full of paint. Describe it for one minute: who, where, what is happening, how they feel.",
+"Why do you think Frida Kahlo is more popular now than when she was alive?",
+"Should artists show their pain in their work, or keep it private?"
+],
+"lessons": [
+{
+"id": "6.1v",
+"type": "vocab",
+"title": "6.1 Key words",
+"words": [
+{
+"w": "luxury",
+"p": "noun",
+"d": "something nice but not necessary",
+"e": "For many families, a holiday abroad is a luxury.",
+"ru": "роскошь"
+},
+{
+"w": "wellbeing",
+"p": "noun",
+"d": "the state of being healthy and happy",
+"e": "Sleep is important for our wellbeing.",
+"ru": "благополучие"
+},
+{
+"w": "review",
+"p": "noun",
+"d": "a study that looks at all the research on a subject",
+"e": "The review looked at 50 earlier studies.",
+"ru": "обзор (исследований)"
+},
+{
+"w": "participant",
+"p": "noun",
+"d": "a person who takes part in something, e.g. a study",
+"e": "Each participant answered ten questions.",
+"ru": "участник"
+},
+{
+"w": "figurative",
+"p": "adjective",
+"d": "(of art) showing people or things as they really look",
+"e": "She prefers figurative paintings to abstract ones.",
+"ru": "фигуративный"
+},
+{
+"w": "abstract",
+"p": "adjective",
+"d": "(of art) using shapes and colours, not real objects",
+"e": "The abstract painting was just red and blue squares.",
+"ru": "абстрактный"
+},
+{
+"w": "under-researched",
+"p": "adjective",
+"d": "not studied enough",
+"e": "Sleep in older people is still under-researched.",
+"ru": "малоизученный"
+},
+{
+"w": "accessible",
+"p": "adjective",
+"d": "easy to reach, use or understand",
+"e": "The museum is free, so it’s accessible to everyone.",
+"ru": "доступный"
+}
+]
+},
+{
+"id": "6.1r",
+"type": "reading",
+"title": "6.1 Reading: A dose of art",
+"text": "Most of us know that painting, drawing or playing music can be good for our mental health. But what about simply looking at art? Until recently, nobody could say for sure. The studies which had been done were scattered and inconsistent, and the few that existed looked at very different situations.\n\nIn 2025, a team of psychologists from the University of Vienna, Trinity College Dublin and Humboldt University of Berlin decided to bring this research together. Their systematic review, which was published in The Journal of Positive Psychology, looked at 38 earlier studies with a total of 6,805 participants.\n\nThe main finding was that viewing art can improve what psychologists call eudaimonic wellbeing: the kind of wellbeing that comes from feeling that your life has meaning and that you are growing as a person. The benefits appeared in many places, from museums and galleries to clinics and hospitals, and even in virtual reality. Figurative and abstract paintings, photography, sculpture and installations all had an effect, and the artworks in the studies ranged from Munch’s The Scream to Van Gogh’s The Starry Night.\n\n“People often think of art as a luxury,” says MacKenzie Trupp, who led the study. Her research suggests that looking at art, whether as a hobby or as part of medical treatment, can genuinely support wellbeing. Her colleague Claire Howlin, who teaches psychology at Trinity College Dublin, points out that making art has been widely studied, while viewing it is under-researched and undervalued, even though art is all around us, in museums, hospitals and homes.\n\nThe authors want health services and governments to treat art as a cheap and accessible resource for mental health. They are not alone: since 2019, the World Health Organization has recommended using creative approaches alongside normal medical care. According to Howlin, art can help people find meaning, build self-esteem and develop a positive sense of who they are.\n\nWritten by IF Academy from Trinity College Dublin news “Viewing art can boost wellbeing by giving meaning to life” (16 April 2025), about M. Trupp and colleagues, The Journal of Positive Psychology (2025).",
+"ex": [
+{
+"t": "tf",
+"q": "You only get the benefits of art if you make it yourself.",
+"a": false,
+"why": "Myth: looking at art can help too"
+},
+{
+"t": "tf",
+"q": "Viewing art can help people feel their life has meaning.",
+"a": true,
+"why": "Fact: the review’s main finding"
+},
+{
+"t": "tf",
+"q": "Art only helps in museums and galleries.",
+"a": false,
+"why": "Myth: in hospitals and virtual reality too"
+},
+{
+"t": "tf",
+"q": "The World Health Organization supports creative approaches in healthcare.",
+"a": true,
+"why": "Fact: since 2019"
+},
+{
+"t": "mc",
+"q": "What was the problem with earlier research on viewing art?",
+"o": [
+"It only looked at famous paintings.",
+"It was scattered and inconsistent.",
+"It was too expensive.",
+"It used too many participants."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How many people took part in the studies in the review altogether?",
+"o": [
+"38",
+"2019",
+"6,805",
+"25,000"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What is eudaimonic wellbeing?",
+"o": [
+"feeling relaxed after a holiday",
+"feeling that your life has meaning and you are growing",
+"being physically fit",
+"having enough money"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What does Claire Howlin say about making art?",
+"o": [
+"It has been widely studied.",
+"It is bad for our health.",
+"It is under-researched.",
+"It should be taught in hospitals."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What do the authors want health services to do?",
+"o": [
+"build more museums",
+"charge less for medicine",
+"use art as a cheap resource for mental health",
+"stop using virtual reality"
+],
+"a": 2
+}
+]
+},
+{
+"id": "6.1g",
+"type": "grammar",
+"title": "6.1 Grammar: Defining and non-defining relative clauses",
+"rule": "<p><b>Defining: which person or thing?:</b> The studies which had been done were scattered., The woman who led the study works in Vienna. — <i>No commas; that is possible</i></p><p><b>Non-defining: extra information:</b> The review, which was published in 2025, looked at 38 studies., MacKenzie Trupp, who led the study, … — <i>Commas; never that</i></p><p><b>whose · where · when:</b> an artist whose work is famous, the gallery where we met, the year when it opened — <i>Possession, place and time</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "The painting ___ I liked most was a small portrait.",
+"a": [
+"which",
+"that"
+]
+},
+{
+"t": "gap",
+"q": "Van Gogh, ___ paintings are now worth millions, sold very few in his lifetime.",
+"a": [
+"whose"
+]
+},
+{
+"t": "gap",
+"q": "This is the café ___ the artists used to meet.",
+"a": [
+"where"
+]
+},
+{
+"t": "gap",
+"q": "The guide ___ showed us around was very funny.",
+"a": [
+"who",
+"that"
+]
+},
+{
+"t": "gap",
+"q": "The museum, ___ opened in 1890, has over a million visitors a year.",
+"a": [
+"which"
+]
+},
+{
+"t": "gap",
+"q": "I’ll never forget the day ___ I saw the sea for the first time.",
+"a": [
+"when",
+"that"
+]
+},
+{
+"t": "gap",
+"q": "My aunt, ___ is a photographer, gave me my first camera.",
+"a": [
+"who"
+]
+},
+{
+"t": "gap",
+"q": "She paints pictures ___ make people smile.",
+"a": [
+"which",
+"that"
+]
+}
+]
+},
+{
+"id": "6.2v",
+"type": "vocab",
+"title": "6.2 Key words",
+"words": [
+{
+"w": "artefact",
+"p": "noun",
+"d": "an old object that is important in history",
+"e": "The museum has artefacts from ancient Egypt.",
+"ru": "артефакт"
+},
+{
+"w": "hunter-gatherers",
+"p": "noun",
+"d": "people who lived by hunting and collecting wild food, not farming",
+"e": "Hunter-gatherers moved with the seasons.",
+"ru": "охотники-собиратели"
+},
+{
+"w": "up the ladder",
+"p": "phrase",
+"d": "towards a higher position or more progress",
+"e": "She moved quickly up the ladder at work.",
+"ru": "вверх по лестнице (успеха)"
+},
+{
+"w": "onwards and upwards",
+"p": "phrase",
+"d": "getting better and better",
+"e": "We won the first match. Onwards and upwards!",
+"ru": "только вперёд и вверх"
+},
+{
+"w": "exhibition",
+"p": "noun",
+"d": "a public show of objects or paintings",
+"e": "The exhibition opens next Friday.",
+"ru": "выставка"
+},
+{
+"w": "interconnected",
+"p": "adjective",
+"d": "connected or related to each other",
+"e": "Climate and food prices are interconnected.",
+"ru": "взаимосвязанный"
+},
+{
+"w": "return",
+"p": "verb",
+"d": "to give or send something back",
+"e": "Please return the books by Monday.",
+"ru": "возвращать"
+},
+{
+"w": "empire",
+"p": "noun",
+"d": "a group of countries ruled by one country or ruler",
+"e": "The Roman Empire lasted for centuries.",
+"ru": "империя"
+}
+]
+},
+{
+"id": "6.2l",
+"type": "podcast",
+"title": "6.2 Podcast: What’s the point of museums?",
+"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2023/ep-230420",
+"series": "6 Minute English",
+"intro": "BBC Learning English · 6 Minute English · 20 Apr 2023 · 6 min. Listen once for the main idea, then again for the questions.",
+"ex": [
+{
+"t": "mc",
+"q": "What was the name of the dinosaur model in the entrance hall of London’s Natural History Museum?",
+"o": [
+"Dippy the Diplodocus",
+"Terry the Pterodactyl",
+"Tyrone the Tyrannosaurus"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What replaced the dinosaur in the museum’s entrance hall in 2017?",
+"o": [
+"a model of a T. rex",
+"a blue whale skeleton",
+"an elephant"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which of these is mentioned as being in the British Museum?",
+"o": [
+"the Rosetta Stone",
+"the Mona Lisa",
+"a Viking ship"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Who is Adam Kuper?",
+"o": [
+"a museum director",
+"an anthropologist who has written a book about museums",
+"a famous painter"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What does Kuper’s book argue about many artefacts?",
+"o": [
+"They are fakes.",
+"They were taken and should be returned.",
+"They should be sold."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "According to one old idea, why should European culture help others “move up”?",
+"o": [
+"because it was thought to be superior",
+"because it was the oldest",
+"because it was the richest"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What kind of exhibitions would Kuper like to see more of?",
+"o": [
+"permanent exhibitions about one country",
+"temporary exhibitions showing how cultures are connected",
+"online exhibitions only"
+],
+"a": 1
+}
+]
+},
+{
+"id": "6.2g",
+"type": "grammar",
+"title": "6.2 Grammar: More relative clauses",
+"rule": "<p><b>preposition at the end (informal):</b> That’s the museum I told you about., the people we worked with — <i>which / that / who often left out</i></p><p><b>preposition + which / whom (formal):</b> the country from which the statue was taken, the man to whom the letter was sent — <i>Never that after a preposition</i></p><p><b>which for a whole idea:</b> The museum is free, which is great for families., He kept the statue, which made many people angry. — <i>Comment on the whole clause</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "The country ___ which the marbles were taken wants them back.",
+"a": [
+"from"
+]
+},
+{
+"t": "gap",
+"q": "Is this the painting you were talking ___?",
+"a": [
+"about"
+]
+},
+{
+"t": "gap",
+"q": "The artist with ___ she studied became famous.",
+"a": [
+"whom"
+]
+},
+{
+"t": "gap",
+"q": "The museum stays open late on Fridays, ___ is useful for people who work.",
+"a": [
+"which"
+]
+},
+{
+"t": "gap",
+"q": "The town in ___ I grew up has a tiny museum.",
+"a": [
+"which"
+]
+},
+{
+"t": "gap",
+"q": "She’s the friend I always go to exhibitions ___.",
+"a": [
+"with"
+]
+},
+{
+"t": "gap",
+"q": "They returned the bronzes, ___ was the right decision.",
+"a": [
+"which"
+]
+},
+{
+"t": "gap",
+"q": "The guide to ___ we spoke knew everything about mummies.",
+"a": [
+"whom"
+]
+}
+]
+},
+{
+"id": "6.3v",
+"type": "vocab",
+"title": "6.3 Key words",
+"words": [
+{
+"w": "injury",
+"p": "noun",
+"d": "harm done to the body, e.g. in an accident",
+"e": "He missed the season because of a knee injury.",
+"ru": "травма"
+},
+{
+"w": "bedridden",
+"p": "adjective",
+"d": "having to stay in bed because of illness or injury",
+"e": "After the operation, she was bedridden for weeks.",
+"ru": "прикованный к постели"
+},
+{
+"w": "easel",
+"p": "noun",
+"d": "a wooden stand that holds a picture while you paint",
+"e": "The artist set up her easel by the river.",
+"ru": "мольберт"
+},
+{
+"w": "self-portrait",
+"p": "noun",
+"d": "a picture an artist makes of himself or herself",
+"e": "Rembrandt painted dozens of self-portraits.",
+"ru": "автопортрет"
+},
+{
+"w": "symbolism",
+"p": "noun",
+"d": "using objects or images to represent ideas",
+"e": "The broken mirror is an example of symbolism.",
+"ru": "символизм"
+},
+{
+"w": "indigenous",
+"p": "adjective",
+"d": "belonging to the people who lived in a place first",
+"e": "They study indigenous languages of the Andes.",
+"ru": "коренной"
+},
+{
+"w": "stormy",
+"p": "adjective",
+"d": "(of a relationship) full of strong emotions and arguments",
+"e": "They had a long but stormy marriage.",
+"ru": "бурный"
+},
+{
+"w": "legacy",
+"p": "noun",
+"d": "something left behind for future generations",
+"e": "Her greatest legacy is the school she started.",
+"ru": "наследие"
+}
+]
+},
+{
+"id": "6.3w",
+"type": "video",
+"title": "6.3 Video: Frida Kahlo: The woman behind the legend",
+"yt": "B9XYtPqWLB4",
+"intro": "TED-Ed · Iseult Gillespie · YouTube · 4 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ex": [
+{
+"t": "tf",
+"q": "Frida Kahlo began painting after a serious accident.",
+"a": true,
+"why": "Fact: in 1925"
+},
+{
+"t": "tf",
+"q": "She was married to another famous painter.",
+"a": true,
+"why": "Fact: Diego Rivera"
+},
+{
+"t": "tf",
+"q": "She painted only landscapes.",
+"a": false,
+"why": "Myth: many self-portraits"
+},
+{
+"t": "tf",
+"q": "She lived to be over 80.",
+"a": false,
+"why": "Myth: she died at 47"
+},
+{
+"t": "mc",
+"q": "What happened in 1925?",
+"o": [
+"Her bus crashed into a streetcar.",
+"She left Mexico for Paris.",
+"She had her first exhibition."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "How was she able to paint while she was recovering?",
+"o": [
+"Her father painted for her.",
+"A special easel was attached to her bed.",
+"She painted with her feet."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What does The Broken Column show?",
+"o": [
+"a famous building in Mexico City",
+"her physical and mental state",
+"her husband at work"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which movement celebrated indigenous Mexican culture?",
+"o": [
+"Mexicanidad",
+"Surrealism",
+"Impressionism"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Why did she use dreamlike images, according to the video?",
+"o": [
+"to show the unconscious mind",
+"to show her own body and experiences",
+"to copy European artists"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What happened to her popularity after her death?",
+"o": [
+"It disappeared.",
+"It grew enormously.",
+"It stayed only in Mexico."
+],
+"a": 1
+}
+]
+},
+{
+"id": "6.3g",
+"type": "grammar",
+"title": "6.3 Grammar: Participle clauses",
+"rule": "<p><b>-ing (active):</b> a woman (who was) wearing Tehuana dress, people (who are) visiting the museum — <i>Someone or something doing the action</i></p><p><b>past participle (passive):</b> a painting (which was) made during her divorce, an easel (which was) attached to her bed — <i>Something that had the action done to it</i></p><p><b>at the start of a sentence:</b> Bedridden for months, she started to paint., Painting herself, she showed her pain. — <i>Common in written stories and articles</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "Most of the paintings ___ (show) in the exhibition are self-portraits.",
+"a": [
+"shown"
+]
+},
+{
+"t": "gap",
+"q": "The woman ___ (stand) next to the easel is the artist.",
+"a": [
+"standing"
+]
+},
+{
+"t": "gap",
+"q": "She painted with brushes ___ (hold) in a special frame.",
+"a": [
+"held"
+]
+},
+{
+"t": "gap",
+"q": "Anyone ___ (want) to see the painting must book a ticket.",
+"a": [
+"wanting"
+]
+},
+{
+"t": "gap",
+"q": "The house ___ (build) by her father is now a museum.",
+"a": [
+"built"
+]
+},
+{
+"t": "gap",
+"q": "Visitors ___ (arrive) after 5 p.m. can enter for free.",
+"a": [
+"arriving"
+]
+},
+{
+"t": "gap",
+"q": "___ (injure) in the crash, she spent months in hospital.",
+"a": [
+"Injured"
+]
+},
+{
+"t": "gap",
+"q": "A letter ___ (write) by Frida was sold last year.",
+"a": [
+"written"
+]
+}
+]
+},
+{
+"id": "s",
+"type": "speaking",
+"title": "Speaking: photos, discussion and opinions",
+"ex": []
+},
+{
+"id": "c",
+"type": "check",
+"title": "Unit check",
+"ex": [
+{
+"t": "mc",
+"q": "Which word or phrase means: “something nice but not necessary”?",
+"o": [
+"luxury",
+"bedridden",
+"up the ladder"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a study that looks at all the research on a subject”?",
+"o": [
+"luxury",
+"review",
+"legacy"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “(of art) showing people or things as they really look”?",
+"o": [
+"participant",
+"hunter-gatherers",
+"figurative"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “not studied enough”?",
+"o": [
+"under-researched",
+"self-portrait",
+"wellbeing"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “an old object that is important in history”?",
+"o": [
+"artefact",
+"exhibition",
+"figurative"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “towards a higher position or more progress”?",
+"o": [
+"accessible",
+"figurative",
+"up the ladder"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a public show of objects or paintings”?",
+"o": [
+"exhibition",
+"bedridden",
+"up the ladder"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to give or send something back”?",
+"o": [
+"return",
+"legacy",
+"hunter-gatherers"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “harm done to the body, e.g. in an accident”?",
+"o": [
+"symbolism",
+"injury",
+"interconnected"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a wooden stand that holds a picture while you paint”?",
+"o": [
+"easel",
+"interconnected",
+"self-portrait"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “using objects or images to represent ideas”?",
+"o": [
+"return",
+"symbolism",
+"participant"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “(of a relationship) full of strong emotions and arguments”?",
+"o": [
+"return",
+"exhibition",
+"stormy"
+],
+"a": 2
+}
+]
+}
+]
 }
 ]
 });

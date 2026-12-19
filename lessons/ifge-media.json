@@ -4005,5 +4005,138 @@
 "happy to give money, time or help"
 ]
 ]
+},
+"ifge-b2-6-1": {
+"article": {
+"url": "https://www.tcd.ie/news_events/articles/2025/viewing-art-can-boost-wellbeing-by-giving-meaning-to-life/",
+"slides": [
+7,
+8,
+9
+],
+"title": "Viewing art can boost wellbeing by giving meaning to life"
+},
+"words": [
+[
+"luxury",
+"something nice but not necessary"
+],
+[
+"wellbeing",
+"the state of being healthy and happy"
+],
+[
+"review",
+"a study that looks at all the research on a subject"
+],
+[
+"participant",
+"a person who takes part in something, e.g. a study"
+],
+[
+"figurative",
+"(of art) showing people or things as they really look"
+],
+[
+"abstract",
+"(of art) using shapes and colours, not real objects"
+],
+[
+"under-researched",
+"not studied enough"
+],
+[
+"accessible",
+"easy to reach, use or understand"
+]
+]
+},
+"ifge-b2-6-2": {
+"podcast": {
+"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2023/ep-230420",
+"slides": [
+7
+],
+"title": "What’s the point of museums?",
+"series": "6 Minute English"
+},
+"words": [
+[
+"artefact",
+"an old object that is important in history"
+],
+[
+"hunter-gatherers",
+"people who lived by hunting and collecting wild food, not farming"
+],
+[
+"up the ladder",
+"towards a higher position or more progress"
+],
+[
+"onwards and upwards",
+"getting better and better"
+],
+[
+"exhibition",
+"a public show of objects or paintings"
+],
+[
+"interconnected",
+"connected or related to each other"
+],
+[
+"return",
+"to give or send something back"
+],
+[
+"empire",
+"a group of countries ruled by one country or ruler"
+]
+]
+},
+"ifge-b2-6-3": {
+"video": {
+"yt": "B9XYtPqWLB4",
+"slides": [
+7
+],
+"title": "Frida Kahlo: The woman behind the legend",
+"src": "TED-Ed · YouTube"
+},
+"words": [
+[
+"injury",
+"harm done to the body, e.g. in an accident"
+],
+[
+"bedridden",
+"having to stay in bed because of illness or injury"
+],
+[
+"easel",
+"a wooden stand that holds a picture while you paint"
+],
+[
+"self-portrait",
+"a picture an artist makes of himself or herself"
+],
+[
+"symbolism",
+"using objects or images to represent ideas"
+],
+[
+"indigenous",
+"belonging to the people who lived in a place first"
+],
+[
+"stormy",
+"(of a relationship) full of strong emotions and arguments"
+],
+[
+"legacy",
+"something left behind for future generations"
+]
+]
 }
 }
