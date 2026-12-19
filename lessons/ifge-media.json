@@ -1,28 +1,14 @@
 {
 "_note": "IF General English C1: media played inside the app (YouTube via youtube-nocookie, BBC 6 Minute English MP3 from downloads.bbc.co.uk) and the key words for the opening flashcards. Built from the lesson decks, 13 Dec 2026.",
 "ifge-c1-1-1": {
-"video": {
-"yt": "FWTNMzK9vG4",
-"slides": [
-9,
-10
-],
-"title": "Why you procrastinate even when it feels bad"
-},
 "article": {
 "url": "https://www.theguardian.com/science/2022/aug/04/procrastination-expert-guide-book-advice-fuschia-sirois",
 "slides": [
-17
+7,
+8,
+9
 ],
 "title": "‘There is hope’: expert writes guide to tackling procrastination"
-},
-"podcast": {
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2023/ep-230216",
-"slides": [
-21
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/200216_6_minute_english_why_do_we_procrastinate_download.mp3",
-"title": "Why do we procrastinate?"
 },
 "words": [
 [
@@ -46,59 +32,60 @@
 "being kind to yourself when you fail"
 ],
 [
-"to perpetuate",
+"perpetuate",
 "to make a bad situation continue"
+],
+[
+"chronic",
+"continuing for a long time or happening again and again"
+],
+[
+"voluntarily",
+"because you choose to, not because you must"
 ]
 ]
 },
 "ifge-c1-1-2": {
-"video": {
-"yt": "CqgmozFr_GM",
-"slides": [
-9,
-10
-],
-"title": "How to stay calm under pressure"
-},
-"article": {
-"url": "https://www.theguardian.com/sport/2020/nov/05/under-pressure-why-athletes-choke",
-"slides": [
-17
-],
-"title": "Under pressure: why athletes choke"
-},
 "podcast": {
 "page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260423",
 "slides": [
-21
+7
 ],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/260423_6_minute_english_why_are_we_all_so_stressed_download.mp3",
-"title": "Why are we all so stressed?"
+"title": "Why are we all so stressed?",
+"series": "6 Minute English"
 },
 "words": [
 [
-"to choke",
-"to fail at the key moment because of nerves"
+"overwhelm",
+"an emotional state in which you feel you cannot cope"
 ],
 [
-"at stake",
-"that can be won or lost"
+"chronic",
+"continuing for a long time"
 ],
 [
-"preoccupied",
-"thinking about one thing so much that you notice little else"
+"burnout",
+"exhaustion caused by working too hard for too long"
 ],
 [
-"to overanalyse",
-"to think about something in too much detail"
+"nerves",
+"feelings of worry before something important"
 ],
 [
-"self-conscious",
-"nervous about what other people think of you"
+"sharpen the mind",
+"to make you think more clearly"
 ],
 [
-"consistent",
-"performing in the same way every time"
+"one-size-fits-all",
+"designed to suit everyone, whether it does or not"
+],
+[
+"to-do list",
+"a list of tasks you need to do"
+],
+[
+"cope",
+"to deal successfully with something difficult"
 ]
 ]
 },
@@ -106,25 +93,10 @@
 "video": {
 "yt": "MMmOLN5zBLY",
 "slides": [
-9,
-10
+7
 ],
-"title": "The benefits of a bilingual brain"
-},
-"article": {
-"url": "https://www.theguardian.com/technology/2011/jun/12/ellen-bialystok-bilingual-brains-more-healthy",
-"slides": [
-16
-],
-"title": "Ellen Bialystok: Bilingual brains are more healthy"
-},
-"podcast": {
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/250410",
-"slides": [
-20
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/250410_6_minute_english_learning_multiple_languages_download.mp3",
-"title": "Learning multiple languages"
+"title": "The benefits of a bilingual brain",
+"src": "TED-Ed · YouTube"
 },
 "words": [
 [
@@ -132,7 +104,7 @@
 "your level of skill in a language"
 ],
 [
-"to acquire",
+"acquire",
 "to learn or gain something gradually"
 ],
 [
@@ -148,8 +120,16 @@
 "the beginning of an illness"
 ],
 [
-"to filter out",
+"filter out",
 "to remove what you do not need"
+],
+[
+"flawed",
+"having a mistake that makes it less useful"
+],
+[
+"dementia",
+"a serious illness that affects memory and thinking"
 ]
 ]
 },
