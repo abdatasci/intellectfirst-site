@@ -3936,8 +3936,19 @@ IFX.course({
 "talk": [
 "Which is cleverer: an octopus or a dog? Why?",
 "Is using tools the best sign of intelligence? What else is?",
+"Part 2 · Imagine a photo of a small boy watching a very big fish through the glass of an aquarium. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 2 · Imagine a photo of a little girl pulling a pug on a lead in the street, but the dog doesn’t want to walk. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 3 · Which animal should our video be about? Talk about: an octopus, a dolphin, a crow, a chimpanzee, an elephant, a honeybee.",
 "Do zoos teach children anything that films can’t?",
-"Should zoos keep only endangered animals?"
+"Should zoos keep only endangered animals?",
+"Part 2 · Imagine a photo of a woman holding out food to a giraffe at a zoo. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 2 · Imagine a photo of tourists in an open safari truck watching an elephant in Africa. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 3 · How can the zoo make its animals happier? Talk about: bigger enclosures, toys and food puzzles, fewer visitors each day, no flash photos, quiet places to hide, sending some animals back to the wild.",
+"Part 2 · Imagine a photo of a diver swimming over a coral reef next to an old anchor. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 2 · Imagine a photo of a boy sitting on the floor and watching fish in a huge aquarium tank. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 3 · Which animal skill should the robot copy? Talk about: an octopus’s soft, bendy arms, a gecko’s sticky feet, a bat’s hearing in the dark, a cheetah’s speed, a bird’s flying, a chameleon’s colour changes.",
+"Is it right to keep very intelligent animals like octopuses in aquariums?",
+"Which do you find more interesting: animals on land or animals in the sea?"
 ],
 "lessons": [
 {
