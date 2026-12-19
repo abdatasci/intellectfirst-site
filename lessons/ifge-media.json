@@ -799,120 +799,91 @@
 ]
 },
 "ifge-c1-7-1": {
-"video": {
-"yt": "0yCJMt9Mx9c",
-"slides": [
-9,
-10
-],
-"title": "How does artificial intelligence learn?"
-},
 "article": {
 "url": "https://www.theguardian.com/technology/2023/jan/13/chatgpt-explainer-what-can-artificial-intelligence-chatbot-do-ai",
 "slides": [
-17
+7,
+8,
+9
 ],
 "title": "ChatGPT: what can the extraordinary artificial intelligence chatbot do?"
 },
-"podcast": {
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2023/ep-230706",
-"slides": [
-21
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/230706_6_minute_english_chatbots_download.mp3",
-"title": "Should we fear chatbots?"
-},
 "words": [
 [
-"to diagnose",
-"to identify an illness or a problem by examining it"
+"chatbot",
+"a computer program that holds conversations with people in writing"
 ],
 [
-"to mimic",
-"to copy the way something looks or behaves"
+"plausible",
+"seeming reasonable or likely to be true"
 ],
 [
-"iterative",
-"repeating a process again and again to improve the result"
+"fine-tune",
+"to make small changes to something so that it works better"
 ],
 [
-"inherently",
-"as a basic and permanent quality"
+"long-winded",
+"using too many words, so that it becomes boring"
 ],
 [
-"intervention",
-"action taken to change what is happening"
+"grasp",
+"an understanding of something"
 ],
 [
-"to tackle",
-"to make a determined effort to deal with a problem"
+"prompt",
+"a question or instruction given to an AI system"
 ],
 [
-"enigmatic",
-"mysterious and hard to understand"
+"fluent",
+"smooth and natural, without mistakes or pauses"
 ],
 [
-"transparent",
-"open and easy to understand, with nothing hidden"
+"mimic",
+"to copy the way someone or something speaks or behaves"
 ]
 ]
 },
 "ifge-c1-7-2": {
-"video": {
-"yt": "QFk3e5PcK7s",
-"slides": [
-9,
-10
-],
-"title": "Can machines read your emotions?"
-},
-"article": {
-"url": "https://www.theguardian.com/technology/2021/apr/04/online-games-ai-emotion-recognition-emojify",
-"slides": [
-17
-],
-"title": "Scientists create online games to show risks of AI emotion recognition"
-},
 "podcast": {
 "page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-250918",
 "slides": [
-21
+7
 ],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/250918_6_minute_english_would_you_like_a_robot_companion_download.mp3",
-"title": "Would you like a robot companion?"
+"title": "Would you like a robot companion?",
+"series": "6 Minute English"
 },
 "words": [
 [
-"to surpass",
-"to do better than someone or something"
+"humanoid",
+"having a shape or features like a human"
 ],
 [
-"unprecedented",
-"never having happened or existed before"
+"companion",
+"a person or animal you spend a lot of time with"
 ],
 [
-"cue",
-"a signal that tells someone what is happening or what to do"
+"sassy",
+"confident, lively and a little bit rude in a funny way"
 ],
 [
-"to manifest",
-"to show itself clearly"
+"taken aback",
+"very surprised or shocked"
 ],
 [
-"physiological",
-"connected with the way the body functions"
+"have a mind of its own",
+"to seem to behave as it wants, not as you want"
 ],
 [
-"nuance",
-"a very small difference in meaning or feeling"
+"a splash of colour",
+"a small bright area that makes something look more cheerful"
 ],
 [
-"intrusion",
-"the act of entering a private place or situation where you are not wanted"
+"expressive",
+"clearly showing feelings"
 ],
 [
-"to exploit",
-"to use someone or something unfairly for your own advantage"
+"care home",
+"a place where older people live and are looked after"
 ]
 ]
 },
@@ -920,58 +891,43 @@
 "video": {
 "yt": "ixIoDYVfKA0",
 "slides": [
-9,
-10
+7
 ],
-"title": "The ethical dilemma of self-driving cars"
-},
-"article": {
-"url": "https://www.theguardian.com/technology/2018/oct/24/who-should-ai-kill-in-a-driverless-car-crash-it-depends-who-you-ask",
-"slides": [
-17
-],
-"title": "Who should AI kill in a driverless car crash? It depends who you ask"
-},
-"podcast": {
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260820",
-"slides": [
-21
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/260820_6_minute_english_sharing_the_road_with_driverless_cars_download.mp3",
-"title": "Sharing the road with driverless cars"
+"title": "The ethical dilemma of self-driving cars",
+"src": "TED-Ed · YouTube"
 },
 "words": [
 [
-"to swerve",
+"dilemma",
+"a situation in which you must choose between two difficult options"
+],
+[
+"swerve",
 "to change direction suddenly, especially to avoid hitting something"
 ],
 [
-"premeditated",
-"planned in advance"
+"deliberate",
+"done on purpose, after thinking"
+],
+[
+"minimise",
+"to make something as small as possible"
+],
+[
+"fatality",
+"a death caused by an accident or violence"
 ],
 [
 "congestion",
-"the state of being too full of traffic"
+"a situation in which there is too much traffic"
 ],
 [
-"murky",
-"not clear; morally doubtful"
+"penalise",
+"to treat someone unfairly or punish them"
 ],
 [
-"to penalise",
-"to punish someone or put them at a disadvantage"
-],
-[
-"malice",
-"a wish to harm other people"
-],
-[
-"to prioritise",
-"to treat one thing as more important than others"
-],
-[
-"dilemma",
-"a situation in which a difficult choice has to be made"
+"thought experiment",
+"an imagined situation used to test an idea"
 ]
 ]
 },

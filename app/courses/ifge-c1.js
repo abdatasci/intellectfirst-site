@@ -4930,6 +4930,826 @@ IFX.course({
 ]
 }
 ]
+},
+{
+"id": "u7",
+"title": "Thinking machines",
+"topic": "Lessons 7.1–7.3",
+"talk": [
+"Photo talk · Imagine a photo of a close-up of hands typing on a laptop at a wooden table. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a black-and-white photo of an older person working on a laptop in a room full of books. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · How should students use AI chatbots? Talk about: ban chatbots in all exams, allow them for brainstorming only, students must show their prompts, teach a course on checking AI answers, oral exams instead of essays, teachers use AI to mark homework.",
+"Is a robot companion better than no companion at all?",
+"Why do you think Abi was designed to look like a child?",
+"Photo talk · Imagine a photo of a smiling older man with headphones using a tablet on a sofa. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of an older man sitting alone on a sofa, looking thoughtful. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · How can the town help lonely older people? Talk about: a robot companion in every care home, students who visit once a week, free tablets and video-call lessons, a phone call every morning, shared meals at the community centre, a pet-visiting scheme.",
+"Discuss and decide · How can the city make its roads safer? Talk about: driverless buses on main routes, lower speed limits in the centre, separate lanes for bicycles, more pedestrian crossings, cameras at every junction, free driving lessons for older drivers.",
+"Photo talk · Imagine a photo of a person cycling along a city street in the evening light. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of two people crossing a wide pedestrian crossing, seen from above. Describe it for one minute: who, where, what is happening, how they feel.",
+"Who should decide how a self-driving car behaves in a crash?",
+"Would you buy a car programmed to protect its passengers first?"
+],
+"lessons": [
+{
+"id": "7.1v",
+"type": "vocab",
+"title": "7.1 Key words",
+"words": [
+{
+"w": "chatbot",
+"p": "noun",
+"d": "a computer program that holds conversations with people in writing",
+"e": "The bank’s chatbot answers simple questions at night.",
+"ru": "чат-бот"
+},
+{
+"w": "plausible",
+"p": "adjective",
+"d": "seeming reasonable or likely to be true",
+"e": "The answer sounded plausible, but it was wrong.",
+"ru": "правдоподобный"
+},
+{
+"w": "fine-tune",
+"p": "verb",
+"d": "to make small changes to something so that it works better",
+"e": "The engineers fine-tuned the system for months.",
+"ru": "точно настраивать"
+},
+{
+"w": "long-winded",
+"p": "adjective",
+"d": "using too many words, so that it becomes boring",
+"e": "His long-winded speech lasted an hour.",
+"ru": "многословный, затянутый"
+},
+{
+"w": "grasp",
+"p": "noun",
+"d": "an understanding of something",
+"e": "She has a good grasp of statistics.",
+"ru": "понимание"
+},
+{
+"w": "prompt",
+"p": "noun",
+"d": "a question or instruction given to an AI system",
+"e": "A clear prompt usually gets a better answer.",
+"ru": "запрос (для ИИ)"
+},
+{
+"w": "fluent",
+"p": "adjective",
+"d": "smooth and natural, without mistakes or pauses",
+"e": "The text was fluent but full of errors.",
+"ru": "беглый, гладкий"
+},
+{
+"w": "mimic",
+"p": "verb",
+"d": "to copy the way someone or something speaks or behaves",
+"e": "The program can mimic the style of famous writers.",
+"ru": "подражать, имитировать"
+}
+]
+},
+{
+"id": "7.1r",
+"type": "reading",
+"title": "7.1 Reading: The machine that writes",
+"text": "In November 2022, OpenAI, a research laboratory in California, released a chatbot called ChatGPT. Within weeks, millions of people had tried it. They asked it to write essays, short stories, poems, even letters applying for jobs, and they were often amazed by how fluent the results were.\n\nThe chatbot is built on a language model called GPT-3, which was trained on hundreds of billions of words taken from books, articles and websites. From this enormous collection, the system learned which words tend to follow which. It was then fine-tuned with the help of human trainers, who ranked its answers from best to worst so that it could learn what people preferred.\n\nOpenAI itself admits that the system has serious weaknesses. It sometimes writes answers which sound plausible but are simply wrong. It can be persuaded to give harmful instructions, it can show bias, and it is often long-winded, partly because its trainers preferred answers that looked thorough.\n\nThe deeper problem is that the chatbot has no grasp of truth. Its knowledge stopped in 2021, and it does not check its answers against anything. It does refuse some inappropriate requests, but it cannot tell whether what it writes is accurate.\n\nProfessor Michael Wooldridge, of the Alan Turing Institute in London, describes it as predictive text on a massive scale. It does not know what is true or false, he warns, so people should not trust it. And for all its skill with words, he adds, it could never tie its shoelaces or ride a bicycle.\n\nWritten by IF Academy from The Guardian article “ChatGPT: what can the extraordinary artificial intelligence chatbot do?” by Ian Sample (13 January 2023).",
+"ex": [
+{
+"t": "tf",
+"q": "The chatbot learned to write by studying hundreds of billions of words.",
+"a": true,
+"why": "Fact"
+},
+{
+"t": "tf",
+"q": "The chatbot checks every answer against reliable sources.",
+"a": false,
+"why": "Myth: it has no grasp of what is true"
+},
+{
+"t": "tf",
+"q": "Its makers admit that it sometimes gives wrong answers.",
+"a": true,
+"why": "Fact"
+},
+{
+"t": "tf",
+"q": "Human trainers played no part in its development.",
+"a": false,
+"why": "Myth: trainers ranked its answers"
+},
+{
+"t": "mc",
+"q": "When was the chatbot released?",
+"o": [
+"November 2021",
+"November 2022",
+"January 2023",
+"January 2021"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What did the human trainers do?",
+"o": [
+"wrote all the answers",
+"ranked the chatbot’s answers",
+"checked its facts",
+"chose the books it read"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Why are the chatbot’s answers often long?",
+"o": [
+"It was told to save time.",
+"Its trainers preferred answers that looked thorough.",
+"It copies long books.",
+"Users ask long questions."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What is the “deeper problem”, according to paragraph D?",
+"o": [
+"It is too slow.",
+"It refuses every request.",
+"It cannot tell whether its answers are accurate.",
+"It only works in English."
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What point does Professor Wooldridge make with the shoelaces?",
+"o": [
+"Skill with language is not the same as intelligence about the world.",
+"Robots will soon do housework.",
+"Children learn faster than machines.",
+"The chatbot should be banned."
+],
+"a": 0
+}
+]
+},
+{
+"id": "7.1g",
+"type": "grammar",
+"title": "7.1 Grammar: Formal relative clauses",
+"rule": "<p><b>quantifier + of which / of whom:</b> It read billions of words, most of which came from websites., Millions tried it, many of whom were students. — <i>some / most / many / none / all + of which / whom</i></p><p><b>preposition + which / whom:</b> the data on which it was trained, the trainers with whom the engineers worked — <i>formal: no preposition at the end</i></p><p><b>whose · which (= the whole idea):</b> a professor whose work is on AI, It sounds confident, which makes errors hard to spot. — <i>whose + noun · , which + comment</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "The system was trained on billions of words, most of ___ came from the internet.",
+"a": [
+"which"
+]
+},
+{
+"t": "gap",
+"q": "Millions of people tried the chatbot, many of ___ were students.",
+"a": [
+"whom"
+]
+},
+{
+"t": "gap",
+"q": "The data on ___ the model was trained stopped in 2021.",
+"a": [
+"which"
+]
+},
+{
+"t": "gap",
+"q": "Wooldridge, ___ institute is in London, warned people not to trust it.",
+"a": [
+"whose"
+]
+},
+{
+"t": "gap",
+"q": "It writes fluent answers, ___ makes its mistakes hard to notice.",
+"a": [
+"which"
+]
+},
+{
+"t": "gap",
+"q": "The trainers, all of whom were human, ranked the answers ___ best to worst.",
+"a": [
+"from"
+]
+},
+{
+"t": "gap",
+"q": "These are the questions to ___ it gave the strangest answers.",
+"a": [
+"which"
+]
+},
+{
+"t": "gap",
+"q": "The company released several versions, ___ of which was perfect.",
+"a": [
+"none"
+]
+}
+]
+},
+{
+"id": "7.2v",
+"type": "vocab",
+"title": "7.2 Key words",
+"words": [
+{
+"w": "humanoid",
+"p": "adjective",
+"d": "having a shape or features like a human",
+"e": "The humanoid robot has arms, legs and a face.",
+"ru": "человекоподобный"
+},
+{
+"w": "companion",
+"p": "noun",
+"d": "a person or animal you spend a lot of time with",
+"e": "Her dog has been her companion for ten years.",
+"ru": "компаньон, спутник"
+},
+{
+"w": "sassy",
+"p": "adjective",
+"d": "confident, lively and a little bit rude in a funny way",
+"e": "The robot gave a sassy reply and everyone laughed.",
+"ru": "дерзкий, бойкий"
+},
+{
+"w": "taken aback",
+"p": "phrase",
+"d": "very surprised or shocked",
+"e": "I was taken aback when the robot said my name.",
+"ru": "застигнутый врасплох, ошеломлённый"
+},
+{
+"w": "have a mind of its own",
+"p": "idiom",
+"d": "to seem to behave as it wants, not as you want",
+"e": "My old printer has a mind of its own.",
+"ru": "иметь свой характер"
+},
+{
+"w": "a splash of colour",
+"p": "phrase",
+"d": "a small bright area that makes something look more cheerful",
+"e": "The flowers add a splash of colour to the room.",
+"ru": "яркий акцент"
+},
+{
+"w": "expressive",
+"p": "adjective",
+"d": "clearly showing feelings",
+"e": "The robot has large, expressive eyes.",
+"ru": "выразительный"
+},
+{
+"w": "care home",
+"p": "noun",
+"d": "a place where older people live and are looked after",
+"e": "My grandmother moved into a care home last year.",
+"ru": "дом престарелых"
+}
+]
+},
+{
+"id": "7.2l",
+"type": "podcast",
+"title": "7.2 Podcast: Would you like a robot companion?",
+"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-250918",
+"series": "6 Minute English",
+"intro": "BBC Learning English · 6 Minute English · 18 Sep 2025 · 6 min. Listen once for the main idea, then again for the questions.",
+"ex": [
+{
+"t": "tf",
+"q": "Abi is designed to look like an adult.",
+"a": false,
+"why": "False: like a child of six or seven"
+},
+{
+"t": "tf",
+"q": "Abi can blow bubbles.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "Abi is used in schools in Sydney.",
+"a": false,
+"why": "False: in care homes in Melbourne"
+},
+{
+"t": "tf",
+"q": "Grace Brown spoke about Abi to the BBC World Service.",
+"a": true,
+"why": "True"
+},
+{
+"t": "mc",
+"q": "In a Pixar film, which robot is left collecting rubbish on an empty Earth in the year 2805?",
+"o": [
+"Roz",
+"Wall-E",
+"R2D2"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What experience led Grace Brown to build Abi?",
+"o": [
+"five months without human contact during the pandemic",
+"working in a care home",
+"watching a robot film"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What was Abi built to do?",
+"o": [
+"clean homes",
+"comfort lonely people",
+"teach children to read"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How tall is Abi?",
+"o": [
+"about 50 cm",
+"about 110 cm",
+"about 170 cm"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What age of child is Abi modelled on?",
+"o": [
+"two or three",
+"six or seven",
+"eleven or twelve"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How is Abi’s personality described?",
+"o": [
+"shy and quiet",
+"bold, curious and cheeky",
+"serious and polite"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What do care-home residents say Abi brings them?",
+"o": [
+"joy and a sense of community",
+"medical help",
+"news from the outside world"
+],
+"a": 0
+}
+]
+},
+{
+"id": "7.2g",
+"type": "grammar",
+"title": "7.2 Grammar: Alternatives to if",
+"rule": "<p><b>provided (that) · as long as · on condition that:</b> Robots can help, provided that they don’t replace visits., I’ll try it as long as it’s easy to use. — <i>= only if</i></p><p><b>unless · otherwise:</b> Residents feel lonely unless someone visits., Visit your grandmother; otherwise she’ll be alone all week. — <i>unless = if not · otherwise = if not, then…</i></p><p><b>supposing · imagine · what if:</b> Supposing your robot broke, how would you feel?, What if robots replaced carers? — <i>imagined situations, often questions</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "The care home will buy a robot ___ that families agree.",
+"a": [
+"provided"
+]
+},
+{
+"t": "gap",
+"q": "You can borrow it as ___ as you bring it back on Friday.",
+"a": [
+"long"
+]
+},
+{
+"t": "gap",
+"q": "Many residents feel lonely ___ someone visits them.",
+"a": [
+"unless"
+]
+},
+{
+"t": "gap",
+"q": "Charge the robot every night; ___ it won’t work in the morning.",
+"a": [
+"otherwise"
+]
+},
+{
+"t": "gap",
+"q": "___ a robot could talk like a person, would you tell it secrets?",
+"a": [
+"Supposing"
+]
+},
+{
+"t": "gap",
+"q": "Staff can use the robot on ___ that a carer is in the room.",
+"a": [
+"condition"
+]
+},
+{
+"t": "gap",
+"q": "___ if the robot stopped working during a visit?",
+"a": [
+"What"
+]
+},
+{
+"t": "gap",
+"q": "I’d try a robot companion, but ___ if it was cheap.",
+"a": [
+"only"
+]
+}
+]
+},
+{
+"id": "7.3v",
+"type": "vocab",
+"title": "7.3 Key words",
+"words": [
+{
+"w": "dilemma",
+"p": "noun",
+"d": "a situation in which you must choose between two difficult options",
+"e": "Choosing between the two jobs was a real dilemma.",
+"ru": "дилемма"
+},
+{
+"w": "swerve",
+"p": "verb",
+"d": "to change direction suddenly, especially to avoid hitting something",
+"e": "The driver swerved to avoid a dog.",
+"ru": "резко свернуть"
+},
+{
+"w": "deliberate",
+"p": "adjective",
+"d": "done on purpose, after thinking",
+"e": "It was a deliberate decision, not an accident.",
+"ru": "преднамеренный, обдуманный"
+},
+{
+"w": "minimise",
+"p": "verb",
+"d": "to make something as small as possible",
+"e": "Good design can minimise the risk of injury.",
+"ru": "свести к минимуму"
+},
+{
+"w": "fatality",
+"p": "noun",
+"d": "a death caused by an accident or violence",
+"e": "Road fatalities fell last year.",
+"ru": "смертельный случай"
+},
+{
+"w": "congestion",
+"p": "noun",
+"d": "a situation in which there is too much traffic",
+"e": "Congestion in the city centre is worst at 8 a.m.",
+"ru": "пробки, затор"
+},
+{
+"w": "penalise",
+"p": "verb",
+"d": "to treat someone unfairly or punish them",
+"e": "The new rule penalises people who live far from work.",
+"ru": "наказывать, ставить в невыгодное положение"
+},
+{
+"w": "thought experiment",
+"p": "noun",
+"d": "an imagined situation used to test an idea",
+"e": "Philosophers use thought experiments to test our intuitions.",
+"ru": "мысленный эксперимент"
+}
+]
+},
+{
+"id": "7.3w",
+"type": "video",
+"title": "7.3 Video: The ethical dilemma of self-driving cars",
+"yt": "ixIoDYVfKA0",
+"intro": "TED-Ed · Patrick Lin · YouTube · 4 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ex": [
+{
+"t": "tf",
+"q": "Self-driving cars are expected to reduce the number of accidents.",
+"a": true,
+"why": "Fact: by removing human error"
+},
+{
+"t": "tf",
+"q": "A human’s reaction in a crash is the same as a car’s programmed decision.",
+"a": false,
+"why": "Myth: one is a reaction, the other a deliberate decision"
+},
+{
+"t": "tf",
+"q": "Self-driving cars could also reduce traffic and emissions.",
+"a": true,
+"why": "Fact"
+},
+{
+"t": "tf",
+"q": "The video gives a clear answer to the dilemma.",
+"a": false,
+"why": "Myth: it raises questions to test our intuitions"
+},
+{
+"t": "mc",
+"q": "Which sentence best summarises the video?",
+"o": [
+"Self-driving cars are too dangerous to use.",
+"Programming cars to deal with crashes forces us to make difficult ethical choices in advance.",
+"Human drivers always make better decisions."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What falls off the lorry in front of the car?",
+"o": [
+"a heavy object",
+"a bicycle",
+"a passenger"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What is on the car’s left and right?",
+"o": [
+"two lorries",
+"an SUV and a motorcyclist",
+"a wall and a bus"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Why is a crash by a self-driving car different from one by a human?",
+"o": [
+"The car is slower.",
+"The car’s choice is a decision made in advance by programmers.",
+"The car never crashes."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Why might hitting the motorcyclist with a helmet seem unfair?",
+"o": [
+"It penalises the rider for being responsible.",
+"Helmets are expensive.",
+"Motorcycles are faster."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What is the purpose of thought experiments like this one?",
+"o": [
+"to test our moral intuitions",
+"to design new cars",
+"to train drivers"
+],
+"a": 0
+}
+]
+},
+{
+"id": "7.3g",
+"type": "grammar",
+"title": "7.3 Grammar: Advanced passives",
+"rule": "<p><b>it + passive + that:</b> It is thought that driverless cars will save lives., It has been argued that the rule is unfair. — <i>it is said / believed / expected that…</i></p><p><b>subject + passive + to-infinitive:</b> Human error is believed to cause most accidents., The car is said to have braked too late. — <i>to do (now) · to have done (past)</i></p><p><b>need + -ing · have / get something done:</b> The software needs updating., We had the brakes checked. — <i>passive meaning without be</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "It is ___ that self-driving cars could reduce congestion. (expect)",
+"a": [
+"expected"
+]
+},
+{
+"t": "gap",
+"q": "Human error is believed ___ cause most road accidents.",
+"a": [
+"to"
+]
+},
+{
+"t": "gap",
+"q": "The driver is said to ___ swerved at the last moment.",
+"a": [
+"have"
+]
+},
+{
+"t": "gap",
+"q": "The car’s software needs ___ before the next test. (update)",
+"a": [
+"updating"
+]
+},
+{
+"t": "gap",
+"q": "We ___ our tyres changed before the long journey.",
+"a": [
+"had"
+]
+},
+{
+"t": "gap",
+"q": "It ___ been argued that the rule penalises careful riders.",
+"a": [
+"has"
+]
+},
+{
+"t": "gap",
+"q": "The decision is thought to have ___ made months earlier. (be)",
+"a": [
+"been"
+]
+},
+{
+"t": "gap",
+"q": "Where can I get my car ___? (repair)",
+"a": [
+"repaired"
+]
+}
+]
+},
+{
+"id": "s",
+"type": "speaking",
+"title": "Speaking: photos, discussion and opinions",
+"ex": []
+},
+{
+"id": "c",
+"type": "check",
+"title": "Unit check",
+"ex": [
+{
+"t": "mc",
+"q": "Which word or phrase means: “a computer program that holds conversations with people in writing”?",
+"o": [
+"minimise",
+"chatbot",
+"humanoid"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to make small changes to something so that it works better”?",
+"o": [
+"minimise",
+"fine-tune",
+"long-winded"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “an understanding of something”?",
+"o": [
+"chatbot",
+"grasp",
+"penalise"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “smooth and natural, without mistakes or pauses”?",
+"o": [
+"swerve",
+"fluent",
+"long-winded"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “having a shape or features like a human”?",
+"o": [
+"fine-tune",
+"humanoid",
+"fluent"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “confident, lively and a little bit rude in a funny way”?",
+"o": [
+"minimise",
+"sassy",
+"care home"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to seem to behave as it wants, not as you want”?",
+"o": [
+"a splash of colour",
+"have a mind of its own",
+"swerve"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “clearly showing feelings”?",
+"o": [
+"prompt",
+"expressive",
+"long-winded"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a situation in which you must choose between two difficult options”?",
+"o": [
+"dilemma",
+"long-winded",
+"mimic"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “done on purpose, after thinking”?",
+"o": [
+"deliberate",
+"grasp",
+"fatality"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a death caused by an accident or violence”?",
+"o": [
+"fatality",
+"long-winded",
+"fine-tune"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to treat someone unfairly or punish them”?",
+"o": [
+"mimic",
+"a splash of colour",
+"penalise"
+],
+"a": 2
+}
+]
+}
+]
 }
 ]
 });
