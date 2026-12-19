@@ -6316,10 +6316,20 @@ IFX.course({
 "topic": "Lessons 9.1–9.3",
 "talk": [
 "Part 3 · Who should join the Mars mission? Talk about: a doctor, an engineer, a cook, a scientist, a musician, a teacher.",
+"Part 2 · Imagine a photo of visitors walking around a real space shuttle in a huge museum hall. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 2 · Imagine a photo of a schoolgirl and her classmates looking through virtual reality headsets. Describe it for one minute: who, where, what is happening, how they feel.",
+"Should countries spend money on space travel or on problems here on Earth?",
+"Should ordinary people be able to buy trips to space?",
 "A strange light moves across the night sky. What could it be?",
 "Scientists find water on a planet. What might live there?",
+"Part 2 · Imagine a photo of three friends standing under a starry night sky with the Milky Way above them. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 2 · Imagine a photo of a young woman looking through a big coin telescope by the sea on a grey day. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 3 · What should we send to the aliens? Talk about: a song, photos of people, a map of the Earth, the sound of the ocean, “hello” in many languages, a child’s drawing.",
 "What is the most amazing fact you learned about space today?",
-"What part of a space trip would be the most frightening for you?"
+"What part of a space trip would be the most frightening for you?",
+"Part 2 · Imagine a photo of an astronaut in a white spacesuit outside a spacecraft, with a camera reflected in the helmet. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 2 · Imagine a photo of two people standing next to a telescope under the Milky Way at night. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 3 · What should the astronaut take? Talk about: photos of her family, a small musical instrument, her favourite books, exercise bands, her favourite food, a diary."
 ],
 "lessons": [
 {
