@@ -2507,6 +2507,814 @@ IFX.course({
 ]
 }
 ]
+},
+{
+"id": "u4",
+"title": "If only…",
+"topic": "Lessons 4.1–4.3",
+"talk": [
+"Photo talk · Imagine a photo of an elderly woman smiling as she sits in a hammock at home. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a smiling young man shopping online with a tablet and a bank card. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · How should your class spend a €10,000 prize? Talk about: a class trip abroad, new computers, give it to a charity, a big party, save it for next year’s students, pay for extra courses.",
+"Would you like to live in a community like Riverside? Why or why not?",
+"Is it braver to follow your dreams or to stay where you are?",
+"Photo talk · Imagine a photo of two women relaxing at a small table in front of an old camper van. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of someone planting young vegetables in a garden bed with a watering can. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · If you had one free year, which dream would you follow? Talk about: travel the world, learn a new skill, start a business, live in another country, volunteer for a charity, write a book.",
+"Discuss and decide · In an emergency, who should a driverless car protect first? Talk about: its passengers, children, the largest number of people, people following the rules, pedestrians, older people.",
+"Photo talk · Imagine a photo of people crossing a busy street between tall buildings in a big city. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of surgeons concentrating during an operation in a dark operating room. Describe it for one minute: who, where, what is happening, how they feel.",
+"Would you pull the switch? Would you push the man? Why is it different?",
+"Should a machine ever be allowed to decide who gets hurt?"
+],
+"lessons": [
+{
+"id": "4.1v",
+"type": "vocab",
+"title": "4.1 Key words",
+"words": [
+{
+"w": "fortune",
+"p": "noun",
+"d": "a very large amount of money",
+"e": "His grandfather left him a fortune.",
+"ru": "состояние, богатство"
+},
+{
+"w": "by chance",
+"p": "phrase",
+"d": "without anyone planning or choosing it",
+"e": "The winners are chosen by chance.",
+"ru": "случайно"
+},
+{
+"w": "modest",
+"p": "adjective",
+"d": "not very large, expensive or important",
+"e": "She lives on a modest income.",
+"ru": "скромный"
+},
+{
+"w": "lump sum",
+"p": "noun",
+"d": "an amount of money paid all at once",
+"e": "He took his prize as a lump sum.",
+"ru": "единовременная выплата"
+},
+{
+"w": "satisfied with",
+"p": "phrase",
+"d": "pleased because you have what you want",
+"e": "Are you satisfied with your job?",
+"ru": "довольный"
+},
+{
+"w": "fade",
+"p": "verb",
+"d": "to slowly become weaker and disappear",
+"e": "The excitement faded after a few days.",
+"ru": "угасать"
+},
+{
+"w": "secure",
+"p": "adjective",
+"d": "safe; not worried about losing something",
+"e": "A savings account makes me feel more secure.",
+"ru": "уверенный, защищённый"
+},
+{
+"w": "mood",
+"p": "noun",
+"d": "the way you feel at a particular time",
+"e": "Sunny weather always puts me in a good mood.",
+"ru": "настроение"
+}
+]
+},
+{
+"id": "4.1r",
+"type": "reading",
+"title": "4.1 Reading: What would you do with a fortune?",
+"text": "Ask people what they would do if they won the lottery, and most have an answer ready: travel the world, give up work, buy a house by the sea. But would all that money actually make them happier? Many studies show that richer people tend to be more satisfied with their lives, but that does not prove that money is the cause. Perhaps happy, healthy people simply find it easier to earn more.\n\nLotteries give scientists a rare chance to find out, because prizes are given out by chance. Three economists, Erik Lindqvist, Robert Östling and David Cesarini, surveyed thousands of Swedish lottery players in 2016 and compared people who had won large prizes with similar players who had not. The prizes had been won between 1994 and 2011, so the winners were asked about their lives between 5 and 22 years after their big day. In total, 3,362 people answered.\n\nThe prizes came from three lotteries: Kombi, a monthly lottery with about 500,000 subscribers, and two versions of a scratch card game called Triss, one paying a lump sum and one paying a monthly income. Most prizes were modest, but some were huge: the average winning prize was about $106,000, and the biggest was around $1.56 million.\n\nThe result was clear. Winners were more satisfied with their lives, and the effect did not fade: it was still there more than ten years later. The biggest change was in how people felt about their finances, and feeling secure about money explained most of the improvement. However, winning did not make people noticeably happier from day to day, and it had no clear effect on their mental health.\n\nSo does money buy happiness? The researchers’ answer is careful. A big win seems to make people feel that their life as a whole is going well, mostly because they stop worrying about money. But it does not turn ordinary days into happier ones, and earlier research by the same team found that winners only reduce their working hours a little. If you won a fortune tomorrow, you would probably be more satisfied with your life, but your mood on a rainy Tuesday might feel surprisingly familiar.\n\nWritten by IF Academy from E. Lindqvist, R. Östling and D. Cesarini, “Long-Run Effects of Lottery Wealth on Psychological Well-Being”, The Review of Economic Studies 87(6), 2020 (open access).",
+"ex": [
+{
+"t": "tf",
+"q": "Richer people tend to be happier, but that alone doesn’t prove money is the cause.",
+"a": true,
+"why": "Fact: that is why lotteries are useful"
+},
+{
+"t": "tf",
+"q": "The effect of winning disappeared after a few years.",
+"a": false,
+"why": "Myth: it was still there more than ten years later"
+},
+{
+"t": "tf",
+"q": "Winners felt much happier from day to day.",
+"a": false,
+"why": "Myth: everyday happiness hardly changed"
+},
+{
+"t": "tf",
+"q": "Most lottery winners in Sweden stop working.",
+"a": false,
+"why": "Myth: they work only a little less"
+},
+{
+"t": "mc",
+"q": "Why are lotteries useful for this kind of research?",
+"o": [
+"Winners are always honest.",
+"Prizes are given out by chance.",
+"Lotteries are popular in Sweden.",
+"Tickets are cheap."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "When were the winners asked about their lives?",
+"o": [
+"a week after their win",
+"in 1994",
+"in 2016, between 5 and 22 years after their win",
+"every year for 22 years"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which statement about the prizes is true?",
+"o": [
+"Most prizes were modest.",
+"All prizes were over $1 million.",
+"The average prize was $1.56 million.",
+"Triss only paid a monthly income."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What explained most of the rise in life satisfaction?",
+"o": [
+"travelling more",
+"giving up work",
+"feeling secure about money",
+"better mental health"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What did NOT clearly change for winners?",
+"o": [
+"how satisfied they were with life",
+"their everyday happiness",
+"how they felt about their finances",
+"how secure they felt"
+],
+"a": 1
+}
+]
+},
+{
+"id": "4.1g",
+"type": "grammar",
+"title": "4.1 Grammar: The second conditional",
+"rule": "<p><b>If + past simple, would + infinitive:</b> If I won the lottery, I would travel the world., What would you do if you had a million dollars? — <i>Imaginary or unlikely</i></p><p><b>If I were…:</b> If I were rich, I’d help my family., If I were you, I’d save some of it. — <i>were for all persons; If I were you = advice</i></p><p><b>might / could instead of would:</b> If I had more time, I might learn Japanese., If we lived nearer, we could visit more often. — <i>Less certain, or about ability</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "If I ___ (win) a big prize, I would pay off my parents’ mortgage.",
+"a": [
+"won"
+]
+},
+{
+"t": "gap",
+"q": "What ___ you do if you didn’t have to work?",
+"a": [
+"would"
+]
+},
+{
+"t": "gap",
+"q": "If she ___ (be) less busy, she would take up painting.",
+"a": [
+"were",
+"was"
+]
+},
+{
+"t": "gap",
+"q": "I ___ (not / buy) a sports car, even if I were rich.",
+"a": [
+"wouldn’t buy",
+"would not buy"
+]
+},
+{
+"t": "gap",
+"q": "If we lived by the sea, we ___ (can) go swimming every day.",
+"a": [
+"could"
+]
+},
+{
+"t": "gap",
+"q": "If I ___ (know) the answer, I would tell you.",
+"a": [
+"knew"
+]
+},
+{
+"t": "gap",
+"q": "He would be happier if he ___ (not / worry) so much about money.",
+"a": [
+"didn’t worry",
+"did not worry"
+]
+},
+{
+"t": "gap",
+"q": "If I were you, I ___ (put) the money in a savings account.",
+"a": [
+"would put",
+"’d put"
+]
+}
+]
+},
+{
+"id": "4.2v",
+"type": "vocab",
+"title": "4.2 Key words",
+"words": [
+{
+"w": "utopia",
+"p": "noun",
+"d": "a perfect world where everyone is happy",
+"e": "Their village was no utopia, but people were kind.",
+"ru": "утопия"
+},
+{
+"w": "struggle with an idea",
+"p": "phrase",
+"d": "to find it difficult to accept",
+"e": "My parents struggled with the idea of me living abroad.",
+"ru": "с трудом принимать"
+},
+{
+"w": "outlandish",
+"p": "adjective",
+"d": "very strange and unusual",
+"e": "Everyone laughed at his outlandish plan.",
+"ru": "диковинный, странный"
+},
+{
+"w": "conquer",
+"p": "verb",
+"d": "to take control of a place or people by force",
+"e": "The army conquered half the continent.",
+"ru": "завоевать"
+},
+{
+"w": "humble",
+"p": "adjective",
+"d": "not proud; not thinking you are better than others",
+"e": "Despite her success, she stayed humble.",
+"ru": "скромный"
+},
+{
+"w": "a grain of sand",
+"p": "phrase",
+"d": "something very small, but still important",
+"e": "In the universe, we are each a grain of sand.",
+"ru": "песчинка"
+},
+{
+"w": "regret",
+"p": "noun / verb",
+"d": "a feeling of sadness about something you did or didn’t do",
+"e": "My only regret is that I never learned to swim.",
+"ru": "сожаление; сожалеть"
+},
+{
+"w": "pool",
+"p": "verb",
+"d": "to put money or things together so everyone can share them",
+"e": "We pooled our money to buy a gift.",
+"ru": "объединять (средства)"
+}
+]
+},
+{
+"id": "4.2l",
+"type": "podcast",
+"title": "4.2 Podcast: Are you following your dreams?",
+"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2022/ep-220908",
+"series": "6 Minute English",
+"intro": "BBC Learning English · 6 Minute English · 8 Sept 2022 · 6 min. Listen once for the main idea, then again for the questions.",
+"ex": [
+{
+"t": "mc",
+"q": "What was the number one regret of the dying, in Bronnie Ware’s book?",
+"o": [
+"I wish I hadn’t worked so hard.",
+"I wish I’d followed my dreams.",
+"I wish I’d made more money."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What did Neil want to be as a child?",
+"o": [
+"a firefighter",
+"an astronaut",
+"a nurse"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What is Riverside?",
+"o": [
+"a community where everyone’s earnings are shared equally",
+"a hotel in Argentina",
+"a company that sells old cars"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What do outsiders often find hard to accept about Riverside?",
+"o": [
+"that nobody works",
+"that everyone gets the same share, whatever work they do",
+"that it is far from the city"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How much money did Herman and Candelaria have when they set off?",
+"o": [
+"less than $3,500",
+"about $35,000",
+"nothing at all"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What did they travel in?",
+"o": [
+"a camper van they built",
+"a vintage car",
+"a sailing boat"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How has Herman changed?",
+"o": [
+"He wants to become rich.",
+"He has decided to stop travelling.",
+"He no longer wants to conquer the world: the world has changed him."
+],
+"a": 2
+}
+]
+},
+{
+"id": "4.2g",
+"type": "grammar",
+"title": "4.2 Grammar: wish and if only",
+"rule": "<p><b>wish / if only + past simple:</b> I wish I had more free time., If only we lived by the sea! — <i>A present situation you want to change</i></p><p><b>wish + could:</b> I wish I could speak Spanish., She wishes she could travel more. — <i>An ability you don’t have</i></p><p><b>wish + would:</b> I wish you would stop interrupting!, If only it would stop raining. — <i>Behaviour you want someone or something to change</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "I wish I ___ (have) the courage to change jobs.",
+"a": [
+"had"
+]
+},
+{
+"t": "gap",
+"q": "If only we ___ (live) closer to the mountains!",
+"a": [
+"lived"
+]
+},
+{
+"t": "gap",
+"q": "She wishes she ___ (can) play the guitar.",
+"a": [
+"could"
+]
+},
+{
+"t": "gap",
+"q": "I wish my neighbour ___ (stop) playing loud music at night.",
+"a": [
+"would stop"
+]
+},
+{
+"t": "gap",
+"q": "He wishes he ___ (not / be) so shy.",
+"a": [
+"weren’t",
+"wasn’t",
+"were not",
+"was not"
+]
+},
+{
+"t": "gap",
+"q": "I wish I ___ (know) what to do with my life!",
+"a": [
+"knew"
+]
+},
+{
+"t": "gap",
+"q": "If only the bus ___ (come)! We’ve been waiting for ages.",
+"a": [
+"would come"
+]
+},
+{
+"t": "gap",
+"q": "Do you ever wish you ___ (be) a child again?",
+"a": [
+"were",
+"was"
+]
+}
+]
+},
+{
+"id": "4.3v",
+"type": "vocab",
+"title": "4.3 Key words",
+"words": [
+{
+"w": "dilemma",
+"p": "noun",
+"d": "a situation where you must choose between two difficult options",
+"e": "I’m in a dilemma: both jobs sound great.",
+"ru": "дилемма"
+},
+{
+"w": "sacrifice",
+"p": "verb",
+"d": "to give up or lose something important for another purpose",
+"e": "She sacrificed her free time to help her neighbours.",
+"ru": "жертвовать"
+},
+{
+"w": "divert",
+"p": "verb",
+"d": "to make something change direction",
+"e": "Police diverted the traffic after the accident.",
+"ru": "перенаправить"
+},
+{
+"w": "outcome",
+"p": "noun",
+"d": "the final result of something",
+"e": "Nobody could predict the outcome of the match.",
+"ru": "исход, результат"
+},
+{
+"w": "the greater good",
+"p": "phrase",
+"d": "what is best for the largest number of people",
+"e": "He accepted lower pay for the greater good.",
+"ru": "общее благо"
+},
+{
+"w": "aversion",
+"p": "noun",
+"d": "a strong feeling of not liking or not wanting to do something",
+"e": "I have an aversion to early mornings.",
+"ru": "отвращение, неприязнь"
+},
+{
+"w": "hypothetical",
+"p": "adjective",
+"d": "imagined, not real",
+"e": "Let me ask you a hypothetical question.",
+"ru": "гипотетический"
+},
+{
+"w": "autonomous",
+"p": "adjective",
+"d": "able to work or act without people controlling it",
+"e": "Autonomous buses are being tested in some cities.",
+"ru": "автономный, беспилотный"
+}
+]
+},
+{
+"id": "4.3w",
+"type": "video",
+"title": "4.3 Video: Would you sacrifice one person to save five?",
+"yt": "yg16u_bzjPE",
+"intro": "TED-Ed · Eleanor Nelsen · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ex": [
+{
+"t": "tf",
+"q": "Most people say they would pull the switch.",
+"a": true,
+"why": "Fact: about 90% in one survey"
+},
+{
+"t": "tf",
+"q": "Most people say they would push a man off a bridge to save five.",
+"a": false,
+"why": "Myth: only about 10%"
+},
+{
+"t": "tf",
+"q": "The trolley problem was invented by a philosopher in the 1960s.",
+"a": true,
+"why": "Fact: Philippa Foot, 1967"
+},
+{
+"t": "tf",
+"q": "The dilemma has nothing to do with modern technology.",
+"a": false,
+"why": "Myth: driverless cars and drones face similar choices"
+},
+{
+"t": "mc",
+"q": "Who first described the trolley problem?",
+"o": [
+"Philippa Foot",
+"Eleanor Nelsen",
+"a train driver"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "According to utilitarianism, the right action is the one that…",
+"o": [
+"follows the law",
+"produces the greatest well-being for the most people",
+"feels right"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What is different in the footbridge version?",
+"o": [
+"There are ten workers.",
+"The trolley has no brakes.",
+"You have to push a man to stop the trolley."
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What happens in the brain in the footbridge version?",
+"o": [
+"There is a much stronger emotional response.",
+"Only the logical areas work.",
+"Nothing changes."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which people were more likely to approve of pushing the man?",
+"o": [
+"people who had just watched a comedy clip",
+"older people",
+"people in a hurry"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Why does the dilemma matter more today?",
+"o": [
+"Trains are more dangerous now.",
+"Driverless cars and military drones may face similar decisions.",
+"Philosophers have finally solved it."
+],
+"a": 1
+}
+]
+},
+{
+"id": "4.3g",
+"type": "grammar",
+"title": "4.3 Grammar: Other ways to make conditions",
+"rule": "<p><b>unless = if… not · otherwise = if not, then…:</b> I wouldn’t push him unless there was no other way., Hurry up, otherwise we’ll be late. — <i>A negative condition</i></p><p><b>as long as / provided (that):</b> I’d do it, as long as nobody got hurt., The cars are safe provided they are well programmed. — <i>Only if this is true</i></p><p><b>suppose / imagine / what if:</b> Suppose you were on the bridge. What would you do?, What if the car had to choose? — <i>To start an imaginary situation</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "I’ll lend you my car ___ you drive carefully.",
+"a": [
+"as long as",
+"provided"
+]
+},
+{
+"t": "gap",
+"q": "We’ll miss the train ___ we leave now.",
+"a": [
+"unless"
+]
+},
+{
+"t": "gap",
+"q": "___ you found a wallet in the street. Would you keep it?",
+"a": [
+"Suppose",
+"Imagine"
+]
+},
+{
+"t": "gap",
+"q": "Put your coat on, ___ you’ll get cold.",
+"a": [
+"otherwise"
+]
+},
+{
+"t": "gap",
+"q": "___ the self-driving car makes a mistake? Who is responsible?",
+"a": [
+"What if"
+]
+},
+{
+"t": "gap",
+"q": "You can take part in the study ___ that you are over eighteen.",
+"a": [
+"provided",
+"providing"
+]
+},
+{
+"t": "gap",
+"q": "I wouldn’t lie to a friend ___ it was to protect them.",
+"a": [
+"unless"
+]
+},
+{
+"t": "gap",
+"q": "The robot will stop ___ it detects a person in front of it. (only if)",
+"a": [
+"as long as",
+"provided"
+]
+}
+]
+},
+{
+"id": "s",
+"type": "speaking",
+"title": "Speaking: photos, discussion and opinions",
+"ex": []
+},
+{
+"id": "c",
+"type": "check",
+"title": "Unit check",
+"ex": [
+{
+"t": "mc",
+"q": "Which word or phrase means: “a very large amount of money”?",
+"o": [
+"secure",
+"aversion",
+"fortune"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “not very large, expensive or important”?",
+"o": [
+"aversion",
+"modest",
+"hypothetical"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “pleased because you have what you want”?",
+"o": [
+"dilemma",
+"secure",
+"satisfied with"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “safe; not worried about losing something”?",
+"o": [
+"the greater good",
+"fade",
+"secure"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a perfect world where everyone is happy”?",
+"o": [
+"hypothetical",
+"utopia",
+"satisfied with"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “very strange and unusual”?",
+"o": [
+"by chance",
+"outlandish",
+"secure"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “not proud; not thinking you are better than others”?",
+"o": [
+"divert",
+"humble",
+"by chance"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a feeling of sadness about something you did or didn’t do”?",
+"o": [
+"struggle with an idea",
+"a grain of sand",
+"regret"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a situation where you must choose between two difficult options”?",
+"o": [
+"pool",
+"outcome",
+"dilemma"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to make something change direction”?",
+"o": [
+"outlandish",
+"autonomous",
+"divert"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “what is best for the largest number of people”?",
+"o": [
+"the greater good",
+"pool",
+"by chance"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “imagined, not real”?",
+"o": [
+"regret",
+"hypothetical",
+"divert"
+],
+"a": 1
+}
+]
+}
+]
 }
 ]
 });

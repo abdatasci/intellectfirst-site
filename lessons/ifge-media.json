@@ -3739,5 +3739,138 @@
 "to say what will happen in the future"
 ]
 ]
+},
+"ifge-b2-4-1": {
+"article": {
+"url": "https://ifn.se/en/publications/scientific-articles-in-english/2020/2020-75/",
+"slides": [
+7,
+8,
+9
+],
+"title": "Long-Run Effects of Lottery Wealth on Psychological Well-Being"
+},
+"words": [
+[
+"fortune",
+"a very large amount of money"
+],
+[
+"by chance",
+"without anyone planning or choosing it"
+],
+[
+"modest",
+"not very large, expensive or important"
+],
+[
+"lump sum",
+"an amount of money paid all at once"
+],
+[
+"satisfied with",
+"pleased because you have what you want"
+],
+[
+"fade",
+"to slowly become weaker and disappear"
+],
+[
+"secure",
+"safe; not worried about losing something"
+],
+[
+"mood",
+"the way you feel at a particular time"
+]
+]
+},
+"ifge-b2-4-2": {
+"podcast": {
+"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2022/ep-220908",
+"slides": [
+7
+],
+"title": "Are you following your dreams?",
+"series": "6 Minute English"
+},
+"words": [
+[
+"utopia",
+"a perfect world where everyone is happy"
+],
+[
+"struggle with an idea",
+"to find it difficult to accept"
+],
+[
+"outlandish",
+"very strange and unusual"
+],
+[
+"conquer",
+"to take control of a place or people by force"
+],
+[
+"humble",
+"not proud; not thinking you are better than others"
+],
+[
+"a grain of sand",
+"something very small, but still important"
+],
+[
+"regret",
+"a feeling of sadness about something you did or didn’t do"
+],
+[
+"pool",
+"to put money or things together so everyone can share them"
+]
+]
+},
+"ifge-b2-4-3": {
+"video": {
+"yt": "yg16u_bzjPE",
+"slides": [
+7
+],
+"title": "Would you sacrifice one person to save five?",
+"src": "TED-Ed · YouTube"
+},
+"words": [
+[
+"dilemma",
+"a situation where you must choose between two difficult options"
+],
+[
+"sacrifice",
+"to give up or lose something important for another purpose"
+],
+[
+"divert",
+"to make something change direction"
+],
+[
+"outcome",
+"the final result of something"
+],
+[
+"the greater good",
+"what is best for the largest number of people"
+],
+[
+"aversion",
+"a strong feeling of not liking or not wanting to do something"
+],
+[
+"hypothetical",
+"imagined, not real"
+],
+[
+"autonomous",
+"able to work or act without people controlling it"
+]
+]
 }
 }
