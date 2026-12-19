@@ -666,86 +666,58 @@
 ]
 },
 "ifge-c1-6-1": {
-"video": {
-"yt": "gedoSfZvBgE",
-"slides": [
-9,
-10
-],
-"title": "The benefits of a good night’s sleep"
-},
 "article": {
-"url": "https://www.theguardian.com/education/mortarboard/2012/oct/09/students-beware-sleep-deprivation",
+"url": "https://www.theguardian.com/world/2026/oct/08/bolotana-sardinia-centenarians-blue-zone",
 "slides": [
-17
+7,
+8,
+9
 ],
-"title": "What happens to your body if you study all night?"
-},
-"podcast": {
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2024/ep-241031",
-"slides": [
-21
-],
-"title": "Why you need a good night’s sleep"
+"title": "Sardinian village where more women reach 100 may be new centenarian ‘blue zone’"
 },
 "words": [
 [
-"to cram",
-"to study hard just before an exam"
+"centenarian",
+"a person who is 100 years old or older"
 ],
 [
-"to regulate",
-"to control a process so that it works properly"
+"life expectancy",
+"the number of years a person is expected to live"
 ],
 [
-"consolidation",
-"the process of making something stronger and more solid"
+"validate",
+"to check or prove that something is correct"
 ],
 [
-"fleeting",
-"lasting only a very short time"
+"epidemiologist",
+"a scientist who studies health and disease in populations"
 ],
 [
-"retention",
-"the ability to keep something, such as facts, in your memory"
+"errand",
+"a short trip to do a job, such as buying something"
 ],
 [
-"to skimp on",
-"to use or give less of something than is needed"
+"isolation",
+"being alone, without contact with other people"
 ],
 [
-"neglect",
-"lack of care or attention"
+"odds",
+"the chances that something will happen"
 ],
 [
-"heightened",
-"stronger than usual"
+"candidate",
+"a person or thing that might be chosen for something"
 ]
 ]
 },
 "ifge-c1-6-2": {
-"video": {
-"yt": "wUEl8KrMz14",
-"slides": [
-9,
-10
-],
-"title": "Why sitting is bad for you"
-},
-"article": {
-"url": "https://www.theguardian.com/society/2017/sep/11/moving-every-half-hour-could-help-limit-effects-of-sedentary-lifestyle-says-study",
-"slides": [
-17
-],
-"title": "Moving every half hour could help limit effects of sedentary lifestyle, says study"
-},
 "podcast": {
 "page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2024/ep-240404",
 "slides": [
-21
+7
 ],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/240404_6ME_why_sitting_is_bad_for_health_download.mp3",
-"title": "Why sitting is bad for health"
+"title": "Why sitting is bad for health",
+"series": "6 Minute English"
 },
 "words": [
 [
@@ -753,32 +725,32 @@
 "involving a lot of sitting and little movement"
 ],
 [
-"to recuperate",
-"to recover after illness or effort"
+"engineer something out",
+"to design something so that it is no longer needed"
 ],
 [
-"to slump",
-"to sit or lean with the body bent forward"
+"blood circulation",
+"the flow of blood around the body"
 ],
 [
-"strain",
-"pressure on a part of the body that can damage it"
+"geared around",
+"organised for a particular activity or purpose"
 ],
 [
-"numbness",
-"the state of having no feeling in part of the body"
+"swim against the tide",
+"to do the opposite of what most people do"
 ],
 [
-"to compress",
-"to press something into a smaller space"
+"drive someone towards",
+"to push someone towards a situation"
 ],
 [
-"stationary",
-"not moving"
+"break up",
+"to divide a long period into shorter parts"
 ],
 [
-"premature",
-"happening before the normal time"
+"prolonged",
+"continuing for a long time"
 ]
 ]
 },
@@ -786,25 +758,10 @@
 "video": {
 "yt": "GASaqPv0t0g",
 "slides": [
-9,
-10
+7
 ],
-"title": "Why do our bodies age?"
-},
-"article": {
-"url": "https://www.theguardian.com/world/2026/oct/08/bolotana-sardinia-centenarians-blue-zone",
-"slides": [
-17
-],
-"title": "Sardinian village where more women reach 100 may be new centenarian ‘blue zone’"
-},
-"podcast": {
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2023/ep-231026",
-"slides": [
-21
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/231026_6_minute_english_ways_to_live_for_100_years_download.mp3",
-"title": "Ways to live for 100 years"
+"title": "Why do our bodies age?",
+"src": "TED-Ed · YouTube"
 },
 "words": [
 [
@@ -812,15 +769,15 @@
 "long life"
 ],
 [
-"to accumulate",
+"accumulate",
 "to gradually collect more and more"
 ],
 [
-"to deteriorate",
+"deteriorate",
 "to become worse"
 ],
 [
-"to replenish",
+"replenish",
 "to fill something up again"
 ],
 [
@@ -828,7 +785,7 @@
 "belonging to the basic nature of something"
 ],
 [
-"to counteract",
+"counteract",
 "to reduce the effect of something by acting against it"
 ],
 [
@@ -836,7 +793,7 @@
 "an achievement that needs great skill or strength"
 ],
 [
-"to halt",
+"halt",
 "to stop something"
 ]
 ]

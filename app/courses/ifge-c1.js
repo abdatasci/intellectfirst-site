@@ -4110,6 +4110,826 @@ IFX.course({
 ]
 }
 ]
+},
+{
+"id": "u6",
+"title": "The body, explained",
+"topic": "Lessons 6.1–6.3",
+"talk": [
+"Photo talk · Imagine a photo of a narrow street in an old Italian village decorated with colourful flags. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of an elderly man with a walking stick and a bag walking beside a lake. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · How can the town help older people live well? Talk about: car-free streets in the centre, a community garden, free exercise classes in the park, shared housing for young and old, a weekly lunch club, benches every 200 metres.",
+"Which technologies have “engineered out” movement from your life?",
+"Should employers be responsible for how much their staff sit?",
+"Photo talk · Imagine a photo of a man in glasses writing notes at a desk with a laptop. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a young man in headphones standing and dancing by his desk in an office. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · How can the college get students sitting less? Talk about: standing desks in every classroom, a two-minute movement break every lesson, walking meetings for tutors, stairs instead of lifts, outdoor lessons once a week, a step competition between classes.",
+"Discuss and decide · How should the country prepare for an older population? Talk about: research into the biology of ageing, more doctors and nurses, homes designed for old age, training for older workers, programmes that link young and old, free sports centres for over-60s.",
+"Photo talk · Imagine a photo of an older man with a grey beard using outdoor gym equipment in a park. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a smiling boy taking a selfie with his grandfather on a sofa. Describe it for one minute: who, where, what is happening, how they feel.",
+"If medicine could add 30 healthy years to your life, what would you do with them?",
+"Would a much longer life make people happier?"
+],
+"lessons": [
+{
+"id": "6.1v",
+"type": "vocab",
+"title": "6.1 Key words",
+"words": [
+{
+"w": "centenarian",
+"p": "noun",
+"d": "a person who is 100 years old or older",
+"e": "The village has more centenarians than the nearest city.",
+"ru": "долгожитель (100+ лет)"
+},
+{
+"w": "life expectancy",
+"p": "noun",
+"d": "the number of years a person is expected to live",
+"e": "Life expectancy has risen in most countries.",
+"ru": "ожидаемая продолжительность жизни"
+},
+{
+"w": "validate",
+"p": "verb",
+"d": "to check or prove that something is correct",
+"e": "The ages were validated with church records.",
+"ru": "подтверждать, проверять"
+},
+{
+"w": "epidemiologist",
+"p": "noun",
+"d": "a scientist who studies health and disease in populations",
+"e": "An epidemiologist studied the village’s records.",
+"ru": "эпидемиолог"
+},
+{
+"w": "errand",
+"p": "noun",
+"d": "a short trip to do a job, such as buying something",
+"e": "She walks to the shops for every errand.",
+"ru": "поручение, дела"
+},
+{
+"w": "isolation",
+"p": "noun",
+"d": "being alone, without contact with other people",
+"e": "Social isolation is bad for health.",
+"ru": "изоляция, одиночество"
+},
+{
+"w": "odds",
+"p": "noun",
+"d": "the chances that something will happen",
+"e": "The odds of reaching 100 are higher here.",
+"ru": "шансы"
+},
+{
+"w": "candidate",
+"p": "noun",
+"d": "a person or thing that might be chosen for something",
+"e": "The village is a candidate for blue-zone status.",
+"ru": "кандидат"
+}
+]
+},
+{
+"id": "6.1r",
+"type": "reading",
+"title": "6.1 Reading: The village of long lives",
+"text": "High in the mountains of central Sardinia lies Bolotana, a village of around 2,300 people. According to a new study in the journal Frontiers in Aging, it may be one of the best places in the world for a woman to grow old. A woman there who reaches 70 has an estimated 13.8% chance of living to 100, compared with about 3.5% for women in Italy as a whole and 3.6% in the United States. For the village’s men, the figure is 4.9%.\n\nClaims of extreme old age are often treated with suspicion, because birth records can be wrong. The research team, which included the American epidemiologist S. Jay Olshansky, therefore checked civil records against church baptism records. Of 3,060 people born in the village between 1900 and 1925, they were able to confirm that 38 had reached 100.\n\nWomen who reach 70 in Bolotana can expect almost 21 more years of life, compared with about 16 for the men. On both life expectancy at 70 and the chance of reaching 100, the village’s women rank second only to Hong Kong. The researchers compared the figures with famous “blue zones” of long life, such as Okinawa in Japan, and concluded that Bolotana is a strong candidate to join them.\n\nWhy do the women live so long? The study does not say. Olshansky, however, points to some clues: steep streets that turn every errand into exercise, locally grown food, families who live close to one another and very little social isolation. Walking, not driving, is the normal way to get around. Diet, activity, family support, friendship and genes probably all play a part.\n\nThere are reasons for caution. Because the village is so small, the estimates are uncertain, and part of the period studied overlapped with the COVID-19 pandemic. Even so, the longevity researcher Dan Buettner believes that while other blue zones are fading, this one is growing. Olshansky hopes that if scientists can identify what lies behind it, the rest of the world could benefit.\n\nWritten by IF Academy from The Guardian article “Sardinian village where more women reach 100 may be new centenarian ‘blue zone’” (8 October 2026) and reports of the study it describes.",
+"ex": [
+{
+"t": "tf",
+"q": "A woman in the village who reaches 70 has about a one-in-seven chance of reaching 100.",
+"a": true,
+"why": "Fact: 13.8%"
+},
+{
+"t": "tf",
+"q": "Men in the village have the same chance as women.",
+"a": false,
+"why": "Myth: 4.9% for men"
+},
+{
+"t": "tf",
+"q": "The researchers relied on what elderly people said about their age.",
+"a": false,
+"why": "Myth: they checked civil and church records"
+},
+{
+"t": "tf",
+"q": "The study explains exactly why people there live so long.",
+"a": false,
+"why": "Myth: the reasons are not yet known"
+},
+{
+"t": "mc",
+"q": "What is the chance that an Italian woman of 70 will reach 100?",
+"o": [
+"about 3.5%",
+"4.9%",
+"13.8%",
+"about 21%"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Why did the researchers check church records?",
+"o": [
+"to find family photos",
+"to make sure people’s ages were correct",
+"to count the churches",
+"to find the village’s founders"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How many of the people born between 1900 and 1925 reached 100?",
+"o": [
+"16",
+"21",
+"38",
+"3,060"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which clue does Olshansky NOT mention?",
+"o": [
+"steep streets",
+"local food",
+"families living close together",
+"a special medicine"
+],
+"a": 3
+},
+{
+"t": "mc",
+"q": "Why should we be careful with the figures?",
+"o": [
+"The village is very small.",
+"The researchers were not experts.",
+"The records were lost.",
+"Only men were studied."
+],
+"a": 0
+}
+]
+},
+{
+"id": "6.1g",
+"type": "grammar",
+"title": "6.1 Grammar: Modal verbs for the past",
+"rule": "<p><b>deduction:</b> The steep streets must have kept them fit. (I’m sure), The records can’t have been wrong. (impossible), Their diet may / might / could have helped. (possible) — <i>must · can’t · may / might / could + have + pp</i></p><p><b>criticism and regret:</b> I should have walked more when I was younger., We shouldn’t have driven everywhere. — <i>should(n’t) have + pp</i></p><p><b>unnecessary action · possibility not used:</b> You needn’t have brought the car., He could have taken the bus, but he walked. — <i>needn’t have · could have + pp</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "Climbing those steep streets every day must ___ kept the women fit.",
+"a": [
+"have"
+]
+},
+{
+"t": "gap",
+"q": "The records ___ have been wrong: they were checked against church records.",
+"a": [
+"can’t"
+]
+},
+{
+"t": "gap",
+"q": "Their diet could well have ___ a part, but nobody knows for sure.",
+"a": [
+"played"
+]
+},
+{
+"t": "gap",
+"q": "I ___ have walked more when I was younger; I regret it now.",
+"a": [
+"should"
+]
+},
+{
+"t": "gap",
+"q": "You ___ have brought the car: everything in the village is within walking distance.",
+"a": [
+"needn’t"
+]
+},
+{
+"t": "gap",
+"q": "My great-grandmother must have ___ very strong to work in the fields until she was 80.",
+"a": [
+"been"
+]
+},
+{
+"t": "gap",
+"q": "The researchers ___ have been delighted when the figures were confirmed.",
+"a": [
+"must"
+]
+},
+{
+"t": "gap",
+"q": "He ___ have taken the bus, but he chose to walk up the hill.",
+"a": [
+"could"
+]
+}
+]
+},
+{
+"id": "6.2v",
+"type": "vocab",
+"title": "6.2 Key words",
+"words": [
+{
+"w": "sedentary",
+"p": "adjective",
+"d": "involving a lot of sitting and little movement",
+"e": "Office work is often sedentary.",
+"ru": "сидячий, малоподвижный"
+},
+{
+"w": "engineer something out",
+"p": "phrasal verb",
+"d": "to design something so that it is no longer needed",
+"e": "Remote controls have engineered out a lot of small movements.",
+"ru": "исключить (при проектировании)"
+},
+{
+"w": "blood circulation",
+"p": "noun",
+"d": "the flow of blood around the body",
+"e": "Walking improves blood circulation in the legs.",
+"ru": "кровообращение"
+},
+{
+"w": "geared around",
+"p": "phrase",
+"d": "organised for a particular activity or purpose",
+"e": "Our cities are geared around the car.",
+"ru": "ориентированный на"
+},
+{
+"w": "swim against the tide",
+"p": "idiom",
+"d": "to do the opposite of what most people do",
+"e": "Taking the stairs every day feels like swimming against the tide.",
+"ru": "идти против течения"
+},
+{
+"w": "drive someone towards",
+"p": "phrasal verb",
+"d": "to push someone towards a situation",
+"e": "Long commutes drive people towards unhealthy habits.",
+"ru": "подталкивать к"
+},
+{
+"w": "break up",
+"p": "phrasal verb",
+"d": "to divide a long period into shorter parts",
+"e": "Break up long periods of sitting with short walks.",
+"ru": "разбивать, прерывать"
+},
+{
+"w": "prolonged",
+"p": "adjective",
+"d": "continuing for a long time",
+"e": "Prolonged sitting is linked to health problems.",
+"ru": "длительный"
+}
+]
+},
+{
+"id": "6.2l",
+"type": "podcast",
+"title": "6.2 Podcast: Why sitting is bad for health",
+"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2024/ep-240404",
+"series": "6 Minute English",
+"intro": "BBC Learning English · 6 Minute English · 4 Apr 2024 · 6 min. Listen once for the main idea, then again for the questions.",
+"ex": [
+{
+"t": "tf",
+"q": "Nine hours of sitting is about 60% of our waking life.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "Our bodies were designed for long periods of sitting.",
+"a": false,
+"why": "False: they were not"
+},
+{
+"t": "tf",
+"q": "Sitting for too long can raise glucose and fat levels in the blood.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "Only a long gym session can undo the effects of sitting.",
+"a": false,
+"why": "False: a few minutes of movement helps"
+},
+{
+"t": "mc",
+"q": "On average, how many hours a day do British adults spend sitting?",
+"o": [
+"7 hours",
+"9 hours",
+"12 hours"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Who is Charlotte Edwardson?",
+"o": [
+"a doctor in London",
+"a professor of health and behaviour studies at Leicester University",
+"a fitness trainer"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Why do we sit so much more than before, according to her?",
+"o": [
+"Technology has removed a lot of everyday movement.",
+"People are lazier.",
+"Chairs are more comfortable."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What happens in the body when we sit?",
+"o": [
+"The big leg muscles work harder.",
+"The large leg and buttock muscles are less active and blood circulation falls.",
+"Our heart rate rises."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "About how much more energy does standing use than sitting?",
+"o": [
+"about 20%",
+"about 50%",
+"about 92%"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "About how much more energy does walking use than sitting?",
+"o": [
+"about 20%",
+"about 50%",
+"about 92%"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What is the advice at the end?",
+"o": [
+"go to the gym every day",
+"break up sitting of more than 30 minutes with a few minutes of movement",
+"stop sitting completely"
+],
+"a": 1
+}
+]
+},
+{
+"id": "6.2g",
+"type": "grammar",
+"title": "6.2 Grammar: Comparing with emphasis",
+"rule": "<p><b>far · considerably · a great deal · slightly:</b> Walking uses far more energy than sitting., Standing uses slightly more. — <i>modifier + comparative</i></p><p><b>twice as… as · nowhere near as… as · not nearly as… as:</b> Walking uses nearly twice as much energy as sitting., A short walk is nowhere near as tiring as a gym class. — <i>as + adjective / much + as</i></p><p><b>by far the · the more…, the more…:</b> Sitting is by far the most common activity in an office., The longer you sit, the weaker your muscles become. — <i>superlatives · two changes together</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "Walking burns nearly twice ___ much energy as sitting.",
+"a": [
+"as"
+]
+},
+{
+"t": "gap",
+"q": "A short walk is ___ near as tiring as a gym class.",
+"a": [
+"nowhere"
+]
+},
+{
+"t": "gap",
+"q": "Sitting is by ___ the most common activity in most offices.",
+"a": [
+"far"
+]
+},
+{
+"t": "gap",
+"q": "The ___ you sit, the less your leg muscles work.",
+"a": [
+"longer"
+]
+},
+{
+"t": "gap",
+"q": "Standing uses a great ___ more energy than people expect.",
+"a": [
+"deal"
+]
+},
+{
+"t": "gap",
+"q": "Office workers sit considerably ___ than farmers do.",
+"a": [
+"more"
+]
+},
+{
+"t": "gap",
+"q": "My new job is not ___ as active as my old one.",
+"a": [
+"nearly"
+]
+},
+{
+"t": "gap",
+"q": "Even a two-minute walk is better ___ nothing.",
+"a": [
+"than"
+]
+}
+]
+},
+{
+"id": "6.3v",
+"type": "vocab",
+"title": "6.3 Key words",
+"words": [
+{
+"w": "longevity",
+"p": "noun",
+"d": "long life",
+"e": "Close friendships are often linked to longevity.",
+"ru": "долголетие"
+},
+{
+"w": "accumulate",
+"p": "verb",
+"d": "to gradually collect more and more",
+"e": "Dust accumulates on shelves nobody touches.",
+"ru": "накапливаться"
+},
+{
+"w": "deteriorate",
+"p": "verb",
+"d": "to become worse",
+"e": "Her eyesight began to deteriorate in her seventies.",
+"ru": "ухудшаться"
+},
+{
+"w": "replenish",
+"p": "verb",
+"d": "to fill something up again",
+"e": "Drink water to replenish what you have lost.",
+"ru": "пополнять"
+},
+{
+"w": "intrinsic",
+"p": "adjective",
+"d": "belonging to the basic nature of something",
+"e": "Curiosity is an intrinsic part of human nature.",
+"ru": "внутренний, присущий"
+},
+{
+"w": "counteract",
+"p": "verb",
+"d": "to reduce the effect of something by acting against it",
+"e": "Exercise can counteract some effects of ageing.",
+"ru": "противодействовать"
+},
+{
+"w": "feat",
+"p": "noun",
+"d": "an achievement that needs great skill or strength",
+"e": "Running a marathon at 80 is quite a feat.",
+"ru": "подвиг, достижение"
+},
+{
+"w": "halt",
+"p": "verb",
+"d": "to stop something",
+"e": "The treatment halted the disease’s progress.",
+"ru": "остановить"
+}
+]
+},
+{
+"id": "6.3w",
+"type": "video",
+"title": "6.3 Video: Why do our bodies age?",
+"yt": "GASaqPv0t0g",
+"intro": "TED-Ed · Monica Menesini · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ex": [
+{
+"t": "tf",
+"q": "The oldest person on record lived to more than 120.",
+"a": true,
+"why": "Fact: 122 years"
+},
+{
+"t": "tf",
+"q": "Scientists fully understand how ageing works.",
+"a": false,
+"why": "Myth: the exact mechanisms are still poorly understood"
+},
+{
+"t": "tf",
+"q": "The protective ends of our chromosomes get longer as cells divide.",
+"a": false,
+"why": "Myth: they get shorter"
+},
+{
+"t": "tf",
+"q": "Stem cells become fewer and less effective as we age.",
+"a": true,
+"why": "Fact: they lose their power to renew the body"
+},
+{
+"t": "mc",
+"q": "Which sentence best summarises the video?",
+"o": [
+"Ageing is caused by one faulty gene.",
+"Ageing results from many kinds of damage and decline in our cells, which science is only beginning to understand.",
+"The right diet can stop ageing completely."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "When did the oldest known person die?",
+"o": [
+"1977",
+"1997",
+"2017"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "At about what age is the human body’s capacity set?",
+"o": [
+"70",
+"90",
+"120"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Besides processes inside the body, what drives ageing?",
+"o": [
+"the environment, such as sunlight and toxins",
+"only our genes",
+"the weather"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "How many physiological traits do scientists see as central to ageing?",
+"o": [
+"three",
+"six",
+"nine"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which parts of the cell produce energy?",
+"o": [
+"telomeres",
+"mitochondria",
+"stem cells"
+],
+"a": 1
+}
+]
+},
+{
+"id": "6.3g",
+"type": "grammar",
+"title": "6.3 Grammar: Looking ahead",
+"rule": "<p><b>will have done · will be doing:</b> By 2050 the number of centenarians will have doubled., This time next year she will be celebrating her 100th birthday. — <i>finished before · in progress at a future time</i></p><p><b>be set to · be bound to · be (un)likely to:</b> The number of over-80s is set to rise., Someone is bound to break the record., Most people are unlikely to reach 122. — <i>expected · certain · probable</i></p><p><b>by the time · be on the verge of:</b> By the time you retire, medicine will have changed., Scientists are on the verge of a breakthrough. — <i>future time clause · very soon</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "By 2050, the number of centenarians will ___ doubled.",
+"a": [
+"have"
+]
+},
+{
+"t": "gap",
+"q": "In thirty years, many of us will still ___ working at seventy.",
+"a": [
+"be"
+]
+},
+{
+"t": "gap",
+"q": "The number of people over 80 is ___ to rise sharply.",
+"a": [
+"set"
+]
+},
+{
+"t": "gap",
+"q": "Someone is ___ to break the age record one day.",
+"a": [
+"bound"
+]
+},
+{
+"t": "gap",
+"q": "Most people are ___ to reach 122.",
+"a": [
+"unlikely"
+]
+},
+{
+"t": "gap",
+"q": "By the ___ you retire, medicine will have changed completely.",
+"a": [
+"time"
+]
+},
+{
+"t": "gap",
+"q": "This time next year, she will be ___ her 100th birthday. (celebrate)",
+"a": [
+"celebrating"
+]
+},
+{
+"t": "gap",
+"q": "Scientists may be ___ the verge of understanding why cells age.",
+"a": [
+"on"
+]
+}
+]
+},
+{
+"id": "s",
+"type": "speaking",
+"title": "Speaking: photos, discussion and opinions",
+"ex": []
+},
+{
+"id": "c",
+"type": "check",
+"title": "Unit check",
+"ex": [
+{
+"t": "mc",
+"q": "Which word or phrase means: “a person who is 100 years old or older”?",
+"o": [
+"centenarian",
+"accumulate",
+"blood circulation"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to check or prove that something is correct”?",
+"o": [
+"centenarian",
+"validate",
+"halt"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a short trip to do a job, such as buying something”?",
+"o": [
+"epidemiologist",
+"engineer something out",
+"errand"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “the chances that something will happen”?",
+"o": [
+"odds",
+"replenish",
+"life expectancy"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “involving a lot of sitting and little movement”?",
+"o": [
+"sedentary",
+"swim against the tide",
+"errand"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “the flow of blood around the body”?",
+"o": [
+"candidate",
+"errand",
+"blood circulation"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to do the opposite of what most people do”?",
+"o": [
+"swim against the tide",
+"accumulate",
+"blood circulation"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to divide a long period into shorter parts”?",
+"o": [
+"break up",
+"halt",
+"engineer something out"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “long life”?",
+"o": [
+"intrinsic",
+"longevity",
+"drive someone towards"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to become worse”?",
+"o": [
+"deteriorate",
+"drive someone towards",
+"replenish"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “belonging to the basic nature of something”?",
+"o": [
+"break up",
+"intrinsic",
+"epidemiologist"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “an achievement that needs great skill or strength”?",
+"o": [
+"break up",
+"swim against the tide",
+"feat"
+],
+"a": 2
+}
+]
+}
+]
 }
 ]
 });
