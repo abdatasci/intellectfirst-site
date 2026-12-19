@@ -7580,5 +7580,138 @@
 "not healthy; sick"
 ]
 ]
+},
+"ifge-a2-2-1": {
+"article": {
+"url": "https://newsroom.heart.org/news/the-right-5-a-day-mix-is-2-fruit-and-3-vegetable-servings-for-longer-life",
+"slides": [
+7,
+8,
+9
+],
+"title": "The right 5-a-day mix is 2 fruit and 3 vegetable servings for longer life"
+},
+"words": [
+[
+"fruit",
+"food from a plant, often sweet, like an apple or an orange"
+],
+[
+"vegetable",
+"a plant we eat, like a carrot or a potato"
+],
+[
+"serving",
+"the amount of food for one person at one time"
+],
+[
+"juice",
+"a drink made from fruit"
+],
+[
+"leaf",
+"a flat green part of a plant"
+],
+[
+"diet",
+"the food you usually eat"
+],
+[
+"live longer",
+"to have a longer life"
+],
+[
+"plate",
+"a flat dish for food"
+]
+]
+},
+"ifge-a2-2-2": {
+"podcast": {
+"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/260911",
+"slides": [
+7
+],
+"title": "Talking about desserts",
+"series": "6 Minute English"
+},
+"words": [
+[
+"dessert",
+"sweet food at the end of a meal"
+],
+[
+"pudding",
+"another word for dessert, common in the UK"
+],
+[
+"have a sweet tooth",
+"to love sweet food"
+],
+[
+"starter",
+"a small dish at the start of a meal"
+],
+[
+"sour",
+"with a taste like a lemon"
+],
+[
+"homemade",
+"made at home, not in a shop"
+],
+[
+"flavour",
+"the taste of something"
+],
+[
+"filling",
+"making you feel full"
+]
+]
+},
+"ifge-a2-2-3": {
+"video": {
+"yt": "lEXBxijQREo",
+"slides": [
+7
+],
+"title": "How sugar affects the brain",
+"src": "TED-Ed · YouTube"
+},
+"words": [
+[
+"sugar",
+"a sweet white or brown food"
+],
+[
+"tongue",
+"the part of your mouth that tastes food"
+],
+[
+"taste",
+"to have a flavour; to try food"
+],
+[
+"stomach",
+"the part of the body where food goes"
+],
+[
+"full",
+"not hungry after eating"
+],
+[
+"reward",
+"something good you get for doing something"
+],
+[
+"hidden",
+"difficult to see or find"
+],
+[
+"once in a while",
+"sometimes, not often"
+]
+]
 }
 }

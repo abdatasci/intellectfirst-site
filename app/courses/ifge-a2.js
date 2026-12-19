@@ -830,6 +830,826 @@ IFX.course({
 ]
 }
 ]
+},
+{
+"id": "u2",
+"title": "Food",
+"topic": "Lessons 2.1–2.3",
+"talk": [
+"Photo talk · Imagine a photo of a market stall with tomatoes, purple cauliflower, carrots and grapes. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a big market stall full of colourful fruit and vegetables. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · What should the café sell? Talk about: a big salad, vegetable soup, fruit and yoghurt, rice with vegetables, a sandwich with salad, fresh fruit juice.",
+"Do you have a sweet tooth?",
+"Dessert or a starter: which do you choose?",
+"Photo talk · Imagine a photo of a child’s hand holding an ice cream cone with colourful sprinkles. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of three chocolate ice cream cones on a black plate. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · Which dessert for the party? Talk about: chocolate cake, a big fruit salad, ice cream, homemade biscuits, apple pie, pancakes.",
+"Discuss and decide · How can your friend eat less sugar? Talk about: fruit, not sweets, water, not fizzy drinks, read the label, no sweets at home, dessert only at the weekend, cook at home.",
+"Photo talk · Imagine a photo of a market stall full of colourful sweets and lollipops. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a quiet sweet shop with many glass jars on a blue wall. Describe it for one minute: who, where, what is happening, how they feel.",
+"How much sugar do you eat a day?",
+"Should shops put sweets near the checkout?"
+],
+"lessons": [
+{
+"id": "2.1v",
+"type": "vocab",
+"title": "2.1 Key words",
+"words": [
+{
+"w": "fruit",
+"p": "noun",
+"d": "food from a plant, often sweet, like an apple or an orange",
+"e": "I eat fruit after lunch.",
+"ru": "фрукты"
+},
+{
+"w": "vegetable",
+"p": "noun",
+"d": "a plant we eat, like a carrot or a potato",
+"e": "Carrots are my favourite vegetable.",
+"ru": "овощ"
+},
+{
+"w": "serving",
+"p": "noun",
+"d": "the amount of food for one person at one time",
+"e": "One apple is one serving of fruit.",
+"ru": "порция"
+},
+{
+"w": "juice",
+"p": "noun",
+"d": "a drink made from fruit",
+"e": "Do you want orange juice?",
+"ru": "сок"
+},
+{
+"w": "leaf",
+"p": "noun",
+"d": "a flat green part of a plant",
+"e": "Spinach has big green leaves.",
+"ru": "лист"
+},
+{
+"w": "diet",
+"p": "noun",
+"d": "the food you usually eat",
+"e": "She has a healthy diet.",
+"ru": "питание, рацион"
+},
+{
+"w": "live longer",
+"p": "phrase",
+"d": "to have a longer life",
+"e": "People who exercise often live longer.",
+"ru": "жить дольше"
+},
+{
+"w": "plate",
+"p": "noun",
+"d": "a flat dish for food",
+"e": "Put the rice on your plate.",
+"ru": "тарелка"
+}
+]
+},
+{
+"id": "2.1r",
+"type": "reading",
+"title": "2.1 Reading: Five a day",
+"text": "You often hear this rule: eat five servings of fruit and vegetables every day. But is five the right number? And are all fruit and vegetables the same?\n\nDr Dong Wang and his team in the USA looked at information about nearly 2 million adults. The people lived in 29 countries and territories, and some studies followed them for up to 30 years.\n\nThe answer: five servings a day is the best amount. The best mix is two servings of fruit and three servings of vegetables. People who ate five servings a day had a 13% lower risk of dying early than people who ate only two. And six, seven or more servings? They didn’t give any extra benefit.\n\nSome foods were better than others. Green leafy vegetables, like spinach, lettuce and kale, were very good. So were oranges, berries and carrots. But peas, corn, potatoes and fruit juice didn’t help people live longer.\n\nMost people don’t eat enough. In the USA, only about 1 in 10 adults eat enough fruit and vegetables. A simple idea from the American Heart Association: at every meal, fill half of your plate with fruit and vegetables.\n\nWritten by IF Academy from “The right 5-a-day mix is 2 fruit and 3 vegetable servings for longer life”, American Heart Association (1 March 2021), about a study in the journal Circulation.",
+"ex": [
+{
+"t": "tf",
+"q": "The more fruit and vegetables, the better. Ten a day is better than five.",
+"a": false,
+"why": "Myth: more than five gave no extra benefit"
+},
+{
+"t": "tf",
+"q": "Fruit juice is as good as fresh fruit.",
+"a": false,
+"why": "Myth: juice did not help"
+},
+{
+"t": "tf",
+"q": "Green vegetables like spinach are very good for you.",
+"a": true,
+"why": "Fact"
+},
+{
+"t": "tf",
+"q": "Only about 1 in 10 adults in the USA eat enough fruit and vegetables.",
+"a": true,
+"why": "Fact"
+},
+{
+"t": "mc",
+"q": "How many adults were in the studies?",
+"o": [
+"about 2,000",
+"about 200,000",
+"nearly 2 million",
+"29 million"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What is the best mix?",
+"o": [
+"3 fruit and 2 vegetables",
+"2 fruit and 3 vegetables",
+"5 fruit",
+"5 vegetables"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What happened with more than five servings?",
+"o": [
+"There was no extra benefit.",
+"People got ill.",
+"The risk was 13% lower.",
+"People lived much longer."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which food did NOT help?",
+"o": [
+"spinach",
+"carrots",
+"berries",
+"potatoes"
+],
+"a": 3
+},
+{
+"t": "mc",
+"q": "What is the simple idea at the end?",
+"o": [
+"Drink juice every day.",
+"Fill half your plate with fruit and vegetables.",
+"Eat five meals a day.",
+"Don’t eat corn."
+],
+"a": 1
+}
+]
+},
+{
+"id": "2.1g",
+"type": "grammar",
+"title": "2.1 Grammar: Countable and uncountable nouns",
+"rule": "<p><b>countable · singular:</b> an apple, a carrot — <i>a / an + noun</i></p><p><b>countable · plural:</b> some apples, three carrots — <i>some / number + noun + s</i></p><p><b>uncountable:</b> some rice, some juice, water — <i>no a/an · no plural s</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "I eat ___ orange every morning.",
+"a": [
+"an"
+]
+},
+{
+"t": "gap",
+"q": "Can I have ___ water, please?",
+"a": [
+"some"
+]
+},
+{
+"t": "gap",
+"q": "There’s ___ banana in my bag.",
+"a": [
+"a"
+]
+},
+{
+"t": "gap",
+"q": "We need ___ potatoes for dinner.",
+"a": [
+"some"
+]
+},
+{
+"t": "gap",
+"q": "She wants ___ egg for breakfast.",
+"a": [
+"an"
+]
+},
+{
+"t": "gap",
+"q": "Let’s buy ___ bread at the shop.",
+"a": [
+"some"
+]
+},
+{
+"t": "gap",
+"q": "He’s got ___ big salad for lunch.",
+"a": [
+"a"
+]
+},
+{
+"t": "gap",
+"q": "I’d like ___ rice with my chicken.",
+"a": [
+"some"
+]
+}
+]
+},
+{
+"id": "2.2v",
+"type": "vocab",
+"title": "2.2 Key words",
+"words": [
+{
+"w": "dessert",
+"p": "noun",
+"d": "sweet food at the end of a meal",
+"e": "We had ice cream for dessert.",
+"ru": "десерт"
+},
+{
+"w": "pudding",
+"p": "noun",
+"d": "another word for dessert, common in the UK",
+"e": "What’s for pudding?",
+"ru": "десерт, пудинг"
+},
+{
+"w": "have a sweet tooth",
+"p": "phrase",
+"d": "to love sweet food",
+"e": "My dad has a sweet tooth.",
+"ru": "быть сладкоежкой"
+},
+{
+"w": "starter",
+"p": "noun",
+"d": "a small dish at the start of a meal",
+"e": "I’d like soup as a starter.",
+"ru": "закуска"
+},
+{
+"w": "sour",
+"p": "adjective",
+"d": "with a taste like a lemon",
+"e": "Lemons are very sour.",
+"ru": "кислый"
+},
+{
+"w": "homemade",
+"p": "adjective",
+"d": "made at home, not in a shop",
+"e": "I love homemade bread.",
+"ru": "домашний"
+},
+{
+"w": "flavour",
+"p": "noun",
+"d": "the taste of something",
+"e": "Mango is my favourite ice cream flavour.",
+"ru": "вкус"
+},
+{
+"w": "filling",
+"p": "adjective",
+"d": "making you feel full",
+"e": "Pasta is very filling.",
+"ru": "сытный"
+}
+]
+},
+{
+"id": "2.2l",
+"type": "podcast",
+"title": "2.2 Podcast: Talking about desserts",
+"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/260911",
+"series": "6 Minute English",
+"intro": "BBC Learning English · Real Easy English · Sep 2026 · 6 min. Listen once for the main idea, then again for the questions.",
+"ex": [
+{
+"t": "tf",
+"q": "Georgie thinks ice cream is good after a big meal.",
+"a": true,
+"why": "True: it isn’t too heavy"
+},
+{
+"t": "tf",
+"q": "Phil eats dessert every week.",
+"a": false,
+"why": "False: he rarely eats it, only on special occasions"
+},
+{
+"t": "tf",
+"q": "Knafeh is salty and sweet.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "Phil usually orders a dessert, not a starter.",
+"a": false,
+"why": "False: he usually orders a starter"
+},
+{
+"t": "mc",
+"q": "Where did Phil eat deep-fried ice cream?",
+"o": [
+"in Scotland",
+"in Argentina",
+"in Japan"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What does Georgie always order in restaurants?",
+"o": [
+"a starter",
+"a dessert",
+"a salad"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What kind of desserts does Georgie look for?",
+"o": [
+"fruit desserts",
+"chocolate desserts",
+"cheese desserts"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Where did Georgie first try knafeh?",
+"o": [
+"in Jordan",
+"in Argentina",
+"in Scotland"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What homemade dessert does Phil like?",
+"o": [
+"chocolate cake",
+"apple crumble",
+"brownies"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which ice cream flavour does Phil mention?",
+"o": [
+"mango",
+"lemon",
+"coffee"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "When did Phil eat deep-fried ice cream?",
+"o": [
+"last year",
+"about 20 years ago",
+"as a child"
+],
+"a": 1
+}
+]
+},
+{
+"id": "2.2g",
+"type": "grammar",
+"title": "2.2 Grammar: some and any",
+"rule": "<p><b>positive sentences:</b> There’s some ice cream., I bought some apples. — <i>some</i></p><p><b>negatives:</b> There isn’t any cake., We don’t have any eggs. — <i>not … any</i></p><p><b>questions:</b> Is there any sugar?, Would you like some tea? — <i>any · some for offers</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "There’s ___ chocolate in the cupboard.",
+"a": [
+"some"
+]
+},
+{
+"t": "gap",
+"q": "We don’t have ___ milk. Can you buy it?",
+"a": [
+"any"
+]
+},
+{
+"t": "gap",
+"q": "Are there ___ strawberries in the fridge?",
+"a": [
+"any"
+]
+},
+{
+"t": "gap",
+"q": "Would you like ___ cake?",
+"a": [
+"some"
+]
+},
+{
+"t": "gap",
+"q": "I didn’t eat ___ dessert last night.",
+"a": [
+"any"
+]
+},
+{
+"t": "gap",
+"q": "She made ___ biscuits for the party.",
+"a": [
+"some"
+]
+},
+{
+"t": "gap",
+"q": "Is there ___ ice cream left?",
+"a": [
+"any"
+]
+},
+{
+"t": "gap",
+"q": "Let’s get ___ fruit for the picnic.",
+"a": [
+"some"
+]
+}
+]
+},
+{
+"id": "2.3v",
+"type": "vocab",
+"title": "2.3 Key words",
+"words": [
+{
+"w": "sugar",
+"p": "noun",
+"d": "a sweet white or brown food",
+"e": "Do you take sugar in your tea?",
+"ru": "сахар"
+},
+{
+"w": "tongue",
+"p": "noun",
+"d": "the part of your mouth that tastes food",
+"e": "I burnt my tongue on the hot soup.",
+"ru": "язык (орган)"
+},
+{
+"w": "taste",
+"p": "verb",
+"d": "to have a flavour; to try food",
+"e": "This soup tastes great.",
+"ru": "пробовать на вкус; иметь вкус"
+},
+{
+"w": "stomach",
+"p": "noun",
+"d": "the part of the body where food goes",
+"e": "My stomach is full.",
+"ru": "желудок"
+},
+{
+"w": "full",
+"p": "adjective",
+"d": "not hungry after eating",
+"e": "No more, thanks. I’m full.",
+"ru": "сытый"
+},
+{
+"w": "reward",
+"p": "noun",
+"d": "something good you get for doing something",
+"e": "A sweet is a reward for good work.",
+"ru": "награда"
+},
+{
+"w": "hidden",
+"p": "adjective",
+"d": "difficult to see or find",
+"e": "There is hidden sugar in tomato sauce.",
+"ru": "скрытый"
+},
+{
+"w": "once in a while",
+"p": "phrase",
+"d": "sometimes, not often",
+"e": "I eat cake once in a while.",
+"ru": "время от времени"
+}
+]
+},
+{
+"id": "2.3w",
+"type": "video",
+"title": "2.3 Video: How sugar affects the brain",
+"yt": "lEXBxijQREo",
+"intro": "TED-Ed · Nicole Avena · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ex": [
+{
+"t": "tf",
+"q": "There is sugar in tomato sauce and yoghurt.",
+"a": true,
+"why": "Fact: it is often hidden"
+},
+{
+"t": "tf",
+"q": "Broccoli makes the brain feel the same as sugar.",
+"a": false,
+"why": "Myth: broccoli has no effect"
+},
+{
+"t": "tf",
+"q": "Your stomach can tell your brain that you are full.",
+"a": true,
+"why": "Fact"
+},
+{
+"t": "tf",
+"q": "A piece of cake once in a while is very bad for you.",
+"a": false,
+"why": "Myth: it won’t hurt you"
+},
+{
+"t": "mc",
+"q": "In the example, what does the person take a bite of?",
+"o": [
+"cereal",
+"a carrot",
+"a sandwich"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Where are the taste buds?",
+"o": [
+"on the tongue",
+"in the stomach",
+"in the brain"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What question does the brain’s reward system ask?",
+"o": [
+"“Should I do that again?”",
+"“Am I tired?”",
+"“Is it hot?”"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What is the name of the brain chemical in the video?",
+"o": [
+"dopamine",
+"vitamin C",
+"sugar"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What happens if you eat the same healthy meal for many days?",
+"o": [
+"The brain feels less and less reward.",
+"The brain feels more reward.",
+"You get hungry."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What is the message at the end?",
+"o": [
+"Never eat sugar.",
+"A little sugar sometimes is OK.",
+"Eat cake every day."
+],
+"a": 1
+}
+]
+},
+{
+"id": "2.3g",
+"type": "grammar",
+"title": "2.3 Grammar: How much? How many?",
+"rule": "<p><b>countable:</b> How many sweets do you eat?, a few biscuits — <i>how many · a few</i></p><p><b>uncountable:</b> How much sugar is there?, a little milk — <i>how much · a little</i></p><p><b>both:</b> a lot of apples, a lot of sugar — <i>a lot of</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "How ___ sugar do you put in your tea?",
+"a": [
+"much"
+]
+},
+{
+"t": "gap",
+"q": "How ___ apples do we need?",
+"a": [
+"many"
+]
+},
+{
+"t": "gap",
+"q": "I only ate a ___ biscuits. Three or four.",
+"a": [
+"few"
+]
+},
+{
+"t": "gap",
+"q": "Can I have a ___ milk in my coffee?",
+"a": [
+"little"
+]
+},
+{
+"t": "gap",
+"q": "How ___ chocolate bars did you buy?",
+"a": [
+"many"
+]
+},
+{
+"t": "gap",
+"q": "How ___ water do you drink a day?",
+"a": [
+"much"
+]
+},
+{
+"t": "gap",
+"q": "There are a ___ sweets left. Do you want one?",
+"a": [
+"few"
+]
+},
+{
+"t": "gap",
+"q": "Add a ___ salt to the soup.",
+"a": [
+"little"
+]
+}
+]
+},
+{
+"id": "s",
+"type": "speaking",
+"title": "Speaking: photos, discussion and opinions",
+"ex": []
+},
+{
+"id": "c",
+"type": "check",
+"title": "Unit check",
+"ex": [
+{
+"t": "mc",
+"q": "Which word or phrase means: “food from a plant, often sweet, like an apple or an orange”?",
+"o": [
+"fruit",
+"taste",
+"filling"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “the amount of food for one person at one time”?",
+"o": [
+"vegetable",
+"serving",
+"live longer"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a flat green part of a plant”?",
+"o": [
+"tongue",
+"leaf",
+"taste"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to have a longer life”?",
+"o": [
+"stomach",
+"live longer",
+"fruit"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “sweet food at the end of a meal”?",
+"o": [
+"dessert",
+"once in a while",
+"serving"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to love sweet food”?",
+"o": [
+"hidden",
+"leaf",
+"have a sweet tooth"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “with a taste like a lemon”?",
+"o": [
+"stomach",
+"sour",
+"dessert"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “the taste of something”?",
+"o": [
+"flavour",
+"plate",
+"pudding"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a sweet white or brown food”?",
+"o": [
+"taste",
+"full",
+"sugar"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to have a flavour; to try food”?",
+"o": [
+"taste",
+"filling",
+"sugar"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “not hungry after eating”?",
+"o": [
+"have a sweet tooth",
+"full",
+"filling"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “difficult to see or find”?",
+"o": [
+"hidden",
+"full",
+"sugar"
+],
+"a": 0
+}
+]
+}
+]
 }
 ]
 });
