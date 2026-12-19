@@ -128,7 +128,7 @@ L1 = {
                ['as a result of something before (two words)', 'in turn'], ['not producing the result you want', 'ineffective'],
                ['to try to stop something bad', 'combat'], ['paying calm attention to the present moment', 'mindfulness'],
                ['Complete: I had my car ___ (wash). (one word)', 'washed'],
-               ['Complete: She’s going to ___ her nails done. (one word)', 'have|get']]},
+               ['Complete: She’s going to h___ her nails done. (one word)', 'have']]},
   ],
   'homework': ['Finish your article (140–190 words) and check it with the checklist on your worksheet.',
                'Learn the 8 key words in the IF App (IF General English B2 · Unit 9).',

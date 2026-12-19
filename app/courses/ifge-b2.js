@@ -7451,6 +7451,828 @@ IFX.course({
 ]
 }
 ]
+},
+{
+"id": "u10",
+"title": "Science and discovery",
+"topic": "Lessons 10.1–10.3",
+"talk": [
+"Photo talk · Imagine a photo of a scientist in a white coat looking through a microscope in a busy laboratory. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a black-and-white photo from 1952 of two men in white coats working in a laboratory. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · What would make group projects fairer? Talk about: a list of who did what, each student marks the others, the teacher watches every meeting, individual presentations, rotating leaders, a shared team mark.",
+"Why do you think penicillin took so long to become a medicine?",
+"What can ordinary people do to slow down antibiotic resistance?",
+"Photo talk · Imagine a photo of a gloved hand placing a petri dish under a large white microscope. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of two hands holding red dishes with bacteria growing on them. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · Which research area deserves this year’s prize? Talk about: new antibiotics, clean energy, space exploration, cures for rare diseases, protecting oceans, artificial intelligence.",
+"Discuss and decide · Whose name should the new science building have? Talk about: a forgotten woman scientist, a lab technician, a science teacher, a student who made a discovery, a doctor from the area, a team, not one person.",
+"Photo talk · Imagine a photo of a glowing gold image of a DNA double helix on a dark background. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a researcher in blue protective clothes looking through a microscope. Describe it for one minute: who, where, what is happening, how they feel.",
+"Was it right for Wilkins to show Photo 51 without asking her?",
+"Should Nobel Prizes be given to people after their death?"
+],
+"lessons": [
+{
+"id": "10.1v",
+"type": "vocab",
+"title": "10.1 Key words",
+"words": [
+{
+"w": "credit",
+"p": "noun",
+"d": "praise or recognition for something you have done",
+"e": "She didn’t get any credit for her idea.",
+"ru": "признание (заслуг)"
+},
+{
+"w": "contribution",
+"p": "noun",
+"d": "something you give or do to help achieve a result",
+"e": "Everyone made a contribution to the project.",
+"ru": "вклад"
+},
+{
+"w": "author",
+"p": "noun",
+"d": "a person whose name appears on a book or article as its writer",
+"e": "The article has five authors.",
+"ru": "автор"
+},
+{
+"w": "patent",
+"p": "noun",
+"d": "an official right to be the only one to make or sell an invention",
+"e": "He applied for a patent for his new lock.",
+"ru": "патент"
+},
+{
+"w": "exclude",
+"p": "verb",
+"d": "to deliberately not include someone or something",
+"e": "Two members were excluded from the meeting.",
+"ru": "исключать"
+},
+{
+"w": "underestimate",
+"p": "verb",
+"d": "to think something is smaller or less important than it is",
+"e": "Never underestimate the power of a good night’s sleep.",
+"ru": "недооценивать"
+},
+{
+"w": "bias",
+"p": "noun",
+"d": "an unfair preference for or against someone",
+"e": "The judges were accused of bias.",
+"ru": "предвзятость"
+},
+{
+"w": "persistent",
+"p": "adjective",
+"d": "continuing for a long time; not going away",
+"e": "There is a persistent problem with the heating.",
+"ru": "стойкий, постоянный"
+}
+]
+},
+{
+"id": "10.1r",
+"type": "reading",
+"title": "10.1 Reading: Credit where it’s due",
+"text": "In science, credit matters. When an article is published, the people whose names appear on it are recognised as its authors, and those names help them win jobs, money and promotions. But are the right people always named? A team of economists from several American universities decided to find out, and their results were published in the journal Nature in 2022.\n\nThe team was given access to unusual data: detailed records of who had actually worked on research projects at 52 American colleges and universities between 2013 and 2016. Altogether, 128,859 people on 9,778 research teams were included, from professors to undergraduate students. These records were then linked to the articles and patents that the teams had produced.\n\nThe results were striking. Women who had worked on a project were 13% less likely than their male colleagues to be named as authors of related articles, and 59% less likely to be named on related patents. The gap was found at every level, from graduate students to senior researchers, and in every field, whether most of the scientists were women, as in health, or men, as in engineering.\n\nA survey of more than 2,400 scientists was also carried out. In it, 43% of women said they had been excluded from a paper they had contributed to, compared with 38% of men. Many women felt their work was underestimated, and some said they had experienced bias and stereotyping.\n\nThe researchers point to a famous historical example: Rosalind Franklin, whose work was essential to the discovery of the structure of DNA but who was not named on the original paper. “The gap is persistent, and it is strong,” said Enrico Berkes of The Ohio State University, one of the authors. His colleague Bruce Weinberg argued that there should be no credit gap between men and women at all.\n\nWritten by IF Academy from Ohio State News “Women in science receive less credit for their contributions” (22 June 2022), about M. Ross, B. Glennon, R. Murciano-Goroff, E. Berkes, B. Weinberg and J. Lane, Nature (2022).",
+"ex": [
+{
+"t": "tf",
+"q": "Women in research teams are named as authors as often as men.",
+"a": false,
+"why": "Myth: 13% less likely"
+},
+{
+"t": "tf",
+"q": "The gap is even bigger for patents.",
+"a": true,
+"why": "Fact: 59%"
+},
+{
+"t": "tf",
+"q": "The gap only exists in fields with few women.",
+"a": false,
+"why": "Myth: it appears in all fields"
+},
+{
+"t": "tf",
+"q": "More women than men said they had been left off a paper.",
+"a": true,
+"why": "Fact: 43% vs 38%"
+},
+{
+"t": "mc",
+"q": "What was unusual about the data in the study?",
+"o": [
+"It came from one university.",
+"It showed who had actually worked on each project.",
+"It only included professors.",
+"It was collected in 1950."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How many research teams were included?",
+"o": [
+"52",
+"2,400",
+"9,778",
+"128,859"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Where was the gap in credit found?",
+"o": [
+"only in engineering",
+"only among students",
+"at every level and in every field",
+"only on patents"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What percentage of men in the survey said they had been excluded from a paper?",
+"o": [
+"13%",
+"38%",
+"43%",
+"59%"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Why is Rosalind Franklin mentioned?",
+"o": [
+"She led the study.",
+"She is a famous example of missing credit.",
+"She was named on many patents.",
+"She worked at Ohio State."
+],
+"a": 1
+}
+]
+},
+{
+"id": "10.1g",
+"type": "grammar",
+"title": "10.1 Grammar: The passive: simple tenses and modals",
+"rule": "<p><b>present / past simple:</b> Results are published in journals., The data was collected in 2016. — <i>am / is / are · was / were + past participle</i></p><p><b>present perfect:</b> Many articles have been written about her., The rule has been changed. — <i>has / have been + past participle</i></p><p><b>modals and future:</b> Everyone should be named., The results will be announced tomorrow. — <i>modal + be + past participle</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "Penicillin ___ (discover) in 1928.",
+"a": [
+"was discovered"
+]
+},
+{
+"t": "gap",
+"q": "Thousands of articles ___ (publish) every day.",
+"a": [
+"are published"
+]
+},
+{
+"t": "gap",
+"q": "The new vaccine ___ (test) on 30,000 volunteers so far.",
+"a": [
+"has been tested"
+]
+},
+{
+"t": "gap",
+"q": "All team members should ___ (name) on the paper.",
+"a": [
+"be named"
+]
+},
+{
+"t": "gap",
+"q": "The winners ___ (announce) next Friday.",
+"a": [
+"will be announced"
+]
+},
+{
+"t": "gap",
+"q": "The survey ___ (complete) by more than 2,400 scientists.",
+"a": [
+"was completed"
+]
+},
+{
+"t": "gap",
+"q": "Women’s work must not ___ (ignore).",
+"a": [
+"be ignored"
+]
+},
+{
+"t": "gap",
+"q": "English ___ (speak) in many international labs.",
+"a": [
+"is spoken"
+]
+}
+]
+},
+{
+"id": "10.2v",
+"type": "vocab",
+"title": "10.2 Key words",
+"words": [
+{
+"w": "antibiotic",
+"p": "noun",
+"d": "a medicine that kills bacteria",
+"e": "The doctor gave me antibiotics for my ear infection.",
+"ru": "антибиотик"
+},
+{
+"w": "mould",
+"p": "noun",
+"d": "a soft green or grey growth on old food or in damp places",
+"e": "There’s mould on this bread: throw it away.",
+"ru": "плесень"
+},
+{
+"w": "halo",
+"p": "noun",
+"d": "a ring or circle of light or of something else",
+"e": "The moon had a halo around it.",
+"ru": "ореол, кольцо"
+},
+{
+"w": "suppress",
+"p": "verb",
+"d": "to stop something or hold it back",
+"e": "Some medicines suppress the appetite.",
+"ru": "подавлять"
+},
+{
+"w": "immune system",
+"p": "noun",
+"d": "the body’s defence against infection and disease",
+"e": "Sleep helps your immune system.",
+"ru": "иммунная система"
+},
+{
+"w": "pave the way",
+"p": "phrase",
+"d": "to make something possible in the future",
+"e": "Her research paved the way for new treatments.",
+"ru": "проложить путь"
+},
+{
+"w": "resistance",
+"p": "noun",
+"d": "the ability not to be harmed or affected by something",
+"e": "Some bacteria have developed resistance to antibiotics.",
+"ru": "устойчивость"
+},
+{
+"w": "corpse",
+"p": "noun",
+"d": "a dead body",
+"e": "Scientists studied corpses from the Middle Ages.",
+"ru": "труп"
+}
+]
+},
+{
+"id": "10.2l",
+"type": "podcast",
+"title": "10.2 Podcast: Penicillin: breaking the mould",
+"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english/ep-160922",
+"series": "6 Minute English",
+"intro": "BBC Learning English · 6 Minute English · 22 Sep 2016 · 6 min. Listen once for the main idea, then again for the questions.",
+"ex": [
+{
+"t": "tf",
+"q": "Neil answered the quiz question correctly.",
+"a": true,
+"why": "True: 200 million"
+},
+{
+"t": "tf",
+"q": "Fleming was a Scottish scientist.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "MRSA is a new type of antibiotic.",
+"a": false,
+"why": "False: a superbug resistant to antibiotics"
+},
+{
+"t": "tf",
+"q": "Penicillin helped to conquer diseases like tuberculosis and pneumonia.",
+"a": true,
+"why": "True"
+},
+{
+"t": "mc",
+"q": "Since its first medical use in 1942, how many lives has penicillin saved?",
+"o": [
+"20 million",
+"200 million",
+"2 billion"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What did Alexander Fleming notice in 1928?",
+"o": [
+"Mould on a dish had killed the bacteria near it.",
+"His bacteria had grown faster.",
+"His microscope was broken."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "When was penicillin ready to be used widely?",
+"o": [
+"in the 1930s, for children",
+"during World War Two, for wounded soldiers",
+"in the 1990s"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "According to Christopher Tang, what would be impossible without antibiotics?",
+"o": [
+"modern cancer chemotherapy",
+"vaccines",
+"X-rays"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What does Steve Jones say about penicillin in nature?",
+"o": [
+"It was invented in a lab.",
+"Moulds in soil have produced it for millions of years.",
+"It only exists in the sea."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Where has resistance to penicillin been found?",
+"o": [
+"only in modern hospitals",
+"in corpses from before Columbus",
+"nowhere yet"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Why is resistance growing today?",
+"o": [
+"Penicillin is overused in farming and medicine.",
+"People don’t wash enough.",
+"There is too much mould."
+],
+"a": 0
+}
+]
+},
+{
+"id": "10.2g",
+"type": "grammar",
+"title": "10.2 Grammar: More passive forms",
+"rule": "<p><b>continuous passive:</b> A new antibiotic is being tested., The samples were being checked when the power went off. — <i>am / is / are / was / were being + past participle</i></p><p><b>perfect passive:</b> Resistance has been found all over the world., The dish had been left on the bench. — <i>has / have / had been + past participle</i></p><p><b>by + agent:</b> Penicillin was discovered by Alexander Fleming., Antibiotics are used by millions of people. — <i>Only when the doer is important</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "A new hospital ___ (build) in our town at the moment.",
+"a": [
+"is being built"
+]
+},
+{
+"t": "gap",
+"q": "When the scientist came back from holiday, the dish ___ (leave) open for weeks.",
+"a": [
+"had been left"
+]
+},
+{
+"t": "gap",
+"q": "Over 200 million lives ___ (save) by penicillin so far.",
+"a": [
+"have been saved"
+]
+},
+{
+"t": "gap",
+"q": "The patient ___ (examine) when the doctor was called away.",
+"a": [
+"was being examined"
+]
+},
+{
+"t": "gap",
+"q": "The bacteria ___ (kill) before the scientists noticed.",
+"a": [
+"had been killed"
+]
+},
+{
+"t": "gap",
+"q": "Our street ___ (clean) right now, so we can’t park.",
+"a": [
+"is being cleaned"
+]
+},
+{
+"t": "gap",
+"q": "Penicillin ___ (develop) into a medicine by a team in Oxford.",
+"a": [
+"was developed"
+]
+},
+{
+"t": "gap",
+"q": "Many antibiotics ___ (overuse) in recent years.",
+"a": [
+"have been overused"
+]
+}
+]
+},
+{
+"id": "10.3v",
+"type": "vocab",
+"title": "10.3 Key words",
+"words": [
+{
+"w": "unsung",
+"p": "adjective",
+"d": "not praised or famous, although deserving it",
+"e": "Nurses are the unsung heroes of the hospital.",
+"ru": "незаслуженно забытый"
+},
+{
+"w": "scholarship",
+"p": "noun",
+"d": "money given to a student to help pay for their studies",
+"e": "She won a scholarship to study in Canada.",
+"ru": "стипендия"
+},
+{
+"w": "structure",
+"p": "noun",
+"d": "the way the parts of something are arranged",
+"e": "The structure of the molecule was a mystery.",
+"ru": "структура"
+},
+{
+"w": "isolated",
+"p": "adjective",
+"d": "alone, without contact or support from others",
+"e": "He felt isolated in his new job.",
+"ru": "изолированный"
+},
+{
+"w": "clash",
+"p": "verb",
+"d": "to argue or disagree strongly",
+"e": "The two managers often clashed over money.",
+"ru": "конфликтовать"
+},
+{
+"w": "manuscript",
+"p": "noun",
+"d": "a text before it is published",
+"e": "She sent her manuscript to three publishers.",
+"ru": "рукопись"
+},
+{
+"w": "belligerent",
+"p": "adjective",
+"d": "aggressive and wanting to argue",
+"e": "The customer became belligerent when he was asked to wait.",
+"ru": "агрессивный, воинственный"
+},
+{
+"w": "posthumously",
+"p": "adverb",
+"d": "after a person’s death",
+"e": "The medal was awarded posthumously.",
+"ru": "посмертно"
+}
+]
+},
+{
+"id": "10.3w",
+"type": "video",
+"title": "10.3 Video: Rosalind Franklin: DNA’s unsung hero",
+"yt": "BIP0lYrdirI",
+"intro": "TED-Ed · Cláudio L. Guerra · YouTube · 4 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ex": [
+{
+"t": "tf",
+"q": "Rosalind Franklin was born in London.",
+"a": true,
+"why": "Fact: in 1920"
+},
+{
+"t": "tf",
+"q": "She took the famous X-ray image of DNA called Photo 51.",
+"a": true,
+"why": "Fact: in 1952"
+},
+{
+"t": "tf",
+"q": "She gave Photo 51 to Watson and Crick herself.",
+"a": false,
+"why": "Myth: Wilkins showed it without her knowledge"
+},
+{
+"t": "tf",
+"q": "She shared the Nobel Prize in 1962.",
+"a": false,
+"why": "Myth: she had died in 1958"
+},
+{
+"t": "mc",
+"q": "What did her research on coal help to produce during World War Two?",
+"o": [
+"better gas masks",
+"new fuels for planes",
+"warmer clothes"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Why did she clash with Maurice Wilkins?",
+"o": [
+"He thought she had been hired as his assistant.",
+"He wanted to leave King’s College.",
+"He refused to use X-rays."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "How long did it take to make Photo 51?",
+"o": [
+"about 10 minutes",
+"about 100 hours",
+"about a year"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How were the 1953 papers arranged in the journal?",
+"o": [
+"Her paper was placed first.",
+"Her paper was placed last, so it looked like a confirmation.",
+"Her paper was not published."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What did her later work on viruses lead to?",
+"o": [
+"a Nobel Prize for a colleague in 1982",
+"a new vaccine in 1953",
+"nothing important"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "How did Watson describe her in his book The Double Helix?",
+"o": [
+"as plain-dressing and belligerent",
+"as a brilliant leader",
+"as his best friend"
+],
+"a": 0
+}
+]
+},
+{
+"id": "10.3g",
+"type": "grammar",
+"title": "10.3 Grammar: Passive infinitives and -ing forms",
+"rule": "<p><b>to be + past participle:</b> She wanted to be taken seriously., Her work deserves to be remembered. — <i>want, expect, hope, deserve, need + to be done</i></p><p><b>being + past participle:</b> She hated being treated as an assistant., Nobody likes being ignored. — <i>like, hate, enjoy, avoid, remember + being done</i></p><p><b>after prepositions:</b> She was upset about being left out., Without being asked, he showed the photo. — <i>preposition + being done</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "Every scientist hopes ___ (recognise) for their work.",
+"a": [
+"to be recognised",
+"to be recognized"
+]
+},
+{
+"t": "gap",
+"q": "She was tired of ___ (tell) what to do.",
+"a": [
+"being told"
+]
+},
+{
+"t": "gap",
+"q": "This photo needs ___ (protect) from light.",
+"a": [
+"to be protected"
+]
+},
+{
+"t": "gap",
+"q": "Nobody enjoys ___ (criticise) in public.",
+"a": [
+"being criticised",
+"being criticized"
+]
+},
+{
+"t": "gap",
+"q": "The results are expected ___ (publish) next month.",
+"a": [
+"to be published"
+]
+},
+{
+"t": "gap",
+"q": "He left without ___ (notice).",
+"a": [
+"being noticed"
+]
+},
+{
+"t": "gap",
+"q": "Her contribution deserves ___ (celebrate).",
+"a": [
+"to be celebrated"
+]
+},
+{
+"t": "gap",
+"q": "I remember ___ (take) to the science museum as a child.",
+"a": [
+"being taken"
+]
+}
+]
+},
+{
+"id": "s",
+"type": "speaking",
+"title": "Speaking: photos, discussion and opinions",
+"ex": []
+},
+{
+"id": "c",
+"type": "check",
+"title": "Unit check",
+"ex": [
+{
+"t": "mc",
+"q": "Which word or phrase means: “praise or recognition for something you have done”?",
+"o": [
+"halo",
+"manuscript",
+"credit"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a person whose name appears on a book or article as its writer”?",
+"o": [
+"author",
+"persistent",
+"immune system"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to deliberately not include someone or something”?",
+"o": [
+"isolated",
+"exclude",
+"halo"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “an unfair preference for or against someone”?",
+"o": [
+"bias",
+"isolated",
+"scholarship"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a medicine that kills bacteria”?",
+"o": [
+"isolated",
+"antibiotic",
+"posthumously"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a ring or circle of light or of something else”?",
+"o": [
+"halo",
+"antibiotic",
+"author"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “the body’s defence against infection and disease”?",
+"o": [
+"patent",
+"immune system",
+"belligerent"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “the ability not to be harmed or affected by something”?",
+"o": [
+"underestimate",
+"antibiotic",
+"resistance"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “not praised or famous, although deserving it”?",
+"o": [
+"suppress",
+"unsung",
+"bias"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “the way the parts of something are arranged”?",
+"o": [
+"unsung",
+"structure",
+"clash"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to argue or disagree strongly”?",
+"o": [
+"belligerent",
+"exclude",
+"clash"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “aggressive and wanting to argue”?",
+"o": [
+"mould",
+"unsung",
+"belligerent"
+],
+"a": 2
+}
+]
+}
+]
 }
 ]
 });

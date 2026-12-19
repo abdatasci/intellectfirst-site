@@ -4537,5 +4537,138 @@
 "making you feel worried that you cannot do something"
 ]
 ]
+},
+"ifge-b2-10-1": {
+"article": {
+"url": "https://news.osu.edu/women-in-science-receive-less-credit-for-their-contributions/",
+"slides": [
+7,
+8,
+9
+],
+"title": "Women in science receive less credit for their contributions"
+},
+"words": [
+[
+"credit",
+"praise or recognition for something you have done"
+],
+[
+"contribution",
+"something you give or do to help achieve a result"
+],
+[
+"author",
+"a person whose name appears on a book or article as its writer"
+],
+[
+"patent",
+"an official right to be the only one to make or sell an invention"
+],
+[
+"exclude",
+"to deliberately not include someone or something"
+],
+[
+"underestimate",
+"to think something is smaller or less important than it is"
+],
+[
+"bias",
+"an unfair preference for or against someone"
+],
+[
+"persistent",
+"continuing for a long time; not going away"
+]
+]
+},
+"ifge-b2-10-2": {
+"podcast": {
+"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english/ep-160922",
+"slides": [
+7
+],
+"title": "Penicillin: breaking the mould",
+"series": "6 Minute English"
+},
+"words": [
+[
+"antibiotic",
+"a medicine that kills bacteria"
+],
+[
+"mould",
+"a soft green or grey growth on old food or in damp places"
+],
+[
+"halo",
+"a ring or circle of light or of something else"
+],
+[
+"suppress",
+"to stop something or hold it back"
+],
+[
+"immune system",
+"the body’s defence against infection and disease"
+],
+[
+"pave the way",
+"to make something possible in the future"
+],
+[
+"resistance",
+"the ability not to be harmed or affected by something"
+],
+[
+"corpse",
+"a dead body"
+]
+]
+},
+"ifge-b2-10-3": {
+"video": {
+"yt": "BIP0lYrdirI",
+"slides": [
+7
+],
+"title": "Rosalind Franklin: DNA’s unsung hero",
+"src": "TED-Ed · YouTube"
+},
+"words": [
+[
+"unsung",
+"not praised or famous, although deserving it"
+],
+[
+"scholarship",
+"money given to a student to help pay for their studies"
+],
+[
+"structure",
+"the way the parts of something are arranged"
+],
+[
+"isolated",
+"alone, without contact or support from others"
+],
+[
+"clash",
+"to argue or disagree strongly"
+],
+[
+"manuscript",
+"a text before it is published"
+],
+[
+"belligerent",
+"aggressive and wanting to argue"
+],
+[
+"posthumously",
+"after a person’s death"
+]
+]
 }
 }
