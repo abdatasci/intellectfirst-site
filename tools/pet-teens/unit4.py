@@ -223,7 +223,7 @@ L2 = {
                ['made from chemicals, not found in nature', 'synthetic'], ['to break down naturally without harming the environment', 'biodegrade'],
                ['to slowly break into small parts in nature', 'decompose'], ['very rare (four words)', 'few and far between'],
                ['ugly and unpleasant to look at', 'unsightly'], ['the boxes, bags and plastic that products are sold in', 'packaging'],
-               ['Complete: If we ___ (not recycle), there will be more rubbish.', 'don’t recycle'], ['Complete: ___ we act now, it will be too late. (= if we don’t)', 'Unless']]},
+               ['Complete: If it ___ (not rain) tomorrow, we’ll go to the beach.', 'doesn’t rain'], ['Complete: You’ll miss the bus ___ you hurry. (= if you don’t)', 'unless']]},
   ],
   'homework': ['Finish your article (about 100 words) and check it with the checklist on your worksheet.', 'Do the Podcast and Grammar lessons in the IF App (PET Teens · Unit 4).', 'Write a chain of five first-conditional sentences: “If I use less plastic, … If …”.'],
 }

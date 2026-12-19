@@ -228,7 +228,7 @@ L2 = {
                ['to be given content automatically, not to search for it', 'be fed'], ['the rules a computer uses to choose what you see', 'algorithm'],
                ['the money a company earns', 'revenue'], ['to control something with rules or laws', 'regulate'],
                ['the responsibility or duty to do something', 'onus'], ['a fight you cannot win', 'a losing battle'],
-               ['Complete: I ___ (never / meet) an online friend.', 'have never met'], ['Complete: I ___ (post) a video last night.', 'posted']]},
+               ['Complete: She ___ (never / visit) London.', 'has never visited'], ['Complete: I ___ (post) a video last night.', 'posted']]},
   ],
   'homework': ['Finish your story (about 100 words) and check it with the checklist on your worksheet.', 'Do the Podcast and Grammar lessons in the IF App (PET Teens · Unit 3).', 'Write six true sentences about your online life: three in the present perfect and three in the past simple.'],
 }
@@ -330,7 +330,7 @@ L3 = {
                ['to stop paying attention because something else takes it', 'get distracted'], ['to test your skills in a difficult but interesting way', 'challenge'],
                ['something useful that you can use up', 'resource'], ['to stop working for a short time', 'take a break'],
                ['worried and nervous because of problems or work', 'stressed'], ['sitting quietly and paying attention to your breathing', 'meditation'],
-               ['Complete: If I ___ (study) with music, I lose focus.', 'study'], ['Complete: When I take a break, I ___ (feel) better.', 'feel']]},
+               ['Complete: If I ___ (drink) coffee at night, I can’t sleep.', 'drink'], ['Complete: When I take a break, I ___ (feel) better.', 'feel']]},
   ],
   'homework': ['Finish your email to Alex (about 100 words) and check it with the checklist on your worksheet.', 'Do the Video lesson and the Unit check in the IF App (PET Teens · Unit 3).',
                'Try one way to focus from the video for three days. Write two sentences each day: what you did and how it went.'],

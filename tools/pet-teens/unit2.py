@@ -228,7 +228,7 @@ L2 = {
                ['a product that people buy, sell and trade', 'commodity'], ['very shocking and surprising', 'staggering'],
                ['something burned to give heat or power, like oil', 'fuel'], ['to sell a very large amount of a product, often cheaply', 'flood the market'],
                ['what people eat, how much and how often', 'eating habits'], ['being very overweight in a way that is bad for your health', 'obesity'],
-               ['Complete: How ___ cans of cola do you drink?', 'many'], ['Complete: There isn’t ___ milk left. Just a drop.', 'much']]},
+               ['Complete: There are too ___ sweets in this bag. (much or many?)', 'many'], ['Complete: I’m not hungry. I’ve eaten too ___ chocolate. (much or many?)', 'much']]},
   ],
   'homework': ['Finish your story (about 100 words) and check it with the checklist on your worksheet.', 'Do the Podcast and Grammar lessons in the IF App (PET Teens · Unit 2).', 'Write six sentences about your family’s eating habits with much, many, a few, a little and a lot of.'],
 }
