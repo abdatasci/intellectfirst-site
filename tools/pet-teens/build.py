@@ -24,6 +24,18 @@ def _load(f):
 UNITS = [_load(f) for f in sorted((f for f in os.listdir(HERE) if re.match(r'unit\d+\.py$', f)), key=lambda f: int(re.findall(r'\d+', f)[0]))]
 U = UNITS[0]
 COURSE_NAME = U.COURSE
+# Course settings. tools/pet-teens has none (the defaults below); another course folder (e.g. tools/ifge-b2) links to this
+# script and has its own course.py with the same names.
+CFG = dict(PREFIX='pet-teens', BOOK='b-pet-teens', LEVEL_LINE='B1+ · PET · ages 12–14', WS_TAG='PET TEENS B1+',
+           P2_CHIP='PET Part 2', P3_CHIP='PET Part 3', P3_LANG='Part 3: useful language', SPEAK_TITLE='Speaking: PET Parts 1–4',
+           P2_APP='Part 2', P3_APP='Part 3', APP_FILE='pet-teens.js', WRITE_LINES=14,
+           APP={'id': 'pet-teens', 'track': 'exam', 'level': 'B1', 'icon': '🌙', 'video': True, 'title': 'IF PET Teens B1+',
+                'sub': 'Real articles, BBC podcasts and TED-Ed videos for 12–14s',
+                'blurb': 'IF Academy’s own PET course for teenagers: each unit has a real science article, a BBC 6 Minute English podcast and a TED-Ed video, with the PET reading, listening, speaking and writing tasks around them.'},
+           APP_HEAD=('/* IF PET Teens B1+ (13 Dec 2026): the app side of the class course in IF Online Classroom (decks pet-teens-<unit>-<lesson>).\n'
+                     '   Built by tools/pet-teens/build.py — do not edit by hand. Videos and podcasts play from YouTube; the readings are IF\n'
+                     '   adaptations of CC BY 4.0 articles (credited). All questions are IF Academy\'s own. */\n'))
+if os.path.exists(os.path.join(HERE, 'course.py')): CFG.update({k: v for k, v in vars(_load('course.py')).items() if k.isupper()})
 
 def b64(path, mime):
     return f'data:{mime};base64,' + base64.b64encode(open(path, 'rb').read()).decode()
@@ -263,8 +275,8 @@ def slides_for(les, exn):
             lines = ''.join(f'<line x1="{x + 165}" y1="{y + 30}" x2="660" y2="265" stroke="#D9C48C" stroke-width="3"/>' for x, y in pos)
             ops = ''.join(f'<div class="card o" style="left:{x}px;top:{y}px">{e(o)}</div>' for (x, y), o in zip(pos, b['items']))
             add(shead(eb, b['title'], b['instr'], [('3 min + 1 min', ''), ws]) + f'<div class="body"><div class="p3"><svg width="1320" height="540">{lines}</svg><div class="c">{e(b["centre"])}</div>{ops}</div></div>')
-            add(shead(eb, 'Part 3: useful language', 'Talk for two or three minutes. Agree, disagree and decide together.', [('PET Part 3', ''), ws]) +
-                '<div class="body">' + ''.join(f'<div class="card row qrow"><span class="n">{i + 1}</span>{e(x)}</div>' for i, x in enumerate(b['starters'] + ['I agree with you. / I see what you mean, but…', 'I think we both like… best, don’t we?'])) + '</div>')
+            add(shead(eb, CFG['P3_LANG'], 'Talk for two or three minutes. Agree, disagree and decide together.', [(CFG['P3_CHIP'], ''), ws]) +
+                '<div class="body">' + ''.join(f'<div class="card row qrow"><span class="n">{i + 1}</span>{e(x)}</div>' for i, x in enumerate(b['starters'] + [*CFG.get('P3_END', ['I agree with you. / I see what you mean, but…', 'I think we both like… best, don’t we?'])])) + '</div>')
         elif t == 'p2':
             # PET Speaking Part 2: one slide per photo (Student A, then Student B). Photos: Unsplash License, credited on the slide.
             for j, ph in enumerate(b['photos']):
@@ -273,7 +285,7 @@ def slides_for(les, exn):
                 lang = '<div style="margin-top:10px;font-size:17px;line-height:1.9"><b style="font:900 12px Lato;letter-spacing:.08em;color:#B8902E">USEFUL LANGUAGE</b><br>' + ' · '.join(e(x) for x in b['lang']) + '</div>'
                 fu = f'<div class="card"{k(1)} style="padding:12px 16px;font:italic 21px/1.35 Lora;margin-top:12px;border-left:5px solid #B8902E">Then ask: {e(ph["follow"])}</div>'
                 me, other = ('Student A', 'Student B') if j == 0 else ('Student B', 'Student A')
-                add(shead(eb, f'{b["title"]}: photo {"AB"[j]}', f'{me}: talk about the photo for one minute. {other}: listen, then answer the question.', [('1 min each', ''), ('PET Part 2', ''), ws]) +
+                add(shead(eb, f'{b["title"]}: photo {"AB"[j]}', f'{me}: talk about the photo for one minute. {other}: listen, then answer the question.', [('1 min each', ''), (CFG['P2_CHIP'], ''), ws]) +
                     f'<div class="body" style="display:grid;grid-template-columns:780px 1fr;gap:24px;margin-top:4px"><div><div style="height:540px;background:#EFEAE0;border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center">'
                     f'<img src="{img}" style="max-width:100%;max-height:100%;object-fit:contain"></div><div style="font:12px Lato;color:#6B7280;margin-top:5px">Photo: {e(ph["credit"])} / Unsplash</div></div>'
                     f'<div><div style="font:900 13px Lato;letter-spacing:.08em;color:#B8902E;margin-bottom:8px">TALK ABOUT</div>{tips}{lang}{fu}</div></div>')
@@ -289,9 +301,9 @@ def slides_for(les, exn):
                 if n: cnt += 1
                 em += f'<p><span>{e(x)}</span>' + (f'<i{k(cnt)}>{e(n)}</i>' if n else '') + '</p>'
             add(shead(eb, b['title'], b['instr'], [('20 min', ''), ws]) + f'<div class="body"><div class="card mail"><div class="hd">From: {e(b["from"])} · Subject: {e(b["subject"])}</div>{em}</div></div>')
-            paras = [(x, len(para) <= 60) for para in b['model'].split('\n') for x in (re.split(r'(?<=[.!?])\s+', para) if len(para) > 60 else [para])]
+            paras = [(x, len(para) <= 60, j == len(ss) - 1) for para in b['model'].split('\n') for ss in [re.split(r'(?<=[.!?])\s+', para) if len(para) > 60 else [para]] for j, x in enumerate(ss)]
             add(shead(eb, 'A model email', 'Read the model after you write. What did the writer do for each note? Click for each part.', [('Teacher', 'mu'), ws]) +
-                '<div class="body"><div class="card model">' + ''.join((f'<div style="font:700 26px Lora;margin-bottom:12px">{e(p[1:])}</div>' if p.startswith('§') else f'<div{k(i) if i else ""}>{e(p)}</div>' if ln else f'<span{k(i)}>{e(p)} </span>') + ('<div></div>' if not ln and (i + 1 == len(paras) or paras[i + 1][1]) else '') for i, (p, ln) in enumerate(paras)) + '</div></div>')
+                '<div class="body"><div class="card model">' + ''.join((f'<div style="font:700 26px Lora;margin-bottom:12px">{e(p[1:])}</div>' if p.startswith('§') else f'<div{k(i) if i else ""}>{e(p)}</div>' if ln else f'<span{k(i)}>{e(p)} </span>') + ('<div style="height:8px"></div>' if not ln and end else '') for i, (p, ln, end) in enumerate(paras)) + '</div></div>')
         elif t == 'open':
             txt = e(b['text'])
             for i, a in enumerate(b['items']):
@@ -311,10 +323,10 @@ def slides_for(les, exn):
             tips = ''.join(f'<div class="card row" style="font-size:19px;padding:10px 16px;margin-bottom:8px"><span class="n">{j + 1}</span>{e(x)}</div>' for j, x in enumerate(b['tips']))
             add(shead(eb, b['title'], b['instr'], [('20 min', ''), ws]) +
                 f'<div class="body" style="display:grid;grid-template-columns:1fr 1fr;gap:20px"><div class="card mail" style="font-size:22px"><div class="hd">{e(b.get("source", "Task"))}</div>{pr}</div><div>{tips}</div></div>')
-            paras = [(x, len(para) <= 60) for para in b['model'].split('\n') for x in (re.split(r'(?<=[.!?])\s+', para) if len(para) > 60 else [para])]
-            paras[0] = ('§' + paras[0][0], True)
+            paras = [(x, len(para) <= 60, j == len(ss) - 1) for para in b['model'].split('\n') for ss in [re.split(r'(?<=[.!?])\s+', para) if len(para) > 60 else [para]] for j, x in enumerate(ss)]
+            paras[0] = ('§' + paras[0][0], True, True)
             add(shead(eb, 'A model answer', 'Read the model after you write. What makes it a good answer? Click for each part.', [('Teacher', 'mu'), ws]) +
-                '<div class="body"><div class="card model">' + ''.join((f'<div style="font:700 26px Lora;margin-bottom:12px">{e(p[1:])}</div>' if p.startswith('§') else f'<div{k(i) if i else ""}>{e(p)}</div>' if ln else f'<span{k(i)}>{e(p)} </span>') + ('<div></div>' if not ln and (i + 1 == len(paras) or paras[i + 1][1]) else '') for i, (p, ln) in enumerate(paras)) + '</div></div>')
+                '<div class="body"><div class="card model">' + ''.join((f'<div style="font:700 26px Lora;margin-bottom:12px">{e(p[1:])}</div>' if p.startswith('§') else f'<div{k(i) if i else ""}>{e(p)}</div>' if ln else f'<span{k(i)}>{e(p)} </span>') + ('<div style="height:8px"></div>' if not ln and end else '') for i, (p, ln, end) in enumerate(paras)) + '</div></div>')
     # wrap-up
     add(shead('Wrap-up', 'What can you do now?', 'Look back at the goals. Tick what you can do. Then note your homework.', [('3 min', '')]) +
         '<div class="body">' + ''.join(f'<div class="card goal" style="font-size:23px;padding:15px 22px;margin-bottom:9px"><span style="width:26px;height:26px;border:2.5px solid #1A2744;border-radius:6px;flex:none"></span>{e(g)}</div>' for g in les['goals']) +
@@ -436,7 +448,7 @@ def worksheet(les, exn):
             '</div>'
             f'<div class="qbox"><div class="art">{ART[les.get("art", md["type"])]}</div><img class="q" src="{qr(md["url"])}"><div class="k">{"READ THE ORIGINAL" if md["type"] == "article" else "WATCH THE VIDEO" if md["type"] == "video" else "LISTEN TO THE PODCAST"}</div>'
             f'<div class="t">{e(md["title"])}</div><div class="s">{e(md["src"])}</div><div class="u">{e(md["short"])}</div></div></div>'
-            f'<div class="meta"><div><b>Level</b>B1+ · PET · ages 12–14</div><div><b>Time</b>{e(les["time"])}</div><div><b>Language</b>{e(les["lang"])}</div><div><b>Skills</b>{e(les["skills"])}</div></div>')
+            f'<div class="meta"><div><b>Level</b>{e(CFG['LEVEL_LINE'])}</div><div><b>Time</b>{e(les["time"])}</div><div><b>Language</b>{e(les["lang"])}</div><div><b>Skills</b>{e(les["skills"])}</div></div>')
     out.append(hero)
     for bi, b in enumerate(les['blocks']):
         t, no = b['t'], exn[bi]
@@ -508,11 +520,11 @@ def worksheet(les, exn):
             out.append(sec(no, b['title'], b['ex'], b['instr'], body))
         elif t == 'write':
             em = ''.join(f'<p><span>{e(x)}</span>' + (f'<i>{e(n)}</i>' if n else '') + '</p>' for x, n in b['email'])
-            chk = ['I answered all four notes.', 'I started and finished like an email (Hi…, Write soon / Best wishes).', 'I gave advice with should / If I were you / Why don’t you…?',
+            chk = b.get('chk') or ['I answered all four notes.', 'I started and finished like an email (Hi…, Write soon / Best wishes).', 'I gave advice with should / If I were you / Why don’t you…?',
                    'I used linking words: because, so, but, also.', 'I wrote about 100 words.', 'I checked verbs after should and had better.']
             body = (f'<div class="mail"><div class="hd">From: {e(b["from"])} &nbsp;·&nbsp; Subject: {e(b["subject"])}</div>{em}</div>'
                     '<div class="chk">' + ''.join(f'<div><span class="bx" style="width:4mm;height:4mm;margin-right:2mm"></span>{e(c)}</div>' for c in chk) + '</div>' +
-                    ''.join('<span class="wl"></span>' for _ in range(13)))
+                    ''.join('<span class="wl"></span>' for _ in range(CFG['WRITE_LINES'] - 1)))
             out.append(f'<div class="sec pb"><div class="sh"><span class="no">{no}</span><h2>{e(b["title"])}</h2><span class="lb">{e(b["ex"])}</span></div><p class="in">{e(b["instr"])}</p>{body}</div>')
             key.append((no, b['title'] + ' (model answer)', None, b['model']))
         elif t == 'p2':
@@ -541,7 +553,7 @@ def worksheet(les, exn):
             pr = ''.join(f'<p style="margin-bottom:1.5mm">{e(x)}</p>' for x in b['prompt'])
             body = (f'<div class="mail"><div class="hd">{e(b.get("source", "Task"))}</div>{pr}</div>'
                     '<div class="chk">' + ''.join(f'<div><span class="bx" style="width:4mm;height:4mm;margin-right:2mm"></span>{e(c)}</div>' for c in b['tips']) + '</div>' +
-                    ''.join('<span class="wl"></span>' for _ in range(14)))
+                    ''.join('<span class="wl"></span>' for _ in range(CFG['WRITE_LINES'])))
             out.append(f'<div class="sec pb"><div class="sh"><span class="no">{no}</span><h2>{e(b["title"])}</h2><span class="lb">{e(b["ex"])}</span></div><p class="in">{e(b["instr"])}</p>{body}</div>')
             key.append((no, b['title'] + ' (model answer)', None, b['model']))
     # my words
@@ -563,7 +575,7 @@ TPLF = '<style>' + ''.join(f"@font-face{{font-family:'Lato';font-weight:{w};src:
 def ws_header(les):
     return TPLF + (f'<div style="width:100%;margin:0 15mm;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1A2744;padding-bottom:2mm;font-family:Lato,sans-serif;-webkit-print-color-adjust:exact">'
             f'<span style="display:flex;align-items:center;gap:2mm;font-size:7pt;font-weight:900;letter-spacing:.12em;color:#1A2744"><img src="{SHIELD}" style="height:6.5mm">INTELLECT FIRST ACADEMY</span>'
-            f'<span style="font-size:6.8pt;font-weight:900;letter-spacing:.1em;color:#B8902E">PET TEENS B1+ · UNIT {e(U.UNIT["n"])} · LESSON {e(les["n"].split(".")[1])}</span></div>')
+            f'<span style="font-size:6.8pt;font-weight:900;letter-spacing:.1em;color:#B8902E">{e(CFG['WS_TAG'])} · UNIT {e(U.UNIT["n"])} · LESSON {e(les["n"].split(".")[1])}</span></div>')
 
 def ws_footer(les):
     return TPLF + (f'<div style="width:100%;margin:0 15mm;display:flex;justify-content:space-between;border-top:1px solid #D9D3C4;padding-top:1.5mm;font-family:Lato,sans-serif;font-size:6.8pt;color:#6B7280">'
@@ -609,9 +621,9 @@ def app_course():
                     lessons.append({'id': n + 'q', 'type': 'grammar', 'title': f'{n} Exam practice: {b["title"]}', 'rule': '<p>' + e(b['text']).replace('___', '______') + '</p>' + ''.join(f'<p><b>{L[j]}</b> {e(x)}</p>' for j, x in enumerate(b['opts'])),
                                     'ex': [{'t': 'mc', 'q': f'Which sentence fits gap {j + 1}?', 'o': [f'{L[x]} {b["opts"][x]}' for x in range(len(b['opts']))], 'a': L.index(a)} for j, a in enumerate(b['ans'])]})
                 if b['t'] == 'talk' and b['part'] == 'Speak': talk += b['qs'][:2]
-                if b['t'] == 'p3': talk.append('Part 3 · ' + b['centre'] + ' Talk about: ' + ', '.join(b['items']) + '.')
-                if b['t'] == 'p2': talk += ['Part 2 · Imagine a photo of ' + ph['app'] + '. Describe it for one minute: who, where, what is happening, how they feel.' for ph in b['photos']]
-        lessons.append({'id': 's', 'type': 'speaking', 'title': 'Speaking: PET Parts 1–4', 'ex': []})
+                if b['t'] == 'p3': talk.append(CFG['P3_APP'] + ' · ' + b['centre'] + ' Talk about: ' + ', '.join(b['items']) + '.')
+                if b['t'] == 'p2': talk += [CFG['P2_APP'] + ' · Imagine a photo of ' + ph['app'] + '. Describe it for one minute: who, where, what is happening, how they feel.' for ph in b['photos']]
+        lessons.append({'id': 's', 'type': 'speaking', 'title': CFG['SPEAK_TITLE'], 'ex': []})
         r = random.Random('check-' + M.UNIT['n']); pool = [w['w'] for w in allw]; chk = []
         for w in allw[::2]:
             o = [w['w']] + r.sample([p for p in pool if p != w['w']], 2); r.shuffle(o)
@@ -619,14 +631,9 @@ def app_course():
         lessons.append({'id': 'c', 'type': 'check', 'title': 'Unit check', 'ex': chk})
         nn = M.UNIT['n']
         units.append({'id': 'u' + nn, 'title': M.UNIT['title'], 'topic': f'Lessons {nn}.1–{nn}.3', 'talk': talk, 'lessons': lessons})
-    course = {'id': 'pet-teens', 'track': 'exam', 'level': 'B1', 'icon': '🌙', 'video': True,
-              'title': 'IF PET Teens B1+', 'sub': 'Real articles, BBC podcasts and TED-Ed videos for 12–14s',
-              'blurb': 'IF Academy’s own PET course for teenagers: each unit has a real science article, a BBC 6 Minute English podcast and a TED-Ed video, with the PET reading, listening, speaking and writing tasks around them.',
-              'units': units}
-    head = ('/* IF PET Teens B1+ (13 Dec 2026): the app side of the class course in IF Online Classroom (decks pet-teens-<unit>-<lesson>).\n'
-            '   Built by tools/pet-teens/build.py — do not edit by hand. Videos and podcasts play from YouTube; the readings are IF\n'
-            '   adaptations of CC BY 4.0 articles (credited). All questions are IF Academy\'s own. */\n')
-    open(os.path.join(ROOT, 'app/courses/pet-teens.js'), 'w').write(head + 'IFX.course(' + json.dumps(course, ensure_ascii=False, indent=0) + ');\n')
+    course = dict(CFG['APP'], units=units)
+    head = CFG['APP_HEAD']
+    open(os.path.join(ROOT, 'app/courses', CFG['APP_FILE']), 'w').write(head + 'IFX.course(' + json.dumps(course, ensure_ascii=False, indent=0) + ');\n')
 
 # ============================== main ==============================
 def main():
@@ -642,7 +649,7 @@ def main():
           if only and UM.UNIT['n'] not in only: continue
           U = UM
           for les in UM.LESSONS:
-            deck = 'pet-teens-' + les['id']; out = os.path.join(ROOT, 'lessons', deck)
+            deck = CFG['PREFIX'] + '-' + les['id']; out = os.path.join(ROOT, 'lessons', deck)
             exn = {}; n = 0
             for bi, b in enumerate(les['blocks']):
                 if b['t'] == 'media' and False: continue
@@ -660,7 +667,7 @@ def main():
                 w.write(os.path.join(out, name))
             npages = len(PdfReader(os.path.join(out, 'worksheet.pdf')).pages)
             v = hashlib.md5((hv + str(os.path.getsize(os.path.join(out, 'worksheet.pdf')))).encode()).hexdigest()[:8]
-            entry = {'id': deck, 'book': 'b-pet-teens', 'unit': les['n'], 'title': les['title'], 'slides': cnt, 'w': 2880, 'h': 1620, 'v': v, 'steps': steps, 'plain': True, 'ws': True, 'wk': True}
+            entry = {'id': deck, 'book': CFG['BOOK'], 'unit': les['n'], 'title': les['title'], 'slides': cnt, 'w': 2880, 'h': 1620, 'v': v, 'steps': steps, 'plain': True, 'ws': True, 'wk': True}
             decks = idx['decks'] if isinstance(idx, dict) else idx
             for i, d in enumerate(decks):
                 if d['id'] == deck: decks[i] = entry; break
