@@ -7144,9 +7144,21 @@ IFX.course({
 "talk": [
 "Should every school student learn three languages?",
 "Is it better to learn a language with an app, a teacher or by living abroad?",
+"Part 2 · Imagine a photo of a man pointing and showing another person the way on a city map. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 2 · Imagine a photo of a smiling young girl with big headphones in a classroom. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 3 · Which new language should our school teach? Talk about: Spanish, Chinese, Arabic, French, German, Japanese.",
 "How long have you been learning English?",
 "How long have you been coming to IF Academy?",
-"Part 3 · What should the language club do? Talk about: watch films with subtitles, cook food from other countries, video calls with a school abroad, learn songs, play word games, invite guest speakers."
+"Part 2 · Imagine a photo of a young woman waving at her laptop during a video call in her bedroom. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 2 · Imagine a photo of a group of students chatting and laughing at their desks in a university classroom. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 3 · How can she improve her English this summer? Talk about: a course in the UK, watching series in English, an online tutor, a pen friend, reading easy books in English, an English-speaking summer camp.",
+"Should films always be shown in the original language with subtitles?",
+"Is it rude to speak a language that other people in the room don’t understand?",
+"Part 3 · What should the language club do? Talk about: watch films with subtitles, cook food from other countries, video calls with a school abroad, learn songs, play word games, invite guest speakers.",
+"Part 2 · Imagine a photo of a young woman and a little boy lying in a play tent and laughing over a book. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 2 · Imagine a photo of two women in masks selling food to a customer at a busy street market in Japan. Describe it for one minute: who, where, what is happening, how they feel.",
+"Do you think everyone in the world will speak one language in the future?",
+"Is it more important to speak correctly or to be understood?"
 ],
 "lessons": [
 {
