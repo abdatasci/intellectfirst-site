@@ -18,3 +18,8 @@ APP = {'id': 'ifge-b2', 'track': 'general', 'level': 'B2', 'icon': '🎬', 'vide
 APP_HEAD = ('/* IF General English B2 · Video (19 Dec 2026): the app side of the class course in IF Online Classroom (decks ifge-b2-<unit>-<lesson>).\n'
             '   Built by tools/pet-teens/build.py with tools/ifge-b2/course.py — do not edit by hand. Videos and podcasts play from YouTube or the BBC;\n'
             '   the readings are IF Academy\'s own texts written from the facts of the credited originals. All questions are IF Academy\'s own. */\n')
+
+# Student booklet (tools/ifge-b2/booklet.py, a link to tools/pet-teens/booklet.py) -> lessons/ifge-b2-booklet.pdf
+BOOKLET_TITLE = 'IF General English B2'
+BOOKLET_BLURB = 'Worksheets for all 12 units and 36 lessons: IF texts about real research, BBC podcasts and TED-Ed videos, with key words, grammar, speaking and writing. Answer keys are at the back.'
+BOOKLET_LEVEL = 'B2 Upper-intermediate · teens and adults'
