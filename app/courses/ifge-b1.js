@@ -830,6 +830,826 @@ IFX.course({
 ]
 }
 ]
+},
+{
+"id": "u2",
+"title": "Treasures and memories",
+"topic": "Lessons 2.1–2.3",
+"talk": [
+"Photo talk · Imagine a photo of three people working carefully on an archaeological dig among old stone walls. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a man in a hat kneeling on rocky ground and looking closely at the soil. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · What should the school museum show? Talk about: old family photos, old school books, toys from the past, old coins and money, interviews with grandparents, old maps of the town.",
+"Do you think older people remember the past as better than it was?",
+"Which family tradition would you like to keep in the future?",
+"Photo talk · Imagine a photo of a wooden box full of old black-and-white family photos. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a hand holding two old photos of families from the past. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · What new tradition should our class start? Talk about: a cooking evening with holiday food, a gift swap with small presents, a winter photo competition, a visit to an old people’s home, a concert for parents, a snow sculpture day.",
+"Discuss and decide · Where should the class go? Talk about: an old castle, a history museum, an archaeological dig, an old town centre, a famous tomb, a village museum.",
+"Photo talk · Imagine a photo of rows of ancient clay soldiers standing in a long pit. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a black-and-white photo of people digging the ground with tools. Describe it for one minute: who, where, what is happening, how they feel.",
+"Should archaeologists open the emperor’s tomb? Why or why not?",
+"Why do you think each soldier has a different face?"
+],
+"lessons": [
+{
+"id": "2.1v",
+"type": "vocab",
+"title": "2.1 Key words",
+"words": [
+{
+"w": "dig",
+"p": "verb",
+"d": "to make a hole in the ground",
+"e": "The children dug a hole on the beach.",
+"ru": "копать"
+},
+{
+"w": "archaeologist",
+"p": "noun",
+"d": "a person who studies the past by finding old objects in the ground",
+"e": "An archaeologist found some old coins.",
+"ru": "археолог"
+},
+{
+"w": "mound",
+"p": "noun",
+"d": "a small hill, often made by people",
+"e": "There were eighteen mounds in the field.",
+"ru": "курган, холм"
+},
+{
+"w": "treasure",
+"p": "noun",
+"d": "a group of valuable things, such as gold and jewels",
+"e": "The pirates hid their treasure on an island.",
+"ru": "сокровище"
+},
+{
+"w": "grave",
+"p": "noun",
+"d": "a place in the ground where a dead person is buried",
+"e": "They found an ancient grave under the mound.",
+"ru": "могила"
+},
+{
+"w": "gold",
+"p": "noun",
+"d": "an expensive yellow metal",
+"e": "The ring is made of gold.",
+"ru": "золото"
+},
+{
+"w": "helmet",
+"p": "noun",
+"d": "a hard hat that protects your head",
+"e": "The soldier’s helmet was made of iron.",
+"ru": "шлем"
+},
+{
+"w": "museum",
+"p": "noun",
+"d": "a building where you can see important old or valuable objects",
+"e": "We saw the treasure in a museum in London.",
+"ru": "музей"
+}
+]
+},
+{
+"id": "2.1r",
+"type": "reading",
+"title": "2.1 Reading: The ship in the field",
+"text": "In 1926, Edith Pretty and her husband Frank bought a house and land called Sutton Hoo, in the east of England. On the land there were about eighteen old mounds. Local people told strange stories about them, and Edith wanted to know what was inside.\n\nIn 1938, she asked a local man called Basil Brown to dig. Brown never went to university. He taught himself archaeology, and he worked for the museum in the nearby town of Ipswich. That summer he opened three of the smaller mounds, but he didn’t find very much.\n\nIn May 1939, Brown started work on the biggest mound. The gardener and the gamekeeper helped him. Slowly, he saw lines of old metal pieces in the sand. The wood was gone, but its shape was still there. It was a ship, about 27 metres long! On 14 June he reached the room in the middle of the ship.\n\nSoon, experts from all over the country came to help. They found the richest grave of its time in Europe: gold, silver bowls from far away, a beautiful belt buckle with more than 400 grams of gold and a famous helmet with a face. But they didn’t find a body. Many people think it was the grave of an Anglo-Saxon king, but nobody knows for sure.\n\nEdith Pretty gave all the treasure to the British Museum. A few months later, a war started, so people hid the treasure in tunnels under London to keep it safe. Today, you can see it in the British Museum in London.\n\nWritten by IF Academy from “The Anglo-Saxon ship burial at Sutton Hoo” (British Museum), with facts from the National Trust and National Geographic.",
+"ex": [
+{
+"t": "tf",
+"q": "Basil Brown studied archaeology at university.",
+"a": false,
+"why": "Myth: he taught himself"
+},
+{
+"t": "tf",
+"q": "The ship was about 27 metres long.",
+"a": true,
+"why": "Fact"
+},
+{
+"t": "tf",
+"q": "The archaeologists found the king’s body in the ship.",
+"a": false,
+"why": "Myth: no body survived"
+},
+{
+"t": "tf",
+"q": "Edith Pretty gave the treasure to the British Museum.",
+"a": true,
+"why": "Fact"
+},
+{
+"t": "mc",
+"q": "When did Edith and Frank Pretty buy Sutton Hoo?",
+"o": [
+"1926",
+"1938",
+"1939",
+"1942"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "How did Basil Brown learn archaeology?",
+"o": [
+"at university",
+"from his father",
+"by himself",
+"at the British Museum"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What did Brown find in the sand?",
+"o": [
+"a body",
+"lines of old metal pieces in the shape of a ship",
+"a map",
+"a wooden house"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What was special about the helmet?",
+"o": [
+"It was made of glass.",
+"It had a face.",
+"It was very small.",
+"It belonged to Edith."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Why did people hide the treasure in tunnels?",
+"o": [
+"to keep it safe during a war",
+"because the museum was full",
+"to clean it",
+"because it was too heavy"
+],
+"a": 0
+}
+]
+},
+{
+"id": "2.1g",
+"type": "grammar",
+"title": "2.1 Grammar: The past simple",
+"rule": "<p><b>regular verbs: + -ed:</b> Edith wanted to know. · They helped him., He reached the room on 14 June. — <i>want → wanted · stop → stopped · study → studied</i></p><p><b>irregular verbs:</b> They bought a house. · He found a ship., She gave the treasure to the museum. — <i>buy → bought · find → found · give → gave</i></p><p><b>negatives and questions:</b> He didn’t find a body., Did he go to university? No, he didn’t., When did they find the ship? — <i>didn’t / did + infinitive</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "Edith and Frank ___ the house in 1926. (buy)",
+"a": [
+"bought"
+]
+},
+{
+"t": "gap",
+"q": "Basil Brown ___ go to university. (not)",
+"a": [
+"didn’t"
+]
+},
+{
+"t": "gap",
+"q": "In 1939, he ___ work on the biggest mound. (start)",
+"a": [
+"started"
+]
+},
+{
+"t": "gap",
+"q": "They ___ a famous helmet. (find)",
+"a": [
+"found"
+]
+},
+{
+"t": "gap",
+"q": "___ the experts find a body? No, they didn’t.",
+"a": [
+"Did"
+]
+},
+{
+"t": "gap",
+"q": "Edith ___ the treasure to the museum. (give)",
+"a": [
+"gave"
+]
+},
+{
+"t": "gap",
+"q": "Where ___ people hide the treasure?",
+"a": [
+"did"
+]
+},
+{
+"t": "gap",
+"q": "The war ___ a few months later. (begin)",
+"a": [
+"began"
+]
+}
+]
+},
+{
+"id": "2.2v",
+"type": "vocab",
+"title": "2.2 Key words",
+"words": [
+{
+"w": "nostalgia",
+"p": "noun",
+"d": "a happy but slightly sad feeling when you remember the past",
+"e": "Old songs fill me with nostalgia.",
+"ru": "ностальгия"
+},
+{
+"w": "memory",
+"p": "noun",
+"d": "something you remember from the past",
+"e": "My earliest memory is of the sea.",
+"ru": "воспоминание"
+},
+{
+"w": "childhood",
+"p": "noun",
+"d": "the time when you are a child",
+"e": "She had a happy childhood in the countryside.",
+"ru": "детство"
+},
+{
+"w": "tradition",
+"p": "noun",
+"d": "something people have done in the same way for a long time",
+"e": "It’s a family tradition to eat together on Sundays.",
+"ru": "традиция"
+},
+{
+"w": "be dying for",
+"p": "phrase",
+"d": "to want something very much (informal)",
+"e": "I’m dying for a holiday!",
+"ru": "очень хотеть"
+},
+{
+"w": "rose-tinted",
+"p": "adjective",
+"d": "seeing only the good side of something",
+"e": "He has a rose-tinted view of his school days.",
+"ru": "через розовые очки"
+},
+{
+"w": "queue",
+"p": "verb",
+"d": "to wait in a line",
+"e": "We queued for an hour to see the show.",
+"ru": "стоять в очереди"
+},
+{
+"w": "present",
+"p": "noun",
+"d": "something you give to someone, for example on their birthday",
+"e": "What present did you get for your birthday?",
+"ru": "подарок"
+}
+]
+},
+{
+"id": "2.2l",
+"type": "podcast",
+"title": "2.2 Podcast: Was Christmas better in the past?",
+"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-251225",
+"series": "6 Minute English",
+"intro": "BBC Learning English · 6 Minute English · 25 Dec 2025 · 6 min. Listen once for the main idea, then again for the questions.",
+"ex": [
+{
+"t": "tf",
+"q": "Beth guessed the quiz answer correctly.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "Daryl O’Connor does the same tradition with his own children.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "Catherine Loveday says memory exists to be completely accurate.",
+"a": false,
+"why": "False: accuracy is not its main purpose"
+},
+{
+"t": "tf",
+"q": "Changing our memories a little can sometimes be helpful.",
+"a": true,
+"why": "True"
+},
+{
+"t": "mc",
+"q": "What has become a popular Christmas food in Japan?",
+"o": [
+"turkey ramen",
+"fried chicken",
+"takeaway pizza"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What did Beth use to do with her cousins?",
+"o": [
+"perform shows for the family",
+"cook dinner",
+"go skiing"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Where did Neil grow up?",
+"o": [
+"in snowy Canada",
+"in Japan",
+"in London"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What is the traditional Christmas meal in the UK?",
+"o": [
+"roast turkey with potatoes and sprouts",
+"fried chicken",
+"fish and chips"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What did Daryl O’Connor’s family use to do on Christmas morning?",
+"o": [
+"They queued on the stairs.",
+"They went to the park.",
+"They slept late."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What does Catherine Loveday say about our memories?",
+"o": [
+"They are often rose-tinted.",
+"They are always exact.",
+"They get worse every year."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What is the main message at the end?",
+"o": [
+"Our happy memories may not be exact, but that’s OK.",
+"We should forget the past.",
+"Holidays today are better."
+],
+"a": 0
+}
+]
+},
+{
+"id": "2.2g",
+"type": "grammar",
+"title": "2.2 Grammar: used to",
+"rule": "<p><b>positive:</b> Beth used to perform shows with her cousins., We used to live in a small village. — <i>used to + infinitive</i></p><p><b>negative and questions:</b> I didn’t use to like vegetables., Did you use to believe in Father Frost? — <i>didn’t use to · Did … use to…?</i></p><p><b>used to or past simple?:</b> We used to visit my grandmother every winter. (many times), We visited her last winter. (one time) — <i>one action → past simple</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "When I was a child, I ___ to wake up very early on holidays.",
+"a": [
+"used"
+]
+},
+{
+"t": "gap",
+"q": "My brother didn’t ___ to like presents with clothes in them.",
+"a": [
+"use"
+]
+},
+{
+"t": "gap",
+"q": "___ you use to make snowmen in winter?",
+"a": [
+"Did"
+]
+},
+{
+"t": "gap",
+"q": "We used to ___ on the stairs every morning. (wait)",
+"a": [
+"wait"
+]
+},
+{
+"t": "gap",
+"q": "My family ___ use to have a television when I was small.",
+"a": [
+"didn’t"
+]
+},
+{
+"t": "gap",
+"q": "She used to ___ in Canada. (live)",
+"a": [
+"live"
+]
+},
+{
+"t": "gap",
+"q": "Last year we ___ to the mountains for the holiday. (go)",
+"a": [
+"went"
+]
+},
+{
+"t": "gap",
+"q": "My dad used to ___ us stories every night. (tell)",
+"a": [
+"tell"
+]
+}
+]
+},
+{
+"id": "2.3v",
+"type": "vocab",
+"title": "2.3 Key words",
+"words": [
+{
+"w": "emperor",
+"p": "noun",
+"d": "a man who rules a group of countries",
+"e": "The emperor ruled for 36 years.",
+"ru": "император"
+},
+{
+"w": "tomb",
+"p": "noun",
+"d": "a large grave, often with a building or room",
+"e": "The emperor’s tomb is still closed.",
+"ru": "гробница"
+},
+{
+"w": "soldier",
+"p": "noun",
+"d": "a person in an army",
+"e": "Each soldier has a different face.",
+"ru": "солдат"
+},
+{
+"w": "clay",
+"p": "noun",
+"d": "soft earth that becomes hard when you bake it",
+"e": "The children made bowls from clay.",
+"ru": "глина"
+},
+{
+"w": "well",
+"p": "noun",
+"d": "a deep hole in the ground for getting water",
+"e": "The village got its water from a well.",
+"ru": "колодец"
+},
+{
+"w": "statue",
+"p": "noun",
+"d": "a model of a person or animal, made of stone, metal or clay",
+"e": "There is a statue of a poet in the park.",
+"ru": "статуя"
+},
+{
+"w": "unite",
+"p": "verb",
+"d": "to join together to make one",
+"e": "He united seven kingdoms into one country.",
+"ru": "объединять"
+},
+{
+"w": "paint",
+"p": "noun",
+"d": "a coloured liquid you put on a surface",
+"e": "The paint on the old door is coming off.",
+"ru": "краска"
+}
+]
+},
+{
+"id": "2.3w",
+"type": "video",
+"title": "2.3 Video: The incredible history of China’s terracotta warriors",
+"yt": "mP5p4QbvPtc",
+"intro": "TED-Ed · Megan Campisi and Pen-Pen Chen · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ex": [
+{
+"t": "tf",
+"q": "The clay soldiers were found by archaeologists in 1974.",
+"a": false,
+"why": "Myth: by farmers digging a well"
+},
+{
+"t": "tf",
+"q": "There are more than 8,000 soldiers.",
+"a": true,
+"why": "Fact"
+},
+{
+"t": "tf",
+"q": "All the soldiers look the same.",
+"a": false,
+"why": "Myth: each one is different"
+},
+{
+"t": "tf",
+"q": "The emperor’s real tomb is still closed.",
+"a": true,
+"why": "Fact"
+},
+{
+"t": "mc",
+"q": "Which sentence best summarises the video?",
+"o": [
+"China’s first emperor built a huge clay army to protect him after death.",
+"The soldiers were real people turned into stone.",
+"The army was made last century for tourists."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "How old was Ying Zheng when he became king?",
+"o": [
+"13",
+"26",
+"36"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "How many kingdoms did he unite?",
+"o": [
+"three",
+"seven",
+"twelve"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How many soldiers are in the main pit?",
+"o": [
+"about 600",
+"about 6,000",
+"about 60,000"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What happened to the bright paint?",
+"o": [
+"It dried and came off in the air.",
+"It turned gold.",
+"Farmers washed it off."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Why is the tomb still closed?",
+"o": [
+"Archaeologists don’t want to damage it.",
+"Nobody knows where it is.",
+"It is full of water."
+],
+"a": 0
+}
+]
+},
+{
+"id": "2.3g",
+"type": "grammar",
+"title": "2.3 Grammar: Past continuous and past simple",
+"rule": "<p><b>past continuous:</b> The farmers were digging a well., It was raining. We weren’t working. — <i>was / were + -ing</i></p><p><b>when + past simple:</b> They were digging when they found a head., When they found it, they called the experts. — <i>a long action + a short action</i></p><p><b>while + past continuous:</b> While they were working, one of them hit something hard., While I was watching, I took notes. — <i>while = during the time that</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "The farmers ___ digging a well in 1974.",
+"a": [
+"were"
+]
+},
+{
+"t": "gap",
+"q": "They were working ___ they found a clay head.",
+"a": [
+"when"
+]
+},
+{
+"t": "gap",
+"q": "___ I was watching the video, my phone rang.",
+"a": [
+"While"
+]
+},
+{
+"t": "gap",
+"q": "It was ___ when we arrived at the museum. (rain)",
+"a": [
+"raining"
+]
+},
+{
+"t": "gap",
+"q": "What ___ you doing at eight o’clock last night?",
+"a": [
+"were"
+]
+},
+{
+"t": "gap",
+"q": "She ___ reading when the lights went out.",
+"a": [
+"was"
+]
+},
+{
+"t": "gap",
+"q": "He fell while he ___ climbing the hill.",
+"a": [
+"was"
+]
+},
+{
+"t": "gap",
+"q": "We weren’t ___ attention, so we missed the answer. (pay)",
+"a": [
+"paying"
+]
+}
+]
+},
+{
+"id": "s",
+"type": "speaking",
+"title": "Speaking: photos, discussion and opinions",
+"ex": []
+},
+{
+"id": "c",
+"type": "check",
+"title": "Unit check",
+"ex": [
+{
+"t": "mc",
+"q": "Which word or phrase means: “to make a hole in the ground”?",
+"o": [
+"dig",
+"soldier",
+"present"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a small hill, often made by people”?",
+"o": [
+"archaeologist",
+"mound",
+"helmet"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a place in the ground where a dead person is buried”?",
+"o": [
+"tomb",
+"grave",
+"soldier"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a hard hat that protects your head”?",
+"o": [
+"clay",
+"helmet",
+"dig"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a happy but slightly sad feeling when you remember the past”?",
+"o": [
+"nostalgia",
+"paint",
+"mound"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “the time when you are a child”?",
+"o": [
+"unite",
+"grave",
+"childhood"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to want something very much (informal)”?",
+"o": [
+"clay",
+"be dying for",
+"nostalgia"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to wait in a line”?",
+"o": [
+"queue",
+"museum",
+"memory"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a man who rules a group of countries”?",
+"o": [
+"soldier",
+"well",
+"emperor"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a person in an army”?",
+"o": [
+"soldier",
+"present",
+"emperor"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a deep hole in the ground for getting water”?",
+"o": [
+"childhood",
+"well",
+"present"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to join together to make one”?",
+"o": [
+"unite",
+"well",
+"emperor"
+],
+"a": 0
+}
+]
+}
+]
 }
 ]
 });
