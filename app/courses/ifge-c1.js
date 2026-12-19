@@ -3290,6 +3290,826 @@ IFX.course({
 ]
 }
 ]
+},
+{
+"id": "u5",
+"title": "The art of communication",
+"topic": "Lessons 5.1–5.3",
+"talk": [
+"Photo talk · Imagine a photo of a young woman at a laptop in a bright office. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a young man holding his head in his hands in front of a laptop. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · How can the company make emails less stressful? Talk about: no emails after 7 p.m., a phone call for any disagreement, a short course on writing emails, managers who model a polite tone, a one-hour delay before angry replies are sent, a way to report rude messages.",
+"Do you agree that social media makes us transmit more than we receive?",
+"Who taught you the most about listening?",
+"Photo talk · Imagine a photo of an older couple smiling together on a sofa at home. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of two young women walking up a grassy hill together. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · How can neighbours be encouraged to talk? Talk about: a weekly conversation café, phone-free tables in cafés, a “walk and talk” group, a story evening for old and young, a street party every summer, a board-game night in the library.",
+"Discuss and decide · How can the team communicate better? Talk about: a short meeting at the start of every day, decisions always written down, video on during online calls, a rule to repeat back what you heard, a training day on active listening, fewer people in each meeting.",
+"Photo talk · Imagine a photo of a young couple on a sofa disagreeing; the woman is gesturing and the man holds a tablet. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of three colleagues sitting together with laptops, discussing something on a screen. Describe it for one minute: who, where, what is happening, how they feel.",
+"Is it ever possible to understand someone completely?",
+"Does learning a foreign language make you a better listener?"
+],
+"lessons": [
+{
+"id": "5.1v",
+"type": "vocab",
+"title": "5.1 Key words",
+"words": [
+{
+"w": "curt",
+"p": "adjective",
+"d": "so short that it seems rude",
+"e": "Her curt reply suggested she was annoyed.",
+"ru": "резкий, отрывистый"
+},
+{
+"w": "hostile",
+"p": "adjective",
+"d": "unfriendly and ready to argue",
+"e": "The meeting became hostile after the first question.",
+"ru": "враждебный"
+},
+{
+"w": "ambiguous",
+"p": "adjective",
+"d": "possible to understand in more than one way",
+"e": "An ambiguous message can be read as angry or as busy.",
+"ru": "двусмысленный"
+},
+{
+"w": "ruminate",
+"p": "verb",
+"d": "to keep thinking about something that worries you",
+"e": "He spent the evening ruminating on his manager’s comment.",
+"ru": "зацикливаться, пережёвывать мысли"
+},
+{
+"w": "civility",
+"p": "noun",
+"d": "polite and respectful behaviour",
+"e": "A little civility costs nothing.",
+"ru": "вежливость, учтивость"
+},
+{
+"w": "recipient",
+"p": "noun",
+"d": "the person who receives something",
+"e": "Check the recipient’s name before you press send.",
+"ru": "получатель"
+},
+{
+"w": "tone",
+"p": "noun",
+"d": "the feeling that the way you write or speak expresses",
+"e": "The facts were fine, but the tone was cold.",
+"ru": "тон"
+},
+{
+"w": "escalate",
+"p": "verb",
+"d": "to become more serious or intense",
+"e": "A small misunderstanding escalated into a row.",
+"ru": "обостряться"
+}
+]
+},
+{
+"id": "5.1r",
+"type": "reading",
+"title": "5.1 Reading: Rude by email",
+"text": "If you have ever received a rude email at work, you are far from alone. Research from 2015 found that a third of employees receive at least one rude email every day, and email has become even more central to work since then. Remote working alone has risen from about 5–10% of employees before the pandemic to around a quarter.\n\nResearchers call the problem “email incivility”, and it comes in two forms. Active incivility means hostile, demanding or curt messages. Passive incivility means ignoring someone altogether. Signals that are often read as rude include capital letters, one-word replies such as “Fine” or “OK”, demands without a greeting and missing pleases and thank-yous. Even “per my last email” has become, in one expert’s words, a coded expression of hostility.\n\nThe effects can be surprisingly serious. A study of more than 1,000 employees found that rude emails make it harder to switch off from work, which is linked to anxiety and low mood. Unlike a rude remark, a rude email can be reread again and again, repeating the harm. Being ignored has been linked to poor sleep, partly because uncertainty keeps people checking their inbox.\n\nIn laboratory experiments, psychologist Gary Giumetti found that people who received rude messages did worse on maths tasks, felt less energetic and were less likely to help a stranger pick up spilled pens. Verena Haun, a professor in Germany, found that the effects travel home: rude emails during the week carried stress into the weekend, affecting partners as well. Email, she explains, creates distance, so we forget that the reader has feelings.\n\nThe experts’ advice is simple. If a message is ambiguous, assume the sender was busy rather than rude, and reread it later, when it often seems more neutral. If a problem needs solving, pick up the phone. Before sending an angry reply, pause or go for a walk, and avoid emailing when you are tired. Managers, above all, should model the tone they want, because their teams will copy them.\n\nWritten by IF Academy from The Guardian article “‘Per my last email’: how email incivility can affect us at work” (21 May 2026).",
+"ex": [
+{
+"t": "tf",
+"q": "In one study, a third of employees received at least one rude email a day.",
+"a": true,
+"why": "Fact: research from 2015"
+},
+{
+"t": "tf",
+"q": "Ignoring someone’s email cannot be a form of rudeness.",
+"a": false,
+"why": "Myth: it is passive incivility"
+},
+{
+"t": "tf",
+"q": "A rude email can do more harm than a rude comment.",
+"a": true,
+"why": "Fact: it can be reread again and again"
+},
+{
+"t": "tf",
+"q": "The effects of a rude email stay at work.",
+"a": false,
+"why": "Myth: they can follow people home"
+},
+{
+"t": "mc",
+"q": "What share of employees now work remotely, according to the text?",
+"o": [
+"about 5%",
+"about 10%",
+"around a quarter",
+"about half"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which of these is an example of passive incivility?",
+"o": [
+"writing in capital letters",
+"ignoring a message",
+"a one-word reply",
+"a demand without a greeting"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Why can a rude email be worse than a rude remark?",
+"o": [
+"It is always longer.",
+"It can be reread many times.",
+"More people see it.",
+"It arrives at night."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What did people do after receiving rude messages in Giumetti’s experiments?",
+"o": [
+"They worked faster.",
+"They helped strangers more.",
+"They did worse on maths tasks.",
+"They slept better."
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What should you do with an ambiguous email, according to the experts?",
+"o": [
+"reply immediately",
+"forward it to your manager",
+"assume the sender was busy",
+"ignore it"
+],
+"a": 2
+}
+]
+},
+{
+"id": "5.1g",
+"type": "grammar",
+"title": "5.1 Grammar: A polite, formal register",
+"rule": "<p><b>softer requests:</b> I would be grateful if you could send the file., I was wondering whether we could move the meeting., Would it be possible to have more time? — <i>would · was wondering · would it be possible</i></p><p><b>bad news:</b> I am afraid that we cannot accept late work., Unfortunately, the room is not available. — <i>I am afraid (that) · unfortunately</i></p><p><b>formal openings and closings:</b> Further to your email of Monday, …, With regard to the schedule, …, Please do not hesitate to contact me. — <i>fixed phrases</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "I would be ___ if you could send the report by Friday.",
+"a": [
+"grateful"
+]
+},
+{
+"t": "gap",
+"q": "I was ___ whether we could move the meeting to Thursday.",
+"a": [
+"wondering"
+]
+},
+{
+"t": "gap",
+"q": "Would it be ___ to have one more day for the project?",
+"a": [
+"possible"
+]
+},
+{
+"t": "gap",
+"q": "I am ___ that we are unable to offer a refund.",
+"a": [
+"afraid"
+]
+},
+{
+"t": "gap",
+"q": "___ to your email of Monday, please find the figures attached.",
+"a": [
+"Further"
+]
+},
+{
+"t": "gap",
+"q": "With ___ to the schedule, I have one question.",
+"a": [
+"regard"
+]
+},
+{
+"t": "gap",
+"q": "Please do not ___ to contact me if anything is unclear.",
+"a": [
+"hesitate"
+]
+},
+{
+"t": "gap",
+"q": "I wonder ___ you could clarify one point for me.",
+"a": [
+"if"
+]
+}
+]
+},
+{
+"id": "5.2v",
+"type": "vocab",
+"title": "5.2 Key words",
+"words": [
+{
+"w": "chinwag",
+"p": "noun",
+"d": "informal: a long, pleasant conversation between friends",
+"e": "We had a good chinwag over lunch.",
+"ru": "душевная болтовня"
+},
+{
+"w": "chatter away",
+"p": "phrasal verb",
+"d": "to talk quickly and happily for a long time",
+"e": "The children chattered away in the back of the car.",
+"ru": "болтать без умолку"
+},
+{
+"w": "enrich",
+"p": "verb",
+"d": "to improve something by adding something to it",
+"e": "Travel enriches your understanding of other people.",
+"ru": "обогащать"
+},
+{
+"w": "survival instinct",
+"p": "noun",
+"d": "a natural reaction that helps you stay safe",
+"e": "Making friends quickly was a survival instinct.",
+"ru": "инстинкт выживания"
+},
+{
+"w": "tittle-tattle",
+"p": "noun",
+"d": "unkind or untrue talk about other people’s lives",
+"e": "Ignore the office tittle-tattle.",
+"ru": "сплетни"
+},
+{
+"w": "talk over someone",
+"p": "phrasal verb",
+"d": "to speak loudly while someone else is talking, so they cannot be heard",
+"e": "It’s rude to talk over people in meetings.",
+"ru": "перебивать, заглушать"
+},
+{
+"w": "build bridges",
+"p": "idiom",
+"d": "to improve relationships between people who are different or disagree",
+"e": "The project helped build bridges between the two communities.",
+"ru": "наводить мосты"
+},
+{
+"w": "transmit",
+"p": "verb",
+"d": "to send out a message or information",
+"e": "Some people only transmit and never receive.",
+"ru": "передавать, транслировать"
+}
+]
+},
+{
+"id": "5.2l",
+"type": "podcast",
+"title": "5.2 Podcast: The art of conversation",
+"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2022/ep-221124",
+"series": "6 Minute English",
+"intro": "BBC Learning English · 6 Minute English · 24 Nov 2022 · 6 min. Listen once for the main idea, then again for the questions.",
+"ex": [
+{
+"t": "tf",
+"q": "The record-breaking conversation took place in Latvia.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "For the presenter, good conversation is mainly about speaking well.",
+"a": false,
+"why": "False: listening as much as speaking"
+},
+{
+"t": "tf",
+"q": "Tittle-tattle is kind talk about other people.",
+"a": false,
+"why": "False: it is usually unkind, disapproving or untrue"
+},
+{
+"t": "tf",
+"q": "If you talk over someone, you drown them out by talking more loudly.",
+"a": true,
+"why": "True"
+},
+{
+"t": "mc",
+"q": "In 2012 a competition in Latvia broke the world record for the longest telephone conversation. How long did it last?",
+"o": [
+"24 hours and 4 minutes",
+"54 hours and 4 minutes",
+"84 hours and 4 minutes"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Who is the radio presenter the programme hears from?",
+"o": [
+"Nihal Arthanayake",
+"Neil deGrasse Tyson",
+"Andrew Palmer"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What has social media encouraged us to do, in his view?",
+"o": [
+"listen more",
+"transmit more than we receive",
+"speak more politely"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Who taught him the value of listening?",
+"o": [
+"his teacher",
+"his mother, a nurse who loved talking to people",
+"his first boss"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Why was conversation a survival instinct for him at school?",
+"o": [
+"It helped him pass exams.",
+"It helped him make friends and feel protected.",
+"It helped him get a job."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What are the two kinds of listening he describes?",
+"o": [
+"fast and slow",
+"listening to reply and listening to understand",
+"polite and rude"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What does listening to understand help to do?",
+"o": [
+"win arguments",
+"build bridges",
+"save time"
+],
+"a": 1
+}
+]
+},
+{
+"id": "5.2g",
+"type": "grammar",
+"title": "5.2 Grammar: Ellipsis and substitution",
+"rule": "<p><b>so · not:</b> “Is she coming?” “I think so.”, “Will it rain?” “I hope not.” — <i>replace a whole clause</i></p><p><b>to · auxiliaries:</b> “Would you like to join us?” “I’d love to.”, She listens more than he does., “You talk over people.” “No, I don’t!” — <i>replace the rest of the verb phrase</i></p><p><b>do so · neither / nor:</b> He asked me to put my phone away, and I did so., I don’t interrupt, and neither does my sister. — <i>formal do so · neither + auxiliary + subject</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "“Is your brother coming tonight?” “I think ___.”",
+"a": [
+"so"
+]
+},
+{
+"t": "gap",
+"q": "“Will the meeting run late?” “I hope ___.”",
+"a": [
+"not"
+]
+},
+{
+"t": "gap",
+"q": "“Would you like to come with us?” “I’d love ___.”",
+"a": [
+"to"
+]
+},
+{
+"t": "gap",
+"q": "She listens more carefully than her brother ___.",
+"a": [
+"does"
+]
+},
+{
+"t": "gap",
+"q": "He asked me to switch off my phone, and I did ___.",
+"a": [
+"so"
+]
+},
+{
+"t": "gap",
+"q": "I don’t interrupt people, and ___ does my sister.",
+"a": [
+"neither"
+]
+},
+{
+"t": "gap",
+"q": "“Have you replied yet?” “No, but I’m about ___.”",
+"a": [
+"to"
+]
+},
+{
+"t": "gap",
+"q": "“You never listen!” “Yes, I ___!”",
+"a": [
+"do"
+]
+}
+]
+},
+{
+"id": "5.3v",
+"type": "vocab",
+"title": "5.3 Key words",
+"words": [
+{
+"w": "animosity",
+"p": "noun",
+"d": "a strong feeling of dislike or anger",
+"e": "There was real animosity between the two teams.",
+"ru": "враждебность"
+},
+{
+"w": "simplistic",
+"p": "adjective",
+"d": "making something seem much simpler than it really is",
+"e": "“Just work harder” is a simplistic answer.",
+"ru": "упрощённый"
+},
+{
+"w": "subjective",
+"p": "adjective",
+"d": "based on personal feelings, not facts",
+"e": "Whether a film is good is largely subjective.",
+"ru": "субъективный"
+},
+{
+"w": "perception",
+"p": "noun",
+"d": "the way you see or understand something",
+"e": "Our perception of time changes when we are bored.",
+"ru": "восприятие"
+},
+{
+"w": "stimulus",
+"p": "noun",
+"d": "something that causes a reaction (plural: stimuli)",
+"e": "Babies react to every new stimulus.",
+"ru": "раздражитель, стимул"
+},
+{
+"w": "facilitate",
+"p": "verb",
+"d": "to make something easier",
+"e": "A clear agenda facilitates discussion.",
+"ru": "облегчать, содействовать"
+},
+{
+"w": "assume",
+"p": "verb",
+"d": "to accept something as true without checking",
+"e": "Never assume that silence means agreement.",
+"ru": "предполагать"
+},
+{
+"w": "feedback",
+"p": "noun",
+"d": "reactions that tell you how your message is received",
+"e": "Watch your listener’s face for feedback.",
+"ru": "обратная связь"
+}
+]
+},
+{
+"id": "5.3w",
+"type": "video",
+"title": "5.3 Video: How miscommunication happens (and how to avoid it)",
+"yt": "gCfzeONu3Mo",
+"intro": "TED-Ed · Katherine Hampsten · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ex": [
+{
+"t": "tf",
+"q": "Communication is like throwing a ball to someone and walking away.",
+"a": false,
+"why": "Myth: that is the simplistic transmission model"
+},
+{
+"t": "tf",
+"q": "Speaking the same language in the same room guarantees understanding.",
+"a": false,
+"why": "Myth: even then, communication is complex"
+},
+{
+"t": "tf",
+"q": "Each person hears a message through their own experience.",
+"a": true,
+"why": "Fact: our filters shift the meaning"
+},
+{
+"t": "tf",
+"q": "Adding more people to a conversation makes it only slightly more complicated.",
+"a": false,
+"why": "Myth: the complexity grows very quickly"
+},
+{
+"t": "mc",
+"q": "Which sentence best summarises the video?",
+"o": [
+"Miscommunication is caused mainly by people who speak unclearly.",
+"Meaning is created together and filtered through each person’s experience, so we must listen actively.",
+"Face-to-face communication never goes wrong."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How does the transmission model see communication?",
+"o": [
+"as a message moving directly from one person to another",
+"as a game played by many people",
+"as a conversation without words"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What is the transactional model compared to?",
+"o": [
+"a phone call",
+"a game of catch",
+"a letter"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "In the transactional model, how is meaning created?",
+"o": [
+"by the speaker alone",
+"by the listener alone",
+"together"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What is the message compared to as it passes back and forth?",
+"o": [
+"a lump of clay",
+"a glass of water",
+"a stone"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which distractions does the video mention?",
+"o": [
+"traffic or a growling stomach",
+"music and television",
+"bright lights"
+],
+"a": 0
+}
+]
+},
+{
+"id": "5.3g",
+"type": "grammar",
+"title": "5.3 Grammar: Signposting an argument",
+"rule": "<p><b>admitting a point:</b> Admittedly, email is fast., Granted, the plan is expensive. — <i>I accept this…</i></p><p><b>turning to the other side:</b> That said, it is easily misread., Even so, it is worth trying. — <i>…but</i></p><p><b>adding, restating, summing up:</b> What is more, it saves time., By the same token, …, In other words, …, Above all, …, To sum up, … — <i>a stronger point · the same logic · a clearer version · the key point · the end</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "___, the plan is expensive, but it will pay for itself.",
+"a": [
+"Admittedly"
+]
+},
+{
+"t": "gap",
+"q": "It is expensive. That ___, it will save money in the long run.",
+"a": [
+"said"
+]
+},
+{
+"t": "gap",
+"q": "It saves money. What is ___, it saves time.",
+"a": [
+"more"
+]
+},
+{
+"t": "gap",
+"q": "We trust teachers to teach. By the same ___, we should trust them to assess.",
+"a": [
+"token"
+]
+},
+{
+"t": "gap",
+"q": "Meaning is shaped by both people. In other ___, nobody controls it alone.",
+"a": [
+"words"
+]
+},
+{
+"t": "gap",
+"q": "___ all, know who you are talking to.",
+"a": [
+"Above"
+]
+},
+{
+"t": "gap",
+"q": "Granted, email is fast. Even ___, it is easily misread.",
+"a": [
+"so"
+]
+},
+{
+"t": "gap",
+"q": "To ___ up, good communication is a shared effort.",
+"a": [
+"sum"
+]
+}
+]
+},
+{
+"id": "s",
+"type": "speaking",
+"title": "Speaking: photos, discussion and opinions",
+"ex": []
+},
+{
+"id": "c",
+"type": "check",
+"title": "Unit check",
+"ex": [
+{
+"t": "mc",
+"q": "Which word or phrase means: “so short that it seems rude”?",
+"o": [
+"hostile",
+"curt",
+"talk over someone"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “possible to understand in more than one way”?",
+"o": [
+"assume",
+"chinwag",
+"ambiguous"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “polite and respectful behaviour”?",
+"o": [
+"subjective",
+"civility",
+"talk over someone"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “the feeling that the way you write or speak expresses”?",
+"o": [
+"ambiguous",
+"stimulus",
+"tone"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “informal: a long, pleasant conversation between friends”?",
+"o": [
+"feedback",
+"subjective",
+"chinwag"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to improve something by adding something to it”?",
+"o": [
+"enrich",
+"build bridges",
+"civility"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “unkind or untrue talk about other people’s lives”?",
+"o": [
+"facilitate",
+"perception",
+"tittle-tattle"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to improve relationships between people who are different or disagree”?",
+"o": [
+"build bridges",
+"enrich",
+"recipient"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a strong feeling of dislike or anger”?",
+"o": [
+"talk over someone",
+"hostile",
+"animosity"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “based on personal feelings, not facts”?",
+"o": [
+"subjective",
+"survival instinct",
+"recipient"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “something that causes a reaction (plural: stimuli)”?",
+"o": [
+"stimulus",
+"tittle-tattle",
+"facilitate"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to accept something as true without checking”?",
+"o": [
+"tittle-tattle",
+"facilitate",
+"assume"
+],
+"a": 2
+}
+]
+}
+]
 }
 ]
 });

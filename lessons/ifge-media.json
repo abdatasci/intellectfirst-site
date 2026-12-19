@@ -533,120 +533,91 @@
 ]
 },
 "ifge-c1-5-1": {
-"video": {
-"yt": "3klMM9BkW5o",
-"slides": [
-9,
-10
-],
-"title": "How to use rhetoric to get what you want"
-},
 "article": {
-"url": "https://www.theguardian.com/lifeandstyle/2009/mar/08/power-of-persuasion",
+"url": "https://www.theguardian.com/global/2026/may/21/email-incivility-can-affect-us-at-work",
 "slides": [
-17
+7,
+8,
+9
 ],
-"title": "The power of persuasion"
-},
-"podcast": {
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2022/ep-220414",
-"slides": [
-21
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/220414_6min_english_rhetoric_download.mp3",
-"title": "Rhetoric: How persuasive are you?"
+"title": "‘Per my last email’: how email incivility can affect us at work"
 },
 "words": [
 [
-"rhetoric",
-"the art of using language to persuade people"
+"curt",
+"so short that it seems rude"
 ],
 [
-"credibility",
-"the quality of being trusted and believed"
+"hostile",
+"unfriendly and ready to argue"
 ],
 [
-"to enlist",
-"to get someone’s help or support"
+"ambiguous",
+"possible to understand in more than one way"
 ],
 [
-"analogy",
-"a comparison that explains one thing by another"
+"ruminate",
+"to keep thinking about something that worries you"
 ],
 [
-"to rally",
-"to bring people together to support a cause"
+"civility",
+"polite and respectful behaviour"
 ],
 [
-"to incite",
-"to encourage people to do something violent or bad"
+"recipient",
+"the person who receives something"
 ],
 [
-"inherently",
-"as a natural, basic part of something"
+"tone",
+"the feeling that the way you write or speak expresses"
 ],
 [
-"virtue",
-"moral goodness, or a good quality"
+"escalate",
+"to become more serious or intense"
 ]
 ]
 },
 "ifge-c1-5-2": {
-"video": {
-"yt": "i3ku5nx4tMU",
-"slides": [
-9,
-10
-],
-"title": "4 things all great listeners know"
-},
-"article": {
-"url": "https://www.theguardian.com/lifeandstyle/2016/nov/25/how-to-be-a-good-listener-the-experts-guide",
-"slides": [
-17
-],
-"title": "How to be a good listener: the experts’ guide"
-},
 "podcast": {
 "page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2022/ep-221124",
 "slides": [
-21
+7
 ],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/221124_6_min_english_art_of_conversation_download.mp3",
-"title": "The art of conversation"
+"title": "The art of conversation",
+"series": "6 Minute English"
 },
 "words": [
 [
-"attentiveness",
-"the quality of listening and watching carefully"
+"chinwag",
+"informal: a long, pleasant conversation between friends"
 ],
 [
-"to convey",
-"to communicate an idea or a feeling"
+"chatter away",
+"to talk quickly and happily for a long time"
 ],
 [
-"to interject",
-"to say something while another person is speaking"
+"enrich",
+"to improve something by adding something to it"
 ],
 [
-"open-ended",
-"allowing a free answer, not just yes or no"
+"survival instinct",
+"a natural reaction that helps you stay safe"
 ],
 [
-"clarification",
-"an explanation that makes something easier to understand"
+"tittle-tattle",
+"unkind or untrue talk about other people’s lives"
 ],
 [
-"to muster",
-"to find enough courage, energy or attention"
+"talk over someone",
+"to speak loudly while someone else is talking, so they cannot be heard"
 ],
 [
-"to foster",
-"to help something to develop"
+"build bridges",
+"to improve relationships between people who are different or disagree"
 ],
 [
-"non-judgmental",
-"not quick to criticise or to decide that someone is wrong"
+"transmit",
+"to send out a message or information"
 ]
 ]
 },
@@ -654,25 +625,10 @@
 "video": {
 "yt": "gCfzeONu3Mo",
 "slides": [
-9,
-10
+7
 ],
-"title": "How miscommunication happens (and how to avoid it)"
-},
-"article": {
-"url": "https://www.theguardian.com/global/2026/may/21/email-incivility-can-affect-us-at-work",
-"slides": [
-17
-],
-"title": "‘Per my last email’: how email incivility can affect us at work"
-},
-"podcast": {
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260702",
-"slides": [
-21
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/260702_6_minute_english_rude_emails_download.mp3",
-"title": "Rude emails"
+"title": "How miscommunication happens (and how to avoid it)",
+"src": "TED-Ed · YouTube"
 },
 "words": [
 [
@@ -685,27 +641,27 @@
 ],
 [
 "subjective",
-"based on personal feelings, not on facts"
+"based on personal feelings, not facts"
 ],
 [
 "perception",
 "the way you see or understand something"
 ],
 [
-"connotation",
-"a feeling or idea that a word suggests beyond its basic meaning"
-],
-[
 "stimulus",
-"something that causes a reaction"
+"something that causes a reaction (plural: stimuli)"
 ],
 [
-"to facilitate",
+"facilitate",
 "to make something easier"
 ],
 [
-"to assume",
+"assume",
 "to accept something as true without checking"
+],
+[
+"feedback",
+"reactions that tell you how your message is received"
 ]
 ]
 },
