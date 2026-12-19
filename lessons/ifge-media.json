@@ -400,120 +400,91 @@
 ]
 },
 "ifge-c1-4-1": {
-"video": {
-"yt": "ZQUxL4Jm1Lo",
-"slides": [
-9,
-10
-],
-"title": "What is imposter syndrome and how can you combat it?"
-},
 "article": {
 "url": "https://www.theguardian.com/lifeandstyle/2013/nov/09/impostor-syndrome-oliver-burkeman",
 "slides": [
-17
+7,
+8,
+9
 ],
 "title": "This column will change your life: do you feel a fraud?"
 },
-"podcast": {
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2023/ep-230817",
-"slides": [
-21
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/230817_6_minute_english_unhappy_at_work_download.mp3",
-"title": "Are you unhappy at work?"
-},
 "words": [
 [
-"accomplishment",
-"something impressive that you have achieved"
+"impostor",
+"a person who pretends to be someone or something they are not"
 ],
 [
-"unwarranted",
-"not justified by the facts"
+"expose",
+"to show the truth about someone or something hidden"
 ],
 [
-"pervasive",
-"present everywhere in a group or place"
+"downshift",
+"to change to a less demanding job or way of life"
 ],
 [
-"accolade",
-"a prize or public praise for an achievement"
+"mentor",
+"an experienced person who advises someone with less experience"
 ],
 [
-"to downplay",
-"to make something seem less important than it is"
+"irony",
+"a situation that is strange because it is the opposite of what you expect"
 ],
 [
-"to banish",
-"to get rid of something completely"
+"insecurity",
+"a lack of confidence in yourself"
 ],
 [
-"peer",
-"a person of the same age, level or position as you"
+"competent",
+"having the skills to do something well enough"
 ],
 [
-"frank",
-"honest and direct, even about difficult things"
+"self-doubt",
+"a lack of belief in your own abilities"
 ]
 ]
 },
 "ifge-c1-4-2": {
-"video": {
-"yt": "iDbdXTMnOmE",
-"slides": [
-9,
-10
-],
-"title": "How to manage your time more effectively (according to machines)"
-},
-"article": {
-"url": "https://www.theguardian.com/lifeandstyle/2020/jan/27/one-ping-after-another-how-constant-notifications-are-driving-us-to-distraction",
-"slides": [
-17
-],
-"title": "One ping after another: why everyone needs a notification detox"
-},
 "podcast": {
 "page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2024/ep-240201",
 "slides": [
-21
+7
 ],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/240201_6_minute_english_future_of_work_download.mp3",
-"title": "What is the future of work?"
+"title": "What is the future of work?",
+"series": "6 Minute English"
 },
 "words": [
 [
-"to prioritise",
-"to decide which tasks matter most and do them first"
+"take with a pinch of salt",
+"to doubt that something is completely true"
 ],
 [
-"counterintuitive",
-"the opposite of what you would expect"
+"track record",
+"someone’s past successes and failures"
 ],
 [
-"trade-off",
-"a balance between two things you cannot fully have together"
+"come to pass",
+"to happen or come true (old-fashioned)"
 ],
 [
-"responsive",
-"reacting quickly to messages or requests"
+"dystopian",
+"imagining a future that is very bad and unfair"
 ],
 [
-"to defer",
-"to delay something until a later time"
+"get rid of",
+"to remove something you do not want"
 ],
 [
-"overwhelmed",
-"having too much to deal with"
+"crop up",
+"to appear or happen unexpectedly"
 ],
 [
-"simultaneously",
-"at the same time"
+"disrupt",
+"to stop something from continuing as usual"
 ],
 [
-"to reclaim",
-"to get back something that was lost or taken"
+"sceptical",
+"doubting that something is true or will happen"
 ]
 ]
 },
@@ -521,37 +492,22 @@
 "video": {
 "yt": "oiAQlDBJ88U",
 "slides": [
-9,
-10
+7
 ],
-"title": "The benefits of daydreaming"
-},
-"article": {
-"url": "https://www.theguardian.com/science/2011/may/06/boredom-good-for-you-claims-study",
-"slides": [
-17
-],
-"title": "Boredom is good for you, study claims"
-},
-"podcast": {
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2023/ep-230615",
-"slides": [
-21
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/230615_6min_english_nothing_download.mp3",
-"title": "The benefits of doing nothing"
+"title": "The benefits of daydreaming",
+"src": "TED-Ed · YouTube"
 },
 "words": [
 [
-"to wander",
-"to drift away from the subject you should be thinking about"
+"wander",
+"to move away from the subject you should be thinking about"
 ],
 [
-"to brood",
-"to think for a long time about things that make you sad or angry"
+"brood",
+"to think for a long time about something that makes you unhappy"
 ],
 [
-"to envision",
+"envision",
 "to imagine something that might happen in the future"
 ],
 [
@@ -559,20 +515,20 @@
 "working well together at the same time"
 ],
 [
-"endurance",
-"the ability to keep doing something difficult for a long time"
-],
-[
-"default",
-"what happens automatically if you choose nothing"
-],
-[
-"to navigate",
+"navigate",
 "to find your way through a difficult situation"
 ],
 [
 "crucial",
 "extremely important"
+],
+[
+"spontaneous",
+"happening naturally, without planning"
+],
+[
+"idle",
+"not working or being used"
 ]
 ]
 },

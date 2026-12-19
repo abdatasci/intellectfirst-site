@@ -2470,6 +2470,826 @@ IFX.course({
 ]
 }
 ]
+},
+{
+"id": "u4",
+"title": "Work and purpose",
+"topic": "Lessons 4.1–4.3",
+"talk": [
+"Photo talk · Imagine a photo of a young woman presenting charts on a screen to colleagues in a meeting room. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a woman with glasses standing with her arms crossed in a bright office, smiling. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · How can the company help new staff feel they belong? Talk about: a mentor for every newcomer, senior staff talking about their early mistakes, regular, honest feedback, a no-blame meeting every month, a newcomers’ group, celebrating small successes.",
+"Why do you think so many companies kept the four-day week?",
+"Should we take predictions about AI with a pinch of salt? Why?",
+"Photo talk · Imagine a photo of a young man working on a laptop at a table in a living room. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a young man with glasses talking to the camera during a video call. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · How should the company change the way people work? Talk about: a four-day week, two days a week at home, AI tools for routine tasks, free retraining courses, no emails after 6 p.m., flexible start times.",
+"Discuss and decide · How can the college give students time to think? Talk about: a phone-free hour every day, a quiet garden, one homework-free weekend a month, walking lessons outdoors, longer breaks, a “thinking journal”.",
+"Photo talk · Imagine a photo of a smiling woman lying back on a white sofa with her eyes closed. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a person sitting alone on a grassy hill looking over a wide valley under a blue sky. Describe it for one minute: who, where, what is happening, how they feel.",
+"Should teachers allow students to daydream in class? Why or why not?",
+"Do phones leave us enough time to daydream?"
+],
+"lessons": [
+{
+"id": "4.1v",
+"type": "vocab",
+"title": "4.1 Key words",
+"words": [
+{
+"w": "impostor",
+"p": "noun",
+"d": "a person who pretends to be someone or something they are not",
+"e": "She felt like an impostor among the experienced engineers.",
+"ru": "самозванец"
+},
+{
+"w": "expose",
+"p": "verb",
+"d": "to show the truth about someone or something hidden",
+"e": "He was afraid that one mistake would expose him.",
+"ru": "разоблачать"
+},
+{
+"w": "downshift",
+"p": "verb",
+"d": "to change to a less demanding job or way of life",
+"e": "After ten years in banking, she downshifted to teaching.",
+"ru": "перейти на менее напряжённую работу"
+},
+{
+"w": "mentor",
+"p": "noun",
+"d": "an experienced person who advises someone with less experience",
+"e": "My first mentor taught me how to run a meeting.",
+"ru": "наставник"
+},
+{
+"w": "irony",
+"p": "noun",
+"d": "a situation that is strange because it is the opposite of what you expect",
+"e": "The irony is that the best students worry the most.",
+"ru": "ирония"
+},
+{
+"w": "insecurity",
+"p": "noun",
+"d": "a lack of confidence in yourself",
+"e": "Even famous actors talk about their insecurities.",
+"ru": "неуверенность в себе"
+},
+{
+"w": "competent",
+"p": "adjective",
+"d": "having the skills to do something well enough",
+"e": "She is a highly competent manager.",
+"ru": "компетентный"
+},
+{
+"w": "self-doubt",
+"p": "noun",
+"d": "a lack of belief in your own abilities",
+"e": "A little self-doubt can make you prepare better.",
+"ru": "неуверенность в своих силах"
+}
+]
+},
+{
+"id": "4.1r",
+"type": "reading",
+"title": "4.1 Reading: Feeling like a fraud",
+"text": "Impostor syndrome is the feeling that you are a fraud and that, any day now, you will be exposed. According to the writer Oliver Burkeman, it is probably even more common than surveys suggest, for the simple reason that very few people like to admit to it.\n\nIt is also surprisingly hard to recognise in yourself. The problem, Burkeman explains, is that we compare our insides with other people’s outsides: we know all about our own doubts and mistakes, but we see only the calm, confident surface of everyone else.\n\nTwo American sociologists, Jessica Collett and Jade Avelis, wanted to know why so many women in academic careers “downshift”, setting out towards a high-status permanent post and then switching to something less ambitious. Contrary to what many people assumed, their survey of 460 doctoral students showed that the main reason was not a wish for a family-friendly life. It was impostorism, which has long been known to affect more women than men.\n\nThe researchers also found an unpleasant irony. Successful senior women are often held up as role models, yet some students felt like impostors precisely because they compared themselves with these mentors. One said she suspected her mentor was secretly Superwoman.\n\nThere is another irony, and it may be a comforting one: real frauds rarely seem to suffer from impostor syndrome at all. Burkeman also points out that if you believe you have fooled everyone around you, you are giving yourself credit for remarkable skill as a deceiver. The bad news is that, according to new research, the feeling may be harder to get rid of than people once thought.\n\nWritten by IF Academy from Oliver Burkeman’s Guardian column “This column will change your life: do you feel a fraud?” (9 November 2013).",
+"ex": [
+{
+"t": "tf",
+"q": "Impostor syndrome is probably less common than surveys suggest.",
+"a": false,
+"why": "Myth: probably more common, as people hide it"
+},
+{
+"t": "tf",
+"q": "In one study, women left ambitious academic careers mainly to have a family-friendly life.",
+"a": false,
+"why": "Myth: impostorism was to blame"
+},
+{
+"t": "tf",
+"q": "Successful mentors can sometimes make the feeling worse.",
+"a": true,
+"why": "Fact: students compared themselves with them"
+},
+{
+"t": "tf",
+"q": "Real frauds often suffer from impostor syndrome.",
+"a": false,
+"why": "Myth: they rarely seem to feel it"
+},
+{
+"t": "mc",
+"q": "Why is impostor syndrome probably more common than surveys show?",
+"o": [
+"Surveys are too short.",
+"People do not like to admit to it.",
+"It is a new idea.",
+"Only experts can measure it."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Why is it hard to recognise in yourself?",
+"o": [
+"We compare our inner doubts with other people’s confident surface.",
+"It has no clear symptoms.",
+"Doctors do not discuss it.",
+"It only appears at night."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "How many doctoral students took part in the survey?",
+"o": [
+"46",
+"160",
+"460",
+"4,600"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What did the survey find about why women downshift?",
+"o": [
+"They wanted more free time.",
+"They earned too little.",
+"They felt like impostors.",
+"They disliked their mentors."
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What is the comforting irony in paragraph E?",
+"o": [
+"The feeling is easy to cure.",
+"Real frauds rarely feel like impostors.",
+"Most people never feel it.",
+"Mentors always help."
+],
+"a": 1
+}
+]
+},
+{
+"id": "4.1g",
+"type": "grammar",
+"title": "4.1 Grammar: Negative inversion",
+"rule": "<p><b>little · never before · not once:</b> Little did she know that others felt the same., Not once did he ask for help. — <i>expression + auxiliary + subject</i></p><p><b>only when · not until · only by:</b> Only when she read the survey did she understand., Only by talking openly can we change this. — <i>the inversion comes in the main clause</i></p><p><b>no sooner… than · at no point:</b> No sooner had he been promoted than he began to doubt himself., At no point did the manager criticise her. — <i>no sooner + past perfect + than</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "___ did she know that her classmates felt exactly the same.",
+"a": [
+"Little"
+]
+},
+{
+"t": "gap",
+"q": "Only when she read the survey ___ she realise she was not alone.",
+"a": [
+"did"
+]
+},
+{
+"t": "gap",
+"q": "No sooner had he been promoted ___ he began to doubt himself.",
+"a": [
+"than"
+]
+},
+{
+"t": "gap",
+"q": "Not ___ did she ask anyone for help.",
+"a": [
+"once"
+]
+},
+{
+"t": "gap",
+"q": "Not ___ her mentor admitted the same fear did she relax.",
+"a": [
+"until"
+]
+},
+{
+"t": "gap",
+"q": "Only by talking openly ___ we reduce these feelings.",
+"a": [
+"can"
+]
+},
+{
+"t": "gap",
+"q": "Never before ___ so many students admitted to self-doubt.",
+"a": [
+"had"
+]
+},
+{
+"t": "gap",
+"q": "At no point ___ the manager question her ability.",
+"a": [
+"did"
+]
+}
+]
+},
+{
+"id": "4.2v",
+"type": "vocab",
+"title": "4.2 Key words",
+"words": [
+{
+"w": "take with a pinch of salt",
+"p": "idiom",
+"d": "to doubt that something is completely true",
+"e": "Take his promises with a pinch of salt.",
+"ru": "относиться скептически"
+},
+{
+"w": "track record",
+"p": "noun",
+"d": "someone’s past successes and failures",
+"e": "The company has a good track record on safety.",
+"ru": "послужной список, репутация"
+},
+{
+"w": "come to pass",
+"p": "phrase",
+"d": "to happen or come true (old-fashioned)",
+"e": "Few of the old predictions came to pass.",
+"ru": "сбыться"
+},
+{
+"w": "dystopian",
+"p": "adjective",
+"d": "imagining a future that is very bad and unfair",
+"e": "The film shows a dystopian city ruled by machines.",
+"ru": "антиутопический"
+},
+{
+"w": "get rid of",
+"p": "phrasal verb",
+"d": "to remove something you do not want",
+"e": "We need to get rid of these old files.",
+"ru": "избавиться от"
+},
+{
+"w": "crop up",
+"p": "phrasal verb",
+"d": "to appear or happen unexpectedly",
+"e": "A problem cropped up just before the launch.",
+"ru": "неожиданно возникать"
+},
+{
+"w": "disrupt",
+"p": "verb",
+"d": "to stop something from continuing as usual",
+"e": "New technology can disrupt whole industries.",
+"ru": "нарушать, подрывать"
+},
+{
+"w": "sceptical",
+"p": "adjective",
+"d": "doubting that something is true or will happen",
+"e": "Many experts are sceptical about the plan.",
+"ru": "скептический"
+}
+]
+},
+{
+"id": "4.2l",
+"type": "podcast",
+"title": "4.2 Podcast: What is the future of work?",
+"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2024/ep-240201",
+"series": "6 Minute English",
+"intro": "BBC Learning English · 6 Minute English · 1 Feb 2024 · 6 min. Listen once for the main idea, then again for the questions.",
+"ex": [
+{
+"t": "tf",
+"q": "In a four-day week, employees work four days for the same money as five.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "Most companies in the trial wanted to go back to five days.",
+"a": false,
+"why": "False: 92% planned to continue"
+},
+{
+"t": "tf",
+"q": "The professor says working hours are falling slowly.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "The business journalist calls himself a tech dystopian.",
+"a": false,
+"why": "False: he says he is not one"
+},
+{
+"t": "mc",
+"q": "In a 2023 trial of a four-day week, how many of the 60 companies planned to continue with it?",
+"o": [
+"52%",
+"72%",
+"92%"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which two 1930s predictions have not come true?",
+"o": [
+"flying cars and robot teachers",
+"a television you can smell and a pill that cures all diseases",
+"holidays on the moon and talking dogs"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which prediction did come true during the pandemic?",
+"o": [
+"Millions of people worked from home.",
+"Offices disappeared for ever.",
+"Everyone worked four days a week."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Where does Professor Brendan Burchell work?",
+"o": [
+"the University of Oxford",
+"the University of Cambridge",
+"a bank"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What does he say about predictions of much shorter working hours?",
+"o": [
+"They came true in the 1990s.",
+"They have been made for about a hundred years but have not happened.",
+"Nobody has ever made them."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What does the business journalist think AI will do?",
+"o": [
+"get rid of all jobs",
+"disrupt some jobs, but not get rid of them all",
+"create jobs only for programmers"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What is the “sequencing risk”?",
+"o": [
+"New jobs may not appear at the same time as old ones disappear.",
+"Computers may make mistakes in order.",
+"Workers may retire too early."
+],
+"a": 0
+}
+]
+},
+{
+"id": "4.2g",
+"type": "grammar",
+"title": "4.2 Grammar: Purpose and result",
+"rule": "<p><b>so as (not) to · in order (not) to · so that:</b> She works from home so as to avoid the commute., Teams choose their day off so that customers can always reach someone. — <i>purpose</i></p><p><b>with a view to · for fear of + -ing:</b> The firm cut meetings with a view to saving time., He never switches off for fear of missing an email. — <i>purpose · to avoid a risk</i></p><p><b>thereby · so… that · such… that:</b> AI handles routine tasks, thereby freeing staff for other work., The trial was such a success that most firms kept it. — <i>result</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "Many firms cut hours ___ as to keep their best staff.",
+"a": [
+"so"
+]
+},
+{
+"t": "gap",
+"q": "The company tried a four-day week with a ___ to reducing stress.",
+"a": [
+"view"
+]
+},
+{
+"t": "gap",
+"q": "Staff worked harder ___ that they could finish by Thursday.",
+"a": [
+"so"
+]
+},
+{
+"t": "gap",
+"q": "She works from home ___ order to avoid a long commute.",
+"a": [
+"in"
+]
+},
+{
+"t": "gap",
+"q": "The trial was ___ popular that most firms continued.",
+"a": [
+"so"
+]
+},
+{
+"t": "gap",
+"q": "It was ___ a success that the bosses kept it.",
+"a": [
+"such"
+]
+},
+{
+"t": "gap",
+"q": "He never switches off for ___ of missing an email.",
+"a": [
+"fear"
+]
+},
+{
+"t": "gap",
+"q": "AI can handle routine tasks, ___ freeing people for creative work.",
+"a": [
+"thereby"
+]
+}
+]
+},
+{
+"id": "4.3v",
+"type": "vocab",
+"title": "4.3 Key words",
+"words": [
+{
+"w": "wander",
+"p": "verb",
+"d": "to move away from the subject you should be thinking about",
+"e": "During long meetings my mind starts to wander.",
+"ru": "блуждать"
+},
+{
+"w": "brood",
+"p": "verb",
+"d": "to think for a long time about something that makes you unhappy",
+"e": "There is no point brooding over one bad exam.",
+"ru": "хандрить, мучительно размышлять"
+},
+{
+"w": "envision",
+"p": "verb",
+"d": "to imagine something that might happen in the future",
+"e": "She envisions a small café of her own.",
+"ru": "представлять себе"
+},
+{
+"w": "in sync",
+"p": "phrase",
+"d": "working well together at the same time",
+"e": "The two teams worked in sync.",
+"ru": "синхронно"
+},
+{
+"w": "navigate",
+"p": "verb",
+"d": "to find your way through a difficult situation",
+"e": "New students have to navigate a complicated system.",
+"ru": "ориентироваться"
+},
+{
+"w": "crucial",
+"p": "adjective",
+"d": "extremely important",
+"e": "Sleep is crucial for memory.",
+"ru": "решающий"
+},
+{
+"w": "spontaneous",
+"p": "adjective",
+"d": "happening naturally, without planning",
+"e": "The best ideas are often spontaneous.",
+"ru": "спонтанный"
+},
+{
+"w": "idle",
+"p": "adjective",
+"d": "not working or being used",
+"e": "Is an idle mind really empty?",
+"ru": "праздный, бездействующий"
+}
+]
+},
+{
+"id": "4.3w",
+"type": "video",
+"title": "4.3 Video: The benefits of daydreaming",
+"yt": "oiAQlDBJ88U",
+"intro": "TED-Ed · Elizabeth Cox · YouTube · 4 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ex": [
+{
+"t": "tf",
+"q": "We spend less than a tenth of our waking hours daydreaming.",
+"a": false,
+"why": "Myth: between a third and a half"
+},
+{
+"t": "tf",
+"q": "For years, scientists linked the brain activity of daydreaming with rest.",
+"a": true,
+"why": "Fact: the name “default mode” suggests nothing is going on"
+},
+{
+"t": "tf",
+"q": "A wandering mind always goes to pleasant places.",
+"a": false,
+"why": "Myth: it can brood over negative events"
+},
+{
+"t": "tf",
+"q": "Creative thinking needs the daydreaming network and the logical network to work together.",
+"a": true,
+"why": "Fact: imaging studies suggest this is crucial"
+},
+{
+"t": "mc",
+"q": "Which sentence best summarises the video?",
+"o": [
+"Daydreaming is a habit teenagers grow out of.",
+"Daydreaming uses a brain network that, with logical thinking, helps us plan, create and understand others.",
+"The brain is completely at rest when we daydream."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How much of our waking time do we spend daydreaming?",
+"o": [
+"about a tenth",
+"between a third and a half",
+"almost all of it"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What are the brain areas that are active during a task called?",
+"o": [
+"the executive network",
+"the default mode network",
+"the memory network"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What are the areas that become active when the mind wanders called?",
+"o": [
+"the executive network",
+"the default mode network",
+"the rest network"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "According to the evidence, what can daydreaming help people do?",
+"o": [
+"sleep less",
+"envision ways to reach their goals and navigate relationships",
+"remember phone numbers"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What do imaging studies suggest is crucial for creative thinking?",
+"o": [
+"no daydreaming at all",
+"the two networks working in sync",
+"only the executive network"
+],
+"a": 1
+}
+]
+},
+{
+"id": "4.3g",
+"type": "grammar",
+"title": "4.3 Grammar: Verb patterns that change the meaning",
+"rule": "<p><b>stop · go on:</b> She stopped to look out of the window. (paused in order to), He has stopped checking his phone at meals. (no longer does), She went on to start a business. (next step) — <i>to = purpose or next step · -ing = the activity itself</i></p><p><b>remember · forget · regret:</b> Remember to take a break. (don’t forget), I remember staring at the ceiling for hours. (I recall), We regret to inform you… (formal bad news) — <i>to = future duty · -ing = past memory</i></p><p><b>try · mean:</b> Try leaving your phone at home. (as an experiment), I tried to concentrate. (made an effort), Being creative means wasting some time. (involves) — <i>try to = attempt · try -ing = experiment</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "On her walk she stopped ___ look at the river.",
+"a": [
+"to"
+]
+},
+{
+"t": "gap",
+"q": "I’ve stopped ___ my phone at meals. (check)",
+"a": [
+"checking"
+]
+},
+{
+"t": "gap",
+"q": "Try ___ your phone at home for a day and see what happens. (leave)",
+"a": [
+"leaving"
+]
+},
+{
+"t": "gap",
+"q": "I remember ___ at the ceiling for hours as a child. (stare)",
+"a": [
+"staring"
+]
+},
+{
+"t": "gap",
+"q": "After that daydream, she went on ___ build a successful company.",
+"a": [
+"to"
+]
+},
+{
+"t": "gap",
+"q": "Being creative sometimes means ___ time. (waste)",
+"a": [
+"wasting"
+]
+},
+{
+"t": "gap",
+"q": "Please remember ___ take a break every hour.",
+"a": [
+"to"
+]
+},
+{
+"t": "gap",
+"q": "We regret ___ inform you that the course is full.",
+"a": [
+"to"
+]
+}
+]
+},
+{
+"id": "s",
+"type": "speaking",
+"title": "Speaking: photos, discussion and opinions",
+"ex": []
+},
+{
+"id": "c",
+"type": "check",
+"title": "Unit check",
+"ex": [
+{
+"t": "mc",
+"q": "Which word or phrase means: “a person who pretends to be someone or something they are not”?",
+"o": [
+"competent",
+"crucial",
+"impostor"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to change to a less demanding job or way of life”?",
+"o": [
+"crucial",
+"downshift",
+"spontaneous"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a situation that is strange because it is the opposite of what you expect”?",
+"o": [
+"wander",
+"competent",
+"irony"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “having the skills to do something well enough”?",
+"o": [
+"navigate",
+"insecurity",
+"competent"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to doubt that something is completely true”?",
+"o": [
+"spontaneous",
+"take with a pinch of salt",
+"irony"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to happen or come true (old-fashioned)”?",
+"o": [
+"expose",
+"come to pass",
+"competent"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to remove something you do not want”?",
+"o": [
+"envision",
+"get rid of",
+"expose"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to stop something from continuing as usual”?",
+"o": [
+"track record",
+"crop up",
+"disrupt"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to move away from the subject you should be thinking about”?",
+"o": [
+"sceptical",
+"in sync",
+"wander"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to imagine something that might happen in the future”?",
+"o": [
+"come to pass",
+"idle",
+"envision"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to find your way through a difficult situation”?",
+"o": [
+"navigate",
+"sceptical",
+"expose"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “happening naturally, without planning”?",
+"o": [
+"disrupt",
+"spontaneous",
+"envision"
+],
+"a": 1
+}
+]
+}
+]
 }
 ]
 });
