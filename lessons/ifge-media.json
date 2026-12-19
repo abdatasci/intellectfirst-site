@@ -7846,5 +7846,138 @@
 "the time after now"
 ]
 ]
+},
+"ifge-a2-4-1": {
+"article": {
+"url": "https://www.eurekalert.org/news-releases/847384",
+"slides": [
+7,
+8,
+9
+],
+"title": "University of Leicester announces discovery of King Richard III"
+},
+"words": [
+[
+"king",
+"a man from a royal family who rules a country"
+],
+[
+"battle",
+"a fight between two armies"
+],
+[
+"bury",
+"to put a dead person or a thing in the ground"
+],
+[
+"dig",
+"to make a hole in the ground"
+],
+[
+"skeleton",
+"all the bones of a body"
+],
+[
+"archaeologist",
+"a scientist who studies very old things from the ground"
+],
+[
+"car park",
+"a place where people leave their cars"
+],
+[
+"discover",
+"to find something for the first time"
+]
+]
+},
+"ifge-a2-4-2": {
+"podcast": {
+"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/261120",
+"slides": [
+7
+],
+"title": "Talking about embarrassing moments",
+"series": "6 Minute English"
+},
+"words": [
+[
+"embarrassed",
+"feeling silly when other people are watching"
+],
+[
+"embarrassing",
+"making you feel silly"
+],
+[
+"mortified",
+"very, very embarrassed"
+],
+[
+"go red",
+"when your face becomes red because you feel embarrassed"
+],
+[
+"wave",
+"to move your hand to say hello or goodbye"
+],
+[
+"hide",
+"to go where people can’t see you"
+],
+[
+"mistake",
+"something that is wrong"
+],
+[
+"laugh at",
+"to laugh because someone or something is funny or silly"
+]
+]
+},
+"ifge-a2-4-3": {
+"video": {
+"yt": "ibjUpk9Iagk",
+"slides": [
+7
+],
+"title": "The history of chocolate",
+"src": "TED-Ed · YouTube"
+},
+"words": [
+[
+"bean",
+"a seed of some plants that we can eat or use"
+],
+[
+"bitter",
+"with a strong taste that is not sweet"
+],
+[
+"money",
+"coins and notes that you use to buy things"
+],
+[
+"medicine",
+"something you take when you are ill"
+],
+[
+"rich",
+"having a lot of money"
+],
+[
+"powder",
+"very small dry pieces, like flour"
+],
+[
+"invent",
+"to make something new for the first time"
+],
+[
+"factory",
+"a building where people make things with machines"
+]
+]
 }
 }

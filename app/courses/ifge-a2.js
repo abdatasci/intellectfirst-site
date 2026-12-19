@@ -2470,6 +2470,826 @@ IFX.course({
 ]
 }
 ]
+},
+{
+"id": "u4",
+"title": "The past",
+"topic": "Lessons 4.1–4.3",
+"talk": [
+"Photo talk · Imagine a photo of a group of archaeologists digging holes in a big field near hills. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of three men looking closely at the ground at an old dig site. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · Which rooms should we visit? Talk about: kings and queens, old coins, dinosaur skeletons, old clothes, ancient Egypt, old toys.",
+"Is it good to laugh about embarrassing moments?",
+"Why are teenagers often embarrassed by their parents?",
+"Photo talk · Imagine a photo of a little girl covering her face with both hands. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a young woman in a denim jacket hiding her face with her hand. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · How can we help our friend? Talk about: laugh with them, tell them your own story, say “it’s OK”, change the subject, buy them a snack, say nothing.",
+"Discuss and decide · What should our chocolate shop sell? Talk about: hot chocolate with chili, milk chocolate bars, dark chocolate, chocolate cake, chocolate with fruit, a chocolate history tour.",
+"Photo talk · Imagine a photo of red cacao fruits growing on a tree. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of two hands holding dry brown cacao beans. Describe it for one minute: who, where, what is happening, how they feel.",
+"What did you eat yesterday that was sweet?",
+"Did you know any of these facts before?"
+],
+"lessons": [
+{
+"id": "4.1v",
+"type": "vocab",
+"title": "4.1 Key words",
+"words": [
+{
+"w": "king",
+"p": "noun",
+"d": "a man from a royal family who rules a country",
+"e": "The king lived in a big castle.",
+"ru": "король"
+},
+{
+"w": "battle",
+"p": "noun",
+"d": "a fight between two armies",
+"e": "The army won the battle.",
+"ru": "битва"
+},
+{
+"w": "bury",
+"p": "verb",
+"d": "to put a dead person or a thing in the ground",
+"e": "The dog buried a bone in the garden.",
+"ru": "хоронить, закапывать"
+},
+{
+"w": "dig",
+"p": "verb",
+"d": "to make a hole in the ground",
+"e": "They dug a hole for the tree.",
+"ru": "копать"
+},
+{
+"w": "skeleton",
+"p": "noun",
+"d": "all the bones of a body",
+"e": "There is a dinosaur skeleton in the museum.",
+"ru": "скелет"
+},
+{
+"w": "archaeologist",
+"p": "noun",
+"d": "a scientist who studies very old things from the ground",
+"e": "The archaeologists found old coins.",
+"ru": "археолог"
+},
+{
+"w": "car park",
+"p": "noun",
+"d": "a place where people leave their cars",
+"e": "The car park was full.",
+"ru": "автостоянка"
+},
+{
+"w": "discover",
+"p": "verb",
+"d": "to find something for the first time",
+"e": "Who discovered the old city?",
+"ru": "обнаружить, открыть"
+}
+]
+},
+{
+"id": "4.1r",
+"type": "reading",
+"title": "4.1 Reading: The king in the car park",
+"text": "In 1485, King Richard III of England died in a battle near a place called Bosworth. He was only 32 years old. People buried him in a church called Grey Friars, in the city of Leicester.\n\nYears passed and the city changed. People forgot where the king’s grave was. For more than 500 years, it was a mystery. The old church was gone, and a car park covered the place.\n\nA woman called Philippa Langley wanted to find the king. She started a project with the Richard III Society. In August 2012, archaeologists from the University of Leicester started to dig in the car park.\n\nThey discovered a skeleton. It was a man of about 30, with a curved back, from the late 1400s. Then scientists tested the DNA. It matched the DNA of Michael Ibsen, a Canadian-born furniture maker. His family is related to Richard’s sister, Anne.\n\nOn 4 February 2013, the university announced the news: it was the king! The story travelled around the world. The plan was to bury Richard III again in Leicester Cathedral, less than 100 metres from the car park.\n\nWritten by IF Academy from “University of Leicester announces discovery of King Richard III” (4 February 2013), with facts from news reports of the same day.",
+"ex": [
+{
+"t": "tf",
+"q": "Richard III was a king of England.",
+"a": true,
+"why": "Fact"
+},
+{
+"t": "tf",
+"q": "He was an old man when he died.",
+"a": false,
+"why": "Myth: he was 32"
+},
+{
+"t": "tf",
+"q": "Scientists found him under a car park.",
+"a": true,
+"why": "Fact: in Leicester"
+},
+{
+"t": "tf",
+"q": "DNA tests helped them to be sure.",
+"a": true,
+"why": "Fact: it matched his family"
+},
+{
+"t": "mc",
+"q": "When did Richard III die?",
+"o": [
+"in 1285",
+"in 1485",
+"in 1585",
+"in 2012"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Where did people bury him?",
+"o": [
+"in a castle",
+"in a church",
+"in a field",
+"in a car park"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Who started the project?",
+"o": [
+"Michael Ibsen",
+"Philippa Langley",
+"King Richard",
+"a doctor"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What was special about the skeleton?",
+"o": [
+"It was very tall.",
+"It had a curved back.",
+"It was a woman.",
+"It was a child."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Who is Michael Ibsen?",
+"o": [
+"an archaeologist",
+"a king",
+"a furniture maker from Richard’s family",
+"a teacher in Leicester"
+],
+"a": 2
+}
+]
+},
+{
+"id": "4.1g",
+"type": "grammar",
+"title": "4.1 Grammar: Past simple: regular verbs and was / were",
+"rule": "<p><b>regular verbs:</b> They started to dig., Scientists tested the DNA. — <i>verb + ed</i></p><p><b>spelling:</b> die → died, stop → stopped, study → studied — <i>+d · double the last letter · y → ied</i></p><p><b>was / were:</b> He was 32., They were archaeologists. — <i>I/he/she/it was · you/we/they were</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "The archaeologists ___ in the car park for weeks. (work)",
+"a": [
+"worked"
+]
+},
+{
+"t": "gap",
+"q": "The king ___ in 1485. (die)",
+"a": [
+"died"
+]
+},
+{
+"t": "gap",
+"q": "I ___ very tired after the long walk.",
+"a": [
+"was"
+]
+},
+{
+"t": "gap",
+"q": "We ___ history at school yesterday. (study)",
+"a": [
+"studied"
+]
+},
+{
+"t": "gap",
+"q": "The bus ___ in front of the museum. (stop)",
+"a": [
+"stopped"
+]
+},
+{
+"t": "gap",
+"q": "The children ___ very happy at the party.",
+"a": [
+"were"
+]
+},
+{
+"t": "gap",
+"q": "She ___ the old photos to her friends. (show)",
+"a": [
+"showed"
+]
+},
+{
+"t": "gap",
+"q": "They ___ the news on TV. (watch)",
+"a": [
+"watched"
+]
+}
+]
+},
+{
+"id": "4.2v",
+"type": "vocab",
+"title": "4.2 Key words",
+"words": [
+{
+"w": "embarrassed",
+"p": "adjective",
+"d": "feeling silly when other people are watching",
+"e": "I was embarrassed when I fell.",
+"ru": "смущённый"
+},
+{
+"w": "embarrassing",
+"p": "adjective",
+"d": "making you feel silly",
+"e": "That was an embarrassing mistake.",
+"ru": "неловкий, стыдный"
+},
+{
+"w": "mortified",
+"p": "adjective",
+"d": "very, very embarrassed",
+"e": "She was mortified when her phone rang in the cinema.",
+"ru": "сгорающий со стыда"
+},
+{
+"w": "go red",
+"p": "phrase",
+"d": "when your face becomes red because you feel embarrassed",
+"e": "He always goes red when he speaks in class.",
+"ru": "покраснеть"
+},
+{
+"w": "wave",
+"p": "verb",
+"d": "to move your hand to say hello or goodbye",
+"e": "The children waved at the train.",
+"ru": "махать рукой"
+},
+{
+"w": "hide",
+"p": "verb",
+"d": "to go where people can’t see you",
+"e": "I wanted to hide under the table!",
+"ru": "прятаться"
+},
+{
+"w": "mistake",
+"p": "noun",
+"d": "something that is wrong",
+"e": "I made a mistake in the test.",
+"ru": "ошибка"
+},
+{
+"w": "laugh at",
+"p": "phrasal verb",
+"d": "to laugh because someone or something is funny or silly",
+"e": "Please don’t laugh at me!",
+"ru": "смеяться над"
+}
+]
+},
+{
+"id": "4.2l",
+"type": "podcast",
+"title": "4.2 Podcast: Talking about embarrassing moments",
+"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/261120",
+"series": "6 Minute English",
+"intro": "BBC Learning English · Real Easy English · Nov 2026 · 8 min. Listen once for the main idea, then again for the questions.",
+"ex": [
+{
+"t": "tf",
+"q": "After the waving, Neil had nowhere to hide.",
+"a": true,
+"why": "True: he had to keep walking home"
+},
+{
+"t": "tf",
+"q": "Neil hates being embarrassed.",
+"a": false,
+"why": "False: he quite likes it because it’s funny"
+},
+{
+"t": "tf",
+"q": "Becca sometimes goes red.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "Becca thinks she would probably laugh about her dad now.",
+"a": true,
+"why": "True"
+},
+{
+"t": "mc",
+"q": "Neil saw two children waving. Who were they waving at?",
+"o": [
+"at Neil",
+"at their dad",
+"at a dog"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How far away were the children when Neil saw them?",
+"o": [
+"about 5 metres",
+"about 50 metres",
+"about 500 metres"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What happened in the restaurant?",
+"o": [
+"A boy laughed at Neil’s language.",
+"Neil dropped his food.",
+"Neil forgot his money."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What did Neil’s son ask him to do in the park?",
+"o": [
+"ride 100 metres in front",
+"sing a song",
+"go home"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What does Becca often forget?",
+"o": [
+"people’s names",
+"her keys",
+"her phone"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What did Becca’s dad do in the clothes shop?",
+"o": [
+"He danced and sang.",
+"He fell over.",
+"He shouted."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What happened when Becca made a mistake in another language?",
+"o": [
+"She said a rude word by accident.",
+"She ordered the wrong food.",
+"She got lost."
+],
+"a": 0
+}
+]
+},
+{
+"id": "4.2g",
+"type": "grammar",
+"title": "4.2 Grammar: Past simple: irregular verbs",
+"rule": "<p><b>go · see · say:</b> went · saw · said — <i>I went home. I saw two children.</i></p><p><b>feel · think · make:</b> felt · thought · made — <i>I felt stupid. I made a mistake.</i></p><p><b>get · have · ride:</b> got · had · rode — <i>I got close. I had nowhere to hide.</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "I ___ my friend at the station yesterday. (see)",
+"a": [
+"saw"
+]
+},
+{
+"t": "gap",
+"q": "We ___ to the cinema on Friday. (go)",
+"a": [
+"went"
+]
+},
+{
+"t": "gap",
+"q": "She ___ very embarrassed. (feel)",
+"a": [
+"felt"
+]
+},
+{
+"t": "gap",
+"q": "He ___ a big mistake in his speech. (make)",
+"a": [
+"made"
+]
+},
+{
+"t": "gap",
+"q": "I ___ that he was waving at me. (think)",
+"a": [
+"thought"
+]
+},
+{
+"t": "gap",
+"q": "They ___ a great time at the party. (have)",
+"a": [
+"had"
+]
+},
+{
+"t": "gap",
+"q": "My brother ___ his bike to school. (ride)",
+"a": [
+"rode"
+]
+},
+{
+"t": "gap",
+"q": "“Hello, you!” she ___. (say)",
+"a": [
+"said"
+]
+}
+]
+},
+{
+"id": "4.3v",
+"type": "vocab",
+"title": "4.3 Key words",
+"words": [
+{
+"w": "bean",
+"p": "noun",
+"d": "a seed of some plants that we can eat or use",
+"e": "Chocolate is made from cacao beans.",
+"ru": "боб, зерно"
+},
+{
+"w": "bitter",
+"p": "adjective",
+"d": "with a strong taste that is not sweet",
+"e": "Dark coffee is bitter.",
+"ru": "горький"
+},
+{
+"w": "money",
+"p": "noun",
+"d": "coins and notes that you use to buy things",
+"e": "I haven’t got any money with me.",
+"ru": "деньги"
+},
+{
+"w": "medicine",
+"p": "noun",
+"d": "something you take when you are ill",
+"e": "Take this medicine twice a day.",
+"ru": "лекарство"
+},
+{
+"w": "rich",
+"p": "adjective",
+"d": "having a lot of money",
+"e": "Only rich people had chocolate.",
+"ru": "богатый"
+},
+{
+"w": "powder",
+"p": "noun",
+"d": "very small dry pieces, like flour",
+"e": "Mix the cocoa powder with milk.",
+"ru": "порошок"
+},
+{
+"w": "invent",
+"p": "verb",
+"d": "to make something new for the first time",
+"e": "Who invented the telephone?",
+"ru": "изобрести"
+},
+{
+"w": "factory",
+"p": "noun",
+"d": "a building where people make things with machines",
+"e": "My uncle works in a car factory.",
+"ru": "фабрика, завод"
+}
+]
+},
+{
+"id": "4.3w",
+"type": "video",
+"title": "4.3 Video: The history of chocolate",
+"yt": "ibjUpk9Iagk",
+"intro": "TED-Ed · Deanna Pucciarelli · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ex": [
+{
+"t": "tf",
+"q": "People first ate chocolate as a sweet bar.",
+"a": false,
+"why": "Myth: it was a bitter drink"
+},
+{
+"t": "tf",
+"q": "Cacao beans were once used as money.",
+"a": true,
+"why": "Fact: by the Aztecs"
+},
+{
+"t": "tf",
+"q": "In Europe, chocolate was first used as a medicine.",
+"a": true,
+"why": "Fact"
+},
+{
+"t": "tf",
+"q": "Milk chocolate is thousands of years old.",
+"a": false,
+"why": "Myth: it came much later, from Daniel Peter"
+},
+{
+"t": "mc",
+"q": "What did early people in Mesoamerica mix with cacao?",
+"o": [
+"milk and sugar",
+"cornmeal and chili peppers",
+"honey and vanilla"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How did the Aztecs use cacao beans?",
+"o": [
+"as money",
+"as building stones",
+"as toys"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "When did Hernán Cortés see chocolate at Moctezuma’s court?",
+"o": [
+"in 1419",
+"in 1519",
+"in 1828"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What did Coenraad van Houten’s machine make?",
+"o": [
+"cocoa powder",
+"milk",
+"chocolate boxes"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What did Daniel Peter add to make milk chocolate?",
+"o": [
+"fresh cream",
+"powdered milk",
+"goat’s milk"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Where does a lot of the world’s cocoa come from today?",
+"o": [
+"West Africa",
+"Europe",
+"Australia"
+],
+"a": 0
+}
+]
+},
+{
+"id": "4.3g",
+"type": "grammar",
+"title": "4.3 Grammar: Past simple: questions and negatives",
+"rule": "<p><b>negatives:</b> They didn’t eat chocolate bars., It didn’t have sugar. — <i>didn’t + verb</i></p><p><b>yes/no questions:</b> Did the Aztecs use beans as money?, Yes, they did. / No, they didn’t. — <i>Did + subject + verb?</i></p><p><b>wh- questions:</b> When did Cortés see chocolate?, What did Daniel Peter add? — <i>question word + did + subject + verb</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "___ you watch the video yesterday?",
+"a": [
+"Did"
+]
+},
+{
+"t": "gap",
+"q": "People didn’t ___ sugar to the first chocolate drinks. (add)",
+"a": [
+"add"
+]
+},
+{
+"t": "gap",
+"q": "Where ___ the cacao beans come from?",
+"a": [
+"did"
+]
+},
+{
+"t": "gap",
+"q": "The first chocolate ___ taste sweet. It was bitter.",
+"a": [
+"didn’t"
+]
+},
+{
+"t": "gap",
+"q": "Did you like the video? Yes, I ___.",
+"a": [
+"did"
+]
+},
+{
+"t": "gap",
+"q": "___ did you have for breakfast? Eggs and toast.",
+"a": [
+"What"
+]
+},
+{
+"t": "gap",
+"q": "What did the Aztecs ___ with cacao beans? (do)",
+"a": [
+"do"
+]
+},
+{
+"t": "gap",
+"q": "___ did you buy that chocolate? At the market.",
+"a": [
+"Where"
+]
+}
+]
+},
+{
+"id": "s",
+"type": "speaking",
+"title": "Speaking: photos, discussion and opinions",
+"ex": []
+},
+{
+"id": "c",
+"type": "check",
+"title": "Unit check",
+"ex": [
+{
+"t": "mc",
+"q": "Which word or phrase means: “a man from a royal family who rules a country”?",
+"o": [
+"car park",
+"powder",
+"king"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to put a dead person or a thing in the ground”?",
+"o": [
+"powder",
+"bury",
+"invent"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “all the bones of a body”?",
+"o": [
+"bean",
+"car park",
+"skeleton"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a place where people leave their cars”?",
+"o": [
+"rich",
+"archaeologist",
+"car park"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “feeling silly when other people are watching”?",
+"o": [
+"invent",
+"embarrassed",
+"skeleton"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “very, very embarrassed”?",
+"o": [
+"battle",
+"mortified",
+"car park"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to move your hand to say hello or goodbye”?",
+"o": [
+"money",
+"wave",
+"battle"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “something that is wrong”?",
+"o": [
+"embarrassing",
+"hide",
+"mistake"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a seed of some plants that we can eat or use”?",
+"o": [
+"laugh at",
+"medicine",
+"bean"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “coins and notes that you use to buy things”?",
+"o": [
+"mortified",
+"factory",
+"money"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “having a lot of money”?",
+"o": [
+"rich",
+"laugh at",
+"battle"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to make something new for the first time”?",
+"o": [
+"mistake",
+"invent",
+"money"
+],
+"a": 1
+}
+]
+}
+]
 }
 ]
 });
