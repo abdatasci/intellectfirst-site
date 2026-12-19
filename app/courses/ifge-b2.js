@@ -3315,6 +3315,846 @@ IFX.course({
 ]
 }
 ]
+},
+{
+"id": "u5",
+"title": "Looking back",
+"topic": "Lessons 5.1–5.3",
+"talk": [
+"Photo talk · Imagine a photo of an older man sitting on a sofa, deep in thought. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of crowds of people sledging down snowy hills on a sunny winter day. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · Which of these would people most regret not doing? Talk about: learning another language, travelling more, spending time with family, starting their own business, looking after their health, telling someone how they feel.",
+"What is your happiest childhood memory of a holiday or celebration?",
+"Do you think memories become rose-tinted? Can you think of an example?",
+"Photo talk · Imagine a photo of a table of party food in a living room decorated for the holidays. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of four children being pulled along on a sledge in the snow. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · Which new tradition would create the best family memories? Talk about: a special meal every year, a family photo in the same place, a winter trip, making presents by hand, a games night, letters to open in ten years.",
+"Discuss and decide · Which old thing would you most like to bring back? Talk about: paper letters, vinyl records, film cameras, board game nights, phone boxes, handwritten postcards.",
+"Photo talk · Imagine a photo of an old camper van parked alone by a lake, with mountains behind. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a cow in a green Alpine meadow, with a farmhouse and mountains behind. Describe it for one minute: who, where, what is happening, how they feel.",
+"Is nostalgia a good thing, or does it stop us moving forward?",
+"Why do you think advertisers use nostalgia so much?"
+],
+"lessons": [
+{
+"id": "5.1v",
+"type": "vocab",
+"title": "5.1 Key words",
+"words": [
+{
+"w": "inaction",
+"p": "noun",
+"d": "not doing anything",
+"e": "His inaction made the problem worse.",
+"ru": "бездействие"
+},
+{
+"w": "ideal",
+"p": "adjective",
+"d": "the best you can imagine; perfect",
+"e": "My ideal job would involve travel.",
+"ru": "идеальный"
+},
+{
+"w": "duty",
+"p": "noun",
+"d": "something you must do because it is right or expected",
+"e": "Voting is both a right and a duty.",
+"ru": "долг, обязанность"
+},
+{
+"w": "let someone down",
+"p": "phrase",
+"d": "to disappoint someone by not doing what they hoped",
+"e": "I promised to help, and I won’t let you down.",
+"ru": "подвести"
+},
+{
+"w": "make up for",
+"p": "phrase",
+"d": "to do something good to correct something bad",
+"e": "He bought her flowers to make up for being late.",
+"ru": "компенсировать, загладить"
+},
+{
+"w": "vague",
+"p": "adjective",
+"d": "not clear or exact",
+"e": "Her instructions were so vague that nobody understood.",
+"ru": "расплывчатый"
+},
+{
+"w": "pothole",
+"p": "noun",
+"d": "a hole in the surface of a road",
+"e": "The car hit a pothole and lost a wheel.",
+"ru": "выбоина"
+},
+{
+"w": "inspiration",
+"p": "noun",
+"d": "a sudden good idea or the energy to create something",
+"e": "Where do writers get their inspiration?",
+"ru": "вдохновение"
+}
+]
+},
+{
+"id": "5.1r",
+"type": "reading",
+"title": "5.1 Reading: The road not taken",
+"text": "Think about your biggest regret. Is it something you did, or something you never did? Psychologist Tom Gilovich of Cornell University has been studying regret since the 1990s. His early research found that, in the short term, people regret their actions more: the embarrassing comment, the bad purchase. But over the long term, it is our inaction, the things we did not do, that stays with us.\n\nIn 2018, Gilovich and his former student Shai Davidai published new research in the journal Emotion. They started from the idea that each of us has three “selves”. The actual self is the person we believe we are. The ideal self is the person we would like to be, with our hopes, goals and dreams. The ought self is the person we feel we should be, based on our duties and responsibilities.\n\nAcross six studies with hundreds of participants, the researchers explained the difference between the ideal and ought selves and asked people to list and sort their regrets. The results were clear: 72% of the regrets were about failing to become the ideal self, and only 28% about the ought self. When people named their single biggest regret in life, 76% chose one about their ideal self: a dream they never followed, a skill they never learned, a chance they never took.\n\nWhy do these regrets last so long? Partly because we do something about ought-self regrets: if we let someone down, we apologise or make up for it, and the regret fades. Ought-self rules are also concrete, such as knowing how to behave at a funeral. Ideal-self goals, like being a good parent or learning a musical instrument, are vague, with no finish line, so there is always more we could have done.\n\nGilovich has a striking image for this. Ought-self regrets, he says, are like potholes on the road: problems we have already driven past. Ideal-self regrets are what we see through the windscreen, as we judge where our life is heading. His advice? Don’t wait for inspiration, because it usually comes once you start. And don’t worry too much about what others think: people notice us far less, and forgive us far more, than we imagine.\n\nWritten by IF Academy from Cornell Chronicle “Woulda, coulda, shoulda: the haunting regret of failing our ideal selves” (2018), about S. Davidai and T. Gilovich, “The Ideal Road Not Taken” (Emotion, 2018).",
+"ex": [
+{
+"t": "tf",
+"q": "In the short term, people regret their actions more than their inactions.",
+"a": true,
+"why": "Fact: inaction regrets last longer"
+},
+{
+"t": "tf",
+"q": "The research was based on one small group of people.",
+"a": false,
+"why": "Myth: six studies with hundreds of people"
+},
+{
+"t": "tf",
+"q": "Most regrets are about duties and responsibilities.",
+"a": false,
+"why": "Myth: 72% were about the ideal self"
+},
+{
+"t": "tf",
+"q": "Other people notice us less than we think.",
+"a": true,
+"why": "Fact: and they forgive more"
+},
+{
+"t": "mc",
+"q": "What did Gilovich’s research in the 1990s find?",
+"o": [
+"People never regret their actions.",
+"In the long term, people regret what they didn’t do more.",
+"Regrets disappear after a year.",
+"Older people have more regrets."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What is the “ought self”?",
+"o": [
+"the person we believe we are",
+"the person we would like to be",
+"the person we feel we should be because of our duties",
+"the person other people see"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What percentage of people’s biggest regrets were about the ideal self?",
+"o": [
+"28%",
+"72%",
+"76%",
+"95%"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Why do ought-self regrets often fade?",
+"o": [
+"We usually do something to put them right.",
+"They are less important.",
+"We forget them on purpose.",
+"Other people forget them."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What is Gilovich’s advice?",
+"o": [
+"Wait until you feel inspired.",
+"Start without waiting for inspiration.",
+"Always put your duties first.",
+"Ask others what they think before you act."
+],
+"a": 1
+}
+]
+},
+{
+"id": "5.1g",
+"type": "grammar",
+"title": "5.1 Grammar: The third conditional",
+"rule": "<p><b>If + past perfect, would have + past participle:</b> If I had studied harder, I would have passed., She wouldn’t have met him if she hadn’t moved to Rome. — <i>An imaginary past</i></p><p><b>could have / might have:</b> If we had left earlier, we could have caught the train., If you had asked, he might have said yes. — <i>Possible, not certain</i></p><p><b>contractions:</b> If I’d known, I’d have helped., ’d = had in the if-clause; ’d = would in the result — <i>Common in speech</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "If I ___ (take) that job in Canada, my life would have been very different.",
+"a": [
+"had taken",
+"’d taken"
+]
+},
+{
+"t": "gap",
+"q": "She would have passed the exam if she ___ (not / be) ill.",
+"a": [
+"hadn’t been",
+"had not been"
+]
+},
+{
+"t": "gap",
+"q": "If we had left on time, we ___ (not / miss) the flight.",
+"a": [
+"wouldn’t have missed",
+"would not have missed"
+]
+},
+{
+"t": "gap",
+"q": "What would you have done if you ___ (lose) your passport?",
+"a": [
+"had lost",
+"’d lost"
+]
+},
+{
+"t": "gap",
+"q": "If he had practised more, he ___ (might / win) the competition.",
+"a": [
+"might have won"
+]
+},
+{
+"t": "gap",
+"q": "I ___ (call) you if I had known you were in town.",
+"a": [
+"would have called",
+"’d have called"
+]
+},
+{
+"t": "gap",
+"q": "If they ___ (book) earlier, they could have got cheaper tickets.",
+"a": [
+"had booked",
+"’d booked"
+]
+},
+{
+"t": "gap",
+"q": "If you had told me the truth, I ___ (not / be) so angry.",
+"a": [
+"wouldn’t have been",
+"would not have been"
+]
+}
+]
+},
+{
+"id": "5.2v",
+"type": "vocab",
+"title": "5.2 Key words",
+"words": [
+{
+"w": "nostalgia",
+"p": "noun",
+"d": "a happy and slightly sad feeling when you think about the past",
+"e": "Old songs fill me with nostalgia.",
+"ru": "ностальгия"
+},
+{
+"w": "indeed",
+"p": "adverb",
+"d": "yes; used to agree strongly",
+"e": "“Was it cold?” “Indeed it was!”",
+"ru": "действительно, именно"
+},
+{
+"w": "dying for",
+"p": "phrase",
+"d": "wanting something very much (informal)",
+"e": "I’m dying for a cup of tea.",
+"ru": "очень хотеть"
+},
+{
+"w": "rose-tinted",
+"p": "adjective",
+"d": "seeing only the good parts of something",
+"e": "He has a rose-tinted view of his school days.",
+"ru": "через розовые очки"
+},
+{
+"w": "function",
+"p": "noun",
+"d": "the purpose of something",
+"e": "What is the function of this button?",
+"ru": "функция, назначение"
+},
+{
+"w": "frame",
+"p": "verb",
+"d": "to think of or describe something in a particular way",
+"e": "She framed the problem as a chance to learn.",
+"ru": "представлять, подавать"
+},
+{
+"w": "tradition",
+"p": "noun",
+"d": "something people have done the same way for a long time",
+"e": "It’s a family tradition to eat together on Sundays.",
+"ru": "традиция"
+},
+{
+"w": "look back on",
+"p": "phrase",
+"d": "to think about something in the past",
+"e": "I look back on my school years with a smile.",
+"ru": "вспоминать"
+}
+]
+},
+{
+"id": "5.2l",
+"type": "podcast",
+"title": "5.2 Podcast: Was Christmas better in the past?",
+"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-251225",
+"series": "6 Minute English",
+"intro": "BBC Learning English · 6 Minute English · 25 Dec 2025 · 7 min. Listen once for the main idea, then again for the questions.",
+"ex": [
+{
+"t": "tf",
+"q": "Daryl O’Connor is a professor of psychology.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "Both experts were interviewed for the BBC Radio 4 programme All in the Mind.",
+"a": true,
+"why": "True: by Claudia Hammond"
+},
+{
+"t": "tf",
+"q": "Loveday says the main function of memory is to be accurate.",
+"a": false,
+"why": "False: accuracy is not its function"
+},
+{
+"t": "tf",
+"q": "People in the UK leave a snack out for Father Christmas.",
+"a": true,
+"why": "True"
+},
+{
+"t": "mc",
+"q": "Which of these has become a popular food to eat at Christmas in Japan?",
+"o": [
+"turkey ramen",
+"fried chicken",
+"takeaway pizza"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What did Beth’s cousins use to do at Christmas?",
+"o": [
+"put on a performance for the family",
+"go skiing together",
+"cook the dinner"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Why did Christmas feel perfect to Neil as a child?",
+"o": [
+"He got lots of presents.",
+"He lived in Canada, where it always snowed.",
+"His family travelled abroad."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What is the most popular Christmas meal in the UK?",
+"o": [
+"roast beef",
+"roast turkey",
+"pizza"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What tradition does Daryl O’Connor continue with his own children?",
+"o": [
+"singing in the street",
+"opening presents the night before",
+"waiting on the stairs while the front room is checked"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "According to Catherine Loveday, nostalgic memories are often…",
+"o": [
+"more positive than reality",
+"completely accurate",
+"mostly sad"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What does Loveday say about adjusting memories to fit who we are now?",
+"o": [
+"It is dangerous.",
+"It can be good for us.",
+"Only children do it."
+],
+"a": 1
+}
+]
+},
+{
+"id": "5.2g",
+"type": "grammar",
+"title": "5.2 Grammar: should have, could have, wish + past perfect",
+"rule": "<p><b>should have + past participle:</b> I should have taken more photos., You should have told me! — <i>A good idea that didn’t happen</i></p><p><b>shouldn’t have + past participle:</b> We shouldn’t have eaten so much., He shouldn’t have said that. — <i>It happened, but it was a mistake</i></p><p><b>could have · wish + past perfect:</b> You could have asked for help., I wish I had asked my grandmother about her childhood. — <i>A missed possibility; a past regret</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "I ___ (buy) the tickets earlier: now they’re sold out.",
+"a": [
+"should have bought"
+]
+},
+{
+"t": "gap",
+"q": "You ___ (not / eat) all that chocolate before dinner!",
+"a": [
+"shouldn’t have eaten",
+"should not have eaten"
+]
+},
+{
+"t": "gap",
+"q": "We ___ (take) a taxi, but we decided to walk in the snow.",
+"a": [
+"could have taken"
+]
+},
+{
+"t": "gap",
+"q": "I wish I ___ (keep) my old letters from school.",
+"a": [
+"had kept",
+"’d kept"
+]
+},
+{
+"t": "gap",
+"q": "He ___ (listen) to his parents: they were right.",
+"a": [
+"should have listened"
+]
+},
+{
+"t": "gap",
+"q": "She ___ (not / leave) the presents in the car.",
+"a": [
+"shouldn’t have left",
+"should not have left"
+]
+},
+{
+"t": "gap",
+"q": "If only I ___ (record) my grandfather’s stories!",
+"a": [
+"had recorded",
+"’d recorded"
+]
+},
+{
+"t": "gap",
+"q": "Why didn’t you call me? I ___ (help) you.",
+"a": [
+"could have helped"
+]
+}
+]
+},
+{
+"id": "5.3v",
+"type": "vocab",
+"title": "5.3 Key words",
+"words": [
+{
+"w": "longing",
+"p": "noun",
+"d": "a strong feeling of wanting something or someone",
+"e": "She felt a deep longing for her old home.",
+"ru": "тоска, страстное желание"
+},
+{
+"w": "homesick",
+"p": "adjective",
+"d": "sad because you are away from home",
+"e": "In his first month abroad, he was very homesick.",
+"ru": "скучающий по дому"
+},
+{
+"w": "symptom",
+"p": "noun",
+"d": "a sign of an illness",
+"e": "A sore throat is often the first symptom of a cold.",
+"ru": "симптом"
+},
+{
+"w": "bittersweet",
+"p": "adjective",
+"d": "happy and sad at the same time",
+"e": "Leaving school was a bittersweet moment.",
+"ru": "горько-сладкий"
+},
+{
+"w": "evoke",
+"p": "verb",
+"d": "to bring a memory or feeling into your mind",
+"e": "The smell of pine evokes memories of winter holidays.",
+"ru": "вызывать (воспоминания)"
+},
+{
+"w": "self-esteem",
+"p": "noun",
+"d": "how much you value and respect yourself",
+"e": "Praise can help build a child’s self-esteem.",
+"ru": "самооценка"
+},
+{
+"w": "belonging",
+"p": "noun",
+"d": "the feeling of being accepted as part of a group",
+"e": "The team gave him a sense of belonging.",
+"ru": "чувство принадлежности"
+},
+{
+"w": "generous",
+"p": "adjective",
+"d": "happy to give money, time or help",
+"e": "Our neighbours are very generous with their time.",
+"ru": "щедрый"
+}
+]
+},
+{
+"id": "5.3w",
+"type": "video",
+"title": "5.3 Video: Why do we feel nostalgia?",
+"yt": "WiTgn5QH_HU",
+"intro": "TED-Ed · Clay Routledge · YouTube · 4 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ex": [
+{
+"t": "tf",
+"q": "Nostalgia was once thought to be an illness.",
+"a": true,
+"why": "Fact: in the late 1600s"
+},
+{
+"t": "tf",
+"q": "The word “nostalgia” comes from Latin.",
+"a": false,
+"why": "Myth: from two Greek words"
+},
+{
+"t": "tf",
+"q": "Feeling nostalgic usually makes people feel worse.",
+"a": false,
+"why": "Myth: it usually doesn’t"
+},
+{
+"t": "tf",
+"q": "Advertisers often use nostalgia to sell things.",
+"a": true,
+"why": "Fact"
+},
+{
+"t": "mc",
+"q": "Who first described the illness?",
+"o": [
+"a Swiss general",
+"a medical student named Johannes Hofer",
+"a famous novelist"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Who was affected?",
+"o": [
+"Swiss soldiers serving abroad",
+"children at boarding school",
+"sailors in the Arctic"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What did some doctors blame for the illness?",
+"o": [
+"cold weather",
+"bad food",
+"the constant sound of cowbells in the Alps"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What did commanders ban?",
+"o": [
+"singing traditional Swiss songs",
+"writing letters home",
+"talking about the mountains"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "In the early 20th century, nostalgia was seen as…",
+"o": [
+"a sign of intelligence",
+"a mental condition similar to depression",
+"a kind of flu"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What do studies now show nostalgia can do?",
+"o": [
+"make people forget the past",
+"raise self-esteem and make people more generous",
+"cause fever"
+],
+"a": 1
+}
+]
+},
+{
+"id": "5.3g",
+"type": "grammar",
+"title": "5.3 Grammar: Mixed conditionals",
+"rule": "<p><b>past → present:</b> If I had learned French as a child, I would speak it well now., If she hadn’t moved abroad, she wouldn’t be so homesick. — <i>A past change with a present result</i></p><p><b>present → past:</b> If I were more organised, I would have remembered., If he didn’t love music, he wouldn’t have bought that record. — <i>A permanent quality explains a past result</i></p><p><b>compare:</b> If I had slept better, I wouldn’t be so tired today. (mixed), If I had slept better, I would have played better. (third) — <i>Which half is about now?</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "If I had saved more money, I ___ (be) able to travel now.",
+"a": [
+"would be",
+"’d be"
+]
+},
+{
+"t": "gap",
+"q": "If she ___ (not / move) to the city, she would still live near her parents.",
+"a": [
+"hadn’t moved",
+"had not moved"
+]
+},
+{
+"t": "gap",
+"q": "If he ___ (be) more careful, he wouldn’t have broken the vase.",
+"a": [
+"were",
+"was"
+]
+},
+{
+"t": "gap",
+"q": "If we had booked a table, we ___ (not / wait) in this queue now.",
+"a": [
+"wouldn’t be waiting",
+"would not be waiting"
+]
+},
+{
+"t": "gap",
+"q": "I ___ (know) the answer now if I had listened in class.",
+"a": [
+"would know",
+"’d know"
+]
+},
+{
+"t": "gap",
+"q": "If they ___ (speak) English, they would have understood the guide.",
+"a": [
+"spoke"
+]
+},
+{
+"t": "gap",
+"q": "If you hadn’t kept those photos, you ___ (not / have) any pictures of that trip now.",
+"a": [
+"wouldn’t have",
+"would not have"
+]
+},
+{
+"t": "gap",
+"q": "If I ___ (not / be) so shy, I would have talked to her at the party.",
+"a": [
+"weren’t",
+"wasn’t",
+"were not",
+"was not"
+]
+}
+]
+},
+{
+"id": "s",
+"type": "speaking",
+"title": "Speaking: photos, discussion and opinions",
+"ex": []
+},
+{
+"id": "c",
+"type": "check",
+"title": "Unit check",
+"ex": [
+{
+"t": "mc",
+"q": "Which word or phrase means: “not doing anything”?",
+"o": [
+"ideal",
+"inaction",
+"frame"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “something you must do because it is right or expected”?",
+"o": [
+"belonging",
+"nostalgia",
+"duty"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to do something good to correct something bad”?",
+"o": [
+"symptom",
+"make up for",
+"frame"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a hole in the surface of a road”?",
+"o": [
+"duty",
+"evoke",
+"pothole"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a happy and slightly sad feeling when you think about the past”?",
+"o": [
+"generous",
+"symptom",
+"nostalgia"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “wanting something very much (informal)”?",
+"o": [
+"dying for",
+"tradition",
+"make up for"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “the purpose of something”?",
+"o": [
+"self-esteem",
+"bittersweet",
+"function"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “something people have done the same way for a long time”?",
+"o": [
+"tradition",
+"dying for",
+"vague"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a strong feeling of wanting something or someone”?",
+"o": [
+"frame",
+"ideal",
+"longing"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a sign of an illness”?",
+"o": [
+"symptom",
+"rose-tinted",
+"vague"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to bring a memory or feeling into your mind”?",
+"o": [
+"evoke",
+"function",
+"self-esteem"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “the feeling of being accepted as part of a group”?",
+"o": [
+"function",
+"self-esteem",
+"belonging"
+],
+"a": 2
+}
+]
+}
+]
 }
 ]
 });
