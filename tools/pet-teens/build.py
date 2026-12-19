@@ -265,6 +265,22 @@ def slides_for(les, exn):
             add(shead(eb, b['title'], b['instr'], [('3 min + 1 min', ''), ws]) + f'<div class="body"><div class="p3"><svg width="1320" height="540">{lines}</svg><div class="c">{e(b["centre"])}</div>{ops}</div></div>')
             add(shead(eb, 'Part 3: useful language', 'Talk for two or three minutes. Agree, disagree and decide together.', [('PET Part 3', ''), ws]) +
                 '<div class="body">' + ''.join(f'<div class="card row qrow"><span class="n">{i + 1}</span>{e(x)}</div>' for i, x in enumerate(b['starters'] + ['I agree with you. / I see what you mean, but…', 'I think we both like… best, don’t we?'])) + '</div>')
+        elif t == 'p2':
+            # PET Speaking Part 2: one slide per photo (Student A, then Student B). Photos: Unsplash License, credited on the slide.
+            for j, ph in enumerate(b['photos']):
+                img = b64(os.path.join(HERE, 'photos', ph['img']), 'image/jpeg')
+                tips = ''.join(f'<div class="card row" style="font-size:21px;padding:9px 16px;margin-bottom:7px"><span class="n">{i + 1}</span>{e(x)}</div>' for i, x in enumerate(b['prompts']))
+                lang = '<div style="margin-top:10px;font-size:17px;line-height:1.9"><b style="font:900 12px Lato;letter-spacing:.08em;color:#B8902E">USEFUL LANGUAGE</b><br>' + ' · '.join(e(x) for x in b['lang']) + '</div>'
+                fu = f'<div class="card"{k(1)} style="padding:12px 16px;font:italic 21px/1.35 Lora;margin-top:12px;border-left:5px solid #B8902E">Then ask: {e(ph["follow"])}</div>'
+                me, other = ('Student A', 'Student B') if j == 0 else ('Student B', 'Student A')
+                add(shead(eb, f'{b["title"]}: photo {"AB"[j]}', f'{me}: talk about the photo for one minute. {other}: listen, then answer the question.', [('1 min each', ''), ('PET Part 2', ''), ws]) +
+                    f'<div class="body" style="display:grid;grid-template-columns:780px 1fr;gap:24px;margin-top:4px"><div><div style="height:540px;background:#EFEAE0;border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center">'
+                    f'<img src="{img}" style="max-width:100%;max-height:100%;object-fit:contain"></div><div style="font:12px Lato;color:#6B7280;margin-top:5px">Photo: {e(ph["credit"])} / Unsplash</div></div>'
+                    f'<div><div style="font:900 13px Lato;letter-spacing:.08em;color:#B8902E;margin-bottom:8px">TALK ABOUT</div>{tips}{lang}{fu}</div></div>')
+        elif t == 'review':
+            # end-of-lesson vocabulary game: teams answer the clue, answers on click
+            cells = ''.join(f'<div class="card row" style="font-size:19px;padding:9px 14px;margin:0"><span class="n">{i + 1}</span><span style="flex:1">{e(c)}</span><b{k(i + 1)} style="font:700 21px Lora;color:#B8902E;margin-left:10px">{e(a)}</b></div>' for i, (c, a) in enumerate(b['items']))
+            add(shead(eb, b['title'], b['instr'], [('8 min', ''), ('✓ Answers on click', 'gr'), ws]) + f'<div class="body" style="display:grid;grid-template-columns:1fr 1fr;gap:9px 16px;margin-top:8px">{cells}</div>')
         elif t == 'write':
             em = ''.join(f'<p><span>{e(x)}</span>' + (f'<i{k(j + 1)}>{e(n)}</i>' if n else '') + '</p>' for j, (x, n) in enumerate([z for z in b['email']]))
             # number the clicks only for lines with notes
@@ -499,6 +515,17 @@ def worksheet(les, exn):
                     ''.join('<span class="wl"></span>' for _ in range(13)))
             out.append(f'<div class="sec pb"><div class="sh"><span class="no">{no}</span><h2>{e(b["title"])}</h2><span class="lb">{e(b["ex"])}</span></div><p class="in">{e(b["instr"])}</p>{body}</div>')
             key.append((no, b['title'] + ' (model answer)', None, b['model']))
+        elif t == 'p2':
+            imgs = ''.join(f'<div style="flex:1"><div style="height:58mm;background:#EFEAE0;border-radius:1.5mm;display:flex;align-items:center;justify-content:center;overflow:hidden">'
+                           f'<img src="{b64(os.path.join(HERE, "photos", ph["img"]), "image/jpeg")}" style="max-width:100%;max-height:100%"></div>'
+                           f'<div style="font:900 7pt Lato;letter-spacing:.1em;color:#B8902E;margin-top:1mm">PHOTO {"AB"[j]} · {"STUDENT A" if j == 0 else "STUDENT B"}</div><div style="font:6.5pt Lato;color:#6B7280">Photo: {e(ph["credit"])} / Unsplash</div></div>' for j, ph in enumerate(b['photos']))
+            body = (f'<div style="display:flex;gap:4mm;break-inside:avoid">{imgs}</div><div class="tip"><b>Talk about:</b> ' + ' · '.join(e(x) for x in b['prompts']) +
+                    '<br><b>Useful language:</b> ' + ' · '.join(e(x) for x in b['lang']) + '</div><p class="in" style="margin-top:2.5mm">Notes for my photo:</p>' + ''.join('<span class="wl"></span>' for _ in range(3)))
+            out.append(sec(no, b['title'], b['ex'], b['instr'], body))
+        elif t == 'review':
+            rows = ''.join(f'<tr><td style="width:6mm"><b>{i + 1}</b></td><td>{e(c)}</td><td style="width:48mm"><span class="wl"></span></td></tr>' for i, (c, a) in enumerate(b['items']))
+            out.append(sec(no, b['title'], b['ex'], b['instr'] + ' After the game, write the answers.', f'<table>{rows}</table>'))
+            key.append((no, b['title'], ' · '.join(f'{i + 1} {a}' for i, (c, a) in enumerate(b['items']))))
         elif t == 'open':
             txt = e(b['text']).replace('___', '<span style="display:inline-block;width:22mm;border-bottom:1px solid #1A2744"></span>')
             txt = re.sub(r'\((\d)\)', r'<b>(\1)</b>', txt)
@@ -583,7 +610,8 @@ def app_course():
                                     'ex': [{'t': 'mc', 'q': f'Which sentence fits gap {j + 1}?', 'o': [f'{L[x]} {b["opts"][x]}' for x in range(len(b['opts']))], 'a': L.index(a)} for j, a in enumerate(b['ans'])]})
                 if b['t'] == 'talk' and b['part'] == 'Speak': talk += b['qs'][:2]
                 if b['t'] == 'p3': talk.append('Part 3 · ' + b['centre'] + ' Talk about: ' + ', '.join(b['items']) + '.')
-        lessons.append({'id': 's', 'type': 'speaking', 'title': 'Speaking: PET Parts 1, 3 and 4', 'ex': []})
+                if b['t'] == 'p2': talk += ['Part 2 · Imagine a photo of ' + ph['app'] + '. Describe it for one minute: who, where, what is happening, how they feel.' for ph in b['photos']]
+        lessons.append({'id': 's', 'type': 'speaking', 'title': 'Speaking: PET Parts 1–4', 'ex': []})
         r = random.Random('check-' + M.UNIT['n']); pool = [w['w'] for w in allw]; chk = []
         for w in allw[::2]:
             o = [w['w']] + r.sample([p for p in pool if p != w['w']], 2); r.shuffle(o)

@@ -16,11 +16,23 @@ IFX.course({
 "title": "Sleep mode",
 "topic": "Lessons 1.1–1.3",
 "talk": [
+"Part 2 · Imagine a photo of a teenager lying in bed late at night and looking at a phone. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 2 · Imagine a photo of a student alone in a classroom with her head in her hand. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 3 · How could Leo get more sleep? Talk about: read a paper book in bed, go outside in the morning light, get up at the same time every day, turn the lights down an hour before bed, stop drinking cola after lunch, write down his worries before bed.",
 "Should schools start an hour later for teenagers? Why or why not?",
 "Should teenagers be allowed to keep their phones in their bedrooms at night?",
 "What do you enjoy doing in the evening?",
 "What do you always avoid doing before a test?",
-"Part 3 · How can the school help students sleep better? Talk about: start lessons an hour later, a phone “car park” at night on school trips, no homework at the weekend, sleep lessons in PE, a quiet room for short naps, no energy drinks in the school café."
+"Part 2 · Imagine a photo of a girl at the kitchen table in the morning, looking at her phone next to her breakfast. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 2 · Imagine a photo of a young man asleep at his desk next to his laptop, headphones and a cup of coffee. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 3 · What should the video show? Talk about: a bedtime routine, a quiz about sleep facts, an interview with a sleep scientist, funny clips of people dozing off, advice about naps, a song about sleep.",
+"Do you think people sleep less now than fifty years ago? Why?",
+"Which is more useful the night before a test: sleeping or studying late?",
+"Part 3 · How can the school help students sleep better? Talk about: start lessons an hour later, a phone “car park” at night on school trips, no homework at the weekend, sleep lessons in PE, a quiet room for short naps, no energy drinks in the school café.",
+"Part 2 · Imagine a photo of two people sitting next to their tents in a forest early in the morning. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 2 · Imagine a photo of a young woman asleep with her head on the table on a train. Describe it for one minute: who, where, what is happening, how they feel.",
+"Do you think record attempts like Randy’s should be allowed? Why or why not?",
+"Which is worse for you: one night with no sleep or a week of short nights?"
 ],
 "lessons": [
 {
@@ -665,7 +677,7 @@ IFX.course({
 {
 "id": "s",
 "type": "speaking",
-"title": "Speaking: PET Parts 1, 3 and 4",
+"title": "Speaking: PET Parts 1–4",
 "ex": []
 },
 {
@@ -1430,7 +1442,7 @@ IFX.course({
 {
 "id": "s",
 "type": "speaking",
-"title": "Speaking: PET Parts 1, 3 and 4",
+"title": "Speaking: PET Parts 1–4",
 "ex": []
 },
 {
@@ -2215,7 +2227,7 @@ IFX.course({
 {
 "id": "s",
 "type": "speaking",
-"title": "Speaking: PET Parts 1, 3 and 4",
+"title": "Speaking: PET Parts 1–4",
 "ex": []
 },
 {
@@ -2982,7 +2994,7 @@ IFX.course({
 {
 "id": "s",
 "type": "speaking",
-"title": "Speaking: PET Parts 1, 3 and 4",
+"title": "Speaking: PET Parts 1–4",
 "ex": []
 },
 {
@@ -3736,7 +3748,7 @@ IFX.course({
 {
 "id": "s",
 "type": "speaking",
-"title": "Speaking: PET Parts 1, 3 and 4",
+"title": "Speaking: PET Parts 1–4",
 "ex": []
 },
 {
@@ -4521,7 +4533,7 @@ IFX.course({
 {
 "id": "s",
 "type": "speaking",
-"title": "Speaking: PET Parts 1, 3 and 4",
+"title": "Speaking: PET Parts 1–4",
 "ex": []
 },
 {
@@ -5298,7 +5310,7 @@ IFX.course({
 {
 "id": "s",
 "type": "speaking",
-"title": "Speaking: PET Parts 1, 3 and 4",
+"title": "Speaking: PET Parts 1–4",
 "ex": []
 },
 {
@@ -6085,7 +6097,7 @@ IFX.course({
 {
 "id": "s",
 "type": "speaking",
-"title": "Speaking: PET Parts 1, 3 and 4",
+"title": "Speaking: PET Parts 1–4",
 "ex": []
 },
 {
@@ -6902,7 +6914,7 @@ IFX.course({
 {
 "id": "s",
 "type": "speaking",
-"title": "Speaking: PET Parts 1, 3 and 4",
+"title": "Speaking: PET Parts 1–4",
 "ex": []
 },
 {
@@ -7681,7 +7693,7 @@ IFX.course({
 {
 "id": "s",
 "type": "speaking",
-"title": "Speaking: PET Parts 1, 3 and 4",
+"title": "Speaking: PET Parts 1–4",
 "ex": []
 },
 {
@@ -8432,7 +8444,7 @@ IFX.course({
 {
 "id": "s",
 "type": "speaking",
-"title": "Speaking: PET Parts 1, 3 and 4",
+"title": "Speaking: PET Parts 1–4",
 "ex": []
 },
 {
@@ -9228,7 +9240,7 @@ IFX.course({
 {
 "id": "s",
 "type": "speaking",
-"title": "Speaking: PET Parts 1, 3 and 4",
+"title": "Speaking: PET Parts 1–4",
 "ex": []
 },
 {
