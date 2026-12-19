@@ -7390,6 +7390,826 @@ IFX.course({
 ]
 }
 ]
+},
+{
+"id": "u10",
+"title": "Getting along",
+"topic": "Lessons 10.1–10.3",
+"talk": [
+"Photo talk · Imagine a photo of passengers sitting in a busy underground train carriage. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of people standing and sitting in a quiet train carriage. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · How can students meet new people? Talk about: a “talk to someone new” day, mixed-class sports teams, a lunch-table swap, a buddy for new students, clubs for hobbies, a phone-free lunchtime.",
+"Which way of apologising from the podcast do you like best?",
+"Is it ever wrong to say sorry too much?",
+"Photo talk · Imagine a photo of two young women sitting outside and talking seriously. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of two friends hugging on a road between tall trees. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · How should you apologise? Talk about: send a text message, call and explain, say sorry face to face, bring a small present, plan a special day together, write a card.",
+"Discuss and decide · Which new language should the school teach? Talk about: Chinese, Spanish, Arabic, German, Turkish, Japanese.",
+"Photo talk · Imagine a photo of a crowd of people crossing a city street. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of people walking across a large zebra crossing, seen from above. Describe it for one minute: who, where, what is happening, how they feel.",
+"Should every child learn two languages at school?",
+"Is it ever too late to learn a language?"
+],
+"lessons": [
+{
+"id": "10.1v",
+"type": "vocab",
+"title": "10.1 Key words",
+"words": [
+{
+"w": "stranger",
+"p": "noun",
+"d": "a person you don’t know",
+"e": "A stranger asked me for directions.",
+"ru": "незнакомец"
+},
+{
+"w": "commuter",
+"p": "noun",
+"d": "a person who travels to work or school every day",
+"e": "The train was full of commuters.",
+"ru": "пассажир (ежедневный)"
+},
+{
+"w": "journey",
+"p": "noun",
+"d": "travelling from one place to another",
+"e": "The journey takes forty minutes.",
+"ru": "поездка"
+},
+{
+"w": "predict",
+"p": "verb",
+"d": "to say what you think will happen",
+"e": "Nobody predicted the result.",
+"ru": "предсказывать"
+},
+{
+"w": "connect",
+"p": "verb",
+"d": "to have a friendly, meaningful contact with someone",
+"e": "It’s easy to connect with people who share your hobbies.",
+"ru": "общаться, налаживать связь"
+},
+{
+"w": "silence",
+"p": "noun",
+"d": "a time when nobody speaks",
+"e": "We sat in silence.",
+"ru": "тишина, молчание"
+},
+{
+"w": "underestimate",
+"p": "verb",
+"d": "to think something is smaller or less than it really is",
+"e": "Don’t underestimate how long the trip takes.",
+"ru": "недооценивать"
+},
+{
+"w": "social",
+"p": "adjective",
+"d": "connected with meeting and spending time with people",
+"e": "Humans are social animals.",
+"ru": "социальный, общительный"
+}
+]
+},
+{
+"id": "10.1r",
+"type": "reading",
+"title": "10.1 Reading: Say hello",
+"text": "Humans are social animals. We enjoy spending time with other people. So why do we sit next to strangers on trains and buses and avoid looking at them?\n\nTwo researchers at the University of Chicago, Professor Nicholas Epley and Juliana Schroeder, decided to find out. In a series of nine experiments, they asked commuters on trains and buses in Chicago to do one of three things: to start a conversation with a stranger, to sit quietly alone, or to do what they usually do.\n\nThe people who talked to a stranger reported a more positive journey than the people who sat in silence. This happened on the train into downtown Chicago and in other experiments too.\n\nThe surprising part came when the researchers asked other people to predict the results. They expected the opposite: they thought talking to a stranger would be the least enjoyable choice. Why? According to the study, people underestimate how much other people want to connect. We imagine that the stranger next to us wants to be left alone.\n\nOf course, a chat on a train is not the same as time with good friends. But the researchers believe we misunderstand the benefits of connecting with others. So next time you travel, consider saying hello. You might enjoy the journey more than you expect.\n\nWritten by IF Academy from “Mom was wrong: You should talk to strangers”, University of Chicago Booth School of Business (17 July 2014), about a study in the Journal of Experimental Psychology: General.",
+"ex": [
+{
+"t": "tf",
+"q": "The study took place on trains and buses in Chicago.",
+"a": true,
+"why": "Fact"
+},
+{
+"t": "tf",
+"q": "People who talked to a stranger had a worse journey.",
+"a": false,
+"why": "Myth: they had a more positive journey"
+},
+{
+"t": "tf",
+"q": "Most people predicted that talking would be enjoyable.",
+"a": false,
+"why": "Myth: they predicted the opposite"
+},
+{
+"t": "tf",
+"q": "People think strangers are less interested in talking than they really are.",
+"a": true,
+"why": "Fact"
+},
+{
+"t": "mc",
+"q": "How many experiments were in the series?",
+"o": [
+"three",
+"five",
+"nine",
+"twelve"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What were some commuters asked to do?",
+"o": [
+"to start a conversation with a stranger",
+"to read a book",
+"to change trains",
+"to sleep"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Who had the most positive journey?",
+"o": [
+"people who sat alone",
+"people who talked to a stranger",
+"people who did as usual",
+"nobody"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What did other people predict?",
+"o": [
+"that talking would be the least enjoyable",
+"that talking would be the best",
+"that silence would be boring",
+"nothing"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What do people often think about strangers?",
+"o": [
+"They want to be left alone.",
+"They are dangerous.",
+"They are very friendly.",
+"They talk too much."
+],
+"a": 0
+}
+]
+},
+{
+"id": "10.1g",
+"type": "grammar",
+"title": "10.1 Grammar: Verb patterns: -ing or to?",
+"rule": "<p><b>verb + -ing:</b> We enjoy spending time with friends., He avoids talking on the bus. — <i>enjoy · avoid · finish · mind · consider · keep · can’t stand</i></p><p><b>verb + to + verb:</b> They decided to find out., I want to be left alone. — <i>decide · want · hope · plan · agree · expect · try · need</i></p><p><b>after prepositions:</b> I’m good at talking to people., Thanks for helping me. — <i>preposition + -ing</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "I enjoy ___ new people. (meet)",
+"a": [
+"meeting"
+]
+},
+{
+"t": "gap",
+"q": "She decided ___ talk to the woman next to her.",
+"a": [
+"to"
+]
+},
+{
+"t": "gap",
+"q": "Do you mind ___ the window? (open)",
+"a": [
+"opening"
+]
+},
+{
+"t": "gap",
+"q": "We hope ___ see you again soon.",
+"a": [
+"to"
+]
+},
+{
+"t": "gap",
+"q": "He avoids ___ on the phone in public. (speak)",
+"a": [
+"speaking"
+]
+},
+{
+"t": "gap",
+"q": "I’m not very good at ___ small talk. (make)",
+"a": [
+"making"
+]
+},
+{
+"t": "gap",
+"q": "They agreed ___ join the experiment.",
+"a": [
+"to"
+]
+},
+{
+"t": "gap",
+"q": "Have you finished ___ your book? (read)",
+"a": [
+"reading"
+]
+}
+]
+},
+{
+"id": "10.2v",
+"type": "vocab",
+"title": "10.2 Key words",
+"words": [
+{
+"w": "apologise",
+"p": "verb",
+"d": "to say sorry",
+"e": "He apologised for being late.",
+"ru": "извиняться"
+},
+{
+"w": "it’s not every day that…",
+"p": "phrase",
+"d": "this is very unusual",
+"e": "It’s not every day that you meet a famous singer.",
+"ru": "не каждый день…"
+},
+{
+"w": "cheeky",
+"p": "adjective",
+"d": "a little rude, but in a funny way",
+"e": "He gave me a cheeky smile.",
+"ru": "дерзкий, нахальный"
+},
+{
+"w": "upfront about",
+"p": "phrase",
+"d": "open and honest about something",
+"e": "She was upfront about her mistake.",
+"ru": "откровенный насчёт"
+},
+{
+"w": "honorific",
+"p": "adjective",
+"d": "showing respect to someone",
+"e": "Korean has honorific forms for older people.",
+"ru": "почтительный"
+},
+{
+"w": "bow",
+"p": "verb",
+"d": "to bend your head or body forward to show respect",
+"e": "The actors bowed at the end of the play.",
+"ru": "кланяться"
+},
+{
+"w": "sincere",
+"p": "adjective",
+"d": "honest; really meant",
+"e": "Please accept my sincere apologies.",
+"ru": "искренний"
+},
+{
+"w": "make things right",
+"p": "phrase",
+"d": "to do something to fix a problem you caused",
+"e": "I broke his cup, so I bought a new one to make things right.",
+"ru": "исправить ситуацию"
+}
+]
+},
+{
+"id": "10.2l",
+"type": "podcast",
+"title": "10.2 Podcast: How do you say sorry?",
+"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-250703",
+"series": "6 Minute English",
+"intro": "BBC Learning English · 6 Minute English · 3 Jul 2025 · 6 min. Listen once for the main idea, then again for the questions.",
+"ex": [
+{
+"t": "tf",
+"q": "Beth answered the quiz correctly.",
+"a": false,
+"why": "False: she chose “bow down”"
+},
+{
+"t": "tf",
+"q": "Forgiveness Sunday is the last Sunday before Easter.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "Korean has a complicated honorific system.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "Ahsan says people in Pakistan are very expressive.",
+"a": false,
+"why": "False: he says they are not very expressive"
+},
+{
+"t": "mc",
+"q": "What might someone from India do to apologise?",
+"o": [
+"offer a gift",
+"pull their earlobes",
+"bow down"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Why did Beth apologise that morning?",
+"o": [
+"She stepped on someone’s toes on the Tube.",
+"She was late for work.",
+"She broke a cup."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What does Neil say about formal situations?",
+"o": [
+"They need more polite words.",
+"You never apologise.",
+"A smile is enough."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "How do people in Pakistan often apologise, according to Ahsan Mahmood?",
+"o": [
+"They slip it into the conversation and change the subject.",
+"They write a long letter.",
+"They give flowers."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What happens on Forgiveness Sunday in Russia?",
+"o": [
+"People call family and friends to apologise.",
+"People give presents.",
+"People stay silent all day."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "In Korea, what does the apology depend on?",
+"o": [
+"the relationship between the speakers",
+"the weather",
+"the time of day"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What does Beth say a sincere apology often includes?",
+"o": [
+"an action, like a small gift",
+"a long speech",
+"a phone call"
+],
+"a": 0
+}
+]
+},
+{
+"id": "10.2g",
+"type": "grammar",
+"title": "10.2 Grammar: Reported speech: said and told",
+"rule": "<p><b>direct → reported:</b> “I’m sorry.” → She said (that) she was sorry., “I forgot.” → He said he had forgotten. — <i>am/is → was · past → had + p.p.</i></p><p><b>will / can:</b> “I’ll call you.” → He said he would call me., “I can help.” → She said she could help. — <i>will → would · can → could</i></p><p><b>said or told?:</b> She said (that) she was tired., She told me (that) she was tired. — <i>say something · tell someone something</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "“I’m sorry.” → He said he ___ sorry.",
+"a": [
+"was"
+]
+},
+{
+"t": "gap",
+"q": "“I’ll fix it.” → She said she ___ fix it.",
+"a": [
+"would"
+]
+},
+{
+"t": "gap",
+"q": "“I can come.” → Tom said he ___ come.",
+"a": [
+"could"
+]
+},
+{
+"t": "gap",
+"q": "She ___ me that she was busy.",
+"a": [
+"told"
+]
+},
+{
+"t": "gap",
+"q": "He ___ that he didn’t mean it.",
+"a": [
+"said"
+]
+},
+{
+"t": "gap",
+"q": "“I lost your book.” → She said she ___ lost my book.",
+"a": [
+"had"
+]
+},
+{
+"t": "gap",
+"q": "“We are late.” → They said they ___ late.",
+"a": [
+"were"
+]
+},
+{
+"t": "gap",
+"q": "My friend told ___ he was sorry.",
+"a": [
+"me"
+]
+}
+]
+},
+{
+"id": "10.3v",
+"type": "vocab",
+"title": "10.3 Key words",
+"words": [
+{
+"w": "bilingual",
+"p": "adjective",
+"d": "able to speak two languages well",
+"e": "She grew up bilingual in Russian and English.",
+"ru": "двуязычный"
+},
+{
+"w": "fluent",
+"p": "adjective",
+"d": "able to speak a language easily and well",
+"e": "He is fluent in Spanish.",
+"ru": "свободно владеющий"
+},
+{
+"w": "mother tongue",
+"p": "noun",
+"d": "the first language you learn as a child",
+"e": "My mother tongue is Kazakh.",
+"ru": "родной язык"
+},
+{
+"w": "accent",
+"p": "noun",
+"d": "the way people from a place pronounce words",
+"e": "She speaks English with a French accent.",
+"ru": "акцент"
+},
+{
+"w": "concept",
+"p": "noun",
+"d": "an idea of what something is",
+"e": "Children learn the concept of time slowly.",
+"ru": "понятие"
+},
+{
+"w": "advantage",
+"p": "noun",
+"d": "something that helps you or makes things better",
+"e": "Speaking English is a big advantage at work.",
+"ru": "преимущество"
+},
+{
+"w": "distraction",
+"p": "noun",
+"d": "something that takes your attention away",
+"e": "Noise is a big distraction when I read.",
+"ru": "то, что отвлекает"
+},
+{
+"w": "delay",
+"p": "verb",
+"d": "to make something happen later",
+"e": "Bad weather delayed our flight.",
+"ru": "задерживать, откладывать"
+}
+]
+},
+{
+"id": "10.3w",
+"type": "video",
+"title": "10.3 Video: The benefits of a bilingual brain",
+"yt": "MMmOLN5zBLY",
+"intro": "TED-Ed · Mia Nacamulli · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ex": [
+{
+"t": "tf",
+"q": "There are four main language skills: speaking, writing, listening and reading.",
+"a": true,
+"why": "Fact"
+},
+{
+"t": "tf",
+"q": "You can always tell from someone’s accent how they learnt a language.",
+"a": false,
+"why": "Myth: the difference may not be clear"
+},
+{
+"t": "tf",
+"q": "Before the 1960s, experts thought bilingualism was bad for children.",
+"a": true,
+"why": "Fact"
+},
+{
+"t": "tf",
+"q": "Learning a language later in life has no benefits.",
+"a": false,
+"why": "Myth: it is still worth it"
+},
+{
+"t": "mc",
+"q": "Which sentence best summarises the video?",
+"o": [
+"Speaking more than one language keeps the brain healthy and active, at any age.",
+"Only children can learn a new language.",
+"Bilingual people are always smarter."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Gabriella learns English and Spanish at the same time as a small child. What type of bilingual is she?",
+"o": [
+"compound",
+"coordinate",
+"subordinate"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "How do Gabriella’s parents learn English?",
+"o": [
+"through their first language",
+"at the same time as Spanish",
+"only from films"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which part of the brain is usually more dominant for logical tasks?",
+"o": [
+"the left hemisphere",
+"the right hemisphere",
+"neither"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What may the “workout” of a bilingual brain delay?",
+"o": [
+"Alzheimer’s and dementia",
+"sleep",
+"growing up"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "By up to how many years?",
+"o": [
+"one year",
+"five years",
+"twenty years"
+],
+"a": 1
+}
+]
+},
+{
+"id": "10.3g",
+"type": "grammar",
+"title": "10.3 Grammar: Reported questions",
+"rule": "<p><b>wh- questions:</b> “Where do you live?” → She asked me where I lived., “What does it mean?” → He wanted to know what it meant. — <i>asked + wh- word + subject + verb</i></p><p><b>yes/no questions:</b> “Do you speak French?” → He asked if I spoke French., “Can you help?” → She asked whether I could help. — <i>if / whether</i></p><p><b>no do/does/did:</b> NOT: She asked where did I live. — <i>subject before verb</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "“Do you speak Spanish?” → She asked ___ I spoke Spanish.",
+"a": [
+"if"
+]
+},
+{
+"t": "gap",
+"q": "“Where are you from?” → He asked me where I ___ from.",
+"a": [
+"was"
+]
+},
+{
+"t": "gap",
+"q": "“What languages do you know?” → She wanted to ___ what languages I knew.",
+"a": [
+"know"
+]
+},
+{
+"t": "gap",
+"q": "“Can you translate this?” → He asked if I ___ translate it.",
+"a": [
+"could"
+]
+},
+{
+"t": "gap",
+"q": "“How long have you studied?” → She asked how long I ___ studied.",
+"a": [
+"had"
+]
+},
+{
+"t": "gap",
+"q": "The teacher ___ us what we wanted to learn.",
+"a": [
+"asked"
+]
+},
+{
+"t": "gap",
+"q": "“Is it difficult?” → I wondered ___ it was difficult.",
+"a": [
+"whether"
+]
+},
+{
+"t": "gap",
+"q": "“Why are you learning Italian?” → He asked why I ___ learning Italian.",
+"a": [
+"was"
+]
+}
+]
+},
+{
+"id": "s",
+"type": "speaking",
+"title": "Speaking: photos, discussion and opinions",
+"ex": []
+},
+{
+"id": "c",
+"type": "check",
+"title": "Unit check",
+"ex": [
+{
+"t": "mc",
+"q": "Which word or phrase means: “a person you don’t know”?",
+"o": [
+"cheeky",
+"advantage",
+"stranger"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “travelling from one place to another”?",
+"o": [
+"journey",
+"social",
+"honorific"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to have a friendly, meaningful contact with someone”?",
+"o": [
+"accent",
+"connect",
+"cheeky"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to think something is smaller or less than it really is”?",
+"o": [
+"underestimate",
+"accent",
+"fluent"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to say sorry”?",
+"o": [
+"accent",
+"apologise",
+"delay"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a little rude, but in a funny way”?",
+"o": [
+"cheeky",
+"apologise",
+"journey"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “showing respect to someone”?",
+"o": [
+"predict",
+"honorific",
+"distraction"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “honest; really meant”?",
+"o": [
+"silence",
+"apologise",
+"sincere"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “able to speak two languages well”?",
+"o": [
+"upfront about",
+"bilingual",
+"underestimate"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “the first language you learn as a child”?",
+"o": [
+"bilingual",
+"mother tongue",
+"concept"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “an idea of what something is”?",
+"o": [
+"distraction",
+"connect",
+"concept"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “something that takes your attention away”?",
+"o": [
+"it’s not every day that…",
+"bilingual",
+"distraction"
+],
+"a": 2
+}
+]
+}
+]
 }
 ]
 });

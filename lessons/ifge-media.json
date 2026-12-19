@@ -7314,5 +7314,138 @@
 "a person who travels in a vehicle but doesn’t drive it"
 ]
 ]
+},
+"ifge-b1-10-1": {
+"article": {
+"url": "https://www.chicagobooth.edu/media-relations-and-communications/press-releases/mom-was-wrong-you-should-talk-to-strangers",
+"slides": [
+7,
+8,
+9
+],
+"title": "Mom was wrong: You should talk to strangers"
+},
+"words": [
+[
+"stranger",
+"a person you don’t know"
+],
+[
+"commuter",
+"a person who travels to work or school every day"
+],
+[
+"journey",
+"travelling from one place to another"
+],
+[
+"predict",
+"to say what you think will happen"
+],
+[
+"connect",
+"to have a friendly, meaningful contact with someone"
+],
+[
+"silence",
+"a time when nobody speaks"
+],
+[
+"underestimate",
+"to think something is smaller or less than it really is"
+],
+[
+"social",
+"connected with meeting and spending time with people"
+]
+]
+},
+"ifge-b1-10-2": {
+"podcast": {
+"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-250703",
+"slides": [
+7
+],
+"title": "How do you say sorry?",
+"series": "6 Minute English"
+},
+"words": [
+[
+"apologise",
+"to say sorry"
+],
+[
+"it’s not every day that…",
+"this is very unusual"
+],
+[
+"cheeky",
+"a little rude, but in a funny way"
+],
+[
+"upfront about",
+"open and honest about something"
+],
+[
+"honorific",
+"showing respect to someone"
+],
+[
+"bow",
+"to bend your head or body forward to show respect"
+],
+[
+"sincere",
+"honest; really meant"
+],
+[
+"make things right",
+"to do something to fix a problem you caused"
+]
+]
+},
+"ifge-b1-10-3": {
+"video": {
+"yt": "MMmOLN5zBLY",
+"slides": [
+7
+],
+"title": "The benefits of a bilingual brain",
+"src": "TED-Ed · YouTube"
+},
+"words": [
+[
+"bilingual",
+"able to speak two languages well"
+],
+[
+"fluent",
+"able to speak a language easily and well"
+],
+[
+"mother tongue",
+"the first language you learn as a child"
+],
+[
+"accent",
+"the way people from a place pronounce words"
+],
+[
+"concept",
+"an idea of what something is"
+],
+[
+"advantage",
+"something that helps you or makes things better"
+],
+[
+"distraction",
+"something that takes your attention away"
+],
+[
+"delay",
+"to make something happen later"
+]
+]
 }
 }
