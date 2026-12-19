@@ -1,85 +1,5 @@
 {
  "_note": "IF General English decks: the listening of lesson C from a real source (director, 19 Dec 2026). Each entry replaces the IF script with a TED-Ed video or a BBC Learning English podcast: QR code and link, first-time and second-time questions written by IF. The video and audio are not copied. Read by tools/slides/build-ge.py.",
- "ge-b2-1c": {
-  "type": "video",
-  "yt": "wr6fQ4KpbRM",
-  "url": "https://www.youtube.com/watch?v=wr6fQ4KpbRM",
-  "title": "Why is it so hard to break a bad habit?",
-  "src": "TED-Ed on YouTube · 5 minutes",
-  "intro": "A short animated video about how habits form in the brain, and what really helps to change them.",
-  "gist": [
-   {
-    "t": "mc",
-    "q": "What is the main message of the video?",
-    "o": [
-     "Only strong willpower can break a bad habit.",
-     "Habits are loops of cue, behaviour and reward, so changing your surroundings and routine works better than good intentions.",
-     "Most habits are harmful, so we should try to remove all of them."
-    ],
-    "a": 1
-   }
-  ],
-  "ex": [
-   {
-    "t": "mc",
-    "q": "How do scientists define a habit?",
-    "o": [
-     "A behaviour done regularly and triggered without thinking by a place, time or feeling",
-     "Anything you do every day on purpose",
-     "A behaviour you learned as a child"
-    ],
-    "a": 0
-   },
-   {
-    "t": "mc",
-    "q": "Which brain chemical links the behaviour with the reward?",
-    "o": [
-     "adrenaline",
-     "dopamine",
-     "melatonin"
-    ],
-    "a": 1
-   },
-   {
-    "t": "tf",
-    "q": "One study found that people spend more than 40% of their day on repeated behaviours.",
-    "a": true
-   },
-   {
-    "t": "tf",
-    "q": "The video says that good intentions alone usually lead to lasting change.",
-    "a": false
-   },
-   {
-    "t": "mc",
-    "q": "In the 2005 study, when did students’ habits change most?",
-    "o": [
-     "after they moved to a new university",
-     "during exam periods",
-     "in the summer holidays"
-    ],
-    "a": 0
-   },
-   {
-    "t": "mc",
-    "q": "What can a nail-biter keep on the desk, according to habit reversal training?",
-    "o": [
-     "a pair of gloves",
-     "a fidget toy",
-     "a bowl of salt"
-    ],
-    "a": 1
-   },
-   {
-    "t": "gap",
-    "q": "Breaking a habit takes time, so be ___ with yourself.",
-    "a": [
-     "patient",
-     "kind"
-    ]
-   }
-  ]
- },
  "ge-a1-1c": {
   "type": "podcast",
   "url": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/240830",
@@ -864,6 +784,83 @@
    }
   ]
  },
+ "ge-a2-1c": {
+  "type": "podcast",
+  "url": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/250307",
+  "mp3": "https://downloads.bbc.co.uk/learningenglish/realeasyenglish/RealEasyEnglish_evenings_download.mp3",
+  "series": "Real Easy English",
+  "src": "BBC Learning English · Real Easy English · about 6 minutes",
+  "title": "Talking about evenings",
+  "intro": "Neil and Georgie talk about what they usually do in the evening after work.",
+  "gist": [
+   {
+    "t": "mc",
+    "q": "What do Neil and Georgie talk about?",
+    "o": [
+     "their evening routines",
+     "their mornings at work",
+     "their weekends"
+    ],
+    "a": 0
+   }
+  ],
+  "ex": [
+   {
+    "t": "mc",
+    "q": "At the moment, Georgie is doing a lot of…",
+    "o": [
+     "jigsaw puzzles",
+     "cooking",
+     "running"
+    ],
+    "a": 0
+   },
+   {
+    "t": "gap",
+    "q": "Neil eats dinner at about ___.",
+    "a": [
+     "6:30",
+     "half past six",
+     "six thirty"
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Why does Neil eat early?",
+    "o": [
+     "His kids are hungry after school.",
+     "He goes to the gym.",
+     "He works at night."
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "Neil finds ___ very relaxing.",
+    "o": [
+     "playing the guitar",
+     "watching the news",
+     "cooking"
+    ],
+    "a": 0
+   },
+   {
+    "t": "tf",
+    "q": "Georgie watches a whole series every evening.",
+    "a": false
+   },
+   {
+    "t": "mc",
+    "q": "Georgie tries to go to bed at about…",
+    "o": [
+     "9 pm",
+     "11 pm",
+     "midnight"
+    ],
+    "a": 0
+   }
+  ]
+ },
  "ge-a2-2c": {
   "type": "podcast",
   "url": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/241018",
@@ -1090,83 +1087,6 @@
      "ice hockey",
      "basketball",
      "golf"
-    ],
-    "a": 0
-   }
-  ]
- },
- "ge-a2-1c": {
-  "type": "podcast",
-  "url": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/250307",
-  "mp3": "https://downloads.bbc.co.uk/learningenglish/realeasyenglish/RealEasyEnglish_evenings_download.mp3",
-  "series": "Real Easy English",
-  "src": "BBC Learning English · Real Easy English · about 6 minutes",
-  "title": "Talking about evenings",
-  "intro": "Neil and Georgie talk about what they usually do in the evening after work.",
-  "gist": [
-   {
-    "t": "mc",
-    "q": "What do Neil and Georgie talk about?",
-    "o": [
-     "their evening routines",
-     "their mornings at work",
-     "their weekends"
-    ],
-    "a": 0
-   }
-  ],
-  "ex": [
-   {
-    "t": "mc",
-    "q": "At the moment, Georgie is doing a lot of…",
-    "o": [
-     "jigsaw puzzles",
-     "cooking",
-     "running"
-    ],
-    "a": 0
-   },
-   {
-    "t": "gap",
-    "q": "Neil eats dinner at about ___.",
-    "a": [
-     "6:30",
-     "half past six",
-     "six thirty"
-    ]
-   },
-   {
-    "t": "mc",
-    "q": "Why does Neil eat early?",
-    "o": [
-     "His kids are hungry after school.",
-     "He goes to the gym.",
-     "He works at night."
-    ],
-    "a": 0
-   },
-   {
-    "t": "mc",
-    "q": "Neil finds ___ very relaxing.",
-    "o": [
-     "playing the guitar",
-     "watching the news",
-     "cooking"
-    ],
-    "a": 0
-   },
-   {
-    "t": "tf",
-    "q": "Georgie watches a whole series every evening.",
-    "a": false
-   },
-   {
-    "t": "mc",
-    "q": "Georgie tries to go to bed at about…",
-    "o": [
-     "9 pm",
-     "11 pm",
-     "midnight"
     ],
     "a": 0
    }
@@ -2071,6 +1991,86 @@
      "they moved to another country"
     ],
     "a": 0
+   }
+  ]
+ },
+ "ge-b2-1c": {
+  "type": "video",
+  "yt": "wr6fQ4KpbRM",
+  "url": "https://www.youtube.com/watch?v=wr6fQ4KpbRM",
+  "title": "Why is it so hard to break a bad habit?",
+  "src": "TED-Ed on YouTube · 5 minutes",
+  "intro": "A short animated video about how habits form in the brain, and what really helps to change them.",
+  "gist": [
+   {
+    "t": "mc",
+    "q": "What is the main message of the video?",
+    "o": [
+     "Only strong willpower can break a bad habit.",
+     "Habits are loops of cue, behaviour and reward, so changing your surroundings and routine works better than good intentions.",
+     "Most habits are harmful, so we should try to remove all of them."
+    ],
+    "a": 1
+   }
+  ],
+  "ex": [
+   {
+    "t": "mc",
+    "q": "How do scientists define a habit?",
+    "o": [
+     "A behaviour done regularly and triggered without thinking by a place, time or feeling",
+     "Anything you do every day on purpose",
+     "A behaviour you learned as a child"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "Which brain chemical links the behaviour with the reward?",
+    "o": [
+     "adrenaline",
+     "dopamine",
+     "melatonin"
+    ],
+    "a": 1
+   },
+   {
+    "t": "tf",
+    "q": "One study found that people spend more than 40% of their day on repeated behaviours.",
+    "a": true
+   },
+   {
+    "t": "tf",
+    "q": "The video says that good intentions alone usually lead to lasting change.",
+    "a": false
+   },
+   {
+    "t": "mc",
+    "q": "In the 2005 study, when did students’ habits change most?",
+    "o": [
+     "after they moved to a new university",
+     "during exam periods",
+     "in the summer holidays"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "What can a nail-biter keep on the desk, according to habit reversal training?",
+    "o": [
+     "a pair of gloves",
+     "a fidget toy",
+     "a bowl of salt"
+    ],
+    "a": 1
+   },
+   {
+    "t": "gap",
+    "q": "Breaking a habit takes time, so be ___ with yourself.",
+    "a": [
+     "patient",
+     "kind"
+    ]
    }
   ]
  },
