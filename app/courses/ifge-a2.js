@@ -6560,6 +6560,826 @@ IFX.course({
 ]
 }
 ]
+},
+{
+"id": "u9",
+"title": "Nature",
+"topic": "Lessons 9.1–9.3",
+"talk": [
+"Photo talk · Imagine a photo of lots of white ice floating on dark water on a grey day. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of blue icebergs and their reflection in calm water. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · Which animals should be in our film? Talk about: the Greenland shark, the octopus, the dolphin, the polar bear, the blue whale, the sea turtle.",
+"Which is more beautiful: an octopus or a dolphin?",
+"What single-use plastic do you use every day?",
+"Photo talk · Imagine a photo of two dolphins swimming at the top of calm green water. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a sandy beach and blue sea next to a green forest, from above. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · Which beach rules are the most important? Talk about: no plastic bags, take your rubbish home, don’t feed the birds, no loud music, swim only near the lifeguard, no dogs in summer.",
+"Discuss and decide · What should the octopus robot do? Talk about: clean the ocean, help doctors, find people after an earthquake, pick fruit gently, explore under the ice, fix ships.",
+"Photo talk · Imagine a photo of a big brown octopus with its arms spread out on rocks. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of an octopus with white suckers swimming in dark water. Describe it for one minute: who, where, what is happening, how they feel.",
+"Is an octopus cleverer than a dog?",
+"Should people keep octopuses in aquariums?"
+],
+"lessons": [
+{
+"id": "9.1v",
+"type": "vocab",
+"title": "9.1 Key words",
+"words": [
+{
+"w": "shark",
+"p": "noun",
+"d": "a big fish with sharp teeth",
+"e": "Some sharks are very big.",
+"ru": "акула"
+},
+{
+"w": "whale",
+"p": "noun",
+"d": "a very big sea animal that breathes air",
+"e": "The blue whale is huge.",
+"ru": "кит"
+},
+{
+"w": "Arctic",
+"p": "noun",
+"d": "the very cold area around the North Pole",
+"e": "Polar bears live in the Arctic.",
+"ru": "Арктика"
+},
+{
+"w": "deep",
+"p": "adjective",
+"d": "going a long way down",
+"e": "The water here is very deep.",
+"ru": "глубокий"
+},
+{
+"w": "slowly",
+"p": "adverb",
+"d": "not fast",
+"e": "The old man walked slowly.",
+"ru": "медленно"
+},
+{
+"w": "alive",
+"p": "adjective",
+"d": "living, not dead",
+"e": "Is the fish still alive?",
+"ru": "живой"
+},
+{
+"w": "eye",
+"p": "noun",
+"d": "the part of your body you see with",
+"e": "She has blue eyes.",
+"ru": "глаз"
+},
+{
+"w": "record",
+"p": "noun",
+"d": "the best, biggest or longest ever",
+"e": "She broke the world record.",
+"ru": "рекорд"
+}
+]
+},
+{
+"id": "9.1r",
+"type": "reading",
+"title": "9.1 Reading: The oldest shark",
+"text": "Deep in the cold water of the Arctic and the North Atlantic, there lives a very big, very slow shark: the Greenland shark. Adults are about 4 to 5 metres long.\n\nScientists thought these sharks lived a long time, but how long? It was difficult to find out. Julius Nielsen and his team at the University of Copenhagen in Denmark had an idea: they studied the eyes of 28 sharks.\n\nThe results surprised everyone. Greenland sharks can live for at least 272 years — and probably about 400 years! The oldest shark in the study was maybe 392 years old.\n\nThat makes the Greenland shark the longest-living animal with a backbone on Earth. Before this, the record was a bowhead whale of about 211 years.\n\nThese sharks grow up very slowly. They have babies only when they are about 150 years old. So some Greenland sharks swimming today were alive hundreds of years ago!\n\nWritten by IF Academy from “Winner of the longest-lived vertebrate award goes to...”, AAAS (11 August 2016), about a study in the journal Science, with facts from National Geographic and NPR reports.",
+"ex": [
+{
+"t": "tf",
+"q": "Some sharks can live for hundreds of years.",
+"a": true,
+"why": "Fact: Greenland sharks"
+},
+{
+"t": "tf",
+"q": "Greenland sharks live in warm water.",
+"a": false,
+"why": "Myth: in the cold Arctic and North Atlantic"
+},
+{
+"t": "tf",
+"q": "Scientists used the sharks’ eyes to find their age.",
+"a": true,
+"why": "Fact"
+},
+{
+"t": "tf",
+"q": "Greenland sharks have babies when they are young, at about 15.",
+"a": false,
+"why": "Myth: at about 150"
+},
+{
+"t": "mc",
+"q": "How long are adult Greenland sharks?",
+"o": [
+"about 1 metre",
+"about 2 metres",
+"about 4 to 5 metres",
+"about 20 metres"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Where is the University of Copenhagen?",
+"o": [
+"in Norway",
+"in Denmark",
+"in Greenland",
+"in Canada"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How many sharks did the team study?",
+"o": [
+"8",
+"28",
+"272",
+"400"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What was the old record before the shark?",
+"o": [
+"a turtle",
+"a bowhead whale",
+"an elephant",
+"a parrot"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "When do Greenland sharks have babies?",
+"o": [
+"at about 15",
+"at about 50",
+"at about 150",
+"never"
+],
+"a": 2
+}
+]
+},
+{
+"id": "9.1g",
+"type": "grammar",
+"title": "9.1 Grammar: Superlatives",
+"rule": "<p><b>short adjectives:</b> old → the oldest, big → the biggest, heavy → the heaviest — <i>the + -est</i></p><p><b>long adjectives:</b> interesting → the most interesting, dangerous → the most dangerous — <i>the most + adjective</i></p><p><b>irregular:</b> good → the best, bad → the worst, far → the furthest — <i>learn them!</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "The blue whale is the ___ animal in the world. (big)",
+"a": [
+"biggest"
+]
+},
+{
+"t": "gap",
+"q": "The Greenland shark is the ___ animal with a backbone. (old)",
+"a": [
+"oldest"
+]
+},
+{
+"t": "gap",
+"q": "This is the ___ beach in our country. (beautiful)",
+"a": [
+"most"
+]
+},
+{
+"t": "gap",
+"q": "January is the ___ month of the year here. (cold)",
+"a": [
+"coldest"
+]
+},
+{
+"t": "gap",
+"q": "That was the ___ film I’ve ever seen. Terrible! (bad)",
+"a": [
+"worst"
+]
+},
+{
+"t": "gap",
+"q": "Who is the ___ person in your family? (funny)",
+"a": [
+"funniest"
+]
+},
+{
+"t": "gap",
+"q": "This is the ___ pizza in town. (good)",
+"a": [
+"best"
+]
+},
+{
+"t": "gap",
+"q": "Everest is the ___ mountain in the world. (high)",
+"a": [
+"highest"
+]
+}
+]
+},
+{
+"id": "9.2v",
+"type": "vocab",
+"title": "9.2 Key words",
+"words": [
+{
+"w": "seaside",
+"p": "noun",
+"d": "a place next to the sea where people go on holiday",
+"e": "We spent the weekend at the seaside.",
+"ru": "морское побережье"
+},
+{
+"w": "sea creature",
+"p": "noun",
+"d": "an animal that lives in the sea",
+"e": "Starfish are interesting sea creatures.",
+"ru": "морское животное"
+},
+{
+"w": "octopus",
+"p": "noun",
+"d": "a sea animal with a soft body and eight arms",
+"e": "An octopus has eight tentacles.",
+"ru": "осьминог"
+},
+{
+"w": "dolphin",
+"p": "noun",
+"d": "a clever grey sea animal that jumps and plays",
+"e": "We saw dolphins from the boat.",
+"ru": "дельфин"
+},
+{
+"w": "threat",
+"p": "noun",
+"d": "something that can be dangerous",
+"e": "Plastic is a threat to sea animals.",
+"ru": "угроза"
+},
+{
+"w": "pollution",
+"p": "noun",
+"d": "dirty or dangerous things in the air, water or land",
+"e": "Cars cause air pollution.",
+"ru": "загрязнение"
+},
+{
+"w": "single-use plastic",
+"p": "noun",
+"d": "plastic you use once and then throw away",
+"e": "Plastic straws are single-use plastic.",
+"ru": "одноразовый пластик"
+},
+{
+"w": "get stuck",
+"p": "phrase",
+"d": "to be unable to move or get out",
+"e": "The cat got stuck in the tree.",
+"ru": "застрять"
+}
+]
+},
+{
+"id": "9.2l",
+"type": "podcast",
+"title": "9.2 Podcast: Talking about the ocean",
+"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/261030",
+"series": "6 Minute English",
+"intro": "BBC Learning English · Real Easy English · Oct 2026 · 5 min. Listen once for the main idea, then again for the questions.",
+"ex": [
+{
+"t": "tf",
+"q": "Becca agrees that dolphins are more beautiful than octopuses.",
+"a": false,
+"why": "False: she disagrees"
+},
+{
+"t": "tf",
+"q": "Neil thinks the oceans are in good condition.",
+"a": false,
+"why": "False: he says they are not"
+},
+{
+"t": "tf",
+"q": "Warmer oceans are a threat, says Neil.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "Neil goes to the sea very often.",
+"a": false,
+"why": "False: he rarely goes near the ocean"
+},
+{
+"t": "mc",
+"q": "What is Becca’s favourite sea creature?",
+"o": [
+"the dolphin",
+"the octopus",
+"the shark"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Where does Becca live?",
+"o": [
+"near the seaside",
+"in the mountains",
+"on a boat"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What can an octopus do with its tentacles?",
+"o": [
+"pick things up",
+"fly",
+"sing"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What is Neil’s favourite sea creature?",
+"o": [
+"the dolphin",
+"the whale",
+"the shark"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What has Becca seen in videos?",
+"o": [
+"sea creatures stuck in plastic bottles",
+"dolphins playing football",
+"a shark in a river"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What does Becca say is good in some UK places?",
+"o": [
+"They don’t use single-use plastic straws.",
+"They clean the beach every day.",
+"They sell fish."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What does Neil try to do?",
+"o": [
+"avoid single-use plastic",
+"swim every day",
+"go to the sea often"
+],
+"a": 0
+}
+]
+},
+{
+"id": "9.2g",
+"type": "grammar",
+"title": "9.2 Grammar: must / mustn’t",
+"rule": "<p><b>must:</b> You must take your rubbish home., We must protect the ocean. — <i>must + verb — necessary</i></p><p><b>mustn’t:</b> You mustn’t touch the animals., You mustn’t swim here. — <i>mustn’t + verb — not allowed</i></p><p><b>mustn’t ≠ don’t have to:</b> You mustn’t go. (not allowed), You don’t have to go. (not necessary) — <i>be careful!</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "You ___ leave plastic on the beach.",
+"a": [
+"mustn’t"
+]
+},
+{
+"t": "gap",
+"q": "Visitors ___ stay on the path.",
+"a": [
+"must"
+]
+},
+{
+"t": "gap",
+"q": "You ___ feed the dolphins. It’s bad for them.",
+"a": [
+"mustn’t"
+]
+},
+{
+"t": "gap",
+"q": "We ___ wear a life jacket on the boat.",
+"a": [
+"must"
+]
+},
+{
+"t": "gap",
+"q": "You ___ swim when the red flag is up.",
+"a": [
+"mustn’t"
+]
+},
+{
+"t": "gap",
+"q": "Everyone ___ take their rubbish home.",
+"a": [
+"must"
+]
+},
+{
+"t": "gap",
+"q": "You ___ touch the octopus in the aquarium.",
+"a": [
+"mustn’t"
+]
+},
+{
+"t": "gap",
+"q": "Children ___ swim with an adult.",
+"a": [
+"must"
+]
+}
+]
+},
+{
+"id": "9.3v",
+"type": "vocab",
+"title": "9.3 Key words",
+"words": [
+{
+"w": "arm",
+"p": "noun",
+"d": "the long part of the body between the shoulder and the hand",
+"e": "An octopus has eight arms.",
+"ru": "рука (от плеча до кисти)"
+},
+{
+"w": "brain",
+"p": "noun",
+"d": "the part of the body that thinks",
+"e": "Your brain controls your body.",
+"ru": "мозг"
+},
+{
+"w": "bend",
+"p": "verb",
+"d": "to change the shape of something so it is not straight",
+"e": "Can you bend your knee?",
+"ru": "сгибать"
+},
+{
+"w": "escape",
+"p": "verb",
+"d": "to get out of a place",
+"e": "The bird escaped from its cage.",
+"ru": "сбежать"
+},
+{
+"w": "jar",
+"p": "noun",
+"d": "a glass container with a lid",
+"e": "Can you open this jar of jam?",
+"ru": "банка"
+},
+{
+"w": "maze",
+"p": "noun",
+"d": "a puzzle of paths where it is easy to get lost",
+"e": "We got lost in the maze.",
+"ru": "лабиринт"
+},
+{
+"w": "soft",
+"p": "adjective",
+"d": "not hard",
+"e": "The cat’s fur is very soft.",
+"ru": "мягкий"
+},
+{
+"w": "robot",
+"p": "noun",
+"d": "a machine that can move and do jobs",
+"e": "This robot can clean the floor.",
+"ru": "робот"
+}
+]
+},
+{
+"id": "9.3w",
+"type": "video",
+"title": "9.3 Video: Why the octopus brain is so extraordinary",
+"yt": "VLkKiVIBxXU",
+"intro": "TED-Ed · Cláudio L. Guerra · YouTube · 4 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ex": [
+{
+"t": "tf",
+"q": "An octopus has about as many brain cells as a dog.",
+"a": true,
+"why": "Fact: about 500 million"
+},
+{
+"t": "tf",
+"q": "Most of an octopus’s brain cells are in its head.",
+"a": false,
+"why": "Myth: only about 10% are in the central brain"
+},
+{
+"t": "tf",
+"q": "An octopus can bend its arms at any point.",
+"a": true,
+"why": "Fact: it has no bones"
+},
+{
+"t": "tf",
+"q": "Octopuses have given scientists ideas for robots.",
+"a": true,
+"why": "Fact: soft, flexible robots"
+},
+{
+"t": "mc",
+"q": "What does “cephalopoda” mean in Greek?",
+"o": [
+"head-feet",
+"eight arms",
+"clever animal"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "How many brain cells (neurons) does an octopus have?",
+"o": [
+"about 500 million",
+"about 5,000",
+"about 5 billion"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Instead of a map of its body, the octopus brain has…",
+"o": [
+"a behaviour library",
+"a list of colours",
+"a second head"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which can humans NOT do, according to the video?",
+"o": [
+"bend the knee backwards",
+"bend the elbow",
+"pick up an apple"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which is NOT in the video’s list of octopus skills?",
+"o": [
+"counting to ten",
+"opening a bottle",
+"escaping from a maze"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Why do scientists study octopus intelligence?",
+"o": [
+"to understand intelligence in general",
+"to make better food",
+"to keep them as pets"
+],
+"a": 0
+}
+]
+},
+{
+"id": "9.3g",
+"type": "grammar",
+"title": "9.3 Grammar: Adverbs of manner",
+"rule": "<p><b>adjective + ly:</b> quick → quickly, careful → carefully, easy → easily — <i>It moves quickly.</i></p><p><b>irregular:</b> good → well, fast → fast, hard → hard — <i>She swims well. He works hard.</i></p><p><b>adjective or adverb?:</b> The octopus is quick. (adjective), The octopus moves quickly. (adverb) — <i>be + adjective · verb + adverb</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "The octopus opened the jar very ___. (quick)",
+"a": [
+"quickly"
+]
+},
+{
+"t": "gap",
+"q": "Please hold the baby ___. (careful)",
+"a": [
+"carefully"
+]
+},
+{
+"t": "gap",
+"q": "She plays the piano very ___. (good)",
+"a": [
+"well"
+]
+},
+{
+"t": "gap",
+"q": "The old shark swims ___. (slow)",
+"a": [
+"slowly"
+]
+},
+{
+"t": "gap",
+"q": "He found the way out of the maze ___. (easy)",
+"a": [
+"easily"
+]
+},
+{
+"t": "gap",
+"q": "Don’t talk so ___. People are sleeping. (loud)",
+"a": [
+"loudly"
+]
+},
+{
+"t": "gap",
+"q": "My brother runs very ___. (fast)",
+"a": [
+"fast"
+]
+},
+{
+"t": "gap",
+"q": "You worked ___ today. Well done! (hard)",
+"a": [
+"hard"
+]
+}
+]
+},
+{
+"id": "s",
+"type": "speaking",
+"title": "Speaking: photos, discussion and opinions",
+"ex": []
+},
+{
+"id": "c",
+"type": "check",
+"title": "Unit check",
+"ex": [
+{
+"t": "mc",
+"q": "Which word or phrase means: “a big fish with sharp teeth”?",
+"o": [
+"single-use plastic",
+"escape",
+"shark"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “the very cold area around the North Pole”?",
+"o": [
+"Arctic",
+"single-use plastic",
+"seaside"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “not fast”?",
+"o": [
+"dolphin",
+"slowly",
+"brain"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “the part of your body you see with”?",
+"o": [
+"bend",
+"eye",
+"jar"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a place next to the sea where people go on holiday”?",
+"o": [
+"Arctic",
+"seaside",
+"threat"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a sea animal with a soft body and eight arms”?",
+"o": [
+"alive",
+"octopus",
+"slowly"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “something that can be dangerous”?",
+"o": [
+"threat",
+"brain",
+"jar"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “plastic you use once and then throw away”?",
+"o": [
+"octopus",
+"single-use plastic",
+"robot"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “the long part of the body between the shoulder and the hand”?",
+"o": [
+"escape",
+"arm",
+"shark"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to change the shape of something so it is not straight”?",
+"o": [
+"whale",
+"robot",
+"bend"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a glass container with a lid”?",
+"o": [
+"soft",
+"jar",
+"escape"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “not hard”?",
+"o": [
+"get stuck",
+"seaside",
+"soft"
+],
+"a": 2
+}
+]
+}
+]
 }
 ]
 });

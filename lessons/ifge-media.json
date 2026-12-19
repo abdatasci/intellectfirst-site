@@ -8511,5 +8511,138 @@
 "to get better"
 ]
 ]
+},
+"ifge-a2-9-1": {
+"article": {
+"url": "https://www.eurekalert.org/news-releases/870075",
+"slides": [
+7,
+8,
+9
+],
+"title": "Winner of the longest-lived vertebrate award goes to..."
+},
+"words": [
+[
+"shark",
+"a big fish with sharp teeth"
+],
+[
+"whale",
+"a very big sea animal that breathes air"
+],
+[
+"Arctic",
+"the very cold area around the North Pole"
+],
+[
+"deep",
+"going a long way down"
+],
+[
+"slowly",
+"not fast"
+],
+[
+"alive",
+"living, not dead"
+],
+[
+"eye",
+"the part of your body you see with"
+],
+[
+"record",
+"the best, biggest or longest ever"
+]
+]
+},
+"ifge-a2-9-2": {
+"podcast": {
+"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/261030",
+"slides": [
+7
+],
+"title": "Talking about the ocean",
+"series": "6 Minute English"
+},
+"words": [
+[
+"seaside",
+"a place next to the sea where people go on holiday"
+],
+[
+"sea creature",
+"an animal that lives in the sea"
+],
+[
+"octopus",
+"a sea animal with a soft body and eight arms"
+],
+[
+"dolphin",
+"a clever grey sea animal that jumps and plays"
+],
+[
+"threat",
+"something that can be dangerous"
+],
+[
+"pollution",
+"dirty or dangerous things in the air, water or land"
+],
+[
+"single-use plastic",
+"plastic you use once and then throw away"
+],
+[
+"get stuck",
+"to be unable to move or get out"
+]
+]
+},
+"ifge-a2-9-3": {
+"video": {
+"yt": "VLkKiVIBxXU",
+"slides": [
+7
+],
+"title": "Why the octopus brain is so extraordinary",
+"src": "TED-Ed · YouTube"
+},
+"words": [
+[
+"arm",
+"the long part of the body between the shoulder and the hand"
+],
+[
+"brain",
+"the part of the body that thinks"
+],
+[
+"bend",
+"to change the shape of something so it is not straight"
+],
+[
+"escape",
+"to get out of a place"
+],
+[
+"jar",
+"a glass container with a lid"
+],
+[
+"maze",
+"a puzzle of paths where it is easy to get lost"
+],
+[
+"soft",
+"not hard"
+],
+[
+"robot",
+"a machine that can move and do jobs"
+]
+]
 }
 }
