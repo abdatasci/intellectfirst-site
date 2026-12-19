@@ -3170,9 +3170,21 @@ IFX.course({
 "talk": [
 "Should every lesson start with two minutes of exercise? Why or why not?",
 "Would you like walking lessons outside? Which subjects?",
+"Part 2 · Imagine a photo of two children with school bags cycling along a dirt path between trees. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 2 · Imagine a photo of a PE class in red T-shirts standing in a line on a sports court on a sunny morning. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 3 · A sports day for everyone: what should we include? Talk about: a dance battle, a three-legged race, frisbee, a running treasure hunt, tug of war, an obstacle course.",
 "Which is more fun: playing sport or watching it?",
 "What is the most difficult sport you have tried?",
-"Part 3 · Which club should the school start? Talk about: basketball, climbing, dance, cycling, volleyball, running."
+"Part 2 · Imagine a photo of a young woman running up long, colourful steps in a city. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 2 · Imagine a photo of a group of older people doing exercises together under the trees in a park. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 3 · How can a busy family move more? Talk about: walk to the shops, cycle to visit friends, take the stairs at work and school, dance while cooking, play in the park after dinner, a short workout video at home.",
+"Do you think people today are lazier than people 50 years ago? Why?",
+"Should schools give every student a fitness tracker? Why or why not?",
+"Part 3 · Which club should the school start? Talk about: basketball, climbing, dance, cycling, volleyball, running.",
+"Part 2 · Imagine a photo of a girls’ football team hugging and celebrating together on a pitch. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 2 · Imagine a photo of a coach talking to a group of young football players in a huddle on an indoor pitch. Describe it for one minute: who, where, what is happening, how they feel.",
+"Is it important to win, or is taking part enough?",
+"Do famous sports stars earn too much money?"
 ],
 "lessons": [
 {
