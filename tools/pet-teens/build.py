@@ -441,6 +441,15 @@ th{font:900 6.5pt Lato;letter-spacing:.12em;color:#6B7280;text-transform:upperca
 def sec(no, title, label, ins, body):
     return f'<div class="sec"><div class="sh"><span class="no">{no}</span><h2>{e(title)}</h2><span class="lb">{e(label)}</span></div><p class="in">{e(ins)}</p>{body}</div>'
 
+def app_box(les):
+    """Director, 19 Dec 2026: students who study with the worksheet or the booklet scan a code that opens this lesson in IF App
+    (its key words first, then the grammar, listening and games of the unit) for more practice."""
+    url = f'https://intellectfirst.com/app/#/lesson/{CFG["APP"]["id"]}/u{U.UNIT["n"]}/{les["n"]}v'
+    return (f'<div style="display:flex;gap:5mm;align-items:center;margin-top:4mm;padding:3.5mm 4mm;border:1.5px solid #D9C48C;border-radius:3mm;background:#FBF6E9">'
+            f'<img src="{qr(url)}" style="width:26mm;height:26mm"><div><div style="font:700 11pt Lora;color:#1A2744">Practise more in IF App</div>'
+            f'<div style="font-size:9pt;color:#374151;margin-top:1mm">Scan the code to open this lesson in IF App: the key words with audio, flashcards and games, then the grammar practice and the rest of Unit {e(U.UNIT["n"])}. '
+            f'Sign in with your IF account; the app remembers your progress.</div><div style="font-size:8pt;color:#B8902E;margin-top:1mm">intellectfirst.com/app · {e(CFG["APP"]["title"])}</div></div></div>')
+
 def worksheet(les, exn):
     md = les['media']; out = []; key = []
     r = random.Random(les['id'])
@@ -560,7 +569,7 @@ def worksheet(les, exn):
     words = [w for b in les['blocks'] if b['t'] == 'words' for w in b['items']]
     out.append('<div class="sec pb"><div class="sh"><span class="no">★</span><h2>My word list</h2><span class="lb">Keep this page</span></div><p class="in">The key words of the lesson. Write a translation or your own example next to each one.</p><table>' +
                ''.join(f'<tr><td class="w" style="width:42mm">{e(w[0])}</td><td style="font-size:9pt;color:#4B5563">{e(w[2])}</td><td style="width:62mm"><span class="wl"></span></td></tr>' for w in words) + '</table>' +
-               '<div class="tip"><b>Homework:</b> ' + ' '.join(e(h) for h in les['homework']) + '</div></div>')
+               '<div class="tip"><b>Homework:</b> ' + ' '.join(e(h) for h in les['homework']) + '</div>' + app_box(les) + '</div>')
     # teacher key
     kk = '<div class="pb key"><h2>Teacher’s answer key</h2><p class="sub">For the teacher. Do not copy this page for students.</p>'
     for item in key:
