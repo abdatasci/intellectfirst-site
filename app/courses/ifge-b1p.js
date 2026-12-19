@@ -838,6 +838,5797 @@ IFX.course({
 ]
 }
 ]
+},
+{
+"id": "u2",
+"title": "Looking back",
+"topic": "Lessons 2.1–2.3",
+"talk": [
+"Photo talk · Imagine a photo of a quiet city street early in the morning, with a tram, traffic lights and tall buildings. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a wooden box full of very old black-and-white family photos at a market. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · What is the best way to keep memories of this year? Talk about: a class photo album, a short video, a shared online diary, letters to open in ten years, a class blog, a time capsule.",
+"Why do you think people enjoy reminiscing?",
+"Do you think life was better or worse in the past? In what ways?",
+"Photo talk · Imagine a photo of university students listening and taking notes while a lecturer talks to the class. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of an older couple laughing as they play a video game together on the sofa. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · Which object shows everyday life 30 years ago best? Talk about: a cassette player, a paper map, a home telephone, a school textbook, a film camera, a board game.",
+"Discuss and decide · Which activity would teach students most about the past? Talk about: a trip to a museum, cooking an ancient recipe, acting out a day in the past, interviewing grandparents, watching a documentary, making a model of an old building.",
+"Photo talk · Imagine a photo of a visitor walking between the huge carved stone columns of Karnak Temple in Luxor, Egypt. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of colourful ancient Egyptian hieroglyphs of birds and animals painted on a tomb wall. Describe it for one minute: who, where, what is happening, how they feel.",
+"Which modern medical discovery do you think is the most important?",
+"Why do you think some old remedies are still used today?"
+],
+"lessons": [
+{
+"id": "2.1v",
+"type": "vocab",
+"title": "2.1 Key words",
+"words": [
+{
+"w": "witness",
+"p": "noun",
+"d": "a person who sees an event, such as an accident or a crime",
+"e": "The police spoke to three witnesses.",
+"ru": "свидетель"
+},
+{
+"w": "estimate",
+"p": "verb",
+"d": "to guess a number, size or amount",
+"e": "Can you estimate how far it is to the station?",
+"ru": "оценивать (примерно)"
+},
+{
+"w": "accurate",
+"p": "adjective",
+"d": "correct and exact",
+"e": "Is this clock accurate?",
+"ru": "точный"
+},
+{
+"w": "recall",
+"p": "verb",
+"d": "to remember something",
+"e": "I can’t recall his name.",
+"ru": "вспоминать"
+},
+{
+"w": "collide",
+"p": "verb",
+"d": "to hit something while moving",
+"e": "Two bikes collided at the corner.",
+"ru": "сталкиваться"
+},
+{
+"w": "average",
+"p": "noun",
+"d": "the number you get by adding amounts and dividing by how many there are",
+"e": "The average age in the class is 19.",
+"ru": "среднее (значение)"
+},
+{
+"w": "influence",
+"p": "verb",
+"d": "to change how someone thinks or behaves",
+"e": "Friends can influence the music you like.",
+"ru": "влиять"
+},
+{
+"w": "reliable",
+"p": "adjective",
+"d": "that you can trust",
+"e": "Is your memory reliable?",
+"ru": "надёжный"
+}
+]
+},
+{
+"id": "2.1r",
+"type": "reading",
+"title": "2.1 Reading: Smashed or hit?",
+"text": "Imagine that you were walking down a street when two cars crashed in front of you. Later, a police officer asks you what happened. You probably feel sure that you remember everything. But research shows that our memories are not like video recordings, and that the words in a question can change what we remember.\n\nIn 1974, the psychologists Elizabeth Loftus and John Palmer, from the University of Washington in the USA, showed short films of car accidents to 45 students. Afterwards, they asked them: “About how fast were the cars going when they … each other?” Each group heard a different verb: smashed, collided, bumped, hit or contacted.\n\nThat one word made a big difference. Students who heard “smashed” estimated an average speed of 40.8 miles per hour. Students who heard “contacted” estimated only 31.8 miles per hour, although they were watching the same films. Earlier research had already shown that people are poor at judging speed: in one study, guesses for a car that was going at 12 miles per hour went from 10 to 50.\n\nIn a second experiment, 150 students watched a film of an accident. A week later, they answered more questions, including: “Did you see any broken glass?” There was no broken glass in the film. However, 16 of the students who had heard “smashed” said yes, compared with 7 of those who had heard “hit” and 6 who had not been asked about speed.\n\nLoftus and Palmer concluded that the question did not just change the answer; it changed the memory itself. Their work helped police officers and lawyers understand why witnesses need to be asked questions very carefully.\n\nWritten by IF Academy from Elizabeth F. Loftus and John C. Palmer, “Reconstruction of automobile destruction: An example of the interaction between language and memory”, Journal of Verbal Learning and Verbal Behavior (1974).",
+"ex": [
+{
+"t": "tf",
+"q": "Our memories work like a video recording.",
+"a": false,
+"why": "Myth: they can change"
+},
+{
+"t": "tf",
+"q": "People are usually very good at estimating speed.",
+"a": false,
+"why": "Myth: estimates are often very different"
+},
+{
+"t": "tf",
+"q": "A question can make people remember things that never happened.",
+"a": true,
+"why": "Fact: the broken glass"
+},
+{
+"t": "tf",
+"q": "The experiment was done with university students.",
+"a": true,
+"why": "Fact"
+},
+{
+"t": "mc",
+"q": "Who took part in the first experiment?",
+"o": [
+"45 police officers",
+"45 students",
+"150 drivers",
+"150 children"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which verb produced the highest speed estimates?",
+"o": [
+"hit",
+"bumped",
+"smashed",
+"contacted"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "How much faster was the “smashed” estimate than the “contacted” one?",
+"o": [
+"9 miles per hour",
+"12 miles per hour",
+"40 miles per hour",
+"There was no difference."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "When were the students asked about broken glass?",
+"o": [
+"immediately",
+"the next day",
+"a week later",
+"a year later"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What did the researchers conclude?",
+"o": [
+"Films are boring.",
+"The question changed the memory itself.",
+"Students are bad drivers.",
+"Broken glass is easy to see."
+],
+"a": 1
+}
+]
+},
+{
+"id": "2.1g",
+"type": "grammar",
+"title": "2.1 Grammar: Past simple and past continuous",
+"rule": "<p><b>past continuous: background:</b> It was raining and people were hurrying home., I was walking down the street… — <i>an action in progress at a time in the past</i></p><p><b>past simple: main events:</b> …when two cars crashed., A man jumped out and ran away. — <i>finished actions, one after another</i></p><p><b>when / while:</b> While I was waiting, the bus arrived., She was reading when the phone rang. — <i>while + continuous · when + simple (usually)</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "I ___ (cross) the road when I heard a loud noise.",
+"a": [
+"was crossing"
+]
+},
+{
+"t": "gap",
+"q": "While we were having dinner, the lights suddenly ___ (go) out.",
+"a": [
+"went"
+]
+},
+{
+"t": "gap",
+"q": "The sun ___ (shine) and children were playing in the park.",
+"a": [
+"was shining"
+]
+},
+{
+"t": "gap",
+"q": "She ___ (drop) her phone, picked it up and ran to the bus.",
+"a": [
+"dropped"
+]
+},
+{
+"t": "gap",
+"q": "At nine o’clock last night, I ___ (watch) a film with my sister.",
+"a": [
+"was watching"
+]
+},
+{
+"t": "gap",
+"q": "They ___ (not watch) the film when the accident happened.",
+"a": [
+"weren’t watching",
+"were not watching"
+]
+},
+{
+"t": "gap",
+"q": "When the teacher came in, everyone ___ (stop) talking.",
+"a": [
+"stopped"
+]
+},
+{
+"t": "gap",
+"q": "I hurt my knee while I ___ (play) football.",
+"a": [
+"was playing"
+]
+}
+]
+},
+{
+"id": "2.2v",
+"type": "vocab",
+"title": "2.2 Key words",
+"words": [
+{
+"w": "reminisce",
+"p": "verb",
+"d": "to talk or think about pleasant things from the past",
+"e": "My grandparents love to reminisce about their first car.",
+"ru": "вспоминать (о былом)"
+},
+{
+"w": "siblings",
+"p": "noun",
+"d": "brothers and sisters",
+"e": "I have three siblings: two brothers and a sister.",
+"ru": "братья и сёстры"
+},
+{
+"w": "hang out",
+"p": "phrasal verb",
+"d": "to spend time with friends, relaxing",
+"e": "We used to hang out at the park after school.",
+"ru": "проводить время, тусоваться"
+},
+{
+"w": "campus",
+"p": "noun",
+"d": "the buildings and land of a university",
+"e": "She lived on campus in her first year.",
+"ru": "кампус, студгородок"
+},
+{
+"w": "seminar",
+"p": "noun",
+"d": "a class where a small group discusses a subject",
+"e": "We have a history seminar every Tuesday.",
+"ru": "семинар"
+},
+{
+"w": "flatmate",
+"p": "noun",
+"d": "a person you share a flat with",
+"e": "My flatmate always cooks on Sundays.",
+"ru": "сосед по квартире"
+},
+{
+"w": "rushed",
+"p": "adjective",
+"d": "done very quickly because there is not much time",
+"e": "I only had time for a rushed breakfast.",
+"ru": "торопливый, наспех"
+},
+{
+"w": "miss",
+"p": "verb",
+"d": "to feel sad because you no longer have something or someone",
+"e": "I miss my old school friends.",
+"ru": "скучать"
+}
+]
+},
+{
+"id": "2.2l",
+"type": "podcast",
+"title": "2.2 Podcast: Reminiscing",
+"page": "https://www.bbc.co.uk/learningenglish/features/learning-english-grammar/250909",
+"series": "6 Minute English",
+"intro": "BBC Learning English · Learning English Grammar · 9 Sep 2025 · 8 min. Listen once for the main idea, then again for the questions.",
+"ex": [
+{
+"t": "tf",
+"q": "Pippa misses being at home with her siblings, but she likes having her own space now.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "Beth went out with friends and flatmates in the evenings.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "Phil’s classes started late in the afternoon.",
+"a": false,
+"why": "False: he had early classes and left around seven"
+},
+{
+"t": "tf",
+"q": "“Used to” can only describe repeated actions.",
+"a": false,
+"why": "False: it also describes states"
+},
+{
+"t": "mc",
+"q": "Which sentence is wrong?",
+"o": [
+"Beth used to go to university lectures.",
+"Georgie would live in Spain a few years ago.",
+"Pippa played video games with her brother every day."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What made Neil reminisce?",
+"o": [
+"a photo of his children as babies",
+"an old school report",
+"a song on the radio"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What does Neil remember about that time?",
+"o": [
+"They had a lot of free time.",
+"They didn’t get much sleep, but it was fun.",
+"They travelled a lot."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How many siblings does Pippa have?",
+"o": [
+"one",
+"two",
+"three"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Where did Beth live when she was at university?",
+"o": [
+"next to her campus",
+"with her parents",
+"in another city"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What did Phil do in Paraguay?",
+"o": [
+"He studied Spanish.",
+"He taught English.",
+"He drove a bus."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "According to Georgie, what can’t we use “would” for?",
+"o": [
+"repeated actions",
+"past states",
+"questions"
+],
+"a": 1
+}
+]
+},
+{
+"id": "2.2g",
+"type": "grammar",
+"title": "2.2 Grammar: Used to, would and the past simple",
+"rule": "<p><b>used to + verb:</b> I used to play video games every day., We used to live in a small flat. — <i>habits and states that are not true now</i></p><p><b>would + verb:</b> Every summer we’d go to the lake., Not: We would live in a small flat. — <i>repeated actions only, not states</i></p><p><b>past simple:</b> I played football every Saturday., She lived next to the campus. — <i>habits, states and single events</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "I ___ have long hair when I was a teenager.",
+"a": [
+"used to"
+]
+},
+{
+"t": "gap",
+"q": "Every Sunday my grandmother ___ make pancakes for us.",
+"a": [
+"would",
+"used to"
+]
+},
+{
+"t": "gap",
+"q": "We ___ own a big black dog called Max.",
+"a": [
+"used to"
+]
+},
+{
+"t": "gap",
+"q": "After school, my friends and I ___ ride our bikes for hours.",
+"a": [
+"would",
+"used to"
+]
+},
+{
+"t": "gap",
+"q": "Did you ___ like vegetables when you were small?",
+"a": [
+"use to"
+]
+},
+{
+"t": "gap",
+"q": "My dad ___ believe that computers were a waste of time.",
+"a": [
+"used to"
+]
+},
+{
+"t": "gap",
+"q": "In winter, we ___ build snowmen in the garden.",
+"a": [
+"would",
+"used to"
+]
+},
+{
+"t": "gap",
+"q": "She didn’t ___ enjoy reading, but now she loves it.",
+"a": [
+"use to"
+]
+}
+]
+},
+{
+"id": "2.3v",
+"type": "vocab",
+"title": "2.3 Key words",
+"words": [
+{
+"w": "remedy",
+"p": "noun",
+"d": "something that makes an illness or pain better",
+"e": "Honey and lemon is a popular remedy for a sore throat.",
+"ru": "средство, лекарство"
+},
+{
+"w": "supplies",
+"p": "noun",
+"d": "things you need and keep ready to use",
+"e": "The nurse checked her supplies before the trip.",
+"ru": "запасы, принадлежности"
+},
+{
+"w": "patient",
+"p": "noun",
+"d": "a person who is treated by a doctor",
+"e": "The doctor saw twenty patients today.",
+"ru": "пациент"
+},
+{
+"w": "scribe",
+"p": "noun",
+"d": "in the past, a person whose job was to write and copy documents",
+"e": "Scribes were important people in ancient Egypt.",
+"ru": "писец"
+},
+{
+"w": "papyrus",
+"p": "noun",
+"d": "an early kind of paper made from a plant",
+"e": "The text was written on papyrus 3,500 years ago.",
+"ru": "папирус"
+},
+{
+"w": "sting",
+"p": "noun",
+"d": "a painful wound from an insect or animal",
+"e": "A bee sting can be very painful.",
+"ru": "укус, ужаление"
+},
+{
+"w": "spell",
+"p": "noun",
+"d": "words that are believed to have magic power",
+"e": "In the story, a witch puts a spell on the prince.",
+"ru": "заклинание"
+},
+{
+"w": "treat",
+"p": "verb",
+"d": "to give medical care to someone",
+"e": "Doctors treated him for a broken leg.",
+"ru": "лечить"
+}
+]
+},
+{
+"id": "2.3w",
+"type": "video",
+"title": "2.3 Video: A day in the life of an ancient Egyptian doctor",
+"yt": "2rvLEJrQm7g",
+"intro": "TED-Ed · Elizabeth Cox · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ex": [
+{
+"t": "tf",
+"q": "Ancient Egyptian doctors used honey and garlic.",
+"a": true,
+"why": "True: part of Peseshet’s supplies"
+},
+{
+"t": "tf",
+"q": "Egyptian doctors had a treatment for every illness.",
+"a": false,
+"why": "False: some had no treatment"
+},
+{
+"t": "tf",
+"q": "Doctors in ancient Egypt also used spells.",
+"a": true,
+"why": "True: for a scorpion sting"
+},
+{
+"t": "tf",
+"q": "Some doctors trained as scribes first.",
+"a": true,
+"why": "True: Peseshet did"
+},
+{
+"t": "mc",
+"q": "In which city does Peseshet work?",
+"o": [
+"Memphis",
+"Alexandria",
+"Thebes"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "How was the temple worker hurt?",
+"o": [
+"He had a broken arm.",
+"He had a bad cough.",
+"He had a snake bite."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What does Peseshet do for the boy with the scorpion sting?",
+"o": [
+"She gives him honey only.",
+"She says a spell and tries to cut out the poison.",
+"She sends him home."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What do the old texts advise for the woman with the hard lump?",
+"o": [
+"an operation",
+"a special diet",
+"to do nothing"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "How did Peseshet become a doctor?",
+"o": [
+"She trained as a scribe and studied medical papyri.",
+"Her father taught her.",
+"She travelled to Greece."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What was the House of Life?",
+"o": [
+"a hospital for kings",
+"the place where she studied the medical papyri",
+"a temple garden"
+],
+"a": 1
+}
+]
+},
+{
+"id": "2.3g",
+"type": "grammar",
+"title": "2.3 Grammar: The past perfect",
+"rule": "<p><b>had + past participle:</b> Before she became a doctor, she had trained as a scribe., The worker had broken his arm. — <i>the earlier action</i></p><p><b>with by the time / when / before / after:</b> By the time we arrived, the film had started., After I had finished, I went home. — <i>shows the order of events</i></p><p><b>past simple or past perfect?:</b> When I got there, she left. (= then she left), When I got there, she had left. (= she wasn’t there) — <i>the meaning changes</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "When the doctor arrived, the boy ___ (already / fall) asleep.",
+"a": [
+"had already fallen"
+]
+},
+{
+"t": "gap",
+"q": "She couldn’t open the door because she ___ (lose) her key.",
+"a": [
+"had lost"
+]
+},
+{
+"t": "gap",
+"q": "By 2010, my parents ___ (live) in three different countries.",
+"a": [
+"had lived"
+]
+},
+{
+"t": "gap",
+"q": "After he had finished his exams, he ___ (go) on holiday.",
+"a": [
+"went"
+]
+},
+{
+"t": "gap",
+"q": "I ___ (never / see) the sea before I was twelve.",
+"a": [
+"had never seen"
+]
+},
+{
+"t": "gap",
+"q": "We were hungry because we ___ (not eat) all day.",
+"a": [
+"hadn’t eaten",
+"had not eaten"
+]
+},
+{
+"t": "gap",
+"q": "When I got to the station, the train ___ (leave), so I took a taxi.",
+"a": [
+"had left"
+]
+},
+{
+"t": "gap",
+"q": "She ___ (call) me as soon as she heard the news.",
+"a": [
+"called"
+]
+}
+]
+},
+{
+"id": "s",
+"type": "speaking",
+"title": "Speaking: photos, discussion and opinions",
+"ex": []
+},
+{
+"id": "c",
+"type": "check",
+"title": "Unit check",
+"ex": [
+{
+"t": "mc",
+"q": "Which word or phrase means: “a person who sees an event, such as an accident or a crime”?",
+"o": [
+"witness",
+"patient",
+"miss"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “correct and exact”?",
+"o": [
+"estimate",
+"accurate",
+"influence"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to hit something while moving”?",
+"o": [
+"supplies",
+"collide",
+"patient"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to change how someone thinks or behaves”?",
+"o": [
+"scribe",
+"influence",
+"witness"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to talk or think about pleasant things from the past”?",
+"o": [
+"reminisce",
+"treat",
+"accurate"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to spend time with friends, relaxing”?",
+"o": [
+"spell",
+"collide",
+"hang out"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a class where a small group discusses a subject”?",
+"o": [
+"scribe",
+"seminar",
+"reminisce"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “done very quickly because there is not much time”?",
+"o": [
+"rushed",
+"reliable",
+"siblings"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “something that makes an illness or pain better”?",
+"o": [
+"patient",
+"papyrus",
+"remedy"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a person who is treated by a doctor”?",
+"o": [
+"patient",
+"miss",
+"remedy"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “an early kind of paper made from a plant”?",
+"o": [
+"hang out",
+"papyrus",
+"miss"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “words that are believed to have magic power”?",
+"o": [
+"spell",
+"papyrus",
+"remedy"
+],
+"a": 0
+}
+]
+}
+]
+},
+{
+"id": "u3",
+"title": "Work and study",
+"topic": "Lessons 3.1–3.3",
+"talk": [
+"Photo talk · Imagine a photo of a young woman working alone on a laptop at a small table in a quiet café. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a large, bright open-plan office with many people working at computers. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · What would help students work better? Talk about: a silent study room, faster Wi-Fi, more comfortable chairs, a café with healthy food, longer library hours, group study rooms.",
+"Why do you think flexible workers often end up working longer?",
+"Would a four-day week work for schools? Why or why not?",
+"Photo talk · Imagine a photo of a father and his little son walking along a country path in the evening sun. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a smiling young woman standing in a greenhouse full of flowers and plants. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · What is the biggest problem with a four-day week? Talk about: customers who need help on Fridays, longer, more tiring days, meetings that are hard to organise, jobs that need people every day, thinking about work on the day off, colleagues who want different days off.",
+"Discuss and decide · Which tip helps students most? Talk about: put your phone in another room, practise a little every day, start slowly, take short breaks, focus on your weak points, imagine yourself succeeding.",
+"Photo talk · Imagine a photo of a close-up of a hand playing the keys of a piano. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a basketball hoop with an old net seen from below against a pale sky. Describe it for one minute: who, where, what is happening, how they feel.",
+"Is talent or practice more important for success?",
+"Why is it so hard to avoid distractions when we study?"
+],
+"lessons": [
+{
+"id": "3.1v",
+"type": "vocab",
+"title": "3.1 Key words",
+"words": [
+{
+"w": "employee",
+"p": "noun",
+"d": "a person who is paid to work for a company",
+"e": "The company has 300 employees.",
+"ru": "сотрудник"
+},
+{
+"w": "volunteer",
+"p": "verb",
+"d": "to offer to do something without being asked or forced",
+"e": "Three students volunteered to help.",
+"ru": "вызываться (добровольно)"
+},
+{
+"w": "randomly",
+"p": "adverb",
+"d": "by chance, without a plan or a pattern",
+"e": "The winners were chosen randomly.",
+"ru": "случайным образом"
+},
+{
+"w": "performance",
+"p": "noun",
+"d": "how well a person does their job or a task",
+"e": "Her performance at work has improved.",
+"ru": "результативность, показатели"
+},
+{
+"w": "shift",
+"p": "noun",
+"d": "a fixed period of work, such as 9 a.m. to 5 p.m.",
+"e": "He works the night shift at the hospital.",
+"ru": "смена"
+},
+{
+"w": "commute",
+"p": "noun",
+"d": "the journey to and from work or school",
+"e": "My commute takes forty minutes.",
+"ru": "дорога на работу"
+},
+{
+"w": "quit",
+"p": "verb",
+"d": "to leave your job",
+"e": "She quit her job to start a business.",
+"ru": "увольняться"
+},
+{
+"w": "promotion",
+"p": "noun",
+"d": "a move to a more important job in the same company",
+"e": "After two years he got a promotion.",
+"ru": "повышение (в должности)"
+}
+]
+},
+{
+"id": "3.1r",
+"type": "reading",
+"title": "3.1 Reading: Home or office?",
+"text": "For years, many managers have believed that people who work from home spend the day watching TV instead of working. But is that true? A group of economists led by Professor Nicholas Bloom of Stanford University decided to find out with a real experiment.\n\nThe experiment took place at Ctrip, China’s largest travel agency, which then had about 16,000 employees. Office space in Shanghai, where the company is based, was very expensive. Call-centre employees who volunteered were randomly put into two groups. For nine months, one group worked from home and came into the office one day a week, while the other group stayed in the office.\n\nThe results were clear. The home workers’ performance went up by 13%. About 9% of this came from working more minutes in each shift: they took fewer breaks and fewer sick days, and they had no commute to make them late. The other 4% came from making more calls per minute, because their homes were quieter than the busy office.\n\nThe home workers also said they were happier with their jobs, and only half as many of them quit. However, there was a problem. Compared with office workers who performed equally well, fewer of the home workers got a promotion. And when the company later let everyone in the experiment choose again, more than half of them decided to switch between home and office.\n\nAfter the experiment, Ctrip offered the option of working from home to all its employees. Bloom’s conclusion was that working from home can work very well, but that it is not the right choice for everyone.\n\nWritten by IF Academy from Nicholas Bloom, James Liang, John Roberts and Zhichun Jenny Ying, “Does Working from Home Work? Evidence from a Chinese Experiment” (NBER, 2013; Quarterly Journal of Economics, 2015) and Stanford Graduate School of Business reporting.",
+"ex": [
+{
+"t": "tf",
+"q": "People who work from home usually work less.",
+"a": false,
+"why": "Myth: in this study they worked more"
+},
+{
+"t": "tf",
+"q": "Working from home can make people happier with their job.",
+"a": true,
+"why": "Fact"
+},
+{
+"t": "tf",
+"q": "A quiet place can help people work faster.",
+"a": true,
+"why": "Fact: 4% more calls per minute"
+},
+{
+"t": "tf",
+"q": "Working from home has no disadvantages.",
+"a": false,
+"why": "Myth: fewer of them got a promotion"
+},
+{
+"t": "mc",
+"q": "Why was the company interested in working from home?",
+"o": [
+"Its employees asked for it.",
+"Office space in Shanghai was very expensive.",
+"The office was being repaired.",
+"The government told it to."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How did the researchers decide who worked from home?",
+"o": [
+"The managers chose them.",
+"The best workers went home.",
+"Volunteers were put into groups randomly.",
+"People who lived far away went home."
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "How often did the home workers go to the office?",
+"o": [
+"never",
+"one day a week",
+"three days a week",
+"once a month"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Why did the home workers make more calls per minute?",
+"o": [
+"They had better computers.",
+"Their homes were quieter.",
+"They worked at night.",
+"They were paid more."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What was the disadvantage for home workers?",
+"o": [
+"They earned less money.",
+"They quit more often.",
+"Fewer of them got a promotion.",
+"They took more sick days."
+],
+"a": 2
+}
+]
+},
+{
+"id": "3.1g",
+"type": "grammar",
+"title": "3.1 Grammar: The present perfect continuous",
+"rule": "<p><b>how long? (for / since):</b> She has been working from home since March., I’ve been learning English for six years. — <i>started in the past and continues now</i></p><p><b>recent activity with a result now:</b> I’m tired because I’ve been studying all day., It’s been raining; the streets are wet. — <i>the activity explains the present</i></p><p><b>questions and negatives:</b> How long have you been waiting?, He hasn’t been sleeping well recently. — <i>not with state verbs: I’ve known her for years.</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "My brother ___ (work) at the bank since 2022.",
+"a": [
+"has been working",
+"’s been working"
+]
+},
+{
+"t": "gap",
+"q": "Your eyes are red. Have you ___ (cry)?",
+"a": [
+"been crying"
+]
+},
+{
+"t": "gap",
+"q": "We ___ (wait) for the bus for twenty minutes!",
+"a": [
+"have been waiting",
+"’ve been waiting"
+]
+},
+{
+"t": "gap",
+"q": "She’s out of breath because she ___ (run).",
+"a": [
+"has been running",
+"’s been running"
+]
+},
+{
+"t": "gap",
+"q": "I ___ (not feel) very well this week.",
+"a": [
+"haven’t been feeling",
+"have not been feeling"
+]
+},
+{
+"t": "gap",
+"q": "They ___ (build) that bridge for three years.",
+"a": [
+"have been building",
+"’ve been building"
+]
+},
+{
+"t": "gap",
+"q": "It ___ (snow) since this morning.",
+"a": [
+"has been snowing",
+"’s been snowing"
+]
+},
+{
+"t": "gap",
+"q": "I ___ (study) for hours, so I need a break.",
+"a": [
+"have been studying",
+"’ve been studying"
+]
+}
+]
+},
+{
+"id": "3.2v",
+"type": "vocab",
+"title": "3.2 Key words",
+"words": [
+{
+"w": "flexible",
+"p": "adjective",
+"d": "able to change easily to suit different situations",
+"e": "My hours are flexible, so I can start at ten.",
+"ru": "гибкий"
+},
+{
+"w": "freelancer",
+"p": "noun",
+"d": "a person who works for different companies, not for one employer",
+"e": "As a freelancer, she chooses her own projects.",
+"ru": "фрилансер"
+},
+{
+"w": "work-life balance",
+"p": "noun",
+"d": "a healthy amount of time for both work and your private life",
+"e": "A shorter week could improve your work-life balance.",
+"ru": "баланс работы и личной жизни"
+},
+{
+"w": "wellbeing",
+"p": "noun",
+"d": "feeling healthy and happy",
+"e": "Sport is good for your wellbeing.",
+"ru": "благополучие"
+},
+{
+"w": "productive",
+"p": "adjective",
+"d": "doing or producing a lot",
+"e": "I’m most productive in the morning.",
+"ru": "продуктивный"
+},
+{
+"w": "retention",
+"p": "noun",
+"d": "keeping employees, so they don’t leave",
+"e": "Better pay helps staff retention.",
+"ru": "удержание (сотрудников)"
+},
+{
+"w": "trial",
+"p": "noun",
+"d": "a test of something new for a period of time",
+"e": "The school ran a trial of shorter lessons.",
+"ru": "испытание, пробный период"
+},
+{
+"w": "paradox",
+"p": "noun",
+"d": "a situation that seems impossible because two opposite things are true",
+"e": "It’s a paradox: the busier I am, the more I get done.",
+"ru": "парадокс"
+}
+]
+},
+{
+"id": "3.2l",
+"type": "podcast",
+"title": "3.2 Podcast: Should we work fewer hours?",
+"page": "https://www.bbc.co.uk/learningenglish/english/features/work-in-the-future/251117",
+"series": "6 Minute English",
+"intro": "BBC Learning English · Learning English for Work · 17 Nov 2025 · 9 min. Listen once for the main idea, then again for the questions.",
+"ex": [
+{
+"t": "tf",
+"q": "Chung says that happy workers are productive workers.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "Flexible workers are less likely to think about work in their free time.",
+"a": false,
+"why": "False: they are more likely to"
+},
+{
+"t": "tf",
+"q": "Most companies in the four-day-week trials were unhappy with the results.",
+"a": false,
+"why": "False: most were happy"
+},
+{
+"t": "tf",
+"q": "In the trials, men did more care work.",
+"a": true,
+"why": "True: more gender equality"
+},
+{
+"t": "mc",
+"q": "What has Phil worked as?",
+"o": [
+"only a freelancer",
+"an employee with fixed hours and a freelancer",
+"a professor"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What is the name of Heejung Chung’s book?",
+"o": [
+"The Flexibility Paradox",
+"The Four-Day Week",
+"Happy Workers"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What does “condensed hours” mean in the podcast?",
+"o": [
+"working 40 hours over four days",
+"working only in the morning",
+"working from a café"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Who can fixed office hours exclude, according to Chung?",
+"o": [
+"young people with no experience",
+"people with caring responsibilities or disabilities",
+"people who live near the office"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What did Chung’s research across Europe find?",
+"o": [
+"Flexible workers often work longer.",
+"Flexible workers always work less.",
+"Nobody wants flexible work."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Where have four-day-week trials taken place?",
+"o": [
+"only in the UK",
+"in the UK, Ireland, Australia and other countries",
+"only in Asia"
+],
+"a": 1
+}
+]
+},
+{
+"id": "3.2g",
+"type": "grammar",
+"title": "3.2 Grammar: Verb + -ing or verb + to",
+"rule": "<p><b>verb + -ing:</b> I enjoy working from home., She keeps thinking about work. — <i>enjoy, mind, finish, avoid, keep, suggest, can’t stand</i></p><p><b>verb + to + infinitive:</b> They decided to try a four-day week., I hope to finish early. — <i>decide, want, hope, plan, agree, refuse, manage</i></p><p><b>both, same meaning:</b> I like starting / to start early., He started working / to work at ten. — <i>like, love, hate, start, begin, prefer</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "Do you mind ___ (work) at the weekend?",
+"a": [
+"working"
+]
+},
+{
+"t": "gap",
+"q": "The company has decided ___ (offer) flexible hours.",
+"a": [
+"to offer"
+]
+},
+{
+"t": "gap",
+"q": "I can’t stand ___ (sit) in traffic every morning.",
+"a": [
+"sitting"
+]
+},
+{
+"t": "gap",
+"q": "We’re planning ___ (visit) the new office next week.",
+"a": [
+"to visit"
+]
+},
+{
+"t": "gap",
+"q": "She managed ___ (finish) the report before lunch.",
+"a": [
+"to finish"
+]
+},
+{
+"t": "gap",
+"q": "He suggested ___ (have) the meeting online.",
+"a": [
+"having"
+]
+},
+{
+"t": "gap",
+"q": "They refused ___ (work) longer hours for the same pay.",
+"a": [
+"to work"
+]
+},
+{
+"t": "gap",
+"q": "Try to avoid ___ (check) your emails at night.",
+"a": [
+"checking"
+]
+}
+]
+},
+{
+"id": "3.3v",
+"type": "vocab",
+"title": "3.3 Key words",
+"words": [
+{
+"w": "master",
+"p": "verb",
+"d": "to learn to do something very well",
+"e": "It takes years to master the violin.",
+"ru": "овладеть, освоить"
+},
+{
+"w": "repetition",
+"p": "noun",
+"d": "doing the same thing again and again",
+"e": "Repetition helps you remember new words.",
+"ru": "повторение"
+},
+{
+"w": "effective",
+"p": "adjective",
+"d": "working well and producing the result you want",
+"e": "This is an effective way to learn vocabulary.",
+"ru": "эффективный"
+},
+{
+"w": "consistent",
+"p": "adjective",
+"d": "always done in the same way, regularly",
+"e": "Consistent practice is better than one long session.",
+"ru": "последовательный, регулярный"
+},
+{
+"w": "distraction",
+"p": "noun",
+"d": "something that takes your attention away",
+"e": "My phone is the biggest distraction.",
+"ru": "отвлекающий фактор"
+},
+{
+"w": "weakness",
+"p": "noun",
+"d": "something you are not good at",
+"e": "Listening is my weakness.",
+"ru": "слабое место"
+},
+{
+"w": "gradually",
+"p": "adverb",
+"d": "slowly, over a period of time",
+"e": "Gradually increase the speed.",
+"ru": "постепенно"
+},
+{
+"w": "visualise",
+"p": "verb",
+"d": "to form a picture of something in your mind",
+"e": "Before the race, she visualised the finish line.",
+"ru": "представлять, визуализировать"
+}
+]
+},
+{
+"id": "3.3w",
+"type": "video",
+"title": "3.3 Video: How to practice effectively...for just about anything",
+"yt": "f2O6mQkFiiw",
+"intro": "TED-Ed · Annie Bosler and Don Greene · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ex": [
+{
+"t": "tf",
+"q": "Our muscles have their own memory.",
+"a": false,
+"why": "Myth: the changes happen in the brain"
+},
+{
+"t": "tf",
+"q": "The number of hours you practise is the only thing that matters.",
+"a": false,
+"why": "Myth: quality matters too"
+},
+{
+"t": "tf",
+"q": "Starting slowly can help you learn faster.",
+"a": true,
+"why": "Fact"
+},
+{
+"t": "tf",
+"q": "You can improve a skill just by imagining it.",
+"a": true,
+"why": "Fact: the basketball study"
+},
+{
+"t": "mc",
+"q": "What is myelin?",
+"o": [
+"a fatty covering around nerve fibres in the brain",
+"a kind of muscle",
+"a type of exercise"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What does the video compare myelin to?",
+"o": [
+"a road map",
+"insulation on electrical cables",
+"a computer screen"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which animals were used in the studies about repetition and myelin?",
+"o": [
+"dogs",
+"mice",
+"birds"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What does effective practice target?",
+"o": [
+"things you can already do well",
+"content or weaknesses at the edge of your ability",
+"only the easiest exercises"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What is the advice about speed?",
+"o": [
+"Start fast and slow down.",
+"Start slowly and gradually go faster.",
+"Speed doesn’t matter."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What happened in the basketball study?",
+"o": [
+"Only the players who trained physically improved.",
+"Players who only imagined free throws improved almost as much.",
+"Nobody improved."
+],
+"a": 1
+}
+]
+},
+{
+"id": "3.3g",
+"type": "grammar",
+"title": "3.3 Grammar: Present perfect simple or continuous?",
+"rule": "<p><b>simple: result / how many:</b> I’ve learned three new songs., She has finished the course. — <i>completed actions, numbers, results</i></p><p><b>continuous: activity / how long:</b> I’ve been practising for two hours., She has been studying all morning. — <i>the activity itself, its duration</i></p><p><b>state verbs: simple only:</b> I’ve known my coach for years., Not: I’ve been knowing… — <i>know, like, want, believe, own</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "I ___ (practise) the guitar all afternoon, and my fingers hurt!",
+"a": [
+"have been practising",
+"’ve been practising"
+]
+},
+{
+"t": "gap",
+"q": "She ___ (read) four books this month.",
+"a": [
+"has read",
+"’s read"
+]
+},
+{
+"t": "gap",
+"q": "How long have you ___ (learn) to drive?",
+"a": [
+"been learning"
+]
+},
+{
+"t": "gap",
+"q": "We ___ (know) our piano teacher since we were children.",
+"a": [
+"have known",
+"’ve known"
+]
+},
+{
+"t": "gap",
+"q": "He ___ (win) three medals so far this year.",
+"a": [
+"has won",
+"’s won"
+]
+},
+{
+"t": "gap",
+"q": "They ___ (train) for the marathon since January.",
+"a": [
+"have been training",
+"’ve been training"
+]
+},
+{
+"t": "gap",
+"q": "I ___ (finally / finish) my project. Let’s celebrate!",
+"a": [
+"have finally finished",
+"’ve finally finished"
+]
+},
+{
+"t": "gap",
+"q": "You look tired. I think you ___ (work) too hard.",
+"a": [
+"have been working",
+"’ve been working"
+]
+}
+]
+},
+{
+"id": "s",
+"type": "speaking",
+"title": "Speaking: photos, discussion and opinions",
+"ex": []
+},
+{
+"id": "c",
+"type": "check",
+"title": "Unit check",
+"ex": [
+{
+"t": "mc",
+"q": "Which word or phrase means: “a person who is paid to work for a company”?",
+"o": [
+"employee",
+"work-life balance",
+"flexible"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “by chance, without a plan or a pattern”?",
+"o": [
+"master",
+"randomly",
+"repetition"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a fixed period of work, such as 9 a.m. to 5 p.m.”?",
+"o": [
+"shift",
+"effective",
+"paradox"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to leave your job”?",
+"o": [
+"quit",
+"flexible",
+"repetition"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “able to change easily to suit different situations”?",
+"o": [
+"weakness",
+"flexible",
+"paradox"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a healthy amount of time for both work and your private life”?",
+"o": [
+"work-life balance",
+"employee",
+"master"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “doing or producing a lot”?",
+"o": [
+"flexible",
+"retention",
+"productive"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a test of something new for a period of time”?",
+"o": [
+"weakness",
+"trial",
+"productive"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to learn to do something very well”?",
+"o": [
+"retention",
+"productive",
+"master"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “working well and producing the result you want”?",
+"o": [
+"effective",
+"trial",
+"wellbeing"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “something that takes your attention away”?",
+"o": [
+"commute",
+"performance",
+"distraction"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “slowly, over a period of time”?",
+"o": [
+"gradually",
+"quit",
+"productive"
+],
+"a": 0
+}
+]
+}
+]
+},
+{
+"id": "u4",
+"title": "Looking ahead",
+"topic": "Lessons 4.1–4.3",
+"talk": [
+"Photo talk · Imagine a photo of a woman in a red top going for a walk or a run on a country road in the evening sun. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a person writing in a paper planner on a white desk. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · Which goal is the easiest to keep? Talk about: go to bed before 11 p.m., read for 20 minutes a day, walk to school or work, learn ten new words a week, spend less time on the phone, cook dinner twice a week.",
+"Which of Pippa’s and Neil’s predictions do you think will come true?",
+"By 2035, what will you have done?",
+"Photo talk · Imagine a photo of people with red and black umbrellas hurrying across a wet square in heavy rain. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a small house with a garden and a large green tree on a sunny day. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · What should go in the time capsule? Talk about: a class photo, a mobile phone, today’s newspaper, letters from students, a school timetable, a favourite song list.",
+"Discuss and decide · Which item would you take to Mars? Talk about: family photos, a musical instrument, a book, seeds to grow plants, a pillow from home, a games console.",
+"Photo talk · Imagine a photo of huge sand dunes with footprints under a clear blue sky in Death Valley, USA. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of the dark outline of a telescope on a hill under a starry night sky. Describe it for one minute: who, where, what is happening, how they feel.",
+"Do you think people will be living on Mars by 2100?",
+"Should we spend money on space travel or on problems on Earth?"
+],
+"lessons": [
+{
+"id": "4.1v",
+"type": "vocab",
+"title": "4.1 Key words",
+"words": [
+{
+"w": "intention",
+"p": "noun",
+"d": "something you want and plan to do",
+"e": "My intention is to study every evening.",
+"ru": "намерение"
+},
+{
+"w": "goal",
+"p": "noun",
+"d": "something you hope to achieve",
+"e": "Her goal is to run five kilometres.",
+"ru": "цель"
+},
+{
+"w": "participant",
+"p": "noun",
+"d": "a person who takes part in an activity or a study",
+"e": "Each participant filled in a form.",
+"ru": "участник"
+},
+{
+"w": "motivation",
+"p": "noun",
+"d": "the reason or wish to do something",
+"e": "I have no motivation to clean my room.",
+"ru": "мотивация"
+},
+{
+"w": "habit",
+"p": "noun",
+"d": "something you do regularly, often without thinking",
+"e": "Reading before bed is a good habit.",
+"ru": "привычка"
+},
+{
+"w": "remind",
+"p": "verb",
+"d": "to make someone remember something",
+"e": "Can you remind me to call Dad?",
+"ru": "напоминать"
+},
+{
+"w": "specific",
+"p": "adjective",
+"d": "exact and clear, not general",
+"e": "Give me a specific time, not just “later”.",
+"ru": "конкретный"
+},
+{
+"w": "achieve",
+"p": "verb",
+"d": "to succeed in doing something after trying",
+"e": "You can achieve a lot in one year.",
+"ru": "достигать"
+}
+]
+},
+{
+"id": "4.1r",
+"type": "reading",
+"title": "4.1 Reading: If… then…",
+"text": "“I’m going to exercise more.” “I’ll start studying next week.” Most of us make promises like these, and most of us break them. Psychologists call this the gap between intention and action: we really want to do something, but somehow we never start.\n\nIn 2002, three British psychologists, Sarah Milne, Sheina Orbell and Paschal Sheeran, tested a simple way to close the gap. They randomly divided 248 university students into three groups and followed them for two weeks. The first group simply recorded how much exercise they did.\n\nThe second group read information about the dangers of not exercising and why exercise was good for them. This increased their motivation: they said they really intended to exercise. The third group read the same information, but then they also completed one sentence. They wrote down the day, the time and the place where they would do at least 20 minutes of exercise the following week.\n\nThe results were surprising. In the first group, 38% of the participants exercised at least once. In the second group, the motivated one, the number was actually a little lower: 35%. But in the third group, 91% of the students did what they had planned.\n\nThe psychologist Peter Gollwitzer calls these plans “implementation intentions”. They often have an if-then form: “If it’s 7 a.m. on Tuesday, then I’m going for a run in the park.” The study was short, and the students reported their own exercise, so the result is not a promise for everyone. But the message is clear: a specific plan can be more powerful than good intentions.\n\nWritten by IF Academy from Sarah Milne, Sheina Orbell and Paschal Sheeran, “Combining motivational and volitional interventions to promote exercise participation”, British Journal of Health Psychology (2002), and Peter Gollwitzer’s research on if-then plans.",
+"ex": [
+{
+"t": "tf",
+"q": "If you really want to do something, you will always do it.",
+"a": false,
+"why": "Myth: wanting is not enough"
+},
+{
+"t": "tf",
+"q": "Learning about the dangers of not exercising makes people exercise more.",
+"a": false,
+"why": "Myth: 35% vs 38%"
+},
+{
+"t": "tf",
+"q": "Deciding exactly when and where helps people act.",
+"a": true,
+"why": "Fact: 91%"
+},
+{
+"t": "tf",
+"q": "This experiment followed people for many years.",
+"a": false,
+"why": "Myth: only two weeks"
+},
+{
+"t": "mc",
+"q": "How long did the experiment last?",
+"o": [
+"two days",
+"two weeks",
+"two months",
+"two years"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What did the first group do?",
+"o": [
+"They read about health.",
+"They only recorded their exercise.",
+"They wrote a plan.",
+"They did nothing at all."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What was special about the third group?",
+"o": [
+"They were sportier.",
+"They had a personal trainer.",
+"They wrote down when and where they would exercise.",
+"They exercised every day."
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What happened in the motivated second group?",
+"o": [
+"Almost all of them exercised.",
+"Slightly fewer exercised than in the first group.",
+"Nobody exercised.",
+"They exercised twice as much."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Why does the writer say the result is “not a promise for everyone”?",
+"o": [
+"The study was short and people reported their own exercise.",
+"The researchers made mistakes.",
+"Only women took part.",
+"The plan was too difficult."
+],
+"a": 0
+}
+]
+},
+{
+"id": "4.1g",
+"type": "grammar",
+"title": "4.1 Grammar: Plans, arrangements and decisions",
+"rule": "<p><b>be going to + verb:</b> I’m going to exercise more this year., We’re going to paint the kitchen. — <i>a plan or intention you have already made</i></p><p><b>present continuous:</b> I’m meeting Sara at six., They’re flying to Rome on Friday. — <i>a fixed arrangement, often with a time and place</i></p><p><b>will + verb:</b> It’s cold. I’ll close the window., I’ll help you with your bag. — <i>a decision made now, an offer or a promise</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "My dentist appointment is booked. I ___ (see) the dentist at 4 p.m. tomorrow.",
+"a": [
+"am seeing",
+"’m seeing"
+]
+},
+{
+"t": "gap",
+"q": "“The phone’s ringing.” “I ___ (answer) it.”",
+"a": [
+"’ll answer",
+"will answer"
+]
+},
+{
+"t": "gap",
+"q": "She has decided: she ___ (learn) Spanish next year.",
+"a": [
+"is going to learn",
+"’s going to learn"
+]
+},
+{
+"t": "gap",
+"q": "“I’ve forgotten my wallet.” “Don’t worry, I ___ (pay).”",
+"a": [
+"’ll pay",
+"will pay"
+]
+},
+{
+"t": "gap",
+"q": "We’ve got the tickets. We ___ (fly) to Lisbon on Saturday.",
+"a": [
+"are flying",
+"’re flying"
+]
+},
+{
+"t": "gap",
+"q": "I promise I ___ (not be) late again.",
+"a": [
+"won’t be",
+"will not be"
+]
+},
+{
+"t": "gap",
+"q": "He ___ (start) running again; he bought new shoes yesterday.",
+"a": [
+"is going to start",
+"’s going to start"
+]
+},
+{
+"t": "gap",
+"q": "“It’s really hot in here.” “I ___ (open) the window.”",
+"a": [
+"’ll open",
+"will open"
+]
+}
+]
+},
+{
+"id": "4.2v",
+"type": "vocab",
+"title": "4.2 Key words",
+"words": [
+{
+"w": "predict",
+"p": "verb",
+"d": "to say what you think will happen in the future",
+"e": "Experts predict a cold winter.",
+"ru": "предсказывать"
+},
+{
+"w": "prediction",
+"p": "noun",
+"d": "a guess about the future",
+"e": "My prediction is that our team will win.",
+"ru": "прогноз, предсказание"
+},
+{
+"w": "evidence",
+"p": "noun",
+"d": "facts or signs that show something is true",
+"e": "Is there any evidence that the plan works?",
+"ru": "доказательства, признаки"
+},
+{
+"w": "extreme",
+"p": "adjective",
+"d": "very great, much more than usual",
+"e": "Extreme heat can be dangerous.",
+"ru": "экстремальный"
+},
+{
+"w": "impact",
+"p": "noun",
+"d": "a strong effect",
+"e": "Phones have had a huge impact on our lives.",
+"ru": "влияние, воздействие"
+},
+{
+"w": "get used to",
+"p": "phrase",
+"d": "to become familiar with something new",
+"e": "I’m getting used to my new school.",
+"ru": "привыкать к"
+},
+{
+"w": "mild",
+"p": "adjective",
+"d": "not too hot and not too cold",
+"e": "Winters here are mild.",
+"ru": "мягкий (о погоде)"
+},
+{
+"w": "leave home",
+"p": "phrase",
+"d": "to stop living with your parents",
+"e": "Most people leave home in their twenties.",
+"ru": "уехать из родительского дома"
+}
+]
+},
+{
+"id": "4.2l",
+"type": "podcast",
+"title": "4.2 Podcast: Predicting the future",
+"page": "https://www.bbc.co.uk/learningenglish/features/learning-english-grammar/251007",
+"series": "6 Minute English",
+"intro": "BBC Learning English · Learning English Grammar · 7 Oct 2025 · 9 min. Listen once for the main idea, then again for the questions.",
+"ex": [
+{
+"t": "tf",
+"q": "Georgie says “going to” is used when a prediction seems certain because of evidence.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "“Will” and “going to” can never be used in the same way.",
+"a": false,
+"why": "False: they are often used interchangeably"
+},
+{
+"t": "tf",
+"q": "The future perfect is often used with “by” and a time or date.",
+"a": true,
+"why": "True: by 2035"
+},
+{
+"t": "tf",
+"q": "Pippa wants a house with a swimming pool.",
+"a": false,
+"why": "False: a garden and a big tree"
+},
+{
+"t": "mc",
+"q": "What are predictions, according to the presenters?",
+"o": [
+"guesses about the future",
+"rules for the future",
+"stories about the past"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What does Pippa think will have a very big impact on the future?",
+"o": [
+"technology",
+"climate change",
+"travel"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What kind of weather does the UK need to get used to?",
+"o": [
+"colder and drier",
+"hotter and rainier",
+"windier and darker"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Why does Neil think lots of people will move?",
+"o": [
+"because of extreme weather",
+"because of new jobs",
+"because houses are cheaper"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What does Pippa predict for 2035?",
+"o": [
+"She will have moved to a slightly bigger house with a garden.",
+"She will have moved abroad.",
+"She will have stopped working."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What does Neil predict for 2035?",
+"o": [
+"He will have bought a car.",
+"His children will have left home.",
+"He will have learned a new language."
+],
+"a": 1
+}
+]
+},
+{
+"id": "4.2g",
+"type": "grammar",
+"title": "4.2 Grammar: Making predictions",
+"rule": "<p><b>going to: evidence now:</b> Look at those clouds. It’s going to rain., She’s going to be late; the bus hasn’t come. — <i>you can see signs now</i></p><p><b>will: opinion or belief:</b> I think people will live longer., Prices will probably go up. — <i>often with I think, probably, I’m sure</i></p><p><b>will have + past participle:</b> By 2035, I’ll have finished university., By June, they’ll have built the bridge. — <i>the future perfect: finished before a future time</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "Watch out! That glass ___ (fall) off the table!",
+"a": [
+"is going to fall",
+"’s going to fall"
+]
+},
+{
+"t": "gap",
+"q": "I think robots ___ (do) most housework in the future.",
+"a": [
+"will do"
+]
+},
+{
+"t": "gap",
+"q": "By the end of this course, you ___ (learn) over 500 new words.",
+"a": [
+"will have learned",
+"will have learnt",
+"’ll have learned"
+]
+},
+{
+"t": "gap",
+"q": "He’s driving too fast. He ___ (have) an accident.",
+"a": [
+"is going to have",
+"’s going to have"
+]
+},
+{
+"t": "gap",
+"q": "I’m sure you ___ (love) the film.",
+"a": [
+"will love",
+"’ll love"
+]
+},
+{
+"t": "gap",
+"q": "By 2030, scientists ___ (find) new ways to grow food.",
+"a": [
+"will have found"
+]
+},
+{
+"t": "gap",
+"q": "There isn’t a cloud in the sky. It ___ (be) a beautiful day.",
+"a": [
+"is going to be",
+"’s going to be"
+]
+},
+{
+"t": "gap",
+"q": "By the time you get home, I ___ (cook) dinner.",
+"a": [
+"will have cooked",
+"’ll have cooked"
+]
+}
+]
+},
+{
+"id": "4.3v",
+"type": "vocab",
+"title": "4.3 Key words",
+"words": [
+{
+"w": "gravity",
+"p": "noun",
+"d": "the force that pulls things towards a planet",
+"e": "Gravity keeps our feet on the ground.",
+"ru": "гравитация, сила тяжести"
+},
+{
+"w": "radiation",
+"p": "noun",
+"d": "dangerous energy, for example from the Sun",
+"e": "Astronauts need protection from radiation.",
+"ru": "радиация, излучение"
+},
+{
+"w": "supply",
+"p": "noun",
+"d": "an amount of something that is available to use",
+"e": "We took a week’s supply of water.",
+"ru": "запас"
+},
+{
+"w": "sand dune",
+"p": "noun",
+"d": "a hill of sand made by the wind",
+"e": "The children ran up the sand dune.",
+"ru": "песчаная дюна"
+},
+{
+"w": "dust storm",
+"p": "noun",
+"d": "a strong wind that carries clouds of dust",
+"e": "The dust storm turned the sky orange.",
+"ru": "пылевая буря"
+},
+{
+"w": "volcano",
+"p": "noun",
+"d": "a mountain that can send out hot rock and gas",
+"e": "The volcano last erupted 200 years ago.",
+"ru": "вулкан"
+},
+{
+"w": "canyon",
+"p": "noun",
+"d": "a deep valley with steep sides",
+"e": "A river runs through the bottom of the canyon.",
+"ru": "каньон"
+},
+{
+"w": "breathable",
+"p": "adjective",
+"d": "that you can breathe safely",
+"e": "The air on the mountain top is thin but breathable.",
+"ru": "пригодный для дыхания"
+}
+]
+},
+{
+"id": "4.3w",
+"type": "video",
+"title": "4.3 Video: Could we actually live on Mars?",
+"yt": "DMMPYkRrd4o",
+"intro": "TED-Ed · Mari Foroutan · YouTube · 4 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ex": [
+{
+"t": "tf",
+"q": "Mars has oceans and rivers today.",
+"a": false,
+"why": "False: it lost them about 4 billion years ago"
+},
+{
+"t": "tf",
+"q": "Gravity on Mars is about a third of Earth’s.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "Mars has the largest volcano in the Solar System.",
+"a": true,
+"why": "True: Olympus Mons"
+},
+{
+"t": "tf",
+"q": "Sunsets on Mars are red.",
+"a": false,
+"why": "False: they are blue"
+},
+{
+"t": "mc",
+"q": "Which of these do you NOT need to live on Mars, according to the video?",
+"o": [
+"a tolerance for cold and loneliness",
+"a lifetime supply of air and food",
+"a large family"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Why can’t you have an ocean view on Mars?",
+"o": [
+"The oceans are too far away.",
+"Mars lost its oceans about 4 billion years ago.",
+"The oceans are frozen on the surface."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Why can Martian sand dunes grow so big?",
+"o": [
+"because of the low gravity",
+"because of the rain",
+"because of the volcanoes"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What is the main weather danger on Mars?",
+"o": [
+"snowstorms",
+"dust storms",
+"floods"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How high is the summit of Olympus Mons?",
+"o": [
+"5 kilometres",
+"15 kilometres",
+"25 kilometres"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What is special about Valles Marineris?",
+"o": [
+"It is the largest canyon in the Solar System.",
+"It is full of water.",
+"It is the coldest place on Mars."
+],
+"a": 0
+}
+]
+},
+{
+"id": "4.3g",
+"type": "grammar",
+"title": "4.3 Grammar: Future continuous and time clauses",
+"rule": "<p><b>will be + -ing:</b> This time next year, I’ll be living on Mars., At 8 p.m., we’ll be watching the launch. — <i>an action in progress at a time in the future</i></p><p><b>when / as soon as + present:</b> I’ll call you when I arrive., As soon as the storm stops, we’ll go out. — <i>Not: when I will arrive</i></p><p><b>until / before + present:</b> We’ll stay inside until the dust settles., Check your air supply before you go out. — <i>the time clause uses a present tense</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "This time tomorrow, the astronauts ___ (fly) through space.",
+"a": [
+"will be flying",
+"’ll be flying"
+]
+},
+{
+"t": "gap",
+"q": "I’ll send you a message as soon as I ___ (land).",
+"a": [
+"land"
+]
+},
+{
+"t": "gap",
+"q": "Don’t open the door until the storm ___ (stop).",
+"a": [
+"stops",
+"has stopped"
+]
+},
+{
+"t": "gap",
+"q": "At midnight, most of the crew ___ (sleep).",
+"a": [
+"will be sleeping",
+"’ll be sleeping"
+]
+},
+{
+"t": "gap",
+"q": "When you ___ (see) the blue sunset, you won’t believe your eyes.",
+"a": [
+"see"
+]
+},
+{
+"t": "gap",
+"q": "In ten years, people ___ (grow) vegetables in greenhouses on Mars.",
+"a": [
+"will be growing",
+"’ll be growing"
+]
+},
+{
+"t": "gap",
+"q": "Before we ___ (leave), we need to check the spaceship.",
+"a": [
+"leave"
+]
+},
+{
+"t": "gap",
+"q": "Call me at six; I ___ (not work) then.",
+"a": [
+"won’t be working",
+"will not be working"
+]
+}
+]
+},
+{
+"id": "s",
+"type": "speaking",
+"title": "Speaking: photos, discussion and opinions",
+"ex": []
+},
+{
+"id": "c",
+"type": "check",
+"title": "Unit check",
+"ex": [
+{
+"t": "mc",
+"q": "Which word or phrase means: “something you want and plan to do”?",
+"o": [
+"specific",
+"volcano",
+"intention"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a person who takes part in an activity or a study”?",
+"o": [
+"volcano",
+"participant",
+"canyon"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “something you do regularly, often without thinking”?",
+"o": [
+"gravity",
+"specific",
+"habit"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “exact and clear, not general”?",
+"o": [
+"dust storm",
+"remind",
+"specific"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to say what you think will happen in the future”?",
+"o": [
+"canyon",
+"predict",
+"habit"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “facts or signs that show something is true”?",
+"o": [
+"goal",
+"evidence",
+"specific"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a strong effect”?",
+"o": [
+"supply",
+"impact",
+"goal"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “not too hot and not too cold”?",
+"o": [
+"prediction",
+"get used to",
+"mild"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “the force that pulls things towards a planet”?",
+"o": [
+"leave home",
+"sand dune",
+"gravity"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “an amount of something that is available to use”?",
+"o": [
+"evidence",
+"breathable",
+"supply"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a strong wind that carries clouds of dust”?",
+"o": [
+"dust storm",
+"leave home",
+"goal"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a deep valley with steep sides”?",
+"o": [
+"mild",
+"canyon",
+"supply"
+],
+"a": 1
+}
+]
+}
+]
+},
+{
+"id": "u5",
+"title": "Better or worse?",
+"topic": "Lessons 5.1–5.3",
+"talk": [
+"Photo talk · Imagine a photo of a wooden jetty on a calm blue lake surrounded by forest in Finland. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a young couple laughing while they prepare a meal together in a kitchen. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · What would make students happiest? Talk about: a shared lunch once a week, a quiet garden, a “kindness” notice board, more sports clubs, less homework, a buddy for every new student.",
+"Why do you think people say cats are “cold”?",
+"Is it a good or bad thing to anthropomorphise pets?",
+"Photo talk · Imagine a photo of a brown dog lying in a soft dog bed in a bright bedroom. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a cat sitting on a windowsill and looking out at green trees. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · Which pet is best for this family? Talk about: a dog, a cat, a rabbit, goldfish, a parrot, a hamster.",
+"Discuss and decide · Which repair item would you take? Talk about: duct tape, super glue, a needle and thread, a pocket knife, string, safety pins.",
+"Photo talk · Imagine a photo of scissors, thread and buttons in wooden and clay bowls on a white table. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a person spraying a finish onto a wooden table in a workshop. Describe it for one minute: who, where, what is happening, how they feel.",
+"Why do you think people repair things less than in the past?",
+"Should schools teach students how to fix things?"
+],
+"lessons": [
+{
+"id": "5.1v",
+"type": "vocab",
+"title": "5.1 Key words",
+"words": [
+{
+"w": "ranking",
+"p": "noun",
+"d": "a list that shows who or what is best, second best and so on",
+"e": "Our school is near the top of the city ranking.",
+"ru": "рейтинг"
+},
+{
+"w": "survey",
+"p": "noun",
+"d": "a set of questions to find out what many people think",
+"e": "The survey asked 2,000 people about their free time.",
+"ru": "опрос"
+},
+{
+"w": "score",
+"p": "noun",
+"d": "the number of points someone or something gets",
+"e": "Her score in the test was 8 out of 10.",
+"ru": "балл, оценка"
+},
+{
+"w": "trust",
+"p": "verb",
+"d": "to believe that someone is honest and will not harm you",
+"e": "I trust my best friend completely.",
+"ru": "доверять"
+},
+{
+"w": "kindness",
+"p": "noun",
+"d": "the quality of being friendly, helpful and caring",
+"e": "Thank you for your kindness.",
+"ru": "доброта"
+},
+{
+"w": "generous",
+"p": "adjective",
+"d": "happy to give money, time or help to others",
+"e": "Our neighbours are very generous.",
+"ru": "щедрый"
+},
+{
+"w": "pessimistic",
+"p": "adjective",
+"d": "expecting bad things to happen",
+"e": "Don’t be so pessimistic; we might win!",
+"ru": "пессимистичный"
+},
+{
+"w": "household",
+"p": "noun",
+"d": "all the people who live together in one home",
+"e": "There are five people in my household.",
+"ru": "домохозяйство, семья"
+}
+]
+},
+{
+"id": "5.1r",
+"type": "reading",
+"title": "5.1 Reading: The happiest place on Earth",
+"text": "Every year, on 20 March, the International Day of Happiness, a group of researchers publishes the World Happiness Report. It is based on a huge survey, the Gallup World Poll, in which people in many countries are asked to give their lives a score from 0 to 10. The report then compares the average scores over three years and makes a ranking.\n\nIn 2025, Finland came first for the eighth year in a row, with an average score of 7.736. It was followed by Denmark, Iceland and Sweden, so the four happiest countries were all in the north of Europe. There was also a surprise: Costa Rica, in sixth place, and Mexico, in tenth place, entered the top ten for the first time ever.\n\nThis year’s report focused on “caring and sharing”. One of its most interesting findings was about lost wallets. Around the world, people were asked whether they thought a lost wallet would be returned. In reality, wallets came back about twice as often as people expected. In other words, we are far more pessimistic about other people than we should be.\n\nThe researchers also found that believing in the kindness of others is closely linked with happiness. In the Nordic countries, people expect their wallets to come back, and they usually do. Sharing meals with others is strongly linked with wellbeing everywhere, and in Mexico and Europe, people who live in households of four or five people are the happiest.\n\nNot all the news was good. In 2023, 19% of young adults around the world said they had nobody they could count on for help, 39% more than in 2006. The message of the report is simple: trust, kindness and time with other people may matter much more than we think.\n\nWritten by IF Academy from the World Happiness Report 2025 and its news release from the Wellbeing Research Centre, University of Oxford (20 March 2025).",
+"ex": [
+{
+"t": "tf",
+"q": "The happiest countries are always the hottest and sunniest.",
+"a": false,
+"why": "Myth: Nordic countries are at the top"
+},
+{
+"t": "tf",
+"q": "People usually expect others to be kinder than they really are.",
+"a": false,
+"why": "Myth: we are too pessimistic"
+},
+{
+"t": "tf",
+"q": "Lost wallets are returned more often than people expect.",
+"a": true,
+"why": "Fact: about twice as often"
+},
+{
+"t": "tf",
+"q": "Sharing meals is linked with feeling good.",
+"a": true,
+"why": "Fact"
+},
+{
+"t": "mc",
+"q": "How is happiness measured in the survey?",
+"o": [
+"by counting smiles",
+"People give their lives a score from 0 to 10.",
+"by asking about salaries",
+"Doctors check people’s health."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which country came second in 2025?",
+"o": [
+"Finland",
+"Sweden",
+"Denmark",
+"Mexico"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What was new about Costa Rica and Mexico?",
+"o": [
+"They left the top ten.",
+"They entered the top ten for the first time.",
+"They came first and second.",
+"They did not take part."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What did the wallet research show?",
+"o": [
+"Wallets are almost never returned.",
+"Wallets are returned about twice as often as people expect.",
+"Only Nordic people return wallets.",
+"People expect too much from others."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What happened between 2006 and 2023?",
+"o": [
+"Young adults became happier.",
+"More young adults said they had nobody to count on.",
+"People shared more meals.",
+"Households became bigger."
+],
+"a": 1
+}
+]
+},
+{
+"id": "5.1g",
+"type": "grammar",
+"title": "5.1 Grammar: Making comparisons stronger or weaker",
+"rule": "<p><b>big difference:</b> Wallets come back far more often than we think., This test was much harder than the last one. — <i>much, far, a lot + comparative</i></p><p><b>small difference:</b> Mexico’s score was slightly lower than Costa Rica’s., I feel a bit happier today. — <i>a bit, slightly, a little + comparative</i></p><p><b>superlatives:</b> Finland is by far the happiest country., It’s one of the most interesting findings. — <i>by far the…, one of the… + plural noun</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "The train is ___ than the bus; it takes 20 minutes, not two hours. (fast, much)",
+"a": [
+"much faster"
+]
+},
+{
+"t": "gap",
+"q": "My coffee is ___ than yours, but only a little. (sweet, slightly)",
+"a": [
+"slightly sweeter"
+]
+},
+{
+"t": "gap",
+"q": "This is ___ beach I have ever visited. (beautiful, by far)",
+"a": [
+"by far the most beautiful"
+]
+},
+{
+"t": "gap",
+"q": "Living in the city is ___ than living in a village. (expensive, a lot)",
+"a": [
+"a lot more expensive"
+]
+},
+{
+"t": "gap",
+"q": "She is one of ___ people I know. (generous, the)",
+"a": [
+"the most generous"
+]
+},
+{
+"t": "gap",
+"q": "Today is ___ than yesterday, so take a jacket. (cold, a bit)",
+"a": [
+"a bit colder"
+]
+},
+{
+"t": "gap",
+"q": "The second test was ___ than the first. (easy, far)",
+"a": [
+"far easier"
+]
+},
+{
+"t": "gap",
+"q": "That was ___ film of the year. (bad, by far)",
+"a": [
+"by far the worst"
+]
+}
+]
+},
+{
+"id": "5.2v",
+"type": "vocab",
+"title": "5.2 Key words",
+"words": [
+{
+"w": "domesticated",
+"p": "adjective",
+"d": "living with people and controlled by them, like pets and farm animals",
+"e": "Cows and sheep are domesticated animals.",
+"ru": "одомашненный"
+},
+{
+"w": "anthropomorphise",
+"p": "verb",
+"d": "to treat an animal or object as if it were human",
+"e": "We anthropomorphise our dog when we say he’s “sad”.",
+"ru": "очеловечивать"
+},
+{
+"w": "feign",
+"p": "verb",
+"d": "to pretend to have a feeling or a problem",
+"e": "He feigned a headache to leave early.",
+"ru": "симулировать, притворяться"
+},
+{
+"w": "agony",
+"p": "noun",
+"d": "extreme physical pain",
+"e": "She was in agony after she broke her leg.",
+"ru": "мучительная боль"
+},
+{
+"w": "distress",
+"p": "noun",
+"d": "strong feelings of worry, sadness or pain",
+"e": "The lost child was in distress.",
+"ru": "страдание, беспокойство"
+},
+{
+"w": "grooming",
+"p": "noun",
+"d": "the way some animals clean themselves with their tongue or paws",
+"e": "Cats spend hours on grooming.",
+"ru": "вылизывание, уход за шерстью"
+},
+{
+"w": "wag",
+"p": "verb",
+"d": "to move a tail from side to side",
+"e": "The dog wagged its tail when we came home.",
+"ru": "вилять (хвостом)"
+},
+{
+"w": "stare",
+"p": "verb",
+"d": "to look at something for a long time without moving your eyes",
+"e": "The baby stared at the bright lights.",
+"ru": "пристально смотреть"
+}
+]
+},
+{
+"id": "5.2l",
+"type": "podcast",
+"title": "5.2 Podcast: Do our pets care about us?",
+"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2022/ep-220210",
+"series": "6 Minute English",
+"intro": "BBC Learning English · 6 Minute English · 10 Feb 2022 · 6 min. Listen once for the main idea, then again for the questions.",
+"ex": [
+{
+"t": "tf",
+"q": "Dogs come from ancient wolves, which lived in packs.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "In the experiment, the cats ignored their owners completely.",
+"a": false,
+"why": "False: they paid close attention"
+},
+{
+"t": "tf",
+"q": "Some cats just carried on grooming.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "Dr Hiestand thinks cats don’t feel human distress at all.",
+"a": false,
+"why": "False: they show it differently"
+},
+{
+"t": "mc",
+"q": "What kind of animal was the star of Skippy?",
+"o": [
+"a rabbit",
+"a frog",
+"a kangaroo"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What was Lassie?",
+"o": [
+"a cat",
+"a collie dog",
+"a horse"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How tall was Skippy, according to Sam?",
+"o": [
+"about one metre",
+"over two metres",
+"over five metres"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What did Dr Karen Hiestand ask pet owners to do?",
+"o": [
+"pretend to be hurt",
+"hide from their pets",
+"give their pets new food"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What did Adrian’s dog do?",
+"o": [
+"It barked loudly.",
+"It wagged its tail and yawned.",
+"It ran out of the room."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What did Adrian’s cat do?",
+"o": [
+"It went to sleep.",
+"It stayed on the windowsill and stared at him.",
+"It jumped on his lap."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Where do cats come from, according to Dr Hiestand?",
+"o": [
+"wild cats that hunted alone",
+"animals that lived in large groups",
+"ancient wolves"
+],
+"a": 0
+}
+]
+},
+{
+"id": "5.2g",
+"type": "grammar",
+"title": "5.2 Grammar: Saying things are similar or different",
+"rule": "<p><b>as + adjective + as:</b> Cats are as clever as dogs., My dog is as big as a sofa! — <i>the same level</i></p><p><b>not as / so + adjective + as:</b> Cats aren’t as social as dogs., This cat isn’t so friendly as that one. — <i>less than the other</i></p><p><b>the same as / similar to / different from:</b> My cat is similar to yours., Cats are very different from dogs. — <i>the same as (not “like”), different from</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "A cat isn’t ___ noisy as a dog.",
+"a": [
+"as",
+"so"
+]
+},
+{
+"t": "gap",
+"q": "My new phone is very similar ___ my old one.",
+"a": [
+"to"
+]
+},
+{
+"t": "gap",
+"q": "Life in a village is very different ___ life in a city.",
+"a": [
+"from"
+]
+},
+{
+"t": "gap",
+"q": "My answer was the same ___ yours.",
+"a": [
+"as"
+]
+},
+{
+"t": "gap",
+"q": "Is a rabbit as easy to look after ___ a fish?",
+"a": [
+"as"
+]
+},
+{
+"t": "gap",
+"q": "Her hair is the ___ colour as her mother’s.",
+"a": [
+"same"
+]
+},
+{
+"t": "gap",
+"q": "This test was ___ as difficult as the last one; it was much easier.",
+"a": [
+"not"
+]
+},
+{
+"t": "gap",
+"q": "The weather today is similar ___ yesterday.",
+"a": [
+"to"
+]
+}
+]
+},
+{
+"id": "5.3v",
+"type": "vocab",
+"title": "5.3 Key words",
+"words": [
+{
+"w": "adhesive",
+"p": "noun",
+"d": "a substance used for sticking things together",
+"e": "You need a strong adhesive for metal.",
+"ru": "клеящее вещество"
+},
+{
+"w": "sticky",
+"p": "adjective",
+"d": "that stays on things when it touches them",
+"e": "My fingers are sticky from the honey.",
+"ru": "липкий"
+},
+{
+"w": "bond",
+"p": "noun",
+"d": "a strong connection between two things",
+"e": "The glue makes a strong bond between the two pieces.",
+"ru": "связь, соединение"
+},
+{
+"w": "evaporate",
+"p": "verb",
+"d": "to change from a liquid into a gas",
+"e": "The water evaporated in the hot sun.",
+"ru": "испаряться"
+},
+{
+"w": "reusable",
+"p": "adjective",
+"d": "that can be used more than once",
+"e": "Take a reusable bag to the shop.",
+"ru": "многоразовый"
+},
+{
+"w": "permanent",
+"p": "adjective",
+"d": "lasting for ever, not changing",
+"e": "This marker is permanent; it won’t wash off.",
+"ru": "постоянный, необратимый"
+},
+{
+"w": "peel off",
+"p": "phrasal verb",
+"d": "to remove a thin layer from a surface",
+"e": "Peel off the sticker carefully.",
+"ru": "отклеивать, снимать"
+},
+{
+"w": "surface",
+"p": "noun",
+"d": "the outside or top layer of something",
+"e": "Clean the surface before you paint it.",
+"ru": "поверхность"
+}
+]
+},
+{
+"id": "5.3w",
+"type": "video",
+"title": "5.3 Video: Which is stronger: Glue or tape?",
+"yt": "HHuTrcXNxOk",
+"intro": "TED-Ed · Elizabeth Cox · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ex": [
+{
+"t": "tf",
+"q": "The oldest glue we know is over 8,000 years old.",
+"a": true,
+"why": "True: from a cave near the Dead Sea"
+},
+{
+"t": "tf",
+"q": "Tape is generally stronger than glue.",
+"a": false,
+"why": "False: glue is generally stronger"
+},
+{
+"t": "tf",
+"q": "You can usually peel tape off and use it again.",
+"a": true,
+"why": "True: its bonds are reversible"
+},
+{
+"t": "tf",
+"q": "Liquid glue is perfect for repairs in space.",
+"a": false,
+"why": "False: it doesn’t work in zero gravity"
+},
+{
+"t": "mc",
+"q": "What was the ancient glue used for?",
+"o": [
+"building houses",
+"waterproofing baskets and making tools",
+"fixing boats"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What two kinds of bonds does glue need?",
+"o": [
+"adhesive and cohesive bonds",
+"hot and cold bonds",
+"wet and dry bonds"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Why do many glues have a strong smell?",
+"o": [
+"because of the plants in them",
+"because the solvent evaporates",
+"because they are very old"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Why can two-part glues be stronger?",
+"o": [
+"They are thicker.",
+"Their parts react chemically instead of just drying.",
+"They contain tape."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which glue may form the strongest bonds?",
+"o": [
+"super glue",
+"school glue",
+"flour and water"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Why is duct tape used for repairs in space?",
+"o": [
+"It is cheaper.",
+"Liquid glues don’t work in zero gravity.",
+"Astronauts like the colour."
+],
+"a": 1
+}
+]
+},
+{
+"id": "5.3g",
+"type": "grammar",
+"title": "5.3 Grammar: The more …, the more …",
+"rule": "<p><b>the + comparative, the + comparative:</b> The thicker the glue, the stronger the bond., The longer you wait, the harder it gets. — <i>one thing changes with the other</i></p><p><b>the more / the less + noun:</b> The more practice you do, the fewer mistakes you make., The less sugar, the better. — <i>more / less / fewer + noun</i></p><p><b>comparative and comparative:</b> The tape got weaker and weaker., It’s getting more and more expensive. — <i>a change that continues</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "The ___ (hot) the weather, the faster the glue dries.",
+"a": [
+"hotter"
+]
+},
+{
+"t": "gap",
+"q": "The more you practise, the ___ (good) you become.",
+"a": [
+"better"
+]
+},
+{
+"t": "gap",
+"q": "The ___ (early) we leave, the less traffic there will be.",
+"a": [
+"earlier"
+]
+},
+{
+"t": "gap",
+"q": "The bigger the box, the ___ (much) tape you need.",
+"a": [
+"more"
+]
+},
+{
+"t": "gap",
+"q": "The film got ___ and more exciting.",
+"a": [
+"more"
+]
+},
+{
+"t": "gap",
+"q": "The ___ (little) you sleep, the more tired you feel.",
+"a": [
+"less"
+]
+},
+{
+"t": "gap",
+"q": "Prices are getting higher and ___ (high).",
+"a": [
+"higher"
+]
+},
+{
+"t": "gap",
+"q": "The ___ (soon) you start, the sooner you finish.",
+"a": [
+"sooner"
+]
+}
+]
+},
+{
+"id": "s",
+"type": "speaking",
+"title": "Speaking: photos, discussion and opinions",
+"ex": []
+},
+{
+"id": "c",
+"type": "check",
+"title": "Unit check",
+"ex": [
+{
+"t": "mc",
+"q": "Which word or phrase means: “a list that shows who or what is best, second best and so on”?",
+"o": [
+"survey",
+"ranking",
+"grooming"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “the number of points someone or something gets”?",
+"o": [
+"peel off",
+"domesticated",
+"score"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “the quality of being friendly, helpful and caring”?",
+"o": [
+"bond",
+"kindness",
+"grooming"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “expecting bad things to happen”?",
+"o": [
+"score",
+"reusable",
+"pessimistic"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “living with people and controlled by them, like pets and farm animals”?",
+"o": [
+"surface",
+"bond",
+"domesticated"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to pretend to have a feeling or a problem”?",
+"o": [
+"feign",
+"wag",
+"kindness"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “strong feelings of worry, sadness or pain”?",
+"o": [
+"permanent",
+"evaporate",
+"distress"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to move a tail from side to side”?",
+"o": [
+"wag",
+"feign",
+"generous"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a substance used for sticking things together”?",
+"o": [
+"grooming",
+"survey",
+"adhesive"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a strong connection between two things”?",
+"o": [
+"bond",
+"agony",
+"generous"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “that can be used more than once”?",
+"o": [
+"reusable",
+"distress",
+"permanent"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to remove a thin layer from a surface”?",
+"o": [
+"distress",
+"permanent",
+"peel off"
+],
+"a": 2
+}
+]
+}
+]
+},
+{
+"id": "u6",
+"title": "Rules",
+"topic": "Lessons 6.1–6.3",
+"talk": [
+"Photo talk · Imagine a photo of a row of grey metal lockers in a school corridor. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a large lecture hall full of students listening to a speaker. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · Which new rule would help students most? Talk about: no phones during lunch, everyone has to do a sport, no homework at weekends, students must read for 20 minutes a day, lessons start at 10 a.m., everyone has to learn to cook.",
+"Do you agree that “children should be seen and not heard”? Why or why not?",
+"Have you ever been given a label in your family or class?",
+"Photo talk · Imagine a photo of a grandfather and his grandson playing chess at a wooden table. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a grandfather smiling as he helps his grandson with homework at a table. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · Which rule would make family dinners better? Talk about: no phones at the table, everyone helps to cook, children are allowed to choose the topic, no TV during meals, everyone shares one good thing from the day, nobody can leave before everyone finishes.",
+"Discuss and decide · What is the most important rule for the trip? Talk about: everyone must bring sunscreen, lunch in the shade, hats for everyone, no swimming between 12 and 2, water bottles for all, a teacher checks everyone every hour.",
+"Photo talk · Imagine a photo of rows of blue and white striped umbrellas on a beach next to a blue sea. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a skier getting ready on a snowy mountain under a bright blue sky. Describe it for one minute: who, where, what is happening, how they feel.",
+"Why do you think many people forget sunscreen in winter?",
+"Should schools teach sun safety? How?"
+],
+"lessons": [
+{
+"id": "6.1v",
+"type": "vocab",
+"title": "6.1 Key words",
+"words": [
+{
+"w": "ban",
+"p": "noun",
+"d": "an official rule that says something is not allowed",
+"e": "There is a ban on cycling in the park.",
+"ru": "запрет"
+},
+{
+"w": "device",
+"p": "noun",
+"d": "a machine or tool, for example a phone or tablet",
+"e": "Please switch off all devices.",
+"ru": "устройство"
+},
+{
+"w": "locker",
+"p": "noun",
+"d": "a small cupboard with a lock where you keep your things",
+"e": "I left my books in my locker.",
+"ru": "шкафчик"
+},
+{
+"w": "concentrate",
+"p": "verb",
+"d": "to give all your attention to something",
+"e": "I can’t concentrate with music on.",
+"ru": "сосредоточиться"
+},
+{
+"w": "distraction",
+"p": "noun",
+"d": "something that takes your attention away",
+"e": "Noise from the street is a big distraction.",
+"ru": "отвлекающий фактор"
+},
+{
+"w": "exception",
+"p": "noun",
+"d": "something that is not included in a rule",
+"e": "Everyone must wear a uniform, with no exceptions.",
+"ru": "исключение"
+},
+{
+"w": "survey",
+"p": "verb",
+"d": "to ask many people questions to find out what they think",
+"e": "The researchers surveyed 300 schools.",
+"ru": "опрашивать"
+},
+{
+"w": "atmosphere",
+"p": "noun",
+"d": "the feeling in a place",
+"e": "Our class has a friendly atmosphere.",
+"ru": "атмосфера"
+}
+]
+},
+{
+"id": "6.1r",
+"type": "reading",
+"title": "6.1 Reading: Phone at home or in the locker",
+"text": "Since 1 January 2024, students in the Netherlands have not been allowed to use mobile phones and other electronic devices in their classrooms. The national agreement is easy to remember. In Dutch, its slogan rhymes, and in English it means “Phone at home or in the locker”.\n\nEach school decides how to follow the rule. Close to two-thirds of secondary schools ask students to leave their phones at home or put them in a locker, and in about one in five, phones are collected at the start of each lesson. There are some exceptions: for example, students who need a device for medical support, such as a hearing aid connected to a phone, may use it.\n\nIn 2025, the government asked researchers from the Kohnstamm Instituut and Oberon to find out what had changed. They surveyed 317 secondary schools and 313 primary schools, and they also held group discussions with teachers, students and parents.\n\nIn secondary schools, the results were clearly positive. 75% of the schools said that students could concentrate better, 59% said that the social atmosphere had improved, and 28% said that exam results were better. Before the agreement, 62% of schools saw phones as a problem; afterwards, only 29% did. One researcher explained that students can no longer secretly take photos of each other in class and share them online.\n\nIn primary schools, the effect was very small, because most children only start bringing phones to school in their last years there. Not everyone liked the rule at first, but the research suggests that, for older students, fewer distractions mean more attention to the lesson.\n\nWritten by IF Academy from a Reuters report (Dawn, 5 July 2025) and the 2025 monitoring report by the Kohnstamm Instituut and Oberon for the Dutch Ministry of Education.",
+"ex": [
+{
+"t": "tf",
+"q": "In the Netherlands, phones are not allowed in most classrooms.",
+"a": true,
+"why": "Fact: since January 2024"
+},
+{
+"t": "tf",
+"q": "Most secondary schools said students concentrated better.",
+"a": true,
+"why": "Fact: 75%"
+},
+{
+"t": "tf",
+"q": "The rule changed almost nothing in secondary schools.",
+"a": false,
+"why": "Myth: concentration and the atmosphere improved"
+},
+{
+"t": "tf",
+"q": "No exceptions are allowed.",
+"a": false,
+"why": "Myth: for example, devices for medical support"
+},
+{
+"t": "mc",
+"q": "When did the national agreement start?",
+"o": [
+"September 2023",
+"1 January 2024",
+"July 2025",
+"1 January 2025"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What do close to two-thirds of secondary schools ask students to do?",
+"o": [
+"give their phones to the teacher",
+"leave phones at home or in a locker",
+"switch phones to silent",
+"buy a special phone"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Who can use a device in class?",
+"o": [
+"anyone who asks politely",
+"students who need it for medical support",
+"only teachers",
+"students with good marks"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How many schools saw phones as a problem after the agreement?",
+"o": [
+"62%",
+"59%",
+"29%",
+"75%"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Why was the effect small in primary schools?",
+"o": [
+"Teachers didn’t follow the rule.",
+"Most children only bring phones in their last years there.",
+"Primary schools were not surveyed.",
+"Children use tablets instead."
+],
+"a": 1
+}
+]
+},
+{
+"id": "6.1g",
+"type": "grammar",
+"title": "6.1 Grammar: Rules and obligations",
+"rule": "<p><b>must / have to:</b> You must put your phone in the locker., Students have to wear a uniform. — <i>it is necessary (must: often the speaker’s rule)</i></p><p><b>mustn’t:</b> You mustn’t use your phone in class., We mustn’t be late. — <i>it is not allowed: don’t do it!</i></p><p><b>don’t have to:</b> You don’t have to bring a laptop., She doesn’t have to wear a tie. — <i>it is not necessary, but you can if you want</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "You ___ run in the corridors; it’s dangerous.",
+"a": [
+"mustn’t",
+"must not"
+]
+},
+{
+"t": "gap",
+"q": "It’s a free concert, so we ___ buy tickets.",
+"a": [
+"don’t have to",
+"do not have to"
+]
+},
+{
+"t": "gap",
+"q": "In my school, everyone ___ wear a uniform.",
+"a": [
+"has to",
+"must"
+]
+},
+{
+"t": "gap",
+"q": "You ___ forget your passport at the airport!",
+"a": [
+"mustn’t",
+"must not"
+]
+},
+{
+"t": "gap",
+"q": "Tomorrow is Saturday, so I ___ get up early.",
+"a": [
+"don’t have to",
+"do not have to"
+]
+},
+{
+"t": "gap",
+"q": "Drivers ___ stop at a red light.",
+"a": [
+"have to",
+"must"
+]
+},
+{
+"t": "gap",
+"q": "My sister ___ cook tonight because we’re going out.",
+"a": [
+"doesn’t have to",
+"does not have to"
+]
+},
+{
+"t": "gap",
+"q": "You ___ touch that wire. It’s very hot!",
+"a": [
+"mustn’t",
+"must not"
+]
+}
+]
+},
+{
+"id": "6.2v",
+"type": "vocab",
+"title": "6.2 Key words",
+"words": [
+{
+"w": "open up",
+"p": "phrasal verb",
+"d": "to talk more easily than usual, especially about worries",
+"e": "After a while, he started to open up about his problems.",
+"ru": "открыться, разговориться"
+},
+{
+"w": "gossip",
+"p": "noun",
+"d": "talk about other people’s private lives",
+"e": "Don’t believe all the gossip you hear.",
+"ru": "сплетни"
+},
+{
+"w": "argument",
+"p": "noun",
+"d": "an angry conversation between people who disagree",
+"e": "My brothers had an argument about the TV.",
+"ru": "ссора, спор"
+},
+{
+"w": "label",
+"p": "noun",
+"d": "a word or phrase used to describe someone, often unfairly",
+"e": "He hates the label “the quiet one”.",
+"ru": "ярлык"
+},
+{
+"w": "take something with a pinch of salt",
+"p": "idiom",
+"d": "not to believe completely what you are told",
+"e": "Take his stories with a pinch of salt.",
+"ru": "относиться скептически"
+},
+{
+"w": "awkward",
+"p": "adjective",
+"d": "difficult and making people feel uncomfortable",
+"e": "There was an awkward silence.",
+"ru": "неловкий"
+},
+{
+"w": "a mixed bag",
+"p": "idiom",
+"d": "something with both good and bad parts",
+"e": "The reviews were a mixed bag.",
+"ru": "смесь хорошего и плохого"
+},
+{
+"w": "culture shock",
+"p": "noun",
+"d": "a feeling of confusion in a new and different place",
+"e": "I had culture shock when I moved abroad.",
+"ru": "культурный шок"
+}
+]
+},
+{
+"id": "6.2l",
+"type": "podcast",
+"title": "6.2 Podcast: Talking at the table",
+"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2024/ep-240502",
+"series": "6 Minute English",
+"intro": "BBC Learning English · 6 Minute English · 2 May 2024 · 6 min. Listen once for the main idea, then again for the questions.",
+"ex": [
+{
+"t": "tf",
+"q": "“Children should be seen and not heard” is a modern saying.",
+"a": false,
+"why": "False: it is old-fashioned"
+},
+{
+"t": "tf",
+"q": "Ambreia’s children did not grow up with a separate adults’ table and kids’ table.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "Some relatives found the children’s questions a culture shock.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "Philippa says we should always play the role our family gives us.",
+"a": false,
+"why": "False: be yourself as much as possible"
+},
+{
+"t": "mc",
+"q": "How long did it take them?",
+"o": [
+"25 seconds",
+"1 minute 5 seconds",
+"2 minutes 5 seconds"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What is often true about the dinner table, according to Beth?",
+"o": [
+"It is the only time the whole family is together.",
+"It is where families watch TV.",
+"It is the quietest place in the house."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What is Philippa Perry’s job?",
+"o": [
+"a chef",
+"a psychotherapist and author",
+"a teacher"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What does Philippa say people do in groups?",
+"o": [
+"They take on roles, like “the funny one”.",
+"They always argue.",
+"They never listen."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What is her advice about family labels?",
+"o": [
+"Believe them completely.",
+"Take them with a pinch of salt and be yourself.",
+"Give everyone a new label."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What do Ambreia Meadows-Fernandez’s children do at the table?",
+"o": [
+"They eat in silence.",
+"They ask awkward questions.",
+"They sit at a separate kids’ table."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How do older relatives react, according to Ambreia?",
+"o": [
+"always badly",
+"a mixed bag, but mostly positive",
+"They never notice."
+],
+"a": 1
+}
+]
+},
+{
+"id": "6.2g",
+"type": "grammar",
+"title": "6.2 Grammar: Permission: can, be allowed to, let and make",
+"rule": "<p><b>can / can’t:</b> You can leave the table when you finish., We couldn’t talk at dinner. — <i>permission now (can) and in the past (could)</i></p><p><b>be allowed to:</b> Are children allowed to ask questions?, I wasn’t allowed to watch TV. — <i>rules made by someone else</i></p><p><b>let / make + person + verb:</b> My parents let me choose the music., My dad made us wash the dishes. — <i>let = allow; make = force (no “to”)</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "When I was little, I wasn’t ___ to stay up after nine.",
+"a": [
+"allowed"
+]
+},
+{
+"t": "gap",
+"q": "My grandmother ___ us eat dessert before dinner. She was so kind!",
+"a": [
+"let",
+"lets"
+]
+},
+{
+"t": "gap",
+"q": "Our teacher ___ us rewrite the essay because it was too short.",
+"a": [
+"made",
+"makes"
+]
+},
+{
+"t": "gap",
+"q": "___ I sit here, please?",
+"a": [
+"Can",
+"May",
+"Could"
+]
+},
+{
+"t": "gap",
+"q": "Are you allowed ___ use your phone at dinner?",
+"a": [
+"to"
+]
+},
+{
+"t": "gap",
+"q": "My parents don’t ___ me go to concerts alone.",
+"a": [
+"let"
+]
+},
+{
+"t": "gap",
+"q": "As a child, I ___ go to the park on my own. It was too far.",
+"a": [
+"couldn’t",
+"could not"
+]
+},
+{
+"t": "gap",
+"q": "The coach ___ us run ten laps. We were exhausted!",
+"a": [
+"made"
+]
+}
+]
+},
+{
+"id": "6.3v",
+"type": "vocab",
+"title": "6.3 Key words",
+"words": [
+{
+"w": "ray",
+"p": "noun",
+"d": "a narrow line of light or energy",
+"e": "The sun’s rays were very strong.",
+"ru": "луч"
+},
+{
+"w": "sunburn",
+"p": "noun",
+"d": "red, painful skin from too much sun",
+"e": "I got sunburn on my nose.",
+"ru": "солнечный ожог"
+},
+{
+"w": "tan",
+"p": "noun",
+"d": "brown skin colour from being in the sun",
+"e": "She came back from holiday with a tan.",
+"ru": "загар"
+},
+{
+"w": "protect",
+"p": "verb",
+"d": "to keep someone or something safe from harm",
+"e": "A hat protects your face.",
+"ru": "защищать"
+},
+{
+"w": "reflect",
+"p": "verb",
+"d": "to send back light or heat from a surface",
+"e": "Snow reflects sunlight.",
+"ru": "отражать"
+},
+{
+"w": "shade",
+"p": "noun",
+"d": "an area that is out of the sun",
+"e": "Let’s sit in the shade of that tree.",
+"ru": "тень"
+},
+{
+"w": "apply",
+"p": "verb",
+"d": "to put cream or liquid on your skin",
+"e": "Apply the cream twice a day.",
+"ru": "наносить"
+},
+{
+"w": "reapply",
+"p": "verb",
+"d": "to put something on again",
+"e": "Reapply sunscreen after swimming.",
+"ru": "наносить повторно"
+}
+]
+},
+{
+"id": "6.3w",
+"type": "video",
+"title": "6.3 Video: Why do we have to wear sunscreen?",
+"yt": "ZSJITdsTze0",
+"intro": "TED-Ed · Kevin P. Boyd · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ex": [
+{
+"t": "tf",
+"q": "If you don’t get sunburn, you don’t need sunscreen.",
+"a": false,
+"why": "Myth: UVA can still damage skin"
+},
+{
+"t": "tf",
+"q": "Car windows block all the sun’s rays.",
+"a": false,
+"why": "Myth: they block UVB but not UVA"
+},
+{
+"t": "tf",
+"q": "Snow and water can make the sun’s rays stronger.",
+"a": true,
+"why": "Fact: they reflect them"
+},
+{
+"t": "tf",
+"q": "You should put sunscreen on again every two to three hours.",
+"a": true,
+"why": "Fact"
+},
+{
+"t": "mc",
+"q": "Which rays cause sunburn?",
+"o": [
+"UVA",
+"UVB",
+"both equally"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How do physical blockers like zinc oxide work?",
+"o": [
+"They reflect the rays like a barrier.",
+"They make skin darker.",
+"They cool the skin."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What does SPF measure?",
+"o": [
+"how well sunscreen protects against UVB",
+"how long it lasts in the bottle",
+"how waterproof it is"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What does the video show about the truck driver?",
+"o": [
+"His left side looked older because of sun through the window.",
+"He never used sunscreen.",
+"He worked only at night."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "When should you avoid the sun, if you can?",
+"o": [
+"between 6 a.m. and 9 a.m.",
+"between 10 a.m. and 4 p.m.",
+"after 6 p.m."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Why do sprays need several coats?",
+"o": [
+"They smell bad.",
+"Like spray paint, one coat doesn’t cover everything.",
+"They are cheaper."
+],
+"a": 1
+}
+]
+},
+{
+"id": "6.3g",
+"type": "grammar",
+"title": "6.3 Grammar: Giving advice",
+"rule": "<p><b>should / shouldn’t:</b> You should wear a hat., You shouldn’t stay in the sun at midday. — <i>the most common way to give advice</i></p><p><b>ought to:</b> You ought to reapply your sunscreen., We ought to leave now. — <i>like should, a little more formal</i></p><p><b>had better (’d better):</b> You’d better put on sunscreen, or you’ll get burned., We’d better not be late. — <i>strong advice, often with a warning</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "It’s really sunny. You ___ wear sunglasses.",
+"a": [
+"should",
+"’d better"
+]
+},
+{
+"t": "gap",
+"q": "You ___ to drink more water when it’s hot.",
+"a": [
+"ought"
+]
+},
+{
+"t": "gap",
+"q": "You ___ swim right after eating a big meal.",
+"a": [
+"shouldn’t",
+"should not"
+]
+},
+{
+"t": "gap",
+"q": "The shop closes in five minutes. We ___ hurry!",
+"a": [
+"’d better",
+"had better",
+"should"
+]
+},
+{
+"t": "gap",
+"q": "Children ___ play outside at midday without a hat.",
+"a": [
+"shouldn’t",
+"should not"
+]
+},
+{
+"t": "gap",
+"q": "You ___ not forget your passport, or you’ll miss the flight.",
+"a": [
+"’d better",
+"had better"
+]
+},
+{
+"t": "gap",
+"q": "I think you ___ see a doctor about that cough.",
+"a": [
+"should",
+"ought to"
+]
+},
+{
+"t": "gap",
+"q": "We ___ to tell the teacher about the problem.",
+"a": [
+"ought"
+]
+}
+]
+},
+{
+"id": "s",
+"type": "speaking",
+"title": "Speaking: photos, discussion and opinions",
+"ex": []
+},
+{
+"id": "c",
+"type": "check",
+"title": "Unit check",
+"ex": [
+{
+"t": "mc",
+"q": "Which word or phrase means: “an official rule that says something is not allowed”?",
+"o": [
+"ban",
+"sunburn",
+"argument"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a small cupboard with a lock where you keep your things”?",
+"o": [
+"ban",
+"locker",
+"reapply"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “something that takes your attention away”?",
+"o": [
+"concentrate",
+"gossip",
+"distraction"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to ask many people questions to find out what they think”?",
+"o": [
+"survey",
+"protect",
+"device"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to talk more easily than usual, especially about worries”?",
+"o": [
+"open up",
+"take something with a pinch of salt",
+"distraction"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “an angry conversation between people who disagree”?",
+"o": [
+"atmosphere",
+"distraction",
+"argument"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “not to believe completely what you are told”?",
+"o": [
+"take something with a pinch of salt",
+"sunburn",
+"argument"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “something with both good and bad parts”?",
+"o": [
+"a mixed bag",
+"reapply",
+"gossip"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a narrow line of light or energy”?",
+"o": [
+"reflect",
+"ray",
+"awkward"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “brown skin colour from being in the sun”?",
+"o": [
+"tan",
+"awkward",
+"protect"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to send back light or heat from a surface”?",
+"o": [
+"a mixed bag",
+"reflect",
+"concentrate"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to put cream or liquid on your skin”?",
+"o": [
+"a mixed bag",
+"take something with a pinch of salt",
+"apply"
+],
+"a": 2
+}
+]
+}
+]
+},
+{
+"id": "u7",
+"title": "What if…?",
+"topic": "Lessons 7.1–7.3",
+"talk": [
+"Photo talk · Imagine a photo of a white bowl full of marshmallows. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a young girl looking out of a car window, deep in thought. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · What would help students most? Talk about: a savings club, a long-term class project, learning a musical instrument, growing vegetables, a phone-free hour every day, setting goals for the year.",
+"If you had one free night this week, what microadventure would you try?",
+"Would you sleep outside alone? Why or why not?",
+"Photo talk · Imagine a photo of the Milky Way and thousands of stars above dark mountains. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a calm river with trees and morning mist. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · Which microadventure would be the best? Talk about: watching the sunrise from a hill, a night walk with torches, a picnic by a river, cycling to the next town, cooking on a campfire, exploring an old part of town.",
+"Discuss and decide · What would help your friend sleep better? Talk about: no phone after 10 p.m., going to bed at the same time, more exercise, a cooler bedroom, reading a book in bed, no studying in bed.",
+"Photo talk · Imagine a photo of a black-and-white photo of a child sleeping peacefully in bed. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of an unmade bed in a dark, quiet bedroom early in the morning. Describe it for one minute: who, where, what is happening, how they feel.",
+"Why do you think so many teenagers don’t get enough sleep?",
+"Should schools start later? Why or why not?"
+],
+"lessons": [
+{
+"id": "7.1v",
+"type": "vocab",
+"title": "7.1 Key words",
+"words": [
+{
+"w": "resist",
+"p": "verb",
+"d": "to stop yourself from doing something you want to do",
+"e": "I couldn’t resist the chocolate cake.",
+"ru": "устоять, сдержаться"
+},
+{
+"w": "temptation",
+"p": "noun",
+"d": "a strong wish to do something you shouldn’t",
+"e": "Shops put sweets near the till as a temptation.",
+"ru": "соблазн"
+},
+{
+"w": "self-control",
+"p": "noun",
+"d": "the ability to control your feelings and actions",
+"e": "It takes self-control to study when friends are going out.",
+"ru": "самоконтроль"
+},
+{
+"w": "reward",
+"p": "noun",
+"d": "something good you get for doing something",
+"e": "As a reward for good work, we finished early.",
+"ru": "награда"
+},
+{
+"w": "predict",
+"p": "verb",
+"d": "to say what will happen in the future",
+"e": "Can a test predict who will succeed?",
+"ru": "предсказывать"
+},
+{
+"w": "background",
+"p": "noun",
+"d": "a person’s family, education and experience",
+"e": "Students from every background are welcome.",
+"ru": "происхождение, среда"
+},
+{
+"w": "repeat",
+"p": "verb",
+"d": "to do something again",
+"e": "Scientists repeat experiments to check the results.",
+"ru": "повторять"
+},
+{
+"w": "link",
+"p": "noun",
+"d": "a connection between two things",
+"e": "Is there a link between sleep and memory?",
+"ru": "связь"
+}
+]
+},
+{
+"id": "7.1r",
+"type": "reading",
+"title": "7.1 Reading: One now or two later?",
+"text": "Imagine you are four years old. You are sitting alone at a table, and in front of you there is one marshmallow. An adult tells you: “If you wait until I come back, you’ll get two. If you eat it now, you’ll only have one.” What do you do?\n\nIn the 1960s, the psychologist Walter Mischel used this simple test to study self-control in young children. Later, he and his colleagues met some of the same children again when they were teenagers. They found that the children who had waited for the second marshmallow often did better at school. The “marshmallow test” became one of the most famous experiments in psychology.\n\nHowever, the follow-up study included only about 50 children. So in 2018, Tyler Watts from New York University and Greg Duncan and Haonan Quan from the University of California, Irvine, decided to test the idea again with a much bigger and more varied group. They used data on more than 900 children. In their version, a child received twice as many sweets if they waited seven minutes. On average, the children waited a little less than four minutes.\n\nThe researchers found that children who waited longer did slightly better at maths and reading as teenagers. But the link was small, and it almost disappeared when they took into account the children’s family background and early environment. Waiting also did not predict how the children behaved later.\n\nThe researchers concluded that if a programme only teaches young children to wait, it will probably not change their future very much. Self-control matters, but unless we also look at children’s homes, schools and wider abilities, we will not get the full picture.\n\nWritten by IF Academy from the Association for Psychological Science report on Tyler W. Watts, Greg J. Duncan and Haonan Quan, “Revisiting the Marshmallow Test” (Psychological Science, 2018), with Education Week and New York University reporting.",
+"ex": [
+{
+"t": "tf",
+"q": "In the original test, children who waited got two treats.",
+"a": true,
+"why": "Fact"
+},
+{
+"t": "tf",
+"q": "The original study had thousands of children.",
+"a": false,
+"why": "Myth: about 50"
+},
+{
+"t": "tf",
+"q": "The new study found that waiting longer was all that mattered for success.",
+"a": false,
+"why": "Myth: the link was small"
+},
+{
+"t": "tf",
+"q": "Family background helped to explain the results.",
+"a": true,
+"why": "Fact"
+},
+{
+"t": "mc",
+"q": "What did Mischel want to study?",
+"o": [
+"children’s favourite sweets",
+"self-control in young children",
+"how fast children eat",
+"children’s memory"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What did the first follow-up study find?",
+"o": [
+"Children who waited often did better at school.",
+"Nobody waited.",
+"Waiting made children unhappy.",
+"Girls waited longer than boys."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Why did Watts and his colleagues repeat the test?",
+"o": [
+"The first group was small.",
+"Mischel asked them to.",
+"Marshmallows had changed.",
+"The first test was in another country."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "How long did children have to wait in the new version?",
+"o": [
+"two minutes",
+"four minutes",
+"seven minutes",
+"twenty minutes"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What happened when the researchers looked at family background?",
+"o": [
+"The link became stronger.",
+"The link almost disappeared.",
+"Nothing changed.",
+"They stopped the study."
+],
+"a": 1
+}
+]
+},
+{
+"id": "7.1g",
+"type": "grammar",
+"title": "7.1 Grammar: Zero and first conditional",
+"rule": "<p><b>zero: if + present, present:</b> If you heat ice, it melts., If I drink coffee late, I don’t sleep. — <i>always true, general facts</i></p><p><b>first: if + present, will:</b> If you wait, you’ll get two., If it rains, we won’t go. — <i>a real possibility in the future</i></p><p><b>unless / as long as:</b> Unless you hurry, you’ll miss the bus., You can go as long as you’re back by ten. — <i>unless = if … not; as long as = only if</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "If you mix blue and yellow, you ___ (get) green.",
+"a": [
+"get"
+]
+},
+{
+"t": "gap",
+"q": "If you ___ (wait) ten minutes, I’ll give you a lift.",
+"a": [
+"wait"
+]
+},
+{
+"t": "gap",
+"q": "We’ll go to the beach tomorrow unless it ___ (rain).",
+"a": [
+"rains"
+]
+},
+{
+"t": "gap",
+"q": "If she studies hard, she ___ (pass) the exam.",
+"a": [
+"will pass",
+"’ll pass"
+]
+},
+{
+"t": "gap",
+"q": "You can borrow my bike as long as you ___ (bring) it back today.",
+"a": [
+"bring"
+]
+},
+{
+"t": "gap",
+"q": "If I don’t have breakfast, I ___ (feel) tired all morning.",
+"a": [
+"feel"
+]
+},
+{
+"t": "gap",
+"q": "Unless you ___ (leave) now, you’ll be late.",
+"a": [
+"leave"
+]
+},
+{
+"t": "gap",
+"q": "If they don’t hurry, they ___ (miss) the train.",
+"a": [
+"will miss",
+"’ll miss"
+]
+}
+]
+},
+{
+"id": "7.2v",
+"type": "vocab",
+"title": "7.2 Key words",
+"words": [
+{
+"w": "wanderlust",
+"p": "noun",
+"d": "a strong wish to travel",
+"e": "Her wanderlust took her to 30 countries.",
+"ru": "страсть к путешествиям"
+},
+{
+"w": "a sense of adventure",
+"p": "phrase",
+"d": "a feeling that you want to do new and exciting things",
+"e": "You need a sense of adventure to try new food.",
+"ru": "дух приключений"
+},
+{
+"w": "expedition",
+"p": "noun",
+"d": "a long, organised journey for a special purpose",
+"e": "They went on an expedition to the South Pole.",
+"ru": "экспедиция"
+},
+{
+"w": "hunch",
+"p": "noun",
+"d": "an idea based on a feeling, not on proof",
+"e": "I had a hunch that he was lying.",
+"ru": "предчувствие, догадка"
+},
+{
+"w": "camp out",
+"p": "phrasal verb",
+"d": "to sleep outside, usually in a tent",
+"e": "We camped out by the lake.",
+"ru": "ночевать на природе"
+},
+{
+"w": "charm",
+"p": "noun",
+"d": "the part of something that makes it pleasant or attractive",
+"e": "The old town has a lot of charm.",
+"ru": "очарование, прелесть"
+},
+{
+"w": "coin",
+"p": "verb",
+"d": "to invent a new word or phrase",
+"e": "Who coined the word “selfie”?",
+"ru": "придумать (слово)"
+},
+{
+"w": "on your doorstep",
+"p": "idiom",
+"d": "very near to where you live",
+"e": "We have a beautiful forest on our doorstep.",
+"ru": "совсем рядом"
+}
+]
+},
+{
+"id": "7.2l",
+"type": "podcast",
+"title": "7.2 Podcast: Microadventures!",
+"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english/ep-180322",
+"series": "6 Minute English",
+"intro": "BBC Learning English · 6 Minute English · 22 Mar 2018 · 6 min. Listen once for the main idea, then again for the questions.",
+"ex": [
+{
+"t": "tf",
+"q": "Alastair still gets nervous at night.",
+"a": true,
+"why": "True: he imagines ghosts"
+},
+{
+"t": "tf",
+"q": "He thinks being nervous ruins the adventure.",
+"a": false,
+"why": "False: it is part of the charm"
+},
+{
+"t": "tf",
+"q": "Neil likes holidays with lots of surprises.",
+"a": false,
+"why": "False: he likes them planned"
+},
+{
+"t": "tf",
+"q": "The distance around the Earth is about 40,000 km.",
+"a": true,
+"why": "True: 40,075 km"
+},
+{
+"t": "mc",
+"q": "About how far is it around the Earth at the equator?",
+"o": [
+"30,000 km",
+"40,000 km",
+"50,000 km"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Who is Alastair Humphreys?",
+"o": [
+"an adventurer",
+"a teacher",
+"a pilot"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What “boring” adventure did he choose to test his idea?",
+"o": [
+"walking round a motorway near London",
+"swimming across a lake",
+"cycling to Paris"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "When did he do it?",
+"o": [
+"in summer",
+"in January, in the snow",
+"in spring"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How long did he spend cycling around the world?",
+"o": [
+"one year",
+"four years",
+"ten years"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What does he say people rarely do?",
+"o": [
+"go to work",
+"spend time outdoors at night",
+"travel by bus"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How does his ideal short trip end?",
+"o": [
+"with a big breakfast in a hotel",
+"with a swim in a river and a bus back to work at 9",
+"with a flight home"
+],
+"a": 1
+}
+]
+},
+{
+"id": "7.2g",
+"type": "grammar",
+"title": "7.2 Grammar: The second conditional",
+"rule": "<p><b>if + past simple, would + verb:</b> If I had a free night, I’d sleep on a hill., If she lived by the sea, she would swim every day. — <i>imaginary situation and result</i></p><p><b>questions:</b> What would you do if you had a week off?, Where would you go if you could go anywhere? — <i>would + subject + verb</i></p><p><b>If I were you…:</b> If I were you, I’d take a warm sleeping bag., If it were warmer, we’d camp out. — <i>giving advice; were for all persons</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "If I ___ (have) more time, I’d learn to climb.",
+"a": [
+"had"
+]
+},
+{
+"t": "gap",
+"q": "If we lived in the mountains, we ___ (go) skiing every weekend.",
+"a": [
+"would go",
+"’d go"
+]
+},
+{
+"t": "gap",
+"q": "What ___ you do if you found a wallet in the street?",
+"a": [
+"would"
+]
+},
+{
+"t": "gap",
+"q": "If I ___ (be) you, I’d take a map.",
+"a": [
+"were"
+]
+},
+{
+"t": "gap",
+"q": "She would travel more if she ___ (not be) so busy.",
+"a": [
+"weren’t",
+"wasn’t",
+"were not",
+"was not"
+]
+},
+{
+"t": "gap",
+"q": "If it ___ (stop) raining, we could go for a walk.",
+"a": [
+"stopped"
+]
+},
+{
+"t": "gap",
+"q": "I ___ (not sleep) outside if it were really cold.",
+"a": [
+"wouldn’t sleep",
+"would not sleep"
+]
+},
+{
+"t": "gap",
+"q": "If they ___ (know) the way, they wouldn’t need a guide.",
+"a": [
+"knew"
+]
+}
+]
+},
+{
+"id": "7.3v",
+"type": "vocab",
+"title": "7.3 Key words",
+"words": [
+{
+"w": "deprived",
+"p": "adjective",
+"d": "without something you need",
+"e": "Sleep-deprived drivers are dangerous.",
+"ru": "лишённый"
+},
+{
+"w": "awake",
+"p": "adjective",
+"d": "not sleeping",
+"e": "I was awake until two in the morning.",
+"ru": "бодрствующий"
+},
+{
+"w": "focus",
+"p": "verb",
+"d": "to see clearly or to give attention to something",
+"e": "My eyes couldn’t focus on the screen.",
+"ru": "фокусироваться"
+},
+{
+"w": "moody",
+"p": "adjective",
+"d": "often changing mood, especially becoming unhappy or angry",
+"e": "He gets moody when he’s hungry.",
+"ru": "капризный, раздражительный"
+},
+{
+"w": "hallucination",
+"p": "noun",
+"d": "seeing or hearing something that isn’t really there",
+"e": "Extreme tiredness can cause hallucinations.",
+"ru": "галлюцинация"
+},
+{
+"w": "restore",
+"p": "verb",
+"d": "to bring back to a good condition",
+"e": "Sleep helps restore the body.",
+"ru": "восстанавливать"
+},
+{
+"w": "waste",
+"p": "noun",
+"d": "material that is not needed and should be removed",
+"e": "The body has ways to remove waste.",
+"ru": "отходы"
+},
+{
+"w": "essential",
+"p": "adjective",
+"d": "completely necessary",
+"e": "Water is essential for life.",
+"ru": "необходимый"
+}
+]
+},
+{
+"id": "7.3w",
+"type": "video",
+"title": "7.3 Video: What would happen if you didn’t sleep?",
+"yt": "dqONk48l5vY",
+"intro": "TED-Ed · Claudia Aguirre · YouTube · 4 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ex": [
+{
+"t": "tf",
+"q": "A student once stayed awake for 11 days.",
+"a": true,
+"why": "True: 264 hours in 1965"
+},
+{
+"t": "tf",
+"q": "Teenagers need less sleep than adults.",
+"a": false,
+"why": "False: about 10 hours, adults 7 to 8"
+},
+{
+"t": "tf",
+"q": "The brain cleans itself mainly while we sleep.",
+"a": true,
+"why": "True: the glymphatic system"
+},
+{
+"t": "tf",
+"q": "Two thirds of US teenagers are regularly sleep-deprived.",
+"a": true,
+"why": "True: an estimated 66%"
+},
+{
+"t": "mc",
+"q": "How old was Randy Gardner in 1965?",
+"o": [
+"15",
+"17",
+"21"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What happened to Randy by the second day?",
+"o": [
+"His eyes stopped focusing.",
+"He fell asleep.",
+"He felt stronger."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "How did he feel by the third day?",
+"o": [
+"calm and relaxed",
+"moody and uncoordinated",
+"very hungry"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How much sleep do adults need, according to the video?",
+"o": [
+"5 to 6 hours",
+"7 to 8 hours",
+"10 to 11 hours"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which chemicals build up and help us feel sleepy?",
+"o": [
+"adenosine and melatonin",
+"sugar and salt",
+"vitamin C and iron"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What does the glymphatic system do?",
+"o": [
+"It clears waste from the brain.",
+"It controls our dreams.",
+"It wakes us up."
+],
+"a": 0
+}
+]
+},
+{
+"id": "7.3g",
+"type": "grammar",
+"title": "7.3 Grammar: First or second conditional?",
+"rule": "<p><b>first: real and likely:</b> If I go to bed early, I’ll feel better tomorrow., If you don’t sleep, you won’t concentrate. — <i>if + present, will</i></p><p><b>second: imaginary or unlikely:</b> If I didn’t need sleep, I’d read all night., If people never slept, they would get ill. — <i>if + past, would</i></p><p><b>compare:</b> If I have time, I’ll call you. (maybe), If I had time, I’d call you. (but I don’t) — <i>the speaker decides how real it is</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "If you go to bed now, you ___ (feel) better in the morning.",
+"a": [
+"will feel",
+"’ll feel"
+]
+},
+{
+"t": "gap",
+"q": "If humans didn’t need sleep, we ___ (have) eight extra hours every day.",
+"a": [
+"would have",
+"’d have"
+]
+},
+{
+"t": "gap",
+"q": "If I ___ (finish) my homework early tonight, I’ll watch a film.",
+"a": [
+"finish"
+]
+},
+{
+"t": "gap",
+"q": "If I ___ (be) a cat, I would sleep 15 hours a day.",
+"a": [
+"were",
+"was"
+]
+},
+{
+"t": "gap",
+"q": "You won’t sleep well if you ___ (drink) coffee at night.",
+"a": [
+"drink"
+]
+},
+{
+"t": "gap",
+"q": "If I lived next to my school, I ___ (get up) much later.",
+"a": [
+"would get up",
+"’d get up"
+]
+},
+{
+"t": "gap",
+"q": "If the noise ___ (stop), I’ll be able to sleep.",
+"a": [
+"stops"
+]
+},
+{
+"t": "gap",
+"q": "What would you do if you ___ (can) stay awake for a week?",
+"a": [
+"could"
+]
+}
+]
+},
+{
+"id": "s",
+"type": "speaking",
+"title": "Speaking: photos, discussion and opinions",
+"ex": []
+},
+{
+"id": "c",
+"type": "check",
+"title": "Unit check",
+"ex": [
+{
+"t": "mc",
+"q": "Which word or phrase means: “to stop yourself from doing something you want to do”?",
+"o": [
+"moody",
+"resist",
+"wanderlust"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “the ability to control your feelings and actions”?",
+"o": [
+"moody",
+"self-control",
+"reward"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to say what will happen in the future”?",
+"o": [
+"resist",
+"predict",
+"waste"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to do something again”?",
+"o": [
+"awake",
+"repeat",
+"reward"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a strong wish to travel”?",
+"o": [
+"self-control",
+"wanderlust",
+"repeat"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a long, organised journey for a special purpose”?",
+"o": [
+"moody",
+"expedition",
+"on your doorstep"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to sleep outside, usually in a tent”?",
+"o": [
+"charm",
+"camp out",
+"awake"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to invent a new word or phrase”?",
+"o": [
+"background",
+"coin",
+"reward"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “without something you need”?",
+"o": [
+"deprived",
+"reward",
+"link"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to see clearly or to give attention to something”?",
+"o": [
+"focus",
+"predict",
+"hallucination"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “seeing or hearing something that isn’t really there”?",
+"o": [
+"hallucination",
+"reward",
+"self-control"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “material that is not needed and should be removed”?",
+"o": [
+"link",
+"charm",
+"waste"
+],
+"a": 2
+}
+]
+}
+]
+},
+{
+"id": "u8",
+"title": "How much is enough?",
+"topic": "Lessons 8.1–8.3",
+"talk": [
+"Photo talk · Imagine a photo of bundles of fresh carrots, celery and broccoli on a market stall. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a bright kitchen with a cooker, cooking oil and ingredients on the counter. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · How can the canteen waste less food? Talk about: smaller portions, a “take it home” box, students choose their meals the day before, cheaper food at the end of the day, give extra food to a charity, a compost bin.",
+"Could you live without plastic for a week? What would be hardest?",
+"Is recycling enough? Why or why not?",
+"Photo talk · Imagine a photo of a white plastic bag floating in dark water. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a simple blue and brown paper shopping bag. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · What is the easiest change? Talk about: a reusable water bottle, a cloth shopping bag, buying fruit without packaging, a wooden toothbrush, no takeaway food, bringing lunch in a box.",
+"Discuss and decide · What would make the school day healthier? Talk about: free water fountains, more fruit at lunch, a short walk between lessons, fewer sweets in the canteen, longer lunch breaks, a sports club every day.",
+"Photo talk · Imagine a photo of a hand holding a patterned bowl of fresh strawberries. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of drops of water on a green leaf against a black background. Describe it for one minute: who, where, what is happening, how they feel.",
+"Why do you think the “eight glasses” rule became so popular?",
+"Do you think people drink too many sugary drinks?"
+],
+"lessons": [
+{
+"id": "8.1v",
+"type": "vocab",
+"title": "8.1 Key words",
+"words": [
+{
+"w": "waste",
+"p": "verb",
+"d": "to use too much of something or to throw away something useful",
+"e": "Don’t waste water.",
+"ru": "тратить впустую"
+},
+{
+"w": "household",
+"p": "noun",
+"d": "all the people who live in one home",
+"e": "Every household gets a recycling bin.",
+"ru": "домохозяйство"
+},
+{
+"w": "tonne",
+"p": "noun",
+"d": "a unit of weight equal to 1,000 kilograms",
+"e": "The lorry carried ten tonnes of rice.",
+"ru": "тонна"
+},
+{
+"w": "edible",
+"p": "adjective",
+"d": "safe to eat",
+"e": "Are these mushrooms edible?",
+"ru": "съедобный"
+},
+{
+"w": "hunger",
+"p": "noun",
+"d": "not having enough food",
+"e": "Millions of people still suffer from hunger.",
+"ru": "голод"
+},
+{
+"w": "leftovers",
+"p": "noun",
+"d": "food that is not eaten at the end of a meal",
+"e": "We had the leftovers for lunch the next day.",
+"ru": "остатки еды"
+},
+{
+"w": "retail",
+"p": "noun",
+"d": "the business of selling things to the public in shops",
+"e": "She works in retail.",
+"ru": "розничная торговля"
+},
+{
+"w": "halve",
+"p": "verb",
+"d": "to reduce something to half its size",
+"e": "The shop halved its prices.",
+"ru": "сократить вдвое"
+}
+]
+},
+{
+"id": "8.1r",
+"type": "reading",
+"title": "8.1 Reading: A billion meals a day",
+"text": "How much food did you throw away last week? Probably only a little: a few slices of bread, some old fruit, a bit of yesterday’s dinner. But when billions of people do the same, the numbers become enormous.\n\nIn March 2024, the UN Environment Programme (UNEP) published its Food Waste Index Report, written with the British charity WRAP. It found that in 2022, the world wasted 1.05 billion tonnes of food in shops, restaurants and homes. That is 132 kilograms for every person on Earth, and almost one fifth of all the food available to consumers.\n\nSurprisingly, most of this waste does not come from supermarkets or restaurants. Households were responsible for 60% of it, the food service sector for 28% and retail for 12%. On average, each person wastes 79 kilograms of food at home every year. Across the world, households throw away the equivalent of more than one billion meals every day.\n\nFood waste is not just a problem in rich countries. The report found that high-income, upper-middle-income and lower-middle-income countries waste very similar amounts at home: the difference is only about 7 kilograms per person per year. Hotter countries waste more, possibly because fresh food goes off faster, while people in the countryside waste less than people in cities.\n\nAll this happens while 783 million people around the world are affected by hunger. The UN wants countries to halve food waste by 2030. Too few countries measure their food waste properly, says the report, but small changes at home, like planning meals and using leftovers, can make a real difference.\n\nWritten by IF Academy from the UN Environment Programme press release on the Food Waste Index Report 2024 (27 March 2024), co-written with WRAP.",
+"ex": [
+{
+"t": "tf",
+"q": "Shops and restaurants waste more food than homes.",
+"a": false,
+"why": "Myth: homes waste 60%"
+},
+{
+"t": "tf",
+"q": "Food waste is only a problem in rich countries.",
+"a": false,
+"why": "Myth: levels are similar"
+},
+{
+"t": "tf",
+"q": "About a fifth of the food available to us is wasted.",
+"a": true,
+"why": "Fact"
+},
+{
+"t": "tf",
+"q": "Hotter countries waste more food per person at home.",
+"a": true,
+"why": "Fact"
+},
+{
+"t": "mc",
+"q": "How much food was wasted in 2022?",
+"o": [
+"132 million tonnes",
+"1.05 billion tonnes",
+"783 million tonnes",
+"79 billion tonnes"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Who wastes the most food?",
+"o": [
+"restaurants",
+"supermarkets",
+"households",
+"farms"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "How much food does each person waste at home every year, on average?",
+"o": [
+"7 kg",
+"12 kg",
+"79 kg",
+"132 kg"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Why might hotter countries waste more food?",
+"o": [
+"People eat more.",
+"Fresh food goes off faster.",
+"Shops are bigger.",
+"There are more restaurants."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What does the UN want countries to do by 2030?",
+"o": [
+"stop food waste completely",
+"halve food waste",
+"build more supermarkets",
+"grow more food"
+],
+"a": 1
+}
+]
+},
+{
+"id": "8.1g",
+"type": "grammar",
+"title": "8.1 Grammar: Quantifiers",
+"rule": "<p><b>countable: many, a few, few:</b> How many apples do we need?, There are a few eggs left. — <i>a few = some; few = not many (negative)</i></p><p><b>uncountable: much, a little, little:</b> How much food did you throw away?, There’s a little milk in the fridge. — <i>a little = some; little = not much (negative)</i></p><p><b>both: a lot of, some, any, no:</b> We waste a lot of food., There are a lot of leftovers. — <i>a lot of is common in positive sentences</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "How ___ bananas did you buy?",
+"a": [
+"many"
+]
+},
+{
+"t": "gap",
+"q": "There isn’t ___ bread left. Can you get some?",
+"a": [
+"much"
+]
+},
+{
+"t": "gap",
+"q": "I’ve got ___ friends who live near me, so I’m never lonely.",
+"a": [
+"a few"
+]
+},
+{
+"t": "gap",
+"q": "Could I have ___ sugar in my tea, please?",
+"a": [
+"a little"
+]
+},
+{
+"t": "gap",
+"q": "Very ___ people came to the meeting; it was almost empty.",
+"a": [
+"few"
+]
+},
+{
+"t": "gap",
+"q": "We have very ___ time, so we must hurry.",
+"a": [
+"little"
+]
+},
+{
+"t": "gap",
+"q": "How ___ water do you drink every day?",
+"a": [
+"much"
+]
+},
+{
+"t": "gap",
+"q": "There were too ___ cars on the road, so we were late.",
+"a": [
+"many"
+]
+}
+]
+},
+{
+"id": "8.2v",
+"type": "vocab",
+"title": "8.2 Key words",
+"words": [
+{
+"w": "single-use",
+"p": "adjective",
+"d": "made to be used once and then thrown away",
+"e": "Many cafés no longer use single-use cups.",
+"ru": "одноразовый"
+},
+{
+"w": "microbeads",
+"p": "noun",
+"d": "tiny pieces of plastic once used in products like toothpaste",
+"e": "Some countries have banned microbeads.",
+"ru": "микрогранулы"
+},
+{
+"w": "synthetic",
+"p": "adjective",
+"d": "not natural; made from chemicals",
+"e": "This jacket is made of synthetic material.",
+"ru": "синтетический"
+},
+{
+"w": "biodegrade",
+"p": "verb",
+"d": "to break down naturally without harming the environment",
+"e": "Paper biodegrades much faster than plastic.",
+"ru": "биоразлагаться"
+},
+{
+"w": "pollution",
+"p": "noun",
+"d": "damage to air, water or land caused by harmful things",
+"e": "Air pollution is a problem in big cities.",
+"ru": "загрязнение"
+},
+{
+"w": "mould",
+"p": "verb",
+"d": "to give something a shape",
+"e": "You can mould clay into a cup.",
+"ru": "формовать, придавать форму"
+},
+{
+"w": "few and far between",
+"p": "idiom",
+"d": "very rare",
+"e": "Good cafés are few and far between here.",
+"ru": "редкий, наперечёт"
+},
+{
+"w": "unsightly",
+"p": "adjective",
+"d": "ugly; unpleasant to look at",
+"e": "There was an unsightly pile of rubbish by the road.",
+"ru": "неприглядный"
+}
+]
+},
+{
+"id": "8.2l",
+"type": "podcast",
+"title": "8.2 Podcast: Can we live without plastic?",
+"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2023/ep-231214",
+"series": "6 Minute English",
+"intro": "BBC Learning English · 6 Minute English · 14 Dec 2023 · 6 min. Listen once for the main idea, then again for the questions.",
+"ex": [
+{
+"t": "tf",
+"q": "Plastic was invented to replace natural materials like wood, metal and glass.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "Plastic is made from fossil fuels.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "Organisms that can eat plastic are very common in the sea.",
+"a": false,
+"why": "False: they are few and far between"
+},
+{
+"t": "tf",
+"q": "Dr Mason’s research led to a ban on microbeads in the US.",
+"a": true,
+"why": "True"
+},
+{
+"t": "mc",
+"q": "Which item did plastic first replace?",
+"o": [
+"snooker balls",
+"shopping bags",
+"hairbrushes"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "When was the first plastic-moulding machine used?",
+"o": [
+"in 1872",
+"in 1950",
+"in 1990"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "How much plastic waste enters the oceans every year?",
+"o": [
+"about 1 million tonnes",
+"about 11 million tonnes",
+"about 100 million tonnes"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What part of plastic pollution comes from single-use plastic?",
+"o": [
+"about 10%",
+"about 40%",
+"about 90%"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What is Dr Sherri Mason’s job?",
+"o": [
+"a professor of chemistry",
+"a factory manager",
+"a journalist"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What happens to a paper bag at the side of the road?",
+"o": [
+"It stays there for years.",
+"It decomposes within weeks.",
+"It turns into plastic."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What does Beth think is most important?",
+"o": [
+"recycling more",
+"producing less plastic",
+"burning plastic"
+],
+"a": 1
+}
+]
+},
+{
+"id": "8.2g",
+"type": "grammar",
+"title": "8.2 Grammar: Articles: a, an, the and no article",
+"rule": "<p><b>a / an:</b> I bought a new bag., It took an hour to clean the beach. — <i>one thing, mentioned for the first time</i></p><p><b>the:</b> The bag is made of cotton., The ocean is full of plastic. — <i>something specific, already mentioned, or the only one</i></p><p><b>no article:</b> Plastic is useful., Bottles take years to break down. — <i>things in general (plural and uncountable nouns)</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "I found ___ old bottle on the beach.",
+"a": [
+"an"
+]
+},
+{
+"t": "gap",
+"q": "___ bottle was full of sand.",
+"a": [
+"The"
+]
+},
+{
+"t": "gap",
+"q": "___ plastic can stay in the environment for hundreds of years.",
+"a": [
+"–"
+]
+},
+{
+"t": "gap",
+"q": "She works as ___ scientist.",
+"a": [
+"a"
+]
+},
+{
+"t": "gap",
+"q": "___ Moon goes round the Earth.",
+"a": [
+"The"
+]
+},
+{
+"t": "gap",
+"q": "I love ___ fruit, especially strawberries.",
+"a": [
+"–"
+]
+},
+{
+"t": "gap",
+"q": "We need ___ umbrella; it’s raining.",
+"a": [
+"an"
+]
+},
+{
+"t": "gap",
+"q": "Can you pass me ___ salt, please?",
+"a": [
+"the"
+]
+}
+]
+},
+{
+"id": "8.3v",
+"type": "vocab",
+"title": "8.3 Key words",
+"words": [
+{
+"w": "thirsty",
+"p": "adjective",
+"d": "needing or wanting to drink",
+"e": "I’m really thirsty after the run.",
+"ru": "испытывающий жажду"
+},
+{
+"w": "dehydrated",
+"p": "adjective",
+"d": "without enough water in the body",
+"e": "Drink more or you’ll get dehydrated.",
+"ru": "обезвоженный"
+},
+{
+"w": "sweat",
+"p": "noun",
+"d": "liquid that comes out of your skin when you are hot",
+"e": "His shirt was wet with sweat.",
+"ru": "пот"
+},
+{
+"w": "kidney",
+"p": "noun",
+"d": "one of two organs that clean the blood and make urine",
+"e": "Kidneys remove waste from the blood.",
+"ru": "почка"
+},
+{
+"w": "joint",
+"p": "noun",
+"d": "a place where two bones meet, like a knee",
+"e": "Swimming is good for your joints.",
+"ru": "сустав"
+},
+{
+"w": "regulate",
+"p": "verb",
+"d": "to control something so it works correctly",
+"e": "Sweat helps regulate body temperature.",
+"ru": "регулировать"
+},
+{
+"w": "intake",
+"p": "noun",
+"d": "the amount of something you eat or drink",
+"e": "Try to reduce your sugar intake.",
+"ru": "потребление"
+},
+{
+"w": "estimate",
+"p": "noun",
+"d": "a guess about a number or amount",
+"e": "That was only a rough estimate.",
+"ru": "оценка, приблизительный расчёт"
+}
+]
+},
+{
+"id": "8.3w",
+"type": "video",
+"title": "8.3 Video: What would happen if you didn’t drink water?",
+"yt": "9iMGFqMmUFs",
+"intro": "TED-Ed · Mia Nacamulli · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ex": [
+{
+"t": "tf",
+"q": "Babies are about 75% water.",
+"a": true,
+"why": "Fact"
+},
+{
+"t": "tf",
+"q": "Everyone needs exactly eight glasses a day.",
+"a": false,
+"why": "Myth: it depends on weight, activity and more"
+},
+{
+"t": "tf",
+"q": "You can drink too much water.",
+"a": true,
+"why": "Fact: it can be dangerous"
+},
+{
+"t": "tf",
+"q": "Food gives us none of the water we need.",
+"a": false,
+"why": "Myth: about a fifth"
+},
+{
+"t": "mc",
+"q": "How much of an adult’s body is water?",
+"o": [
+"about 30–35%",
+"about 55–60%",
+"about 90%"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which organs are almost three quarters water?",
+"o": [
+"the brain and the heart",
+"the bones",
+"the skin and hair"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "How much water do we lose every day?",
+"o": [
+"about half a litre",
+"2–3 litres",
+"10 litres"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What happens when you drink too much water too fast?",
+"o": [
+"Salt in the blood gets diluted and cells swell.",
+"You become taller.",
+"Nothing happens."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "How much water do men need a day, according to the video?",
+"o": [
+"about 1 litre",
+"2.5–3.7 litres",
+"6–7 litres"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How much of our water comes from food?",
+"o": [
+"about a fifth",
+"about a half",
+"almost all of it"
+],
+"a": 0
+}
+]
+},
+{
+"id": "8.3g",
+"type": "grammar",
+"title": "8.3 Grammar: too much, too many and (not) enough",
+"rule": "<p><b>too much / too many:</b> I drank too much coffee., There are too many bottles in the bin. — <i>more than is good: much + uncountable, many + countable</i></p><p><b>(not) enough + noun:</b> We don’t drink enough water., Is there enough food for everyone? — <i>enough goes before a noun</i></p><p><b>adjective + enough / too + adjective:</b> The water isn’t warm enough to swim., It’s too hot to run. — <i>enough goes after an adjective</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "I can’t sleep. I drank ___ coffee this afternoon.",
+"a": [
+"too much"
+]
+},
+{
+"t": "gap",
+"q": "There were ___ people on the bus, so we walked.",
+"a": [
+"too many"
+]
+},
+{
+"t": "gap",
+"q": "Are you old ___ to drive?",
+"a": [
+"enough"
+]
+},
+{
+"t": "gap",
+"q": "This soup is ___ hot to eat right now.",
+"a": [
+"too"
+]
+},
+{
+"t": "gap",
+"q": "We don’t have ___ chairs for all the guests.",
+"a": [
+"enough"
+]
+},
+{
+"t": "gap",
+"q": "He spends ___ time on his phone.",
+"a": [
+"too much"
+]
+},
+{
+"t": "gap",
+"q": "The bag is ___ heavy for me to carry.",
+"a": [
+"too"
+]
+},
+{
+"t": "gap",
+"q": "I’ve made ___ mistakes in this test!",
+"a": [
+"too many"
+]
+}
+]
+},
+{
+"id": "s",
+"type": "speaking",
+"title": "Speaking: photos, discussion and opinions",
+"ex": []
+},
+{
+"id": "c",
+"type": "check",
+"title": "Unit check",
+"ex": [
+{
+"t": "mc",
+"q": "Which word or phrase means: “to use too much of something or to throw away something useful”?",
+"o": [
+"waste",
+"synthetic",
+"retail"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a unit of weight equal to 1,000 kilograms”?",
+"o": [
+"tonne",
+"biodegrade",
+"edible"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “not having enough food”?",
+"o": [
+"hunger",
+"joint",
+"regulate"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “the business of selling things to the public in shops”?",
+"o": [
+"estimate",
+"kidney",
+"retail"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “made to be used once and then thrown away”?",
+"o": [
+"intake",
+"single-use",
+"waste"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “not natural; made from chemicals”?",
+"o": [
+"estimate",
+"synthetic",
+"tonne"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “damage to air, water or land caused by harmful things”?",
+"o": [
+"thirsty",
+"retail",
+"pollution"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “very rare”?",
+"o": [
+"sweat",
+"halve",
+"few and far between"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “needing or wanting to drink”?",
+"o": [
+"household",
+"synthetic",
+"thirsty"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “liquid that comes out of your skin when you are hot”?",
+"o": [
+"sweat",
+"retail",
+"estimate"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a place where two bones meet, like a knee”?",
+"o": [
+"joint",
+"thirsty",
+"unsightly"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “the amount of something you eat or drink”?",
+"o": [
+"hunger",
+"intake",
+"sweat"
+],
+"a": 1
+}
+]
+}
+]
 }
 ]
 });
