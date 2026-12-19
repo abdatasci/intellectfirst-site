@@ -7,16 +7,16 @@
 (function (w) {
   var P = {
     online: {
-      self:   { kzt: 4990 },                               // self-study: apps only, no live teacher
-      speak4: { kzt: 17900, sessions: 4, minutes: 30 },    // self-study + 4 live speaking sessions
-      speak8: { kzt: 32900, sessions: 8, minutes: 30 },
+      self:   { kzt: 5490 },                               // self-study: apps only, no live teacher (= app.month)
+      speak4: { kzt: 15900, sessions: 4, minutes: 30 },    // self-study + 4 live speaking sessions
+      speak8: { kzt: 28900, sessions: 8, minutes: 30 },
       one8:   { kzt: 55000, lessons: 8, minutes: 60 },     // 1-to-1, local teacher (in class the brochure price is 60 000)
       one12:  { kzt: 80000, lessons: 12, minutes: 60 },    // 3 lessons a week
       one8x90:{ kzt: 80000, lessons: 8, minutes: 90 },     // the same 12 hours
       one8n:  { kzt: 88000, lessons: 8, minutes: 60 }      // 1-to-1, native speaker
     },
     app: {
-      month:   { kzt: 8990 },   // people who do not study at IF Academy
+      month:   { kzt: 5490 },   // people who do not study at IF Academy
       student: { kzt: 4990 }    // IF Academy students below 90% activity (free at 90% or more)
     },
     activeNeed: 90

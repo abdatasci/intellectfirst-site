@@ -27,14 +27,14 @@ const newId = p => p + Date.now().toString(36) + randomBytes(3).toString('hex');
 const SITE = 'https://intellectfirst.com';
 
 /* Market prices (8 Dec 2026): Kostanay / Kazakhstan online tutors 3,500–4,500 ₸ for 60 min with a local teacher; IF native lesson 14,000 ₸.
-   Self-study matches the existing IF app membership (4,990 ₸). Editable in /online/admin/. Rubles for clients in Russia. */
+   Self-study is the IF app membership for people who do not study at IF Academy. 19 Dec 2026 (director): Kazakhstan is never dearer than Russia, at par or a little less, at the Bank of Russia rate (about 5.50 ₸ per ruble, 2 Dec 2026). Self-study 5,490 ₸ / 990 ₽, speaking 4 15,900 ₸ / 2,890 ₽, speaking 8 28,900 ₸ / 5,290 ₽. Rubles set against Russian self-study apps (Puzzle English Premium 999 ₽, Skyeng Self-Study 649–999 ₽, Lingualeo Premium 749 ₽ a month): 990 ₽. Editable in /online/admin/. Rubles for clients in Russia. */
 const KASPI_PAY = 'https://pay.kaspi.kz/pay/mpzu5cjx';   // IF Academy business account
 export const DEFAULT_PLANS = [
-  { id: 'self', kind: 'self', kzt: 4990, rub: 790, sessions: 0, en: 'Self-study', ru: 'Самостоятельно',
+  { id: 'self', kind: 'self', kzt: 5490, rub: 990, sessions: 0, en: 'Self-study', ru: 'Самостоятельно',
     sub_en: 'All IF apps and courses at your level, AI speaking practice and marking', sub_ru: 'Все приложения и курсы IF вашего уровня, ИИ-практика речи и проверка' },
-  { id: 'speak4', kind: 'speak', kzt: 17900, rub: 2890, sessions: 4, en: 'Self-study + 4 speaking sessions', ru: 'Самостоятельно + 4 разговорные сессии',
+  { id: 'speak4', kind: 'speak', kzt: 15900, rub: 2890, sessions: 4, en: 'Self-study + 4 speaking sessions', ru: 'Самостоятельно + 4 разговорные сессии',
     sub_en: 'Everything in self-study, plus 4 × 30 min with a teacher of your choice a month', sub_ru: 'Всё из самостоятельного + 4 × 30 мин с выбранным преподавателем в месяц' },
-  { id: 'speak8', kind: 'speak', kzt: 32900, rub: 5290, sessions: 8, en: 'Self-study + 8 speaking sessions', ru: 'Самостоятельно + 8 разговорных сессий',
+  { id: 'speak8', kind: 'speak', kzt: 28900, rub: 5290, sessions: 8, en: 'Self-study + 8 speaking sessions', ru: 'Самостоятельно + 8 разговорных сессий',
     sub_en: 'Everything in self-study, plus 8 × 30 min a month — about twice a week', sub_ru: 'Всё из самостоятельного + 8 × 30 мин в месяц — примерно дважды в неделю' },
   // 19 Dec 2026 (director): online with a local teacher is 55 000 ₸ for 8 × 60 min (9 900 ₽ unchanged); 12 × 60 min and
   // 8 × 90 min (the same 12 hours) are 80 000 ₸ / 13 900 ₽. In class the brochure price for 8 × 60 min stays 60 000 ₸.
@@ -53,7 +53,11 @@ async function settings() {
   // ruble prices set against Russian online schools (Skyford, Skyeng, Englex): 9 900 ₽ local, 19 900 ₽ native
   // 19 Dec 2026: 55 000 ₸ / 9 900 ₽; the two earlier saved prices are replaced, any other saved price is kept
   const fix = p => p.id === 'one8' ? { ...p, kzt: [36000, 52000].includes(+p.kzt) ? 55000 : p.kzt, rub: +p.rub === 5790 ? 9900 : p.rub }
-    : p.id === 'one8n' && +p.rub === 13900 ? { ...p, rub: 19900 } : p;
+    : p.id === 'one8n' && +p.rub === 13900 ? { ...p, rub: 19900 }
+    // 19 Dec 2026: Kazakhstan at par with Russia: self-study 5 490 ₸ / 990 ₽ (was 4 990 ₸ / 790 ₽), speaking 4 15 900 ₸ (was 17 900), speaking 8 28 900 ₸ (was 32 900)
+    : p.id === 'self' && [4990, 8990].includes(+p.kzt) ? { ...p, kzt: 5490, rub: [790, 1390].includes(+p.rub) ? 990 : p.rub }
+    : p.id === 'speak4' && +p.kzt === 17900 ? { ...p, kzt: 15900 }
+    : p.id === 'speak8' && +p.kzt === 32900 ? { ...p, kzt: 28900 } : p;
   // a price list saved in /online/admin/ before a plan existed still gets the new plan, in the order of DEFAULT_PLANS
   const merged = saved => { const out = saved.map(fix), at = id => DEFAULT_PLANS.findIndex(d => d.id === id);
     for (const d of DEFAULT_PLANS) if (!out.some(p => p.id === d.id)) out.push(d);
