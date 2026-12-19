@@ -27,10 +27,10 @@ const newId = p => p + Date.now().toString(36) + randomBytes(3).toString('hex');
 const SITE = 'https://intellectfirst.com';
 
 /* Market prices (8 Dec 2026): Kostanay / Kazakhstan online tutors 3,500–4,500 ₸ for 60 min with a local teacher; IF native lesson 14,000 ₸.
-   Self-study is the IF app membership for people who do not study at IF Academy: 8,990 ₸ (director, 19 Dec 2026; it was 4,990 ₸ / 790 ₽). Editable in /online/admin/. Rubles for clients in Russia. */
+   Self-study is the IF app membership for people who do not study at IF Academy: 8,990 ₸ (director, 19 Dec 2026; it was 4,990 ₸ / 790 ₽). Rubles set against Russian self-study apps (Puzzle English Premium 999 ₽, Skyeng Self-Study 649–999 ₽, Lingualeo Premium 749 ₽ a month): 990 ₽. Editable in /online/admin/. Rubles for clients in Russia. */
 const KASPI_PAY = 'https://pay.kaspi.kz/pay/mpzu5cjx';   // IF Academy business account
 export const DEFAULT_PLANS = [
-  { id: 'self', kind: 'self', kzt: 8990, rub: 1390, sessions: 0, en: 'Self-study', ru: 'Самостоятельно',
+  { id: 'self', kind: 'self', kzt: 8990, rub: 990, sessions: 0, en: 'Self-study', ru: 'Самостоятельно',
     sub_en: 'All IF apps and courses at your level, AI speaking practice and marking', sub_ru: 'Все приложения и курсы IF вашего уровня, ИИ-практика речи и проверка' },
   { id: 'speak4', kind: 'speak', kzt: 17900, rub: 2890, sessions: 4, en: 'Self-study + 4 speaking sessions', ru: 'Самостоятельно + 4 разговорные сессии',
     sub_en: 'Everything in self-study, plus 4 × 30 min with a teacher of your choice a month', sub_ru: 'Всё из самостоятельного + 4 × 30 мин с выбранным преподавателем в месяц' },
@@ -54,8 +54,8 @@ async function settings() {
   // 19 Dec 2026: 55 000 ₸ / 9 900 ₽; the two earlier saved prices are replaced, any other saved price is kept
   const fix = p => p.id === 'one8' ? { ...p, kzt: [36000, 52000].includes(+p.kzt) ? 55000 : p.kzt, rub: +p.rub === 5790 ? 9900 : p.rub }
     : p.id === 'one8n' && +p.rub === 13900 ? { ...p, rub: 19900 }
-    // 19 Dec 2026: self-study costs the same as the app membership for non-students, 8 990 ₸ (was 4 990 ₸ / 790 ₽)
-    : p.id === 'self' && +p.kzt === 4990 ? { ...p, kzt: 8990, rub: +p.rub === 790 ? 1390 : p.rub } : p;
+    // 19 Dec 2026: self-study costs the same as the app membership for non-students, 8 990 ₸ (was 4 990 ₸ / 790 ₽); 990 ₽ for Russia, set against Russian self-study apps
+    : p.id === 'self' && +p.kzt === 4990 ? { ...p, kzt: 8990, rub: +p.rub === 790 ? 990 : p.rub } : p;
   // a price list saved in /online/admin/ before a plan existed still gets the new plan, in the order of DEFAULT_PLANS
   const merged = saved => { const out = saved.map(fix), at = id => DEFAULT_PLANS.findIndex(d => d.id === id);
     for (const d of DEFAULT_PLANS) if (!out.some(p => p.id === d.id)) out.push(d);
