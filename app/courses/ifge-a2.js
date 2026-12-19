@@ -7380,6 +7380,816 @@ IFX.course({
 ]
 }
 ]
+},
+{
+"id": "u10",
+"title": "Celebrations",
+"topic": "Lessons 10.1–10.3",
+"talk": [
+"Photo talk · Imagine a photo of friends around an outdoor table full of pizza, chicken and salads. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of many hands together in a circle, with colourful jumpers. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · How can we make our street party great? Talk about: everyone brings a dish, a barbecue, music and dancing, games for children, a big long table, photos for everyone.",
+"Are big weddings too expensive?",
+"Would you like to give a speech at a wedding?",
+"Photo talk · Imagine a photo of people dancing at an evening wedding party under small lights. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a black-and-white photo of a bride and groom holding hands. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · What would make the perfect wedding? Talk about: live music, a short speech, karaoke, a small, low key party, a beach wedding, lots of dancing.",
+"Discuss and decide · What should we put in our memory box? Talk about: a class photo, letters to our future selves, a favourite song, a school timetable, a drawing, a newspaper from today.",
+"Photo talk · Imagine a photo of old black-and-white photos in a brown wooden box. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a hand holding four travel photos in a wooden frame. Describe it for one minute: who, where, what is happening, how they feel.",
+"What did you use to do as a child that you don’t do now?",
+"Is life better now or in the past?"
+],
+"lessons": [
+{
+"id": "10.1v",
+"type": "vocab",
+"title": "10.1 Key words",
+"words": [
+{
+"w": "share",
+"p": "verb",
+"d": "to have or use something together with other people",
+"e": "Let’s share a pizza.",
+"ru": "делиться, разделять"
+},
+{
+"w": "meal",
+"p": "noun",
+"d": "breakfast, lunch or dinner",
+"e": "We have three meals a day.",
+"ru": "приём пищи, еда"
+},
+{
+"w": "alone",
+"p": "adverb",
+"d": "without other people",
+"e": "My grandfather lives alone.",
+"ru": "один, в одиночестве"
+},
+{
+"w": "neighbour",
+"p": "noun",
+"d": "a person who lives next to or near you",
+"e": "Our neighbours are very friendly.",
+"ru": "сосед"
+},
+{
+"w": "community",
+"p": "noun",
+"d": "the people who live in one area",
+"e": "Our community has a big festival every summer.",
+"ru": "сообщество, местные жители"
+},
+{
+"w": "survey",
+"p": "noun",
+"d": "a set of questions you ask many people",
+"e": "The survey asked people about their meals.",
+"ru": "опрос"
+},
+{
+"w": "close",
+"p": "adjective",
+"d": "having a strong friendship",
+"e": "She’s my closest friend.",
+"ru": "близкий"
+},
+{
+"w": "busy",
+"p": "adjective",
+"d": "with a lot of things to do",
+"e": "I’m too busy to cook tonight.",
+"ru": "занятой"
+}
+]
+},
+{
+"id": "10.1r",
+"type": "reading",
+"title": "10.1 Reading: Eating together",
+"text": "Have you ever eaten a whole meal alone, in front of a screen? Many people do it every day. Professor Robin Dunbar from the University of Oxford wanted to know: does it matter?\n\nHe used a big UK survey by The Big Lunch, a project that brings neighbours together to eat. People answered questions about their meals, their friends and how happy they were.\n\nThe results: the more often people eat with others, the happier they are and the more satisfied they are with their lives. They also trust other people more, feel more connected to their community, and have more friends to help them.\n\nBut many people eat alone. The average adult eats 10 of their 21 meals a week alone. 69% have never shared a meal with their neighbours. Busy lives and work are the main reasons.\n\nMost people know that eating together is good: 76% said that sharing a meal brings people closer. Professor Dunbar says that making time for meals together is one of the most important things we can do for our health and our community.\n\nWritten by IF Academy from “Social eating connects communities”, University of Oxford (16 March 2017), about research by Professor Robin Dunbar.",
+"ex": [
+{
+"t": "tf",
+"q": "People who often eat with others feel happier.",
+"a": true,
+"why": "Fact"
+},
+{
+"t": "tf",
+"q": "The average adult eats almost all meals with other people.",
+"a": false,
+"why": "Myth: 10 of 21 meals a week alone"
+},
+{
+"t": "tf",
+"q": "Most people have shared a meal with their neighbours.",
+"a": false,
+"why": "Myth: 69% have never done it"
+},
+{
+"t": "tf",
+"q": "Most people think sharing a meal brings people closer.",
+"a": true,
+"why": "Fact: 76% said so"
+},
+{
+"t": "mc",
+"q": "What is The Big Lunch?",
+"o": [
+"a restaurant",
+"a project that brings neighbours together to eat",
+"a cooking show",
+"a university"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What did people who eat with others often feel?",
+"o": [
+"more tired",
+"happier and more satisfied",
+"more hungry",
+"more stressed"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How many meals a week does the average adult eat alone?",
+"o": [
+"3",
+"10",
+"21",
+"69"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What are the main reasons people eat alone?",
+"o": [
+"busy lives and work",
+"bad food",
+"no tables",
+"expensive restaurants"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What does Professor Dunbar say is very important?",
+"o": [
+"eating fast",
+"making time for meals together",
+"cooking alone",
+"eating less"
+],
+"a": 1
+}
+]
+},
+{
+"id": "10.1g",
+"type": "grammar",
+"title": "10.1 Grammar: Present perfect: ever / never",
+"rule": "<p><b>positive:</b> I’ve eaten sushi., She’s been to Italy. — <i>have / has + past participle</i></p><p><b>never:</b> I’ve never shared a meal with my neighbours., He’s never cooked for ten people. — <i>have / has + never + past participle</i></p><p><b>questions:</b> Have you ever been to a wedding?, Yes, I have. / No, I haven’t. — <i>Have / Has + subject + ever + past participle?</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "___ you ever eaten Indian food?",
+"a": [
+"Have"
+]
+},
+{
+"t": "gap",
+"q": "I’ve ___ been to a big wedding. Never!",
+"a": [
+"never"
+]
+},
+{
+"t": "gap",
+"q": "She ___ visited Japan three times.",
+"a": [
+"has"
+]
+},
+{
+"t": "gap",
+"q": "Have you ever ___ a cake? (make)",
+"a": [
+"made"
+]
+},
+{
+"t": "gap",
+"q": "We’ve ___ dinner with our neighbours twice. (have)",
+"a": [
+"had"
+]
+},
+{
+"t": "gap",
+"q": "Has your brother ___ been to a concert?",
+"a": [
+"ever"
+]
+},
+{
+"t": "gap",
+"q": "Have you ever met a famous person? No, I ___.",
+"a": [
+"haven’t"
+]
+},
+{
+"t": "gap",
+"q": "My parents have ___ to many celebrations. (go)",
+"a": [
+"been"
+]
+}
+]
+},
+{
+"id": "10.2v",
+"type": "vocab",
+"title": "10.2 Key words",
+"words": [
+{
+"w": "bride",
+"p": "noun",
+"d": "a woman on her wedding day",
+"e": "The bride wore a long white dress.",
+"ru": "невеста"
+},
+{
+"w": "groom",
+"p": "noun",
+"d": "a man on his wedding day",
+"e": "The groom gave a short speech.",
+"ru": "жених"
+},
+{
+"w": "guest",
+"p": "noun",
+"d": "a person you invite to an event",
+"e": "There were 100 guests at the wedding.",
+"ru": "гость"
+},
+{
+"w": "speech",
+"p": "noun",
+"d": "a talk you give to a group of people",
+"e": "Her speech made everyone laugh.",
+"ru": "речь"
+},
+{
+"w": "best man",
+"p": "noun",
+"d": "the groom’s close friend who helps him and gives a speech",
+"e": "My brother was the best man.",
+"ru": "шафер"
+},
+{
+"w": "bridesmaid",
+"p": "noun",
+"d": "a close friend of the bride who helps her",
+"e": "She was a bridesmaid at her sister’s wedding.",
+"ru": "подружка невесты"
+},
+{
+"w": "traditional",
+"p": "adjective",
+"d": "the way people usually do it in a culture",
+"e": "They had a traditional wedding.",
+"ru": "традиционный"
+},
+{
+"w": "low key",
+"p": "adjective",
+"d": "quiet, with not many people",
+"e": "We want a low key party, just family.",
+"ru": "скромный, тихий"
+}
+]
+},
+{
+"id": "10.2l",
+"type": "podcast",
+"title": "10.2 Podcast: Talking about weddings",
+"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/261106",
+"series": "6 Minute English",
+"intro": "BBC Learning English · Real Easy English · Nov 2026 · 6 min. Listen once for the main idea, then again for the questions.",
+"ex": [
+{
+"t": "tf",
+"q": "Georgie last went to a wedding in June.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "A few years ago, Neil went to a wedding almost every week.",
+"a": true,
+"why": "True: they became repetitive"
+},
+{
+"t": "tf",
+"q": "Neil’s speech as best man went badly.",
+"a": false,
+"why": "False: it went quite well"
+},
+{
+"t": "tf",
+"q": "Neil’s wedding was very traditional.",
+"a": false,
+"why": "False: it was low key and untraditional"
+},
+{
+"t": "mc",
+"q": "Where did Neil’s wedding party go after the meal?",
+"o": [
+"to a karaoke bar",
+"to the beach",
+"to a castle"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Where is Georgie’s next wedding?",
+"o": [
+"in Scotland",
+"in Wales",
+"in Spain"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What does Georgie NOT like about weddings?",
+"o": [
+"the hidden costs",
+"the food",
+"meeting people"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What does Georgie say about speeches?",
+"o": [
+"They can be too long and boring.",
+"They are always short.",
+"Nobody listens."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What was Neil once?",
+"o": [
+"a best man",
+"a bridesmaid",
+"a wedding singer"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Where was Neil’s wedding ceremony?",
+"o": [
+"at a registry office",
+"on a beach",
+"in a big hotel"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What did the guests wear at Neil’s karaoke party?",
+"o": [
+"costumes",
+"suits",
+"swimming costumes"
+],
+"a": 0
+}
+]
+},
+{
+"id": "10.2g",
+"type": "grammar",
+"title": "10.2 Grammar: Invitations",
+"rule": "<p><b>inviting:</b> Would you like to come to my wedding?, Would you like to dance? — <i>Would you like to + verb?</i></p><p><b>saying yes:</b> I’d love to!, Yes, I’d like that very much. — <i>I’d love to. · I’d like to.</i></p><p><b>saying no politely:</b> I’m sorry, I can’t. I’m busy that day., I’d love to, but I’m away. — <i>sorry + a reason</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "___ you like to come to our party?",
+"a": [
+"Would"
+]
+},
+{
+"t": "gap",
+"q": "Would you like ___ dance with me?",
+"a": [
+"to"
+]
+},
+{
+"t": "gap",
+"q": "Yes, I’d ___ to! Thank you.",
+"a": [
+"love"
+]
+},
+{
+"t": "gap",
+"q": "I’d love to, ___ I’m busy on Saturday.",
+"a": [
+"but"
+]
+},
+{
+"t": "gap",
+"q": "I’m ___, I can’t come. I’m working.",
+"a": [
+"sorry"
+]
+},
+{
+"t": "gap",
+"q": "___ like a piece of cake, please. (I would)",
+"a": [
+"I’d"
+]
+},
+{
+"t": "gap",
+"q": "Would you like to ___ a speech at the wedding? (give)",
+"a": [
+"give"
+]
+},
+{
+"t": "gap",
+"q": "What ___ you like to do for your birthday?",
+"a": [
+"would"
+]
+}
+]
+},
+{
+"id": "10.3v",
+"type": "vocab",
+"title": "10.3 Key words",
+"words": [
+{
+"w": "memory",
+"p": "noun",
+"d": "something you remember from the past",
+"e": "I have a happy memory of that holiday.",
+"ru": "воспоминание"
+},
+{
+"w": "miss",
+"p": "verb",
+"d": "to feel sad because someone or something is not with you",
+"e": "I miss my old school friends.",
+"ru": "скучать"
+},
+{
+"w": "homesick",
+"p": "adjective",
+"d": "sad because you are far from home",
+"e": "He was homesick at summer camp.",
+"ru": "тоскующий по дому"
+},
+{
+"w": "soldier",
+"p": "noun",
+"d": "a person in an army",
+"e": "The soldiers were far from home.",
+"ru": "солдат"
+},
+{
+"w": "illness",
+"p": "noun",
+"d": "when you are not healthy",
+"e": "Flu is a common illness in winter.",
+"ru": "болезнь"
+},
+{
+"w": "ban",
+"p": "verb",
+"d": "to say officially that people can’t do something",
+"e": "The school banned phones in class.",
+"ru": "запрещать"
+},
+{
+"w": "advert",
+"p": "noun",
+"d": "a short film or picture that tries to sell something",
+"e": "There are too many adverts on TV.",
+"ru": "реклама"
+},
+{
+"w": "generous",
+"p": "adjective",
+"d": "happy to give things to other people",
+"e": "My grandmother is very generous.",
+"ru": "щедрый"
+}
+]
+},
+{
+"id": "10.3w",
+"type": "video",
+"title": "10.3 Video: Why do we feel nostalgia?",
+"yt": "WiTgn5QH_HU",
+"intro": "TED-Ed · Clay Routledge · YouTube · 4 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ex": [
+{
+"t": "tf",
+"q": "Nostalgia was once thought to be an illness.",
+"a": true,
+"why": "Fact: in the late 1600s"
+},
+{
+"t": "tf",
+"q": "The word “nostalgia” comes from Latin.",
+"a": false,
+"why": "Myth: from two Greek words"
+},
+{
+"t": "tf",
+"q": "Feeling nostalgic usually makes people feel worse.",
+"a": false,
+"why": "Myth: it usually doesn’t"
+},
+{
+"t": "tf",
+"q": "Advertisers often use nostalgia to sell things.",
+"a": true,
+"why": "Fact"
+},
+{
+"t": "mc",
+"q": "Who first described nostalgia as an illness?",
+"o": [
+"a medical student called Johannes Hofer",
+"a Swiss general",
+"a famous singer"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Who had this “illness”?",
+"o": [
+"Swiss soldiers far from home",
+"children at school",
+"sailors in the Arctic"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What did some doctors blame for it?",
+"o": [
+"the sound of cowbells in the Alps",
+"cold weather",
+"bad food"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What did army commanders ban?",
+"o": [
+"singing traditional Swiss songs",
+"writing letters",
+"talking about mountains"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What do studies today show nostalgia can do?",
+"o": [
+"make people feel better about themselves and more generous",
+"give people a fever",
+"make people forget the past"
+],
+"a": 0
+}
+]
+},
+{
+"id": "10.3g",
+"type": "grammar",
+"title": "10.3 Grammar: used to / didn’t use to",
+"rule": "<p><b>positive:</b> I used to live in a village., Doctors used to think nostalgia was an illness. — <i>used to + verb</i></p><p><b>negative:</b> I didn’t use to like vegetables., We didn’t use to have a car. — <i>didn’t use to + verb</i></p><p><b>questions:</b> Did you use to play outside?, What did you use to do on Sundays? — <i>Did + subject + use to + verb?</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "When I was a child, I ___ to play football every day.",
+"a": [
+"used"
+]
+},
+{
+"t": "gap",
+"q": "My grandparents used to ___ in the countryside. (live)",
+"a": [
+"live"
+]
+},
+{
+"t": "gap",
+"q": "I didn’t ___ to like fish, but now I love it.",
+"a": [
+"use"
+]
+},
+{
+"t": "gap",
+"q": "___ you use to have a pet?",
+"a": [
+"Did"
+]
+},
+{
+"t": "gap",
+"q": "We used ___ go to the beach every summer.",
+"a": [
+"to"
+]
+},
+{
+"t": "gap",
+"q": "My dad ___ use to cook, but now he cooks every day.",
+"a": [
+"didn’t"
+]
+},
+{
+"t": "gap",
+"q": "What did you use to ___ after school? (do)",
+"a": [
+"do"
+]
+},
+{
+"t": "gap",
+"q": "People used to ___ letters, not emails. (write)",
+"a": [
+"write"
+]
+}
+]
+},
+{
+"id": "s",
+"type": "speaking",
+"title": "Speaking: photos, discussion and opinions",
+"ex": []
+},
+{
+"id": "c",
+"type": "check",
+"title": "Unit check",
+"ex": [
+{
+"t": "mc",
+"q": "Which word or phrase means: “to have or use something together with other people”?",
+"o": [
+"guest",
+"ban",
+"share"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “without other people”?",
+"o": [
+"alone",
+"busy",
+"best man"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “the people who live in one area”?",
+"o": [
+"soldier",
+"community",
+"guest"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “having a strong friendship”?",
+"o": [
+"close",
+"soldier",
+"miss"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a woman on her wedding day”?",
+"o": [
+"soldier",
+"bride",
+"generous"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a person you invite to an event”?",
+"o": [
+"guest",
+"bride",
+"alone"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “the groom’s close friend who helps him and gives a speech”?",
+"o": [
+"neighbour",
+"best man",
+"advert"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “the way people usually do it in a culture”?",
+"o": [
+"survey",
+"bride",
+"traditional"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “something you remember from the past”?",
+"o": [
+"speech",
+"memory",
+"close"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “sad because you are far from home”?",
+"o": [
+"memory",
+"homesick",
+"illness"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “when you are not healthy”?",
+"o": [
+"advert",
+"community",
+"illness"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a short film or picture that tries to sell something”?",
+"o": [
+"groom",
+"memory",
+"advert"
+],
+"a": 2
+}
+]
+}
+]
 }
 ]
 });
