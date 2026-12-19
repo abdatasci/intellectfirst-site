@@ -239,7 +239,7 @@ L2 = {
               'Include facts from the podcast.', 'Make clear, practical recommendations.', 'Write 220–260 words.'],
      'model': 'Report: Sitting at our college\n'
               'Introduction\n'
-              'The aim of this report is to describe how much time students spend sitting during a typical college day and to recommend ways of making the day more active. It is based on a short survey of sixty students and on information from a recent BBC programme.\n'
+              'The aim of this report is to describe how much time students spend sitting during a typical college day and to recommend ways of making the day more active. It is based on a survey of sixty students.\n'
               'Current situation\n'
               'Most students spend far more time sitting than they realise. A typical day includes six hours of lessons, almost all of them at desks, as well as a bus journey and lunch in the canteen. Very few students walk or cycle to college. According to the BBC, British adults sit for about nine hours a day, roughly 60% of their waking life, and our students are clearly no exception.\n'
               'This matters because prolonged sitting reduces the activity of the large leg muscles and slows blood circulation. Standing uses about 20% more energy than sitting, and walking uses nearly twice as much.\n'
