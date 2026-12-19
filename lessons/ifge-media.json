@@ -7713,5 +7713,138 @@
 "sometimes, not often"
 ]
 ]
+},
+"ifge-a2-3-1": {
+"article": {
+"url": "https://www.eurekalert.org/news-releases/565027",
+"slides": [
+7,
+8,
+9
+],
+"title": "Two hours a week is key dose of nature for health and wellbeing"
+},
+"words": [
+[
+"nature",
+"trees, plants, animals, rivers — not things made by people"
+],
+[
+"park",
+"a big green place in a town with grass and trees"
+],
+[
+"forest",
+"a big area with a lot of trees"
+],
+[
+"beach",
+"the sand next to the sea"
+],
+[
+"relax",
+"to rest and feel calm"
+],
+[
+"visit",
+"a time when you go to a place"
+],
+[
+"in a week",
+"in seven days"
+],
+[
+"local",
+"near your home"
+]
+]
+},
+"ifge-a2-3-2": {
+"podcast": {
+"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/261113",
+"slides": [
+7
+],
+"title": "Talking about the countryside",
+"series": "6 Minute English"
+},
+"words": [
+[
+"countryside",
+"land outside towns and cities, with fields and hills"
+],
+[
+"village",
+"a very small town"
+],
+[
+"field",
+"an area of grass or land on a farm"
+],
+[
+"hill",
+"a small mountain"
+],
+[
+"fresh air",
+"clean air outside"
+],
+[
+"wildlife",
+"animals and birds that live in nature"
+],
+[
+"muddy",
+"wet and dirty with soft ground"
+],
+[
+"scenery",
+"what you can see in a place, like hills and lakes"
+]
+]
+},
+"ifge-a2-3-3": {
+"video": {
+"yt": "fKnAJCSGSdk",
+"slides": [
+7
+],
+"title": "Urbanization and the future of cities",
+"src": "TED-Ed · YouTube"
+},
+"words": [
+[
+"farm",
+"land where people grow food and keep animals"
+],
+[
+"grow",
+"to make plants come up from the ground"
+],
+[
+"move",
+"to go to live in a new place"
+],
+[
+"job",
+"work that you get money for"
+],
+[
+"wall",
+"a tall structure of stone or brick around or in a place"
+],
+[
+"road",
+"a way for cars or carts between places"
+],
+[
+"skyscraper",
+"a very tall building"
+],
+[
+"future",
+"the time after now"
+]
+]
 }
 }

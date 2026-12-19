@@ -1650,6 +1650,826 @@ IFX.course({
 ]
 }
 ]
+},
+{
+"id": "u3",
+"title": "Places",
+"topic": "Lessons 3.1–3.3",
+"talk": [
+"Photo talk · Imagine a photo of a big green lawn in a city park with tall buildings behind the trees. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of green grass and tall trees in a quiet park on a sunny day. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · What should there be in the new park? Talk about: a lake, a café, a playground, a running path, a flower garden, a place for dogs.",
+"Is the countryside boring for teenagers?",
+"Do you need a car in the countryside?",
+"Photo talk · Imagine a photo of sheep in a green field with hills and trees behind them at sunset. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a narrow street with old stone houses and trees in a quiet village. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · What should we do in the countryside? Talk about: walk up a hill, visit a farm, swim in a lake, ride bikes, watch birds, have a picnic in a field.",
+"Discuss and decide · What does a good future city need? Talk about: farms in skyscrapers, gardens on roofs, no cars in the centre, solar power, free buses, big parks.",
+"Photo talk · Imagine a photo of many people crossing a street, seen from above. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a green city square with trees, grass and a playground between buildings. Describe it for one minute: who, where, what is happening, how they feel.",
+"What was your town like 50 years ago? Ask an older person!",
+"Is life better in a city or in a village?"
+],
+"lessons": [
+{
+"id": "3.1v",
+"type": "vocab",
+"title": "3.1 Key words",
+"words": [
+{
+"w": "nature",
+"p": "noun",
+"d": "trees, plants, animals, rivers — not things made by people",
+"e": "I love walking in nature.",
+"ru": "природа"
+},
+{
+"w": "park",
+"p": "noun",
+"d": "a big green place in a town with grass and trees",
+"e": "We play football in the park.",
+"ru": "парк"
+},
+{
+"w": "forest",
+"p": "noun",
+"d": "a big area with a lot of trees",
+"e": "There are bears in this forest.",
+"ru": "лес"
+},
+{
+"w": "beach",
+"p": "noun",
+"d": "the sand next to the sea",
+"e": "We swim at the beach in summer.",
+"ru": "пляж"
+},
+{
+"w": "relax",
+"p": "verb",
+"d": "to rest and feel calm",
+"e": "I relax with a book after work.",
+"ru": "отдыхать, расслабляться"
+},
+{
+"w": "visit",
+"p": "noun",
+"d": "a time when you go to a place",
+"e": "My first visit to the forest was great.",
+"ru": "посещение, визит"
+},
+{
+"w": "in a week",
+"p": "phrase",
+"d": "in seven days",
+"e": "I go to the gym three times in a week.",
+"ru": "в неделю"
+},
+{
+"w": "local",
+"p": "adjective",
+"d": "near your home",
+"e": "Our local park is very small.",
+"ru": "местный"
+}
+]
+},
+{
+"id": "3.1r",
+"type": "reading",
+"title": "3.1 Reading: Two hours of green",
+"text": "Many people feel better after a walk in the park. But how much time in nature do we need? Scientists at the University of Exeter in England wanted to find a number.\n\nDr Mat White and his team asked nearly 20,000 people in England about their week. Where did they go? How long were they in nature? How did they feel?\n\nThe answer is 120 minutes — two hours a week. People who spent at least two hours in nature were more likely to say: “My health is good, and I feel happy.” People who spent less than two hours didn’t get this benefit.\n\nAnd there is more good news. It doesn’t matter how you get your two hours. One long walk on Sunday is fine. Four short visits of 30 minutes are fine too. The result was the same for men and women, and for young and old people.\n\nYou don’t need to travel far. Parks, forests and beaches all count, and most visits in the study were close to people’s homes — within about two miles. So is there a park near you? Go and enjoy it!\n\nWritten by IF Academy from “Two hours a week is key dose of nature for health and wellbeing”, University of Exeter (13 June 2019), about a study in the journal Scientific Reports.",
+"ex": [
+{
+"t": "tf",
+"q": "You need to be in nature every day to feel good.",
+"a": false,
+"why": "Myth: two hours a week is the key"
+},
+{
+"t": "tf",
+"q": "A town park is nature too.",
+"a": true,
+"why": "Fact: parks, forests and beaches all count"
+},
+{
+"t": "tf",
+"q": "Two hours in one visit is better than four short visits.",
+"a": false,
+"why": "Myth: it doesn’t matter"
+},
+{
+"t": "tf",
+"q": "The study was in England.",
+"a": true,
+"why": "Fact"
+},
+{
+"t": "mc",
+"q": "Where is the University of Exeter?",
+"o": [
+"in Scotland",
+"in England",
+"in Wales",
+"in Ireland"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How many people were in the study?",
+"o": [
+"about 120",
+"about 2,000",
+"nearly 20,000",
+"2 million"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "How much time in nature do we need?",
+"o": [
+"30 minutes a week",
+"one hour a day",
+"two hours a week",
+"two hours a day"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What did the study find about four 30-minute visits?",
+"o": [
+"They are fine too.",
+"They don’t help.",
+"They are bad for you.",
+"Only older people get a benefit."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Where were most visits?",
+"o": [
+"abroad",
+"close to people’s homes",
+"in the mountains",
+"at the beach"
+],
+"a": 1
+}
+]
+},
+{
+"id": "3.1g",
+"type": "grammar",
+"title": "3.1 Grammar: There is / there are",
+"rule": "<p><b>singular / uncountable:</b> There’s a lake in the park., There’s some grass. — <i>there is (there’s)</i></p><p><b>plural:</b> There are three cafés., There are a lot of trees. — <i>there are</i></p><p><b>negatives and questions:</b> There isn’t a beach., Are there any parks? — <i>isn’t / aren’t · Is there…? Are there…?</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "There ___ a big forest near my village.",
+"a": [
+"is"
+]
+},
+{
+"t": "gap",
+"q": "There ___ two parks in our town.",
+"a": [
+"are"
+]
+},
+{
+"t": "gap",
+"q": "There ___ any trees on my street. It’s all buildings.",
+"a": [
+"aren’t"
+]
+},
+{
+"t": "gap",
+"q": "___ there a beach near your city?",
+"a": [
+"Is"
+]
+},
+{
+"t": "gap",
+"q": "There ___ a lot of birds in the garden today.",
+"a": [
+"are"
+]
+},
+{
+"t": "gap",
+"q": "There ___ a café in the park. You need to bring food.",
+"a": [
+"isn’t"
+]
+},
+{
+"t": "gap",
+"q": "___ there any lakes in your country?",
+"a": [
+"Are"
+]
+},
+{
+"t": "gap",
+"q": "There ___ some water in the bottle.",
+"a": [
+"is"
+]
+}
+]
+},
+{
+"id": "3.2v",
+"type": "vocab",
+"title": "3.2 Key words",
+"words": [
+{
+"w": "countryside",
+"p": "noun",
+"d": "land outside towns and cities, with fields and hills",
+"e": "My grandparents live in the countryside.",
+"ru": "сельская местность"
+},
+{
+"w": "village",
+"p": "noun",
+"d": "a very small town",
+"e": "There’s one shop in our village.",
+"ru": "деревня, село"
+},
+{
+"w": "field",
+"p": "noun",
+"d": "an area of grass or land on a farm",
+"e": "There are cows in the field.",
+"ru": "поле"
+},
+{
+"w": "hill",
+"p": "noun",
+"d": "a small mountain",
+"e": "We walked up the hill.",
+"ru": "холм"
+},
+{
+"w": "fresh air",
+"p": "phrase",
+"d": "clean air outside",
+"e": "Open the window. We need some fresh air.",
+"ru": "свежий воздух"
+},
+{
+"w": "wildlife",
+"p": "noun",
+"d": "animals and birds that live in nature",
+"e": "You can see a lot of wildlife here.",
+"ru": "дикая природа"
+},
+{
+"w": "muddy",
+"p": "adjective",
+"d": "wet and dirty with soft ground",
+"e": "My shoes are muddy after the walk.",
+"ru": "грязный, топкий"
+},
+{
+"w": "scenery",
+"p": "noun",
+"d": "what you can see in a place, like hills and lakes",
+"e": "The scenery in the mountains is beautiful.",
+"ru": "пейзаж"
+}
+]
+},
+{
+"id": "3.2l",
+"type": "podcast",
+"title": "3.2 Podcast: Talking about the countryside",
+"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/261113",
+"series": "6 Minute English",
+"intro": "BBC Learning English · Real Easy English · Nov 2026 · 6 min. Listen once for the main idea, then again for the questions.",
+"ex": [
+{
+"t": "tf",
+"q": "Georgie’s parents live in a big city.",
+"a": false,
+"why": "False: they live in a small town"
+},
+{
+"t": "tf",
+"q": "Georgie doesn’t like the mud.",
+"a": true,
+"why": "True: it makes her shoes dirty"
+},
+{
+"t": "tf",
+"q": "Neil says some parts of Scotland have bigger mountains.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "Georgie’s parents wanted her to start driving when she was 17.",
+"a": true,
+"why": "True: they were tired of driving her everywhere"
+},
+{
+"t": "mc",
+"q": "As a teenager, Neil lived in the countryside. How did he feel?",
+"o": [
+"He loved it.",
+"He was bored.",
+"He was scared."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Why is the British countryside so green, says Georgie?",
+"o": [
+"There is a lot of rain.",
+"There is a lot of sun.",
+"There are a lot of farms."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What young animal did Georgie see?",
+"o": [
+"a baby fox",
+"a baby badger",
+"a baby deer"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What does Georgie use to learn the names of trees?",
+"o": [
+"a booklet of leaf pictures",
+"a phone app",
+"a teacher"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which part of England does Neil say is probably his favourite?",
+"o": [
+"Cornwall",
+"the Lake District",
+"London"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Where did Neil visit the coast?",
+"o": [
+"in west Wales",
+"in Scotland",
+"in Devon"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What do both presenters not like?",
+"o": [
+"narrow country roads",
+"fresh air",
+"small villages"
+],
+"a": 0
+}
+]
+},
+{
+"id": "3.2g",
+"type": "grammar",
+"title": "3.2 Grammar: Prepositions of place",
+"rule": "<p><b>in · on:</b> The sheep are in the field., There’s a house on the hill. — <i>inside an area · on top of</i></p><p><b>near · next to:</b> The village is near the sea., The shop is next to the church. — <i>not far · very close, at the side</i></p><p><b>between · behind · opposite:</b> The café is between the bank and the park., There’s a forest behind the school. — <i>in the middle · at the back · facing</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "The cows are ___ the field.",
+"a": [
+"in"
+]
+},
+{
+"t": "gap",
+"q": "There’s an old castle ___ top of the hill.",
+"a": [
+"on"
+]
+},
+{
+"t": "gap",
+"q": "My house is ___ to the post office.",
+"a": [
+"next"
+]
+},
+{
+"t": "gap",
+"q": "The station is ___ the hotel and the bank.",
+"a": [
+"between"
+]
+},
+{
+"t": "gap",
+"q": "Our village is ___ a big lake. It’s only five minutes away.",
+"a": [
+"near"
+]
+},
+{
+"t": "gap",
+"q": "The garden is ___ the house. You can’t see it from the street.",
+"a": [
+"behind"
+]
+},
+{
+"t": "gap",
+"q": "The school is ___ the park, on the other side of the road.",
+"a": [
+"opposite"
+]
+},
+{
+"t": "gap",
+"q": "There’s a bird ___ the tree. Can you see it?",
+"a": [
+"in"
+]
+}
+]
+},
+{
+"id": "3.3v",
+"type": "vocab",
+"title": "3.3 Key words",
+"words": [
+{
+"w": "farm",
+"p": "noun",
+"d": "land where people grow food and keep animals",
+"e": "My uncle has a farm with 50 cows.",
+"ru": "ферма"
+},
+{
+"w": "grow",
+"p": "verb",
+"d": "to make plants come up from the ground",
+"e": "We grow tomatoes in the garden.",
+"ru": "выращивать"
+},
+{
+"w": "move",
+"p": "verb",
+"d": "to go to live in a new place",
+"e": "They moved to the city for work.",
+"ru": "переезжать"
+},
+{
+"w": "job",
+"p": "noun",
+"d": "work that you get money for",
+"e": "There are more jobs in big cities.",
+"ru": "работа"
+},
+{
+"w": "wall",
+"p": "noun",
+"d": "a tall structure of stone or brick around or in a place",
+"e": "Old cities had walls around them.",
+"ru": "стена"
+},
+{
+"w": "road",
+"p": "noun",
+"d": "a way for cars or carts between places",
+"e": "This road goes to the airport.",
+"ru": "дорога"
+},
+{
+"w": "skyscraper",
+"p": "noun",
+"d": "a very tall building",
+"e": "There are many skyscrapers in New York.",
+"ru": "небоскрёб"
+},
+{
+"w": "future",
+"p": "noun",
+"d": "the time after now",
+"e": "In the future, cars will drive themselves.",
+"ru": "будущее"
+}
+]
+},
+{
+"id": "3.3w",
+"type": "video",
+"title": "3.3 Video: Urbanization and the future of cities",
+"yt": "fKnAJCSGSdk",
+"intro": "TED-Ed · Vance Kite · YouTube · 4 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ex": [
+{
+"t": "tf",
+"q": "Today, more than half of all people live in cities.",
+"a": true,
+"why": "Fact"
+},
+{
+"t": "tf",
+"q": "100 years ago, most people lived in cities.",
+"a": false,
+"why": "Myth: only about 2 in 10"
+},
+{
+"t": "tf",
+"q": "The first people moved from place to place to find food.",
+"a": true,
+"why": "Fact"
+},
+{
+"t": "tf",
+"q": "Old cities had no walls.",
+"a": false,
+"why": "Myth: walls protected them"
+},
+{
+"t": "mc",
+"q": "About a century ago, how many people lived in cities?",
+"o": [
+"about 2 in 10",
+"about 5 in 10",
+"about 8 in 10"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What did people learn about 10,000 years ago?",
+"o": [
+"how to grow food",
+"how to build ships",
+"how to make electricity"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Why did people move from the countryside to the cities?",
+"o": [
+"for jobs",
+"for the weather",
+"for the beaches"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "In old cities, why was everything close?",
+"o": [
+"People had to walk everywhere.",
+"People liked small houses.",
+"There was no money."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Where might we grow food in future cities?",
+"o": [
+"in skyscrapers and on roofs",
+"only in the countryside",
+"in the sea"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "By the middle of this century, how many people may live in cities?",
+"o": [
+"about 30%",
+"about 50%",
+"about 70%"
+],
+"a": 2
+}
+]
+},
+{
+"id": "3.3g",
+"type": "grammar",
+"title": "3.3 Grammar: There was / there were",
+"rule": "<p><b>singular / uncountable:</b> There was a wall around the city., There was no electricity. — <i>there was</i></p><p><b>plural:</b> There were small villages., There were no cars. — <i>there were</i></p><p><b>negatives and questions:</b> There wasn’t a hospital., Were there any shops? — <i>wasn’t / weren’t · Was there…? Were there…?</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "10,000 years ago, there ___ no cities.",
+"a": [
+"were"
+]
+},
+{
+"t": "gap",
+"q": "There ___ a big wall around the old town.",
+"a": [
+"was"
+]
+},
+{
+"t": "gap",
+"q": "There ___ any cars 200 years ago.",
+"a": [
+"weren’t"
+]
+},
+{
+"t": "gap",
+"q": "___ there a school in your village when you were a child?",
+"a": [
+"Was"
+]
+},
+{
+"t": "gap",
+"q": "There ___ a lot of people at the market yesterday.",
+"a": [
+"were"
+]
+},
+{
+"t": "gap",
+"q": "There ___ any electricity in the village. People used candles.",
+"a": [
+"wasn’t"
+]
+},
+{
+"t": "gap",
+"q": "___ there any shops near your old house?",
+"a": [
+"Were"
+]
+},
+{
+"t": "gap",
+"q": "There ___ a small farm here before the new road.",
+"a": [
+"was"
+]
+}
+]
+},
+{
+"id": "s",
+"type": "speaking",
+"title": "Speaking: photos, discussion and opinions",
+"ex": []
+},
+{
+"id": "c",
+"type": "check",
+"title": "Unit check",
+"ex": [
+{
+"t": "mc",
+"q": "Which word or phrase means: “trees, plants, animals, rivers — not things made by people”?",
+"o": [
+"nature",
+"field",
+"countryside"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a big area with a lot of trees”?",
+"o": [
+"farm",
+"forest",
+"grow"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to rest and feel calm”?",
+"o": [
+"relax",
+"move",
+"scenery"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “in seven days”?",
+"o": [
+"in a week",
+"countryside",
+"grow"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “land outside towns and cities, with fields and hills”?",
+"o": [
+"road",
+"countryside",
+"scenery"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “an area of grass or land on a farm”?",
+"o": [
+"field",
+"nature",
+"farm"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “clean air outside”?",
+"o": [
+"countryside",
+"wildlife",
+"fresh air"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “wet and dirty with soft ground”?",
+"o": [
+"road",
+"muddy",
+"fresh air"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “land where people grow food and keep animals”?",
+"o": [
+"wildlife",
+"fresh air",
+"farm"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to go to live in a new place”?",
+"o": [
+"move",
+"muddy",
+"hill"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a tall structure of stone or brick around or in a place”?",
+"o": [
+"visit",
+"beach",
+"wall"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a very tall building”?",
+"o": [
+"skyscraper",
+"in a week",
+"fresh air"
+],
+"a": 0
+}
+]
+}
+]
 }
 ]
 });
