@@ -635,6 +635,7 @@
       try {
         for (var p = 1; p <= 2; p++) {
           var txt = m.texts[p] || '', tid = p === 1 ? m.t1 : m.t2;
+          var fresh = lsGet('ielts.mock'); if (fresh && fresh.id === m.id && fresh.ids && fresh.ids[p]) ids[p] = fresh.ids[p];   // another tab already saved it
           if (ids[p] || !txt.trim()) continue;
           if (words(txt) < 20) { var k = await keepWriting(tid, txt, { mockId: m.id, seconds: secs, lateSecs: lateSecs, why: 'short' }); if (k) { ids[p] = k.id; m.ids = ids; lsSet('ielts.mock', m); } continue; }
           var r;
@@ -713,7 +714,7 @@
     var full = (prof.full || []).slice().reverse(), KL = { practice: 'Practice', test: 'Skill test' };
     var rows = att.slice().reverse().map(function (a) {
       var k = kindOf(a), sk = skillOf(a);
-      return '<tr data-k="' + k + '"><td>' + when(a.at) + '</td><td><span class="badge' + (k === 'test' ? ' ai' : '') + '">' + KL[k] + '</span></td><td>' + SKN[sk] + ' · ' + (sk === 'writing' ? 'Task ' + a.part + ' · ' : '') + esc(a.title) + lateNote(a) + '</td><td>' + (a.total ? a.score + ' / ' + a.total : (a.words ? a.words + ' words' : '–')) + '</td><td><b>' + band(a.band) + '</b></td><td><small>' + statusOf(a) + (typeof a.band === 'number' ? ' · ' + methodOf(a) : '') + '</small></td><td style="white-space:nowrap"><a href="' + base + a.id + '">Report</a>' + (base === '#/report/' ? ' · <button class="linkbtn" data-del="' + a.id + '">Delete</button>' : '') + '</td></tr>';
+      return '<tr data-k="' + k + '"><td>' + when(a.at) + '</td><td><span class="badge' + (k === 'test' ? ' ai' : '') + '">' + KL[k] + '</span></td><td>' + SKN[sk] + ' · ' + (sk === 'writing' ? 'Task ' + a.part + ' · ' : '') + esc(a.title) + lateNote(a) + '</td><td>' + (a.total ? a.score + ' / ' + a.total : (a.words ? a.words + ' words' : '–')) + '</td><td><b>' + band(a.band) + '</b></td><td><small>' + statusOf(a) + (typeof a.band === 'number' && methodOf(a) === 'Answer key' ? ' · Answer key' : '') + '</small></td><td style="white-space:nowrap"><a href="' + base + a.id + '">Report</a>' + (base === '#/report/' ? ' · <button class="linkbtn" data-del="' + a.id + '">Delete</button>' : '') + '</td></tr>';
     }).concat(full.map(function (x) {
       var st = x.overall != null ? 'Completed · all four skills' : x.status === 'in_progress' ? 'In progress' : x.status === 'interrupted' ? 'Interrupted' : 'Submitted · not all four skills';
       return '<tr data-k="full"><td>' + when(x.at) + '</td><td><span class="badge gold">Full mock</span></td><td>Mock Exam ' + x.n + ' · L ' + band(x.bands && x.bands.listening) + ' · R ' + band(x.bands && x.bands.reading) + ' · W ' + band(x.bands && x.bands.writing) + ' · S ' + band(x.bands && x.bands.speaking) + '</td><td>–</td><td><b>' + band(x.overall) + '</b></td><td><small>' + st + '</small></td><td>' + (base === '#/report/' ? '<a href="#/examreport/' + x.id + '">Report</a>' : '') + '</td></tr>';

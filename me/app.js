@@ -234,6 +234,7 @@
     if (role() === 'admin' && !window.__ifaAIload) { window.__ifaAIload = true; var sc = document.createElement('script'); sc.src = '/me/ifadmin/ai-chat.js'; document.body.appendChild(sc); }
     var ifa = $('[data-nav=ifadmin]'); if (ifa) ifa.hidden = true;   // merged into Admin
     $('[data-nav=classroom]').hidden = !role();
+    var mtn = $('[data-nav=materials]'); if (mtn) mtn.hidden = !(staff() || (ME && ME.profile && ME.profile.track === 'tutor'));   // Teaching materials (director, 19 Dec 2026)
     $('[data-nav=assistant]').hidden = !role();
     var otn = $('[data-nav=teachers]'); if (otn) otn.hidden = !role();
     var lv = $('[data-nav=live]'); if (lv) { lv.hidden = !role(); lv.href = staff() ? '/live/host/' : '/live/'; }
@@ -246,7 +247,7 @@
     document.addEventListener('click', function (e) { if (mo.open && !mo.contains(e.target)) mo.open = false; }); })();
   function setNav(k) { document.querySelectorAll('.nav a').forEach(function (a) { a.classList.toggle('on', a.dataset.nav === k); }); var mo = document.getElementById('navMore'); if (mo) { mo.open = false; mo.classList.toggle('on', !!mo.querySelector('a.on')); } }
   var BOOK_NAMES = { 'b-yl-starters': 'IF Young Learners: Starters', 'b-yl-movers': 'IF Young Learners: Movers', 'b-yl-flyers': 'IF Young Learners: Flyers', 'b-ff': 'Family and Friends (Oxford)', 'b-ff1': 'Family and Friends 1 (Oxford)', 'b-ff2': 'Family and Friends 2 (Oxford)', 'b-ff3': 'Family and Friends 3 (Oxford)', 'b-yl': 'Fun for Starters / Movers (Cambridge)', 'b-ef-a0': 'English File Beginner (A0)', 'b-ef-b1p': 'English File Intermediate Plus (B1+)', 'b-ef-c1p': 'English File Advanced Plus (C1+)', 'b-flyers': 'A2 Flyers (Fun for Flyers)', 'b-starters': 'Pre A1 Starters (Fun for Starters)', 'b-movers': 'A1 Movers (Fun for Movers)', 'b-ownit2': 'Own It! 2 (Cambridge) · PET', 'b-pet': 'B1 Preliminary (PET)', 'b-ket': 'A2 Key (KET)', 'b-gold-b2': 'Gold Experience B2', 'b-teens-b1': 'English for Teens 13–15 (B1–B2)',
-    'b-speak-a2b1': 'IF Speak A2–B1', 'b-conv-b2': 'IF Conversation B2 · new', 'b-teensbook-a2b1': 'IF Teens A2–B1 · Coursebook lessons', 'b-tourism': 'IF Tourism and Hospitality · Coursebook lessons', 'b-ifge-c1': 'IF General English C1 · Video lessons', 'b-pet-teens': 'IF PET Teens B1+ · Video and article lessons', 'b-eslb-a1': 'IF Conversation A1', 'b-eslb-a2': 'IF Conversation A2', 'b-eslb-a2b1-biz': 'IF Conversation A2–B1 Business', 'b-eslb-b1': 'IF Conversation B1', 'b-eslb-b1b2-teen': 'IF Conversation B1–B2 Teens',
+    'b-speak-a2b1': 'IF Speak A2–B1', 'b-conv-b2': 'IF Conversation B2 · new', 'b-teensbook-a2b1': 'IF Teens A2–B1 · Coursebook lessons', 'b-tourism': 'IF Tourism and Hospitality · Coursebook lessons', 'b-ifge-c1': 'IF General English C1 · Video lessons', 'b-ifge-b1p': 'IF General English B1+ · Video lessons', 'b-ifge-b2': 'IF General English B2 · Video lessons', 'b-pet-teens': 'IF PET Teens B1+ · Video and article lessons', 'b-eslb-a1': 'IF Conversation A1', 'b-eslb-a2': 'IF Conversation A2', 'b-eslb-a2b1-biz': 'IF Conversation A2–B1 Business', 'b-eslb-b1': 'IF Conversation B1', 'b-eslb-b1b2-teen': 'IF Conversation B1–B2 Teens',
     'b-eslb-b2': 'IF Conversation B2 · old slides', 'b-eslb-b2c1': 'IF Conversation B2–C1', 'b-eslb-c1': 'IF Conversation C1', 'b-eslb-c1c2': 'IF Conversation C1–C2' };
   function bookOf(id) { return ((ME && ME.books) || []).filter(function (b) { return b.id === id; })[0] || (BOOK_NAMES[id] ? { id: id, title: BOOK_NAMES[id] } : /^b-(ge|ef|teens)-[a-c][0-2]$/.test(id || '') ? { id: id, title: { ge: 'IF General English ', ef: 'English File ', teens: 'IF Teens ' }[id.split('-')[1]] + id.split('-')[2].toUpperCase() } : undefined); }
   function teacherOf(id) { return ((ME && ME.teachers) || []).filter(function (t) { return t.id === id; })[0]; }
@@ -695,7 +696,7 @@
     var tick = function (a) { return '<ul class="plist">' + a.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>'; };
     var free = ['IF App: the first two units of every course', '3 games a day, at every level (Kart, Block Quest, Skill Games, Grammar Game Centre…)', 'Free placement test', 'Join IF Live games with a PIN', '2 AI practice tests a day', '6 rounds of AI practice a day', 'Notifications on Telegram'];
     var full = ['Everything in the free account', 'Every unit of every IF App course', 'Unlimited games', 'All Test Centres: A1–C1, KET, PET, Young Learners, Teens', 'IF App: 12 vocabulary courses with audio and games', 'IELTS Centre: AI marking of Writing and Speaking', 'Unlimited AI tests and AI practice', 'AI study assistant', 'Results saved on your profile'];
-    if (tutor) full = ['Every IF App course and lesson, for you and in class', 'Teach mode: big text for the projector, answers shown when you choose', 'IF Live: host class games with a PIN or QR code, with AI questions', 'All Test Centres and the IELTS lessons, Studio and Speaking Lab', 'Vocabulary, grammar and game banks for every level'];
+    if (tutor) full = ['Every IF App course and lesson, for you and in class', 'Teaching materials to download free: editable PowerPoint lessons, worksheets, answer keys and student booklets', 'Teach mode: big text for the projector, answers shown when you choose', 'IF Live: host class games with a PIN or QR code, with AI questions', 'All Test Centres and the IELTS lessons, Studio and Speaking Lab', 'Vocabulary, grammar and game banks for every level'];
     var L = plansOf(m), base = L.length ? L[0].per : 0, fp = fromPrice(m);
     var act = ME.activity || null, lost = student && ME.access === 'free', need = act ? act.need : 90;
     var actLine = act ? 'This month so far: ' + (act.score == null ? 'nothing recorded yet' : act.score + '% active') + (act.att.of ? ' · attendance ' + act.att.done + '/' + act.att.of : '') + (act.hw.of ? ' · homework ' + act.hw.pct + '%' : '') + (act.app && act.app.days != null ? ' · app use ' + act.app.days + '/' + act.app.of + ' days' : '') + '.' : '';
@@ -1186,7 +1187,7 @@
 
   /* ---------- IF Online Classroom: online lessons (Jitsi) + lesson slides (view-only) ---------- */
   var LESSONS = null, CKEYS = {}, VIEWER = null;
-  var BOOKS_ORDER = ['b-speak-a2b1', 'b-conv-b2', 'b-teensbook-a2b1', 'b-tourism', 'b-ifge-c1', 'b-teens-a2', 'b-teens-b1', 'b-ef-a0', 'b-ef-a1', 'b-ef-a2', 'b-ef-b1', 'b-ef-b1p', 'b-ef-b2', 'b-ef-c1', 'b-ef-c1p', 'b-gold-b2', 'b-teens-b2', 'b-ge-a1', 'b-ge-a2', 'b-ge-b1', 'b-ge-b2', 'b-ge-c1', 'b-ge-c2', 'b-wl', 'b-starters', 'b-movers', 'b-flyers', 'b-ket', 'b-ownit2', 'b-pet', 'b-pet-teens', 'b-ielts', 'b-giu', 'b-eslb-a1', 'b-eslb-a2', 'b-eslb-a2b1-biz', 'b-eslb-b1', 'b-eslb-b1b2-teen', 'b-eslb-b2', 'b-eslb-b2c1', 'b-eslb-c1', 'b-eslb-c1c2'];
+  var BOOKS_ORDER = ['b-speak-a2b1', 'b-conv-b2', 'b-teensbook-a2b1', 'b-tourism', 'b-ifge-b1p', 'b-ifge-b2', 'b-ifge-c1', 'b-teens-a2', 'b-teens-b1', 'b-ef-a0', 'b-ef-a1', 'b-ef-a2', 'b-ef-b1', 'b-ef-b1p', 'b-ef-b2', 'b-ef-c1', 'b-ef-c1p', 'b-gold-b2', 'b-teens-b2', 'b-ge-a1', 'b-ge-a2', 'b-ge-b1', 'b-ge-b2', 'b-ge-c1', 'b-ge-c2', 'b-wl', 'b-starters', 'b-movers', 'b-flyers', 'b-ket', 'b-ownit2', 'b-pet', 'b-pet-teens', 'b-ielts', 'b-giu', 'b-eslb-a1', 'b-eslb-a2', 'b-eslb-a2b1-biz', 'b-eslb-b1', 'b-eslb-b1b2-teen', 'b-eslb-b2', 'b-eslb-b2c1', 'b-eslb-c1', 'b-eslb-c1c2'];
   var REPLACED_BY = { 'b-teens-a2': 'b-teensbook-a2b1', 'b-ge-a2': 'b-speak-a2b1', 'b-ge-b2': 'b-conv-b2' };   // AI-written slides and coursebook give way to the IF coursebook and its lessons (the app course stays)
   var COURSEBOOKS = { 'b-teens-a2': 1, 'b-ge-a1': 1, 'b-ge-a2': 1, 'b-ge-b1': 1, 'b-ge-b2': 1, 'b-ge-c1': 1, 'b-ge-c2': 1 };   // IF's own courses: online + PDF coursebook
   function meetUrl(c) { return 'https://meet.jit.si/' + encodeURIComponent(c.meet) + '#userInfo.displayName=%22' + encodeURIComponent((ME && ME.profile && ME.profile.name) || '') + '%22'; }
@@ -1231,7 +1232,7 @@
   var ESLB_BY_LEVEL = {};   // the ESL Brains conversation lessons were taken off the site (director, 12 Dec 2026)
   function studentBooks() {
     var keys = (window.IFClass && IFClass.keys(ME)) || (ME && ME.profile && ME.profile.study) || [], out = [];   // no class: the course chosen at registration
-    keys.forEach(function (k) { var b = /^book:/.test(k) ? 'b-' + k.slice(5) : /^ge:/.test(k) ? 'b-ge-' + k.slice(3).toLowerCase() : k === 'ket' ? 'b-ket' : k === 'pet' ? 'b-pet' : k === 'yl:flyers' ? 'b-flyers' : k === 'yl:starters' ? 'b-starters' : k === 'yl:movers' ? 'b-movers' : k === 'ielts' ? 'b-ielts' : ''; if (b && out.indexOf(b) < 0) out.push(b); if (b === 'b-pet' && out.indexOf('b-ownit2') < 0) out.push('b-ownit2'); if (b === 'b-pet' && out.indexOf('b-pet-teens') < 0) out.push('b-pet-teens'); });
+    keys.forEach(function (k) { var b = /^book:/.test(k) ? 'b-' + k.slice(5) : /^ge:/.test(k) ? 'b-ge-' + k.slice(3).toLowerCase() : k === 'ket' ? 'b-ket' : k === 'pet' ? 'b-pet' : k === 'yl:flyers' ? 'b-flyers' : k === 'yl:starters' ? 'b-starters' : k === 'yl:movers' ? 'b-movers' : k === 'ielts' ? 'b-ielts' : ''; if (b && out.indexOf(b) < 0) out.push(b); if (b === 'b-pet' && out.indexOf('b-ownit2') < 0) out.push('b-ownit2'); if (b === 'b-pet' && out.indexOf('b-pet-teens') < 0) out.push('b-pet-teens'); if (b === 'b-ge-b2' && out.indexOf('b-ifge-b2') < 0) out.push('b-ifge-b2'); });
     // IF Conversation (ESL Brains lessons, director 30 Nov 2026): the conversation books of the student's level
     keys.forEach(function (k) {
       var lv = /^(ge|be):/.test(k) ? k.split(':')[1].toUpperCase() : /^book:/.test(k) ? BOOK_LEVEL[k.slice(5)] : { ket: 'A2', pet: 'B1', 'yl:flyers': 'A2', ielts: 'B2' }[k];
@@ -1242,12 +1243,54 @@
     ((ME && ME.classes) || []).forEach(function (c) { [c.deckBook, c.bookId].concat(c.deckBooks || []).forEach(function (b) { if (b && out.indexOf(b) < 0) out.push(b); }); });
     return out;
   }
+  /* Teaching materials (director, 19 Dec 2026): "Make the materials (worksheets/booklets and lesson ppt) on sale for teachers who
+     subscribed. They can access and download the materials for free." IF Academy's own courses: the editable PowerPoint of every
+     lesson (lessons/<deck>/slides.pptx, made by tools/<course>/to-pptx-edit.py --site), the worksheet, the answer key and the
+     student booklet. Free to download for IF Academy staff and for teachers with a paid Teacher plan (not during the free trial);
+     everyone else sees the list and the way to the Teacher plan. The files themselves are ordinary site files. */
+  var MATERIALS = [
+    { book: 'b-ifge-b1p', title: 'IF General English B1+', sub: 'Teens and adults · real articles, BBC podcasts and TED-Ed videos', booklet: '/lessons/ifge-b1p-booklet.pdf', pptx: true },
+    { book: 'b-ifge-b2', title: 'IF General English B2', sub: 'Teens and adults · real articles, BBC podcasts and TED-Ed videos', booklet: '/lessons/ifge-b2-booklet.pdf', pptx: true },
+    { book: 'b-ifge-c1', title: 'IF General English C1', sub: 'Adults · video lessons', booklet: '', pptx: false },
+    { book: 'b-pet-teens', title: 'IF PET Teens B1+', sub: 'Ages 12–14 · B1 Preliminary practice with real articles and videos', booklet: '/lessons/pet-teens-booklet.pdf', pptx: true }
+  ];
+  function canMaterials() { var p = ME && ME.profile; return staff() || !!(p && p.track === 'tutor' && paidActive(p)); }
+  async function vMaterials(sel) {
+    setNav('materials'); if (!USER) return go('#/login'); if (!role()) return go('#/activate');
+    view.innerHTML = '<p style="margin-top:30px"><span class="spin"></span></p>';
+    var idx = await lessonsIndex(), ok = canMaterials(), p = ME.profile || {}, tutor = p.track === 'tutor';
+    var books = MATERIALS.map(function (m) { return Object.assign({}, m, { decks: idx.decks.filter(function (d) { return d.book === m.book && d.ws; }) }); }).filter(function (m) { return m.decks.length; });
+    var cur = books.filter(function (m) { return m.book === sel; })[0] || books[0];
+    var lock = function (label) { return '<span class="btn ghost sm off" title="Free with the Teacher plan">🔒 ' + label + '</span>'; };
+    var dl = function (href, label, file) { return ok ? '<a class="btn ghost sm" href="' + href + '" download="' + esc(file) + '" target="_blank" rel="noopener">' + label + '</a>' : lock(label); };
+    var safe = function (t) { return String(t).replace(/[\\\/:*?"<>|]+/g, ' ').replace(/\s+/g, ' ').trim(); };
+    var h = '<section class="hero" style="padding-bottom:6px"><div class="eyebrow">' + (staff() ? 'IF Academy teachers' : 'Teacher plan') + '</div><h1>Teaching materials</h1><p class="lead">' +
+      'IF Academy’s own courses, ready to teach: an editable PowerPoint for every lesson, the student worksheet, the answer key and a printable student booklet for the whole course. ' +
+      (ok ? (staff() ? 'Free for IF Academy teachers.' : 'Included in your Teacher plan' + (p.paidUntil ? ' (until ' + esc(when(p.paidUntil)) + ')' : '') + ': download as many as you need.') :
+        tutor ? 'Free to download with the Teacher plan.' : 'For teachers with the Teacher plan.') + '</p></section>';
+    if (!ok) h += '<section class="section"><div class="panel wide"><h2>' + (tutor && trialOn(p) ? 'Downloads open with a paid Teacher plan' : 'Download everything with the Teacher plan') + '</h2><p class="sub">' +
+      (tutor && trialOn(p) ? 'During the free trial you can teach every lesson on screen in IF App. Choose a plan to download the PowerPoints, worksheets and booklets.' : 'The Teacher plan includes every IF App course and lesson for your classes, Teach mode and IF Live, and all these materials to download free.') +
+      '</p><div class="row" style="gap:10px;flex-wrap:wrap"><a class="btn gold" href="' + (tutor ? '#/upgrade' : '/me/#/register/teacher') + '">' + (tutor ? 'Choose a Teacher plan' : 'Get the Teacher plan') + '</a></div></div></section>';
+    h += '<section class="section"><div class="chips" style="margin-bottom:14px">' + books.map(function (m) { return '<a class="chip' + (m === cur ? ' on' : '') + '" href="#/materials/' + m.book + '">📘 ' + esc(m.title) + ' · ' + m.decks.length + '</a>'; }).join('') + '</div>';
+    if (cur) {
+      h += '<div class="panel wide"><h2>' + esc(cur.title) + '</h2><p class="sub">' + esc(cur.sub) + ' · ' + cur.decks.length + ' lessons of 90 minutes</p>' +
+        (cur.booklet ? '<p style="margin:10px 0 4px">' + dl(cur.booklet, '📘 Student booklet: all worksheets, answer keys at the back (PDF)', cur.title + ' – student booklet.pdf') + '</p>' : '') +
+        '<div class="mrows" style="margin-top:12px">' + cur.decks.map(function (d) {
+          var nm = safe(d.unit + ' ' + d.title), base = '/lessons/' + d.id + '/';
+          return '<div class="mrow"><div><b>' + esc(d.unit) + ' ' + esc(d.title) + '</b><small>' + d.slides + ' slides' + (staff() ? ' · <a href="#/present/' + d.id + '">open in class</a>' : '') + '</small></div><div class="row" style="gap:6px;flex-wrap:wrap;justify-content:flex-end">' +
+            (cur.pptx ? dl(base + 'slides.pptx?v=' + d.v, '⬇ Slides (PowerPoint)', nm + ' – slides.pptx') : '') +
+            dl(base + 'worksheet.pdf?v=' + d.v, '⬇ Worksheet', nm + ' – student worksheet.pdf') +
+            (d.wk ? dl(base + 'key.pdf?v=' + d.v, '⬇ Answer key', nm + ' – answer key.pdf') : '') + '</div></div>';
+        }).join('') + '</div><p class="small" style="margin-top:12px">The PowerPoints open in PowerPoint, Keynote and Google Slides; the answers appear on click, as in IF Online Classroom. Photos are from Unsplash, credited on the slides.</p></div>';
+    }
+    view.innerHTML = h + '</section>';
+  }
   async function vClassroom(tab) {
     setNav('classroom'); if (!role()) return go('#/');
     view.innerHTML = '<p style="margin-top:30px"><span class="spin"></span></p>';
     var cl = (await api('classroom')).classes || [];
     var h = '<div class="ifc"><section class="hero ifc-hero" style="padding-bottom:6px"><div class="eyebrow">IF Online Classroom</div><h1>' + (staff() ? 'Classroom' : 'Your lessons') + '</h1><p class="lead">' +
-      (staff() ? 'Your classes, their books and online lessons.' : 'Your course book and your online lessons.') + '</p></section>';
+      (staff() ? 'Your classes, their books and online lessons.' : 'Your course book and your online lessons.') + '</p>' + (staff() ? '<p style="margin-top:8px"><a class="btn ghost sm" href="#/materials">⬇ Teaching materials: PowerPoints, worksheets, booklets</a></p>' : '') + '</section>';
     var online = '<h3 style="margin:34px 0 10px">Online lessons</h3>' + (cl.length ? (staff()
       ? '<p class="small" style="margin-bottom:10px"><b>Join online lesson</b> puts the video call and your slides on one page: students see the slide you show, click by click — no screen sharing needed.</p><div class="mrows">' + cl.map(function (c) {
           return '<div class="mrow"><div><b>' + esc(c.label) + '</b><small>' + esc(c.schedule || (/individual/i.test(c.label) ? 'Timetable not set yet' + (role() === 'admin' ? ' · add it in Admin → Classes' : '') : '')) + '</small></div><a class="btn sm" href="#/room/' + esc(c.id) + '">▶ Join online lesson</a><button class="btn ghost sm" data-copy="' + esc(location.origin + '/me/#/room/' + c.id) + '">🔗 Copy student link</button></div>';
@@ -1293,11 +1336,23 @@
     };
     var bookDrop = function (c, b) { return '<button class="btn ghost sm" style="margin-left:auto" data-bookdrop="' + esc(c.id) + '" data-book="' + esc(b) + '" data-have="' + esc((c.deckBooks || []).join(',')) + '">✕ Remove this book from the class</button>'; };
     /* several lesson books per class (director, 12 Dec 2026): one card per book; the first is the class's main book */
+    var geMain = function (c) {
+      var bk = c.bookId ? bookOf(c.bookId) : null, text = (c.label || '') + ' ' + ((bk && bk.title) || ''), t = text.toLowerCase();
+      if (/^c-ind-/.test(c.id || '') || /individual|1[- ]?(to|on)[- ]?1/.test(t)) return '';                       // one-to-one lessons keep their own plan
+      if (/starters|movers|flyers|young|kids|family and friends/.test(t)) return '';                                  // children: book-based (18 Dec 2026)
+      if (/\b(pet|ket|ielts|fce|cae|preliminary|a2 key|b2 first)\b|business|tourism/.test(t)) return '';            // exam and specialist groups
+      var lv = /b1\s*(\+|plus)|intermediate\s*(\+|plus)/.test(t) ? 'b1p' : String((window.IFClass && IFClass.level(text)) || '').toLowerCase();
+      if (lv === 'a0') lv = 'a1'; if (!lv) return '';
+      return ['b-ifge-' + lv, 'b-ge-' + lv].concat(lv === 'b1p' ? ['b-ge-b1'] : []).filter(function (x) { return byBook[x]; })[0] || '';
+    };
     var pinned = [];
     cl.forEach(function (c) {
-      var b = (c.deckBook && byBook[c.deckBook]) ? c.deckBook : (c.bookId && byBook[c.bookId]) ? c.bookId : (!staff() && mineBooks.filter(function (x) { return byBook[x]; })[0]) || '';
+      /* Director, 19 Dec 2026: "Make the General English the main materials assigned to offline groups too except when a teacher
+         assigns extra materials like English files." A group's main book is the IF General English of its level (the video lessons
+         where they exist) unless a teacher has chosen a book for it; the coursebook set in Admin stays as a second tab. */
+      var b = (c.deckBook && byBook[c.deckBook]) ? c.deckBook : geMain(c) || ((c.bookId && byBook[c.bookId]) ? c.bookId : (!staff() && mineBooks.filter(function (x) { return byBook[x]; })[0]) || '');
       // one card per class (director, 12 Dec 2026: two PET cards looked like two classes); its books are tabs inside the card
-      var books = [b].concat((c.deckBooks || []).filter(function (x) { return x !== b && byBook[x]; })).filter(Boolean), sel = lsGet('ifc:bk:' + c.id);
+      var books = [b].concat((c.deckBooks || []).filter(function (x) { return x !== b && byBook[x]; })).concat(c.bookId && c.bookId !== b && byBook[c.bookId] && (c.deckBooks || []).indexOf(c.bookId) < 0 ? [c.bookId] : []).filter(Boolean), sel = lsGet('ifc:bk:' + c.id);
       var cur = books.indexOf(sel) >= 0 ? sel : b;
       pinned.push({ c: c, book: cur, main: b, books: books, list: cur ? byBook[cur] : [], taught: c.taught || {} });
     });
@@ -1335,7 +1390,9 @@
         (p.book && cbFor(p.book) ? (cbFor(p.book).ready ? '<a class="btn gold sm" href="#/books/read/' + esc(cbFor(p.book).id) + '">📖 ' + (staff() ? 'Student’s book' : 'Open my coursebook') + '</a>' : '<span class="btn ghost sm off" title="The PDF is not uploaded yet">📖 Coursebook coming soon</span>') : '') +
         '<a class="btn ' + (next ? 'ghost ' : '') + 'sm" href="#/room/' + esc(p.c.id) + '">▶ ' + 'Join online lesson' + '</a>' +
         /* Director, 19 Dec 2026: the PET Teens booklet (all worksheets + answer keys) from the class panel, for teachers and students */
-        (p.book === 'b-pet-teens' || (p.books && p.books.indexOf('b-pet-teens') >= 0) ? '<a class="btn ghost sm" href="/lessons/pet-teens-booklet.pdf?v=20261219b" target="_blank" rel="noopener" download>📘 Booklet (PDF)</a>' : '') +
+        (p.book === 'b-pet-teens' || (p.books && p.books.indexOf('b-pet-teens') >= 0) ? '<a class="btn ghost sm" href="/lessons/pet-teens-booklet.pdf?v=20261219c" target="_blank" rel="noopener" download>📘 Booklet (PDF)</a>' : '') +
+        (p.book === 'b-ifge-b2' || (p.books && p.books.indexOf('b-ifge-b2') >= 0) ? '<a class="btn ghost sm" href="/lessons/ifge-b2-booklet.pdf?v=20261219b" target="_blank" rel="noopener" download>📘 B2 booklet (PDF)</a>' : '') +
+        (p.book === 'b-ifge-b1p' || (p.books && p.books.indexOf('b-ifge-b1p') >= 0) ? '<a class="btn ghost sm" href="/lessons/ifge-b1p-booklet.pdf?v=20261219c" target="_blank" rel="noopener" download>📘 B1+ booklet (PDF)</a>' : '') +
         (staff() ? '<button class="btn ghost sm" data-copy="' + esc(location.origin + '/me/#/room/' + p.c.id) + '">🔗 Student link</button>' + bookPick(p.c, p.main) : '') + '</div>' +
         (p.list.length ? '<div class="decks">' + p.list.map(function (d) { var t = p.taught[d.id]; return '<a class="deck' + (t ? ' done' : '') + '" href="#/present/' + d.id + '/' + esc(p.c.id) + '"><b>' + (t ? '✓' : esc(d.unit)) + '</b><span>' + (t ? esc(d.unit) + ' · ' : '') + esc(d.title) + '</span><small>' + (t === 'earlier' ? 'Done earlier' : t ? 'Done ' + esc(t.slice(8) + '.' + t.slice(5, 7)) : d.slides + ' slides') + '</small></a>'; }).join('') + '</div>' : '<div class="empty">Open any lesson from the library while teaching this class and its book is pinned here.</div>') +
         '</div></details>';
@@ -1371,7 +1428,7 @@
       out.innerHTML = '<div class="libhead">' + cover(book) + '<div><div class="eyebrow">' + esc(GROUPS[groupOf(book)][0]) + '</div><h2>' + esc(bname(book)) + '</h2><p class="small">' + byBook[book].length + ' lessons · slides open here and are not downloadable</p>' +
         (staff() && COURSEBOOKS[book] ? '<div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap"><a class="btn sm" target="_blank" rel="noopener" href="/a/coursebook/?c=' + book.slice(2) + '">📘 Online coursebook ↗</a><button class="btn ghost sm" id="cbpdf" data-c="' + book.slice(2) + '">⬇ Printable PDF</button><a class="btn ghost sm" target="_blank" rel="noopener" href="/a/block-quest/?course=' + book.slice(2) + '">⛏️ Block Quest</a><a class="btn ghost sm" target="_blank" rel="noopener" href="/live/host/?bank=v-' + book.slice(2) + '">🎮 IF Live</a></div>' : '') + '</div></div>' +
         (REPLACED_BY[book] && byBook[REPLACED_BY[book]] ? '<div class="empty" style="margin:12px 0;text-align:left">These slides and this coursebook are being replaced by <b>' + esc(bname(REPLACED_BY[book])) + '</b> (' + byBook[REPLACED_BY[book]].length + ' lessons ready so far). The course in the IF App stays. <a href="#/classroom/' + REPLACED_BY[book] + '">Open the new lessons →</a></div>' : '') +
-        (byBook[book].some(function (d) { return d.ws; }) ? '<div class="empty" style="margin:12px 0;text-align:left">' + (book === 'b-pet-teens' ? '<a class="btn sm" style="margin-bottom:8px" href="/lessons/pet-teens-booklet.pdf?v=20261219b" target="_blank" rel="noopener" download>📘 Student booklet: all 36 worksheets, answer keys at the back (PDF)</a><br>' : '') + '<b>Worksheets (PDF, to print):</b> ' + byBook[book].filter(function (d) { return d.ws; }).map(function (d) { return '<a href="/lessons/' + d.id + '/worksheet.pdf?v=' + d.v + '" target="_blank" rel="noopener">' + esc(d.unit + ' ' + d.title) + '</a>' + (d.wk ? ' (<a href="/lessons/' + d.id + '/key.pdf?v=' + d.v + '" target="_blank" rel="noopener">answer key</a>)' : ''); }).join(' · ') + '</div>' : '') +
+        (byBook[book].some(function (d) { return d.ws; }) ? '<div class="empty" style="margin:12px 0;text-align:left">' + (book === 'b-pet-teens' ? '<a class="btn sm" style="margin-bottom:8px" href="/lessons/pet-teens-booklet.pdf?v=20261219c" target="_blank" rel="noopener" download>📘 Student booklet: all 36 worksheets, answer keys at the back (PDF)</a><br>' : '') + (book === 'b-ifge-b2' ? '<a class="btn sm" style="margin-bottom:8px" href="/lessons/ifge-b2-booklet.pdf?v=20261219b" target="_blank" rel="noopener" download>📘 Student booklet: all 36 worksheets, answer keys at the back (PDF)</a><br>' : '') + (book === 'b-ifge-b1p' ? '<a class="btn sm" style="margin-bottom:8px" href="/lessons/ifge-b1p-booklet.pdf?v=20261219c" target="_blank" rel="noopener" download>📘 Student booklet: all 36 worksheets, answer keys at the back (PDF)</a><br>' : '') + '<b>Worksheets (PDF, to print):</b> ' + byBook[book].filter(function (d) { return d.ws; }).map(function (d) { return '<a href="/lessons/' + d.id + '/worksheet.pdf?v=' + d.v + '" target="_blank" rel="noopener">' + esc(d.unit + ' ' + d.title) + '</a>' + (d.wk ? ' (<a href="/lessons/' + d.id + '/key.pdf?v=' + d.v + '" target="_blank" rel="noopener">answer key</a>)' : ''); }).join(' · ') + '</div>' : '') +
         '<div class="decks">' + byBook[book].map(function (d) { return deckHTML(d); }).join('') + '</div>';
       wirePdf(); tilt();
     };
@@ -3838,6 +3895,7 @@
         case 'room': return vRoom(parts[1], parts[2]);
         case 'assistant': return vAssistant();
         case 'upgrade': return vUpgrade();
+        case 'materials': return vMaterials(parts[1]);
         case 'results': return vResults();
         case 'feedback': return vFeedback();
         case 'teacher': return vTeacher(parts[1]);

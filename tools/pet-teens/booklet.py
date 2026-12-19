@@ -9,17 +9,24 @@ from reportlab.lib.colors import HexColor
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '../..'))
 FONTS = os.environ.get('IF_FONTS', '/tmp/pt/node_modules/@fontsource')
-OUT = os.path.join(ROOT, 'lessons/pet-teens-booklet.pdf')
 e = html.escape
 def _load(f):
     sp = importlib.util.spec_from_file_location(f[:-3], os.path.join(HERE, f)); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m); return m
 UNITS = [_load(f) for f in sorted((f for f in os.listdir(HERE) if re.match(r'unit\d+\.py$', f)), key=lambda f: int(re.findall(r'\d+', f)[0]))]
-decks = {d['id']: d for d in json.load(open(os.path.join(ROOT, 'lessons/index.json')))['decks'] if d['book'] == 'b-pet-teens'}
+# Course settings: tools/pet-teens uses the defaults; another course folder links to this script and sets these in course.py.
+_C = _load('course.py') if os.path.exists(os.path.join(HERE, 'course.py')) else None
+_g = lambda k, v: getattr(_C, k, v) if _C else v
+PREFIX = _g('PREFIX', 'pet-teens'); BOOK = _g('BOOK', 'b-pet-teens')
+B_TITLE = _g('BOOKLET_TITLE', 'IF PET Teens B1+')
+B_BLURB = _g('BOOKLET_BLURB', 'Worksheets for all 12 units and 36 lessons: real articles, BBC podcasts and TED-Ed videos, PET Reading, Listening, Speaking and Writing practice. Answer keys are at the back.')
+B_LEVEL = _g('BOOKLET_LEVEL', 'B1 Preliminary · ages 12–14')
+OUT = os.path.join(ROOT, f'lessons/{PREFIX}-booklet.pdf')
+decks = {d['id']: d for d in json.load(open(os.path.join(ROOT, 'lessons/index.json')))['decks'] if d['book'] == BOOK}
 
 lessons = []   # (unit module, deck)
 for U in UNITS:
     for k in (1, 2, 3):
-        d = decks.get(f'pet-teens-{U.UNIT["n"]}-{k}')
+        d = decks.get(f'{PREFIX}-{U.UNIT["n"]}-{k}')
         if d and os.path.exists(os.path.join(ROOT, 'lessons', d['id'], 'worksheet.pdf')): lessons.append((U, d))
 if len(lessons) != 36: print('warning:', len(lessons), 'lessons found')
 pages = lambda p: len(PdfReader(p).pages)
@@ -51,9 +58,9 @@ CSS = f"""<style>{FONTCSS}@page{{size:A4;margin:0}}*{{box-sizing:border-box}}bod
 def front_html(start_ws, start_key):
     units = ''.join(f'<div><b>{e(U.UNIT["n"])}</b>{e(U.UNIT["title"])}</div>' for U in UNITS)
     cover = (f'<div class="pg cover"><div class="bar"></div><img src="{SHIELD}"><div class="k">INTELLECT FIRST ACADEMY · STUDENT’S BOOKLET</div>'
-             f'<h1>IF PET Teens B1+</h1><p>Worksheets for all 12 units and 36 lessons: real articles, BBC podcasts and TED-Ed videos, PET Reading, Listening, Speaking and Writing practice. Answer keys are at the back.</p>'
+             f'<h1>{e(B_TITLE)}</h1><p>{e(B_BLURB)}</p>'
              f'<div class="name">Name<span></span></div><div class="units">{units}</div>'
-             f'<div class="foot"><span>B1 Preliminary · ages 12–14</span><span>IF Academy · Al-Farabi 19, Kostanay · intellectfirst.com</span></div></div>')
+             f'<div class="foot"><span>{e(B_LEVEL)}</span><span>IF Academy · Al-Farabi 19, Kostanay · intellectfirst.com</span></div></div>')
     toc = '<div class="pg toc"><h2>Contents</h2><div class="s">Each lesson’s worksheet, in the order you study them. Answers start on page ' + str(start_key) + '.</div>'
     i = 0; toc += '<div class="cols">'
     for U in UNITS:
@@ -67,7 +74,7 @@ def front_html(start_ws, start_key):
     toc += f'<div class="ak">Answer keys (all lessons)<span></span><b>{start_key}</b></div></div>'
     return cover + toc
 def divider_html():
-    return ('<div class="pg div"><div class="bar"></div><div class="k">IF PET TEENS B1+</div><h2>Answer keys</h2>'
+    return (f'<div class="pg div"><div class="bar"></div><div class="k">{e(B_TITLE.upper())}</div><h2>Answer keys</h2>'
             '<p>Do each worksheet first, then check your answers here. The keys are in the same order as the lessons. For writing tasks, compare your work with the model answer: yours can be different and still be very good.</p></div>')
 
 def render(html_parts):
@@ -118,6 +125,6 @@ for i, page in enumerate(w.pages):
 for page in w.pages:
     page.compress_content_streams()
 w.compress_identical_objects(remove_duplicates=True, remove_unreferenced=True)
-w.add_metadata({'/Title': 'IF PET Teens B1+ · Student’s booklet', '/Author': 'IF Academy'})
+w.add_metadata({'/Title': B_TITLE + ' · Student’s booklet', '/Author': 'IF Academy'})
 with open(OUT, 'wb') as f: w.write(f)
 print(OUT, len(w.pages), 'pages;', len(lessons), 'lessons; answer keys from page', start_key, '; contents', toc_pages, 'page(s)')

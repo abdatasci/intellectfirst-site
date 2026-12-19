@@ -2,6 +2,7 @@
 """Editable PowerPoint versions of the IF PET Teens decks (real text boxes, the same slides and clicks as the site).
 
     python3 tools/pet-teens/to-pptx-edit.py <out folder> [unit numbers]
+    python3 tools/<course>/to-pptx-edit.py --site [unit numbers]   -> lessons/<deck>/slides.pptx (Teaching materials)
 
 Fonts: Cambria (headings) and Calibri (text), the IF brand pair, so the files look right on any Mac or PC.
 Answers appear on click, as on the site: in the gap exercises the answer appears at the end of the line.
@@ -21,12 +22,23 @@ def _load(f):
 UNITS = [_load(f) for f in sorted((f for f in os.listdir(HERE) if re.match(r'unit\d+\.py$', f)), key=lambda f: int(re.findall(r'\d+', f)[0]))]
 U = UNITS[0]
 OUT = sys.argv[1]
+SITE = OUT == '--site'
+# Course settings: tools/pet-teens uses the defaults; another course folder links to this script and sets them in course.py.
+_C = _load('course.py') if os.path.exists(os.path.join(HERE, 'course.py')) else None
+P2_CHIP = getattr(_C, 'P2_CHIP', 'PET Part 2'); P3_CHIP = getattr(_C, 'P3_CHIP', 'PET Part 3')
+P3_LANG = getattr(_C, 'P3_LANG', 'Part 3: useful language')
+P3_END = getattr(_C, 'P3_END', ['I agree with you. / I see what you mean, but…', 'I think we both like… best, don’t we?'])
 PX = 12192000 / 1440            # one site pixel in EMU
 def X(v): return Emu(int(v * PX))
 def PTS(px): return Pt(px * 0.6667)
 NAVY, GOLD, INK, GREY, PAPER, CARD, LINE, GREEN, RED, SAND = '1A2744', 'B8902E', '1A2744', '4B5563', 'FBF9F4', 'FFFFFF', 'E8E4DA', '2E7D55', 'B4473C', 'F3E7C6'
 HF, BF = 'Cambria', 'Calibri'
 L = 'ABCDEFGH'
+
+def jpg_of(path, size=None):   # photos as JPEG: a PNG copy made each deck about 3 MB
+    im = Image.open(path).convert('RGB')
+    if size: im.thumbnail(size)
+    b = io.BytesIO(); im.save(b, 'JPEG', quality=85); b.seek(0); return b
 
 def png_of(path, size=None):
     im = Image.open(path).convert('RGBA')
@@ -216,7 +228,8 @@ def deck(les, exn):
             kind = {'article': 'THE REAL ARTICLE', 'podcast': 'THE REAL PODCAST', 'video': 'THE REAL VIDEO'}[md['type']]
             s = new(eb, b['title'], b['instr'], [('Scan or click', ''), ws])
             box(s, 54, 172, 920, 470); text(s, 90, 200, 860, 26, kind, size=14, bold=True, color=GOLD)
-            text(s, 90, 236, 860, 120, md['title'], size=42, font=HF, bold=True); text(s, 90, 370, 860, 30, md['src'], size=21, color=GREY)
+            tl = len(md['title']); text(s, 90, 236, 860, 200 if tl > 60 else 120, md['title'], size=42 if tl <= 45 else 34 if tl <= 60 else 30, font=HF, bold=True)
+            text(s, 90, 450 if tl > 60 else 370, 860, 30, md['src'], size=21, color=GREY)
             pb = box(s, 90, 560, 520, 56, fill=NAVY, line=None, radius=0.15)
             text(s, 0, 0, 0, 0, '▶  ' + {'article': 'Open the article', 'podcast': 'Play the podcast', 'video': 'Play the video'}[md['type']], size=20, bold=True, color='FFFFFF', align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE, shape=pb)
             pb.click_action.hyperlink.address = md['url']
@@ -313,8 +326,8 @@ def deck(les, exn):
             text(s, 0, 0, 0, 0, b['centre'], size=25, font=HF, bold=True, color='FFFFFF', align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE, shape=c)
             for (x, y), o in zip(pos, b['items']):
                 bb = box(s, x, y, 340, 72); text(s, 0, 0, 0, 0, o, size=21, bold=True, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE, shape=bb)
-            s = new(eb, 'Part 3: useful language', 'Talk for two or three minutes. Agree, disagree and decide together.', [('PET Part 3', ''), ws])
-            for i, x in enumerate(b['starters'] + ['I agree with you. / I see what you mean, but…', 'I think we both like… best, don’t we?']):
+            s = new(eb, P3_LANG, 'Talk for two or three minutes. Agree, disagree and decide together.', [(P3_CHIP, ''), ws])
+            for i, x in enumerate(b['starters'] + list(P3_END)):
                 y = 168 + i * 92; box(s, 54, y, 1320, 80); num(s, 78, y + 27, i + 1); text(s, 122, y, 1230, 80, x, size=27, anchor=MSO_ANCHOR.MIDDLE)
         elif t == 'write':
             s = new(eb, b['title'], b['instr'], [('20 min', ''), ws]); G = []
@@ -351,10 +364,10 @@ def deck(les, exn):
         elif t == 'p2':
             for k, ph in enumerate(b['photos']):
                 ab = 'AB'[k]
-                s = new(eb, 'PET Speaking Part 2: photo ' + ab, f'Student {ab}: talk about the photo for one minute. Student {"BA"[k]}: listen, then answer the question.', [('1 min each', ''), ('PET Part 2', ''), ws]); G = []
+                s = new(eb, ('PET Speaking Part 2' if _C is None else b['title']) + ': photo ' + ab, f'Student {ab}: talk about the photo for one minute. Student {"BA"[k]}: listen, then answer the question.', [('1 min each', ''), (P2_CHIP, ''), ws]); G = []
                 im = Image.open(os.path.join(HERE, 'photos', ph['img'])); r = min(860 / im.width, 560 / im.height); w_, h_ = im.width * r, im.height * r
                 box(s, 54, 168, 880, 580, fill='F2F1EE', line=None)
-                s.shapes.add_picture(png_of(os.path.join(HERE, 'photos', ph['img']), (1600, 1600)), X(54 + (880 - w_) / 2), X(168 + (580 - h_) / 2), X(w_), X(h_))
+                s.shapes.add_picture(jpg_of(os.path.join(HERE, 'photos', ph['img']), (1600, 1600)), X(54 + (880 - w_) / 2), X(168 + (580 - h_) / 2), X(w_), X(h_))
                 text(s, 54, 752, 880, 22, f'Photo: {ph["credit"]} / Unsplash', size=11, color='6B7280')
                 text(s, 956, 168, 420, 24, 'TALK ABOUT', size=13, bold=True, color=GOLD)
                 for i, q in enumerate(b['prompts']):
@@ -392,9 +405,12 @@ if __name__ == '__main__':
     only = set(sys.argv[2:])
     for UM in UNITS:
         if only and UM.UNIT['n'] not in only: continue
-        U = UM; od = os.path.join(OUT, f'Unit {U.UNIT["n"]}'); os.makedirs(od, exist_ok=True)
+        U = UM; od = os.path.join(OUT, f'Unit {U.UNIT["n"]}')
+        if not SITE: os.makedirs(od, exist_ok=True)
         for les in U.LESSONS:
             exn = {bi: bi + 1 for bi in range(len(les['blocks']))}
             prs = deck(les, exn)
-            f = os.path.join(od, f'{les["n"]} {les["title"]} – slides.pptx'); prs.save(f)
+            # --site: the copy teachers on the Teacher plan download in IF Classroom → Teaching materials (lessons/<deck>/slides.pptx)
+            f = os.path.join(ROOT, 'lessons', f'{getattr(_C, "PREFIX", "pet-teens")}-{les["id"]}', 'slides.pptx') if SITE else os.path.join(od, f'{les["n"]} {les["title"]} – slides.pptx')
+            prs.save(f)
             print(f, len(prs.slides), 'slides')

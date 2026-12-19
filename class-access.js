@@ -79,7 +79,9 @@
        KET; a class with a coursebook sees that book. General English and the English Files book of the level are added
        only when the class has neither (so the student still has something to study). Other courses stay open in Courses. */
     var low = /^(A0|A1|A2|B1)$/.test(lv), exam = out.indexOf('pet') >= 0 || out.indexOf('ket') >= 0, hasBook = out.some(function (k) { return /^book:/.test(k); });
-    if (lv && !kids && low && !biz && (exam || hasBook)) { /* own course only */ }
+    /* Director, 19 Dec 2026: General English is the main course of every group (offline too); a coursebook the group uses, such
+       as English File, comes with it. A PET or KET class still sees its exam course only. */
+    if (lv && !kids && low && !biz && exam) { /* own course only */ }
     else if (lv && !kids) {
       if (biz) add('be:' + (lv === 'A1' || lv === 'A0' ? 'A2' : lv === 'C2' ? 'C1' : lv)); else ge(lv);
       if (!out.some(function (k) { return /^book:/.test(k); })) add('book:' + PRIMARY[lv]);   // no coursebook set for the class: the English Files book of its level
@@ -89,6 +91,7 @@
     /* Director's rule, 24 Nov 2026: an IELTS class does not get the English Files books (they belong to General English);
        it gets IELTS and General English B2, C1 and C2. A coursebook set for the class that is not English Files is kept. */
     if (isI) { ['B2', 'C1', 'C2'].forEach(function (l) { ge(l); }); out = out.filter(function (k) { return !/^book:ef-/.test(k); }); }
+    out = out.filter(function (k) { return /^ge:/.test(k); }).concat(out.filter(function (k) { return !/^ge:/.test(k); }));   // General English first: the main course
     return out.length ? out : null;
   }
   /* Test centres a student may see, by study key */
