@@ -4930,6 +4930,826 @@ IFX.course({
 ]
 }
 ]
+},
+{
+"id": "u7",
+"title": "Travel",
+"topic": "Lessons 7.1–7.3",
+"talk": [
+"Photo talk · Imagine a photo of two hikers with big backpacks walking towards snowy mountains. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of two people and a dog walking on a green mountain path. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · What are we going to do on holiday? Talk about: go hiking, cycle around a lake, try new food, stay in a quiet village, take a cooking class, swim in the sea.",
+"Are airports relaxing or stressful for you?",
+"What is the worst thing about flying?",
+"Photo talk · Imagine a photo of a man with a suitcase looking out of a big airport window at a plane. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of the wing of a plane above white clouds at sunset. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · What can we do at the airport for five hours? Talk about: read a book, watch a film, walk around the shops, sleep, play a game, talk to other passengers.",
+"Discuss and decide · How can our airline be fair? Talk about: never sell extra tickets, give money back fast, free hotel if you can’t fly, ask for volunteers first, a free flight next time, tell passengers early.",
+"Photo talk · Imagine a photo of passengers sitting in rows of seats inside a plane. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of people with suitcases in a big airport at sunset. Describe it for one minute: who, where, what is happening, how they feel.",
+"Is overbooking fair?",
+"Would you give your seat for a free flight later?"
+],
+"lessons": [
+{
+"id": "7.1v",
+"type": "vocab",
+"title": "7.1 Key words",
+"words": [
+{
+"w": "trip",
+"p": "noun",
+"d": "a short journey to a place and back",
+"e": "We went on a trip to the mountains.",
+"ru": "поездка"
+},
+{
+"w": "tourist",
+"p": "noun",
+"d": "a person who travels for fun",
+"e": "The city is full of tourists in summer.",
+"ru": "турист"
+},
+{
+"w": "age",
+"p": "verb",
+"d": "to become older",
+"e": "We all age, but some people age slowly.",
+"ru": "стареть"
+},
+{
+"w": "hiking",
+"p": "noun",
+"d": "walking a long way in the countryside or mountains",
+"e": "We went hiking in the hills.",
+"ru": "пеший туризм"
+},
+{
+"w": "meet",
+"p": "verb",
+"d": "to see and talk to new people for the first time",
+"e": "I met some nice people on holiday.",
+"ru": "знакомиться, встречать"
+},
+{
+"w": "safe",
+"p": "adjective",
+"d": "not dangerous",
+"e": "Is the water safe to drink?",
+"ru": "безопасный"
+},
+{
+"w": "accident",
+"p": "noun",
+"d": "something bad that happens by chance, like a car crash",
+"e": "He had a bike accident.",
+"ru": "несчастный случай, авария"
+},
+{
+"w": "abroad",
+"p": "adverb",
+"d": "in or to another country",
+"e": "She’s studying abroad this year.",
+"ru": "за границей, за границу"
+}
+]
+},
+{
+"id": "7.1r",
+"type": "reading",
+"title": "7.1 Reading: Travel and your health",
+"text": "People spend a lot of money on creams to look younger. But researchers at Edith Cowan University in Australia have a different idea: maybe travel can help.\n\nFangli Hu, a PhD student, and her team studied how tourism affects our health. They say that ageing can’t be stopped, but it can be slowed down. And a good trip could help.\n\nWhy? On a trip, you see new places, and your body and brain have to react to them. You often walk, hike, climb or cycle, so your body gets exercise. You meet new people and you feel happy. All of this is good for your body and your mind.\n\nHolidays can also help people with stress. When you relax, your body can work better and protect itself.\n\nBut not every trip is good for you. Illness, accidents and unsafe food or water can be bad for your health. So the message is: travel, stay active — and stay safe!\n\nWritten by IF Academy from “Travel could be the best defence against ageing”, Edith Cowan University (5 September 2024), about a study in the Journal of Travel Research.",
+"ex": [
+{
+"t": "tf",
+"q": "Scientists say we can stop ageing completely.",
+"a": false,
+"why": "Myth: we can slow it, not stop it"
+},
+{
+"t": "tf",
+"q": "Walking and hiking on holiday are good for your body.",
+"a": true,
+"why": "Fact"
+},
+{
+"t": "tf",
+"q": "Every trip is good for your health.",
+"a": false,
+"why": "Myth: bad experiences can be bad for you"
+},
+{
+"t": "tf",
+"q": "Meeting people on holiday can help your mind.",
+"a": true,
+"why": "Fact"
+},
+{
+"t": "mc",
+"q": "Where is Edith Cowan University?",
+"o": [
+"in England",
+"in Australia",
+"in Canada",
+"in Japan"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Who is Fangli Hu?",
+"o": [
+"a doctor",
+"a PhD student",
+"a tourist",
+"a pilot"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What do the researchers say about ageing?",
+"o": [
+"We can stop it.",
+"We can slow it down.",
+"It isn’t real.",
+"Creams stop it."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which is NOT in the text as a good thing on a trip?",
+"o": [
+"exercise",
+"meeting people",
+"seeing new places",
+"eating a lot"
+],
+"a": 3
+},
+{
+"t": "mc",
+"q": "What can make a trip bad for your health?",
+"o": [
+"accidents and unsafe food",
+"walking too much",
+"new places",
+"happy feelings"
+],
+"a": 0
+}
+]
+},
+{
+"id": "7.1g",
+"type": "grammar",
+"title": "7.1 Grammar: be going to",
+"rule": "<p><b>positive:</b> I’m going to visit Italy., She’s going to go hiking. — <i>am / is / are + going to + verb</i></p><p><b>negative:</b> We aren’t going to fly., He isn’t going to stay long. — <i>not + going to</i></p><p><b>questions:</b> Are you going to travel this summer?, Where is she going to stay? — <i>Am / Is / Are + subject + going to…?</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "I’m ___ to visit my cousins in summer.",
+"a": [
+"going"
+]
+},
+{
+"t": "gap",
+"q": "We ___ going to stay in a hotel. We have a tent.",
+"a": [
+"aren’t"
+]
+},
+{
+"t": "gap",
+"q": "___ you going to take the train?",
+"a": [
+"Are"
+]
+},
+{
+"t": "gap",
+"q": "My sister ___ going to study abroad next year.",
+"a": [
+"is"
+]
+},
+{
+"t": "gap",
+"q": "They’re going ___ climb a mountain.",
+"a": [
+"to"
+]
+},
+{
+"t": "gap",
+"q": "Where ___ he going to stay?",
+"a": [
+"is"
+]
+},
+{
+"t": "gap",
+"q": "I’m going to ___ a lot of photos. (take)",
+"a": [
+"take"
+]
+},
+{
+"t": "gap",
+"q": "He ___ going to fly. He hates planes.",
+"a": [
+"isn’t"
+]
+}
+]
+},
+{
+"id": "7.2v",
+"type": "vocab",
+"title": "7.2 Key words",
+"words": [
+{
+"w": "check in",
+"p": "phrasal verb",
+"d": "to tell the airline you are flying and give them your bags",
+"e": "You can check in online.",
+"ru": "регистрироваться"
+},
+{
+"w": "boarding pass",
+"p": "noun",
+"d": "the ticket that lets you get on the plane",
+"e": "Show your boarding pass at the gate.",
+"ru": "посадочный талон"
+},
+{
+"w": "security",
+"p": "noun",
+"d": "the place where staff check your bags for dangerous things",
+"e": "The queue for security was very long.",
+"ru": "досмотр, контроль безопасности"
+},
+{
+"w": "gate",
+"p": "noun",
+"d": "the place where you wait before you get on the plane",
+"e": "Our flight leaves from gate 12.",
+"ru": "выход на посадку"
+},
+{
+"w": "board",
+"p": "verb",
+"d": "to get on a plane, train or ship",
+"e": "Passengers can board now.",
+"ru": "садиться (на самолёт)"
+},
+{
+"w": "catch a flight",
+"p": "phrase",
+"d": "to get on your plane in time",
+"e": "We ran and caught our flight!",
+"ru": "успеть на рейс"
+},
+{
+"w": "miss a flight",
+"p": "phrase",
+"d": "to be too late for your plane",
+"e": "He missed his flight because of the traffic.",
+"ru": "опоздать на рейс"
+},
+{
+"w": "luggage",
+"p": "noun",
+"d": "the bags you take when you travel",
+"e": "How much luggage have you got?",
+"ru": "багаж"
+}
+]
+},
+{
+"id": "7.2l",
+"type": "podcast",
+"title": "7.2 Podcast: Talking about airports",
+"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/261002",
+"series": "6 Minute English",
+"intro": "BBC Learning English · Real Easy English · Oct 2026 · 6 min. Listen once for the main idea, then again for the questions.",
+"ex": [
+{
+"t": "tf",
+"q": "Neil doesn’t like flying.",
+"a": true,
+"why": "True: but he likes airports"
+},
+{
+"t": "tf",
+"q": "Becca enjoys flying.",
+"a": true,
+"why": "True: but not airports"
+},
+{
+"t": "tf",
+"q": "Becca has missed a lot of flights.",
+"a": false,
+"why": "False: she has never missed a flight"
+},
+{
+"t": "tf",
+"q": "Neil thinks it’s embarrassing to hear your name on the loudspeaker.",
+"a": true,
+"why": "True"
+},
+{
+"t": "mc",
+"q": "Which part of the airport does Becca like least?",
+"o": [
+"security",
+"the shops",
+"the café"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Where is Neil going soon?",
+"o": [
+"Montenegro",
+"Vietnam",
+"Ireland"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Why does Neil relax when he gets to the airport?",
+"o": [
+"The travel is now “somebody else’s problem”.",
+"He likes the shops.",
+"He sleeps on the plane."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Where did Neil miss a flight?",
+"o": [
+"in Ireland",
+"in Vietnam",
+"in Montenegro"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Why did he miss it?",
+"o": [
+"He missed the train to the airport.",
+"He forgot his passport.",
+"He slept late."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Where was Becca travelling from when she nearly missed a flight?",
+"o": [
+"Vietnam",
+"Dublin",
+"Cork"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "How did Becca feel when she was the last person on the plane?",
+"o": [
+"embarrassed",
+"happy",
+"angry"
+],
+"a": 0
+}
+]
+},
+{
+"id": "7.2g",
+"type": "grammar",
+"title": "7.2 Grammar: Present continuous for future arrangements",
+"rule": "<p><b>arrangements:</b> I’m flying to Rome on Friday., We’re meeting at the gate at 6. — <i>am / is / are + verb-ing + time</i></p><p><b>negative:</b> She isn’t coming with us., They aren’t leaving until Monday. — <i>not + verb-ing</i></p><p><b>questions:</b> What are you doing this weekend?, When is he arriving? — <i>question word + be + subject + verb-ing?</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "I’m ___ to Paris next Tuesday. I’ve got my ticket. (fly)",
+"a": [
+"flying"
+]
+},
+{
+"t": "gap",
+"q": "What ___ you doing on Saturday evening?",
+"a": [
+"are"
+]
+},
+{
+"t": "gap",
+"q": "We’re ___ our grandparents this weekend. (visit)",
+"a": [
+"visiting"
+]
+},
+{
+"t": "gap",
+"q": "My sister ___ coming to the party. She’s ill.",
+"a": [
+"isn’t"
+]
+},
+{
+"t": "gap",
+"q": "When ___ the train leaving?",
+"a": [
+"is"
+]
+},
+{
+"t": "gap",
+"q": "They’re ___ in a hotel near the beach. (stay)",
+"a": [
+"staying"
+]
+},
+{
+"t": "gap",
+"q": "I’m meeting Tom ___ 7 o’clock.",
+"a": [
+"at"
+]
+},
+{
+"t": "gap",
+"q": "___ you coming with us tomorrow?",
+"a": [
+"Are"
+]
+}
+]
+},
+{
+"id": "7.3v",
+"type": "vocab",
+"title": "7.3 Key words",
+"words": [
+{
+"w": "seat",
+"p": "noun",
+"d": "a place to sit",
+"e": "Is this seat free?",
+"ru": "место, сиденье"
+},
+{
+"w": "airline",
+"p": "noun",
+"d": "a company that has planes and sells flights",
+"e": "Which airline are you flying with?",
+"ru": "авиакомпания"
+},
+{
+"w": "passenger",
+"p": "noun",
+"d": "a person who travels on a plane, bus or train",
+"e": "The plane has 180 passengers.",
+"ru": "пассажир"
+},
+{
+"w": "show up",
+"p": "phrasal verb",
+"d": "to come to a place when people expect you",
+"e": "Ten people didn’t show up for the lesson.",
+"ru": "прийти, явиться"
+},
+{
+"w": "empty",
+"p": "adjective",
+"d": "with nothing or nobody inside",
+"e": "There were three empty seats on the bus.",
+"ru": "пустой"
+},
+{
+"w": "full",
+"p": "adjective",
+"d": "with no more space",
+"e": "Sorry, the hotel is full.",
+"ru": "полный"
+},
+{
+"w": "money back",
+"p": "phrase",
+"d": "when a shop or company returns your money",
+"e": "The flight was cancelled, so we got our money back.",
+"ru": "возврат денег"
+},
+{
+"w": "fair",
+"p": "adjective",
+"d": "right and equal for everyone",
+"e": "It isn’t fair! He got more than me.",
+"ru": "справедливый"
+}
+]
+},
+{
+"id": "7.3w",
+"type": "video",
+"title": "7.3 Video: Why do airlines sell too many tickets?",
+"yt": "ZFNstNKgEDI",
+"intro": "TED-Ed · Nina Klietsch · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ex": [
+{
+"t": "tf",
+"q": "Airlines sell more tickets than there are seats.",
+"a": true,
+"why": "Fact: this is called overbooking"
+},
+{
+"t": "tf",
+"q": "Everyone with a ticket always comes to the airport.",
+"a": false,
+"why": "Myth: some people don’t show up"
+},
+{
+"t": "tf",
+"q": "Hotels and doctors overbook too.",
+"a": true,
+"why": "Fact"
+},
+{
+"t": "tf",
+"q": "Overbooking is never a problem for passengers.",
+"a": false,
+"why": "Myth: some passengers can’t fly"
+},
+{
+"t": "mc",
+"q": "Why do airlines sell extra tickets?",
+"o": [
+"Some passengers don’t show up.",
+"Planes have secret seats.",
+"Tickets are cheap."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "In the example, how many seats are on the plane?",
+"o": [
+"108",
+"180",
+"250"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "In the example, how many passengers usually show up out of 180?",
+"o": [
+"about 162",
+"about 100",
+"all 180"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What does the airline use to decide how many tickets to sell?",
+"o": [
+"maths and statistics",
+"the weather",
+"the pilot"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What happens if too many passengers show up?",
+"o": [
+"The airline has to pay or give them something.",
+"Everyone flies.",
+"The plane gets bigger."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What question does the video ask at the end?",
+"o": [
+"Is overbooking fair?",
+"Which airline is the cheapest?",
+"Why are planes white?"
+],
+"a": 0
+}
+]
+},
+{
+"id": "7.3g",
+"type": "grammar",
+"title": "7.3 Grammar: will / won’t for predictions",
+"rule": "<p><b>positive:</b> Some people will come late., The plane will be full. — <i>will (’ll) + verb</i></p><p><b>negative:</b> Ten people won’t come., It won’t rain tomorrow. — <i>won’t + verb</i></p><p><b>with think / probably:</b> I think it’ll be late., She’ll probably miss the bus. — <i>I think… will · will probably</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "I think the plane ___ be late. The weather is bad.",
+"a": [
+"will"
+]
+},
+{
+"t": "gap",
+"q": "Don’t worry. You ___ miss your flight. We have lots of time.",
+"a": [
+"won’t"
+]
+},
+{
+"t": "gap",
+"q": "Take an umbrella. It ___ probably rain.",
+"a": [
+"will"
+]
+},
+{
+"t": "gap",
+"q": "He’s very ill, so he ___ come to school tomorrow.",
+"a": [
+"won’t"
+]
+},
+{
+"t": "gap",
+"q": "In 50 years, people ___ travel to Mars.",
+"a": [
+"will"
+]
+},
+{
+"t": "gap",
+"q": "My laptop ___ fit in this small bag.",
+"a": [
+"won’t"
+]
+},
+{
+"t": "gap",
+"q": "I think you ___ love this film. It’s great!",
+"a": [
+"will"
+]
+},
+{
+"t": "gap",
+"q": "The shop is closed on Sunday, so it ___ be open.",
+"a": [
+"won’t"
+]
+}
+]
+},
+{
+"id": "s",
+"type": "speaking",
+"title": "Speaking: photos, discussion and opinions",
+"ex": []
+},
+{
+"id": "c",
+"type": "check",
+"title": "Unit check",
+"ex": [
+{
+"t": "mc",
+"q": "Which word or phrase means: “a short journey to a place and back”?",
+"o": [
+"show up",
+"trip",
+"check in"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to become older”?",
+"o": [
+"show up",
+"age",
+"hiking"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to see and talk to new people for the first time”?",
+"o": [
+"trip",
+"meet",
+"money back"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “something bad that happens by chance, like a car crash”?",
+"o": [
+"airline",
+"accident",
+"hiking"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to tell the airline you are flying and give them your bags”?",
+"o": [
+"age",
+"check in",
+"accident"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “the place where staff check your bags for dangerous things”?",
+"o": [
+"show up",
+"security",
+"luggage"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to get on a plane, train or ship”?",
+"o": [
+"catch a flight",
+"board",
+"airline"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to be too late for your plane”?",
+"o": [
+"safe",
+"miss a flight",
+"hiking"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a place to sit”?",
+"o": [
+"seat",
+"hiking",
+"abroad"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a person who travels on a plane, bus or train”?",
+"o": [
+"passenger",
+"meet",
+"empty"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “with nothing or nobody inside”?",
+"o": [
+"empty",
+"hiking",
+"age"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “when a shop or company returns your money”?",
+"o": [
+"abroad",
+"catch a flight",
+"money back"
+],
+"a": 2
+}
+]
+}
+]
 }
 ]
 });

@@ -8245,5 +8245,138 @@
 "a person who is learning"
 ]
 ]
+},
+"ifge-a2-7-1": {
+"article": {
+"url": "https://www.ecu.edu.au/newsroom/articles/research/travel-could-be-the-best-defence-against-ageing",
+"slides": [
+7,
+8,
+9
+],
+"title": "Travel could be the best defence against ageing"
+},
+"words": [
+[
+"trip",
+"a short journey to a place and back"
+],
+[
+"tourist",
+"a person who travels for fun"
+],
+[
+"age",
+"to become older"
+],
+[
+"hiking",
+"walking a long way in the countryside or mountains"
+],
+[
+"meet",
+"to see and talk to new people for the first time"
+],
+[
+"safe",
+"not dangerous"
+],
+[
+"accident",
+"something bad that happens by chance, like a car crash"
+],
+[
+"abroad",
+"in or to another country"
+]
+]
+},
+"ifge-a2-7-2": {
+"podcast": {
+"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/261002",
+"slides": [
+7
+],
+"title": "Talking about airports",
+"series": "6 Minute English"
+},
+"words": [
+[
+"check in",
+"to tell the airline you are flying and give them your bags"
+],
+[
+"boarding pass",
+"the ticket that lets you get on the plane"
+],
+[
+"security",
+"the place where staff check your bags for dangerous things"
+],
+[
+"gate",
+"the place where you wait before you get on the plane"
+],
+[
+"board",
+"to get on a plane, train or ship"
+],
+[
+"catch a flight",
+"to get on your plane in time"
+],
+[
+"miss a flight",
+"to be too late for your plane"
+],
+[
+"luggage",
+"the bags you take when you travel"
+]
+]
+},
+"ifge-a2-7-3": {
+"video": {
+"yt": "ZFNstNKgEDI",
+"slides": [
+7
+],
+"title": "Why do airlines sell too many tickets?",
+"src": "TED-Ed · YouTube"
+},
+"words": [
+[
+"seat",
+"a place to sit"
+],
+[
+"airline",
+"a company that has planes and sells flights"
+],
+[
+"passenger",
+"a person who travels on a plane, bus or train"
+],
+[
+"show up",
+"to come to a place when people expect you"
+],
+[
+"empty",
+"with nothing or nobody inside"
+],
+[
+"full",
+"with no more space"
+],
+[
+"money back",
+"when a shop or company returns your money"
+],
+[
+"fair",
+"right and equal for everyone"
+]
+]
 }
 }
