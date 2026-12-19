@@ -95,7 +95,7 @@ async function putProfile(uid, p) {
 // Online access plans, set against the 2026–27 brochure: the cheapest course is ₸45,000 a month (8 lessons with a teacher),
 // so self-study online access sits at about a fifth of it (6 months ≈ one month of group lessons).
 const MEMBERSHIP = {
-  plans: { 1: 8990, 3: 24900, 6: 44900, 12: 79900 },   // 1 month 8 990 ₸ for people who do not study at IF Academy (director, 3 Dec 2026)   // the year costs less a month than 6 months (about 4 months free against paying monthly)
+  plans: { 1: 5490, 3: 14900, 6: 26900, 12: 47900 },   // 1 month 5 490 ₸ for people who do not study at IF Academy (director, 19 Dec 2026: at par with Russia's 990 ₽; was 8 990 / 24 900 / 44 900 / 79 900 from 3 Dec 2026)   // the year costs less a month than 6 months (about 4 months free against paying monthly)
   studentPlan: 4990,   // IF Academy students below 90% activity (director, 3 Dec 2026): full access for a month
   teacherPlans: { 1: 4000, 3: 8000, 6: 10000, 12: 20000 },   // Teacher plan: Teach mode, class games, all lessons for use in class
   trialDays: TRIAL_DAYS,
