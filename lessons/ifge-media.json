@@ -4138,5 +4138,138 @@
 "something left behind for future generations"
 ]
 ]
+},
+"ifge-b2-7-1": {
+"article": {
+"url": "https://news.uq.edu.au/2025-08-brain-science-behind-how-we-see-faces-objects",
+"slides": [
+7,
+8,
+9
+],
+"title": "The brain science behind how we see faces in objects"
+},
+"words": [
+[
+"illusion",
+"something that seems real but is not"
+],
+[
+"inanimate",
+"not alive"
+],
+[
+"detect",
+"to notice or discover something"
+],
+[
+"millisecond",
+"one thousandth of a second"
+],
+[
+"category",
+"a group of things of the same type"
+],
+[
+"persist",
+"to continue to exist"
+],
+[
+"overwrite",
+"to replace old information with new information"
+],
+[
+"wired to",
+"naturally made to do something"
+]
+]
+},
+"ifge-b2-7-2": {
+"podcast": {
+"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2021/ep-210610",
+"slides": [
+7
+],
+"title": "Food superstitions",
+"series": "6 Minute English"
+},
+"words": [
+[
+"superstition",
+"an old belief based on magic or luck, not science"
+],
+[
+"ward off",
+"to keep something bad away"
+],
+[
+"evil eye",
+"a look or magic that is believed to bring bad luck"
+],
+[
+"blanket term",
+"a word that covers many different related things"
+],
+[
+"chutney",
+"a thick sauce made of fruit, spices, sugar and vinegar"
+],
+[
+"teach someone a lesson",
+"to show someone what they should do in future, from experience"
+],
+[
+"spill",
+"to let something fall out of a container by accident"
+],
+[
+"carve",
+"to cut a shape into wood, stone or food"
+]
+]
+},
+"ifge-b2-7-3": {
+"video": {
+"yt": "z03FQGlGgo0",
+"slides": [
+7
+],
+"title": "The power of the placebo effect",
+"src": "TED-Ed · YouTube"
+},
+"words": [
+[
+"painkiller",
+"a medicine that reduces pain"
+],
+[
+"volunteer",
+"a person who offers to do something without being forced"
+],
+[
+"placebo",
+"a fake treatment with no medicine in it"
+],
+[
+"trial",
+"a test of a new medicine on people"
+],
+[
+"biased",
+"unfairly influenced in one direction"
+],
+[
+"symptom",
+"a sign of an illness"
+],
+[
+"ethical",
+"morally right"
+],
+[
+"fade",
+"to slowly become weaker and disappear"
+]
+]
 }
 }

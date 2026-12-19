@@ -4955,6 +4955,844 @@ IFX.course({
 ]
 }
 ]
+},
+{
+"id": "u7",
+"title": "Explaining the unexplained",
+"topic": "Lessons 7.1–7.3",
+"talk": [
+"Photo talk · Imagine a photo of old broken wood with a round knot that looks a little like an open mouth. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a large dark cloud against a pink and blue evening sky. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · Which mystery should the show explore? Talk about: why we dream, why we see faces in things, why yawning is contagious, why we get déjà vu, why some people are lucky, why music gives us goosebumps.",
+"Why do you think so many superstitions are connected with food?",
+"How might the salt superstition have started?",
+"Photo talk · Imagine a photo of a carved pumpkin with a scary face, glowing at night in front of a house. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of someone blowing out candles on a birthday cake in a dark room. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · What would help a nervous friend most before an exam? Talk about: a lucky charm, a good night’s sleep, a big breakfast, a practice test, a message from family, a short walk outside.",
+"Discuss and decide · Which tip is most likely to help a tired, stressed person? Talk about: sleeping eight hours, talking to a friend, taking vitamins, spending time in nature, doing exercise, turning off the phone.",
+"Photo talk · Imagine a photo of an older doctor in a white coat talking to a patient across his desk. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a pile of pills and capsules in many different colours. Describe it for one minute: who, where, what is happening, how they feel.",
+"Is it ever right for a doctor to give a patient a placebo?",
+"Why might believing in a treatment be dangerous sometimes?"
+],
+"lessons": [
+{
+"id": "7.1v",
+"type": "vocab",
+"title": "7.1 Key words",
+"words": [
+{
+"w": "illusion",
+"p": "noun",
+"d": "something that seems real but is not",
+"e": "The water on the road was just an illusion caused by the heat.",
+"ru": "иллюзия"
+},
+{
+"w": "inanimate",
+"p": "adjective",
+"d": "not alive",
+"e": "A rock is an inanimate object.",
+"ru": "неодушевлённый"
+},
+{
+"w": "detect",
+"p": "verb",
+"d": "to notice or discover something",
+"e": "Dogs can detect smells we cannot.",
+"ru": "обнаруживать"
+},
+{
+"w": "millisecond",
+"p": "noun",
+"d": "one thousandth of a second",
+"e": "The race was won by a few milliseconds.",
+"ru": "миллисекунда"
+},
+{
+"w": "category",
+"p": "noun",
+"d": "a group of things of the same type",
+"e": "Which category does this film belong to: comedy or drama?",
+"ru": "категория"
+},
+{
+"w": "persist",
+"p": "verb",
+"d": "to continue to exist",
+"e": "If the pain persists, see a doctor.",
+"ru": "сохраняться"
+},
+{
+"w": "overwrite",
+"p": "verb",
+"d": "to replace old information with new information",
+"e": "Don’t save it there, or you’ll overwrite my file.",
+"ru": "перезаписывать"
+},
+{
+"w": "wired to",
+"p": "phrase",
+"d": "naturally made to do something",
+"e": "Babies are wired to recognise their mother’s voice.",
+"ru": "запрограммирован"
+}
+]
+},
+{
+"id": "7.1r",
+"type": "reading",
+"title": "7.1 Reading: Faces everywhere",
+"text": "A tree trunk with two dark knots and a crack below them. A cloud with two gaps and a curve. A slice of burnt toast. Most of us have looked at an object like this and suddenly seen a face looking back. Psychologists call it face pareidolia, and a team at the University of Queensland in Australia has now measured how quickly it happens.\n\nThe study, led by Dr Amanda Robinson of the university’s School of Psychology, used three tasks with photos of real faces, ordinary objects and objects that seem to have faces. In one, more than 380 people had to pick the odd one out from three pictures. In another, they rated how face-like each image was. The team also used EEG, which records electrical activity in the brain, to see what happened second by second.\n\nThe results were surprising. The brain detected a face in an object just 90 to 130 milliseconds after seeing it, but it took 150 to 210 milliseconds to recognise what the object actually was. In other words, we see the face before we see the tree. People also treated faces in objects as a category of their own: not real faces, but not ordinary objects either.\n\nEven more interesting, the face signal did not disappear once the object had been identified. The brain seems to keep its first impression instead of overwriting it, holding two different ideas at the same time. As Dr Jess Taubert, another member of the team, explains, you can look at an aubergine and enjoy how much it looks like a face while knowing perfectly well that it is a vegetable.\n\nWhy are we like this? According to Dr Robinson, faces are so important for social life, from talking to friends to recognising family, that our brains are wired to find them everywhere. Importantly, when we see a face in an object, the brain knows it is not a real human face. Earlier research at the same university found that people are more likely to see male faces in things like tree trunks and toast.\n\nWritten by IF Academy from The University of Queensland news “The brain science behind how we see faces in objects” (26 August 2025), about research led by Dr Amanda Robinson, published in Communications Psychology.",
+"ex": [
+{
+"t": "tf",
+"q": "The brain notices a face in an object before it recognises the object.",
+"a": true,
+"why": "Fact: 90–130 milliseconds"
+},
+{
+"t": "tf",
+"q": "When we see a face in an object, the brain thinks it is a real person.",
+"a": false,
+"why": "Myth: it knows it isn’t real"
+},
+{
+"t": "tf",
+"q": "Once the brain recognises the object, the face signal disappears.",
+"a": false,
+"why": "Myth: both signals continue"
+},
+{
+"t": "tf",
+"q": "People treat faces in objects as their own separate category.",
+"a": true,
+"why": "Fact: not real faces, not just objects"
+},
+{
+"t": "mc",
+"q": "What did more than 380 people do in one task?",
+"o": [
+"draw faces on objects",
+"pick the odd one out from three pictures",
+"describe their dreams",
+"take photos of trees"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What does EEG record?",
+"o": [
+"eye movements",
+"heart rate",
+"electrical activity in the brain",
+"how fast people speak"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "How long did it take the brain to recognise the object itself?",
+"o": [
+"10–30 milliseconds",
+"90–130 milliseconds",
+"150–210 milliseconds",
+"about two seconds"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What does the aubergine example show?",
+"o": [
+"Vegetables are good for the brain.",
+"We can see a face and know it is an object at the same time.",
+"Some people cannot recognise vegetables.",
+"Faces in food are rare."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Why does the brain look for faces, according to Dr Robinson?",
+"o": [
+"Faces are important for social life.",
+"Faces are easy to draw.",
+"We are afraid of objects.",
+"We learn it at school."
+],
+"a": 0
+}
+]
+},
+{
+"id": "7.1g",
+"type": "grammar",
+"title": "7.1 Grammar: Modals of deduction: present",
+"rule": "<p><b>must: I’m sure it’s true:</b> That must be a face! Look at the eyes., You must be tired after that journey. — <i>Based on evidence</i></p><p><b>might / may / could: it’s possible:</b> It might be a cloud, or it could be smoke., She may be at the library. — <i>Not sure</i></p><p><b>can’t: I’m sure it’s not true:</b> That can’t be a real person: it’s a tree!, He can’t be hungry: he’s just eaten. — <i>Not mustn’t</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "The lights are off and nobody’s answering. They ___ be out.",
+"a": [
+"must"
+]
+},
+{
+"t": "gap",
+"q": "That ___ be the real Moon: it’s far too big. It must be a photo.",
+"a": [
+"can’t"
+]
+},
+{
+"t": "gap",
+"q": "I’m not sure where Ana is. She ___ be in the garden.",
+"a": [
+"might",
+"may",
+"could"
+]
+},
+{
+"t": "gap",
+"q": "You’ve been running for an hour! You ___ be exhausted.",
+"a": [
+"must"
+]
+},
+{
+"t": "gap",
+"q": "That ___ be Leo’s phone: his is red, and this one is black.",
+"a": [
+"can’t"
+]
+},
+{
+"t": "gap",
+"q": "Take an umbrella. It ___ rain later.",
+"a": [
+"might",
+"may",
+"could"
+]
+},
+{
+"t": "gap",
+"q": "Everyone is laughing. The film ___ be very funny.",
+"a": [
+"must"
+]
+},
+{
+"t": "gap",
+"q": "He ___ be serious! Nobody would pay that much for a sandwich.",
+"a": [
+"can’t"
+]
+}
+]
+},
+{
+"id": "7.2v",
+"type": "vocab",
+"title": "7.2 Key words",
+"words": [
+{
+"w": "superstition",
+"p": "noun",
+"d": "an old belief based on magic or luck, not science",
+"e": "It’s a superstition that black cats bring bad luck.",
+"ru": "суеверие"
+},
+{
+"w": "ward off",
+"p": "phrasal verb",
+"d": "to keep something bad away",
+"e": "She drinks ginger tea to ward off colds.",
+"ru": "отгонять"
+},
+{
+"w": "evil eye",
+"p": "noun",
+"d": "a look or magic that is believed to bring bad luck",
+"e": "Some people wear a blue charm against the evil eye.",
+"ru": "сглаз"
+},
+{
+"w": "blanket term",
+"p": "noun",
+"d": "a word that covers many different related things",
+"e": "“Fast food” is a blanket term for many kinds of meals.",
+"ru": "общий термин"
+},
+{
+"w": "chutney",
+"p": "noun",
+"d": "a thick sauce made of fruit, spices, sugar and vinegar",
+"e": "We had cheese with apple chutney.",
+"ru": "чатни"
+},
+{
+"w": "teach someone a lesson",
+"p": "phrase",
+"d": "to show someone what they should do in future, from experience",
+"e": "Losing my wallet taught me a lesson.",
+"ru": "проучить, преподать урок"
+},
+{
+"w": "spill",
+"p": "verb",
+"d": "to let something fall out of a container by accident",
+"e": "Careful! You’ll spill your coffee.",
+"ru": "проливать, рассыпать"
+},
+{
+"w": "carve",
+"p": "verb",
+"d": "to cut a shape into wood, stone or food",
+"e": "He carved his name into the table.",
+"ru": "вырезать"
+}
+]
+},
+{
+"id": "7.2l",
+"type": "podcast",
+"title": "7.2 Podcast: Food superstitions",
+"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2021/ep-210610",
+"series": "6 Minute English",
+"intro": "BBC Learning English · 6 Minute English · 10 Jun 2021 · 6 min. Listen once for the main idea, then again for the questions.",
+"ex": [
+{
+"t": "tf",
+"q": "Sam guessed the quiz answer correctly.",
+"a": false,
+"why": "False: she said potatoes"
+},
+{
+"t": "tf",
+"q": "The tradition behind jack-o’-lanterns started with a Celtic festival in Ireland.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "Both guests spoke to the BBC World Service programme The Food Chain.",
+"a": true,
+"why": "True: Tasha Marks and Jonty Rajagopalan"
+},
+{
+"t": "tf",
+"q": "Jonty Rajagopalan is a food historian.",
+"a": false,
+"why": "False: she runs a tourist agency in Hyderabad"
+},
+{
+"t": "mc",
+"q": "Before pumpkins, which vegetable did people in Ireland use to make scary faces to frighten ghosts?",
+"o": [
+"turnips",
+"potatoes",
+"squash"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What happens to Sam at the start?",
+"o": [
+"She drops her egg.",
+"She spills some salt.",
+"She burns her toast."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What does Rob tell her to do?",
+"o": [
+"throw salt over her left shoulder",
+"eat the salt",
+"make a wish"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Why do people carve faces into pumpkins at Halloween?",
+"o": [
+"to win prizes",
+"to frighten away evil spirits",
+"to make soup"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "According to food historian Tasha Marks, what was garlic believed to ward off?",
+"o": [
+"colds and flu",
+"vampires and the evil eye",
+"hungry animals"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Where is the New Year chutney tradition from?",
+"o": [
+"Hyderabad, India",
+"Dublin, Ireland",
+"Mexico City"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What does the chutney with different tastes represent?",
+"o": [
+"a year that will bring both good and bad things",
+"a good harvest",
+"a happy marriage"
+],
+"a": 0
+}
+]
+},
+{
+"id": "7.2g",
+"type": "grammar",
+"title": "7.2 Grammar: Modals of deduction: past",
+"rule": "<p><b>must have: I’m sure it happened:</b> The floor’s white. Someone must have spilled the salt., You must have been scared! — <i>Strong evidence</i></p><p><b>might / may / could have: possible:</b> They might have used turnips first., She could have forgotten. — <i>Not sure</i></p><p><b>can’t / couldn’t have: I’m sure it didn’t:</b> He can’t have seen a ghost., It couldn’t have been Sam: she was out. — <i>Impossible</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "There’s broken glass everywhere. Someone ___ (drop) a mirror.",
+"a": [
+"must have dropped"
+]
+},
+{
+"t": "gap",
+"q": "Ana ___ (eat) the cake: she doesn’t like chocolate.",
+"a": [
+"can’t have eaten",
+"couldn’t have eaten"
+]
+},
+{
+"t": "gap",
+"q": "I’m not sure why he was late. He ___ (miss) the bus.",
+"a": [
+"might have missed",
+"may have missed",
+"could have missed"
+]
+},
+{
+"t": "gap",
+"q": "You got 100%! You ___ (study) really hard.",
+"a": [
+"must have studied"
+]
+},
+{
+"t": "gap",
+"q": "They ___ (go) to the beach: it rained all day.",
+"a": [
+"can’t have gone",
+"couldn’t have gone"
+]
+},
+{
+"t": "gap",
+"q": "The door was open. The cat ___ (get) out that way.",
+"a": [
+"might have got",
+"may have got",
+"could have got",
+"might have gotten"
+]
+},
+{
+"t": "gap",
+"q": "The lights were on all night. Somebody ___ (forget) to switch them off.",
+"a": [
+"must have forgotten"
+]
+},
+{
+"t": "gap",
+"q": "That ___ (be) a ghost you saw. It was probably a curtain!",
+"a": [
+"can’t have been",
+"couldn’t have been"
+]
+}
+]
+},
+{
+"id": "7.3v",
+"type": "vocab",
+"title": "7.3 Key words",
+"words": [
+{
+"w": "painkiller",
+"p": "noun",
+"d": "a medicine that reduces pain",
+"e": "I took a painkiller for my toothache.",
+"ru": "обезболивающее"
+},
+{
+"w": "volunteer",
+"p": "noun",
+"d": "a person who offers to do something without being forced",
+"e": "The study needed 100 volunteers.",
+"ru": "доброволец"
+},
+{
+"w": "placebo",
+"p": "noun",
+"d": "a fake treatment with no medicine in it",
+"e": "Half the group was given a placebo.",
+"ru": "плацебо"
+},
+{
+"w": "trial",
+"p": "noun",
+"d": "a test of a new medicine on people",
+"e": "The new drug is in its final trial.",
+"ru": "испытание"
+},
+{
+"w": "biased",
+"p": "adjective",
+"d": "unfairly influenced in one direction",
+"e": "The results were biased because people knew which pill they had.",
+"ru": "предвзятый"
+},
+{
+"w": "symptom",
+"p": "noun",
+"d": "a sign of an illness",
+"e": "A high temperature is a common symptom of flu.",
+"ru": "симптом"
+},
+{
+"w": "ethical",
+"p": "adjective",
+"d": "morally right",
+"e": "Is it ethical to test medicines on animals?",
+"ru": "этичный"
+},
+{
+"w": "fade",
+"p": "verb",
+"d": "to slowly become weaker and disappear",
+"e": "The effect of the medicine faded after a few hours.",
+"ru": "ослабевать, угасать"
+}
+]
+},
+{
+"id": "7.3w",
+"type": "video",
+"title": "7.3 Video: The power of the placebo effect",
+"yt": "z03FQGlGgo0",
+"intro": "TED-Ed · Emma Bryce · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ex": [
+{
+"t": "tf",
+"q": "A fake cream can make people feel less pain.",
+"a": true,
+"why": "Fact: the 1996 study"
+},
+{
+"t": "tf",
+"q": "The word “placebo” comes from Greek.",
+"a": false,
+"why": "Myth: Latin for “I shall please”"
+},
+{
+"t": "tf",
+"q": "Placebos can cause measurable changes in the body.",
+"a": true,
+"why": "Fact: blood pressure, heart rate"
+},
+{
+"t": "tf",
+"q": "The benefits of placebos always last forever.",
+"a": false,
+"why": "Myth: they often fade"
+},
+{
+"t": "mc",
+"q": "What was special about Trivaricaine?",
+"o": [
+"It was the strongest painkiller ever made.",
+"It wasn’t a painkiller at all.",
+"It only worked on fingers."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What does “placebo” mean in Latin?",
+"o": [
+"I shall please",
+"I will heal",
+"sugar"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which of these forms did placebos take?",
+"o": [
+"sugar pills, water injections and fake operations",
+"only coloured sweets",
+"herbal teas"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Why were placebos used in drug trials?",
+"o": [
+"to save money",
+"to compare them with the new drug fairly",
+"to make patients sleep"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Why are placebos used less in trials today?",
+"o": [
+"They are too expensive.",
+"Because of ethical concerns.",
+"Nobody believes in them."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which chemicals can placebos help release, according to the video?",
+"o": [
+"endorphins, which reduce pain",
+"vitamins",
+"sugar"
+],
+"a": 0
+}
+]
+},
+{
+"id": "7.3g",
+"type": "grammar",
+"title": "7.3 Grammar: Speculating about the future",
+"rule": "<p><b>very sure:</b> The effect is bound to fade., She’s certain to feel better soon. — <i>bound to / certain to + infinitive</i></p><p><b>quite sure:</b> Patients are likely to feel better., It may well work for you too. — <i>likely to · may well</i></p><p><b>not very sure:</b> He’s unlikely to notice., I doubt the pain will go away. — <i>unlikely to · I doubt (that)</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "If you don’t sleep, you’re ___ to feel tired tomorrow.",
+"a": [
+"bound",
+"certain",
+"sure",
+"likely"
+]
+},
+{
+"t": "gap",
+"q": "Prices are ___ to go down, so don’t wait for a sale.",
+"a": [
+"unlikely"
+]
+},
+{
+"t": "gap",
+"q": "The new treatment may ___ help, but we need more trials.",
+"a": [
+"well"
+]
+},
+{
+"t": "gap",
+"q": "I ___ the shop will be open on a holiday.",
+"a": [
+"doubt"
+]
+},
+{
+"t": "gap",
+"q": "There’s a good ___ that the results will be positive.",
+"a": [
+"chance"
+]
+},
+{
+"t": "gap",
+"q": "Patients who expect to get better are more ___ to report improvement.",
+"a": [
+"likely"
+]
+},
+{
+"t": "gap",
+"q": "With so much traffic, we’re ___ to be late.",
+"a": [
+"bound",
+"certain",
+"sure",
+"likely"
+]
+},
+{
+"t": "gap",
+"q": "It’s highly ___ that the pill itself had any effect.",
+"a": [
+"unlikely"
+]
+}
+]
+},
+{
+"id": "s",
+"type": "speaking",
+"title": "Speaking: photos, discussion and opinions",
+"ex": []
+},
+{
+"id": "c",
+"type": "check",
+"title": "Unit check",
+"ex": [
+{
+"t": "mc",
+"q": "Which word or phrase means: “something that seems real but is not”?",
+"o": [
+"trial",
+"illusion",
+"superstition"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to notice or discover something”?",
+"o": [
+"trial",
+"detect",
+"millisecond"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a group of things of the same type”?",
+"o": [
+"illusion",
+"category",
+"ethical"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to replace old information with new information”?",
+"o": [
+"volunteer",
+"overwrite",
+"millisecond"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “an old belief based on magic or luck, not science”?",
+"o": [
+"detect",
+"superstition",
+"overwrite"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a look or magic that is believed to bring bad luck”?",
+"o": [
+"trial",
+"evil eye",
+"carve"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a thick sauce made of fruit, spices, sugar and vinegar”?",
+"o": [
+"teach someone a lesson",
+"chutney",
+"volunteer"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to let something fall out of a container by accident”?",
+"o": [
+"persist",
+"spill",
+"millisecond"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a medicine that reduces pain”?",
+"o": [
+"painkiller",
+"millisecond",
+"wired to"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a fake treatment with no medicine in it”?",
+"o": [
+"placebo",
+"category",
+"biased"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “unfairly influenced in one direction”?",
+"o": [
+"biased",
+"millisecond",
+"detect"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “morally right”?",
+"o": [
+"wired to",
+"teach someone a lesson",
+"ethical"
+],
+"a": 2
+}
+]
+}
+]
 }
 ]
 });
