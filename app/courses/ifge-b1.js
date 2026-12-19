@@ -4110,6 +4110,826 @@ IFX.course({
 ]
 }
 ]
+},
+{
+"id": "u6",
+"title": "Rules and advice",
+"topic": "Lessons 6.1–6.3",
+"talk": [
+"Photo talk · Imagine a photo of two smiling students taking a selfie with a phone in a classroom, while others look at their phones. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of an empty classroom with rows of desks and a green board. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · What should the new phone policy be? Talk about: phones in lockers all day, phones only at lunch, phones in class for learning apps, no phones in the canteen, a phone-free day every week, no rules — students decide.",
+"Which table rule do you think is the most important?",
+"Are some table manners old-fashioned now?",
+"Photo talk · Imagine a photo of a fork and knife lying on a grey napkin on a round mat. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of an empty pink plate with a knife and fork placed together on it. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · What should visitors do at the table? Talk about: wait for everyone before you start, don’t use your phone, try a little of everything, say thank you to the cook, don’t eat noisily, keep your elbows off the table.",
+"Discuss and decide · Which new skill should the class learn? Talk about: playing the guitar, first aid, coding, a new language, photography, public speaking.",
+"Photo talk · Imagine a photo of a person playing an upright piano with a music book open in front of them. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a young woman with her eyes closed, playing the violin outdoors. Describe it for one minute: who, where, what is happening, how they feel.",
+"Is talent or practice more important?",
+"Which tip from the video will you use to learn English?"
+],
+"lessons": [
+{
+"id": "6.1v",
+"type": "vocab",
+"title": "6.1 Key words",
+"words": [
+{
+"w": "ban",
+"p": "noun",
+"d": "an official rule that says something is not allowed",
+"e": "The school has a ban on phones in class.",
+"ru": "запрет"
+},
+{
+"w": "policy",
+"p": "noun",
+"d": "a set of rules or plans of an organisation",
+"e": "What is the school’s policy on homework?",
+"ru": "политика, правила"
+},
+{
+"w": "allow",
+"p": "verb",
+"d": "to let someone do something",
+"e": "We aren’t allowed to eat in the library.",
+"ru": "разрешать"
+},
+{
+"w": "wellbeing",
+"p": "noun",
+"d": "feeling healthy, happy and comfortable",
+"e": "Sport is good for your wellbeing.",
+"ru": "благополучие"
+},
+{
+"w": "anxiety",
+"p": "noun",
+"d": "a feeling of worry and nervousness",
+"e": "Exams can cause anxiety.",
+"ru": "тревога"
+},
+{
+"w": "behaviour",
+"p": "noun",
+"d": "the way someone acts",
+"e": "The teacher praised the class for their good behaviour.",
+"ru": "поведение"
+},
+{
+"w": "link",
+"p": "verb",
+"d": "to show a connection between two things",
+"e": "Scientists link poor sleep with bad moods.",
+"ru": "связывать"
+},
+{
+"w": "break",
+"p": "noun",
+"d": "a short time between lessons when you can rest",
+"e": "We play football at break.",
+"ru": "перемена"
+}
+]
+},
+{
+"id": "6.1r",
+"type": "reading",
+"title": "6.1 Reading: Phones away?",
+"text": "In many schools, the rule is simple: students must switch off their phones and put them away for the whole day. Head teachers hope this will help young people feel better and learn more. But does it really work?\n\nA team from the University of Birmingham, led by Dr Victoria Goodyear, wanted to find out. They studied 1,227 students aged 12 to 15 from 30 schools in England. Twenty schools did not allow phones during the school day. In the other ten, students could use their phones at break, at lunch or in special areas.\n\nThe results surprised many people. There was no difference between the two groups of students. Their mental wellbeing, anxiety, sleep, physical activity, English and Maths results and behaviour in class were all about the same.\n\nWhy? The bans only reduced phone use at school by about 40 minutes a day. On average, all the students used their phones for four to six hours a day. And the researchers found that more time on phones and social media was linked with worse wellbeing, less exercise, poorer sleep, lower results and more problems in class.\n\nSo the problem is real, but school rules alone are not enough. Dr Goodyear and Professor Miranda Pallan say we have to think about phone use across the whole day and the whole week, both at school and at home.\n\nWritten by IF Academy from “School bans alone not enough to tackle negative impacts of phone and social media use”, University of Birmingham (5 February 2025), about a study in The Lancet Regional Health – Europe.",
+"ex": [
+{
+"t": "tf",
+"q": "Students at schools with phone bans had better mental health.",
+"a": false,
+"why": "Myth: there was no difference"
+},
+{
+"t": "tf",
+"q": "On average, students used their phones for 4–6 hours a day.",
+"a": true,
+"why": "Fact"
+},
+{
+"t": "tf",
+"q": "More time on phones was linked with poorer sleep.",
+"a": true,
+"why": "Fact"
+},
+{
+"t": "tf",
+"q": "The researchers say school bans alone are enough.",
+"a": false,
+"why": "Myth: they say we must look at the whole day"
+},
+{
+"t": "mc",
+"q": "How old were the students in the study?",
+"o": [
+"8 to 11",
+"12 to 15",
+"16 to 18",
+"18 to 21"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How many schools did not allow phones during the day?",
+"o": [
+"10",
+"20",
+"30",
+"40"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "By how much did the bans reduce phone use at school?",
+"o": [
+"about 4 hours",
+"about 40 minutes",
+"about 10 minutes",
+"not at all"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What was linked with more time on phones?",
+"o": [
+"better results",
+"more exercise",
+"poorer sleep",
+"better behaviour"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What do the researchers suggest?",
+"o": [
+"stronger bans at school",
+"thinking about phone use all day and all week",
+"no rules at all",
+"phones only at the weekend"
+],
+"a": 1
+}
+]
+},
+{
+"id": "6.1g",
+"type": "grammar",
+"title": "6.1 Grammar: must, mustn’t, have to, don’t have to",
+"rule": "<p><b>must / have to:</b> You must switch off your phone., We have to wear a uniform. — <i>it is necessary · a rule</i></p><p><b>mustn’t:</b> You mustn’t use your phone in the exam. — <i>it is not allowed · don’t do it!</i></p><p><b>don’t have to:</b> We don’t have to go to school on Saturday., She doesn’t have to wear a uniform. — <i>it is not necessary · you can choose</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "You ___ run in the corridors. It’s dangerous!",
+"a": [
+"mustn’t"
+]
+},
+{
+"t": "gap",
+"q": "We have ___ be at school by 8.30.",
+"a": [
+"to"
+]
+},
+{
+"t": "gap",
+"q": "You don’t ___ to bring lunch. The school gives you lunch.",
+"a": [
+"have"
+]
+},
+{
+"t": "gap",
+"q": "Students ___ show their ID card at the door.",
+"a": [
+"must"
+]
+},
+{
+"t": "gap",
+"q": "She ___ to wear glasses for reading.",
+"a": [
+"has"
+]
+},
+{
+"t": "gap",
+"q": "Do we ___ to finish this today?",
+"a": [
+"have"
+]
+},
+{
+"t": "gap",
+"q": "My brother ___ have to work on Sundays. He’s free.",
+"a": [
+"doesn’t"
+]
+},
+{
+"t": "gap",
+"q": "Visitors ___ not take photos in the museum.",
+"a": [
+"must"
+]
+}
+]
+},
+{
+"id": "6.2v",
+"type": "vocab",
+"title": "6.2 Key words",
+"words": [
+{
+"w": "etiquette",
+"p": "noun",
+"d": "the rules of polite behaviour",
+"e": "Business etiquette is different in every country.",
+"ru": "этикет"
+},
+{
+"w": "table manners",
+"p": "noun",
+"d": "polite ways of eating at a table",
+"e": "Good table manners are important at a dinner party.",
+"ru": "манеры за столом"
+},
+{
+"w": "dos and don’ts",
+"p": "phrase",
+"d": "things you should and shouldn’t do",
+"e": "Here are some dos and don’ts for your first day.",
+"ru": "что можно и что нельзя"
+},
+{
+"w": "first impression",
+"p": "noun",
+"d": "the opinion you form when you first meet someone",
+"e": "You only get one chance to make a good first impression.",
+"ru": "первое впечатление"
+},
+{
+"w": "picky",
+"p": "adjective",
+"d": "too strict about details; difficult to please",
+"e": "Don’t be so picky — the food is fine!",
+"ru": "придирчивый"
+},
+{
+"w": "a no-no",
+"p": "noun",
+"d": "something that is not acceptable",
+"e": "Wearing a hat at dinner is a no-no.",
+"ru": "табу, «так нельзя»"
+},
+{
+"w": "chew",
+"p": "verb",
+"d": "to bite food many times in your mouth",
+"e": "Chew your food slowly.",
+"ru": "жевать"
+},
+{
+"w": "napkin",
+"p": "noun",
+"d": "a piece of cloth or paper to clean your mouth and hands",
+"e": "Put your napkin on your lap.",
+"ru": "салфетка"
+}
+]
+},
+{
+"id": "6.2l",
+"type": "podcast",
+"title": "6.2 Podcast: Do you have good dining etiquette?",
+"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-251120",
+"series": "6 Minute English",
+"intro": "BBC Learning English · 6 Minute English · 20 Nov 2025 · 6 min. Listen once for the main idea, then again for the questions.",
+"ex": [
+{
+"t": "tf",
+"q": "Pippa knows exactly why the elbows rule exists.",
+"a": false,
+"why": "False: she never understood why"
+},
+{
+"t": "tf",
+"q": "Samuel is 19 and comes from Sierra Leone.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "Aya doesn’t mind loud chewing.",
+"a": false,
+"why": "False: she dislikes it"
+},
+{
+"t": "tf",
+"q": "Pippa guessed the quiz answer correctly.",
+"a": true,
+"why": "True"
+},
+{
+"t": "mc",
+"q": "What was the most common complaint about eating manners from listeners of the BBC programme The Food Chain?",
+"o": [
+"people eating with their hands",
+"people eating noisily",
+"people burping at the table"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What table habit does Phil dislike most?",
+"o": [
+"eating noisily",
+"eating with your hands",
+"eating too fast"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What rule did Pippa learn as a child?",
+"o": [
+"Don’t put your elbows on the table.",
+"Don’t talk while you eat.",
+"Always finish your plate."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Where do the two students study?",
+"o": [
+"at a college in London",
+"at a school in Paris",
+"at a university in New York"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Why do table manners matter, according to Samuel?",
+"o": [
+"First impressions are important.",
+"Food is expensive.",
+"Parents get angry."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What does Aya think people should do?",
+"o": [
+"keep a napkin on their lap",
+"eat with their hands",
+"eat in silence"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What do listeners say about wearing a hat at the table?",
+"o": [
+"It isn’t acceptable.",
+"It’s fashionable.",
+"It’s polite in winter."
+],
+"a": 0
+}
+]
+},
+{
+"id": "6.2g",
+"type": "grammar",
+"title": "6.2 Grammar: should, shouldn’t, ought to",
+"rule": "<p><b>should / shouldn’t:</b> You should keep your napkin on your lap., You shouldn’t chew with your mouth open. — <i>should + verb (no to)</i></p><p><b>ought to:</b> You ought to say thank you to the cook. — <i>same meaning as should, a little more formal</i></p><p><b>questions:</b> Should I take off my shoes?, What should I bring to the dinner? — <i>Should + subject + verb …?</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "You ___ talk with your mouth full. It’s rude.",
+"a": [
+"shouldn’t"
+]
+},
+{
+"t": "gap",
+"q": "You ought ___ arrive on time for dinner.",
+"a": [
+"to"
+]
+},
+{
+"t": "gap",
+"q": "___ I bring a present for the host?",
+"a": [
+"Should"
+]
+},
+{
+"t": "gap",
+"q": "I think you should ___ a thank-you message. (send)",
+"a": [
+"send"
+]
+},
+{
+"t": "gap",
+"q": "He ___ to apologise. He was very rude.",
+"a": [
+"ought"
+]
+},
+{
+"t": "gap",
+"q": "What should we ___ to the party? (wear)",
+"a": [
+"wear"
+]
+},
+{
+"t": "gap",
+"q": "You ___ try the local food. It’s delicious!",
+"a": [
+"should"
+]
+},
+{
+"t": "gap",
+"q": "Children shouldn’t ___ phones at the table. (use)",
+"a": [
+"use"
+]
+}
+]
+},
+{
+"id": "6.3v",
+"type": "vocab",
+"title": "6.3 Key words",
+"words": [
+{
+"w": "repeat",
+"p": "verb",
+"d": "to do or say something again",
+"e": "Repeat the exercise ten times.",
+"ru": "повторять"
+},
+{
+"w": "improve",
+"p": "verb",
+"d": "to get better, or make something better",
+"e": "My English has improved a lot this year.",
+"ru": "улучшать(ся)"
+},
+{
+"w": "skill",
+"p": "noun",
+"d": "the ability to do something well",
+"e": "Typing fast is a useful skill.",
+"ru": "навык"
+},
+{
+"w": "muscle",
+"p": "noun",
+"d": "a part of the body that helps you move",
+"e": "Swimming uses almost every muscle.",
+"ru": "мышца"
+},
+{
+"w": "signal",
+"p": "noun",
+"d": "a message sent from one place to another",
+"e": "The brain sends signals to the body.",
+"ru": "сигнал"
+},
+{
+"w": "visualise",
+"p": "verb",
+"d": "to form a picture of something in your mind",
+"e": "Before the race, she visualises the finish line.",
+"ru": "представлять, визуализировать"
+},
+{
+"w": "session",
+"p": "noun",
+"d": "a period of time for doing one activity",
+"e": "We have a training session every Tuesday.",
+"ru": "занятие, сеанс"
+},
+{
+"w": "weakness",
+"p": "noun",
+"d": "something you are not good at",
+"e": "Spelling is my biggest weakness.",
+"ru": "слабое место"
+}
+]
+},
+{
+"id": "6.3w",
+"type": "video",
+"title": "6.3 Video: How to practice effectively...for just about anything",
+"yt": "f2O6mQkFiiw",
+"intro": "TED-Ed · Annie Bosler and Don Greene · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ex": [
+{
+"t": "tf",
+"q": "Our muscles have “memory”.",
+"a": false,
+"why": "Myth: the changes happen in the brain"
+},
+{
+"t": "tf",
+"q": "Practice changes something in the brain’s white matter.",
+"a": true,
+"why": "Fact: myelin builds up"
+},
+{
+"t": "tf",
+"q": "It is best to start slowly.",
+"a": true,
+"why": "Fact"
+},
+{
+"t": "tf",
+"q": "Practising only in your mind is useless.",
+"a": false,
+"why": "Myth: visualising can help"
+},
+{
+"t": "mc",
+"q": "Which sentence best summarises the video?",
+"o": [
+"Good practice changes the brain, and the quality of practice is as important as the time.",
+"Only talented people can learn new skills.",
+"Muscles remember everything we do."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What is myelin?",
+"o": [
+"a fatty layer around nerve fibres",
+"a type of muscle",
+"a part of the eye"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What happens when we repeat an action?",
+"o": [
+"The myelin layer gets thicker.",
+"The brain gets smaller.",
+"Our muscles get tired forever."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What does effective practice focus on?",
+"o": [
+"skills at the edge of what you can do",
+"things you can already do well",
+"anything, just for a long time"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What should you do with distractions?",
+"o": [
+"remove them",
+"listen to music",
+"check your phone in breaks only"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What do many top performers do?",
+"o": [
+"practise often, with breaks",
+"practise once a week for many hours",
+"never take breaks"
+],
+"a": 0
+}
+]
+},
+{
+"id": "6.3g",
+"type": "grammar",
+"title": "6.3 Grammar: Ability: can, could, be able to",
+"rule": "<p><b>can / can’t:</b> I can play the piano., She can’t swim yet. — <i>present ability</i></p><p><b>could / couldn’t:</b> I could read when I was four., We couldn’t see the stage. — <i>past ability</i></p><p><b>be able to:</b> I’ll be able to play this song next month., I’d love to be able to dance., He has never been able to sing. — <i>future · after other verbs · present perfect</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "When I was six, I ___ ride a bike. (past ability)",
+"a": [
+"could"
+]
+},
+{
+"t": "gap",
+"q": "After a month of practice, you’ll be ___ to play this.",
+"a": [
+"able"
+]
+},
+{
+"t": "gap",
+"q": "I ___ speak three languages: Russian, English and Spanish.",
+"a": [
+"can"
+]
+},
+{
+"t": "gap",
+"q": "She hasn’t ___ able to sleep well this week.",
+"a": [
+"been"
+]
+},
+{
+"t": "gap",
+"q": "We ___ find the hotel. We got lost.",
+"a": [
+"couldn’t"
+]
+},
+{
+"t": "gap",
+"q": "I’d like ___ be able to cook better.",
+"a": [
+"to"
+]
+},
+{
+"t": "gap",
+"q": "___ you play any musical instruments?",
+"a": [
+"Can"
+]
+},
+{
+"t": "gap",
+"q": "He won’t be able ___ come tomorrow.",
+"a": [
+"to"
+]
+}
+]
+},
+{
+"id": "s",
+"type": "speaking",
+"title": "Speaking: photos, discussion and opinions",
+"ex": []
+},
+{
+"id": "c",
+"type": "check",
+"title": "Unit check",
+"ex": [
+{
+"t": "mc",
+"q": "Which word or phrase means: “an official rule that says something is not allowed”?",
+"o": [
+"ban",
+"improve",
+"dos and don’ts"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to let someone do something”?",
+"o": [
+"ban",
+"allow",
+"weakness"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a feeling of worry and nervousness”?",
+"o": [
+"wellbeing",
+"table manners",
+"anxiety"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to show a connection between two things”?",
+"o": [
+"link",
+"muscle",
+"policy"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “the rules of polite behaviour”?",
+"o": [
+"etiquette",
+"picky",
+"anxiety"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “things you should and shouldn’t do”?",
+"o": [
+"break",
+"anxiety",
+"dos and don’ts"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “too strict about details; difficult to please”?",
+"o": [
+"picky",
+"improve",
+"dos and don’ts"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to bite food many times in your mouth”?",
+"o": [
+"chew",
+"weakness",
+"table manners"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to do or say something again”?",
+"o": [
+"signal",
+"repeat",
+"a no-no"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “the ability to do something well”?",
+"o": [
+"skill",
+"a no-no",
+"muscle"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a message sent from one place to another”?",
+"o": [
+"chew",
+"signal",
+"wellbeing"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a period of time for doing one activity”?",
+"o": [
+"chew",
+"picky",
+"session"
+],
+"a": 2
+}
+]
+}
+]
 }
 ]
 });
