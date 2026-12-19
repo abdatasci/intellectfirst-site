@@ -194,7 +194,7 @@ L2 = {
                ['Why are cruise passengers a problem for Bruges?', ['They often don’t stay the night and spend little.', 'They are too noisy.', 'They only visit at night.'], 0]]},
     {'t': 'tf', 'part': 'Listen', 'title': 'True or false?', 'ex': 'Listening',
      'instr': 'Listen to the end. Write T (true) or F (false). Correct the false sentences.',
-     'items': [['Sam answered the quiz question correctly.', False, 'False: she said London'],
+     'items': [['Sam answered the quiz question correctly.', False, 'False: Sam said London'],
                ['London was second in the 2018 ranking.', True, 'True'],
                ['Sabina Castelfranco is a journalist in Rome.', True, 'True'],
                ['The streets of Bruges are wide and usually empty.', False, 'False: old, narrow and often packed']]},

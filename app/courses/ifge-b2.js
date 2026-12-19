@@ -5269,7 +5269,7 @@ IFX.course({
 "t": "tf",
 "q": "Sam guessed the quiz answer correctly.",
 "a": false,
-"why": "False: she said potatoes"
+"why": "False: Sam said potatoes"
 },
 {
 "t": "tf",
@@ -5303,17 +5303,17 @@ IFX.course({
 "t": "mc",
 "q": "What happens to Sam at the start?",
 "o": [
-"She drops her egg.",
-"She spills some salt.",
-"She burns her toast."
+"An egg falls on the floor.",
+"Some salt gets spilled.",
+"The toast gets burnt."
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What does Rob tell her to do?",
+"q": "What does Rob tell Sam to do?",
 "o": [
-"throw salt over her left shoulder",
+"throw salt over the left shoulder",
 "eat the salt",
 "make a wish"
 ],
@@ -6105,7 +6105,7 @@ IFX.course({
 "t": "tf",
 "q": "Sam answered the quiz question correctly.",
 "a": false,
-"why": "False: she said London"
+"why": "False: Sam said London"
 },
 {
 "t": "tf",
@@ -6614,6 +6614,839 @@ IFX.course({
 "sledge"
 ],
 "a": 1
+}
+]
+}
+]
+},
+{
+"id": "u9",
+"title": "Getting things done",
+"topic": "Lessons 9.1–9.3",
+"talk": [
+"Photo talk · Imagine a photo of a person resting their head on their hands at a desk, in front of a laptop. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a man at an office desk playing a game on his phone instead of working. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · What would help a student stop putting off a project? Talk about: working with a friend, switching off the phone, breaking the project into small steps, a reward after each step, telling the teacher about progress, working in the library.",
+"Do you believe people really work better under pressure?",
+"Why does leaving things to the last minute feel exciting for some people?",
+"Photo talk · Imagine a photo of a mechanic working under a car in a garage. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a barber cutting a customer’s hair, seen in a mirror. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · Which service would save a busy family the most time and stress? Talk about: having the house cleaned, having meals delivered, having the car serviced at home, getting a tutor for the children, having the shopping delivered, getting a dog walker.",
+"Discuss and decide · What would motivate a tired team most? Talk about: a bonus, more interesting projects, flexible working hours, public praise, a team trip, training and new skills.",
+"Photo talk · Imagine a photo of a runner alone on a narrow road cut into the side of a cliff. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of two older men walking briskly along a dirt path through green trees. Describe it for one minute: who, where, what is happening, how they feel.",
+"Should parents pay children for good marks?",
+"Can a job you love become boring if you are paid too much attention for it?"
+],
+"lessons": [
+{
+"id": "9.1v",
+"type": "vocab",
+"title": "9.1 Key words",
+"words": [
+{
+"w": "put off",
+"p": "phrasal verb",
+"d": "to delay doing something",
+"e": "I keep putting off going to the dentist.",
+"ru": "откладывать"
+},
+{
+"w": "procrastinate",
+"p": "verb",
+"d": "to delay doing something you should do, often without a good reason",
+"e": "Stop procrastinating and start your essay!",
+"ru": "тянуть время, откладывать"
+},
+{
+"w": "ailment",
+"p": "noun",
+"d": "a minor illness",
+"e": "Colds and headaches are common ailments.",
+"ru": "недомогание"
+},
+{
+"w": "monitor",
+"p": "verb",
+"d": "to watch or check something over a period of time",
+"e": "The nurse monitored his temperature all night.",
+"ru": "наблюдать, отслеживать"
+},
+{
+"w": "in turn",
+"p": "phrase",
+"d": "as a result of something that happened before",
+"e": "Lack of sleep causes stress, which in turn affects your work.",
+"ru": "в свою очередь"
+},
+{
+"w": "ineffective",
+"p": "adjective",
+"d": "not producing the result you want",
+"e": "The old method was slow and ineffective.",
+"ru": "неэффективный"
+},
+{
+"w": "combat",
+"p": "verb",
+"d": "to try to stop something bad",
+"e": "The city is planting trees to combat pollution.",
+"ru": "бороться с"
+},
+{
+"w": "mindfulness",
+"p": "noun",
+"d": "paying calm attention to the present moment",
+"e": "Ten minutes of mindfulness helps me relax.",
+"ru": "осознанность"
+}
+]
+},
+{
+"id": "9.1r",
+"type": "reading",
+"title": "9.1 Reading: Tomorrow, tomorrow",
+"text": "An unanswered email, a dentist’s appointment that never gets booked, an essay started at midnight the day before it is due. Most of us put things off sometimes, and it rarely seems serious. But a study led by Professor Fuschia Sirois of Durham University in the UK suggests that a habit of procrastinating may have a real cost: our health.\n\nSirois worked with Dr Christopher Stride of the University of Sheffield and Dr Timothy Pychyl of Carleton University in Canada. Together they monitored 379 Canadian university students over five months. At three points during that time, the students rated how often they procrastinated in all areas of life, as well as their stress levels, their health habits and any health problems they had.\n\nThe results were clear. The students who procrastinated most felt unwell more often, with ailments ranging from headaches and colds to aches and pains. They also reported more stress, and they practised fewer healthy habits, such as eating well and exercising regularly.\n\nFor Sirois, the findings support a theory she has held for some time: putting things off increases stress, and stress in turn leads to poor health. Importantly, she argues that procrastination is not the result of laziness or poor time management. Instead, she says, it comes from ineffective ways of managing our emotions.\n\nThe good news is that procrastination can be tackled. The researchers believe it is important to help people combat it, especially when they are young, because a lifetime of putting things off could bring serious health risks. According to Sirois, some mindfulness techniques can help.\n\nWritten by IF Academy from Durham University news “Procrastination and health” (15 March 2023), about research by F. Sirois, C. Stride and T. Pychyl in the British Journal of Health Psychology.",
+"ex": [
+{
+"t": "tf",
+"q": "People procrastinate because they are lazy.",
+"a": false,
+"why": "Myth: it’s about managing emotions"
+},
+{
+"t": "tf",
+"q": "Procrastination can lead to stress.",
+"a": true,
+"why": "Fact"
+},
+{
+"t": "tf",
+"q": "Students who procrastinated most exercised more.",
+"a": false,
+"why": "Myth: fewer healthy habits"
+},
+{
+"t": "tf",
+"q": "Mindfulness may help people procrastinate less.",
+"a": true,
+"why": "Fact"
+},
+{
+"t": "mc",
+"q": "Who took part in the study?",
+"o": [
+"British schoolchildren",
+"379 Canadian university students",
+"office workers in Durham",
+"doctors and nurses"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How many times did the students give their ratings?",
+"o": [
+"once",
+"twice",
+"three times",
+"every week"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which of these was NOT a finding?",
+"o": [
+"more ailments",
+"more stress",
+"fewer healthy habits",
+"better exam results"
+],
+"a": 3
+},
+{
+"t": "mc",
+"q": "According to Sirois, why do people procrastinate?",
+"o": [
+"They are lazy.",
+"They manage time badly.",
+"They don’t manage their emotions effectively.",
+"They have too much free time."
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Why is it important to help young people?",
+"o": [
+"They procrastinate the most.",
+"A lifetime of procrastination could bring health risks.",
+"They have more free time.",
+"They find mindfulness easy."
+],
+"a": 1
+}
+]
+},
+{
+"id": "9.1g",
+"type": "grammar",
+"title": "9.1 Grammar: The causative: have / get something done",
+"rule": "<p><b>have + object + past participle:</b> I had my eyes tested last week., We’re having the kitchen painted. — <i>A service someone does for you</i></p><p><b>get + object + past participle:</b> I need to get my car repaired., She got her phone fixed. — <i>More informal</i></p><p><b>all tenses:</b> I’ve finally had my teeth checked., I’m going to get my hair cut. — <i>Change the form of have / get</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "My bike was broken, so I ___ (it / repair) yesterday.",
+"a": [
+"had it repaired",
+"got it repaired"
+]
+},
+{
+"t": "gap",
+"q": "You should ___ (your eyes / test) before you buy glasses.",
+"a": [
+"have your eyes tested",
+"get your eyes tested"
+]
+},
+{
+"t": "gap",
+"q": "We’re ___ (the house / paint) next week.",
+"a": [
+"having the house painted",
+"getting the house painted"
+]
+},
+{
+"t": "gap",
+"q": "I’ve finally ___ (my passport / renew).",
+"a": [
+"had my passport renewed",
+"got my passport renewed"
+]
+},
+{
+"t": "gap",
+"q": "She ___ (her hair / cut) every two months.",
+"a": [
+"has her hair cut",
+"gets her hair cut"
+]
+},
+{
+"t": "gap",
+"q": "Are you going to ___ (the documents / translate)?",
+"a": [
+"have the documents translated",
+"get the documents translated"
+]
+},
+{
+"t": "gap",
+"q": "He ___ (his suit / clean) before the wedding.",
+"a": [
+"had his suit cleaned",
+"got his suit cleaned"
+]
+},
+{
+"t": "gap",
+"q": "I need to ___ (my boiler / check) before winter.",
+"a": [
+"have my boiler checked",
+"get my boiler checked"
+]
+}
+]
+},
+{
+"id": "9.2v",
+"type": "vocab",
+"title": "9.2 Key words",
+"words": [
+{
+"w": "procrastination",
+"p": "noun",
+"d": "delaying tasks, often because they are boring or difficult",
+"e": "Procrastination is a big problem for many students.",
+"ru": "прокрастинация"
+},
+{
+"w": "without a shadow of a doubt",
+"p": "phrase",
+"d": "completely certain",
+"e": "She is, without a shadow of a doubt, the best player in the team.",
+"ru": "без тени сомнения"
+},
+{
+"w": "under pressure",
+"p": "phrase",
+"d": "stressed because there is a lot to do or little time",
+"e": "Some people do their best work under pressure.",
+"ru": "под давлением"
+},
+{
+"w": "impulsive",
+"p": "adjective",
+"d": "acting suddenly, without thinking about the results",
+"e": "He made an impulsive decision to quit his job.",
+"ru": "импульсивный"
+},
+{
+"w": "gratification",
+"p": "noun",
+"d": "a feeling of pleasure and satisfaction",
+"e": "Social media gives us instant gratification.",
+"ru": "удовлетворение"
+},
+{
+"w": "oodles of",
+"p": "phrase",
+"d": "a very large amount of something pleasant (informal)",
+"e": "We had oodles of time before the train.",
+"ru": "уйма, куча"
+},
+{
+"w": "serial",
+"p": "adjective",
+"d": "doing the same thing again and again",
+"e": "He’s a serial complainer: nothing is ever right.",
+"ru": "постоянный, «закоренелый»"
+},
+{
+"w": "deadline",
+"p": "noun",
+"d": "the time by which something must be finished",
+"e": "The deadline for the essay is Friday.",
+"ru": "крайний срок"
+}
+]
+},
+{
+"id": "9.2l",
+"type": "podcast",
+"title": "9.2 Podcast: Why do we procrastinate?",
+"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2023/ep-230216",
+"series": "6 Minute English",
+"intro": "BBC Learning English · 6 Minute English · 16 Feb 2023 · 6 min. Listen once for the main idea, then again for the questions.",
+"ex": [
+{
+"t": "tf",
+"q": "Sam guessed the quiz answer correctly.",
+"a": false,
+"why": "False: Sam said 10%"
+},
+{
+"t": "tf",
+"q": "Ella al-Shamahi presents a BBC Radio 4 programme.",
+"a": true,
+"why": "True: Why Do We Do That?"
+},
+{
+"t": "tf",
+"q": "Eshaan later decides his procrastination is mainly about time management.",
+"a": false,
+"why": "False: it’s more emotional"
+},
+{
+"t": "tf",
+"q": "Eshaan says he gets a kind of pleasure from doing things at the last minute.",
+"a": true,
+"why": "True: gratification"
+},
+{
+"t": "mc",
+"q": "According to research at DePaul University in Chicago, what percentage of people procrastinate so much that it disrupts their daily life?",
+"o": [
+"10%",
+"20%",
+"30%"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What problem does Sam have at the start?",
+"o": [
+"He has a deadline and hasn’t finished his work.",
+"He has lost his notes.",
+"He is late for a meeting."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "According to Neil, people who procrastinate tend to have…",
+"o": [
+"less stress and more money",
+"more stress and lower wellbeing",
+"better careers"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Who is Eshaan Akbar?",
+"o": [
+"a psychologist",
+"a comedian",
+"a teacher"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What does Eshaan believe about himself at first?",
+"o": [
+"He works better under pressure.",
+"He never procrastinates.",
+"He hates deadlines."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "How might our ancestors explain procrastination?",
+"o": [
+"They planned everything carefully.",
+"Acting on impulse helped them survive.",
+"They never had to work."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What advice does Neil give?",
+"o": [
+"Do everything at once.",
+"Break tasks into smaller stages and forgive yourself.",
+"Only work late at night."
+],
+"a": 1
+}
+]
+},
+{
+"id": "9.2g",
+"type": "grammar",
+"title": "9.2 Grammar: Making and helping people do things",
+"rule": "<p><b>have someone do:</b> I’ll have my assistant call you., The teacher had us rewrite the essay. — <i>No to · formal, a request or arrangement</i></p><p><b>get someone to do:</b> I got my brother to help me move., Can you get Leo to check this? — <i>With to · often persuasion</i></p><p><b>make / let someone do:</b> My boss made me stay late., Our teacher lets us use phones in class. — <i>No to · force / permission</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "I finally got my flatmate ___ (wash) the dishes.",
+"a": [
+"to wash"
+]
+},
+{
+"t": "gap",
+"q": "The coach made us ___ (run) ten extra laps.",
+"a": [
+"run"
+]
+},
+{
+"t": "gap",
+"q": "My parents never let me ___ (stay) out after ten.",
+"a": [
+"stay"
+]
+},
+{
+"t": "gap",
+"q": "The manager had the receptionist ___ (send) the documents.",
+"a": [
+"send"
+]
+},
+{
+"t": "gap",
+"q": "Can you get someone ___ (look) at my laptop?",
+"a": [
+"to look"
+]
+},
+{
+"t": "gap",
+"q": "The film made me ___ (cry).",
+"a": [
+"cry"
+]
+},
+{
+"t": "gap",
+"q": "Our teacher lets us ___ (choose) our own topics.",
+"a": [
+"choose"
+]
+},
+{
+"t": "gap",
+"q": "How did you get the children ___ (go) to bed so early?",
+"a": [
+"to go"
+]
+}
+]
+},
+{
+"id": "9.3v",
+"type": "vocab",
+"title": "9.3 Key words",
+"words": [
+{
+"w": "drive",
+"p": "noun",
+"d": "strong energy and determination to achieve something",
+"e": "Her drive to succeed is amazing.",
+"ru": "стремление, энергия"
+},
+{
+"w": "intrinsic",
+"p": "adjective",
+"d": "coming from inside; part of the thing itself",
+"e": "Learning a language has intrinsic value.",
+"ru": "внутренний"
+},
+{
+"w": "extrinsic",
+"p": "adjective",
+"d": "coming from outside",
+"e": "Money is an extrinsic reward.",
+"ru": "внешний"
+},
+{
+"w": "persistence",
+"p": "noun",
+"d": "continuing to try even when it is difficult",
+"e": "Persistence is the key to learning an instrument.",
+"ru": "упорство"
+},
+{
+"w": "cadet",
+"p": "noun",
+"d": "a young person training to be an officer in the army, navy or police",
+"e": "The cadets marched across the square.",
+"ru": "курсант"
+},
+{
+"w": "undermine",
+"p": "verb",
+"d": "to gradually make something weaker",
+"e": "Constant criticism can undermine your confidence.",
+"ru": "подрывать"
+},
+{
+"w": "tedious",
+"p": "adjective",
+"d": "boring and taking a long time",
+"e": "Filling in forms is tedious.",
+"ru": "утомительный, нудный"
+},
+{
+"w": "daunting",
+"p": "adjective",
+"d": "making you feel worried that you cannot do something",
+"e": "Starting a new job can be daunting.",
+"ru": "пугающий, устрашающий"
+}
+]
+},
+{
+"id": "9.3w",
+"type": "video",
+"title": "9.3 Video: How to get motivated even when you don’t feel like it",
+"yt": "II5h6uJPvvs",
+"intro": "TED-Ed · 2024 · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ex": [
+{
+"t": "tf",
+"q": "Enjoying an activity helps people keep doing it.",
+"a": true,
+"why": "Fact: intrinsic motivation"
+},
+{
+"t": "tf",
+"q": "Having more reasons to do something always makes you more motivated.",
+"a": false,
+"why": "Myth: the cadet study"
+},
+{
+"t": "tf",
+"q": "Rewards can help with boring tasks.",
+"a": true,
+"why": "Fact: e.g. laundry"
+},
+{
+"t": "tf",
+"q": "Extrinsic rewards always come immediately.",
+"a": false,
+"why": "Myth: they often come later"
+},
+{
+"t": "mc",
+"q": "Which is an example of intrinsic motivation in the video?",
+"o": [
+"playing video games",
+"going to the dentist",
+"working for a bonus"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What did a 2017 study of New Year’s resolutions find?",
+"o": [
+"People focused only on results stuck with them longest.",
+"Enjoying the process predicted who kept going.",
+"Nobody kept their resolutions."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How can studying history be both intrinsic and extrinsic?",
+"o": [
+"curiosity about ancient Egypt and wanting good grades",
+"reading and writing",
+"school and university"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What happened to cadets with both kinds of motivation?",
+"o": [
+"They were the most successful.",
+"They were less motivated and less likely to graduate.",
+"They left the army to study."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "When can extrinsic rewards help most?",
+"o": [
+"with tasks you already love",
+"with tedious tasks like laundry",
+"never"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which tip does the video give for low motivation?",
+"o": [
+"Wait until you feel ready.",
+"Make the task more fun, for example with music or a friend.",
+"Do it as late as possible."
+],
+"a": 1
+}
+]
+},
+{
+"id": "9.3g",
+"type": "grammar",
+"title": "9.3 Grammar: Expressing purpose",
+"rule": "<p><b>to / in order to / so as to + infinitive:</b> I go to the gym to feel better., She studied hard in order to pass. — <i>in order to, so as to: more formal</i></p><p><b>negative purpose:</b> I left early so as not to miss the bus., He wrote it down in order not to forget. — <i>Not: to not</i></p><p><b>so that + clause:</b> I set an alarm so that I wouldn’t oversleep., Speak slowly so that everyone can understand. — <i>Often with can / could / will / would</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "I play music while I clean ___ that the time goes faster.",
+"a": [
+"so"
+]
+},
+{
+"t": "gap",
+"q": "She joined a running club in order ___ meet new people.",
+"a": [
+"to"
+]
+},
+{
+"t": "gap",
+"q": "We whispered so as ___ to wake the baby.",
+"a": [
+"not"
+]
+},
+{
+"t": "gap",
+"q": "He saves a little every month so that he ___ buy a bike next summer.",
+"a": [
+"can",
+"will be able to"
+]
+},
+{
+"t": "gap",
+"q": "I made a list so ___ to forget anything.",
+"a": [
+"as not"
+]
+},
+{
+"t": "gap",
+"q": "They practise every day in ___ to improve.",
+"a": [
+"order"
+]
+},
+{
+"t": "gap",
+"q": "I put my phone in another room so that I ___ get distracted.",
+"a": [
+"wouldn’t",
+"won’t",
+"don’t"
+]
+},
+{
+"t": "gap",
+"q": "She studies with a friend ___ stay motivated.",
+"a": [
+"to",
+"in order to",
+"so as to"
+]
+}
+]
+},
+{
+"id": "s",
+"type": "speaking",
+"title": "Speaking: photos, discussion and opinions",
+"ex": []
+},
+{
+"id": "c",
+"type": "check",
+"title": "Unit check",
+"ex": [
+{
+"t": "mc",
+"q": "Which word or phrase means: “to delay doing something”?",
+"o": [
+"serial",
+"persistence",
+"put off"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a minor illness”?",
+"o": [
+"ailment",
+"serial",
+"procrastination"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “as a result of something that happened before”?",
+"o": [
+"impulsive",
+"in turn",
+"intrinsic"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to try to stop something bad”?",
+"o": [
+"extrinsic",
+"combat",
+"cadet"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “delaying tasks, often because they are boring or difficult”?",
+"o": [
+"ailment",
+"procrastination",
+"gratification"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “stressed because there is a lot to do or little time”?",
+"o": [
+"ineffective",
+"under pressure",
+"in turn"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a feeling of pleasure and satisfaction”?",
+"o": [
+"gratification",
+"intrinsic",
+"cadet"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “doing the same thing again and again”?",
+"o": [
+"under pressure",
+"serial",
+"daunting"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “strong energy and determination to achieve something”?",
+"o": [
+"persistence",
+"drive",
+"put off"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “coming from outside”?",
+"o": [
+"procrastinate",
+"daunting",
+"extrinsic"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a young person training to be an officer in the army, navy or police”?",
+"o": [
+"tedious",
+"cadet",
+"persistence"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “boring and taking a long time”?",
+"o": [
+"deadline",
+"procrastination",
+"tedious"
+],
+"a": 2
 }
 ]
 }
