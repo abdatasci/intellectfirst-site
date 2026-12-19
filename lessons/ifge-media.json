@@ -3473,5 +3473,138 @@
 "to stop doing something you have done regularly"
 ]
 ]
+},
+"ifge-b2-2-1": {
+"article": {
+"url": "https://news.mit.edu/2018/study-twitter-false-news-travels-faster-true-stories-0308",
+"slides": [
+7,
+8,
+9
+],
+"title": "Study: On Twitter, false news travels faster than true stories"
+},
+"words": [
+[
+"rumour",
+"a story that people pass on, which may not be true"
+],
+[
+"misleading",
+"making people believe something that is not true"
+],
+[
+"fact-checker",
+"a person or organisation that checks if information is true"
+],
+[
+"striking",
+"very noticeable or surprising"
+],
+[
+"falsehood",
+"a statement that is not true; a lie"
+],
+[
+"to blame",
+"responsible for something bad"
+],
+[
+"in the know",
+"having information that other people do not have"
+],
+[
+"novelty",
+"the quality of being new and unusual"
+]
+]
+},
+"ifge-b2-2-2": {
+"podcast": {
+"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english/ep-200813",
+"slides": [
+7
+],
+"title": "Is this the era of distrust?",
+"series": "6 Minute English"
+},
+"words": [
+[
+"misinformation",
+"false or wrong information, often spread without knowing it is false"
+],
+[
+"conspiracy theory",
+"a belief that a secret group is behind an event"
+],
+[
+"trustworthiness",
+"the quality of being honest and reliable enough to be trusted"
+],
+[
+"gullible",
+"too ready to believe what people tell you"
+],
+[
+"trust to luck",
+"to hope things will go well, without any good reason"
+],
+[
+"indiscriminately",
+"without thinking carefully or choosing"
+],
+[
+"competence",
+"the ability to do something well"
+],
+[
+"reliability",
+"being able to be trusted to do what you say, every time"
+]
+]
+},
+"ifge-b2-2-3": {
+"video": {
+"yt": "xg5y6Ao7VE4",
+"slides": [
+7
+],
+"title": "How do you know what’s true?",
+"src": "TED-Ed · YouTube"
+},
+"words": [
+[
+"witness",
+"a person who sees an event, especially a crime or an accident"
+],
+[
+"account",
+"a description of an event"
+],
+[
+"plausible",
+"possibly true; easy to believe"
+],
+[
+"bias",
+"a tendency to support one side or see things one way"
+],
+[
+"embellish",
+"to make a story more interesting by adding details that are not true"
+],
+[
+"closure",
+"the feeling that something has finished and been explained"
+],
+[
+"objective",
+"based on facts, not on feelings or opinions"
+],
+[
+"ambiguity",
+"the state of having more than one possible meaning"
+]
+]
 }
 }

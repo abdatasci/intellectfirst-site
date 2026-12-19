@@ -598,6 +598,11 @@ def app_course():
             if md['type'] == 'article':
                 txt = [b for b in B if b['t'] == 'text'][0]
                 lessons.append({'id': n + 'r', 'type': 'reading', 'title': f'{n} Reading: {txt["title"]}', 'text': '\n\n'.join(p[1] for p in txt['paras']) + '\n\n' + txt['credit'], 'ex': tf + mc + les.get('app_ex', [])})
+            elif md['type'] == 'podcast' and not md.get('yt'):
+                # a BBC episode with no YouTube copy: it plays on the BBC page (or from its MP3 when we have the link)
+                lessons.append({'id': n + 'l', 'type': 'podcast', 'title': f'{n} Podcast: {md["title"]}', 'page': md['page'], **({'mp3': md['mp3']} if md.get('mp3') else {}),
+                                'series': md.get('series', '6 Minute English'), 'intro': md['src'] + '. Listen once for the main idea, then again for the questions.',
+                                'ex': tf + mc + les.get('app_ex', [])})
             else:
                 lessons.append({'id': n + ('l' if md['type'] == 'podcast' else 'w'), 'type': 'video', 'title': f'{n} {"Podcast" if md["type"] == "podcast" else "Video"}: {md["title"]}', 'yt': md['yt'],
                                 **({'src': 'BBC Learning English on YouTube · the BBC page has the transcript'} if md['type'] == 'podcast' else {}),
@@ -673,7 +678,9 @@ def main():
                 if d['id'] == deck: decks[i] = entry; break
             else: decks.append(entry)
             md = les['media']; m = {}
-            if md['type'] in ('video', 'podcast'):
+            if md['type'] == 'podcast' and not md.get('yt'):
+                m['podcast'] = {'page': md['page'], **({'mp3': md['mp3']} if md.get('mp3') else {}), 'slides': M['video'], 'title': md['title'], 'series': md.get('series', '6 Minute English')}
+            elif md['type'] in ('video', 'podcast'):
                 m['video'] = {'yt': md['yt'], 'slides': M['video'], 'title': md['title'], 'src': 'BBC Learning English · YouTube' if md['type'] == 'podcast' else 'TED-Ed · YouTube'}
             else:
                 m['article'] = {'url': md['url'], 'slides': M['article'], 'title': md['title']}

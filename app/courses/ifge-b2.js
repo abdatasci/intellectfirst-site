@@ -850,6 +850,835 @@ IFX.course({
 ]
 }
 ]
+},
+{
+"id": "u2",
+"title": "News and truth",
+"topic": "Lessons 2.1–2.3",
+"talk": [
+"Photo talk · Imagine a photo of a man in a cap and glasses reading a large printed newspaper. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a young woman smiling at her phone at a table in a café. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · What would be the best way to stop false news spreading? Talk about: lessons about fake news at school, warning labels on false posts, fines for websites that publish lies, a “think before you share” message, more fact-checkers, a 10-second wait before you can share.",
+"Who do you trust most for information: doctors, teachers, journalists, scientists or friends?",
+"Is it better to trust people until they let you down, or to make them earn your trust?",
+"Photo talk · Imagine a photo of an older doctor listening to a patient in his office. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a young couple on a sofa, smiling as they shop online with a bank card. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · Who would you trust most for advice about a big decision, like moving abroad? Talk about: your parents, a close friend, an online forum, a professional adviser, your teacher or boss, someone who has done it before.",
+"Discuss and decide · What is the most reliable way to find out what really happened? Talk about: ask several witnesses, check the camera recordings, ask the people involved, look at photos on social media, ask an expert to examine the scene, read the local news.",
+"Photo talk · Imagine a photo of a couple on a sofa having a disagreement. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a group of friends laughing as they take a selfie in a park. Describe it for one minute: who, where, what is happening, how they feel.",
+"Should a court decide a case on eyewitness accounts alone?",
+"Do photos and videos always show the truth?"
+],
+"lessons": [
+{
+"id": "2.1v",
+"type": "vocab",
+"title": "2.1 Key words",
+"words": [
+{
+"w": "rumour",
+"p": "noun",
+"d": "a story that people pass on, which may not be true",
+"e": "There’s a rumour that the shop is closing.",
+"ru": "слух"
+},
+{
+"w": "misleading",
+"p": "adjective",
+"d": "making people believe something that is not true",
+"e": "The headline was completely misleading.",
+"ru": "вводящий в заблуждение"
+},
+{
+"w": "fact-checker",
+"p": "noun",
+"d": "a person or organisation that checks if information is true",
+"e": "Fact-checkers showed that the photo was fake.",
+"ru": "фактчекер"
+},
+{
+"w": "striking",
+"p": "adjective",
+"d": "very noticeable or surprising",
+"e": "There is a striking difference between the two reports.",
+"ru": "поразительный"
+},
+{
+"w": "falsehood",
+"p": "noun",
+"d": "a statement that is not true; a lie",
+"e": "The article was full of falsehoods.",
+"ru": "ложь, неправда"
+},
+{
+"w": "to blame",
+"p": "phrase",
+"d": "responsible for something bad",
+"e": "Who is to blame for the mistake?",
+"ru": "виноват"
+},
+{
+"w": "in the know",
+"p": "phrase",
+"d": "having information that other people do not have",
+"e": "People in the know say the deal is almost done.",
+"ru": "в курсе"
+},
+{
+"w": "novelty",
+"p": "noun",
+"d": "the quality of being new and unusual",
+"e": "The novelty of the game soon wore off.",
+"ru": "новизна"
+}
+]
+},
+{
+"id": "2.1r",
+"type": "reading",
+"title": "2.1 Reading: Lies travel faster",
+"text": "In 2013, after the bombings at the Boston Marathon, Twitter became one of the main places where people followed the news, and it was full of rumours and misleading reports. Soroush Vosoughi, then a PhD student at the Massachusetts Institute of Technology (MIT), noticed how many of the stories were false. Years later, he and two MIT colleagues, Deb Roy and Sinan Aral, set out to answer a simple question: does false news spread differently from the truth?\n\nTo find out, they studied about 126,000 news stories that had spread on Twitter between 2006 and 2017. Together, the stories had been tweeted around 4.5 million times by about three million people. Six independent fact-checking organisations had already decided whether each story was true or false, and they agreed with each other more than 95% of the time. The researchers published their results in the journal Science in March 2018.\n\nThe results were striking. False stories were about 70% more likely to be retweeted than true ones, and true stories took around six times longer to reach 1,500 people. Falsehood travelled further, faster, deeper and more widely than the truth in every category, but the gap was biggest for political news, the largest category in the study.\n\nMany people assume that automated accounts, or “bots”, are to blame. They are not. When the team removed all the bots from their data, the difference remained: it is ordinary people who spread false news. Why? The researchers believe that false stories tend to feel new and surprising, and people who share new information are seen as being in the know. Replies to false stories showed more surprise and disgust, while replies to true stories showed more sadness, anticipation and trust.\n\nThe researchers are careful not to claim that novelty alone explains everything, and they call for more studies, including on other platforms. But they agree that the answer must involve human behaviour, not just technology. Deb Roy, who worked as Twitter’s chief media scientist from 2013 to 2017, has simple advice for all of us: think before you retweet.\n\nWritten by IF Academy from MIT News “Study: On Twitter, false news travels faster than true stories” by Peter Dizikes (8 March 2018), about the paper “The Spread of True and False News Online” (Science, 2018).",
+"ex": [
+{
+"t": "tf",
+"q": "False news spreads faster than true news online.",
+"a": true,
+"why": "Fact: about six times faster to reach 1,500 people"
+},
+{
+"t": "tf",
+"q": "Bots are the main reason why false news spreads.",
+"a": false,
+"why": "Myth: the difference stayed when the bots were removed"
+},
+{
+"t": "tf",
+"q": "The gap between true and false news is biggest for science news.",
+"a": false,
+"why": "Myth: it is biggest for political news"
+},
+{
+"t": "tf",
+"q": "Replies to false stories often show surprise.",
+"a": true,
+"why": "Fact: surprise and disgust"
+},
+{
+"t": "mc",
+"q": "What first made Vosoughi interested in false news?",
+"o": [
+"a false story about himself",
+"the rumours on Twitter after the 2013 Boston Marathon bombings",
+"a request from a newspaper",
+"a university exam"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Who decided whether each story was true or false?",
+"o": [
+"the three researchers",
+"Twitter users",
+"six fact-checking organisations",
+"journalists at Science"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "How much more likely were false stories to be retweeted?",
+"o": [
+"about six times",
+"about 95%",
+"about 70%",
+"about 1,500 times"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What happened when the bots were removed from the data?",
+"o": [
+"False news stopped spreading.",
+"The difference between false and true news remained.",
+"True news spread faster than false news.",
+"The study had to stop."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Why might people share false stories, according to the researchers?",
+"o": [
+"They feel new and surprising.",
+"They are shorter.",
+"Bots force them to.",
+"They are always about politics."
+],
+"a": 0
+}
+]
+},
+{
+"id": "2.1g",
+"type": "grammar",
+"title": "2.1 Grammar: The passive with say, think, believe",
+"rule": "<p><b>It is said / thought / believed that…:</b> It is believed that false news spreads faster., It was reported that the bridge had closed. — <i>Impersonal: we don’t say who</i></p><p><b>subject + is said to + infinitive:</b> False stories are thought to feel newer., The singer is said to live in Paris. — <i>A belief about the present</i></p><p><b>subject + is said to have + past participle:</b> The rumour is believed to have started online., He is reported to have left the country. — <i>A belief about the past</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "People say the new café is excellent. → The new café ___ (say) to be excellent.",
+"a": [
+"is said"
+]
+},
+{
+"t": "gap",
+"q": "Experts think the fire started in the kitchen. → The fire ___ (think) to have started in the kitchen.",
+"a": [
+"is thought"
+]
+},
+{
+"t": "gap",
+"q": "It ___ (believe) that the painting is worth millions.",
+"a": [
+"is believed"
+]
+},
+{
+"t": "gap",
+"q": "The minister is reported ___ (resign) last night.",
+"a": [
+"to have resigned"
+]
+},
+{
+"t": "gap",
+"q": "Social media is known ___ (spread) rumours quickly.",
+"a": [
+"to spread"
+]
+},
+{
+"t": "gap",
+"q": "It ___ (report) yesterday that two people had been injured.",
+"a": [
+"was reported"
+]
+},
+{
+"t": "gap",
+"q": "The actor is said ___ (earn) more than anyone else in the film industry.",
+"a": [
+"to earn"
+]
+},
+{
+"t": "gap",
+"q": "Several fake accounts are believed ___ (share) the story before it went viral.",
+"a": [
+"to have shared"
+]
+}
+]
+},
+{
+"id": "2.2v",
+"type": "vocab",
+"title": "2.2 Key words",
+"words": [
+{
+"w": "misinformation",
+"p": "noun",
+"d": "false or wrong information, often spread without knowing it is false",
+"e": "There was a lot of misinformation about the new law.",
+"ru": "дезинформация"
+},
+{
+"w": "conspiracy theory",
+"p": "noun",
+"d": "a belief that a secret group is behind an event",
+"e": "He believes every conspiracy theory he reads.",
+"ru": "теория заговора"
+},
+{
+"w": "trustworthiness",
+"p": "noun",
+"d": "the quality of being honest and reliable enough to be trusted",
+"e": "Trustworthiness is the most important thing in a doctor.",
+"ru": "надёжность, честность"
+},
+{
+"w": "gullible",
+"p": "adjective",
+"d": "too ready to believe what people tell you",
+"e": "Only a gullible person would believe that email.",
+"ru": "доверчивый"
+},
+{
+"w": "trust to luck",
+"p": "phrase",
+"d": "to hope things will go well, without any good reason",
+"e": "We didn’t book a hotel; we just trusted to luck.",
+"ru": "положиться на удачу"
+},
+{
+"w": "indiscriminately",
+"p": "adverb",
+"d": "without thinking carefully or choosing",
+"e": "He shares news indiscriminately.",
+"ru": "без разбора"
+},
+{
+"w": "competence",
+"p": "noun",
+"d": "the ability to do something well",
+"e": "Nobody doubts her competence as a manager.",
+"ru": "компетентность"
+},
+{
+"w": "reliability",
+"p": "noun",
+"d": "being able to be trusted to do what you say, every time",
+"e": "The reliability of the trains has improved.",
+"ru": "надёжность"
+}
+]
+},
+{
+"id": "2.2l",
+"type": "podcast",
+"title": "2.2 Podcast: Is this the era of distrust?",
+"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english/ep-200813",
+"series": "6 Minute English",
+"intro": "BBC Learning English · 6 Minute English · 13 Aug 2020 · 6 min. Listen once for the main idea, then again for the questions.",
+"ex": [
+{
+"t": "tf",
+"q": "Rob guessed the correct answer to the quiz.",
+"a": false,
+"why": "False: he guessed $65 million"
+},
+{
+"t": "tf",
+"q": "O’Neill thinks that the more trust there is, the better.",
+"a": false,
+"why": "False: trusting without judging is gullible"
+},
+{
+"t": "tf",
+"q": "David Edmonds presents The Big Idea on the BBC World Service.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "Being honest only some of the time is not enough to be trustworthy.",
+"a": true,
+"why": "True: you need to be reliable every time"
+},
+{
+"t": "mc",
+"q": "In 2009, Bernie Madoff was sentenced to 150 years in prison for cheating investors. How much money did he take from them?",
+"o": [
+"$6.5 million",
+"$65 million",
+"$65 billion"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What has the coronavirus pandemic led to, according to Neil?",
+"o": [
+"an increase in misinformation, lies and conspiracy theories online",
+"fewer people using the internet",
+"more trust in scientists"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Who is Onora O’Neill?",
+"o": [
+"a journalist",
+"a philosopher",
+"a psychologist"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "According to O’Neill, what is the real problem?",
+"o": [
+"people who never trust anyone",
+"not trust itself, but trustworthiness",
+"the internet"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What does she say about trusting people without judging them?",
+"o": [
+"It is the key to a happy society.",
+"It is probably not a virtue.",
+"It is always dangerous."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which of these is NOT one of her three ingredients of trustworthiness?",
+"o": [
+"honesty",
+"kindness",
+"competence"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Why does she call reliability “the boring one”?",
+"o": [
+"It just means being honest and competent every time.",
+"Nobody talks about it.",
+"It is the easiest one."
+],
+"a": 0
+}
+]
+},
+{
+"id": "2.2g",
+"type": "grammar",
+"title": "2.2 Grammar: Indirect questions",
+"rule": "<p><b>Wh- questions:</b> Where is the station? → Do you know where the station is?, Why did he lie? → I wonder why he lied. — <i>Use statement word order: no do / does / did</i></p><p><b>yes / no questions:</b> Is it true? → Can you tell me if it’s true?, Did she agree? → I’d like to know whether she agreed. — <i>Add if or whether</i></p><p><b>useful openings:</b> Could you tell me…?, Do you have any idea…?, I was wondering… — <i>Polite and less direct</i></p>",
+"ex": [
+{
+"t": "mc",
+"q": "Choose the correct sentence.",
+"o": [
+"Do you know where the nearest station is?",
+"Do you know where is the nearest station?"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Choose the correct sentence.",
+"o": [
+"Can you tell me when did the article come out?",
+"Can you tell me when the article came out?"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Choose the correct sentence.",
+"o": [
+"I wonder if this website is reliable.",
+"I wonder that this website is reliable."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Choose the correct sentence.",
+"o": [
+"Could you explain why do people share fake news?",
+"Could you explain why people share fake news?"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Choose the correct sentence.",
+"o": [
+"Do you have any idea who wrote this?",
+"Do you have any idea who did write this?"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Choose the correct sentence.",
+"o": [
+"I’d like to know does the company check its facts.",
+"I’d like to know whether the company checks its facts."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Choose the correct sentence.",
+"o": [
+"Can you tell me how much it cost?",
+"Can you tell me how much did it cost?"
+],
+"a": 0
+}
+]
+},
+{
+"id": "2.3v",
+"type": "vocab",
+"title": "2.3 Key words",
+"words": [
+{
+"w": "witness",
+"p": "noun",
+"d": "a person who sees an event, especially a crime or an accident",
+"e": "Two witnesses saw the car drive away.",
+"ru": "свидетель"
+},
+{
+"w": "account",
+"p": "noun",
+"d": "a description of an event",
+"e": "Her account of the evening was very different from mine.",
+"ru": "рассказ, версия"
+},
+{
+"w": "plausible",
+"p": "adjective",
+"d": "possibly true; easy to believe",
+"e": "He gave a plausible excuse for being late.",
+"ru": "правдоподобный"
+},
+{
+"w": "bias",
+"p": "noun",
+"d": "a tendency to support one side or see things one way",
+"e": "Everyone has some bias, even journalists.",
+"ru": "предвзятость"
+},
+{
+"w": "embellish",
+"p": "verb",
+"d": "to make a story more interesting by adding details that are not true",
+"e": "My grandfather loves to embellish his stories.",
+"ru": "приукрашивать"
+},
+{
+"w": "closure",
+"p": "noun",
+"d": "the feeling that something has finished and been explained",
+"e": "The family needed closure after the long trial.",
+"ru": "завершённость, ясность"
+},
+{
+"w": "objective",
+"p": "adjective",
+"d": "based on facts, not on feelings or opinions",
+"e": "It’s hard to be objective about your own work.",
+"ru": "объективный"
+},
+{
+"w": "ambiguity",
+"p": "noun",
+"d": "the state of having more than one possible meaning",
+"e": "The ending of the film is full of ambiguity.",
+"ru": "двусмысленность, неясность"
+}
+]
+},
+{
+"id": "2.3w",
+"type": "video",
+"title": "2.3 Video: How do you know what’s true?",
+"yt": "xg5y6Ao7VE4",
+"intro": "TED-Ed · Sheila Marie Orfano · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ex": [
+{
+"t": "tf",
+"q": "The Rashomon effect is named after a 1950 Japanese film.",
+"a": true,
+"why": "Fact: Akira Kurosawa’s Rashomon"
+},
+{
+"t": "tf",
+"q": "Scientists using the same data always reach the same results.",
+"a": false,
+"why": "Myth: they often publish different results"
+},
+{
+"t": "tf",
+"q": "Remembering an event can change the memory.",
+"a": true,
+"why": "Fact: we add new information each time"
+},
+{
+"t": "tf",
+"q": "The video says there is always one objective truth.",
+"a": false,
+"why": "Myth: it suggests we accept some ambiguity"
+},
+{
+"t": "mc",
+"q": "Who wrote the short story “In a Grove”?",
+"o": [
+"Akira Kurosawa",
+"Ryūnosuke Akutagawa",
+"one of the witnesses"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What did Kurosawa do in 1950?",
+"o": [
+"He combined two of Akutagawa’s stories into one film.",
+"He wrote a book about memory.",
+"He solved a real crime."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "When does the Rashomon effect usually happen?",
+"o": [
+"when everybody agrees",
+"when there is no evidence and pressure to find an answer",
+"when there are cameras everywhere"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How did the two anthropologists describe the people of Tepoztlán, Mexico?",
+"o": [
+"Both said they were happy.",
+"One said happy and content, the other paranoid and unhappy.",
+"Both said they were paranoid."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What happened after the 2015 summit between US and Arab leaders?",
+"o": [
+"The news reports were very different.",
+"Every report was positive.",
+"Nobody reported it."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What does egocentric bias do?",
+"o": [
+"It makes us forget everything.",
+"It makes us trust strangers.",
+"It makes us remember our own actions in a better light."
+],
+"a": 2
+}
+]
+},
+{
+"id": "2.3g",
+"type": "grammar",
+"title": "2.3 Grammar: Certainty and probability",
+"rule": "<p><b>very certain:</b> She’s bound to find out., He’ll definitely remember., There’s no doubt that… — <i>be bound to + infinitive</i></p><p><b>probable:</b> They’re likely to disagree., There’s a good chance (that) he’s right., It’ll probably… — <i>be likely to + infinitive</i></p><p><b>not probable:</b> She’s unlikely to admit it., There’s little chance that…, He probably won’t… — <i>probably comes before won’t</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "Don’t worry: the truth is ___ to come out in the end. (certain)",
+"a": [
+"bound"
+]
+},
+{
+"t": "gap",
+"q": "Witnesses are ___ to remember different details. (probable)",
+"a": [
+"likely"
+]
+},
+{
+"t": "gap",
+"q": "It’s ___ that anyone will believe his story. (not probable)",
+"a": [
+"unlikely"
+]
+},
+{
+"t": "gap",
+"q": "There’s a good ___ that the camera recorded everything.",
+"a": [
+"chance"
+]
+},
+{
+"t": "gap",
+"q": "He ___ probably say he wasn’t there.",
+"a": [
+"will",
+"’ll"
+]
+},
+{
+"t": "gap",
+"q": "She probably ___ remember what she was wearing. (negative)",
+"a": [
+"won’t",
+"will not"
+]
+},
+{
+"t": "gap",
+"q": "There’s no ___ that memories can change over time.",
+"a": [
+"doubt"
+]
+},
+{
+"t": "gap",
+"q": "There’s ___ chance that we’ll ever know exactly what happened. (very small)",
+"a": [
+"little"
+]
+}
+]
+},
+{
+"id": "s",
+"type": "speaking",
+"title": "Speaking: photos, discussion and opinions",
+"ex": []
+},
+{
+"id": "c",
+"type": "check",
+"title": "Unit check",
+"ex": [
+{
+"t": "mc",
+"q": "Which word or phrase means: “a story that people pass on, which may not be true”?",
+"o": [
+"rumour",
+"plausible",
+"reliability"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a person or organisation that checks if information is true”?",
+"o": [
+"misleading",
+"fact-checker",
+"in the know"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a statement that is not true; a lie”?",
+"o": [
+"account",
+"falsehood",
+"plausible"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “having information that other people do not have”?",
+"o": [
+"bias",
+"in the know",
+"rumour"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “false or wrong information, often spread without knowing it is false”?",
+"o": [
+"misinformation",
+"ambiguity",
+"fact-checker"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “the quality of being honest and reliable enough to be trusted”?",
+"o": [
+"objective",
+"falsehood",
+"trustworthiness"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to hope things will go well, without any good reason”?",
+"o": [
+"bias",
+"trust to luck",
+"misinformation"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “the ability to do something well”?",
+"o": [
+"competence",
+"novelty",
+"conspiracy theory"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a person who sees an event, especially a crime or an accident”?",
+"o": [
+"plausible",
+"embellish",
+"witness"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “possibly true; easy to believe”?",
+"o": [
+"plausible",
+"reliability",
+"witness"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to make a story more interesting by adding details that are not true”?",
+"o": [
+"trustworthiness",
+"embellish",
+"reliability"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “based on facts, not on feelings or opinions”?",
+"o": [
+"objective",
+"embellish",
+"witness"
+],
+"a": 0
+}
+]
+}
+]
 }
 ]
 });
