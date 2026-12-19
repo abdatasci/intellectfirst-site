@@ -260,13 +260,13 @@ def decks_for(ui, u):
         if R: S += ex_slides('Reading · check', 'Read and choose', R['ex'], k + 'r', 8, 'Alone')
         if MD:
             vid = MD['type'] == 'video'; first = len(S) + 1
-            S.append(page(hd('Listening · ' + ('TED-Ed video' if vid else 'BBC Learning English podcast'), e(MD['title']), ('Watch' if vid else 'Listen') + ' once for the main idea. Scan or click to ' + ('watch.' if vid else 'listen.'), 3, 'Listening') +
+            S.append(page(hd('Listening · ' + (('TED video' if MD.get('by') else 'TED-Ed video') if vid else 'BBC Learning English podcast'), e(MD['title']), ('Watch' if vid else 'Listen') + ' once for the main idea. Scan or click to ' + ('watch.' if vid else 'listen.'), 3, 'Listening') +
                           f'<div class="body" style="max-width:900px"><p class="big" style="font-size:38px">{e(MD["intro"])}</p><p class="tip"><b>Source:</b> {e(MD["src"])}</p></div>' + mqr(MD['url'], 'watch' if vid else 'listen')))
             S += ex_slides('Listening · first time', 'The main idea', MD['gist'], k + 'g', 4, 'Pairs', ('Watch' if vid else 'Listen') + ' once. Choose the best summary, then compare with a partner.')
             S += ex_slides('Listening · second time', ('Watch' if vid else 'Listen') + ' and choose', MD['ex'], k + 'l', 10, 'Alone', ('Watch' if vid else 'Listen') + ' again and answer. Click to reveal each answer.')
             last = len(S)
             ent = {'title': MD['title'], 'slides': list(range(first, last + 1))}
-            if vid: ent['yt'] = MD['yt']
+            if vid: ent.update({'yt': MD['yt'], **({'src': MD['by']} if MD.get('by') else {})})
             else: ent.update({'page': MD['url'], **({'mp3': MD['mp3']} if MD.get('mp3') else {}), **({'series': MD['series']} if MD.get('series') else {})})
             APPMEDIA[deck] = {('video' if vid else 'podcast'): ent}
         elif LI:
