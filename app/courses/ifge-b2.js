@@ -1,0 +1,4160 @@
+/* IF General English B2 · Video (19 Dec 2026): the app side of the class course in IF Online Classroom (decks ifge-b2-<unit>-<lesson>).
+   Built by tools/pet-teens/build.py with tools/ifge-b2/course.py — do not edit by hand. Videos and podcasts play from YouTube or the BBC;
+   the readings are IF Academy's own texts written from the facts of the credited originals. All questions are IF Academy's own. */
+IFX.course({
+"id": "ifge-b2",
+"track": "general",
+"level": "B2",
+"icon": "🎬",
+"video": true,
+"title": "IF General English B2 · Video",
+"sub": "Real articles, BBC podcasts and TED-Ed videos",
+"blurb": "The course you study in class: in each unit an IF version of a real article, a BBC Learning English podcast and a TED-Ed video, with the key words, the grammar, speaking and writing around them.",
+"units": [
+{
+"id": "u1",
+"title": "Habits and change",
+"topic": "Lessons 1.1–1.3",
+"talk": [
+"Photo talk · Imagine a photo of a person running alone on a mountain road early in the morning. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a young man at home with headphones on, looking at his phone. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · Which new habit would make the biggest difference to a busy person’s life? Talk about: going to bed at the same time every night, no phones during meals, a 20-minute walk every day, reading for 15 minutes before sleep, planning the week every Sunday, cooking at home instead of ordering food.",
+"Do you agree with “breakfast like a king and dine like a pauper”? Why?",
+"Is it realistic for working people to make breakfast their biggest meal?",
+"Photo talk · Imagine a photo of a grandmother and her granddaughter laughing over breakfast in a kitchen. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a man in an apron eating a meal he has just cooked. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · How could a workplace help people eat better? Talk about: free fruit every morning, a longer lunch break, a cooking class once a month, no vending machines, cheaper healthy meals in the canteen, a shared kitchen with a fridge.",
+"Discuss and decide · What is the best way to break the habit of checking your phone too often? Talk about: switch off notifications, leave the phone in another room, use an app that limits screen time, ask a friend to check on you, replace it with a new habit, like reading, a reward after a phone-free day.",
+"Photo talk · Imagine a photo of a young man at his desk holding his head in his hands in front of a laptop. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a laptop on a desk showing a colourful weekly planner. Describe it for one minute: who, where, what is happening, how they feel.",
+"The video says intentions alone often fail. Why do you think that is?",
+"Should schools and workplaces teach people how habits work?"
+],
+"lessons": [
+{
+"id": "1.1v",
+"type": "vocab",
+"title": "1.1 Key words",
+"words": [
+{
+"w": "automatic",
+"p": "adjective",
+"d": "done without thinking about it",
+"e": "Brushing my teeth is completely automatic.",
+"ru": "автоматический"
+},
+{
+"w": "repetition",
+"p": "noun",
+"d": "doing the same thing again and again",
+"e": "Repetition is the key to learning new words.",
+"ru": "повторение"
+},
+{
+"w": "cue",
+"p": "noun",
+"d": "a signal that makes you start an action",
+"e": "The alarm is my cue to get up and stretch.",
+"ru": "сигнал, триггер"
+},
+{
+"w": "consistent",
+"p": "adjective",
+"d": "always behaving or happening in the same way",
+"e": "She is very consistent: she trains every Tuesday and Friday.",
+"ru": "последовательный"
+},
+{
+"w": "get back on track",
+"p": "phrase",
+"d": "to return to your plan after a problem or a break",
+"e": "I missed two lessons, but I got back on track this week.",
+"ru": "вернуться в колею"
+},
+{
+"w": "demanding",
+"p": "adjective",
+"d": "needing a lot of effort, energy or skill",
+"e": "Learning the violin is very demanding.",
+"ru": "требующий усилий"
+},
+{
+"w": "persevere",
+"p": "verb",
+"d": "to keep trying, even when something is difficult",
+"e": "If you persevere, your English will improve.",
+"ru": "упорно продолжать"
+},
+{
+"w": "second nature",
+"p": "phrase",
+"d": "something you have done so often that it feels natural",
+"e": "After a year, cycling to work became second nature.",
+"ru": "вторая натура"
+}
+]
+},
+{
+"id": "1.1r",
+"type": "reading",
+"title": "1.1 Reading: 66 days to a new habit",
+"text": "Ask people how long it takes to form a new habit and many will tell you 21 days. The number sounds scientific, but it isn’t. It seems to come from stories about patients getting used to their new faces after plastic surgery, which have nothing to do with how habits really work. So when psychologist Phillippa Lally and her colleagues at University College London decided to measure habit formation in everyday life, their answer surprised a lot of people.\n\nNinety-six volunteers each chose one healthy action and linked it to something they already did every day: drinking a glass of water, for example, or doing 50 sit-ups after their morning coffee. For 84 days they reported how automatic the action felt, by rating statements such as “I do this without having to consciously remember.” Eighty-two of them stayed until the end.\n\nOn average, it took 66 days for the new behaviour to become as automatic as it was going to get. But the average hides huge differences. One person got there in just 18 days, while for others the researchers calculated it would take as long as 254 days. Simple actions, like the glass of water, became habits faster than demanding ones, like the sit-ups.\n\nThere was good news for anyone who is not perfect. Missing a single day did not seriously damage the process: what mattered was getting back on track. Only people who were very inconsistent failed to form a habit at all. The research also showed that habits grow through repetition in the same situation, and that the cue does not have to be exact: “after lunch” works even if lunch is at a different time every day.\n\nWhat about bad habits? Old habits do not simply disappear when new ones form, so the new behaviour has to become the stronger one. The easiest way to stop is to change your surroundings so that you never meet the cue. Lally, who now works at the University of Surrey, says knowing what is good for you is not enough. Her advice: decide exactly when and where you will act, repeat it, persevere, and expect it to take longer than you think. One day, it will be second nature.\n\nWritten by IF Academy from UCL News “How long does it take to form a habit?” (2009), UCL’s page “The science of habits”, the BPS Research Digest and a University of Surrey interview with Dr Pippa Lally (2026).",
+"ex": [
+{
+"t": "tf",
+"q": "It takes 21 days to form a new habit.",
+"a": false,
+"why": "Myth: in the UCL study the average was 66 days"
+},
+{
+"t": "tf",
+"q": "If you miss one day, you have to start again from zero.",
+"a": false,
+"why": "Myth: missing one day did not seriously affect the habit"
+},
+{
+"t": "tf",
+"q": "Simple actions become habits faster than demanding ones.",
+"a": true,
+"why": "Fact: a glass of water was quicker than 50 sit-ups"
+},
+{
+"t": "tf",
+"q": "When you form a new habit, the old one disappears.",
+"a": false,
+"why": "Myth: the new habit has to become stronger than the old one"
+},
+{
+"t": "mc",
+"q": "Where does the idea of “21 days” seem to come from?",
+"o": [
+"a study of 21 volunteers",
+"stories about patients after plastic surgery",
+"advice from sports coaches",
+"a popular health app"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What did each volunteer have to do?",
+"o": [
+"give up one bad habit",
+"exercise in a laboratory",
+"repeat one healthy action and say how automatic it felt",
+"keep a food diary for 84 days"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which statement about the results is true?",
+"o": [
+"Everyone formed their habit in about 66 days.",
+"Some people needed far longer than 66 days.",
+"The sit-ups became automatic faster than the water.",
+"Most volunteers failed to form a habit."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What does the text say about a cue like “after lunch”?",
+"o": [
+"It must happen at exactly the same time.",
+"It is too vague to work.",
+"It works even if the time changes.",
+"It only works for habits about food."
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What is Lally’s main message in paragraph E?",
+"o": [
+"Learn about the health benefits first.",
+"Willpower is the most important thing.",
+"Plan when and where, repeat, and be patient.",
+"Reward yourself every day."
+],
+"a": 2
+}
+]
+},
+{
+"id": "1.1g",
+"type": "grammar",
+"title": "1.1 Grammar: Past habits: used to, would, past simple",
+"rule": "<p><b>used to + infinitive:</b> I used to drink three coffees a day., He used to be very shy. (a state), Did you use to play sport? I didn’t use to. — <i>Past habits and states that are no longer true</i></p><p><b>would + infinitive:</b> Every evening we would walk along the river., NOT: I would be shy. (no states) — <i>Repeated past actions, often in memories and stories</i></p><p><b>past simple:</b> I went to the gym three times last week., I drank coffee every day for ten years. — <i>Single events, or habits with a time period</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "When I was a child, I ___ (hate) vegetables, but now I love them.",
+"a": [
+"used to hate",
+"hated"
+]
+},
+{
+"t": "gap",
+"q": "Every summer my grandfather ___ (take) us fishing at five in the morning.",
+"a": [
+"would take",
+"used to take",
+"took"
+]
+},
+{
+"t": "gap",
+"q": "We ___ (not / have) a car, so we walked everywhere.",
+"a": [
+"didn’t use to have",
+"did not use to have",
+"didn’t have",
+"did not have"
+]
+},
+{
+"t": "gap",
+"q": "I ___ (start) running in March 2024 and I haven’t stopped since.",
+"a": [
+"started"
+]
+},
+{
+"t": "gap",
+"q": "My sister ___ (be) really untidy, but now her room is perfect.",
+"a": [
+"used to be",
+"was"
+]
+},
+{
+"t": "gap",
+"q": "Before smartphones, people ___ (remember) dozens of phone numbers.",
+"a": [
+"used to remember",
+"would remember",
+"remembered"
+]
+},
+{
+"t": "gap",
+"q": "Last night I ___ (go) to bed at midnight again.",
+"a": [
+"went"
+]
+},
+{
+"t": "gap",
+"q": "Did you ___ (enjoy) school when you were younger?",
+"a": [
+"use to enjoy",
+"enjoy"
+]
+}
+]
+},
+{
+"id": "1.2v",
+"type": "vocab",
+"title": "1.2 Key words",
+"words": [
+{
+"w": "pauper",
+"p": "noun",
+"d": "an old-fashioned word for a very poor person",
+"e": "In the story, the prince changes places with a pauper.",
+"ru": "бедняк"
+},
+{
+"w": "skip",
+"p": "verb",
+"d": "to choose not to do or have something, such as a meal",
+"e": "I often skip lunch when I’m busy.",
+"ru": "пропускать"
+},
+{
+"w": "lean",
+"p": "adjective",
+"d": "thin in a healthy way, without much fat",
+"e": "Long-distance runners are usually lean.",
+"ru": "стройный, поджарый"
+},
+{
+"w": "appetite control",
+"p": "noun",
+"d": "how your brain decides how much you should eat",
+"e": "Protein at breakfast can help appetite control.",
+"ru": "контроль аппетита"
+},
+{
+"w": "spike",
+"p": "noun / verb",
+"d": "a sudden increase; to rise suddenly",
+"e": "Sweet drinks cause a spike in blood sugar.",
+"ru": "резкий скачок"
+},
+{
+"w": "metabolism",
+"p": "noun",
+"d": "the chemical processes in your body that turn food into energy",
+"e": "Exercise can speed up your metabolism.",
+"ru": "обмен веществ"
+},
+{
+"w": "burn calories",
+"p": "phrase",
+"d": "to use energy from food",
+"e": "A brisk walk burns more calories than you think.",
+"ru": "сжигать калории"
+},
+{
+"w": "maintain",
+"p": "verb",
+"d": "to keep something at the same level or in good condition",
+"e": "It’s hard to maintain healthy habits on holiday.",
+"ru": "поддерживать"
+}
+]
+},
+{
+"id": "1.2l",
+"type": "video",
+"title": "1.2 Podcast: Is breakfast the most important meal of the day?",
+"yt": "C830bmzNjDc",
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
+"intro": "BBC Learning English · 6 Minute English · 30 Oct 2025 · 6 min. Listen once for the main idea, then again for the questions.",
+"ex": [
+{
+"t": "tf",
+"q": "Phil had porridge at six o’clock in the morning.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "Georgie skipped breakfast today.",
+"a": false,
+"why": "False: she had a pastry and a coffee"
+},
+{
+"t": "tf",
+"q": "Johnstone says breakfast matters especially for people who are maintaining or losing weight.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "Peterson says the body may burn slightly more calories when we eat late.",
+"a": false,
+"why": "False: when we eat earlier"
+},
+{
+"t": "mc",
+"q": "According to a recent survey, which is the most popular breakfast in the UK?",
+"o": [
+"eggs",
+"toast",
+"cereal"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What did Georgie have for breakfast?",
+"o": [
+"porridge at home",
+"a pastry and a coffee on her way to work",
+"nothing: she skipped it"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What has Professor Alexandra Johnstone found about people who eat breakfast regularly?",
+"o": [
+"They tend to be leaner.",
+"They sleep better.",
+"They eat more in the evening."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Why, according to Johnstone, is a big breakfast a good idea?",
+"o": [
+"It makes you more productive at work.",
+"It gives better appetite control later in the day.",
+"It is the cheapest meal."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What happens, according to Courtney Peterson, when we eat a large meal earlier in the day?",
+"o": [
+"Blood sugar rises less sharply.",
+"We feel hungry again quickly.",
+"We burn fewer calories."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Why does the same food cause a bigger blood sugar spike in the evening?",
+"o": [
+"We eat faster in the evening.",
+"Evening meals have more sugar.",
+"Our metabolism is slower later in the day."
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "According to the survey, which breakfast is most popular in London?",
+"o": [
+"eggs",
+"toast",
+"cereal"
+],
+"a": 1
+}
+]
+},
+{
+"id": "1.2g",
+"type": "grammar",
+"title": "1.2 Grammar: be used to and get used to",
+"rule": "<p><b>be used to + -ing / noun:</b> I’m used to getting up at six., She isn’t used to big breakfasts. — <i>Something is normal and familiar for you</i></p><p><b>get used to + -ing / noun:</b> I’m getting used to eating less at night., You’ll soon get used to the new routine. — <i>Something is becoming normal: a process of change</i></p><p><b>used to + infinitive (1.1):</b> I used to skip breakfast. — <i>A past habit: don’t confuse it with be / get used to</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "I’ve worked nights for years, so I ___ (sleep) during the day.",
+"a": [
+"am used to sleeping",
+"’m used to sleeping"
+]
+},
+{
+"t": "gap",
+"q": "When I moved to Canada, it took me months to ___ (drive) on icy roads.",
+"a": [
+"get used to driving"
+]
+},
+{
+"t": "gap",
+"q": "Don’t worry about the early starts. You’ll soon ___ them.",
+"a": [
+"get used to"
+]
+},
+{
+"t": "gap",
+"q": "My grandparents ___ (eat) dinner at five o’clock. They’ve always done it.",
+"a": [
+"are used to eating",
+"’re used to eating"
+]
+},
+{
+"t": "gap",
+"q": "He ___ (not / work) in an open-plan office, so the noise really bothers him.",
+"a": [
+"isn’t used to working",
+"is not used to working"
+]
+},
+{
+"t": "gap",
+"q": "Are you ___ (cook) for yourself now that you live alone?",
+"a": [
+"getting used to cooking"
+]
+},
+{
+"t": "gap",
+"q": "At first I hated porridge, but I’ve ___ it.",
+"a": [
+"got used to",
+"gotten used to"
+]
+},
+{
+"t": "gap",
+"q": "It was hard at first because I ___ (not / speak) English all day.",
+"a": [
+"wasn’t used to speaking",
+"was not used to speaking"
+]
+}
+]
+},
+{
+"id": "1.3v",
+"type": "vocab",
+"title": "1.3 Key words",
+"words": [
+{
+"w": "trigger",
+"p": "noun / verb",
+"d": "something that makes something else start; to cause it",
+"e": "Stress is a common trigger for snacking.",
+"ru": "триггер; вызывать"
+},
+{
+"w": "reward",
+"p": "noun",
+"d": "something good you get for doing something",
+"e": "The reward for finishing early was a long weekend.",
+"ru": "награда"
+},
+{
+"w": "intention",
+"p": "noun",
+"d": "something you plan or want to do",
+"e": "I had every intention of going to the gym.",
+"ru": "намерение"
+},
+{
+"w": "obstacle",
+"p": "noun",
+"d": "something that makes it difficult to do something",
+"e": "Lack of time is the biggest obstacle.",
+"ru": "препятствие"
+},
+{
+"w": "fidget",
+"p": "verb",
+"d": "to keep moving your hands or body because you are nervous or bored",
+"e": "Stop fidgeting and sit still!",
+"ru": "ёрзать, теребить"
+},
+{
+"w": "mental energy",
+"p": "noun",
+"d": "the effort your mind can give to thinking and deciding",
+"e": "Too many choices use up your mental energy.",
+"ru": "умственная энергия"
+},
+{
+"w": "on autopilot",
+"p": "phrase",
+"d": "doing something without thinking about it",
+"e": "I drove home on autopilot and don’t remember the trip.",
+"ru": "на автопилоте"
+},
+{
+"w": "break a habit",
+"p": "phrase",
+"d": "to stop doing something you have done regularly",
+"e": "It took him a year to break the habit of smoking.",
+"ru": "избавиться от привычки"
+}
+]
+},
+{
+"id": "1.3w",
+"type": "video",
+"title": "1.3 Video: Why is it so hard to break a bad habit?",
+"yt": "wr6fQ4KpbRM",
+"intro": "TED-Ed · Shannon Odell · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ex": [
+{
+"t": "tf",
+"q": "When a behaviour leads to a reward, the brain releases dopamine.",
+"a": true,
+"why": "Fact: dopamine helps link the behaviour to the reward"
+},
+{
+"t": "tf",
+"q": "Good intentions are usually enough to change a habit.",
+"a": false,
+"why": "Myth: intentions alone often fail"
+},
+{
+"t": "tf",
+"q": "Moving house or starting a new job can be a good time to change habits.",
+"a": true,
+"why": "Fact: a new environment removes old cues"
+},
+{
+"t": "tf",
+"q": "Habits are a sign that your brain is lazy.",
+"a": false,
+"why": "Myth: habits save time and mental energy"
+},
+{
+"t": "mc",
+"q": "In the video’s example, what makes the person start biting their nails?",
+"o": [
+"a stressful email",
+"a boring film",
+"feeling hungry"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which three kinds of cue does the video mention?",
+"o": [
+"music, smells and colours",
+"location, time of day and emotional state",
+"friends, family and colleagues"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Why are habits useful, according to the video?",
+"o": [
+"They make us more creative.",
+"They help us fall asleep.",
+"They save time and mental energy."
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "In the 2005 study, when did students’ habits change?",
+"o": [
+"during their exams",
+"after they moved to a different university",
+"when they got a part-time job"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "When was habit reversal training developed?",
+"o": [
+"in the 1950s",
+"in the 1970s",
+"in the 2000s"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What is the video’s final advice?",
+"o": [
+"Change everything at once.",
+"Never reward yourself.",
+"Be patient and kind to yourself."
+],
+"a": 2
+}
+]
+},
+{
+"id": "1.3g",
+"type": "grammar",
+"title": "1.3 Grammar: Present habits",
+"rule": "<p><b>tend to / don’t tend to:</b> I tend to snack when I’m stressed., We don’t tend to eat out much. — <i>General habits and tendencies</i></p><p><b>will / won’t + infinitive:</b> He’ll sit there for hours without moving., She won’t leave home without her phone. — <i>Typical, predictable behaviour</i></p><p><b>keep (on) + -ing · be always + -ing:</b> I keep forgetting my keys., You’re always checking your phone! — <i>Repeated actions, often annoying</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "My brother ___ (always / borrow) my charger without asking!",
+"a": [
+"is always borrowing",
+"’s always borrowing"
+]
+},
+{
+"t": "gap",
+"q": "I ___ (tend / eat) more when I’m tired.",
+"a": [
+"tend to eat"
+]
+},
+{
+"t": "gap",
+"q": "Our cat ___ (sit) by the door for hours, waiting for my dad to come home. (typical behaviour)",
+"a": [
+"will sit",
+"’ll sit"
+]
+},
+{
+"t": "gap",
+"q": "I ___ (keep / forget) to drink water during the day.",
+"a": [
+"keep forgetting"
+]
+},
+{
+"t": "gap",
+"q": "People ___ (not / tend / notice) their own habits.",
+"a": [
+"don’t tend to notice",
+"do not tend to notice"
+]
+},
+{
+"t": "gap",
+"q": "She ___ (not / go) to bed until she has checked every message.",
+"a": [
+"won’t go",
+"will not go"
+]
+},
+{
+"t": "gap",
+"q": "You ___ (constantly / interrupt) me: please let me finish!",
+"a": [
+"are constantly interrupting",
+"’re constantly interrupting"
+]
+},
+{
+"t": "gap",
+"q": "Even after the alarm rings, he ___ (keep on / press) the snooze button.",
+"a": [
+"keeps on pressing"
+]
+}
+]
+},
+{
+"id": "s",
+"type": "speaking",
+"title": "Speaking: photos, discussion and opinions",
+"ex": []
+},
+{
+"id": "c",
+"type": "check",
+"title": "Unit check",
+"ex": [
+{
+"t": "mc",
+"q": "Which word or phrase means: “done without thinking about it”?",
+"o": [
+"maintain",
+"burn calories",
+"automatic"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a signal that makes you start an action”?",
+"o": [
+"lean",
+"cue",
+"spike"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to return to your plan after a problem or a break”?",
+"o": [
+"consistent",
+"get back on track",
+"burn calories"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to keep trying, even when something is difficult”?",
+"o": [
+"obstacle",
+"persevere",
+"burn calories"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “an old-fashioned word for a very poor person”?",
+"o": [
+"pauper",
+"fidget",
+"break a habit"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “thin in a healthy way, without much fat”?",
+"o": [
+"obstacle",
+"lean",
+"appetite control"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a sudden increase; to rise suddenly”?",
+"o": [
+"spike",
+"metabolism",
+"repetition"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to use energy from food”?",
+"o": [
+"reward",
+"burn calories",
+"spike"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “something that makes something else start; to cause it”?",
+"o": [
+"automatic",
+"trigger",
+"spike"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “something you plan or want to do”?",
+"o": [
+"repetition",
+"intention",
+"pauper"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to keep moving your hands or body because you are nervous or bored”?",
+"o": [
+"intention",
+"fidget",
+"cue"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “doing something without thinking about it”?",
+"o": [
+"mental energy",
+"on autopilot",
+"burn calories"
+],
+"a": 1
+}
+]
+}
+]
+},
+{
+"id": "u2",
+"title": "News and truth",
+"topic": "Lessons 2.1–2.3",
+"talk": [
+"Photo talk · Imagine a photo of a man in a cap and glasses reading a large printed newspaper. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a young woman smiling at her phone at a table in a café. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · What would be the best way to stop false news spreading? Talk about: lessons about fake news at school, warning labels on false posts, fines for websites that publish lies, a “think before you share” message, more fact-checkers, a 10-second wait before you can share.",
+"Who do you trust most for information: doctors, teachers, journalists, scientists or friends?",
+"Is it better to trust people until they let you down, or to make them earn your trust?",
+"Photo talk · Imagine a photo of an older doctor listening to a patient in his office. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a young couple on a sofa, smiling as they shop online with a bank card. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · Who would you trust most for advice about a big decision, like moving abroad? Talk about: your parents, a close friend, an online forum, a professional adviser, your teacher or boss, someone who has done it before.",
+"Discuss and decide · What is the most reliable way to find out what really happened? Talk about: ask several witnesses, check the camera recordings, ask the people involved, look at photos on social media, ask an expert to examine the scene, read the local news.",
+"Photo talk · Imagine a photo of a couple on a sofa having a disagreement. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a group of friends laughing as they take a selfie in a park. Describe it for one minute: who, where, what is happening, how they feel.",
+"Should a court decide a case on eyewitness accounts alone?",
+"Do photos and videos always show the truth?"
+],
+"lessons": [
+{
+"id": "2.1v",
+"type": "vocab",
+"title": "2.1 Key words",
+"words": [
+{
+"w": "rumour",
+"p": "noun",
+"d": "a story that people pass on, which may not be true",
+"e": "There’s a rumour that the shop is closing.",
+"ru": "слух"
+},
+{
+"w": "misleading",
+"p": "adjective",
+"d": "making people believe something that is not true",
+"e": "The headline was completely misleading.",
+"ru": "вводящий в заблуждение"
+},
+{
+"w": "fact-checker",
+"p": "noun",
+"d": "a person or organisation that checks if information is true",
+"e": "Fact-checkers showed that the photo was fake.",
+"ru": "фактчекер"
+},
+{
+"w": "striking",
+"p": "adjective",
+"d": "very noticeable or surprising",
+"e": "There is a striking difference between the two reports.",
+"ru": "поразительный"
+},
+{
+"w": "falsehood",
+"p": "noun",
+"d": "a statement that is not true; a lie",
+"e": "The article was full of falsehoods.",
+"ru": "ложь, неправда"
+},
+{
+"w": "to blame",
+"p": "phrase",
+"d": "responsible for something bad",
+"e": "Who is to blame for the mistake?",
+"ru": "виноват"
+},
+{
+"w": "in the know",
+"p": "phrase",
+"d": "having information that other people do not have",
+"e": "People in the know say the deal is almost done.",
+"ru": "в курсе"
+},
+{
+"w": "novelty",
+"p": "noun",
+"d": "the quality of being new and unusual",
+"e": "The novelty of the game soon wore off.",
+"ru": "новизна"
+}
+]
+},
+{
+"id": "2.1r",
+"type": "reading",
+"title": "2.1 Reading: Lies travel faster",
+"text": "In 2013, after the bombings at the Boston Marathon, Twitter became one of the main places where people followed the news, and it was full of rumours and misleading reports. Soroush Vosoughi, then a PhD student at the Massachusetts Institute of Technology (MIT), noticed how many of the stories were false. Years later, he and two MIT colleagues, Deb Roy and Sinan Aral, set out to answer a simple question: does false news spread differently from the truth?\n\nTo find out, they studied about 126,000 news stories that had spread on Twitter between 2006 and 2017. Together, the stories had been tweeted around 4.5 million times by about three million people. Six independent fact-checking organisations had already decided whether each story was true or false, and they agreed with each other more than 95% of the time. The researchers published their results in the journal Science in March 2018.\n\nThe results were striking. False stories were about 70% more likely to be retweeted than true ones, and true stories took around six times longer to reach 1,500 people. Falsehood travelled further, faster, deeper and more widely than the truth in every category, but the gap was biggest for political news, the largest category in the study.\n\nMany people assume that automated accounts, or “bots”, are to blame. They are not. When the team removed all the bots from their data, the difference remained: it is ordinary people who spread false news. Why? The researchers believe that false stories tend to feel new and surprising, and people who share new information are seen as being in the know. Replies to false stories showed more surprise and disgust, while replies to true stories showed more sadness, anticipation and trust.\n\nThe researchers are careful not to claim that novelty alone explains everything, and they call for more studies, including on other platforms. But they agree that the answer must involve human behaviour, not just technology. Deb Roy, who worked as Twitter’s chief media scientist from 2013 to 2017, has simple advice for all of us: think before you retweet.\n\nWritten by IF Academy from MIT News “Study: On Twitter, false news travels faster than true stories” by Peter Dizikes (8 March 2018), about the paper “The Spread of True and False News Online” (Science, 2018).",
+"ex": [
+{
+"t": "tf",
+"q": "False news spreads faster than true news online.",
+"a": true,
+"why": "Fact: about six times faster to reach 1,500 people"
+},
+{
+"t": "tf",
+"q": "Bots are the main reason why false news spreads.",
+"a": false,
+"why": "Myth: the difference stayed when the bots were removed"
+},
+{
+"t": "tf",
+"q": "The gap between true and false news is biggest for science news.",
+"a": false,
+"why": "Myth: it is biggest for political news"
+},
+{
+"t": "tf",
+"q": "Replies to false stories often show surprise.",
+"a": true,
+"why": "Fact: surprise and disgust"
+},
+{
+"t": "mc",
+"q": "What first made Vosoughi interested in false news?",
+"o": [
+"a false story about himself",
+"the rumours on Twitter after the 2013 Boston Marathon bombings",
+"a request from a newspaper",
+"a university exam"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Who decided whether each story was true or false?",
+"o": [
+"the three researchers",
+"Twitter users",
+"six fact-checking organisations",
+"journalists at Science"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "How much more likely were false stories to be retweeted?",
+"o": [
+"about six times",
+"about 95%",
+"about 70%",
+"about 1,500 times"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What happened when the bots were removed from the data?",
+"o": [
+"False news stopped spreading.",
+"The difference between false and true news remained.",
+"True news spread faster than false news.",
+"The study had to stop."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Why might people share false stories, according to the researchers?",
+"o": [
+"They feel new and surprising.",
+"They are shorter.",
+"Bots force them to.",
+"They are always about politics."
+],
+"a": 0
+}
+]
+},
+{
+"id": "2.1g",
+"type": "grammar",
+"title": "2.1 Grammar: The passive with say, think, believe",
+"rule": "<p><b>It is said / thought / believed that…:</b> It is believed that false news spreads faster., It was reported that the bridge had closed. — <i>Impersonal: we don’t say who</i></p><p><b>subject + is said to + infinitive:</b> False stories are thought to feel newer., The singer is said to live in Paris. — <i>A belief about the present</i></p><p><b>subject + is said to have + past participle:</b> The rumour is believed to have started online., He is reported to have left the country. — <i>A belief about the past</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "People say the new café is excellent. → The new café ___ (say) to be excellent.",
+"a": [
+"is said"
+]
+},
+{
+"t": "gap",
+"q": "Experts think the fire started in the kitchen. → The fire ___ (think) to have started in the kitchen.",
+"a": [
+"is thought"
+]
+},
+{
+"t": "gap",
+"q": "It ___ (believe) that the painting is worth millions.",
+"a": [
+"is believed"
+]
+},
+{
+"t": "gap",
+"q": "The minister is reported ___ (resign) last night.",
+"a": [
+"to have resigned"
+]
+},
+{
+"t": "gap",
+"q": "Social media is known ___ (spread) rumours quickly.",
+"a": [
+"to spread"
+]
+},
+{
+"t": "gap",
+"q": "It ___ (report) yesterday that two people had been injured.",
+"a": [
+"was reported"
+]
+},
+{
+"t": "gap",
+"q": "The actor is said ___ (earn) more than anyone else in the film industry.",
+"a": [
+"to earn"
+]
+},
+{
+"t": "gap",
+"q": "Several fake accounts are believed ___ (share) the story before it went viral.",
+"a": [
+"to have shared"
+]
+}
+]
+},
+{
+"id": "2.2v",
+"type": "vocab",
+"title": "2.2 Key words",
+"words": [
+{
+"w": "misinformation",
+"p": "noun",
+"d": "false or wrong information, often spread without knowing it is false",
+"e": "There was a lot of misinformation about the new law.",
+"ru": "дезинформация"
+},
+{
+"w": "conspiracy theory",
+"p": "noun",
+"d": "a belief that a secret group is behind an event",
+"e": "He believes every conspiracy theory he reads.",
+"ru": "теория заговора"
+},
+{
+"w": "trustworthiness",
+"p": "noun",
+"d": "the quality of being honest and reliable enough to be trusted",
+"e": "Trustworthiness is the most important thing in a doctor.",
+"ru": "надёжность, честность"
+},
+{
+"w": "gullible",
+"p": "adjective",
+"d": "too ready to believe what people tell you",
+"e": "Only a gullible person would believe that email.",
+"ru": "доверчивый"
+},
+{
+"w": "trust to luck",
+"p": "phrase",
+"d": "to hope things will go well, without any good reason",
+"e": "We didn’t book a hotel; we just trusted to luck.",
+"ru": "положиться на удачу"
+},
+{
+"w": "indiscriminately",
+"p": "adverb",
+"d": "without thinking carefully or choosing",
+"e": "He shares news indiscriminately.",
+"ru": "без разбора"
+},
+{
+"w": "competence",
+"p": "noun",
+"d": "the ability to do something well",
+"e": "Nobody doubts her competence as a manager.",
+"ru": "компетентность"
+},
+{
+"w": "reliability",
+"p": "noun",
+"d": "being able to be trusted to do what you say, every time",
+"e": "The reliability of the trains has improved.",
+"ru": "надёжность"
+}
+]
+},
+{
+"id": "2.2l",
+"type": "podcast",
+"title": "2.2 Podcast: Is this the era of distrust?",
+"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english/ep-200813",
+"series": "6 Minute English",
+"intro": "BBC Learning English · 6 Minute English · 13 Aug 2020 · 6 min. Listen once for the main idea, then again for the questions.",
+"ex": [
+{
+"t": "tf",
+"q": "Rob guessed the correct answer to the quiz.",
+"a": false,
+"why": "False: he guessed $65 million"
+},
+{
+"t": "tf",
+"q": "O’Neill thinks that the more trust there is, the better.",
+"a": false,
+"why": "False: trusting without judging is gullible"
+},
+{
+"t": "tf",
+"q": "David Edmonds presents The Big Idea on the BBC World Service.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "Being honest only some of the time is not enough to be trustworthy.",
+"a": true,
+"why": "True: you need to be reliable every time"
+},
+{
+"t": "mc",
+"q": "In 2009, Bernie Madoff was sentenced to 150 years in prison for cheating investors. How much money did he take from them?",
+"o": [
+"$6.5 million",
+"$65 million",
+"$65 billion"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What has the coronavirus pandemic led to, according to Neil?",
+"o": [
+"an increase in misinformation, lies and conspiracy theories online",
+"fewer people using the internet",
+"more trust in scientists"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Who is Onora O’Neill?",
+"o": [
+"a journalist",
+"a philosopher",
+"a psychologist"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "According to O’Neill, what is the real problem?",
+"o": [
+"people who never trust anyone",
+"not trust itself, but trustworthiness",
+"the internet"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What does she say about trusting people without judging them?",
+"o": [
+"It is the key to a happy society.",
+"It is probably not a virtue.",
+"It is always dangerous."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which of these is NOT one of her three ingredients of trustworthiness?",
+"o": [
+"honesty",
+"kindness",
+"competence"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Why does she call reliability “the boring one”?",
+"o": [
+"It just means being honest and competent every time.",
+"Nobody talks about it.",
+"It is the easiest one."
+],
+"a": 0
+}
+]
+},
+{
+"id": "2.2g",
+"type": "grammar",
+"title": "2.2 Grammar: Indirect questions",
+"rule": "<p><b>Wh- questions:</b> Where is the station? → Do you know where the station is?, Why did he lie? → I wonder why he lied. — <i>Use statement word order: no do / does / did</i></p><p><b>yes / no questions:</b> Is it true? → Can you tell me if it’s true?, Did she agree? → I’d like to know whether she agreed. — <i>Add if or whether</i></p><p><b>useful openings:</b> Could you tell me…?, Do you have any idea…?, I was wondering… — <i>Polite and less direct</i></p>",
+"ex": [
+{
+"t": "mc",
+"q": "Choose the correct sentence.",
+"o": [
+"Do you know where the nearest station is?",
+"Do you know where is the nearest station?"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Choose the correct sentence.",
+"o": [
+"Can you tell me when did the article come out?",
+"Can you tell me when the article came out?"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Choose the correct sentence.",
+"o": [
+"I wonder if this website is reliable.",
+"I wonder that this website is reliable."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Choose the correct sentence.",
+"o": [
+"Could you explain why do people share fake news?",
+"Could you explain why people share fake news?"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Choose the correct sentence.",
+"o": [
+"Do you have any idea who wrote this?",
+"Do you have any idea who did write this?"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Choose the correct sentence.",
+"o": [
+"I’d like to know does the company check its facts.",
+"I’d like to know whether the company checks its facts."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Choose the correct sentence.",
+"o": [
+"Can you tell me how much it cost?",
+"Can you tell me how much did it cost?"
+],
+"a": 0
+}
+]
+},
+{
+"id": "2.3v",
+"type": "vocab",
+"title": "2.3 Key words",
+"words": [
+{
+"w": "witness",
+"p": "noun",
+"d": "a person who sees an event, especially a crime or an accident",
+"e": "Two witnesses saw the car drive away.",
+"ru": "свидетель"
+},
+{
+"w": "account",
+"p": "noun",
+"d": "a description of an event",
+"e": "Her account of the evening was very different from mine.",
+"ru": "рассказ, версия"
+},
+{
+"w": "plausible",
+"p": "adjective",
+"d": "possibly true; easy to believe",
+"e": "He gave a plausible excuse for being late.",
+"ru": "правдоподобный"
+},
+{
+"w": "bias",
+"p": "noun",
+"d": "a tendency to support one side or see things one way",
+"e": "Everyone has some bias, even journalists.",
+"ru": "предвзятость"
+},
+{
+"w": "embellish",
+"p": "verb",
+"d": "to make a story more interesting by adding details that are not true",
+"e": "My grandfather loves to embellish his stories.",
+"ru": "приукрашивать"
+},
+{
+"w": "closure",
+"p": "noun",
+"d": "the feeling that something has finished and been explained",
+"e": "The family needed closure after the long trial.",
+"ru": "завершённость, ясность"
+},
+{
+"w": "objective",
+"p": "adjective",
+"d": "based on facts, not on feelings or opinions",
+"e": "It’s hard to be objective about your own work.",
+"ru": "объективный"
+},
+{
+"w": "ambiguity",
+"p": "noun",
+"d": "the state of having more than one possible meaning",
+"e": "The ending of the film is full of ambiguity.",
+"ru": "двусмысленность, неясность"
+}
+]
+},
+{
+"id": "2.3w",
+"type": "video",
+"title": "2.3 Video: How do you know what’s true?",
+"yt": "xg5y6Ao7VE4",
+"intro": "TED-Ed · Sheila Marie Orfano · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ex": [
+{
+"t": "tf",
+"q": "The Rashomon effect is named after a 1950 Japanese film.",
+"a": true,
+"why": "Fact: Akira Kurosawa’s Rashomon"
+},
+{
+"t": "tf",
+"q": "Scientists using the same data always reach the same results.",
+"a": false,
+"why": "Myth: they often publish different results"
+},
+{
+"t": "tf",
+"q": "Remembering an event can change the memory.",
+"a": true,
+"why": "Fact: we add new information each time"
+},
+{
+"t": "tf",
+"q": "The video says there is always one objective truth.",
+"a": false,
+"why": "Myth: it suggests we accept some ambiguity"
+},
+{
+"t": "mc",
+"q": "Who wrote the short story “In a Grove”?",
+"o": [
+"Akira Kurosawa",
+"Ryūnosuke Akutagawa",
+"one of the witnesses"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What did Kurosawa do in 1950?",
+"o": [
+"He combined two of Akutagawa’s stories into one film.",
+"He wrote a book about memory.",
+"He solved a real crime."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "When does the Rashomon effect usually happen?",
+"o": [
+"when everybody agrees",
+"when there is no evidence and pressure to find an answer",
+"when there are cameras everywhere"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How did the two anthropologists describe the people of Tepoztlán, Mexico?",
+"o": [
+"Both said they were happy.",
+"One said happy and content, the other paranoid and unhappy.",
+"Both said they were paranoid."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What happened after the 2015 summit between US and Arab leaders?",
+"o": [
+"The news reports were very different.",
+"Every report was positive.",
+"Nobody reported it."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What does egocentric bias do?",
+"o": [
+"It makes us forget everything.",
+"It makes us trust strangers.",
+"It makes us remember our own actions in a better light."
+],
+"a": 2
+}
+]
+},
+{
+"id": "2.3g",
+"type": "grammar",
+"title": "2.3 Grammar: Certainty and probability",
+"rule": "<p><b>very certain:</b> She’s bound to find out., He’ll definitely remember., There’s no doubt that… — <i>be bound to + infinitive</i></p><p><b>probable:</b> They’re likely to disagree., There’s a good chance (that) he’s right., It’ll probably… — <i>be likely to + infinitive</i></p><p><b>not probable:</b> She’s unlikely to admit it., There’s little chance that…, He probably won’t… — <i>probably comes before won’t</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "Don’t worry: the truth is ___ to come out in the end. (certain)",
+"a": [
+"bound"
+]
+},
+{
+"t": "gap",
+"q": "Witnesses are ___ to remember different details. (probable)",
+"a": [
+"likely"
+]
+},
+{
+"t": "gap",
+"q": "It’s ___ that anyone will believe his story. (not probable)",
+"a": [
+"unlikely"
+]
+},
+{
+"t": "gap",
+"q": "There’s a good ___ that the camera recorded everything.",
+"a": [
+"chance"
+]
+},
+{
+"t": "gap",
+"q": "He ___ probably say he wasn’t there.",
+"a": [
+"will",
+"’ll"
+]
+},
+{
+"t": "gap",
+"q": "She probably ___ remember what she was wearing. (negative)",
+"a": [
+"won’t",
+"will not"
+]
+},
+{
+"t": "gap",
+"q": "There’s no ___ that memories can change over time.",
+"a": [
+"doubt"
+]
+},
+{
+"t": "gap",
+"q": "There’s ___ chance that we’ll ever know exactly what happened. (very small)",
+"a": [
+"little"
+]
+}
+]
+},
+{
+"id": "s",
+"type": "speaking",
+"title": "Speaking: photos, discussion and opinions",
+"ex": []
+},
+{
+"id": "c",
+"type": "check",
+"title": "Unit check",
+"ex": [
+{
+"t": "mc",
+"q": "Which word or phrase means: “a story that people pass on, which may not be true”?",
+"o": [
+"rumour",
+"plausible",
+"reliability"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a person or organisation that checks if information is true”?",
+"o": [
+"misleading",
+"fact-checker",
+"in the know"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a statement that is not true; a lie”?",
+"o": [
+"account",
+"falsehood",
+"plausible"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “having information that other people do not have”?",
+"o": [
+"bias",
+"in the know",
+"rumour"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “false or wrong information, often spread without knowing it is false”?",
+"o": [
+"misinformation",
+"ambiguity",
+"fact-checker"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “the quality of being honest and reliable enough to be trusted”?",
+"o": [
+"objective",
+"falsehood",
+"trustworthiness"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to hope things will go well, without any good reason”?",
+"o": [
+"bias",
+"trust to luck",
+"misinformation"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “the ability to do something well”?",
+"o": [
+"competence",
+"novelty",
+"conspiracy theory"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a person who sees an event, especially a crime or an accident”?",
+"o": [
+"plausible",
+"embellish",
+"witness"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “possibly true; easy to believe”?",
+"o": [
+"plausible",
+"reliability",
+"witness"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to make a story more interesting by adding details that are not true”?",
+"o": [
+"trustworthiness",
+"embellish",
+"reliability"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “based on facts, not on feelings or opinions”?",
+"o": [
+"objective",
+"embellish",
+"witness"
+],
+"a": 0
+}
+]
+}
+]
+},
+{
+"id": "u3",
+"title": "Careers",
+"topic": "Lessons 3.1–3.3",
+"talk": [
+"Photo talk · Imagine a photo of a person learning to make a bowl on a potter’s wheel with a teacher. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a young man shaking hands with an interviewer at the end of a job interview. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · What matters most when you choose a career? Talk about: a high salary, doing something you love, job security, flexible hours, helping other people, chances to learn and grow.",
+"Would you prefer a four-day week or five shorter days? Why?",
+"Is working from home good for everyone?",
+"Photo talk · Imagine a photo of a woman working on a laptop outdoors while a young woman looks over her shoulder. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of people still working on laptops in a glass office late in the evening. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · Which change would most improve life at a busy company? Talk about: a four-day week, flexible start and finish times, two days a week working from home, no emails after 7 p.m., a free gym at work, longer holidays.",
+"Discuss and decide · What is the fairest way to choose new staff? Talk about: a personality test, an interview, a practical task, references from old employers, a trial day at work, a group activity.",
+"Photo talk · Imagine a photo of colleagues discussing ideas around a whiteboard in a bright office. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a person sitting alone, reading among shelves of old books. Describe it for one minute: who, where, what is happening, how they feel.",
+"Should companies use personality tests when they hire people?",
+"Are you more of an introvert, an extrovert or an ambivert? Has it changed?"
+],
+"lessons": [
+{
+"id": "3.1v",
+"type": "vocab",
+"title": "3.1 Key words",
+"words": [
+{
+"w": "well-meant",
+"p": "adjective",
+"d": "done or said to help, even if it does not help",
+"e": "His advice was well-meant, but it wasn’t useful.",
+"ru": "из лучших побуждений"
+},
+{
+"w": "mindset",
+"p": "noun",
+"d": "a person’s way of thinking about something",
+"e": "With the right mindset, you can learn anything.",
+"ru": "образ мышления"
+},
+{
+"w": "open to",
+"p": "phrase",
+"d": "willing to listen to or try something new",
+"e": "She is always open to new ideas.",
+"ru": "открытый к"
+},
+{
+"w": "fascinating",
+"p": "adjective",
+"d": "extremely interesting",
+"e": "The museum has a fascinating collection of old maps.",
+"ru": "увлекательный"
+},
+{
+"w": "narrow",
+"p": "verb",
+"d": "to make something smaller or more limited",
+"e": "Choosing a subject too early can narrow your options.",
+"ru": "сужать"
+},
+{
+"w": "field",
+"p": "noun",
+"d": "an area of study or work",
+"e": "He is an expert in the field of medicine.",
+"ru": "область, сфера"
+},
+{
+"w": "persist",
+"p": "verb",
+"d": "to keep doing something even when it is difficult",
+"e": "If you persist, the exercises will get easier.",
+"ru": "упорствовать, продолжать"
+},
+{
+"w": "see something through",
+"p": "phrase",
+"d": "to continue with something until it is finished",
+"e": "It was a hard course, but she saw it through.",
+"ru": "довести до конца"
+}
+]
+},
+{
+"id": "3.1r",
+"type": "reading",
+"title": "3.1 Reading: Don’t find your passion: grow it",
+"text": "Graduation speakers love the advice “find your passion”. It sounds encouraging: somewhere out there is the subject or career you were born to love, and all you have to do is discover it. But according to a team of psychologists, this well-meant advice may actually make it harder for people to develop real interests.\n\nPaul O’Keefe, then a postdoctoral fellow at Stanford University, worked with the Stanford psychologists Carol Dweck and Gregory Walton. Dweck is famous for her research on fixed and growth mindsets about intelligence. The team wondered whether people think about interests in the same two ways. Some believe interests are fixed: they are already inside us, waiting to be found. Others believe interests can be developed through time and effort. In five laboratory experiments with 470 participants, the researchers compared the two groups.\n\nIn one experiment, students who saw themselves as either “techies” (science and technology) or “fuzzies” (arts and humanities) read two articles, one from each area. Students with a fixed view were less open to the article outside their own field. In another, students watched an exciting video about black holes and the origin of the universe, and most found it fascinating. Then they read a difficult scientific article on the same topic. Within minutes their excitement dropped, most of all among those with a fixed view. For them, difficulty seemed to be a sign that this was not their passion after all.\n\nThe researchers say the problem is what “find your passion” quietly suggests: that once you have found the right interest, it will be easy. So when things get hard, people give up. A fixed view also suggests that each of us has only a few interests, which can narrow our focus. That matters, Walton says, because many new ideas come from connecting different fields, such as the arts and the sciences.\n\nTheir alternative is simple: develop your passion. Try something that seems interesting, expect it to be hard at times, and persist. Dweck has noticed that her own students start out excited about finding their passion but, over time, become more interested in developing one and seeing it through. Interests, it seems, are not found. They are grown.\n\nWritten by IF Academy from Stanford News “Instead of ‘finding your passion,’ try developing it, Stanford scholars say” (18 June 2018), about the paper “Implicit Theories of Interest: Finding Your Passion or Developing It?” (Psychological Science, 2018).",
+"ex": [
+{
+"t": "tf",
+"q": "The researchers ran five experiments.",
+"a": true,
+"why": "Fact: with 470 participants"
+},
+{
+"t": "tf",
+"q": "A fixed view says that interests develop through time and effort.",
+"a": false,
+"why": "Myth: a fixed view says interests are waiting to be found"
+},
+{
+"t": "tf",
+"q": "Most students found the video about black holes boring.",
+"a": false,
+"why": "Myth: most found it fascinating"
+},
+{
+"t": "tf",
+"q": "The researchers suggest “develop your passion” instead.",
+"a": true,
+"why": "Fact"
+},
+{
+"t": "mc",
+"q": "What is Carol Dweck famous for?",
+"o": [
+"graduation speeches",
+"research on fixed and growth mindsets",
+"a video about black holes",
+"teaching science and technology"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What did students with a fixed view do in the “techie” and “fuzzy” experiment?",
+"o": [
+"They read both articles carefully.",
+"They chose the science article.",
+"They were less open to the article outside their field.",
+"They refused to read anything."
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What happened after students read the difficult article about black holes?",
+"o": [
+"They became more interested.",
+"Their excitement dropped, especially with a fixed view.",
+"They asked to watch more videos.",
+"Nothing changed."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Why does Walton think narrow interests are a problem?",
+"o": [
+"Employers don’t like them.",
+"They make people lazy.",
+"Many new ideas come from connecting different fields.",
+"They are bad for students’ marks."
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What have Dweck’s students learned over time?",
+"o": [
+"to find their passion quickly",
+"to avoid difficult subjects",
+"to value developing a passion and seeing it through",
+"to change subjects often"
+],
+"a": 2
+}
+]
+},
+{
+"id": "3.1g",
+"type": "grammar",
+"title": "3.1 Grammar: Present perfect simple and continuous",
+"rule": "<p><b>present perfect continuous:</b> I’ve been learning the guitar for two years., She’s been applying for jobs all week. — <i>An activity still going on; focus on duration</i></p><p><b>present perfect simple:</b> I’ve applied for five jobs this month., He’s worked here since 2019. — <i>A result or a number; state verbs</i></p><p><b>state verbs and visible results:</b> I’ve known her for years. NOT I’ve been knowing, Your eyes are red. Have you been crying? — <i>No continuous with know, like, have; continuous can explain what we see now</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "I ___ (work) on this report all morning and I still haven’t finished.",
+"a": [
+"have been working",
+"’ve been working"
+]
+},
+{
+"t": "gap",
+"q": "She ___ (write) three applications this week.",
+"a": [
+"has written",
+"’s written"
+]
+},
+{
+"t": "gap",
+"q": "How long have you ___ (know) your manager?",
+"a": [
+"known"
+]
+},
+{
+"t": "gap",
+"q": "You look exhausted. ___ you been working late?",
+"a": [
+"Have"
+]
+},
+{
+"t": "gap",
+"q": "We ___ (not / hear) anything from the company yet.",
+"a": [
+"haven’t heard",
+"have not heard"
+]
+},
+{
+"t": "gap",
+"q": "He ___ (teach) at this school since 2015.",
+"a": [
+"has taught",
+"’s taught",
+"has been teaching",
+"’s been teaching"
+]
+},
+{
+"t": "gap",
+"q": "I ___ (try) to call you for an hour! Where were you?",
+"a": [
+"have been trying",
+"’ve been trying"
+]
+},
+{
+"t": "gap",
+"q": "They ___ (finish) the project, so they’re celebrating tonight.",
+"a": [
+"have finished",
+"’ve finished"
+]
+}
+]
+},
+{
+"id": "3.2v",
+"type": "vocab",
+"title": "3.2 Key words",
+"words": [
+{
+"w": "flexible working",
+"p": "noun",
+"d": "choosing when or where you work",
+"e": "Our company offers flexible working to all staff.",
+"ru": "гибкий график"
+},
+{
+"w": "caring responsibilities",
+"p": "noun",
+"d": "looking after children or ill or older relatives",
+"e": "Many parents have caring responsibilities after school.",
+"ru": "обязанности по уходу"
+},
+{
+"w": "condensed hours",
+"p": "noun",
+"d": "full-time hours done in fewer days, e.g. 40 hours in four days",
+"e": "He works condensed hours and has Fridays off.",
+"ru": "сжатый график"
+},
+{
+"w": "annualised hours",
+"p": "noun",
+"d": "hours counted over a year, so some weeks are long and others short",
+"e": "With annualised hours, I work more in summer.",
+"ru": "годовой учёт часов"
+},
+{
+"w": "hybrid working",
+"p": "noun",
+"d": "working partly at the office and partly at home",
+"e": "Hybrid working became common after the pandemic.",
+"ru": "гибридная работа"
+},
+{
+"w": "retention",
+"p": "noun",
+"d": "keeping workers so they do not leave the company",
+"e": "Good pay helps with staff retention.",
+"ru": "удержание персонала"
+},
+{
+"w": "paradox",
+"p": "noun",
+"d": "a situation that seems impossible because two opposite things are true",
+"e": "It’s a paradox: the more free time I have, the less I do.",
+"ru": "парадокс"
+},
+{
+"w": "pipe dream",
+"p": "noun",
+"d": "a hope or plan that is not realistic",
+"e": "For many people, owning a house is a pipe dream.",
+"ru": "несбыточная мечта"
+}
+]
+},
+{
+"id": "3.2l",
+"type": "podcast",
+"title": "3.2 Podcast: Work in the future: Should we work fewer hours?",
+"page": "https://www.bbc.co.uk/learningenglish/english/features/work-in-the-future/251117",
+"series": "Learning English for Work",
+"intro": "BBC Learning English · Learning English for Work · 17 Nov 2025 · 9 min. Listen once for the main idea, then again for the questions.",
+"ex": [
+{
+"t": "tf",
+"q": "Pippa says freelancers don’t need to worry about their next job.",
+"a": false,
+"why": "False: they have to worry about finding the next job"
+},
+{
+"t": "tf",
+"q": "Chung says happy workers are productive workers.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "Remote and hybrid working became widespread after the pandemic.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "Chung found that women use flexibility to do less work overall.",
+"a": false,
+"why": "False: to fit in more paid and unpaid work"
+},
+{
+"t": "mc",
+"q": "In Professor Chung’s research in Europe, how much longer did people with flexible schedules often work each week?",
+"o": [
+"no extra time",
+"up to two hours more",
+"up to ten hours more"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Who is Heejung Chung?",
+"o": [
+"a professor of work and employment in London",
+"a manager at the BBC",
+"a freelance journalist"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What does Phil say gives him the most flexibility?",
+"o": [
+"a four-day week",
+"freelancing",
+"working from home"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which is an example of condensed hours?",
+"o": [
+"starting at 10 and finishing at 6",
+"some weeks of about 50 hours",
+"40 hours over four days"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Who do employers exclude when they don’t offer flexibility, according to Chung?",
+"o": [
+"young graduates",
+"people with caring responsibilities, disabled people and older workers",
+"managers"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What is “the flexibility paradox”?",
+"o": [
+"People with flexibility often end up working more.",
+"Flexible workers earn less money.",
+"Nobody wants flexible work."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What did four-day week trials in the UK, Ireland and Australia find?",
+"o": [
+"Most companies stopped early.",
+"Wellbeing fell.",
+"Most companies were happy, and productivity stayed the same or improved."
+],
+"a": 2
+}
+]
+},
+{
+"id": "3.2g",
+"type": "grammar",
+"title": "3.2 Grammar: Verb patterns: -ing or to + infinitive",
+"rule": "<p><b>verb + -ing:</b> I enjoy working from home., She avoids checking emails at night., also: consider, can’t stand, finish, keep, miss — <i>Learn these verbs as a group</i></p><p><b>verb + to + infinitive:</b> We decided to try a four-day week., He refused to work at weekends., also: agree, afford, expect, manage, offer — <i>Often future or intention</i></p><p><b>both, different meaning:</b> I stopped checking emails. / I stopped to check my emails., Remember to send it. / I remember sending it. — <i>stop, remember, forget, try</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "Our manager agreed ___ (let) us start later on Fridays.",
+"a": [
+"to let"
+]
+},
+{
+"t": "gap",
+"q": "I can’t stand ___ (sit) in traffic for an hour every morning.",
+"a": [
+"sitting"
+]
+},
+{
+"t": "gap",
+"q": "They managed ___ (finish) the project in four days.",
+"a": [
+"to finish"
+]
+},
+{
+"t": "gap",
+"q": "Have you considered ___ (work) part-time?",
+"a": [
+"working"
+]
+},
+{
+"t": "gap",
+"q": "She refused ___ (answer) emails at the weekend.",
+"a": [
+"to answer"
+]
+},
+{
+"t": "gap",
+"q": "I miss ___ (chat) to colleagues when I work from home.",
+"a": [
+"chatting"
+]
+},
+{
+"t": "gap",
+"q": "Remember ___ (switch off) your laptop before you leave.",
+"a": [
+"to switch off"
+]
+},
+{
+"t": "gap",
+"q": "I’ll never forget ___ (meet) my first boss: she was terrifying!",
+"a": [
+"meeting"
+]
+}
+]
+},
+{
+"id": "3.3v",
+"type": "vocab",
+"title": "3.3 Key words",
+"words": [
+{
+"w": "questionnaire",
+"p": "noun",
+"d": "a list of questions that many people answer",
+"e": "Please fill in the questionnaire before the interview.",
+"ru": "анкета, опросник"
+},
+{
+"w": "trait",
+"p": "noun",
+"d": "a quality that is part of someone’s character",
+"e": "Patience is her best trait.",
+"ru": "черта"
+},
+{
+"w": "introvert",
+"p": "noun",
+"d": "someone who finds time alone restful",
+"e": "As an introvert, he needs quiet time after a party.",
+"ru": "интроверт"
+},
+{
+"w": "extrovert",
+"p": "noun",
+"d": "someone who gets energy from being with other people",
+"e": "My sister is a real extrovert: she talks to everyone.",
+"ru": "экстраверт"
+},
+{
+"w": "ambivert",
+"p": "noun",
+"d": "someone between an introvert and an extrovert",
+"e": "Most of us are probably ambiverts.",
+"ru": "амбиверт"
+},
+{
+"w": "flaw",
+"p": "noun",
+"d": "a mistake or weakness that makes something less good",
+"e": "There is a serious flaw in the plan.",
+"ru": "недостаток, изъян"
+},
+{
+"w": "label",
+"p": "verb",
+"d": "to describe someone with a word or category, often unfairly",
+"e": "Don’t label children as lazy.",
+"ru": "навешивать ярлык"
+},
+{
+"w": "predict",
+"p": "verb",
+"d": "to say what will happen in the future",
+"e": "Nobody can predict how well you will do.",
+"ru": "предсказывать"
+}
+]
+},
+{
+"id": "3.3w",
+"type": "video",
+"title": "3.3 Video: Do personality tests work?",
+"yt": "lN7Fmt1i5TI",
+"intro": "TED-Ed · Merve Emre · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ex": [
+{
+"t": "tf",
+"q": "The Myers-Briggs test was created by two psychologists.",
+"a": false,
+"why": "Myth: by a mother and her daughter"
+},
+{
+"t": "tf",
+"q": "Many people get a different result if they take the test again.",
+"a": true,
+"why": "Fact: nearly half, five weeks later"
+},
+{
+"t": "tf",
+"q": "The meaning of “introvert” has changed since Carl Jung.",
+"a": true,
+"why": "Fact: for Jung it meant sticking to your principles"
+},
+{
+"t": "tf",
+"q": "Personality tests can reliably predict how well you will do a job.",
+"a": false,
+"why": "Myth: the results don’t predict job performance"
+},
+{
+"t": "mc",
+"q": "When was the Myers-Briggs Type Indicator developed?",
+"o": [
+"1922",
+"1942",
+"1962"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How many personality types does it use?",
+"o": [
+"5",
+"12",
+"16"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What is the problem with tests where people describe themselves?",
+"o": [
+"They take too long.",
+"People may lie or give the answer they think is wanted.",
+"They cost too much."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What happened when people took the test again five weeks later?",
+"o": [
+"Nearly half got a different type.",
+"Almost nobody changed type.",
+"Everyone got the same type."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "For Carl Jung, an introvert was someone who…",
+"o": [
+"is shy",
+"loves being alone",
+"sticks to their principles whatever happens"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "According to research, when can our personality change?",
+"o": [
+"only in childhood",
+"for example during our school years or when we start work",
+"never"
+],
+"a": 1
+}
+]
+},
+{
+"id": "3.3g",
+"type": "grammar",
+"title": "3.3 Grammar: Adjectives + prepositions",
+"rule": "<p><b>about / of:</b> worried about, excited about, afraid of, aware of, capable of, proud of — <i>Feelings and awareness</i></p><p><b>at / in / on:</b> good at, bad at, interested in, keen on, dependent on — <i>Ability and interest</i></p><p><b>for / to / with:</b> responsible for, famous for, similar to, kind to, happy with, bored with — <i>Responsibility and relationships</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "She’s very good ___ calming people down.",
+"a": [
+"at"
+]
+},
+{
+"t": "gap",
+"q": "Are you interested ___ taking a personality test?",
+"a": [
+"in"
+]
+},
+{
+"t": "gap",
+"q": "He isn’t keen ___ working in a team.",
+"a": [
+"on"
+]
+},
+{
+"t": "gap",
+"q": "Who is responsible ___ hiring new staff?",
+"a": [
+"for"
+]
+},
+{
+"t": "gap",
+"q": "Many people aren’t aware ___ their own biases.",
+"a": [
+"of"
+]
+},
+{
+"t": "gap",
+"q": "I was really excited ___ my first day at work.",
+"a": [
+"about"
+]
+},
+{
+"t": "gap",
+"q": "Her results were very similar ___ mine.",
+"a": [
+"to"
+]
+},
+{
+"t": "gap",
+"q": "The manager was happy ___ the new employee’s work.",
+"a": [
+"with"
+]
+}
+]
+},
+{
+"id": "s",
+"type": "speaking",
+"title": "Speaking: photos, discussion and opinions",
+"ex": []
+},
+{
+"id": "c",
+"type": "check",
+"title": "Unit check",
+"ex": [
+{
+"t": "mc",
+"q": "Which word or phrase means: “done or said to help, even if it does not help”?",
+"o": [
+"well-meant",
+"condensed hours",
+"flexible working"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “willing to listen to or try something new”?",
+"o": [
+"questionnaire",
+"open to",
+"trait"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to make something smaller or more limited”?",
+"o": [
+"narrow",
+"introvert",
+"pipe dream"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to keep doing something even when it is difficult”?",
+"o": [
+"persist",
+"flexible working",
+"trait"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “choosing when or where you work”?",
+"o": [
+"flaw",
+"flexible working",
+"pipe dream"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “full-time hours done in fewer days, e.g. 40 hours in four days”?",
+"o": [
+"condensed hours",
+"well-meant",
+"questionnaire"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “working partly at the office and partly at home”?",
+"o": [
+"flexible working",
+"retention",
+"hybrid working"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a situation that seems impossible because two opposite things are true”?",
+"o": [
+"flaw",
+"paradox",
+"hybrid working"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a list of questions that many people answer”?",
+"o": [
+"retention",
+"hybrid working",
+"questionnaire"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “someone who finds time alone restful”?",
+"o": [
+"introvert",
+"paradox",
+"annualised hours"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “someone between an introvert and an extrovert”?",
+"o": [
+"field",
+"fascinating",
+"ambivert"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to describe someone with a word or category, often unfairly”?",
+"o": [
+"label",
+"persist",
+"hybrid working"
+],
+"a": 0
+}
+]
+}
+]
+},
+{
+"id": "u4",
+"title": "If only…",
+"topic": "Lessons 4.1–4.3",
+"talk": [
+"Photo talk · Imagine a photo of an elderly woman smiling as she sits in a hammock at home. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a smiling young man shopping online with a tablet and a bank card. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · How should your class spend a €10,000 prize? Talk about: a class trip abroad, new computers, give it to a charity, a big party, save it for next year’s students, pay for extra courses.",
+"Would you like to live in a community like Riverside? Why or why not?",
+"Is it braver to follow your dreams or to stay where you are?",
+"Photo talk · Imagine a photo of two women relaxing at a small table in front of an old camper van. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of someone planting young vegetables in a garden bed with a watering can. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · If you had one free year, which dream would you follow? Talk about: travel the world, learn a new skill, start a business, live in another country, volunteer for a charity, write a book.",
+"Discuss and decide · In an emergency, who should a driverless car protect first? Talk about: its passengers, children, the largest number of people, people following the rules, pedestrians, older people.",
+"Photo talk · Imagine a photo of people crossing a busy street between tall buildings in a big city. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of surgeons concentrating during an operation in a dark operating room. Describe it for one minute: who, where, what is happening, how they feel.",
+"Would you pull the switch? Would you push the man? Why is it different?",
+"Should a machine ever be allowed to decide who gets hurt?"
+],
+"lessons": [
+{
+"id": "4.1v",
+"type": "vocab",
+"title": "4.1 Key words",
+"words": [
+{
+"w": "fortune",
+"p": "noun",
+"d": "a very large amount of money",
+"e": "His grandfather left him a fortune.",
+"ru": "состояние, богатство"
+},
+{
+"w": "by chance",
+"p": "phrase",
+"d": "without anyone planning or choosing it",
+"e": "The winners are chosen by chance.",
+"ru": "случайно"
+},
+{
+"w": "modest",
+"p": "adjective",
+"d": "not very large, expensive or important",
+"e": "She lives on a modest income.",
+"ru": "скромный"
+},
+{
+"w": "lump sum",
+"p": "noun",
+"d": "an amount of money paid all at once",
+"e": "He took his prize as a lump sum.",
+"ru": "единовременная выплата"
+},
+{
+"w": "satisfied with",
+"p": "phrase",
+"d": "pleased because you have what you want",
+"e": "Are you satisfied with your job?",
+"ru": "довольный"
+},
+{
+"w": "fade",
+"p": "verb",
+"d": "to slowly become weaker and disappear",
+"e": "The excitement faded after a few days.",
+"ru": "угасать"
+},
+{
+"w": "secure",
+"p": "adjective",
+"d": "safe; not worried about losing something",
+"e": "A savings account makes me feel more secure.",
+"ru": "уверенный, защищённый"
+},
+{
+"w": "mood",
+"p": "noun",
+"d": "the way you feel at a particular time",
+"e": "Sunny weather always puts me in a good mood.",
+"ru": "настроение"
+}
+]
+},
+{
+"id": "4.1r",
+"type": "reading",
+"title": "4.1 Reading: What would you do with a fortune?",
+"text": "Ask people what they would do if they won the lottery, and most have an answer ready: travel the world, give up work, buy a house by the sea. But would all that money actually make them happier? Many studies show that richer people tend to be more satisfied with their lives, but that does not prove that money is the cause. Perhaps happy, healthy people simply find it easier to earn more.\n\nLotteries give scientists a rare chance to find out, because prizes are given out by chance. Three economists, Erik Lindqvist, Robert Östling and David Cesarini, surveyed thousands of Swedish lottery players in 2016 and compared people who had won large prizes with similar players who had not. The prizes had been won between 1994 and 2011, so the winners were asked about their lives between 5 and 22 years after their big day. In total, 3,362 people answered.\n\nThe prizes came from three lotteries: Kombi, a monthly lottery with about 500,000 subscribers, and two versions of a scratch card game called Triss, one paying a lump sum and one paying a monthly income. Most prizes were modest, but some were huge: the average winning prize was about $106,000, and the biggest was around $1.56 million.\n\nThe result was clear. Winners were more satisfied with their lives, and the effect did not fade: it was still there more than ten years later. The biggest change was in how people felt about their finances, and feeling secure about money explained most of the improvement. However, winning did not make people noticeably happier from day to day, and it had no clear effect on their mental health.\n\nSo does money buy happiness? The researchers’ answer is careful. A big win seems to make people feel that their life as a whole is going well, mostly because they stop worrying about money. But it does not turn ordinary days into happier ones, and earlier research by the same team found that winners only reduce their working hours a little. If you won a fortune tomorrow, you would probably be more satisfied with your life, but your mood on a rainy Tuesday might feel surprisingly familiar.\n\nWritten by IF Academy from E. Lindqvist, R. Östling and D. Cesarini, “Long-Run Effects of Lottery Wealth on Psychological Well-Being”, The Review of Economic Studies 87(6), 2020 (open access).",
+"ex": [
+{
+"t": "tf",
+"q": "Richer people tend to be happier, but that alone doesn’t prove money is the cause.",
+"a": true,
+"why": "Fact: that is why lotteries are useful"
+},
+{
+"t": "tf",
+"q": "The effect of winning disappeared after a few years.",
+"a": false,
+"why": "Myth: it was still there more than ten years later"
+},
+{
+"t": "tf",
+"q": "Winners felt much happier from day to day.",
+"a": false,
+"why": "Myth: everyday happiness hardly changed"
+},
+{
+"t": "tf",
+"q": "Most lottery winners in Sweden stop working.",
+"a": false,
+"why": "Myth: they work only a little less"
+},
+{
+"t": "mc",
+"q": "Why are lotteries useful for this kind of research?",
+"o": [
+"Winners are always honest.",
+"Prizes are given out by chance.",
+"Lotteries are popular in Sweden.",
+"Tickets are cheap."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "When were the winners asked about their lives?",
+"o": [
+"a week after their win",
+"in 1994",
+"in 2016, between 5 and 22 years after their win",
+"every year for 22 years"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which statement about the prizes is true?",
+"o": [
+"Most prizes were modest.",
+"All prizes were over $1 million.",
+"The average prize was $1.56 million.",
+"Triss only paid a monthly income."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What explained most of the rise in life satisfaction?",
+"o": [
+"travelling more",
+"giving up work",
+"feeling secure about money",
+"better mental health"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What did NOT clearly change for winners?",
+"o": [
+"how satisfied they were with life",
+"their everyday happiness",
+"how they felt about their finances",
+"how secure they felt"
+],
+"a": 1
+}
+]
+},
+{
+"id": "4.1g",
+"type": "grammar",
+"title": "4.1 Grammar: The second conditional",
+"rule": "<p><b>If + past simple, would + infinitive:</b> If I won the lottery, I would travel the world., What would you do if you had a million dollars? — <i>Imaginary or unlikely</i></p><p><b>If I were…:</b> If I were rich, I’d help my family., If I were you, I’d save some of it. — <i>were for all persons; If I were you = advice</i></p><p><b>might / could instead of would:</b> If I had more time, I might learn Japanese., If we lived nearer, we could visit more often. — <i>Less certain, or about ability</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "If I ___ (win) a big prize, I would pay off my parents’ mortgage.",
+"a": [
+"won"
+]
+},
+{
+"t": "gap",
+"q": "What ___ you do if you didn’t have to work?",
+"a": [
+"would"
+]
+},
+{
+"t": "gap",
+"q": "If she ___ (be) less busy, she would take up painting.",
+"a": [
+"were",
+"was"
+]
+},
+{
+"t": "gap",
+"q": "I ___ (not / buy) a sports car, even if I were rich.",
+"a": [
+"wouldn’t buy",
+"would not buy"
+]
+},
+{
+"t": "gap",
+"q": "If we lived by the sea, we ___ (can) go swimming every day.",
+"a": [
+"could"
+]
+},
+{
+"t": "gap",
+"q": "If I ___ (know) the answer, I would tell you.",
+"a": [
+"knew"
+]
+},
+{
+"t": "gap",
+"q": "He would be happier if he ___ (not / worry) so much about money.",
+"a": [
+"didn’t worry",
+"did not worry"
+]
+},
+{
+"t": "gap",
+"q": "If I were you, I ___ (put) the money in a savings account.",
+"a": [
+"would put",
+"’d put"
+]
+}
+]
+},
+{
+"id": "4.2v",
+"type": "vocab",
+"title": "4.2 Key words",
+"words": [
+{
+"w": "utopia",
+"p": "noun",
+"d": "a perfect world where everyone is happy",
+"e": "Their village was no utopia, but people were kind.",
+"ru": "утопия"
+},
+{
+"w": "struggle with an idea",
+"p": "phrase",
+"d": "to find it difficult to accept",
+"e": "My parents struggled with the idea of me living abroad.",
+"ru": "с трудом принимать"
+},
+{
+"w": "outlandish",
+"p": "adjective",
+"d": "very strange and unusual",
+"e": "Everyone laughed at his outlandish plan.",
+"ru": "диковинный, странный"
+},
+{
+"w": "conquer",
+"p": "verb",
+"d": "to take control of a place or people by force",
+"e": "The army conquered half the continent.",
+"ru": "завоевать"
+},
+{
+"w": "humble",
+"p": "adjective",
+"d": "not proud; not thinking you are better than others",
+"e": "Despite her success, she stayed humble.",
+"ru": "скромный"
+},
+{
+"w": "a grain of sand",
+"p": "phrase",
+"d": "something very small, but still important",
+"e": "In the universe, we are each a grain of sand.",
+"ru": "песчинка"
+},
+{
+"w": "regret",
+"p": "noun / verb",
+"d": "a feeling of sadness about something you did or didn’t do",
+"e": "My only regret is that I never learned to swim.",
+"ru": "сожаление; сожалеть"
+},
+{
+"w": "pool",
+"p": "verb",
+"d": "to put money or things together so everyone can share them",
+"e": "We pooled our money to buy a gift.",
+"ru": "объединять (средства)"
+}
+]
+},
+{
+"id": "4.2l",
+"type": "podcast",
+"title": "4.2 Podcast: Are you following your dreams?",
+"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2022/ep-220908",
+"series": "6 Minute English",
+"intro": "BBC Learning English · 6 Minute English · 8 Sept 2022 · 6 min. Listen once for the main idea, then again for the questions.",
+"ex": [
+{
+"t": "mc",
+"q": "What was the number one regret of the dying, in Bronnie Ware’s book?",
+"o": [
+"I wish I hadn’t worked so hard.",
+"I wish I’d followed my dreams.",
+"I wish I’d made more money."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What did Neil want to be as a child?",
+"o": [
+"a firefighter",
+"an astronaut",
+"a nurse"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What is Riverside?",
+"o": [
+"a community where everyone’s earnings are shared equally",
+"a hotel in Argentina",
+"a company that sells old cars"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What do outsiders often find hard to accept about Riverside?",
+"o": [
+"that nobody works",
+"that everyone gets the same share, whatever work they do",
+"that it is far from the city"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How much money did Herman and Candelaria have when they set off?",
+"o": [
+"less than $3,500",
+"about $35,000",
+"nothing at all"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What did they travel in?",
+"o": [
+"a camper van they built",
+"a vintage car",
+"a sailing boat"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How has Herman changed?",
+"o": [
+"He wants to become rich.",
+"He has decided to stop travelling.",
+"He no longer wants to conquer the world: the world has changed him."
+],
+"a": 2
+}
+]
+},
+{
+"id": "4.2g",
+"type": "grammar",
+"title": "4.2 Grammar: wish and if only",
+"rule": "<p><b>wish / if only + past simple:</b> I wish I had more free time., If only we lived by the sea! — <i>A present situation you want to change</i></p><p><b>wish + could:</b> I wish I could speak Spanish., She wishes she could travel more. — <i>An ability you don’t have</i></p><p><b>wish + would:</b> I wish you would stop interrupting!, If only it would stop raining. — <i>Behaviour you want someone or something to change</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "I wish I ___ (have) the courage to change jobs.",
+"a": [
+"had"
+]
+},
+{
+"t": "gap",
+"q": "If only we ___ (live) closer to the mountains!",
+"a": [
+"lived"
+]
+},
+{
+"t": "gap",
+"q": "She wishes she ___ (can) play the guitar.",
+"a": [
+"could"
+]
+},
+{
+"t": "gap",
+"q": "I wish my neighbour ___ (stop) playing loud music at night.",
+"a": [
+"would stop"
+]
+},
+{
+"t": "gap",
+"q": "He wishes he ___ (not / be) so shy.",
+"a": [
+"weren’t",
+"wasn’t",
+"were not",
+"was not"
+]
+},
+{
+"t": "gap",
+"q": "I wish I ___ (know) what to do with my life!",
+"a": [
+"knew"
+]
+},
+{
+"t": "gap",
+"q": "If only the bus ___ (come)! We’ve been waiting for ages.",
+"a": [
+"would come"
+]
+},
+{
+"t": "gap",
+"q": "Do you ever wish you ___ (be) a child again?",
+"a": [
+"were",
+"was"
+]
+}
+]
+},
+{
+"id": "4.3v",
+"type": "vocab",
+"title": "4.3 Key words",
+"words": [
+{
+"w": "dilemma",
+"p": "noun",
+"d": "a situation where you must choose between two difficult options",
+"e": "I’m in a dilemma: both jobs sound great.",
+"ru": "дилемма"
+},
+{
+"w": "sacrifice",
+"p": "verb",
+"d": "to give up or lose something important for another purpose",
+"e": "She sacrificed her free time to help her neighbours.",
+"ru": "жертвовать"
+},
+{
+"w": "divert",
+"p": "verb",
+"d": "to make something change direction",
+"e": "Police diverted the traffic after the accident.",
+"ru": "перенаправить"
+},
+{
+"w": "outcome",
+"p": "noun",
+"d": "the final result of something",
+"e": "Nobody could predict the outcome of the match.",
+"ru": "исход, результат"
+},
+{
+"w": "the greater good",
+"p": "phrase",
+"d": "what is best for the largest number of people",
+"e": "He accepted lower pay for the greater good.",
+"ru": "общее благо"
+},
+{
+"w": "aversion",
+"p": "noun",
+"d": "a strong feeling of not liking or not wanting to do something",
+"e": "I have an aversion to early mornings.",
+"ru": "отвращение, неприязнь"
+},
+{
+"w": "hypothetical",
+"p": "adjective",
+"d": "imagined, not real",
+"e": "Let me ask you a hypothetical question.",
+"ru": "гипотетический"
+},
+{
+"w": "autonomous",
+"p": "adjective",
+"d": "able to work or act without people controlling it",
+"e": "Autonomous buses are being tested in some cities.",
+"ru": "автономный, беспилотный"
+}
+]
+},
+{
+"id": "4.3w",
+"type": "video",
+"title": "4.3 Video: Would you sacrifice one person to save five?",
+"yt": "yg16u_bzjPE",
+"intro": "TED-Ed · Eleanor Nelsen · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ex": [
+{
+"t": "tf",
+"q": "Most people say they would pull the switch.",
+"a": true,
+"why": "Fact: about 90% in one survey"
+},
+{
+"t": "tf",
+"q": "Most people say they would push a man off a bridge to save five.",
+"a": false,
+"why": "Myth: only about 10%"
+},
+{
+"t": "tf",
+"q": "The trolley problem was invented by a philosopher in the 1960s.",
+"a": true,
+"why": "Fact: Philippa Foot, 1967"
+},
+{
+"t": "tf",
+"q": "The dilemma has nothing to do with modern technology.",
+"a": false,
+"why": "Myth: driverless cars and drones face similar choices"
+},
+{
+"t": "mc",
+"q": "Who first described the trolley problem?",
+"o": [
+"Philippa Foot",
+"Eleanor Nelsen",
+"a train driver"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "According to utilitarianism, the right action is the one that…",
+"o": [
+"follows the law",
+"produces the greatest well-being for the most people",
+"feels right"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What is different in the footbridge version?",
+"o": [
+"There are ten workers.",
+"The trolley has no brakes.",
+"You have to push a man to stop the trolley."
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What happens in the brain in the footbridge version?",
+"o": [
+"There is a much stronger emotional response.",
+"Only the logical areas work.",
+"Nothing changes."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which people were more likely to approve of pushing the man?",
+"o": [
+"people who had just watched a comedy clip",
+"older people",
+"people in a hurry"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Why does the dilemma matter more today?",
+"o": [
+"Trains are more dangerous now.",
+"Driverless cars and military drones may face similar decisions.",
+"Philosophers have finally solved it."
+],
+"a": 1
+}
+]
+},
+{
+"id": "4.3g",
+"type": "grammar",
+"title": "4.3 Grammar: Other ways to make conditions",
+"rule": "<p><b>unless = if… not · otherwise = if not, then…:</b> I wouldn’t push him unless there was no other way., Hurry up, otherwise we’ll be late. — <i>A negative condition</i></p><p><b>as long as / provided (that):</b> I’d do it, as long as nobody got hurt., The cars are safe provided they are well programmed. — <i>Only if this is true</i></p><p><b>suppose / imagine / what if:</b> Suppose you were on the bridge. What would you do?, What if the car had to choose? — <i>To start an imaginary situation</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "I’ll lend you my car ___ you drive carefully.",
+"a": [
+"as long as",
+"provided"
+]
+},
+{
+"t": "gap",
+"q": "We’ll miss the train ___ we leave now.",
+"a": [
+"unless"
+]
+},
+{
+"t": "gap",
+"q": "___ you found a wallet in the street. Would you keep it?",
+"a": [
+"Suppose",
+"Imagine"
+]
+},
+{
+"t": "gap",
+"q": "Put your coat on, ___ you’ll get cold.",
+"a": [
+"otherwise"
+]
+},
+{
+"t": "gap",
+"q": "___ the self-driving car makes a mistake? Who is responsible?",
+"a": [
+"What if"
+]
+},
+{
+"t": "gap",
+"q": "You can take part in the study ___ that you are over eighteen.",
+"a": [
+"provided",
+"providing"
+]
+},
+{
+"t": "gap",
+"q": "I wouldn’t lie to a friend ___ it was to protect them.",
+"a": [
+"unless"
+]
+},
+{
+"t": "gap",
+"q": "The robot will stop ___ it detects a person in front of it. (only if)",
+"a": [
+"as long as",
+"provided"
+]
+}
+]
+},
+{
+"id": "s",
+"type": "speaking",
+"title": "Speaking: photos, discussion and opinions",
+"ex": []
+},
+{
+"id": "c",
+"type": "check",
+"title": "Unit check",
+"ex": [
+{
+"t": "mc",
+"q": "Which word or phrase means: “a very large amount of money”?",
+"o": [
+"secure",
+"aversion",
+"fortune"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “not very large, expensive or important”?",
+"o": [
+"aversion",
+"modest",
+"hypothetical"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “pleased because you have what you want”?",
+"o": [
+"dilemma",
+"secure",
+"satisfied with"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “safe; not worried about losing something”?",
+"o": [
+"the greater good",
+"fade",
+"secure"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a perfect world where everyone is happy”?",
+"o": [
+"hypothetical",
+"utopia",
+"satisfied with"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “very strange and unusual”?",
+"o": [
+"by chance",
+"outlandish",
+"secure"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “not proud; not thinking you are better than others”?",
+"o": [
+"divert",
+"humble",
+"by chance"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a feeling of sadness about something you did or didn’t do”?",
+"o": [
+"struggle with an idea",
+"a grain of sand",
+"regret"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a situation where you must choose between two difficult options”?",
+"o": [
+"pool",
+"outcome",
+"dilemma"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to make something change direction”?",
+"o": [
+"outlandish",
+"autonomous",
+"divert"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “what is best for the largest number of people”?",
+"o": [
+"the greater good",
+"pool",
+"by chance"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “imagined, not real”?",
+"o": [
+"regret",
+"hypothetical",
+"divert"
+],
+"a": 1
+}
+]
+}
+]
+},
+{
+"id": "u5",
+"title": "Looking back",
+"topic": "Lessons 5.1–5.3",
+"talk": [
+"Photo talk · Imagine a photo of an older man sitting on a sofa, deep in thought. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of crowds of people sledging down snowy hills on a sunny winter day. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · Which of these would people most regret not doing? Talk about: learning another language, travelling more, spending time with family, starting their own business, looking after their health, telling someone how they feel.",
+"What is your happiest childhood memory of a holiday or celebration?",
+"Do you think memories become rose-tinted? Can you think of an example?",
+"Photo talk · Imagine a photo of a table of party food in a living room decorated for the holidays. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of four children being pulled along on a sledge in the snow. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · Which new tradition would create the best family memories? Talk about: a special meal every year, a family photo in the same place, a winter trip, making presents by hand, a games night, letters to open in ten years.",
+"Discuss and decide · Which old thing would you most like to bring back? Talk about: paper letters, vinyl records, film cameras, board game nights, phone boxes, handwritten postcards.",
+"Photo talk · Imagine a photo of an old camper van parked alone by a lake, with mountains behind. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a cow in a green Alpine meadow, with a farmhouse and mountains behind. Describe it for one minute: who, where, what is happening, how they feel.",
+"Is nostalgia a good thing, or does it stop us moving forward?",
+"Why do you think advertisers use nostalgia so much?"
+],
+"lessons": [
+{
+"id": "5.1v",
+"type": "vocab",
+"title": "5.1 Key words",
+"words": [
+{
+"w": "inaction",
+"p": "noun",
+"d": "not doing anything",
+"e": "His inaction made the problem worse.",
+"ru": "бездействие"
+},
+{
+"w": "ideal",
+"p": "adjective",
+"d": "the best you can imagine; perfect",
+"e": "My ideal job would involve travel.",
+"ru": "идеальный"
+},
+{
+"w": "duty",
+"p": "noun",
+"d": "something you must do because it is right or expected",
+"e": "Voting is both a right and a duty.",
+"ru": "долг, обязанность"
+},
+{
+"w": "let someone down",
+"p": "phrase",
+"d": "to disappoint someone by not doing what they hoped",
+"e": "I promised to help, and I won’t let you down.",
+"ru": "подвести"
+},
+{
+"w": "make up for",
+"p": "phrase",
+"d": "to do something good to correct something bad",
+"e": "He bought her flowers to make up for being late.",
+"ru": "компенсировать, загладить"
+},
+{
+"w": "vague",
+"p": "adjective",
+"d": "not clear or exact",
+"e": "Her instructions were so vague that nobody understood.",
+"ru": "расплывчатый"
+},
+{
+"w": "pothole",
+"p": "noun",
+"d": "a hole in the surface of a road",
+"e": "The car hit a pothole and lost a wheel.",
+"ru": "выбоина"
+},
+{
+"w": "inspiration",
+"p": "noun",
+"d": "a sudden good idea or the energy to create something",
+"e": "Where do writers get their inspiration?",
+"ru": "вдохновение"
+}
+]
+},
+{
+"id": "5.1r",
+"type": "reading",
+"title": "5.1 Reading: The road not taken",
+"text": "Think about your biggest regret. Is it something you did, or something you never did? Psychologist Tom Gilovich of Cornell University has been studying regret since the 1990s. His early research found that, in the short term, people regret their actions more: the embarrassing comment, the bad purchase. But over the long term, it is our inaction, the things we did not do, that stays with us.\n\nIn 2018, Gilovich and his former student Shai Davidai published new research in the journal Emotion. They started from the idea that each of us has three “selves”. The actual self is the person we believe we are. The ideal self is the person we would like to be, with our hopes, goals and dreams. The ought self is the person we feel we should be, based on our duties and responsibilities.\n\nAcross six studies with hundreds of participants, the researchers explained the difference between the ideal and ought selves and asked people to list and sort their regrets. The results were clear: 72% of the regrets were about failing to become the ideal self, and only 28% about the ought self. When people named their single biggest regret in life, 76% chose one about their ideal self: a dream they never followed, a skill they never learned, a chance they never took.\n\nWhy do these regrets last so long? Partly because we do something about ought-self regrets: if we let someone down, we apologise or make up for it, and the regret fades. Ought-self rules are also concrete, such as knowing how to behave at a funeral. Ideal-self goals, like being a good parent or learning a musical instrument, are vague, with no finish line, so there is always more we could have done.\n\nGilovich has a striking image for this. Ought-self regrets, he says, are like potholes on the road: problems we have already driven past. Ideal-self regrets are what we see through the windscreen, as we judge where our life is heading. His advice? Don’t wait for inspiration, because it usually comes once you start. And don’t worry too much about what others think: people notice us far less, and forgive us far more, than we imagine.\n\nWritten by IF Academy from Cornell Chronicle “Woulda, coulda, shoulda: the haunting regret of failing our ideal selves” (2018), about S. Davidai and T. Gilovich, “The Ideal Road Not Taken” (Emotion, 2018).",
+"ex": [
+{
+"t": "tf",
+"q": "In the short term, people regret their actions more than their inactions.",
+"a": true,
+"why": "Fact: inaction regrets last longer"
+},
+{
+"t": "tf",
+"q": "The research was based on one small group of people.",
+"a": false,
+"why": "Myth: six studies with hundreds of people"
+},
+{
+"t": "tf",
+"q": "Most regrets are about duties and responsibilities.",
+"a": false,
+"why": "Myth: 72% were about the ideal self"
+},
+{
+"t": "tf",
+"q": "Other people notice us less than we think.",
+"a": true,
+"why": "Fact: and they forgive more"
+},
+{
+"t": "mc",
+"q": "What did Gilovich’s research in the 1990s find?",
+"o": [
+"People never regret their actions.",
+"In the long term, people regret what they didn’t do more.",
+"Regrets disappear after a year.",
+"Older people have more regrets."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What is the “ought self”?",
+"o": [
+"the person we believe we are",
+"the person we would like to be",
+"the person we feel we should be because of our duties",
+"the person other people see"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What percentage of people’s biggest regrets were about the ideal self?",
+"o": [
+"28%",
+"72%",
+"76%",
+"95%"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Why do ought-self regrets often fade?",
+"o": [
+"We usually do something to put them right.",
+"They are less important.",
+"We forget them on purpose.",
+"Other people forget them."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What is Gilovich’s advice?",
+"o": [
+"Wait until you feel inspired.",
+"Start without waiting for inspiration.",
+"Always put your duties first.",
+"Ask others what they think before you act."
+],
+"a": 1
+}
+]
+},
+{
+"id": "5.1g",
+"type": "grammar",
+"title": "5.1 Grammar: The third conditional",
+"rule": "<p><b>If + past perfect, would have + past participle:</b> If I had studied harder, I would have passed., She wouldn’t have met him if she hadn’t moved to Rome. — <i>An imaginary past</i></p><p><b>could have / might have:</b> If we had left earlier, we could have caught the train., If you had asked, he might have said yes. — <i>Possible, not certain</i></p><p><b>contractions:</b> If I’d known, I’d have helped., ’d = had in the if-clause; ’d = would in the result — <i>Common in speech</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "If I ___ (take) that job in Canada, my life would have been very different.",
+"a": [
+"had taken",
+"’d taken"
+]
+},
+{
+"t": "gap",
+"q": "She would have passed the exam if she ___ (not / be) ill.",
+"a": [
+"hadn’t been",
+"had not been"
+]
+},
+{
+"t": "gap",
+"q": "If we had left on time, we ___ (not / miss) the flight.",
+"a": [
+"wouldn’t have missed",
+"would not have missed"
+]
+},
+{
+"t": "gap",
+"q": "What would you have done if you ___ (lose) your passport?",
+"a": [
+"had lost",
+"’d lost"
+]
+},
+{
+"t": "gap",
+"q": "If he had practised more, he ___ (might / win) the competition.",
+"a": [
+"might have won"
+]
+},
+{
+"t": "gap",
+"q": "I ___ (call) you if I had known you were in town.",
+"a": [
+"would have called",
+"’d have called"
+]
+},
+{
+"t": "gap",
+"q": "If they ___ (book) earlier, they could have got cheaper tickets.",
+"a": [
+"had booked",
+"’d booked"
+]
+},
+{
+"t": "gap",
+"q": "If you had told me the truth, I ___ (not / be) so angry.",
+"a": [
+"wouldn’t have been",
+"would not have been"
+]
+}
+]
+},
+{
+"id": "5.2v",
+"type": "vocab",
+"title": "5.2 Key words",
+"words": [
+{
+"w": "nostalgia",
+"p": "noun",
+"d": "a happy and slightly sad feeling when you think about the past",
+"e": "Old songs fill me with nostalgia.",
+"ru": "ностальгия"
+},
+{
+"w": "indeed",
+"p": "adverb",
+"d": "yes; used to agree strongly",
+"e": "“Was it cold?” “Indeed it was!”",
+"ru": "действительно, именно"
+},
+{
+"w": "dying for",
+"p": "phrase",
+"d": "wanting something very much (informal)",
+"e": "I’m dying for a cup of tea.",
+"ru": "очень хотеть"
+},
+{
+"w": "rose-tinted",
+"p": "adjective",
+"d": "seeing only the good parts of something",
+"e": "He has a rose-tinted view of his school days.",
+"ru": "через розовые очки"
+},
+{
+"w": "function",
+"p": "noun",
+"d": "the purpose of something",
+"e": "What is the function of this button?",
+"ru": "функция, назначение"
+},
+{
+"w": "frame",
+"p": "verb",
+"d": "to think of or describe something in a particular way",
+"e": "She framed the problem as a chance to learn.",
+"ru": "представлять, подавать"
+},
+{
+"w": "tradition",
+"p": "noun",
+"d": "something people have done the same way for a long time",
+"e": "It’s a family tradition to eat together on Sundays.",
+"ru": "традиция"
+},
+{
+"w": "look back on",
+"p": "phrase",
+"d": "to think about something in the past",
+"e": "I look back on my school years with a smile.",
+"ru": "вспоминать"
+}
+]
+},
+{
+"id": "5.2l",
+"type": "podcast",
+"title": "5.2 Podcast: Was Christmas better in the past?",
+"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-251225",
+"series": "6 Minute English",
+"intro": "BBC Learning English · 6 Minute English · 25 Dec 2025 · 7 min. Listen once for the main idea, then again for the questions.",
+"ex": [
+{
+"t": "tf",
+"q": "Daryl O’Connor is a professor of psychology.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "Both experts were interviewed for the BBC Radio 4 programme All in the Mind.",
+"a": true,
+"why": "True: by Claudia Hammond"
+},
+{
+"t": "tf",
+"q": "Loveday says the main function of memory is to be accurate.",
+"a": false,
+"why": "False: accuracy is not its function"
+},
+{
+"t": "tf",
+"q": "People in the UK leave a snack out for Father Christmas.",
+"a": true,
+"why": "True"
+},
+{
+"t": "mc",
+"q": "Which of these has become a popular food to eat at Christmas in Japan?",
+"o": [
+"turkey ramen",
+"fried chicken",
+"takeaway pizza"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What did Beth’s cousins use to do at Christmas?",
+"o": [
+"put on a performance for the family",
+"go skiing together",
+"cook the dinner"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Why did Christmas feel perfect to Neil as a child?",
+"o": [
+"He got lots of presents.",
+"He lived in Canada, where it always snowed.",
+"His family travelled abroad."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What is the most popular Christmas meal in the UK?",
+"o": [
+"roast beef",
+"roast turkey",
+"pizza"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What tradition does Daryl O’Connor continue with his own children?",
+"o": [
+"singing in the street",
+"opening presents the night before",
+"waiting on the stairs while the front room is checked"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "According to Catherine Loveday, nostalgic memories are often…",
+"o": [
+"more positive than reality",
+"completely accurate",
+"mostly sad"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What does Loveday say about adjusting memories to fit who we are now?",
+"o": [
+"It is dangerous.",
+"It can be good for us.",
+"Only children do it."
+],
+"a": 1
+}
+]
+},
+{
+"id": "5.2g",
+"type": "grammar",
+"title": "5.2 Grammar: should have, could have, wish + past perfect",
+"rule": "<p><b>should have + past participle:</b> I should have taken more photos., You should have told me! — <i>A good idea that didn’t happen</i></p><p><b>shouldn’t have + past participle:</b> We shouldn’t have eaten so much., He shouldn’t have said that. — <i>It happened, but it was a mistake</i></p><p><b>could have · wish + past perfect:</b> You could have asked for help., I wish I had asked my grandmother about her childhood. — <i>A missed possibility; a past regret</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "I ___ (buy) the tickets earlier: now they’re sold out.",
+"a": [
+"should have bought"
+]
+},
+{
+"t": "gap",
+"q": "You ___ (not / eat) all that chocolate before dinner!",
+"a": [
+"shouldn’t have eaten",
+"should not have eaten"
+]
+},
+{
+"t": "gap",
+"q": "We ___ (take) a taxi, but we decided to walk in the snow.",
+"a": [
+"could have taken"
+]
+},
+{
+"t": "gap",
+"q": "I wish I ___ (keep) my old letters from school.",
+"a": [
+"had kept",
+"’d kept"
+]
+},
+{
+"t": "gap",
+"q": "He ___ (listen) to his parents: they were right.",
+"a": [
+"should have listened"
+]
+},
+{
+"t": "gap",
+"q": "She ___ (not / leave) the presents in the car.",
+"a": [
+"shouldn’t have left",
+"should not have left"
+]
+},
+{
+"t": "gap",
+"q": "If only I ___ (record) my grandfather’s stories!",
+"a": [
+"had recorded",
+"’d recorded"
+]
+},
+{
+"t": "gap",
+"q": "Why didn’t you call me? I ___ (help) you.",
+"a": [
+"could have helped"
+]
+}
+]
+},
+{
+"id": "5.3v",
+"type": "vocab",
+"title": "5.3 Key words",
+"words": [
+{
+"w": "longing",
+"p": "noun",
+"d": "a strong feeling of wanting something or someone",
+"e": "She felt a deep longing for her old home.",
+"ru": "тоска, страстное желание"
+},
+{
+"w": "homesick",
+"p": "adjective",
+"d": "sad because you are away from home",
+"e": "In his first month abroad, he was very homesick.",
+"ru": "скучающий по дому"
+},
+{
+"w": "symptom",
+"p": "noun",
+"d": "a sign of an illness",
+"e": "A sore throat is often the first symptom of a cold.",
+"ru": "симптом"
+},
+{
+"w": "bittersweet",
+"p": "adjective",
+"d": "happy and sad at the same time",
+"e": "Leaving school was a bittersweet moment.",
+"ru": "горько-сладкий"
+},
+{
+"w": "evoke",
+"p": "verb",
+"d": "to bring a memory or feeling into your mind",
+"e": "The smell of pine evokes memories of winter holidays.",
+"ru": "вызывать (воспоминания)"
+},
+{
+"w": "self-esteem",
+"p": "noun",
+"d": "how much you value and respect yourself",
+"e": "Praise can help build a child’s self-esteem.",
+"ru": "самооценка"
+},
+{
+"w": "belonging",
+"p": "noun",
+"d": "the feeling of being accepted as part of a group",
+"e": "The team gave him a sense of belonging.",
+"ru": "чувство принадлежности"
+},
+{
+"w": "generous",
+"p": "adjective",
+"d": "happy to give money, time or help",
+"e": "Our neighbours are very generous with their time.",
+"ru": "щедрый"
+}
+]
+},
+{
+"id": "5.3w",
+"type": "video",
+"title": "5.3 Video: Why do we feel nostalgia?",
+"yt": "WiTgn5QH_HU",
+"intro": "TED-Ed · Clay Routledge · YouTube · 4 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ex": [
+{
+"t": "tf",
+"q": "Nostalgia was once thought to be an illness.",
+"a": true,
+"why": "Fact: in the late 1600s"
+},
+{
+"t": "tf",
+"q": "The word “nostalgia” comes from Latin.",
+"a": false,
+"why": "Myth: from two Greek words"
+},
+{
+"t": "tf",
+"q": "Feeling nostalgic usually makes people feel worse.",
+"a": false,
+"why": "Myth: it usually doesn’t"
+},
+{
+"t": "tf",
+"q": "Advertisers often use nostalgia to sell things.",
+"a": true,
+"why": "Fact"
+},
+{
+"t": "mc",
+"q": "Who first described the illness?",
+"o": [
+"a Swiss general",
+"a medical student named Johannes Hofer",
+"a famous novelist"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Who was affected?",
+"o": [
+"Swiss soldiers serving abroad",
+"children at boarding school",
+"sailors in the Arctic"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What did some doctors blame for the illness?",
+"o": [
+"cold weather",
+"bad food",
+"the constant sound of cowbells in the Alps"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What did commanders ban?",
+"o": [
+"singing traditional Swiss songs",
+"writing letters home",
+"talking about the mountains"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "In the early 20th century, nostalgia was seen as…",
+"o": [
+"a sign of intelligence",
+"a mental condition similar to depression",
+"a kind of flu"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What do studies now show nostalgia can do?",
+"o": [
+"make people forget the past",
+"raise self-esteem and make people more generous",
+"cause fever"
+],
+"a": 1
+}
+]
+},
+{
+"id": "5.3g",
+"type": "grammar",
+"title": "5.3 Grammar: Mixed conditionals",
+"rule": "<p><b>past → present:</b> If I had learned French as a child, I would speak it well now., If she hadn’t moved abroad, she wouldn’t be so homesick. — <i>A past change with a present result</i></p><p><b>present → past:</b> If I were more organised, I would have remembered., If he didn’t love music, he wouldn’t have bought that record. — <i>A permanent quality explains a past result</i></p><p><b>compare:</b> If I had slept better, I wouldn’t be so tired today. (mixed), If I had slept better, I would have played better. (third) — <i>Which half is about now?</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "If I had saved more money, I ___ (be) able to travel now.",
+"a": [
+"would be",
+"’d be"
+]
+},
+{
+"t": "gap",
+"q": "If she ___ (not / move) to the city, she would still live near her parents.",
+"a": [
+"hadn’t moved",
+"had not moved"
+]
+},
+{
+"t": "gap",
+"q": "If he ___ (be) more careful, he wouldn’t have broken the vase.",
+"a": [
+"were",
+"was"
+]
+},
+{
+"t": "gap",
+"q": "If we had booked a table, we ___ (not / wait) in this queue now.",
+"a": [
+"wouldn’t be waiting",
+"would not be waiting"
+]
+},
+{
+"t": "gap",
+"q": "I ___ (know) the answer now if I had listened in class.",
+"a": [
+"would know",
+"’d know"
+]
+},
+{
+"t": "gap",
+"q": "If they ___ (speak) English, they would have understood the guide.",
+"a": [
+"spoke"
+]
+},
+{
+"t": "gap",
+"q": "If you hadn’t kept those photos, you ___ (not / have) any pictures of that trip now.",
+"a": [
+"wouldn’t have",
+"would not have"
+]
+},
+{
+"t": "gap",
+"q": "If I ___ (not / be) so shy, I would have talked to her at the party.",
+"a": [
+"weren’t",
+"wasn’t",
+"were not",
+"was not"
+]
+}
+]
+},
+{
+"id": "s",
+"type": "speaking",
+"title": "Speaking: photos, discussion and opinions",
+"ex": []
+},
+{
+"id": "c",
+"type": "check",
+"title": "Unit check",
+"ex": [
+{
+"t": "mc",
+"q": "Which word or phrase means: “not doing anything”?",
+"o": [
+"ideal",
+"inaction",
+"frame"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “something you must do because it is right or expected”?",
+"o": [
+"belonging",
+"nostalgia",
+"duty"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to do something good to correct something bad”?",
+"o": [
+"symptom",
+"make up for",
+"frame"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a hole in the surface of a road”?",
+"o": [
+"duty",
+"evoke",
+"pothole"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a happy and slightly sad feeling when you think about the past”?",
+"o": [
+"generous",
+"symptom",
+"nostalgia"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “wanting something very much (informal)”?",
+"o": [
+"dying for",
+"tradition",
+"make up for"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “the purpose of something”?",
+"o": [
+"self-esteem",
+"bittersweet",
+"function"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “something people have done the same way for a long time”?",
+"o": [
+"tradition",
+"dying for",
+"vague"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a strong feeling of wanting something or someone”?",
+"o": [
+"frame",
+"ideal",
+"longing"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a sign of an illness”?",
+"o": [
+"symptom",
+"rose-tinted",
+"vague"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to bring a memory or feeling into your mind”?",
+"o": [
+"evoke",
+"function",
+"self-esteem"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “the feeling of being accepted as part of a group”?",
+"o": [
+"function",
+"self-esteem",
+"belonging"
+],
+"a": 2
+}
+]
+}
+]
+}
+]
+});

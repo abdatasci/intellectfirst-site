@@ -32,9 +32,19 @@ const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2
 /* ---------- storage helpers ---------- */
 async function getProfile(uid) { return (await store().get(`u/${uid}/profile`, { type: 'json' })) || null; }
 async function putProfile(uid, p) { await store().setJSON(`u/${uid}/profile`, p); }
+/* 19 Dec 2026: one Writing test task is kept once. A test finished twice (two tabs, or the timer and the Finish button on
+   two devices) used to save Task 1 twice with two different AI bands; the first one saved is the one shown. */
+const mockKey = a => a && a.mock && (a.skill || 'writing') === 'writing' ? a.mock + '|' + (a.task || '') : null;
+function dedupe(idx) { const seen = new Set(); return idx.filter(a => { const k = mockKey(a); if (!k) return true; if (seen.has(k)) return false; seen.add(k); return true; }); }
 async function listAttempts(uid) {
   const idx = (await store().get(`u/${uid}/index`, { type: 'json' })) || [];
-  return idx;
+  return dedupe(idx);
+}
+async function findMockTask(uid, mockId, taskId) {
+  if (!mockId) return null;
+  const k = String(mockId).slice(0, 40) + '|' + taskId;
+  const hit = ((await store().get(`u/${uid}/index`, { type: 'json' })) || []).find(a => mockKey(a) === k);
+  return hit ? await store().get(`u/${uid}/a/${hit.id}`, { type: 'json' }) : null;
 }
 async function addAttempt(uid, attempt) {
   const s = store();
@@ -278,6 +288,7 @@ export default async (req) => {
     if (!task) return fail(400, 'task');
     const text = String(body.text || '');
     if (!text.trim()) return fail(400, 'short');
+    { const had = await findMockTask(uid, body.mockId, task.id); if (had) return json({ attempt: had, existing: true }); }
     const late = Math.max(0, Math.min(60 * 24 * 30, Math.round((Number(body.lateSecs) || 0) / 60)));
     const why = ['late', 'short', 'members', 'quota', 'ai', 'offline'].includes(body.why) ? body.why : 'saved';
     const attempt = { id: newId(), at: new Date().toISOString(), skill: 'writing', taskId: task.id, title: task.title, part: task.id.startsWith('T1') ? 1 : 2,
@@ -298,6 +309,7 @@ export default async (req) => {
     const mode = body.mode === 'final' ? 'final' : 'live';
     if (mode === 'live' && words(text) < 30) return fail(400, 'short');
     if (mode === 'final' && words(text) < 20) return fail(400, 'short');
+    if (mode === 'final') { const had = await findMockTask(uid, body.mockId, task.id); if (had) return json({ attempt: had, existing: true }); }
     if (!(await useQuota(uid, mode, profile.role))) return fail(429, 'quota', { limit: (isStaff(profile.role) ? TEACHER_QUOTA : QUOTA)[mode] });
     let result;
     try { result = await scoreWriting(task, text, mode); }
@@ -306,6 +318,7 @@ export default async (req) => {
     const attempt = { id: newId(), at: new Date().toISOString(), skill: 'writing', taskId: task.id, title: task.title, part: result.part,
       mockId: body.mockId ? String(body.mockId).slice(0, 40) : null, seconds: Number(body.seconds) || null, words: result.words, text: text.slice(0, 12000), result,
       late: Math.max(0, Math.min(43200, Math.round((Number(body.lateSecs) || 0) / 60))) || null };
+    { const had = await findMockTask(uid, body.mockId, task.id); if (had) return json({ attempt: had, existing: true }); }   // saved by another tab while this one was being marked
     await addAttempt(uid, attempt);
     return json({ attempt });
   }
