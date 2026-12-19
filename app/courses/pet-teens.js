@@ -1593,9 +1593,21 @@ IFX.course({
 "talk": [
 "Should phones be allowed in the classroom? When?",
 "What is a good time to switch off your phone in the evening?",
+"Part 2 · Imagine a photo of two young women in a café laughing and looking at a phone together. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 2 · Imagine a photo of a group of teenagers with skateboards sitting on a bench in the street and looking at their phones. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 3 · What should we do on the screen-free afternoon? Talk about: a board game tournament, a football match, a cooking class, a treasure hunt around the school, a talent show, painting a wall picture together.",
 "Have you ever deleted an app because it took too much time?",
 "Have you ever met an online friend in real life?",
-"Part 3 · How can our friend focus better? Talk about: study in the library, put the phone in another room, take a 5-minute break every 30 minutes, go for a walk in the park, study with a friend, try a breathing exercise."
+"Part 2 · Imagine a photo of a smiling teenage boy playing a video game on the sofa in a living room. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 2 · Imagine a photo of a young woman sitting on the floor of her living room and talking to a camera on a tripod. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 3 · How can we help younger children use social media well? Talk about: a poster in every classroom, a talk from an older student, a class about fake news, a “no phones at lunch” rule, a video about privacy settings, a weekly screen-time challenge.",
+"Is it the job of parents or of app companies to protect teenagers online?",
+"Do you think teenagers today are less sociable than teenagers in the past?",
+"Part 3 · How can our friend focus better? Talk about: study in the library, put the phone in another room, take a 5-minute break every 30 minutes, go for a walk in the park, study with a friend, try a breathing exercise.",
+"Part 2 · Imagine a photo of a young person with headphones writing in a notebook next to a laptop. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 2 · Imagine a photo of a young man with big headphones and glasses looking down and concentrating in a kitchen at night. Describe it for one minute: who, where, what is happening, how they feel.",
+"Do you think short videos are changing the way young people think?",
+"Is it better to study alone or with friends? Why?"
 ],
 "lessons": [
 {
