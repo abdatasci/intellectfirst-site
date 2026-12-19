@@ -932,120 +932,91 @@
 ]
 },
 "ifge-c1-8-1": {
-"video": {
-"yt": "NCPTbfQyMt8",
-"slides": [
-9,
-10
-],
-"title": "Is the weather actually becoming more extreme?"
-},
 "article": {
 "url": "https://www.theguardian.com/environment/2024/nov/18/how-do-we-know-that-the-climate-crisis-is-to-blame-for-extreme-weather",
 "slides": [
-17
+7,
+8,
+9
 ],
 "title": "How do we know that the climate crisis is to blame for extreme weather?"
 },
-"podcast": {
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260806",
-"slides": [
-21
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/260806_6_minute_english_how_do_climate_scientists_make_predictions_download.mp3",
-"title": "How do climate scientists make predictions?"
-},
 "words": [
 [
-"rampant",
-"spreading quickly in a way that cannot be controlled"
+"attribute",
+"to say that something is caused by a particular thing"
 ],
 [
-"precipitation",
-"rain, snow or hail that falls to the ground"
+"intensify",
+"to become stronger or more extreme"
 ],
 [
-"humidity",
-"the amount of water in the air"
+"inconclusive",
+"not giving a clear result or answer"
 ],
 [
-"chaotic",
-"completely disordered and impossible to predict"
+"drought",
+"a long period with little or no rain"
 ],
 [
-"turbulent",
-"full of sudden changes and confusion"
+"resilient",
+"able to recover quickly from damage or difficulty"
 ],
 [
-"constraint",
-"something that limits what can happen"
+"comprehensive",
+"including everything or almost everything"
 ],
 [
-"to accelerate",
-"to make something happen faster"
+"terrain",
+"the shape and type of land in an area"
 ],
 [
-"likelihood",
-"the chance that something will happen"
+"preindustrial",
+"from the time before industry and factories developed"
 ]
 ]
 },
 "ifge-c1-8-2": {
-"video": {
-"yt": "fLu080UX25o",
-"slides": [
-9,
-10
-],
-"title": "How does extreme heat affect your body?"
-},
-"article": {
-"url": "https://www.theguardian.com/global-development/2026/jun/01/health-cool-roofs-reflective-paint-africa-extreme-heat",
-"slides": [
-17
-],
-"title": "Better sleep, improved health, happier people: how ‘cool roofs’ could help millions avoid deadly heat"
-},
 "podcast": {
 "page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2023/ep-230824",
 "slides": [
-21
+7
 ],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/230824_6_minute_heatwaves_can_we_adapt_downloads.mp3",
-"title": "Heatwaves: can we adapt?"
+"title": "Heatwaves: can we adapt?",
+"series": "6 Minute English"
 },
 "words": [
 [
-"sweltering",
-"uncomfortably hot"
+"sweat",
+"to produce salty water through your skin when you are hot"
 ],
 [
-"to endure",
-"to suffer something difficult for a long time"
+"ventilation",
+"the movement of fresh air through a room or building"
 ],
 [
-"to evaporate",
-"to change from a liquid into a gas"
+"power cut",
+"a time when the electricity supply stops"
 ],
 [
-"threshold",
-"the level at which something starts to happen"
+"daily wage earner",
+"a worker who is paid for each day of work"
 ],
 [
-"hazardous",
-"dangerous, especially to health or safety"
+"slum",
+"a very poor, crowded area of a city with bad housing"
 ],
 [
-"ailment",
-"an illness"
+"subsidise",
+"to pay part of the cost of something"
 ],
 [
-"influx",
-"the arrival of a large number of people or things"
+"heat-resistant",
+"able to stay cool or undamaged in high temperatures"
 ],
 [
-"outage",
-"a period when the electricity supply fails"
+"bearable",
+"difficult but possible to accept or deal with"
 ]
 ]
 },
@@ -1053,58 +1024,43 @@
 "video": {
 "yt": "CxC161GvMPc",
 "slides": [
-9,
-10
+7
 ],
-"title": "What is the tragedy of the commons?"
-},
-"article": {
-"url": "https://www.theguardian.com/politics/2017/nov/05/why-we-cant-have-nice-things-dockless-bikes-and-the-tragedy-of-the-commons",
-"slides": [
-17
-],
-"title": "Why we can’t have nice things: dockless bikes and the tragedy of the commons"
-},
-"podcast": {
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-250724",
-"slides": [
-21
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/250724_6_minute_english_degrowth_download.mp3",
-"title": "What is degrowth?"
+"title": "What is the tragedy of the commons?",
+"src": "TED-Ed · YouTube"
 },
 "words": [
 [
-"to maximise",
-"to make something as large as possible"
+"deplete",
+"to reduce the amount of something until little is left"
 ],
 [
-"to bounce back",
-"to recover quickly after a difficulty"
-],
-[
-"to revive",
-"to bring something back into use"
+"sustainable",
+"able to continue for a long time without causing damage"
 ],
 [
 "self-interest",
-"concern only for your own advantage"
+"thinking only about what is good for yourself"
 ],
 [
-"livestock",
-"farm animals such as cows and sheep"
+"overgrazing",
+"letting animals eat too much of the grass on an area of land"
 ],
 [
-"communal",
-"shared by all the members of a group"
+"restock",
+"to fill a place again with new supplies or animals"
 ],
 [
-"impulse",
-"a sudden strong wish to do something"
+"short-term",
+"lasting or thinking only about a short time"
 ],
 [
-"to starve",
-"to suffer or die because there is not enough food"
+"collective",
+"done or shared by all the members of a group"
+],
+[
+"the common good",
+"what is best for everyone in a community"
 ]
 ]
 },

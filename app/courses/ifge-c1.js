@@ -5750,6 +5750,826 @@ IFX.course({
 ]
 }
 ]
+},
+{
+"id": "u8",
+"title": "A changing planet",
+"topic": "Lessons 8.1–8.3",
+"talk": [
+"Photo talk · Imagine a photo of a man pushing a cycle rickshaw through a flooded city street. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of dry, cracked earth in a field where the crops have died. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · How can the town prepare for extreme weather? Talk about: higher flood walls by the river, more trees and green roofs, cool rooms for older people in heatwaves, a text-message warning system, tanks to store rainwater, stronger rules for building near rivers.",
+"Why do you think the white paint has been so successful?",
+"Should governments pay for homes to be made heat-resistant?",
+"Photo talk · Imagine a photo of flat rooftops of a crowded city at sunset. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of an older woman sitting in the shade of a large umbrella. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · How can the neighbourhood stay cool? Talk about: white paint for every roof, trees along every street, air-conditioned rooms in public buildings, free water points, shorter working hours on hot afternoons, a heat-warning text service.",
+"Discuss and decide · How can the lake be protected? Talk about: a daily limit for fishing, a fee for every visitor, no boats with engines, a ban on farm chemicals near the water, volunteer clean-up days, one area closed every year so nature can recover.",
+"Photo talk · Imagine a photo of a lone figure fishing at the edge of a calm forest lake. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of cows grazing on a mountain pasture, with walkers on a path in the distance. Describe it for one minute: who, where, what is happening, how they feel.",
+"Can you think of a modern “commons” that is being overused?",
+"Are laws or personal choices more effective at protecting shared resources?"
+],
+"lessons": [
+{
+"id": "8.1v",
+"type": "vocab",
+"title": "8.1 Key words",
+"words": [
+{
+"w": "attribute",
+"p": "verb",
+"d": "to say that something is caused by a particular thing",
+"e": "Scientists attributed the heatwave to global heating.",
+"ru": "приписывать, объяснять (причиной)"
+},
+{
+"w": "intensify",
+"p": "verb",
+"d": "to become stronger or more extreme",
+"e": "The storm intensified as it reached the coast.",
+"ru": "усиливаться"
+},
+{
+"w": "inconclusive",
+"p": "adjective",
+"d": "not giving a clear result or answer",
+"e": "The first tests were inconclusive.",
+"ru": "неубедительный, неокончательный"
+},
+{
+"w": "drought",
+"p": "noun",
+"d": "a long period with little or no rain",
+"e": "The drought destroyed half of the harvest.",
+"ru": "засуха"
+},
+{
+"w": "resilient",
+"p": "adjective",
+"d": "able to recover quickly from damage or difficulty",
+"e": "Stronger houses are more resilient to floods.",
+"ru": "устойчивый, жизнестойкий"
+},
+{
+"w": "comprehensive",
+"p": "adjective",
+"d": "including everything or almost everything",
+"e": "It is the most comprehensive database of its kind.",
+"ru": "всеобъемлющий, полный"
+},
+{
+"w": "terrain",
+"p": "noun",
+"d": "the shape and type of land in an area",
+"e": "The flat terrain made the flood spread quickly.",
+"ru": "местность, рельеф"
+},
+{
+"w": "preindustrial",
+"p": "adjective",
+"d": "from the time before industry and factories developed",
+"e": "Today’s climate is compared with preindustrial conditions.",
+"ru": "доиндустриальный"
+}
+]
+},
+{
+"id": "8.1r",
+"type": "reading",
+"title": "8.1 Reading: Blame it on the climate?",
+"text": "For years, scientists refused to blame any single storm or heatwave on climate change. Weather, they said, is too chaotic. Today a branch of science called attribution has changed that. Its methods are now well established, and they allow researchers to say how much global heating has changed a particular event.\n\nThere are several ways to do this. Where good records exist, scientists compare weather in today’s warmer world with weather in cooler periods in the past. They also use computer models: one version of the climate as it is now and another without the extra heating, as it was in preindustrial times. If an event appears far more often in the first, it can be attributed, at least in part, to human activity.\n\nThe clearest results concern heat. At least 24 recent heatwaves, in Europe, North America, Africa and East Asia, would have been almost impossible without global heating. Of more than 200 heatwave studies, 95% found that the heat had become more likely or more severe, and not one found the opposite. Of 106 droughts studied, almost 70% were made more likely.\n\nRain and floods are more complicated. Over 60% of 177 studies found that global heating had made them worse, but 11% found the events less likely, and the rest were inconclusive. Floods depend not only on rainfall but also on flood defences and the local terrain. Snowstorms and freezes, meanwhile, have mostly become milder or less likely.\n\nThe human cost is also being measured. One study estimated that around 100,000 summer deaths a year are caused by climate-related heat, and poorer countries, whose homes are less resilient, suffer most. Of 744 studies in a comprehensive database built by the website Carbon Brief, about three-quarters found a significant effect. Only a small share of extreme events has been studied so far, but the message is already clear: the climate crisis is not a future threat. It is here.\n\nWritten by IF Academy from The Guardian article “How do we know that the climate crisis is to blame for extreme weather?” (18 November 2024).",
+"ex": [
+{
+"t": "tf",
+"q": "Some recent heatwaves would have been almost impossible without global heating.",
+"a": true,
+"why": "Fact: at least 24 of them"
+},
+{
+"t": "tf",
+"q": "Global heating makes every kind of extreme weather more likely.",
+"a": false,
+"why": "Myth: most snowstorms and freezes became milder or less likely"
+},
+{
+"t": "tf",
+"q": "Floods are easier to study than heatwaves.",
+"a": false,
+"why": "Myth: defences and terrain make floods harder"
+},
+{
+"t": "tf",
+"q": "Scientists have studied only a small share of extreme events.",
+"a": true,
+"why": "Fact"
+},
+{
+"t": "mc",
+"q": "Why did scientists once refuse to link single events to climate change?",
+"o": [
+"They had no computers.",
+"Weather seemed too chaotic.",
+"Nobody was interested.",
+"Records did not exist."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What do the computer models compare?",
+"o": [
+"today’s climate and a climate without the extra heating",
+"two different countries",
+"summer and winter",
+"old and new computers"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What percentage of heatwave studies found the heat more likely or more severe?",
+"o": [
+"60%",
+"70%",
+"75%",
+"95%"
+],
+"a": 3
+},
+{
+"t": "mc",
+"q": "Why are floods harder to study?",
+"o": [
+"They are very rare.",
+"They also depend on defences and terrain.",
+"Nobody records rainfall.",
+"They happen only in winter."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Who suffers most, according to paragraph E?",
+"o": [
+"scientists",
+"people in poorer countries",
+"people in cold countries",
+"farmers in Europe"
+],
+"a": 1
+}
+]
+},
+{
+"id": "8.1g",
+"type": "grammar",
+"title": "8.1 Grammar: Mixed conditionals",
+"rule": "<p><b>past cause → present result:</b> If the planet hadn’t warmed, these heatwaves wouldn’t be so common now., If we had built better defences, the town wouldn’t be under water today. — <i>if + past perfect, would + verb</i></p><p><b>present fact → past result:</b> If weather weren’t so chaotic, scientists would have answered the question years ago., If I lived by the river, I would have moved last year. — <i>if + past simple, would have + past participle</i></p><p><b>without / but for · might / could:</b> Without global heating, that heatwave might never have happened., But for the new walls, the flood could have been far worse. — <i>less certain: might / could</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "If the planet hadn’t warmed, these heatwaves ___ not be so common today.",
+"a": [
+"would"
+]
+},
+{
+"t": "gap",
+"q": "If weather ___ simple, we would have predicted the storm weeks ago.",
+"a": [
+"were"
+]
+},
+{
+"t": "gap",
+"q": "If they had built stronger walls, the town ___ be under water now.",
+"a": [
+"wouldn’t"
+]
+},
+{
+"t": "gap",
+"q": "If I ___ in a drier region, I would have bought a water tank long ago.",
+"a": [
+"lived"
+]
+},
+{
+"t": "gap",
+"q": "___ global heating, that drought might never have happened.",
+"a": [
+"Without"
+]
+},
+{
+"t": "gap",
+"q": "If we had ___ action earlier, the problem would be smaller now.",
+"a": [
+"taken"
+]
+},
+{
+"t": "gap",
+"q": "But ___ the warning, many more people could have died.",
+"a": [
+"for"
+]
+},
+{
+"t": "gap",
+"q": "If scientists ___ kept records, we wouldn’t know how the climate has changed.",
+"a": [
+"hadn’t"
+]
+}
+]
+},
+{
+"id": "8.2v",
+"type": "vocab",
+"title": "8.2 Key words",
+"words": [
+{
+"w": "sweat",
+"p": "verb",
+"d": "to produce salty water through your skin when you are hot",
+"e": "We were sweating after ten minutes in the sun.",
+"ru": "потеть"
+},
+{
+"w": "ventilation",
+"p": "noun",
+"d": "the movement of fresh air through a room or building",
+"e": "The kitchen has no ventilation, so it gets very hot.",
+"ru": "вентиляция"
+},
+{
+"w": "power cut",
+"p": "noun",
+"d": "a time when the electricity supply stops",
+"e": "There was a power cut during the storm.",
+"ru": "отключение электричества"
+},
+{
+"w": "daily wage earner",
+"p": "noun",
+"d": "a worker who is paid for each day of work",
+"e": "A daily wage earner earns nothing on a day off.",
+"ru": "подёнщик, работник с дневной оплатой"
+},
+{
+"w": "slum",
+"p": "noun",
+"d": "a very poor, crowded area of a city with bad housing",
+"e": "The charity works in a slum on the edge of the city.",
+"ru": "трущобы"
+},
+{
+"w": "subsidise",
+"p": "verb",
+"d": "to pay part of the cost of something",
+"e": "The city subsidises bus tickets for students.",
+"ru": "субсидировать"
+},
+{
+"w": "heat-resistant",
+"p": "adjective",
+"d": "able to stay cool or undamaged in high temperatures",
+"e": "They want to make their homes heat-resistant.",
+"ru": "жаростойкий"
+},
+{
+"w": "bearable",
+"p": "adjective",
+"d": "difficult but possible to accept or deal with",
+"e": "A fan makes the heat more bearable.",
+"ru": "терпимый, сносный"
+}
+]
+},
+{
+"id": "8.2l",
+"type": "podcast",
+"title": "8.2 Podcast: Heatwaves: can we adapt?",
+"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2023/ep-230824",
+"series": "6 Minute English",
+"intro": "BBC Learning English · 6 Minute English · 24 Aug 2023 · 6 min. Listen once for the main idea, then again for the questions.",
+"ex": [
+{
+"t": "tf",
+"q": "People in India have been finding ways to keep homes cool for over 5,000 years.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "The paint project started in Jodhpur.",
+"a": false,
+"why": "False: it started in Ahmedabad"
+},
+{
+"t": "tf",
+"q": "Before the paint, many families slept on their roofs at night.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "The paint is the least successful idea the trust has tried.",
+"a": false,
+"why": "False: it is the most successful"
+},
+{
+"t": "mc",
+"q": "For thousands of years, people in India have used “jaali” to keep their homes cool. What is it?",
+"o": [
+"a tall house designed to reduce sunlight",
+"a honeycomb pattern used in windows",
+"a system for spraying cool water"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What temperature was recorded in Uttar Pradesh in May 2022?",
+"o": [
+"45 °C",
+"47.5 °C",
+"49.2 °C"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Who does the Mahila Housing Trust help?",
+"o": [
+"poor women who want to make their homes heat-resistant",
+"farmers in the desert",
+"builders on construction sites"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What makes the houses so hot?",
+"o": [
+"They are made of glass.",
+"They have no windows or ventilation, and tin roofs.",
+"They are built underground."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Why does the heat threaten families’ income?",
+"o": [
+"Daily wage earners are not paid when they are too ill to work.",
+"Air conditioning is free.",
+"Shops close in summer."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "How much can the white paint lower the temperature in a room?",
+"o": [
+"up to 2 °C",
+"up to 4 °C",
+"up to 10 °C"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How much of the price do families pay?",
+"o": [
+"nothing",
+"15 to 20%",
+"half"
+],
+"a": 1
+}
+]
+},
+{
+"id": "8.2g",
+"type": "grammar",
+"title": "8.2 Grammar: Compound adjectives",
+"rule": "<p><b>number + singular noun:</b> a heatwave that lasted five days → a five-day heatwave, a house with one bedroom → a one-bedroom house — <i>no plural: five-day, not five-days</i></p><p><b>noun + -ing · noun + past participle:</b> an illness that threatens life → a life-threatening illness, deaths related to heat → heat-related deaths — <i>record-breaking · solar-powered</i></p><p><b>adjective + noun · noun + adjective:</b> families with low incomes → low-income families, a power cut across the city → a city-wide power cut — <i>long-term · heat-resistant</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "The family lives in a one-___ house with no windows. (bedroom)",
+"a": [
+"bedroom"
+]
+},
+{
+"t": "gap",
+"q": "Heat stroke is a life-___ condition. (threaten)",
+"a": [
+"threatening"
+]
+},
+{
+"t": "gap",
+"q": "Hospitals reported more heat-___ illnesses this summer. (relate)",
+"a": [
+"related"
+]
+},
+{
+"t": "gap",
+"q": "The paint is a cheap, ___-term solution. (long)",
+"a": [
+"long"
+]
+},
+{
+"t": "gap",
+"q": "It was a record-___ summer in the north of the country. (break)",
+"a": [
+"breaking"
+]
+},
+{
+"t": "gap",
+"q": "There was a city-___ power cut last night. (wide)",
+"a": [
+"wide"
+]
+},
+{
+"t": "gap",
+"q": "The trust helps ___-income families. (low)",
+"a": [
+"low"
+]
+},
+{
+"t": "gap",
+"q": "A five-___ heatwave closed the schools. (day)",
+"a": [
+"day"
+]
+}
+]
+},
+{
+"id": "8.3v",
+"type": "vocab",
+"title": "8.3 Key words",
+"words": [
+{
+"w": "deplete",
+"p": "verb",
+"d": "to reduce the amount of something until little is left",
+"e": "Overfishing has depleted the sea.",
+"ru": "истощать"
+},
+{
+"w": "sustainable",
+"p": "adjective",
+"d": "able to continue for a long time without causing damage",
+"e": "One fish a day is a sustainable catch.",
+"ru": "устойчивый, рациональный"
+},
+{
+"w": "self-interest",
+"p": "noun",
+"d": "thinking only about what is good for yourself",
+"e": "He acted out of pure self-interest.",
+"ru": "личная выгода, корысть"
+},
+{
+"w": "overgrazing",
+"p": "noun",
+"d": "letting animals eat too much of the grass on an area of land",
+"e": "Overgrazing turned the meadow into dust.",
+"ru": "чрезмерный выпас"
+},
+{
+"w": "restock",
+"p": "verb",
+"d": "to fill a place again with new supplies or animals",
+"e": "Overnight, the pond restocks itself.",
+"ru": "пополнять запасы"
+},
+{
+"w": "short-term",
+"p": "adjective",
+"d": "lasting or thinking only about a short time",
+"e": "It was a short-term gain but a long-term loss.",
+"ru": "краткосрочный"
+},
+{
+"w": "collective",
+"p": "adjective",
+"d": "done or shared by all the members of a group",
+"e": "The problem needs collective action.",
+"ru": "коллективный, общий"
+},
+{
+"w": "the common good",
+"p": "noun",
+"d": "what is best for everyone in a community",
+"e": "Rules exist to protect the common good.",
+"ru": "общее благо"
+}
+]
+},
+{
+"id": "8.3w",
+"type": "video",
+"title": "8.3 Video: What is the tragedy of the commons?",
+"yt": "CxC161GvMPc",
+"intro": "TED-Ed · Nicholas Amendolare · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ex": [
+{
+"t": "tf",
+"q": "In the pond example, the best plan is for each villager to take one fish a day.",
+"a": true,
+"why": "Fact: then the pond refills each night"
+},
+{
+"t": "tf",
+"q": "The idea was first described in the twentieth century.",
+"a": false,
+"why": "Myth: in a pamphlet of 1833"
+},
+{
+"t": "tf",
+"q": "In a tragedy of the commons, one person gains while everyone shares the cost.",
+"a": true,
+"why": "Fact: that is its key feature"
+},
+{
+"t": "tf",
+"q": "The video says people can never solve such problems.",
+"a": false,
+"why": "Myth: humans can solve them by acting together"
+},
+{
+"t": "mc",
+"q": "Which sentence best summarises the video?",
+"o": [
+"Shared resources always collapse, so everything should be private.",
+"When each person takes a little extra from a shared resource, everyone loses in the end.",
+"The problem only existed in villages in the past."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How many people share the pond, including you?",
+"o": [
+"two",
+"four",
+"twelve"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How many fish does the pond start with?",
+"o": [
+"eight",
+"a dozen",
+"twenty"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How many fish are left overnight if each villager takes one?",
+"o": [
+"four",
+"six",
+"eight"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What was the 1833 pamphlet about?",
+"o": [
+"overfishing at sea",
+"the overgrazing of cattle on village common land",
+"air pollution in cities"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Who later used the idea in an essay in 1968?",
+"o": [
+"the ecologist Garrett Hardin",
+"the economist William Forster Lloyd",
+"a village fisherman"
+],
+"a": 0
+}
+]
+},
+{
+"id": "8.3g",
+"type": "grammar",
+"title": "8.3 Grammar: The subjunctive",
+"rule": "<p><b>it is essential / vital / important that:</b> It is essential that every villager take only one fish., It is vital that the lake be protected. — <i>base verb: take (not takes) · be (not is)</i></p><p><b>insist / demand / recommend / propose that:</b> The council demanded that the rubbish be removed., She proposed that each family limit its catch. — <i>passive: be + past participle</i></p><p><b>negative · British alternative:</b> They insisted that he not fish at night., They insisted that he should not fish at night. — <i>not + base verb · should + verb</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "It is essential that every villager ___ only one fish a day. (take)",
+"a": [
+"take"
+]
+},
+{
+"t": "gap",
+"q": "The council demanded that the bins ___ emptied every day.",
+"a": [
+"be"
+]
+},
+{
+"t": "gap",
+"q": "The ecologist recommended that each farm ___ its cattle. (limit)",
+"a": [
+"limit"
+]
+},
+{
+"t": "gap",
+"q": "The elders insisted that nobody ___ more than a fair share. (catch)",
+"a": [
+"catch"
+]
+},
+{
+"t": "gap",
+"q": "It is vital that the factory ___ release waste into the river.",
+"a": [
+"not"
+]
+},
+{
+"t": "gap",
+"q": "She proposed that the town ___ careless visitors. (fine)",
+"a": [
+"fine"
+]
+},
+{
+"t": "gap",
+"q": "It is important that the forest ___ protected for future generations.",
+"a": [
+"be"
+]
+},
+{
+"t": "gap",
+"q": "They suggested that each student ___ their own cup to the kitchen. (bring)",
+"a": [
+"bring"
+]
+}
+]
+},
+{
+"id": "s",
+"type": "speaking",
+"title": "Speaking: photos, discussion and opinions",
+"ex": []
+},
+{
+"id": "c",
+"type": "check",
+"title": "Unit check",
+"ex": [
+{
+"t": "mc",
+"q": "Which word or phrase means: “to say that something is caused by a particular thing”?",
+"o": [
+"attribute",
+"power cut",
+"terrain"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “not giving a clear result or answer”?",
+"o": [
+"inconclusive",
+"daily wage earner",
+"drought"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “able to recover quickly from damage or difficulty”?",
+"o": [
+"resilient",
+"restock",
+"short-term"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “the shape and type of land in an area”?",
+"o": [
+"the common good",
+"overgrazing",
+"terrain"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to produce salty water through your skin when you are hot”?",
+"o": [
+"collective",
+"sweat",
+"attribute"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a time when the electricity supply stops”?",
+"o": [
+"the common good",
+"power cut",
+"inconclusive"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a very poor, crowded area of a city with bad housing”?",
+"o": [
+"deplete",
+"terrain",
+"slum"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “able to stay cool or undamaged in high temperatures”?",
+"o": [
+"self-interest",
+"preindustrial",
+"heat-resistant"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to reduce the amount of something until little is left”?",
+"o": [
+"intensify",
+"power cut",
+"deplete"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “thinking only about what is good for yourself”?",
+"o": [
+"self-interest",
+"terrain",
+"the common good"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to fill a place again with new supplies or animals”?",
+"o": [
+"restock",
+"deplete",
+"bearable"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “done or shared by all the members of a group”?",
+"o": [
+"resilient",
+"collective",
+"self-interest"
+],
+"a": 1
+}
+]
+}
+]
 }
 ]
 });
