@@ -1492,8 +1492,9 @@
      from YouTube (youtube-nocookie), the audio from the BBC's own download server, the article opens on the Guardian. */
   var IFGE = null;
   function ifgeMedia(d) {
-    if (!d || !/^(ifge|pet-teens)-/.test(d.id)) return;   // also IF PET Teens B1+ (13 Dec 2026)
-    (IFGE ? Promise.resolve(IFGE) : fetch('/lessons/ifge-media.json?v=' + (d.v || 1)).then(function (r) { return r.ok ? r.json() : {}; })).then(function (ix) {
+    if (!d || !/^(ifge|pet-teens|ge)-/.test(d.id)) return;   // also IF PET Teens B1+ (13 Dec 2026) and the IF General English A1–C2 listening (19 Dec 2026)
+    var get = function (f) { return fetch(f + '?v=' + (d.v || 1)).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }); };
+    (IFGE ? Promise.resolve(IFGE) : Promise.all([get('/lessons/ifge-media.json'), get('/lessons/ge-media.json')]).then(function (x) { return Object.assign({}, x[1], x[0]); })).then(function (ix) {
       IFGE = ix; var M = ix[d.id], pst = $('#pst'), bar = pst && pst.querySelector('.ptools'); if (!M || !pst || pst.querySelector('.ifchip')) return;
       var cur = function () { return parseInt((($('#pk') || {}).textContent || ''), 10) || 1; };
       if (bar && !bar.querySelector('[data-ifge]')) {
@@ -1537,7 +1538,7 @@
       '<div class="ifframe"><iframe src="https://www.youtube-nocookie.com/embed/' + esc(V.yt) + '?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="' + esc(V.title) + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div></div>');
   }
   function ifgePod(pst, P) {
-    var m = ifgeLayer(pst, 'ifpod', '<div class="ifbox"><div class="ifhd"><span>🎧 ' + esc(P.title) + '<small>BBC Learning English · 6 Minute English</small></span><button class="ifx" data-x aria-label="Close">×</button></div>' +
+    var m = ifgeLayer(pst, 'ifpod', '<div class="ifbox"><div class="ifhd"><span>🎧 ' + esc(P.title) + '<small>BBC Learning English · ' + esc(P.series || '6 Minute English') + '</small></span><button class="ifx" data-x aria-label="Close">×</button></div>' +
       (P.mp3 ? '<audio controls autoplay preload="auto" src="' + esc(P.mp3) + '"></audio><div class="ifspd">Speed <button data-r="0.8">0.8×</button><button data-r="1" class="on">1×</button><button data-r="1.2">1.2×</button><button data-b>↺ 10 s</button></div>'
         : '<p class="ifnote">This episode has no download on the BBC site. Play it on the BBC page:</p>') +
       '<p class="ifnote"><a href="' + esc(P.page) + '" target="_blank" rel="noopener">The BBC page: transcript, quiz and worksheet</a></p></div>',

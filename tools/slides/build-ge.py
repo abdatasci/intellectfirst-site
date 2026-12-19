@@ -81,6 +81,20 @@ TH = ['magazine', 'notebook', 'journal']; THEME = TH[0]       # one look per uni
 
 DN = ['Before you start', 'Practice', 'Wrap-up']
 
+# Listening from real sources (director, 19 Dec 2026): a deck listed in tools/slides/ge-media.json gets a TED-Ed video or a
+# BBC Learning English podcast in place of the IF script, with a QR code and link ("Scan or click"), its own questions
+# and no script slide. lessons/ge-media.json tells the app where the video or podcast slides are (the green play button).
+GEM = json.load(open(os.path.join(ROOT, 'tools/slides/ge-media.json'), encoding='utf-8'))
+GEM.pop('_note', None)
+APPMEDIA = {}
+BUILT = set()
+def listen_page(lid):   # a reading or script QR code only where its audio page exists (most were never recorded)
+    return os.path.exists(os.path.join(ROOT, 'listen', lid, 'index.html'))
+def mqr(url, verb, w=250):
+    return (f'<div class="qr" style="bottom:120px;width:{w + 30}px;border:2px solid #C9A227;border-radius:18px"><img src="{qr_data(url)}" style="width:{w}px;height:{w}px">'
+            f'<b style="color:#B8741A;text-transform:none;letter-spacing:0;font-size:22px;text-decoration:underline"><span style="display:inline-block;background:#E8892B;color:#fff;border-radius:4px;padding:0 7px;font-size:15px;text-decoration:none;margin-right:6px">▶</span>Scan or click</b>'
+            f'<small style="font-size:18px">to {verb}</small></div>')
+
 def pic(name):
     """a picture from media/books/<course>/<name>.webp (made from the prompt pack), as a data URI, or None"""
     f = os.path.join(ROOT, 'media/books', CID, name + '.webp')
@@ -237,13 +251,25 @@ def decks_for(ui, u):
                 cur.append(p)
             if cur: pages.append(cur)
             first = len(S) + 1; lid = f'{deck}-{first}'; url = f'https://intellectfirst.com/listen/{lid}/'
-            SCRIPTS.append({'deck': deck, 'slide': first, 'kind': 'reading', 'situation': f'Read along: “{R["title"]}”', 'listen_for': '', 'speakers': {'L': 'Reader'}, 'voices': {'L': 'af'}, 'lines': [['L', s] for s in sentences(R['text'])]})
+            if listen_page(lid) or deck not in GEM: SCRIPTS.append({'deck': deck, 'slide': first, 'kind': 'reading', 'situation': f'Read along: “{R["title"]}”', 'listen_for': '', 'speakers': {'L': 'Reader'}, 'voices': {'L': 'af'}, 'lines': [['L', s] for s in sentences(R['text'])]})
             for j, pg_ in enumerate(pages):
-                q = f'<div class="qr"><img src="{qr_data(url)}"><b>Listen</b><small>scan to play</small></div>' if j == 0 else ''
+                q = f'<div class="qr"><img src="{qr_data(url)}"><b>Listen</b><small>scan to play</small></div>' if j == 0 and (listen_page(lid) or deck not in GEM) else ''
                 S.append(page(hd(f'Reading · {j + 1} of {len(pages)}', e(R['title']), 'Read and listen. Underline three new words.', 8 if j == 0 else None, 'Alone') + f'<div class="body read" style="max-width:{960 if q else 1250}px">' + ''.join(f'<p>{e(p)}</p>' for p in pg_) + '</div>' + q))
-        S.append(part(2, DN[1], 'Check the text, then listen.', ['Reading check', 'Listening', 'Script']))
+        MD = GEM.get(deck); BUILT.add(deck)
+        S.append(part(2, DN[1], 'Check the text, then ' + ('watch.' if MD and MD['type'] == 'video' else 'listen.'), ['Reading check', 'Video' if MD and MD['type'] == 'video' else 'Podcast', 'Second time'] if MD else ['Reading check', 'Listening', 'Script']))
         if R: S += ex_slides('Reading · check', 'Read and choose', R['ex'], k + 'r', 8, 'Alone')
-        if LI:
+        if MD:
+            vid = MD['type'] == 'video'; first = len(S) + 1
+            S.append(page(hd('Listening · ' + (('TED video' if MD.get('by') else 'TED-Ed video') if vid else 'BBC Learning English podcast'), e(MD['title']), ('Watch' if vid else 'Listen') + ' once for the main idea. Scan or click to ' + ('watch.' if vid else 'listen.'), 3, 'Listening') +
+                          f'<div class="body" style="max-width:900px"><p class="big" style="font-size:38px">{e(MD["intro"])}</p><p class="tip"><b>Source:</b> {e(MD["src"])}</p></div>' + mqr(MD['url'], 'watch' if vid else 'listen')))
+            S += ex_slides('Listening · first time', 'The main idea', MD['gist'], k + 'g', 4, 'Pairs', ('Watch' if vid else 'Listen') + ' once. Choose the best summary, then compare with a partner.')
+            S += ex_slides('Listening · second time', ('Watch' if vid else 'Listen') + ' and choose', MD['ex'], k + 'l', 10, 'Alone', ('Watch' if vid else 'Listen') + ' again and answer. Click to reveal each answer.')
+            last = len(S)
+            ent = {'title': MD['title'], 'slides': list(range(first, last + 1))}
+            if vid: ent.update({'yt': MD['yt'], **({'src': MD['by']} if MD.get('by') else {})})
+            else: ent.update({'page': MD['url'], **({'mp3': MD['mp3']} if MD.get('mp3') else {}), **({'series': MD['series']} if MD.get('series') else {})})
+            APPMEDIA[deck] = {('video' if vid else 'podcast'): ent}
+        elif LI:
             first = len(S) + 1; lid = f'{deck}-{first}'; url = f'https://intellectfirst.com/listen/{lid}/'
             sp = {}; lines = []
             for ln in LI['script']: lines.append([sp.setdefault(ln['s'], 'ABCDEFG'[len(sp)]), ln['t']])
@@ -260,7 +286,7 @@ def decks_for(ui, u):
         S.append(page(hd('Debate · team against team', f'Debate: {e(u["title"])}', '5 minutes to prepare, then one minute per speaker. The class votes.', 12, 'Teams') +
                       cards([f'Team A: {topic} has changed our lives for the better.', f'Team B: {topic} has made life harder.', 'Use: The main advantage is… / The problem is that…', 'Concede: That’s a fair point, but…', 'Vote: which team used more words from the unit?', 'Winner chooses the next topic.'])))
         if K: S += ex_slides('Unit review · quiz', f'Unit {n} review', K['ex'], k + 'k', 10, 'Teams', 'Teams answer. Click to reveal. One point per correct answer.')
-        S.append(goals([f'I know the words of Unit {n}', *([f'I can use {e(G["title"].split(":")[0].lower())}'] if G else []), *([f'I can read and talk about “{e(R["title"])}”'] if R else []), *([f'I can follow “{e(LI["title"])}”'] if LI else [])], hw('Reading, Listening and Unit check')))
+        S.append(goals([f'I know the words of Unit {n}', *([f'I can use {e(G["title"].split(":")[0].lower())}'] if G else []), *([f'I can read and talk about “{e(R["title"])}”'] if R else []), *([f'I can follow “{e(MD["title"] if MD else LI["title"])}”'] if (MD or LI) else [])], hw('Reading, Listening and Unit check')))
         out[k] = ((R or LI or K)['title'], S)
     return out
 
@@ -279,8 +305,16 @@ def main():
                 print(did, ns, 'slides', nst, 'clicks', flush=True)
         b.close()
     json.dump(IDX, open(idxp, 'w'), ensure_ascii=False, separators=(',', ':'))
-    sp = os.path.join(ROOT, 'tools/listen/ef-scripts.json'); EF = json.load(open(sp)); decks = {x['deck'] for x in SCRIPTS}
-    json.dump([x for x in EF if x['deck'] not in decks] + SCRIPTS, open(sp, 'w'), ensure_ascii=False, indent=1)
+    ap = os.path.join(ROOT, 'lessons/ge-media.json'); AM = json.load(open(ap, encoding='utf-8')) if os.path.exists(ap) else {}
+    for dk in BUILT: AM.pop(dk, None)
+    AM.update(APPMEDIA); json.dump(dict(sorted(AM.items())), open(ap, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+    sp = os.path.join(ROOT, 'tools/listen/ef-scripts.json'); EF = json.load(open(sp)); decks = {x['deck'] for x in SCRIPTS} | BUILT
+    out, done = [], set()   # keep the file's order: a rebuilt deck's scripts go where its old ones were
+    for x in EF:
+        if x['deck'] not in decks: out.append(x)
+        elif x['deck'] not in done: done.add(x['deck']); out += [y for y in SCRIPTS if y['deck'] == x['deck']]
+    out += [y for y in SCRIPTS if y['deck'] not in done]
+    open(sp, 'w').write(json.dumps(out, ensure_ascii=False, indent=1))
     print(len(SCRIPTS), 'audio scripts')
 
 main()

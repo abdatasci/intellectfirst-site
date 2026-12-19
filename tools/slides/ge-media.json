@@ -1,0 +1,4819 @@
+{
+ "_note": "IF General English decks: the listening of lesson C from a real source (director, 19 Dec 2026). Each entry replaces the IF script with a TED-Ed video or a BBC Learning English podcast: QR code and link, first-time and second-time questions written by IF. The video and audio are not copied. Read by tools/slides/build-ge.py.",
+ "ge-a1-1c": {
+  "type": "podcast",
+  "url": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/240830",
+  "mp3": "https://downloads.bbc.co.uk/learningenglish/realeasyenglish/RealEasyEnglish_s2e7_yourself.mp3",
+  "series": "Real Easy English",
+  "src": "BBC Learning English · Real Easy English · about 6 minutes",
+  "title": "Talking about yourself",
+  "intro": "Neil and Beth, two BBC presenters, talk about what kind of people they are and what they like doing.",
+  "gist": [
+   {
+    "t": "mc",
+    "q": "What do Neil and Beth talk about?",
+    "o": [
+     "their jobs at the BBC",
+     "their personality and interests",
+     "their holidays"
+    ],
+    "a": 1
+   }
+  ],
+  "ex": [
+   {
+    "t": "mc",
+    "q": "Neil says he is…",
+    "o": [
+     "calm",
+     "angry",
+     "shy"
+    ],
+    "a": 0
+   },
+   {
+    "t": "tf",
+    "q": "Beth is shy when she meets new people.",
+    "a": true
+   },
+   {
+    "t": "tf",
+    "q": "Beth doesn't like reading.",
+    "a": false
+   },
+   {
+    "t": "mc",
+    "q": "Beth loves going to…",
+    "o": [
+     "the gym",
+     "the theatre",
+     "the cinema"
+    ],
+    "a": 1
+   },
+   {
+    "t": "mc",
+    "q": "Neil really likes…",
+    "o": [
+     "live music",
+     "cooking",
+     "football"
+    ],
+    "a": 0
+   }
+  ]
+ },
+ "ge-a1-2c": {
+  "type": "podcast",
+  "url": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/240503",
+  "mp3": "https://downloads.bbc.co.uk/learningenglish/realeasyenglish/RealEasyEnglish_ep1_family.mp3",
+  "series": "Real Easy English",
+  "src": "BBC Learning English · Real Easy English · about 6 minutes",
+  "title": "Talking about family",
+  "intro": "Neil and Beth talk about their families: how big they are and how well they get on.",
+  "gist": [
+   {
+    "t": "mc",
+    "q": "What is the main topic?",
+    "o": [
+     "their family",
+     "their home",
+     "their friends"
+    ],
+    "a": 0
+   }
+  ],
+  "ex": [
+   {
+    "t": "mc",
+    "q": "How many sisters does Neil have?",
+    "o": [
+     "one",
+     "two",
+     "three"
+    ],
+    "a": 0
+   },
+   {
+    "t": "tf",
+    "q": "Beth has two brothers.",
+    "a": false
+   },
+   {
+    "t": "mc",
+    "q": "Beth's family is…",
+    "o": [
+     "very big",
+     "small",
+     "average"
+    ],
+    "a": 1
+   },
+   {
+    "t": "mc",
+    "q": "Neil's sister has three…",
+    "o": [
+     "girls",
+     "boys",
+     "dogs"
+    ],
+    "a": 1
+   },
+   {
+    "t": "gap",
+    "q": "Neil's oldest nephew is ___ years old.",
+    "a": [
+     "17",
+     "seventeen"
+    ]
+   }
+  ]
+ },
+ "ge-a1-3c": {
+  "type": "podcast",
+  "url": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/240607",
+  "mp3": "https://downloads.bbc.co.uk/learningenglish/realeasyenglish/RealEasyEnglish_ep6_routines.mp3",
+  "series": "Real Easy English",
+  "src": "BBC Learning English · Real Easy English · about 6 minutes",
+  "title": "Talking about routines",
+  "intro": "Neil and Beth talk about their meal times and what they eat every day.",
+  "gist": [
+   {
+    "t": "mc",
+    "q": "What do they talk about?",
+    "o": [
+     "when and what they eat every day",
+     "their favourite restaurants",
+     "how to cook"
+    ],
+    "a": 0
+   }
+  ],
+  "ex": [
+   {
+    "t": "gap",
+    "q": "Neil has breakfast at ___ am.",
+    "a": [
+     "6",
+     "six"
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "For breakfast, Beth usually has…",
+    "o": [
+     "toast",
+     "porridge",
+     "eggs"
+    ],
+    "a": 1
+   },
+   {
+    "t": "mc",
+    "q": "They both have lunch at about…",
+    "o": [
+     "12 o'clock",
+     "1 o'clock",
+     "3 o'clock"
+    ],
+    "a": 1
+   },
+   {
+    "t": "tf",
+    "q": "Hungry + angry = 'hangry'.",
+    "a": true
+   },
+   {
+    "t": "mc",
+    "q": "'Brunch' is breakfast and…",
+    "o": [
+     "dinner",
+     "lunch",
+     "a snack"
+    ],
+    "a": 1
+   }
+  ]
+ },
+ "ge-a1-4c": {
+  "type": "podcast",
+  "url": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/250110",
+  "mp3": "https://downloads.bbc.co.uk/learningenglish/realeasyenglish/RealEasyEnglish_food_shopping_download.mp3",
+  "series": "Real Easy English",
+  "src": "BBC Learning English · Real Easy English · about 6 minutes",
+  "title": "Talking about food shopping",
+  "intro": "Neil and Beth talk about how often they go food shopping and what they buy.",
+  "gist": [
+   {
+    "t": "mc",
+    "q": "What is the main topic?",
+    "o": [
+     "food shopping",
+     "eating in restaurants",
+     "cooking dinner"
+    ],
+    "a": 0
+   }
+  ],
+  "ex": [
+   {
+    "t": "mc",
+    "q": "How often does Beth go food shopping?",
+    "o": [
+     "once a month",
+     "two or three times a week",
+     "every day"
+    ],
+    "a": 1
+   },
+   {
+    "t": "tf",
+    "q": "Neil goes shopping only once a week.",
+    "a": false
+   },
+   {
+    "t": "mc",
+    "q": "Every week, Neil buys a jar of…",
+    "o": [
+     "honey",
+     "jam",
+     "marmalade"
+    ],
+    "a": 2
+   },
+   {
+    "t": "mc",
+    "q": "We say a ___ of bread.",
+    "o": [
+     "loaf",
+     "bag",
+     "tin"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "We say a ___ of tuna.",
+    "o": [
+     "loaf",
+     "jar",
+     "tin"
+    ],
+    "a": 2
+   }
+  ]
+ },
+ "ge-a1-5c": {
+  "type": "podcast",
+  "url": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/241108",
+  "mp3": "https://downloads.bbc.co.uk/learningenglish/realeasyenglish/RealEasyEnglish_s3e5_home_towns_download.mp3",
+  "series": "Real Easy English",
+  "src": "BBC Learning English · Real Easy English · about 6 minutes",
+  "title": "Talking about home towns",
+  "intro": "Neil and Beth talk about the places where they grew up.",
+  "gist": [
+   {
+    "t": "mc",
+    "q": "What do they talk about?",
+    "o": [
+     "the places where they grew up",
+     "their dream city",
+     "their holidays"
+    ],
+    "a": 0
+   }
+  ],
+  "ex": [
+   {
+    "t": "mc",
+    "q": "Beth grew up in a small…",
+    "o": [
+     "city",
+     "village",
+     "suburb"
+    ],
+    "a": 1
+   },
+   {
+    "t": "mc",
+    "q": "Neil lived in ___ from age 4 to 10.",
+    "o": [
+     "Canada",
+     "the USA",
+     "Australia"
+    ],
+    "a": 0
+   },
+   {
+    "t": "tf",
+    "q": "Neil's neighbourhood was very busy and noisy.",
+    "a": false
+   },
+   {
+    "t": "tf",
+    "q": "There was a lot of snow in the winter in Canada.",
+    "a": true
+   },
+   {
+    "t": "mc",
+    "q": "Where Beth lives now, there are…",
+    "o": [
+     "lots of fields",
+     "lots of houses and people",
+     "no shops"
+    ],
+    "a": 1
+   }
+  ]
+ },
+ "ge-a1-6c": {
+  "type": "podcast",
+  "url": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/241122",
+  "mp3": "https://downloads.bbc.co.uk/learningenglish/realeasyenglish/RealEasyEnglish_s3e7_hobbies.mp3",
+  "series": "Real Easy English",
+  "src": "BBC Learning English · Real Easy English · about 6 minutes",
+  "title": "Talking about hobbies",
+  "intro": "Neil and Georgie talk about the things they like doing in their free time.",
+  "gist": [
+   {
+    "t": "mc",
+    "q": "What do Neil and Georgie talk about?",
+    "o": [
+     "their hobbies",
+     "their jobs",
+     "their homes"
+    ],
+    "a": 0
+   }
+  ],
+  "ex": [
+   {
+    "t": "mc",
+    "q": "Georgie sings in a…",
+    "o": [
+     "band",
+     "choir",
+     "café"
+    ],
+    "a": 1
+   },
+   {
+    "t": "mc",
+    "q": "Neil can play the…",
+    "o": [
+     "piano",
+     "violin",
+     "guitar"
+    ],
+    "a": 2
+   },
+   {
+    "t": "gap",
+    "q": "Georgie has choir practice every ___.",
+    "a": [
+     "Monday"
+    ]
+   },
+   {
+    "t": "tf",
+    "q": "Neil can read music.",
+    "a": false
+   },
+   {
+    "t": "mc",
+    "q": "Georgie also likes running and…",
+    "o": [
+     "yoga",
+     "swimming",
+     "tennis"
+    ],
+    "a": 0
+   }
+  ]
+ },
+ "ge-a1-7c": {
+  "type": "podcast",
+  "url": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/241025",
+  "mp3": "https://downloads.bbc.co.uk/learningenglish/realeasyenglish/RealEasyEnglish_s3e3_fashion.mp3",
+  "series": "Real Easy English",
+  "src": "BBC Learning English · Real Easy English · about 6 minutes",
+  "title": "Talking about fashion",
+  "intro": "Neil and Beth talk about clothes: what they like to wear and how they buy them.",
+  "gist": [
+   {
+    "t": "mc",
+    "q": "What is the topic?",
+    "o": [
+     "clothes and fashion",
+     "food",
+     "sport"
+    ],
+    "a": 0
+   }
+  ],
+  "ex": [
+   {
+    "t": "tf",
+    "q": "Beth follows every new fashion trend.",
+    "a": false
+   },
+   {
+    "t": "mc",
+    "q": "Beth buys a lot of her clothes…",
+    "o": [
+     "second-hand online",
+     "in expensive shops",
+     "from her friends"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "Beth likes clothes that are…",
+    "o": [
+     "tight",
+     "comfortable",
+     "smart"
+    ],
+    "a": 1
+   },
+   {
+    "t": "mc",
+    "q": "Neil spends a lot of time choosing…",
+    "o": [
+     "jackets",
+     "trainers",
+     "hats"
+    ],
+    "a": 1
+   },
+   {
+    "t": "tf",
+    "q": "Neil sometimes likes to look smart.",
+    "a": true
+   }
+  ]
+ },
+ "ge-a1-8c": {
+  "type": "podcast",
+  "url": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/260320",
+  "mp3": "https://downloads.bbc.co.uk/learningenglish/realeasyenglish/260320_REE_weekends_download.mp3",
+  "series": "Real Easy English",
+  "src": "BBC Learning English · Real Easy English · about 6 minutes",
+  "title": "Talking about weekends",
+  "intro": "Phil and Georgie talk about what they usually do at the weekend.",
+  "gist": [
+   {
+    "t": "mc",
+    "q": "What do Phil and Georgie talk about?",
+    "o": [
+     "their weekends",
+     "their work",
+     "their holidays"
+    ],
+    "a": 0
+   }
+  ],
+  "ex": [
+   {
+    "t": "tf",
+    "q": "Phil gets up early at the weekend.",
+    "a": false
+   },
+   {
+    "t": "mc",
+    "q": "At the weekend, Phil's children…",
+    "o": [
+     "play music",
+     "play football",
+     "go to school"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "After a busy week, Georgie likes to…",
+    "o": [
+     "go to parties",
+     "relax and clean at home",
+     "work"
+    ],
+    "a": 1
+   },
+   {
+    "t": "mc",
+    "q": "When it's raining, Georgie has a ___ in bed.",
+    "o": [
+     "tea",
+     "coffee",
+     "breakfast"
+    ],
+    "a": 1
+   },
+   {
+    "t": "mc",
+    "q": "On Saturday, Georgie is going to a…",
+    "o": [
+     "wedding",
+     "30th birthday party",
+     "concert"
+    ],
+    "a": 1
+   }
+  ]
+ },
+ "ge-a1-9c": {
+  "type": "podcast",
+  "url": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/240517",
+  "mp3": "https://downloads.bbc.co.uk/learningenglish/realeasyenglish/RealEasyEnglish_ep3_friends.mp3",
+  "series": "Real Easy English",
+  "src": "BBC Learning English · Real Easy English · about 6 minutes",
+  "title": "Talking about friends",
+  "intro": "Neil and Georgie talk about their friends and what they do together.",
+  "gist": [
+   {
+    "t": "mc",
+    "q": "What is the main topic?",
+    "o": [
+     "friends",
+     "family",
+     "school"
+    ],
+    "a": 0
+   }
+  ],
+  "ex": [
+   {
+    "t": "mc",
+    "q": "Georgie lived in…",
+    "o": [
+     "Italy",
+     "Spain",
+     "France"
+    ],
+    "a": 1
+   },
+   {
+    "t": "mc",
+    "q": "Georgie lives in ___ now.",
+    "o": [
+     "London",
+     "Manchester",
+     "Madrid"
+    ],
+    "a": 0
+   },
+   {
+    "t": "tf",
+    "q": "A friend from Spain is coming to visit Georgie this weekend.",
+    "a": true
+   },
+   {
+    "t": "mc",
+    "q": "At the weekend, Georgie likes to go for a walk or…",
+    "o": [
+     "get a coffee",
+     "go shopping",
+     "go to the cinema"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "Another word for 'friend' is…",
+    "o": [
+     "mate",
+     "boss",
+     "neighbour"
+    ],
+    "a": 0
+   }
+  ]
+ },
+ "ge-a1-10c": {
+  "type": "podcast",
+  "url": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/260220",
+  "mp3": "https://downloads.bbc.co.uk/learningenglish/realeasyenglish/260220_REE_birthdays_download.mp3",
+  "series": "Real Easy English",
+  "src": "BBC Learning English · Real Easy English · about 6 minutes",
+  "title": "Talking about birthdays",
+  "intro": "Phil and Beth talk about their birthdays and how people celebrate them in the UK.",
+  "gist": [
+   {
+    "t": "mc",
+    "q": "What do Phil and Beth talk about?",
+    "o": [
+     "birthdays",
+     "weddings",
+     "Christmas"
+    ],
+    "a": 0
+   }
+  ],
+  "ex": [
+   {
+    "t": "mc",
+    "q": "Beth's birthday is in…",
+    "o": [
+     "February",
+     "July",
+     "December"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "Phil's birthday is in…",
+    "o": [
+     "May",
+     "October",
+     "December"
+    ],
+    "a": 2
+   },
+   {
+    "t": "tf",
+    "q": "Phil has a big party every year.",
+    "a": false
+   },
+   {
+    "t": "mc",
+    "q": "On his birthday, Phil usually…",
+    "o": [
+     "goes out to eat",
+     "goes to the cinema",
+     "stays at home"
+    ],
+    "a": 0
+   },
+   {
+    "t": "tf",
+    "q": "Beth's family has one big meal for all the February birthdays.",
+    "a": true
+   }
+  ]
+ },
+ "ge-a1-11c": {
+  "type": "podcast",
+  "url": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/241129",
+  "mp3": "https://downloads.bbc.co.uk/learningenglish/realeasyenglish/RealEasyEnglish_health_download.mp3",
+  "series": "Real Easy English",
+  "src": "BBC Learning English · Real Easy English · about 6 minutes",
+  "title": "Talking about health",
+  "intro": "Neil and Georgie talk about their healthy and not so healthy habits.",
+  "gist": [
+   {
+    "t": "mc",
+    "q": "What is the main topic?",
+    "o": [
+     "healthy and unhealthy habits",
+     "doctors",
+     "sport on TV"
+    ],
+    "a": 0
+   }
+  ],
+  "ex": [
+   {
+    "t": "mc",
+    "q": "At the weekend, Georgie ate a lot of…",
+    "o": [
+     "fruit",
+     "chocolate",
+     "pizza"
+    ],
+    "a": 1
+   },
+   {
+    "t": "mc",
+    "q": "'A sweet tooth' means you like…",
+    "o": [
+     "sweet things",
+     "going to the dentist",
+     "salty food"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "To stay healthy, Georgie…",
+    "o": [
+     "rides a bike",
+     "walks to places",
+     "goes to the gym"
+    ],
+    "a": 1
+   },
+   {
+    "t": "tf",
+    "q": "Georgie thinks riding a bike in London is dangerous.",
+    "a": true
+   },
+   {
+    "t": "mc",
+    "q": "Neil wants more…",
+    "o": [
+     "sleep",
+     "food",
+     "holidays"
+    ],
+    "a": 0
+   }
+  ]
+ },
+ "ge-a1-12c": {
+  "type": "podcast",
+  "url": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/250718",
+  "mp3": "https://downloads.bbc.co.uk/learningenglish/realeasyenglish/RealEasyEnglish_summer_plans_download.mp3",
+  "series": "Real Easy English",
+  "src": "BBC Learning English · Real Easy English · about 6 minutes",
+  "title": "Talking about summer plans",
+  "intro": "Neil and Georgie talk about what they are going to do this summer.",
+  "gist": [
+   {
+    "t": "mc",
+    "q": "What do they talk about?",
+    "o": [
+     "their plans for the summer",
+     "last summer",
+     "the weather"
+    ],
+    "a": 0
+   }
+  ],
+  "ex": [
+   {
+    "t": "tf",
+    "q": "Georgie is going on holiday tomorrow.",
+    "a": true
+   },
+   {
+    "t": "mc",
+    "q": "This weekend Georgie is going to a…",
+    "o": [
+     "hen party",
+     "wedding",
+     "concert"
+    ],
+    "a": 0
+   },
+   {
+    "t": "tf",
+    "q": "Neil is going abroad this summer.",
+    "a": false
+   },
+   {
+    "t": "mc",
+    "q": "Neil's family is going to have their big holiday in…",
+    "o": [
+     "August",
+     "October",
+     "December"
+    ],
+    "a": 1
+   },
+   {
+    "t": "mc",
+    "q": "Georgie and her housemates want to buy…",
+    "o": [
+     "a car",
+     "outdoor furniture",
+     "a new TV"
+    ],
+    "a": 1
+   }
+  ]
+ },
+ "ge-a2-1c": {
+  "type": "podcast",
+  "url": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/250307",
+  "mp3": "https://downloads.bbc.co.uk/learningenglish/realeasyenglish/RealEasyEnglish_evenings_download.mp3",
+  "series": "Real Easy English",
+  "src": "BBC Learning English · Real Easy English · about 6 minutes",
+  "title": "Talking about evenings",
+  "intro": "Neil and Georgie talk about what they usually do in the evening after work.",
+  "gist": [
+   {
+    "t": "mc",
+    "q": "What do Neil and Georgie talk about?",
+    "o": [
+     "their evening routines",
+     "their mornings at work",
+     "their weekends"
+    ],
+    "a": 0
+   }
+  ],
+  "ex": [
+   {
+    "t": "mc",
+    "q": "At the moment, Georgie is doing a lot of…",
+    "o": [
+     "jigsaw puzzles",
+     "cooking",
+     "running"
+    ],
+    "a": 0
+   },
+   {
+    "t": "gap",
+    "q": "Neil eats dinner at about ___.",
+    "a": [
+     "6:30",
+     "half past six",
+     "six thirty"
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Why does Neil eat early?",
+    "o": [
+     "His kids are hungry after school.",
+     "He goes to the gym.",
+     "He works at night."
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "Neil finds ___ very relaxing.",
+    "o": [
+     "playing the guitar",
+     "watching the news",
+     "cooking"
+    ],
+    "a": 0
+   },
+   {
+    "t": "tf",
+    "q": "Georgie watches a whole series every evening.",
+    "a": false
+   },
+   {
+    "t": "mc",
+    "q": "Georgie tries to go to bed at about…",
+    "o": [
+     "9 pm",
+     "11 pm",
+     "midnight"
+    ],
+    "a": 0
+   }
+  ]
+ },
+ "ge-a2-2c": {
+  "type": "podcast",
+  "url": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/241018",
+  "mp3": "https://downloads.bbc.co.uk/learningenglish/realeasyenglish/RealEasyEnglish_s3e2_restaurants.mp3",
+  "series": "Real Easy English",
+  "src": "BBC Learning English · Real Easy English · about 6 minutes",
+  "title": "Talking about restaurants",
+  "intro": "Neil and Georgie talk about eating out and how to order food in a restaurant.",
+  "gist": [
+   {
+    "t": "mc",
+    "q": "What is the main topic?",
+    "o": [
+     "eating out in restaurants",
+     "cooking at home",
+     "healthy food"
+    ],
+    "a": 0
+   }
+  ],
+  "ex": [
+   {
+    "t": "mc",
+    "q": "For lunch, Georgie had…",
+    "o": [
+     "pasta",
+     "a sandwich",
+     "soup"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "How often does Georgie go to restaurants?",
+    "o": [
+     "every week",
+     "about once a month",
+     "never"
+    ],
+    "a": 1
+   },
+   {
+    "t": "mc",
+    "q": "Neil likes restaurants with food that he…",
+    "o": [
+     "can't cook himself",
+     "eats every day",
+     "makes for his family"
+    ],
+    "a": 0
+   },
+   {
+    "t": "tf",
+    "q": "BBC Learning English has a Christmas party in a restaurant every year.",
+    "a": true
+   },
+   {
+    "t": "mc",
+    "q": "Neil often orders…",
+    "o": [
+     "pizza",
+     "fish curry",
+     "steak"
+    ],
+    "a": 1
+   },
+   {
+    "t": "mc",
+    "q": "Which phrase do they use to order?",
+    "o": [
+     "Give me the fish.",
+     "I'll have the fish, please.",
+     "I want fish now."
+    ],
+    "a": 1
+   }
+  ]
+ },
+ "ge-a2-3c": {
+  "type": "podcast",
+  "url": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/240524",
+  "mp3": "https://downloads.bbc.co.uk/learningenglish/realeasyenglish/RealEasyEnglish_ep4_holidays.mp3",
+  "series": "Real Easy English",
+  "src": "BBC Learning English · Real Easy English · about 6 minutes",
+  "title": "Talking about holidays",
+  "intro": "Neil and Georgie talk about their dream holidays and the best places they have visited.",
+  "gist": [
+   {
+    "t": "mc",
+    "q": "What do Neil and Georgie talk about?",
+    "o": [
+     "holidays and places to visit",
+     "work",
+     "school trips"
+    ],
+    "a": 0
+   }
+  ],
+  "ex": [
+   {
+    "t": "mc",
+    "q": "A 'destination' is…",
+    "o": [
+     "a place you are going to",
+     "a kind of ticket",
+     "a hotel"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "Neil's favourite place is…",
+    "o": [
+     "Spain",
+     "Japan",
+     "Canada"
+    ],
+    "a": 1
+   },
+   {
+    "t": "mc",
+    "q": "In Japan, Neil says you should…",
+    "o": [
+     "eat as much food as you can",
+     "go skiing",
+     "stay in the hotel"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "Georgie loves…",
+    "o": [
+     "London",
+     "Edinburgh",
+     "Paris"
+    ],
+    "a": 1
+   },
+   {
+    "t": "tf",
+    "q": "Georgie says the city is close to nature.",
+    "a": true
+   },
+   {
+    "t": "gap",
+    "q": "The Fringe Festival is in the month of ___.",
+    "a": [
+     "August"
+    ]
+   }
+  ]
+ },
+ "ge-a2-4c": {
+  "type": "podcast",
+  "url": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/250523",
+  "mp3": "https://downloads.bbc.co.uk/learningenglish/realeasyenglish/RealEasyEnglish_childhood_download.mp3",
+  "series": "Real Easy English",
+  "src": "BBC Learning English · Real Easy English · about 6 minutes",
+  "title": "Talking about childhood",
+  "intro": "Neil and Beth remember their childhoods: where they lived and what they did.",
+  "gist": [
+   {
+    "t": "mc",
+    "q": "What is the main topic?",
+    "o": [
+     "their childhood",
+     "their children",
+     "their first job"
+    ],
+    "a": 0
+   }
+  ],
+  "ex": [
+   {
+    "t": "mc",
+    "q": "Where did Neil live until he was ten?",
+    "o": [
+     "Canada",
+     "Scotland",
+     "the USA"
+    ],
+    "a": 0
+   },
+   {
+    "t": "tf",
+    "q": "The winters there were long, cold and snowy.",
+    "a": true
+   },
+   {
+    "t": "mc",
+    "q": "Beth's family moved house when she was…",
+    "o": [
+     "five",
+     "ten",
+     "fifteen"
+    ],
+    "a": 1
+   },
+   {
+    "t": "mc",
+    "q": "Beth and her friends used to do ___ shows in the garden.",
+    "o": [
+     "gymnastics",
+     "magic",
+     "cooking"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "Beth and her friend sent their song to a…",
+    "o": [
+     "radio station",
+     "recording studio",
+     "TV show"
+    ],
+    "a": 1
+   },
+   {
+    "t": "mc",
+    "q": "In Canada, Neil played…",
+    "o": [
+     "ice hockey",
+     "basketball",
+     "golf"
+    ],
+    "a": 0
+   }
+  ]
+ },
+ "ge-a2-5c": {
+  "type": "podcast",
+  "url": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/241206",
+  "mp3": "https://downloads.bbc.co.uk/learningenglish/realeasyenglish/RealEasyEnglish_future_plans.mp3",
+  "series": "Real Easy English",
+  "src": "BBC Learning English · Real Easy English · about 6 minutes",
+  "title": "Talking about future plans",
+  "intro": "Neil and Beth talk about their plans and dreams for the future.",
+  "gist": [
+   {
+    "t": "mc",
+    "q": "What is the main topic?",
+    "o": [
+     "plans and dreams for the future",
+     "last year",
+     "their jobs today"
+    ],
+    "a": 0
+   }
+  ],
+  "ex": [
+   {
+    "t": "tf",
+    "q": "Beth likes to make a lot of plans.",
+    "a": false
+   },
+   {
+    "t": "mc",
+    "q": "When his kids leave home, Neil will…",
+    "o": [
+     "go for walks, play music and cook",
+     "move to another country",
+     "start a new job"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "Beth wants to move to a bigger house in…",
+    "o": [
+     "the city centre",
+     "the countryside",
+     "another country"
+    ],
+    "a": 1
+   },
+   {
+    "t": "mc",
+    "q": "Neil would like to get very good at…",
+    "o": [
+     "a foreign language",
+     "skydiving",
+     "cooking"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "Beth says travelling is difficult because of…",
+    "o": [
+     "time and money",
+     "her family",
+     "the weather"
+    ],
+    "a": 0
+   },
+   {
+    "t": "tf",
+    "q": "They also talk about when they are retired.",
+    "a": true
+   }
+  ]
+ },
+ "ge-a2-6c": {
+  "type": "podcast",
+  "url": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/260731",
+  "mp3": "https://downloads.bbc.co.uk/learningenglish/realeasyenglish/260731_REE_cities_download.mp3",
+  "series": "Real Easy English",
+  "src": "BBC Learning English · Real Easy English · about 6 minutes",
+  "title": "Talking about cities",
+  "intro": "Neil and Georgie talk about the good and bad things about living in a big city.",
+  "gist": [
+   {
+    "t": "mc",
+    "q": "What do Neil and Georgie talk about?",
+    "o": [
+     "good and bad things about city life",
+     "the history of London",
+     "their favourite villages"
+    ],
+    "a": 0
+   }
+  ],
+  "ex": [
+   {
+    "t": "mc",
+    "q": "'Bustling' means…",
+    "o": [
+     "busy, with lots of activity",
+     "quiet",
+     "old"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "Neil says a big city is very…",
+    "o": [
+     "convenient",
+     "cheap",
+     "safe"
+    ],
+    "a": 0
+   },
+   {
+    "t": "tf",
+    "q": "Georgie says there are lots of theatres and live music in London.",
+    "a": true
+   },
+   {
+    "t": "mc",
+    "q": "Which is a bad thing about London?",
+    "o": [
+     "It's noisy and expensive.",
+     "There's no public transport.",
+     "There's nothing to do."
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "Georgie used to live in…",
+    "o": [
+     "Barcelona",
+     "Paris",
+     "Rome"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "That city has the sea on one side and ___ on the other.",
+    "o": [
+     "mountains",
+     "a desert",
+     "a big river"
+    ],
+    "a": 0
+   }
+  ]
+ },
+ "ge-a2-7c": {
+  "type": "podcast",
+  "url": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/260206",
+  "mp3": "https://downloads.bbc.co.uk/learningenglish/realeasyenglish/260206_REE_extreme_sport_download.mp3",
+  "series": "Real Easy English",
+  "src": "BBC Learning English · Real Easy English · about 6 minutes",
+  "title": "Talking about extreme sports",
+  "intro": "Neil and Beth talk about dangerous sports and things they have done, or never want to do.",
+  "gist": [
+   {
+    "t": "mc",
+    "q": "What is the main topic?",
+    "o": [
+     "extreme sports and taking risks",
+     "football",
+     "the Olympics"
+    ],
+    "a": 0
+   }
+  ],
+  "ex": [
+   {
+    "t": "tf",
+    "q": "Neil would love to go skydiving.",
+    "a": false
+   },
+   {
+    "t": "gap",
+    "q": "Beth's skydiving was cancelled ___ times.",
+    "a": [
+     "3",
+     "three"
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Which sport would Beth definitely NOT want to do?",
+    "o": [
+     "bungee jumping",
+     "swimming",
+     "climbing"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "Beth has been…",
+    "o": [
+     "shark-cage diving",
+     "bungee jumping",
+     "skiing"
+    ],
+    "a": 0
+   },
+   {
+    "t": "tf",
+    "q": "Beth was very scared of the sharks.",
+    "a": false
+   },
+   {
+    "t": "mc",
+    "q": "Does Neil think he is adventurous?",
+    "o": [
+     "Not really",
+     "Yes, very",
+     "He doesn't say"
+    ],
+    "a": 0
+   }
+  ]
+ },
+ "ge-a2-8c": {
+  "type": "podcast",
+  "url": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/260501",
+  "mp3": "https://downloads.bbc.co.uk/learningenglish/realeasyenglish/260501_REE_the_dentist_download.mp3",
+  "series": "Real Easy English",
+  "src": "BBC Learning English · Real Easy English · about 6 minutes",
+  "title": "Talking about the dentist",
+  "intro": "Neil and Becca talk about going to the dentist and looking after your teeth.",
+  "gist": [
+   {
+    "t": "mc",
+    "q": "What is the main topic?",
+    "o": [
+     "going to the dentist",
+     "going to the gym",
+     "healthy food"
+    ],
+    "a": 0
+   }
+  ],
+  "ex": [
+   {
+    "t": "tf",
+    "q": "Becca went to the dentist recently.",
+    "a": true
+   },
+   {
+    "t": "mc",
+    "q": "A 'check-up' is when…",
+    "o": [
+     "the dentist looks at your teeth",
+     "you buy a toothbrush",
+     "you clean your teeth at home"
+    ],
+    "a": 0
+   },
+   {
+    "t": "tf",
+    "q": "Neil has toothache now.",
+    "a": false
+   },
+   {
+    "t": "mc",
+    "q": "Becca had braces when she was…",
+    "o": [
+     "8",
+     "13",
+     "20"
+    ],
+    "a": 1
+   },
+   {
+    "t": "mc",
+    "q": "Braces help to make your teeth…",
+    "o": [
+     "white",
+     "straight",
+     "strong"
+    ],
+    "a": 1
+   },
+   {
+    "t": "mc",
+    "q": "Becca says holes in teeth can come from too much…",
+    "o": [
+     "sugar",
+     "water",
+     "coffee"
+    ],
+    "a": 0
+   }
+  ]
+ },
+ "ge-a2-9c": {
+  "type": "podcast",
+  "url": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/250221",
+  "mp3": "https://downloads.bbc.co.uk/learningenglish/realeasyenglish/RealEasyEnglish_money_download.mp3",
+  "series": "Real Easy English",
+  "src": "BBC Learning English · Real Easy English · about 6 minutes",
+  "title": "Talking about money",
+  "intro": "Neil and Georgie talk about saving, spending and being generous with money.",
+  "gist": [
+   {
+    "t": "mc",
+    "q": "What is the main topic?",
+    "o": [
+     "money: saving and spending",
+     "shopping for clothes",
+     "banks"
+    ],
+    "a": 0
+   }
+  ],
+  "ex": [
+   {
+    "t": "mc",
+    "q": "Neil is saving for…",
+    "o": [
+     "a car",
+     "a holiday",
+     "a house"
+    ],
+    "a": 1
+   },
+   {
+    "t": "mc",
+    "q": "Georgie wants a big trip for her 30th birthday, maybe to…",
+    "o": [
+     "Peru",
+     "Japan",
+     "Australia"
+    ],
+    "a": 0
+   },
+   {
+    "t": "tf",
+    "q": "Georgie gives money to charity every month.",
+    "a": true
+   },
+   {
+    "t": "mc",
+    "q": "A 'stingy' person…",
+    "o": [
+     "doesn't like spending money on others",
+     "is very generous",
+     "has no money"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "If you 'can't afford' something, you…",
+    "o": [
+     "don't have enough money for it",
+     "don't want it",
+     "already have it"
+    ],
+    "a": 0
+   },
+   {
+    "t": "tf",
+    "q": "Neil thinks people with less money are often more generous.",
+    "a": true
+   }
+  ]
+ },
+ "ge-a2-10c": {
+  "type": "podcast",
+  "url": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/260828",
+  "mp3": "https://downloads.bbc.co.uk/learningenglish/realeasyenglish/260828_REE_housework_download.mp3",
+  "series": "Real Easy English",
+  "src": "BBC Learning English · Real Easy English · about 6 minutes",
+  "title": "Talking about housework",
+  "intro": "Phil and Georgie talk about the jobs they do to keep their homes clean.",
+  "gist": [
+   {
+    "t": "mc",
+    "q": "What do Phil and Georgie talk about?",
+    "o": [
+     "housework",
+     "their dream house",
+     "moving house"
+    ],
+    "a": 0
+   }
+  ],
+  "ex": [
+   {
+    "t": "mc",
+    "q": "Why did Phil do a lot of housework at the weekend?",
+    "o": [
+     "Some people are coming to visit.",
+     "He is moving house.",
+     "His mum told him to."
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "Phil cleaned the kitchen and did the…",
+    "o": [
+     "hoovering",
+     "ironing",
+     "shopping"
+    ],
+    "a": 0
+   },
+   {
+    "t": "gap",
+    "q": "Georgie lives with ___ housemates.",
+    "a": [
+     "2",
+     "two"
+    ]
+   },
+   {
+    "t": "tf",
+    "q": "Every weekend, one person cleans the kitchen and living room.",
+    "a": true
+   },
+   {
+    "t": "mc",
+    "q": "'Crumbs' are…",
+    "o": [
+     "little bits of food",
+     "dirty clothes",
+     "old newspapers"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "To 'put off' a job means to…",
+    "o": [
+     "do it later",
+     "do it quickly",
+     "do it together"
+    ],
+    "a": 0
+   }
+  ]
+ },
+ "ge-a2-11c": {
+  "type": "podcast",
+  "url": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/250328",
+  "mp3": "https://downloads.bbc.co.uk/learningenglish/realeasyenglish/RealEasyEnglish_teachers_download.mp3",
+  "series": "Real Easy English",
+  "src": "BBC Learning English · Real Easy English · about 6 minutes",
+  "title": "Talking about teachers",
+  "intro": "Neil and Beth talk about teachers who inspired them and what makes a good teacher.",
+  "gist": [
+   {
+    "t": "mc",
+    "q": "What is the main topic?",
+    "o": [
+     "teachers who inspired them",
+     "their exams",
+     "learning languages"
+    ],
+    "a": 0
+   }
+  ],
+  "ex": [
+   {
+    "t": "mc",
+    "q": "Beth's favourite teacher taught…",
+    "o": [
+     "science",
+     "English",
+     "music"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "In his class, they sang…",
+    "o": [
+     "karaoke with new words",
+     "in a choir",
+     "the national anthem"
+    ],
+    "a": 0
+   },
+   {
+    "t": "tf",
+    "q": "Beth loved science before that teacher.",
+    "a": false
+   },
+   {
+    "t": "mc",
+    "q": "Neil's favourite teacher was a…",
+    "o": [
+     "university professor",
+     "primary school teacher",
+     "sports coach"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "Neil's teacher knew a lot and was also…",
+    "o": [
+     "charismatic",
+     "very strict",
+     "very young"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "Beth says it's important to ___ your teachers.",
+    "o": [
+     "respect",
+     "be scared of",
+     "ignore"
+    ],
+    "a": 0
+   }
+  ]
+ },
+ "ge-a2-12c": {
+  "type": "podcast",
+  "url": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/250131",
+  "mp3": "https://downloads.bbc.co.uk/learningenglish/realeasyenglish/RealEasyEnglish_wishes_download.mp3",
+  "series": "Real Easy English",
+  "src": "BBC Learning English · Real Easy English · about 6 minutes",
+  "title": "Talking about wishes",
+  "intro": "Neil and Georgie talk about their wishes, and what they would do if they won the lottery.",
+  "gist": [
+   {
+    "t": "mc",
+    "q": "What do Neil and Georgie talk about?",
+    "o": [
+     "wishes and what they would do with lots of money",
+     "their real jobs",
+     "the weather in winter"
+    ],
+    "a": 0
+   }
+  ],
+  "ex": [
+   {
+    "t": "mc",
+    "q": "Neil's biggest wish is for the people he loves to be…",
+    "o": [
+     "rich",
+     "happy and healthy",
+     "famous"
+    ],
+    "a": 1
+   },
+   {
+    "t": "mc",
+    "q": "If he won the lottery, Neil would have a…",
+    "o": [
+     "recording studio",
+     "swimming pool",
+     "football team"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "Georgie would spend a lot of the money on…",
+    "o": [
+     "travelling",
+     "clothes",
+     "cars"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "'Materialistic' people are very interested in…",
+    "o": [
+     "expensive things",
+     "nature",
+     "other people"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "To 'splash out' means to…",
+    "o": [
+     "spend a lot of money on something nice",
+     "go swimming",
+     "save money"
+    ],
+    "a": 0
+   },
+   {
+    "t": "tf",
+    "q": "Neil would love to go into space.",
+    "a": false
+   }
+  ]
+ },
+ "ge-b1-9c": {
+  "type": "video",
+  "yt": "juWYhMoDTN0",
+  "url": "https://www.youtube.com/watch?v=juWYhMoDTN0",
+  "src": "TED-Ed on YouTube · 7 minutes",
+  "title": "A glimpse of teenage life in ancient Rome",
+  "intro": "An animated video about one day in the life of a 17-year-old boy in Rome almost 2,000 years ago.",
+  "gist": [
+   {
+    "t": "mc",
+    "q": "What is the video about?",
+    "o": [
+     "a day in the life of a teenager in ancient Rome",
+     "how Rome was built",
+     "Roman wars in England"
+    ],
+    "a": 0
+   }
+  ],
+  "ex": [
+   {
+    "t": "mc",
+    "q": "How old is Lucius?",
+    "o": [
+     "15",
+     "17",
+     "25"
+    ],
+    "a": 1
+   },
+   {
+    "t": "mc",
+    "q": "In his neighbourhood, there were often…",
+    "o": [
+     "fires",
+     "floods",
+     "earthquakes"
+    ],
+    "a": 0
+   },
+   {
+    "t": "tf",
+    "q": "In ancient Rome, about half of all children died before they became adults.",
+    "a": true
+   },
+   {
+    "t": "mc",
+    "q": "Which languages can Lucius read and write?",
+    "o": [
+     "Latin and Greek",
+     "Latin and Arabic",
+     "only Latin"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "His father taught him to run, swim and…",
+    "o": [
+     "fight",
+     "cook",
+     "sing"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "Later in the day, the family goes to…",
+    "o": [
+     "the baths",
+     "the theatre",
+     "the beach"
+    ],
+    "a": 0
+   }
+  ]
+ },
+ "ge-b1-10c": {
+  "type": "video",
+  "yt": "w-YLJ-pHRhA",
+  "url": "https://www.youtube.com/watch?v=w-YLJ-pHRhA",
+  "src": "TED-Ed on YouTube · 5 minutes",
+  "title": "If superpowers were real: Invisibility",
+  "intro": "A short animated video: what would really happen if you could be invisible?",
+  "gist": [
+   {
+    "t": "mc",
+    "q": "What is the main message?",
+    "o": [
+     "Being invisible would cause a lot of problems.",
+     "Scientists can now make people invisible.",
+     "Invisibility is the best superpower."
+    ],
+    "a": 0
+   }
+  ],
+  "ex": [
+   {
+    "t": "mc",
+    "q": "To move around without being seen, you would have to…",
+    "o": [
+     "wear black clothes",
+     "be completely naked",
+     "stay at home"
+    ],
+    "a": 1
+   },
+   {
+    "t": "tf",
+    "q": "You could safely carry your keys and wallet.",
+    "a": false
+   },
+   {
+    "t": "mc",
+    "q": "What would people see if dust landed on you?",
+    "o": [
+     "nothing",
+     "a human-shaped blob of dust",
+     "a shadow"
+    ],
+    "a": 1
+   },
+   {
+    "t": "mc",
+    "q": "If you were invisible, you would not be able to…",
+    "o": [
+     "hear",
+     "see",
+     "speak"
+    ],
+    "a": 1
+   },
+   {
+    "t": "mc",
+    "q": "Why? Because light would go ___ your eyes.",
+    "o": [
+     "through or around",
+     "into",
+     "away from"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "Why would it be hard for a doctor to help you?",
+    "o": [
+     "The doctor couldn't see your injury.",
+     "Doctors don't treat invisible people.",
+     "You couldn't pay."
+    ],
+    "a": 0
+   }
+  ]
+ },
+ "ge-b1-11c": {
+  "type": "video",
+  "yt": "RaGUW1d0w8g",
+  "url": "https://www.youtube.com/watch?v=RaGUW1d0w8g",
+  "src": "TED-Ed on YouTube · 4 minutes",
+  "title": "An athlete uses physics to shatter world records",
+  "intro": "How did one high jumper change his sport by jumping backwards?",
+  "gist": [
+   {
+    "t": "mc",
+    "q": "What is the video about?",
+    "o": [
+     "a new way of doing the high jump and the science behind it",
+     "the history of the Olympics",
+     "how to train for athletics"
+    ],
+    "a": 0
+   }
+  ],
+  "ex": [
+   {
+    "t": "mc",
+    "q": "At what age did Dick Fosbury start the high jump?",
+    "o": [
+     "10",
+     "16",
+     "21"
+    ],
+    "a": 1
+   },
+   {
+    "t": "mc",
+    "q": "Fosbury jumped with his ___ towards the bar.",
+    "o": [
+     "face",
+     "back",
+     "side"
+    ],
+    "a": 1
+   },
+   {
+    "t": "mc",
+    "q": "Where were the 1968 Olympics?",
+    "o": [
+     "Mexico",
+     "Tokyo",
+     "Rome"
+    ],
+    "a": 0
+   },
+   {
+    "t": "gap",
+    "q": "Fosbury won gold with a jump of ___ metres.",
+    "a": [
+     "2.24",
+     "2,24"
+    ]
+   },
+   {
+    "t": "tf",
+    "q": "Your centre of mass can be outside your body.",
+    "a": true
+   },
+   {
+    "t": "tf",
+    "q": "By the next Olympics, almost nobody used the Fosbury Flop.",
+    "a": false
+   }
+  ]
+ },
+ "ge-b1-12c": {
+  "type": "podcast",
+  "url": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/260605",
+  "mp3": "https://downloads.bbc.co.uk/learningenglish/realeasyenglish/260605_REE_old_friends_download.mp3",
+  "series": "Real Easy English",
+  "src": "BBC Learning English · Real Easy English · about 6 minutes",
+  "title": "Talking about old friends",
+  "intro": "Phil and Becca talk about friends they have known for a long time, and how they stay in touch.",
+  "gist": [
+   {
+    "t": "mc",
+    "q": "What is the main topic?",
+    "o": [
+     "staying in touch with old friends",
+     "making new friends at work",
+     "arguments between friends"
+    ],
+    "a": 0
+   }
+  ],
+  "ex": [
+   {
+    "t": "mc",
+    "q": "This weekend Becca is meeting friends from…",
+    "o": [
+     "school",
+     "university",
+     "work"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "Why doesn't Phil see his old friends very often?",
+    "o": [
+     "He isn't good at staying in touch.",
+     "He doesn't like them.",
+     "He lives abroad."
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "How do Becca and her friends keep in touch?",
+    "o": [
+     "group chats and social media",
+     "letters",
+     "phone calls only"
+    ],
+    "a": 0
+   },
+   {
+    "t": "tf",
+    "q": "Becca's friends plan their meetings months in advance.",
+    "a": true
+   },
+   {
+    "t": "mc",
+    "q": "How often does Phil see old friends?",
+    "o": [
+     "every week",
+     "a couple of times a year",
+     "never"
+    ],
+    "a": 1
+   },
+   {
+    "t": "mc",
+    "q": "Phil says he lost touch with some friends because…",
+    "o": [
+     "they just didn't see each other for a long time",
+     "they had an argument",
+     "they moved to another country"
+    ],
+    "a": 0
+   }
+  ]
+ },
+ "ge-b2-1c": {
+  "type": "video",
+  "yt": "wr6fQ4KpbRM",
+  "url": "https://www.youtube.com/watch?v=wr6fQ4KpbRM",
+  "title": "Why is it so hard to break a bad habit?",
+  "src": "TED-Ed on YouTube · 5 minutes",
+  "intro": "A short animated video about how habits form in the brain, and what really helps to change them.",
+  "gist": [
+   {
+    "t": "mc",
+    "q": "What is the main message of the video?",
+    "o": [
+     "Only strong willpower can break a bad habit.",
+     "Habits are loops of cue, behaviour and reward, so changing your surroundings and routine works better than good intentions.",
+     "Most habits are harmful, so we should try to remove all of them."
+    ],
+    "a": 1
+   }
+  ],
+  "ex": [
+   {
+    "t": "mc",
+    "q": "How do scientists define a habit?",
+    "o": [
+     "A behaviour done regularly and triggered without thinking by a place, time or feeling",
+     "Anything you do every day on purpose",
+     "A behaviour you learned as a child"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "Which brain chemical links the behaviour with the reward?",
+    "o": [
+     "adrenaline",
+     "dopamine",
+     "melatonin"
+    ],
+    "a": 1
+   },
+   {
+    "t": "tf",
+    "q": "One study found that people spend more than 40% of their day on repeated behaviours.",
+    "a": true
+   },
+   {
+    "t": "tf",
+    "q": "The video says that good intentions alone usually lead to lasting change.",
+    "a": false
+   },
+   {
+    "t": "mc",
+    "q": "In the 2005 study, when did students’ habits change most?",
+    "o": [
+     "after they moved to a new university",
+     "during exam periods",
+     "in the summer holidays"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "What can a nail-biter keep on the desk, according to habit reversal training?",
+    "o": [
+     "a pair of gloves",
+     "a fidget toy",
+     "a bowl of salt"
+    ],
+    "a": 1
+   },
+   {
+    "t": "gap",
+    "q": "Breaking a habit takes time, so be ___ with yourself.",
+    "a": [
+     "patient",
+     "kind"
+    ]
+   }
+  ]
+ },
+ "ge-b2-2c": {
+  "type": "video",
+  "yt": "xg5y6Ao7VE4",
+  "url": "https://www.youtube.com/watch?v=xg5y6Ao7VE4",
+  "src": "TED-Ed on YouTube · 5 minutes",
+  "title": "How do you know what's true?",
+  "intro": "Why do people who see the same event tell such different stories about it? This video explains the 'Rashomon effect'.",
+  "gist": [
+   {
+    "t": "mc",
+    "q": "What is the main idea?",
+    "o": [
+     "People can give different but believable accounts of the same event.",
+     "Eyewitnesses always tell the truth.",
+     "Japanese films are about crime."
+    ],
+    "a": 0
+   }
+  ],
+  "ex": [
+   {
+    "t": "mc",
+    "q": "The story 'In a Grove' is about…",
+    "o": [
+     "a dead samurai and different witnesses",
+     "a lost child",
+     "a famous film director"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "Who made the film 'Rashomon' in 1950?",
+    "o": [
+     "Akira Kurosawa",
+     "Ryūnosuke Akutagawa",
+     "a group of scientists"
+    ],
+    "a": 0
+   },
+   {
+    "t": "tf",
+    "q": "The film tells the audience clearly who the killer is.",
+    "a": false
+   },
+   {
+    "t": "mc",
+    "q": "'Egocentric bias' makes us remember our own actions…",
+    "o": [
+     "more positively",
+     "more negatively",
+     "exactly as they happened"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "Two anthropologists visited the same Mexican village and…",
+    "o": [
+     "described the people very differently",
+     "agreed about everything",
+     "never published their work"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "After the 2015 summit, news reports…",
+    "o": [
+     "varied enormously",
+     "were all positive",
+     "were all negative"
+    ],
+    "a": 0
+   },
+   {
+    "t": "tf",
+    "q": "Remembering an event can change the memory.",
+    "a": true
+   }
+  ]
+ },
+ "ge-b2-3c": {
+  "type": "video",
+  "yt": "lN7Fmt1i5TI",
+  "url": "https://www.youtube.com/watch?v=lN7Fmt1i5TI",
+  "src": "TED-Ed on YouTube · 5 minutes",
+  "title": "Do personality tests work?",
+  "intro": "Millions of people and companies use personality tests to choose jobs and staff. But can a test really tell you who you are?",
+  "gist": [
+   {
+    "t": "mc",
+    "q": "What is the main message?",
+    "o": [
+     "Personality tests don't reveal the truth about who we are.",
+     "The Myers-Briggs test is the most scientific test.",
+     "Everyone has one of 16 fixed personalities."
+    ],
+    "a": 0
+   }
+  ],
+  "ex": [
+   {
+    "t": "gap",
+    "q": "The Myers-Briggs test was developed in ___.",
+    "a": [
+     "1942"
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Who created it?",
+    "o": [
+     "a mother and her daughter",
+     "a team of doctors",
+     "Carl Jung"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "Why are self-reported tests a problem?",
+    "o": [
+     "People try to give the 'right' answer.",
+     "They are too expensive.",
+     "They take too long."
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "How many people get a different type when they take the test again five weeks later?",
+    "o": [
+     "almost half",
+     "very few",
+     "everyone"
+    ],
+    "a": 0
+   },
+   {
+    "t": "tf",
+    "q": "The meaning of 'introvert' has stayed the same since Jung.",
+    "a": false
+   },
+   {
+    "t": "mc",
+    "q": "Research suggests our personality…",
+    "o": [
+     "can change, for example at school or when we start work",
+     "never changes",
+     "is decided by our job"
+    ],
+    "a": 0
+   }
+  ]
+ },
+ "ge-b2-4c": {
+  "type": "video",
+  "yt": "yg16u_bzjPE",
+  "url": "https://www.youtube.com/watch?v=yg16u_bzjPE",
+  "src": "TED-Ed on YouTube · 5 minutes",
+  "title": "Would you sacrifice one person to save five?",
+  "intro": "The famous 'trolley problem': what would you do when there are no good choices?",
+  "gist": [
+   {
+    "t": "mc",
+    "q": "What does the trolley problem show?",
+    "o": [
+     "Our moral choices depend on more than logic.",
+     "Most people make no decision.",
+     "Trains are dangerous."
+    ],
+    "a": 0
+   }
+  ],
+  "ex": [
+   {
+    "t": "mc",
+    "q": "Who created the dilemma in 1967?",
+    "o": [
+     "the philosopher Philippa Foot",
+     "a train driver",
+     "a psychologist in Japan"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "How many people say it's OK to pull the switch?",
+    "o": [
+     "about 10%",
+     "about 50%",
+     "about 90%"
+    ],
+    "a": 2
+   },
+   {
+    "t": "mc",
+    "q": "How many say it's OK to push the large man off the bridge?",
+    "o": [
+     "about 10%",
+     "about 50%",
+     "about 90%"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "Utilitarianism says the right choice is the one that…",
+    "o": [
+     "helps the greatest number of people",
+     "follows the law",
+     "feels right"
+    ],
+    "a": 0
+   },
+   {
+    "t": "tf",
+    "q": "People who watch a comedy clip first are more likely to push the man.",
+    "a": true
+   },
+   {
+    "t": "mc",
+    "q": "Why does this matter today?",
+    "o": [
+     "Driverless cars and drones may have to make similar choices.",
+     "Trains are more common now.",
+     "Philosophers need jobs."
+    ],
+    "a": 0
+   }
+  ]
+ },
+ "ge-b2-5c": {
+  "type": "video",
+  "yt": "WiTgn5QH_HU",
+  "url": "https://www.youtube.com/watch?v=WiTgn5QH_HU",
+  "src": "TED-Ed on YouTube · 4 minutes",
+  "title": "Why do we feel nostalgia?",
+  "intro": "Nostalgia was once seen as an illness. Today we know it can be good for us. This video explains why.",
+  "gist": [
+   {
+    "t": "mc",
+    "q": "What is the main idea?",
+    "o": [
+     "Nostalgia was once seen as a disease, but it can actually help us.",
+     "Nostalgia is a dangerous mental illness.",
+     "Only Swiss people feel nostalgia."
+    ],
+    "a": 0
+   }
+  ],
+  "ex": [
+   {
+    "t": "mc",
+    "q": "Johannes Hofer first noticed nostalgia in…",
+    "o": [
+     "Swiss soldiers serving abroad",
+     "French writers",
+     "sailors"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "The word comes from Greek words for…",
+    "o": [
+     "homecoming and pain",
+     "memory and joy",
+     "old and new"
+    ],
+    "a": 0
+   },
+   {
+    "t": "tf",
+    "q": "Some doctors thought cowbells caused nostalgia.",
+    "a": true
+   },
+   {
+    "t": "mc",
+    "q": "What brought back Marcel Proust's childhood memories?",
+    "o": [
+     "the taste of a cake",
+     "a song",
+     "a photograph"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "Studies show that nostalgia can increase…",
+    "o": [
+     "self-esteem and feeling connected to others",
+     "stress",
+     "loneliness"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "Who uses nostalgia today as a powerful technique?",
+    "o": [
+     "advertisers",
+     "doctors",
+     "teachers"
+    ],
+    "a": 0
+   }
+  ]
+ },
+ "ge-b2-6c": {
+  "type": "video",
+  "yt": "B9XYtPqWLB4",
+  "url": "https://www.youtube.com/watch?v=B9XYtPqWLB4",
+  "src": "TED-Ed on YouTube · 4 minutes",
+  "title": "Frida Kahlo: The woman behind the legend",
+  "intro": "The life and art of the Mexican painter Frida Kahlo, and the stories behind her famous self-portraits.",
+  "gist": [
+   {
+    "t": "mc",
+    "q": "What is the video mainly about?",
+    "o": [
+     "how Kahlo's life shaped her art",
+     "the history of Mexican cinema",
+     "how to paint a self-portrait"
+    ],
+    "a": 0
+   }
+  ],
+  "ex": [
+   {
+    "t": "gap",
+    "q": "Kahlo had a terrible bus accident in ___.",
+    "a": [
+     "1925"
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "How did she paint while she was recovering?",
+    "o": [
+     "with a special easel attached to her bed",
+     "in a hospital art class",
+     "with her left hand"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "What first made her famous?",
+    "o": [
+     "her self-portraits",
+     "her landscapes",
+     "her sculptures"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "Who was her partner?",
+    "o": [
+     "the painter Diego Rivera",
+     "a Surrealist poet",
+     "a doctor"
+    ],
+    "a": 0
+   },
+   {
+    "t": "tf",
+    "q": "Kahlo and Rivera divorced and then married again.",
+    "a": true
+   },
+   {
+    "t": "mc",
+    "q": "Unlike the Surrealists, Kahlo used dreamlike images to show…",
+    "o": [
+     "her body and life experiences",
+     "the unconscious mind",
+     "politics only"
+    ],
+    "a": 0
+   },
+   {
+    "t": "gap",
+    "q": "She died in 1954 at the age of ___.",
+    "a": [
+     "47",
+     "forty-seven"
+    ]
+   }
+  ]
+ },
+ "ge-b2-7c": {
+  "type": "video",
+  "yt": "z03FQGlGgo0",
+  "url": "https://www.youtube.com/watch?v=z03FQGlGgo0",
+  "src": "TED-Ed on YouTube · 5 minutes",
+  "title": "The power of the placebo effect",
+  "intro": "Why can a fake pill make people feel better? A short video about the strange 'placebo effect'.",
+  "gist": [
+   {
+    "t": "mc",
+    "q": "What is the main idea?",
+    "o": [
+     "Fake treatments can sometimes make people feel better.",
+     "All painkillers are fake.",
+     "Doctors should always use placebos."
+    ],
+    "a": 0
+   }
+  ],
+  "ex": [
+   {
+    "t": "mc",
+    "q": "What was 'Trivaricaine'?",
+    "o": [
+     "a fake painkiller",
+     "a new real drug",
+     "a type of sugar"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "'Placebo' means ___ in Latin.",
+    "o": [
+     "I shall please",
+     "I shall heal",
+     "fake medicine"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "By the 1950s, placebos were used to…",
+    "o": [
+     "test new drugs in trials",
+     "cure serious diseases",
+     "replace surgery"
+    ],
+    "a": 0
+   },
+   {
+    "t": "tf",
+    "q": "Today it is more common to compare a new drug with an existing drug.",
+    "a": true
+   },
+   {
+    "t": "mc",
+    "q": "Placebos can cause measurable changes in…",
+    "o": [
+     "blood pressure and heart rate",
+     "height",
+     "eyesight"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "What is one danger of placebos?",
+    "o": [
+     "People may miss treatments that really work.",
+     "They are very expensive.",
+     "They are always addictive."
+    ],
+    "a": 0
+   }
+  ]
+ },
+ "ge-b2-8c": {
+  "type": "video",
+  "yt": "Ts3LIirgDbU",
+  "url": "https://www.youtube.com/watch?v=Ts3LIirgDbU",
+  "src": "TED-Ed on YouTube · 5 minutes",
+  "title": "The dangerous race for the South Pole",
+  "intro": "In 1911, two teams raced to be the first to reach the South Pole. Only one team came home.",
+  "gist": [
+   {
+    "t": "mc",
+    "q": "What is the story about?",
+    "o": [
+     "the race between Amundsen and Scott to reach the South Pole",
+     "the first trip to the North Pole",
+     "a modern scientific base in Antarctica"
+    ],
+    "a": 0
+   }
+  ],
+  "ex": [
+   {
+    "t": "mc",
+    "q": "Where did Amundsen first plan to go?",
+    "o": [
+     "the North Pole",
+     "Australia",
+     "Greenland"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "Why did he change his plan?",
+    "o": [
+     "Two Americans said they had already reached the North Pole.",
+     "His ship was broken.",
+     "The Norwegian king told him to."
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "Amundsen took a small team and more than a hundred…",
+    "o": [
+     "dogs",
+     "ponies",
+     "motor sledges"
+    ],
+    "a": 0
+   },
+   {
+    "t": "tf",
+    "q": "Scott's ponies and motor sledges worked well in the snow.",
+    "a": false
+   },
+   {
+    "t": "gap",
+    "q": "Amundsen's team reached the Pole on December ___.",
+    "a": [
+     "14",
+     "14th",
+     "fourteenth"
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "What did Amundsen leave at the Pole for Scott?",
+    "o": [
+     "a letter",
+     "food",
+     "a map"
+    ],
+    "a": 0
+   }
+  ]
+ },
+ "ge-b2-9c": {
+  "type": "video",
+  "yt": "II5h6uJPvvs",
+  "url": "https://www.youtube.com/watch?v=II5h6uJPvvs",
+  "src": "TED-Ed on YouTube · 5 minutes",
+  "title": "How to get motivated even when you don't feel like it",
+  "intro": "Where does motivation come from, and how can you keep going when it disappears?",
+  "gist": [
+   {
+    "t": "mc",
+    "q": "What is the main message?",
+    "o": [
+     "Enjoying the activity itself keeps us going longer than rewards do.",
+     "Money is the best motivator.",
+     "Motivation can't be changed."
+    ],
+    "a": 0
+   }
+  ],
+  "ex": [
+   {
+    "t": "mc",
+    "q": "Intrinsic motivation is when you do something because…",
+    "o": [
+     "you enjoy it or find it meaningful",
+     "you get paid",
+     "your boss tells you to"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "Going to the dentist is an example of ___ motivation.",
+    "o": [
+     "intrinsic",
+     "extrinsic",
+     "no"
+    ],
+    "a": 1
+   },
+   {
+    "t": "tf",
+    "q": "The 2017 study found that people focused on results kept their resolutions best.",
+    "a": false
+   },
+   {
+    "t": "mc",
+    "q": "You are more likely to keep exercising if you…",
+    "o": [
+     "choose classes you enjoy",
+     "only think about your muscles",
+     "exercise alone"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "Military cadets with both kinds of motivation were…",
+    "o": [
+     "less motivated overall",
+     "the most successful",
+     "the same as the others"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "Extrinsic rewards help most when a task is…",
+    "o": [
+     "boring",
+     "already fun",
+     "very short"
+    ],
+    "a": 0
+   }
+  ]
+ },
+ "ge-b2-10c": {
+  "type": "video",
+  "yt": "BIP0lYrdirI",
+  "url": "https://www.youtube.com/watch?v=BIP0lYrdirI",
+  "src": "TED-Ed on YouTube · 4 minutes",
+  "title": "Rosalind Franklin: DNA's unsung hero",
+  "intro": "The true story of the scientist whose work made the discovery of the structure of DNA possible.",
+  "gist": [
+   {
+    "t": "mc",
+    "q": "What is the main message?",
+    "o": [
+     "Franklin's contribution to the discovery of DNA was much bigger than people thought.",
+     "Watson and Crick did all the work alone.",
+     "Franklin won the Nobel Prize."
+    ],
+    "a": 0
+   }
+  ],
+  "ex": [
+   {
+    "t": "gap",
+    "q": "Franklin was born in London in ___.",
+    "a": [
+     "1920"
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Her research on coal helped to make better…",
+    "o": [
+     "gas masks",
+     "batteries",
+     "medicines"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "What was 'Photo 51'?",
+    "o": [
+     "the most famous x-ray image of DNA",
+     "a photo of Franklin",
+     "a picture of a virus"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "How did Watson and Crick see the photo?",
+    "o": [
+     "Maurice Wilkins showed it to them without her knowing.",
+     "Franklin sent it to them.",
+     "They found it in a journal."
+    ],
+    "a": 0
+   },
+   {
+    "t": "tf",
+    "q": "The journal published Franklin's paper first.",
+    "a": false
+   },
+   {
+    "t": "tf",
+    "q": "Franklin knew before she died that Watson and Crick had seen her photo.",
+    "a": false
+   },
+   {
+    "t": "gap",
+    "q": "Watson, Crick and Wilkins won the Nobel Prize in ___.",
+    "a": [
+     "1962"
+    ]
+   }
+  ]
+ },
+ "ge-b2-11c": {
+  "type": "video",
+  "yt": "58jHhNzUHm4",
+  "url": "https://www.youtube.com/watch?v=58jHhNzUHm4",
+  "src": "TED-Ed on YouTube · 5 minutes",
+  "title": "How can you change someone's mind?",
+  "intro": "Why do arguments sometimes change people's minds, and sometimes make them believe the opposite even more?",
+  "gist": [
+   {
+    "t": "mc",
+    "q": "According to the video, a convincing argument depends on…",
+    "o": [
+     "what the audience believes, who they trust and what they value",
+     "speaking loudly and confidently",
+     "having more facts than the other person"
+    ],
+    "a": 0
+   }
+  ],
+  "ex": [
+   {
+    "t": "mc",
+    "q": "In the dinner party puzzle, most people's first answer is…",
+    "o": [
+     "wrong",
+     "right",
+     "impossible to check"
+    ],
+    "a": 0
+   },
+   {
+    "t": "tf",
+    "q": "When they heard the explanation, most people changed their minds.",
+    "a": true
+   },
+   {
+    "t": "mc",
+    "q": "In the 2005 study, some people who read that no weapons were found…",
+    "o": [
+     "became even more sure of their original view",
+     "changed their minds at once",
+     "stopped reading the news"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "Gödel's proof was accepted because it…",
+    "o": [
+     "used ideas everyone in the field already agreed on",
+     "came from a famous professor",
+     "was very short"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "In the climate study, what made people accept the facts?",
+    "o": [
+     "data from a trusted official source",
+     "a funny video",
+     "pressure from friends"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "Liberals were more convinced by arguments about…",
+    "o": [
+     "fairness",
+     "loyalty",
+     "money"
+    ],
+    "a": 0
+   }
+  ]
+ },
+ "ge-b2-12c": {
+  "type": "video",
+  "yt": "CNbnLgetqHs",
+  "url": "https://www.youtube.com/watch?v=CNbnLgetqHs",
+  "src": "TED-Ed on YouTube · 5 minutes",
+  "title": "The accident that changed the world",
+  "intro": "In 1928, a forgotten dish in a London lab led to one of the most important discoveries in medicine.",
+  "gist": [
+   {
+    "t": "mc",
+    "q": "What is the story about?",
+    "o": [
+     "the accidental discovery of penicillin",
+     "a famous car accident",
+     "an explosion in a laboratory"
+    ],
+    "a": 0
+   }
+  ],
+  "ex": [
+   {
+    "t": "mc",
+    "q": "Where was Fleming when the mould grew?",
+    "o": [
+     "on holiday",
+     "at a conference",
+     "in hospital"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "What did Fleming notice around the mould?",
+    "o": [
+     "There were no bacteria.",
+     "There were more bacteria.",
+     "The dish had changed colour."
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "Penicillin kills bacteria by damaging their…",
+    "o": [
+     "cell walls",
+     "food",
+     "DNA"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "When was penicillin developed for wide use?",
+    "o": [
+     "during World War II",
+     "right after 1928",
+     "in the 1990s"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "Why shouldn't doctors give too much penicillin?",
+    "o": [
+     "Bacteria become resistant to it.",
+     "It is very expensive.",
+     "It harms our own cells."
+    ],
+    "a": 0
+   },
+   {
+    "t": "tf",
+    "q": "Most people who think they are allergic to penicillin are not.",
+    "a": true
+   }
+  ]
+ },
+ "ge-c1-1c": {
+  "type": "video",
+  "yt": "G3hXvByzLHs",
+  "url": "https://www.youtube.com/watch?v=G3hXvByzLHs",
+  "src": "TED-Ed on YouTube · 6 minutes",
+  "title": "6 ways to be more persuasive",
+  "intro": "How do great speakers change the way an audience sees something? Tools for persuading people, step by step.",
+  "gist": [
+   {
+    "t": "mc",
+    "q": "According to the video, persuasion is different from explanation because it…",
+    "o": [
+     "has to take apart part of the audience's existing view and rebuild it",
+     "only uses facts",
+     "is only for politicians"
+    ],
+    "a": 0
+   }
+  ],
+  "ex": [
+   {
+    "t": "mc",
+    "q": "Barry Schwartz argues that too much choice…",
+    "o": [
+     "can make people unhappy",
+     "makes shopping faster",
+     "is always positive"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "Elizabeth Gilbert wanted people to think of genius as something…",
+    "o": [
+     "that comes to people from time to time",
+     "you are born with",
+     "only artists have"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "An 'intuition pump' is language that…",
+    "o": [
+     "makes a new idea seem more believable",
+     "makes the audience laugh",
+     "summarises the talk"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "A 'detective story' talk works by…",
+    "o": [
+     "ruling out possible solutions until one is left",
+     "telling a crime story",
+     "asking the audience questions"
+    ],
+    "a": 0
+   },
+   {
+    "t": "tf",
+    "q": "Woldhek argued that three Leonardo drawings were self-portraits.",
+    "a": true
+   },
+   {
+    "t": "mc",
+    "q": "Which is NOT one of the extra tools suggested?",
+    "o": [
+     "humour early on",
+     "an anecdote",
+     "speaking as fast as possible"
+    ],
+    "a": 2
+   },
+   {
+    "t": "tf",
+    "q": "Well-reasoned talks are always the most popular.",
+    "a": false
+   }
+  ]
+ },
+ "ge-c1-2c": {
+  "type": "video",
+  "yt": "RzkD_rTEBYs",
+  "url": "https://www.youtube.com/watch?v=RzkD_rTEBYs",
+  "src": "TED-Ed on YouTube · 6 minutes",
+  "title": "How will AI change the world?",
+  "intro": "AI expert Stuart Russell explains why giving machines a fixed goal is dangerous, and what AI could mean for jobs.",
+  "gist": [
+   {
+    "t": "mc",
+    "q": "What is Russell's main concern about the way AI is built today?",
+    "o": [
+     "Systems are given a fixed objective and pursue it without regard for anything else.",
+     "Computers are not fast enough.",
+     "AI is too expensive for most companies."
+    ],
+    "a": 0
+   }
+  ],
+  "ex": [
+   {
+    "t": "mc",
+    "q": "The coffee example shows that humans, unlike AI…",
+    "o": [
+     "take other things we care about into account",
+     "always follow orders exactly",
+     "work faster"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "What could happen if an AI fixed ocean acidification in the most efficient way?",
+    "o": [
+     "It might use up a quarter of the oxygen in the atmosphere.",
+     "It might freeze the oceans.",
+     "It might stop working."
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "According to Russell, control over AI comes from the machine's…",
+    "o": [
+     "uncertainty about the true objective",
+     "speed",
+     "memory"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "Which ancient thinker imagined machines replacing workers?",
+    "o": [
+     "Aristotle",
+     "Plato",
+     "Socrates"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "Who coined the term 'technological unemployment' in 1930?",
+    "o": [
+     "Keynes",
+     "Marx",
+     "Darwin"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "In half-automated warehouses, what do humans still do?",
+    "o": [
+     "pick objects off the shelves",
+     "drive the robots",
+     "build the shelves"
+    ],
+    "a": 0
+   }
+  ]
+ },
+ "ge-c1-3c": {
+  "type": "video",
+  "yt": "awhOrqGb-TU",
+  "url": "https://www.youtube.com/watch?v=awhOrqGb-TU",
+  "src": "TED-Ed on YouTube · 5 minutes",
+  "title": "How to make your stress work for you",
+  "intro": "What happens in your body when you feel stressed, why a little stress can help, and how to manage too much of it.",
+  "gist": [
+   {
+    "t": "mc",
+    "q": "What is the main message?",
+    "o": [
+     "Short bursts of stress can help, but long-term stress is harmful and can be managed.",
+     "All stress is bad for you.",
+     "Stress only affects teenagers."
+    ],
+    "a": 0
+   }
+  ],
+  "ex": [
+   {
+    "t": "mc",
+    "q": "The 'fight or flight' response originally evolved to help us…",
+    "o": [
+     "escape life-threatening danger",
+     "digest food",
+     "sleep better"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "Which two stress hormones are named?",
+    "o": [
+     "adrenaline and cortisol",
+     "insulin and melatonin",
+     "oxytocin and serotonin"
+    ],
+    "a": 0
+   },
+   {
+    "t": "tf",
+    "q": "A mild stressor before a memory task can improve performance.",
+    "a": true
+   },
+   {
+    "t": "mc",
+    "q": "After a single stressful event, stress hormones are normally released for about…",
+    "o": [
+     "15 to 30 minutes",
+     "2 to 3 hours",
+     "a whole day"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "Long-term stress can lead to…",
+    "o": [
+     "sleeplessness, brain fog and heart disease",
+     "better memory",
+     "more energy"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "Spending time with others may reduce stress because of the hormone…",
+    "o": [
+     "oxytocin",
+     "cortisol",
+     "adrenaline"
+    ],
+    "a": 0
+   }
+  ]
+ },
+ "ge-c1-4c": {
+  "type": "video",
+  "yt": "4UJTtk_2ly0",
+  "url": "https://www.youtube.com/watch?v=4UJTtk_2ly0",
+  "src": "TED-Ed on YouTube · 5 minutes",
+  "title": "What Earth in 2125 could look like",
+  "intro": "An optimistic vision of three cities a hundred years from now, built with tools we already have.",
+  "gist": [
+   {
+    "t": "mc",
+    "q": "What is the main idea?",
+    "o": [
+     "A sustainable, positive future is achievable with today's tools.",
+     "Cities will disappear by 2125.",
+     "Technology will destroy nature."
+    ],
+    "a": 0
+   }
+  ],
+  "ex": [
+   {
+    "t": "mc",
+    "q": "The visions are inspired by 'solarpunk', a movement that imagines…",
+    "o": [
+     "humans, nature and technology living in harmony",
+     "cities run only by robots",
+     "life on other planets"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "In future Los Angeles, people pay for public transport by…",
+    "o": [
+     "contributing skills such as gardening or entertainment",
+     "paying with phones",
+     "working for the city"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "In LA, old parking spaces have been turned into…",
+    "o": [
+     "water-efficient farms",
+     "parks for dogs",
+     "new car parks"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "How did Lagos protect itself from flooding?",
+    "o": [
+     "by restoring the wetlands",
+     "by building a huge wall",
+     "by moving the city"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "In São Paulo, what cleans the toxic soil?",
+    "o": [
+     "mushrooms",
+     "bees",
+     "bacteria from the sea"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "Which real city has urban farms on skyscrapers and in old prisons?",
+    "o": [
+     "Singapore",
+     "Prague",
+     "Vancouver"
+    ],
+    "a": 0
+   }
+  ]
+ },
+ "ge-c1-5c": {
+  "type": "video",
+  "yt": "rEnf_CFoyv0",
+  "url": "https://www.youtube.com/watch?v=rEnf_CFoyv0",
+  "src": "TED-Ed on YouTube · 7 minutes",
+  "title": "Is inequality inevitable?",
+  "intro": "Every society in history has had economic inequality. But how much of it is a choice?",
+  "gist": [
+   {
+    "t": "mc",
+    "q": "What is the main argument?",
+    "o": [
+     "A large part of economic inequality depends on choices governments make.",
+     "Inequality is impossible to change.",
+     "Communism is the only way to reduce inequality."
+    ],
+    "a": 0
+   }
+  ],
+  "ex": [
+   {
+    "t": "mc",
+    "q": "In South Africa, the richest 0.1% own almost…",
+    "o": [
+     "30% of the country's wealth",
+     "5% of the wealth",
+     "90% of the wealth"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "A Gini index of 0 means…",
+    "o": [
+     "perfect equality",
+     "perfect inequality",
+     "no data"
+    ],
+    "a": 0
+   },
+   {
+    "t": "gap",
+    "q": "Typical after-tax Gini indexes in developed countries are around ___.",
+    "a": [
+     "0.3",
+     "0,3"
+    ]
+   },
+   {
+    "t": "tf",
+    "q": "The Gini index shows how inequality differs between genders and races.",
+    "a": false
+   },
+   {
+    "t": "mc",
+    "q": "After China became more capitalist, its Gini index…",
+    "o": [
+     "rose sharply",
+     "fell",
+     "stayed the same"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "How do countries like France reduce inequality?",
+    "o": [
+     "progressive taxes",
+     "lower wages",
+     "closing businesses"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "After tax, inequality in France is roughly ___ lower than in the US.",
+    "o": [
+     "20%",
+     "50%",
+     "5%"
+    ],
+    "a": 0
+   }
+  ]
+ },
+ "ge-c1-6c": {
+  "type": "video",
+  "yt": "fNV7CsKI5m8",
+  "url": "https://www.youtube.com/watch?v=fNV7CsKI5m8",
+  "src": "TED-Ed on YouTube · 4 minutes",
+  "title": "One of the most difficult words to translate...",
+  "intro": "Why is one of the shortest words in English one of the hardest to translate?",
+  "gist": [
+   {
+    "t": "mc",
+    "q": "Which word is the video about?",
+    "o": [
+     "you",
+     "know",
+     "pep rally"
+    ],
+    "a": 0
+   }
+  ],
+  "ex": [
+   {
+    "t": "mc",
+    "q": "The 'T–V distinction' is about…",
+    "o": [
+     "formal and informal ways of saying 'you'",
+     "past and present tenses",
+     "plural nouns"
+    ],
+    "a": 0
+   },
+   {
+    "t": "tf",
+    "q": "In old English, 'thou' was the polite, formal form.",
+    "a": false
+   },
+   {
+    "t": "mc",
+    "q": "In Hausa, the form of 'you' depends on the listener's…",
+    "o": [
+     "gender",
+     "age",
+     "job"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "Slovenian has a special form for addressing…",
+    "o": [
+     "exactly two people",
+     "children",
+     "the king"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "How many forms of 'you' are listed for Spanish?",
+    "o": [
+     "three",
+     "five",
+     "seven"
+    ],
+    "a": 1
+   },
+   {
+    "t": "mc",
+    "q": "Why might Korean or Thai speakers leave out 'you'?",
+    "o": [
+     "to avoid using the wrong form and seeming rude",
+     "because there is no word for it",
+     "to speak faster"
+    ],
+    "a": 0
+   }
+  ]
+ },
+ "ge-c1-7c": {
+  "type": "video",
+  "yt": "p7EsMIxcN5s",
+  "url": "https://www.youtube.com/watch?v=p7EsMIxcN5s",
+  "src": "TED-Ed on YouTube · 5 minutes",
+  "title": "How good are you at calculating risk?",
+  "intro": "News headlines love big percentages. This video explains the difference between relative and absolute risk.",
+  "gist": [
+   {
+    "t": "mc",
+    "q": "What is the main point?",
+    "o": [
+     "Relative risk figures can make changes sound much bigger than they really are.",
+     "All medicines are dangerous.",
+     "Shark attacks are increasing fast."
+    ],
+    "a": 0
+   }
+  ],
+  "ex": [
+   {
+    "t": "mc",
+    "q": "'A drug reduces heart attacks by 40%' is an example of…",
+    "o": [
+     "relative risk",
+     "absolute risk",
+     "a rate"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "In the mammography review, deaths fell from…",
+    "o": [
+     "5 in 1,000 to 4 in 1,000",
+     "50 to 40 in 100",
+     "10 to 6 in 1,000"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "That is a relative risk reduction of 20%, but an absolute reduction of about…",
+    "o": [
+     "0.1%",
+     "10%",
+     "20%"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "In the drug example, absolute risk fell from 1% to…",
+    "o": [
+     "0.6%",
+     "0.4%",
+     "0.1%"
+    ],
+    "a": 0
+   },
+   {
+    "t": "tf",
+    "q": "A drug that prevents four heart attacks could cause five new cases of cancer.",
+    "a": true
+   },
+   {
+    "t": "mc",
+    "q": "Someone with a family history of heart disease might…",
+    "o": [
+     "accept a small reduction in risk more readily",
+     "never take medication",
+     "ignore the risk"
+    ],
+    "a": 0
+   }
+  ]
+ },
+ "ge-c1-8c": {
+  "type": "video",
+  "yt": "Iu4OdhjnN4I",
+  "url": "https://www.youtube.com/watch?v=Iu4OdhjnN4I",
+  "src": "TED-Ed on YouTube · 5 minutes",
+  "title": "Can you outsmart a troll (by thinking like one)?",
+  "intro": "A puzzle-style video: to protect a town from false information before an election, you first have to think like the people who spread it.",
+  "gist": [
+   {
+    "t": "mc",
+    "q": "What is the main idea?",
+    "o": [
+     "Understanding how disinformation is made helps protect people against it.",
+     "Social media should be banned before elections.",
+     "Young people never vote."
+    ],
+    "a": 0
+   }
+  ],
+  "ex": [
+   {
+    "t": "mc",
+    "q": "In the 2019 study, people who played a game as a disinformation producer later…",
+    "o": [
+     "trusted disinformation much less",
+     "believed it more",
+     "stopped using social media"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "'Confirmation bias' means people tend to believe information that…",
+    "o": [
+     "supports what they already think",
+     "comes from experts",
+     "is the newest"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "Instead of changing young voters' minds, Quo would probably try to…",
+    "o": [
+     "stop them from voting",
+     "pay them",
+     "ignore them"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "Which false voting information is suggested?",
+    "o": [
+     "that you can vote by text or app, or on the wrong day",
+     "that voting is cancelled",
+     "that only adults over 30 can vote"
+    ],
+    "a": 0
+   },
+   {
+    "t": "tf",
+    "q": "Repeating false claims helps them stick in people's minds.",
+    "a": true
+   },
+   {
+    "t": "mc",
+    "q": "Why would the troll contact local journalists?",
+    "o": [
+     "Media coverage gives the rumours more legitimacy.",
+     "To apologise",
+     "To get a job"
+    ],
+    "a": 0
+   }
+  ]
+ },
+ "ge-c1-9c": {
+  "type": "video",
+  "yt": "AESkozhaT4s",
+  "url": "https://www.youtube.com/watch?v=AESkozhaT4s",
+  "src": "TED-Ed on YouTube · 5 minutes",
+  "title": "When are you actually an adult?",
+  "intro": "Most countries say adulthood starts at 18. What does brain science say?",
+  "gist": [
+   {
+    "t": "mc",
+    "q": "What does neuroscience suggest?",
+    "o": [
+     "There is no single age; maturity comes in waves.",
+     "Everyone becomes an adult at exactly 18.",
+     "The brain stops changing at 16."
+    ],
+    "a": 0
+   }
+  ],
+  "ex": [
+   {
+    "t": "mc",
+    "q": "During development, grey matter…",
+    "o": [
+     "is reduced by selective pruning",
+     "increases",
+     "does not change"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "White matter allows…",
+    "o": [
+     "fast communication between distant brain regions",
+     "short-range processing only",
+     "memory storage"
+    ],
+    "a": 0
+   },
+   {
+    "t": "tf",
+    "q": "Big changes in grey and white matter continue through your twenties.",
+    "a": true
+   },
+   {
+    "t": "mc",
+    "q": "On reasoning and problem-solving tests, teenagers perform as well as adults from about age…",
+    "o": [
+     "12",
+     "16",
+     "25"
+    ],
+    "a": 1
+   },
+   {
+    "t": "mc",
+    "q": "With emotional or social elements, 18–21-year-olds behave more like…",
+    "o": [
+     "younger teenagers",
+     "older adults",
+     "children"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "Some scientists argue juvenile courts should include people…",
+    "o": [
+     "in their late teens and early twenties",
+     "under 12 only",
+     "over 30"
+    ],
+    "a": 0
+   }
+  ]
+ },
+ "ge-c1-10c": {
+  "type": "video",
+  "yt": "i60wwZDA1CI",
+  "url": "https://www.youtube.com/watch?v=i60wwZDA1CI",
+  "src": "TED-Ed on YouTube · 5 minutes",
+  "title": "The method that can \"prove\" almost anything",
+  "intro": "How did researchers 'prove' that a song can make you younger? A video about p-values and how they can be misused.",
+  "gist": [
+   {
+    "t": "mc",
+    "q": "What is the main point?",
+    "o": [
+     "Statistical methods can produce false results if they are misused, so studies should be planned in advance.",
+     "Music can really make people younger.",
+     "Scientists always lie about data."
+    ],
+    "a": 0
+   }
+  ],
+  "ex": [
+   {
+    "t": "mc",
+    "q": "Why did the researchers do the 2011 music study?",
+    "o": [
+     "to show how a statistical method can be misused",
+     "to sell music",
+     "to prove a real effect"
+    ],
+    "a": 0
+   },
+   {
+    "t": "gap",
+    "q": "In the tea experiment, there are ___ ways to sort the cups.",
+    "a": [
+     "70",
+     "seventy"
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "A p-value of .05 or below is usually called…",
+    "o": [
+     "statistically significant",
+     "proof",
+     "a null hypothesis"
+    ],
+    "a": 0
+   },
+   {
+    "t": "tf",
+    "q": "A p-value tells us the probability that the research question is true.",
+    "a": false
+   },
+   {
+    "t": "mc",
+    "q": "'P-hacking' is like…",
+    "o": [
+     "throwing darts until you hit the bullseye and only showing that throw",
+     "checking your results twice",
+     "publishing every test"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "What is the suggested solution?",
+    "o": [
+     "pre-registering the plan before the experiment",
+     "using bigger groups only",
+     "banning p-values"
+    ],
+    "a": 0
+   }
+  ]
+ },
+ "ge-c1-11c": {
+  "type": "video",
+  "yt": "v5FL9VTBZzQ",
+  "url": "https://www.youtube.com/watch?v=v5FL9VTBZzQ",
+  "src": "TED-Ed on YouTube · 5 minutes",
+  "title": "The power of creative constraints",
+  "intro": "Is total creative freedom really helpful? How limits drive invention, from Mars landers to everyday problems.",
+  "gist": [
+   {
+    "t": "mc",
+    "q": "What is the main argument?",
+    "o": [
+     "Constraints are the foundation of creativity, not its limits.",
+     "Creativity needs complete freedom.",
+     "Only scientists need to be creative."
+    ],
+    "a": 0
+   }
+  ],
+  "ex": [
+   {
+    "t": "mc",
+    "q": "Without any guidance, most people would feel…",
+    "o": [
+     "paralysed",
+     "inspired",
+     "bored"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "What was the problem with the Viking landers' thrusters?",
+    "o": [
+     "They left Earth chemicals in the soil samples.",
+     "They were too slow.",
+     "They used too much electricity."
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "How did the Pathfinder mission solve it?",
+    "o": [
+     "with an airbag system",
+     "with a parachute only",
+     "with a skycrane"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "Curiosity was landed by a 'skycrane', similar to…",
+    "o": [
+     "a claw machine in a toy shop",
+     "a helicopter",
+     "a lift"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "A water system for astronauts on Mars might also help…",
+    "o": [
+     "farmers in drought-stricken regions",
+     "car factories",
+     "space tourists"
+    ],
+    "a": 0
+   },
+   {
+    "t": "tf",
+    "q": "Synthetic dye, plastic and gunpowder were all created by mistake.",
+    "a": true
+   }
+  ]
+ },
+ "ge-c1-12c": {
+  "type": "video",
+  "yt": "LxZkdQfgot8",
+  "url": "https://www.youtube.com/watch?v=LxZkdQfgot8",
+  "src": "TED-Ed on YouTube · 6 minutes",
+  "title": "How one person saved over 2,000 children from the Nazis",
+  "intro": "The story of Irena Sendler, a Polish social worker who risked her life to smuggle Jewish children out of the Warsaw Ghetto.",
+  "gist": [
+   {
+    "t": "mc",
+    "q": "What is the story about?",
+    "o": [
+     "a woman who rescued thousands of children during the war",
+     "the history of the Warsaw Ghetto's buildings",
+     "a German officer"
+    ],
+    "a": 0
+   }
+  ],
+  "ex": [
+   {
+    "t": "mc",
+    "q": "What was in the glass jar she threw to Janina?",
+    "o": [
+     "the names of over 2,000 Jewish children",
+     "money for the resistance",
+     "forged passports"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "Her father was a doctor who…",
+    "o": [
+     "treated poor Jewish patients other doctors refused",
+     "worked for the government",
+     "lived in Germany"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "How did Sendler get into the ghetto?",
+    "o": [
+     "with passes to check for typhus",
+     "by climbing the walls",
+     "as a Gestapo officer"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "Which method was NOT used to smuggle children out?",
+    "o": [
+     "hiding them in laundry or boxes",
+     "carrying them in coffins and briefcases",
+     "flying them out by plane"
+    ],
+    "a": 2
+   },
+   {
+    "t": "tf",
+    "q": "Sendler gave the Gestapo information after she was arrested.",
+    "a": false
+   },
+   {
+    "t": "mc",
+    "q": "How was she saved from execution?",
+    "o": [
+     "Zegota paid the Gestapo a large bribe.",
+     "Janina found her a lawyer.",
+     "The war ended that day."
+    ],
+    "a": 0
+   }
+  ]
+ },
+ "ge-c2-1c": {
+  "type": "video",
+  "yt": "PJJ_pRqvtCs",
+  "url": "https://www.youtube.com/watch?v=PJJ_pRqvtCs",
+  "src": "TED-Ed on YouTube · 5 minutes",
+  "title": "How to get a word added to the dictionary",
+  "intro": "Who decides what goes into a dictionary, and what words mean? A short history from Cawdrey and Webster to today.",
+  "gist": [
+   {
+    "t": "mc",
+    "q": "What is the video's conclusion?",
+    "o": [
+     "Language users themselves increasingly shape what dictionaries include.",
+     "Dictionaries never change.",
+     "One expert should decide what words mean."
+    ],
+    "a": 0
+   }
+  ],
+  "ex": [
+   {
+    "t": "gap",
+    "q": "The first English dictionary was published in ___.",
+    "a": [
+     "1604"
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Webster wanted his dictionary to…",
+    "o": [
+     "give the United States its own version of English",
+     "copy British spelling exactly",
+     "remove all slang"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "Most dictionaries in Webster's time were 'prescriptive', meaning they…",
+    "o": [
+     "said how words should be used",
+     "recorded how people really spoke",
+     "only listed new words"
+    ],
+    "a": 0
+   },
+   {
+    "t": "tf",
+    "q": "Webster's dictionary was free from his personal opinions.",
+    "a": false
+   },
+   {
+    "t": "mc",
+    "q": "Today a word is added if it has…",
+    "o": [
+     "widespread, sustained and meaningful use",
+     "approval from the government",
+     "a long history in literature"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "Merriam-Webster's word of the year in 2019 was…",
+    "o": [
+     "they",
+     "selfie",
+     "woke"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "Lexicographers now also track…",
+    "o": [
+     "which words users search for most",
+     "what politicians say",
+     "newspaper sales"
+    ],
+    "a": 0
+   }
+  ]
+ },
+ "ge-c2-2c": {
+  "type": "video",
+  "yt": "_Z_FOtfKyfo",
+  "url": "https://www.youtube.com/watch?v=_Z_FOtfKyfo",
+  "src": "TED-Ed on YouTube · 5 minutes",
+  "title": "What makes a language... a language?",
+  "intro": "Why are Swedish and Norwegian separate languages, while Mandarin and Cantonese are called dialects? The answer is politics, not linguistics.",
+  "gist": [
+   {
+    "t": "mc",
+    "q": "According to the video, what usually decides whether speech counts as a 'language' or a 'dialect'?",
+    "o": [
+     "politics",
+     "pronunciation",
+     "vocabulary size"
+    ],
+    "a": 0
+   }
+  ],
+  "ex": [
+   {
+    "t": "mc",
+    "q": "Speakers of Danish, Norwegian and Swedish…",
+    "o": [
+     "can usually understand each other",
+     "need interpreters",
+     "share one official language"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "Standard languages often developed from the speech of…",
+    "o": [
+     "the capital",
+     "rural areas",
+     "religious leaders"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "Standard Italian is based on the dialect of…",
+    "o": [
+     "Florence",
+     "Rome",
+     "Milan"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "In the 1999 study, landlords were more likely to reject callers who spoke…",
+    "o": [
+     "African-American Vernacular English",
+     "Standard American English",
+     "with a British accent"
+    ],
+    "a": 0
+   },
+   {
+    "t": "tf",
+    "q": "AAVE has consistent grammatical rules as sophisticated as other forms of English.",
+    "a": true
+   },
+   {
+    "t": "mc",
+    "q": "Instead of 'dialect', many linguists prefer the term…",
+    "o": [
+     "variety",
+     "accent",
+     "slang"
+    ],
+    "a": 0
+   }
+  ]
+ },
+ "ge-c2-3c": {
+  "type": "video",
+  "yt": "RX-upJeSm7w",
+  "url": "https://www.youtube.com/watch?v=RX-upJeSm7w",
+  "src": "TED-Ed on YouTube · 5 minutes",
+  "title": "Can AI predict someone's breakup?",
+  "intro": "A thought experiment: an AI tells you your marriage will fail but can't tell you why. What should you do?",
+  "gist": [
+   {
+    "t": "mc",
+    "q": "What central problem does the thought experiment explore?",
+    "o": [
+     "the lack of transparency in AI and what it means for accountability",
+     "how to choose a partner",
+     "whether marriage is outdated"
+    ],
+    "a": 0
+   }
+  ],
+  "ex": [
+   {
+    "t": "mc",
+    "q": "How accurate is the imaginary AI model?",
+    "o": [
+     "95%",
+     "75%",
+     "100%"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "What does the model NOT provide?",
+    "o": [
+     "reasons for its prediction",
+     "a result",
+     "any data"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "Which other uses of predictive AI are mentioned?",
+    "o": [
+     "loan repayment and parole decisions",
+     "weather forecasting",
+     "medical diagnosis"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "Prioritising 'authenticity' over accuracy means…",
+    "o": [
+     "needing to understand the reasons before acting",
+     "trusting the machine completely",
+     "ignoring the prediction"
+    ],
+    "a": 0
+   },
+   {
+    "t": "gap",
+    "q": "95% accuracy means 1 in ___ couples gets a false prediction.",
+    "a": [
+     "20",
+     "twenty"
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "A 'self-fulfilling prediction' could make the AI's success rate…",
+    "o": [
+     "artificially high",
+     "lower",
+     "impossible to measure"
+    ],
+    "a": 0
+   }
+  ]
+ },
+ "ge-c2-4c": {
+  "type": "video",
+  "yt": "0rIjFCNay2Q",
+  "url": "https://www.youtube.com/watch?v=0rIjFCNay2Q",
+  "src": "TED-Ed on YouTube · 5 minutes",
+  "title": "How to enter flow state",
+  "intro": "What is 'flow', that feeling of total, effortless focus, and how can we find it more often?",
+  "gist": [
+   {
+    "t": "mc",
+    "q": "What is the video mainly about?",
+    "o": [
+     "what flow is and the conditions that make it more likely",
+     "how to stop using your phone",
+     "why meditation is better than work"
+    ],
+    "a": 0
+   }
+  ],
+  "ex": [
+   {
+    "t": "mc",
+    "q": "People who experience flow more often report…",
+    "o": [
+     "more positive emotions and creativity",
+     "more stress",
+     "less productivity"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "Psychologists describe flow as…",
+    "o": [
+     "an altered state of consciousness",
+     "simple concentration",
+     "a type of sleep"
+    ],
+    "a": 0
+   },
+   {
+    "t": "tf",
+    "q": "Scientists now fully understand why some activities produce flow.",
+    "a": false
+   },
+   {
+    "t": "mc",
+    "q": "If a task is too easy, you may…",
+    "o": [
+     "get bored or distracted",
+     "enter flow quickly",
+     "feel discouraged"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "Tetris keeps players in flow by…",
+    "o": [
+     "making the blocks fall faster as players improve",
+     "giving rewards",
+     "playing music"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "Which is the final, perhaps frustrating, advice?",
+    "o": [
+     "Don't focus too much on reaching flow.",
+     "Always work in silence.",
+     "Only do tasks you enjoy."
+    ],
+    "a": 0
+   }
+  ]
+ },
+ "ge-c2-5c": {
+  "type": "video",
+  "yt": "Xu-QfE_1ksk",
+  "url": "https://www.youtube.com/watch?v=Xu-QfE_1ksk",
+  "src": "TED-Ed on YouTube · 6 minutes",
+  "title": "The science of laughter",
+  "intro": "Why do we laugh, where did laughter come from, and why is it so contagious?",
+  "gist": [
+   {
+    "t": "mc",
+    "q": "What is the central idea about the origins of laughter?",
+    "o": [
+     "It probably began as a signal of friendly, playful intent and later took on social and emotional functions.",
+     "It is unique to humans and appeared with language.",
+     "It developed as a way of frightening predators."
+    ],
+    "a": 0
+   }
+  ],
+  "ex": [
+   {
+    "t": "mc",
+    "q": "In the late 1990s, researchers discovered that ___ 'giggle' when tickled.",
+    "o": [
+     "rats",
+     "cats",
+     "fish"
+    ],
+    "a": 0
+   },
+   {
+    "t": "gap",
+    "q": "Scientists have found evidence of laughter-like play sounds in at least ___ species.",
+    "a": [
+     "65",
+     "sixty-five"
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Laughter is thought to be contagious because it is like…",
+    "o": [
+     "an invitation to share someone's emotional state",
+     "a warning signal",
+     "a reflex with no meaning"
+    ],
+    "a": 0
+   },
+   {
+    "t": "tf",
+    "q": "People laughed more at a funny video when another person was present, even though they found it equally funny.",
+    "a": true
+   },
+   {
+    "t": "mc",
+    "q": "Fake laughter is produced by…",
+    "o": [
+     "speech-like pathways in the brain",
+     "the same networks as real laughter",
+     "the stomach muscles only"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "When we laugh, levels of the stress hormone ___ decrease.",
+    "o": [
+     "cortisol",
+     "adrenaline",
+     "insulin"
+    ],
+    "a": 0
+   }
+  ]
+ },
+ "ge-c2-6c": {
+  "type": "video",
+  "yt": "jLOuMXnM5wk",
+  "url": "https://www.youtube.com/watch?v=jLOuMXnM5wk",
+  "src": "TED-Ed on YouTube · 6 minutes",
+  "title": "The best way to become good at something might surprise you",
+  "intro": "Do you need to specialise early to become world-class? Writer David Epstein questions the '10,000 hours' story.",
+  "gist": [
+   {
+    "t": "mc",
+    "q": "What is Epstein's main argument?",
+    "o": [
+     "A broad 'sampling period' before specialising often leads to greater success.",
+     "Everyone should specialise as early as possible.",
+     "Talent matters more than practice."
+    ],
+    "a": 0
+   }
+  ],
+  "ex": [
+   {
+    "t": "mc",
+    "q": "Who is the classic example of the '10,000 hours' story?",
+    "o": [
+     "Tiger Woods",
+     "Roger Federer",
+     "Yo-Yo Ma"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "Future elite athletes tend to…",
+    "o": [
+     "try many activities before specialising",
+     "specialise before age five",
+     "practise less than others"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "Mariam Mirzakhani, the first woman to win the Fields Medal, originally dreamed of becoming…",
+    "o": [
+     "a novelist",
+     "a doctor",
+     "a pianist"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "Claude Shannon's idea for binary code came from…",
+    "o": [
+     "a philosophy course he took to meet a requirement",
+     "his engineering lab",
+     "a book on drawing"
+    ],
+    "a": 0
+   },
+   {
+    "t": "tf",
+    "q": "Roger Federer's mother coached him in tennis from an early age.",
+    "a": false
+   },
+   {
+    "t": "mc",
+    "q": "Golf and chess are examples of 'kind' learning environments, which have…",
+    "o": [
+     "clear rules and quick, accurate feedback",
+     "changing rules",
+     "no feedback"
+    ],
+    "a": 0
+   }
+  ]
+ },
+ "ge-c2-7c": {
+  "type": "video",
+  "yt": "XJasV-itdoc",
+  "url": "https://www.youtube.com/watch?v=XJasV-itdoc",
+  "src": "TED-Ed on YouTube · 5 minutes",
+  "title": "Who owns the \"wilderness\"?",
+  "intro": "How did national parks begin, and whose land was this 'wilderness' in the first place?",
+  "gist": [
+   {
+    "t": "mc",
+    "q": "What tension runs through the story of national parks?",
+    "o": [
+     "conserving nature versus letting the public use it, and the displacement of native peoples",
+     "hunting versus fishing",
+     "state versus private ownership of hotels"
+    ],
+    "a": 0
+   }
+  ],
+  "ex": [
+   {
+    "t": "mc",
+    "q": "Who invited President Roosevelt to Yosemite in 1903?",
+    "o": [
+     "John Muir",
+     "John Conness",
+     "Ferdinand Hayden"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "What happened to the Ahwahneechee in 1851?",
+    "o": [
+     "A militia drove them out of the valley.",
+     "They sold the land.",
+     "They became park rangers."
+    ],
+    "a": 0
+   },
+   {
+    "t": "gap",
+    "q": "Yellowstone became the world's first true national park in ___.",
+    "a": [
+     "1872"
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "The US National Park Service, created in 1916, was based on a model from…",
+    "o": [
+     "Canada",
+     "Britain",
+     "New Zealand"
+    ],
+    "a": 0
+   },
+   {
+    "t": "tf",
+    "q": "Most parks were uninhabited wilderness when they were founded.",
+    "a": false
+   },
+   {
+    "t": "mc",
+    "q": "What problem have parks in New Zealand, Iceland and South Africa faced?",
+    "o": [
+     "severe erosion from rising visitor numbers",
+     "lack of funding only",
+     "too many predators"
+    ],
+    "a": 0
+   }
+  ]
+ },
+ "ge-c2-8c": {
+  "type": "video",
+  "yt": "kfDvdYj0_fA",
+  "url": "https://www.youtube.com/watch?v=kfDvdYj0_fA",
+  "src": "TED-Ed on YouTube · 4 minutes",
+  "title": "The \"End of History\" Illusion",
+  "intro": "At every age, we believe we have mostly finished changing. Research suggests we are wrong.",
+  "gist": [
+   {
+    "t": "mc",
+    "q": "What is the 'end of history illusion'?",
+    "o": [
+     "the belief that most of our personal change is already behind us",
+     "the idea that history books are inaccurate",
+     "the fear that technology will end civilisation"
+    ],
+    "a": 0
+   }
+  ],
+  "ex": [
+   {
+    "t": "mc",
+    "q": "The illusion is named after Fukuyama's claim that…",
+    "o": [
+     "liberal democracy was the final form of government",
+     "history repeats itself",
+     "technology would replace politics"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "How many people took part in the 2013 study?",
+    "o": [
+     "over 7,000",
+     "about 700",
+     "over 70,000"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "30-year-olds predicted they would still have the same ___ at 40.",
+    "o": [
+     "best friend",
+     "job",
+     "home"
+    ],
+    "a": 0
+   },
+   {
+    "t": "tf",
+    "q": "Older people underestimated their capacity for change less than younger people.",
+    "a": false
+   },
+   {
+    "t": "mc",
+    "q": "People would pay about ___ more to see their current favourite musician in ten years.",
+    "o": [
+     "60%",
+     "20%",
+     "100%"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "What benefit of the illusion is mentioned?",
+    "o": [
+     "It makes long-term planning possible.",
+     "It makes us happier at work.",
+     "It improves memory."
+    ],
+    "a": 0
+   }
+  ]
+ },
+ "ge-c2-9c": {
+  "type": "video",
+  "yt": "c_Eutci7ack",
+  "url": "https://www.youtube.com/watch?v=c_Eutci7ack",
+  "src": "TED-Ed on YouTube · 7 minutes",
+  "title": "How to understand power",
+  "intro": "Writer Eric Liu explains where power in public life comes from, how it works, and how ordinary citizens can use it.",
+  "gist": [
+   {
+    "t": "mc",
+    "q": "What is Liu's basic position on power?",
+    "o": [
+     "Power is neither good nor evil, and citizens need to understand how it works.",
+     "Power is inherently corrupting.",
+     "Only governments hold real power."
+    ],
+    "a": 0
+   }
+  ],
+  "ex": [
+   {
+    "t": "mc",
+    "q": "How does Liu define power?",
+    "o": [
+     "the ability to make others do what you want",
+     "the right to vote",
+     "owning property"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "Which is NOT one of the six sources of civic power?",
+    "o": [
+     "wealth",
+     "social norms",
+     "education level"
+    ],
+    "a": 2
+   },
+   {
+    "t": "mc",
+    "q": "Law number one says power is never…",
+    "o": [
+     "static",
+     "shared",
+     "visible"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "Liu describes policy as…",
+    "o": [
+     "power frozen",
+     "power wasted",
+     "power shared"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "Law number three says power…",
+    "o": [
+     "compounds: power creates more power",
+     "always decays",
+     "belongs to the majority"
+    ],
+    "a": 0
+   },
+   {
+    "t": "tf",
+    "q": "Liu says that if you aren't taking action, you are being acted upon.",
+    "a": true
+   }
+  ]
+ },
+ "ge-c2-10c": {
+  "type": "video",
+  "yt": "D-2p86FvqF4",
+  "url": "https://www.youtube.com/watch?v=D-2p86FvqF4",
+  "src": "TED-Ed on YouTube · 5 minutes",
+  "title": "Are all of your memories real?",
+  "intro": "How reliable are our memories? Experiments showing how easily they can be changed, invented or biased.",
+  "gist": [
+   {
+    "t": "mc",
+    "q": "What is the main point?",
+    "o": [
+     "Memories are subjective and can be shaped by suggestion, context and current beliefs.",
+     "Memory is like a perfect video recording.",
+     "Only older people have false memories."
+    ],
+    "a": 0
+   }
+  ],
+  "ex": [
+   {
+    "t": "mc",
+    "q": "In the 1990s mall study, how many participants 'remembered' getting lost?",
+    "o": [
+     "about a quarter",
+     "almost none",
+     "all of them"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "After seeing photos of a campus, most participants later said they had…",
+    "o": [
+     "probably or definitely visited it",
+     "never seen it",
+     "studied there"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "People who changed their views on marijuana legalisation tended to…",
+    "o": [
+     "remember their past views as matching their current ones",
+     "remember their past views accurately",
+     "forget the question"
+    ],
+    "a": 0
+   },
+   {
+    "t": "tf",
+    "q": "Knowing who won a war made people rate the winner as more likely to have won.",
+    "a": true
+   },
+   {
+    "t": "mc",
+    "q": "Leading questions in police interviews could result in…",
+    "o": [
+     "incorrect identifications or unreliable confessions",
+     "faster trials",
+     "more accurate evidence"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "A second doctor who knows the first diagnosis may be…",
+    "o": [
+     "biased by it",
+     "more accurate",
+     "unable to examine the patient"
+    ],
+    "a": 0
+   }
+  ]
+ },
+ "ge-c2-11c": {
+  "type": "video",
+  "yt": "JhxuP0AuRPA",
+  "url": "https://www.youtube.com/watch?v=JhxuP0AuRPA",
+  "src": "TED-Ed on YouTube · 6 minutes",
+  "title": "When did we start using passports?",
+  "intro": "Passports are a surprisingly recent invention. How did they become a tool of control, and why are some passports so much 'stronger' than others?",
+  "gist": [
+   {
+    "t": "mc",
+    "q": "What is the central argument?",
+    "o": [
+     "The modern passport system is recent and creates deep inequalities in who can travel.",
+     "Passports have existed since ancient Egypt in their modern form.",
+     "Passports have made travel equal for everyone."
+    ],
+    "a": 0
+   }
+  ],
+  "ex": [
+   {
+    "t": "mc",
+    "q": "What did Aleksander Ładoś do during the war?",
+    "o": [
+     "forged Latin American passports for Polish Jews",
+     "designed the first modern passport",
+     "closed Switzerland's borders"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "Which event triggered the modern passport system?",
+    "o": [
+     "World War I",
+     "the French Revolution",
+     "the invention of aeroplanes"
+    ],
+    "a": 0
+   },
+   {
+    "t": "tf",
+    "q": "In 1920 the League of Nations decided to abolish passports.",
+    "a": false
+   },
+   {
+    "t": "mc",
+    "q": "Apart from the issuing country's language, passports were to be written in…",
+    "o": [
+     "French",
+     "English",
+     "Latin"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "During the Cold War, the US revoked the passport of…",
+    "o": [
+     "W.E.B. Du Bois",
+     "Albert Einstein",
+     "Martin Luther King"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "A Pakistani passport holder can enter visa-free…",
+    "o": [
+     "fewer than 40 countries",
+     "about 100 countries",
+     "almost 180 countries"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "'Golden passport' programmes grant citizenship in exchange for…",
+    "o": [
+     "significant investment",
+     "military service",
+     "language tests"
+    ],
+    "a": 0
+   }
+  ]
+ },
+ "ge-c2-12c": {
+  "type": "video",
+  "yt": "qrVHoobmZLw",
+  "url": "https://www.youtube.com/watch?v=qrVHoobmZLw",
+  "src": "TED on YouTube · 8 minutes",
+  "title": "Why your life needs novelty, no matter your age",
+  "intro": "Educator Kenneth Chabert on 'powerful first experiences' and why we should keep seeking new beginnings at every stage of life.",
+  "gist": [
+   {
+    "t": "mc",
+    "q": "What is Chabert's main message?",
+    "o": [
+     "We should keep seeking 'powerful first experiences' at any age.",
+     "Life naturally stops changing after 30.",
+     "Travel is the only way to grow."
+    ],
+    "a": 0
+   }
+  ],
+  "ex": [
+   {
+    "t": "mc",
+    "q": "What did Chabert do for the first time, aged 31?",
+    "o": [
+     "make a snow angel",
+     "ride a horse",
+     "go skydiving"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "Why was he in Montana?",
+    "o": [
+     "to speak at a conference",
+     "to visit family",
+     "on holiday"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "How does he define a 'powerful first experience'?",
+    "o": [
+     "doing something you never thought you would do, in a place you never thought you would be",
+     "any holiday abroad",
+     "a childhood memory"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "The 'reminiscence bump' refers to the tendency to remember experiences from roughly ages…",
+    "o": [
+     "15 to 30",
+     "5 to 10",
+     "40 to 60"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "One reason life may seem to speed up after 30 is that…",
+    "o": [
+     "we repeat the same habits",
+     "we sleep less",
+     "we travel more"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "His organisation works with…",
+    "o": [
+     "young men of colour from the inner city",
+     "retired people",
+     "professional athletes"
+    ],
+    "a": 0
+   }
+  ],
+  "by": "TED · YouTube"
+ }
+}
