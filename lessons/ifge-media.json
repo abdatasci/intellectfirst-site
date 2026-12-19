@@ -4670,5 +4670,138 @@
 "after a person’s death"
 ]
 ]
+},
+"ifge-b2-11-1": {
+"article": {
+"url": "https://blogs.cardiff.ac.uk/openfordebate/reflection-on-values-makes-conversations-more-fruitful",
+"slides": [
+7,
+8,
+9
+],
+"title": "Reflection on values makes conversations more fruitful"
+},
+"words": [
+[
+"humble",
+"not thinking you are better or more important than others"
+],
+[
+"humility",
+"the quality of being humble"
+],
+[
+"value",
+"a principle that is important to you, such as honesty or freedom"
+],
+[
+"dominate",
+"to control a situation, often by talking the most"
+],
+[
+"conviction",
+"a strong belief or opinion"
+],
+[
+"empathic",
+"able to understand how other people feel"
+],
+[
+"self-evident",
+"so clear that it does not need to be explained"
+],
+[
+"intervention",
+"an action taken to improve a situation"
+]
+]
+},
+"ifge-b2-11-2": {
+"podcast": {
+"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260101",
+"slides": [
+7
+],
+"title": "Is it OK to disagree?",
+"series": "6 Minute English"
+},
+"words": [
+[
+"divided",
+"separated into groups that disagree"
+],
+[
+"algorithm",
+"a set of rules a computer follows, e.g. to choose what you see"
+],
+[
+"aroused",
+"feeling a strong emotion, such as anger"
+],
+[
+"motivational",
+"making someone determined and enthusiastic"
+],
+[
+"take the heat out",
+"to make a situation less angry or tense"
+],
+[
+"open-minded",
+"willing to listen to and consider new ideas"
+],
+[
+"tolerant",
+"accepting other people’s beliefs and behaviour"
+],
+[
+"silver bullet",
+"a simple solution to a complicated problem"
+]
+]
+},
+"ifge-b2-11-3": {
+"video": {
+"yt": "58jHhNzUHm4",
+"slides": [
+7
+],
+"title": "How can you change someone’s mind?",
+"src": "TED-Ed · YouTube"
+},
+"words": [
+[
+"persuade",
+"to make someone agree or do something by giving reasons"
+],
+[
+"convincing",
+"making you believe that something is true"
+],
+[
+"backfire",
+"to have the opposite result to the one you wanted"
+],
+[
+"audience",
+"the people you are speaking or writing to"
+],
+[
+"proof",
+"facts that show something is true"
+],
+[
+"estimate",
+"to guess a number or amount"
+],
+[
+"counter-argument",
+"a reason against an argument"
+],
+[
+"rebuttal",
+"a reply that tries to show an argument is wrong"
+]
+]
 }
 }

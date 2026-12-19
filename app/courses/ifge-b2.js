@@ -8273,6 +8273,842 @@ IFX.course({
 ]
 }
 ]
+},
+{
+"id": "u11",
+"title": "Working it out",
+"topic": "Lessons 11.1–11.3",
+"talk": [
+"Photo talk · Imagine a photo of two women sitting at a white table, talking calmly and holding hands. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a group of young people around a table covered in colourful sticky notes, sharing ideas. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · Which rule would make class debates better? Talk about: a time limit for each speaker, repeat the other person’s point first, no interrupting, ask one question before you disagree, change sides halfway, a short silence before answering.",
+"Do you think society where you live is becoming more divided?",
+"What do you do to calm down before a difficult conversation?",
+"Photo talk · Imagine a photo of a grandmother and her granddaughter talking and laughing over breakfast. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a woman sitting alone on a bench on a hill, watching the sunset. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · What would bring different people in a town together? Talk about: a street festival, a shared community garden, a sports tournament, a cooking club, a language exchange, a volunteer clean-up day.",
+"Discuss and decide · What would persuade students to use their phones less? Talk about: facts about sleep and health, a talk by a former student, a phone-free challenge with prizes, a class discussion, advice from parents, a short film.",
+"Photo talk · Imagine a photo of two men in a café, one explaining something with his hands while the other listens. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a large audience sitting in rows in a university lecture hall, seen from above. Describe it for one minute: who, where, what is happening, how they feel.",
+"Why do you think some people become more stubborn when they are corrected?",
+"Who are the most trusted sources of information for young people today?"
+],
+"lessons": [
+{
+"id": "11.1v",
+"type": "vocab",
+"title": "11.1 Key words",
+"words": [
+{
+"w": "humble",
+"p": "adjective",
+"d": "not thinking you are better or more important than others",
+"e": "Despite her success, she stayed humble.",
+"ru": "скромный"
+},
+{
+"w": "humility",
+"p": "noun",
+"d": "the quality of being humble",
+"e": "Great leaders often show humility.",
+"ru": "скромность, смирение"
+},
+{
+"w": "value",
+"p": "noun",
+"d": "a principle that is important to you, such as honesty or freedom",
+"e": "Family is one of my most important values.",
+"ru": "ценность"
+},
+{
+"w": "dominate",
+"p": "verb",
+"d": "to control a situation, often by talking the most",
+"e": "He always dominates the conversation at dinner.",
+"ru": "доминировать"
+},
+{
+"w": "conviction",
+"p": "noun",
+"d": "a strong belief or opinion",
+"e": "She spoke with real conviction.",
+"ru": "убеждение"
+},
+{
+"w": "empathic",
+"p": "adjective",
+"d": "able to understand how other people feel",
+"e": "A good nurse is calm and empathic.",
+"ru": "сопереживающий"
+},
+{
+"w": "self-evident",
+"p": "adjective",
+"d": "so clear that it does not need to be explained",
+"e": "The answer seemed self-evident to him, but not to us.",
+"ru": "самоочевидный"
+},
+{
+"w": "intervention",
+"p": "noun",
+"d": "an action taken to improve a situation",
+"e": "A small intervention can make a big difference.",
+"ru": "вмешательство, мера"
+}
+]
+},
+{
+"id": "11.1r",
+"type": "reading",
+"title": "11.1 Reading: The humble debater",
+"text": "Most of us have been in a discussion that went nowhere: one person talking too much, another refusing to listen, everyone sure they are right. Psychologists believe that one quality can make these conversations better: intellectual humility. It means accepting that you do not have all the answers and that your views might be wrong, out of a genuine wish to find the truth. Importantly, it does not mean giving up your opinions.\n\nPaul Hanel and his colleagues wanted to know whether intellectual humility could be increased. They invited small groups of two or three people to their laboratory. After filling in some questionnaires, half of the groups were asked to write about their most important value, such as freedom or equality, and how it shapes their behaviour. The other half did not do this.\n\nThen each group held a 15-minute discussion about whether university fees for students should rise. The discussions were filmed and recorded. To make sure the debates did not end too quickly, a member of the research team joined each group and challenged people whenever they were about to agree too easily.\n\nLinguists in the team then studied the recordings, looking for signs of humility, such as engaging with other people’s opinions, and signs of the opposite, such as dominating the conversation or presenting your own views as obvious. Although the topic was the same for everyone, the groups behaved differently. People who had written about their values were more supportive of other speakers, even when they disagreed with them, and less likely to treat their own opinions as self-evident. They also said they felt more empathic and grateful.\n\nIn numbers, 60.6% of the people who had reflected on their values showed more intellectual humility than the average person in the other group. Hanel is careful to say that more evidence is needed, with different people and different topics. Despite this, he believes that a short reflection on our values is a simple intervention that could make difficult conversations more fruitful.\n\nWritten by IF Academy from Paul Hanel, “Reflection on values makes conversations more fruitful”, Open for Debate blog, Cardiff University (29 May 2023), about research published in Royal Society Open Science.",
+"ex": [
+{
+"t": "tf",
+"q": "Intellectual humility means always agreeing with other people.",
+"a": false,
+"why": "Myth: you can still disagree"
+},
+{
+"t": "tf",
+"q": "Thinking about your own values can make you more open in a debate.",
+"a": true,
+"why": "Fact: the study’s main result"
+},
+{
+"t": "tf",
+"q": "The participants discussed a topic they all agreed on.",
+"a": false,
+"why": "Myth: student fees, with a challenger"
+},
+{
+"t": "tf",
+"q": "The researchers say more studies are needed.",
+"a": true,
+"why": "Fact"
+},
+{
+"t": "mc",
+"q": "What did half of the groups do before the discussion?",
+"o": [
+"They read about the topic.",
+"They wrote about their most important value.",
+"They practised debating.",
+"They watched a video."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Why did a member of the research team join each group?",
+"o": [
+"to make the discussion shorter",
+"to stop people agreeing too easily",
+"to take notes",
+"to explain the rules"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which of these was a sign of LOW humility?",
+"o": [
+"engaging with others’ opinions",
+"supporting other speakers",
+"presenting your views as obvious",
+"asking questions"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What does 60.6% refer to?",
+"o": [
+"people who changed their minds",
+"value-reflection participants who showed more humility than the average control participant",
+"groups that agreed",
+"people who refused to take part"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What is Hanel’s view of the results?",
+"o": [
+"They prove the method always works.",
+"They are promising, but more evidence is needed.",
+"They are useless.",
+"They only apply to students."
+],
+"a": 1
+}
+]
+},
+{
+"id": "11.1g",
+"type": "grammar",
+"title": "11.1 Grammar: Contrast: although, despite, in spite of",
+"rule": "<p><b>although / even though + clause:</b> Although they disagreed, they listened., She stayed calm even though he was rude. — <i>even though is stronger</i></p><p><b>despite / in spite of + noun or -ing:</b> Despite the noise, we kept talking., In spite of feeling tired, he finished. — <i>Not: despite they…</i></p><p><b>despite the fact that + clause:</b> Despite the fact that it was late, nobody left. — <i>Use this to add a full clause</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "___ the rain, the match continued.",
+"a": [
+"Despite",
+"In spite of"
+]
+},
+{
+"t": "gap",
+"q": "___ she was nervous, she gave an excellent speech.",
+"a": [
+"Although",
+"Even though"
+]
+},
+{
+"t": "gap",
+"q": "He failed the test ___ studying all night.",
+"a": [
+"despite",
+"in spite of"
+]
+},
+{
+"t": "gap",
+"q": "We enjoyed the trip ___ the hotel was terrible.",
+"a": [
+"although",
+"even though"
+]
+},
+{
+"t": "gap",
+"q": "___ the fact that they argue a lot, they are best friends.",
+"a": [
+"Despite",
+"In spite of"
+]
+},
+{
+"t": "gap",
+"q": "___ being the youngest, Lena led the team.",
+"a": [
+"Despite",
+"In spite of"
+]
+},
+{
+"t": "gap",
+"q": "___ I disagree with you, I understand your point.",
+"a": [
+"Although",
+"Even though"
+]
+},
+{
+"t": "gap",
+"q": "They stayed friends ___ their different opinions.",
+"a": [
+"despite",
+"in spite of"
+]
+}
+]
+},
+{
+"id": "11.2v",
+"type": "vocab",
+"title": "11.2 Key words",
+"words": [
+{
+"w": "divided",
+"p": "adjective",
+"d": "separated into groups that disagree",
+"e": "The class was divided on the question.",
+"ru": "разделённый"
+},
+{
+"w": "algorithm",
+"p": "noun",
+"d": "a set of rules a computer follows, e.g. to choose what you see",
+"e": "The app’s algorithm shows me lots of cooking videos.",
+"ru": "алгоритм"
+},
+{
+"w": "aroused",
+"p": "adjective",
+"d": "feeling a strong emotion, such as anger",
+"e": "When people are aroused, they find it hard to think clearly.",
+"ru": "возбуждённый (эмоционально)"
+},
+{
+"w": "motivational",
+"p": "adjective",
+"d": "making someone determined and enthusiastic",
+"e": "The coach gave a motivational talk.",
+"ru": "мотивирующий"
+},
+{
+"w": "take the heat out",
+"p": "phrase",
+"d": "to make a situation less angry or tense",
+"e": "A joke can take the heat out of an argument.",
+"ru": "снизить накал"
+},
+{
+"w": "open-minded",
+"p": "adjective",
+"d": "willing to listen to and consider new ideas",
+"e": "Try to be open-minded about the new plan.",
+"ru": "непредвзятый, открытый"
+},
+{
+"w": "tolerant",
+"p": "adjective",
+"d": "accepting other people’s beliefs and behaviour",
+"e": "Our neighbours are very tolerant of our noisy dog.",
+"ru": "терпимый"
+},
+{
+"w": "silver bullet",
+"p": "phrase",
+"d": "a simple solution to a complicated problem",
+"e": "There’s no silver bullet for learning a language.",
+"ru": "универсальное решение"
+}
+]
+},
+{
+"id": "11.2l",
+"type": "podcast",
+"title": "11.2 Podcast: Is it OK to disagree?",
+"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260101",
+"series": "6 Minute English",
+"intro": "BBC Learning English · 6 Minute English · 1 Jan 2026 · 6 min. Listen once for the main idea, then again for the questions.",
+"ex": [
+{
+"t": "tf",
+"q": "Beth answered the quiz question correctly.",
+"a": false,
+"why": "False: she said 50%"
+},
+{
+"t": "tf",
+"q": "The amygdala is the part of the brain linked to emotions.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "According to Dolan, anger is always bad for decisions.",
+"a": false,
+"why": "False: it can be motivational"
+},
+{
+"t": "tf",
+"q": "People often find others less different than they expected.",
+"a": true,
+"why": "True"
+},
+{
+"t": "mc",
+"q": "According to a recent Ipsos poll, what percentage of people in Britain believe society is divided?",
+"o": [
+"20%",
+"50%",
+"80%"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "According to the presenters, what do social media algorithms tend to do?",
+"o": [
+"show us content we already like and agree with",
+"show us opposite opinions",
+"show only news"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Who is Paul Dolan?",
+"o": [
+"a politician",
+"a professor of behavioural science",
+"a radio presenter"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How long does the amygdala take to calm down fully after we get angry?",
+"o": [
+"about 15 seconds",
+"about 15 minutes",
+"about 15 hours"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What can start calming us within seconds?",
+"o": [
+"breathing deeply",
+"shouting",
+"checking our phone"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What did the dating experiment suggest about single people?",
+"o": [
+"They are very open-minded.",
+"They want an open-minded partner but are not very open-minded themselves.",
+"They prefer partners with the same job."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What does Dolan call meeting people with different views?",
+"o": [
+"a waste of time",
+"a silver bullet",
+"a dangerous idea"
+],
+"a": 1
+}
+]
+},
+{
+"id": "11.2g",
+"type": "grammar",
+"title": "11.2 Grammar: Linkers of contrast",
+"rule": "<p><b>however / nevertheless:</b> Anger can help. However, it can also hurt., It was risky. Nevertheless, they tried. — <i>Start of a new sentence, with a comma</i></p><p><b>whereas / while:</b> I like debates, whereas my brother hates them., While some people shout, others go quiet. — <i>Compare two different facts</i></p><p><b>on the other hand:</b> Social media connects us. On the other hand, it can divide us. — <i>The opposite side of an argument</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "My sister loves arguing, ___ I prefer to keep the peace.",
+"a": [
+"whereas",
+"while"
+]
+},
+{
+"t": "gap",
+"q": "The debate was difficult. ___, everyone stayed polite.",
+"a": [
+"However",
+"Nevertheless"
+]
+},
+{
+"t": "gap",
+"q": "___ some people calm down quickly, others need more time.",
+"a": [
+"While",
+"Whereas"
+]
+},
+{
+"t": "gap",
+"q": "The film got bad reviews. ___, it was a huge success.",
+"a": [
+"However",
+"Nevertheless"
+]
+},
+{
+"t": "gap",
+"q": "Online, people often attack each other, ___ face to face they are kinder.",
+"a": [
+"whereas",
+"while"
+]
+},
+{
+"t": "gap",
+"q": "I wasn’t convinced. ___, I agreed to try his idea.",
+"a": [
+"Nevertheless",
+"However"
+]
+},
+{
+"t": "gap",
+"q": "___ cities are often divided, villages can be more united.",
+"a": [
+"While",
+"Whereas"
+]
+},
+{
+"t": "gap",
+"q": "Meeting people takes time. ___, it may be the best solution.",
+"a": [
+"However",
+"Nevertheless"
+]
+}
+]
+},
+{
+"id": "11.3v",
+"type": "vocab",
+"title": "11.3 Key words",
+"words": [
+{
+"w": "persuade",
+"p": "verb",
+"d": "to make someone agree or do something by giving reasons",
+"e": "She persuaded me to join the club.",
+"ru": "убеждать"
+},
+{
+"w": "convincing",
+"p": "adjective",
+"d": "making you believe that something is true",
+"e": "He gave a convincing explanation.",
+"ru": "убедительный"
+},
+{
+"w": "backfire",
+"p": "verb",
+"d": "to have the opposite result to the one you wanted",
+"e": "The plan backfired and made things worse.",
+"ru": "иметь обратный эффект"
+},
+{
+"w": "audience",
+"p": "noun",
+"d": "the people you are speaking or writing to",
+"e": "Know your audience before you give a talk.",
+"ru": "аудитория"
+},
+{
+"w": "proof",
+"p": "noun",
+"d": "facts that show something is true",
+"e": "Is there any proof that it works?",
+"ru": "доказательство"
+},
+{
+"w": "estimate",
+"p": "verb",
+"d": "to guess a number or amount",
+"e": "Can you estimate how many people were there?",
+"ru": "оценивать (примерно)"
+},
+{
+"w": "counter-argument",
+"p": "noun",
+"d": "a reason against an argument",
+"e": "Think of a counter-argument before you write your essay.",
+"ru": "контраргумент"
+},
+{
+"w": "rebuttal",
+"p": "noun",
+"d": "a reply that tries to show an argument is wrong",
+"e": "Her rebuttal was short but powerful.",
+"ru": "опровержение"
+}
+]
+},
+{
+"id": "11.3w",
+"type": "video",
+"title": "11.3 Video: How can you change someone’s mind?",
+"yt": "58jHhNzUHm4",
+"intro": "TED-Ed · Hugo Mercier · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ex": [
+{
+"t": "tf",
+"q": "Good facts always change people’s minds.",
+"a": false,
+"why": "Myth: arguments can backfire"
+},
+{
+"t": "tf",
+"q": "People often accept a correct answer once it is explained.",
+"a": true,
+"why": "Fact: the dinner party puzzle"
+},
+{
+"t": "tf",
+"q": "Who an argument comes from can matter.",
+"a": true,
+"why": "Fact: trusted sources"
+},
+{
+"t": "tf",
+"q": "Talking to people who disagree is a waste of time.",
+"a": false,
+"why": "Myth: it can strengthen your arguments"
+},
+{
+"t": "mc",
+"q": "What is the correct answer to the dinner party puzzle?",
+"o": [
+"There is not enough information.",
+"Yes",
+"No"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What do most people do when the puzzle is explained?",
+"o": [
+"They refuse to listen.",
+"They change their minds.",
+"They get angry."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What happened in the 2005 study when people read a correction?",
+"o": [
+"Everyone accepted it.",
+"Many became even more sure of their original view.",
+"Nobody read it."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Why was Gödel’s 1931 proof accepted?",
+"o": [
+"It started from ideas the field already agreed on.",
+"He was very famous.",
+"It was very short."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which three things make arguments more convincing?",
+"o": [
+"volume, speed and length",
+"the audience’s beliefs, trusted sources and values",
+"money, power and fame"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What is the video’s final advice?",
+"o": [
+"Never discuss difficult topics.",
+"Talk with people to find out what they believe and value.",
+"Use as many facts as possible."
+],
+"a": 1
+}
+]
+},
+{
+"id": "11.3g",
+"type": "grammar",
+"title": "11.3 Grammar: Strong contrast",
+"rule": "<p><b>even if / even though:</b> Even if you show him the proof, he won’t agree., Even though she was right, nobody listened. — <i>even if: imagined · even though: real</i></p><p><b>no matter + wh-word:</b> No matter what I say, she disagrees., No matter how hard he tried, he couldn’t persuade them. — <i>no matter what / how / who / where</i></p><p><b>however / whatever / whoever:</b> However convincing it sounds, check the facts., Whatever you decide, I’ll support you. — <i>however + adjective or adverb</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "___ if it rains, the match will go ahead.",
+"a": [
+"Even"
+]
+},
+{
+"t": "gap",
+"q": "No ___ how many times I explain, he doesn’t understand.",
+"a": [
+"matter"
+]
+},
+{
+"t": "gap",
+"q": "___ hard I study, I always forget the dates.",
+"a": [
+"However"
+]
+},
+{
+"t": "gap",
+"q": "___ you say, I’m not changing my mind.",
+"a": [
+"Whatever"
+]
+},
+{
+"t": "gap",
+"q": "Even ___ the evidence was clear, some people refused to believe it.",
+"a": [
+"though"
+]
+},
+{
+"t": "gap",
+"q": "No matter ___ you ask, you’ll get the same answer.",
+"a": [
+"who"
+]
+},
+{
+"t": "gap",
+"q": "___ calls, tell them I’m busy.",
+"a": [
+"Whoever"
+]
+},
+{
+"t": "gap",
+"q": "I’ll find you, no matter ___ you go.",
+"a": [
+"where"
+]
+}
+]
+},
+{
+"id": "s",
+"type": "speaking",
+"title": "Speaking: photos, discussion and opinions",
+"ex": []
+},
+{
+"id": "c",
+"type": "check",
+"title": "Unit check",
+"ex": [
+{
+"t": "mc",
+"q": "Which word or phrase means: “not thinking you are better or more important than others”?",
+"o": [
+"humble",
+"value",
+"audience"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a principle that is important to you, such as honesty or freedom”?",
+"o": [
+"rebuttal",
+"value",
+"backfire"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a strong belief or opinion”?",
+"o": [
+"backfire",
+"motivational",
+"conviction"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “so clear that it does not need to be explained”?",
+"o": [
+"estimate",
+"self-evident",
+"algorithm"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “separated into groups that disagree”?",
+"o": [
+"divided",
+"persuade",
+"self-evident"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “feeling a strong emotion, such as anger”?",
+"o": [
+"aroused",
+"open-minded",
+"algorithm"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to make a situation less angry or tense”?",
+"o": [
+"humility",
+"divided",
+"take the heat out"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “accepting other people’s beliefs and behaviour”?",
+"o": [
+"empathic",
+"tolerant",
+"intervention"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to make someone agree or do something by giving reasons”?",
+"o": [
+"algorithm",
+"persuade",
+"motivational"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to have the opposite result to the one you wanted”?",
+"o": [
+"take the heat out",
+"backfire",
+"divided"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “facts that show something is true”?",
+"o": [
+"rebuttal",
+"proof",
+"motivational"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a reason against an argument”?",
+"o": [
+"counter-argument",
+"humility",
+"self-evident"
+],
+"a": 0
+}
+]
+}
+]
 }
 ]
 });
