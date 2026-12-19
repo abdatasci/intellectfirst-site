@@ -816,9 +816,21 @@ IFX.course({
 "talk": [
 "Should schools sell fizzy drinks and sweets? Why or why not?",
 "Which tip from the article would be easiest for you to follow?",
+"Part 2 · Imagine a photo of a little girl choosing sweets from big jars in a sweet shop while a man waits next to her. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 2 · Imagine a photo of a group of young friends in party hats having a birthday picnic in a park with a cake. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 3 · How can our class eat less sugar this week? Talk about: drink water instead of juice, read every label before buying a snack, bring fruit from home for the break, have sweets only at the weekend, cook breakfast instead of eating cereal, keep a food diary.",
 "How much water do you drink in a day?",
 "How many hours a day do you spend on your phone?",
-"Part 3 · Which snacks should the school café sell? Talk about: fresh fruit cups, homemade popcorn, yoghurt with no added sugar, nuts and seeds, cheese and crackers, smoothies made in the café."
+"Part 2 · Imagine a photo of a family of three eating a meal together at a table at home. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 2 · Imagine a photo of a person standing alone in the aisle of a huge supermarket full of shelves. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 3 · What should the sugar room show? Talk about: a map of where sugar came from, old sugar bowls from rich families, the story of the plantation workers, a sugar-tasting table, a quiz: how much sugar is in your drink?, a film about dentists.",
+"Why do you think people eat more sugar today than 200 years ago?",
+"Should sugary drinks cost more, so that people buy fewer of them?",
+"Part 3 · Which snacks should the school café sell? Talk about: fresh fruit cups, homemade popcorn, yoghurt with no added sugar, nuts and seeds, cheese and crackers, smoothies made in the café.",
+"Part 2 · Imagine a photo of school children eating lunch from lunch boxes at a long table in a busy school canteen. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 2 · Imagine a photo of a mother and her young daughter mixing dough for cookies in a kitchen. Describe it for one minute: who, where, what is happening, how they feel.",
+"Do you think adverts for sweets should be banned on children’s TV and apps?",
+"Why is it hard to change our eating habits?"
 ],
 "lessons": [
 {
@@ -1581,9 +1593,21 @@ IFX.course({
 "talk": [
 "Should phones be allowed in the classroom? When?",
 "What is a good time to switch off your phone in the evening?",
+"Part 2 · Imagine a photo of two young women in a café laughing and looking at a phone together. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 2 · Imagine a photo of a group of teenagers with skateboards sitting on a bench in the street and looking at their phones. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 3 · What should we do on the screen-free afternoon? Talk about: a board game tournament, a football match, a cooking class, a treasure hunt around the school, a talent show, painting a wall picture together.",
 "Have you ever deleted an app because it took too much time?",
 "Have you ever met an online friend in real life?",
-"Part 3 · How can our friend focus better? Talk about: study in the library, put the phone in another room, take a 5-minute break every 30 minutes, go for a walk in the park, study with a friend, try a breathing exercise."
+"Part 2 · Imagine a photo of a smiling teenage boy playing a video game on the sofa in a living room. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 2 · Imagine a photo of a young woman sitting on the floor of her living room and talking to a camera on a tripod. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 3 · How can we help younger children use social media well? Talk about: a poster in every classroom, a talk from an older student, a class about fake news, a “no phones at lunch” rule, a video about privacy settings, a weekly screen-time challenge.",
+"Is it the job of parents or of app companies to protect teenagers online?",
+"Do you think teenagers today are less sociable than teenagers in the past?",
+"Part 3 · How can our friend focus better? Talk about: study in the library, put the phone in another room, take a 5-minute break every 30 minutes, go for a walk in the park, study with a friend, try a breathing exercise.",
+"Part 2 · Imagine a photo of a young person with headphones writing in a notebook next to a laptop. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 2 · Imagine a photo of a young man with big headphones and glasses looking down and concentrating in a kitchen at night. Describe it for one minute: who, where, what is happening, how they feel.",
+"Do you think short videos are changing the way young people think?",
+"Is it better to study alone or with friends? Why?"
 ],
 "lessons": [
 {
@@ -2366,8 +2390,21 @@ IFX.course({
 "talk": [
 "Which plastic things could our class stop using?",
 "Should shops charge more for plastic bags? Why?",
+"Part 2 · Imagine a photo of a group of young volunteers in blue T-shirts picking up rubbish by a river. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 2 · Imagine a photo of a young woman with a straw shopping bag at a fruit and vegetable market. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 3 · How can our school use less plastic? Talk about: water fountains for refillable bottles, no plastic knives and forks in the canteen, a litter pick every month, a swap shop for old books and school things, recycling bins in every classroom, a prize for the greenest class.",
 "What will happen if all shops stop selling plastic bags?",
-"What will you do if it rains on Saturday?"
+"What will you do if it rains on Saturday?",
+"Part 2 · Imagine a photo of volunteers with big bags picking up plastic rubbish on a long sandy beach. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 2 · Imagine a photo of workers in green T-shirts sorting plastic waste into big bags next to recycling containers. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 3 · A plastic-free party: what can we change? Talk about: balloons, cups and plates, straws, wrapping paper for presents, party bags with small toys, drinks in plastic bottles.",
+"Would you pay more for things with no plastic packaging? Why?",
+"Should products with microbeads be banned everywhere?",
+"Part 2 · Imagine a photo of a volunteer in gloves picking up a plastic bottle from dry grass, next to a yellow bag. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 2 · Imagine a photo of a busy street market with a full litter bin and lots of rubbish on the ground. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 3 · How can we stop litter in our town? Talk about: more bins in the streets, big fines for dropping litter, posters made by students, money back for empty bottles, free water fountains, a “cleanest street” competition.",
+"Would you wear clothes made from recycled plastic? Why or why not?",
+"Should companies pay to clean up the plastic they make?"
 ],
 "lessons": [
 {
@@ -3133,9 +3170,21 @@ IFX.course({
 "talk": [
 "Should every lesson start with two minutes of exercise? Why or why not?",
 "Would you like walking lessons outside? Which subjects?",
+"Part 2 · Imagine a photo of two children with school bags cycling along a dirt path between trees. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 2 · Imagine a photo of a PE class in red T-shirts standing in a line on a sports court on a sunny morning. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 3 · A sports day for everyone: what should we include? Talk about: a dance battle, a three-legged race, frisbee, a running treasure hunt, tug of war, an obstacle course.",
 "Which is more fun: playing sport or watching it?",
 "What is the most difficult sport you have tried?",
-"Part 3 · Which club should the school start? Talk about: basketball, climbing, dance, cycling, volleyball, running."
+"Part 2 · Imagine a photo of a young woman running up long, colourful steps in a city. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 2 · Imagine a photo of a group of older people doing exercises together under the trees in a park. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 3 · How can a busy family move more? Talk about: walk to the shops, cycle to visit friends, take the stairs at work and school, dance while cooking, play in the park after dinner, a short workout video at home.",
+"Do you think people today are lazier than people 50 years ago? Why?",
+"Should schools give every student a fitness tracker? Why or why not?",
+"Part 3 · Which club should the school start? Talk about: basketball, climbing, dance, cycling, volleyball, running.",
+"Part 2 · Imagine a photo of a girls’ football team hugging and celebrating together on a pitch. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 2 · Imagine a photo of a coach talking to a group of young football players in a huddle on an indoor pitch. Describe it for one minute: who, where, what is happening, how they feel.",
+"Is it important to win, or is taking part enough?",
+"Do famous sports stars earn too much money?"
 ],
 "lessons": [
 {
@@ -3887,8 +3936,19 @@ IFX.course({
 "talk": [
 "Which is cleverer: an octopus or a dog? Why?",
 "Is using tools the best sign of intelligence? What else is?",
+"Part 2 · Imagine a photo of a small boy watching a very big fish through the glass of an aquarium. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 2 · Imagine a photo of a little girl pulling a pug on a lead in the street, but the dog doesn’t want to walk. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 3 · Which animal should our video be about? Talk about: an octopus, a dolphin, a crow, a chimpanzee, an elephant, a honeybee.",
 "Do zoos teach children anything that films can’t?",
-"Should zoos keep only endangered animals?"
+"Should zoos keep only endangered animals?",
+"Part 2 · Imagine a photo of a woman holding out food to a giraffe at a zoo. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 2 · Imagine a photo of tourists in an open safari truck watching an elephant in Africa. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 3 · How can the zoo make its animals happier? Talk about: bigger enclosures, toys and food puzzles, fewer visitors each day, no flash photos, quiet places to hide, sending some animals back to the wild.",
+"Part 2 · Imagine a photo of a diver swimming over a coral reef next to an old anchor. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 2 · Imagine a photo of a boy sitting on the floor and watching fish in a huge aquarium tank. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 3 · Which animal skill should the robot copy? Talk about: an octopus’s soft, bendy arms, a gecko’s sticky feet, a bat’s hearing in the dark, a cheetah’s speed, a bird’s flying, a chameleon’s colour changes.",
+"Is it right to keep very intelligent animals like octopuses in aquariums?",
+"Which do you find more interesting: animals on land or animals in the sea?"
 ],
 "lessons": [
 {
@@ -4672,9 +4732,21 @@ IFX.course({
 "talk": [
 "Should every child learn to play an instrument at school?",
 "Is it better to learn music alone or in a group?",
+"Part 2 · Imagine a photo of a large orchestra of young musicians in black playing violins with sheet music. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 2 · Imagine a photo of a young woman with glasses practising on an electronic keyboard at home. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 3 · How should the school spend its music money? Talk about: new guitars, a music room with drums, a school choir, a small recording studio, free concert tickets, a music app for every student.",
 "What music did you use to listen to?",
 "What did you use to do after school?",
-"Part 3 · What should our class do at the concert? Talk about: sing a song together, play instruments, do a dance, write our own song, have a karaoke competition, make a music video."
+"Part 2 · Imagine a photo of a man playing the guitar under an old arch in a busy street at night. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 2 · Imagine a photo of a young girl with a pink guitar singing loudly in the street. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 3 · How can a young singer start a career? Talk about: play at open mic nights, post videos online, go busking, enter a TV talent show, join a band, take singing lessons.",
+"Is it harder to become a musician today than 30 years ago? Why?",
+"Should musicians earn more money when people listen to their songs online?",
+"Part 3 · What should our class do at the concert? Talk about: sing a song together, play instruments, do a dance, write our own song, have a karaoke competition, make a music video.",
+"Part 2 · Imagine a photo of a teenage boy in a cap playing the drums on a stage with green lights. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 2 · Imagine a photo of a group of friends singing and laughing on a roof terrace while one girl plays the guitar. Describe it for one minute: who, where, what is happening, how they feel.",
+"Should music lessons be as important as maths lessons at school?",
+"Do you think computers will write better music than people one day?"
 ],
 "lessons": [
 {
@@ -5449,10 +5521,19 @@ IFX.course({
 "talk": [
 "Which groups are in your network? How did you meet them?",
 "Is there anyone who connects two of your groups?",
+"Part 2 · Imagine a photo of a big group of young people sitting in a circle on the grass in a park. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 2 · Imagine a photo of a group of smiling friends waving at a phone camera in a park in autumn. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 3 · Where is the best place to make new friends? Talk about: a sports team, a drama club, an online game, a summer camp, a volunteer group, a language course.",
 "Who do you get on with best in your family?",
 "Do you think the oldest child is bossy? Why?",
+"Part 2 · Imagine a photo of two sisters singing into a hairdryer and a microphone in their living room. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 2 · Imagine a photo of two young cousins laughing and playing on the grass in a garden. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 3 · How can the sisters get on better? Talk about: a timetable for the room, their own shelves, a family meeting, a hobby they do together, headphones for music, a weekly “sister day out”.",
 "Who do you look up to? Why?",
-"Where do you and your friends usually hang out?"
+"Where do you and your friends usually hang out?",
+"Part 2 · Imagine a photo of a group of five young friends walking and laughing along a city street. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 2 · Imagine a photo of two girls sitting close together on a low wall in a garden, talking and laughing. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 3 · What should we do in Friendship Week? Talk about: a “thank a friend” card wall, a mixed-class lunch, a talk about being kind online, a team challenge day, a class friendship playlist, buddies for younger students."
 ],
 "lessons": [
 {
@@ -6235,10 +6316,20 @@ IFX.course({
 "topic": "Lessons 9.1–9.3",
 "talk": [
 "Part 3 · Who should join the Mars mission? Talk about: a doctor, an engineer, a cook, a scientist, a musician, a teacher.",
+"Part 2 · Imagine a photo of visitors walking around a real space shuttle in a huge museum hall. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 2 · Imagine a photo of a schoolgirl and her classmates looking through virtual reality headsets. Describe it for one minute: who, where, what is happening, how they feel.",
+"Should countries spend money on space travel or on problems here on Earth?",
+"Should ordinary people be able to buy trips to space?",
 "A strange light moves across the night sky. What could it be?",
 "Scientists find water on a planet. What might live there?",
+"Part 2 · Imagine a photo of three friends standing under a starry night sky with the Milky Way above them. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 2 · Imagine a photo of a young woman looking through a big coin telescope by the sea on a grey day. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 3 · What should we send to the aliens? Talk about: a song, photos of people, a map of the Earth, the sound of the ocean, “hello” in many languages, a child’s drawing.",
 "What is the most amazing fact you learned about space today?",
-"What part of a space trip would be the most frightening for you?"
+"What part of a space trip would be the most frightening for you?",
+"Part 2 · Imagine a photo of an astronaut in a white spacesuit outside a spacecraft, with a camera reflected in the helmet. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 2 · Imagine a photo of two people standing next to a telescope under the Milky Way at night. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 3 · What should the astronaut take? Talk about: photos of her family, a small musical instrument, her favourite books, exercise bands, her favourite food, a diary."
 ],
 "lessons": [
 {
@@ -7053,9 +7144,21 @@ IFX.course({
 "talk": [
 "Should every school student learn three languages?",
 "Is it better to learn a language with an app, a teacher or by living abroad?",
+"Part 2 · Imagine a photo of a man pointing and showing another person the way on a city map. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 2 · Imagine a photo of a smiling young girl with big headphones in a classroom. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 3 · Which new language should our school teach? Talk about: Spanish, Chinese, Arabic, French, German, Japanese.",
 "How long have you been learning English?",
 "How long have you been coming to IF Academy?",
-"Part 3 · What should the language club do? Talk about: watch films with subtitles, cook food from other countries, video calls with a school abroad, learn songs, play word games, invite guest speakers."
+"Part 2 · Imagine a photo of a young woman waving at her laptop during a video call in her bedroom. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 2 · Imagine a photo of a group of students chatting and laughing at their desks in a university classroom. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 3 · How can she improve her English this summer? Talk about: a course in the UK, watching series in English, an online tutor, a pen friend, reading easy books in English, an English-speaking summer camp.",
+"Should films always be shown in the original language with subtitles?",
+"Is it rude to speak a language that other people in the room don’t understand?",
+"Part 3 · What should the language club do? Talk about: watch films with subtitles, cook food from other countries, video calls with a school abroad, learn songs, play word games, invite guest speakers.",
+"Part 2 · Imagine a photo of a young woman and a little boy lying in a play tent and laughing over a book. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 2 · Imagine a photo of two women in masks selling food to a customer at a busy street market in Japan. Describe it for one minute: who, where, what is happening, how they feel.",
+"Do you think everyone in the world will speak one language in the future?",
+"Is it more important to speak correctly or to be understood?"
 ],
 "lessons": [
 {
@@ -7832,10 +7935,19 @@ IFX.course({
 "talk": [
 "Would you wear second-hand clothes? Why or why not?",
 "How can you make your clothes last longer?",
+"Part 2 · Imagine a photo of two shoppers looking at colourful clothes on a rail in a second-hand shop. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 2 · Imagine a photo of a young woman in a launderette putting clothes into a washing machine, with a basket and a table beside her. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 3 · How can we raise money for a cleaner river? Talk about: a second-hand clothes sale, a sponsored walk, a cake sale, a T-shirt design competition, a film night, a clothes repair workshop.",
 "What would you do if you couldn’t buy new clothes for a year?",
 "If you had a fashion company, what would you make?",
+"Part 2 · Imagine a photo of a shop assistant helping a young woman choose a coat in a clothes shop. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 2 · Imagine a photo of a young dressmaker taking a photo of a dress on a mannequin in her studio. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 3 · How can a clothes company help the planet? Talk about: use recycled fabric, repair clothes for free, take back old clothes, make fewer new styles each year, pay its workers more, stop using plastic bags.",
 "Have you ever had clothes or shoes repaired? What happened?",
-"Is it better to repair clothes or buy new ones? Why?"
+"Is it better to repair clothes or buy new ones? Why?",
+"Part 2 · Imagine a photo of a tailor working at a sewing machine in a small workshop full of clothes. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 2 · Imagine a photo of a woman farmer carrying young plants across a wet green field. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 3 · What should we do on Eco Fashion Day? Talk about: a fashion show with recycled clothes, a T-shirt painting workshop, a talk by a local tailor, a clothes swap, a “fix your jeans” class, a film about where clothes come from."
 ],
 "lessons": [
 {
@@ -8583,9 +8695,19 @@ IFX.course({
 "talk": [
 "Should students be allowed to use AI for homework? When?",
 "Can AI be a good teacher? What can’t it do?",
+"Part 2 · Imagine a photo of a child resting her head on a table and looking closely at a small toy robot. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 2 · Imagine a photo of a group of students looking at a laptop together and talking in a classroom. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 3 · How could AI help students at our school? Talk about: a homework helper, a translation app, a reading coach, a timetable planner, a quiz maker, a chatbot that answers questions about the school.",
 "Will every home have a robot in 2050?",
 "Will students still go to school, or learn at home with AI?",
-"Part 3 · Which robot should the school buy? Talk about: a cleaning robot, a library robot, a language-practice robot, a canteen robot, a security robot, a robot sports coach."
+"Part 2 · Imagine a photo of a small orange robot with a cartoon face standing among people at an event. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 2 · Imagine a photo of an older man in a virtual reality headset playing a game on his sofa. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 3 · What should a companion robot do? Talk about: remind people to take medicine, play games, call the family, read the news aloud, notice if someone falls, chat and tell jokes.",
+"Part 3 · Which robot should the school buy? Talk about: a cleaning robot, a library robot, a language-practice robot, a canteen robot, a security robot, a robot sports coach.",
+"Part 2 · Imagine a photo of two doctors looking at an X-ray of a head next to a big window. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 2 · Imagine a photo of students in a computer room pointing at information on a screen. Describe it for one minute: who, where, what is happening, how they feel.",
+"Should AI help doctors decide what is wrong with their patients?",
+"If AI could do your homework perfectly, would you still learn anything?"
 ],
 "lessons": [
 {

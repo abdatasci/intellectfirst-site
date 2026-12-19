@@ -242,7 +242,7 @@ L2 = {
                ['informal: to get some sleep', 'get some shut-eye'], ['to understand and remember new information', 'take in'],
                ['to wait until tomorrow before you decide', 'sleep on it'], ['not having enough of something you need', 'deprivation'],
                ['a result that something causes later, indirectly', 'knock-on effect'], ['the body’s reaction to danger', 'fight or flight'],
-               ['Complete: I’ve decided ___ (go) to bed earlier.', 'to go'], ['Complete: Do you mind ___ (open) the window?', 'opening']]},
+               ['Complete: I can’t stand ___ (get) up early.', 'getting'], ['Complete: I forgot ___ (set) my alarm last night.', 'to set']]},
   ],
   'homework': ['Finish your story (about 100 words) and check it with the checklist on your worksheet.', 'Do the Podcast and Grammar lessons in the IF App (PET Teens · Unit 1).',
                'Write six true sentences about your routine: three with -ing and three with to + infinitive.'],
