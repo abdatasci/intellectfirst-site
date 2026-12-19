@@ -13,11 +13,11 @@
     "t": "mc",
     "q": "What do Neil and Beth talk about?",
     "o": [
-     "their jobs at the BBC",
      "their personality and interests",
+     "their jobs at the BBC",
      "their holidays"
     ],
-    "a": 1
+    "a": 0
    }
   ],
   "ex": [
@@ -25,11 +25,11 @@
     "t": "mc",
     "q": "Neil says he is…",
     "o": [
-     "calm",
      "angry",
-     "shy"
+     "shy",
+     "calm"
     ],
-    "a": 0
+    "a": 2
    },
    {
     "t": "tf",
@@ -55,11 +55,11 @@
     "t": "mc",
     "q": "Neil really likes…",
     "o": [
-     "live music",
      "cooking",
+     "live music",
      "football"
     ],
-    "a": 0
+    "a": 1
    }
   ]
  },
@@ -89,8 +89,8 @@
     "q": "How many sisters does Neil have?",
     "o": [
      "one",
-     "two",
-     "three"
+     "three",
+     "two"
     ],
     "a": 0
    },
@@ -162,9 +162,9 @@
     "t": "mc",
     "q": "For breakfast, Beth usually has…",
     "o": [
-     "toast",
+     "eggs",
      "porridge",
-     "eggs"
+     "toast"
     ],
     "a": 1
    },
@@ -172,11 +172,11 @@
     "t": "mc",
     "q": "They both have lunch at about…",
     "o": [
+     "3 o'clock",
      "12 o'clock",
-     "1 o'clock",
-     "3 o'clock"
+     "1 o'clock"
     ],
-    "a": 1
+    "a": 2
    },
    {
     "t": "tf",
@@ -187,9 +187,9 @@
     "t": "mc",
     "q": "'Brunch' is breakfast and…",
     "o": [
-     "dinner",
+     "a snack",
      "lunch",
-     "a snack"
+     "dinner"
     ],
     "a": 1
    }
@@ -220,11 +220,11 @@
     "t": "mc",
     "q": "How often does Beth go food shopping?",
     "o": [
-     "once a month",
      "two or three times a week",
+     "once a month",
      "every day"
     ],
-    "a": 1
+    "a": 0
    },
    {
     "t": "tf",
@@ -245,11 +245,11 @@
     "t": "mc",
     "q": "We say a ___ of bread.",
     "o": [
-     "loaf",
      "bag",
-     "tin"
+     "tin",
+     "loaf"
     ],
-    "a": 0
+    "a": 2
    },
    {
     "t": "mc",
@@ -277,8 +277,8 @@
     "q": "What do they talk about?",
     "o": [
      "the places where they grew up",
-     "their dream city",
-     "their holidays"
+     "their holidays",
+     "their dream city"
     ],
     "a": 0
    }
@@ -288,11 +288,11 @@
     "t": "mc",
     "q": "Beth grew up in a small…",
     "o": [
-     "city",
      "village",
+     "city",
      "suburb"
     ],
-    "a": 1
+    "a": 0
    },
    {
     "t": "mc",
@@ -318,9 +318,9 @@
     "t": "mc",
     "q": "Where Beth lives now, there are…",
     "o": [
-     "lots of fields",
+     "no shops",
      "lots of houses and people",
-     "no shops"
+     "lots of fields"
     ],
     "a": 1
    }
@@ -339,11 +339,11 @@
     "t": "mc",
     "q": "What do Neil and Georgie talk about?",
     "o": [
+     "their homes",
      "their hobbies",
-     "their jobs",
-     "their homes"
+     "their jobs"
     ],
-    "a": 0
+    "a": 1
    }
   ],
   "ex": [
@@ -352,17 +352,17 @@
     "q": "Georgie sings in a…",
     "o": [
      "band",
-     "choir",
-     "café"
+     "café",
+     "choir"
     ],
-    "a": 1
+    "a": 2
    },
    {
     "t": "mc",
     "q": "Neil can play the…",
     "o": [
-     "piano",
      "violin",
+     "piano",
      "guitar"
     ],
     "a": 2
@@ -383,11 +383,11 @@
     "t": "mc",
     "q": "Georgie also likes running and…",
     "o": [
-     "yoga",
+     "tennis",
      "swimming",
-     "tennis"
+     "yoga"
     ],
-    "a": 0
+    "a": 2
    }
   ]
  },
@@ -404,11 +404,11 @@
     "t": "mc",
     "q": "What is the topic?",
     "o": [
-     "clothes and fashion",
+     "sport",
      "food",
-     "sport"
+     "clothes and fashion"
     ],
-    "a": 0
+    "a": 2
    }
   ],
   "ex": [
@@ -421,31 +421,31 @@
     "t": "mc",
     "q": "Beth buys a lot of her clothes…",
     "o": [
-     "second-hand online",
      "in expensive shops",
+     "second-hand online",
      "from her friends"
     ],
-    "a": 0
+    "a": 1
    },
    {
     "t": "mc",
     "q": "Beth likes clothes that are…",
     "o": [
      "tight",
-     "comfortable",
-     "smart"
+     "smart",
+     "comfortable"
     ],
-    "a": 1
+    "a": 2
    },
    {
     "t": "mc",
     "q": "Neil spends a lot of time choosing…",
     "o": [
+     "hats",
      "jackets",
-     "trainers",
-     "hats"
+     "trainers"
     ],
-    "a": 1
+    "a": 2
    },
    {
     "t": "tf",
@@ -467,11 +467,11 @@
     "t": "mc",
     "q": "What do Phil and Georgie talk about?",
     "o": [
+     "their holidays",
      "their weekends",
-     "their work",
-     "their holidays"
+     "their work"
     ],
-    "a": 0
+    "a": 1
    }
   ],
   "ex": [
@@ -484,29 +484,29 @@
     "t": "mc",
     "q": "At the weekend, Phil's children…",
     "o": [
-     "play music",
+     "go to school",
      "play football",
-     "go to school"
+     "play music"
     ],
-    "a": 0
+    "a": 2
    },
    {
     "t": "mc",
     "q": "After a busy week, Georgie likes to…",
     "o": [
      "go to parties",
-     "relax and clean at home",
-     "work"
+     "work",
+     "relax and clean at home"
     ],
-    "a": 1
+    "a": 2
    },
    {
     "t": "mc",
     "q": "When it's raining, Georgie has a ___ in bed.",
     "o": [
-     "tea",
+     "breakfast",
      "coffee",
-     "breakfast"
+     "tea"
     ],
     "a": 1
    },
@@ -514,11 +514,11 @@
     "t": "mc",
     "q": "On Saturday, Georgie is going to a…",
     "o": [
+     "concert",
      "wedding",
-     "30th birthday party",
-     "concert"
+     "30th birthday party"
     ],
-    "a": 1
+    "a": 2
    }
   ]
  },
@@ -535,11 +535,11 @@
     "t": "mc",
     "q": "What is the main topic?",
     "o": [
+     "school",
      "friends",
-     "family",
-     "school"
+     "family"
     ],
-    "a": 0
+    "a": 1
    }
   ],
   "ex": [
@@ -547,21 +547,21 @@
     "t": "mc",
     "q": "Georgie lived in…",
     "o": [
-     "Italy",
      "Spain",
+     "Italy",
      "France"
     ],
-    "a": 1
+    "a": 0
    },
    {
     "t": "mc",
     "q": "Georgie lives in ___ now.",
     "o": [
-     "London",
+     "Madrid",
      "Manchester",
-     "Madrid"
+     "London"
     ],
-    "a": 0
+    "a": 2
    },
    {
     "t": "tf",
@@ -582,11 +582,11 @@
     "t": "mc",
     "q": "Another word for 'friend' is…",
     "o": [
+     "neighbour",
      "mate",
-     "boss",
-     "neighbour"
+     "boss"
     ],
-    "a": 0
+    "a": 1
    }
   ]
  },
@@ -603,11 +603,11 @@
     "t": "mc",
     "q": "What do Phil and Beth talk about?",
     "o": [
-     "birthdays",
      "weddings",
+     "birthdays",
      "Christmas"
     ],
-    "a": 0
+    "a": 1
    }
   ],
   "ex": [
@@ -615,18 +615,18 @@
     "t": "mc",
     "q": "Beth's birthday is in…",
     "o": [
-     "February",
      "July",
+     "February",
      "December"
     ],
-    "a": 0
+    "a": 1
    },
    {
     "t": "mc",
     "q": "Phil's birthday is in…",
     "o": [
-     "May",
      "October",
+     "May",
      "December"
     ],
     "a": 2
@@ -666,11 +666,11 @@
     "t": "mc",
     "q": "What is the main topic?",
     "o": [
-     "healthy and unhealthy habits",
      "doctors",
-     "sport on TV"
+     "sport on TV",
+     "healthy and unhealthy habits"
     ],
-    "a": 0
+    "a": 2
    }
   ],
   "ex": [
@@ -678,31 +678,31 @@
     "t": "mc",
     "q": "At the weekend, Georgie ate a lot of…",
     "o": [
-     "fruit",
      "chocolate",
+     "fruit",
      "pizza"
-    ],
-    "a": 1
-   },
-   {
-    "t": "mc",
-    "q": "'A sweet tooth' means you like…",
-    "o": [
-     "sweet things",
-     "going to the dentist",
-     "salty food"
     ],
     "a": 0
    },
    {
     "t": "mc",
-    "q": "To stay healthy, Georgie…",
+    "q": "'A sweet tooth' means you like…",
     "o": [
-     "rides a bike",
-     "walks to places",
-     "goes to the gym"
+     "going to the dentist",
+     "sweet things",
+     "salty food"
     ],
     "a": 1
+   },
+   {
+    "t": "mc",
+    "q": "To stay healthy, Georgie…",
+    "o": [
+     "goes to the gym",
+     "rides a bike",
+     "walks to places"
+    ],
+    "a": 2
    },
    {
     "t": "tf",
@@ -713,11 +713,11 @@
     "t": "mc",
     "q": "Neil wants more…",
     "o": [
-     "sleep",
      "food",
-     "holidays"
+     "holidays",
+     "sleep"
     ],
-    "a": 0
+    "a": 2
    }
   ]
  },
@@ -734,11 +734,11 @@
     "t": "mc",
     "q": "What do they talk about?",
     "o": [
-     "their plans for the summer",
+     "the weather",
      "last summer",
-     "the weather"
+     "their plans for the summer"
     ],
-    "a": 0
+    "a": 2
    }
   ],
   "ex": [
@@ -751,11 +751,11 @@
     "t": "mc",
     "q": "This weekend Georgie is going to a…",
     "o": [
-     "hen party",
      "wedding",
+     "hen party",
      "concert"
     ],
-    "a": 0
+    "a": 1
    },
    {
     "t": "tf",
@@ -766,19 +766,19 @@
     "t": "mc",
     "q": "Neil's family is going to have their big holiday in…",
     "o": [
-     "August",
      "October",
+     "August",
      "December"
     ],
-    "a": 1
+    "a": 0
    },
    {
     "t": "mc",
     "q": "Georgie and her housemates want to buy…",
     "o": [
-     "a car",
+     "a new TV",
      "outdoor furniture",
-     "a new TV"
+     "a car"
     ],
     "a": 1
    }
@@ -797,11 +797,11 @@
     "t": "mc",
     "q": "What do Neil and Georgie talk about?",
     "o": [
-     "their evening routines",
+     "their weekends",
      "their mornings at work",
-     "their weekends"
+     "their evening routines"
     ],
-    "a": 0
+    "a": 2
    }
   ],
   "ex": [
@@ -809,11 +809,11 @@
     "t": "mc",
     "q": "At the moment, Georgie is doing a lot of…",
     "o": [
+     "running",
      "jigsaw puzzles",
-     "cooking",
-     "running"
+     "cooking"
     ],
-    "a": 0
+    "a": 1
    },
    {
     "t": "gap",
@@ -828,21 +828,21 @@
     "t": "mc",
     "q": "Why does Neil eat early?",
     "o": [
-     "His kids are hungry after school.",
+     "He works at night.",
      "He goes to the gym.",
-     "He works at night."
+     "His kids are hungry after school."
     ],
-    "a": 0
+    "a": 2
    },
    {
     "t": "mc",
     "q": "Neil finds ___ very relaxing.",
     "o": [
+     "cooking",
      "playing the guitar",
-     "watching the news",
-     "cooking"
+     "watching the news"
     ],
-    "a": 0
+    "a": 1
    },
    {
     "t": "tf",
@@ -874,11 +874,11 @@
     "t": "mc",
     "q": "What is the main topic?",
     "o": [
+     "healthy food",
      "eating out in restaurants",
-     "cooking at home",
-     "healthy food"
+     "cooking at home"
     ],
-    "a": 0
+    "a": 1
    }
   ],
   "ex": [
@@ -886,21 +886,21 @@
     "t": "mc",
     "q": "For lunch, Georgie had…",
     "o": [
-     "pasta",
      "a sandwich",
-     "soup"
+     "soup",
+     "pasta"
     ],
-    "a": 0
+    "a": 2
    },
    {
     "t": "mc",
     "q": "How often does Georgie go to restaurants?",
     "o": [
      "every week",
-     "about once a month",
-     "never"
+     "never",
+     "about once a month"
     ],
-    "a": 1
+    "a": 2
    },
    {
     "t": "mc",
@@ -921,9 +921,9 @@
     "t": "mc",
     "q": "Neil often orders…",
     "o": [
-     "pizza",
+     "steak",
      "fish curry",
-     "steak"
+     "pizza"
     ],
     "a": 1
    },
@@ -931,11 +931,11 @@
     "t": "mc",
     "q": "Which phrase do they use to order?",
     "o": [
+     "I want fish now.",
      "Give me the fish.",
-     "I'll have the fish, please.",
-     "I want fish now."
+     "I'll have the fish, please."
     ],
-    "a": 1
+    "a": 2
    }
   ]
  },
@@ -952,11 +952,11 @@
     "t": "mc",
     "q": "What do Neil and Georgie talk about?",
     "o": [
-     "holidays and places to visit",
+     "school trips",
      "work",
-     "school trips"
+     "holidays and places to visit"
     ],
-    "a": 0
+    "a": 2
    }
   ],
   "ex": [
@@ -964,41 +964,41 @@
     "t": "mc",
     "q": "A 'destination' is…",
     "o": [
+     "a hotel",
      "a place you are going to",
-     "a kind of ticket",
-     "a hotel"
+     "a kind of ticket"
     ],
-    "a": 0
+    "a": 1
    },
    {
     "t": "mc",
     "q": "Neil's favourite place is…",
     "o": [
+     "Canada",
      "Spain",
-     "Japan",
-     "Canada"
+     "Japan"
     ],
-    "a": 1
+    "a": 2
    },
    {
     "t": "mc",
     "q": "In Japan, Neil says you should…",
     "o": [
-     "eat as much food as you can",
+     "stay in the hotel",
      "go skiing",
-     "stay in the hotel"
+     "eat as much food as you can"
     ],
-    "a": 0
+    "a": 2
    },
    {
     "t": "mc",
     "q": "Georgie loves…",
     "o": [
-     "London",
      "Edinburgh",
+     "London",
      "Paris"
     ],
-    "a": 1
+    "a": 0
    },
    {
     "t": "tf",
@@ -1027,11 +1027,11 @@
     "t": "mc",
     "q": "What is the main topic?",
     "o": [
+     "their first job",
      "their childhood",
-     "their children",
-     "their first job"
+     "their children"
     ],
-    "a": 0
+    "a": 1
    }
   ],
   "ex": [
@@ -1039,11 +1039,11 @@
     "t": "mc",
     "q": "Where did Neil live until he was ten?",
     "o": [
-     "Canada",
      "Scotland",
-     "the USA"
+     "the USA",
+     "Canada"
     ],
-    "a": 0
+    "a": 2
    },
    {
     "t": "tf",
@@ -1055,10 +1055,10 @@
     "q": "Beth's family moved house when she was…",
     "o": [
      "five",
-     "ten",
-     "fifteen"
+     "fifteen",
+     "ten"
     ],
-    "a": 1
+    "a": 2
    },
    {
     "t": "mc",
@@ -1105,11 +1105,11 @@
     "t": "mc",
     "q": "What is the main topic?",
     "o": [
-     "plans and dreams for the future",
+     "their jobs today",
      "last year",
-     "their jobs today"
+     "plans and dreams for the future"
     ],
-    "a": 0
+    "a": 2
    }
   ],
   "ex": [
@@ -1122,11 +1122,11 @@
     "t": "mc",
     "q": "When his kids leave home, Neil will…",
     "o": [
-     "go for walks, play music and cook",
+     "start a new job",
      "move to another country",
-     "start a new job"
+     "go for walks, play music and cook"
     ],
-    "a": 0
+    "a": 2
    },
    {
     "t": "mc",
@@ -1143,8 +1143,8 @@
     "q": "Neil would like to get very good at…",
     "o": [
      "a foreign language",
-     "skydiving",
-     "cooking"
+     "cooking",
+     "skydiving"
     ],
     "a": 0
    },
@@ -1153,8 +1153,8 @@
     "q": "Beth says travelling is difficult because of…",
     "o": [
      "time and money",
-     "her family",
-     "the weather"
+     "the weather",
+     "her family"
     ],
     "a": 0
    },
@@ -1179,8 +1179,8 @@
     "q": "What do Neil and Georgie talk about?",
     "o": [
      "good and bad things about city life",
-     "the history of London",
-     "their favourite villages"
+     "their favourite villages",
+     "the history of London"
     ],
     "a": 0
    }
@@ -1190,11 +1190,11 @@
     "t": "mc",
     "q": "'Bustling' means…",
     "o": [
+     "old",
      "busy, with lots of activity",
-     "quiet",
-     "old"
+     "quiet"
     ],
-    "a": 0
+    "a": 1
    },
    {
     "t": "mc",
@@ -1215,21 +1215,21 @@
     "t": "mc",
     "q": "Which is a bad thing about London?",
     "o": [
-     "It's noisy and expensive.",
      "There's no public transport.",
+     "It's noisy and expensive.",
      "There's nothing to do."
     ],
-    "a": 0
+    "a": 1
    },
    {
     "t": "mc",
     "q": "Georgie used to live in…",
     "o": [
-     "Barcelona",
      "Paris",
-     "Rome"
+     "Rome",
+     "Barcelona"
     ],
-    "a": 0
+    "a": 2
    },
    {
     "t": "mc",
@@ -1256,11 +1256,11 @@
     "t": "mc",
     "q": "What is the main topic?",
     "o": [
-     "extreme sports and taking risks",
+     "the Olympics",
      "football",
-     "the Olympics"
+     "extreme sports and taking risks"
     ],
-    "a": 0
+    "a": 2
    }
   ],
   "ex": [
@@ -1282,8 +1282,8 @@
     "q": "Which sport would Beth definitely NOT want to do?",
     "o": [
      "bungee jumping",
-     "swimming",
-     "climbing"
+     "climbing",
+     "swimming"
     ],
     "a": 0
    },
@@ -1291,11 +1291,11 @@
     "t": "mc",
     "q": "Beth has been…",
     "o": [
-     "shark-cage diving",
      "bungee jumping",
+     "shark-cage diving",
      "skiing"
     ],
-    "a": 0
+    "a": 1
    },
    {
     "t": "tf",
@@ -1306,11 +1306,11 @@
     "t": "mc",
     "q": "Does Neil think he is adventurous?",
     "o": [
+     "He doesn't say",
      "Not really",
-     "Yes, very",
-     "He doesn't say"
+     "Yes, very"
     ],
-    "a": 0
+    "a": 1
    }
   ]
  },
@@ -1327,11 +1327,11 @@
     "t": "mc",
     "q": "What is the main topic?",
     "o": [
-     "going to the dentist",
      "going to the gym",
+     "going to the dentist",
      "healthy food"
     ],
-    "a": 0
+    "a": 1
    }
   ],
   "ex": [
@@ -1369,9 +1369,9 @@
     "t": "mc",
     "q": "Braces help to make your teeth…",
     "o": [
-     "white",
+     "strong",
      "straight",
-     "strong"
+     "white"
     ],
     "a": 1
    },
@@ -1401,8 +1401,8 @@
     "q": "What is the main topic?",
     "o": [
      "money: saving and spending",
-     "shopping for clothes",
-     "banks"
+     "banks",
+     "shopping for clothes"
     ],
     "a": 0
    }
@@ -1412,21 +1412,21 @@
     "t": "mc",
     "q": "Neil is saving for…",
     "o": [
-     "a car",
      "a holiday",
+     "a car",
      "a house"
     ],
-    "a": 1
+    "a": 0
    },
    {
     "t": "mc",
     "q": "Georgie wants a big trip for her 30th birthday, maybe to…",
     "o": [
-     "Peru",
      "Japan",
-     "Australia"
+     "Australia",
+     "Peru"
     ],
-    "a": 0
+    "a": 2
    },
    {
     "t": "tf",
@@ -1447,11 +1447,11 @@
     "t": "mc",
     "q": "If you 'can't afford' something, you…",
     "o": [
-     "don't have enough money for it",
      "don't want it",
-     "already have it"
+     "already have it",
+     "don't have enough money for it"
     ],
-    "a": 0
+    "a": 2
    },
    {
     "t": "tf",
@@ -1473,11 +1473,11 @@
     "t": "mc",
     "q": "What do Phil and Georgie talk about?",
     "o": [
-     "housework",
      "their dream house",
+     "housework",
      "moving house"
     ],
-    "a": 0
+    "a": 1
    }
   ],
   "ex": [
@@ -1486,8 +1486,8 @@
     "q": "Why did Phil do a lot of housework at the weekend?",
     "o": [
      "Some people are coming to visit.",
-     "He is moving house.",
-     "His mum told him to."
+     "His mum told him to.",
+     "He is moving house."
     ],
     "a": 0
    },
@@ -1529,8 +1529,8 @@
     "q": "To 'put off' a job means to…",
     "o": [
      "do it later",
-     "do it quickly",
-     "do it together"
+     "do it together",
+     "do it quickly"
     ],
     "a": 0
    }
@@ -1549,11 +1549,11 @@
     "t": "mc",
     "q": "What is the main topic?",
     "o": [
-     "teachers who inspired them",
      "their exams",
-     "learning languages"
+     "learning languages",
+     "teachers who inspired them"
     ],
-    "a": 0
+    "a": 2
    }
   ],
   "ex": [
@@ -1571,11 +1571,11 @@
     "t": "mc",
     "q": "In his class, they sang…",
     "o": [
-     "karaoke with new words",
      "in a choir",
+     "karaoke with new words",
      "the national anthem"
     ],
-    "a": 0
+    "a": 1
    },
    {
     "t": "tf",
@@ -1586,21 +1586,21 @@
     "t": "mc",
     "q": "Neil's favourite teacher was a…",
     "o": [
-     "university professor",
      "primary school teacher",
+     "university professor",
      "sports coach"
     ],
-    "a": 0
+    "a": 1
    },
    {
     "t": "mc",
     "q": "Neil's teacher knew a lot and was also…",
     "o": [
-     "charismatic",
+     "very young",
      "very strict",
-     "very young"
+     "charismatic"
     ],
-    "a": 0
+    "a": 2
    },
    {
     "t": "mc",
@@ -1627,11 +1627,11 @@
     "t": "mc",
     "q": "What do Neil and Georgie talk about?",
     "o": [
-     "wishes and what they would do with lots of money",
+     "the weather in winter",
      "their real jobs",
-     "the weather in winter"
+     "wishes and what they would do with lots of money"
     ],
-    "a": 0
+    "a": 2
    }
   ],
   "ex": [
@@ -1649,11 +1649,11 @@
     "t": "mc",
     "q": "If he won the lottery, Neil would have a…",
     "o": [
-     "recording studio",
      "swimming pool",
+     "recording studio",
      "football team"
     ],
-    "a": 0
+    "a": 1
    },
    {
     "t": "mc",
@@ -1669,19 +1669,19 @@
     "t": "mc",
     "q": "'Materialistic' people are very interested in…",
     "o": [
+     "other people",
      "expensive things",
-     "nature",
-     "other people"
+     "nature"
     ],
-    "a": 0
+    "a": 1
    },
    {
     "t": "mc",
     "q": "To 'splash out' means to…",
     "o": [
      "spend a lot of money on something nice",
-     "go swimming",
-     "save money"
+     "save money",
+     "go swimming"
     ],
     "a": 0
    },
@@ -1704,11 +1704,11 @@
     "t": "mc",
     "q": "What is the video about?",
     "o": [
-     "a day in the life of a teenager in ancient Rome",
      "how Rome was built",
-     "Roman wars in England"
+     "Roman wars in England",
+     "a day in the life of a teenager in ancient Rome"
     ],
-    "a": 0
+    "a": 2
    }
   ],
   "ex": [
@@ -1716,9 +1716,9 @@
     "t": "mc",
     "q": "How old is Lucius?",
     "o": [
-     "15",
+     "25",
      "17",
-     "25"
+     "15"
     ],
     "a": 1
    },
@@ -1741,21 +1741,21 @@
     "t": "mc",
     "q": "Which languages can Lucius read and write?",
     "o": [
+     "only Latin",
      "Latin and Greek",
-     "Latin and Arabic",
-     "only Latin"
+     "Latin and Arabic"
     ],
-    "a": 0
+    "a": 1
    },
    {
     "t": "mc",
     "q": "His father taught him to run, swim and…",
     "o": [
-     "fight",
      "cook",
-     "sing"
+     "sing",
+     "fight"
     ],
-    "a": 0
+    "a": 2
    },
    {
     "t": "mc",
@@ -1793,11 +1793,11 @@
     "t": "mc",
     "q": "To move around without being seen, you would have to…",
     "o": [
-     "wear black clothes",
      "be completely naked",
-     "stay at home"
+     "stay at home",
+     "wear black clothes"
     ],
-    "a": 1
+    "a": 0
    },
    {
     "t": "tf",
@@ -1818,9 +1818,9 @@
     "t": "mc",
     "q": "If you were invisible, you would not be able to…",
     "o": [
-     "hear",
+     "speak",
      "see",
-     "speak"
+     "hear"
     ],
     "a": 1
    },
@@ -1828,21 +1828,21 @@
     "t": "mc",
     "q": "Why? Because light would go ___ your eyes.",
     "o": [
+     "away from",
      "through or around",
-     "into",
-     "away from"
+     "into"
     ],
-    "a": 0
+    "a": 1
    },
    {
     "t": "mc",
     "q": "Why would it be hard for a doctor to help you?",
     "o": [
-     "The doctor couldn't see your injury.",
+     "You couldn't pay.",
      "Doctors don't treat invisible people.",
-     "You couldn't pay."
+     "The doctor couldn't see your injury."
     ],
-    "a": 0
+    "a": 2
    }
   ]
  },
@@ -1870,9 +1870,9 @@
     "t": "mc",
     "q": "At what age did Dick Fosbury start the high jump?",
     "o": [
-     "10",
+     "21",
      "16",
-     "21"
+     "10"
     ],
     "a": 1
    },
@@ -1880,9 +1880,9 @@
     "t": "mc",
     "q": "Fosbury jumped with his ___ towards the bar.",
     "o": [
-     "face",
+     "side",
      "back",
-     "side"
+     "face"
     ],
     "a": 1
    },
@@ -1890,11 +1890,11 @@
     "t": "mc",
     "q": "Where were the 1968 Olympics?",
     "o": [
-     "Mexico",
      "Tokyo",
+     "Mexico",
      "Rome"
     ],
-    "a": 0
+    "a": 1
    },
    {
     "t": "gap",
@@ -1929,11 +1929,11 @@
     "t": "mc",
     "q": "What is the main topic?",
     "o": [
-     "staying in touch with old friends",
      "making new friends at work",
+     "staying in touch with old friends",
      "arguments between friends"
     ],
-    "a": 0
+    "a": 1
    }
   ],
   "ex": [
@@ -1941,11 +1941,11 @@
     "t": "mc",
     "q": "This weekend Becca is meeting friends from…",
     "o": [
-     "school",
      "university",
+     "school",
      "work"
     ],
-    "a": 0
+    "a": 1
    },
    {
     "t": "mc",
@@ -1961,11 +1961,11 @@
     "t": "mc",
     "q": "How do Becca and her friends keep in touch?",
     "o": [
+     "phone calls only",
      "group chats and social media",
-     "letters",
-     "phone calls only"
+     "letters"
     ],
-    "a": 0
+    "a": 1
    },
    {
     "t": "tf",
@@ -1976,21 +1976,21 @@
     "t": "mc",
     "q": "How often does Phil see old friends?",
     "o": [
+     "never",
      "every week",
-     "a couple of times a year",
-     "never"
+     "a couple of times a year"
     ],
-    "a": 1
+    "a": 2
    },
    {
     "t": "mc",
     "q": "Phil says he lost touch with some friends because…",
     "o": [
-     "they just didn't see each other for a long time",
+     "they moved to another country",
      "they had an argument",
-     "they moved to another country"
+     "they just didn't see each other for a long time"
     ],
-    "a": 0
+    "a": 2
    }
   ]
  },
@@ -2006,9 +2006,9 @@
     "t": "mc",
     "q": "What is the main message of the video?",
     "o": [
-     "Only strong willpower can break a bad habit.",
+     "Most habits are harmful, so we should try to remove all of them.",
      "Habits are loops of cue, behaviour and reward, so changing your surroundings and routine works better than good intentions.",
-     "Most habits are harmful, so we should try to remove all of them."
+     "Only strong willpower can break a bad habit."
     ],
     "a": 1
    }
@@ -2028,11 +2028,11 @@
     "t": "mc",
     "q": "Which brain chemical links the behaviour with the reward?",
     "o": [
+     "melatonin",
      "adrenaline",
-     "dopamine",
-     "melatonin"
+     "dopamine"
     ],
-    "a": 1
+    "a": 2
    },
    {
     "t": "tf",
@@ -2048,21 +2048,21 @@
     "t": "mc",
     "q": "In the 2005 study, when did students’ habits change most?",
     "o": [
-     "after they moved to a new university",
      "during exam periods",
+     "after they moved to a new university",
      "in the summer holidays"
     ],
-    "a": 0
+    "a": 1
    },
    {
     "t": "mc",
     "q": "What can a nail-biter keep on the desk, according to habit reversal training?",
     "o": [
+     "a bowl of salt",
      "a pair of gloves",
-     "a fidget toy",
-     "a bowl of salt"
+     "a fidget toy"
     ],
-    "a": 1
+    "a": 2
    },
    {
     "t": "gap",
@@ -2086,11 +2086,11 @@
     "t": "mc",
     "q": "What is the main idea?",
     "o": [
+     "Japanese films are about crime.",
      "People can give different but believable accounts of the same event.",
-     "Eyewitnesses always tell the truth.",
-     "Japanese films are about crime."
+     "Eyewitnesses always tell the truth."
     ],
-    "a": 0
+    "a": 1
    }
   ],
   "ex": [
@@ -2109,8 +2109,8 @@
     "q": "Who made the film 'Rashomon' in 1950?",
     "o": [
      "Akira Kurosawa",
-     "Ryūnosuke Akutagawa",
-     "a group of scientists"
+     "a group of scientists",
+     "Ryūnosuke Akutagawa"
     ],
     "a": 0
    },
@@ -2124,8 +2124,8 @@
     "q": "'Egocentric bias' makes us remember our own actions…",
     "o": [
      "more positively",
-     "more negatively",
-     "exactly as they happened"
+     "exactly as they happened",
+     "more negatively"
     ],
     "a": 0
    },
@@ -2133,21 +2133,21 @@
     "t": "mc",
     "q": "Two anthropologists visited the same Mexican village and…",
     "o": [
-     "described the people very differently",
+     "never published their work",
      "agreed about everything",
-     "never published their work"
+     "described the people very differently"
     ],
-    "a": 0
+    "a": 2
    },
    {
     "t": "mc",
     "q": "After the 2015 summit, news reports…",
     "o": [
-     "varied enormously",
      "were all positive",
+     "varied enormously",
      "were all negative"
     ],
-    "a": 0
+    "a": 1
    },
    {
     "t": "tf",
@@ -2168,11 +2168,11 @@
     "t": "mc",
     "q": "What is the main message?",
     "o": [
-     "Personality tests don't reveal the truth about who we are.",
      "The Myers-Briggs test is the most scientific test.",
-     "Everyone has one of 16 fixed personalities."
+     "Everyone has one of 16 fixed personalities.",
+     "Personality tests don't reveal the truth about who we are."
     ],
-    "a": 0
+    "a": 2
    }
   ],
   "ex": [
@@ -2187,31 +2187,31 @@
     "t": "mc",
     "q": "Who created it?",
     "o": [
-     "a mother and her daughter",
+     "Carl Jung",
      "a team of doctors",
-     "Carl Jung"
+     "a mother and her daughter"
     ],
-    "a": 0
+    "a": 2
    },
    {
     "t": "mc",
     "q": "Why are self-reported tests a problem?",
     "o": [
-     "People try to give the 'right' answer.",
      "They are too expensive.",
+     "People try to give the 'right' answer.",
      "They take too long."
     ],
-    "a": 0
+    "a": 1
    },
    {
     "t": "mc",
     "q": "How many people get a different type when they take the test again five weeks later?",
     "o": [
-     "almost half",
      "very few",
-     "everyone"
+     "everyone",
+     "almost half"
     ],
-    "a": 0
+    "a": 2
    },
    {
     "t": "tf",
@@ -2222,11 +2222,11 @@
     "t": "mc",
     "q": "Research suggests our personality…",
     "o": [
+     "is decided by our job",
      "can change, for example at school or when we start work",
-     "never changes",
-     "is decided by our job"
+     "never changes"
     ],
-    "a": 0
+    "a": 1
    }
   ]
  },
@@ -2242,11 +2242,11 @@
     "t": "mc",
     "q": "What does the trolley problem show?",
     "o": [
-     "Our moral choices depend on more than logic.",
+     "Trains are dangerous.",
      "Most people make no decision.",
-     "Trains are dangerous."
+     "Our moral choices depend on more than logic."
     ],
-    "a": 0
+    "a": 2
    }
   ],
   "ex": [
@@ -2254,41 +2254,41 @@
     "t": "mc",
     "q": "Who created the dilemma in 1967?",
     "o": [
+     "a psychologist in Japan",
      "the philosopher Philippa Foot",
-     "a train driver",
-     "a psychologist in Japan"
+     "a train driver"
     ],
-    "a": 0
+    "a": 1
    },
    {
     "t": "mc",
     "q": "How many people say it's OK to pull the switch?",
     "o": [
+     "about 90%",
      "about 10%",
-     "about 50%",
-     "about 90%"
+     "about 50%"
     ],
-    "a": 2
+    "a": 0
    },
    {
     "t": "mc",
     "q": "How many say it's OK to push the large man off the bridge?",
     "o": [
-     "about 10%",
+     "about 90%",
      "about 50%",
-     "about 90%"
+     "about 10%"
     ],
-    "a": 0
+    "a": 2
    },
    {
     "t": "mc",
     "q": "Utilitarianism says the right choice is the one that…",
     "o": [
-     "helps the greatest number of people",
      "follows the law",
+     "helps the greatest number of people",
      "feels right"
     ],
-    "a": 0
+    "a": 1
    },
    {
     "t": "tf",
@@ -2300,8 +2300,8 @@
     "q": "Why does this matter today?",
     "o": [
      "Driverless cars and drones may have to make similar choices.",
-     "Trains are more common now.",
-     "Philosophers need jobs."
+     "Philosophers need jobs.",
+     "Trains are more common now."
     ],
     "a": 0
    }
@@ -2319,11 +2319,11 @@
     "t": "mc",
     "q": "What is the main idea?",
     "o": [
+     "Only Swiss people feel nostalgia.",
      "Nostalgia was once seen as a disease, but it can actually help us.",
-     "Nostalgia is a dangerous mental illness.",
-     "Only Swiss people feel nostalgia."
+     "Nostalgia is a dangerous mental illness."
     ],
-    "a": 0
+    "a": 1
    }
   ],
   "ex": [
@@ -2331,11 +2331,11 @@
     "t": "mc",
     "q": "Johannes Hofer first noticed nostalgia in…",
     "o": [
-     "Swiss soldiers serving abroad",
      "French writers",
-     "sailors"
+     "sailors",
+     "Swiss soldiers serving abroad"
     ],
-    "a": 0
+    "a": 2
    },
    {
     "t": "mc",
@@ -2366,11 +2366,11 @@
     "t": "mc",
     "q": "Studies show that nostalgia can increase…",
     "o": [
+     "loneliness",
      "self-esteem and feeling connected to others",
-     "stress",
-     "loneliness"
+     "stress"
     ],
-    "a": 0
+    "a": 1
    },
    {
     "t": "mc",
@@ -2396,11 +2396,11 @@
     "t": "mc",
     "q": "What is the video mainly about?",
     "o": [
+     "how to paint a self-portrait",
      "how Kahlo's life shaped her art",
-     "the history of Mexican cinema",
-     "how to paint a self-portrait"
+     "the history of Mexican cinema"
     ],
-    "a": 0
+    "a": 1
    }
   ],
   "ex": [
@@ -2415,19 +2415,19 @@
     "t": "mc",
     "q": "How did she paint while she was recovering?",
     "o": [
+     "with her left hand",
      "with a special easel attached to her bed",
-     "in a hospital art class",
-     "with her left hand"
+     "in a hospital art class"
     ],
-    "a": 0
+    "a": 1
    },
    {
     "t": "mc",
     "q": "What first made her famous?",
     "o": [
      "her self-portraits",
-     "her landscapes",
-     "her sculptures"
+     "her sculptures",
+     "her landscapes"
     ],
     "a": 0
    },
@@ -2435,11 +2435,11 @@
     "t": "mc",
     "q": "Who was her partner?",
     "o": [
+     "a doctor",
      "the painter Diego Rivera",
-     "a Surrealist poet",
-     "a doctor"
+     "a Surrealist poet"
     ],
-    "a": 0
+    "a": 1
    },
    {
     "t": "tf",
@@ -2450,11 +2450,11 @@
     "t": "mc",
     "q": "Unlike the Surrealists, Kahlo used dreamlike images to show…",
     "o": [
-     "her body and life experiences",
      "the unconscious mind",
-     "politics only"
+     "politics only",
+     "her body and life experiences"
     ],
-    "a": 0
+    "a": 2
    },
    {
     "t": "gap",
@@ -2478,11 +2478,11 @@
     "t": "mc",
     "q": "What is the main idea?",
     "o": [
-     "Fake treatments can sometimes make people feel better.",
+     "Doctors should always use placebos.",
      "All painkillers are fake.",
-     "Doctors should always use placebos."
+     "Fake treatments can sometimes make people feel better."
     ],
-    "a": 0
+    "a": 2
    }
   ],
   "ex": [
@@ -2490,31 +2490,31 @@
     "t": "mc",
     "q": "What was 'Trivaricaine'?",
     "o": [
+     "a type of sugar",
      "a fake painkiller",
-     "a new real drug",
-     "a type of sugar"
+     "a new real drug"
     ],
-    "a": 0
+    "a": 1
    },
    {
     "t": "mc",
     "q": "'Placebo' means ___ in Latin.",
     "o": [
-     "I shall please",
      "I shall heal",
+     "I shall please",
      "fake medicine"
     ],
-    "a": 0
+    "a": 1
    },
    {
     "t": "mc",
     "q": "By the 1950s, placebos were used to…",
     "o": [
+     "replace surgery",
      "test new drugs in trials",
-     "cure serious diseases",
-     "replace surgery"
+     "cure serious diseases"
     ],
-    "a": 0
+    "a": 1
    },
    {
     "t": "tf",
@@ -2525,21 +2525,21 @@
     "t": "mc",
     "q": "Placebos can cause measurable changes in…",
     "o": [
-     "blood pressure and heart rate",
      "height",
+     "blood pressure and heart rate",
      "eyesight"
     ],
-    "a": 0
+    "a": 1
    },
    {
     "t": "mc",
     "q": "What is one danger of placebos?",
     "o": [
-     "People may miss treatments that really work.",
      "They are very expensive.",
-     "They are always addictive."
+     "They are always addictive.",
+     "People may miss treatments that really work."
     ],
-    "a": 0
+    "a": 2
    }
   ]
  },
@@ -2567,31 +2567,31 @@
     "t": "mc",
     "q": "Where did Amundsen first plan to go?",
     "o": [
+     "Greenland",
      "the North Pole",
-     "Australia",
-     "Greenland"
+     "Australia"
     ],
-    "a": 0
+    "a": 1
    },
    {
     "t": "mc",
     "q": "Why did he change his plan?",
     "o": [
-     "Two Americans said they had already reached the North Pole.",
      "His ship was broken.",
-     "The Norwegian king told him to."
+     "The Norwegian king told him to.",
+     "Two Americans said they had already reached the North Pole."
     ],
-    "a": 0
+    "a": 2
    },
    {
     "t": "mc",
     "q": "Amundsen took a small team and more than a hundred…",
     "o": [
-     "dogs",
+     "motor sledges",
      "ponies",
-     "motor sledges"
+     "dogs"
     ],
-    "a": 0
+    "a": 2
    },
    {
     "t": "tf",
@@ -2611,11 +2611,11 @@
     "t": "mc",
     "q": "What did Amundsen leave at the Pole for Scott?",
     "o": [
-     "a letter",
      "food",
+     "a letter",
      "a map"
     ],
-    "a": 0
+    "a": 1
    }
   ]
  },
@@ -2631,11 +2631,11 @@
     "t": "mc",
     "q": "What is the main message?",
     "o": [
-     "Enjoying the activity itself keeps us going longer than rewards do.",
      "Money is the best motivator.",
+     "Enjoying the activity itself keeps us going longer than rewards do.",
      "Motivation can't be changed."
     ],
-    "a": 0
+    "a": 1
    }
   ],
   "ex": [
@@ -2643,21 +2643,21 @@
     "t": "mc",
     "q": "Intrinsic motivation is when you do something because…",
     "o": [
+     "your boss tells you to",
      "you enjoy it or find it meaningful",
-     "you get paid",
-     "your boss tells you to"
+     "you get paid"
     ],
-    "a": 0
+    "a": 1
    },
    {
     "t": "mc",
     "q": "Going to the dentist is an example of ___ motivation.",
     "o": [
-     "intrinsic",
      "extrinsic",
-     "no"
+     "no",
+     "intrinsic"
     ],
-    "a": 1
+    "a": 0
    },
    {
     "t": "tf",
@@ -2668,21 +2668,21 @@
     "t": "mc",
     "q": "You are more likely to keep exercising if you…",
     "o": [
-     "choose classes you enjoy",
      "only think about your muscles",
+     "choose classes you enjoy",
      "exercise alone"
     ],
-    "a": 0
+    "a": 1
    },
    {
     "t": "mc",
     "q": "Military cadets with both kinds of motivation were…",
     "o": [
-     "less motivated overall",
+     "the same as the others",
      "the most successful",
-     "the same as the others"
+     "less motivated overall"
     ],
-    "a": 0
+    "a": 2
    },
    {
     "t": "mc",
@@ -2727,31 +2727,31 @@
     "t": "mc",
     "q": "Her research on coal helped to make better…",
     "o": [
-     "gas masks",
      "batteries",
+     "gas masks",
      "medicines"
     ],
-    "a": 0
+    "a": 1
    },
    {
     "t": "mc",
     "q": "What was 'Photo 51'?",
     "o": [
-     "the most famous x-ray image of DNA",
+     "a picture of a virus",
      "a photo of Franklin",
-     "a picture of a virus"
+     "the most famous x-ray image of DNA"
     ],
-    "a": 0
+    "a": 2
    },
    {
     "t": "mc",
     "q": "How did Watson and Crick see the photo?",
     "o": [
-     "Maurice Wilkins showed it to them without her knowing.",
      "Franklin sent it to them.",
+     "Maurice Wilkins showed it to them without her knowing.",
      "They found it in a journal."
     ],
-    "a": 0
+    "a": 1
    },
    {
     "t": "tf",
@@ -2784,11 +2784,11 @@
     "t": "mc",
     "q": "According to the video, a convincing argument depends on…",
     "o": [
-     "what the audience believes, who they trust and what they value",
      "speaking loudly and confidently",
+     "what the audience believes, who they trust and what they value",
      "having more facts than the other person"
     ],
-    "a": 0
+    "a": 1
    }
   ],
   "ex": [
@@ -2796,11 +2796,11 @@
     "t": "mc",
     "q": "In the dinner party puzzle, most people's first answer is…",
     "o": [
-     "wrong",
+     "impossible to check",
      "right",
-     "impossible to check"
+     "wrong"
     ],
-    "a": 0
+    "a": 2
    },
    {
     "t": "tf",
@@ -2812,8 +2812,8 @@
     "q": "In the 2005 study, some people who read that no weapons were found…",
     "o": [
      "became even more sure of their original view",
-     "changed their minds at once",
-     "stopped reading the news"
+     "stopped reading the news",
+     "changed their minds at once"
     ],
     "a": 0
    },
@@ -2821,31 +2821,31 @@
     "t": "mc",
     "q": "Gödel's proof was accepted because it…",
     "o": [
-     "used ideas everyone in the field already agreed on",
      "came from a famous professor",
-     "was very short"
+     "was very short",
+     "used ideas everyone in the field already agreed on"
     ],
-    "a": 0
+    "a": 2
    },
    {
     "t": "mc",
     "q": "In the climate study, what made people accept the facts?",
     "o": [
-     "data from a trusted official source",
+     "pressure from friends",
      "a funny video",
-     "pressure from friends"
+     "data from a trusted official source"
     ],
-    "a": 0
+    "a": 2
    },
    {
     "t": "mc",
     "q": "Liberals were more convinced by arguments about…",
     "o": [
-     "fairness",
      "loyalty",
+     "fairness",
      "money"
     ],
-    "a": 0
+    "a": 1
    }
   ]
  },
@@ -2874,8 +2874,8 @@
     "q": "Where was Fleming when the mould grew?",
     "o": [
      "on holiday",
-     "at a conference",
-     "in hospital"
+     "in hospital",
+     "at a conference"
     ],
     "a": 0
    },
@@ -2883,19 +2883,19 @@
     "t": "mc",
     "q": "What did Fleming notice around the mould?",
     "o": [
-     "There were no bacteria.",
      "There were more bacteria.",
+     "There were no bacteria.",
      "The dish had changed colour."
     ],
-    "a": 0
+    "a": 1
    },
    {
     "t": "mc",
     "q": "Penicillin kills bacteria by damaging their…",
     "o": [
      "cell walls",
-     "food",
-     "DNA"
+     "DNA",
+     "food"
     ],
     "a": 0
    },
@@ -2913,11 +2913,11 @@
     "t": "mc",
     "q": "Why shouldn't doctors give too much penicillin?",
     "o": [
-     "Bacteria become resistant to it.",
+     "It harms our own cells.",
      "It is very expensive.",
-     "It harms our own cells."
+     "Bacteria become resistant to it."
     ],
-    "a": 0
+    "a": 2
    },
    {
     "t": "tf",
@@ -2938,11 +2938,11 @@
     "t": "mc",
     "q": "According to the video, persuasion is different from explanation because it…",
     "o": [
+     "is only for politicians",
      "has to take apart part of the audience's existing view and rebuild it",
-     "only uses facts",
-     "is only for politicians"
+     "only uses facts"
     ],
-    "a": 0
+    "a": 1
    }
   ],
   "ex": [
@@ -2950,31 +2950,31 @@
     "t": "mc",
     "q": "Barry Schwartz argues that too much choice…",
     "o": [
-     "can make people unhappy",
      "makes shopping faster",
+     "can make people unhappy",
      "is always positive"
     ],
-    "a": 0
+    "a": 1
    },
    {
     "t": "mc",
     "q": "Elizabeth Gilbert wanted people to think of genius as something…",
     "o": [
-     "that comes to people from time to time",
+     "only artists have",
      "you are born with",
-     "only artists have"
+     "that comes to people from time to time"
     ],
-    "a": 0
+    "a": 2
    },
    {
     "t": "mc",
     "q": "An 'intuition pump' is language that…",
     "o": [
-     "makes a new idea seem more believable",
+     "summarises the talk",
      "makes the audience laugh",
-     "summarises the talk"
+     "makes a new idea seem more believable"
     ],
-    "a": 0
+    "a": 2
    },
    {
     "t": "mc",
@@ -2996,10 +2996,10 @@
     "q": "Which is NOT one of the extra tools suggested?",
     "o": [
      "humour early on",
-     "an anecdote",
-     "speaking as fast as possible"
+     "speaking as fast as possible",
+     "an anecdote"
     ],
-    "a": 2
+    "a": 1
    },
    {
     "t": "tf",
@@ -3020,11 +3020,11 @@
     "t": "mc",
     "q": "What is Russell's main concern about the way AI is built today?",
     "o": [
+     "AI is too expensive for most companies.",
      "Systems are given a fixed objective and pursue it without regard for anything else.",
-     "Computers are not fast enough.",
-     "AI is too expensive for most companies."
+     "Computers are not fast enough."
     ],
-    "a": 0
+    "a": 1
    }
   ],
   "ex": [
@@ -3032,21 +3032,21 @@
     "t": "mc",
     "q": "The coffee example shows that humans, unlike AI…",
     "o": [
-     "take other things we care about into account",
      "always follow orders exactly",
+     "take other things we care about into account",
      "work faster"
     ],
-    "a": 0
+    "a": 1
    },
    {
     "t": "mc",
     "q": "What could happen if an AI fixed ocean acidification in the most efficient way?",
     "o": [
-     "It might use up a quarter of the oxygen in the atmosphere.",
      "It might freeze the oceans.",
-     "It might stop working."
+     "It might stop working.",
+     "It might use up a quarter of the oxygen in the atmosphere."
     ],
-    "a": 0
+    "a": 2
    },
    {
     "t": "mc",
@@ -3062,11 +3062,11 @@
     "t": "mc",
     "q": "Which ancient thinker imagined machines replacing workers?",
     "o": [
+     "Socrates",
      "Aristotle",
-     "Plato",
-     "Socrates"
+     "Plato"
     ],
-    "a": 0
+    "a": 1
    },
    {
     "t": "mc",
@@ -3082,11 +3082,11 @@
     "t": "mc",
     "q": "In half-automated warehouses, what do humans still do?",
     "o": [
-     "pick objects off the shelves",
+     "build the shelves",
      "drive the robots",
-     "build the shelves"
+     "pick objects off the shelves"
     ],
-    "a": 0
+    "a": 2
    }
   ]
  },
@@ -3102,11 +3102,11 @@
     "t": "mc",
     "q": "What is the main message?",
     "o": [
-     "Short bursts of stress can help, but long-term stress is harmful and can be managed.",
      "All stress is bad for you.",
+     "Short bursts of stress can help, but long-term stress is harmful and can be managed.",
      "Stress only affects teenagers."
     ],
-    "a": 0
+    "a": 1
    }
   ],
   "ex": [
@@ -3115,8 +3115,8 @@
     "q": "The 'fight or flight' response originally evolved to help us…",
     "o": [
      "escape life-threatening danger",
-     "digest food",
-     "sleep better"
+     "sleep better",
+     "digest food"
     ],
     "a": 0
    },
@@ -3124,11 +3124,11 @@
     "t": "mc",
     "q": "Which two stress hormones are named?",
     "o": [
-     "adrenaline and cortisol",
      "insulin and melatonin",
-     "oxytocin and serotonin"
+     "oxytocin and serotonin",
+     "adrenaline and cortisol"
     ],
-    "a": 0
+    "a": 2
    },
    {
     "t": "tf",
@@ -3139,19 +3139,19 @@
     "t": "mc",
     "q": "After a single stressful event, stress hormones are normally released for about…",
     "o": [
-     "15 to 30 minutes",
      "2 to 3 hours",
-     "a whole day"
+     "a whole day",
+     "15 to 30 minutes"
     ],
-    "a": 0
+    "a": 2
    },
    {
     "t": "mc",
     "q": "Long-term stress can lead to…",
     "o": [
      "sleeplessness, brain fog and heart disease",
-     "better memory",
-     "more energy"
+     "more energy",
+     "better memory"
     ],
     "a": 0
    },
@@ -3159,11 +3159,11 @@
     "t": "mc",
     "q": "Spending time with others may reduce stress because of the hormone…",
     "o": [
-     "oxytocin",
+     "adrenaline",
      "cortisol",
-     "adrenaline"
+     "oxytocin"
     ],
-    "a": 0
+    "a": 2
    }
   ]
  },
@@ -3179,11 +3179,11 @@
     "t": "mc",
     "q": "What is the main idea?",
     "o": [
-     "A sustainable, positive future is achievable with today's tools.",
      "Cities will disappear by 2125.",
-     "Technology will destroy nature."
+     "Technology will destroy nature.",
+     "A sustainable, positive future is achievable with today's tools."
     ],
-    "a": 0
+    "a": 2
    }
   ],
   "ex": [
@@ -3192,8 +3192,8 @@
     "q": "The visions are inspired by 'solarpunk', a movement that imagines…",
     "o": [
      "humans, nature and technology living in harmony",
-     "cities run only by robots",
-     "life on other planets"
+     "life on other planets",
+     "cities run only by robots"
     ],
     "a": 0
    },
@@ -3202,8 +3202,8 @@
     "q": "In future Los Angeles, people pay for public transport by…",
     "o": [
      "contributing skills such as gardening or entertainment",
-     "paying with phones",
-     "working for the city"
+     "working for the city",
+     "paying with phones"
     ],
     "a": 0
    },
@@ -3211,41 +3211,41 @@
     "t": "mc",
     "q": "In LA, old parking spaces have been turned into…",
     "o": [
+     "new car parks",
      "water-efficient farms",
-     "parks for dogs",
-     "new car parks"
+     "parks for dogs"
     ],
-    "a": 0
+    "a": 1
    },
    {
     "t": "mc",
     "q": "How did Lagos protect itself from flooding?",
     "o": [
-     "by restoring the wetlands",
+     "by moving the city",
      "by building a huge wall",
-     "by moving the city"
+     "by restoring the wetlands"
     ],
-    "a": 0
+    "a": 2
    },
    {
     "t": "mc",
     "q": "In São Paulo, what cleans the toxic soil?",
     "o": [
+     "bacteria from the sea",
      "mushrooms",
-     "bees",
-     "bacteria from the sea"
+     "bees"
     ],
-    "a": 0
+    "a": 1
    },
    {
     "t": "mc",
     "q": "Which real city has urban farms on skyscrapers and in old prisons?",
     "o": [
-     "Singapore",
      "Prague",
-     "Vancouver"
+     "Vancouver",
+     "Singapore"
     ],
-    "a": 0
+    "a": 2
    }
   ]
  },
@@ -3283,11 +3283,11 @@
     "t": "mc",
     "q": "A Gini index of 0 means…",
     "o": [
-     "perfect equality",
      "perfect inequality",
+     "perfect equality",
      "no data"
     ],
-    "a": 0
+    "a": 1
    },
    {
     "t": "gap",
@@ -3306,31 +3306,31 @@
     "t": "mc",
     "q": "After China became more capitalist, its Gini index…",
     "o": [
-     "rose sharply",
+     "stayed the same",
      "fell",
-     "stayed the same"
+     "rose sharply"
     ],
-    "a": 0
+    "a": 2
    },
    {
     "t": "mc",
     "q": "How do countries like France reduce inequality?",
     "o": [
-     "progressive taxes",
      "lower wages",
-     "closing businesses"
+     "closing businesses",
+     "progressive taxes"
     ],
-    "a": 0
+    "a": 2
    },
    {
     "t": "mc",
     "q": "After tax, inequality in France is roughly ___ lower than in the US.",
     "o": [
-     "20%",
      "50%",
-     "5%"
+     "5%",
+     "20%"
     ],
-    "a": 0
+    "a": 2
    }
   ]
  },
@@ -3346,11 +3346,11 @@
     "t": "mc",
     "q": "Which word is the video about?",
     "o": [
-     "you",
      "know",
-     "pep rally"
+     "pep rally",
+     "you"
     ],
-    "a": 0
+    "a": 2
    }
   ],
   "ex": [
@@ -3373,11 +3373,11 @@
     "t": "mc",
     "q": "In Hausa, the form of 'you' depends on the listener's…",
     "o": [
+     "job",
      "gender",
-     "age",
-     "job"
+     "age"
     ],
-    "a": 0
+    "a": 1
    },
    {
     "t": "mc",
@@ -3393,21 +3393,21 @@
     "t": "mc",
     "q": "How many forms of 'you' are listed for Spanish?",
     "o": [
-     "three",
      "five",
-     "seven"
+     "seven",
+     "three"
     ],
-    "a": 1
+    "a": 0
    },
    {
     "t": "mc",
     "q": "Why might Korean or Thai speakers leave out 'you'?",
     "o": [
+     "to speak faster",
      "to avoid using the wrong form and seeming rude",
-     "because there is no word for it",
-     "to speak faster"
+     "because there is no word for it"
     ],
-    "a": 0
+    "a": 1
    }
   ]
  },
@@ -3435,41 +3435,41 @@
     "t": "mc",
     "q": "'A drug reduces heart attacks by 40%' is an example of…",
     "o": [
-     "relative risk",
      "absolute risk",
+     "relative risk",
      "a rate"
     ],
-    "a": 0
+    "a": 1
    },
    {
     "t": "mc",
     "q": "In the mammography review, deaths fell from…",
     "o": [
+     "10 to 6 in 1,000",
      "5 in 1,000 to 4 in 1,000",
-     "50 to 40 in 100",
-     "10 to 6 in 1,000"
+     "50 to 40 in 100"
     ],
-    "a": 0
+    "a": 1
    },
    {
     "t": "mc",
     "q": "That is a relative risk reduction of 20%, but an absolute reduction of about…",
     "o": [
-     "0.1%",
+     "20%",
      "10%",
-     "20%"
+     "0.1%"
     ],
-    "a": 0
+    "a": 2
    },
    {
     "t": "mc",
     "q": "In the drug example, absolute risk fell from 1% to…",
     "o": [
-     "0.6%",
+     "0.1%",
      "0.4%",
-     "0.1%"
+     "0.6%"
     ],
-    "a": 0
+    "a": 2
    },
    {
     "t": "tf",
@@ -3500,11 +3500,11 @@
     "t": "mc",
     "q": "What is the main idea?",
     "o": [
-     "Understanding how disinformation is made helps protect people against it.",
      "Social media should be banned before elections.",
+     "Understanding how disinformation is made helps protect people against it.",
      "Young people never vote."
     ],
-    "a": 0
+    "a": 1
    }
   ],
   "ex": [
@@ -3512,41 +3512,41 @@
     "t": "mc",
     "q": "In the 2019 study, people who played a game as a disinformation producer later…",
     "o": [
-     "trusted disinformation much less",
      "believed it more",
-     "stopped using social media"
+     "stopped using social media",
+     "trusted disinformation much less"
     ],
-    "a": 0
+    "a": 2
    },
    {
     "t": "mc",
     "q": "'Confirmation bias' means people tend to believe information that…",
     "o": [
-     "supports what they already think",
      "comes from experts",
+     "supports what they already think",
      "is the newest"
     ],
-    "a": 0
+    "a": 1
    },
    {
     "t": "mc",
     "q": "Instead of changing young voters' minds, Quo would probably try to…",
     "o": [
+     "ignore them",
      "stop them from voting",
-     "pay them",
-     "ignore them"
+     "pay them"
     ],
-    "a": 0
+    "a": 1
    },
    {
     "t": "mc",
     "q": "Which false voting information is suggested?",
     "o": [
+     "that only adults over 30 can vote",
      "that you can vote by text or app, or on the wrong day",
-     "that voting is cancelled",
-     "that only adults over 30 can vote"
+     "that voting is cancelled"
     ],
-    "a": 0
+    "a": 1
    },
    {
     "t": "tf",
@@ -3557,11 +3557,11 @@
     "t": "mc",
     "q": "Why would the troll contact local journalists?",
     "o": [
-     "Media coverage gives the rumours more legitimacy.",
      "To apologise",
-     "To get a job"
+     "To get a job",
+     "Media coverage gives the rumours more legitimacy."
     ],
-    "a": 0
+    "a": 2
    }
   ]
  },
@@ -3577,11 +3577,11 @@
     "t": "mc",
     "q": "What does neuroscience suggest?",
     "o": [
+     "The brain stops changing at 16.",
      "There is no single age; maturity comes in waves.",
-     "Everyone becomes an adult at exactly 18.",
-     "The brain stops changing at 16."
+     "Everyone becomes an adult at exactly 18."
     ],
-    "a": 0
+    "a": 1
    }
   ],
   "ex": [
@@ -3589,11 +3589,11 @@
     "t": "mc",
     "q": "During development, grey matter…",
     "o": [
-     "is reduced by selective pruning",
+     "does not change",
      "increases",
-     "does not change"
+     "is reduced by selective pruning"
     ],
-    "a": 0
+    "a": 2
    },
    {
     "t": "mc",
@@ -3614,31 +3614,31 @@
     "t": "mc",
     "q": "On reasoning and problem-solving tests, teenagers perform as well as adults from about age…",
     "o": [
-     "12",
      "16",
+     "12",
      "25"
     ],
-    "a": 1
+    "a": 0
    },
    {
     "t": "mc",
     "q": "With emotional or social elements, 18–21-year-olds behave more like…",
     "o": [
-     "younger teenagers",
      "older adults",
-     "children"
+     "children",
+     "younger teenagers"
     ],
-    "a": 0
+    "a": 2
    },
    {
     "t": "mc",
     "q": "Some scientists argue juvenile courts should include people…",
     "o": [
+     "over 30",
      "in their late teens and early twenties",
-     "under 12 only",
-     "over 30"
+     "under 12 only"
     ],
-    "a": 0
+    "a": 1
    }
   ]
  },
@@ -3666,11 +3666,11 @@
     "t": "mc",
     "q": "Why did the researchers do the 2011 music study?",
     "o": [
+     "to prove a real effect",
      "to show how a statistical method can be misused",
-     "to sell music",
-     "to prove a real effect"
+     "to sell music"
     ],
-    "a": 0
+    "a": 1
    },
    {
     "t": "gap",
@@ -3684,11 +3684,11 @@
     "t": "mc",
     "q": "A p-value of .05 or below is usually called…",
     "o": [
+     "a null hypothesis",
      "statistically significant",
-     "proof",
-     "a null hypothesis"
+     "proof"
     ],
-    "a": 0
+    "a": 1
    },
    {
     "t": "tf",
@@ -3699,19 +3699,19 @@
     "t": "mc",
     "q": "'P-hacking' is like…",
     "o": [
-     "throwing darts until you hit the bullseye and only showing that throw",
      "checking your results twice",
-     "publishing every test"
+     "publishing every test",
+     "throwing darts until you hit the bullseye and only showing that throw"
     ],
-    "a": 0
+    "a": 2
    },
    {
     "t": "mc",
     "q": "What is the suggested solution?",
     "o": [
      "pre-registering the plan before the experiment",
-     "using bigger groups only",
-     "banning p-values"
+     "banning p-values",
+     "using bigger groups only"
     ],
     "a": 0
    }
@@ -3741,19 +3741,19 @@
     "t": "mc",
     "q": "Without any guidance, most people would feel…",
     "o": [
-     "paralysed",
+     "bored",
      "inspired",
-     "bored"
+     "paralysed"
     ],
-    "a": 0
+    "a": 2
    },
    {
     "t": "mc",
     "q": "What was the problem with the Viking landers' thrusters?",
     "o": [
      "They left Earth chemicals in the soil samples.",
-     "They were too slow.",
-     "They used too much electricity."
+     "They used too much electricity.",
+     "They were too slow."
     ],
     "a": 0
    },
@@ -3761,31 +3761,31 @@
     "t": "mc",
     "q": "How did the Pathfinder mission solve it?",
     "o": [
+     "with a skycrane",
      "with an airbag system",
-     "with a parachute only",
-     "with a skycrane"
+     "with a parachute only"
     ],
-    "a": 0
+    "a": 1
    },
    {
     "t": "mc",
     "q": "Curiosity was landed by a 'skycrane', similar to…",
     "o": [
-     "a claw machine in a toy shop",
      "a helicopter",
+     "a claw machine in a toy shop",
      "a lift"
     ],
-    "a": 0
+    "a": 1
    },
    {
     "t": "mc",
     "q": "A water system for astronauts on Mars might also help…",
     "o": [
-     "farmers in drought-stricken regions",
+     "space tourists",
      "car factories",
-     "space tourists"
+     "farmers in drought-stricken regions"
     ],
-    "a": 0
+    "a": 2
    },
    {
     "t": "tf",
@@ -3806,11 +3806,11 @@
     "t": "mc",
     "q": "What is the story about?",
     "o": [
-     "a woman who rescued thousands of children during the war",
      "the history of the Warsaw Ghetto's buildings",
+     "a woman who rescued thousands of children during the war",
      "a German officer"
     ],
-    "a": 0
+    "a": 1
    }
   ],
   "ex": [
@@ -3818,31 +3818,31 @@
     "t": "mc",
     "q": "What was in the glass jar she threw to Janina?",
     "o": [
-     "the names of over 2,000 Jewish children",
+     "forged passports",
      "money for the resistance",
-     "forged passports"
+     "the names of over 2,000 Jewish children"
     ],
-    "a": 0
+    "a": 2
    },
    {
     "t": "mc",
     "q": "Her father was a doctor who…",
     "o": [
-     "treated poor Jewish patients other doctors refused",
      "worked for the government",
-     "lived in Germany"
+     "lived in Germany",
+     "treated poor Jewish patients other doctors refused"
     ],
-    "a": 0
+    "a": 2
    },
    {
     "t": "mc",
     "q": "How did Sendler get into the ghetto?",
     "o": [
-     "with passes to check for typhus",
      "by climbing the walls",
-     "as a Gestapo officer"
+     "as a Gestapo officer",
+     "with passes to check for typhus"
     ],
-    "a": 0
+    "a": 2
    },
    {
     "t": "mc",
@@ -3863,11 +3863,11 @@
     "t": "mc",
     "q": "How was she saved from execution?",
     "o": [
+     "The war ended that day.",
      "Zegota paid the Gestapo a large bribe.",
-     "Janina found her a lawyer.",
-     "The war ended that day."
+     "Janina found her a lawyer."
     ],
-    "a": 0
+    "a": 1
    }
   ]
  },
@@ -3883,11 +3883,11 @@
     "t": "mc",
     "q": "What is the video's conclusion?",
     "o": [
-     "Language users themselves increasingly shape what dictionaries include.",
      "Dictionaries never change.",
-     "One expert should decide what words mean."
+     "One expert should decide what words mean.",
+     "Language users themselves increasingly shape what dictionaries include."
     ],
-    "a": 0
+    "a": 2
    }
   ],
   "ex": [
@@ -3903,8 +3903,8 @@
     "q": "Webster wanted his dictionary to…",
     "o": [
      "give the United States its own version of English",
-     "copy British spelling exactly",
-     "remove all slang"
+     "remove all slang",
+     "copy British spelling exactly"
     ],
     "a": 0
    },
@@ -3912,11 +3912,11 @@
     "t": "mc",
     "q": "Most dictionaries in Webster's time were 'prescriptive', meaning they…",
     "o": [
-     "said how words should be used",
+     "only listed new words",
      "recorded how people really spoke",
-     "only listed new words"
+     "said how words should be used"
     ],
-    "a": 0
+    "a": 2
    },
    {
     "t": "tf",
@@ -3927,31 +3927,31 @@
     "t": "mc",
     "q": "Today a word is added if it has…",
     "o": [
-     "widespread, sustained and meaningful use",
      "approval from the government",
-     "a long history in literature"
+     "a long history in literature",
+     "widespread, sustained and meaningful use"
     ],
-    "a": 0
+    "a": 2
    },
    {
     "t": "mc",
     "q": "Merriam-Webster's word of the year in 2019 was…",
     "o": [
-     "they",
      "selfie",
+     "they",
      "woke"
     ],
-    "a": 0
+    "a": 1
    },
    {
     "t": "mc",
     "q": "Lexicographers now also track…",
     "o": [
-     "which words users search for most",
+     "newspaper sales",
      "what politicians say",
-     "newspaper sales"
+     "which words users search for most"
     ],
-    "a": 0
+    "a": 2
    }
   ]
  },
@@ -3979,11 +3979,11 @@
     "t": "mc",
     "q": "Speakers of Danish, Norwegian and Swedish…",
     "o": [
-     "can usually understand each other",
      "need interpreters",
-     "share one official language"
+     "share one official language",
+     "can usually understand each other"
     ],
-    "a": 0
+    "a": 2
    },
    {
     "t": "mc",
@@ -3999,21 +3999,21 @@
     "t": "mc",
     "q": "Standard Italian is based on the dialect of…",
     "o": [
-     "Florence",
+     "Milan",
      "Rome",
-     "Milan"
+     "Florence"
     ],
-    "a": 0
+    "a": 2
    },
    {
     "t": "mc",
     "q": "In the 1999 study, landlords were more likely to reject callers who spoke…",
     "o": [
+     "with a British accent",
      "African-American Vernacular English",
-     "Standard American English",
-     "with a British accent"
+     "Standard American English"
     ],
-    "a": 0
+    "a": 1
    },
    {
     "t": "tf",
@@ -4024,11 +4024,11 @@
     "t": "mc",
     "q": "Instead of 'dialect', many linguists prefer the term…",
     "o": [
+     "slang",
      "variety",
-     "accent",
-     "slang"
+     "accent"
     ],
-    "a": 0
+    "a": 1
    }
   ]
  },
@@ -4045,8 +4045,8 @@
     "q": "What central problem does the thought experiment explore?",
     "o": [
      "the lack of transparency in AI and what it means for accountability",
-     "how to choose a partner",
-     "whether marriage is outdated"
+     "whether marriage is outdated",
+     "how to choose a partner"
     ],
     "a": 0
    }
@@ -4056,11 +4056,11 @@
     "t": "mc",
     "q": "How accurate is the imaginary AI model?",
     "o": [
-     "95%",
      "75%",
-     "100%"
+     "100%",
+     "95%"
     ],
-    "a": 0
+    "a": 2
    },
    {
     "t": "mc",
@@ -4076,19 +4076,19 @@
     "t": "mc",
     "q": "Which other uses of predictive AI are mentioned?",
     "o": [
-     "loan repayment and parole decisions",
+     "medical diagnosis",
      "weather forecasting",
-     "medical diagnosis"
+     "loan repayment and parole decisions"
     ],
-    "a": 0
+    "a": 2
    },
    {
     "t": "mc",
     "q": "Prioritising 'authenticity' over accuracy means…",
     "o": [
      "needing to understand the reasons before acting",
-     "trusting the machine completely",
-     "ignoring the prediction"
+     "ignoring the prediction",
+     "trusting the machine completely"
     ],
     "a": 0
    },
@@ -4104,11 +4104,11 @@
     "t": "mc",
     "q": "A 'self-fulfilling prediction' could make the AI's success rate…",
     "o": [
+     "impossible to measure",
      "artificially high",
-     "lower",
-     "impossible to measure"
+     "lower"
     ],
-    "a": 0
+    "a": 1
    }
   ]
  },
@@ -4124,11 +4124,11 @@
     "t": "mc",
     "q": "What is the video mainly about?",
     "o": [
-     "what flow is and the conditions that make it more likely",
      "how to stop using your phone",
-     "why meditation is better than work"
+     "why meditation is better than work",
+     "what flow is and the conditions that make it more likely"
     ],
-    "a": 0
+    "a": 2
    }
   ],
   "ex": [
@@ -4136,19 +4136,19 @@
     "t": "mc",
     "q": "People who experience flow more often report…",
     "o": [
-     "more positive emotions and creativity",
+     "less productivity",
      "more stress",
-     "less productivity"
+     "more positive emotions and creativity"
     ],
-    "a": 0
+    "a": 2
    },
    {
     "t": "mc",
     "q": "Psychologists describe flow as…",
     "o": [
      "an altered state of consciousness",
-     "simple concentration",
-     "a type of sleep"
+     "a type of sleep",
+     "simple concentration"
     ],
     "a": 0
    },
@@ -4162,8 +4162,8 @@
     "q": "If a task is too easy, you may…",
     "o": [
      "get bored or distracted",
-     "enter flow quickly",
-     "feel discouraged"
+     "feel discouraged",
+     "enter flow quickly"
     ],
     "a": 0
    },
@@ -4171,11 +4171,11 @@
     "t": "mc",
     "q": "Tetris keeps players in flow by…",
     "o": [
-     "making the blocks fall faster as players improve",
+     "playing music",
      "giving rewards",
-     "playing music"
+     "making the blocks fall faster as players improve"
     ],
-    "a": 0
+    "a": 2
    },
    {
     "t": "mc",
@@ -4201,11 +4201,11 @@
     "t": "mc",
     "q": "What is the central idea about the origins of laughter?",
     "o": [
+     "It developed as a way of frightening predators.",
      "It probably began as a signal of friendly, playful intent and later took on social and emotional functions.",
-     "It is unique to humans and appeared with language.",
-     "It developed as a way of frightening predators."
+     "It is unique to humans and appeared with language."
     ],
-    "a": 0
+    "a": 1
    }
   ],
   "ex": [
@@ -4213,11 +4213,11 @@
     "t": "mc",
     "q": "In the late 1990s, researchers discovered that ___ 'giggle' when tickled.",
     "o": [
-     "rats",
+     "fish",
      "cats",
-     "fish"
+     "rats"
     ],
-    "a": 0
+    "a": 2
    },
    {
     "t": "gap",
@@ -4231,11 +4231,11 @@
     "t": "mc",
     "q": "Laughter is thought to be contagious because it is like…",
     "o": [
-     "an invitation to share someone's emotional state",
+     "a reflex with no meaning",
      "a warning signal",
-     "a reflex with no meaning"
+     "an invitation to share someone's emotional state"
     ],
-    "a": 0
+    "a": 2
    },
    {
     "t": "tf",
@@ -4246,11 +4246,11 @@
     "t": "mc",
     "q": "Fake laughter is produced by…",
     "o": [
+     "the stomach muscles only",
      "speech-like pathways in the brain",
-     "the same networks as real laughter",
-     "the stomach muscles only"
+     "the same networks as real laughter"
     ],
-    "a": 0
+    "a": 1
    },
    {
     "t": "mc",
@@ -4276,11 +4276,11 @@
     "t": "mc",
     "q": "What is Epstein's main argument?",
     "o": [
-     "A broad 'sampling period' before specialising often leads to greater success.",
      "Everyone should specialise as early as possible.",
-     "Talent matters more than practice."
+     "Talent matters more than practice.",
+     "A broad 'sampling period' before specialising often leads to greater success."
     ],
-    "a": 0
+    "a": 2
    }
   ],
   "ex": [
@@ -4288,29 +4288,29 @@
     "t": "mc",
     "q": "Who is the classic example of the '10,000 hours' story?",
     "o": [
-     "Tiger Woods",
      "Roger Federer",
+     "Tiger Woods",
      "Yo-Yo Ma"
     ],
-    "a": 0
+    "a": 1
    },
    {
     "t": "mc",
     "q": "Future elite athletes tend to…",
     "o": [
+     "practise less than others",
      "try many activities before specialising",
-     "specialise before age five",
-     "practise less than others"
+     "specialise before age five"
     ],
-    "a": 0
+    "a": 1
    },
    {
     "t": "mc",
     "q": "Mariam Mirzakhani, the first woman to win the Fields Medal, originally dreamed of becoming…",
     "o": [
      "a novelist",
-     "a doctor",
-     "a pianist"
+     "a pianist",
+     "a doctor"
     ],
     "a": 0
    },
@@ -4319,8 +4319,8 @@
     "q": "Claude Shannon's idea for binary code came from…",
     "o": [
      "a philosophy course he took to meet a requirement",
-     "his engineering lab",
-     "a book on drawing"
+     "a book on drawing",
+     "his engineering lab"
     ],
     "a": 0
    },
@@ -4333,11 +4333,11 @@
     "t": "mc",
     "q": "Golf and chess are examples of 'kind' learning environments, which have…",
     "o": [
-     "clear rules and quick, accurate feedback",
      "changing rules",
-     "no feedback"
+     "no feedback",
+     "clear rules and quick, accurate feedback"
     ],
-    "a": 0
+    "a": 2
    }
   ]
  },
@@ -4353,11 +4353,11 @@
     "t": "mc",
     "q": "What tension runs through the story of national parks?",
     "o": [
-     "conserving nature versus letting the public use it, and the displacement of native peoples",
      "hunting versus fishing",
-     "state versus private ownership of hotels"
+     "state versus private ownership of hotels",
+     "conserving nature versus letting the public use it, and the displacement of native peoples"
     ],
-    "a": 0
+    "a": 2
    }
   ],
   "ex": [
@@ -4365,21 +4365,21 @@
     "t": "mc",
     "q": "Who invited President Roosevelt to Yosemite in 1903?",
     "o": [
-     "John Muir",
+     "Ferdinand Hayden",
      "John Conness",
-     "Ferdinand Hayden"
+     "John Muir"
     ],
-    "a": 0
+    "a": 2
    },
    {
     "t": "mc",
     "q": "What happened to the Ahwahneechee in 1851?",
     "o": [
+     "They became park rangers.",
      "A militia drove them out of the valley.",
-     "They sold the land.",
-     "They became park rangers."
+     "They sold the land."
     ],
-    "a": 0
+    "a": 1
    },
    {
     "t": "gap",
@@ -4392,11 +4392,11 @@
     "t": "mc",
     "q": "The US National Park Service, created in 1916, was based on a model from…",
     "o": [
-     "Canada",
      "Britain",
+     "Canada",
      "New Zealand"
     ],
-    "a": 0
+    "a": 1
    },
    {
     "t": "tf",
@@ -4408,8 +4408,8 @@
     "q": "What problem have parks in New Zealand, Iceland and South Africa faced?",
     "o": [
      "severe erosion from rising visitor numbers",
-     "lack of funding only",
-     "too many predators"
+     "too many predators",
+     "lack of funding only"
     ],
     "a": 0
    }
@@ -4427,11 +4427,11 @@
     "t": "mc",
     "q": "What is the 'end of history illusion'?",
     "o": [
-     "the belief that most of our personal change is already behind us",
+     "the fear that technology will end civilisation",
      "the idea that history books are inaccurate",
-     "the fear that technology will end civilisation"
+     "the belief that most of our personal change is already behind us"
     ],
-    "a": 0
+    "a": 2
    }
   ],
   "ex": [
@@ -4449,21 +4449,21 @@
     "t": "mc",
     "q": "How many people took part in the 2013 study?",
     "o": [
+     "over 70,000",
      "over 7,000",
-     "about 700",
-     "over 70,000"
+     "about 700"
     ],
-    "a": 0
+    "a": 1
    },
    {
     "t": "mc",
     "q": "30-year-olds predicted they would still have the same ___ at 40.",
     "o": [
+     "home",
      "best friend",
-     "job",
-     "home"
+     "job"
     ],
-    "a": 0
+    "a": 1
    },
    {
     "t": "tf",
@@ -4474,21 +4474,21 @@
     "t": "mc",
     "q": "People would pay about ___ more to see their current favourite musician in ten years.",
     "o": [
-     "60%",
      "20%",
+     "60%",
      "100%"
     ],
-    "a": 0
+    "a": 1
    },
    {
     "t": "mc",
     "q": "What benefit of the illusion is mentioned?",
     "o": [
-     "It makes long-term planning possible.",
+     "It improves memory.",
      "It makes us happier at work.",
-     "It improves memory."
+     "It makes long-term planning possible."
     ],
-    "a": 0
+    "a": 2
    }
   ]
  },
@@ -4504,11 +4504,11 @@
     "t": "mc",
     "q": "What is Liu's basic position on power?",
     "o": [
-     "Power is neither good nor evil, and citizens need to understand how it works.",
      "Power is inherently corrupting.",
-     "Only governments hold real power."
+     "Only governments hold real power.",
+     "Power is neither good nor evil, and citizens need to understand how it works."
     ],
-    "a": 0
+    "a": 2
    }
   ],
   "ex": [
@@ -4516,21 +4516,21 @@
     "t": "mc",
     "q": "How does Liu define power?",
     "o": [
-     "the ability to make others do what you want",
+     "owning property",
      "the right to vote",
-     "owning property"
+     "the ability to make others do what you want"
     ],
-    "a": 0
+    "a": 2
    },
    {
     "t": "mc",
     "q": "Which is NOT one of the six sources of civic power?",
     "o": [
      "wealth",
-     "social norms",
-     "education level"
+     "education level",
+     "social norms"
     ],
-    "a": 2
+    "a": 1
    },
    {
     "t": "mc",
@@ -4546,11 +4546,11 @@
     "t": "mc",
     "q": "Liu describes policy as…",
     "o": [
+     "power shared",
      "power frozen",
-     "power wasted",
-     "power shared"
+     "power wasted"
     ],
-    "a": 0
+    "a": 1
    },
    {
     "t": "mc",
@@ -4593,29 +4593,29 @@
     "t": "mc",
     "q": "In the 1990s mall study, how many participants 'remembered' getting lost?",
     "o": [
-     "about a quarter",
+     "all of them",
      "almost none",
-     "all of them"
+     "about a quarter"
     ],
-    "a": 0
+    "a": 2
    },
    {
     "t": "mc",
     "q": "After seeing photos of a campus, most participants later said they had…",
     "o": [
-     "probably or definitely visited it",
      "never seen it",
-     "studied there"
+     "studied there",
+     "probably or definitely visited it"
     ],
-    "a": 0
+    "a": 2
    },
    {
     "t": "mc",
     "q": "People who changed their views on marijuana legalisation tended to…",
     "o": [
      "remember their past views as matching their current ones",
-     "remember their past views accurately",
-     "forget the question"
+     "forget the question",
+     "remember their past views accurately"
     ],
     "a": 0
    },
@@ -4629,8 +4629,8 @@
     "q": "Leading questions in police interviews could result in…",
     "o": [
      "incorrect identifications or unreliable confessions",
-     "faster trials",
-     "more accurate evidence"
+     "more accurate evidence",
+     "faster trials"
     ],
     "a": 0
    },
@@ -4638,11 +4638,11 @@
     "t": "mc",
     "q": "A second doctor who knows the first diagnosis may be…",
     "o": [
+     "unable to examine the patient",
      "biased by it",
-     "more accurate",
-     "unable to examine the patient"
+     "more accurate"
     ],
-    "a": 0
+    "a": 1
    }
   ]
  },
@@ -4658,11 +4658,11 @@
     "t": "mc",
     "q": "What is the central argument?",
     "o": [
+     "Passports have made travel equal for everyone.",
      "The modern passport system is recent and creates deep inequalities in who can travel.",
-     "Passports have existed since ancient Egypt in their modern form.",
-     "Passports have made travel equal for everyone."
+     "Passports have existed since ancient Egypt in their modern form."
     ],
-    "a": 0
+    "a": 1
    }
   ],
   "ex": [
@@ -4670,21 +4670,21 @@
     "t": "mc",
     "q": "What did Aleksander Ładoś do during the war?",
     "o": [
-     "forged Latin American passports for Polish Jews",
+     "closed Switzerland's borders",
      "designed the first modern passport",
-     "closed Switzerland's borders"
+     "forged Latin American passports for Polish Jews"
     ],
-    "a": 0
+    "a": 2
    },
    {
     "t": "mc",
     "q": "Which event triggered the modern passport system?",
     "o": [
-     "World War I",
      "the French Revolution",
-     "the invention of aeroplanes"
+     "the invention of aeroplanes",
+     "World War I"
     ],
-    "a": 0
+    "a": 2
    },
    {
     "t": "tf",
@@ -4695,11 +4695,11 @@
     "t": "mc",
     "q": "Apart from the issuing country's language, passports were to be written in…",
     "o": [
-     "French",
      "English",
+     "French",
      "Latin"
     ],
-    "a": 0
+    "a": 1
    },
    {
     "t": "mc",
@@ -4715,19 +4715,19 @@
     "t": "mc",
     "q": "A Pakistani passport holder can enter visa-free…",
     "o": [
-     "fewer than 40 countries",
      "about 100 countries",
-     "almost 180 countries"
+     "almost 180 countries",
+     "fewer than 40 countries"
     ],
-    "a": 0
+    "a": 2
    },
    {
     "t": "mc",
     "q": "'Golden passport' programmes grant citizenship in exchange for…",
     "o": [
      "significant investment",
-     "military service",
-     "language tests"
+     "language tests",
+     "military service"
     ],
     "a": 0
    }
@@ -4746,8 +4746,8 @@
     "q": "What is Chabert's main message?",
     "o": [
      "We should keep seeking 'powerful first experiences' at any age.",
-     "Life naturally stops changing after 30.",
-     "Travel is the only way to grow."
+     "Travel is the only way to grow.",
+     "Life naturally stops changing after 30."
     ],
     "a": 0
    }
@@ -4757,19 +4757,19 @@
     "t": "mc",
     "q": "What did Chabert do for the first time, aged 31?",
     "o": [
-     "make a snow angel",
      "ride a horse",
+     "make a snow angel",
      "go skydiving"
     ],
-    "a": 0
+    "a": 1
    },
    {
     "t": "mc",
     "q": "Why was he in Montana?",
     "o": [
      "to speak at a conference",
-     "to visit family",
-     "on holiday"
+     "on holiday",
+     "to visit family"
     ],
     "a": 0
    },
@@ -4777,29 +4777,29 @@
     "t": "mc",
     "q": "How does he define a 'powerful first experience'?",
     "o": [
-     "doing something you never thought you would do, in a place you never thought you would be",
      "any holiday abroad",
-     "a childhood memory"
+     "a childhood memory",
+     "doing something you never thought you would do, in a place you never thought you would be"
     ],
-    "a": 0
+    "a": 2
    },
    {
     "t": "mc",
     "q": "The 'reminiscence bump' refers to the tendency to remember experiences from roughly ages…",
     "o": [
-     "15 to 30",
      "5 to 10",
+     "15 to 30",
      "40 to 60"
     ],
-    "a": 0
+    "a": 1
    },
    {
     "t": "mc",
     "q": "One reason life may seem to speed up after 30 is that…",
     "o": [
      "we repeat the same habits",
-     "we sleep less",
-     "we travel more"
+     "we travel more",
+     "we sleep less"
     ],
     "a": 0
    },
@@ -4807,11 +4807,11 @@
     "t": "mc",
     "q": "His organisation works with…",
     "o": [
+     "professional athletes",
      "young men of colour from the inner city",
-     "retired people",
-     "professional athletes"
+     "retired people"
     ],
-    "a": 0
+    "a": 1
    }
   ],
   "by": "TED · YouTube"
