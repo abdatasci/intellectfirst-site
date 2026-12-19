@@ -1,0 +1,27 @@
+# Course settings for IF General English B1 · Video lessons (read by tools/pet-teens/build.py through the build.py link here).
+PREFIX = 'ifge-b1'
+BOOK = 'b-ifge-b1'
+LEVEL_LINE = 'B1 · General English · teens and adults'
+WS_TAG = 'IF GENERAL ENGLISH B1'
+P2_CHIP = 'Photo talk'
+P3_CHIP = 'Discuss and decide'
+P3_LANG = 'Useful language: discussing and deciding'
+P3_END = ['I see what you mean, but…', 'So do we agree on…?']
+SPEAK_TITLE = 'Speaking: photos, discussion and opinions'
+P2_APP = 'Photo talk'
+P3_APP = 'Discuss and decide'
+APP_FILE = 'ifge-b1.js'
+WRITE_LINES = 18
+APP = {'id': 'ifge-b1', 'track': 'general', 'level': 'B1', 'icon': '🎬', 'video': True, 'title': 'IF General English B1 · Video',
+       'sub': 'Real research, BBC podcasts and TED-Ed videos',
+       'blurb': 'The course you study in class: in each unit an IF text about real research, a BBC Learning English podcast and a TED-Ed video, with the key words, the grammar, speaking and writing around them.'}
+APP_HEAD = ('/* IF General English B1 · Video (20 Dec 2026): the app side of the class course in IF Online Classroom (decks ifge-b1-<unit>-<lesson>).\n'
+            '   Built by tools/pet-teens/build.py with tools/ifge-b1/course.py — do not edit by hand. Videos and podcasts play from YouTube or the BBC;\n'
+            '   the readings are IF Academy\'s own texts written from the facts of the credited originals. All questions are IF Academy\'s own. */\n')
+
+# Student booklet (tools/ifge-b1/booklet.py, a link to tools/pet-teens/booklet.py) -> lessons/ifge-b1-booklet.pdf
+BOOKLET_TITLE = 'IF General English B1'
+BOOKLET_BLURB = 'Worksheets for all 10 units and 30 lessons: IF texts about real research, BBC podcasts and TED-Ed videos, with key words, grammar, speaking and writing. Answer keys are at the back.'
+BOOKLET_LEVEL = 'B1 Intermediate · teens and adults'
+
+MEDIA_NOTES = {'article': 'Scan the code on page 1 to read the original article at home. Compare it with the IF text: what extra details does it give?'}
