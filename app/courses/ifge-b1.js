@@ -5750,6 +5750,826 @@ IFX.course({
 ]
 }
 ]
+},
+{
+"id": "u8",
+"title": "Our stuff",
+"topic": "Lessons 8.1–8.3",
+"talk": [
+"Photo talk · Imagine a photo of a busy city seen from above, with tall buildings, roads and yellow cars. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of two hands holding a small green plant in soil. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · Which project is best for the town? Talk about: plant 10,000 trees, repair old buildings instead of building new ones, a new cycle path, a big recycling centre, a car-free day every month, a repair café for old things.",
+"Do you agree with “clear space, clear mind”?",
+"Is it better to declutter slowly or with all guns blazing?",
+"Photo talk · Imagine a photo of open wardrobes full of clothes and boxes next to a bed. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of an old, empty room full of papers, boxes and broken furniture. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · What should you do with your old things? Talk about: sell them online, give them to a charity shop, swap them with friends, recycle them, keep a few for memories, give them to younger relatives.",
+"Discuss and decide · How can our class use less plastic? Talk about: bring your own water bottle, no plastic bags, buy food without packaging, a recycling monitor in class, repair things instead of buying new, a swap box for old things.",
+"Photo talk · Imagine a photo of a green rubbish bin on a post by the sea. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of four coloured recycling bins — yellow, blue, red and green — next to a grey wall. Describe it for one minute: who, where, what is happening, how they feel.",
+"Should plastic bottles be banned?",
+"Who is more responsible for plastic waste: companies or customers?"
+],
+"lessons": [
+{
+"id": "8.1v",
+"type": "vocab",
+"title": "8.1 Key words",
+"words": [
+{
+"w": "material",
+"p": "noun",
+"d": "what something is made of",
+"e": "Wood is a natural material.",
+"ru": "материал"
+},
+{
+"w": "mass",
+"p": "noun",
+"d": "the amount of matter in something; how heavy it is",
+"e": "The mass of the rock is 20 kilograms.",
+"ru": "масса"
+},
+{
+"w": "produce",
+"p": "verb",
+"d": "to make something, usually in large amounts",
+"e": "The factory produces 500 cars a day.",
+"ru": "производить"
+},
+{
+"w": "double",
+"p": "verb",
+"d": "to become twice as big",
+"e": "The number of visitors has doubled.",
+"ru": "удваиваться"
+},
+{
+"w": "road",
+"p": "noun",
+"d": "a hard surface for cars and other vehicles",
+"e": "They are building a new road to the airport.",
+"ru": "дорога"
+},
+{
+"w": "living things",
+"p": "noun",
+"d": "plants, animals and other things that are alive",
+"e": "Water is necessary for all living things.",
+"ru": "живые организмы"
+},
+{
+"w": "tipping point",
+"p": "noun",
+"d": "the moment when a big change happens",
+"e": "Scientists say we have reached a tipping point.",
+"ru": "переломный момент"
+},
+{
+"w": "estimate",
+"p": "verb",
+"d": "to guess a number or size carefully, using information",
+"e": "They estimate that 2,000 people came.",
+"ru": "оценивать"
+}
+]
+},
+{
+"id": "8.1r",
+"type": "reading",
+"title": "8.1 Reading: Heavier than life",
+"text": "Every day, new buildings are built, new roads are laid and millions of new products are made. But how much does all this human-made stuff weigh? Scientists at the Weizmann Institute of Science in Israel decided to find out.\n\nEmily Elhacham, Liad Ben-Uri and Professor Ron Milo added up the mass of everything people produce, such as concrete, steel, bricks, asphalt for roads, and plastic. Then they compared it with the mass of all living things on Earth — plants, animals and other forms of life.\n\nIn 1900, human-made things weighed only about 3% as much as all living things. But since then, the amount has doubled about every 20 years. The biggest jump started in the 1950s, when concrete became widely available. Concrete and other materials for buildings and roads are a large part of this growth.\n\nThe result was surprising. Around 2020, the scientists estimate, the mass of human-made things became equal to the mass of all life on the planet. On average, every week, an amount of new material heavier than each person’s body weight is produced for every person on Earth. If nothing changes, human-made mass will be more than double the mass of living things by 2040.\n\nMilo says this is a tipping point. He hopes that when people see these numbers, they will think about their role and act more responsibly.\n\nWritten by IF Academy from “The Mass of Human-Made Materials Now Equals the Planet’s Biomass”, Weizmann Institute of Science (9 December 2020), about a study in the journal Nature.",
+"ex": [
+{
+"t": "tf",
+"q": "Around 2020, human-made things weighed about the same as all living things.",
+"a": true,
+"why": "Fact"
+},
+{
+"t": "tf",
+"q": "In 1900, human-made things weighed more than living things.",
+"a": false,
+"why": "Myth: only about 3%"
+},
+{
+"t": "tf",
+"q": "The mass of human-made things doubles about every 20 years.",
+"a": true,
+"why": "Fact"
+},
+{
+"t": "tf",
+"q": "Most human-made mass is plastic.",
+"a": false,
+"why": "Myth: materials for buildings and roads are a large part"
+},
+{
+"t": "mc",
+"q": "Where is the Weizmann Institute?",
+"o": [
+"in the USA",
+"in Israel",
+"in the UK",
+"in Japan"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How much did human-made things weigh in 1900, compared with living things?",
+"o": [
+"about 3%",
+"about 30%",
+"the same",
+"double"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "When did the biggest jump start?",
+"o": [
+"in the 1900s",
+"in the 1950s",
+"in the 1990s",
+"in 2020"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What is a large part of the growth?",
+"o": [
+"clothes",
+"cars",
+"materials for buildings and roads",
+"phones"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What will happen by 2040 if nothing changes?",
+"o": [
+"Human-made mass will be more than double the mass of living things.",
+"There will be no more concrete.",
+"Living things will double.",
+"Nothing will change."
+],
+"a": 0
+}
+]
+},
+{
+"id": "8.1g",
+"type": "grammar",
+"title": "8.1 Grammar: The present simple passive",
+"rule": "<p><b>am / is / are + past participle:</b> Concrete is used in buildings., Millions of bottles are made every day. — <i>focus on the thing, not the person</i></p><p><b>negative and questions:</b> Plastic isn’t recycled here., Where are these phones made? — <i>isn’t / aren’t · Is / Are …?</i></p><p><b>by + the doer:</b> The study is published by Nature. — <i>only when the doer is important</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "Paper ___ made from wood.",
+"a": [
+"is"
+]
+},
+{
+"t": "gap",
+"q": "Thousands of cars are ___ in this factory every week. (make)",
+"a": [
+"made"
+]
+},
+{
+"t": "gap",
+"q": "English is ___ all over the world. (speak)",
+"a": [
+"spoken"
+]
+},
+{
+"t": "gap",
+"q": "These bottles ___ recycled. They go to the rubbish dump.",
+"a": [
+"aren’t"
+]
+},
+{
+"t": "gap",
+"q": "___ glass recycled in your town?",
+"a": [
+"Is"
+]
+},
+{
+"t": "gap",
+"q": "The new road is built ___ a big company.",
+"a": [
+"by"
+]
+},
+{
+"t": "gap",
+"q": "Our rubbish ___ collected on Mondays.",
+"a": [
+"is"
+]
+},
+{
+"t": "gap",
+"q": "Steel is ___ to make bridges. (use)",
+"a": [
+"used"
+]
+}
+]
+},
+{
+"id": "8.2v",
+"type": "vocab",
+"title": "8.2 Key words",
+"words": [
+{
+"w": "clutter",
+"p": "noun",
+"d": "things that fill a place in an untidy way",
+"e": "There’s so much clutter on my desk.",
+"ru": "беспорядок, хлам"
+},
+{
+"w": "declutter",
+"p": "verb",
+"d": "to remove things you don’t use from a place",
+"e": "I decluttered my wardrobe at the weekend.",
+"ru": "расхламлять"
+},
+{
+"w": "work overtime",
+"p": "phrase",
+"d": "to work extra hard, using a lot of energy",
+"e": "My brain works overtime before exams.",
+"ru": "работать на пределе"
+},
+{
+"w": "uplifted",
+"p": "adjective",
+"d": "happier and more positive",
+"e": "I felt uplifted after the concert.",
+"ru": "воодушевлённый"
+},
+{
+"w": "slowly but surely",
+"p": "phrase",
+"d": "gradually, but in a way that gets results",
+"e": "Slowly but surely, my English is improving.",
+"ru": "медленно, но верно"
+},
+{
+"w": "with all guns blazing",
+"p": "phrase",
+"d": "with a lot of energy and enthusiasm, often too much",
+"e": "He started the project with all guns blazing.",
+"ru": "с огромным напором"
+},
+{
+"w": "bite off more than you can chew",
+"p": "phrase",
+"d": "to try to do something too difficult",
+"e": "Don’t bite off more than you can chew — start small.",
+"ru": "взяться за непосильное"
+},
+{
+"w": "minimalist",
+"p": "noun",
+"d": "a person who owns very few things",
+"e": "My sister is a minimalist. Her flat is almost empty.",
+"ru": "минималист"
+}
+]
+},
+{
+"id": "8.2l",
+"type": "podcast",
+"title": "8.2 Podcast: Do you need to declutter your home?",
+"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-250710",
+"series": "6 Minute English",
+"intro": "BBC Learning English · 6 Minute English · 10 Jul 2025 · 6 min. Listen once for the main idea, then again for the questions.",
+"ex": [
+{
+"t": "tf",
+"q": "Marie Kondo’s book about tidying came out in 2011.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "Michelle Ogundehin says “clear space, clear mind”.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "Deciding what to keep is always easy.",
+"a": false,
+"why": "False: it can be emotionally hard"
+},
+{
+"t": "tf",
+"q": "Georgie got the quiz answer wrong.",
+"a": false,
+"why": "False: she chose 2.6 million, which was right"
+},
+{
+"t": "mc",
+"q": "How many Instagram posts are there with the hashtag “declutter”?",
+"o": [
+"2.6 thousand",
+"2.6 million",
+"26 million"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What does the listener say clutter does to her?",
+"o": [
+"It keeps her awake.",
+"It makes her laugh.",
+"It helps her work."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Why does the mess at home drive Neil mad?",
+"o": [
+"He lives with children.",
+"He has a big dog.",
+"He works from home."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "How does Georgie describe herself?",
+"o": [
+"as a minimalist",
+"as very messy",
+"as a collector"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What does visual clutter do, according to Michelle Ogundehin?",
+"o": [
+"It makes our brains work overtime.",
+"It makes us hungry.",
+"It helps us relax."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What mistake do people often make, says Ingrid Jansen?",
+"o": [
+"They try to sort a whole messy room in one weekend.",
+"They buy too many boxes.",
+"They ask friends for help."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What is Ingrid’s advice?",
+"o": [
+"Go slowly.",
+"Throw everything away.",
+"Never keep old things."
+],
+"a": 0
+}
+]
+},
+{
+"id": "8.2g",
+"type": "grammar",
+"title": "8.2 Grammar: Quantifiers",
+"rule": "<p><b>countable (books, boxes):</b> How many boxes have you got?, I’ve got a few old books. — <i>many · a few · few</i></p><p><b>uncountable (stuff, space):</b> How much space do you need?, There’s only a little room left. — <i>much · a little · little</i></p><p><b>both:</b> There’s a lot of clutter. · I’ve got lots of clothes., I need some help. · Have you got any bags? — <i>a lot of / lots of · some (+) · any (− ?)</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "How ___ clothes do you have?",
+"a": [
+"many"
+]
+},
+{
+"t": "gap",
+"q": "There isn’t ___ space in my wardrobe.",
+"a": [
+"much"
+]
+},
+{
+"t": "gap",
+"q": "I’ve got a ___ old toys I want to give away.",
+"a": [
+"few"
+]
+},
+{
+"t": "gap",
+"q": "Have you got ___ empty boxes?",
+"a": [
+"any"
+]
+},
+{
+"t": "gap",
+"q": "Can I have a ___ help with these bags?",
+"a": [
+"little"
+]
+},
+{
+"t": "gap",
+"q": "There’s a ___ of clutter under my bed.",
+"a": [
+"lot"
+]
+},
+{
+"t": "gap",
+"q": "I need ___ bags for the old clothes.",
+"a": [
+"some"
+]
+},
+{
+"t": "gap",
+"q": "How ___ time do you spend tidying?",
+"a": [
+"much"
+]
+}
+]
+},
+{
+"id": "8.3v",
+"type": "vocab",
+"title": "8.3 Key words",
+"words": [
+{
+"w": "landfill",
+"p": "noun",
+"d": "a big place where rubbish is buried under the ground",
+"e": "Most of our rubbish goes to landfill.",
+"ru": "свалка, полигон"
+},
+{
+"w": "toxic",
+"p": "adjective",
+"d": "poisonous; dangerous to living things",
+"e": "Some chemicals are highly toxic.",
+"ru": "токсичный"
+},
+{
+"w": "decompose",
+"p": "verb",
+"d": "to break down slowly by natural processes",
+"e": "Leaves decompose in a few months.",
+"ru": "разлагаться"
+},
+{
+"w": "current",
+"p": "noun",
+"d": "a strong movement of water in one direction",
+"e": "The current carried the boat out to sea.",
+"ru": "течение"
+},
+{
+"w": "food chain",
+"p": "noun",
+"d": "the order in which animals eat other animals and plants",
+"e": "Small fish are near the bottom of the food chain.",
+"ru": "пищевая цепь"
+},
+{
+"w": "shred",
+"p": "verb",
+"d": "to cut or tear into very small pieces",
+"e": "The machine shreds old paper.",
+"ru": "измельчать"
+},
+{
+"w": "raw material",
+"p": "noun",
+"d": "a basic material used to make something new",
+"e": "Wood is the raw material for paper.",
+"ru": "сырьё"
+},
+{
+"w": "reuse",
+"p": "verb",
+"d": "to use something again",
+"e": "Reuse your shopping bags.",
+"ru": "использовать повторно"
+}
+]
+},
+{
+"id": "8.3w",
+"type": "video",
+"title": "8.3 Video: What really happens to the plastic you throw away?",
+"yt": "_6xlNyWPpB8",
+"intro": "TED-Ed · Emma Bryce · YouTube · 4 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ex": [
+{
+"t": "tf",
+"q": "Plastic bottles start their life at an oil refinery.",
+"a": true,
+"why": "Fact"
+},
+{
+"t": "tf",
+"q": "A plastic bottle in landfill disappears in a year.",
+"a": false,
+"why": "Myth: it could take about 1,000 years"
+},
+{
+"t": "tf",
+"q": "Plastic in the sea can end up in the food we eat.",
+"a": true,
+"why": "Fact"
+},
+{
+"t": "tf",
+"q": "Recycling is better than buying less plastic.",
+"a": false,
+"why": "Myth: the best idea is to buy less"
+},
+{
+"t": "mc",
+"q": "Which sentence best summarises the video?",
+"o": [
+"Plastic we throw away can harm the planet for a very long time, so we should use less and reuse more.",
+"All plastic is recycled.",
+"Plastic is safe in the ocean."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What are plastic bottles made from at the start?",
+"o": [
+"oil and gas",
+"wood",
+"sand"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What happens when rain moves through a landfill?",
+"o": [
+"It can carry toxic chemicals into the ground and rivers.",
+"It cleans the rubbish.",
+"It turns plastic into water."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Where does the second bottle end up?",
+"o": [
+"in the Great Pacific Garbage Patch",
+"in a river in Europe",
+"in a recycling plant"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "How many plastic-filled gyres are there in the oceans?",
+"o": [
+"two",
+"five",
+"ten"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What happens to the third bottle?",
+"o": [
+"It is shredded, washed and melted into new raw material.",
+"It is burnt.",
+"It is buried."
+],
+"a": 0
+}
+]
+},
+{
+"id": "8.3g",
+"type": "grammar",
+"title": "8.3 Grammar: Relative clauses",
+"rule": "<p><b>who / that (people):</b> The scientist who studies plastic is on TV. — <i>who for people</i></p><p><b>which / that (things):</b> This is the bottle which ended up in the sea., Plastic that isn’t recycled goes to landfill. — <i>which or that for things</i></p><p><b>where (places):</b> A landfill is a place where rubbish is buried. — <i>where = in which</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "This is the beach ___ we found lots of plastic.",
+"a": [
+"where"
+]
+},
+{
+"t": "gap",
+"q": "The woman ___ runs the recycling centre is my aunt.",
+"a": [
+"who"
+]
+},
+{
+"t": "gap",
+"q": "I lost the bottle ___ you gave me.",
+"a": [
+"which"
+]
+},
+{
+"t": "gap",
+"q": "A gyre is a place in the ocean ___ plastic collects.",
+"a": [
+"where"
+]
+},
+{
+"t": "gap",
+"q": "People ___ reuse bags help the planet.",
+"a": [
+"who"
+]
+},
+{
+"t": "gap",
+"q": "Plastic is a material ___ lasts for hundreds of years.",
+"a": [
+"which"
+]
+},
+{
+"t": "gap",
+"q": "That’s the factory ___ my dad works.",
+"a": [
+"where"
+]
+},
+{
+"t": "gap",
+"q": "The boy ___ cleaned the river got a prize.",
+"a": [
+"who"
+]
+}
+]
+},
+{
+"id": "s",
+"type": "speaking",
+"title": "Speaking: photos, discussion and opinions",
+"ex": []
+},
+{
+"id": "c",
+"type": "check",
+"title": "Unit check",
+"ex": [
+{
+"t": "mc",
+"q": "Which word or phrase means: “what something is made of”?",
+"o": [
+"material",
+"work overtime",
+"tipping point"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to make something, usually in large amounts”?",
+"o": [
+"produce",
+"uplifted",
+"double"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a hard surface for cars and other vehicles”?",
+"o": [
+"road",
+"food chain",
+"shred"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “the moment when a big change happens”?",
+"o": [
+"reuse",
+"current",
+"tipping point"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “things that fill a place in an untidy way”?",
+"o": [
+"raw material",
+"clutter",
+"material"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to work extra hard, using a lot of energy”?",
+"o": [
+"reuse",
+"work overtime",
+"produce"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “gradually, but in a way that gets results”?",
+"o": [
+"landfill",
+"tipping point",
+"slowly but surely"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to try to do something too difficult”?",
+"o": [
+"decompose",
+"estimate",
+"bite off more than you can chew"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a big place where rubbish is buried under the ground”?",
+"o": [
+"mass",
+"work overtime",
+"landfill"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to break down slowly by natural processes”?",
+"o": [
+"decompose",
+"tipping point",
+"reuse"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “the order in which animals eat other animals and plants”?",
+"o": [
+"food chain",
+"landfill",
+"minimalist"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a basic material used to make something new”?",
+"o": [
+"road",
+"raw material",
+"decompose"
+],
+"a": 1
+}
+]
+}
+]
 }
 ]
 });
