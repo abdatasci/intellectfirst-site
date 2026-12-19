@@ -6570,6 +6570,826 @@ IFX.course({
 ]
 }
 ]
+},
+{
+"id": "u9",
+"title": "Cities and society",
+"topic": "Lessons 9.1–9.3",
+"talk": [
+"Photo talk · Imagine a photo of four young people around a table discussing charts and plans. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a playground with swings and a climbing frame in a city neighbourhood. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · How should young people spend the money? Talk about: a skatepark, free Wi-Fi in parks, a music studio in the youth centre, safer bike lanes near schools, a homework café, outdoor sports equipment.",
+"Would added sounds really help in a noisy park, or would they annoy people?",
+"Which sounds would you add to a place near you?",
+"Photo talk · Imagine a photo of light trails of traffic on a busy road at night. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of people relaxing on the grass in a city park at sunset. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · How can the city sound better? Talk about: speakers playing nature sounds in parks, lower speed limits at night, quiet carriages on trains and buses, trees along busy roads, fines for noisy motorbikes, free earplugs for night workers.",
+"Discuss and decide · How can the city become greener? Talk about: a tree outside every school, green roofs on public buildings, turning a car park into a park, vertical gardens on tall buildings, a free tree for every new baby, protecting all trees over 50 years old.",
+"Photo talk · Imagine a photo of tall trees on a grassy slope in a city park, with flats behind. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of tall tree-like structures covered in plants, rising above a garden in Singapore. Describe it for one minute: who, where, what is happening, how they feel.",
+"Should cities protect old trees even when they block new buildings or roads?",
+"Who should pay for trees in cities: governments, companies or residents?"
+],
+"lessons": [
+{
+"id": "9.1v",
+"type": "vocab",
+"title": "9.1 Key words",
+"words": [
+{
+"w": "allocate",
+"p": "verb",
+"d": "to decide officially how money or resources will be used",
+"e": "The city allocated a million dollars to the project.",
+"ru": "выделять, распределять"
+},
+{
+"w": "feasible",
+"p": "adjective",
+"d": "possible and practical to do",
+"e": "Only the feasible ideas went to the final vote.",
+"ru": "осуществимый"
+},
+{
+"w": "crowdsource",
+"p": "verb",
+"d": "to collect ideas or help from a large number of people",
+"e": "The city crowdsourced ideas from the public.",
+"ru": "собирать идеи от множества людей"
+},
+{
+"w": "shortlist",
+"p": "verb",
+"d": "to choose a small number of the best options",
+"e": "The committee shortlisted ten proposals.",
+"ru": "составлять короткий список"
+},
+{
+"w": "empower",
+"p": "verb",
+"d": "to give someone the power or confidence to act",
+"e": "The scheme empowers young people.",
+"ru": "наделять полномочиями, вдохновлять"
+},
+{
+"w": "municipal",
+"p": "adjective",
+"d": "connected with the government of a town or city",
+"e": "Municipal decisions affect everyone’s daily life.",
+"ru": "муниципальный, городской"
+},
+{
+"w": "simulation",
+"p": "noun",
+"d": "an activity that copies a real situation, often for practice",
+"e": "He thought it was just a simulation.",
+"ru": "симуляция, имитация"
+},
+{
+"w": "implement",
+"p": "verb",
+"d": "to make a plan or decision start to happen",
+"e": "The winning projects were implemented the next year.",
+"ru": "осуществлять, внедрять"
+}
+]
+},
+{
+"id": "9.1r",
+"type": "reading",
+"title": "9.1 Reading: A million dollars to spend",
+"text": "It is evening at Boston City Hall, and the offices have closed. In a room downstairs, fifteen high-school students grab slices of pizza, open their laptops and settle down for two hours of work. Their task is to decide how to spend a million dollars. One 15-year-old, attending for the first time, assumed it was just a simulation. When he learned the money was real, he realised he would have to take it far more seriously.\n\nThe students belong to Youth Lead the Change, a scheme that began in 2014. Boston was the first city in the United States to let young people alone decide how to spend part of its budget. The money comes from the city’s capital budget, so it pays for physical improvements, such as parks, streets and buildings, rather than everyday running costs.\n\nThe process has three stages. First, ideas are crowdsourced from the public: in one year, a two-month campaign produced more than 700 of them. Next, committees of young volunteers, known as change agents, work with city departments to shortlist the most feasible. Finally, there is a public vote, open only to Bostonians aged between 12 and 25.\n\nAt first, there was plenty of doubt. Some officials did not believe teenagers could handle real money, and many young people assumed they would be ignored. The results surprised everyone. The winners of the first vote included a playground makeover costing $400,000, walls for local artists and laptops for three high-school classrooms. By the end of 2016, the scheme had funded 17 projects worth $2.8 million, and it won an international award for urban innovation, chosen from 301 projects submitted by 171 cities.\n\nAround 2,000 young people now take part every year. Supporters point out that many teenagers already work and pay taxes but are too young to vote. The scheme gives them a real voice, and it lets them see, perhaps for the first time, how municipal decisions are actually made.\n\nWritten by IF Academy from The Guardian article “Come for the pizza, stay for the power: why Boston let teenagers set its budget” (31 March 2016) and information published by the City of Boston.",
+"ex": [
+{
+"t": "tf",
+"q": "The money the teenagers decide about is real city money.",
+"a": true,
+"why": "Fact: $1 million a year"
+},
+{
+"t": "tf",
+"q": "Anyone in the city can vote on the final projects.",
+"a": false,
+"why": "Myth: only people aged 12 to 25"
+},
+{
+"t": "tf",
+"q": "The public suggested hundreds of ideas.",
+"a": true,
+"why": "Fact: more than 700 in one year"
+},
+{
+"t": "tf",
+"q": "Officials were enthusiastic about the idea from the start.",
+"a": false,
+"why": "Myth: many were doubtful"
+},
+{
+"t": "mc",
+"q": "What did the new student think at first?",
+"o": [
+"that the meeting was a simulation",
+"that the pizza was free",
+"that he would be paid",
+"that he could not vote"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What kind of things does the capital budget pay for?",
+"o": [
+"teachers’ salaries",
+"parks, streets and buildings",
+"school trips",
+"pizza for meetings"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What do the change agents do?",
+"o": [
+"vote for the mayor",
+"shortlist the most feasible ideas",
+"build the projects",
+"collect the money"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How much did the playground makeover cost?",
+"o": [
+"$60,000",
+"$90,000",
+"$400,000",
+"$2.8 million"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Why do supporters think the scheme is fair?",
+"o": [
+"Teenagers have more free time.",
+"Many teenagers work and pay taxes but cannot vote.",
+"Adults are not interested.",
+"It saves the city money."
+],
+"a": 1
+}
+]
+},
+{
+"id": "9.1g",
+"type": "grammar",
+"title": "9.1 Grammar: Causatives: let, make, allow, get, have",
+"rule": "<p><b>let / make + object + base verb:</b> Boston let teenagers decide., The meeting made him take it seriously. — <i>no to: let them decide, make him think</i></p><p><b>allow / force / encourage / persuade + object + to:</b> The scheme allows young people to vote., They encouraged students to share ideas. — <i>passive: young people are allowed to vote</i></p><p><b>get + object + to · have + object + base verb:</b> They got the city to pay for laptops., The council had experts check every idea. — <i>get = persuade · have = arrange</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "Boston ___ teenagers decide how to spend a million dollars.",
+"a": [
+"lets"
+]
+},
+{
+"t": "gap",
+"q": "The scheme allows young people ___ vote on real projects.",
+"a": [
+"to"
+]
+},
+{
+"t": "gap",
+"q": "Learning the money was real ___ him take the job seriously.",
+"a": [
+"made"
+]
+},
+{
+"t": "gap",
+"q": "The students finally ___ the city to fund a new playground.",
+"a": [
+"got"
+]
+},
+{
+"t": "gap",
+"q": "Only people aged 12 to 25 are ___ to vote.",
+"a": [
+"allowed"
+]
+},
+{
+"t": "gap",
+"q": "The council ___ engineers check whether each idea was feasible.",
+"a": [
+"had"
+]
+},
+{
+"t": "gap",
+"q": "Teachers encouraged their students ___ submit ideas.",
+"a": [
+"to"
+]
+},
+{
+"t": "gap",
+"q": "My parents never let me ___ home after ten.",
+"a": [
+"stay"
+]
+}
+]
+},
+{
+"id": "9.2v",
+"type": "vocab",
+"title": "9.2 Key words",
+"words": [
+{
+"w": "decibel",
+"p": "noun",
+"d": "a unit for measuring how loud a sound is",
+"e": "Traffic noise can reach 80 decibels.",
+"ru": "децибел"
+},
+{
+"w": "dress loud",
+"p": "phrase",
+"d": "to wear very bright colours and bold patterns",
+"e": "He likes to dress loud at parties.",
+"ru": "одеваться ярко"
+},
+{
+"w": "handle",
+"p": "verb",
+"d": "to deal with or cope with something difficult",
+"e": "I couldn’t handle the noise of the city.",
+"ru": "справляться"
+},
+{
+"w": "art installation",
+"p": "noun",
+"d": "a work of art built in a space for people to experience",
+"e": "The art installation filled the whole park.",
+"ru": "арт-инсталляция"
+},
+{
+"w": "squeaky",
+"p": "adjective",
+"d": "making a short, high sound",
+"e": "The old door is very squeaky.",
+"ru": "скрипучий, писклявый"
+},
+{
+"w": "counterintuitive",
+"p": "adjective",
+"d": "the opposite of what you would expect",
+"e": "It sounds counterintuitive, but it works.",
+"ru": "противоречащий интуиции"
+},
+{
+"w": "soundscape",
+"p": "noun",
+"d": "all the sounds that you hear in a particular place",
+"e": "The forest has a peaceful soundscape.",
+"ru": "звуковой ландшафт"
+},
+{
+"w": "hearing loss",
+"p": "noun",
+"d": "the state of not being able to hear as well as before",
+"e": "Loud music can cause hearing loss.",
+"ru": "потеря слуха"
+}
+]
+},
+{
+"id": "9.2l",
+"type": "podcast",
+"title": "9.2 Podcast: Making cities feel quieter",
+"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260521",
+"series": "6 Minute English",
+"intro": "BBC Learning English · 6 Minute English · 21 May 2026 · 6 min. Listen once for the main idea, then again for the questions.",
+"ex": [
+{
+"t": "tf",
+"q": "Loud noise has been linked to stress and anxiety.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "Mumbai is one of the quietest cities in the world.",
+"a": false,
+"why": "False: one of the noisiest"
+},
+{
+"t": "tf",
+"q": "The Montreal park is close to busy roads.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "Soundscapes like this are only used in Canada.",
+"a": false,
+"why": "False: also in Tokyo and Barcelona"
+},
+{
+"t": "mc",
+"q": "Sound is measured in decibels. How loud is a whisper?",
+"o": [
+"3 decibels",
+"13 decibels",
+"30 decibels"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "About how many people around the world live in cities?",
+"o": [
+"two billion",
+"four billion",
+"six billion"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "According to the WHO, how many people may have hearing loss by 2050?",
+"o": [
+"about 250 million",
+"about 2.5 billion",
+"about 4 billion"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How loud does daytime noise in Mumbai regularly get?",
+"o": [
+"30 decibels",
+"50 decibels",
+"80 decibels"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Why did the woman from Mumbai find the noise hard to handle?",
+"o": [
+"She had lived abroad for 12 years and got used to quieter places.",
+"She had hearing loss.",
+"She lived next to the airport."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What inspired the sound artist?",
+"o": [
+"birdsong in a forest",
+"ocean sounds on the Magdalen Islands",
+"music in Tokyo"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Where were the speakers hidden in the Montreal park?",
+"o": [
+"in the trees",
+"in the flower beds",
+"under the benches"
+],
+"a": 1
+}
+]
+},
+{
+"id": "9.2g",
+"type": "grammar",
+"title": "9.2 Grammar: Sense verbs",
+"rule": "<p><b>sense verb + adjective:</b> The park sounds calmer., The city feels quieter. — <i>not an adverb: sounds calm, not calmly</i></p><p><b>sense verb + like + noun:</b> It sounds like the sea., The sand feels like soft snow. — <i>like + noun or -ing</i></p><p><b>sense verb + as if / as though + clause:</b> It feels as if you were on a beach., He looks as though he hasn’t slept. — <i>past form for unreal ideas: as if you were</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "With the speakers on, the park sounds ___ the ocean.",
+"a": [
+"like"
+]
+},
+{
+"t": "gap",
+"q": "The busy road suddenly feels much ___. (quiet)",
+"a": [
+"quieter"
+]
+},
+{
+"t": "gap",
+"q": "It sounds as ___ waves are breaking behind the flowers.",
+"a": [
+"if"
+]
+},
+{
+"t": "gap",
+"q": "You look as ___ you haven’t slept for days.",
+"a": [
+"though"
+]
+},
+{
+"t": "gap",
+"q": "The new street feels very ___. (calm)",
+"a": [
+"calm"
+]
+},
+{
+"t": "gap",
+"q": "That idea sounds ___, but it really works. (strange)",
+"a": [
+"strange"
+]
+},
+{
+"t": "gap",
+"q": "The sand feels ___ sugar under your feet.",
+"a": [
+"like"
+]
+},
+{
+"t": "gap",
+"q": "It ___ as if the city never sleeps.",
+"a": [
+"seems"
+]
+}
+]
+},
+{
+"id": "9.3v",
+"type": "vocab",
+"title": "9.3 Key words",
+"words": [
+{
+"w": "irrigation",
+"p": "noun",
+"d": "supplying water to land so that crops can grow",
+"e": "The farms relied on irrigation from the river.",
+"ru": "орошение, ирригация"
+},
+{
+"w": "contaminate",
+"p": "verb",
+"d": "to make something dirty or harmful by adding a dangerous substance",
+"e": "Chemicals contaminated the water supply.",
+"ru": "загрязнять, заражать"
+},
+{
+"w": "sacred",
+"p": "adjective",
+"d": "holy and deserving great respect",
+"e": "In the city, trees were sacred.",
+"ru": "священный"
+},
+{
+"w": "densely populated",
+"p": "adjective",
+"d": "with a lot of people living in a small area",
+"e": "Hong Kong is densely populated.",
+"ru": "густонаселённый"
+},
+{
+"w": "stormwater",
+"p": "noun",
+"d": "water from heavy rain that flows over the ground",
+"e": "Trees soak up stormwater.",
+"ru": "ливневые воды"
+},
+{
+"w": "foliage",
+"p": "noun",
+"d": "the leaves of a plant or tree",
+"e": "The green foliage gave the street shade.",
+"ru": "листва"
+},
+{
+"w": "filter",
+"p": "verb",
+"d": "to remove dirt or harmful substances from a liquid or gas",
+"e": "Roots filter toxins from the soil.",
+"ru": "фильтровать, очищать"
+},
+{
+"w": "biodiversity",
+"p": "noun",
+"d": "the variety of plants and animals in a place",
+"e": "The park supports great biodiversity.",
+"ru": "биоразнообразие"
+}
+]
+},
+{
+"id": "9.3w",
+"type": "video",
+"title": "9.3 Video: What happens if you cut down all of a city’s trees?",
+"yt": "zarll9bx6FI",
+"intro": "TED-Ed · Stefan Al · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ex": [
+{
+"t": "tf",
+"q": "Some ancient cities were more crowded than New York is today.",
+"a": true,
+"why": "Fact: Uruk, in 3000 BC"
+},
+{
+"t": "tf",
+"q": "Trees matter for the look of a city, not for its health.",
+"a": false,
+"why": "Myth: they protect water, air and minds"
+},
+{
+"t": "tf",
+"q": "Hospital patients with a view of trees recover faster.",
+"a": true,
+"why": "Fact: faster than those facing a brick wall"
+},
+{
+"t": "tf",
+"q": "Fewer than half of the world’s people will live in cities by 2050.",
+"a": false,
+"why": "Myth: over 65%, it is estimated"
+},
+{
+"t": "mc",
+"q": "Which sentence best summarises the video?",
+"o": [
+"Trees are a luxury that crowded cities cannot afford.",
+"From ancient times to today, trees have been essential to the water, air and health of cities.",
+"Modern technology has made trees unnecessary."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Why did Uruk’s farmers cut down trees?",
+"o": [
+"to build houses",
+"to make space for more crops",
+"to sell the wood"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What happened to Uruk’s soil?",
+"o": [
+"It became too salty for farming.",
+"It washed away.",
+"It froze."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "How much more solar radiation did buildings absorb in 1870s Manhattan?",
+"o": [
+"up to twice as much",
+"up to five times as much",
+"up to nine times as much"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "How was Savannah designed?",
+"o": [
+"with no trees at all",
+"so that no neighbourhood was more than a two-minute walk from a park",
+"around one huge central park"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How many trees has Singapore planted since 1967?",
+"o": [
+"over 120,000",
+"over 1.2 million",
+"over 12 million"
+],
+"a": 1
+}
+]
+},
+{
+"id": "9.3g",
+"type": "grammar",
+"title": "9.3 Grammar: The more…, the more…",
+"rule": "<p><b>the + comparative …, the + comparative …:</b> The more trees a street has, the cooler it is., The denser a city grows, the more parks it needs. — <i>adjectives: the cooler, the more dangerous</i></p><p><b>the more / the less / the fewer + noun:</b> The more traffic there is, the worse people sleep., The fewer trees there are, the more stormwater floods the streets. — <i>fewer + countable · less + uncountable</i></p><p><b>short forms:</b> The sooner, the better., The bigger, the better. — <i>no verb needed</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "The more trees a street has, the ___ it is in summer. (cool)",
+"a": [
+"cooler"
+]
+},
+{
+"t": "gap",
+"q": "The more traffic there is, the ___ people sleep. (bad)",
+"a": [
+"worse"
+]
+},
+{
+"t": "gap",
+"q": "The ___ a city grows, the more green space it needs. (dense)",
+"a": [
+"denser"
+]
+},
+{
+"t": "gap",
+"q": "We should plant trees now: the sooner, the ___.",
+"a": [
+"better"
+]
+},
+{
+"t": "gap",
+"q": "The further you live from a park, the ___ you walk.",
+"a": [
+"less"
+]
+},
+{
+"t": "gap",
+"q": "The ___ trees there are, the more stormwater floods the streets.",
+"a": [
+"fewer"
+]
+},
+{
+"t": "gap",
+"q": "___ more time patients spend near trees, the faster they recover.",
+"a": [
+"The"
+]
+},
+{
+"t": "gap",
+"q": "The bigger the city, the ___ important its parks become.",
+"a": [
+"more"
+]
+}
+]
+},
+{
+"id": "s",
+"type": "speaking",
+"title": "Speaking: photos, discussion and opinions",
+"ex": []
+},
+{
+"id": "c",
+"type": "check",
+"title": "Unit check",
+"ex": [
+{
+"t": "mc",
+"q": "Which word or phrase means: “to decide officially how money or resources will be used”?",
+"o": [
+"soundscape",
+"densely populated",
+"allocate"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to collect ideas or help from a large number of people”?",
+"o": [
+"crowdsource",
+"soundscape",
+"decibel"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to give someone the power or confidence to act”?",
+"o": [
+"art installation",
+"empower",
+"contaminate"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “an activity that copies a real situation, often for practice”?",
+"o": [
+"sacred",
+"simulation",
+"stormwater"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a unit for measuring how loud a sound is”?",
+"o": [
+"crowdsource",
+"decibel",
+"squeaky"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to deal with or cope with something difficult”?",
+"o": [
+"municipal",
+"handle",
+"empower"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “making a short, high sound”?",
+"o": [
+"squeaky",
+"contaminate",
+"stormwater"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “all the sounds that you hear in a particular place”?",
+"o": [
+"handle",
+"soundscape",
+"biodiversity"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “supplying water to land so that crops can grow”?",
+"o": [
+"densely populated",
+"irrigation",
+"allocate"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “holy and deserving great respect”?",
+"o": [
+"feasible",
+"biodiversity",
+"sacred"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “water from heavy rain that flows over the ground”?",
+"o": [
+"filter",
+"stormwater",
+"densely populated"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to remove dirt or harmful substances from a liquid or gas”?",
+"o": [
+"hearing loss",
+"decibel",
+"filter"
+],
+"a": 2
+}
+]
+}
+]
 }
 ]
 });
