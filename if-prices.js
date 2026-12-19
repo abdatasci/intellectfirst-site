@@ -7,7 +7,7 @@
 (function (w) {
   var P = {
     online: {
-      self:   { kzt: 4990 },                               // self-study: apps only, no live teacher
+      self:   { kzt: 8990 },                               // self-study: apps only, no live teacher (= app.month)
       speak4: { kzt: 17900, sessions: 4, minutes: 30 },    // self-study + 4 live speaking sessions
       speak8: { kzt: 32900, sessions: 8, minutes: 30 },
       one8:   { kzt: 55000, lessons: 8, minutes: 60 },     // 1-to-1, local teacher (in class the brochure price is 60 000)
