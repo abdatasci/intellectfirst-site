@@ -488,6 +488,7 @@ def worksheet(les, exn):
             act = {'article': 'Scan the code on page 1 to read the original article at home. It is free and written for young people.',
                    'podcast': 'Scan the code on page 1. The podcast is about six minutes long. Listen once for the main idea.',
                    'video': 'Scan the code on page 1. The video is about four minutes long. Watch once without writing.'}[md['type']]
+            act = b.get('note') or CFG.get('MEDIA_NOTES', {}).get(md['type']) or act
             out.append(sec(no, b['title'], b['ex'], b['instr'], f'<div class="tip">{e(act)} <b>{e(md["src"])}</b></div>'))
         elif t == 'text':
             body = f'<div class="text"><h3>{e(b["title"])}</h3>' + ''.join(f'<p><b>{p[0]}</b><span>{e(p[1])}</span></p>' for p in b['paras']) + \

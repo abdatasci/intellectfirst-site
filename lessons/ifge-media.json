@@ -134,91 +134,106 @@
 ]
 },
 "ifge-c1-2-1": {
-"video": {
-"yt": "hz6GULbowAk",
-"slides": [
-9,
-10
-],
-"title": "Why people fall for misinformation"
-},
 "article": {
 "url": "https://www.theguardian.com/wellness/2025/jan/08/health-misinformation-online-tips",
 "slides": [
-17
+7,
+8,
+9
 ],
 "title": "Are you falling for wellness misinformation online? Here’s how to tell"
 },
-"podcast": {
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2022/ep-220630",
-"slides": [
-21
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/220602_6min_english_science_download.mp3",
-"title": "Restoring trust in science"
-},
 "words": [
+[
+"credible",
+"able to be believed or trusted"
+],
+[
+"anecdotal",
+"based on personal stories, not careful research"
+],
 [
 "misconception",
 "a belief that many people hold but that is wrong"
-],
-[
-"disinformation",
-"false facts spread on purpose to mislead people"
-],
-[
-"distortion",
-"a change that makes something no longer true to the original"
-],
-[
-"threshold",
-"the level at which you start to notice or feel something"
-],
-[
-"nuanced",
-"showing small but important differences; not black and white"
 ],
 [
 "purported",
 "said to be true, although this has not been proved"
 ],
 [
-"culprit",
-"the person or thing responsible for a problem"
-],
-[
 "scepticism",
 "an attitude of doubting that something is true"
+],
+[
+"oversimplify",
+"to make something seem simpler than it really is"
+],
+[
+"unregulated",
+"not controlled by official rules"
+],
+[
+"debunk",
+"to show that a popular belief is false"
 ]
 ]
 },
 "ifge-c1-2-2": {
-"video": {
-"yt": "E91bGT9BjYk",
-"slides": [
-9,
-10
-],
-"title": "How to spot a misleading graph"
-},
-"article": {
-"url": "https://www.theguardian.com/news/datablog/2013/jul/24/why-you-should-never-trust-a-data-visualisation",
-"slides": [
-17
-],
-"title": "Why you should never trust a data visualisation"
-},
 "podcast": {
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2022/ep-221215",
+"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2022/ep-220630",
 "slides": [
-21
+7
 ],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/221215_6_minute_english_opinion_polls_DOWNLOAD.mp3",
-"title": "Are opinion polls accurate?"
+"title": "Restoring trust in science",
+"series": "6 Minute English"
 },
 "words": [
 [
-"to distort",
+"cosmology",
+"the study of how the universe began and what it is like"
+],
+[
+"peer review",
+"the checking of a scientist’s work by other experts"
+],
+[
+"double-check",
+"to examine something again to make sure it is correct"
+],
+[
+"duplicate",
+"to repeat something exactly"
+],
+[
+"cross the t’s and dot the i’s",
+"to pay close attention to every detail"
+],
+[
+"regurgitate",
+"to repeat information without really understanding it"
+],
+[
+"objective truth",
+"a fact that is not affected by opinion, bias or emotion"
+],
+[
+"bias",
+"a tendency to favour one side unfairly"
+]
+]
+},
+"ifge-c1-2-3": {
+"video": {
+"yt": "E91bGT9BjYk",
+"slides": [
+7
+],
+"title": "How to spot a misleading graph",
+"src": "TED-Ed · YouTube"
+},
+"words": [
+[
+"distort",
 "to change something so that it gives a false picture"
 ],
 [
@@ -226,7 +241,7 @@
 "keeping the same relationship in size"
 ],
 [
-"to exaggerate",
+"exaggerate",
 "to make something seem larger or more important than it is"
 ],
 [
@@ -234,79 +249,20 @@
 "choosing only the facts that support your argument"
 ],
 [
-"to taper off",
+"taper off",
 "to become gradually smaller or weaker"
 ],
 [
-"to account for",
+"account for",
 "to include something when you calculate or explain"
 ],
 [
-"to hold steady",
+"hold steady",
 "to stay at the same level"
 ],
 [
 "context",
 "the situation around a fact that helps you understand it"
-]
-]
-},
-"ifge-c1-2-3": {
-"video": {
-"yt": "q-Y-z6HmRgI",
-"slides": [
-9,
-10
-],
-"title": "How to choose your news"
-},
-"article": {
-"url": "https://www.theguardian.com/society/2022/sep/06/doomscrolling-linked-to-poor-physical-and-mental-health-study-finds",
-"slides": [
-17
-],
-"title": "Doomscrolling linked to poor physical and mental health, study finds"
-},
-"podcast": {
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2023/ep-230209",
-"slides": [
-21
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/230209_6_minute_english_doomscrolling_DOWNLOAD.mp3",
-"title": "Doomscrolling: Why do we do it?"
-},
-"words": [
-[
-"gatekeeper",
-"a person or organisation that controls what the public gets to see"
-],
-[
-"outlet",
-"a newspaper, channel or website that publishes news"
-],
-[
-"bias",
-"a tendency to favour one side unfairly"
-],
-[
-"to verify",
-"to check that something is true"
-],
-[
-"to refute",
-"to prove that a statement is false"
-],
-[
-"anonymous",
-"with a name that is not known or not given"
-],
-[
-"unaccountable",
-"not having to explain or answer for your actions"
-],
-[
-"to curate",
-"to select and organise things carefully"
 ]
 ]
 },

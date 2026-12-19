@@ -830,6 +830,826 @@ IFX.course({
 ]
 }
 ]
+},
+{
+"id": "u2",
+"title": "Truth and trust",
+"topic": "Lessons 2.1–2.3",
+"talk": [
+"Photo talk · Imagine a photo of a smiling woman cooking with fresh vegetables and fruit in a bright kitchen. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a young man on a sofa looking seriously at his phone. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · How can the city help young people spot false health advice? Talk about: short videos made by real doctors, a lesson on checking sources in every school, a free helpline run by nurses, a law protecting the title “nutritionist”, a website that debunks popular myths, prizes for the best myth-busting video by students.",
+"Do you agree that schools teach science as a set of facts? Was that your experience?",
+"Why might some people trust a celebrity more than a scientist?",
+"Photo talk · Imagine a photo of an older doctor in a white coat explaining something to a patient across a desk. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of an elderly woman reading a newspaper on a sofa in front of a brick wall. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · How can the science week attract adults? Talk about: talks by famous scientists, hands-on experiments in the library, a stall in the market where people bring claims to check, free evening events, a science quiz in local cafés, visits to a real laboratory.",
+"Discuss and decide · Which rules would make the charts more honest? Talk about: bar charts always start at zero, every chart links to the original data, time ranges must be explained, figures shown per person, not only in totals, a short note on what the numbers mean, charts checked by a second editor.",
+"Photo talk · Imagine a photo of four colleagues around a table, pointing at printed charts. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a laptop screen showing bar charts and line graphs. Describe it for one minute: who, where, what is happening, how they feel.",
+"Should adverts that use misleading charts be fined?",
+"Is cherry-picking ever acceptable, for example in a job interview?"
+],
+"lessons": [
+{
+"id": "2.1v",
+"type": "vocab",
+"title": "2.1 Key words",
+"words": [
+{
+"w": "credible",
+"p": "adjective",
+"d": "able to be believed or trusted",
+"e": "She is a credible witness: she was there and has nothing to gain.",
+"ru": "заслуживающий доверия"
+},
+{
+"w": "anecdotal",
+"p": "adjective",
+"d": "based on personal stories, not careful research",
+"e": "The evidence for the diet is purely anecdotal.",
+"ru": "основанный на частных случаях"
+},
+{
+"w": "misconception",
+"p": "noun",
+"d": "a belief that many people hold but that is wrong",
+"e": "It is a misconception that we use only ten per cent of our brains.",
+"ru": "заблуждение"
+},
+{
+"w": "purported",
+"p": "adjective",
+"d": "said to be true, although this has not been proved",
+"e": "The purported benefits of the drink have never been tested.",
+"ru": "якобы, предполагаемый"
+},
+{
+"w": "scepticism",
+"p": "noun",
+"d": "an attitude of doubting that something is true",
+"e": "Treat any miracle cure with healthy scepticism.",
+"ru": "скептицизм"
+},
+{
+"w": "oversimplify",
+"p": "verb",
+"d": "to make something seem simpler than it really is",
+"e": "The video oversimplifies a very complex illness.",
+"ru": "чрезмерно упрощать"
+},
+{
+"w": "unregulated",
+"p": "adjective",
+"d": "not controlled by official rules",
+"e": "The market for supplements is largely unregulated.",
+"ru": "нерегулируемый"
+},
+{
+"w": "debunk",
+"p": "verb",
+"d": "to show that a popular belief is false",
+"e": "Scientists quickly debunked the viral claim.",
+"ru": "развенчивать, опровергать"
+}
+]
+},
+{
+"id": "2.1r",
+"type": "reading",
+"title": "2.1 Reading: Is it true? Health advice online",
+"text": "Short videos have become one of the main places where young people learn about health. In a survey by a fitness app, 87% of millennial and Gen Z TikTok users said they got at least some health advice from social media. Yet only about 2% of that advice was in line with public health guidelines.\n\nJonathan Stea, a clinical psychologist and the author of a book on mental health misinformation, calls much of this content “wellness woo”. He finds it in nutrition, skin care, parenting and psychology, and notices the same themes again and again: a distrust of mainstream medicine, the belief that anything natural must be good, and too much faith in personal stories.\n\nQualifications are not always what they seem. Danielle Shine, a registered dietitian, warns that a few letters after someone’s name do not automatically make them credible. In the UK and most US states the title “nutritionist” is not legally protected, so anyone can use it, whereas a registered dietitian has regulated training. Even people with scientific training, another researcher points out, can be taken in.\n\nWhy are false claims so persuasive? We are naturally drawn to ideas that confirm what we already believe. According to Michelle Wong, a chemistry PhD who teaches skin-care science, it is rare for health misinformation not to contain a grain of truth. Simple claims hook us, and frightening ones are shared quickly because people want to keep their friends safe.\n\nThe experts’ advice is practical. Check that a creator’s qualifications are relevant to the topic. Slow down, look for the original research and trace a claim back to its source. Learn which kinds of study carry the most weight, and be wary of absolute statements, quick fixes and promises of a single “root cause”.\n\nWritten by IF Academy from The Guardian article “Are you falling for wellness misinformation online? Here’s how to tell” (8 January 2025).",
+"ex": [
+{
+"t": "tf",
+"q": "Most young TikTok users in one survey get some health advice from social media.",
+"a": true,
+"why": "Fact: 87%"
+},
+{
+"t": "tf",
+"q": "Most of that advice matches public health guidelines.",
+"a": false,
+"why": "Myth: only about 2% does"
+},
+{
+"t": "tf",
+"q": "People with scientific training never fall for false health claims.",
+"a": false,
+"why": "Myth: they can be fooled too"
+},
+{
+"t": "tf",
+"q": "False health advice is usually completely untrue.",
+"a": false,
+"why": "Myth: it usually contains a grain of truth"
+},
+{
+"t": "mc",
+"q": "About how much of the health advice in the survey matched official guidelines?",
+"o": [
+"87%",
+"about half",
+"about 2%",
+"none of it"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which theme does Stea NOT mention?",
+"o": [
+"distrust of mainstream medicine",
+"the belief that natural is best",
+"too much faith in personal stories",
+"fear of new technology"
+],
+"a": 3
+},
+{
+"t": "mc",
+"q": "What is the difference between a nutritionist and a registered dietitian in the UK?",
+"o": [
+"A nutritionist earns more.",
+"Only a dietitian has regulated training.",
+"A dietitian cannot give advice online.",
+"There is no difference."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Why are frightening claims shared quickly, according to Wong?",
+"o": [
+"People want to keep others safe.",
+"They are always true.",
+"They earn money.",
+"They are short."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which of these should make you most suspicious?",
+"o": [
+"a link to the original study",
+"a qualification relevant to the topic",
+"a promise of a quick fix",
+"a careful, nuanced answer"
+],
+"a": 2
+}
+]
+},
+{
+"id": "2.1g",
+"type": "grammar",
+"title": "2.1 Grammar: Reporting claims",
+"rule": "<p><b>claim / insist / maintain that:</b> Some creators claim that natural products are always safer., She insists that the tea works. — <i>verb + that + clause</i></p><p><b>be said / believed / thought to:</b> The drink is said to boost energy., The rumour is believed to have started online. — <i>be + pp + to (have) + verb</i></p><p><b>deny / admit / warn against + -ing:</b> He denied being paid for the video., Experts warn against trusting quick fixes. — <i>verb (+ preposition) + -ing</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "The supplement is ___ to improve sleep, but nobody has tested it.",
+"a": [
+"said"
+]
+},
+{
+"t": "gap",
+"q": "She ___ that the cure works, despite all the evidence.",
+"a": [
+"insists"
+]
+},
+{
+"t": "gap",
+"q": "The influencer denied ___ paid for the post.",
+"a": [
+"being"
+]
+},
+{
+"t": "gap",
+"q": "Doctors warn ___ buying medicine from unknown websites.",
+"a": [
+"against"
+]
+},
+{
+"t": "gap",
+"q": "The story is believed ___ have started on a small forum.",
+"a": [
+"to"
+]
+},
+{
+"t": "gap",
+"q": "New studies have ___ doubt on the diet’s benefits.",
+"a": [
+"cast"
+]
+},
+{
+"t": "gap",
+"q": "He finally admitted ___ copied the figures from a blog.",
+"a": [
+"having"
+]
+},
+{
+"t": "gap",
+"q": "The company ___ that its product is safe, but refuses to publish the data.",
+"a": [
+"maintains"
+]
+}
+]
+},
+{
+"id": "2.2v",
+"type": "vocab",
+"title": "2.2 Key words",
+"words": [
+{
+"w": "cosmology",
+"p": "noun",
+"d": "the study of how the universe began and what it is like",
+"e": "Her degree in cosmology led to a job at an observatory.",
+"ru": "космология"
+},
+{
+"w": "peer review",
+"p": "noun",
+"d": "the checking of a scientist’s work by other experts",
+"e": "The study is still waiting for peer review.",
+"ru": "рецензирование"
+},
+{
+"w": "double-check",
+"p": "verb",
+"d": "to examine something again to make sure it is correct",
+"e": "Always double-check the figures before you send them.",
+"ru": "перепроверять"
+},
+{
+"w": "duplicate",
+"p": "verb",
+"d": "to repeat something exactly",
+"e": "No other lab was able to duplicate the results.",
+"ru": "повторять, дублировать"
+},
+{
+"w": "cross the t’s and dot the i’s",
+"p": "idiom",
+"d": "to pay close attention to every detail",
+"e": "Our lawyer crossed the t’s and dotted the i’s.",
+"ru": "проработать все мелочи"
+},
+{
+"w": "regurgitate",
+"p": "verb",
+"d": "to repeat information without really understanding it",
+"e": "Exams that reward students for regurgitating notes teach very little.",
+"ru": "повторять бездумно"
+},
+{
+"w": "objective truth",
+"p": "noun",
+"d": "a fact that is not affected by opinion, bias or emotion",
+"e": "Science tries to get as close as possible to objective truth.",
+"ru": "объективная истина"
+},
+{
+"w": "bias",
+"p": "noun",
+"d": "a tendency to favour one side unfairly",
+"e": "The survey had a clear bias towards young people.",
+"ru": "предвзятость"
+}
+]
+},
+{
+"id": "2.2l",
+"type": "podcast",
+"title": "2.2 Podcast: Restoring trust in science",
+"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2022/ep-220630",
+"series": "6 Minute English",
+"intro": "BBC Learning English · 6 Minute English · 30 Jun 2022 · 6 min. Listen once for the main idea, then again for the questions.",
+"ex": [
+{
+"t": "tf",
+"q": "Galileo was the first astronomer to say that the Earth goes round the Sun.",
+"a": false,
+"why": "False: it was Copernicus, in 1543"
+},
+{
+"t": "tf",
+"q": "Objective truth is not affected by human opinion or emotion.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "The astronomer thinks memorising facts is the most important part of science.",
+"a": false,
+"why": "False: knowing how to question things is"
+},
+{
+"t": "tf",
+"q": "Believing something strongly does not make it true.",
+"a": true,
+"why": "True"
+},
+{
+"t": "mc",
+"q": "Who was the first astronomer to have the correct idea that the Earth and the planets go round the Sun?",
+"o": [
+"Nicolaus Copernicus",
+"Isaac Newton",
+"Galileo Galilei"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Who is the scientist the programme hears from?",
+"o": [
+"Neil deGrasse Tyson",
+"Claudia Hammond",
+"Michelle Wong"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What is his “real mission”?",
+"o": [
+"to sell more books",
+"to encourage scientific thinking among the public",
+"to train astronauts"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What happens in peer review?",
+"o": [
+"Other scientists check that an experiment was done correctly.",
+"Students vote on the best experiment.",
+"The public pays for research."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What do other scientists often do to check a result?",
+"o": [
+"They interview the author.",
+"They repeat the experiment.",
+"They read the newspapers."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What does he say about a result nobody else can reproduce?",
+"o": [
+"It is still a result.",
+"It is not a result.",
+"It should be published quickly."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How is science taught in schools, in his view?",
+"o": [
+"as a set of facts to memorise for exams",
+"through too many experiments",
+"mainly through films"
+],
+"a": 0
+}
+]
+},
+{
+"id": "2.2g",
+"type": "grammar",
+"title": "2.2 Grammar: Adding emphasis",
+"rule": "<p><b>what… is / was…:</b> What matters is whether others can repeat the result., What he wants is more questions, not more facts. — <i>what + clause + be + focus</i></p><p><b>it is / was… that / who…:</b> It was Copernicus who first put the Sun at the centre., It is the questions that matter. — <i>it + be + focus + that/who</i></p><p><b>not only / rarely + inversion:</b> Not only does peer review find errors, but it also builds trust., Rarely do we see how science really works. — <i>negative word + auxiliary + subject</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "___ scientists need is evidence that other people can repeat.",
+"a": [
+"What"
+]
+},
+{
+"t": "gap",
+"q": "It ___ Copernicus who first said that the Earth goes round the Sun.",
+"a": [
+"was"
+]
+},
+{
+"t": "gap",
+"q": "The reason people distrust experts ___ that they rarely see how science works.",
+"a": [
+"is"
+]
+},
+{
+"t": "gap",
+"q": "___ you need to ask is one simple question: how do you know?",
+"a": [
+"All"
+]
+},
+{
+"t": "gap",
+"q": "Not ___ does peer review find mistakes, but it also builds trust.",
+"a": [
+"only"
+]
+},
+{
+"t": "gap",
+"q": "___ do we hear about experiments that failed.",
+"a": [
+"Rarely"
+]
+},
+{
+"t": "gap",
+"q": "What surprised me most ___ how often results are checked.",
+"a": [
+"was"
+]
+},
+{
+"t": "gap",
+"q": "It was not until 1543 ___ Copernicus’s idea was published.",
+"a": [
+"that"
+]
+}
+]
+},
+{
+"id": "2.3v",
+"type": "vocab",
+"title": "2.3 Key words",
+"words": [
+{
+"w": "distort",
+"p": "verb",
+"d": "to change something so that it gives a false picture",
+"e": "Changing the scale can distort the whole picture.",
+"ru": "искажать"
+},
+{
+"w": "proportional",
+"p": "adjective",
+"d": "keeping the same relationship in size",
+"e": "The size of each bar should be proportional to the value it shows.",
+"ru": "пропорциональный"
+},
+{
+"w": "exaggerate",
+"p": "verb",
+"d": "to make something seem larger or more important than it is",
+"e": "A graph that starts at 95 can exaggerate a tiny difference.",
+"ru": "преувеличивать"
+},
+{
+"w": "cherry-picking",
+"p": "noun",
+"d": "choosing only the facts that support your argument",
+"e": "Quoting only your three best results is cherry-picking.",
+"ru": "выборочный подбор фактов"
+},
+{
+"w": "taper off",
+"p": "phrasal verb",
+"d": "to become gradually smaller or weaker",
+"e": "Sales rose quickly in spring and then tapered off.",
+"ru": "постепенно снижаться"
+},
+{
+"w": "account for",
+"p": "phrasal verb",
+"d": "to include something when you calculate or explain",
+"e": "The figures do not account for population growth.",
+"ru": "учитывать; составлять"
+},
+{
+"w": "hold steady",
+"p": "phrase",
+"d": "to stay at the same level",
+"e": "Prices are expected to hold steady this year.",
+"ru": "оставаться стабильным"
+},
+{
+"w": "context",
+"p": "noun",
+"d": "the situation around a fact that helps you understand it",
+"e": "Without context, a rise of half a degree sounds like nothing.",
+"ru": "контекст"
+}
+]
+},
+{
+"id": "2.3w",
+"type": "video",
+"title": "2.3 Video: How to spot a misleading graph",
+"yt": "E91bGT9BjYk",
+"intro": "TED-Ed · Lea Gaslowitz · YouTube · 4 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ex": [
+{
+"t": "tf",
+"q": "If the numbers in a graph are true, the graph cannot mislead.",
+"a": false,
+"why": "Myth: scale and selection can mislead with true numbers"
+},
+{
+"t": "tf",
+"q": "Bar charts are especially misleading when the scale is cut.",
+"a": true,
+"why": "Fact: we assume bar size is proportional to the value"
+},
+{
+"t": "tf",
+"q": "A rising number of viewers proves that an event is getting more popular.",
+"a": false,
+"why": "Myth: the population grew too; the share held steady"
+},
+{
+"t": "tf",
+"q": "A change of half a degree in ocean temperature is too small to matter.",
+"a": false,
+"why": "Myth: it can cause huge damage to sea life"
+},
+{
+"t": "mc",
+"q": "Which sentence best summarises the video?",
+"o": [
+"Graphs are less reliable than words.",
+"Graphs can mislead through scale, selection and missing context, so read them carefully.",
+"Most graphs contain invented numbers."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "In the 1992 advert, what did a truck maker claim?",
+"o": [
+"the cheapest trucks in America",
+"the most reliable trucks in America",
+"the fastest trucks in America"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What range did the scale on that graph cover?",
+"o": [
+"0 to 100 per cent",
+"50 to 100 per cent",
+"95 to 100 per cent"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What does zooming in on part of the y-axis do to a small difference?",
+"o": [
+"makes it look much bigger",
+"hides it",
+"makes it disappear"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What is it called when you choose a time range that hides an important change?",
+"o": [
+"context",
+"cherry-picking",
+"peer review"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What did the chart of Super Bowl viewers fail to account for?",
+"o": [
+"the price of tickets",
+"population growth",
+"the weather"
+],
+"a": 1
+}
+]
+},
+{
+"id": "2.3g",
+"type": "grammar",
+"title": "2.3 Grammar: Describing data",
+"rule": "<p><b>rise / fall by · stand at / reach:</b> The temperature rose by half a degree., The figure stood at 98%. — <i>by = the change · at = the level</i></p><p><b>account for · hold steady · taper off:</b> Fans account for the same share of viewers., The ratings have held steady. — <i>share and trend verbs</i></p><p><b>adverbs of degree:</b> One figure was only marginally higher., Sales fell sharply in May. — <i>slightly · marginally · sharply · dramatically</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "The share of the company’s trucks still on the road stood ___ 98%.",
+"a": [
+"at"
+]
+},
+{
+"t": "gap",
+"q": "The average temperature rose ___ about half a degree.",
+"a": [
+"by"
+]
+},
+{
+"t": "gap",
+"q": "Football fans still account ___ the same share of viewers.",
+"a": [
+"for"
+]
+},
+{
+"t": "gap",
+"q": "After a busy spring, orders tapered ___.",
+"a": [
+"off"
+]
+},
+{
+"t": "gap",
+"q": "The ratings have held ___ for many years.",
+"a": [
+"steady"
+]
+},
+{
+"t": "gap",
+"q": "Sales doubled: there was a ___ increase.",
+"a": [
+"twofold"
+]
+},
+{
+"t": "gap",
+"q": "Prices rose ___ in January, by almost 40%.",
+"a": [
+"sharply"
+]
+},
+{
+"t": "gap",
+"q": "The number of visitors ___ a record high last summer.",
+"a": [
+"reached"
+]
+}
+]
+},
+{
+"id": "s",
+"type": "speaking",
+"title": "Speaking: photos, discussion and opinions",
+"ex": []
+},
+{
+"id": "c",
+"type": "check",
+"title": "Unit check",
+"ex": [
+{
+"t": "mc",
+"q": "Which word or phrase means: “able to be believed or trusted”?",
+"o": [
+"credible",
+"exaggerate",
+"bias"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a belief that many people hold but that is wrong”?",
+"o": [
+"anecdotal",
+"misconception",
+"unregulated"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “an attitude of doubting that something is true”?",
+"o": [
+"proportional",
+"scepticism",
+"exaggerate"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “not controlled by official rules”?",
+"o": [
+"cherry-picking",
+"unregulated",
+"credible"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “the study of how the universe began and what it is like”?",
+"o": [
+"cosmology",
+"context",
+"misconception"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to examine something again to make sure it is correct”?",
+"o": [
+"hold steady",
+"scepticism",
+"double-check"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to pay close attention to every detail”?",
+"o": [
+"cherry-picking",
+"cross the t’s and dot the i’s",
+"cosmology"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a fact that is not affected by opinion, bias or emotion”?",
+"o": [
+"objective truth",
+"debunk",
+"peer review"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to change something so that it gives a false picture”?",
+"o": [
+"exaggerate",
+"taper off",
+"distort"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to make something seem larger or more important than it is”?",
+"o": [
+"exaggerate",
+"bias",
+"distort"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to become gradually smaller or weaker”?",
+"o": [
+"double-check",
+"taper off",
+"bias"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to stay at the same level”?",
+"o": [
+"hold steady",
+"taper off",
+"distort"
+],
+"a": 0
+}
+]
+}
+]
 }
 ]
 });
