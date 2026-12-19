@@ -5261,7 +5261,7 @@ IFX.course({
 "id": "7.2l",
 "type": "podcast",
 "title": "7.2 Podcast: Food superstitions",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2021/ep-210610",
+"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english/ep-210610",
 "series": "6 Minute English",
 "intro": "BBC Learning English · 6 Minute English · 10 Jun 2021 · 6 min. Listen once for the main idea, then again for the questions.",
 "ex": [
@@ -5789,6 +5789,831 @@ IFX.course({
 "ethical"
 ],
 "a": 2
+}
+]
+}
+]
+},
+{
+"id": "u8",
+"title": "Travel stories",
+"topic": "Lessons 8.1–8.3",
+"talk": [
+"Photo talk · Imagine a photo of a woman laughing with a coffee in her hand, sitting by the window of a ferry at sea. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a young woman looking out of the open window of an old white camper van. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · Which weekend getaway would make the group happiest? Talk about: a city break, camping by a lake, a cycling trip, a cottage in the mountains, a festival, staying at home and exploring locally.",
+"Is it fair to fine tourists for behaviour like wading in fountains?",
+"Should cities limit the number of visitors? How?",
+"Photo talk · Imagine a photo of crowds of tourists sitting on wide stone steps below a church in Rome. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a cruise ship on dark blue water, seen from high above. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · What would help a crowded historic town most? Talk about: a tourist tax, a daily limit on visitors, fines for bad behaviour, tickets for the old town, promoting other towns nearby, fewer cruise ships.",
+"Discuss and decide · Which extra item is most important for a winter mountain trip? Talk about: a satellite phone, extra food, a first-aid kit, a second sleeping bag, a paper map and compass, a portable stove.",
+"Photo talk · Imagine a photo of a team of dogs pulling a sledge along a snowy forest track in Finland. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of orange tents and climbing equipment in deep snow on a mountain, with the sun shining. Describe it for one minute: who, where, what is happening, how they feel.",
+"Was Amundsen’s decision to keep his plan secret fair?",
+"Why do you think Amundsen’s team succeeded?"
+],
+"lessons": [
+{
+"id": "8.1v",
+"type": "vocab",
+"title": "8.1 Key words",
+"words": [
+{
+"w": "getaway",
+"p": "noun",
+"d": "a short holiday away from home",
+"e": "We booked a weekend getaway by the lake.",
+"ru": "короткий отдых, поездка"
+},
+{
+"w": "survey",
+"p": "noun",
+"d": "a set of questions asked to many people",
+"e": "The survey asked 2,000 people about their diet.",
+"ru": "опрос"
+},
+{
+"w": "life satisfaction",
+"p": "noun",
+"d": "how happy someone is with their life in general",
+"e": "Good friends increase life satisfaction.",
+"ru": "удовлетворённость жизнью"
+},
+{
+"w": "frequent",
+"p": "adjective",
+"d": "happening often",
+"e": "He is a frequent visitor to the library.",
+"ru": "частый"
+},
+{
+"w": "noticeable",
+"p": "adjective",
+"d": "easy to see or notice",
+"e": "There has been a noticeable change in the weather.",
+"ru": "заметный"
+},
+{
+"w": "accumulate",
+"p": "verb",
+"d": "to gradually increase over time",
+"e": "Small savings accumulate over the years.",
+"ru": "накапливаться"
+},
+{
+"w": "routine",
+"p": "noun",
+"d": "the usual things you do every day",
+"e": "My morning routine starts with a cup of tea.",
+"ru": "распорядок, рутина"
+},
+{
+"w": "look into",
+"p": "phrasal verb",
+"d": "to find out information about something",
+"e": "I’m looking into flights to Portugal.",
+"ru": "изучать, выяснять"
+}
+]
+},
+{
+"id": "8.1r",
+"type": "reading",
+"title": "8.1 Reading: The happy traveller",
+"text": "We all know the feeling: you come home from a trip relaxed, full of stories and ready to face normal life again. But does that feeling last? Most research on tourism has looked at the effects of a single holiday, which usually fade within weeks. Chun-Chu Chen, a hospitality researcher at Washington State University in the USA, wanted to know what happens when people travel again and again over a whole year.\n\nChen surveyed 500 people. He asked them how important travel was in their lives, how much time they spent looking into and planning future trips, and how many trips they had taken in the past year. He also asked them how satisfied they were with their lives in general.\n\nThe results showed that people who regularly travelled at least 75 miles, about 120 kilometres, from home reported about 7% higher wellbeing than people who rarely or never travelled. Just over half of the participants had taken more than four leisure trips in a year, while only 7% had not taken any holiday at all.\n\nChen was careful not to exaggerate. He said that work, family and friends were still more important for wellbeing than travel. However, he described the effect of travel as small but noticeable, because the benefits of many trips accumulate. In his view, the study showed how valuable it is to get out of our everyday routine.\n\nAnother finding surprised the researchers. People who followed travel information and often talked about trips with friends were more likely to go on holiday regularly. Chen’s advice was simple: if you want to travel more, start planning your next trip now, and talk about it. The more we discuss a getaway, he explained, the more likely we are to actually take it.\n\nWritten by IF Academy from Washington State University news “Frequent travel could make you 7% happier”, about research by Chun-Chu (Bamboo) Chen published in the journal Tourism Analysis.",
+"ex": [
+{
+"t": "tf",
+"q": "Travel is the most important thing for our wellbeing.",
+"a": false,
+"why": "Myth: work, family and friends matter more"
+},
+{
+"t": "tf",
+"q": "People who travel regularly are a little happier with their lives.",
+"a": true,
+"why": "Fact: about 7%"
+},
+{
+"t": "tf",
+"q": "Most people in the survey never took a holiday.",
+"a": false,
+"why": "Myth: only 7% took none"
+},
+{
+"t": "tf",
+"q": "Talking about trips makes people more likely to take them.",
+"a": true,
+"why": "Fact"
+},
+{
+"t": "mc",
+"q": "What was new about Chen’s research?",
+"o": [
+"It studied only long holidays.",
+"It looked at travel over a whole year.",
+"It used children as participants.",
+"It was the first study of tourism."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which of these did Chen NOT ask about?",
+"o": [
+"how important travel was",
+"how much they planned trips",
+"how much money they spent",
+"how satisfied they were with life"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What percentage of participants took no holiday?",
+"o": [
+"7%",
+"just over half",
+"75%",
+"50%"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What did Chen say about work, family and friends?",
+"o": [
+"They matter less than travel.",
+"They matter more than travel.",
+"They stop people travelling.",
+"They were not part of the study."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What advice did Chen give?",
+"o": [
+"Travel only once a year.",
+"Start planning your next trip and talk about it.",
+"Never travel alone.",
+"Avoid travel information."
+],
+"a": 1
+}
+]
+},
+{
+"id": "8.1g",
+"type": "grammar",
+"title": "8.1 Grammar: Reported speech: statements",
+"rule": "<p><b>tense changes:</b> “Travel is important.” → He said (that) travel was important., “We have found…” → They said they had found… — <i>present → past · present perfect → past perfect</i></p><p><b>more tense changes:</b> “I will help.” → She said she would help., “We can go.” → They said they could go. — <i>will → would · can → could</i></p><p><b>other words change:</b> now → then · today → that day, here → there · next week → the following week — <i>say (that) / tell someone (that)</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "“I love travelling by train.” → Mia said she ___ travelling by train.",
+"a": [
+"loved"
+]
+},
+{
+"t": "gap",
+"q": "“We are leaving tomorrow.” → They said they were leaving ___.",
+"a": [
+"the next day",
+"the following day"
+]
+},
+{
+"t": "gap",
+"q": "“I have never been to Japan.” → Tom said he ___ been to Japan.",
+"a": [
+"had never"
+]
+},
+{
+"t": "gap",
+"q": "“I will send you a postcard.” → She promised she ___ send me a postcard.",
+"a": [
+"would"
+]
+},
+{
+"t": "gap",
+"q": "“We can’t find our passports.” → They said they ___ find their passports.",
+"a": [
+"couldn’t",
+"could not"
+]
+},
+{
+"t": "gap",
+"q": "“The hotel is fully booked.” → The receptionist ___ us that the hotel was fully booked.",
+"a": [
+"told"
+]
+},
+{
+"t": "gap",
+"q": "“I lost my luggage last year.” → He said he ___ his luggage the year before.",
+"a": [
+"had lost"
+]
+},
+{
+"t": "gap",
+"q": "“It’s raining here.” → She said it was raining ___.",
+"a": [
+"there"
+]
+}
+]
+},
+{
+"id": "8.2v",
+"type": "vocab",
+"title": "8.2 Key words",
+"words": [
+{
+"w": "respect",
+"p": "verb",
+"d": "to treat something or someone with care",
+"e": "Please respect the rules of the museum.",
+"ru": "уважать, бережно относиться"
+},
+{
+"w": "clampdown",
+"p": "noun",
+"d": "official action to stop or limit something",
+"e": "There has been a clampdown on parking in the old town.",
+"ru": "жёсткие меры"
+},
+{
+"w": "misbehave",
+"p": "verb",
+"d": "to behave badly",
+"e": "Visitors who misbehave will be asked to leave.",
+"ru": "плохо себя вести"
+},
+{
+"w": "objective",
+"p": "noun",
+"d": "an aim you want to achieve",
+"e": "Our main objective is to protect the old buildings.",
+"ru": "цель"
+},
+{
+"w": "Disneyfication",
+"p": "noun",
+"d": "turning a real place into something artificial, like a theme park",
+"e": "Locals fear the Disneyfication of their village.",
+"ru": "«диснеефикация»"
+},
+{
+"w": "cap",
+"p": "verb",
+"d": "to put a limit on something",
+"e": "The city has capped the number of hotel rooms.",
+"ru": "ограничивать"
+},
+{
+"w": "overcrowded",
+"p": "adjective",
+"d": "with too many people",
+"e": "The beach was overcrowded in August.",
+"ru": "переполненный"
+},
+{
+"w": "resident",
+"p": "noun",
+"d": "a person who lives in a place",
+"e": "Residents complained about the noise.",
+"ru": "житель"
+}
+]
+},
+{
+"id": "8.2l",
+"type": "podcast",
+"title": "8.2 Podcast: Is tourism harmful?",
+"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english/ep-190912",
+"series": "6 Minute English",
+"intro": "BBC Learning English · 6 Minute English · 12 Sep 2019 · 6 min. Listen once for the main idea, then again for the questions.",
+"ex": [
+{
+"t": "tf",
+"q": "Sam answered the quiz question correctly.",
+"a": false,
+"why": "False: she said London"
+},
+{
+"t": "tf",
+"q": "London was second in the 2018 ranking.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "Sabina Castelfranco is a journalist in Rome.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "The streets of Bruges are wide and usually empty.",
+"a": false,
+"why": "False: old, narrow and often packed"
+},
+{
+"t": "mc",
+"q": "According to one 2018 ranking, which was the most visited city in the world?",
+"o": [
+"London",
+"New York",
+"Bangkok"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Why are more people travelling, according to the presenters?",
+"o": [
+"They have more free time and travel is cheaper.",
+"Hotels are bigger.",
+"Schools have longer holidays."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which behaviour do Rome’s new rules target?",
+"o": [
+"taking photos",
+"wading in fountains and walking around bare-chested",
+"eating ice cream in the street"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What else can bring a heavy fine in Rome?",
+"o": [
+"attaching padlocks to historic monuments",
+"speaking loudly",
+"riding bicycles"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Who is Helen Coffey?",
+"o": [
+"the mayor of Bruges",
+"a deputy travel editor at a newspaper",
+"a tour guide"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What is Bruges limiting?",
+"o": [
+"the number of restaurants",
+"the number of cruise ships that can dock",
+"the number of museums"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Why are cruise passengers a problem for Bruges?",
+"o": [
+"They often don’t stay the night and spend little.",
+"They are too noisy.",
+"They only visit at night."
+],
+"a": 0
+}
+]
+},
+{
+"id": "8.2g",
+"type": "grammar",
+"title": "8.2 Grammar: Reported questions, requests and orders",
+"rule": "<p><b>wh- questions:</b> “Where are you staying?” → She asked where I was staying., “Why did you come?” → He asked why we had come. — <i>No question mark; no do / did</i></p><p><b>yes / no questions:</b> “Is the museum open?” → I asked if the museum was open., “Can we swim?” → They asked whether they could swim. — <i>if / whether</i></p><p><b>requests and orders:</b> “Please don’t sit here.” → The guard asked us not to sit there., “Leave now!” → He told them to leave. — <i>ask / tell + object + (not) to</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "“Where is the station?” → A tourist asked me where the station ___.",
+"a": [
+"was"
+]
+},
+{
+"t": "gap",
+"q": "“Do you speak English?” → She asked ___ I spoke English.",
+"a": [
+"if",
+"whether"
+]
+},
+{
+"t": "gap",
+"q": "“Please take off your shoes.” → The guide asked us ___ off our shoes.",
+"a": [
+"to take"
+]
+},
+{
+"t": "gap",
+"q": "“Don’t climb on the statue!” → The police officer told him ___ on the statue.",
+"a": [
+"not to climb"
+]
+},
+{
+"t": "gap",
+"q": "“How long have you lived here?” → He asked how long I ___ there.",
+"a": [
+"had lived"
+]
+},
+{
+"t": "gap",
+"q": "“Will the tour start on time?” → We asked whether the tour ___ start on time.",
+"a": [
+"would"
+]
+},
+{
+"t": "gap",
+"q": "“Keep the city clean.” → The sign told visitors ___ the city clean.",
+"a": [
+"to keep"
+]
+},
+{
+"t": "gap",
+"q": "“What time does the market open?” → I asked what time the market ___.",
+"a": [
+"opened"
+]
+}
+]
+},
+{
+"id": "8.3v",
+"type": "vocab",
+"title": "8.3 Key words",
+"words": [
+{
+"w": "expedition",
+"p": "noun",
+"d": "a long, organised journey for a special purpose",
+"e": "They joined a scientific expedition to the Arctic.",
+"ru": "экспедиция"
+},
+{
+"w": "crew",
+"p": "noun",
+"d": "the people who work on a ship or plane",
+"e": "The captain thanked his crew.",
+"ru": "экипаж, команда"
+},
+{
+"w": "sledge",
+"p": "noun",
+"d": "a vehicle for travelling over snow, pulled by people, dogs or a motor",
+"e": "The dogs pulled the sledge across the ice.",
+"ru": "сани"
+},
+{
+"w": "glacier",
+"p": "noun",
+"d": "a huge, slowly moving mass of ice",
+"e": "The glacier has melted a lot in the last 50 years.",
+"ru": "ледник"
+},
+{
+"w": "uncharted",
+"p": "adjective",
+"d": "not shown on any map; unknown",
+"e": "They sailed into uncharted waters.",
+"ru": "неизведанный"
+},
+{
+"w": "reluctantly",
+"p": "adverb",
+"d": "without wanting to",
+"e": "He reluctantly agreed to stay at home.",
+"ru": "неохотно"
+},
+{
+"w": "frostbite",
+"p": "noun",
+"d": "injury to the body caused by extreme cold",
+"e": "The climbers suffered from frostbite.",
+"ru": "обморожение"
+},
+{
+"w": "rendezvous",
+"p": "noun",
+"d": "an arranged meeting at a certain time and place",
+"e": "The two teams had a rendezvous at the bridge.",
+"ru": "встреча в условленном месте"
+}
+]
+},
+{
+"id": "8.3w",
+"type": "video",
+"title": "8.3 Video: The dangerous race for the South Pole",
+"yt": "Ts3LIirgDbU",
+"intro": "TED-Ed · Elizabeth Leane · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ex": [
+{
+"t": "tf",
+"q": "Amundsen first planned to go to the North Pole.",
+"a": true,
+"why": "Fact: an Arctic expedition"
+},
+{
+"t": "tf",
+"q": "Scott’s expedition was smaller than Amundsen’s.",
+"a": false,
+"why": "Myth: over three times as many men"
+},
+{
+"t": "tf",
+"q": "Amundsen reached the South Pole first.",
+"a": true,
+"why": "Fact: 14 December 1911"
+},
+{
+"t": "tf",
+"q": "All of Scott’s team returned home safely.",
+"a": false,
+"why": "Myth: none of the five survived"
+},
+{
+"t": "mc",
+"q": "Why did Amundsen change his plan?",
+"o": [
+"Others claimed to have reached the North Pole.",
+"His ship was too small.",
+"The Norwegian Crown asked him to."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "When did Amundsen tell his crew about the new plan?",
+"o": [
+"two years before",
+"only when they were leaving",
+"after they reached Antarctica"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Where did Scott hear that Amundsen was also heading south?",
+"o": [
+"in London",
+"in Melbourne",
+"in Norway"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What did Amundsen rely on most to travel?",
+"o": [
+"ponies and motor sledges",
+"more than 100 dogs and skis",
+"walking without sledges"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What did Amundsen’s team leave at the Pole?",
+"o": [
+"flags, a tent and a letter for Scott",
+"food and fuel",
+"nothing at all"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Why did the rescue never reach Scott’s team?",
+"o": [
+"The weather was perfect.",
+"There were mishaps and miscommunications.",
+"Nobody knew where they were going."
+],
+"a": 1
+}
+]
+},
+{
+"id": "8.3g",
+"type": "grammar",
+"title": "8.3 Grammar: Reporting verbs",
+"rule": "<p><b>verb + to + infinitive:</b> He promised to come back., They refused to turn around., She agreed to help. — <i>promise · refuse · agree · offer</i></p><p><b>verb + object + to + infinitive:</b> He warned them not to go., She persuaded him to wait., They encouraged us to try. — <i>warn · persuade · encourage · remind</i></p><p><b>verb + -ing or + that:</b> He admitted making a mistake., She suggested going by dog sledge., They insisted that they were right. — <i>admit · suggest · deny · insist</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "The captain promised ___ (bring) everyone home safely.",
+"a": [
+"to bring"
+]
+},
+{
+"t": "gap",
+"q": "The guide warned us ___ (not / walk) on the thin ice.",
+"a": [
+"not to walk"
+]
+},
+{
+"t": "gap",
+"q": "He admitted ___ (forget) the map.",
+"a": [
+"forgetting",
+"having forgotten"
+]
+},
+{
+"t": "gap",
+"q": "She suggested ___ (wait) until the storm was over.",
+"a": [
+"waiting"
+]
+},
+{
+"t": "gap",
+"q": "The crew refused ___ (sail) any further.",
+"a": [
+"to sail"
+]
+},
+{
+"t": "gap",
+"q": "My friend persuaded me ___ (join) the expedition.",
+"a": [
+"to join"
+]
+},
+{
+"t": "gap",
+"q": "They denied ___ (take) the last of the food.",
+"a": [
+"taking",
+"having taken"
+]
+},
+{
+"t": "gap",
+"q": "The doctor reminded him ___ (wear) two pairs of gloves.",
+"a": [
+"to wear"
+]
+}
+]
+},
+{
+"id": "s",
+"type": "speaking",
+"title": "Speaking: photos, discussion and opinions",
+"ex": []
+},
+{
+"id": "c",
+"type": "check",
+"title": "Unit check",
+"ex": [
+{
+"t": "mc",
+"q": "Which word or phrase means: “a short holiday away from home”?",
+"o": [
+"getaway",
+"misbehave",
+"routine"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “how happy someone is with their life in general”?",
+"o": [
+"life satisfaction",
+"objective",
+"frequent"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “easy to see or notice”?",
+"o": [
+"noticeable",
+"uncharted",
+"reluctantly"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “the usual things you do every day”?",
+"o": [
+"rendezvous",
+"glacier",
+"routine"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to treat something or someone with care”?",
+"o": [
+"frostbite",
+"respect",
+"getaway"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to behave badly”?",
+"o": [
+"rendezvous",
+"misbehave",
+"life satisfaction"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “turning a real place into something artificial, like a theme park”?",
+"o": [
+"expedition",
+"routine",
+"Disneyfication"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “with too many people”?",
+"o": [
+"sledge",
+"look into",
+"overcrowded"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a long, organised journey for a special purpose”?",
+"o": [
+"survey",
+"misbehave",
+"expedition"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a vehicle for travelling over snow, pulled by people, dogs or a motor”?",
+"o": [
+"sledge",
+"routine",
+"rendezvous"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “not shown on any map; unknown”?",
+"o": [
+"uncharted",
+"expedition",
+"resident"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “injury to the body caused by extreme cold”?",
+"o": [
+"noticeable",
+"frostbite",
+"sledge"
+],
+"a": 1
 }
 ]
 }
