@@ -2390,8 +2390,21 @@ IFX.course({
 "talk": [
 "Which plastic things could our class stop using?",
 "Should shops charge more for plastic bags? Why?",
+"Part 2 · Imagine a photo of a group of young volunteers in blue T-shirts picking up rubbish by a river. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 2 · Imagine a photo of a young woman with a straw shopping bag at a fruit and vegetable market. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 3 · How can our school use less plastic? Talk about: water fountains for refillable bottles, no plastic knives and forks in the canteen, a litter pick every month, a swap shop for old books and school things, recycling bins in every classroom, a prize for the greenest class.",
 "What will happen if all shops stop selling plastic bags?",
-"What will you do if it rains on Saturday?"
+"What will you do if it rains on Saturday?",
+"Part 2 · Imagine a photo of volunteers with big bags picking up plastic rubbish on a long sandy beach. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 2 · Imagine a photo of workers in green T-shirts sorting plastic waste into big bags next to recycling containers. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 3 · A plastic-free party: what can we change? Talk about: balloons, cups and plates, straws, wrapping paper for presents, party bags with small toys, drinks in plastic bottles.",
+"Would you pay more for things with no plastic packaging? Why?",
+"Should products with microbeads be banned everywhere?",
+"Part 2 · Imagine a photo of a volunteer in gloves picking up a plastic bottle from dry grass, next to a yellow bag. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 2 · Imagine a photo of a busy street market with a full litter bin and lots of rubbish on the ground. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 3 · How can we stop litter in our town? Talk about: more bins in the streets, big fines for dropping litter, posters made by students, money back for empty bottles, free water fountains, a “cleanest street” competition.",
+"Would you wear clothes made from recycled plastic? Why or why not?",
+"Should companies pay to clean up the plastic they make?"
 ],
 "lessons": [
 {
