@@ -4110,6 +4110,826 @@ IFX.course({
 ]
 }
 ]
+},
+{
+"id": "u6",
+"title": "Work",
+"topic": "Lessons 6.1–6.3",
+"talk": [
+"Photo talk · Imagine a photo of two people at a desk with laptops and notes, in a meeting. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a woman lying in a hammock in a park in autumn. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · How can we make the week better? Talk about: a four-day week, shorter meetings, start later, work from home on Fridays, longer lunch break, no emails after 6 p.m..",
+"Which is worse: a tiring job or a stressful job?",
+"Should students work in the holidays?",
+"Photo talk · Imagine a photo of a man in a red shirt picking plants in a green field. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of two smiling women with headsets working in an office. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · Which summer job should we do? Talk about: picking fruit, working in a café, customer service, babysitting, working in a shop, walking dogs.",
+"Discuss and decide · Which job from the past would you try? Talk about: doctor in ancient Egypt, scribe, king or queen, farmer, ship captain, builder of pyramids.",
+"Photo talk · Imagine a photo of an old stone wall in Egypt covered in carved pictures. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of tall stone columns with ancient Egyptian carvings. Describe it for one minute: who, where, what is happening, how they feel.",
+"What can doctors do today that they couldn’t do in ancient Egypt?",
+"Do you use honey or garlic when you are ill?"
+],
+"lessons": [
+{
+"id": "6.1v",
+"type": "vocab",
+"title": "6.1 Key words",
+"words": [
+{
+"w": "company",
+"p": "noun",
+"d": "a business that makes or sells things",
+"e": "She works for a big company.",
+"ru": "компания"
+},
+{
+"w": "worker",
+"p": "noun",
+"d": "a person who works for a company",
+"e": "The company has 50 workers.",
+"ru": "работник"
+},
+{
+"w": "pay",
+"p": "noun",
+"d": "the money you get for your work",
+"e": "The pay is good, but the hours are long.",
+"ru": "зарплата, оплата"
+},
+{
+"w": "stressed",
+"p": "adjective",
+"d": "worried and nervous because of problems",
+"e": "I feel stressed before exams.",
+"ru": "в стрессе"
+},
+{
+"w": "meeting",
+"p": "noun",
+"d": "when people come together to talk about work",
+"e": "We have a meeting at ten.",
+"ru": "собрание, совещание"
+},
+{
+"w": "day off",
+"p": "noun",
+"d": "a day when you don’t go to work",
+"e": "Monday is my day off.",
+"ru": "выходной"
+},
+{
+"w": "sick",
+"p": "adjective",
+"d": "ill, not healthy",
+"e": "He’s sick, so he’s at home.",
+"ru": "больной"
+},
+{
+"w": "trial",
+"p": "noun",
+"d": "a test to see if something works",
+"e": "The new bus route is on trial for a month.",
+"ru": "испытание, эксперимент"
+}
+]
+},
+{
+"id": "6.1r",
+"type": "reading",
+"title": "6.1 Reading: A four-day week",
+"text": "Most people work five days a week. But in June 2022, 61 companies in the UK started a big trial. For six months, about 2,900 workers worked 20% fewer hours — usually four days a week. And their pay didn’t change.\n\nThe companies were very different: online shops, money companies, an animation studio, a fish-and-chip shop and many more. Scientists, including a team from the University of Cambridge, studied the results.\n\nThe results were good. 71% of workers felt less burnout, and 39% felt less stressed. Sick days went down by 65%, and fewer people left their jobs. The companies still earned about the same money.\n\nHow did they do it? Professor Brendan Burchell says workers found ways to work better. For example, they made long meetings shorter or stopped them.\n\nAnd what did people do with the extra day? Many did “life admin”, like shopping and housework. Others relaxed, did hobbies or studied. At the end, 56 of the 61 companies decided to continue with the four-day week, and 18 made it permanent.\n\nWritten by IF Academy from “Working a four-day week boosts employee wellbeing while preserving productivity, major six-month trial finds”, University of Cambridge (20 February 2023).",
+"ex": [
+{
+"t": "tf",
+"q": "In the trial, workers got less money.",
+"a": false,
+"why": "Myth: their pay stayed the same"
+},
+{
+"t": "tf",
+"q": "Most companies wanted to continue after the trial.",
+"a": true,
+"why": "Fact: 56 of 61"
+},
+{
+"t": "tf",
+"q": "Workers were sick more often.",
+"a": false,
+"why": "Myth: sick days went down"
+},
+{
+"t": "tf",
+"q": "Many people used the extra day for shopping and housework.",
+"a": true,
+"why": "Fact: “life admin”"
+},
+{
+"t": "mc",
+"q": "How long was the trial?",
+"o": [
+"six weeks",
+"six months",
+"one year",
+"two years"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What happened to the workers’ pay?",
+"o": [
+"It went down.",
+"It went up.",
+"It didn’t change.",
+"It stopped."
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "How much did sick days go down?",
+"o": [
+"by 20%",
+"by 39%",
+"by 65%",
+"by 71%"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "How did workers save time?",
+"o": [
+"They worked at night.",
+"They made meetings shorter.",
+"They stopped eating lunch.",
+"They worked from the beach."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How many companies made the four-day week permanent?",
+"o": [
+"18",
+"56",
+"61",
+"2,900"
+],
+"a": 0
+}
+]
+},
+{
+"id": "6.1g",
+"type": "grammar",
+"title": "6.1 Grammar: have to / don’t have to",
+"rule": "<p><b>have to / has to:</b> I have to work on Fridays., She has to start at 8. — <i>necessary</i></p><p><b>don’t / doesn’t have to:</b> We don’t have to work on Fridays., He doesn’t have to wear a suit. — <i>not necessary — but you can</i></p><p><b>questions:</b> Do you have to work on Saturdays?, Does she have to travel? — <i>Do / Does + subject + have to…?</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "Doctors ___ to work at night sometimes.",
+"a": [
+"have"
+]
+},
+{
+"t": "gap",
+"q": "My mum ___ to get up at 5 a.m. for her job.",
+"a": [
+"has"
+]
+},
+{
+"t": "gap",
+"q": "It’s Saturday! I ___ have to go to school.",
+"a": [
+"don’t"
+]
+},
+{
+"t": "gap",
+"q": "He ___ have to wear a uniform. He can wear jeans.",
+"a": [
+"doesn’t"
+]
+},
+{
+"t": "gap",
+"q": "___ you have to work tomorrow?",
+"a": [
+"Do"
+]
+},
+{
+"t": "gap",
+"q": "___ your brother have to drive to work?",
+"a": [
+"Does"
+]
+},
+{
+"t": "gap",
+"q": "In the trial, people didn’t ___ to work five days.",
+"a": [
+"have"
+]
+},
+{
+"t": "gap",
+"q": "We have ___ finish this project by Friday.",
+"a": [
+"to"
+]
+}
+]
+},
+{
+"id": "6.2v",
+"type": "vocab",
+"title": "6.2 Key words",
+"words": [
+{
+"w": "customer",
+"p": "noun",
+"d": "a person who buys from a shop or company",
+"e": "The customer wanted a refund.",
+"ru": "клиент"
+},
+{
+"w": "pick",
+"p": "verb",
+"d": "to take fruit or vegetables from a plant",
+"e": "We picked apples in the garden.",
+"ru": "собирать (урожай)"
+},
+{
+"w": "stressful",
+"p": "adjective",
+"d": "making you feel worried",
+"e": "My job is very stressful.",
+"ru": "напряжённый, стрессовый"
+},
+{
+"w": "exhausting",
+"p": "adjective",
+"d": "making you very, very tired",
+"e": "The long walk was exhausting.",
+"ru": "изнурительный"
+},
+{
+"w": "annoying",
+"p": "adjective",
+"d": "making you a little angry",
+"e": "That noise is really annoying.",
+"ru": "раздражающий"
+},
+{
+"w": "angry",
+"p": "adjective",
+"d": "feeling very unhappy with someone",
+"e": "The customer was angry about the late delivery.",
+"ru": "сердитый, злой"
+},
+{
+"w": "fault",
+"p": "noun",
+"d": "when a problem is because of you",
+"e": "It wasn’t my fault!",
+"ru": "вина"
+},
+{
+"w": "take it personally",
+"p": "phrase",
+"d": "to think that a criticism is about you",
+"e": "Don’t take it personally. He’s angry with everyone today.",
+"ru": "принимать на свой счёт"
+}
+]
+},
+{
+"id": "6.2l",
+"type": "podcast",
+"title": "6.2 Podcast: Talking about hard jobs",
+"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/260918",
+"series": "6 Minute English",
+"intro": "BBC Learning English · Real Easy English · Sep 2026 · 6 min. Listen once for the main idea, then again for the questions.",
+"ex": [
+{
+"t": "tf",
+"q": "Neil worked in a hot field all day.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "Neil says you should check the pay before you take a job.",
+"a": true,
+"why": "True: and the cost of getting there"
+},
+{
+"t": "tf",
+"q": "The problems at Georgie’s company were her fault.",
+"a": false,
+"why": "False: the company changed its warehouse and delivery company"
+},
+{
+"t": "tf",
+"q": "Neil thinks Georgie’s advice is negative.",
+"a": false,
+"why": "False: he calls it very positive"
+},
+{
+"t": "mc",
+"q": "Neil picked beans on a farm for a day. What happened with the money?",
+"o": [
+"He got $100.",
+"He lost money.",
+"He didn’t get any money."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Where was Neil’s farm job?",
+"o": [
+"in Canada",
+"in Scotland",
+"in Australia"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "How much did the coach ride to the farm cost?",
+"o": [
+"$8",
+"$10",
+"$20"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How much did Neil get for his beans?",
+"o": [
+"$8",
+"$10",
+"$18"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What was Georgie’s job?",
+"o": [
+"customer service on the phone",
+"working in a café",
+"delivering parcels"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Why were the callers angry?",
+"o": [
+"The company had a lot of problems.",
+"Georgie was rude.",
+"The phones didn’t work."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What is Georgie’s advice?",
+"o": [
+"Don’t take it to heart.",
+"Find a new job.",
+"Shout back."
+],
+"a": 0
+}
+]
+},
+{
+"id": "6.2g",
+"type": "grammar",
+"title": "6.2 Grammar: -ed and -ing adjectives",
+"rule": "<p><b>-ed = how you feel:</b> I was stressed., He was exhausted., We were annoyed. — <i>people</i></p><p><b>-ing = what causes it:</b> The job was stressful., It was exhausting., The noise was annoying. — <i>things / situations</i></p><p><b>more pairs:</b> bored / boring, tired / tiring, interested / interesting — <i>stressful is a special form!</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "After a day in the field, Neil was ___. (exhaust)",
+"a": [
+"exhausted"
+]
+},
+{
+"t": "gap",
+"q": "Picking beans all day is ___. (exhaust)",
+"a": [
+"exhausting"
+]
+},
+{
+"t": "gap",
+"q": "I was very ___ when the bus didn’t come. (annoy)",
+"a": [
+"annoyed"
+]
+},
+{
+"t": "gap",
+"q": "The lesson was so ___ that I nearly fell asleep. (bore)",
+"a": [
+"boring"
+]
+},
+{
+"t": "gap",
+"q": "Are you ___ in history? (interest)",
+"a": [
+"interested"
+]
+},
+{
+"t": "gap",
+"q": "It was a long and ___ day. (tire)",
+"a": [
+"tiring"
+]
+},
+{
+"t": "gap",
+"q": "The children were ___, so they played a game. (bore)",
+"a": [
+"bored"
+]
+},
+{
+"t": "gap",
+"q": "That’s an ___ idea! Tell me more. (interest)",
+"a": [
+"interesting"
+]
+}
+]
+},
+{
+"id": "6.3v",
+"type": "vocab",
+"title": "6.3 Key words",
+"words": [
+{
+"w": "patient",
+"p": "noun",
+"d": "a person a doctor looks after",
+"e": "The doctor has ten patients today.",
+"ru": "пациент"
+},
+{
+"w": "broken",
+"p": "adjective",
+"d": "in pieces; not working",
+"e": "He has a broken arm.",
+"ru": "сломанный"
+},
+{
+"w": "honey",
+"p": "noun",
+"d": "a sweet food that bees make",
+"e": "I put honey in my tea.",
+"ru": "мёд"
+},
+{
+"w": "garlic",
+"p": "noun",
+"d": "a small white vegetable with a strong taste",
+"e": "This soup has a lot of garlic.",
+"ru": "чеснок"
+},
+{
+"w": "scorpion",
+"p": "noun",
+"d": "a small desert animal with a sting in its tail",
+"e": "Scorpions live in hot places.",
+"ru": "скорпион"
+},
+{
+"w": "sting",
+"p": "noun",
+"d": "a painful wound from an insect or animal",
+"e": "A bee sting can hurt a lot.",
+"ru": "укус, ужаление"
+},
+{
+"w": "heal",
+"p": "verb",
+"d": "to become healthy again; to make someone better",
+"e": "The cut healed in a week.",
+"ru": "лечить, заживать"
+},
+{
+"w": "student",
+"p": "noun",
+"d": "a person who is learning",
+"e": "The doctor teaches her students.",
+"ru": "студент, ученик"
+}
+]
+},
+{
+"id": "6.3w",
+"type": "video",
+"title": "6.3 Video: A day in the life of an ancient Egyptian doctor",
+"yt": "2rvLEJrQm7g",
+"intro": "TED-Ed · Elizabeth Cox · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ex": [
+{
+"t": "tf",
+"q": "Doctors in ancient Egypt used honey and garlic.",
+"a": true,
+"why": "Fact"
+},
+{
+"t": "tf",
+"q": "Egyptian doctors could treat every illness.",
+"a": false,
+"why": "Myth: some illnesses had no treatment"
+},
+{
+"t": "tf",
+"q": "Doctors in ancient Egypt also used spells.",
+"a": true,
+"why": "Fact: for a scorpion sting"
+},
+{
+"t": "tf",
+"q": "Women could not be doctors in ancient Egypt.",
+"a": false,
+"why": "Myth: Peseshet was a doctor"
+},
+{
+"t": "mc",
+"q": "In which city does Peseshet work?",
+"o": [
+"Memphis",
+"Alexandria",
+"Cairo"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What was wrong with the temple worker?",
+"o": [
+"He had a broken arm.",
+"He had a bad cough.",
+"He had a snake bite."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What does Peseshet do for the boy with the scorpion sting?",
+"o": [
+"She says a spell and tries to cut out the poison.",
+"She gives him honey only.",
+"She sends him home."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What do the old texts say for the woman with a hard lump?",
+"o": [
+"Do nothing.",
+"Eat garlic.",
+"Go to the temple."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "How did Peseshet learn to be a doctor?",
+"o": [
+"She trained as a scribe and read medical papyri.",
+"Her father taught her.",
+"She went to Greece."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What is her son Akhethetep training to be?",
+"o": [
+"a scribe",
+"a doctor",
+"a farmer"
+],
+"a": 0
+}
+]
+},
+{
+"id": "6.3g",
+"type": "grammar",
+"title": "6.3 Grammar: can / can’t",
+"rule": "<p><b>positive:</b> She can read medical papyri., Doctors can help people. — <i>can + verb (no to, no -s)</i></p><p><b>negative:</b> She can’t heal every illness., I can’t sew. — <i>can’t + verb</i></p><p><b>questions:</b> Can you speak Arabic?, Yes, I can. / No, I can’t. — <i>Can + subject + verb?</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "A good doctor ___ help a lot of people.",
+"a": [
+"can"
+]
+},
+{
+"t": "gap",
+"q": "I ___ swim. I never learned.",
+"a": [
+"can’t"
+]
+},
+{
+"t": "gap",
+"q": "___ you read this word? It’s very small.",
+"a": [
+"Can"
+]
+},
+{
+"t": "gap",
+"q": "Can your sister drive? Yes, she ___.",
+"a": [
+"can"
+]
+},
+{
+"t": "gap",
+"q": "My grandfather can ___ three languages. (speak)",
+"a": [
+"speak"
+]
+},
+{
+"t": "gap",
+"q": "Can you play the guitar? No, I ___.",
+"a": [
+"can’t"
+]
+},
+{
+"t": "gap",
+"q": "Where ___ I buy honey in this town?",
+"a": [
+"can"
+]
+},
+{
+"t": "gap",
+"q": "She can sing, but she can’t ___. (dance)",
+"a": [
+"dance"
+]
+}
+]
+},
+{
+"id": "s",
+"type": "speaking",
+"title": "Speaking: photos, discussion and opinions",
+"ex": []
+},
+{
+"id": "c",
+"type": "check",
+"title": "Unit check",
+"ex": [
+{
+"t": "mc",
+"q": "Which word or phrase means: “a business that makes or sells things”?",
+"o": [
+"company",
+"broken",
+"stressful"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “the money you get for your work”?",
+"o": [
+"company",
+"pay",
+"student"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “when people come together to talk about work”?",
+"o": [
+"stressed",
+"pick",
+"meeting"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “ill, not healthy”?",
+"o": [
+"sick",
+"garlic",
+"worker"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a person who buys from a shop or company”?",
+"o": [
+"customer",
+"annoying",
+"meeting"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “making you feel worried”?",
+"o": [
+"trial",
+"meeting",
+"stressful"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “making you a little angry”?",
+"o": [
+"annoying",
+"broken",
+"stressful"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “when a problem is because of you”?",
+"o": [
+"fault",
+"student",
+"pick"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a person a doctor looks after”?",
+"o": [
+"scorpion",
+"patient",
+"angry"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a sweet food that bees make”?",
+"o": [
+"honey",
+"angry",
+"garlic"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a small desert animal with a sting in its tail”?",
+"o": [
+"fault",
+"scorpion",
+"stressed"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to become healthy again; to make someone better”?",
+"o": [
+"fault",
+"annoying",
+"heal"
+],
+"a": 2
+}
+]
+}
+]
 }
 ]
 });
