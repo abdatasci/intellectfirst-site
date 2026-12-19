@@ -1679,6 +1679,834 @@ IFX.course({
 ]
 }
 ]
+},
+{
+"id": "u3",
+"title": "Careers",
+"topic": "Lessons 3.1–3.3",
+"talk": [
+"Photo talk · Imagine a photo of a person learning to make a bowl on a potter’s wheel with a teacher. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a young man shaking hands with an interviewer at the end of a job interview. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · What matters most when you choose a career? Talk about: a high salary, doing something you love, job security, flexible hours, helping other people, chances to learn and grow.",
+"Would you prefer a four-day week or five shorter days? Why?",
+"Is working from home good for everyone?",
+"Photo talk · Imagine a photo of a woman working on a laptop outdoors while a young woman looks over her shoulder. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of people still working on laptops in a glass office late in the evening. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · Which change would most improve life at a busy company? Talk about: a four-day week, flexible start and finish times, two days a week working from home, no emails after 7 p.m., a free gym at work, longer holidays.",
+"Discuss and decide · What is the fairest way to choose new staff? Talk about: a personality test, an interview, a practical task, references from old employers, a trial day at work, a group activity.",
+"Photo talk · Imagine a photo of colleagues discussing ideas around a whiteboard in a bright office. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a person sitting alone, reading among shelves of old books. Describe it for one minute: who, where, what is happening, how they feel.",
+"Should companies use personality tests when they hire people?",
+"Are you more of an introvert, an extrovert or an ambivert? Has it changed?"
+],
+"lessons": [
+{
+"id": "3.1v",
+"type": "vocab",
+"title": "3.1 Key words",
+"words": [
+{
+"w": "well-meant",
+"p": "adjective",
+"d": "done or said to help, even if it does not help",
+"e": "His advice was well-meant, but it wasn’t useful.",
+"ru": "из лучших побуждений"
+},
+{
+"w": "mindset",
+"p": "noun",
+"d": "a person’s way of thinking about something",
+"e": "With the right mindset, you can learn anything.",
+"ru": "образ мышления"
+},
+{
+"w": "open to",
+"p": "phrase",
+"d": "willing to listen to or try something new",
+"e": "She is always open to new ideas.",
+"ru": "открытый к"
+},
+{
+"w": "fascinating",
+"p": "adjective",
+"d": "extremely interesting",
+"e": "The museum has a fascinating collection of old maps.",
+"ru": "увлекательный"
+},
+{
+"w": "narrow",
+"p": "verb",
+"d": "to make something smaller or more limited",
+"e": "Choosing a subject too early can narrow your options.",
+"ru": "сужать"
+},
+{
+"w": "field",
+"p": "noun",
+"d": "an area of study or work",
+"e": "He is an expert in the field of medicine.",
+"ru": "область, сфера"
+},
+{
+"w": "persist",
+"p": "verb",
+"d": "to keep doing something even when it is difficult",
+"e": "If you persist, the exercises will get easier.",
+"ru": "упорствовать, продолжать"
+},
+{
+"w": "see something through",
+"p": "phrase",
+"d": "to continue with something until it is finished",
+"e": "It was a hard course, but she saw it through.",
+"ru": "довести до конца"
+}
+]
+},
+{
+"id": "3.1r",
+"type": "reading",
+"title": "3.1 Reading: Don’t find your passion: grow it",
+"text": "Graduation speakers love the advice “find your passion”. It sounds encouraging: somewhere out there is the subject or career you were born to love, and all you have to do is discover it. But according to a team of psychologists, this well-meant advice may actually make it harder for people to develop real interests.\n\nPaul O’Keefe, then a postdoctoral fellow at Stanford University, worked with the Stanford psychologists Carol Dweck and Gregory Walton. Dweck is famous for her research on fixed and growth mindsets about intelligence. The team wondered whether people think about interests in the same two ways. Some believe interests are fixed: they are already inside us, waiting to be found. Others believe interests can be developed through time and effort. In five laboratory experiments with 470 participants, the researchers compared the two groups.\n\nIn one experiment, students who saw themselves as either “techies” (science and technology) or “fuzzies” (arts and humanities) read two articles, one from each area. Students with a fixed view were less open to the article outside their own field. In another, students watched an exciting video about black holes and the origin of the universe, and most found it fascinating. Then they read a difficult scientific article on the same topic. Within minutes their excitement dropped, most of all among those with a fixed view. For them, difficulty seemed to be a sign that this was not their passion after all.\n\nThe researchers say the problem is what “find your passion” quietly suggests: that once you have found the right interest, it will be easy. So when things get hard, people give up. A fixed view also suggests that each of us has only a few interests, which can narrow our focus. That matters, Walton says, because many new ideas come from connecting different fields, such as the arts and the sciences.\n\nTheir alternative is simple: develop your passion. Try something that seems interesting, expect it to be hard at times, and persist. Dweck has noticed that her own students start out excited about finding their passion but, over time, become more interested in developing one and seeing it through. Interests, it seems, are not found. They are grown.\n\nWritten by IF Academy from Stanford News “Instead of ‘finding your passion,’ try developing it, Stanford scholars say” (18 June 2018), about the paper “Implicit Theories of Interest: Finding Your Passion or Developing It?” (Psychological Science, 2018).",
+"ex": [
+{
+"t": "tf",
+"q": "The researchers ran five experiments.",
+"a": true,
+"why": "Fact: with 470 participants"
+},
+{
+"t": "tf",
+"q": "A fixed view says that interests develop through time and effort.",
+"a": false,
+"why": "Myth: a fixed view says interests are waiting to be found"
+},
+{
+"t": "tf",
+"q": "Most students found the video about black holes boring.",
+"a": false,
+"why": "Myth: most found it fascinating"
+},
+{
+"t": "tf",
+"q": "The researchers suggest “develop your passion” instead.",
+"a": true,
+"why": "Fact"
+},
+{
+"t": "mc",
+"q": "What is Carol Dweck famous for?",
+"o": [
+"graduation speeches",
+"research on fixed and growth mindsets",
+"a video about black holes",
+"teaching science and technology"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What did students with a fixed view do in the “techie” and “fuzzy” experiment?",
+"o": [
+"They read both articles carefully.",
+"They chose the science article.",
+"They were less open to the article outside their field.",
+"They refused to read anything."
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What happened after students read the difficult article about black holes?",
+"o": [
+"They became more interested.",
+"Their excitement dropped, especially with a fixed view.",
+"They asked to watch more videos.",
+"Nothing changed."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Why does Walton think narrow interests are a problem?",
+"o": [
+"Employers don’t like them.",
+"They make people lazy.",
+"Many new ideas come from connecting different fields.",
+"They are bad for students’ marks."
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What have Dweck’s students learned over time?",
+"o": [
+"to find their passion quickly",
+"to avoid difficult subjects",
+"to value developing a passion and seeing it through",
+"to change subjects often"
+],
+"a": 2
+}
+]
+},
+{
+"id": "3.1g",
+"type": "grammar",
+"title": "3.1 Grammar: Present perfect simple and continuous",
+"rule": "<p><b>present perfect continuous:</b> I’ve been learning the guitar for two years., She’s been applying for jobs all week. — <i>An activity still going on; focus on duration</i></p><p><b>present perfect simple:</b> I’ve applied for five jobs this month., He’s worked here since 2019. — <i>A result or a number; state verbs</i></p><p><b>state verbs and visible results:</b> I’ve known her for years. NOT I’ve been knowing, Your eyes are red. Have you been crying? — <i>No continuous with know, like, have; continuous can explain what we see now</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "I ___ (work) on this report all morning and I still haven’t finished.",
+"a": [
+"have been working",
+"’ve been working"
+]
+},
+{
+"t": "gap",
+"q": "She ___ (write) three applications this week.",
+"a": [
+"has written",
+"’s written"
+]
+},
+{
+"t": "gap",
+"q": "How long have you ___ (know) your manager?",
+"a": [
+"known"
+]
+},
+{
+"t": "gap",
+"q": "You look exhausted. ___ you been working late?",
+"a": [
+"Have"
+]
+},
+{
+"t": "gap",
+"q": "We ___ (not / hear) anything from the company yet.",
+"a": [
+"haven’t heard",
+"have not heard"
+]
+},
+{
+"t": "gap",
+"q": "He ___ (teach) at this school since 2015.",
+"a": [
+"has taught",
+"’s taught",
+"has been teaching",
+"’s been teaching"
+]
+},
+{
+"t": "gap",
+"q": "I ___ (try) to call you for an hour! Where were you?",
+"a": [
+"have been trying",
+"’ve been trying"
+]
+},
+{
+"t": "gap",
+"q": "They ___ (finish) the project, so they’re celebrating tonight.",
+"a": [
+"have finished",
+"’ve finished"
+]
+}
+]
+},
+{
+"id": "3.2v",
+"type": "vocab",
+"title": "3.2 Key words",
+"words": [
+{
+"w": "flexible working",
+"p": "noun",
+"d": "choosing when or where you work",
+"e": "Our company offers flexible working to all staff.",
+"ru": "гибкий график"
+},
+{
+"w": "caring responsibilities",
+"p": "noun",
+"d": "looking after children or ill or older relatives",
+"e": "Many parents have caring responsibilities after school.",
+"ru": "обязанности по уходу"
+},
+{
+"w": "condensed hours",
+"p": "noun",
+"d": "full-time hours done in fewer days, e.g. 40 hours in four days",
+"e": "He works condensed hours and has Fridays off.",
+"ru": "сжатый график"
+},
+{
+"w": "annualised hours",
+"p": "noun",
+"d": "hours counted over a year, so some weeks are long and others short",
+"e": "With annualised hours, I work more in summer.",
+"ru": "годовой учёт часов"
+},
+{
+"w": "hybrid working",
+"p": "noun",
+"d": "working partly at the office and partly at home",
+"e": "Hybrid working became common after the pandemic.",
+"ru": "гибридная работа"
+},
+{
+"w": "retention",
+"p": "noun",
+"d": "keeping workers so they do not leave the company",
+"e": "Good pay helps with staff retention.",
+"ru": "удержание персонала"
+},
+{
+"w": "paradox",
+"p": "noun",
+"d": "a situation that seems impossible because two opposite things are true",
+"e": "It’s a paradox: the more free time I have, the less I do.",
+"ru": "парадокс"
+},
+{
+"w": "pipe dream",
+"p": "noun",
+"d": "a hope or plan that is not realistic",
+"e": "For many people, owning a house is a pipe dream.",
+"ru": "несбыточная мечта"
+}
+]
+},
+{
+"id": "3.2l",
+"type": "podcast",
+"title": "3.2 Podcast: Work in the future: Should we work fewer hours?",
+"page": "https://www.bbc.co.uk/learningenglish/english/features/work-in-the-future/251117",
+"series": "Learning English for Work",
+"intro": "BBC Learning English · Learning English for Work · 17 Nov 2025 · 9 min. Listen once for the main idea, then again for the questions.",
+"ex": [
+{
+"t": "tf",
+"q": "Pippa says freelancers don’t need to worry about their next job.",
+"a": false,
+"why": "False: they have to worry about finding the next job"
+},
+{
+"t": "tf",
+"q": "Chung says happy workers are productive workers.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "Remote and hybrid working became widespread after the pandemic.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "Chung found that women use flexibility to do less work overall.",
+"a": false,
+"why": "False: to fit in more paid and unpaid work"
+},
+{
+"t": "mc",
+"q": "In Professor Chung’s research in Europe, how much longer did people with flexible schedules often work each week?",
+"o": [
+"no extra time",
+"up to two hours more",
+"up to ten hours more"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Who is Heejung Chung?",
+"o": [
+"a professor of work and employment in London",
+"a manager at the BBC",
+"a freelance journalist"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What does Phil say gives him the most flexibility?",
+"o": [
+"a four-day week",
+"freelancing",
+"working from home"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which is an example of condensed hours?",
+"o": [
+"starting at 10 and finishing at 6",
+"some weeks of about 50 hours",
+"40 hours over four days"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Who do employers exclude when they don’t offer flexibility, according to Chung?",
+"o": [
+"young graduates",
+"people with caring responsibilities, disabled people and older workers",
+"managers"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What is “the flexibility paradox”?",
+"o": [
+"People with flexibility often end up working more.",
+"Flexible workers earn less money.",
+"Nobody wants flexible work."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What did four-day week trials in the UK, Ireland and Australia find?",
+"o": [
+"Most companies stopped early.",
+"Wellbeing fell.",
+"Most companies were happy, and productivity stayed the same or improved."
+],
+"a": 2
+}
+]
+},
+{
+"id": "3.2g",
+"type": "grammar",
+"title": "3.2 Grammar: Verb patterns: -ing or to + infinitive",
+"rule": "<p><b>verb + -ing:</b> I enjoy working from home., She avoids checking emails at night., also: consider, can’t stand, finish, keep, miss — <i>Learn these verbs as a group</i></p><p><b>verb + to + infinitive:</b> We decided to try a four-day week., He refused to work at weekends., also: agree, afford, expect, manage, offer — <i>Often future or intention</i></p><p><b>both, different meaning:</b> I stopped checking emails. / I stopped to check my emails., Remember to send it. / I remember sending it. — <i>stop, remember, forget, try</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "Our manager agreed ___ (let) us start later on Fridays.",
+"a": [
+"to let"
+]
+},
+{
+"t": "gap",
+"q": "I can’t stand ___ (sit) in traffic for an hour every morning.",
+"a": [
+"sitting"
+]
+},
+{
+"t": "gap",
+"q": "They managed ___ (finish) the project in four days.",
+"a": [
+"to finish"
+]
+},
+{
+"t": "gap",
+"q": "Have you considered ___ (work) part-time?",
+"a": [
+"working"
+]
+},
+{
+"t": "gap",
+"q": "She refused ___ (answer) emails at the weekend.",
+"a": [
+"to answer"
+]
+},
+{
+"t": "gap",
+"q": "I miss ___ (chat) to colleagues when I work from home.",
+"a": [
+"chatting"
+]
+},
+{
+"t": "gap",
+"q": "Remember ___ (switch off) your laptop before you leave.",
+"a": [
+"to switch off"
+]
+},
+{
+"t": "gap",
+"q": "I’ll never forget ___ (meet) my first boss: she was terrifying!",
+"a": [
+"meeting"
+]
+}
+]
+},
+{
+"id": "3.3v",
+"type": "vocab",
+"title": "3.3 Key words",
+"words": [
+{
+"w": "questionnaire",
+"p": "noun",
+"d": "a list of questions that many people answer",
+"e": "Please fill in the questionnaire before the interview.",
+"ru": "анкета, опросник"
+},
+{
+"w": "trait",
+"p": "noun",
+"d": "a quality that is part of someone’s character",
+"e": "Patience is her best trait.",
+"ru": "черта"
+},
+{
+"w": "introvert",
+"p": "noun",
+"d": "someone who finds time alone restful",
+"e": "As an introvert, he needs quiet time after a party.",
+"ru": "интроверт"
+},
+{
+"w": "extrovert",
+"p": "noun",
+"d": "someone who gets energy from being with other people",
+"e": "My sister is a real extrovert: she talks to everyone.",
+"ru": "экстраверт"
+},
+{
+"w": "ambivert",
+"p": "noun",
+"d": "someone between an introvert and an extrovert",
+"e": "Most of us are probably ambiverts.",
+"ru": "амбиверт"
+},
+{
+"w": "flaw",
+"p": "noun",
+"d": "a mistake or weakness that makes something less good",
+"e": "There is a serious flaw in the plan.",
+"ru": "недостаток, изъян"
+},
+{
+"w": "label",
+"p": "verb",
+"d": "to describe someone with a word or category, often unfairly",
+"e": "Don’t label children as lazy.",
+"ru": "навешивать ярлык"
+},
+{
+"w": "predict",
+"p": "verb",
+"d": "to say what will happen in the future",
+"e": "Nobody can predict how well you will do.",
+"ru": "предсказывать"
+}
+]
+},
+{
+"id": "3.3w",
+"type": "video",
+"title": "3.3 Video: Do personality tests work?",
+"yt": "lN7Fmt1i5TI",
+"intro": "TED-Ed · Merve Emre · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ex": [
+{
+"t": "tf",
+"q": "The Myers-Briggs test was created by two psychologists.",
+"a": false,
+"why": "Myth: by a mother and her daughter"
+},
+{
+"t": "tf",
+"q": "Many people get a different result if they take the test again.",
+"a": true,
+"why": "Fact: nearly half, five weeks later"
+},
+{
+"t": "tf",
+"q": "The meaning of “introvert” has changed since Carl Jung.",
+"a": true,
+"why": "Fact: for Jung it meant sticking to your principles"
+},
+{
+"t": "tf",
+"q": "Personality tests can reliably predict how well you will do a job.",
+"a": false,
+"why": "Myth: the results don’t predict job performance"
+},
+{
+"t": "mc",
+"q": "When was the Myers-Briggs Type Indicator developed?",
+"o": [
+"1922",
+"1942",
+"1962"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How many personality types does it use?",
+"o": [
+"5",
+"12",
+"16"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What is the problem with tests where people describe themselves?",
+"o": [
+"They take too long.",
+"People may lie or give the answer they think is wanted.",
+"They cost too much."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What happened when people took the test again five weeks later?",
+"o": [
+"Nearly half got a different type.",
+"Almost nobody changed type.",
+"Everyone got the same type."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "For Carl Jung, an introvert was someone who…",
+"o": [
+"is shy",
+"loves being alone",
+"sticks to their principles whatever happens"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "According to research, when can our personality change?",
+"o": [
+"only in childhood",
+"for example during our school years or when we start work",
+"never"
+],
+"a": 1
+}
+]
+},
+{
+"id": "3.3g",
+"type": "grammar",
+"title": "3.3 Grammar: Adjectives + prepositions",
+"rule": "<p><b>about / of:</b> worried about, excited about, afraid of, aware of, capable of, proud of — <i>Feelings and awareness</i></p><p><b>at / in / on:</b> good at, bad at, interested in, keen on, dependent on — <i>Ability and interest</i></p><p><b>for / to / with:</b> responsible for, famous for, similar to, kind to, happy with, bored with — <i>Responsibility and relationships</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "She’s very good ___ calming people down.",
+"a": [
+"at"
+]
+},
+{
+"t": "gap",
+"q": "Are you interested ___ taking a personality test?",
+"a": [
+"in"
+]
+},
+{
+"t": "gap",
+"q": "He isn’t keen ___ working in a team.",
+"a": [
+"on"
+]
+},
+{
+"t": "gap",
+"q": "Who is responsible ___ hiring new staff?",
+"a": [
+"for"
+]
+},
+{
+"t": "gap",
+"q": "Many people aren’t aware ___ their own biases.",
+"a": [
+"of"
+]
+},
+{
+"t": "gap",
+"q": "I was really excited ___ my first day at work.",
+"a": [
+"about"
+]
+},
+{
+"t": "gap",
+"q": "Her results were very similar ___ mine.",
+"a": [
+"to"
+]
+},
+{
+"t": "gap",
+"q": "The manager was happy ___ the new employee’s work.",
+"a": [
+"with"
+]
+}
+]
+},
+{
+"id": "s",
+"type": "speaking",
+"title": "Speaking: photos, discussion and opinions",
+"ex": []
+},
+{
+"id": "c",
+"type": "check",
+"title": "Unit check",
+"ex": [
+{
+"t": "mc",
+"q": "Which word or phrase means: “done or said to help, even if it does not help”?",
+"o": [
+"well-meant",
+"condensed hours",
+"flexible working"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “willing to listen to or try something new”?",
+"o": [
+"questionnaire",
+"open to",
+"trait"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to make something smaller or more limited”?",
+"o": [
+"narrow",
+"introvert",
+"pipe dream"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to keep doing something even when it is difficult”?",
+"o": [
+"persist",
+"flexible working",
+"trait"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “choosing when or where you work”?",
+"o": [
+"flaw",
+"flexible working",
+"pipe dream"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “full-time hours done in fewer days, e.g. 40 hours in four days”?",
+"o": [
+"condensed hours",
+"well-meant",
+"questionnaire"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “working partly at the office and partly at home”?",
+"o": [
+"flexible working",
+"retention",
+"hybrid working"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a situation that seems impossible because two opposite things are true”?",
+"o": [
+"flaw",
+"paradox",
+"hybrid working"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a list of questions that many people answer”?",
+"o": [
+"retention",
+"hybrid working",
+"questionnaire"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “someone who finds time alone restful”?",
+"o": [
+"introvert",
+"paradox",
+"annualised hours"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “someone between an introvert and an extrovert”?",
+"o": [
+"field",
+"fascinating",
+"ambivert"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to describe someone with a word or category, often unfairly”?",
+"o": [
+"label",
+"persist",
+"hybrid working"
+],
+"a": 0
+}
+]
+}
+]
 }
 ]
 });

@@ -3606,5 +3606,138 @@
 "the state of having more than one possible meaning"
 ]
 ]
+},
+"ifge-b2-3-1": {
+"article": {
+"url": "https://news.stanford.edu/stories/2018/06/find-passion-may-bad-advice",
+"slides": [
+7,
+8,
+9
+],
+"title": "Instead of “finding your passion,” try developing it, Stanford scholars say"
+},
+"words": [
+[
+"well-meant",
+"done or said to help, even if it does not help"
+],
+[
+"mindset",
+"a person’s way of thinking about something"
+],
+[
+"open to",
+"willing to listen to or try something new"
+],
+[
+"fascinating",
+"extremely interesting"
+],
+[
+"narrow",
+"to make something smaller or more limited"
+],
+[
+"field",
+"an area of study or work"
+],
+[
+"persist",
+"to keep doing something even when it is difficult"
+],
+[
+"see something through",
+"to continue with something until it is finished"
+]
+]
+},
+"ifge-b2-3-2": {
+"podcast": {
+"page": "https://www.bbc.co.uk/learningenglish/english/features/work-in-the-future/251117",
+"slides": [
+7
+],
+"title": "Work in the future: Should we work fewer hours?",
+"series": "Learning English for Work"
+},
+"words": [
+[
+"flexible working",
+"choosing when or where you work"
+],
+[
+"caring responsibilities",
+"looking after children or ill or older relatives"
+],
+[
+"condensed hours",
+"full-time hours done in fewer days, e.g. 40 hours in four days"
+],
+[
+"annualised hours",
+"hours counted over a year, so some weeks are long and others short"
+],
+[
+"hybrid working",
+"working partly at the office and partly at home"
+],
+[
+"retention",
+"keeping workers so they do not leave the company"
+],
+[
+"paradox",
+"a situation that seems impossible because two opposite things are true"
+],
+[
+"pipe dream",
+"a hope or plan that is not realistic"
+]
+]
+},
+"ifge-b2-3-3": {
+"video": {
+"yt": "lN7Fmt1i5TI",
+"slides": [
+7
+],
+"title": "Do personality tests work?",
+"src": "TED-Ed · YouTube"
+},
+"words": [
+[
+"questionnaire",
+"a list of questions that many people answer"
+],
+[
+"trait",
+"a quality that is part of someone’s character"
+],
+[
+"introvert",
+"someone who finds time alone restful"
+],
+[
+"extrovert",
+"someone who gets energy from being with other people"
+],
+[
+"ambivert",
+"someone between an introvert and an extrovert"
+],
+[
+"flaw",
+"a mistake or weakness that makes something less good"
+],
+[
+"label",
+"to describe someone with a word or category, often unfairly"
+],
+[
+"predict",
+"to say what will happen in the future"
+]
+]
 }
 }
