@@ -9089,6 +9089,826 @@ IFX.course({
 ]
 }
 ]
+},
+{
+"id": "u12",
+"title": "If only…",
+"topic": "Lessons 12.1–12.3",
+"talk": [
+"Photo talk · Imagine a photo of a scientist in purple gloves holding a small round glass dish. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a messy desk with piles of books, papers and a calculator in the sunlight. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · Which discovery changed the world most? Talk about: penicillin, electricity, the internet, vaccines, the wheel, writing.",
+"Do you agree with Beth that we shouldn’t have regrets?",
+"Which story from the podcast do you like best? Why?",
+"Photo talk · Imagine a photo of a long underground platform next to a silver train, with a traveller walking away. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a hand on the keys of a piano in soft light. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · Which skill should every teenager learn? Talk about: a musical instrument, a second language, cooking, swimming, first aid, managing money.",
+"Discuss and decide · How can we stop putting off the project? Talk about: break it into small tasks, phones in another room, study with a friend, a reward after each task, start with the easiest part, write down why it feels stressful.",
+"Photo talk · Imagine a photo of a hand ticking items on a handwritten to-do list in a notebook. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a hand writing in a pink planner on a bright white desk. Describe it for one minute: who, where, what is happening, how they feel.",
+"Should schools give students less homework or more time?",
+"Are phones the biggest reason people procrastinate?"
+],
+"lessons": [
+{
+"id": "12.1v",
+"type": "vocab",
+"title": "12.1 Key words",
+"words": [
+{
+"w": "mould",
+"p": "noun",
+"d": "a soft green or grey growth on old food",
+"e": "There’s mould on this bread.",
+"ru": "плесень"
+},
+{
+"w": "bacteria",
+"p": "noun",
+"d": "very small living things; some cause illness",
+"e": "Wash your hands to remove bacteria.",
+"ru": "бактерии"
+},
+{
+"w": "infection",
+"p": "noun",
+"d": "an illness caused by bacteria or a virus",
+"e": "The cut became an infection.",
+"ru": "инфекция"
+},
+{
+"w": "contaminated",
+"p": "adjective",
+"d": "made dirty by something harmful",
+"e": "The water was contaminated.",
+"ru": "загрязнённый"
+},
+{
+"w": "purify",
+"p": "verb",
+"d": "to remove dirty or unwanted parts",
+"e": "The machine purifies the air.",
+"ru": "очищать"
+},
+{
+"w": "mass-produce",
+"p": "verb",
+"d": "to make very large numbers of something in a factory",
+"e": "Cars were first mass-produced in the 1900s.",
+"ru": "выпускать массово"
+},
+{
+"w": "wounded",
+"p": "adjective",
+"d": "injured, especially in a war or accident",
+"e": "Doctors treated the wounded soldiers.",
+"ru": "раненый"
+},
+{
+"w": "breakthrough",
+"p": "noun",
+"d": "an important new discovery",
+"e": "The vaccine was a major breakthrough.",
+"ru": "прорыв"
+}
+]
+},
+{
+"id": "12.1r",
+"type": "reading",
+"title": "12.1 Reading: A very lucky mess",
+"text": "In the summer of 1928, Alexander Fleming, a professor of bacteriology at St Mary’s Hospital in London, went on holiday to Scotland. He wasn’t a very tidy scientist. Before he left, he didn’t put away some glass dishes of bacteria; he left them, uncovered, on his workbench.\n\nWhen he came back on 3 September, he noticed something strange. A mould was growing in one of the dishes, and all around it, the bacteria had disappeared. Something in the mould was killing them. Fleming later said that when he woke up that September morning, he certainly hadn’t planned to change all of medicine.\n\nIn March 1929, he named the substance penicillin, and in June he published a paper about it. But there was a problem: he couldn’t make pure penicillin or produce it in large amounts. For about ten years, his discovery stayed in the laboratory.\n\nThen a team at Oxford University, including Howard Florey and Ernst Chain, solved the problem. In 1941, they treated their first patient, a police officer with a serious infection. Sadly, they didn’t have enough penicillin to save him. If they had had more, he might have survived.\n\nProduction moved to Peoria, in the USA. In 1943, a laboratory assistant called Mary Hunt brought in a mouldy melon, and its mould produced much larger amounts of penicillin. By June 1944, there was enough to treat all the wounded soldiers of the D-Day landings. In 1945, Fleming, Florey and Chain shared the Nobel Prize in Medicine.\n\nWritten by IF Academy from the World History Encyclopedia article “Discovery of Penicillin”.",
+"ex": [
+{
+"t": "tf",
+"q": "Penicillin was discovered by accident.",
+"a": true,
+"why": "Fact"
+},
+{
+"t": "tf",
+"q": "Fleming made large amounts of penicillin himself.",
+"a": false,
+"why": "Myth: he couldn’t purify it"
+},
+{
+"t": "tf",
+"q": "A mouldy melon helped scientists make more penicillin.",
+"a": true,
+"why": "Fact: in 1943"
+},
+{
+"t": "tf",
+"q": "Fleming won the Nobel Prize alone.",
+"a": false,
+"why": "Myth: he shared it with Florey and Chain"
+},
+{
+"t": "mc",
+"q": "Where did Fleming go on holiday?",
+"o": [
+"France",
+"Scotland",
+"the USA",
+"Oxford"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What did he see when he came back?",
+"o": [
+"broken dishes",
+"bacteria everywhere",
+"no bacteria around the mould",
+"a new kind of bacteria"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What was Fleming’s problem?",
+"o": [
+"Nobody believed him.",
+"He couldn’t make pure penicillin.",
+"He lost the dish.",
+"He had no money."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Who was the Oxford team’s first patient?",
+"o": [
+"a soldier",
+"a police officer",
+"a child",
+"a scientist"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Who brought in the mouldy melon?",
+"o": [
+"Ernst Chain",
+"Howard Florey",
+"Mary Hunt",
+"Alexander Fleming"
+],
+"a": 2
+}
+]
+},
+{
+"id": "12.1g",
+"type": "grammar",
+"title": "12.1 Grammar: The third conditional",
+"rule": "<p><b>if + past perfect, would have + pp:</b> If Fleming had tidied his desk, he wouldn’t have found the mould. — <i>imagined past situation → imagined past result</i></p><p><b>might / could have:</b> If they had had more penicillin, the patient might have survived. — <i>might/could = less certain</i></p><p><b>order:</b> He wouldn’t have found it if he had tidied up. — <i>no comma when the if-clause comes second</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "If I had left earlier, I ___ the bus. (not miss)",
+"a": [
+"wouldn’t have missed"
+]
+},
+{
+"t": "gap",
+"q": "If you ___ me, I would have helped you. (ask)",
+"a": [
+"had asked"
+]
+},
+{
+"t": "gap",
+"q": "We would have won if Tom ___ the penalty. (score)",
+"a": [
+"had scored"
+]
+},
+{
+"t": "gap",
+"q": "If she had studied harder, she ___ the exam. (pass)",
+"a": [
+"would have passed"
+]
+},
+{
+"t": "gap",
+"q": "If it ___, we would have gone to the beach. (not rain)",
+"a": [
+"hadn’t rained"
+]
+},
+{
+"t": "gap",
+"q": "I ___ you if I had known your number. (call)",
+"a": [
+"would have called"
+]
+},
+{
+"t": "gap",
+"q": "If they ___ the map, they wouldn’t have got lost. (take)",
+"a": [
+"had taken"
+]
+},
+{
+"t": "gap",
+"q": "He might have caught the train if he ___. (run)",
+"a": [
+"had run"
+]
+}
+]
+},
+{
+"id": "12.2v",
+"type": "vocab",
+"title": "12.2 Key words",
+"words": [
+{
+"w": "by mistake",
+"p": "phrase",
+"d": "without wanting to; accidentally",
+"e": "I took your pen by mistake.",
+"ru": "по ошибке"
+},
+{
+"w": "make a mistake",
+"p": "phrase",
+"d": "to do something wrong",
+"e": "Everyone makes mistakes.",
+"ru": "ошибиться"
+},
+{
+"w": "regret",
+"p": "verb",
+"d": "to feel sorry about something you did or didn’t do",
+"e": "I regret not saying goodbye.",
+"ru": "сожалеть"
+},
+{
+"w": "learn from your mistakes",
+"p": "phrase",
+"d": "to remember a mistake so you don’t repeat it",
+"e": "The best players learn from their mistakes.",
+"ru": "учиться на ошибках"
+},
+{
+"w": "resign",
+"p": "verb",
+"d": "to tell your employer that you are leaving your job",
+"e": "She resigned after ten years.",
+"ru": "уволиться"
+},
+{
+"w": "platform",
+"p": "noun",
+"d": "the place in a station where you get on and off a train",
+"e": "The train leaves from platform 4.",
+"ru": "платформа"
+},
+{
+"w": "give up",
+"p": "phrasal verb",
+"d": "to stop doing something",
+"e": "He gave up the guitar after a month.",
+"ru": "бросить"
+},
+{
+"w": "self-improvement",
+"p": "noun",
+"d": "making yourself a better person",
+"e": "Reading is good for self-improvement.",
+"ru": "самосовершенствование"
+}
+]
+},
+{
+"id": "12.2l",
+"type": "podcast",
+"title": "12.2 Podcast: Real Easy English: Talking about mistakes",
+"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/250502",
+"series": "6 Minute English",
+"intro": "BBC Learning English · Real Easy English · 2 May 2025 · 6 min. Listen once for the main idea, then again for the questions.",
+"ex": [
+{
+"t": "tf",
+"q": "The train was held so that Beth could get her suitcase.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "In the end, Neil left his job in Prague.",
+"a": false,
+"why": "False: the new person didn’t want the job, so he stayed"
+},
+{
+"t": "tf",
+"q": "Neil stopped piano lessons when he was about 12 or 13.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "Beth thinks we learn nothing from bad experiences.",
+"a": false,
+"why": "False: she thinks we learn something from every experience"
+},
+{
+"t": "mc",
+"q": "What did Beth leave on the train?",
+"o": [
+"her phone",
+"her suitcase",
+"her ticket"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Where was Beth travelling to?",
+"o": [
+"London",
+"Leeds",
+"Manchester"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Why did she get off the train so quickly?",
+"o": [
+"She was late for work.",
+"There were crowds of loud football fans.",
+"The train was on fire."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "When did she realise her suitcase was missing?",
+"o": [
+"immediately",
+"about half an hour later",
+"the next day"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Where was Neil teaching English?",
+"o": [
+"in Prague",
+"in Paris",
+"in Madrid"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What did Neil’s boss say when he asked for his job back?",
+"o": [
+"“Of course!”",
+"“It’s too late.”",
+"“Come back next year.”"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What does Neil regret?",
+"o": [
+"leaving Prague",
+"giving up piano lessons",
+"not learning Czech"
+],
+"a": 1
+}
+]
+},
+{
+"id": "12.2g",
+"type": "grammar",
+"title": "12.2 Grammar: wish, if only and regret",
+"rule": "<p><b>wish + past perfect:</b> I wish I hadn’t given up the piano., She wishes she had taken her suitcase. — <i>a regret about the past</i></p><p><b>If only + past perfect:</b> If only I had checked the train! — <i>stronger than wish</i></p><p><b>regret + -ing:</b> Neil regrets giving up the piano., I regret not learning Spanish. — <i>regret (not) + verb-ing</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "I failed the test. I wish I ___ harder. (study)",
+"a": [
+"had studied"
+]
+},
+{
+"t": "gap",
+"q": "We missed the concert. If only we ___ tickets earlier! (buy)",
+"a": [
+"had bought"
+]
+},
+{
+"t": "gap",
+"q": "She regrets ___ her old friends. (not visit)",
+"a": [
+"not visiting"
+]
+},
+{
+"t": "gap",
+"q": "I’m so tired. I wish I ___ to bed so late. (not go)",
+"a": [
+"hadn’t gone"
+]
+},
+{
+"t": "gap",
+"q": "He regrets ___ his car. (sell)",
+"a": [
+"selling"
+]
+},
+{
+"t": "gap",
+"q": "If only I ___ my umbrella! (bring)",
+"a": [
+"had brought"
+]
+},
+{
+"t": "gap",
+"q": "They wish they ___ the house. (not move)",
+"a": [
+"hadn’t moved"
+]
+},
+{
+"t": "gap",
+"q": "Do you regret ___ university? (leave)",
+"a": [
+"leaving"
+]
+}
+]
+},
+{
+"id": "12.3v",
+"type": "vocab",
+"title": "12.3 Key words",
+"words": [
+{
+"w": "procrastinate",
+"p": "verb",
+"d": "to keep delaying something you should do",
+"e": "Stop procrastinating and start your homework!",
+"ru": "откладывать на потом"
+},
+{
+"w": "put off",
+"p": "phrasal verb",
+"d": "to decide to do something later",
+"e": "I keep putting off my driving test.",
+"ru": "откладывать"
+},
+{
+"w": "deadline",
+"p": "noun",
+"d": "the time or day by which something must be finished",
+"e": "The deadline is Friday at noon.",
+"ru": "крайний срок"
+},
+{
+"w": "threat",
+"p": "noun",
+"d": "something that might cause harm or danger",
+"e": "The storm is a threat to the farms.",
+"ru": "угроза"
+},
+{
+"w": "distraction",
+"p": "noun",
+"d": "something that takes your attention away",
+"e": "My phone is a big distraction.",
+"ru": "отвлечение"
+},
+{
+"w": "lazy",
+"p": "adjective",
+"d": "not wanting to work or make an effort",
+"e": "I felt lazy all weekend.",
+"ru": "ленивый"
+},
+{
+"w": "stressful",
+"p": "adjective",
+"d": "making you worried or nervous",
+"e": "Exams are always stressful.",
+"ru": "напряжённый"
+},
+{
+"w": "self-compassion",
+"p": "noun",
+"d": "being kind to yourself when things go wrong",
+"e": "Self-compassion helps you try again.",
+"ru": "сочувствие к себе"
+}
+]
+},
+{
+"id": "12.3w",
+"type": "video",
+"title": "12.3 Video: Why you procrastinate even when it feels bad",
+"yt": "FWTNMzK9vG4",
+"intro": "TED-Ed · YouTube · 6 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ex": [
+{
+"t": "tf",
+"q": "People who procrastinate are just lazy.",
+"a": false,
+"why": "Myth: many care too much"
+},
+{
+"t": "tf",
+"q": "The brain can treat a difficult task like a threat.",
+"a": true,
+"why": "Fact"
+},
+{
+"t": "tf",
+"q": "A task feels harder the longer you put it off.",
+"a": true,
+"why": "Fact"
+},
+{
+"t": "tf",
+"q": "Being very strict with yourself is the best way to stop.",
+"a": false,
+"why": "Myth: self-compassion works better"
+},
+{
+"t": "mc",
+"q": "What time is it at the start of the video?",
+"o": [
+"9 a.m.",
+"5 p.m.",
+"midnight"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which part of the brain reacts to a threat?",
+"o": [
+"the amygdala",
+"the eyes",
+"the stomach"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What kind of tasks do people put off most?",
+"o": [
+"easy, boring ones",
+"ones that make them feel worried or not good enough",
+"ones they enjoy"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How did students feel about studying while they were actually doing it?",
+"o": [
+"It was very stressful.",
+"It wasn’t so bad.",
+"It was impossible."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How are lazy people different from procrastinators?",
+"o": [
+"They sit and do nothing.",
+"They work too hard.",
+"They always meet deadlines."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which tip is NOT in the video?",
+"o": [
+"break tasks into smaller parts",
+"remove distractions",
+"work through the night"
+],
+"a": 2
+}
+]
+},
+{
+"id": "12.3g",
+"type": "grammar",
+"title": "12.3 Grammar: should have / shouldn’t have",
+"rule": "<p><b>should have + past participle:</b> I should have started my report earlier. — <i>it was a good idea, but I didn’t do it</i></p><p><b>shouldn’t have + past participle:</b> I shouldn’t have checked my phone. — <i>it was a bad idea, but I did it</i></p><p><b>questions:</b> Should I have told her?, What should we have done? — <i>asking for advice about the past</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "I’m so tired. I ___ to bed earlier. (go)",
+"a": [
+"should have gone"
+]
+},
+{
+"t": "gap",
+"q": "My stomach hurts. I ___ so much cake. (eat)",
+"a": [
+"shouldn’t have eaten"
+]
+},
+{
+"t": "gap",
+"q": "We missed the train. We ___ a taxi. (take)",
+"a": [
+"should have taken"
+]
+},
+{
+"t": "gap",
+"q": "She’s angry. You ___ her secret. (tell)",
+"a": [
+"shouldn’t have told"
+]
+},
+{
+"t": "gap",
+"q": "I failed the test. I ___ more. (revise)",
+"a": [
+"should have revised"
+]
+},
+{
+"t": "gap",
+"q": "It’s cold in here. You ___ the window open. (leave)",
+"a": [
+"shouldn’t have left"
+]
+},
+{
+"t": "gap",
+"q": "They got lost. They ___ a map. (bring)",
+"a": [
+"should have brought"
+]
+},
+{
+"t": "gap",
+"q": "I’m broke. I ___ all my money on clothes. (spend)",
+"a": [
+"shouldn’t have spent"
+]
+}
+]
+},
+{
+"id": "s",
+"type": "speaking",
+"title": "Speaking: photos, discussion and opinions",
+"ex": []
+},
+{
+"id": "c",
+"type": "check",
+"title": "Unit check",
+"ex": [
+{
+"t": "mc",
+"q": "Which word or phrase means: “a soft green or grey growth on old food”?",
+"o": [
+"self-improvement",
+"learn from your mistakes",
+"mould"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “an illness caused by bacteria or a virus”?",
+"o": [
+"platform",
+"infection",
+"by mistake"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to remove dirty or unwanted parts”?",
+"o": [
+"distraction",
+"regret",
+"purify"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “injured, especially in a war or accident”?",
+"o": [
+"lazy",
+"wounded",
+"deadline"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “without wanting to; accidentally”?",
+"o": [
+"by mistake",
+"bacteria",
+"make a mistake"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to feel sorry about something you did or didn’t do”?",
+"o": [
+"regret",
+"self-improvement",
+"mass-produce"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to tell your employer that you are leaving your job”?",
+"o": [
+"contaminated",
+"resign",
+"procrastinate"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to stop doing something”?",
+"o": [
+"resign",
+"give up",
+"breakthrough"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to keep delaying something you should do”?",
+"o": [
+"self-compassion",
+"procrastinate",
+"distraction"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “the time or day by which something must be finished”?",
+"o": [
+"purify",
+"deadline",
+"infection"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “something that takes your attention away”?",
+"o": [
+"distraction",
+"give up",
+"wounded"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “making you worried or nervous”?",
+"o": [
+"regret",
+"stressful",
+"self-compassion"
+],
+"a": 1
+}
+]
+}
+]
 }
 ]
 });
