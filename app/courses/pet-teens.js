@@ -816,9 +816,21 @@ IFX.course({
 "talk": [
 "Should schools sell fizzy drinks and sweets? Why or why not?",
 "Which tip from the article would be easiest for you to follow?",
+"Part 2 · Imagine a photo of a little girl choosing sweets from big jars in a sweet shop while a man waits next to her. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 2 · Imagine a photo of a group of young friends in party hats having a birthday picnic in a park with a cake. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 3 · How can our class eat less sugar this week? Talk about: drink water instead of juice, read every label before buying a snack, bring fruit from home for the break, have sweets only at the weekend, cook breakfast instead of eating cereal, keep a food diary.",
 "How much water do you drink in a day?",
 "How many hours a day do you spend on your phone?",
-"Part 3 · Which snacks should the school café sell? Talk about: fresh fruit cups, homemade popcorn, yoghurt with no added sugar, nuts and seeds, cheese and crackers, smoothies made in the café."
+"Part 2 · Imagine a photo of a family of three eating a meal together at a table at home. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 2 · Imagine a photo of a person standing alone in the aisle of a huge supermarket full of shelves. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 3 · What should the sugar room show? Talk about: a map of where sugar came from, old sugar bowls from rich families, the story of the plantation workers, a sugar-tasting table, a quiz: how much sugar is in your drink?, a film about dentists.",
+"Why do you think people eat more sugar today than 200 years ago?",
+"Should sugary drinks cost more, so that people buy fewer of them?",
+"Part 3 · Which snacks should the school café sell? Talk about: fresh fruit cups, homemade popcorn, yoghurt with no added sugar, nuts and seeds, cheese and crackers, smoothies made in the café.",
+"Part 2 · Imagine a photo of school children eating lunch from lunch boxes at a long table in a busy school canteen. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 2 · Imagine a photo of a mother and her young daughter mixing dough for cookies in a kitchen. Describe it for one minute: who, where, what is happening, how they feel.",
+"Do you think adverts for sweets should be banned on children’s TV and apps?",
+"Why is it hard to change our eating habits?"
 ],
 "lessons": [
 {
