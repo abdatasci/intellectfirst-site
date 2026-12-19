@@ -7390,6 +7390,826 @@ IFX.course({
 ]
 }
 ]
+},
+{
+"id": "u10",
+"title": "Culture and the good life",
+"topic": "Lessons 10.1–10.3",
+"talk": [
+"Photo talk · Imagine a photo of four smiling friends standing together in an autumn park. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a grandfather and his grandson playing chess at home. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · How can a college help students flourish? Talk about: a mentor for every new student, weekly volunteering in the community, clubs instead of homework on Fridays, free sports for everyone, lessons on managing money, a phone-free lunch break.",
+"Could a poem help you understand a scientific topic better than an article?",
+"Why do you think poetry can help people cope with difficult times?",
+"Photo talk · Imagine a photo of a woman performing a poem into a microphone on stage. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a young woman writing in a notebook on a bench outdoors. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · How can we get students excited about poetry? Talk about: an open mic night, poems on posters around the college, a competition to turn science into verse, a visit from a professional poet, poetry in different languages, a song-lyrics workshop.",
+"Discuss and decide · How can the gallery attract young visitors? Talk about: no labels: visitors guess the meaning, videos of artists explaining their work, late opening with live music, a wall for visitors’ own art, free entry for under-25s, an app with different interpretations.",
+"Photo talk · Imagine a photo of a visitor looking at old paintings on a green wall in a gallery. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of gentle waves washing over smooth sand on an empty beach. Describe it for one minute: who, where, what is happening, how they feel.",
+"If a song makes you happy, does it matter what the singer meant?",
+"Should schools teach one “correct” interpretation of a poem?"
+],
+"lessons": [
+{
+"id": "10.1v",
+"type": "vocab",
+"title": "10.1 Key words",
+"words": [
+{
+"w": "flourish",
+"p": "verb",
+"d": "to live a full, healthy and successful life; to grow well",
+"e": "Children flourish when they feel safe and loved.",
+"ru": "процветать"
+},
+{
+"w": "wellbeing",
+"p": "noun",
+"d": "the state of being healthy, happy and comfortable",
+"e": "Exercise is good for your wellbeing.",
+"ru": "благополучие"
+},
+{
+"w": "intimate",
+"p": "adjective",
+"d": "very close and personal",
+"e": "Everyone needs at least one intimate friend.",
+"ru": "близкий, личный"
+},
+{
+"w": "prosperous",
+"p": "adjective",
+"d": "rich and successful",
+"e": "It is one of the most prosperous countries in the world.",
+"ru": "процветающий, зажиточный"
+},
+{
+"w": "sense of purpose",
+"p": "noun",
+"d": "a feeling that your life has a meaning or aim",
+"e": "Volunteering gave her a sense of purpose.",
+"ru": "чувство цели"
+},
+{
+"w": "financial security",
+"p": "noun",
+"d": "having enough money to live without worrying",
+"e": "A steady job brings financial security.",
+"ru": "финансовая стабильность"
+},
+{
+"w": "outscore",
+"p": "verb",
+"d": "to get a higher score than someone or something",
+"e": "Poorer countries outscored richer ones on meaning.",
+"ru": "набирать больше баллов"
+},
+{
+"w": "longitudinal",
+"p": "adjective",
+"d": "following the same people over a long period",
+"e": "It is a longitudinal study lasting five years.",
+"ru": "долгосрочный (об исследовании)"
+}
+]
+},
+{
+"id": "10.1r",
+"type": "reading",
+"title": "10.1 Reading: What makes a life go well?",
+"text": "What makes a life go well? To find out, researchers led by Harvard and Baylor universities, working with the polling company Gallup, launched one of the largest studies of wellbeing ever carried out. The Global Flourishing Study questions more than 200,000 people in 22 countries on six continents. It is longitudinal: the same people will be surveyed every year for five years.\n\nMost wellbeing surveys simply ask people how satisfied they are with their lives. This one goes further. It measures seven areas: happiness, health, meaning, character, relationships, financial security and spiritual wellbeing. Together, these produce a single score for flourishing, the sense that a whole life, and not just a mood, is going well.\n\nThe first results, published in April 2025, surprised even the researchers. Indonesia came first, ahead of countries such as Mexico and the Philippines. Japan came last, and the United Kingdom was 20th out of 22, with only Turkey and Japan below it. Sweden, which is often near the top of happiness rankings, finished in the middle.\n\nThe reason seems to be that money is not everything. People in prosperous countries scored higher on financial security, but many middle-income countries outscored them on meaning, relationships and kindness. Japan is wealthy and its people live long lives, yet its respondents were the least likely to say that they had an intimate friend.\n\nPerhaps the most worrying finding concerns age. Earlier studies suggested that people are happiest when young and old, with a dip in middle age. In this study, however, young adults scored lowest, and flourishing rose later in life. Professor Tyler VanderWeele, one of the leaders of the study, says this raises the question of whether societies are investing enough in their young people. Good relationships with parents and good health in childhood were linked to flourishing in adulthood almost everywhere.\n\nWritten by IF Academy from The Guardian article “UK among lowest-ranked countries for ‘human flourishing’ in wellbeing study” (30 April 2025) and reports of the Global Flourishing Study.",
+"ex": [
+{
+"t": "tf",
+"q": "The richest countries came top of the study.",
+"a": false,
+"why": "Myth: Indonesia came first"
+},
+{
+"t": "tf",
+"q": "The study measured more than happiness.",
+"a": true,
+"why": "Fact: seven areas of life"
+},
+{
+"t": "tf",
+"q": "In this study, young adults flourished most.",
+"a": false,
+"why": "Myth: they scored lowest"
+},
+{
+"t": "tf",
+"q": "Close relationships in childhood were linked to flourishing later.",
+"a": true,
+"why": "Fact"
+},
+{
+"t": "mc",
+"q": "Why is the study described as longitudinal?",
+"o": [
+"It covers six continents.",
+"The same people are surveyed every year for five years.",
+"It has a very long questionnaire.",
+"It was written by many researchers."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How many areas of life does the study measure?",
+"o": [
+"three",
+"five",
+"seven",
+"twenty-two"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Where did the United Kingdom finish?",
+"o": [
+"first",
+"in the middle",
+"20th",
+"last"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What did prosperous countries score higher on?",
+"o": [
+"meaning",
+"kindness",
+"relationships",
+"financial security"
+],
+"a": 3
+},
+{
+"t": "mc",
+"q": "What does Professor VanderWeele suggest?",
+"o": [
+"Older people need more money.",
+"Societies may not be investing enough in young people.",
+"Happiness surveys are useless.",
+"Japan should copy Indonesia."
+],
+"a": 1
+}
+]
+},
+{
+"id": "10.1g",
+"type": "grammar",
+"title": "10.1 Grammar: Whatever, however, no matter",
+"rule": "<p><b>whatever · whoever · whichever:</b> Whatever your income, friendship matters., Whoever you are, you need a sense of purpose. — <i>= no matter what / who / which</i></p><p><b>however + adjective / adverb:</b> However rich a country is, money is not enough., However hard I try, I can’t relax. — <i>= no matter how</i></p><p><b>wherever · whenever · no matter + question word:</b> Wherever people live, they need close friends., No matter how old you are, you can still flourish. — <i>no matter what / how / where + clause</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "___ rich a country is, money alone cannot make people flourish.",
+"a": [
+"However"
+]
+},
+{
+"t": "gap",
+"q": "___ your age, it is never too late to make new friends.",
+"a": [
+"Whatever"
+]
+},
+{
+"t": "gap",
+"q": "No ___ how busy you are, find time for the people you love.",
+"a": [
+"matter"
+]
+},
+{
+"t": "gap",
+"q": "___ people live, they need a sense of purpose.",
+"a": [
+"Wherever"
+]
+},
+{
+"t": "gap",
+"q": "___ wins the prize will receive a year of free lessons.",
+"a": [
+"Whoever"
+]
+},
+{
+"t": "gap",
+"q": "Call me ___ you feel lonely, day or night.",
+"a": [
+"whenever"
+]
+},
+{
+"t": "gap",
+"q": "You can choose ___ of the three courses suits you best.",
+"a": [
+"whichever"
+]
+},
+{
+"t": "gap",
+"q": "No matter ___ happens, we will support you.",
+"a": [
+"what"
+]
+}
+]
+},
+{
+"id": "10.2v",
+"type": "vocab",
+"title": "10.2 Key words",
+"words": [
+{
+"w": "open mic night",
+"p": "noun",
+"d": "a live event where anyone can go on stage to perform",
+"e": "She read her first poem at an open mic night.",
+"ru": "открытый микрофон"
+},
+{
+"w": "touch your soul",
+"p": "idiom",
+"d": "to affect you very deeply",
+"e": "That song really touched my soul.",
+"ru": "тронуть до глубины души"
+},
+{
+"w": "jargon",
+"p": "noun",
+"d": "special words used by a particular profession or group",
+"e": "Doctors often use medical jargon.",
+"ru": "профессиональный жаргон"
+},
+{
+"w": "impenetrable",
+"p": "adjective",
+"d": "impossible to understand",
+"e": "The report was full of impenetrable language.",
+"ru": "непостижимый, непонятный"
+},
+{
+"w": "turn-off",
+"p": "noun",
+"d": "something that makes people lose interest",
+"e": "Long instructions are a real turn-off.",
+"ru": "то, что отталкивает"
+},
+{
+"w": "get goosebumps",
+"p": "idiom",
+"d": "to feel small bumps on your skin because of cold, fear or strong emotion",
+"e": "I get goosebumps every time I hear that poem.",
+"ru": "покрыться мурашками"
+},
+{
+"w": "recite",
+"p": "verb",
+"d": "to say a poem or text aloud from memory",
+"e": "He recited a poem at his grandmother’s birthday.",
+"ru": "декламировать"
+},
+{
+"w": "verse",
+"p": "noun",
+"d": "writing arranged in lines with rhythm; poetry",
+"e": "The story is told in verse.",
+"ru": "стихи, стихотворная форма"
+}
+]
+},
+{
+"id": "10.2l",
+"type": "podcast",
+"title": "10.2 Podcast: The power of poetry",
+"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260604",
+"series": "6 Minute English",
+"intro": "BBC Learning English · 6 Minute English · 4 Jun 2026 · 6 min. Listen once for the main idea, then again for the questions.",
+"ex": [
+{
+"t": "tf",
+"q": "Maria believes open mic nights can lift your mood.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "The Hot Poets perform at events such as the UN climate conference.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "The poet says scientists always explain their research clearly.",
+"a": false,
+"why": "False: jargon can make it impenetrable"
+},
+{
+"t": "tf",
+"q": "The poem about the study is completely serious.",
+"a": false,
+"why": "False: it is playful but critical"
+},
+{
+"t": "mc",
+"q": "Repeating the same first sound in several words, as in “the positive power of poetry”, is called…",
+"o": [
+"assonance",
+"alliteration",
+"simile"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Where did the reporter Maria read her poem?",
+"o": [
+"on the radio",
+"at an open mic night",
+"at a wedding"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Who was her poem written for?",
+"o": [
+"her mother",
+"a close friend who had had a stroke",
+"her students"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What do the Hot Poets do?",
+"o": [
+"They turn scientific research into poems and perform them.",
+"They write songs for films.",
+"They teach poetry in schools."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What was the study behind the poet’s poem about?",
+"o": [
+"space travel",
+"biodiversity",
+"artificial intelligence"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What example of jargon is given?",
+"o": [
+"“precipitation” for “rain”",
+"“velocity” for “speed”",
+"“illumination” for “light”"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "How did the scientist react to the poem?",
+"o": [
+"She found it confusing.",
+"It gave her goosebumps and said what she wished she could say.",
+"She asked for changes."
+],
+"a": 1
+}
+]
+},
+{
+"id": "10.2g",
+"type": "grammar",
+"title": "10.2 Grammar: Adverb + adjective collocations",
+"rule": "<p><b>deeply · highly:</b> a deeply moving poem, deeply personal · highly technical · highly recommended — <i>deeply + feelings · highly + qualities and opinions</i></p><p><b>utterly · completely · totally (with extreme adjectives):</b> utterly impenetrable, completely different · totally exhausted — <i>not very impenetrable</i></p><p><b>strikingly · surprisingly · painfully:</b> strikingly beautiful images, surprisingly funny · painfully honest — <i>adverb adds an attitude</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "It was a ___ moving poem about friendship. (d…)",
+"a": [
+"deeply"
+]
+},
+{
+"t": "gap",
+"q": "Without explanation, the research is ___ impenetrable. (u…)",
+"a": [
+"utterly"
+]
+},
+{
+"t": "gap",
+"q": "The study was ___ technical, so the poet simplified it. (h…)",
+"a": [
+"highly"
+]
+},
+{
+"t": "gap",
+"q": "The poem was ___ funny, considering its serious subject. (s…)",
+"a": [
+"surprisingly"
+]
+},
+{
+"t": "gap",
+"q": "Her performance was ___ honest about her feelings. (p…)",
+"a": [
+"painfully"
+]
+},
+{
+"t": "gap",
+"q": "Reading a poem aloud is ___ different from reading it silently. (c…)",
+"a": [
+"completely"
+]
+},
+{
+"t": "gap",
+"q": "I would ___ recommend the open mic night to anyone. (h…)",
+"a": [
+"highly"
+]
+},
+{
+"t": "gap",
+"q": "The images in the poem were ___ beautiful. (s…)",
+"a": [
+"strikingly"
+]
+}
+]
+},
+{
+"id": "10.3v",
+"type": "vocab",
+"title": "10.3 Key words",
+"words": [
+{
+"w": "interpretation",
+"p": "noun",
+"d": "an explanation of what something means",
+"e": "Every reader brings a new interpretation.",
+"ru": "интерпретация, толкование"
+},
+{
+"w": "intention",
+"p": "noun",
+"d": "what you plan or want to do or mean",
+"e": "The artist’s intention was simple.",
+"ru": "намерение, замысел"
+},
+{
+"w": "striking",
+"p": "adjective",
+"d": "very noticeable and attractive or interesting",
+"e": "A striking painting caught her eye.",
+"ru": "поразительный, яркий"
+},
+{
+"w": "fallacy",
+"p": "noun",
+"d": "a false idea that many people believe",
+"e": "It is a fallacy that art must be beautiful.",
+"ru": "заблуждение"
+},
+{
+"w": "consensus",
+"p": "noun",
+"d": "general agreement among a group of people",
+"e": "There is no consensus among critics.",
+"ru": "консенсус, согласие"
+},
+{
+"w": "irrelevant",
+"p": "adjective",
+"d": "not connected with or important to the subject",
+"e": "Some critics say the artist’s life is irrelevant.",
+"ru": "не относящийся к делу"
+},
+{
+"w": "coincidence",
+"p": "noun",
+"d": "a surprising situation in which things happen by chance",
+"e": "The marks in the sand were a coincidence.",
+"ru": "совпадение"
+},
+{
+"w": "definitive",
+"p": "adjective",
+"d": "final and not able to be changed or improved",
+"e": "There may never be a definitive answer.",
+"ru": "окончательный"
+}
+]
+},
+{
+"id": "10.3w",
+"type": "video",
+"title": "10.3 Video: Who decides what art means?",
+"yt": "HoXyw909Qu0",
+"intro": "TED-Ed · Hayley Levitt · YouTube · 4 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ex": [
+{
+"t": "tf",
+"q": "Experts have agreed for decades on what gives art its meaning.",
+"a": false,
+"why": "Myth: there is no consensus"
+},
+{
+"t": "tf",
+"q": "Some critics argued that the artist’s intention does not matter.",
+"a": true,
+"why": "Fact: the “Intentional Fallacy”"
+},
+{
+"t": "tf",
+"q": "Other thinkers argued that only the artist’s meaning counts.",
+"a": true,
+"why": "Fact"
+},
+{
+"t": "tf",
+"q": "The video gives a final answer to the question.",
+"a": false,
+"why": "Myth: there will probably never be one"
+},
+{
+"t": "mc",
+"q": "Which sentence best summarises the video?",
+"o": [
+"The meaning of art is whatever the artist says it is.",
+"Thinkers disagree about how far an artist’s intention decides what art means.",
+"Art has no meaning, so interpreting it is a waste of time."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What is the painting in the example really a copy of?",
+"o": [
+"a famous war painting",
+"the artist’s first-grade art project",
+"a photograph of the night sky"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What are the silver dots, according to the artist?",
+"o": [
+"stars",
+"pollution",
+"fairies"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Why did Wimsatt and Beardsley compare art to a pudding?",
+"o": [
+"The cook’s intentions don’t change whether we enjoy it.",
+"Art should be sweet and simple.",
+"Both are made to be sold."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Why would the poem in the sand lose its meaning, for Knapp and Michaels?",
+"o": [
+"The tide would wash it away.",
+"Nobody intended it: it was made by the waves.",
+"It was written in a foreign language."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What does the middle position compare art to?",
+"o": [
+"a conversation",
+"a game",
+"a dessert"
+],
+"a": 0
+}
+]
+},
+{
+"id": "10.3g",
+"type": "grammar",
+"title": "10.3 Grammar: Indirect and negative questions",
+"rule": "<p><b>indirect questions: statement word order:</b> I wonder what the artist intended., Do you know whether she ever explained it? — <i>no do / does / did · if / whether for yes-no questions</i></p><p><b>tentative openers:</b> Could you tell me why you see war in it?, I’d be interested to know how you read it. — <i>polite in debates and interviews</i></p><p><b>negative questions:</b> Isn’t it true that meaning depends on the viewer?, Doesn’t the artist know best? — <i>expect agreement or challenge an idea</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "I wonder what the artist ___ when she painted it. (intend)",
+"a": [
+"intended"
+]
+},
+{
+"t": "gap",
+"q": "Do you know ___ the painter ever explained the dots?",
+"a": [
+"whether"
+]
+},
+{
+"t": "gap",
+"q": "Could you tell me why you ___ war in the painting? (see)",
+"a": [
+"see"
+]
+},
+{
+"t": "gap",
+"q": "___ it true that every viewer sees something different?",
+"a": [
+"Isn’t"
+]
+},
+{
+"t": "gap",
+"q": "___ the artist know her own work best?",
+"a": [
+"Doesn’t"
+]
+},
+{
+"t": "gap",
+"q": "I’d be interested to know ___ you read the poem.",
+"a": [
+"how"
+]
+},
+{
+"t": "gap",
+"q": "Have you any idea who ___ this sculpture? (make)",
+"a": [
+"made"
+]
+},
+{
+"t": "gap",
+"q": "___ you agree that art needs an audience?",
+"a": [
+"Wouldn’t"
+]
+}
+]
+},
+{
+"id": "s",
+"type": "speaking",
+"title": "Speaking: photos, discussion and opinions",
+"ex": []
+},
+{
+"id": "c",
+"type": "check",
+"title": "Unit check",
+"ex": [
+{
+"t": "mc",
+"q": "Which word or phrase means: “to live a full, healthy and successful life; to grow well”?",
+"o": [
+"jargon",
+"irrelevant",
+"flourish"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “very close and personal”?",
+"o": [
+"intimate",
+"longitudinal",
+"turn-off"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a feeling that your life has a meaning or aim”?",
+"o": [
+"fallacy",
+"sense of purpose",
+"jargon"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to get a higher score than someone or something”?",
+"o": [
+"outscore",
+"fallacy",
+"intention"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a live event where anyone can go on stage to perform”?",
+"o": [
+"fallacy",
+"open mic night",
+"definitive"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “special words used by a particular profession or group”?",
+"o": [
+"jargon",
+"open mic night",
+"intimate"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “something that makes people lose interest”?",
+"o": [
+"prosperous",
+"turn-off",
+"coincidence"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to say a poem or text aloud from memory”?",
+"o": [
+"financial security",
+"open mic night",
+"recite"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “an explanation of what something means”?",
+"o": [
+"impenetrable",
+"interpretation",
+"outscore"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “very noticeable and attractive or interesting”?",
+"o": [
+"interpretation",
+"striking",
+"consensus"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “general agreement among a group of people”?",
+"o": [
+"coincidence",
+"sense of purpose",
+"consensus"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a surprising situation in which things happen by chance”?",
+"o": [
+"touch your soul",
+"interpretation",
+"coincidence"
+],
+"a": 2
+}
+]
+}
+]
 }
 ]
 });

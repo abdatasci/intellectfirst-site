@@ -1198,120 +1198,91 @@
 ]
 },
 "ifge-c1-10-1": {
-"video": {
-"yt": "m4Ics03xzUQ",
-"slides": [
-9,
-10
-],
-"title": "How to increase your happiness"
-},
 "article": {
 "url": "https://www.theguardian.com/science/2025/apr/30/uk-among-lowest-ranked-countries-for-human-flourishing-in-wellbeing-study",
 "slides": [
-17
+7,
+8,
+9
 ],
 "title": "UK among lowest-ranked countries for ‘human flourishing’ in wellbeing study"
 },
-"podcast": {
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-250807",
-"slides": [
-21
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/250807_6_minute_english_are_you_flourishing_download.mp3",
-"title": "Are you flourishing?"
-},
 "words": [
 [
-"gratefulness",
-"the feeling of being thankful"
+"flourish",
+"to live a full, healthy and successful life; to grow well"
 ],
 [
-"misfortune",
-"bad luck, or an unlucky event"
+"wellbeing",
+"the state of being healthy, happy and comfortable"
 ],
 [
-"to radiate",
-"to show a feeling clearly and strongly"
+"intimate",
+"very close and personal"
 ],
 [
-"spontaneously",
-"naturally and without planning"
+"prosperous",
+"rich and successful"
 ],
 [
-"bereavement",
-"the loss of someone close through death"
+"sense of purpose",
+"a feeling that your life has a meaning or aim"
 ],
 [
-"oppression",
-"cruel and unfair treatment by people in power"
+"financial security",
+"having enough money to live without worrying"
 ],
 [
-"scarcity",
-"a situation in which there is not enough of something"
+"outscore",
+"to get a higher score than someone or something"
 ],
 [
-"to rush",
-"to move or do something too quickly"
+"longitudinal",
+"following the same people over a long period"
 ]
 ]
 },
 "ifge-c1-10-2": {
-"video": {
-"yt": "A0edKgL9EgM",
-"slides": [
-9,
-10
-],
-"title": "The art of the metaphor"
-},
-"article": {
-"url": "https://www.theguardian.com/books/2023/dec/24/poetry-sales-boom-as-instagram-and-facebook-take-work-to-new-audiences",
-"slides": [
-17
-],
-"title": "Poetry sales boom as Instagram and Facebook take work to new audiences"
-},
 "podcast": {
 "page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260604",
 "slides": [
-21
+7
 ],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/260604_6_minute_english_the_power_of_poetry_download.mp3",
-"title": "The power of poetry"
+"title": "The power of poetry",
+"series": "6 Minute English"
 },
 "words": [
 [
-"to conjure up",
-"to make a picture or feeling appear in someone’s mind"
+"open mic night",
+"a live event where anyone can go on stage to perform"
 ],
 [
-"roundabout",
-"not direct"
+"touch your soul",
+"to affect you very deeply"
 ],
 [
-"abstract",
-"based on ideas rather than real things you can see or touch"
+"jargon",
+"special words used by a particular profession or group"
 ],
 [
-"precise",
-"exact and accurate"
+"impenetrable",
+"impossible to understand"
 ],
 [
-"paradox",
-"a statement or situation that seems impossible because it contains two opposite facts"
+"turn-off",
+"something that makes people lose interest"
 ],
 [
-"simile",
-"a comparison using “like” or “as”"
+"get goosebumps",
+"to feel small bumps on your skin because of cold, fear or strong emotion"
 ],
 [
-"to extend",
-"to make something longer or larger"
+"recite",
+"to say a poem or text aloud from memory"
 ],
 [
-"to convey",
-"to communicate an idea or feeling"
+"verse",
+"writing arranged in lines with rhythm; poetry"
 ]
 ]
 },
@@ -1319,58 +1290,43 @@
 "video": {
 "yt": "HoXyw909Qu0",
 "slides": [
-9,
-10
+7
 ],
-"title": "Who decides what art means?"
-},
-"article": {
-"url": "https://www.theguardian.com/commentisfree/2019/aug/25/the-guardian-view-on-museum-culture-take-your-time",
-"slides": [
-17
-],
-"title": "The Guardian view on museum culture: take your time"
-},
-"podcast": {
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2023/ep-230420",
-"slides": [
-21
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/230420_6min_english_museum_download.mp3",
-"title": "What’s the point of museums?"
+"title": "Who decides what art means?",
+"src": "TED-Ed · YouTube"
 },
 "words": [
 [
-"striking",
-"unusual and attracting attention"
-],
-[
-"vibrant",
-"bright and full of energy"
-],
-[
-"replica",
-"an exact copy of something"
+"interpretation",
+"an explanation of what something means"
 ],
 [
 "intention",
-"something you plan or mean to do"
+"what you plan or want to do or mean"
 ],
 [
-"consensus",
-"general agreement among a group"
+"striking",
+"very noticeable and attractive or interesting"
 ],
 [
 "fallacy",
-"a belief that is false because it is based on bad reasoning"
+"a false idea that many people believe"
 ],
 [
-"to interpret",
-"to decide what something means"
+"consensus",
+"general agreement among a group of people"
+],
+[
+"irrelevant",
+"not connected with or important to the subject"
+],
+[
+"coincidence",
+"a surprising situation in which things happen by chance"
 ],
 [
 "definitive",
-"final and not able to be improved or questioned"
+"final and not able to be changed or improved"
 ]
 ]
 },
