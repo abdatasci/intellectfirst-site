@@ -1650,6 +1650,826 @@ IFX.course({
 ]
 }
 ]
+},
+{
+"id": "u3",
+"title": "Money and persuasion",
+"topic": "Lessons 3.1–3.3",
+"talk": [
+"Photo talk · Imagine a photo of two young women laughing in the street, holding several shopping bags. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a smiling couple on a sofa, the man holding a bank card and a phone. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · How can the shop be fair to its customers? Talk about: no countdown timers, a monthly spending limit customers can set, no boxes ticked by default, a one-day wait before “pay later” purchases, honest information about stock, a “Do you really need this?” reminder at checkout.",
+"Why do you think pictures of babies’ faces changed people’s behaviour?",
+"Is it acceptable for governments to nudge citizens? When?",
+"Photo talk · Imagine a photo of a woman choosing ripe tomatoes at a market and putting them in a bag. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of two hands holding a green apple. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · Which nudges should the canteen try? Talk about: fruit next to the till, smaller plates, sweets on a high shelf, free water, paid fizzy drinks, the healthy dish served first, photos of the meals on the menu.",
+"Discuss and decide · How can the council protect residents? Talk about: talks in community centres, a free advice phone line, a poster of warning signs in local shops, lessons in secondary schools, stories from real victims on local radio, a website for checking companies.",
+"Photo talk · Imagine a photo of three young colleagues talking on a sofa in an office. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a smiling man at a desk reading something on his phone. Describe it for one minute: who, where, what is happening, how they feel.",
+"Why do you think victims often blame themselves rather than the scheme?",
+"Should social media sites remove adverts for “easy money”?"
+],
+"lessons": [
+{
+"id": "3.1v",
+"type": "vocab",
+"title": "3.1 Key words",
+"words": [
+{
+"w": "impulse",
+"p": "noun",
+"d": "a sudden wish to do something without thinking",
+"e": "I bought the jacket on impulse and regretted it the next day.",
+"ru": "импульс, порыв"
+},
+{
+"w": "friction",
+"p": "noun",
+"d": "anything that slows down or stops you doing something",
+"e": "Removing friction from the checkout makes people buy faster.",
+"ru": "трение; препятствие"
+},
+{
+"w": "threshold",
+"p": "noun",
+"d": "the level at which something starts to happen",
+"e": "Free delivery starts at a threshold of fifty euros.",
+"ru": "порог"
+},
+{
+"w": "scarcity",
+"p": "noun",
+"d": "the state of being in short supply",
+"e": "Messages about scarcity make us afraid of missing out.",
+"ru": "дефицит, нехватка"
+},
+{
+"w": "subconsciously",
+"p": "adverb",
+"d": "without being aware of it",
+"e": "We subconsciously notice small changes in colour and size.",
+"ru": "подсознательно"
+},
+{
+"w": "default",
+"p": "noun",
+"d": "what happens automatically unless you change it",
+"e": "The newsletter box was ticked by default.",
+"ru": "вариант по умолчанию"
+},
+{
+"w": "vulnerable",
+"p": "adjective",
+"d": "easily harmed or influenced",
+"e": "Late-night offers can target vulnerable customers.",
+"ru": "уязвимый"
+},
+{
+"w": "exploit",
+"p": "verb",
+"d": "to use something unfairly for your own advantage",
+"e": "Some adverts exploit our fear of missing out.",
+"ru": "использовать в своих целях"
+}
+]
+},
+{
+"id": "3.1r",
+"type": "reading",
+"title": "3.1 Reading: Why did I buy that?",
+"text": "At the start of 2020, one young digital marketer in Britain was £4,250 in debt, and she estimated that around 95% of it came from impulse spending on clothes, nights out and concert tickets. She is far from alone. According to the charity Money and Mental Health, one in eight adults spend more online than they can afford, and almost one in four buy things they do not need.\n\nMood and personality play a part, but so does design. Kate Nightingale, a consumer psychologist who works with brands and charities, explains that many shopping sites use scarcity to hurry us: sales that last only a few hours, or a hotel website showing four remaining rooms to five people at the same time.\n\nOther tactics are quieter. A minimum spend for free delivery plays on our dislike of missing out on something free, so we add an extra item. Reviews, lists of what other shoppers bought and friends’ likes reassure us that a product is safe. Defaults do the rest: a newsletter box that is already ticked, or a repeat subscription offered at a discount.\n\nEven the layout matters. Similar products are divided into groups, and font sizes may differ by just one or two points, a change the mind picks up subconsciously. Above all, retailers remove friction, because anything that slows us down costs them sales. One-click payment and guest checkout make buying almost effortless, and “buy now, pay later” services present borrowing as flexible payment.\n\nWhat can be done? The charity wants retailers to put some friction back into online shopping. A debt adviser quoted in the article suggests that shoppers learn to recognise their own impulse-buying habits and find ways to interrupt the urge, and argues that companies should not exploit vulnerable or lower-income customers.\n\nWritten by IF Academy from The Guardian article “The tactics retailers use to make us spend more – and how they harm the vulnerable” (5 December 2020).",
+"ex": [
+{
+"t": "tf",
+"q": "About one in eight adults spends more online than they can afford.",
+"a": true,
+"why": "Fact: according to a UK charity"
+},
+{
+"t": "tf",
+"q": "Online shops try to make paying slow and careful.",
+"a": false,
+"why": "Myth: they remove friction"
+},
+{
+"t": "tf",
+"q": "A difference of one or two points in font size can influence us.",
+"a": true,
+"why": "Fact: we notice it subconsciously"
+},
+{
+"t": "tf",
+"q": "“Buy now, pay later” is not really a form of debt.",
+"a": false,
+"why": "Myth: it is debt"
+},
+{
+"t": "mc",
+"q": "Roughly how much of the marketer’s debt came from impulse spending?",
+"o": [
+"a quarter",
+"half",
+"about 95%",
+"all of it"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What does the hotel example show?",
+"o": [
+"social proof",
+"scarcity",
+"friction",
+"a default"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Why do people add items to reach a free-delivery minimum?",
+"o": [
+"They need more things.",
+"They dislike missing out on something free.",
+"Delivery is always slow.",
+"The shop asks them to."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Why do retailers remove friction?",
+"o": [
+"It is required by law.",
+"Anything that slows shoppers down loses sales.",
+"Customers complain about long forms.",
+"It protects customers’ data."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What does the charity want retailers to do?",
+"o": [
+"close at night",
+"add some friction back",
+"stop selling online",
+"lower their prices"
+],
+"a": 1
+}
+]
+},
+{
+"id": "3.1g",
+"type": "grammar",
+"title": "3.1 Grammar: Participle clauses",
+"rule": "<p><b>-ing / not + -ing:</b> Seeing only two rooms left, we booked at once., Not wanting to pay for delivery, he added a second item. — <i>at the same time · reason</i></p><p><b>having + past participle:</b> Having saved her card details, she could pay with one click. — <i>an earlier action</i></p><p><b>past participle (passive):</b> Placed at eye level, expensive products sell faster., Told that the offer would end soon, they hurried. — <i>passive meaning</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "___ seen the “original” price, she thought the coat was a bargain.",
+"a": [
+"Having"
+]
+},
+{
+"t": "gap",
+"q": "Not ___ to miss the free delivery, he added another item.",
+"a": [
+"wanting"
+]
+},
+{
+"t": "gap",
+"q": "___ at eye level, expensive products sell faster.",
+"a": [
+"Placed"
+]
+},
+{
+"t": "gap",
+"q": "Before ___ the order, check the total carefully.",
+"a": [
+"placing"
+]
+},
+{
+"t": "gap",
+"q": "___ that only one room was left, we booked at once.",
+"a": [
+"Told"
+]
+},
+{
+"t": "gap",
+"q": "The customer, ___ for a cheaper option, scrolled past the bright button.",
+"a": [
+"looking"
+]
+},
+{
+"t": "gap",
+"q": "___ by a friend’s recommendation, I bought the same phone.",
+"a": [
+"Persuaded"
+]
+},
+{
+"t": "gap",
+"q": "Having ___ her monthly limit, she stopped shopping.",
+"a": [
+"reached"
+]
+}
+]
+},
+{
+"id": "3.2v",
+"type": "vocab",
+"title": "3.2 Key words",
+"words": [
+{
+"w": "nudge",
+"p": "noun",
+"d": "a subtle way of influencing someone’s behaviour",
+"e": "A text message is a useful nudge to pay a bill on time.",
+"ru": "лёгкий толчок, «наджинг»"
+},
+{
+"w": "subtle",
+"p": "adjective",
+"d": "not obvious, and so hard to notice",
+"e": "The changes to the menu were subtle but effective.",
+"ru": "тонкий, едва заметный"
+},
+{
+"w": "profitable",
+"p": "adjective",
+"d": "making money",
+"e": "Large sizes are more profitable for the café.",
+"ru": "прибыльный"
+},
+{
+"w": "in your best interests",
+"p": "phrase",
+"d": "the most helpful thing for you",
+"e": "It is in your best interests to read the contract.",
+"ru": "в ваших интересах"
+},
+{
+"w": "paternalistic",
+"p": "adjective",
+"d": "making decisions for people instead of letting them decide",
+"e": "Some people find health campaigns paternalistic.",
+"ru": "патерналистский"
+},
+{
+"w": "infantilise",
+"p": "verb",
+"d": "to treat an adult like a child",
+"e": "Long, simple warnings can infantilise customers.",
+"ru": "обращаться как с ребёнком"
+},
+{
+"w": "autonomy",
+"p": "noun",
+"d": "the ability to make your own decisions",
+"e": "Teenagers want more autonomy.",
+"ru": "самостоятельность, автономия"
+},
+{
+"w": "antisocial behaviour",
+"p": "noun",
+"d": "actions that harm or upset other people in a community",
+"e": "The new lighting reduced antisocial behaviour in the park.",
+"ru": "хулиганство"
+}
+]
+},
+{
+"id": "3.2l",
+"type": "podcast",
+"title": "3.2 Podcast: Nudges: The secrets of persuasion",
+"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2024/ep-240411",
+"series": "6 Minute English",
+"intro": "BBC Learning English · 6 Minute English · 11 Apr 2024 · 6 min. Listen once for the main idea, then again for the questions.",
+"ex": [
+{
+"t": "tf",
+"q": "The economist behind nudge theory won a Nobel Prize.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "Dark nudges are always in the customer’s best interests.",
+"a": false,
+"why": "False: they mainly make money for the company"
+},
+{
+"t": "tf",
+"q": "The ethics professor worries that nudges treat people like children.",
+"a": true,
+"why": "True: they may infantilise us"
+},
+{
+"t": "tf",
+"q": "The council painted barking dogs on the shutters.",
+"a": false,
+"why": "False: it painted local babies’ faces"
+},
+{
+"t": "mc",
+"q": "In 2011, what did a local council in London paint on shop shutters to stop antisocial behaviour?",
+"o": [
+"cute kittens",
+"babies’ faces",
+"barking dogs"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which everyday nudge is mentioned at the start?",
+"o": [
+"a text reminding you about a doctor’s appointment",
+"a parking fine",
+"a newspaper advert"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "When was the book that started nudge theory published?",
+"o": [
+"1998",
+"2008",
+"2018"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How might a supermarket nudge shoppers to eat better?",
+"o": [
+"by raising the price of fruit",
+"by putting healthy snacks near the checkout and chocolate on a high shelf",
+"by closing earlier"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What is a “dark nudge”, or “sludge”?",
+"o": [
+"a nudge that helps the company more than the customer",
+"a nudge used only at night",
+"a nudge that does not work"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "How did the advertising executive describe one dark nudge?",
+"o": [
+"hiding the price",
+"making the profitable option bright and the other dull",
+"sending emails every hour"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What happened to antisocial behaviour after the paintings?",
+"o": [
+"It rose slightly.",
+"It stayed the same.",
+"It fell by 18% in a year."
+],
+"a": 2
+}
+]
+},
+{
+"id": "3.2g",
+"type": "grammar",
+"title": "3.2 Grammar: Concession and contrast",
+"rule": "<p><b>even though · much as · adjective + as:</b> Much as I like reminders, I hate being pushed., Strange as it seems, a painting reduced crime. — <i>clause of concession</i></p><p><b>however + adjective · albeit:</b> However clever you are, you still respond to nudges., The scheme worked, albeit slowly. — <i>however + adj + clause · albeit + adj/adv</i></p><p><b>whereas · despite:</b> One option was bright, whereas the other looked dull., Despite its good aims, nudging can feel paternalistic. — <i>contrast · despite + noun / -ing</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "___ though the price was the same, the second offer felt better.",
+"a": [
+"Even"
+]
+},
+{
+"t": "gap",
+"q": "Strange ___ it seems, a picture of a baby reduced vandalism.",
+"a": [
+"as"
+]
+},
+{
+"t": "gap",
+"q": "___ as I try, I can’t resist a bargain.",
+"a": [
+"Much"
+]
+},
+{
+"t": "gap",
+"q": "The first shop uses bright colours, ___ the second keeps everything plain.",
+"a": [
+"whereas"
+]
+},
+{
+"t": "gap",
+"q": "___ clever you are, you still respond to nudges.",
+"a": [
+"However"
+]
+},
+{
+"t": "gap",
+"q": "The campaign worked, ___ only in one part of the city.",
+"a": [
+"albeit"
+]
+},
+{
+"t": "gap",
+"q": "___ its good intentions, nudging can feel paternalistic.",
+"a": [
+"Despite"
+]
+},
+{
+"t": "gap",
+"q": "I’ll accept the reminder, ___ I would rather decide for myself.",
+"a": [
+"although"
+]
+}
+]
+},
+{
+"id": "3.3v",
+"type": "vocab",
+"title": "3.3 Key words",
+"words": [
+{
+"w": "fraud",
+"p": "noun",
+"d": "the crime of deceiving people to get their money",
+"e": "He was sent to prison for insurance fraud.",
+"ru": "мошенничество"
+},
+{
+"w": "recruit",
+"p": "verb",
+"d": "to persuade someone to join an organisation",
+"e": "The club hopes to recruit fifty new members.",
+"ru": "вербовать, набирать"
+},
+{
+"w": "exponentially",
+"p": "adverb",
+"d": "at a rate that becomes faster and faster",
+"e": "The number of users grew exponentially.",
+"ru": "экспоненциально"
+},
+{
+"w": "legitimate",
+"p": "adjective",
+"d": "legal and honest",
+"e": "Is this a legitimate business?",
+"ru": "законный"
+},
+{
+"w": "disguise",
+"p": "verb",
+"d": "to hide what something really is",
+"e": "The fee was disguised as a “starter kit”.",
+"ru": "маскировать"
+},
+{
+"w": "tightly knit",
+"p": "adjective",
+"d": "with strong, close relationships between the members",
+"e": "In a tightly knit village, news travels fast.",
+"ru": "сплочённый"
+},
+{
+"w": "entice",
+"p": "verb",
+"d": "to attract someone by offering something pleasant",
+"e": "Customers were enticed by free gifts.",
+"ru": "заманивать"
+},
+{
+"w": "red flag",
+"p": "noun",
+"d": "a sign that something is wrong",
+"e": "Being asked to pay first is a red flag.",
+"ru": "тревожный сигнал"
+}
+]
+},
+{
+"id": "3.3w",
+"type": "video",
+"title": "3.3 Video: How to spot a pyramid scheme",
+"yt": "SBGfHk91Vrk",
+"intro": "TED-Ed · Stacie Bosley · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ex": [
+{
+"t": "tf",
+"q": "In a pyramid scheme, most members earn at least a little.",
+"a": false,
+"why": "Myth: the vast majority earn less than they paid in"
+},
+{
+"t": "tf",
+"q": "A pyramid scheme and a Ponzi scheme are the same thing.",
+"a": false,
+"why": "Myth: in a Ponzi scheme members think they have made a real investment"
+},
+{
+"t": "tf",
+"q": "Pyramid schemes often spread through groups where people already trust each other.",
+"a": true,
+"why": "Fact: for example religious and immigrant communities"
+},
+{
+"t": "tf",
+"q": "Victims usually report the scheme quickly.",
+"a": false,
+"why": "Myth: many are embarrassed and blame themselves"
+},
+{
+"t": "mc",
+"q": "Which sentence best summarises the video?",
+"o": [
+"Pyramid schemes only fool careless people.",
+"Pyramid schemes reward recruitment, cannot work for most members and can be recognised by warning signs.",
+"All companies that sell through networks of members are illegal."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What did the company offer in 2004?",
+"o": [
+"a free holiday",
+"a full-time income for part-time work",
+"cheap medicine"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What did new members have to do to start?",
+"o": [
+"buy a kit and recruit two more members",
+"pass an exam",
+"sell ten kits"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "How much was the company making by 2013?",
+"o": [
+"$2 million",
+"$20 million",
+"$200 million"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "How do members of a pyramid scheme mainly make money?",
+"o": [
+"by selling products to customers",
+"by recruiting more people",
+"by investing in shares"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How are legitimate multi-level marketing companies different?",
+"o": [
+"They pay members mainly for selling a product.",
+"They never recruit.",
+"They are always small."
+],
+"a": 0
+}
+]
+},
+{
+"id": "3.3g",
+"type": "grammar",
+"title": "3.3 Grammar: Formal noun phrases",
+"rule": "<p><b>verb → noun:</b> grow → growth · recruit → recruitment, The company grew rapidly. → The company’s rapid growth… — <i>adverb becomes adjective</i></p><p><b>the + noun + of:</b> the collapse of the scheme, the promise of a full-time income — <i>noun + of + noun</i></p><p><b>despite / owing to + noun:</b> Despite the warnings, many people joined., Owing to time pressure, few people checked. — <i>preposition + noun phrase</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "The company’s rapid ___ surprised investigators. (grow)",
+"a": [
+"growth"
+]
+},
+{
+"t": "gap",
+"q": "Members are paid mainly for the ___ of new sellers. (recruit)",
+"a": [
+"recruitment"
+]
+},
+{
+"t": "gap",
+"q": "The ___ of a full-time income attracted thousands. (promise)",
+"a": [
+"promise"
+]
+},
+{
+"t": "gap",
+"q": "The ___ of the scheme cost many people their savings. (collapse)",
+"a": [
+"collapse"
+]
+},
+{
+"t": "gap",
+"q": "___ the warnings, many people joined.",
+"a": [
+"Despite"
+]
+},
+{
+"t": "gap",
+"q": "___ to time pressure, few people checked the company.",
+"a": [
+"Owing"
+]
+},
+{
+"t": "gap",
+"q": "The scheme’s ___ depends on a constant supply of new money. (survive)",
+"a": [
+"survival"
+]
+},
+{
+"t": "gap",
+"q": "There was little ___ of the product itself. (discuss)",
+"a": [
+"discussion"
+]
+}
+]
+},
+{
+"id": "s",
+"type": "speaking",
+"title": "Speaking: photos, discussion and opinions",
+"ex": []
+},
+{
+"id": "c",
+"type": "check",
+"title": "Unit check",
+"ex": [
+{
+"t": "mc",
+"q": "Which word or phrase means: “a sudden wish to do something without thinking”?",
+"o": [
+"impulse",
+"profitable",
+"nudge"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “the level at which something starts to happen”?",
+"o": [
+"fraud",
+"threshold",
+"recruit"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “without being aware of it”?",
+"o": [
+"subconsciously",
+"exponentially",
+"antisocial behaviour"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “easily harmed or influenced”?",
+"o": [
+"vulnerable",
+"nudge",
+"recruit"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a subtle way of influencing someone’s behaviour”?",
+"o": [
+"tightly knit",
+"nudge",
+"antisocial behaviour"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “making money”?",
+"o": [
+"profitable",
+"impulse",
+"fraud"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “making decisions for people instead of letting them decide”?",
+"o": [
+"nudge",
+"infantilise",
+"paternalistic"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “the ability to make your own decisions”?",
+"o": [
+"tightly knit",
+"autonomy",
+"paternalistic"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “the crime of deceiving people to get their money”?",
+"o": [
+"infantilise",
+"paternalistic",
+"fraud"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “at a rate that becomes faster and faster”?",
+"o": [
+"exponentially",
+"autonomy",
+"in your best interests"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to hide what something really is”?",
+"o": [
+"default",
+"scarcity",
+"disguise"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to attract someone by offering something pleasant”?",
+"o": [
+"entice",
+"vulnerable",
+"paternalistic"
+],
+"a": 0
+}
+]
+}
+]
 }
 ]
 });

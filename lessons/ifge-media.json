@@ -267,120 +267,91 @@
 ]
 },
 "ifge-c1-3-1": {
-"video": {
-"yt": "a_4eFB8pPwI",
-"slides": [
-9,
-10
-],
-"title": "5 sneaky ways stores get you to spend more"
-},
 "article": {
 "url": "https://www.theguardian.com/money/2020/dec/05/retailers-spend-more-online-stores",
 "slides": [
-17
+7,
+8,
+9
 ],
-"title": "The tactics retailers use to make us spend more"
-},
-"podcast": {
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260611",
-"slides": [
-21
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/260611_6_minute_english_how_advertisers_make_us_spend_money_download.mp3",
-"title": "How advertisers make us spend money"
+"title": "The tactics retailers use to make us spend more – and how they harm the vulnerable"
 },
 "words": [
 [
-"rational",
-"based on reason, not on emotion"
+"impulse",
+"a sudden wish to do something without thinking"
 ],
 [
-"savvy",
-"knowing a lot about something and hard to fool"
+"friction",
+"anything that slows down or stops you doing something"
 ],
 [
-"heuristic",
-"a mental shortcut for making quick decisions"
-],
-[
-"baseline",
-"a starting point used for comparison"
-],
-[
-"inflated",
-"made higher than it should be"
+"threshold",
+"the level at which something starts to happen"
 ],
 [
 "scarcity",
 "the state of being in short supply"
 ],
 [
-"looming",
-"coming soon and seeming threatening"
+"subconsciously",
+"without being aware of it"
 ],
 [
-"to exploit",
+"default",
+"what happens automatically unless you change it"
+],
+[
+"vulnerable",
+"easily harmed or influenced"
+],
+[
+"exploit",
 "to use something unfairly for your own advantage"
 ]
 ]
 },
 "ifge-c1-3-2": {
-"video": {
-"yt": "V2EMuoM5IX4",
-"slides": [
-9,
-10
-],
-"title": "The psychology behind irrational decisions"
-},
-"article": {
-"url": "https://www.theguardian.com/world/2017/oct/09/what-is-behavioural-economics-richard-thaler-nobel-prize",
-"slides": [
-17
-],
-"title": "What is behavioural economics?"
-},
 "podcast": {
 "page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2024/ep-240411",
 "slides": [
-21
+7
 ],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/240411_6_minute_english_nudges_the_secrets_of_persuasion_download.mp3",
-"title": "Nudges: The secrets of persuasion"
+"title": "Nudges: The secrets of persuasion",
+"series": "6 Minute English"
 },
 "words": [
 [
-"loss aversion",
-"the tendency to fear losing more than we enjoy winning"
+"nudge",
+"a subtle way of influencing someone’s behaviour"
 ],
 [
-"odds",
-"the chances that something will happen"
+"subtle",
+"not obvious, and so hard to notice"
 ],
 [
-"cognitive bias",
-"a regular error in thinking that affects our judgement"
+"profitable",
+"making money"
 ],
 [
-"fallacy",
-"a false idea or a mistake in reasoning"
+"in your best interests",
+"the most helpful thing for you"
 ],
 [
-"intuition",
-"the ability to know something without careful thought"
+"paternalistic",
+"making decisions for people instead of letting them decide"
 ],
 [
-"notoriously",
-"in a way that is well known for being bad"
+"infantilise",
+"to treat an adult like a child"
 ],
 [
-"irrelevant",
-"not connected with the matter in question"
+"autonomy",
+"the ability to make your own decisions"
 ],
 [
-"to weigh",
-"to consider two things carefully against each other"
+"antisocial behaviour",
+"actions that harm or upset other people in a community"
 ]
 ]
 },
@@ -388,25 +359,10 @@
 "video": {
 "yt": "SBGfHk91Vrk",
 "slides": [
-9,
-10
+7
 ],
-"title": "How to spot a pyramid scheme"
-},
-"article": {
-"url": "https://www.theguardian.com/money/2025/aug/24/the-closing-down-sale-scam-bargains-fake-ads-facebook-instagram-deals",
-"slides": [
-17
-],
-"title": "The ‘closing down sale’ scam: when bargains are too good to be true"
-},
-"podcast": {
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2024/ep-240118",
-"slides": [
-21
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/240118_6_minute_english_the_psychology_of_greed_download.mp3",
-"title": "The psychology of greed"
+"title": "How to spot a pyramid scheme",
+"src": "TED-Ed · YouTube"
 },
 "words": [
 [
@@ -414,7 +370,7 @@
 "the crime of deceiving people to get their money"
 ],
 [
-"to recruit",
+"recruit",
 "to persuade someone to join an organisation"
 ],
 [
@@ -426,7 +382,7 @@
 "legal and honest"
 ],
 [
-"to disguise",
+"disguise",
 "to hide what something really is"
 ],
 [
@@ -434,12 +390,12 @@
 "with strong, close relationships between the members"
 ],
 [
-"to entice",
+"entice",
 "to attract someone by offering something pleasant"
 ],
 [
-"tenacious",
-"refusing to give up"
+"red flag",
+"a sign that something is wrong"
 ]
 ]
 },
