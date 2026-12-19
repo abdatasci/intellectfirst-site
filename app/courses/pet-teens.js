@@ -5521,10 +5521,19 @@ IFX.course({
 "talk": [
 "Which groups are in your network? How did you meet them?",
 "Is there anyone who connects two of your groups?",
+"Part 2 · Imagine a photo of a big group of young people sitting in a circle on the grass in a park. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 2 · Imagine a photo of a group of smiling friends waving at a phone camera in a park in autumn. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 3 · Where is the best place to make new friends? Talk about: a sports team, a drama club, an online game, a summer camp, a volunteer group, a language course.",
 "Who do you get on with best in your family?",
 "Do you think the oldest child is bossy? Why?",
+"Part 2 · Imagine a photo of two sisters singing into a hairdryer and a microphone in their living room. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 2 · Imagine a photo of two young cousins laughing and playing on the grass in a garden. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 3 · How can the sisters get on better? Talk about: a timetable for the room, their own shelves, a family meeting, a hobby they do together, headphones for music, a weekly “sister day out”.",
 "Who do you look up to? Why?",
-"Where do you and your friends usually hang out?"
+"Where do you and your friends usually hang out?",
+"Part 2 · Imagine a photo of a group of five young friends walking and laughing along a city street. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 2 · Imagine a photo of two girls sitting close together on a low wall in a garden, talking and laughing. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 3 · What should we do in Friendship Week? Talk about: a “thank a friend” card wall, a mixed-class lunch, a talk about being kind online, a team challenge day, a class friendship playlist, buddies for younger students."
 ],
 "lessons": [
 {
