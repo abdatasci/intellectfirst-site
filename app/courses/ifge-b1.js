@@ -2470,6 +2470,826 @@ IFX.course({
 ]
 }
 ]
+},
+{
+"id": "u4",
+"title": "Plans and dreams",
+"topic": "Lessons 4.1–4.3",
+"talk": [
+"Photo talk · Imagine a photo of the dark outline of a man with a suitcase at a big airport window, with a plane in the sky. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a paper map in a car, with a long road and the sunrise ahead. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · What is the class going to do on the trip? Talk about: camping by a lake, a city tour with a guide, a cooking day at a farm, a hiking trip in the mountains, visiting a science museum, a beach and sports day.",
+"Is it a good idea to “aim high”, or should we be realistic?",
+"Would you send your CV to the best companies in the world? Why or why not?",
+"Photo talk · Imagine a photo of a cook cutting vegetables on a wooden board, with tomatoes and onions nearby. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of chefs adding the final details to plates of food under orange lamps. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · What will make our restaurant stand out? Talk about: a signature dish, cheap prices, a beautiful view, friendly staff, cooking classes for guests, a menu that changes every week.",
+"Discuss and decide · How can your friend start the project? Talk about: break it into small parts, put the phone in another room, write down why the task feels stressful, work with a friend, start with the easiest part, plan a reward for after.",
+"Photo talk · Imagine a photo of a young man with headphones looking at his phone in front of a laptop. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a hand ticking items on a to-do list in a notebook. Describe it for one minute: who, where, what is happening, how they feel.",
+"Is procrastination always bad? Can it ever help?",
+"Which tip from the video will you try first?"
+],
+"lessons": [
+{
+"id": "4.1v",
+"type": "vocab",
+"title": "4.1 Key words",
+"words": [
+{
+"w": "look forward to",
+"p": "phrase",
+"d": "to feel happy about something that is going to happen",
+"e": "I’m looking forward to the summer.",
+"ru": "с нетерпением ждать"
+},
+{
+"w": "anticipation",
+"p": "noun",
+"d": "a happy, excited feeling about something that will happen",
+"e": "The anticipation was almost better than the trip.",
+"ru": "предвкушение"
+},
+{
+"w": "survey",
+"p": "verb",
+"d": "to ask many people questions to find out what they think",
+"e": "The researchers surveyed 1,530 adults.",
+"ru": "опрашивать"
+},
+{
+"w": "boost",
+"p": "noun",
+"d": "something that makes something better or stronger",
+"e": "A good night’s sleep gives your mood a boost.",
+"ru": "подъём, толчок"
+},
+{
+"w": "wear off",
+"p": "phrasal verb",
+"d": "to slowly disappear",
+"e": "The happy feeling wore off after a week.",
+"ru": "проходить, ослабевать"
+},
+{
+"w": "routine",
+"p": "noun",
+"d": "the usual things you do every day",
+"e": "After the holiday I went back to my normal routine.",
+"ru": "распорядок"
+},
+{
+"w": "relaxing",
+"p": "adjective",
+"d": "making you feel calm and not worried",
+"e": "We had a very relaxing week by the lake.",
+"ru": "расслабляющий"
+},
+{
+"w": "break",
+"p": "noun",
+"d": "a short holiday or a rest from work",
+"e": "We’re taking a short break in the spring.",
+"ru": "небольшой отпуск, перерыв"
+}
+]
+},
+{
+"id": "4.1r",
+"type": "reading",
+"title": "4.1 Reading: Looking forward to it",
+"text": "Are you going away this summer? If you are, you are probably feeling happier already. That is what a team of researchers in the Netherlands found when they studied holidays and happiness.\n\nJeroen Nawijn, from Erasmus University Rotterdam and NHTV Breda University of Applied Sciences, surveyed 1,530 Dutch adults. During the study, 974 of them went on holiday. The researchers asked everyone how happy they felt, both before and after the trips.\n\nPeople who were planning a holiday were happier than people who were not going away. Nawijn thinks the reason is anticipation: looking forward to a trip makes us feel good.\n\nBut after the holiday, the picture changed. In general, there was no difference in happiness between the two groups. Only people who had a very relaxing holiday felt a little happier when they got home, and this was only in the first two weeks. After eight weeks, the effect had worn off completely. Nawijn says that most people go straight back to work and their normal routine, so the good feeling does not last.\n\nSo what should we do? Nawijn suggests taking two or more short breaks during the year, instead of one long holiday. That way, we can enjoy the anticipation more often. He also says that travel companies should offer holidays with less stress.\n\nWritten by IF Academy from “Happiness is ... looking forward to your vacation”, Springer (18 February 2010), about a study by Jeroen Nawijn and his team in the journal Applied Research in Quality of Life.",
+"ex": [
+{
+"t": "tf",
+"q": "People are happier in the weeks before a holiday.",
+"a": true,
+"why": "Fact"
+},
+{
+"t": "tf",
+"q": "Most people are much happier for months after a holiday.",
+"a": false,
+"why": "Myth: there was usually no difference"
+},
+{
+"t": "tf",
+"q": "A stressful holiday makes people happier when they get home.",
+"a": false,
+"why": "Myth: only a very relaxing one helped"
+},
+{
+"t": "tf",
+"q": "Several short breaks may be better than one long holiday.",
+"a": true,
+"why": "Fact"
+},
+{
+"t": "mc",
+"q": "How many people went on holiday during the study?",
+"o": [
+"1,530",
+"974",
+"200",
+"8"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Why were people happier before a holiday?",
+"o": [
+"They were looking forward to it.",
+"They had more money.",
+"They slept more.",
+"The weather was better."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which people felt happier after their holiday?",
+"o": [
+"everyone",
+"people who had a very relaxing holiday",
+"people who went abroad",
+"nobody"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "When had the good feeling disappeared?",
+"o": [
+"after two days",
+"after one week",
+"after eight weeks",
+"after a year"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What does Nawijn suggest?",
+"o": [
+"one long holiday a year",
+"no holidays at all",
+"two or more short breaks a year",
+"only holidays at home"
+],
+"a": 2
+}
+]
+},
+{
+"id": "4.1g",
+"type": "grammar",
+"title": "4.1 Grammar: Future plans: going to and the present continuous",
+"rule": "<p><b>be going to + verb:</b> I’m going to visit my aunt this summer., We aren’t going to stay in a hotel. — <i>a plan or decision made before now</i></p><p><b>present continuous:</b> We’re flying to Rome on Friday., She’s meeting the guide at 9 a.m. — <i>arrangement: tickets booked, time fixed</i></p><p><b>questions:</b> What are you going to do in the holidays?, Are you doing anything this weekend? — <i>be + subject + going to / -ing</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "I’m ___ to learn to swim this summer.",
+"a": [
+"going"
+]
+},
+{
+"t": "gap",
+"q": "We’re ___ for Spain at six tomorrow. (leave)",
+"a": [
+"leaving"
+]
+},
+{
+"t": "gap",
+"q": "___ you going to travel by train?",
+"a": [
+"Are"
+]
+},
+{
+"t": "gap",
+"q": "She isn’t going ___ stay at home this time.",
+"a": [
+"to"
+]
+},
+{
+"t": "gap",
+"q": "My parents ___ coming to visit on Sunday.",
+"a": [
+"are"
+]
+},
+{
+"t": "gap",
+"q": "What ___ you doing on Saturday evening?",
+"a": [
+"are"
+]
+},
+{
+"t": "gap",
+"q": "He’s ___ his friends at the airport at noon. (meet)",
+"a": [
+"meeting"
+]
+},
+{
+"t": "gap",
+"q": "They ___ going to book the tickets tonight.",
+"a": [
+"are"
+]
+}
+]
+},
+{
+"id": "4.2v",
+"type": "vocab",
+"title": "4.2 Key words",
+"words": [
+{
+"w": "CV",
+"p": "noun",
+"d": "a document about your education and work experience, used to apply for jobs",
+"e": "Send your CV to the manager.",
+"ru": "резюме"
+},
+{
+"w": "aim high",
+"p": "phrase",
+"d": "to be ambitious and have big goals",
+"e": "Aim high, and you might be surprised.",
+"ru": "ставить высокие цели"
+},
+{
+"w": "the worst they can do is say no",
+"p": "phrase",
+"d": "don’t be afraid to try; the worst result is that they refuse",
+"e": "Ask for the job. The worst they can do is say no.",
+"ru": "в худшем случае откажут"
+},
+{
+"w": "catapult",
+"p": "verb",
+"d": "to send someone suddenly forward to success",
+"e": "One video catapulted her to fame.",
+"ru": "стремительно выдвинуть"
+},
+{
+"w": "signature",
+"p": "adjective",
+"d": "strongly connected with one person or place",
+"e": "This soup is the chef’s signature dish.",
+"ru": "фирменный"
+},
+{
+"w": "stand out",
+"p": "phrasal verb",
+"d": "to be easy to notice because you are better or different",
+"e": "Her bright ideas made her stand out.",
+"ru": "выделяться"
+},
+{
+"w": "passion",
+"p": "noun",
+"d": "a very strong love for something",
+"e": "He has a passion for cooking.",
+"ru": "страсть, увлечение"
+},
+{
+"w": "dedication",
+"p": "noun",
+"d": "hard work and time that you give to something",
+"e": "Becoming a doctor needs years of dedication.",
+"ru": "преданность делу"
+}
+]
+},
+{
+"id": "4.2l",
+"type": "podcast",
+"title": "4.2 Podcast: Dreaming of being a chef",
+"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260219",
+"series": "6 Minute English",
+"intro": "BBC Learning English · 6 Minute English · Feb 2026 · 6 min. Listen once for the main idea, then again for the questions.",
+"ex": [
+{
+"t": "tf",
+"q": "Becca enjoys cooking for herself after a long day at work.",
+"a": false,
+"why": "False: she enjoys cooking for others"
+},
+{
+"t": "tf",
+"q": "Mosaic is now in northern France.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "Chantel was named Best Female Chef in the World in 2017.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "Neil answered the quiz correctly.",
+"a": false,
+"why": "False: he chose Enrico Bartolini"
+},
+{
+"t": "mc",
+"q": "Who has won the most Michelin stars ever?",
+"o": [
+"Italian chef Enrico Bartolini",
+"French chef Joël Robuchon",
+"British chef Gordon Ramsay"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How does Neil feel about cooking after a busy day?",
+"o": [
+"He finds it relaxing.",
+"He is too tired.",
+"He never cooks."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Where is chef Chantel Dartnall from?",
+"o": [
+"France",
+"South Africa",
+"Italy"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Where did she send her CV?",
+"o": [
+"to every three-star restaurant in the Michelin Guide",
+"to restaurants near her home",
+"to one hotel in Paris"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Where was her first job?",
+"o": [
+"in Pretoria",
+"in a three-star restaurant in London",
+"in a school kitchen"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How old was she when she opened her restaurant, Mosaic?",
+"o": [
+"21",
+"26",
+"36"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What is special about her cooking?",
+"o": [
+"It uses edible flowers and herbs.",
+"It is very spicy.",
+"It is only desserts."
+],
+"a": 0
+}
+]
+},
+{
+"id": "4.2g",
+"type": "grammar",
+"title": "4.2 Grammar: will and be going to",
+"rule": "<p><b>will / won’t:</b> I’ll help you with your CV. (offer), I think she’ll be famous one day. (opinion) — <i>decisions now · offers · promises · predictions with I think</i></p><p><b>be going to:</b> I’m going to apply for the job. (plan), Look at the smoke! It’s going to burn! (evidence) — <i>plans made before · predictions from what we can see</i></p><p><b>in conversation:</b> A: The phone’s ringing., B: I’ll get it! — <i>a quick decision → will</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "That bag looks heavy. I ___ carry it for you.",
+"a": [
+"will"
+]
+},
+{
+"t": "gap",
+"q": "I’ve decided. I’m going ___ study cooking in Paris.",
+"a": [
+"to"
+]
+},
+{
+"t": "gap",
+"q": "Look at those clouds! It’s ___ to rain.",
+"a": [
+"going"
+]
+},
+{
+"t": "gap",
+"q": "I promise I ___ be late again. (not)",
+"a": [
+"won’t"
+]
+},
+{
+"t": "gap",
+"q": "I ___ she’ll win the competition. She’s brilliant.",
+"a": [
+"think"
+]
+},
+{
+"t": "gap",
+"q": "We’re ___ to open a café next year. We’ve found the place.",
+"a": [
+"going"
+]
+},
+{
+"t": "gap",
+"q": "Don’t worry. I’ll ___ you tomorrow. (call)",
+"a": [
+"call"
+]
+},
+{
+"t": "gap",
+"q": "___ you help me with dinner, please?",
+"a": [
+"Will"
+]
+}
+]
+},
+{
+"id": "4.3v",
+"type": "vocab",
+"title": "4.3 Key words",
+"words": [
+{
+"w": "procrastinate",
+"p": "verb",
+"d": "to keep delaying a task that you should do",
+"e": "I always procrastinate when I have to write essays.",
+"ru": "откладывать на потом"
+},
+{
+"w": "put off",
+"p": "phrasal verb",
+"d": "to decide to do something later",
+"e": "Don’t put off your homework until Sunday night.",
+"ru": "откладывать"
+},
+{
+"w": "due",
+"p": "adjective",
+"d": "expected or needed at a certain time",
+"e": "The project is due on Friday.",
+"ru": "к сроку, «сдать до»"
+},
+{
+"w": "threat",
+"p": "noun",
+"d": "something that could cause danger or harm",
+"e": "The brain sees some tasks as a threat.",
+"ru": "угроза"
+},
+{
+"w": "avoid",
+"p": "verb",
+"d": "to stay away from something or not do it",
+"e": "He avoids difficult conversations.",
+"ru": "избегать"
+},
+{
+"w": "lazy",
+"p": "adjective",
+"d": "not wanting to work or make an effort",
+"e": "My cat is very lazy. It sleeps all day.",
+"ru": "ленивый"
+},
+{
+"w": "distraction",
+"p": "noun",
+"d": "something that takes your attention away",
+"e": "My phone is my biggest distraction.",
+"ru": "отвлекающий фактор"
+},
+{
+"w": "forgive",
+"p": "verb",
+"d": "to stop being angry with someone, or with yourself",
+"e": "Forgive yourself and try again tomorrow.",
+"ru": "прощать"
+}
+]
+},
+{
+"id": "4.3w",
+"type": "video",
+"title": "4.3 Video: Why you procrastinate even when it feels bad",
+"yt": "FWTNMzK9vG4",
+"intro": "TED-Ed · YouTube · 6 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ex": [
+{
+"t": "tf",
+"q": "People who procrastinate are just lazy.",
+"a": false,
+"why": "Myth: many care a lot about their work"
+},
+{
+"t": "tf",
+"q": "The brain can react to a difficult task like a danger.",
+"a": true,
+"why": "Fact"
+},
+{
+"t": "tf",
+"q": "Being very hard on yourself is the best way to stop.",
+"a": false,
+"why": "Myth: it can make the task feel worse"
+},
+{
+"t": "tf",
+"q": "Breaking a task into smaller parts can help.",
+"a": true,
+"why": "Fact"
+},
+{
+"t": "mc",
+"q": "Which sentence best summarises the video?",
+"o": [
+"Procrastination is our body trying to protect us, and kindness to ourselves helps us stop.",
+"Procrastination only happens to lazy people.",
+"Procrastination is always good for us."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What does the amygdala release?",
+"o": [
+"adrenaline",
+"sugar",
+"sleep"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which tasks are we most likely to avoid?",
+"o": [
+"tasks that make us feel worried or not good enough",
+"tasks we enjoy",
+"very short tasks"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What happened when students started studying?",
+"o": [
+"It felt less bad than they expected.",
+"It felt worse.",
+"They stopped after a minute."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Why does avoiding a task feel good for a short time?",
+"o": [
+"It lowers stress for a moment.",
+"It saves money.",
+"It makes us sleep."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What was the traditional advice?",
+"o": [
+"more discipline and strict time management",
+"more holidays",
+"more sleep"
+],
+"a": 0
+}
+]
+},
+{
+"id": "4.3g",
+"type": "grammar",
+"title": "4.3 Grammar: Future time clauses",
+"rule": "<p><b>when / as soon as:</b> I’ll start my essay when I get home., I’ll call you as soon as I finish. — <i>not: when I will get home</i></p><p><b>before / after:</b> I’ll turn off my phone before I start., After I write the plan, I’ll take a break. — <i>main clause: will / won’t / going to</i></p><p><b>until:</b> I won’t check messages until I finish this page., Wait here until the teacher comes. — <i>until = up to the time when</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "I’ll do my homework as soon as I ___ home. (get)",
+"a": [
+"get"
+]
+},
+{
+"t": "gap",
+"q": "She won’t go out ___ she finishes her project.",
+"a": [
+"until"
+]
+},
+{
+"t": "gap",
+"q": "When the report is ready, I ___ send it to you.",
+"a": [
+"will"
+]
+},
+{
+"t": "gap",
+"q": "Turn off the TV ___ you start studying.",
+"a": [
+"before"
+]
+},
+{
+"t": "gap",
+"q": "After he ___ the first part, he’ll take a short break. (write)",
+"a": [
+"writes"
+]
+},
+{
+"t": "gap",
+"q": "We’ll have dinner when Dad ___ back. (come)",
+"a": [
+"comes"
+]
+},
+{
+"t": "gap",
+"q": "I’ll tell you as ___ as I know the answer.",
+"a": [
+"soon"
+]
+},
+{
+"t": "gap",
+"q": "___ you finish, will you help me?",
+"a": [
+"When"
+]
+}
+]
+},
+{
+"id": "s",
+"type": "speaking",
+"title": "Speaking: photos, discussion and opinions",
+"ex": []
+},
+{
+"id": "c",
+"type": "check",
+"title": "Unit check",
+"ex": [
+{
+"t": "mc",
+"q": "Which word or phrase means: “to feel happy about something that is going to happen”?",
+"o": [
+"relaxing",
+"lazy",
+"look forward to"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to ask many people questions to find out what they think”?",
+"o": [
+"lazy",
+"survey",
+"distraction"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to slowly disappear”?",
+"o": [
+"procrastinate",
+"relaxing",
+"wear off"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “making you feel calm and not worried”?",
+"o": [
+"avoid",
+"routine",
+"relaxing"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a document about your education and work experience, used to apply for jobs”?",
+"o": [
+"distraction",
+"CV",
+"wear off"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “don’t be afraid to try; the worst result is that they refuse”?",
+"o": [
+"anticipation",
+"the worst they can do is say no",
+"relaxing"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “strongly connected with one person or place”?",
+"o": [
+"due",
+"signature",
+"anticipation"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a very strong love for something”?",
+"o": [
+"aim high",
+"stand out",
+"passion"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to keep delaying a task that you should do”?",
+"o": [
+"dedication",
+"threat",
+"procrastinate"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “expected or needed at a certain time”?",
+"o": [
+"the worst they can do is say no",
+"forgive",
+"due"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to stay away from something or not do it”?",
+"o": [
+"avoid",
+"dedication",
+"anticipation"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “something that takes your attention away”?",
+"o": [
+"passion",
+"distraction",
+"due"
+],
+"a": 1
+}
+]
+}
+]
 }
 ]
 });

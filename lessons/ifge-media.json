@@ -6516,5 +6516,138 @@
 "a fixed set of actions you do in the same way each time"
 ]
 ]
+},
+"ifge-b1-4-1": {
+"article": {
+"url": "https://www.eurekalert.org/news-releases/588234",
+"slides": [
+7,
+8,
+9
+],
+"title": "Happiness is ... looking forward to your vacation"
+},
+"words": [
+[
+"look forward to",
+"to feel happy about something that is going to happen"
+],
+[
+"anticipation",
+"a happy, excited feeling about something that will happen"
+],
+[
+"survey",
+"to ask many people questions to find out what they think"
+],
+[
+"boost",
+"something that makes something better or stronger"
+],
+[
+"wear off",
+"to slowly disappear"
+],
+[
+"routine",
+"the usual things you do every day"
+],
+[
+"relaxing",
+"making you feel calm and not worried"
+],
+[
+"break",
+"a short holiday or a rest from work"
+]
+]
+},
+"ifge-b1-4-2": {
+"podcast": {
+"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260219",
+"slides": [
+7
+],
+"title": "Dreaming of being a chef",
+"series": "6 Minute English"
+},
+"words": [
+[
+"CV",
+"a document about your education and work experience, used to apply for jobs"
+],
+[
+"aim high",
+"to be ambitious and have big goals"
+],
+[
+"the worst they can do is say no",
+"don’t be afraid to try; the worst result is that they refuse"
+],
+[
+"catapult",
+"to send someone suddenly forward to success"
+],
+[
+"signature",
+"strongly connected with one person or place"
+],
+[
+"stand out",
+"to be easy to notice because you are better or different"
+],
+[
+"passion",
+"a very strong love for something"
+],
+[
+"dedication",
+"hard work and time that you give to something"
+]
+]
+},
+"ifge-b1-4-3": {
+"video": {
+"yt": "FWTNMzK9vG4",
+"slides": [
+7
+],
+"title": "Why you procrastinate even when it feels bad",
+"src": "TED-Ed · YouTube"
+},
+"words": [
+[
+"procrastinate",
+"to keep delaying a task that you should do"
+],
+[
+"put off",
+"to decide to do something later"
+],
+[
+"due",
+"expected or needed at a certain time"
+],
+[
+"threat",
+"something that could cause danger or harm"
+],
+[
+"avoid",
+"to stay away from something or not do it"
+],
+[
+"lazy",
+"not wanting to work or make an effort"
+],
+[
+"distraction",
+"something that takes your attention away"
+],
+[
+"forgive",
+"to stop being angry with someone, or with yourself"
+]
+]
 }
 }
