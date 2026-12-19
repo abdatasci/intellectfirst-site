@@ -6629,6 +6629,2466 @@ IFX.course({
 ]
 }
 ]
+},
+{
+"id": "u9",
+"title": "Made and found",
+"topic": "Lessons 9.1–9.3",
+"talk": [
+"Photo talk · Imagine a photo of visitors in a huge museum hall with a high glass roof and a skeleton hanging from the ceiling. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of an old open notebook with brown pages and handwriting, and a pen on top. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · What should go in the time capsule? Talk about: a class photo, a mobile phone, a letter from each student, a school timetable, a newspaper from today, a popular toy.",
+"What things do you usually have done for you, and what do you do yourself?",
+"Would you pay more for clothes with free repairs for life?",
+"Photo talk · Imagine a photo of a mechanic’s hand checking the brakes of a purple bike in a workshop. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of hands sewing a patch onto a light piece of cloth with a needle and thread. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · What should the repair café fix first? Talk about: bikes, clothes, phones, toys, headphones, small furniture.",
+"Discuss and decide · What should we sell at the food fair? Talk about: homemade chocolate, hot chocolate with spices, fruit with chocolate sauce, chocolate cookies, a chocolate-tasting game, a cocoa history quiz.",
+"Photo talk · Imagine a photo of yellow and green cacao pods growing on the branches of a tree. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a dark chocolate bar next to cocoa beans and broken cacao nibs. Describe it for one minute: who, where, what is happening, how they feel.",
+"Do you think about where your food comes from when you buy it?",
+"Should sweets and chocolate be more expensive? Why or why not?"
+],
+"lessons": [
+{
+"id": "9.1v",
+"type": "vocab",
+"title": "9.1 Key words",
+"words": [
+{
+"w": "decree",
+"p": "noun",
+"d": "an official order or decision",
+"e": "The king issued a decree about taxes.",
+"ru": "указ"
+},
+{
+"w": "script",
+"p": "noun",
+"d": "a system of writing",
+"e": "Japanese uses three different scripts.",
+"ru": "письменность"
+},
+{
+"w": "carve",
+"p": "verb",
+"d": "to cut words or shapes into wood or stone",
+"e": "Their names were carved into the tree.",
+"ru": "вырезать, высекать"
+},
+{
+"w": "scholar",
+"p": "noun",
+"d": "a person who studies a subject in great detail",
+"e": "Scholars have studied this book for centuries.",
+"ru": "учёный"
+},
+{
+"w": "decipher",
+"p": "verb",
+"d": "to find the meaning of writing that is difficult to read",
+"e": "Nobody could decipher the old letter.",
+"ru": "расшифровать"
+},
+{
+"w": "foundations",
+"p": "noun",
+"d": "the parts of a building below the ground",
+"e": "The workers were digging the foundations.",
+"ru": "фундамент"
+},
+{
+"w": "replica",
+"p": "noun",
+"d": "an exact copy of an object",
+"e": "The museum shows a replica of the crown.",
+"ru": "копия, реплика"
+},
+{
+"w": "display",
+"p": "noun",
+"d": "a show of objects for people to look at",
+"e": "The new display opens next week.",
+"ru": "экспозиция"
+}
+]
+},
+{
+"id": "9.1r",
+"type": "reading",
+"title": "9.1 Reading: The stone that could speak",
+"text": "In July 1799, soldiers in Napoleon’s army were digging the foundations of a fort near the town of Rashid, which Europeans called Rosetta, in the Nile Delta. In an old wall they found a large, dark stone covered in writing. Their officer, Pierre-François Bouchard, realised immediately that it was important.\n\nThe stone is a broken piece of a much larger slab. The text on it is a decree which was written by a council of priests in 196 BC, a year after King Ptolemy V was crowned at the age of thirteen. Copies of the decree were put up in temples all over Egypt, and the Rosetta Stone is one of those copies.\n\nWhat makes it special is that the same decree is carved in three different scripts: hieroglyphs, which were used by priests; Demotic, the everyday writing of Egypt; and Ancient Greek, the language of the government. Scholars in 1799 could already read Greek, so the stone gave them a key to the other two scripts.\n\nThe work took more than twenty years. In 1818, the English scientist Thomas Young showed that some of the hieroglyphs spelled the name of Ptolemy. Then, on 27 September 1822, the French scholar Jean-François Champollion announced in Paris that he had deciphered the system.\n\nAfter the French were defeated in 1801, the stone was taken by the British. It was presented to the British Museum by King George III in 1802, and it has been on display almost ever since. The only break came in 1917, when it was moved to a station on the Postal Tube Railway, 50 feet under the ground at Holborn, because the museum was worried about bombing. Today it is kept in Room 4, and a replica can be seen in Room 1.\n\nWritten by IF Academy from the British Museum blog “Everything you ever wanted to know about the Rosetta Stone”.",
+"ex": [
+{
+"t": "tf",
+"q": "The Rosetta Stone was found by archaeologists.",
+"a": false,
+"why": "Myth: by soldiers digging foundations"
+},
+{
+"t": "tf",
+"q": "The same text is written on it in three scripts.",
+"a": true,
+"why": "Fact"
+},
+{
+"t": "tf",
+"q": "It is a complete stone in perfect condition.",
+"a": false,
+"why": "Myth: it is a broken piece"
+},
+{
+"t": "tf",
+"q": "It was once hidden underground in London.",
+"a": true,
+"why": "Fact: in 1917"
+},
+{
+"t": "mc",
+"q": "What were the soldiers doing when they found the stone?",
+"o": [
+"looking for treasure",
+"digging the foundations of a fort",
+"visiting a temple",
+"building a road"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Who wrote the decree?",
+"o": [
+"King Ptolemy V",
+"Napoleon",
+"a council of priests",
+"Thomas Young"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Why was the Greek text so useful?",
+"o": [
+"It was the longest.",
+"Scholars could already read it.",
+"It was carved first.",
+"It was used by priests."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What did Thomas Young discover?",
+"o": [
+"how to read all hieroglyphs",
+"that some hieroglyphs spelled a king’s name",
+"where the stone came from",
+"a second stone"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Why was the stone moved in 1917?",
+"o": [
+"to clean it",
+"to show it in another city",
+"to protect it from bombing",
+"to make a replica"
+],
+"a": 2
+}
+]
+},
+{
+"id": "9.1g",
+"type": "grammar",
+"title": "9.1 Grammar: The passive: present and past simple",
+"rule": "<p><b>present simple passive:</b> The stone is kept in Room 4., Hieroglyphs are studied at many universities. — <i>am / is / are + past participle</i></p><p><b>past simple passive:</b> The stone was found in 1799., Copies were put up in temples. — <i>was / were + past participle</i></p><p><b>by + agent:</b> It was presented to the museum by King George III. — <i>use by only when the person is important</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "The Rosetta Stone ___ in 1799. (find)",
+"a": [
+"was found"
+]
+},
+{
+"t": "gap",
+"q": "Today, the stone ___ in Room 4. (keep)",
+"a": [
+"is kept"
+]
+},
+{
+"t": "gap",
+"q": "The decree ___ in three scripts. (write)",
+"a": [
+"was written"
+]
+},
+{
+"t": "gap",
+"q": "English ___ in many countries around the world. (speak)",
+"a": [
+"is spoken"
+]
+},
+{
+"t": "gap",
+"q": "These photos ___ by my grandfather in 1975. (take)",
+"a": [
+"were taken"
+]
+},
+{
+"t": "gap",
+"q": "Breakfast ___ from 7 to 10 every morning. (serve)",
+"a": [
+"is served"
+]
+},
+{
+"t": "gap",
+"q": "The windows ___ by the storm last night. (break)",
+"a": [
+"were broken"
+]
+},
+{
+"t": "gap",
+"q": "Millions of emails ___ every second. (send)",
+"a": [
+"are sent"
+]
+}
+]
+},
+{
+"id": "9.2v",
+"type": "vocab",
+"title": "9.2 Key words",
+"words": [
+{
+"w": "a given",
+"p": "noun",
+"d": "something that everyone accepts as true or certain",
+"e": "Good weather in summer isn’t a given here.",
+"ru": "само собой разумеющееся"
+},
+{
+"w": "no-brainer",
+"p": "noun",
+"d": "a very easy decision",
+"e": "Free lessons? That’s a no-brainer!",
+"ru": "очевидное решение"
+},
+{
+"w": "stuff",
+"p": "noun",
+"d": "things or possessions (informal)",
+"e": "There’s too much stuff in my room.",
+"ru": "вещи"
+},
+{
+"w": "peer effect",
+"p": "noun",
+"d": "the way your friends influence what you do",
+"e": "The peer effect made everyone start running.",
+"ru": "влияние сверстников"
+},
+{
+"w": "foster",
+"p": "verb",
+"d": "to help something develop",
+"e": "Good teachers foster a love of reading.",
+"ru": "способствовать развитию"
+},
+{
+"w": "mainstream",
+"p": "adjective",
+"d": "accepted as normal by most people",
+"e": "Electric cars are becoming mainstream.",
+"ru": "общепринятый"
+},
+{
+"w": "rip",
+"p": "verb",
+"d": "to tear something suddenly",
+"e": "I ripped my shirt on a nail.",
+"ru": "порвать"
+},
+{
+"w": "flat tyre",
+"p": "noun",
+"d": "a tyre with no air in it",
+"e": "I was late because I had a flat tyre.",
+"ru": "спущенная шина"
+}
+]
+},
+{
+"id": "9.2l",
+"type": "podcast",
+"title": "9.2 Podcast: Making old things last longer",
+"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2021/ep-210624",
+"series": "6 Minute English",
+"intro": "BBC Learning English · 6 Minute English · 24 Jun 2021 · 6 min. Listen once for the main idea, then again for the questions.",
+"ex": [
+{
+"t": "tf",
+"q": "Rafi Mohammad was a student at the University of Stockholm.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "Felix thought free repairs made the decision difficult.",
+"a": false,
+"why": "False: it was a no-brainer"
+},
+{
+"t": "tf",
+"q": "Sweden recycles well but still buys a lot of new things.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "Jessika Richter thinks repairing is becoming more and more popular.",
+"a": false,
+"why": "False: she says it is a dying activity"
+},
+{
+"t": "mc",
+"q": "What gave Rafi Mohammad the idea for Fixi?",
+"o": [
+"He wanted to impress his girlfriend.",
+"He was sick of the city’s car fumes.",
+"He was late for a lecture because of a flat tyre."
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What happened to Sam’s car?",
+"o": [
+"It was stolen.",
+"It wouldn’t start.",
+"It had a flat tyre."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How much rubbish does the world produce every year?",
+"o": [
+"over two million tonnes",
+"over two billion tonnes",
+"over twenty billion tonnes"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What does Fixi do?",
+"o": [
+"It sells new bikes.",
+"It collects broken bikes and returns them fixed.",
+"It teaches people to ride."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How many orders did Fixi get in its first six months?",
+"o": [
+"about 60",
+"more than 600",
+"about 6,000"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What do customers of the Swedish jeans company get?",
+"o": [
+"free repairs for life",
+"a second pair free",
+"cheaper jeans every year"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Where does Jessika Richter work?",
+"o": [
+"at a jeans factory",
+"at Lund University",
+"at a bike shop"
+],
+"a": 1
+}
+]
+},
+{
+"id": "9.2g",
+"type": "grammar",
+"title": "9.2 Grammar: have / get something done",
+"rule": "<p><b>have + object + past participle:</b> I had my bike repaired., She has her hair cut every month. — <i>a bit more formal</i></p><p><b>get + object + past participle:</b> I’m going to get my jeans fixed., We got the windows cleaned. — <i>more informal; common in speaking</i></p><p><b>compare:</b> I repaired my bike. (I did it.), I had my bike repaired. (Someone did it for me.) — <i>the person who does the job is not important</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "I can’t see well. I need to ___ . (my eyes / test)",
+"a": [
+"have my eyes tested"
+]
+},
+{
+"t": "gap",
+"q": "Last week we ___ . (our kitchen / paint)",
+"a": [
+"had our kitchen painted"
+]
+},
+{
+"t": "gap",
+"q": "Where do you usually ___ ? (your hair / cut)",
+"a": [
+"get your hair cut"
+]
+},
+{
+"t": "gap",
+"q": "My phone screen is broken, so I’m going to ___ . (it / repair)",
+"a": [
+"get it repaired"
+]
+},
+{
+"t": "gap",
+"q": "She ___ every year before winter. (her car / check)",
+"a": [
+"has her car checked"
+]
+},
+{
+"t": "gap",
+"q": "Did you ___ yesterday? (your photos / print)",
+"a": [
+"get your photos printed"
+]
+},
+{
+"t": "gap",
+"q": "We’re ___ next week; it’s too small. (a new kitchen / fit)",
+"a": [
+"having a new kitchen fitted"
+]
+},
+{
+"t": "gap",
+"q": "He ___ when he moved to the new flat. (the locks / change)",
+"a": [
+"had the locks changed"
+]
+}
+]
+},
+{
+"id": "9.3v",
+"type": "vocab",
+"title": "9.3 Key words",
+"words": [
+{
+"w": "bean",
+"p": "noun",
+"d": "a seed of certain plants that you can eat or use",
+"e": "Coffee beans are roasted before they are sold.",
+"ru": "боб, зерно"
+},
+{
+"w": "bitter",
+"p": "adjective",
+"d": "having a strong, sharp taste; not sweet",
+"e": "Black coffee is too bitter for me.",
+"ru": "горький"
+},
+{
+"w": "currency",
+"p": "noun",
+"d": "the money used in a country",
+"e": "The euro is the currency of many countries.",
+"ru": "валюта"
+},
+{
+"w": "ritual",
+"p": "noun",
+"d": "a ceremony that is always done in the same way",
+"e": "Lighting candles is part of the ritual.",
+"ru": "ритуал"
+},
+{
+"w": "sweeten",
+"p": "verb",
+"d": "to make something taste sweeter",
+"e": "You can sweeten tea with honey.",
+"ru": "подслащивать"
+},
+{
+"w": "press",
+"p": "noun",
+"d": "a machine that pushes hard on something to get liquid out",
+"e": "Olives are put in a press to make oil.",
+"ru": "пресс"
+},
+{
+"w": "plantation",
+"p": "noun",
+"d": "a large farm where one crop is grown",
+"e": "They work on a tea plantation.",
+"ru": "плантация"
+},
+{
+"w": "luxury",
+"p": "noun",
+"d": "something expensive that you enjoy but do not need",
+"e": "A holiday abroad is a luxury for many families.",
+"ru": "роскошь"
+}
+]
+},
+{
+"id": "9.3w",
+"type": "video",
+"title": "9.3 Video: The history of chocolate",
+"yt": "ibjUpk9Iagk",
+"intro": "TED-Ed · Deanna Pucciarelli · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ex": [
+{
+"t": "tf",
+"q": "People first ate chocolate as a sweet bar.",
+"a": false,
+"why": "Myth: it was a bitter drink"
+},
+{
+"t": "tf",
+"q": "Cacao beans were once used as money.",
+"a": true,
+"why": "Fact: by the Aztecs"
+},
+{
+"t": "tf",
+"q": "In Europe, chocolate was first used as a medicine.",
+"a": true,
+"why": "Fact"
+},
+{
+"t": "tf",
+"q": "Today most cocoa is grown in South America.",
+"a": false,
+"why": "Myth: about two fifths comes from West Africa"
+},
+{
+"t": "mc",
+"q": "What was mixed with cacao in early Mesoamerica?",
+"o": [
+"milk and sugar",
+"cornmeal and chili peppers",
+"honey and vanilla"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How did the Aztecs use cacao beans?",
+"o": [
+"as money",
+"as building material",
+"as medicine for children"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "When did Hernán Cortés see chocolate at Moctezuma’s court?",
+"o": [
+"in 1419",
+"in 1519",
+"in 1828"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What did Coenraad van Houten’s press do?",
+"o": [
+"It added milk.",
+"It separated cocoa butter from cocoa powder.",
+"It made chocolate bars cheaper to wrap."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What did Daniel Peter add to make milk chocolate?",
+"o": [
+"fresh cream",
+"powdered milk",
+"goat’s milk"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "By 2015, how much of the world’s cocoa came from West Africa?",
+"o": [
+"about a tenth",
+"about two fifths",
+"almost all of it"
+],
+"a": 1
+}
+]
+},
+{
+"id": "9.3g",
+"type": "grammar",
+"title": "9.3 Grammar: The passive with other tenses and modals",
+"rule": "<p><b>present continuous / present perfect:</b> New chocolate is being tested., Cacao has been grown here for centuries. — <i>is being + pp / has been + pp</i></p><p><b>future:</b> More cocoa will be needed in the future. — <i>will be + past participle</i></p><p><b>modal verbs:</b> Chocolate should be kept in a cool place., It can be made without milk. — <i>can / must / should + be + pp</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "Chocolate ___ in a cool, dry place. (should / keep)",
+"a": [
+"should be kept"
+]
+},
+{
+"t": "gap",
+"q": "A new factory ___ near the port at the moment. (build)",
+"a": [
+"is being built"
+]
+},
+{
+"t": "gap",
+"q": "Cacao ___ in Mexico for thousands of years. (grow)",
+"a": [
+"has been grown"
+]
+},
+{
+"t": "gap",
+"q": "The results ___ next Monday. (will / announce)",
+"a": [
+"will be announced"
+]
+},
+{
+"t": "gap",
+"q": "This cake ___ without sugar. (can / make)",
+"a": [
+"can be made"
+]
+},
+{
+"t": "gap",
+"q": "All phones ___ before the exam. (must / switch off)",
+"a": [
+"must be switched off"
+]
+},
+{
+"t": "gap",
+"q": "Your order ___ right now. (prepare)",
+"a": [
+"is being prepared"
+]
+},
+{
+"t": "gap",
+"q": "The road ___ yet. (not / repair)",
+"a": [
+"hasn’t been repaired"
+]
+}
+]
+},
+{
+"id": "s",
+"type": "speaking",
+"title": "Speaking: photos, discussion and opinions",
+"ex": []
+},
+{
+"id": "c",
+"type": "check",
+"title": "Unit check",
+"ex": [
+{
+"t": "mc",
+"q": "Which word or phrase means: “an official order or decision”?",
+"o": [
+"rip",
+"ritual",
+"decree"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to cut words or shapes into wood or stone”?",
+"o": [
+"carve",
+"rip",
+"a given"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to find the meaning of writing that is difficult to read”?",
+"o": [
+"peer effect",
+"decipher",
+"bitter"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “an exact copy of an object”?",
+"o": [
+"currency",
+"replica",
+"sweeten"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “something that everyone accepts as true or certain”?",
+"o": [
+"carve",
+"a given",
+"foster"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “things or possessions (informal)”?",
+"o": [
+"foundations",
+"stuff",
+"decipher"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to help something develop”?",
+"o": [
+"foster",
+"bitter",
+"sweeten"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to tear something suddenly”?",
+"o": [
+"stuff",
+"rip",
+"luxury"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a seed of certain plants that you can eat or use”?",
+"o": [
+"ritual",
+"bean",
+"decree"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “the money used in a country”?",
+"o": [
+"script",
+"luxury",
+"currency"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to make something taste sweeter”?",
+"o": [
+"plantation",
+"sweeten",
+"ritual"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a large farm where one crop is grown”?",
+"o": [
+"flat tyre",
+"a given",
+"plantation"
+],
+"a": 2
+}
+]
+}
+]
+},
+{
+"id": "u10",
+"title": "People who make a difference",
+"topic": "Lessons 10.1–10.3",
+"talk": [
+"Photo talk · Imagine a photo of a hand planting a small young tree in dark soil on the grass. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a river winding through a huge green forest, seen from the air. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · How can we make the school greener? Talk about: plant trees in the playground, a vegetable garden, plants in every classroom, a roof garden, a bird and insect garden, a tree for every new student.",
+"Which fact from the podcast was most interesting?",
+"Would you like to be a scientist who studies animals? Why?",
+"Photo talk · Imagine a photo of two zebras running across green grass near a lake. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a giant panda sitting on the ground eating bamboo. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · Which animal should our video be about? Talk about: zebras, penguins, pandas, bats, octopuses, bees.",
+"Discuss and decide · Who should the science centre be named after? Talk about: Marie Curie, Isaac Newton, Ada Lovelace, Albert Einstein, a local scientist, Charles Darwin.",
+"Photo talk · Imagine a photo of a busy laboratory bench with bottles, test tubes and scientific equipment. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a student with headphones working at a long table in a grand old library. Describe it for one minute: who, where, what is happening, how they feel.",
+"What do you think made Marie Curie so successful?",
+"Is it harder or easier to become a scientist today?"
+],
+"lessons": [
+{
+"id": "10.1v",
+"type": "vocab",
+"title": "10.1 Key words",
+"words": [
+{
+"w": "sapling",
+"p": "noun",
+"d": "a young tree",
+"e": "We planted ten saplings along the road.",
+"ru": "саженец"
+},
+{
+"w": "barren",
+"p": "adjective",
+"d": "(of land) too poor for plants to grow",
+"e": "The hills were barren and dry.",
+"ru": "бесплодный, голый"
+},
+{
+"w": "flood",
+"p": "noun",
+"d": "a lot of water covering land that is usually dry",
+"e": "The flood destroyed many homes.",
+"ru": "наводнение"
+},
+{
+"w": "soil",
+"p": "noun",
+"d": "the top layer of earth where plants grow",
+"e": "Tomatoes need rich soil.",
+"ru": "почва"
+},
+{
+"w": "wildlife",
+"p": "noun",
+"d": "animals and plants that live in natural conditions",
+"e": "The park is full of wildlife.",
+"ru": "дикая природа"
+},
+{
+"w": "island",
+"p": "noun",
+"d": "a piece of land with water all around it",
+"e": "They live on a small island.",
+"ru": "остров"
+},
+{
+"w": "crop",
+"p": "noun",
+"d": "a plant that farmers grow for food",
+"e": "Rice is the main crop here.",
+"ru": "урожай, сельхозкультура"
+},
+{
+"w": "dedication",
+"p": "noun",
+"d": "a lot of hard work and time given to something",
+"e": "Her dedication to her students is amazing.",
+"ru": "преданность делу"
+}
+]
+},
+{
+"id": "10.1r",
+"type": "reading",
+"title": "10.1 Reading: The boy who planted a forest",
+"text": "In 1979, terrible floods hit Assam, a region in the north-east of India. When the water went down, Jadav Payeng, a teenager who lived near the Brahmaputra River, found hundreds of dead snakes on a sandbank. There were no trees to give them shade. He decided to do something about it.\n\nThe village elders gave him a few bamboo plants, which he planted on a barren island a few kilometres out in the river. He came back the next day, and the day after that. For the next 34 years, he planted a few saplings every day. Teak and other valuable trees came much later.\n\nPayeng found clever ways to help his plants. Above each sapling, he built a small bamboo platform with clay pots that had holes in the bottom, so water dripped slowly onto the plant for a whole week. He also brought ants and earthworms to the island, which made the soil healthier.\n\nSlowly, the sandbank became a forest. Today it covers 550 hectares and is home to wild elephants, tigers, rhinos and deer. When elephants started eating the crops in nearby villages, he planted banana trees for them in the forest, and they stopped visiting the villages.\n\nPayeng never did this as a job. His family are dairy farmers with about 50 animals, and he still delivers milk every morning before he goes to work on his trees. In 2012, Jawaharlal Nehru University gave him the title “Forest Man of India”. He is now planting another 150 hectares next to the first forest.\n\nWritten by IF Academy from the Al Jazeera feature “India’s forest man” (23 January 2014).",
+"ex": [
+{
+"t": "tf",
+"q": "He started planting when he was an adult.",
+"a": false,
+"why": "Myth: he was a teenager"
+},
+{
+"t": "tf",
+"q": "The first plants he used were bamboo.",
+"a": true,
+"why": "Fact"
+},
+{
+"t": "tf",
+"q": "Wild elephants live in his forest today.",
+"a": true,
+"why": "Fact"
+},
+{
+"t": "tf",
+"q": "He did the work as his full-time job.",
+"a": false,
+"why": "Myth: his family are dairy farmers"
+},
+{
+"t": "mc",
+"q": "What did Payeng find after the floods?",
+"o": [
+"dead fish",
+"dead snakes",
+"a lost elephant",
+"broken boats"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Who gave him his first plants?",
+"o": [
+"the government",
+"a university",
+"the village elders",
+"his father"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "How did he water the saplings?",
+"o": [
+"with a hose",
+"with pots that dripped water",
+"by carrying river water twice a day",
+"he didn’t need to"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Why did he plant banana trees?",
+"o": [
+"to sell the fruit",
+"to feed the elephants",
+"to make shade for snakes",
+"to make the soil healthier"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How big is the forest today?",
+"o": [
+"150 hectares",
+"550 hectares",
+"1,979 hectares",
+"34 hectares"
+],
+"a": 1
+}
+]
+},
+{
+"id": "10.1g",
+"type": "grammar",
+"title": "10.1 Grammar: Defining relative clauses",
+"rule": "<p><b>who / that (people):</b> He was a teenager who lived near the river., She’s the teacher that helped me. — <i>who or that for people</i></p><p><b>which / that (things):</b> These are pots which have holes in them., It’s the forest that he planted. — <i>which or that for things and animals</i></p><p><b>where / whose:</b> This is the island where he planted the trees., He’s the man whose forest is famous. — <i>where for places; whose for possession</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "A farmer is a person ___ grows food.",
+"a": [
+"who"
+]
+},
+{
+"t": "gap",
+"q": "That’s the café ___ we first met.",
+"a": [
+"where"
+]
+},
+{
+"t": "gap",
+"q": "I’ve lost the book ___ you lent me.",
+"a": [
+"which"
+]
+},
+{
+"t": "gap",
+"q": "She’s the girl ___ brother plays in the team.",
+"a": [
+"whose"
+]
+},
+{
+"t": "gap",
+"q": "Do you know anyone ___ can speak Chinese?",
+"a": [
+"who"
+]
+},
+{
+"t": "gap",
+"q": "This is the town ___ my grandparents were born.",
+"a": [
+"where"
+]
+},
+{
+"t": "gap",
+"q": "A fridge is a machine ___ keeps food cold.",
+"a": [
+"which"
+]
+},
+{
+"t": "gap",
+"q": "I met a man ___ dog had won a prize.",
+"a": [
+"whose"
+]
+}
+]
+},
+{
+"id": "10.2v",
+"type": "vocab",
+"title": "10.2 Key words",
+"words": [
+{
+"w": "optical illusion",
+"p": "noun",
+"d": "a picture that tricks your eyes",
+"e": "The lines look curved, but it’s an optical illusion.",
+"ru": "оптическая иллюзия"
+},
+{
+"w": "a whole bunch of",
+"p": "phrase",
+"d": "a lot of (informal)",
+"e": "I’ve got a whole bunch of homework tonight.",
+"ru": "целая куча"
+},
+{
+"w": "put off",
+"p": "phrasal verb",
+"d": "to make someone not want to do something",
+"e": "The smell put me off the food.",
+"ru": "отталкивать"
+},
+{
+"w": "giveaway",
+"p": "noun",
+"d": "something that makes a secret easy to discover",
+"e": "Her smile was a giveaway.",
+"ru": "то, что выдаёт"
+},
+{
+"w": "click",
+"p": "verb",
+"d": "to suddenly understand something",
+"e": "It finally clicked when I saw the picture.",
+"ru": "дойти (о понимании)"
+},
+{
+"w": "black and white",
+"p": "idiom",
+"d": "easy to decide what is right or wrong",
+"e": "The problem isn’t black and white.",
+"ru": "однозначный"
+},
+{
+"w": "predator",
+"p": "noun",
+"d": "an animal that hunts and eats other animals",
+"e": "Lions are predators.",
+"ru": "хищник"
+},
+{
+"w": "camouflage",
+"p": "noun",
+"d": "colours that help an animal hide",
+"e": "The frog’s camouflage made it hard to see.",
+"ru": "маскировка"
+}
+]
+},
+{
+"id": "10.2l",
+"type": "podcast",
+"title": "10.2 Podcast: Why are some animals black and white?",
+"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260305",
+"series": "6 Minute English",
+"intro": "BBC Learning English · 6 Minute English · 5 Mar 2026 · 7 min. Listen once for the main idea, then again for the questions.",
+"ex": [
+{
+"t": "tf",
+"q": "Giant pandas are easy to hide in snowy, rocky mountain forests.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "Pandas stand out more on green grass, like in zoos.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "Skunks use their colours to hide.",
+"a": false,
+"why": "False: they warn others that they are dangerous"
+},
+{
+"t": "tf",
+"q": "Scientists agree that there is one reason why animals are black and white.",
+"a": false,
+"why": "False: there is a mix of reasons"
+},
+{
+"t": "mc",
+"q": "Which scientific word describes colours that warn predators that an animal is dangerous or tastes bad?",
+"o": [
+"camouflage",
+"mimicry",
+"aposematism"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which animals are named at the start of the podcast?",
+"o": [
+"zebras, giant pandas and magpies",
+"cows, cats and dogs",
+"orcas, skunks and frogs"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What might zebras’ stripes protect them from?",
+"o": [
+"the sun",
+"bites from flies",
+"lions"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How did Dr Martin How test his idea?",
+"o": [
+"He painted zebras.",
+"He covered horses in stripes.",
+"He watched zebras at night."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What did he find?",
+"o": [
+"Only zebra stripes stopped flies.",
+"Almost every black-and-white pattern stopped flies.",
+"No patterns stopped flies."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How many panda photos did Professor Tim Caro look at?",
+"o": [
+"5",
+"15",
+"50"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What does Hannah Rowland study?",
+"o": [
+"pandas",
+"penguins",
+"skunks"
+],
+"a": 1
+}
+]
+},
+{
+"id": "10.2g",
+"type": "grammar",
+"title": "10.2 Grammar: Non-defining relative clauses",
+"rule": "<p><b>who (people):</b> Dr Martin How, who is a zoologist, tested the idea on horses. — <i>commas before and after</i></p><p><b>which (things and animals):</b> Pandas, which live in China, are hard to see in the snow. — <i>never that</i></p><p><b>where / whose:</b> Kenya, where I saw my first zebra, is beautiful., Becca, whose favourite animal is the panda, asked the question. — <i>extra information only</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "My aunt ___ lives in Canada is visiting us.",
+"a": [
+"who"
+]
+},
+{
+"t": "gap",
+"q": "Zebras ___ are related to horses live in Africa.",
+"a": [
+"which"
+]
+},
+{
+"t": "gap",
+"q": "Paris ___ my sister studies is very expensive.",
+"a": [
+"where"
+]
+},
+{
+"t": "gap",
+"q": "Mr Brown ___ son is in my class is a doctor.",
+"a": [
+"whose"
+]
+},
+{
+"t": "gap",
+"q": "The film ___ lasted three hours was boring.",
+"a": [
+"which"
+]
+},
+{
+"t": "gap",
+"q": "Our teacher ___ is from Ireland speaks four languages.",
+"a": [
+"who"
+]
+},
+{
+"t": "gap",
+"q": "The museum ___ we went last summer has reopened.",
+"a": [
+"where"
+]
+},
+{
+"t": "gap",
+"q": "Emma ___ bike was stolen walked home.",
+"a": [
+"whose"
+]
+}
+]
+},
+{
+"id": "10.3v",
+"type": "vocab",
+"title": "10.3 Key words",
+"words": [
+{
+"w": "element",
+"p": "noun",
+"d": "a simple chemical substance, like gold or oxygen",
+"e": "Water is made of two elements.",
+"ru": "химический элемент"
+},
+{
+"w": "radiation",
+"p": "noun",
+"d": "energy that comes from some substances and can be dangerous",
+"e": "Doctors use radiation to take X-rays.",
+"ru": "радиация, излучение"
+},
+{
+"w": "atom",
+"p": "noun",
+"d": "the smallest part of an element",
+"e": "Everything is made of atoms.",
+"ru": "атом"
+},
+{
+"w": "degree",
+"p": "noun",
+"d": "a qualification you get after studying at university",
+"e": "She has a degree in physics.",
+"ru": "диплом, степень"
+},
+{
+"w": "laboratory",
+"p": "noun",
+"d": "a room where scientists do experiments",
+"e": "They tested the water in the laboratory.",
+"ru": "лаборатория"
+},
+{
+"w": "discovery",
+"p": "noun",
+"d": "finding something for the first time",
+"e": "Penicillin was an important discovery.",
+"ru": "открытие"
+},
+{
+"w": "professor",
+"p": "noun",
+"d": "a senior teacher at a university",
+"e": "The professor gave a lecture on history.",
+"ru": "профессор"
+},
+{
+"w": "award",
+"p": "verb",
+"d": "to officially give someone a prize",
+"e": "She was awarded a medal for her work.",
+"ru": "присуждать"
+}
+]
+},
+{
+"id": "10.3w",
+"type": "video",
+"title": "10.3 Video: The genius of Marie Curie",
+"yt": "w6JFRi0Qm_s",
+"intro": "TED-Ed · Shohini Ghose · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ex": [
+{
+"t": "tf",
+"q": "Marie Curie was born in France.",
+"a": false,
+"why": "Myth: she grew up in Warsaw"
+},
+{
+"t": "tf",
+"q": "She discovered two new elements.",
+"a": true,
+"why": "Fact: polonium and radium"
+},
+{
+"t": "tf",
+"q": "She was the first woman to win a Nobel Prize.",
+"a": true,
+"why": "Fact: in 1903"
+},
+{
+"t": "tf",
+"q": "Her papers are still safe to touch without protection.",
+"a": false,
+"why": "Myth: you need protective gear"
+},
+{
+"t": "mc",
+"q": "Why did Marie study at the “Floating University”?",
+"o": [
+"It was on a boat.",
+"Women could not go to university in Warsaw.",
+"It was free."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What did she study at the Sorbonne in Paris?",
+"o": [
+"physics and mathematics",
+"medicine and biology",
+"history and languages"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Who discovered that uranium gave off strange radiation in 1896?",
+"o": [
+"Pierre Curie",
+"Henri Becquerel",
+"Marie Curie"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Why did she call one new element polonium?",
+"o": [
+"after her home country, Poland",
+"after a Greek word",
+"after her daughter"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "In which subject did she win her second Nobel Prize, in 1911?",
+"o": [
+"physics",
+"chemistry",
+"medicine"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What did she do during the First World War?",
+"o": [
+"She opened mobile X-ray units.",
+"She taught in Poland.",
+"She stopped working."
+],
+"a": 0
+}
+]
+},
+{
+"id": "10.3g",
+"type": "grammar",
+"title": "10.3 Grammar: Leaving out who, which and that",
+"rule": "<p><b>object: you can leave it out:</b> The prize (that) she won was the Nobel Prize., The man (who) she married was a scientist. — <i>a new subject follows: she, he, we…</i></p><p><b>subject: you must keep it:</b> She was the woman who won two Nobel Prizes., It’s an element which gives off radiation. — <i>a verb follows straight away</i></p><p><b>whose / where:</b> the city where she studied, the scientist whose work inspired her — <i>never leave out whose or where</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "The book ___ I’m reading is about space.",
+"a": [
+"–"
+]
+},
+{
+"t": "gap",
+"q": "Marie was a scientist ___ changed the world.",
+"a": [
+"who"
+]
+},
+{
+"t": "gap",
+"q": "Is this the phone ___ you bought yesterday?",
+"a": [
+"–"
+]
+},
+{
+"t": "gap",
+"q": "I know a girl ___ speaks five languages.",
+"a": [
+"who"
+]
+},
+{
+"t": "gap",
+"q": "The film ___ we saw last night was brilliant.",
+"a": [
+"–"
+]
+},
+{
+"t": "gap",
+"q": "It’s a machine ___ makes ice cream.",
+"a": [
+"which"
+]
+},
+{
+"t": "gap",
+"q": "The people ___ I met on holiday were very kind.",
+"a": [
+"–"
+]
+},
+{
+"t": "gap",
+"q": "We need a bus ___ goes to the airport.",
+"a": [
+"that"
+]
+}
+]
+},
+{
+"id": "s",
+"type": "speaking",
+"title": "Speaking: photos, discussion and opinions",
+"ex": []
+},
+{
+"id": "c",
+"type": "check",
+"title": "Unit check",
+"ex": [
+{
+"t": "mc",
+"q": "Which word or phrase means: “a young tree”?",
+"o": [
+"put off",
+"discovery",
+"sapling"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a lot of water covering land that is usually dry”?",
+"o": [
+"flood",
+"dedication",
+"click"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “animals and plants that live in natural conditions”?",
+"o": [
+"degree",
+"wildlife",
+"put off"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a plant that farmers grow for food”?",
+"o": [
+"crop",
+"degree",
+"radiation"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a picture that tricks your eyes”?",
+"o": [
+"degree",
+"optical illusion",
+"award"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to make someone not want to do something”?",
+"o": [
+"put off",
+"optical illusion",
+"flood"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to suddenly understand something”?",
+"o": [
+"soil",
+"click",
+"professor"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “an animal that hunts and eats other animals”?",
+"o": [
+"island",
+"optical illusion",
+"predator"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a simple chemical substance, like gold or oxygen”?",
+"o": [
+"giveaway",
+"element",
+"crop"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “the smallest part of an element”?",
+"o": [
+"element",
+"atom",
+"laboratory"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a room where scientists do experiments”?",
+"o": [
+"professor",
+"wildlife",
+"laboratory"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a senior teacher at a university”?",
+"o": [
+"a whole bunch of",
+"element",
+"professor"
+],
+"a": 2
+}
+]
+}
+]
+},
+{
+"id": "u11",
+"title": "What they said",
+"topic": "Lessons 11.1–11.3",
+"talk": [
+"Photo talk · Imagine a photo of an older couple walking together along a green path in a park. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of an old printed photo of an older couple sitting on a bench in a garden. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · How can students feel more connected? Talk about: a buddy for every new student, a lunchtime club, phones off at break, a class trip every term, mixed-class projects, a “talk to someone new” day.",
+"Do you agree that politeness depends on the listener? Give an example.",
+"Is it rude to forget someone’s name? What do you do?",
+"Photo talk · Imagine a photo of two young men in shirts and ties shaking hands across a white desk. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a group of laughing friends taking a selfie together in a park. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · Which rules should our class choose? Talk about: say hello when you arrive, don’t interrupt, learn everyone’s name, no phones while someone speaks, say thank you for help, say sorry if you’re late.",
+"Discuss and decide · What should we do in Friendship Week? Talk about: a “talk to someone new” challenge, write a thank-you note to a friend, a class picnic, team games with other classes, a video call with a school abroad, a kindness wall.",
+"Photo talk · Imagine a photo of two friends walking up a grassy hill on a path. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a long path leading towards snowy mountains with two walkers far away. Describe it for one minute: who, where, what is happening, how they feel.",
+"Do you think the “liking gap” is true for you?",
+"Is it harder to make friends as you get older? Why?"
+],
+"lessons": [
+{
+"id": "11.1v",
+"type": "vocab",
+"title": "11.1 Key words",
+"words": [
+{
+"w": "participant",
+"p": "noun",
+"d": "a person who takes part in something, like a study",
+"e": "Each participant answered 20 questions.",
+"ru": "участник"
+},
+{
+"w": "relationship",
+"p": "noun",
+"d": "the way two or more people feel and behave towards each other",
+"e": "She has a good relationship with her brother.",
+"ru": "отношения"
+},
+{
+"w": "satisfied",
+"p": "adjective",
+"d": "pleased because you have what you wanted",
+"e": "Are you satisfied with your results?",
+"ru": "довольный"
+},
+{
+"w": "lonely",
+"p": "adjective",
+"d": "unhappy because you are alone",
+"e": "He felt lonely in the new city.",
+"ru": "одинокий"
+},
+{
+"w": "fame",
+"p": "noun",
+"d": "being known by many people",
+"e": "She found fame after her first film.",
+"ru": "слава"
+},
+{
+"w": "predict",
+"p": "verb",
+"d": "to say what will happen in the future",
+"e": "It’s hard to predict the weather here.",
+"ru": "предсказывать"
+},
+{
+"w": "memory",
+"p": "noun",
+"d": "the ability to remember things",
+"e": "My grandmother has an amazing memory.",
+"ru": "память"
+},
+{
+"w": "director",
+"p": "noun",
+"d": "the person in charge of a project or organisation",
+"e": "She is the director of the museum.",
+"ru": "руководитель"
+}
+]
+},
+{
+"id": "11.1r",
+"type": "reading",
+"title": "11.1 Reading: The secret of a good life",
+"text": "In 1938, scientists at Harvard University started a study of 268 second-year students. They wanted to find out what helps people live long, healthy and happy lives. Women weren’t part of the original study because the college only accepted men at the time.\n\nLater, a second group joined: 456 young men from poorer parts of Boston. For decades, the researchers collected medical records, sent questionnaires and carried out hundreds of interviews. Today, the study also includes the participants’ wives and more than 1,300 of their children.\n\nThe results surprised everyone. Robert Waldinger, the study’s fourth director, said that close relationships, more than money or fame, were what kept people happy. Relationships predicted long, happy lives better than social class, intelligence or even genes.\n\nWaldinger told reporters that the people who were most satisfied in their relationships at 50 were the healthiest at 80. He also said that loneliness was as dangerous as smoking. According to the study, good relationships don’t just protect our bodies; they protect our brains, too. People with strong support from others kept their memories better.\n\nGeorge Vaillant, who led the study for more than thirty years, summed it up simply. He said the key to healthy ageing was “relationships, relationships, relationships.” Waldinger added that looking after your relationships was a form of self-care, just like looking after your body.\n\nWritten by IF Academy from the Harvard Gazette article “Good genes are nice, but joy is better” (April 2017).",
+"ex": [
+{
+"t": "tf",
+"q": "The study began more than 80 years ago.",
+"a": true,
+"why": "Fact: in 1938"
+},
+{
+"t": "tf",
+"q": "Women were part of the study from the start.",
+"a": false,
+"why": "Myth: the college was all male"
+},
+{
+"t": "tf",
+"q": "Money was the best way to predict a long, happy life.",
+"a": false,
+"why": "Myth: relationships were"
+},
+{
+"t": "tf",
+"q": "Good relationships may protect our memory.",
+"a": true,
+"why": "Fact"
+},
+{
+"t": "mc",
+"q": "How many Harvard students were in the first group?",
+"o": [
+"138",
+"268",
+"456",
+"1,300"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Who joined the study later?",
+"o": [
+"women from Harvard",
+"young men from Boston",
+"children from London",
+"doctors"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What predicted a long, happy life best?",
+"o": [
+"money",
+"intelligence",
+"genes",
+"relationships"
+],
+"a": 3
+},
+{
+"t": "mc",
+"q": "What did Waldinger compare loneliness to?",
+"o": [
+"smoking",
+"a bad diet",
+"stress at work",
+"old age"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "How long did George Vaillant lead the study?",
+"o": [
+"less than ten years",
+"about twenty years",
+"more than thirty years",
+"eighty years"
+],
+"a": 2
+}
+]
+},
+{
+"id": "11.1g",
+"type": "grammar",
+"title": "11.1 Grammar: Reported statements",
+"rule": "<p><b>say (that):</b> “I am happy.” → She said (that) she was happy., “We’ve finished.” → They said they had finished. — <i>say + (that) + clause</i></p><p><b>tell + person:</b> “I will help.” → He told me he would help. — <i>tell always needs a person: told me, told us</i></p><p><b>tense changes:</b> am/is → was · present perfect → past perfect, will → would · can → could, today → that day · here → there — <i>one step back in time</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "“I’m tired.” → She said she ___ tired.",
+"a": [
+"was"
+]
+},
+{
+"t": "gap",
+"q": "“I can swim.” → He said he ___ swim.",
+"a": [
+"could"
+]
+},
+{
+"t": "gap",
+"q": "“We will call you.” → They said they ___ call us.",
+"a": [
+"would"
+]
+},
+{
+"t": "gap",
+"q": "“I’ve lost my keys.” → She told me she ___ lost her keys.",
+"a": [
+"had"
+]
+},
+{
+"t": "gap",
+"q": "“I like pizza.” → Tom said he ___ pizza.",
+"a": [
+"liked"
+]
+},
+{
+"t": "gap",
+"q": "“I’m meeting Anna.” → He said he was meeting Anna ___ day.",
+"a": [
+"that"
+]
+},
+{
+"t": "gap",
+"q": "“It’s cold here.” → She said it was cold ___.",
+"a": [
+"there"
+]
+},
+{
+"t": "gap",
+"q": "“I don’t know.” → He ___ us he didn’t know.",
+"a": [
+"told"
+]
+}
+]
+},
+{
+"id": "11.2v",
+"type": "vocab",
+"title": "11.2 Key words",
+"words": [
+{
+"w": "thingy",
+"p": "noun",
+"d": "a word you use when you can’t remember a name (informal)",
+"e": "Pass me the thingy for opening bottles.",
+"ru": "как его там"
+},
+{
+"w": "innit",
+"p": "slang",
+"d": "“isn’t it”, added to the end of a sentence",
+"e": "It’s cold today, innit?",
+"ru": "не так ли (сленг)"
+},
+{
+"w": "insulting",
+"p": "adjective",
+"d": "rude and likely to upset someone",
+"e": "His comment was really insulting.",
+"ru": "оскорбительный"
+},
+{
+"w": "well disposed to",
+"p": "phrase",
+"d": "liking or feeling friendly towards someone",
+"e": "The teacher was well disposed to the new student.",
+"ru": "расположенный к"
+},
+{
+"w": "make excuses for",
+"p": "phrase",
+"d": "to give reasons for someone’s bad behaviour",
+"e": "Stop making excuses for him!",
+"ru": "оправдывать"
+},
+{
+"w": "this and that",
+"p": "idiom",
+"d": "different things that are not important",
+"e": "We just talked about this and that.",
+"ru": "то да сё"
+},
+{
+"w": "reputation",
+"p": "noun",
+"d": "what people generally think about someone or something",
+"e": "The restaurant has a great reputation.",
+"ru": "репутация"
+},
+{
+"w": "perceive",
+"p": "verb",
+"d": "to understand or see something in a particular way",
+"e": "How do others perceive you?",
+"ru": "воспринимать"
+}
+]
+},
+{
+"id": "11.2l",
+"type": "podcast",
+"title": "11.2 Podcast: How important is politeness?",
+"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-250605",
+"series": "6 Minute English",
+"intro": "BBC Learning English · 6 Minute English · 5 Jun 2025 · 6 min. Listen once for the main idea, then again for the questions.",
+"ex": [
+{
+"t": "tf",
+"q": "Louise Mullany said politeness depends on how the listener understands the words.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "Her daughter was ten years old.",
+"a": false,
+"why": "False: she was two"
+},
+{
+"t": "tf",
+"q": "Her daughter ignored the cook at her nursery school.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "Louise was angry with her daughter and punished her.",
+"a": false,
+"why": "False: she made excuses for her"
+},
+{
+"t": "mc",
+"q": "Which British idiom reminds someone to be especially polite?",
+"o": [
+"mind your As and Bs",
+"mind your Ps and Qs",
+"mind your Xs and Ys"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What reputation does Britain have, according to the podcast?",
+"o": [
+"a polite place",
+"a noisy place",
+"an unfriendly place"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Who is Michael Rosen?",
+"o": [
+"a teacher",
+"a poet and children’s author",
+"a professor of English"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What did a boy in the street call him?",
+"o": [
+"“Mister”",
+"“thingy”",
+"“sir”"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How did Michael Rosen feel about it?",
+"o": [
+"insulted",
+"angry",
+"pleased"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What does Professor Louise Mullany study?",
+"o": [
+"the language of politeness",
+"children’s books",
+"British history"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which answer did Neil choose in the quiz?",
+"o": [
+"a",
+"b",
+"c"
+],
+"a": 2
+}
+]
+},
+{
+"id": "11.2g",
+"type": "grammar",
+"title": "11.2 Grammar: Reporting verbs",
+"rule": "<p><b>verb + that:</b> She explained that politeness depends on the listener., He admitted that he had forgotten. — <i>explain, admit, agree, promise + that</i></p><p><b>verb + to + infinitive:</b> He promised to call me., She agreed to help. — <i>promise, agree, refuse, offer + to do</i></p><p><b>verb + person + to / -ing:</b> She warned us not to be late., He suggested going to the park. — <i>warn/tell/ask sb to do · suggest + -ing</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "“I’ll be home by ten.” → She ___ to be home by ten.",
+"a": [
+"promised"
+]
+},
+{
+"t": "gap",
+"q": "“Yes, I broke the window.” → He ___ that he had broken the window.",
+"a": [
+"admitted"
+]
+},
+{
+"t": "gap",
+"q": "“Let’s take a taxi.” → Tom ___ taking a taxi.",
+"a": [
+"suggested"
+]
+},
+{
+"t": "gap",
+"q": "“Don’t touch the oven!” → Dad ___ me not to touch the oven.",
+"a": [
+"warned"
+]
+},
+{
+"t": "gap",
+"q": "“No, I won’t lend you my bike.” → My brother ___ to lend me his bike.",
+"a": [
+"refused"
+]
+},
+{
+"t": "gap",
+"q": "“The train is late because of snow.” → The guard ___ that the train was late because of snow.",
+"a": [
+"explained"
+]
+},
+{
+"t": "gap",
+"q": "“I’ll never be rude again.” → He ___ never to be rude again.",
+"a": [
+"promised"
+]
+},
+{
+"t": "gap",
+"q": "“Why don’t we eat outside?” → Anna ___ eating outside.",
+"a": [
+"suggested"
+]
+}
+]
+},
+{
+"id": "11.3v",
+"type": "vocab",
+"title": "11.3 Key words",
+"words": [
+{
+"w": "steep",
+"p": "adjective",
+"d": "(of a hill) rising very quickly",
+"e": "The road up the mountain is very steep.",
+"ru": "крутой"
+},
+{
+"w": "estimate",
+"p": "verb",
+"d": "to guess a number or amount",
+"e": "Can you estimate how long it will take?",
+"ru": "оценивать"
+},
+{
+"w": "rejection",
+"p": "noun",
+"d": "when someone does not accept or want you",
+"e": "Fear of rejection stops many people from asking.",
+"ru": "отказ, отвержение"
+},
+{
+"w": "confident",
+"p": "adjective",
+"d": "sure of yourself and your abilities",
+"e": "She’s a confident speaker.",
+"ru": "уверенный"
+},
+{
+"w": "companionship",
+"p": "noun",
+"d": "the good feeling of being with friends",
+"e": "Dogs offer great companionship.",
+"ru": "дружеское общение"
+},
+{
+"w": "consistent",
+"p": "adjective",
+"d": "always behaving in the same way",
+"e": "Be consistent and practise every day.",
+"ru": "последовательный, постоянный"
+},
+{
+"w": "setback",
+"p": "noun",
+"d": "a problem that stops progress",
+"e": "Losing the match was a small setback.",
+"ru": "неудача"
+},
+{
+"w": "judgement",
+"p": "noun",
+"d": "deciding that something is good or bad, often too quickly",
+"e": "Listen without judgement.",
+"ru": "осуждение"
+}
+]
+},
+{
+"id": "11.3w",
+"type": "video",
+"title": "11.3 Video: How some friendships last — and others don’t",
+"yt": "kOVdiDUlNsg",
+"intro": "TED-Ed · Iseult Gillespie · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ex": [
+{
+"t": "tf",
+"q": "A hill can look less steep when you are with a good friend.",
+"a": true,
+"why": "Fact: from a 2008 study"
+},
+{
+"t": "tf",
+"q": "People usually think strangers like them more than they really do.",
+"a": false,
+"why": "Myth: they think they are liked less"
+},
+{
+"t": "tf",
+"q": "Long-distance friendships can work.",
+"a": true,
+"why": "Fact"
+},
+{
+"t": "tf",
+"q": "The best way to deal with a problem between friends is to ignore it.",
+"a": false,
+"why": "Myth: talking about it works best"
+},
+{
+"t": "mc",
+"q": "What did psychologists ask people to do in the 2008 study?",
+"o": [
+"run up a hill",
+"say how steep a hill was",
+"draw a hill"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What is the “liking gap”?",
+"o": [
+"We think others like us less than they really do.",
+"We like people who look like us.",
+"We like old friends more than new ones."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What happened to people who talked to one new person every day for a week?",
+"o": [
+"They felt more afraid.",
+"They felt more confident.",
+"They stopped talking to old friends."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which two things do psychologists say close friendships need?",
+"o": [
+"money and time",
+"companionship and closeness",
+"sport and music"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What helps long-distance friendships work?",
+"o": [
+"meeting every week",
+"staying consistent and trusting",
+"never arguing"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How should you start a difficult conversation with a friend?",
+"o": [
+"without judgement",
+"with a list of problems",
+"in a group"
+],
+"a": 0
+}
+]
+},
+{
+"id": "11.3g",
+"type": "grammar",
+"title": "11.3 Grammar: Reported questions and requests",
+"rule": "<p><b>yes/no questions: if / whether:</b> “Are you OK?” → She asked if I was OK., “Do you like it?” → He asked whether I liked it. — <i>no do/does/did; normal word order</i></p><p><b>wh- questions:</b> “Where do you live?” → She asked where I lived., “How steep is it?” → They asked how steep it was. — <i>question word + subject + verb</i></p><p><b>requests and orders:</b> “Please help me.” → He asked me to help him., “Don’t be late.” → She told us not to be late. — <i>ask / tell + person + (not) to + verb</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "“Are you hungry?” → Mum asked ___ hungry.",
+"a": [
+"if I was"
+]
+},
+{
+"t": "gap",
+"q": "“Where is the station?” → A tourist asked me where the station ___.",
+"a": [
+"was"
+]
+},
+{
+"t": "gap",
+"q": "“Can you swim?” → The coach asked whether I ___ swim.",
+"a": [
+"could"
+]
+},
+{
+"t": "gap",
+"q": "“What time does the film start?” → He asked what time the film ___.",
+"a": [
+"started"
+]
+},
+{
+"t": "gap",
+"q": "“Please close the door.” → The teacher asked me ___ the door.",
+"a": [
+"to close"
+]
+},
+{
+"t": "gap",
+"q": "“Don’t shout!” → She told the children ___ shout.",
+"a": [
+"not to"
+]
+},
+{
+"t": "gap",
+"q": "“Have you seen my keys?” → Dad asked if I ___ his keys.",
+"a": [
+"had seen"
+]
+},
+{
+"t": "gap",
+"q": "“Why are you laughing?” → They asked why we ___.",
+"a": [
+"were laughing"
+]
+}
+]
+},
+{
+"id": "s",
+"type": "speaking",
+"title": "Speaking: photos, discussion and opinions",
+"ex": []
+},
+{
+"id": "c",
+"type": "check",
+"title": "Unit check",
+"ex": [
+{
+"t": "mc",
+"q": "Which word or phrase means: “a person who takes part in something, like a study”?",
+"o": [
+"participant",
+"satisfied",
+"confident"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “pleased because you have what you wanted”?",
+"o": [
+"judgement",
+"satisfied",
+"rejection"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “being known by many people”?",
+"o": [
+"rejection",
+"well disposed to",
+"fame"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “the ability to remember things”?",
+"o": [
+"consistent",
+"memory",
+"innit"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a word you use when you can’t remember a name (informal)”?",
+"o": [
+"thingy",
+"steep",
+"memory"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “rude and likely to upset someone”?",
+"o": [
+"insulting",
+"this and that",
+"innit"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to give reasons for someone’s bad behaviour”?",
+"o": [
+"relationship",
+"thingy",
+"make excuses for"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “what people generally think about someone or something”?",
+"o": [
+"predict",
+"reputation",
+"director"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “(of a hill) rising very quickly”?",
+"o": [
+"innit",
+"steep",
+"well disposed to"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “when someone does not accept or want you”?",
+"o": [
+"make excuses for",
+"rejection",
+"thingy"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “the good feeling of being with friends”?",
+"o": [
+"judgement",
+"companionship",
+"well disposed to"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a problem that stops progress”?",
+"o": [
+"setback",
+"relationship",
+"memory"
+],
+"a": 0
+}
+]
+}
+]
 }
 ]
 });
