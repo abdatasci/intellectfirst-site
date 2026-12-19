@@ -8695,9 +8695,19 @@ IFX.course({
 "talk": [
 "Should students be allowed to use AI for homework? When?",
 "Can AI be a good teacher? What can’t it do?",
+"Part 2 · Imagine a photo of a child resting her head on a table and looking closely at a small toy robot. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 2 · Imagine a photo of a group of students looking at a laptop together and talking in a classroom. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 3 · How could AI help students at our school? Talk about: a homework helper, a translation app, a reading coach, a timetable planner, a quiz maker, a chatbot that answers questions about the school.",
 "Will every home have a robot in 2050?",
 "Will students still go to school, or learn at home with AI?",
-"Part 3 · Which robot should the school buy? Talk about: a cleaning robot, a library robot, a language-practice robot, a canteen robot, a security robot, a robot sports coach."
+"Part 2 · Imagine a photo of a small orange robot with a cartoon face standing among people at an event. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 2 · Imagine a photo of an older man in a virtual reality headset playing a game on his sofa. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 3 · What should a companion robot do? Talk about: remind people to take medicine, play games, call the family, read the news aloud, notice if someone falls, chat and tell jokes.",
+"Part 3 · Which robot should the school buy? Talk about: a cleaning robot, a library robot, a language-practice robot, a canteen robot, a security robot, a robot sports coach.",
+"Part 2 · Imagine a photo of two doctors looking at an X-ray of a head next to a big window. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 2 · Imagine a photo of students in a computer room pointing at information on a screen. Describe it for one minute: who, where, what is happening, how they feel.",
+"Should AI help doctors decide what is wrong with their patients?",
+"If AI could do your homework perfectly, would you still learn anything?"
 ],
 "lessons": [
 {
