@@ -8378,5 +8378,138 @@
 "right and equal for everyone"
 ]
 ]
+},
+"ifge-a2-8-1": {
+"article": {
+"url": "https://www.eurekalert.org/news-releases/1001053",
+"slides": [
+7,
+8,
+9
+],
+"title": "Hobbies linked to lower depression levels among older people"
+},
+"words": [
+[
+"hobby",
+"something you do for fun in your free time"
+],
+[
+"free time",
+"time when you are not working or studying"
+],
+[
+"gardening",
+"growing flowers and vegetables in a garden"
+],
+[
+"crafts",
+"making things with your hands, like knitting or pottery"
+],
+[
+"club",
+"a group of people who meet to do something together"
+],
+[
+"volunteer",
+"to work for free to help people"
+],
+[
+"older people",
+"people aged about 65 and over"
+],
+[
+"satisfied",
+"happy with what you have"
+]
+]
+},
+"ifge-a2-8-2": {
+"podcast": {
+"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/261009",
+"slides": [
+7
+],
+"title": "Talking about the cinema",
+"series": "6 Minute English"
+},
+"words": [
+[
+"trailer",
+"a short advert for a new film"
+],
+[
+"popcorn",
+"a snack made from corn, sweet or salty"
+],
+[
+"screen",
+"the big white surface where you watch a film"
+],
+[
+"spectacular",
+"very exciting and beautiful to watch"
+],
+[
+"action film",
+"a film with fights, chases and lots of excitement"
+],
+[
+"comfortable",
+"nice and soft to sit on"
+],
+[
+"whisper",
+"to speak very quietly"
+],
+[
+"distraction",
+"something that stops you thinking about what you are doing"
+]
+]
+},
+"ifge-a2-8-3": {
+"video": {
+"yt": "hmFQqjMF_f0",
+"slides": [
+7
+],
+"title": "How playing sports benefits your body ... and your brain",
+"src": "TED-Ed · YouTube"
+},
+"words": [
+[
+"team",
+"a group of people who play or work together"
+],
+[
+"exercise",
+"moving your body to stay healthy"
+],
+[
+"strong",
+"with a lot of power in your body"
+],
+[
+"bone",
+"one of the hard white parts inside your body"
+],
+[
+"mood",
+"how you feel at a time"
+],
+[
+"lose",
+"to not win"
+],
+[
+"practise",
+"to do something many times to get better"
+],
+[
+"improve",
+"to get better"
+]
+]
 }
 }

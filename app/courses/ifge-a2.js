@@ -5750,6 +5750,816 @@ IFX.course({
 ]
 }
 ]
+},
+{
+"id": "u8",
+"title": "Free time",
+"topic": "Lessons 8.1–8.3",
+"talk": [
+"Photo talk · Imagine a photo of a person working in a vegetable garden with wooden boxes. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of hands in yellow gloves planting small green plants. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · Which club should our town start? Talk about: a gardening club, a book club, a chess club, a dance class, an art class, a walking group.",
+"Is the cinema better than watching at home?",
+"What is the most annoying thing people do in cinemas?",
+"Photo talk · Imagine a photo of a full cinema with people sitting in red seats watching a film. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of empty red cinema seats in a dark room. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · How can we have a great film night? Talk about: watch an action film, watch a comedy, make popcorn, bring blankets, no phones, vote for the film.",
+"Discuss and decide · Which sport should our friend try? Talk about: football, swimming, yoga, basketball, running, dancing.",
+"Photo talk · Imagine a photo of a young man kicking a football high in the air on a pitch. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a young woman running with a football in a match. Describe it for one minute: who, where, what is happening, how they feel.",
+"Should sport be every day at school?",
+"Is it good for children to lose games?"
+],
+"lessons": [
+{
+"id": "8.1v",
+"type": "vocab",
+"title": "8.1 Key words",
+"words": [
+{
+"w": "hobby",
+"p": "noun",
+"d": "something you do for fun in your free time",
+"e": "My hobby is photography.",
+"ru": "хобби, увлечение"
+},
+{
+"w": "free time",
+"p": "noun",
+"d": "time when you are not working or studying",
+"e": "What do you do in your free time?",
+"ru": "свободное время"
+},
+{
+"w": "gardening",
+"p": "noun",
+"d": "growing flowers and vegetables in a garden",
+"e": "My grandfather loves gardening.",
+"ru": "садоводство"
+},
+{
+"w": "crafts",
+"p": "noun",
+"d": "making things with your hands, like knitting or pottery",
+"e": "She sells her crafts at the market.",
+"ru": "рукоделие, ремёсла"
+},
+{
+"w": "club",
+"p": "noun",
+"d": "a group of people who meet to do something together",
+"e": "I’m in a chess club.",
+"ru": "клуб, кружок"
+},
+{
+"w": "volunteer",
+"p": "verb",
+"d": "to work for free to help people",
+"e": "He volunteers at the animal shelter.",
+"ru": "быть волонтёром"
+},
+{
+"w": "older people",
+"p": "noun",
+"d": "people aged about 65 and over",
+"e": "The park has free exercise classes for older people.",
+"ru": "пожилые люди"
+},
+{
+"w": "satisfied",
+"p": "adjective",
+"d": "happy with what you have",
+"e": "Are you satisfied with your life?",
+"ru": "довольный"
+}
+]
+},
+{
+"id": "8.1r",
+"type": "reading",
+"title": "8.1 Reading: Happy hobbies",
+"text": "Some people love gardening. Others enjoy reading, painting, playing games or doing sport. These are all hobbies — things we do in our free time just because we like them.\n\nDr Karen Mak and a team from University College London studied hobbies and happiness. They looked at information about 93,263 people aged 65 and over, in 16 countries, including England, Japan, the USA, China and 12 other European countries.\n\nPeople with a hobby were happier. They felt sad less often, said their health was better, and were more satisfied with their lives. Life satisfaction had the strongest link to hobbies.\n\nThe results were very similar in all 16 countries. But the number of people with a hobby was very different: only 51% in Spain, but 96% in Denmark.\n\nWhy do hobbies help? Dr Mak thinks they can give us a feeling of control and a purpose in life. So, what’s your hobby? It’s never too late to start one!\n\nWritten by IF Academy from “Hobbies linked to lower depression levels among older people”, University College London (11 September 2023), about a study in the journal Nature Medicine.",
+"ex": [
+{
+"t": "tf",
+"q": "The study was only in one country.",
+"a": false,
+"why": "Myth: 16 countries"
+},
+{
+"t": "tf",
+"q": "Older people with hobbies felt happier.",
+"a": true,
+"why": "Fact"
+},
+{
+"t": "tf",
+"q": "In every country, almost everyone had a hobby.",
+"a": false,
+"why": "Myth: from 51% in Spain to 96% in Denmark"
+},
+{
+"t": "tf",
+"q": "Volunteering and clubs were counted as hobbies.",
+"a": true,
+"why": "Fact"
+},
+{
+"t": "mc",
+"q": "How old were the people in the study?",
+"o": [
+"under 18",
+"18 to 30",
+"65 and over",
+"over 90"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "How many people were in the study?",
+"o": [
+"16",
+"963",
+"9,326",
+"93,263"
+],
+"a": 3
+},
+{
+"t": "mc",
+"q": "Which result had the strongest link to hobbies?",
+"o": [
+"life satisfaction",
+"money",
+"sleep",
+"weight"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Where did the most people have a hobby?",
+"o": [
+"Spain",
+"Denmark",
+"Japan",
+"China"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What do hobbies give us, according to Dr Mak?",
+"o": [
+"more money",
+"a feeling of control and a purpose",
+"more free time",
+"new friends abroad"
+],
+"a": 1
+}
+]
+},
+{
+"id": "8.1g",
+"type": "grammar",
+"title": "8.1 Grammar: like / love / enjoy / hate + -ing",
+"rule": "<p><b>positive:</b> I love reading., She enjoys painting., They like playing chess. — <i>love / enjoy / like + -ing</i></p><p><b>negative:</b> I don’t like running., He hates cooking., I can’t stand waiting. — <i>don’t like / hate / can’t stand + -ing</i></p><p><b>spelling:</b> swim → swimming, dance → dancing, play → playing — <i>double · drop e · just add -ing</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "My grandmother loves ___ in her garden. (work)",
+"a": [
+"working"
+]
+},
+{
+"t": "gap",
+"q": "I enjoy ___ in the sea in summer. (swim)",
+"a": [
+"swimming"
+]
+},
+{
+"t": "gap",
+"q": "Do you like ___ to music? (listen)",
+"a": [
+"listening"
+]
+},
+{
+"t": "gap",
+"q": "He hates ___ early on Sundays. (get up)",
+"a": [
+"getting up"
+]
+},
+{
+"t": "gap",
+"q": "We love ___ at parties. (dance)",
+"a": [
+"dancing"
+]
+},
+{
+"t": "gap",
+"q": "She doesn’t like ___ the bus. (take)",
+"a": [
+"taking"
+]
+},
+{
+"t": "gap",
+"q": "My brother enjoys ___ computer games. (play)",
+"a": [
+"playing"
+]
+},
+{
+"t": "gap",
+"q": "I can’t stand ___ in long queues. (wait)",
+"a": [
+"waiting"
+]
+}
+]
+},
+{
+"id": "8.2v",
+"type": "vocab",
+"title": "8.2 Key words",
+"words": [
+{
+"w": "trailer",
+"p": "noun",
+"d": "a short advert for a new film",
+"e": "The trailer looks really exciting.",
+"ru": "трейлер"
+},
+{
+"w": "popcorn",
+"p": "noun",
+"d": "a snack made from corn, sweet or salty",
+"e": "Let’s get some popcorn.",
+"ru": "попкорн"
+},
+{
+"w": "screen",
+"p": "noun",
+"d": "the big white surface where you watch a film",
+"e": "The cinema has a huge screen.",
+"ru": "экран"
+},
+{
+"w": "spectacular",
+"p": "adjective",
+"d": "very exciting and beautiful to watch",
+"e": "The fireworks were spectacular.",
+"ru": "зрелищный"
+},
+{
+"w": "action film",
+"p": "noun",
+"d": "a film with fights, chases and lots of excitement",
+"e": "He loves action films.",
+"ru": "боевик"
+},
+{
+"w": "comfortable",
+"p": "adjective",
+"d": "nice and soft to sit on",
+"e": "This sofa is very comfortable.",
+"ru": "удобный"
+},
+{
+"w": "whisper",
+"p": "verb",
+"d": "to speak very quietly",
+"e": "Please whisper. The baby is sleeping.",
+"ru": "шептать"
+},
+{
+"w": "distraction",
+"p": "noun",
+"d": "something that stops you thinking about what you are doing",
+"e": "My phone is a big distraction when I study.",
+"ru": "отвлечение"
+}
+]
+},
+{
+"id": "8.2l",
+"type": "podcast",
+"title": "8.2 Podcast: Talking about the cinema",
+"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/261009",
+"series": "6 Minute English",
+"intro": "BBC Learning English · Real Easy English · Oct 2026 · 7 min. Listen once for the main idea, then again for the questions.",
+"ex": [
+{
+"t": "tf",
+"q": "Georgie usually loves action films.",
+"a": false,
+"why": "False: she usually prefers less stressful films"
+},
+{
+"t": "tf",
+"q": "Georgie thinks quiet whispering is OK.",
+"a": true,
+"why": "True: but not loud talking"
+},
+{
+"t": "tf",
+"q": "Phil can remember the last film he saw at the cinema.",
+"a": false,
+"why": "False: he can’t remember it"
+},
+{
+"t": "tf",
+"q": "Phil thinks people should put their phones away.",
+"a": true,
+"why": "True"
+},
+{
+"t": "mc",
+"q": "How long is it since Phil went to the cinema?",
+"o": [
+"two weeks",
+"two months",
+"about two years"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Where did Georgie watch a film the night before?",
+"o": [
+"at home with her housemates",
+"at the cinema",
+"on a plane"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What kind of film did Georgie see at the cinema?",
+"o": [
+"an action film",
+"a romantic comedy",
+"a cartoon"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What doesn’t Georgie like about the cinema?",
+"o": [
+"the seats",
+"the screen",
+"the sound"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Why does Georgie arrive a little early?",
+"o": [
+"to watch the trailers",
+"to buy tickets",
+"to find a good seat"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Who went to the cinema with Phil last time?",
+"o": [
+"his kids",
+"his wife",
+"Georgie"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Why does Phil like watching films at home?",
+"o": [
+"He can talk to people.",
+"It’s cheaper.",
+"His screen is bigger."
+],
+"a": 0
+}
+]
+},
+{
+"id": "8.2g",
+"type": "grammar",
+"title": "8.2 Grammar: Present simple and present continuous",
+"rule": "<p><b>present simple:</b> I usually watch films at home., She doesn’t like action films. — <i>habits · always, usually, never</i></p><p><b>present continuous:</b> I’m watching a film right now., They aren’t talking at the moment. — <i>now · right now, at the moment, today</i></p><p><b>not usually continuous:</b> I like it. (not I’m liking it), I know. I want. I need. — <i>like, love, know, want, need</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "Shh! I’m ___ the film. (watch)",
+"a": [
+"watching"
+]
+},
+{
+"t": "gap",
+"q": "Georgie rarely ___ to the cinema. (go)",
+"a": [
+"goes"
+]
+},
+{
+"t": "gap",
+"q": "Look! That man is ___ on his phone. (talk)",
+"a": [
+"talking"
+]
+},
+{
+"t": "gap",
+"q": "We always ___ popcorn at the cinema. (buy)",
+"a": [
+"buy"
+]
+},
+{
+"t": "gap",
+"q": "My sister ___ romantic comedies. (love)",
+"a": [
+"loves"
+]
+},
+{
+"t": "gap",
+"q": "They’re ___ at the trailers now. (look)",
+"a": [
+"looking"
+]
+},
+{
+"t": "gap",
+"q": "I ___ this song. Turn it up! (like)",
+"a": [
+"like"
+]
+},
+{
+"t": "gap",
+"q": "What ___ you doing at the moment?",
+"a": [
+"are"
+]
+}
+]
+},
+{
+"id": "8.3v",
+"type": "vocab",
+"title": "8.3 Key words",
+"words": [
+{
+"w": "team",
+"p": "noun",
+"d": "a group of people who play or work together",
+"e": "Our team won the match.",
+"ru": "команда"
+},
+{
+"w": "exercise",
+"p": "noun",
+"d": "moving your body to stay healthy",
+"e": "I do exercise three times a week.",
+"ru": "физические упражнения"
+},
+{
+"w": "strong",
+"p": "adjective",
+"d": "with a lot of power in your body",
+"e": "Swimming makes your arms strong.",
+"ru": "сильный"
+},
+{
+"w": "bone",
+"p": "noun",
+"d": "one of the hard white parts inside your body",
+"e": "Milk is good for your bones.",
+"ru": "кость"
+},
+{
+"w": "mood",
+"p": "noun",
+"d": "how you feel at a time",
+"e": "Sport always puts me in a good mood.",
+"ru": "настроение"
+},
+{
+"w": "lose",
+"p": "verb",
+"d": "to not win",
+"e": "We lost the game 2–1.",
+"ru": "проигрывать"
+},
+{
+"w": "practise",
+"p": "verb",
+"d": "to do something many times to get better",
+"e": "She practises the piano every day.",
+"ru": "тренироваться, практиковаться"
+},
+{
+"w": "improve",
+"p": "verb",
+"d": "to get better",
+"e": "My English is improving.",
+"ru": "улучшать(ся)"
+}
+]
+},
+{
+"id": "8.3w",
+"type": "video",
+"title": "8.3 Video: How playing sports benefits your body ... and your brain",
+"yt": "hmFQqjMF_f0",
+"intro": "TED-Ed · Leah Lagos and Jaspal Ricky Singh · YouTube · 4 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ex": [
+{
+"t": "tf",
+"q": "When we exercise, the brain makes chemicals called endorphins.",
+"a": true,
+"why": "Fact: they can give a “runner’s high”"
+},
+{
+"t": "tf",
+"q": "A team sport gives exactly the same benefits as the gym.",
+"a": false,
+"why": "Myth: teams give extra benefits for the mind"
+},
+{
+"t": "tf",
+"q": "Losing can be good for you.",
+"a": true,
+"why": "Fact: it teaches you to recover from problems"
+},
+{
+"t": "tf",
+"q": "Everyone loves every sport from the first day.",
+"a": false,
+"why": "Myth: it can take time to find the right sport"
+},
+{
+"t": "mc",
+"q": "Which is a benefit of exercise for the body?",
+"o": [
+"stronger bones",
+"better eyesight",
+"longer hair"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What can endorphins improve?",
+"o": [
+"your height",
+"your focus, mood and memory",
+"your hearing"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What does a team teach you?",
+"o": [
+"to trust others and work for the same goal",
+"to play alone",
+"to never ask for help"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "How long can school sport help protect against depression, according to studies?",
+"o": [
+"up to one year",
+"up to four years",
+"up to ten years"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What is a “growth mindset”?",
+"o": [
+"believing you can improve with practice",
+"wanting to grow taller",
+"only playing easy games"
+],
+"a": 0
+}
+]
+},
+{
+"id": "8.3g",
+"type": "grammar",
+"title": "8.3 Grammar: should / shouldn’t",
+"rule": "<p><b>positive:</b> You should try a team sport., We should practise more. — <i>should + verb</i></p><p><b>negative:</b> You shouldn’t give up., He shouldn’t play when he’s ill. — <i>shouldn’t + verb</i></p><p><b>questions:</b> Should I join the club?, What should I do? — <i>Should + subject + verb?</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "You ___ drink water when you do sport.",
+"a": [
+"should"
+]
+},
+{
+"t": "gap",
+"q": "You ___ run straight after a big meal.",
+"a": [
+"shouldn’t"
+]
+},
+{
+"t": "gap",
+"q": "We ___ warm up before the game.",
+"a": [
+"should"
+]
+},
+{
+"t": "gap",
+"q": "He ___ be so angry when his team loses.",
+"a": [
+"shouldn’t"
+]
+},
+{
+"t": "gap",
+"q": "___ I buy new trainers?",
+"a": [
+"Should"
+]
+},
+{
+"t": "gap",
+"q": "You ___ give up after one bad game.",
+"a": [
+"shouldn’t"
+]
+},
+{
+"t": "gap",
+"q": "If you want to improve, you ___ practise every week.",
+"a": [
+"should"
+]
+},
+{
+"t": "gap",
+"q": "Children ___ sit in front of a screen all day.",
+"a": [
+"shouldn’t"
+]
+}
+]
+},
+{
+"id": "s",
+"type": "speaking",
+"title": "Speaking: photos, discussion and opinions",
+"ex": []
+},
+{
+"id": "c",
+"type": "check",
+"title": "Unit check",
+"ex": [
+{
+"t": "mc",
+"q": "Which word or phrase means: “something you do for fun in your free time”?",
+"o": [
+"hobby",
+"screen",
+"older people"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “growing flowers and vegetables in a garden”?",
+"o": [
+"gardening",
+"spectacular",
+"crafts"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a group of people who meet to do something together”?",
+"o": [
+"club",
+"mood",
+"lose"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “people aged about 65 and over”?",
+"o": [
+"improve",
+"bone",
+"older people"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a short advert for a new film”?",
+"o": [
+"practise",
+"trailer",
+"hobby"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “the big white surface where you watch a film”?",
+"o": [
+"improve",
+"screen",
+"gardening"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a film with fights, chases and lots of excitement”?",
+"o": [
+"team",
+"older people",
+"action film"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to speak very quietly”?",
+"o": [
+"strong",
+"satisfied",
+"whisper"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a group of people who play or work together”?",
+"o": [
+"free time",
+"screen",
+"team"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “with a lot of power in your body”?",
+"o": [
+"strong",
+"older people",
+"improve"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “how you feel at a time”?",
+"o": [
+"mood",
+"team",
+"distraction"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to do something many times to get better”?",
+"o": [
+"club",
+"practise",
+"strong"
+],
+"a": 1
+}
+]
+}
+]
 }
 ]
 });
