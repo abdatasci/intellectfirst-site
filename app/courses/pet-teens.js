@@ -4732,9 +4732,21 @@ IFX.course({
 "talk": [
 "Should every child learn to play an instrument at school?",
 "Is it better to learn music alone or in a group?",
+"Part 2 · Imagine a photo of a large orchestra of young musicians in black playing violins with sheet music. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 2 · Imagine a photo of a young woman with glasses practising on an electronic keyboard at home. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 3 · How should the school spend its music money? Talk about: new guitars, a music room with drums, a school choir, a small recording studio, free concert tickets, a music app for every student.",
 "What music did you use to listen to?",
 "What did you use to do after school?",
-"Part 3 · What should our class do at the concert? Talk about: sing a song together, play instruments, do a dance, write our own song, have a karaoke competition, make a music video."
+"Part 2 · Imagine a photo of a man playing the guitar under an old arch in a busy street at night. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 2 · Imagine a photo of a young girl with a pink guitar singing loudly in the street. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 3 · How can a young singer start a career? Talk about: play at open mic nights, post videos online, go busking, enter a TV talent show, join a band, take singing lessons.",
+"Is it harder to become a musician today than 30 years ago? Why?",
+"Should musicians earn more money when people listen to their songs online?",
+"Part 3 · What should our class do at the concert? Talk about: sing a song together, play instruments, do a dance, write our own song, have a karaoke competition, make a music video.",
+"Part 2 · Imagine a photo of a teenage boy in a cap playing the drums on a stage with green lights. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 2 · Imagine a photo of a group of friends singing and laughing on a roof terrace while one girl plays the guitar. Describe it for one minute: who, where, what is happening, how they feel.",
+"Should music lessons be as important as maths lessons at school?",
+"Do you think computers will write better music than people one day?"
 ],
 "lessons": [
 {
