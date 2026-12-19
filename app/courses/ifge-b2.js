@@ -9109,6 +9109,827 @@ IFX.course({
 ]
 }
 ]
+},
+{
+"id": "u12",
+"title": "Turning points",
+"topic": "Lessons 12.1–12.3",
+"talk": [
+"Photo talk · Imagine a photo of a quiet path in a green summer forest that splits in two directions. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a young woman lifting cardboard boxes in a bright living room, moving into a new home. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · What is the best way to make a big decision? Talk about: write a list of pros and cons, flip a coin, sleep on it, ask an older relative, try it for a week first, talk to someone who has done it.",
+"Why do you think the same plots are told again and again?",
+"Do you prefer stories where bad characters are punished? Why?",
+"Photo talk · Imagine a photo of a few people sitting around a small fire in the desert under a sky full of stars. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a father reading aloud from a book while his son writes in a notebook at the table. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · What would make a storytelling week popular? Talk about: an evening of scary stories, a short film competition, a visit from a local writer, a podcast made by students, a comic-drawing workshop, a family story-sharing day.",
+"Discuss and decide · How should the theatre group change the story? Talk about: a happy ending, tell it from Eurydice’s point of view, set it in a modern city, add a narrator who talks to the audience, turn it into a musical, let the audience vote on the ending.",
+"Photo talk · Imagine a photo of the ancient stone Odeon of Herodes Atticus in Athens in the evening, with a few visitors. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a street musician playing a harp next to an old stone wall. Describe it for one minute: who, where, what is happening, how they feel.",
+"Why do you think Orpheus looked back? Would you have done the same?",
+"Is the myth mostly about love, trust or temptation?"
+],
+"lessons": [
+{
+"id": "12.1v",
+"type": "vocab",
+"title": "12.1 Key words",
+"words": [
+{
+"w": "dilemma",
+"p": "noun",
+"d": "a situation in which you must make a difficult choice",
+"e": "I’m in a dilemma: stay in my job or study abroad?",
+"ru": "дилемма"
+},
+{
+"w": "status quo",
+"p": "noun",
+"d": "the situation as it is now",
+"e": "Many people prefer the status quo to change.",
+"ru": "статус-кво, текущее положение"
+},
+{
+"w": "cautious",
+"p": "adjective",
+"d": "careful to avoid risks",
+"e": "She is a cautious driver.",
+"ru": "осторожный"
+},
+{
+"w": "flip a coin",
+"p": "phrase",
+"d": "to throw a coin in the air to decide something by chance",
+"e": "We flipped a coin to see who would go first.",
+"ru": "подбросить монетку"
+},
+{
+"w": "follow through",
+"p": "phrasal verb",
+"d": "to finish something you have decided or promised to do",
+"e": "He made a plan but never followed through.",
+"ru": "довести до конца"
+},
+{
+"w": "outcome",
+"p": "noun",
+"d": "the final result of something",
+"e": "Nobody could predict the outcome of the game.",
+"ru": "исход, результат"
+},
+{
+"w": "at random",
+"p": "phrase",
+"d": "by chance, without a plan or reason",
+"e": "The winners were chosen at random.",
+"ru": "наугад, случайным образом"
+},
+{
+"w": "rule of thumb",
+"p": "phrase",
+"d": "a simple, practical rule based on experience",
+"e": "As a rule of thumb, sleep on big decisions.",
+"ru": "практическое правило"
+}
+]
+},
+{
+"id": "12.1r",
+"type": "reading",
+"title": "12.1 Reading: Heads or tails?",
+"text": "Imagine that you have been thinking about leaving your job for months. Every night you list the reasons for and against, and every morning you go back to work. Millions of people know this feeling. The economist Steven Levitt, from the University of Chicago and co-author of the book Freakonomics, wondered whether people actually make good choices when they face decisions like this. So he decided to let chance help.\n\nLevitt set up a website where people who were struggling with a decision could flip a virtual coin. Before they flipped it, they had promised to do whatever the coin said. Each person also named another person, such as a friend, who could later confirm what they had really done. In total, the coin was flipped 61,735 times.\n\nThe dilemmas were very varied. Some were serious, such as whether to quit a job, end a relationship or go back to school. Others were less important: while some people were deciding about their careers, others were wondering whether to dye their hair or get a tattoo.\n\nTwo months and six months later, the coin-flippers and these other people answered surveys. Not surprisingly, many people had already made up their minds and did what they had planned anyway. However, people who had been told by the coin to make a change were much more likely to make one. Six months later, they were also happier than those who had been told to keep the status quo. For important decisions, people who made a change said they were substantially happier, whatever the coin had said.\n\nThe research was later published in The Review of Economic Studies. Levitt’s conclusion was that people may be too cautious when they face life-changing choices. His rule of thumb is simple: if you really cannot decide, choose the option that means change.\n\nWritten by IF Academy from Steven D. Levitt, “Heads or Tails: The Impact of a Coin Toss on Major Life Decisions and Subsequent Happiness” (NBER Working Paper 22487; The Review of Economic Studies), and reports by Phys.org, the World Economic Forum and the Becker Friedman Institute.",
+"ex": [
+{
+"t": "tf",
+"q": "The people in the study were forced to follow the coin.",
+"a": false,
+"why": "Myth: they promised, but many did not"
+},
+{
+"t": "tf",
+"q": "Another person helped to check what each flipper really did.",
+"a": true,
+"why": "Fact: a third person confirmed the result"
+},
+{
+"t": "tf",
+"q": "People who made a big change were usually less happy afterwards.",
+"a": false,
+"why": "Myth: they were happier"
+},
+{
+"t": "tf",
+"q": "The researcher thinks many people are too careful about change.",
+"a": true,
+"why": "Fact: “too cautious”"
+},
+{
+"t": "mc",
+"q": "What did people promise before they flipped the coin?",
+"o": [
+"to tell their families",
+"to do what the coin said",
+"to flip it again later",
+"to pay for the study"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Why did each person name another person?",
+"o": [
+"to flip the coin for them",
+"to confirm what they had really done",
+"to give them advice",
+"to take part in the study too"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How many times was the coin flipped?",
+"o": [
+"about 6,000",
+"13,000",
+"61,735",
+"more than a million"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What happened to many people who had already made up their minds?",
+"o": [
+"They changed their plans.",
+"They did what they had planned anyway.",
+"They left the study.",
+"They flipped again."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What does Levitt suggest if you really cannot decide?",
+"o": [
+"Keep things as they are.",
+"Ask an expert.",
+"Choose the option that means change.",
+"Wait six months."
+],
+"a": 2
+}
+]
+},
+{
+"id": "12.1g",
+"type": "grammar",
+"title": "12.1 Grammar: Narrative tenses",
+"rule": "<p><b>past simple:</b> She flipped the coin and quit her job., He moved to Lisbon in 2019. — <i>the main events, in order</i></p><p><b>past continuous:</b> I was walking home when I made my decision., While others were deciding about jobs, she was choosing a hair colour. — <i>the background, or an action in progress</i></p><p><b>past perfect:</b> By the time he asked me, I had already decided., She had promised to follow the coin. — <i>an earlier past: before another past event</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "I ___ (cook) dinner when the phone rang.",
+"a": [
+"was cooking"
+]
+},
+{
+"t": "gap",
+"q": "When we got to the station, the train ___ (already / leave).",
+"a": [
+"had already left"
+]
+},
+{
+"t": "gap",
+"q": "She ___ (open) the letter and started to cry.",
+"a": [
+"opened"
+]
+},
+{
+"t": "gap",
+"q": "It ___ (rain) heavily, so we stayed inside.",
+"a": [
+"was raining"
+]
+},
+{
+"t": "gap",
+"q": "He felt nervous because he ___ (never / fly) before.",
+"a": [
+"had never flown"
+]
+},
+{
+"t": "gap",
+"q": "While Tom was driving, his wife ___ (read) the map.",
+"a": [
+"was reading"
+]
+},
+{
+"t": "gap",
+"q": "They ___ (live) in Rome for ten years before they moved to Madrid.",
+"a": [
+"had lived",
+"had been living"
+]
+},
+{
+"t": "gap",
+"q": "Last summer I finally ___ (decide) to change my course.",
+"a": [
+"decided"
+]
+}
+]
+},
+{
+"id": "12.2v",
+"type": "vocab",
+"title": "12.2 Key words",
+"words": [
+{
+"w": "folk tale",
+"p": "noun",
+"d": "a traditional story passed from parents to children over many years",
+"e": "My grandmother knew hundreds of folk tales.",
+"ru": "народная сказка"
+},
+{
+"w": "plot",
+"p": "noun",
+"d": "the series of events in a story",
+"e": "The film has a very clever plot.",
+"ru": "сюжет"
+},
+{
+"w": "universal",
+"p": "adjective",
+"d": "relating to all people everywhere",
+"e": "Love and fear are universal feelings.",
+"ru": "всеобщий, универсальный"
+},
+{
+"w": "tap into",
+"p": "phrasal verb",
+"d": "to understand and connect with people’s feelings or beliefs",
+"e": "Good adverts tap into our dreams.",
+"ru": "затрагивать, использовать"
+},
+{
+"w": "wish-fulfilment",
+"p": "noun",
+"d": "getting what you really want, often in your imagination",
+"e": "Holiday films are pure wish-fulfilment.",
+"ru": "исполнение желаний"
+},
+{
+"w": "rags to riches",
+"p": "phrase",
+"d": "from being very poor to being very rich",
+"e": "It’s a rags-to-riches story about a young singer.",
+"ru": "из грязи в князи"
+},
+{
+"w": "ramble",
+"p": "verb",
+"d": "to talk for a long time in a confused way",
+"e": "Sorry, I’m rambling. What was the question?",
+"ru": "говорить бессвязно, растекаться мыслью"
+},
+{
+"w": "get to the point",
+"p": "phrase",
+"d": "to talk about the most important thing",
+"e": "Please get to the point. We haven’t got all day.",
+"ru": "перейти к сути"
+}
+]
+},
+{
+"id": "12.2l",
+"type": "podcast",
+"title": "12.2 Podcast: What makes a good story?",
+"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english/ep-210121",
+"series": "6 Minute English",
+"intro": "BBC Learning English · 6 Minute English · 21 Jan 2021 · 6 min. Listen once for the main idea, then again for the questions.",
+"ex": [
+{
+"t": "tf",
+"q": "Georgina answered the quiz question correctly.",
+"a": false,
+"why": "False: she chose Beauty and the Beast"
+},
+{
+"t": "tf",
+"q": "Beowulf is an Old English poem about a hero who fights monsters.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "Newman’s top rule is to use lots of surprising details.",
+"a": false,
+"why": "False: be easy to understand"
+},
+{
+"t": "tf",
+"q": "Dracula is given as an example of “defeating the monster”.",
+"a": true,
+"why": "True"
+},
+{
+"t": "mc",
+"q": "Which of these is a “defeating the monster” story?",
+"o": [
+"Beowulf",
+"Beauty and the Beast",
+"Goldilocks and the Three Bears"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Why does Neil stop his first story?",
+"o": [
+"He forgets the ending.",
+"Georgina says it is scaring her.",
+"The time is up."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "According to the anthropologist, why do stories appeal to us?",
+"o": [
+"They are short.",
+"They tap into universal fantasies and fears.",
+"They are always true."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What is one example of a story that gives us moral satisfaction?",
+"o": [
+"A bad character is punished.",
+"Everyone becomes rich.",
+"The hero travels abroad."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What is Sandra Newman’s book about?",
+"o": [
+"famous folk tales",
+"common mistakes when writing novels",
+"the history of radio"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How many classic plotlines do Newman and other academics identify?",
+"o": [
+"three",
+"seven",
+"two hundred"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which plot does the Cinderella story show?",
+"o": [
+"defeating the monster",
+"rags to riches",
+"tragedy"
+],
+"a": 1
+}
+]
+},
+{
+"id": "12.2g",
+"type": "grammar",
+"title": "12.2 Grammar: Past perfect simple and continuous",
+"rule": "<p><b>past perfect simple: had + past participle:</b> When the film started, I had already eaten., She had written three novels by 2010. — <i>a finished action or a number</i></p><p><b>past perfect continuous: had been + -ing:</b> His eyes were red because he had been reading all night., They had been waiting for an hour when the bus came. — <i>a longer activity, often with a visible result</i></p><p><b>not with state verbs:</b> I had known her for years., Not: I had been knowing her… — <i>know, believe, own, like…</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "She was tired because she ___ (run).",
+"a": [
+"had been running"
+]
+},
+{
+"t": "gap",
+"q": "By the end of the night, he ___ (tell) the same joke five times.",
+"a": [
+"had told"
+]
+},
+{
+"t": "gap",
+"q": "We ___ (walk) for hours when we finally saw the village.",
+"a": [
+"had been walking"
+]
+},
+{
+"t": "gap",
+"q": "I couldn’t get in because I ___ (lose) my keys.",
+"a": [
+"had lost"
+]
+},
+{
+"t": "gap",
+"q": "The ground was wet. It ___ (rain) all morning.",
+"a": [
+"had been raining"
+]
+},
+{
+"t": "gap",
+"q": "They ___ (know) each other since school.",
+"a": [
+"had known"
+]
+},
+{
+"t": "gap",
+"q": "How long had you ___ (wait) when the doctor called you?",
+"a": [
+"been waiting"
+]
+},
+{
+"t": "gap",
+"q": "By the time I arrived, everyone ___ (go) home.",
+"a": [
+"had gone"
+]
+}
+]
+},
+{
+"id": "12.3v",
+"type": "vocab",
+"title": "12.3 Key words",
+"words": [
+{
+"w": "grief",
+"p": "noun",
+"d": "great sadness, especially when someone dies",
+"e": "He was full of grief after his dog died.",
+"ru": "горе"
+},
+{
+"w": "venture",
+"p": "verb",
+"d": "to go somewhere dangerous or unknown",
+"e": "Few people venture into the forest at night.",
+"ru": "отважиться пойти"
+},
+{
+"w": "temptation",
+"p": "noun",
+"d": "a strong wish to do something you should not do",
+"e": "I couldn’t resist the temptation to check my phone.",
+"ru": "искушение"
+},
+{
+"w": "give in",
+"p": "phrasal verb",
+"d": "to stop fighting a feeling or wish and do what it wants",
+"e": "She tried not to laugh, but in the end she gave in.",
+"ru": "поддаться, сдаться"
+},
+{
+"w": "on one condition",
+"p": "phrase",
+"d": "only if one thing is true or is done",
+"e": "You can borrow my car on one condition: fill it up.",
+"ru": "при одном условии"
+},
+{
+"w": "jealous",
+"p": "adjective",
+"d": "unhappy because someone has something you want",
+"e": "He was jealous of his brother’s success.",
+"ru": "ревнивый, завистливый"
+},
+{
+"w": "mourn",
+"p": "verb",
+"d": "to feel or show sadness because someone has died",
+"e": "The whole town mourned the old doctor.",
+"ru": "оплакивать"
+},
+{
+"w": "reunite",
+"p": "verb",
+"d": "to bring people together again after a long time",
+"e": "The sisters were reunited after twenty years.",
+"ru": "воссоединить(ся)"
+}
+]
+},
+{
+"id": "12.3w",
+"type": "video",
+"title": "12.3 Video: The tragic myth of Orpheus and Eurydice",
+"yt": "RhaepLsP5eg",
+"intro": "TED-Ed · Brendan Pelsue · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ex": [
+{
+"t": "tf",
+"q": "Orpheus was a famous soldier.",
+"a": false,
+"why": "False: the greatest poet and musician"
+},
+{
+"t": "tf",
+"q": "Eurydice died on her wedding day.",
+"a": true,
+"why": "True: a snake bit her"
+},
+{
+"t": "tf",
+"q": "Orpheus’s music helped him enter the land of the dead.",
+"a": true,
+"why": "True: Cerberus lay down and Charon took him free"
+},
+{
+"t": "tf",
+"q": "Orpheus brought Eurydice safely back to the world.",
+"a": false,
+"why": "False: he looked back"
+},
+{
+"t": "mc",
+"q": "Who was Eurydice?",
+"o": [
+"a queen",
+"a wood nymph",
+"a musician"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What did Orpheus play at the gates of the underworld?",
+"o": [
+"a lyre",
+"a drum",
+"a flute"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What did Charon do?",
+"o": [
+"He stopped Orpheus.",
+"He took Orpheus across the River Styx for free.",
+"He sang with Orpheus."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What was the condition Hades and Persephone gave?",
+"o": [
+"Orpheus must not sing.",
+"Orpheus must not turn around until he was out.",
+"Orpheus must stay for a year."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Why did Orpheus begin to worry on the way up?",
+"o": [
+"He heard no footsteps behind him.",
+"He was lost.",
+"The music stopped."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What did Orpheus do after he lost Eurydice for the second time?",
+"o": [
+"He married again.",
+"He swore never to love another woman.",
+"He stopped playing music."
+],
+"a": 1
+}
+]
+},
+{
+"id": "12.3g",
+"type": "grammar",
+"title": "12.3 Grammar: The future in the past",
+"rule": "<p><b>was / were going to:</b> They were going to live happily ever after., I was going to call you, but I forgot. — <i>a plan, often one that did not happen</i></p><p><b>was / were about to:</b> He was about to reach the daylight when he turned., We were about to leave when it started to rain. — <i>something very near in the future</i></p><p><b>would:</b> He promised that he would not look back., She knew she would never see him again. — <i>after promise, know, think, say…</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "I was ___ to study medicine, but I chose music instead.",
+"a": [
+"going"
+]
+},
+{
+"t": "gap",
+"q": "The plane was ___ to take off when a passenger felt ill.",
+"a": [
+"about"
+]
+},
+{
+"t": "gap",
+"q": "She promised she ___ write every week.",
+"a": [
+"would"
+]
+},
+{
+"t": "gap",
+"q": "We ___ going to have a picnic, but it rained.",
+"a": [
+"were"
+]
+},
+{
+"t": "gap",
+"q": "I was just about ___ go to bed when you phoned.",
+"a": [
+"to"
+]
+},
+{
+"t": "gap",
+"q": "Nobody knew that the small shop ___ become a huge company.",
+"a": [
+"would"
+]
+},
+{
+"t": "gap",
+"q": "He ___ about to give up when he finally found the answer.",
+"a": [
+"was"
+]
+},
+{
+"t": "gap",
+"q": "They told us the repairs ___ take a week.",
+"a": [
+"would"
+]
+}
+]
+},
+{
+"id": "s",
+"type": "speaking",
+"title": "Speaking: photos, discussion and opinions",
+"ex": []
+},
+{
+"id": "c",
+"type": "check",
+"title": "Unit check",
+"ex": [
+{
+"t": "mc",
+"q": "Which word or phrase means: “a situation in which you must make a difficult choice”?",
+"o": [
+"get to the point",
+"tap into",
+"dilemma"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “careful to avoid risks”?",
+"o": [
+"rags to riches",
+"cautious",
+"folk tale"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to finish something you have decided or promised to do”?",
+"o": [
+"on one condition",
+"universal",
+"follow through"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “by chance, without a plan or reason”?",
+"o": [
+"jealous",
+"at random",
+"temptation"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a traditional story passed from parents to children over many years”?",
+"o": [
+"folk tale",
+"status quo",
+"plot"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “relating to all people everywhere”?",
+"o": [
+"universal",
+"get to the point",
+"outcome"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “getting what you really want, often in your imagination”?",
+"o": [
+"flip a coin",
+"wish-fulfilment",
+"grief"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to talk for a long time in a confused way”?",
+"o": [
+"wish-fulfilment",
+"ramble",
+"rule of thumb"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “great sadness, especially when someone dies”?",
+"o": [
+"reunite",
+"grief",
+"on one condition"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a strong wish to do something you should not do”?",
+"o": [
+"follow through",
+"temptation",
+"cautious"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “only if one thing is true or is done”?",
+"o": [
+"on one condition",
+"ramble",
+"at random"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to feel or show sadness because someone has died”?",
+"o": [
+"universal",
+"mourn",
+"reunite"
+],
+"a": 1
+}
+]
+}
+]
 }
 ]
 });

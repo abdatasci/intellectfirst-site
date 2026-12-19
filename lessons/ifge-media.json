@@ -4803,5 +4803,138 @@
 "a reply that tries to show an argument is wrong"
 ]
 ]
+},
+"ifge-b2-12-1": {
+"article": {
+"url": "https://www.nber.org/papers/w22487",
+"slides": [
+7,
+8,
+9
+],
+"title": "Heads or Tails: The Impact of a Coin Toss on Major Life Decisions and Subsequent Happiness"
+},
+"words": [
+[
+"dilemma",
+"a situation in which you must make a difficult choice"
+],
+[
+"status quo",
+"the situation as it is now"
+],
+[
+"cautious",
+"careful to avoid risks"
+],
+[
+"flip a coin",
+"to throw a coin in the air to decide something by chance"
+],
+[
+"follow through",
+"to finish something you have decided or promised to do"
+],
+[
+"outcome",
+"the final result of something"
+],
+[
+"at random",
+"by chance, without a plan or reason"
+],
+[
+"rule of thumb",
+"a simple, practical rule based on experience"
+]
+]
+},
+"ifge-b2-12-2": {
+"podcast": {
+"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english/ep-210121",
+"slides": [
+7
+],
+"title": "What makes a good story?",
+"series": "6 Minute English"
+},
+"words": [
+[
+"folk tale",
+"a traditional story passed from parents to children over many years"
+],
+[
+"plot",
+"the series of events in a story"
+],
+[
+"universal",
+"relating to all people everywhere"
+],
+[
+"tap into",
+"to understand and connect with people’s feelings or beliefs"
+],
+[
+"wish-fulfilment",
+"getting what you really want, often in your imagination"
+],
+[
+"rags to riches",
+"from being very poor to being very rich"
+],
+[
+"ramble",
+"to talk for a long time in a confused way"
+],
+[
+"get to the point",
+"to talk about the most important thing"
+]
+]
+},
+"ifge-b2-12-3": {
+"video": {
+"yt": "RhaepLsP5eg",
+"slides": [
+7
+],
+"title": "The tragic myth of Orpheus and Eurydice",
+"src": "TED-Ed · YouTube"
+},
+"words": [
+[
+"grief",
+"great sadness, especially when someone dies"
+],
+[
+"venture",
+"to go somewhere dangerous or unknown"
+],
+[
+"temptation",
+"a strong wish to do something you should not do"
+],
+[
+"give in",
+"to stop fighting a feeling or wish and do what it wants"
+],
+[
+"on one condition",
+"only if one thing is true or is done"
+],
+[
+"jealous",
+"unhappy because someone has something you want"
+],
+[
+"mourn",
+"to feel or show sadness because someone has died"
+],
+[
+"reunite",
+"to bring people together again after a long time"
+]
+]
 }
 }
