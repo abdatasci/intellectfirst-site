@@ -101,7 +101,7 @@ const MEMBERSHIP = {
   trialDays: TRIAL_DAYS,
   offer: '',
   price: '',
-  how: 'Pay by Kaspi transfer or in cash at IF Academy (Al-Farabi 19, Kostanay), then press "I have paid". Your full access is switched on as soon as the school confirms the payment.',
+  how: 'Pay by Kaspi transfer or in cash at IF Academy (19 Al-Farabi Avenue, Kostanay), then press "I have paid". Your full access is switched on as soon as the school confirms the payment.',
   free: ''
 };
 async function membership() { const m = { ...MEMBERSHIP, ...((await S().get('membership', { type: 'json' })) || {}) }; m.plans = { ...MEMBERSHIP.plans, ...(m.plans || {}) }; m.teacherPlans = { ...MEMBERSHIP.teacherPlans, ...(m.teacherPlans || {}) }; return m; }
