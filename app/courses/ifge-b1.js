@@ -3290,6 +3290,826 @@ IFX.course({
 ]
 }
 ]
+},
+{
+"id": "u5",
+"title": "Compare and contrast",
+"topic": "Lessons 5.1–5.3",
+"talk": [
+"Photo talk · Imagine a photo of a white dog and a grey cat lying together on the grass. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a golden retriever and a white cat on wooden stairs. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · Which pet is best for the family? Talk about: a dog, a cat, a fish, a rabbit, a parrot, a hamster.",
+"Why do you think people ask twins the same questions again and again?",
+"Should parents dress twins in the same clothes? Why or why not?",
+"Photo talk · Imagine a photo of two faces side by side, showing two very similar blue eyes. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of two young women standing close together and smiling at the camera. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · What makes us who we are? Talk about: our family, our friends, the place we grow up, our genes, our school, our hobbies.",
+"Discuss and decide · How can the town help people on very hot days? Talk about: free water fountains, more trees in the streets, water sprays in parks, shorter school days, cool rooms in libraries, advice messages on phones.",
+"Photo talk · Imagine a photo of people playing in a cloud of water spray in a park on a sunny day. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a thermometer in the sand showing a very high temperature. Describe it for one minute: who, where, what is happening, how they feel.",
+"Do people today drink enough water?",
+"Should schools give students free water?"
+],
+"lessons": [
+{
+"id": "5.1v",
+"type": "vocab",
+"title": "5.1 Key words",
+"words": [
+{
+"w": "clever",
+"p": "adjective",
+"d": "able to learn and understand things quickly",
+"e": "My dog is clever. It can open doors.",
+"ru": "умный, сообразительный"
+},
+{
+"w": "brain",
+"p": "noun",
+"d": "the organ in your head that you think with",
+"e": "The human brain is very complex.",
+"ru": "мозг"
+},
+{
+"w": "neuron",
+"p": "noun",
+"d": "a cell in the brain or body that carries messages",
+"e": "The brain has billions of neurons.",
+"ru": "нейрон"
+},
+{
+"w": "count",
+"p": "verb",
+"d": "to find the total number of something",
+"e": "Can you count the birds in the tree?",
+"ru": "считать"
+},
+{
+"w": "argument",
+"p": "noun",
+"d": "a discussion where people disagree",
+"e": "We had a long argument about football.",
+"ru": "спор"
+},
+{
+"w": "species",
+"p": "noun",
+"d": "a group of animals of the same kind",
+"e": "The study looked at eight species.",
+"ru": "вид"
+},
+{
+"w": "predator",
+"p": "noun",
+"d": "an animal that hunts and eats other animals",
+"e": "Lions are big predators.",
+"ru": "хищник"
+},
+{
+"w": "complex",
+"p": "adjective",
+"d": "having many parts; not simple",
+"e": "Planning is a complex skill.",
+"ru": "сложный"
+}
+]
+},
+{
+"id": "5.1r",
+"type": "reading",
+"title": "5.1 Reading: Cats or dogs?",
+"text": "Cat people and dog people have argued for years about which animal is cleverer. In 2017, a team of scientists found a new way to join the argument: they counted.\n\nProfessor Suzana Herculano-Houzel, from Vanderbilt University in the USA, had developed a method to count the exact number of neurons in a brain. Her team studied eight species of meat-eating animals: the ferret, the mongoose, the raccoon, the cat, the dog, the hyena, the lion and the brown bear. They counted the neurons in the cortex, the outer part of the brain. These neurons are connected with thinking, planning and complex behaviour.\n\nThe result? Dogs have about 530 million of these neurons. Cats have about 250 million, which is less than half. Humans, by comparison, have about 16 billion.\n\nBut a bigger brain doesn’t always mean more neurons. A brown bear’s brain is about ten times larger than a cat’s, but it has roughly the same number of neurons. And the raccoon has a brain the size of a cat’s, but as many neurons as a dog. Surprisingly, the largest predators had fewer neurons than a golden retriever.\n\nHerculano-Houzel admits that she is “100 percent a dog person”. She believes dogs can do more complex and flexible things than cats. But she also says the study does not end the argument. Cat lovers, it seems, will keep on arguing.\n\nWritten by IF Academy from “Sorry, Grumpy Cat — Study finds dogs are brainier than cats”, Vanderbilt University (29 November 2017), about a study in the journal Frontiers in Neuroanatomy.",
+"ex": [
+{
+"t": "tf",
+"q": "Dogs have more neurons in the outer part of the brain than cats.",
+"a": true,
+"why": "Fact"
+},
+{
+"t": "tf",
+"q": "The animal with the biggest brain always has the most neurons.",
+"a": false,
+"why": "Myth: a brown bear has about as many as a cat"
+},
+{
+"t": "tf",
+"q": "Humans have more of these neurons than dogs.",
+"a": true,
+"why": "Fact: about 16 billion"
+},
+{
+"t": "tf",
+"q": "The study finished the argument forever.",
+"a": false,
+"why": "Myth: the scientist says it doesn’t settle it"
+},
+{
+"t": "mc",
+"q": "How many species did the team study?",
+"o": [
+"two",
+"five",
+"eight",
+"sixteen"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What are the neurons in the cortex connected with?",
+"o": [
+"thinking and planning",
+"eating",
+"running fast",
+"sleeping"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "How many cortical neurons does a cat have?",
+"o": [
+"about 16 billion",
+"about 530 million",
+"about 250 million",
+"about 10 million"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What is surprising about the raccoon?",
+"o": [
+"It has the biggest brain.",
+"It has a small brain but as many neurons as a dog.",
+"It has no cortex.",
+"It is cleverer than humans."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What does the scientist say about the study?",
+"o": [
+"It ends the argument.",
+"It proves cats are cleverer.",
+"It doesn’t end the argument.",
+"It was a mistake."
+],
+"a": 2
+}
+]
+},
+{
+"id": "5.1g",
+"type": "grammar",
+"title": "5.1 Grammar: Comparatives and superlatives",
+"rule": "<p><b>short adjectives:</b> Dogs are smarter than cats, the study suggests., The bear has the biggest brain. — <i>-er than · the -est · big → bigger</i></p><p><b>long adjectives:</b> Planning is more complex than eating., This is the most surprising result. — <i>more … than · the most …</i></p><p><b>irregular:</b> good → better → the best, bad → worse → the worst, far → further → the furthest — <i>learn these by heart</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "A dog has more neurons ___ a cat.",
+"a": [
+"than"
+]
+},
+{
+"t": "gap",
+"q": "Humans have the ___ neurons of all. (many)",
+"a": [
+"most"
+]
+},
+{
+"t": "gap",
+"q": "My cat is ___ than my brother’s cat. (small)",
+"a": [
+"smaller"
+]
+},
+{
+"t": "gap",
+"q": "That was the ___ film I’ve ever seen. It was terrible! (bad)",
+"a": [
+"worst"
+]
+},
+{
+"t": "gap",
+"q": "Is a lion more dangerous ___ a bear?",
+"a": [
+"than"
+]
+},
+{
+"t": "gap",
+"q": "This is the ___ beautiful park in the city.",
+"a": [
+"most"
+]
+},
+{
+"t": "gap",
+"q": "My English is ___ than last year. (good)",
+"a": [
+"better"
+]
+},
+{
+"t": "gap",
+"q": "Which is the ___ animal in the world? (fast)",
+"a": [
+"fastest"
+]
+}
+]
+},
+{
+"id": "5.2v",
+"type": "vocab",
+"title": "5.2 Key words",
+"words": [
+{
+"w": "identical",
+"p": "adjective",
+"d": "exactly the same",
+"e": "Identical twins share all of their genes.",
+"ru": "идентичный, однояйцевый"
+},
+{
+"w": "non-identical",
+"p": "adjective",
+"d": "(twins) from two different eggs; not exactly the same",
+"e": "My cousins are non-identical twins: a boy and a girl.",
+"ru": "разнояйцевый"
+},
+{
+"w": "roll your eyes",
+"p": "phrase",
+"d": "to move your eyes up to show you are bored or annoyed",
+"e": "When Dad tells that joke, we all roll our eyes.",
+"ru": "закатить глаза"
+},
+{
+"w": "milestone",
+"p": "noun",
+"d": "an important stage in someone’s life or development",
+"e": "Starting school is a big milestone.",
+"ru": "важный этап"
+},
+{
+"w": "isn’t always plain sailing",
+"p": "phrase",
+"d": "isn’t always easy",
+"e": "Living with a twin isn’t always plain sailing.",
+"ru": "не всегда гладко"
+},
+{
+"w": "separated at birth",
+"p": "phrase",
+"d": "taken apart when they were babies; (or) very similar",
+"e": "You two look like you were separated at birth!",
+"ru": "разлученные при рождении"
+},
+{
+"w": "eerie",
+"p": "adjective",
+"d": "strange in a mysterious, slightly frightening way",
+"e": "There was an eerie silence in the old house.",
+"ru": "жуткий, странный"
+},
+{
+"w": "identity",
+"p": "noun",
+"d": "who a person is; what makes them different from others",
+"e": "Teenagers often search for their own identity.",
+"ru": "личность, индивидуальность"
+}
+]
+},
+{
+"id": "5.2l",
+"type": "podcast",
+"title": "5.2 Podcast: What’s it like to be a twin?",
+"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-250828",
+"series": "6 Minute English",
+"intro": "BBC Learning English · 6 Minute English · 28 Aug 2025 · 6 min. Listen once for the main idea, then again for the questions.",
+"ex": [
+{
+"t": "tf",
+"q": "Twins sometimes roll their eyes at questions about sharing thoughts.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "Helena De Bres is a twin herself.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "Both Jim Twins married a woman called Betty first.",
+"a": false,
+"why": "False: both married a woman called Linda"
+},
+{
+"t": "tf",
+"q": "Beth got the quiz answer wrong.",
+"a": false,
+"why": "False: she chose Scarlett Johansson, which was right"
+},
+{
+"t": "mc",
+"q": "Which famous Hollywood star is a twin?",
+"o": [
+"Jennifer Lawrence",
+"Angelina Jolie",
+"Scarlett Johansson"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "According to Neil, how many babies are born twins?",
+"o": [
+"one in every 4",
+"one in every 42",
+"one in every 420"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How many genes do identical twins share?",
+"o": [
+"half",
+"all",
+"none"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What is one good thing about being a twin, says Karen Dillon?",
+"o": [
+"going through school together",
+"getting more presents",
+"never having arguments"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What happens as twins get older, according to Karen?",
+"o": [
+"People see them less often.",
+"People see “the twin”, not the person.",
+"They forget each other."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How old were the “Jim Twins” when they met again?",
+"o": [
+"9",
+"19",
+"39"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What did both Jims call their dog?",
+"o": [
+"Toy",
+"Jim",
+"Linda"
+],
+"a": 0
+}
+]
+},
+{
+"id": "5.2g",
+"type": "grammar",
+"title": "5.2 Grammar: Comparing: as … as, the same, similar, different",
+"rule": "<p><b>(not) as … as:</b> Anna is as tall as her twin., Tom isn’t as sporty as his brother. — <i>as + adjective + as</i></p><p><b>the same (as):</b> They have the same eyes., My bag is the same as yours. — <i>the same + noun · the same as + noun</i></p><p><b>similar to / different from:</b> Her voice is similar to her mum’s., My twin is very different from me. — <i>similar to · different from</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "Jack is as tall ___ his father now.",
+"a": [
+"as"
+]
+},
+{
+"t": "gap",
+"q": "My sister and I have the ___ birthday.",
+"a": [
+"same"
+]
+},
+{
+"t": "gap",
+"q": "Your phone is similar ___ mine.",
+"a": [
+"to"
+]
+},
+{
+"t": "gap",
+"q": "Life in a village is very different ___ life in a city.",
+"a": [
+"from"
+]
+},
+{
+"t": "gap",
+"q": "This test isn’t ___ hard as the last one.",
+"a": [
+"as"
+]
+},
+{
+"t": "gap",
+"q": "Their jackets are the same ___ ours.",
+"a": [
+"as"
+]
+},
+{
+"t": "gap",
+"q": "Non-identical twins are often very ___ from each other.",
+"a": [
+"different"
+]
+},
+{
+"t": "gap",
+"q": "She sings ___ well as a professional.",
+"a": [
+"as"
+]
+}
+]
+},
+{
+"id": "5.3v",
+"type": "vocab",
+"title": "5.3 Key words",
+"words": [
+{
+"w": "thirsty",
+"p": "adjective",
+"d": "needing or wanting to drink",
+"e": "I’m thirsty after the run.",
+"ru": "испытывающий жажду"
+},
+{
+"w": "sweat",
+"p": "noun",
+"d": "water that comes out of your skin when you are hot",
+"e": "After the match, his shirt was wet with sweat.",
+"ru": "пот"
+},
+{
+"w": "kidney",
+"p": "noun",
+"d": "one of two organs that clean your blood and make urine",
+"e": "The kidneys control how much water we keep.",
+"ru": "почка"
+},
+{
+"w": "dehydrated",
+"p": "adjective",
+"d": "without enough water in your body",
+"e": "Drink often in hot weather, or you’ll get dehydrated.",
+"ru": "обезвоженный"
+},
+{
+"w": "swell",
+"p": "verb",
+"d": "to become bigger than normal",
+"e": "My ankle started to swell after I fell.",
+"ru": "опухать, набухать"
+},
+{
+"w": "amount",
+"p": "noun",
+"d": "how much of something there is",
+"e": "This recipe needs a small amount of salt.",
+"ru": "количество"
+},
+{
+"w": "intake",
+"p": "noun",
+"d": "the amount of food or drink you take in",
+"e": "Try to reduce your sugar intake.",
+"ru": "потребление"
+},
+{
+"w": "recommend",
+"p": "verb",
+"d": "to say that something is good or the right thing to do",
+"e": "Doctors recommend regular exercise.",
+"ru": "рекомендовать"
+}
+]
+},
+{
+"id": "5.3w",
+"type": "video",
+"title": "5.3 Video: What would happen if you didn’t drink water?",
+"yt": "9iMGFqMmUFs",
+"intro": "TED-Ed · Mia Nacamulli · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ex": [
+{
+"t": "tf",
+"q": "Babies are more watery than adults.",
+"a": true,
+"why": "Fact: about 75% compared with 55–60%"
+},
+{
+"t": "tf",
+"q": "Bones contain no water at all.",
+"a": false,
+"why": "Myth: they are about 31% water"
+},
+{
+"t": "tf",
+"q": "Everybody needs exactly eight glasses a day.",
+"a": false,
+"why": "Myth: it depends on weight and environment"
+},
+{
+"t": "tf",
+"q": "It is possible to drink too much water.",
+"a": true,
+"why": "Fact: it is called hyponatremia"
+},
+{
+"t": "mc",
+"q": "Which sentence best summarises the video?",
+"o": [
+"Our bodies need the right amount of water — not too little and not too much.",
+"We should drink as much water as possible.",
+"Water is only important for athletes."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "How much of an adult’s brain and heart is water?",
+"o": [
+"about a quarter",
+"about half",
+"almost three quarters"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "How much water do we lose every day, for example through sweat?",
+"o": [
+"two to three litres",
+"half a litre",
+"ten litres"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What happens to a dehydrated brain?",
+"o": [
+"It works harder and can shrink for a short time.",
+"It works faster.",
+"Nothing happens."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What happens to cells when people drink far too much water?",
+"o": [
+"They swell.",
+"They shrink.",
+"They disappear."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What is the recommended daily intake for women?",
+"o": [
+"about 1 litre",
+"about 2–2.7 litres",
+"about 5 litres"
+],
+"a": 1
+}
+]
+},
+{
+"id": "5.3g",
+"type": "grammar",
+"title": "5.3 Grammar: too and enough",
+"rule": "<p><b>too + adjective:</b> It’s too hot to run today., This bag is too heavy for me. — <i>too + adj (+ to + verb)</i></p><p><b>too much / too many:</b> I drank too much coffee., There are too many people here. — <i>much + uncountable · many + countable</i></p><p><b>enough:</b> Are you drinking enough water?, She isn’t old enough to drive. — <i>enough + noun · adjective + enough</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "I can’t drink this tea. It’s ___ hot.",
+"a": [
+"too"
+]
+},
+{
+"t": "gap",
+"q": "You don’t drink ___ water. That’s why you get headaches.",
+"a": [
+"enough"
+]
+},
+{
+"t": "gap",
+"q": "There were too ___ cars on the road this morning.",
+"a": [
+"many"
+]
+},
+{
+"t": "gap",
+"q": "Don’t eat too ___ salt. It’s bad for you.",
+"a": [
+"much"
+]
+},
+{
+"t": "gap",
+"q": "He isn’t tall ___ to reach the top shelf.",
+"a": [
+"enough"
+]
+},
+{
+"t": "gap",
+"q": "The water was too cold ___ swim in.",
+"a": [
+"to"
+]
+},
+{
+"t": "gap",
+"q": "We have ___ chairs for everyone. Let’s start.",
+"a": [
+"enough"
+]
+},
+{
+"t": "gap",
+"q": "I’m too tired ___ go out tonight.",
+"a": [
+"to"
+]
+}
+]
+},
+{
+"id": "s",
+"type": "speaking",
+"title": "Speaking: photos, discussion and opinions",
+"ex": []
+},
+{
+"id": "c",
+"type": "check",
+"title": "Unit check",
+"ex": [
+{
+"t": "mc",
+"q": "Which word or phrase means: “able to learn and understand things quickly”?",
+"o": [
+"brain",
+"clever",
+"separated at birth"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a cell in the brain or body that carries messages”?",
+"o": [
+"intake",
+"identical",
+"neuron"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a discussion where people disagree”?",
+"o": [
+"kidney",
+"argument",
+"separated at birth"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “an animal that hunts and eats other animals”?",
+"o": [
+"neuron",
+"swell",
+"predator"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “exactly the same”?",
+"o": [
+"recommend",
+"kidney",
+"identical"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to move your eyes up to show you are bored or annoyed”?",
+"o": [
+"roll your eyes",
+"eerie",
+"argument"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “isn’t always easy”?",
+"o": [
+"amount",
+"dehydrated",
+"isn’t always plain sailing"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “strange in a mysterious, slightly frightening way”?",
+"o": [
+"eerie",
+"roll your eyes",
+"species"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “needing or wanting to drink”?",
+"o": [
+"separated at birth",
+"brain",
+"thirsty"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “one of two organs that clean your blood and make urine”?",
+"o": [
+"kidney",
+"milestone",
+"species"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to become bigger than normal”?",
+"o": [
+"swell",
+"isn’t always plain sailing",
+"amount"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “the amount of food or drink you take in”?",
+"o": [
+"isn’t always plain sailing",
+"amount",
+"intake"
+],
+"a": 2
+}
+]
+}
+]
 }
 ]
 });
