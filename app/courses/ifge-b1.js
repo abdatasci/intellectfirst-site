@@ -4930,6 +4930,826 @@ IFX.course({
 ]
 }
 ]
+},
+{
+"id": "u7",
+"title": "What if?",
+"topic": "Lessons 7.1–7.3",
+"talk": [
+"Photo talk · Imagine a photo of a young woman with curly hair laughing happily against a blue wall. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a large yellow smiley-face balloon on top of a building. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · What will make students happier? Talk about: a funny film afternoon, smile at three new people every day, outdoor lessons, a dance class, a thank-you note wall, no homework for a week.",
+"Is a robot a good companion for an older person? Why or why not?",
+"What would you do if a robot started to have “a mind of its own”?",
+"Photo talk · Imagine a photo of a child’s finger touching the finger of a white robot hand. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a man in a suit shaking hands with a white humanoid robot in an office. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · Which robot would help the town most? Talk about: a companion robot for elderly people, a robot that cleans the streets, a robot teacher’s assistant, a robot guide for tourists, a robot that delivers shopping, a robot for the hospital.",
+"Discuss and decide · What should the city build? Talk about: a mile-high tower, a huge park, an underground city, floating houses on the river, a car-free centre, a giant sports stadium.",
+"Photo talk · Imagine a photo of a group of glass skyscrapers under a pale blue sky. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a tall construction crane over a city under a dramatic sky. Describe it for one minute: who, where, what is happening, how they feel.",
+"Do cities need taller buildings, or more parks?",
+"Will there be a mile-high building in your lifetime?"
+],
+"lessons": [
+{
+"id": "7.1v",
+"type": "vocab",
+"title": "7.1 Key words",
+"words": [
+{
+"w": "mood",
+"p": "noun",
+"d": "how you feel at a particular time",
+"e": "I’m in a great mood today.",
+"ru": "настроение"
+},
+{
+"w": "expression",
+"p": "noun",
+"d": "the look on someone’s face that shows a feeling",
+"e": "Her expression showed she was surprised.",
+"ru": "выражение (лица)"
+},
+{
+"w": "pose",
+"p": "verb",
+"d": "to put your body or face in a special position",
+"e": "Pose for the photo, please!",
+"ru": "принимать позу, изображать"
+},
+{
+"w": "copy",
+"p": "verb",
+"d": "to do the same as someone else",
+"e": "Babies copy their parents’ faces.",
+"ru": "копировать, повторять"
+},
+{
+"w": "participant",
+"p": "noun",
+"d": "a person who takes part in something",
+"e": "Each participant answered ten questions.",
+"ru": "участник"
+},
+{
+"w": "purpose",
+"p": "noun",
+"d": "the reason why something is done",
+"e": "What is the purpose of this test?",
+"ru": "цель"
+},
+{
+"w": "emotion",
+"p": "noun",
+"d": "a strong feeling, like love, fear or anger",
+"e": "Music can bring out strong emotions.",
+"ru": "эмоция"
+},
+{
+"w": "sceptic",
+"p": "noun",
+"d": "a person who doubts that something is true",
+"e": "The sceptics didn’t believe the results.",
+"ru": "скептик"
+}
+]
+},
+{
+"id": "7.1r",
+"type": "reading",
+"title": "7.1 Reading: Smile and see",
+"text": "If you feel happy, you will probably smile. But does it work the other way round? If you smile, will you feel happier? Scientists have argued about this question for many years.\n\nAn old and famous study suggested that people found cartoons funnier when they held a pen between their teeth, because the pen pushed their face into a kind of smile. But in 2016, 17 different labs tried the same experiment and could not get the same result.\n\nSo Nicholas Coles, a researcher at Stanford University in the USA, decided to organise a giant new study. He invited scientists who believed in the idea and sceptics who didn’t, and they designed the experiment together. In the end, 3,878 participants from 19 countries took part.\n\nThe participants were put into three groups. One group held a pen in their mouths. Another group copied photos of smiling actors. The third group moved the corners of their lips towards their ears and lifted their cheeks. To hide the real purpose of the study, everyone also did other small tasks and some simple maths. After each task, they said how happy they felt.\n\nThe results? People who copied the photos or pulled their lips towards their ears felt noticeably happier. The pen didn’t work so well — perhaps because it makes people bite, not smile. Coles says the effect is small and won’t cure a serious illness like depression. But it shows that our emotions are connected to our bodies. So if you are having a bad day, try a smile. You might feel a little better.\n\nWritten by IF Academy from “Global collaboration led by Stanford researcher shows that a posed smile can improve your mood”, Stanford University (20 October 2022), about a study in the journal Nature Human Behaviour.",
+"ex": [
+{
+"t": "tf",
+"q": "People from 19 countries took part in the study.",
+"a": true,
+"why": "Fact"
+},
+{
+"t": "tf",
+"q": "Holding a pen in your mouth reliably makes you happier.",
+"a": false,
+"why": "Myth: that method didn’t work well"
+},
+{
+"t": "tf",
+"q": "Copying the smiles in photos made people a little happier.",
+"a": true,
+"why": "Fact"
+},
+{
+"t": "tf",
+"q": "A posed smile is strong enough to cure depression.",
+"a": false,
+"why": "Myth: the effect is too small"
+},
+{
+"t": "mc",
+"q": "What happened in 2016?",
+"o": [
+"Coles started his study.",
+"17 labs couldn’t repeat the pen study.",
+"The pen study was first done.",
+"The results were published."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Who designed the new study?",
+"o": [
+"only believers",
+"only sceptics",
+"both believers and sceptics",
+"a group of actors"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Why did participants do maths problems?",
+"o": [
+"to hide the real purpose",
+"to make them sad",
+"to test their intelligence",
+"to win a prize"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which method did NOT work well?",
+"o": [
+"copying photos",
+"pulling lips towards the ears",
+"holding a pen in the mouth",
+"lifting the cheeks"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What does the study show, according to Coles?",
+"o": [
+"Emotions are connected to the body.",
+"Smiling cures illness.",
+"Photos make people sad.",
+"Maths makes people happy."
+],
+"a": 0
+}
+]
+},
+{
+"id": "7.1g",
+"type": "grammar",
+"title": "7.1 Grammar: The first conditional",
+"rule": "<p><b>if + present, will + verb:</b> If you smile, you’ll feel better., If it rains, we won’t go out. — <i>real and possible</i></p><p><b>will first:</b> You’ll feel better if you smile. — <i>no comma when if is in the middle</i></p><p><b>unless = if … not:</b> You won’t pass unless you study., = You won’t pass if you don’t study. — <i>unless + positive verb</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "If you smile at people, they ___ smile back.",
+"a": [
+"will"
+]
+},
+{
+"t": "gap",
+"q": "If it ___ tomorrow, we’ll stay at home. (snow)",
+"a": [
+"snows"
+]
+},
+{
+"t": "gap",
+"q": "I won’t go ___ you come with me.",
+"a": [
+"unless"
+]
+},
+{
+"t": "gap",
+"q": "What will you do ___ you miss the bus?",
+"a": [
+"if"
+]
+},
+{
+"t": "gap",
+"q": "If she doesn’t hurry, she ___ be late.",
+"a": [
+"will"
+]
+},
+{
+"t": "gap",
+"q": "We’ll ___ a picnic if the weather is nice. (have)",
+"a": [
+"have"
+]
+},
+{
+"t": "gap",
+"q": "If he ___ more, he’ll feel less tired. (sleep)",
+"a": [
+"sleeps"
+]
+},
+{
+"t": "gap",
+"q": "You ___ lose weight unless you change your diet.",
+"a": [
+"won’t"
+]
+}
+]
+},
+{
+"id": "7.2v",
+"type": "vocab",
+"title": "7.2 Key words",
+"words": [
+{
+"w": "humanoid",
+"p": "adjective",
+"d": "looking and behaving like a human",
+"e": "The humanoid robot could walk and wave.",
+"ru": "человекоподобный"
+},
+{
+"w": "companion",
+"p": "noun",
+"d": "a person or animal you spend time with",
+"e": "Her dog is her best companion.",
+"ru": "компаньон, спутник"
+},
+{
+"w": "sassy",
+"p": "adjective",
+"d": "bold, confident and a little cheeky",
+"e": "The sassy little girl answered back.",
+"ru": "дерзкий, бойкий"
+},
+{
+"w": "taken aback",
+"p": "phrase",
+"d": "very surprised or shocked",
+"e": "I was taken aback by his rude question.",
+"ru": "застигнутый врасплох"
+},
+{
+"w": "a mind of its own",
+"p": "phrase",
+"d": "(of a thing) seeming to act without anyone controlling it",
+"e": "My old printer has a mind of its own.",
+"ru": "своевольный, «сам по себе»"
+},
+{
+"w": "a splash of colour",
+"p": "phrase",
+"d": "a bit of bright colour that makes something less dull",
+"e": "The red sofa adds a splash of colour to the room.",
+"ru": "яркое пятно"
+},
+{
+"w": "expressive",
+"p": "adjective",
+"d": "clearly showing feelings or thoughts",
+"e": "The actor has very expressive eyes.",
+"ru": "выразительный"
+},
+{
+"w": "elderly",
+"p": "adjective",
+"d": "old (a polite word)",
+"e": "My elderly neighbour lives alone.",
+"ru": "пожилой"
+}
+]
+},
+{
+"id": "7.2l",
+"type": "podcast",
+"title": "7.2 Podcast: Would you like a robot companion?",
+"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-250918",
+"series": "6 Minute English",
+"intro": "BBC Learning English · 6 Minute English · 18 Sep 2025 · 6 min. Listen once for the main idea, then again for the questions.",
+"ex": [
+{
+"t": "tf",
+"q": "Abi is about 110 cm tall.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "Abi has small, quiet eyes.",
+"a": false,
+"why": "False: she has large, expressive eyes"
+},
+{
+"t": "tf",
+"q": "Residents say Abi brings them joy.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "Beth got the quiz answer wrong.",
+"a": false,
+"why": "False: she said Wall-E, which was right"
+},
+{
+"t": "mc",
+"q": "Which film robot collects rubbish on an empty Earth in the year 2805?",
+"o": [
+"Roz",
+"Wall-E",
+"R2D2"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Why doesn’t Neil want a robot at home?",
+"o": [
+"He already has enough people at home.",
+"Robots are too expensive.",
+"He is afraid of robots."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Why do engineers make robots look like friendly cartoon characters?",
+"o": [
+"so people feel safe with them",
+"so they are cheaper",
+"so they can fly"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "When did Grace Brown build Abi?",
+"o": [
+"during five months with no human contact in the pandemic",
+"at university",
+"last summer"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Who does Grace’s company make robots for?",
+"o": [
+"elderly people in care homes",
+"factories",
+"schools"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Abi is modelled on…",
+"o": [
+"a six- or seven-year-old child",
+"a teenager",
+"a pet dog"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What special thing can Abi do with her hand?",
+"o": [
+"blow bubbles",
+"paint pictures",
+"play the piano"
+],
+"a": 0
+}
+]
+},
+{
+"id": "7.2g",
+"type": "grammar",
+"title": "7.2 Grammar: The second conditional",
+"rule": "<p><b>if + past simple, would + verb:</b> If I had a robot, it would do my homework., If robots were cheaper, more people would buy them. — <i>imaginary · not real now</i></p><p><b>If I were you…:</b> If I were you, I’d try it., If she were here, she’d help. — <i>were for all persons · giving advice</i></p><p><b>questions:</b> What would you do if you met a robot?, Would you feel happy if…? — <i>would + subject + verb</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "If I ___ a robot, I’d ask it to cook dinner. (have)",
+"a": [
+"had"
+]
+},
+{
+"t": "gap",
+"q": "If I were you, I ___ buy that phone.",
+"a": [
+"wouldn’t"
+]
+},
+{
+"t": "gap",
+"q": "What ___ you do if you won a million dollars?",
+"a": [
+"would"
+]
+},
+{
+"t": "gap",
+"q": "If she ___ more time, she would learn Japanese. (have)",
+"a": [
+"had"
+]
+},
+{
+"t": "gap",
+"q": "If I ___ you, I’d talk to her. (be)",
+"a": [
+"were"
+]
+},
+{
+"t": "gap",
+"q": "He would travel more if he ___ afraid of flying. (not be)",
+"a": [
+"weren’t"
+]
+},
+{
+"t": "gap",
+"q": "If robots could feel, ___ they be our friends?",
+"a": [
+"would"
+]
+},
+{
+"t": "gap",
+"q": "We’d go to the beach if it ___ sunny. (be)",
+"a": [
+"was"
+]
+}
+]
+},
+{
+"id": "7.3v",
+"type": "vocab",
+"title": "7.3 Key words",
+"words": [
+{
+"w": "skyscraper",
+"p": "noun",
+"d": "a very tall modern building",
+"e": "New York is famous for its skyscrapers.",
+"ru": "небоскрёб"
+},
+{
+"w": "architect",
+"p": "noun",
+"d": "a person who designs buildings",
+"e": "The architect showed us her plans.",
+"ru": "архитектор"
+},
+{
+"w": "weight",
+"p": "noun",
+"d": "how heavy something is",
+"e": "The bridge can hold a weight of 40 tonnes.",
+"ru": "вес"
+},
+{
+"w": "concrete",
+"p": "noun",
+"d": "a hard building material made from cement, sand and water",
+"e": "The walls are made of concrete.",
+"ru": "бетон"
+},
+{
+"w": "steel",
+"p": "noun",
+"d": "a very strong metal",
+"e": "Steel bars make the concrete stronger.",
+"ru": "сталь"
+},
+{
+"w": "lift",
+"p": "noun",
+"d": "a machine that carries people up and down in a building",
+"e": "Let’s take the lift to the tenth floor.",
+"ru": "лифт"
+},
+{
+"w": "wind",
+"p": "noun",
+"d": "moving air",
+"e": "The wind was so strong that the trees bent.",
+"ru": "ветер"
+},
+{
+"w": "sway",
+"p": "verb",
+"d": "to move slowly from side to side",
+"e": "The tall trees swayed in the wind.",
+"ru": "раскачиваться"
+}
+]
+},
+{
+"id": "7.3w",
+"type": "video",
+"title": "7.3 Video: Will there ever be a mile-high skyscraper?",
+"yt": "kF54-camgCg",
+"intro": "TED-Ed · Stefan Al · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ex": [
+{
+"t": "tf",
+"q": "The mile-high tower from 1956 was built in the end.",
+"a": false,
+"why": "Myth: it was never built"
+},
+{
+"t": "tf",
+"q": "In tall buildings, the upper floors press down on the lower ones.",
+"a": true,
+"why": "Fact"
+},
+{
+"t": "tf",
+"q": "Concrete with steel bars inside is very strong.",
+"a": true,
+"why": "Fact"
+},
+{
+"t": "tf",
+"q": "Tall buildings never move in the wind.",
+"a": false,
+"why": "Myth: they can sway"
+},
+{
+"t": "mc",
+"q": "Which sentence best summarises the video?",
+"o": [
+"New materials and ideas have solved old problems, so a mile-high building may soon be possible.",
+"A mile-high building will never be possible.",
+"Tall buildings are too dangerous to build."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Who proposed the mile-high skyscraper in 1956?",
+"o": [
+"Frank Lloyd Wright",
+"Gustave Eiffel",
+"Stefan Al"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "How did ancient builders deal with the weight of tall buildings?",
+"o": [
+"They used wide bases and narrower tops.",
+"They used glass walls.",
+"They built underground."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What stops a building from sinking or leaning?",
+"o": [
+"steel piles in the ground",
+"very light walls",
+"a flat roof"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What is a tuned mass damper?",
+"o": [
+"a heavy weight that moves against the building’s movement",
+"a fast lift",
+"a type of window"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What has helped with the problem of waiting for lifts?",
+"o": [
+"faster lifts with smarter computer systems",
+"more stairs",
+"fewer floors"
+],
+"a": 0
+}
+]
+},
+{
+"id": "7.3g",
+"type": "grammar",
+"title": "7.3 Grammar: Possibility: may, might, could",
+"rule": "<p><b>may / might / could + verb:</b> A mile-high tower might be built soon., It could take ten years. — <i>possible, not certain</i></p><p><b>negative:</b> It may not be safe., They might not finish on time. — <i>may not · might not (not: couldn’t for possibility)</i></p><p><b>compare:</b> It will rain. (sure), It might rain. (possible) — <i>will = certain · might = maybe</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "Take an umbrella. It ___ rain later.",
+"a": [
+"might"
+]
+},
+{
+"t": "gap",
+"q": "The new building ___ not be ready until 2030.",
+"a": [
+"may"
+]
+},
+{
+"t": "gap",
+"q": "I’m not sure, but the lift ___ be broken.",
+"a": [
+"could"
+]
+},
+{
+"t": "gap",
+"q": "She might ___ to the party. She isn’t sure yet. (come)",
+"a": [
+"come"
+]
+},
+{
+"t": "gap",
+"q": "We could ___ the tower tomorrow if it’s open. (visit)",
+"a": [
+"visit"
+]
+},
+{
+"t": "gap",
+"q": "Don’t touch that! It could ___ dangerous.",
+"a": [
+"be"
+]
+},
+{
+"t": "gap",
+"q": "He might ___ be at home. His car isn’t here.",
+"a": [
+"not"
+]
+},
+{
+"t": "gap",
+"q": "In the future, people ___ live on the moon.",
+"a": [
+"might"
+]
+}
+]
+},
+{
+"id": "s",
+"type": "speaking",
+"title": "Speaking: photos, discussion and opinions",
+"ex": []
+},
+{
+"id": "c",
+"type": "check",
+"title": "Unit check",
+"ex": [
+{
+"t": "mc",
+"q": "Which word or phrase means: “how you feel at a particular time”?",
+"o": [
+"concrete",
+"mood",
+"humanoid"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to put your body or face in a special position”?",
+"o": [
+"concrete",
+"pose",
+"copy"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a person who takes part in something”?",
+"o": [
+"mood",
+"participant",
+"wind"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a strong feeling, like love, fear or anger”?",
+"o": [
+"architect",
+"emotion",
+"copy"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “looking and behaving like a human”?",
+"o": [
+"pose",
+"humanoid",
+"emotion"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “bold, confident and a little cheeky”?",
+"o": [
+"concrete",
+"sassy",
+"elderly"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “(of a thing) seeming to act without anyone controlling it”?",
+"o": [
+"a splash of colour",
+"a mind of its own",
+"architect"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “clearly showing feelings or thoughts”?",
+"o": [
+"purpose",
+"expressive",
+"copy"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a very tall modern building”?",
+"o": [
+"skyscraper",
+"copy",
+"sceptic"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “how heavy something is”?",
+"o": [
+"weight",
+"participant",
+"steel"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a very strong metal”?",
+"o": [
+"steel",
+"copy",
+"pose"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “moving air”?",
+"o": [
+"sceptic",
+"a splash of colour",
+"wind"
+],
+"a": 2
+}
+]
+}
+]
 }
 ]
 });

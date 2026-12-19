@@ -6915,5 +6915,138 @@
 "something you are not good at"
 ]
 ]
+},
+"ifge-b1-7-1": {
+"article": {
+"url": "https://news.stanford.edu/2022/10/20/posing-smiles-can-brighten-mood/",
+"slides": [
+7,
+8,
+9
+],
+"title": "Global collaboration led by Stanford researcher shows that a posed smile can improve your mood"
+},
+"words": [
+[
+"mood",
+"how you feel at a particular time"
+],
+[
+"expression",
+"the look on someone’s face that shows a feeling"
+],
+[
+"pose",
+"to put your body or face in a special position"
+],
+[
+"copy",
+"to do the same as someone else"
+],
+[
+"participant",
+"a person who takes part in something"
+],
+[
+"purpose",
+"the reason why something is done"
+],
+[
+"emotion",
+"a strong feeling, like love, fear or anger"
+],
+[
+"sceptic",
+"a person who doubts that something is true"
+]
+]
+},
+"ifge-b1-7-2": {
+"podcast": {
+"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-250918",
+"slides": [
+7
+],
+"title": "Would you like a robot companion?",
+"series": "6 Minute English"
+},
+"words": [
+[
+"humanoid",
+"looking and behaving like a human"
+],
+[
+"companion",
+"a person or animal you spend time with"
+],
+[
+"sassy",
+"bold, confident and a little cheeky"
+],
+[
+"taken aback",
+"very surprised or shocked"
+],
+[
+"a mind of its own",
+"(of a thing) seeming to act without anyone controlling it"
+],
+[
+"a splash of colour",
+"a bit of bright colour that makes something less dull"
+],
+[
+"expressive",
+"clearly showing feelings or thoughts"
+],
+[
+"elderly",
+"old (a polite word)"
+]
+]
+},
+"ifge-b1-7-3": {
+"video": {
+"yt": "kF54-camgCg",
+"slides": [
+7
+],
+"title": "Will there ever be a mile-high skyscraper?",
+"src": "TED-Ed · YouTube"
+},
+"words": [
+[
+"skyscraper",
+"a very tall modern building"
+],
+[
+"architect",
+"a person who designs buildings"
+],
+[
+"weight",
+"how heavy something is"
+],
+[
+"concrete",
+"a hard building material made from cement, sand and water"
+],
+[
+"steel",
+"a very strong metal"
+],
+[
+"lift",
+"a machine that carries people up and down in a building"
+],
+[
+"wind",
+"moving air"
+],
+[
+"sway",
+"to move slowly from side to side"
+]
+]
 }
 }
