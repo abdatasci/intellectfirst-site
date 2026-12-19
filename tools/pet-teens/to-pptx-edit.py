@@ -2,6 +2,7 @@
 """Editable PowerPoint versions of the IF PET Teens decks (real text boxes, the same slides and clicks as the site).
 
     python3 tools/pet-teens/to-pptx-edit.py <out folder> [unit numbers]
+    python3 tools/<course>/to-pptx-edit.py --site [unit numbers]   -> lessons/<deck>/slides.pptx (Teaching materials)
 
 Fonts: Cambria (headings) and Calibri (text), the IF brand pair, so the files look right on any Mac or PC.
 Answers appear on click, as on the site: in the gap exercises the answer appears at the end of the line.
@@ -21,6 +22,7 @@ def _load(f):
 UNITS = [_load(f) for f in sorted((f for f in os.listdir(HERE) if re.match(r'unit\d+\.py$', f)), key=lambda f: int(re.findall(r'\d+', f)[0]))]
 U = UNITS[0]
 OUT = sys.argv[1]
+SITE = OUT == '--site'
 # Course settings: tools/pet-teens uses the defaults; another course folder links to this script and sets them in course.py.
 _C = _load('course.py') if os.path.exists(os.path.join(HERE, 'course.py')) else None
 P2_CHIP = getattr(_C, 'P2_CHIP', 'PET Part 2'); P3_CHIP = getattr(_C, 'P3_CHIP', 'PET Part 3')
@@ -32,6 +34,11 @@ def PTS(px): return Pt(px * 0.6667)
 NAVY, GOLD, INK, GREY, PAPER, CARD, LINE, GREEN, RED, SAND = '1A2744', 'B8902E', '1A2744', '4B5563', 'FBF9F4', 'FFFFFF', 'E8E4DA', '2E7D55', 'B4473C', 'F3E7C6'
 HF, BF = 'Cambria', 'Calibri'
 L = 'ABCDEFGH'
+
+def jpg_of(path, size=None):   # photos as JPEG: a PNG copy made each deck about 3 MB
+    im = Image.open(path).convert('RGB')
+    if size: im.thumbnail(size)
+    b = io.BytesIO(); im.save(b, 'JPEG', quality=85); b.seek(0); return b
 
 def png_of(path, size=None):
     im = Image.open(path).convert('RGBA')
@@ -360,7 +367,7 @@ def deck(les, exn):
                 s = new(eb, ('PET Speaking Part 2' if _C is None else b['title']) + ': photo ' + ab, f'Student {ab}: talk about the photo for one minute. Student {"BA"[k]}: listen, then answer the question.', [('1 min each', ''), (P2_CHIP, ''), ws]); G = []
                 im = Image.open(os.path.join(HERE, 'photos', ph['img'])); r = min(860 / im.width, 560 / im.height); w_, h_ = im.width * r, im.height * r
                 box(s, 54, 168, 880, 580, fill='F2F1EE', line=None)
-                s.shapes.add_picture(png_of(os.path.join(HERE, 'photos', ph['img']), (1600, 1600)), X(54 + (880 - w_) / 2), X(168 + (580 - h_) / 2), X(w_), X(h_))
+                s.shapes.add_picture(jpg_of(os.path.join(HERE, 'photos', ph['img']), (1600, 1600)), X(54 + (880 - w_) / 2), X(168 + (580 - h_) / 2), X(w_), X(h_))
                 text(s, 54, 752, 880, 22, f'Photo: {ph["credit"]} / Unsplash', size=11, color='6B7280')
                 text(s, 956, 168, 420, 24, 'TALK ABOUT', size=13, bold=True, color=GOLD)
                 for i, q in enumerate(b['prompts']):
@@ -398,9 +405,12 @@ if __name__ == '__main__':
     only = set(sys.argv[2:])
     for UM in UNITS:
         if only and UM.UNIT['n'] not in only: continue
-        U = UM; od = os.path.join(OUT, f'Unit {U.UNIT["n"]}'); os.makedirs(od, exist_ok=True)
+        U = UM; od = os.path.join(OUT, f'Unit {U.UNIT["n"]}')
+        if not SITE: os.makedirs(od, exist_ok=True)
         for les in U.LESSONS:
             exn = {bi: bi + 1 for bi in range(len(les['blocks']))}
             prs = deck(les, exn)
-            f = os.path.join(od, f'{les["n"]} {les["title"]} – slides.pptx'); prs.save(f)
+            # --site: the copy teachers on the Teacher plan download in IF Classroom → Teaching materials (lessons/<deck>/slides.pptx)
+            f = os.path.join(ROOT, 'lessons', f'{getattr(_C, "PREFIX", "pet-teens")}-{les["id"]}', 'slides.pptx') if SITE else os.path.join(od, f'{les["n"]} {les["title"]} – slides.pptx')
+            prs.save(f)
             print(f, len(prs.slides), 'slides')
