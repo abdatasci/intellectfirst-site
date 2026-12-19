@@ -1650,6 +1650,826 @@ IFX.course({
 ]
 }
 ]
+},
+{
+"id": "u3",
+"title": "Experiences",
+"topic": "Lessons 3.1–3.3",
+"talk": [
+"Photo talk · Imagine a photo of a long canal with old buildings and people walking beside the water. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of two people in warm coats walking along a snowy city street. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · What new experience should the class try? Talk about: a cooking class, a walk in a part of town nobody knows, a climbing wall, a visit to a farm, a night at the theatre, a day without phones.",
+"Why do you think people’s feelings about whales changed?",
+"Is whale watching good or bad for whales, in your opinion?",
+"Photo talk · Imagine a photo of a humpback whale jumping out of the blue sea. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a whale’s tail above dark water, with misty mountains behind. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · How can our school help the ocean? Talk about: no plastic bottles in school, a beach or river clean-up day, a film evening about the ocean, money for an ocean charity, a poster competition, a talk from a marine scientist.",
+"Discuss and decide · How can your friend stay calm? Talk about: practise with a timer at home, take deep breaths, sleep well the night before, think about the goal, not the problems, study with a friend, go for a walk before the exam.",
+"Photo talk · Imagine a photo of a young woman singing into a microphone on a stage. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a stressed young man holding his head at a desk with a laptop. Describe it for one minute: who, where, what is happening, how they feel.",
+"Is a little pressure good for us?",
+"Which tip from the video would help you most?"
+],
+"lessons": [
+{
+"id": "3.1v",
+"type": "vocab",
+"title": "3.1 Key words",
+"words": [
+{
+"w": "variety",
+"p": "noun",
+"d": "a lot of different things",
+"e": "I like variety in my food.",
+"ru": "разнообразие"
+},
+{
+"w": "explore",
+"p": "verb",
+"d": "to travel around a place to learn about it",
+"e": "We explored the old town on foot.",
+"ru": "исследовать"
+},
+{
+"w": "location",
+"p": "noun",
+"d": "a place or position",
+"e": "The app shows your location on a map.",
+"ru": "место, местоположение"
+},
+{
+"w": "track",
+"p": "verb",
+"d": "to follow where something or someone goes",
+"e": "The phone tracked how far I walked.",
+"ru": "отслеживать"
+},
+{
+"w": "mood",
+"p": "noun",
+"d": "the way you feel at a particular time",
+"e": "Sunny weather puts me in a good mood.",
+"ru": "настроение"
+},
+{
+"w": "scan",
+"p": "noun",
+"d": "a medical picture of the inside of the body",
+"e": "The doctor looked at the brain scan.",
+"ru": "снимок, сканирование"
+},
+{
+"w": "link",
+"p": "noun",
+"d": "a connection between two things",
+"e": "There is a link between sleep and mood.",
+"ru": "связь"
+},
+{
+"w": "route",
+"p": "noun",
+"d": "the way you go from one place to another",
+"e": "Let’s take a different route home today.",
+"ru": "маршрут"
+}
+]
+},
+{
+"id": "3.1r",
+"type": "reading",
+"title": "3.1 Reading: Something new every day",
+"text": "Have you ever walked home a different way just for fun? Or have you visited a part of your town that you have never seen before? According to scientists in the USA, these small adventures may make us happier.\n\nResearchers from New York University and the University of Miami wanted to find out if variety in our daily lives is linked to our mood. For three to four months, they tracked the locations of people in New York and Miami with GPS on their phones. They also sent the participants text messages and asked them how they were feeling.\n\nThe results were clear. On days when people visited more places, and spent their time in different locations, they felt more positive. They said they felt happier, more excited, more relaxed and stronger.\n\nAbout half of the participants also had brain scans. The scientists found that, in people with the strongest link between variety and happiness, two parts of the brain worked together more closely. One part is connected with new things, and the other with rewards.\n\nThe researchers did the study before the COVID-19 pandemic, when people could move around freely. But they say that even small changes can help. You don’t need to fly to another country. Try a walk around the block, exercise in a new way, or take a different route to the shops. Professor Catherine Hartley also says that the link probably works both ways: when we feel good, we want to explore more.\n\nWritten by IF Academy from “New and diverse experiences linked to enhanced happiness, new study shows”, New York University (18 May 2020), about a study in the journal Nature Neuroscience.",
+"ex": [
+{
+"t": "tf",
+"q": "The study took place in New York and Miami.",
+"a": true,
+"why": "Fact"
+},
+{
+"t": "tf",
+"q": "The researchers asked people about their mood by text message.",
+"a": true,
+"why": "Fact"
+},
+{
+"t": "tf",
+"q": "People felt happier on days when they stayed at home.",
+"a": false,
+"why": "Myth: on days with more variety"
+},
+{
+"t": "tf",
+"q": "You need to travel abroad to feel the benefits.",
+"a": false,
+"why": "Myth: small changes can help"
+},
+{
+"t": "mc",
+"q": "How long did the researchers track the participants?",
+"o": [
+"one week",
+"one month",
+"three to four months",
+"two years"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "How did the participants report their feelings?",
+"o": [
+"by text message",
+"in a diary",
+"in interviews",
+"by email"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "When did people feel more positive?",
+"o": [
+"on days at home",
+"on days when they visited more places",
+"at the weekend only",
+"after long sleeps"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What did the brain scans show?",
+"o": [
+"The brain gets tired from new places.",
+"Two parts of the brain worked together more closely.",
+"The brain stops working after a routine.",
+"Nothing changed."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What does Professor Hartley say about the link?",
+"o": [
+"It works in both directions.",
+"It is only true in big cities.",
+"It is not important.",
+"It only works for children."
+],
+"a": 0
+}
+]
+},
+{
+"id": "3.1g",
+"type": "grammar",
+"title": "3.1 Grammar: Present perfect for experiences",
+"rule": "<p><b>form:</b> I have visited Almaty. · She has seen a whale., They haven’t tried sushi. — <i>have / has + past participle</i></p><p><b>ever and never:</b> Have you ever walked home a different way?, I’ve never been to Miami. — <i>ever in questions · never = not ever</i></p><p><b>been or gone?:</b> He has been to London. (and he came back), He has gone to London. (he is there now) — <i>been = went and returned</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "Have you ___ tried rock climbing?",
+"a": [
+"ever"
+]
+},
+{
+"t": "gap",
+"q": "I’ve ___ been to the mountains. I’d love to go!",
+"a": [
+"never"
+]
+},
+{
+"t": "gap",
+"q": "She ___ visited twelve countries.",
+"a": [
+"has"
+]
+},
+{
+"t": "gap",
+"q": "We have ___ a lot of new places this year. (see)",
+"a": [
+"seen"
+]
+},
+{
+"t": "gap",
+"q": "My brother isn’t here. He has ___ to the shop.",
+"a": [
+"gone"
+]
+},
+{
+"t": "gap",
+"q": "Have you ever ___ to Turkey? Yes, twice.",
+"a": [
+"been"
+]
+},
+{
+"t": "gap",
+"q": "They ___ never eaten Indian food.",
+"a": [
+"have"
+]
+},
+{
+"t": "gap",
+"q": "Has your teacher ever ___ in another country? (live)",
+"a": [
+"lived"
+]
+}
+]
+},
+{
+"id": "3.2v",
+"type": "vocab",
+"title": "3.2 Key words",
+"words": [
+{
+"w": "species",
+"p": "noun",
+"d": "a group of animals or plants of the same type",
+"e": "There are many species of whale.",
+"ru": "вид (животных)"
+},
+{
+"w": "hunt",
+"p": "verb",
+"d": "to chase and kill animals for food or other things",
+"e": "People hunted whales for their oil.",
+"ru": "охотиться"
+},
+{
+"w": "coast",
+"p": "noun",
+"d": "the land next to the sea",
+"e": "We drove along the coast.",
+"ru": "побережье"
+},
+{
+"w": "endangered",
+"p": "adjective",
+"d": "in danger of disappearing completely",
+"e": "Many whales are still endangered.",
+"ru": "находящийся под угрозой исчезновения"
+},
+{
+"w": "turning point",
+"p": "noun",
+"d": "a moment when a situation starts to change",
+"e": "That match was a turning point in her career.",
+"ru": "поворотный момент"
+},
+{
+"w": "didn’t stand a chance",
+"p": "phrase",
+"d": "had no possibility of success or escape",
+"e": "The small boat didn’t stand a chance in the storm.",
+"ru": "не было ни шанса"
+},
+{
+"w": "ban",
+"p": "noun",
+"d": "an official rule that says people must not do something",
+"e": "There is a ban on smoking in the building.",
+"ru": "запрет"
+},
+{
+"w": "plastic",
+"p": "noun",
+"d": "a light material made from chemicals, used for bags and bottles",
+"e": "There is too much plastic in the sea.",
+"ru": "пластик"
+}
+]
+},
+{
+"id": "3.2l",
+"type": "podcast",
+"title": "3.2 Podcast: Have you ever seen a whale?",
+"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-251002",
+"series": "6 Minute English",
+"intro": "BBC Learning English · 6 Minute English · 2 Oct 2025 · 6 min. Listen once for the main idea, then again for the questions.",
+"ex": [
+{
+"t": "tf",
+"q": "Georgie guessed the quiz answer correctly.",
+"a": false,
+"why": "False: she guessed the pygmy right whale"
+},
+{
+"t": "tf",
+"q": "Humans have hunted whales for at least a thousand years.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "Recordings of whale songs became popular in the 1970s.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "The ban on whaling has not helped any species.",
+"a": false,
+"why": "False: it has protected many species"
+},
+{
+"t": "mc",
+"q": "Which is the smallest kind of whale?",
+"o": [
+"the beluga whale",
+"the vaquita",
+"the pygmy right whale"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Where did Phil see a whale?",
+"o": [
+"from the coast in Patagonia",
+"from a plane over Canada",
+"in an aquarium"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "How long can a blue whale be?",
+"o": [
+"up to 3 metres",
+"up to 30 metres",
+"up to 300 metres"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Why were blue whales hard to catch with old wooden boats?",
+"o": [
+"They were too fast.",
+"They lived too deep.",
+"They hid in ice."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What did a Norwegian whaler invent around 1870?",
+"o": [
+"a fast sail",
+"an exploding harpoon",
+"a fishing net"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "About how many whales were killed in the 20th century?",
+"o": [
+"30,000",
+"300,000",
+"over three million"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What new dangers do whales face today?",
+"o": [
+"plastic and changes in the ocean",
+"cold winters",
+"too much food"
+],
+"a": 0
+}
+]
+},
+{
+"id": "3.2g",
+"type": "grammar",
+"title": "3.2 Grammar: Present perfect or past simple?",
+"rule": "<p><b>present perfect:</b> I’ve seen a whale., Have you ever been on a boat trip? — <i>no time · experience · life up to now</i></p><p><b>past simple:</b> I saw it in Patagonia in 2019., When did you go? — <i>yesterday · last year · in 2019 · ago · when?</i></p><p><b>a conversation:</b> A: Have you ever seen a whale?, B: Yes, I have. I saw one last summer. It was amazing! — <i>start with the present perfect, add details with the past simple</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "I ___ a whale two years ago. (see)",
+"a": [
+"saw"
+]
+},
+{
+"t": "gap",
+"q": "Have you ever ___ on a boat? (be)",
+"a": [
+"been"
+]
+},
+{
+"t": "gap",
+"q": "When ___ you go to Patagonia?",
+"a": [
+"did"
+]
+},
+{
+"t": "gap",
+"q": "She has ___ swum in the ocean. She’s scared of deep water.",
+"a": [
+"never"
+]
+},
+{
+"t": "gap",
+"q": "We ___ to the coast last weekend. (go)",
+"a": [
+"went"
+]
+},
+{
+"t": "gap",
+"q": "I’ve ___ that film three times. (watch)",
+"a": [
+"watched"
+]
+},
+{
+"t": "gap",
+"q": "___ you ever eaten seaweed?",
+"a": [
+"Have"
+]
+},
+{
+"t": "gap",
+"q": "They ___ the museum yesterday. (visit)",
+"a": [
+"visited"
+]
+}
+]
+},
+{
+"id": "3.3v",
+"type": "vocab",
+"title": "3.3 Key words",
+"words": [
+{
+"w": "pressure",
+"p": "noun",
+"d": "a feeling that you must do well and that it’s very important",
+"e": "She works well under pressure.",
+"ru": "давление, напряжение"
+},
+{
+"w": "choke",
+"p": "verb",
+"d": "to fail at something important because you are nervous",
+"e": "He choked in the final and lost.",
+"ru": "растеряться, «сломаться»"
+},
+{
+"w": "nerves",
+"p": "noun",
+"d": "a feeling of worry before something important",
+"e": "I always get nerves before a test.",
+"ru": "нервы, волнение"
+},
+{
+"w": "perform",
+"p": "verb",
+"d": "to do a task or show in front of people",
+"e": "She performed brilliantly in the concert.",
+"ru": "выступать, выполнять"
+},
+{
+"w": "focus",
+"p": "noun",
+"d": "attention on one thing",
+"e": "You need focus to win at chess.",
+"ru": "концентрация"
+},
+{
+"w": "skill",
+"p": "noun",
+"d": "the ability to do something well",
+"e": "Swimming is an important skill.",
+"ru": "навык, умение"
+},
+{
+"w": "practise",
+"p": "verb",
+"d": "to do something many times to get better at it",
+"e": "He practises the guitar every day.",
+"ru": "тренироваться"
+},
+{
+"w": "routine",
+"p": "noun",
+"d": "a fixed set of actions you do in the same way each time",
+"e": "Before a match, she has a short routine.",
+"ru": "ритуал, привычная последовательность"
+}
+]
+},
+{
+"id": "3.3w",
+"type": "video",
+"title": "3.3 Video: How to stay calm under pressure",
+"yt": "CqgmozFr_GM",
+"intro": "TED-Ed · Noa Kageyama and Pen-Pen Chen · YouTube · 4 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ex": [
+{
+"t": "tf",
+"q": "Only beginners choke under pressure.",
+"a": false,
+"why": "Myth: experts choke too"
+},
+{
+"t": "tf",
+"q": "Thinking too much about an easy skill can make you worse at it.",
+"a": true,
+"why": "Fact"
+},
+{
+"t": "tf",
+"q": "Practising under stress can help you later.",
+"a": true,
+"why": "Fact"
+},
+{
+"t": "tf",
+"q": "It is better to think about your arms than about where the ball is going.",
+"a": false,
+"why": "Myth: focus on the goal"
+},
+{
+"t": "mc",
+"q": "Which sentence best summarises the video?",
+"o": [
+"Pressure can make experts fail, but there are ways to stay calm and perform well.",
+"Nerves always help us do better.",
+"Only athletes have problems with pressure."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "In the 2004 study, which students did worse?",
+"o": [
+"the stressed students, on the harder problems",
+"all students, on easy problems",
+"the calm students"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What happened to the golfers who thought about how they moved?",
+"o": [
+"They played better.",
+"Their accuracy went down.",
+"Nothing changed."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which dart players did worse when they were anxious?",
+"o": [
+"those who never practised under stress",
+"those who practised every day",
+"the youngest players"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which of these is a pre-performance routine?",
+"o": [
+"taking deep breaths",
+"eating a big meal",
+"watching TV"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What should you focus on, according to the video?",
+"o": [
+"the goal, like the flight of the ball",
+"your arms and legs",
+"the crowd"
+],
+"a": 0
+}
+]
+},
+{
+"id": "3.3g",
+"type": "grammar",
+"title": "3.3 Grammar: Present perfect with for and since",
+"rule": "<p><b>for + a period of time:</b> I’ve played the piano for ten years., She’s lived here for six months. — <i>for two hours · for a long time</i></p><p><b>since + a point in time:</b> He’s been a coach since 2019., I’ve known her since I was five. — <i>since Monday · since 2019 · since I was a child</i></p><p><b>How long…?:</b> How long have you played tennis?, How long has she been nervous? — <i>How long + have / has + subject + past participle</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "I’ve played the guitar ___ 2018.",
+"a": [
+"since"
+]
+},
+{
+"t": "gap",
+"q": "She has studied English ___ six years.",
+"a": [
+"for"
+]
+},
+{
+"t": "gap",
+"q": "How ___ have you known your best friend?",
+"a": [
+"long"
+]
+},
+{
+"t": "gap",
+"q": "We’ve ___ in this town since I was ten. (live)",
+"a": [
+"lived"
+]
+},
+{
+"t": "gap",
+"q": "He ___ been a teacher for twenty years.",
+"a": [
+"has"
+]
+},
+{
+"t": "gap",
+"q": "They haven’t ___ each other since the summer. (see)",
+"a": [
+"seen"
+]
+},
+{
+"t": "gap",
+"q": "I’ve been here ___ nine o’clock.",
+"a": [
+"since"
+]
+},
+{
+"t": "gap",
+"q": "How long ___ your sister had her dog?",
+"a": [
+"has"
+]
+}
+]
+},
+{
+"id": "s",
+"type": "speaking",
+"title": "Speaking: photos, discussion and opinions",
+"ex": []
+},
+{
+"id": "c",
+"type": "check",
+"title": "Unit check",
+"ex": [
+{
+"t": "mc",
+"q": "Which word or phrase means: “a lot of different things”?",
+"o": [
+"variety",
+"coast",
+"species"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a place or position”?",
+"o": [
+"pressure",
+"location",
+"choke"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “the way you feel at a particular time”?",
+"o": [
+"mood",
+"nerves",
+"plastic"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a connection between two things”?",
+"o": [
+"link",
+"species",
+"choke"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a group of animals or plants of the same type”?",
+"o": [
+"skill",
+"species",
+"plastic"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “the land next to the sea”?",
+"o": [
+"coast",
+"variety",
+"pressure"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a moment when a situation starts to change”?",
+"o": [
+"species",
+"didn’t stand a chance",
+"turning point"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “an official rule that says people must not do something”?",
+"o": [
+"skill",
+"ban",
+"turning point"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a feeling that you must do well and that it’s very important”?",
+"o": [
+"didn’t stand a chance",
+"turning point",
+"pressure"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a feeling of worry before something important”?",
+"o": [
+"nerves",
+"ban",
+"endangered"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “attention on one thing”?",
+"o": [
+"scan",
+"track",
+"focus"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to do something many times to get better at it”?",
+"o": [
+"practise",
+"link",
+"turning point"
+],
+"a": 0
+}
+]
+}
+]
 }
 ]
 });

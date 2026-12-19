@@ -6383,5 +6383,138 @@
 "a coloured liquid you put on a surface"
 ]
 ]
+},
+"ifge-b1-3-1": {
+"article": {
+"url": "https://www.eurekalert.org/news-releases/590831",
+"slides": [
+7,
+8,
+9
+],
+"title": "New and diverse experiences linked to enhanced happiness, new study shows"
+},
+"words": [
+[
+"variety",
+"a lot of different things"
+],
+[
+"explore",
+"to travel around a place to learn about it"
+],
+[
+"location",
+"a place or position"
+],
+[
+"track",
+"to follow where something or someone goes"
+],
+[
+"mood",
+"the way you feel at a particular time"
+],
+[
+"scan",
+"a medical picture of the inside of the body"
+],
+[
+"link",
+"a connection between two things"
+],
+[
+"route",
+"the way you go from one place to another"
+]
+]
+},
+"ifge-b1-3-2": {
+"podcast": {
+"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-251002",
+"slides": [
+7
+],
+"title": "Have you ever seen a whale?",
+"series": "6 Minute English"
+},
+"words": [
+[
+"species",
+"a group of animals or plants of the same type"
+],
+[
+"hunt",
+"to chase and kill animals for food or other things"
+],
+[
+"coast",
+"the land next to the sea"
+],
+[
+"endangered",
+"in danger of disappearing completely"
+],
+[
+"turning point",
+"a moment when a situation starts to change"
+],
+[
+"didn’t stand a chance",
+"had no possibility of success or escape"
+],
+[
+"ban",
+"an official rule that says people must not do something"
+],
+[
+"plastic",
+"a light material made from chemicals, used for bags and bottles"
+]
+]
+},
+"ifge-b1-3-3": {
+"video": {
+"yt": "CqgmozFr_GM",
+"slides": [
+7
+],
+"title": "How to stay calm under pressure",
+"src": "TED-Ed · YouTube"
+},
+"words": [
+[
+"pressure",
+"a feeling that you must do well and that it’s very important"
+],
+[
+"choke",
+"to fail at something important because you are nervous"
+],
+[
+"nerves",
+"a feeling of worry before something important"
+],
+[
+"perform",
+"to do a task or show in front of people"
+],
+[
+"focus",
+"attention on one thing"
+],
+[
+"skill",
+"the ability to do something well"
+],
+[
+"practise",
+"to do something many times to get better at it"
+],
+[
+"routine",
+"a fixed set of actions you do in the same way each time"
+]
+]
 }
 }
