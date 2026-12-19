@@ -7935,10 +7935,19 @@ IFX.course({
 "talk": [
 "Would you wear second-hand clothes? Why or why not?",
 "How can you make your clothes last longer?",
+"Part 2 · Imagine a photo of two shoppers looking at colourful clothes on a rail in a second-hand shop. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 2 · Imagine a photo of a young woman with a red basket taking clothes out of a washing machine in a launderette. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 3 · How can we raise money for a cleaner river? Talk about: a second-hand clothes sale, a sponsored walk, a cake sale, a T-shirt design competition, a film night, a clothes repair workshop.",
 "What would you do if you couldn’t buy new clothes for a year?",
 "If you had a fashion company, what would you make?",
+"Part 2 · Imagine a photo of a shop assistant helping a young woman choose a coat in a clothes shop. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 2 · Imagine a photo of a young dressmaker taking a photo of a dress on a mannequin in her studio. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 3 · How can a clothes company help the planet? Talk about: use recycled fabric, repair clothes for free, take back old clothes, make fewer new styles each year, pay its workers more, stop using plastic bags.",
 "Have you ever had clothes or shoes repaired? What happened?",
-"Is it better to repair clothes or buy new ones? Why?"
+"Is it better to repair clothes or buy new ones? Why?",
+"Part 2 · Imagine a photo of a tailor working at a sewing machine in a small workshop full of clothes. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 2 · Imagine a photo of a woman farmer carrying young plants across a wet green field. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 3 · What should we do on Eco Fashion Day? Talk about: a fashion show with recycled clothes, a T-shirt painting workshop, a talk by a local tailor, a clothes swap, a “fix your jeans” class, a film about where clothes come from."
 ],
 "lessons": [
 {
