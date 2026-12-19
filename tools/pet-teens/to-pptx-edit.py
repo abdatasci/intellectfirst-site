@@ -348,6 +348,30 @@ def deck(les, exn):
                 text(s, ox + 14, 700, 50, 56, str(i + 1), size=22, font=HF, bold=True, color=GOLD, anchor=MSO_ANCHOR.MIDDLE)
                 G.append([text(s, ox + 60, 700, 80, 56, a, size=24, bold=True, color=GREEN, anchor=MSO_ANCHOR.MIDDLE)])
             clicks(s, G)
+        elif t == 'p2':
+            for k, ph in enumerate(b['photos']):
+                ab = 'AB'[k]
+                s = new(eb, 'PET Speaking Part 2: photo ' + ab, f'Student {ab}: talk about the photo for one minute. Student {"BA"[k]}: listen, then answer the question.', [('1 min each', ''), ('PET Part 2', ''), ws]); G = []
+                im = Image.open(os.path.join(HERE, 'photos', ph['img'])); r = min(860 / im.width, 560 / im.height); w_, h_ = im.width * r, im.height * r
+                box(s, 54, 168, 880, 580, fill='F2F1EE', line=None)
+                s.shapes.add_picture(png_of(os.path.join(HERE, 'photos', ph['img']), (1600, 1600)), X(54 + (880 - w_) / 2), X(168 + (580 - h_) / 2), X(w_), X(h_))
+                text(s, 54, 752, 880, 22, f'Photo: {ph["credit"]} / Unsplash', size=11, color='6B7280')
+                text(s, 956, 168, 420, 24, 'TALK ABOUT', size=13, bold=True, color=GOLD)
+                for i, q in enumerate(b['prompts']):
+                    y = 198 + i * 56; box(s, 956, y, 418, 48); num(s, 970, y + 11, i + 1); text(s, 1006, y, 362, 48, q, size=18, anchor=MSO_ANCHOR.MIDDLE)
+                text(s, 956, 486, 420, 24, 'USEFUL LANGUAGE', size=13, bold=True, color=GOLD)
+                text(s, 956, 512, 418, 120, ' · '.join(b['lang']), size=16, color=GREY)
+                fb = box(s, 956, 640, 418, 108, fill=SAND, line=None, radius=0.1)
+                text(s, 0, 0, 0, 0, [[('Then: ', {'bold': True, 'color': GOLD}), ph['follow']]], size=19, anchor=MSO_ANCHOR.MIDDLE, shape=fb); G.append([fb])
+                clicks(s, G)
+        elif t == 'review':
+            s = new(eb, b['title'], b['instr'], [('8 min', ''), ('✓ Answers on click', 'gr'), ws]); G = []
+            for i, (c, a) in enumerate(b['items']):
+                x, y = 54 + (i % 2) * 666, 168 + (i // 2) * 116
+                box(s, x, y, 654, 104); num(s, x + 18, y + 14, i + 1)
+                text(s, x + 56, y + 4, 588, 60, c, size=18, anchor=MSO_ANCHOR.MIDDLE)
+                G.append([text(s, x + 56, y + 62, 588, 38, '✓  ' + a, size=20, bold=True, color=GREEN, anchor=MSO_ANCHOR.MIDDLE)])
+            clicks(s, G)
         elif t == 'write2':
             s = new(eb, b['title'], b['instr'], [('20 min', ''), ws])
             box(s, 54, 168, 650, 560); text(s, 80, 182, 600, 30, b.get('source', 'Task'), size=16, color='6B7280')
@@ -358,9 +382,10 @@ def deck(les, exn):
             model_slide(s, b['model'].split('\n'), G, True)
     s = new('Wrap-up', 'What can you do now?', 'Look back at the goals. Tick what you can do. Then note your homework.', [('3 min', '')])
     for i, g in enumerate(les['goals']):
-        y = 168 + i * 72; box(s, 54, y, 1320, 62); box(s, 76, y + 17, 28, 28, fill='FFFFFF', line=NAVY, radius=0.15, lw=2.5); text(s, 120, y, 1240, 62, g, size=23, anchor=MSO_ANCHOR.MIDDLE)
-    box(s, 54, 468, 1320, 150)
-    text(s, 76, 480, 1280, 130, [[('HOMEWORK', {'bold': True, 'size': 14, 'color': GOLD})]] + ['•  ' + h for h in les['homework']], size=22)
+        y = 166 + i * 58; box(s, 54, y, 1320, 50); box(s, 76, y + 11, 28, 28, fill='FFFFFF', line=NAVY, radius=0.15, lw=2.5); text(s, 120, y, 1240, 50, g, size=21, anchor=MSO_ANCHOR.MIDDLE)
+    hy = 166 + len(les['goals']) * 58 + 8
+    box(s, 54, hy, 1320, 770 - hy)
+    text(s, 76, hy + 10, 1280, 760 - hy - 20, [[('HOMEWORK', {'bold': True, 'size': 14, 'color': GOLD})]] + ['•  ' + h for h in les['homework']], size=22)
     return prs
 
 if __name__ == '__main__':
