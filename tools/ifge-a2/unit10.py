@@ -120,7 +120,7 @@ L1 = {
      'model': 'Hi Grace,\n'
               'Happy early birthday! Of course I can come.\n'
               'I’ve never cooked for a big party, but I’ve made my grandmother’s rice dish many times. Everyone says it’s delicious!\n'
-              'I can bring it on Saturday if you want. I can also bring some fruit for dessert.\n'
+              'I can bring it on Saturday if you want. I can also bring some fruit for dessert and a few games for after dinner.\n'
               'What time does the party start?\n'
               'See you soon,\n'
               'Daniel'},
@@ -220,7 +220,7 @@ L2 = {
      'instr': 'Pairs. Student A talks about photo A for one minute. Then Student B talks about photo B.',
      'photos': [{'img': '10-2-a.jpg', 'credit': 'Mitchell Orr', 'follow': 'Do you like dancing at parties?',
                  'app': 'people dancing at an evening wedding party under small lights'},
-                {'img': '10-2-b.jpg', 'credit': 'Aaron James', 'follow': 'Would you like a big or a small wedding?',
+                {'img': '10-2-b.jpg', 'credit': 'Aaron James', 'follow': 'Do you prefer black-and-white or colour photos?',
                  'app': 'a black-and-white photo of a bride and groom holding hands'}],
      'prompts': ['What can you see in the photo?', 'What are the people doing?', 'What time of day is it?', 'How do they feel?', 'Which photo do you like more?'],
      'lang': ['The people are dancing…', 'The bride and groom are…', 'It’s in the evening…', 'They look happy / nervous…', 'I’d love to… / I’d like…', 'I like the second photo because…']},
