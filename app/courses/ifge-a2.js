@@ -3290,6 +3290,826 @@ IFX.course({
 ]
 }
 ]
+},
+{
+"id": "u5",
+"title": "Shopping",
+"topic": "Lessons 5.1–5.3",
+"talk": [
+"Photo talk · Imagine a photo of a person opening an empty brown wallet. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a person writing in a notebook next to a pile of paper money. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · How can we save money? Talk about: pay with cash, cook at home, buy second-hand, make a list before shopping, walk, don’t take a taxi, don’t buy coffee out.",
+"Is shopping online as good as shopping in a shop?",
+"Do you trust online reviews?",
+"Photo talk · Imagine a photo of a closed cardboard box on a colourful rug. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of many cardboard boxes in an empty white warehouse. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · Online or in a shop? Talk about: shoes, a phone, food, perfume, books, a winter coat.",
+"Discuss and decide · How can we buy and use clothes better? Talk about: buy second-hand, wash in cold water, dry clothes on a line, repair old clothes, swap clothes with friends, buy fewer clothes.",
+"Photo talk · Imagine a photo of a woman looking at colourful shirts on a rack in a shop. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of people looking at piles of clothes at an outdoor street market. Describe it for one minute: who, where, what is happening, how they feel.",
+"Are clothes too cheap today?",
+"Would you wear second-hand clothes?"
+],
+"lessons": [
+{
+"id": "5.1v",
+"type": "vocab",
+"title": "5.1 Key words",
+"words": [
+{
+"w": "cash",
+"p": "noun",
+"d": "money in coins and notes",
+"e": "Can I pay in cash?",
+"ru": "наличные"
+},
+{
+"w": "card",
+"p": "noun",
+"d": "a small plastic card from a bank that you pay with",
+"e": "I paid by card.",
+"ru": "банковская карта"
+},
+{
+"w": "spend",
+"p": "verb",
+"d": "to use money to buy things",
+"e": "How much do you spend on food?",
+"ru": "тратить"
+},
+{
+"w": "save",
+"p": "verb",
+"d": "to keep money and not spend it",
+"e": "I’m saving for a new bike.",
+"ru": "копить, экономить"
+},
+{
+"w": "price",
+"p": "noun",
+"d": "how much something costs",
+"e": "The price is 20 dollars.",
+"ru": "цена"
+},
+{
+"w": "shopper",
+"p": "noun",
+"d": "a person who buys things in shops",
+"e": "The shop was full of shoppers.",
+"ru": "покупатель"
+},
+{
+"w": "wallet",
+"p": "noun",
+"d": "a small thing for keeping money and cards",
+"e": "My wallet is in my bag.",
+"ru": "кошелёк"
+},
+{
+"w": "habit",
+"p": "noun",
+"d": "something you do often, without thinking",
+"e": "Paying by phone is a new habit for many people.",
+"ru": "привычка"
+}
+]
+},
+{
+"id": "5.1r",
+"type": "reading",
+"title": "5.1 Reading: Cash or card?",
+"text": "Think about the last thing you bought. Did you pay with cash, a card or your phone? Many people never use coins and notes now. But does it matter how we pay?\n\nScientists from two universities in Australia, Melbourne and Adelaide, looked at 71 studies from 1978 to 2022. The studies had more than 11,000 people and more than 338,000 payments, in 17 countries.\n\nThe answer: people usually spend more when they pay with a card or a phone. The scientists call this the “cashless effect”. When you give cash, you see the money leave your wallet, and it feels a little “painful”. With a card, it feels easier.\n\nPeople spent even more when they could pay later, for example with a credit card. And they spent more on things that show other people they are rich.\n\nBut the effect is smaller now than in the past. Dr Alex Belli from the University of Melbourne thinks that people are now so used to cards that paying with cash doesn’t feel as painful as before. In Australia, only 13% of people pay for everything with cash.\n\nWritten by IF Academy from “Retailers encouraged to embrace cashless revolution”, University of Melbourne (24 July 2024).",
+"ex": [
+{
+"t": "tf",
+"q": "People usually spend more with a card than with cash.",
+"a": true,
+"why": "Fact: the “cashless effect”"
+},
+{
+"t": "tf",
+"q": "Paying with cash feels easier than paying with a card.",
+"a": false,
+"why": "Myth: giving cash feels more “painful”"
+},
+{
+"t": "tf",
+"q": "The study looked at people in only one country.",
+"a": false,
+"why": "Myth: 17 countries"
+},
+{
+"t": "tf",
+"q": "The effect is smaller now than in the past.",
+"a": true,
+"why": "Fact"
+},
+{
+"t": "mc",
+"q": "Where are the two universities?",
+"o": [
+"in the UK",
+"in Australia",
+"in the USA",
+"in Canada"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How many countries were in the studies?",
+"o": [
+"7",
+"13",
+"17",
+"71"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Why does paying with cash feel “painful”?",
+"o": [
+"Coins are heavy.",
+"You see the money leave your wallet.",
+"Cash is dirty.",
+"Shops don’t like cash."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "When did people spend even more?",
+"o": [
+"when they paid later",
+"when they paid with coins",
+"when they shopped with friends",
+"in the morning"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "How many people in Australia pay for everything with cash?",
+"o": [
+"3%",
+"13%",
+"30%",
+"71%"
+],
+"a": 1
+}
+]
+},
+{
+"id": "5.1g",
+"type": "grammar",
+"title": "5.1 Grammar: Comparatives",
+"rule": "<p><b>short adjectives:</b> cheap → cheaper, big → bigger, easy → easier — <i>+ er · double · y → ier</i></p><p><b>long adjectives:</b> expensive → more expensive, popular → more popular — <i>more + adjective</i></p><p><b>irregular:</b> good → better, bad → worse, far → further — <i>learn them!</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "The market is ___ than the shopping centre. (cheap)",
+"a": [
+"cheaper"
+]
+},
+{
+"t": "gap",
+"q": "A card is ___ to carry than a lot of coins. (easy)",
+"a": [
+"easier"
+]
+},
+{
+"t": "gap",
+"q": "This phone is ___ expensive than my old one.",
+"a": [
+"more"
+]
+},
+{
+"t": "gap",
+"q": "My new wallet is ___ than my old one. (big)",
+"a": [
+"bigger"
+]
+},
+{
+"t": "gap",
+"q": "Online prices are often ___ than shop prices. (low)",
+"a": [
+"lower"
+]
+},
+{
+"t": "gap",
+"q": "This shop is good, but that one is ___. (good)",
+"a": [
+"better"
+]
+},
+{
+"t": "gap",
+"q": "The weather today is ___ than yesterday. (bad)",
+"a": [
+"worse"
+]
+},
+{
+"t": "gap",
+"q": "A card is faster ___ cash.",
+"a": [
+"than"
+]
+}
+]
+},
+{
+"id": "5.2v",
+"type": "vocab",
+"title": "5.2 Key words",
+"words": [
+{
+"w": "order",
+"p": "verb",
+"d": "to ask a shop to send you something",
+"e": "I ordered a book online.",
+"ru": "заказывать"
+},
+{
+"w": "package",
+"p": "noun",
+"d": "a box or bag that comes by post",
+"e": "A package arrived for you today.",
+"ru": "посылка"
+},
+{
+"w": "return",
+"p": "verb",
+"d": "to send something back to the shop",
+"e": "The shoes were too small, so I returned them.",
+"ru": "возвращать"
+},
+{
+"w": "delivery",
+"p": "noun",
+"d": "when a shop brings things to your home",
+"e": "Delivery is free on Fridays.",
+"ru": "доставка"
+},
+{
+"w": "review",
+"p": "noun",
+"d": "what a customer writes about a product",
+"e": "The phone has great reviews.",
+"ru": "отзыв"
+},
+{
+"w": "track",
+"p": "verb",
+"d": "to follow where your order is",
+"e": "You can track your package on the app.",
+"ru": "отслеживать"
+},
+{
+"w": "quality",
+"p": "noun",
+"d": "how good or bad something is",
+"e": "These boots are good quality.",
+"ru": "качество"
+},
+{
+"w": "refurbished",
+"p": "adjective",
+"d": "old, but repaired to be like new",
+"e": "I bought a refurbished laptop.",
+"ru": "восстановленный"
+}
+]
+},
+{
+"id": "5.2l",
+"type": "podcast",
+"title": "5.2 Podcast: Talking about online shopping",
+"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/261204",
+"series": "6 Minute English",
+"intro": "BBC Learning English · Real Easy English · Dec 2026 · 8 min. Listen once for the main idea, then again for the questions.",
+"ex": [
+{
+"t": "tf",
+"q": "One expensive dress was not as good as the photos.",
+"a": true,
+"why": "True: it was thin and poor quality"
+},
+{
+"t": "tf",
+"q": "Georgie talked to a person on the phone immediately.",
+"a": false,
+"why": "False: first she talked to robots or AI for a long time"
+},
+{
+"t": "tf",
+"q": "Becca does her food shopping online.",
+"a": true,
+"why": "True: she finds it convenient"
+},
+{
+"t": "tf",
+"q": "Georgie thinks tracking apps are useful.",
+"a": true,
+"why": "True: you can see where the van is"
+},
+{
+"t": "mc",
+"q": "Georgie bought some dresses online. Why?",
+"o": [
+"for a winter wedding",
+"for a holiday",
+"for her job"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "How many dresses does Georgie want to keep?",
+"o": [
+"one",
+"two",
+"all of them"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What does Georgie buy online in big amounts?",
+"o": [
+"cleaning products and olive oil",
+"bread and milk",
+"books"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What does Georgie never buy online?",
+"o": [
+"shoes and perfume",
+"olive oil",
+"dresses"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What did Becca buy last time?",
+"o": [
+"refurbished tech",
+"a dress",
+"food for a party"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Why does Becca like shopping for tech online?",
+"o": [
+"She can learn at her own speed.",
+"It’s always cheaper.",
+"The shop is far away."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What happened to Georgie’s Saturday package?",
+"o": [
+"It didn’t arrive.",
+"It was broken.",
+"It was the wrong colour."
+],
+"a": 0
+}
+]
+},
+{
+"id": "5.2g",
+"type": "grammar",
+"title": "5.2 Grammar: as … as / not as … as",
+"rule": "<p><b>the same:</b> The shop is as cheap as the website. — <i>as + adjective + as</i></p><p><b>not the same:</b> The dress wasn’t as nice as the photo. — <i>not as + adjective + as</i></p><p><b>= comparative:</b> Cash isn’t as fast as a card. = A card is faster than cash. — <i>two ways to say it</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "The new phone is ___ good as the old one. They’re the same.",
+"a": [
+"as"
+]
+},
+{
+"t": "gap",
+"q": "Shopping online isn’t as fun ___ shopping with friends.",
+"a": [
+"as"
+]
+},
+{
+"t": "gap",
+"q": "The jacket wasn’t ___ warm as I wanted.",
+"a": [
+"as"
+]
+},
+{
+"t": "gap",
+"q": "My sister is as tall as me. We’re the ___ height.",
+"a": [
+"same"
+]
+},
+{
+"t": "gap",
+"q": "This shop ___ as cheap as the market. It’s more expensive.",
+"a": [
+"isn’t"
+]
+},
+{
+"t": "gap",
+"q": "The bus isn’t as fast as the train. The train is ___.",
+"a": [
+"faster"
+]
+},
+{
+"t": "gap",
+"q": "Refurbished phones are almost as good ___ new ones.",
+"a": [
+"as"
+]
+},
+{
+"t": "gap",
+"q": "Delivery today wasn’t as ___ as yesterday. It was slower. (quick)",
+"a": [
+"quick"
+]
+}
+]
+},
+{
+"id": "5.3v",
+"type": "vocab",
+"title": "5.3 Key words",
+"words": [
+{
+"w": "cotton",
+"p": "noun",
+"d": "a soft material from a plant, used for clothes",
+"e": "This shirt is 100% cotton.",
+"ru": "хлопок"
+},
+{
+"w": "sew",
+"p": "verb",
+"d": "to join cloth with a needle and thread",
+"e": "My grandmother sews her own dresses.",
+"ru": "шить"
+},
+{
+"w": "water",
+"p": "noun",
+"d": "the clear liquid in rivers and seas",
+"e": "It takes a lot of water to grow cotton.",
+"ru": "вода"
+},
+{
+"w": "energy",
+"p": "noun",
+"d": "power that makes machines work",
+"e": "A dryer uses a lot of energy.",
+"ru": "энергия"
+},
+{
+"w": "ship",
+"p": "noun",
+"d": "a big boat that carries people or things",
+"e": "The T-shirts travel by ship.",
+"ru": "корабль, судно"
+},
+{
+"w": "dryer",
+"p": "noun",
+"d": "a machine that dries clothes",
+"e": "Don’t put this jumper in the dryer.",
+"ru": "сушильная машина"
+},
+{
+"w": "second-hand",
+"p": "adjective",
+"d": "not new; someone used it before",
+"e": "I bought a second-hand jacket.",
+"ru": "подержанный, б/у"
+},
+{
+"w": "throw away",
+"p": "phrasal verb",
+"d": "to put something in the rubbish",
+"e": "Don’t throw away your old clothes. Give them away!",
+"ru": "выбрасывать"
+}
+]
+},
+{
+"id": "5.3w",
+"type": "video",
+"title": "5.3 Video: The life cycle of a t-shirt",
+"yt": "BiSYoeqb_VY",
+"intro": "TED-Ed · Angel Chang · YouTube · 6 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ex": [
+{
+"t": "tf",
+"q": "About two billion T-shirts are sold every year.",
+"a": true,
+"why": "Fact"
+},
+{
+"t": "tf",
+"q": "Machines do all the sewing of T-shirts.",
+"a": false,
+"why": "Myth: people sew them"
+},
+{
+"t": "tf",
+"q": "A dryer uses more energy than a washing machine.",
+"a": true,
+"why": "Fact: five to six times more"
+},
+{
+"t": "tf",
+"q": "Most cotton in the world is organic.",
+"a": false,
+"why": "Myth: less than 1% is organic"
+},
+{
+"t": "mc",
+"q": "Which crop uses more pesticides than any other?",
+"o": [
+"cotton",
+"rice",
+"wheat"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which country is the biggest exporter of cotton T-shirts now?",
+"o": [
+"China",
+"Bangladesh",
+"India"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How do T-shirts travel?",
+"o": [
+"by ship, train and truck",
+"only by plane",
+"only by bike"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Who sews T-shirts?",
+"o": [
+"people",
+"robots",
+"the customers"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "How much more energy does a dryer use than a washing machine?",
+"o": [
+"two times",
+"five to six times",
+"ten times"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which is one of the video’s ideas?",
+"o": [
+"dry clothes on a line",
+"buy a new T-shirt every week",
+"wash clothes every day"
+],
+"a": 0
+}
+]
+},
+{
+"id": "5.3g",
+"type": "grammar",
+"title": "5.3 Grammar: too and enough",
+"rule": "<p><b>too + adjective:</b> This T-shirt is too small., It’s too expensive. — <i>more than you want — a problem</i></p><p><b>adjective + enough:</b> It’s big enough., Is it warm enough? — <i>as much as you need</i></p><p><b>not + adjective + enough:</b> It isn’t long enough., The shop wasn’t cheap enough. — <i>less than you need</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "I can’t wear these jeans. They’re ___ small.",
+"a": [
+"too"
+]
+},
+{
+"t": "gap",
+"q": "Is this jacket warm ___ for winter?",
+"a": [
+"enough"
+]
+},
+{
+"t": "gap",
+"q": "The shirt is ___ expensive. I can’t buy it.",
+"a": [
+"too"
+]
+},
+{
+"t": "gap",
+"q": "My little brother isn’t tall ___ to reach the shelf.",
+"a": [
+"enough"
+]
+},
+{
+"t": "gap",
+"q": "The water is ___ hot for this jumper. Use cold water.",
+"a": [
+"too"
+]
+},
+{
+"t": "gap",
+"q": "We don’t have ___ money for new shoes.",
+"a": [
+"enough"
+]
+},
+{
+"t": "gap",
+"q": "It’s ___ late to go shopping. The shops are closed.",
+"a": [
+"too"
+]
+},
+{
+"t": "gap",
+"q": "Are you old ___ to drive?",
+"a": [
+"enough"
+]
+}
+]
+},
+{
+"id": "s",
+"type": "speaking",
+"title": "Speaking: photos, discussion and opinions",
+"ex": []
+},
+{
+"id": "c",
+"type": "check",
+"title": "Unit check",
+"ex": [
+{
+"t": "mc",
+"q": "Which word or phrase means: “money in coins and notes”?",
+"o": [
+"card",
+"cash",
+"track"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to use money to buy things”?",
+"o": [
+"second-hand",
+"order",
+"spend"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “how much something costs”?",
+"o": [
+"water",
+"price",
+"track"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a small thing for keeping money and cards”?",
+"o": [
+"spend",
+"ship",
+"wallet"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to ask a shop to send you something”?",
+"o": [
+"throw away",
+"water",
+"order"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to send something back to the shop”?",
+"o": [
+"return",
+"quality",
+"price"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “what a customer writes about a product”?",
+"o": [
+"dryer",
+"energy",
+"review"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “how good or bad something is”?",
+"o": [
+"quality",
+"return",
+"shopper"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a soft material from a plant, used for clothes”?",
+"o": [
+"track",
+"card",
+"cotton"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “the clear liquid in rivers and seas”?",
+"o": [
+"water",
+"delivery",
+"shopper"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a big boat that carries people or things”?",
+"o": [
+"ship",
+"review",
+"dryer"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “not new; someone used it before”?",
+"o": [
+"review",
+"dryer",
+"second-hand"
+],
+"a": 2
+}
+]
+}
+]
 }
 ]
 });
