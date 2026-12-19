@@ -7936,7 +7936,7 @@ IFX.course({
 "Would you wear second-hand clothes? Why or why not?",
 "How can you make your clothes last longer?",
 "Part 2 · Imagine a photo of two shoppers looking at colourful clothes on a rail in a second-hand shop. Describe it for one minute: who, where, what is happening, how they feel.",
-"Part 2 · Imagine a photo of a young woman with a red basket taking clothes out of a washing machine in a launderette. Describe it for one minute: who, where, what is happening, how they feel.",
+"Part 2 · Imagine a photo of a young woman in a launderette putting clothes into a washing machine, with a basket and a table beside her. Describe it for one minute: who, where, what is happening, how they feel.",
 "Part 3 · How can we raise money for a cleaner river? Talk about: a second-hand clothes sale, a sponsored walk, a cake sale, a T-shirt design competition, a film night, a clothes repair workshop.",
 "What would you do if you couldn’t buy new clothes for a year?",
 "If you had a fashion company, what would you make?",
