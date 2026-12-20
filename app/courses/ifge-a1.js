@@ -4930,6 +4930,826 @@ IFX.course({
 ]
 }
 ]
+},
+{
+"id": "u7",
+"title": "Work",
+"topic": "Lessons 7.1–7.3",
+"talk": [
+"Photo talk · Imagine a photo of a smiling man working at a computer with a brown dog on his lap. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a grey dog with its head on a laptop. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · What makes workers happy? Talk about: dogs at work, free lunch, a short Friday, plants and big windows, a games room, work from home.",
+"Which job is the most important?",
+"Is it good to have two jobs?",
+"Photo talk · Imagine a photo of yellow and white flowers in a flower shop. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a nurse in green clothes with a stethoscope. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · Who can visit our school? Talk about: a nurse, a photographer, a florist, a pilot, a chef, a football player.",
+"Discuss and decide · What are the best tips for a presentation? Talk about: practise at home, breathe deeply, smile, look at the people, use pictures, speak slowly.",
+"Photo talk · Imagine a photo of a woman giving a presentation with a big screen to three people. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a woman in a green dress talking in front of a projector screen. Describe it for one minute: who, where, what is happening, how they feel.",
+"Is it OK to feel scared?",
+"What helps you when you are nervous?"
+],
+"lessons": [
+{
+"id": "7.1v",
+"type": "vocab",
+"title": "7.1 Key words",
+"words": [
+{
+"w": "office",
+"p": "noun",
+"d": "a room or building where people work at desks",
+"e": "My mum works in an office.",
+"ru": "офис"
+},
+{
+"w": "worker",
+"p": "noun",
+"d": "a person who works",
+"e": "There are 50 workers in the factory.",
+"ru": "работник"
+},
+{
+"w": "company",
+"p": "noun",
+"d": "a business that makes or sells things",
+"e": "He works for a big company.",
+"ru": "компания"
+},
+{
+"w": "pet",
+"p": "noun",
+"d": "an animal that lives with you at home",
+"e": "We’ve got two pets: a cat and a fish.",
+"ru": "домашнее животное"
+},
+{
+"w": "owner",
+"p": "noun",
+"d": "the person who has something",
+"e": "Is this your dog? Are you the owner?",
+"ru": "владелец, хозяин"
+},
+{
+"w": "bring",
+"p": "verb",
+"d": "to take something or someone with you to a place",
+"e": "Can I bring my sister to the party?",
+"ru": "приносить, приводить"
+},
+{
+"w": "stress",
+"p": "noun",
+"d": "a worried feeling when you have problems or too much work",
+"e": "Exams give me a lot of stress.",
+"ru": "стресс"
+},
+{
+"w": "leave",
+"p": "verb",
+"d": "to not take something with you",
+"e": "I always leave my phone at home!",
+"ru": "оставлять"
+}
+]
+},
+{
+"id": "7.1r",
+"type": "reading",
+"title": "7.1 Reading: Dogs at work",
+"text": "Some workers bring their dogs to the office with them. Is it a good idea? Randolph Barker and his team from Virginia Commonwealth University, in the USA, wanted to know.\n\nThey studied a company in North Carolina. About 450 people work there, and workers can bring their dogs to work.\n\nFor one week, 76 workers answered questions about stress four times a day. 18 workers brought their dogs with them. Other workers left their dogs at home, and some didn’t have pets.\n\nIn the morning, everybody had the same stress. But the workers with their dogs had the lowest stress all day. The most stressed group? Dog owners who left their dogs at home!\n\nBarker says dogs at work are a cheap way to help workers. But a company needs rules: only friendly, clean dogs with good behaviour.\n\nWritten by IF Academy from “Benefits of taking Fido to work may not be far ‘fetched’”, VCU News (30 March 2012), and “Office Dogs Reduce Work-Related Stress: Study”, CNBC (6 July 2012).",
+"ex": [
+{
+"t": "tf",
+"q": "The study was in an office in the USA.",
+"a": true,
+"why": "True: in North Carolina"
+},
+{
+"t": "tf",
+"q": "The study was one year long.",
+"a": false,
+"why": "False: one week"
+},
+{
+"t": "tf",
+"q": "Workers with their dogs had the lowest stress.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "The scientists say all dogs are OK at work.",
+"a": false,
+"why": "False: only friendly, clean, well-behaved dogs"
+},
+{
+"t": "mc",
+"q": "Where is the company?",
+"o": [
+"in North Carolina",
+"in Virginia",
+"in London",
+"in Sweden"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "About how many people work there?",
+"o": [
+"18",
+"76",
+"450",
+"4,500"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "How often did the workers answer questions?",
+"o": [
+"once a week",
+"four times a day",
+"every hour",
+"once a month"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How many workers brought their dogs?",
+"o": [
+"18",
+"19",
+"38",
+"76"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Who had the most stress?",
+"o": [
+"owners who left their dogs at home",
+"workers with dogs at work",
+"the scientists",
+"the dogs"
+],
+"a": 0
+}
+]
+},
+{
+"id": "7.1g",
+"type": "grammar",
+"title": "7.1 Grammar: Object pronouns",
+"rule": "<p><b>subject → object:</b> I → me, you → you, he → him, she → her, it → it, we → us, they → them — <i>I → me …</i></p><p><b>after a verb:</b> I love my dog. I take him to work., Call me tonight! — <i>verb + object pronoun</i></p><p><b>after with, to, for:</b> Workers bring their dogs with them., This present is for you. — <i>with / to / for + object pronoun</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "I’ve got a dog. I walk ___ every morning. (he)",
+"a": [
+"him"
+]
+},
+{
+"t": "gap",
+"q": "Where’s Anna? I can’t see ___.",
+"a": [
+"her"
+]
+},
+{
+"t": "gap",
+"q": "My keys! I can’t find ___.",
+"a": [
+"them"
+]
+},
+{
+"t": "gap",
+"q": "Can you help ___? I don’t understand this. (I)",
+"a": [
+"me"
+]
+},
+{
+"t": "gap",
+"q": "We’re in the park. Come and play with ___!",
+"a": [
+"us"
+]
+},
+{
+"t": "gap",
+"q": "This is my new phone. I love ___.",
+"a": [
+"it"
+]
+},
+{
+"t": "gap",
+"q": "Our teacher gives ___ a lot of homework. (we)",
+"a": [
+"us"
+]
+},
+{
+"t": "gap",
+"q": "The workers bring their dogs with ___.",
+"a": [
+"them"
+]
+}
+]
+},
+{
+"id": "7.2v",
+"type": "vocab",
+"title": "7.2 Key words",
+"words": [
+{
+"w": "nurse",
+"p": "noun",
+"d": "a person who helps doctors and looks after patients",
+"e": "The nurse is very kind.",
+"ru": "медсестра, медбрат"
+},
+{
+"w": "teacher",
+"p": "noun",
+"d": "a person who teaches at a school",
+"e": "Our teacher is from Canada.",
+"ru": "учитель"
+},
+{
+"w": "estate agent",
+"p": "noun",
+"d": "a person who sells and rents houses and flats",
+"e": "The estate agent shows us the flat.",
+"ru": "агент по недвижимости"
+},
+{
+"w": "hairdresser",
+"p": "noun",
+"d": "a person who cuts and styles hair",
+"e": "I go to the hairdresser every month.",
+"ru": "парикмахер"
+},
+{
+"w": "florist",
+"p": "noun",
+"d": "a person who makes and sells flower designs",
+"e": "The florist makes flowers for weddings.",
+"ru": "флорист"
+},
+{
+"w": "counsellor",
+"p": "noun",
+"d": "a person who talks to people with problems and helps them",
+"e": "The school counsellor helps students.",
+"ru": "психолог-консультант"
+},
+{
+"w": "retired",
+"p": "adjective",
+"d": "not working any more, usually because you are old",
+"e": "My grandad is retired. He’s 70.",
+"ru": "на пенсии"
+},
+{
+"w": "photographer",
+"p": "noun",
+"d": "a person who takes photos for work",
+"e": "The photographer takes photos at weddings.",
+"ru": "фотограф"
+}
+]
+},
+{
+"id": "7.2l",
+"type": "podcast",
+"title": "7.2 Podcast: Talking about family jobs",
+"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/240920",
+"series": "6 Minute English",
+"intro": "BBC Learning English · Real Easy English · Sep 2024 · 5 min. Listen once for the main idea, then again for the questions.",
+"ex": [
+{
+"t": "tf",
+"q": "Neil’s parents are retired.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "Georgie’s mum was a nurse first.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "Georgie’s mum has got straight hair.",
+"a": false,
+"why": "False: she has got curly hair"
+},
+{
+"t": "tf",
+"q": "Neil’s dream job is a doctor.",
+"a": false,
+"why": "False: a sportsman or a rock star"
+},
+{
+"t": "mc",
+"q": "What is Georgie’s dream job?",
+"o": [
+"travel photographer",
+"pop star",
+"doctor"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Who are the presenters?",
+"o": [
+"Georgie and Neil",
+"Beth and Neil",
+"Phil and Georgie"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Where did Neil’s dad work?",
+"o": [
+"in a bank",
+"in a hospital",
+"in a school"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What was Neil’s mum’s last job?",
+"o": [
+"counsellor",
+"nurse",
+"florist"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What does Neil’s sister do?",
+"o": [
+"She’s a teacher.",
+"She’s a nurse.",
+"She’s a hairdresser."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What does Neil’s wife do?",
+"o": [
+"She’s a florist.",
+"She’s an estate agent.",
+"She’s a photographer."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What is Georgie’s mum’s job now?",
+"o": [
+"estate agent",
+"nurse",
+"teacher"
+],
+"a": 0
+}
+]
+},
+{
+"id": "7.2g",
+"type": "grammar",
+"title": "7.2 Grammar: Talking about jobs",
+"rule": "<p><b>a / an + job:</b> She’s a nurse. He’s a teacher., She’s an estate agent. — <i>be + a / an + job</i></p><p><b>works in / for:</b> He works in a bank., She works for a big company. — <i>work in + place · work for + company</i></p><p><b>questions:</b> What does your sister do? – She’s a teacher., What do you do? – I’m a student. — <i>What do / does … do?</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "Neil’s sister is ___ teacher.",
+"a": [
+"a"
+]
+},
+{
+"t": "gap",
+"q": "Georgie’s mum is ___ estate agent.",
+"a": [
+"an"
+]
+},
+{
+"t": "gap",
+"q": "What ___ your dad do?",
+"a": [
+"does"
+]
+},
+{
+"t": "gap",
+"q": "He works ___ a bank.",
+"a": [
+"in"
+]
+},
+{
+"t": "gap",
+"q": "My aunt works ___ a big company.",
+"a": [
+"for"
+]
+},
+{
+"t": "gap",
+"q": "What do you ___? – I’m a student.",
+"a": [
+"do"
+]
+},
+{
+"t": "gap",
+"q": "She’s ___ engineer.",
+"a": [
+"an"
+]
+},
+{
+"t": "gap",
+"q": "My grandparents don’t work. They’re ___.",
+"a": [
+"retired"
+]
+}
+]
+},
+{
+"id": "7.3v",
+"type": "vocab",
+"title": "7.3 Key words",
+"words": [
+{
+"w": "nervous",
+"p": "adjective",
+"d": "a bit afraid and worried",
+"e": "I’m nervous before exams.",
+"ru": "нервный, взволнованный"
+},
+{
+"w": "scared",
+"p": "adjective",
+"d": "afraid",
+"e": "My little brother is scared of dogs.",
+"ru": "испуганный"
+},
+{
+"w": "speech",
+"p": "noun",
+"d": "a talk to a group of people",
+"e": "She gives a speech at the wedding.",
+"ru": "речь, выступление"
+},
+{
+"w": "presentation",
+"p": "noun",
+"d": "a talk where you show and explain something",
+"e": "I have a presentation at work tomorrow.",
+"ru": "презентация"
+},
+{
+"w": "heart",
+"p": "noun",
+"d": "the part of your body that pumps blood",
+"e": "My heart beats fast when I run.",
+"ru": "сердце"
+},
+{
+"w": "sweat",
+"p": "verb",
+"d": "to get wet skin when you are hot or scared",
+"e": "My hands sweat when I’m nervous.",
+"ru": "потеть"
+},
+{
+"w": "practise",
+"p": "verb",
+"d": "to do something again and again to get better",
+"e": "Practise your speech at home.",
+"ru": "тренироваться, репетировать"
+},
+{
+"w": "breathe",
+"p": "verb",
+"d": "to take air in and out of your body",
+"e": "Breathe slowly and relax.",
+"ru": "дышать"
+}
+]
+},
+{
+"id": "7.3w",
+"type": "video",
+"title": "7.3 Video: The science of stage fright (and how to overcome it)",
+"yt": "K93fMnFKwfI",
+"intro": "TED-Ed · Mikael Cho · YouTube · 4 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ex": [
+{
+"t": "tf",
+"q": "Stage fright is a natural reaction of the body.",
+"a": true,
+"why": "True: natural and hormonal"
+},
+{
+"t": "tf",
+"q": "Our genes have nothing to do with stage fright.",
+"a": false,
+"why": "False: genes play a big role"
+},
+{
+"t": "tf",
+"q": "Practice helps a lot.",
+"a": true,
+"why": "True: practise a lot, long before"
+},
+{
+"t": "tf",
+"q": "Stage fright is worst the day after a presentation.",
+"a": false,
+"why": "False: it is worst just before"
+},
+{
+"t": "mc",
+"q": "What happens to your body with stage fright?",
+"o": [
+"Your hands sweat and your heart races.",
+"You feel very sleepy.",
+"You get very hungry."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What does your old brain think in a speech?",
+"o": [
+"I’m in danger!",
+"I’m on holiday!",
+"I’m very happy!"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Where did Darwin test fear?",
+"o": [
+"at the snake exhibit in the London Zoo",
+"at a football match",
+"in a school"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What does your body put into the blood?",
+"o": [
+"adrenaline",
+"water",
+"sugar"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "When is stage fright usually worst?",
+"o": [
+"right before a presentation",
+"a week before",
+"after the presentation"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What should you do in the last minute?",
+"o": [
+"stretch and breathe deeply",
+"eat a big meal",
+"run very fast"
+],
+"a": 0
+}
+]
+},
+{
+"id": "7.3g",
+"type": "grammar",
+"title": "7.3 Grammar: Imperatives",
+"rule": "<p><b>positive:</b> Practise a lot., Stretch your arms and breathe deeply. — <i>verb + …</i></p><p><b>negative:</b> Don’t worry., Don’t read from your paper all the time. — <i>Don’t + verb</i></p><p><b>polite:</b> Please sit down., Speak slowly, please. — <i>please at the start or end</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "___ your speech at home many times. (practice)",
+"a": [
+"Practise"
+]
+},
+{
+"t": "gap",
+"q": "___ worry! Everybody is nervous.",
+"a": [
+"Don’t"
+]
+},
+{
+"t": "gap",
+"q": "___ your arms up and breathe deeply.",
+"a": [
+"Stretch"
+]
+},
+{
+"t": "gap",
+"q": "___ slowly. People need to understand you.",
+"a": [
+"Speak"
+]
+},
+{
+"t": "gap",
+"q": "Don’t ___ too fast. (talk)",
+"a": [
+"talk"
+]
+},
+{
+"t": "gap",
+"q": "___ at the people, not at the floor. (look)",
+"a": [
+"Look"
+]
+},
+{
+"t": "gap",
+"q": "Please ___ down. The presentation is starting.",
+"a": [
+"sit"
+]
+},
+{
+"t": "gap",
+"q": "___ forget your notes!",
+"a": [
+"Don’t"
+]
+}
+]
+},
+{
+"id": "s",
+"type": "speaking",
+"title": "Speaking: photos, discussion and opinions",
+"ex": []
+},
+{
+"id": "c",
+"type": "check",
+"title": "Unit check",
+"ex": [
+{
+"t": "mc",
+"q": "Which word or phrase means: “a room or building where people work at desks”?",
+"o": [
+"presentation",
+"office",
+"nurse"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a business that makes or sells things”?",
+"o": [
+"presentation",
+"company",
+"pet"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “the person who has something”?",
+"o": [
+"office",
+"owner",
+"practise"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a worried feeling when you have problems or too much work”?",
+"o": [
+"scared",
+"stress",
+"pet"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a person who helps doctors and looks after patients”?",
+"o": [
+"company",
+"nurse",
+"stress"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a person who sells and rents houses and flats”?",
+"o": [
+"presentation",
+"estate agent",
+"photographer"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a person who makes and sells flower designs”?",
+"o": [
+"counsellor",
+"florist",
+"scared"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “not working any more, usually because you are old”?",
+"o": [
+"bring",
+"retired",
+"pet"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a bit afraid and worried”?",
+"o": [
+"nervous",
+"pet",
+"leave"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a talk to a group of people”?",
+"o": [
+"speech",
+"owner",
+"heart"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “the part of your body that pumps blood”?",
+"o": [
+"heart",
+"pet",
+"company"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to do something again and again to get better”?",
+"o": [
+"leave",
+"counsellor",
+"practise"
+],
+"a": 2
+}
+]
+}
+]
 }
 ]
 });
