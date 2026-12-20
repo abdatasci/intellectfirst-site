@@ -61,10 +61,30 @@ if (I18N && seoBlock.test(home)) {
   }
 } else console.log('SEO: /ru and /kk homepages NOT written (I18N or seo block not found)');
 
+// ---------- 1b. /learn: the same page in its "courses, prices, staff and FAQs" view (redesign 20 Dec 2026) ----------
+// index.html shows the short homepage at / and the rest at /learn (class pg-learn, set from the address).
+if (seoBlock.test(home)) {
+  const t = 'English Courses and Prices in Kostanay & Online — IF Academy';
+  const d = 'Compare IF Academy courses and prices: General English A0–C1, IELTS, Business English, kids and teens, in class in Kostanay or live online with local and native teachers.';
+  let s = home.replace(/<title>[^<]*<\/title>/, `<title>${esc(t)}</title>`);
+  s = s.replace(seoBlock, block => block
+    .replace(/<link rel="alternate" hreflang[^>]*>\n?/g, '')
+    .replace(/(<meta name="description" content=")[^"]*/, `$1${esc(d)}`)
+    .replace(/(<link rel="canonical" href=")[^"]*/, `$1${SITE}/learn`)
+    .replace(/(<meta property="og:url" content=")[^"]*/, `$1${SITE}/learn`)
+    .replace(/(<meta property="og:title" content=")[^"]*/, `$1${esc(t)}`)
+    .replace(/(<meta property="og:description" content=")[^"]*/, `$1${esc(d)}`)
+    .replace(/(<meta name="twitter:title" content=")[^"]*/, `$1${esc(t)}`)
+    .replace(/(<meta name="twitter:description" content=")[^"]*/, `$1${esc(d)}`));
+  s = s.replace('<meta charset="utf-8">', `<meta charset="utf-8">\n<script>if(/^\\/learn\\/+$/.test(location.pathname))location.replace('/learn'+location.search+location.hash)</script>`);
+  writeFileSync('dist/index-learn.html', s);
+  console.log('SEO: /learn page written');
+}
+
 // ---------- 2. sitemap.xml ----------
 // Public pages only. Sign-in, staff, admin, lesson and redirected pages are left out on purpose.
 const PAGES = [
-  ['/', 1.0, 'weekly'], ['/ru', 1.0, 'weekly'], ['/kk', 0.9, 'weekly'],
+  ['/', 1.0, 'weekly'], ['/ru', 1.0, 'weekly'], ['/kk', 0.9, 'weekly'], ['/learn', 0.9, 'weekly'],
   ['/online/', 0.9, 'monthly'], ['/a/placement-test/', 0.9, 'monthly'], ['/a/ielts/', 0.8, 'monthly'],
   ['/a/young-learners/', 0.8, 'monthly'], ['/a/class-catalog/', 0.8, 'weekly'], ['/languages/', 0.7, 'monthly'],
   ['/articles/', 0.7, 'daily'], ['/app/', 0.6, 'monthly'], ['/courses/ielts/', 0.6, 'monthly'],
@@ -72,7 +92,7 @@ const PAGES = [
   ['/a/kazakh-a1-b1/', 0.5, 'monthly'], ['/a/russian-a1-b1/', 0.5, 'monthly'], ['/privacy/', 0.2, 'yearly']
 ];
 const alt = `    <xhtml:link rel="alternate" hreflang="en" href="${SITE}/"/>\n    <xhtml:link rel="alternate" hreflang="ru" href="${SITE}/ru"/>\n    <xhtml:link rel="alternate" hreflang="kk" href="${SITE}/kk"/>\n    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE}/"/>\n`;
-const urls = PAGES.filter(([p]) => ['/', '/ru', '/kk'].includes(p) || existsSync(`dist${p}index.html`)).map(([p, pr, cf]) =>
+const urls = PAGES.filter(([p]) => ['/', '/ru', '/kk', '/learn'].includes(p) || existsSync(`dist${p}index.html`)).map(([p, pr, cf]) =>
   `  <url>\n    <loc>${SITE}${p}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>${cf}</changefreq>\n    <priority>${pr.toFixed(1)}</priority>\n` +
   (['/', '/ru', '/kk'].includes(p) ? alt : '') + '  </url>');
 writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('\n')}\n</urlset>\n`);
@@ -107,7 +127,7 @@ const METRICA = `<!-- Yandex.Metrika counter -->
 <!-- /Yandex.Metrika counter -->
 `;
 let tagged = 0;
-for (const f of ['dist/index.html', 'dist/index-ru.html', 'dist/index-kk.html',
+for (const f of ['dist/index.html', 'dist/index-ru.html', 'dist/index-kk.html', 'dist/index-learn.html',
   ...PAGES.map(([p]) => `dist${p}index.html`).filter(f => !/dist\/(ru|kk)?index\.html$/.test(f))]) {
   if (!existsSync(f)) continue;
   let s = readFileSync(f, 'utf8');
