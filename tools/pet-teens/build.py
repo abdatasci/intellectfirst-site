@@ -183,7 +183,16 @@ def slides_for(les, exn):
         f'<div class="bar"></div><div class="rt">{rings}<div class="u">UNIT {e(U.UNIT["n"])} · {e(U.UNIT["title"].upper())}</div><div class="big">{e(les["n"])}</div><div class="art">{ART[les.get("art", md["type"])]}</div><div class="k">IF Academy · Kostanay</div></div>', 'title')
     add(shead(les['blocks'][0]['part'] + ' ', 'Today’s lesson goals', 'Read the goals. Tick them at the end of the lesson.', [('2 min', ''), ('Unit ' + U.UNIT['n'] + ' · ' + U.UNIT['title'], 'mu')]) +
         '<div class="body">' + ''.join(f'<div class="card goal"><span class="n">{i + 1}</span>{e(g)}</div>' for i, g in enumerate(les['goals'])) + '</div>')
+    # time chips: a course can set shorter times per block type (CFG MINS) or per block ('min'), e.g. KET lessons of 70–80 minutes
+    def _mins(pd):
+        if not pd: return
+        n0, bb = pd; m = bb.get('min') or CFG.get('MINS', {}).get(bb['t'])
+        if not m: return
+        for i in range(n0, len(S)):
+            S[i] = (re.sub(r'<span class="">[^<]*min[^<]*</span>', f'<span class="">{e(m)}</span>', S[i][0], count=1), S[i][1])
+    pend = None
     for bi, b in enumerate(les['blocks']):
+        _mins(pend); pend = (len(S), b)
         t, ex = b['t'], exn[bi]
         part = f'Part {["Before", "Read", "Listen", "Watch", "Language", "Practise", "Speak", "Write"].index(b["part"].split()[0]) + 1 if False else ""}'
         eb = b['part']
@@ -327,6 +336,7 @@ def slides_for(les, exn):
             paras[0] = ('§' + paras[0][0], True, True)
             add(shead(eb, 'A model answer', 'Read the model after you write. What makes it a good answer? Click for each part.', [('Teacher', 'mu'), ws]) +
                 '<div class="body"><div class="card model">' + ''.join((f'<div style="font:700 26px Lora;margin-bottom:12px">{e(p[1:])}</div>' if p.startswith('§') else f'<div{k(i) if i else ""}>{e(p)}</div>' if ln else f'<span{k(i)}>{e(p)} </span>') + ('<div style="height:8px"></div>' if not ln and end else '') for i, (p, ln, end) in enumerate(paras)) + '</div></div>')
+    _mins(pend)
     # wrap-up
     add(shead('Wrap-up', 'What can you do now?', 'Look back at the goals. Tick what you can do. Then note your homework.', [('3 min', '')]) +
         '<div class="body">' + ''.join(f'<div class="card goal" style="font-size:23px;padding:15px 22px;margin-bottom:9px"><span style="width:26px;height:26px;border:2.5px solid #1A2744;border-radius:6px;flex:none"></span>{e(g)}</div>' for g in les['goals']) +
