@@ -1,3 +1,7 @@
+# Russian and Kazakh homepages (made by scripts/seo.mjs at build time)
+/ru /index-ru.html 200
+/kk /index-kk.html 200
+
 /ielts-placement /a/placement-test/?exam=ielts 302
 /ielts-placement/ /a/placement-test/?exam=ielts 302
 /placement /a/placement-test/ 302

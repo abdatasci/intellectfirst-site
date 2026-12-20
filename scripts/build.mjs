@@ -78,3 +78,6 @@ try {
     console.log('Public assistant knowledge refreshed from the homepage');
   }
 } catch (e) { console.log('Public assistant knowledge not refreshed:', e.message); }
+
+// SEO: /ru and /kk homepages with their text in the HTML, and sitemap.xml (scripts/seo.mjs).
+await import('./seo.mjs');

@@ -1,0 +1,16 @@
+# intellectfirst.com — public pages are open to search engines; private areas are not.
+User-agent: *
+Disallow: /api/
+Disallow: /me/
+Disallow: /login/
+Disallow: /bi/
+Disallow: /investor/
+Disallow: /a/admin/
+Disallow: /a/teacher-dashboard/
+Disallow: /lessons/
+Disallow: /materials/
+Disallow: /report/
+Disallow: /index-ru.html
+Disallow: /index-kk.html
+
+Sitemap: https://intellectfirst.com/sitemap.xml
