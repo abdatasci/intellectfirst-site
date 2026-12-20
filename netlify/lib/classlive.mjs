@@ -49,5 +49,9 @@ export function rtcConfig(id) {
     const credential = createHmac('sha1', secret).update(username).digest('base64');
     iceServers.push({ urls: [`turn:${host}:3478?transport=udp`, `turn:${host}:3478?transport=tcp`], username, credential });
   }
-  return { iceServers, turn: !!secret };
+  // a hosted TURN service (director, 20 Dec 2026: calls on a phone hotspot never connected without one), e.g. Metered or Cloudflare:
+  // TURN_URLS = comma-separated turn:/turns: addresses, TURN_USERNAME, TURN_CREDENTIAL (Netlify environment variables)
+  const urls = String(env('TURN_URLS') || '').split(',').map(x => x.trim()).filter(Boolean);
+  if (urls.length && env('TURN_USERNAME') && env('TURN_CREDENTIAL')) iceServers.push({ urls, username: env('TURN_USERNAME'), credential: env('TURN_CREDENTIAL') });
+  return { iceServers, turn: !!secret || urls.length > 0 };
 }
