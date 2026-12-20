@@ -8910,5 +8910,138 @@
 "what you say when you do something wrong"
 ]
 ]
+},
+"ifge-a1-2-1": {
+"article": {
+"url": "https://news.emory.edu/stories/2021/11/how-grandmothers-brains-react-sight-their-grandchildren",
+"slides": [
+7,
+8,
+9
+],
+"title": "How grandmothers’ brains react to the sight of their grandchildren"
+},
+"words": [
+[
+"grandmother",
+"the mother of your mother or father"
+],
+[
+"grandchild",
+"the child of your son or daughter"
+],
+[
+"brain",
+"the part of your head you think with"
+],
+[
+"photo",
+"a picture from a camera or a phone"
+],
+[
+"feeling",
+"something you feel, like love or fear"
+],
+[
+"smile",
+"to make a happy face"
+],
+[
+"helper",
+"a person who helps"
+],
+[
+"happy",
+"feeling good"
+]
+]
+},
+"ifge-a1-2-2": {
+"podcast": {
+"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/240503",
+"slides": [
+7
+],
+"title": "Talking about family",
+"series": "6 Minute English"
+},
+"words": [
+[
+"only child",
+"a person with no brothers or sisters"
+],
+[
+"cousin",
+"the child of your aunt or uncle"
+],
+[
+"nephew",
+"the son of your brother or sister"
+],
+[
+"son",
+"a boy child of a mother and father"
+],
+[
+"close",
+"loving and seeing each other a lot"
+],
+[
+"get on well",
+"to like each other and be friends"
+],
+[
+"loud",
+"with a lot of noise"
+],
+[
+"mean",
+"not kind"
+]
+]
+},
+"ifge-a1-2-3": {
+"video": {
+"yt": "YiydsMxOdM8",
+"slides": [
+7
+],
+"title": "What can DNA tests really tell us about our ancestry?",
+"src": "TED-Ed · YouTube"
+},
+"words": [
+[
+"parent",
+"a mother or a father"
+],
+[
+"grandparent",
+"a grandmother or a grandfather"
+],
+[
+"half",
+"one of two equal parts (½)"
+],
+[
+"quarter",
+"one of four equal parts (¼)"
+],
+[
+"test",
+"a check to learn something"
+],
+[
+"result",
+"what you learn from a test"
+],
+[
+"same",
+"not different"
+],
+[
+"different",
+"not the same"
+]
+]
 }
 }

@@ -830,6 +830,826 @@ IFX.course({
 ]
 }
 ]
+},
+{
+"id": "u2",
+"title": "Family",
+"topic": "Lessons 2.1–2.3",
+"talk": [
+"Photo talk · Imagine a photo of an old woman with glasses smiling and holding a baby. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of an old man helping a boy with his homework at a table. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · What can we do with Grandma? Talk about: cook together, look at old photos, go to the park, play a board game, watch a film, learn a new phone app.",
+"Is it better to be an only child or to have brothers and sisters?",
+"Is a big family more fun?",
+"Photo talk · Imagine a photo of three young children laughing together in a field of blue flowers. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a mother, a father and four children sitting in a field of orange flowers. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · What can the family do together? Talk about: a picnic in the park, a big family dinner, a football game, a trip to the sea, a family photo, a games night.",
+"Discuss and decide · How can we learn about our family? Talk about: ask our grandparents, look at old photos, do a DNA test, read old letters, visit the family’s old town, draw a family tree.",
+"Photo talk · Imagine a photo of old black-and-white photos of people in a brown wooden box. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a baby’s small hand on an old woman’s hand. Describe it for one minute: who, where, what is happening, how they feel.",
+"Do you want to do a DNA test? Why or why not?",
+"Is it important to know your family history?"
+],
+"lessons": [
+{
+"id": "2.1v",
+"type": "vocab",
+"title": "2.1 Key words",
+"words": [
+{
+"w": "grandmother",
+"p": "noun",
+"d": "the mother of your mother or father",
+"e": "My grandmother is 75.",
+"ru": "бабушка"
+},
+{
+"w": "grandchild",
+"p": "noun",
+"d": "the child of your son or daughter",
+"e": "She has got four grandchildren.",
+"ru": "внук, внучка"
+},
+{
+"w": "brain",
+"p": "noun",
+"d": "the part of your head you think with",
+"e": "Your brain works when you sleep too.",
+"ru": "мозг"
+},
+{
+"w": "photo",
+"p": "noun",
+"d": "a picture from a camera or a phone",
+"e": "This is a photo of my family.",
+"ru": "фотография"
+},
+{
+"w": "feeling",
+"p": "noun",
+"d": "something you feel, like love or fear",
+"e": "Love is a strong feeling.",
+"ru": "чувство"
+},
+{
+"w": "smile",
+"p": "verb",
+"d": "to make a happy face",
+"e": "The baby smiles at her mum.",
+"ru": "улыбаться"
+},
+{
+"w": "helper",
+"p": "noun",
+"d": "a person who helps",
+"e": "My big sister is a great helper.",
+"ru": "помощник"
+},
+{
+"w": "happy",
+"p": "adjective",
+"d": "feeling good",
+"e": "I’m happy today. It’s my birthday!",
+"ru": "счастливый"
+}
+]
+},
+{
+"id": "2.1r",
+"type": "reading",
+"title": "2.1 Reading: Grandma’s brain",
+"text": "Have you got a grandmother? A lot of children love their grandmothers, and grandmothers love their grandchildren. But what happens in a grandmother’s brain?\n\nJames Rilling is a professor at Emory University in the USA. In 2021, his team studied 50 grandmothers. They have got grandchildren from 3 to 12 years old.\n\nThe women looked at photos in a brain scanner. There were photos of their grandchildren, photos of their own adult children and photos of people they didn’t know.\n\nWith the photos of their grandchildren, a part of the brain for feelings was very active. When a grandchild smiles, the grandmother feels happy too!\n\nWith the photos of their adult children, the brain was different: it worked more to understand them. Professor Rilling says that in some families, grandmothers are the most important helpers.\n\nWritten by IF Academy from “How grandmothers’ brains react to the sight of their grandchildren”, Emory University (17 November 2021), about a study in the journal Proceedings of the Royal Society B.",
+"ex": [
+{
+"t": "tf",
+"q": "There are 50 grandmothers in the study.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "The grandmothers look at photos.",
+"a": true,
+"why": "True: in a brain scanner"
+},
+{
+"t": "tf",
+"q": "When a grandchild smiles, the grandmother feels sad.",
+"a": false,
+"why": "False: she feels happy too"
+},
+{
+"t": "tf",
+"q": "The study is from a university in Japan.",
+"a": false,
+"why": "False: Emory University in the USA"
+},
+{
+"t": "mc",
+"q": "Where is Emory University?",
+"o": [
+"in the UK",
+"in the USA",
+"in Spain",
+"in China"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How many grandmothers are in the study?",
+"o": [
+"3",
+"12",
+"50",
+"2021"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "How old are the grandchildren?",
+"o": [
+"0 to 2",
+"3 to 12",
+"13 to 19",
+"20 to 30"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What part of the brain is very active with photos of grandchildren?",
+"o": [
+"the part for feelings",
+"the part for maths",
+"the part for sleep",
+"the part for music"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "How does a grandmother feel when her grandchild smiles?",
+"o": [
+"tired",
+"happy",
+"angry",
+"afraid"
+],
+"a": 1
+}
+]
+},
+{
+"id": "2.1g",
+"type": "grammar",
+"title": "2.1 Grammar: have got / has got",
+"rule": "<p><b>I / you / we / they:</b> I have got a brother., They’ve got two cats. — <i>have got · ’ve got</i></p><p><b>he / she / it:</b> She has got four grandchildren., He’s got a big family. — <i>has got · ’s got</i></p><p><b>negatives and questions:</b> I haven’t got a sister., Has he got a car? Yes, he has. — <i>haven’t / hasn’t got · Have / Has… got?</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "I ___ got two brothers.",
+"a": [
+"have"
+]
+},
+{
+"t": "gap",
+"q": "My grandmother ___ got a garden.",
+"a": [
+"has"
+]
+},
+{
+"t": "gap",
+"q": "We ___ got a dog. We’ve got a cat.",
+"a": [
+"haven’t"
+]
+},
+{
+"t": "gap",
+"q": "___ you got any cousins?",
+"a": [
+"Have"
+]
+},
+{
+"t": "gap",
+"q": "Tom ___ got a sister. He has got a brother.",
+"a": [
+"hasn’t"
+]
+},
+{
+"t": "gap",
+"q": "___ your grandad got a phone?",
+"a": [
+"Has"
+]
+},
+{
+"t": "gap",
+"q": "They ___ got three children.",
+"a": [
+"have"
+]
+},
+{
+"t": "gap",
+"q": "Has she got a bike? No, she ___.",
+"a": [
+"hasn’t"
+]
+}
+]
+},
+{
+"id": "2.2v",
+"type": "vocab",
+"title": "2.2 Key words",
+"words": [
+{
+"w": "only child",
+"p": "noun",
+"d": "a person with no brothers or sisters",
+"e": "I’m an only child.",
+"ru": "единственный ребёнок"
+},
+{
+"w": "cousin",
+"p": "noun",
+"d": "the child of your aunt or uncle",
+"e": "My cousin lives in Rome.",
+"ru": "двоюродный брат, сестра"
+},
+{
+"w": "nephew",
+"p": "noun",
+"d": "the son of your brother or sister",
+"e": "My nephew is three.",
+"ru": "племянник"
+},
+{
+"w": "son",
+"p": "noun",
+"d": "a boy child of a mother and father",
+"e": "They have got two sons.",
+"ru": "сын"
+},
+{
+"w": "close",
+"p": "adjective",
+"d": "loving and seeing each other a lot",
+"e": "We are a close family.",
+"ru": "близкий"
+},
+{
+"w": "get on well",
+"p": "phrase",
+"d": "to like each other and be friends",
+"e": "I get on well with my brother.",
+"ru": "ладить"
+},
+{
+"w": "loud",
+"p": "adjective",
+"d": "with a lot of noise",
+"e": "Our family dinners are very loud!",
+"ru": "громкий"
+},
+{
+"w": "mean",
+"p": "adjective",
+"d": "not kind",
+"e": "Don’t be mean to your sister.",
+"ru": "злой, вредный"
+}
+]
+},
+{
+"id": "2.2l",
+"type": "podcast",
+"title": "2.2 Podcast: Talking about family",
+"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/240503",
+"series": "6 Minute English",
+"intro": "BBC Learning English · Real Easy English · May 2024 · 6 min. Listen once for the main idea, then again for the questions.",
+"ex": [
+{
+"t": "tf",
+"q": "Beth’s family is very close.",
+"a": true,
+"why": "True: they eat, play games and are loud"
+},
+{
+"t": "tf",
+"q": "Beth is 32.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "Neil and his sister see each other very often.",
+"a": false,
+"why": "False: they live in different places"
+},
+{
+"t": "tf",
+"q": "Neil was a bit mean to his sister when he was a child.",
+"a": true,
+"why": "True"
+},
+{
+"t": "mc",
+"q": "Beth says her family is…",
+"o": [
+"big",
+"tiny",
+"average"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Who are the presenters?",
+"o": [
+"Neil and Beth",
+"Phil and Georgie",
+"Becca and Phil"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Beth has got…",
+"o": [
+"no brothers or sisters",
+"one brother",
+"two sisters"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "How many cousins has Beth got?",
+"o": [
+"one",
+"three",
+"five"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "How old are her cousin’s children?",
+"o": [
+"five and two",
+"ten and eight",
+"seventeen and twelve"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "How many sons has Neil’s sister got?",
+"o": [
+"one",
+"two",
+"three"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "How old is Neil’s oldest nephew?",
+"o": [
+"12",
+"17",
+"32"
+],
+"a": 1
+}
+]
+},
+{
+"id": "2.2g",
+"type": "grammar",
+"title": "2.2 Grammar: Possessive ’s",
+"rule": "<p><b>one person + ’s:</b> Neil’s sister, Beth’s cousin — <i>name + ’s + noun</i></p><p><b>plural + ’:</b> my parents’ house, the girls’ bikes — <i>plural noun ending in s + ’</i></p><p><b>questions:</b> Whose phone is this?, It’s Anna’s. — <i>Whose…? → name + ’s</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "My ___ name is Rosa. (mother)",
+"a": [
+"mother’s"
+]
+},
+{
+"t": "gap",
+"q": "___ nephew is 17. (Neil)",
+"a": [
+"Neil’s"
+]
+},
+{
+"t": "gap",
+"q": "This is my ___ house. (parents)",
+"a": [
+"parents’"
+]
+},
+{
+"t": "gap",
+"q": "___ bag is this? It’s Tom’s.",
+"a": [
+"Whose"
+]
+},
+{
+"t": "gap",
+"q": "My ___ children are five and two. (cousin)",
+"a": [
+"cousin’s"
+]
+},
+{
+"t": "gap",
+"q": "The ___ room is very big. (boys)",
+"a": [
+"boys’"
+]
+},
+{
+"t": "gap",
+"q": "Is this ___ phone? Yes, it’s Beth’s. (Beth)",
+"a": [
+"Beth’s"
+]
+},
+{
+"t": "gap",
+"q": "My ___ car is red. (dad)",
+"a": [
+"dad’s"
+]
+}
+]
+},
+{
+"id": "2.3v",
+"type": "vocab",
+"title": "2.3 Key words",
+"words": [
+{
+"w": "parent",
+"p": "noun",
+"d": "a mother or a father",
+"e": "My parents are teachers.",
+"ru": "родитель"
+},
+{
+"w": "grandparent",
+"p": "noun",
+"d": "a grandmother or a grandfather",
+"e": "I’ve got four grandparents.",
+"ru": "бабушка или дедушка"
+},
+{
+"w": "half",
+"p": "noun",
+"d": "one of two equal parts (½)",
+"e": "Half of the class is here.",
+"ru": "половина"
+},
+{
+"w": "quarter",
+"p": "noun",
+"d": "one of four equal parts (¼)",
+"e": "A quarter of an hour is 15 minutes.",
+"ru": "четверть"
+},
+{
+"w": "test",
+"p": "noun",
+"d": "a check to learn something",
+"e": "The doctor did a blood test.",
+"ru": "тест, анализ"
+},
+{
+"w": "result",
+"p": "noun",
+"d": "what you learn from a test",
+"e": "My test result is good!",
+"ru": "результат"
+},
+{
+"w": "same",
+"p": "adjective",
+"d": "not different",
+"e": "We are in the same class.",
+"ru": "одинаковый, тот же"
+},
+{
+"w": "different",
+"p": "adjective",
+"d": "not the same",
+"e": "My sister and I are very different.",
+"ru": "разный"
+}
+]
+},
+{
+"id": "2.3w",
+"type": "video",
+"title": "2.3 Video: What can DNA tests really tell us about our ancestry?",
+"yt": "YiydsMxOdM8",
+"intro": "TED-Ed · Prosanta Chakrabarty · YouTube · 6 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ex": [
+{
+"t": "tf",
+"q": "You get half your DNA from your mother and half from your father.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "Two sisters always get the same DNA test result.",
+"a": false,
+"why": "False: one is 10% French, the other 0%"
+},
+{
+"t": "tf",
+"q": "All people share about 99% of their DNA.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "DNA tests are very good at finding your parents.",
+"a": true,
+"why": "True"
+},
+{
+"t": "mc",
+"q": "Who do the DNA test at the start?",
+"o": [
+"two sisters",
+"two brothers",
+"a mother and a son"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "One sister is 10% French. The other is…",
+"o": [
+"0% French",
+"50% French",
+"100% French"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "How many chromosomes have we got?",
+"o": [
+"23",
+"46",
+"99"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Without mixing, how much DNA comes from each grandparent?",
+"o": [
+"a half",
+"a quarter",
+"all of it"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "DNA tests compare your DNA with…",
+"o": [
+"people living today",
+"only your grandparents",
+"animals"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What are DNA tests good at?",
+"o": [
+"finding your parents",
+"finding your country for sure",
+"finding your future"
+],
+"a": 0
+}
+]
+},
+{
+"id": "2.3g",
+"type": "grammar",
+"title": "2.3 Grammar: this, that, these, those",
+"rule": "<p><b>near · one:</b> This is my sister., This photo is old. — <i>this + one thing</i></p><p><b>near · more than one:</b> These are my parents., These photos are old. — <i>these + plural</i></p><p><b>far · one / more than one:</b> That is my house., Those are my cousins. — <i>that + one · those + plural</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "(in my hand) ___ is a photo of my grandad.",
+"a": [
+"This"
+]
+},
+{
+"t": "gap",
+"q": "(in my hand) ___ are my grandma’s letters.",
+"a": [
+"These"
+]
+},
+{
+"t": "gap",
+"q": "(over there) Who is ___ man?",
+"a": [
+"that"
+]
+},
+{
+"t": "gap",
+"q": "(over there) ___ children are my cousins.",
+"a": [
+"Those"
+]
+},
+{
+"t": "gap",
+"q": "(near me) Is ___ your bag?",
+"a": [
+"this"
+]
+},
+{
+"t": "gap",
+"q": "(far away) ___ house is my uncle’s.",
+"a": [
+"That"
+]
+},
+{
+"t": "gap",
+"q": "(near me) ___ shoes are new.",
+"a": [
+"These"
+]
+},
+{
+"t": "gap",
+"q": "(far away) Are ___ your parents?",
+"a": [
+"those"
+]
+}
+]
+},
+{
+"id": "s",
+"type": "speaking",
+"title": "Speaking: photos, discussion and opinions",
+"ex": []
+},
+{
+"id": "c",
+"type": "check",
+"title": "Unit check",
+"ex": [
+{
+"t": "mc",
+"q": "Which word or phrase means: “the mother of your mother or father”?",
+"o": [
+"grandmother",
+"half",
+"mean"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “the part of your head you think with”?",
+"o": [
+"grandchild",
+"brain",
+"helper"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “something you feel, like love or fear”?",
+"o": [
+"grandparent",
+"feeling",
+"half"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a person who helps”?",
+"o": [
+"quarter",
+"helper",
+"grandmother"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a person with no brothers or sisters”?",
+"o": [
+"only child",
+"different",
+"brain"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “the son of your brother or sister”?",
+"o": [
+"same",
+"feeling",
+"nephew"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “loving and seeing each other a lot”?",
+"o": [
+"quarter",
+"close",
+"only child"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “with a lot of noise”?",
+"o": [
+"loud",
+"happy",
+"cousin"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a mother or a father”?",
+"o": [
+"half",
+"test",
+"parent"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “one of two equal parts (½)”?",
+"o": [
+"half",
+"mean",
+"parent"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a check to learn something”?",
+"o": [
+"nephew",
+"test",
+"mean"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “not different”?",
+"o": [
+"same",
+"test",
+"parent"
+],
+"a": 0
+}
+]
+}
+]
 }
 ]
 });
