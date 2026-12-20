@@ -7390,6 +7390,826 @@ IFX.course({
 ]
 }
 ]
+},
+{
+"id": "u10",
+"title": "Holidays",
+"topic": "Lessons 10.1–10.3",
+"talk": [
+"Photo talk · Imagine a photo of a woman standing next to a red suitcase and an old camera in a forest in autumn. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of an open suitcase with clothes on the floor of a bedroom. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · Where are we going to go? Talk about: the mountains, the beach, a big city, a lake, a farm, a camping trip in a forest.",
+"Is a beach holiday boring or relaxing?",
+"Sand or pebbles: which is better?",
+"Photo talk · Imagine a photo of a quiet pebble beach with calm blue sea in Brighton, UK. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a sandy beach and green sea seen from the sky. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · What would we like to do at the beach? Talk about: go for a swim, sunbathe, play beach football, have a picnic, watch the sunset, read a book.",
+"Discuss and decide · What should we take to the beach? Talk about: sunscreen, a hat, a big umbrella, sunglasses, a T-shirt, a bottle of water.",
+"Photo talk · Imagine a photo of two people sitting under a big umbrella on a wide sandy beach. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a big red beach umbrella under a white sky. Describe it for one minute: who, where, what is happening, how they feel.",
+"Is a suntan a good idea?",
+"Should children wear sunscreen every day?"
+],
+"lessons": [
+{
+"id": "10.1v",
+"type": "vocab",
+"title": "10.1 Key words",
+"words": [
+{
+"w": "trip",
+"p": "noun",
+"d": "going to a place and coming back",
+"e": "We had a great trip to the mountains.",
+"ru": "поездка"
+},
+{
+"w": "happy",
+"p": "adjective",
+"d": "feeling good",
+"e": "She’s happy with her new job.",
+"ru": "счастливый"
+},
+{
+"w": "plan",
+"p": "verb / noun",
+"d": "to decide what you are going to do",
+"e": "Let’s plan our weekend.",
+"ru": "планировать; план"
+},
+{
+"w": "look forward to",
+"p": "verb",
+"d": "to feel happy about something in the future",
+"e": "I’m looking forward to the summer.",
+"ru": "ждать с нетерпением"
+},
+{
+"w": "back",
+"p": "adverb",
+"d": "in the place where you were before",
+"e": "When are you back from your trip?",
+"ru": "обратно, назад"
+},
+{
+"w": "week",
+"p": "noun",
+"d": "seven days",
+"e": "The holiday is two weeks long.",
+"ru": "неделя"
+},
+{
+"w": "short",
+"p": "adjective",
+"d": "not long",
+"e": "We had a short trip, only two days.",
+"ru": "короткий"
+},
+{
+"w": "relaxing",
+"p": "adjective",
+"d": "making you calm and not worried",
+"e": "A day at the beach is very relaxing.",
+"ru": "расслабляющий"
+}
+]
+},
+{
+"id": "10.1r",
+"type": "reading",
+"title": "10.1 Reading: Happy before the holiday",
+"text": "Holidays make us happy, right? Jeroen Nawijn, a scientist in the Netherlands, wanted to find out. He and his team studied 1,530 Dutch adults.\n\nIn the study, 974 of the people went on holiday. The others didn’t. The scientists asked all of them about their happiness.\n\nPeople who were going to go on holiday were happier than the other people. Why? They were looking forward to their trip!\n\nBut after the holiday, there was no difference. Only people with a very relaxing holiday were a little happier, and only for about two weeks. After eight weeks, it was gone.\n\nSo what is Nawijn’s idea? Plan two or more short trips in a year, not one long holiday. You can look forward to more trips!\n\nWritten by IF Academy from “Happiness is ... looking forward to your vacation” (Springer, via EurekAlert!, 18 February 2010), about a study in Applied Research in Quality of Life.",
+"ex": [
+{
+"t": "tf",
+"q": "The study had 1,530 people from the Netherlands.",
+"a": true,
+"why": "True: Dutch adults"
+},
+{
+"t": "tf",
+"q": "People are happiest after their holiday.",
+"a": false,
+"why": "False: they are happier before"
+},
+{
+"t": "tf",
+"q": "After most holidays, happiness goes back to normal quickly.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "The scientist says: take one long holiday a year.",
+"a": false,
+"why": "False: two or more short trips"
+},
+{
+"t": "mc",
+"q": "Where were the people in the study from?",
+"o": [
+"the Netherlands",
+"Germany",
+"Belgium",
+"Denmark"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "How many people went on holiday?",
+"o": [
+"530",
+"974",
+"1,530",
+"2,000"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Why were the holiday people happier before the trip?",
+"o": [
+"They were looking forward to it.",
+"They had more money.",
+"They didn’t work.",
+"It was summer."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "After a very relaxing holiday, how long was the extra happiness?",
+"o": [
+"two days",
+"about two weeks",
+"one year",
+"eight months"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What is Nawijn’s idea?",
+"o": [
+"two or more short trips a year",
+"one long holiday",
+"no holidays",
+"holidays only in summer"
+],
+"a": 0
+}
+]
+},
+{
+"id": "10.1g",
+"type": "grammar",
+"title": "10.1 Grammar: be going to",
+"rule": "<p><b>positive:</b> I’m going to visit Rome., We’re going to stay in a hotel. — <i>am / is / are + going to + verb</i></p><p><b>negative:</b> She isn’t going to fly., They aren’t going to travel this year. — <i>isn’t / aren’t + going to + verb</i></p><p><b>questions:</b> Are you going to go to the beach? Yes, I am., Where are you going to go? — <i>Are / Is + person + going to + verb?</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "I’m going ___ visit my aunt in June.",
+"a": [
+"to"
+]
+},
+{
+"t": "gap",
+"q": "We ___ going to take the train.",
+"a": [
+"are"
+]
+},
+{
+"t": "gap",
+"q": "She ___ going to stay at home. She’s busy. (negative)",
+"a": [
+"isn’t"
+]
+},
+{
+"t": "gap",
+"q": "___ you going to swim in the sea?",
+"a": [
+"Are"
+]
+},
+{
+"t": "gap",
+"q": "What are you going to ___ this summer? (do)",
+"a": [
+"do"
+]
+},
+{
+"t": "gap",
+"q": "He’s going to ___ a lot of photos. (take)",
+"a": [
+"take"
+]
+},
+{
+"t": "gap",
+"q": "Where ___ they going to stay?",
+"a": [
+"are"
+]
+},
+{
+"t": "gap",
+"q": "I’m not going to ___ my bike. It’s broken. (ride)",
+"a": [
+"ride"
+]
+}
+]
+},
+{
+"id": "10.2v",
+"type": "vocab",
+"title": "10.2 Key words",
+"words": [
+{
+"w": "sunbathe",
+"p": "verb",
+"d": "to sit or lie in the sun to relax",
+"e": "We sunbathed all afternoon.",
+"ru": "загорать"
+},
+{
+"w": "cool down",
+"p": "verb",
+"d": "to become less hot",
+"e": "Let’s swim to cool down.",
+"ru": "остыть, охладиться"
+},
+{
+"w": "go for a swim",
+"p": "verb",
+"d": "to go swimming",
+"e": "Do you want to go for a swim?",
+"ru": "пойти поплавать"
+},
+{
+"w": "sand",
+"p": "noun",
+"d": "very small bits of rock on a beach",
+"e": "The children are playing in the sand.",
+"ru": "песок"
+},
+{
+"w": "pebble",
+"p": "noun",
+"d": "a small, smooth stone",
+"e": "This beach has got pebbles, not sand.",
+"ru": "галька"
+},
+{
+"w": "picnic",
+"p": "noun",
+"d": "a meal you eat outside",
+"e": "Let’s have a picnic in the park.",
+"ru": "пикник"
+},
+{
+"w": "sunset",
+"p": "noun",
+"d": "the time when the sun goes down in the evening",
+"e": "The sunset over the sea was beautiful.",
+"ru": "закат"
+},
+{
+"w": "windy",
+"p": "adjective",
+"d": "with a lot of wind",
+"e": "It’s too windy for a picnic.",
+"ru": "ветреный"
+}
+]
+},
+{
+"id": "10.2l",
+"type": "podcast",
+"title": "10.2 Podcast: Talking about the beach",
+"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/260529",
+"series": "6 Minute English",
+"intro": "BBC Learning English · Real Easy English · May 2026 · 7 min. Listen once for the main idea, then again for the questions.",
+"ex": [
+{
+"t": "tf",
+"q": "There are a lot of pebble beaches in the UK.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "Becca goes for a swim to cool down.",
+"a": true,
+"why": "True: after sunbathing"
+},
+{
+"t": "tf",
+"q": "Becca loves beach volleyball.",
+"a": false,
+"why": "False: she prefers relaxing"
+},
+{
+"t": "tf",
+"q": "Becca says the UK is never windy.",
+"a": false,
+"why": "False: it is very windy"
+},
+{
+"t": "mc",
+"q": "What happens to sandwiches at a sandy beach, Neil says?",
+"o": [
+"They become crunchy.",
+"They get wet.",
+"Birds eat them."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Who are the presenters?",
+"o": [
+"Neil and Becca",
+"Neil and Georgie",
+"Phil and Beth"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What does Neil like doing at the beach?",
+"o": [
+"swimming and playing football",
+"sleeping",
+"reading only"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Why don’t pebble beaches always feel nice, Neil says?",
+"o": [
+"They can hurt your feet.",
+"They are cold.",
+"They are noisy."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What does Becca love doing?",
+"o": [
+"sunbathing",
+"beach volleyball",
+"long walks"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which beach does Becca prefer for a picnic?",
+"o": [
+"a pebble beach",
+"a sandy beach",
+"no beach"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Where did Becca see a very red sunset?",
+"o": [
+"in Thailand",
+"in Spain",
+"in the UK"
+],
+"a": 0
+}
+]
+},
+{
+"id": "10.2g",
+"type": "grammar",
+"title": "10.2 Grammar: would like",
+"rule": "<p><b>+ to + verb:</b> I’d like to go to Thailand., She’d like to see the sunset. — <i>would like + to + verb</i></p><p><b>+ noun:</b> I’d like an ice cream, please., We’d like a room near the sea. — <i>would like + noun</i></p><p><b>questions:</b> Would you like to go for a swim? Yes, I would. / No, thanks., What would you like to do? — <i>Would you like…?</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "I’d like ___ go to the beach tomorrow.",
+"a": [
+"to"
+]
+},
+{
+"t": "gap",
+"q": "___ you like to come with us?",
+"a": [
+"Would"
+]
+},
+{
+"t": "gap",
+"q": "Would you like a sandwich? – Yes, I ___.",
+"a": [
+"would"
+]
+},
+{
+"t": "gap",
+"q": "She’d ___ to learn to surf.",
+"a": [
+"like"
+]
+},
+{
+"t": "gap",
+"q": "What ___ you like to do this summer?",
+"a": [
+"would"
+]
+},
+{
+"t": "gap",
+"q": "We’d like ___ room with a sea view.",
+"a": [
+"a"
+]
+},
+{
+"t": "gap",
+"q": "Would you like to swim? – No, ___. It’s cold.",
+"a": [
+"thanks"
+]
+},
+{
+"t": "gap",
+"q": "They’d like to ___ the sunset. (watch)",
+"a": [
+"watch"
+]
+}
+]
+},
+{
+"id": "10.3v",
+"type": "vocab",
+"title": "10.3 Key words",
+"words": [
+{
+"w": "skin",
+"p": "noun",
+"d": "the outside of your body",
+"e": "Babies have got very soft skin.",
+"ru": "кожа"
+},
+{
+"w": "sunburn",
+"p": "noun",
+"d": "red, painful skin from too much sun",
+"e": "I got a bad sunburn on my back.",
+"ru": "солнечный ожог"
+},
+{
+"w": "sunscreen",
+"p": "noun",
+"d": "a cream that protects your skin from the sun",
+"e": "Put on sunscreen before you go out.",
+"ru": "солнцезащитный крем"
+},
+{
+"w": "protect",
+"p": "verb",
+"d": "to keep safe",
+"e": "A helmet protects your head.",
+"ru": "защищать"
+},
+{
+"w": "ray",
+"p": "noun",
+"d": "a line of light from the sun",
+"e": "The sun’s rays are strong at midday.",
+"ru": "луч"
+},
+{
+"w": "shade",
+"p": "noun",
+"d": "a place where there is no direct sun",
+"e": "Let’s sit in the shade.",
+"ru": "тень"
+},
+{
+"w": "hat",
+"p": "noun",
+"d": "a thing you wear on your head",
+"e": "Wear a hat. It’s very sunny.",
+"ru": "шляпа, кепка"
+},
+{
+"w": "umbrella",
+"p": "noun",
+"d": "a thing that keeps rain or sun off you",
+"e": "There’s a big umbrella on the beach.",
+"ru": "зонт"
+}
+]
+},
+{
+"id": "10.3w",
+"type": "video",
+"title": "10.3 Video: Why do we have to wear sunscreen?",
+"yt": "ZSJITdsTze0",
+"intro": "TED-Ed · Kevin P. Boyd · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ex": [
+{
+"t": "tf",
+"q": "The sun helps plants grow.",
+"a": true,
+"why": "True: and keeps us warm"
+},
+{
+"t": "tf",
+"q": "UVB rays make the skin burn.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "You only need sunscreen one time a day.",
+"a": false,
+"why": "False: put it on again every two or three hours"
+},
+{
+"t": "tf",
+"q": "Water and snow can reflect the sun’s rays.",
+"a": true,
+"why": "True: so the beach and snow are higher risk"
+},
+{
+"t": "mc",
+"q": "What do physical sunscreens do with the rays?",
+"o": [
+"They reflect them.",
+"They eat them.",
+"They make them stronger."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What SPF should you choose?",
+"o": [
+"at least 30",
+"at least 5",
+"at least 100"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "When should you put sunscreen on?",
+"o": [
+"15 to 30 minutes before you go out",
+"after you get a sunburn",
+"only at night"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Who should have almost no sun?",
+"o": [
+"babies under six months",
+"teenagers",
+"teachers"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What do car windows stop?",
+"o": [
+"UVB rays, but not UVA rays",
+"all rays",
+"no rays"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "When is the sun strongest?",
+"o": [
+"from 10 a.m. to 4 p.m.",
+"from 6 a.m. to 8 a.m.",
+"after 8 p.m."
+],
+"a": 0
+}
+]
+},
+{
+"id": "10.3g",
+"type": "grammar",
+"title": "10.3 Grammar: should / shouldn’t",
+"rule": "<p><b>positive:</b> You should wear a hat., We should sit in the shade. — <i>should + verb (no to)</i></p><p><b>negative:</b> You shouldn’t sunbathe at midday., Babies shouldn’t be in the sun. — <i>shouldn’t + verb</i></p><p><b>questions:</b> Should I put on more sunscreen? Yes, you should., What should we take? — <i>Should + person + verb?</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "You ___ use sunscreen with SPF 30.",
+"a": [
+"should"
+]
+},
+{
+"t": "gap",
+"q": "You ___ stay in the sun all day. (negative)",
+"a": [
+"shouldn’t"
+]
+},
+{
+"t": "gap",
+"q": "___ I wear a hat? – Yes, you should.",
+"a": [
+"Should"
+]
+},
+{
+"t": "gap",
+"q": "You should ___ more sunscreen after swimming. (put on)",
+"a": [
+"put"
+]
+},
+{
+"t": "gap",
+"q": "We should sit ___ the shade.",
+"a": [
+"in"
+]
+},
+{
+"t": "gap",
+"q": "What should I ___ to the beach? (take)",
+"a": [
+"take"
+]
+},
+{
+"t": "gap",
+"q": "Should we go out at midday? – No, we ___.",
+"a": [
+"shouldn’t"
+]
+},
+{
+"t": "gap",
+"q": "You should drink a lot ___ water.",
+"a": [
+"of"
+]
+}
+]
+},
+{
+"id": "s",
+"type": "speaking",
+"title": "Speaking: photos, discussion and opinions",
+"ex": []
+},
+{
+"id": "c",
+"type": "check",
+"title": "Unit check",
+"ex": [
+{
+"t": "mc",
+"q": "Which word or phrase means: “going to a place and coming back”?",
+"o": [
+"go for a swim",
+"shade",
+"trip"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to decide what you are going to do”?",
+"o": [
+"plan",
+"relaxing",
+"pebble"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “in the place where you were before”?",
+"o": [
+"protect",
+"back",
+"go for a swim"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “not long”?",
+"o": [
+"short",
+"protect",
+"sunburn"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to sit or lie in the sun to relax”?",
+"o": [
+"protect",
+"sunbathe",
+"umbrella"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to go swimming”?",
+"o": [
+"go for a swim",
+"sunbathe",
+"plan"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a small, smooth stone”?",
+"o": [
+"look forward to",
+"pebble",
+"hat"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “the time when the sun goes down in the evening”?",
+"o": [
+"week",
+"sunbathe",
+"sunset"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “the outside of your body”?",
+"o": [
+"sand",
+"skin",
+"short"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a cream that protects your skin from the sun”?",
+"o": [
+"skin",
+"sunscreen",
+"ray"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a line of light from the sun”?",
+"o": [
+"hat",
+"back",
+"ray"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a thing you wear on your head”?",
+"o": [
+"cool down",
+"skin",
+"hat"
+],
+"a": 2
+}
+]
+}
+]
 }
 ]
 });

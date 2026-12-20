@@ -9974,5 +9974,138 @@
 "to catch and kill animals for food"
 ]
 ]
+},
+"ifge-a1-10-1": {
+"article": {
+"url": "https://www.eurekalert.org/news-releases/588234",
+"slides": [
+7,
+8,
+9
+],
+"title": "Happiness is ... looking forward to your vacation"
+},
+"words": [
+[
+"trip",
+"going to a place and coming back"
+],
+[
+"happy",
+"feeling good"
+],
+[
+"plan",
+"to decide what you are going to do"
+],
+[
+"look forward to",
+"to feel happy about something in the future"
+],
+[
+"back",
+"in the place where you were before"
+],
+[
+"week",
+"seven days"
+],
+[
+"short",
+"not long"
+],
+[
+"relaxing",
+"making you calm and not worried"
+]
+]
+},
+"ifge-a1-10-2": {
+"podcast": {
+"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/260529",
+"slides": [
+7
+],
+"title": "Talking about the beach",
+"series": "6 Minute English"
+},
+"words": [
+[
+"sunbathe",
+"to sit or lie in the sun to relax"
+],
+[
+"cool down",
+"to become less hot"
+],
+[
+"go for a swim",
+"to go swimming"
+],
+[
+"sand",
+"very small bits of rock on a beach"
+],
+[
+"pebble",
+"a small, smooth stone"
+],
+[
+"picnic",
+"a meal you eat outside"
+],
+[
+"sunset",
+"the time when the sun goes down in the evening"
+],
+[
+"windy",
+"with a lot of wind"
+]
+]
+},
+"ifge-a1-10-3": {
+"video": {
+"yt": "ZSJITdsTze0",
+"slides": [
+7
+],
+"title": "Why do we have to wear sunscreen?",
+"src": "TED-Ed · YouTube"
+},
+"words": [
+[
+"skin",
+"the outside of your body"
+],
+[
+"sunburn",
+"red, painful skin from too much sun"
+],
+[
+"sunscreen",
+"a cream that protects your skin from the sun"
+],
+[
+"protect",
+"to keep safe"
+],
+[
+"ray",
+"a line of light from the sun"
+],
+[
+"shade",
+"a place where there is no direct sun"
+],
+[
+"hat",
+"a thing you wear on your head"
+],
+[
+"umbrella",
+"a thing that keeps rain or sun off you"
+]
+]
 }
 }
