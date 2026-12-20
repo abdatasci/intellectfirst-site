@@ -2470,6 +2470,826 @@ IFX.course({
 ]
 }
 ]
+},
+{
+"id": "u4",
+"title": "My day",
+"topic": "Lessons 4.1–4.3",
+"talk": [
+"Photo talk · Imagine a photo of a black and white photo of a child sleeping in bed. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of an old metal alarm clock with two bells. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · How can we feel less tired in the morning? Talk about: go to bed early, no phone in bed, have a good breakfast, open the window, walk to school or work, sleep at the weekend.",
+"Is breakfast the most important meal?",
+"Do you get hangry?",
+"Photo talk · Imagine a photo of seven bowls of fruit, nuts and chocolate on a white table. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of two pieces of toast with avocado and eggs on a plate in a wooden box. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · What do we eat at our class breakfast? Talk about: porridge, cereal and milk, toast with jam, eggs, fruit, pancakes.",
+"Discuss and decide · How can our class move more? Talk about: stand up every 30 minutes, walk to school, a short stretch in every lesson, take the stairs, football at lunch, a standing desk.",
+"Photo talk · Imagine a photo of a man stretching on a mat in a living room. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a man sitting at a desk in a big, sunny office. Describe it for one minute: who, where, what is happening, how they feel.",
+"Is it OK to watch TV for three hours?",
+"What time of day do you walk?"
+],
+"lessons": [
+{
+"id": "4.1v",
+"type": "vocab",
+"title": "4.1 Key words",
+"words": [
+{
+"w": "get up",
+"p": "verb",
+"d": "to get out of bed in the morning",
+"e": "I get up at seven.",
+"ru": "вставать"
+},
+{
+"w": "go to bed",
+"p": "verb",
+"d": "to go to your bed to sleep",
+"e": "We go to bed at eleven.",
+"ru": "ложиться спать"
+},
+{
+"w": "sleep",
+"p": "verb",
+"d": "to close your eyes and rest at night",
+"e": "Babies sleep a lot.",
+"ru": "спать"
+},
+{
+"w": "start",
+"p": "verb",
+"d": "to begin",
+"e": "The film starts at eight.",
+"ru": "начинаться"
+},
+{
+"w": "hour",
+"p": "noun",
+"d": "60 minutes",
+"e": "The lesson is one hour.",
+"ru": "час"
+},
+{
+"w": "tired",
+"p": "adjective",
+"d": "you need to sleep or rest",
+"e": "I’m tired after work.",
+"ru": "уставший"
+},
+{
+"w": "early",
+"p": "adjective",
+"d": "before the usual time",
+"e": "My dad gets up very early.",
+"ru": "рано, ранний"
+},
+{
+"w": "late",
+"p": "adjective",
+"d": "after the usual time",
+"e": "Don’t be late for school!",
+"ru": "поздно, поздний"
+}
+]
+},
+{
+"id": "4.1r",
+"type": "reading",
+"title": "4.1 Reading: School starts later",
+"text": "Do you feel tired in the morning? Many teenagers do. Their body wants to go to sleep late and get up late. But school starts early.\n\nIn 2016, schools in Seattle, USA, made a big change. The high schools started at 8:45, not 7:50. That is almost one hour later.\n\nScientists from the University of Washington studied students at two high schools. The students had biology lessons. They wore a small monitor on the wrist, day and night.\n\nThe results were good. The students slept 34 minutes more every night: 7 hours and 24 minutes, not 6 hours and 50 minutes. They didn’t go to bed much later.\n\nTheir biology grades were 4.5% better too. At one school, fewer students were late for the first lesson. The scientists say: let teenagers sleep!\n\nWritten by IF Academy from “Teens get more sleep, show improved grades and attendance with later school start time, researchers find”, UW News (12 December 2018), about a study in Science Advances.",
+"ex": [
+{
+"t": "tf",
+"q": "Many teenagers go to sleep late.",
+"a": true,
+"why": "True: their body wants to sleep late"
+},
+{
+"t": "tf",
+"q": "In Seattle, school now starts at 7:50.",
+"a": false,
+"why": "False: at 8:45 (before it was 7:50)"
+},
+{
+"t": "tf",
+"q": "The students got more sleep.",
+"a": true,
+"why": "True: 34 minutes more every night"
+},
+{
+"t": "tf",
+"q": "Their grades were worse.",
+"a": false,
+"why": "False: their grades were 4.5% better"
+},
+{
+"t": "mc",
+"q": "When did the change start?",
+"o": [
+"in 2012",
+"in 2016",
+"in 2018",
+"in 2020"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What time did high schools start before the change?",
+"o": [
+"7:15",
+"7:50",
+"8:45",
+"9:00"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How many schools did the scientists study?",
+"o": [
+"one",
+"two",
+"four",
+"ten"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Where was the monitor?",
+"o": [
+"on the wrist",
+"on the head",
+"in the bag",
+"on the desk"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "How long did students sleep after the change?",
+"o": [
+"6 hours 50 minutes",
+"7 hours 24 minutes",
+"8 hours",
+"9 hours"
+],
+"a": 1
+}
+]
+},
+{
+"id": "4.1g",
+"type": "grammar",
+"title": "4.1 Grammar: Present simple: I, you, we, they",
+"rule": "<p><b>positive:</b> I get up at seven., We go to bed at ten. — <i>I / you / we / they + verb</i></p><p><b>negative:</b> I don’t sleep a lot., They don’t have breakfast. — <i>don’t + verb</i></p><p><b>questions:</b> Do you get up early? Yes, I do. / No, I don’t., What time do you go to bed? — <i>Do + you + verb…?</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "I ___ up at 6:45 every day.",
+"a": [
+"get"
+]
+},
+{
+"t": "gap",
+"q": "We ___ have lessons on Sunday. (negative)",
+"a": [
+"don’t"
+]
+},
+{
+"t": "gap",
+"q": "___ you sleep eight hours?",
+"a": [
+"Do"
+]
+},
+{
+"t": "gap",
+"q": "They ___ to bed at midnight.",
+"a": [
+"go"
+]
+},
+{
+"t": "gap",
+"q": "What time ___ your lessons start?",
+"a": [
+"do"
+]
+},
+{
+"t": "gap",
+"q": "I ___ like mornings. (negative)",
+"a": [
+"don’t"
+]
+},
+{
+"t": "gap",
+"q": "Do you go to school by bus? – Yes, I ___.",
+"a": [
+"do"
+]
+},
+{
+"t": "gap",
+"q": "My friends and I ___ football after school.",
+"a": [
+"play"
+]
+}
+]
+},
+{
+"id": "4.2v",
+"type": "vocab",
+"title": "4.2 Key words",
+"words": [
+{
+"w": "breakfast",
+"p": "noun",
+"d": "the first meal of the day",
+"e": "I have breakfast at seven.",
+"ru": "завтрак"
+},
+{
+"w": "lunch",
+"p": "noun",
+"d": "the meal in the middle of the day",
+"e": "We have lunch at school.",
+"ru": "обед"
+},
+{
+"w": "meal",
+"p": "noun",
+"d": "food you eat at one time, like lunch or dinner",
+"e": "Dinner is my favourite meal.",
+"ru": "приём пищи, еда"
+},
+{
+"w": "cereal",
+"p": "noun",
+"d": "food from grain; you eat it with milk",
+"e": "She has a bowl of cereal.",
+"ru": "хлопья"
+},
+{
+"w": "toast",
+"p": "noun",
+"d": "hot, brown bread",
+"e": "He has toast with butter.",
+"ru": "тост"
+},
+{
+"w": "porridge",
+"p": "noun",
+"d": "hot food from oats and milk or water",
+"e": "Porridge is good in winter.",
+"ru": "каша (овсяная)"
+},
+{
+"w": "hungry",
+"p": "adjective",
+"d": "you want to eat",
+"e": "I’m hungry. Let’s eat!",
+"ru": "голодный"
+},
+{
+"w": "brunch",
+"p": "noun",
+"d": "breakfast and lunch at the same time",
+"e": "We have brunch on Sunday.",
+"ru": "бранч, поздний завтрак"
+}
+]
+},
+{
+"id": "4.2l",
+"type": "podcast",
+"title": "4.2 Podcast: Talking about routines",
+"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/240607",
+"series": "6 Minute English",
+"intro": "BBC Learning English · Real Easy English · Jun 2024 · 6 min. Listen once for the main idea, then again for the questions.",
+"ex": [
+{
+"t": "tf",
+"q": "Neil thinks lunch at 12 is too early.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "“Hangry” means hungry and angry.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "At university, Beth had brunch with friends at a café.",
+"a": true,
+"why": "True: almost every day"
+},
+{
+"t": "tf",
+"q": "As a teenager, Neil always had a big breakfast.",
+"a": false,
+"why": "False: he often missed breakfast; he got up late"
+},
+{
+"t": "mc",
+"q": "What time does Neil have breakfast?",
+"o": [
+"at six o’clock",
+"at eight o’clock",
+"at ten o’clock"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Who are the presenters?",
+"o": [
+"Neil and Beth",
+"Phil and Georgie",
+"Becca and Phil"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What does Neil usually have for breakfast?",
+"o": [
+"cereal and toast",
+"eggs and bread",
+"porridge"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What does Beth usually have for breakfast?",
+"o": [
+"porridge",
+"cereal",
+"toast"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What time does Beth have lunch?",
+"o": [
+"at about one o’clock",
+"at twelve o’clock",
+"at about three o’clock"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What does Beth eat most days?",
+"o": [
+"an apple and a banana",
+"chocolate",
+"a sandwich"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "When does Neil love brunch?",
+"o": [
+"at weekends",
+"on Mondays",
+"every day"
+],
+"a": 0
+}
+]
+},
+{
+"id": "4.2g",
+"type": "grammar",
+"title": "4.2 Grammar: Present simple: he, she, it",
+"rule": "<p><b>positive:</b> Neil has breakfast at six., Beth eats porridge. She watches TV. — <i>he / she / it + verb + s / es · have → has</i></p><p><b>negative:</b> He doesn’t like lunch at 12., She doesn’t eat meat. — <i>doesn’t + verb (no s)</i></p><p><b>questions:</b> Does Beth eat fruit? Yes, she does., What time does he get up? — <i>Does + he / she + verb…?</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "Neil ___ breakfast at six o’clock. (have)",
+"a": [
+"has"
+]
+},
+{
+"t": "gap",
+"q": "Beth ___ porridge in the morning. (eat)",
+"a": [
+"eats"
+]
+},
+{
+"t": "gap",
+"q": "My dad ___ to work at eight. (go)",
+"a": [
+"goes"
+]
+},
+{
+"t": "gap",
+"q": "She ___ drink coffee. (negative)",
+"a": [
+"doesn’t"
+]
+},
+{
+"t": "gap",
+"q": "___ your brother cook?",
+"a": [
+"Does"
+]
+},
+{
+"t": "gap",
+"q": "The shop ___ at nine. (open)",
+"a": [
+"opens"
+]
+},
+{
+"t": "gap",
+"q": "My mum ___ TV after dinner. (watch)",
+"a": [
+"watches"
+]
+},
+{
+"t": "gap",
+"q": "Does he like toast? – Yes, he ___.",
+"a": [
+"does"
+]
+}
+]
+},
+{
+"id": "4.3v",
+"type": "vocab",
+"title": "4.3 Key words",
+"words": [
+{
+"w": "sit",
+"p": "verb",
+"d": "to be on a chair",
+"e": "I sit next to the window.",
+"ru": "сидеть"
+},
+{
+"w": "stand up",
+"p": "verb",
+"d": "to get up from a chair",
+"e": "Please stand up and come to the board.",
+"ru": "вставать"
+},
+{
+"w": "move",
+"p": "verb",
+"d": "to not stay still",
+"e": "Move your arms and legs.",
+"ru": "двигаться"
+},
+{
+"w": "body",
+"p": "noun",
+"d": "all of a person: head, arms, legs…",
+"e": "Sport is good for your body.",
+"ru": "тело"
+},
+{
+"w": "back",
+"p": "noun",
+"d": "the part of the body behind you, from neck to legs",
+"e": "My back hurts after work.",
+"ru": "спина"
+},
+{
+"w": "muscle",
+"p": "noun",
+"d": "a part of the body that helps you move",
+"e": "Swimming is good for your muscles.",
+"ru": "мышца"
+},
+{
+"w": "brain",
+"p": "noun",
+"d": "the part in your head that thinks",
+"e": "Your brain needs sleep.",
+"ru": "мозг"
+},
+{
+"w": "walk",
+"p": "verb",
+"d": "to go on foot",
+"e": "I walk to work every day.",
+"ru": "ходить пешком, гулять"
+}
+]
+},
+{
+"id": "4.3w",
+"type": "video",
+"title": "4.3 Video: Why sitting is bad for you",
+"yt": "wUEl8KrMz14",
+"intro": "TED-Ed · Murat Dalkilinç · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ex": [
+{
+"t": "tf",
+"q": "Sitting for a short time is OK.",
+"a": true,
+"why": "True: it can help us rest"
+},
+{
+"t": "tf",
+"q": "Our body has got about 700 muscles.",
+"a": true,
+"why": "True: about 700 skeletal muscles"
+},
+{
+"t": "tf",
+"q": "Sitting for a long time is good for the brain.",
+"a": false,
+"why": "False: the brain gets less blood and oxygen"
+},
+{
+"t": "tf",
+"q": "The video says: stand up every two hours.",
+"a": false,
+"why": "False: every half hour (30 minutes)"
+},
+{
+"t": "mc",
+"q": "How many joints has the body got?",
+"o": [
+"over 36",
+"over 360",
+"over 3,600"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "When we sit badly, what is the problem for the lungs?",
+"o": [
+"They have less space.",
+"They get bigger.",
+"They get cold."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What can happen to your arms and legs when you sit a lot?",
+"o": [
+"They can swell.",
+"They get longer.",
+"They get stronger."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "How many people die early every year because they don’t move enough?",
+"o": [
+"over 5,000",
+"over 500,000",
+"over 5 million"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What is the first piece of advice?",
+"o": [
+"Sit with a straight back.",
+"Sleep more.",
+"Eat less."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What can you do right now?",
+"o": [
+"stand up and walk",
+"sit on the sofa",
+"watch another video"
+],
+"a": 0
+}
+]
+},
+{
+"id": "4.3g",
+"type": "grammar",
+"title": "4.3 Grammar: Prepositions of time: at, on, in",
+"rule": "<p><b>at + clock times:</b> at 7:00, at half past eight, at night, at the weekend — <i>at + time</i></p><p><b>on + days and dates:</b> on Monday, on Sunday morning, on 5 May, on my birthday — <i>on + day / date</i></p><p><b>in + parts of the day, months, years:</b> in the morning, in the evening, in July, in 2016, in winter — <i>in + month / year / season</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "I get up ___ 6:30.",
+"a": [
+"at"
+]
+},
+{
+"t": "gap",
+"q": "We have a test ___ Friday.",
+"a": [
+"on"
+]
+},
+{
+"t": "gap",
+"q": "I walk in the park ___ the morning.",
+"a": [
+"in"
+]
+},
+{
+"t": "gap",
+"q": "The change in Seattle started ___ 2016.",
+"a": [
+"in"
+]
+},
+{
+"t": "gap",
+"q": "I don’t use my phone ___ night.",
+"a": [
+"at"
+]
+},
+{
+"t": "gap",
+"q": "My birthday is ___ March.",
+"a": [
+"in"
+]
+},
+{
+"t": "gap",
+"q": "The gym is closed ___ Sunday morning.",
+"a": [
+"on"
+]
+},
+{
+"t": "gap",
+"q": "Let’s stand up and walk ___ 11 o’clock.",
+"a": [
+"at"
+]
+}
+]
+},
+{
+"id": "s",
+"type": "speaking",
+"title": "Speaking: photos, discussion and opinions",
+"ex": []
+},
+{
+"id": "c",
+"type": "check",
+"title": "Unit check",
+"ex": [
+{
+"t": "mc",
+"q": "Which word or phrase means: “to get out of bed in the morning”?",
+"o": [
+"early",
+"muscle",
+"get up"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to close your eyes and rest at night”?",
+"o": [
+"muscle",
+"sleep",
+"brain"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “60 minutes”?",
+"o": [
+"sit",
+"early",
+"hour"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “before the usual time”?",
+"o": [
+"back",
+"tired",
+"early"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “the first meal of the day”?",
+"o": [
+"brain",
+"breakfast",
+"hour"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “food you eat at one time, like lunch or dinner”?",
+"o": [
+"go to bed",
+"meal",
+"early"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “hot, brown bread”?",
+"o": [
+"move",
+"toast",
+"go to bed"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “you want to eat”?",
+"o": [
+"lunch",
+"porridge",
+"hungry"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to be on a chair”?",
+"o": [
+"brunch",
+"body",
+"sit"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to not stay still”?",
+"o": [
+"meal",
+"walk",
+"move"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “the part of the body behind you, from neck to legs”?",
+"o": [
+"back",
+"brunch",
+"go to bed"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “the part in your head that thinks”?",
+"o": [
+"hungry",
+"brain",
+"move"
+],
+"a": 1
+}
+]
+}
+]
 }
 ]
 });

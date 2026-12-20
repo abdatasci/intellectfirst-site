@@ -9176,5 +9176,138 @@
 "a very small, very bright light, like small lightning"
 ]
 ]
+},
+"ifge-a1-4-1": {
+"article": {
+"url": "https://www.washington.edu/news/2018/12/12/high-school-start-times-study",
+"slides": [
+7,
+8,
+9
+],
+"title": "Teens get more sleep, show improved grades and attendance with later school start time, researchers find"
+},
+"words": [
+[
+"get up",
+"to get out of bed in the morning"
+],
+[
+"go to bed",
+"to go to your bed to sleep"
+],
+[
+"sleep",
+"to close your eyes and rest at night"
+],
+[
+"start",
+"to begin"
+],
+[
+"hour",
+"60 minutes"
+],
+[
+"tired",
+"you need to sleep or rest"
+],
+[
+"early",
+"before the usual time"
+],
+[
+"late",
+"after the usual time"
+]
+]
+},
+"ifge-a1-4-2": {
+"podcast": {
+"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/240607",
+"slides": [
+7
+],
+"title": "Talking about routines",
+"series": "6 Minute English"
+},
+"words": [
+[
+"breakfast",
+"the first meal of the day"
+],
+[
+"lunch",
+"the meal in the middle of the day"
+],
+[
+"meal",
+"food you eat at one time, like lunch or dinner"
+],
+[
+"cereal",
+"food from grain; you eat it with milk"
+],
+[
+"toast",
+"hot, brown bread"
+],
+[
+"porridge",
+"hot food from oats and milk or water"
+],
+[
+"hungry",
+"you want to eat"
+],
+[
+"brunch",
+"breakfast and lunch at the same time"
+]
+]
+},
+"ifge-a1-4-3": {
+"video": {
+"yt": "wUEl8KrMz14",
+"slides": [
+7
+],
+"title": "Why sitting is bad for you",
+"src": "TED-Ed · YouTube"
+},
+"words": [
+[
+"sit",
+"to be on a chair"
+],
+[
+"stand up",
+"to get up from a chair"
+],
+[
+"move",
+"to not stay still"
+],
+[
+"body",
+"all of a person: head, arms, legs…"
+],
+[
+"back",
+"the part of the body behind you, from neck to legs"
+],
+[
+"muscle",
+"a part of the body that helps you move"
+],
+[
+"brain",
+"the part in your head that thinks"
+],
+[
+"walk",
+"to go on foot"
+]
+]
 }
 }
