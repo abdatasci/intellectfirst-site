@@ -16,19 +16,18 @@ IFX.course({
 "title": "The mind at work",
 "topic": "Lessons 1.1–1.3",
 "talk": [
-"Photo talk · Imagine a photo of a person resting their head on folded hands at a desk with a laptop and headphones. Describe it for one minute: who, where, what is happening, how they feel.",
-"Photo talk · Imagine a photo of a young man holding his head in his hands in front of a laptop. Describe it for one minute: who, where, what is happening, how they feel.",
+"Role-play · A student has missed three deadlines for a group project. A classmate in the same group comes to talk. Student A · the student who keeps delaying: You care about the project, but every time you open the file you feel sick with worry that your part won’t be good enough. You haven’t told anyone. Explain without sounding lazy.",
 "Discuss and decide · How can the company help staff stop putting things off? Talk about: a time-management course, shorter, clearer deadlines, a no-blame culture, phones off in meetings, a coach for each team, smaller weekly goals.",
+"3-minute talk · A 3-minute talk for your class Present one method that really helps people stop putting things off. Use what you learned from the article. Plan: Hook: a short story or question about delaying something; The real cause: emotions, not timetables; Your method and how it works; An example from your life or someone you know; Close: one thing the audience can try tonight.",
 "Is reading really more restful than going for a walk? Why might that be?",
 "Where is the line between healthy pressure and overwhelm?",
-"Photo talk · Imagine a photo of a woman sitting in an armchair reading a book, on an old film photograph. Describe it for one minute: who, where, what is happening, how they feel.",
-"Photo talk · Imagine a photo of a young woman working at a laptop in a busy office, looking tense. Describe it for one minute: who, where, what is happening, how they feel.",
+"Advice line · A radio station runs a phone-in about stress. A listener calls the presenter for advice. Student A · the caller: You are 19, work evenings in a café and have exams in two weeks. You also look after your younger brother. You feel you are failing at everything. Explain your week.",
 "Discuss and decide · How can the college reduce exam stress? Talk about: a quiet reading room, free counselling sessions, shorter exams, a ban on emails after 8 p.m., study skills workshops, a day off before exams.",
 "Discuss and decide · How should the new school support languages? Talk about: half the subjects taught in a second language, a language from age four, exchange visits abroad, native-speaker assistants, clubs for families’ home languages, a free choice of languages.",
-"Photo talk · Imagine a photo of a grandfather helping his grandson with homework at a table. Describe it for one minute: who, where, what is happening, how they feel.",
-"Photo talk · Imagine a photo of two women smiling and talking across a white table. Describe it for one minute: who, where, what is happening, how they feel.",
+"Hot seat · A local magazine is writing about adults who start a new language later in life. Student A · in the hot seat: You are 67 and started learning Spanish two years ago, after you retired. It is hard, but you now chat with your neighbours from Seville. Answer the journalist honestly.",
 "Should every child learn at least two languages at school?",
-"Is it worth starting a new language after sixty? Why?"
+"Is it worth starting a new language after sixty? Why?",
+"Pecha Kucha 6×20 · A Pecha Kucha talk: six slides, twenty seconds each Persuade adults in your town that it is never too late to learn a new language. Plan: Slide 1: a surprising fact or person; Slides 2–3: what the research says, with careful language; Slides 4–5: practical tips for adult learners; Slide 6: a memorable final line."
 ],
 "lessons": [
 {
@@ -699,7 +698,7 @@ IFX.course({
 {
 "id": "s",
 "type": "speaking",
-"title": "Speaking: photos, discussion and opinions",
+"title": "Speaking: role-plays, discussions and presentations",
 "ex": []
 },
 {
@@ -836,17 +835,16 @@ IFX.course({
 "title": "Truth and trust",
 "topic": "Lessons 2.1–2.3",
 "talk": [
-"Photo talk · Imagine a photo of a smiling woman cooking with fresh vegetables and fruit in a bright kitchen. Describe it for one minute: who, where, what is happening, how they feel.",
-"Photo talk · Imagine a photo of a young man on a sofa looking seriously at his phone. Describe it for one minute: who, where, what is happening, how they feel.",
+"Case study · A short video saying that a herbal tea “cures anxiety in three days” has two million views. A health platform has to decide what to do. Student A · the creator’s manager: The video is honest about one person’s experience. Removing it would be censorship, and it has helped many viewers feel calmer. Defend it, but be ready to compromise.",
 "Discuss and decide · How can the city help young people spot false health advice? Talk about: short videos made by real doctors, a lesson on checking sources in every school, a free helpline run by nurses, a law protecting the title “nutritionist”, a website that debunks popular myths, prizes for the best myth-busting video by students.",
+"Explainer · Teach the class: a 3-minute mini-lesson Teach your classmates a simple method for checking a health claim they see online. Plan: Open with a claim you found (or invent one); Question 1: who is saying it, and why?; Question 2: what is the evidence?; Question 3: what do experts say?; Check: ask the class to test a new claim.",
 "Do you agree that schools teach science as a set of facts? Was that your experience?",
 "Why might some people trust a celebrity more than a scientist?",
-"Photo talk · Imagine a photo of an older doctor in a white coat explaining something to a patient across a desk. Describe it for one minute: who, where, what is happening, how they feel.",
-"Photo talk · Imagine a photo of an elderly woman reading a newspaper on a sofa in front of a brick wall. Describe it for one minute: who, where, what is happening, how they feel.",
+"Hot seat · A school is holding a debate night about trust in science. One guest doesn’t trust scientists at all. Student A · the sceptic: You believe scientists change their minds too often and are paid by companies. You quote two examples (invent them). Stay polite but don’t give in easily.",
 "Discuss and decide · How can the science week attract adults? Talk about: talks by famous scientists, hands-on experiments in the library, a stall in the market where people bring claims to check, free evening events, a science quiz in local cafés, visits to a real laboratory.",
+"Pitch · A 2-minute pitch to the head of your college Your team wants to organise a science week that teaches people how to question, not just what to learn. Plan: Hook: why trust in science matters now; The idea in one sentence; Three events, briefly; Cost and what you need; The ask: what you want the panel to agree to.",
 "Discuss and decide · Which rules would make the charts more honest? Talk about: bar charts always start at zero, every chart links to the original data, time ranges must be explained, figures shown per person, not only in totals, a short note on what the numbers mean, charts checked by a second editor.",
-"Photo talk · Imagine a photo of four colleagues around a table, pointing at printed charts. Describe it for one minute: who, where, what is happening, how they feel.",
-"Photo talk · Imagine a photo of a laptop screen showing bar charts and line graphs. Describe it for one minute: who, where, what is happening, how they feel.",
+"Negotiation · A café chain’s sales rose from 4.1 to 4.4 million in a year. The marketing team and the finance team must agree on one chart for the annual report. Student A · marketing: You want a chart whose axis starts at 4.0, so the rise looks dramatic. Investors like growth, and the numbers are true.",
 "Should adverts that use misleading charts be fined?",
 "Is cherry-picking ever acceptable, for example in a job interview?"
 ],
@@ -1519,7 +1517,7 @@ IFX.course({
 {
 "id": "s",
 "type": "speaking",
-"title": "Speaking: photos, discussion and opinions",
+"title": "Speaking: role-plays, discussions and presentations",
 "ex": []
 },
 {
@@ -1656,17 +1654,16 @@ IFX.course({
 "title": "Money and persuasion",
 "topic": "Lessons 3.1–3.3",
 "talk": [
-"Photo talk · Imagine a photo of two young women laughing in the street, holding several shopping bags. Describe it for one minute: who, where, what is happening, how they feel.",
-"Photo talk · Imagine a photo of a smiling couple on a sofa, the man holding a bank card and a phone. Describe it for one minute: who, where, what is happening, how they feel.",
+"Role-play · A customer brings back three things they bought online last night. The shop’s policy is returns within 14 days. Student A · the customer: Having seen a “only 2 left!” message and a timer, you panicked and bought a jacket, a lamp and a speaker. Now you want your money back and you want to complain about the website.",
 "Discuss and decide · How can the shop be fair to its customers? Talk about: no countdown timers, a monthly spending limit customers can set, no boxes ticked by default, a one-day wait before “pay later” purchases, honest information about stock, a “Do you really need this?” reminder at checkout.",
+"3-minute talk · A 3-minute talk with live examples Show your class three tricks online shops use to make us spend more, and how to resist them. Plan: Hook: something you bought and regretted; Trick 1: what it is and why it works; Trick 2; Trick 3; Close: how to shop more wisely.",
 "Why do you think pictures of babies’ faces changed people’s behaviour?",
 "Is it acceptable for governments to nudge citizens? When?",
-"Photo talk · Imagine a photo of a woman choosing ripe tomatoes at a market and putting them in a bag. Describe it for one minute: who, where, what is happening, how they feel.",
-"Photo talk · Imagine a photo of two hands holding a green apple. Describe it for one minute: who, where, what is happening, how they feel.",
+"Case study · A college canteen wants students to eat better. It plans to put fruit by the till, hide the crisps and make salads cheaper. Student A · student union representative: Much as you support healthy eating, you feel students are being manipulated. Adults should choose for themselves. Ask for transparency and choice.",
 "Discuss and decide · Which nudges should the canteen try? Talk about: fruit next to the till, smaller plates, sweets on a high shelf, free water, paid fizzy drinks, the healthy dish served first, photos of the meals on the menu.",
+"Debate opening · Team debate: 2-minute opening statements Motion: “Governments should use nudges to change our behaviour.” Team A speaks for the motion, Team B against. Plan: Your position in one clear sentence; Argument 1 with an example; Argument 2 with an example; Their best point, and why it is weaker than it looks; Final sentence the judges will remember.",
 "Discuss and decide · How can the council protect residents? Talk about: talks in community centres, a free advice phone line, a poster of warning signs in local shops, lessons in secondary schools, stories from real victims on local radio, a website for checking companies.",
-"Photo talk · Imagine a photo of three young colleagues talking on a sofa in an office. Describe it for one minute: who, where, what is happening, how they feel.",
-"Photo talk · Imagine a photo of a smiling man at a desk reading something on his phone. Describe it for one minute: who, where, what is happening, how they feel.",
+"Role-play · Someone gets an exciting phone call about a business opportunity that promises a full-time income for part-time work. Student A · the recruiter: You believe in the scheme. Explain the starter pack (€300), the commissions and the chance to recruit friends. Stay positive and keep the conversation going.",
 "Why do you think victims often blame themselves rather than the scheme?",
 "Should social media sites remove adverts for “easy money”?"
 ],
@@ -2339,7 +2336,7 @@ IFX.course({
 {
 "id": "s",
 "type": "speaking",
-"title": "Speaking: photos, discussion and opinions",
+"title": "Speaking: role-plays, discussions and presentations",
 "ex": []
 },
 {
@@ -2476,19 +2473,18 @@ IFX.course({
 "title": "Work and purpose",
 "topic": "Lessons 4.1–4.3",
 "talk": [
-"Photo talk · Imagine a photo of a young woman presenting charts on a screen to colleagues in a meeting room. Describe it for one minute: who, where, what is happening, how they feel.",
-"Photo talk · Imagine a photo of a woman with glasses standing with her arms crossed in a bright office, smiling. Describe it for one minute: who, where, what is happening, how they feel.",
+"Advice line · A new employee meets a mentor for a coffee after their first month. Student A · the new employee: Little did you expect to get this job. Every meeting you are sure someone will find out you are not good enough. You have not told your manager. Explain how it feels.",
 "Discuss and decide · How can the company help new staff feel they belong? Talk about: a mentor for every newcomer, senior staff talking about their early mistakes, regular, honest feedback, a no-blame meeting every month, a newcomers’ group, celebrating small successes.",
 "Why do you think so many companies kept the four-day week?",
 "Should we take predictions about AI with a pinch of salt? Why?",
-"Photo talk · Imagine a photo of a young man working on a laptop at a table in a living room. Describe it for one minute: who, where, what is happening, how they feel.",
-"Photo talk · Imagine a photo of a young man with glasses talking to the camera during a video call. Describe it for one minute: who, where, what is happening, how they feel.",
+"Negotiation · A small design company is thinking about a four-day week. A staff representative meets the owner. Student A · staff representative: Staff want Fridays off with the same pay, so as to rest and avoid burnout. You have read about successful trials. Push for a six-month trial.",
 "Discuss and decide · How should the company change the way people work? Talk about: a four-day week, two days a week at home, AI tools for routine tasks, free retraining courses, no emails after 6 p.m., flexible start times.",
+"Panel · A group presentation: three speakers, six minutes Present your group’s prediction of what work will look like in 2035 for one job (teacher, nurse, designer…). Plan: Speaker 1: the job today and what is changing; Speaker 2: technology, hours and place of work in 2035; Speaker 3: what people should do now to prepare; Hand-overs between speakers; Questions from the class.",
 "Discuss and decide · How can the college give students time to think? Talk about: a phone-free hour every day, a quiet garden, one homework-free weekend a month, walking lessons outdoors, longer breaks, a “thinking journal”.",
-"Photo talk · Imagine a photo of a smiling woman lying back on a white sofa with her eyes closed. Describe it for one minute: who, where, what is happening, how they feel.",
-"Photo talk · Imagine a photo of a person sitting alone on a grassy hill looking over a wide valley under a blue sky. Describe it for one minute: who, where, what is happening, how they feel.",
+"Role-play · A teacher has noticed that a usually strong student stares out of the window in every lesson. Student A · the teacher: You remember being told off for daydreaming yourself. You want to understand, not punish. Ask carefully, then agree something that helps the student focus when it matters.",
 "Should teachers allow students to daydream in class? Why or why not?",
-"Do phones leave us enough time to daydream?"
+"Do phones leave us enough time to daydream?",
+"Lightning talk · A 90-second lightning talk Persuade your classmates to spend ten minutes a day doing nothing. Plan: A hook: a moment when your mind wandered and something good happened; What the research says about the wandering mind; A simple ten-minute challenge."
 ],
 "lessons": [
 {
@@ -3159,7 +3155,7 @@ IFX.course({
 {
 "id": "s",
 "type": "speaking",
-"title": "Speaking: photos, discussion and opinions",
+"title": "Speaking: role-plays, discussions and presentations",
 "ex": []
 },
 {
@@ -3296,19 +3292,18 @@ IFX.course({
 "title": "The art of communication",
 "topic": "Lessons 5.1–5.3",
 "talk": [
-"Photo talk · Imagine a photo of a young woman at a laptop in a bright office. Describe it for one minute: who, where, what is happening, how they feel.",
-"Photo talk · Imagine a photo of a young man holding his head in his hands in front of a laptop. Describe it for one minute: who, where, what is happening, how they feel.",
+"Role-play · An employee received a one-line email from a senior colleague: “Redo this. It’s not what I asked for.” They decide to talk face to face. Student A · the employee: You worked late on the report and felt hurt for the whole day. You want to raise the issue politely and ask for clearer feedback in future.",
 "Discuss and decide · How can the company make emails less stressful? Talk about: no emails after 7 p.m., a phone call for any disagreement, a short course on writing emails, managers who model a polite tone, a one-hour delay before angry replies are sent, a way to report rude messages.",
 "Do you agree that social media makes us transmit more than we receive?",
 "Who taught you the most about listening?",
-"Photo talk · Imagine a photo of an older couple smiling together on a sofa at home. Describe it for one minute: who, where, what is happening, how they feel.",
-"Photo talk · Imagine a photo of two young women walking up a grassy hill together. Describe it for one minute: who, where, what is happening, how they feel.",
+"Hot seat · A podcast is interviewing a famous radio presenter about the art of conversation. Student A · the presenter: You have interviewed thousands of people. You believe most of us listen only to reply. Share two tips and one conversation you will never forget (invent it).",
 "Discuss and decide · How can neighbours be encouraged to talk? Talk about: a weekly conversation café, phone-free tables in cafés, a “walk and talk” group, a story evening for old and young, a street party every summer, a board-game night in the library.",
+"3-minute talk · A 3-minute talk Give your class three practical techniques for listening better in a conversation. Plan: Hook: a time someone didn’t really listen to you; Technique 1, with a demonstration; Technique 2; Technique 3; Close: one habit to stop.",
 "Discuss and decide · How can the team communicate better? Talk about: a short meeting at the start of every day, decisions always written down, video on during online calls, a rule to repeat back what you heard, a training day on active listening, fewer people in each meeting.",
-"Photo talk · Imagine a photo of a young couple on a sofa disagreeing; the woman is gesturing and the man holds a tablet. Describe it for one minute: who, where, what is happening, how they feel.",
-"Photo talk · Imagine a photo of three colleagues sitting together with laptops, discussing something on a screen. Describe it for one minute: who, where, what is happening, how they feel.",
+"Case study · A manager told the team, “We need to look at the budget.” Half the team stopped all spending; the other half carried on as normal. Student A · team member who stopped spending: You cancelled a supplier order and a trip. You heard “look at” as “cut”. Explain your reasoning and what the manager should have said.",
 "Is it ever possible to understand someone completely?",
-"Does learning a foreign language make you a better listener?"
+"Does learning a foreign language make you a better listener?",
+"Explainer · Teach the class: a 3-minute mini-lesson Explain why a message can mean one thing to the speaker and another to the listener. Plan: Hook: a misunderstanding you know about; The model: sender, message, receiver, context; Why meaning changes: three reasons; Three tips for clearer messages; Quick check: a sentence the class must interpret."
 ],
 "lessons": [
 {
@@ -3979,7 +3974,7 @@ IFX.course({
 {
 "id": "s",
 "type": "speaking",
-"title": "Speaking: photos, discussion and opinions",
+"title": "Speaking: role-plays, discussions and presentations",
 "ex": []
 },
 {
@@ -4116,19 +4111,18 @@ IFX.course({
 "title": "The body, explained",
 "topic": "Lessons 6.1–6.3",
 "talk": [
-"Photo talk · Imagine a photo of a narrow street in an old Italian village decorated with colourful flags. Describe it for one minute: who, where, what is happening, how they feel.",
-"Photo talk · Imagine a photo of an elderly man with a walking stick and a bag walking beside a lake. Describe it for one minute: who, where, what is happening, how they feel.",
+"Hot seat · A researcher visits a mountain village to interview a woman who has just turned 100. Student A · the centenarian: You have lived in the village all your life, walked up the hill every day and worked in the fields. Answer the questions, and tell one story about the past (invent it).",
 "Discuss and decide · How can the town help older people live well? Talk about: car-free streets in the centre, a community garden, free exercise classes in the park, shared housing for young and old, a weekly lunch club, benches every 200 metres.",
 "Which technologies have “engineered out” movement from your life?",
 "Should employers be responsible for how much their staff sit?",
-"Photo talk · Imagine a photo of a man in glasses writing notes at a desk with a laptop. Describe it for one minute: who, where, what is happening, how they feel.",
-"Photo talk · Imagine a photo of a young man in headphones standing and dancing by his desk in an office. Describe it for one minute: who, where, what is happening, how they feel.",
+"Negotiation · An office manager has a budget for either standing desks for everyone or a gym membership for all staff, not both. Student A · health and safety officer: Staff sit for nearly nine hours a day. Standing desks are by far the best way to change everyday habits. Argue for the desks.",
 "Discuss and decide · How can the college get students sitting less? Talk about: standing desks in every classroom, a two-minute movement break every lesson, walking meetings for tutors, stairs instead of lifts, outdoor lessons once a week, a step competition between classes.",
+"Pitch · A 2-minute pitch to your college or company Present a campaign to reduce the time people sit each day. Plan: Hook: a surprising number about sitting; The campaign name and idea; Three actions; How you will measure success; The ask.",
 "Discuss and decide · How should the country prepare for an older population? Talk about: research into the biology of ageing, more doctors and nurses, homes designed for old age, training for older workers, programmes that link young and old, free sports centres for over-60s.",
-"Photo talk · Imagine a photo of an older man with a grey beard using outdoor gym equipment in a park. Describe it for one minute: who, where, what is happening, how they feel.",
-"Photo talk · Imagine a photo of a smiling boy taking a selfie with his grandfather on a sofa. Describe it for one minute: who, where, what is happening, how they feel.",
+"Case study · A company says its new pill will slow ageing by ten years. A government committee must decide whether to fund trials. Student A · the company scientist: By 2040, you believe, millions will be taking it. Early results in animals are promising. Ask for funding.",
 "If medicine could add 30 healthy years to your life, what would you do with them?",
-"Would a much longer life make people happier?"
+"Would a much longer life make people happier?",
+"Debate opening · Team debate: 2-minute opening statements Motion: “Science should try to make humans live much longer.” Team A speaks for, Team B against. Plan: Your position in one sentence; Argument 1: health, family or knowledge; Argument 2: economy, environment or fairness; A prediction: what life will be like in 2070; A memorable final line."
 ],
 "lessons": [
 {
@@ -4799,7 +4793,7 @@ IFX.course({
 {
 "id": "s",
 "type": "speaking",
-"title": "Speaking: photos, discussion and opinions",
+"title": "Speaking: role-plays, discussions and presentations",
 "ex": []
 },
 {
@@ -4936,17 +4930,16 @@ IFX.course({
 "title": "Thinking machines",
 "topic": "Lessons 7.1–7.3",
 "talk": [
-"Photo talk · Imagine a photo of a close-up of hands typing on a laptop at a wooden table. Describe it for one minute: who, where, what is happening, how they feel.",
-"Photo talk · Imagine a photo of a black-and-white photo of an older person working on a laptop in a room full of books. Describe it for one minute: who, where, what is happening, how they feel.",
+"Role-play · A teacher thinks a student’s brilliant essay was written by a chatbot. They meet after class. Student A · the teacher: The essay uses words you have never heard the student use, most of which are very formal. Ask questions about it rather than accusing. Decide what to do.",
 "Discuss and decide · How should students use AI chatbots? Talk about: ban chatbots in all exams, allow them for brainstorming only, students must show their prompts, teach a course on checking AI answers, oral exams instead of essays, teachers use AI to mark homework.",
+"Panel · A group presentation: three speakers, six minutes Present a set of rules for using AI writing tools at your school or college. Plan: Speaker 1: why we need rules now; Speaker 2: what is allowed and what is not; Speaker 3: how the rules will be checked; Hand-overs between speakers; Questions from the class.",
 "Is a robot companion better than no companion at all?",
 "Why do you think Abi was designed to look like a child?",
-"Photo talk · Imagine a photo of a smiling older man with headphones using a tablet on a sofa. Describe it for one minute: who, where, what is happening, how they feel.",
-"Photo talk · Imagine a photo of an older man sitting alone on a sofa, looking thoughtful. Describe it for one minute: who, where, what is happening, how they feel.",
+"Role-play · A family is thinking about buying a small companion robot for a grandmother who lives alone. Student A · the grandchild: You visit only once a month. Provided it doesn’t replace real visits, a robot could remind her about medicine and make her laugh. Suggest it kindly.",
 "Discuss and decide · How can the town help lonely older people? Talk about: a robot companion in every care home, students who visit once a week, free tablets and video-call lessons, a phone call every morning, shared meals at the community centre, a pet-visiting scheme.",
+"Pitch · A 2-minute pitch to a town council Pitch a project that uses companion robots to help lonely older people in your town. Plan: Hook: a fact or story about loneliness; The idea; How it works in a normal day; Conditions: provided… / as long as…; The ask and cost.",
 "Discuss and decide · How can the city make its roads safer? Talk about: driverless buses on main routes, lower speed limits in the centre, separate lanes for bicycles, more pedestrian crossings, cameras at every junction, free driving lessons for older drivers.",
-"Photo talk · Imagine a photo of a person cycling along a city street in the evening light. Describe it for one minute: who, where, what is happening, how they feel.",
-"Photo talk · Imagine a photo of two people crossing a wide pedestrian crossing, seen from above. Describe it for one minute: who, where, what is happening, how they feel.",
+"Case study · A driverless taxi swerved to avoid a fallen box and hit a parked car. No one was hurt, but the car is badly damaged. Student A · the car owner: Your car needs repairing and it is said to have been the taxi company’s fault. You want the company to pay and to explain how its software makes decisions.",
 "Who should decide how a self-driving car behaves in a crash?",
 "Would you buy a car programmed to protect its passengers first?"
 ],
@@ -5619,7 +5612,7 @@ IFX.course({
 {
 "id": "s",
 "type": "speaking",
-"title": "Speaking: photos, discussion and opinions",
+"title": "Speaking: role-plays, discussions and presentations",
 "ex": []
 },
 {
@@ -5756,19 +5749,18 @@ IFX.course({
 "title": "A changing planet",
 "topic": "Lessons 8.1–8.3",
 "talk": [
-"Photo talk · Imagine a photo of a man pushing a cycle rickshaw through a flooded city street. Describe it for one minute: who, where, what is happening, how they feel.",
-"Photo talk · Imagine a photo of dry, cracked earth in a field where the crops have died. Describe it for one minute: who, where, what is happening, how they feel.",
+"Hot seat · After a flood, a TV channel interviews a scientist who studies whether climate change made it worse. Student A · the scientist: Your team found that climate change made this rainfall about twice as likely. Explain clearly, avoid exaggerating and answer tricky questions calmly.",
 "Discuss and decide · How can the town prepare for extreme weather? Talk about: higher flood walls by the river, more trees and green roofs, cool rooms for older people in heatwaves, a text-message warning system, tanks to store rainwater, stronger rules for building near rivers.",
+"Explainer · Teach the class: a 3-minute mini-lesson Explain how scientists work out whether climate change made a particular flood or heatwave more likely. Plan: Hook: a recent extreme weather event; The idea: compare our world with a world without warming; How the numbers work: “twice as likely”; What this means for people; Check question for the class.",
 "Why do you think the white paint has been so successful?",
 "Should governments pay for homes to be made heat-resistant?",
-"Photo talk · Imagine a photo of flat rooftops of a crowded city at sunset. Describe it for one minute: who, where, what is happening, how they feel.",
-"Photo talk · Imagine a photo of an older woman sitting in the shade of a large umbrella. Describe it for one minute: who, where, what is happening, how they feel.",
+"Negotiation · A city has money to paint the roofs of 2,000 low-income homes white before summer. A council officer meets a residents’ leader. Student A · council officer: You can only do 2,000 homes this year. You want to start with the hottest districts. Explain the five-day heatwave plan.",
 "Discuss and decide · How can the neighbourhood stay cool? Talk about: white paint for every roof, trees along every street, air-conditioned rooms in public buildings, free water points, shorter working hours on hot afternoons, a heat-warning text service.",
 "Discuss and decide · How can the lake be protected? Talk about: a daily limit for fishing, a fee for every visitor, no boats with engines, a ban on farm chemicals near the water, volunteer clean-up days, one area closed every year so nature can recover.",
-"Photo talk · Imagine a photo of a lone figure fishing at the edge of a calm forest lake. Describe it for one minute: who, where, what is happening, how they feel.",
-"Photo talk · Imagine a photo of cows grazing on a mountain pasture, with walkers on a path in the distance. Describe it for one minute: who, where, what is happening, how they feel.",
+"Negotiation · Two fishing families share a small lake. Fish numbers have fallen by half in five years. Student A · family one: You have three children to feed and you insist that the rules be the same for everyone. You suspect the other family takes more than they say.",
 "Can you think of a modern “commons” that is being overused?",
-"Are laws or personal choices more effective at protecting shared resources?"
+"Are laws or personal choices more effective at protecting shared resources?",
+"Pitch · A 2-minute pitch to your neighbours or classmates Choose a shared space (a kitchen, a park, a car park, a group chat). Pitch three rules to stop the tragedy of the commons. Plan: Hook: what goes wrong in this space; Why it happens: the tragedy of the commons; Rule 1, 2 and 3; How the rules will be kept fair; The ask."
 ],
 "lessons": [
 {
@@ -6439,7 +6431,7 @@ IFX.course({
 {
 "id": "s",
 "type": "speaking",
-"title": "Speaking: photos, discussion and opinions",
+"title": "Speaking: role-plays, discussions and presentations",
 "ex": []
 },
 {
@@ -6576,17 +6568,16 @@ IFX.course({
 "title": "Cities and society",
 "topic": "Lessons 9.1–9.3",
 "talk": [
-"Photo talk · Imagine a photo of four young people around a table discussing charts and plans. Describe it for one minute: who, where, what is happening, how they feel.",
-"Photo talk · Imagine a photo of a playground with swings and a climbing frame in a city neighbourhood. Describe it for one minute: who, where, what is happening, how they feel.",
+"Role-play · A city lets young people decide how to spend €100,000. Two members of the youth council have different plans. Student A · youth council member: You want free Wi-Fi and phone charging points in every park. Let young people do their homework outside! Get your partner to support you.",
 "Discuss and decide · How should young people spend the money? Talk about: a skatepark, free Wi-Fi in parks, a music studio in the youth centre, safer bike lanes near schools, a homework café, outdoor sports equipment.",
+"Pitch · A 2-minute pitch: “Students decide!” Your city has given young people €1 million. Pitch one project and win the class vote. Plan: Hook: a problem young people face in your city; Your project in one sentence; Who it helps and how; Cost: how you will spend the money; The ask: why they should vote for you.",
 "Would added sounds really help in a noisy park, or would they annoy people?",
 "Which sounds would you add to a place near you?",
-"Photo talk · Imagine a photo of light trails of traffic on a busy road at night. Describe it for one minute: who, where, what is happening, how they feel.",
-"Photo talk · Imagine a photo of people relaxing on the grass in a city park at sunset. Describe it for one minute: who, where, what is happening, how they feel.",
+"Case study · Residents of a city square complain about noise from bars and traffic. The council wants a solution that keeps the square lively. Student A · resident: At night it sounds as if there’s a concert under your window. You can’t sleep and you feel ill. You want the bars to close at 10.",
 "Discuss and decide · How can the city sound better? Talk about: speakers playing nature sounds in parks, lower speed limits at night, quiet carriages on trains and buses, trees along busy roads, fines for noisy motorbikes, free earplugs for night workers.",
+"Pecha Kucha 6×20 · A Pecha Kucha talk: six slides, twenty seconds each Take your audience on a sound walk through your town or city. Plan: Slide 1: the sound of the morning; Slides 2–4: three places and how they sound and feel; Slide 5: the sound you would remove; Slide 6: the sound you would protect.",
 "Discuss and decide · How can the city become greener? Talk about: a tree outside every school, green roofs on public buildings, turning a car park into a park, vertical gardens on tall buildings, a free tree for every new baby, protecting all trees over 50 years old.",
-"Photo talk · Imagine a photo of tall trees on a grassy slope in a city park, with flats behind. Describe it for one minute: who, where, what is happening, how they feel.",
-"Photo talk · Imagine a photo of tall tree-like structures covered in plants, rising above a garden in Singapore. Describe it for one minute: who, where, what is happening, how they feel.",
+"Negotiation · A town wants to cut down a 300-year-old oak to widen a road to the new hospital. Student A · town planner: The more cars there are, the slower ambulances get. The wider road will save lives. Offer to plant twenty new trees elsewhere.",
 "Should cities protect old trees even when they block new buildings or roads?",
 "Who should pay for trees in cities: governments, companies or residents?"
 ],
@@ -7259,7 +7250,7 @@ IFX.course({
 {
 "id": "s",
 "type": "speaking",
-"title": "Speaking: photos, discussion and opinions",
+"title": "Speaking: role-plays, discussions and presentations",
 "ex": []
 },
 {
@@ -7396,19 +7387,18 @@ IFX.course({
 "title": "Culture and the good life",
 "topic": "Lessons 10.1–10.3",
 "talk": [
-"Photo talk · Imagine a photo of four smiling friends standing together in an autumn park. Describe it for one minute: who, where, what is happening, how they feel.",
-"Photo talk · Imagine a photo of a grandfather and his grandson playing chess at home. Describe it for one minute: who, where, what is happening, how they feel.",
+"Hot seat · A student documentary team is asking people of different ages what makes a life go well. Student A · the interviewee: Choose your age and life story (a student, a parent, a grandparent). Whatever they ask, answer honestly about meaning, friends, money and purpose.",
 "Discuss and decide · How can a college help students flourish? Talk about: a mentor for every new student, weekly volunteering in the community, clubs instead of homework on Fridays, free sports for everyone, lessons on managing money, a phone-free lunch break.",
+"3-minute talk · A 3-minute talk Tell your class what you think makes a life go well, using the research and one person you admire. Plan: Hook: a question for the audience; What the research found; The story of someone you admire; Your three ingredients of a good life; A memorable final line.",
 "Could a poem help you understand a scientific topic better than an article?",
 "Why do you think poetry can help people cope with difficult times?",
-"Photo talk · Imagine a photo of a woman performing a poem into a microphone on stage. Describe it for one minute: who, where, what is happening, how they feel.",
-"Photo talk · Imagine a photo of a young woman writing in a notebook on a bench outdoors. Describe it for one minute: who, where, what is happening, how they feel.",
+"Role-play · A city library wants to cut its monthly poetry evening because only 25 people come. Student A · the library manager: You find poetry deeply moving yourself, but the budget is tight. A computer class would bring in 60 people. Explain your decision gently.",
 "Discuss and decide · How can we get students excited about poetry? Talk about: an open mic night, poems on posters around the college, a competition to turn science into verse, a visit from a professional poet, poetry in different languages, a song-lyrics workshop.",
 "Discuss and decide · How can the gallery attract young visitors? Talk about: no labels: visitors guess the meaning, videos of artists explaining their work, late opening with live music, a wall for visitors’ own art, free entry for under-25s, an app with different interpretations.",
-"Photo talk · Imagine a photo of a visitor looking at old paintings on a green wall in a gallery. Describe it for one minute: who, where, what is happening, how they feel.",
-"Photo talk · Imagine a photo of gentle waves washing over smooth sand on an empty beach. Describe it for one minute: who, where, what is happening, how they feel.",
+"Hot seat · At an exhibition opening, a visitor meets the artist whose painting everyone is talking about. Student A · the artist: You painted the work about your grandmother’s garden. People say it is about war. You are annoyed, but also curious. Answer the visitor’s questions.",
 "If a song makes you happy, does it matter what the singer meant?",
-"Should schools teach one “correct” interpretation of a poem?"
+"Should schools teach one “correct” interpretation of a poem?",
+"Debate opening · Team debate: 2-minute opening statements Motion: “The artist should decide what a work of art means.” Team A speaks for, Team B against. Plan: Your position in one sentence; An example of a work of art; Argument 1; Argument 2; A question you challenge the other team with."
 ],
 "lessons": [
 {
@@ -8079,7 +8069,7 @@ IFX.course({
 {
 "id": "s",
 "type": "speaking",
-"title": "Speaking: photos, discussion and opinions",
+"title": "Speaking: role-plays, discussions and presentations",
 "ex": []
 },
 {

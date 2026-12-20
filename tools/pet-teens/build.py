@@ -336,6 +336,33 @@ def slides_for(les, exn):
             paras[0] = ('§' + paras[0][0], True, True)
             add(shead(eb, 'A model answer', 'Read the model after you write. What makes it a good answer? Click for each part.', [('Teacher', 'mu'), ws]) +
                 '<div class="body"><div class="card model">' + ''.join((f'<div style="font:700 26px Lora;margin-bottom:12px">{e(p[1:])}</div>' if p.startswith('§') else f'<div{k(i) if i else ""}>{e(p)}</div>' if ln else f'<span{k(i)}>{e(p)} </span>') + ('<div style="height:8px"></div>' if not ln and end else '') for i, (p, ln, end) in enumerate(paras)) + '</div></div>')
+        elif t == 'roles':
+            # B2/C1 speaking without pictures (director, 20 Dec 2026): two role or task cards (role-play, hot seat, case study,
+            # negotiation…), the shared situation on top, useful language under, the follow-up question on click.
+            cards = ''.join(f'<div class="card" style="padding:18px 22px;border-top:5px solid {"#1A2744" if j == 0 else "#B8902E"}"><div style="font:900 13px Lato;letter-spacing:.08em;color:#B8902E;text-transform:uppercase;margin-bottom:8px">{e(c["who"])}</div>'
+                            f'<div style="font:400 21px/1.45 Lato">{e(c["text"])}</div></div>' for j, c in enumerate(b['cards']))
+            lang = '<div style="margin-top:14px;font-size:18px;line-height:1.8"><b style="font:900 12px Lato;letter-spacing:.08em;color:#B8902E">USEFUL LANGUAGE</b><br>' + ' · '.join(e(x) for x in b['lang']) + '</div>'
+            fu = f'<div class="card"{k(1)} style="padding:12px 18px;font:italic 21px/1.35 Lora;margin-top:12px;border-left:5px solid #B8902E">Then, together: {e(b["follow"])}</div>'
+            add(shead(eb, b['title'], b['instr'], [(b.get('time', '8 min'), ''), (b.get('kind', 'Role-play'), ''), ws]) +
+                f'<div class="body" style="margin-top:8px"><div class="card" style="padding:12px 20px;font:italic 20px/1.4 Lora;background:#F3E7C6;border:0;margin-bottom:12px">{e(b["setting"])}</div>'
+                f'<div style="display:grid;grid-template-columns:1fr 1fr;gap:18px">{cards}</div>{lang}{fu}</div>')
+        elif t == 'present':
+            # B2/C1 presentations instead of most essays (director, 20 Dec 2026): the brief and a plan, then language and the
+            # listeners' feedback task, then a model opening for the teacher.
+            br = ''.join(f'<p style="margin-bottom:10px;{"font:700 25px/1.3 Lora" if j == 0 else ""}">{e(x)}</p>' for j, x in enumerate(b['brief']))
+            plan = ''.join(f'<div class="card row" style="font-size:19px;padding:10px 16px;margin-bottom:8px"><span class="n">{j + 1}</span>{e(x)}</div>' for j, x in enumerate(b['plan']))
+            add(shead(eb, b['title'], b['instr'], [(b.get('time', '25 min'), ''), (b['fmt'], ''), ws]) +
+                f'<div class="body" style="display:grid;grid-template-columns:1fr 1fr;gap:20px"><div class="card mail" style="font-size:21px"><div class="hd">{e(b.get("source", "Your task"))}</div>{br}</div>'
+                f'<div><div style="font:900 13px Lato;letter-spacing:.08em;color:#B8902E;margin-bottom:8px">PLAN YOUR TALK</div>{plan}</div></div>')
+            fb = b.get('feedback') or CFG.get('PRES_FEEDBACK')
+            lang = ''.join(f'<div class="card row" style="font-size:20px;padding:10px 16px;margin-bottom:8px"><span class="n">{j + 1}</span>{e(x)}</div>' for j, x in enumerate(b['lang']))
+            fbs = ''.join(f'<div class="card row" style="font-size:19px;padding:10px 16px;margin-bottom:8px;background:#FBF6E9"><span class="n" style="background:#B8902E">{j + 1}</span>{e(x)}</div>' for j, x in enumerate(fb))
+            add(shead(eb, 'Presentation language and feedback', 'Speakers: use at least four of these phrases. Listeners: take notes, then give feedback and ask one question.', [(b['fmt'], ''), ws]) +
+                f'<div class="body" style="display:grid;grid-template-columns:1fr 1fr;gap:20px"><div><div style="font:900 13px Lato;letter-spacing:.08em;color:#B8902E;margin-bottom:8px">FOR THE SPEAKER</div>{lang}</div>'
+                f'<div><div style="font:900 13px Lato;letter-spacing:.08em;color:#B8902E;margin-bottom:8px">FOR THE LISTENERS</div>{fbs}</div></div>')
+            paras = [(x, len(para) <= 60, j == len(ss) - 1) for para in b['model'].split('\n') for ss in [re.split(r'(?<=[.!?])\s+', para) if len(para) > 60 else [para]] for j, x in enumerate(ss)]
+            add(shead(eb, 'A model opening', 'Listen to the first minute of a strong talk. How does the speaker get attention and show the plan? Click for each part.', [('Teacher', 'mu'), ws]) +
+                '<div class="body"><div class="card model">' + ''.join((f'<div{k(i) if i else ""}>{e(p)}</div>' if ln else f'<span{k(i) if i else ""}>{e(p)} </span>') + ('<div style="height:8px"></div>' if not ln and end else '') for i, (p, ln, end) in enumerate(paras)) + '</div></div>')
     _mins(pend)
     # wrap-up
     add(shead('Wrap-up', 'What can you do now?', 'Look back at the goals. Tick what you can do. Then note your homework.', [('3 min', '')]) +
@@ -581,6 +608,25 @@ def worksheet(les, exn):
                     ''.join('<span class="wl"></span>' for _ in range(CFG['WRITE_LINES'])))
             out.append(f'<div class="sec pb"><div class="sh"><span class="no">{no}</span><h2>{e(b["title"])}</h2><span class="lb">{e(b["ex"])}</span></div><p class="in">{e(b["instr"])}</p>{body}</div>')
             key.append((no, b['title'] + ' (model answer)', None, b['model']))
+        elif t == 'roles':
+            cards = ''.join(f'<div style="flex:1;background:#fff;border:1px solid #E5E0D3;border-top:2.5px solid {"#1A2744" if j == 0 else "#B8902E"};border-radius:1.5mm;padding:3mm 3.5mm">'
+                            f'<div style="font:900 7pt Lato;letter-spacing:.1em;color:#B8902E;text-transform:uppercase;margin-bottom:1.2mm">{e(c["who"])}</div><div style="font-size:9.8pt">{e(c["text"])}</div></div>' for j, c in enumerate(b['cards']))
+            body = (f'<div class="tip" style="margin:0 0 2.5mm;font-style:italic">{e(b["setting"])}</div><div style="display:flex;gap:4mm;break-inside:avoid">{cards}</div>'
+                    '<div class="tip"><b>Useful language:</b> ' + ' · '.join(e(x) for x in b['lang']) + f'<br><b>Then, together:</b> {e(b["follow"])}</div>'
+                    '<p class="in" style="margin-top:2.5mm">My notes before I speak:</p>' + ''.join('<span class="wl"></span>' for _ in range(3)))
+            out.append(sec(no, b['title'], b['ex'], b['instr'], body))
+        elif t == 'present':
+            br = ''.join(f'<p style="margin-bottom:1.5mm;{"font:700 11pt Lora" if j == 0 else ""}">{e(x)}</p>' for j, x in enumerate(b['brief']))
+            plan = ''.join(f'<tr><td style="width:6mm;vertical-align:top"><b>{j + 1}</b></td><td style="width:62mm;vertical-align:top;font-size:9.4pt">{e(x)}</td><td><span class="wl"></span><span class="wl"></span></td></tr>' for j, x in enumerate(b['plan']))
+            fb = b.get('feedback') or CFG.get('PRES_FEEDBACK')
+            peer = ('<table style="margin-top:2mm"><tr><th>Speaker</th><th>★ What worked</th><th>★ What worked</th><th>✎ One wish</th></tr>' +
+                    ''.join('<tr>' + ''.join('<td style="height:11mm;border:1px solid #E5E0D3"></td>' for _ in range(4)) + '</tr>' for _ in range(3)) + '</table>')
+            body = (f'<div class="mail"><div class="hd">{e(b.get("source", "Your task"))} · {e(b["fmt"])}</div>{br}</div>'
+                    f'<p class="in" style="margin-top:3mm">Plan your talk. Write notes, not full sentences.</p><table>{plan}</table>'
+                    '<div class="tip"><b>Presentation language:</b> ' + ' · '.join(e(x) for x in b['lang']) + '</div>'
+                    '<div style="break-inside:avoid"><p class="in" style="margin-top:3mm"><b>Listening to classmates.</b> ' + ' '.join(e(x) for x in fb) + '</p>' + peer + '</div>')
+            out.append(f'<div class="sec pb"><div class="sh"><span class="no">{no}</span><h2>{e(b["title"])}</h2><span class="lb">{e(b["ex"])}</span></div><p class="in">{e(b["instr"])}</p>{body}</div>')
+            key.append((no, b['title'] + ' (model opening)', None, b['model']))
     # my words
     words = [w for b in les['blocks'] if b['t'] == 'words' for w in b['items']]
     out.append('<div class="sec pb"><div class="sh"><span class="no">★</span><h2>My word list</h2><span class="lb">Keep this page</span></div><p class="in">The key words of the lesson. Write a translation or your own example next to each one.</p><table>' +
@@ -652,6 +698,8 @@ def app_course():
                                     'ex': [{'t': 'mc', 'q': f'Which sentence fits gap {j + 1}?', 'o': [f'{L[x]} {b["opts"][x]}' for x in range(len(b['opts']))], 'a': L.index(a)} for j, a in enumerate(b['ans'])]})
                 if b['t'] == 'talk' and b['part'] == 'Speak': talk += b['qs'][:2]
                 if b['t'] == 'p3': talk.append(CFG['P3_APP'] + ' · ' + b['centre'] + ' Talk about: ' + ', '.join(b['items']) + '.')
+                if b['t'] == 'roles': talk += [b.get('kind', 'Role-play') + ' · ' + b['setting'] + ' ' + c['who'] + ': ' + c['text'] for c in b['cards'][:1]]
+                if b['t'] == 'present': talk.append(b['fmt'] + ' · ' + ' '.join(b['brief'][:2]) + ' Plan: ' + '; '.join(b['plan']) + '.')
                 if b['t'] == 'p2': talk += [CFG['P2_APP'] + ' · Imagine a photo of ' + ph['app'] + '. Describe it for one minute: who, where, what is happening, how they feel.' for ph in b['photos']]
         lessons.append({'id': 's', 'type': 'speaking', 'title': CFG['SPEAK_TITLE'], 'ex': []})
         r = random.Random('check-' + M.UNIT['n']); pool = [w['w'] for w in allw]; chk = []
