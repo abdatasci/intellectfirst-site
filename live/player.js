@@ -383,7 +383,7 @@
         S.hackWait = function (ev) {
           if (ev.k === 'trace') { done = true; S.hackWait = null; L.sfx('bad'); show('<div class="res bad"><div class="big">🚨 Traced!</div><p>You hacked ' + esc(e[1]) + ' too many times. Their firewall traced you and took ' + L.fmtN(ev.v) + ' ₿ back. Pick new targets!</p></div>'); return cont(2200); }
           if (done || ev.b !== e[0]) return; done = true; S.hackWait = null;
-          if (ev.ok) { L.sfx('win'); show('<div class="res good"><div class="big">Hacked!</div><div class="gain">+' + L.fmtN(ev.v) + ' ₿ from ' + esc(e[1]) + '</div><p>' + esc(e[1]) + ' can strike back for 20 seconds… 👀</p></div>'); }
+          if (ev.ok) { L.sfx('win'); show('<div class="res good"><div class="big">Hacked!</div><div class="gain">+' + L.fmtN(ev.v) + ' ₿ from ' + esc(e[1]) + '</div></div>'); }
           else if (ev.why === 'shield') { L.sfx('bad'); show('<div class="res bad"><div class="big">🛡️ Firewall up</div><p>That server was just hacked and is protected for a few seconds. Try another one next time!</p></div>'); }
           else if (!tried) { L.sfx('bad'); return guess(e, b.dataset.v); }
           else { L.sfx('bad'); show('<div class="res bad"><div class="big">Access denied</div><p>That was ' + esc(e[1]) + '\'s server — the firewall locked you out. Keep mining!</p></div>'); }
@@ -396,7 +396,7 @@
   function vPassword() {
     S.busy = true;
     var opts = L.shuffle(L.PASSWORDS).slice(0, 6);
-    show('<div class="pw"><h2>💻 Choose your password</h2><p style="color:rgba(255,255,255,.75)">Others will try to guess it to hack you. If you are hacked, your firewall gives you a new password and a shield, and you can strike back — and every 60 seconds the network changes everyone\'s password, so sharing passwords is useless!</p><div class="tlist two">' + opts.map(function (o) { return '<button class="tg pwp" data-v="' + o + '"><b>🔒 ' + o + '</b></button>'; }).join('') + '</div></div>');
+    show('<div class="pw"><h2>💻 Choose your password</h2><p style="color:rgba(255,255,255,.75)">Others will try to guess it to hack you. If you are hacked, your firewall gives you a new password and a shield — and every 60 seconds the network changes everyone\'s password, so sharing passwords is useless!</p><div class="tlist two">' + opts.map(function (o) { return '<button class="tg pwp" data-v="' + o + '"><b>🔒 ' + o + '</b></button>'; }).join('') + '</div></div>');
     view.querySelectorAll('.pwp').forEach(function (b) { b.onclick = function () { S.pwSet = b.dataset.v; S.bus.pub('p', 'pw', { pid: S.pid, pw: S.pwSet }); L.sfx('ok'); vPlay(); }; });
   }
   var FISH = [['👢', 'an old boot', 0, 0, 8], ['🐟', 'a sardine', 1, 3, 30], ['🐠', 'a clownfish', 2, 6, 22], ['🐡', 'a pufferfish', 4, 9, 14], ['🦑', 'a squid', 6, 15, 10], ['🐙', 'an octopus', 10, 25, 7], ['🐬', 'a dolphin', 20, 40, 4], ['🦈', 'a shark', 30, 60, 3], ['🐋', 'a whale', 60, 120, 1.2], ['🧜', 'a golden mermaid', 100, 200, .3]];
@@ -428,7 +428,7 @@
     if (e.a === S.pid && e.k === 'hack' && S.hackWait) return S.hackWait(e);
     if (e.k === 'trace' && e.b === S.pid && S.hackWait) return S.hackWait(e);
     if (e.k === 'hack' && e.b === S.pid && !e.ok && e.why !== 'shield' && e.why !== 'late' && !e.rev) { toast('⚠️ Someone just tried to break into your server — wrong password!', 'gold'); return; }   // anonymous
-    if (e.b === S.pid && !e.quiet && e.t) { toast(e.k === 'hack' ? '🚨 ' + e.t : e.t, 'bad'); L.sfx('bad'); if (navigator.vibrate) navigator.vibrate([80, 50, 80]); if (e.k === 'hack' && e.ok && e.a) revenge(e); return; }
+    if (e.b === S.pid && !e.quiet && e.t) { toast(e.k === 'hack' ? '🚨 ' + e.t : e.t, 'bad'); L.sfx('bad'); if (navigator.vibrate) navigator.vibrate([80, 50, 80]); return; }
     if (e.k === 'fz') { toast(e.t, 'gold'); L.sfx('win'); }
   }
 
