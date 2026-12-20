@@ -9708,5 +9708,138 @@
 "to take air in and out of your body"
 ]
 ]
+},
+"ifge-a1-8-1": {
+"article": {
+"url": "https://www.gla.ac.uk/news/headline_522765_en.html",
+"slides": [
+7,
+8,
+9
+],
+"title": "Cycling to work may cut your risk of premature death by 40%"
+},
+"words": [
+[
+"bike",
+"a bicycle; it has got two wheels and you ride it"
+],
+[
+"cycle",
+"to ride a bike"
+],
+[
+"drive",
+"to go by car; you control the car"
+],
+[
+"bus",
+"a big vehicle; many people travel in it"
+],
+[
+"healthy",
+"well, not ill; good for your body"
+],
+[
+"disease",
+"an illness"
+],
+[
+"risk",
+"the chance that something bad can happen"
+],
+[
+"journey",
+"going from one place to another"
+]
+]
+},
+"ifge-a1-8-2": {
+"podcast": {
+"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/240628",
+"slides": [
+7
+],
+"title": "Talking about travel",
+"series": "6 Minute English"
+},
+"words": [
+[
+"tube",
+"the underground train in London"
+],
+[
+"train",
+"a long vehicle that goes on rails"
+],
+[
+"traffic jam",
+"too many cars on the road, so they move slowly"
+],
+[
+"rush hour",
+"the busy time when many people go to or from work"
+],
+[
+"commute",
+"to travel to work and home every day"
+],
+[
+"crowded",
+"with too many people"
+],
+[
+"towards",
+"in the direction of"
+],
+[
+"across",
+"from one side to the other"
+]
+]
+},
+"ifge-a1-8-3": {
+"video": {
+"yt": "JGO_zDWmkvk",
+"slides": [
+7
+],
+"title": "Newton’s 3 Laws, with a bicycle",
+"src": "TED-Ed · YouTube"
+},
+"words": [
+[
+"wheel",
+"a round thing that turns; a bike has got two"
+],
+[
+"pedal",
+"the part you push with your foot; to push it"
+],
+[
+"push",
+"to move something away from you with your hands or feet"
+],
+[
+"heavy",
+"weighing a lot"
+],
+[
+"fast",
+"quick; at high speed"
+],
+[
+"start",
+"to begin"
+],
+[
+"stop",
+"to not move any more"
+],
+[
+"forward",
+"towards the front"
+]
+]
 }
 }

@@ -5750,6 +5750,826 @@ IFX.course({
 ]
 }
 ]
+},
+{
+"id": "u8",
+"title": "Getting around",
+"topic": "Lessons 8.1–8.3",
+"talk": [
+"Photo talk · Imagine a photo of a person cycling across a wide street with trees and traffic lights. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a cyclist riding on a bike path in a city in the evening. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · How can our town help people move more? Talk about: more bike lanes, free bikes to rent, more parks, no cars in the centre, cheap buses, showers at work.",
+"Is walking to work a good idea?",
+"What is the worst thing about traffic?",
+"Photo talk · Imagine a photo of many cars in a long line on a city street. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a woman walking on a path under trees in the morning sun. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · How can we get to the airport? Talk about: by taxi, by bus, by train, by car (Dad drives), by bike, on foot.",
+"Discuss and decide · What can we do on our bike day? Talk about: a bike race, learn to fix a wheel, a bike ride to the park, a science lesson about bikes, a safety talk, decorate our bikes.",
+"Photo talk · Imagine a photo of a boy riding his bike on the back wheel in a school yard. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of bicycles parked under a tree in a sunny park. Describe it for one minute: who, where, what is happening, how they feel.",
+"Is a bike better than a car in a city?",
+"Should everyone wear a helmet?"
+],
+"lessons": [
+{
+"id": "8.1v",
+"type": "vocab",
+"title": "8.1 Key words",
+"words": [
+{
+"w": "bike",
+"p": "noun",
+"d": "a bicycle; it has got two wheels and you ride it",
+"e": "I go to school by bike.",
+"ru": "велосипед"
+},
+{
+"w": "cycle",
+"p": "verb",
+"d": "to ride a bike",
+"e": "My dad cycles to work every day.",
+"ru": "ездить на велосипеде"
+},
+{
+"w": "drive",
+"p": "verb",
+"d": "to go by car; you control the car",
+"e": "My mum drives to work.",
+"ru": "водить, ехать на машине"
+},
+{
+"w": "bus",
+"p": "noun",
+"d": "a big vehicle; many people travel in it",
+"e": "The bus is late again!",
+"ru": "автобус"
+},
+{
+"w": "healthy",
+"p": "adjective",
+"d": "well, not ill; good for your body",
+"e": "Fruit is healthy.",
+"ru": "здоровый"
+},
+{
+"w": "disease",
+"p": "noun",
+"d": "an illness",
+"e": "Exercise helps stop heart disease.",
+"ru": "болезнь"
+},
+{
+"w": "risk",
+"p": "noun",
+"d": "the chance that something bad can happen",
+"e": "Smoking increases the risk of cancer.",
+"ru": "риск"
+},
+{
+"w": "journey",
+"p": "noun",
+"d": "going from one place to another",
+"e": "My journey to work takes 30 minutes.",
+"ru": "поездка, путь"
+}
+]
+},
+{
+"id": "8.1r",
+"type": "reading",
+"title": "8.1 Reading: Cycle to work",
+"text": "How do you travel to work? Some people drive or take the bus. Other people walk or cycle. Is the journey important for your health?\n\nScientists from the University of Glasgow, in Scotland, looked at information about 264,337 people in the UK. The people said how they usually travelled to work.\n\nThen the scientists followed the people for five years. Who got ill? Who stayed healthy?\n\nThe results were great for cyclists. People who cycled to work had a 46% lower risk of heart disease and a 45% lower risk of cancer, compared with people who drove or took the bus or train.\n\nWalking was good for the heart too, but not as good as cycling. The scientists say cities need to make cycling easier for everybody.\n\nWritten by IF Academy from “Cycling to work may cut your risk of premature death by 40%”, University of Glasgow (20 April 2017), about a study in the BMJ.",
+"ex": [
+{
+"t": "tf",
+"q": "The study had more than 264,000 people.",
+"a": true,
+"why": "True: 264,337 people"
+},
+{
+"t": "tf",
+"q": "The scientists studied the people for one month.",
+"a": false,
+"why": "False: for five years"
+},
+{
+"t": "tf",
+"q": "Cycling to work is good for the heart.",
+"a": true,
+"why": "True: 46% lower risk of heart disease"
+},
+{
+"t": "tf",
+"q": "Walking and cycling had the same results.",
+"a": false,
+"why": "False: cycling had better results"
+},
+{
+"t": "mc",
+"q": "Where is the University of Glasgow?",
+"o": [
+"in Scotland",
+"in Wales",
+"in Ireland",
+"in England"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "How many people were in the study?",
+"o": [
+"2,643",
+"26,433",
+"264,337",
+"2.6 million"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "How long did the scientists follow the people?",
+"o": [
+"one year",
+"two years",
+"five years",
+"ten years"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "How much lower was the risk of heart disease for cyclists?",
+"o": [
+"27%",
+"41%",
+"45%",
+"46%"
+],
+"a": 3
+},
+{
+"t": "mc",
+"q": "What do the scientists say cities need?",
+"o": [
+"to make cycling easier",
+"more cars",
+"more buses",
+"bigger roads"
+],
+"a": 0
+}
+]
+},
+{
+"id": "8.1g",
+"type": "grammar",
+"title": "8.1 Grammar: Present continuous",
+"rule": "<p><b>positive:</b> I’m cycling to work., She’s waiting for the bus. They’re walking. — <i>am / is / are + verb-ing</i></p><p><b>negative:</b> He isn’t driving., We aren’t taking the bus today. — <i>isn’t / aren’t + verb-ing</i></p><p><b>questions:</b> Are you walking? Yes, I am., What are you doing? — <i>Am / Is / Are + person + verb-ing?</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "Look! That man ___ cycling in the rain.",
+"a": [
+"is"
+]
+},
+{
+"t": "gap",
+"q": "We ___ waiting for the bus.",
+"a": [
+"are"
+]
+},
+{
+"t": "gap",
+"q": "I’m ___ to school today. My bike is broken. (walk)",
+"a": [
+"walking"
+]
+},
+{
+"t": "gap",
+"q": "She isn’t ___ her car now. (drive)",
+"a": [
+"driving"
+]
+},
+{
+"t": "gap",
+"q": "___ you listening to music?",
+"a": [
+"Are"
+]
+},
+{
+"t": "gap",
+"q": "What are they ___? – They’re playing football. (do)",
+"a": [
+"doing"
+]
+},
+{
+"t": "gap",
+"q": "The bus ___ coming. It’s late! (negative)",
+"a": [
+"isn’t"
+]
+},
+{
+"t": "gap",
+"q": "I’m ___ my bike in the park. (ride)",
+"a": [
+"riding"
+]
+}
+]
+},
+{
+"id": "8.2v",
+"type": "vocab",
+"title": "8.2 Key words",
+"words": [
+{
+"w": "tube",
+"p": "noun",
+"d": "the underground train in London",
+"e": "I take the tube to work.",
+"ru": "метро (в Лондоне)"
+},
+{
+"w": "train",
+"p": "noun",
+"d": "a long vehicle that goes on rails",
+"e": "The train to Oxford leaves at nine.",
+"ru": "поезд"
+},
+{
+"w": "traffic jam",
+"p": "noun",
+"d": "too many cars on the road, so they move slowly",
+"e": "We were in a traffic jam for an hour.",
+"ru": "пробка"
+},
+{
+"w": "rush hour",
+"p": "noun",
+"d": "the busy time when many people go to or from work",
+"e": "The buses are full in the rush hour.",
+"ru": "час пик"
+},
+{
+"w": "commute",
+"p": "verb / noun",
+"d": "to travel to work and home every day",
+"e": "I commute by train.",
+"ru": "ездить на работу"
+},
+{
+"w": "crowded",
+"p": "adjective",
+"d": "with too many people",
+"e": "The tube is very crowded in the morning.",
+"ru": "переполненный"
+},
+{
+"w": "towards",
+"p": "preposition",
+"d": "in the direction of",
+"e": "Walk towards the park.",
+"ru": "по направлению к"
+},
+{
+"w": "across",
+"p": "preposition",
+"d": "from one side to the other",
+"e": "I walk across the park to work.",
+"ru": "через, поперёк"
+}
+]
+},
+{
+"id": "8.2l",
+"type": "podcast",
+"title": "8.2 Podcast: Talking about travel",
+"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/240628",
+"series": "6 Minute English",
+"intro": "BBC Learning English · Real Easy English · Jun 2024 · 5 min. Listen once for the main idea, then again for the questions.",
+"ex": [
+{
+"t": "tf",
+"q": "Georgie walks across a park.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "Georgie never uses public transport.",
+"a": false,
+"why": "False: she uses it when it rains or she is late"
+},
+{
+"t": "tf",
+"q": "Neil’s journey takes at least an hour.",
+"a": true,
+"why": "True: sometimes more"
+},
+{
+"t": "tf",
+"q": "Georgie says her walk is nice when it rains.",
+"a": false,
+"why": "False: it isn’t nice in the rain"
+},
+{
+"t": "mc",
+"q": "How does Georgie usually go to work?",
+"o": [
+"She walks.",
+"She drives.",
+"She cycles."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Who are the presenters?",
+"o": [
+"Neil and Georgie",
+"Neil and Beth",
+"Phil and Georgie"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Why doesn’t Georgie like the tube?",
+"o": [
+"There are so many people on it.",
+"It is expensive.",
+"It is dirty."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "How long does Georgie’s walk to work take?",
+"o": [
+"one hour",
+"thirty minutes",
+"two hours"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "How long does Georgie’s journey take by tube?",
+"o": [
+"thirty minutes",
+"ten minutes",
+"one hour"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "How does Neil go to work?",
+"o": [
+"by bus and tube, then he walks",
+"by car",
+"by bike"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What makes Neil’s bus slow?",
+"o": [
+"traffic jams",
+"snow",
+"old buses"
+],
+"a": 0
+}
+]
+},
+{
+"id": "8.2g",
+"type": "grammar",
+"title": "8.2 Grammar: Travelling: by bus, on foot",
+"rule": "<p><b>by + transport:</b> I go to work by bus., by train, by tube, by car, by bike — <i>by + noun (no the)</i></p><p><b>on foot · take:</b> I go on foot. = I walk., I take the bus / the tube. — <i>on foot · take the + transport</i></p><p><b>How long does it take?:</b> How long does your journey take?, It takes one hour. It takes 30 minutes. — <i>It takes + time</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "Georgie usually goes to work ___ foot.",
+"a": [
+"on"
+]
+},
+{
+"t": "gap",
+"q": "Neil goes to work ___ bus and tube.",
+"a": [
+"by"
+]
+},
+{
+"t": "gap",
+"q": "How ___ does your journey take?",
+"a": [
+"long"
+]
+},
+{
+"t": "gap",
+"q": "It ___ thirty minutes by tube.",
+"a": [
+"takes"
+]
+},
+{
+"t": "gap",
+"q": "I ___ the train to the city every day.",
+"a": [
+"take"
+]
+},
+{
+"t": "gap",
+"q": "We go to school ___ bike.",
+"a": [
+"by"
+]
+},
+{
+"t": "gap",
+"q": "How long ___ it take to walk to the park?",
+"a": [
+"does"
+]
+},
+{
+"t": "gap",
+"q": "It takes about an ___. (60 minutes)",
+"a": [
+"hour"
+]
+}
+]
+},
+{
+"id": "8.3v",
+"type": "vocab",
+"title": "8.3 Key words",
+"words": [
+{
+"w": "wheel",
+"p": "noun",
+"d": "a round thing that turns; a bike has got two",
+"e": "A car has got four wheels.",
+"ru": "колесо"
+},
+{
+"w": "pedal",
+"p": "noun / verb",
+"d": "the part you push with your foot; to push it",
+"e": "Pedal faster!",
+"ru": "педаль; крутить педали"
+},
+{
+"w": "push",
+"p": "verb",
+"d": "to move something away from you with your hands or feet",
+"e": "Push the door, don’t pull it.",
+"ru": "толкать"
+},
+{
+"w": "heavy",
+"p": "adjective",
+"d": "weighing a lot",
+"e": "This bag is very heavy.",
+"ru": "тяжёлый"
+},
+{
+"w": "fast",
+"p": "adjective / adverb",
+"d": "quick; at high speed",
+"e": "Cheetahs run very fast.",
+"ru": "быстрый, быстро"
+},
+{
+"w": "start",
+"p": "verb",
+"d": "to begin",
+"e": "It’s hard to start on a hill.",
+"ru": "начинать"
+},
+{
+"w": "stop",
+"p": "verb",
+"d": "to not move any more",
+"e": "Stop at the red light.",
+"ru": "останавливаться"
+},
+{
+"w": "forward",
+"p": "adverb",
+"d": "towards the front",
+"e": "Take one step forward.",
+"ru": "вперёд"
+}
+]
+},
+{
+"id": "8.3w",
+"type": "video",
+"title": "8.3 Video: Newton’s 3 Laws, with a bicycle",
+"yt": "JGO_zDWmkvk",
+"intro": "TED-Ed · Joshua Manley · YouTube · 4 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ex": [
+{
+"t": "tf",
+"q": "It is harder to start pedalling than to keep going.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "Isaac Newton described the laws of motion in the 17th century.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "A heavier bicycle needs less force.",
+"a": false,
+"why": "False: it needs more force"
+},
+{
+"t": "tf",
+"q": "The wheels push the ground forward.",
+"a": false,
+"why": "False: they push the ground backwards"
+},
+{
+"t": "mc",
+"q": "What does a stopped bicycle do, the first law says?",
+"o": [
+"It stays stopped.",
+"It starts to move.",
+"It goes backwards."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Where does the force come from?",
+"o": [
+"your legs pushing on the pedals",
+"the wind",
+"the bell"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What happens when you push harder?",
+"o": [
+"You go faster more quickly.",
+"You stop.",
+"Nothing."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Why is a 10,000-pound bicycle hard to pedal?",
+"o": [
+"It is very heavy.",
+"It is very small.",
+"It has got no wheels."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which example shows the third law?",
+"o": [
+"a bouncy ball",
+"a cup of tea",
+"a book"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Why doesn’t the Earth move when you ride?",
+"o": [
+"It is really, really big.",
+"It is very fast.",
+"It is cold."
+],
+"a": 0
+}
+]
+},
+{
+"id": "8.3g",
+"type": "grammar",
+"title": "8.3 Grammar: Comparatives",
+"rule": "<p><b>short words: + er:</b> hard → harder, fast → faster, big → bigger, heavy → heavier — <i>adjective + er (+ than)</i></p><p><b>long words: more:</b> more difficult, more expensive, more dangerous, more interesting — <i>more + long adjective</i></p><p><b>irregular:</b> good → better, bad → worse — <i>learn these</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "Starting is ___ than riding at the same speed. (hard)",
+"a": [
+"harder"
+]
+},
+{
+"t": "gap",
+"q": "A car is ___ than a bike. (heavy)",
+"a": [
+"heavier"
+]
+},
+{
+"t": "gap",
+"q": "The Earth is much ___ than a bicycle. (big)",
+"a": [
+"bigger"
+]
+},
+{
+"t": "gap",
+"q": "A train is ___ than a bus. (fast)",
+"a": [
+"faster"
+]
+},
+{
+"t": "gap",
+"q": "Cycling is ___ for your heart than driving. (good)",
+"a": [
+"better"
+]
+},
+{
+"t": "gap",
+"q": "A plane ticket is ___ expensive than a train ticket.",
+"a": [
+"more"
+]
+},
+{
+"t": "gap",
+"q": "My bike is ___ than my brother’s bike. (old)",
+"a": [
+"older"
+]
+},
+{
+"t": "gap",
+"q": "Traffic is ___ in the rush hour. (bad)",
+"a": [
+"worse"
+]
+}
+]
+},
+{
+"id": "s",
+"type": "speaking",
+"title": "Speaking: photos, discussion and opinions",
+"ex": []
+},
+{
+"id": "c",
+"type": "check",
+"title": "Unit check",
+"ex": [
+{
+"t": "mc",
+"q": "Which word or phrase means: “a bicycle; it has got two wheels and you ride it”?",
+"o": [
+"bike",
+"traffic jam",
+"risk"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to go by car; you control the car”?",
+"o": [
+"drive",
+"rush hour",
+"bus"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “well, not ill; good for your body”?",
+"o": [
+"healthy",
+"fast",
+"start"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “the chance that something bad can happen”?",
+"o": [
+"forward",
+"heavy",
+"risk"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “the underground train in London”?",
+"o": [
+"stop",
+"tube",
+"bike"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “too many cars on the road, so they move slowly”?",
+"o": [
+"forward",
+"traffic jam",
+"drive"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to travel to work and home every day”?",
+"o": [
+"wheel",
+"risk",
+"commute"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “in the direction of”?",
+"o": [
+"push",
+"journey",
+"towards"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a round thing that turns; a bike has got two”?",
+"o": [
+"cycle",
+"traffic jam",
+"wheel"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to move something away from you with your hands or feet”?",
+"o": [
+"push",
+"risk",
+"forward"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “quick; at high speed”?",
+"o": [
+"fast",
+"wheel",
+"across"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to not move any more”?",
+"o": [
+"healthy",
+"stop",
+"push"
+],
+"a": 1
+}
+]
+}
+]
 }
 ]
 });
