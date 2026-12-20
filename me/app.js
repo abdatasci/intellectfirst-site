@@ -67,10 +67,12 @@
     ['Coursebooks (optional, up to 2)', [['book:ef-a1', 'English File Elementary'], ['book:ef-a2', 'English File Pre-intermediate'], ['book:ef-b1', 'English File Intermediate'], ['book:ef-b2', 'English File Upper-intermediate'], ['book:ef-c1', 'English File Advanced'], ['book:ef-c2', 'English File Advanced Plus (C2)'], ['book:teens-b1', 'English for Teenagers B1–B2'], ['book:teens-b2', 'English for Teenagers B2–C1'], ['book:giu', 'Grammar in Use (Intermediate)']]]
   ];
   var STUDY_NAME = {}; STUDY.forEach(function (g) { g[1].forEach(function (x) { STUDY_NAME[x[0]] = (g[0] === 'General English' ? 'General English ' : g[0] === 'Young learners (6–12)' && x[0] !== 'maths' ? 'Young Learners ' : '') + x[1]; }); });
-  function studyPicker(sel, kidsFirst) {
-    sel = sel || []; var gs = kidsFirst ? [STUDY[3]].concat(STUDY.slice(0, 3), STUDY.slice(4)) : STUDY;
+  function studyPicker(sel, kidsFirst, compact) {
+    sel = sel || []; var gs = kidsFirst ? [STUDY[3]].concat(STUDY.slice(0, 3), STUDY.slice(4)) : STUDY.slice();
+    var legacy = sel.filter(function(k){return !STUDY_NAME[k] && /^book:(ef-a0|ef-b1p)$/.test(k);});
+    if (legacy.length) gs.push(['Your existing coursebooks', legacy.map(function(k){return [k, k === 'book:ef-a0' ? 'English File Beginner' : 'English File Intermediate Plus'];})]);
     return '<div class="study" id="study">' + gs.map(function (g) { return '<div class="sg"><b>' + esc(g[0]) + '</b><div>' + g[1].map(function (x) { return '<label class="schip"><input type="checkbox" value="' + x[0] + '"' + (sel.indexOf(x[0]) >= 0 ? ' checked' : '') + '><span>' + esc(x[1]) + '</span></label>'; }).join('') + '</div></div>'; }).join('') +
-      '<p class="hint" style="margin:0">Up to <b>3 courses</b> and <b>2 coursebooks</b>.</p><label class="schip ns"><input type="checkbox" value="placement"><span>🧭 Not sure of my level: I\'ll take the placement test</span></label></div>';
+      '<p class="hint" style="margin:0">Up to <b>3 courses</b> and <b>2 coursebooks</b>.</p>' + (compact ? '' : '<label class="schip ns"><input type="checkbox" value="placement"><span>🧭 Not sure of my level: I\'ll take the placement test</span></label>') + '</div>';
   }
   /* keep to 3 courses and 2 coursebooks */
   document.addEventListener('change', function (e) { var i = e.target; if (!i.closest || !i.closest('#study') || !i.checked || i.value === 'placement') return; var book = /^book:/.test(i.value), n = [].slice.call(document.querySelectorAll('#study input:checked')).filter(function (x) { return x.value !== 'placement' && /^book:/.test(x.value) === book; }).length; if (n > (book ? 2 : 3)) { i.checked = false; toast(book ? 'You can choose up to 2 coursebooks.' : 'You can choose up to 3 courses. Untick one first.'); } });
@@ -152,7 +154,7 @@
   /* My courses (director, 8 Dec 2026): the student's courses as 3D books they click to open — the class book (slides in
      IF Online Classroom) and every course they chose (IF App). */
   function myCoursesBox(p, classes) {
-    var out = [], seen = {}, add = function (key, title, sub, href, g) { if (seen[key]) return; seen[key] = 1; out.push('<a class="mycrs" href="' + href + '"><div class="cover3d g' + g + '"><i></i><b>' + esc(title) + '</b><small>' + esc(sub) + '</small></div><span>Open →</span></a>'); };
+    var out = [], seen = {}, add = function (key, title, sub, href, g) { if (seen[key]) return; seen[key] = 1; out.push('<a class="mycrs" href="' + href + '"><div class="cover3d g' + g + '"><i></i><b>' + esc(title) + '</b><small>' + esc(sub) + '</small></div><span>Open course</span></a>'); };
     (classes || []).forEach(function (c) {
       var bk = c.bookId || c.deckBook; if (!bk) return; var b = bookOf(bk);
       add(bk, b ? b.title.replace(/\s*\(.*\)$/, '') : c.label, 'My class', '#/classroom/' + encodeURIComponent(bk), /^b-ef-/.test(bk) ? 1 : /^b-(teens|gold|flyers|yl|ff)/.test(bk) ? 2 : /^b-(ket|pet|ielts)$/.test(bk) ? 3 : 0);
@@ -166,15 +168,39 @@
       else if (k === 'ielts') add(k, 'IELTS', 'IF App · Exam', '/app/ielts/', 3);
       else add(k, nm, 'IF App', '/app/', 5);
     });
-    return '<div class="box wide2"><h3>My courses</h3>' + (out.length ? '<p class="small" style="margin:0 0 12px">Tap a course to open it.</p><div class="mycourses">' + out.join('') + '</div>'
-      : '<p class="small">Choose your courses below and they will appear here.</p>') + '</div>';
+    var pending = !out.length && !p.studentId && (p.placementPending || p.level === 'Not sure');
+    var status = p.placementAssigned ? '<span class="hq-course-source">Placement: ' + esc(p.placementAssigned.level === 'A0' ? 'Pre-A1' : p.placementAssigned.level) + '</span>' : '';
+    return '<div class="box wide2 hq-course-card"><h3>' + (p.track === 'parent' ? 'My child\'s courses' : 'My courses') + '</h3>' +
+      (out.length ? '<div class="hq-course-selected"><p class="small">Your learning plan' + (p.study && p.study.length ? ' · ' + esc(studySummary(p.study)) : '') + '</p>' + status + '</div><div class="mycourses">' + out.join('') + '</div>' :
+        '<div class="hq-course-intake"><h4>' + (pending ? 'Find the right level' : 'Choose your learning plan') + '</h4><p class="small">' + (pending ? 'Take your placement test. Your result will recommend and select your first app course automatically. You can change it afterwards.' : 'Your courses will appear here. Use the menu to choose a course or take a placement test.') + '</p><a class="btn sm" href="/a/placement-test/">Take placement test</a></div>') +
+      (pending ? '' : goalBox(p)) + '</div>';
   }
   function goalBox(p) {
     var st = p.study || [];
-    return '<div class="box"><h3>' + (p.track === 'parent' ? 'My child\'s courses' + (p.child ? ': ' + esc(p.child) : '') : 'My courses and levels') + '</h3><p class="small" style="margin:0 0 8px">Choose one or more. Change them any time — IF App shows lessons, words, games and tests for what you choose.</p>' +
-      studyPicker(st, p.track === 'parent') + '<div class="row" style="margin-top:10px"><button class="btn" id="stsave" style="width:auto">Save</button><a class="btn ghost" style="width:auto" href="/app/">Open IF App →</a></div></div>';
+    return '<details class="hq-course-menu" id="hq-course-menu"><summary><span>Change course or level</span><span class="hq-course-menu-chevron" aria-hidden="true"></span></summary><div class="hq-course-edit"><p class="small">Choose the app courses you want to study. This does not change your academy class or subscription.</p>' +
+      studyPicker(st, p.track === 'parent', true) + '<div class="row hq-course-actions"><button class="btn" id="stsave" type="button">Save changes</button><button class="btn ghost" id="stcancel" type="button">Cancel</button><a href="/a/placement-test/">Retake placement test</a></div></div></details>';
   }
-  function wireGoal() { var b = $('#stsave'); if (b) b.onclick = async function () { var s = studyValue(); if (!s.length) return toast('Choose at least one course or level.'); b.disabled = true; try { var r = await api('profile', { method: 'PUT', body: { study: s, goals: studySummary(s) } }); ME.profile = r.profile; toast('Saved. IF App is updated.'); } catch (e) { toast('Could not save.'); } b.disabled = false; }; }
+  function wireGoal() {
+    var b = $('#stsave'), cancel = $('#stcancel'), menu = $('#hq-course-menu');
+    if (!b) return;
+    if (cancel) cancel.onclick = function () {
+      var selected = ME.profile.study || [];
+      menu.querySelectorAll('#study input').forEach(function(i){i.checked = selected.indexOf(i.value) >= 0;});
+      menu.open = false; menu.querySelector('summary').focus();
+    };
+    b.onclick = async function () {
+      var s = studyValue(); if (!s.length) return toast('Choose at least one course or level.');
+      b.disabled = true;
+      var body = { study: s, goals: studySummary(s) };
+      var levels = s.filter(function(k){return /^(ge|be):/.test(k);}).map(function(k){return k.split(':')[1];});
+      if (levels.length && levels.every(function(l){return l === levels[0];})) body.level = levels[0];
+      try {
+        var r = await api('profile', { method: 'PUT', body: body });
+        ME.profile = r.profile; await vProfile(); toast('Saved. Your learning plan is updated.');
+        var summary = $('#hq-course-menu summary'); if (summary) summary.focus({preventScroll:true});
+      } catch (e) { toast('Could not save. Please try again.'); b.disabled = false; }
+    };
+  }
   function track() { var r = $('input[name=trk]:checked'); return r ? r.value : 'if'; }
   function welcomeMsg(res) {
     if (res && res.access && res.access !== 'free') return 'Welcome to IF Academy';
@@ -305,7 +331,7 @@
       (isStaff ? '' : '<div id="parw" style="display:none"><div class="grid2"><div><label class="f">Parent / guardian</label><input class="inp" id="pn" autocomplete="off" placeholder="Name"></div><div><label class="f">Parent\'s phone</label><input class="inp" id="pp" type="tel" placeholder="+7 7__ ___ __ __"></div></div><p class="hint">For students under 18.</p></div>') +
       (isStaff ? '' : whoPicker(as === 'teacher' ? 'tutor' : as === 'parent' ? 'parent' : 'if') +
         '<div id="chw"><label class="f">Your child\'s name</label><input class="inp" id="ch" autocomplete="off" placeholder="e.g. Amina"></div>' +
-        '<div id="lvw"><label class="f" id="lvl">Your English level</label>' + levelPicker() +
+        '<div id="placement-intro" hidden class="hq-course-intake"><h3>Start with your placement test</h3><p class="small">After creating your account, take the placement test. Your first IF App course is selected automatically from your result. You can change it later.</p></div><div id="lvw"><label class="f" id="lvl">Your English level</label>' + levelPicker() +
           '<label class="f" style="margin-top:14px">Type of course</label>' + kindPicker() +
           '<label class="f" style="margin-top:14px">Your course <span style="font-weight:400;color:var(--muted)">Choose one</span></label><div id="crw">' + coursePicker([]) + '</div>' +
           '<p class="hint">You can change your course any time in the app.</p></div>' +
@@ -316,13 +342,21 @@
       '<label class="f">Email <span style="font-weight:400;color:var(--muted)">(optional)</span></label><input class="inp" id="em" type="email" autocomplete="email"><p class="hint">No email? Leave it empty: you will sign in with your phone number.</p>' +
       '<label class="f">Password</label><input class="inp" id="pw" name="new-password" type="password" autocomplete="new-password" passwordrules="minlength: 8;"><p class="hint">At least 8 characters. On iPhone you can accept “Use Strong Password” or tap “Other Options” to type your own.</p>' +
       '<button class="btn" type="submit">Create account</button></form><p class="alt">Already registered? <a href="#/login">Sign in</a>' + (isStaff ? '' : ' · Teacher? <a href="#/staff">Staff registration</a>') + '</p>');
+    function newIntake() { var t=track(), cl=$('#cl'); return !isStaff && (t==='outside' || t==='parent' || (t==='if' && cl && cl.value==='New student')); }
+    function syncIntake() {
+      if (isStaff) return;
+      var isNew=newIntake(), t=track(), hide=isNew || t==='tutor' || t==='staff';
+      $('#placement-intro').hidden=!isNew; $('#lvw').style.display=hide?'none':'';
+      if (isNew) { var placement=document.querySelector('input[name=englv][value=placement]'); if (placement) placement.checked=true; }
+      drawCourses();
+    }
     function syncWho() {
       if (isStaff) return; var t = track();
       if ($('#posw')) $('#posw').style.display = t === 'staff' ? '' : 'none';
       if ($('#parw')) { var bd = $('#bd').value, age = bd ? (Date.now() - Date.parse(bd)) / 31557600000 : 99; $('#parw').style.display = (t !== 'parent' && t !== 'staff' && t !== 'tutor' && age < 18) ? '' : 'none'; }
       $('#clw').style.display = t === 'if' ? '' : 'none'; $('#clh').style.display = t === 'if' ? '' : 'none';
       $('#ccw').style.display = t === 'outside' || t === 'tutor' || t === 'parent' || t === 'staff' ? 'none' : '';
-      $('#lvw').style.display = t === 'tutor' || t === 'staff' ? 'none' : '';
+      syncIntake();
       if ($('#lvl')) $('#lvl').textContent = t === 'parent' ? 'Your child\'s English level' : 'Your English level';
       drawCourses();
       $('#chw').style.display = t === 'parent' ? '' : 'none';
@@ -338,6 +372,7 @@
     }
     view.querySelectorAll('input[name=englv], input[name=crskind]').forEach(function (r) { r.addEventListener('change', drawCourses); });
     view.querySelectorAll('input[name=trk]').forEach(function (r) { r.onchange = syncWho; }); if ($('#bd')) $('#bd').addEventListener('change', syncWho); syncWho();
+    if ($('#cl')) $('#cl').addEventListener('change', syncIntake);
     if ($('#cl')) fetch('/api/school/classes').then(function (r) { return r.json(); }).then(function (d) {
       var cls = (d.classes || []).filter(function (c) { return c.kind !== 'alumni'; }), ind = function (c) { return c.kind === 'individual' || /\(individual/i.test(c.label) || /^c-ind/.test(c.id || ''); };
       var opt = function (c) { return '<option value="' + esc(c.label) + '">' + esc(c.label) + (c.schedule ? ' · ' + esc(c.schedule) : '') + '</option>'; };
@@ -352,8 +387,8 @@
       if (!name || !ph || (isStaff && !cc)) return err(f, isStaff ? 'Please fill in your name, phone number and staff code.' : 'Please fill in your name and phone number.');
       if (trk === 'outside' || trk === 'tutor' || trk === 'parent' || trk === 'staff') cc = '';
       var bdv = $('#bd') ? $('#bd').value : '', age = bdv ? (Date.now() - Date.parse(bdv)) / 31557600000 : 99, elv = levelValue();
-      var crs = isStaff ? '' : courseValue(), study = isStaff || !crs ? [] : [crs], notSure = elv === 'placement';   // one course (director, 3 Dec 2026)
-      var lv = elv && elv !== 'placement' ? elv : (notSure ? 'Not sure' : ''), cl = $('#cl') ? $('#cl').value : '';
+      var crs = isStaff || newIntake() ? '' : courseValue(), study = isStaff || !crs ? [] : [crs], notSure = !isStaff && (newIntake() || elv === 'placement');   // one course (director, 3 Dec 2026)
+      var lv = notSure ? 'Not sure' : (elv && elv !== 'placement' ? elv : ''), cl = $('#cl') ? $('#cl').value : '';
       if (cl === '__pv') trk = 'private';   // "Other (individual)" in the class list: Abdoulie's own private students
       if (trk === 'alumni') cl = 'IF Alumni'; else if (trk === 'private') cl = 'Individual (Abdoulie Manneh)'; else if (trk === 'outside' || trk === 'tutor' || trk === 'parent' || trk === 'staff') cl = '';
       if (!isStaff && trk !== 'tutor' && trk !== 'staff' && !study.length && !notSure) return err(f, !elv ? (trk === 'parent' ? 'Please choose your child\'s English level, or “Not sure”.' : 'Please choose your English level, or “Not sure”.') : 'Please choose one course.');
@@ -758,7 +793,7 @@
     h += '<div id="tgband"></div>';
     h += '<section class="section cols">';
     if (r === 'student' || r === 'guest') {
-      h += myCoursesBox(p, ME.classes) + modeBox(p) + goalBox(p);
+      h += myCoursesBox(p, ME.classes) + modeBox(p);
       h += '<div class="box"><h3>Online lessons</h3><p class="small" style="margin-bottom:12px">' + (p.teacherChoice ? 'You chose <b>' + esc(p.teacherChoice.name) + '</b> on ' + esc(String(p.teacherChoice.at).slice(8, 10) + '.' + String(p.teacherChoice.at).slice(5, 7)) + '. IF Academy will contact you to set up your first lesson.' : 'Study with IF Academy online: see our teachers\' profiles and choose who you would like to work with.') + '</p><a class="btn sm" href="#/teachers">' + (p.teacherChoice ? 'See teachers' : 'Choose a teacher') + '</a></div>';
       h += articleBox(p);
       h += '<div class="box"><h3>' + (p.track === 'parent' ? 'My child\'s study report' : 'My study report') + '</h3><p class="small" style="margin-bottom:12px">Time in the IF App, what was finished and progress by course. IF Academy and your teachers can see this report too, and the school can share it with your parents. <a href="/privacy/">Privacy</a></p><a class="btn sm" href="#/activity/me">Open the report</a></div>';
@@ -781,11 +816,56 @@
       h += '<div class="box"><h3>Teaching materials</h3><p class="small" style="margin-bottom:12px">Lesson presentations for every book, with animations: present them full-screen in class.</p><a class="btn sm" href="#/classroom">Open IF Online Classroom</a></div>';
     }
     h += '</section><details class="editp" id="editp"><summary><span>✏️ Edit profile</span><small>Name, phone, date of birth, city' + (staff() ? ', teaching focus, about me, public teacher page' : '') + '</small></summary>' + (staff() ? '<section class="section">' + proView(p, true) + '</section>' : '') + '<section class="section">' + detailsForm(p) + '<p class="small" style="margin-top:12px">Have a staff or administrator code? <a href="#/activate">Enter it here</a>.</p></section></details>';
-    view.innerHTML = h;
+    // Student redesign (Dot + Claude, Dec 2026): only students and guests get the grouped layout; staff homes are unchanged.
+    var learnerHome = r === 'student' || r === 'guest';
+    view.innerHTML = learnerHome ? '<div class="hq-student-home">' + h + '</div>' : h;
+    if (learnerHome) layoutLearnerHome();
     $('#ph').onclick = photoDialog; if ($('#editbtn')) $('#editbtn').onclick = function () { var d = $('#editp'); d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'start' }); }; wireDetails(); tgBand(); wirePro(); wireGoal(); wireMode();
     if (staff()) todayBox($('#todaybox'));
     if ($('#tuibox')) tuitionBox($('#tuibox'));
     if ($('#lsnbox')) lessonsBox($('#lsnbox'));
+  }
+  /* Presentation only: group existing learner cards; preserve their content and IDs.
+     Unrecognised future cards are retained in the additional-services group. */
+  function layoutLearnerHome() {
+    var home = view.querySelector('.hq-student-home'), original = home && home.querySelector('.section.cols');
+    if (!original) return;
+    var groups = [
+      ['study', 'Learn', ['courses', 'lessons', 'homework', 'classes']],
+      ['progress', 'Progress', ['attendance', 'report', 'results', 'ielts']],
+      ['practice', 'Practice', ['article', 'vocabulary', 'games', 'online']],
+      ['settings', 'Account', ['tuition', 'mode', 'levels', 'other']]
+    ];
+    var cards = Array.from(original.children), names = {
+      'My courses':'courses',"My child's courses":'courses','My next lessons':'lessons','Homework and tests':'homework',
+      'My classes':'classes','Attendance':'attendance','My study report':'report',
+      "My child's study report":'report','Test results':'results','IELTS Centre':'ielts',
+      'Vocabulary':'vocabulary','Games and practice':'games','Online lessons':'online',
+      'Tuition':'tuition','How I study':'mode','My courses and levels':'levels'
+    };
+    cards.forEach(function(card) {
+      var title = card.querySelector('h3'), name = title ? title.textContent.trim() : '';
+      card.dataset.hq = names[name] || (name.indexOf("Today's article") >= 0 ? 'article' :
+        card.querySelector('#stsave') ? 'levels' : 'other');
+    });
+    var nav = document.createElement('nav'); nav.className = 'hq-hub-nav';
+    nav.setAttribute('aria-label','Dashboard sections'); var prof=home.querySelector('.prof'); if (prof) prof.after(nav); else original.before(nav);
+    groups.forEach(function(g) {
+      var members = [];
+      g[2].forEach(function(key) { cards.forEach(function(card) { if (card.dataset.hq === key) members.push(card); }); });
+      if (!members.length) return;
+      var section = document.createElement('section'); section.className = 'hq-group'; section.id = 'hq-' + g[0];
+      var title = document.createElement('h2'); title.className = 'hq-group-heading'; title.textContent = g[1];
+      title.id = section.id + '-heading'; title.tabIndex = -1; section.setAttribute('aria-labelledby',title.id);
+      var grid = document.createElement('div'); grid.className = 'hq-grid';
+      section.append(title, grid); members.forEach(function(card) { grid.appendChild(card); });
+      original.before(section);
+      var button = document.createElement('button'); button.type = 'button'; button.textContent = g[1];
+      button.setAttribute('aria-controls',section.id);
+      button.onclick = function() { title.focus({preventScroll:true}); section.scrollIntoView({block:'start',behavior:'auto'}); };
+      nav.appendChild(button);
+    });
+    original.remove();
   }
   /* Tuition on the profile: this month's status; pay by Kaspi and send the receipt to the bot, or report a cash payment */
   async function tuitionBox(el) {

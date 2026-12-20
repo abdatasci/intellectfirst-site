@@ -803,6 +803,8 @@ export default async (req) => {
     else if (finalRole !== 'guest') delete profile.request;
     const wasNew = !(await U().get(`u/${uid}/profile`, { type: 'json' }).catch(() => null))?.since;
     profile = await linkByPhone(uid, profile);
+    if (wasNew && !profile.studentId && ['student','guest'].includes(profile.role) &&
+        ['outside','if','parent','private'].includes(profile.track) && profile.level === 'Not sure' && !profile.study?.length) profile.placementPending = true;
     await ensureTrial(uid, profile);
     await putProfile(uid, profile);
     { const { activity } = await import('../lib/activity.mjs'); const TL = { if: 'IF Academy student', private: 'individual student', alumni: 'IF Alumni', outside: 'learning on their own', tutor: 'outside teacher', parent: 'parent', staff: 'staff — ' + (profile.staffPos || '') }; await activity(`👤 ${wasNew ? 'New account' : 'Account updated'}: ${profile.name}${profile.phone ? ' · ' + profile.phone : ''} — ${TL[profile.track] || profile.role}${profile.request ? ' (waiting for your approval)' : ''}`, uid); }
@@ -927,10 +929,27 @@ export default async (req) => {
     return json({ ok: true });
   }
 
+  // Only the signed-in learner can consume their own saved placement.
+  // This updates app preferences, never official school records or access tiers.
+  if (path === 'placement/assign' && method === 'POST') {
+    const b = await req.json().catch(() => ({}));
+    if (typeof b.id !== 'string' || !/^p[\w-]{1,40}$/.test(b.id)) return fail(400, 'placement_id');
+    const entry = ((await S().get('placements', { type: 'json' })) || []).find(x => x.id === b.id && x.uid === uid);
+    if (!entry) return fail(404, 'placement');
+    const { canAssignPlacement, placementCourse } = await import('../lib/placement-course.mjs');
+    profile = await getProfile(uid);
+    if (!canAssignPlacement(profile, entry, uid)) return json({ assigned: false, reason: 'existing_or_not_eligible' });
+    const recommendation = placementCourse(entry);
+    const update = { ...profile, ...recommendation, placementPending: false,
+      placementAssigned: { id: entry.id, level: recommendation.level, at: entry.at } };
+    await putProfile(uid, update);
+    return json({ assigned: true, study: update.study, level: update.level, goals: update.goals });
+  }
+
   if (path === 'profile' && method === 'PUT') {
     const b = await req.json().catch(() => ({}));
     for (const k of ['name', 'phone', 'about', 'goals', 'birth', 'parent', 'parentPhone', 'city']) if (k in b) profile[k] = str(b[k], k === 'about' || k === 'goals' ? 600 : 120);
-    if (Array.isArray(b.study)) profile.study = cleanStudy(b.study);
+    if (Array.isArray(b.study)) { profile.study = cleanStudy(b.study); if (profile.study.length) profile.placementPending = false; }
     if (['online', 'offline', 'both'].includes(b.studyMode)) profile.studyMode = b.studyMode;   // how the learner studies (director, 3 Dec 2026)
     if (typeof b.level === 'string' && /^(A0|A1|A2|B1|B2|C1|C2)$/.test(b.level)) profile.level = b.level;   // the English level chosen in IF App (24 Nov 2026)
     if (Array.isArray(b.hide)) profile.hide = [...new Set(b.hide.map(x => String(x || '').trim()).filter(x => STUDY.test(x)))].slice(0, 12);   // materials the student switched off in IF App
