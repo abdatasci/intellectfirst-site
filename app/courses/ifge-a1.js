@@ -6570,6 +6570,826 @@ IFX.course({
 ]
 }
 ]
+},
+{
+"id": "u9",
+"title": "Long ago",
+"topic": "Lessons 9.1–9.3",
+"talk": [
+"Photo talk · Imagine a photo of a person in a big dark cave with light coming in from above. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of green mountains and a valley seen from inside a cave. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · Which old place can we visit? Talk about: a cave with old paintings, a history museum, an old castle, ancient pyramids, an old ship, a very old town.",
+"Are birthday parties important?",
+"What makes a good holiday?",
+"Photo talk · Imagine a photo of a town on a hill above a beach in Sicily. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of friends in party hats with a birthday cake on a sofa. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · What can we do at our party? Talk about: sing songs, make a big cake, watch a film, play games, share our highlights, dance.",
+"Discuss and decide · What is the best pet for a small flat? Talk about: a cat, a dog, a fish, a rabbit, a bird, a snake.",
+"Photo talk · Imagine a photo of a black and white photo of a small cat next to old wood. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a tabby cat with green eyes looking around a wall. Describe it for one minute: who, where, what is happening, how they feel.",
+"Are cats good friends for people?",
+"Should cats go outside?"
+],
+"lessons": [
+{
+"id": "9.1v",
+"type": "vocab",
+"title": "9.1 Key words",
+"words": [
+{
+"w": "cave",
+"p": "noun",
+"d": "a big hole in a mountain or under the ground",
+"e": "Bats live in this cave.",
+"ru": "пещера"
+},
+{
+"w": "wall",
+"p": "noun",
+"d": "the side of a room or a building",
+"e": "There are photos on the wall.",
+"ru": "стена"
+},
+{
+"w": "painting",
+"p": "noun",
+"d": "a picture made with paint",
+"e": "This painting is in a museum.",
+"ru": "картина, рисунок"
+},
+{
+"w": "island",
+"p": "noun",
+"d": "land with water all around it",
+"e": "Sicily is a big island.",
+"ru": "остров"
+},
+{
+"w": "old",
+"p": "adjective",
+"d": "from a long time ago",
+"e": "This church is 800 years old.",
+"ru": "старый, древний"
+},
+{
+"w": "find",
+"p": "verb",
+"d": "to see something you were looking for (past: found)",
+"e": "I can’t find my keys!",
+"ru": "находить"
+},
+{
+"w": "scientist",
+"p": "noun",
+"d": "a person who studies the world in a careful way",
+"e": "Scientists study the stars.",
+"ru": "учёный"
+},
+{
+"w": "team",
+"p": "noun",
+"d": "a group of people who work together",
+"e": "Our team won the match.",
+"ru": "команда"
+}
+]
+},
+{
+"id": "9.1r",
+"type": "reading",
+"title": "9.1 Reading: The oldest painting",
+"text": "Sulawesi is a big island in Indonesia. There are a lot of caves there. One of them is called Leang Tedongnge.\n\nA team of scientists from Australia and Indonesia were in the area. Basran Burhan, a student, was the leader of the search. In the cave, they found a red painting of a pig on the wall.\n\nThe painting was big: 136 centimetres long. The pig had hairs on its back and two bumps like horns on its face. It was near two other pigs.\n\nHow old was it? There was a thin layer of stone on the painting. The scientists tested it. The answer was amazing: at least 45,500 years old!\n\nThe valley was hidden. The people who live there said no Westerners were there before. You can only get into the cave in the dry season.\n\nWritten by IF Academy from Griffith University News (14 January 2021) and RNZ (15 January 2021), about a study in Science Advances.",
+"ex": [
+{
+"t": "tf",
+"q": "The painting was in a cave in Indonesia.",
+"a": true,
+"why": "True: on the island of Sulawesi"
+},
+{
+"t": "tf",
+"q": "The painting was of a horse.",
+"a": false,
+"why": "False: it was a pig"
+},
+{
+"t": "tf",
+"q": "It is at least 45,500 years old.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "It is easy to get to the cave all year.",
+"a": false,
+"why": "False: only in the dry season, by a narrow passage"
+},
+{
+"t": "mc",
+"q": "Where is Sulawesi?",
+"o": [
+"in Indonesia",
+"in Australia",
+"in India",
+"in Italy"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Who was the leader of the search?",
+"o": [
+"Basran Burhan",
+"a teacher",
+"a farmer",
+"a tourist"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What colour was the painting?",
+"o": [
+"red",
+"blue",
+"green",
+"black"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "How long was the painting?",
+"o": [
+"36 cm",
+"54 cm",
+"136 cm",
+"450 cm"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "When can you get into the cave?",
+"o": [
+"in the dry season",
+"in winter",
+"every day",
+"at night"
+],
+"a": 0
+}
+]
+},
+{
+"id": "9.1g",
+"type": "grammar",
+"title": "9.1 Grammar: was / were",
+"rule": "<p><b>positive:</b> The painting was red., The scientists were in a cave. — <i>I / he / she / it + was · you / we / they + were</i></p><p><b>negative:</b> It wasn’t easy., They weren’t tourists. — <i>wasn’t / weren’t</i></p><p><b>questions:</b> Was it old? Yes, it was., Where were you yesterday? — <i>Was / Were + person …?</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "The painting ___ on the wall of a cave.",
+"a": [
+"was"
+]
+},
+{
+"t": "gap",
+"q": "The scientists ___ from Australia and Indonesia.",
+"a": [
+"were"
+]
+},
+{
+"t": "gap",
+"q": "It ___ easy to find the cave. (negative)",
+"a": [
+"wasn’t"
+]
+},
+{
+"t": "gap",
+"q": "___ you at home last night?",
+"a": [
+"Were"
+]
+},
+{
+"t": "gap",
+"q": "We ___ at school yesterday. It was Sunday! (negative)",
+"a": [
+"weren’t"
+]
+},
+{
+"t": "gap",
+"q": "Where ___ your grandparents born?",
+"a": [
+"were"
+]
+},
+{
+"t": "gap",
+"q": "My first teacher ___ very kind.",
+"a": [
+"was"
+]
+},
+{
+"t": "gap",
+"q": "___ the film good? – Yes, it was great!",
+"a": [
+"Was"
+]
+}
+]
+},
+{
+"id": "9.2v",
+"type": "vocab",
+"title": "9.2 Key words",
+"words": [
+{
+"w": "highlight",
+"p": "noun",
+"d": "the best or most interesting part of something",
+"e": "The concert was the highlight of my week.",
+"ru": "яркий момент"
+},
+{
+"w": "proud",
+"p": "adjective",
+"d": "feeling good about something you or someone did",
+"e": "I’m proud of my exam results.",
+"ru": "гордый"
+},
+{
+"w": "regret",
+"p": "verb / noun",
+"d": "to feel sad about something and wish it was different",
+"e": "I regret my words.",
+"ru": "сожалеть"
+},
+{
+"w": "holiday",
+"p": "noun",
+"d": "time when you don’t work and often travel",
+"e": "We had a holiday in Italy.",
+"ru": "отпуск, каникулы"
+},
+{
+"w": "party",
+"p": "noun",
+"d": "an event where people meet, eat and have fun",
+"e": "Come to my birthday party!",
+"ru": "вечеринка"
+},
+{
+"w": "choir",
+"p": "noun",
+"d": "a group of people who sing together",
+"e": "She sings in a choir.",
+"ru": "хор"
+},
+{
+"w": "fit",
+"p": "adjective",
+"d": "healthy and strong because you exercise",
+"e": "He runs every day. He’s very fit.",
+"ru": "в хорошей форме"
+},
+{
+"w": "ankle",
+"p": "noun",
+"d": "the part between your foot and your leg",
+"e": "I hurt my ankle playing football.",
+"ru": "лодыжка"
+}
+]
+},
+{
+"id": "9.2l",
+"type": "podcast",
+"title": "9.2 Podcast: Talking about your year",
+"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/251226",
+"series": "6 Minute English",
+"intro": "BBC Learning English · Real Easy English · Dec 2025 · 6 min. Listen once for the main idea, then again for the questions.",
+"ex": [
+{
+"t": "tf",
+"q": "Neil went to Georgie’s birthday party.",
+"a": true,
+"why": "True: it was one of his highlights"
+},
+{
+"t": "tf",
+"q": "Neil said the food in Sicily was terrible.",
+"a": false,
+"why": "False: it was amazing"
+},
+{
+"t": "tf",
+"q": "Georgie sang alone, without the choir.",
+"a": false,
+"why": "False: she sang with her choir"
+},
+{
+"t": "tf",
+"q": "Georgie wanted to run more, but she didn’t.",
+"a": true,
+"why": "True: it is her regret"
+},
+{
+"t": "mc",
+"q": "Where did Neil go on a family holiday?",
+"o": [
+"Sicily",
+"Spain",
+"Scotland"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Who are the presenters?",
+"o": [
+"Neil and Georgie",
+"Neil and Beth",
+"Phil and Becca"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What birthday did Georgie have?",
+"o": [
+"her 30th",
+"her 20th",
+"her 40th"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Where did Georgie sing with her choir?",
+"o": [
+"at the BBC Proms in London",
+"in a small café",
+"at school"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What was Neil proud of?",
+"o": [
+"his children",
+"his car",
+"his garden"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Why can’t Neil run now?",
+"o": [
+"He hurt his ankle.",
+"He hasn’t got time.",
+"He doesn’t like it."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What did Georgie stop putting in her coffee?",
+"o": [
+"sugar",
+"milk",
+"chocolate"
+],
+"a": 0
+}
+]
+},
+{
+"id": "9.2g",
+"type": "grammar",
+"title": "9.2 Grammar: Past simple: positive",
+"rule": "<p><b>regular: + ed:</b> want → wanted, stop → stopped, invite → invited, hurt → hurt — <i>verb + ed / d</i></p><p><b>irregular:</b> go → went, have → had, sing → sang, take → took, do → did — <i>learn these verbs</i></p><p><b>time words:</b> last year, last week, yesterday, in 2025, two days ago — <i>at the end or the start</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "Neil ___ to Sicily with his family. (go)",
+"a": [
+"went"
+]
+},
+{
+"t": "gap",
+"q": "Georgie ___ a big party. (have)",
+"a": [
+"had"
+]
+},
+{
+"t": "gap",
+"q": "She ___ with her choir in London. (sing)",
+"a": [
+"sang"
+]
+},
+{
+"t": "gap",
+"q": "She ___ friends and family from all over. (invite)",
+"a": [
+"invited"
+]
+},
+{
+"t": "gap",
+"q": "Neil ___ to run more. (want)",
+"a": [
+"wanted"
+]
+},
+{
+"t": "gap",
+"q": "Georgie ___ putting sugar in her coffee. (stop)",
+"a": [
+"stopped"
+]
+},
+{
+"t": "gap",
+"q": "His kids ___ well at school. (do)",
+"a": [
+"did"
+]
+},
+{
+"t": "gap",
+"q": "We ___ the train to the airport. (take)",
+"a": [
+"took"
+]
+}
+]
+},
+{
+"id": "9.3v",
+"type": "vocab",
+"title": "9.3 Key words",
+"words": [
+{
+"w": "wild",
+"p": "adjective",
+"d": "living in nature, not with people",
+"e": "Wild animals live in the forest.",
+"ru": "дикий"
+},
+{
+"w": "farmer",
+"p": "noun",
+"d": "a person who grows food or keeps animals",
+"e": "The farmer has got 100 cows.",
+"ru": "фермер"
+},
+{
+"w": "grain",
+"p": "noun",
+"d": "seeds like wheat or rice",
+"e": "They keep the grain in a big box.",
+"ru": "зерно"
+},
+{
+"w": "mouse",
+"p": "noun",
+"d": "a small grey animal with a long tail (plural: mice)",
+"e": "The cat is chasing a mouse.",
+"ru": "мышь"
+},
+{
+"w": "snake",
+"p": "noun",
+"d": "a long animal with no legs",
+"e": "Some snakes are dangerous.",
+"ru": "змея"
+},
+{
+"w": "ship",
+"p": "noun",
+"d": "a big boat",
+"e": "The ship crossed the sea.",
+"ru": "корабль"
+},
+{
+"w": "ancient",
+"p": "adjective",
+"d": "very, very old",
+"e": "Ancient Egypt is famous for its pyramids.",
+"ru": "древний"
+},
+{
+"w": "hunt",
+"p": "verb",
+"d": "to catch and kill animals for food",
+"e": "Cats hunt at night.",
+"ru": "охотиться"
+}
+]
+},
+{
+"id": "9.3w",
+"type": "video",
+"title": "9.3 Video: The history of the world according to cats",
+"yt": "Jsj-hDW9bS8",
+"intro": "TED-Ed · Eva-Maria Geigl · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ex": [
+{
+"t": "tf",
+"q": "The story of cats and people started more than 10,000 years ago.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "Farmers didn’t like cats near their grain.",
+"a": false,
+"why": "False: cats gave free pest control"
+},
+{
+"t": "tf",
+"q": "In ancient Egypt, some cats were mummified.",
+"a": true,
+"why": "True: with their owners"
+},
+{
+"t": "tf",
+"q": "Modern cats are very different from ancient cats.",
+"a": false,
+"why": "False: they are very similar"
+},
+{
+"t": "mc",
+"q": "Why were cats useful on ships?",
+"o": [
+"Animals like rats ate the ropes, and cats caught them.",
+"They kept people warm.",
+"They found fish."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Why did wildcats come to the first farms?",
+"o": [
+"There were mice near the grain.",
+"Farmers gave them milk.",
+"It was warm there."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "How were ancient wildcats different?",
+"o": [
+"They were stronger and less social.",
+"They were very small.",
+"They were white."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Why did Egyptians love cats?",
+"o": [
+"Cats killed dangerous snakes.",
+"Cats were good swimmers.",
+"Cats could sing."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Who took Egyptian cats to the Baltic Sea?",
+"o": [
+"Vikings",
+"Romans",
+"farmers"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What are cats today, the video says?",
+"o": [
+"more or less wild animals",
+"like dogs",
+"very different animals"
+],
+"a": 0
+}
+]
+},
+{
+"id": "9.3g",
+"type": "grammar",
+"title": "9.3 Grammar: Past simple: negatives and questions",
+"rule": "<p><b>negative:</b> Ancient cats didn’t live in houses., I didn’t have a pet. — <i>didn’t + verb</i></p><p><b>yes / no questions:</b> Did farmers like cats? Yes, they did., Did you see the film? No, I didn’t. — <i>Did + person + verb …?</i></p><p><b>wh- questions:</b> Why did Egyptians love cats?, Where did the Vikings take them? — <i>question word + did + person + verb</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "Ancient wildcats ___ like people very much. (negative)",
+"a": [
+"didn’t"
+]
+},
+{
+"t": "gap",
+"q": "___ farmers keep grain in big pits?",
+"a": [
+"Did"
+]
+},
+{
+"t": "gap",
+"q": "Why did cats ___ to the farms? (come)",
+"a": [
+"come"
+]
+},
+{
+"t": "gap",
+"q": "Did you watch the video? – Yes, I ___.",
+"a": [
+"did"
+]
+},
+{
+"t": "gap",
+"q": "I didn’t ___ a cat as a child. (have)",
+"a": [
+"have"
+]
+},
+{
+"t": "gap",
+"q": "Where ___ the Vikings take the cats?",
+"a": [
+"did"
+]
+},
+{
+"t": "gap",
+"q": "Did she go to Egypt? – No, she ___.",
+"a": [
+"didn’t"
+]
+},
+{
+"t": "gap",
+"q": "What did you ___ last night? (do)",
+"a": [
+"do"
+]
+}
+]
+},
+{
+"id": "s",
+"type": "speaking",
+"title": "Speaking: photos, discussion and opinions",
+"ex": []
+},
+{
+"id": "c",
+"type": "check",
+"title": "Unit check",
+"ex": [
+{
+"t": "mc",
+"q": "Which word or phrase means: “a big hole in a mountain or under the ground”?",
+"o": [
+"fit",
+"mouse",
+"cave"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a picture made with paint”?",
+"o": [
+"painting",
+"fit",
+"highlight"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “from a long time ago”?",
+"o": [
+"holiday",
+"old",
+"farmer"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a person who studies the world in a careful way”?",
+"o": [
+"grain",
+"scientist",
+"snake"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “the best or most interesting part of something”?",
+"o": [
+"painting",
+"highlight",
+"party"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to feel sad about something and wish it was different”?",
+"o": [
+"find",
+"regret",
+"old"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “an event where people meet, eat and have fun”?",
+"o": [
+"party",
+"farmer",
+"snake"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “healthy and strong because you exercise”?",
+"o": [
+"regret",
+"fit",
+"hunt"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “living in nature, not with people”?",
+"o": [
+"mouse",
+"wild",
+"cave"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “seeds like wheat or rice”?",
+"o": [
+"wall",
+"hunt",
+"grain"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a long animal with no legs”?",
+"o": [
+"ancient",
+"snake",
+"mouse"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “very, very old”?",
+"o": [
+"ankle",
+"highlight",
+"ancient"
+],
+"a": 2
+}
+]
+}
+]
 }
 ]
 });

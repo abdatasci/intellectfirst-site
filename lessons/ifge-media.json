@@ -9841,5 +9841,138 @@
 "towards the front"
 ]
 ]
+},
+"ifge-a1-9-1": {
+"article": {
+"url": "https://news.griffith.edu.au/?p=74874",
+"slides": [
+7,
+8,
+9
+],
+"title": "World’s oldest known cave painting found in Indonesia"
+},
+"words": [
+[
+"cave",
+"a big hole in a mountain or under the ground"
+],
+[
+"wall",
+"the side of a room or a building"
+],
+[
+"painting",
+"a picture made with paint"
+],
+[
+"island",
+"land with water all around it"
+],
+[
+"old",
+"from a long time ago"
+],
+[
+"find",
+"to see something you were looking for (past: found)"
+],
+[
+"scientist",
+"a person who studies the world in a careful way"
+],
+[
+"team",
+"a group of people who work together"
+]
+]
+},
+"ifge-a1-9-2": {
+"podcast": {
+"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/251226",
+"slides": [
+7
+],
+"title": "Talking about your year",
+"series": "6 Minute English"
+},
+"words": [
+[
+"highlight",
+"the best or most interesting part of something"
+],
+[
+"proud",
+"feeling good about something you or someone did"
+],
+[
+"regret",
+"to feel sad about something and wish it was different"
+],
+[
+"holiday",
+"time when you don’t work and often travel"
+],
+[
+"party",
+"an event where people meet, eat and have fun"
+],
+[
+"choir",
+"a group of people who sing together"
+],
+[
+"fit",
+"healthy and strong because you exercise"
+],
+[
+"ankle",
+"the part between your foot and your leg"
+]
+]
+},
+"ifge-a1-9-3": {
+"video": {
+"yt": "Jsj-hDW9bS8",
+"slides": [
+7
+],
+"title": "The history of the world according to cats",
+"src": "TED-Ed · YouTube"
+},
+"words": [
+[
+"wild",
+"living in nature, not with people"
+],
+[
+"farmer",
+"a person who grows food or keeps animals"
+],
+[
+"grain",
+"seeds like wheat or rice"
+],
+[
+"mouse",
+"a small grey animal with a long tail (plural: mice)"
+],
+[
+"snake",
+"a long animal with no legs"
+],
+[
+"ship",
+"a big boat"
+],
+[
+"ancient",
+"very, very old"
+],
+[
+"hunt",
+"to catch and kill animals for food"
+]
+]
 }
 }
