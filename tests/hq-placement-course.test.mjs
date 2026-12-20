@@ -1,0 +1,15 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {canAssignPlacement, placementCourse} from '../netlify/lib/placement-course.mjs';
+const p = {role:'guest',track:'outside',level:'Not sure',study:[],paidUntil:null,placementPending:true};
+const e = {uid:'u-test',age:'adult',overall:4.5,skills:{grammar:4,vocabulary:5,reading:4,listening:4}};
+test('eligible signed-in new learner maps B2.5 to existing B2 course',()=>{assert.equal(canAssignPlacement(p,e,'u-test'),true);assert.deepEqual(placementCourse(e),{level:'B2',study:['ge:B2'],goals:'General English B2'});});
+test('all CEFR floors map to existing GE IDs, including beginner',()=>{for(let i=0;i<=6;i++){const a=placementCourse({...e,overall:i});assert.equal(a.study[0],['ge:A1','ge:A1','ge:A2','ge:B1','ge:B2','ge:C1','ge:C2'][i]);}});
+test('children use the existing placement test recommendation hierarchy',()=>{for(let i=0;i<=6;i++)assert.equal(placementCourse({...e,age:'child',overall:i}).study[0],['yl:starters','yl:movers','yl:flyers','ket','pet','pet','pet'][i]);});
+test('IELTS placement selects IELTS app, not an enrollment',()=>assert.deepEqual(placementCourse({...e,exam:'ielts'}).study,['ielts']));
+test('other or anonymous users cannot assign a result',()=>{assert.equal(canAssignPlacement(p,e,'other'),false);assert.equal(canAssignPlacement(p,{...e,uid:null},'u-test'),false);});
+test('do not overwrite a manual selection, existing assignment or linked class',()=>{for(const changes of [{study:['ge:C1']},{studentId:'x'},{placementAssigned:{id:'p-old'}},{via:'qr'},{track:'alumni'},{role:'teacher'},{role:'admin'}])assert.equal(canAssignPlacement({...p,...changes},e,'u-test'),false);});
+test('do not auto-change a known or linked existing placement record',()=>{assert.equal(canAssignPlacement(p,{...e,known:'IF Academy student'},'u-test'),false);assert.equal(canAssignPlacement(p,{...e,studentId:'x'},'u-test'),false);});
+test('a pending parent only receives an actual child result',()=>{const parent={...p,track:'parent',child:'Test child'};assert.equal(canAssignPlacement(parent,e,'u-test'),false);assert.equal(canAssignPlacement(parent,{...e,age:'child'},'u-test'),true);});
+test('reject malformed or incomplete result',()=>{for(const bad of [{overall:7},{overall:'4'},{skills:{grammar:4}},{overall:NaN}])assert.equal(canAssignPlacement(p,{...e,...bad},'u-test'),false);});
+test('return preference fields only, access and enrollment unchanged',()=>{assert.deepEqual(Object.keys(placementCourse(e)).sort(),['goals','level','study']);});

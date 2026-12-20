@@ -95,7 +95,7 @@
   async function loadUser() {
     try { USER = ID ? await ID.getUser() : null; } catch (e) { USER = null; }
     if (!USER) return;
-    try { var r = await fetch('/api/school/me', { credentials: 'same-origin' }); if (r.ok) { var d = await r.json(); PROFILE = d.profile && d.profile.role === 'student' ? d.profile : null; } } catch (e) {}
+    try { var r = await fetch('/api/school/me', { credentials: 'same-origin' }); if (r.ok) { var d = await r.json(); PROFILE = d.profile && ['student','guest'].includes(d.profile.role) ? d.profile : null; } } catch (e) {}
     $('#who').innerHTML = '<a class="btn ghost sm" href="/me/">My account</a>';
   }
 
@@ -105,6 +105,7 @@
     var saved = lsGet('pt:state');
     view.innerHTML = '<section class="hero"><div class="eyebrow">IF Academy · ' + (IELTS ? 'IELTS' : 'all ages') + '</div><h1>' + (IELTS ? 'IELTS placement test' : 'English placement test') + '</h1>' +
       (IELTS ? '<p class="lead">Find your estimated IELTS band and the right IELTS course. ' : '<p class="lead">Find your level and the right course. ') + 'The test adapts to you: questions get harder when you answer correctly and easier when you don\'t, so everyone finishes in about 35–40 minutes.</p></section>' +
+      (!USER ? '<div class="banner2"><span><b>Want your course selected automatically?</b> <a href="/me/#/register">Create a free account</a> or <a href="/me/#/login">sign in</a> before taking the test. You can still take it without an account.</span></div>' : '') +
       '<div class="ptsections">' + [
         ['Grammar & vocabulary', '24 questions that adapt to your level', '10 min'],
         ['Reading', '2 short texts', '7 min'],
@@ -460,13 +461,30 @@
     };
     $('#again').onclick = function () { if (confirm('Start a new test? This result stays saved.')) { lsSet('pt:state', null); T = null; vStart(); } };
   }
+  // Assignment is a self-study preference and is only accepted by the authenticated
+  // school API after it verifies the saved result belongs to this account.
+  async function assignCourse(id) {
+    var sv = $('#sv');
+    if (!USER || !PROFILE || !id) { if (sv && !USER) sv.textContent += ' For automatic course selection, take the test while signed in. Ask IF Academy to review this anonymous result if you already completed it.'; return; }
+    try {
+      var r = await fetch('/api/school/placement/assign', { method:'POST', credentials:'same-origin', headers:{'Content-Type':'application/json'}, body:JSON.stringify({id:id}) });
+      var d = await r.json().catch(function(){return {};});
+      if (r.ok && d.assigned) {
+        sv.textContent = 'Your first app course: ' + d.goals + '. ';
+        var a = document.createElement('a'); a.href='/me/'; a.textContent='Open my learning plan'; sv.appendChild(a);
+      } else if (r.ok) {
+        sv.textContent = 'Result saved. Your existing learning plan is unchanged. ';
+        var a = document.createElement('a'); a.href='/me/'; a.textContent='My courses'; sv.appendChild(a);
+      } else sv.textContent = 'Result saved. Automatic course selection could not be completed. Reopen this result while signed in to retry.';
+    } catch (e) { sv.textContent = 'Result saved. Reopen this result while signed in to retry course selection.'; }
+  }
   async function saveResult() {
-    if (T.savedId) { $('#sv').textContent = 'Result sent to IF Academy.'; return; }
+    if (T.savedId) { $('#sv').textContent = 'Result sent to IF Academy.'; await assignCourse(T.savedId); return; }
     try {
       var r = await fetch('/api/placement/save', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ result: T.result, contact: { name: T.name, phone: T.phone, age: T.age } }) });
       var d = await r.json().catch(function () { return {}; });
-      if (r.ok) { T.savedId = d.id; save(); push(true); $('#sv').textContent = d.linked ? 'Saved to your IF Academy record.' : 'Result sent to IF Academy.'; }
+      if (r.ok) { T.savedId = d.id; save(); push(true); $('#sv').textContent = d.linked ? 'Saved to your IF Academy record.' : 'Result sent to IF Academy.'; await assignCourse(T.savedId); }
       else $('#sv').textContent = 'Could not send the result. Show this page to your teacher.';
     } catch (e) { $('#sv').textContent = 'Could not send the result. Show this page to your teacher.'; }
   }

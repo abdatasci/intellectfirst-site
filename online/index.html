@@ -9,13 +9,13 @@
 <link rel="icon" href="/brand/favicon-64.png">
 <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Source+Sans+3:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>
 :root{
   --navy:#0B1930;--navy-deep:#0B1930;--navy-2:#203650;
   --oak:#C8A55B;--oak-deep:#A47C58;--oak-light:#E9D7AE;--oak-wash:#F5F4F0;
   --paper:#FFFFFF;--paper-dim:#F5F4F0;--ink:#0B1930;--ink-soft:#3A4D66;--line:rgba(11,25,48,.13);
-  --display:'Source Serif 4',Cambria,Georgia,serif;--sans:'Source Sans 3',Calibri,system-ui,sans-serif;--serif:'Source Serif 4',Cambria,Georgia,serif;
+  --display:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;--sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;--serif:var(--display);   /* one clean sans family (director, 20 Dec 2026) */
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -23,8 +23,8 @@ body{margin:0;font-family:var(--sans);font-size:16.5px;line-height:1.6;color:var
 a{color:inherit}
 img{max-width:100%;display:block}
 .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
-h1,h2,h3{font-family:var(--display);font-weight:400;letter-spacing:-.025em;line-height:1.08;margin:0}
-.serif{font-family:var(--serif);font-weight:400;font-style:italic;letter-spacing:-.01em}
+h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:-.03em;line-height:1.08;margin:0}
+.serif{font-family:var(--serif);font-weight:600;font-style:normal;letter-spacing:-.03em}
 .eyebrow{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--oak-deep)}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 24px;border-radius:2px;font-weight:700;font-size:15px;text-decoration:none;border:1.5px solid transparent;transition:transform .15s,box-shadow .15s,background .15s}
 .btn:hover{transform:translateY(-1px)}
@@ -74,8 +74,16 @@ nav.links a:hover{color:#fff}
 .room .grid{display:grid;grid-template-columns:1fr 150px;gap:10px;align-items:start}
 .room .slide{border-radius:10px;overflow:hidden;position:relative;aspect-ratio:16/9;background:#1a2540}
 .room .slide img{width:100%;height:100%;object-fit:cover}.room .slide img.step{position:absolute;left:3.889%;top:25.679%;width:92.431%;height:auto;object-fit:fill}
-.room .ptr{position:absolute;left:58%;top:56%;width:14px;height:14px;border-radius:50%;background:#ff5b5b;box-shadow:0 0 0 6px rgba(255,91,91,.25)}
-.room .ink{position:absolute;left:20%;top:63%;width:28%;height:3px;background:#ffcf4d;border-radius:3px;transform:rotate(-2deg)}
+.room .slide.mock{background:linear-gradient(135deg,#13294B,#0B1930);color:#fff}
+.room .ms{position:absolute;inset:0;padding:5% 6%;display:flex;flex-direction:column;gap:2.2%;font-size:clamp(9px,1.05vw,15px)}
+.room .ms small{color:#C9A227;letter-spacing:.12em;text-transform:uppercase;font-size:.72em;font-weight:600}
+.room .ms b{font-family:var(--display);font-weight:400;font-size:2.1em;line-height:1.1}
+.room .ms p{margin:0;color:rgba(255,255,255,.85)}
+.room .ms ol{list-style:none;margin:2% 0 0;padding:0;display:flex;gap:4%}
+.room .ms li{padding:.45em .9em;border:1px solid rgba(255,255,255,.22);border-radius:8px}
+.room .ms li.pick{border-color:#C9A227;background:rgba(201,162,39,.16)}
+.room .ptr{position:absolute;left:52%;top:79%;width:14px;height:14px;border-radius:50%;background:#ff5b5b;box-shadow:0 0 0 6px rgba(255,91,91,.25)}
+.room .ink{position:absolute;left:31%;top:89%;width:17%;height:3px;background:#ffcf4d;border-radius:3px;transform:rotate(-2deg)}
 .room .side{display:flex;flex-direction:column;gap:8px}
 .tile{border-radius:10px;aspect-ratio:4/3;position:relative;overflow:hidden;background:linear-gradient(135deg,#24395f,#152340)}
 .tile img{width:100%;height:100%;object-fit:cover;object-position:top}
@@ -186,15 +194,15 @@ footer a{text-decoration:none}
         <a class="btn btn-line" href="/a/placement-test/" data-i="cta_test">Take the free level test</a>
       </div>
       <div class="stats">
-        <div><b>90+</b><span data-i="stat1">students taught</span></div>
+        <div><b>A0–C2</b><span data-i="stat1">every level, kids to adults</span></div>
         <div><b>90+</b><span data-i="stat2">learning now</span></div>
         <div><b data-i="stat3n">2025</b><span data-i="stat3">teaching since</span></div>
       </div>
     </div>
     <div class="room" aria-label="IF Online Classroom live lesson">
-      <div class="bar"><span class="dot"></span><span data-i="room_title">B2 · Questions and answers · slide 20 of 43</span><span class="live">LIVE</span></div>
+      <div class="bar"><span class="dot"></span><span data-i="room_title">B2 · Polite requests · slide 20 of 43</span><span class="live">LIVE</span></div>
       <div class="grid">
-        <div class="slide"><img src="/lessons/ef-b2-1a/20.webp" alt="" loading="eager"><img class="step" src="/lessons/ef-b2-1a/20-1.webp" alt="" loading="eager"><span class="ink"></span><span class="ptr"></span></div>
+        <div class="slide mock" aria-hidden="true"><div class="ms"><small>IF General English · B2</small><b>Polite requests</b><p>Could you speak a little ____, please? We're in the library.</p><ol><li>a) louder</li><li class="pick">b) softer</li><li>c) faster</li></ol></div><span class="ink"></span><span class="ptr"></span></div>
         <div class="side">
           <div class="tile"><img src="/media/team/abdoulie.webp" alt=""><i>Abdoulie</i></div>
           <div class="tile you">K<i data-i="room_you">Student</i></div>
@@ -312,8 +320,8 @@ footer a{text-decoration:none}
   var RU={brand_sub:'Онлайн-школа IF Academy',nav_lesson:'Онлайн-урок',nav_how:'Как это работает',nav_prices:'Форматы',nav_teacher:'Преподаватель',signin:'Войти',
   hero_eyebrow:'IF Academy · Онлайн-школа',hero_h1a:'Живые уроки английского',hero_h1b:'с местными преподавателями и носителями языка,',hero_h1c:'где бы вы ни были.',
   hero_lead:'Те же преподаватели, учебники и забота, что в нашей школе в Костанае, — на одном экране: видео, слайды урока, общая ручка и чат. Индивидуально или в маленькой группе.',
-  cta_apply:'Начать учиться онлайн',p_apply:'Все онлайн-тарифы и выбор преподавателя →',teachwith:'Преподавать в IF',speaklink:'Разговорные сессии',cta_trial:'Записаться на бесплатный пробный урок',cta_test:'Пройти бесплатный тест на уровень',stat1:'учеников обучено',stat2:'учатся сейчас',stat3n:'2025',stat3:'преподаём с',
-  room_title:'B2 · Questions and answers · слайд 20 из 43',room_you:'Ученик',chat1:'b) softer?',chat2:'Yes! Why?',
+  cta_apply:'Начать учиться онлайн',p_apply:'Все онлайн-тарифы и выбор преподавателя →',teachwith:'Преподавать в IF',speaklink:'Разговорные сессии',cta_trial:'Записаться на бесплатный пробный урок',cta_test:'Пройти бесплатный тест на уровень',stat1:'все уровни, от детей до взрослых',stat2:'учатся сейчас',stat3n:'2025',stat3:'преподаём с',
+  room_title:'B2 · Вежливые просьбы · слайд 20 из 43',room_you:'Ученик',chat1:'b) softer?',chat2:'Yes! Why?',
   l_eyebrow:'Как проходит онлайн-урок',l_h2:'Настоящий класс, а не просто видеозвонок.',
   f1t:'Слайды преподавателя — вживую',f1:'Вы видите каждый слайд, который показывает преподаватель, — без демонстрации экрана и размытия, с указкой и ручкой в реальном времени.',
   f2t:'Видео и чат рядом с уроком',f2:'Лица справа, урок слева, чат для новых слов. Работает в браузере и прямо в Telegram.',

@@ -3,7 +3,7 @@
   if (window.__ifNav) return; window.__ifNav = true;
   var embedded = false; try { embedded = window.top !== window.self; } catch (e) { embedded = true; }
   var path = location.pathname.replace(/index\.html$/, '');
-  var isHome = path === '/' || path === '';
+  var isHome = path === '' || /^\/(ru|kk|learn)?\/?$/.test(path);   // the homepage and its /ru, /kk and /learn views have their own bottom bar
   var lang = 'en'; try { lang = localStorage.getItem('if_lang') || 'en'; } catch (e) {}
   var T = { en: ['Back', 'Home'], ru: ['Назад', 'Главная'], kk: ['Артқа', 'Басты бет'] }[lang] || ['Back', 'Home'];
 
