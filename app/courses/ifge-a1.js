@@ -4110,6 +4110,826 @@ IFX.course({
 ]
 }
 ]
+},
+{
+"id": "u6",
+"title": "Free time",
+"topic": "Lessons 6.1–6.3",
+"talk": [
+"Photo talk · Imagine a photo of an older man and woman playing a video game on a sofa. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a boy reading a big book at a red table in a library. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · What can we do on a family evening? Talk about: play a video game, watch a film, play a board game, cook together, go for a walk, read books.",
+"Is it good to have an unusual hobby?",
+"Do you prefer hobbies at home or outside?",
+"Photo talk · Imagine a photo of a runner on a quiet road in the mountains in the evening. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a grandfather teaching a boy to play the guitar on a sofa. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · Which hobby club is best for our class? Talk about: a choir, a running club, a cooking club, a guitar club, a chess club, yoga.",
+"Discuss and decide · What can we do on our music day? Talk about: a piano lesson for everyone, a class choir, a guitar club, a concert by teachers, a drum circle, a song in English.",
+"Photo talk · Imagine a photo of a little girl playing the piano; there is music on the piano. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a musician playing a cello with small lights behind. Describe it for one minute: who, where, what is happening, how they feel.",
+"Should all children learn an instrument?",
+"What instrument do you want to play?"
+],
+"lessons": [
+{
+"id": "6.1v",
+"type": "vocab",
+"title": "6.1 Key words",
+"words": [
+{
+"w": "free time",
+"p": "noun",
+"d": "time when you don’t work or study",
+"e": "What do you do in your free time?",
+"ru": "свободное время"
+},
+{
+"w": "video game",
+"p": "noun",
+"d": "a game on a computer, phone or TV",
+"e": "My brother plays video games after school.",
+"ru": "видеоигра"
+},
+{
+"w": "screen",
+"p": "noun",
+"d": "the flat part of a TV, computer or phone",
+"e": "Don’t look at a screen before bed.",
+"ru": "экран"
+},
+{
+"w": "watch",
+"p": "verb",
+"d": "to look at something for some time",
+"e": "We watch films on Friday.",
+"ru": "смотреть"
+},
+{
+"w": "social media",
+"p": "noun",
+"d": "apps and websites where people share photos and messages",
+"e": "She’s on social media all day!",
+"ru": "соцсети"
+},
+{
+"w": "test",
+"p": "noun",
+"d": "questions to check what you know or can do",
+"e": "We have a maths test today.",
+"ru": "тест"
+},
+{
+"w": "result",
+"p": "noun",
+"d": "what you find at the end",
+"e": "The results of the test are good.",
+"ru": "результат"
+},
+{
+"w": "clever",
+"p": "adjective",
+"d": "quick at learning and thinking",
+"e": "He’s very clever. He knows everything!",
+"ru": "умный"
+}
+]
+},
+{
+"id": "6.1r",
+"type": "reading",
+"title": "6.1 Reading: Video games and the brain",
+"text": "Many parents think video games are bad for children. Scientists from Karolinska Institutet in Sweden wanted to find out.\n\nThey studied more than 9,000 boys and girls in the USA. The children were nine or ten years old. They did tests, and they answered questions about their free time.\n\nOn a normal day, the children watched TV and videos for 2.5 hours. They used social media for half an hour and played video games for one hour.\n\nTwo years later, more than 5,000 of the children did the tests again. Children who played a lot of games got about 2.5 IQ points more than the others. TV and social media didn’t help, but they weren’t bad.\n\nBut the scientists didn’t look at sleep, sport or school work. So, games aren’t magic. Don’t forget to go outside!\n\nWritten by IF Academy from “Video games can help boost children’s intelligence”, Karolinska Institutet (12 May 2022), about a study in Scientific Reports.",
+"ex": [
+{
+"t": "tf",
+"q": "The children in the study are from Sweden.",
+"a": false,
+"why": "False: from the USA; the scientists are in Sweden"
+},
+{
+"t": "tf",
+"q": "The children watched TV and videos for about 2.5 hours a day.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "Children who played a lot of games got a little cleverer.",
+"a": true,
+"why": "True: about 2.5 IQ points"
+},
+{
+"t": "tf",
+"q": "Social media made the children cleverer too.",
+"a": false,
+"why": "False: no good or bad effect"
+},
+{
+"t": "mc",
+"q": "Where is Karolinska Institutet?",
+"o": [
+"in Sweden",
+"in the USA",
+"in Norway",
+"in the UK"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "How old were the children?",
+"o": [
+"five or six",
+"seven or eight",
+"nine or ten",
+"fifteen"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "How much time did they play video games on a normal day?",
+"o": [
+"half an hour",
+"one hour",
+"2.5 hours",
+"5 hours"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "When did the children do the tests again?",
+"o": [
+"a week later",
+"a year later",
+"two years later",
+"ten years later"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What didn’t the scientists study?",
+"o": [
+"sleep and sport",
+"video games",
+"TV",
+"social media"
+],
+"a": 0
+}
+]
+},
+{
+"id": "6.1g",
+"type": "grammar",
+"title": "6.1 Grammar: Question words",
+"rule": "<p><b>what · where · when · who:</b> What games do you play?, Where do you play? When do you play? — <i>question word + do / does + you / he + verb</i></p><p><b>how many + plural:</b> How many hours do you sleep?, How many children were in the study? — <i>how many + plural noun</i></p><p><b>how much + uncountable:</b> How much time do you spend on your phone?, How much free time have you got? — <i>how much + time / money…</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "___ do you live? – In a flat in the city.",
+"a": [
+"Where"
+]
+},
+{
+"t": "gap",
+"q": "___ games do you like? – Racing games.",
+"a": [
+"What"
+]
+},
+{
+"t": "gap",
+"q": "How ___ brothers have you got? – Two.",
+"a": [
+"many"
+]
+},
+{
+"t": "gap",
+"q": "How ___ time do you spend online? – Too much!",
+"a": [
+"much"
+]
+},
+{
+"t": "gap",
+"q": "___ is your favourite actor? – Emma Stone.",
+"a": [
+"Who"
+]
+},
+{
+"t": "gap",
+"q": "___ do you play football? – On Saturday.",
+"a": [
+"When"
+]
+},
+{
+"t": "gap",
+"q": "What time ___ your sister go to bed?",
+"a": [
+"does"
+]
+},
+{
+"t": "gap",
+"q": "How many hours ___ you sleep?",
+"a": [
+"do"
+]
+}
+]
+},
+{
+"id": "6.2v",
+"type": "vocab",
+"title": "6.2 Key words",
+"words": [
+{
+"w": "hobby",
+"p": "noun",
+"d": "something you like doing in your free time",
+"e": "My hobby is photography.",
+"ru": "хобби"
+},
+{
+"w": "choir",
+"p": "noun",
+"d": "a group of people who sing together",
+"e": "She sings in a choir.",
+"ru": "хор"
+},
+{
+"w": "weekly",
+"p": "adverb / adjective",
+"d": "every week",
+"e": "We have a weekly meeting.",
+"ru": "еженедельно"
+},
+{
+"w": "monthly",
+"p": "adverb / adjective",
+"d": "every month",
+"e": "I pay the rent monthly.",
+"ru": "ежемесячно"
+},
+{
+"w": "regularly",
+"p": "adverb",
+"d": "often, as part of a routine",
+"e": "He goes to the gym regularly.",
+"ru": "регулярно"
+},
+{
+"w": "guitar",
+"p": "noun",
+"d": "an instrument with six strings",
+"e": "Can you play the guitar?",
+"ru": "гитара"
+},
+{
+"w": "concert",
+"p": "noun",
+"d": "a show where people play music",
+"e": "The concert starts at eight.",
+"ru": "концерт"
+},
+{
+"w": "relaxing",
+"p": "adjective",
+"d": "making you calm and not worried",
+"e": "A hot bath is very relaxing.",
+"ru": "расслабляющий"
+}
+]
+},
+{
+"id": "6.2l",
+"type": "podcast",
+"title": "6.2 Podcast: Talking about hobbies",
+"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/241122",
+"series": "6 Minute English",
+"intro": "BBC Learning English · Real Easy English · Nov 2024 · 6 min. Listen once for the main idea, then again for the questions.",
+"ex": [
+{
+"t": "tf",
+"q": "Georgie’s choir has got a Christmas concert.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "Neil can read music very well.",
+"a": false,
+"why": "False: he can’t read music"
+},
+{
+"t": "tf",
+"q": "Neil thinks running two or three times a week is easy to keep going.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "Neil says making sauerkraut is very fast.",
+"a": false,
+"why": "False: it takes a while; it is relaxing"
+},
+{
+"t": "mc",
+"q": "What is Neil’s unusual hobby?",
+"o": [
+"making sauerkraut (cabbage)",
+"collecting stamps",
+"building boats"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Who are the presenters?",
+"o": [
+"Neil and Georgie",
+"Neil and Beth",
+"Phil and Becca"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "When does Georgie go to choir practice?",
+"o": [
+"every Monday",
+"every Friday",
+"once a month"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "How often does Georgie run?",
+"o": [
+"about once a month",
+"every day",
+"three times a week"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What instrument does Neil play?",
+"o": [
+"the guitar",
+"the violin",
+"the drums"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What instrument does Neil want to learn?",
+"o": [
+"the piano",
+"the guitar",
+"the trumpet"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What does Georgie usually do for lunch?",
+"o": [
+"She brings it from home.",
+"She buys it.",
+"She skips it."
+],
+"a": 0
+}
+]
+},
+{
+"id": "6.2g",
+"type": "grammar",
+"title": "6.2 Grammar: How often?",
+"rule": "<p><b>always → never:</b> always (100%) · usually · often · sometimes · never (0%) — <i>from 100% to 0%</i></p><p><b>before the verb, after be:</b> I usually bring my lunch., She is never late. — <i>adverb + verb · be + adverb</i></p><p><b>once a week …:</b> once a month, twice a week, three times a week, every Monday, every day — <i>at the end of the sentence</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "Georgie goes to choir ___ Monday.",
+"a": [
+"every"
+]
+},
+{
+"t": "gap",
+"q": "She runs ___ a month. (1 time)",
+"a": [
+"once"
+]
+},
+{
+"t": "gap",
+"q": "I play tennis ___ a week. (2 times)",
+"a": [
+"twice"
+]
+},
+{
+"t": "gap",
+"q": "I ___ eat meat. I’m vegetarian. (0%)",
+"a": [
+"never"
+]
+},
+{
+"t": "gap",
+"q": "We ___ watch a film on Friday. (almost always)",
+"a": [
+"usually"
+]
+},
+{
+"t": "gap",
+"q": "He is ___ happy. He smiles all the time! (100%)",
+"a": [
+"always"
+]
+},
+{
+"t": "gap",
+"q": "___ often do you go swimming? – Twice a month.",
+"a": [
+"How"
+]
+},
+{
+"t": "gap",
+"q": "I ___ go to concerts. Maybe two or three times a year.",
+"a": [
+"sometimes"
+]
+}
+]
+},
+{
+"id": "6.3v",
+"type": "vocab",
+"title": "6.3 Key words",
+"words": [
+{
+"w": "music",
+"p": "noun",
+"d": "sounds people make with voices or instruments",
+"e": "I listen to music on the bus.",
+"ru": "музыка"
+},
+{
+"w": "instrument",
+"p": "noun",
+"d": "a thing you play music on, like a piano",
+"e": "The piano is a big instrument.",
+"ru": "инструмент"
+},
+{
+"w": "piano",
+"p": "noun",
+"d": "a big instrument with black and white keys",
+"e": "She plays the piano every evening.",
+"ru": "фортепиано"
+},
+{
+"w": "listen",
+"p": "verb",
+"d": "to hear something and pay attention",
+"e": "Listen to the teacher, please.",
+"ru": "слушать"
+},
+{
+"w": "practise",
+"p": "verb",
+"d": "to do something again and again to get better",
+"e": "I practise the guitar for 20 minutes a day.",
+"ru": "тренироваться, упражняться"
+},
+{
+"w": "brain",
+"p": "noun",
+"d": "the part in your head that thinks",
+"e": "Music is good for your brain.",
+"ru": "мозг"
+},
+{
+"w": "hand",
+"p": "noun",
+"d": "the part at the end of your arm, with five fingers",
+"e": "Pianists use both hands.",
+"ru": "рука, кисть"
+},
+{
+"w": "remember",
+"p": "verb",
+"d": "to keep something in your head",
+"e": "I can’t remember his name.",
+"ru": "помнить, запоминать"
+}
+]
+},
+{
+"id": "6.3w",
+"type": "video",
+"title": "6.3 Video: How playing an instrument benefits your brain",
+"yt": "R0JKCYZ8hng",
+"intro": "TED-Ed · Anita Collins · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ex": [
+{
+"t": "tf",
+"q": "Playing music is like a full-body workout for the brain.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "Listening to music doesn’t use the brain.",
+"a": false,
+"why": "False: many parts of the brain work"
+},
+{
+"t": "tf",
+"q": "Playing music uses both sides of the brain.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "Musicians usually have a bad memory.",
+"a": false,
+"why": "False: musicians often have a better memory"
+},
+{
+"t": "mc",
+"q": "What goes off in musicians’ brains, the video says?",
+"o": [
+"fireworks",
+"lights in a car",
+"an alarm"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "How do scientists see the brain at work?",
+"o": [
+"with scanners",
+"with a camera on the head",
+"with a test on paper"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which three parts of the brain work most when we play?",
+"o": [
+"seeing, hearing and moving",
+"eating, sleeping and running",
+"smelling, tasting and touching"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What does the left side of the brain do, the video says?",
+"o": [
+"language and maths",
+"creative ideas",
+"nothing"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What is the corpus callosum?",
+"o": [
+"a bridge between the two sides of the brain",
+"an instrument",
+"a type of music"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What can musicians do quickly?",
+"o": [
+"make and find memories",
+"run",
+"sleep"
+],
+"a": 0
+}
+]
+},
+{
+"id": "6.3g",
+"type": "grammar",
+"title": "6.3 Grammar: can / can’t",
+"rule": "<p><b>positive:</b> I can play the piano., She can sing very well. — <i>can + verb (no to, no s)</i></p><p><b>negative:</b> Neil can’t read music., I can’t swim. — <i>can’t (cannot) + verb</i></p><p><b>questions:</b> Can you play an instrument? Yes, I can. / No, I can’t., What can you play? — <i>Can + you + verb…?</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "I ___ play the guitar. I’ve got lessons every week.",
+"a": [
+"can"
+]
+},
+{
+"t": "gap",
+"q": "My brother ___ sing. He’s terrible! (negative)",
+"a": [
+"can’t"
+]
+},
+{
+"t": "gap",
+"q": "___ you play the drums?",
+"a": [
+"Can"
+]
+},
+{
+"t": "gap",
+"q": "Can your sister swim? – Yes, she ___.",
+"a": [
+"can"
+]
+},
+{
+"t": "gap",
+"q": "Can he read music? – No, he ___.",
+"a": [
+"can’t"
+]
+},
+{
+"t": "gap",
+"q": "She can ___ the piano with both hands.",
+"a": [
+"play"
+]
+},
+{
+"t": "gap",
+"q": "What instruments ___ you play?",
+"a": [
+"can"
+]
+},
+{
+"t": "gap",
+"q": "Musicians can remember things ___. (fast)",
+"a": [
+"quickly"
+]
+}
+]
+},
+{
+"id": "s",
+"type": "speaking",
+"title": "Speaking: photos, discussion and opinions",
+"ex": []
+},
+{
+"id": "c",
+"type": "check",
+"title": "Unit check",
+"ex": [
+{
+"t": "mc",
+"q": "Which word or phrase means: “time when you don’t work or study”?",
+"o": [
+"free time",
+"instrument",
+"weekly"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “the flat part of a TV, computer or phone”?",
+"o": [
+"free time",
+"screen",
+"remember"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “apps and websites where people share photos and messages”?",
+"o": [
+"watch",
+"choir",
+"social media"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “what you find at the end”?",
+"o": [
+"result",
+"listen",
+"video game"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “something you like doing in your free time”?",
+"o": [
+"hobby",
+"regularly",
+"social media"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “every week”?",
+"o": [
+"clever",
+"social media",
+"weekly"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “often, as part of a routine”?",
+"o": [
+"regularly",
+"instrument",
+"weekly"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a show where people play music”?",
+"o": [
+"concert",
+"remember",
+"choir"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “sounds people make with voices or instruments”?",
+"o": [
+"practise",
+"music",
+"guitar"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a big instrument with black and white keys”?",
+"o": [
+"piano",
+"guitar",
+"listen"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to do something again and again to get better”?",
+"o": [
+"concert",
+"practise",
+"watch"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “the part at the end of your arm, with five fingers”?",
+"o": [
+"concert",
+"regularly",
+"hand"
+],
+"a": 2
+}
+]
+}
+]
 }
 ]
 });

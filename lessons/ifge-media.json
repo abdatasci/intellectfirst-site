@@ -9442,5 +9442,138 @@
 "the part of your face you smell with"
 ]
 ]
+},
+"ifge-a1-6-1": {
+"article": {
+"url": "https://news.ki.se/video-games-can-help-boost-childrens-intelligence",
+"slides": [
+7,
+8,
+9
+],
+"title": "Video games can help boost children’s intelligence"
+},
+"words": [
+[
+"free time",
+"time when you don’t work or study"
+],
+[
+"video game",
+"a game on a computer, phone or TV"
+],
+[
+"screen",
+"the flat part of a TV, computer or phone"
+],
+[
+"watch",
+"to look at something for some time"
+],
+[
+"social media",
+"apps and websites where people share photos and messages"
+],
+[
+"test",
+"questions to check what you know or can do"
+],
+[
+"result",
+"what you find at the end"
+],
+[
+"clever",
+"quick at learning and thinking"
+]
+]
+},
+"ifge-a1-6-2": {
+"podcast": {
+"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/241122",
+"slides": [
+7
+],
+"title": "Talking about hobbies",
+"series": "6 Minute English"
+},
+"words": [
+[
+"hobby",
+"something you like doing in your free time"
+],
+[
+"choir",
+"a group of people who sing together"
+],
+[
+"weekly",
+"every week"
+],
+[
+"monthly",
+"every month"
+],
+[
+"regularly",
+"often, as part of a routine"
+],
+[
+"guitar",
+"an instrument with six strings"
+],
+[
+"concert",
+"a show where people play music"
+],
+[
+"relaxing",
+"making you calm and not worried"
+]
+]
+},
+"ifge-a1-6-3": {
+"video": {
+"yt": "R0JKCYZ8hng",
+"slides": [
+7
+],
+"title": "How playing an instrument benefits your brain",
+"src": "TED-Ed · YouTube"
+},
+"words": [
+[
+"music",
+"sounds people make with voices or instruments"
+],
+[
+"instrument",
+"a thing you play music on, like a piano"
+],
+[
+"piano",
+"a big instrument with black and white keys"
+],
+[
+"listen",
+"to hear something and pay attention"
+],
+[
+"practise",
+"to do something again and again to get better"
+],
+[
+"brain",
+"the part in your head that thinks"
+],
+[
+"hand",
+"the part at the end of your arm, with five fingers"
+],
+[
+"remember",
+"to keep something in your head"
+]
+]
 }
 }
