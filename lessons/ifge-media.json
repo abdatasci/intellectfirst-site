@@ -1,28 +1,14 @@
 {
 "_note": "IF General English C1: media played inside the app (YouTube via youtube-nocookie, BBC 6 Minute English MP3 from downloads.bbc.co.uk) and the key words for the opening flashcards. Built from the lesson decks, 13 Dec 2026.",
 "ifge-c1-1-1": {
-"video": {
-"yt": "FWTNMzK9vG4",
-"slides": [
-9,
-10
-],
-"title": "Why you procrastinate even when it feels bad"
-},
 "article": {
 "url": "https://www.theguardian.com/science/2022/aug/04/procrastination-expert-guide-book-advice-fuschia-sirois",
 "slides": [
-17
+7,
+8,
+9
 ],
 "title": "‘There is hope’: expert writes guide to tackling procrastination"
-},
-"podcast": {
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2023/ep-230216",
-"slides": [
-21
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/200216_6_minute_english_why_do_we_procrastinate_download.mp3",
-"title": "Why do we procrastinate?"
 },
 "words": [
 [
@@ -46,59 +32,60 @@
 "being kind to yourself when you fail"
 ],
 [
-"to perpetuate",
+"perpetuate",
 "to make a bad situation continue"
+],
+[
+"chronic",
+"continuing for a long time or happening again and again"
+],
+[
+"voluntarily",
+"because you choose to, not because you must"
 ]
 ]
 },
 "ifge-c1-1-2": {
-"video": {
-"yt": "CqgmozFr_GM",
-"slides": [
-9,
-10
-],
-"title": "How to stay calm under pressure"
-},
-"article": {
-"url": "https://www.theguardian.com/sport/2020/nov/05/under-pressure-why-athletes-choke",
-"slides": [
-17
-],
-"title": "Under pressure: why athletes choke"
-},
 "podcast": {
 "page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260423",
 "slides": [
-21
+7
 ],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/260423_6_minute_english_why_are_we_all_so_stressed_download.mp3",
-"title": "Why are we all so stressed?"
+"title": "Why are we all so stressed?",
+"series": "6 Minute English"
 },
 "words": [
 [
-"to choke",
-"to fail at the key moment because of nerves"
+"overwhelm",
+"an emotional state in which you feel you cannot cope"
 ],
 [
-"at stake",
-"that can be won or lost"
+"chronic",
+"continuing for a long time"
 ],
 [
-"preoccupied",
-"thinking about one thing so much that you notice little else"
+"burnout",
+"exhaustion caused by working too hard for too long"
 ],
 [
-"to overanalyse",
-"to think about something in too much detail"
+"nerves",
+"feelings of worry before something important"
 ],
 [
-"self-conscious",
-"nervous about what other people think of you"
+"sharpen the mind",
+"to make you think more clearly"
 ],
 [
-"consistent",
-"performing in the same way every time"
+"one-size-fits-all",
+"designed to suit everyone, whether it does or not"
+],
+[
+"to-do list",
+"a list of tasks you need to do"
+],
+[
+"cope",
+"to deal successfully with something difficult"
 ]
 ]
 },
@@ -106,25 +93,10 @@
 "video": {
 "yt": "MMmOLN5zBLY",
 "slides": [
-9,
-10
+7
 ],
-"title": "The benefits of a bilingual brain"
-},
-"article": {
-"url": "https://www.theguardian.com/technology/2011/jun/12/ellen-bialystok-bilingual-brains-more-healthy",
-"slides": [
-16
-],
-"title": "Ellen Bialystok: Bilingual brains are more healthy"
-},
-"podcast": {
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/250410",
-"slides": [
-20
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/250410_6_minute_english_learning_multiple_languages_download.mp3",
-"title": "Learning multiple languages"
+"title": "The benefits of a bilingual brain",
+"src": "TED-Ed · YouTube"
 },
 "words": [
 [
@@ -132,7 +104,7 @@
 "your level of skill in a language"
 ],
 [
-"to acquire",
+"acquire",
 "to learn or gain something gradually"
 ],
 [
@@ -148,97 +120,120 @@
 "the beginning of an illness"
 ],
 [
-"to filter out",
+"filter out",
 "to remove what you do not need"
+],
+[
+"flawed",
+"having a mistake that makes it less useful"
+],
+[
+"dementia",
+"a serious illness that affects memory and thinking"
 ]
 ]
 },
 "ifge-c1-2-1": {
-"video": {
-"yt": "hz6GULbowAk",
-"slides": [
-9,
-10
-],
-"title": "Why people fall for misinformation"
-},
 "article": {
 "url": "https://www.theguardian.com/wellness/2025/jan/08/health-misinformation-online-tips",
 "slides": [
-17
+7,
+8,
+9
 ],
 "title": "Are you falling for wellness misinformation online? Here’s how to tell"
 },
-"podcast": {
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2022/ep-220630",
-"slides": [
-21
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/220602_6min_english_science_download.mp3",
-"title": "Restoring trust in science"
-},
 "words": [
+[
+"credible",
+"able to be believed or trusted"
+],
+[
+"anecdotal",
+"based on personal stories, not careful research"
+],
 [
 "misconception",
 "a belief that many people hold but that is wrong"
-],
-[
-"disinformation",
-"false facts spread on purpose to mislead people"
-],
-[
-"distortion",
-"a change that makes something no longer true to the original"
-],
-[
-"threshold",
-"the level at which you start to notice or feel something"
-],
-[
-"nuanced",
-"showing small but important differences; not black and white"
 ],
 [
 "purported",
 "said to be true, although this has not been proved"
 ],
 [
-"culprit",
-"the person or thing responsible for a problem"
-],
-[
 "scepticism",
 "an attitude of doubting that something is true"
+],
+[
+"oversimplify",
+"to make something seem simpler than it really is"
+],
+[
+"unregulated",
+"not controlled by official rules"
+],
+[
+"debunk",
+"to show that a popular belief is false"
 ]
 ]
 },
 "ifge-c1-2-2": {
-"video": {
-"yt": "E91bGT9BjYk",
-"slides": [
-9,
-10
-],
-"title": "How to spot a misleading graph"
-},
-"article": {
-"url": "https://www.theguardian.com/news/datablog/2013/jul/24/why-you-should-never-trust-a-data-visualisation",
-"slides": [
-17
-],
-"title": "Why you should never trust a data visualisation"
-},
 "podcast": {
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2022/ep-221215",
+"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2022/ep-220630",
 "slides": [
-21
+7
 ],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/221215_6_minute_english_opinion_polls_DOWNLOAD.mp3",
-"title": "Are opinion polls accurate?"
+"title": "Restoring trust in science",
+"series": "6 Minute English"
 },
 "words": [
 [
-"to distort",
+"cosmology",
+"the study of how the universe began and what it is like"
+],
+[
+"peer review",
+"the checking of a scientist’s work by other experts"
+],
+[
+"double-check",
+"to examine something again to make sure it is correct"
+],
+[
+"duplicate",
+"to repeat something exactly"
+],
+[
+"cross the t’s and dot the i’s",
+"to pay close attention to every detail"
+],
+[
+"regurgitate",
+"to repeat information without really understanding it"
+],
+[
+"objective truth",
+"a fact that is not affected by opinion, bias or emotion"
+],
+[
+"bias",
+"a tendency to favour one side unfairly"
+]
+]
+},
+"ifge-c1-2-3": {
+"video": {
+"yt": "E91bGT9BjYk",
+"slides": [
+7
+],
+"title": "How to spot a misleading graph",
+"src": "TED-Ed · YouTube"
+},
+"words": [
+[
+"distort",
 "to change something so that it gives a false picture"
 ],
 [
@@ -246,7 +241,7 @@
 "keeping the same relationship in size"
 ],
 [
-"to exaggerate",
+"exaggerate",
 "to make something seem larger or more important than it is"
 ],
 [
@@ -254,15 +249,15 @@
 "choosing only the facts that support your argument"
 ],
 [
-"to taper off",
+"taper off",
 "to become gradually smaller or weaker"
 ],
 [
-"to account for",
+"account for",
 "to include something when you calculate or explain"
 ],
 [
-"to hold steady",
+"hold steady",
 "to stay at the same level"
 ],
 [
@@ -271,180 +266,92 @@
 ]
 ]
 },
-"ifge-c1-2-3": {
-"video": {
-"yt": "q-Y-z6HmRgI",
-"slides": [
-9,
-10
-],
-"title": "How to choose your news"
-},
-"article": {
-"url": "https://www.theguardian.com/society/2022/sep/06/doomscrolling-linked-to-poor-physical-and-mental-health-study-finds",
-"slides": [
-17
-],
-"title": "Doomscrolling linked to poor physical and mental health, study finds"
-},
-"podcast": {
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2023/ep-230209",
-"slides": [
-21
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/230209_6_minute_english_doomscrolling_DOWNLOAD.mp3",
-"title": "Doomscrolling: Why do we do it?"
-},
-"words": [
-[
-"gatekeeper",
-"a person or organisation that controls what the public gets to see"
-],
-[
-"outlet",
-"a newspaper, channel or website that publishes news"
-],
-[
-"bias",
-"a tendency to favour one side unfairly"
-],
-[
-"to verify",
-"to check that something is true"
-],
-[
-"to refute",
-"to prove that a statement is false"
-],
-[
-"anonymous",
-"with a name that is not known or not given"
-],
-[
-"unaccountable",
-"not having to explain or answer for your actions"
-],
-[
-"to curate",
-"to select and organise things carefully"
-]
-]
-},
 "ifge-c1-3-1": {
-"video": {
-"yt": "a_4eFB8pPwI",
-"slides": [
-9,
-10
-],
-"title": "5 sneaky ways stores get you to spend more"
-},
 "article": {
 "url": "https://www.theguardian.com/money/2020/dec/05/retailers-spend-more-online-stores",
 "slides": [
-17
+7,
+8,
+9
 ],
-"title": "The tactics retailers use to make us spend more"
-},
-"podcast": {
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260611",
-"slides": [
-21
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/260611_6_minute_english_how_advertisers_make_us_spend_money_download.mp3",
-"title": "How advertisers make us spend money"
+"title": "The tactics retailers use to make us spend more – and how they harm the vulnerable"
 },
 "words": [
 [
-"rational",
-"based on reason, not on emotion"
+"impulse",
+"a sudden wish to do something without thinking"
 ],
 [
-"savvy",
-"knowing a lot about something and hard to fool"
+"friction",
+"anything that slows down or stops you doing something"
 ],
 [
-"heuristic",
-"a mental shortcut for making quick decisions"
-],
-[
-"baseline",
-"a starting point used for comparison"
-],
-[
-"inflated",
-"made higher than it should be"
+"threshold",
+"the level at which something starts to happen"
 ],
 [
 "scarcity",
 "the state of being in short supply"
 ],
 [
-"looming",
-"coming soon and seeming threatening"
+"subconsciously",
+"without being aware of it"
 ],
 [
-"to exploit",
+"default",
+"what happens automatically unless you change it"
+],
+[
+"vulnerable",
+"easily harmed or influenced"
+],
+[
+"exploit",
 "to use something unfairly for your own advantage"
 ]
 ]
 },
 "ifge-c1-3-2": {
-"video": {
-"yt": "V2EMuoM5IX4",
-"slides": [
-9,
-10
-],
-"title": "The psychology behind irrational decisions"
-},
-"article": {
-"url": "https://www.theguardian.com/world/2017/oct/09/what-is-behavioural-economics-richard-thaler-nobel-prize",
-"slides": [
-17
-],
-"title": "What is behavioural economics?"
-},
 "podcast": {
 "page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2024/ep-240411",
 "slides": [
-21
+7
 ],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/240411_6_minute_english_nudges_the_secrets_of_persuasion_download.mp3",
-"title": "Nudges: The secrets of persuasion"
+"title": "Nudges: The secrets of persuasion",
+"series": "6 Minute English"
 },
 "words": [
 [
-"loss aversion",
-"the tendency to fear losing more than we enjoy winning"
+"nudge",
+"a subtle way of influencing someone’s behaviour"
 ],
 [
-"odds",
-"the chances that something will happen"
+"subtle",
+"not obvious, and so hard to notice"
 ],
 [
-"cognitive bias",
-"a regular error in thinking that affects our judgement"
+"profitable",
+"making money"
 ],
 [
-"fallacy",
-"a false idea or a mistake in reasoning"
+"in your best interests",
+"the most helpful thing for you"
 ],
 [
-"intuition",
-"the ability to know something without careful thought"
+"paternalistic",
+"making decisions for people instead of letting them decide"
 ],
 [
-"notoriously",
-"in a way that is well known for being bad"
+"infantilise",
+"to treat an adult like a child"
 ],
 [
-"irrelevant",
-"not connected with the matter in question"
+"autonomy",
+"the ability to make your own decisions"
 ],
 [
-"to weigh",
-"to consider two things carefully against each other"
+"antisocial behaviour",
+"actions that harm or upset other people in a community"
 ]
 ]
 },
@@ -452,25 +359,10 @@
 "video": {
 "yt": "SBGfHk91Vrk",
 "slides": [
-9,
-10
+7
 ],
-"title": "How to spot a pyramid scheme"
-},
-"article": {
-"url": "https://www.theguardian.com/money/2025/aug/24/the-closing-down-sale-scam-bargains-fake-ads-facebook-instagram-deals",
-"slides": [
-17
-],
-"title": "The ‘closing down sale’ scam: when bargains are too good to be true"
-},
-"podcast": {
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2024/ep-240118",
-"slides": [
-21
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/240118_6_minute_english_the_psychology_of_greed_download.mp3",
-"title": "The psychology of greed"
+"title": "How to spot a pyramid scheme",
+"src": "TED-Ed · YouTube"
 },
 "words": [
 [
@@ -478,7 +370,7 @@
 "the crime of deceiving people to get their money"
 ],
 [
-"to recruit",
+"recruit",
 "to persuade someone to join an organisation"
 ],
 [
@@ -490,7 +382,7 @@
 "legal and honest"
 ],
 [
-"to disguise",
+"disguise",
 "to hide what something really is"
 ],
 [
@@ -498,130 +390,101 @@
 "with strong, close relationships between the members"
 ],
 [
-"to entice",
+"entice",
 "to attract someone by offering something pleasant"
 ],
 [
-"tenacious",
-"refusing to give up"
+"red flag",
+"a sign that something is wrong"
 ]
 ]
 },
 "ifge-c1-4-1": {
-"video": {
-"yt": "ZQUxL4Jm1Lo",
-"slides": [
-9,
-10
-],
-"title": "What is imposter syndrome and how can you combat it?"
-},
 "article": {
 "url": "https://www.theguardian.com/lifeandstyle/2013/nov/09/impostor-syndrome-oliver-burkeman",
 "slides": [
-17
+7,
+8,
+9
 ],
 "title": "This column will change your life: do you feel a fraud?"
 },
-"podcast": {
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2023/ep-230817",
-"slides": [
-21
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/230817_6_minute_english_unhappy_at_work_download.mp3",
-"title": "Are you unhappy at work?"
-},
 "words": [
 [
-"accomplishment",
-"something impressive that you have achieved"
+"impostor",
+"a person who pretends to be someone or something they are not"
 ],
 [
-"unwarranted",
-"not justified by the facts"
+"expose",
+"to show the truth about someone or something hidden"
 ],
 [
-"pervasive",
-"present everywhere in a group or place"
+"downshift",
+"to change to a less demanding job or way of life"
 ],
 [
-"accolade",
-"a prize or public praise for an achievement"
+"mentor",
+"an experienced person who advises someone with less experience"
 ],
 [
-"to downplay",
-"to make something seem less important than it is"
+"irony",
+"a situation that is strange because it is the opposite of what you expect"
 ],
 [
-"to banish",
-"to get rid of something completely"
+"insecurity",
+"a lack of confidence in yourself"
 ],
 [
-"peer",
-"a person of the same age, level or position as you"
+"competent",
+"having the skills to do something well enough"
 ],
 [
-"frank",
-"honest and direct, even about difficult things"
+"self-doubt",
+"a lack of belief in your own abilities"
 ]
 ]
 },
 "ifge-c1-4-2": {
-"video": {
-"yt": "iDbdXTMnOmE",
-"slides": [
-9,
-10
-],
-"title": "How to manage your time more effectively (according to machines)"
-},
-"article": {
-"url": "https://www.theguardian.com/lifeandstyle/2020/jan/27/one-ping-after-another-how-constant-notifications-are-driving-us-to-distraction",
-"slides": [
-17
-],
-"title": "One ping after another: why everyone needs a notification detox"
-},
 "podcast": {
 "page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2024/ep-240201",
 "slides": [
-21
+7
 ],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/240201_6_minute_english_future_of_work_download.mp3",
-"title": "What is the future of work?"
+"title": "What is the future of work?",
+"series": "6 Minute English"
 },
 "words": [
 [
-"to prioritise",
-"to decide which tasks matter most and do them first"
+"take with a pinch of salt",
+"to doubt that something is completely true"
 ],
 [
-"counterintuitive",
-"the opposite of what you would expect"
+"track record",
+"someone’s past successes and failures"
 ],
 [
-"trade-off",
-"a balance between two things you cannot fully have together"
+"come to pass",
+"to happen or come true (old-fashioned)"
 ],
 [
-"responsive",
-"reacting quickly to messages or requests"
+"dystopian",
+"imagining a future that is very bad and unfair"
 ],
 [
-"to defer",
-"to delay something until a later time"
+"get rid of",
+"to remove something you do not want"
 ],
 [
-"overwhelmed",
-"having too much to deal with"
+"crop up",
+"to appear or happen unexpectedly"
 ],
 [
-"simultaneously",
-"at the same time"
+"disrupt",
+"to stop something from continuing as usual"
 ],
 [
-"to reclaim",
-"to get back something that was lost or taken"
+"sceptical",
+"doubting that something is true or will happen"
 ]
 ]
 },
@@ -629,37 +492,22 @@
 "video": {
 "yt": "oiAQlDBJ88U",
 "slides": [
-9,
-10
+7
 ],
-"title": "The benefits of daydreaming"
-},
-"article": {
-"url": "https://www.theguardian.com/science/2011/may/06/boredom-good-for-you-claims-study",
-"slides": [
-17
-],
-"title": "Boredom is good for you, study claims"
-},
-"podcast": {
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2023/ep-230615",
-"slides": [
-21
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/230615_6min_english_nothing_download.mp3",
-"title": "The benefits of doing nothing"
+"title": "The benefits of daydreaming",
+"src": "TED-Ed · YouTube"
 },
 "words": [
 [
-"to wander",
-"to drift away from the subject you should be thinking about"
+"wander",
+"to move away from the subject you should be thinking about"
 ],
 [
-"to brood",
-"to think for a long time about things that make you sad or angry"
+"brood",
+"to think for a long time about something that makes you unhappy"
 ],
 [
-"to envision",
+"envision",
 "to imagine something that might happen in the future"
 ],
 [
@@ -667,138 +515,109 @@
 "working well together at the same time"
 ],
 [
-"endurance",
-"the ability to keep doing something difficult for a long time"
-],
-[
-"default",
-"what happens automatically if you choose nothing"
-],
-[
-"to navigate",
+"navigate",
 "to find your way through a difficult situation"
 ],
 [
 "crucial",
 "extremely important"
+],
+[
+"spontaneous",
+"happening naturally, without planning"
+],
+[
+"idle",
+"not working or being used"
 ]
 ]
 },
 "ifge-c1-5-1": {
-"video": {
-"yt": "3klMM9BkW5o",
-"slides": [
-9,
-10
-],
-"title": "How to use rhetoric to get what you want"
-},
 "article": {
-"url": "https://www.theguardian.com/lifeandstyle/2009/mar/08/power-of-persuasion",
+"url": "https://www.theguardian.com/global/2026/may/21/email-incivility-can-affect-us-at-work",
 "slides": [
-17
+7,
+8,
+9
 ],
-"title": "The power of persuasion"
-},
-"podcast": {
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2022/ep-220414",
-"slides": [
-21
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/220414_6min_english_rhetoric_download.mp3",
-"title": "Rhetoric: How persuasive are you?"
+"title": "‘Per my last email’: how email incivility can affect us at work"
 },
 "words": [
 [
-"rhetoric",
-"the art of using language to persuade people"
+"curt",
+"so short that it seems rude"
 ],
 [
-"credibility",
-"the quality of being trusted and believed"
+"hostile",
+"unfriendly and ready to argue"
 ],
 [
-"to enlist",
-"to get someone’s help or support"
+"ambiguous",
+"possible to understand in more than one way"
 ],
 [
-"analogy",
-"a comparison that explains one thing by another"
+"ruminate",
+"to keep thinking about something that worries you"
 ],
 [
-"to rally",
-"to bring people together to support a cause"
+"civility",
+"polite and respectful behaviour"
 ],
 [
-"to incite",
-"to encourage people to do something violent or bad"
+"recipient",
+"the person who receives something"
 ],
 [
-"inherently",
-"as a natural, basic part of something"
+"tone",
+"the feeling that the way you write or speak expresses"
 ],
 [
-"virtue",
-"moral goodness, or a good quality"
+"escalate",
+"to become more serious or intense"
 ]
 ]
 },
 "ifge-c1-5-2": {
-"video": {
-"yt": "i3ku5nx4tMU",
-"slides": [
-9,
-10
-],
-"title": "4 things all great listeners know"
-},
-"article": {
-"url": "https://www.theguardian.com/lifeandstyle/2016/nov/25/how-to-be-a-good-listener-the-experts-guide",
-"slides": [
-17
-],
-"title": "How to be a good listener: the experts’ guide"
-},
 "podcast": {
 "page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2022/ep-221124",
 "slides": [
-21
+7
 ],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/221124_6_min_english_art_of_conversation_download.mp3",
-"title": "The art of conversation"
+"title": "The art of conversation",
+"series": "6 Minute English"
 },
 "words": [
 [
-"attentiveness",
-"the quality of listening and watching carefully"
+"chinwag",
+"informal: a long, pleasant conversation between friends"
 ],
 [
-"to convey",
-"to communicate an idea or a feeling"
+"chatter away",
+"to talk quickly and happily for a long time"
 ],
 [
-"to interject",
-"to say something while another person is speaking"
+"enrich",
+"to improve something by adding something to it"
 ],
 [
-"open-ended",
-"allowing a free answer, not just yes or no"
+"survival instinct",
+"a natural reaction that helps you stay safe"
 ],
 [
-"clarification",
-"an explanation that makes something easier to understand"
+"tittle-tattle",
+"unkind or untrue talk about other people’s lives"
 ],
 [
-"to muster",
-"to find enough courage, energy or attention"
+"talk over someone",
+"to speak loudly while someone else is talking, so they cannot be heard"
 ],
 [
-"to foster",
-"to help something to develop"
+"build bridges",
+"to improve relationships between people who are different or disagree"
 ],
 [
-"non-judgmental",
-"not quick to criticise or to decide that someone is wrong"
+"transmit",
+"to send out a message or information"
 ]
 ]
 },
@@ -806,25 +625,10 @@
 "video": {
 "yt": "gCfzeONu3Mo",
 "slides": [
-9,
-10
+7
 ],
-"title": "How miscommunication happens (and how to avoid it)"
-},
-"article": {
-"url": "https://www.theguardian.com/global/2026/may/21/email-incivility-can-affect-us-at-work",
-"slides": [
-17
-],
-"title": "‘Per my last email’: how email incivility can affect us at work"
-},
-"podcast": {
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260702",
-"slides": [
-21
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/260702_6_minute_english_rude_emails_download.mp3",
-"title": "Rude emails"
+"title": "How miscommunication happens (and how to avoid it)",
+"src": "TED-Ed · YouTube"
 },
 "words": [
 [
@@ -837,111 +641,83 @@
 ],
 [
 "subjective",
-"based on personal feelings, not on facts"
+"based on personal feelings, not facts"
 ],
 [
 "perception",
 "the way you see or understand something"
 ],
 [
-"connotation",
-"a feeling or idea that a word suggests beyond its basic meaning"
-],
-[
 "stimulus",
-"something that causes a reaction"
+"something that causes a reaction (plural: stimuli)"
 ],
 [
-"to facilitate",
+"facilitate",
 "to make something easier"
 ],
 [
-"to assume",
+"assume",
 "to accept something as true without checking"
+],
+[
+"feedback",
+"reactions that tell you how your message is received"
 ]
 ]
 },
 "ifge-c1-6-1": {
-"video": {
-"yt": "gedoSfZvBgE",
-"slides": [
-9,
-10
-],
-"title": "The benefits of a good night’s sleep"
-},
 "article": {
-"url": "https://www.theguardian.com/education/mortarboard/2012/oct/09/students-beware-sleep-deprivation",
+"url": "https://www.theguardian.com/world/2026/oct/08/bolotana-sardinia-centenarians-blue-zone",
 "slides": [
-17
+7,
+8,
+9
 ],
-"title": "What happens to your body if you study all night?"
-},
-"podcast": {
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2024/ep-241031",
-"slides": [
-21
-],
-"title": "Why you need a good night’s sleep"
+"title": "Sardinian village where more women reach 100 may be new centenarian ‘blue zone’"
 },
 "words": [
 [
-"to cram",
-"to study hard just before an exam"
+"centenarian",
+"a person who is 100 years old or older"
 ],
 [
-"to regulate",
-"to control a process so that it works properly"
+"life expectancy",
+"the number of years a person is expected to live"
 ],
 [
-"consolidation",
-"the process of making something stronger and more solid"
+"validate",
+"to check or prove that something is correct"
 ],
 [
-"fleeting",
-"lasting only a very short time"
+"epidemiologist",
+"a scientist who studies health and disease in populations"
 ],
 [
-"retention",
-"the ability to keep something, such as facts, in your memory"
+"errand",
+"a short trip to do a job, such as buying something"
 ],
 [
-"to skimp on",
-"to use or give less of something than is needed"
+"isolation",
+"being alone, without contact with other people"
 ],
 [
-"neglect",
-"lack of care or attention"
+"odds",
+"the chances that something will happen"
 ],
 [
-"heightened",
-"stronger than usual"
+"candidate",
+"a person or thing that might be chosen for something"
 ]
 ]
 },
 "ifge-c1-6-2": {
-"video": {
-"yt": "wUEl8KrMz14",
-"slides": [
-9,
-10
-],
-"title": "Why sitting is bad for you"
-},
-"article": {
-"url": "https://www.theguardian.com/society/2017/sep/11/moving-every-half-hour-could-help-limit-effects-of-sedentary-lifestyle-says-study",
-"slides": [
-17
-],
-"title": "Moving every half hour could help limit effects of sedentary lifestyle, says study"
-},
 "podcast": {
 "page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2024/ep-240404",
 "slides": [
-21
+7
 ],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/240404_6ME_why_sitting_is_bad_for_health_download.mp3",
-"title": "Why sitting is bad for health"
+"title": "Why sitting is bad for health",
+"series": "6 Minute English"
 },
 "words": [
 [
@@ -949,32 +725,32 @@
 "involving a lot of sitting and little movement"
 ],
 [
-"to recuperate",
-"to recover after illness or effort"
+"engineer something out",
+"to design something so that it is no longer needed"
 ],
 [
-"to slump",
-"to sit or lean with the body bent forward"
+"blood circulation",
+"the flow of blood around the body"
 ],
 [
-"strain",
-"pressure on a part of the body that can damage it"
+"geared around",
+"organised for a particular activity or purpose"
 ],
 [
-"numbness",
-"the state of having no feeling in part of the body"
+"swim against the tide",
+"to do the opposite of what most people do"
 ],
 [
-"to compress",
-"to press something into a smaller space"
+"drive someone towards",
+"to push someone towards a situation"
 ],
 [
-"stationary",
-"not moving"
+"break up",
+"to divide a long period into shorter parts"
 ],
 [
-"premature",
-"happening before the normal time"
+"prolonged",
+"continuing for a long time"
 ]
 ]
 },
@@ -982,25 +758,10 @@
 "video": {
 "yt": "GASaqPv0t0g",
 "slides": [
-9,
-10
+7
 ],
-"title": "Why do our bodies age?"
-},
-"article": {
-"url": "https://www.theguardian.com/world/2026/oct/08/bolotana-sardinia-centenarians-blue-zone",
-"slides": [
-17
-],
-"title": "Sardinian village where more women reach 100 may be new centenarian ‘blue zone’"
-},
-"podcast": {
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2023/ep-231026",
-"slides": [
-21
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/231026_6_minute_english_ways_to_live_for_100_years_download.mp3",
-"title": "Ways to live for 100 years"
+"title": "Why do our bodies age?",
+"src": "TED-Ed · YouTube"
 },
 "words": [
 [
@@ -1008,15 +769,15 @@
 "long life"
 ],
 [
-"to accumulate",
+"accumulate",
 "to gradually collect more and more"
 ],
 [
-"to deteriorate",
+"deteriorate",
 "to become worse"
 ],
 [
-"to replenish",
+"replenish",
 "to fill something up again"
 ],
 [
@@ -1024,7 +785,7 @@
 "belonging to the basic nature of something"
 ],
 [
-"to counteract",
+"counteract",
 "to reduce the effect of something by acting against it"
 ],
 [
@@ -1032,126 +793,97 @@
 "an achievement that needs great skill or strength"
 ],
 [
-"to halt",
+"halt",
 "to stop something"
 ]
 ]
 },
 "ifge-c1-7-1": {
-"video": {
-"yt": "0yCJMt9Mx9c",
-"slides": [
-9,
-10
-],
-"title": "How does artificial intelligence learn?"
-},
 "article": {
 "url": "https://www.theguardian.com/technology/2023/jan/13/chatgpt-explainer-what-can-artificial-intelligence-chatbot-do-ai",
 "slides": [
-17
+7,
+8,
+9
 ],
 "title": "ChatGPT: what can the extraordinary artificial intelligence chatbot do?"
 },
-"podcast": {
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2023/ep-230706",
-"slides": [
-21
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/230706_6_minute_english_chatbots_download.mp3",
-"title": "Should we fear chatbots?"
-},
 "words": [
 [
-"to diagnose",
-"to identify an illness or a problem by examining it"
+"chatbot",
+"a computer program that holds conversations with people in writing"
 ],
 [
-"to mimic",
-"to copy the way something looks or behaves"
+"plausible",
+"seeming reasonable or likely to be true"
 ],
 [
-"iterative",
-"repeating a process again and again to improve the result"
+"fine-tune",
+"to make small changes to something so that it works better"
 ],
 [
-"inherently",
-"as a basic and permanent quality"
+"long-winded",
+"using too many words, so that it becomes boring"
 ],
 [
-"intervention",
-"action taken to change what is happening"
+"grasp",
+"an understanding of something"
 ],
 [
-"to tackle",
-"to make a determined effort to deal with a problem"
+"prompt",
+"a question or instruction given to an AI system"
 ],
 [
-"enigmatic",
-"mysterious and hard to understand"
+"fluent",
+"smooth and natural, without mistakes or pauses"
 ],
 [
-"transparent",
-"open and easy to understand, with nothing hidden"
+"mimic",
+"to copy the way someone or something speaks or behaves"
 ]
 ]
 },
 "ifge-c1-7-2": {
-"video": {
-"yt": "QFk3e5PcK7s",
-"slides": [
-9,
-10
-],
-"title": "Can machines read your emotions?"
-},
-"article": {
-"url": "https://www.theguardian.com/technology/2021/apr/04/online-games-ai-emotion-recognition-emojify",
-"slides": [
-17
-],
-"title": "Scientists create online games to show risks of AI emotion recognition"
-},
 "podcast": {
 "page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-250918",
 "slides": [
-21
+7
 ],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/250918_6_minute_english_would_you_like_a_robot_companion_download.mp3",
-"title": "Would you like a robot companion?"
+"title": "Would you like a robot companion?",
+"series": "6 Minute English"
 },
 "words": [
 [
-"to surpass",
-"to do better than someone or something"
+"humanoid",
+"having a shape or features like a human"
 ],
 [
-"unprecedented",
-"never having happened or existed before"
+"companion",
+"a person or animal you spend a lot of time with"
 ],
 [
-"cue",
-"a signal that tells someone what is happening or what to do"
+"sassy",
+"confident, lively and a little bit rude in a funny way"
 ],
 [
-"to manifest",
-"to show itself clearly"
+"taken aback",
+"very surprised or shocked"
 ],
 [
-"physiological",
-"connected with the way the body functions"
+"have a mind of its own",
+"to seem to behave as it wants, not as you want"
 ],
 [
-"nuance",
-"a very small difference in meaning or feeling"
+"a splash of colour",
+"a small bright area that makes something look more cheerful"
 ],
 [
-"intrusion",
-"the act of entering a private place or situation where you are not wanted"
+"expressive",
+"clearly showing feelings"
 ],
 [
-"to exploit",
-"to use someone or something unfairly for your own advantage"
+"care home",
+"a place where older people live and are looked after"
 ]
 ]
 },
@@ -1159,176 +891,132 @@
 "video": {
 "yt": "ixIoDYVfKA0",
 "slides": [
-9,
-10
+7
 ],
-"title": "The ethical dilemma of self-driving cars"
-},
-"article": {
-"url": "https://www.theguardian.com/technology/2018/oct/24/who-should-ai-kill-in-a-driverless-car-crash-it-depends-who-you-ask",
-"slides": [
-17
-],
-"title": "Who should AI kill in a driverless car crash? It depends who you ask"
-},
-"podcast": {
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260820",
-"slides": [
-21
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/260820_6_minute_english_sharing_the_road_with_driverless_cars_download.mp3",
-"title": "Sharing the road with driverless cars"
+"title": "The ethical dilemma of self-driving cars",
+"src": "TED-Ed · YouTube"
 },
 "words": [
 [
-"to swerve",
+"dilemma",
+"a situation in which you must choose between two difficult options"
+],
+[
+"swerve",
 "to change direction suddenly, especially to avoid hitting something"
 ],
 [
-"premeditated",
-"planned in advance"
+"deliberate",
+"done on purpose, after thinking"
+],
+[
+"minimise",
+"to make something as small as possible"
+],
+[
+"fatality",
+"a death caused by an accident or violence"
 ],
 [
 "congestion",
-"the state of being too full of traffic"
+"a situation in which there is too much traffic"
 ],
 [
-"murky",
-"not clear; morally doubtful"
+"penalise",
+"to treat someone unfairly or punish them"
 ],
 [
-"to penalise",
-"to punish someone or put them at a disadvantage"
-],
-[
-"malice",
-"a wish to harm other people"
-],
-[
-"to prioritise",
-"to treat one thing as more important than others"
-],
-[
-"dilemma",
-"a situation in which a difficult choice has to be made"
+"thought experiment",
+"an imagined situation used to test an idea"
 ]
 ]
 },
 "ifge-c1-8-1": {
-"video": {
-"yt": "NCPTbfQyMt8",
-"slides": [
-9,
-10
-],
-"title": "Is the weather actually becoming more extreme?"
-},
 "article": {
 "url": "https://www.theguardian.com/environment/2024/nov/18/how-do-we-know-that-the-climate-crisis-is-to-blame-for-extreme-weather",
 "slides": [
-17
+7,
+8,
+9
 ],
 "title": "How do we know that the climate crisis is to blame for extreme weather?"
 },
-"podcast": {
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260806",
-"slides": [
-21
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/260806_6_minute_english_how_do_climate_scientists_make_predictions_download.mp3",
-"title": "How do climate scientists make predictions?"
-},
 "words": [
 [
-"rampant",
-"spreading quickly in a way that cannot be controlled"
+"attribute",
+"to say that something is caused by a particular thing"
 ],
 [
-"precipitation",
-"rain, snow or hail that falls to the ground"
+"intensify",
+"to become stronger or more extreme"
 ],
 [
-"humidity",
-"the amount of water in the air"
+"inconclusive",
+"not giving a clear result or answer"
 ],
 [
-"chaotic",
-"completely disordered and impossible to predict"
+"drought",
+"a long period with little or no rain"
 ],
 [
-"turbulent",
-"full of sudden changes and confusion"
+"resilient",
+"able to recover quickly from damage or difficulty"
 ],
 [
-"constraint",
-"something that limits what can happen"
+"comprehensive",
+"including everything or almost everything"
 ],
 [
-"to accelerate",
-"to make something happen faster"
+"terrain",
+"the shape and type of land in an area"
 ],
 [
-"likelihood",
-"the chance that something will happen"
+"preindustrial",
+"from the time before industry and factories developed"
 ]
 ]
 },
 "ifge-c1-8-2": {
-"video": {
-"yt": "fLu080UX25o",
-"slides": [
-9,
-10
-],
-"title": "How does extreme heat affect your body?"
-},
-"article": {
-"url": "https://www.theguardian.com/global-development/2026/jun/01/health-cool-roofs-reflective-paint-africa-extreme-heat",
-"slides": [
-17
-],
-"title": "Better sleep, improved health, happier people: how ‘cool roofs’ could help millions avoid deadly heat"
-},
 "podcast": {
 "page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2023/ep-230824",
 "slides": [
-21
+7
 ],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/230824_6_minute_heatwaves_can_we_adapt_downloads.mp3",
-"title": "Heatwaves: can we adapt?"
+"title": "Heatwaves: can we adapt?",
+"series": "6 Minute English"
 },
 "words": [
 [
-"sweltering",
-"uncomfortably hot"
+"sweat",
+"to produce salty water through your skin when you are hot"
 ],
 [
-"to endure",
-"to suffer something difficult for a long time"
+"ventilation",
+"the movement of fresh air through a room or building"
 ],
 [
-"to evaporate",
-"to change from a liquid into a gas"
+"power cut",
+"a time when the electricity supply stops"
 ],
 [
-"threshold",
-"the level at which something starts to happen"
+"daily wage earner",
+"a worker who is paid for each day of work"
 ],
 [
-"hazardous",
-"dangerous, especially to health or safety"
+"slum",
+"a very poor, crowded area of a city with bad housing"
 ],
 [
-"ailment",
-"an illness"
+"subsidise",
+"to pay part of the cost of something"
 ],
 [
-"influx",
-"the arrival of a large number of people or things"
+"heat-resistant",
+"able to stay cool or undamaged in high temperatures"
 ],
 [
-"outage",
-"a period when the electricity supply fails"
+"bearable",
+"difficult but possible to accept or deal with"
 ]
 ]
 },
@@ -1336,353 +1024,265 @@
 "video": {
 "yt": "CxC161GvMPc",
 "slides": [
-9,
-10
+7
 ],
-"title": "What is the tragedy of the commons?"
-},
-"article": {
-"url": "https://www.theguardian.com/politics/2017/nov/05/why-we-cant-have-nice-things-dockless-bikes-and-the-tragedy-of-the-commons",
-"slides": [
-17
-],
-"title": "Why we can’t have nice things: dockless bikes and the tragedy of the commons"
-},
-"podcast": {
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-250724",
-"slides": [
-21
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/250724_6_minute_english_degrowth_download.mp3",
-"title": "What is degrowth?"
+"title": "What is the tragedy of the commons?",
+"src": "TED-Ed · YouTube"
 },
 "words": [
 [
-"to maximise",
-"to make something as large as possible"
+"deplete",
+"to reduce the amount of something until little is left"
 ],
 [
-"to bounce back",
-"to recover quickly after a difficulty"
-],
-[
-"to revive",
-"to bring something back into use"
+"sustainable",
+"able to continue for a long time without causing damage"
 ],
 [
 "self-interest",
-"concern only for your own advantage"
+"thinking only about what is good for yourself"
 ],
 [
-"livestock",
-"farm animals such as cows and sheep"
+"overgrazing",
+"letting animals eat too much of the grass on an area of land"
 ],
 [
-"communal",
-"shared by all the members of a group"
+"restock",
+"to fill a place again with new supplies or animals"
 ],
 [
-"impulse",
-"a sudden strong wish to do something"
+"short-term",
+"lasting or thinking only about a short time"
 ],
 [
-"to starve",
-"to suffer or die because there is not enough food"
+"collective",
+"done or shared by all the members of a group"
+],
+[
+"the common good",
+"what is best for everyone in a community"
 ]
 ]
 },
 "ifge-c1-9-1": {
-"video": {
-"yt": "zarll9bx6FI",
-"slides": [
-9,
-10
-],
-"title": "What happens if you cut down all of a city’s trees?"
-},
 "article": {
-"url": "https://www.theguardian.com/environment/2025/jun/24/noise-pollution-harms-health-of-millions-across-europe-report-finds",
+"url": "https://www.theguardian.com/cities/2016/mar/31/boston-pizza-teenagers-budget-youth-lead-change",
 "slides": [
-17
+7,
+8,
+9
 ],
-"title": "Noise pollution harms health of millions across Europe, report finds"
-},
-"podcast": {
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260521",
-"slides": [
-21
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/260521_6_minute_english_making_cities_feel_quieter_download.mp3",
-"title": "Making cities feel quieter"
+"title": "Come for the pizza, stay for the power: why Boston let teenagers set its budget"
 },
 "words": [
 [
-"densely",
-"with many people or things in a small space"
+"allocate",
+"to decide officially how money or resources will be used"
 ],
 [
-"sacred",
-"holy and deserving deep respect"
+"feasible",
+"possible and practical to do"
 ],
 [
-"to contaminate",
-"to make something dirty or harmful by adding a dangerous substance"
+"crowdsource",
+"to collect ideas or help from a large number of people"
 ],
 [
-"to absorb",
-"to take in a liquid, heat or energy"
+"shortlist",
+"to choose a small number of the best options"
 ],
 [
-"to filter",
-"to remove unwanted substances from a liquid or gas"
+"empower",
+"to give someone the power or confidence to act"
 ],
 [
-"foliage",
-"the leaves of plants and trees"
+"municipal",
+"connected with the government of a town or city"
 ],
 [
-"resilience",
-"the ability to recover quickly from difficulties"
+"simulation",
+"an activity that copies a real situation, often for practice"
 ],
 [
-"biodiversity",
-"the variety of plants and animals living in a place"
+"implement",
+"to make a plan or decision start to happen"
 ]
 ]
 },
 "ifge-c1-9-2": {
-"video": {
-"yt": "DDo4rW0DMpk",
-"slides": [
-9,
-10
-],
-"title": "What if your president was chosen via lottery?"
-},
-"article": {
-"url": "https://www.theguardian.com/cities/2016/mar/31/boston-pizza-teenagers-budget-youth-lead-change",
-"slides": [
-17
-],
-"title": "Come for the pizza, stay for the power: why Boston let teenagers set its budget"
-},
 "podcast": {
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-251009",
+"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260521",
 "slides": [
-21
+7
 ],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/251009_6_minute_english_what_makes_a_good_citizen_download.mp3",
-"title": "What makes a good citizen?"
+"title": "Making cities feel quieter",
+"series": "6 Minute English"
 },
 "words": [
 [
-"corruption",
-"dishonest behaviour by people in power"
+"decibel",
+"a unit for measuring how loud a sound is"
 ],
 [
-"partisan",
-"strongly supporting one group or party"
+"dress loud",
+"to wear very bright colours and bold patterns"
 ],
 [
-"to appoint",
-"to choose someone officially for a job"
+"handle",
+"to deal with or cope with something difficult"
 ],
 [
-"civic",
-"connected with a town and the duties of the people who live there"
+"art installation",
+"a work of art built in a space for people to experience"
 ],
 [
-"to exclude",
-"to deliberately leave someone out"
+"squeaky",
+"making a short, high sound"
 ],
 [
-"expertise",
-"special knowledge or skill in a subject"
+"counterintuitive",
+"the opposite of what you would expect"
 ],
 [
-"to defer to",
-"to accept someone’s decision because of their authority or knowledge"
+"soundscape",
+"all the sounds that you hear in a particular place"
 ],
 [
-"accountability",
-"the duty to explain your actions and accept responsibility for them"
+"hearing loss",
+"the state of not being able to hear as well as before"
 ]
 ]
 },
 "ifge-c1-9-3": {
 "video": {
-"yt": "mA1lnxfqHk8",
+"yt": "zarll9bx6FI",
 "slides": [
-9,
-10
+7
 ],
-"title": "The missing ingredient in how we learn"
-},
-"article": {
-"url": "https://www.theguardian.com/education/2025/jun/11/headteacher-bringing-play-based-learning-back-to-classroom-tina-farr",
-"slides": [
-17
-],
-"title": "‘The impact has been profound’: the headteacher bringing play back to the classroom"
-},
-"podcast": {
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-250116",
-"slides": [
-21
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/250116_6_minute_english_which_country_has_the_best_schools_download.mp3",
-"title": "Which country has the best schools?"
+"title": "What happens if you cut down all of a city’s trees?",
+"src": "TED-Ed · YouTube"
 },
 "words": [
 [
-"scandalous",
-"causing public shock and disapproval"
+"irrigation",
+"supplying water to land so that crops can grow"
 ],
 [
-"at odds",
-"in disagreement or conflict"
+"contaminate",
+"to make something dirty or harmful by adding a dangerous substance"
 ],
 [
-"to roam",
-"to move about freely without a fixed plan"
+"sacred",
+"holy and deserving great respect"
 ],
 [
-"rigorously",
-"very carefully and thoroughly"
+"densely populated",
+"with a lot of people living in a small area"
 ],
 [
-"agency",
-"the power to make your own choices and act on them"
+"stormwater",
+"water from heavy rain that flows over the ground"
 ],
 [
-"sceptic",
-"a person who doubts claims that others accept"
+"foliage",
+"the leaves of a plant or tree"
 ],
 [
-"interdisciplinary",
-"involving several subjects at once"
+"filter",
+"to remove dirt or harmful substances from a liquid or gas"
 ],
 [
-"to hone",
-"to improve a skill through practice"
+"biodiversity",
+"the variety of plants and animals in a place"
 ]
 ]
 },
 "ifge-c1-10-1": {
-"video": {
-"yt": "m4Ics03xzUQ",
-"slides": [
-9,
-10
-],
-"title": "How to increase your happiness"
-},
 "article": {
 "url": "https://www.theguardian.com/science/2025/apr/30/uk-among-lowest-ranked-countries-for-human-flourishing-in-wellbeing-study",
 "slides": [
-17
+7,
+8,
+9
 ],
 "title": "UK among lowest-ranked countries for ‘human flourishing’ in wellbeing study"
 },
-"podcast": {
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-250807",
-"slides": [
-21
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/250807_6_minute_english_are_you_flourishing_download.mp3",
-"title": "Are you flourishing?"
-},
 "words": [
 [
-"gratefulness",
-"the feeling of being thankful"
+"flourish",
+"to live a full, healthy and successful life; to grow well"
 ],
 [
-"misfortune",
-"bad luck, or an unlucky event"
+"wellbeing",
+"the state of being healthy, happy and comfortable"
 ],
 [
-"to radiate",
-"to show a feeling clearly and strongly"
+"intimate",
+"very close and personal"
 ],
 [
-"spontaneously",
-"naturally and without planning"
+"prosperous",
+"rich and successful"
 ],
 [
-"bereavement",
-"the loss of someone close through death"
+"sense of purpose",
+"a feeling that your life has a meaning or aim"
 ],
 [
-"oppression",
-"cruel and unfair treatment by people in power"
+"financial security",
+"having enough money to live without worrying"
 ],
 [
-"scarcity",
-"a situation in which there is not enough of something"
+"outscore",
+"to get a higher score than someone or something"
 ],
 [
-"to rush",
-"to move or do something too quickly"
+"longitudinal",
+"following the same people over a long period"
 ]
 ]
 },
 "ifge-c1-10-2": {
-"video": {
-"yt": "A0edKgL9EgM",
-"slides": [
-9,
-10
-],
-"title": "The art of the metaphor"
-},
-"article": {
-"url": "https://www.theguardian.com/books/2023/dec/24/poetry-sales-boom-as-instagram-and-facebook-take-work-to-new-audiences",
-"slides": [
-17
-],
-"title": "Poetry sales boom as Instagram and Facebook take work to new audiences"
-},
 "podcast": {
 "page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260604",
 "slides": [
-21
+7
 ],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/260604_6_minute_english_the_power_of_poetry_download.mp3",
-"title": "The power of poetry"
+"title": "The power of poetry",
+"series": "6 Minute English"
 },
 "words": [
 [
-"to conjure up",
-"to make a picture or feeling appear in someone’s mind"
+"open mic night",
+"a live event where anyone can go on stage to perform"
 ],
 [
-"roundabout",
-"not direct"
+"touch your soul",
+"to affect you very deeply"
 ],
 [
-"abstract",
-"based on ideas rather than real things you can see or touch"
+"jargon",
+"special words used by a particular profession or group"
 ],
 [
-"precise",
-"exact and accurate"
+"impenetrable",
+"impossible to understand"
 ],
 [
-"paradox",
-"a statement or situation that seems impossible because it contains two opposite facts"
+"turn-off",
+"something that makes people lose interest"
 ],
 [
-"simile",
-"a comparison using “like” or “as”"
+"get goosebumps",
+"to feel small bumps on your skin because of cold, fear or strong emotion"
 ],
 [
-"to extend",
-"to make something longer or larger"
+"recite",
+"to say a poem or text aloud from memory"
 ],
 [
-"to convey",
-"to communicate an idea or feeling"
+"verse",
+"writing arranged in lines with rhythm; poetry"
 ]
 ]
 },
@@ -1690,58 +1290,43 @@
 "video": {
 "yt": "HoXyw909Qu0",
 "slides": [
-9,
-10
+7
 ],
-"title": "Who decides what art means?"
-},
-"article": {
-"url": "https://www.theguardian.com/commentisfree/2019/aug/25/the-guardian-view-on-museum-culture-take-your-time",
-"slides": [
-17
-],
-"title": "The Guardian view on museum culture: take your time"
-},
-"podcast": {
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2023/ep-230420",
-"slides": [
-21
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/230420_6min_english_museum_download.mp3",
-"title": "What’s the point of museums?"
+"title": "Who decides what art means?",
+"src": "TED-Ed · YouTube"
 },
 "words": [
 [
-"striking",
-"unusual and attracting attention"
-],
-[
-"vibrant",
-"bright and full of energy"
-],
-[
-"replica",
-"an exact copy of something"
+"interpretation",
+"an explanation of what something means"
 ],
 [
 "intention",
-"something you plan or mean to do"
+"what you plan or want to do or mean"
 ],
 [
-"consensus",
-"general agreement among a group"
+"striking",
+"very noticeable and attractive or interesting"
 ],
 [
 "fallacy",
-"a belief that is false because it is based on bad reasoning"
+"a false idea that many people believe"
 ],
 [
-"to interpret",
-"to decide what something means"
+"consensus",
+"general agreement among a group of people"
+],
+[
+"irrelevant",
+"not connected with or important to the subject"
+],
+[
+"coincidence",
+"a surprising situation in which things happen by chance"
 ],
 [
 "definitive",
-"final and not able to be improved or questioned"
+"final and not able to be changed or improved"
 ]
 ]
 },
@@ -6530,6 +6115,2666 @@
 [
 "self-compassion",
 "being kind to yourself when things go wrong"
+]
+]
+},
+"ifge-b1-1-1": {
+"article": {
+"url": "https://www.birmingham.ac.uk/news-archive/2019/night-owls-can-retrain-their-body-clocks-to-improve-mental-well-being-and-performance",
+"slides": [
+7,
+8,
+9
+],
+"title": "Night owls can ‘retrain’ their body clocks to improve mental well-being and performance"
+},
+"words": [
+[
+"routine",
+"the things you do every day, usually in the same order"
+],
+[
+"night owl",
+"a person who likes to stay up late at night"
+],
+[
+"body clock",
+"the natural system in your body that controls when you sleep and wake"
+],
+[
+"participant",
+"a person who takes part in a study or activity"
+],
+[
+"daylight",
+"the natural light of the day"
+],
+[
+"sleepy",
+"tired and wanting to sleep"
+],
+[
+"stressed",
+"worried and unable to relax"
+],
+[
+"improve",
+"to become better or make something better"
+]
+]
+},
+"ifge-b1-1-2": {
+"podcast": {
+"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-251030",
+"slides": [
+7
+],
+"title": "Is breakfast the most important meal of the day?",
+"series": "6 Minute English"
+},
+"words": [
+[
+"skip",
+"to not do or not have something, for example a meal"
+],
+[
+"porridge",
+"a hot breakfast made from oats and milk or water"
+],
+[
+"pastry",
+"a small sweet cake made with butter and flour"
+],
+[
+"metabolism",
+"the way your body changes food into energy"
+],
+[
+"blood sugar",
+"the amount of sugar in your blood"
+],
+[
+"spike",
+"a sudden rise"
+],
+[
+"appetite",
+"the feeling that you want to eat"
+],
+[
+"nutrition",
+"the food you eat and how it affects your health"
+]
+]
+},
+"ifge-b1-1-3": {
+"video": {
+"yt": "Y8ZXOfWUbms",
+"slides": [
+7
+],
+"title": "How does your body know what time it is?",
+"src": "TED-Ed · YouTube"
+},
+"words": [
+[
+"cave",
+"a large natural hole in a mountain or under the ground"
+],
+[
+"underground",
+"under the surface of the ground"
+],
+[
+"experiment",
+"a scientific test to find out something"
+],
+[
+"sense of time",
+"your ability to feel how much time has passed"
+],
+[
+"brain",
+"the organ in your head that controls your body and thinking"
+],
+[
+"signal",
+"something that gives information or a message"
+],
+[
+"protein",
+"a natural substance in the body and in food"
+],
+[
+"screen",
+"the flat surface of a phone, TV or computer"
+]
+]
+},
+"ifge-b1-2-1": {
+"article": {
+"url": "https://www.britishmuseum.org/explore/highlights/articles/e/excavations_at_sutton_hoo.aspx",
+"slides": [
+7,
+8,
+9
+],
+"title": "The Anglo-Saxon ship burial at Sutton Hoo"
+},
+"words": [
+[
+"dig",
+"to make a hole in the ground"
+],
+[
+"archaeologist",
+"a person who studies the past by finding old objects in the ground"
+],
+[
+"mound",
+"a small hill, often made by people"
+],
+[
+"treasure",
+"a group of valuable things, such as gold and jewels"
+],
+[
+"grave",
+"a place in the ground where a dead person is buried"
+],
+[
+"gold",
+"an expensive yellow metal"
+],
+[
+"helmet",
+"a hard hat that protects your head"
+],
+[
+"museum",
+"a building where you can see important old or valuable objects"
+]
+]
+},
+"ifge-b1-2-2": {
+"podcast": {
+"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-251225",
+"slides": [
+7
+],
+"title": "Was Christmas better in the past?",
+"series": "6 Minute English"
+},
+"words": [
+[
+"nostalgia",
+"a happy but slightly sad feeling when you remember the past"
+],
+[
+"memory",
+"something you remember from the past"
+],
+[
+"childhood",
+"the time when you are a child"
+],
+[
+"tradition",
+"something people have done in the same way for a long time"
+],
+[
+"be dying for",
+"to want something very much (informal)"
+],
+[
+"rose-tinted",
+"seeing only the good side of something"
+],
+[
+"queue",
+"to wait in a line"
+],
+[
+"present",
+"something you give to someone, for example on their birthday"
+]
+]
+},
+"ifge-b1-2-3": {
+"video": {
+"yt": "mP5p4QbvPtc",
+"slides": [
+7
+],
+"title": "The incredible history of China’s terracotta warriors",
+"src": "TED-Ed · YouTube"
+},
+"words": [
+[
+"emperor",
+"a man who rules a group of countries"
+],
+[
+"tomb",
+"a large grave, often with a building or room"
+],
+[
+"soldier",
+"a person in an army"
+],
+[
+"clay",
+"soft earth that becomes hard when you bake it"
+],
+[
+"well",
+"a deep hole in the ground for getting water"
+],
+[
+"statue",
+"a model of a person or animal, made of stone, metal or clay"
+],
+[
+"unite",
+"to join together to make one"
+],
+[
+"paint",
+"a coloured liquid you put on a surface"
+]
+]
+},
+"ifge-b1-3-1": {
+"article": {
+"url": "https://www.eurekalert.org/news-releases/590831",
+"slides": [
+7,
+8,
+9
+],
+"title": "New and diverse experiences linked to enhanced happiness, new study shows"
+},
+"words": [
+[
+"variety",
+"a lot of different things"
+],
+[
+"explore",
+"to travel around a place to learn about it"
+],
+[
+"location",
+"a place or position"
+],
+[
+"track",
+"to follow where something or someone goes"
+],
+[
+"mood",
+"the way you feel at a particular time"
+],
+[
+"scan",
+"a medical picture of the inside of the body"
+],
+[
+"link",
+"a connection between two things"
+],
+[
+"route",
+"the way you go from one place to another"
+]
+]
+},
+"ifge-b1-3-2": {
+"podcast": {
+"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-251002",
+"slides": [
+7
+],
+"title": "Have you ever seen a whale?",
+"series": "6 Minute English"
+},
+"words": [
+[
+"species",
+"a group of animals or plants of the same type"
+],
+[
+"hunt",
+"to chase and kill animals for food or other things"
+],
+[
+"coast",
+"the land next to the sea"
+],
+[
+"endangered",
+"in danger of disappearing completely"
+],
+[
+"turning point",
+"a moment when a situation starts to change"
+],
+[
+"didn’t stand a chance",
+"had no possibility of success or escape"
+],
+[
+"ban",
+"an official rule that says people must not do something"
+],
+[
+"plastic",
+"a light material made from chemicals, used for bags and bottles"
+]
+]
+},
+"ifge-b1-3-3": {
+"video": {
+"yt": "CqgmozFr_GM",
+"slides": [
+7
+],
+"title": "How to stay calm under pressure",
+"src": "TED-Ed · YouTube"
+},
+"words": [
+[
+"pressure",
+"a feeling that you must do well and that it’s very important"
+],
+[
+"choke",
+"to fail at something important because you are nervous"
+],
+[
+"nerves",
+"a feeling of worry before something important"
+],
+[
+"perform",
+"to do a task or show in front of people"
+],
+[
+"focus",
+"attention on one thing"
+],
+[
+"skill",
+"the ability to do something well"
+],
+[
+"practise",
+"to do something many times to get better at it"
+],
+[
+"routine",
+"a fixed set of actions you do in the same way each time"
+]
+]
+},
+"ifge-b1-4-1": {
+"article": {
+"url": "https://www.eurekalert.org/news-releases/588234",
+"slides": [
+7,
+8,
+9
+],
+"title": "Happiness is ... looking forward to your vacation"
+},
+"words": [
+[
+"look forward to",
+"to feel happy about something that is going to happen"
+],
+[
+"anticipation",
+"a happy, excited feeling about something that will happen"
+],
+[
+"survey",
+"to ask many people questions to find out what they think"
+],
+[
+"boost",
+"something that makes something better or stronger"
+],
+[
+"wear off",
+"to slowly disappear"
+],
+[
+"routine",
+"the usual things you do every day"
+],
+[
+"relaxing",
+"making you feel calm and not worried"
+],
+[
+"break",
+"a short holiday or a rest from work"
+]
+]
+},
+"ifge-b1-4-2": {
+"podcast": {
+"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260219",
+"slides": [
+7
+],
+"title": "Dreaming of being a chef",
+"series": "6 Minute English"
+},
+"words": [
+[
+"CV",
+"a document about your education and work experience, used to apply for jobs"
+],
+[
+"aim high",
+"to be ambitious and have big goals"
+],
+[
+"the worst they can do is say no",
+"don’t be afraid to try; the worst result is that they refuse"
+],
+[
+"catapult",
+"to send someone suddenly forward to success"
+],
+[
+"signature",
+"strongly connected with one person or place"
+],
+[
+"stand out",
+"to be easy to notice because you are better or different"
+],
+[
+"passion",
+"a very strong love for something"
+],
+[
+"dedication",
+"hard work and time that you give to something"
+]
+]
+},
+"ifge-b1-4-3": {
+"video": {
+"yt": "FWTNMzK9vG4",
+"slides": [
+7
+],
+"title": "Why you procrastinate even when it feels bad",
+"src": "TED-Ed · YouTube"
+},
+"words": [
+[
+"procrastinate",
+"to keep delaying a task that you should do"
+],
+[
+"put off",
+"to decide to do something later"
+],
+[
+"due",
+"expected or needed at a certain time"
+],
+[
+"threat",
+"something that could cause danger or harm"
+],
+[
+"avoid",
+"to stay away from something or not do it"
+],
+[
+"lazy",
+"not wanting to work or make an effort"
+],
+[
+"distraction",
+"something that takes your attention away"
+],
+[
+"forgive",
+"to stop being angry with someone, or with yourself"
+]
+]
+},
+"ifge-b1-5-1": {
+"article": {
+"url": "https://news.vanderbilt.edu/2017/11/29/grumpy-cat-study-dogs/",
+"slides": [
+7,
+8,
+9
+],
+"title": "Sorry, Grumpy Cat — Study finds dogs are brainier than cats"
+},
+"words": [
+[
+"clever",
+"able to learn and understand things quickly"
+],
+[
+"brain",
+"the organ in your head that you think with"
+],
+[
+"neuron",
+"a cell in the brain or body that carries messages"
+],
+[
+"count",
+"to find the total number of something"
+],
+[
+"argument",
+"a discussion where people disagree"
+],
+[
+"species",
+"a group of animals of the same kind"
+],
+[
+"predator",
+"an animal that hunts and eats other animals"
+],
+[
+"complex",
+"having many parts; not simple"
+]
+]
+},
+"ifge-b1-5-2": {
+"podcast": {
+"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-250828",
+"slides": [
+7
+],
+"title": "What’s it like to be a twin?",
+"series": "6 Minute English"
+},
+"words": [
+[
+"identical",
+"exactly the same"
+],
+[
+"non-identical",
+"(twins) from two different eggs; not exactly the same"
+],
+[
+"roll your eyes",
+"to move your eyes up to show you are bored or annoyed"
+],
+[
+"milestone",
+"an important stage in someone’s life or development"
+],
+[
+"isn’t always plain sailing",
+"isn’t always easy"
+],
+[
+"separated at birth",
+"taken apart when they were babies; (or) very similar"
+],
+[
+"eerie",
+"strange in a mysterious, slightly frightening way"
+],
+[
+"identity",
+"who a person is; what makes them different from others"
+]
+]
+},
+"ifge-b1-5-3": {
+"video": {
+"yt": "9iMGFqMmUFs",
+"slides": [
+7
+],
+"title": "What would happen if you didn’t drink water?",
+"src": "TED-Ed · YouTube"
+},
+"words": [
+[
+"thirsty",
+"needing or wanting to drink"
+],
+[
+"sweat",
+"water that comes out of your skin when you are hot"
+],
+[
+"kidney",
+"one of two organs that clean your blood and make urine"
+],
+[
+"dehydrated",
+"without enough water in your body"
+],
+[
+"swell",
+"to become bigger than normal"
+],
+[
+"amount",
+"how much of something there is"
+],
+[
+"intake",
+"the amount of food or drink you take in"
+],
+[
+"recommend",
+"to say that something is good or the right thing to do"
+]
+]
+},
+"ifge-b1-6-1": {
+"article": {
+"url": "https://www.birmingham.ac.uk/news/2025/school-bans-alone-not-enough-to-tackle-negative-impacts-of-phone-and-social-media-use",
+"slides": [
+7,
+8,
+9
+],
+"title": "School bans alone not enough to tackle negative impacts of phone and social media use"
+},
+"words": [
+[
+"ban",
+"an official rule that says something is not allowed"
+],
+[
+"policy",
+"a set of rules or plans of an organisation"
+],
+[
+"allow",
+"to let someone do something"
+],
+[
+"wellbeing",
+"feeling healthy, happy and comfortable"
+],
+[
+"anxiety",
+"a feeling of worry and nervousness"
+],
+[
+"behaviour",
+"the way someone acts"
+],
+[
+"link",
+"to show a connection between two things"
+],
+[
+"break",
+"a short time between lessons when you can rest"
+]
+]
+},
+"ifge-b1-6-2": {
+"podcast": {
+"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-251120",
+"slides": [
+7
+],
+"title": "Do you have good dining etiquette?",
+"series": "6 Minute English"
+},
+"words": [
+[
+"etiquette",
+"the rules of polite behaviour"
+],
+[
+"table manners",
+"polite ways of eating at a table"
+],
+[
+"dos and don’ts",
+"things you should and shouldn’t do"
+],
+[
+"first impression",
+"the opinion you form when you first meet someone"
+],
+[
+"picky",
+"too strict about details; difficult to please"
+],
+[
+"a no-no",
+"something that is not acceptable"
+],
+[
+"chew",
+"to bite food many times in your mouth"
+],
+[
+"napkin",
+"a piece of cloth or paper to clean your mouth and hands"
+]
+]
+},
+"ifge-b1-6-3": {
+"video": {
+"yt": "f2O6mQkFiiw",
+"slides": [
+7
+],
+"title": "How to practice effectively...for just about anything",
+"src": "TED-Ed · YouTube"
+},
+"words": [
+[
+"repeat",
+"to do or say something again"
+],
+[
+"improve",
+"to get better, or make something better"
+],
+[
+"skill",
+"the ability to do something well"
+],
+[
+"muscle",
+"a part of the body that helps you move"
+],
+[
+"signal",
+"a message sent from one place to another"
+],
+[
+"visualise",
+"to form a picture of something in your mind"
+],
+[
+"session",
+"a period of time for doing one activity"
+],
+[
+"weakness",
+"something you are not good at"
+]
+]
+},
+"ifge-b1-7-1": {
+"article": {
+"url": "https://news.stanford.edu/2022/10/20/posing-smiles-can-brighten-mood/",
+"slides": [
+7,
+8,
+9
+],
+"title": "Global collaboration led by Stanford researcher shows that a posed smile can improve your mood"
+},
+"words": [
+[
+"mood",
+"how you feel at a particular time"
+],
+[
+"expression",
+"the look on someone’s face that shows a feeling"
+],
+[
+"pose",
+"to put your body or face in a special position"
+],
+[
+"copy",
+"to do the same as someone else"
+],
+[
+"participant",
+"a person who takes part in something"
+],
+[
+"purpose",
+"the reason why something is done"
+],
+[
+"emotion",
+"a strong feeling, like love, fear or anger"
+],
+[
+"sceptic",
+"a person who doubts that something is true"
+]
+]
+},
+"ifge-b1-7-2": {
+"podcast": {
+"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-250918",
+"slides": [
+7
+],
+"title": "Would you like a robot companion?",
+"series": "6 Minute English"
+},
+"words": [
+[
+"humanoid",
+"looking and behaving like a human"
+],
+[
+"companion",
+"a person or animal you spend time with"
+],
+[
+"sassy",
+"bold, confident and a little cheeky"
+],
+[
+"taken aback",
+"very surprised or shocked"
+],
+[
+"a mind of its own",
+"(of a thing) seeming to act without anyone controlling it"
+],
+[
+"a splash of colour",
+"a bit of bright colour that makes something less dull"
+],
+[
+"expressive",
+"clearly showing feelings or thoughts"
+],
+[
+"elderly",
+"old (a polite word)"
+]
+]
+},
+"ifge-b1-7-3": {
+"video": {
+"yt": "kF54-camgCg",
+"slides": [
+7
+],
+"title": "Will there ever be a mile-high skyscraper?",
+"src": "TED-Ed · YouTube"
+},
+"words": [
+[
+"skyscraper",
+"a very tall modern building"
+],
+[
+"architect",
+"a person who designs buildings"
+],
+[
+"weight",
+"how heavy something is"
+],
+[
+"concrete",
+"a hard building material made from cement, sand and water"
+],
+[
+"steel",
+"a very strong metal"
+],
+[
+"lift",
+"a machine that carries people up and down in a building"
+],
+[
+"wind",
+"moving air"
+],
+[
+"sway",
+"to move slowly from side to side"
+]
+]
+},
+"ifge-b1-8-1": {
+"article": {
+"url": "https://wis-wander.weizmann.ac.il/node/11130",
+"slides": [
+7,
+8,
+9
+],
+"title": "The Mass of Human-Made Materials Now Equals the Planet’s Biomass"
+},
+"words": [
+[
+"material",
+"what something is made of"
+],
+[
+"mass",
+"the amount of matter in something; how heavy it is"
+],
+[
+"produce",
+"to make something, usually in large amounts"
+],
+[
+"double",
+"to become twice as big"
+],
+[
+"road",
+"a hard surface for cars and other vehicles"
+],
+[
+"living things",
+"plants, animals and other things that are alive"
+],
+[
+"tipping point",
+"the moment when a big change happens"
+],
+[
+"estimate",
+"to guess a number or size carefully, using information"
+]
+]
+},
+"ifge-b1-8-2": {
+"podcast": {
+"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-250710",
+"slides": [
+7
+],
+"title": "Do you need to declutter your home?",
+"series": "6 Minute English"
+},
+"words": [
+[
+"clutter",
+"things that fill a place in an untidy way"
+],
+[
+"declutter",
+"to remove things you don’t use from a place"
+],
+[
+"work overtime",
+"to work extra hard, using a lot of energy"
+],
+[
+"uplifted",
+"happier and more positive"
+],
+[
+"slowly but surely",
+"gradually, but in a way that gets results"
+],
+[
+"with all guns blazing",
+"with a lot of energy and enthusiasm, often too much"
+],
+[
+"bite off more than you can chew",
+"to try to do something too difficult"
+],
+[
+"minimalist",
+"a person who owns very few things"
+]
+]
+},
+"ifge-b1-8-3": {
+"video": {
+"yt": "_6xlNyWPpB8",
+"slides": [
+7
+],
+"title": "What really happens to the plastic you throw away?",
+"src": "TED-Ed · YouTube"
+},
+"words": [
+[
+"landfill",
+"a big place where rubbish is buried under the ground"
+],
+[
+"toxic",
+"poisonous; dangerous to living things"
+],
+[
+"decompose",
+"to break down slowly by natural processes"
+],
+[
+"current",
+"a strong movement of water in one direction"
+],
+[
+"food chain",
+"the order in which animals eat other animals and plants"
+],
+[
+"shred",
+"to cut or tear into very small pieces"
+],
+[
+"raw material",
+"a basic material used to make something new"
+],
+[
+"reuse",
+"to use something again"
+]
+]
+},
+"ifge-b1-9-1": {
+"article": {
+"url": "https://news-archive.exeter.ac.uk/2020/february/title_778479_en.html",
+"slides": [
+7,
+8,
+9
+],
+"title": "Trial finds benefits to people and wildlife from beavers living wild in English countryside"
+},
+"words": [
+[
+"wildlife",
+"wild animals and plants"
+],
+[
+"extinct",
+"no longer existing anywhere"
+],
+[
+"release",
+"to let an animal go free"
+],
+[
+"dam",
+"a wall that stops water and makes a pool or lake"
+],
+[
+"flood",
+"a lot of water that covers land that is usually dry"
+],
+[
+"pollution",
+"dirty or harmful substances in air, water or soil"
+],
+[
+"trial",
+"a test to see how well something works"
+],
+[
+"benefit",
+"a good result or advantage"
+]
+]
+},
+"ifge-b1-9-2": {
+"podcast": {
+"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-251023",
+"slides": [
+7
+],
+"title": "Did a civilisation exist on Earth before humans?",
+"series": "6 Minute English"
+},
+"words": [
+[
+"civilisation",
+"a developed society with cities, laws and culture"
+],
+[
+"someone’s jaw dropped",
+"someone looked very shocked and surprised"
+],
+[
+"hypothesis",
+"an idea that can be tested to see if it is true"
+],
+[
+"fossil",
+"the remains of an old plant or animal kept in rock"
+],
+[
+"a tiny fraction",
+"a very small part"
+],
+[
+"the blink of an eye",
+"a very short time"
+],
+[
+"consensus",
+"general agreement"
+],
+[
+"trace",
+"a small sign that something existed"
+]
+]
+},
+"ifge-b1-9-3": {
+"video": {
+"yt": "VdZd5zYTKAw",
+"slides": [
+7
+],
+"title": "How the world’s first metro system was built",
+"src": "TED-Ed · YouTube"
+},
+"words": [
+[
+"traffic jam",
+"a long line of vehicles that cannot move"
+],
+[
+"tunnel",
+"a long passage under the ground"
+],
+[
+"dig",
+"to make a hole in the ground"
+],
+[
+"trench",
+"a long, narrow hole in the ground"
+],
+[
+"brick",
+"a block of hard material used to build walls"
+],
+[
+"setback",
+"a problem that stops progress for a time"
+],
+[
+"suburb",
+"an area where people live, outside the centre of a city"
+],
+[
+"passenger",
+"a person who travels in a vehicle but doesn’t drive it"
+]
+]
+},
+"ifge-b1-10-1": {
+"article": {
+"url": "https://www.chicagobooth.edu/media-relations-and-communications/press-releases/mom-was-wrong-you-should-talk-to-strangers",
+"slides": [
+7,
+8,
+9
+],
+"title": "Mom was wrong: You should talk to strangers"
+},
+"words": [
+[
+"stranger",
+"a person you don’t know"
+],
+[
+"commuter",
+"a person who travels to work or school every day"
+],
+[
+"journey",
+"travelling from one place to another"
+],
+[
+"predict",
+"to say what you think will happen"
+],
+[
+"connect",
+"to have a friendly, meaningful contact with someone"
+],
+[
+"silence",
+"a time when nobody speaks"
+],
+[
+"underestimate",
+"to think something is smaller or less than it really is"
+],
+[
+"social",
+"connected with meeting and spending time with people"
+]
+]
+},
+"ifge-b1-10-2": {
+"podcast": {
+"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-250703",
+"slides": [
+7
+],
+"title": "How do you say sorry?",
+"series": "6 Minute English"
+},
+"words": [
+[
+"apologise",
+"to say sorry"
+],
+[
+"it’s not every day that…",
+"this is very unusual"
+],
+[
+"cheeky",
+"a little rude, but in a funny way"
+],
+[
+"upfront about",
+"open and honest about something"
+],
+[
+"honorific",
+"showing respect to someone"
+],
+[
+"bow",
+"to bend your head or body forward to show respect"
+],
+[
+"sincere",
+"honest; really meant"
+],
+[
+"make things right",
+"to do something to fix a problem you caused"
+]
+]
+},
+"ifge-b1-10-3": {
+"video": {
+"yt": "MMmOLN5zBLY",
+"slides": [
+7
+],
+"title": "The benefits of a bilingual brain",
+"src": "TED-Ed · YouTube"
+},
+"words": [
+[
+"bilingual",
+"able to speak two languages well"
+],
+[
+"fluent",
+"able to speak a language easily and well"
+],
+[
+"mother tongue",
+"the first language you learn as a child"
+],
+[
+"accent",
+"the way people from a place pronounce words"
+],
+[
+"concept",
+"an idea of what something is"
+],
+[
+"advantage",
+"something that helps you or makes things better"
+],
+[
+"distraction",
+"something that takes your attention away"
+],
+[
+"delay",
+"to make something happen later"
+]
+]
+},
+"ifge-a2-1-1": {
+"article": {
+"url": "https://www.sydney.edu.au/news-opinion/news/2025/07/24/rethink-the-10000-a-day-step-goal-study-suggests.html",
+"slides": [
+7,
+8,
+9
+],
+"title": "Rethink the 10,000 a day step goal, study suggests"
+},
+"words": [
+[
+"step",
+"one movement of your foot when you walk"
+],
+[
+"healthy",
+"good for your body; not ill"
+],
+[
+"risk",
+"the chance that something bad will happen"
+],
+[
+"goal",
+"something you want to do"
+],
+[
+"study",
+"work that scientists do to learn about something"
+],
+[
+"scientist",
+"a person who works in science"
+],
+[
+"count",
+"to find how many there are"
+],
+[
+"enough",
+"as much as you need"
+]
+]
+},
+"ifge-a2-1-2": {
+"podcast": {
+"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/260828",
+"slides": [
+7
+],
+"title": "Talking about housework",
+"series": "6 Minute English"
+},
+"words": [
+[
+"housework",
+"all the jobs you do to keep a home clean and tidy"
+],
+[
+"chore",
+"one job at home, like washing the dishes"
+],
+[
+"laundry",
+"washing clothes"
+],
+[
+"vacuum",
+"to clean the floor with a machine that sucks up dirt"
+],
+[
+"sweep",
+"to clean the floor with a brush"
+],
+[
+"mop",
+"to clean the floor with water"
+],
+[
+"tidy",
+"with everything in the right place"
+],
+[
+"put off",
+"to decide to do something later"
+]
+]
+},
+"ifge-a2-1-3": {
+"video": {
+"yt": "dqONk48l5vY",
+"slides": [
+7
+],
+"title": "What would happen if you didn’t sleep?",
+"src": "TED-Ed · YouTube"
+},
+"words": [
+[
+"awake",
+"not sleeping"
+],
+[
+"tired",
+"needing to rest or sleep"
+],
+[
+"brain",
+"the part of your head you think with"
+],
+[
+"memory",
+"the ability to remember things"
+],
+[
+"mood",
+"how you feel"
+],
+[
+"teenager",
+"a person aged 13 to 19"
+],
+[
+"adult",
+"a grown-up person"
+],
+[
+"ill",
+"not healthy; sick"
+]
+]
+},
+"ifge-a2-2-1": {
+"article": {
+"url": "https://newsroom.heart.org/news/the-right-5-a-day-mix-is-2-fruit-and-3-vegetable-servings-for-longer-life",
+"slides": [
+7,
+8,
+9
+],
+"title": "The right 5-a-day mix is 2 fruit and 3 vegetable servings for longer life"
+},
+"words": [
+[
+"fruit",
+"food from a plant, often sweet, like an apple or an orange"
+],
+[
+"vegetable",
+"a plant we eat, like a carrot or a potato"
+],
+[
+"serving",
+"the amount of food for one person at one time"
+],
+[
+"juice",
+"a drink made from fruit"
+],
+[
+"leaf",
+"a flat green part of a plant"
+],
+[
+"diet",
+"the food you usually eat"
+],
+[
+"live longer",
+"to have a longer life"
+],
+[
+"plate",
+"a flat dish for food"
+]
+]
+},
+"ifge-a2-2-2": {
+"podcast": {
+"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/260911",
+"slides": [
+7
+],
+"title": "Talking about desserts",
+"series": "6 Minute English"
+},
+"words": [
+[
+"dessert",
+"sweet food at the end of a meal"
+],
+[
+"pudding",
+"another word for dessert, common in the UK"
+],
+[
+"have a sweet tooth",
+"to love sweet food"
+],
+[
+"starter",
+"a small dish at the start of a meal"
+],
+[
+"sour",
+"with a taste like a lemon"
+],
+[
+"homemade",
+"made at home, not in a shop"
+],
+[
+"flavour",
+"the taste of something"
+],
+[
+"filling",
+"making you feel full"
+]
+]
+},
+"ifge-a2-2-3": {
+"video": {
+"yt": "lEXBxijQREo",
+"slides": [
+7
+],
+"title": "How sugar affects the brain",
+"src": "TED-Ed · YouTube"
+},
+"words": [
+[
+"sugar",
+"a sweet white or brown food"
+],
+[
+"tongue",
+"the part of your mouth that tastes food"
+],
+[
+"taste",
+"to have a flavour; to try food"
+],
+[
+"stomach",
+"the part of the body where food goes"
+],
+[
+"full",
+"not hungry after eating"
+],
+[
+"reward",
+"something good you get for doing something"
+],
+[
+"hidden",
+"difficult to see or find"
+],
+[
+"once in a while",
+"sometimes, not often"
+]
+]
+},
+"ifge-a2-3-1": {
+"article": {
+"url": "https://www.eurekalert.org/news-releases/565027",
+"slides": [
+7,
+8,
+9
+],
+"title": "Two hours a week is key dose of nature for health and wellbeing"
+},
+"words": [
+[
+"nature",
+"trees, plants, animals, rivers — not things made by people"
+],
+[
+"park",
+"a big green place in a town with grass and trees"
+],
+[
+"forest",
+"a big area with a lot of trees"
+],
+[
+"beach",
+"the sand next to the sea"
+],
+[
+"relax",
+"to rest and feel calm"
+],
+[
+"visit",
+"a time when you go to a place"
+],
+[
+"in a week",
+"in seven days"
+],
+[
+"local",
+"near your home"
+]
+]
+},
+"ifge-a2-3-2": {
+"podcast": {
+"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/261113",
+"slides": [
+7
+],
+"title": "Talking about the countryside",
+"series": "6 Minute English"
+},
+"words": [
+[
+"countryside",
+"land outside towns and cities, with fields and hills"
+],
+[
+"village",
+"a very small town"
+],
+[
+"field",
+"an area of grass or land on a farm"
+],
+[
+"hill",
+"a small mountain"
+],
+[
+"fresh air",
+"clean air outside"
+],
+[
+"wildlife",
+"animals and birds that live in nature"
+],
+[
+"muddy",
+"wet and dirty with soft ground"
+],
+[
+"scenery",
+"what you can see in a place, like hills and lakes"
+]
+]
+},
+"ifge-a2-3-3": {
+"video": {
+"yt": "fKnAJCSGSdk",
+"slides": [
+7
+],
+"title": "Urbanization and the future of cities",
+"src": "TED-Ed · YouTube"
+},
+"words": [
+[
+"farm",
+"land where people grow food and keep animals"
+],
+[
+"grow",
+"to make plants come up from the ground"
+],
+[
+"move",
+"to go to live in a new place"
+],
+[
+"job",
+"work that you get money for"
+],
+[
+"wall",
+"a tall structure of stone or brick around or in a place"
+],
+[
+"road",
+"a way for cars or carts between places"
+],
+[
+"skyscraper",
+"a very tall building"
+],
+[
+"future",
+"the time after now"
+]
+]
+},
+"ifge-a2-4-1": {
+"article": {
+"url": "https://www.eurekalert.org/news-releases/847384",
+"slides": [
+7,
+8,
+9
+],
+"title": "University of Leicester announces discovery of King Richard III"
+},
+"words": [
+[
+"king",
+"a man from a royal family who rules a country"
+],
+[
+"battle",
+"a fight between two armies"
+],
+[
+"bury",
+"to put a dead person or a thing in the ground"
+],
+[
+"dig",
+"to make a hole in the ground"
+],
+[
+"skeleton",
+"all the bones of a body"
+],
+[
+"archaeologist",
+"a scientist who studies very old things from the ground"
+],
+[
+"car park",
+"a place where people leave their cars"
+],
+[
+"discover",
+"to find something for the first time"
+]
+]
+},
+"ifge-a2-4-2": {
+"podcast": {
+"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/261120",
+"slides": [
+7
+],
+"title": "Talking about embarrassing moments",
+"series": "6 Minute English"
+},
+"words": [
+[
+"embarrassed",
+"feeling silly when other people are watching"
+],
+[
+"embarrassing",
+"making you feel silly"
+],
+[
+"mortified",
+"very, very embarrassed"
+],
+[
+"go red",
+"when your face becomes red because you feel embarrassed"
+],
+[
+"wave",
+"to move your hand to say hello or goodbye"
+],
+[
+"hide",
+"to go where people can’t see you"
+],
+[
+"mistake",
+"something that is wrong"
+],
+[
+"laugh at",
+"to laugh because someone or something is funny or silly"
+]
+]
+},
+"ifge-a2-4-3": {
+"video": {
+"yt": "ibjUpk9Iagk",
+"slides": [
+7
+],
+"title": "The history of chocolate",
+"src": "TED-Ed · YouTube"
+},
+"words": [
+[
+"bean",
+"a seed of some plants that we can eat or use"
+],
+[
+"bitter",
+"with a strong taste that is not sweet"
+],
+[
+"money",
+"coins and notes that you use to buy things"
+],
+[
+"medicine",
+"something you take when you are ill"
+],
+[
+"rich",
+"having a lot of money"
+],
+[
+"powder",
+"very small dry pieces, like flour"
+],
+[
+"invent",
+"to make something new for the first time"
+],
+[
+"factory",
+"a building where people make things with machines"
+]
+]
+},
+"ifge-a2-5-1": {
+"article": {
+"url": "https://fbe.unimelb.edu.au/newsroom/retailers-encouraged-to-embrace-cashless-revolution",
+"slides": [
+7,
+8,
+9
+],
+"title": "Retailers encouraged to embrace cashless revolution"
+},
+"words": [
+[
+"cash",
+"money in coins and notes"
+],
+[
+"card",
+"a small plastic card from a bank that you pay with"
+],
+[
+"spend",
+"to use money to buy things"
+],
+[
+"save",
+"to keep money and not spend it"
+],
+[
+"price",
+"how much something costs"
+],
+[
+"shopper",
+"a person who buys things in shops"
+],
+[
+"wallet",
+"a small thing for keeping money and cards"
+],
+[
+"habit",
+"something you do often, without thinking"
+]
+]
+},
+"ifge-a2-5-2": {
+"podcast": {
+"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/261204",
+"slides": [
+7
+],
+"title": "Talking about online shopping",
+"series": "6 Minute English"
+},
+"words": [
+[
+"order",
+"to ask a shop to send you something"
+],
+[
+"package",
+"a box or bag that comes by post"
+],
+[
+"return",
+"to send something back to the shop"
+],
+[
+"delivery",
+"when a shop brings things to your home"
+],
+[
+"review",
+"what a customer writes about a product"
+],
+[
+"track",
+"to follow where your order is"
+],
+[
+"quality",
+"how good or bad something is"
+],
+[
+"refurbished",
+"old, but repaired to be like new"
+]
+]
+},
+"ifge-a2-5-3": {
+"video": {
+"yt": "BiSYoeqb_VY",
+"slides": [
+7
+],
+"title": "The life cycle of a t-shirt",
+"src": "TED-Ed · YouTube"
+},
+"words": [
+[
+"cotton",
+"a soft material from a plant, used for clothes"
+],
+[
+"sew",
+"to join cloth with a needle and thread"
+],
+[
+"water",
+"the clear liquid in rivers and seas"
+],
+[
+"energy",
+"power that makes machines work"
+],
+[
+"ship",
+"a big boat that carries people or things"
+],
+[
+"dryer",
+"a machine that dries clothes"
+],
+[
+"second-hand",
+"not new; someone used it before"
+],
+[
+"throw away",
+"to put something in the rubbish"
+]
+]
+},
+"ifge-a2-6-1": {
+"article": {
+"url": "https://www.eurekalert.org/news-releases/979991",
+"slides": [
+7,
+8,
+9
+],
+"title": "Working a four-day week boosts employee wellbeing while preserving productivity, major six-month trial finds"
+},
+"words": [
+[
+"company",
+"a business that makes or sells things"
+],
+[
+"worker",
+"a person who works for a company"
+],
+[
+"pay",
+"the money you get for your work"
+],
+[
+"stressed",
+"worried and nervous because of problems"
+],
+[
+"meeting",
+"when people come together to talk about work"
+],
+[
+"day off",
+"a day when you don’t go to work"
+],
+[
+"sick",
+"ill, not healthy"
+],
+[
+"trial",
+"a test to see if something works"
+]
+]
+},
+"ifge-a2-6-2": {
+"podcast": {
+"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/260918",
+"slides": [
+7
+],
+"title": "Talking about hard jobs",
+"series": "6 Minute English"
+},
+"words": [
+[
+"customer",
+"a person who buys from a shop or company"
+],
+[
+"pick",
+"to take fruit or vegetables from a plant"
+],
+[
+"stressful",
+"making you feel worried"
+],
+[
+"exhausting",
+"making you very, very tired"
+],
+[
+"annoying",
+"making you a little angry"
+],
+[
+"angry",
+"feeling very unhappy with someone"
+],
+[
+"fault",
+"when a problem is because of you"
+],
+[
+"take it personally",
+"to think that a criticism is about you"
+]
+]
+},
+"ifge-a2-6-3": {
+"video": {
+"yt": "2rvLEJrQm7g",
+"slides": [
+7
+],
+"title": "A day in the life of an ancient Egyptian doctor",
+"src": "TED-Ed · YouTube"
+},
+"words": [
+[
+"patient",
+"a person a doctor looks after"
+],
+[
+"broken",
+"in pieces; not working"
+],
+[
+"honey",
+"a sweet food that bees make"
+],
+[
+"garlic",
+"a small white vegetable with a strong taste"
+],
+[
+"scorpion",
+"a small desert animal with a sting in its tail"
+],
+[
+"sting",
+"a painful wound from an insect or animal"
+],
+[
+"heal",
+"to become healthy again; to make someone better"
+],
+[
+"student",
+"a person who is learning"
+]
+]
+},
+"ifge-a2-7-1": {
+"article": {
+"url": "https://www.ecu.edu.au/newsroom/articles/research/travel-could-be-the-best-defence-against-ageing",
+"slides": [
+7,
+8,
+9
+],
+"title": "Travel could be the best defence against ageing"
+},
+"words": [
+[
+"trip",
+"a short journey to a place and back"
+],
+[
+"tourist",
+"a person who travels for fun"
+],
+[
+"age",
+"to become older"
+],
+[
+"hiking",
+"walking a long way in the countryside or mountains"
+],
+[
+"meet",
+"to see and talk to new people for the first time"
+],
+[
+"safe",
+"not dangerous"
+],
+[
+"accident",
+"something bad that happens by chance, like a car crash"
+],
+[
+"abroad",
+"in or to another country"
+]
+]
+},
+"ifge-a2-7-2": {
+"podcast": {
+"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/261002",
+"slides": [
+7
+],
+"title": "Talking about airports",
+"series": "6 Minute English"
+},
+"words": [
+[
+"check in",
+"to tell the airline you are flying and give them your bags"
+],
+[
+"boarding pass",
+"the ticket that lets you get on the plane"
+],
+[
+"security",
+"the place where staff check your bags for dangerous things"
+],
+[
+"gate",
+"the place where you wait before you get on the plane"
+],
+[
+"board",
+"to get on a plane, train or ship"
+],
+[
+"catch a flight",
+"to get on your plane in time"
+],
+[
+"miss a flight",
+"to be too late for your plane"
+],
+[
+"luggage",
+"the bags you take when you travel"
+]
+]
+},
+"ifge-a2-7-3": {
+"video": {
+"yt": "ZFNstNKgEDI",
+"slides": [
+7
+],
+"title": "Why do airlines sell too many tickets?",
+"src": "TED-Ed · YouTube"
+},
+"words": [
+[
+"seat",
+"a place to sit"
+],
+[
+"airline",
+"a company that has planes and sells flights"
+],
+[
+"passenger",
+"a person who travels on a plane, bus or train"
+],
+[
+"show up",
+"to come to a place when people expect you"
+],
+[
+"empty",
+"with nothing or nobody inside"
+],
+[
+"full",
+"with no more space"
+],
+[
+"money back",
+"when a shop or company returns your money"
+],
+[
+"fair",
+"right and equal for everyone"
+]
+]
+},
+"ifge-a2-8-1": {
+"article": {
+"url": "https://www.eurekalert.org/news-releases/1001053",
+"slides": [
+7,
+8,
+9
+],
+"title": "Hobbies linked to lower depression levels among older people"
+},
+"words": [
+[
+"hobby",
+"something you do for fun in your free time"
+],
+[
+"free time",
+"time when you are not working or studying"
+],
+[
+"gardening",
+"growing flowers and vegetables in a garden"
+],
+[
+"crafts",
+"making things with your hands, like knitting or pottery"
+],
+[
+"club",
+"a group of people who meet to do something together"
+],
+[
+"volunteer",
+"to work for free to help people"
+],
+[
+"older people",
+"people aged about 65 and over"
+],
+[
+"satisfied",
+"happy with what you have"
+]
+]
+},
+"ifge-a2-8-2": {
+"podcast": {
+"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/261009",
+"slides": [
+7
+],
+"title": "Talking about the cinema",
+"series": "6 Minute English"
+},
+"words": [
+[
+"trailer",
+"a short advert for a new film"
+],
+[
+"popcorn",
+"a snack made from corn, sweet or salty"
+],
+[
+"screen",
+"the big white surface where you watch a film"
+],
+[
+"spectacular",
+"very exciting and beautiful to watch"
+],
+[
+"action film",
+"a film with fights, chases and lots of excitement"
+],
+[
+"comfortable",
+"nice and soft to sit on"
+],
+[
+"whisper",
+"to speak very quietly"
+],
+[
+"distraction",
+"something that stops you thinking about what you are doing"
+]
+]
+},
+"ifge-a2-8-3": {
+"video": {
+"yt": "hmFQqjMF_f0",
+"slides": [
+7
+],
+"title": "How playing sports benefits your body ... and your brain",
+"src": "TED-Ed · YouTube"
+},
+"words": [
+[
+"team",
+"a group of people who play or work together"
+],
+[
+"exercise",
+"moving your body to stay healthy"
+],
+[
+"strong",
+"with a lot of power in your body"
+],
+[
+"bone",
+"one of the hard white parts inside your body"
+],
+[
+"mood",
+"how you feel at a time"
+],
+[
+"lose",
+"to not win"
+],
+[
+"practise",
+"to do something many times to get better"
+],
+[
+"improve",
+"to get better"
+]
+]
+},
+"ifge-a2-9-1": {
+"article": {
+"url": "https://www.eurekalert.org/news-releases/870075",
+"slides": [
+7,
+8,
+9
+],
+"title": "Winner of the longest-lived vertebrate award goes to..."
+},
+"words": [
+[
+"shark",
+"a big fish with sharp teeth"
+],
+[
+"whale",
+"a very big sea animal that breathes air"
+],
+[
+"Arctic",
+"the very cold area around the North Pole"
+],
+[
+"deep",
+"going a long way down"
+],
+[
+"slowly",
+"not fast"
+],
+[
+"alive",
+"living, not dead"
+],
+[
+"eye",
+"the part of your body you see with"
+],
+[
+"record",
+"the best, biggest or longest ever"
+]
+]
+},
+"ifge-a2-9-2": {
+"podcast": {
+"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/261030",
+"slides": [
+7
+],
+"title": "Talking about the ocean",
+"series": "6 Minute English"
+},
+"words": [
+[
+"seaside",
+"a place next to the sea where people go on holiday"
+],
+[
+"sea creature",
+"an animal that lives in the sea"
+],
+[
+"octopus",
+"a sea animal with a soft body and eight arms"
+],
+[
+"dolphin",
+"a clever grey sea animal that jumps and plays"
+],
+[
+"threat",
+"something that can be dangerous"
+],
+[
+"pollution",
+"dirty or dangerous things in the air, water or land"
+],
+[
+"single-use plastic",
+"plastic you use once and then throw away"
+],
+[
+"get stuck",
+"to be unable to move or get out"
+]
+]
+},
+"ifge-a2-9-3": {
+"video": {
+"yt": "VLkKiVIBxXU",
+"slides": [
+7
+],
+"title": "Why the octopus brain is so extraordinary",
+"src": "TED-Ed · YouTube"
+},
+"words": [
+[
+"arm",
+"the long part of the body between the shoulder and the hand"
+],
+[
+"brain",
+"the part of the body that thinks"
+],
+[
+"bend",
+"to change the shape of something so it is not straight"
+],
+[
+"escape",
+"to get out of a place"
+],
+[
+"jar",
+"a glass container with a lid"
+],
+[
+"maze",
+"a puzzle of paths where it is easy to get lost"
+],
+[
+"soft",
+"not hard"
+],
+[
+"robot",
+"a machine that can move and do jobs"
+]
+]
+},
+"ifge-a2-10-1": {
+"article": {
+"url": "https://www.ox.ac.uk/news/2017-03-16-social-eating-connects-communities",
+"slides": [
+7,
+8,
+9
+],
+"title": "Social eating connects communities"
+},
+"words": [
+[
+"share",
+"to have or use something together with other people"
+],
+[
+"meal",
+"breakfast, lunch or dinner"
+],
+[
+"alone",
+"without other people"
+],
+[
+"neighbour",
+"a person who lives next to or near you"
+],
+[
+"community",
+"the people who live in one area"
+],
+[
+"survey",
+"a set of questions you ask many people"
+],
+[
+"close",
+"having a strong friendship"
+],
+[
+"busy",
+"with a lot of things to do"
+]
+]
+},
+"ifge-a2-10-2": {
+"podcast": {
+"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/261106",
+"slides": [
+7
+],
+"title": "Talking about weddings",
+"series": "6 Minute English"
+},
+"words": [
+[
+"bride",
+"a woman on her wedding day"
+],
+[
+"groom",
+"a man on his wedding day"
+],
+[
+"guest",
+"a person you invite to an event"
+],
+[
+"speech",
+"a talk you give to a group of people"
+],
+[
+"best man",
+"the groom’s close friend who helps him and gives a speech"
+],
+[
+"bridesmaid",
+"a close friend of the bride who helps her"
+],
+[
+"traditional",
+"the way people usually do it in a culture"
+],
+[
+"low key",
+"quiet, with not many people"
+]
+]
+},
+"ifge-a2-10-3": {
+"video": {
+"yt": "WiTgn5QH_HU",
+"slides": [
+7
+],
+"title": "Why do we feel nostalgia?",
+"src": "TED-Ed · YouTube"
+},
+"words": [
+[
+"memory",
+"something you remember from the past"
+],
+[
+"miss",
+"to feel sad because someone or something is not with you"
+],
+[
+"homesick",
+"sad because you are far from home"
+],
+[
+"soldier",
+"a person in an army"
+],
+[
+"illness",
+"when you are not healthy"
+],
+[
+"ban",
+"to say officially that people can’t do something"
+],
+[
+"advert",
+"a short film or picture that tries to sell something"
+],
+[
+"generous",
+"happy to give things to other people"
 ]
 ]
 }

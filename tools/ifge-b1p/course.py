@@ -23,3 +23,6 @@ APP_HEAD = ('/* IF General English B1+ · Video (19 Dec 2026): the app side of t
 BOOKLET_TITLE = 'IF General English B1+'
 BOOKLET_BLURB = 'Worksheets for all 12 units and 36 lessons: IF texts about real research, BBC podcasts and TED-Ed videos, with key words, grammar, speaking and writing. Answer keys are at the back.'
 BOOKLET_LEVEL = 'B1+ Intermediate Plus · teens and adults'
+
+# Worksheet note under 'The real article' (the PET default says 'written for young people').
+MEDIA_NOTES = {'article': 'Scan the code on page 1 to read the original article at home. Compare it with the IF text: what extra details does it give?'}

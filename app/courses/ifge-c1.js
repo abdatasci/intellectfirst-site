@@ -1,6 +1,6 @@
-/* IF General English C1 · Video (13 Dec 2026): the app side of the class course (IF Online Classroom, 30 video lessons).
-   Built by a script from the lesson data. Videos play from YouTube, podcasts from the BBC, articles open on the Guardian:
-   nothing is copied; the questions and examples are IF Academy's own. */
+/* IF General English C1 · Video (19 Dec 2026): the app side of the class course in IF Online Classroom (decks ifge-c1-<unit>-<lesson>).
+   Built by tools/pet-teens/build.py with tools/ifge-c1/course.py — do not edit by hand. Videos and podcasts play from YouTube or the BBC;
+   the readings are IF Academy's own texts written from the facts of the credited originals. All questions are IF Academy's own. */
 IFX.course({
 "id": "ifge-c1",
 "track": "general",
@@ -8,13 +8,28 @@ IFX.course({
 "icon": "🎬",
 "video": true,
 "title": "IF General English C1 · Video",
-"sub": "TED-Ed videos, Guardian articles, BBC podcasts",
-"blurb": "The course you study in class: for each lesson the key words, the TED-Ed video, the grammar, the Guardian article and the BBC 6 Minute English podcast, with questions after each.",
+"sub": "Real articles, BBC podcasts and TED-Ed videos",
+"blurb": "The course you study in class: in each unit an IF version of a real article, a BBC Learning English podcast and a TED-Ed video, with the key words, the grammar, speaking and writing around them.",
 "units": [
 {
 "id": "u1",
 "title": "The mind at work",
 "topic": "Lessons 1.1–1.3",
+"talk": [
+"Photo talk · Imagine a photo of a person resting their head on folded hands at a desk with a laptop and headphones. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a young man holding his head in his hands in front of a laptop. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · How can the company help staff stop putting things off? Talk about: a time-management course, shorter, clearer deadlines, a no-blame culture, phones off in meetings, a coach for each team, smaller weekly goals.",
+"Is reading really more restful than going for a walk? Why might that be?",
+"Where is the line between healthy pressure and overwhelm?",
+"Photo talk · Imagine a photo of a woman sitting in an armchair reading a book, on an old film photograph. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a young woman working at a laptop in a busy office, looking tense. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · How can the college reduce exam stress? Talk about: a quiet reading room, free counselling sessions, shorter exams, a ban on emails after 8 p.m., study skills workshops, a day off before exams.",
+"Discuss and decide · How should the new school support languages? Talk about: half the subjects taught in a second language, a language from age four, exchange visits abroad, native-speaker assistants, clubs for families’ home languages, a free choice of languages.",
+"Photo talk · Imagine a photo of a grandfather helping his grandson with homework at a table. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of two women smiling and talking across a white table. Describe it for one minute: who, where, what is happening, how they feel.",
+"Should every child learn at least two languages at school?",
+"Is it worth starting a new language after sixty? Why?"
+],
 "lessons": [
 {
 "id": "1.1v",
@@ -26,7 +41,7 @@ IFX.course({
 "p": "adjective",
 "d": "not based on reason or clear thinking",
 "e": "I know my fear of phone calls is irrational, but I still avoid them.",
-"ru": "иррациональный, нелогичный"
+"ru": "иррациональный"
 },
 {
 "w": "susceptible",
@@ -39,7 +54,7 @@ IFX.course({
 "w": "apathy",
 "p": "noun",
 "d": "a total lack of interest or energy",
-"e": "It isn’t laziness or apathy: she cares about the result too much.",
+"e": "It isn’t apathy: she cares about the result too much.",
 "ru": "апатия"
 },
 {
@@ -47,7 +62,7 @@ IFX.course({
 "p": "noun",
 "d": "a strong fear of something that is going to happen",
 "e": "He felt a sense of dread every time he opened the spreadsheet.",
-"ru": "сильный страх, ужас"
+"ru": "сильный страх"
 },
 {
 "w": "self-compassion",
@@ -61,108 +76,106 @@ IFX.course({
 "p": "verb",
 "d": "to make a bad situation continue",
 "e": "A culture of overwork perpetuates stress for everyone.",
-"ru": "увековечивать, поддерживать"
+"ru": "поддерживать, увековечивать"
+},
+{
+"w": "chronic",
+"p": "adjective",
+"d": "continuing for a long time or happening again and again",
+"e": "Chronic lateness can cost you your job.",
+"ru": "хронический"
+},
+{
+"w": "voluntarily",
+"p": "adverb",
+"d": "because you choose to, not because you must",
+"e": "Nobody forced him; he left voluntarily.",
+"ru": "добровольно"
 }
 ]
 },
 {
-"id": "1.1w",
-"type": "video",
-"title": "1.1 Video: Why you procrastinate even when it feels bad",
-"yt": "FWTNMzK9vG4",
-"intro": "A TED-Ed video. Watch it once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"id": "1.1r",
+"type": "reading",
+"title": "1.1 Reading: Why we put things off",
+"text": "Fuschia Sirois, a professor of psychology at Durham University, has spent more than twenty years studying why people put things off. She has heard so many painful stories along the way that she decided to write a practical, research-based guide, published by the American Psychological Association.\n\nHer definition is precise. Procrastination is not simply doing things later; it is the unnecessary and voluntary delay of an important task, even though you know the delay is likely to do you harm. Deciding sensibly that a job can wait is not procrastination at all.\n\nThe numbers are striking. Between 80% and 95% of new university students procrastinate at least once, and around half do so chronically. Among adults, an estimated 15–25% are frequent procrastinators. The costs are real: chronic procrastination has been linked to stress, anxiety and shame, to insomnia, headaches and heart problems, and even to weaker job security and slower career progress.\n\nWhy do we do it? According to Sirois, procrastination stems not from laziness or poor organisation but from our emotions. We avoid tasks that trigger unpleasant feelings, and putting them aside brings instant relief. The trouble is that the relief does not last, and the problem returns, usually larger. This is why time-management courses rarely solve it on their own.\n\nSome researchers have spoken of “positive procrastination”, but Sirois rejects the idea: by definition, she argues, procrastination is harmful. Her advice is to work out what feelings are driving the delay and to stop beating yourself up. Even great writers have struggled: Margaret Atwood delayed The Handmaid’s Tale for three years and calls herself a world-class procrastinator.\n\nWritten by IF Academy from The Guardian article “‘There is hope’: expert writes guide to tackling procrastination” (4 August 2022).",
 "ex": [
 {
+"t": "tf",
+"q": "Better time management is the solution to procrastination.",
+"a": false,
+"why": "Myth: it is about emotions"
+},
+{
+"t": "tf",
+"q": "Most new university students procrastinate at least once.",
+"a": true,
+"why": "Fact: 80–95%"
+},
+{
+"t": "tf",
+"q": "Some procrastination is healthy, according to the expert.",
+"a": false,
+"why": "Myth: she says it is harmful by definition"
+},
+{
+"t": "tf",
+"q": "Being kinder to yourself can help you stop.",
+"a": true,
+"why": "Fact"
+},
+{
 "t": "mc",
-"q": "Which sentence is the best summary of the video?",
+"q": "Why did Sirois write her book?",
 "o": [
-"Procrastination is a time-management problem that discipline can fix.",
-"Procrastination is an emotional reaction to a task that feels threatening.",
-"Procrastination is a sign that the task is not really important to you."
+"Her university asked her to.",
+"She had heard many painful stories.",
+"She was a procrastinator herself.",
+"Students wanted a textbook."
 ],
 "a": 1
 },
 {
-"t": "tf",
-"q": "Every time you put a task off, you are procrastinating.",
-"a": false,
-"why": "Myth: choosing what can wait is good time management"
-},
-{
-"t": "tf",
-"q": "Procrastination is your brain trying to protect you.",
-"a": true,
-"why": "Fact: it treats the task as a threat"
-},
-{
-"t": "tf",
-"q": "People who procrastinate are usually lazy.",
-"a": false,
-"why": "Myth: many of them care too much"
-},
-{
-"t": "tf",
-"q": "The best cure is to be much stricter with yourself.",
-"a": false,
-"why": "Myth: self-criticism makes it worse"
+"t": "mc",
+"q": "Which of these is NOT procrastination, in her definition?",
+"o": [
+"delaying a task you know is important",
+"choosing sensibly to do a job later",
+"delaying even though it will cause harm",
+"putting something off for no good reason"
+],
+"a": 1
 },
 {
 "t": "mc",
-"q": "The amygdala’s job is to …",
+"q": "About how many students procrastinate chronically?",
 "o": [
-"not so bad",
-"adrenaline",
-"spot threats and process emotions"
+"15–25%",
+"about a third",
+"about half",
+"80–95%"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "It releases hormones such as …",
+"q": "What is the real cause of procrastination, according to Sirois?",
 "o": [
-"not so bad",
-"apathy",
-"adrenaline"
+"laziness",
+"poor organisation",
+"unpleasant emotions",
+"lack of intelligence"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "The prefrontal cortex is responsible for …",
+"q": "What does she think of “positive procrastination”?",
 "o": [
-"not so bad",
-"fight, flight or freeze",
-"long-term thinking, controlling emotions"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "The body’s stress response is called …",
-"o": [
-"long-term thinking, controlling emotions",
-"spot threats and process emotions",
-"fight, flight or freeze"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "Once students actually started studying, they said it was …",
-"o": [
-"not so bad",
-"adrenaline",
-"spot threats and process emotions"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "People are more prone to it if they have …",
-"o": [
-"anxiety, depression, shame",
-"low self-esteem",
-"adrenaline"
+"It is useful for creative people.",
+"She rejects the idea.",
+"It works only for adults.",
+"She has not studied it."
 ],
 "a": 1
 }
@@ -172,219 +185,65 @@ IFX.course({
 "id": "1.1g",
 "type": "grammar",
 "title": "1.1 Grammar: Cause and effect at C1",
-"rule": "<p>Rewrite each sentence with the word in capitals. The examples show the pattern.</p><ul><li>A lot of procrastination stems from fear of failure.</li><li>The longer you wait, the harder the task seems.</li><li>Procrastination is linked to anxiety.</li></ul>",
+"rule": "<p><b>stem from / arise from:</b> A lot of procrastination stems from fear of failure. — <i>effect + stem from + cause</i></p><p><b>trigger / reinforce / be linked to:</b> A difficult task triggers a fear response., The short relief reinforces the habit., Procrastination is linked to anxiety. — <i>cause + verb + effect</i></p><p><b>the + comparative, the + comparative:</b> The longer you wait, the harder the task seems. — <i>two changes that happen together</i></p>",
 "ex": [
 {
-"t": "order",
-"h": "Rewrite with STEMS: Fear of failure causes a lot of procrastination.",
-"a": "A lot of procrastination stems from fear of failure."
-},
-{
-"t": "order",
-"h": "Rewrite with THE… THE…: If you wait longer, the task seems harder.",
-"a": "The longer you wait, the harder the task seems."
-},
-{
-"t": "order",
-"h": "Rewrite with LINKED: Procrastination and anxiety often appear together.",
-"a": "Procrastination is linked to anxiety."
-},
-{
-"t": "order",
-"h": "Rewrite with TRIGGERS: A difficult task makes the body feel fear.",
-"a": "A difficult task triggers a fear response."
-},
-{
-"t": "order",
-"h": "Rewrite with REINFORCES: The short relief makes the habit stronger.",
-"a": "The short relief reinforces the habit."
-},
-{
-"t": "order",
-"h": "Rewrite with PRONE: Perfectionists often procrastinate.",
-"a": "Perfectionists are prone to procrastinating."
-}
+"t": "gap",
+"q": "Much of our stress ___ from unrealistic expectations.",
+"a": [
+"stems"
 ]
 },
 {
-"id": "1.1r",
-"type": "article",
-"title": "1.1 Reading: ‘There is hope’: expert writes guide to tackling procrastination",
-"url": "https://www.theguardian.com/science/2022/aug/04/procrastination-expert-guide-book-advice-fuschia-sirois",
-"intro": "The Guardian · 4 August 2022 · about 800 words. Read the whole article.",
-"ex": [
-{
-"t": "mc",
-"q": "The professor has studied procrastination for about twenty years.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "She thinks a time-management course is a good first step.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Almost all new students procrastinate at least once.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "About half of students procrastinate chronically.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "She accepts that some procrastination can be positive.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "In her definition, the person knows the delay will do harm.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Men procrastinate more than women.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "Chronic procrastination has been linked to sleep and heart problems.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "match",
-"p": [
-[
-"taking a toll on",
-"having a damaging effect on"
-],
-[
-"beating themselves up",
-"criticising themselves harshly"
-],
-[
-"chronically",
-"all the time, over a long period"
-],
-[
-"come back to haunt",
-"to return later and cause trouble"
+"t": "gap",
+"q": "Loud noises can ___ a panic attack in some people.",
+"a": [
+"trigger"
 ]
+},
+{
+"t": "gap",
+"q": "Poor sleep has been ___ to weaker memory.",
+"a": [
+"linked"
+]
+},
+{
+"t": "gap",
+"q": "The ___ you practise, the easier it gets.",
+"a": [
+"more"
+]
+},
+{
+"t": "gap",
+"q": "Every time you avoid the task, you ___ the habit.",
+"a": [
+"reinforce"
+]
+},
+{
+"t": "gap",
+"q": "Perfectionists are ___ to procrastinating.",
+"a": [
+"prone"
+]
+},
+{
+"t": "gap",
+"q": "The problem ___ from a simple misunderstanding.",
+"a": [
+"arose"
+]
+},
+{
+"t": "gap",
+"q": "The longer the wait, the ___ the anxiety.",
+"a": [
+"greater"
 ]
 }
 ]
-},
-{
-"id": "1.1l",
-"type": "podcast",
-"title": "1.1 Podcast: Why do we procrastinate?",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2023/ep-230216",
-"intro": "BBC Learning English · 6 Minute English · 16 February 2023 · 6 min. Listen once for the quiz answer, then again for the questions.",
-"ex": [
-{
-"t": "mc",
-"q": "The programme’s question: How many people procrastinate so much that it gets in the way of daily life?",
-"o": [
-"10 percent",
-"20 percent",
-"30 percent"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "What reason has the comedian always given himself for leaving things late?",
-"o": [
-"It is emotional: she feels threatened.",
-"He works better under pressure.",
-"Life was short and dangerous, so instinct kept them alive."
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "How does Sam describe her own reaction to a mountain of work?",
-"o": [
-"It is emotional: she feels threatened.",
-"Life was short and dangerous, so instinct kept them alive.",
-"Break the task into stages; forgive yourself."
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Why was acting on impulse useful for our ancestors?",
-"o": [
-"Life was short and dangerous, so instinct kept them alive.",
-"Break the task into stages; forgive yourself.",
-"He works better under pressure."
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "What does the comedian think he gets from working at the last minute?",
-"o": [
-"Life was short and dangerous, so instinct kept them alive.",
-"Emotional gratification.",
-"It is emotional: she feels threatened."
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Which two pieces of advice does Neil give at the end?",
-"o": [
-"Life was short and dangerous, so instinct kept them alive.",
-"Emotional gratification.",
-"Break the task into stages; forgive yourself."
-],
-"a": 2
-}
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/200216_6_minute_english_why_do_we_procrastinate_download.mp3"
 },
 {
 "id": "1.2v",
@@ -392,297 +251,60 @@ IFX.course({
 "title": "1.2 Key words",
 "words": [
 {
-"w": "choke",
-"p": "verb",
-"d": "to fail at the key moment because of nerves",
-"e": "She knew every answer, but in the exam she simply choked.",
-"ru": "растеряться под давлением, «сломаться»"
+"w": "overwhelm",
+"p": "noun",
+"d": "an emotional state in which you feel you cannot cope",
+"e": "A wave of overwhelm hit her when she saw her inbox.",
+"ru": "перегруженность"
 },
 {
-"w": "at stake",
+"w": "chronic",
+"p": "adjective",
+"d": "continuing for a long time",
+"e": "Chronic stress can damage your health.",
+"ru": "хронический"
+},
+{
+"w": "burnout",
+"p": "noun",
+"d": "exhaustion caused by working too hard for too long",
+"e": "After ten years of seventy-hour weeks, he suffered burnout.",
+"ru": "выгорание"
+},
+{
+"w": "nerves",
+"p": "noun",
+"d": "feelings of worry before something important",
+"e": "A few nerves before a speech are normal.",
+"ru": "нервы, волнение"
+},
+{
+"w": "sharpen the mind",
 "p": "phrase",
-"d": "that can be won or lost",
-"e": "With a place in the final at stake, nobody wanted to take the penalty.",
-"ru": "на кону"
+"d": "to make you think more clearly",
+"e": "A deadline really sharpens the mind.",
+"ru": "обострять ум"
 },
 {
-"w": "preoccupied",
+"w": "one-size-fits-all",
 "p": "adjective",
-"d": "thinking about one thing so much that you notice little else",
-"e": "He was so preoccupied with the result that he forgot to enjoy the game.",
-"ru": "озабоченный, поглощённый мыслями"
+"d": "designed to suit everyone, whether it does or not",
+"e": "There’s no one-size-fits-all cure for stress.",
+"ru": "универсальный, «для всех»"
 },
 {
-"w": "overanalyse",
+"w": "to-do list",
+"p": "noun",
+"d": "a list of tasks you need to do",
+"e": "My to-do list gets longer every day.",
+"ru": "список дел"
+},
+{
+"w": "cope",
 "p": "verb",
-"d": "to think about something in too much detail",
-"e": "Don’t overanalyse it: you have done this a hundred times.",
-"ru": "слишком много анализировать"
-},
-{
-"w": "self-conscious",
-"p": "adjective",
-"d": "nervous about what other people think of you",
-"e": "Teenagers often feel self-conscious when they speak a foreign language.",
-"ru": "стеснительный, неуверенный"
-},
-{
-"w": "consistent",
-"p": "adjective",
-"d": "performing in the same way every time",
-"e": "Great players are not always brilliant, but they are consistent.",
-"ru": "последовательный, стабильный"
-}
-]
-},
-{
-"id": "1.2w",
-"type": "video",
-"title": "1.2 Video: How to stay calm under pressure",
-"yt": "CqgmozFr_GM",
-"intro": "A TED-Ed video. Watch it once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
-"ex": [
-{
-"t": "mc",
-"q": "Which sentence is the best summary of the video?",
-"o": [
-"Choking is caused by a lack of practice and preparation.",
-"Choking is mostly a problem of focus: pressure pulls attention to worries or to technique.",
-"Choking is a matter of personality and cannot really be changed."
-],
-"a": 1
-},
-{
-"t": "tf",
-"q": "Choking under pressure happens mainly to beginners.",
-"a": false,
-"why": "Myth: automatic, well-practised skills are most at risk"
-},
-{
-"t": "tf",
-"q": "Under pressure, hard thinking tasks suffer more than easy ones.",
-"a": true,
-"why": "Fact: stress uses up working memory"
-},
-{
-"t": "tf",
-"q": "Thinking carefully about your technique helps you perform.",
-"a": false,
-"why": "Myth: it interrupts skills that should be automatic"
-},
-{
-"t": "tf",
-"q": "You can train yourself to perform well under pressure.",
-"a": true,
-"why": "Fact: practise under stress"
-},
-{
-"t": "mc",
-"q": "Both groups of theories say choking comes down to …",
-"o": [
-"the complex problems",
-"temporary “scratch pad”",
-"focus"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "Distraction theories: the mind is busy with …",
-"o": [
-"worries, doubts and fears",
-"less accurate",
-"deep breaths, a cue word"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Working memory is described as the brain’s …",
-"o": [
-"less accurate",
-"temporary “scratch pad”",
-"focus"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "In the maths study, stressed students did worse on …",
-"o": [
-"the complex problems",
-"deep breaths, a cue word",
-"less accurate"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Explicit monitoring: pressure makes people …",
-"o": [
-"the complex problems",
-"focus",
-"overanalyse the task"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "Golfers who focused on their stroke mechanics became …",
-"o": [
-"self-conscious, anxious",
-"less accurate",
-"temporary “scratch pad”"
-],
-"a": 1
-}
-]
-},
-{
-"id": "1.2g",
-"type": "grammar",
-"title": "1.2 Grammar: Unreal pasts",
-"rule": "<p>Rewrite each sentence with the word in capitals. The examples show the pattern.</p><ul><li>If she hadn’t thought about her technique, she wouldn’t have missed.</li><li>If he had practised under pressure, he would be confident now.</li><li>Had I known about routines, I would have used one.</li></ul>",
-"ex": [
-{
-"t": "order",
-"h": "Rewrite with IF: She thought about her technique, so she missed.",
-"a": "If she hadn’t thought about her technique, she wouldn’t have missed."
-},
-{
-"t": "order",
-"h": "Rewrite with IF: He didn’t practise under pressure, so he isn’t confident now.",
-"a": "If he had practised under pressure, he would be confident now."
-},
-{
-"t": "order",
-"h": "Rewrite with HAD: If I had known about routines, I would have used one.",
-"a": "Had I known about routines, I would have used one."
-},
-{
-"t": "order",
-"h": "Rewrite with SHOULD: If you feel nervous, take three deep breaths.",
-"a": "Should you feel nervous, take three deep breaths."
-},
-{
-"t": "order",
-"h": "Rewrite with BUT FOR: Without my coach, I would have given up.",
-"a": "But for my coach, I would have given up."
-},
-{
-"t": "order",
-"h": "Rewrite with WISH: I regret looking at the audience.",
-"a": "I wish I hadn’t looked at the audience."
-}
-]
-},
-{
-"id": "1.2r",
-"type": "article",
-"title": "1.2 Reading: Under pressure: why athletes choke",
-"url": "https://www.theguardian.com/sport/2020/nov/05/under-pressure-why-athletes-choke",
-"intro": "The Guardian · The long read · 5 November 2020. Read the opening section only: the story of Scott Boswell (about 900 words). Stop when the article turns to basketball.",
-"ex": [
-{
-"t": "mc",
-"q": "The final should have been the high point of Boswell’s career.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "He had played badly in the semi-final.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "He was told he was definitely playing less than an hour before the start.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "The coach’s question the night before planted a doubt in his mind.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "His bowling went wrong from the very first ball.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "As the crowd got louder, he slowed down to calm himself.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "His teammates came over to help him during the over.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Somerset won the match.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 2
-},
-{
-"t": "match",
-"p": [
-[
-"immersed in",
-"completely surrounded by, deep in"
-],
-[
-"catastrophic",
-"sudden and disastrous"
-],
-[
-"alien",
-"strange and unfamiliar"
-],
-[
-"farcical",
-"so bad that it is almost ridiculous"
-]
-]
+"d": "to deal successfully with something difficult",
+"e": "How do you cope with pressure at work?",
+"ru": "справляться"
 }
 ]
 },
@@ -691,11 +313,36 @@ IFX.course({
 "type": "podcast",
 "title": "1.2 Podcast: Why are we all so stressed?",
 "page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260423",
-"intro": "BBC Learning English · 6 Minute English · 23 April 2026 · 6 min. Listen once for the quiz answer, then again for the questions.",
+"series": "6 Minute English",
+"intro": "BBC Learning English · 6 Minute English · 23 Apr 2026 · 6 min. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
+"t": "tf",
+"q": "The programme mentions exams, work and the news as causes of stress.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "Overwhelm is described as an emotional state.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "The psychologist recommends one method that works for everyone.",
+"a": false,
+"why": "False: there is no one-size-fits-all approach"
+},
+{
+"t": "tf",
+"q": "Neil chooses the right answer to the quiz.",
+"a": false,
+"why": "False: the answer is reading for pleasure"
+},
+{
 "t": "mc",
-"q": "The programme’s question: According to the psychologist’s research, which activity do people find the most restful?",
+"q": "According to the psychologist’s research, which activity do people find the most restful?",
 "o": [
 "reading for pleasure",
 "walking in nature",
@@ -707,29 +354,39 @@ IFX.course({
 "t": "mc",
 "q": "What makes Neil feel stressed?",
 "o": [
-"Chronic stress and, in the end, burnout.",
-"They can sharpen your thinking; you may do better.",
-"Not having enough time to do something."
+"other people’s opinions",
+"not having enough time to do something",
+"travelling"
 ],
-"a": 2
+"a": 1
 },
 {
 "t": "mc",
-"q": "How does the psychologist describe “overwhelm”?",
+"q": "Who is the psychologist the programme hears from?",
 "o": [
-"An emotional state: you feel overloaded and unable to cope.",
-"Not having enough time to do something.",
-"It never ends: there is always something new."
+"Claudia Hammond",
+"Fuschia Sirois",
+"Ellen Bialystok"
 ],
 "a": 0
 },
 {
 "t": "mc",
+"q": "How does she describe “overwhelm”?",
+"o": [
+"a physical illness",
+"an emotional state where you feel overloaded and unable to cope",
+"a kind of laziness"
+],
+"a": 1
+},
+{
+"t": "mc",
 "q": "What can long-term overwhelm lead to?",
 "o": [
-"An emotional state: you feel overloaded and unable to cope.",
-"Chronic stress and, in the end, burnout.",
-"They can sharpen your thinking; you may do better."
+"better results",
+"chronic stress and, in the end, burnout",
+"a longer life"
 ],
 "a": 1
 },
@@ -737,24 +394,87 @@ IFX.course({
 "t": "mc",
 "q": "What does she say about nerves in an exam?",
 "o": [
-"Not having enough time to do something.",
-"An emotional state: you feel overloaded and unable to cope.",
-"They can sharpen your thinking; you may do better."
+"They always make you do worse.",
+"They can sharpen your thinking.",
+"You should take medicine for them."
 ],
-"a": 2
+"a": 1
 },
 {
 "t": "mc",
-"q": "Why should you stop worrying about your to-do list?",
+"q": "Why should you stop worrying about finishing your to-do list?",
 "o": [
-"They can sharpen your thinking; you may do better.",
 "It never ends: there is always something new.",
-"An emotional state: you feel overloaded and unable to cope."
+"Lists are bad for you.",
+"Your boss will do it."
 ],
-"a": 1
+"a": 0
 }
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/260423_6_minute_english_why_are_we_all_so_stressed_download.mp3"
+]
+},
+{
+"id": "1.2g",
+"type": "grammar",
+"title": "1.2 Grammar: Unreal pasts",
+"rule": "<p><b>inversion (no if):</b> Had I known about the deadline, I would have started earlier., Should you feel overwhelmed, take a break. — <i>had + subject + pp · should + subject + verb</i></p><p><b>but for / if it hadn’t been for:</b> But for my coach, I would have given up., If it hadn’t been for the break, I’d have burnt out. — <i>but for + noun</i></p><p><b>wish / if only + past perfect:</b> I wish I hadn’t taken on so much., If only I had said no! — <i>regret about the past</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "If I had known, I would have helped. → ___ known, I would have helped.",
+"a": [
+"Had I"
+]
+},
+{
+"t": "gap",
+"q": "If you need help, call me. → ___ need help, call me.",
+"a": [
+"Should you"
+]
+},
+{
+"t": "gap",
+"q": "Without her advice, I’d have failed. → ___ her advice, I’d have failed.",
+"a": [
+"But for"
+]
+},
+{
+"t": "gap",
+"q": "I regret saying yes. → I wish I ___ yes.",
+"a": [
+"hadn’t said"
+]
+},
+{
+"t": "gap",
+"q": "It’s a pity I didn’t rest. → If only I ___ rested.",
+"a": [
+"had"
+]
+},
+{
+"t": "gap",
+"q": "If they hadn’t warned us, we’d have missed it. → Had they ___ us, we’d have missed it.",
+"a": [
+"not warned"
+]
+},
+{
+"t": "gap",
+"q": "If it weren’t for the rain, we’d go out. → ___ for the rain, we’d go out.",
+"a": [
+"But"
+]
+},
+{
+"t": "gap",
+"q": "I’m sorry I took on so much work. → I wish I ___ so much work.",
+"a": [
+"hadn’t taken on"
+]
+}
+]
 },
 {
 "id": "1.3v",
@@ -772,8 +492,8 @@ IFX.course({
 "w": "acquire",
 "p": "verb",
 "d": "to learn or gain something gradually",
-"e": "Children acquire their first language without any formal teaching.",
-"ru": "приобретать, усваивать"
+"e": "Children acquire their first language without formal teaching.",
+"ru": "усваивать"
 },
 {
 "w": "plasticity",
@@ -786,22 +506,36 @@ IFX.course({
 "w": "holistic",
 "p": "adjective",
 "d": "considering the whole thing, not just the parts",
-"e": "Good teachers take a holistic view of a student, not just the test score.",
-"ru": "целостный, комплексный"
+"e": "Good teachers take a holistic view of a student.",
+"ru": "целостный"
 },
 {
 "w": "onset",
 "p": "noun",
 "d": "the beginning of an illness",
-"e": "Regular exercise may delay the onset of several diseases.",
+"e": "Exercise may delay the onset of several diseases.",
 "ru": "начало (болезни)"
 },
 {
 "w": "filter out",
 "p": "phrasal verb",
 "d": "to remove what you do not need",
-"e": "In a noisy café you have to filter out everything except your friend’s voice.",
+"e": "In a noisy café you have to filter out other voices.",
 "ru": "отсеивать"
+},
+{
+"w": "flawed",
+"p": "adjective",
+"d": "having a mistake that makes it less useful",
+"e": "The early studies were flawed.",
+"ru": "ошибочный, с изъяном"
+},
+{
+"w": "dementia",
+"p": "noun",
+"d": "a serious illness that affects memory and thinking",
+"e": "Her grandfather was diagnosed with dementia at 80.",
+"ru": "деменция"
 }
 ]
 },
@@ -810,18 +544,8 @@ IFX.course({
 "type": "video",
 "title": "1.3 Video: The benefits of a bilingual brain",
 "yt": "MMmOLN5zBLY",
-"intro": "A TED-Ed video. Watch it once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"intro": "TED-Ed · Mia Nacamulli · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
-{
-"t": "mc",
-"q": "Which sentence is the best summary of the video?",
-"o": [
-"Children should learn two languages early, because adults cannot learn well.",
-"Bilingual people are more intelligent than people with one language.",
-"Bilingualism may not make you smarter, but it keeps the brain healthier and more active."
-],
-"a": 2
-},
 {
 "t": "tf",
 "q": "A child who learns two languages at once will fall behind.",
@@ -830,15 +554,15 @@ IFX.course({
 },
 {
 "t": "tf",
-"q": "Adults who learn a language later can be more rational in it.",
+"q": "Adults may decide more rationally in a second language.",
 "a": true,
-"why": "Fact: less emotional bias in the second language"
+"why": "Fact: there is less emotional bias"
 },
 {
 "t": "tf",
 "q": "Being bilingual makes you more intelligent.",
 "a": false,
-"why": "Myth: not necessarily smarter, but a healthier brain"
+"why": "Myth: not smarter, but a healthier brain"
 },
 {
 "t": "tf",
@@ -848,63 +572,63 @@ IFX.course({
 },
 {
 "t": "mc",
-"q": "The two active language skills are …",
+"q": "Which sentence best summarises the video?",
+"o": [
+"Only children can really learn a second language.",
+"Bilinguals are more intelligent than monolinguals.",
+"Bilingualism may not make you smarter, but it keeps the brain healthier and more active."
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which two skills are described as “active”?",
 "o": [
 "speaking and writing",
 "listening and reading",
-"five years"
+"reading and writing"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "The two passive skills are …",
+"q": "A compound bilingual develops two languages with…",
 "o": [
-"filtering it through the first",
-"listening and reading",
-"speaking and writing"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "A compound bilingual develops two languages with …",
-"o": [
-"five years",
+"two separate sets of concepts",
 "one set of concepts",
-"plastic"
+"no grammar"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "A coordinate bilingual uses one language at school and the other …",
+"q": "A coordinate bilingual uses one language at school or work and the other…",
 "o": [
-"listening and reading",
-"filtering it through the first",
-"at home, with friends"
+"only in writing",
+"at home or with friends",
+"never"
 ],
-"a": 2
+"a": 1
 },
 {
 "t": "mc",
-"q": "A subordinate bilingual learns a second language by …",
+"q": "A subordinate bilingual learns a second language by…",
 "o": [
 "filtering it through the first",
-"grey matter",
-"listening and reading"
+"living abroad",
+"learning both at once"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Children may learn more easily because their brains are more …",
+"q": "Why may children learn languages more easily?",
 "o": [
-"at home, with friends",
-"one set of concepts",
-"plastic"
+"They are less shy.",
+"Their brains are more plastic.",
+"They have more free time."
 ],
-"a": 2
+"a": 1
 }
 ]
 },
@@ -912,219 +636,71 @@ IFX.course({
 "id": "1.3g",
 "type": "grammar",
 "title": "1.3 Grammar: Saying it carefully",
-"rule": "<p>Rewrite each sentence with the word in capitals. The examples show the pattern.</p><ul><li>Bilingualism was believed to slow children down.</li><li>Switching languages is thought to strengthen the brain.</li><li>Adults appear to be more rational in a second language.</li></ul>",
+"rule": "<p><b>passive reporting:</b> Bilingualism was believed to slow children down., The early studies are said to have been flawed. — <i>be + believed/thought/said + to (have done)</i></p><p><b>appear / seem / tend:</b> Adults appear to be more rational in a second language., Children tend to pick up accents easily. — <i>verb + to-infinitive</i></p><p><b>modal hedges:</b> Bilingualism may well delay dementia., This could be one reason why… — <i>may well = quite likely</i></p>",
 "ex": [
 {
-"t": "order",
-"h": "Rewrite with WAS: People believed that bilingualism slowed children down.",
-"a": "Bilingualism was believed to slow children down."
-},
-{
-"t": "order",
-"h": "Rewrite with IS THOUGHT: Researchers think that switching languages strengthens the brain.",
-"a": "Switching languages is thought to strengthen the brain."
-},
-{
-"t": "order",
-"h": "Rewrite with APPEAR: It seems that adults are more rational in a second language.",
-"a": "Adults appear to be more rational in a second language."
-},
-{
-"t": "order",
-"h": "Rewrite with MAY WELL: It is quite possible that bilingualism delays dementia.",
-"a": "Bilingualism may well delay dementia."
-},
-{
-"t": "order",
-"h": "Rewrite with ARE SAID: Scientists say that the early studies were flawed.",
-"a": "The early studies are said to have been flawed."
-},
-{
-"t": "order",
-"h": "Rewrite with TEND: Children usually pick up accents easily.",
-"a": "Children tend to pick up accents easily."
-}
+"t": "gap",
+"q": "Switching languages is ___ to strengthen the brain.",
+"a": [
+"thought"
 ]
 },
 {
-"id": "1.3r",
-"type": "article",
-"title": "1.3 Reading: Ellen Bialystok: Bilingual brains are more healthy",
-"url": "https://www.theguardian.com/technology/2011/jun/12/ellen-bialystok-bilingual-brains-more-healthy",
-"intro": "The Guardian · interview · June 2011 · about 900 words. Read the whole interview.",
-"ex": [
-{
-"t": "mc",
-"q": "The first sign of a bilingual advantage came from studies of elderly patients.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Bilingual children were better at judging grammar separately from meaning.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "When bilinguals use one language, the other one is switched off.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "In the Toronto study, bilingual patients were diagnosed about four years later.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Bialystok believes bilingualism stops people getting Alzheimer’s disease.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "She thinks learning a language late in life is probably good for the brain.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Most bilinguals became bilingual because life required it.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Bialystok herself grew up with two languages.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 2
-},
-{
-"t": "match",
-"p": [
-[
-"fortifies",
-"makes something stronger"
-],
-[
-"resolving",
-"settling a conflict"
-],
-[
-"accustomed to",
-"used to"
-],
-[
-"cumulative",
-"growing by adding one part to another"
+"t": "gap",
+"q": "Adults ___ to make fewer emotional decisions in a second language.",
+"a": [
+"appear"
 ]
+},
+{
+"t": "gap",
+"q": "Children ___ to pick up accents more easily than adults.",
+"a": [
+"tend"
+]
+},
+{
+"t": "gap",
+"q": "Being bilingual may ___ delay the onset of dementia.",
+"a": [
+"well"
+]
+},
+{
+"t": "gap",
+"q": "The first studies are said to ___ been flawed.",
+"a": [
+"have"
+]
+},
+{
+"t": "gap",
+"q": "Bilingualism was once ___ to confuse young children.",
+"a": [
+"believed"
+]
+},
+{
+"t": "gap",
+"q": "The results ___ to suggest a small advantage.",
+"a": [
+"seem"
+]
+},
+{
+"t": "gap",
+"q": "It is widely ___ that early learning helps pronunciation.",
+"a": [
+"accepted"
 ]
 }
 ]
 },
 {
-"id": "1.3l",
-"type": "podcast",
-"title": "1.3 Podcast: Learning multiple languages",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/250410",
-"intro": "BBC Learning English · 6 Minute English · 10 April 2025 · 6 min. Listen once for the quiz answer, then again for the questions.",
-"ex": [
-{
-"t": "mc",
-"q": "The programme’s question: Which country has the most official languages?",
-"o": [
-"Zimbabwe",
-"Switzerland",
-"Bolivia"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "What is a polyglot? Is Neil one?",
-"o": [
-"Bilinguals seem to show symptoms later.",
-"Someone who knows several languages. No, but Hannah is.",
-"Focus on one language, ignore the other, and switch."
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "What do bilingual children have to do when they speak?",
-"o": [
-"Focus on one language, ignore the other, and switch.",
-"Immerse yourself: go where people use the language.",
-"Bilinguals seem to show symptoms later."
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "What does the professor say about dementia?",
-"o": [
-"Focus on one language, ignore the other, and switch.",
-"Someone who knows several languages. No, but Hannah is.",
-"Bilinguals seem to show symptoms later."
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "Who helped whom in Victoria’s family?",
-"o": [
-"Immerse yourself: go where people use the language.",
-"Parents kept the children’s mother tongue alive; the children helped with Norwegian.",
-"Focus on one language, ignore the other, and switch."
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "What is Victoria’s tip for learners?",
-"o": [
-"Parents kept the children’s mother tongue alive; the children helped with Norwegian.",
-"Immerse yourself: go where people use the language.",
-"Bilinguals seem to show symptoms later."
-],
-"a": 1
-}
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/250410_6_minute_english_learning_multiple_languages_download.mp3"
+"id": "s",
+"type": "speaking",
+"title": "Speaking: photos, discussion and opinions",
+"ex": []
 },
 {
 "id": "c",
@@ -1133,114 +709,123 @@ IFX.course({
 "ex": [
 {
 "t": "mc",
-"q": "Which word means: “a strong fear of something that is going to happen”?",
+"q": "Which word or phrase means: “not based on reason or clear thinking”?",
 "o": [
-"acquire",
-"self-conscious",
-"dread"
+"cope",
+"to-do list",
+"irrational"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "Which word means: “to learn or gain something gradually”?",
+"q": "Which word or phrase means: “a total lack of interest or energy”?",
 "o": [
-"proficiency",
-"preoccupied",
-"acquire"
+"burnout",
+"apathy",
+"sharpen the mind"
 ],
-"a": 2
+"a": 1
 },
 {
 "t": "mc",
-"q": "Which word means: “not based on reason or clear thinking”?",
+"q": "Which word or phrase means: “being kind to yourself when you fail”?",
 "o": [
-"irrational",
-"at stake",
-"apathy"
+"dread",
+"self-compassion",
+"to-do list"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “continuing for a long time or happening again and again”?",
+"o": [
+"onset",
+"chronic",
+"cope"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “an emotional state in which you feel you cannot cope”?",
+"o": [
+"overwhelm",
+"onset",
+"dementia"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Which word means: “your level of skill in a language”?",
+"q": "Which word or phrase means: “exhaustion caused by working too hard for too long”?",
+"o": [
+"holistic",
+"burnout",
+"nerves"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to make you think more clearly”?",
+"o": [
+"sharpen the mind",
+"one-size-fits-all",
+"susceptible"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a list of tasks you need to do”?",
+"o": [
+"acquire",
+"to-do list",
+"sharpen the mind"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “your level of skill in a language”?",
 "o": [
 "irrational",
 "proficiency",
-"overanalyse"
+"sharpen the mind"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "Which word means: “performing in the same way every time”?",
+"q": "Which word or phrase means: “the brain’s ability to change and adapt”?",
 "o": [
-"acquire",
-"consistent",
-"at stake"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "The brain’s ___ is greatest in early childhood.",
-"o": [
-"dread",
-"self-compassion",
-"plasticity"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "It isn’t laziness or ___: she cares about the result too much.",
-"o": [
-"consistent",
-"apathy",
-"plasticity"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "With a place in the final ___, nobody wanted to take the penalty.",
-"o": [
-"acquire",
-"choked",
-"at stake"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "Tired students are more ___ to distraction.",
-"o": [
-"irrational",
 "susceptible",
-"perpetuates"
+"plasticity",
+"overwhelm"
 ],
 "a": 1
 },
 {
-"t": "match",
-"p": [
-[
+"t": "mc",
+"q": "Which word or phrase means: “the beginning of an illness”?",
+"o": [
+"plasticity",
 "onset",
-"the beginning of an illness"
+"apathy"
 ],
-[
-"choke",
-"to fail at the key moment because of nerves"
-],
-[
-"preoccupied",
-"thinking about one thing so much that you notice little else"
-],
-[
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “having a mistake that makes it less useful”?",
+"o": [
 "filter out",
-"to remove what you do not need"
-]
-]
+"flawed",
+"to-do list"
+],
+"a": 1
 }
 ]
 }
@@ -1250,6 +835,21 @@ IFX.course({
 "id": "u2",
 "title": "Truth and trust",
 "topic": "Lessons 2.1–2.3",
+"talk": [
+"Photo talk · Imagine a photo of a smiling woman cooking with fresh vegetables and fruit in a bright kitchen. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a young man on a sofa looking seriously at his phone. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · How can the city help young people spot false health advice? Talk about: short videos made by real doctors, a lesson on checking sources in every school, a free helpline run by nurses, a law protecting the title “nutritionist”, a website that debunks popular myths, prizes for the best myth-busting video by students.",
+"Do you agree that schools teach science as a set of facts? Was that your experience?",
+"Why might some people trust a celebrity more than a scientist?",
+"Photo talk · Imagine a photo of an older doctor in a white coat explaining something to a patient across a desk. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of an elderly woman reading a newspaper on a sofa in front of a brick wall. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · How can the science week attract adults? Talk about: talks by famous scientists, hands-on experiments in the library, a stall in the market where people bring claims to check, free evening events, a science quiz in local cafés, visits to a real laboratory.",
+"Discuss and decide · Which rules would make the charts more honest? Talk about: bar charts always start at zero, every chart links to the original data, time ranges must be explained, figures shown per person, not only in totals, a short note on what the numbers mean, charts checked by a second editor.",
+"Photo talk · Imagine a photo of four colleagues around a table, pointing at printed charts. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a laptop screen showing bar charts and line graphs. Describe it for one minute: who, where, what is happening, how they feel.",
+"Should adverts that use misleading charts be fined?",
+"Is cherry-picking ever acceptable, for example in a job interview?"
+],
 "lessons": [
 {
 "id": "2.1v",
@@ -1257,161 +857,145 @@ IFX.course({
 "title": "2.1 Key words",
 "words": [
 {
+"w": "credible",
+"p": "adjective",
+"d": "able to be believed or trusted",
+"e": "She is a credible witness: she was there and has nothing to gain.",
+"ru": "заслуживающий доверия"
+},
+{
+"w": "anecdotal",
+"p": "adjective",
+"d": "based on personal stories, not careful research",
+"e": "The evidence for the diet is purely anecdotal.",
+"ru": "основанный на частных случаях"
+},
+{
 "w": "misconception",
 "p": "noun",
 "d": "a belief that many people hold but that is wrong",
-"e": "It is a common misconception that we use only ten per cent of our brains.",
+"e": "It is a misconception that we use only ten per cent of our brains.",
 "ru": "заблуждение"
-},
-{
-"w": "disinformation",
-"p": "noun",
-"d": "false facts spread on purpose to mislead people",
-"e": "The company was accused of spreading disinformation about its rival.",
-"ru": "дезинформация"
-},
-{
-"w": "distortion",
-"p": "noun",
-"d": "a change that makes something no longer true to the original",
-"e": "The film is a distortion of what really happened.",
-"ru": "искажение"
-},
-{
-"w": "threshold",
-"p": "noun",
-"d": "the level at which you start to notice or feel something",
-"e": "Some people have a very low pain threshold.",
-"ru": "порог"
-},
-{
-"w": "nuanced",
-"p": "adjective",
-"d": "showing small but important differences; not black and white",
-"e": "Her answer was more nuanced than a simple yes or no.",
-"ru": "тонкий, с нюансами"
 },
 {
 "w": "purported",
 "p": "adjective",
 "d": "said to be true, although this has not been proved",
-"e": "The purported benefits of the diet have never been tested.",
-"ru": "предполагаемый, якобы"
-},
-{
-"w": "culprit",
-"p": "noun",
-"d": "the person or thing responsible for a problem",
-"e": "Engineers found the culprit behind the power cut: a single loose cable.",
-"ru": "виновник"
+"e": "The purported benefits of the drink have never been tested.",
+"ru": "якобы, предполагаемый"
 },
 {
 "w": "scepticism",
 "p": "noun",
 "d": "an attitude of doubting that something is true",
-"e": "Treat any “miracle cure” with healthy scepticism.",
+"e": "Treat any miracle cure with healthy scepticism.",
 "ru": "скептицизм"
+},
+{
+"w": "oversimplify",
+"p": "verb",
+"d": "to make something seem simpler than it really is",
+"e": "The video oversimplifies a very complex illness.",
+"ru": "чрезмерно упрощать"
+},
+{
+"w": "unregulated",
+"p": "adjective",
+"d": "not controlled by official rules",
+"e": "The market for supplements is largely unregulated.",
+"ru": "нерегулируемый"
+},
+{
+"w": "debunk",
+"p": "verb",
+"d": "to show that a popular belief is false",
+"e": "Scientists quickly debunked the viral claim.",
+"ru": "развенчивать, опровергать"
 }
 ]
 },
 {
-"id": "2.1w",
-"type": "video",
-"title": "2.1 Video: Why people fall for misinformation",
-"yt": "hz6GULbowAk",
-"intro": "A TED-Ed video. Watch it once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"id": "2.1r",
+"type": "reading",
+"title": "2.1 Reading: Is it true? Health advice online",
+"text": "Short videos have become one of the main places where young people learn about health. In a survey by a fitness app, 87% of millennial and Gen Z TikTok users said they got at least some health advice from social media. Yet only about 2% of that advice was in line with public health guidelines.\n\nJonathan Stea, a clinical psychologist and the author of a book on mental health misinformation, calls much of this content “wellness woo”. He finds it in nutrition, skin care, parenting and psychology, and notices the same themes again and again: a distrust of mainstream medicine, the belief that anything natural must be good, and too much faith in personal stories.\n\nQualifications are not always what they seem. Danielle Shine, a registered dietitian, warns that a few letters after someone’s name do not automatically make them credible. In the UK and most US states the title “nutritionist” is not legally protected, so anyone can use it, whereas a registered dietitian has regulated training. Even people with scientific training, another researcher points out, can be taken in.\n\nWhy are false claims so persuasive? We are naturally drawn to ideas that confirm what we already believe. According to Michelle Wong, a chemistry PhD who teaches skin-care science, it is rare for health misinformation not to contain a grain of truth. Simple claims hook us, and frightening ones are shared quickly because people want to keep their friends safe.\n\nThe experts’ advice is practical. Check that a creator’s qualifications are relevant to the topic. Slow down, look for the original research and trace a claim back to its source. Learn which kinds of study carry the most weight, and be wary of absolute statements, quick fixes and promises of a single “root cause”.\n\nWritten by IF Academy from The Guardian article “Are you falling for wellness misinformation online? Here’s how to tell” (8 January 2025).",
 "ex": [
 {
-"t": "mc",
-"q": "Which sentence is the best summary of the video?",
-"o": [
-"The tongue map shows how careless scientists can mislead the public for a century.",
-"The tongue map shows how honest research can be distorted by retelling, simple pictures and our love of a neat story.",
-"The tongue map shows that textbooks cannot be trusted and should be replaced by original research."
-],
-"a": 1
-},
-{
 "t": "tf",
-"q": "Each part of the tongue detects a different taste.",
-"a": false,
-"why": "Myth: every taste can be sensed across the whole tongue"
-},
-{
-"t": "tf",
-"q": "The scientist behind the “tongue map” got his results wrong.",
-"a": false,
-"why": "Myth: his data were sound; later versions distorted them"
-},
-{
-"t": "tf",
-"q": "False facts always start with somebody who wants to deceive.",
-"a": false,
-"why": "Myth: many grow from honest mistakes"
-},
-{
-"t": "tf",
-"q": "A clear, simple story is easier to believe than a complicated truth.",
+"q": "Most young TikTok users in one survey get some health advice from social media.",
 "a": true,
-"why": "Fact: we like neat stories, and science is often messy"
+"why": "Fact: 87%"
+},
+{
+"t": "tf",
+"q": "Most of that advice matches public health guidelines.",
+"a": false,
+"why": "Myth: only about 2% does"
+},
+{
+"t": "tf",
+"q": "People with scientific training never fall for false health claims.",
+"a": false,
+"why": "Myth: they can be fooled too"
+},
+{
+"t": "tf",
+"q": "False health advice is usually completely untrue.",
+"a": false,
+"why": "Myth: it usually contains a grain of truth"
 },
 {
 "t": "mc",
-"q": "Hänig published his paper in the year …",
+"q": "About how much of the health advice in the survey matched official guidelines?",
 "o": [
-"simpler, with clear labels",
-"it was written in German",
-"1901"
+"87%",
+"about half",
+"about 2%",
+"none of it"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "According to the map, sweetness is detected at …",
+"q": "Which theme does Stea NOT mention?",
 "o": [
-"can be sensed all over the tongue",
-"the tip of the tongue",
-"it was written in German"
+"distrust of mainstream medicine",
+"the belief that natural is best",
+"too much faith in personal stories",
+"fear of new technology"
+],
+"a": 3
+},
+{
+"t": "mc",
+"q": "What is the difference between a nutritionist and a registered dietitian in the UK?",
+"o": [
+"A nutritionist earns more.",
+"Only a dietitian has regulated training.",
+"A dietitian cannot give advice online.",
+"There is no difference."
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "For the bitter taste, Hänig used …",
+"q": "Why are frightening claims shared quickly, according to Wong?",
 "o": [
-"quinine sulfate",
-"the tip of the tongue",
-"unintentional: the result of mistakes"
+"People want to keep others safe.",
+"They are always true.",
+"They earn money.",
+"They are short."
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "He was careful to note that every taste …",
+"q": "Which of these should make you most suspicious?",
 "o": [
-"simpler, with clear labels",
-"can be sensed all over the tongue",
-"1901"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Misinformation, unlike disinformation, is …",
-"o": [
-"it was written in German",
-"can be sensed all over the tongue",
-"unintentional: the result of mistakes"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "Few people could read the original because …",
-"o": [
-"unintentional: the result of mistakes",
-"the tip of the tongue",
-"it was written in German"
+"a link to the original study",
+"a qualification relevant to the topic",
+"a promise of a quick fix",
+"a careful, nuanced answer"
 ],
 "a": 2
 }
@@ -1421,160 +1005,164 @@ IFX.course({
 "id": "2.1g",
 "type": "grammar",
 "title": "2.1 Grammar: Reporting claims",
-"rule": "<p><b>Reporting verbs and their patterns</b></p><ul><li><b>claim / insist / maintain that</b> + clause</li><li><b>be said / believed / reported to</b> + verb</li><li><b>deny / admit</b> + -ing</li><li><b>warn (somebody) against</b> + -ing</li><li><b>credit somebody with</b> + -ing or noun</li><li><b>cast doubt on</b> + noun</li></ul>",
+"rule": "<p><b>claim / insist / maintain that:</b> Some creators claim that natural products are always safer., She insists that the tea works. — <i>verb + that + clause</i></p><p><b>be said / believed / thought to:</b> The drink is said to boost energy., The rumour is believed to have started online. — <i>be + pp + to (have) + verb</i></p><p><b>deny / admit / warn against + -ing:</b> He denied being paid for the video., Experts warn against trusting quick fixes. — <i>verb (+ preposition) + -ing</i></p>",
 "ex": [
 {
-"t": "order",
-"h": "Rewrite with INSISTED: Newspapers said: “You cannot taste sweetness at the back of the tongue.”",
-"a": "Newspapers insisted that you cannot taste sweetness at the back of the tongue."
-},
-{
-"t": "order",
-"h": "Rewrite with IS BELIEVED: People believe that the tongue has four taste zones.",
-"a": "The tongue is believed to have four taste zones."
-},
-{
-"t": "order",
-"h": "Rewrite with DENIES: “I did not say that each zone has only one taste,” says the researcher.",
-"a": "The researcher denies saying that each zone has only one taste."
-},
-{
-"t": "order",
-"h": "Rewrite with WARNED: “Don’t share a chart before you check it,” the teacher told us.",
-"a": "The teacher warned us against sharing a chart before checking it."
-},
-{
-"t": "order",
-"h": "Rewrite with CREDITED: People say that Hänig invented the tongue map.",
-"a": "Hänig is credited with inventing the tongue map."
-},
-{
-"t": "order",
-"h": "Rewrite with CASTS: New research makes the four-taste model look doubtful.",
-"a": "New research casts doubt on the four-taste model."
-}
+"t": "gap",
+"q": "The supplement is ___ to improve sleep, but nobody has tested it.",
+"a": [
+"said"
 ]
 },
 {
-"id": "2.1r",
-"type": "article",
-"title": "2.1 Reading: Are you falling for wellness misinformation online? Here’s how to tell",
-"url": "https://www.theguardian.com/wellness/2025/jan/08/health-misinformation-online-tips",
-"intro": "The Guardian · 8 January 2025. Read the introduction and the first two sections (about 900 words). Stop at the section about influencers’ purposes.",
-"ex": [
-{
-"t": "mc",
-"q": "Most young TikTok users in one survey get some health advice from social media.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Most of that advice matches public health guidelines.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Trained researchers never fall for false health information.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "In the UK, anyone can call themselves a nutritionist.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Qualified professionals never spread pseudoscience.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Health misinformation usually contains a small element of truth.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "People share frightening claims mainly to get more followers.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "The survey included users over the age of sixty.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 2
-},
-{
-"t": "match",
-"p": [
-[
-"rife with",
-"full of something bad"
-],
-[
-"anecdotal",
-"based on personal stories, not research"
-],
-[
-"debunked",
-"shown to be false"
-],
-[
-"credentials",
-"qualifications that show you can be trusted"
+"t": "gap",
+"q": "She ___ that the cure works, despite all the evidence.",
+"a": [
+"insists"
 ]
+},
+{
+"t": "gap",
+"q": "The influencer denied ___ paid for the post.",
+"a": [
+"being"
+]
+},
+{
+"t": "gap",
+"q": "Doctors warn ___ buying medicine from unknown websites.",
+"a": [
+"against"
+]
+},
+{
+"t": "gap",
+"q": "The story is believed ___ have started on a small forum.",
+"a": [
+"to"
+]
+},
+{
+"t": "gap",
+"q": "New studies have ___ doubt on the diet’s benefits.",
+"a": [
+"cast"
+]
+},
+{
+"t": "gap",
+"q": "He finally admitted ___ copied the figures from a blog.",
+"a": [
+"having"
+]
+},
+{
+"t": "gap",
+"q": "The company ___ that its product is safe, but refuses to publish the data.",
+"a": [
+"maintains"
 ]
 }
 ]
 },
 {
-"id": "2.1l",
+"id": "2.2v",
+"type": "vocab",
+"title": "2.2 Key words",
+"words": [
+{
+"w": "cosmology",
+"p": "noun",
+"d": "the study of how the universe began and what it is like",
+"e": "Her degree in cosmology led to a job at an observatory.",
+"ru": "космология"
+},
+{
+"w": "peer review",
+"p": "noun",
+"d": "the checking of a scientist’s work by other experts",
+"e": "The study is still waiting for peer review.",
+"ru": "рецензирование"
+},
+{
+"w": "double-check",
+"p": "verb",
+"d": "to examine something again to make sure it is correct",
+"e": "Always double-check the figures before you send them.",
+"ru": "перепроверять"
+},
+{
+"w": "duplicate",
+"p": "verb",
+"d": "to repeat something exactly",
+"e": "No other lab was able to duplicate the results.",
+"ru": "повторять, дублировать"
+},
+{
+"w": "cross the t’s and dot the i’s",
+"p": "idiom",
+"d": "to pay close attention to every detail",
+"e": "Our lawyer crossed the t’s and dotted the i’s.",
+"ru": "проработать все мелочи"
+},
+{
+"w": "regurgitate",
+"p": "verb",
+"d": "to repeat information without really understanding it",
+"e": "Exams that reward students for regurgitating notes teach very little.",
+"ru": "повторять бездумно"
+},
+{
+"w": "objective truth",
+"p": "noun",
+"d": "a fact that is not affected by opinion, bias or emotion",
+"e": "Science tries to get as close as possible to objective truth.",
+"ru": "объективная истина"
+},
+{
+"w": "bias",
+"p": "noun",
+"d": "a tendency to favour one side unfairly",
+"e": "The survey had a clear bias towards young people.",
+"ru": "предвзятость"
+}
+]
+},
+{
+"id": "2.2l",
 "type": "podcast",
-"title": "2.1 Podcast: Restoring trust in science",
+"title": "2.2 Podcast: Restoring trust in science",
 "page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2022/ep-220630",
-"intro": "BBC Learning English · 6 Minute English · 30 June 2022 · 6 min. Listen once for the quiz answer, then again for the questions.",
+"series": "6 Minute English",
+"intro": "BBC Learning English · 6 Minute English · 30 Jun 2022 · 6 min. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
+"t": "tf",
+"q": "Galileo was the first astronomer to say that the Earth goes round the Sun.",
+"a": false,
+"why": "False: it was Copernicus, in 1543"
+},
+{
+"t": "tf",
+"q": "Objective truth is not affected by human opinion or emotion.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "The astronomer thinks memorising facts is the most important part of science.",
+"a": false,
+"why": "False: knowing how to question things is"
+},
+{
+"t": "tf",
+"q": "Believing something strongly does not make it true.",
+"a": true,
+"why": "True"
+},
+{
 "t": "mc",
-"q": "The programme’s question: Who first had the correct idea that the Earth and the planets go round the Sun?",
+"q": "Who was the first astronomer to have the correct idea that the Earth and the planets go round the Sun?",
 "o": [
 "Nicolaus Copernicus",
 "Isaac Newton",
@@ -1584,61 +1172,134 @@ IFX.course({
 },
 {
 "t": "mc",
-"q": "What is the astronomer’s “real mission”?",
+"q": "Who is the scientist the programme hears from?",
 "o": [
-"To encourage scientific thinking among the public.",
-"As a bag of facts to repeat in an exam.",
-"Knowing how to question things."
+"Neil deGrasse Tyson",
+"Claudia Hammond",
+"Michelle Wong"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What must be possible before a result counts as a result?",
+"q": "What is his “real mission”?",
 "o": [
-"To encourage scientific thinking among the public.",
-"As a bag of facts to repeat in an exam.",
-"Other scientists must be able to repeat it."
+"to sell more books",
+"to encourage scientific thinking among the public",
+"to train astronauts"
 ],
-"a": 2
+"a": 1
 },
 {
 "t": "mc",
-"q": "What is this checking by other scientists called?",
+"q": "What happens in peer review?",
 "o": [
-"Peer review.",
-"Other scientists must be able to repeat it.",
-"Knowing how to question things."
+"Other scientists check that an experiment was done correctly.",
+"Students vote on the best experiment.",
+"The public pays for research."
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "How, in his view, is science wrongly taught in schools?",
+"q": "What do other scientists often do to check a result?",
 "o": [
-"To encourage scientific thinking among the public.",
-"Knowing how to question things.",
-"As a bag of facts to repeat in an exam."
+"They interview the author.",
+"They repeat the experiment.",
+"They read the newspapers."
 ],
-"a": 2
+"a": 1
 },
 {
 "t": "mc",
-"q": "What does he call the most important part of science?",
+"q": "What does he say about a result nobody else can reproduce?",
 "o": [
-"Knowing how to question things.",
-"Other scientists must be able to repeat it.",
-"Peer review."
+"It is still a result.",
+"It is not a result.",
+"It should be published quickly."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How is science taught in schools, in his view?",
+"o": [
+"as a set of facts to memorise for exams",
+"through too many experiments",
+"mainly through films"
 ],
 "a": 0
 }
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/220602_6min_english_science_download.mp3"
+]
 },
 {
-"id": "2.2v",
+"id": "2.2g",
+"type": "grammar",
+"title": "2.2 Grammar: Adding emphasis",
+"rule": "<p><b>what… is / was…:</b> What matters is whether others can repeat the result., What he wants is more questions, not more facts. — <i>what + clause + be + focus</i></p><p><b>it is / was… that / who…:</b> It was Copernicus who first put the Sun at the centre., It is the questions that matter. — <i>it + be + focus + that/who</i></p><p><b>not only / rarely + inversion:</b> Not only does peer review find errors, but it also builds trust., Rarely do we see how science really works. — <i>negative word + auxiliary + subject</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "___ scientists need is evidence that other people can repeat.",
+"a": [
+"What"
+]
+},
+{
+"t": "gap",
+"q": "It ___ Copernicus who first said that the Earth goes round the Sun.",
+"a": [
+"was"
+]
+},
+{
+"t": "gap",
+"q": "The reason people distrust experts ___ that they rarely see how science works.",
+"a": [
+"is"
+]
+},
+{
+"t": "gap",
+"q": "___ you need to ask is one simple question: how do you know?",
+"a": [
+"All"
+]
+},
+{
+"t": "gap",
+"q": "Not ___ does peer review find mistakes, but it also builds trust.",
+"a": [
+"only"
+]
+},
+{
+"t": "gap",
+"q": "___ do we hear about experiments that failed.",
+"a": [
+"Rarely"
+]
+},
+{
+"t": "gap",
+"q": "What surprised me most ___ how often results are checked.",
+"a": [
+"was"
+]
+},
+{
+"t": "gap",
+"q": "It was not until 1543 ___ Copernicus’s idea was published.",
+"a": [
+"that"
+]
+}
+]
+},
+{
+"id": "2.3v",
 "type": "vocab",
-"title": "2.2 Key words",
+"title": "2.3 Key words",
 "words": [
 {
 "w": "distort",
@@ -1658,7 +1319,7 @@ IFX.course({
 "w": "exaggerate",
 "p": "verb",
 "d": "to make something seem larger or more important than it is",
-"e": "A graph that starts at 95 instead of zero can exaggerate a tiny difference.",
+"e": "A graph that starts at 95 can exaggerate a tiny difference.",
 "ru": "преувеличивать"
 },
 {
@@ -1672,21 +1333,21 @@ IFX.course({
 "w": "taper off",
 "p": "phrasal verb",
 "d": "to become gradually smaller or weaker",
-"e": "Sales rose quickly in spring and then tapered off in the autumn.",
+"e": "Sales rose quickly in spring and then tapered off.",
 "ru": "постепенно снижаться"
 },
 {
 "w": "account for",
 "p": "phrasal verb",
 "d": "to include something when you calculate or explain",
-"e": "The figures do not account for the fact that the population has grown.",
-"ru": "составлять (долю); объяснять"
+"e": "The figures do not account for population growth.",
+"ru": "учитывать; составлять"
 },
 {
 "w": "hold steady",
 "p": "phrase",
 "d": "to stay at the same level",
-"e": "Economists expect prices to hold steady for the rest of the year.",
+"e": "Prices are expected to hold steady this year.",
 "ru": "оставаться стабильным"
 },
 {
@@ -1699,22 +1360,12 @@ IFX.course({
 ]
 },
 {
-"id": "2.2w",
+"id": "2.3w",
 "type": "video",
-"title": "2.2 Video: How to spot a misleading graph",
+"title": "2.3 Video: How to spot a misleading graph",
 "yt": "E91bGT9BjYk",
-"intro": "A TED-Ed video. Watch it once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"intro": "TED-Ed · Lea Gaslowitz · YouTube · 4 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
-{
-"t": "mc",
-"q": "Which sentence is the best summary of the video?",
-"o": [
-"Graphs are less reliable than words, so we should trust written reports instead.",
-"Graphs can mislead through scale, selection and missing context, so read the labels and ask what story is being told.",
-"Most graphs in advertising and politics contain invented numbers."
-],
-"a": 1
-},
 {
 "t": "tf",
 "q": "If the numbers in a graph are true, the graph cannot mislead.",
@@ -1729,7 +1380,7 @@ IFX.course({
 },
 {
 "t": "tf",
-"q": "A rising number of viewers proves that a programme is getting more popular.",
+"q": "A rising number of viewers proves that an event is getting more popular.",
 "a": false,
 "why": "Myth: the population grew too; the share held steady"
 },
@@ -1737,671 +1388,139 @@ IFX.course({
 "t": "tf",
 "q": "A change of half a degree in ocean temperature is too small to matter.",
 "a": false,
-"why": "Myth: it can cause massive ecological disruption"
+"why": "Myth: it can cause huge damage to sea life"
 },
 {
 "t": "mc",
-"q": "The 1992 advert claimed that the company made the most reliable …",
+"q": "Which sentence best summarises the video?",
 "o": [
-"trucks in America",
-"inconsistent",
-"context"
+"Graphs are less reliable than words.",
+"Graphs can mislead through scale, selection and missing context, so read them carefully.",
+"Most graphs contain invented numbers."
 ],
-"a": 0
+"a": 1
 },
 {
 "t": "mc",
-"q": "The scale on that graph only went from …",
+"q": "In the 1992 advert, what did a truck maker claim?",
 "o": [
-"inconsistent",
-"cherry-picking",
+"the cheapest trucks in America",
+"the most reliable trucks in America",
+"the fastest trucks in America"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What range did the scale on that graph cover?",
+"o": [
+"0 to 100 per cent",
+"50 to 100 per cent",
 "95 to 100 per cent"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "Zooming in on part of the y-axis makes a small difference look …",
+"q": "What does zooming in on part of the y-axis do to a small difference?",
 "o": [
-"cherry-picking",
-"much bigger (exaggerated)",
-"temperature data"
+"makes it look much bigger",
+"hides it",
+"makes it disappear"
 ],
-"a": 1
+"a": 0
 },
 {
 "t": "mc",
-"q": "On the unemployment chart, the scale of the x-axis was …",
+"q": "What is it called when you choose a time range that hides an important change?",
 "o": [
 "context",
-"inconsistent",
-"population growth"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Choosing a time range that hides an event is called …",
-"o": [
-"temperature data",
 "cherry-picking",
-"inconsistent"
+"peer review"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "The Super Bowl chart did not account for …",
+"q": "What did the chart of Super Bowl viewers fail to account for?",
 "o": [
-"much bigger (exaggerated)",
+"the price of tickets",
 "population growth",
-"95 to 100 per cent"
+"the weather"
 ],
 "a": 1
-}
-]
-},
-{
-"id": "2.2g",
-"type": "grammar",
-"title": "2.2 Grammar: Describing data",
-"rule": "<p><b>Precise ways to describe figures</b></p><ul><li><b>rise / fall by</b> + amount  (the change)</li><li><b>stand at / reach</b> + figure  (the level)</li><li><b>a twofold / threefold</b> increase</li><li><b>account for</b> + share  (make up)</li><li><b>level off / taper off</b>  (slow and stop)</li><li><b>barely / marginally / sharply</b> + verb or adjective</li></ul>",
-"ex": [
-{
-"t": "order",
-"h": "Rewrite with MARGINALLY: The first figure was 98% and the second was 96.5%.",
-"a": "The first figure was marginally higher than the second."
-},
-{
-"t": "order",
-"h": "Rewrite with TAPERED: Job losses became smaller and smaller towards the end of 2009.",
-"a": "Job losses tapered off towards the end of 2009."
-},
-{
-"t": "order",
-"h": "Rewrite with TWOFOLD: The number of viewers is now twice as high.",
-"a": "There has been a twofold increase in the number of viewers."
-},
-{
-"t": "order",
-"h": "Rewrite with ACCOUNT: Football fans are still the same share of all viewers.",
-"a": "Football fans still account for the same share of all viewers."
-},
-{
-"t": "order",
-"h": "Rewrite with BY: The ocean is half a degree warmer than before.",
-"a": "The temperature of the ocean has risen by half a degree."
-},
-{
-"t": "order",
-"h": "Rewrite with STANDS: The reliability figure is 98%.",
-"a": "The reliability figure stands at 98%."
-}
-]
-},
-{
-"id": "2.2r",
-"type": "article",
-"title": "2.2 Reading: Why you should never trust a data visualisation",
-"url": "https://www.theguardian.com/news/datablog/2013/jul/24/why-you-should-never-trust-a-data-visualisation",
-"intro": "The Guardian · Datablog · 24 July 2013 · about 1,200 words. Read the whole article.",
-"ex": [
-{
-"t": "mc",
-"q": "The writer wants readers to stop using data visualisations.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "The map of friendship networks was mentioned in a major newspaper.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Its creator chose the regions on the map by a strict statistical method.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Studies show that people take in diagrams faster than text.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "The colours of a graphic can affect how believable it seems.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "The criticisms of the second map were shared almost as widely as the map itself.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "The newspaper’s readers complain more about data in text than about data in graphics.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "The writer admits that he has made misleading graphics himself.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 2
-},
-{
-"t": "match",
-"p": [
-[
-"wholesale",
-"complete, affecting everything"
-],
-[
-"defensible",
-"possible to defend"
-],
-[
-"squinting",
-"looking with your eyes partly closed"
-],
-[
-"marked",
-"very noticeable"
-]
-]
-}
-]
-},
-{
-"id": "2.2l",
-"type": "podcast",
-"title": "2.2 Podcast: Are opinion polls accurate?",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2022/ep-221215",
-"intro": "BBC Learning English · 6 Minute English · 15 December 2022 · 6 min. Listen once for the quiz answer, then again for the questions.",
-"ex": [
-{
-"t": "mc",
-"q": "The programme’s question: In the 2016 referendum on leaving the European Union, how did Britain vote?",
-"o": [
-"51% leave, 49% remain",
-"52% leave, 48% remain",
-"52% remain, 48% leave"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "What is the job of an opinion pollster?",
-"o": [
-"A sample that represents the whole population.",
-"To ask people questions and find out what they think.",
-"What people thought of products such as toothpaste."
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "What did George Gallup first measure for an advertising agency?",
-"o": [
-"A sample that represents the whole population.",
-"A blank cheque: unlimited money and freedom.",
-"What people thought of products such as toothpaste."
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "What was he given to do this research?",
-"o": [
-"A sample that represents the whole population.",
-"To ask people questions and find out what they think.",
-"A blank cheque: unlimited money and freedom."
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "What does an accurate poll depend on?",
-"o": [
-"To ask people questions and find out what they think.",
-"A sample that represents the whole population.",
-"As less precise tools, not laser-like predictions."
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "How should we think of polls, according to the data journalist?",
-"o": [
-"What people thought of products such as toothpaste.",
-"To ask people questions and find out what they think.",
-"As less precise tools, not laser-like predictions."
-],
-"a": 2
-}
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/221215_6_minute_english_opinion_polls_DOWNLOAD.mp3"
-},
-{
-"id": "2.3v",
-"type": "vocab",
-"title": "2.3 Key words",
-"words": [
-{
-"w": "gatekeeper",
-"p": "noun",
-"d": "a person or organisation that controls what the public gets to see",
-"e": "Editors used to be the gatekeepers who decided what the public could read.",
-"ru": "привратник; тот, кто решает, что публиковать"
-},
-{
-"w": "outlet",
-"p": "noun",
-"d": "a newspaper, channel or website that publishes news",
-"e": "The story was covered by every major news outlet.",
-"ru": "СМИ, издание; канал"
-},
-{
-"w": "bias",
-"p": "noun",
-"d": "a tendency to favour one side unfairly",
-"e": "Good journalists try to keep their own bias out of their reports.",
-"ru": "предвзятость"
-},
-{
-"w": "verify",
-"p": "verb",
-"d": "to check that something is true",
-"e": "Always verify a quotation before you repeat it.",
-"ru": "проверять, подтверждать"
-},
-{
-"w": "refute",
-"p": "verb",
-"d": "to prove that a statement is false",
-"e": "The rumour was refuted within hours, but people kept sharing it.",
-"ru": "опровергать"
-},
-{
-"w": "anonymous",
-"p": "adjective",
-"d": "with a name that is not known or not given",
-"e": "The report relies on a single anonymous source.",
-"ru": "анонимный"
-},
-{
-"w": "unaccountable",
-"p": "adjective",
-"d": "not having to explain or answer for your actions",
-"e": "Someone who hides their name is unaccountable for what they say.",
-"ru": "неподотчётный"
-},
-{
-"w": "curate",
-"p": "verb",
-"d": "to select and organise things carefully",
-"e": "With so much online, we each have to curate our own news.",
-"ru": "отбирать, курировать"
-}
-]
-},
-{
-"id": "2.3w",
-"type": "video",
-"title": "2.3 Video: How to choose your news",
-"yt": "q-Y-z6HmRgI",
-"intro": "A TED-Ed video. Watch it once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
-"ex": [
-{
-"t": "mc",
-"q": "Which sentence is the best summary of the video?",
-"o": [
-"There is now so much news that the best solution is to follow one trusted source.",
-"We are freer than ever to choose our news, so we must take responsibility for checking and selecting it.",
-"Traditional newspapers and television were more reliable than the internet is today."
-],
-"a": 1
-},
-{
-"t": "tf",
-"q": "A few decades ago, people had far fewer news sources to choose from.",
-"a": true,
-"why": "Fact: a few papers and three or four TV networks"
-},
-{
-"t": "tf",
-"q": "In a breaking story, following every update keeps you best informed.",
-"a": false,
-"why": "Myth: check a few times a day and let the details emerge"
-},
-{
-"t": "tf",
-"q": "Words such as “likely” and “probably” show that a report is being careful or guessing.",
-"a": true,
-"why": "Fact: they help you separate fact from opinion"
-},
-{
-"t": "tf",
-"q": "Social media helps the truth to spread but not rumours.",
-"a": false,
-"why": "Myth: rumours spread before they can be verified"
-},
-{
-"t": "mc",
-"q": "A few decades ago, TV news came from only three or four …",
-"o": [
-"networks",
-"web search to verify it",
-"follow it in real time"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Public trust broke down after a series of …",
-"o": [
-"reporter",
-"networks",
-"scandals"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "With social media and blogs, every citizen became a potential …",
-"o": [
-"networks",
-"scandals",
-"reporter"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "One of the best ways to get the truth is to find the original …",
-"o": [
-"reporter",
-"anonymous sources",
-"material and judge for yourself"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "The more chaotic the story, the less you should …",
-"o": [
-"reporter",
-"scandals",
-"follow it in real time"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "When you cannot get the direct story, read coverage in …",
-"o": [
-"several different outlets",
-"networks",
-"web search to verify it"
-],
-"a": 0
 }
 ]
 },
 {
 "id": "2.3g",
 "type": "grammar",
-"title": "2.3 Grammar: Adding emphasis",
-"rule": "<p><b>Ways to add emphasis</b></p><ul><li><b>What</b> + clause + <b>is / was</b>…  (What matters is…)</li><li><b>It is / was</b>… <b>that</b>…  (It was X that…)</li><li><b>The reason (why)</b>… <b>is that</b>…</li><li><b>All</b> + clause + <b>is</b>…  (All you need is…)</li><li><b>Not only</b> + auxiliary + subject… <b>but also</b>…</li><li><b>Rarely / Never / Only then</b> + auxiliary + subject</li></ul>",
+"title": "2.3 Grammar: Describing data",
+"rule": "<p><b>rise / fall by · stand at / reach:</b> The temperature rose by half a degree., The figure stood at 98%. — <i>by = the change · at = the level</i></p><p><b>account for · hold steady · taper off:</b> Fans account for the same share of viewers., The ratings have held steady. — <i>share and trend verbs</i></p><p><b>adverbs of degree:</b> One figure was only marginally higher., Sales fell sharply in May. — <i>slightly · marginally · sharply · dramatically</i></p>",
 "ex": [
 {
-"t": "order",
-"h": "Rewrite with WHAT: You need to check the source.",
-"a": "What you need to do is check the source."
-},
-{
-"t": "order",
-"h": "Rewrite with IT: A series of scandals destroyed public trust.",
-"a": "It was a series of scandals that destroyed public trust."
-},
-{
-"t": "order",
-"h": "Rewrite with REASON: Rumours spread because people share before they read.",
-"a": "The reason rumours spread is that people share before they read."
-},
-{
-"t": "order",
-"h": "Rewrite with ALL: You only need a quick web search.",
-"a": "All you need is a quick web search."
-},
-{
-"t": "order",
-"h": "Rewrite with NOT ONLY: Social media spreads the truth faster, and it spreads rumours too.",
-"a": "Not only does social media spread the truth faster, but it also spreads rumours."
-},
-{
-"t": "order",
-"h": "Rewrite with RARELY: We rarely read past the headline.",
-"a": "Rarely do we read past the headline."
-}
+"t": "gap",
+"q": "The share of the company’s trucks still on the road stood ___ 98%.",
+"a": [
+"at"
 ]
 },
 {
-"id": "2.3r",
-"type": "article",
-"title": "2.3 Reading: Doomscrolling linked to poor physical and mental health, study finds",
-"url": "https://www.theguardian.com/society/2022/sep/06/doomscrolling-linked-to-poor-physical-and-mental-health-study-finds",
-"intro": "The Guardian · September 2022 · about 670 words. Read the whole article.",
-"ex": [
-{
-"t": "mc",
-"q": "Doomscrolling has become more common since the pandemic began.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "About one in six people in the study had a severe problem with news.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "The lead researcher says that checking the news more often reduces anxiety.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "More than a quarter of the people surveyed had no problems at all.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "People with severe news habits reported far more health problems than the rest.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "The researchers had expected the severe group to be this large.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "The Australian researcher advises people to switch off the news completely.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "The study found that women doomscroll more than men.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 2
-},
-{
-"t": "match",
-"p": [
-[
-"glued to",
-"unable to stop looking at"
-],
-[
-"vicious cycle",
-"a situation in which one problem keeps making another worse"
-],
-[
-"impending",
-"about to happen"
-],
-[
-"compulsive",
-"impossible to control or stop"
+"t": "gap",
+"q": "The average temperature rose ___ about half a degree.",
+"a": [
+"by"
 ]
+},
+{
+"t": "gap",
+"q": "Football fans still account ___ the same share of viewers.",
+"a": [
+"for"
+]
+},
+{
+"t": "gap",
+"q": "After a busy spring, orders tapered ___.",
+"a": [
+"off"
+]
+},
+{
+"t": "gap",
+"q": "The ratings have held ___ for many years.",
+"a": [
+"steady"
+]
+},
+{
+"t": "gap",
+"q": "Sales doubled: there was a ___ increase.",
+"a": [
+"twofold"
+]
+},
+{
+"t": "gap",
+"q": "Prices rose ___ in January, by almost 40%.",
+"a": [
+"sharply"
+]
+},
+{
+"t": "gap",
+"q": "The number of visitors ___ a record high last summer.",
+"a": [
+"reached"
 ]
 }
 ]
 },
 {
-"id": "2.3l",
-"type": "podcast",
-"title": "2.3 Podcast: Doomscrolling: Why do we do it?",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2023/ep-230209",
-"intro": "BBC Learning English · 6 Minute English · 9 February 2023 · 6 min. Listen once for the quiz answer, then again for the questions.",
-"ex": [
-{
-"t": "mc",
-"q": "The programme’s question: According to the Reuters news agency, what was the top global news story of early 2023?",
-"o": [
-"a war",
-"rising prices and inflation",
-"a royal autobiography"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "What did the research from the University of California find?",
-"o": [
-"Knowing the dangers was vital for survival.",
-"People all over the world doomscroll, whatever their culture.",
-"Negativity bias."
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "What makes doomscrolling possible today?",
-"o": [
-"Negativity bias.",
-"The non-stop, 24-hour news cycle on our phones.",
-"We hear bad news from the whole world, not just nearby."
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Why did early humans need to pay attention to bad news?",
-"o": [
-"The non-stop, 24-hour news cycle on our phones.",
-"We hear bad news from the whole world, not just nearby.",
-"Knowing the dangers was vital for survival."
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "What does the anthropologist call this tendency?",
-"o": [
-"Knowing the dangers was vital for survival.",
-"Negativity bias.",
-"The non-stop, 24-hour news cycle on our phones."
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "How is our situation different from a cave-dweller’s?",
-"o": [
-"People all over the world doomscroll, whatever their culture.",
-"We hear bad news from the whole world, not just nearby.",
-"The non-stop, 24-hour news cycle on our phones."
-],
-"a": 1
-}
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/230209_6_minute_english_doomscrolling_DOWNLOAD.mp3"
+"id": "s",
+"type": "speaking",
+"title": "Speaking: photos, discussion and opinions",
+"ex": []
 },
 {
 "id": "c",
@@ -2410,114 +1529,123 @@ IFX.course({
 "ex": [
 {
 "t": "mc",
-"q": "Which word means: “a newspaper, channel or website that publishes news”?",
+"q": "Which word or phrase means: “able to be believed or trusted”?",
 "o": [
-"outlet",
-"anonymous",
-"context"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Which word means: “a tendency to favour one side unfairly”?",
-"o": [
-"unaccountable",
-"hold steady",
+"credible",
+"exaggerate",
 "bias"
 ],
-"a": 2
+"a": 0
 },
 {
 "t": "mc",
-"q": "Which word means: “choosing only the facts that support your argument”?",
+"q": "Which word or phrase means: “a belief that many people hold but that is wrong”?",
 "o": [
-"exaggerate",
+"anecdotal",
 "misconception",
-"cherry-picking"
+"unregulated"
 ],
-"a": 2
+"a": 1
 },
 {
 "t": "mc",
-"q": "Which word means: “to check that something is true”?",
+"q": "Which word or phrase means: “an attitude of doubting that something is true”?",
 "o": [
 "proportional",
-"taper off",
-"verify"
+"scepticism",
+"exaggerate"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “not controlled by official rules”?",
+"o": [
+"cherry-picking",
+"unregulated",
+"credible"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “the study of how the universe began and what it is like”?",
+"o": [
+"cosmology",
+"context",
+"misconception"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to examine something again to make sure it is correct”?",
+"o": [
+"hold steady",
+"scepticism",
+"double-check"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "Which word means: “to select and organise things carefully”?",
+"q": "Which word or phrase means: “to pay close attention to every detail”?",
 "o": [
-"curate",
-"context",
-"refute"
+"cherry-picking",
+"cross the t’s and dot the i’s",
+"cosmology"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a fact that is not affected by opinion, bias or emotion”?",
+"o": [
+"objective truth",
+"debunk",
+"peer review"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Someone who hides their name is ___ for what they say.",
+"q": "Which word or phrase means: “to change something so that it gives a false picture”?",
 "o": [
-"unaccountable",
 "exaggerate",
-"distortion"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Treat any “miracle cure” with healthy ___.",
-"o": [
-"scepticism",
-"threshold",
-"anonymous"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "It is a common ___ that we use only ten per cent of our brains.",
-"o": [
-"misconception",
-"nuanced",
-"culprit"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "The report relies on a single ___ source.",
-"o": [
-"anonymous",
-"scepticism",
-"unaccountable"
-],
-"a": 0
-},
-{
-"t": "match",
-"p": [
-[
-"account for",
-"to include something when you calculate or explain"
-],
-[
-"nuanced",
-"showing small but important differences; not black and white"
-],
-[
 "taper off",
-"to become gradually smaller or weaker"
+"distort"
 ],
-[
-"distort",
-"to change something so that it gives a false picture"
-]
-]
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to make something seem larger or more important than it is”?",
+"o": [
+"exaggerate",
+"bias",
+"distort"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to become gradually smaller or weaker”?",
+"o": [
+"double-check",
+"taper off",
+"bias"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to stay at the same level”?",
+"o": [
+"hold steady",
+"taper off",
+"distort"
+],
+"a": 0
 }
 ]
 }
@@ -2527,6 +1655,21 @@ IFX.course({
 "id": "u3",
 "title": "Money and persuasion",
 "topic": "Lessons 3.1–3.3",
+"talk": [
+"Photo talk · Imagine a photo of two young women laughing in the street, holding several shopping bags. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a smiling couple on a sofa, the man holding a bank card and a phone. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · How can the shop be fair to its customers? Talk about: no countdown timers, a monthly spending limit customers can set, no boxes ticked by default, a one-day wait before “pay later” purchases, honest information about stock, a “Do you really need this?” reminder at checkout.",
+"Why do you think pictures of babies’ faces changed people’s behaviour?",
+"Is it acceptable for governments to nudge citizens? When?",
+"Photo talk · Imagine a photo of a woman choosing ripe tomatoes at a market and putting them in a bag. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of two hands holding a green apple. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · Which nudges should the canteen try? Talk about: fruit next to the till, smaller plates, sweets on a high shelf, free water, paid fizzy drinks, the healthy dish served first, photos of the meals on the menu.",
+"Discuss and decide · How can the council protect residents? Talk about: talks in community centres, a free advice phone line, a poster of warning signs in local shops, lessons in secondary schools, stories from real victims on local radio, a website for checking companies.",
+"Photo talk · Imagine a photo of three young colleagues talking on a sofa in an office. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a smiling man at a desk reading something on his phone. Describe it for one minute: who, where, what is happening, how they feel.",
+"Why do you think victims often blame themselves rather than the scheme?",
+"Should social media sites remove adverts for “easy money”?"
+],
 "lessons": [
 {
 "id": "3.1v",
@@ -2534,163 +1677,147 @@ IFX.course({
 "title": "3.1 Key words",
 "words": [
 {
-"w": "rational",
-"p": "adjective",
-"d": "based on reason, not on emotion",
-"e": "It is not rational to buy something just because it is cheap.",
-"ru": "рациональный"
-},
-{
-"w": "savvy",
-"p": "adjective",
-"d": "knowing a lot about something and hard to fool",
-"e": "A savvy shopper compares prices before the sales begin.",
-"ru": "смекалистый, подкованный"
-},
-{
-"w": "heuristic",
+"w": "impulse",
 "p": "noun",
-"d": "a mental shortcut for making quick decisions",
-"e": "“When in doubt, pick the middle price” is a common heuristic.",
-"ru": "эвристика, мысленное правило"
+"d": "a sudden wish to do something without thinking",
+"e": "I bought the jacket on impulse and regretted it the next day.",
+"ru": "импульс, порыв"
 },
 {
-"w": "baseline",
+"w": "friction",
 "p": "noun",
-"d": "a starting point used for comparison",
-"e": "Last year’s sales figures are the baseline for this year’s targets.",
-"ru": "точка отсчёта"
+"d": "anything that slows down or stops you doing something",
+"e": "Removing friction from the checkout makes people buy faster.",
+"ru": "трение; препятствие"
 },
 {
-"w": "inflated",
-"p": "adjective",
-"d": "made higher than it should be",
-"e": "The “original” price had been inflated to make the discount look bigger.",
-"ru": "завышенный"
+"w": "threshold",
+"p": "noun",
+"d": "the level at which something starts to happen",
+"e": "Free delivery starts at a threshold of fifty euros.",
+"ru": "порог"
 },
 {
 "w": "scarcity",
 "p": "noun",
 "d": "the state of being in short supply",
-"e": "Water scarcity is forcing farmers to change their crops.",
+"e": "Messages about scarcity make us afraid of missing out.",
 "ru": "дефицит, нехватка"
 },
 {
-"w": "looming",
+"w": "subconsciously",
+"p": "adverb",
+"d": "without being aware of it",
+"e": "We subconsciously notice small changes in colour and size.",
+"ru": "подсознательно"
+},
+{
+"w": "default",
+"p": "noun",
+"d": "what happens automatically unless you change it",
+"e": "The newsletter box was ticked by default.",
+"ru": "вариант по умолчанию"
+},
+{
+"w": "vulnerable",
 "p": "adjective",
-"d": "coming soon and seeming threatening",
-"e": "With the deadline looming, the team worked through the weekend.",
-"ru": "надвигающийся"
+"d": "easily harmed or influenced",
+"e": "Late-night offers can target vulnerable customers.",
+"ru": "уязвимый"
 },
 {
 "w": "exploit",
 "p": "verb",
 "d": "to use something unfairly for your own advantage",
 "e": "Some adverts exploit our fear of missing out.",
-"ru": "использовать (в своих целях), эксплуатировать"
+"ru": "использовать в своих целях"
 }
 ]
 },
 {
-"id": "3.1w",
-"type": "video",
-"title": "3.1 Video: 5 sneaky ways stores get you to spend more",
-"yt": "a_4eFB8pPwI",
-"intro": "A TED-Ed video. Watch it once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"id": "3.1r",
+"type": "reading",
+"title": "3.1 Reading: Why did I buy that?",
+"text": "At the start of 2020, one young digital marketer in Britain was £4,250 in debt, and she estimated that around 95% of it came from impulse spending on clothes, nights out and concert tickets. She is far from alone. According to the charity Money and Mental Health, one in eight adults spend more online than they can afford, and almost one in four buy things they do not need.\n\nMood and personality play a part, but so does design. Kate Nightingale, a consumer psychologist who works with brands and charities, explains that many shopping sites use scarcity to hurry us: sales that last only a few hours, or a hotel website showing four remaining rooms to five people at the same time.\n\nOther tactics are quieter. A minimum spend for free delivery plays on our dislike of missing out on something free, so we add an extra item. Reviews, lists of what other shoppers bought and friends’ likes reassure us that a product is safe. Defaults do the rest: a newsletter box that is already ticked, or a repeat subscription offered at a discount.\n\nEven the layout matters. Similar products are divided into groups, and font sizes may differ by just one or two points, a change the mind picks up subconsciously. Above all, retailers remove friction, because anything that slows us down costs them sales. One-click payment and guest checkout make buying almost effortless, and “buy now, pay later” services present borrowing as flexible payment.\n\nWhat can be done? The charity wants retailers to put some friction back into online shopping. A debt adviser quoted in the article suggests that shoppers learn to recognise their own impulse-buying habits and find ways to interrupt the urge, and argues that companies should not exploit vulnerable or lower-income customers.\n\nWritten by IF Academy from The Guardian article “The tactics retailers use to make us spend more – and how they harm the vulnerable” (5 December 2020).",
 "ex": [
 {
+"t": "tf",
+"q": "About one in eight adults spends more online than they can afford.",
+"a": true,
+"why": "Fact: according to a UK charity"
+},
+{
+"t": "tf",
+"q": "Online shops try to make paying slow and careful.",
+"a": false,
+"why": "Myth: they remove friction"
+},
+{
+"t": "tf",
+"q": "A difference of one or two points in font size can influence us.",
+"a": true,
+"why": "Fact: we notice it subconsciously"
+},
+{
+"t": "tf",
+"q": "“Buy now, pay later” is not really a form of debt.",
+"a": false,
+"why": "Myth: it is debt"
+},
+{
 "t": "mc",
-"q": "Which sentence is the best summary of the video?",
+"q": "Roughly how much of the marketer’s debt came from impulse spending?",
 "o": [
-"Shops use illegal tricks, so governments should control prices more strictly.",
-"Retailers design our choices by using our mental shortcuts, so slowing down helps us to choose on our own terms.",
-"Consumers are completely irrational, so there is little point in comparing prices."
+"a quarter",
+"half",
+"about 95%",
+"all of it"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What does the hotel example show?",
+"o": [
+"social proof",
+"scarcity",
+"friction",
+"a default"
 ],
 "a": 1
 },
 {
-"t": "tf",
-"q": "Economists have always assumed that shoppers behave irrationally.",
-"a": false,
-"why": "Myth: older theory assumed rational consumers"
-},
-{
-"t": "tf",
-"q": "A “50% off” label proves that you are getting good value.",
-"a": false,
-"why": "Myth: the original price may have been inflated"
-},
-{
-"t": "tf",
-"q": "People work harder to avoid a small loss than to win a small gain.",
-"a": true,
-"why": "Fact: a 5-cent fee beat a 5-cent credit"
-},
-{
-"t": "tf",
-"q": "A higher price can make the same product seem better.",
-"a": true,
-"why": "Fact: in a 2008 study the “expensive” wine was the cheap one"
+"t": "mc",
+"q": "Why do people add items to reach a free-delivery minimum?",
+"o": [
+"They need more things.",
+"They dislike missing out on something free.",
+"Delivery is always slow.",
+"The shop asks them to."
+],
+"a": 1
 },
 {
 "t": "mc",
-"q": "Herbert Simon’s model is called …",
+"q": "Why do retailers remove friction?",
 "o": [
-"loss aversion",
-"baseline (reference point)",
-"bounded rationality"
+"It is required by law.",
+"Anything that slows shoppers down loses sales.",
+"Customers complain about long forms.",
+"It protects customers’ data."
 ],
-"a": 2
+"a": 1
 },
 {
 "t": "mc",
-"q": "Heuristics are mental …",
+"q": "What does the charity want retailers to do?",
 "o": [
-"shortcuts for faster decisions",
-"bounded rationality",
-"three bottles"
+"close at night",
+"add some friction back",
+"stop selling online",
+"lower their prices"
 ],
-"a": 0
-},
-{
-"t": "mc",
-"q": "With anchoring, the first piece of information becomes your …",
-"o": [
-"three bottles",
-"loss aversion",
-"baseline (reference point)"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "Careful language and pricing make one product more appealing: this is the …",
-"o": [
-"three bottles",
-"loss aversion",
-"framing effect"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "The 5-cent fee worked better than the 5-cent credit because of …",
-"o": [
-"shortcuts for faster decisions",
-"baseline (reference point)",
-"loss aversion"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "In the wine study, people actually tasted only …",
-"o": [
-"three bottles",
-"slower",
-"eye level"
-],
-"a": 0
+"a": 1
 }
 ]
 },
@@ -2698,219 +1825,65 @@ IFX.course({
 "id": "3.1g",
 "type": "grammar",
 "title": "3.1 Grammar: Participle clauses",
-"rule": "<p><b>Participle clauses</b></p><ul><li><b>-ing</b> clause  (active): Walking in, you see…</li><li><b>Having</b> + past participle  (an earlier action)</li><li><b>Past participle</b> clause  (passive): Placed at eye level,…</li><li><b>Not</b> + -ing  (negative): Not knowing the price,…</li><li><b>Before / After / While</b> + -ing</li><li>Both parts of the sentence need the same subject.</li></ul>",
+"rule": "<p><b>-ing / not + -ing:</b> Seeing only two rooms left, we booked at once., Not wanting to pay for delivery, he added a second item. — <i>at the same time · reason</i></p><p><b>having + past participle:</b> Having saved her card details, she could pay with one click. — <i>an earlier action</i></p><p><b>past participle (passive):</b> Placed at eye level, expensive products sell faster., Told that the offer would end soon, they hurried. — <i>passive meaning</i></p>",
 "ex": [
 {
-"t": "order",
-"h": "Rewrite with KNOWING: Because they know our shortcuts, retailers can design our choices.",
-"a": "Knowing our shortcuts, retailers can design our choices."
-},
-{
-"t": "order",
-"h": "Rewrite with HAVING: After she had seen the original price, she thought the coat was a bargain.",
-"a": "Having seen the original price, she thought the coat was a bargain."
-},
-{
-"t": "order",
-"h": "Rewrite with PLACED: High-margin items sell faster when they are placed at eye level.",
-"a": "Placed at eye level, high-margin items sell faster."
-},
-{
-"t": "order",
-"h": "Rewrite with NOT: He did not want to miss the deal, so he bought it at once.",
-"a": "Not wanting to miss the deal, he bought it at once."
-},
-{
-"t": "order",
-"h": "Rewrite with BEFORE: You should set a limit before you go shopping.",
-"a": "Before going shopping, you should set a limit."
-},
-{
-"t": "order",
-"h": "Rewrite with REDUCED: The headphones were reduced by half, and they looked irresistible.",
-"a": "Reduced by half, the headphones looked irresistible."
-}
+"t": "gap",
+"q": "___ seen the “original” price, she thought the coat was a bargain.",
+"a": [
+"Having"
 ]
 },
 {
-"id": "3.1r",
-"type": "article",
-"title": "3.1 Reading: The tactics retailers use to make us spend more",
-"url": "https://www.theguardian.com/money/2020/dec/05/retailers-spend-more-online-stores",
-"intro": "The Guardian · 5 December 2020. Read from the start to the end of the section on retailers’ tricks (about 800 words). Stop at the heading about what retailers can do.",
-"ex": [
-{
-"t": "mc",
-"q": "Emily Ware works in marketing.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Most of her debt came from one very expensive purchase.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "One in eight adults spends more online than they can afford.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "The consumer psychologist refuses to work with companies.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "A minimum spend for free delivery can make people add items they do not need.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "We trust reviews from strangers more than recommendations from friends.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Slightly larger text can make us feel that we like a product.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "“Buy now, pay later” services are illegal in some countries.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 2
-},
-{
-"t": "match",
-"p": [
-[
-"susceptible",
-"easily affected or harmed"
-],
-[
-"on a whim",
-"suddenly, without planning"
-],
-[
-"spontaneous",
-"not planned in advance"
-],
-[
-"unobtrusive",
-"not easily noticed"
+"t": "gap",
+"q": "Not ___ to miss the free delivery, he added another item.",
+"a": [
+"wanting"
 ]
+},
+{
+"t": "gap",
+"q": "___ at eye level, expensive products sell faster.",
+"a": [
+"Placed"
+]
+},
+{
+"t": "gap",
+"q": "Before ___ the order, check the total carefully.",
+"a": [
+"placing"
+]
+},
+{
+"t": "gap",
+"q": "___ that only one room was left, we booked at once.",
+"a": [
+"Told"
+]
+},
+{
+"t": "gap",
+"q": "The customer, ___ for a cheaper option, scrolled past the bright button.",
+"a": [
+"looking"
+]
+},
+{
+"t": "gap",
+"q": "___ by a friend’s recommendation, I bought the same phone.",
+"a": [
+"Persuaded"
+]
+},
+{
+"t": "gap",
+"q": "Having ___ her monthly limit, she stopped shopping.",
+"a": [
+"reached"
 ]
 }
 ]
-},
-{
-"id": "3.1l",
-"type": "podcast",
-"title": "3.1 Podcast: How advertisers make us spend money",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260611",
-"intro": "BBC Learning English · 6 Minute English · 11 June 2026 · 6 min. Listen once for the quiz answer, then again for the questions.",
-"ex": [
-{
-"t": "mc",
-"q": "The programme’s question: Which theory from behavioural science says that people respond to small prompts?",
-"o": [
-"push theory",
-"pull theory",
-"nudge theory"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "Why do celebrity endorsements work, according to the first expert?",
-"o": [
-"We follow people we find credible: a mental shortcut.",
-"With a TV series: people copy the behaviour they see.",
-"By about 25 to 30 per cent."
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Why do people order more on a touchscreen than from a person?",
-"o": [
-"Eat together more often.",
-"They do not feel judged, and they have more time to look.",
-"With a TV series: people copy the behaviour they see."
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "By how much does “basket spend” typically rise?",
-"o": [
-"With a TV series: people copy the behaviour they see.",
-"Eat together more often.",
-"By about 25 to 30 per cent."
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "What did the World Food Programme want people in Tunisia to do?",
-"o": [
-"Eat together more often.",
-"They do not feel judged, and they have more time to look.",
-"By about 25 to 30 per cent."
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "How did it try to change their behaviour?",
-"o": [
-"They do not feel judged, and they have more time to look.",
-"We follow people we find credible: a mental shortcut.",
-"With a TV series: people copy the behaviour they see."
-],
-"a": 2
-}
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/260611_6_minute_english_how_advertisers_make_us_spend_money_download.mp3"
 },
 {
 "id": "3.2v",
@@ -2918,311 +1891,60 @@ IFX.course({
 "title": "3.2 Key words",
 "words": [
 {
-"w": "loss aversion",
+"w": "nudge",
 "p": "noun",
-"d": "the tendency to fear losing more than we enjoy winning",
-"e": "Our dislike of a small fee, compared with our mild pleasure in a small discount, is called loss aversion.",
-"ru": "неприятие потерь"
+"d": "a subtle way of influencing someone’s behaviour",
+"e": "A text message is a useful nudge to pay a bill on time.",
+"ru": "лёгкий толчок, «наджинг»"
 },
 {
-"w": "odds",
-"p": "noun",
-"d": "the chances that something will happen",
-"e": "The odds of winning the lottery are tiny, but people still play.",
-"ru": "шансы, вероятность"
-},
-{
-"w": "cognitive bias",
-"p": "noun",
-"d": "a regular error in thinking that affects our judgement",
-"e": "Seeing only the evidence that supports your view is a common cognitive bias.",
-"ru": "когнитивное искажение"
-},
-{
-"w": "fallacy",
-"p": "noun",
-"d": "a false idea or a mistake in reasoning",
-"e": "Believing that a coin is “due” to land on heads is a well-known fallacy.",
-"ru": "заблуждение, ложное суждение"
-},
-{
-"w": "intuition",
-"p": "noun",
-"d": "the ability to know something without careful thought",
-"e": "Experienced drivers often rely on intuition rather than on rules.",
-"ru": "интуиция"
-},
-{
-"w": "notoriously",
-"p": "adverb",
-"d": "in a way that is well known for being bad",
-"e": "Weather forecasts for mountain areas are notoriously unreliable.",
-"ru": "как известно (в плохом смысле)"
-},
-{
-"w": "irrelevant",
+"w": "subtle",
 "p": "adjective",
-"d": "not connected with the matter in question",
-"e": "His age is irrelevant; what matters is whether he can do the job.",
-"ru": "не относящийся к делу"
+"d": "not obvious, and so hard to notice",
+"e": "The changes to the menu were subtle but effective.",
+"ru": "тонкий, едва заметный"
 },
 {
-"w": "weigh",
+"w": "profitable",
+"p": "adjective",
+"d": "making money",
+"e": "Large sizes are more profitable for the café.",
+"ru": "прибыльный"
+},
+{
+"w": "in your best interests",
+"p": "phrase",
+"d": "the most helpful thing for you",
+"e": "It is in your best interests to read the contract.",
+"ru": "в ваших интересах"
+},
+{
+"w": "paternalistic",
+"p": "adjective",
+"d": "making decisions for people instead of letting them decide",
+"e": "Some people find health campaigns paternalistic.",
+"ru": "патерналистский"
+},
+{
+"w": "infantilise",
 "p": "verb",
-"d": "to consider two things carefully against each other",
-"e": "Before you decide, weigh the risks against the benefits.",
-"ru": "взвешивать"
-}
-]
+"d": "to treat an adult like a child",
+"e": "Long, simple warnings can infantilise customers.",
+"ru": "обращаться как с ребёнком"
 },
 {
-"id": "3.2w",
-"type": "video",
-"title": "3.2 Video: The psychology behind irrational decisions",
-"yt": "V2EMuoM5IX4",
-"intro": "A TED-Ed video. Watch it once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
-"ex": [
-{
-"t": "mc",
-"q": "Which sentence is the best summary of the video?",
-"o": [
-"Human beings are irrational, so important decisions should be left to computers.",
-"Mental shortcuts once kept us alive but mislead us with numbers and risk, so we should pause when the intuitive answer comes too easily.",
-"Game shows and marketing use tricks that only uneducated people fall for."
-],
-"a": 1
+"w": "autonomy",
+"p": "noun",
+"d": "the ability to make your own decisions",
+"e": "Teenagers want more autonomy.",
+"ru": "самостоятельность, автономия"
 },
 {
-"t": "tf",
-"q": "Most people treat a possible loss and a possible gain of the same size equally.",
-"a": false,
-"why": "Myth: losing feels about twice as strong as gaining"
-},
-{
-"t": "tf",
-"q": "Mental shortcuts work especially badly with probability.",
-"a": true,
-"why": "Fact: probability is where they fail most often"
-},
-{
-"t": "tf",
-"q": "A number that is obviously wrong cannot influence our next guess.",
-"a": false,
-"why": "Myth: the anchoring effect changed the students’ estimates"
-},
-{
-"t": "tf",
-"q": "Mental shortcuts are a design fault with no real use.",
-"a": false,
-"why": "Myth: quick decisions with little information helped us to survive"
-},
-{
-"t": "mc",
-"q": "In round one, most people choose the guaranteed …",
-"o": [
-"conjunction fallacy",
-"flip the coin",
-"bonus of $500"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "In round two, most people choose to …",
-"o": [
-"50 and 67",
-"twice as strong as the pleasure of gaining",
-"flip the coin"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "The pain of losing is about …",
-"o": [
-"twice as strong as the pleasure of gaining",
-"intuition",
-"50 and 67"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Heuristics are based on previous experience and …",
-"o": [
-"intuition",
-"twice as strong as the pleasure of gaining",
-"50 and 67"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Choosing the longer, less likely sequence is called the …",
-"o": [
-"flip the coin",
-"conjunction fallacy",
-"pause for a second"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "The share of students who chose it was …",
-"o": [
-"pause for a second",
-"twice as strong as the pleasure of gaining",
-"65 per cent"
-],
-"a": 2
-}
-]
-},
-{
-"id": "3.2g",
-"type": "grammar",
-"title": "3.2 Grammar: Concession and contrast",
-"rule": "<p><b>Ways to say “and yet”</b></p><ul><li><b>Even though / Although</b> + clause</li><li><b>Much as</b> + clause  (Much as I try,…)</li><li><b>Adjective + as / though</b> + clause  (Strange as it seems,…)</li><li><b>However</b> + adjective or adverb + clause</li><li><b>whereas / while</b>  (a contrast between two things)</li><li><b>albeit</b> + adjective, adverb or phrase</li></ul>",
-"ex": [
-{
-"t": "order",
-"h": "Rewrite with EVEN THOUGH: The odds are the same, but the second round feels scarier.",
-"a": "Even though the odds are the same, the second round feels scarier."
-},
-{
-"t": "order",
-"h": "Rewrite with AS: It seems strange, but most people choose the less likely option.",
-"a": "Strange as it seems, most people choose the less likely option."
-},
-{
-"t": "order",
-"h": "Rewrite with MUCH: I try hard, but I cannot ignore the first price I see.",
-"a": "Much as I try, I cannot ignore the first price I see."
-},
-{
-"t": "order",
-"h": "Rewrite with WHEREAS: The first group guessed 50. The second group guessed 67.",
-"a": "The first group guessed 50, whereas the second group guessed 67."
-},
-{
-"t": "order",
-"h": "Rewrite with HOWEVER: It does not matter how clever you are: you still use shortcuts.",
-"a": "However clever you are, you still use shortcuts."
-},
-{
-"t": "order",
-"h": "Rewrite with ALBEIT: Shortcuts are useful, although they are sometimes misleading.",
-"a": "Shortcuts are useful, albeit sometimes misleading."
-}
-]
-},
-{
-"id": "3.2r",
-"type": "article",
-"title": "3.2 Reading: What is behavioural economics?",
-"url": "https://www.theguardian.com/world/2017/oct/09/what-is-behavioural-economics-richard-thaler-nobel-prize",
-"intro": "The Guardian · 9 October 2017 · about 470 words. Read the whole article.",
-"ex": [
-{
-"t": "mc",
-"q": "Behavioural economics brings psychology into the study of economic decisions.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Classical economics assumes that decisions are based on logic.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "The theory can be applied only to individuals, not to whole societies.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Companies find the theory useful for increasing sales.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "The prize-winner invented the term “nudge theory”.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "According to the article, nudges always help the individual.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Rewritten tax letters brought more than £200m to the government earlier.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "The prize-winner has advised the British government in person.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 2
-},
-{
-"t": "match",
-"p": [
-[
-"pioneering",
-"being the first to develop new ideas"
-],
-[
-"incorporates",
-"includes as part of something larger"
-],
-[
-"encompass",
-"to include a wide range of things"
-],
-[
-"gut",
-"based on feeling, not on thought"
-]
-]
+"w": "antisocial behaviour",
+"p": "noun",
+"d": "actions that harm or upset other people in a community",
+"e": "The new lighting reduced antisocial behaviour in the park.",
+"ru": "хулиганство"
 }
 ]
 },
@@ -3231,11 +1953,36 @@ IFX.course({
 "type": "podcast",
 "title": "3.2 Podcast: Nudges: The secrets of persuasion",
 "page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2024/ep-240411",
-"intro": "BBC Learning English · 6 Minute English · 11 April 2024 · 6 min. Listen once for the quiz answer, then again for the questions.",
+"series": "6 Minute English",
+"intro": "BBC Learning English · 6 Minute English · 11 Apr 2024 · 6 min. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
+"t": "tf",
+"q": "The economist behind nudge theory won a Nobel Prize.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "Dark nudges are always in the customer’s best interests.",
+"a": false,
+"why": "False: they mainly make money for the company"
+},
+{
+"t": "tf",
+"q": "The ethics professor worries that nudges treat people like children.",
+"a": true,
+"why": "True: they may infantilise us"
+},
+{
+"t": "tf",
+"q": "The council painted barking dogs on the shutters.",
+"a": false,
+"why": "False: it painted local babies’ faces"
+},
+{
 "t": "mc",
-"q": "The programme’s question: In 2011, what did a London council paint on shop shutters to stop them being smashed?",
+"q": "In 2011, what did a local council in London paint on shop shutters to stop antisocial behaviour?",
 "o": [
 "cute kittens",
 "babies’ faces",
@@ -3245,11 +1992,21 @@ IFX.course({
 },
 {
 "t": "mc",
-"q": "Give one everyday example of a nudge from the start of the programme.",
+"q": "Which everyday nudge is mentioned at the start?",
 "o": [
-"Healthy snacks by the checkout, chocolate out of sight.",
-"A text reminder about an appointment, or “only one left”.",
-"It fell by 18% in one year."
+"a text reminding you about a doctor’s appointment",
+"a parking fine",
+"a newspaper advert"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "When was the book that started nudge theory published?",
+"o": [
+"1998",
+"2008",
+"2018"
 ],
 "a": 1
 },
@@ -3257,44 +2014,107 @@ IFX.course({
 "t": "mc",
 "q": "How might a supermarket nudge shoppers to eat better?",
 "o": [
-"A text reminder about an appointment, or “only one left”.",
-"Healthy snacks by the checkout, chocolate out of sight.",
-"It is paternalistic: it makes our decisions for us."
+"by raising the price of fruit",
+"by putting healthy snacks near the checkout and chocolate on a high shelf",
+"by closing earlier"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "How do some websites use colour as a “dark nudge”?",
+"q": "What is a “dark nudge”, or “sludge”?",
 "o": [
-"Healthy snacks by the checkout, chocolate out of sight.",
-"A text reminder about an appointment, or “only one left”.",
-"The profitable option is bright; the other looks dull."
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "What is the main criticism of nudging?",
-"o": [
-"It is paternalistic: it makes our decisions for us.",
-"Healthy snacks by the checkout, chocolate out of sight.",
-"The profitable option is bright; the other looks dull."
+"a nudge that helps the company more than the customer",
+"a nudge used only at night",
+"a nudge that does not work"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What happened to antisocial behaviour in the area?",
+"q": "How did the advertising executive describe one dark nudge?",
 "o": [
-"It is paternalistic: it makes our decisions for us.",
-"It fell by 18% in one year.",
-"The profitable option is bright; the other looks dull."
+"hiding the price",
+"making the profitable option bright and the other dull",
+"sending emails every hour"
 ],
 "a": 1
-}
+},
+{
+"t": "mc",
+"q": "What happened to antisocial behaviour after the paintings?",
+"o": [
+"It rose slightly.",
+"It stayed the same.",
+"It fell by 18% in a year."
 ],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/240411_6_minute_english_nudges_the_secrets_of_persuasion_download.mp3"
+"a": 2
+}
+]
+},
+{
+"id": "3.2g",
+"type": "grammar",
+"title": "3.2 Grammar: Concession and contrast",
+"rule": "<p><b>even though · much as · adjective + as:</b> Much as I like reminders, I hate being pushed., Strange as it seems, a painting reduced crime. — <i>clause of concession</i></p><p><b>however + adjective · albeit:</b> However clever you are, you still respond to nudges., The scheme worked, albeit slowly. — <i>however + adj + clause · albeit + adj/adv</i></p><p><b>whereas · despite:</b> One option was bright, whereas the other looked dull., Despite its good aims, nudging can feel paternalistic. — <i>contrast · despite + noun / -ing</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "___ though the price was the same, the second offer felt better.",
+"a": [
+"Even"
+]
+},
+{
+"t": "gap",
+"q": "Strange ___ it seems, a picture of a baby reduced vandalism.",
+"a": [
+"as"
+]
+},
+{
+"t": "gap",
+"q": "___ as I try, I can’t resist a bargain.",
+"a": [
+"Much"
+]
+},
+{
+"t": "gap",
+"q": "The first shop uses bright colours, ___ the second keeps everything plain.",
+"a": [
+"whereas"
+]
+},
+{
+"t": "gap",
+"q": "___ clever you are, you still respond to nudges.",
+"a": [
+"However"
+]
+},
+{
+"t": "gap",
+"q": "The campaign worked, ___ only in one part of the city.",
+"a": [
+"albeit"
+]
+},
+{
+"t": "gap",
+"q": "___ its good intentions, nudging can feel paternalistic.",
+"a": [
+"Despite"
+]
+},
+{
+"t": "gap",
+"q": "I’ll accept the reminder, ___ I would rather decide for myself.",
+"a": [
+"although"
+]
+}
+]
 },
 {
 "id": "3.3v",
@@ -3305,29 +2125,29 @@ IFX.course({
 "w": "fraud",
 "p": "noun",
 "d": "the crime of deceiving people to get their money",
-"e": "He was sent to prison for tax fraud.",
+"e": "He was sent to prison for insurance fraud.",
 "ru": "мошенничество"
 },
 {
 "w": "recruit",
 "p": "verb",
 "d": "to persuade someone to join an organisation",
-"e": "The club hopes to recruit fifty new members this year.",
+"e": "The club hopes to recruit fifty new members.",
 "ru": "вербовать, набирать"
 },
 {
 "w": "exponentially",
 "p": "adverb",
 "d": "at a rate that becomes faster and faster",
-"e": "In its first months the number of users grew exponentially.",
-"ru": "экспоненциально, стремительно"
+"e": "The number of users grew exponentially.",
+"ru": "экспоненциально"
 },
 {
 "w": "legitimate",
 "p": "adjective",
 "d": "legal and honest",
-"e": "Is this a legitimate business, or is something being hidden?",
-"ru": "законный, настоящий"
+"e": "Is this a legitimate business?",
+"ru": "законный"
 },
 {
 "w": "disguise",
@@ -3340,22 +2160,22 @@ IFX.course({
 "w": "tightly knit",
 "p": "adjective",
 "d": "with strong, close relationships between the members",
-"e": "In a tightly knit community, news travels fast.",
+"e": "In a tightly knit village, news travels fast.",
 "ru": "сплочённый"
 },
 {
 "w": "entice",
 "p": "verb",
 "d": "to attract someone by offering something pleasant",
-"e": "Customers were enticed by the promise of free gifts.",
-"ru": "заманивать, соблазнять"
+"e": "Customers were enticed by free gifts.",
+"ru": "заманивать"
 },
 {
-"w": "tenacious",
-"p": "adjective",
-"d": "refusing to give up",
-"e": "She was tenacious enough to apply nine times before she got the job.",
-"ru": "упорный, настойчивый"
+"w": "red flag",
+"p": "noun",
+"d": "a sign that something is wrong",
+"e": "Being asked to pay first is a red flag.",
+"ru": "тревожный сигнал"
 }
 ]
 },
@@ -3364,18 +2184,8 @@ IFX.course({
 "type": "video",
 "title": "3.3 Video: How to spot a pyramid scheme",
 "yt": "SBGfHk91Vrk",
-"intro": "A TED-Ed video. Watch it once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"intro": "TED-Ed · Stacie Bosley · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
-{
-"t": "mc",
-"q": "Which sentence is the best summary of the video?",
-"o": [
-"Pyramid schemes are a rare kind of fraud that only affects careless people.",
-"Pyramid schemes reward recruitment, cannot work mathematically for most members, and can be recognised by a few warning signs.",
-"All companies that sell through networks of members are illegal pyramid schemes."
-],
-"a": 1
-},
 {
 "t": "tf",
 "q": "In a pyramid scheme, most members earn at least a little.",
@@ -3386,79 +2196,79 @@ IFX.course({
 "t": "tf",
 "q": "A pyramid scheme and a Ponzi scheme are the same thing.",
 "a": false,
-"why": "Myth: in a Ponzi scheme members believe it is a real investment"
+"why": "Myth: in a Ponzi scheme members think they have made a real investment"
 },
 {
 "t": "tf",
 "q": "Pyramid schemes often spread through groups where people already trust each other.",
 "a": true,
-"why": "Fact: churches, immigrant communities, close groups"
+"why": "Fact: for example religious and immigrant communities"
 },
 {
 "t": "tf",
 "q": "Victims usually report the scheme quickly.",
 "a": false,
-"why": "Myth: many are embarrassed into silence"
+"why": "Myth: many are embarrassed and blame themselves"
 },
 {
 "t": "mc",
-"q": "To start earning, new members had to buy a kit and recruit …",
+"q": "Which sentence best summarises the video?",
 "o": [
-"30,000 new members",
-"two more members",
-"36 people"
+"Pyramid schemes only fool careless people.",
+"Pyramid schemes reward recruitment, cannot work for most members and can be recognised by warning signs.",
+"All companies that sell through networks of members are illegal."
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "At its peak the company brought in, every month, …",
+"q": "What did the company offer in 2004?",
 "o": [
-"36 people",
-"recruiting more people",
-"30,000 new members"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "In a pyramid scheme, members make money mainly by …",
-"o": [
-"36 people",
-"recruiting more people",
-"selling a product or service"
+"a free holiday",
+"a full-time income for part-time work",
+"cheap medicine"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "If everyone recruits six people, the second round has …",
+"q": "What did new members have to do to start?",
 "o": [
-"36 people",
-"recruiting more people",
-"30,000 new members"
+"buy a kit and recruit two more members",
+"pass an exam",
+"sell ten kits"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "By the twelfth round, the newest members would need more recruits than …",
+"q": "How much was the company making by 2013?",
 "o": [
-"36 people",
-"two more members",
-"the population of the world"
+"$2 million",
+"$20 million",
+"$200 million"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "Legitimate multi-level marketing pays members mainly for …",
+"q": "How do members of a pyramid scheme mainly make money?",
 "o": [
-"two more members",
-"the population of the world",
-"selling a product or service"
+"by selling products to customers",
+"by recruiting more people",
+"by investing in shares"
 ],
-"a": 2
+"a": 1
+},
+{
+"t": "mc",
+"q": "How are legitimate multi-level marketing companies different?",
+"o": [
+"They pay members mainly for selling a product.",
+"They never recruit.",
+"They are always small."
+],
+"a": 0
 }
 ]
 },
@@ -3466,219 +2276,71 @@ IFX.course({
 "id": "3.3g",
 "type": "grammar",
 "title": "3.3 Grammar: Formal noun phrases",
-"rule": "<p><b>From verbs to nouns: a more formal style</b></p><ul><li><b>grow → growth</b>  ·  <b>lose → loss</b></li><li><b>recruit → recruitment</b>  ·  <b>expand → expansion</b></li><li><b>the</b> + noun + <b>of</b> + noun  (the collapse of the scheme)</li><li>verb + adverb → adjective + noun  (grew rapidly → rapid growth)</li><li><b>the promise of / the risk of</b> + noun</li><li><b>Despite / Owing to</b> + noun phrase</li></ul>",
+"rule": "<p><b>verb → noun:</b> grow → growth · recruit → recruitment, The company grew rapidly. → The company’s rapid growth… — <i>adverb becomes adjective</i></p><p><b>the + noun + of:</b> the collapse of the scheme, the promise of a full-time income — <i>noun + of + noun</i></p><p><b>despite / owing to + noun:</b> Despite the warnings, many people joined., Owing to time pressure, few people checked. — <i>preposition + noun phrase</i></p>",
 "ex": [
 {
-"t": "order",
-"h": "Rewrite with GROWTH: The company grew rapidly, which surprised investigators.",
-"a": "The company’s rapid growth surprised investigators."
-},
-{
-"t": "order",
-"h": "Rewrite with RECRUITMENT: Members are paid mainly for recruiting new sellers.",
-"a": "Members are paid mainly for the recruitment of new sellers."
-},
-{
-"t": "order",
-"h": "Rewrite with PROMISE: They promised a full-time income, and this attracted thousands.",
-"a": "The promise of a full-time income attracted thousands."
-},
-{
-"t": "order",
-"h": "Rewrite with COLLAPSE: Because the scheme collapsed, thousands lost their savings.",
-"a": "The collapse of the scheme cost thousands their savings."
-},
-{
-"t": "order",
-"h": "Rewrite with EXPANSION: The number of participants expands exponentially.",
-"a": "There is an exponential expansion in the number of participants."
-},
-{
-"t": "order",
-"h": "Rewrite with DESPITE: Although they failed, some victims invested again.",
-"a": "Despite their failure, some victims invested again."
-}
+"t": "gap",
+"q": "The company’s rapid ___ surprised investigators. (grow)",
+"a": [
+"growth"
 ]
 },
 {
-"id": "3.3r",
-"type": "article",
-"title": "3.3 Reading: The ‘closing down sale’ scam: when bargains are too good to be true",
-"url": "https://www.theguardian.com/money/2025/aug/24/the-closing-down-sale-scam-bargains-fake-ads-facebook-instagram-deals",
-"intro": "The Guardian · 24 August 2025 · about 800 words. Read the whole article.",
-"ex": [
-{
-"t": "mc",
-"q": "Some buyers receive nothing at all.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "The researcher found the same sentence in tens of thousands of adverts.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Most of the accounts had been active for years.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Copying another shop’s marketing language is a crime.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "When goods do arrive, they usually match the advert.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "The accounts are often renamed after bad reviews appear.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "The scams rely on people reacting quickly.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "The social media company refunds customers who lose money.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 2
-},
-{
-"t": "match",
-"p": [
-[
-"bag a bargain",
-"to get something at a very good price"
-],
-[
-"commonplace",
-"very common"
-],
-[
-"reputable",
-"trusted, with a good name"
-],
-[
-"counterfeit",
-"fake, made to look like the real thing"
+"t": "gap",
+"q": "Members are paid mainly for the ___ of new sellers. (recruit)",
+"a": [
+"recruitment"
 ]
+},
+{
+"t": "gap",
+"q": "The ___ of a full-time income attracted thousands. (promise)",
+"a": [
+"promise"
+]
+},
+{
+"t": "gap",
+"q": "The ___ of the scheme cost many people their savings. (collapse)",
+"a": [
+"collapse"
+]
+},
+{
+"t": "gap",
+"q": "___ the warnings, many people joined.",
+"a": [
+"Despite"
+]
+},
+{
+"t": "gap",
+"q": "___ to time pressure, few people checked the company.",
+"a": [
+"Owing"
+]
+},
+{
+"t": "gap",
+"q": "The scheme’s ___ depends on a constant supply of new money. (survive)",
+"a": [
+"survival"
+]
+},
+{
+"t": "gap",
+"q": "There was little ___ of the product itself. (discuss)",
+"a": [
+"discussion"
 ]
 }
 ]
 },
 {
-"id": "3.3l",
-"type": "podcast",
-"title": "3.3 Podcast: The psychology of greed",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2024/ep-240118",
-"intro": "BBC Learning English · 6 Minute English · 18 January 2024 · 6 min. Listen once for the quiz answer, then again for the questions.",
-"ex": [
-{
-"t": "mc",
-"q": "The programme’s question: Who said that the world has enough for everyone’s need, but not for everyone’s greed?",
-"o": [
-"the Dalai Lama",
-"Mahatma Gandhi",
-"Martin Luther King"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Which part of the brain controls greed, according to the programme?",
-"o": [
-"Space, and independence from other people.",
-"When we are greedy for justice or a clean environment.",
-"The reward centre."
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "How was the board game fixed in the experiment?",
-"o": [
-"They took the credit: their own decisions and skill.",
-"The reward centre.",
-"One player rolled two dice and collected twice the money."
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "How did the “rich” players explain their win?",
-"o": [
-"They took the credit: their own decisions and skill.",
-"Space, and independence from other people.",
-"When we are greedy for justice or a clean environment."
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "What does money buy that may reduce empathy?",
-"o": [
-"When we are greedy for justice or a clean environment.",
-"Space, and independence from other people.",
-"One player rolled two dice and collected twice the money."
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "When, according to the presenters, might greed be good?",
-"o": [
-"When we are greedy for justice or a clean environment.",
-"Space, and independence from other people.",
-"They took the credit: their own decisions and skill."
-],
-"a": 0
-}
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/240118_6_minute_english_the_psychology_of_greed_download.mp3"
+"id": "s",
+"type": "speaking",
+"title": "Speaking: photos, discussion and opinions",
+"ex": []
 },
 {
 "id": "c",
@@ -3687,114 +2349,123 @@ IFX.course({
 "ex": [
 {
 "t": "mc",
-"q": "Which word means: “at a rate that becomes faster and faster”?",
+"q": "Which word or phrase means: “a sudden wish to do something without thinking”?",
 "o": [
+"impulse",
+"profitable",
+"nudge"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “the level at which something starts to happen”?",
+"o": [
+"fraud",
+"threshold",
+"recruit"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “without being aware of it”?",
+"o": [
+"subconsciously",
 "exponentially",
-"looming",
-"baseline"
+"antisocial behaviour"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Which word means: “the tendency to fear losing more than we enjoy winning”?",
+"q": "Which word or phrase means: “easily harmed or influenced”?",
 "o": [
-"loss aversion",
-"tenacious",
-"scarcity"
+"vulnerable",
+"nudge",
+"recruit"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Which word means: “in a way that is well known for being bad”?",
+"q": "Which word or phrase means: “a subtle way of influencing someone’s behaviour”?",
 "o": [
-"disguise",
-"legitimate",
-"notoriously"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "Which word means: “the state of being in short supply”?",
-"o": [
-"scarcity",
 "tightly knit",
+"nudge",
+"antisocial behaviour"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “making money”?",
+"o": [
+"profitable",
+"impulse",
 "fraud"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Which word means: “based on reason, not on emotion”?",
+"q": "Which word or phrase means: “making decisions for people instead of letting them decide”?",
 "o": [
-"irrelevant",
-"baseline",
-"rational"
+"nudge",
+"infantilise",
+"paternalistic"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "“When in doubt, pick the middle price” is a common ___.",
+"q": "Which word or phrase means: “the ability to make your own decisions”?",
 "o": [
-"heuristic",
-"rational",
-"exploit"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "He was sent to prison for tax ___.",
-"o": [
-"fraud",
-"cognitive",
-"tenacious"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Experienced drivers often rely on ___ rather than on rules.",
-"o": [
-"irrelevant",
-"cognitive",
-"intuition"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "The ___ of winning the lottery are tiny, but people still play.",
-"o": [
-"looming",
-"odds",
-"tightly"
+"tightly knit",
+"autonomy",
+"paternalistic"
 ],
 "a": 1
 },
 {
-"t": "match",
-"p": [
-[
-"tenacious",
-"refusing to give up"
+"t": "mc",
+"q": "Which word or phrase means: “the crime of deceiving people to get their money”?",
+"o": [
+"infantilise",
+"paternalistic",
+"fraud"
 ],
-[
-"irrelevant",
-"not connected with the matter in question"
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “at a rate that becomes faster and faster”?",
+"o": [
+"exponentially",
+"autonomy",
+"in your best interests"
 ],
-[
-"tightly knit",
-"with strong, close relationships between the members"
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to hide what something really is”?",
+"o": [
+"default",
+"scarcity",
+"disguise"
 ],
-[
-"disguise",
-"to hide what something really is"
-]
-]
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to attract someone by offering something pleasant”?",
+"o": [
+"entice",
+"vulnerable",
+"paternalistic"
+],
+"a": 0
 }
 ]
 }
@@ -3804,6 +2475,21 @@ IFX.course({
 "id": "u4",
 "title": "Work and purpose",
 "topic": "Lessons 4.1–4.3",
+"talk": [
+"Photo talk · Imagine a photo of a young woman presenting charts on a screen to colleagues in a meeting room. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a woman with glasses standing with her arms crossed in a bright office, smiling. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · How can the company help new staff feel they belong? Talk about: a mentor for every newcomer, senior staff talking about their early mistakes, regular, honest feedback, a no-blame meeting every month, a newcomers’ group, celebrating small successes.",
+"Why do you think so many companies kept the four-day week?",
+"Should we take predictions about AI with a pinch of salt? Why?",
+"Photo talk · Imagine a photo of a young man working on a laptop at a table in a living room. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a young man with glasses talking to the camera during a video call. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · How should the company change the way people work? Talk about: a four-day week, two days a week at home, AI tools for routine tasks, free retraining courses, no emails after 6 p.m., flexible start times.",
+"Discuss and decide · How can the college give students time to think? Talk about: a phone-free hour every day, a quiet garden, one homework-free weekend a month, walking lessons outdoors, longer breaks, a “thinking journal”.",
+"Photo talk · Imagine a photo of a smiling woman lying back on a white sofa with her eyes closed. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a person sitting alone on a grassy hill looking over a wide valley under a blue sky. Describe it for one minute: who, where, what is happening, how they feel.",
+"Should teachers allow students to daydream in class? Why or why not?",
+"Do phones leave us enough time to daydream?"
+],
 "lessons": [
 {
 "id": "4.1v",
@@ -3811,161 +2497,145 @@ IFX.course({
 "title": "4.1 Key words",
 "words": [
 {
-"w": "accomplishment",
+"w": "impostor",
 "p": "noun",
-"d": "something impressive that you have achieved",
-"e": "Finishing a marathon at sixty is a real accomplishment.",
-"ru": "достижение"
+"d": "a person who pretends to be someone or something they are not",
+"e": "She felt like an impostor among the experienced engineers.",
+"ru": "самозванец"
 },
 {
-"w": "unwarranted",
-"p": "adjective",
-"d": "not justified by the facts",
-"e": "Her fear of failing the exam was completely unwarranted: she got the top mark.",
-"ru": "необоснованный"
-},
-{
-"w": "pervasive",
-"p": "adjective",
-"d": "present everywhere in a group or place",
-"e": "There is a pervasive belief in the office that asking for help looks weak.",
-"ru": "повсеместный, всепроникающий"
-},
-{
-"w": "accolade",
-"p": "noun",
-"d": "a prize or public praise for an achievement",
-"e": "The film won every major accolade that year.",
-"ru": "награда, признание"
-},
-{
-"w": "downplay",
+"w": "expose",
 "p": "verb",
-"d": "to make something seem less important than it is",
-"e": "He tends to downplay his own role in the team’s success.",
-"ru": "преуменьшать"
+"d": "to show the truth about someone or something hidden",
+"e": "He was afraid that one mistake would expose him.",
+"ru": "разоблачать"
 },
 {
-"w": "banish",
+"w": "downshift",
 "p": "verb",
-"d": "to get rid of something completely",
-"e": "One kind comment was not enough to banish her doubts.",
-"ru": "изгонять, избавляться"
+"d": "to change to a less demanding job or way of life",
+"e": "After ten years in banking, she downshifted to teaching.",
+"ru": "перейти на менее напряжённую работу"
 },
 {
-"w": "peer",
+"w": "mentor",
 "p": "noun",
-"d": "a person of the same age, level or position as you",
-"e": "She asked a peer to read her report before she sent it.",
-"ru": "коллега, ровесник, равный"
+"d": "an experienced person who advises someone with less experience",
+"e": "My first mentor taught me how to run a meeting.",
+"ru": "наставник"
 },
 {
-"w": "frank",
+"w": "irony",
+"p": "noun",
+"d": "a situation that is strange because it is the opposite of what you expect",
+"e": "The irony is that the best students worry the most.",
+"ru": "ирония"
+},
+{
+"w": "insecurity",
+"p": "noun",
+"d": "a lack of confidence in yourself",
+"e": "Even famous actors talk about their insecurities.",
+"ru": "неуверенность в себе"
+},
+{
+"w": "competent",
 "p": "adjective",
-"d": "honest and direct, even about difficult things",
-"e": "Let’s be frank about what went wrong.",
-"ru": "откровенный"
+"d": "having the skills to do something well enough",
+"e": "She is a highly competent manager.",
+"ru": "компетентный"
+},
+{
+"w": "self-doubt",
+"p": "noun",
+"d": "a lack of belief in your own abilities",
+"e": "A little self-doubt can make you prepare better.",
+"ru": "неуверенность в своих силах"
 }
 ]
 },
 {
-"id": "4.1w",
-"type": "video",
-"title": "4.1 Video: What is imposter syndrome and how can you combat it?",
-"yt": "ZQUxL4Jm1Lo",
-"intro": "A TED-Ed video. Watch it once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"id": "4.1r",
+"type": "reading",
+"title": "4.1 Reading: Feeling like a fraud",
+"text": "Impostor syndrome is the feeling that you are a fraud and that, any day now, you will be exposed. According to the writer Oliver Burkeman, it is probably even more common than surveys suggest, for the simple reason that very few people like to admit to it.\n\nIt is also surprisingly hard to recognise in yourself. The problem, Burkeman explains, is that we compare our insides with other people’s outsides: we know all about our own doubts and mistakes, but we see only the calm, confident surface of everyone else.\n\nTwo American sociologists, Jessica Collett and Jade Avelis, wanted to know why so many women in academic careers “downshift”, setting out towards a high-status permanent post and then switching to something less ambitious. Contrary to what many people assumed, their survey of 460 doctoral students showed that the main reason was not a wish for a family-friendly life. It was impostorism, which has long been known to affect more women than men.\n\nThe researchers also found an unpleasant irony. Successful senior women are often held up as role models, yet some students felt like impostors precisely because they compared themselves with these mentors. One said she suspected her mentor was secretly Superwoman.\n\nThere is another irony, and it may be a comforting one: real frauds rarely seem to suffer from impostor syndrome at all. Burkeman also points out that if you believe you have fooled everyone around you, you are giving yourself credit for remarkable skill as a deceiver. The bad news is that, according to new research, the feeling may be harder to get rid of than people once thought.\n\nWritten by IF Academy from Oliver Burkeman’s Guardian column “This column will change your life: do you feel a fraud?” (9 November 2013).",
 "ex": [
 {
-"t": "mc",
-"q": "Which sentence is the best summary of the video?",
-"o": [
-"Imposter syndrome is a rare condition that affects mostly women and needs professional treatment.",
-"Feeling like a fraud is extremely common, has little to do with real ability, and is best fought by talking about it openly.",
-"People who feel like impostors are usually right to doubt their abilities."
-],
-"a": 1
-},
-{
 "t": "tf",
-"q": "Only people with modest achievements feel like frauds.",
+"q": "Impostor syndrome is probably less common than surveys suggest.",
 "a": false,
-"why": "Myth: a famous writer and a famous physicist felt it too"
+"why": "Myth: probably more common, as people hide it"
 },
 {
 "t": "tf",
-"q": "Imposter syndrome is a recognised mental illness.",
+"q": "In one study, women left ambitious academic careers mainly to have a family-friendly life.",
 "a": false,
-"why": "Myth: it is not a disease or an abnormality"
+"why": "Myth: impostorism was to blame"
 },
 {
 "t": "tf",
-"q": "It was first studied among female students and staff at a university.",
+"q": "Successful mentors can sometimes make the feeling worse.",
 "a": true,
-"why": "Fact: by two psychologists, Clance and Imes"
+"why": "Fact: students compared themselves with them"
 },
 {
 "t": "tf",
-"q": "Positive feedback usually makes the feeling disappear.",
+"q": "Real frauds often suffer from impostor syndrome.",
 "a": false,
-"why": "Myth: it often fails to ease it"
+"why": "Myth: they rarely seem to feel it"
 },
 {
 "t": "mc",
-"q": "Maya Angelou had written …",
+"q": "Why is impostor syndrome probably more common than surveys show?",
 "o": [
-"eleven books",
-"talk about it",
-"an admissions error"
+"Surveys are too short.",
+"People do not like to admit to it.",
+"It is a new idea.",
+"Only experts can measure it."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Why is it hard to recognise in yourself?",
+"o": [
+"We compare our inner doubts with other people’s confident surface.",
+"It has no clear symptoms.",
+"Doctors do not discuss it.",
+"It only appears at night."
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Einstein called himself an “involuntary …",
+"q": "How many doctoral students took part in the survey?",
 "o": [
-"an admissions error",
-"swindler”",
-"pluralistic ignorance"
+"46",
+"160",
+"460",
+"4,600"
 ],
-"a": 1
+"a": 2
 },
 {
 "t": "mc",
-"q": "The psychologist first noticed the problem in her …",
+"q": "What did the survey find about why women downshift?",
 "o": [
-"talk about it",
-"undergraduate patients",
-"pluralistic ignorance"
+"They wanted more free time.",
+"They earned too little.",
+"They felt like impostors.",
+"They disliked their mentors."
 ],
-"a": 1
+"a": 2
 },
 {
 "t": "mc",
-"q": "Some students believed their place at the university was …",
+"q": "What is the comforting irony in paragraph E?",
 "o": [
-"eleven books",
-"an admissions error",
-"undergraduate patients"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Highly skilled people tend to think that others are …",
-"o": [
-"just as skilled",
-"pluralistic ignorance",
-"swindler”"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "When everyone doubts privately but nobody says so, it is called …",
-"o": [
-"undergraduate patients",
-"pluralistic ignorance",
-"an admissions error"
+"The feeling is easy to cure.",
+"Real frauds rarely feel like impostors.",
+"Most people never feel it.",
+"Mentors always help."
 ],
 "a": 1
 }
@@ -3974,220 +2644,66 @@ IFX.course({
 {
 "id": "4.1g",
 "type": "grammar",
-"title": "4.1 Grammar: Inversion after negative adverbials",
-"rule": "<p><b>Dramatic word order (formal and emphatic)</b></p><ul><li><b>Little did</b> + subject + verb  (= had no idea)</li><li><b>Not until / Only when</b>… + auxiliary + subject</li><li><b>No sooner had</b>… <b>than</b>…</li><li><b>At no point / Not once</b> + auxiliary + subject</li><li><b>Never before had</b> + subject + past participle</li><li><b>Only by</b> + -ing + auxiliary + subject</li></ul>",
+"title": "4.1 Grammar: Negative inversion",
+"rule": "<p><b>little · never before · not once:</b> Little did she know that others felt the same., Not once did he ask for help. — <i>expression + auxiliary + subject</i></p><p><b>only when · not until · only by:</b> Only when she read the survey did she understand., Only by talking openly can we change this. — <i>the inversion comes in the main clause</i></p><p><b>no sooner… than · at no point:</b> No sooner had he been promoted than he began to doubt himself., At no point did the manager criticise her. — <i>no sooner + past perfect + than</i></p>",
 "ex": [
 {
-"t": "order",
-"h": "Rewrite with LITTLE: The students had no idea that their classmates felt the same.",
-"a": "Little did the students know that their classmates felt the same."
-},
-{
-"t": "order",
-"h": "Rewrite with ONLY WHEN: She recognised her own competence only when she recorded the causes.",
-"a": "Only when she recorded the causes did she recognise her own competence."
-},
-{
-"t": "order",
-"h": "Rewrite with NO SOONER: As soon as he was promoted, he began to doubt himself.",
-"a": "No sooner had he been promoted than he began to doubt himself."
-},
-{
-"t": "order",
-"h": "Rewrite with NOT ONCE: She never once asked for feedback.",
-"a": "Not once did she ask for feedback."
-},
-{
-"t": "order",
-"h": "Rewrite with NOT UNTIL: He did not feel that he belonged until his mentor admitted the same fear.",
-"a": "Not until his mentor admitted the same fear did he feel that he belonged."
-},
-{
-"t": "order",
-"h": "Rewrite with ONLY BY: We can reduce these feelings only by talking openly.",
-"a": "Only by talking openly can we reduce these feelings."
-}
+"t": "gap",
+"q": "___ did she know that her classmates felt exactly the same.",
+"a": [
+"Little"
 ]
 },
 {
-"id": "4.1r",
-"type": "article",
-"title": "4.1 Reading: This column will change your life: do you feel a fraud?",
-"url": "https://www.theguardian.com/lifeandstyle/2013/nov/09/impostor-syndrome-oliver-burkeman",
-"intro": "The Guardian · 9 November 2013 · about 580 words. Read the whole column.",
-"ex": [
-{
-"t": "mc",
-"q": "The writer thinks impostor syndrome is more common than surveys show.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "People who have the syndrome usually recognise it easily in themselves.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "The survey of doctoral students found that most changed course for family reasons.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Some students felt worse when they compared themselves with their mentors.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "According to the column, real frauds rarely have these feelings.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Promotion and prizes usually cure the feeling.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Experts suggest that senior people should talk about their own insecurities.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "The writer says that he suffers from impostor syndrome himself.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 2
-},
-{
-"t": "match",
-"p": [
-[
-"out of my depth",
-"in a situation that is too difficult for you"
-],
-[
-"premised on",
-"based on a particular idea"
-],
-[
-"downshifting",
-"choosing a less demanding career"
-],
-[
-"afflicts",
-"affects in a harmful way"
+"t": "gap",
+"q": "Only when she read the survey ___ she realise she was not alone.",
+"a": [
+"did"
 ]
+},
+{
+"t": "gap",
+"q": "No sooner had he been promoted ___ he began to doubt himself.",
+"a": [
+"than"
+]
+},
+{
+"t": "gap",
+"q": "Not ___ did she ask anyone for help.",
+"a": [
+"once"
+]
+},
+{
+"t": "gap",
+"q": "Not ___ her mentor admitted the same fear did she relax.",
+"a": [
+"until"
+]
+},
+{
+"t": "gap",
+"q": "Only by talking openly ___ we reduce these feelings.",
+"a": [
+"can"
+]
+},
+{
+"t": "gap",
+"q": "Never before ___ so many students admitted to self-doubt.",
+"a": [
+"had"
+]
+},
+{
+"t": "gap",
+"q": "At no point ___ the manager question her ability.",
+"a": [
+"did"
 ]
 }
 ]
-},
-{
-"id": "4.1l",
-"type": "podcast",
-"title": "4.1 Podcast: Are you unhappy at work?",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2023/ep-230817",
-"intro": "BBC Learning English · 6 Minute English · 17 August 2023 · 6 min. Listen once for the quiz answer, then again for the questions.",
-"ex": [
-{
-"t": "mc",
-"q": "The programme’s question: According to a magazine survey, which was voted the worst job in the UK?",
-"o": [
-"call centre worker",
-"bartender",
-"traffic warden"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Why was Beth’s job as a waitress so tiring?",
-"o": [
-"Pace, targets, deadlines and cost.",
-"She was on her feet for ten hours a day.",
-"Long and inflexible working hours."
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "What does British working culture emphasise, according to the professor?",
-"o": [
-"Pace, targets, deadlines and cost.",
-"Long and inflexible working hours.",
-"She was on her feet for ten hours a day."
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Why did many nurses leave the health service in 2022?",
-"o": [
-"Pace, targets, deadlines and cost.",
-"Long and inflexible working hours.",
-"On time and on budget; work-life balance scores doubled."
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "What is “task-based” working on a building site?",
-"o": [
-"Long and inflexible working hours.",
-"She was on her feet for ten hours a day.",
-"Finish the day’s tasks well, then go home on full pay."
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "What were the results of the trial?",
-"o": [
-"On time and on budget; work-life balance scores doubled.",
-"Finish the day’s tasks well, then go home on full pay.",
-"Long and inflexible working hours."
-],
-"a": 0
-}
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/230817_6_minute_english_unhappy_at_work_download.mp3"
 },
 {
 "id": "4.2v",
@@ -4195,311 +2711,60 @@ IFX.course({
 "title": "4.2 Key words",
 "words": [
 {
-"w": "prioritise",
-"p": "verb",
-"d": "to decide which tasks matter most and do them first",
-"e": "If you try to do everything first, you have failed to prioritise.",
-"ru": "расставлять приоритеты"
+"w": "take with a pinch of salt",
+"p": "idiom",
+"d": "to doubt that something is completely true",
+"e": "Take his promises with a pinch of salt.",
+"ru": "относиться скептически"
 },
 {
-"w": "counterintuitive",
-"p": "adjective",
-"d": "the opposite of what you would expect",
-"e": "It sounds counterintuitive, but working fewer hours can produce more.",
-"ru": "противоречащий интуиции"
-},
-{
-"w": "trade-off",
+"w": "track record",
 "p": "noun",
-"d": "a balance between two things you cannot fully have together",
-"e": "There is a trade-off between speed and accuracy.",
-"ru": "компромисс, размен"
+"d": "someone’s past successes and failures",
+"e": "The company has a good track record on safety.",
+"ru": "послужной список, репутация"
 },
 {
-"w": "responsive",
+"w": "come to pass",
+"p": "phrase",
+"d": "to happen or come true (old-fashioned)",
+"e": "Few of the old predictions came to pass.",
+"ru": "сбыться"
+},
+{
+"w": "dystopian",
 "p": "adjective",
-"d": "reacting quickly to messages or requests",
-"e": "Clients like her because she is so responsive: she answers within the hour.",
-"ru": "отзывчивый, быстро реагирующий"
+"d": "imagining a future that is very bad and unfair",
+"e": "The film shows a dystopian city ruled by machines.",
+"ru": "антиутопический"
 },
 {
-"w": "defer",
+"w": "get rid of",
+"p": "phrasal verb",
+"d": "to remove something you do not want",
+"e": "We need to get rid of these old files.",
+"ru": "избавиться от"
+},
+{
+"w": "crop up",
+"p": "phrasal verb",
+"d": "to appear or happen unexpectedly",
+"e": "A problem cropped up just before the launch.",
+"ru": "неожиданно возникать"
+},
+{
+"w": "disrupt",
 "p": "verb",
-"d": "to delay something until a later time",
-"e": "Can we defer this decision until we have the figures?",
-"ru": "откладывать"
+"d": "to stop something from continuing as usual",
+"e": "New technology can disrupt whole industries.",
+"ru": "нарушать, подрывать"
 },
 {
-"w": "overwhelmed",
+"w": "sceptical",
 "p": "adjective",
-"d": "having too much to deal with",
-"e": "New parents often feel overwhelmed by how much there is to do.",
-"ru": "перегруженный, подавленный"
-},
-{
-"w": "simultaneously",
-"p": "adverb",
-"d": "at the same time",
-"e": "Nobody can listen to two conversations simultaneously.",
-"ru": "одновременно"
-},
-{
-"w": "reclaim",
-"p": "verb",
-"d": "to get back something that was lost or taken",
-"e": "Turning off notifications helped him to reclaim his evenings.",
-"ru": "вернуть себе"
-}
-]
-},
-{
-"id": "4.2w",
-"type": "video",
-"title": "4.2 Video: How to manage your time more effectively (according to machines)",
-"yt": "iDbdXTMnOmE",
-"intro": "A TED-Ed video. Watch it once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
-"ex": [
-{
-"t": "mc",
-"q": "Which sentence is the best summary of the video?",
-"o": [
-"Computers manage time perfectly, so people should plan their days with software.",
-"Computer scheduling teaches two lessons: do not over-prioritise, and group your interruptions.",
-"Modern life has too many interruptions, so we should give up email."
-],
-"a": 1
-},
-{
-"t": "tf",
-"q": "The spacecraft stopped sending pictures because it had nothing to do.",
-"a": false,
-"why": "Myth: it was fully occupied, but not with its most important work"
-},
-{
-"t": "tf",
-"q": "Time spent deciding what to do first is time not spent doing it.",
-"a": true,
-"why": "Fact: this is the video’s first insight"
-},
-{
-"t": "tf",
-"q": "Always doing the most important task first is the most efficient system.",
-"a": false,
-"why": "Myth: constant re-ranking can take longer than the work"
-},
-{
-"t": "tf",
-"q": "Checking messages the moment they arrive makes you more productive.",
-"a": false,
-"why": "Myth: every switch has a cost; group them instead"
-},
-{
-"t": "mc",
-"q": "The spacecraft landed on Mars in the summer of …",
-"o": [
-"scheduler",
-"rest",
-"1997"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "The bug was in the part of the system called the …",
-"o": [
-"context switch",
-"scheduler",
-"at random"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "With an inbox twice as full, sorting by importance means …",
-"o": [
-"context switch",
-"“buckets”",
-"four times the work"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "The Linux programmers replaced full ranking with a few priority …",
-"o": [
-"at random",
-"in tension",
-"“buckets”"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "You might be better off answering emails in chronological order or …",
-"o": [
-"scheduler",
-"rest",
-"at random"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "Moving from one task to another is called a …",
-"o": [
-"at random",
-"four times the work",
-"context switch"
-],
-"a": 2
-}
-]
-},
-{
-"id": "4.2g",
-"type": "grammar",
-"title": "4.2 Grammar: Purpose and result",
-"rule": "<p><b>Saying why, and with what effect</b></p><ul><li><b>so as (not) to / in order (not) to</b> + verb</li><li><b>so that</b> + subject + verb  (often can / could)</li><li><b>with a view to</b> + -ing</li><li><b>thereby</b> + -ing  (and in this way…)</li><li><b>so</b> + adjective + <b>that</b>…  ·  <b>such</b> + noun + <b>that</b>…</li><li><b>for fear of</b> + -ing  (to avoid a risk)</li></ul>",
-"ex": [
-{
-"t": "order",
-"h": "Rewrite with SO AS: I turn off notifications because I don’t want to lose focus.",
-"a": "I turn off notifications so as not to lose focus."
-},
-{
-"t": "order",
-"h": "Rewrite with THEREBY: The system groups interruptions. In this way it saves battery power.",
-"a": "The system groups interruptions, thereby saving battery power."
-},
-{
-"t": "order",
-"h": "Rewrite with SO THAT: She checks email once an hour. She wants to have time for real work.",
-"a": "She checks email once an hour so that she has time for real work."
-},
-{
-"t": "order",
-"h": "Rewrite with SO: The inbox was very full. It took all morning to sort.",
-"a": "The inbox was so full that it took all morning to sort."
-},
-{
-"t": "order",
-"h": "Rewrite with VIEW: The programmers changed the design because they wanted to speed it up.",
-"a": "The programmers changed the design with a view to speeding it up."
-},
-{
-"t": "order",
-"h": "Rewrite with FEAR: He answers at once because he is afraid of seeming rude.",
-"a": "He answers at once for fear of seeming rude."
-}
-]
-},
-{
-"id": "4.2r",
-"type": "article",
-"title": "4.2 Reading: One ping after another: why everyone needs a notification detox",
-"url": "https://www.theguardian.com/lifeandstyle/2020/jan/27/one-ping-after-another-how-constant-notifications-are-driving-us-to-distraction",
-"intro": "The Guardian · 27 January 2020. Read the first half (about 700 words). Stop where the article asks whether we ourselves are the problem.",
-"ex": [
-{
-"t": "mc",
-"q": "Aishah Iqbal had just qualified as a doctor when notifications began to trouble her.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "According to one study, most alerts are looked at within minutes.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "The 2014 study was a large one.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Hearing a notification without touching the phone had no effect on students’ test results.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Iqbal turned off almost all her notifications and felt better.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "She has stopped using social media for her business.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Phone makers have added features that give users more control.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Iqbal’s colleagues have followed her example.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 2
-},
-{
-"t": "match",
-"p": [
-[
-"steep learning curve",
-"a situation in which you must learn a lot quickly"
-],
-[
-"fragmenting",
-"breaking something into small pieces"
-],
-[
-"cumulative",
-"growing as more is added over time"
-],
-[
-"sustained",
-"continuing for a long time without a break"
-]
-]
+"d": "doubting that something is true or will happen",
+"e": "Many experts are sceptical about the plan.",
+"ru": "скептический"
 }
 ]
 },
@@ -4508,11 +2773,36 @@ IFX.course({
 "type": "podcast",
 "title": "4.2 Podcast: What is the future of work?",
 "page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2024/ep-240201",
-"intro": "BBC Learning English · 6 Minute English · 1 February 2024 · 6 min. Listen once for the quiz answer, then again for the questions.",
+"series": "6 Minute English",
+"intro": "BBC Learning English · 6 Minute English · 1 Feb 2024 · 6 min. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
+"t": "tf",
+"q": "In a four-day week, employees work four days for the same money as five.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "Most companies in the trial wanted to go back to five days.",
+"a": false,
+"why": "False: 92% planned to continue"
+},
+{
+"t": "tf",
+"q": "The professor says working hours are falling slowly.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "The business journalist calls himself a tech dystopian.",
+"a": false,
+"why": "False: he says he is not one"
+},
+{
 "t": "mc",
-"q": "The programme’s question: In a 2023 trial of the four-day week, what share of the sixty companies planned to continue with it?",
+"q": "In a 2023 trial of a four-day week, how many of the 60 companies planned to continue with it?",
 "o": [
 "52%",
 "72%",
@@ -4522,56 +2812,129 @@ IFX.course({
 },
 {
 "t": "mc",
-"q": "Which two predictions from the 1930s have not come true?",
+"q": "Which two 1930s predictions have not come true?",
 "o": [
-"Television with smells, and a pill that cures all diseases.",
-"Disrupt some of them, but not get rid of them all.",
-"People have predicted them for a hundred years."
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Which prediction about work came true during the pandemic?",
-"o": [
-"Disrupt some of them, but not get rid of them all.",
-"Millions of people worked from home.",
-"New jobs may not appear when the old ones go."
+"flying cars and robot teachers",
+"a television you can smell and a pill that cures all diseases",
+"holidays on the moon and talking dogs"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "Why is the professor sceptical about much shorter working hours?",
+"q": "Which prediction did come true during the pandemic?",
 "o": [
-"People have predicted them for a hundred years.",
-"Disrupt some of them, but not get rid of them all.",
-"Millions of people worked from home."
+"Millions of people worked from home.",
+"Offices disappeared for ever.",
+"Everyone worked four days a week."
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What does the business editor think AI will do to jobs?",
+"q": "Where does Professor Brendan Burchell work?",
 "o": [
-"Television with smells, and a pill that cures all diseases.",
-"Millions of people worked from home.",
-"Disrupt some of them, but not get rid of them all."
+"the University of Oxford",
+"the University of Cambridge",
+"a bank"
 ],
-"a": 2
+"a": 1
 },
 {
 "t": "mc",
-"q": "What is the “sequencing risk” that worries him?",
+"q": "What does he say about predictions of much shorter working hours?",
 "o": [
-"People have predicted them for a hundred years.",
-"New jobs may not appear when the old ones go.",
-"Television with smells, and a pill that cures all diseases."
+"They came true in the 1990s.",
+"They have been made for about a hundred years but have not happened.",
+"Nobody has ever made them."
 ],
 "a": 1
+},
+{
+"t": "mc",
+"q": "What does the business journalist think AI will do?",
+"o": [
+"get rid of all jobs",
+"disrupt some jobs, but not get rid of them all",
+"create jobs only for programmers"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What is the “sequencing risk”?",
+"o": [
+"New jobs may not appear at the same time as old ones disappear.",
+"Computers may make mistakes in order.",
+"Workers may retire too early."
+],
+"a": 0
 }
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/240201_6_minute_english_future_of_work_download.mp3"
+]
+},
+{
+"id": "4.2g",
+"type": "grammar",
+"title": "4.2 Grammar: Purpose and result",
+"rule": "<p><b>so as (not) to · in order (not) to · so that:</b> She works from home so as to avoid the commute., Teams choose their day off so that customers can always reach someone. — <i>purpose</i></p><p><b>with a view to · for fear of + -ing:</b> The firm cut meetings with a view to saving time., He never switches off for fear of missing an email. — <i>purpose · to avoid a risk</i></p><p><b>thereby · so… that · such… that:</b> AI handles routine tasks, thereby freeing staff for other work., The trial was such a success that most firms kept it. — <i>result</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "Many firms cut hours ___ as to keep their best staff.",
+"a": [
+"so"
+]
+},
+{
+"t": "gap",
+"q": "The company tried a four-day week with a ___ to reducing stress.",
+"a": [
+"view"
+]
+},
+{
+"t": "gap",
+"q": "Staff worked harder ___ that they could finish by Thursday.",
+"a": [
+"so"
+]
+},
+{
+"t": "gap",
+"q": "She works from home ___ order to avoid a long commute.",
+"a": [
+"in"
+]
+},
+{
+"t": "gap",
+"q": "The trial was ___ popular that most firms continued.",
+"a": [
+"so"
+]
+},
+{
+"t": "gap",
+"q": "It was ___ a success that the bosses kept it.",
+"a": [
+"such"
+]
+},
+{
+"t": "gap",
+"q": "He never switches off for ___ of missing an email.",
+"a": [
+"fear"
+]
+},
+{
+"t": "gap",
+"q": "AI can handle routine tasks, ___ freeing people for creative work.",
+"a": [
+"thereby"
+]
+}
+]
 },
 {
 "id": "4.3v",
@@ -4581,58 +2944,58 @@ IFX.course({
 {
 "w": "wander",
 "p": "verb",
-"d": "to drift away from the subject you should be thinking about",
-"e": "During long lectures my attention starts to wander.",
+"d": "to move away from the subject you should be thinking about",
+"e": "During long meetings my mind starts to wander.",
 "ru": "блуждать"
 },
 {
 "w": "brood",
 "p": "verb",
-"d": "to think for a long time about things that make you sad or angry",
-"e": "There is no point in brooding over a mistake you cannot change.",
-"ru": "размышлять с тревогой, хандрить"
+"d": "to think for a long time about something that makes you unhappy",
+"e": "There is no point brooding over one bad exam.",
+"ru": "хандрить, мучительно размышлять"
 },
 {
 "w": "envision",
 "p": "verb",
 "d": "to imagine something that might happen in the future",
-"e": "It is hard to envision a world without smartphones.",
+"e": "She envisions a small café of her own.",
 "ru": "представлять себе"
 },
 {
 "w": "in sync",
 "p": "phrase",
 "d": "working well together at the same time",
-"e": "A good team works in sync, each person knowing what the others are doing.",
-"ru": "синхронно, в согласии"
-},
-{
-"w": "endurance",
-"p": "noun",
-"d": "the ability to keep doing something difficult for a long time",
-"e": "A marathon is a test of endurance, not of speed.",
-"ru": "выносливость"
-},
-{
-"w": "default",
-"p": "noun",
-"d": "what happens automatically if you choose nothing",
-"e": "If you do nothing, the default setting is “share with everyone”.",
-"ru": "режим по умолчанию"
+"e": "The two teams worked in sync.",
+"ru": "синхронно"
 },
 {
 "w": "navigate",
 "p": "verb",
 "d": "to find your way through a difficult situation",
-"e": "New students have to navigate a system they do not yet understand.",
-"ru": "ориентироваться, прокладывать путь"
+"e": "New students have to navigate a complicated system.",
+"ru": "ориентироваться"
 },
 {
 "w": "crucial",
 "p": "adjective",
 "d": "extremely important",
 "e": "Sleep is crucial for memory.",
-"ru": "решающий, крайне важный"
+"ru": "решающий"
+},
+{
+"w": "spontaneous",
+"p": "adjective",
+"d": "happening naturally, without planning",
+"e": "The best ideas are often spontaneous.",
+"ru": "спонтанный"
+},
+{
+"w": "idle",
+"p": "adjective",
+"d": "not working or being used",
+"e": "Is an idle mind really empty?",
+"ru": "праздный, бездействующий"
 }
 ]
 },
@@ -4641,18 +3004,8 @@ IFX.course({
 "type": "video",
 "title": "4.3 Video: The benefits of daydreaming",
 "yt": "oiAQlDBJ88U",
-"intro": "A TED-Ed video. Watch it once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"intro": "TED-Ed · Elizabeth Cox · YouTube · 4 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
-{
-"t": "mc",
-"q": "Which sentence is the best summary of the video?",
-"o": [
-"Daydreaming is a bad habit of teenagers that disappears as the brain matures.",
-"Daydreaming uses a brain network that, together with logical thinking, helps us to plan, create and understand other people.",
-"The brain is completely at rest when the mind wanders, which is why daydreaming is relaxing."
-],
-"a": 1
-},
 {
 "t": "tf",
 "q": "We spend less than a tenth of our waking hours daydreaming.",
@@ -4661,15 +3014,15 @@ IFX.course({
 },
 {
 "t": "tf",
-"q": "For years, scientists linked the “default mode” pattern with rest.",
+"q": "For years, scientists linked the brain activity of daydreaming with rest.",
 "a": true,
-"why": "Fact: the name makes it sound as if nothing is going on"
+"why": "Fact: the name “default mode” suggests nothing is going on"
 },
 {
 "t": "tf",
-"q": "Mind-wandering always leads to pleasant thoughts.",
+"q": "A wandering mind always goes to pleasant places.",
 "a": false,
-"why": "Myth: it can also brood over negative events"
+"why": "Myth: it can brood over negative events"
 },
 {
 "t": "tf",
@@ -4679,63 +3032,63 @@ IFX.course({
 },
 {
 "t": "mc",
-"q": "We spend, daydreaming, between a third and …",
+"q": "Which sentence best summarises the video?",
 "o": [
-"half of our waking hours",
-"memory",
-"generative: free-flowing ideas"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "The areas active during a task are called the …",
-"o": [
-"logical thinking",
-"executive network",
-"default mode network"
+"Daydreaming is a habit teenagers grow out of.",
+"Daydreaming uses a brain network that, with logical thinking, helps us plan, create and understand others.",
+"The brain is completely at rest when we daydream."
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "The areas active when the mind wanders are the …",
+"q": "How much of our waking time do we spend daydreaming?",
 "o": [
-"memory",
-"default mode network",
-"generative: free-flowing ideas"
+"about a tenth",
+"between a third and a half",
+"almost all of it"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "These areas are also involved when we revisit a …",
+"q": "What are the brain areas that are active during a task called?",
 "o": [
-"positive emotions",
-"brood over negative past events",
-"memory"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "The mind can wander to distressing places and …",
-"o": [
-"brood over negative past events",
-"positive emotions",
-"generative: free-flowing ideas"
+"the executive network",
+"the default mode network",
+"the memory network"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Free, undirected thought is linked to more ideas and …",
+"q": "What are the areas that become active when the mind wanders called?",
 "o": [
-"positive emotions",
-"logical thinking",
-"executive network"
+"the executive network",
+"the default mode network",
+"the rest network"
 ],
-"a": 0
+"a": 1
+},
+{
+"t": "mc",
+"q": "According to the evidence, what can daydreaming help people do?",
+"o": [
+"sleep less",
+"envision ways to reach their goals and navigate relationships",
+"remember phone numbers"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What do imaging studies suggest is crucial for creative thinking?",
+"o": [
+"no daydreaming at all",
+"the two networks working in sync",
+"only the executive network"
+],
+"a": 1
 }
 ]
 },
@@ -4743,219 +3096,71 @@ IFX.course({
 "id": "4.3g",
 "type": "grammar",
 "title": "4.3 Grammar: Verb patterns that change the meaning",
-"rule": "<p><b>Same verb, two meanings</b></p><ul><li><b>stop to do</b> (pause in order to)  ·  <b>stop doing</b> (no longer do)</li><li><b>try to do</b> (attempt)  ·  <b>try doing</b> (experiment)</li><li><b>remember to do</b> (not forget)  ·  <b>remember doing</b> (recall)</li><li><b>go on to do</b> (next step)  ·  <b>go on doing</b> (continue)</li><li><b>mean to do</b> (intend)  ·  <b>mean doing</b> (involve)</li><li><b>regret to say</b> (formal bad news)  ·  <b>regret doing</b> (be sorry about)</li></ul>",
+"rule": "<p><b>stop · go on:</b> She stopped to look out of the window. (paused in order to), He has stopped checking his phone at meals. (no longer does), She went on to start a business. (next step) — <i>to = purpose or next step · -ing = the activity itself</i></p><p><b>remember · forget · regret:</b> Remember to take a break. (don’t forget), I remember staring at the ceiling for hours. (I recall), We regret to inform you… (formal bad news) — <i>to = future duty · -ing = past memory</i></p><p><b>try · mean:</b> Try leaving your phone at home. (as an experiment), I tried to concentrate. (made an effort), Being creative means wasting some time. (involves) — <i>try to = attempt · try -ing = experiment</i></p>",
 "ex": [
 {
-"t": "order",
-"h": "Rewrite with STOPPED: She paused her work in order to look out of the window.",
-"a": "She stopped to look out of the window."
-},
-{
-"t": "order",
-"h": "Rewrite with STOPPED: He no longer checks his phone at meals.",
-"a": "He has stopped checking his phone at meals."
-},
-{
-"t": "order",
-"h": "Rewrite with TRY: As an experiment, leave your phone at home for a day.",
-"a": "Try leaving your phone at home for a day."
-},
-{
-"t": "order",
-"h": "Rewrite with REMEMBER: I can still recall staring at the ceiling for hours as a child.",
-"a": "I remember staring at the ceiling for hours as a child."
-},
-{
-"t": "order",
-"h": "Rewrite with WENT ON: After the daydream, she developed the idea into a business.",
-"a": "She went on to develop the idea into a business."
-},
-{
-"t": "order",
-"h": "Rewrite with MEANS: Being creative involves wasting some time.",
-"a": "Being creative means wasting some time."
-}
+"t": "gap",
+"q": "On her walk she stopped ___ look at the river.",
+"a": [
+"to"
 ]
 },
 {
-"id": "4.3r",
-"type": "article",
-"title": "4.3 Reading: Boredom is good for you, study claims",
-"url": "https://www.theguardian.com/science/2011/may/06/boredom-good-for-you-claims-study",
-"intro": "The Guardian · 6 May 2011 · about 660 words. Read the whole article.",
-"ex": [
-{
-"t": "mc",
-"q": "According to the study, boredom dulls the mind and reduces productivity.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Bored people feel that what they are doing has no meaning.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Earlier research mostly linked boredom with negative effects.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "People who are easily bored tend to seek strong sensations.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Bored people simply look for something fun to do.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "The effect of boredom ends as soon as the boring activity is over.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "The researcher says that boredom is necessary for kind behaviour.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "The studies were carried out on university students only.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 2
-},
-{
-"t": "match",
-"p": [
-[
-"altruistic",
-"caring about others more than yourself"
-],
-[
-"novel",
-"new and original"
-],
-[
-"aversive",
-"unpleasant, something to avoid"
-],
-[
-"array",
-"a wide range"
+"t": "gap",
+"q": "I’ve stopped ___ my phone at meals. (check)",
+"a": [
+"checking"
 ]
+},
+{
+"t": "gap",
+"q": "Try ___ your phone at home for a day and see what happens. (leave)",
+"a": [
+"leaving"
+]
+},
+{
+"t": "gap",
+"q": "I remember ___ at the ceiling for hours as a child. (stare)",
+"a": [
+"staring"
+]
+},
+{
+"t": "gap",
+"q": "After that daydream, she went on ___ build a successful company.",
+"a": [
+"to"
+]
+},
+{
+"t": "gap",
+"q": "Being creative sometimes means ___ time. (waste)",
+"a": [
+"wasting"
+]
+},
+{
+"t": "gap",
+"q": "Please remember ___ take a break every hour.",
+"a": [
+"to"
+]
+},
+{
+"t": "gap",
+"q": "We regret ___ inform you that the course is full.",
+"a": [
+"to"
 ]
 }
 ]
 },
 {
-"id": "4.3l",
-"type": "podcast",
-"title": "4.3 Podcast: The benefits of doing nothing",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2023/ep-230615",
-"intro": "BBC Learning English · 6 Minute English · 15 June 2023 · 6 min. Listen once for the quiz answer, then again for the questions.",
-"ex": [
-{
-"t": "mc",
-"q": "The programme’s question: What is the slowest-moving animal on Earth?",
-"o": [
-"the giant tortoise",
-"the three-toed sloth",
-"the koala"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "What do most animals do most of the time, away from the cameras?",
-"o": [
-"Bread, beer or fire.",
-"Absolutely nothing.",
-"About half the ants are inactive at any time."
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "What did the insect expert find in ant colonies?",
-"o": [
-"About half the ants are inactive at any time.",
-"Bread, beer or fire.",
-"To get rid of it, allow more of it into your life."
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "What is one possible reason for the inactive ants?",
-"o": [
-"They are reserves, ready if disaster strikes.",
-"Absolutely nothing.",
-"To get rid of it, allow more of it into your life."
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "What might humans never have invented without boredom?",
-"o": [
-"Bread, beer or fire.",
-"To get rid of it, allow more of it into your life.",
-"They are reserves, ready if disaster strikes."
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "What is the psychologist’s paradox about boredom?",
-"o": [
-"Bread, beer or fire.",
-"About half the ants are inactive at any time.",
-"To get rid of it, allow more of it into your life."
-],
-"a": 2
-}
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/230615_6min_english_nothing_download.mp3"
+"id": "s",
+"type": "speaking",
+"title": "Speaking: photos, discussion and opinions",
+"ex": []
 },
 {
 "id": "c",
@@ -4964,114 +3169,123 @@ IFX.course({
 "ex": [
 {
 "t": "mc",
-"q": "Which word means: “not justified by the facts”?",
+"q": "Which word or phrase means: “a person who pretends to be someone or something they are not”?",
 "o": [
-"unwarranted",
-"frank",
-"envision"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Which word means: “extremely important”?",
-"o": [
-"wander",
+"competent",
 "crucial",
-"simultaneously"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Which word means: “a person of the same age, level or position as you”?",
-"o": [
-"endurance",
-"peer",
-"simultaneously"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Which word means: “to decide which tasks matter most and do them first”?",
-"o": [
-"envision",
-"prioritise",
-"wander"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Which word means: “to think for a long time about things that make you sad or angry”?",
-"o": [
-"default",
-"banish",
-"brood"
+"impostor"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "It sounds ___, but working fewer hours can produce more.",
+"q": "Which word or phrase means: “to change to a less demanding job or way of life”?",
 "o": [
-"counterintuitive",
-"endurance",
-"pervasive"
+"crucial",
+"downshift",
+"spontaneous"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a situation that is strange because it is the opposite of what you expect”?",
+"o": [
+"wander",
+"competent",
+"irony"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “having the skills to do something well enough”?",
+"o": [
+"navigate",
+"insecurity",
+"competent"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to doubt that something is completely true”?",
+"o": [
+"spontaneous",
+"take with a pinch of salt",
+"irony"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to happen or come true (old-fashioned)”?",
+"o": [
+"expose",
+"come to pass",
+"competent"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to remove something you do not want”?",
+"o": [
+"envision",
+"get rid of",
+"expose"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to stop something from continuing as usual”?",
+"o": [
+"track record",
+"crop up",
+"disrupt"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to move away from the subject you should be thinking about”?",
+"o": [
+"sceptical",
+"in sync",
+"wander"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to imagine something that might happen in the future”?",
+"o": [
+"come to pass",
+"idle",
+"envision"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to find your way through a difficult situation”?",
+"o": [
+"navigate",
+"sceptical",
+"expose"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Turning off notifications helped him to ___ his evenings.",
+"q": "Which word or phrase means: “happening naturally, without planning”?",
 "o": [
-"overwhelmed",
-"reclaim",
-"brooding"
+"disrupt",
+"spontaneous",
+"envision"
 ],
 "a": 1
-},
-{
-"t": "mc",
-"q": "If you do nothing, the ___ setting is “share with everyone”.",
-"o": [
-"accolade",
-"default",
-"crucial"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "There is a ___-off between speed and accuracy.",
-"o": [
-"unwarranted",
-"trade",
-"peer"
-],
-"a": 1
-},
-{
-"t": "match",
-"p": [
-[
-"banish",
-"to get rid of something completely"
-],
-[
-"accomplishment",
-"something impressive that you have achieved"
-],
-[
-"envision",
-"to imagine something that might happen in the future"
-],
-[
-"defer",
-"to delay something until a later time"
-]
-]
 }
 ]
 }
@@ -5081,6 +3295,21 @@ IFX.course({
 "id": "u5",
 "title": "The art of communication",
 "topic": "Lessons 5.1–5.3",
+"talk": [
+"Photo talk · Imagine a photo of a young woman at a laptop in a bright office. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a young man holding his head in his hands in front of a laptop. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · How can the company make emails less stressful? Talk about: no emails after 7 p.m., a phone call for any disagreement, a short course on writing emails, managers who model a polite tone, a one-hour delay before angry replies are sent, a way to report rude messages.",
+"Do you agree that social media makes us transmit more than we receive?",
+"Who taught you the most about listening?",
+"Photo talk · Imagine a photo of an older couple smiling together on a sofa at home. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of two young women walking up a grassy hill together. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · How can neighbours be encouraged to talk? Talk about: a weekly conversation café, phone-free tables in cafés, a “walk and talk” group, a story evening for old and young, a street party every summer, a board-game night in the library.",
+"Discuss and decide · How can the team communicate better? Talk about: a short meeting at the start of every day, decisions always written down, video on during online calls, a rule to repeat back what you heard, a training day on active listening, fewer people in each meeting.",
+"Photo talk · Imagine a photo of a young couple on a sofa disagreeing; the woman is gesturing and the man holds a tablet. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of three colleagues sitting together with laptops, discussing something on a screen. Describe it for one minute: who, where, what is happening, how they feel.",
+"Is it ever possible to understand someone completely?",
+"Does learning a foreign language make you a better listener?"
+],
 "lessons": [
 {
 "id": "5.1v",
@@ -5088,161 +3317,145 @@ IFX.course({
 "title": "5.1 Key words",
 "words": [
 {
-"w": "rhetoric",
-"p": "noun",
-"d": "the art of using language to persuade people",
-"e": "The speech was full of fine rhetoric but offered no real plan.",
-"ru": "риторика"
+"w": "curt",
+"p": "adjective",
+"d": "so short that it seems rude",
+"e": "Her curt reply suggested she was annoyed.",
+"ru": "резкий, отрывистый"
 },
 {
-"w": "credibility",
-"p": "noun",
-"d": "the quality of being trusted and believed",
-"e": "One false statistic can destroy a speaker’s credibility.",
-"ru": "доверие, авторитет"
+"w": "hostile",
+"p": "adjective",
+"d": "unfriendly and ready to argue",
+"e": "The meeting became hostile after the first question.",
+"ru": "враждебный"
 },
 {
-"w": "enlist",
+"w": "ambiguous",
+"p": "adjective",
+"d": "possible to understand in more than one way",
+"e": "An ambiguous message can be read as angry or as busy.",
+"ru": "двусмысленный"
+},
+{
+"w": "ruminate",
 "p": "verb",
-"d": "to get someone’s help or support",
-"e": "She managed to enlist the support of three local companies.",
-"ru": "заручиться (поддержкой), привлечь"
+"d": "to keep thinking about something that worries you",
+"e": "He spent the evening ruminating on his manager’s comment.",
+"ru": "зацикливаться, пережёвывать мысли"
 },
 {
-"w": "analogy",
+"w": "civility",
 "p": "noun",
-"d": "a comparison that explains one thing by another",
-"e": "He explained the internet with an analogy: it is like a postal system.",
-"ru": "аналогия"
+"d": "polite and respectful behaviour",
+"e": "A little civility costs nothing.",
+"ru": "вежливость, учтивость"
 },
 {
-"w": "rally",
-"p": "verb",
-"d": "to bring people together to support a cause",
-"e": "The coach’s job at half-time is to rally the team.",
-"ru": "сплачивать"
-},
-{
-"w": "incite",
-"p": "verb",
-"d": "to encourage people to do something violent or bad",
-"e": "The article was accused of inciting hatred.",
-"ru": "подстрекать"
-},
-{
-"w": "inherently",
-"p": "adverb",
-"d": "as a natural, basic part of something",
-"e": "Technology is not inherently good or bad; it depends on how we use it.",
-"ru": "по своей природе"
-},
-{
-"w": "virtue",
+"w": "recipient",
 "p": "noun",
-"d": "moral goodness, or a good quality",
-"e": "Patience is a virtue that few drivers seem to have.",
-"ru": "добродетель"
+"d": "the person who receives something",
+"e": "Check the recipient’s name before you press send.",
+"ru": "получатель"
+},
+{
+"w": "tone",
+"p": "noun",
+"d": "the feeling that the way you write or speak expresses",
+"e": "The facts were fine, but the tone was cold.",
+"ru": "тон"
+},
+{
+"w": "escalate",
+"p": "verb",
+"d": "to become more serious or intense",
+"e": "A small misunderstanding escalated into a row.",
+"ru": "обостряться"
 }
 ]
 },
 {
-"id": "5.1w",
-"type": "video",
-"title": "5.1 Video: How to use rhetoric to get what you want",
-"yt": "3klMM9BkW5o",
-"intro": "A TED-Ed video. Watch it once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"id": "5.1r",
+"type": "reading",
+"title": "5.1 Reading: Rude by email",
+"text": "If you have ever received a rude email at work, you are far from alone. Research from 2015 found that a third of employees receive at least one rude email every day, and email has become even more central to work since then. Remote working alone has risen from about 5–10% of employees before the pandemic to around a quarter.\n\nResearchers call the problem “email incivility”, and it comes in two forms. Active incivility means hostile, demanding or curt messages. Passive incivility means ignoring someone altogether. Signals that are often read as rude include capital letters, one-word replies such as “Fine” or “OK”, demands without a greeting and missing pleases and thank-yous. Even “per my last email” has become, in one expert’s words, a coded expression of hostility.\n\nThe effects can be surprisingly serious. A study of more than 1,000 employees found that rude emails make it harder to switch off from work, which is linked to anxiety and low mood. Unlike a rude remark, a rude email can be reread again and again, repeating the harm. Being ignored has been linked to poor sleep, partly because uncertainty keeps people checking their inbox.\n\nIn laboratory experiments, psychologist Gary Giumetti found that people who received rude messages did worse on maths tasks, felt less energetic and were less likely to help a stranger pick up spilled pens. Verena Haun, a professor in Germany, found that the effects travel home: rude emails during the week carried stress into the weekend, affecting partners as well. Email, she explains, creates distance, so we forget that the reader has feelings.\n\nThe experts’ advice is simple. If a message is ambiguous, assume the sender was busy rather than rude, and reread it later, when it often seems more neutral. If a problem needs solving, pick up the phone. Before sending an angry reply, pause or go for a walk, and avoid emailing when you are tired. Managers, above all, should model the tone they want, because their teams will copy them.\n\nWritten by IF Academy from The Guardian article “‘Per my last email’: how email incivility can affect us at work” (21 May 2026).",
 "ex": [
 {
+"t": "tf",
+"q": "In one study, a third of employees received at least one rude email a day.",
+"a": true,
+"why": "Fact: research from 2015"
+},
+{
+"t": "tf",
+"q": "Ignoring someone’s email cannot be a form of rudeness.",
+"a": false,
+"why": "Myth: it is passive incivility"
+},
+{
+"t": "tf",
+"q": "A rude email can do more harm than a rude comment.",
+"a": true,
+"why": "Fact: it can be reread again and again"
+},
+{
+"t": "tf",
+"q": "The effects of a rude email stay at work.",
+"a": false,
+"why": "Myth: they can follow people home"
+},
+{
 "t": "mc",
-"q": "Which sentence is the best summary of the video?",
+"q": "What share of employees now work remotely, according to the text?",
 "o": [
-"Rhetoric is a set of tricks used by politicians and advertisers, and honest speakers should avoid it.",
-"Aristotle’s three appeals, to character, reason and emotion, still explain how speakers persuade us, and help us to notice it.",
-"The most persuasive speeches rely on facts and statistics alone."
+"about 5%",
+"about 10%",
+"around a quarter",
+"about half"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which of these is an example of passive incivility?",
+"o": [
+"writing in capital letters",
+"ignoring a message",
+"a one-word reply",
+"a demand without a greeting"
 ],
 "a": 1
 },
 {
-"t": "tf",
-"q": "Rhetoric was first studied in the twentieth century.",
-"a": false,
-"why": "Myth: Aristotle wrote about it over 2,000 years ago"
-},
-{
-"t": "tf",
-"q": "The kind of speech that aims at change is about the future.",
-"a": true,
-"why": "Fact: deliberative rhetoric looks ahead"
-},
-{
-"t": "tf",
-"q": "Logos means appealing to the audience’s emotions.",
-"a": false,
-"why": "Myth: logos is logic; pathos is emotion"
-},
-{
-"t": "tf",
-"q": "Appeals to emotion are always dishonest.",
-"a": false,
-"why": "Myth: pathos is neither good nor bad in itself"
-},
-{
 "t": "mc",
-"q": "Aristotle defined rhetoric as the art of seeing the available means of …",
+"q": "Why can a rude email be worse than a rude remark?",
 "o": [
-"persuasion",
-"forensic (judicial)",
-"the future"
+"It is always longer.",
+"It can be reread many times.",
+"More people see it.",
+"It arrives at night."
 ],
-"a": 0
+"a": 1
 },
 {
 "t": "mc",
-"q": "Rhetoric about the past, as in a courtroom, is called …",
+"q": "What did people do after receiving rude messages in Giumetti’s experiments?",
 "o": [
-"forensic (judicial)",
-"the present",
-"purpose, place and time"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "A wedding speech is an example of rhetoric about …",
-"o": [
-"persuasion",
-"credibility",
-"the present"
+"They worked faster.",
+"They helped strangers more.",
+"They did worse on maths tasks.",
+"They slept better."
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "Deliberative rhetoric focuses on …",
+"q": "What should you do with an ambiguous email, according to the experts?",
 "o": [
-"credibility",
-"purpose, place and time",
-"the future"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "Ethos is how you convince an audience of your …",
-"o": [
-"credibility",
-"the present",
-"purpose, place and time"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Logos can use analogies, examples and …",
-"o": [
-"the future",
-"credibility",
-"research or statistics"
+"reply immediately",
+"forward it to your manager",
+"assume the sender was busy",
+"ignore it"
 ],
 "a": 2
 }
@@ -5251,220 +3464,66 @@ IFX.course({
 {
 "id": "5.1g",
 "type": "grammar",
-"title": "5.1 Grammar: Signposting an argument",
-"rule": "<p><b>Markers that guide the listener</b></p><ul><li><b>Admittedly, / Granted,</b>  (I accept this point)</li><li><b>That said, / Even so,</b>  (but here is the other side)</li><li><b>What is more, / Furthermore,</b>  (a stronger point)</li><li><b>By the same token,</b>  (for the same reason)</li><li><b>In other words, / That is to say,</b>  (to put it clearly)</li><li><b>Above all,</b>  (the most important point)</li></ul>",
+"title": "5.1 Grammar: A polite, formal register",
+"rule": "<p><b>softer requests:</b> I would be grateful if you could send the file., I was wondering whether we could move the meeting., Would it be possible to have more time? — <i>would · was wondering · would it be possible</i></p><p><b>bad news:</b> I am afraid that we cannot accept late work., Unfortunately, the room is not available. — <i>I am afraid (that) · unfortunately</i></p><p><b>formal openings and closings:</b> Further to your email of Monday, …, With regard to the schedule, …, Please do not hesitate to contact me. — <i>fixed phrases</i></p>",
 "ex": [
 {
-"t": "order",
-"h": "Rewrite with ADMITTEDLY: I accept that the plan is expensive.",
-"a": "Admittedly, the plan is expensive."
-},
-{
-"t": "order",
-"h": "Rewrite with THAT SAID: It is expensive. But it will save money in the long run.",
-"a": "It is expensive. That said, it will save money in the long run."
-},
-{
-"t": "order",
-"h": "Rewrite with WHAT IS MORE: It saves money. Also, and more importantly, it saves time.",
-"a": "It saves money. What is more, it saves time."
-},
-{
-"t": "order",
-"h": "Rewrite with TOKEN: We trust teachers to teach. For the same reason, we should trust them to assess.",
-"a": "We trust teachers to teach. By the same token, we should trust them to assess."
-},
-{
-"t": "order",
-"h": "Rewrite with IN OTHER WORDS: Pathos is unpredictable: it can start a war as easily as end one.",
-"a": "Pathos is unpredictable. In other words, it can start a war as easily as end one."
-},
-{
-"t": "order",
-"h": "Rewrite with ABOVE ALL: The most important thing is to know your audience.",
-"a": "Above all, know your audience."
-}
+"t": "gap",
+"q": "I would be ___ if you could send the report by Friday.",
+"a": [
+"grateful"
 ]
 },
 {
-"id": "5.1r",
-"type": "article",
-"title": "5.1 Reading: The power of persuasion",
-"url": "https://www.theguardian.com/lifeandstyle/2009/mar/08/power-of-persuasion",
-"intro": "The Guardian · 8 March 2009 · about 420 words. Read the whole article.",
-"ex": [
-{
-"t": "mc",
-"q": "Psychologists have studied persuasion in both personal and business situations.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Giving a gift first makes people more likely to give something back.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "According to one expert, most people are driven by a sense of fairness.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Car salesmen in the 1950s used to claim that a buyer’s name was also the name of a relative.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "A study found that people prefer candidates whose names are longer than their own.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Sellers who start with a high price usually end up with less than they wanted.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "People often keep a contract even when better offers exist.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "The article says that these techniques are illegal in advertising.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 2
-},
-{
-"t": "match",
-"p": [
-[
-"exert",
-"to use influence or power"
-],
-[
-"reciprocity",
-"the practice of giving back what you receive"
-],
-[
-"equity",
-"fairness"
-],
-[
-"obligated",
-"feeling that you must do something"
+"t": "gap",
+"q": "I was ___ whether we could move the meeting to Thursday.",
+"a": [
+"wondering"
 ]
+},
+{
+"t": "gap",
+"q": "Would it be ___ to have one more day for the project?",
+"a": [
+"possible"
+]
+},
+{
+"t": "gap",
+"q": "I am ___ that we are unable to offer a refund.",
+"a": [
+"afraid"
+]
+},
+{
+"t": "gap",
+"q": "___ to your email of Monday, please find the figures attached.",
+"a": [
+"Further"
+]
+},
+{
+"t": "gap",
+"q": "With ___ to the schedule, I have one question.",
+"a": [
+"regard"
+]
+},
+{
+"t": "gap",
+"q": "Please do not ___ to contact me if anything is unclear.",
+"a": [
+"hesitate"
+]
+},
+{
+"t": "gap",
+"q": "I wonder ___ you could clarify one point for me.",
+"a": [
+"if"
 ]
 }
 ]
-},
-{
-"id": "5.1l",
-"type": "podcast",
-"title": "5.1 Podcast: Rhetoric: How persuasive are you?",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2022/ep-220414",
-"intro": "BBC Learning English · 6 Minute English · 14 April 2022 · 6 min. Listen once for the quiz answer, then again for the questions.",
-"ex": [
-{
-"t": "mc",
-"q": "The programme’s question: Roman speakers had a trick called the “argumentum ad baculum”. What kind of argument was it?",
-"o": [
-"an argument based on logic",
-"an argument based on emotion",
-"an argument based on the stick"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "Where does the line “Friends, Romans, countrymen” come from?",
-"o": [
-"There is no room for premises and a conclusion.",
-"Building bridges and finding common ground.",
-"Shakespeare’s play Julius Caesar."
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "What is a soundbite?",
-"o": [
-"A short, memorable phrase that carries a message.",
-"Rally people, simplify the complex, inspire.",
-"Shakespeare’s play Julius Caesar."
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "What can rhetoric do besides persuade, according to the advertising expert?",
-"o": [
-"Building bridges and finding common ground.",
-"Rally people, simplify the complex, inspire.",
-"A short, memorable phrase that carries a message."
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Why is a very short online post a poor place for a logical argument?",
-"o": [
-"Rally people, simplify the complex, inspire.",
-"Building bridges and finding common ground.",
-"There is no room for premises and a conclusion."
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "What else did rhetoric mean in ancient times?",
-"o": [
-"A short, memorable phrase that carries a message.",
-"Building bridges and finding common ground.",
-"There is no room for premises and a conclusion."
-],
-"a": 1
-}
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/220414_6min_english_rhetoric_download.mp3"
 },
 {
 "id": "5.2v",
@@ -5472,311 +3531,60 @@ IFX.course({
 "title": "5.2 Key words",
 "words": [
 {
-"w": "attentiveness",
+"w": "chinwag",
 "p": "noun",
-"d": "the quality of listening and watching carefully",
-"e": "The nurse was praised for her attentiveness to every patient.",
-"ru": "внимательность"
+"d": "informal: a long, pleasant conversation between friends",
+"e": "We had a good chinwag over lunch.",
+"ru": "душевная болтовня"
 },
 {
-"w": "convey",
+"w": "chatter away",
+"p": "phrasal verb",
+"d": "to talk quickly and happily for a long time",
+"e": "The children chattered away in the back of the car.",
+"ru": "болтать без умолку"
+},
+{
+"w": "enrich",
 "p": "verb",
-"d": "to communicate an idea or a feeling",
-"e": "Her face conveyed more than her words did.",
-"ru": "передавать (смысл, чувство)"
+"d": "to improve something by adding something to it",
+"e": "Travel enriches your understanding of other people.",
+"ru": "обогащать"
 },
 {
-"w": "interject",
-"p": "verb",
-"d": "to say something while another person is speaking",
-"e": "“But that’s not true!” he interjected before she had finished.",
-"ru": "вставить реплику, перебить"
-},
-{
-"w": "open-ended",
-"p": "adjective",
-"d": "allowing a free answer, not just yes or no",
-"e": "Good interviewers ask open-ended questions and then wait.",
-"ru": "открытый (вопрос)"
-},
-{
-"w": "clarification",
+"w": "survival instinct",
 "p": "noun",
-"d": "an explanation that makes something easier to understand",
-"e": "Could I ask for clarification on one point in your email?",
-"ru": "уточнение"
+"d": "a natural reaction that helps you stay safe",
+"e": "Making friends quickly was a survival instinct.",
+"ru": "инстинкт выживания"
 },
 {
-"w": "muster",
+"w": "tittle-tattle",
+"p": "noun",
+"d": "unkind or untrue talk about other people’s lives",
+"e": "Ignore the office tittle-tattle.",
+"ru": "сплетни"
+},
+{
+"w": "talk over someone",
+"p": "phrasal verb",
+"d": "to speak loudly while someone else is talking, so they cannot be heard",
+"e": "It’s rude to talk over people in meetings.",
+"ru": "перебивать, заглушать"
+},
+{
+"w": "build bridges",
+"p": "idiom",
+"d": "to improve relationships between people who are different or disagree",
+"e": "The project helped build bridges between the two communities.",
+"ru": "наводить мосты"
+},
+{
+"w": "transmit",
 "p": "verb",
-"d": "to find enough courage, energy or attention",
-"e": "After a twelve-hour shift, I could not muster the energy to cook.",
-"ru": "собрать (силы, смелость)"
-},
-{
-"w": "foster",
-"p": "verb",
-"d": "to help something to develop",
-"e": "Small classes foster trust between students.",
-"ru": "способствовать, развивать"
-},
-{
-"w": "non-judgmental",
-"p": "adjective",
-"d": "not quick to criticise or to decide that someone is wrong",
-"e": "A good counsellor is warm and non-judgmental.",
-"ru": "безоценочный, без осуждения"
-}
-]
-},
-{
-"id": "5.2w",
-"type": "video",
-"title": "5.2 Video: 4 things all great listeners know",
-"yt": "i3ku5nx4tMU",
-"intro": "A TED-Ed video. Watch it once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
-"ex": [
-{
-"t": "mc",
-"q": "Which sentence is the best summary of the video?",
-"o": [
-"Good listening means staying silent and agreeing with the speaker.",
-"Good listening is active: remove distractions, do not interrupt, ask and summarise, and accept silence, even when you disagree.",
-"Listening is a natural talent that cannot really be learned."
-],
-"a": 1
-},
-{
-"t": "tf",
-"q": "Smiling and nodding at regular intervals is enough to be a good listener.",
-"a": false,
-"why": "Myth: going through the motions does not work"
-},
-{
-"t": "tf",
-"q": "A phone on the table can make a conversation feel less close, even if nobody touches it.",
-"a": true,
-"why": "Fact: one study found exactly this"
-},
-{
-"t": "tf",
-"q": "Asking someone to repeat what you missed shows that you were not listening.",
-"a": false,
-"why": "Myth: it shows that you want to understand"
-},
-{
-"t": "tf",
-"q": "Trying hard to change someone’s mind makes them defend their view more strongly.",
-"a": true,
-"why": "Fact: the theory of psychological reactance"
-},
-{
-"t": "mc",
-"q": "Features of good listening include attentiveness, conveying understanding and …",
-"o": [
-"a positive intention towards the speaker",
-"burnout",
-"the speaker, not just your curiosity"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Before the conversation starts, remove any …",
-"o": [
-"distractions",
-"planning your response",
-"a positive intention towards the speaker"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "The most obvious rule is: try not to …",
-"o": [
-"planning your response",
-"interrupt",
-"distractions"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Ask open-ended questions that benefit …",
-"o": [
-"the speaker, not just your curiosity",
-"planning your response",
-"agreeing"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "To show understanding, you can …",
-"o": [
-"agreeing",
-"summarise what you heard",
-"interrupt"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "A common way to miss what is said is …",
-"o": [
-"planning your response",
-"the speaker, not just your curiosity",
-"a positive intention towards the speaker"
-],
-"a": 0
-}
-]
-},
-{
-"id": "5.2g",
-"type": "grammar",
-"title": "5.2 Grammar: Ellipsis and substitution",
-"rule": "<p><b>Avoiding repetition</b></p><ul><li><b>I think so / I hope not</b>  (so and not replace a clause)</li><li><b>I’d love to / I didn’t mean to</b>  (to replaces the verb phrase)</li><li><b>than he does / as she did</b>  (an auxiliary replaces the verb)</li><li><b>do so / did so</b>  (formal: repeats an action)</li><li><b>So do I / Neither does she</b>  (agreeing)</li><li><b>one / ones</b>  (replace a countable noun)</li></ul>",
-"ex": [
-{
-"t": "order",
-"h": "Rewrite with SO: “Are they coming tonight?” “I think they are coming.”",
-"a": "“Are they coming tonight?” “I think so.”"
-},
-{
-"t": "order",
-"h": "Rewrite with NOT: “Will it rain?” “I hope it will not rain.”",
-"a": "“Will it rain?” “I hope not.”"
-},
-{
-"t": "order",
-"h": "Rewrite with TO: “Would you like to join us?” “I would love to join you.”",
-"a": "“Would you like to join us?” “I’d love to.”"
-},
-{
-"t": "order",
-"h": "Rewrite with DOES: She listens more carefully than her brother listens.",
-"a": "She listens more carefully than her brother does."
-},
-{
-"t": "order",
-"h": "Rewrite with DID SO: He asked me to put my phone away, and I put my phone away.",
-"a": "He asked me to put my phone away, and I did so."
-},
-{
-"t": "order",
-"h": "Rewrite with NEITHER: I don’t interrupt people, and my sister doesn’t interrupt people either.",
-"a": "I don’t interrupt people, and neither does my sister."
-}
-]
-},
-{
-"id": "5.2r",
-"type": "article",
-"title": "5.2 Reading: How to be a good listener: the experts’ guide",
-"url": "https://www.theguardian.com/lifeandstyle/2016/nov/25/how-to-be-a-good-listener-the-experts-guide",
-"intro": "The Guardian · 25 November 2016. Read the introduction and the first section, on listening to a friend who is down (about 750 words). Stop at the section about partners.",
-"ex": [
-{
-"t": "mc",
-"q": "The writer had always believed that she was a good listener.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "She began volunteering for a charity that offers listening sessions.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Her first training session confirmed that her habits were helpful.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "The trainer says that sharing a similar experience of your own helps your friend.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Giving advice before being asked can shut people down.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "The writer found it easy to stop turning conversations to the positive.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "The trainer recommends filling every silence quickly.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "The charity’s volunteers are paid for their work.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 2
-},
-{
-"t": "match",
-"p": [
-[
-"confide in",
-"to tell someone your private thoughts"
-],
-[
-"revelations",
-"surprising new facts"
-],
-[
-"relinquish",
-"to give up a responsibility"
-],
-[
-"trivialising",
-"making something seem unimportant"
-]
-]
+"d": "to send out a message or information",
+"e": "Some people only transmit and never receive.",
+"ru": "передавать, транслировать"
 }
 ]
 },
@@ -5785,11 +3593,36 @@ IFX.course({
 "type": "podcast",
 "title": "5.2 Podcast: The art of conversation",
 "page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2022/ep-221124",
-"intro": "BBC Learning English · 6 Minute English · 24 November 2022 · 6 min. Listen once for the quiz answer, then again for the questions.",
+"series": "6 Minute English",
+"intro": "BBC Learning English · 6 Minute English · 24 Nov 2022 · 6 min. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
+"t": "tf",
+"q": "The record-breaking conversation took place in Latvia.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "For the presenter, good conversation is mainly about speaking well.",
+"a": false,
+"why": "False: listening as much as speaking"
+},
+{
+"t": "tf",
+"q": "Tittle-tattle is kind talk about other people.",
+"a": false,
+"why": "False: it is usually unkind, disapproving or untrue"
+},
+{
+"t": "tf",
+"q": "If you talk over someone, you drown them out by talking more loudly.",
+"a": true,
+"why": "True"
+},
+{
 "t": "mc",
-"q": "The programme’s question: In 2012 a competition in Latvia set the record for the longest telephone conversation. How long did it last?",
+"q": "In 2012 a competition in Latvia broke the world record for the longest telephone conversation. How long did it last?",
 "o": [
 "24 hours and 4 minutes",
 "54 hours and 4 minutes",
@@ -5799,56 +3632,129 @@ IFX.course({
 },
 {
 "t": "mc",
-"q": "What has social media encouraged us to do, according to the radio presenter?",
+"q": "Who is the radio presenter the programme hears from?",
 "o": [
-"Tittle-tattle, shouting online or talking over each other.",
-"To transmit more than we receive.",
-"It helped him to make friends and feel safe."
+"Nihal Arthanayake",
+"Neil deGrasse Tyson",
+"Andrew Palmer"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What has social media encouraged us to do, in his view?",
+"o": [
+"listen more",
+"transmit more than we receive",
+"speak more politely"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "Where did he learn the value of listening?",
+"q": "Who taught him the value of listening?",
 "o": [
-"Listening to reply and listening to understand.",
-"Tittle-tattle, shouting online or talking over each other.",
-"From his mother, a nurse who loved talking to people."
+"his teacher",
+"his mother, a nurse who loved talking to people",
+"his first boss"
 ],
-"a": 2
+"a": 1
 },
 {
 "t": "mc",
-"q": "Why was conversation a “survival instinct” for him at school?",
+"q": "Why was conversation a survival instinct for him at school?",
 "o": [
-"Listening to reply and listening to understand.",
-"To transmit more than we receive.",
-"It helped him to make friends and feel safe."
+"It helped him pass exams.",
+"It helped him make friends and feel protected.",
+"It helped him get a job."
 ],
-"a": 2
+"a": 1
 },
 {
 "t": "mc",
 "q": "What are the two kinds of listening he describes?",
 "o": [
-"From his mother, a nurse who loved talking to people.",
-"Listening to reply and listening to understand.",
-"It helped him to make friends and feel safe."
+"fast and slow",
+"listening to reply and listening to understand",
+"polite and rude"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What is good conversation not, in his view?",
+"q": "What does listening to understand help to do?",
 "o": [
-"Tittle-tattle, shouting online or talking over each other.",
-"Listening to reply and listening to understand.",
-"To transmit more than we receive."
+"win arguments",
+"build bridges",
+"save time"
 ],
-"a": 0
+"a": 1
 }
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/221124_6_min_english_art_of_conversation_download.mp3"
+]
+},
+{
+"id": "5.2g",
+"type": "grammar",
+"title": "5.2 Grammar: Ellipsis and substitution",
+"rule": "<p><b>so · not:</b> “Is she coming?” “I think so.”, “Will it rain?” “I hope not.” — <i>replace a whole clause</i></p><p><b>to · auxiliaries:</b> “Would you like to join us?” “I’d love to.”, She listens more than he does., “You talk over people.” “No, I don’t!” — <i>replace the rest of the verb phrase</i></p><p><b>do so · neither / nor:</b> He asked me to put my phone away, and I did so., I don’t interrupt, and neither does my sister. — <i>formal do so · neither + auxiliary + subject</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "“Is your brother coming tonight?” “I think ___.”",
+"a": [
+"so"
+]
+},
+{
+"t": "gap",
+"q": "“Will the meeting run late?” “I hope ___.”",
+"a": [
+"not"
+]
+},
+{
+"t": "gap",
+"q": "“Would you like to come with us?” “I’d love ___.”",
+"a": [
+"to"
+]
+},
+{
+"t": "gap",
+"q": "She listens more carefully than her brother ___.",
+"a": [
+"does"
+]
+},
+{
+"t": "gap",
+"q": "He asked me to switch off my phone, and I did ___.",
+"a": [
+"so"
+]
+},
+{
+"t": "gap",
+"q": "I don’t interrupt people, and ___ does my sister.",
+"a": [
+"neither"
+]
+},
+{
+"t": "gap",
+"q": "“Have you replied yet?” “No, but I’m about ___.”",
+"a": [
+"to"
+]
+},
+{
+"t": "gap",
+"q": "“You never listen!” “Yes, I ___!”",
+"a": [
+"do"
+]
+}
+]
 },
 {
 "id": "5.3v",
@@ -5859,20 +3765,20 @@ IFX.course({
 "w": "animosity",
 "p": "noun",
 "d": "a strong feeling of dislike or anger",
-"e": "There was real animosity between the two teams after the final.",
+"e": "There was real animosity between the two teams.",
 "ru": "враждебность"
 },
 {
 "w": "simplistic",
 "p": "adjective",
 "d": "making something seem much simpler than it really is",
-"e": "“Just work harder” is a simplistic answer to a complicated problem.",
+"e": "“Just work harder” is a simplistic answer.",
 "ru": "упрощённый"
 },
 {
 "w": "subjective",
 "p": "adjective",
-"d": "based on personal feelings, not on facts",
+"d": "based on personal feelings, not facts",
 "e": "Whether a film is good is largely subjective.",
 "ru": "субъективный"
 },
@@ -5884,24 +3790,17 @@ IFX.course({
 "ru": "восприятие"
 },
 {
-"w": "connotation",
-"p": "noun",
-"d": "a feeling or idea that a word suggests beyond its basic meaning",
-"e": "The word “cheap” has a negative connotation that “affordable” does not.",
-"ru": "коннотация, дополнительное значение"
-},
-{
 "w": "stimulus",
 "p": "noun",
-"d": "something that causes a reaction",
-"e": "A loud noise is a stimulus that babies react to at once.",
-"ru": "стимул, раздражитель"
+"d": "something that causes a reaction (plural: stimuli)",
+"e": "Babies react to every new stimulus.",
+"ru": "раздражитель, стимул"
 },
 {
 "w": "facilitate",
 "p": "verb",
 "d": "to make something easier",
-"e": "A clear agenda will facilitate the discussion.",
+"e": "A clear agenda facilitates discussion.",
 "ru": "облегчать, содействовать"
 },
 {
@@ -5910,6 +3809,13 @@ IFX.course({
 "d": "to accept something as true without checking",
 "e": "Never assume that silence means agreement.",
 "ru": "предполагать"
+},
+{
+"w": "feedback",
+"p": "noun",
+"d": "reactions that tell you how your message is received",
+"e": "Watch your listener’s face for feedback.",
+"ru": "обратная связь"
 }
 ]
 },
@@ -5918,18 +3824,8 @@ IFX.course({
 "type": "video",
 "title": "5.3 Video: How miscommunication happens (and how to avoid it)",
 "yt": "gCfzeONu3Mo",
-"intro": "A TED-Ed video. Watch it once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"intro": "TED-Ed · Katherine Hampsten · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
-{
-"t": "mc",
-"q": "Which sentence is the best summary of the video?",
-"o": [
-"Miscommunication is caused mainly by people who do not speak clearly.",
-"Meaning is created together and filtered through each person’s experience, so we must listen actively and question our own view.",
-"Technology will soon let us share thoughts directly and end misunderstanding."
-],
-"a": 1
-},
 {
 "t": "tf",
 "q": "Communication is like throwing a ball to someone and walking away.",
@@ -5940,7 +3836,7 @@ IFX.course({
 "t": "tf",
 "q": "Speaking the same language in the same room guarantees understanding.",
 "a": false,
-"why": "Myth: even then, communication is very complex"
+"why": "Myth: even then, communication is complex"
 },
 {
 "t": "tf",
@@ -5950,289 +3846,141 @@ IFX.course({
 },
 {
 "t": "tf",
-"q": "More people in a conversation make it only slightly more complicated.",
+"q": "Adding more people to a conversation makes it only slightly more complicated.",
 "a": false,
-"why": "Myth: the complexity grows exponentially"
+"why": "Myth: the complexity grows very quickly"
 },
 {
 "t": "mc",
-"q": "In the transmission model, a message moves …",
+"q": "Which sentence best summarises the video?",
 "o": [
-"the objective truth",
-"traffic or a growling stomach",
-"directly from one person to another"
+"Miscommunication is caused mainly by people who speak unclearly.",
+"Meaning is created together and filtered through each person’s experience, so we must listen actively.",
+"Face-to-face communication never goes wrong."
 ],
-"a": 2
+"a": 1
 },
 {
 "t": "mc",
-"q": "The transactional model is more like a game of …",
+"q": "How does the transmission model see communication?",
 "o": [
-"traffic or a growling stomach",
-"exponentially",
-"catch"
+"as a message moving directly from one person to another",
+"as a game played by many people",
+"as a conversation without words"
 ],
-"a": 2
+"a": 0
 },
 {
 "t": "mc",
-"q": "In this model, we create meaning …",
+"q": "What is the transactional model compared to?",
 "o": [
-"catch",
-"the objective truth",
+"a phone call",
+"a game of catch",
+"a letter"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "In the transactional model, how is meaning created?",
+"o": [
+"by the speaker alone",
+"by the listener alone",
 "together"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "We send and receive messages through our own subjective …",
+"q": "What is the message compared to as it passes back and forth?",
 "o": [
-"directly from one person to another",
-"the objective truth",
-"lenses (filters)"
+"a lump of clay",
+"a glass of water",
+"a stone"
 ],
-"a": 2
+"a": 0
 },
 {
 "t": "mc",
-"q": "The message is compared to a lump of …",
+"q": "Which distractions does the video mention?",
 "o": [
-"lenses (filters)",
-"exponentially",
-"clay"
+"traffic or a growling stomach",
+"music and television",
+"bright lights"
 ],
-"a": 2
-},
-{
-"t": "mc",
-"q": "Listeners can also be distracted by stimuli such as …",
-"o": [
-"directly from one person to another",
-"together",
-"traffic or a growling stomach"
-],
-"a": 2
+"a": 0
 }
 ]
 },
 {
 "id": "5.3g",
 "type": "grammar",
-"title": "5.3 Grammar: A polite, formal register",
-"rule": "<p><b>From blunt to professional</b></p><ul><li><b>I would be grateful if you could</b> + verb</li><li><b>I was wondering whether</b> + clause</li><li><b>Would it be possible to</b> + verb</li><li><b>I am afraid (that)</b> + clause  (bad news)</li><li><b>Further to / With regard to</b> + noun</li><li><b>Please do not hesitate to</b> + verb</li></ul>",
+"title": "5.3 Grammar: Signposting an argument",
+"rule": "<p><b>admitting a point:</b> Admittedly, email is fast., Granted, the plan is expensive. — <i>I accept this…</i></p><p><b>turning to the other side:</b> That said, it is easily misread., Even so, it is worth trying. — <i>…but</i></p><p><b>adding, restating, summing up:</b> What is more, it saves time., By the same token, …, In other words, …, Above all, …, To sum up, … — <i>a stronger point · the same logic · a clearer version · the key point · the end</i></p>",
 "ex": [
 {
-"t": "order",
-"h": "Rewrite with GRATEFUL: Send me the file today.",
-"a": "I would be grateful if you could send me the file today."
-},
-{
-"t": "order",
-"h": "Rewrite with WONDERING: Can you move the meeting to Friday?",
-"a": "I was wondering whether you could move the meeting to Friday."
-},
-{
-"t": "order",
-"h": "Rewrite with POSSIBLE: I want more time for the report.",
-"a": "Would it be possible to have more time for the report?"
-},
-{
-"t": "order",
-"h": "Rewrite with AFRAID: We can’t give you a refund.",
-"a": "I am afraid that we cannot give you a refund."
-},
-{
-"t": "order",
-"h": "Rewrite with FURTHER: About your email from Monday: here is my answer.",
-"a": "Further to your email of Monday, please find my reply below."
-},
-{
-"t": "order",
-"h": "Rewrite with HESITATE: Ask me if you have questions.",
-"a": "Please do not hesitate to contact me if you have any questions."
-}
+"t": "gap",
+"q": "___, the plan is expensive, but it will pay for itself.",
+"a": [
+"Admittedly"
 ]
 },
 {
-"id": "5.3r",
-"type": "article",
-"title": "5.3 Reading: ‘Per my last email’: how email incivility can affect us at work",
-"url": "https://www.theguardian.com/global/2026/may/21/email-incivility-can-affect-us-at-work",
-"intro": "The Guardian · 21 May 2026. Read as far as the end of the section on why people send rude emails (about 650 words).",
-"ex": [
-{
-"t": "mc",
-"q": "The writer resigned immediately after receiving a rude email.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "About a third of employees receive at least one rude email a day.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "A rude email does less harm than a rude spoken comment.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Being ignored by email has been linked to sleep problems.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "People who had received rude messages were more helpful to a stranger afterwards.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Stress from rude emails can affect an employee’s partner at home.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Tiredness makes people more likely to send a sharp message.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Most rude emails are sent on Monday mornings.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 2
-},
-{
-"t": "match",
-"p": [
-[
-"irritant",
-"something that annoys you"
-],
-[
-"terse",
-"short and unfriendly"
-],
-[
-"rumination",
-"thinking about something again and again"
-],
-[
-"compounds",
-"makes something worse by adding to it"
+"t": "gap",
+"q": "It is expensive. That ___, it will save money in the long run.",
+"a": [
+"said"
 ]
+},
+{
+"t": "gap",
+"q": "It saves money. What is ___, it saves time.",
+"a": [
+"more"
+]
+},
+{
+"t": "gap",
+"q": "We trust teachers to teach. By the same ___, we should trust them to assess.",
+"a": [
+"token"
+]
+},
+{
+"t": "gap",
+"q": "Meaning is shaped by both people. In other ___, nobody controls it alone.",
+"a": [
+"words"
+]
+},
+{
+"t": "gap",
+"q": "___ all, know who you are talking to.",
+"a": [
+"Above"
+]
+},
+{
+"t": "gap",
+"q": "Granted, email is fast. Even ___, it is easily misread.",
+"a": [
+"so"
+]
+},
+{
+"t": "gap",
+"q": "To ___ up, good communication is a shared effort.",
+"a": [
+"sum"
 ]
 }
 ]
 },
 {
-"id": "5.3l",
-"type": "podcast",
-"title": "5.3 Podcast: Rude emails",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260702",
-"intro": "BBC Learning English · 6 Minute English · 2 July 2026 · 6 min. Listen once for the quiz answer, then again for the questions.",
-"ex": [
-{
-"t": "mc",
-"q": "The programme’s question: Thousands of US government workers once received an email asking them to list five things they had done that week, or resign. Who sent it?",
-"o": [
-"the president",
-"the vice-president",
-"a technology billionaire"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "What annoys one listener about the way some emails begin?",
-"o": [
-"They start with just her name and no greeting.",
-"Hostile language, or copying in a senior person.",
-"Pause before you press send."
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "What reply did another listener find rude?",
-"o": [
-"A single emoji in answer to a careful email.",
-"No reply, or an answer to only part of the message.",
-"Hostile language, or copying in a senior person."
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "What does a “fight” response look like in an email?",
-"o": [
-"Pause before you press send.",
-"Hostile language, or copying in a senior person.",
-"They start with just her name and no greeting."
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "What does a “flight” response look like?",
-"o": [
-"A single emoji in answer to a careful email.",
-"They start with just her name and no greeting.",
-"No reply, or an answer to only part of the message."
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "What should you do if you feel angry while writing an email?",
-"o": [
-"Pause before you press send.",
-"Hostile language, or copying in a senior person.",
-"They start with just her name and no greeting."
-],
-"a": 0
-}
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/260702_6_minute_english_rude_emails_download.mp3"
+"id": "s",
+"type": "speaking",
+"title": "Speaking: photos, discussion and opinions",
+"ex": []
 },
 {
 "id": "c",
@@ -6241,114 +3989,123 @@ IFX.course({
 "ex": [
 {
 "t": "mc",
-"q": "Which word means: “as a natural, basic part of something”?",
+"q": "Which word or phrase means: “so short that it seems rude”?",
+"o": [
+"hostile",
+"curt",
+"talk over someone"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “possible to understand in more than one way”?",
 "o": [
 "assume",
-"interject",
-"inherently"
+"chinwag",
+"ambiguous"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "Which word means: “a feeling or idea that a word suggests beyond its basic meaning”?",
+"q": "Which word or phrase means: “polite and respectful behaviour”?",
 "o": [
-"analogy",
-"muster",
-"connotation"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "Which word means: “the way you see or understand something”?",
-"o": [
-"convey",
-"simplistic",
-"perception"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "Which word means: “to encourage people to do something violent or bad”?",
-"o": [
-"clarification",
-"incite",
-"rally"
+"subjective",
+"civility",
+"talk over someone"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "Which word means: “the art of using language to persuade people”?",
+"q": "Which word or phrase means: “the feeling that the way you write or speak expresses”?",
 "o": [
-"rally",
-"analogy",
-"rhetoric"
+"ambiguous",
+"stimulus",
+"tone"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "She managed to ___ the support of three local companies.",
+"q": "Which word or phrase means: “informal: a long, pleasant conversation between friends”?",
 "o": [
-"rhetoric",
-"credibility",
-"enlist"
+"feedback",
+"subjective",
+"chinwag"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "The nurse was praised for her ___ to every patient.",
+"q": "Which word or phrase means: “to improve something by adding something to it”?",
 "o": [
-"animosity",
-"attentiveness",
-"enlist"
+"enrich",
+"build bridges",
+"civility"
 ],
-"a": 1
+"a": 0
 },
 {
 "t": "mc",
-"q": "Good interviewers ask ___ questions and then wait.",
+"q": "Which word or phrase means: “unkind or untrue talk about other people’s lives”?",
 "o": [
-"rally",
-"open-ended",
-"muster"
+"facilitate",
+"perception",
+"tittle-tattle"
 ],
-"a": 1
+"a": 2
 },
 {
 "t": "mc",
-"q": "“Just work harder” is a ___ answer to a complicated problem.",
+"q": "Which word or phrase means: “to improve relationships between people who are different or disagree”?",
 "o": [
-"simplistic",
-"connotation",
+"build bridges",
+"enrich",
+"recipient"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a strong feeling of dislike or anger”?",
+"o": [
+"talk over someone",
+"hostile",
+"animosity"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “based on personal feelings, not facts”?",
+"o": [
+"subjective",
+"survival instinct",
+"recipient"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “something that causes a reaction (plural: stimuli)”?",
+"o": [
+"stimulus",
+"tittle-tattle",
 "facilitate"
 ],
 "a": 0
 },
 {
-"t": "match",
-"p": [
-[
-"virtue",
-"moral goodness, or a good quality"
+"t": "mc",
+"q": "Which word or phrase means: “to accept something as true without checking”?",
+"o": [
+"tittle-tattle",
+"facilitate",
+"assume"
 ],
-[
-"convey",
-"to communicate an idea or a feeling"
-],
-[
-"stimulus",
-"something that causes a reaction"
-],
-[
-"muster",
-"to find enough courage, energy or attention"
-]
-]
+"a": 2
 }
 ]
 }
@@ -6358,6 +4115,21 @@ IFX.course({
 "id": "u6",
 "title": "The body, explained",
 "topic": "Lessons 6.1–6.3",
+"talk": [
+"Photo talk · Imagine a photo of a narrow street in an old Italian village decorated with colourful flags. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of an elderly man with a walking stick and a bag walking beside a lake. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · How can the town help older people live well? Talk about: car-free streets in the centre, a community garden, free exercise classes in the park, shared housing for young and old, a weekly lunch club, benches every 200 metres.",
+"Which technologies have “engineered out” movement from your life?",
+"Should employers be responsible for how much their staff sit?",
+"Photo talk · Imagine a photo of a man in glasses writing notes at a desk with a laptop. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a young man in headphones standing and dancing by his desk in an office. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · How can the college get students sitting less? Talk about: standing desks in every classroom, a two-minute movement break every lesson, walking meetings for tutors, stairs instead of lifts, outdoor lessons once a week, a step competition between classes.",
+"Discuss and decide · How should the country prepare for an older population? Talk about: research into the biology of ageing, more doctors and nurses, homes designed for old age, training for older workers, programmes that link young and old, free sports centres for over-60s.",
+"Photo talk · Imagine a photo of an older man with a grey beard using outdoor gym equipment in a park. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a smiling boy taking a selfie with his grandfather on a sofa. Describe it for one minute: who, where, what is happening, how they feel.",
+"If medicine could add 30 healthy years to your life, what would you do with them?",
+"Would a much longer life make people happier?"
+],
 "lessons": [
 {
 "id": "6.1v",
@@ -6365,163 +4137,147 @@ IFX.course({
 "title": "6.1 Key words",
 "words": [
 {
-"w": "cram",
+"w": "centenarian",
+"p": "noun",
+"d": "a person who is 100 years old or older",
+"e": "The village has more centenarians than the nearest city.",
+"ru": "долгожитель (100+ лет)"
+},
+{
+"w": "life expectancy",
+"p": "noun",
+"d": "the number of years a person is expected to live",
+"e": "Life expectancy has risen in most countries.",
+"ru": "ожидаемая продолжительность жизни"
+},
+{
+"w": "validate",
 "p": "verb",
-"d": "to study hard just before an exam",
-"e": "He tried to cram a term’s work into one night.",
-"ru": "зубрить перед экзаменом"
+"d": "to check or prove that something is correct",
+"e": "The ages were validated with church records.",
+"ru": "подтверждать, проверять"
 },
 {
-"w": "regulate",
-"p": "verb",
-"d": "to control a process so that it works properly",
-"e": "The body’s clock helps to regulate temperature and hunger.",
-"ru": "регулировать"
-},
-{
-"w": "consolidation",
+"w": "epidemiologist",
 "p": "noun",
-"d": "the process of making something stronger and more solid",
-"e": "Sleep is essential for the consolidation of new memories.",
-"ru": "закрепление, консолидация"
+"d": "a scientist who studies health and disease in populations",
+"e": "An epidemiologist studied the village’s records.",
+"ru": "эпидемиолог"
 },
 {
-"w": "fleeting",
-"p": "adjective",
-"d": "lasting only a very short time",
-"e": "I caught a fleeting glimpse of her in the crowd.",
-"ru": "мимолётный"
-},
-{
-"w": "retention",
+"w": "errand",
 "p": "noun",
-"d": "the ability to keep something, such as facts, in your memory",
-"e": "Reading aloud improves the retention of new vocabulary.",
-"ru": "запоминание, удержание"
+"d": "a short trip to do a job, such as buying something",
+"e": "She walks to the shops for every errand.",
+"ru": "поручение, дела"
 },
 {
-"w": "skimp on",
-"p": "phrasal verb",
-"d": "to use or give less of something than is needed",
-"e": "Never skimp on sleep before an exam.",
-"ru": "экономить на"
-},
-{
-"w": "neglect",
+"w": "isolation",
 "p": "noun",
-"d": "lack of care or attention",
-"e": "The garden showed years of neglect.",
-"ru": "пренебрежение"
+"d": "being alone, without contact with other people",
+"e": "Social isolation is bad for health.",
+"ru": "изоляция, одиночество"
 },
 {
-"w": "heightened",
-"p": "adjective",
-"d": "stronger than usual",
-"e": "After the alarm, everyone was in a state of heightened alertness.",
-"ru": "повышенный, обострённый"
+"w": "odds",
+"p": "noun",
+"d": "the chances that something will happen",
+"e": "The odds of reaching 100 are higher here.",
+"ru": "шансы"
+},
+{
+"w": "candidate",
+"p": "noun",
+"d": "a person or thing that might be chosen for something",
+"e": "The village is a candidate for blue-zone status.",
+"ru": "кандидат"
 }
 ]
 },
 {
-"id": "6.1w",
-"type": "video",
-"title": "6.1 Video: The benefits of a good night’s sleep",
-"yt": "gedoSfZvBgE",
-"intro": "A TED-Ed video. Watch it once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"id": "6.1r",
+"type": "reading",
+"title": "6.1 Reading: The village of long lives",
+"text": "High in the mountains of central Sardinia lies Bolotana, a village of around 2,300 people. According to a new study in the journal Frontiers in Aging, it may be one of the best places in the world for a woman to grow old. A woman there who reaches 70 has an estimated 13.8% chance of living to 100, compared with about 3.5% for women in Italy as a whole and 3.6% in the United States. For the village’s men, the figure is 4.9%.\n\nClaims of extreme old age are often treated with suspicion, because birth records can be wrong. The research team, which included the American epidemiologist S. Jay Olshansky, therefore checked civil records against church baptism records. Of 3,060 people born in the village between 1900 and 1925, they were able to confirm that 38 had reached 100.\n\nWomen who reach 70 in Bolotana can expect almost 21 more years of life, compared with about 16 for the men. On both life expectancy at 70 and the chance of reaching 100, the village’s women rank second only to Hong Kong. The researchers compared the figures with famous “blue zones” of long life, such as Okinawa in Japan, and concluded that Bolotana is a strong candidate to join them.\n\nWhy do the women live so long? The study does not say. Olshansky, however, points to some clues: steep streets that turn every errand into exercise, locally grown food, families who live close to one another and very little social isolation. Walking, not driving, is the normal way to get around. Diet, activity, family support, friendship and genes probably all play a part.\n\nThere are reasons for caution. Because the village is so small, the estimates are uncertain, and part of the period studied overlapped with the COVID-19 pandemic. Even so, the longevity researcher Dan Buettner believes that while other blue zones are fading, this one is growing. Olshansky hopes that if scientists can identify what lies behind it, the rest of the world could benefit.\n\nWritten by IF Academy from The Guardian article “Sardinian village where more women reach 100 may be new centenarian ‘blue zone’” (8 October 2026) and reports of the study it describes.",
 "ex": [
 {
-"t": "mc",
-"q": "Which sentence is the best summary of the video?",
-"o": [
-"Sleep is mainly a way to rest the body after the important work of the day is done.",
-"During sleep the brain moves new information into long-term memory, so sleeping after study helps more than a night of cramming.",
-"People who sleep less have more time to learn and therefore remember more."
-],
-"a": 1
-},
-{
 "t": "tf",
-"q": "Sleep is lost time: the brain simply switches off.",
-"a": false,
-"why": "Myth: it is an intensely active period of restructuring"
-},
-{
-"t": "tf",
-"q": "We forget a large part of new material within twenty minutes.",
+"q": "A woman in the village who reaches 70 has about a one-in-seven chance of reaching 100.",
 "a": true,
-"why": "Fact: about 40%, a psychologist showed"
+"why": "Fact: 13.8%"
 },
 {
 "t": "tf",
-"q": "The same stage of sleep strengthens facts and physical skills.",
+"q": "Men in the village have the same chance as women.",
 "a": false,
-"why": "Myth: slow-wave sleep for facts, REM sleep for skills"
+"why": "Myth: 4.9% for men"
 },
 {
 "t": "tf",
-"q": "Studying all night is the best preparation for a morning test.",
+"q": "The researchers relied on what elderly people said about their age.",
 "a": false,
-"why": "Myth: without sleep, less is retained"
+"why": "Myth: they checked civil and church records"
+},
+{
+"t": "tf",
+"q": "The study explains exactly why people there live so long.",
+"a": false,
+"why": "Myth: the reasons are not yet known"
 },
 {
 "t": "mc",
-"q": "Sleep takes up nearly …",
+"q": "What is the chance that an Italian woman of 70 will reach 100?",
 "o": [
-"memory consolidation",
-"a third of our lives",
-"slow-wave (non-REM) sleep"
+"about 3.5%",
+"4.9%",
+"13.8%",
+"about 21%"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Why did the researchers check church records?",
+"o": [
+"to find family photos",
+"to make sure people’s ages were correct",
+"to count the churches",
+"to find the village’s founders"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "The share of blood sent to the brain as you fall asleep is …",
+"q": "How many of the people born between 1900 and 1925 reached 100?",
 "o": [
-"slow-wave (non-REM) sleep",
-"memory consolidation",
-"a fifth"
+"16",
+"21",
+"38",
+"3,060"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "We normally forget 40% of new material within …",
+"q": "Which clue does Olshansky NOT mention?",
 "o": [
-"slow-wave (non-REM) sleep",
-"memory consolidation",
-"the first twenty minutes"
+"steep streets",
+"local food",
+"families living close together",
+"a special medicine"
 ],
-"a": 2
+"a": 3
 },
 {
 "t": "mc",
-"q": "Moving information from short-term to long-term memory is called …",
+"q": "Why should we be careful with the figures?",
 "o": [
-"a fifth",
-"memory consolidation",
-"REM sleep"
+"The village is very small.",
+"The researchers were not experts.",
+"The records were lost.",
+"Only men were studied."
 ],
-"a": 1
-},
-{
-"t": "mc",
-"q": "The part of the brain that makes this possible is the …",
-"o": [
-"memory consolidation",
-"hippocampus",
-"a fifth"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Memories formed at times of strong feeling are …",
-"o": [
-"REM sleep",
-"better recorded",
-"slow-wave (non-REM) sleep"
-],
-"a": 1
+"a": 0
 }
 ]
 },
@@ -6529,216 +4285,63 @@ IFX.course({
 "id": "6.1g",
 "type": "grammar",
 "title": "6.1 Grammar: Modal verbs for the past",
-"rule": "<p><b>Looking back: criticism, regret and deduction</b></p><ul><li><b>should / ought to have</b> + past participle  (it was a mistake not to)</li><li><b>shouldn’t have</b> + past participle  (it was a mistake)</li><li><b>needn’t have</b> + past participle  (it was unnecessary)</li><li><b>must have</b> + past participle  (I am sure it happened)</li><li><b>can’t have</b> + past participle  (I am sure it did not)</li><li><b>might / could have</b> + past participle  (it was possible)</li></ul>",
+"rule": "<p><b>deduction:</b> The steep streets must have kept them fit. (I’m sure), The records can’t have been wrong. (impossible), Their diet may / might / could have helped. (possible) — <i>must · can’t · may / might / could + have + pp</i></p><p><b>criticism and regret:</b> I should have walked more when I was younger., We shouldn’t have driven everywhere. — <i>should(n’t) have + pp</i></p><p><b>unnecessary action · possibility not used:</b> You needn’t have brought the car., He could have taken the bus, but he walked. — <i>needn’t have · could have + pp</i></p>",
 "ex": [
 {
-"t": "order",
-"h": "Rewrite with SHOULDN’T: I stayed up all night before the exam, and that was a mistake.",
-"a": "I shouldn’t have stayed up all night before the exam."
-},
-{
-"t": "order",
-"h": "Rewrite with SHOULD: I didn’t go to bed after studying, and that was a mistake.",
-"a": "I should have gone to bed after studying."
-},
-{
-"t": "order",
-"h": "Rewrite with NEEDN’T: She revised the last chapter again, but it was not necessary.",
-"a": "She needn’t have revised the last chapter again."
-},
-{
-"t": "order",
-"h": "Rewrite with MUST: I am sure he slept badly: he keeps yawning.",
-"a": "He must have slept badly: he keeps yawning."
-},
-{
-"t": "order",
-"h": "Rewrite with CAN’T: I am sure she didn’t sleep at all: her light was on at five.",
-"a": "She can’t have slept at all: her light was on at five."
-},
-{
-"t": "order",
-"h": "Rewrite with MIGHT: Perhaps the coffee kept you awake.",
-"a": "The coffee might have kept you awake."
-}
+"t": "gap",
+"q": "Climbing those steep streets every day must ___ kept the women fit.",
+"a": [
+"have"
 ]
 },
 {
-"id": "6.1r",
-"type": "article",
-"title": "6.1 Reading: What happens to your body if you study all night?",
-"url": "https://www.theguardian.com/education/mortarboard/2012/oct/09/students-beware-sleep-deprivation",
-"intro": "The Guardian · first published in 2012 · about 490 words. Read the whole article.",
-"ex": [
-{
-"t": "mc",
-"q": "The supervisor found a serious mistake that ran through the whole project.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "The writer had three days to repair the damage.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Frequent lack of sleep has been linked to anxiety.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Staying awake has no effect on blood pressure.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "A sleepless night can make people feel more positive for a short time.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Without sleep, the parts of the brain that judge decisions work harder.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Revising all night before an exam does more harm than good.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "The writer failed the dissertation.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 2
-},
-{
-"t": "match",
-"p": [
-[
-"culmination",
-"the final result of a long process"
-],
-[
-"consigned",
-"sent to an unpleasant place"
-],
-[
-"synonymous with",
-"meaning the same as"
-],
-[
-"drastic",
-"extreme and sudden"
-]
-]
-}
+"t": "gap",
+"q": "The records ___ have been wrong: they were checked against church records.",
+"a": [
+"can’t"
 ]
 },
 {
-"id": "6.1l",
-"type": "podcast",
-"title": "6.1 Podcast: Why you need a good night’s sleep",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2024/ep-241031",
-"intro": "BBC Learning English · 6 Minute English · 31 October 2024 · 6 min. Listen once for the quiz answer, then again for the questions.",
-"ex": [
-{
-"t": "mc",
-"q": "The programme’s question: How much of the average person’s life is spent asleep?",
-"o": [
-"a half",
-"a quarter",
-"a third"
-],
-"a": 2
+"t": "gap",
+"q": "Their diet could well have ___ a part, but nobody knows for sure.",
+"a": [
+"played"
+]
 },
 {
-"t": "mc",
-"q": "How much longer do people who get enough sleep live, according to the presenter?",
-"o": [
-"About five years.",
-"Being unconscious leaves you open to danger.",
-"Moves it from short-term to long-term storage."
-],
-"a": 0
+"t": "gap",
+"q": "I ___ have walked more when I was younger; I regret it now.",
+"a": [
+"should"
+]
 },
 {
-"t": "mc",
-"q": "Why is sleep a puzzle in terms of evolution?",
-"o": [
-"About five years.",
-"It weakens it, with knock-on problems.",
-"Being unconscious leaves you open to danger."
-],
-"a": 2
+"t": "gap",
+"q": "You ___ have brought the car: everything in the village is within walking distance.",
+"a": [
+"needn’t"
+]
 },
 {
-"t": "mc",
-"q": "What can the brain not do well after a bad night?",
-"o": [
-"About five years.",
-"Concentrate and take in new information.",
-"It weakens it, with knock-on problems."
-],
-"a": 1
+"t": "gap",
+"q": "My great-grandmother must have ___ very strong to work in the fields until she was 80.",
+"a": [
+"been"
+]
 },
 {
-"t": "mc",
-"q": "What does the brain do with new information during sleep?",
-"o": [
-"Concentrate and take in new information.",
-"About five years.",
-"Moves it from short-term to long-term storage."
-],
-"a": 2
+"t": "gap",
+"q": "The researchers ___ have been delighted when the figures were confirmed.",
+"a": [
+"must"
+]
 },
 {
-"t": "mc",
-"q": "What does long-term lack of sleep do to the immune system?",
-"o": [
-"Moves it from short-term to long-term storage.",
-"It weakens it, with knock-on problems.",
-"Concentrate and take in new information."
-],
-"a": 1
+"t": "gap",
+"q": "He ___ have taken the bus, but he chose to walk up the hill.",
+"a": [
+"could"
+]
 }
 ]
 },
@@ -6751,308 +4354,57 @@ IFX.course({
 "w": "sedentary",
 "p": "adjective",
 "d": "involving a lot of sitting and little movement",
-"e": "A sedentary job can be as tiring as a physical one.",
+"e": "Office work is often sedentary.",
 "ru": "сидячий, малоподвижный"
 },
 {
-"w": "recuperate",
-"p": "verb",
-"d": "to recover after illness or effort",
-"e": "It took her a month to recuperate after the operation.",
-"ru": "восстанавливаться"
+"w": "engineer something out",
+"p": "phrasal verb",
+"d": "to design something so that it is no longer needed",
+"e": "Remote controls have engineered out a lot of small movements.",
+"ru": "исключить (при проектировании)"
 },
 {
-"w": "slump",
-"p": "verb",
-"d": "to sit or lean with the body bent forward",
-"e": "He sat slumped in front of the screen for hours.",
-"ru": "сутулиться, обмякнуть"
-},
-{
-"w": "strain",
+"w": "blood circulation",
 "p": "noun",
-"d": "pressure on a part of the body that can damage it",
-"e": "Lifting boxes badly puts a strain on your back.",
-"ru": "нагрузка, напряжение"
+"d": "the flow of blood around the body",
+"e": "Walking improves blood circulation in the legs.",
+"ru": "кровообращение"
 },
 {
-"w": "numbness",
-"p": "noun",
-"d": "the state of having no feeling in part of the body",
-"e": "The cold caused a numbness in my fingers.",
-"ru": "онемение"
+"w": "geared around",
+"p": "phrase",
+"d": "organised for a particular activity or purpose",
+"e": "Our cities are geared around the car.",
+"ru": "ориентированный на"
 },
 {
-"w": "compress",
-"p": "verb",
-"d": "to press something into a smaller space",
-"e": "A tight belt can compress the nerves around the waist.",
-"ru": "сжимать, сдавливать"
+"w": "swim against the tide",
+"p": "idiom",
+"d": "to do the opposite of what most people do",
+"e": "Taking the stairs every day feels like swimming against the tide.",
+"ru": "идти против течения"
 },
 {
-"w": "stationary",
+"w": "drive someone towards",
+"p": "phrasal verb",
+"d": "to push someone towards a situation",
+"e": "Long commutes drive people towards unhealthy habits.",
+"ru": "подталкивать к"
+},
+{
+"w": "break up",
+"p": "phrasal verb",
+"d": "to divide a long period into shorter parts",
+"e": "Break up long periods of sitting with short walks.",
+"ru": "разбивать, прерывать"
+},
+{
+"w": "prolonged",
 "p": "adjective",
-"d": "not moving",
-"e": "The train remained stationary for twenty minutes.",
-"ru": "неподвижный"
-},
-{
-"w": "premature",
-"p": "adjective",
-"d": "happening before the normal time",
-"e": "Smoking is a leading cause of premature death.",
-"ru": "преждевременный"
-}
-]
-},
-{
-"id": "6.2w",
-"type": "video",
-"title": "6.2 Video: Why sitting is bad for you",
-"yt": "wUEl8KrMz14",
-"intro": "A TED-Ed video. Watch it once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
-"ex": [
-{
-"t": "mc",
-"q": "Which sentence is the best summary of the video?",
-"o": [
-"Sitting is harmless as long as you sit up straight.",
-"The body is built for motion, and long periods of sitting harm the spine, the circulation, the brain and long-term health, so move often.",
-"Only people who never exercise are harmed by sitting."
-],
-"a": 1
-},
-{
-"t": "tf",
-"q": "The human body is designed for long periods of rest.",
-"a": false,
-"why": "Myth: it is built to move"
-},
-{
-"t": "tf",
-"q": "Sitting with a curved back puts uneven pressure on the spine.",
-"a": true,
-"why": "Fact: over time it causes wear and tear"
-},
-{
-"t": "tf",
-"q": "Sitting still helps the brain to concentrate for longer.",
-"a": false,
-"why": "Myth: less blood and oxygen reach it, so concentration dips"
-},
-{
-"t": "tf",
-"q": "The effects of sitting last only as long as you sit.",
-"a": false,
-"why": "Myth: there are long-term links with serious illness"
-},
-{
-"t": "mc",
-"q": "The body has over 360 …",
-"o": [
-"muscles",
-"joints",
-"fats in the blood"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "It also has about 700 skeletal …",
-"o": [
-"fats in the blood",
-"muscles",
-"swelling in the limbs"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "A curved back and slumped shoulders put uneven pressure on the …",
-"o": [
-"spine",
-"joints",
-"muscles"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "A hunched position leaves less space for the …",
-"o": [
-"fats in the blood",
-"muscles",
-"lungs to expand"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "Compressed nerves and blood vessels cause numbness and …",
-"o": [
-"muscles",
-"spine",
-"swelling in the limbs"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "Sitting switches off an enzyme that breaks down …",
-"o": [
-"swelling in the limbs",
-"spine",
-"fats in the blood"
-],
-"a": 2
-}
-]
-},
-{
-"id": "6.2g",
-"type": "grammar",
-"title": "6.2 Grammar: Comparing with emphasis",
-"rule": "<p><b>Making comparisons stronger or weaker</b></p><ul><li><b>far / considerably / a great deal</b> + comparative</li><li><b>slightly / marginally / a bit</b> + comparative</li><li><b>nowhere near as</b> + adjective + <b>as</b></li><li><b>not nearly as</b> + adjective + <b>as</b></li><li><b>twice / three times as</b> + adjective + <b>as</b></li><li><b>by far the</b> + superlative</li></ul>",
-"ex": [
-{
-"t": "order",
-"h": "Rewrite with FAR: Walking uses much more energy than sitting.",
-"a": "Walking uses far more energy than sitting."
-},
-{
-"t": "order",
-"h": "Rewrite with NOWHERE: Standing is not at all as tiring as people think.",
-"a": "Standing is nowhere near as tiring as people think."
-},
-{
-"t": "order",
-"h": "Rewrite with TWICE: The risk was almost double for those who sat in long bouts.",
-"a": "The risk was almost twice as high for those who sat in long bouts."
-},
-{
-"t": "order",
-"h": "Rewrite with NOT NEARLY: A short walk is much less difficult than a gym session.",
-"a": "A short walk is not nearly as difficult as a gym session."
-},
-{
-"t": "order",
-"h": "Rewrite with BY FAR: Of all the solutions, moving every half hour is the simplest.",
-"a": "Moving every half hour is by far the simplest solution."
-},
-{
-"t": "order",
-"h": "Rewrite with SLIGHTLY: Standing uses a little more energy than sitting.",
-"a": "Standing uses slightly more energy than sitting."
-}
-]
-},
-{
-"id": "6.2r",
-"type": "article",
-"title": "6.2 Reading: Moving every half hour could help limit effects of sedentary lifestyle, says study",
-"url": "https://www.theguardian.com/society/2017/sep/11/moving-every-half-hour-could-help-limit-effects-of-sedentary-lifestyle-says-study",
-"intro": "The Guardian · 11 September 2017 · about 790 words. Read the whole article.",
-"ex": [
-{
-"t": "mc",
-"q": "The study followed people aged 45 or over.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Participants wore the trackers for a whole year.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "On average, participants were inactive for more than twelve hours of their waking day.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "The link with risk disappeared among people who exercised.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "People who kept their sitting to bouts of under 30 minutes had the lowest risk.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "The study proves that inactivity causes death.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "The trackers could tell sitting from standing still.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Most of the participants had office jobs.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 2
-},
-{
-"t": "match",
-"p": [
-[
-"ward off",
-"to prevent something bad from happening"
-],
-[
-"mindful",
-"aware and careful"
-],
-[
-"bouts",
-"short periods of an activity"
-],
-[
-"kitted out",
-"provided with equipment"
-]
-]
+"d": "continuing for a long time",
+"e": "Prolonged sitting is linked to health problems.",
+"ru": "длительный"
 }
 ]
 },
@@ -7061,11 +4413,36 @@ IFX.course({
 "type": "podcast",
 "title": "6.2 Podcast: Why sitting is bad for health",
 "page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2024/ep-240404",
-"intro": "BBC Learning English · 6 Minute English · 4 April 2024 · 6 min. Listen once for the quiz answer, then again for the questions.",
+"series": "6 Minute English",
+"intro": "BBC Learning English · 6 Minute English · 4 Apr 2024 · 6 min. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
+"t": "tf",
+"q": "Nine hours of sitting is about 60% of our waking life.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "Our bodies were designed for long periods of sitting.",
+"a": false,
+"why": "False: they were not"
+},
+{
+"t": "tf",
+"q": "Sitting for too long can raise glucose and fat levels in the blood.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "Only a long gym session can undo the effects of sitting.",
+"a": false,
+"why": "False: a few minutes of movement helps"
+},
+{
 "t": "mc",
-"q": "The programme’s question: On average, how many hours a day do British adults spend sitting down?",
+"q": "On average, how many hours a day do British adults spend sitting?",
 "o": [
 "7 hours",
 "9 hours",
@@ -7075,56 +4452,129 @@ IFX.course({
 },
 {
 "t": "mc",
-"q": "What has “engineered out” movement from daily life?",
+"q": "Who is Charlotte Edwardson?",
 "o": [
-"The largest ones, in the legs and bottom.",
-"Advances in technology.",
-"Everything is geared around sitting."
+"a doctor in London",
+"a professor of health and behaviour studies at Leicester University",
+"a fitness trainer"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "Which muscles are you not using when you sit?",
+"q": "Why do we sit so much more than before, according to her?",
 "o": [
-"About 20% more.",
-"Advances in technology.",
-"The largest ones, in the legs and bottom."
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "How much more energy does the body use standing than sitting?",
-"o": [
-"About 20% more.",
-"Break up every 30 minutes of sitting with movement.",
-"Advances in technology."
+"Technology has removed a lot of everyday movement.",
+"People are lazier.",
+"Chairs are more comfortable."
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Why is it hard to sit less, according to the professor?",
+"q": "What happens in the body when we sit?",
 "o": [
-"Break up every 30 minutes of sitting with movement.",
-"Everything is geared around sitting.",
-"About 20% more."
+"The big leg muscles work harder.",
+"The large leg and buttock muscles are less active and blood circulation falls.",
+"Our heart rate rises."
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What advice is given at the end?",
+"q": "About how much more energy does standing use than sitting?",
 "o": [
-"The largest ones, in the legs and bottom.",
-"Advances in technology.",
-"Break up every 30 minutes of sitting with movement."
+"about 20%",
+"about 50%",
+"about 92%"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "About how much more energy does walking use than sitting?",
+"o": [
+"about 20%",
+"about 50%",
+"about 92%"
 ],
 "a": 2
-}
+},
+{
+"t": "mc",
+"q": "What is the advice at the end?",
+"o": [
+"go to the gym every day",
+"break up sitting of more than 30 minutes with a few minutes of movement",
+"stop sitting completely"
 ],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/240404_6ME_why_sitting_is_bad_for_health_download.mp3"
+"a": 1
+}
+]
+},
+{
+"id": "6.2g",
+"type": "grammar",
+"title": "6.2 Grammar: Comparing with emphasis",
+"rule": "<p><b>far · considerably · a great deal · slightly:</b> Walking uses far more energy than sitting., Standing uses slightly more. — <i>modifier + comparative</i></p><p><b>twice as… as · nowhere near as… as · not nearly as… as:</b> Walking uses nearly twice as much energy as sitting., A short walk is nowhere near as tiring as a gym class. — <i>as + adjective / much + as</i></p><p><b>by far the · the more…, the more…:</b> Sitting is by far the most common activity in an office., The longer you sit, the weaker your muscles become. — <i>superlatives · two changes together</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "Walking burns nearly twice ___ much energy as sitting.",
+"a": [
+"as"
+]
+},
+{
+"t": "gap",
+"q": "A short walk is ___ near as tiring as a gym class.",
+"a": [
+"nowhere"
+]
+},
+{
+"t": "gap",
+"q": "Sitting is by ___ the most common activity in most offices.",
+"a": [
+"far"
+]
+},
+{
+"t": "gap",
+"q": "The ___ you sit, the less your leg muscles work.",
+"a": [
+"longer"
+]
+},
+{
+"t": "gap",
+"q": "Standing uses a great ___ more energy than people expect.",
+"a": [
+"deal"
+]
+},
+{
+"t": "gap",
+"q": "Office workers sit considerably ___ than farmers do.",
+"a": [
+"more"
+]
+},
+{
+"t": "gap",
+"q": "My new job is not ___ as active as my old one.",
+"a": [
+"nearly"
+]
+},
+{
+"t": "gap",
+"q": "Even a two-minute walk is better ___ nothing.",
+"a": [
+"than"
+]
+}
+]
 },
 {
 "id": "6.3v",
@@ -7135,14 +4585,14 @@ IFX.course({
 "w": "longevity",
 "p": "noun",
 "d": "long life",
-"e": "Good food and close friendships are often linked to longevity.",
+"e": "Close friendships are often linked to longevity.",
 "ru": "долголетие"
 },
 {
 "w": "accumulate",
 "p": "verb",
 "d": "to gradually collect more and more",
-"e": "Dust accumulates quickly on shelves that nobody touches.",
+"e": "Dust accumulates on shelves nobody touches.",
 "ru": "накапливаться"
 },
 {
@@ -7156,35 +4606,35 @@ IFX.course({
 "w": "replenish",
 "p": "verb",
 "d": "to fill something up again",
-"e": "After the race, drink water to replenish what you have lost.",
+"e": "Drink water to replenish what you have lost.",
 "ru": "пополнять"
 },
 {
 "w": "intrinsic",
 "p": "adjective",
 "d": "belonging to the basic nature of something",
-"e": "Curiosity seems to be an intrinsic part of human nature.",
+"e": "Curiosity is an intrinsic part of human nature.",
 "ru": "внутренний, присущий"
 },
 {
 "w": "counteract",
 "p": "verb",
 "d": "to reduce the effect of something by acting against it",
-"e": "Exercise can counteract some of the effects of ageing.",
+"e": "Exercise can counteract some effects of ageing.",
 "ru": "противодействовать"
 },
 {
 "w": "feat",
 "p": "noun",
 "d": "an achievement that needs great skill or strength",
-"e": "Climbing that mountain at eighty was an extraordinary feat.",
+"e": "Running a marathon at 80 is quite a feat.",
 "ru": "подвиг, достижение"
 },
 {
 "w": "halt",
 "p": "verb",
 "d": "to stop something",
-"e": "The treatment did not cure the disease, but it did halt its progress.",
+"e": "The treatment halted the disease’s progress.",
 "ru": "остановить"
 }
 ]
@@ -7194,99 +4644,89 @@ IFX.course({
 "type": "video",
 "title": "6.3 Video: Why do our bodies age?",
 "yt": "GASaqPv0t0g",
-"intro": "A TED-Ed video. Watch it once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"intro": "TED-Ed · Monica Menesini · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
-{
-"t": "mc",
-"q": "Which sentence is the best summary of the video?",
-"o": [
-"Ageing is caused by a single faulty gene that scientists will soon be able to switch off.",
-"Ageing is the result of many kinds of damage and decline in our cells, which science is only beginning to understand.",
-"With the right diet and exercise, humans can expect to live to 150."
-],
-"a": 1
-},
 {
 "t": "tf",
 "q": "The oldest person on record lived to more than 120.",
 "a": true,
-"why": "Fact: 122 years and 164 days"
+"why": "Fact: 122 years"
 },
 {
 "t": "tf",
 "q": "Scientists fully understand how ageing works.",
 "a": false,
-"why": "Myth: the exact mechanisms are poorly understood"
+"why": "Myth: the exact mechanisms are still poorly understood"
 },
 {
 "t": "tf",
 "q": "The protective ends of our chromosomes get longer as cells divide.",
 "a": false,
-"why": "Myth: they shorten every time"
+"why": "Myth: they get shorter"
 },
 {
 "t": "tf",
 "q": "Stem cells become fewer and less effective as we age.",
 "a": true,
-"why": "Fact: they lose their regenerative potential"
+"why": "Fact: they lose their power to renew the body"
 },
 {
 "t": "mc",
-"q": "The oldest known person died in 1997 at the age of …",
+"q": "Which sentence best summarises the video?",
 "o": [
-"telomeres",
-"122",
-"nanobots"
+"Ageing is caused by one faulty gene.",
+"Ageing results from many kinds of damage and decline in our cells, which science is only beginning to understand.",
+"The right diet can stop ageing completely."
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "The human body’s capacity is set at about …",
+"q": "When did the oldest known person die?",
 "o": [
-"damage",
-"90 years",
-"mitochondria"
+"1977",
+"1997",
+"2017"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "Ageing is driven by intrinsic processes and by the …",
+"q": "At about what age is the human body’s capacity set?",
 "o": [
-"nine physiological traits",
-"damage",
-"environment (sunlight, toxins)"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "Scientists have identified, as central to ageing, …",
-"o": [
-"environment (sunlight, toxins)",
-"nine physiological traits",
-"telomeres"
+"70",
+"90",
+"120"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "Over the years our bodies accumulate genetic …",
+"q": "Besides processes inside the body, what drives ageing?",
 "o": [
-"damage",
-"90 years",
-"122"
+"the environment, such as sunlight and toxins",
+"only our genes",
+"the weather"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "The parts of the cell that produce energy are the …",
+"q": "How many physiological traits do scientists see as central to ageing?",
 "o": [
-"nanobots",
+"three",
+"six",
+"nine"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which parts of the cell produce energy?",
+"o": [
+"telomeres",
 "mitochondria",
-"environment (sunlight, toxins)"
+"stem cells"
 ],
 "a": 1
 }
@@ -7296,219 +4736,71 @@ IFX.course({
 "id": "6.3g",
 "type": "grammar",
 "title": "6.3 Grammar: Looking ahead",
-"rule": "<p><b>Talking about the future with confidence</b></p><ul><li><b>will have</b> + past participle  (finished before a future time)</li><li><b>will be</b> + -ing  (in progress at a future time)</li><li><b>be set to</b> + verb  (expected, often in reports)</li><li><b>be bound to</b> + verb  (certain to)</li><li><b>be likely / unlikely to</b> + verb</li><li><b>by the time</b> + present tense, … future perfect</li></ul>",
+"rule": "<p><b>will have done · will be doing:</b> By 2050 the number of centenarians will have doubled., This time next year she will be celebrating her 100th birthday. — <i>finished before · in progress at a future time</i></p><p><b>be set to · be bound to · be (un)likely to:</b> The number of over-80s is set to rise., Someone is bound to break the record., Most people are unlikely to reach 122. — <i>expected · certain · probable</i></p><p><b>by the time · be on the verge of:</b> By the time you retire, medicine will have changed., Scientists are on the verge of a breakthrough. — <i>future time clause · very soon</i></p>",
 "ex": [
 {
-"t": "order",
-"h": "Rewrite with WILL HAVE: Before 2050, the number of centenarians will double.",
-"a": "By 2050, the number of centenarians will have doubled."
-},
-{
-"t": "order",
-"h": "Rewrite with WORKING: In thirty years, most of us will still be at work at seventy.",
-"a": "In thirty years, most of us will still be working at seventy."
-},
-{
-"t": "order",
-"h": "Rewrite with SET: Experts expect the number to rise.",
-"a": "The number is set to rise."
-},
-{
-"t": "order",
-"h": "Rewrite with BOUND: It is certain that someone will break the record one day.",
-"a": "Someone is bound to break the record one day."
-},
-{
-"t": "order",
-"h": "Rewrite with UNLIKELY: Most people will probably not reach 122.",
-"a": "Most people are unlikely to reach 122."
-},
-{
-"t": "order",
-"h": "Rewrite with BY THE TIME: You will retire. Before that, medicine will change completely.",
-"a": "By the time you retire, medicine will have changed completely."
-}
+"t": "gap",
+"q": "By 2050, the number of centenarians will ___ doubled.",
+"a": [
+"have"
 ]
 },
 {
-"id": "6.3r",
-"type": "article",
-"title": "6.3 Reading: Sardinian village where more women reach 100 may be new centenarian ‘blue zone’",
-"url": "https://www.theguardian.com/world/2026/oct/08/bolotana-sardinia-centenarians-blue-zone",
-"intro": "The Guardian · 8 October 2026 · about 760 words. Read the whole article.",
-"ex": [
-{
-"t": "mc",
-"q": "Sardinia was first named a blue zone in 1999.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "The village lies inside the original Sardinian blue zone.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Nearly 14% of women in the village who reach 70 go on to reach 100.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "The village ranks first in the world for female longevity.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "All six surviving centenarians in the village are women.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "The lead scientist explains exactly why the villagers live so long.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "The mayor says older people there have always walked a great deal.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "The village has the cleanest air in Italy.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 2
-},
-{
-"t": "match",
-"p": [
-[
-"haven",
-"a safe and pleasant place"
-],
-[
-"cluster",
-"a small group of things close together"
-],
-[
-"milestone",
-"an important stage or event"
-],
-[
-"prevails",
-"is the stronger or more common"
+"t": "gap",
+"q": "In thirty years, many of us will still ___ working at seventy.",
+"a": [
+"be"
 ]
+},
+{
+"t": "gap",
+"q": "The number of people over 80 is ___ to rise sharply.",
+"a": [
+"set"
+]
+},
+{
+"t": "gap",
+"q": "Someone is ___ to break the age record one day.",
+"a": [
+"bound"
+]
+},
+{
+"t": "gap",
+"q": "Most people are ___ to reach 122.",
+"a": [
+"unlikely"
+]
+},
+{
+"t": "gap",
+"q": "By the ___ you retire, medicine will have changed completely.",
+"a": [
+"time"
+]
+},
+{
+"t": "gap",
+"q": "This time next year, she will be ___ her 100th birthday. (celebrate)",
+"a": [
+"celebrating"
+]
+},
+{
+"t": "gap",
+"q": "Scientists may be ___ the verge of understanding why cells age.",
+"a": [
+"on"
 ]
 }
 ]
 },
 {
-"id": "6.3l",
-"type": "podcast",
-"title": "6.3 Podcast: Ways to live for 100 years",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2023/ep-231026",
-"intro": "BBC Learning English · 6 Minute English · 26 October 2023 · 6 min. Listen once for the quiz answer, then again for the questions.",
-"ex": [
-{
-"t": "mc",
-"q": "The programme’s question: In 2022 the world’s oldest certified person died aged 119. Which country was she from?",
-"o": [
-"Switzerland",
-"Italy",
-"Japan"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "How many centenarians were there worldwide in 2021, by one estimate?",
-"o": [
-"Regular treatment from a young age, so that people age very slowly.",
-"One or two close people may be all they need.",
-"Over half a million."
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "Which factor for a long life does the psychiatrist stress?",
-"o": [
-"Playing chess, eating chocolate and drinking coffee.",
-"One or two close people may be all they need.",
-"Warm relationships with others."
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "What does he say about introverts?",
-"o": [
-"One or two close people may be all they need.",
-"Regular treatment from a young age, so that people age very slowly.",
-"Over half a million."
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "What is the “Peter Pan” scenario?",
-"o": [
-"Regular treatment from a young age, so that people age very slowly.",
-"One or two close people may be all they need.",
-"Over half a million."
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "What were the oldest woman’s “secrets”?",
-"o": [
-"Regular treatment from a young age, so that people age very slowly.",
-"Playing chess, eating chocolate and drinking coffee.",
-"One or two close people may be all they need."
-],
-"a": 1
-}
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/231026_6_minute_english_ways_to_live_for_100_years_download.mp3"
+"id": "s",
+"type": "speaking",
+"title": "Speaking: photos, discussion and opinions",
+"ex": []
 },
 {
 "id": "c",
@@ -7517,114 +4809,123 @@ IFX.course({
 "ex": [
 {
 "t": "mc",
-"q": "Which word means: “stronger than usual”?",
+"q": "Which word or phrase means: “a person who is 100 years old or older”?",
 "o": [
-"strain",
-"regulate",
-"heightened"
+"centenarian",
+"accumulate",
+"blood circulation"
 ],
-"a": 2
+"a": 0
 },
 {
 "t": "mc",
-"q": "Which word means: “to gradually collect more and more”?",
+"q": "Which word or phrase means: “to check or prove that something is correct”?",
 "o": [
-"feat",
-"strain",
-"accumulate"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "Which word means: “to control a process so that it works properly”?",
-"o": [
-"retention",
-"regulate",
-"skimp on"
+"centenarian",
+"validate",
+"halt"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "Which word means: “the process of making something stronger and more solid”?",
+"q": "Which word or phrase means: “a short trip to do a job, such as buying something”?",
 "o": [
-"numbness",
-"slump",
-"consolidation"
+"epidemiologist",
+"engineer something out",
+"errand"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "Which word means: “to become worse”?",
+"q": "Which word or phrase means: “the chances that something will happen”?",
 "o": [
+"odds",
 "replenish",
-"deteriorate",
-"retention"
+"life expectancy"
 ],
-"a": 1
+"a": 0
 },
 {
 "t": "mc",
-"q": "I caught a ___ glimpse of her in the crowd.",
+"q": "Which word or phrase means: “involving a lot of sitting and little movement”?",
 "o": [
-"recuperate",
-"heightened",
-"fleeting"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "Reading aloud improves the ___ of new vocabulary.",
-"o": [
-"halt",
-"neglect",
-"retention"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "The train remained ___ for twenty minutes.",
-"o": [
-"premature",
 "sedentary",
-"stationary"
+"swim against the tide",
+"errand"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “the flow of blood around the body”?",
+"o": [
+"candidate",
+"errand",
+"blood circulation"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "He sat ___ in front of the screen for hours.",
+"q": "Which word or phrase means: “to do the opposite of what most people do”?",
 "o": [
+"swim against the tide",
+"accumulate",
+"blood circulation"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to divide a long period into shorter parts”?",
+"o": [
+"break up",
+"halt",
+"engineer something out"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “long life”?",
+"o": [
+"intrinsic",
 "longevity",
-"slumped",
-"premature"
+"drive someone towards"
 ],
 "a": 1
 },
 {
-"t": "match",
-"p": [
-[
-"cram",
-"to study hard just before an exam"
+"t": "mc",
+"q": "Which word or phrase means: “to become worse”?",
+"o": [
+"deteriorate",
+"drive someone towards",
+"replenish"
 ],
-[
-"compress",
-"to press something into a smaller space"
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “belonging to the basic nature of something”?",
+"o": [
+"break up",
+"intrinsic",
+"epidemiologist"
 ],
-[
-"skimp on",
-"to use or give less of something than is needed"
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “an achievement that needs great skill or strength”?",
+"o": [
+"break up",
+"swim against the tide",
+"feat"
 ],
-[
-"feat",
-"an achievement that needs great skill or strength"
-]
-]
+"a": 2
 }
 ]
 }
@@ -7634,6 +4935,21 @@ IFX.course({
 "id": "u7",
 "title": "Thinking machines",
 "topic": "Lessons 7.1–7.3",
+"talk": [
+"Photo talk · Imagine a photo of a close-up of hands typing on a laptop at a wooden table. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a black-and-white photo of an older person working on a laptop in a room full of books. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · How should students use AI chatbots? Talk about: ban chatbots in all exams, allow them for brainstorming only, students must show their prompts, teach a course on checking AI answers, oral exams instead of essays, teachers use AI to mark homework.",
+"Is a robot companion better than no companion at all?",
+"Why do you think Abi was designed to look like a child?",
+"Photo talk · Imagine a photo of a smiling older man with headphones using a tablet on a sofa. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of an older man sitting alone on a sofa, looking thoughtful. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · How can the town help lonely older people? Talk about: a robot companion in every care home, students who visit once a week, free tablets and video-call lessons, a phone call every morning, shared meals at the community centre, a pet-visiting scheme.",
+"Discuss and decide · How can the city make its roads safer? Talk about: driverless buses on main routes, lower speed limits in the centre, separate lanes for bicycles, more pedestrian crossings, cameras at every junction, free driving lessons for older drivers.",
+"Photo talk · Imagine a photo of a person cycling along a city street in the evening light. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of two people crossing a wide pedestrian crossing, seen from above. Describe it for one minute: who, where, what is happening, how they feel.",
+"Who should decide how a self-driving car behaves in a crash?",
+"Would you buy a car programmed to protect its passengers first?"
+],
 "lessons": [
 {
 "id": "7.1v",
@@ -7641,163 +4957,147 @@ IFX.course({
 "title": "7.1 Key words",
 "words": [
 {
-"w": "diagnose",
+"w": "chatbot",
+"p": "noun",
+"d": "a computer program that holds conversations with people in writing",
+"e": "The bank’s chatbot answers simple questions at night.",
+"ru": "чат-бот"
+},
+{
+"w": "plausible",
+"p": "adjective",
+"d": "seeming reasonable or likely to be true",
+"e": "The answer sounded plausible, but it was wrong.",
+"ru": "правдоподобный"
+},
+{
+"w": "fine-tune",
 "p": "verb",
-"d": "to identify an illness or a problem by examining it",
-"e": "It took three doctors to diagnose the problem correctly.",
-"ru": "диагностировать"
+"d": "to make small changes to something so that it works better",
+"e": "The engineers fine-tuned the system for months.",
+"ru": "точно настраивать"
+},
+{
+"w": "long-winded",
+"p": "adjective",
+"d": "using too many words, so that it becomes boring",
+"e": "His long-winded speech lasted an hour.",
+"ru": "многословный, затянутый"
+},
+{
+"w": "grasp",
+"p": "noun",
+"d": "an understanding of something",
+"e": "She has a good grasp of statistics.",
+"ru": "понимание"
+},
+{
+"w": "prompt",
+"p": "noun",
+"d": "a question or instruction given to an AI system",
+"e": "A clear prompt usually gets a better answer.",
+"ru": "запрос (для ИИ)"
+},
+{
+"w": "fluent",
+"p": "adjective",
+"d": "smooth and natural, without mistakes or pauses",
+"e": "The text was fluent but full of errors.",
+"ru": "беглый, гладкий"
 },
 {
 "w": "mimic",
 "p": "verb",
-"d": "to copy the way something looks or behaves",
-"e": "Some birds can mimic the sound of a phone.",
+"d": "to copy the way someone or something speaks or behaves",
+"e": "The program can mimic the style of famous writers.",
 "ru": "подражать, имитировать"
-},
-{
-"w": "iterative",
-"p": "adjective",
-"d": "repeating a process again and again to improve the result",
-"e": "Writing is an iterative process: draft, check, improve, repeat.",
-"ru": "итеративный, повторяющийся"
-},
-{
-"w": "inherently",
-"p": "adverb",
-"d": "as a basic and permanent quality",
-"e": "No technology is inherently good or bad.",
-"ru": "по своей природе"
-},
-{
-"w": "intervention",
-"p": "noun",
-"d": "action taken to change what is happening",
-"e": "The fire was put out without human intervention.",
-"ru": "вмешательство"
-},
-{
-"w": "tackle",
-"p": "verb",
-"d": "to make a determined effort to deal with a problem",
-"e": "The city has a new plan to tackle traffic.",
-"ru": "браться за (проблему), решать"
-},
-{
-"w": "enigmatic",
-"p": "adjective",
-"d": "mysterious and hard to understand",
-"e": "She gave an enigmatic smile and said nothing.",
-"ru": "загадочный"
-},
-{
-"w": "transparent",
-"p": "adjective",
-"d": "open and easy to understand, with nothing hidden",
-"e": "Voters want a more transparent system of decision-making.",
-"ru": "прозрачный, открытый"
 }
 ]
 },
 {
-"id": "7.1w",
-"type": "video",
-"title": "7.1 Video: How does artificial intelligence learn?",
-"yt": "0yCJMt9Mx9c",
-"intro": "A TED-Ed video. Watch it once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"id": "7.1r",
+"type": "reading",
+"title": "7.1 Reading: The machine that writes",
+"text": "In November 2022, OpenAI, a research laboratory in California, released a chatbot called ChatGPT. Within weeks, millions of people had tried it. They asked it to write essays, short stories, poems, even letters applying for jobs, and they were often amazed by how fluent the results were.\n\nThe chatbot is built on a language model called GPT-3, which was trained on hundreds of billions of words taken from books, articles and websites. From this enormous collection, the system learned which words tend to follow which. It was then fine-tuned with the help of human trainers, who ranked its answers from best to worst so that it could learn what people preferred.\n\nOpenAI itself admits that the system has serious weaknesses. It sometimes writes answers which sound plausible but are simply wrong. It can be persuaded to give harmful instructions, it can show bias, and it is often long-winded, partly because its trainers preferred answers that looked thorough.\n\nThe deeper problem is that the chatbot has no grasp of truth. Its knowledge stopped in 2021, and it does not check its answers against anything. It does refuse some inappropriate requests, but it cannot tell whether what it writes is accurate.\n\nProfessor Michael Wooldridge, of the Alan Turing Institute in London, describes it as predictive text on a massive scale. It does not know what is true or false, he warns, so people should not trust it. And for all its skill with words, he adds, it could never tie its shoelaces or ride a bicycle.\n\nWritten by IF Academy from The Guardian article “ChatGPT: what can the extraordinary artificial intelligence chatbot do?” by Ian Sample (13 January 2023).",
 "ex": [
 {
-"t": "mc",
-"q": "Which sentence is the best summary of the video?",
-"o": [
-"AI learns by copying rules that programmers write out for it one by one.",
-"AI teaches itself in three basic ways, which can be combined, and the more it teaches itself, the harder it is to see how it decides.",
-"AI can now learn without any data, which makes it safer than human experts."
-],
-"a": 1
-},
-{
 "t": "tf",
-"q": "The scientists who design an AI always know how it reaches its answers.",
-"a": false,
-"why": "Myth: often they do not know exactly"
-},
-{
-"t": "tf",
-"q": "There are three basic types of machine learning.",
+"q": "The chatbot learned to write by studying hundreds of billions of words.",
 "a": true,
-"why": "Fact: unsupervised, supervised and reinforcement"
+"why": "Fact"
 },
 {
 "t": "tf",
-"q": "Supervised learning runs without any human involvement.",
+"q": "The chatbot checks every answer against reliable sources.",
 "a": false,
-"why": "Myth: people check and adjust it"
+"why": "Myth: it has no grasp of what is true"
 },
 {
 "t": "tf",
-"q": "Some AI models copy the way brain cells are connected.",
+"q": "Its makers admit that it sometimes gives wrong answers.",
 "a": true,
-"why": "Fact: artificial neural networks"
+"why": "Fact"
+},
+{
+"t": "tf",
+"q": "Human trainers played no part in its development.",
+"a": false,
+"why": "Myth: trainers ranked its answers"
 },
 {
 "t": "mc",
-"q": "AI already helps doctors to diagnose patients and city planners to predict …",
+"q": "When was the chatbot released?",
 "o": [
-"unsupervised learning",
-"traffic",
-"artificial neural networks"
+"November 2021",
+"November 2022",
+"January 2023",
+"January 2021"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "AI is often described as …",
+"q": "What did the human trainers do?",
 "o": [
-"self-taught",
-"transparent",
-"reinforcement learning"
+"wrote all the answers",
+"ranked the chatbot’s answers",
+"checked its facts",
+"chose the books it read"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Why are the chatbot’s answers often long?",
+"o": [
+"It was told to save time.",
+"Its trainers preferred answers that looked thorough.",
+"It copies long books.",
+"Users ask long questions."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What is the “deeper problem”, according to paragraph D?",
+"o": [
+"It is too slow.",
+"It refuses every request.",
+"It cannot tell whether its answers are accurate.",
+"It only works in English."
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What point does Professor Wooldridge make with the shoelaces?",
+"o": [
+"Skill with language is not the same as intelligence about the world.",
+"Robots will soon do housework.",
+"Children learn faster than machines.",
+"The chatbot should be banned."
 ],
 "a": 0
-},
-{
-"t": "mc",
-"q": "Finding general patterns without human guidance is called …",
-"o": [
-"artificial neural networks",
-"supervised learning",
-"unsupervised learning"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "To build a diagnosing program, doctors collect data from healthy patients and …",
-"o": [
-"artificial neural networks",
-"those diagnosed with the condition",
-"supervised learning"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "The hands-on approach, in which people check accuracy, is called …",
-"o": [
-"unsupervised learning",
-"supervised learning",
-"reinforcement learning"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "For treatment plans that change stage by stage, the doctors choose …",
-"o": [
-"unsupervised learning",
-"transparent",
-"reinforcement learning"
-],
-"a": 2
 }
 ]
 },
@@ -7805,219 +5105,65 @@ IFX.course({
 "id": "7.1g",
 "type": "grammar",
 "title": "7.1 Grammar: Formal relative clauses",
-"rule": "<p><b>Joining ideas in formal speech and writing</b></p><ul><li>noun, <b>most / some / none of which</b> …</li><li>people, <b>many / both / all of whom</b> …</li><li>preposition + <b>which</b>  (the data <b>on which</b> it was trained)</li><li>preposition + <b>whom</b>  (the doctors <b>with whom</b> they work)</li><li>clause<b>, which</b> …  (a comment on the whole idea)</li><li><b>the way / extent / degree in which</b> …</li></ul>",
+"rule": "<p><b>quantifier + of which / of whom:</b> It read billions of words, most of which came from websites., Millions tried it, many of whom were students. — <i>some / most / many / none / all + of which / whom</i></p><p><b>preposition + which / whom:</b> the data on which it was trained, the trainers with whom the engineers worked — <i>formal: no preposition at the end</i></p><p><b>whose · which (= the whole idea):</b> a professor whose work is on AI, It sounds confident, which makes errors hard to spot. — <i>whose + noun · , which + comment</i></p>",
 "ex": [
 {
-"t": "order",
-"h": "Rewrite with MOST OF WHICH: The program was trained on thousands of images. Most of them came from hospitals.",
-"a": "The program was trained on thousands of images, most of which came from hospitals."
-},
-{
-"t": "order",
-"h": "Rewrite with MANY OF WHOM: The team includes twelve doctors. Many of them had never used AI.",
-"a": "The team includes twelve doctors, many of whom had never used AI."
-},
-{
-"t": "order",
-"h": "Rewrite with ON WHICH: This is the data. The algorithm was trained on it.",
-"a": "This is the data on which the algorithm was trained."
-},
-{
-"t": "order",
-"h": "Rewrite with WHICH: Nobody can explain the decision. This worries regulators.",
-"a": "Nobody can explain the decision, which worries regulators."
-},
-{
-"t": "order",
-"h": "Rewrite with NONE OF WHICH: There are three types of learning. None of them is smarter than the others.",
-"a": "There are three types of learning, none of which is smarter than the others."
-},
-{
-"t": "order",
-"h": "Rewrite with WAY IN WHICH: We do not fully understand how these systems reach their answers.",
-"a": "We do not fully understand the way in which these systems reach their answers."
-}
+"t": "gap",
+"q": "The system was trained on billions of words, most of ___ came from the internet.",
+"a": [
+"which"
 ]
 },
 {
-"id": "7.1r",
-"type": "article",
-"title": "7.1 Reading: ChatGPT: what can the extraordinary artificial intelligence chatbot do?",
-"url": "https://www.theguardian.com/technology/2023/jan/13/chatgpt-explainer-what-can-artificial-intelligence-chatbot-do-ai",
-"intro": "The Guardian · 13 January 2023 · about 690 words. Read the whole article.",
-"ex": [
-{
-"t": "mc",
-"q": "The chatbot had been launched in November of the previous year.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "It was built from nothing, with no earlier model behind it.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "The language model predicts which words are likely to follow earlier text.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Human experts ranked its answers from best to worst.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "When its answers sound fluent, they can be relied on.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "The version described knew about events up to the week of writing.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Most of its early users were university students.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "The professor says the training text would take a thousand lifetimes to read.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "match",
-"p": [
-[
-"souped-up",
-"made more powerful"
-],
-[
-"churn out",
-"to produce in large quantities"
-],
-[
-"gleaned",
-"learned or collected little by little"
-],
-[
-"fine-tuned",
-"adjusted in small ways to improve it"
+"t": "gap",
+"q": "Millions of people tried the chatbot, many of ___ were students.",
+"a": [
+"whom"
 ]
+},
+{
+"t": "gap",
+"q": "The data on ___ the model was trained stopped in 2021.",
+"a": [
+"which"
+]
+},
+{
+"t": "gap",
+"q": "Wooldridge, ___ institute is in London, warned people not to trust it.",
+"a": [
+"whose"
+]
+},
+{
+"t": "gap",
+"q": "It writes fluent answers, ___ makes its mistakes hard to notice.",
+"a": [
+"which"
+]
+},
+{
+"t": "gap",
+"q": "The trainers, all of whom were human, ranked the answers ___ best to worst.",
+"a": [
+"from"
+]
+},
+{
+"t": "gap",
+"q": "These are the questions to ___ it gave the strangest answers.",
+"a": [
+"which"
+]
+},
+{
+"t": "gap",
+"q": "The company released several versions, ___ of which was perfect.",
+"a": [
+"none"
 ]
 }
 ]
-},
-{
-"id": "7.1l",
-"type": "podcast",
-"title": "7.1 Podcast: Should we fear chatbots?",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2023/ep-230706",
-"intro": "BBC Learning English · 6 Minute English · 6 July 2023 · 6 min. Listen once for the quiz answer, then again for the questions.",
-"ex": [
-{
-"t": "mc",
-"q": "The programme’s question: The first computer program that could hold a kind of conversation was invented in 1966. What was it called?",
-"o": [
-"ALEXA",
-"ELIZA",
-"PARRY"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Where has one of the presenters met chatbots in daily life?",
-"o": [
-"By predicting one likely word after another.",
-"Talking to his bank and booking tickets online.",
-"Fluent, coherent text seems authoritative and reliable."
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Why do we tend to trust well-written text, according to the professor?",
-"o": [
-"Our questions provoke human-sounding answers, and we imagine a mind behind language.",
-"Fluent, coherent text seems authoritative and reliable.",
-"Hold more information than a human brain."
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "How does a chatbot produce its answers?",
-"o": [
-"Talking to his bank and booking tickets online.",
-"By predicting one likely word after another.",
-"Our questions provoke human-sounding answers, and we imagine a mind behind language."
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "What did a computer scientist fear chatbots might soon do?",
-"o": [
-"By predicting one likely word after another.",
-"Hold more information than a human brain.",
-"Fluent, coherent text seems authoritative and reliable."
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Why can chatbots seem to have feelings?",
-"o": [
-"Hold more information than a human brain.",
-"Fluent, coherent text seems authoritative and reliable.",
-"Our questions provoke human-sounding answers, and we imagine a mind behind language."
-],
-"a": 2
-}
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/230706_6_minute_english_chatbots_download.mp3"
 },
 {
 "id": "7.2v",
@@ -8025,311 +5171,60 @@ IFX.course({
 "title": "7.2 Key words",
 "words": [
 {
-"w": "surpass",
-"p": "verb",
-"d": "to do better than someone or something",
-"e": "This year’s sales surpassed all our expectations.",
-"ru": "превосходить"
-},
-{
-"w": "unprecedented",
+"w": "humanoid",
 "p": "adjective",
-"d": "never having happened or existed before",
-"e": "The storm caused damage on an unprecedented scale.",
-"ru": "беспрецедентный"
+"d": "having a shape or features like a human",
+"e": "The humanoid robot has arms, legs and a face.",
+"ru": "человекоподобный"
 },
 {
-"w": "cue",
+"w": "companion",
 "p": "noun",
-"d": "a signal that tells someone what is happening or what to do",
-"e": "Actors watch each other for visual cues.",
-"ru": "сигнал, подсказка"
+"d": "a person or animal you spend a lot of time with",
+"e": "Her dog has been her companion for ten years.",
+"ru": "компаньон, спутник"
 },
 {
-"w": "manifest",
-"p": "verb",
-"d": "to show itself clearly",
-"e": "Stress can manifest itself as a headache.",
-"ru": "проявляться"
-},
-{
-"w": "physiological",
+"w": "sassy",
 "p": "adjective",
-"d": "connected with the way the body functions",
-"e": "Fear produces physiological changes such as a faster heartbeat.",
-"ru": "физиологический"
+"d": "confident, lively and a little bit rude in a funny way",
+"e": "The robot gave a sassy reply and everyone laughed.",
+"ru": "дерзкий, бойкий"
 },
 {
-"w": "nuance",
+"w": "taken aback",
+"p": "phrase",
+"d": "very surprised or shocked",
+"e": "I was taken aback when the robot said my name.",
+"ru": "застигнутый врасплох, ошеломлённый"
+},
+{
+"w": "have a mind of its own",
+"p": "idiom",
+"d": "to seem to behave as it wants, not as you want",
+"e": "My old printer has a mind of its own.",
+"ru": "иметь свой характер"
+},
+{
+"w": "a splash of colour",
+"p": "phrase",
+"d": "a small bright area that makes something look more cheerful",
+"e": "The flowers add a splash of colour to the room.",
+"ru": "яркий акцент"
+},
+{
+"w": "expressive",
+"p": "adjective",
+"d": "clearly showing feelings",
+"e": "The robot has large, expressive eyes.",
+"ru": "выразительный"
+},
+{
+"w": "care home",
 "p": "noun",
-"d": "a very small difference in meaning or feeling",
-"e": "A good translator catches every nuance of the original.",
-"ru": "нюанс, оттенок"
-},
-{
-"w": "intrusion",
-"p": "noun",
-"d": "the act of entering a private place or situation where you are not wanted",
-"e": "She saw the cameras as an intrusion into her private life.",
-"ru": "вторжение"
-},
-{
-"w": "exploit",
-"p": "verb",
-"d": "to use someone or something unfairly for your own advantage",
-"e": "Some adverts exploit our fear of missing out.",
-"ru": "использовать (в своих целях), эксплуатировать"
-}
-]
-},
-{
-"id": "7.2w",
-"type": "video",
-"title": "7.2 Video: Can machines read your emotions?",
-"yt": "QFk3e5PcK7s",
-"intro": "A TED-Ed video. Watch it once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
-"ex": [
-{
-"t": "mc",
-"q": "Which sentence is the best summary of the video?",
-"o": [
-"Machines will never be able to recognise human emotions, because feelings cannot be measured.",
-"Machines are learning to recognise our emotions from data, which could help us greatly or be used to manipulate and watch us.",
-"Emotion recognition is already perfect and is used mainly to treat illness."
-],
-"a": 1
-},
-{
-"t": "tf",
-"q": "Numbers are the only language that machines understand.",
-"a": true,
-"why": "Fact: emotions must be turned into numbers"
-},
-{
-"t": "tf",
-"q": "A smile signals joy only in certain cultures.",
-"a": false,
-"why": "Myth, says the video: some emotions are universal"
-},
-{
-"t": "tf",
-"q": "Machines can detect emotion only from the face.",
-"a": false,
-"why": "Myth: also voice, heart rate and even writing"
-},
-{
-"t": "tf",
-"q": "Machines already recognise irony reliably.",
-"a": false,
-"why": "Myth: they have a long way to go"
-},
-{
-"t": "mc",
-"q": "If machines can read our emotional states, they may assist us or …",
-"o": [
-"vocal tone",
-"manipulate us",
-"irony"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "The psychologist named anger, disgust, fear, joy, sadness and …",
-"o": [
-"what we are going to do with it",
-"better it identifies new images",
-"surprise"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "Neural networks consist of artificial …",
-"o": [
-"nodes",
-"manipulate us",
-"irony"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "To train the network, photos are first …",
-"o": [
-"better it identifies new images",
-"manipulate us",
-"marked happy or sad (pre-classified)"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "The more training data it is given, the …",
-"o": [
-"better it identifies new images",
-"manipulate us",
-"marked happy or sad (pre-classified)"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Besides the face, emotions show in body language and …",
-"o": [
-"vocal tone",
-"surprise",
-"nodes"
-],
-"a": 0
-}
-]
-},
-{
-"id": "7.2g",
-"type": "grammar",
-"title": "7.2 Grammar: Alternatives to if",
-"rule": "<p><b>Setting conditions without “if”</b></p><ul><li><b>provided / providing (that)</b> …</li><li><b>as long as / so long as</b> …</li><li><b>on condition that</b> …  (formal)</li><li><b>unless</b> …  (= if … not)</li><li><b>supposing / suppose</b> …  (imagine)</li><li>…; <b>otherwise,</b> …  (= if not)</li></ul>",
-"ex": [
-{
-"t": "order",
-"h": "Rewrite with PROVIDED: I will use the app only if my data stays on my phone.",
-"a": "I will use the app provided my data stays on my phone."
-},
-{
-"t": "order",
-"h": "Rewrite with AS LONG AS: You can film the lesson if nobody objects.",
-"a": "You can film the lesson as long as nobody objects."
-},
-{
-"t": "order",
-"h": "Rewrite with UNLESS: Companies should not scan faces if people have not agreed.",
-"a": "Companies should not scan faces unless people have agreed."
-},
-{
-"t": "order",
-"h": "Rewrite with SUPPOSING: Imagine a robot could tell you were lying. Would you want one?",
-"a": "Supposing a robot could tell you were lying, would you want one?"
-},
-{
-"t": "order",
-"h": "Rewrite with ON CONDITION: The school may use the software only if parents give permission.",
-"a": "The school may use the software on condition that parents give permission."
-},
-{
-"t": "order",
-"h": "Rewrite with OTHERWISE: We need clear rules. If we do not have them, the technology will be misused.",
-"a": "We need clear rules; otherwise, the technology will be misused."
-}
-]
-},
-{
-"id": "7.2r",
-"type": "article",
-"title": "7.2 Reading: Scientists create online games to show risks of AI emotion recognition",
-"url": "https://www.theguardian.com/technology/2021/apr/04/online-games-ai-emotion-recognition-emojify",
-"intro": "The Guardian · 4 April 2021 · about 800 words. Read the whole article.",
-"ex": [
-{
-"t": "mc",
-"q": "The researchers built a website where people can test the technology on themselves.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "The website keeps users’ images on a central server.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Emotion recognition has been used in hiring and in airport security.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "The project leader says the technology can bring no benefits at all.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "In one game, users pull faces to see whether the system can be fooled.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "According to the project leader, the system reads facial movement, not inner feeling.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "All researchers in the field deny that the technology has limits.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "More than a million people have played the games.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 2
-},
-{
-"t": "match",
-"p": [
-[
-"frowned upon",
-"disapproved of"
-],
-[
-"myriad",
-"very many"
-],
-[
-"scrutiny",
-"close and careful examination"
-],
-[
-"halted",
-"stopped"
-]
-]
+"d": "a place where older people live and are looked after",
+"e": "My grandmother moved into a care home last year.",
+"ru": "дом престарелых"
 }
 ]
 },
@@ -8338,11 +5233,36 @@ IFX.course({
 "type": "podcast",
 "title": "7.2 Podcast: Would you like a robot companion?",
 "page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-250918",
-"intro": "BBC Learning English · 6 Minute English · 18 September 2025 · 6 min. Listen once for the quiz answer, then again for the questions.",
+"series": "6 Minute English",
+"intro": "BBC Learning English · 6 Minute English · 18 Sep 2025 · 6 min. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
+"t": "tf",
+"q": "Abi is designed to look like an adult.",
+"a": false,
+"why": "False: like a child of six or seven"
+},
+{
+"t": "tf",
+"q": "Abi can blow bubbles.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "Abi is used in schools in Sydney.",
+"a": false,
+"why": "False: in care homes in Melbourne"
+},
+{
+"t": "tf",
+"q": "Grace Brown spoke about Abi to the BBC World Service.",
+"a": true,
+"why": "True"
+},
+{
 "t": "mc",
-"q": "The programme’s question: In a well-known animated film, a friendly robot collects rubbish on an empty Earth in the year 2805. What is the robot called?",
+"q": "In a Pixar film, which robot is left collecting rubbish on an empty Earth in the year 2805?",
 "o": [
 "Roz",
 "Wall-E",
@@ -8352,56 +5272,129 @@ IFX.course({
 },
 {
 "t": "mc",
-"q": "Why did the engineer build her robot?",
+"q": "What experience led Grace Brown to build Abi?",
 "o": [
-"About 110 cm, the size of a young child, so that it seems friendly.",
-"She had no human contact for five months in the pandemic and wanted to help lonely people.",
-"Joy and a sense of community."
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Who are her company’s robots designed for?",
-"o": [
-"Elderly residents of care homes who have few visitors.",
-"Its bold, cheeky personality.",
-"She had no human contact for five months in the pandemic and wanted to help lonely people."
+"five months without human contact during the pandemic",
+"working in a care home",
+"watching a robot film"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What surprises people when they first meet the robot?",
+"q": "What was Abi built to do?",
 "o": [
-"Its bold, cheeky personality.",
-"She had no human contact for five months in the pandemic and wanted to help lonely people.",
-"Elderly residents of care homes who have few visitors."
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "How tall is the robot, and why?",
-"o": [
-"She had no human contact for five months in the pandemic and wanted to help lonely people.",
-"Elderly residents of care homes who have few visitors.",
-"About 110 cm, the size of a young child, so that it seems friendly."
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "What do the residents say the robot brings them?",
-"o": [
-"Its bold, cheeky personality.",
-"Joy and a sense of community.",
-"Elderly residents of care homes who have few visitors."
+"clean homes",
+"comfort lonely people",
+"teach children to read"
 ],
 "a": 1
+},
+{
+"t": "mc",
+"q": "How tall is Abi?",
+"o": [
+"about 50 cm",
+"about 110 cm",
+"about 170 cm"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What age of child is Abi modelled on?",
+"o": [
+"two or three",
+"six or seven",
+"eleven or twelve"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How is Abi’s personality described?",
+"o": [
+"shy and quiet",
+"bold, curious and cheeky",
+"serious and polite"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What do care-home residents say Abi brings them?",
+"o": [
+"joy and a sense of community",
+"medical help",
+"news from the outside world"
+],
+"a": 0
 }
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/250918_6_minute_english_would_you_like_a_robot_companion_download.mp3"
+]
+},
+{
+"id": "7.2g",
+"type": "grammar",
+"title": "7.2 Grammar: Alternatives to if",
+"rule": "<p><b>provided (that) · as long as · on condition that:</b> Robots can help, provided that they don’t replace visits., I’ll try it as long as it’s easy to use. — <i>= only if</i></p><p><b>unless · otherwise:</b> Residents feel lonely unless someone visits., Visit your grandmother; otherwise she’ll be alone all week. — <i>unless = if not · otherwise = if not, then…</i></p><p><b>supposing · imagine · what if:</b> Supposing your robot broke, how would you feel?, What if robots replaced carers? — <i>imagined situations, often questions</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "The care home will buy a robot ___ that families agree.",
+"a": [
+"provided"
+]
+},
+{
+"t": "gap",
+"q": "You can borrow it as ___ as you bring it back on Friday.",
+"a": [
+"long"
+]
+},
+{
+"t": "gap",
+"q": "Many residents feel lonely ___ someone visits them.",
+"a": [
+"unless"
+]
+},
+{
+"t": "gap",
+"q": "Charge the robot every night; ___ it won’t work in the morning.",
+"a": [
+"otherwise"
+]
+},
+{
+"t": "gap",
+"q": "___ a robot could talk like a person, would you tell it secrets?",
+"a": [
+"Supposing"
+]
+},
+{
+"t": "gap",
+"q": "Staff can use the robot on ___ that a carer is in the room.",
+"a": [
+"condition"
+]
+},
+{
+"t": "gap",
+"q": "___ if the robot stopped working during a visit?",
+"a": [
+"What"
+]
+},
+{
+"t": "gap",
+"q": "I’d try a robot companion, but ___ if it was cheap.",
+"a": [
+"only"
+]
+}
+]
 },
 {
 "id": "7.3v",
@@ -8409,60 +5402,60 @@ IFX.course({
 "title": "7.3 Key words",
 "words": [
 {
+"w": "dilemma",
+"p": "noun",
+"d": "a situation in which you must choose between two difficult options",
+"e": "Choosing between the two jobs was a real dilemma.",
+"ru": "дилемма"
+},
+{
 "w": "swerve",
 "p": "verb",
 "d": "to change direction suddenly, especially to avoid hitting something",
-"e": "The cyclist swerved to avoid the open car door.",
+"e": "The driver swerved to avoid a dog.",
 "ru": "резко свернуть"
 },
 {
-"w": "premeditated",
+"w": "deliberate",
 "p": "adjective",
-"d": "planned in advance",
-"e": "The court decided the attack was premeditated.",
-"ru": "преднамеренный"
+"d": "done on purpose, after thinking",
+"e": "It was a deliberate decision, not an accident.",
+"ru": "преднамеренный, обдуманный"
+},
+{
+"w": "minimise",
+"p": "verb",
+"d": "to make something as small as possible",
+"e": "Good design can minimise the risk of injury.",
+"ru": "свести к минимуму"
+},
+{
+"w": "fatality",
+"p": "noun",
+"d": "a death caused by an accident or violence",
+"e": "Road fatalities fell last year.",
+"ru": "смертельный случай"
 },
 {
 "w": "congestion",
 "p": "noun",
-"d": "the state of being too full of traffic",
-"e": "A new bridge should ease congestion in the centre.",
-"ru": "пробки, перегруженность"
-},
-{
-"w": "murky",
-"p": "adjective",
-"d": "not clear; morally doubtful",
-"e": "The company’s finances are rather murky.",
-"ru": "мутный, сомнительный"
+"d": "a situation in which there is too much traffic",
+"e": "Congestion in the city centre is worst at 8 a.m.",
+"ru": "пробки, затор"
 },
 {
 "w": "penalise",
 "p": "verb",
-"d": "to punish someone or put them at a disadvantage",
-"e": "The new rule would penalise students who work part-time.",
+"d": "to treat someone unfairly or punish them",
+"e": "The new rule penalises people who live far from work.",
 "ru": "наказывать, ставить в невыгодное положение"
 },
 {
-"w": "malice",
+"w": "thought experiment",
 "p": "noun",
-"d": "a wish to harm other people",
-"e": "He made the mistake through carelessness, not malice.",
-"ru": "злой умысел"
-},
-{
-"w": "prioritise",
-"p": "verb",
-"d": "to treat one thing as more important than others",
-"e": "With so little time, we must prioritise the urgent tasks.",
-"ru": "расставлять приоритеты"
-},
-{
-"w": "dilemma",
-"p": "noun",
-"d": "a situation in which a difficult choice has to be made",
-"e": "She faced a dilemma: tell the truth or protect her friend.",
-"ru": "дилемма"
+"d": "an imagined situation used to test an idea",
+"e": "Philosophers use thought experiments to test our intuitions.",
+"ru": "мысленный эксперимент"
 }
 ]
 },
@@ -8471,101 +5464,91 @@ IFX.course({
 "type": "video",
 "title": "7.3 Video: The ethical dilemma of self-driving cars",
 "yt": "ixIoDYVfKA0",
-"intro": "A TED-Ed video. Watch it once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"intro": "TED-Ed · Patrick Lin · YouTube · 4 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
-"t": "mc",
-"q": "Which sentence is the best summary of the video?",
-"o": [
-"Self-driving cars are too dangerous and should not be allowed on public roads.",
-"Self-driving cars should make roads safer, but someone must decide in advance how they behave in a crash, and those choices are ethically difficult.",
-"Programmers have already agreed on a fair rule for every possible accident."
-],
-"a": 1
-},
-{
 "t": "tf",
-"q": "Self-driving cars are expected to reduce road accidents.",
+"q": "Self-driving cars are expected to reduce the number of accidents.",
 "a": true,
 "why": "Fact: by removing human error"
 },
 {
 "t": "tf",
-"q": "A driver’s panicked move and a programmed move are judged alike.",
+"q": "A human’s reaction in a crash is the same as a car’s programmed decision.",
 "a": false,
-"why": "Myth: one is a reaction, the other a decision"
+"why": "Myth: one is a reaction, the other a deliberate decision"
 },
 {
 "t": "tf",
-"q": "“Minimise harm” is a simple rule that settles every case.",
-"a": false,
-"why": "Myth: it soon leads to murky choices"
+"q": "Self-driving cars could also reduce traffic and emissions.",
+"a": true,
+"why": "Fact"
 },
 {
 "t": "tf",
-"q": "Thought experiments are pointless, since real life is different.",
+"q": "The video gives a clear answer to the dilemma.",
 "a": false,
-"why": "Myth: they test our intuitions"
+"why": "Myth: it raises questions to test our intuitions"
 },
 {
 "t": "mc",
-"q": "The car is boxed in when a heavy object falls off …",
+"q": "Which sentence best summarises the video?",
 "o": [
-"harmful emissions",
-"a motorcycle",
-"the truck in front"
+"Self-driving cars are too dangerous to use.",
+"Programming cars to deal with crashes forces us to make difficult ethical choices in advance.",
+"Human drivers always make better decisions."
 ],
-"a": 2
+"a": 1
 },
 {
 "t": "mc",
-"q": "It can go straight, swerve left into an SUV or swerve right into …",
+"q": "What falls off the lorry in front of the car?",
 "o": [
-"a motorcycle",
-"a deliberate decision",
-"governments"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "A human driver’s move would be seen as a reaction, not …",
-"o": [
-"a deliberate decision",
-"human error",
-"targeting algorithm"
+"a heavy object",
+"a bicycle",
+"a passenger"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Self-driving cars should cut accidents by removing …",
+"q": "What is on the car’s left and right?",
 "o": [
-"human error",
-"governments",
-"harmful emissions"
+"two lorries",
+"an SUV and a motorcyclist",
+"a wall and a bus"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Why is a crash by a self-driving car different from one by a human?",
+"o": [
+"The car is slower.",
+"The car’s choice is a decision made in advance by programmers.",
+"The car never crashes."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Why might hitting the motorcyclist with a helmet seem unfair?",
+"o": [
+"It penalises the rider for being responsible.",
+"Helmets are expensive.",
+"Motorcycles are faster."
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Other benefits include less road congestion and fewer …",
+"q": "What is the purpose of thought experiments like this one?",
 "o": [
-"harmful emissions",
-"a deliberate decision",
-"targeting algorithm"
+"to test our moral intuitions",
+"to design new cars",
+"to train drivers"
 ],
 "a": 0
-},
-{
-"t": "mc",
-"q": "Hitting the rider with the helmet would penalise …",
-"o": [
-"a motorcycle",
-"harmful emissions",
-"the responsible motorist"
-],
-"a": 2
 }
 ]
 },
@@ -8573,219 +5556,71 @@ IFX.course({
 "id": "7.3g",
 "type": "grammar",
 "title": "7.3 Grammar: Advanced passives",
-"rule": "<p><b>When the action matters more than who does it</b></p><ul><li><b>be made to</b> + verb  (be forced to)</li><li><b>be allowed / expected / supposed to</b> + verb</li><li><b>be held responsible for</b> + noun or -ing</li><li><b>have / get</b> something + past participle</li><li>modal + <b>be</b> + past participle</li><li><b>being</b> + past participle  (after a verb or preposition)</li></ul>",
+"rule": "<p><b>it + passive + that:</b> It is thought that driverless cars will save lives., It has been argued that the rule is unfair. — <i>it is said / believed / expected that…</i></p><p><b>subject + passive + to-infinitive:</b> Human error is believed to cause most accidents., The car is said to have braked too late. — <i>to do (now) · to have done (past)</i></p><p><b>need + -ing · have / get something done:</b> The software needs updating., We had the brakes checked. — <i>passive meaning without be</i></p>",
 "ex": [
 {
-"t": "order",
-"h": "Rewrite with MADE: The law should force companies to publish their crash rules.",
-"a": "Companies should be made to publish their crash rules."
-},
-{
-"t": "order",
-"h": "Rewrite with HELD: Who will people blame when a driverless car crashes?",
-"a": "Who will be held responsible when a driverless car crashes?"
-},
-{
-"t": "order",
-"h": "Rewrite with IS: Programmers decide the outcome months in advance.",
-"a": "The outcome is decided months in advance."
-},
-{
-"t": "order",
-"h": "Rewrite with HAVE: A garage updates my car’s software every year.",
-"a": "I have my car’s software updated every year."
-},
-{
-"t": "order",
-"h": "Rewrite with MAY BE: Nobody may sell a car before someone has tested it.",
-"a": "No car may be sold before it has been tested."
-},
-{
-"t": "order",
-"h": "Rewrite with BEING: Passengers do not like it when a machine drives them.",
-"a": "Passengers do not like being driven by a machine."
-}
+"t": "gap",
+"q": "It is ___ that self-driving cars could reduce congestion. (expect)",
+"a": [
+"expected"
 ]
 },
 {
-"id": "7.3r",
-"type": "article",
-"title": "7.3 Reading: Who should AI kill in a driverless car crash? It depends who you ask",
-"url": "https://www.theguardian.com/technology/2018/oct/24/who-should-ai-kill-in-a-driverless-car-crash-it-depends-who-you-ask",
-"intro": "The Guardian · 24 October 2018 · about 640 words. Read the whole article.",
-"ex": [
-{
-"t": "mc",
-"q": "The dilemmas were presented almost forty million times.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "The volunteers were selected to represent each country’s population.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "The preference for saving the young was equally strong in every region.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "People were more likely to save a dog than a criminal.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "A preference for sparing pedestrians rather than passengers was found in all regions.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Most volunteers were men in their twenties or thirties who had been to university.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "The researchers believe car makers can safely ignore the public’s moral views.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "The engineer quoted has worked on driverless cars for over ten years.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 2
-},
-{
-"t": "match",
-"p": [
-[
-"unavoidable",
-"impossible to prevent"
-],
-[
-"dubbed",
-"given a name or nickname"
-],
-[
-"spare",
-"to save from harm"
-],
-[
-"caveats",
-"warnings to keep in mind"
+"t": "gap",
+"q": "Human error is believed ___ cause most road accidents.",
+"a": [
+"to"
 ]
+},
+{
+"t": "gap",
+"q": "The driver is said to ___ swerved at the last moment.",
+"a": [
+"have"
+]
+},
+{
+"t": "gap",
+"q": "The car’s software needs ___ before the next test. (update)",
+"a": [
+"updating"
+]
+},
+{
+"t": "gap",
+"q": "We ___ our tyres changed before the long journey.",
+"a": [
+"had"
+]
+},
+{
+"t": "gap",
+"q": "It ___ been argued that the rule penalises careful riders.",
+"a": [
+"has"
+]
+},
+{
+"t": "gap",
+"q": "The decision is thought to have ___ made months earlier. (be)",
+"a": [
+"been"
+]
+},
+{
+"t": "gap",
+"q": "Where can I get my car ___? (repair)",
+"a": [
+"repaired"
 ]
 }
 ]
 },
 {
-"id": "7.3l",
-"type": "podcast",
-"title": "7.3 Podcast: Sharing the road with driverless cars",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260820",
-"intro": "BBC Learning English · 6 Minute English · 20 August 2026 · 6 min. Listen once for the quiz answer, then again for the questions.",
-"ex": [
-{
-"t": "mc",
-"q": "The programme’s question: Which was the first city to have fully driverless taxis on its streets?",
-"o": [
-"Philadelphia",
-"Phoenix",
-"San Francisco"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "What can you do with a human driver that you cannot do with a driverless car?",
-"o": [
-"It can mean “go ahead” in one and “thank you” in another.",
-"They have time only for a quick glance.",
-"Make eye contact and wave."
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "Which two kinds of signal did the research team test?",
-"o": [
-"Animations and fixed coloured light rings.",
-"They have time only for a quick glance.",
-"Make eye contact and wave."
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Why do animations not work for runners and cyclists?",
-"o": [
-"It can mean “go ahead” in one and “thank you” in another.",
-"They have time only for a quick glance.",
-"Make eye contact and wave."
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "How can the meaning of a hand wave differ between cultures?",
-"o": [
-"Animations and fixed coloured light rings.",
-"They have time only for a quick glance.",
-"It can mean “go ahead” in one and “thank you” in another."
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "Why is one Asian country said to suit driverless cars?",
-"o": [
-"Make eye contact and wave.",
-"Animations and fixed coloured light rings.",
-"Jaywalking is illegal and rare there."
-],
-"a": 2
-}
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/260820_6_minute_english_sharing_the_road_with_driverless_cars_download.mp3"
+"id": "s",
+"type": "speaking",
+"title": "Speaking: photos, discussion and opinions",
+"ex": []
 },
 {
 "id": "c",
@@ -8794,114 +5629,123 @@ IFX.course({
 "ex": [
 {
 "t": "mc",
-"q": "Which word means: “not clear; morally doubtful”?",
+"q": "Which word or phrase means: “a computer program that holds conversations with people in writing”?",
 "o": [
-"murky",
-"premeditated",
-"diagnose"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Which word means: “repeating a process again and again to improve the result”?",
-"o": [
-"surpass",
-"iterative",
-"transparent"
+"minimise",
+"chatbot",
+"humanoid"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "Which word means: “a signal that tells someone what is happening or what to do”?",
+"q": "Which word or phrase means: “to make small changes to something so that it works better”?",
 "o": [
-"cue",
-"murky",
-"exploit"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Which word means: “the act of entering a private place or situation where you are not wanted”?",
-"o": [
-"intrusion",
-"cue",
-"exploit"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Which word means: “action taken to change what is happening”?",
-"o": [
-"enigmatic",
-"premeditated",
-"intervention"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "He made the mistake through carelessness, not ___.",
-"o": [
-"diagnose",
-"malice",
-"intervention"
+"minimise",
+"fine-tune",
+"long-winded"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "It took three doctors to ___ the problem correctly.",
+"q": "Which word or phrase means: “an understanding of something”?",
 "o": [
-"surpassed",
-"diagnose",
-"enigmatic"
+"chatbot",
+"grasp",
+"penalise"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "No technology is ___ good or bad.",
+"q": "Which word or phrase means: “smooth and natural, without mistakes or pauses”?",
 "o": [
-"surpassed",
-"inherently",
-"transparent"
+"swerve",
+"fluent",
+"long-winded"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "Some birds can ___ the sound of a phone.",
+"q": "Which word or phrase means: “having a shape or features like a human”?",
 "o": [
-"cues",
+"fine-tune",
+"humanoid",
+"fluent"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “confident, lively and a little bit rude in a funny way”?",
+"o": [
+"minimise",
+"sassy",
+"care home"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to seem to behave as it wants, not as you want”?",
+"o": [
+"a splash of colour",
+"have a mind of its own",
+"swerve"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “clearly showing feelings”?",
+"o": [
+"prompt",
+"expressive",
+"long-winded"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a situation in which you must choose between two difficult options”?",
+"o": [
 "dilemma",
+"long-winded",
 "mimic"
 ],
-"a": 2
+"a": 0
 },
 {
-"t": "match",
-"p": [
-[
-"congestion",
-"the state of being too full of traffic"
+"t": "mc",
+"q": "Which word or phrase means: “done on purpose, after thinking”?",
+"o": [
+"deliberate",
+"grasp",
+"fatality"
 ],
-[
-"unprecedented",
-"never having happened or existed before"
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a death caused by an accident or violence”?",
+"o": [
+"fatality",
+"long-winded",
+"fine-tune"
 ],
-[
-"surpass",
-"to do better than someone or something"
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to treat someone unfairly or punish them”?",
+"o": [
+"mimic",
+"a splash of colour",
+"penalise"
 ],
-[
-"tackle",
-"to make a determined effort to deal with a problem"
-]
-]
+"a": 2
 }
 ]
 }
@@ -8911,6 +5755,21 @@ IFX.course({
 "id": "u8",
 "title": "A changing planet",
 "topic": "Lessons 8.1–8.3",
+"talk": [
+"Photo talk · Imagine a photo of a man pushing a cycle rickshaw through a flooded city street. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of dry, cracked earth in a field where the crops have died. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · How can the town prepare for extreme weather? Talk about: higher flood walls by the river, more trees and green roofs, cool rooms for older people in heatwaves, a text-message warning system, tanks to store rainwater, stronger rules for building near rivers.",
+"Why do you think the white paint has been so successful?",
+"Should governments pay for homes to be made heat-resistant?",
+"Photo talk · Imagine a photo of flat rooftops of a crowded city at sunset. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of an older woman sitting in the shade of a large umbrella. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · How can the neighbourhood stay cool? Talk about: white paint for every roof, trees along every street, air-conditioned rooms in public buildings, free water points, shorter working hours on hot afternoons, a heat-warning text service.",
+"Discuss and decide · How can the lake be protected? Talk about: a daily limit for fishing, a fee for every visitor, no boats with engines, a ban on farm chemicals near the water, volunteer clean-up days, one area closed every year so nature can recover.",
+"Photo talk · Imagine a photo of a lone figure fishing at the edge of a calm forest lake. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of cows grazing on a mountain pasture, with walkers on a path in the distance. Describe it for one minute: who, where, what is happening, how they feel.",
+"Can you think of a modern “commons” that is being overused?",
+"Are laws or personal choices more effective at protecting shared resources?"
+],
 "lessons": [
 {
 "id": "8.1v",
@@ -8918,378 +5777,213 @@ IFX.course({
 "title": "8.1 Key words",
 "words": [
 {
-"w": "rampant",
-"p": "adjective",
-"d": "spreading quickly in a way that cannot be controlled",
-"e": "After the dry summer, wildfires were rampant across the region.",
-"ru": "безудержный, повсеместный"
-},
-{
-"w": "precipitation",
-"p": "noun",
-"d": "rain, snow or hail that falls to the ground",
-"e": "The mountains receive most of their precipitation as snow.",
-"ru": "осадки"
-},
-{
-"w": "humidity",
-"p": "noun",
-"d": "the amount of water in the air",
-"e": "It is the humidity, not the heat, that makes the air feel heavy.",
-"ru": "влажность"
-},
-{
-"w": "chaotic",
-"p": "adjective",
-"d": "completely disordered and impossible to predict",
-"e": "The first day of the sale was chaotic.",
-"ru": "хаотичный"
-},
-{
-"w": "turbulent",
-"p": "adjective",
-"d": "full of sudden changes and confusion",
-"e": "The plane shook as it flew through turbulent air.",
-"ru": "бурный, неспокойный"
-},
-{
-"w": "constraint",
-"p": "noun",
-"d": "something that limits what can happen",
-"e": "Time and money are the main constraints on the project.",
-"ru": "ограничение"
-},
-{
-"w": "accelerate",
+"w": "attribute",
 "p": "verb",
-"d": "to make something happen faster",
-"e": "Warm weather will accelerate the melting of the ice.",
-"ru": "ускорять"
+"d": "to say that something is caused by a particular thing",
+"e": "Scientists attributed the heatwave to global heating.",
+"ru": "приписывать, объяснять (причиной)"
 },
 {
-"w": "likelihood",
+"w": "intensify",
+"p": "verb",
+"d": "to become stronger or more extreme",
+"e": "The storm intensified as it reached the coast.",
+"ru": "усиливаться"
+},
+{
+"w": "inconclusive",
+"p": "adjective",
+"d": "not giving a clear result or answer",
+"e": "The first tests were inconclusive.",
+"ru": "неубедительный, неокончательный"
+},
+{
+"w": "drought",
 "p": "noun",
-"d": "the chance that something will happen",
-"e": "Regular exercise reduces the likelihood of heart disease.",
-"ru": "вероятность"
+"d": "a long period with little or no rain",
+"e": "The drought destroyed half of the harvest.",
+"ru": "засуха"
+},
+{
+"w": "resilient",
+"p": "adjective",
+"d": "able to recover quickly from damage or difficulty",
+"e": "Stronger houses are more resilient to floods.",
+"ru": "устойчивый, жизнестойкий"
+},
+{
+"w": "comprehensive",
+"p": "adjective",
+"d": "including everything or almost everything",
+"e": "It is the most comprehensive database of its kind.",
+"ru": "всеобъемлющий, полный"
+},
+{
+"w": "terrain",
+"p": "noun",
+"d": "the shape and type of land in an area",
+"e": "The flat terrain made the flood spread quickly.",
+"ru": "местность, рельеф"
+},
+{
+"w": "preindustrial",
+"p": "adjective",
+"d": "from the time before industry and factories developed",
+"e": "Today’s climate is compared with preindustrial conditions.",
+"ru": "доиндустриальный"
 }
 ]
 },
 {
-"id": "8.1w",
-"type": "video",
-"title": "8.1 Video: Is the weather actually becoming more extreme?",
-"yt": "NCPTbfQyMt8",
-"intro": "A TED-Ed video. Watch it once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"id": "8.1r",
+"type": "reading",
+"title": "8.1 Reading: Blame it on the climate?",
+"text": "For years, scientists refused to blame any single storm or heatwave on climate change. Weather, they said, is too chaotic. Today a branch of science called attribution has changed that. Its methods are now well established, and they allow researchers to say how much global heating has changed a particular event.\n\nThere are several ways to do this. Where good records exist, scientists compare weather in today’s warmer world with weather in cooler periods in the past. They also use computer models: one version of the climate as it is now and another without the extra heating, as it was in preindustrial times. If an event appears far more often in the first, it can be attributed, at least in part, to human activity.\n\nThe clearest results concern heat. At least 24 recent heatwaves, in Europe, North America, Africa and East Asia, would have been almost impossible without global heating. Of more than 200 heatwave studies, 95% found that the heat had become more likely or more severe, and not one found the opposite. Of 106 droughts studied, almost 70% were made more likely.\n\nRain and floods are more complicated. Over 60% of 177 studies found that global heating had made them worse, but 11% found the events less likely, and the rest were inconclusive. Floods depend not only on rainfall but also on flood defences and the local terrain. Snowstorms and freezes, meanwhile, have mostly become milder or less likely.\n\nThe human cost is also being measured. One study estimated that around 100,000 summer deaths a year are caused by climate-related heat, and poorer countries, whose homes are less resilient, suffer most. Of 744 studies in a comprehensive database built by the website Carbon Brief, about three-quarters found a significant effect. Only a small share of extreme events has been studied so far, but the message is already clear: the climate crisis is not a future threat. It is here.\n\nWritten by IF Academy from The Guardian article “How do we know that the climate crisis is to blame for extreme weather?” (18 November 2024).",
 "ex": [
 {
-"t": "mc",
-"q": "Which sentence is the best summary of the video?",
-"o": [
-"Extreme weather is simply bad luck, because weather is chaotic and cannot be explained.",
-"Weather is chaotic and climate is predictable, and small shifts in climate make extreme weather more likely.",
-"Climate cannot be predicted, because we cannot even forecast the weather for next month."
-],
-"a": 1
-},
-{
 "t": "tf",
-"q": "Weather and climate are two words for the same thing.",
-"a": false,
-"why": "Myth: one is now and here, the other an average"
-},
-{
-"t": "tf",
-"q": "A forecast for the coming week is right about 80% of the time.",
+"q": "Some recent heatwaves would have been almost impossible without global heating.",
 "a": true,
-"why": "Fact: roughly 80% accuracy"
+"why": "Fact: at least 24 of them"
 },
 {
 "t": "tf",
-"q": "With enough data, weather could be forecast months ahead.",
+"q": "Global heating makes every kind of extreme weather more likely.",
 "a": false,
-"why": "Myth: not reliably beyond two weeks"
+"why": "Myth: most snowstorms and freezes became milder or less likely"
 },
 {
 "t": "tf",
-"q": "A rise of one degree is too small to matter.",
+"q": "Floods are easier to study than heatwaves.",
 "a": false,
-"why": "Myth: it adds a vast amount of energy"
+"why": "Myth: defences and terrain make floods harder"
+},
+{
+"t": "tf",
+"q": "Scientists have studied only a small share of extreme events.",
+"a": true,
+"why": "Fact"
 },
 {
 "t": "mc",
-"q": "The number of extreme weather events has been rising for the last …",
+"q": "Why did scientists once refuse to link single events to climate change?",
 "o": [
-"40 years",
-"time and place",
-"boundary conditions"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Weather means the state of the atmosphere at a particular …",
-"o": [
-"40 years",
-"time and place",
-"likelihood of extreme weather"
+"They had no computers.",
+"Weather seemed too chaotic.",
+"Nobody was interested.",
+"Records did not exist."
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "Climate describes average conditions over a period of …",
+"q": "What do the computer models compare?",
 "o": [
-"a month or more",
-"40 years",
-"two weeks"
+"today’s climate and a climate without the extra heating",
+"two different countries",
+"summer and winter",
+"old and new computers"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Twice a day, more than 800 stations around the world release …",
+"q": "What percentage of heatwave studies found the heat more likely or more severe?",
 "o": [
-"time and place",
-"1 degree Celsius",
-"balloons carrying instruments"
+"60%",
+"70%",
+"75%",
+"95%"
 ],
-"a": 2
+"a": 3
 },
 {
 "t": "mc",
-"q": "Weather cannot be reliably predicted beyond …",
+"q": "Why are floods harder to study?",
 "o": [
-"two weeks",
-"likelihood of extreme weather",
-"time and place"
+"They are very rare.",
+"They also depend on defences and terrain.",
+"Nobody records rainfall.",
+"They happen only in winter."
 ],
-"a": 0
+"a": 1
 },
 {
 "t": "mc",
-"q": "The limits within which the climate varies are called …",
+"q": "Who suffers most, according to paragraph E?",
 "o": [
-"boundary conditions",
-"a month or more",
-"40 years"
+"scientists",
+"people in poorer countries",
+"people in cold countries",
+"farmers in Europe"
 ],
-"a": 0
+"a": 1
 }
 ]
 },
 {
 "id": "8.1g",
 "type": "grammar",
-"title": "8.1 Grammar: What would have happened?",
-"rule": "<p><b>Imagining a different past or present</b></p><ul><li><b>If</b> + past perfect, <b>would have</b> + past participle  (past cause, past result)</li><li><b>If</b> + past perfect, <b>would</b> + verb  (past cause, present result)</li><li><b>If</b> + past simple, <b>would have</b> + past participle  (general fact, past result)</li><li><b>Without / But for</b> + noun, … would (have) …</li><li><b>If it weren’t / hadn’t been for</b> + noun, …</li><li><b>might / could</b> instead of would  (less certain)</li></ul>",
+"title": "8.1 Grammar: Mixed conditionals",
+"rule": "<p><b>past cause → present result:</b> If the planet hadn’t warmed, these heatwaves wouldn’t be so common now., If we had built better defences, the town wouldn’t be under water today. — <i>if + past perfect, would + verb</i></p><p><b>present fact → past result:</b> If weather weren’t so chaotic, scientists would have answered the question years ago., If I lived by the river, I would have moved last year. — <i>if + past simple, would have + past participle</i></p><p><b>without / but for · might / could:</b> Without global heating, that heatwave might never have happened., But for the new walls, the flood could have been far worse. — <i>less certain: might / could</i></p>",
 "ex": [
 {
-"t": "order",
-"h": "Rewrite with IF: The climate warmed, so the heatwave was very severe.",
-"a": "If the climate had not warmed, the heatwave would not have been so severe."
-},
-{
-"t": "order",
-"h": "Rewrite with IF: Weather is chaotic, so nobody predicted the storm a month ago.",
-"a": "If weather were not chaotic, somebody would have predicted the storm a month ago."
-},
-{
-"t": "order",
-"h": "Rewrite with BUT FOR: The forecast warned us, so we were not caught in the flood.",
-"a": "But for the forecast, we would have been caught in the flood."
-},
-{
-"t": "order",
-"h": "Rewrite with WITHOUT: The balloons collect data, so forecasts are accurate.",
-"a": "Without the balloons, forecasts would not be accurate."
-},
-{
-"t": "order",
-"h": "Rewrite with HADN’T BEEN FOR: Scientists kept records, so we know that the climate is changing.",
-"a": "If it hadn’t been for scientists’ records, we would not know that the climate is changing."
-}
+"t": "gap",
+"q": "If the planet hadn’t warmed, these heatwaves ___ not be so common today.",
+"a": [
+"would"
 ]
 },
 {
-"id": "8.1r",
-"type": "article",
-"title": "8.1 Reading: How do we know that the climate crisis is to blame for extreme weather?",
-"url": "https://www.theguardian.com/environment/2024/nov/18/how-do-we-know-that-the-climate-crisis-is-to-blame-for-extreme-weather",
-"intro": "The Guardian · 18 November 2024 · the first 480 of about 1,000 words. Read as far as the end of the answer about floods and droughts.",
-"ex": [
-{
-"t": "mc",
-"q": "The methods used to link extreme weather to the climate are now well established.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Scientists rely on a single method to study each event.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Some recent heatwaves could not have happened without global heating.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "At least 24 such heatwaves have been identified.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "About half of the studies in the database found a significant effect.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Not one of the heatwaves studied was made less likely by global heating.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Floods are simpler to analyse than rainfall.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "The database of studies is updated every month.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 2
-},
-{
-"t": "match",
-"p": [
-[
-"untangle",
-"to separate the parts of a complicated problem"
-],
-[
-"well established",
-"accepted and trusted after long use"
-],
-[
-"precedent",
-"an earlier example of the same thing"
-],
-[
-"supercharged",
-"made far more powerful"
+"t": "gap",
+"q": "If weather ___ simple, we would have predicted the storm weeks ago.",
+"a": [
+"were"
 ]
+},
+{
+"t": "gap",
+"q": "If they had built stronger walls, the town ___ be under water now.",
+"a": [
+"wouldn’t"
+]
+},
+{
+"t": "gap",
+"q": "If I ___ in a drier region, I would have bought a water tank long ago.",
+"a": [
+"lived"
+]
+},
+{
+"t": "gap",
+"q": "___ global heating, that drought might never have happened.",
+"a": [
+"Without"
+]
+},
+{
+"t": "gap",
+"q": "If we had ___ action earlier, the problem would be smaller now.",
+"a": [
+"taken"
+]
+},
+{
+"t": "gap",
+"q": "But ___ the warning, many more people could have died.",
+"a": [
+"for"
+]
+},
+{
+"t": "gap",
+"q": "If scientists ___ kept records, we wouldn’t know how the climate has changed.",
+"a": [
+"hadn’t"
 ]
 }
 ]
-},
-{
-"id": "8.1l",
-"type": "podcast",
-"title": "8.1 Podcast: How do climate scientists make predictions?",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260806",
-"intro": "BBC Learning English · 6 Minute English · 6 August 2026 · 6 min. Listen once for the quiz answer, then again for the questions.",
-"ex": [
-{
-"t": "mc",
-"q": "The programme’s question: Which unit do scientists use to measure the Earth’s energy imbalance?",
-"o": [
-"Fahrenheit",
-"Watts per square metre",
-"Joules"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "How is a projection different from a prediction?",
-"o": [
-"A projection is conditional: if we do this, then that will happen.",
-"Humans created the problem, so the solution is in our hands too.",
-"A future with no climate change is not an option, so we need to know where we are heading."
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "What is the main factor in climate change?",
-"o": [
-"A future with no climate change is not an option, so we need to know where we are heading.",
-"A projection is conditional: if we do this, then that will happen.",
-"Human activity, especially greenhouse gas emissions."
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "What two opposite effects do clouds have?",
-"o": [
-"A future with no climate change is not an option, so we need to know where we are heading.",
-"They cool the planet by blocking sunlight and warm it by trapping heat.",
-"Human activity, especially greenhouse gas emissions."
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Why does the scientist say the models are necessary?",
-"o": [
-"Human activity, especially greenhouse gas emissions.",
-"A future with no climate change is not an option, so we need to know where we are heading.",
-"A projection is conditional: if we do this, then that will happen."
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "What is her hopeful final message?",
-"o": [
-"Humans created the problem, so the solution is in our hands too.",
-"They cool the planet by blocking sunlight and warm it by trapping heat.",
-"A future with no climate change is not an option, so we need to know where we are heading."
-],
-"a": 0
-}
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/260806_6_minute_english_how_do_climate_scientists_make_predictions_download.mp3"
 },
 {
 "id": "8.2v",
@@ -9297,311 +5991,60 @@ IFX.course({
 "title": "8.2 Key words",
 "words": [
 {
-"w": "sweltering",
-"p": "adjective",
-"d": "uncomfortably hot",
-"e": "We spent a sweltering afternoon in a bus with no windows open.",
-"ru": "изнуряюще жаркий"
-},
-{
-"w": "endure",
+"w": "sweat",
 "p": "verb",
-"d": "to suffer something difficult for a long time",
-"e": "The villagers had to endure three months without rain.",
-"ru": "выносить, терпеть"
+"d": "to produce salty water through your skin when you are hot",
+"e": "We were sweating after ten minutes in the sun.",
+"ru": "потеть"
 },
 {
-"w": "evaporate",
+"w": "ventilation",
+"p": "noun",
+"d": "the movement of fresh air through a room or building",
+"e": "The kitchen has no ventilation, so it gets very hot.",
+"ru": "вентиляция"
+},
+{
+"w": "power cut",
+"p": "noun",
+"d": "a time when the electricity supply stops",
+"e": "There was a power cut during the storm.",
+"ru": "отключение электричества"
+},
+{
+"w": "daily wage earner",
+"p": "noun",
+"d": "a worker who is paid for each day of work",
+"e": "A daily wage earner earns nothing on a day off.",
+"ru": "подёнщик, работник с дневной оплатой"
+},
+{
+"w": "slum",
+"p": "noun",
+"d": "a very poor, crowded area of a city with bad housing",
+"e": "The charity works in a slum on the edge of the city.",
+"ru": "трущобы"
+},
+{
+"w": "subsidise",
 "p": "verb",
-"d": "to change from a liquid into a gas",
-"e": "In dry air, water on the skin will evaporate quickly.",
-"ru": "испаряться"
+"d": "to pay part of the cost of something",
+"e": "The city subsidises bus tickets for students.",
+"ru": "субсидировать"
 },
 {
-"w": "threshold",
-"p": "noun",
-"d": "the level at which something starts to happen",
-"e": "Noise above this threshold can damage your hearing.",
-"ru": "порог"
-},
-{
-"w": "hazardous",
+"w": "heat-resistant",
 "p": "adjective",
-"d": "dangerous, especially to health or safety",
-"e": "Icy roads make driving hazardous.",
-"ru": "опасный"
+"d": "able to stay cool or undamaged in high temperatures",
+"e": "They want to make their homes heat-resistant.",
+"ru": "жаростойкий"
 },
 {
-"w": "ailment",
-"p": "noun",
-"d": "an illness",
-"e": "He visited the doctor about a minor ailment.",
-"ru": "недуг, болезнь"
-},
-{
-"w": "influx",
-"p": "noun",
-"d": "the arrival of a large number of people or things",
-"e": "The town is preparing for an influx of summer tourists.",
-"ru": "наплыв, приток"
-},
-{
-"w": "outage",
-"p": "noun",
-"d": "a period when the electricity supply fails",
-"e": "A power outage left the district dark for six hours.",
-"ru": "отключение (электричества)"
-}
-]
-},
-{
-"id": "8.2w",
-"type": "video",
-"title": "8.2 Video: How does extreme heat affect your body?",
-"yt": "fLu080UX25o",
-"intro": "A TED-Ed video. Watch it once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
-"ex": [
-{
-"t": "mc",
-"q": "Which sentence is the best summary of the video?",
-"o": [
-"Heatwaves are uncomfortable but harmless for healthy people in modern cities.",
-"Heatwaves are becoming more frequent, the body can only cool itself under the right conditions, and extreme heat disrupts a whole city.",
-"Air conditioning has solved the problem of heat for everyone."
-],
-"a": 1
-},
-{
-"t": "tf",
-"q": "Sweating cools the body in any kind of weather.",
-"a": false,
-"why": "Myth: not when humidity is high"
-},
-{
-"t": "tf",
-"q": "The same temperature can be normal in July and a heatwave in March.",
-"a": true,
-"why": "Fact: it depends on place and season"
-},
-{
-"t": "tf",
-"q": "Office workers are the first to feel a city heatwave.",
-"a": false,
-"why": "Myth: outdoor workers are"
-},
-{
-"t": "tf",
-"q": "In extreme heat, aircraft may have to carry less weight.",
-"a": true,
-"why": "Fact: so passengers lose their seats"
-},
-{
-"t": "mc",
-"q": "By 2050, the mid-latitudes could see extreme heat on …",
-"o": [
-"90 to 180 days a year",
-"40°C",
-"two or more days"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "To release heat, blood vessels near the skin …",
-"o": [
-"widen",
-"two or more days",
-"500,000"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "When humidity is high, evaporation …",
-"o": [
-"500,000",
-"90 to 180 days a year",
-"slows and finally stops"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "The limit of human survival is a wet-bulb temperature of about …",
-"o": [
-"35°C",
-"two or more days",
-"widen"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "A heatwave is unusually hot weather lasting …",
-"o": [
-"40°C",
-"two or more days",
-"slows and finally stops"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Heat stroke occurs when body temperature goes above …",
-"o": [
-"35°C",
-"40°C",
-"slows and finally stops"
-],
-"a": 1
-}
-]
-},
-{
-"id": "8.2g",
-"type": "grammar",
-"title": "8.2 Grammar: Compound adjectives",
-"rule": "<p><b>Packing a clause into one word</b></p><ul><li>number + singular noun: a <b>three-day</b> heatwave</li><li>noun + -ing: <b>life-threatening</b>, record-breaking</li><li>noun + past participle: <b>heat-related</b>, air-conditioned</li><li>noun + adjective: <b>city-wide</b>, heat-proof</li><li>adjective + noun: <b>low-income</b>, long-term</li><li>no hyphen after an -ly adverb: <b>badly affected</b></li></ul>",
-"ex": [
-{
-"t": "order",
-"h": "Rewrite with FIVE: A heatwave that lasted five days closed the schools.",
-"a": "A five-day heatwave closed the schools."
-},
-{
-"t": "order",
-"h": "Rewrite with THREATEN: Heat stroke is an illness that threatens life.",
-"a": "Heat stroke is a life-threatening illness."
-},
-{
-"t": "order",
-"h": "Rewrite with RELATE: Hospitals saw more illnesses related to heat.",
-"a": "Hospitals saw more heat-related illnesses."
-},
-{
-"t": "order",
-"h": "Rewrite with WIDE: The power cut affected the whole city.",
-"a": "It was a city-wide power cut."
-},
-{
-"t": "order",
-"h": "Rewrite with INCOME: Families with low incomes cannot afford air conditioning.",
-"a": "Low-income families cannot afford air conditioning."
-},
-{
-"t": "order",
-"h": "Rewrite with RECORD: It was a summer that broke records.",
-"a": "It was a record-breaking summer."
-}
-]
-},
-{
-"id": "8.2r",
-"type": "article",
-"title": "8.2 Reading: Better sleep, improved health, happier people: how ‘cool roofs’ could help millions avoid deadly heat",
-"url": "https://www.theguardian.com/global-development/2026/jun/01/health-cool-roofs-reflective-paint-africa-extreme-heat",
-"intro": "The Guardian · 1 June 2026 · the first 520 of about 1,090 words. Read as far as the researcher’s comment about painting millions of roofs.",
-"ex": [
-{
-"t": "mc",
-"q": "Before the roof was painted, the family’s house was painfully hot in summer.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Most of the heatwave days in the country in 2024 were linked to climate change.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Houses with painted roofs were about ten degrees cooler at the hottest time of day.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Temperature data came from 240 houses over three summers.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "The researchers see better sleep as pleasant but unimportant for health.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "In the township, thirty unpainted houses were used for comparison.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "The team found many existing heat projects in Africa to evaluate.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "The special paint is cheaper than ordinary roof paint.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 2
-},
-{
-"t": "match",
-"p": [
-[
-"unbearably",
-"in a way that is too unpleasant to accept"
-],
-[
-"scorching",
-"extremely hot"
-],
-[
-"anecdotal",
-"based on personal stories, not on research"
-],
-[
-"testimonials",
-"statements in which people describe their experience"
-]
-]
+"w": "bearable",
+"p": "adjective",
+"d": "difficult but possible to accept or deal with",
+"e": "A fan makes the heat more bearable.",
+"ru": "терпимый, сносный"
 }
 ]
 },
@@ -9610,11 +6053,36 @@ IFX.course({
 "type": "podcast",
 "title": "8.2 Podcast: Heatwaves: can we adapt?",
 "page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2023/ep-230824",
-"intro": "BBC Learning English · 6 Minute English · 24 August 2023 · 6 min. Listen once for the quiz answer, then again for the questions.",
+"series": "6 Minute English",
+"intro": "BBC Learning English · 6 Minute English · 24 Aug 2023 · 6 min. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
+"t": "tf",
+"q": "People in India have been finding ways to keep homes cool for over 5,000 years.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "The paint project started in Jodhpur.",
+"a": false,
+"why": "False: it started in Ahmedabad"
+},
+{
+"t": "tf",
+"q": "Before the paint, many families slept on their roofs at night.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "The paint is the least successful idea the trust has tried.",
+"a": false,
+"why": "False: it is the most successful"
+},
+{
 "t": "mc",
-"q": "The programme’s question: For centuries people in India have used “jaali” to keep their homes cool. What is it?",
+"q": "For thousands of years, people in India have used “jaali” to keep their homes cool. What is it?",
 "o": [
 "a tall house designed to reduce sunlight",
 "a honeycomb pattern used in windows",
@@ -9624,56 +6092,129 @@ IFX.course({
 },
 {
 "t": "mc",
-"q": "What temperature was recorded in a north Indian state in May 2022?",
+"q": "What temperature was recorded in Uttar Pradesh in May 2022?",
 "o": [
-"49.2 degrees Celsius.",
-"People paid by the day earn nothing when they are too ill to work.",
-"The trust subsidises it, so they pay only 15 to 20% of the price."
+"45 °C",
+"47.5 °C",
+"49.2 °C"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Who does the Mahila Housing Trust help?",
+"o": [
+"poor women who want to make their homes heat-resistant",
+"farmers in the desert",
+"builders on construction sites"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Why are the houses described so hot?",
+"q": "What makes the houses so hot?",
 "o": [
-"People paid by the day earn nothing when they are too ill to work.",
-"No windows or ventilation, tin roofs and frequent power cuts.",
-"The trust subsidises it, so they pay only 15 to 20% of the price."
+"They are made of glass.",
+"They have no windows or ventilation, and tin roofs.",
+"They are built underground."
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "Why does the heat threaten a family’s income?",
+"q": "Why does the heat threaten families’ income?",
 "o": [
-"Reflective white paint on the roof, which can cut room temperature by up to four degrees.",
-"People paid by the day earn nothing when they are too ill to work.",
-"49.2 degrees Celsius."
+"Daily wage earners are not paid when they are too ill to work.",
+"Air conditioning is free.",
+"Shops close in summer."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "How much can the white paint lower the temperature in a room?",
+"o": [
+"up to 2 °C",
+"up to 4 °C",
+"up to 10 °C"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What simple solution does the housing trust use?",
+"q": "How much of the price do families pay?",
 "o": [
-"Reflective white paint on the roof, which can cut room temperature by up to four degrees.",
-"The trust subsidises it, so they pay only 15 to 20% of the price.",
-"49.2 degrees Celsius."
+"nothing",
+"15 to 20%",
+"half"
 ],
-"a": 0
-},
-{
-"t": "mc",
-"q": "How can the poorest families afford it?",
-"o": [
-"The trust subsidises it, so they pay only 15 to 20% of the price.",
-"People paid by the day earn nothing when they are too ill to work.",
-"Reflective white paint on the roof, which can cut room temperature by up to four degrees."
-],
-"a": 0
+"a": 1
 }
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/230824_6_minute_heatwaves_can_we_adapt_downloads.mp3"
+]
+},
+{
+"id": "8.2g",
+"type": "grammar",
+"title": "8.2 Grammar: Compound adjectives",
+"rule": "<p><b>number + singular noun:</b> a heatwave that lasted five days → a five-day heatwave, a house with one bedroom → a one-bedroom house — <i>no plural: five-day, not five-days</i></p><p><b>noun + -ing · noun + past participle:</b> an illness that threatens life → a life-threatening illness, deaths related to heat → heat-related deaths — <i>record-breaking · solar-powered</i></p><p><b>adjective + noun · noun + adjective:</b> families with low incomes → low-income families, a power cut across the city → a city-wide power cut — <i>long-term · heat-resistant</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "The family lives in a one-___ house with no windows. (bedroom)",
+"a": [
+"bedroom"
+]
+},
+{
+"t": "gap",
+"q": "Heat stroke is a life-___ condition. (threaten)",
+"a": [
+"threatening"
+]
+},
+{
+"t": "gap",
+"q": "Hospitals reported more heat-___ illnesses this summer. (relate)",
+"a": [
+"related"
+]
+},
+{
+"t": "gap",
+"q": "The paint is a cheap, ___-term solution. (long)",
+"a": [
+"long"
+]
+},
+{
+"t": "gap",
+"q": "It was a record-___ summer in the north of the country. (break)",
+"a": [
+"breaking"
+]
+},
+{
+"t": "gap",
+"q": "There was a city-___ power cut last night. (wide)",
+"a": [
+"wide"
+]
+},
+{
+"t": "gap",
+"q": "The trust helps ___-income families. (low)",
+"a": [
+"low"
+]
+},
+{
+"t": "gap",
+"q": "A five-___ heatwave closed the schools. (day)",
+"a": [
+"day"
+]
+}
+]
 },
 {
 "id": "8.3v",
@@ -9681,60 +6222,60 @@ IFX.course({
 "title": "8.3 Key words",
 "words": [
 {
-"w": "maximise",
+"w": "deplete",
 "p": "verb",
-"d": "to make something as large as possible",
-"e": "Farmers rotate their crops to maximise the harvest.",
-"ru": "максимально увеличить"
+"d": "to reduce the amount of something until little is left",
+"e": "Overfishing has depleted the sea.",
+"ru": "истощать"
 },
 {
-"w": "bounce back",
-"p": "phrasal verb",
-"d": "to recover quickly after a difficulty",
-"e": "The fish population will bounce back if fishing stops for a year.",
-"ru": "восстановиться, оправиться"
-},
-{
-"w": "revive",
-"p": "verb",
-"d": "to bring something back into use",
-"e": "The town hopes to revive its old weekly market.",
-"ru": "возродить"
+"w": "sustainable",
+"p": "adjective",
+"d": "able to continue for a long time without causing damage",
+"e": "One fish a day is a sustainable catch.",
+"ru": "устойчивый, рациональный"
 },
 {
 "w": "self-interest",
 "p": "noun",
-"d": "concern only for your own advantage",
-"e": "He voted for the plan out of pure self-interest.",
+"d": "thinking only about what is good for yourself",
+"e": "He acted out of pure self-interest.",
 "ru": "личная выгода, корысть"
 },
 {
-"w": "livestock",
+"w": "overgrazing",
 "p": "noun",
-"d": "farm animals such as cows and sheep",
-"e": "The drought killed half the region’s livestock.",
-"ru": "скот"
+"d": "letting animals eat too much of the grass on an area of land",
+"e": "Overgrazing turned the meadow into dust.",
+"ru": "чрезмерный выпас"
 },
 {
-"w": "communal",
-"p": "adjective",
-"d": "shared by all the members of a group",
-"e": "The flats share a communal garden.",
-"ru": "общий, коллективный"
-},
-{
-"w": "impulse",
-"p": "noun",
-"d": "a sudden strong wish to do something",
-"e": "She resisted the impulse to buy a second pair.",
-"ru": "импульс, порыв"
-},
-{
-"w": "starve",
+"w": "restock",
 "p": "verb",
-"d": "to suffer or die because there is not enough food",
-"e": "Without rain, the animals will starve.",
-"ru": "голодать, умирать от голода"
+"d": "to fill a place again with new supplies or animals",
+"e": "Overnight, the pond restocks itself.",
+"ru": "пополнять запасы"
+},
+{
+"w": "short-term",
+"p": "adjective",
+"d": "lasting or thinking only about a short time",
+"e": "It was a short-term gain but a long-term loss.",
+"ru": "краткосрочный"
+},
+{
+"w": "collective",
+"p": "adjective",
+"d": "done or shared by all the members of a group",
+"e": "The problem needs collective action.",
+"ru": "коллективный, общий"
+},
+{
+"w": "the common good",
+"p": "noun",
+"d": "what is best for everyone in a community",
+"e": "Rules exist to protect the common good.",
+"ru": "общее благо"
 }
 ]
 },
@@ -9743,18 +6284,8 @@ IFX.course({
 "type": "video",
 "title": "8.3 Video: What is the tragedy of the commons?",
 "yt": "CxC161GvMPc",
-"intro": "A TED-Ed video. Watch it once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"intro": "TED-Ed · Nicholas Amendolare · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
-{
-"t": "mc",
-"q": "Which sentence is the best summary of the video?",
-"o": [
-"Shared resources always collapse, so everything should be privately owned.",
-"When individuals each take a little extra from a shared resource, everyone loses in the end, but agreements and laws can prevent it.",
-"The tragedy of the commons was a problem for villages in the past, not for modern societies."
-],
-"a": 1
-},
 {
 "t": "tf",
 "q": "In the pond example, the best plan is for each villager to take one fish a day.",
@@ -9775,67 +6306,67 @@ IFX.course({
 },
 {
 "t": "tf",
-"q": "The video concludes that people cannot solve such problems.",
+"q": "The video says people can never solve such problems.",
 "a": false,
-"why": "Myth: agreements and laws can"
+"why": "Myth: humans can solve them by acting together"
 },
 {
 "t": "mc",
-"q": "The pond starts off with …",
+"q": "Which sentence best summarises the video?",
 "o": [
-"resistant bacteria",
-"a dozen (12) fish",
-"the common good"
+"Shared resources always collapse, so everything should be private.",
+"When each person takes a little extra from a shared resource, everyone loses in the end.",
+"The problem only existed in villages in the past."
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "For every two fish, each night there will be …",
+"q": "How many people share the pond, including you?",
 "o": [
-"a dozen (12) fish",
-"one baby fish",
-"share"
+"two",
+"four",
+"twelve"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "If each villager takes one fish, the number left overnight is …",
+"q": "How many fish does the pond start with?",
 "o": [
 "eight",
-"the common good",
-"1833"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "The idea first appeared in a pamphlet published in …",
-"o": [
-"one baby fish",
-"1833",
-"the common good"
+"a dozen",
+"twenty"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "The ecologist used it for any limited resource that many people …",
+"q": "How many fish are left overnight if each villager takes one?",
 "o": [
-"share",
-"a dozen (12) fish",
-"one baby fish"
+"four",
+"six",
+"eight"
 ],
-"a": 0
+"a": 2
 },
 {
 "t": "mc",
-"q": "Such situations set short-term self-interest against …",
+"q": "What was the 1833 pamphlet about?",
 "o": [
-"the common good",
-"share",
-"eight"
+"overfishing at sea",
+"the overgrazing of cattle on village common land",
+"air pollution in cities"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Who later used the idea in an essay in 1968?",
+"o": [
+"the ecologist Garrett Hardin",
+"the economist William Forster Lloyd",
+"a village fisherman"
 ],
 "a": 0
 }
@@ -9845,219 +6376,71 @@ IFX.course({
 "id": "8.3g",
 "type": "grammar",
 "title": "8.3 Grammar: The subjunctive",
-"rule": "<p><b>Formal demands, proposals and necessities</b></p><ul><li><b>It is vital / essential / crucial that</b> + subject + base verb</li><li><b>insist / demand / recommend / propose that</b> + subject + base verb</li><li>the verb does not change: that she <b>take</b>  (not <i>takes</i>)</li><li>negative: that he <b>not take</b> more</li><li>passive: that the bikes <b>be removed</b></li><li>less formal, British: that he <b>should</b> take</li></ul>",
+"rule": "<p><b>it is essential / vital / important that:</b> It is essential that every villager take only one fish., It is vital that the lake be protected. — <i>base verb: take (not takes) · be (not is)</i></p><p><b>insist / demand / recommend / propose that:</b> The council demanded that the rubbish be removed., She proposed that each family limit its catch. — <i>passive: be + past participle</i></p><p><b>negative · British alternative:</b> They insisted that he not fish at night., They insisted that he should not fish at night. — <i>not + base verb · should + verb</i></p>",
 "ex": [
 {
-"t": "order",
-"h": "Rewrite with ESSENTIAL: Every villager must take only one fish. This is essential.",
-"a": "It is essential that every villager take only one fish."
-},
-{
-"t": "order",
-"h": "Rewrite with DEMANDED: “Remove the bikes from the pavement,” the council demanded.",
-"a": "The council demanded that the bikes be removed from the pavement."
-},
-{
-"t": "order",
-"h": "Rewrite with RECOMMENDED: “Each farm should limit its cattle,” the ecologist recommended.",
-"a": "The ecologist recommended that each farm limit its cattle."
-},
-{
-"t": "order",
-"h": "Rewrite with INSISTED: Nobody was to take more than a fair share. The elders insisted on this.",
-"a": "The elders insisted that nobody take more than a fair share."
-},
-{
-"t": "order",
-"h": "Rewrite with VITAL: The factory must not release smoke at night. That is vital.",
-"a": "It is vital that the factory not release smoke at night."
-},
-{
-"t": "order",
-"h": "Rewrite with PROPOSED: “Why doesn’t the city fine careless riders?” she proposed.",
-"a": "She proposed that the city fine careless riders."
-}
+"t": "gap",
+"q": "It is essential that every villager ___ only one fish a day. (take)",
+"a": [
+"take"
 ]
 },
 {
-"id": "8.3r",
-"type": "article",
-"title": "8.3 Reading: Why we can’t have nice things: dockless bikes and the tragedy of the commons",
-"url": "https://www.theguardian.com/politics/2017/nov/05/why-we-cant-have-nice-things-dockless-bikes-and-the-tragedy-of-the-commons",
-"intro": "The Guardian · 5 November 2017 · the first 650 of about 1,040 words. Read as far as the economist’s explanation of the two kinds of “abusers”.",
-"ex": [
-{
-"t": "mc",
-"q": "Riders find and unlock the bikes with a phone app.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "A dockless bike has to be returned to a fixed station.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "The city’s existing docked scheme already served more than two million riders a year.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "During the trial, each company could put out as many bikes as it wished.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "In one Chinese city, the authorities collected 23,000 bikes.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "An economist compares the situation to the tragedy of the commons.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "He argues that riders become more careful as the number of bikes grows.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "The trial was later extended for a second year.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 2
-},
-{
-"t": "match",
-"p": [
-[
-"untethered",
-"not tied to a fixed place"
-],
-[
-"bucolic",
-"pleasantly peaceful, like the countryside"
-],
-[
-"cutthroat",
-"fierce and without pity"
-],
-[
-"inconspicuous",
-"not easily noticed"
+"t": "gap",
+"q": "The council demanded that the bins ___ emptied every day.",
+"a": [
+"be"
 ]
+},
+{
+"t": "gap",
+"q": "The ecologist recommended that each farm ___ its cattle. (limit)",
+"a": [
+"limit"
+]
+},
+{
+"t": "gap",
+"q": "The elders insisted that nobody ___ more than a fair share. (catch)",
+"a": [
+"catch"
+]
+},
+{
+"t": "gap",
+"q": "It is vital that the factory ___ release waste into the river.",
+"a": [
+"not"
+]
+},
+{
+"t": "gap",
+"q": "She proposed that the town ___ careless visitors. (fine)",
+"a": [
+"fine"
+]
+},
+{
+"t": "gap",
+"q": "It is important that the forest ___ protected for future generations.",
+"a": [
+"be"
+]
+},
+{
+"t": "gap",
+"q": "They suggested that each student ___ their own cup to the kitchen. (bring)",
+"a": [
+"bring"
 ]
 }
 ]
 },
 {
-"id": "8.3l",
-"type": "podcast",
-"title": "8.3 Podcast: What is degrowth?",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-250724",
-"intro": "BBC Learning English · 6 Minute English · 24 July 2025 · 6 min. Listen once for the quiz answer, then again for the questions.",
-"ex": [
-{
-"t": "mc",
-"q": "The programme’s question: In 2015, world leaders agreed to limit the rise in global temperature. To how much?",
-"o": [
-"1.5°C",
-"2.5°C",
-"3.5°C"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "What does one presenter already do for the planet?",
-"o": [
-"To grow the economy: more money, more jobs, more things.",
-"He cycles more than he drives and tries to recycle.",
-"Innovation, the need for investment and how feasible the change is."
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "What have governments traditionally wanted?",
-"o": [
-"They say it would create poverty and could make the climate crisis harder to solve.",
-"To grow the economy: more money, more jobs, more things.",
-"Those that are not beneficial, such as fast fashion, private jets and the beef industry."
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Which kinds of production do supporters of the idea want to reduce?",
-"o": [
-"He cycles more than he drives and tries to recycle.",
-"To grow the economy: more money, more jobs, more things.",
-"Those that are not beneficial, such as fast fashion, private jets and the beef industry."
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "Why do some economists oppose the idea?",
-"o": [
-"They say it would create poverty and could make the climate crisis harder to solve.",
-"Those that are not beneficial, such as fast fashion, private jets and the beef industry.",
-"Innovation, the need for investment and how feasible the change is."
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "What does the professor say the idea underestimates?",
-"o": [
-"He cycles more than he drives and tries to recycle.",
-"Innovation, the need for investment and how feasible the change is.",
-"To grow the economy: more money, more jobs, more things."
-],
-"a": 1
-}
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/250724_6_minute_english_degrowth_download.mp3"
+"id": "s",
+"type": "speaking",
+"title": "Speaking: photos, discussion and opinions",
+"ex": []
 },
 {
 "id": "c",
@@ -10066,114 +6449,123 @@ IFX.course({
 "ex": [
 {
 "t": "mc",
-"q": "Which word means: “completely disordered and impossible to predict”?",
+"q": "Which word or phrase means: “to say that something is caused by a particular thing”?",
 "o": [
-"maximise",
-"chaotic",
-"rampant"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Which word means: “concern only for your own advantage”?",
-"o": [
-"self-interest",
-"rampant",
-"evaporate"
+"attribute",
+"power cut",
+"terrain"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Which word means: “to make something happen faster”?",
+"q": "Which word or phrase means: “not giving a clear result or answer”?",
 "o": [
-"revive",
-"impulse",
-"accelerate"
+"inconclusive",
+"daily wage earner",
+"drought"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “able to recover quickly from damage or difficulty”?",
+"o": [
+"resilient",
+"restock",
+"short-term"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “the shape and type of land in an area”?",
+"o": [
+"the common good",
+"overgrazing",
+"terrain"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "Which word means: “spreading quickly in a way that cannot be controlled”?",
+"q": "Which word or phrase means: “to produce salty water through your skin when you are hot”?",
 "o": [
-"humidity",
-"communal",
-"rampant"
+"collective",
+"sweat",
+"attribute"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a time when the electricity supply stops”?",
+"o": [
+"the common good",
+"power cut",
+"inconclusive"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a very poor, crowded area of a city with bad housing”?",
+"o": [
+"deplete",
+"terrain",
+"slum"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "Which word means: “uncomfortably hot”?",
+"q": "Which word or phrase means: “able to stay cool or undamaged in high temperatures”?",
 "o": [
-"sweltering",
-"influx",
-"precipitation"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Without rain, the animals will ___.",
-"o": [
-"precipitation",
-"starve",
-"turbulent"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "The fish population will ___ back if fishing stops for a year.",
-"o": [
-"bounce",
 "self-interest",
-"communal"
+"preindustrial",
+"heat-resistant"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to reduce the amount of something until little is left”?",
+"o": [
+"intensify",
+"power cut",
+"deplete"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “thinking only about what is good for yourself”?",
+"o": [
+"self-interest",
+"terrain",
+"the common good"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Noise above this ___ can damage your hearing.",
+"q": "Which word or phrase means: “to fill a place again with new supplies or animals”?",
 "o": [
-"endure",
-"threshold",
-"sweltering"
+"restock",
+"deplete",
+"bearable"
 ],
-"a": 1
+"a": 0
 },
 {
 "t": "mc",
-"q": "The town hopes to ___ its old weekly market.",
+"q": "Which word or phrase means: “done or shared by all the members of a group”?",
 "o": [
-"threshold",
-"revive",
-"accelerate"
+"resilient",
+"collective",
+"self-interest"
 ],
 "a": 1
-},
-{
-"t": "match",
-"p": [
-[
-"humidity",
-"the amount of water in the air"
-],
-[
-"hazardous",
-"dangerous, especially to health or safety"
-],
-[
-"communal",
-"shared by all the members of a group"
-],
-[
-"likelihood",
-"the chance that something will happen"
-]
-]
 }
 ]
 }
@@ -10183,6 +6575,21 @@ IFX.course({
 "id": "u9",
 "title": "Cities and society",
 "topic": "Lessons 9.1–9.3",
+"talk": [
+"Photo talk · Imagine a photo of four young people around a table discussing charts and plans. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a playground with swings and a climbing frame in a city neighbourhood. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · How should young people spend the money? Talk about: a skatepark, free Wi-Fi in parks, a music studio in the youth centre, safer bike lanes near schools, a homework café, outdoor sports equipment.",
+"Would added sounds really help in a noisy park, or would they annoy people?",
+"Which sounds would you add to a place near you?",
+"Photo talk · Imagine a photo of light trails of traffic on a busy road at night. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of people relaxing on the grass in a city park at sunset. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · How can the city sound better? Talk about: speakers playing nature sounds in parks, lower speed limits at night, quiet carriages on trains and buses, trees along busy roads, fines for noisy motorbikes, free earplugs for night workers.",
+"Discuss and decide · How can the city become greener? Talk about: a tree outside every school, green roofs on public buildings, turning a car park into a park, vertical gardens on tall buildings, a free tree for every new baby, protecting all trees over 50 years old.",
+"Photo talk · Imagine a photo of tall trees on a grassy slope in a city park, with flats behind. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of tall tree-like structures covered in plants, rising above a garden in Singapore. Describe it for one minute: who, where, what is happening, how they feel.",
+"Should cities protect old trees even when they block new buildings or roads?",
+"Who should pay for trees in cities: governments, companies or residents?"
+],
 "lessons": [
 {
 "id": "9.1v",
@@ -10190,80 +6597,515 @@ IFX.course({
 "title": "9.1 Key words",
 "words": [
 {
-"w": "densely",
-"p": "adverb",
-"d": "with many people or things in a small space",
-"e": "Hong Kong is one of the most densely populated places on Earth.",
-"ru": "плотно, густо"
+"w": "allocate",
+"p": "verb",
+"d": "to decide officially how money or resources will be used",
+"e": "The city allocated a million dollars to the project.",
+"ru": "выделять, распределять"
 },
 {
-"w": "sacred",
+"w": "feasible",
 "p": "adjective",
-"d": "holy and deserving deep respect",
-"e": "The mountain is sacred to the people who live below it.",
-"ru": "священный"
+"d": "possible and practical to do",
+"e": "Only the feasible ideas went to the final vote.",
+"ru": "осуществимый"
+},
+{
+"w": "crowdsource",
+"p": "verb",
+"d": "to collect ideas or help from a large number of people",
+"e": "The city crowdsourced ideas from the public.",
+"ru": "собирать идеи от множества людей"
+},
+{
+"w": "shortlist",
+"p": "verb",
+"d": "to choose a small number of the best options",
+"e": "The committee shortlisted ten proposals.",
+"ru": "составлять короткий список"
+},
+{
+"w": "empower",
+"p": "verb",
+"d": "to give someone the power or confidence to act",
+"e": "The scheme empowers young people.",
+"ru": "наделять полномочиями, вдохновлять"
+},
+{
+"w": "municipal",
+"p": "adjective",
+"d": "connected with the government of a town or city",
+"e": "Municipal decisions affect everyone’s daily life.",
+"ru": "муниципальный, городской"
+},
+{
+"w": "simulation",
+"p": "noun",
+"d": "an activity that copies a real situation, often for practice",
+"e": "He thought it was just a simulation.",
+"ru": "симуляция, имитация"
+},
+{
+"w": "implement",
+"p": "verb",
+"d": "to make a plan or decision start to happen",
+"e": "The winning projects were implemented the next year.",
+"ru": "осуществлять, внедрять"
+}
+]
+},
+{
+"id": "9.1r",
+"type": "reading",
+"title": "9.1 Reading: A million dollars to spend",
+"text": "It is evening at Boston City Hall, and the offices have closed. In a room downstairs, fifteen high-school students grab slices of pizza, open their laptops and settle down for two hours of work. Their task is to decide how to spend a million dollars. One 15-year-old, attending for the first time, assumed it was just a simulation. When he learned the money was real, he realised he would have to take it far more seriously.\n\nThe students belong to Youth Lead the Change, a scheme that began in 2014. Boston was the first city in the United States to let young people alone decide how to spend part of its budget. The money comes from the city’s capital budget, so it pays for physical improvements, such as parks, streets and buildings, rather than everyday running costs.\n\nThe process has three stages. First, ideas are crowdsourced from the public: in one year, a two-month campaign produced more than 700 of them. Next, committees of young volunteers, known as change agents, work with city departments to shortlist the most feasible. Finally, there is a public vote, open only to Bostonians aged between 12 and 25.\n\nAt first, there was plenty of doubt. Some officials did not believe teenagers could handle real money, and many young people assumed they would be ignored. The results surprised everyone. The winners of the first vote included a playground makeover costing $400,000, walls for local artists and laptops for three high-school classrooms. By the end of 2016, the scheme had funded 17 projects worth $2.8 million, and it won an international award for urban innovation, chosen from 301 projects submitted by 171 cities.\n\nAround 2,000 young people now take part every year. Supporters point out that many teenagers already work and pay taxes but are too young to vote. The scheme gives them a real voice, and it lets them see, perhaps for the first time, how municipal decisions are actually made.\n\nWritten by IF Academy from The Guardian article “Come for the pizza, stay for the power: why Boston let teenagers set its budget” (31 March 2016) and information published by the City of Boston.",
+"ex": [
+{
+"t": "tf",
+"q": "The money the teenagers decide about is real city money.",
+"a": true,
+"why": "Fact: $1 million a year"
+},
+{
+"t": "tf",
+"q": "Anyone in the city can vote on the final projects.",
+"a": false,
+"why": "Myth: only people aged 12 to 25"
+},
+{
+"t": "tf",
+"q": "The public suggested hundreds of ideas.",
+"a": true,
+"why": "Fact: more than 700 in one year"
+},
+{
+"t": "tf",
+"q": "Officials were enthusiastic about the idea from the start.",
+"a": false,
+"why": "Myth: many were doubtful"
+},
+{
+"t": "mc",
+"q": "What did the new student think at first?",
+"o": [
+"that the meeting was a simulation",
+"that the pizza was free",
+"that he would be paid",
+"that he could not vote"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What kind of things does the capital budget pay for?",
+"o": [
+"teachers’ salaries",
+"parks, streets and buildings",
+"school trips",
+"pizza for meetings"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What do the change agents do?",
+"o": [
+"vote for the mayor",
+"shortlist the most feasible ideas",
+"build the projects",
+"collect the money"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How much did the playground makeover cost?",
+"o": [
+"$60,000",
+"$90,000",
+"$400,000",
+"$2.8 million"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Why do supporters think the scheme is fair?",
+"o": [
+"Teenagers have more free time.",
+"Many teenagers work and pay taxes but cannot vote.",
+"Adults are not interested.",
+"It saves the city money."
+],
+"a": 1
+}
+]
+},
+{
+"id": "9.1g",
+"type": "grammar",
+"title": "9.1 Grammar: Causatives: let, make, allow, get, have",
+"rule": "<p><b>let / make + object + base verb:</b> Boston let teenagers decide., The meeting made him take it seriously. — <i>no to: let them decide, make him think</i></p><p><b>allow / force / encourage / persuade + object + to:</b> The scheme allows young people to vote., They encouraged students to share ideas. — <i>passive: young people are allowed to vote</i></p><p><b>get + object + to · have + object + base verb:</b> They got the city to pay for laptops., The council had experts check every idea. — <i>get = persuade · have = arrange</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "Boston ___ teenagers decide how to spend a million dollars.",
+"a": [
+"lets"
+]
+},
+{
+"t": "gap",
+"q": "The scheme allows young people ___ vote on real projects.",
+"a": [
+"to"
+]
+},
+{
+"t": "gap",
+"q": "Learning the money was real ___ him take the job seriously.",
+"a": [
+"made"
+]
+},
+{
+"t": "gap",
+"q": "The students finally ___ the city to fund a new playground.",
+"a": [
+"got"
+]
+},
+{
+"t": "gap",
+"q": "Only people aged 12 to 25 are ___ to vote.",
+"a": [
+"allowed"
+]
+},
+{
+"t": "gap",
+"q": "The council ___ engineers check whether each idea was feasible.",
+"a": [
+"had"
+]
+},
+{
+"t": "gap",
+"q": "Teachers encouraged their students ___ submit ideas.",
+"a": [
+"to"
+]
+},
+{
+"t": "gap",
+"q": "My parents never let me ___ home after ten.",
+"a": [
+"stay"
+]
+}
+]
+},
+{
+"id": "9.2v",
+"type": "vocab",
+"title": "9.2 Key words",
+"words": [
+{
+"w": "decibel",
+"p": "noun",
+"d": "a unit for measuring how loud a sound is",
+"e": "Traffic noise can reach 80 decibels.",
+"ru": "децибел"
+},
+{
+"w": "dress loud",
+"p": "phrase",
+"d": "to wear very bright colours and bold patterns",
+"e": "He likes to dress loud at parties.",
+"ru": "одеваться ярко"
+},
+{
+"w": "handle",
+"p": "verb",
+"d": "to deal with or cope with something difficult",
+"e": "I couldn’t handle the noise of the city.",
+"ru": "справляться"
+},
+{
+"w": "art installation",
+"p": "noun",
+"d": "a work of art built in a space for people to experience",
+"e": "The art installation filled the whole park.",
+"ru": "арт-инсталляция"
+},
+{
+"w": "squeaky",
+"p": "adjective",
+"d": "making a short, high sound",
+"e": "The old door is very squeaky.",
+"ru": "скрипучий, писклявый"
+},
+{
+"w": "counterintuitive",
+"p": "adjective",
+"d": "the opposite of what you would expect",
+"e": "It sounds counterintuitive, but it works.",
+"ru": "противоречащий интуиции"
+},
+{
+"w": "soundscape",
+"p": "noun",
+"d": "all the sounds that you hear in a particular place",
+"e": "The forest has a peaceful soundscape.",
+"ru": "звуковой ландшафт"
+},
+{
+"w": "hearing loss",
+"p": "noun",
+"d": "the state of not being able to hear as well as before",
+"e": "Loud music can cause hearing loss.",
+"ru": "потеря слуха"
+}
+]
+},
+{
+"id": "9.2l",
+"type": "podcast",
+"title": "9.2 Podcast: Making cities feel quieter",
+"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260521",
+"series": "6 Minute English",
+"intro": "BBC Learning English · 6 Minute English · 21 May 2026 · 6 min. Listen once for the main idea, then again for the questions.",
+"ex": [
+{
+"t": "tf",
+"q": "Loud noise has been linked to stress and anxiety.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "Mumbai is one of the quietest cities in the world.",
+"a": false,
+"why": "False: one of the noisiest"
+},
+{
+"t": "tf",
+"q": "The Montreal park is close to busy roads.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "Soundscapes like this are only used in Canada.",
+"a": false,
+"why": "False: also in Tokyo and Barcelona"
+},
+{
+"t": "mc",
+"q": "Sound is measured in decibels. How loud is a whisper?",
+"o": [
+"3 decibels",
+"13 decibels",
+"30 decibels"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "About how many people around the world live in cities?",
+"o": [
+"two billion",
+"four billion",
+"six billion"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "According to the WHO, how many people may have hearing loss by 2050?",
+"o": [
+"about 250 million",
+"about 2.5 billion",
+"about 4 billion"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How loud does daytime noise in Mumbai regularly get?",
+"o": [
+"30 decibels",
+"50 decibels",
+"80 decibels"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Why did the woman from Mumbai find the noise hard to handle?",
+"o": [
+"She had lived abroad for 12 years and got used to quieter places.",
+"She had hearing loss.",
+"She lived next to the airport."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What inspired the sound artist?",
+"o": [
+"birdsong in a forest",
+"ocean sounds on the Magdalen Islands",
+"music in Tokyo"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Where were the speakers hidden in the Montreal park?",
+"o": [
+"in the trees",
+"in the flower beds",
+"under the benches"
+],
+"a": 1
+}
+]
+},
+{
+"id": "9.2g",
+"type": "grammar",
+"title": "9.2 Grammar: Sense verbs",
+"rule": "<p><b>sense verb + adjective:</b> The park sounds calmer., The city feels quieter. — <i>not an adverb: sounds calm, not calmly</i></p><p><b>sense verb + like + noun:</b> It sounds like the sea., The sand feels like soft snow. — <i>like + noun or -ing</i></p><p><b>sense verb + as if / as though + clause:</b> It feels as if you were on a beach., He looks as though he hasn’t slept. — <i>past form for unreal ideas: as if you were</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "With the speakers on, the park sounds ___ the ocean.",
+"a": [
+"like"
+]
+},
+{
+"t": "gap",
+"q": "The busy road suddenly feels much ___. (quiet)",
+"a": [
+"quieter"
+]
+},
+{
+"t": "gap",
+"q": "It sounds as ___ waves are breaking behind the flowers.",
+"a": [
+"if"
+]
+},
+{
+"t": "gap",
+"q": "You look as ___ you haven’t slept for days.",
+"a": [
+"though"
+]
+},
+{
+"t": "gap",
+"q": "The new street feels very ___. (calm)",
+"a": [
+"calm"
+]
+},
+{
+"t": "gap",
+"q": "That idea sounds ___, but it really works. (strange)",
+"a": [
+"strange"
+]
+},
+{
+"t": "gap",
+"q": "The sand feels ___ sugar under your feet.",
+"a": [
+"like"
+]
+},
+{
+"t": "gap",
+"q": "It ___ as if the city never sleeps.",
+"a": [
+"seems"
+]
+}
+]
+},
+{
+"id": "9.3v",
+"type": "vocab",
+"title": "9.3 Key words",
+"words": [
+{
+"w": "irrigation",
+"p": "noun",
+"d": "supplying water to land so that crops can grow",
+"e": "The farms relied on irrigation from the river.",
+"ru": "орошение, ирригация"
 },
 {
 "w": "contaminate",
 "p": "verb",
 "d": "to make something dirty or harmful by adding a dangerous substance",
-"e": "Waste from the factory contaminated the river.",
-"ru": "загрязнять"
+"e": "Chemicals contaminated the water supply.",
+"ru": "загрязнять, заражать"
 },
 {
-"w": "absorb",
-"p": "verb",
-"d": "to take in a liquid, heat or energy",
-"e": "Dark roofs absorb more heat from the sun.",
-"ru": "поглощать"
+"w": "sacred",
+"p": "adjective",
+"d": "holy and deserving great respect",
+"e": "In the city, trees were sacred.",
+"ru": "священный"
 },
 {
-"w": "filter",
-"p": "verb",
-"d": "to remove unwanted substances from a liquid or gas",
-"e": "Roots help to filter toxins out of the soil.",
-"ru": "фильтровать"
+"w": "densely populated",
+"p": "adjective",
+"d": "with a lot of people living in a small area",
+"e": "Hong Kong is densely populated.",
+"ru": "густонаселённый"
+},
+{
+"w": "stormwater",
+"p": "noun",
+"d": "water from heavy rain that flows over the ground",
+"e": "Trees soak up stormwater.",
+"ru": "ливневые воды"
 },
 {
 "w": "foliage",
 "p": "noun",
-"d": "the leaves of plants and trees",
-"e": "In autumn the park’s foliage turns red and gold.",
+"d": "the leaves of a plant or tree",
+"e": "The green foliage gave the street shade.",
 "ru": "листва"
 },
 {
-"w": "resilience",
-"p": "noun",
-"d": "the ability to recover quickly from difficulties",
-"e": "The city showed great resilience after the flood.",
-"ru": "устойчивость, жизнестойкость"
+"w": "filter",
+"p": "verb",
+"d": "to remove dirt or harmful substances from a liquid or gas",
+"e": "Roots filter toxins from the soil.",
+"ru": "фильтровать, очищать"
 },
 {
 "w": "biodiversity",
 "p": "noun",
-"d": "the variety of plants and animals living in a place",
-"e": "The wetland protects the region’s biodiversity.",
+"d": "the variety of plants and animals in a place",
+"e": "The park supports great biodiversity.",
 "ru": "биоразнообразие"
 }
 ]
 },
 {
-"id": "9.1w",
+"id": "9.3w",
 "type": "video",
-"title": "9.1 Video: What happens if you cut down all of a city’s trees?",
+"title": "9.3 Video: What happens if you cut down all of a city’s trees?",
 "yt": "zarll9bx6FI",
-"intro": "A TED-Ed video. Watch it once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"intro": "TED-Ed · Stefan Al · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
-{
-"t": "mc",
-"q": "Which sentence is the best summary of the video?",
-"o": [
-"Trees are a luxury that crowded cities cannot afford.",
-"From ancient times to today, trees have been essential to the water, air and health of successful cities.",
-"Modern technology has made trees unnecessary in cities."
-],
-"a": 1
-},
 {
 "t": "tf",
 "q": "Some ancient cities were more crowded than New York is today.",
@@ -10284,1057 +7126,141 @@ IFX.course({
 },
 {
 "t": "tf",
-"q": "Most of the world will live in cities by 2050.",
-"a": true,
-"why": "Fact: over 65%, it is estimated"
-},
-{
-"t": "mc",
-"q": "As Uruk grew, farmers cut down trees to make space for …",
-"o": [
-"stress levels",
-"1.2 million trees",
-"more crops"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "In Anuradhapura trees were protected because they were …",
-"o": [
-"a park",
-"sacred",
-"stress levels"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Without trees, Uruk’s soil became …",
-"o": [
-"solar radiation",
-"too salty for farming",
-"more crops"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Trees act like a natural sponge for …",
-"o": [
-"storm water",
-"a park",
-"too salty for farming"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "In the 1870s, buildings in Manhattan absorbed up to nine times more …",
-"o": [
-"solar radiation",
-"a park",
-"stress levels"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Green foliage increases attention spans and decreases …",
-"o": [
-"more crops",
-"stress levels",
-"storm water"
-],
-"a": 1
-}
-]
-},
-{
-"id": "9.1g",
-"type": "grammar",
-"title": "9.1 Grammar: The more…, the more…",
-"rule": "<p><b>Linking two changes</b></p><ul><li><b>The</b> + comparative …, <b>the</b> + comparative …</li><li><b>the more / the less</b> + noun: the more trees, the less noise</li><li>with a verb: the more people walk, the healthier they are</li><li><b>the</b> + adjective + subject: the denser the city, …</li><li>short form: <b>the sooner, the better</b></li><li>opposite directions: <b>the more</b> …, <b>the less</b> …</li></ul>",
-"ex": [
-{
-"t": "order",
-"h": "Rewrite with THE MORE: If a street has more trees, it is cooler.",
-"a": "The more trees a street has, the cooler it is."
-},
-{
-"t": "order",
-"h": "Rewrite with THE MORE: When traffic increases, people sleep worse.",
-"a": "The more traffic there is, the worse people sleep."
-},
-{
-"t": "order",
-"h": "Rewrite with DENSER: As a city grows denser, it needs more green space.",
-"a": "The denser a city grows, the more green space it needs."
-},
-{
-"t": "order",
-"h": "Rewrite with SOONER: We should plant trees as soon as possible.",
-"a": "The sooner we plant trees, the better."
-},
-{
-"t": "order",
-"h": "Rewrite with FURTHER: If you live far from a park, you probably walk less.",
-"a": "The further you live from a park, the less you walk."
-},
-{
-"t": "order",
-"h": "Rewrite with FASTER: Noise rises with speed.",
-"a": "The faster cars go, the louder the noise."
-}
-]
-},
-{
-"id": "9.1r",
-"type": "article",
-"title": "9.1 Reading: Noise pollution harms health of millions across Europe, report finds",
-"url": "https://www.theguardian.com/environment/2025/jun/24/noise-pollution-harms-health-of-millions-across-europe-report-finds",
-"intro": "The Guardian · 24 June 2025 · about 730 words. Read the whole article.",
-"ex": [
-{
-"t": "mc",
-"q": "More than 110 million people in Europe live with harmful levels of noise.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Air travel is the largest source of harmful noise.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "The researchers think the true harm is probably greater than they report.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "The EU is on course to meet its 2030 target.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "One expert says noise keeps the body in a constant state of alarm.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Electric cars will remove most traffic noise.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "The number of people affected fell by only 3% in five years.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Noise levels are highest in capital cities.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 2
-},
-{
-"t": "match",
-"p": [
-[
-"underestimate",
-"a figure that is lower than the true one"
-],
-[
-"intermittency",
-"the quality of stopping and starting again"
-],
-[
-"toll",
-"the total amount of harm or deaths"
-],
-[
-"dominant",
-"more important or noticeable than others"
-]
-]
-}
-]
-},
-{
-"id": "9.1l",
-"type": "podcast",
-"title": "9.1 Podcast: Making cities feel quieter",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260521",
-"intro": "BBC Learning English · 6 Minute English · 21 May 2026 · 6 min. Listen once for the quiz answer, then again for the questions.",
-"ex": [
-{
-"t": "mc",
-"q": "The programme’s question: Sound is measured in decibels. How loud is a whisper?",
-"o": [
-"3 decibels",
-"13 decibels",
-"30 decibels"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "How many people around the world live in cities?",
-"o": [
-"Adding sound makes the park feel quieter.",
-"About four billion.",
-"Over 20 decibels (it often reaches 80)."
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "How far above the WHO recommendation is daytime noise in one Indian city?",
-"o": [
-"About four billion.",
-"After 12 years abroad she had got used to lower noise levels.",
-"Over 20 decibels (it often reaches 80)."
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "Why could the woman not cope with the noise when she came home?",
-"o": [
-"After 12 years abroad she had got used to lower noise levels.",
-"Ocean waves and the squeaky “singing” sand of the Magdalen Islands.",
-"Over 20 decibels (it often reaches 80)."
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "What sounds did the artist bring into a park in Montreal?",
-"o": [
-"Over 20 decibels (it often reaches 80).",
-"Ocean waves and the squeaky “singing” sand of the Magdalen Islands.",
-"After 12 years abroad she had got used to lower noise levels."
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Why is the idea counterintuitive?",
-"o": [
-"After 12 years abroad she had got used to lower noise levels.",
-"Adding sound makes the park feel quieter.",
-"Over 20 decibels (it often reaches 80)."
-],
-"a": 1
-}
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/260521_6_minute_english_making_cities_feel_quieter_download.mp3"
-},
-{
-"id": "9.2v",
-"type": "vocab",
-"title": "9.2 Key words",
-"words": [
-{
-"w": "corruption",
-"p": "noun",
-"d": "dishonest behaviour by people in power",
-"e": "The scandal revealed years of corruption in the city council.",
-"ru": "коррупция"
-},
-{
-"w": "partisan",
-"p": "adjective",
-"d": "strongly supporting one group or party",
-"e": "The debate quickly became bitter and partisan.",
-"ru": "пристрастный, партийный"
-},
-{
-"w": "appoint",
-"p": "verb",
-"d": "to choose someone officially for a job",
-"e": "She was appointed head of the new committee.",
-"ru": "назначать"
-},
-{
-"w": "civic",
-"p": "adjective",
-"d": "connected with a town and the duties of the people who live there",
-"e": "Volunteering is a form of civic duty.",
-"ru": "гражданский"
-},
-{
-"w": "exclude",
-"p": "verb",
-"d": "to deliberately leave someone out",
-"e": "Nobody should be excluded from the meeting because of their age.",
-"ru": "исключать"
-},
-{
-"w": "expertise",
-"p": "noun",
-"d": "special knowledge or skill in a subject",
-"e": "We need someone with legal expertise.",
-"ru": "компетентность, экспертные знания"
-},
-{
-"w": "defer to",
-"p": "phrasal verb",
-"d": "to accept someone’s decision because of their authority or knowledge",
-"e": "On medical matters, I defer to my doctor.",
-"ru": "полагаться на мнение, уступать"
-},
-{
-"w": "accountability",
-"p": "noun",
-"d": "the duty to explain your actions and accept responsibility for them",
-"e": "Voters want more accountability from the people they elect.",
-"ru": "подотчётность, ответственность"
-}
-]
-},
-{
-"id": "9.2w",
-"type": "video",
-"title": "9.2 Video: What if your president was chosen via lottery?",
-"yt": "DDo4rW0DMpk",
-"intro": "A TED-Ed video. Watch it once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
-"ex": [
-{
-"t": "mc",
-"q": "Which sentence is the best summary of the video?",
-"o": [
-"Lotteries are clearly fairer than elections and should replace them everywhere.",
-"Ancient Athens chose most officials by lottery, and some thinkers want to try it again, while critics say elections are essential to freedom.",
-"Ancient Athens chose its officials by election, which modern democracies copied."
-],
-"a": 1
-},
-{
-"t": "tf",
-"q": "In ancient Athens, most public jobs were filled by election.",
+"q": "Fewer than half of the world’s people will live in cities by 2050.",
 "a": false,
-"why": "Myth: most were filled by lottery"
-},
-{
-"t": "tf",
-"q": "Athenians thought elections favoured the rich and well-connected.",
-"a": true,
-"why": "Fact: so they preferred lotteries"
-},
-{
-"t": "tf",
-"q": "Every adult in Athens could be chosen.",
-"a": false,
-"why": "Myth: women, foreigners and slaves were excluded"
-},
-{
-"t": "tf",
-"q": "The modern proposal would also choose people at random.",
-"a": true,
-"why": "Fact: for single-issue assemblies"
+"why": "Myth: over 65%, it is estimated"
 },
 {
 "t": "mc",
-"q": "Athens moved away from elected officials between 508 and …",
+"q": "Which sentence best summarises the video?",
 "o": [
-"lottocracy",
-"322 BCE",
-"a single year"
+"Trees are a luxury that crowded cities cannot afford.",
+"From ancient times to today, trees have been essential to the water, air and health of cities.",
+"Modern technology has made trees unnecessary."
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "Citizens could put their name into the machine from the age of …",
+"q": "Why did Uruk’s farmers cut down trees?",
 "o": [
-"30",
-"lottocracy",
-"a public examination"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Before starting, a chosen citizen had to pass …",
-"o": [
-"30",
-"millionaires",
-"a public examination"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "Most people chosen served for …",
-"o": [
-"a single year",
-"30",
-"lottocracy"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Philosophers pointed out that decision-making requires …",
-"o": [
-"30",
-"a single year",
-"expertise"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "The modern version is called …",
-"o": [
-"expertise",
-"a public examination",
-"lottocracy"
-],
-"a": 2
-}
-]
-},
-{
-"id": "9.2g",
-"type": "grammar",
-"title": "9.2 Grammar: Wishes, regrets and preferences",
-"rule": "<p><b>Wanting things to be different</b></p><ul><li><b>I wish / If only</b> + past simple  (a present situation)</li><li><b>I wish / If only</b> + past perfect  (a past regret)</li><li><b>I wish</b> + someone + <b>would</b>  (wanting others to change)</li><li><b>It’s (high / about) time</b> + subject + past simple</li><li><b>I’d rather</b> + subject + past simple  (about others)</li><li><b>I’d rather</b> + base verb  (about yourself)</li></ul>",
-"ex": [
-{
-"t": "order",
-"h": "Rewrite with WISH: Young people are not listened to. I want that to change.",
-"a": "I wish young people were listened to."
-},
-{
-"t": "order",
-"h": "Rewrite with WOULD: Politicians never answer our questions, which annoys us.",
-"a": "I wish politicians would answer our questions."
-},
-{
-"t": "order",
-"h": "Rewrite with IF ONLY: I did not vote in the school election, and I regret it.",
-"a": "If only I had voted in the school election."
-},
-{
-"t": "order",
-"h": "Rewrite with TIME: Students should have had a say in the budget long ago.",
-"a": "It’s time students had a say in the budget."
-},
-{
-"t": "order",
-"h": "Rewrite with RATHER: I prefer that the council asks residents first.",
-"a": "I’d rather the council asked residents first."
-},
-{
-"t": "order",
-"h": "Rewrite with RATHER: I prefer being chosen by lottery to campaigning.",
-"a": "I’d rather be chosen by lottery than campaign."
-}
-]
-},
-{
-"id": "9.2r",
-"type": "article",
-"title": "9.2 Reading: Come for the pizza, stay for the power: why Boston let teenagers set its budget",
-"url": "https://www.theguardian.com/cities/2016/mar/31/boston-pizza-teenagers-budget-youth-lead-change",
-"intro": "The Guardian · 31 March 2016 · the first 620 of about 1,250 words. Read as far as the paragraph about the projects that have already been completed.",
-"ex": [
-{
-"t": "mc",
-"q": "The students meet after the working day at City Hall has ended.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "The new student expected to be spending real money.",
-"o": [
-"True",
-"False",
-"Not given"
+"to build houses",
+"to make space for more crops",
+"to sell the wood"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "More than 700 ideas were collected from the public.",
+"q": "What happened to Uruk’s soil?",
 "o": [
-"True",
-"False",
-"Not given"
+"It became too salty for farming.",
+"It washed away.",
+"It froze."
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Anyone in the city may vote on the final proposals.",
+"q": "How much more solar radiation did buildings absorb in 1870s Manhattan?",
 "o": [
-"True",
-"False",
-"Not given"
+"up to twice as much",
+"up to five times as much",
+"up to nine times as much"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "How was Savannah designed?",
+"o": [
+"with no trees at all",
+"so that no neighbourhood was more than a two-minute walk from a park",
+"around one huge central park"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "Boston’s scheme was the first of its kind for young people only.",
+"q": "How many trees has Singapore planted since 1967?",
 "o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "The number of young voters rose from 1,500 to 2,000.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "None of the winning projects has been finished yet.",
-"o": [
-"True",
-"False",
-"Not given"
+"over 120,000",
+"over 1.2 million",
+"over 12 million"
 ],
 "a": 1
-},
-{
-"t": "mc",
-"q": "Most change agents hope to work for the city later.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 2
-},
-{
-"t": "match",
-"p": [
-[
-"cavernous",
-"very large and empty inside"
-],
-[
-"allocate",
-"to give out money or resources for a purpose"
-],
-[
-"distill",
-"to reduce something to its most important parts"
-],
-[
-"came to fruition",
-"became real after being planned"
-]
-]
-}
-]
-},
-{
-"id": "9.2l",
-"type": "podcast",
-"title": "9.2 Podcast: What makes a good citizen?",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-251009",
-"intro": "BBC Learning English · 6 Minute English · 9 October 2025 · 6 min. Listen once for the quiz answer, then again for the questions.",
-"ex": [
-{
-"t": "mc",
-"q": "The programme’s question: What does the Ancient Greek word “polis” mean?",
-"o": [
-"vote",
-"people",
-"city"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "How do many people aged 18 to 30 feel about politicians?",
-"o": [
-"He saw trust in democratic institutions falling quickly.",
-"Italy, Hungary and Mozambique.",
-"Ignored."
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "What can children do in the Portuguese project’s assemblies?",
-"o": [
-"Propose improvements to their school community.",
-"Ignored.",
-"Listen and say whether they support each idea, or explain why not."
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "What do local politicians do there?",
-"o": [
-"He saw trust in democratic institutions falling quickly.",
-"Listen and say whether they support each idea, or explain why not.",
-"Italy, Hungary and Mozambique."
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Why did the founder start the project?",
-"o": [
-"Italy, Hungary and Mozambique.",
-"Ignored.",
-"He saw trust in democratic institutions falling quickly."
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "Where have similar programmes started?",
-"o": [
-"Listen and say whether they support each idea, or explain why not.",
-"Ignored.",
-"Italy, Hungary and Mozambique."
-],
-"a": 2
-}
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/251009_6_minute_english_what_makes_a_good_citizen_download.mp3"
-},
-{
-"id": "9.3v",
-"type": "vocab",
-"title": "9.3 Key words",
-"words": [
-{
-"w": "scandalous",
-"p": "adjective",
-"d": "causing public shock and disapproval",
-"e": "The newspaper called the minister’s behaviour scandalous.",
-"ru": "скандальный, возмутительный"
-},
-{
-"w": "at odds",
-"p": "phrase",
-"d": "in disagreement or conflict",
-"e": "Her views are at odds with those of her party.",
-"ru": "в противоречии"
-},
-{
-"w": "roam",
-"p": "verb",
-"d": "to move about freely without a fixed plan",
-"e": "As children we would roam the fields all summer.",
-"ru": "бродить"
-},
-{
-"w": "rigorously",
-"p": "adverb",
-"d": "very carefully and thoroughly",
-"e": "Every new medicine is rigorously tested.",
-"ru": "тщательно, строго"
-},
-{
-"w": "agency",
-"p": "noun",
-"d": "the power to make your own choices and act on them",
-"e": "Good teaching gives students more agency over their learning.",
-"ru": "свобода действий, самостоятельность"
-},
-{
-"w": "sceptic",
-"p": "noun",
-"d": "a person who doubts claims that others accept",
-"e": "Even the sceptics were impressed by the results.",
-"ru": "скептик"
-},
-{
-"w": "interdisciplinary",
-"p": "adjective",
-"d": "involving several subjects at once",
-"e": "The course takes an interdisciplinary approach to climate change.",
-"ru": "междисциплинарный"
-},
-{
-"w": "hone",
-"p": "verb",
-"d": "to improve a skill through practice",
-"e": "Practise every day to hone your pronunciation.",
-"ru": "оттачивать"
-}
-]
-},
-{
-"id": "9.3w",
-"type": "video",
-"title": "9.3 Video: The missing ingredient in how we learn",
-"yt": "mA1lnxfqHk8",
-"intro": "A TED-Ed video. Watch it once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
-"ex": [
-{
-"t": "mc",
-"q": "Which sentence is the best summary of the video?",
-"o": [
-"Play is a pleasant break that has no place in serious education.",
-"Several school models keep learning through play alive, and evidence suggests it works, though it demands a lot from teachers.",
-"Traditional lessons at desks have always been the main way children learn."
-],
-"a": 1
-},
-{
-"t": "tf",
-"q": "Kindergarten was welcomed by every government that saw it.",
-"a": false,
-"why": "Myth: Prussia banned it in 1851"
-},
-{
-"t": "tf",
-"q": "Separating play from learning is a very old idea.",
-"a": false,
-"why": "Myth: a relatively new one"
-},
-{
-"t": "tf",
-"q": "Montessori classrooms mix children of different ages.",
-"a": true,
-"why": "Fact: so they learn from each other"
-},
-{
-"t": "tf",
-"q": "Learning through play is only for young children.",
-"a": false,
-"why": "Myth: universities use it too"
-},
-{
-"t": "mc",
-"q": "Fröbel’s school was banned by Prussia in …",
-"o": [
-"fall behind",
-"1851",
-"spatial reasoning"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "The strict model separated learning time from …",
-"o": [
-"spatial reasoning",
-"play time",
-"geometry"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Fröbel’s toys taught volume, density and …",
-"o": [
-"1851",
-"spatial reasoning",
-"geometry"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "Montessori classrooms have mixed ages and low …",
-"o": [
-"direct their own learning",
-"fall behind",
-"teacher to student ratios"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "Reggio Emilia schools especially let students …",
-"o": [
-"direct their own learning",
-"geometry",
-"30 studies"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Sceptics fear children will avoid subjects and …",
-"o": [
-"fall behind",
-"1851",
-"spatial reasoning"
-],
-"a": 0
 }
 ]
 },
 {
 "id": "9.3g",
 "type": "grammar",
-"title": "9.3 Grammar: Past and present habits",
-"rule": "<p><b>How things were, and how things are</b></p><ul><li><b>used to</b> + verb  (past habit or state, no longer true)</li><li><b>would</b> + verb  (repeated past action, not states)</li><li><b>be used to</b> + noun / -ing  (familiar, not strange)</li><li><b>get used to</b> + noun / -ing  (become familiar)</li><li><b>tend to</b> + verb  (usually)</li><li><b>keep</b> + -ing  (repeated, often annoying)</li></ul>",
+"title": "9.3 Grammar: The more…, the more…",
+"rule": "<p><b>the + comparative …, the + comparative …:</b> The more trees a street has, the cooler it is., The denser a city grows, the more parks it needs. — <i>adjectives: the cooler, the more dangerous</i></p><p><b>the more / the less / the fewer + noun:</b> The more traffic there is, the worse people sleep., The fewer trees there are, the more stormwater floods the streets. — <i>fewer + countable · less + uncountable</i></p><p><b>short forms:</b> The sooner, the better., The bigger, the better. — <i>no verb needed</i></p>",
 "ex": [
 {
-"t": "order",
-"h": "Rewrite with USED: In the past, children learned mostly through play.",
-"a": "Children used to learn mostly through play."
-},
-{
-"t": "order",
-"h": "Rewrite with WOULD: Every afternoon my grandmother took us to the river to look for stones.",
-"a": "Every afternoon my grandmother would take us to the river to look for stones."
-},
-{
-"t": "order",
-"h": "Rewrite with USED: Beanbags felt strange to them at first, but now they feel normal.",
-"a": "They are used to beanbags now."
-},
-{
-"t": "order",
-"h": "Rewrite with GET: The teachers will need time before the new rooms feel comfortable.",
-"a": "The teachers will need time to get used to the new rooms."
-},
-{
-"t": "order",
-"h": "Rewrite with TEND: Smaller countries usually do better in the rankings.",
-"a": "Smaller countries tend to do better in the rankings."
-},
-{
-"t": "order",
-"h": "Rewrite with KEEPS: My brother interrupts the lesson again and again.",
-"a": "My brother keeps interrupting the lesson."
-}
+"t": "gap",
+"q": "The more trees a street has, the ___ it is in summer. (cool)",
+"a": [
+"cooler"
 ]
 },
 {
-"id": "9.3r",
-"type": "article",
-"title": "9.3 Reading: ‘The impact has been profound’: the headteacher bringing play back to the classroom",
-"url": "https://www.theguardian.com/education/2025/jun/11/headteacher-bringing-play-based-learning-back-to-classroom-tina-farr",
-"intro": "The Guardian · 11 June 2025 · about 700 words. Read the whole article.",
-"ex": [
-{
-"t": "mc",
-"q": "In the year 2 class, children often run a pretend shop.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "In most primary schools, play-based learning continues until age eight.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "The idea of bringing play into lessons came from one of the school’s teachers.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "The head needed special permission to change the school day.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "The year 5 classroom had its tables and chairs removed.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "The new furniture was very expensive.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "The school passed its inspection.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Other schools in the city have copied the approach.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 2
-},
-{
-"t": "match",
-"p": [
-[
-"championed",
-"supported and spoke in favour of"
-],
-[
-"eureka moment",
-"a moment of sudden discovery"
-],
-[
-"cramped",
-"too small for the people in it"
-],
-[
-"overwhelming",
-"too strong or intense to cope with"
+"t": "gap",
+"q": "The more traffic there is, the ___ people sleep. (bad)",
+"a": [
+"worse"
 ]
+},
+{
+"t": "gap",
+"q": "The ___ a city grows, the more green space it needs. (dense)",
+"a": [
+"denser"
+]
+},
+{
+"t": "gap",
+"q": "We should plant trees now: the sooner, the ___.",
+"a": [
+"better"
+]
+},
+{
+"t": "gap",
+"q": "The further you live from a park, the ___ you walk.",
+"a": [
+"less"
+]
+},
+{
+"t": "gap",
+"q": "The ___ trees there are, the more stormwater floods the streets.",
+"a": [
+"fewer"
+]
+},
+{
+"t": "gap",
+"q": "___ more time patients spend near trees, the faster they recover.",
+"a": [
+"The"
+]
+},
+{
+"t": "gap",
+"q": "The bigger the city, the ___ important its parks become.",
+"a": [
+"more"
 ]
 }
 ]
 },
 {
-"id": "9.3l",
-"type": "podcast",
-"title": "9.3 Podcast: Which country has the best schools?",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-250116",
-"intro": "BBC Learning English · 6 Minute English · 16 January 2025 · 6 min. Listen once for the quiz answer, then again for the questions.",
-"ex": [
-{
-"t": "mc",
-"q": "The programme’s question: In 2022 Singapore came top of the reading rankings. Which country came second?",
-"o": [
-"the USA",
-"Ireland",
-"the UK"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "How often are the international tests carried out?",
-"o": [
-"He does not want to segregate students.",
-"Every three years.",
-"People doubted that very different countries could be compared fairly."
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Why were the tests contentious at first?",
-"o": [
-"People doubted that very different countries could be compared fairly.",
-"That all pupils reach a certain standard, regardless of background.",
-"Every three years."
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "What kind of countries tend to do well?",
-"o": [
-"People doubted that very different countries could be compared fairly.",
-"Smaller ones, such as Singapore, Estonia and Taiwan.",
-"Every three years."
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "What do the most successful systems make sure of?",
-"o": [
-"He does not want to segregate students.",
-"Every three years.",
-"That all pupils reach a certain standard, regardless of background."
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "Why does the Estonian head teacher reject ability groups?",
-"o": [
-"He does not want to segregate students.",
-"People doubted that very different countries could be compared fairly.",
-"Smaller ones, such as Singapore, Estonia and Taiwan."
-],
-"a": 0
-}
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/250116_6_minute_english_which_country_has_the_best_schools_download.mp3"
+"id": "s",
+"type": "speaking",
+"title": "Speaking: photos, discussion and opinions",
+"ex": []
 },
 {
 "id": "c",
@@ -11343,114 +7269,123 @@ IFX.course({
 "ex": [
 {
 "t": "mc",
-"q": "Which word means: “the leaves of plants and trees”?",
+"q": "Which word or phrase means: “to decide officially how money or resources will be used”?",
 "o": [
-"foliage",
-"scandalous",
-"corruption"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Which word means: “in disagreement or conflict”?",
-"o": [
-"sacred",
-"at odds",
-"corruption"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Which word means: “to make something dirty or harmful by adding a dangerous substance”?",
-"o": [
-"densely",
-"exclude",
-"contaminate"
+"soundscape",
+"densely populated",
+"allocate"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "Which word means: “the variety of plants and animals living in a place”?",
+"q": "Which word or phrase means: “to collect ideas or help from a large number of people”?",
 "o": [
-"sceptic",
-"biodiversity",
-"expertise"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Which word means: “to deliberately leave someone out”?",
-"o": [
-"exclude",
-"partisan",
-"at odds"
+"crowdsource",
+"soundscape",
+"decibel"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "We need someone with legal ___.",
+"q": "Which word or phrase means: “to give someone the power or confidence to act”?",
 "o": [
-"agency",
-"expertise",
-"sacred"
+"art installation",
+"empower",
+"contaminate"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "Voters want more ___ from the people they elect.",
+"q": "Which word or phrase means: “an activity that copies a real situation, often for practice”?",
 "o": [
-"accountability",
-"biodiversity",
-"contaminated"
+"sacred",
+"simulation",
+"stormwater"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a unit for measuring how loud a sound is”?",
+"o": [
+"crowdsource",
+"decibel",
+"squeaky"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to deal with or cope with something difficult”?",
+"o": [
+"municipal",
+"handle",
+"empower"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “making a short, high sound”?",
+"o": [
+"squeaky",
+"contaminate",
+"stormwater"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Dark roofs ___ more heat from the sun.",
+"q": "Which word or phrase means: “all the sounds that you hear in a particular place”?",
 "o": [
-"expertise",
-"absorb",
-"excluded"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Roots help to ___ toxins out of the soil.",
-"o": [
-"corruption",
-"filter",
+"handle",
+"soundscape",
 "biodiversity"
 ],
 "a": 1
 },
 {
-"t": "match",
-"p": [
-[
-"hone",
-"to improve a skill through practice"
+"t": "mc",
+"q": "Which word or phrase means: “supplying water to land so that crops can grow”?",
+"o": [
+"densely populated",
+"irrigation",
+"allocate"
 ],
-[
-"interdisciplinary",
-"involving several subjects at once"
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “holy and deserving great respect”?",
+"o": [
+"feasible",
+"biodiversity",
+"sacred"
 ],
-[
-"appoint",
-"to choose someone officially for a job"
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “water from heavy rain that flows over the ground”?",
+"o": [
+"filter",
+"stormwater",
+"densely populated"
 ],
-[
-"corruption",
-"dishonest behaviour by people in power"
-]
-]
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to remove dirt or harmful substances from a liquid or gas”?",
+"o": [
+"hearing loss",
+"decibel",
+"filter"
+],
+"a": 2
 }
 ]
 }
@@ -11460,6 +7395,21 @@ IFX.course({
 "id": "u10",
 "title": "Culture and the good life",
 "topic": "Lessons 10.1–10.3",
+"talk": [
+"Photo talk · Imagine a photo of four smiling friends standing together in an autumn park. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a grandfather and his grandson playing chess at home. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · How can a college help students flourish? Talk about: a mentor for every new student, weekly volunteering in the community, clubs instead of homework on Fridays, free sports for everyone, lessons on managing money, a phone-free lunch break.",
+"Could a poem help you understand a scientific topic better than an article?",
+"Why do you think poetry can help people cope with difficult times?",
+"Photo talk · Imagine a photo of a woman performing a poem into a microphone on stage. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a young woman writing in a notebook on a bench outdoors. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · How can we get students excited about poetry? Talk about: an open mic night, poems on posters around the college, a competition to turn science into verse, a visit from a professional poet, poetry in different languages, a song-lyrics workshop.",
+"Discuss and decide · How can the gallery attract young visitors? Talk about: no labels: visitors guess the meaning, videos of artists explaining their work, late opening with live music, a wall for visitors’ own art, free entry for under-25s, an app with different interpretations.",
+"Photo talk · Imagine a photo of a visitor looking at old paintings on a green wall in a gallery. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of gentle waves washing over smooth sand on an empty beach. Describe it for one minute: who, where, what is happening, how they feel.",
+"If a song makes you happy, does it matter what the singer meant?",
+"Should schools teach one “correct” interpretation of a poem?"
+],
 "lessons": [
 {
 "id": "10.1v",
@@ -11467,163 +7417,147 @@ IFX.course({
 "title": "10.1 Key words",
 "words": [
 {
-"w": "gratefulness",
-"p": "noun",
-"d": "the feeling of being thankful",
-"e": "Her letter was full of gratefulness for everything we had done.",
-"ru": "благодарность"
-},
-{
-"w": "misfortune",
-"p": "noun",
-"d": "bad luck, or an unlucky event",
-"e": "He had the misfortune to lose his job and his flat in the same month.",
-"ru": "несчастье, невезение"
-},
-{
-"w": "radiate",
+"w": "flourish",
 "p": "verb",
-"d": "to show a feeling clearly and strongly",
-"e": "The children radiated excitement on the first day of the holidays.",
-"ru": "излучать"
+"d": "to live a full, healthy and successful life; to grow well",
+"e": "Children flourish when they feel safe and loved.",
+"ru": "процветать"
 },
 {
-"w": "spontaneously",
-"p": "adverb",
-"d": "naturally and without planning",
-"e": "The crowd spontaneously began to sing.",
-"ru": "спонтанно"
-},
-{
-"w": "bereavement",
+"w": "wellbeing",
 "p": "noun",
-"d": "the loss of someone close through death",
-"e": "The company gives staff three days’ leave after a bereavement.",
-"ru": "тяжёлая утрата"
+"d": "the state of being healthy, happy and comfortable",
+"e": "Exercise is good for your wellbeing.",
+"ru": "благополучие"
 },
 {
-"w": "oppression",
+"w": "intimate",
+"p": "adjective",
+"d": "very close and personal",
+"e": "Everyone needs at least one intimate friend.",
+"ru": "близкий, личный"
+},
+{
+"w": "prosperous",
+"p": "adjective",
+"d": "rich and successful",
+"e": "It is one of the most prosperous countries in the world.",
+"ru": "процветающий, зажиточный"
+},
+{
+"w": "sense of purpose",
 "p": "noun",
-"d": "cruel and unfair treatment by people in power",
-"e": "The novel describes a people’s long struggle against oppression.",
-"ru": "угнетение"
+"d": "a feeling that your life has a meaning or aim",
+"e": "Volunteering gave her a sense of purpose.",
+"ru": "чувство цели"
 },
 {
-"w": "scarcity",
+"w": "financial security",
 "p": "noun",
-"d": "a situation in which there is not enough of something",
-"e": "The drought caused a scarcity of clean water.",
-"ru": "дефицит, нехватка"
+"d": "having enough money to live without worrying",
+"e": "A steady job brings financial security.",
+"ru": "финансовая стабильность"
 },
 {
-"w": "rush",
+"w": "outscore",
 "p": "verb",
-"d": "to move or do something too quickly",
-"e": "Don’t rush your breakfast; there is plenty of time.",
-"ru": "спешить, торопить"
+"d": "to get a higher score than someone or something",
+"e": "Poorer countries outscored richer ones on meaning.",
+"ru": "набирать больше баллов"
+},
+{
+"w": "longitudinal",
+"p": "adjective",
+"d": "following the same people over a long period",
+"e": "It is a longitudinal study lasting five years.",
+"ru": "долгосрочный (об исследовании)"
 }
 ]
 },
 {
-"id": "10.1w",
-"type": "video",
-"title": "10.1 Video: How to increase your happiness",
-"yt": "m4Ics03xzUQ",
-"intro": "A TED-Ed video. Watch it once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"id": "10.1r",
+"type": "reading",
+"title": "10.1 Reading: What makes a life go well?",
+"text": "What makes a life go well? To find out, researchers led by Harvard and Baylor universities, working with the polling company Gallup, launched one of the largest studies of wellbeing ever carried out. The Global Flourishing Study questions more than 200,000 people in 22 countries on six continents. It is longitudinal: the same people will be surveyed every year for five years.\n\nMost wellbeing surveys simply ask people how satisfied they are with their lives. This one goes further. It measures seven areas: happiness, health, meaning, character, relationships, financial security and spiritual wellbeing. Together, these produce a single score for flourishing, the sense that a whole life, and not just a mood, is going well.\n\nThe first results, published in April 2025, surprised even the researchers. Indonesia came first, ahead of countries such as Mexico and the Philippines. Japan came last, and the United Kingdom was 20th out of 22, with only Turkey and Japan below it. Sweden, which is often near the top of happiness rankings, finished in the middle.\n\nThe reason seems to be that money is not everything. People in prosperous countries scored higher on financial security, but many middle-income countries outscored them on meaning, relationships and kindness. Japan is wealthy and its people live long lives, yet its respondents were the least likely to say that they had an intimate friend.\n\nPerhaps the most worrying finding concerns age. Earlier studies suggested that people are happiest when young and old, with a dip in middle age. In this study, however, young adults scored lowest, and flourishing rose later in life. Professor Tyler VanderWeele, one of the leaders of the study, says this raises the question of whether societies are investing enough in their young people. Good relationships with parents and good health in childhood were linked to flourishing in adulthood almost everywhere.\n\nWritten by IF Academy from The Guardian article “UK among lowest-ranked countries for ‘human flourishing’ in wellbeing study” (30 April 2025) and reports of the Global Flourishing Study.",
 "ex": [
 {
-"t": "mc",
-"q": "Which sentence is the best summary of the video?",
-"o": [
-"Happy people are grateful because they have been lucky in life.",
-"Gratefulness leads to happiness, and anyone can practise it, moment by moment, by stopping, looking and acting.",
-"Happiness depends on reaching important goals and owning valuable things."
-],
-"a": 1
-},
-{
 "t": "tf",
-"q": "People who have everything they need are always happy.",
+"q": "The richest countries came top of the study.",
 "a": false,
-"why": "Myth: many want more and stay unhappy"
+"why": "Myth: Indonesia came first"
 },
 {
 "t": "tf",
-"q": "Gratefulness needs something valuable that is truly given.",
+"q": "The study measured more than happiness.",
 "a": true,
-"why": "Fact: both must come together"
+"why": "Fact: seven areas of life"
 },
 {
 "t": "tf",
-"q": "We should be grateful for everything, even war.",
+"q": "In this study, young adults flourished most.",
 "a": false,
-"why": "Myth: for the opportunity in each moment"
+"why": "Myth: they scored lowest"
 },
 {
 "t": "tf",
-"q": "The method has three simple steps.",
+"q": "Close relationships in childhood were linked to flourishing later.",
 "a": true,
-"why": "Fact: stop, look, go"
+"why": "Fact"
 },
 {
 "t": "mc",
-"q": "Many people think happiness makes us …",
+"q": "Why is the study described as longitudinal?",
 "o": [
-"scarcity",
-"grateful",
-"stop signs into our lives"
+"It covers six continents.",
+"The same people are surveyed every year for five years.",
+"It has a very long questionnaire.",
+"It was written by many researchers."
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "Gratefulness arises when something is valuable and …",
+"q": "How many areas of life does the study measure?",
 "o": [
-"stop, look, go",
-"really given",
-"grateful"
+"three",
+"five",
+"seven",
+"twenty-two"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Where did the United Kingdom finish?",
+"o": [
+"first",
+"in the middle",
+"20th",
+"last"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What did prosperous countries score higher on?",
+"o": [
+"meaning",
+"kindness",
+"relationships",
+"financial security"
+],
+"a": 3
+},
+{
+"t": "mc",
+"q": "What does Professor VanderWeele suggest?",
+"o": [
+"Older people need more money.",
+"Societies may not be investing enough in young people.",
+"Happiness surveys are useless.",
+"Japan should copy Indonesia."
 ],
 "a": 1
-},
-{
-"t": "mc",
-"q": "Every moment is described as …",
-"o": [
-"the loss of a friend",
-"scarcity",
-"a gift"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "We cannot be grateful for violence, war or …",
-"o": [
-"stop signs into our lives",
-"grateful",
-"the loss of a friend"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "The three steps of the method are …",
-"o": [
-"really given",
-"stop signs into our lives",
-"stop, look, go"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "To stop more often, we need to build …",
-"o": [
-"the loss of a friend",
-"stop, look, go",
-"stop signs into our lives"
-],
-"a": 2
 }
 ]
 },
@@ -11631,219 +7565,65 @@ IFX.course({
 "id": "10.1g",
 "type": "grammar",
 "title": "10.1 Grammar: Whatever, however, no matter",
-"rule": "<p><b>It does not matter what, when or how</b></p><ul><li><b>whatever</b>  (any thing at all)</li><li><b>whenever / wherever</b>  (any time / any place)</li><li><b>whoever</b>  (any person)</li><li><b>however</b> + adjective or adverb  (to any degree)</li><li><b>no matter what / how / where</b> + clause</li><li><b>whichever</b>  (any one from a limited choice)</li></ul>",
+"rule": "<p><b>whatever · whoever · whichever:</b> Whatever your income, friendship matters., Whoever you are, you need a sense of purpose. — <i>= no matter what / who / which</i></p><p><b>however + adjective / adverb:</b> However rich a country is, money is not enough., However hard I try, I can’t relax. — <i>= no matter how</i></p><p><b>wherever · whenever · no matter + question word:</b> Wherever people live, they need close friends., No matter how old you are, you can still flourish. — <i>no matter what / how / where + clause</i></p>",
 "ex": [
 {
-"t": "order",
-"h": "Rewrite with WHATEVER: It does not matter what life offers you; respond to the opportunity.",
-"a": "Whatever life offers you, respond to the opportunity."
-},
-{
-"t": "order",
-"h": "Rewrite with HOWEVER: It does not matter how busy you are; stop for a moment each day.",
-"a": "However busy you are, stop for a moment each day."
-},
-{
-"t": "order",
-"h": "Rewrite with WHENEVER: Any time I feel stressed, I make a cup of tea.",
-"a": "Whenever I feel stressed, I make a cup of tea."
-},
-{
-"t": "order",
-"h": "Rewrite with WHOEVER: Anyone who helped you today deserves a thank-you.",
-"a": "Whoever helped you today deserves a thank-you."
-},
-{
-"t": "order",
-"h": "Rewrite with WHEREVER: She finds something to enjoy in every place she goes.",
-"a": "Wherever she goes, she finds something to enjoy."
-},
-{
-"t": "order",
-"h": "Rewrite with NO MATTER: It does not matter what happens; there is always something to be grateful for.",
-"a": "No matter what happens, there is always something to be grateful for."
-}
+"t": "gap",
+"q": "___ rich a country is, money alone cannot make people flourish.",
+"a": [
+"However"
 ]
 },
 {
-"id": "10.1r",
-"type": "article",
-"title": "10.1 Reading: UK among lowest-ranked countries for ‘human flourishing’ in wellbeing study",
-"url": "https://www.theguardian.com/science/2025/apr/30/uk-among-lowest-ranked-countries-for-human-flourishing-in-wellbeing-study",
-"intro": "The Guardian · 30 April 2025 · about 710 words. Read the whole article.",
-"ex": [
-{
-"t": "mc",
-"q": "The study rated 22 countries on six continents.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "The UK was ranked in the top half.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Indonesia came first.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "The results are very similar to the World Happiness Report.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Scores for meaning in life tended to be lower in richer countries.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "The study proves that religion causes people to flourish.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "In the UK, the youngest adults scored lower than people over 80.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Most participants answered the survey online.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 2
-},
-{
-"t": "match",
-"p": [
-[
-"hinders",
-"makes something more difficult"
-],
-[
-"flurry",
-"a sudden burst of activity"
-],
-[
-"tentative",
-"not certain or final"
-],
-[
-"disparity",
-"a large difference"
+"t": "gap",
+"q": "___ your age, it is never too late to make new friends.",
+"a": [
+"Whatever"
 ]
+},
+{
+"t": "gap",
+"q": "No ___ how busy you are, find time for the people you love.",
+"a": [
+"matter"
+]
+},
+{
+"t": "gap",
+"q": "___ people live, they need a sense of purpose.",
+"a": [
+"Wherever"
+]
+},
+{
+"t": "gap",
+"q": "___ wins the prize will receive a year of free lessons.",
+"a": [
+"Whoever"
+]
+},
+{
+"t": "gap",
+"q": "Call me ___ you feel lonely, day or night.",
+"a": [
+"whenever"
+]
+},
+{
+"t": "gap",
+"q": "You can choose ___ of the three courses suits you best.",
+"a": [
+"whichever"
+]
+},
+{
+"t": "gap",
+"q": "No matter ___ happens, we will support you.",
+"a": [
+"what"
 ]
 }
 ]
-},
-{
-"id": "10.1l",
-"type": "podcast",
-"title": "10.1 Podcast: Are you flourishing?",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-250807",
-"intro": "BBC Learning English · 6 Minute English · 7 August 2025 · 6 min. Listen once for the quiz answer, then again for the questions.",
-"ex": [
-{
-"t": "mc",
-"q": "The programme’s question: In the Global Flourishing Study, which country came out on top overall?",
-"o": [
-"Indonesia",
-"Denmark",
-"Brazil"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "How is flourishing different from wellbeing?",
-"o": [
-"It means your whole life is good, not just that you feel well.",
-"On meaning, relationships, kindness and social connection.",
-"It increased."
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Where did middle-income countries score higher?",
-"o": [
-"On meaning, relationships, kindness and social connection.",
-"To enjoy it slowly and mindfully.",
-"It increased."
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "What happened to flourishing after the age of 50?",
-"o": [
-"Practise gratitude, show kindness and celebrate your achievements.",
-"To enjoy it slowly and mindfully.",
-"It increased."
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "Which three simple things does the psychologist recommend?",
-"o": [
-"Practise gratitude, show kindness and celebrate your achievements.",
-"To enjoy it slowly and mindfully.",
-"On meaning, relationships, kindness and social connection."
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "What does it mean to savour something?",
-"o": [
-"To enjoy it slowly and mindfully.",
-"It increased.",
-"It means your whole life is good, not just that you feel well."
-],
-"a": 0
-}
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/250807_6_minute_english_are_you_flourishing_download.mp3"
 },
 {
 "id": "10.2v",
@@ -11851,311 +7631,60 @@ IFX.course({
 "title": "10.2 Key words",
 "words": [
 {
-"w": "conjure up",
-"p": "phrasal verb",
-"d": "to make a picture or feeling appear in someone’s mind",
-"e": "The smell of the sea conjured up memories of my childhood.",
-"ru": "вызывать (образ, воспоминание)"
-},
-{
-"w": "roundabout",
-"p": "adjective",
-"d": "not direct",
-"e": "He gave a long, roundabout answer and never said no.",
-"ru": "окольный, уклончивый"
-},
-{
-"w": "abstract",
-"p": "adjective",
-"d": "based on ideas rather than real things you can see or touch",
-"e": "Freedom is an abstract idea that is hard to define.",
-"ru": "абстрактный"
-},
-{
-"w": "precise",
-"p": "adjective",
-"d": "exact and accurate",
-"e": "We need the precise figures, not a rough guess.",
-"ru": "точный"
-},
-{
-"w": "paradox",
+"w": "open mic night",
 "p": "noun",
-"d": "a statement or situation that seems impossible because it contains two opposite facts",
-"e": "It is a paradox that the more choices we have, the less satisfied we feel.",
-"ru": "парадокс"
+"d": "a live event where anyone can go on stage to perform",
+"e": "She read her first poem at an open mic night.",
+"ru": "открытый микрофон"
 },
 {
-"w": "simile",
+"w": "touch your soul",
+"p": "idiom",
+"d": "to affect you very deeply",
+"e": "That song really touched my soul.",
+"ru": "тронуть до глубины души"
+},
+{
+"w": "jargon",
 "p": "noun",
-"d": "a comparison using “like” or “as”",
-"e": "“As brave as a lion” is a well-known simile.",
-"ru": "сравнение (в стилистике)"
+"d": "special words used by a particular profession or group",
+"e": "Doctors often use medical jargon.",
+"ru": "профессиональный жаргон"
 },
 {
-"w": "extend",
+"w": "impenetrable",
+"p": "adjective",
+"d": "impossible to understand",
+"e": "The report was full of impenetrable language.",
+"ru": "непостижимый, непонятный"
+},
+{
+"w": "turn-off",
+"p": "noun",
+"d": "something that makes people lose interest",
+"e": "Long instructions are a real turn-off.",
+"ru": "то, что отталкивает"
+},
+{
+"w": "get goosebumps",
+"p": "idiom",
+"d": "to feel small bumps on your skin because of cold, fear or strong emotion",
+"e": "I get goosebumps every time I hear that poem.",
+"ru": "покрыться мурашками"
+},
+{
+"w": "recite",
 "p": "verb",
-"d": "to make something longer or larger",
-"e": "The writer extended the image of the storm across the whole chapter.",
-"ru": "расширять, продлевать"
+"d": "to say a poem or text aloud from memory",
+"e": "He recited a poem at his grandmother’s birthday.",
+"ru": "декламировать"
 },
 {
-"w": "convey",
-"p": "verb",
-"d": "to communicate an idea or feeling",
-"e": "Her face conveyed more than words could.",
-"ru": "передавать (смысл, чувство)"
-}
-]
-},
-{
-"id": "10.2w",
-"type": "video",
-"title": "10.2 Video: The art of the metaphor",
-"yt": "A0edKgL9EgM",
-"intro": "A TED-Ed video. Watch it once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
-"ex": [
-{
-"t": "mc",
-"q": "Which sentence is the best summary of the video?",
-"o": [
-"Metaphors are decorations that make simple ideas harder to understand.",
-"Metaphors use images and the senses to let us feel and know things directly, which is why they are at the heart of poetry.",
-"Good writers avoid metaphors because they say things that are not true."
-],
-"a": 1
-},
-{
-"t": "tf",
-"q": "A metaphor talks about one thing by describing another.",
-"a": true,
-"why": "Fact: that is the definition"
-},
-{
-"t": "tf",
-"q": "Metaphors are true or false, like scientific statements.",
-"a": false,
-"why": "Myth: they are art, not science"
-},
-{
-"t": "tf",
-"q": "A simile openly admits that it is making a comparison.",
-"a": true,
-"why": "Fact: with “like” or “as”"
-},
-{
-"t": "tf",
-"q": "Metaphors live only in nouns.",
-"a": false,
-"why": "Myth: also in verbs and adjectives"
-},
-{
-"t": "mc",
-"q": "A metaphor talks about one thing by …",
-"o": [
-"handles on a door",
-"describing something else",
-"comparison"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Before abstract ideas, we know the world through …",
-"o": [
-"confused",
-"our senses",
-"handles on a door"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "A metaphor isn’t true or untrue: it is …",
-"o": [
-"art, not science",
-"our senses",
-"handles on a door"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "A bad metaphor leaves you …",
-"o": [
-"confused",
-"feel things directly",
-"describing something else"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "A simile is a metaphor that admits it is making a …",
-"o": [
-"describing something else",
-"our senses",
-"comparison"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "Similes tend to make you think; metaphors let you …",
-"o": [
-"describing something else",
-"feel things directly",
-"handles on a door"
-],
-"a": 1
-}
-]
-},
-{
-"id": "10.2g",
-"type": "grammar",
-"title": "10.2 Grammar: Comparisons and as if",
-"rule": "<p><b>Comparing one thing to another</b></p><ul><li><b>as</b> + adjective + <b>as</b>  (as strong as a tree)</li><li><b>like</b> + noun  (the fog moved like a cat)</li><li><b>as if / as though</b> + clause</li><li><b>as if</b> + past simple or <b>were</b>  (an unreal comparison)</li><li><b>look / sound / feel / smell like</b> + noun</li><li><b>the way</b> + clause  (she sings the way birds do)</li></ul>",
-"ex": [
-{
-"t": "order",
-"h": "Rewrite with LIKE: The fog moved silently, in the manner of a cat.",
-"a": "The fog moved silently, like a cat."
-},
-{
-"t": "order",
-"h": "Rewrite with AS IF: He spoke to us. It seemed he was our father, but he was not.",
-"a": "He spoke to us as if he were our father."
-},
-{
-"t": "order",
-"h": "Rewrite with SOUNDED: Her voice reminded me of warm honey.",
-"a": "Her voice sounded like warm honey."
-},
-{
-"t": "order",
-"h": "Rewrite with AS THOUGH: The room was silent; it seemed that nobody was breathing.",
-"a": "The room was silent, as though nobody were breathing."
-},
-{
-"t": "order",
-"h": "Rewrite with AS: The old man was very strong, like a tree.",
-"a": "The old man was as strong as a tree."
-},
-{
-"t": "order",
-"h": "Rewrite with LIKE: The world is a stage. (Make it a simile.)",
-"a": "The world is like a stage."
-}
-]
-},
-{
-"id": "10.2r",
-"type": "article",
-"title": "10.2 Reading: Poetry sales boom as Instagram and Facebook take work to new audiences",
-"url": "https://www.theguardian.com/books/2023/dec/24/poetry-sales-boom-as-instagram-and-facebook-take-work-to-new-audiences",
-"intro": "The Observer, on theguardian.com · 24 December 2023 · about 830 words. Read the whole article.",
-"ex": [
-{
-"t": "mc",
-"q": "The poet featured received her first publishing contract only the year before.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Her success came mainly through traditional bookshops.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Poetry sales were the highest for at least ten years.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "She published several books herself before a publisher signed her.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Shops knew at once which section to put her books in.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "According to the Poetry Society, readers are now younger and more varied.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Every expert quoted welcomes the social media boom.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Her books have been translated into more than ten languages.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 2
-},
-{
-"t": "match",
-"p": [
-[
-"vicissitudes",
-"the changes of fortune in life"
-],
-[
-"eclectic",
-"including many different styles or kinds"
-],
-[
-"emboldened",
-"made braver or more confident"
-],
-[
-"chimes with",
-"fits well or agrees with"
-]
-]
+"w": "verse",
+"p": "noun",
+"d": "writing arranged in lines with rhythm; poetry",
+"e": "The story is told in verse.",
+"ru": "стихи, стихотворная форма"
 }
 ]
 },
@@ -12164,11 +7693,36 @@ IFX.course({
 "type": "podcast",
 "title": "10.2 Podcast: The power of poetry",
 "page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260604",
-"intro": "BBC Learning English · 6 Minute English · 4 June 2026 · 6 min. Listen once for the quiz answer, then again for the questions.",
+"series": "6 Minute English",
+"intro": "BBC Learning English · 6 Minute English · 4 Jun 2026 · 6 min. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
+"t": "tf",
+"q": "Maria believes open mic nights can lift your mood.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "The Hot Poets perform at events such as the UN climate conference.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "The poet says scientists always explain their research clearly.",
+"a": false,
+"why": "False: jargon can make it impenetrable"
+},
+{
+"t": "tf",
+"q": "The poem about the study is completely serious.",
+"a": false,
+"why": "False: it is playful but critical"
+},
+{
 "t": "mc",
-"q": "The programme’s question: Repeating the same first sound across several words, as in “the positive power of poetry”, is called…",
+"q": "Repeating the same first sound in several words, as in “the positive power of poetry”, is called…",
 "o": [
 "assonance",
 "alliteration",
@@ -12178,56 +7732,129 @@ IFX.course({
 },
 {
 "t": "mc",
-"q": "Why does one presenter rarely read poetry?",
+"q": "Where did the reporter Maria read her poem?",
 "o": [
-"Its jargon makes it impenetrable.",
-"A live event where anyone can perform.",
-"He finds it difficult to understand."
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "What is an open mic night?",
-"o": [
-"A live event where anyone can perform.",
-"Its jargon makes it impenetrable.",
-"It gave her goosebumps; it said what she wished she could say."
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "What do the “Hot Poets” do at climate conferences?",
-"o": [
-"A live event where anyone can perform.",
-"They turn the scientific research into poems and perform them.",
-"Its jargon makes it impenetrable."
+"on the radio",
+"at an open mic night",
+"at a wedding"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "Why do many people find science a turn-off?",
+"q": "Who was her poem written for?",
 "o": [
-"Its jargon makes it impenetrable.",
-"He finds it difficult to understand.",
-"They turn the scientific research into poems and perform them."
+"her mother",
+"a close friend who had had a stroke",
+"her students"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What do the Hot Poets do?",
+"o": [
+"They turn scientific research into poems and perform them.",
+"They write songs for films.",
+"They teach poetry in schools."
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "How did the scientist react to the poem about her study?",
+"q": "What was the study behind the poet’s poem about?",
 "o": [
-"It gave her goosebumps; it said what she wished she could say.",
-"They turn the scientific research into poems and perform them.",
-"He finds it difficult to understand."
+"space travel",
+"biodiversity",
+"artificial intelligence"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What example of jargon is given?",
+"o": [
+"“precipitation” for “rain”",
+"“velocity” for “speed”",
+"“illumination” for “light”"
 ],
 "a": 0
-}
+},
+{
+"t": "mc",
+"q": "How did the scientist react to the poem?",
+"o": [
+"She found it confusing.",
+"It gave her goosebumps and said what she wished she could say.",
+"She asked for changes."
 ],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/260604_6_minute_english_the_power_of_poetry_download.mp3"
+"a": 1
+}
+]
+},
+{
+"id": "10.2g",
+"type": "grammar",
+"title": "10.2 Grammar: Adverb + adjective collocations",
+"rule": "<p><b>deeply · highly:</b> a deeply moving poem, deeply personal · highly technical · highly recommended — <i>deeply + feelings · highly + qualities and opinions</i></p><p><b>utterly · completely · totally (with extreme adjectives):</b> utterly impenetrable, completely different · totally exhausted — <i>not very impenetrable</i></p><p><b>strikingly · surprisingly · painfully:</b> strikingly beautiful images, surprisingly funny · painfully honest — <i>adverb adds an attitude</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "It was a ___ moving poem about friendship. (d…)",
+"a": [
+"deeply"
+]
+},
+{
+"t": "gap",
+"q": "Without explanation, the research is ___ impenetrable. (u…)",
+"a": [
+"utterly"
+]
+},
+{
+"t": "gap",
+"q": "The study was ___ technical, so the poet simplified it. (h…)",
+"a": [
+"highly"
+]
+},
+{
+"t": "gap",
+"q": "The poem was ___ funny, considering its serious subject. (s…)",
+"a": [
+"surprisingly"
+]
+},
+{
+"t": "gap",
+"q": "Her performance was ___ honest about her feelings. (p…)",
+"a": [
+"painfully"
+]
+},
+{
+"t": "gap",
+"q": "Reading a poem aloud is ___ different from reading it silently. (c…)",
+"a": [
+"completely"
+]
+},
+{
+"t": "gap",
+"q": "I would ___ recommend the open mic night to anyone. (h…)",
+"a": [
+"highly"
+]
+},
+{
+"t": "gap",
+"q": "The images in the poem were ___ beautiful. (s…)",
+"a": [
+"strikingly"
+]
+}
+]
 },
 {
 "id": "10.3v",
@@ -12235,60 +7862,60 @@ IFX.course({
 "title": "10.3 Key words",
 "words": [
 {
-"w": "striking",
-"p": "adjective",
-"d": "unusual and attracting attention",
-"e": "She wore a striking red coat that everyone noticed.",
-"ru": "поразительный, яркий"
-},
-{
-"w": "vibrant",
-"p": "adjective",
-"d": "bright and full of energy",
-"e": "The market was full of vibrant colours and noise.",
-"ru": "яркий, живой"
-},
-{
-"w": "replica",
+"w": "interpretation",
 "p": "noun",
-"d": "an exact copy of something",
-"e": "The statue in the square is a replica; the original is in the museum.",
-"ru": "копия, реплика"
+"d": "an explanation of what something means",
+"e": "Every reader brings a new interpretation.",
+"ru": "интерпретация, толкование"
 },
 {
 "w": "intention",
 "p": "noun",
-"d": "something you plan or mean to do",
-"e": "It was never my intention to upset you.",
-"ru": "намерение"
+"d": "what you plan or want to do or mean",
+"e": "The artist’s intention was simple.",
+"ru": "намерение, замысел"
 },
 {
-"w": "consensus",
-"p": "noun",
-"d": "general agreement among a group",
-"e": "After hours of discussion, the committee reached a consensus.",
-"ru": "консенсус, согласие"
+"w": "striking",
+"p": "adjective",
+"d": "very noticeable and attractive or interesting",
+"e": "A striking painting caught her eye.",
+"ru": "поразительный, яркий"
 },
 {
 "w": "fallacy",
 "p": "noun",
-"d": "a belief that is false because it is based on bad reasoning",
-"e": "It is a fallacy that expensive always means better.",
-"ru": "заблуждение, ложное суждение"
+"d": "a false idea that many people believe",
+"e": "It is a fallacy that art must be beautiful.",
+"ru": "заблуждение"
 },
 {
-"w": "interpret",
-"p": "verb",
-"d": "to decide what something means",
-"e": "How do you interpret the last line of the poem?",
-"ru": "толковать, интерпретировать"
+"w": "consensus",
+"p": "noun",
+"d": "general agreement among a group of people",
+"e": "There is no consensus among critics.",
+"ru": "консенсус, согласие"
+},
+{
+"w": "irrelevant",
+"p": "adjective",
+"d": "not connected with or important to the subject",
+"e": "Some critics say the artist’s life is irrelevant.",
+"ru": "не относящийся к делу"
+},
+{
+"w": "coincidence",
+"p": "noun",
+"d": "a surprising situation in which things happen by chance",
+"e": "The marks in the sand were a coincidence.",
+"ru": "совпадение"
 },
 {
 "w": "definitive",
 "p": "adjective",
-"d": "final and not able to be improved or questioned",
-"e": "This is the definitive guide to the city’s museums.",
-"ru": "окончательный, исчерпывающий"
+"d": "final and not able to be changed or improved",
+"e": "There may never be a definitive answer.",
+"ru": "окончательный"
 }
 ]
 },
@@ -12297,18 +7924,8 @@ IFX.course({
 "type": "video",
 "title": "10.3 Video: Who decides what art means?",
 "yt": "HoXyw909Qu0",
-"intro": "A TED-Ed video. Watch it once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"intro": "TED-Ed · Hayley Levitt · YouTube · 4 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
-{
-"t": "mc",
-"q": "Which sentence is the best summary of the video?",
-"o": [
-"The meaning of a work of art is whatever the artist says it is.",
-"Thinkers disagree about how far an artist’s intention decides what art means, from “not at all” to “completely”, with a middle ground.",
-"Art has no meaning at all, so interpreting it is a waste of time."
-],
-"a": 1
-},
 {
 "t": "tf",
 "q": "Experts have agreed for decades on what gives art its meaning.",
@@ -12317,301 +7934,153 @@ IFX.course({
 },
 {
 "t": "tf",
-"q": "Some critics said the artist’s intention does not matter.",
+"q": "Some critics argued that the artist’s intention does not matter.",
 "a": true,
 "why": "Fact: the “Intentional Fallacy”"
 },
 {
 "t": "tf",
-"q": "Other thinkers said only the artist’s meaning counts.",
+"q": "Other thinkers argued that only the artist’s meaning counts.",
 "a": true,
-"why": "Fact: the only possible interpretation"
+"why": "Fact"
 },
 {
 "t": "tf",
 "q": "The video gives a final answer to the question.",
 "a": false,
-"why": "Myth: it probably never will"
+"why": "Myth: there will probably never be one"
 },
 {
 "t": "mc",
-"q": "In the example, the painting turns out to be a copy of the artist’s …",
+"q": "Which sentence best summarises the video?",
 "o": [
-"the waves",
-"the only possible interpretation",
-"first-grade art project"
+"The meaning of art is whatever the artist says it is.",
+"Thinkers disagree about how far an artist’s intention decides what art means.",
+"Art has no meaning, so interpreting it is a waste of time."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What is the painting in the example really a copy of?",
+"o": [
+"a famous war painting",
+"the artist’s first-grade art project",
+"a photograph of the night sky"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What are the silver dots, according to the artist?",
+"o": [
+"stars",
+"pollution",
+"fairies"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "The silver dots were really …",
+"q": "Why did Wimsatt and Beardsley compare art to a pudding?",
 "o": [
-"fairies",
-"the only possible interpretation",
-"a conversation"
+"The cook’s intentions don’t change whether we enjoy it.",
+"Art should be sweet and simple.",
+"Both are made to be sold."
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "The view that the artist’s intention is irrelevant is called …",
+"q": "Why would the poem in the sand lose its meaning, for Knapp and Michaels?",
 "o": [
-"first-grade art project",
-"the waves",
-"the Intentional Fallacy"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "Art was compared to a dessert: what matters is whether it …",
-"o": [
-"a conversation",
-"the waves",
-"“works”"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "The opposite view: the artist’s meaning is …",
-"o": [
-"“works”",
-"a conversation",
-"the only possible interpretation"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "Marks in the sand would lose their meaning if they were made by …",
-"o": [
-"a lighter",
-"the waves",
-"a conversation"
+"The tide would wash it away.",
+"Nobody intended it: it was made by the waves.",
+"It was written in a foreign language."
 ],
 "a": 1
+},
+{
+"t": "mc",
+"q": "What does the middle position compare art to?",
+"o": [
+"a conversation",
+"a game",
+"a dessert"
+],
+"a": 0
 }
 ]
 },
 {
 "id": "10.3g",
 "type": "grammar",
-"title": "10.3 Grammar: Speculating about the present",
-"rule": "<p><b>How sure are you?</b></p><ul><li><b>must</b> + verb  (I am sure it is true)</li><li><b>might / may / could</b> + verb  (perhaps)</li><li><b>can’t</b> + verb  (I am sure it is not true)</li><li>modal + <b>be</b> + -ing  (happening now)</li><li><b>seem / appear to</b> + verb</li><li><b>be likely / unlikely to</b> + verb</li></ul>",
+"title": "10.3 Grammar: Indirect and negative questions",
+"rule": "<p><b>indirect questions: statement word order:</b> I wonder what the artist intended., Do you know whether she ever explained it? — <i>no do / does / did · if / whether for yes-no questions</i></p><p><b>tentative openers:</b> Could you tell me why you see war in it?, I’d be interested to know how you read it. — <i>polite in debates and interviews</i></p><p><b>negative questions:</b> Isn’t it true that meaning depends on the viewer?, Doesn’t the artist know best? — <i>expect agreement or challenge an idea</i></p>",
 "ex": [
 {
-"t": "order",
-"h": "Rewrite with MIGHT: Perhaps the red represents love.",
-"a": "The red might represent love."
-},
-{
-"t": "order",
-"h": "Rewrite with MUST: I am sure the title is a joke.",
-"a": "The title must be a joke."
-},
-{
-"t": "order",
-"h": "Rewrite with CAN’T: I am sure this is not a child’s drawing; it is too skilful.",
-"a": "This can’t be a child’s drawing; it is too skilful."
-},
-{
-"t": "order",
-"h": "Rewrite with COULD: Perhaps the woman in the painting is waiting for someone.",
-"a": "The woman in the painting could be waiting for someone."
-},
-{
-"t": "order",
-"h": "Rewrite with SEEM: It looks as if the visitors are not really looking at the picture.",
-"a": "The visitors don’t seem to be really looking at the picture."
-},
-{
-"t": "order",
-"h": "Rewrite with LIKELY: Probably most visitors will spend less than a minute here.",
-"a": "Most visitors are likely to spend less than a minute here."
-}
+"t": "gap",
+"q": "I wonder what the artist ___ when she painted it. (intend)",
+"a": [
+"intended"
 ]
 },
 {
-"id": "10.3r",
-"type": "article",
-"title": "10.3 Reading: The Guardian view on museum culture: take your time",
-"url": "https://www.theguardian.com/commentisfree/2019/aug/25/the-guardian-view-on-museum-culture-take-your-time",
-"intro": "The Guardian (editorial) · 25 August 2019 · about 500 words. Read the whole article.",
-"ex": [
-{
-"t": "mc",
-"q": "Visitors may get only about a minute in front of the Mona Lisa.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Some visitors photograph themselves with the painting behind them.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "The writer thinks crowds make art easier to appreciate.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "One philosopher could spend hours in front of a single painting.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "The Uffizi has made its queues longer.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "The writer dismisses the Tate Modern show as mere entertainment.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "The Mona Lisa was in a temporary room at the time.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "The Louvre plans to limit the number of daily visitors.",
-"o": [
-"True",
-"False",
-"Not given"
-],
-"a": 2
-},
-{
-"t": "match",
-"p": [
-[
-"inattention",
-"lack of attention"
-],
-[
-"democratised",
-"made available to everyone"
-],
-[
-"commodity",
-"a product that can be bought and sold"
-],
-[
-"ordeal",
-"a very unpleasant experience"
+"t": "gap",
+"q": "Do you know ___ the painter ever explained the dots?",
+"a": [
+"whether"
 ]
+},
+{
+"t": "gap",
+"q": "Could you tell me why you ___ war in the painting? (see)",
+"a": [
+"see"
+]
+},
+{
+"t": "gap",
+"q": "___ it true that every viewer sees something different?",
+"a": [
+"Isn’t"
+]
+},
+{
+"t": "gap",
+"q": "___ the artist know her own work best?",
+"a": [
+"Doesn’t"
+]
+},
+{
+"t": "gap",
+"q": "I’d be interested to know ___ you read the poem.",
+"a": [
+"how"
+]
+},
+{
+"t": "gap",
+"q": "Have you any idea who ___ this sculpture? (make)",
+"a": [
+"made"
+]
+},
+{
+"t": "gap",
+"q": "___ you agree that art needs an audience?",
+"a": [
+"Wouldn’t"
 ]
 }
 ]
 },
 {
-"id": "10.3l",
-"type": "podcast",
-"title": "10.3 Podcast: What’s the point of museums?",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2023/ep-230420",
-"intro": "BBC Learning English · 6 Minute English · 20 April 2023 · 6 min. Listen once for the quiz answer, then again for the questions.",
-"ex": [
-{
-"t": "mc",
-"q": "The programme’s question: For decades a life-size dinosaur model stood in the entrance hall of London’s Natural History Museum. What was it called?",
-"o": [
-"Dippy the Diplodocus",
-"Terry the Terradactyl",
-"Tyrone the Tyrannosaurus"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Name two famous objects in the British Museum.",
-"o": [
-"All societies progress in stages, with European culture seen as most advanced.",
-"For example, Egyptian mummies, an Aztec serpent, the Rosetta Stone.",
-"Temporary ones about the relationships between cultures."
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Why have many museums been criticised?",
-"o": [
-"For example, Egyptian mummies, an Aztec serpent, the Rosetta Stone.",
-"For taking treasures during imperial times.",
-"They are very old, it is unclear to whom they should go, and their history is complex."
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "What was the “imperial idea” about human societies?",
-"o": [
-"All societies progress in stages, with European culture seen as most advanced.",
-"Temporary ones about the relationships between cultures.",
-"For example, Egyptian mummies, an Aztec serpent, the Rosetta Stone."
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Why is returning objects not simple?",
-"o": [
-"They are very old, it is unclear to whom they should go, and their history is complex.",
-"For taking treasures during imperial times.",
-"All societies progress in stages, with European culture seen as most advanced."
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "What kind of exhibitions does the professor want?",
-"o": [
-"For taking treasures during imperial times.",
-"All societies progress in stages, with European culture seen as most advanced.",
-"Temporary ones about the relationships between cultures."
-],
-"a": 2
-}
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/230420_6min_english_museum_download.mp3"
+"id": "s",
+"type": "speaking",
+"title": "Speaking: photos, discussion and opinions",
+"ex": []
 },
 {
 "id": "c",
@@ -12620,114 +8089,123 @@ IFX.course({
 "ex": [
 {
 "t": "mc",
-"q": "Which word means: “to decide what something means”?",
+"q": "Which word or phrase means: “to live a full, healthy and successful life; to grow well”?",
 "o": [
-"fallacy",
-"interpret",
-"striking"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Which word means: “to communicate an idea or feeling”?",
-"o": [
-"vibrant",
-"intention",
-"convey"
+"jargon",
+"irrelevant",
+"flourish"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "Which word means: “bright and full of energy”?",
+"q": "Which word or phrase means: “very close and personal”?",
 "o": [
-"scarcity",
-"vibrant",
-"simile"
+"intimate",
+"longitudinal",
+"turn-off"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a feeling that your life has a meaning or aim”?",
+"o": [
+"fallacy",
+"sense of purpose",
+"jargon"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "Which word means: “naturally and without planning”?",
+"q": "Which word or phrase means: “to get a higher score than someone or something”?",
 "o": [
-"paradox",
+"outscore",
+"fallacy",
+"intention"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a live event where anyone can go on stage to perform”?",
+"o": [
+"fallacy",
+"open mic night",
+"definitive"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “special words used by a particular profession or group”?",
+"o": [
+"jargon",
+"open mic night",
+"intimate"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “something that makes people lose interest”?",
+"o": [
+"prosperous",
+"turn-off",
+"coincidence"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to say a poem or text aloud from memory”?",
+"o": [
+"financial security",
+"open mic night",
+"recite"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “an explanation of what something means”?",
+"o": [
+"impenetrable",
+"interpretation",
+"outscore"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “very noticeable and attractive or interesting”?",
+"o": [
+"interpretation",
 "striking",
-"spontaneously"
+"consensus"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “general agreement among a group of people”?",
+"o": [
+"coincidence",
+"sense of purpose",
+"consensus"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "Which word means: “to move or do something too quickly”?",
+"q": "Which word or phrase means: “a surprising situation in which things happen by chance”?",
 "o": [
-"rush",
-"convey",
-"oppression"
+"touch your soul",
+"interpretation",
+"coincidence"
 ],
-"a": 0
-},
-{
-"t": "mc",
-"q": "It is a ___ that expensive always means better.",
-"o": [
-"fallacy",
-"replica",
-"spontaneously"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Freedom is an ___ idea that is hard to define.",
-"o": [
-"oppression",
-"abstract",
-"conjured"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Her letter was full of ___ for everything we had done.",
-"o": [
-"paradox",
-"gratefulness",
-"scarcity"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "The children ___ excitement on the first day of the holidays.",
-"o": [
-"radiated",
-"fallacy",
-"rush"
-],
-"a": 0
-},
-{
-"t": "match",
-"p": [
-[
-"replica",
-"an exact copy of something"
-],
-[
-"intention",
-"something you plan or mean to do"
-],
-[
-"misfortune",
-"bad luck, or an unlucky event"
-],
-[
-"scarcity",
-"a situation in which there is not enough of something"
-]
-]
+"a": 2
 }
 ]
 }

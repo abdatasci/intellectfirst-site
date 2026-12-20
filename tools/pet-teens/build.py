@@ -430,6 +430,9 @@ th{font:900 6.5pt Lato;letter-spacing:.12em;color:#6B7280;text-transform:upperca
 .chk{columns:2;font-size:9.2pt;margin-top:2mm}
 .chk div{break-inside:avoid;margin-bottom:1mm}
 .tip{background:#F3E7C6;border-radius:1.5mm;padding:2.5mm 3.5mm;font-size:9.2pt;margin-top:3mm}
+.tip.mq{display:flex;gap:4mm;align-items:center;break-inside:avoid}
+.tip.mq img.q{width:24mm;height:24mm;flex:none;background:#fff;padding:1.2mm;border-radius:1mm}
+.tip.mq .u{font:700 7.5pt Lato;color:#8A6A1F;word-break:break-all;margin-top:1.2mm}
 .pb{break-before:page}
 .key h2{font:700 18pt Lora;margin-bottom:1mm}
 .key .sub{font:italic 9.5pt Lato;color:#B4473C;margin-bottom:4mm}
@@ -488,7 +491,10 @@ def worksheet(les, exn):
             act = {'article': 'Scan the code on page 1 to read the original article at home. It is free and written for young people.',
                    'podcast': 'Scan the code on page 1. The podcast is about six minutes long. Listen once for the main idea.',
                    'video': 'Scan the code on page 1. The video is about four minutes long. Watch once without writing.'}[md['type']]
-            out.append(sec(no, b['title'], b['ex'], b['instr'], f'<div class="tip">{e(act)} <b>{e(md["src"])}</b></div>'))
+            act = b.get('note') or CFG.get('MEDIA_NOTES', {}).get(md['type']) or act
+            # the code is on this page too, beside the task, not only on page 1 (director, 20 Dec 2026)
+            act = act.replace('Scan the code on page 1.', 'Scan the code.').replace('Scan the code on page 1 ', 'Scan the code ')
+            out.append(sec(no, b['title'], b['ex'], b['instr'], f'<div class="tip mq"><img class="q" src="{qr(md["url"])}"><div>{e(act)} <b>{e(md["src"])}</b><div class="u">{e(md["short"])}</div></div></div>'))
         elif t == 'text':
             body = f'<div class="text"><h3>{e(b["title"])}</h3>' + ''.join(f'<p><b>{p[0]}</b><span>{e(p[1])}</span></p>' for p in b['paras']) + \
                    '<div class="gl"><b>Glossary:</b> ' + ' · '.join(f'<b>{e(w)}</b> {e(m)}' for w, m in b['gloss']) + f'</div><div class="cred">{e(b["credit"])}</div></div>'
