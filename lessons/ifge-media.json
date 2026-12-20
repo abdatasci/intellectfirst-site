@@ -9309,5 +9309,138 @@
 "to go on foot"
 ]
 ]
+},
+"ifge-a1-5-1": {
+"article": {
+"url": "https://www.sciencedaily.com/releases/2019/11/191120131349.htm",
+"slides": [
+7,
+8,
+9
+],
+"title": "Skipping breakfast linked to lower GCSE grades"
+},
+"words": [
+[
+"bread",
+"food from flour; you make sandwiches with it"
+],
+[
+"fruit",
+"apples, bananas, oranges…"
+],
+[
+"milk",
+"a white drink from cows"
+],
+[
+"food",
+"things we eat"
+],
+[
+"eat",
+"to put food in your mouth"
+],
+[
+"skip",
+"to not do or not have something"
+],
+[
+"exam",
+"a big test at school or university"
+],
+[
+"grade",
+"a number or letter for your work at school"
+]
+]
+},
+"ifge-a1-5-2": {
+"podcast": {
+"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/250314",
+"slides": [
+7
+],
+"title": "Talking about tastes",
+"series": "6 Minute English"
+},
+"words": [
+[
+"sweet",
+"with a sugary taste, like chocolate"
+],
+[
+"savoury",
+"salty, not sweet, like cheese or bacon"
+],
+[
+"sour",
+"with a sharp taste, like a lemon"
+],
+[
+"bitter",
+"with a strong taste, like black coffee"
+],
+[
+"salty",
+"with a lot of salt"
+],
+[
+"spicy",
+"with a hot taste, like chillies"
+],
+[
+"dessert",
+"sweet food at the end of a meal"
+],
+[
+"taste",
+"the flavour of food; to have a flavour"
+]
+]
+},
+"ifge-a1-5-3": {
+"video": {
+"yt": "qD0_yWgifDM",
+"slides": [
+7
+],
+"title": "The science of spiciness",
+"src": "TED-Ed · YouTube"
+},
+"words": [
+[
+"chilli",
+"a small red or green vegetable with a hot taste"
+],
+[
+"pepper",
+"a vegetable, or a black spice"
+],
+[
+"hot",
+"very warm; or spicy"
+],
+[
+"mouth",
+"the part of your face you eat with"
+],
+[
+"burn",
+"to feel very hot and painful"
+],
+[
+"sweat",
+"to get wet skin when you are hot"
+],
+[
+"spice",
+"a thing you put in food for a strong taste"
+],
+[
+"nose",
+"the part of your face you smell with"
+]
+]
 }
 }

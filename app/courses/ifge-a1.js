@@ -3290,6 +3290,826 @@ IFX.course({
 ]
 }
 ]
+},
+{
+"id": "u5",
+"title": "Food",
+"topic": "Lessons 5.1–5.3",
+"talk": [
+"Photo talk · Imagine a photo of a small girl eating cereal with milk from a white bowl. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a student writing a test with a pencil at a desk. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · What food do we have at our breakfast club? Talk about: bread and cheese, fruit, porridge, eggs, cereal and milk, pancakes.",
+"Have you got a sweet tooth?",
+"Do you want to try insects?",
+"Photo talk · Imagine a photo of a lemon tart with white meringue on top. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of chocolate brownies on a white plate. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · What food do we have at the party? Talk about: chocolate cake, crisps, pizza, fruit salad, lemon tart, cheese sandwiches.",
+"Discuss and decide · What can help after a hot chilli? Talk about: milk, water, bread, ice cream, yoghurt, nothing: wait.",
+"Photo talk · Imagine a photo of two red chillies and chilli flakes on a dark table. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of red and green peppers in boxes at a market. Describe it for one minute: who, where, what is happening, how they feel.",
+"Is spicy food good for children?",
+"What is the spiciest food you know?"
+],
+"lessons": [
+{
+"id": "5.1v",
+"type": "vocab",
+"title": "5.1 Key words",
+"words": [
+{
+"w": "bread",
+"p": "noun",
+"d": "food from flour; you make sandwiches with it",
+"e": "We buy fresh bread every morning.",
+"ru": "хлеб"
+},
+{
+"w": "fruit",
+"p": "noun",
+"d": "apples, bananas, oranges…",
+"e": "I eat fruit every day.",
+"ru": "фрукты"
+},
+{
+"w": "milk",
+"p": "noun",
+"d": "a white drink from cows",
+"e": "Do you want milk on your cereal?",
+"ru": "молоко"
+},
+{
+"w": "food",
+"p": "noun",
+"d": "things we eat",
+"e": "The food in this café is good.",
+"ru": "еда"
+},
+{
+"w": "eat",
+"p": "verb",
+"d": "to put food in your mouth",
+"e": "We eat lunch at one.",
+"ru": "есть, кушать"
+},
+{
+"w": "skip",
+"p": "verb",
+"d": "to not do or not have something",
+"e": "Don’t skip breakfast!",
+"ru": "пропускать"
+},
+{
+"w": "exam",
+"p": "noun",
+"d": "a big test at school or university",
+"e": "I have an English exam on Friday.",
+"ru": "экзамен"
+},
+{
+"w": "grade",
+"p": "noun",
+"d": "a number or letter for your work at school",
+"e": "She gets good grades in maths.",
+"ru": "оценка"
+}
+]
+},
+{
+"id": "5.1r",
+"type": "reading",
+"title": "5.1 Reading: Breakfast and exams",
+"text": "Do you eat breakfast before school? Some students don’t have any breakfast. They aren’t hungry, or they haven’t got time.\n\nKatie Adolphus and her team at the University of Leeds, in England, asked 294 secondary school students about breakfast on school days.\n\nThe answers: 53% of the students had breakfast often, and 18% sometimes. But 29% had breakfast never or almost never.\n\nThen the scientists looked at the students’ GCSE grades. GCSEs are big exams in England for 16-year-olds. Students with no breakfast had lower grades, almost two grades lower!\n\nKatie Adolphus says the brain needs food in the morning. Her team wants free breakfast in every state school in England.\n\nWritten by IF Academy from “Skipping breakfast linked to lower GCSE grades”, University of Leeds (20 November 2019, via ScienceDaily), about a study in Frontiers in Public Health.",
+"ex": [
+{
+"t": "tf",
+"q": "The study is from England.",
+"a": true,
+"why": "True: from the University of Leeds"
+},
+{
+"t": "tf",
+"q": "All the students had breakfast every day.",
+"a": false,
+"why": "False: 29% rarely or never had breakfast"
+},
+{
+"t": "tf",
+"q": "Students with breakfast had better exam grades.",
+"a": true,
+"why": "True: almost two grades better"
+},
+{
+"t": "tf",
+"q": "The scientists want breakfast only for small children.",
+"a": false,
+"why": "False: free breakfast in every state school"
+},
+{
+"t": "mc",
+"q": "Where is the University of Leeds?",
+"o": [
+"in England",
+"in Scotland",
+"in the USA",
+"in Ireland"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "How many students answered?",
+"o": [
+"29",
+"53",
+"294",
+"2,940"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "How many students had breakfast often?",
+"o": [
+"18%",
+"29%",
+"53%",
+"100%"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What are GCSEs?",
+"o": [
+"big exams",
+"school buses",
+"breakfast clubs",
+"universities"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What does the team want?",
+"o": [
+"free breakfast in state schools",
+"no breakfast",
+"shorter exams",
+"more homework"
+],
+"a": 0
+}
+]
+},
+{
+"id": "5.1g",
+"type": "grammar",
+"title": "5.1 Grammar: some and any",
+"rule": "<p><b>positive: some:</b> There is some bread., I’ve got some apples. — <i>some + plural / uncountable</i></p><p><b>negative: any:</b> There isn’t any milk., We haven’t got any eggs. — <i>not … any</i></p><p><b>questions: any:</b> Is there any fruit?, Have you got any bananas? — <i>any in questions · some when you offer: Would you like some tea?</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "There is ___ bread on the table.",
+"a": [
+"some"
+]
+},
+{
+"t": "gap",
+"q": "We haven’t got ___ milk. Can you buy it?",
+"a": [
+"any"
+]
+},
+{
+"t": "gap",
+"q": "Are there ___ apples in the kitchen?",
+"a": [
+"any"
+]
+},
+{
+"t": "gap",
+"q": "I’d like ___ fruit, please.",
+"a": [
+"some"
+]
+},
+{
+"t": "gap",
+"q": "She doesn’t eat ___ meat.",
+"a": [
+"any"
+]
+},
+{
+"t": "gap",
+"q": "I’ve got ___ eggs for breakfast.",
+"a": [
+"some"
+]
+},
+{
+"t": "gap",
+"q": "Is there ___ cheese in the fridge?",
+"a": [
+"any"
+]
+},
+{
+"t": "gap",
+"q": "There aren’t ___ bananas. Sorry!",
+"a": [
+"any"
+]
+}
+]
+},
+{
+"id": "5.2v",
+"type": "vocab",
+"title": "5.2 Key words",
+"words": [
+{
+"w": "sweet",
+"p": "adjective",
+"d": "with a sugary taste, like chocolate",
+"e": "This cake is very sweet.",
+"ru": "сладкий"
+},
+{
+"w": "savoury",
+"p": "adjective",
+"d": "salty, not sweet, like cheese or bacon",
+"e": "I prefer savoury snacks.",
+"ru": "солёный, несладкий"
+},
+{
+"w": "sour",
+"p": "adjective",
+"d": "with a sharp taste, like a lemon",
+"e": "Lemons are sour.",
+"ru": "кислый"
+},
+{
+"w": "bitter",
+"p": "adjective",
+"d": "with a strong taste, like black coffee",
+"e": "Dark chocolate is a bit bitter.",
+"ru": "горький"
+},
+{
+"w": "salty",
+"p": "adjective",
+"d": "with a lot of salt",
+"e": "The soup is too salty.",
+"ru": "солёный"
+},
+{
+"w": "spicy",
+"p": "adjective",
+"d": "with a hot taste, like chillies",
+"e": "I love spicy food.",
+"ru": "острый"
+},
+{
+"w": "dessert",
+"p": "noun",
+"d": "sweet food at the end of a meal",
+"e": "We have ice cream for dessert.",
+"ru": "десерт"
+},
+{
+"w": "taste",
+"p": "noun / verb",
+"d": "the flavour of food; to have a flavour",
+"e": "This tastes good!",
+"ru": "вкус; иметь вкус"
+}
+]
+},
+{
+"id": "5.2l",
+"type": "podcast",
+"title": "5.2 Podcast: Talking about tastes",
+"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/250314",
+"series": "6 Minute English",
+"intro": "BBC Learning English · Real Easy English · Mar 2025 · 6 min. Listen once for the main idea, then again for the questions.",
+"ex": [
+{
+"t": "tf",
+"q": "Neil likes kimchi.",
+"a": true,
+"why": "True: he likes fermented food"
+},
+{
+"t": "tf",
+"q": "Georgie loves sour desserts.",
+"a": false,
+"why": "False: she likes food with lots of sugar"
+},
+{
+"t": "tf",
+"q": "Georgie hated nuts because of the texture.",
+"a": true,
+"why": "True: now they are fine"
+},
+{
+"t": "tf",
+"q": "Georgie eats insects every week.",
+"a": false,
+"why": "False: she has never tried them"
+},
+{
+"t": "mc",
+"q": "What unusual food did Neil try in Colombia?",
+"o": [
+"ants",
+"snails",
+"frogs"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Who are the presenters?",
+"o": [
+"Neil and Georgie",
+"Neil and Beth",
+"Phil and Becca"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What kind of snack does Neil choose?",
+"o": [
+"a savoury snack",
+"a sweet snack",
+"no snack"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which green food is too bitter for Neil?",
+"o": [
+"rocket",
+"apples",
+"peas"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What sweet food does Georgie like?",
+"o": [
+"chocolate, biscuits and ice cream",
+"lemons",
+"black coffee"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which dessert doesn’t Georgie like?",
+"o": [
+"lemon tart",
+"chocolate cake",
+"ice cream"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What did Neil say about the ants?",
+"o": [
+"They were OK, a bit like nuts.",
+"They were terrible.",
+"They were sweet."
+],
+"a": 0
+}
+]
+},
+{
+"id": "5.2g",
+"type": "grammar",
+"title": "5.2 Grammar: like, love, hate",
+"rule": "<p><b>+ noun:</b> I love chocolate., She doesn’t like lemons. — <i>love / like / don’t like / hate + noun</i></p><p><b>+ verb-ing:</b> I like cooking., He hates eating rocket. — <i>like + verb-ing</i></p><p><b>questions:</b> Do you like spicy food? Yes, I do., What food does she like? — <i>Do / Does … like …?</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "Georgie ___ sweet food. (love)",
+"a": [
+"loves"
+]
+},
+{
+"t": "gap",
+"q": "Neil ___ like rocket. (negative)",
+"a": [
+"doesn’t"
+]
+},
+{
+"t": "gap",
+"q": "I like ___ new food. (try)",
+"a": [
+"trying"
+]
+},
+{
+"t": "gap",
+"q": "___ you like kimchi?",
+"a": [
+"Do"
+]
+},
+{
+"t": "gap",
+"q": "My brother hates ___ the dishes. (wash)",
+"a": [
+"washing"
+]
+},
+{
+"t": "gap",
+"q": "She ___ coffee. She drinks it every day. (like)",
+"a": [
+"likes"
+]
+},
+{
+"t": "gap",
+"q": "___ your mum like cooking?",
+"a": [
+"Does"
+]
+},
+{
+"t": "gap",
+"q": "We love ___ pizza at the weekend. (make)",
+"a": [
+"making"
+]
+}
+]
+},
+{
+"id": "5.3v",
+"type": "vocab",
+"title": "5.3 Key words",
+"words": [
+{
+"w": "chilli",
+"p": "noun",
+"d": "a small red or green vegetable with a hot taste",
+"e": "There are chillies in this soup.",
+"ru": "перец чили"
+},
+{
+"w": "pepper",
+"p": "noun",
+"d": "a vegetable, or a black spice",
+"e": "Can I have some salt and pepper?",
+"ru": "перец"
+},
+{
+"w": "hot",
+"p": "adjective",
+"d": "very warm; or spicy",
+"e": "This chilli is very hot!",
+"ru": "горячий; острый"
+},
+{
+"w": "mouth",
+"p": "noun",
+"d": "the part of your face you eat with",
+"e": "Open your mouth.",
+"ru": "рот"
+},
+{
+"w": "burn",
+"p": "verb",
+"d": "to feel very hot and painful",
+"e": "My mouth burns!",
+"ru": "жечь, гореть"
+},
+{
+"w": "sweat",
+"p": "verb",
+"d": "to get wet skin when you are hot",
+"e": "I sweat when I eat spicy food.",
+"ru": "потеть"
+},
+{
+"w": "spice",
+"p": "noun",
+"d": "a thing you put in food for a strong taste",
+"e": "This dish has got a lot of spices.",
+"ru": "специя"
+},
+{
+"w": "nose",
+"p": "noun",
+"d": "the part of your face you smell with",
+"e": "Wasabi goes up your nose.",
+"ru": "нос"
+}
+]
+},
+{
+"id": "5.3w",
+"type": "video",
+"title": "5.3 Video: The science of spiciness",
+"yt": "qD0_yWgifDM",
+"intro": "TED-Ed · Rose Eveleth · YouTube · 4 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ex": [
+{
+"t": "tf",
+"q": "Spicy is a taste, like sweet or salty.",
+"a": false,
+"why": "False: it is not a taste; it is like heat"
+},
+{
+"t": "tf",
+"q": "A sweet bell pepper has got 0 heat on the Scoville scale.",
+"a": true,
+"why": "True: 0 units"
+},
+{
+"t": "tf",
+"q": "People used spices like mustard thousands of years ago.",
+"a": true,
+"why": "True: about 23,000 years ago"
+},
+{
+"t": "tf",
+"q": "People who love spicy food feel less pain.",
+"a": false,
+"why": "False: they feel the same pain; they just like it more"
+},
+{
+"t": "mc",
+"q": "What does the brain think when you eat a chilli?",
+"o": [
+"My mouth is on fire.",
+"My mouth is cold.",
+"My mouth is sweet."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What happens to your body?",
+"o": [
+"You sweat and your heart beats faster.",
+"You sleep.",
+"You get cold."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What does menthol (mint) do?",
+"o": [
+"It feels cold.",
+"It feels hot.",
+"It feels sweet."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Why does wasabi burn your nose?",
+"o": [
+"Its small molecules go up into the nose.",
+"It is very cold.",
+"It is very salty."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "How hot is the Carolina Reaper?",
+"o": [
+"1.5 to 2 million units",
+"1,200 units",
+"0 units"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What is one reason for spices in hot countries?",
+"o": [
+"to kill bacteria",
+"to make food cold",
+"to make food sweet"
+],
+"a": 0
+}
+]
+},
+{
+"id": "5.3g",
+"type": "grammar",
+"title": "5.3 Grammar: Can I have…? Can you…?",
+"rule": "<p><b>ask for a thing:</b> Can I have some water, please?, Can I have the menu, please? — <i>Can I have + noun, please?</i></p><p><b>ask someone to do something:</b> Can you pass the salt, please?, Can you make it not very spicy? — <i>Can you + verb, please?</i></p><p><b>answers:</b> Yes, of course. / Sure. Here you are., Sorry, we haven’t got any. — <i>yes / no answers</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "___ I have some milk, please?",
+"a": [
+"Can"
+]
+},
+{
+"t": "gap",
+"q": "Can I ___ the menu, please?",
+"a": [
+"have"
+]
+},
+{
+"t": "gap",
+"q": "Can ___ pass the bread, please? – Sure.",
+"a": [
+"you"
+]
+},
+{
+"t": "gap",
+"q": "Can I have some water, ___?",
+"a": [
+"please"
+]
+},
+{
+"t": "gap",
+"q": "Here you ___. – Thank you!",
+"a": [
+"are"
+]
+},
+{
+"t": "gap",
+"q": "Can you make it not very ___? I don’t like hot food.",
+"a": [
+"spicy"
+]
+},
+{
+"t": "gap",
+"q": "Sorry, we haven’t got ___ lemons.",
+"a": [
+"any"
+]
+},
+{
+"t": "gap",
+"q": "Yes, of ___. Here’s the salt.",
+"a": [
+"course"
+]
+}
+]
+},
+{
+"id": "s",
+"type": "speaking",
+"title": "Speaking: photos, discussion and opinions",
+"ex": []
+},
+{
+"id": "c",
+"type": "check",
+"title": "Unit check",
+"ex": [
+{
+"t": "mc",
+"q": "Which word or phrase means: “food from flour; you make sandwiches with it”?",
+"o": [
+"fruit",
+"bread",
+"spicy"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a white drink from cows”?",
+"o": [
+"spice",
+"sweet",
+"milk"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to put food in your mouth”?",
+"o": [
+"hot",
+"eat",
+"spicy"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a big test at school or university”?",
+"o": [
+"milk",
+"burn",
+"exam"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “with a sugary taste, like chocolate”?",
+"o": [
+"nose",
+"hot",
+"sweet"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “with a sharp taste, like a lemon”?",
+"o": [
+"sour",
+"dessert",
+"eat"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “with a lot of salt”?",
+"o": [
+"sweat",
+"mouth",
+"salty"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “sweet food at the end of a meal”?",
+"o": [
+"dessert",
+"sour",
+"skip"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a small red or green vegetable with a hot taste”?",
+"o": [
+"spicy",
+"fruit",
+"chilli"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “very warm; or spicy”?",
+"o": [
+"hot",
+"bitter",
+"skip"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to feel very hot and painful”?",
+"o": [
+"burn",
+"salty",
+"sweat"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a thing you put in food for a strong taste”?",
+"o": [
+"salty",
+"sweat",
+"spice"
+],
+"a": 2
+}
+]
+}
+]
 }
 ]
 });
