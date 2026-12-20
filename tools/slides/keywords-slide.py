@@ -30,7 +30,7 @@ def read(pptx, want=None):
         t = list(texts(s.shapes))
         if not t or (want and n != want): continue
         if not want and not t[0][1].upper().startswith('VOCABULARY · GUESS, REVEAL'): continue
-        title = re.sub(r'\s+(words|Vocab Bank)$', '', t[1][1]).strip()   # old titles such as "Crime words", "Word building Vocab Bank"
+        title = re.sub(r'(?<!Question)\s+(words|Vocab Bank|Vocabulary)$', '', t[1][1]).strip()   # old titles such as "Crime words", "Word building Vocab Bank"
         foot = next((x for _, x in t if x.startswith('IF Academy')), '')
         items, i = [], 0
         while i < len(t):

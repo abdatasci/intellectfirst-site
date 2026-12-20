@@ -3,11 +3,11 @@ PREFIX = 'ifge-c1'
 BOOK = 'b-ifge-c1'
 LEVEL_LINE = 'C1 · General English · adults'
 WS_TAG = 'IF GENERAL ENGLISH C1'
-P2_CHIP = 'Photo talk'
+P2_CHIP = 'Photo talk'   # no photo talks since 20 Dec 2026: see tasks.py (role-plays and presentations)
 P3_CHIP = 'Discuss and decide'
 P3_LANG = 'Useful language: discussing and deciding'
 P3_END = ['That’s a fair point, but have you thought about…?', 'So are we agreed on…?']
-SPEAK_TITLE = 'Speaking: photos, discussion and opinions'
+SPEAK_TITLE = 'Speaking: role-plays, discussions and presentations'
 P2_APP = 'Photo talk'
 P3_APP = 'Discuss and decide'
 APP_FILE = 'ifge-c1.js'
@@ -21,8 +21,12 @@ APP_HEAD = ('/* IF General English C1 · Video (19 Dec 2026): the app side of th
 
 # Student booklet (tools/ifge-c1/booklet.py, a link to tools/pet-teens/booklet.py) -> lessons/ifge-c1-booklet.pdf
 BOOKLET_TITLE = 'IF General English C1'
-BOOKLET_BLURB = 'Worksheets for all 10 units and 30 lessons: IF texts about real research, BBC podcasts and TED-Ed videos, with key words, grammar, speaking and writing. Answer keys are at the back.'
+BOOKLET_BLURB = 'Worksheets for all 10 units and 30 lessons: IF texts about real research, BBC podcasts and TED-Ed videos, with key words, grammar, role-plays, presentations and some writing. Answer keys are at the back.'
 BOOKLET_LEVEL = 'C1 Advanced · adults'
 
 # Worksheet note under 'The real article' (the PET default says 'written for young people').
 MEDIA_NOTES = {'article': 'Scan the code on page 1 to read the original article at home. Compare it with the IF text: what extra details does it give?'}
+
+# Presentations (director, 20 Dec 2026): what the listeners do during each talk (slide 'Presentation language and feedback', worksheet).
+PRES_FEEDBACK = ['Note the speaker’s main point in one sentence.', 'Two stars: write two things that worked well.',
+                 'One wish: write one thing that would make it even better.', 'Ask the speaker one real question.']

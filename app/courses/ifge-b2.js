@@ -16,19 +16,18 @@ IFX.course({
 "title": "Habits and change",
 "topic": "Lessons 1.1–1.3",
 "talk": [
-"Photo talk · Imagine a photo of a person running alone on a mountain road early in the morning. Describe it for one minute: who, where, what is happening, how they feel.",
-"Photo talk · Imagine a photo of a young man at home with headphones on, looking at his phone. Describe it for one minute: who, where, what is happening, how they feel.",
+"Hot seat · A school blog is interviewing someone who did the same healthy habit every day for 100 days. Student A · in the hot seat: Choose your habit: running, reading, no social media or cold showers. Explain how you started, when you nearly gave up and what changed. You used to… and now you…",
 "Discuss and decide · Which new habit would make the biggest difference to a busy person’s life? Talk about: going to bed at the same time every night, no phones during meals, a 20-minute walk every day, reading for 15 minutes before sleep, planning the week every Sunday, cooking at home instead of ordering food.",
+"Pecha Kucha 6×20 · A Pecha Kucha talk: six slides, twenty seconds each Tell your class about a habit that changed your life, or that you want to start. Plan: Slide 1: life before the habit; Slide 2: how and why you started; Slides 3–4: the hard days and what helped; Slide 5: life now; Slide 6: one tip for your classmates.",
 "Do you agree with “breakfast like a king and dine like a pauper”? Why?",
 "Is it realistic for working people to make breakfast their biggest meal?",
-"Photo talk · Imagine a photo of a grandmother and her granddaughter laughing over breakfast in a kitchen. Describe it for one minute: who, where, what is happening, how they feel.",
-"Photo talk · Imagine a photo of a man in an apron eating a meal he has just cooked. Describe it for one minute: who, where, what is happening, how they feel.",
+"Role-play · Two people have just started sharing a flat. Their eating habits are very different. Student A · the early bird: You eat a big breakfast at 6.30 and nothing after 7 p.m. You are used to a quiet, tidy kitchen in the morning. Explain your routine and what bothers you.",
 "Discuss and decide · How could a workplace help people eat better? Talk about: free fruit every morning, a longer lunch break, a cooking class once a month, no vending machines, cheaper healthy meals in the canteen, a shared kitchen with a fridge.",
 "Discuss and decide · What is the best way to break the habit of checking your phone too often? Talk about: switch off notifications, leave the phone in another room, use an app that limits screen time, ask a friend to check on you, replace it with a new habit, like reading, a reward after a phone-free day.",
-"Photo talk · Imagine a photo of a young man at his desk holding his head in his hands in front of a laptop. Describe it for one minute: who, where, what is happening, how they feel.",
-"Photo talk · Imagine a photo of a laptop on a desk showing a colourful weekly planner. Describe it for one minute: who, where, what is happening, how they feel.",
+"Advice line · A student podcast has a “habit helpline”. A listener calls in. Student A · the caller: You keep checking your phone in lessons, even when you don’t want to. You tend to do it when you’re bored or stressed. Describe the problem honestly.",
 "The video says intentions alone often fail. Why do you think that is?",
-"Should schools and workplaces teach people how habits work?"
+"Should schools and workplaces teach people how habits work?",
+"Explainer · Teach the class: a 3-minute mini-lesson Teach your classmates how bad habits work and one method to break them. Plan: Hook: a bad habit most people have; The habit loop: cue, action, reward; An example from real life; The method: change the cue or the place; Check question for the class."
 ],
 "lessons": [
 {
@@ -719,7 +718,7 @@ IFX.course({
 {
 "id": "s",
 "type": "speaking",
-"title": "Speaking: photos, discussion and opinions",
+"title": "Speaking: role-plays, discussions and presentations",
 "ex": []
 },
 {
@@ -856,17 +855,16 @@ IFX.course({
 "title": "News and truth",
 "topic": "Lessons 2.1–2.3",
 "talk": [
-"Photo talk · Imagine a photo of a man in a cap and glasses reading a large printed newspaper. Describe it for one minute: who, where, what is happening, how they feel.",
-"Photo talk · Imagine a photo of a young woman smiling at her phone at a table in a café. Describe it for one minute: who, where, what is happening, how they feel.",
+"Role-play · One friend wants to share a shocking news story with the class group chat. The other isn’t sure it’s true. Student A · the sharer: The story says a famous singer is moving to your town. Everyone will love it! It is said to come from a reliable source. Persuade your friend to share it now.",
 "Discuss and decide · What would be the best way to stop false news spreading? Talk about: lessons about fake news at school, warning labels on false posts, fines for websites that publish lies, a “think before you share” message, more fact-checkers, a 10-second wait before you can share.",
+"Explainer · Teach the class: a 3-minute mini-lesson Teach your classmates three ways to tell if a news story is fake. Plan: Hook: a surprising headline (invent it); Check 1: the source; Check 2: the date and the photos; Check 3: other news sites; Quiz: is this headline real or fake?.",
 "Who do you trust most for information: doctors, teachers, journalists, scientists or friends?",
 "Is it better to trust people until they let you down, or to make them earn your trust?",
-"Photo talk · Imagine a photo of an older doctor listening to a patient in his office. Describe it for one minute: who, where, what is happening, how they feel.",
-"Photo talk · Imagine a photo of a young couple on a sofa, smiling as they shop online with a bank card. Describe it for one minute: who, where, what is happening, how they feel.",
+"Role-play · Someone is buying a second-hand phone from a stranger they met online. They meet in a café. Student A · the buyer: Ask polite indirect questions: why they are selling it, whether it has been repaired, if it has a guarantee. Decide whether you trust the seller.",
 "Discuss and decide · Who would you trust most for advice about a big decision, like moving abroad? Talk about: your parents, a close friend, an online forum, a professional adviser, your teacher or boss, someone who has done it before.",
+"3-minute talk · A 3-minute talk Present a website or app you use and trust. Explain why you trust it and if there is anything you are not sure about. Plan: Hook: a question about trust online; What the app or website does; Three reasons you trust it; One thing you are not sure about; Your recommendation.",
 "Discuss and decide · What is the most reliable way to find out what really happened? Talk about: ask several witnesses, check the camera recordings, ask the people involved, look at photos on social media, ask an expert to examine the scene, read the local news.",
-"Photo talk · Imagine a photo of a couple on a sofa having a disagreement. Describe it for one minute: who, where, what is happening, how they feel.",
-"Photo talk · Imagine a photo of a group of friends laughing as they take a selfie in a park. Describe it for one minute: who, where, what is happening, how they feel.",
+"Hot seat · Last night, the lights went out at a school party for ten minutes. When they came back on, the prize cake had gone. Student A · a witness: Invent your story: where you were, what you saw and heard. Some details are clear; others you aren’t sure about. Stick to your story.",
 "Should a court decide a case on eyewitness accounts alone?",
 "Do photos and videos always show the truth?"
 ],
@@ -1548,7 +1546,7 @@ IFX.course({
 {
 "id": "s",
 "type": "speaking",
-"title": "Speaking: photos, discussion and opinions",
+"title": "Speaking: role-plays, discussions and presentations",
 "ex": []
 },
 {
@@ -1685,19 +1683,18 @@ IFX.course({
 "title": "Careers",
 "topic": "Lessons 3.1–3.3",
 "talk": [
-"Photo talk · Imagine a photo of a person learning to make a bowl on a potter’s wheel with a teacher. Describe it for one minute: who, where, what is happening, how they feel.",
-"Photo talk · Imagine a photo of a young man shaking hands with an interviewer at the end of a job interview. Describe it for one minute: who, where, what is happening, how they feel.",
+"Interview · An international summer camp is interviewing young people to be activity leaders. Student A · the candidate: You have been volunteering at a sports club for two years and you have been learning guitar. Show your passion and give examples. Ask one question at the end.",
 "Discuss and decide · What matters most when you choose a career? Talk about: a high salary, doing something you love, job security, flexible hours, helping other people, chances to learn and grow.",
+"Pitch · A 2-minute pitch An international summer camp is looking for activity leaders. Pitch yourself to the panel (your classmates). Plan: Hook: one interesting fact about you; What you have been doing (study, work, hobbies); An example: a time you led or helped others; What you would bring to the camp; Close: why they should choose you.",
 "Would you prefer a four-day week or five shorter days? Why?",
 "Is working from home good for everyone?",
-"Photo talk · Imagine a photo of a woman working on a laptop outdoors while a young woman looks over her shoulder. Describe it for one minute: who, where, what is happening, how they feel.",
-"Photo talk · Imagine a photo of people still working on laptops in a glass office late in the evening. Describe it for one minute: who, where, what is happening, how they feel.",
+"Negotiation · An employee wants to work from home three days a week. The manager has doubts. Student A · the employee: You want to avoid spending two hours a day on the bus. You promise to answer messages quickly. Try to get three days.",
 "Discuss and decide · Which change would most improve life at a busy company? Talk about: a four-day week, flexible start and finish times, two days a week working from home, no emails after 7 p.m., a free gym at work, longer holidays.",
 "Discuss and decide · What is the fairest way to choose new staff? Talk about: a personality test, an interview, a practical task, references from old employers, a trial day at work, a group activity.",
-"Photo talk · Imagine a photo of colleagues discussing ideas around a whiteboard in a bright office. Describe it for one minute: who, where, what is happening, how they feel.",
-"Photo talk · Imagine a photo of a person sitting alone, reading among shelves of old books. Describe it for one minute: who, where, what is happening, how they feel.",
+"Role-play · A company asks everyone applying for a job to do a personality test. One applicant has questions. Student A · the applicant: You are worried about the test. You are good at your job but nervous about being labelled as “quiet”. Ask what the test is for and how it is used.",
 "Should companies use personality tests when they hire people?",
-"Are you more of an introvert, an extrovert or an ambivert? Has it changed?"
+"Are you more of an introvert, an extrovert or an ambivert? Has it changed?",
+"Debate opening · Team debate: 2-minute opening statements Motion: “Companies should not use personality tests to choose new staff.” Team A for, Team B against. Plan: Your position in one sentence; Argument 1 with an example; Argument 2 with an example; The other side’s best point, and your answer; A strong final line."
 ],
 "lessons": [
 {
@@ -2376,7 +2373,7 @@ IFX.course({
 {
 "id": "s",
 "type": "speaking",
-"title": "Speaking: photos, discussion and opinions",
+"title": "Speaking: role-plays, discussions and presentations",
 "ex": []
 },
 {
@@ -2513,19 +2510,18 @@ IFX.course({
 "title": "If only…",
 "topic": "Lessons 4.1–4.3",
 "talk": [
-"Photo talk · Imagine a photo of an elderly woman smiling as she sits in a hammock at home. Describe it for one minute: who, where, what is happening, how they feel.",
-"Photo talk · Imagine a photo of a smiling young man shopping online with a tablet and a bank card. Describe it for one minute: who, where, what is happening, how they feel.",
+"Case study · A family of four has just won €2 million. They meet to decide what to do with it. Student A · parent: If you spent it carefully, the family would be safe for ever. You want to save most of it, pay off the house and help the children with university.",
 "Discuss and decide · How should your class spend a €10,000 prize? Talk about: a class trip abroad, new computers, give it to a charity, a big party, save it for next year’s students, pay for extra courses.",
+"3-minute talk · A 3-minute talk Tell your class what you would do with €1 million, and whether you think it would change you. Plan: Hook: “Imagine you…”; Three things you would do; One thing you would never do; What the research says; Would it make you happier? Your conclusion.",
 "Would you like to live in a community like Riverside? Why or why not?",
 "Is it braver to follow your dreams or to stay where you are?",
-"Photo talk · Imagine a photo of two women relaxing at a small table in front of an old camper van. Describe it for one minute: who, where, what is happening, how they feel.",
-"Photo talk · Imagine a photo of someone planting young vegetables in a garden bed with a watering can. Describe it for one minute: who, where, what is happening, how they feel.",
+"Hot seat · A travel podcast interviews someone who left a good job to drive around the world in an old car. Student A · the traveller: You spent three years on the road. You have some regrets and wishes: I wish I had…, if only… . Tell the best and worst moments.",
 "Discuss and decide · If you had one free year, which dream would you follow? Talk about: travel the world, learn a new skill, start a business, live in another country, volunteer for a charity, write a book.",
 "Discuss and decide · In an emergency, who should a driverless car protect first? Talk about: its passengers, children, the largest number of people, people following the rules, pedestrians, older people.",
-"Photo talk · Imagine a photo of people crossing a busy street between tall buildings in a big city. Describe it for one minute: who, where, what is happening, how they feel.",
-"Photo talk · Imagine a photo of surgeons concentrating during an operation in a dark operating room. Describe it for one minute: who, where, what is happening, how they feel.",
+"Case study · A hospital has one bed left in intensive care. Two patients arrive at the same time. Student A · doctor 1: You think the bed should go to the patient most likely to survive, as long as the other one can be moved safely. Argue your rule.",
 "Would you pull the switch? Would you push the man? Why is it different?",
-"Should a machine ever be allowed to decide who gets hurt?"
+"Should a machine ever be allowed to decide who gets hurt?",
+"Debate opening · Team debate: 2-minute opening statements Motion: “Driverless cars will make our roads safer.” Team A for, Team B against. Plan: Your position in one sentence; Argument 1; Argument 2; A situation: what happens if…?; A strong final line."
 ],
 "lessons": [
 {
@@ -3184,7 +3180,7 @@ IFX.course({
 {
 "id": "s",
 "type": "speaking",
-"title": "Speaking: photos, discussion and opinions",
+"title": "Speaking: role-plays, discussions and presentations",
 "ex": []
 },
 {
@@ -3321,19 +3317,18 @@ IFX.course({
 "title": "Looking back",
 "topic": "Lessons 5.1–5.3",
 "talk": [
-"Photo talk · Imagine a photo of an older man sitting on a sofa, deep in thought. Describe it for one minute: who, where, what is happening, how they feel.",
-"Photo talk · Imagine a photo of crowds of people sledging down snowy hills on a sunny winter day. Describe it for one minute: who, where, what is happening, how they feel.",
+"Role-play · Two old friends meet after ten years. One took a big risk; the other didn’t. Student A · the risk-taker: You moved abroad at 20 to start a business. It was hard and you failed twice, but you have no regrets. Tell your friend what would have happened if you had stayed.",
 "Discuss and decide · Which of these would people most regret not doing? Talk about: learning another language, travelling more, spending time with family, starting their own business, looking after their health, telling someone how they feel.",
 "What is your happiest childhood memory of a holiday or celebration?",
 "Do you think memories become rose-tinted? Can you think of an example?",
-"Photo talk · Imagine a photo of a table of party food in a living room decorated for the holidays. Describe it for one minute: who, where, what is happening, how they feel.",
-"Photo talk · Imagine a photo of four children being pulled along on a sledge in the snow. Describe it for one minute: who, where, what is happening, how they feel.",
+"Role-play · Two cousins are organising a big family celebration this year. Last year’s party was a disaster. Student A · cousin 1: You want to bring back the old traditions from your grandparents’ time. Last year you should have planned earlier. Explain what went wrong and what you want.",
 "Discuss and decide · Which new tradition would create the best family memories? Talk about: a special meal every year, a family photo in the same place, a winter trip, making presents by hand, a games night, letters to open in ten years.",
+"Pecha Kucha 6×20 · A Pecha Kucha talk: six slides, twenty seconds each Tell the story of a celebration you remember: a birthday, a wedding, a New Year. Plan: Slide 1: where and when; Slide 2: the people; Slides 3–4: the best moment and something that went wrong; Slide 5: what you should or could have done; Slide 6: why you remember it.",
 "Discuss and decide · Which old thing would you most like to bring back? Talk about: paper letters, vinyl records, film cameras, board game nights, phone boxes, handwritten postcards.",
-"Photo talk · Imagine a photo of an old camper van parked alone by a lake, with mountains behind. Describe it for one minute: who, where, what is happening, how they feel.",
-"Photo talk · Imagine a photo of a cow in a green Alpine meadow, with a farmhouse and mountains behind. Describe it for one minute: who, where, what is happening, how they feel.",
+"Advice line · A student who moved to another country to study calls a student helpline. Student A · the student: You have been abroad for three months. You miss your family, your food and your friends. If you hadn’t come, you would be happier now. Or would you?",
 "Is nostalgia a good thing, or does it stop us moving forward?",
-"Why do you think advertisers use nostalgia so much?"
+"Why do you think advertisers use nostalgia so much?",
+"Debate opening · Team debate: 2-minute opening statements Motion: “It is better to look forward than to look back.” Team A for, Team B against. Plan: Your position in one sentence; Argument 1 with a personal example; Argument 2; What science says about nostalgia; A strong final line."
 ],
 "lessons": [
 {
@@ -4024,7 +4019,7 @@ IFX.course({
 {
 "id": "s",
 "type": "speaking",
-"title": "Speaking: photos, discussion and opinions",
+"title": "Speaking: role-plays, discussions and presentations",
 "ex": []
 },
 {
@@ -4161,19 +4156,18 @@ IFX.course({
 "title": "Arts and culture",
 "topic": "Lessons 6.1–6.3",
 "talk": [
-"Photo talk · Imagine a photo of a man standing alone in a dark gallery, looking at old paintings in gold frames. Describe it for one minute: who, where, what is happening, how they feel.",
-"Photo talk · Imagine a photo of a watercolour painting of a flower on a table, with paints, brushes and a real orchid. Describe it for one minute: who, where, what is happening, how they feel.",
+"Role-play · A class has a free afternoon. One student wants to visit an art gallery; another doesn’t. Student A · art fan: You want to visit the gallery which has a new exhibition of modern art. Research says art is good for our health! Persuade your classmate.",
 "Discuss and decide · Which art project would help patients most? Talk about: paintings in every room, a garden with sculptures, live music in the waiting area, art classes for patients, virtual-reality gallery visits, photos taken by local people.",
+"3-minute talk · A 3-minute talk Recommend a museum, gallery or cultural place you know to your classmates. Plan: Hook: a surprising fact about the place; Where it is and what it is like; One work or object you love, and why; Practical tips: tickets, best time to go; Who should go, and why.",
 "Should museums return artefacts to the countries they came from? Why?",
 "Who should decide where very old objects belong?",
-"Photo talk · Imagine a photo of the dinosaur model in the great hall of London’s Natural History Museum, with visitors below. Describe it for one minute: who, where, what is happening, how they feel.",
-"Photo talk · Imagine a photo of an ancient marble statue without a head, in front of a red wall in a museum in Athens. Describe it for one minute: who, where, what is happening, how they feel.",
+"Case study · A museum in a big city has an ancient statue that was taken from another country 150 years ago. That country wants it back. Student A · museum director: The statue, which millions of people see every year, is safe here. You are worried about what would happen to it. Defend the museum.",
 "Discuss and decide · Which museum would attract the most visitors? Talk about: a science museum with experiments, a museum of local history, a modern art gallery, a museum of games and toys, a food museum, a museum of music.",
 "Discuss and decide · Who should the new statue celebrate? Talk about: an artist, a scientist, a sports star, a nurse or doctor, a teacher, an ordinary local family.",
-"Photo talk · Imagine a photo of a bright yellow building with arches and colourful paper flags, in Izamal, Mexico. Describe it for one minute: who, where, what is happening, how they feel.",
-"Photo talk · Imagine a photo of an artist painting large pink flowers on a canvas, with a palette full of paint. Describe it for one minute: who, where, what is happening, how they feel.",
+"Hot seat · A teenage art magazine interviews a young artist who paints her own life, like Frida did. Student A · the artist: Inspired by your own life, you paint your family, your room and your dreams. Explain your style, your hardest moment and what you want people to feel.",
 "Why do you think Frida Kahlo is more popular now than when she was alive?",
-"Should artists show their pain in their work, or keep it private?"
+"Should artists show their pain in their work, or keep it private?",
+"3-minute talk · A 3-minute talk Tell your class about a creative person who inspires you: an artist, musician, writer, designer or someone you know. Plan: Hook: a quote, a fact or a question; Who they are; A difficult moment and how they dealt with it; One work you love; What you have learned from them."
 ],
 "lessons": [
 {
@@ -4824,7 +4818,7 @@ IFX.course({
 {
 "id": "s",
 "type": "speaking",
-"title": "Speaking: photos, discussion and opinions",
+"title": "Speaking: role-plays, discussions and presentations",
 "ex": []
 },
 {
@@ -4961,19 +4955,18 @@ IFX.course({
 "title": "Explaining the unexplained",
 "topic": "Lessons 7.1–7.3",
 "talk": [
-"Photo talk · Imagine a photo of old broken wood with a round knot that looks a little like an open mouth. Describe it for one minute: who, where, what is happening, how they feel.",
-"Photo talk · Imagine a photo of a large dark cloud against a pink and blue evening sky. Describe it for one minute: who, where, what is happening, how they feel.",
+"Role-play · Two friends are walking home at night. They see something strange in a dark garden. Student A · the worried friend: You think it might be a person watching you. It can’t be a statue – it moved! Say what you think it is and why.",
 "Discuss and decide · Which mystery should the show explore? Talk about: why we dream, why we see faces in things, why yawning is contagious, why we get déjà vu, why some people are lucky, why music gives us goosebumps.",
 "Why do you think so many superstitions are connected with food?",
 "How might the salt superstition have started?",
-"Photo talk · Imagine a photo of a carved pumpkin with a scary face, glowing at night in front of a house. Describe it for one minute: who, where, what is happening, how they feel.",
-"Photo talk · Imagine a photo of someone blowing out candles on a birthday cake in a dark room. Describe it for one minute: who, where, what is happening, how they feel.",
+"Role-play · A friend has just broken a mirror at a party and is very worried about seven years of bad luck. Student A · the worried friend: You know it’s silly, but your grandmother always said a broken mirror means seven years of bad luck. Last time you broke something, you failed your exam.",
 "Discuss and decide · What would help a nervous friend most before an exam? Talk about: a lucky charm, a good night’s sleep, a big breakfast, a practice test, a message from family, a short walk outside.",
+"Explainer · Teach the class: a 3-minute mini-lesson Choose a food tradition or superstition (from your country or another). Explain what people do and where it might have come from. Plan: Hook: describe the tradition without naming it; What people do and when; Possible explanation 1; Possible explanation 2; Class question: which explanation is most likely?.",
 "Discuss and decide · Which tip is most likely to help a tired, stressed person? Talk about: sleeping eight hours, talking to a friend, taking vitamins, spending time in nature, doing exercise, turning off the phone.",
-"Photo talk · Imagine a photo of an older doctor in a white coat talking to a patient across his desk. Describe it for one minute: who, where, what is happening, how they feel.",
-"Photo talk · Imagine a photo of a pile of pills and capsules in many different colours. Describe it for one minute: who, where, what is happening, how they feel.",
+"Case study · A pharmacy is selling a “health bracelet” that claims to reduce pain. Lots of customers say it works. Student A · pharmacy owner: Customers are happy and they are likely to come back. Even if it’s the placebo effect, people feel better. Defend selling it.",
 "Is it ever right for a doctor to give a patient a placebo?",
-"Why might believing in a treatment be dangerous sometimes?"
+"Why might believing in a treatment be dangerous sometimes?",
+"Debate opening · Team debate: 2-minute opening statements Motion: “What people believe about a treatment is as important as the treatment itself.” Team A for, Team B against. Plan: Your position in one sentence; Argument 1 with an example; Argument 2; A prediction about medicine in the future; A strong final line."
 ],
 "lessons": [
 {
@@ -5662,7 +5655,7 @@ IFX.course({
 {
 "id": "s",
 "type": "speaking",
-"title": "Speaking: photos, discussion and opinions",
+"title": "Speaking: role-plays, discussions and presentations",
 "ex": []
 },
 {
@@ -5799,19 +5792,18 @@ IFX.course({
 "title": "Travel stories",
 "topic": "Lessons 8.1–8.3",
 "talk": [
-"Photo talk · Imagine a photo of a woman laughing with a coffee in her hand, sitting by the window of a ferry at sea. Describe it for one minute: who, where, what is happening, how they feel.",
-"Photo talk · Imagine a photo of a young woman looking out of the open window of an old white camper van. Describe it for one minute: who, where, what is happening, how they feel.",
+"Role-play · One friend has just returned from a month of travelling. Another friend wants to hear everything. Student A · the traveller: Tell your friend about the trip. Report what people told you: a guide told you…, a man said that… . Talk about how you feel now.",
 "Discuss and decide · Which weekend getaway would make the group happiest? Talk about: a city break, camping by a lake, a cycling trip, a cottage in the mountains, a festival, staying at home and exploring locally.",
 "Is it fair to fine tourists for behaviour like wading in fountains?",
 "Should cities limit the number of visitors? How?",
-"Photo talk · Imagine a photo of crowds of tourists sitting on wide stone steps below a church in Rome. Describe it for one minute: who, where, what is happening, how they feel.",
-"Photo talk · Imagine a photo of a cruise ship on dark blue water, seen from high above. Describe it for one minute: who, where, what is happening, how they feel.",
+"Negotiation · A small seaside town must decide whether to let cruise ships stop there next summer. Student A · hotel owner: Cruise ships bring money and jobs. Ask the mayor to allow three ships a week. Report what tourists asked you last summer.",
 "Discuss and decide · What would help a crowded historic town most? Talk about: a tourist tax, a daily limit on visitors, fines for bad behaviour, tickets for the old town, promoting other towns nearby, fewer cruise ships.",
+"Panel · A group presentation: three speakers, six minutes Present a plan to help your town or city deal with tourists: more of them, or fewer. Plan: Speaker 1: the situation now (report what people told you); Speaker 2: the problems and opportunities; Speaker 3: your three-point plan; Hand-overs between speakers; Questions from the class.",
 "Discuss and decide · Which extra item is most important for a winter mountain trip? Talk about: a satellite phone, extra food, a first-aid kit, a second sleeping bag, a paper map and compass, a portable stove.",
-"Photo talk · Imagine a photo of a team of dogs pulling a sledge along a snowy forest track in Finland. Describe it for one minute: who, where, what is happening, how they feel.",
-"Photo talk · Imagine a photo of orange tents and climbing equipment in deep snow on a mountain, with the sun shining. Describe it for one minute: who, where, what is happening, how they feel.",
+"Hot seat · A TV show interviews a modern explorer about to leave on an expedition to the South Pole. Student A · the explorer: Explain your plan, your team and your biggest fears. Tell the interviewer what other explorers warned you about.",
 "Was Amundsen’s decision to keep his plan secret fair?",
-"Why do you think Amundsen’s team succeeded?"
+"Why do you think Amundsen’s team succeeded?",
+"3-minute talk · A 3-minute talk Tell the story of a famous expedition or journey (the South Pole, the Moon, a mountain, the ocean). Plan: Hook: one dramatic moment; The goal and the team; What went wrong; What went right; The lesson for us today."
 ],
 "lessons": [
 {
@@ -6487,7 +6479,7 @@ IFX.course({
 {
 "id": "s",
 "type": "speaking",
-"title": "Speaking: photos, discussion and opinions",
+"title": "Speaking: role-plays, discussions and presentations",
 "ex": []
 },
 {
@@ -6624,19 +6616,18 @@ IFX.course({
 "title": "Getting things done",
 "topic": "Lessons 9.1–9.3",
 "talk": [
-"Photo talk · Imagine a photo of a person resting their head on their hands at a desk, in front of a laptop. Describe it for one minute: who, where, what is happening, how they feel.",
-"Photo talk · Imagine a photo of a man at an office desk playing a game on his phone instead of working. Describe it for one minute: who, where, what is happening, how they feel.",
+"Role-play · Two flatmates have a long list of jobs to do before their parents visit on Saturday. Student A · organised flatmate: You want to start now and get some jobs done by professionals: have the window repaired, get the carpet cleaned. Make a plan.",
 "Discuss and decide · What would help a student stop putting off a project? Talk about: working with a friend, switching off the phone, breaking the project into small steps, a reward after each step, telling the teacher about progress, working in the library.",
+"Lightning talk · A 90-second lightning talk Persuade your classmates to stop putting one thing off, starting today. Plan: A hook: something you or someone you know kept putting off; Why we do it, and what the study found; A challenge for this week.",
 "Do you believe people really work better under pressure?",
 "Why does leaving things to the last minute feel exciting for some people?",
-"Photo talk · Imagine a photo of a mechanic working under a car in a garage. Describe it for one minute: who, where, what is happening, how they feel.",
-"Photo talk · Imagine a photo of a barber cutting a customer’s hair, seen in a mirror. Describe it for one minute: who, where, what is happening, how they feel.",
+"Role-play · A group project is due in two days. The group leader meets one member who hasn’t done anything yet. Student A · the group leader: You want to get your teammate to finish their part tonight. Your teacher had you rewrite your part twice. Be firm and fair.",
 "Discuss and decide · Which service would save a busy family the most time and stress? Talk about: having the house cleaned, having meals delivered, having the car serviced at home, getting a tutor for the children, having the shopping delivered, getting a dog walker.",
 "Discuss and decide · What would motivate a tired team most? Talk about: a bonus, more interesting projects, flexible working hours, public praise, a team trip, training and new skills.",
-"Photo talk · Imagine a photo of a runner alone on a narrow road cut into the side of a cliff. Describe it for one minute: who, where, what is happening, how they feel.",
-"Photo talk · Imagine a photo of two older men walking briskly along a dirt path through green trees. Describe it for one minute: who, where, what is happening, how they feel.",
+"Advice line · A young person calls a coach because they have lost all motivation to study or exercise. Student A · the caller: You used to love playing football and studying science, but now you can’t start anything. Explain how you feel and what you have tried.",
 "Should parents pay children for good marks?",
-"Can a job you love become boring if you are paid too much attention for it?"
+"Can a job you love become boring if you are paid too much attention for it?",
+"Debate opening · Team debate: 2-minute opening statements Motion: “Rewards are the best way to motivate people.” Team A for, Team B against. Plan: Your position in one sentence; Argument 1 with an example; Argument 2 with an example; The other side’s best point, and your answer; A strong final line."
 ],
 "lessons": [
 {
@@ -7320,7 +7311,7 @@ IFX.course({
 {
 "id": "s",
 "type": "speaking",
-"title": "Speaking: photos, discussion and opinions",
+"title": "Speaking: role-plays, discussions and presentations",
 "ex": []
 },
 {
@@ -7457,19 +7448,18 @@ IFX.course({
 "title": "Science and discovery",
 "topic": "Lessons 10.1–10.3",
 "talk": [
-"Photo talk · Imagine a photo of a scientist in a white coat looking through a microscope in a busy laboratory. Describe it for one minute: who, where, what is happening, how they feel.",
-"Photo talk · Imagine a photo of a black-and-white photo from 1952 of two men in white coats working in a laboratory. Describe it for one minute: who, where, what is happening, how they feel.",
+"Negotiation · Two students did a science project together. It has won a prize and will be published in a magazine. Student A · the ideas person: The project was your idea and you wrote most of the report. Your name should be first. Explain what was done by you.",
 "Discuss and decide · What would make group projects fairer? Talk about: a list of who did what, each student marks the others, the teacher watches every meeting, individual presentations, rotating leaders, a shared team mark.",
+"Pitch · A 2-minute pitch Your school wants a new prize for teamwork. Pitch a fair way to give credit to everyone in a team. Plan: Hook: a team where one person got all the credit; The problem; Your idea for the prize; How the winners would be chosen; Why it is fair.",
 "Why do you think penicillin took so long to become a medicine?",
 "What can ordinary people do to slow down antibiotic resistance?",
-"Photo talk · Imagine a photo of a gloved hand placing a petri dish under a large white microscope. Describe it for one minute: who, where, what is happening, how they feel.",
-"Photo talk · Imagine a photo of two hands holding red dishes with bacteria growing on them. Describe it for one minute: who, where, what is happening, how they feel.",
+"Role-play · A patient visits a doctor with a bad cold and asks for antibiotics. Student A · the patient: You have an important exam in three days. Last time you were given antibiotics and you felt better quickly. Ask for them again.",
 "Discuss and decide · Which research area deserves this year’s prize? Talk about: new antibiotics, clean energy, space exploration, cures for rare diseases, protecting oceans, artificial intelligence.",
 "Discuss and decide · Whose name should the new science building have? Talk about: a forgotten woman scientist, a lab technician, a science teacher, a student who made a discovery, a doctor from the area, a team, not one person.",
-"Photo talk · Imagine a photo of a glowing gold image of a DNA double helix on a dark background. Describe it for one minute: who, where, what is happening, how they feel.",
-"Photo talk · Imagine a photo of a researcher in blue protective clothes looking through a microscope. Describe it for one minute: who, where, what is happening, how they feel.",
+"Hot seat · A history podcast imagines interviewing a scientist whose discovery was credited to others. Student A · the scientist: You took an important photo in your lab but your name was left out of the story for years. Talk about how you hate being ignored and what you hope to be remembered for.",
 "Was it right for Wilkins to show Photo 51 without asking her?",
-"Should Nobel Prizes be given to people after their death?"
+"Should Nobel Prizes be given to people after their death?",
+"3-minute talk · A 3-minute talk Present a scientific discovery or invention that changed everyday life. Plan: Hook: imagine life without it; How and when it was discovered; The people involved, including one who was forgotten; How it is used today; Close: why it matters."
 ],
 "lessons": [
 {
@@ -8142,7 +8132,7 @@ IFX.course({
 {
 "id": "s",
 "type": "speaking",
-"title": "Speaking: photos, discussion and opinions",
+"title": "Speaking: role-plays, discussions and presentations",
 "ex": []
 },
 {
@@ -8279,19 +8269,18 @@ IFX.course({
 "title": "Working it out",
 "topic": "Lessons 11.1–11.3",
 "talk": [
-"Photo talk · Imagine a photo of two women sitting at a white table, talking calmly and holding hands. Describe it for one minute: who, where, what is happening, how they feel.",
-"Photo talk · Imagine a photo of a group of young people around a table covered in colourful sticky notes, sharing ideas. Describe it for one minute: who, where, what is happening, how they feel.",
+"Role-play · The class must choose between a trip to the mountains and a trip to the capital. Two students disagree strongly. Student A · mountains: Although the capital has museums, you think nature is better for everyone. Make your case, but listen properly to the other side.",
 "Discuss and decide · Which rule would make class debates better? Talk about: a time limit for each speaker, repeat the other person’s point first, no interrupting, ask one question before you disagree, change sides halfway, a short silence before answering.",
 "Do you think society where you live is becoming more divided?",
 "What do you do to calm down before a difficult conversation?",
-"Photo talk · Imagine a photo of a grandmother and her granddaughter talking and laughing over breakfast. Describe it for one minute: who, where, what is happening, how they feel.",
-"Photo talk · Imagine a photo of a woman sitting alone on a bench on a hill, watching the sunset. Describe it for one minute: who, where, what is happening, how they feel.",
+"Role-play · Two family members disagree about whether a new phone mast should be built near their house. Things are getting heated. Student A · in favour: The mast will give the whole village fast internet. However, you can see your relative is worried. Stay calm and try to understand.",
 "Discuss and decide · What would bring different people in a town together? Talk about: a street festival, a shared community garden, a sports tournament, a cooking club, a language exchange, a volunteer clean-up day.",
+"Explainer · Teach the class: a 3-minute mini-lesson Teach your classmates how to disagree without falling out. Plan: Hook: a disagreement that went wrong; Technique 1: listen and repeat; Technique 2: find what you agree on; Technique 3: calm down first; Practice: the class tries it in pairs.",
 "Discuss and decide · What would persuade students to use their phones less? Talk about: facts about sleep and health, a talk by a former student, a phone-free challenge with prizes, a class discussion, advice from parents, a short film.",
-"Photo talk · Imagine a photo of two men in a café, one explaining something with his hands while the other listens. Describe it for one minute: who, where, what is happening, how they feel.",
-"Photo talk · Imagine a photo of a large audience sitting in rows in a university lecture hall, seen from above. Describe it for one minute: who, where, what is happening, how they feel.",
+"Role-play · One friend is sure that a famous myth is true (choose one: “we only use 10% of our brains”, “goldfish have 3-second memories”). The other knows it’s false. Student A · the believer: You are sure the myth is true. You read it everywhere. No matter what your friend says, it’s hard to change your mind… but stay open.",
 "Why do you think some people become more stubborn when they are corrected?",
-"Who are the most trusted sources of information for young people today?"
+"Who are the most trusted sources of information for young people today?",
+"Debate opening · Team debate: 2-minute opening statements Motion: “Facts are the best way to change someone’s mind.” Team A for, Team B against. Plan: Your position in one sentence; Argument 1 with an example; Argument 2; The other side’s best point, and your answer; A strong final line."
 ],
 "lessons": [
 {
@@ -8978,7 +8967,7 @@ IFX.course({
 {
 "id": "s",
 "type": "speaking",
-"title": "Speaking: photos, discussion and opinions",
+"title": "Speaking: role-plays, discussions and presentations",
 "ex": []
 },
 {
@@ -9115,19 +9104,18 @@ IFX.course({
 "title": "Turning points",
 "topic": "Lessons 12.1–12.3",
 "talk": [
-"Photo talk · Imagine a photo of a quiet path in a green summer forest that splits in two directions. Describe it for one minute: who, where, what is happening, how they feel.",
-"Photo talk · Imagine a photo of a young woman lifting cardboard boxes in a bright living room, moving into a new home. Describe it for one minute: who, where, what is happening, how they feel.",
+"Role-play · A friend can’t decide whether to quit their job and go back to studying. They ask you to help. Student A · the undecided friend: You have been thinking about it for months. Last week, while you were working late, you had a strange feeling. Tell the story of how you got here.",
 "Discuss and decide · What is the best way to make a big decision? Talk about: write a list of pros and cons, flip a coin, sleep on it, ask an older relative, try it for a week first, talk to someone who has done it.",
 "Why do you think the same plots are told again and again?",
 "Do you prefer stories where bad characters are punished? Why?",
-"Photo talk · Imagine a photo of a few people sitting around a small fire in the desert under a sky full of stars. Describe it for one minute: who, where, what is happening, how they feel.",
-"Photo talk · Imagine a photo of a father reading aloud from a book while his son writes in a notebook at the table. Describe it for one minute: who, where, what is happening, how they feel.",
+"Role-play · Two storytellers take turns to build one story together. Start: “The phone had been ringing for an hour when…”. Student A · storyteller 1: Start the story and add a problem. Use the past perfect to explain what had happened before. Stop at an exciting moment and pass to your partner.",
 "Discuss and decide · What would make a storytelling week popular? Talk about: an evening of scary stories, a short film competition, a visit from a local writer, a podcast made by students, a comic-drawing workshop, a family story-sharing day.",
+"Pecha Kucha 6×20 · A Pecha Kucha talk: six slides, twenty seconds each Tell a short story (true or invented) using one of the classic plots: overcoming the monster, rags to riches, the journey… Plan: Slide 1: the hero and the world; Slide 2: the problem; Slides 3–4: what happens (what had happened before?); Slide 5: the turning point; Slide 6: the ending and which plot it is.",
 "Discuss and decide · How should the theatre group change the story? Talk about: a happy ending, tell it from Eurydice’s point of view, set it in a modern city, add a narrator who talks to the audience, turn it into a musical, let the audience vote on the ending.",
-"Photo talk · Imagine a photo of the ancient stone Odeon of Herodes Atticus in Athens in the evening, with a few visitors. Describe it for one minute: who, where, what is happening, how they feel.",
-"Photo talk · Imagine a photo of a street musician playing a harp next to an old stone wall. Describe it for one minute: who, where, what is happening, how they feel.",
+"Hot seat · A TV show interviews someone about the moment that changed their life. Student A · the guest: Invent your turning point: you were about to…, you were going to…, then everything changed. Tell the story with feeling.",
 "Why do you think Orpheus looked back? Would you have done the same?",
-"Is the myth mostly about love, trust or temptation?"
+"Is the myth mostly about love, trust or temptation?",
+"3-minute talk · A 3-minute talk Retell a myth, legend or famous story that everyone should know, and explain why it still matters. Plan: Hook: start at the most exciting moment; Who the characters are; What they were going to do, and what happened instead; The ending; Why it still matters today."
 ],
 "lessons": [
 {
@@ -9799,7 +9787,7 @@ IFX.course({
 {
 "id": "s",
 "type": "speaking",
-"title": "Speaking: photos, discussion and opinions",
+"title": "Speaking: role-plays, discussions and presentations",
 "ex": []
 },
 {

@@ -393,6 +393,34 @@ def deck(les, exn):
                 y = 168 + j * 78; box(s, 724, y, 650, 66); num(s, 744, y + 20, j + 1); text(s, 786, y, 580, 66, x, size=19, anchor=MSO_ANCHOR.MIDDLE)
             s = new(eb, 'A model answer', 'Read the model after you write. What makes it a good answer? Click for each part.', [('Teacher', 'mu'), ws]); G = []
             model_slide(s, b['model'].split('\n'), G, True)
+        elif t == 'roles':
+            s = new(eb, b['title'], b['instr'], [(b.get('time', '8 min'), ''), (b.get('kind', 'Role-play'), ''), ws]); G = []
+            sb = box(s, 54, 166, 1320, 64, fill=SAND, line=None, radius=0.1)
+            text(s, 0, 0, 0, 0, b['setting'], size=18, italic=True, anchor=MSO_ANCHOR.MIDDLE, shape=sb)
+            for j, c in enumerate(b['cards']):
+                x = 54 + j * 670; box(s, x, 244, 650, 330)
+                text(s, x + 22, 256, 606, 26, c['who'].upper(), size=13, bold=True, color=GOLD)
+                text(s, x + 22, 288, 606, 280, c['text'], size=19, lsp=1.2)
+            text(s, 54, 586, 1320, 24, 'USEFUL LANGUAGE', size=13, bold=True, color=GOLD)
+            text(s, 54, 610, 1320, 60, ' · '.join(b['lang']), size=16, color=GREY)
+            fb = box(s, 54, 680, 1320, 76, fill=SAND, line=None, radius=0.1)
+            text(s, 0, 0, 0, 0, [[('Then, together: ', {'bold': True, 'color': GOLD}), b['follow']]], size=19, anchor=MSO_ANCHOR.MIDDLE, shape=fb); G.append([fb])
+            clicks(s, G)
+        elif t == 'present':
+            s = new(eb, b['title'], b['instr'], [(b.get('time', '25 min'), ''), (b['fmt'], ''), ws])
+            box(s, 54, 168, 650, 580); text(s, 80, 182, 600, 30, b.get('source', 'Your task'), size=16, color='6B7280')
+            text(s, 80, 222, 600, 500, [[(x, {'font': HF, 'bold': True, 'size': 25})] if j == 0 else x for j, x in enumerate(b['brief'])], size=20, lsp=1.25)
+            text(s, 724, 168, 650, 24, 'PLAN YOUR TALK', size=13, bold=True, color=GOLD)
+            for j, x in enumerate(b['plan']):
+                y = 198 + j * 92; box(s, 724, y, 650, 82); num(s, 744, y + 28, j + 1); text(s, 786, y, 580, 82, x, size=18, anchor=MSO_ANCHOR.MIDDLE)
+            s = new(eb, 'Presentation language and feedback', 'Speakers: use at least four of these phrases. Listeners: take notes, then give feedback and ask one question.', [(b['fmt'], ''), ws])
+            fbl = b.get('feedback') or getattr(_C, 'PRES_FEEDBACK', [])
+            for col, (hd, items) in enumerate((('FOR THE SPEAKER', b['lang']), ('FOR THE LISTENERS', fbl))):
+                x = 54 + col * 670; text(s, x, 168, 650, 24, hd, size=13, bold=True, color=GOLD)
+                for j, it in enumerate(items):
+                    y = 198 + j * 92; box(s, x, y, 650, 82, fill='FFFFFF' if col == 0 else 'FBF6E9'); num(s, x + 18, y + 28, j + 1); text(s, x + 60, y, 580, 82, it, size=18, anchor=MSO_ANCHOR.MIDDLE)
+            s = new(eb, 'A model opening', 'Listen to the first minute of a strong talk. How does the speaker get attention and show the plan? Click for each part.', [('Teacher', 'mu'), ws]); G = []
+            model_slide(s, b['model'].split('\n'), G, False)
     s = new('Wrap-up', 'What can you do now?', 'Look back at the goals. Tick what you can do. Then note your homework.', [('3 min', '')])
     for i, g in enumerate(les['goals']):
         y = 166 + i * 58; box(s, 54, y, 1320, 50); box(s, 76, y + 11, 28, 28, fill='FFFFFF', line=NAVY, radius=0.15, lw=2.5); text(s, 120, y, 1240, 50, g, size=21, anchor=MSO_ANCHOR.MIDDLE)
