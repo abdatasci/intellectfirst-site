@@ -9043,5 +9043,138 @@
 "not the same"
 ]
 ]
+},
+"ifge-a1-3-1": {
+"article": {
+"url": "https://drexel.edu/news/archive/2019/November/potted-plants-do-not-improve-air-quality",
+"slides": [
+7,
+8,
+9
+],
+"title": "Study: Actually, Potted Plants Don’t Improve Air Quality"
+},
+"words": [
+[
+"plant",
+"a living green thing, like a flower or a tree"
+],
+[
+"air",
+"what we breathe"
+],
+[
+"clean",
+"not dirty"
+],
+[
+"room",
+"a part of a house, like a kitchen or a bedroom"
+],
+[
+"window",
+"the glass in a wall; you can see out of it"
+],
+[
+"floor",
+"the part of a room you walk on"
+],
+[
+"box",
+"a thing you can put things in"
+],
+[
+"fresh",
+"new and clean (air, food)"
+]
+]
+},
+"ifge-a1-3-2": {
+"podcast": {
+"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/250117",
+"slides": [
+7
+],
+"title": "Talking about your house",
+"series": "6 Minute English"
+},
+"words": [
+[
+"flat",
+"a home on one floor of a big building"
+],
+[
+"terraced house",
+"a house joined to the houses on both sides"
+],
+[
+"detached house",
+"a house with no other house joined to it"
+],
+[
+"garden",
+"a place with grass and flowers next to a house"
+],
+[
+"upstairs",
+"on the higher floor of a house"
+],
+[
+"downstairs",
+"on the ground floor of a house"
+],
+[
+"bedroom",
+"the room where you sleep"
+],
+[
+"neighbour",
+"a person who lives next to you"
+]
+]
+},
+"ifge-a1-3-3": {
+"video": {
+"yt": "ZExGV6jSuBw",
+"slides": [
+7
+],
+"title": "Why can’t you put metal in a microwave?",
+"src": "TED-Ed · YouTube"
+},
+"words": [
+[
+"kitchen",
+"the room where you cook"
+],
+[
+"microwave",
+"a small oven that heats food very fast"
+],
+[
+"heat",
+"to make something hot"
+],
+[
+"melt",
+"to become liquid when it is hot"
+],
+[
+"metal",
+"a hard material, like iron or gold"
+],
+[
+"fork",
+"a thing you eat with; it has got 3 or 4 points"
+],
+[
+"egg",
+"food from a chicken"
+],
+[
+"spark",
+"a very small, very bright light, like small lightning"
+]
+]
 }
 }

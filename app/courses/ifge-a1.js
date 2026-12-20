@@ -1650,6 +1650,826 @@ IFX.course({
 ]
 }
 ]
+},
+{
+"id": "u3",
+"title": "My home",
+"topic": "Lessons 3.1–3.3",
+"talk": [
+"Photo talk · Imagine a photo of a woman watering green plants next to a big window. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a bright, clean kitchen with a big window, trees outside and plants. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · What can make our classroom better? Talk about: plants, open windows, new chairs, photos on the walls, a reading corner, a big clock.",
+"Is it better to live in a house or a flat?",
+"Are your neighbours friendly?",
+"Photo talk · Imagine a photo of old terraced houses made of stone and brick on a quiet street. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of white, blue, yellow and red wooden houses on a sunny street. Describe it for one minute: who, where, what is happening, how they feel.",
+"Discuss and decide · What is in our dream house? Talk about: a swimming pool, a games room, a big garden, a fire in the lounge, a bedroom for each person, a view of the sea.",
+"Discuss and decide · What are the best kitchen rules? Talk about: no metal in the microwave, wash your hands, turn off the cooker, clean the table, keep knives in a box, stand away from the microwave.",
+"Photo talk · Imagine a photo of a happy young couple cooking in a kitchen; there is a microwave on the left. Describe it for one minute: who, where, what is happening, how they feel.",
+"Photo talk · Imagine a photo of a metal bowl full of popcorn. Describe it for one minute: who, where, what is happening, how they feel.",
+"Is a microwave important in a kitchen?",
+"What is your favourite thing to cook?"
+],
+"lessons": [
+{
+"id": "3.1v",
+"type": "vocab",
+"title": "3.1 Key words",
+"words": [
+{
+"w": "plant",
+"p": "noun",
+"d": "a living green thing, like a flower or a tree",
+"e": "There is a big plant in the kitchen.",
+"ru": "растение"
+},
+{
+"w": "air",
+"p": "noun",
+"d": "what we breathe",
+"e": "The air in the mountains is clean.",
+"ru": "воздух"
+},
+{
+"w": "clean",
+"p": "adjective",
+"d": "not dirty",
+"e": "My room is clean today.",
+"ru": "чистый"
+},
+{
+"w": "room",
+"p": "noun",
+"d": "a part of a house, like a kitchen or a bedroom",
+"e": "There are four rooms in our flat.",
+"ru": "комната"
+},
+{
+"w": "window",
+"p": "noun",
+"d": "the glass in a wall; you can see out of it",
+"e": "Please open the window.",
+"ru": "окно"
+},
+{
+"w": "floor",
+"p": "noun",
+"d": "the part of a room you walk on",
+"e": "The cat is on the floor.",
+"ru": "пол"
+},
+{
+"w": "box",
+"p": "noun",
+"d": "a thing you can put things in",
+"e": "There are shoes in this box.",
+"ru": "коробка, ящик"
+},
+{
+"w": "fresh",
+"p": "adjective",
+"d": "new and clean (air, food)",
+"e": "I love fresh air in the morning.",
+"ru": "свежий"
+}
+]
+},
+{
+"id": "3.1r",
+"type": "reading",
+"title": "3.1 Reading: Plants and clean air",
+"text": "There are plants in a lot of homes and offices. Many people think that plants make the air in a room clean. Is it true?\n\nMichael Waring is a professor at Drexel University in the USA. In 2019, he and his student Bryan Cummings looked at 12 studies from 30 years.\n\nThe idea started with NASA in 1989. NASA wanted clean air in space stations. But in these tests, the plants were in very small closed boxes. A home is not a small box!\n\nFor clean air in a room, there must be 100 to 1,000 plants on every square metre of floor. That is a lot of plants!\n\nSo, what is better? Open the windows. Fresh air from outside cleans a room much faster. But plants are nice in a home, so keep them!\n\nWritten by IF Academy from “Study: Actually, Potted Plants Don’t Improve Air Quality”, Drexel University (6 November 2019), about a review in the Journal of Exposure Science and Environmental Epidemiology.",
+"ex": [
+{
+"t": "tf",
+"q": "Two or three plants make the air in a room clean.",
+"a": false,
+"why": "False: you need 100 to 1,000 plants on every square metre"
+},
+{
+"t": "tf",
+"q": "The idea started with NASA.",
+"a": true,
+"why": "True: in 1989"
+},
+{
+"t": "tf",
+"q": "Open windows are better than plants.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "The professor says: “Throw your plants away!”",
+"a": false,
+"why": "False: plants are still nice in a home"
+},
+{
+"t": "mc",
+"q": "Where is Drexel University?",
+"o": [
+"in Canada",
+"in the USA",
+"in the UK",
+"in Australia"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How many studies did they look at?",
+"o": [
+"2",
+"12",
+"30",
+"100"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "When did the NASA tests start the idea?",
+"o": [
+"in 1989",
+"in 2009",
+"in 2019",
+"in 1999"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Where were the plants in the NASA tests?",
+"o": [
+"in small closed boxes",
+"in big gardens",
+"in offices",
+"in schools"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What cleans a room faster?",
+"o": [
+"open windows",
+"two plants",
+"flowers",
+"a small box"
+],
+"a": 0
+}
+]
+},
+{
+"id": "3.1g",
+"type": "grammar",
+"title": "3.1 Grammar: There is / There are",
+"rule": "<p><b>one thing:</b> There is a plant in my room., There’s a window. — <i>there is / there’s + a/an + noun</i></p><p><b>two or more things:</b> There are two windows., There are a lot of plants. — <i>there are + plural noun</i></p><p><b>negatives and questions:</b> There isn’t a garden. There aren’t any plants., Is there a park? Are there any shops? — <i>isn’t / aren’t · Is there…? Are there…?</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "There ___ a big window in my room.",
+"a": [
+"is"
+]
+},
+{
+"t": "gap",
+"q": "There ___ three bedrooms in our flat.",
+"a": [
+"are"
+]
+},
+{
+"t": "gap",
+"q": "There ___ a garden. We live on the 9th floor. (negative)",
+"a": [
+"isn’t"
+]
+},
+{
+"t": "gap",
+"q": "___ there a park near your home?",
+"a": [
+"Is"
+]
+},
+{
+"t": "gap",
+"q": "There ___ any plants in the office. (negative)",
+"a": [
+"aren’t"
+]
+},
+{
+"t": "gap",
+"q": "___ there any shops in your street?",
+"a": [
+"Are"
+]
+},
+{
+"t": "gap",
+"q": "There ___ 12 students in my class.",
+"a": [
+"are"
+]
+},
+{
+"t": "gap",
+"q": "There ___ a cat on the sofa.",
+"a": [
+"is"
+]
+}
+]
+},
+{
+"id": "3.2v",
+"type": "vocab",
+"title": "3.2 Key words",
+"words": [
+{
+"w": "flat",
+"p": "noun",
+"d": "a home on one floor of a big building",
+"e": "We live in a flat on the 5th floor.",
+"ru": "квартира"
+},
+{
+"w": "terraced house",
+"p": "noun",
+"d": "a house joined to the houses on both sides",
+"e": "Our street has got a lot of terraced houses.",
+"ru": "дом в ряду, таунхаус"
+},
+{
+"w": "detached house",
+"p": "noun",
+"d": "a house with no other house joined to it",
+"e": "They live in a big detached house.",
+"ru": "отдельный дом"
+},
+{
+"w": "garden",
+"p": "noun",
+"d": "a place with grass and flowers next to a house",
+"e": "We play football in the garden.",
+"ru": "сад"
+},
+{
+"w": "upstairs",
+"p": "adverb",
+"d": "on the higher floor of a house",
+"e": "My bedroom is upstairs.",
+"ru": "наверху"
+},
+{
+"w": "downstairs",
+"p": "adverb",
+"d": "on the ground floor of a house",
+"e": "The kitchen is downstairs.",
+"ru": "внизу"
+},
+{
+"w": "bedroom",
+"p": "noun",
+"d": "the room where you sleep",
+"e": "There are three bedrooms upstairs.",
+"ru": "спальня"
+},
+{
+"w": "neighbour",
+"p": "noun",
+"d": "a person who lives next to you",
+"e": "Our neighbour has got a big dog.",
+"ru": "сосед"
+}
+]
+},
+{
+"id": "3.2l",
+"type": "podcast",
+"title": "3.2 Podcast: Talking about your house",
+"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/250117",
+"series": "6 Minute English",
+"intro": "BBC Learning English · Real Easy English · Jan 2025 · 6 min. Listen once for the main idea, then again for the questions.",
+"ex": [
+{
+"t": "tf",
+"q": "Beth grows vegetables at home.",
+"a": true,
+"why": "True: in a small sunny area"
+},
+{
+"t": "tf",
+"q": "Neil’s old flat was big and quiet.",
+"a": false,
+"why": "False: it was too small and noisy"
+},
+{
+"t": "tf",
+"q": "Beth’s neighbours can probably hear her singing.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "Beth’s dream house is in the city centre.",
+"a": false,
+"why": "False: in the countryside"
+},
+{
+"t": "mc",
+"q": "What has Beth got in her dream house?",
+"o": [
+"a swimming pool",
+"a cinema",
+"a big kitchen"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Who are the presenters?",
+"o": [
+"Neil and Beth",
+"Phil and Georgie",
+"Becca and Neil"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Neil and Beth both live in…",
+"o": [
+"a terraced house",
+"a flat",
+"a detached house"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What is Neil’s garden like?",
+"o": [
+"narrow and long",
+"very big and wide",
+"there isn’t a garden"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "How many bedrooms are there upstairs in Beth’s house?",
+"o": [
+"two",
+"three",
+"four"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What is in Beth’s lounge?",
+"o": [
+"a fire",
+"a piano",
+"a big TV"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What is in Neil’s dream house?",
+"o": [
+"a games room",
+"a swimming pool",
+"a cinema"
+],
+"a": 0
+}
+]
+},
+{
+"id": "3.2g",
+"type": "grammar",
+"title": "3.2 Grammar: Prepositions of place",
+"rule": "<p><b>in · on · under:</b> The cat is in the box., The book is on the table., The shoes are under the bed. — <i>in / on / under + the + noun</i></p><p><b>next to · between · opposite:</b> The lamp is next to the bed., The bathroom is between the bedrooms. — <i>next to / between / opposite</i></p><p><b>upstairs · downstairs:</b> The bedrooms are upstairs., The kitchen is downstairs. — <i>no “the” after upstairs/downstairs</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "The milk is ___ the fridge.",
+"a": [
+"in"
+]
+},
+{
+"t": "gap",
+"q": "The photos are ___ the wall.",
+"a": [
+"on"
+]
+},
+{
+"t": "gap",
+"q": "The dog is sleeping ___ the table.",
+"a": [
+"under"
+]
+},
+{
+"t": "gap",
+"q": "The sofa is next ___ the window.",
+"a": [
+"to"
+]
+},
+{
+"t": "gap",
+"q": "The bathroom is ___ my room and my sister’s room.",
+"a": [
+"between"
+]
+},
+{
+"t": "gap",
+"q": "The bedrooms are ___. Go up the stairs.",
+"a": [
+"upstairs"
+]
+},
+{
+"t": "gap",
+"q": "Our flat is ___ the park. You can see the park from the window.",
+"a": [
+"opposite"
+]
+},
+{
+"t": "gap",
+"q": "My keys are ___ my bag.",
+"a": [
+"in"
+]
+}
+]
+},
+{
+"id": "3.3v",
+"type": "vocab",
+"title": "3.3 Key words",
+"words": [
+{
+"w": "kitchen",
+"p": "noun",
+"d": "the room where you cook",
+"e": "Mum is in the kitchen.",
+"ru": "кухня"
+},
+{
+"w": "microwave",
+"p": "noun",
+"d": "a small oven that heats food very fast",
+"e": "Put the soup in the microwave.",
+"ru": "микроволновка"
+},
+{
+"w": "heat",
+"p": "verb",
+"d": "to make something hot",
+"e": "Can you heat the milk, please?",
+"ru": "нагревать, разогревать"
+},
+{
+"w": "melt",
+"p": "verb",
+"d": "to become liquid when it is hot",
+"e": "Ice cream melts in the sun.",
+"ru": "таять, плавиться"
+},
+{
+"w": "metal",
+"p": "noun",
+"d": "a hard material, like iron or gold",
+"e": "This spoon is metal.",
+"ru": "металл"
+},
+{
+"w": "fork",
+"p": "noun",
+"d": "a thing you eat with; it has got 3 or 4 points",
+"e": "Eat your pasta with a fork.",
+"ru": "вилка"
+},
+{
+"w": "egg",
+"p": "noun",
+"d": "food from a chicken",
+"e": "I have two eggs for breakfast.",
+"ru": "яйцо"
+},
+{
+"w": "spark",
+"p": "noun",
+"d": "a very small, very bright light, like small lightning",
+"e": "There are sparks from the fire.",
+"ru": "искра"
+}
+]
+},
+{
+"id": "3.3w",
+"type": "video",
+"title": "3.3 Video: Why can’t you put metal in a microwave?",
+"yt": "ZExGV6jSuBw",
+"intro": "TED-Ed · Aaron Slepkov · YouTube · 6 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ex": [
+{
+"t": "tf",
+"q": "The microwave idea started with a sweet in a pocket.",
+"a": true,
+"why": "True: a candy bar melted in 1945"
+},
+{
+"t": "tf",
+"q": "Microwaves heat the water in food.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "A fork in a microwave can make sparks.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "Soup from a microwave is different from soup from a cooker.",
+"a": false,
+"why": "False: it is the same soup"
+},
+{
+"t": "mc",
+"q": "Who was Percy Spencer?",
+"o": [
+"an engineer",
+"a cook",
+"a teacher"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "When did his candy bar melt?",
+"o": [
+"in 1945",
+"in 1985",
+"in 2005"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What happened in his next tests?",
+"o": [
+"Popcorn popped and an egg exploded.",
+"The plants grew.",
+"The ice got bigger."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What do microwaves heat in food?",
+"o": [
+"the water",
+"the salt",
+"the plate"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "How far do microwaves go into food?",
+"o": [
+"a few centimetres",
+"a few metres",
+"a few kilometres"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which thing can make sparks?",
+"o": [
+"a fork",
+"a potato",
+"a cup of water"
+],
+"a": 0
+}
+]
+},
+{
+"id": "3.3g",
+"type": "grammar",
+"title": "3.3 Grammar: a / an and plural nouns",
+"rule": "<p><b>a + consonant sound · an + vowel sound:</b> a fork, a kitchen, an egg, an oven — <i>a / an + one thing</i></p><p><b>plural: + s / es:</b> two forks, three boxes, four potatoes — <i>noun + s / es</i></p><p><b>plural: different words:</b> a knife → two knives, a child → two children, a person → people — <i>learn these words</i></p>",
+"ex": [
+{
+"t": "gap",
+"q": "I’ve got ___ apple in my bag.",
+"a": [
+"an"
+]
+},
+{
+"t": "gap",
+"q": "There is ___ microwave in our kitchen.",
+"a": [
+"a"
+]
+},
+{
+"t": "gap",
+"q": "We need six ___ for the cake. (egg)",
+"a": [
+"eggs"
+]
+},
+{
+"t": "gap",
+"q": "Put the ___ in the box. (knife)",
+"a": [
+"knives"
+]
+},
+{
+"t": "gap",
+"q": "There are three ___ in the kitchen. (child)",
+"a": [
+"children"
+]
+},
+{
+"t": "gap",
+"q": "She has got ___ orange cat.",
+"a": [
+"an"
+]
+},
+{
+"t": "gap",
+"q": "There are two ___ on the table. (box)",
+"a": [
+"boxes"
+]
+},
+{
+"t": "gap",
+"q": "Can I have ___ fork, please?",
+"a": [
+"a"
+]
+}
+]
+},
+{
+"id": "s",
+"type": "speaking",
+"title": "Speaking: photos, discussion and opinions",
+"ex": []
+},
+{
+"id": "c",
+"type": "check",
+"title": "Unit check",
+"ex": [
+{
+"t": "mc",
+"q": "Which word or phrase means: “a living green thing, like a flower or a tree”?",
+"o": [
+"plant",
+"detached house",
+"flat"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “not dirty”?",
+"o": [
+"kitchen",
+"clean",
+"microwave"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “the glass in a wall; you can see out of it”?",
+"o": [
+"window",
+"heat",
+"neighbour"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a thing you can put things in”?",
+"o": [
+"box",
+"flat",
+"microwave"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a home on one floor of a big building”?",
+"o": [
+"fork",
+"flat",
+"neighbour"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a house with no other house joined to it”?",
+"o": [
+"detached house",
+"plant",
+"kitchen"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “on the higher floor of a house”?",
+"o": [
+"flat",
+"downstairs",
+"upstairs"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “the room where you sleep”?",
+"o": [
+"fork",
+"bedroom",
+"upstairs"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “the room where you cook”?",
+"o": [
+"downstairs",
+"upstairs",
+"kitchen"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “to make something hot”?",
+"o": [
+"heat",
+"bedroom",
+"garden"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “a hard material, like iron or gold”?",
+"o": [
+"floor",
+"room",
+"metal"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which word or phrase means: “food from a chicken”?",
+"o": [
+"egg",
+"box",
+"upstairs"
+],
+"a": 0
+}
+]
+}
+]
 }
 ]
 });
