@@ -8,7 +8,37 @@
 <link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
 <link rel="icon" href="brand/favicon-64.png">
 <script src="if-runtime.js"></script>
-<title>Intellect First Academy — Learn. Think. Lead.</title>
+<title>English Courses in Kostanay &amp; Online — IF Academy (Intellect First)</title>
+<!-- seo:start --> <!-- scripts/seo.mjs swaps these for the /ru and /kk copies of this page -->
+<meta name="description" content="English school in Kostanay: small groups of 3–6, IELTS preparation, kids and teens, Business English and live online lessons with local and native teachers. Start with a free level test.">
+<link rel="canonical" href="https://intellectfirst.com/">
+<link rel="alternate" hreflang="en" href="https://intellectfirst.com/">
+<link rel="alternate" hreflang="ru" href="https://intellectfirst.com/ru">
+<link rel="alternate" hreflang="kk" href="https://intellectfirst.com/kk">
+<link rel="alternate" hreflang="x-default" href="https://intellectfirst.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IF Academy · Intellect First">
+<meta property="og:url" content="https://intellectfirst.com/">
+<meta property="og:title" content="English Courses in Kostanay &amp; Online — IF Academy (Intellect First)">
+<meta property="og:description" content="English school in Kostanay: small groups of 3–6, IELTS preparation, kids and teens, Business English and live online lessons with local and native teachers. Start with a free level test.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="English Courses in Kostanay &amp; Online — IF Academy (Intellect First)">
+<meta name="twitter:description" content="English school in Kostanay: small groups of 3–6, IELTS preparation, kids and teens, Business English and live online lessons with local and native teachers. Start with a free level test.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":["LanguageSchool","LocalBusiness"],"@id":"https://intellectfirst.com/#school",
+"name":"IF Academy (Intellect First)","alternateName":["Intellect First Academy","Intellect First","IF Academy"],
+"url":"https://intellectfirst.com/","logo":"https://intellectfirst.com/brand/logo-512.png","image":"https://intellectfirst.com/media/space/class-crest-xl.webp",
+"description":"English school in Kostanay, Kazakhstan: General English in small groups, IELTS preparation, Young Learners and Cambridge exams, Business English and live online lessons.",
+"telephone":"+77073810988","priceRange":"₸₸",
+"address":{"@type":"PostalAddress","streetAddress":"Al-Farabi Avenue 19","addressLocality":"Kostanay","postalCode":"110000","addressCountry":"KZ"},
+"geo":{"@type":"GeoCoordinates","latitude":53.208857,"longitude":63.642115},
+"hasMap":"https://www.google.com/maps/search/?api=1&query=53.208857,63.642115",
+"areaServed":["Kostanay","Kazakhstan"],"availableLanguage":["en","ru","kk"],"foundingDate":"2025",
+"sameAs":["https://www.instagram.com/intellect.first","https://t.me/intellectfirst"],
+"knowsAbout":["General English","IELTS preparation","Business English","English for children","Cambridge English exams","Online English lessons"]}
+</script>
+<!-- seo:end -->
 <!-- v3: 3D apps hub, merged with live 1791054871-56d1 -->
 <style>
   :root {
@@ -2282,11 +2312,18 @@
   }
 
   document.querySelectorAll('.lang-btn').forEach(function (btn) {
-    btn.addEventListener('click', function () { applyLang(btn.getAttribute('data-lang')); });
+    btn.addEventListener('click', function () {
+      var l = btn.getAttribute('data-lang');
+      applyLang(l);
+      // Keep the address in step with the language (/, /ru, /kk), so a shared link opens in the same language.
+      if (/^\/(ru|kk)?\/?$/.test(location.pathname) && history.replaceState) history.replaceState(null, '', (l === 'en' ? '/' : '/' + l) + location.search + location.hash);
+    });
   });
 
-  var savedLang = 'en';
-  try { savedLang = localStorage.getItem('if_lang') || 'en'; } catch (e) {}
+  // /ru and /kk (made by scripts/seo.mjs) always open in their own language.
+  var forcedLang = document.documentElement.getAttribute('data-force-lang');
+  var savedLang = forcedLang || 'en';
+  if (!forcedLang) try { savedLang = localStorage.getItem('if_lang') || 'en'; } catch (e) {}
   applyLang(savedLang === 'ru' || savedLang === 'kk' ? savedLang : 'en');
 </script>
 
