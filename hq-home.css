@@ -201,3 +201,17 @@ header.site .nav-dd-menu a,header.site .nav-dd-menu small{color:#203953!importan
  #tabbar a svg{color:inherit!important}
  .chatfab#chatBtn{background:#203953!important}
 }
+
+/* Typography (director, 20 Dec 2026: "the font style looks AI"): one clean sans family, Apple-like.
+   Inter covers Latin, Russian and Kazakh. No italics or script accents; the serif stays only in the IF Academy wordmark. */
+:root{--display:'Inter',-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Roboto,sans-serif;--sans:'Inter',-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Roboto,sans-serif;--serif:var(--display)}
+body{font-family:var(--sans)!important;font-feature-settings:'cv11','ss01';-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,.voice,.serif,.section-title,.x-display,.learn-top h1,.us-card b,.us-steplist b,.eco-card h3,.fnd-out h3,summary.serif,.hy-stats b,.lvl-table td b{font-family:var(--display)!important;font-style:normal!important;font-weight:600!important;letter-spacing:-.025em!important}
+.section-title,.learn-top h1{line-height:1.05!important}
+#hero .x-display{font-weight:700!important;letter-spacing:-.04em!important;line-height:1.02!important}
+#hero .x-display em,#hero .x-display i{font-style:normal!important;font-weight:700!important}
+.hy-stats b{font-weight:600!important;letter-spacing:-.03em!important}
+.us-card b,.us-steplist b{font-size:1.18em;letter-spacing:-.015em!important}
+.section-num,.kicker,#hero .kicker{font-family:var(--sans)!important;font-weight:600!important}
+.cta,button,.us-go{font-family:var(--sans)!important}
+header.site .brand-word{font-family:Georgia,'Times New Roman',serif!important;font-weight:600!important;letter-spacing:-.01em!important}
