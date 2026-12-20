@@ -8,6 +8,7 @@
 <link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
 <link rel="icon" href="brand/favicon-64.png">
 <script src="if-runtime.js"></script>
+<script>/* one page, two views: / is the short homepage, /learn shows courses, prices, staff and FAQs (redesign 20 Dec 2026) */document.documentElement.classList.add(/^\/learn\/?$/.test(location.pathname)?"pg-learn":"pg-home")</script>
 <title>English Courses in Kostanay &amp; Online — IF Academy (Intellect First)</title>
 <!-- seo:start --> <!-- scripts/seo.mjs swaps these for the /ru and /kk copies of this page -->
 <meta name="description" content="English school in Kostanay: small groups of 3–6, IELTS preparation, kids and teens, Business English and live online lessons with local and native teachers. Start with a free level test.">
@@ -648,7 +649,25 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Source+Sans+3:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="if-hybrid.css?v=1">
 <link rel="stylesheet" href="if-us.css?v=1">
+<link rel="stylesheet" href="/hq-home.css?v=3-type">
 <script>try{if(sessionStorage.getItem("x-seen"))document.documentElement.classList.add("x-seen")}catch(e){}</script>
+<style>
+  /* Two views of this page (redesign 20 Dec 2026): the homepage keeps five calm sections; the rest lives on /learn. */
+  .pg-home [data-pg="learn"], .pg-learn [data-pg="home"] { display: none !important; }
+  html.pg-learn #hero, html.pg-learn section.hy-stats[data-pg], html.pg-learn #apps, html.pg-learn #ecosystem { display: none !important; }
+  html.pg-home section.us-steps[data-pg], html.pg-home #courses, html.pg-home #pricing, html.pg-home #join, html.pg-home #staff, html.pg-home #gallery, html.pg-home #faqs { display: none !important; }
+  html.pg-home #hero .hero-note, html.pg-home #hero .x-facts, html.pg-home #hero .x-doodles { display: none !important; }
+  @media (min-width: 761px) { .pg-home .x-hero { padding-bottom: 120px; } }
+  .learn-top { padding: 72px 0 24px; }
+  .learn-top h1 { font-size: clamp(40px, 6vw, 72px); line-height: 1.04; margin: 10px 0 16px; font-weight: 400; }
+  .learn-top .lt-lead { max-width: 640px; font-size: 19px; color: var(--text-soft); margin: 0 0 26px; }
+  .learn-top .lt-ctas { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 22px; }
+  .learn-top .us-find { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .learn-top .us-find span { flex-basis: 100%; font-size: 13px; }
+  .learn-top .us-find a { border: 1px solid var(--border-c); border-radius: 6px; padding: 8px 14px; min-height: 40px; display: inline-flex; align-items: center; text-decoration: none; font-size: 14px; background: var(--bg-raised); }
+  .learn-top .us-find a:hover { border-color: #ba9b64; }
+  @media (max-width: 640px) { .learn-top { padding-top: 40px; } .learn-top .lt-ctas .cta { flex: 1 1 100%; text-align: center; justify-content: center; } }
+</style>
 </head>
 <body>
 <a class="skip-link" href="#top">Skip to content</a>
@@ -661,7 +680,7 @@
   <a href="#top" data-t="top"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span data-i18n="tab_home">Home</span></a>
   <a href="#courses" data-t="courses"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h12a4 4 0 014 4v12H8a4 4 0 01-4-4z"/><path d="M4 16a4 4 0 014-4h12"/></svg><span data-i18n="tab_courses">Courses</span></a>
   <a href="#apps" data-t="apps"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg><span data-i18n="tab_apps">IF App</span></a>
-  <a href="app/index.html" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg><span data-i18n="tab_portal">Portal</span></a>
+  <a href="/me/"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg><span data-i18n="tab_portal">Account</span></a>
   <a href="#contact" data-t="contact"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 01-11.6 7.1L3 21l1.9-6.4A8 8 0 1121 12z"/></svg><span data-i18n="tab_contact">Contact</span></a>
 </nav>
 <div class="aichat" id="aiChat" hidden role="dialog" aria-label="IF Assistant">
@@ -687,7 +706,7 @@
 <header class="site">
   <div class="wrap">
     <nav aria-label="Main navigation">
-      <a href="#top" class="brand">
+      <a href="/" class="brand">
         <img class="shield3d" src="brand/if-shield-3d-180.webp" srcset="brand/if-shield-3d-180.webp 1x, brand/if-shield-3d.webp 3x" alt="IF Academy official shield" width="50" height="64">
         <span class="brand-word">IF Academy<small>Intellect First · Kostanay</small></span>
       </a>
@@ -700,10 +719,8 @@
         <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
       </button>
       <div class="navlinks" id="navLinks">
-        <a href="#staff" data-i18n="nav_teachers">Staff</a>
-        <a href="#courses" data-i18n="nav_courses">Find my course</a>
+        <a href="/learn" data-i18n="nav_learn">Courses &amp; prices</a>
         <a href="/online/" data-i18n="nav_online">Online</a>
-        <a href="#pricing" data-i18n="nav_pricing">Pricing</a>
         <div class="nav-dd" id="hubDD">
           <button type="button" class="nav-dd-btn" aria-expanded="false" aria-haspopup="true"><span data-i18n="nav_hub">Learning Hub</span><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           <div class="nav-dd-menu">
@@ -714,10 +731,10 @@
             <a href="/articles/"><b data-i18n="nav_articles">Daily Articles</b><small data-i18n="nav_articles_d">A new article every day, B1 to C1</small></a>
             <a href="/tests/"><b data-i18n="nav_placement">IF Test Centre</b><small data-i18n="nav_placement_d">Placement test and every course test, AI-marked</small></a>
             <a href="a/class-catalog/index.html"><b data-i18n="nav_catalog">Class Catalog</b><small data-i18n="nav_catalog_d">Every group, level and time</small></a>
-            <a href="#faqs"><b data-i18n="nav_faqs">FAQs</b></a>
+            <a href="/learn#faqs"><b data-i18n="nav_faqs">FAQs</b></a>
           </div>
         </div>
-        <a href="#contact" data-i18n="nav_contact">Contact</a>
+        <a href="/learn#staff" data-i18n="nav_teachers">Staff</a>
         <span class="nav-acct" id="navAcct">
           <a href="/me/#/login" class="nav-signin" data-i18n="nav_signin">Sign in</a>
           <a href="/me/#/register" class="nav-reg" data-i18n="nav_register">Create account</a>
@@ -729,7 +746,7 @@
 </header>
 
 <main id="top">
-  <section class="hero x-hero" id="hero">
+  <section class="hero x-hero" id="hero" data-pg="home">
     <div class="x-intro" aria-hidden="true">
       <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
         <g fill="none" stroke="currentColor" stroke-width="1">
@@ -758,7 +775,7 @@
       <div class="hero-actions">
         <a href="/a/placement-test/" class="cta wood" data-i18n="hero_cta1">Take a free level test</a>
         <a href="https://t.me/abliem" target="_blank" rel="noopener" class="cta glass" data-i18n="x_cta3">Chat on Telegram</a>
-        <a href="#pricing" class="cta ghostlink" data-i18n="hero_cta2">See programs and pricing</a>
+        <a href="/learn" class="cta ghostlink" data-i18n="hero_cta2">See programs and pricing</a>
       </div>
       <div class="us-find" role="navigation" aria-label="Find a course"><span data-i18n="us_find">I want to learn:</span>
         <a href="#courses" data-i18n="us_f_ge">General English</a><a href="/a/ielts/" data-i18n="us_f_ielts">IELTS</a><a href="#courses" data-i18n="us_f_biz">Business English</a><a href="/a/young-learners/" data-i18n="us_f_kids">Kids &amp; teens</a><a href="/online/" data-i18n="us_f_online">Online</a><a href="/app/lingo/" data-i18n="us_f_zh">Chinese</a><a href="/app/lingo/" data-i18n="us_f_es">Spanish</a>
@@ -826,13 +843,24 @@
           </g>
         </svg>
       </div>
-      <a class="x-scroll" href="#staff"><span data-i18n="x_scroll">Scroll</span><i></i></a>
+      <a class="x-scroll" href="#ways"><span data-i18n="x_scroll">Scroll</span><i></i></a>
     </div>
   </section>
-  <section class="hy-stats" aria-label="IF Academy in numbers">
+  <section class="learn-top" id="learn" data-pg="learn" aria-labelledby="ltH">
     <div class="wrap">
-      <div><b>90+</b><span data-i18n="hy_s1">students taught</span></div>
-      <div><b>90+</b><span data-i18n="hy_s2">learning now (Dec 2026)</span></div>
+      <p class="section-num" data-i18n="lt_kicker">Courses &amp; prices</p>
+      <h1 id="ltH" data-i18n="lt_h">Find the right course</h1>
+      <p class="lt-lead" data-i18n="lt_lead">General English, IELTS, Business English and courses for kids and teens, in class in Kostanay or live online. Take the free level test, then choose your plan.</p>
+      <div class="lt-ctas"><a href="/a/placement-test/" class="cta wood" data-i18n="hero_cta1">Take a free level test</a><a href="#pricing" class="cta outline" data-i18n="lt_cta2">Compare prices</a></div>
+      <div class="us-find" role="navigation" aria-label="Find a course"><span data-i18n="us_find">I want to learn:</span>
+        <a href="#courses" data-i18n="us_f_ge">General English</a><a href="/a/ielts/" data-i18n="us_f_ielts">IELTS</a><a href="#courses" data-i18n="us_f_biz">Business English</a><a href="/a/young-learners/" data-i18n="us_f_kids">Kids &amp; teens</a><a href="/online/" data-i18n="us_f_online">Online</a>
+      </div>
+    </div>
+  </section>
+  <section class="hy-stats" data-pg="home" aria-label="IF Academy in numbers">
+    <div class="wrap">
+      <div><b>3–6</b><span data-i18n="hy_s1">students per group</span></div>
+      <div><b>90+</b><span data-i18n="hy_s2">learning with us now</span></div>
       <div><b>A0–C1</b><span data-i18n="hy_s3">classroom levels · apps to C2</span></div>
       <div><b>2025</b><span data-i18n="hy_s4">teaching since</span></div>
     </div>
@@ -848,7 +876,7 @@
       </div>
     </div>
   </section>
-  <section class="us-steps" aria-labelledby="usStepsH">
+  <section class="us-steps" data-pg="learn" aria-labelledby="usStepsH">
     <div class="wrap">
       <p class="section-num" data-i18n="us_steps_num">How it works</p>
       <h2 class="section-title" id="usStepsH" data-i18n="us_steps_h">Start in three simple steps</h2>
@@ -861,7 +889,7 @@
     </div>
   </section>
 
-  <section class="x-intro2" aria-label="About IF Academy">
+  <section class="x-intro2" data-pg="learn" aria-label="About IF Academy">
     <div class="wrap">
       <figure class="x-photo"><img src="media/space/class-crest.webp" alt="IF Academy students in class" width="1000" height="750" loading="lazy"></figure>
       <div class="hero-aside">
@@ -872,14 +900,14 @@
     </div>
   </section>
 
-  <section class="photo-peek" aria-label="Photos from the academy">
+  <section class="photo-peek" data-pg="learn" aria-label="Photos from the academy">
     <div class="wrap">
       <div class="peek-row"><a href="#gallery" class="peek"><img src="media/space/class-crest.webp" alt="A lesson in our main classroom" loading="lazy" decoding="async" width="320" height="240"></a><a href="#gallery" class="peek"><img src="media/space/class-table.webp" alt="Working through the Student's Book" loading="lazy" decoding="async" width="320" height="240"></a><a href="#gallery" class="peek"><img src="media/bbq/awards-speech.webp" alt="The director presenting end-of-year awards" loading="lazy" decoding="async" width="320" height="240"></a><a href="#gallery" class="peek"><img src="media/bbq/award-ielts.webp" alt="IELTS Achievement Award" loading="lazy" decoding="async" width="320" height="240"></a><a href="#gallery" class="peek"><img src="media/bbq/teams-wide.webp" alt="Teams getting ready for the games" loading="lazy" decoding="async" width="320" height="240"></a><a href="#gallery" class="peek"><img src="media/bbq/badges-handout.webp" alt="Handing out team badges" loading="lazy" decoding="async" width="320" height="240"></a></div>
       <p class="peek-more"><a href="#gallery" data-i18n="peek_more">See more photos from our classes and events →</a></p>
     </div>
   </section>
 
-  <section id="courses">
+  <section id="courses" data-pg="learn">
     <div class="wrap">
       <div class="section-head">
         <div>
@@ -983,7 +1011,7 @@
     </div>
   </section>
 
-  <section id="pricing">
+  <section id="pricing" data-pg="learn">
     <div class="wrap">
       <div class="section-head">
         <div>
@@ -1232,7 +1260,7 @@
     </div>
   </section>
 
-  <section id="join">
+  <section id="join" data-pg="learn">
     <div class="wrap">
       <div class="section-head"><div><p class="section-num" data-i18n="join_num">Getting started</p><h2 class="section-title" data-i18n="join_title">How to join, in four steps</h2></div><p class="section-desc" data-i18n="join_desc">From first visit to first lesson, everything happens in one place.</p></div>
       <ol class="steps4">
@@ -1245,7 +1273,7 @@
     </div>
   </section>
 
-  <div class="x-open x-team" id="staff" aria-label="Our staff"><div class="x-team-row"><figure style="--i:0"><button type="button" class="x-team-btn" data-person="Abdoulie Manneh" aria-label="Abdoulie Manneh — profile"><img src="media/team/abdoulie.webp" alt="Abdoulie Manneh" loading="lazy" decoding="async"><figcaption>Abdoulie</figcaption></button></figure><figure style="--i:1"><button type="button" class="x-team-btn" data-person="Aitach Nabiyeva" aria-label="Aitach Nabiyeva — profile"><img src="media/team/aitach.webp" alt="Aitach Nabiyeva" loading="lazy" decoding="async"><figcaption>Aitach</figcaption></button></figure><figure style="--i:2"><button type="button" class="x-team-btn" data-person="Alina Afanasyeva" aria-label="Alina Afanasyeva — profile"><img src="media/team/alina-portrait.webp" alt="Alina Afanasyeva" loading="lazy" decoding="async"><figcaption>Alina</figcaption></button></figure><figure style="--i:3"><button type="button" class="x-team-btn" data-person="Olya Harutyunyan" aria-label="Olya Harutyunyan — profile"><img src="media/team/olya-portrait.webp" alt="Olya Harutyunyan" loading="lazy" decoding="async"><figcaption>Olya</figcaption></button></figure><figure style="--i:4"><button type="button" class="x-team-btn" data-person="Anelya Amanova" aria-label="Anelya Amanova — profile"><img src="media/team/anelya-portrait.webp" alt="Anelya Amanova" loading="lazy" decoding="async"><figcaption>Anelya</figcaption></button></figure><figure style="--i:5"><button type="button" class="x-team-btn" data-person="Ekaterina Rozhnova" aria-label="Ekaterina Rozhnova — profile"><img src="media/team/ekaterina-portrait.webp" alt="Ekaterina Rozhnova" loading="lazy" decoding="async"><figcaption>Ekaterina</figcaption></button></figure></div><div class="wrap"><span class="x-open-n">01</span><p class="x-open-t" data-i18n="x_open_teachers">Staff</p></div></div>
+  <div class="x-open x-team" id="staff" data-pg="learn" aria-label="Our staff"><div class="x-team-row"><figure style="--i:0"><button type="button" class="x-team-btn" data-person="Abdoulie Manneh" aria-label="Abdoulie Manneh — profile"><img src="media/team/abdoulie.webp" alt="Abdoulie Manneh" loading="lazy" decoding="async"><figcaption>Abdoulie</figcaption></button></figure><figure style="--i:1"><button type="button" class="x-team-btn" data-person="Aitach Nabiyeva" aria-label="Aitach Nabiyeva — profile"><img src="media/team/aitach.webp" alt="Aitach Nabiyeva" loading="lazy" decoding="async"><figcaption>Aitach</figcaption></button></figure><figure style="--i:2"><button type="button" class="x-team-btn" data-person="Alina Afanasyeva" aria-label="Alina Afanasyeva — profile"><img src="media/team/alina-portrait.webp" alt="Alina Afanasyeva" loading="lazy" decoding="async"><figcaption>Alina</figcaption></button></figure><figure style="--i:3"><button type="button" class="x-team-btn" data-person="Olya Harutyunyan" aria-label="Olya Harutyunyan — profile"><img src="media/team/olya-portrait.webp" alt="Olya Harutyunyan" loading="lazy" decoding="async"><figcaption>Olya</figcaption></button></figure><figure style="--i:4"><button type="button" class="x-team-btn" data-person="Anelya Amanova" aria-label="Anelya Amanova — profile"><img src="media/team/anelya-portrait.webp" alt="Anelya Amanova" loading="lazy" decoding="async"><figcaption>Anelya</figcaption></button></figure><figure style="--i:5"><button type="button" class="x-team-btn" data-person="Ekaterina Rozhnova" aria-label="Ekaterina Rozhnova — profile"><img src="media/team/ekaterina-portrait.webp" alt="Ekaterina Rozhnova" loading="lazy" decoding="async"><figcaption>Ekaterina</figcaption></button></figure></div><div class="wrap"><span class="x-open-n">01</span><p class="x-open-t" data-i18n="x_open_teachers">Staff</p></div></div>
 <dialog class="x-person" id="xPerson" aria-label="Staff profile"><button type="button" class="x-person-x" aria-label="Close">×</button><div class="x-person-body"></div></dialog>
   <section id="teachers" hidden aria-hidden="true"><!-- director, 3 Dec 2026: the photo strip above is the staff section; these cards only feed its profile pop-up -->
     <div class="wrap">
@@ -1308,7 +1336,7 @@
     </div>
   </section>
 
-  <section id="gallery">
+  <section id="gallery" data-pg="learn">
     <div class="wrap">
       <div class="section-head">
         <div>
@@ -1383,7 +1411,7 @@
     </div>
   </section>
 
-  <section id="apps">
+  <section id="apps" data-pg="home">
     <div class="wrap">
       <div class="section-head">
         <div>
@@ -1429,7 +1457,7 @@
     </div>
   </section>
 
-  <section id="article" hidden>
+  <section id="article" data-pg="learn" hidden>
     <div class="wrap">
       <div class="section-head"><div><p class="section-num" data-i18n="art_num">Daily article</p><h2 class="section-title" data-i18n="art_title">Today's article</h2></div><p class="section-desc" data-i18n="art_desc">A new original article in English every day. Read it here, then check the key words and questions.</p></div>
       <a class="day-art" id="dayArt" href="/articles/"></a>
@@ -1475,7 +1503,7 @@
   });
   </script>
 
-  <section id="ecosystem">
+  <section id="ecosystem" data-pg="home">
     <div class="wrap">
       <div class="section-head">
         <div>
@@ -1512,7 +1540,7 @@
     </div>
   </section>
 
-  <section id="faqs">
+  <section id="faqs" data-pg="learn">
     <div class="wrap">
       <div class="section-head">
         <div>
@@ -1681,7 +1709,7 @@
       tab_home: "Home",
       tab_courses: "Courses",
       tab_apps: "IF App",
-      tab_portal: "Portal",
+      tab_portal: "Account",
       tab_contact: "Contact",
       chat_btn: "Chat with us",
       join_num: "Getting started",
@@ -1780,7 +1808,7 @@
       app_ops: "Profiles, schedule and attendance", app_studb: "Student records",
       staff_only: "Staff only", launch_hub: "Every app, game and test",
       nav_programs: "Programs", nav_catalog: "Class Catalog", nav_ecosystem: "Ecosystem", nav_gallery: "Gallery",
-      nav_teachers: "Staff", nav_courses: "Find my course", nav_pricing: "Pricing", nav_faqs: "FAQs",
+      nav_teachers: "Staff", nav_learn: "Courses & prices", lt_kicker: "Courses & prices", lt_h: "Find the right course", lt_lead: "General English, IELTS, Business English and courses for kids and teens, in class in Kostanay or live online. Take the free level test, then choose your plan.", lt_cta2: "Compare prices", nav_courses: "Find my course", nav_pricing: "Pricing", nav_faqs: "FAQs",
       sec_teachers_num: "Staff", sec_teachers_title: "The people behind the standard",
       sec_teachers_desc: "A small, qualified team — native-speaking and local teachers, each specialised by age group and level, with the managers and media team who keep IF running.",
       teacher_abdoulie_role: "Founder & Director, IF Academy",
@@ -1811,7 +1839,7 @@
       faq_q5: "Need to change a class time or teacher?", faq_a5: "Contact the academy directly and we'll arrange it.",
       nav_about: "About", nav_contact: "Contact", nav_cta: "Free level test",
       hero_kicker: "Intellect First Academy — established in Kostanay",
-      hy_kicker: "Learn. Think. Lead. · Intellect First Academy", hy_h1a: "Think globally.", hy_h1b: "Speak confidently.", hy_lead: "International teachers. Personalised learning. Real-world English — in Kostanay and online.", hy_s1: "students taught", hy_s2: "learning now (Dec 2026)", hy_s3: "classroom levels · apps to C2", hy_s4: "teaching since",
+      hy_kicker: "Learn. Think. Lead. · Intellect First Academy", hy_h1a: "Think globally.", hy_h1b: "Speak confidently.", hy_lead: "International teachers. Personalised learning. Real-world English — in Kostanay and online.", hy_s1: "students per group", hy_s2: "learning with us now", hy_s3: "classroom levels · apps to C2", hy_s4: "teaching since",
       hero_l1: "Learn.", hero_l2: "Think.", hero_l3: "Lead.",
       hero_tagline: "Elevating minds. Creating leaders.",
       x_cta3: "Chat on Telegram", x_fact1: "Levels A0 → C1, IELTS and Cambridge", x_fact2: "Native and local teachers", x_fact3: "19 Al-Farabi Avenue, Kostanay", x_scroll: "Scroll", x_open_teachers: "Staff", x_open_courses: "Courses", x_open_apps: "Apps & games", x_open_life: "Life at IF", x_open_spaces: "Our spaces", x_open_visit: "Visit us", hero_cta1: "Take a free level test", hero_cta2: "See programs and pricing",
@@ -1986,7 +2014,7 @@
       app_ops: "Профили, расписание и посещаемость", app_studb: "Данные учеников",
       staff_only: "Только для сотрудников", launch_hub: "Все приложения, игры и тесты",
       nav_programs: "Программы", nav_catalog: "Каталог занятий", nav_ecosystem: "Экосистема", nav_gallery: "Галерея",
-      nav_teachers: "Команда", nav_courses: "Подобрать курс", nav_pricing: "Цены", nav_faqs: "Вопросы",
+      nav_teachers: "Команда", nav_learn: "Курсы и цены", lt_kicker: "Курсы и цены", lt_h: "Подберите свой курс", lt_lead: "Общий английский, IELTS, бизнес-английский и курсы для детей и подростков — в классе в Костанае или онлайн с преподавателем. Пройдите бесплатный тест на уровень и выберите тариф.", lt_cta2: "Сравнить цены", nav_courses: "Подобрать курс", nav_pricing: "Цены", nav_faqs: "Вопросы",
       sec_teachers_num: "Команда", sec_teachers_title: "Люди, которые задают стандарт",
       sec_teachers_desc: "Небольшая квалифицированная команда — преподаватели-носители языка и местные преподаватели, каждый специализируется на своей возрастной группе и уровне.",
       teacher_abdoulie_role: "Основатель и директор IF Academy",
@@ -2017,7 +2045,7 @@
       faq_q5: "Нужно изменить время занятия или преподавателя?", faq_a5: "Свяжитесь с академией напрямую, и мы всё организуем.",
       nav_about: "О нас", nav_contact: "Контакты", nav_cta: "Бесплатный тест уровня",
       hero_kicker: "Академия Intellect First — Костанай",
-      hy_kicker: "Учись. Думай. Веди. · Академия Intellect First", hy_h1a: "Мысли глобально.", hy_h1b: "Говори уверенно.", hy_lead: "Международные преподаватели. Индивидуальный подход. Живой английский — в Костанае и онлайн.", hy_s1: "учеников обучено", hy_s2: "учатся сейчас (дек. 2026)", hy_s3: "уровни в классе · в приложениях до C2", hy_s4: "преподаём с",
+      hy_kicker: "Учись. Думай. Веди. · Академия Intellect First", hy_h1a: "Мысли глобально.", hy_h1b: "Говори уверенно.", hy_lead: "Международные преподаватели. Индивидуальный подход. Живой английский — в Костанае и онлайн.", hy_s1: "учеников в группе", hy_s2: "учатся у нас сейчас", hy_s3: "уровни в классе · в приложениях до C2", hy_s4: "преподаём с",
       hero_l1: "Учись.", hero_l2: "Думай.", hero_l3: "Веди.",
       hero_tagline: "Развиваем мышление. Воспитываем лидеров.",
       x_cta3: "Написать в Telegram", x_fact1: "Уровни A0 → C1, IELTS и Cambridge", x_fact2: "Носители языка и местные преподаватели", x_fact3: "Аль-Фараби 19, Костанай", x_scroll: "Листайте", x_open_teachers: "Команда", x_open_courses: "Курсы", x_open_apps: "Приложения и игры", x_open_life: "Жизнь в IF", x_open_spaces: "Наши пространства", x_open_visit: "Приходите к нам", hero_cta1: "Пройти бесплатный тест уровня", hero_cta2: "Программы и цены",
@@ -2193,7 +2221,7 @@
       app_ops: "Профильдер, кесте және қатысу", app_studb: "Оқушылар жазбалары",
       staff_only: "Тек қызметкерлерге", launch_hub: "Барлық қосымшалар, ойындар мен тесттер",
       nav_programs: "Бағдарламалар", nav_catalog: "Сыныптар каталогы", nav_ecosystem: "Экожүйе", nav_gallery: "Галерея",
-      nav_teachers: "Ұжым", nav_courses: "Курсымды табу", nav_pricing: "Бағалар", nav_faqs: "Сұрақ-жауап",
+      nav_teachers: "Ұжым", nav_learn: "Курстар мен бағалар", lt_kicker: "Курстар мен бағалар", lt_h: "Өзіңізге лайық курсты табыңыз", lt_lead: "Жалпы ағылшын, IELTS, іскерлік ағылшын және балалар мен жасөспірімдерге арналған курстар — Қостанайдағы сыныпта немесе мұғаліммен онлайн. Деңгейді анықтайтын тегін тесттен өтіп, тарифті таңдаңыз.", lt_cta2: "Бағаларды салыстыру", nav_courses: "Курсымды табу", nav_pricing: "Бағалар", nav_faqs: "Сұрақ-жауап",
       sec_teachers_num: "Ұжым", sec_teachers_title: "Стандарттың артындағы адамдар",
       sec_teachers_desc: "Шағын, білікті команда — ана тілі ағылшын тілі болатын және жергілікті оқытушылар, әрқайсысы жас тобы мен деңгейі бойынша маманданған.",
       teacher_abdoulie_role: "IF Academy негізін қалаушысы және директоры",
@@ -2224,7 +2252,7 @@
       faq_q5: "Сабақ уақытын немесе мұғалімді ауыстыру керек пе?", faq_a5: "Академияға тікелей хабарласыңыз, біз барлығын реттейміз.",
       nav_about: "Біз туралы", nav_contact: "Байланыс", nav_cta: "Тегін деңгей тесті",
       hero_kicker: "Intellect First Academy — Қостанайда құрылған",
-      hy_kicker: "Үйрен. Ойла. Көшбасшы бол. · Intellect First Academy", hy_h1a: "Жаһандық ойла.", hy_h1b: "Сенімді сөйле.", hy_lead: "Халықаралық мұғалімдер. Жеке тәсіл. Өмірге керек ағылшын — Қостанайда және онлайн.", hy_s1: "оқушы оқыды", hy_s2: "қазір оқып жүр (2026 ж. жел.)", hy_s3: "сыныптағы деңгейлер · қосымшаларда C2 дейін", hy_s4: "бастап сабақ береміз",
+      hy_kicker: "Үйрен. Ойла. Көшбасшы бол. · Intellect First Academy", hy_h1a: "Жаһандық ойла.", hy_h1b: "Сенімді сөйле.", hy_lead: "Халықаралық мұғалімдер. Жеке тәсіл. Өмірге керек ағылшын — Қостанайда және онлайн.", hy_s1: "топтағы оқушы саны", hy_s2: "қазір бізде оқиды", hy_s3: "сыныптағы деңгейлер · қосымшаларда C2 дейін", hy_s4: "бастап сабақ береміз",
       hero_l1: "Үйрен.", hero_l2: "Ойла.", hero_l3: "Көшбасшы бол.",
       hero_tagline: "Ойды биіктетеміз. Көшбасшыларды тәрбиелейміз.",
       x_cta3: "Telegram-ға жазу", x_fact1: "A0 → C1 деңгейлері, IELTS және Cambridge", x_fact2: "Ана тілі ағылшын және жергілікті мұғалімдер", x_fact3: "Әл-Фараби 19, Қостанай", x_scroll: "Төмен", x_open_teachers: "Ұжым", x_open_courses: "Курстар", x_open_apps: "Қосымшалар мен ойындар", x_open_life: "IF өмірі", x_open_spaces: "Біздің кеңістіктер", x_open_visit: "Бізге келіңіз", hero_cta1: "Тегін деңгей тестін тапсыру", hero_cta2: "Бағдарламалар мен бағаларды қарау",
@@ -2583,5 +2611,19 @@ document.addEventListener('input',function(e){if(e.target&&/directory-/.test(e.t
 (function(){var L=function(){var l=document.documentElement.lang||'en';return {en:['Read more','Show less'],ru:['Подробнее','Свернуть'],kk:['Толығырақ','Жасыру']}[l]||['Read more','Show less']};
 document.querySelectorAll('#teachers .eco-card').forEach(function(c){var b=document.createElement('button');b.type='button';b.className='t-more';b.textContent=L()[0];
 b.onclick=function(){var o=c.classList.toggle('open');b.textContent=L()[o?1:0]};c.appendChild(b)});})();
+</script>
+<script>/* the two views of this page: a link or address to a section that lives in the other view opens that view (redesign 20 Dec 2026) */
+(function () {
+  var learn = document.documentElement.classList.contains('pg-learn');
+  function away(id) { var el = id && /^[\w-]+$/.test(id) && document.getElementById(id); if (!el) return false; var v = el.closest('[data-pg]'); return !!v && v.getAttribute('data-pg') !== (learn ? 'learn' : 'home'); }
+  function there(id) { return (learn ? '/' : '/learn') + '#' + id; }
+  var h = location.hash.slice(1);
+  if (away(h)) location.replace(there(h));
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
+    var id = a.getAttribute('href').slice(1);
+    if (away(id)) { e.preventDefault(); e.stopImmediatePropagation(); location.href = there(id); }
+  }, true);
+})();
 </script>
 </body></html>
