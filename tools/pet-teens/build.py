@@ -488,19 +488,13 @@ def worksheet(les, exn):
             out.append(sec(no, b['title'], b['ex'], b['instr'], f'<table><tr><th></th><th>Statement</th><th style="text-align:center">Before</th><th style="text-align:center">After</th></tr>{rows}</table>'))
             key.append((no, b['title'], ' · '.join(f'{i + 1} {"F" if a else "M"} ({w})' for i, (s, a, w) in enumerate(b['items']))))
         elif t == 'media':
-<<<<<<< Updated upstream
             act = {'article': 'Scan the code on page 1 to read the original article at home. It is free and written for young people.',
                    'podcast': 'Scan the code on page 1. The podcast is about six minutes long. Listen once for the main idea.',
                    'video': 'Scan the code on page 1. The video is about four minutes long. Watch once without writing.'}[md['type']]
             act = b.get('note') or CFG.get('MEDIA_NOTES', {}).get(md['type']) or act
-            out.append(sec(no, b['title'], b['ex'], b['instr'], f'<div class="tip">{e(act)} <b>{e(md["src"])}</b></div>'))
-=======
-            act = {'article': 'Scan the code to read the original article at home. It is free and written for young people.',
-                   'podcast': 'Scan the code to listen. The podcast is about six minutes long. Listen once for the main idea.',
-                   'video': 'Scan the code to watch. The video is about four minutes long. Watch once without writing.'}[md['type']]
-            # the code is on this page too, beside the task (director, 20 Dec 2026), not only on page 1
+            # the code is on this page too, beside the task, not only on page 1 (director, 20 Dec 2026)
+            act = act.replace('Scan the code on page 1.', 'Scan the code.').replace('Scan the code on page 1 ', 'Scan the code ')
             out.append(sec(no, b['title'], b['ex'], b['instr'], f'<div class="tip mq"><img class="q" src="{qr(md["url"])}"><div>{e(act)} <b>{e(md["src"])}</b><div class="u">{e(md["short"])}</div></div></div>'))
->>>>>>> Stashed changes
         elif t == 'text':
             body = f'<div class="text"><h3>{e(b["title"])}</h3>' + ''.join(f'<p><b>{p[0]}</b><span>{e(p[1])}</span></p>' for p in b['paras']) + \
                    '<div class="gl"><b>Glossary:</b> ' + ' · '.join(f'<b>{e(w)}</b> {e(m)}' for w, m in b['gloss']) + f'</div><div class="cred">{e(b["credit"])}</div></div>'
