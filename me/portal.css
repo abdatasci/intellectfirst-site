@@ -936,3 +936,8 @@ header.top .nav a,header.top .nav summary{white-space:nowrap}
 .room[data-vlay="r"]:fullscreen:not(.chaton) .ifc-tile,.room.fsx[data-vlay="r"]:not(.chaton) .ifc-tile,
 .room[data-vlay="v"]:fullscreen:not(.chaton) .ifc-tile,.room.fsx[data-vlay="v"]:not(.chaton) .ifc-tile{aspect-ratio:4/3;min-height:0}
 .room[data-vlay="s"]:fullscreen:not(.chaton) .ifc-grid,.room.fsx[data-vlay="s"]:not(.chaton) .ifc-grid{grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:minmax(0,260px);justify-content:center}
+
+/* 20 Dec 2026: the video closed (✕) and the chat shut: the slides take the whole width */
+.room.novid:not(.chaton){grid-template-columns:minmax(0,1fr)!important}
+.room.novid:not(.chaton) .rside{display:none!important}
+.rvh .vclose{font-size:15px;font-weight:700}
