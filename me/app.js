@@ -166,6 +166,9 @@
       else if ((m = /^book:(teens-b[12])$/.exec(k))) add('b-' + m[1], nm, 'Lessons and slides', '#/classroom/b-' + m[1], 2);
       else if (/^be:/.test(k)) add(k, nm, 'IF App · Business', '/app/business/', 4);
       else if (k === 'ielts') add(k, 'IELTS', 'IF App · Exam', '/app/ielts/', 3);
+      else if ((m = /^yl:(starters|movers|flyers)$/.exec(k))) add(k, nm, 'IF App · Young Learners', '/app/general/#/course/yl-' + m[1], 2);   // straight to the course, not the app hub (QA 21 Dec 2026)
+      else if (k === 'ket' || k === 'pet') add(k, nm, 'IF App · Exam', '/app/general/#/course/' + k, 3);
+      else if (k === 'maths') add(k, nm, 'IF App · Young Learners', '/app/general/#/course/maths', 2);
       else add(k, nm, 'IF App', '/app/', 5);
     });
     var pending = !out.length && !p.studentId && (p.placementPending || p.level === 'Not sure');
