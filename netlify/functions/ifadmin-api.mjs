@@ -238,6 +238,17 @@ export default async (req) => {
       await U.setJSON(`u/${sy[1]}/profile`, p);
       return json({ ok: true, study: p.study, goals: p.goals || '' });
     }
+    // full access until a date while the student stays at IF Academy (pause/leave still limits it): POST accounts/<uid>/fulluntil {until:'2027-04-30'} ({until:''} removes it)
+    const fu = path.match(/^accounts\/([A-Za-z0-9-]+)\/fulluntil$/);
+    if (fu && method === 'POST') {
+      const b = await req.json().catch(() => ({})), U = getStore({ name: 'ielts', consistency: 'strong' }), p = await U.get(`u/${fu[1]}/profile`, { type: 'json' });
+      if (!p) return fail(404, 'account');
+      const d = String(b.until || '');
+      if (d && !/^\d{4}-\d{2}-\d{2}$/.test(d)) return fail(400, 'until');
+      if (d) p.fullUntil = d + 'T23:59:59+05:00'; else delete p.fullUntil;
+      await U.setJSON(`u/${fu[1]}/profile`, p);
+      return json({ ok: true, role: p.role, studentId: p.studentId || null, fullUntil: p.fullUntil || null });
+    }
     const pa = path.match(/^accounts\/([A-Za-z0-9-]+)\/private$/);
     if (pa && method === 'POST') {
       const b = await req.json().catch(() => ({})), U = getStore({ name: 'ielts', consistency: 'strong' }), uid = pa[1];
