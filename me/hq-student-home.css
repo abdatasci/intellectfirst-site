@@ -137,3 +137,9 @@
  .hq-student-home .hq-hub-nav button{min-height:46px;font-size:13px;padding:8px 3px;color:#233b55;background:#f8f3e8;white-space:normal}
  .hq-student-home .hq-hub-nav button:active{background:#e7d5ae}
 }
+/* QA 20 Dec 2026: on a phone the site-wide Back/Home pill (if-nav.js) sat on top of the Learn button.
+   Lift it above the dashboard bar, and leave room for both at the end of the page. */
+@media(max-width:650px){
+ body:has(.hq-student-home .hq-hub-nav) .ifnav{bottom:calc(74px + env(safe-area-inset-bottom,0px))!important}
+ #view:has(.hq-student-home){padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))!important}
+}
