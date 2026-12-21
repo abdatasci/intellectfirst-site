@@ -477,7 +477,7 @@ export default async (req) => {
       if (method === 'GET' && !ll[2]) return json(L);
       const k = ll[2] && decodeURIComponent(ll[2]);
       if (method === 'PATCH' && k) {
-        const b = await req.json().catch(() => ({})), m = k.match(/^([^|]+)\|(\d{4}-\d{2}-\d{2})\|(\d{2}):(\d{2})$/);
+        const b = await req.json().catch(() => ({})), m = k.match(/^([^|]+)\|(\d{4}-\d{2}-\d{2})\|(\d{2}):(\d{2})(?:\|m~\d{4}-\d{2}-\d{2}~\d{2}:\d{2})?$/);   // a moved lesson keeps |m~<old date>~<old time>
         // the director corrects a register (e.g. a student marked late by mistake): {marks:{sid:'on'|'late'|…}, lateBy:{sid:min}}
         if (m && b.marks && typeof b.marks === 'object' && !b.checkIn) {
           const e0 = L[k] || {};
