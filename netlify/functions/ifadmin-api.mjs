@@ -374,6 +374,15 @@ export default async (req) => {
       const have = (await S().get('libraryFiles', { type: 'json' })) || {}; have[bk.id] = { size, at: new Date().toISOString() }; await S().setJSON('libraryFiles', have);
       return json({ ok: true, id: bk.id, size });
     }
+    // rebuilt lesson slides into the private media store with the sync key (director, 21 Dec 2026):
+    //   PUT lessonmedia/lessons/<deck>/<folder>/<file>.webp|.json (one file, at most 4 MB); only under lessons/
+    const lm = /^lessonmedia\/(lessons\/[a-z0-9-]{1,40}\/[a-z0-9-]{1,20}\/[A-Za-z0-9_.-]{1,60}\.(?:webp|png|jpg|json))$/.exec(path);
+    if (lm && method === 'PUT') {
+      if (lm[1].includes('..')) return fail(400, 'name');
+      const buf = await req.arrayBuffer(); if (!buf.byteLength || buf.byteLength > 4 * 1024 * 1024) return fail(413, 'size');
+      await getStore({ name: 'media', consistency: 'strong' }).set(lm[1], buf);
+      return json({ ok: true, key: lm[1], bytes: buf.byteLength });
+    }
     if (path === 'classdoc' && method === 'GET') return json((await S().get('classdoc/last', { type: 'json' })) || {});   // result of classdoc-background
     if (path === 'classmsg' && method === 'POST') {
       const b = await req.json().catch(() => ({}));
