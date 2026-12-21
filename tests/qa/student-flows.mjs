@@ -133,7 +133,18 @@ await step('parent: adult result refused, child result selects a young-learner c
   assert.equal((await assign(pg, result('qa-parent', 3))).assigned, false);
   const r = await assign(pg, result('qa-parent', 1, { age: 'child' })); assert.deepEqual(r.study, ['yl:movers']);
   await home(pg); await shot(pg, '5-parent-movers');
-  const href = await pg.getAttribute('.hq-course-card a.mycrs', 'href'); log.push(['NOTE', 'parent first lesson link', `Movers card opens ${href} (the app hub, not the Movers course)`]);
+  assert.equal(await pg.getAttribute('.hq-course-card a.mycrs', 'href'), '/app/general/#/course/yl-movers');
+  await pg.context().close();
+});
+await step('kids and exam course cards open their own course in IF App', async () => {
+  const want = { 'yl:starters': 'yl-starters', 'yl:movers': 'yl-movers', 'yl:flyers': 'yl-flyers', ket: 'ket', pet: 'pet', maths: 'maths' };
+  FIX.parent.profile.study = Object.keys(want).slice(0, 3); const pg = await page('parent'); await home(pg);
+  let hrefs = await pg.$$eval('.hq-course-card a.mycrs', a => a.map(x => x.getAttribute('href')));
+  FIX.parent.profile.study = Object.keys(want).slice(3); await home(pg);
+  hrefs = hrefs.concat(await pg.$$eval('.hq-course-card a.mycrs', a => a.map(x => x.getAttribute('href'))));
+  assert.deepEqual(hrefs, Object.values(want).map(id => '/app/general/#/course/' + id));
+  const app = fs.readFileSync('dist/app/general/index.html', 'utf8');
+  for (const id of Object.values(want)) assert.ok(app.includes(`courses/${id}.js`), `${id} loads in /app/general/`);
   await pg.context().close();
 });
 // 4. Legacy coursebook IDs survive the picker
