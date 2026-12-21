@@ -226,6 +226,18 @@ export default async (req) => {
       dir[uid] = { ...(dir[uid] || {}), role: p.role, staffPos: pos, duty: p.smm ? 'smm' : p.manager ? 'manager' : '', track: '', request: null, teacherId: p.teacherId || null }; await U.setJSON('directory', dir);
       return json({ ok: true, profile: { name: p.name, role: p.role, staffPos: pos, teacherId: p.teacherId || null } });
     }
+    // the courses a student studies in their account (the "Goal" on My account and IF App levels), e.g. after a move to a higher group
+    //   POST accounts/<uid>/study {study: ['ge:B1'], goals: 'General English B1 Intermediate'} (director, 21 Dec 2026)
+    const sy = path.match(/^accounts\/([A-Za-z0-9-]+)\/study$/);
+    if (sy && method === 'POST') {
+      const b = await req.json().catch(() => ({})), U = getStore({ name: 'ielts', consistency: 'strong' }), p = await U.get(`u/${sy[1]}/profile`, { type: 'json' });
+      if (!p) return fail(404, 'account');
+      const study = (Array.isArray(b.study) ? b.study : []).map(x => String(x).slice(0, 20)).filter(x => /^[a-z]+:[A-Za-z0-9-]+$/.test(x)).slice(0, 8);
+      if (!study.length) return fail(400, 'study');
+      p.study = study; if (b.goals) p.goals = String(b.goals).slice(0, 200);
+      await U.setJSON(`u/${sy[1]}/profile`, p);
+      return json({ ok: true, study: p.study, goals: p.goals || '' });
+    }
     const pa = path.match(/^accounts\/([A-Za-z0-9-]+)\/private$/);
     if (pa && method === 'POST') {
       const b = await req.json().catch(() => ({})), U = getStore({ name: 'ielts', consistency: 'strong' }), uid = pa[1];
