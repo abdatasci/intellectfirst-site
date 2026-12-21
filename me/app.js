@@ -27,6 +27,19 @@
   function toast(m) { var t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(function () { t.classList.remove('on'); }, 3200); }
   function lsGet(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
   function lsSet(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  /* Where a lesson stopped is kept per class (director, 21 Dec 2026: one group must never pick up another group's slide).
+     The browser's copy is keyed by class and lesson; without a class (a student on their own) by lesson only.
+     The class's copy on the server is saved 2.5 s after the last move, and at once when the teacher leaves the lesson or the page. */
+  function posKey(deck, cls) { return 'ifc:pos:' + (cls ? cls + ':' : '') + deck; }
+  var POSQ = null;
+  function queuePos(cls, deck, n) { if (POSQ && (POSQ.cls !== cls || POSQ.deck !== deck)) flushPos(); if (POSQ) clearTimeout(POSQ.t); POSQ = { cls: cls, deck: deck, n: n }; POSQ.t = setTimeout(flushPos, 2500); }
+  function flushPos(beacon) {
+    var q = POSQ; if (!q) return; clearTimeout(q.t); POSQ = null;
+    var body = { class: q.cls, deck: q.deck, n: q.n };
+    if (beacon && navigator.sendBeacon) { try { if (navigator.sendBeacon('/api/school/classroom/pos', new Blob([JSON.stringify(body)], { type: 'application/json' }))) return; } catch (e) {} }
+    api('classroom/pos', { method: 'POST', body: body }).catch(function () {});
+  }
+  addEventListener('pagehide', function () { flushPos(true); });
   function go(h) { if (location.hash === h) route(); else location.hash = h; }
   function role() { return ME && ME.profile && ME.profile.role; }
   function staff() { return role() === 'teacher' || role() === 'admin'; }
@@ -1608,8 +1621,8 @@
       '<span class="spacer"></span>' + (staff() && cls ? '<button class="btn ghost sm" id="ptaught" hidden title="Remove the ✓ for this class">✓ Done with this class · undo</button>' : '') + '<button class="btn ghost sm" id="pg" title="All slides (G)">Slides</button><button class="btn ghost sm" id="pf" title="Full screen (F)">' + (staff() ? 'Present' : 'Full screen') + ' ⛶</button></div>' + stageHtml(d) + '</div>';
     var pt = $('#ptaught'); if (pt) pt.onclick = function () { api('classroom/deck', { method: 'POST', body: { class: cls, deck: d.id, undo: true } }).then(function () { pt.hidden = true; toast('Unticked for this class'); }).catch(function () { toast('Could not save'); }); };
     var cpos = 0; if (staff() && cls) { try { var cr = (await api('classroom')).classes.filter(function (x) { return x.id === cls; })[0]; cpos = cr && cr.pos ? +cr.pos[id] || 0 : 0; } catch (e) {} }
-    var posT = 0, savePos = function (n) { if (!(staff() && cls)) return; clearTimeout(posT); posT = setTimeout(function () { api('classroom/pos', { method: 'POST', body: { class: cls, deck: id, n: n } }).catch(function () {}); }, 2500); };
-    await mountDeck(d, key, { start: cpos || +(lsGet('ifc:pos:' + id) || 1), onMove: function (n) { savePos(n); } });
+    var savePos = function (n) { if (staff() && cls) queuePos(cls, id, n); };
+    await mountDeck(d, key, { start: cpos || +(lsGet(posKey(id, cls)) || 1), posKey: posKey(id, cls), onMove: function (n) { savePos(n); } });
     if (cpos > 1) toast('Opened at slide ' + cpos + ', where this class stopped');
     audioQR(d); ifgeMedia(d);
   }
@@ -1928,7 +1941,7 @@
       i = Math.min(Math.max(1, i), d.slides);
       return queue(async function () {
         var wantS = end ? stepsOf(i).length : 0;
-        n = i; s = wantS; want = n; if (!opts.follow) lsSet('ifc:pos:' + id, n); moved();
+        n = i; s = wantS; want = n; if (!opts.follow) lsSet(opts.posKey || posKey(id), n); moved();
         $('#pk').textContent = n + ' / ' + d.slides;
         ox.clearRect(0, 0, d.w, d.h); ox.drawImage(fr, 0, 0);
         try { await compose(i, wantS); if (want !== i) return; await present(fade === false ? 0 : 260); }
@@ -2514,7 +2527,7 @@
       if (R.deck) R.deck.stop();
       R.id = id; R.cur = { n: n || 1, s: undefined }; $('#rslides').innerHTML = stageHtml(d); if (R.onOpen) R.onOpen();
       if (!teach) { var st = $('#rstate'); if (st) st.textContent = d.unit + ' · ' + d.title; }
-      R.deck = await mountDeck(d, key, teach ? { start: n || 1, noFs: true, fsEl: $('#room'), onAudio: function (m) { if (R.ch) { m.deck = R.id; R.ch.publish('aud', m).catch(function () {}); } }, onMove: function (i, x) { lsSet('ifc:pos:' + id, i); publish(i, x); clearTimeout(R.posT); R.posT = setTimeout(function () { api('classroom/pos', { method: 'POST', body: { class: classId, deck: id, n: i } }).catch(function () {}); }, 2500); }, onInk: function (m) { if (R.inkCh) { m.deck = R.id; R.inkCh.publish('ink', m).catch(function () {}); } }, allowed: !!R.allow, onAllow: function (on) { R.allow = on; sendPerm(); toast(on ? 'Students can now draw on the slide' : 'Students can no longer draw'); } }
+      R.deck = await mountDeck(d, key, teach ? { start: n || 1, noFs: true, fsEl: $('#room'), onAudio: function (m) { if (R.ch) { m.deck = R.id; R.ch.publish('aud', m).catch(function () {}); } }, posKey: posKey(id, classId), onMove: function (i, x) { publish(i, x); queuePos(classId, id, i); }, onInk: function (m) { if (R.inkCh) { m.deck = R.id; R.inkCh.publish('ink', m).catch(function () {}); } }, allowed: !!R.allow, onAllow: function (on) { R.allow = on; sendPerm(); toast(on ? 'Students can now draw on the slide' : 'Students can no longer draw'); } }
         : { start: n || 1, follow: true, noFs: true, fsEl: $('#room'), onInk: function (m) { if (R.inkCh && R.allow) { m.deck = R.id; R.inkCh.publish('ink', m).catch(function () {}); } }, onAllowed: function () { toast('Your teacher lets you draw on the slide ✏️'); } });
       if (!teach && R.deck.allow) R.deck.allow(!!R.allow);
       if (teach) { audioQR(d); ifgeMedia(d); }
@@ -2598,7 +2611,7 @@
       function pick(id) {
         var d = decks.filter(function (x) { return x.id === id; })[0]; if (!d) return;
         dl.hidden = true; q.value = bookName(d.book) + ' · ' + label(d); q.blur();
-        open(id, id === c.lastDeck ? +(lsGet('ifc:pos:' + id) || 1) : 1); history.replaceState(null, '', location.pathname + location.search + '#/room/' + classId + '/' + id);
+        open(id, id === c.lastDeck ? +(lsGet(posKey(id, classId)) || (L.class.pos || {})[id] || 1) : 1); history.replaceState(null, '', location.pathname + location.search + '#/room/' + classId + '/' + id);
         if (d.book !== c.deckBook) mineFirst = decks.filter(function (x) { return x.book === d.book; });
         c.deckBook = d.book; c.lastDeck = id;
         api('classroom/deck', { method: 'POST', body: { class: classId, deck: id, book: d.book } }).catch(function () {});
@@ -2615,7 +2628,7 @@
       dl.addEventListener('mousedown', function (e) { var b = e.target.closest('[data-d]'); if (b) { e.preventDefault(); pick(b.dataset.d); } });
       document.addEventListener('mousedown', function (e) { if (dl && !dl.hidden && !e.target.closest('.rpick')) dl.hidden = true; });
       var first = deckId || c.lastDeck;
-      if (first && decks.some(function (x) { return x.id === first; })) { var d0 = decks.filter(function (x) { return x.id === first; })[0]; q.value = bookName(d0.book) + ' · ' + label(d0); open(first, +((L.class.pos || {})[first] || lsGet('ifc:pos:' + first) || 1)); if (!deckId) history.replaceState(null, '', location.pathname + location.search + '#/room/' + classId + '/' + first); }
+      if (first && decks.some(function (x) { return x.id === first; })) { var d0 = decks.filter(function (x) { return x.id === first; })[0]; q.value = bookName(d0.book) + ' · ' + label(d0); open(first, +((L.class.pos || {})[first] || lsGet(posKey(first, classId)) || 1)); if (!deckId) history.replaceState(null, '', location.pathname + location.search + '#/room/' + classId + '/' + first); }
     }
     $('#pf').onclick = function () { fsToggle($('#room')); };
     $('#rfsx').onclick = function () { var r0 = $('#room'); if (r0.classList.contains('fsx-temp')) { r0.classList.remove('fsx', 'fsx-temp'); document.body.classList.remove('fsx-on'); document.dispatchEvent(new Event('fullscreenchange')); } else fsToggle(r0); };
@@ -3959,7 +3972,7 @@
   /* what me/books.js (IF Library) uses from this page */
   window.IFME = { api: api, view: view, esc: esc, toast: toast, modal: modal, closeModal: closeModal, setNav: setNav, go: go, bname: function (b) { var x = bookOf(b); return x ? String(x.title).replace(/\s*\(.*\)$/, '') : b; } };
   async function route() {
-    closeModal(); window.scrollTo(0, 0);
+    closeModal(); window.scrollTo(0, 0); flushPos();
     // "#/login?next=/app/" or "#/register?next=…": remember where to go after signing in, then drop the query
     var hq = location.hash.split('?');
     if (hq.length > 1) { try { var nx = new URLSearchParams(hq.slice(1).join('?')).get('next'); if (nx && /^\/(?![\/\\])/.test(nx)) sessionStorage.setItem('if.next', nx); } catch (e) {} history.replaceState(null, '', location.pathname + location.search + hq[0]); }
