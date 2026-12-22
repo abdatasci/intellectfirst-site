@@ -138,6 +138,15 @@ export default async (req) => {
   // the director presses Confirm / Not right under a receipt
   if (up?.callback_query) {
     const q = up.callback_query, mm = String(q.data || '').match(/^rc:(ok|no):([a-z0-9]+)$/);
+    if (/^gl:/.test(String(q.data || ''))) {   // a class group linked to its class (lib/announce.mjs)
+      try { await (await import('../lib/announce.mjs')).onGroupLink(q); } catch (e) { console.error('group link', e.message); await tg('answerCallbackQuery', { callback_query_id: q.id, text: 'Something went wrong. Try again.' }).catch(() => {}); }
+      return new Response('ok');
+    }
+    if (/^an:(go|no)$/.test(String(q.data || ''))) {   // ✅ Send / ❌ Cancel under an announcement preview
+      try { const uid = await S().get(`bot/chat/${q.message?.chat?.id || q.from?.id}`), p = uid && await getProfile(uid); await (await import('../lib/announce.mjs')).announceCallback(q, p); }
+      catch (e) { console.error('announce', e.message); await tg('answerCallbackQuery', { callback_query_id: q.id, text: 'Something went wrong. Try again.' }).catch(() => {}); }
+      return new Response('ok');
+    }
     if (/^kp:/.test(String(q.data || ''))) {   // "Pay with Kaspi": the invoice goes to the student's or the parent's Kaspi number on the school record
       try {
         const chatId = q.message?.chat?.id, links = await getLinks(), ent = Object.entries(links).find(([, l]) => l.chatId === chatId), uid = ent?.[0], lang = ent?.[1]?.lang || 'ru', K = kaspiTexts(lang);
@@ -255,7 +264,10 @@ export default async (req) => {
     } catch (e) { console.error('receipt decision', e.message); }
     return new Response('ok');
   }
+  // group chats: the bot remembers the groups it is in, and /linkclass links one to its class (lib/announce.mjs)
+  if (up?.my_chat_member) { try { await (await import('../lib/announce.mjs')).onMyChatMember(up.my_chat_member); } catch (e) { console.error('group member', e.message); } return new Response('ok'); }
   const m = up?.message;
+  if (m?.chat && (m.chat.type === 'group' || m.chat.type === 'supergroup')) { try { await (await import('../lib/announce.mjs')).onGroupMessage(m); } catch (e) { console.error('group message', e.message); } return new Response('ok'); }
   if (!m?.chat || m.chat.type !== 'private') return new Response('ok');
   const chatId = m.chat.id, text = String(m.text || '').trim();
   let lang = langOf(m.from?.language_code);
@@ -314,6 +326,7 @@ export default async (req) => {
     }
     const me = await getProfile(uid).catch(() => null);
     await syncCommands(chatId, isStaff(me));
+    if (me?.role === 'admin' && text && await (await import('../lib/announce.mjs')).announceText(chatId, me, m)) return new Response('ok');   // 📣 /announce
     if (isStaff(me) && /^\/start\b|^\/menu\b/i.test(text)) { await ensureStaffKb(chatId, me, true); return new Response('ok'); }   // the buttons are always shown again
     if (isStaff(me) && await ensureStaffKb(chatId, me) && /^\/start\b|^\/help\b|^❓|^💳|^📎|^📝 Homework/i.test(text)) return new Response('ok');
     if (!isStaff(me) && links[uid] && await ensureStudentKb(chatId, lang) && /^\/start\b|^\/help\b|^❓/i.test(text)) return new Response('ok');

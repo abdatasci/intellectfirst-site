@@ -18,6 +18,16 @@ import { kaspiReady, kaspiTexts, syncOpen } from '../lib/kaspi.mjs';
 import { sendDayDigest } from '../lib/daydigest.mjs';
 import { lessonButtons, isStaff, ensureStaffKb, KBV } from '../lib/teachbot.mjs';
 
+/** Once: the webhook also gets "bot added to / removed from a group" (my_chat_member) for the class-group list (lib/announce.mjs). */
+async function groupUpdates() {
+  if (!tgToken() || (await S().get('bot/whv-groups')) === '1') return;
+  try {
+    const w = await tg('getWebhookInfo', {});
+    const list = w.allowed_updates || [];
+    if (w.url && list.length && !list.includes('my_chat_member')) await tg('setWebhook', { url: w.url, secret_token: await tgSecret(), allowed_updates: [...new Set([...list, 'message', 'callback_query', 'poll_answer', 'my_chat_member'])] });
+    await S().set('bot/whv-groups', '1');
+  } catch (e) { console.error('webhook groups', e.message); }
+}
 /** Once: let the existing webhook also receive button presses (receipt Confirm / Not right). */
 async function upgradeWebhook() {
   if (!tgToken() || (await S().get('bot/whv')) === '2') return;
@@ -39,7 +49,7 @@ export default async () => {
   } catch (e) { console.error('staff kb', e.message); }
 
   await migrate();
-  await upgradeWebhook();
+  await upgradeWebhook(); await groupUpdates();
   // lesson clock-in nudges, late alerts and register reminders: every 5 minutes in lesson-watch.mjs
   try { const n = await sendDayDigest(); if (n) console.log('day digest sent', n); } catch (e) { console.error('day digest', e.message); }
   try { const r = await chaseManager(); if (r.sent) console.log('manager tasks', r.open, 'open,', r.sent, 'messages'); } catch (e) { console.error('manager tasks', e.message); }
