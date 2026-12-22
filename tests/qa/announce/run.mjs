@@ -9,36 +9,43 @@ writeFileSync(join(dir, 'announce.mjs'), readFileSync(join(here, '../../../netli
 const M = await import(join(dir, 'announce.mjs')), K = await import(join(dir, 'mock.mjs'));
 let fail = 0; const ok = (c, msg) => { console.log((c ? '✓ ' : '✗ ') + msg); if (!c) fail++; };
 
-// fake school: 2 real groups, a small group, a pair, individual lessons named after students, a private lesson, a closed class
-const names = ['Zarina Fakeova', 'Timur Testov', 'Aida Sampleva', 'Liza Mockova', 'Dana Dummy', 'Oleg Example', 'Pair One', 'Pair Two', 'Solo Student'];
+// fake school: real groups (incl. 2-student and 1-student groups), individual/private lessons (some with several students), frozen, closed
+const names = ['Zarina Fakeova', 'Timur Testov', 'Aida Sampleva', 'Liza Mockova', 'Dana Dummy', 'Oleg Example', 'Morning One', 'Morning Two', 'Solo Student', 'Adult Only', 'Karina Privateova', 'Ind Two'];
 const st = {}; names.forEach((n, i) => st['s' + i] = { n, st: 'active' }); st.s5.st = 'left';
 K.setData({
   profiles: { dir: { role: 'admin', teacherId: 't-abdoulie', name: 'Director' }, mgr: { manager: true, name: 'Manager' }, tch: { teacherId: 't-x', name: 'Teacher' }, u0: { studentId: 's0' }, u1: { studentId: 's1' }, u5: { studentId: 's5' } },
   links: { dir: { chatId: 900 }, mgr: { chatId: 901 }, tch: { chatId: 902 }, u0: { chatId: 100 }, u1: { chatId: 101 }, u5: { chatId: 105 } },
   classes: [
     { id: 'c-b1c', label: 'B1 Teen-C' }, { id: 'c-c1', label: 'C1 Teen' },
-    { id: 'c-small', label: 'Tiny Group' },
-    { id: 'c-pair', label: 'Liza & Dana (pair)', studentIds: ['s3', 's4'] },
-    { id: 'c-ind-1', label: 'Solo Student (individual)', studentIds: ['s8'] },
+    { id: 'c-b1bm', label: 'B1-Teen B-Morning' },                                    // 2 active students
+    { id: 'c-a2ad', label: 'A2 Adults' },                                            // 1 active student
+    { id: 'c-ind', group: 'ind', label: 'Individual (local teacher)' },              // individual lessons, several students
+    { id: 'c-ind-s8', group: 'ind', label: 'Solo Student', studentIds: ['s8'] },     // a student's own timetable
+    { id: 'c-b1c-s9', group: 'b1c', label: 'Adult Only extra', studentIds: ['s9'] }, // per-student slot inside a group
+    { id: 'c-indn', label: 'Native speaker 1-to-1' },
     { id: 'c-pv-karina', label: 'Karina Privateova', private: true },
+    { id: 'c-frz', label: 'Frozen Group', frozen: true },
     { id: 'c-old', label: 'Old Group', closed: true }],
   students: [
     ...['s0', 's1', 's2'].map(id => ({ id, classes: ['B1 Teen-C'] })), ...['s3', 's4', 's2', 's5'].map(id => ({ id, classes: ['C1 Teen'] })),
-    { id: 's6', classes: ['Tiny Group'] }, { id: 's7', classes: ['Tiny Group'] }, { id: 's3', classes: ['Liza & Dana (pair)'] }, { id: 's8', classes: ['Solo Student (individual)'] }, ...['s0', 's1', 's2'].map(id => ({ id, classes: ['Old Group'] }))]
+    { id: 's6', classes: ['B1-Teen B-Morning'] }, { id: 's7', classes: ['B1-Teen B-Morning'] }, { id: 's9', classes: ['A2 Adults'] }, { id: 's5', classes: ['A2 Adults'] },
+    ...['s8', 's10', 's11'].map(id => ({ id, classes: ['Individual (local teacher)', 'Native speaker 1-to-1', 'Karina Privateova', 'Frozen Group', 'Old Group'] }))]
 });
 K.mem.set('c/students', JSON.stringify(st)); K.mem.set('bot/chat/900', 'dir'); K.mem.set('bot/chat/901', 'mgr'); K.mem.set('bot/chat/902', 'tch');
-// two groups already linked live (must be kept), and one wrongly linked to an individual lesson
-K.mem.set('bot/groups', JSON.stringify({ '-1': { title: 'B1C chat', type: 'supergroup', active: true, classId: 'c-b1c' }, '-2': { title: 'C1 chat', type: 'group', active: true, classId: 'c-c1' }, '-3': { title: 'Leaky', type: 'group', active: true, classId: 'c-ind-1' } }));
+// the two groups linked live today (must be kept), and one wrongly linked to an individual lesson
+K.mem.set('bot/groups', JSON.stringify({ '-1': { title: 'B1 B-Morning chat', type: 'supergroup', active: true, classId: 'c-b1bm' }, '-2': { title: 'C1 chat', type: 'group', active: true, classId: 'c-c1' }, '-3': { title: 'Leaky', type: 'group', active: true, classId: 'c-ind' } }));
+const GROUPS = ['A2 Adults', 'B1 Teen-C', 'B1-Teen B-Morning', 'C1 Teen'];
 
-const personal = [...names, 'Karina', 'Liza', 'Dana', 'pair', 'individual', 'Tiny Group', 'Old Group'];
+const personal = [...names, 'Karina', 'Individual', 'individual', '1-to-1', 'Frozen Group', 'Old Group'];
 const groupText = () => K.calls.filter(([m, b]) => b && b.chat_id < 0).map(([, b]) => JSON.stringify(b)).join('\n');
 const gm = (from, text, id = -4, title = 'New class chat') => M.onGroupMessage({ chat: { id, type: 'group', title }, from: { id: from }, text });
 const lastTo = id => [...K.calls].reverse().find(([m, b]) => m === 'sendMessage' && b.chat_id === id)?.[1];
 const press = (from, data, chat = from) => M.onGroupLink({ id: 'q', data, from: { id: from }, message: { chat: { id: chat, type: chat < 0 ? 'group' : 'private' }, message_id: 7 } });
 
 // 1. group chooser offers only real group classes
-const gc = (await M.groupClasses()).map(c => c.id);
-ok(JSON.stringify(gc) === JSON.stringify(['c-b1c', 'c-c1']), 'chooser lists only open group classes with 3+ active students: ' + gc.join(', '));
+const gc = (await M.groupClasses()).map(c => c.label);
+ok(JSON.stringify(gc) === JSON.stringify(GROUPS), 'chooser lists every open group class, by type not head count: ' + gc.join(', '));
+ok(gc.includes('B1-Teen B-Morning') && gc.includes('A2 Adults'), 'B1-Teen B-Morning (2 students) and A2 Adults (1 student) are offered');
 
 // 2. a student / teacher / stranger cannot start linking, and gets no class data
 K.calls.length = 0;
@@ -50,12 +57,12 @@ ok(!K.calls.some(([, b]) => b && b.reply_markup), 'non-admins: no buttons in the
 K.calls.length = 0;
 await gm(900, '/linkclass');
 const g = groupText(), dm = lastTo(900);
-ok(!personal.some(w => g.includes(w)) && !/B1 Teen|C1 Teen/.test(g) && !g.includes('reply_markup'), 'group gets one neutral line, no class names, no buttons');
+ok(!personal.some(w => g.includes(w)) && !GROUPS.some(l => g.includes(l)) && !g.includes('reply_markup'), 'group gets one neutral line, no class names, no buttons');
 const labels = dm.reply_markup.inline_keyboard.flat().map(b => b.text);
-ok(labels.includes('B1 Teen-C') && labels.includes('C1 Teen') && !labels.some(l => personal.some(w => l.includes(w))), 'private chooser has only group classes: ' + labels.join(' | '));
+ok(GROUPS.every(l => labels.includes(l)) && !labels.some(l => personal.some(w => l.includes(w))), 'private chooser: group classes only, no individual/private/frozen/closed: ' + labels.join(' | '));
 
 // 4. callbacks: the old in-group buttons and every other forgery are refused
-const data = dm.reply_markup.inline_keyboard[0][0].callback_data, tok = data.split(':')[1];
+const rowB1C = dm.reply_markup.inline_keyboard.findIndex(r => r[0].text === 'B1 Teen-C'), data = dm.reply_markup.inline_keyboard[rowB1C][0].callback_data, tok = data.split(':')[1], idx = data.split(':')[2];
 const before = K.mem.get('bot/groups');
 await press(900, 'gl:c-ind-1', -4);                          // old style button from inside a group
 await press(555, data); await press(902, data);             // someone else
@@ -69,11 +76,11 @@ ok(K.mem.get('bot/groups') === before, 'forged, old, foreign and out-of-range bu
 await press(900, data);
 ok(K.mem.get('bot/groups') === before && /Confirm/.test(JSON.stringify(K.calls.at(-1))), 'choosing asks for confirmation first and saves nothing');
 await M.onGroupMessage({ chat: { id: -4, type: 'group', title: 'New class chat' }, from: { id: 1 }, text: 'hi' });   // registers -4 as active (normally my_chat_member)
-await press(900, `glc:${tok}:0`);
+await press(900, `glc:${tok}:${idx}`);
 const G = JSON.parse(K.mem.get('bot/groups'));
-ok(G['-4'].classId === 'c-b1c' && G['-1'].classId === 'c-b1c' && G['-2'].classId === 'c-c1', 'confirmed link saved; the two existing links are kept');
+ok(G['-4'].classId === 'c-b1c' && G['-1'].classId === 'c-b1bm' && G['-2'].classId === 'c-c1' && G['-3'].classId === 'c-ind', 'confirmed link saved; existing links are kept as they were');
 ok(!K.mem.get('bot/gl/' + tok), 'used choice cannot be replayed');
-await press(900, `glc:${tok}:1`);
+await press(900, `glc:${tok}:0`);
 ok(JSON.parse(K.mem.get('bot/groups'))['-4'].classId === 'c-b1c', 'replaying the confirm button changes nothing');
 
 // 6. no private chat with the bot yet → neutral group message, nothing leaked
@@ -84,7 +91,7 @@ ok(!personal.some(w => groupText().includes(w)) && !groupText().includes('reply_
 // 7. announcements: exact text, students privately + valid groups only, once each
 const T = 'Hi everyone! For IF Game Night… exact text 🎲\nLine 2';
 const dry = await M.announce(T, { dry: true });
-ok(dry.students === 2 && dry.groups.map(x => x.chatId).sort().join() === '-1,-2,-4', 'audience: 2 active students (not staff, not left) + 3 group chats');
+ok(dry.students === 2 && dry.groups.map(x => x.chatId).sort().join() === '-1,-2,-4', 'audience: 2 active students (not staff, not left) + 3 group chats incl. B1-Teen B-Morning');
 ok(dry.skipped.some(s => s.title === 'Leaky' && /not a group class/.test(s.why)), 'a group linked to an individual lesson is skipped');
 K.calls.length = 0;
 const r1 = await M.announce(T);

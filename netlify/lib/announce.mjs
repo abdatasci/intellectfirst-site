@@ -41,17 +41,23 @@ export async function onMyChatMember(u) {
   await saveGroups(G);
 }
 
-/* A class may be offered for a group chat only if it is a real, open GROUP class: never an individual, private or
-   pair lesson (their names are student names), and with at least 3 active students. The list is only ever shown in
-   the director's or manager's PRIVATE chat with the bot, never inside a group (director, 22 Dec 2026). */
-const MIN_GROUP = 3;
-const notGroupLabel = l => /individual|индивид|\bpair\b|\bcouple\b|пара|private|solo|1[-\s]?to[-\s]?1|one[-\s]?to[-\s]?one/i.test(l || '');
+/* A class may be offered for a group chat only if it is a real, open GROUP class of IF Academy. The type decides,
+   not the head count (a group may have 1–2 students, e.g. B1-Teen B-Morning, A2 Adults):
+   - never individual or private lessons: isIndividualClass (private, kind 'individual', c-ind…, "(individual…)"),
+     the IF Admin individual groups 'ind' / 'indn', and per-student timetables (id c-<group>-<student>);
+   - never closed, ended, left, frozen or paused classes;
+   - at least one active student enrolled (IF Admin st 'active').
+   The list is only ever shown in the director's or manager's PRIVATE chat with the bot, never inside a group. */
+const INDG = ['ind', 'indn'];
+const indivLabel = l => /individual|индивид|private|1[-\s]?to[-\s]?1|one[-\s]?to[-\s]?one/i.test(l || '');
+const gidOf = c => c.group || String(c.id || '').replace(/^c-/, '');
+const perStudent = c => !!c.group && String(c.id || '').startsWith('c-' + c.group + '-');
+const frozen = c => !!(c.frozen || c.paused) || /frozen|paused|заморож/i.test(c.label || '');
+export const isGroupClass = c => openClass(c) && !frozen(c) && !isIndividualClass(c) && !indivLabel(c.label) && !INDG.includes(gidOf(c)) && !perStudent(c);
 export async function groupClasses() {
   const [classes, students, St] = await Promise.all([doc('classes'), doc('students'), A().get('c/students', { type: 'json' }).then(x => x || {})]);
   const activeIds = new Set(Object.entries(St).filter(([, s]) => s && s.st === 'active').map(([id]) => id));
-  return classes.filter(c => openClass(c) && !isIndividualClass(c) && !notGroupLabel(c.label)
-    && !(Array.isArray(c.studentIds) && c.studentIds.length && c.studentIds.length < MIN_GROUP)
-    && students.filter(s => inClass(c, s) && activeIds.has(s.id)).length >= MIN_GROUP)
+  return classes.filter(c => isGroupClass(c) && students.some(s => inClass(c, s) && activeIds.has(s.id)))
     .sort((a, b) => String(a.label).localeCompare(String(b.label)));
 }
 export const isGroupClassIn = (list, id) => list.some(c => c.id === id);
