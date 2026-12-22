@@ -42,6 +42,24 @@ export async function tellAdmins(text, kb, exceptUid) {
     const l = links[uid]; if (l && l.chatId) await tgSend(l.chatId, text, kb ? { reply_markup: kb } : {}).catch(() => {});
   }
 }
+/** Tell the teacher who teaches this lesson (the cover teacher when there is one) in the bot and on the website.
+    skip: uids already told (or the person who made the change). If the teacher can't be reached in the bot,
+    the director and the manager are told so they can pass it on. Returns how many bot chats were reached. */
+export async function tellTeacher(l, text, skip = new Set()) {
+  const tid = l && l.teacherId; if (!tid) return 0;
+  const teachers = await doc('teachers'), t = teachers.find(x => x.id === tid) || {};
+  let chats = 0, notes = 0;
+  for (const c of await staffChats()) {
+    if (c.p.teacherId !== tid) continue;
+    if (skip.has(c.uid)) { chats++; continue; }
+    skip.add(c.uid);
+    if (!c.uid.startsWith('tid:')) { await addNote(c.uid, { kind: 'cancel', text }).catch(() => {}); notes++; }
+    if (await tgSend(c.chatId, text).then(() => true).catch(() => false)) chats++;
+  }
+  if (t.uid && !skip.has(t.uid)) { skip.add(t.uid); await addNote(t.uid, { kind: 'cancel', text }).catch(() => {}); }
+  if (!chats) await tellAdmins(`⚠️ ${t.name || 'The teacher'} is not connected to the Telegram bot, so the bot could not tell them. Please pass this on:\n\n${text}`);
+  return chats;
+}
 const tname = async id => ((await doc('teachers')).find(t => t.id === id) || {}).name || 'a teacher';
 async function loadReqs() { return (await S().get('cover/requests', { type: 'json' })) || {}; }
 async function saveReqs(R) { const cut = Date.now() - 30 * 864e5; for (const [k, v] of Object.entries(R)) if (Date.parse(v.at) < cut) delete R[k]; await S().setJSON('cover/requests', R); }

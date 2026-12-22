@@ -4,12 +4,13 @@
 //     Less than 8 hours before: the lesson counts (IF Admin mark UA), as a late cancellation.
 //   · The first MAX_PER_MONTH cancellations in a calendar month (by the lesson's month) can be free; any further cancellation
 //     that month is allowed (the school is still told, with the reason) but always counts, however early.
-//   · The director, the manager(s) and the class's teacher are told in the bot (and in their website notifications).
+//   · The director, the manager(s) and the class's teacher (the cover teacher, if any) are told in the bot and on the website;
+//     if the teacher isn't connected to the bot, the director and the manager are asked to pass it on.
 //   · Private students of the director: an early cancellation cancels the whole lesson (it is their own lesson); only the director is told.
 // Stored in school "cancels": { "<lessonKey>|<sid>": { sid, uid, name, classId, label, date, start, key, reason, early, at, via } };
 // the lesson's register (lessonlog) also gets cancels[sid] = { early, reason, at }, so the teacher sees it and saveRegister keeps it.
 import { getStore } from '@netlify/blobs';
-import { doc, loadChanges, saveChanges, upcomingLessons, getLinks, getProfile, tg, tgSend, addNote, contextFor, isPrivateClass, DIRECTOR_TID } from './bot-core.mjs';
+import { doc, loadChanges, saveChanges, upcomingLessons, getLinks, getProfile, tg, tgSend, addNote, contextFor, isPrivateClass, isIndividualClass, DIRECTOR_TID } from './bot-core.mjs';
 import { loadLog, saveLog } from './lessons.mjs';
 import { run } from './ifadmin-ai.mjs';
 
@@ -87,12 +88,13 @@ export async function cancelLesson(w, key, reason, via = 'site', now = new Date(
   }
 
   // tell the director, the manager(s) and the teacher
-  const text = `${early ? '🗓' : '⚠️'} Lesson cancelled by ${w.name}\n${l.label} · ${whenText(l)}${l.end ? '–' + l.end : ''}\nReason: ${reason}\n` +
+  const solo = priv || (Array.isArray(cls.studentIds) && cls.studentIds.length === 1) || isIndividualClass(cls);
+  const text = `${early ? '🗓' : '⚠️'} ${solo ? 'Lesson cancelled by ' + w.name : w.name + ' can\'t come — the lesson goes ahead for the others'}\n${l.label} · ${whenText(l)}${l.end ? '–' + l.end : ''}\nReason: ${reason}\n` +
     (early ? `In time (${FREE_HOURS}+ hours before): not counted${priv ? ' — the lesson is taken off the timetable' : ''}.` : over ? `Over the monthly limit of ${MAX_PER_MONTH}: the lesson COUNTS from the package.` : `Late (less than ${FREE_HOURS} hours before): the lesson COUNTS from the package.`) +
     `\nCancellations this month: ${used + 1} (${MAX_PER_MONTH} can be free).`;
   const teachers = await doc('teachers'), links = await getLinks();
   const uids = new Set();
-  const want = priv ? [DIRECTOR_TID] : [DIRECTOR_TID, l.teacherId];
+  const want = [DIRECTOR_TID];   // the class's teacher is told below (tellTeacher), with a warning to the office if the bot can't reach them
   for (const t of teachers) if (t.uid && want.includes(t.id)) uids.add(t.uid);
   for (const u of Object.keys(links)) {   // staff connected to the bot whose account is that teacher
     if (u.startsWith('sid:')) continue;
@@ -104,6 +106,7 @@ export async function cancelLesson(w, key, reason, via = 'site', now = new Date(
     await addNote(u, { kind: 'cancel', text }).catch(() => {});
     const ln = links[u]; if (ln && ln.chatId) await tgSend(ln.chatId, text).catch(() => {});
   }
+  if (!priv && l.teacherId !== DIRECTOR_TID) { const { tellTeacher } = await import('./cover.mjs'); await tellTeacher(l, text, uids).catch(e => console.error('cancel → teacher', e.message)); }
   return { lesson: { key, label: l.label, date: l.date, start: l.start, end: l.end }, early, over, counted: !early, used: used + 1, max: MAX_PER_MONTH, ifadmin: ifa };
 }
 

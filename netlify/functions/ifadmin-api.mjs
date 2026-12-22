@@ -138,6 +138,13 @@ export default async (req) => {
         delete b.id; Object.assign(r, b); await st.setJSON(sd[1], list); return json({ ok: true, record: r });
       }
     }
+    // school announcement: {text, dry?} → every active student privately + every linked class group, once each (lib/announce.mjs)
+    if (path === 'announce' && method === 'POST') {
+      const b = await req.json().catch(() => ({})); if (!b.text || !String(b.text).trim()) return fail(400, 'text');
+      const { announce } = await import('../lib/announce.mjs');
+      return json(await announce(String(b.text), { dry: !!b.dry, by: 'Claude (director request)' }));
+    }
+    if (path === 'groups' && method === 'GET') return json(await (await import('../lib/announce.mjs')).audience());   // who an announcement reaches
     // placement test results (newest first), and school-made logins for students: {sids:[IF Admin ids], reset?} → one-time passwords
     if (path === 'placements' && method === 'GET') return json(((await S().get('placements', { type: 'json' })) || []).slice(-40).reverse());
     if (path === 'logins' && method === 'POST') {
@@ -468,6 +475,13 @@ export default async (req) => {
       const e = L[b.key] || (L[b.key] = { classId: cls.id, label: cls.label, date: m[2], start: m[3], teacherId: cls.teacherId });
       e.cancelled = true; e.cancelReason = why; e.note = note; delete e.checkIn; delete e.lateMin; e.correctedAt = new Date().toISOString(); e.correctedBy = 'Director (via Claude)';
       await st.setJSON(lk, L);
+      // a lesson still to come: its teacher (or the cover teacher) is told in the bot
+      if (Date.parse(m[2] + 'T' + m[3] + ':00+05:00') > Date.now()) {
+        const tid = (CH.cover && CH.cover[b.key] && CH.cover[b.key].teacherId) || cls.teacherId;
+        const HEAD = { son: '🙋 Cancelled by the student — on time', slate: '⏰ Late cancellation by the student', teacher: '❌ Lesson cancelled by the school' };
+        const { tellTeacher } = await import('../lib/cover.mjs');
+        await tellTeacher({ teacherId: tid }, `${HEAD[why]}\n${cls.label} · ${m[2].slice(8)}.${m[2].slice(5, 7)} ${m[3]}${b.note ? '\nReason: ' + String(b.note).slice(0, 200) : ''}`).catch(e => console.error('lessoncancel → teacher', e.message));
+      }
       return json({ ok: true, cancel: CH.cancel[b.key], register: reg && { ifadmin: reg.ifadmin } });
     }
     const ll = path.match(/^lessonlog\/(\d{4}-\d{2})(?:\/(.+))?$/);
