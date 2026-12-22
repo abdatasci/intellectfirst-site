@@ -1624,7 +1624,7 @@
     // students: their own books, and IF's own lessons from the library (director, 2 Dec 2026: they may look up other materials)
     if (d && !staff() && studentBooks().indexOf(d.book) < 0 && !d.plain) { view.innerHTML = '<div class="row" style="margin-top:18px"><a class="btn ghost sm" href="#/classroom">← IF Online Classroom</a></div><div class="empty" style="margin-top:20px">This lesson belongs to another course. Ask your teacher if you would like to study it.</div>'; return; }
     // a teacher presenting from a class's pinned book: the lesson is ticked as done for that class
-    if (d && staff() && cls) api('classroom/deck', { method: 'POST', body: { class: cls, deck: d.id, book: d.book } }).then(function () { var b = $('#ptaught'); if (b) b.hidden = false; }).catch(function () {});
+    if (d && staff() && cls) api('classroom/deck', { method: 'POST', body: { class: cls, deck: d.id, book: d.book } }).then(function (r) { var b = $('#ptaught'); if (b && !(r && r.other)) b.hidden = false; }).catch(function () {});
     if (!d) { view.innerHTML = '<div class="empty" style="margin-top:30px">This lesson was not found. <a href="#/classroom">Back</a></div>'; return; }
     var key = null; try { key = (d.plain || d.store) ? null : await contentKey(d.k); } catch (e) { key = null; }   // plain: IF's own AI-written slides are not encrypted
     if (!key && !d.plain && !d.store && !staff()) { view.innerHTML = '<div class="row" style="margin-top:18px"><a class="btn ghost sm" href="#/classroom">← IF Online Classroom</a></div><div class="empty" style="margin-top:20px">These slides are not open yet. Please tell your teacher.</div>'; return; }

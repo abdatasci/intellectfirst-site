@@ -1549,7 +1549,13 @@ export default async (req) => {
     if (b.undo) delete c.taught[deck];
     // lessons finished in class before the online classroom existed (director, 5 Dec 2026): ticked as "earlier", nothing else changes
     else if (Array.isArray(b.fill)) { b.fill.slice(0, 150).map(x => String(x)).filter(x => /^[a-z0-9-]{1,80}$/.test(x)).forEach(x => { if (!c.taught[x]) c.taught[x] = 'earlier'; }); }
-    else { c.lastDeck = deck; if (book && !(Array.isArray(c.deckBooks) && c.deckBooks.includes(book))) c.deckBook = book; if (deck && !c.taught[deck]) c.taught[deck] = new Date(Date.now() + 5 * 3600e3).toISOString().slice(0, 10); }
+    else {
+      // a lesson from a book the class doesn't use (the teacher looking at another level, 22 Dec 2026): it no longer becomes
+      // the class's book, its last lesson or a lesson "done" — the class's book changes only in "Choose the book" (classroom/book)
+      const own = [c.bookId, c.deckBook].concat(Array.isArray(c.deckBooks) ? c.deckBooks : []).filter(Boolean);
+      if (book && own.length && !own.includes(book)) return json({ ok: true, other: true, taught: c.taught });
+      c.lastDeck = deck; if (book && !own.length) c.deckBook = book; if (deck && !c.taught[deck]) c.taught[deck] = new Date(Date.now() + 5 * 3600e3).toISOString().slice(0, 10);
+    }
     const keys = Object.keys(c.taught); if (keys.length > 400) keys.slice(0, keys.length - 400).forEach(k => delete c.taught[k]);
     await save('classes', all);
     return json({ ok: true, taught: c.taught });
