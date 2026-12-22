@@ -178,7 +178,8 @@ export async function chat(D, history, files = []) {
     : /^image\/(jpeg|png|webp|gif)$/.test(f.type) ? { type: 'image', source: { type: 'base64', media_type: f.type, data: f.data } } : null).filter(Boolean);
   if (blocks.length && msgs.at(-1)?.role === 'user') msgs[msgs.length - 1] = { role: 'user', content: [...blocks, { type: 'text', text: msgs.at(-1).content }] };
   for (let step = 0; step < 5; step++) {
-    const r = await ai.messages.create({ model: AI_MODEL, max_tokens: 4000, system: system(D), tools: TOOLS, messages: msgs });
+    const r = await ai.messages.create({ model: AI_MODEL, max_tokens: 8000, system: system(D), tools: TOOLS, messages: msgs });
+    if (r.stop_reason === 'max_tokens') return { reply: 'That was too much for one step, so nothing was changed. Please split it into smaller requests.' };
     const text = r.content.filter(c => c.type === 'text').map(c => c.text).join('\n').trim();
     const uses = r.content.filter(c => c.type === 'tool_use');
     const prop = uses.find(u => u.name === 'propose_changes');

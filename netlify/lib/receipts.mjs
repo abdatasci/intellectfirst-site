@@ -3,7 +3,7 @@
 // Confirming marks the month paid in IF Admin, which stops the payment reminders, and thanks the student.
 //   store "receipts" (blobs): <id> → the file      store "school": receipts/list, receipts/pending {studentId: {id, month}}
 import { getStore } from '@netlify/blobs';
-import Anthropic from '@anthropic-ai/sdk';
+import { aiCreate } from './ai.mjs';
 import { S, tg, tgSend, tgToken, getLinks, getProfile, payStatus, addNote, money, local, doc, isPrivateClass, DIRECTOR_TID } from './bot-core.mjs';
 import { loadStudents } from './students.mjs';
 import { run } from './ifadmin-ai.mjs';
@@ -37,7 +37,7 @@ async function readReceipt(bytes, type) {
   try {
     const data = Buffer.from(bytes).toString('base64');
     const block = type === 'application/pdf' ? { type: 'document', source: { type: 'base64', media_type: 'application/pdf', data } } : { type: 'image', source: { type: 'base64', media_type: type, data } };
-    const m = await new Anthropic().messages.create({ model: MODEL, max_tokens: 300, messages: [{ role: 'user', content: [block, { type: 'text', text: 'This should be a payment receipt (Kaspi, bank transfer or cash receipt) from Kazakhstan. Reply with JSON only: {"isReceipt": true|false, "amount": number in tenge or null, "date": "YYYY-MM-DD" or null, "payer": "name or null", "method": "Kaspi Transfer" | "Kaspi Invoice" | "Card" | "Bank transfer" | "Cash" | null}.' }] }] });
+    const m = await aiCreate({ model: MODEL, max_tokens: 300, messages: [{ role: 'user', content: [block, { type: 'text', text: 'This should be a payment receipt (Kaspi, bank transfer or cash receipt) from Kazakhstan. Reply with JSON only: {"isReceipt": true|false, "amount": number in tenge or null, "date": "YYYY-MM-DD" or null, "payer": "name or null", "method": "Kaspi Transfer" | "Kaspi Invoice" | "Card" | "Bank transfer" | "Cash" | null}.' }] }] });
     const t = m.content.map(c => c.text || '').join(''); const j = JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1));
     return { isReceipt: j.isReceipt !== false, amount: +j.amount > 0 ? Math.round(+j.amount) : null, date: /^\d{4}-\d{2}-\d{2}$/.test(j.date || '') ? j.date : null, payer: str(j.payer, 80) || null, method: str(j.method, 30) || null };
   } catch (e) { console.error('receipt read', e?.message); return { isReceipt: true, amount: null, date: null, payer: null, method: null }; }

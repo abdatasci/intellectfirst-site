@@ -3,6 +3,7 @@
 // (profile, role, attempts, daily AI quota) lives in Netlify Blobs, store "ielts".
 // AI scoring goes through Netlify AI Gateway with the Anthropic SDK (no API key in code).
 import Anthropic from '@anthropic-ai/sdk';
+import { noThinking } from '../lib/ai.mjs';
 import { tgAccount } from '../lib/tgauth.mjs';
 import { getStore } from '@netlify/blobs';
 import { getUser } from '@netlify/identity';
@@ -104,7 +105,6 @@ function extractJSON(text) {
 /* 22 Dec 2026: the 5.5 models think before they answer, and that counts toward max_tokens, so reports came back cut off
    ("No JSON in model output"). Up-front thinking is off here (each model has its own setting for that), the limits leave
    room for a full report, and a reply that still can't be read is asked for once more with double the room. */
-const noThinking = model => /sonnet-5-5/.test(model) ? { thinking: { type: 'between_tools' } } : /haiku-5-5/.test(model) ? { thinking: { type: 'disabled' } } : {};
 async function askJSON({ model, max_tokens, system, content }) {
   const ai = new Anthropic();
   let extra = noThinking(model), last;

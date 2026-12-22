@@ -3,7 +3,7 @@
 // - POST /api/placement/save  : stores a finished test; links it to the student's school record when possible.
 // Grammar, vocabulary, reading and listening are scored in the browser from a fixed, level-tagged item bank,
 // so every candidate is measured against the same items. AI is used only where human judgement is needed.
-import Anthropic from '@anthropic-ai/sdk';
+import { aiCreate } from '../lib/ai.mjs';
 import { tgAccount } from '../lib/tgauth.mjs';
 import { getStore } from '@netlify/blobs';
 import { getUser } from '@netlify/identity';
@@ -41,7 +41,6 @@ function extractJSON(t) {
 const lv = x => { const n = Number(x); return Number.isFinite(n) ? Math.max(0, Math.min(6, Math.round(n * 2) / 2)) : null; };
 
 async function rate(writing, speaking) {
-  const ai = new Anthropic();
   const parts = [];
   if (writing) {
     parts.push(`<writing_task>${writing.task.prompt} (suggested length ${writing.task.min}–${writing.task.max} words)</writing_task>\n<writing words="${words(writing.text)}">\n${writing.text.slice(0, 6000)}\n</writing>`);
@@ -50,7 +49,7 @@ async function rate(writing, speaking) {
     parts.push('<speaking>\n' + speaking.map((a, i) => `<answer n="${i + 1}" question="${a.q.replace(/"/g, "'")}" mode="${a.typed ? 'typed (no microphone)' : 'spoken'}" seconds="${Math.round(a.secs)}" speech_seconds="${Math.round(a.speechSecs)}" pauses_over_1s="${a.pauses}" pauses_over_3s="${a.longPauses}" recognition_confidence="${a.conf == null ? 'unknown' : a.conf.toFixed(2)}">\n${a.text.slice(0, 2500)}\n</answer>`).join('\n') + '\n</speaking>');
   }
   const shape = `{${writing ? `"writing":{"level":3.5,"task":3,"organisation":3,"range":3.5,"accuracy":3,"evidence":"enough|limited","feedback":"2 sentences for the student, kind and specific","next":"one concrete next step"},` : ''}${speaking && speaking.length ? `"speaking":{"level":3.5,"range":3.5,"accuracy":3,"fluency":3,"coherence":3,"interaction":3,"evidence":"enough|limited","feedback":"2 sentences for the student","next":"one concrete next step"}` : ''}}`;
-  const msg = await ai.messages.create({
+  const msg = await aiCreate({
     model: MODEL, max_tokens: 900, system: RULES,
     messages: [{ role: 'user', content: `${parts.join('\n\n')}\n\nRate each skill on the 0–6 scale (sub-scores on the same scale). Reply with JSON only, exactly this shape:\n${shape}` }]
   });
