@@ -138,7 +138,7 @@ export default async (req) => {
   // the director presses Confirm / Not right under a receipt
   if (up?.callback_query) {
     const q = up.callback_query, mm = String(q.data || '').match(/^rc:(ok|no):([a-z0-9]+)$/);
-    if (/^gl:/.test(String(q.data || ''))) {   // a class group linked to its class (lib/announce.mjs)
+    if (/^glc?:/.test(String(q.data || ''))) {   // the private class chooser for a group chat (lib/announce.mjs)
       try { await (await import('../lib/announce.mjs')).onGroupLink(q); } catch (e) { console.error('group link', e.message); await tg('answerCallbackQuery', { callback_query_id: q.id, text: 'Something went wrong. Try again.' }).catch(() => {}); }
       return new Response('ok');
     }

@@ -10,7 +10,7 @@
 // (students privately, class groups by name) with ✅ Send / ❌ Cancel. The text goes out unchanged, once per chat:
 // receipts are kept per text ('bot/ann/<hash>'), so sending the same text again only reaches chats that missed it.
 // The same send is available to Claude through /api/ifadmin/announce (sync key).
-import { S, tg, tgSend, getLinks, getProfile, doc, inClass } from './bot-core.mjs';
+import { S, tg, tgSend, getLinks, getProfile, doc, inClass, isIndividualClass } from './bot-core.mjs';
 import { getStore } from '@netlify/blobs';
 
 const A = () => getStore({ name: 'ifadmin', consistency: 'strong' });
@@ -41,7 +41,29 @@ export async function onMyChatMember(u) {
   await saveGroups(G);
 }
 
-const classButtons = cls => [...cls.map(c => [{ text: c.label, callback_data: 'gl:' + c.id }]), [{ text: '🚫 Not a student group', callback_data: 'gl:-' }]];
+/* A class may be offered for a group chat only if it is a real, open GROUP class: never an individual, private or
+   pair lesson (their names are student names), and with at least 3 active students. The list is only ever shown in
+   the director's or manager's PRIVATE chat with the bot, never inside a group (director, 22 Dec 2026). */
+const MIN_GROUP = 3;
+const notGroupLabel = l => /individual|индивид|\bpair\b|\bcouple\b|пара|private|solo|1[-\s]?to[-\s]?1|one[-\s]?to[-\s]?one/i.test(l || '');
+export async function groupClasses() {
+  const [classes, students, St] = await Promise.all([doc('classes'), doc('students'), A().get('c/students', { type: 'json' }).then(x => x || {})]);
+  const activeIds = new Set(Object.entries(St).filter(([, s]) => s && s.st === 'active').map(([id]) => id));
+  return classes.filter(c => openClass(c) && !isIndividualClass(c) && !notGroupLabel(c.label)
+    && !(Array.isArray(c.studentIds) && c.studentIds.length && c.studentIds.length < MIN_GROUP)
+    && students.filter(s => inClass(c, s) && activeIds.has(s.id)).length >= MIN_GROUP)
+    .sort((a, b) => String(a.label).localeCompare(String(b.label)));
+}
+export const isGroupClassIn = (list, id) => list.some(c => c.id === id);
+
+const TOK = t => `bot/gl/${t}`;
+const newTok = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+const GROUP_REPLY = {
+  sent: '🔒 I have sent the class options to you in a private chat with the bot. Choose the class there.',
+  noDm: '🔒 I could not message you privately. Open a private chat with the bot, press Start, then send /linkclass here again.',
+  deny: 'Only the director or the manager can link this group.',
+  unlinked: 'This group is no longer linked to a class. It will not get school announcements.'
+};
 
 /** Any message the bot sees in a group (commands, service messages). Returns true when handled. */
 export async function onGroupMessage(m) {
@@ -57,25 +79,48 @@ export async function onGroupMessage(m) {
   const text = String(m.text || '').trim();
   if (!/^\/(linkclass|unlinkclass)(@\w+)?\b/i.test(text)) return true;
   const p = await profileOfUser(m.from?.id);
-  if (!isAdmin(p)) { await tgSend(c.id, 'Only the director or the manager can link this group to a class (connect your own chat with the bot first).'); return true; }
-  if (/^\/unlinkclass/i.test(text)) { G[k].classId = null; G[k].linkedBy = p.name || ''; G[k].linkedAt = new Date().toISOString(); await saveGroups(G); await tgSend(c.id, 'This group is no longer linked to a class. It will not get school announcements.'); return true; }
-  const cls = (await doc('classes')).filter(openClass).sort((a, b) => String(a.label).localeCompare(String(b.label)));
-  const cur = G[k].classId && cls.find(x => x.id === G[k].classId);
-  await tgSend(c.id, `${cur ? `This group is linked to ${cur.label}. ` : ''}Which class is this group for? Announcements from the school will come here.`, { reply_markup: { inline_keyboard: classButtons(cls) } });
+  if (!isAdmin(p)) { await tgSend(c.id, GROUP_REPLY.deny); return true; }
+  if (/^\/unlinkclass/i.test(text)) { G[k].classId = null; G[k].linkedBy = p.name || ''; G[k].linkedAt = new Date().toISOString(); await saveGroups(G); await tgSend(c.id, GROUP_REPLY.unlinked); return true; }
+  // the choice happens privately: nothing about classes or students is posted in the group
+  const cls = await groupClasses(), t = newTok();
+  await S().setJSON(TOK(t), { chatId: c.id, title: c.title || '', by: m.from.id, ids: cls.map(x => x.id), exp: Date.now() + 30 * 60e3 });
+  const rows = cls.map((x, i) => [{ text: x.label, callback_data: `gl:${t}:${i}` }]);
+  rows.push([{ text: '🚫 Not a student group', callback_data: `gl:${t}:-` }], [{ text: '❌ Cancel', callback_data: `gl:${t}:x` }]);
+  try {
+    await tgSend(m.from.id, `Which class is the Telegram group «${c.title || 'this group'}» for? Only group classes are listed. School announcements will go to this group.`, { reply_markup: { inline_keyboard: rows } });
+    await tgSend(c.id, GROUP_REPLY.sent);
+  } catch { await S().delete(TOK(t)); await tgSend(c.id, GROUP_REPLY.noDm); }
   return true;
 }
 
-/** A button under /linkclass. */
+/** Buttons of the private class chooser: gl:<token>:<i|-|x> (choose), glc:<token>:<i|-> (confirm). Anything else is refused. */
 export async function onGroupLink(q) {
-  const c = q.message?.chat, cid = String(q.data || '').slice(3);
+  const ans = (text, alert) => tg('answerCallbackQuery', { callback_query_id: q.id, text, ...(alert ? { show_alert: true } : {}) });
+  const clear = () => tg('editMessageReplyMarkup', { chat_id: q.message?.chat?.id, message_id: q.message?.message_id, reply_markup: { inline_keyboard: [] } }).catch(() => {});
+  const mm = String(q.data || '').match(/^gl(c?):([a-z0-9]{6,20}):(\d{1,3}|-|x)$/);
+  if (!mm) { await clear(); await ans('This button has expired. Send /linkclass in the group again.', true); return; }   // e.g. the old in-group buttons
+  const [, confirm, t, pick] = mm, st = await S().get(TOK(t), { type: 'json' });
   const p = await profileOfUser(q.from?.id);
-  if (!isGroup(c) || !isAdmin(p)) { await tg('answerCallbackQuery', { callback_query_id: q.id, text: 'Only the director or the manager can do this.', show_alert: true }); return; }
-  const G = await loadGroups(), k = String(c.id), cls = cid === '-' ? null : (await doc('classes')).find(x => x.id === cid);
-  if (cid !== '-' && !cls) { await tg('answerCallbackQuery', { callback_query_id: q.id, text: 'Class not found.' }); return; }
-  G[k] = { ...(G[k] || {}), title: c.title || '', type: c.type, active: true, classId: cls ? cls.id : null, notStudents: !cls, linkedBy: p.name || '', linkedAt: new Date().toISOString() };
-  await saveGroups(G);
-  await tg('answerCallbackQuery', { callback_query_id: q.id, text: '✓' });
-  await tg('editMessageText', { chat_id: c.id, message_id: q.message.message_id, text: cls ? `✅ This group is linked to ${cls.label}. School announcements will come here.` : '✅ Marked as not a student group. It will not get school announcements.' }).catch(() => {});
+  if (!isAdmin(p) || !st || st.by !== q.from?.id || q.message?.chat?.type !== 'private') { await ans('Only the director or the manager who asked can choose, in their private chat with the bot.', true); return; }
+  if (st.exp < Date.now()) { await S().delete(TOK(t)); await clear(); await ans('This choice has expired. Send /linkclass in the group again.', true); return; }
+  if (pick === 'x') { await S().delete(TOK(t)); await clear(); await ans('Cancelled'); await tg('editMessageText', { chat_id: q.message.chat.id, message_id: q.message.message_id, text: 'Cancelled. The group was not changed.' }).catch(() => {}); return; }
+  const cls = await groupClasses(), cid = pick === '-' ? null : st.ids[+pick];
+  const c = cid && cls.find(x => x.id === cid);
+  if (pick !== '-' && !c) { await ans('That class can no longer be linked (closed or not a group class).', true); return; }
+  if (!confirm) {
+    await ans('Check and confirm');
+    await tg('editMessageText', { chat_id: q.message.chat.id, message_id: q.message.message_id,
+      text: c ? `Link the Telegram group «${st.title}» to the class ${c.label}?\nSchool announcements will go to this group.` : `Mark the Telegram group «${st.title}» as not a student group?\nIt will not get school announcements.`,
+      reply_markup: { inline_keyboard: [[{ text: '✅ Confirm', callback_data: `glc:${t}:${pick}` }, { text: '❌ Cancel', callback_data: `gl:${t}:x` }]] } });
+    return;
+  }
+  const G = await loadGroups(), k = String(st.chatId);
+  if (!G[k] || G[k].active === false) { await S().delete(TOK(t)); await clear(); await ans('The bot is no longer in that group.', true); return; }
+  G[k] = { ...G[k], classId: c ? c.id : null, notStudents: !c, linkedBy: p.name || '', linkedAt: new Date().toISOString() };
+  await saveGroups(G); await S().delete(TOK(t));
+  await ans('✓');
+  await tg('editMessageText', { chat_id: q.message.chat.id, message_id: q.message.message_id, text: c ? `✅ «${st.title}» is linked to ${c.label}.` : `✅ «${st.title}» is marked as not a student group.` }).catch(() => {});
+  await tgSend(st.chatId, c ? '✅ This group is now linked to its class. School announcements will come here.' : '✅ This group will not get school announcements.').catch(() => {});
 }
 
 /* ---------------- who gets an announcement ---------------- */
@@ -90,12 +135,13 @@ export async function audience() {
     students.push({ chatId: l.chatId, name: s.n || p.name || sid, sid });
   }));
   const S1 = students.filter(r => !seen.has(String(r.chatId)) && seen.add(String(r.chatId)));
-  const byId = Object.fromEntries(classes.map(c => [c.id, c])), groups = [], skipped = [];
+  const gc = await groupClasses(), byId = Object.fromEntries(classes.map(c => [c.id, c])), groups = [], skipped = [];
   for (const [k, g] of Object.entries(G)) {
     const c = g.classId && byId[g.classId];
     if (!g.active) skipped.push({ title: g.title, why: 'the bot is no longer in it' });
     else if (!g.classId) skipped.push({ title: g.title, why: g.notStudents ? 'marked not a student group' : 'not linked to a class yet (/linkclass)' });
     else if (!openClass(c)) skipped.push({ title: g.title, why: 'its class is closed' });
+    else if (!isGroupClassIn(gc, c.id)) skipped.push({ title: g.title, why: 'linked to a class that is not a group class' });
     else if (!seen.has(k)) { seen.add(k); groups.push({ chatId: Number(k), title: g.title, cls: c.label }); }
   }
   return { students: S1.sort((a, b) => a.name.localeCompare(b.name)), groups: groups.sort((a, b) => a.cls.localeCompare(b.cls)), skipped };
