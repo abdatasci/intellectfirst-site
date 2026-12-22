@@ -1,0 +1,1 @@
+export async function getLinks(){return {}} export async function tgSend(){} export function tgToken(){return ''} export async function addNote(id,n){ (globalThis.__NOTES=globalThis.__NOTES||[]).push(n) }
