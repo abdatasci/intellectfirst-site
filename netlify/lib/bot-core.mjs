@@ -1,7 +1,7 @@
 // IF Academy assistant: shared engine for the website chat, the Telegram bot and the reminder job.
 // Data lives in Netlify Blobs (same stores as school-api): "school" (students, classes, teachers, books, bot/*),
 // "ielts" (u/{uid}/profile, directory).
-import Anthropic from '@anthropic-ai/sdk';
+import { aiCreate } from './ai.mjs';
 import { hwText, loadHomework, forClasses } from './homework.mjs';
 import KB from './public-kb.json';
 import { PRICE_KB } from './prices.mjs';
@@ -286,8 +286,7 @@ export async function reply(ctx, history) {
     .map(m => ({ role: m.role, content: String(m.content).slice(0, 2000) }));
   while (msgs.length && msgs[0].role !== 'user') msgs.shift();
   if (!msgs.length) return '';
-  const ai = new Anthropic();
-  const res = await ai.messages.create({
+  const res = await aiCreate({
     model: MODEL, max_tokens: 700,
     system: `${SYSTEM}\n\n<school_information>\n${KB.text}\n\n${PRICE_KB}\n</school_information>\n\n<student_context>\n${ctx.text}\n</student_context>`,
     messages: msgs
@@ -329,7 +328,7 @@ export async function publicReply(history) {
   const msgs = history.filter(m => m && m.content).slice(-10).map(m => ({ role: m.role === 'assistant' ? 'assistant' : 'user', content: String(m.content).slice(0, 2000) }));
   while (msgs.length && msgs[0].role !== 'user') msgs.shift();
   if (!msgs.length) return '';
-  const r = await new Anthropic().messages.create({ model: MODEL, max_tokens: 500, messages: msgs,
+  const r = await aiCreate({ model: MODEL, max_tokens: 500, messages: msgs,
     system: `You are "IF Assistant", the Telegram assistant of ${SCHOOL.name}, ${SCHOOL.address}. You talk with people interested in the school (parents, students, adults).
 Answer ONLY from <school_information>. Reply in the user's language (English, Russian or Kazakh), short (under 110 words), chat formatting (short lines, simple dashes, no tables, no markdown headings).
 Prices: give the "from" prices listed for each course group, and the exact individual lesson package prices (local teacher, 60 minutes: single 10 000 ₸, 8 lessons 60 000 ₸, 12 lessons 80 000 ₸, 16 lessons 100 000 ₸; a single 60-minute lesson with a native speaker 14 000 ₸); /prices shows the full list; for any other exact price or to book, send them to ${SCHOOL.telegram} or WhatsApp ${SCHOOL.whatsapp}. Recommend the free online placement test: ${SCHOOL.site}/a/placement-test/

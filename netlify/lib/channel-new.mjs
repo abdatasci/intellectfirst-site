@@ -2,7 +2,7 @@
 // Each day's article is written fresh by the AI on that day's theme (7 themes, one per weekday, so each week is varied),
 // checked against every title already posted so nothing is repeated, and kept in "channel/day/<date>" so a second run
 // the same day posts the same one. If the AI is unavailable that day, nothing is posted rather than a repeat.
-import Anthropic from '@anthropic-ai/sdk';
+import { aiCreate } from './ai.mjs';
 import { S, MODEL } from './bot-core.mjs';
 import { SHORTS } from './channel-articles.mjs';
 
@@ -43,7 +43,7 @@ ${SHORTS.map(x => x.t).concat(used.slice(-150)).map(t => '- ' + t).join('\n')}
 Reply with JSON only, in this shape:
 {"t": "title, max 8 words", "x": "the article text", "w": ["word or phrase from the text — simple meaning", "another word — simple meaning"], "q": "one short question for the readers"}`;
       const r = await Promise.race([
-        new Anthropic().messages.create({ model: process.env.CHANNEL_MODEL || MODEL, max_tokens: 900, messages: [{ role: 'user', content: prompt }] }),
+        aiCreate({ model: process.env.CHANNEL_MODEL || MODEL, max_tokens: 900, messages: [{ role: 'user', content: prompt }] }),
         new Promise((_, rej) => setTimeout(() => rej(new Error('ai timeout')), 13000)),
       ]);
       const txt = (r.content || []).map(c => c.text || '').join('');

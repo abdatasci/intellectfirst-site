@@ -9,7 +9,7 @@
 import { getUser } from '@netlify/identity';
 import { refreshSession } from '../lib/refresh.mjs';   // never deletes the sign-in cookies (parallel requests)
 import { tgAccount } from '../lib/tgauth.mjs';
-import Anthropic from '@anthropic-ai/sdk';
+import { aiCreate } from '../lib/ai.mjs';
 import { waReady, waSend, waState, waNumber } from '../lib/whatsapp.mjs';
 import KB from '../lib/public-kb.json';
 import {
@@ -62,8 +62,7 @@ async function publicRoute(req, path, context) {
     if (!msgs.length || msgs.at(-1).role !== 'user') return fail(400, 'message');
     if (!(await publicAllow(context?.ip))) return fail(429, 'quota');
     try {
-      const ai = new Anthropic();
-      const r = await ai.messages.create({ model: process.env.ASSISTANT_MODEL || 'claude-sonnet-5-5', max_tokens: 600, system: PUBLIC_SYSTEM, messages: msgs });
+      const r = await aiCreate({ model: process.env.ASSISTANT_MODEL || 'claude-sonnet-5-5', max_tokens: 600, system: PUBLIC_SYSTEM, messages: msgs });
       return json({ reply: r.content.map(c => c.text || '').join('').trim() });
     } catch (e) { console.error('public assistant failed', e?.status, e?.message); return fail(502, 'ai'); }
   }

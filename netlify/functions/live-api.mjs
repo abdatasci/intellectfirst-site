@@ -207,15 +207,14 @@ function cleanQ(q) {
   return { p, o, a: o.indexOf(right), x, k: 'ai' };
 }
 async function generate(b) {
-  const { default: Anthropic } = await import('@anthropic-ai/sdk');
-  const ai = new Anthropic();
+  const { aiCreate } = await import('../lib/ai.mjs');
   const level = LEVELS.includes(b.level) ? b.level : 'B1';
   const focus = FOCUS[b.focus] ? b.focus : 'mix';
   const topic = str(b.topic, 120) || 'general everyday topics';
   const words = (Array.isArray(b.words) ? b.words : []).slice(0, 60).map(w => str(w, 40)).filter(Boolean);
   const count = Math.min(30, Math.max(5, +b.count || 10));
   const nb = Math.ceil(count / 8), batches = Array.from({ length: nb }, (_, i) => Math.floor(count / nb) + (i < count % nb ? 1 : 0)); // small parallel batches: fast enough for the function time limit
-  const ask = (n, part) => ai.messages.create({
+  const ask = (n, part) => aiCreate({
     model: process.env.LIVE_MODEL || 'claude-haiku-5-5', max_tokens: 220 * n + 300, system: SYS,
     messages: [{ role: 'user', content:
 `Write ${n} questions.

@@ -8,7 +8,7 @@
 // Storage (Blobs "school"): ctask/<id> the task · ctask/<id>/a/<sid>/<i> one answer · ctask/poll/<pollId> → task,
 // student and question · ctask/open/<chatId> the written/speaking task a student is answering · bot/ctflow/<chatId> the
 // teacher's choices while setting it up. Answers are separate records so a whole class can answer at the same moment.
-import Anthropic from '@anthropic-ai/sdk';
+import { aiCreate } from './ai.mjs';
 import { getStore } from '@netlify/blobs';
 import { doc, getLinks, tg, tgSend, tgSecret, uidsByStudent, inClass, local, MODEL, hidePrivate, classPicker, isPrivateClass, getProfile } from './bot-core.mjs';
 
@@ -69,8 +69,7 @@ function parseChoices(text, quiz) {
 }
 
 async function aiQuiz(topic) {
-  const ai = new Anthropic();
-  const res = await ai.messages.create({
+  const res = await aiCreate({
     model: MODEL, max_tokens: 900,
     system: 'You write short multiple-choice English quizzes for a language school. Reply with JSON only.',
     messages: [{ role: 'user', content: `Write 3 multiple-choice questions to check this in class: ${topic}\nRules: natural, correct British English; exactly one right answer; 3 or 4 options each; question at most 200 characters; each option at most 80 characters; a one-sentence explanation (at most 150 characters). JSON: {"questions":[{"q":"…","o":["…","…","…"],"a":0,"why":"…"}]} where "a" is the index of the right option.` }]

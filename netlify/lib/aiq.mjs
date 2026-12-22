@@ -1,5 +1,5 @@
 // Shared AI helpers for IF Live and the AI Test Centre: one JSON-only model call, and question clean-up.
-import Anthropic from '@anthropic-ai/sdk';
+import { aiCreate } from './ai.mjs';
 import { randomInt } from 'node:crypto';
 
 export const MODEL_FAST = process.env.LIVE_MODEL || 'claude-haiku-5-5';
@@ -8,8 +8,7 @@ export const MODEL_MARK2 = process.env.TESTS_MARK_MODEL2 || 'claude-sonnet-5-5';
 export const str = (v, n = 80) => (v == null ? '' : String(v)).replace(/\s+/g, ' ').trim().slice(0, n);
 
 export async function aiJSON({ system, prompt, maxTokens = 1500, model = MODEL_FAST, temperature = 0.8 }) {
-  const ai = new Anthropic();
-  const m = await ai.messages.create({ model, max_tokens: maxTokens, system, messages: [{ role: 'user', content: prompt }] });
+  const m = await aiCreate({ model, max_tokens: maxTokens, system, messages: [{ role: 'user', content: prompt }] });
   const t = m.content.map(c => c.text || '').join('');
   const s = t.indexOf('{'), e = t.lastIndexOf('}');
   if (s < 0 || e < s) { const er = new Error('no json'); er.raw = t.slice(0, 400); er.stop = m.stop_reason; throw er; }   // raw text kept for the caller's fallback and the log
