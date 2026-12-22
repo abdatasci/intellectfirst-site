@@ -1,0 +1,899 @@
+{
+ "note": "IF Academy original short readings for 'Use the words' on each IELTS vocabulary topic (22 Dec 2026). Each uses the topic's key words; questions are True / False / Not given.",
+ "topics": {
+  "education": {
+   "title": "Is school preparing students for real life?",
+   "text": [
+    "In many countries the school curriculum is still built around exams. Students memorise facts, sit standardised tests and are judged mainly by their academic achievement. Critics argue that this kind of rote learning rewards a good memory more than critical thinking.",
+    "Some schools are trying a different approach. In Finland, for example, children start compulsory education at seven, homework is light and teachers have more freedom over the syllabus. Coursework and hands-on projects count alongside written assessment, and the aim is to produce well-rounded young people rather than only high scores.",
+    "Vocational education is also gaining respect. In Switzerland about two thirds of teenagers choose an apprenticeship instead of going straight into higher education. They spend part of the week in a company and graduate with a qualification that employers value.",
+    "Not everyone agrees that exams should lose their place. Supporters say tests give a clear, fair picture of what a student has grasped, especially in a large state school with big class sizes. The real challenge, perhaps, is to keep the discipline of exams while fostering intellectual curiosity."
+   ],
+   "q": [
+    [
+     "Critics believe rote learning develops critical thinking.",
+     "F"
+    ],
+    [
+     "In Finland, children begin compulsory schooling at the age of seven.",
+     "T"
+    ],
+    [
+     "Finnish students receive more homework than students in most other countries.",
+     "F"
+    ],
+    [
+     "About two thirds of Swiss teenagers choose an apprenticeship.",
+     "T"
+    ],
+    [
+     "Swiss apprentices earn the same salary as university graduates.",
+     "NG"
+    ],
+    [
+     "Supporters of exams say they show fairly what a student has understood.",
+     "T"
+    ]
+   ]
+  },
+  "technology": {
+   "title": "Living with smart machines",
+   "text": [
+    "Twenty years ago, few people carried a computer in their pocket. Today the smartphone is the device most of us check first in the morning and last at night. This breakthrough has transformed the way we shop, work and keep in touch.",
+    "Automation is spreading in the workplace too. Software now sorts parcels, answers simple customer questions and even helps doctors read X-rays. Supporters say this innovation frees people from boring tasks and makes services cheaper.",
+    "Others worry about our growing dependence on technology. Surveys suggest that many people feel anxious if their phone battery runs low, and teachers report that some students struggle to concentrate without a screen. Cyber security is another concern, as more personal data is stored online.",
+    "The challenge is not to reject new technology, but to use it wisely: to let machines handle routine work while people keep the skills, judgement and face-to-face contact that no app can replace."
+   ],
+   "q": [
+    [
+     "The writer says most people check their smartphone first thing in the morning.",
+     "T"
+    ],
+    [
+     "Software is already being used to help doctors read X-rays.",
+     "T"
+    ],
+    [
+     "Supporters of automation say it makes services more expensive.",
+     "F"
+    ],
+    [
+     "Most teachers want to ban phones from schools.",
+     "NG"
+    ],
+    [
+     "The writer thinks people should stop using new technology.",
+     "F"
+    ],
+    [
+     "The writer believes some human skills cannot be replaced by apps.",
+     "T"
+    ]
+   ]
+  },
+  "environment": {
+   "title": "Small changes, big effects?",
+   "text": [
+    "Climate change is often described as a problem for governments and big companies, but individuals also have a carbon footprint. Flying, eating a lot of meat and heating large homes all add greenhouse gases to the atmosphere.",
+    "Some solutions are simple. People can recycle, use public transport and reduce food waste, which causes around 8–10% of all greenhouse gas emissions worldwide. Others require investment: switching to renewable energy such as solar or wind power, or insulating old buildings.",
+    "Many cities are also protecting nature to help the climate. Wetlands and forests store carbon, reduce the risk of flooding and provide a habitat for wildlife. Conservation projects that restore these ecosystems can therefore help people and animals at the same time.",
+    "Critics say that individual actions are too small to matter while pollution from industry continues. Yet when millions of people change their habits, companies and politicians usually follow."
+   ],
+   "q": [
+    [
+     "According to the writer, individuals also produce greenhouse gases.",
+     "T"
+    ],
+    [
+     "Food waste causes about half of all greenhouse gas emissions.",
+     "F"
+    ],
+    [
+     "Switching to renewable energy needs no money at all.",
+     "F"
+    ],
+    [
+     "Wetlands can reduce the risk of flooding.",
+     "T"
+    ],
+    [
+     "Solar power is cheaper than wind power.",
+     "NG"
+    ],
+    [
+     "The writer thinks changes in people's habits can influence companies.",
+     "T"
+    ]
+   ]
+  },
+  "health": {
+   "title": "Why prevention is better than cure",
+   "text": [
+    "Doctors have become very good at treating illness. Surgery is safer than ever, and new medicines can cure diseases that killed millions a century ago. Yet many health systems are struggling, because more people now live for years with chronic conditions such as diabetes and heart disease.",
+    "Most experts agree that prevention is the answer. A balanced diet, regular exercise and enough sleep boost the immune system and lower the risk of many illnesses. Medical research shows that even a 20-minute walk a day can improve both physical and mental health.",
+    "Some governments try to encourage a healthy lifestyle through taxes on sugary drinks or free gym sessions for older people. Others focus on check-ups, so that symptoms are noticed early, when treatment is easier and cheaper.",
+    "Of course, prevention is not always enough. Accidents happen and some diseases are inherited. But a system that waits for people to become sick before helping them will always be more expensive than one that keeps them well."
+   ],
+   "q": [
+    [
+     "More people now live for many years with chronic conditions.",
+     "T"
+    ],
+    [
+     "The writer says surgery is more dangerous today than in the past.",
+     "F"
+    ],
+    [
+     "Research suggests a short daily walk can improve mental health.",
+     "T"
+    ],
+    [
+     "Taxes on sugary drinks have reduced obesity in every country.",
+     "NG"
+    ],
+    [
+     "Finding symptoms early can make treatment cheaper.",
+     "T"
+    ],
+    [
+     "The writer believes prevention can stop every disease.",
+     "F"
+    ]
+   ]
+  },
+  "work": {
+   "title": "The changing workplace",
+   "text": [
+    "For our grandparents, a career often meant one employer for life, a fixed salary and a pension at the end. Today many young people expect to change jobs several times, and some never have a permanent contract at all.",
+    "Remote working has changed the picture even further. Since 2020 millions of employees have worked from home for at least part of the week. Many say they are more productive without a long commute, while employers save money on office space.",
+    "However, not everyone benefits. Self-employed workers in the gig economy often have no paid holidays or sick pay, and young staff can miss out on learning from experienced colleagues when everyone is online.",
+    "Experts say the most valuable skills now are adaptability and the ability to keep learning. A good work-life balance matters too: people who feel trusted and are not overworked tend to stay longer with the same company."
+   ],
+   "q": [
+    [
+     "The writer says many young people expect to change jobs several times.",
+     "T"
+    ],
+    [
+     "Remote working began for the first time in 2020.",
+     "F"
+    ],
+    [
+     "Some employees feel more productive when they do not have to commute.",
+     "T"
+    ],
+    [
+     "Gig workers usually receive paid holidays.",
+     "F"
+    ],
+    [
+     "Most companies plan to close their offices completely.",
+     "NG"
+    ],
+    [
+     "Workers who feel trusted tend to stay longer with a company.",
+     "T"
+    ]
+   ]
+  },
+  "cities": {
+   "title": "Designing cities for people",
+   "text": [
+    "More than half of the world's population now lives in urban areas, and the figure is expected to reach two thirds by 2050. As cities grow, urban planning has become one of the most important jobs in local government.",
+    "For decades many cities were built around the car. Wide roads led from the city centre to the suburbs, and traffic congestion became part of daily life. Today planners are trying to reverse this. Copenhagen and Amsterdam have invested heavily in cycle lanes, and Paris has turned busy streets into pedestrian zones.",
+    "Housing is another challenge. In many capitals rent has risen much faster than wages, so key workers such as nurses and teachers move to the outskirts and face long commutes. Some cities now require new developments to include affordable homes.",
+    "Green space matters as well. Parks lower temperatures in summer, improve air quality and give people a place to meet. A good neighbourhood, planners say, is one where daily needs are within a 15-minute walk."
+   ],
+   "q": [
+    [
+     "More than half of the world's population lives in cities.",
+     "T"
+    ],
+    [
+     "Copenhagen has invested in cycle lanes.",
+     "T"
+    ],
+    [
+     "In many capitals, wages have risen faster than rent.",
+     "F"
+    ],
+    [
+     "Nurses and teachers in London earn more than in Paris.",
+     "NG"
+    ],
+    [
+     "Parks can help to lower summer temperatures.",
+     "T"
+    ],
+    [
+     "Planners say daily needs should be within a 30-minute drive.",
+     "F"
+    ]
+   ]
+  },
+  "media": {
+   "title": "Who do you trust for the news?",
+   "text": [
+    "Not long ago, most people got their news from a newspaper or the evening broadcast. Today, for many young people, social media is the main news outlet. A story can go viral in minutes and reach a bigger audience than any television channel.",
+    "This speed has advantages, but it also makes it easier to spread fake news. Headlines are often written to attract clicks rather than to inform, and sensationalism can make a small event seem like a crisis. Because algorithms show us posts similar to the ones we already like, many users end up in an echo chamber where they rarely meet different opinions.",
+    "Traditional journalism has problems too. Some newspapers are biased towards one political party, and tabloids have been criticised for invasion of privacy when photographers follow celebrities.",
+    "Media experts advise checking more than one reliable source, reading beyond the headline and asking who paid for a story. In-depth reporting costs money, so a subscription to a trustworthy news service may be a small price for better information."
+   ],
+   "q": [
+    [
+     "For many young people, social media is now the main source of news.",
+     "T"
+    ],
+    [
+     "Headlines are always written mainly to inform readers.",
+     "F"
+    ],
+    [
+     "Algorithms often show users posts similar to those they already like.",
+     "T"
+    ],
+    [
+     "Most tabloid photographers have been taken to court.",
+     "NG"
+    ],
+    [
+     "Experts advise reading only the headline to save time.",
+     "F"
+    ],
+    [
+     "The writer suggests paying for trustworthy news.",
+     "T"
+    ]
+   ]
+  },
+  "culture": {
+   "title": "Do the arts still matter?",
+   "text": [
+    "When budgets are tight, funding for the arts is often the first to be cut. Some people argue that museums, theatres and orchestras are a luxury, and that the money would be better spent on hospitals or schools.",
+    "Supporters of the arts disagree. They point out that culture brings visitors: a famous gallery or festival can attract hundreds of thousands of tourists, who spend money in local hotels and restaurants. The Edinburgh Festival, for example, is one of the largest arts events in the world.",
+    "The arts also help to preserve tradition and heritage. Folk music, local crafts and literature pass on stories and customs from one generation to the next. Without support, some of these art forms could disappear.",
+    "Finally, many teachers believe that music, drama and painting develop creativity, a skill employers increasingly value. A society that only measures what is useful today may lose the imagination it needs for tomorrow."
+   ],
+   "q": [
+    [
+     "Arts funding is often cut when budgets are tight.",
+     "T"
+    ],
+    [
+     "Some people think arts money should go to hospitals or schools.",
+     "T"
+    ],
+    [
+     "The Edinburgh Festival is the oldest festival in the world.",
+     "NG"
+    ],
+    [
+     "Tourists who visit festivals spend money in local businesses.",
+     "T"
+    ],
+    [
+     "The writer says folk music cannot disappear.",
+     "F"
+    ],
+    [
+     "Employers are less interested in creativity than before.",
+     "F"
+    ]
+   ]
+  },
+  "travel": {
+   "title": "Too many tourists?",
+   "text": [
+    "Travel has never been easier. Budget airlines and online booking mean that a weekend in another country can cost less than a train ticket at home. The tourism industry now accounts for around one in ten jobs worldwide.",
+    "But some of the most popular destinations are paying a price. In Venice, Barcelona and Dubrovnik, mass tourism has made the old streets so crowded that local people feel pushed out. Rents rise as flats become holiday accommodation, and small shops are replaced by souvenir stands. This problem is now known as overtourism.",
+    "Several cities are fighting back. Venice charges day visitors an entry fee during peak season, and Amsterdam has limited the number of cruise ships. Other places promote ecotourism, which aims to protect the landscape and bring revenue to the local economy.",
+    "Travellers can help too: by visiting outside the busiest months, staying in locally owned places and exploring towns off the beaten track. Travel broadens the mind, but only if it does not damage the places we visit."
+   ],
+   "q": [
+    [
+     "Tourism provides about one in ten jobs worldwide.",
+     "T"
+    ],
+    [
+     "Overtourism has caused rents to fall in some cities.",
+     "F"
+    ],
+    [
+     "Venice charges day visitors an entry fee in peak season.",
+     "T"
+    ],
+    [
+     "Amsterdam has banned all tourists from its centre.",
+     "F"
+    ],
+    [
+     "Ecotourism is more expensive than a package holiday.",
+     "NG"
+    ],
+    [
+     "The writer suggests travelling outside the busiest months.",
+     "T"
+    ]
+   ]
+  },
+  "crime": {
+   "title": "Does prison work?",
+   "text": [
+    "When people think about how to reduce the crime rate, the first answer is often harsher punishment. Long prison sentences, they argue, act as a deterrent and keep dangerous offenders off the streets.",
+    "However, many experts doubt this. In some countries more than half of prisoners reoffend within two years of release. Prison can cut people off from their families and jobs, and young offenders may learn more about crime inside than outside.",
+    "Norway takes a different approach. Its prisons focus on rehabilitation: inmates study, learn a trade and prepare for life after release. Norway's reoffending rate is among the lowest in the world, although critics say its system is too lenient and expensive.",
+    "Many countries now use community service for petty crime such as vandalism, and invest in police patrols and youth programmes to tackle the root causes of crime, like poverty and a lack of education. Prison remains necessary for violent crime, but on its own it rarely solves the problem."
+   ],
+   "q": [
+    [
+     "Some people believe long sentences act as a deterrent.",
+     "T"
+    ],
+    [
+     "In some countries, more than half of prisoners reoffend within two years.",
+     "T"
+    ],
+    [
+     "Norwegian prisons focus mainly on harsh punishment.",
+     "F"
+    ],
+    [
+     "Norway spends more on prisons than any other country.",
+     "NG"
+    ],
+    [
+     "Community service is used for some petty crimes.",
+     "T"
+    ],
+    [
+     "The writer thinks prison should never be used.",
+     "F"
+    ]
+   ]
+  },
+  "family": {
+   "title": "The changing family",
+   "text": [
+    "In the past, many people grew up in an extended family, with grandparents, aunts and cousins living nearby. Today the nuclear family is more common, and in many countries the number of single-parent families is rising.",
+    "Work has changed family life too. With both parents in full-time jobs, childcare is often provided by nurseries or grandparents. The old idea of one breadwinner and one stay-at-home parent is now the exception rather than the rule, and household chores are more often shared.",
+    "At the same time, life expectancy is increasing while the birth rate is falling. An ageing population means that more adults must care for elderly parents while still bringing up their own children. In some countries, retirement homes are expanding; in others, it is still expected that grandparents live with the family.",
+    "Despite these changes, surveys show that most people still see family as their most important support network. The shape of the family may change, but the bond between its members remains strong."
+   ],
+   "q": [
+    [
+     "The nuclear family is more common today than in the past.",
+     "T"
+    ],
+    [
+     "In most families today, only one parent works.",
+     "F"
+    ],
+    [
+     "Household chores are more often shared than before.",
+     "T"
+    ],
+    [
+     "The birth rate is rising in many countries.",
+     "F"
+    ],
+    [
+     "Retirement homes are cheaper than caring for parents at home.",
+     "NG"
+    ],
+    [
+     "Most people still see family as an important support network.",
+     "T"
+    ]
+   ]
+  },
+  "economy": {
+   "title": "Why do we buy so much?",
+   "text": [
+    "Shopping has never been easier. With online stores, next-day delivery and 'buy now, pay later' offers, consumers can afford things instantly that once took months of saving. Global trade means that a T-shirt may be made in one country, sold in another and worn only a few times.",
+    "Advertising plays a large part. Discounts and 'limited offers' create a feeling that we must buy now, and many people end up with debt they did not plan for. Studies suggest that, beyond a certain level of income, buying more does not make people happier.",
+    "Some young people are turning against consumerism. They buy second-hand clothes, repair old phones and set a monthly budget. Others invest small amounts regularly instead of spending on the latest gadgets.",
+    "Economists point out that spending keeps businesses and jobs alive. The question is not whether to spend, but how: choosing quality over quantity can be good for both our finances and the planet."
+   ],
+   "q": [
+    [
+     "'Buy now, pay later' offers let people buy things immediately.",
+     "T"
+    ],
+    [
+     "Advertising has little influence on what people buy.",
+     "F"
+    ],
+    [
+     "Above a certain income, buying more may not increase happiness.",
+     "T"
+    ],
+    [
+     "Most young people now buy only second-hand clothes.",
+     "NG"
+    ],
+    [
+     "Economists say spending helps keep jobs alive.",
+     "T"
+    ],
+    [
+     "The writer says people should stop spending money altogether.",
+     "F"
+    ]
+   ]
+  },
+  "science": {
+   "title": "How science really works",
+   "text": [
+    "Many people imagine a scientist as a lonely genius who suddenly makes a great discovery. In reality, most science is slow, careful teamwork. It starts with a question and a hypothesis, which is tested in an experiment, often in a laboratory.",
+    "Scientists measure and record their data, then analyse it to see whether the evidence supports the theory. Their findings are checked by other experts before they are published in an academic journal. A result only becomes reliable when other teams can repeat the experiment and get the same answer.",
+    "This process can be frustrating. Some experiments fail, and it may take years to prove an idea. But failure is useful too: it shows which explanations are wrong and points the way to better ones.",
+    "Space science is a good example. Before a satellite is launched, thousands of tests are carried out on Earth. When a probe finally lands on another planet, it is the result of decades of patient work by people whose names most of us will never know."
+   ],
+   "q": [
+    [
+     "The writer says most science is done by lonely geniuses.",
+     "F"
+    ],
+    [
+     "A hypothesis is tested in an experiment.",
+     "T"
+    ],
+    [
+     "Findings are checked by other experts before publication.",
+     "T"
+    ],
+    [
+     "A result is reliable as soon as one team gets it.",
+     "F"
+    ],
+    [
+     "Most scientific experiments fail.",
+     "NG"
+    ],
+    [
+     "Satellites are tested many times before launch.",
+     "T"
+    ]
+   ]
+  },
+  "global": {
+   "title": "One world, many languages",
+   "text": [
+    "Globalisation has brought the world closer together. People can buy products from other continents, watch the same films and communicate instantly with friends abroad. English has become the main global language of business, science and the internet.",
+    "For many people, being bilingual or even multilingual is now an advantage when looking for work. Millions of students learn English as a second language, and in many countries children start lessons at primary school.",
+    "Yet globalisation also has costs. Linguists estimate that around 40% of the world's 7,000 languages are endangered, and one disappears roughly every few weeks. When the last native speakers of a language die, songs, stories and knowledge about the local environment can be lost with them.",
+    "Some communities are fighting back. In Wales and New Zealand, schools teach in Welsh and Māori, and the number of fluent young speakers is growing. Global culture and local identity, it seems, do not have to be enemies."
+   ],
+   "q": [
+    [
+     "English is the main global language of business and science.",
+     "T"
+    ],
+    [
+     "Being bilingual is a disadvantage when looking for work.",
+     "F"
+    ],
+    [
+     "About 40% of the world's languages are endangered.",
+     "T"
+    ],
+    [
+     "Welsh is harder to learn than Māori.",
+     "NG"
+    ],
+    [
+     "The number of young Māori and Welsh speakers is falling.",
+     "F"
+    ],
+    [
+     "The writer believes global and local culture can exist together.",
+     "T"
+    ]
+   ]
+  },
+  "sport": {
+   "title": "More than a game",
+   "text": [
+    "Sport is a huge global industry. Top professional athletes earn millions, and events such as the Olympic Games or the football World Cup are watched by billions of spectators. Countries compete to host them, hoping to boost tourism and national pride.",
+    "Critics say these events are often too expensive. New stadiums are built at great cost and sometimes stand empty afterwards. Some host cities have been left with debts that took decades to pay off.",
+    "At the local level, however, sport brings clear benefits. Regular exercise improves health, and team sports teach young people discipline, cooperation and how to deal with defeat as well as victory. This is why many experts want PE to remain compulsory at school.",
+    "Technology is also changing sport. Video referees, fitness trackers and data analysis help coaches train athletes more effectively, although some fans feel that too much technology takes the excitement out of the game."
+   ],
+   "q": [
+    [
+     "Big sports events are watched by billions of people.",
+     "T"
+    ],
+    [
+     "All new stadiums are used regularly after big events.",
+     "F"
+    ],
+    [
+     "Some host cities took decades to pay off their debts.",
+     "T"
+    ],
+    [
+     "Team sports can teach young people how to deal with defeat.",
+     "T"
+    ],
+    [
+     "Most PE teachers want more hours of sport at school.",
+     "NG"
+    ],
+    [
+     "All fans welcome more technology in sport.",
+     "F"
+    ]
+   ]
+  },
+  "food": {
+   "title": "What should we eat?",
+   "text": [
+    "Diets around the world are changing fast. Processed food and fast food are cheap and convenient, but they are often high in salt, sugar and fat. As a result, obesity rates have risen in many countries, among both adults and children.",
+    "Nutrition experts recommend a balanced diet with plenty of vegetables, fruit and whole grains, and smaller portions of red meat. Protein can also come from beans, lentils and fish. Cooking at home, rather than relying on takeaways, makes it easier to control what we eat.",
+    "Food production is changing too. Modern agriculture produces more crops than ever, but it uses large amounts of water and land. Some farmers are turning to organic methods, while vertical farms grow vegetables indoors in cities, close to the people who eat them.",
+    "Food is also part of culture. Local cuisine and family recipes connect people to their roots, so healthy eating does not have to mean giving up traditional dishes, just enjoying them in sensible amounts."
+   ],
+   "q": [
+    [
+     "Processed food is often high in salt, sugar and fat.",
+     "T"
+    ],
+    [
+     "Obesity rates have fallen in many countries.",
+     "F"
+    ],
+    [
+     "Beans and lentils are a source of protein.",
+     "T"
+    ],
+    [
+     "Organic food is always more expensive than other food.",
+     "NG"
+    ],
+    [
+     "Vertical farms grow vegetables indoors.",
+     "T"
+    ],
+    [
+     "The writer says people must give up traditional dishes.",
+     "F"
+    ]
+   ]
+  },
+  "government": {
+   "title": "How far should the state go?",
+   "text": [
+    "Governments make decisions that affect every citizen: how much tax we pay, which public services we receive and what is legal or illegal. But how far should the state go in controlling our lives?",
+    "Some people want strong regulation. They argue that laws on smoking, seat belts and food labelling have saved millions of lives, and that only governments can fund large projects such as hospitals, railways and schools.",
+    "Others prefer a smaller state. They believe high taxes discourage people from working and starting businesses, and that individuals, not politicians, should decide how to live. They point to examples of wasted public money and corruption.",
+    "A newer idea is the 'nudge'. Instead of banning things, governments make the healthy or sensible choice the easiest one, for example by automatically enrolling workers in a pension scheme. Supporters call this cost-effective; critics worry about a lack of transparency when citizens are guided without noticing."
+   ],
+   "q": [
+    [
+     "Government decisions affect how much tax citizens pay.",
+     "T"
+    ],
+    [
+     "Supporters of regulation say laws on seat belts have saved lives.",
+     "T"
+    ],
+    [
+     "People who prefer a smaller state want higher taxes.",
+     "F"
+    ],
+    [
+     "Nudges work by banning unhealthy products.",
+     "F"
+    ],
+    [
+     "Most workers leave pension schemes after automatic enrolment.",
+     "NG"
+    ],
+    [
+     "Some critics worry that nudges are not transparent.",
+     "T"
+    ]
+   ]
+  },
+  "nature": {
+   "title": "Bringing wildlife back",
+   "text": [
+    "Across the world, many species are endangered. Habitats have been destroyed for farmland and cities, and hunting and pollution have pushed some animals close to extinction.",
+    "Zoos and breeding programmes can help. Some animals that had died out in the wild, such as the Arabian oryx, have been bred in captivity and successfully reintroduced into nature reserves. Critics, however, say that large animals suffer in small enclosures and that money would be better spent protecting wild habitats.",
+    "A newer idea is rewilding: letting nature take charge of large areas of land. In Yellowstone National Park in the USA, wolves were brought back in 1995. As predators, they reduced the number of deer, which allowed trees to grow again along the rivers and brought back birds and beavers.",
+    "Rewilding is not always popular. Farmers worry that predators will attack their livestock. But supporters argue that healthy ecosystems clean our water, protect the soil and are worth more to humans than we often realise."
+   ],
+   "q": [
+    [
+     "Habitat loss is one reason why species are endangered.",
+     "T"
+    ],
+    [
+     "The Arabian oryx was successfully reintroduced into the wild.",
+     "T"
+    ],
+    [
+     "Critics of zoos say large animals are happy in small enclosures.",
+     "F"
+    ],
+    [
+     "Wolves were brought back to Yellowstone in 1995.",
+     "T"
+    ],
+    [
+     "Wolves increased the number of deer in Yellowstone.",
+     "F"
+    ],
+    [
+     "Farmers have received compensation for animals attacked by wolves.",
+     "NG"
+    ]
+   ]
+  },
+  "data": {
+   "title": "Reading a report: car use in one city",
+   "text": [
+    "The chart shows how people travelled to work in a European city between 2000 and 2020. Overall, car use declined, while cycling and public transport became more popular.",
+    "In 2000, cars accounted for just over half of all journeys to work (52%). This figure fell gradually to 45% in 2010, and then dropped sharply to 30% by 2020, after the city introduced a charge for driving in the centre.",
+    "By contrast, cycling rose dramatically. Only 6% of workers cycled in 2000, but the proportion tripled to 18% by 2020. Public transport also increased, though more steadily, from 28% to 35% over the period.",
+    "Walking remained roughly stable at around 12–14%, while the share of people working from home peaked at 6% in 2020. The data suggests that the driving charge and new cycle lanes had a significant effect on how people chose to travel."
+   ],
+   "q": [
+    [
+     "Overall, car use declined over the period.",
+     "T"
+    ],
+    [
+     "In 2000, cars accounted for less than half of journeys to work.",
+     "F"
+    ],
+    [
+     "Car use fell most sharply between 2010 and 2020.",
+     "T"
+    ],
+    [
+     "The proportion of cyclists tripled between 2000 and 2020.",
+     "T"
+    ],
+    [
+     "Walking increased dramatically over the period.",
+     "F"
+    ],
+    [
+     "Most people who stopped driving started to cycle.",
+     "NG"
+    ]
+   ]
+  },
+  "linking": {
+   "title": "Should university be free?",
+   "text": [
+    "In some countries university is free, while in others students pay high tuition fees. There are strong arguments on both sides of this debate.",
+    "On the one hand, free university gives everyone the same chance. Talented students from poor families are not put off by debt, and society as a whole benefits from a more educated workforce. Moreover, graduates usually earn more and therefore pay more tax later in life.",
+    "On the other hand, free education is expensive for governments. The money has to come from taxpayers, including people who never went to university. Furthermore, when places are free, universities may become overcrowded, and the quality of teaching can fall as a result.",
+    "In my view, a balanced approach is best. Although fees should not stop anyone from studying, students who benefit from higher salaries could repay part of the cost once they earn above a certain level. In this way, access remains fair while the cost is shared."
+   ],
+   "q": [
+    [
+     "University is free in some countries.",
+     "T"
+    ],
+    [
+     "The writer says free university helps talented students from poor families.",
+     "T"
+    ],
+    [
+     "According to the writer, graduates usually pay less tax.",
+     "F"
+    ],
+    [
+     "Free places can lead to overcrowded universities.",
+     "T"
+    ],
+    [
+     "Most taxpayers support free university.",
+     "NG"
+    ],
+    [
+     "The writer thinks students should never repay any of the cost.",
+     "F"
+    ]
+   ]
+  }
+ },
+ "passages": {
+  "education": [
+   [
+    "r9p3",
+    "Learning as a Game"
+   ],
+   [
+    "r17p3",
+    "Is Handwriting Still Worth Teaching?"
+   ]
+  ],
+  "technology": [
+   [
+    "r20p3",
+    "Can Machines Be Creative?"
+   ],
+   [
+    "r17p1",
+    "The Rise and Fall of the Typewriter"
+   ]
+  ],
+  "environment": [
+   [
+    "r22p2",
+    "Rewilding: Letting Nature Take Charge"
+   ],
+   [
+    "r13p2",
+    "The Plastic Beneath the Waves"
+   ]
+  ],
+  "health": [
+   [
+    "r13p3",
+    "The Curious Power of the Placebo"
+   ],
+   [
+    "r15p2",
+    "What Sleep Does for Memory"
+   ]
+  ],
+  "work": [
+   [
+    "r6p2",
+    "The Four-Day Working Week"
+   ],
+   [
+    "r21p3",
+    "Working in the Gig Economy"
+   ]
+  ],
+  "cities": [
+   [
+    "r11p2",
+    "Cities That Overheat"
+   ],
+   [
+    "r5p2",
+    "Why Cities Are Planting Forests"
+   ]
+  ],
+  "media": [
+   [
+    "r15p3",
+    "Nudging Citizens: The Promise and Limits of Behavioural Policy"
+   ]
+  ],
+  "culture": [
+   [
+    "r16p3",
+    "Do Museums Still Matter?"
+   ],
+   [
+    "r22p1",
+    "The Ancient Olympic Games"
+   ]
+  ],
+  "travel": [
+   [
+    "r21p1",
+    "Ships of the Desert"
+   ],
+   [
+    "r3p1",
+    "The Lunchbox Carriers of Mumbai"
+   ]
+  ],
+  "crime": [
+   [
+    "r5p3",
+    "Can We Trust Our Memories?"
+   ],
+   [
+    "r11p3",
+    "Is Decision Fatigue Real?"
+   ]
+  ],
+  "family": [
+   [
+    "r14p3",
+    "Two Languages, One Brain?"
+   ]
+  ],
+  "economy": [
+   [
+    "r16p1",
+    "A Leaf That Changed the World: The Story of Tea"
+   ],
+   [
+    "r21p3",
+    "Working in the Gig Economy"
+   ]
+  ],
+  "science": [
+   [
+    "r14p3",
+    "Two Languages, One Brain?"
+   ],
+   [
+    "r2p3",
+    "The Rise of Citizen Science"
+   ]
+  ],
+  "global": [
+   [
+    "r12p3",
+    "Saving Disappearing Languages"
+   ],
+   [
+    "r14p3",
+    "Two Languages, One Brain?"
+   ]
+  ],
+  "sport": [
+   [
+    "r22p1",
+    "The Ancient Olympic Games"
+   ],
+   [
+    "r10p1",
+    "The Journey of Chess"
+   ]
+  ],
+  "food": [
+   [
+    "r18p2",
+    "The Science of Fermentation"
+   ],
+   [
+    "r7p2",
+    "Farming Upwards"
+   ]
+  ],
+  "government": [
+   [
+    "r15p3",
+    "Nudging Citizens: The Promise and Limits of Behavioural Policy"
+   ],
+   [
+    "r12p3",
+    "Saving Disappearing Languages"
+   ]
+  ],
+  "nature": [
+   [
+    "r22p2",
+    "Rewilding: Letting Nature Take Charge"
+   ],
+   [
+    "r10p3",
+    "Do Zoos Still Have a Place?"
+   ]
+  ],
+  "data": [
+   [
+    "r11p1",
+    "The Aral Sea: Collapse and Partial Recovery"
+   ],
+   [
+    "r9p2",
+    "Disappearing Glaciers"
+   ]
+  ],
+  "linking": [
+   [
+    "r17p3",
+    "Is Handwriting Still Worth Teaching?"
+   ],
+   [
+    "r11p2",
+    "Cities That Overheat"
+   ]
+  ]
+ }
+}
