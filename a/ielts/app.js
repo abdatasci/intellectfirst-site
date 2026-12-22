@@ -775,6 +775,27 @@
   }
 
   /* ---------- teacher ---------- */
+  /* The director can have an essay marked again: three separate markings, the middle one counts; saved only when confirmed */
+  function wireRemark(uid, a) {
+    var row = view.querySelector('.row'); if (!row) return;
+    row.insertAdjacentHTML('beforeend', '<button class="btn sm" id="rmk" type="button">Mark again</button>');
+    row.insertAdjacentHTML('afterend', '<div id="rmkbox"></div>');
+    var url = 'teacher/student/' + uid + '/' + a.id + '/remark', btn = $('#rmk'), box = $('#rmkbox');
+    btn.onclick = async function () {
+      btn.disabled = true; btn.innerHTML = '<span class="spin"></span> Marking 3 times…'; box.innerHTML = '';
+      try {
+        var d = await api(url, { method: 'POST', body: {} }), same = d.before === d.result.overall;
+        box.innerHTML = '<div class="panel" style="margin-top:14px"><h3>New marking: band ' + band(d.result.overall) + (d.before == null ? '' : same ? ' (the same as before)' : ' (before: ' + band(d.before) + ')') + '</h3><p class="hint">Three markings: ' + d.bands.map(band).join(' · ') + '. Not saved yet: the student still sees the old report.</p>' +
+          '<button class="btn sm" id="rmks" type="button">' + (same ? 'Save the new report' : 'Save and tell the student') + '</button></div>' + reportHtml(Object.assign({}, a, { result: d.result }), { teacher: true });
+        $('#rmks').onclick = async function () {
+          this.disabled = true;
+          try { var s = await api(url, { method: 'POST', body: { save: true } }); await vTeacher(uid, a.id); toast('Saved.' + (s.told ? ' The student was told: ' + s.told.join(' and ') + '.' : ' The band did not change, so no message was sent.')); }
+          catch (e) { this.disabled = false; toast('Not saved. Press "Mark again" and try once more.'); }
+        };
+      } catch (e) { toast('Marking failed. Please try again.'); }
+      btn.disabled = false; btn.textContent = 'Mark again';
+    };
+  }
   async function vTeacher(uid, aid) {
     setNav('teacher'); await loadBank();
     if (needAccount('#/teacher')) return;
@@ -784,6 +805,7 @@
       if (uid && aid) {
         var a = (await api('teacher/student/' + uid + '/' + aid)).attempt;
         view.innerHTML = '<div class="row" style="margin-top:18px"><a class="btn ghost sm" href="#/teacher/' + uid + '">← Back to student</a></div>' + (a.skill === 'speaking' ? speakingReportHtml(a, { teacher: true }) : (a.skill === 'reading' || a.skill === 'listening') && window.IFRL ? await IFRL.reportHtml(a, { teacher: true }) : reportHtml(a, { teacher: true }));
+        if ((a.skill || 'writing') === 'writing' && ME && ME.profile && ME.profile.role === 'admin') wireRemark(uid, a);
       } else if (uid) {
         var d = await api('teacher/student/' + uid);
         view.innerHTML = '<div class="row" style="margin-top:18px"><a class="btn ghost sm" href="#/teacher">← All students</a></div><section class="hero" style="padding:18px 0 6px"><div class="eyebrow">Student</div><h1>' + esc(d.profile.name) + '</h1><p class="lead">' + esc(d.profile.email) + ' · joined ' + when(d.profile.since) + '</p></section>' +

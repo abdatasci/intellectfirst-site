@@ -417,33 +417,42 @@ export default async (req) => {
     if (sm) {
       if (!maysee(sm[1])) return fail(403, 'not-your-student');
       // Mark a saved essay again (the director only, 22 Dec 2026): the middle one of three separate markings replaces the
-      // report, the old band is kept on the essay, and with notify the student is told when the band has changed.
+      // report, the old band is kept on the essay, and the student is told when the band has changed.
       if (sm[2] && sm[3] && method === 'POST') {
         if (profile.role !== 'admin') return fail(403, 'admin');
         const b = await req.json().catch(() => ({})), key = `u/${sm[1]}/a/${sm[2]}`;
         const a = await store().get(key, { type: 'json' }), task = a && TASKS.get(a.taskId);
         if (!a) return fail(404, 'missing');
         if ((a.skill || 'writing') !== 'writing' || !task || words(a.text) < 20) return fail(400, 'task');
+        const pk = `remark/${sm[1]}/${sm[2]}`, before = a.result?.overall ?? null;
+        if (!b.save) {   // step 1: mark it three times and show the director the outcome; nothing changes for the student
         const runs = (await Promise.allSettled([1, 2, 3].map(() => scoreWriting(task, a.text, 'final')))).filter(r => r.status === 'fulfilled').map(r => r.value);
         if (!runs.length) return fail(502, 'ai');
         const mean = r => Object.values(r.criteria).reduce((n, c) => n + c.band, 0);
         runs.sort((x, y) => mean(x) - mean(y));
-        const before = a.result?.overall ?? null, result = runs[Math.floor((runs.length - 1) / 2)], changed = before !== result.overall;
-        if (b.dry) return json({ before, bands: runs.map(r => r.overall), result });
+        const result = runs[Math.floor((runs.length - 1) / 2)];
+        await store().setJSON(pk, { result, at: Date.now() });
+        return json({ before, bands: runs.map(r => r.overall), result });
+        }
+        // step 2: the marking the director has just seen becomes the student's report
+        const pend = await store().get(pk, { type: 'json' });
+        if (!pend || Date.now() - pend.at > 36e5) return fail(409, 'again');
+        const result = pend.result, changed = before !== result.overall;
         a.earlier = [...(a.earlier || []), { band: before, until: new Date().toISOString() }].slice(-5);
         a.result = result; delete a.saved;
         await store().setJSON(key, a);
         const ik = `u/${sm[1]}/index`, idx = (await store().get(ik, { type: 'json' })) || [], row = idx.find(x => x.id === a.id);
         if (row) { row.band = result.overall; row.criteria = Object.fromEntries(Object.entries(result.criteria).map(([k, v]) => [k, v.band])); delete row.saved; await store().setJSON(ik, idx); }
         let told = null;
-        if (b.notify && changed) {
+        await store().delete(pk).catch(() => {});
+        if (changed) {
           const { addNote, getLinks, tgSend } = await import('../lib/bot-core.mjs');
           const text = `📝 Your IELTS Writing Task ${a.part} "${a.title}" was marked again.\n${before == null ? 'Your' : 'Band ' + before.toFixed(1) + ' → your new'} AI-estimated band: ${result.overall.toFixed(1)}\nOpen IELTS Centre → My Progress to read the new report.`;
           await addNote(sm[1], { kind: 'ielts', text }); told = ['website'];
           const ln = (await getLinks())[sm[1]];
           if (ln?.chatId) await tgSend(ln.chatId, text).then(() => told.push('telegram')).catch(e => console.error('remark notify', e.message));
         }
-        return json({ before, bands: runs.map(r => r.overall), changed, told, result });
+        return json({ before, changed, told, attempt: a });
       }
       if (sm[2] && method === 'DELETE') return json({ attempts: await removeAttempts(sm[1], [sm[2]]) });
       if (sm[2]) {
