@@ -459,6 +459,12 @@ moved = {spec['old'] for spec in C['slides'] if 'old' in spec}
 drop = set(C['replace']) | set(C.get('drop', []))
 keep_before = [ids[i - 1] for i in range(1, C['insert_after'] + 1) if i not in drop and i not in moved]
 keep_after = [ids[i - 1] for i in range(C['insert_after'] + 1, n_old + 1) if i not in drop and i not in moved]
+# "move": [[old slide, after old slide], …] puts one of the lesson's own slides somewhere in the part before the book,
+# e.g. a question wall into the warm-up (director, 22 Dec 2026)
+for src, after in C.get('move', []):
+    el = ids[src - 1]
+    keep_before = [e for e in keep_before if e is not el]; keep_after = [e for e in keep_after if e is not el]
+    keep_before.insert(keep_before.index(ids[after - 1]) + 1, el)
 new_ids = []
 num = len(keep_before)
 for spec in C['slides']:
