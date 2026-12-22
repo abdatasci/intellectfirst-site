@@ -1243,6 +1243,13 @@ export default async (req) => {
       delete CH.cancel[orig]; delete CH.moves[orig]; await saveChanges(CH);
       if (b.notify !== false) told = await tellLesson(c, lang => LCH[lang].back(c, origL));
     } else return fail(400, 'action');
+    // the lesson's own teacher (or the cover teacher), when someone else changed it
+    if (l.teacherId && l.teacherId !== profile.teacherId) {
+      const day = `${l.date.slice(8)}.${l.date.slice(5, 7)} ${l.start}`;
+      const tt = b.action === 'cancel' ? `❌ Lesson cancelled: ${l.label}, ${day}` : b.action === 'move' ? `↪ Lesson moved: ${l.label}, ${day} → ${b.date.slice(8)}.${b.date.slice(5, 7)} ${pad(b.start)}` : `✅ Lesson back on: ${l.label}, ${day}`;
+      const { tellTeacher } = await import('../lib/cover.mjs');
+      await tellTeacher(l, `${tt}${note ? '\nReason: ' + note : ''}\n(changed by ${by})`, new Set([uid])).catch(e => console.error('calendar → teacher', e.message));
+    }
     return json({ ok: true, told });
   }
   /* the director/manager: every lesson of a day, who checked in and when, registers taken; teachers' punctuality this month */

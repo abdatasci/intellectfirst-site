@@ -370,8 +370,11 @@ async function doCancel(chatId, uid, p, st, f, why, typed, tell) {
   const NEXT = { son: 'Make-up lesson: on the manager\'s to-do list.', slate: 'No make-up. It is not a missed lesson for you.', teacher: 'Make-up lesson: on the manager\'s to-do list.', other: '' };
   const msg = `${HEAD[why] || HEAD.other}\n${l.label} · ${day}${typed ? '\nReason: ' + typed : ''}\n\n${tell ? `Students told: ${told}.` : 'Students were not told.'}${reg}${NEXT[why] ? '\n' + NEXT[why] : ''}\nThe website and the admin pages show it now.`;
   if (date === today()) { const { tellSmm } = await import('./daydigest.mjs'); await tellSmm(`❌ Cancelled today: ${l.label} ${start} — ${note || 'no reason given'} (by ${p.name || 'a teacher'})`).catch(() => {}); }
-  const { tellAdmins } = await import('./cover.mjs');
-  await tellAdmins(`${HEAD[why] || HEAD.other} (by ${p.name || 'a teacher'})\n${l.label} · ${day}${note ? '\n' + note : ''}${!tell ? '\nStudents were not told.' : ''}`, null, uid);
+  const { tellAdmins, tellTeacher, managerUids } = await import('./cover.mjs');
+  const adminText = `${HEAD[why] || HEAD.other} (by ${p.name || 'a teacher'})\n${l.label} · ${day}${note ? '\n' + note : ''}${!tell ? '\nStudents were not told.' : ''}`;
+  await tellAdmins(adminText, null, uid);
+  // the lesson's own teacher (or the cover teacher), when someone else cancelled it
+  if (l.teacherId && l.teacherId !== p.teacherId) await tellTeacher(l, adminText, new Set([uid, ...await managerUids()])).catch(e => console.error('cancel → teacher', e.message));
   // teacher pay: a late cancellation pays half the lesson only if the teacher was at school waiting
   let payLine = '', rows = [[{ text: '↩ Undo', callback_data: 'lu' }]];
   if (why === 'slate') {
