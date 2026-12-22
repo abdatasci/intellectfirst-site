@@ -125,7 +125,7 @@ async function onlineTeachers() {
 }
 // what a student sees about their own application (never the receipt file itself)
 const appView = (a, s) => ({ id: a.id, status: a.status, plan: a.plan, planName: a.planName, amount: a.amount, cur: a.cur, teacherName: a.teacherName || '', pay: a.pay,
-  at: a.at, paidAt: a.paidAt || null, receipt: !!a.receipt, payInfo: a.status === 'paid' ? '' : (a.pay === 'ru' ? s.ru : s.kaspi), payLink: a.status === 'paid' || a.pay === 'ru' ? '' : s.kaspiLink });
+  at: a.at, paidAt: a.paidAt || null, receipt: !!a.receipt, payInfo: a.status === 'paid' || a.pay === 'agree' ? '' : (a.pay === 'ru' ? s.ru : s.kaspi), payLink: a.status === 'paid' || a.pay === 'ru' || a.pay === 'agree' ? '' : s.kaspiLink });
 const teachView = (t, slots) => ({ id: t.id, name: t.name, status: t.status, slot: t.slot || null, at: t.at,
   slots: t.status === 'invited' || t.status === 'booked' ? slots.filter(x => !x.taken && Date.parse(x.at) > Date.now() + 3600e3).map(x => x.at) : [] });
 
@@ -191,18 +191,21 @@ export default async (req) => {
   if (path === 'apply' && method === 'POST') {
     const s = await settings(), plan = s.plans.find(p => p.id === body.plan); if (!plan) return fail(400, 'plan');
     const cur = body.pay === 'ru' ? 'rub' : 'kzt';
+    // other countries (22 Dec 2026): an enquiry. IF Academy agrees the way to pay and the times; no Kaspi details, no receipt.
+    const agree = body.pay === 'agree';
     let teacher = null;
     if (plan.kind !== 'self' && body.teacher && body.teacher !== 'any') { teacher = (await onlineTeachers()).find(t => t.uid === body.teacher) || null; }
     const a = { id: newId('oa'), at: new Date().toISOString(), status: 'new', uid: user.id, name: str(body.name, 80) || profile?.name || '', email: profile?.email || user.email || '',
       contact: str(body.contact, 120), country: str(body.country, 40), level: str(body.level, 20), goal: str(body.goal, 200), times: str(body.times, 200), note: str(body.note, 500),
-      plan: plan.id, planName: plan.en, kind: plan.kind, sessions: plan.sessions || 0, lessons: plan.lessons || 0, amount: plan[cur], cur, pay: cur === 'rub' ? 'ru' : 'kaspi',
+      plan: plan.id, planName: plan.en, kind: plan.kind, sessions: plan.sessions || 0, lessons: plan.lessons || 0, amount: plan[cur], cur, pay: agree ? 'agree' : cur === 'rub' ? 'ru' : 'kaspi', tz: agree ? str(body.tz, 12) : '',
       teacher: teacher ? teacher.uid : '', teacherName: teacher ? teacher.name : '', lang: body.lang === 'ru' ? 'ru' : 'en' };
     const all = await listOf('apps'); all.push(a); await saveList('apps', all);
     if (profile) { profile.onlineApp = a.id; await U().setJSON(`u/${user.id}/profile`, profile); }
-    const money = a.cur === 'rub' ? `${a.amount.toLocaleString('ru-RU')} ₽ (transfer, Russia)` : `${a.amount.toLocaleString('ru-RU')} ₸ (Kaspi)`;
-    await tellAdmins([`🌐 New IF Online application: ${a.name || 'a student'}${a.country ? ' (' + a.country + ')' : ''}`, `Plan: ${plan.en} — ${money}`, a.level ? `Level: ${a.level}` : '',
+    const money = a.cur === 'rub' ? `${a.amount.toLocaleString('ru-RU')} ₽ (transfer, Russia)` : `${a.amount.toLocaleString('ru-RU')} ₸ (${agree ? 'way to pay to agree' : 'Kaspi'})`;
+    await tellAdmins([`🌐 New IF Online ${agree ? 'enquiry from abroad' : 'application'}: ${a.name || 'a student'}${a.country ? ' (' + a.country + ')' : ''}${a.tz ? ' · ' + a.tz : ''}`, `Plan: ${plan.en} — ${money}`, a.level ? `Level: ${a.level}` : '',
       a.teacherName ? `Teacher chosen: ${a.teacherName}` : (plan.kind !== 'self' ? 'Teacher: any' : ''), a.times ? `Good times: ${a.times}` : '', a.goal ? `Goal: ${a.goal}` : '',
-      `Waiting for the receipt. Confirm in one tap: ${SITE}/online/admin/#a-${a.id}`].filter(Boolean).join('\n'));
+      agree ? `Please write to them to agree how they pay and lesson times in their time zone. No receipt comes in; once paid, confirm in one tap: ${SITE}/online/admin/#a-${a.id}`
+        : `Waiting for the receipt. Confirm in one tap: ${SITE}/online/admin/#a-${a.id}`].filter(Boolean).join('\n'));
     return json({ ok: true, app: appView(a, s) });
   }
   if (path === 'mine' && method === 'GET') {
@@ -212,6 +215,7 @@ export default async (req) => {
   if (path === 'receipt' && method === 'POST') {   // a photo or PDF of the payment, as a data URL
     const all = await listOf('apps'), a = [...all].reverse().find(x => x.uid === user.id && x.status !== 'paid' && x.status !== 'declined');
     if (!a) return fail(404, 'missing');
+    if (a.pay === 'agree') return fail(409, 'agree');   // enquiries from abroad: the academy confirms payment, a receipt never opens access
     const m = String(body.file || '').match(/^data:(image\/(?:jpeg|png|webp|heic)|application\/pdf);base64,(.+)$/); if (!m) return fail(400, 'file');
     const buf = Buffer.from(m[2], 'base64'); if (buf.length > 6e6) return fail(413, 'big');
     await O().set('receipt/' + a.id, buf, { metadata: { type: m[1] } });
