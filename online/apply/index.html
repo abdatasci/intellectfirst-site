@@ -10,6 +10,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Source+Sans+3:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="/online/kit.css?v=1">
+<style>
+/* 22 Dec 2026: while the step form's bottom bar (.nav) is on screen, the site Back/Home pill sits just above it,
+   so it never covers the form's ← Back or Next buttons. This page only; the pill drops back once the form is sent. */
+body:has(> .nav) .ifnav{bottom:calc(86px + env(safe-area-inset-bottom,0px))!important}
+body:has(> .nav) .ifnav.hide{transform:none!important;opacity:1!important}   /* its slide-down-on-scroll would drop it onto the buttons */
+body:has(> .nav) main{padding-bottom:190px}
+</style>
 </head>
 <body>
 <main></main>
