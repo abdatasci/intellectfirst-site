@@ -135,6 +135,26 @@ body:has(> .nav) main{padding-bottom:190px}
       } }
   ];
   ST = K.stepper({ key: 'if.online.apply', state: S, steps: steps });
+  // 22 Dec 2026: keep the site Back/Home pill above the form's bottom bar. Inline styles, so neither older browsers without :has()
+  // nor the pill arriving later (it is added after load and re-added every 0.8 s) can put it back over ← Back or Next.
+  (function keepPillClear() {
+    function sync() {
+      var pill = document.querySelector('.ifnav'), bar = document.querySelector('body > .nav');
+      if (!pill) return;
+      if (bar) {
+        var lift = Math.ceil(bar.getBoundingClientRect().height) + 10;
+        if (pill.dataset.lift !== String(lift)) {
+          pill.style.setProperty('bottom', lift + 'px', 'important');
+          pill.style.setProperty('transform', 'none', 'important'); pill.style.setProperty('opacity', '1', 'important');
+          pill.dataset.lift = String(lift);
+        }
+      } else if (pill.dataset.lift) {
+        ['bottom', 'transform', 'opacity'].forEach(function (k) { pill.style.removeProperty(k); }); delete pill.dataset.lift;
+      }
+    }
+    new MutationObserver(sync).observe(document.body, { childList: true });
+    addEventListener('resize', sync); addEventListener('load', sync); setInterval(sync, 500); sync();
+  })();
 
   /* after applying: where it stands, where to pay, the receipt */
   async function status() {
