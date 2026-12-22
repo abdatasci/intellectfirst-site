@@ -702,6 +702,19 @@
       catch (e) { b.disabled = false; err(f, authMsg(e)); }
     };
   }
+  function wirePw() {
+    var f = $('#pwf'); if (!f) return;
+    f.onsubmit = async function (ev) {
+      ev.preventDefault();
+      var a = $('#np1').value, c = $('#np2').value, b = f.querySelector('button');
+      if (a.length < 8) return err(f, 'Choose a password with at least 8 characters.');
+      if (a !== c) return err(f, 'The two passwords are different.');
+      b.disabled = true;
+      try { await api('my-password', { method: 'POST', body: { password: a } }); $('#np1').value = $('#np2').value = ''; var e0 = $('.err', f); if (e0) e0.remove(); $('#pwbox').open = false; toast('New password saved'); }
+      catch (e) { err(f, e.status === 401 ? 'Your session is old. Close the window, open it again from the bot (or sign in again), then try once more.' : e.code === 'weak' ? 'Choose a password with at least 8 characters.' : 'The password was not saved. Please try again.'); }
+      b.disabled = false;
+    };
+  }
   function trialOn(p) { return !!(p && p.trialUntil && Date.parse(p.trialUntil) > Date.now()); }
   function daysLeft(iso) { return Math.max(1, Math.ceil((Date.parse(iso) - Date.now()) / 864e5)); }
   function kzt(n) { return Math.round(n).toLocaleString('ru-RU').replace(/ /g, ' ') + ' ₸'; }
@@ -831,12 +844,17 @@
       h += ieltsBox(ME.ielts, true);
       h += '<div class="box"><h3>Teaching materials</h3><p class="small" style="margin-bottom:12px">Lesson presentations for every book, with animations: present them full-screen in class.</p><a class="btn sm" href="#/classroom">Open IF Online Classroom</a></div>';
     }
-    h += '</section><details class="editp" id="editp"><summary><span>✏️ Edit profile</span><small>Name, phone, date of birth, city' + (staff() ? ', teaching focus, about me, public teacher page' : '') + '</small></summary>' + (staff() ? '<section class="section">' + proView(p, true) + '</section>' : '') + '<section class="section">' + detailsForm(p) + '<p class="small" style="margin-top:12px">Have a staff or administrator code? <a href="#/activate">Enter it here</a>.</p></section></details>';
+    h += '</section><details class="editp" id="editp"><summary><span>✏️ Edit profile</span><small>Name, phone, date of birth, city' + (staff() ? ', teaching focus, about me, public teacher page' : '') + '</small></summary>' + (staff() ? '<section class="section">' + proView(p, true) + '</section>' : '') + '<section class="section">' + detailsForm(p) + '<p class="small" style="margin-top:12px">Have a staff or administrator code? <a href="#/activate">Enter it here</a>.</p></section></details>' +
+      // any signed-in user (also those who joined through the Telegram bot) sets a new password; the old one is not asked (director, 22 Dec 2026)
+      '<details class="editp" id="pwbox"><summary><span>🔑 Change password</span><small>Choose a new password for signing in on the website</small></summary><section class="section"><form id="pwf" novalidate>' +
+      '<p class="small" style="margin:0 0 10px">You sign in as <b>' + esc(ME.user.email || '') + '</b>' + (/@students\.intellectfirst\.com$/i.test(ME.user.email || '') ? ' (or just your phone number)' : '') + '.</p>' +
+      '<label class="f">New password</label><input class="inp" id="np1" type="password" autocomplete="new-password"><p class="hint">At least 8 characters.</p>' +
+      '<label class="f">Repeat it</label><input class="inp" id="np2" type="password" autocomplete="new-password"><button class="btn" type="submit">Save new password</button></form></section></details>';
     // Student redesign (Dot + Claude, Dec 2026): only students and guests get the grouped layout; staff homes are unchanged.
     var learnerHome = r === 'student' || r === 'guest';
     view.innerHTML = learnerHome ? '<div class="hq-student-home">' + h + '</div>' : h;
     if (learnerHome) layoutLearnerHome();
-    $('#ph').onclick = photoDialog; if ($('#editbtn')) $('#editbtn').onclick = function () { var d = $('#editp'); d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'start' }); }; wireDetails(); tgBand(); wirePro(); wireGoal(); wireMode();
+    $('#ph').onclick = photoDialog; if ($('#editbtn')) $('#editbtn').onclick = function () { var d = $('#editp'); d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'start' }); }; wireDetails(); wirePw(); tgBand(); wirePro(); wireGoal(); wireMode();
     if (staff()) todayBox($('#todaybox'));
     if ($('#tuibox')) tuitionBox($('#tuibox'));
     if ($('#lsnbox')) lessonsBox($('#lsnbox'));
