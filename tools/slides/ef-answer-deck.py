@@ -233,6 +233,14 @@ def audio_spot(num, code, x, y, w, h):
         AUDIO.setdefault(num, []).append({'t': code, 'f': f, 'r': [round(x * 1.5), round(y * 1.5), round(w * 1.5), round(h * 1.5)]})
 
 
+def image_slide(spec):
+    """A full-slide designed picture (e.g. a Grammar Bank infographic, director 22 Dec 2026): {"image": "file.png"}
+    The file path is relative to the lesson JSON; the picture covers the whole 960 x 540 slide."""
+    s = clone(set())
+    s.shapes.add_picture(os.path.join(os.path.dirname(os.path.abspath(sys.argv[1])), spec['image']), 0, 0, pt(960), pt(540))
+    return s
+
+
 def page_slide(spec):
     s = clone(KEEP_PAGE)
     im = page_image(spec['p'])
@@ -457,7 +465,7 @@ for spec in C['slides']:
     num += 1
     if 'old' in spec:
         new_ids.append(ids[spec['old'] - 1]); continue
-    s = page_slide(spec) if 'page' in spec else task_slide(spec, num) if 'task' in spec else answer_slide(spec, num)
+    s = image_slide(spec) if 'image' in spec else page_slide(spec) if 'page' in spec else task_slide(spec, num) if 'task' in spec else answer_slide(spec, num)
     new_ids.append(lst[-1])
 for e in list(lst):
     lst.remove(e)
