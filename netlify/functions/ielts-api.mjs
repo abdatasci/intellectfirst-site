@@ -139,14 +139,15 @@ async function scoreWriting(task, text, mode) {
   const n = words(text);
   const shape = mode === 'live'
     ? `{"criteria":{${Object.keys(names).map(k => `"${k}":{"band":6.5}`).join(',')}},"tip":"one short, specific next step (max 25 words)"}`
-    : `{"criteria":{${Object.keys(names).map(k => `"${k}":{"band":6.5,"comment":"2-3 sentences quoting the text"}`).join(',')}},
+    : `{"check":["${part === 1 ? 'each claim the candidate makes about the data → right or wrong, with the figures' : 'each main idea → relevant and developed, or not'} (short notes, for you only)"],
+"criteria":{${Object.keys(names).map(k => `"${k}":{"band":6.5,"comment":"2-3 sentences quoting the text"}`).join(',')}},
 "summary":"2 sentences",
 "strengths":["...","..."],
 "improve":["specific action 1","specific action 2","specific action 3"],
 "corrections":[{"original":"exact phrase from text","better":"corrected version","why":"short reason"}]}`;
   const instr = mode === 'live'
     ? `The candidate is still writing (${n} words so far). Give an interim estimate of the bands the text would earn if submitted now, and one tip. Reply with JSON only, exactly this shape: ${shape}`
-    : `The candidate has submitted (${n} words). Give a full examiner report. Up to 6 corrections of real errors, quoting the original exactly. Criteria keys: ${Object.entries(names).map(([k, v]) => `${k} = ${v}`).join('; ')}. Reply with JSON only, exactly this shape: ${shape}`;
+    : `The candidate has submitted (${n} words). Give a full examiner report. Fill in "check" first and base the report on it. ${part === 1 ? 'The figures in the data are always right: if the list of key features disagrees with them, trust the figures. Never call a true statement wrong. ' : ''}The candidate reads the comments: give conclusions only, no working out, no second thoughts, nothing that contradicts another part of the report. Up to 6 corrections of real errors, quoting the original exactly; each "better" keeps the candidate's meaning. Criteria keys: ${Object.entries(names).map(([k, v]) => `${k} = ${v}`).join('; ')}. Reply with JSON only, exactly this shape: ${shape}`;
   const out = await askJSON({
     model: mode === 'live' ? MODEL_LIVE : MODEL_FINAL,
     max_tokens: mode === 'live' ? 1000 : 5000,
@@ -412,9 +413,38 @@ export default async (req) => {
       rows.sort((a, b) => String(b.lastActive || '').localeCompare(String(a.lastActive || '')));
       return json({ students: rows });
     }
-    const sm = path.match(/^teacher\/student\/([A-Za-z0-9-]+)(?:\/([a-z0-9]+))?$/);
+    const sm = path.match(/^teacher\/student\/([A-Za-z0-9-]+)(?:\/([a-z0-9]+)(\/remark)?)?$/);
     if (sm) {
       if (!maysee(sm[1])) return fail(403, 'not-your-student');
+      // Mark a saved essay again (the director only, 22 Dec 2026): the middle one of three separate markings replaces the
+      // report, the old band is kept on the essay, and with notify the student is told when the band has changed.
+      if (sm[2] && sm[3] && method === 'POST') {
+        if (profile.role !== 'admin') return fail(403, 'admin');
+        const b = await req.json().catch(() => ({})), key = `u/${sm[1]}/a/${sm[2]}`;
+        const a = await store().get(key, { type: 'json' }), task = a && TASKS.get(a.taskId);
+        if (!a) return fail(404, 'missing');
+        if ((a.skill || 'writing') !== 'writing' || !task || words(a.text) < 20) return fail(400, 'task');
+        const runs = (await Promise.allSettled([1, 2, 3].map(() => scoreWriting(task, a.text, 'final')))).filter(r => r.status === 'fulfilled').map(r => r.value);
+        if (!runs.length) return fail(502, 'ai');
+        const mean = r => Object.values(r.criteria).reduce((n, c) => n + c.band, 0);
+        runs.sort((x, y) => mean(x) - mean(y));
+        const before = a.result?.overall ?? null, result = runs[Math.floor((runs.length - 1) / 2)], changed = before !== result.overall;
+        if (b.dry) return json({ before, bands: runs.map(r => r.overall), result });
+        a.earlier = [...(a.earlier || []), { band: before, until: new Date().toISOString() }].slice(-5);
+        a.result = result; delete a.saved;
+        await store().setJSON(key, a);
+        const ik = `u/${sm[1]}/index`, idx = (await store().get(ik, { type: 'json' })) || [], row = idx.find(x => x.id === a.id);
+        if (row) { row.band = result.overall; row.criteria = Object.fromEntries(Object.entries(result.criteria).map(([k, v]) => [k, v.band])); delete row.saved; await store().setJSON(ik, idx); }
+        let told = null;
+        if (b.notify && changed) {
+          const { addNote, getLinks, tgSend } = await import('../lib/bot-core.mjs');
+          const text = `📝 Your IELTS Writing Task ${a.part} "${a.title}" was marked again.\n${before == null ? 'Your' : 'Band ' + before.toFixed(1) + ' → your new'} AI-estimated band: ${result.overall.toFixed(1)}\nOpen IELTS Centre → My Progress to read the new report.`;
+          await addNote(sm[1], { kind: 'ielts', text }); told = ['website'];
+          const ln = (await getLinks())[sm[1]];
+          if (ln?.chatId) await tgSend(ln.chatId, text).then(() => told.push('telegram')).catch(e => console.error('remark notify', e.message));
+        }
+        return json({ before, bands: runs.map(r => r.overall), changed, told, result });
+      }
       if (sm[2] && method === 'DELETE') return json({ attempts: await removeAttempts(sm[1], [sm[2]]) });
       if (sm[2]) {
         const a = await store().get(`u/${sm[1]}/a/${sm[2]}`, { type: 'json' });

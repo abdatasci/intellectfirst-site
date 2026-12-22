@@ -55,7 +55,7 @@
   function leaving() { onLeave.forEach(function (f) { try { f(); } catch (e) {} }); }
   window.addEventListener('pagehide', leaving);
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') leaving(); });
-  async function loadBank() { if (!BANK) BANK = await (await fetch('data/writing.json?v=20261211')).json(); return BANK; }
+  async function loadBank() { if (!BANK) BANK = await (await fetch('data/writing.json?v=20261222')).json(); return BANK; }
   async function loadMe() {
     try { USER = await ID.getUser(); } catch (e) { USER = null; }
     if (!USER) { ME = null; return null; }

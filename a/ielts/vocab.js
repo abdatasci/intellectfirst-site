@@ -21,7 +21,7 @@
   async function loadV() { if (!V) V = await (await fetch('data/vocab.json?v=20261218a')).json(); return V; }
   async function loadSW() {
     if (!SP) { try { SP = await (await fetch('data/speaking.json')).json(); } catch (e) { SP = { topics: [] }; } }
-    if (!WR) { try { WR = await (await fetch('data/writing.json')).json(); } catch (e) { WR = { task1: [], task2: [] }; } }
+    if (!WR) { try { WR = await (await fetch('data/writing.json?v=20261222')).json(); } catch (e) { WR = { task1: [], task2: [] }; } }
   }
   async function loadRD() { if (!RD) { try { RD = await (await fetch('data/vocab-reading.json?v=20261222a')).json(); } catch (e) { RD = { topics: {}, passages: {} }; } } return RD; }
   // the topic's words marked in a reading text (longest first, so phrases win over single words)
