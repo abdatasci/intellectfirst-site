@@ -238,6 +238,17 @@ export default async (req) => {
       await U.setJSON(`u/${sy[1]}/profile`, p);
       return json({ ok: true, study: p.study, goals: p.goals || '' });
     }
+    // full access until a date while the student stays at IF Academy (pause/leave still limits it): POST accounts/<uid>/fulluntil {until:'2027-04-30'} ({until:''} removes it)
+    const fu = path.match(/^accounts\/([A-Za-z0-9-]+)\/fulluntil$/);
+    if (fu && method === 'POST') {
+      const b = await req.json().catch(() => ({})), U = getStore({ name: 'ielts', consistency: 'strong' }), p = await U.get(`u/${fu[1]}/profile`, { type: 'json' });
+      if (!p) return fail(404, 'account');
+      const d = String(b.until || '');
+      if (d && !/^\d{4}-\d{2}-\d{2}$/.test(d)) return fail(400, 'until');
+      if (d) p.fullUntil = d + 'T23:59:59+05:00'; else delete p.fullUntil;
+      await U.setJSON(`u/${fu[1]}/profile`, p);
+      return json({ ok: true, role: p.role, studentId: p.studentId || null, fullUntil: p.fullUntil || null });
+    }
     const pa = path.match(/^accounts\/([A-Za-z0-9-]+)\/private$/);
     if (pa && method === 'POST') {
       const b = await req.json().catch(() => ({})), U = getStore({ name: 'ielts', consistency: 'strong' }), uid = pa[1];
@@ -363,6 +374,15 @@ export default async (req) => {
       const have = (await S().get('libraryFiles', { type: 'json' })) || {}; have[bk.id] = { size, at: new Date().toISOString() }; await S().setJSON('libraryFiles', have);
       return json({ ok: true, id: bk.id, size });
     }
+    // rebuilt lesson slides into the private media store with the sync key (director, 21 Dec 2026):
+    //   PUT lessonmedia/lessons/<deck>/<folder>/<file>.webp|.json (one file, at most 4 MB); only under lessons/
+    const lm = /^lessonmedia\/(lessons\/[a-z0-9-]{1,40}\/[a-z0-9-]{1,20}\/[A-Za-z0-9_.-]{1,60}\.(?:webp|png|jpg|json))$/.exec(path);
+    if (lm && method === 'PUT') {
+      if (lm[1].includes('..')) return fail(400, 'name');
+      const buf = await req.arrayBuffer(); if (!buf.byteLength || buf.byteLength > 4 * 1024 * 1024) return fail(413, 'size');
+      await getStore({ name: 'media', consistency: 'strong' }).set(lm[1], buf);
+      return json({ ok: true, key: lm[1], bytes: buf.byteLength });
+    }
     if (path === 'classdoc' && method === 'GET') return json((await S().get('classdoc/last', { type: 'json' })) || {});   // result of classdoc-background
     if (path === 'classmsg' && method === 'POST') {
       const b = await req.json().catch(() => ({}));
@@ -457,7 +477,7 @@ export default async (req) => {
       if (method === 'GET' && !ll[2]) return json(L);
       const k = ll[2] && decodeURIComponent(ll[2]);
       if (method === 'PATCH' && k) {
-        const b = await req.json().catch(() => ({})), m = k.match(/^([^|]+)\|(\d{4}-\d{2}-\d{2})\|(\d{2}):(\d{2})$/);
+        const b = await req.json().catch(() => ({})), m = k.match(/^([^|]+)\|(\d{4}-\d{2}-\d{2})\|(\d{2}):(\d{2})(?:\|m~\d{4}-\d{2}-\d{2}~\d{2}:\d{2})?$/);   // a moved lesson keeps |m~<old date>~<old time>
         // the director corrects a register (e.g. a student marked late by mistake): {marks:{sid:'on'|'late'|…}, lateBy:{sid:min}}
         if (m && b.marks && typeof b.marks === 'object' && !b.checkIn) {
           const e0 = L[k] || {};

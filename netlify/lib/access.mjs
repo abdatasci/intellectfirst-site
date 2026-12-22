@@ -35,6 +35,8 @@ export function tier(p) {
     if (p.limited && !paidActive(p)) return 'free';
     // free access given for a set time (e.g. 3 months for a private student, director 4 Dec 2026): after freeUntil, a free account unless paid
     if (p.freeUntil && Date.parse(p.freeUntil) < now && !paidActive(p)) return 'free';
+    // full access kept until a set date while the student stays at IF Academy (fullUntil, director 21 Dec 2026): the 90% rule is skipped
+    if (p.fullUntil && Date.parse(p.fullUntil) > now) return 'member';
     if (lostFree(p) && !paidActive(p)) return 'free';   // less than 90% active last month (from January 2027)
     return 'member';
   }

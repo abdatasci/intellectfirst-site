@@ -233,6 +233,14 @@ def audio_spot(num, code, x, y, w, h):
         AUDIO.setdefault(num, []).append({'t': code, 'f': f, 'r': [round(x * 1.5), round(y * 1.5), round(w * 1.5), round(h * 1.5)]})
 
 
+def image_slide(spec):
+    """A full-slide designed picture (e.g. a Grammar Bank infographic, director 22 Dec 2026): {"image": "file.png"}
+    The file path is relative to the lesson JSON; the picture covers the whole 960 x 540 slide."""
+    s = clone(set())
+    s.shapes.add_picture(os.path.join(os.path.dirname(os.path.abspath(sys.argv[1])), spec['image']), 0, 0, pt(960), pt(540))
+    return s
+
+
 def page_slide(spec):
     s = clone(KEEP_PAGE)
     im = page_image(spec['p'])
@@ -261,6 +269,55 @@ def page_slide(spec):
         rect(s, rx, ty, 4, hh + 10, fill=HEADS[i % len(HEADS)][1])
         box(s, rx + 10, ty + 4, 172, hh, t, size=11.5, color=INK, bold=False, anchor='m')
         ty += hh + 16
+    return s
+
+
+def task_slide(spec, num):
+    """The book's tasks typed out (director, 21 Dec 2026: page pictures only for reading texts and the pictures a task
+    is based on). {"task": eyebrow, "title", "ref": "p.17", "lead", "audio", "cards": [{"h", "intro", "lines": [..], "cols"}]}
+    Everything is visible at once; the answer slide comes next."""
+    s = clone(KEEP_ANS)
+    set_text(by_name(s, 'TextBox 5'), spec['task'].upper())
+    set_text(by_name(s, 'TextBox 7'), spec['title'])
+    set_text(by_name(s, 'TextBox 8'), spec.get('lead', 'Work with a partner. Then check the answers on the next slide.'))
+    set_text(by_name(s, 'Rounded Rectangle 10'), spec.get('ref', 'BOOK'))
+    for k, code in enumerate(codes(spec)):
+        pill(s, 748 - 70 * k, 92, 64, 20, '▶  ' + code, 'E9C45A', color=INK, size=10.5)
+        audio_spot(num, code, 748 - 70 * k, 92, 64, 20)
+    cards = spec['cards']
+    X0, Y0, W, H, G = 40, 132, 880, 354, 14
+    weights = [max(1.0, (len(c.get('intro', '')) + sum(len(l) for l in c.get('lines', []))) / 160.0) for c in cards]
+    tot = sum(weights); x = X0
+    for k, c in enumerate(cards):
+        cw = (W - G * (len(cards) - 1)) * weights[k] / tot if len(cards) > 1 else W
+        cw = max(cw, 250) if len(cards) > 1 else cw
+        if k == len(cards) - 1:
+            cw = X0 + W - x
+        head = HEADS[k % len(HEADS)]
+        rect(s, x, Y0, cw, H, grad=('FFFFFF', 'E3EBF6'), radius=0.03, shadow=True, bevel=True)
+        rect(s, x, Y0, cw, 26, grad=head, radius=0.25, bevel=True)
+        box(s, x + 10, Y0 + 2, cw - 20, 22, c['h'], size=fit(c['h'], cw - 20, 22, 13, 10), color='FFFFFF', bold=True, anchor='m')
+        top = Y0 + 34
+        if c.get('intro'):
+            ih = min(110, max(24, 20 * (1 + len(c['intro']) // max(1, int((cw - 24) / 7.5)))))
+            box(s, x + 12, top, cw - 24, ih, c['intro'], size=fit(c['intro'], cw - 24, ih, 15, 10), color=NAVY, bold=True)
+            top += ih + 6
+        lines = c.get('lines', [])
+        if lines:
+            cols = c.get('cols', 1); rows = -(-len(lines) // cols)
+            colw = (cw - 20 - 12 * (cols - 1)) / cols
+            rh = min(88, (Y0 + H - 8 - top) / rows)
+            sz = min(fit(l, colw - 16, rh - 6, 20, 9) for l in lines)
+            for i, l in enumerate(lines):
+                ci, ri = i // rows, i % rows
+                ix, iy = x + 10 + ci * (colw + 12), top + ri * rh
+                if ri % 2 == 0:
+                    rect(s, ix, iy + 1, colw, rh - 2, fill='F3F6FB', radius=0.18)
+                box(s, ix + 8, iy + 1, colw - 16, rh - 2, l, size=sz, color=INK, anchor='m')
+        x += cw + G
+    t = s._element.find(P + 'timing')   # nothing to reveal: no clicks on this slide
+    if t is not None:
+        s._element.remove(t)
     return s
 
 
@@ -402,13 +459,19 @@ moved = {spec['old'] for spec in C['slides'] if 'old' in spec}
 drop = set(C['replace']) | set(C.get('drop', []))
 keep_before = [ids[i - 1] for i in range(1, C['insert_after'] + 1) if i not in drop and i not in moved]
 keep_after = [ids[i - 1] for i in range(C['insert_after'] + 1, n_old + 1) if i not in drop and i not in moved]
+# "move": [[old slide, after old slide], …] puts one of the lesson's own slides somewhere in the part before the book,
+# e.g. a question wall into the warm-up (director, 22 Dec 2026)
+for src, after in C.get('move', []):
+    el = ids[src - 1]
+    keep_before = [e for e in keep_before if e is not el]; keep_after = [e for e in keep_after if e is not el]
+    keep_before.insert(keep_before.index(ids[after - 1]) + 1, el)
 new_ids = []
 num = len(keep_before)
 for spec in C['slides']:
     num += 1
     if 'old' in spec:
         new_ids.append(ids[spec['old'] - 1]); continue
-    s = page_slide(spec) if 'page' in spec else answer_slide(spec, num)
+    s = image_slide(spec) if 'image' in spec else page_slide(spec) if 'page' in spec else task_slide(spec, num) if 'task' in spec else answer_slide(spec, num)
     new_ids.append(lst[-1])
 for e in list(lst):
     lst.remove(e)

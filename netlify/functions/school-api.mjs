@@ -920,6 +920,19 @@ export default async (req) => {
     return pdfResponse(id);
   }
 
+  // a signed-in user sets a new password from the account page; the old one is not asked (director, 22 Dec 2026).
+  // Works for bot / QR (device-cookie) sessions too, which have no browser identity token to change it themselves.
+  if (path === 'my-password' && method === 'POST') {
+    const b = await req.json().catch(() => ({})), pw = String(b.password || '');
+    if (pw.length < 8 || pw.length > 72) return json({ error: 'weak' }, 400);
+    await idAdmin.updateUser(uid, { password: pw });
+    if (profile.mustChange) { delete profile.mustChange; await U().setJSON(`u/${uid}/profile`, profile); }
+    const L = (await S().get('logins', { type: 'json' })) || {};
+    let ch = false; for (const l of Object.values(L)) if (l.uid === uid) { delete l.pw; l.changed = new Date().toISOString(); ch = true; }
+    if (ch) await S().setJSON('logins', L);
+    return json({ ok: true });
+  }
+
   // the student chose their own password: forget the one-time password
   if (path === 'password-changed' && method === 'POST') {
     if (profile.mustChange) { delete profile.mustChange; await U().setJSON(`u/${uid}/profile`, profile); }
