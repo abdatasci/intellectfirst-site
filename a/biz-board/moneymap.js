@@ -102,16 +102,22 @@
       '<tr><td><b>Liabilities</b></td><td></td></tr>' + Object.keys(p.debt).map(function (k) { return '<tr><td>' + esc(k) + '</td><td>' + money(p.debt[k][0]) + '</td></tr>'; }).join('') + p.assets.filter(function (a) { return a.mort; }).map(function (a) { return '<tr><td>Mortgage: ' + esc(a.n) + '</td><td>' + money(a.mort) + '</td></tr>'; }).join('') + '</table></details>' +
       (p.ai ? '' : '<div class="acts" style="justify-content:flex-start;margin-top:8px"><button class="btn ghost sm" id="loan">🏦 Borrow $1,000</button>' + (p.debt['Bank loan'] && p.cash >= 1000 ? '<button class="btn ghost sm" id="repay">Repay $1,000</button>' : '') + '</div>') + '</div>';
   }
+  /* the street in the middle belongs to the player whose turn it is: every asset adds a building, and it becomes evening as freedom gets closer */
+  function town(p) {
+    var f = fin(p), pct = Math.min(1, Math.max(0, f.passive / Math.max(1, f.exp))), lots = [{ h: 20 + pct * 26, c: '#C8A55B', own: p.color, ic: '🏠', n: p.name + '’s home' }];
+    p.assets.slice(0, 14).forEach(function (a) { lots.push({ h: a.qty ? 40 : 16 + Math.min(34, Math.max(0, a.cf) / 30), c: a.qty ? '#7a4fb5' : a.mort ? '#2f6fb0' : '#2f9a68', own: p.color, ic: a.qty ? '📈' : a.mort ? '🏘️' : '🏪', n: a.n }); });
+    while (lots.length < 15) lots.push(lots.length % 4 === 2 ? null : {}); return BBCity(lots, { cols: 5, light: pct, still: matchMedia('(prefers-reduced-motion:reduce)').matches, label: p.name + '’s street: ' + p.assets.length + ' assets' });
+  }
   function render(msg, acts) {
     var R = B.ringPos(N), p = cur(), h = '<div class="game"><div><div class="ring" style="grid-template-columns:repeat(' + R.g + ',1fr);grid-template-rows:repeat(' + R.g + ',1fr)">';
     BOARD.forEach(function (k, i) {
       var K = KIND[k], pos = R.pos[i];
-      h += '<div class="sq" data-k="' + k + '" style="grid-row:' + pos[0] + ';grid-column:' + pos[1] + ';background:' + K.c + '18"><div class="band" style="background:' + K.c + '"></div><span class="ic">' + K.ic + '</span><span class="nm">' + K.n + '</span>' +
+      h += '<div class="sq" data-k="' + k + '" style="grid-row:' + pos[0] + ';grid-column:' + pos[1] + ';background:linear-gradient(' + K.c + '22,' + K.c + '22),#fff"><div class="band" style="background:' + K.c + '"></div><span class="ic">' + K.ic + '</span><span class="nm">' + K.n + '</span>' +
         '<div class="tokens">' + G.players.map(function (q) { return q.pos === i ? '<span class="tok" style="background:' + q.color + '"></span>' : ''; }).join('') + '</div></div>';
     });
     h += '<div class="center"><h2>IF Money Map</h2><div class="who"><span class="dot" style="display:inline-block;vertical-align:middle;background:' + p.color + '"></span> <b>' + esc(p.name) + '</b>' + (p.ai ? ' 🤖' : '') + ' · ' + p.job.ic + ' ' + esc(p.job.n) + (p.skip ? ' · ⏸ ' + p.skip : '') + (p.charity ? ' · 🤝 ' + p.charity : '') + '</div>' +
       '<div class="dice">' + G.dice.map(function (d) { return '<span class="die">' + B.FACE[d] + '</span>'; }).join('') + '</div><div class="msg">' + (msg || '') + '</div><div class="acts" id="acts">' + (acts || '') + '</div>' +
-      '<p class="mini">Shares today: ' + Object.keys(STOCKS).map(function (s) { return s + ' ' + money(G.price[s]); }).join(' · ') + (G.end ? ' · ⏱ ' + Math.max(0, Math.ceil((G.end - Date.now()) / 60000)) + ' min left' : '') + '</p></div></div></div>';
+      '<p class="mini">Shares today: ' + Object.keys(STOCKS).map(function (s) { return s + ' ' + money(G.price[s]); }).join(' · ') + (G.end ? ' · ⏱ ' + Math.max(0, Math.ceil((G.end - Date.now()) / 60000)) + ' min left' : '') + '</p>' + town(p) + '</div></div>' + town(p) + '</div>';
     h += '<div class="side">' + statement(p) + G.players.filter(function (q) { return q !== p; }).map(function (q) { var f = fin(q); return '<div class="pl"><h4><span class="dot" style="background:' + q.color + '"></span>' + esc(q.name) + (q.ai ? ' 🤖' : '') + '<span class="cash">' + money(q.cash) + '</span></h4><div class="mini">' + q.job.ic + ' ' + esc(q.job.n) + ' · passive ' + money(f.passive) + ' / expenses ' + money(f.exp) + '</div></div>'; }).join('') +
       '<div class="log">' + G.log.map(function (t) { return '<div>' + t + '</div>'; }).join('') + '</div><p><button class="btn ghost sm" id="quit">New game</button></p></div></div>';
     $('#view').innerHTML = h;

@@ -12,7 +12,7 @@ const addDays = (d, n) => { const x = new Date(d + 'T00:00:00Z'); x.setUTCDate(x
 const dm = d => d.slice(8, 10) + '.' + d.slice(5, 7);
 const DOW = d => ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][new Date(d + 'T00:00:00Z').getUTCDay()];
 
-export async function paymentsAhead(days = 7) {
+export async function paymentsAhead(days = 7, { overdue = false } = {}) {
   const today = ymd(new Date()), end = addDays(today, days);
   const [G, S, Att, P, classes, CH, roster] = await Promise.all([coll('groups'), coll('students'), coll('attendance'), coll('payments'), doc('classes'), loadChanges(), doc('students')]);
   // timetable lessons still to come (today's lesson counts if its register is not taken yet)
@@ -60,9 +60,26 @@ export async function paymentsAhead(days = 7) {
   for (const s of roster) {
     if (/withdrawn|finished|frozen/i.test(s.status || '')) continue;
     const p = payStatus(s); if (!p || p.paid || !p.dueDate || p.daysToDue == null || p.daysToDue < 0 || p.daysToDue > days) continue;
-    items.push({ date: p.dueDate, group: 'Monthly', names: [{ n: `${s.first} ${s.last}`.trim(), paid: false, amt: p.fee }] });
+    items.push({ date: p.dueDate, group: 'Monthly', names: [{ id: s.id, n: `${s.first} ${s.last}`.trim(), paid: false, amt: p.fee }] });
   }
-  return items.sort((a, b) => a.date.localeCompare(b.date) || a.group.localeCompare(b.group));
+  // each student once: the earliest date wins (a row's own due date and the group package can both fall in the week)
+  items.sort((a, b) => a.date.localeCompare(b.date) || a.group.localeCompare(b.group));
+  const seen = new Set();
+  for (const it of items) it.names = it.names.filter(x => !x.id || (seen.has(x.id) ? false : (seen.add(x.id), true)));
+  const out = items.filter(it => it.names.length);
+  // overdue (only when asked: the staff list): rows of this and last month still owed whose due date has passed, or with no due date
+  if (overdue) {
+    const m0 = today.slice(0, 7), m1 = addDays(m0 + '-01', -1).slice(0, 7), od = [];
+    for (const m of [m1, m0]) for (const [id, r] of Object.entries((P[m] || {}).rows || {})) {
+      const s = S[id]; if (!s || s.st === 'left' || s.nofee || r.s === 'Paid') continue;
+      const left = (+r.due || 0) - (+r.disc || 0) - (+r.paid || 0); if (left <= 0) continue;
+      if (r.dd && r.dd >= today) continue;
+      od.push({ id, n: s.n + (s.st === 'frozen' ? ' (frozen)' : ''), paid: false, amt: left, dd: r.dd || '', month: m });
+    }
+    od.sort((a, b) => (a.dd || a.month).localeCompare(b.dd || b.month) || a.n.localeCompare(b.n));
+    if (od.length) out.unshift({ date: '', group: 'Overdue', overdue: true, names: od });
+  }
+  return out;
 }
 
 /* Students and parents: a reminder 7 days and 3 days before the payment date of their next package (Telegram + website).
@@ -102,7 +119,12 @@ export async function packageReminders({ links, bySid, roster, send, note, butto
 export function aheadText(items, days = 7, max = 2600) {
   const t = aheadText0(items, days); return t.length > max ? t.slice(0, max).replace(/\n[^\n]*$/, '') + '\n… more on intellectfirst.com/me/#/admin/payments' : t;
 }
-function aheadText0(items, days) {
+function aheadText0(all, days) {
+  const od = all.find(x => x.overdue), items = all.filter(x => !x.overdue);
+  const head = od ? `⚠️ Overdue — still to pay:\n` + od.names.map(n => `   ◻️ ${n.n} · ${money(n.amt)} · ${n.dd ? 'due ' + dm(n.dd) : 'no due date'}`).join('\n') + '\n\n' : '';
+  return head + aheadText1(items, days);
+}
+function aheadText1(items, days) {
   if (!items.length) return `📅 Next ${days} days: no packages end and no payments fall due.`;
   const by = {}; items.forEach(x => (by[x.date] = by[x.date] || []).push(x));
   return `📅 Next ${days} days — payment due by:\n` + Object.keys(by).sort().map(d => `\n${DOW(d)} ${dm(d)}\n` + by[d].map(x =>

@@ -1,0 +1,495 @@
+@1
+C What’s your name?|How are you today?|What’s your favourite animal?|Have you got a pet?
+W 🐱 cat|🐶 dog|🦆 duck|🐟 fish|🐸 frog|🐐 goat|🐴 horse|🐭 mouse
+A Wave and say hello!|Jump like a frog!|Swim like a fish!|Walk like a duck!|Say “Miaow!”|Shake hands and say “Nice to meet you!”
+G Hello! I’m …|Hello! I’m Sam. This is my dog.|Hello! [I’m/I] Anna.|This is [my/me] cat.|It’s [a/an] duck.|What’s [your/you] name?|It [is/are] a frog.
+T Hello, Duck!|🦆 Duck says, “Hello!” to Cat.|🐱 Cat says, “Hello, Duck!”|🐶 Dog says, “Hello, Cat! Hello, Duck!”|But Mouse says, “Goodbye, Cat!” and runs.
+Q T:Duck says hello to Cat.|F:Cat says goodbye.|T:Dog says hello.|F:Mouse says hello to Cat.|T:Mouse runs.
+D A: Hello! What’s your name?|B: I’m Kim. And you?|A: I’m Tom. Is this your dog?|B: Yes. His name’s Max.|A: Hello, Max!|B: Woof!
+O 🐱 cat,🐶 dog,🐴 horse,*🍎 apple=It isn’t an animal.|🐟 fish,🦆 duck,🐸 frog,*🐐 goat=A goat doesn’t live in water.|👋 hello,🙋 hi,😊 good morning,*👟 shoe=It isn’t a word for hello.|🐭 mouse,🐹 hamster,🐥 chick,*🐘 elephant=It’s very big.
+B Say hello to three friends.|Name four animals.|Make an animal noise. We guess!|What’s your teacher’s name?|Spell “cat”.|What animal do you want? Why?
+P Hello, animals!|Draw two animals.|Give them names.|Make them say hello!|Hello! I’m … . I’m a … .
+@2
+C How old are you?|How many fingers have you got?|What’s your favourite number?|How many people are in the room?
+W 1️⃣ one|2️⃣ two|3️⃣ three|4️⃣ four|5️⃣ five|6️⃣ six|7️⃣ seven|8️⃣ eight
+A Clap three times!|Jump five times!|Show me seven fingers!|Touch two chairs!|Turn round one time!|Count to ten very fast!
+G How many?|How many cats? – Two cats!|I can see [three/one] dogs.|One frog, two [frogs/frog].|How [many/old] are you? – I’m six.|[How/Who] many ducks are there?|There [are/is] four fish.
+T Five little frogs|🐸 Five frogs sit in the sun.|💦 One frog jumps into the water. Splash!|4️⃣ Now there are four frogs.|Splash! Splash! Splash! Splash! How many frogs now? Zero!
+Q T:Five frogs sit in the sun.|F:The frogs are in a car.|T:One frog jumps.|F:Now there are seven frogs.|F:There are two frogs at the end.
+D A: How old are you?|B: I’m seven. And you?|A: I’m eight.|B: How many pets have you got?|A: Three! Two cats and a fish.|B: Wow!
+O 1️⃣ one,2️⃣ two,3️⃣ three,*🐱 cat=It isn’t a number.|🔟 ten,9️⃣ nine,8️⃣ eight,*🔴 red=It’s a colour.|🖐️ hand,✋ fingers,👋 wave,*🦶 foot=It isn’t a hand.|🎲 dice,🕐 clock,📞 phone,*🍌 banana=It has no numbers.
+B Count from 1 to 10.|Count from 10 to 1!|How many windows are there?|What’s three and four?|How old is your friend?|Say your lucky number. Why?
+P Number monster|Choose a number: 1 to 8.|Draw a monster with that many eyes.|Your friend counts the eyes!|How many eyes? It’s got … eyes!
+@3
+C What’s your first name?|What’s your family name?|Can you spell your name?|What’s your teacher’s name?
+W 👦 boy|👧 girl|👨 Mr|👩 Mrs|🧑‍🤝‍🧑 friend|🏠 address|📛 name|👩‍🏫 teacher
+A Write your name in the air!|Point to a friend!|Stand up and say your name!|Say your name very quietly!|Say your name like a monster!|Clap the parts of your name!
+G What’s your name? What’s his name?|My name’s Ben. His name’s Nick. Her name’s Lucy.|What’s [your/you] name?|[Her/His] name’s Anna. She’s my sister.|[His/Her] name’s Tom. He’s my dad.|My name [is/are] Alex.|How do you [spell/name] “Kim”? – K-I-M.
+T What’s the dog’s name?|👧 Lucy has got a new dog.|🐶 “What’s your name?” she asks. The dog says, “Woof!”|📛 “OK! Your name’s Woof!” says Lucy.|Now Lucy says, “Woof! Woof!” and the dog comes.
+Q T:Lucy has got a dog.|F:The dog is old.|T:The dog says “Woof!”|F:The dog’s name is Max.|T:The dog comes to Lucy.
+D A: What’s your name?|B: My name’s Grace.|A: How do you spell that?|B: G-R-A-C-E.|A: And what’s your family name?|B: It’s Hill!
+O 👦 boy,👧 girl,👶 baby,*🐶 dog=It’s an animal.|👨 Mr,👩 Mrs,👩‍🏫 Miss,*🏠 house=It isn’t a person.|🅰️ A,🅱️ B,🆎 AB,*5️⃣ five=It’s a number.|🏠 house,🏫 school,🏪 shop,*🍪 cookie=You eat it.
+B Spell your name.|Spell your friend’s name.|Name three boys or girls in your class.|What’s your mum’s name?|Choose a funny name for a cat.|Say the alphabet from A to H.
+P My name poster|Write your name in big letters.|Make each letter colourful.|Draw things you like next to it.|My name’s … . I like … .
+@4
+C What’s your favourite colour?|What colour is your bag?|What colour is the door?|What’s blue in this room?
+W 🔴 red|🔵 blue|🟡 yellow|🟢 green|🟠 orange|🟣 purple|⚫ black|🟤 brown
+A Touch something red!|Touch something blue!|Point to something white!|Stand up if you’re wearing black!|Jump if you like green!|Find something yellow!
+G What colour is it?|It’s red. It’s a red balloon.|What [colour/colours] is it?|It’s [a red/red a] car.|The sun [is/are] yellow.|My shoes [are/is] black.|Red and yellow make [orange/purple].
+T The rainbow cat|🐱 Milo is a white cat.|🎨 He walks on some paint. Oh no!|🌈 Now he is red, blue, green and yellow.|“Hello, Rainbow Cat!” say the birds.
+Q T:Milo is a cat.|F:Milo is a black cat.|T:He walks on paint.|F:Now he is purple.|T:The birds talk to him.
+D A: What’s your favourite colour?|B: It’s green. And you?|A: I like orange.|B: Look! An orange cat!|A: And a green frog!|B: I love colours!
+O 🍎 red apple,🍓 red strawberry,🌹 red flower,*🍌 yellow banana=It isn’t red.|🐸 frog,🥒 cucumber,🌳 tree,*🐷 pig=It isn’t green.|🔵 blue,🟢 green,🟡 yellow,*🪑 chair=It isn’t a colour.|☀️ sun,🍋 lemon,🐥 chick,*🐘 elephant=It isn’t yellow.
+B Name five colours.|What’s green? Say three things.|What colours are you wearing?|What colour is an elephant?|I spy something … ! Play with the class.|Red and white make … ?
+P My rainbow|Draw a big rainbow.|Colour it. Say each colour.|Draw one thing for each colour.|The … is red. The … is blue.
+@5
+C Is your name Tom?|Are you seven?|Have you got a pencil?|Do you like cats?
+W 📦 box|❌ cross|✅ tick|📏 line|❓ question|✏️ pencil|📖 book|🙂 yes
+A Draw a line in the air!|Draw a cross in the air!|Nod your head: yes!|Shake your head: no!|Put your pencil in a box!|Put your hand up and ask a question!
+G Yes, it is. No, it isn’t.|Is it a box? – Yes, it is. / No, it isn’t.|Is it a cat? Yes, it [is/isn’t].|Is it blue? No, it [isn’t/is].|[Is/Are] this your pen?|Are you happy? Yes, I [am/is].|[Are/Is] they books?
+T What’s in the box?|📦 There’s a box on the table. “Is it a cake?” asks Bill.|❌ “No, it isn’t,” says Mum.|🐸 “Is it a frog?” – “No, it isn’t!”|Bill opens the box. It’s a robot! “Yes!” says Bill.
+Q T:The box is on the table.|F:It’s a cake.|F:It’s a frog.|T:It’s a robot.|T:Bill is happy.
+D A: Can I ask you a question?|B: Yes!|A: Is it big?|B: No, it isn’t.|A: Is it a mouse?|B: Yes, it is! Well done!
+O ✅ tick,❌ cross,📏 line,*🐶 dog=You can’t write it.|✏️ pencil,🖊️ pen,🖍️ crayon,*🍞 bread=You can’t write with bread.|📦 box,🎒 bag,🧺 basket,*⚽ ball=You can’t put things in it.|📖 book,📄 paper,📓 notebook,*👟 shoe=You can’t read it.
+B Is an elephant small?|Are bananas blue?|Ask your friend a question.|Think of an animal. We ask: “Is it …?”|What’s in your bag? Say three things.|Say “yes” in five funny voices!
+P Mystery box|Draw a closed box.|Draw a thing inside. Don’t show it!|Your friend asks three questions.|Is it a … ? Yes, it is. / No, it isn’t.
+@6
+C How many eyes have you got?|What colour is your hair?|Is your nose big or small?|Do you like aliens?
+W 💪 arm|👂 ear|👁️ eye|🦶 foot|💇 hair|✋ hand|🦵 leg|👃 nose
+A Touch your nose!|Close your eyes!|Clap your hands!|Stand on one foot!|Wave your arms!|Shake your legs!
+G I’ve got … It’s got …|I’ve got two eyes. The alien’s got four eyes!|I’ve got two [hands/hand].|The alien [has/have] got three legs.|A cat has got four [legs/leg].|[I’ve/I] got brown hair.|It’s got one [nose/noses].
+T My alien friend|👽 Zog is an alien. He’s green.|👁️ He’s got three eyes and six arms.|⚽ He plays football with ten feet!|“You’re a great friend, Zog!” says Pat.
+Q T:Zog is an alien.|F:Zog is red.|T:He’s got three eyes.|F:He’s got two arms.|T:He plays football.
+D A: Look at my alien!|B: How many eyes has it got?|A: It’s got five eyes.|B: And how many legs?|A: One leg!|B: It’s funny! I like it.
+O 👁️ eye,👃 nose,👄 mouth,*🦶 foot=It isn’t on your face.|✋ hand,💪 arm,🦵 leg,*🎩 hat=It isn’t part of your body.|👽 alien,🚀 rocket,🌟 star,*🐄 cow=It isn’t from space.|🐱 cat,🐶 dog,🐴 horse,*🐦 bird=It’s got two legs.
+B Name five parts of the body.|How many ears has a rabbit got?|Touch your ear and your foot!|What’s your friend’s hair like?|Be an alien. Say hello!|What can you do with your hands?
+P Make an alien|Fold your paper. Draw a head and pass it on.|Draw a body. Pass it on.|Draw the legs. Open it!|It’s got … eyes and … legs.
+@7
+C Do you like drawing?|Can you use a computer?|What makes you smile?|What can you hear now?
+W 💻 computer|⌨️ keyboard|🤖 robot|🐒 monkey|👂 listen|👀 look|😊 smile|✏️ draw
+A Look at the board!|Listen! What can you hear?|Smile at a friend!|Draw a star in the air!|Walk like a robot!|Jump like a monkey!
+G Do this! Don’t do that!|Look! Listen! Smile! Don’t run!|[Look/Looks] at the picture!|[Listen/Listening] to me!|Draw [a/an] robot.|[Don’t/Not] shout, please!|Smile! [Look/Listen] at the camera.
+T The robot says|🤖 “Smile!” says the robot. The monkey smiles.|👀 “Look up!” says the robot. The monkey looks up.|✏️ “Draw me!” says the robot.|The monkey draws a banana. “Hmm,” says the robot. “Is that me?”
+Q T:The monkey smiles.|F:The monkey looks down.|T:The robot says, “Draw me!”|F:The monkey draws a robot.|T:The monkey draws a banana.
+D A: Look at my robot!|B: Wow! Can it listen?|A: Yes. Robot, smile!|B: It’s smiling!|A: Robot, jump!|B: Oh no! It’s on my foot!
+O 💻 computer,📱 phone,📺 TV,*🐒 monkey=It’s an animal.|👀 look,👂 listen,😊 smile,*🦶 foot=You do the others with your head.|✏️ pencil,🖍️ crayon,🖌️ brush,*⌨️ keyboard=You can’t draw with it.|🤖 robot,🧸 teddy,🪁 kite,*🥚 egg=It isn’t a toy.
+B Give the class three orders!|Listen. What can you hear?|Be a robot for ten seconds.|Draw a cat in five seconds!|Smile, then look angry.|What can a robot do? Say two things.
+P My robot|Draw a robot.|Write three buttons: DANCE, SMILE …|Your friend is the robot. Press a button!|This is my robot. It can … !
+@8
+C What are you wearing?|What’s your favourite T-shirt?|What colour are your shoes?|Do you like hats?
+W 👕 T-shirt|👖 jeans|👗 dress|👟 shoe|🧦 sock|🎩 hat|🧥 jacket|👓 glasses
+A Touch your shoes!|Put on your hat!|Take off your jacket!|Point to a skirt or trousers!|Show me your socks!|Dance in your big boots!
+G He’s wearing … She’s wearing …|She’s wearing a red dress. He’s wearing blue jeans.|He’s [wearing/wear] a hat.|[These/This] shoes are new.|[This/These] is my jacket.|She’s wearing a [yellow dress/dress yellow].|My jeans [are/is] blue.
+T Dad’s in a hurry|👨 Dad is late. He opens the cupboard.|🧦 He puts on one red sock and one green sock.|👗 He puts on … Mum’s dress!|“Good morning, Dad!” say the children, and they laugh.
+Q T:Dad is late.|F:His socks are blue.|T:He puts on a dress.|F:The dress is Grandma’s.|T:The children laugh.
+D A: Where’s my blue T-shirt?|B: Is it in the cupboard?|A: No, it isn’t.|B: Is it under the bed?|A: No!|B: Look! You’re wearing it!
+O 👕 T-shirt,👗 dress,👖 jeans,*🍕 pizza=You can’t wear it.|👟 shoe,🧦 sock,🥾 boot,*🎩 hat=You wear it on your head.|👓 glasses,🎩 hat,🧢 cap,*👖 jeans=You wear them on your legs.|🧥 jacket,🧣 scarf,🧤 gloves,*🩳 shorts=You wear them in summer.
+B Name five clothes.|What’s your teacher wearing?|What do you wear in winter?|What colour are your socks?|Close your eyes. What is your friend wearing?|What does a clown wear?
+P My clothes cupboard|Draw a big cupboard.|Put five clothes in it. Colour them.|Tell your friend what’s in it.|In my cupboard there’s a … and a … .
+@9
+C Do you like monsters?|Is your monster big or small?|What colour is a monster?|What do monsters eat?
+W 👾 monster|🌸 flower|🧱 wall|📖 story|👄 mouth|🦷 teeth|👅 tongue|👀 eyes
+A Be a big monster!|Be a small monster!|Show me your teeth!|Walk like a monster!|Smell a flower!|Be a sleeping monster. Shhh!
+G It’s got … It hasn’t got …|It’s got one eye. It hasn’t got a nose.|The monster [has/have] got big teeth.|It [hasn’t/haven’t] got hair.|[Has/Have] it got a nose?|Yes, it [has/is].|It’s got [three/a] eyes.
+T The monster and the flower|👾 There’s a monster behind the wall. It’s big and blue.|🦷 It’s got big teeth! The children run.|🌸 But the monster has got a flower in its hand.|“Hello! This is for you,” it says.
+Q T:The monster is blue.|F:The monster is small.|T:It’s got big teeth.|F:It’s got a cake.|T:The monster is nice.
+D A: Look! A monster!|B: Has it got big teeth?|A: Yes, it has.|B: Has it got a nose?|A: No, it hasn’t.|B: Is it nice? – Hello, Monster!
+O 👾 monster,👻 ghost,👽 alien,*🐱 cat=It’s a real animal.|🌸 flower,🌳 tree,🌿 plant,*🧱 wall=It isn’t a plant.|👄 mouth,🦷 teeth,👅 tongue,*🦶 foot=You don’t eat with it.|📖 story,📚 books,✉️ letter,*⚽ ball=You can’t read it.
+B Describe a monster.|Say “Good morning” like a monster.|What do monsters drink?|Has your friend got long hair?|Where does a monster sleep?|Tell a story: “There’s a monster in my …”
+P My monster|Draw a funny monster.|Give it a name and a favourite food.|Show it to your friends.|This is … . It’s got … . It likes … .
+@10
+C Who’s in your family?|Have you got a brother or a sister?|What’s your mum’s name?|Have you got cousins?
+W 👩 mum|👨 dad|👦 brother|👧 sister|👶 baby|👵 grandma|👴 grandpa|🐾 pet
+A Rock the baby!|Walk like Grandpa!|Hug your mum!|Wave to your brother!|Dance like Dad!|Say “Shhh! The baby is sleeping!”
+G This is my …|This is my mum. She’s nice. This is my dad. He’s tall.|This is [my/I] sister.|[She/He] is my mum.|[He/She] is my brother.|I’ve got two [brothers/brother].|Who’s [this/these]? – It’s Grandma.
+T Who’s in the bed?|👶 The baby isn’t in her bed.|👩 Mum looks in the kitchen. No baby!|👴 Dad looks in Grandpa’s room.|Grandpa is sleeping, and the baby is sleeping on Grandpa!
+Q T:The baby isn’t in her bed.|F:The baby is in the kitchen.|T:Grandpa is sleeping.|F:Grandpa is on the baby.|T:The baby is sleeping.
+D A: Who’s this?|B: This is my brother, Dan.|A: How old is he?|B: He’s four.|A: And who’s this?|B: That’s my donkey!
+O 👩 mum,👨 dad,👧 sister,*🚗 car=It isn’t family.|👵 grandma,👴 grandpa,👨 dad,*👶 baby=A baby is very young.|👧 sister,👩 mum,👵 grandma,*👦 brother=He’s a boy.|🐶 dog,🐱 cat,🐰 rabbit,*🦁 lion=It isn’t a pet.
+B Name six family words.|How many people are in your family?|Who’s funny in your family?|Who’s tall in your family?|What’s your grandma’s name?|What do you do with your family?
+P My family photo|Draw your family.|Write the names.|Show it to a friend.|This is my … . His / Her name’s … .
+@11
+C Is this your pen?|What’s in your bag?|Have you got a bike?|Whose book is this?
+W 🛹 skateboard|🤖 robot|📱 phone|💻 computer|🚲 bike|🎒 bag|⚽ ball|🧸 teddy bear
+A Ride your bike!|Kick the ball!|Hug your teddy bear!|Talk on the phone!|Put on your bag!|Point to a friend’s pencil!
+G Whose is it?|Whose is this ball? – It’s Tom’s. It’s mine!|It’s [Anna’s/Anna] bike.|[Whose/Who] is this bag?|This is [his/he] robot.|[These/This] are my pencils.|It isn’t my ball. It’s [yours/you].
+T Whose shoe is this?|👟 There’s a very big shoe at school. “Is it yours?” asks Nick.|👧 “No,” says Sue. “My shoes are small.”|👨‍🏫 “Is it the teacher’s?” – “No!”|Then a clown comes in. He’s got one shoe. “It’s mine!” he says.
+Q T:The shoe is big.|F:It’s Sue’s shoe.|F:It’s the teacher’s shoe.|T:It’s the clown’s shoe.|F:The clown has got three shoes.
+D A: Whose is this teddy?|B: Is it Mary’s?|A: No, it isn’t.|B: Is it yours?|A: No …|B: Oh! It’s mine! Thank you!
+O 🛹 skateboard,🚲 bike,🛴 scooter,*🧸 teddy bear=You can’t ride it.|📱 phone,💻 computer,📺 TV,*⚽ ball=It hasn’t got a screen.|🎒 bag,📦 box,🧺 basket,*🍌 banana=You eat it.|🤖 robot,🪀 yo-yo,🪁 kite,*🛏️ bed=It isn’t a toy.
+B Hold up a pen. Whose is it?|Name five toys.|What’s yours? Show two things.|What’s your friend’s favourite toy?|What colour is your bag?|You find a phone. What do you say?
+P Whose is it?|Draw four people and four toys.|Draw a crazy line from each person to a toy.|Your friend follows the lines.|Whose is the … ? It’s …’s!
+@12
+C Do you like balloons?|Who’s your best friend?|What have you got in your bag?|How many children are in your class?
+W 🎈 balloon|👶 baby|👦 boy|👧 girl|🎁 present|🪁 kite|🍦 ice cream|🧒 children
+A Blow up a balloon!|Pop! Jump!|Fly a kite!|Eat an ice cream!|Open a present!|Find someone with something red!
+G Who’s got …?|Who’s got the red balloon? – Tom has!|Who’s [got/get] a kite?|She’s got [an/a] ice cream.|He [has/have] got a present.|I [haven’t/hasn’t] got a balloon.|The girl’s got a [red balloon/balloon red].
+T The red balloon|🎈 Ann has got a big red balloon.|🌬️ The wind takes it! Up, up, up!|🐦 A bird has got the balloon now.|The bird gives it to a baby. The baby smiles.
+Q T:The balloon is red.|F:Ann has got a kite.|T:The wind takes the balloon.|F:A dog has got the balloon.|T:The baby smiles.
+D A: Who’s got my kite?|B: Has Ben got it?|A: No, he hasn’t.|B: Has Lucy got it?|A: No, she hasn’t.|B: Look up! It’s in the tree!
+O 🎈 balloon,🪁 kite,✈️ plane,*🚗 car=It can’t fly.|👦 boy,👧 girl,👶 baby,*🎁 present=It isn’t a person.|🍦 ice cream,🍰 cake,🍬 sweet,*🧦 sock=You can’t eat it.|🔴 red,🔵 blue,🟢 green,*🧒 child=It isn’t a colour.
+B Who’s got long hair?|Who’s got blue shoes?|What have you got in your hand?|Describe your best friend.|You’ve got ten balloons. What do you do?|Who’s got a pet in this class?
+P Balloon game|Draw five children. Give each one a balloon.|Colour the balloons differently.|Your friend asks: “Who’s got …?”|Who’s got the blue balloon? … has!
+@13
+C Can you swim?|Can you ride a bike?|What can’t you do?|Can your mum dance?
+W 🏊 swim|🏃 run|🤸 jump|🎤 sing|💃 dance|🎨 paint|🎸 play the guitar|🎣 catch fish
+A Swim!|Play the guitar!|Dance!|Paint a big picture!|Catch a fish!|Sing “la la la”!
+G I can … I can’t …|Can you swim? – Yes, I can. / No, I can’t.|I can [swim/swims].|[Can/Do] you ride a bike? – Yes, I can.|A fish can’t [walk/walks].|She [can/cans] sing.|Birds can fly, but dogs [can’t/can].
+T The clever cow|🐄 Can a cow swim? “Yes, I can!” says Bella.|🎨 Can a cow paint? “Yes, I can!” says Bella.|🎤 Can a cow sing? “Yes! Moo! Moo! Moo!”|“Oh dear,” say the ducks. “Bella can’t sing!”
+Q T:Bella is a cow.|T:Bella can swim.|F:Bella can’t paint.|F:Bella can sing well.|T:The ducks listen to Bella.
+D A: Can you play tennis?|B: No, I can’t.|A: Can you dance?|B: Yes, I can! Look!|A: Wow! Can you teach me?|B: Yes! One, two, three!
+O 🐟 fish,🦆 duck,🐸 frog,*🐔 chicken=It can’t swim.|🐦 bird,🦋 butterfly,🐝 bee,*🐘 elephant=It can’t fly.|🎸 guitar,🎹 piano,🥁 drum,*🎨 paint=It isn’t music.|🏃 run,🤸 jump,💃 dance,*😴 sleep=You don’t move.
+B Say three things you can do.|Say two things you can’t do.|Can a horse fly?|Ask a friend: “Can you …?”|Show us something you can do!|What can a monkey do?
+P I can!|Draw a big star.|Draw five things you can do in it.|Show your star and act one thing.|I can … and I can … , but I can’t … .
+@14
+C Are you happy today?|Is your bag big or small?|What’s old in your home?|Are your hands clean?
+W 🐘 big|🐭 small|😀 happy|😢 sad|🧼 clean|🐷 dirty|👴 old|👶 young
+A Be very big!|Be very small!|Show me a happy face!|Show me a sad face!|Wash your dirty hands!|Walk like an old man!
+G Big or small?|It’s a big dog. The dog is big.|An elephant is [big/small].|A mouse is [small/big].|He’s smiling. He’s [happy/sad].|She [is/are] sad.|It’s a [long snake/snake long].
+T Big Dog, Small Dog|🐕 Big Dog is sad. His ball is in a small hole.|🐶 “I’m small!” says Small Dog. “I can get it.”|⚽ He goes in and gets the ball. Now he’s very dirty!|Big Dog is happy, and Small Dog has a nice clean bath.
+Q T:Big Dog is sad.|F:The ball is in a tree.|T:Small Dog gets the ball.|F:Small Dog is clean now.|T:Big Dog is happy.
+D A: Are you happy?|B: No, I’m sad.|A: Why?|B: My new shoes are dirty!|A: We can clean them.|B: Thank you! Now I’m happy.
+O 🐘 elephant,🐋 whale,🦒 giraffe,*🐜 ant=It’s very small.|😀 happy,😊 smiling,😂 laughing,*😢 sad=It isn’t a happy face.|🐍 snake,🚂 train,🧣 scarf,*⚽ ball=It isn’t long.|👴 grandpa,👵 grandma,🏰 castle,*👶 baby=It isn’t old.
+B Name three big things.|Name three small things.|What makes you happy?|Say the opposite: big, happy, clean.|What’s long? What’s short?|Is your teacher happy today? Ask!
+P Opposites book|Fold your paper in two.|Draw something big on one side and small on the other.|Do it again: happy and sad.|This is big. This is small!
+@15
+C What’s your favourite animal?|Are you afraid of tigers?|Can a hippo swim?|What does a cow say?
+W 🐔 chicken|🐄 cow|🦛 hippo|🐯 tiger|🐘 elephant|🦒 giraffe|🐒 monkey|🐍 snake
+A Be a tall giraffe!|Be a hungry tiger!|Swing like a monkey!|Move like a snake!|Say “Moo!”|Open your mouth like a hippo!
+G One tiger, two tigers|One cow, two cows. There are three monkeys.|There are two [tigers/tiger].|I can see one [hippo/hippos].|There [is/are] a snake in the tree.|There [are/is] five chickens.|Elephants [are/is] big.
+T One, two, three at the zoo|🐯 One tiger is sleeping.|🐒 Two monkeys take his ball.|🦛 Three hippos play with the ball. Splash!|The tiger opens one eye. “My ball, please!”
+Q T:The tiger is sleeping.|F:Three monkeys take the ball.|T:The hippos play with the ball.|F:The ball is the snake’s.|T:The tiger wants his ball.
+D A: What animal is it?|B: It’s big and grey.|A: Is it an elephant?|B: No, it isn’t. It’s in the water.|A: Is it a hippo?|B: Yes, it is!
+O 🐯 tiger,🐘 elephant,🦛 hippo,*🐔 chicken=It’s a farm animal.|🐄 cow,🐑 sheep,🐐 goat,*🐒 monkey=It isn’t on a farm.|🐍 snake,🐟 fish,🐛 worm,*🦒 giraffe=It’s got legs.|🐅 tiger,🦓 zebra,🐝 bee,*🐘 elephant=It hasn’t got stripes.
+B Name six animals.|Be an animal. We guess!|What animal is very tall?|What do monkeys eat?|What colour is a tiger?|Cow or tiger: which is a good pet? Why?
+P My zoo|Draw one, two, three and four animals.|Count them with a friend.|Say what they are doing.|At my zoo there are three … !
+@16
+C What’s your favourite fruit?|Do you like carrots?|What do you eat for lunch?|What colour is a banana?
+W 🍎 apple|🍌 banana|🥕 carrot|🥥 coconut|🥚 egg|🍇 grapes|🍋 lemon|🍉 watermelon
+A Eat an apple!|Peel a banana!|Eat a lemon. Make a face!|Carry a big watermelon!|Rub your tummy: “Yummy!”|Pick grapes from a tree!
+G I like … I don’t like …|I like apples. I don’t like lemons.|I [like/likes] bananas.|I [don’t/not] like eggs.|[Do/Are] you like grapes?|Yes, I [do/like].|It’s [an/a] apple.
+T Monkey’s lunch|🐒 Monkey is hungry. “I like bananas!” he says.|🥕 Rabbit has a carrot. “No, thank you,” says Monkey.|🍋 Bird has a lemon. “No, thank you!”|Elephant has ten bananas. “Yes, please!” says Monkey.
+Q T:Monkey is hungry.|F:Monkey likes carrots.|T:Bird has a lemon.|F:Elephant has two bananas.|T:Monkey likes bananas.
+D A: Do you like coconut?|B: Yes, I do. It’s nice!|A: Do you like carrots?|B: No, I don’t.|A: What’s your favourite fruit?|B: Watermelon!
+O 🍎 apple,🍌 banana,🍇 grapes,*🥕 carrot=It isn’t a fruit.|🍌 banana,🍋 lemon,🐥 chick,*🍓 strawberry=It’s red.|🥚 egg,🍗 chicken,🥛 milk,*🍊 orange=It’s from a tree, not an animal.|🍉 watermelon,🥥 coconut,🎃 pumpkin,*🍒 cherry=It’s small.
+B Name five fruits.|What fruit is yellow?|Do you like eggs?|Ask a friend: “Do you like …?”|What’s in your fruit salad?|Describe a fruit. We guess!
+P Fruit face|Draw a face with fruit.|Use a banana mouth and grape eyes!|Tell a friend what you used.|The nose is a … . The eyes are … .
+@17
+C What do you like eating?|Do you like chocolate cake?|What do you drink?|Do you go to cafés?
+W 🍞 bread|🍔 burger|🍟 chips|🍰 cake|🍗 chicken|🍚 rice|🥤 lemonade|🍦 ice cream
+A Eat a big burger!|Drink lemonade!|Carry the plates!|Cut the cake!|Lick your ice cream!|Say “Yes, please!” and “No, thank you!”
+G Can I have …, please?|Can I have some chips, please? – Here you are!|Can I [have/has] a burger, please?|I’d like [some/a] bread, please.|Here you [are/is].|[Would/Do] you like some cake? – Yes, please!|No, [thank/thanks] you.
+T Dino’s café|🦖 Dino comes to the café. “A burger, please!”|🍟 “And chips, cake, rice and ice cream, please!”|🍽️ Dino eats and eats. He eats the plate too!|“Is that all?” asks the waiter. “No! Can I have the table, please?”
+Q T:Dino is in a café.|T:Dino wants chips.|F:Dino eats a book.|T:Dino eats the plate.|F:Dino isn’t hungry now.
+D A: Hello! What would you like?|B: Can I have chicken and rice, please?|A: Yes! And to drink?|B: Lemonade, please.|A: Here you are.|B: Thank you! It’s very good.
+O 🍞 bread,🍔 burger,🍟 chips,*🥤 lemonade=You drink it.|🍰 cake,🍦 ice cream,🍫 chocolate,*🍗 chicken=It isn’t sweet.|🍽️ plate,🥄 spoon,🍴 fork,*🍚 rice=You eat it.|🥛 milk,💧 water,🧃 juice,*🍪 cookie=You can’t drink it.
+B Name five foods.|Ask for something politely.|What’s good for breakfast?|What do you like: burgers or pizza?|What’s your favourite drink?|Make a crazy sandwich! What’s in it?
+P My menu|Fold a paper. Write “Menu”.|Draw four foods and a drink.|Your friend is hungry. Take the order!|Can I have … , please? – Here you are!
+@18
+C What colour is your home?|How many rooms are in your home?|Where do you sleep?|Where do you eat?
+W 🏠 house|🛁 bathroom|🛏️ bedroom|🍳 kitchen|🛋️ living room|🌳 garden|🚪 door|🪟 window
+A Open the door!|Close the window!|Sleep in your bed!|Cook in the kitchen!|Wash in the bathroom!|Sit on the sofa and watch TV!
+G Where’s …? It’s in the …|Where’s Mum? – She’s in the kitchen.|Dad is [in/on] the garden.|The door [is/are] red.|[Where/Who] is the cat? – In the bedroom.|There [are/is] two bathrooms.|The kitchen is [yellow/a yellow].
+T The colourful house|🏠 Ben’s house is grey. “It’s sad,” says Ben.|🎨 He paints the door red and the windows blue.|🌈 His friends paint the walls yellow, green and pink.|Now the house is happy. And Ben is pink too!
+Q T:Ben’s house is grey.|F:The door is green now.|T:The windows are blue.|F:His friends paint the car.|T:Ben is pink now.
+D A: Come and see my house!|B: It’s big! Where’s your bedroom?|A: It’s here. It’s blue.|B: I like it! Where’s the bathroom?|A: It’s next to the kitchen.|B: And who’s in the garden? – A cow!
+O 🛁 bathroom,🛏️ bedroom,🍳 kitchen,*🚌 bus=It isn’t in a house.|🚪 door,🪟 window,🧱 wall,*🐱 cat=It’s an animal.|🛋️ sofa,🪑 chair,🛏️ bed,*🚿 shower=You can’t sit on it.|🏠 house,🏰 castle,⛺ tent,*🌳 tree=It isn’t a home for people.
+B Name five rooms.|What’s in a kitchen?|What colour is your bedroom?|Act in a room. We guess the room!|Where’s your TV?|What’s in your dream house?
+P My colourful house|Draw a house with many colours.|Draw people in three rooms.|Ask your friend: “Where’s …?”|Mum is in the … . The cat is in the … .
+@19
+C What’s in your bedroom?|What colour is your bed?|Where are your toys?|Is your room tidy?
+W 🛏️ bed|🪑 chair|💡 lamp|🪞 mirror|🧸 toy|🖼️ picture|🕰️ clock|📚 books
+A Put your book on the table!|Put your pencil under your chair!|Stand next to a friend!|Stand behind your chair!|Look in the mirror. Smile!|Turn on the lamp!
+G on, in, under, next to|The cat is on the bed. The ball is under the chair.|The teddy is [on/in] the bed.|The shoes are [under/in] the chair.|The clock is [on/under] the wall.|The books are [in/on] the box.|The lamp is next [to/on] the bed.
+T Where’s Teddy?|🧸 Lily can’t find Teddy. He isn’t on the bed.|🪑 He isn’t under the chair. He isn’t in the box.|🐶 Then she looks at the dog.|Teddy is under the dog! They’re sleeping.
+Q T:Lily can’t find Teddy.|F:Teddy is on the bed.|F:Teddy is in the box.|T:Teddy is under the dog.|F:The dog is eating.
+D A: Where’s my ball?|B: Is it in the box?|A: No, it isn’t.|B: Is it under the bed?|A: Yes, it is! And my sock too!|B: Tidy your room!
+O 🛏️ bed,🪑 chair,🛋️ sofa,*🧸 teddy=You can’t sit on it.|💡 lamp,🕰️ clock,🖼️ picture,*🐟 fish=It’s an animal.|📚 book,✏️ pencil,🎒 bag,*🛁 bath=It isn’t for school.|🪞 mirror,🚪 door,🪟 window,*🍕 pizza=It isn’t in a bedroom.
+B What’s on your bed?|What’s under your bed?|Where’s the clock in this room?|Hide a pen. We guess: “Is it in …?”|What’s on your bedroom wall?|Name six things in a bedroom.
+P My bedroom|Draw a bed, a chair and a box.|Listen to a friend and draw: “A cat is on the bed.”|Compare your pictures.|There’s a … on the … and a … under the … .
+@20
+C Where do you live?|Is there a park near your home?|What shop do you like?|Who lives with you?
+W 🏢 flat|🏪 shop|📚 bookshop|🌳 park|🛋️ sofa|🖼️ poster|🏫 school|🛣️ street
+A Walk down the street!|Stop! A car!|Open the shop!|Go up to your flat!|Play in the park!|Knock on the door: knock, knock!
+G I live … He lives …|I live in a flat. Kim lives in a house.|I [live/lives] in a big flat.|Ben [lives/live] near the park.|[Where/What] do you live?|The shop is [open/an open].|There’s a poster [on/in] the wall.
+T Kim’s new flat|🏢 Kim lives in a new flat. It’s number 10.|🚪 She opens a door. “Who are you?” asks an old man.|😳 “Oh! Is this number 10?” – “No, it’s number 9!”|“Sorry!” says Kim. “Would you like a cookie?” asks the man.
+Q T:Kim’s flat is new.|F:Kim lives at number 9.|T:The old man lives at number 9.|F:The man is angry.|T:The man has got a cookie.
+D A: Where do you live?|B: I live in Park Street.|A: Me too! What number?|B: Number twelve.|A: I’m at number fourteen!|B: Let’s play in the park!
+O 🏪 shop,🏫 school,🏢 flat,*🍎 apple=It isn’t a building.|🌳 tree,🌸 flower,🌿 grass,*🖼️ poster=It isn’t in a park.|🛋️ sofa,🛏️ bed,🪑 chair,*🚗 car=It isn’t in a flat.|📚 bookshop,🧸 toy shop,👟 shoe shop,*🌳 park=You can’t buy things there.
+B What’s your address?|What’s in your street? Say three things.|What can you buy in a bookshop?|Flat or house: which do you like?|Who lives near you?|Is the shop open at night?
+P Our street|Draw a home on your paper. Write a number.|Put all the homes together: a street!|Walk along it and ask: “Who lives here?”|I live at number … . … lives next to me.
+@21
+C How do you go to school?|Have you got a bike?|Do you like cars or trains?|Can you see a bus now?
+W 🚲 bike|⛵ boat|🚌 bus|🚗 car|🚁 helicopter|🚚 lorry|✈️ plane|🚂 train
+A Drive a car!|Fly a plane!|Ride a bike!|Row a boat!|Be a train: choo choo!|Stop! Red light!
+G I go by …|I go to school by bus. Let’s go by train!|I go [by/on] car.|Dad [drives/drive] a lorry.|She’s [riding/driving] a bike.|Let’s [play/plays] with the train!|A plane can [fly/swim].
+T Bus, please stop!|🚌 Anna is on the bus. “Stop, please!” she says.|🚂 The bus doesn’t stop. It goes past a train!|⛵ It goes into the water. Now it’s a boat!|“Anna! Wake up!” says Mum. “It’s time for school.”
+Q T:Anna is on a bus.|F:The bus stops.|T:The bus goes into the water.|F:Dad says, “Wake up!”|T:Anna is sleeping.
+D A: Let’s play!|B: OK! I’ve got a car.|A: I’ve got a helicopter.|B: My car is fast! Vroom!|A: My helicopter can fly!|B: Can we swap?
+O 🚗 car,🚌 bus,🚚 lorry,*⛵ boat=It goes on water.|✈️ plane,🚁 helicopter,🚀 rocket,*🚂 train=It can’t fly.|🚲 bike,🛴 scooter,🛹 skateboard,*🚌 bus=It’s big.|🚗 car,🚲 bike,🚂 train,*🐴 horse=It’s an animal.
+B Name six ways to travel.|What can fly?|Make a noise: car, train, plane. We guess!|What’s fast? What’s slow?|What colour is a bus in your town?|Where do you want to go? How?
+P My super car|Draw a car that can fly and swim.|Give it a name and colours.|Take a friend for a ride!|This is my … . It can … and … !
+@22
+C What’s in your school bag?|What colour is your pencil?|Do you like your classroom?|How many books have you got?
+W 🏫 classroom|🧽 eraser|📄 paper|🖊️ pen|✏️ pencil|📏 ruler|📖 book|🎒 bag
+A Open your book!|Close your book!|Pick up your pencil!|Put your ruler on your head!|Show me your eraser!|Put your pen in your bag!
+G Have you got a …?|Have you got a ruler? – Yes, I have. / No, I haven’t.|Have you [got/get] a pen?|I’ve got [an/a] eraser.|[These/This] are my books.|The pen is [in/on] my bag.|I haven’t got [a/an] ruler.
+T The noisy bag|🎒 Sam’s bag is moving! “What’s in it?” asks the teacher.|✏️ Sam takes out a pencil, a ruler and a book.|🐸 Then a frog jumps out!|“That’s not a pencil,” says the teacher.
+Q T:The bag is moving.|T:Sam has got a ruler.|F:A cat jumps out.|F:The bag is the teacher’s.|T:There’s a frog in the bag.
+D A: Have you got an eraser?|B: Yes, here you are.|A: Thank you. Have you got a red pencil?|B: No, I haven’t. I’ve got a blue one.|A: That’s OK!|B: Let’s draw the sea!
+O ✏️ pencil,🖊️ pen,🖍️ crayon,*📏 ruler=You can’t write with it.|📖 book,📄 paper,📓 notebook,*🧦 sock=It isn’t for school.|🎒 bag,👜 handbag,🧳 suitcase,*🪑 chair=It isn’t a bag.|🧽 eraser,📏 ruler,✏️ pencil,*🚗 car=You can’t put it in a pencil case.
+B Name six school things.|What’s on your desk?|Ask a friend for a pen, politely.|How many pencils have you got?|What colour is your bag?|What isn’t in your bag today?
+P My bag|Draw your school bag, open and big.|Draw six things in it. One is funny!|Your friend finds the funny thing.|In my bag there’s a … , a … and a … !
+@23
+C What do you do at school?|Who sits next to you?|What’s on the wall?|Do you like English?
+W 👩‍🏫 teacher|🧑‍🎓 class|🖼️ painting|👓 glasses|🪑 desk|🚪 door|🧮 maths|🎵 music
+A Sit down!|Stand up!|Point to the board!|Write on the board!|Read a book!|Put your hand up!
+G There’s a … There are …|There’s a board. There are ten desks.|There’s [a/an] clock on the wall.|There [are/is] twelve children.|There [is/are] a teacher.|Is [there/this] a computer? – Yes, there is.|[How/What] many chairs are there?
+T The new teacher|👩‍🏫 There’s a new teacher today. She’s very small.|👓 She’s got big glasses and a big bag.|🎵 She opens the bag. There’s a drum in it!|Boom! Boom! “Good morning, class! Let’s sing!”
+Q T:The teacher is new.|F:The teacher is tall.|T:She’s got glasses.|F:There’s a cat in her bag.|T:The class sings.
+D A: Is this your classroom?|B: Yes, it is.|A: Where’s your desk?|B: It’s next to the window.|A: Who’s your teacher?|B: Miss Bell. She’s nice!
+O 👩‍🏫 teacher,🧑‍🎓 student,👧 girl,*🪑 desk=It isn’t a person.|🧮 maths,🎵 music,🎨 art,*🍔 burger=It isn’t a lesson.|🖼️ painting,🕰️ clock,🗺️ map,*🐘 elephant=It isn’t on the wall.|📖 read,✏️ write,👂 listen,*😴 sleep=You don’t do it in class!
+B What’s in your classroom? Say five things.|How many boys are there? How many girls?|What’s your favourite lesson?|Who’s wearing glasses?|Be the teacher for 20 seconds!|What colour is the door?
+P My super school|Draw a fantastic classroom.|Add a slide, a robot or a pool!|Tell the class.|In my classroom there’s a … and there are … .
+@24
+C What are you doing now?|What’s your teacher doing?|Do you like clapping games?|Can you count to twenty?
+W 👏 clap|🔢 count|📖 read|✍️ write|👉 point|📞 phone|🏃 run|🍽️ eat
+A Clap!|Count to five!|Read a book!|Write your name!|Point to the window!|Freeze! Don’t move!
+G What are they doing?|She’s reading. They’re clapping. I’m writing.|She’s [reading/read].|They [are/is] counting.|I’m [eating/eat] an apple.|What [are/is] you doing?|He [is/are] running.
+T What’s the class doing?|👩‍🏫 The teacher is on the phone.|👏 Ann is clapping. Tom is running. Bill is singing.|🚀 Sue is flying a paper rocket.|The teacher turns round. Now everyone is reading!
+Q T:The teacher is on the phone.|F:Ann is sleeping.|T:Tom is running.|F:Bill is flying a rocket.|T:At the end, the class is reading.
+D A: What are you doing?|B: I’m drawing a rocket.|A: Can I draw too?|B: Yes! What are you drawing?|A: I’m drawing an alien.|B: Great! He can sit in my rocket.
+O 👏 clap,✍️ write,👉 point,*🏃 run=You do it with your legs.|📖 read,🔢 count,✍️ write,*🍽️ eat=It isn’t for a lesson.|🚀 rocket,✈️ plane,🐦 bird,*📞 phone=It can’t fly.|🎤 sing,🥁 drum,👏 clap,*😴 sleep=It’s quiet.
+B Act! We say: “You’re …ing!”|What’s your friend doing?|Clap your name.|Count in twos: 2, 4, 6 …|What’s your mum doing now?|Do two things at the same time!
+P Busy classroom|Draw four children. They’re doing different things.|Write their names.|Ask a friend: “What’s … doing?”|Look! … is reading and … is jumping.
+@25
+C Which animals eat meat?|Are you afraid of bees?|What do bears eat?|Which animal is fast?
+W 🐻 bear|🐝 bee|🪰 fly|🐙 octopus|🕷️ spider|🦎 lizard|🐊 crocodile|🍖 meat
+A Fly like a bee: bzzz!|Walk like a bear!|Snap like a crocodile!|Move like an octopus!|Run like a lizard!|Eat like a hungry lion!
+G It eats … It lives in …|A bear eats fish. A bee likes flowers.|A crocodile [eats/eat] meat.|Bees [like/likes] flowers.|An octopus [lives/live] in the sea.|[Does/Do] a spider eat flies? – Yes, it does.|A cow [doesn’t/don’t] eat meat.
+T The animal race|🏁 Bear, Bee and Crocodile have a race.|🐻 Bear stops. He sees some fish. Yummy!|🐊 Crocodile stops. He’s tired. Zzz!|Bee flies and flies. Bee is the winner!
+Q T:Three animals have a race.|F:Bear sees some cake.|T:Crocodile is tired.|F:Bear is the winner.|T:Bee can fly.
+D A: Let’s play an animal game!|B: OK. Does it eat meat?|A: Yes, it does.|B: Does it live in water?|A: Yes! It’s got big teeth.|B: It’s a crocodile!
+O 🐝 bee,🪰 fly,🦋 butterfly,*🐻 bear=It can’t fly.|🐙 octopus,🐟 fish,🪼 jellyfish,*🦎 lizard=It isn’t in the sea.|🐊 crocodile,🦁 lion,🐯 tiger,*🐑 sheep=It doesn’t eat meat.|🕷️ spider,🐜 ant,🪰 fly,*🐘 elephant=It isn’t small.
+B Name five wild animals.|What does a spider eat?|How many legs has an octopus got?|Which animal is dangerous?|Bear or lion: who wins?|Be an animal. We ask questions!
+P Animal cards|Make a card: draw an animal.|Write: big or small? fast or slow? meat or plants?|Play with a friend. Compare cards!|My … is big. It eats … . It can … .
+@26
+C Have you got a pet?|How many pets do you want?|What do cats eat?|What’s a good name for a mouse?
+W 🐭 mouse|🐶 dog|🐱 cat|🐰 rabbit|🐹 hamster|🐟 fish|🦜 parrot|🐢 turtle
+A Feed the fish!|Walk the dog!|Hop like a rabbit!|Talk like a parrot!|Move like a turtle!|Be quiet like a mouse!
+G How many? How old?|How many pets have you got? How old is your dog?|How [many/old] cats have you got? – Two.|How [old/many] is your parrot? – It’s ten.|I’ve got three [fish/fishes].|One mouse, two [mice/mouses].|My dog [is/has] five.
+T Too many mice|🐭 Dan has got two pet mice.|🐁 On Monday there are six mice. On Tuesday there are twelve!|😱 “How many mice have you got?” asks Mum.|“Umm … twenty! Would you like one, Mum?”
+Q T:Dan has got pet mice.|F:On Monday there are two mice.|T:On Tuesday there are twelve.|F:Dad asks a question.|T:Now there are twenty mice.
+D A: Have you got a pet?|B: Yes! I’ve got a turtle.|A: How old is it?|B: It’s thirty!|A: Wow! It’s older than you!|B: Yes, and it’s very slow.
+O 🐶 dog,🐱 cat,🐹 hamster,*🐊 crocodile=It isn’t a good pet!|🐟 fish,🐢 turtle,🦆 duck,*🐱 cat=Cats don’t like water.|🐰 rabbit,🐭 mouse,🐹 hamster,*🦜 parrot=It’s a bird.|🥕 carrot,🧀 cheese,🐟 fish,*⚽ ball=You can’t eat it.
+B Name five pets.|What do rabbits eat?|How many pets are there in our class?|How old is your friend?|What pet do you want? Why?|Talk like a parrot: repeat your friend!
+P My dream pet|Draw your dream pet.|Write its name, age and favourite food.|Tell the class about it.|This is … . It’s … years old. It likes … .
+@27
+C What do you have for breakfast?|What’s your favourite dinner?|Do you like sweets?|What do you drink at lunch?
+W 🥣 breakfast|🍱 lunch|🍽️ dinner|🍬 sweets|🥛 milk|🍝 pasta|🍅 tomato|🧃 juice
+A Eat your breakfast!|Drink some milk!|Eat long pasta!|Say “Yum!”|Say “Yuck!”|Set the table!
+G I really like …|I really like pasta. She likes milk. He doesn’t like fish.|She [likes/like] sweets.|He [doesn’t/don’t] like tomatoes.|I have milk [for/in] breakfast.|Do you [want/wants] some juice?|We have dinner [in/on] the evening.
+T Breakfast for dinner|🌙 It’s evening. “What’s for dinner?” asks Tom.|🥣 “Breakfast!” says Dad. There are eggs and milk.|🍝 In the morning, Dad makes pasta for breakfast.|“Today is a funny day,” says Tom. “I like it!”
+Q T:It’s evening.|F:Dinner is pizza.|T:There are eggs.|F:They have pasta for lunch.|T:Tom likes the day.
+D A: I’m hungry!|B: Do you want some pasta?|A: Yes, please! I really like pasta.|B: And some tomatoes?|A: No, thank you.|B: OK. Enjoy your lunch!
+O 🥣 breakfast,🍱 lunch,🍽️ dinner,*🛏️ bed=You can’t eat it.|🥛 milk,🧃 juice,💧 water,*🍝 pasta=You can’t drink it.|🍬 sweets,🍫 chocolate,🍪 cookie,*🥕 carrot=It’s good for you!|🍅 tomato,🥒 cucumber,🥕 carrot,*🍞 bread=It isn’t a vegetable.
+B What do you have for lunch?|Name three things for breakfast.|What food don’t you like?|What does your dad like eating?|Sweets or fruit? Why?|Make the best dinner. What’s on the table?
+P Yum and Yuck|Draw two plates.|Put food you like on one and food you don’t like on the other.|Compare with a friend.|I really like … , but I don’t like … !
+@28
+C What food do you like on your birthday?|Can you cook?|What’s for dinner today?|What day is it today?
+W 📋 menu|🍕 pizza|🥪 sandwich|🌭 sausage|🥞 pancake|🍲 soup|🥗 salad|🍓 strawberry
+A Make a pizza!|Stir the soup!|Flip the pancake!|Cut the sandwich!|Ouch! It’s hot!|Give your friend some food!
+G On Monday I eat …|On Monday I eat pizza. On Tuesday I eat soup.|I eat soup [on/in] Monday.|We [have/has] pancakes on Sunday.|She [eats/eat] salad on Friday.|What [do/does] you eat on Tuesday?|[Let’s/Let] make pizza!
+T Pancake day|🥞 Grandma makes ten pancakes for the family.|🐶 One pancake goes up, up, up … and the dog eats it!|👨 Dad eats two. Mum eats two. Ben eats four.|“One for me!” says Grandma. “Mmm!”
+Q T:Grandma makes pancakes.|F:The cat eats a pancake.|T:Dad eats two pancakes.|F:Ben eats one pancake.|T:Grandma eats one too.
+D A: It’s my favourite food day!|B: What’s on the menu?|A: Pizza, salad and strawberries.|B: Who’s cooking?|A: You are!|B: Me? Oh no! OK, let’s cook!
+O 🍕 pizza,🥪 sandwich,🌭 hot dog,*🍓 strawberry=It’s a fruit.|🍲 soup,🥣 cereal,🍨 ice cream,*🥪 sandwich=You don’t need a spoon.|🥄 spoon,🍴 fork,🍽️ plate,*👟 shoe=You don’t eat with it.|📅 Monday,📆 Friday,🗓️ Sunday,*🥞 pancake=It isn’t a day.
+B Say the days of the week.|What’s on your pizza?|What do you eat on Sundays?|Who’s the best cook in your family?|Hot food or cold food?|Teach us: how do you make a sandwich?
+P My food day|Draw breakfast, lunch and dinner for one fantastic day.|Give the day a name.|Invite a friend!|It’s … Day! We eat … and drink … .
+@29
+C What’s your favourite toy?|What toys do you see in a toy shop?|Have you got a doll or a robot?|Do you play with a friend?
+W 🧸 teddy bear|🪆 doll|🤖 robot|🚂 toy train|🪁 kite|⚽ ball|🎲 board game|🪀 yo-yo
+A Hold a big teddy bear!|Play with a yo-yo!|Be a doll. Don’t blink!|Throw the ball!|Clean the toys!|Put the toys in the box!
+G He’s holding … She’s playing …|The girl is holding a doll. The boy is playing.|She’s [holding/hold] a teddy.|He’s [playing/play] with a train.|They [are/is] sitting on the floor.|How [much/many] is this robot?|I’d like [this/these] kite, please.
+T Night in the toy shop|🌙 The toy shop is closed. It’s dark.|🪆 The doll stands up. “Let’s play!” she says.|🤖 The robot is dancing. The teddy is singing.|Then the door opens. “Shhh!” All the toys sit down.
+Q T:The toy shop is closed.|F:It’s morning.|T:The doll talks.|F:The robot is singing.|T:The toys sit down.
+D A: Hello! Can I help you?|B: I’d like a toy for my sister.|A: How old is she?|B: She’s five.|A: Does she like dolls?|B: No, she likes robots!
+O 🧸 teddy,🪆 doll,🤖 robot,*🪀 yo-yo=It hasn’t got a face.|⚽ ball,🪁 kite,🚲 bike,*🎲 board game=You play it inside.|🚂 toy train,🚗 toy car,✈️ toy plane,*🍭 lollipop=You eat it.|🏪 shop,💰 money,🛍️ bag,*🛁 bath=It isn’t in a shop.
+B Name six toys.|What toy is good for a baby?|What’s your oldest toy?|You’re a toy! Which one? Show us.|Sell your pencil as a toy!|What toy do you want for your birthday?
+P Our toy shop|Draw a toy and write a price.|Put all the toys on a table: a shop!|Buy a toy from a friend.|How much is the … ? – It’s … . Here you are!
+@30
+C Do you like the park?|What do you do in the park?|Are you afraid of the dark?|What do monsters like?
+W 👾 monster|🌳 tree|🛝 slide|📺 watch TV|🚪 door|🛁 bath|🍎 apple|🦋 butterfly
+A Go down the slide!|Climb a tree!|Pick up an apple!|Hide behind a tree!|Wash your monster!|Wave to the monsters!
+G The monster is …ing|One monster is eating. Two monsters are running.|The red monster [is/are] sleeping.|Two monsters [are/is] playing.|It’s [behind/on] the tree. I can’t see it.|What’s the blue monster [doing/do]?|It’s [picking/pick] up an apple.
+T Monster hide and seek|👾 Three monsters are playing in the park.|🌳 One is behind the tree. One is under the slide.|🔎 “Where’s Momo?” Momo is very, very big.|He’s behind a small flower! “You can’t see me!” he says.
+Q T:There are three monsters.|F:They’re at school.|T:One is under the slide.|F:Momo is small.|T:Momo is behind a flower.
+D A: Let’s play hide and seek!|B: OK! One, two, three …|A: I’m behind the tree. Shhh!|B: Where are you?|A: I’m not here!|B: Ha! I can hear you!
+O 🌳 tree,🌸 flower,🌿 grass,*📺 TV=It isn’t in the park.|🛝 slide,🛴 scooter,⚽ ball,*🛁 bath=It isn’t for playing.|👾 monster,👹 ogre,👻 ghost,*🦋 butterfly=It isn’t scary.|🍎 apple,🍐 pear,🍊 orange,*🪨 stone=You can’t eat it.
+B What can you do in a park? Say four things.|What’s the monster doing? Act!|Where’s the best place to hide?|How many trees are near your home?|Pick up five things in ten seconds!|A monster is at your door. What do you say?
+P Monster park|Draw a park.|Put five monsters in it. They’re doing different things.|A friend asks: “What’s the green monster doing?”|The … monster is …ing.
+@31
+C How do you come to school?|What time do you go home?|Is your school near your home?|Who comes with you?
+W 🚌 school bus|🏠 home|🏫 school|🚶 walk|🛑 stop|👋 goodbye|🚪 open|🔒 close
+A Get on the bus!|Get off the bus!|Open the door!|Close the door!|Walk home!|Wave goodbye!
+G come and go|I go to school. I come home.|I [go/goes] to school by bus.|She [goes/go] home at two o’clock.|[Open/Opens] the door, please!|Let’s [go/going] home!|He [comes/come] to school with Mum.
+T The dog on the bus|🚌 The school bus stops. The children get on.|🐶 A dog gets on too! He sits next to Ann.|🏫 At school the dog gets off and goes to the classroom.|“Good morning, class,” says the teacher. “Woof!” says the dog.
+Q T:The children get on the bus.|F:A cat gets on the bus.|T:The dog sits next to Ann.|F:The dog goes to the shop.|T:The dog says “Woof!”
+D A: Hi! Are you going home?|B: Yes, I am. And you?|A: Me too. Do you go by bus?|B: No, I walk.|A: Let’s walk together!|B: Great! It’s a nice day.
+O 🚌 bus,🚗 car,🚲 bike,*🚪 door=You can’t go to school on it.|👋 goodbye,🙋 hello,😊 good morning,*🏫 school=You don’t say it when you meet someone.|🏠 home,🏫 school,🏪 shop,*🚶 walk=It isn’t a place.|🚪 door,🪟 window,📖 book,*🪨 stone=You can’t open it.
+B What do you say when you go home?|How do you go to the shop?|Open and close three things!|Who is the first at school?|What do you see on your way to school?|Fly, swim or drive to school? Why?
+P My way to school|Draw your home and your school.|Draw the way. What’s there?|Walk with your finger and tell a friend.|I go past the … and the … . Then I’m at school!
+@32
+C How old are you?|When’s your birthday?|Do you like parties?|What present do you want?
+W 🎂 birthday cake|🎉 party|🎁 present|🎈 balloon|🕯️ candle|🍬 sweets|🎵 music|📷 photo
+A Blow out the candles!|Open the present!|Dance to the music!|Eat some cake!|Say “cheese!” for a photo!|Sing “Happy Birthday”!
+G This is for you!|Happy birthday! This is for you. – Thank you!|Happy [birthday/birthdays]!|This present is [for/to] you.|She [is/has] seven today.|I’m [giving/give] Mum a flower.|[Thank/Thanks] you!
+T The big present|🎁 It’s Ben’s birthday. There’s a very big present.|📦 He opens it. There’s a small box in it.|🎀 He opens the small box. There’s a very small box!|In the very small box there’s a key … for a new bike!
+Q T:It’s Ben’s birthday.|F:The present is small.|T:There’s a box in the box.|F:There’s a ball in the very small box.|T:Ben’s got a new bike.
+D A: Happy birthday, Kim!|B: Thank you!|A: How old are you today?|B: I’m eight.|A: This is for you.|B: Wow! A kite! I love it!
+O 🎂 cake,🕯️ candle,🎁 present,*🧦 old sock=It isn’t for a party.|🎈 balloon,🎉 party,🎵 music,*📝 test=It isn’t fun!|🍬 sweets,🍰 cake,🍦 ice cream,*🎁 present=You can’t eat it.|7️⃣ seven,8️⃣ eight,9️⃣ nine,*🎂 cake=It isn’t a number.
+B Sing “Happy Birthday” to a friend.|How many candles do you need?|What’s a good present for Mum?|Who’s coming to your party?|What games do you play at a party?|Say thank you in three languages!
+P Birthday card|Fold a paper. Draw a cake.|Write “Happy birthday!” inside.|Give it to a friend.|Happy birthday, … ! This is for you.
+@33
+C Do you like the beach?|What do you do in the sea?|What do you take to the beach?|Is the sea hot or cold?
+W 🏖️ beach|☁️ cloud|🌊 sea|🐚 shell|☀️ sun|⛵ boat|🦀 crab|🏰 sandcastle
+A Swim in the sea!|Make a sandcastle!|Pick up a shell!|Walk like a crab!|Ouch! The sand is hot!|Jump over a wave!
+G I can see …|I can see a boat on the sea. I can see two crabs.|I can [see/sees] the sun.|The boat is [on/under] the sea.|There are three [shells/shell].|The sun [is/are] hot.|Let’s [swim/swimming]!
+T The crab and the shoe|🏖️ Dad’s shoes are on the beach.|🦀 A crab sees a shoe. “A nice house!” he says, and he goes in.|👟 Dad puts on his shoe. “Ouch!”|“This is my house!” says the crab.
+Q T:The shoes are Dad’s.|F:A fish goes in the shoe.|T:The crab likes the shoe.|F:Dad puts on his hat.|T:Dad says “Ouch!”
+D A: Let’s go to the beach!|B: Yes! Where’s my hat?|A: It’s in the beach bag.|B: And the ball?|A: The ball’s in the car.|B: OK! Let’s go!
+O 🏖️ sand,🐚 shell,🦀 crab,*❄️ snow=It isn’t on the beach.|☀️ sun,☁️ cloud,🌈 rainbow,*⛵ boat=It isn’t in the sky.|🐟 fish,🐙 octopus,🐬 dolphin,*🐄 cow=It isn’t in the sea.|🩳 shorts,🕶️ sunglasses,👒 hat,*🧤 gloves=You don’t need them on a beach.
+B What can you see at the beach?|What colour is the sea?|What’s in your beach bag?|Swim or play in the sand?|What do crabs do? Show us!|You find a big shell. What’s in it?
+P My beach|Draw the sea, the sand and the sun.|Add a boat, a shell and people.|Ask: “What can you see?”|I can see a … and three … .
+@34
+C Do you go to the park?|What animals are in the park?|Do you like the zoo?|What do you do on a sunny day?
+W 🦓 zebra|🌳 tree|🌸 flower|🐦 bird|🚲 bike|🪁 kite|🛝 slide|🧺 picnic
+A Go up the slide and down!|Fly a kite!|Look at the birds!|Smell the flowers!|Have a picnic!|Run round a tree!
+G Let’s …!|Let’s go to the park! – Good idea! / No, thanks.|Let’s [play/playing] football!|[Let’s/Let] have a picnic!|Can we [go/goes] to the zoo?|There’s a bird [in/under] the tree.|I [don’t/doesn’t] want to go home.
+T A zebra in the park|🌳 Grandpa and Mia are in the park.|🦓 “Look! A zebra!” says Mia. “No,” says Grandpa. “It’s a horse.”|🖤 The horse has got black and white stripes.|“Oh!” says Grandpa, and he puts on his glasses. “It’s a zebra!”
+Q T:Mia is with Grandpa.|F:They’re at the zoo.|T:Mia can see a zebra.|F:The zebra is brown.|T:Grandpa puts on his glasses.
+D A: What a nice day! Let’s go to the park.|B: Good idea! Let’s take the kite.|A: And some sandwiches.|B: Yes, let’s have a picnic!|A: Can the dog come?|B: Of course!
+O 🌳 tree,🌸 flower,🐦 bird,*🛏️ bed=It isn’t in a park.|🦓 zebra,🐼 panda,🐧 penguin,*🦊 fox=It isn’t black and white.|🪁 kite,🐦 bird,🦋 butterfly,*🛝 slide=It can’t fly.|🧺 basket,🥪 sandwich,🍎 apple,*📺 TV=You don’t take it on a picnic.
+B What’s in the park? Say five things.|Say three things with “Let’s …!”|What’s in your picnic basket?|What colour is a zebra?|Which game do you play in the park?|It’s raining! What do you do now?
+P Our picnic|Draw a picnic blanket with a friend.|Each of you draws four foods.|Sit down and “eat”!|Let’s have some … ! – Good idea!
+@35
+C What’s your favourite TV show?|Who do you have dinner with?|Where’s your mum now?|Are you angry or happy?
+W 😠 angry|📺 TV|🍽️ have dinner|👉 this|👈 that|✅ right|❓ who|📍 where
+A Look angry!|Look happy!|Watch TV!|Have dinner!|Point to this. Point to that!|Turn right! Turn left!
+G What? Who? Where?|What’s this? Who’s that? Where’s Dad?|[Who/Where] is that? – It’s my teacher.|[Where/What] is the cat? – Under the bed.|[What/Who] is this? – It’s a clock.|[This/These] is my friend.|What are [those/that]? – They’re birds.
+T Who’s in the kitchen?|📺 The family is watching TV. Crash! What’s that?|🍽️ “Who’s in the kitchen?” asks Dad.|🐱 He looks. The cat is on the table.|“What are you doing?” – “I’m having dinner!” thinks the cat.
+Q T:The family is watching TV.|F:Mum is in the kitchen.|T:The cat is on the table.|F:The cat is sleeping.|T:The cat is having dinner.
+D A: What’s that?|B: It’s a photo of my family.|A: Who’s this?|B: That’s my brother.|A: Where is he?|B: At the zoo. He’s next to a hippo!
+O ❓ who,❔ what,📍 where,*🐶 dog=It isn’t a question word.|😠 angry,😀 happy,😢 sad,*📺 TV=You can’t feel it.|🍽️ dinner,🥣 breakfast,🍱 lunch,*🛁 bath=You can’t eat it.|👨 dad,👩 mum,👧 sister,*🏠 house=It isn’t a “who”.
+B Ask three questions: what, who, where.|What’s this? (Point!)|Who’s the tallest here?|Where’s your bag?|Why are you happy today?|The answer is “Under the table!” What’s the question?
+P Photo questions|Draw a photo with two people and an animal.|Write: What? Who? Where?|Your friend asks and you answer.|Who’s this? – It’s … . Where is he? – He’s … .
+@36
+C What’s your favourite game?|Do you play computer games?|What do you do after school?|Do you like painting?
+W 🎮 computer game|📺 screen|🎨 painting|📖 reading|🎸 guitar|⚽ football|🦷 teeth|🎤 singing
+A Play a computer game!|Paint a picture!|Play the guitar!|Read a funny book!|Clean your teeth!|Kick a ball!
+G I like …ing|I like painting. She likes reading. I enjoy singing.|I like [painting/paint].|She [likes/like] playing football.|Do you like [reading/read]?|He [doesn’t/don’t] like singing.|My hobby [is/are] drawing.
+T Dad’s game|🎮 Tim is playing a computer game. “Dinner!” says Mum.|👨 “Can I try?” asks Dad. He sits down.|🌙 One hour. Two hours. Dad is playing!|“Dad, go to bed!” says Tim.
+Q T:Tim is playing a game.|T:Dad wants to try.|F:Mum is playing.|F:Dad plays for one minute.|T:Tim says, “Go to bed!”
+D A: What’s your hobby?|B: I like playing the guitar.|A: Cool! Can I listen?|B: Yes! Do you like singing?|A: I love singing!|B: Let’s make a band!
+O 🎸 guitar,🎤 sing,🎹 piano,*🎨 paint=It isn’t music.|⚽ football,🏀 basketball,🎾 tennis,*📖 reading=You sit down.|🎮 game,📺 TV,📱 phone,*🚲 bike=It hasn’t got a screen.|🖌️ brush,🖍️ crayon,🎨 paint,*⚽ ball=You can’t draw with it.
+B Name five hobbies.|What do you like doing at home?|What does your friend like doing?|Act a hobby. We guess!|What’s a boring hobby?|Teach us a game in 30 seconds.
+P Hobby poster|Draw yourself doing three hobbies.|Put a heart next to the best one.|Find a friend with the same hobby.|I like …ing and …ing. Do you like …ing?
+@37
+C Do you like sport?|Can you play tennis?|Who plays football in your family?|What do you need for basketball?
+W 🏸 badminton|⚾ baseball|🏀 basketball|🏒 hockey|🏓 table tennis|🎾 tennis|⚽ football|🏊 swimming
+A Throw a basketball!|Hit a tennis ball!|Kick a football!|Swim very fast!|Play table tennis: ping, pong!|You win! Jump!
+G Let’s play!|Let’s play tennis! He plays football on Sunday.|Let’s [play/plays] basketball!|She [plays/play] tennis.|Can you [play/playing] hockey?|I don’t [like/likes] baseball.|They [are/is] playing football.
+T The elephant team|⚽ The mice and the elephants are playing football.|🐘 The elephants are big, but they’re slow.|🐭 The mice are small, and they’re very fast!|The mice win: ten – zero! “Good game!” say the elephants.
+Q T:They’re playing football.|F:The elephants are fast.|T:The mice are small.|F:The elephants win.|T:The mice have got ten points.
+D A: Do you want to play tennis?|B: I can’t play tennis.|A: Can you play badminton?|B: Yes, I can!|A: Great! Let’s play in the park.|B: OK. I’ve got two rackets!
+O ⚽ football,🏀 basketball,🎾 tennis,*🏊 swimming=You don’t need a ball.|🎾 tennis,🏸 badminton,🏓 table tennis,*⚽ football=You play it with your feet.|🥅 goal,⚽ ball,👟 shoes,*🎻 violin=It isn’t for sport.|🏆 cup,🥇 medal,👏 clapping,*😢 crying=You don’t cry when you win!
+B Name six sports.|Act a sport. We guess!|What sport is on TV today?|How many players are there in a football team?|What’s your favourite team?|Running or swimming? Why?
+P Super team|Draw your sports team’s T-shirt.|Choose a name and an animal.|Make a team song and shout it!|We’re the … ! We can … ! Go, go, go!
+@38
+C What’s your favourite colour, food and animal?|What’s your favourite sport?|What do you like drawing?|What’s your friend’s favourite toy?
+W ⚾ baseball bat|🏒 hockey stick|🎣 fishing|🖼️ drawing|👽 alien|🎨 paint|⭐ favourite|❤️ love
+A Swing a baseball bat!|Catch a big fish!|Draw a heart!|Point to your favourite colour!|Be an alien!|Show me your favourite dance!
+G My favourite … is …|My favourite sport is hockey. What’s yours?|My favourite colour [is/are] blue.|What’s [your/you] favourite food?|[Her/She] favourite animal is a cat.|I [love/loves] fishing.|His favourite toys [are/is] cars.
+T Zig’s favourite things|👽 Zig the alien comes to our school.|🍎 “What’s your favourite food?” – “Pencils!” says Zig.|⭐ “What’s your favourite drink?” – “Paint!”|“And what’s your favourite place?” – “Here, with you!”
+Q T:Zig is an alien.|F:Zig likes eating apples.|T:Zig drinks paint.|F:Zig wants to go home.|T:Zig likes the school.
+D A: What’s your favourite animal?|B: It’s a horse. And yours?|A: I love dolphins.|B: What’s your favourite food?|A: Pizza!|B: Me too! High five!
+O 🎨 paint,🖍️ crayon,🖼️ drawing,*🎣 fishing=It isn’t art.|⚾ bat,🏒 stick,🎾 racket,*🧸 teddy=It isn’t for sport.|❤️ love,👍 like,⭐ favourite,*👎 don’t like=It isn’t a good feeling.|👽 alien,🛸 UFO,🚀 rocket,*🎣 fishing rod=It isn’t from space.
+B What’s your favourite day?|What’s your favourite word in English?|Ask your teacher about favourites!|What’s your mum’s favourite food?|Say three things you love.|What’s your favourite place? Why?
+P My favourites star|Draw a big star with five points.|Draw a favourite in each: food, animal, colour, toy, sport.|Find a friend with the same favourite.|My favourite … is … . What’s yours?
+@39
+C How many feet have you got?|How many teeth has a baby got?|How many children are here?|What have you got two of?
+W 🦶 foot|👣 feet|👨 man|👬 men|🐭 mouse|🐁 mice|🧒 child|🦷 tooth
+A Stamp one foot!|Stamp two feet!|Show me your teeth!|Two children, stand up!|Walk like a tall man!|Put one hand and one foot up!
+G One foot, two feet|one man – two men · one child – two children · one mouse – two mice|I’ve got two [feet/foots].|There are three [children/childs].|Two [men/mans] are walking.|[These/This] mice are small.|A baby has got two [teeth/tooths].
+T Too many feet|🐛 Cathy is a caterpillar. She’s got sixteen feet!|👟 In the shoe shop she says, “Sixteen shoes, please.”|⏰ One shoe, two shoes, three shoes … it’s night now!|“Oh no,” says Cathy. “I don’t like the colour.”
+Q T:Cathy has got sixteen feet.|F:She’s in a toy shop.|T:She wants shoes.|F:She’s very fast.|T:She doesn’t like the colour.
+D A: How many feet has a dog got?|B: It’s got four feet.|A: How many feet has a bird got?|B: Two feet.|A: And how many feet has a fish got?|B: Ha ha! Zero!
+O 👣 feet,🐁 mice,👬 men,*🧒 child=It’s one, not two.|🦶 foot,🦷 tooth,👃 nose,*👟 shoe=It isn’t part of your body.|🐱 cat,🐶 dog,🐴 horse,*🦆 duck=It’s got two feet.|👨 man,👩 woman,🧒 child,*🐭 mouse=It’s an animal.
+B Say it for two: foot, man, child, mouse.|How many feet are there in this room?|How many teeth have you got? Count!|Show me two hands and one foot!|What animal has got eight legs?|Make a sentence with “mice”.
+P How many?|Draw a funny family of feet, mice and men.|Hide different numbers of things.|Your friend counts them.|How many … are there? – There are … !
+@40
+C When do you get up?|What do you do at night?|Do you like mornings?|When do you play?
+W 🌅 morning|☀️ afternoon|🌇 evening|🌙 night|⏰ get up|🛌 go to bed|⭐ star|🥣 have breakfast
+A Get up!|Clean your teeth!|Have breakfast!|Go to school!|Say good night!|Go to sleep. Shhh!
+G in the morning, at night|I get up in the morning. I sleep at night.|I get up [in/at] the morning.|I sleep [at/on] night.|She [goes/go] to bed at nine o’clock.|Good [morning/night]! Wake up!|We [have/has] dinner in the evening.
+T The owl and the bird|🐦 In the morning Bird sings. “Get up, Owl!”|🦉 “Shhh! I’m sleeping,” says Owl.|🌙 At night Owl sings. “Get up, Bird!”|“Shhh! I’m sleeping,” says Bird. “Good night, Owl!”
+Q T:Bird sings in the morning.|F:Owl sleeps at night.|T:Owl sings at night.|F:Bird gets up at night.|T:Bird says good night.
+D A: Good morning! What time is it?|B: It’s seven o’clock. Get up!|A: No! I’m tired.|B: It’s time for breakfast.|A: What’s for breakfast?|B: Pancakes! – I’m up!
+O 🌅 morning,🌇 evening,🌙 night,*🍎 apple=It isn’t a time of day.|⭐ star,🌙 moon,🦉 owl,*☀️ sun=You don’t see it at night.|⏰ get up,🥣 breakfast,🪥 clean teeth,*🛌 go to bed=You do it at night.|🛏️ bed,😴 sleep,🧸 teddy,*🏃 run=You don’t do it in bed.
+B What do you do in the morning? Say three things.|What do you do in the evening?|What animals come out at night?|Say good morning in a sleepy voice.|When do you do homework?|Day or night: which do you like? Why?
+P Day and night|Fold your paper: one side day, one side night.|Draw what you do.|Tell a friend.|In the morning I … . At night I … .
+@41
+C Do you like trains?|Have you ever been on a plane?|Where do you want to go?|What can you see from a train?
+W 🚂 train|⛵ boat|✈️ plane|🎫 ticket|🛞 wheel|🧳 suitcase|🚉 station|🚢 ship
+A Get on the train!|Show your ticket!|Fly like a plane!|Row, row, row your boat!|Pull your suitcase!|Look out of the window!
+G from … to …|The train goes from Kostanay to Astana.|The bus goes from school [to/at] the park.|A car has got four [wheels/wheel].|A boat goes [on/under] water.|A plane [is/are] fast.|Can I have a [ticket/tickets], please?
+T Where’s the train going?|🚂 Grandma gets on a train. “To the sea, please!”|❄️ She looks out. There’s snow! There are mountains!|🎫 “Your ticket, please. This train goes to the mountains!”|“Oh!” says Grandma. “Then I need a hat, not shorts!”
+Q T:Grandma is on a train.|F:She wants to go to school.|T:There’s snow.|F:The train goes to the sea.|T:Grandma needs a hat.
+D A: Two tickets, please!|B: Where to?|A: To the sea.|B: Here you are. The train’s there.|A: Is it a fast train?|B: Yes! Quick, get on!
+O 🚂 train,🚌 bus,🚗 car,*⛵ boat=It hasn’t got wheels.|🚢 ship,⛵ boat,🐟 fish,*✈️ plane=It isn’t in the water.|🎫 ticket,🧳 suitcase,🗺️ map,*🛁 bath=You don’t take it on a trip.|🚉 station,✈️ airport,🚏 bus stop,*🍰 cake=You eat it.
+B What’s got wheels? Say four things.|How do you go to Astana?|What’s in your suitcase?|Make a train with the class!|What’s big and goes on the sea?|Plane or boat? Why?
+P Paper plane trip|Make a paper plane.|Write where it goes: from … to …|Fly it! Where does it land?|My plane goes from … to … !
+@42
+C Has your mum got a phone?|What colour is it?|Who do you phone?|What games are on the phone?
+W 📱 phone|🏪 shop|🚪 shop door|📷 camera|👜 handbag|🎧 headphones|🔎 find|💬 message
+A Phone a friend!|Take a photo!|Send a message!|Look for your phone!|Put on headphones and dance!|Ring ring! Answer the phone!
+G Where is it? Has he got it?|Where’s my phone? It’s in your bag. I’ve got it!|My phone is [in/on] my bag.|[Has/Have] she got a phone?|I can’t [find/finds] it.|The shop door [is/are] open.|He’s [talking/talk] on the phone.
+T Ring! Ring!|📱 Mum can’t find her phone. “Phone me!” she says to Dad.|🔔 Ring! Ring! It’s in the kitchen.|🧊 Ring! Ring! It’s in the fridge!|The phone is next to the milk. It’s very cold.
+Q T:Mum can’t find her phone.|F:Dad has got it.|T:The phone is in the kitchen.|F:It’s under the table.|T:It’s next to the milk.
+D A: Hello! Is that Ann?|B: Yes! Who’s that?|A: It’s Dan. What are you doing?|B: I’m watching TV. And you?|A: I’m at your door!|B: Ha ha! Come in!
+O 📱 phone,💻 computer,📺 TV,*👜 handbag=It hasn’t got a screen.|📷 camera,🎧 headphones,📱 phone,*🍌 banana=It’s food.|💬 message,📞 call,✉️ letter,*🧦 socks=You can’t say hello with them.|🏪 shop,🚪 door,🪟 window,*🐘 elephant=It isn’t in a street.
+B What can you do with a phone?|Phone your partner. Say hello!|Where’s your mum’s phone now?|What’s your favourite game on a phone?|Say a phone number. We write it!|No phone today! What do you do?
+P My phone|Cut paper and make a phone.|Draw five apps on the screen.|Phone a friend and talk!|Hello! It’s … . What are you doing?
+@43
+C What do you say in the morning?|What do you say when you go home?|What do you say at dinner?|Who do you talk to every day?
+W 👋 wave|🧴 bottle|🚉 station|🍔 burger|🙏 please|😊 thank you|🙋 hello|🌙 good night
+A Wave goodbye!|Say “Please!”|Say “Thank you!”|Say “Sorry!”|Whisper “Good night!”|Shout “Hooray!”
+G What do you say?|Please. · Thank you. · Sorry! · Well done! · Goodbye!|Can I have a burger, [please/thank you]?|Here you are. – [Thank you/Please]!|Oh no! I’m [sorry/please].|It’s night. Good [night/morning]!|You win! [Well done/Sorry]!
+T The polite parrot|🦜 Polly the parrot can say “Please!”|🍪 “Cookie, please!” says Polly. She gets a cookie.|🍪 “Cookie, please! Cookie, please!” She gets ten!|Now Polly has a new word: “Sorry! No more!”
+Q T:Polly is a parrot.|T:Polly says “please”.|F:Polly wants a burger.|F:Polly gets one cookie.|T:Polly says “sorry”.
+D A: Hello! A burger, please.|B: Here you are.|A: Thank you!|B: Would you like some water?|A: Yes, please. Oh! Sorry!|B: That’s OK. Here’s a new bottle.
+O 🙏 please,😊 thank you,🙇 sorry,*🍔 burger=You can’t say it to be nice.|🙋 hello,👋 hi,😊 good morning,*🌙 good night=You say it when you go to bed.|🧴 bottle,☕ cup,🥛 glass,*🚉 station=You can’t drink from it.|😀 happy,😄 laugh,🥳 party,*😡 angry=It isn’t nice.
+B Say four nice words.|You step on a foot. What do you say?|A friend gives you a present. What do you say?|Say “Hello” in three languages.|Ask for water politely.|Make a funny conversation with a friend!
+P Speech bubbles|Draw two people or animals.|Give each a speech bubble.|Write what they say and act it!|“ … , please!” – “Here you are!” – “ … !”
+@44
+C What do you like?|Which hand do you write with?|What’s your story about?|What are you good at?
+W ✍️ write|🤚 left hand|✋ right hand|📖 story|😀 me|🧑‍🤝‍🧑 friends|🎂 age|❤️ like
+A Put up your left hand!|Put up your right hand!|Write with your left hand!|Shake hands with a friend!|Point to yourself!|Hug yourself!
+G About me|I’m seven. I’ve got a sister. I like music. I can swim.|I [am/have] seven.|I’ve [got/get] brown eyes.|I [like/am like] music.|I [can/am can] swim.|My friends [are/is] nice.
+T The story about me|📖 “Write a story about you,” says the teacher.|✍️ Pat writes: “I’m Pat. I’m eight. I can fly.”|🦸 “Can you fly, Pat?” asks the teacher.|“Yes! In my story, I can!” says Pat.
+Q T:The class is writing stories.|F:Pat is seven.|T:Pat writes, “I can fly.”|F:Pat’s story is about a dog.|T:The teacher asks a question.
+D A: Tell me about you!|B: I’m Leo. I’m nine.|A: What do you like?|B: I like music and football.|A: Can you write stories?|B: Yes! With my left hand!
+O 🤚 left hand,✋ right hand,👆 finger,*🦶 foot=You can’t write with it.|📖 story,📄 page,✍️ write,*🏊 swim=It isn’t about books.|😀 me,🧑‍🤝‍🧑 friends,👩 mum,*🪑 chair=It isn’t a person.|6️⃣ six,7️⃣ seven,8️⃣ eight,*❤️ heart=You can’t be “heart” years old.
+B Say three things about you.|Say three things about your friend.|Write your name with your other hand!|What’s the same about you two?|What’s special about you?|Tell a one-minute story about you.
+P All about us|Draw your face in a big circle.|Write: I’m … . I like … . I can … .|Put all the faces on the wall. Who is it?|I’m … . I like … . I can … .
+@45
+C What’s your favourite thing in this book?|What can you say in English now?|What’s your favourite game in class?|Are you happy today?
+W 🏁 end|🎲 dice|🟢 start|🔤 alphabet|🏆 winner|⭐ star|👏 clap|📚 book
+A Throw the dice!|Clap for your friends!|Sing the alphabet!|Jump three times!|Shake hands with the winner!|Say “Hooray! We did it!”
+G What can we say now?|I can say … I’ve got … I like … There’s …|I [can/cans] speak English!|There [is/are] a star on my book.|I’ve [got/get] a lot of friends.|We [like/likes] English.|These [are/is] my favourite books.
+T The last page|📚 It’s the last page of the book. “I’m sad,” says Kim.|⭐ “Look!” says the teacher. “There’s a star for you.”|📖 “And here’s a new book!”|Kim opens it. “Page one! Let’s start!”
+Q T:It’s the last page.|T:Kim is sad.|F:The teacher gives her a cake.|T:There’s a new book.|F:Kim closes the new book.
+D A: Throw the dice!|B: It’s a five! One, two, three, four, five.|A: Say five animals.|B: Cat, dog, duck, fish, frog!|A: Well done! You’re at the end!|B: Hooray! I’m the winner!
+O 🎲 dice,🏁 end,🟢 start,*🍕 pizza=It isn’t in a board game.|🏆 cup,⭐ star,🥇 medal,*🧦 sock=It isn’t a prize.|🅰️ A,🅱️ B,🅾️ O,*3️⃣ three=It isn’t a letter.|👏 clap,🥳 party,😀 smile,*😢 cry=You aren’t happy.
+B Say ten English words!|Name five animals, five colours, five foods.|Say the alphabet very fast!|Say something nice to a friend.|What’s your favourite English word?|Sing a song in English!
+P Our board game|Draw a road with 12 squares: start to end.|Write a task in each: “Say 3 colours!”|Play with a dice!|It’s my turn! – Say … ! – Well done!

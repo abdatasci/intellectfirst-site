@@ -1,0 +1,72 @@
+@1
+T The clock that ran too fast|Oscar’s clock is broken, but he doesn’t know.|He gets up at what he thinks is seven o’clock. It’s dark outside.|He has breakfast, gets dressed and walks to school.|Nobody is there! Only a cat is sitting at the door.|Then a police officer says, “Go home, young man. It’s three in the morning!”
+Q T:Oscar’s clock is broken.|F:It’s sunny outside.=dark|T:He has breakfast.|F:A dog is at the school door.=a cat|F:It’s really seven o’clock.=three in the morning
+S ⏰ Oscar’s clock is broken.|🥣 He has breakfast in the dark.|🏫 He walks to school. Nobody is there!|👮 “Go home! It’s three in the morning!”
+B What time do you get up on Sundays?|What do you do after dinner?|Name six things you do every day.|Who gets up first in your family?|Mime your morning. We say it!|What’s the best time of the day? Why?
+P My day in a circle|Draw a big circle and make it a clock.|Draw six things you do and write the times.|Tell your partner about your day.|I … at … o’clock. Then I … .
+@2
+T Which twin?|Rick and Mick are twins. They’ve got fair, curly hair.|They look the same, and teachers always mix them up.|“I want to be different!” says Rick, and he goes to the hairdresser.|“I want to be different!” says Mick, and he goes too.|On Monday two bald boys come to school. They look the same again!
+Q T:Rick and Mick are twins.|F:They’ve got straight hair.=curly|T:Teachers mix them up.|F:They go to the hairdresser together.=they don’t know|T:They look the same again.
+S 👬 Rick and Mick look the same.|💈 Rick goes to the hairdresser.|✂️ Mick goes to the hairdresser too.|👨‍🦲 Now they are both bald!
+B Describe your best friend’s hair.|Who’s the tallest in your class?|Do you know anyone with a beard?|Describe a film star. We guess!|How are you and your partner different?|You can have any hair for a day. What’s it like?
+P Guess who|Draw four different faces.|Give them names, hair, glasses or a beard.|Your partner asks questions to find the right person.|Has he got … ? Is she … ?
+@3
+T The lost tourist|A tourist asks Dina, “Where’s the museum?”|“It’s next to the library, opposite the park,” says Dina.|He walks past the cinema, turns left … and comes back to Dina.|“Where’s the museum?” he asks again. He does this three times!|So Dina walks with him. He’s holding his map upside down.
+Q T:The tourist wants the museum.|F:It’s next to the hospital.=the library|T:He comes back to Dina.|F:He asks five times.=three times|T:His map is upside down.
+S 🗺️ A tourist looks at his map.|🎬 He walks past the cinema.|🔄 He comes back to Dina again!|🏛️ Dina walks with him to the museum.
+B Name six places in a town.|What’s next to your school?|What can you do in a library?|Tell us the way from the door to your desk.|What’s your favourite place in town? Why?|Your town needs a new building. What is it?
+P My town map|Draw a map with six buildings and a park.|Write the names on the map.|Give your partner directions.|Go straight on. Turn left. It’s next to the … .
+@4
+T Who is the best?|“I’m bigger than you,” says Elephant to Monkey.|“I’m taller than you,” says Giraffe.|“And I’m faster than you,” says Tiger.|Then a banana falls into a small hole. Nobody can get it.|Monkey puts in his little hand. “Small is good!” he says and eats it.
+Q T:Elephant is bigger than Monkey.|F:Giraffe is faster than Tiger.=Tiger is faster|T:A banana falls into a hole.|F:Tiger gets the banana.=Monkey|T:Monkey eats the banana.
+S 🐘 “I’m bigger than you!”|🦒 “I’m taller than you!”|🕳️ A banana falls into a hole.|🐒 Monkey gets it with his small hand!
+B Name eight zoo animals.|Which is faster: a tiger or a penguin?|Which animal is the funniest?|Compare a lion and a monkey.|Walk like a kangaroo and a penguin!|Are zoos good or bad for animals? Why?
+P Animal top five|Choose five animals.|Put them in order: from the smallest to the biggest.|Make three sentences to compare them.|A … is …er than a … .
+@5
+T The snowman’s holiday|Sid the snowman is cold every day. “I want some sun!” he says.|He takes the train to a hot beach.|He puts on sunglasses and sits on the sand.|“Why are my feet wet?” he asks. His nose falls off!|A girl runs with him to an ice cream shop. Now Sid works there.
+Q T:Sid wants some sun.|F:He goes by plane.=by train|T:He puts on sunglasses.|F:His hat falls off.=his nose|T:Sid works in an ice cream shop.
+S ⛄ Sid the snowman is cold.|🏖️ He goes to a hot beach.|💧 Oh no! Sid is getting smaller!|🍦 Now he works in an ice cream shop.
+B Name six weather words.|What was the weather like yesterday?|What do you do on a rainy day?|What do you wear when it’s windy?|Be a weather presenter for 20 seconds!|Which month has the best weather? Why?
+P Weather diary|Draw a table with seven days.|Draw the weather and one activity for each day.|Read your diary to a partner.|On Monday it’s … , so I … .
+@6
+T The lion’s bad day|All the animals are afraid today. Lion is roaring very loudly.|“He’s angry!” says Zebra. “He’s hungry!” says Rabbit.|Little Mouse goes to him. “What’s the matter, Lion?”|“I’ve got toothache,” says Lion, and he cries.|Mouse pulls out a small bone. Now Lion is happy, and so is Zebra!
+Q T:Lion is roaring.|F:Rabbit thinks he is tired.=hungry|T:Mouse talks to Lion.|F:Lion has a headache.=toothache|T:Mouse helps Lion.
+S 🦁 Lion is roaring. Is he angry?|🐭 Mouse asks, “What’s the matter?”|🦷 Lion has got toothache.|😊 Mouse helps, and Lion is happy.
+B Name six feelings.|How do you feel before a test?|What do you do when you have a cold?|Show a feeling with your face. We guess!|When were you last very tired?|How can you make a sad friend happy? Say three things.
+P Feelings dice|Draw a dice with six faces and a feeling on each.|Cut it out and make it.|Throw it and say a sentence!|I’m … when … .
+@7
+T The worst team|The Blue Socks are the worst basketball team in town.|They always lose, but they never stop smiling.|One day the ball gets stuck on a very high wall.|Little Nur climbs up and throws it down. It goes into the basket!|The Blue Socks win for the first time. They still don’t know how!
+Q T:The team is called the Blue Socks.|F:They play hockey.=basketball|F:They are always angry.=they’re always smiling|T:Nur climbs a wall.|T:The team wins.
+S 🏀 The Blue Socks always lose.|🧱 The ball is on a high wall!|🧗 Nur climbs up and throws it.|🏆 They win for the first time!
+B Name eight sports.|How often do you do sport?|What sport do you play in winter?|Which sport is dangerous? Why?|Mime a sport in slow motion!|What’s better: to win or to have fun?
+P Sports survey|Choose three sports.|Ask five friends: “How often do you …?”|Draw a chart and tell the class.|Two people play … every week. Nobody … .
+@8
+T The quiet picnic|Last Sunday we wanted a quiet picnic by the river.|First a cow ate our salad.|Then a duck took Dad’s sandwich, and it started to rain.|We ran to the car and had biscuits and cold tea there.|“That was the best picnic!” said my little sister. And it was.
+Q T:The picnic was on Sunday.|F:A cow ate the cake.=the salad|T:A duck took a sandwich.|F:It snowed.=it rained|T:They ate biscuits in the car.
+S 🧺 The family had a picnic.|🐄 A cow ate the salad.|🌧️ It started to rain.|🚗 They ate biscuits in the car.
+B What did you do last Saturday?|Say the past: go, eat, take, run, have.|What did you eat yesterday?|Where did you go last summer?|Tell us two true things and one false thing about last week.|What was the funniest thing last weekend?
+P My weekend comic|Draw four boxes.|Draw four things you did last weekend.|Write one sentence under each and read them.|First I … . Then I … . In the end … .
+@9
+T The slow waiter|Mr Bear comes to the café at ten and asks for pancakes.|The waiter is a snail. He’s very polite and very slow.|At eleven he brings the fork. At twelve he brings the plate.|At one o’clock the pancakes are here, but Mr Bear is asleep.|“Excuse me, sir,” says the snail. “Would you like some tea?”
+Q T:Mr Bear wants pancakes.|F:The waiter is a turtle.=a snail|F:The fork comes at twelve.=at eleven|T:Mr Bear falls asleep.|F:The snail is rude.=very polite
+S 🐻 Mr Bear wants pancakes.|🐌 The waiter is a snail.|😴 The pancakes come, but Mr Bear is asleep!|🍵 “Would you like some tea?”
+B What would you like for lunch?|Name six things on a menu.|What’s on your favourite pizza?|Be a waiter. Ask your friend three questions!|What do people eat in Kazakhstan?|Invent a sandwich. Would we like it?
+P Our café|Make a group of three and choose a café name.|Write a menu with prices.|Act: two customers and a waiter.|Would you like … ? – Yes, please. I’d like … .
+@10
+T Job swap day|Today everybody has a different job.|The dentist drives the bus, and he looks at everyone’s teeth.|The farmer is the teacher, and there are chickens in the classroom!|The pilot is the cook. He throws the pancakes very high.|At six o’clock they say, “That was fun, but my job is the best!”
+Q T:The dentist drives the bus.|F:The farmer is the cook.=the teacher|T:There are chickens at school.|F:The pilot makes soup.=pancakes|T:They like their own jobs.
+S 🚌 The dentist drives the bus.|🐔 The farmer brings chickens to school.|🥞 The pilot throws the pancakes!|😄 “My job is the best!”
+B Name eight jobs.|What does a firefighter do?|Where does a nurse work?|Mime a job. We ask: “Do you work …?”|What job is good for you? Why?|Which job can a robot do? Which one can’t it do?
+P Job riddles|Choose three jobs.|Write a riddle for each: where, what, clothes.|Read them. The class guesses.|I work in a … . I wear … . I … . Who am I?
+@11
+T The cow on the mountain|In Grandpa’s village there’s a cow called Daisy.|One morning she isn’t in the field.|We look in the forest and by the river. No cow!|Then we look up. Daisy is at the top of the mountain!|“She likes the view,” says Grandpa. “She goes there every Sunday.”
+Q T:Daisy is a cow.|F:She’s in the field.=on the mountain|T:They look in the forest.|F:Grandpa is surprised.=he knows about it|T:Daisy goes there on Sundays.
+S 🌾 Daisy isn’t in the field.|🌲 They look in the forest.|⛰️ Daisy is on the mountain!|👴 “She likes the view,” says Grandpa.
+B Name six things in the countryside.|Is there a river near your town?|What animals live on a farm?|What can you hear in a forest?|City or village: where do you want to live? Why?|You have a day in the mountains. What do you do?
+P My village|Draw a village with a river, a farm and a forest.|Add people and animals.|Ask your partner three “Is there …?” questions.|Is there a … ? – Yes, there is. It’s near the … .
+@12
+T The heavy suitcase|Aunt Olga is going to an island for two days.|She wants to take ten hats, six books and a lamp.|Her suitcase is so heavy that nobody can carry it.|At the hotel she opens it. Her cat jumps out!|“Now I know why it was so heavy,” she says. “And where are my hats?”
+Q T:She’s going to an island.|F:She’s going for two weeks.=two days|T:The suitcase is heavy.|F:Her dog is in the suitcase.=her cat|F:She finds ten hats.=the hats aren’t there
+S 🧳 Aunt Olga has a big suitcase.|🏝️ She travels to an island.|🐈 Her cat jumps out!|👒 “Where are my hats?”
+B Name eight things for a holiday.|Where do you want to go?|Beach or mountains? Why?|What do you do on a long trip?|You can take only three things. What are they?|What do you say at a hotel? Act it!
+P Holiday advert|Choose a place for a dream holiday.|Draw it and write three things you can do there.|Sell your holiday to the class!|Come to … ! You can … . Don’t forget your … !

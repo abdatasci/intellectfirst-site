@@ -505,7 +505,8 @@ export default async (req) => {
         if (b.end) e.end = String(b.end); if (b.teacherId) e.teacherId = String(b.teacherId);
         e.checkIn = new Date(b.checkIn).toISOString(); e.lateMin = Math.round((Date.parse(b.checkIn) - at) / 60000);
         if (b.by) e.by = b.by; delete e.noShow; delete e.alerted; e.cancelled = false;
-        if (b.min != null) { if (+b.min > 0) e.min = Math.round(+b.min); else delete e.min; }   // the length actually taught, when it differs from the timetable (payroll)
+        if (b.min != null) { if (+b.min > 0) e.min = Math.round(+b.min); else delete e.min; }
+        if (b.free != null) { if (b.free) e.free = true; else delete e.free; }   // a free lesson (e.g. compensation): counted as taught, not paid   // the length actually taught, when it differs from the timetable (payroll)
         e.correctedAt = new Date().toISOString(); e.correctedBy = 'Director (via Claude)'; if (b.note) e.note = String(b.note).slice(0, 200);
         await st.setJSON(key, L); return json({ ok: true, entry: e });
       }
@@ -515,7 +516,7 @@ export default async (req) => {
       return json({ ks: !!k.ks, kt: !!k.kt });
     }
     if (path === 'monthrows' && (method === 'GET' || method === 'POST')) { const { ensureMonthRows } = await import('../lib/monthrows.mjs'), m = url.searchParams.get('month') || ''; if (!/^\d{4}-\d{2}$/.test(m)) return fail(400, 'month'); return json(await ensureMonthRows(m, { dry: method === 'GET' })); }
-    if (path === 'paysoon' && method === 'GET') { const P = await import('../lib/paysoon.mjs'), it = await P.paymentsAhead(+url.searchParams.get('days') || 7); return json({ items: it, text: P.aheadText(it) }); }
+    if (path === 'paysoon' && method === 'GET') { const P = await import('../lib/paysoon.mjs'), it = await P.paymentsAhead(+url.searchParams.get('days') || 7, { overdue: true }); return json({ items: it, text: P.aheadText(it) }); }
     if (path === 'alerts' && method === 'GET') {
       const today = /^\d{4}-\d{2}-\d{2}$/.test(url.searchParams.get('date') || '') ? url.searchParams.get('date') : new Date(Date.now() + 5 * 3600e3).toISOString().slice(0, 10);
       const [G, S, Att, P] = await Promise.all(['groups', 'students', 'attendance', 'payments'].map(getColl));

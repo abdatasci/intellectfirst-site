@@ -1,0 +1,72 @@
+@1
+T The timetable mistake|On Monday morning there was a new timetable on the school door.|It said: PE, PE, art, lunch, lunch, music, PE.|Everybody was delighted, except the maths teacher.|By Thursday the pupils were tired, hungry for science and bored with football.|“Please can we have maths?” they asked. The head teacher smiled. “It was only an experiment!”
+Q T:The new timetable had a lot of PE.|F:The maths teacher was delighted.=not happy|F:The pupils loved it all week.=they were bored by Thursday|T:They asked for maths.|T:The head teacher was doing an experiment.
+S 📋 There is a strange new timetable.|⚽ The pupils play football all day.|🥱 By Thursday they are tired and bored.|➕ “Please can we have maths?”
+B Name six school subjects in ten seconds.|Which subject is the most useful? Why?|What do you usually do on Wednesdays?|Describe a subject. We guess it!|What new subject should schools have?|Should children have homework every day? Give two reasons.
+P The perfect timetable|Work in pairs. Plan a perfect school week.|Invent two new subjects.|Present it. The class asks questions and votes.|On Tuesdays we have … because … .
+@2
+T The bottle from the ocean|Aida found an old bottle on a beach in the south of the country.|Inside there was a map with a volcano, a bridge and a red flag.|She posted a photo of it online, and a boy called Mateo wrote back.|“I drew that map five years ago! I live on the other side of the ocean.”|Now they write to each other every week and are planning to meet.
+Q T:Aida found a bottle on a beach.|F:There was money in it.=a map|T:The map showed a volcano.|F:Mateo drew the map last year.=five years ago|F:They met last week.=they are planning to meet
+S 📜 Aida finds a bottle on the beach.|🗺️ There is a map inside.|💻 She puts a photo online.|🌍 A boy across the ocean answers!
+B Name three deserts, oceans or big cities.|What’s in the north of your country?|What does a compass do?|Describe a country. We guess it!|Jungle or desert: where could you live for a week? Why?|You write a message for a bottle. What does it say?
+P Invent a country|Draw a map with a desert, a jungle and a capital city.|Design a flag and write three facts.|Present your country like a tour guide.|In the north of … there is … . People here … .
+@3
+T The robot journalist|In 2060 Bella is going to be a journalist, just like her grandmother.|On her first day she meets Ink, a robot that writes a story in one second.|“Why do they need me?” she wonders.|Then a lost child starts crying in the street. Ink writes: “Child. Wet eyes.”|Bella sits down, listens and helps. Her story is on the front page the next day.
+Q T:Bella’s grandmother was a journalist.|F:Ink is a dog.=a robot|T:Ink writes very fast.|F:Ink helps the child.=Bella|T:Bella’s story is on the front page.
+S 🤖 Bella meets a robot journalist.|😭 A lost child is crying in the street.|👂 Bella sits down and listens.|📰 Her story is on the front page!
+B Name six jobs and say what the people do.|What are you going to be? Why?|Which jobs are going to disappear?|What does an engineer need to be good at?|Interview your partner for a job!|Money or fun: which is more important in a job?
+P My future business card|Design a business card for you in 2050.|Write your job, your company and three things you do.|Walk round and introduce yourself to five people.|Hello! I’m a … . I’m going to … .
+@4
+T The ghost who was afraid|One stormy night Prince Leo was reading in the castle.|He heard a noise behind the curtain. Somebody was crying!|It was a small ghost. “I’m afraid of the storm,” it said.|Leo gave the ghost his blanket, and they told each other jokes until morning.|After that night, the castle was never quiet, but nobody was afraid.
+Q T:It was a stormy night.|F:Leo was sleeping.=reading|F:The ghost was angry.=afraid|T:They told jokes.|F:The castle was very quiet after that.=it was never quiet
+S 🏰 Leo is reading. There is a storm outside.|👻 A small ghost is crying behind the curtain.|🛌 Leo gives it his blanket.|😂 They tell jokes until morning.
+B Name six words from fairy tales.|What were you doing at eight o’clock yesterday?|Begin a story: “Once upon a time …”|Are you afraid of storms?|Dragon or ghost: which is the better friend? Why?|You find a cave with a door. What is behind it?
+P Story in a circle|Choose a hero, a place and a problem.|Tell the story in a group, one sentence each.|Draw the best moment and tell the class the ending.|Once upon a time there was … . One day, while … .
+@5
+T The postcard from the moon|In 2075 class 6B will go to the moon for a school trip.|Everyone will take a telescope, a sandwich and a warm hat.|“Will there be aliens?” asks Timur. “No,” says the teacher.|They land, and Timur writes his name in the dust.|Under it, somebody writes slowly: “Hello, Timur. Please don’t draw on our floor.”
+Q T:The trip is in 2075.|F:They will take a camera and a cake.=a telescope and a sandwich|F:The teacher thinks there will be aliens.=no aliens|T:Timur writes his name.|T:Somebody answers him.
+S 🚀 Class 6B flies to the moon.|✍️ Timur writes his name in the dust.|👽 Somebody writes back!|😳 “Please don’t draw on our floor.”
+B Name six space words.|Will people live on Mars one day?|What will you take to the moon? Say three things.|What will your life be like in 20 years?|Ask an astronaut three questions.|Would you like to meet an alien? What will you say?
+P Space hotel|Design a hotel on the moon.|Draw it and write what guests will do there.|Make an advert and read it to the class.|You will sleep in … . You will see … . You won’t … !
+@6
+T The boy who was never ill|Marat had a plaster on Monday, a cough on Tuesday and a headache on Wednesday.|Strangely, he was only ill before maths.|The school nurse gave him a big glass of green juice. “You should drink this every day.”|It tasted terrible: spinach, garlic and fish!|“I feel much better!” said Marat, and he ran to maths.
+Q T:Marat had a cough on Tuesday.|F:He was ill before PE.=before maths|T:The nurse gave him juice.|F:The juice was delicious.=terrible|T:He went to maths.
+S 🤕 Marat is ill before every maths lesson.|👩‍⚕️ The nurse listens to him.|🥤 She gives him terrible green juice.|🏃 “I feel better!” He runs to maths.
+B Name six health problems.|What should you do if you have a cough?|What shouldn’t you eat every day?|How much sleep should children have?|Give your teacher three pieces of health advice.|Screens before bed: good or bad? Why?
+P Healthy week challenge|Work in pairs. Write seven small challenges, one for each day.|Make a poster with pictures.|Present it. Who will try your challenge?|On Monday you should … because … .
+@7
+T Grandma jumps|“Have you ever done a parachute jump?” the instructor asked.|“No, but I’ve ridden a camel and I’ve swum with sharks,” said Grandma Vera.|Her grandson Ilyas felt sick. He had only come to take photos.|“Come on!” said Grandma, and she took his hand.|Now Ilyas has done a parachute jump too, and he has never shouted so loudly.
+Q F:Vera had done a parachute jump before.=never|T:She has swum with sharks.|F:Ilyas wanted to jump.=to take photos|T:Grandma took his hand.|T:Ilyas shouted loudly.
+S 🪂 Grandma wants to jump.|📷 Ilyas is there to take photos.|🤝 Grandma takes his hand.|😱 They jump together!
+B Have you ever ridden a horse?|Name six adventure activities.|What’s the bravest thing you’ve ever done?|Find someone who has been in a canoe.|Which is scarier: diving or a roller coaster? Why?|Would you go up in a hot-air balloon? Convince a friend to come!
+P Adventure passport|Make a small passport with five activities.|Ask classmates: “Have you ever …?” Get a signature for each yes.|Tell the class the most surprising answer.|… has been … . Nobody has ever … !
+@8
+T The glass piano|An artist made a piano of glass for the town museum.|“Please don’t touch,” said the sign, which was made of paper.|A little girl couldn’t read yet. She sat down and played a soft tune.|Everyone stopped. It was the most beautiful sound in the world.|The next day there was a new sign, made of gold: “Please play.”
+Q F:The piano was made of wood.=glass|T:The first sign was made of paper.|T:The girl couldn’t read.|F:She broke the piano.=she played it|T:The new sign said, “Please play.”
+S 🎹 There is a glass piano in the museum.|🚫 “Please don’t touch!”|👧 A little girl plays a beautiful tune.|✨ The new sign says, “Please play.”
+B Name six materials.|What is your desk made of?|Find three things made of metal in ten seconds!|Describe an object. We guess what it is.|Why is plastic a problem?|Would you like a house made of chocolate? Say one good and one bad thing.
+P Class museum|Choose an object from your bag.|Write a museum card: name, material, age, story.|Open the museum and be the guide.|This is a … . It is made of … . It is used for … .
+@9
+T The race nobody expected|The cheetah was the fastest animal, so nobody wanted to race against him.|Only the tortoise, the oldest, said, “I’ll try. The race is a hundred years long.”|The cheetah ran for a minute and then slept for a day.|The tortoise walked, and walked, and walked.|He is still walking today. He says the view is the best part.
+Q T:The cheetah was the fastest.|F:The ant raced against him.=the tortoise|T:The race is a hundred years long.|F:The cheetah ran for a week.=a minute|T:The tortoise is still walking.
+S 🐆 The cheetah is the fastest animal.|🐢 The tortoise wants to race.|😴 The cheetah runs and then sleeps.|🌄 The tortoise is still walking!
+B What’s the biggest animal in the world?|Which is heavier: a feather or an ant?|Make three sentences with “the most …”.|Which animal is the cleverest? Explain.|Who’s the fastest in your class? How do you know?|What class record can you break in one minute?
+P Class book of records|Choose three records: the longest hair, the loudest laugh …|Measure, count and write the results.|Present the winners.|The … in our class is … . It’s … !
+@10
+T The river that came back|The river in Green Valley was full of rubbish, and there were no fish.|Two sisters started to collect one bag of bottles every Saturday.|At first people laughed. Then they brought bags too.|After a year the water was clear, and the ducks returned.|Now there’s a sign on the bridge: “You must love this river. You mustn’t feed the sisters.”
+Q T:The river was dirty.|F:The sisters collected bottles every day.=every Saturday|T:People laughed at first.|F:The fish left after a year.=the ducks returned|T:The sign on the bridge is funny.
+S 🗑️ The river is full of rubbish.|👭 Two sisters collect bottles.|🧑‍🤝‍🧑 More people come to help.|🦆 The water is clear, and the ducks return!
+B Name five things you can recycle.|What must we do to save energy?|What mustn’t we throw in a river?|How can your school be greener? Give two ideas.|How many plastic things do you use every day?|Cars or bikes in the city centre? Say why.
+P Green campaign|Choose one problem: rubbish, water or energy.|Make a poster with a slogan and three rules.|Give a one-minute speech to the class.|We must … . We mustn’t … . Together we can … !
+@11
+T The violin in the rubbish|Sofia loves listening to music, but her family can’t buy an instrument.|One day she finds an old violin next to the rubbish. It has only two strings.|She enjoys playing it so much that the neighbours open their windows.|One of them is a film director. He is looking for music for his new cartoon.|Now there is a very famous cartoon with a tune for two strings.
+Q T:Sofia finds a violin.|F:It has four strings.=two|F:The neighbours close their windows.=open them|T:One neighbour is a film director.|T:Sofia’s tune is in a cartoon.
+S 🎻 Sofia finds an old violin.|🪟 The neighbours listen at the windows.|🎬 A film director hears her.|⭐ Her tune is in a famous cartoon!
+B Name six musical instruments.|What kind of music do you love listening to?|What’s the best film you’ve seen this year?|Hum a tune. We guess it!|Cartoons are only for children: agree or disagree?|A film about your life: what’s it called and who is in it?
+P Film pitch|In threes, invent a film: title, hero, problem.|Choose the music for the first scene.|Pitch it to the class in one minute.|Our film is called … . It’s about … . You’ll love … !
+@12
+T The wrong date|Aru is going to have a birthday party on the fifteenth.|She sends invitations, but she writes “the fifth” by mistake.|Ten days early, twenty friends in costumes are standing at her door!|There is no cake and there are no decorations. “Shall we make them together?” asks a friend.|They bake, paint and laugh all day. “Let’s always do it like this,” says Aru.
+Q T:The party is on the fifteenth.|F:Aru forgets the invitations.=she writes the wrong date|T:Twenty friends come early.|F:There is a big cake ready.=no cake|T:They make everything together.
+S ✉️ Aru writes the wrong date.|🎭 Friends in costumes are at the door!|🧁 They bake and paint together.|🥳 It’s the best party ever!
+B Name six things you need for a party.|What are you going to do at New Year?|Make three suggestions with “Shall we …?”|What’s the best costume for you? Why?|A small party or a big one? Give two reasons.|Something goes wrong at your party! What do you do?
+P Plan our party|In groups, choose a theme, food, music and games.|Share the jobs: who is going to do what?|Present your plan. The class votes for the best party.|Shall we … ? – Good idea! I’m going to … .

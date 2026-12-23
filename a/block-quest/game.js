@@ -78,19 +78,21 @@
   var canvas = $('#c'), renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true });
   renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
   renderer.shadowMap.enabled = true;
-  var scene, camera = new THREE.PerspectiveCamera(65, 1, 0.1, 400), clock = new THREE.Clock();
+  var scene, camera = new THREE.PerspectiveCamera(65, 1, 0.1, 900), clock = new THREE.Clock();
   function resize() { var w = window.innerWidth, h = window.innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
   window.addEventListener('resize', resize); resize();
 
   var MAT = {};
-  function mat(color, extra) { var k = color + JSON.stringify(extra || {}); return MAT[k] || (MAT[k] = new THREE.MeshLambertMaterial(Object.assign({ color: color }, extra || {}))); }
+  function mat(color, extra) { var k = color + JSON.stringify(extra || {}); return MAT[k] || (MAT[k] = IFLook.mat(Object.assign({ color: color }, extra || {}))); }
   /** A small canvas texture so blocks look hand-made rather than flat. */
   function blockTex(base, speck, top) {
-    var c = document.createElement('canvas'); c.width = c.height = 32; var x = c.getContext('2d');
-    x.fillStyle = base; x.fillRect(0, 0, 32, 32);
-    for (var i = 0; i < 70; i++) { x.fillStyle = speck[i % speck.length]; x.fillRect((Math.random() * 16 | 0) * 2, (Math.random() * 16 | 0) * 2, 2, 2); }
-    if (top) { x.fillStyle = top; x.fillRect(0, 0, 32, 6); }
-    var t = new THREE.CanvasTexture(c); t.magFilter = THREE.NearestFilter; t.minFilter = THREE.NearestFilter; t.colorSpace = THREE.SRGBColorSpace; return t;
+    var S = 16, P = 8, t = IFLook.tex(S * P, S * P, function (x, w, h) {
+      x.fillStyle = base; x.fillRect(0, 0, w, h);
+      for (var i = 0; i < 210; i++) { x.globalAlpha = .75; x.fillStyle = speck[i % speck.length]; x.fillRect((Math.random() * S | 0) * P, (Math.random() * S | 0) * P, P * (i % 5 ? 1 : 2), P); }
+      x.globalAlpha = 1; for (i = 0; i < 26; i++) { var a = (Math.random() * S | 0) * P, b = (Math.random() * S | 0) * P; x.fillStyle = 'rgba(0,0,0,.13)'; x.fillRect(a, b, P, P); x.fillStyle = 'rgba(255,255,255,.1)'; x.fillRect(a, b - P, P, P); }
+      if (top) for (i = 0; i < S; i++) { var d = 3 + (Math.random() * 3 | 0); x.fillStyle = top; x.fillRect(i * P, 0, P, d * P); x.fillStyle = 'rgba(255,255,255,.16)'; x.fillRect(i * P, 0, P, P); x.fillStyle = 'rgba(0,0,0,.22)'; x.fillRect(i * P, d * P, P, P); }
+      x.fillStyle = 'rgba(0,0,0,.1)'; x.fillRect(0, h - 3, w, 3); x.fillRect(w - 3, 0, 3, h); x.fillStyle = 'rgba(255,255,255,.12)'; x.fillRect(0, 0, w, 3); x.fillRect(0, 0, 3, h);
+    }); t.magFilter = THREE.LinearFilter; return t;
   }
   /** Text on a plane (signs, answer labels). */
   function textPlane(text, w, h, opt) {
@@ -106,7 +108,7 @@
     while (lines.length * size * 1.2 > c.height - 30 && size > 18) { size -= 4; x.font = '800 ' + size + 'px Inter, Arial, sans-serif'; lines = []; cur = ''; words.forEach(function (wd) { var t = cur ? cur + ' ' + wd : wd; if (x.measureText(t).width > maxW && cur) { lines.push(cur); cur = wd; } else cur = t; }); if (cur) lines.push(cur); }
     lines.forEach(function (l, i) { x.fillText(l, c.width / 2, c.height / 2 + (i - (lines.length - 1) / 2) * size * 1.2); });
     var tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
-    return new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex, side: THREE.DoubleSide }));
+    return new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex, side: THREE.DoubleSide, toneMapped: false }));
   }
 
   /* ---------------- the player: an original blocky avatar, built by the player (Avatar menu) ---------------- */
@@ -118,7 +120,7 @@
   };
   var AV = Object.assign({ skin: 0, shirt: 0, pants: 0, hat: 0 }, SAVE.av || {});
   function makePlayer() {
-    var g = new THREE.Group(), box = function (w, h, d, color, x, y, z) { var m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat(color)); m.position.set(x, y, z); m.castShadow = true; g.add(m); return m; };
+    var g = new THREE.Group(), box = function (w, h, d, color, x, y, z) { var m = new THREE.Mesh(IFLook.rbox(w, h, d, Math.min(w, h, d) * .22), mat(color, { roughness: .6 })); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; g.add(m); return m; };
     var SK = AV_OPT.skin[AV.skin] || AV_OPT.skin[0], SH = AV_OPT.shirt[AV.shirt] || AV_OPT.shirt[0], PA = AV_OPT.pants[AV.pants] || AV_OPT.pants[0], HAT = AV_OPT.hat[AV.hat] || 'hair';
     box(0.5, 0.7, 0.3, PA, -0.14, 0.35, 0); box(0.5, 0.7, 0.3, PA, 0.14, 0.35, 0);                  // legs (one box each side)
     g.children[0].scale.x = 0.5; g.children[1].scale.x = 0.5;
@@ -134,6 +136,8 @@
     else box(0.52, 0.06, 0.52, 0x3b2418, 0, 1.94, 0);                                              // 'none': short hair
     box(0.08, 0.08, 0.02, 0x1b2333, -0.11, 1.72, -0.26); box(0.08, 0.08, 0.02, 0x1b2333, 0.11, 1.72, -0.26); // eyes (front = -z)
     box(0.34, 0.24, 0.02, 0xc9a24e, 0, 1.12, -0.19);                                              // IF badge
+    box(0.2, 0.035, 0.02, 0x8a3b32, 0, 1.56, -0.255); [-.17, .17].forEach(function (x) { box(0.09, 0.04, 0.02, 0xff9d8a, x, 1.62, -0.253); });                       // smile
+    [4, 5].forEach(function (i) { put(g.children[i], IFLook.rbox(.19, .17, .23, .06), mat(SK), 0, -.36, 0); }); [0, 1].forEach(function (i) { put(g.children[i], IFLook.rbox(.56, .16, .44, .05), mat(0x2a2f3d), 0, -.3, -.06); });   // hands and shoes
     g.userData.legs = [g.children[0], g.children[1]]; g.userData.arms = [g.children[4], g.children[5]];
     return g;
   }
@@ -170,22 +174,61 @@
     }; O.appendChild(b); });
     box.style.display = 'flex';
   }
-  function baseScene(sky, fogFar) {
-    scene = new THREE.Scene(); scene.background = new THREE.Color(sky); scene.fog = new THREE.Fog(sky, 30, fogFar);
-    scene.add(new THREE.HemisphereLight(0xffffff, 0x6b7f99, 0.9));
-    var sun = new THREE.DirectionalLight(0xfff1d6, 1.6); sun.position.set(20, 40, 15); sun.castShadow = true;
-    sun.shadow.mapSize.set(1024, 1024); var sc = sun.shadow.camera; sc.left = sc.bottom = -40; sc.right = sc.top = 40; sc.far = 120;
-    scene.add(sun); scene.add(sun.target); return sun;
+  /* ---------------- the world around the game: drawing only (rules, blocks and platforms below are unchanged) ---------------- */
+  var LOOK = new IFLook.Look(renderer); LOOK.onresize = resize;
+  var RS = 7; function rr() { RS = (RS * 16807) % 2147483647; return RS / 2147483647; }   // its own dice, so scenery never changes the questions or the course
+  function baseScene(pal) {
+    if (scene) scene.traverse(function (o) { if (o.geometry) o.geometry.dispose(); if (o.material && o.material.map && !Array.isArray(o.material)) o.material.map.dispose(); });
+    scene = new THREE.Scene(); RS = 7; LOOK.sky(scene, pal); return LOOK.sun;
   }
-  function cloudLayer() {
-    for (var i = 0; i < 22; i++) { var c = new THREE.Group(); for (var j = 0; j < 4; j++) { var m = new THREE.Mesh(new THREE.BoxGeometry(3 + Math.random() * 3, 1.2, 2 + Math.random() * 2), mat(0xffffff, { transparent: true, opacity: 0.85 })); m.position.set(j * 2.2, Math.random() * 0.6, Math.random() * 1.5); c.add(m); }
-      c.position.set((Math.random() - 0.5) * 160, 18 + Math.random() * 12, (Math.random() - 0.5) * 220 - 40); scene.add(c); }
+  function put(par, geo, m, x, y, z, s) { var o = new THREE.Mesh(geo, m); o.position.set(x, y, z); if (s) { if (s.length) o.scale.set(s[0], s[1], s[2]); else o.scale.setScalar(s); } o.castShadow = o.receiveShadow = true; par.add(o); return o; }
+  var LUMP = [0, 1, 2].map(function (i) { return IFLook.lump(1, i * 2.3 + 1, 2); }), ROCK = [0, 1].map(function (i) { return IFLook.lump(1, i * 3 + 5, 1); }), CUBE = new THREE.BoxGeometry(1, 1, 1);
+  var BIOME = {
+    meadow: { top: 0x74bf55, rock: 0x8c7a68, leaf: [0x3f9d4a, 0x5bb457], blade: [0x7cc95c, 0x9bdc74] },
+    desert: { top: 0xe8c987, rock: 0xc08a5a, leaf: [0x4f9a5a, 0x6bb06a], blade: [0xc9b866, 0xb5a858] },
+    autumn: { top: 0xb9a24a, rock: 0x7d6a5c, leaf: [0xe0762f, 0xf0a93a], blade: [0xd8a94a, 0xc58a3a] },
+    snow: { top: 0xf2f7fd, rock: 0x8d99ab, leaf: [0x2f7f67, 0x3d9478], blade: null }
+  };
+  function tree(par, kind, b, x, y, z, s) {
+    var g = new THREE.Group(), i; g.position.set(x, y, z); g.scale.setScalar(s); g.rotation.y = rr() * 6; par.add(g);
+    if (kind === 'snow') { put(g, new THREE.CylinderGeometry(.16, .24, 1.2, 7), mat(0x6b4a32), 0, .6, 0); for (i = 0; i < 4; i++) { put(g, new THREE.ConeGeometry(1.35 - i * .27, 1.25, 9), mat(b.leaf[i % 2]), 0, 1.4 + i * .68, 0); put(g, new THREE.ConeGeometry(1.08 - i * .23, .62, 9), mat(0xffffff), 0, 1.78 + i * .68, 0); } }
+    else if (kind === 'desert') { put(g, new THREE.CapsuleGeometry(.3, 2, 5, 12), mat(b.leaf[0]), 0, 1.3, 0); [-1, 1].forEach(function (d) { put(g, new THREE.CapsuleGeometry(.2, .5, 4, 10), mat(b.leaf[0]), d * .5, 1.2 + d * .2, 0).rotation.z = Math.PI / 2; put(g, new THREE.CapsuleGeometry(.2, .7, 4, 10), mat(b.leaf[0]), d * .78, 1.65 + d * .2, 0); }); put(g, LUMP[0], mat(0xff7fb0), 0, 2.65, 0, .16); }
+    else { put(g, new THREE.CylinderGeometry(.15, .27, 1.8, 8), mat(0x74503a), 0, .9, 0); [[0, 2.6, 0, 1.15], [.75, 2.15, .3, .75], [-.7, 2.2, -.35, .72], [.1, 2.1, .8, .62], [-.1, 3.3, .1, .7]].forEach(function (o, k) { put(g, LUMP[k % 3], mat(b.leaf[k % 2]), o[0], o[1], o[2], o[3]); }); }
+  }
+  /** A floating island with trees, rocks, grass and now and then a little house. */
+  function isle(par, kind, x, y, z, r, tufts) {
+    var b = BIOME[kind], i, a, d; put(par, ROCK[0], mat(b.rock), x, y - r * .98, z, [r * .96, r * .92, r * .96]); put(par, ROCK[1], mat(new THREE.Color(b.rock).multiplyScalar(.8).getHex()), x + r * .15, y - r * 1.55, z, [r * .55, r * .8, r * .55]); put(par, LUMP[1], mat(b.top), x, y - r * .12, z, [r, r * .2, r]);
+    var n = Math.round(r * .9); for (i = 0; i < n; i++) { a = rr() * 6.28; d = r * (.15 + rr() * .6); tree(par, kind, b, x + Math.cos(a) * d, y + r * .03, z + Math.sin(a) * d, .8 + rr() * .7); }
+    for (i = 0; i < 3; i++) { a = rr() * 6.28; put(par, ROCK[i % 2], mat(b.rock), x + Math.cos(a) * r * .8, y, z + Math.sin(a) * r * .8, .3 + rr() * .5); }
+    if (r > 6 && rr() < .7) { var h = new THREE.Group(); h.position.set(x, y + r * .06, z); h.rotation.y = rr() * 6; par.add(h); put(h, IFLook.rbox(2.6, 1.9, 2.2, .1), mat(0xf4e8d4), 0, .95, 0); var rf = put(h, new THREE.ConeGeometry(2.3, 1.5, 4), mat(kind === 'snow' ? 0x3d6fb0 : 0xc8553d), 0, 2.6, 0); rf.rotation.y = Math.PI / 4; put(h, CUBE, mat(0x7a4c30), 0, .6, 1.12, [.6, 1.2, .08]); [-.85, .85].forEach(function (q) { put(h, CUBE, GLOW, q, 1.15, 1.12, [.5, .5, .08]); }); }
+    if (kind === 'meadow' && r > 6) { var f = put(par, new THREE.PlaneGeometry(1.7, 26), FALL, x + r * .5, y - 13, z + r * .86); f.castShadow = false; f.userData.live = true; }
+    if (b.blade) for (i = 0; i < r * 9; i++) { a = rr() * 6.28; d = r * Math.sqrt(rr()) * .82; tufts.push([x + Math.cos(a) * d, y + r * .2 * Math.sqrt(1 - d * d / r / r) - r * .12, z + Math.sin(a) * d]); }
+  }
+  var GLOW = IFLook.mat({ color: 0xffe2a0, emissive: 0xffb84a, emissiveIntensity: .25 });   // windows and lanterns: brighter in the evening
+  var FALL = new THREE.MeshBasicMaterial({ transparent: true, opacity: .75, depthWrite: false, side: THREE.DoubleSide, map: IFLook.tex(64, 256, function (x, w, h) { for (var i = 0; i < 260; i++) { x.fillStyle = 'rgba(' + (190 + i % 60) + ',235,255,.35)'; x.fillRect(i * 13 % w, i * 47 % h, 2 + i % 4, 30 + i % 50); } }) });
+  /** A sea of soft clouds below the course. */
+  function cloudSea(x0, x1, y, z0, z1, n, hole) {
+    var m = IFLook.mat({ color: 0xffffff, roughness: 1, envMapIntensity: .9 }), im = new THREE.InstancedMesh(LUMP[0], m, n), M = new THREE.Matrix4(), Qt = new THREE.Quaternion(), i, a, x, z;
+    for (i = 0; i < n; i++) { do { x = x0 + rr() * (x1 - x0); z = z0 + rr() * (z1 - z0); } while (hole && Math.hypot(x, z) < hole); a = 4 + rr() * 9; im.setMatrixAt(i, M.compose(new THREE.Vector3(x, y - rr() * 6, z), Qt, new THREE.Vector3(a * 1.6, a * .42, a))); } im.frustumCulled = false; im.userData.live = true; scene.add(im);
+  }
+  /** Rounded platforms with a lit rim, on rock or a hover base. Collision still uses the same x, y, z, width and depth. */
+  function platMesh(w, d, color, kind) {
+    var m = new THREE.Mesh(IFLook.rbox(w, .8, d, .16), mat(color, kind === 'kill' ? { emissive: 0xb01212, emissiveIntensity: .8 } : kind === 'pad' ? { emissive: 0x0d6a2c, emissiveIntensity: .7 } : { roughness: .55 }));
+    if (kind === 'check' || kind === 'start' || kind === 'finish') { put(m, ROCK[0], mat(0x8c7a68), 0, -1.75, 0, [w * .46, 1.6, d * .46]); [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(function (c) { put(m, new THREE.CylinderGeometry(.09, .11, .8, 8), mat(0xf4e8d4), c[0] * (w / 2 - .25), .75, c[1] * (d / 2 - .25)); put(m, LUMP[0], GLOW, c[0] * (w / 2 - .25), 1.22, c[1] * (d / 2 - .25), .17); }); }
+    else if (kind !== 'kill') { put(m, IFLook.rbox(w * .8, .3, d * .8, .1), mat(0x2b3350), 0, -.5, 0); put(m, IFLook.rbox(w * .5, .14, d * .5, .06), GLOW, 0, -.68, 0).castShadow = false; if (kind !== 'answer') put(m, IFLook.rbox(w * .78, .06, d * .78, .03), mat(new THREE.Color(color).lerp(new THREE.Color(0xffffff), .35).getHex()), 0, .39, 0).castShadow = false; }
+    if (kind === 'pad') for (var i = 0; i < 2; i++) { var t = put(m, new THREE.TorusGeometry(.8 - i * .35, .07, 6, 28), GLOW, 0, .44, 0); t.rotation.x = Math.PI / 2; }
+    IFLook.merge(m, 1e4); m.castShadow = m.receiveShadow = true; return m;
+  }
+  /** Once a frame: the day moves on as answers are given; water, snow and lamps follow. */
+  function lookTick(dt) {
+    var g = G, k = g.mode === 'mine' ? g.done / g.total : g.gates.filter(function (x) { return x.passed; }).length / g.gates.length; LOOK.want = Math.min(1, k * 1.05); LOOK.tick(dt, g.player.position);
+    GLOW.emissiveIntensity = .25 + 2.6 * LOOK.lamps; FALL.map.offset.y += dt * .7; if (g.snow) g.snow.tick(camera.position, Math.max(0, Math.min(1, g.mode === 'obby' ? (-g.p.z - g.snowFrom) / 25 : LOOK.k * 1.5 - .6)));
   }
 
   /* ================= WORD MINE ================= */
   var N = 30;
   function startMine(level) {
-    var sun = baseScene(0x9ed7ff, 90); cloudLayer();
+    var sun = baseScene({ top: 0x3b8de0, horizon: 0xb4dcf5, ground: 0x3f7f9a, clouds: .55, fog: [70, 330], range: 26, az: .8 });
     var H = [], i, j;
     var seed = Math.random() * 100;
     for (i = 0; i < N; i++) { H.push([]); for (j = 0; j < N; j++) {
@@ -193,29 +236,32 @@
       var h = Math.round((1.5 + 2.2 * Math.sin(i * 0.33 + seed) + 1.8 * Math.cos(j * 0.27 + seed * 0.7) + 1.2 * Math.sin((i + j) * 0.18)) * edge + edge * 3);
       H[i].push(Math.max(edge > 0.08 ? 1 : 0, Math.min(8, h))); } }
     var tex = { grass: blockTex('#5cb85c', ['#4ca64c', '#6ccc6c', '#58b058'], null), side: blockTex('#8a5a3c', ['#7a4c30', '#9b6a48'], '#5cb85c'), dirt: blockTex('#8a5a3c', ['#7a4c30', '#9b6a48', '#6e4529']), stone: blockTex('#8f96a3', ['#7d8491', '#a2a9b6', '#6f7683']), sand: blockTex('#e8d8a0', ['#dccb8e', '#f0e2b0']) };
-    var grassMats = [new THREE.MeshLambertMaterial({ map: tex.side }), new THREE.MeshLambertMaterial({ map: tex.side }), new THREE.MeshLambertMaterial({ map: tex.grass }), new THREE.MeshLambertMaterial({ map: tex.dirt }), new THREE.MeshLambertMaterial({ map: tex.side }), new THREE.MeshLambertMaterial({ map: tex.side })];
+    var grassMats = [IFLook.mat({ map: tex.side }), IFLook.mat({ map: tex.side }), IFLook.mat({ map: tex.grass }), IFLook.mat({ map: tex.dirt }), IFLook.mat({ map: tex.side }), IFLook.mat({ map: tex.side })];
     var geo = new THREE.BoxGeometry(1, 1, 1), counts = { grass: 0, dirt: 0, stone: 0, sand: 0 };
     for (i = 0; i < N; i++) for (j = 0; j < N; j++) { var hh = H[i][j]; if (!hh) continue; counts[hh <= 1 ? 'sand' : 'grass']++; for (var y = Math.max(0, hh - 3); y < hh - 1; y++) counts[y < hh - 2 ? 'stone' : 'dirt']++; }
-    var inst = { grass: new THREE.InstancedMesh(geo, grassMats, counts.grass), dirt: new THREE.InstancedMesh(geo, new THREE.MeshLambertMaterial({ map: tex.dirt }), counts.dirt), stone: new THREE.InstancedMesh(geo, new THREE.MeshLambertMaterial({ map: tex.stone }), counts.stone), sand: new THREE.InstancedMesh(geo, new THREE.MeshLambertMaterial({ map: tex.sand }), counts.sand) };
+    var inst = { grass: new THREE.InstancedMesh(geo, grassMats, counts.grass), dirt: new THREE.InstancedMesh(geo, IFLook.mat({ map: tex.dirt }), counts.dirt), stone: new THREE.InstancedMesh(geo, IFLook.mat({ map: tex.stone }), counts.stone), sand: new THREE.InstancedMesh(geo, IFLook.mat({ map: tex.sand }), counts.sand) };
     var k = { grass: 0, dirt: 0, stone: 0, sand: 0 }, M = new THREE.Matrix4();
     for (i = 0; i < N; i++) for (j = 0; j < N; j++) { var h2 = H[i][j]; if (!h2) continue;
       M.makeTranslation(i - N / 2 + 0.5, h2 - 0.5, j - N / 2 + 0.5); var tp = h2 <= 1 ? 'sand' : 'grass'; inst[tp].setMatrixAt(k[tp]++, M);
       for (var y2 = Math.max(0, h2 - 3); y2 < h2 - 1; y2++) { var t2 = y2 < h2 - 2 ? 'stone' : 'dirt'; M.makeTranslation(i - N / 2 + 0.5, y2 + 0.5, j - N / 2 + 0.5); inst[t2].setMatrixAt(k[t2]++, M); } }
-    Object.keys(inst).forEach(function (n) { inst[n].castShadow = inst[n].receiveShadow = true; scene.add(inst[n]); });
-    var water = new THREE.Mesh(new THREE.PlaneGeometry(300, 300), new THREE.MeshLambertMaterial({ color: 0x3d8bfd, transparent: true, opacity: 0.85 })); water.rotation.x = -Math.PI / 2; water.position.y = 0.4; scene.add(water);
+    var tone = new THREE.Color(); Object.keys(inst).forEach(function (n) { for (var c = 0; c < inst[n].count; c++) { var v = .86 + rr() * .2; inst[n].setColorAt(c, tone.setRGB(v, v, v)); } inst[n].castShadow = inst[n].receiveShadow = true; scene.add(inst[n]); });
+    var water = IFLook.water(900, 0x1f86b8, 90); water.position.y = 0.4; scene.add(water); put(scene, new THREE.CircleGeometry(26, 40), mat(0x8fd6d0, { transparent: true, opacity: .45 }), 0, .43, 0).rotation.x = -Math.PI / 2;
+    farIslands(geo, grassMats, tex); var blades = [], blooms = []; for (i = 0; i < N; i++) for (j = 0; j < N; j++) if (H[i][j] > 1) for (var b0 = 0; b0 < 3; b0++) (rr() < .1 ? blooms : blades).push([i - N / 2 + rr(), H[i][j], j - N / 2 + rr()]);
+    scene.add(IFLook.tufts(blades, [0x7ccf62, 0x98dc78, 0x68bb52], .55)); if (blooms.length) scene.add(IFLook.tufts(blooms, [0xffffff, 0xffd84a, 0xff8fb8, 0xb9a0ff], .6, true));
     // trees
     for (var t = 0; t < 14; t++) { var ti = 3 + (Math.random() * (N - 6) | 0), tj = 3 + (Math.random() * (N - 6) | 0); if (H[ti][tj] < 2 || Math.hypot(ti - N / 2, tj - N / 2) < 5) continue;
-      var tr = new THREE.Group(), trunk = new THREE.Mesh(new THREE.BoxGeometry(0.6, 2.4, 0.6), mat(0x7a4c30)); trunk.position.y = 1.2; tr.add(trunk);
-      var leaf = new THREE.Mesh(new THREE.BoxGeometry(2.2, 1.8, 2.2), mat(0x3fa34d)); leaf.position.y = 2.9; tr.add(leaf); tr.position.set(ti - N / 2 + 0.5, H[ti][tj], tj - N / 2 + 0.5); tr.traverse(function (o) { o.castShadow = true; });
+      var tr = new THREE.Group(), lf = [mat(0x3b9a48), mat(0x4db157), mat(0x2f8740)], tall = 2 + (t % 2) * .8; put(tr, CUBE, mat(0x74503a), 0, tall / 2, 0, [.5, tall, .5]);
+      for (var bx = -2; bx <= 2; bx++) for (var by = 0; by < 4; by++) for (var bz = -2; bz <= 2; bz++) { var rad = by === 3 ? 1 : by === 0 ? 2.3 : 2.5; if (Math.hypot(bx, bz) > rad - rr() * .5 || (!by && !bx && !bz)) continue; if (Math.abs(bx) < 2 && Math.abs(bz) < 2 && by > 0 && by < 2 && (bx || bz) && rr() < .8) continue; put(tr, CUBE, lf[(bx + by + bz + 9) % 3], bx * .58, tall + by * .58, bz * .58, .58); }
+      tr.position.set(ti - N / 2 + 0.5, H[ti][tj], tj - N / 2 + 0.5); IFLook.merge(tr, 1e4);
       scene.add(tr); H[ti][tj] += 3; }
     // word blocks
     var Q = questions(level, 10, false), ores = [], gold = blockTex('#ffcf3f', ['#ffe07a', '#f2b632', '#fff2b0'], null);
-    var oreMat = new THREE.MeshLambertMaterial({ map: gold, emissive: 0x6b4a00, emissiveIntensity: 0.6 });
+    var oreMat = IFLook.mat({ map: gold, emissive: 0xffa51e, emissiveIntensity: 0.45, roughness: .3 }), halo = new THREE.SpriteMaterial({ color: 0xffc23d, transparent: true, opacity: .55, depthWrite: false, blending: THREE.AdditiveBlending, map: IFLook.tex(64, 64, function (x) { var g = x.createRadialGradient(32, 32, 4, 32, 32, 32); g.addColorStop(0, '#fff'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); }) });
     var used = {};
     for (var q = 0; q < Q.length; q++) {
       for (var tries = 0; tries < 200; tries++) { var oi = 2 + (Math.random() * (N - 4) | 0), oj = 2 + (Math.random() * (N - 4) | 0); if (H[oi][oj] >= 2 && H[oi][oj] < 7 && !used[oi + ':' + oj] && Math.hypot(oi - N / 2, oj - N / 2) > 3) break; }
       used[oi + ':' + oj] = 1;
-      var ore = new THREE.Mesh(geo, oreMat); ore.position.set(oi - N / 2 + 0.5, H[oi][oj] + 0.5, oj - N / 2 + 0.5); ore.castShadow = true; scene.add(ore);
+      var ore = new THREE.Mesh(geo, oreMat); ore.position.set(oi - N / 2 + 0.5, H[oi][oj] + 0.5, oj - N / 2 + 0.5); ore.castShadow = true; var hl = new THREE.Sprite(halo); hl.scale.setScalar(3); ore.add(hl); [[.5, .45, .3], [-.45, .5, -.3], [.2, .6, -.45]].forEach(function (c, n) { var cr = put(ore, new THREE.OctahedronGeometry(.2 + n * .05), oreMat, c[0], c[1], c[2], [1, 1.7, 1]); cr.rotation.set(n, n * 2, .4); }); scene.add(ore);
       var tag = textPlane('?', 0.7, 0.7, { bg: '#0b1f3a', color: '#ffcf3f', border: '#ffcf3f', size: 90 }); tag.position.set(ore.position.x, ore.position.y + 1.2, ore.position.z); scene.add(tag);
       ores.push({ mesh: ore, tag: tag, i: oi, j: oj, q: Q[q], done: false }); H[oi][oj] += 1;
     }
@@ -225,6 +271,11 @@
     mission(); setTimeout(function () { if (G && G.mode === 'mine' && !G.over) toast('Welcome to the Word Mine! Find the glowing blocks and mine them. Your first mission: collect ' + G.goal + ' gems.'); }, 900);
     $('#hint').textContent = 'Find the glowing gold blocks · walk next to one and press E (or ⛏) to mine it';
     updateMineHud();
+  }
+  /** Block islands on the horizon, so the sea does not look empty. */
+  function farIslands(geo, mats, tex) {
+    var L = [], S = []; [[-62, -70, 9], [58, -84, 11], [-92, 24, 10], [84, 40, 9], [6, 96, 10], [18, -130, 14]].forEach(function (o, q) { for (var i = -o[2]; i <= o[2]; i++) for (var j = -o[2]; j <= o[2]; j++) { var e = 1 - Math.hypot(i, j) / o[2]; if (e <= 0) continue; var h = Math.round(e * (7 + q % 3 * 3) + 1.6 * Math.sin(i * .8 + q) + 1.3 * Math.cos(j * .7 + q)); if (h > 0) { L.push([o[0] + i * 2, h * 2, o[1] + j * 2]); if (h > 1) S.push([o[0] + i * 2, h * 2 - 2, o[1] + j * 2]); } } });
+    [[L, mats], [S, IFLook.mat({ map: tex.stone })]].forEach(function (d) { var im = new THREE.InstancedMesh(geo, d[1], d[0].length), M = new THREE.Matrix4(); d[0].forEach(function (p, i) { M.makeScale(2, 2, 2).setPosition(p[0], p[1] - 1.4, p[2]); im.setMatrixAt(i, M); }); scene.add(im); });
   }
   function heightAt(x, z) { var i = Math.floor(x + N / 2), j = Math.floor(z + N / 2); if (i < 0 || j < 0 || i >= N || j >= N) return -5; return G.H[i][j]; }
   function updateMineHud() { hud('<span>⛏ Word Mine · ' + G.level + '</span><span>💎 ' + G.gems + ' / ' + G.total + '</span><span>' + (G.total - G.done) + ' blocks left</span>'); }
@@ -268,18 +319,19 @@
     [].forEach.call(el.querySelectorAll('button'), function (b) { b.onclick = function (e) { e.stopPropagation(); pickAnswer(g, +b.dataset.k); }; b.onpointerdown = function (e) { e.stopPropagation(); }; });
   }
   /** Tapping an answer: the player jumps onto that answer's platform (right → it stays; wrong → it falls). */
-  addEventListener('keydown', function (e) { if (!G || G.mode !== 'obby' || paused) return; var k = '123'.indexOf(e.key); if (k < 0) return; var g = G.gates.filter(function (x) { return !x.passed; })[0]; if (g) pickAnswer(g, k); });
+  addEventListener('keydown', function (e) { if (!G || G.mode === 'mine' || paused) return; var k = '123'.indexOf(e.key); if (k < 0) return; var g = G.gates.filter(function (x) { return !x.passed; })[0]; if (g) pickAnswer(g, k); });
   function pickAnswer(g, k) {
-    if (!G || G.mode !== 'obby' || g.passed) return;
+    if (!G || G.mode === 'mine' || g.passed) return;
+    if (G.mode === 'tower' && G.p.on !== g.cp) return toast('Climb to the green checkpoint first, then choose your answer.');   // the climb itself can't be skipped
     var A = g.answers[k]; if (!A || A.gone) return;
     var p = G.p; p.cp = { x: g.cp.x, y: g.cp.y, z: g.cp.z }; g.announced = true;
     p.x = A.x; p.z = A.z; p.y = A.y + 2.2; p.vy = 2; p.ground = false; p.on = null; beep('jump');
   }
   function escH(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function startObby(level) {
-    baseScene(0x7ec8ff, 120); cloudLayer();
+    baseScene({ top: 0x2f86e0, horizon: 0xb8ddf8, ground: 0xc6def0, clouds: .55, fog: [70, 300], range: 30, az: .9 });
     var plats = [], signs = [], Q = questions(level, 8, true), z = 0, x = 0, y = 0;
-    var add = function (px, py, pz, w, d, color, kind) { var m = new THREE.Mesh(new THREE.BoxGeometry(w, 0.8, d), mat(color)); m.position.set(px, py - 0.4, pz); m.castShadow = m.receiveShadow = true; scene.add(m); var P = { m: m, x: px, y: py, z: pz, w: w, d: d, kind: kind || 'plain', base: px, phase: Math.random() * 6 }; plats.push(P); return P; };
+    var add = function (px, py, pz, w, d, color, kind) { var m = platMesh(w, d, color, kind); m.position.set(px, py - 0.4, pz); m.castShadow = m.receiveShadow = true; scene.add(m); var P = { m: m, x: px, y: py, z: pz, w: w, d: d, kind: kind || 'plain', base: px, phase: Math.random() * 6 }; plats.push(P); return P; };
     var start = add(0, 0, 0, 8, 8, 0xeef2f8, 'start');
     var startSign = textPlane('IF Grammar Obby · ' + level + ' — jump onto the right answer!', 7, 1.4, { size: 40 }); startSign.position.set(0, 3.2, -3.8); scene.add(startSign);
     z = -4;
@@ -307,7 +359,10 @@
     var stand = new THREE.Mesh(new THREE.BoxGeometry(1, 0.6, 1), mat(0x0b1f3a)); stand.position.y = 0.6; trophy.add(stand); trophy.position.set(0, y, fin.z); scene.add(trophy);
     var player = makePlayer(); scene.add(player);
     var p = { x: 0, y: 0.01, z: 1, vy: 0, ground: true, on: null, cp: { x: 0, y: 0.5, z: 1 } };
-    G = { mode: 'obby', level: level, player: player, p: p, plats: plats, gates: gates, falls: 0, right: 0, t0: performance.now(), trophy: trophy, fin: fin };
+    // islands along the way: a new place every two questions (meadow, desert, autumn, snow)
+    var land = new THREE.Group(), T = {}, far = -z + 20, kinds = ['meadow', 'desert', 'autumn', 'snow'], gz = gates.map(function (g) { return -g.cp.z; }); scene.add(land); for (var li = 0; li * 13 < far; li++) { var lz = li * 13 - 4, qn = gz.filter(function (v) { return v < lz; }).length, kd = kinds[Math.min(3, qn >> 1)], sd = li % 2 ? 1 : -1; isle(land, kd, sd * (17 + rr() * 9), -5 - rr() * 5, -lz, 5 + rr() * 5, T[kd] = T[kd] || []); if (li % 3 === 0) isle(land, kd, -sd * (38 + rr() * 16), -2 + rr() * 9, -lz - 6, 7 + rr() * 5, []); }
+    IFLook.merge(land, 70); Object.keys(T).forEach(function (k) { if (T[k].length) scene.add(IFLook.tufts(T[k], BIOME[k].blade, .8)); }); cloudSea(-150, 150, -24, -far - 120, 90, 190); var snow = IFLook.snow(900); scene.add(snow.mesh);
+    G = { snow: snow, snowFrom: gz[5] || 1e9, mode: 'obby', level: level, player: player, p: p, plats: plats, gates: gates, falls: 0, right: 0, t0: performance.now(), trophy: trophy, fin: fin };
     setTimeout(function () { if (G && G.mode === 'obby' && !G.over) toast('Welcome to the Grammar Obby! Run, jump, and land on the right answer. There are ' + G.gates.length + ' questions on the way to the trophy.'); }, 900);
     $('#hint').textContent = 'Read the sign, then jump onto the platform with the right answer · Space to jump · drag to look around';
     updateObbyHud();
@@ -354,12 +409,12 @@
      jump onto the right answer to unlock the next part of the climb. */
   function startTower(level) {
     var kid = isKid(level);
-    baseScene(0x9fd4ff, 160); cloudLayer();
+    baseScene({ top: 0x2f7fdc, horizon: 0xb8daf6, ground: 0x4d90a8, clouds: .5, fog: [90, 460], range: 30, az: .8 });
     var plats = [], coins = [], Q = questions(level, kid ? 6 : 8, true), ang = 0, y = 0, R = 9, gates = [];
-    var add = function (px, py, pz, w, d, color, kind) { var m = new THREE.Mesh(new THREE.BoxGeometry(w, 0.8, d), mat(color, kind === 'kill' ? { emissive: 0x7a0f0f } : kind === 'pad' ? { emissive: 0x0d4d22 } : undefined)); m.position.set(px, py - 0.4, pz); m.castShadow = m.receiveShadow = true; scene.add(m); var P = { m: m, x: px, y: py, z: pz, w: w, d: d, kind: kind || 'plain', base: px, phase: Math.random() * 6 }; plats.push(P); return P; };
+    var add = function (px, py, pz, w, d, color, kind) { var m = platMesh(w, d, color, kind); m.position.set(px, py - 0.4, pz); m.castShadow = m.receiveShadow = true; scene.add(m); var P = { m: m, x: px, y: py, z: pz, w: w, d: d, kind: kind || 'plain', base: px, phase: Math.random() * 6 }; plats.push(P); return P; };
     // the tower core and a base island
-    var core = new THREE.Mesh(new THREE.BoxGeometry(5, 1, 5), mat(0x0b1f3a)); core.scale.y = (Q.length * 7 + 14); core.position.set(0, core.scale.y / 2 - 6, 0); scene.add(core);
-    for (var s = 0; s < Q.length * 7 + 10; s += 3) { var st = new THREE.Mesh(new THREE.BoxGeometry(5.1, 0.3, 5.1), mat(PALETTE[(s / 3) % PALETTE.length])); st.position.set(0, s - 4, 0); scene.add(st); }
+    var core = new THREE.Mesh(new THREE.BoxGeometry(5, 1, 5), IFLook.mat({ map: IFLook.tex(256, 256, function (x, w, h) { x.fillStyle = '#e9dfcc'; x.fillRect(0, 0, w, h); for (var a = 0; a < 8; a++) for (var b = 0; b < 4; b++) { x.fillStyle = (a * 7 + b * 3) % 5 ? 'rgba(120,95,70,.10)' : 'rgba(120,95,70,.2)'; x.fillRect(b * 64 + (a % 2) * 32 + 2, a * 32 + 2, 60, 28); } [64, 192].forEach(function (c) { x.fillStyle = '#fff8ea'; x.fillRect(c - 30, 70, 60, 104); x.fillStyle = '#28446a'; x.fillRect(c - 23, 78, 46, 90); x.fillStyle = 'rgba(160,205,240,.55)'; x.fillRect(c - 23, 78, 20, 90); x.fillStyle = '#fff8ea'; x.fillRect(c - 3, 78, 6, 90); x.fillRect(c - 23, 118, 46, 5); }); }, { repeat: [1, (Q.length * 7 + 14) / 5] }) })); core.scale.y = (Q.length * 7 + 14); core.castShadow = core.receiveShadow = true; core.position.set(0, core.scale.y / 2 - 6, 0); scene.add(core);
+    for (var s = 0; s < Q.length * 7 + 10; s += 3) { var st = new THREE.Mesh(IFLook.rbox(5.5, 0.42, 5.5, 0.12), mat(PALETTE[(s / 3) % PALETTE.length])); st.position.set(0, s - 4, 0); scene.add(st); }
     add(0, 0, R, 8, 6, 0xeef2f8, 'start');
     var sign0 = textPlane('IF Tower Climb · ' + level + ' — climb to the top!', 7, 1.4, { size: 40 }); sign0.position.set(0, 3.2, R - 2.6); scene.add(sign0);
     var at = function (a, r) { return { x: Math.sin(a) * r, z: Math.cos(a) * r }; };
@@ -397,7 +452,12 @@
     var stand = new THREE.Mesh(new THREE.BoxGeometry(1, 0.6, 1), mat(0x0b1f3a)); stand.position.y = 0.6; trophy.add(stand); trophy.position.set(F.x, y, F.z); scene.add(trophy);
     var player = makePlayer(); scene.add(player);
     var p = { x: 0, y: 0.01, z: R + 1, vy: 0, ground: true, on: null, cp: { x: 0, y: 0.5, z: R + 1 } };
-    G = { mode: 'tower', level: level, player: player, p: p, plats: plats, gates: gates, falls: 0, right: 0, coins: coins, got: 0, t0: performance.now(), trophy: trophy, fin: fin, top: y };
+    // the tower stands on an island town in the sea, with clouds around the climb
+    var top = Q.length * 7 + 8, land = new THREE.Group(), tf = []; scene.add(land); var sea = IFLook.water(1600, 0x1f86b8, 150); sea.position.y = -9; scene.add(sea); scene.add(IFLook.hills(330, 60, 0x5a9a62, 0xb5c4b8, 3)); isle(land, 'meadow', 0, -7, 0, 30, tf);
+    for (var hs = 0; hs < 26; hs++) { var ha = hs / 26 * 6.283, hr = 13 + (hs % 3) * 4.2, H1 = new THREE.Group(), wide = 2.4 + rr() * 1.6, hh = 2.2 + rr() * 3; H1.position.set(Math.cos(ha) * hr, -5.9 - (hr / 30) * 2.6, Math.sin(ha) * hr); H1.rotation.y = -ha; land.add(H1); put(H1, IFLook.rbox(wide, hh + 2, wide, .1), mat([0xf4e8d4, 0xf2c6a8, 0xcfe0ea, 0xf0dc9a][hs % 4]), 0, hh / 2 - 1, 0); put(H1, new THREE.ConeGeometry(wide * .86, 1.7, 4), mat([0xc8553d, 0x3d6fb0, 0x8a5a9a][hs % 3]), 0, hh + .85, 0).rotation.y = Math.PI / 4; [[wide / 2 + .02, 0], [-wide / 2 - .02, 0], [0, wide / 2 + .02], [0, -wide / 2 - .02]].forEach(function (f) { put(H1, CUBE, GLOW, f[0], hh * .6, f[1], [f[0] ? .08 : .6, .7, f[0] ? .6 : .08]); }); }
+    for (var fi = 0; fi < 12; fi++) { var fa = fi * 2.4; isle(land, ['meadow', 'autumn', 'snow'][Math.min(2, fi >> 2)], Math.cos(fa) * (32 + rr() * 26), 4 + fi / 12 * top, Math.sin(fa) * (32 + rr() * 26), 4 + rr() * 4, []); }
+    var crown = put(scene, new THREE.ConeGeometry(4.4, 6, 4), mat(0x3d6fb0), 0, core.scale.y - 3, 0); crown.rotation.y = Math.PI / 4; IFLook.merge(land, 1e4); scene.add(IFLook.tufts(tf, BIOME.meadow.blade, .9)); cloudSea(-120, 120, top * .4, -120, 120, 26, 40); cloudSea(-120, 120, top * .85, -120, 120, 26, 40); var snow = IFLook.snow(700); scene.add(snow.mesh);
+    G = { snow: snow, mode: 'tower', level: level, player: player, p: p, plats: plats, gates: gates, falls: 0, right: 0, coins: coins, got: 0, t0: performance.now(), trophy: trophy, fin: fin, top: y };
     setTimeout(function () { if (G && G.mode === 'tower' && !G.over) toast('Welcome to the Tower Climb! Red bricks send you back. Green pads bounce you up. Answer at every checkpoint: there are ' + G.gates.length + ' on the way to the top.'); }, 900);
     $('#hint').textContent = 'Climb the tower · red bricks send you back · green pads bounce you up · answer at every checkpoint';
     updateObbyHud();
@@ -438,7 +498,7 @@
     var dist = 7.5, cx = p.x + Math.sin(yaw) * Math.cos(pitch) * dist, cz = p.z + Math.cos(yaw) * Math.cos(pitch) * dist, cy = p.y + 1.4 + Math.sin(pitch) * dist;
     camera.position.lerp(new THREE.Vector3(cx, cy, cz), Math.min(1, dt * 8)); camera.lookAt(p.x, p.y + 1.4, p.z);
     for (var i = parts.length - 1; i >= 0; i--) { var m = parts[i]; m.userData.v.y -= 15 * dt; m.position.addScaledVector(m.userData.v, dt); m.userData.life -= dt; m.scale.setScalar(Math.max(0.01, m.userData.life)); if (m.userData.life <= 0) { scene.remove(m); parts.splice(i, 1); } }
-    renderer.render(scene, camera);
+    lookTick(dt); renderer.render(scene, camera);
   }
   requestAnimationFrame(loop);
 

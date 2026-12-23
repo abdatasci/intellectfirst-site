@@ -145,6 +145,7 @@ export async function payroll(month, only = null, now = new Date()) {
       const marks = Object.values(e.marks || {}), nobody = e.takenAt && marks.length && marks.every(x => x === 'abs' || x === 'exc');
       if (nobody) { item.kind = 'nobody'; item.pay = Math.round(full / 2); item.note = 'Nobody came — you were at school: half the lesson'; }
       else { item.kind = 'taught'; item.pay = full; T.minutes += mm; T.lessons++; }
+      if (e.free) { item.pay = 0; item.kind = 'free'; item.note = e.note || 'Free lesson — taught, not paid'; }   // e.g. a compensation lesson the director gives for free (23 Dec 2026)
       if (l.state === 'in-late') { T.late.n++; T.late.min += e.lateMin || 0; item.lateMin = e.lateMin || 0; }
     } else if (l.state === 'cancelled') {
       const late = c.lateCancel || c.reason === 'slate' || e.cancelReason === 'slate';
