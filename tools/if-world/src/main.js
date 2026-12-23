@@ -126,7 +126,7 @@ function draw(dt, s) { view.sync(dt, drive, s, run); view.frame(dt, s); if (view
 function loop(now) {
   requestAnimationFrame(loop); const real = (now - last) / 1000 || 0.016; last = now; if (document.hidden) return; const dt = Math.min(0.1, real), s = update(dt); if (state === 'pause') { frames++; if (frames % 20) return; } draw(state === 'pause' ? 0 : dt, s); snd.drive(s, drive.input, view.slip, view.now.rain, state === 'play' || state === 'intro' || state === 'finish'); frames++; ms = ms * 0.95 + real * 50;
   // automatic detail: if the device cannot keep up, draw fewer pixels first, then switch shadows off
-  if (set.quality === 'auto' && view.r && frames % 90 === 0 && frames > 180) { if (ms > 30) slow++; else if (ms < 22) slow = Math.max(0, slow - 1); if (slow >= 2 && view.scale > 0.6) { view.setScale(view.scale * 0.82); slow = 0; } else if (slow >= 3 && view.sun.castShadow) { view.sun.castShadow = false; slow = 0; } }
+  if (set.quality === 'auto' && view.r && frames % 90 === 0 && frames > 180) { if (ms > 30) slow++; else if (ms < 22) slow = Math.max(0, slow - 1); if (slow >= 2 && view.scale > 0.6) { view.setScale(view.scale * 0.82); view.render(); slow = 0; } else if (slow >= 3 && view.sun.castShadow) { view.sun.castShadow = false; slow = 0; } }
 }
 function guess() { const m = navigator.deviceMemory || 4, c = navigator.hardwareConcurrency || 4; if (touch) return m <= 3 || c <= 4 ? 'low' : 'medium'; return c >= 8 && m >= 8 ? 'high' : 'medium'; }
 async function boot() {
