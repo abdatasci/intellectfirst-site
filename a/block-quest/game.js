@@ -29,11 +29,11 @@
   var SAVE = (function () { try { return JSON.parse(localStorage.getItem('ifbq') || '{}'); } catch (e) { return {}; } })();
   var persist = function () { try { localStorage.setItem('ifbq', JSON.stringify(SAVE)); } catch (e) {} };
   var shuffle = function (a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
-  var say = function (t) { try { speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(t); u.lang = 'en-GB'; speechSynthesis.speak(u); } catch (e) {} };
+  var say = function (t) { if (t) IFSay(t); };   // saved natural recordings only (a/_shared/speech.js)
   /* The narrator: every message on the screen is also read aloud (the next say() replaces it, so a question or
      an answer is never talked over). Missions give the mine a story: collect 3, 6, 10, 15… gems. */
   var NARR = true; try { NARR = localStorage.getItem('bq.narr') !== '0'; } catch (e) {}
-  function narr(m) { if (!NARR) return; var t = String(m).replace(/[^\w\s.,!?'’:;-]/g, ' ').replace(/\s+/g, ' ').trim(); if (t) say(t); }
+  function narr(m) { if (!NARR) return; say(m); }
   var MISSIONS = [3, 6, 10, 15, 20, 30, 40];
   function mission() { if (!G || G.mode !== 'mine') return; var n = MISSIONS.filter(function (x) { return x > G.gems && x <= G.total; })[0]; G.goal = n || G.total; }
   var toastT; function toast(m) { narr(m); var el = $('#toast'); el.textContent = m; el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(function () { el.classList.remove('on'); }, 2200); }

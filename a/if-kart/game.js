@@ -63,7 +63,7 @@
   }
 
   /* ---------------- voice and sounds ---------------- */
-  function say(t) { if (!t || !window.speechSynthesis) return; try { speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(String(t).replace(/___/g, 'blank')); u.lang = 'en-GB'; u.rate = 0.92; speechSynthesis.speak(u); } catch (e) {} }
+  function say(t) { if (t) IFSay(t, { rate: 0.92 }); }   // saved natural recordings only (a/_shared/speech.js)
   /* The narrator: short spoken English about the race, also shown as a caption. Starters and Movers get simpler lines.
      pri 2 always speaks; pri 1 waits for a quiet moment so the lines never pile up. */
   var ORD = ['', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth'], NARR = { last: -9999, capT: null };
