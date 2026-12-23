@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>IF Mind Lab Kids: Night at the Museum</title>
+<meta name="description" content="Listen to a word or a riddle, find the right exhibit with your torch, and bring everybody to the party without Bolt the robot seeing you.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1a2350">
+<!-- This page opts out of the scripts that scripts/build.mjs adds to other pages: /voice.js (paid voice service), /tg.js (sign-in) and if-nav.js. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap">
+<style>/*CSS*/</style>
+</head>
+<body data-no-nav>
+<canvas id="view" aria-label="The museum at night"></canvas><div id="fade"></div>
+<div id="hud">
+  <div id="clue" aria-live="polite"></div>
+  <div id="count" aria-label="Exhibits found"></div>
+  <div id="btns"><button class="rnd" id="bmap" aria-label="All nights">MAP</button><button class="rnd" id="bset" aria-label="Settings">COG</button></div>
+  <div id="toast" role="status"></div>
+  <button id="act" class="btn go" style="display:none"></button>
+</div>
+<main id="home" class="scr"></main><div id="panel" class="scr" role="dialog" aria-modal="true"></div>
+<div id="load" class="scr on"><h1>Night at the Museum</h1><div class="bar"><i id="loadb"></i></div></div>
+<!--SCRIPT-->
+</body>
+</html>
