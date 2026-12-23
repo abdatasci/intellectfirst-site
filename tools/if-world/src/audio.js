@@ -22,21 +22,22 @@ export class Sound {
   cue(k) { const T = (...a) => this.tone(...a); if (k === 'good') { T(659, 0, 0.5, 'sine', 0.16); T(988, 0.09, 0.7, 'sine', 0.15); } if (k === 'take') { T(784, 0, 0.3, 'triangle', 0.18); T(1175, 0.07, 0.45, 'triangle', 0.15); } if (k === 'star') { T(1319, 0, 0.35, 'sine', 0.12); T(1760, 0.06, 0.5, 'sine', 0.1); } if (k === 'wrong') { T(311, 0, 0.28, 'triangle', 0.16); T(262, 0.14, 0.42, 'triangle', 0.15); } if (k === 'click') T(520, 0, 0.09, 'triangle', 0.1); if (k === 'chime') { T(554, 0, 1.3, 'sine', 0.18); T(440, 0.42, 1.3, 'sine', 0.18); T(659, 0.84, 1.7, 'sine', 0.17); } if (k === 'done') [523, 659, 784, 1047].forEach((f, i) => T(f, i * 0.12, 0.9, 'sine', 0.15)); }
 }
 /* Speech: recordings of people-like voices, made once and saved as MP3 files beside the page. voice/index.json lists them:
-   { "lines": { "who|words": "file.mp3" } }. The browser's own computer voice is never used. When a recording is missing,
+   { "lines": { "who|words": ["file.mp3", first byte, end byte] } }, several lines to a file. The browser's own computer voice is never used. When a recording is missing,
    say() answers false and the game shows the words instead. Playing a file is free and calls no voice service. */
 const SILENT = 'data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQIAAACAgA==';
 export class Voice {
   constructor(at = 'voice/') {
-    this.at = at; this.vol = 1; this.speed = 1; this.id = 0; this.lines = {}; this.clips = new Map(); this.el = new Audio(); this.el.preload = 'auto';
+    this.at = at; this.vol = 1; this.speed = 1; this.id = 0; this.lines = {}; this.clips = new Map(); this.packs = new Map(); this.el = new Audio(); this.el.preload = 'auto';
     this.loaded = fetch(at + 'index.json').then(r => (r.ok ? r.json() : null)).catch(() => null).then(j => { this.lines = (j && j.lines) || {}; });
   }
   get ready() { for (const k in this.lines) return !!k; return false; }
   file(who, text) { return this.lines[who + '|' + cap(text)]; }
   /* Phones only allow sound that began with a tap, so the first tap starts the one player that every line uses. */
   unlock() { if (this.open) return; this.open = true; this.el.src = SILENT; const p = this.el.play(); if (p) p.catch(() => { if (!this.busy) this.open = false; }); }
-  clip(f) { let c = this.clips.get(f); if (!c) { c = fetch(this.at + f).then(r => { if (!r.ok) throw new Error(f); return r.blob(); }).then(b => URL.createObjectURL(b)); c.catch(() => this.clips.delete(f)); this.clips.set(f, c); } return c; }
-  /* fetch the lines of a mission before they are needed, two at a time */
-  warm(list) { const todo = [...new Set(list.map(([w, t]) => this.file(w, t)).filter(Boolean))], go = () => { const f = todo.shift(); if (f) this.clip(f).catch(() => {}).then(go); }; go(); go(); }
+  pack(f) { let c = this.packs.get(f); if (!c) { c = fetch(this.at + f).then(r => { if (!r.ok) throw new Error(f); return r.blob(); }); c.catch(() => this.packs.delete(f)); this.packs.set(f, c); } return c; }
+  async clip([f, a, b]) { const k = f + a; if (!this.clips.has(k)) { const all = await this.pack(f); if (!this.clips.has(k)) this.clips.set(k, URL.createObjectURL(all.slice(a, b, 'audio/mpeg'))); } return this.clips.get(k); }
+  /* fetch the recordings of a mission before they are needed, two files at a time, in the order they are used */
+  warm(list) { const todo = [...new Set(list.map(([w, t]) => this.file(w, t)).filter(Boolean).map(l => l[0]))], go = () => { const f = todo.shift(); if (f) this.pack(f).catch(() => {}).then(go); }; go(); go(); }
   /* resolves true when the recording has played, false when there is none or it could not play, null when another line took over */
   async say(who, text, rate = 1) {
     const id = ++this.id, el = this.el, f = this.file(who, text); el.pause(); this.busy = false; if (!f || !this.vol) return false;

@@ -42,10 +42,10 @@ No accounts, microphone, names or analytics. The page loads only its own files.
 
 ## Voices
 Every line is a recording made once with ElevenLabs and kept in the private IF audio library, not in this public repository.
-The page looks for `voice/index.json` beside it (`{ "lines": { "who|words": "file.mp3" } }`) and plays those files. There is no
+The page looks for `voice/index.json` beside it (`{ "lines": { "who|words": ["file.mp3", first byte, end byte] } }`) and plays those files. There is no
 computer voice: when a recording is missing, the words are shown as text. Playing costs nothing and calls no voice service.
 `node voice-lines.mjs <folder>` lists every line with an ID and a hash of its words. After a script change, only lines with a new
-hash need recording. `tools/pack.py if-world <folder>` in the audio library makes the `voice` folder. `a/if-world/voice/` is ignored by git.
+hash need recording. `tools/pack.py <folder> if-world --order voice-lines.json` in the audio library makes the `voice` folder. `a/if-world/voice/` is ignored by git.
 The page opts out of `/voice.js` (paid voices) and `/tg.js` (sign-in), which `scripts/build.mjs` adds to other pages.
 
 ## Putting it on the IF Games page (not done; needs the director's approval)
