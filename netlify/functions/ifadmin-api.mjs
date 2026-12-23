@@ -93,6 +93,11 @@ async function appHtml() {
   return Buffer.from(plain).toString('utf8');
 }
 
+/* testtime {reset:'l', test:'f4', page:'ef-b1-tests'}: reopen the listening of one named test started on an earlier day.
+   The grant then waits for the student for a week (23 Dec 2026). */
+const oldTest = (b, d) => b.reset === 'l' && /^[\w-]{1,20}$/.test(b.test || '') && /^[\w-]{1,40}$/.test(b.page || '')
+  ? { test: b.test, page: b.page, until: new Date(Date.parse(d) + 6 * 864e5).toISOString().slice(0, 10) } : {};
+
 export default async (req) => {
   const url = new URL(req.url);
   const path = url.pathname.replace(/^\/api\/ifadmin\/?/, '').replace(/\/$/, '');
@@ -424,9 +429,9 @@ export default async (req) => {
     // slate = late cancellation by the student (< 8 h): IF Admin UA, no make-up; teacher paid half only if at school waiting
     if (path === 'testtime' && method === 'POST') {   // {names:['Kiana Brisheva', …], min:10}: extra test minutes today (by first name)
       const b = await req.json().catch(() => ({})), min = Math.max(1, Math.min(60, Math.round(+b.min || 0))), st = getStore({ name: 'school', consistency: 'strong' });
-      const d = new Date(Date.now() + 5 * 3600e3).toISOString().slice(0, 10), all = ((await st.get('testtime', { type: 'json' })) || []).filter(g => g.day >= d);
+      const d = new Date(Date.now() + 5 * 3600e3).toISOString().slice(0, 10), all = ((await st.get('testtime', { type: 'json' })) || []).filter(g => (g.until || g.day) >= d);
       const add = (Array.isArray(b.names) ? b.names : []).slice(0, 40).map(n => String(n).trim().split(/\s+/)[0].toLowerCase()).filter(Boolean)
-        .map(n => ({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), n, min, day: d, by: 'Director', ...(b.reset === 'l' ? { reset: 'l' } : {}) }));   // reset:'l' = do the listening again (2 Dec 2026)
+        .map(n => ({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), n, min, day: d, by: 'Director', ...(b.reset === 'l' ? { reset: 'l' } : {}), ...oldTest(b, d) }));   // reset:'l' = do the listening again (2 Dec 2026)
       all.push(...add); await st.setJSON('testtime', all); return json({ ok: true, added: add });
     }
     if (path === 'receipt/backfill' && method === 'POST') {   // {months:['2026-11'], max?, dry?, sids?}: receipts for payments made before receipts existed
@@ -448,6 +453,43 @@ export default async (req) => {
       if (!b.key || !/^\d{4}-\d{2}-\d{2}$/.test(b.date || '') || !/^\d{2}:\d{2}$/.test(b.start || '')) return json({ error: 'key, date and start needed' }, 400);
       const { moveLesson } = await import('../lib/teachbot.mjs');
       try { return json({ ok: true, ...(await moveLesson(b.key, b.date, b.start, { by: 'Director (via Claude)', tell: !!b.tell })) }); } catch (e) { return json({ error: e.message }, 404); }
+    }
+    // a school break: every lesson from..to is cancelled by the school (no make-up, not counted in packages, not paid);
+    // {from, to, note, keepTeachers:[ids] (their individual lessons go on), dry}. No message per lesson: the school
+    // tells classes and teachers once (classmsg / staffmsg).
+    if (path === 'breakcancel' && method === 'POST') {
+      const b = await req.json().catch(() => ({}));
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(b.from || '') || !/^\d{4}-\d{2}-\d{2}$/.test(b.to || '') || b.to < b.from) return fail(400, 'from/to');
+      const { doc, loadChanges, saveChanges, isIndividualClass } = await import('../lib/bot-core.mjs'), { lessonsOn } = await import('../lib/lessons.mjs');
+      const classes = await doc('classes'), CH = await loadChanges(), keep = new Set(Array.isArray(b.keepTeachers) ? b.keepTeachers : []);
+      const note = String(b.note || 'School holiday — no lesson (not counted, no make-up)').slice(0, 200), at = new Date().toISOString();
+      const cancelled = [], kept = [], logs = {};
+      for (let t = Date.parse(b.from + 'T00:00:00Z'); t <= Date.parse(b.to + 'T00:00:00Z'); t += 864e5) {
+        const date = new Date(t).toISOString().slice(0, 10);
+        for (const l of lessonsOn(classes, date, CH)) {
+          if (l.cancelled || l.movedTo) continue;
+          const cls = classes.find(c => c.id === l.classId) || {}, tid = (CH.cover && CH.cover[l.key] && CH.cover[l.key].teacherId) || l.teacherId || cls.teacherId;
+          if (keep.has(cls.teacherId) && isIndividualClass(cls)) { kept.push(`${date} ${l.start} ${cls.label}`); continue; }
+          if (l.kind === 'extra') { kept.push(`${date} ${l.start} ${cls.label} (extra lesson: cancel it by hand)`); continue; }
+          const ck = l.kind === 'moved' ? l.from : l.key;   // a moved lesson is cancelled at its original slot
+          cancelled.push({ key: ck, date, start: l.start, label: cls.label || l.label, teacherId: tid });
+          if (!b.dry) {
+            if (l.kind === 'moved') delete CH.moves[ck];
+            CH.cancel[ck] = { note, by: 'Director (via Claude)', at, reason: 'school', noMakeup: true, holiday: true };
+            const lk = date.slice(0, 7); (logs[lk] ||= []).push({ l: { ...l, key: ck, start: l.kind === 'moved' ? l.from.split('|')[2] : l.start }, cls, date: l.kind === 'moved' ? l.from.split('|')[1] : date });
+          }
+        }
+      }
+      if (!b.dry && cancelled.length) {
+        await saveChanges(CH);
+        const st = getStore({ name: 'school', consistency: 'strong' });
+        for (const [lk, arr] of Object.entries(logs)) {
+          const L = (await st.get('lessonlog/' + lk, { type: 'json' })) || {};
+          for (const { l, cls, date } of arr) { const e = L[l.key] || (L[l.key] = { classId: cls.id, label: cls.label, date, start: l.start, teacherId: cls.teacherId }); e.cancelled = true; e.cancelReason = 'school'; e.note = note; e.correctedAt = at; e.correctedBy = 'Director (via Claude): school break'; }
+          await st.setJSON('lessonlog/' + lk, L);
+        }
+      }
+      return json({ ok: true, dry: !!b.dry, cancelled, kept });
     }
     if (path === 'lessoncancel' && method === 'POST') {
       const b = await req.json().catch(() => ({})), m = String(b.key || '').match(/^([^|]+)\|(\d{4}-\d{2}-\d{2})\|(\d{2}:\d{2})$/), why = String(b.reason || '');
@@ -573,9 +615,9 @@ export default async (req) => {
   }
   if (path === 'testtime' && method === 'POST') {   // the signed-in director or manager: extra test minutes / reopen the listening today (2 Dec 2026)
     const b = await req.json().catch(() => ({})), min = Math.max(1, Math.min(60, Math.round(+b.min || 0))), st = getStore({ name: 'school', consistency: 'strong' });
-    const d = new Date(Date.now() + 5 * 3600e3).toISOString().slice(0, 10), all = ((await st.get('testtime', { type: 'json' })) || []).filter(g => g.day >= d);
+    const d = new Date(Date.now() + 5 * 3600e3).toISOString().slice(0, 10), all = ((await st.get('testtime', { type: 'json' })) || []).filter(g => (g.until || g.day) >= d);
     const add = (Array.isArray(b.names) ? b.names : []).slice(0, 40).map(n => String(n).trim().split(/\s+/)[0].toLowerCase()).filter(Boolean)
-      .map(n => ({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), n, min, day: d, by: 'Director', ...(b.reset === 'l' ? { reset: 'l' } : {}) }));
+      .map(n => ({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), n, min, day: d, by: 'Director', ...(b.reset === 'l' ? { reset: 'l' } : {}), ...oldTest(b, d) }));
     all.push(...add); await st.setJSON('testtime', all); return json({ ok: true, added: add });
   }
   if (path === 'ai/apply' && method === 'POST') {
