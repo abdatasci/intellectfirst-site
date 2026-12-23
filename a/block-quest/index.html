@@ -52,6 +52,10 @@
   #qpanel .qa b{display:inline-block;background:rgba(255,255,255,.95);color:#0b1f3a;border-radius:6px;padding:0 6px;margin-right:4px}
   #qpanel .qh{font-size:12px;opacity:.75;margin-top:6px}
   @media (pointer:coarse){#qpanel{bottom:auto;top:58px}}
+  /* phone held sideways: the question sits at the right, so the player and the platforms stay in view */
+  @media (pointer:coarse) and (orientation:landscape) and (max-height:520px){#qpanel{left:auto;right:10px;top:50px;transform:none;width:min(36vw,320px);padding:8px 10px;border-radius:14px}#qpanel .qq{font-size:15px;margin-bottom:6px;text-align:left}#qpanel .qa{flex-direction:column;gap:6px}#qpanel .qa button{text-align:left;padding:7px 10px;font-size:14px;box-shadow:none}#qpanel .qh{display:none}.jump{width:80px;height:80px;bottom:18px}.toast{bottom:22px;max-width:48vw}}
+  @media (max-width:900px){.hud{left:auto;right:10px;transform:none;gap:5px}.hud span{padding:6px 10px;font-size:12px}.top-l button{padding:7px 10px;font-size:13px}}
+  @media (max-width:560px){.toast{border-radius:18px;width:max-content;max-width:86vw;font-size:14px}.hud{top:52px;right:auto;left:10px;flex-wrap:wrap}@media (pointer:coarse){#qpanel{top:120px}}}
   .act{position:fixed;right:22px;bottom:150px;z-index:8;display:none}
   .act button{width:84px;height:84px;border-radius:50%;font-size:30px;padding:0}
   .touch{display:none}
@@ -115,6 +119,7 @@
 <script src="/app/courses/be-more.js?v=3"></script>
 <script src="/app/courses/teens-a2.js?v=3"></script>
 <script src="/a/kids-quest/content.js?v=3"></script>
-<script src="game.js?v=7"></script>
+<script src="/a/_shared/look3d.js?v=1"></script>
+<script src="game.js?v=8"></script>
 </body>
 </html>
