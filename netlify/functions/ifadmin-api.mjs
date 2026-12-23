@@ -138,11 +138,11 @@ export default async (req) => {
         delete b.id; Object.assign(r, b); await st.setJSON(sd[1], list); return json({ ok: true, record: r });
       }
     }
-    // school announcement: {text, dry?} → every active student privately + every linked class group, once each (lib/announce.mjs)
+    // school announcement: {text, dry?, groupsOnly?} → every active student privately + every linked class group, once each (lib/announce.mjs)
     if (path === 'announce' && method === 'POST') {
       const b = await req.json().catch(() => ({})); if (!b.text || !String(b.text).trim()) return fail(400, 'text');
       const { announce } = await import('../lib/announce.mjs');
-      return json(await announce(String(b.text), { dry: !!b.dry, by: 'Claude (director request)' }));
+      return json(await announce(String(b.text), { dry: !!b.dry, groupsOnly: !!b.groupsOnly, by: 'Claude (director request)' }));
     }
     if (path === 'groups' && method === 'GET') return json(await (await import('../lib/announce.mjs')).audience());   // who an announcement reaches
     // placement test results (newest first), and school-made logins for students: {sids:[IF Admin ids], reset?} → one-time passwords
