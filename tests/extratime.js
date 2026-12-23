@@ -19,11 +19,14 @@
       if (!mine.length) return;
       var today = day(Date.now()), ch = false, added = 0, reset = false;
       TESTS.forEach(function (t) {
-        var st = state.tests[t.id]; if (!st || !st.t0 || day(st.t0) !== today) return;
-        var resets = mine.filter(function (g) { return g.reset === 'l' && !(st.xg && st.xg[g.id]); });
+        var st = state.tests[t.id]; if (!st || !st.t0) return;
+        // a grant for one named test (g.test on page g.page) also reopens a test from an earlier day; the others are for today's tests only
+        var gs = mine.filter(function (g) { return g.test ? g.test === t.id && location.pathname.split('/').indexOf(g.page) >= 0 : day(st.t0) === today; });
+        if (!gs.length) return;
+        var resets = gs.filter(function (g) { return g.reset === 'l' && !(st.xg && st.xg[g.id]); });
         if (st.marked && !st.tout && !resets.length) return;              // finished by the student: leave it
         st.xg = st.xg || {};
-        mine.forEach(function (g) {
+        gs.forEach(function (g) {
           if (st.xg[g.id]) return; st.xg[g.id] = 1; st.tadd = (st.tadd || 0) + (+g.min || 0); added += +g.min || 0; ch = true;
           if (g.reset === 'l') {   // the teacher reset only the listening (2 Dec 2026): answers and plays cleared, the test opens again
             st.a = st.a || {}; Object.keys(st.a).forEach(function (k) { if (k === 'l' || /^l\d/.test(k)) st.a[k] = {}; }); if (!st.a.l) st.a.l = {};
