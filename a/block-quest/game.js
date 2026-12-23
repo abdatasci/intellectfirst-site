@@ -167,7 +167,7 @@
   function ask(q, cb) {
     paused = true; var box = $('#q'); $('#qk').textContent = q.kind; $('#qt').textContent = q.q;
     var O = $('#qo'); O.innerHTML = ''; var tries = 0;
-    q.opts.forEach(function (o, i) { var b = document.createElement('button'); b.textContent = o; b.onclick = function () {
+    q.opts.forEach(function (o, i) { var b = document.createElement('button'); b.textContent = o; if (!/[\p{L}\p{N}]/u.test(o)) b.className = 'pic'; b.onclick = function () {
       if (b.disabled) return;
       if (i === q.a) { b.classList.add('ok'); beep('ok'); say(q.say || o); setTimeout(function () { box.style.display = 'none'; paused = false; cb(tries === 0); }, 900); [].forEach.call(O.children, function (x) { x.disabled = true; }); }
       else { b.classList.add('no'); b.disabled = true; beep('bad'); tries++; if (tries >= 2) { O.children[q.a].classList.add('ok'); [].forEach.call(O.children, function (x) { x.disabled = true; }); setTimeout(function () { box.style.display = 'none'; paused = false; cb(false); }, 1600); } }

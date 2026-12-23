@@ -1,5 +1,5 @@
 /* IF Say: natural recorded speech for the games, never the browser's computer voice.
-   IFSay(text, { g: 'f' | 'm', rate: 1, onEnd: fn(played), quietIfBusy }) plays saved recordings; IFSay.stop() ends them.
+   IFSay(text, { g: 'f' | 'm', rate: 1, onEnd: fn(played) }) plays saved recordings; IFSay.stop() ends them.
    - On the website, /voice.js plays the recordings the site keeps (/api/voice). Lines marked ifNoRobot stay silent there
      when no recording can be had.
    - Elsewhere (private previews, offline copies) it plays the files listed in voice/index.json beside the page:

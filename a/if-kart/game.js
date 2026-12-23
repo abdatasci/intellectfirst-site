@@ -433,7 +433,7 @@
     var m = String(q.p).match(/^((?:\p{Extended_Pictographic}|\p{Emoji_Presentation}|‍|️)+)\s*(.*)$/u);
     $('#qh').textContent = head;
     $('#qp').innerHTML = m ? '<span class="em">' + esc(m[1]) + '</span>' + esc(m[2]) : esc(q.p);
-    $('#qo').innerHTML = q.o.map(function (o, i) { return '<button data-i="' + i + '" style="background:' + BTN[i % 4] + '">' + esc(o) + '</button>'; }).join('');
+    $('#qo').innerHTML = q.o.map(function (o, i) { return '<button data-i="' + i + '"' + (/[\p{L}\p{N}]/u.test(o) ? '' : ' class="pic"') + ' style="background:' + BTN[i % 4] + '">' + esc(o) + '</button>'; }).join('');
     $('#q').style.display = 'flex'; if (q.say) say(q.say);
     $('#qs').onclick = function () { say(q.say || q.p); };
     var fin = false;
