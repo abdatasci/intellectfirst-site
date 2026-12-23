@@ -73,7 +73,7 @@ function settings() { panel(`<h2>Settings</h2><label>Sounds <input type="range" 
 
 /* ---------- frames ---------- */
 let last = 0, ft = 0, slow = 0; const stats = {}; function step(dt) { time += dt; const q = later; later = []; q.forEach(e => { if (time >= e.t) e.f(); else later.push(e); }); if (tt && time > tt) { tt = 0; $('#toast').className = ''; } V.frame(dt); }
-function loop(now) { requestAnimationFrame(loop); if (CC.manual) { last = now; return; } const raw = now - last; last = now; step(Math.min(.05, raw / 1000)); V.render(); if (raw < 400) { ft += (raw - ft) * .05; slow = ft > 30 ? slow + 1 : 0; if (slow > 70 && V.scale > .6) { V.scale -= .15; V.resize(); slow = 0; } } }
+function loop(now) { requestAnimationFrame(loop); if (CC.manual) { last = now; return; } const raw = now - last; last = now; step(Math.min(.05, raw / 1000)); V.render(); if (raw < 400) { ft += (raw - ft) * .05; slow = ft > 30 ? slow + 1 : 0; if (slow > 70 && V.scale > .6) { V.scale -= .15; V.resize(); V.render(); slow = 0; } } }
 function inset() { const w = innerWidth, h = innerHeight, low = h < 461, side = w > 820 || low; if (V.title) return side ? { l: w * .56, r: 10, t: 10, b: 10 } : { l: 0, r: 0, t: 0, b: 0 }; const s = $('#say').getBoundingClientRect(), a = $('#acts').getBoundingClientRect(); return side ? { l: (s.right || 380) + 8, r: 10, t: 6, b: 8 } : { l: 4, r: 4, t: Math.max(s.bottom, 60) + 4, b: h - a.top + 6 }; }
 async function boot() {
   const t0 = performance.now(), bar = p => { $('#loadb').style.width = p + '%'; return new Promise(r => setTimeout(r, 0)); }; await bar(15);

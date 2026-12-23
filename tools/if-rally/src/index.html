@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>IF Rally · IF Kart</title>
+<meta name="description" content="A 3D rally for English learners. Your co-driver reads the map in English: listen, choose the right road, and beat the other cars.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#14284f">
+<!-- This page opts out of the scripts that scripts/build.mjs adds to other pages: /voice.js (paid voice service), /tg.js (sign-in) and if-nav.js. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap">
+<style>/*CSS*/</style>
+</head>
+<body data-no-nav>
+<canvas id="view" aria-label="The rally road"></canvas><div id="fade"></div>
+<div id="hud">
+  <div id="pos"></div><div id="time"></div><div id="kmh"></div>
+  <div id="card" aria-live="polite"></div>
+  <div id="btns"><button class="rnd" id="bmap" aria-label="All stages">MAP</button><button class="rnd" id="bset" aria-label="Settings">COG</button></div>
+  <div id="lights"><i></i><i></i><i></i></div>
+  <div id="toast" role="status"></div>
+  <div id="bar" aria-hidden="true"><i style="--c:#e2543a"></i><i style="--c:#f0a81f"></i><i class="me"></i></div>
+  <div id="pad"><button id="tl" aria-label="Left">LEFT</button><button id="tr" aria-label="Right">RIGHT</button><button id="tb">Brake</button></div>
+</div>
+<main id="home" class="scr"></main><div id="panel" class="scr" role="dialog" aria-modal="true"></div>
+<div id="load" class="scr on"><h1>IF Rally</h1><div class="lb"><i id="loadb"></i></div></div>
+<!--SCRIPT-->
+</body>
+</html>

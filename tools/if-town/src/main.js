@@ -171,7 +171,7 @@ let tt = 0; function toast(t, s = 3) { const e = $('#toast'); e.textContent = t;
 
 /* ---------- frames, and a picture size that keeps the game smooth ---------- */
 let last = 0, slow = 0, fast = 0, ft = 0; const stats = { frames: 0, ms: 0 };
-function loop(now) { requestAnimationFrame(loop); if (KT.manual || !running) { last = now; return; } const raw = now - last; last = now; const dt = Math.min(.05, raw / 1000); step(dt); st.render(); if (raw < 400) { stats.frames++; stats.ms += raw; ft += (raw - ft) * .05; if (ft > 30) slow++; else slow = Math.max(0, slow - 2); if (ft < 18) fast++; else fast = 0; if (slow > 60 && st.scale > .55) { st.scale -= .15; st.resize(); slow = 0; } else if (slow > 90 && st.crowd && st.crowd.g.visible) { st.crowd.g.visible = false; slow = 0; } if (fast > 900 && st.scale < 1) { st.scale = Math.min(1, st.scale + .1); st.resize(); fast = 0; } } }
+function loop(now) { requestAnimationFrame(loop); if (KT.manual || !running) { last = now; return; } const raw = now - last; last = now; const dt = Math.min(.05, raw / 1000); step(dt); st.render(); if (raw < 400) { stats.frames++; stats.ms += raw; ft += (raw - ft) * .05; if (ft > 30) slow++; else slow = Math.max(0, slow - 2); if (ft < 18) fast++; else fast = 0; if (slow > 60 && st.scale > .55) { st.scale -= .15; st.resize(); st.render(); slow = 0; } else if (slow > 90 && st.crowd && st.crowd.g.visible) { st.crowd.g.visible = false; slow = 0; } if (fast > 900 && st.scale < 1) { st.scale = Math.min(1, st.scale + .1); st.resize(); st.render(); fast = 0; } } }
 
 /* ---------- hands and keys ---------- */
 function controls() {

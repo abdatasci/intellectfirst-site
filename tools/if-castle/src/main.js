@@ -67,7 +67,7 @@ function settings() { panel(`<h2>Settings</h2><label>Sounds <input type="range" 
 
 /* ---------- frames ---------- */
 let last = 0, ft = 0, slow = 0; const stats = {}; function step(dt) { if ($('#panel').classList.contains('on') && st && !st.over) return V.frame(0); time += dt; const q = later; later = []; q.forEach(e => { if (time >= e.t) e.f(); else later.push(e); }); if (tt && time > tt) { tt = 0; $('#toast').className = ''; } if (st && !st.over) tickStorm(dt); V.frame(dt); }
-function loop(now) { requestAnimationFrame(loop); if (SC.manual) { last = now; return; } const raw = now - last; last = now; step(Math.min(.05, raw / 1000)); V.render(); if (raw < 400) { ft += (raw - ft) * .05; slow = ft > 30 ? slow + 1 : 0; if (slow > 70 && V.scale > .6) { V.scale -= .15; V.resize(); slow = 0; } } }
+function loop(now) { requestAnimationFrame(loop); if (SC.manual) { last = now; return; } const raw = now - last; last = now; step(Math.min(.05, raw / 1000)); V.render(); if (raw < 400) { ft += (raw - ft) * .05; slow = ft > 30 ? slow + 1 : 0; if (slow > 70 && V.scale > .6) { V.scale -= .15; V.resize(); V.render(); slow = 0; } } }
 function inset() { const w = innerWidth, h = innerHeight, b = $('#book').getBoundingClientRect(), low = h < 461; if (V.title) return w < 821 && !low ? { l: 0, r: 0, t: 0, b: 0 } : { l: w * .46, r: 0, t: 0, b: 0 }; if (w < 821 && !low) return { l: 0, r: 0, t: st ? 146 : S.seen[L.id] ? 104 : 60, b: b.height ? h - b.top : h * .56 }; return { l: b.right || 406, r: 6, t: low ? 88 : 112, b: st ? (low ? 62 : 100) : 10 }; }
 async function boot() {
   const t0 = performance.now(), bar = p => { $('#loadb').style.width = p + '%'; return new Promise(r => setTimeout(r, 0)); }; await bar(15);
