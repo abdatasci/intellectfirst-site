@@ -24,14 +24,14 @@ function show() { V.halo.visible = false; ({ listen, plan, deal: talks, done: re
 function stat(add, hp = G.happy) { const k = add === undefined ? G.cash : add; $('#stat').innerHTML = `<span class="wk">Week ${Math.min(G.week, WEEKS)}<small> of ${WEEKS}</small></span><span class="${k < 0 ? 'red' : ''}"><b>${money(k)}</b></span><span class="hp" aria-label="Happy people: ${hp}%">${ic('heart')}${hp}%</span>`; }
 
 /* ---------- 1. people talk ---------- */
-const SPOTN = [[-18, 9.2], [-4, 6.4], [18.5, 9.4], [-22, 47], [2, 47.5], [24, 47]];
+const SPOTN = [[-18, 6.4], [-4, 6.4], [18.5, 6.4], [-22, 47], [2, 47.5], [24, 47]];
 function listen() {
   const j = G.job; V.clear(); j.who.forEach((w, i) => { V.spot(w, j.spots[i]); V.cast[w].o.wave = !G.heard.includes(i); }); V.back(); pin(j.who.map((w, i) => { const [x, z] = SPOTN[j.spots[i]]; return { at: [x, 3.1, z], html: `<img src="${pics[w]}" alt="">`, c: G.heard.includes(i) ? 'ok' : 'new', label: `${Up(w)}${G.heard.includes(i) ? ', heard' : ' wants to talk'}`, f: () => hear(i) }; }));
   const n = G.heard.length; dock(n < 3 ? `<h2>${n ? `${3 - n} more ${3 - n > 1 ? 'people want' : 'person wants'} to talk` : G.week === 1 ? 'Three people want to talk to you' : 'New week, new wishes'}</h2><p>${n ? `${touch ? 'Tap' : 'Click'} the next person on the street.` : `The street needs a new business. ${touch ? 'Tap' : 'Click'} the people to find out <b>what</b>, <b>where</b> and <b>when</b>.`}</p>` : `<h2>You have heard everybody</h2><p>Now decide what to open.</p><div class="opts"><button class="btn go" data-a="plan">Make a plan</button><button class="btn" data-a="note">What did they say?</button></div>`);
   on('plan', () => { G.step = 'plan'; G.plan = { id: null, plot: null, hours: null }; keep(); show(); }); on('note', notes);
 }
 function hear(i) {
-  const j = G.job, w = j.who[i], [x, z] = SPOTN[j.spots[i]], c = V.cast[w]; c.o = { talk: 1 }; V.fly({ x, z, y: 1.8, d: 17, pitch: .24 }); pin([]); snd.tone(420 + i * 60, 0, .08, 'triangle', .1); snd.tone(520 + i * 60, .09, .1, 'triangle', .1);
+  const j = G.job, w = j.who[i], [x, z] = SPOTN[j.spots[i]], c = V.cast[w]; c.o = { talk: 1 }; V.fly({ x, z, y: 1.8, ...(z < 12 ? { d: 11 / V.k, pitch: .16 } : { d: 17, pitch: .24 }) }); pin([]); snd.tone(420 + i * 60, 0, .08, 'triangle', .1); snd.tone(520 + i * 60, .09, .1, 'triangle', .1);
   dock(`<img src="${pics[w]}" alt=""><div><small>${Up(w)}</small><p class="say">${esc(lines(j, S.lvl)[i])}</p><div class="opts"><button class="btn go" data-a="ok">I see. Thank you!</button></div></div>`, 'talk'); on('ok', () => { if (!G.heard.includes(i)) G.heard.push(i); snd.cue('take'); keep(); listen(); });
 }
 const said = () => `<div class="said">${G.job.who.map((w, i) => G.heard.includes(i) ? `<div><img src="${pics[w]}" alt=""><p><b>${Up(w)}</b>${esc(lines(G.job, S.lvl)[i])}</p></div>` : '').join('') || '<p>Nobody has told you anything yet. Talk to the people on the street.</p>'}</div>`;
@@ -76,7 +76,7 @@ function say(kind, v, words) {
   if (d.done) { snd.cue('done'); } else if (r[0] === 'match') { snd.cue('good'); const c = V.cast[d.who].g.position; V.burst(c.x, 3, c.z, ['#ffd23f', '#6fae45', '#ffffff'], 22, 4, 1); } else if (/rude|low/.test(r[0])) snd.cue('wrong'); else snd.tone(was > d.ask ? 620 : 380, 0, .1, 'triangle', .1); keep(); tell();
 }
 function other() { const d = G.deal, L = S.lvl, B = ['daniel', 'sofia', 'leo', 'aisha'].filter(k => k !== d.who), seen = (G.seen || 0) + 1; toast(TALK.bye[L]); G.seen = seen; const j = G.job; j.builder = B[seen % B.length]; j.want = Object.keys(WANTS)[(G.seed + G.week + seen) % 4]; G.deal = deal(j, G.plan.id); keep(); talks(); }
-function shake() { const d = G.deal; V.cast[d.who].glad = 1; V.cast[d.who].cheer = V.t + 3; const extra = d.given ? WANTS[d.given].cost : 'You pay half now and half next week.'; dock(head() + `<p class="note">You saved ${money(d.start - d.price)}. ${esc(extra)}</p><div class="opts"><button class="btn go" data-a="go">Shake hands and build</button></div></div>`, 'talk nego'); on('go', build); }
+function shake() { const d = G.deal; V.cast[d.who].glad = 1; V.cast[d.who].cheer = V.t + 3; const extra = d.given ? WANTS[d.given].cost : 'You pay half now and half next week.'; dock(head() + `<p class="note">${d.price < d.start ? `You saved ${money(d.start - d.price)}. ` : ''}${esc(extra)}</p><div class="opts"><button class="btn go" data-a="go">Shake hands and build</button></div></div>`, 'talk nego'); on('go', build); }
 
 /* ---------- 4. it is built, and the week goes by ---------- */
 function build() {
