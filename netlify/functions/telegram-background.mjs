@@ -326,7 +326,7 @@ export default async (req) => {
     }
     const me = await getProfile(uid).catch(() => null);
     await syncCommands(chatId, isStaff(me));
-    if (me?.role === 'admin' && text && await (await import('../lib/announce.mjs')).announceText(chatId, me, m)) return new Response('ok');   // 📣 /announce
+    if (isAdminP(me) && text && await (await import('../lib/announce.mjs')).announceText(chatId, me, m)) return new Response('ok');   // 📣 /announce (director), /announce_groups (director or manager)
     if (isStaff(me) && /^\/start\b|^\/menu\b/i.test(text)) { await ensureStaffKb(chatId, me, true); return new Response('ok'); }   // the buttons are always shown again
     if (isStaff(me) && await ensureStaffKb(chatId, me) && /^\/start\b|^\/help\b|^❓|^💳|^📎|^📝 Homework/i.test(text)) return new Response('ok');
     if (!isStaff(me) && links[uid] && await ensureStudentKb(chatId, lang) && /^\/start\b|^\/help\b|^❓/i.test(text)) return new Response('ok');

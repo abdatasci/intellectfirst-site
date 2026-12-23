@@ -193,17 +193,19 @@ const preview = d => [
 ].filter(Boolean).join('\n');
 
 /** Returns true when the message was part of the /announce flow. */
+// /announce (students privately + groups): director only. /announce_groups (group chats only): director or manager.
 export async function announceText(chatId, me, m) {
-  if (!isDirector(me)) return false;
+  if (!isAdmin(me)) return false;
   const text = String(m.text || '');
   const cmd = text.trim().match(/^\/announce(_?groups)?(@\w+)?(?:\s+|$)/i);
   if (cmd) {
     const groupsOnly = !!cmd[1], rest = text.trim().slice(cmd[0].length);
+    if (!groupsOnly && !isDirector(me)) { await tgSend(chatId, 'Only the director can send to students privately. For the class group chats, use /announce_groups.'); return true; }
     if (!rest) { await S().setJSON(PEND(chatId), { exp: Date.now() + 30 * 60e3, groupsOnly }); await tgSend(chatId, groupsOnly ? '📣 Send me the announcement text now, exactly as it should go out. It goes ONLY to the linked class group chats (no private messages). /cancel to stop.' : '📣 Send me the announcement text now, exactly as it should go out. It goes to every active student privately and to every linked class group. For group chats only, use /announce_groups instead. /cancel to stop.'); return true; }
     return showPreview(chatId, rest, groupsOnly);
   }
   const p = await S().get(PEND(chatId), { type: 'json' });
-  if (!p || p.exp < Date.now() || p.text) return false;
+  if (!p || p.exp < Date.now() || p.text || (!p.groupsOnly && !isDirector(me))) return false;
   if (/^\/cancel\b/i.test(text.trim())) { await S().delete(PEND(chatId)); await tgSend(chatId, 'Cancelled. Nothing was sent.'); return true; }
   if (!text.trim()) { await tgSend(chatId, 'Please send the announcement as text.'); return true; }
   return showPreview(chatId, text, !!p.groupsOnly);
@@ -218,8 +220,8 @@ async function showPreview(chatId, text, groupsOnly = false) {
 /** ✅ Send / ❌ Cancel under the preview. */
 export async function announceCallback(q, me) {
   const chatId = q.message?.chat?.id;
-  if (!isDirector(me)) { await tg('answerCallbackQuery', { callback_query_id: q.id, text: 'Only the director can send announcements.', show_alert: true }); return; }
   const p = await S().get(PEND(chatId), { type: 'json' });
+  if (!isAdmin(me) || (!(p && p.groupsOnly) && !isDirector(me))) { await tg('answerCallbackQuery', { callback_query_id: q.id, text: 'Only the director (or the manager, for group chats) can send announcements.', show_alert: true }); return; }
   await tg('editMessageReplyMarkup', { chat_id: chatId, message_id: q.message.message_id, reply_markup: { inline_keyboard: [] } }).catch(() => {});
   if (q.data === 'an:no' || !p?.text || p.exp < Date.now()) { await S().delete(PEND(chatId)); await tg('answerCallbackQuery', { callback_query_id: q.id, text: 'Cancelled' }); if (q.data !== 'an:no') await tgSend(chatId, 'This preview has expired. Send /announce again.'); return; }
   await S().delete(PEND(chatId));

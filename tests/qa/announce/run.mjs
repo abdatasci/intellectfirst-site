@@ -122,8 +122,24 @@ K.calls.length = 0;
 await M.announceCallback({ id: 'q', data: 'an:go', message: { chat: { id: 900 }, message_id: 9 } }, D);
 const s4 = K.calls.filter(([m, b]) => m === 'sendMessage' && b.text === T3).map(([, b]) => b.chat_id);
 ok(s4.length === 3 && s4.every(id => id < 0), 'Send: only the 3 group chats got it');
-const mgrTry = await M.announceText(901, { manager: true, name: 'Manager' }, { text: '/announce_groups' });
-ok(mgrTry === false && !K.mem.get('bot/ann/pending/901'), 'the manager cannot start an announcement');
+const MG = { manager: true, name: 'Manager' }; K.noDm.delete(901);
+K.calls.length = 0;
+await M.announceText(901, MG, { text: '/announce' });
+ok(!K.mem.get('bot/ann/pending/901') && /Only the director/.test(lastTo(901).text), 'manager: /announce (private chats) refused');
+await M.announceText(901, MG, { text: 'Manager text' });
+ok(!K.mem.get('bot/ann/pending/901'), 'manager: no private-chat draft is started');
+await M.announceText(901, MG, { text: '/announce_groups Manager group text' });
+ok(JSON.parse(K.mem.get('bot/ann/pending/901')).groupsOnly === true, 'manager: /announce_groups opens a group-only preview');
+K.calls.length = 0;
+await M.announceCallback({ id: 'q', data: 'an:go', message: { chat: { id: 901 }, message_id: 3 } }, MG);
+const s5 = K.calls.filter(([m, b]) => m === 'sendMessage' && b.text === 'Manager group text').map(([, b]) => b.chat_id);
+ok(s5.length === 3 && s5.every(id => id < 0), 'manager: Send reaches the 3 groups only');
+K.mem.set('bot/ann/pending/901', JSON.stringify({ exp: Date.now() + 60000, text: 'forged full send' }));
+K.calls.length = 0;
+await M.announceCallback({ id: 'q', data: 'an:go', message: { chat: { id: 901 }, message_id: 4 } }, MG);
+ok(!K.calls.some(([m, b]) => m === 'sendMessage' && b.text === 'forged full send'), 'manager: cannot confirm a send that includes private chats');
+const stTry = await M.announceText(100, { studentId: 's0' }, { text: '/announce_groups hi' });
+ok(stTry === false, 'a student cannot announce');
 
 // 10. forum groups: /linkclass in a topic → replies in that topic; announcements go to that topic
 K.calls.length = 0; K.noDm.delete(901);
