@@ -74,26 +74,16 @@
   function tone(f, d, type, vol) { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); var o = AC.createOscillator(), g = AC.createGain(), n = AC.currentTime; o.type = type || 'sine'; o.frequency.setValueAtTime(f, n); g.gain.setValueAtTime(vol || .06, n); g.gain.exponentialRampToValueAtTime(.0001, n + (d || .15)); o.connect(g); g.connect(AC.destination); o.start(n); o.stop(n + (d || .15)); } catch (e) {} }
   var sfx = { ok: function (k) { tone(660 + (k || 0) * 40, .12, 'triangle'); setTimeout(function () { tone(990 + (k || 0) * 40, .14, 'triangle'); }, 60); }, bad: function () { tone(170, .22, 'sawtooth', .04); }, tick: function () { tone(1200, .04, 'square', .02); }, end: function () { [523, 659, 784, 1046].forEach(function (f, i) { setTimeout(function () { tone(f, .2, 'triangle'); }, i * 110); }); } };
 
-  /* ---------- voice (the real ElevenLabs voice through /voice.js; browser voice as fallback) ---------- */
-  function speak(text, g, onEnd) {
-    try {
-      speechSynthesis.cancel();
-      var u = new SpeechSynthesisUtterance(text); u.lang = 'en-GB'; u.rate = .95; u.ifVoice = g === 'm' ? 'male' : 'female';
-      if (onEnd) u.onend = onEnd;
-      speechSynthesis.speak(u);
-    } catch (e) { if (onEnd) onEnd(); }
-  }
+  /* ---------- voice: saved natural recordings only (a/_shared/speech.js). With no recording, the words are shown. ---------- */
+  function words(t) { toast(t); clearTimeout(toast.t); toast.t = setTimeout(function () { $('#toast').classList.remove('on'); }, 1500 + t.length * 70); }
+  function speak(text, g, onEnd) { IFSay(text, { g: g, rate: .95, onEnd: function (ok) { if (!ok) words(text); if (onEnd) onEnd(); } }); }
   /* the same voices at an exact speed (1 = normal). onEnd always runs once, even if the voice fails. */
   function speakAt(text, g, rate, onEnd, A) {
     var done = false, fin = function () { if (done) return; done = true; if (onEnd) onEnd(); };
-    try {
-      speechSynthesis.cancel();
-      var u = new SpeechSynthesisUtterance(text); u.lang = 'en-GB'; u.rate = rate; u.ifRate = rate; u.ifVoice = g === 'm' ? 'male' : 'female';
-      u.onend = fin; u.onerror = fin; speechSynthesis.speak(u);
-      (A ? A.later : setTimeout)(fin, text.split(/\s+/).length * 650 / rate + 5000);
-    } catch (e) { fin(); }
+    IFSay(text, { g: g, rate: rate, exact: true, onEnd: function (ok) { if (ok) return fin(); words(text); (A ? A.later : setTimeout)(fin, 1500 + text.length * 70); } });
+    (A ? A.later : setTimeout)(fin, text.split(/\s+/).length * 650 / rate + 5000);
   }
-  function hush() { try { speechSynthesis.cancel(); } catch (e) {} }
+  function hush() { IFSay.stop(); }
 
   function toast(m) { var t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(function () { t.classList.remove('on'); }, 2400); }
   function floatTxt(el, txt, color, x, y) { var f = document.createElement('div'); f.className = 'float'; f.textContent = txt; f.style.color = color; var r = el.getBoundingClientRect(); f.style.left = (x == null ? r.width / 2 : x) + 'px'; f.style.top = (y == null ? r.height / 2 : y) + 'px'; el.appendChild(f); setTimeout(function () { f.remove(); }, 900); }
@@ -363,7 +353,7 @@
     function next() {
       if (i >= N) return A.end();
       A.steps(i, N);
-      var it = A.next('echo'), g = i % 2 ? 'm' : 'f', words = it.s.replace(/[.?!]$/, '').split(' '), punct = (it.s.match(/[.?!]$/) || ['.'])[0], replays = 0, pick = [];
+      var it = A.next('echo'), g = IFSay.voiceOf(it.s, i % 2 ? 'm' : 'f'), words = it.s.replace(/[.?!]$/, '').split(' '), punct = (it.s.match(/[.?!]$/) || ['.'])[0], replays = 0, pick = [];
       var tiles = shuffle(words.map(function (w, k) { return { w: w, k: k } }).concat(it.x.map(function (w) { return { w: w, k: -1 }; })));
       ar.innerHTML = '<div class="echohost">' + (window.IFBots ? IFBots.html(g, g === 'm' ? 'Atlas' : 'Nova', true) : '') + '</div><p class="sub">Listen, then build the sentence. <button class="btn ghost" id="rp" style="padding:6px 12px;font-size:13px;margin-left:6px">🔊 Replay (−20)</button></p><div class="built" id="bt"></div><div class="bank" id="bk"></div><p style="margin-top:18px"><button class="btn" id="ck" disabled>Check</button></p>';
       function draw() {
@@ -399,7 +389,7 @@
     function next() {
       if (i >= N) return A.end();
       A.steps(i, N);
-      var tx = A.next('read'), g = i % 2 ? 'm' : 'f', cost = 0;
+      var tx = A.next('read'), g = IFSay.voiceOf(tx.t, i % 2 ? 'm' : 'f'), cost = 0;
       ar.innerHTML = '<p class="wpm">CLIP ' + (i + 1) + ' / ' + N + ' · ' + LVN(A.lv) + ' · SPEED ' + X(rate) + '</p><div class="echohost">' + (window.IFBots ? IFBots.html(g, g === 'm' ? 'Atlas' : 'Nova', true) : '') + '</div><p class="sub" id="rs">Listen carefully. There is no text.</p>';
       A.later(function () { speakAt(tx.t, g, rate, ask, A); }, 700);
       function ask() {

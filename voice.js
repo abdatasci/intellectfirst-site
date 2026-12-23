@@ -98,7 +98,7 @@
   function next() {
     current = null;
     var u = queue.shift(); if (!u) return;
-    if (!real(u)) { native.speak(u); return next(); }
+    if (!real(u)) { if (u.ifNoRobot) { u.ifMissed = true; fire(u, 'end'); } else native.speak(u); return next(); }
     current = u;
     var r = +u.rate || 1;
     load(srcOf(u.text, gOf(u), u.lang, u.ifTemp, u.ifAccent)).then(function (url) {
@@ -118,8 +118,9 @@
     try { fetch('/api/tests/audiolog', { method: 'POST', credentials: 'same-origin', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kind: kind, page: location.pathname, mode: 'voice', err: String(err || '').slice(0, 60) }) }).catch(function () {}); } catch (x) {}
   }
   function fail(u, e) {
+    if (u.ifNoRobot) { u.ifMissed = true; if (e.hard) off = true; if (current === u) { fire(u, 'end'); next(); } else fire(u, 'end'); return; }   // games that show the words instead of using the computer voice
     vlog(e && e.hard ? 'voice-limit' : 'voice-fallback', e && (e.message || e.name));
-    if (e.hard) { off = true; current = null; native.speak(u); var rest = queue.splice(0); rest.forEach(function (x) { native.speak(x); }); return; }
+    if (e.hard) { off = true; current = null; native.speak(u); var rest = queue.splice(0); rest.forEach(function (x) { if (x.ifNoRobot) { x.ifMissed = true; fire(x, 'end'); } else native.speak(x); }); return; }
     var done = false, go = function () { if (done) return; done = true; if (current === u) next(); };
     try { u.addEventListener('end', go); u.addEventListener('error', go); } catch (e2) {}
     setTimeout(go, Math.max(4000, String(u.text).length * 110));   // in case the browser voice never reports the end
@@ -140,7 +141,7 @@
 
   ss.speak = function (u) {
     if (!u) return;
-    if (!real(u) && !current && !queue.length) return native.speak(u);
+    if (!real(u) && !current && !queue.length) { if (u.ifNoRobot) { u.ifMissed = true; return fire(u, 'end'); } return native.speak(u); }
     queue.push(u);
     if (!current) next();
   };

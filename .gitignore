@@ -6,3 +6,6 @@ dist
 # Python caches from the slide tools
 __pycache__/
 *.pyc
+
+# recordings stay in the private audio library, never in this public repo
+a/*/voice/
