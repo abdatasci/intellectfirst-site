@@ -16,10 +16,10 @@ export async function ensureMonthRows(month, { dry = false } = {}) {
   const [St, P] = await Promise.all([coll('students'), coll('payments')]);
   const doc = P[month] || { rows: {} }; doc.rows = doc.rows || {};
   // the date each group student's next package starts, if it falls in the month (the timetable reaches ~45 days ahead)
-  const dueIn = {};
+  const dueIn = {}, partIn = {};   // partIn: the rest of the month paid per lesson (packages move to the 1st)
   try {
     const { paymentsAhead } = await import('./paysoon.mjs'), t = today(), days = Math.max(7, Math.round((Date.parse(lastDay(month)) - Date.parse(t)) / 864e5));
-    for (const it of await paymentsAhead(Math.min(days, 60))) if (it.date.slice(0, 7) === month) for (const x of it.names) if (x.id && !dueIn[x.id]) dueIn[x.id] = it.date;
+    for (const it of await paymentsAhead(Math.min(days, 60))) if (it.date.slice(0, 7) === month) for (const x of it.names) if (x.id && !dueIn[x.id]) { dueIn[x.id] = it.date; if (x.bridge) partIn[x.id] = { n: x.bridge, size: x.size }; }
   } catch (e) { console.error('month rows: due dates', e.message); }
   // each group's usual fee: the most common full fee (a multiple of 5 000) in its members' latest rows
   const groupFee = {}, cnt = {};
@@ -48,8 +48,10 @@ export async function ensureMonthRows(month, { dry = false } = {}) {
       doc.rows[sid] = { d: '', ...(dd ? { dd } : {}), disc: +base.disc || +base.due || 0, due: +base.due || 0, m: 'Barter', note: base.note || 'Barter', paid: 0, s: 'Paid' };
       added.push({ sid, n: s.n, due: +base.due || 0, disc: +base.disc || 0, dd, note: 'barter' }); continue;
     }
-    doc.rows[sid] = { d: '', ...(dd ? { dd } : {}), disc: perm, due: +base.due || 0, m: '', note: [perm ? 'Permanent discount' : '', note].filter(Boolean).join(' · '), paid: 0, s: 'Pending' };
-    added.push({ sid, n: s.n, due: +base.due || 0, disc: perm, dd, note });
+    const pt = partIn[sid], fee = pt ? Math.round((+base.due || 0) * pt.n / pt.size) : +base.due || 0, pd = pt ? Math.round(perm * pt.n / pt.size) : perm;
+    if (pt) note = [`Rest of the month: ${pt.n} lesson${pt.n > 1 ? 's' : ''} × ${Math.round((+base.due || 0) / pt.size)} (fee ÷ ${pt.size}); packages start at the beginning of the month from next month`, note].filter(Boolean).join(' · ');
+    doc.rows[sid] = { d: '', ...(dd ? { dd } : {}), disc: pd, due: fee, m: '', note: [perm ? 'Permanent discount' : '', note].filter(Boolean).join(' · '), paid: 0, s: 'Pending' };
+    added.push({ sid, n: s.n, due: fee, disc: pd, dd, note });
   }
   if (added.length && !dry) {
     P[month] = doc; await A().setJSON('c/payments', P);
