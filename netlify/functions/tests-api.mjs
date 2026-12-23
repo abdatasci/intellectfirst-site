@@ -161,7 +161,7 @@ export default async (req) => {
 
   if (path === 'extra') {   // extra minutes the teacher gave today: [{id, n: first name, min, day}]
     const all = (await getStore({ name: 'school', consistency: 'strong' }).get('testtime', { type: 'json' })) || [], d = new Date(Date.now() + 5 * 3600e3).toISOString().slice(0, 10);
-    return Response.json({ grants: all.filter(g => g.day === d).map(({ id, n, min, reset }) => ({ id, n, min, ...(reset ? { reset } : {}) })) }, { headers: { 'Cache-Control': 'no-store' } });
+    return Response.json({ grants: all.filter(g => g.day === d || (g.until && g.until >= d)).map(({ id, n, min, reset, test, page }) => ({ id, n, min, ...(reset ? { reset } : {}), ...(test ? { test, page } : {}) })) }, { headers: { 'Cache-Control': 'no-store' } });
   }
   if (path.startsWith('t/')) {
     const t = await T().get('t/' + path.slice(2).toUpperCase(), { type: 'json' });
