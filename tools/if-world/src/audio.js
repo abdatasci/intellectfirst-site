@@ -1,5 +1,6 @@
-/* IF World · sounds are synthesised in the browser: engine, tyres, wind, rain, cues. No audio files, no services.
-   Speech uses only voices installed on the device; when there are none, the game shows the text instead. */
+/* IF World · sounds are synthesised in the browser: engine, tyres, wind, rain, cues. No services. */
+import { cap } from './mission.js';
+
 export class Sound {
   constructor() { this.vol = 0.7; }
   start() {
@@ -20,19 +21,32 @@ export class Sound {
   hit(v) { if (!this.c) return; const c = this.c, s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(), t = c.currentTime; s.buffer = this.noise; f.type = 'lowpass'; f.frequency.value = 240 + v * 60; g.gain.setValueAtTime(Math.min(0.6, 0.08 + v * 0.04), t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.28); s.connect(f); f.connect(g); g.connect(this.out); s.start(t, Math.random()); s.stop(t + 0.3); }
   cue(k) { const T = (...a) => this.tone(...a); if (k === 'good') { T(659, 0, 0.5, 'sine', 0.16); T(988, 0.09, 0.7, 'sine', 0.15); } if (k === 'take') { T(784, 0, 0.3, 'triangle', 0.18); T(1175, 0.07, 0.45, 'triangle', 0.15); } if (k === 'star') { T(1319, 0, 0.35, 'sine', 0.12); T(1760, 0.06, 0.5, 'sine', 0.1); } if (k === 'wrong') { T(311, 0, 0.28, 'triangle', 0.16); T(262, 0.14, 0.42, 'triangle', 0.15); } if (k === 'click') T(520, 0, 0.09, 'triangle', 0.1); if (k === 'chime') { T(554, 0, 1.3, 'sine', 0.18); T(440, 0.42, 1.3, 'sine', 0.18); T(659, 0.84, 1.7, 'sine', 0.17); } if (k === 'done') [523, 659, 784, 1047].forEach((f, i) => T(f, i * 0.12, 0.9, 'sine', 0.15)); }
 }
-const FEMALE = /female|samantha|kate|serena|karen|moira|tessa|fiona|martha|hazel|susan|libby|sonia|zira|jenny|aria|catherine|stephanie|victoria|allison|ava|nicky|google uk english female/i, MALE = /\bmale|daniel|arthur|oliver|george|ryan|thomas|alex|fred|david|mark|guy|rishi|gordon|aaron|google uk english male/i;
+/* Speech: recordings of people-like voices, made once and saved as MP3 files beside the page. voice/index.json lists them:
+   { "lines": { "who|words": "file.mp3" } }. The browser's own computer voice is never used. When a recording is missing,
+   say() answers false and the game shows the words instead. Playing a file is free and calls no voice service. */
+const SILENT = 'data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQIAAACAgA==';
 export class Voice {
-  constructor() { this.vol = 1; this.speed = 1; this.id = 0; this.ss = window.speechSynthesis; this.dead = !this.ss || !window.SpeechSynthesisUtterance; if (this.ss) { const f = () => { this.list = this.ss.getVoices().filter(v => /^en/i.test(v.lang) && v.localService); }; f(); try { this.ss.addEventListener('voiceschanged', f); } catch (e) {} } }
-  get ready() { if (this.dead) return false; if (!this.list || !this.list.length) this.list = this.ss.getVoices().filter(v => /^en/i.test(v.lang) && v.localService); return this.list.length > 0; }
-  pick(v) { const L = this.list, r = q => (/en[-_]GB/i.test(q.lang) ? 3 : /en[-_](IE|AU|ZA|NZ|IN)/i.test(q.lang) ? 1.5 : 1) + (v.female === true ? (FEMALE.test(q.name) ? 3 : MALE.test(q.name) ? -2 : 0) : (MALE.test(q.name) && !FEMALE.test(q.name) ? 3 : FEMALE.test(q.name) ? -2 : 0)) + (/enhanced|premium|natural/i.test(q.name) ? 1 : 0); return L.slice().sort((a, b) => r(b) - r(a))[0]; }
-  /* resolves true when spoken, false when it could not be */
-  say(text, v = {}, rate = 1) {
-    const id = ++this.id; if (this.ss) this.ss.cancel(); if (!this.ready || !this.vol) return Promise.resolve(false);
+  constructor(at = 'voice/') {
+    this.at = at; this.vol = 1; this.speed = 1; this.id = 0; this.lines = {}; this.clips = new Map(); this.el = new Audio(); this.el.preload = 'auto';
+    this.loaded = fetch(at + 'index.json').then(r => (r.ok ? r.json() : null)).catch(() => null).then(j => { this.lines = (j && j.lines) || {}; });
+  }
+  get ready() { for (const k in this.lines) return !!k; return false; }
+  file(who, text) { return this.lines[who + '|' + cap(text)]; }
+  /* Phones only allow sound that began with a tap, so the first tap starts the one player that every line uses. */
+  unlock() { if (this.open) return; this.open = true; this.el.src = SILENT; const p = this.el.play(); if (p) p.catch(() => { if (!this.busy) this.open = false; }); }
+  clip(f) { let c = this.clips.get(f); if (!c) { c = fetch(this.at + f).then(r => { if (!r.ok) throw new Error(f); return r.blob(); }).then(b => URL.createObjectURL(b)); c.catch(() => this.clips.delete(f)); this.clips.set(f, c); } return c; }
+  /* fetch the lines of a mission before they are needed, two at a time */
+  warm(list) { const todo = [...new Set(list.map(([w, t]) => this.file(w, t)).filter(Boolean))], go = () => { const f = todo.shift(); if (f) this.clip(f).catch(() => {}).then(go); }; go(); go(); }
+  /* resolves true when the recording has played, false when there is none or it could not play, null when another line took over */
+  async say(who, text, rate = 1) {
+    const id = ++this.id, el = this.el, f = this.file(who, text); el.pause(); this.busy = false; if (!f || !this.vol) return false;
+    this.busy = true; let url = null; try { url = await Promise.race([this.clip(f), new Promise(r => setTimeout(r, 5000))]); } catch (e) { /* shown as text */ }
+    if (this.id !== id) return null; if (!url) { this.busy = false; return false; }
     return new Promise(res => {
-      const parts = text.match(/[^.!?]+[.!?]*\s*/g) || [text]; let i = 0, began = false; const end = ok => { if (this.id === id) this.busy = false; res(ok && this.id === id ? true : ok ? null : false); };
-      const next = () => { if (this.id !== id) return end(true); if (i >= parts.length) return end(true); const u = new SpeechSynthesisUtterance(parts[i++].trim()); u.voice = this.pick(v); u.lang = u.voice.lang; u.pitch = v.pitch || 1; u.rate = (v.rate || 1) * rate * this.speed; u.volume = this.vol; this.u = u; u.onstart = () => { began = true; }; u.onend = next; u.onerror = () => end(began); this.ss.speak(u); };
-      this.busy = true; next(); setTimeout(() => { if (!began && this.id === id) { this.dead = true; this.ss.cancel(); this.busy = false; res(false); } }, 2500);
+      let t = 0; const end = v => { clearTimeout(t); el.onended = el.onerror = el.onplaying = null; if (this.id === id) this.busy = false; res(this.id === id ? v : null); }; this.cut = () => end(null);
+      el.onended = () => end(true); el.onerror = () => end(false); el.onplaying = () => { clearTimeout(t); t = setTimeout(() => end(true), ((el.duration || 20) / el.playbackRate + 3) * 1000); };
+      el.src = url; el.muted = false; el.volume = this.vol; el.preservesPitch = el.webkitPreservesPitch = true; el.defaultPlaybackRate = el.playbackRate = rate * this.speed; const p = el.play(); if (p) p.catch(() => end(false));
     });
   }
-  stop() { this.id++; this.busy = false; if (this.ss) this.ss.cancel(); }
+  stop() { this.id++; this.busy = false; this.el.pause(); if (this.cut) { const c = this.cut; this.cut = null; c(); } }
 }

@@ -17,7 +17,19 @@ export function build(mission, variantId) {
   m.items = (m.items || []).map((it, i) => ({ id: i, group: it.group, kind: it.kind, color: it.color, x: it.at[0], z: it.at[1] * (it.flip || 1), taken: false }));
   return m;
 }
-const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+export const cap = s => s.replace(/(^|[.!?] )([a-z])/g, (m, a, b) => a + b.toUpperCase());   // every sentence, also after a filled-in word
+
+/* Every line one version of a mission can say: add(part, who, words). The recording list and the game's early loading both use it. */
+export function spoken(run, add) {
+  const m = run.m; add('brief', m.brief.who, run.text(m.brief)); add('finish', m.finish.who, run.text(m.finish));
+  for (const s of m.steps) {
+    add(s.id, s.who, run.text(s));
+    if (s.do !== 'talk') add(s.id + '-well', s.who, s.well || 'Well done.');
+    for (const z in s.wrong || {}) if (z !== s.goal) add(s.id + '-wrong', s.who, s.wrong[z]);
+    if (s.wrongItem) for (const c of new Set(m.items.filter(i => i.group === s.group && i.color !== s.want.color).map(i => i.color))) add(s.id + '-wrong', s.who, s.wrongItem.replace('{got}', c));
+    for (const o of s.options || []) { add(s.id + '-reply', s.who, o.reply); add(s.id + '-choice', 'player', o.t); }
+  }
+}
 
 export class Run {
   /* on(type, data): 'step' | 'say' | 'well' | 'wrong' | 'take' | 'bump' | 'done' */

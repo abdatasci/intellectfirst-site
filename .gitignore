@@ -6,3 +6,4 @@ dist
 # Python caches from the slide tools
 __pycache__/
 *.pyc
+a/if-world/voice/

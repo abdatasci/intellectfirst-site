@@ -4,10 +4,9 @@
    Run: node voice-lines.mjs [folder]  → voice-lines.json and voice-lines.csv */
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { build, Run } from './src/mission.js';
+import { cap, Run, spoken } from './src/mission.js';
 
 const pack = JSON.parse(readFileSync(new URL('./content/missions.json', import.meta.url), 'utf8')), lines = new Map();
-const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 function add(mission, part, who, text, level, variant, order) {
   text = cap(text); if (/\{\w+\}/.test(text)) throw new Error('Unfilled word in: ' + text);
   const hash = createHash('sha256').update(who + '|' + text).digest('hex').slice(0, 10), id = `game.if-world.${mission.id}.${part}.${who}.${hash}`;
@@ -18,17 +17,8 @@ function add(mission, part, who, text, level, variant, order) {
   lines.set(who + '|' + text, l);
 }
 for (const mission of pack.missions) mission.variants.forEach((va, n) => {
-  const m = build(mission, va.id);
   for (const level of mission.levels) {
-    const run = new Run(mission, level, va.id), put = (part, who, text) => add(mission, part, who, text, level, va.id, n);
-    put('brief', m.brief.who, run.text(m.brief)); put('finish', m.finish.who, run.text(m.finish));
-    for (const s of m.steps) {
-      put(s.id, s.who, run.text(s));
-      if (s.do !== 'talk') put(s.id + '-well', s.who, s.well || 'Well done.');
-      for (const z in s.wrong || {}) if (z !== s.goal) put(s.id + '-wrong', s.who, s.wrong[z]);
-      if (s.wrongItem) for (const c of new Set(m.items.filter(i => i.group === s.group && i.color !== s.want.color).map(i => i.color))) put(s.id + '-wrong', s.who, s.wrongItem.replace('{got}', c));
-      for (const o of s.options || []) { put(s.id + '-reply', s.who, o.reply); put(s.id + '-choice', 'player', o.t); }
-    }
+    spoken(new Run(mission, level, va.id), (part, who, text) => add(mission, part, who, text, level, va.id, n));
   }
 });
 const all = [...lines.values()], sum = a => a.reduce((n, l) => n + l.chars, 0), dir = process.argv[2] || '.';
