@@ -76,6 +76,13 @@
   function log(t) { G.log.unshift(t); G.log = G.log.slice(0, 40); }
 
   /* ---------- drawing ---------- */
+  /* the town in the middle: one plot for each business; the light moves towards evening as the plots are bought */
+  function town() {
+    var ids = SQ.map(function (s, i) { return s.p ? i : -1; }).filter(function (i) { return i >= 0; }), sold = ids.filter(function (i) { return G.own[i] != null; }).length;
+    var lots = ids.map(function (i) { var s = SQ[i], w = G.own[i]; return { h: 12 + s.p / 9, c: GRP[s.g], own: w != null ? G.players[w].color : null, lv: G.lv[i], ic: s.ic, n: s.n + (w != null ? ' · ' + G.players[w].name : ' · for sale, ' + money(s.p)) }; });
+    lots.splice(9, 0, null); while (lots.length % 6) lots.push(null);
+    return BBCity(lots, { cols: 6, light: sold / ids.length, still: matchMedia('(prefers-reduced-motion:reduce)').matches, label: 'The town: ' + sold + ' of ' + ids.length + ' businesses have an owner' });
+  }
   function render(msg, acts) {
     var R = B.ringPos(N), p = cur();
     var h = '<div class="game"><div><div class="ring" style="grid-template-columns:repeat(' + R.g + ',1fr);grid-template-rows:repeat(' + R.g + ',1fr)">';
@@ -91,7 +98,7 @@
     h += '<div class="center"><h2>IF City Tycoon</h2><div class="who"><span class="dot" style="display:inline-block;vertical-align:middle;background:' + p.color + '"></span> <b>' + esc(p.name) + '</b>' + (p.ai ? ' 🤖' : '') + '</div>' +
       '<div class="dice"><span class="die" id="d1">' + B.FACE[G.dice[0]] + '</span><span class="die" id="d2">' + B.FACE[G.dice[1]] + '</span></div>' +
       '<div class="msg">' + (msg || '') + '</div><div class="acts" id="acts">' + (acts || '') + '</div>' +
-      (G.end ? '<p class="mini">⏱ ' + Math.max(0, Math.ceil((G.end - Date.now()) / 60000)) + ' min left</p>' : '') + '</div></div></div>';
+      (G.end ? '<p class="mini">⏱ ' + Math.max(0, Math.ceil((G.end - Date.now()) / 60000)) + ' min left</p>' : '') + town() + '</div></div>' + town() + '</div>';
     h += '<div class="side">' + G.players.map(function (q, pi) {
       var props = Object.keys(G.own).filter(function (i) { return G.own[i] === pi; }).map(Number).sort(function (a, b) { return a - b; });
       return '<div class="pl' + (pi === G.turn ? ' on' : '') + (q.out ? ' out' : '') + '"><h4><span class="dot" style="background:' + q.color + '"></span>' + esc(q.name) + (q.ai ? ' 🤖' : '') + (q.audit ? ' 🧾' : '') + '<span class="cash">' + (q.out ? 'out' : money(q.cash)) + '</span></h4>' +

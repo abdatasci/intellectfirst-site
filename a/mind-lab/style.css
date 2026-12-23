@@ -260,3 +260,13 @@ h1,h2,h3{font-family:var(--h);letter-spacing:.03em;margin:0}
 .ifs-host .ifs-sky.gv{box-shadow:inset 0 0 0 1px rgba(148,178,255,.18)}
 .ifs-host .gv-type input{background:rgba(255,255,255,.06)!important;color:#fff!important;border-color:rgba(148,178,255,.3)!important}
 .ifs-host .gv-msg{color:#5eead4}.ifs-host .gv-msg.bad{color:#fb7185}
+/* phones: the game name gets its own line, so it never runs into the scores */
+@media (max-width:560px){.hud{flex-wrap:wrap;row-gap:8px}.hud .gt{flex:1 1 calc(100% - 60px);margin:0}.hud .num{flex:1;text-align:center;background:rgba(148,178,255,.08);border-radius:10px;padding:6px 4px}.hud .num small{font-size:11px;letter-spacing:.1em}}
+
+/* Kids edition: a sunny day instead of the night city */
+.kids{--bg:#8fd0f7;--soft:#cfe0ff;--mute:#b9cdf5;--glass:rgba(38,78,170,.92);--glass2:rgba(255,255,255,.14);--line:rgba(255,255,255,.3);--h:'Baloo 2','Space Grotesk',system-ui,sans-serif}
+.kids #city,.kids .scan{display:none}
+.kids body{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900' preserveAspectRatio='xMidYMax slice'%3E%3Cdefs%3E%3ClinearGradient id='s' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%236fc3f7'/%3E%3Cstop offset='.75' stop-color='%23dff4ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1600' height='900' fill='url(%23s)'/%3E%3Ccircle cx='1330' cy='150' r='70' fill='%23fff0a8'/%3E%3Cg fill='%23fff' opacity='.9'%3E%3Cellipse cx='260' cy='170' rx='120' ry='34'/%3E%3Cellipse cx='300' cy='140' rx='64' ry='40'/%3E%3Cellipse cx='920' cy='110' rx='100' ry='26'/%3E%3Cellipse cx='890' cy='88' rx='50' ry='30'/%3E%3C/g%3E%3Cpath d='M0 700Q300 560 640 690T1240 660T1600 690V900H0z' fill='%239bd98b'/%3E%3Cpath d='M0 780Q400 670 820 770T1600 750V900H0z' fill='%2374c36b'/%3E%3C/svg%3E") center bottom/cover fixed #bfe6ff}
+.kids .glass,.kids .gcard,.kids .lvls{background:linear-gradient(160deg,#2f6bd0,#3b49b4);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 14px 34px -14px rgba(20,45,120,.6),inset 0 1px 0 rgba(255,255,255,.25)}
+.kids .top .brand,.kids .top .brand small,.kids .top .brand b{color:#12306e}.kids .hexlogo{filter:none}
+.kids .lvls button{color:#fff}.kids .lvls button.on{background:#ffd34d;color:#12306e;box-shadow:none}.kids .exit{background:#fff;color:#12306e}
