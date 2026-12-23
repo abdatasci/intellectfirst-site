@@ -97,7 +97,7 @@
       var pb = $('#previewbar');
       if (PREVIEW && !pb) { pb = document.createElement('div'); pb.id = 'previewbar'; pb.setAttribute('role', 'status'); pb.style.cssText = 'background:#E3C77E;color:#0B2545;font-weight:700;text-align:center;padding:8px 12px;font-size:14px'; pb.innerHTML = '👁 Preview as student · nothing you do here is saved <button class="btn sm" id="pvx" style="margin-left:10px">Exit preview</button>'; document.body.insertBefore(pb, document.body.firstChild); $('#pvx').onclick = function () { setPreview(false); }; }
       $('#out').onclick = async function () { try { await ID.logout(); } catch (e) {} USER = null; ME = null; header(); go('#/'); toast('Signed out'); };
-    } else who.innerHTML = '<a class="btn sm" href="#/login">Sign in</a>';
+    } else who.innerHTML = '<a class="btn ghost sm" href="#/login">Sign in</a><a class="btn sm" href="#/register">Create account</a>';
     $('[data-nav=teacher]').hidden = !staff();
     setNav();
     var hb = document.querySelector('.ifnav a.home'); if (hb && !hb.dataset.ielts) { hb.dataset.ielts = 1; hb.title = 'IF Academy home page (leaves the IELTS Centre)'; var sp = hb.querySelector('span'); if (sp) sp.textContent = 'Academy'; }

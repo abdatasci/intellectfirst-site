@@ -21,7 +21,15 @@
     if (!res.ok) { var e = new Error(d.error || res.status); e.code = d.error; e.status = res.status; throw e; }
     return d;
   }
-  async function loadMe() { try { if (window.NFIdentity) await NFIdentity.getUser(); } catch (e) {} try { var r = await fetch('/api/school/me', { credentials: 'same-origin' }); if (r.ok) { var d = await r.json(); ME = d.profile || null; CLS = window.IFClass ? IFClass.keys(d) : null; if (CLS) { CLV = IFClass.level(d.student && d.student.level) || ((CLS.filter(function (k) { return /^(ge|be):/.test(k); })[0] || '').split(':')[1] || ''); C = Object.assign(C, { course: myCourses()[0][0], level: CLV || C.level }); } } } catch (e) {} }
+  // signed out: Sign in and Create account instead of My account (director, 23 Dec 2026); both come back to this page
+  function guestNav() {
+    var a = document.getElementById('acct'); if (!a) return;
+    var next = '?next=' + encodeURIComponent(location.pathname + location.search + location.hash);
+    a.textContent = 'Sign in'; a.href = '/me/#/login' + next;
+    if (!document.getElementById('acctNew')) a.insertAdjacentHTML('afterend', '<a class="btn sm" id="acctNew">Create account</a>');
+    document.getElementById('acctNew').href = '/me/#/register' + next;
+  }
+  async function loadMe() { try { if (window.NFIdentity) await NFIdentity.getUser(); } catch (e) {} try { var r = await fetch('/api/school/me', { credentials: 'same-origin' }); if (r.status === 401) guestNav(); if (r.ok) { var d = await r.json(); ME = d.profile || null; CLS = window.IFClass ? IFClass.keys(d) : null; if (CLS) { CLV = IFClass.level(d.student && d.student.level) || ((CLS.filter(function (k) { return /^(ge|be):/.test(k); })[0] || '').split(':')[1] || ''); C = Object.assign(C, { course: myCourses()[0][0], level: CLV || C.level }); } } } catch (e) {} }
   function staff() { return ME && (ME.role === 'teacher' || ME.role === 'admin'); }
   var KEY2C = { 'book:ef-a1': 'v-A1', 'book:ef-a2': 'v-A2', 'book:ef-b1': 'v-B1', 'book:ef-b2': 'v-B2', 'book:ef-c1': 'v-C1', 'book:teens-b1': 'v-TeensB1', 'book:teens-b2': 'v-TeensB2', 'yl:movers': 'v-Movers', 'yl:flyers': 'v-Flyers', ket: 'v-KET', pet: 'v-PET', ielts: 'v-IELTS' };
   function myCourses() { if (!CLS) return COURSES; var ids = CLS.map(function (k) { return KEY2C[k]; }).filter(Boolean), out = COURSES.filter(function (c) { return ids.indexOf(c[0]) >= 0; }); if (CLV) out.push(COURSES[0]); return out.length ? out : COURSES; }

@@ -119,7 +119,7 @@
   window.addEventListener('hashchange', route);
   (async function () {
     await load();
-    who.innerHTML = S.level === 'none' ? '<a href="' + signin + '">Sign in</a>' : '<span>' + esc(S.name || 'Signed in') + '</span><a href="/me/">My account</a>';
+    who.innerHTML = S.level === 'none' ? '<a href="' + signin + '">Sign in</a><a href="' + signin.replace('#/login', '#/register') + '">Create account</a>' : '<span>' + esc(S.name || 'Signed in') + '</span><a href="/me/">My account</a>';
     if (!location.hash) { var next = C.units.filter(function (u) { return open(u) && !unitDone(u); })[0]; if (next && S.progress) cur.unit = next.id; }
     route();
   })();

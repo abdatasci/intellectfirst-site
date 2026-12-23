@@ -2509,8 +2509,12 @@ const box=document.getElementById('navAcct');if(!box)return;
 let signed=false;try{signed=!!localStorage.getItem('gotrue.user')||/(?:^|; )nf_jwt=/.test(document.cookie)}catch(e){}
 if(!signed)return;
 const L=k=>{try{const l=document.documentElement.lang||'en';return (window.I18N&&I18N[l]&&I18N[l][k])||null}catch(e){return null}};
+const guest=box.innerHTML; /* Sign in + Create account */
 box.innerHTML='<a href="/me/" class="nav-reg" data-i18n="nav_account">'+(L('nav_account')||'My account')+'</a>';
-fetch('/api/school/me',{credentials:'same-origin'}).then(r=>r.ok?r.json():null).then(d=>{const r=d&&d.profile&&d.profile.role;
+fetch('/api/school/me',{credentials:'same-origin'}).then(r=>{
+/* an old sign-in left in the browser (tg.js has already tried to renew it): this visitor is signed out (director, 23 Dec 2026) */
+if(r.status===401){box.innerHTML=guest;box.querySelectorAll('[data-i18n]').forEach(a=>{const t=L(a.dataset.i18n);if(t)a.textContent=t});return null}
+return r.ok?r.json():null}).then(d=>{const r=d&&d.profile&&d.profile.role;
 if(r==='teacher'||r==='admin'){const c=document.createElement('a');c.href='/me/#/classroom';c.className='nav-signin';c.setAttribute('data-i18n','nav_classroom');c.textContent='IF Online Classroom';box.prepend(c)}
 /* director, 3 Dec 2026: no Admin panel link on the landing page; admins find Admin on their own page (My account) */}).catch(()=>{});})();
 </script>
