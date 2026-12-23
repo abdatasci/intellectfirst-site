@@ -88,9 +88,11 @@ export async function onGroupMessage(m) {
   if (!/^\/(linkclass|unlinkclass)(@\w+)?\b/i.test(text)) return true;
   const topic = m.is_topic_message && m.message_thread_id ? m.message_thread_id : null;   // forum group: answer in the same topic
   const say = t => tgSend(c.id, t, topic ? { message_thread_id: topic } : {});
+  // the bot stays silent in groups (director, 23 Dec 2026): no replies posted in the group; the command message is removed if the bot may
+  tg('deleteMessage', { chat_id: c.id, message_id: m.message_id }).catch(() => {});
   const p = await profileOfUser(m.from?.id);
-  if (!isAdmin(p)) { await say(GROUP_REPLY.deny); return true; }
-  if (/^\/unlinkclass/i.test(text)) { G[k].classId = null; G[k].linkedBy = p.name || ''; G[k].linkedAt = new Date().toISOString(); await saveGroups(G); await say(GROUP_REPLY.unlinked); return true; }
+  if (!isAdmin(p)) return true;   // only the director or the manager can link; others are simply ignored
+  if (/^\/unlinkclass/i.test(text)) { G[k].classId = null; G[k].linkedBy = p.name || ''; G[k].linkedAt = new Date().toISOString(); await saveGroups(G); await tgSend(m.from.id, `«${c.title || 'The group'}» is no longer linked to a class. ` + GROUP_REPLY.unlinked.replace(/^This group is no longer linked to a class\. /, '')).catch(() => {}); return true; }
   // the choice happens privately: nothing about classes or students is posted in the group
   const cls = await groupClasses(), t = newTok();
   await S().setJSON(TOK(t), { chatId: c.id, title: c.title || '', topic, by: m.from.id, ids: cls.map(x => x.id), exp: Date.now() + 30 * 60e3 });
@@ -98,8 +100,7 @@ export async function onGroupMessage(m) {
   rows.push([{ text: '🚫 Not a student group', callback_data: `gl:${t}:-` }], [{ text: '❌ Cancel', callback_data: `gl:${t}:x` }]);
   try {
     await tgSend(m.from.id, `Which class is the Telegram group «${c.title || 'this group'}» for? Only group classes are listed. School announcements will go to this group.`, { reply_markup: { inline_keyboard: rows } });
-    await say(GROUP_REPLY.sent);
-  } catch { await S().delete(TOK(t)); await say(GROUP_REPLY.noDm); }
+  } catch { await S().delete(TOK(t)); await say(GROUP_REPLY.noDm); }   // the only reply ever posted in a group: the admin can't be reached privately
   return true;
 }
 
@@ -130,7 +131,6 @@ export async function onGroupLink(q) {
   await saveGroups(G); await S().delete(TOK(t));
   await ans('✓');
   await tg('editMessageText', { chat_id: q.message.chat.id, message_id: q.message.message_id, text: c ? `✅ «${st.title}» is linked to ${c.label}.` : `✅ «${st.title}» is marked as not a student group.` }).catch(() => {});
-  await tgSend(st.chatId, c ? '✅ This group is now linked to its class. School announcements will come here.' : '✅ This group will not get school announcements.', st.topic ? { message_thread_id: st.topic } : {}).catch(() => {});
 }
 
 /* ---------------- who gets an announcement ---------------- */
