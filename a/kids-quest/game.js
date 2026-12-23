@@ -16,25 +16,8 @@
   var unlocked = function (i) { return SAVE.all || i === 0 || LANDS[i - 1].level !== LANDS[i].level || feathersIn(LANDS[i - 1].id) >= 2; };
   var LEVELS = []; LANDS.forEach(function (l) { if (LEVELS.indexOf(l.level) < 0) LEVELS.push(l.level); });
 
-  /* ---------- voice (real recorded voices plug in here later: window.KQ_AUDIO = { 'text': 'url.mp3' }) ---------- */
-  var voice = null;
-  var pickVoice = function () {
-    if (!window.speechSynthesis) return;
-    var vs = speechSynthesis.getVoices();
-    voice = vs.find(function (v) { return /en-GB/i.test(v.lang) && /female|Serena|Kate|Libby|Sonia|Google UK English Female/i.test(v.name); }) ||
-      vs.find(function (v) { return /en-GB/i.test(v.lang); }) || vs.find(function (v) { return /^en/i.test(v.lang); }) || null;
-  };
-  if (window.speechSynthesis) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
-  var audioEl = null;
-  var say = function (text, rate) {
-    text = String(text).replace(/___/g, 'blank');
-    var url = window.KQ_AUDIO && KQ_AUDIO[text];
-    if (url) { try { if (audioEl) audioEl.pause(); audioEl = new Audio(url); audioEl.play(); return; } catch (e) {} }
-    if (!window.speechSynthesis) return;
-    speechSynthesis.cancel();
-    var u = new SpeechSynthesisUtterance(text); u.lang = 'en-GB'; u.rate = rate || 0.88; u.pitch = 1.05; if (voice) u.voice = voice;
-    speechSynthesis.speak(u);
-  };
+  /* ---------- voice: saved natural recordings only (a/_shared/speech.js); a line with no recording is shown as text ---------- */
+  var say = function (text, rate) { if (window.IFSay) IFSay(String(text), { g: 'f', rate: rate || 0.95 }); };
 
   /* ---------- tiny sound effects (Web Audio) ---------- */
   var actx = null;
@@ -183,6 +166,7 @@
       txt(s, W / 2, 74, 'Feathers: ' + f + ' / ' + total + '  ·  choose your level', 20, '#fff', { stroke: '#13294b', strokeThickness: 6 });
       var gear = button(s, W - 46, 40, 60, 60, '', { fill: 0x13294b, shadow: 0x0a1630, r: 30 }, function () { s.teacherMenu(); });
       gear.add(txt(s, 0, 0, '⚙️', 28, '#fff'));
+      button(s, W / 2, 328, 380, 44, '🏘️  New: explore Sunny Harbour', { fill: 0xff7a2f, shadow: 0xcf5512, color: '#fff', size: 21 }, function () { if (window.IFSay) IFSay.stop(); location.href = 'town/'; });
       // opened for one level (?level=KET): go straight to that level's first land, once
       var QL = new URLSearchParams(location.search).get('level');
       if (QL && !window.__kqLv) { window.__kqLv = 1; var qi = LANDS.findIndex(function (l) { return l.level.toLowerCase() === QL.toLowerCase(); }); if (qi >= 0) { s.time.delayedCall(250, function () { s.landMenu(qi); }); return; } }
@@ -253,7 +237,7 @@
     fixAll(layer); say('Nearly! Try again.');
   }
   function backBtn(s) {
-    var b = button(s, 46, 40, 60, 60, '', { fill: 0xffffff, line: 0xdddddd, r: 30 }, function () { if (window.speechSynthesis) speechSynthesis.cancel(); s.scene.start('map'); });
+    var b = button(s, 46, 40, 60, 60, '', { fill: 0xffffff, line: 0xdddddd, r: 30 }, function () { if (window.IFSay) IFSay.stop(); s.scene.start('map'); });
     b.add(txt(s, 0, 0, '🏠', 28)); fixAll(b); b.setDepth(90); return b;
   }
 
