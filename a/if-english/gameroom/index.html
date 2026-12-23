@@ -1275,11 +1275,13 @@ const CHT=[
  ['In the endgame, use your king','When most pieces are gone, the king becomes a strong piece. Bring it to the centre.','В эндшпиле король — сильная фигура, ведите его в центр.',null,null],
  ['Think about your opponent’s plan','After every move, ask: “Why did they play that? What do they want?”','После каждого хода соперника спрашивайте: «Что он хочет?»',null,null]
 ];
+function chessClubCard(h,t,d){return `<a href="chess-club/${h}" class="panel" style="display:flex;flex-direction:row;align-items:center;gap:16px;text-decoration:none;color:#fff;background:#24303f"><span style="font-size:2.4rem;line-height:1" aria-hidden="true">♞</span><span><b style="display:block;font-size:1.2rem">${t}</b><span style="display:block;font-size:1rem;opacity:.9">${d}</span></span></a>`}
 let CHLS=null;
 function chlDone(){return gs.get('chl',{})}
 function chlHome(){
   CHLS=null;const d=chlDone(),n=CHL.filter(l=>d[l.id]).length;
   app.innerHTML=`<div><h2>Chess lessons</h2><p class="lead">Learn to play chess in English, step by step. Every lesson ends with practice on a real board. / Учитесь играть в шахматы на английском: каждый урок заканчивается практикой.</p></div>
+  ${chessClubCard('#garden','New: the Garden of clues','Read a clue, find the one right move, light twelve lamps in a 3D garden.')}
   <section class="panel"><div class="lab">Lessons · ${n} of ${CHL.length} done</div><div class="chlg">${CHL.map((l,i)=>`<button class="chlc ${d[l.id]?'done':''}" data-l="${i}"><span class="n">${d[l.id]?'✓':i+1}</span><b>${esc(l.t)}</b><small>${esc(l.ru)}</small></button>`).join('')}</div></section>
   <section class="panel"><div class="lab">Tips · советы</div><div class="chlg">${CHT.map((x,i)=>`<button class="chlc tip" data-t="${i}"><span class="n">💡</span><b>${esc(x[0])}</b><small>${esc(x[2])}</small></button>`).join('')}</div></section>
   <div class="row"><button class="btn" id="chlplay">♟️ Play a game</button></div>`;
@@ -1344,6 +1346,7 @@ function chlTip(i){
 function chessSetup(){
   CH=null;
   app.innerHTML=`<div><h2>Chess</h2><p class="lead">A real chess board for two players. Say each move in English before you play it. / Скажите ход по-английски, прежде чем сделать его. <a href="/play/" style="font-weight:700;white-space:nowrap">⚔️ Play someone online →</a></p></div>
+  ${chessClubCard('','New: IF Chess Club','Play five people in 3D. They tell you their plans in English, so you can stop them.')}
   <section class="panel"><div class="lab">Players</div><div class="teamin">${CHC.names.map((t,i)=>`<label class="tin"><span class="xo-m ${i?'o':'x'}">${i?'♚':'♔'}</span><input id="cn${i}" value="${esc(t)}" maxlength="24"></label>`).join('')}</div>
   <div class="row"><span class="sublab w">Opponent</span>${[['human','Another player'],['cpu','Computer']].map(([k,l])=>`<button class="btn ${CHC.opp===k?'on':''}" data-copp="${k}">${l}</button>`).join('')}</div>
   ${CHC.opp==='cpu'?`<div class="row"><span class="sublab w">Level</span>${[['easy','Easy'],['medium','Medium'],['hard','Hard']].map(([k,l])=>`<button class="btn ${CHC.level===k?'on':''}" data-clv="${k}">${l}</button>`).join('')}</div><div class="row"><span class="sublab w">You play</span>${[['w','White'],['b','Black']].map(([k,l])=>`<button class="btn ${CHC.side===k?'on':''}" data-cside="${k}">${l}</button>`).join('')}</div>`:''}
@@ -1402,7 +1405,8 @@ function chessCpu(){
   CH.ai.onerror=()=>{me.think=false;chessDraw()};
   CH.ai.postMessage({fen:CH.g.fen(),level:CHC.level});
 }
-function chessSpeak(t,queue){try{if(!queue)speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+/* natural recordings only (voice.js): when there is none, the words on the screen are enough. Never the browser's computer voice. */
+function chessSpeak(t,queue){try{if(!speechSynthesis.__ifVoice)return;if(!queue)speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=.9;u.ifNoRobot=true;speechSynthesis.speak(u)}catch(e){}}
 function chessSay(m){
   const L=CHC.lang||'A',ck=/#/.test(m.san)?'mate':/\+/.test(m.san)?'check':'',P=x=>CHW[x].toLowerCase(),ep=m.flags.includes('e');
   if(L==='A'){
