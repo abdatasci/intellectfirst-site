@@ -717,7 +717,8 @@ export default async (req) => {
 
   // the investor dashboard (/investor/): the director and the investor (role "investor", a QR account made by the director)
   if (path === 'investor' && method === 'GET') {
-    const r = profile && profile.role; if (r !== 'admin' && r !== 'investor') return fail(403, 'role');
+    // the manager (an admin account that is not the director) never sees school finance or profit (director, 23 Dec 2026)
+    const r = profile && profile.role; if (r !== 'investor' && !(r === 'admin' && profile.teacherId === 't-abdoulie')) return fail(403, 'role');
     const { investorData } = await import('../lib/investor.mjs');
     return Response.json(await investorData({ director: r === 'admin' && profile.teacherId === 't-abdoulie' }), { headers: { 'Cache-Control': 'private, no-store' } });
   }

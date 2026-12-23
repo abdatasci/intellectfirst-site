@@ -270,10 +270,10 @@
     var an = $('[data-nav=activity]'); if (an) an.hidden = !staff();
     var fbn = $('[data-nav=feedback]'); if (fbn) fbn.hidden = !role() || staff();
     $('[data-nav=admin]').hidden = role() !== 'admin';
-    var inv = $('[data-nav=investor]'); if (inv) inv.hidden = role() !== 'admin' && role() !== 'investor';
+    var inv = $('[data-nav=investor]'); if (inv) inv.hidden = !(role() === 'investor' || (role() === 'admin' && !hqManager()));
     var bin = $('[data-nav=bi]'); if (bin) bin.hidden = !(role() === 'admin' && ME.profile.teacherId === 't-abdoulie');   // Business Intelligence: the director only
     if (role() === 'investor' && !/^#\/(login|register)/.test(location.hash)) { location.replace('/investor/'); return; }
-    if (role() === 'admin' && !window.__ifaAIload) { window.__ifaAIload = true; var sc = document.createElement('script'); sc.src = '/me/ifadmin/ai-chat.js'; document.body.appendChild(sc); }
+    if (role() === 'admin' && !hqManager() && !window.__ifaAIload) { window.__ifaAIload = true; var sc = document.createElement('script'); sc.src = '/me/ifadmin/ai-chat.js'; document.body.appendChild(sc); }
     var ifa = $('[data-nav=ifadmin]'); if (ifa) ifa.hidden = true;   // merged into Admin
     $('[data-nav=classroom]').hidden = !role();
     var mtn = $('[data-nav=materials]'); if (mtn) mtn.hidden = !(staff() || (ME && ME.profile && ME.profile.track === 'tutor'));   // Teaching materials (director, 19 Dec 2026)
@@ -850,10 +850,13 @@
       '<p class="small" style="margin:0 0 10px">You sign in as <b>' + esc(ME.user.email || '') + '</b>' + (/@students\.intellectfirst\.com$/i.test(ME.user.email || '') ? ' (or just your phone number)' : '') + '.</p>' +
       '<label class="f">New password</label><input class="inp" id="np1" type="password" autocomplete="new-password"><p class="hint">At least 8 characters.</p>' +
       '<label class="f">Repeat it</label><input class="inp" id="np2" type="password" autocomplete="new-password"><button class="btn" type="submit">Save new password</button></form></section></details>';
-    // Student redesign (Dot + Claude, Dec 2026): only students and guests get the grouped layout; staff homes are unchanged.
+    // Student redesign (Dot + Claude, Dec 2026): students and guests get the grouped layout.
+    // Staff dashboards (Dot + Claude, 23 Dec 2026): teachers get the teacher layout; managers and the director keep theirs.
     var learnerHome = r === 'student' || r === 'guest';
-    view.innerHTML = learnerHome ? '<div class="hq-student-home">' + h + '</div>' : h;
+    var teacherHome = r === 'teacher' && !p.smm;
+    view.innerHTML = learnerHome ? '<div class="hq-student-home">' + h + '</div>' : teacherHome ? '<div class="hq-teacher-home">' + h + '</div>' : h;
     if (learnerHome) layoutLearnerHome();
+    if (teacherHome) layoutTeacherHome(tc.length);
     $('#ph').onclick = photoDialog; if ($('#editbtn')) $('#editbtn').onclick = function () { var d = $('#editp'); d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'start' }); }; wireDetails(); wirePw(); tgBand(); wirePro(); wireGoal(); wireMode();
     if (staff()) todayBox($('#todaybox'));
     if ($('#tuibox')) tuitionBox($('#tuibox'));
@@ -1029,11 +1032,81 @@
     var when = e.checkIn ? ' · ' + hm(e.checkIn) + (e.lateMin > 0 ? ' (' + e.lateMin + ' min after start)' : '') : '';
     return '<span class="chip2 ' + st[0] + '">' + st[1] + when + '</span>' + (e.takenAt ? ' <span class="chip2 ok">Register taken</span>' : '');
   }
+  /* Teacher workspace: uses existing link eligibility, cards and handlers. */
+  function layoutTeacherHome(classCount) {
+    var home = view.querySelector('.hq-teacher-home'), original = home && home.querySelector('.section.cols');
+    if (!original) return;
+    var sidebar = document.createElement('nav'); sidebar.className = 'hq-sidebar'; sidebar.setAttribute('aria-label','Teacher workspace');
+    var title = document.createElement('h2'); title.className = 'hq-sidebar-title'; title.textContent = 'Teacher workspace'; sidebar.append(title);
+    var nav = [
+      ['Workday',[['home','Overview','⌂'],['calendar','Calendar','▦'],['classes','My classes','▤']]],
+      ['Teach',[['classroom','Online classroom','▣'],['materials','Teaching materials','▱'],['live','IF Live','▷']]],
+      ['Review',[['activity','Student activity','↗'],['results','Test results','✓'],['tests','Test centres','▧'],['ielts','IELTS Centre','▥']]],
+      ['Support',[['teachers','Online teachers','○'],['assistant','Assistant','◇']]]
+    ];
+    function available(key){ var a=document.querySelector('#nav a[data-nav="'+key+'"]'); return a && !a.hidden ? a : null; }
+    function makeLink(key,label,glyph){
+      var source=available(key); if(!source)return null;
+      var a=document.createElement('a'); a.href=source.getAttribute('href'); a.textContent=label;
+      if(glyph){var mark=document.createElement('span');mark.className='hq-nav-icon';mark.setAttribute('aria-hidden','true');mark.textContent=glyph;a.prepend(mark);}
+      if(key==='home')a.setAttribute('aria-current','page');
+      return a;
+    }
+    nav.forEach(function(group){
+      var links=group[1].map(function(item){return makeLink(item[0],item[1],item[2]);}).filter(Boolean);
+      if(!links.length)return;
+      var label=document.createElement('p');label.className='hq-sidebar-label';label.textContent=group[0];sidebar.append(label);links.forEach(function(a){sidebar.append(a);});
+    });
+    var main=document.createElement('div');main.className='hq-main';
+    var all=Array.from(home.children); all.forEach(function(node){main.append(node);});home.append(sidebar,main);
+    var shortcuts=document.createElement('nav');shortcuts.className='hq-shortcuts';shortcuts.setAttribute('aria-label','Quick teacher actions');
+    [['calendar','Week calendar'],['materials','Teaching materials'],['activity','Student activity']].forEach(function(item){var a=makeLink(item[0],item[1],null);if(a)shortcuts.append(a);});
+    var profile = home.querySelector('.prof');
+    if (profile) profile.after(shortcuts); else main.prepend(shortcuts);
+    var kpis=document.createElement('section');kpis.className='hq-kpis';kpis.setAttribute('aria-label','Teaching overview');
+    function kpi(label,id,value,note){
+      var item=document.createElement('div');item.className='hq-kpi';
+      var l=document.createElement('span');l.textContent=label;
+      var v=document.createElement('strong');v.id=id;v.textContent=value;
+      var sub=document.createElement('small');sub.textContent=note;
+      item.append(l,v,sub);kpis.append(item);
+    }
+    kpi('Assigned classes','hq-classes-count',String(classCount),'Linked to your account');
+    kpi('Lessons today','hq-today-count','–','Scheduled lessons');
+    kpi('Registers taken','hq-register-count','–','Today');
+    kpi('Teaching hours','hq-hours-count','–','This month');
+    shortcuts.after(kpis);
+    var work=document.createElement('section');work.className='hq-work';
+    var workTitle=document.createElement('h2');workTitle.className='hq-section-title';workTitle.textContent='Today and my classes';
+    var grid=document.createElement('div');grid.className='hq-work-grid';
+    var right=document.createElement('div');right.className='hq-right';
+    var secondary=document.createElement('div');secondary.className='hq-secondary';
+    Array.from(original.children).forEach(function(card){
+      if(card.id==='todaybox'){grid.append(card);return;}
+      var h=card.querySelector('h3'), name=h && h.textContent.trim();
+      if(name==='My classes'||name==='Teaching materials'){if(name==='Teaching materials')card.dataset.hq='materials';right.append(card);}
+      else secondary.append(card);
+    });
+    // Preserve a predictable order, including loading and empty states.
+    grid.append(right);work.append(workTitle,grid);original.before(work);
+    var hrs=home.querySelector('#hrs');
+    var personal=document.createElement('section');personal.className='hq-personal';
+    var personalTitle=document.createElement('h2');personalTitle.className='hq-section-title';personalTitle.textContent='My work and account';
+    personal.append(personalTitle); if(hrs)personal.append(hrs); personal.append(secondary);
+    work.after(personal);original.remove();
+  }
+  function hqTeacherToday(el, lessons) {
+    if (!el || !el.closest('.hq-teacher-home') || el.id !== 'todaybox') return;
+    var count = document.getElementById('hq-today-count'), registers = document.getElementById('hq-register-count');
+    if (count) count.textContent = String(lessons.filter(function(l){return l.state !== 'cancelled' && !l.movedTo && !(l.entry && l.entry.cancelled);}).length);
+    if (registers) registers.textContent = String(lessons.filter(function(l){return l.entry && l.entry.takenAt && !l.entry.cancelled && l.state !== 'cancelled';}).length);
+  }
   /** Today's lessons for the signed-in teacher: check in, then take the register. `el` is filled; `onlyClass` limits it to one class. */
   async function todayBox(el, onlyClass) {
     if (!el) return;
     var d; try { d = await api('teach/today'); } catch (e) { el.innerHTML = ''; return; }
     var L = d.lessons.filter(function (l) { return !onlyClass || l.classId === onlyClass; });
+    hqTeacherToday(el, L);
     if (!L.length) { el.innerHTML = onlyClass ? '' : '<div class="box lessonsbox"><h3>Today</h3><p class="small">No lessons on your timetable today.</p>' + punct(d.me) + '</div>'; return; }
     el.innerHTML = '<div class="box lessonsbox"><h3>' + (onlyClass ? 'Today\'s lesson' : 'Today: your lessons') + '</h3><p class="small" style="margin:0 0 10px">Check in when you arrive (from ' + d.early + ' minutes before the start). Checking in is required before every lesson; after ' + d.grace + ' minutes past the start it counts as late. Then take the register.</p>' +
       L.map(function (l, i) {
@@ -2695,11 +2768,76 @@
   }
   function hideRec() { var h = document.getElementById('ifaHost'); if (h) h.hidden = true; }
   async function loadAdmin() { ADMIN = await api('admin/all'); try { ADMIN.att = (await api('admin/attendance')).attendance; } catch (e) { ADMIN.att = {}; } ME.books = ADMIN.books; ME.teachers = ADMIN.teachers; return ADMIN; }
+  function hqManager() { return role() === 'admin' && ME.profile.teacherId !== 't-abdoulie'; }
   function adminTabs(on) {
+    if (hqManager()) return hqManagerTabs(on);
     var acc = (ADMIN && ADMIN.accounts) || [];
     return '<div class="tabs2 rec">' + REC.map(function (t) { return '<a href="#/admin/' + t[0] + '" class="' + (on === t[0] ? 'on' : '') + '">' + t[1] + '</a>'; }).join('') + '</div><div class="tabs2">' + [['lessons', 'Lessons'], ['staff', 'Staff'], ['hours', 'Hours'], ['telegram', 'Telegram'], ['receipts', 'Receipts'], ['feedback', 'Feedback'], ['logins', 'Student logins'], ['accounts', 'Accounts' + (acc.filter(function (x) { return x.request; }).length ? ' (' + acc.filter(function (x) { return x.request; }).length + ' waiting)' : '')], ['classes', 'Classes'], ['teachers', 'Teachers'], ['books', 'Books'], ['export', 'Export results'], ['placement', 'Placement tests'], ['bot', 'Bot & reminders']].map(function (t) {
       return '<a href="#/admin/' + t[0] + '" class="' + (on === t[0] ? 'on' : '') + '">' + t[1] + '</a>';
     }).join('') + '<a href="/online/admin/">🌐 IF Online</a><a href="#" onclick="window.IFAdminAI&&IFAdminAI.open();return false" style="border-color:#C9A227">✨ AI assistant</a></div>';
+  }
+
+  /* Manager presentation layer; no new permissions or server endpoints. */
+  function hqManagerTabs(on) {
+    var acc = (ADMIN && ADMIN.accounts) || [], waiting = acc.filter(function(x){return x.request;}).length;
+    var groups = [
+      ['Workspace',[['overview','Overview','⌂'],['students','Student records','▤'],['accounts','Accounts'+(waiting?' ('+waiting+')':''),'○'],['logins','Student logins','⚿'],['access','Student access','✓']]],
+      ['School operations',[['lessons','Lessons','▦'],['attendance','Attendance','✓'],['classes','Classes','▣'],['teachers','Teachers','○'],['books','Books','▱']]],
+      ['Tuition operations',[['payments','Payments','₸'],['receipts','Receipts','▧'],['rem','Payment reminders','◷']]],
+      ['Performance & communication',[['results','Test results','▥'],['placement','Placement tests','▤'],['feedback','Feedback','◇'],['telegram','Telegram','▷'],['bot','Bot & reminders','◷']]]
+    ];
+    var label = groups.reduce(function(out,g){return out.concat(g[1]);},[]).filter(function(t){return t[0]===on;})[0];
+    return '<nav class="hq-manager-nav" aria-label="Manager workspace"><button type="button" class="hq-manager-mobile" aria-expanded="false" aria-controls="hq-manager-links"><span>Manager navigation</span><b>'+esc(label?label[1]:'Overview')+' ▾</b></button><div id="hq-manager-links"><h2>Manager workspace</h2>'+groups.map(function(g){
+      return '<div class="hq-m-nav-group"><p>'+esc(g[0])+'</p>'+g[1].map(function(t){return '<a href="#/admin/'+t[0]+'" '+(on===t[0]?'aria-current="page" class="on"':'')+'><span class="hq-m-icon" aria-hidden="true">'+esc(t[2])+'</span>'+esc(t[1])+'</a>';}).join('')+'</div>';
+    }).join('')+'</div></nav>';
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('.hq-manager-mobile');if(!b)return;
+    var open=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',String(open));b.closest('.hq-manager-nav').classList.toggle('menu-open',open);
+  });
+  function hqManagerActive(s){return String(s.status||'active').trim().toLowerCase()==='active';}
+  async function hqManagerOverview() {
+    var h = adminTabs('overview')+'<section class="hq-m-hero"><div><div class="eyebrow">School operations</div><h1>Manager workspace</h1><p>Students, classes, tuition and daily follow-up.</p></div><div class="hq-m-date"><span>Current month</span><b>'+esc(monthLabel(monthKeyOf(kzNow())))+'</b></div></section>';
+    view.innerHTML=h+'<div class="hq-m-load"><span class="spin"></span> Loading school records…</div>';
+    var key=location.hash;
+    try{await Promise.all([loadAdmin(),loadTasks()]);}
+    catch(e){if(location.hash!==key)return;view.innerHTML=h+'<div class="empty">School records could not be loaded. Please try again.</div>';return;}
+    if(location.hash!==key)return;
+    var active=ADMIN.students.filter(hqManagerActive), pending=ADMIN.accounts.filter(function(a){return !!a.request;});
+    var overdue=active.filter(function(s){var st=payState(s);return st&&st.state==='overdue';});
+    var kpi=function(label,n,sub,target,tone){return '<a class="hq-m-kpi '+tone+'" href="#/admin/'+target+'"><span>'+esc(label)+'</span><strong>'+esc(n)+'</strong><small>'+esc(sub)+'</small></a>';};
+    var revisedNav=adminTabs('overview');h=revisedNav+h.slice(h.indexOf('<section class="hq-m-hero">'));
+    h+='<section class="hq-m-kpis" aria-label="School overview">'+
+      kpi('Active students',active.length,'Of '+ADMIN.students.length+' student records','students','navy')+
+      kpi('Classes',ADMIN.classes.length,ADMIN.teachers.length+' teacher records','classes','gold')+
+      kpi('Account requests',pending.length,'Awaiting review','accounts','navy')+
+      kpi('Overdue tuition',overdue.length,'Active students · this month','payments',overdue.length?'warn':'gold')+'</section>';
+    h+='<section class="hq-m-work"><div class="hq-m-work-main"><h2 class="hq-m-heading">Daily follow-up</h2><div id="todo">'+(TASKS===null?'<div class="box"><p class="small">Tasks unavailable. Open the relevant records directly.</p></div>':tasksHTML())+'</div></div><div class="hq-m-action-card"><h2 class="hq-m-heading">Quick actions</h2><a href="#/admin/students">Student records <span>Manage</span></a><a href="#/admin/receipts">Payment receipts <span>Review</span></a><a href="#/admin/attendance">Attendance <span>Open</span></a><a href="#/admin/lessons">Lesson monitor <span>Today</span></a></div></section>';
+    h+='<section class="hq-m-directory" aria-labelledby="hq-m-student-heading"><div class="hq-m-directory-head"><div><h2 id="hq-m-student-heading">Student directory</h2><p>Search school records and open existing student profiles.</p></div><a class="btn sm" href="#/admin/students">Manage students</a></div>'+
+      '<div class="hq-m-filters"><label>Search<input class="inp" id="hq-ms-q" placeholder="Student name or class"></label><label>Status<select class="inp" id="hq-ms-status"><option value="">All statuses</option><option value="active">Active</option><option value="frozen">Paused</option><option value="withdrawn">Left</option><option value="finished">Finished</option></select></label><label>Tuition<select class="inp" id="hq-ms-pay"><option value="">All tuition</option><option value="overdue">Overdue</option><option value="due">Due today</option><option value="paid">Paid</option><option value="upcoming">Upcoming</option><option value="open">No due day</option><option value="none">No plan</option></select></label></div>'+
+      '<div id="hq-ms-summary" class="hq-m-count" role="status"></div><div id="hq-ms-table" class="tscroll" tabindex="0" aria-label="Student directory table"></div><div class="hq-m-pagination"><button type="button" class="btn ghost sm" id="hq-ms-prev">Previous</button><span id="hq-ms-page"></span><button type="button" class="btn ghost sm" id="hq-ms-next">Next</button></div></section>';
+    view.innerHTML=h;hqManagerDirectory();
+  }
+  function hqManagerDirectory(){
+    var q=$('#hq-ms-q'), status=$('#hq-ms-status'), pay=$('#hq-ms-pay'), prev=$('#hq-ms-prev'), next=$('#hq-ms-next'), page=0,size=12;
+    function draw(){
+      var term=q.value.toLowerCase().trim(), filter=status.value, pf=pay.value;
+      var list=ADMIN.students.filter(function(s){
+        var st=String(s.status||'active').trim().toLowerCase(), ps=payState(s);
+        return (!filter||filter===st)&&(!pf||(pf==='none'?!ps:ps&&ps.state===pf))&&(!term||[s.first,s.last,(s.classes||[]).join(' ')].join(' ').toLowerCase().indexOf(term)>=0);
+      }).sort(function(a,b){return (String(a.last||'')+' '+String(a.first||'')).localeCompare(String(b.last||'')+' '+String(b.first||''));});
+      var pages=Math.max(1,Math.ceil(list.length/size));page=Math.min(page,pages-1);
+      $('#hq-ms-summary').textContent=list.length+' of '+ADMIN.students.length+' student records';
+      $('#hq-ms-page').textContent='Page '+(page+1)+' of '+pages;
+      prev.disabled=page===0;next.disabled=page+1>=pages;
+      $('#hq-ms-table').innerHTML=list.length?'<table class="t"><thead><tr><th scope="col">Student</th><th scope="col">Classes</th><th scope="col">Status</th><th scope="col">Tuition</th><th scope="col">Attendance</th><th scope="col">Account</th></tr></thead><tbody>'+list.slice(page*size,(page+1)*size).map(function(s){
+        var name=(s.first||'')+' '+(s.last||''), label=name.trim()||'Unnamed student';
+        var ava=((s.first||'?').charAt(0)+(s.last||'').charAt(0)).toUpperCase();
+        return '<tr><td><div class="hq-m-person"><span class="hq-m-avatar" aria-hidden="true">'+esc(ava)+'</span><div>'+(s.uid?'<a href="#/student/'+encodeURIComponent(s.id)+'"><b>'+esc(label)+'</b></a>':'<b>'+esc(label)+'</b>')+(s.level?'<small>'+esc(s.level)+'</small>':'')+'</div></div></td><td>'+esc((s.classes||[]).join(', ')||'—')+'</td><td>'+statusChip(s.status)+'</td><td>'+payChip(s)+'</td><td>'+attChip(ADMIN.att&&ADMIN.att[s.id])+'</td><td>'+(s.uid?'<span class="chip2 ok">Linked</span>':'<span class="chip2 mute">Not linked</span>')+'</td></tr>';
+      }).join('')+'</tbody></table>':'<div class="hq-m-empty">No students match these filters.</div>';
+    }
+    [q,status,pay].forEach(function(el){el.addEventListener(el===q?'input':'change',function(){page=0;draw();});});
+    prev.onclick=function(){if(page>0){page--;draw();}};next.onclick=function(){page++;draw();};draw();
   }
 
   /* ---------- working hours: teaching hours (lessons that took place) and administrative hours (shifts) ---------- */
@@ -2778,7 +2916,11 @@
     try { await api('pay/atschool', { method: 'POST', body: { key: b.dataset.atschool, on: !!b.dataset.on } }); toast('Saved ✓'); var m = document.getElementById('hmon'); if (m) m.onchange.call(m); }
     catch (er) { toast('Could not save.'); b.disabled = false; }
   });
-  function drawHours() { var el = document.getElementById('hrs'); if (el) el.innerHTML = hoursHTML(); }
+  function drawHours() {
+    var el = document.getElementById('hrs'); if (el) el.innerHTML = hoursHTML();
+    var kpi = document.getElementById('hq-hours-count');
+    if (kpi) kpi.textContent = HRS.d && HRS.d.teaching ? hh(HRS.d.teaching.hours) : '–';
+  }
   document.addEventListener('click', async function (e) {
     var b = e.target.closest('[data-hrs]'); if (!b) return;
     var k = b.dataset.hrs, r;
@@ -2945,7 +3087,10 @@
   async function vAdmin(tab) {
     setNav('admin'); if (role() !== 'admin') return go('#/');
     if (!tab) tab = 'overview';
+    // Presentation only: protected data routes still require server-side role and record checks.
+    if (hqManager() && ['overview','students','accounts','logins','access','lessons','attendance','classes','teachers','books','payments','receipts','rem','results','placement','feedback','telegram','bot'].indexOf(tab) < 0) { hideRec(); view.innerHTML=adminTabs('overview')+'<section class="box"><h2>Director-only area</h2><p>This view is not part of the manager workspace.</p><a class="btn" href="#/admin/overview">Return to overview</a></section>'; return; }
     if (tab === 'finance' || tab === 'import') tab = 'payments';
+    if (tab === 'overview' && hqManager()) return hqManagerOverview();
     if (tab === 'results') { view.innerHTML = '<section class="hero" style="padding-bottom:4px"><div class="eyebrow">Administrator</div><h1>School admin</h1></section>' + adminTabs(tab); return aResultsAll(); }
     if (REC.some(function (t) { return t[0] === tab; })) {
       view.innerHTML = '<section class="hero" style="padding-bottom:4px"><div class="eyebrow">Administrator</div><h1>School admin</h1></section>' + adminTabs(tab);
@@ -3745,7 +3890,7 @@
     setNav('assistant'); if (!USER) return go('#/login');
     var first = ((ME && ME.profile && ME.profile.name) || '').split(' ')[0];
     view.innerHTML = '<section class="hero" style="padding-bottom:6px"><div class="eyebrow">IF Assistant</div><h1>Hi' + (first ? ', ' + esc(first) : '') + '!</h1><p class="lead">Ask about your classes, timetable, results or tuition — or practise English. Reminders for lessons and payments appear here and on Telegram.</p></section>' +
-      (role() === 'admin' ? '<div class="acc ok" style="margin:4px 0 14px"><b>Updating records? Use the IF Admin AI</b><span>Payments, attendance, expenses and students (e.g. “Iskander Kayir is back on active in B1 Teen-C”): it shows the exact changes and saves them when you press Apply. This chat only answers questions.</span><button class="btn sm" type="button" onclick="window.IFAdminAI&&IFAdminAI.open()">✨ Open IF Admin AI</button></div>' : '') +
+      (role() === 'admin' && !hqManager() ? '<div class="acc ok" style="margin:4px 0 14px"><b>Updating records? Use the IF Admin AI</b><span>Payments, attendance, expenses and students (e.g. “Iskander Kayir is back on active in B1 Teen-C”): it shows the exact changes and saves them when you press Apply. This chat only answers questions.</span><button class="btn sm" type="button" onclick="window.IFAdminAI&&IFAdminAI.open()">✨ Open IF Admin AI</button></div>' : '') +
       '<div class="asst"><div class="asst-chat"><div class="msgs" id="msgs" aria-live="polite"></div><form id="cf" class="cform"><textarea class="inp" id="ci" rows="1" maxlength="1500" placeholder="Type a message… (English, Русский, Қазақша)"></textarea><button class="btn" type="submit" aria-label="Send">Send</button></form>' +
       '<div class="chips sugg" id="sugg">' + ['When is my next lesson?', 'Have I paid for this month?', 'How are my test results?', 'Correct my sentence: "I am agree with you"', 'Give me 5 new B1 words'].map(function (q) { return '<button type="button" class="chip2 mute">' + esc(q) + '</button>'; }).join('') + '</div></div>' +
       '<aside class="asst-side"><div class="panel" id="tgp"><h2>Telegram</h2><p class="sub"><span class="spin"></span></p></div><div class="panel"><h2>Reminders</h2><div id="notes"><span class="spin"></span></div></div></aside></div>';
