@@ -1,0 +1,7 @@
+/* The panel with four controls, the order card and the moment when everybody does the same thing. Used by the phones in class and by the player who flies alone. */
+import { CTL, EVENTS } from './data.js';
+export const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+export const panel = (ctl, v) => `<div class="pan">${ctl.map(c => `<div class="ctl k${CTL[c].v.length}" role="group" aria-label="${CTL[c].n}"><b>${CTL[c].n}</b><div class="sw" style="--p:${v[c]};--n:${CTL[c].v.length}"><i></i>${CTL[c].v.map((t, k) => `<button data-c="${c}" data-v="${k}" aria-pressed="${v[c] === k}">${t}</button>`).join('')}</div></div>`).join('')}</div>`;
+export const bar = (o, id = '') => `<div class="time" ${id}><i style="width:${Math.max(0, o.left / o.max * 100).toFixed(1)}%" class="${o.left / o.max < .3 ? 'hot' : ''}"></i></div>`;
+export const event = (ev, lvl, did) => `<div class="evt"><h2>${esc(EVENTS[ev.e].t[lvl])}</h2>${bar(ev, 'data-bar="ev"')}${did ? '<p class="big-t">Good. Now wait for the others.</p>' : `<div class="opts col">${ev.o.map(k => `<button class="btn go" data-act="${k}">${EVENTS[ev.e].a[k]}</button>`).join('')}</div>`}</div>`;
+export const setBar = (el, o) => { if (!el || !o) return; const i = el.firstElementChild, u = Math.max(0, o.left / o.max); i.style.width = (u * 100).toFixed(1) + '%'; i.className = u < .3 ? 'hot' : ''; };
