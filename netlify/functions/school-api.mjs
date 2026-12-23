@@ -1673,6 +1673,8 @@ export default async (req) => {
   /* ---- admin ---- */
   if (path.startsWith('admin/')) {
     if (profile.role !== 'admin') return fail(403, 'admin');
+    // the school's income/expense ledger and the bulk import that writes it: the director only, never the manager (23 Dec 2026)
+    if ((/^admin\/finance(\/|$)/.test(path) || path === 'admin/import-all') && profile.teacherId !== DIRECTOR_ID) return fail(403, 'director');
     const b = method === 'GET' ? {} : await req.json().catch(() => ({}));
     if (path === 'admin/all' && method === 'GET') {
       const [students, classes, teachers, books] = await Promise.all([doc('students'), doc('classes'), doc('teachers'), doc('books')]);

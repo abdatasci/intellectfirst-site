@@ -85,5 +85,31 @@ for (const w of ['manager', 'teacher']) { await expect(w, 'pay/month', 403); awa
   ok(z.active_students === null && z.lessons_logged === 0, 'no data stays null, a zero stays 0');
 }
 
+// School ledger (income/expenses) and its bulk import: the founder only
+for (const w of ['manager', 'teacher']) { await expect(w, 'admin/finance', 403); await expect(w, 'admin/finance/fx1', 403, 'DELETE'); await expect(w, 'admin/import-all', 403, 'POST'); }
+await expect('director', 'admin/finance', 200);
+
+// IF Admin app: the manager keeps students, payments (tuition) and staff, but gets no expenses
+{
+  put('ifadmin', 'c/expenses', { '2026-12': { items: { fx1: { cat: 'Rent', amt: 1 } } } });
+  put('ifadmin', 'c/staff', { 'fx-st1': { n: 'FX Staff', role: 'teacher' } });
+  put('ifadmin', 'c/payments', { '2026-12': { rows: { 'fx-s1': { due: 1, paid: 1 } } } });
+  const { default: ifa } = await import('../../../netlify/functions/ifadmin-api.mjs');
+  const icall = async (who, path, method = 'GET', body) => { globalThis.__USER = who ? { id: 'fx-' + who } : null;
+    const r = await ifa(new Request('https://fx.invalid/api/ifadmin/' + path, { method, headers: { 'content-type': 'application/json' }, body: body ? JSON.stringify(body) : undefined }));
+    let j = null; try { j = await r.clone().json(); } catch {} return { s: r.status, j }; };
+  const m = await icall('manager', 'all');
+  ok(m.s === 200 && Object.keys(m.j.collections.expenses).length === 0, 'manager: IF Admin expenses empty');
+  ok(Object.keys(m.j.collections.staff).length === 1 && Object.keys(m.j.collections.payments).length === 1, 'manager: staff records and tuition kept');
+  ok((await icall('manager', 'doc/expenses/2026-12', 'PUT', { items: {} })).s === 403, 'manager cannot write expenses');
+  ok((await icall('manager', 'doc/expenses/2026-12', 'DELETE')).s === 403, 'manager cannot delete expenses');
+  ok((await icall('manager', 'ai/apply', 'POST', { ops: [{ op: 'expense', month: '2026-12', cat: 'Rent', amt: 5 }] })).s === 403, 'manager AI cannot add an expense');
+  ok((await icall('manager', 'restore', 'POST', { collections: {} })).s === 403, 'manager cannot restore all collections');
+  ok((await icall('manager', 'doc/staff/fx-st1', 'PUT', { n: 'FX Staff', role: 'teacher' })).s === 200, 'manager can still edit a staff record');
+  const d = await icall('director', 'all');
+  ok(d.s === 200 && Object.keys(d.j.collections.expenses).length === 1, 'director sees expenses');
+  ok((await icall('teacher', 'all')).s === 403, 'teacher: no IF Admin');
+}
+
 console.log(`${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

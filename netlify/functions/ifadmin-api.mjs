@@ -533,6 +533,10 @@ export default async (req) => {
   if (!user) return fail(401, 'signin');
   const profile = (await U().get(`u/${user.id}/profile`, { type: 'json' })) || null;
   if (profile?.role !== 'admin') return fail(403, 'admin');
+  // The manager (an admin account that is not the director) keeps students, groups, attendance, tuition payments, staff and
+  // results, but never the school's expenses or financial reports (director, 23 Dec 2026). The sync-key routes above are unchanged.
+  const director = profile.teacherId === 't-abdoulie', HIDDEN = director ? [] : ['expenses'];
+  const shown = c => !HIDDEN.includes(c);
 
   if (path === 'app' && method === 'GET') {
     let html; try { html = await appHtml(); } catch (e) { console.error('ifadmin decrypt', e?.message); html = null; }
@@ -541,14 +545,16 @@ export default async (req) => {
   }
   if (path === 'me' && method === 'GET') return json({ id: user.id, name: profile.name || '', email: user.email, main: profile.teacherId === 't-abdoulie' });
   if (path === 'all' && method === 'GET') {
-    const out = {}; await Promise.all(COLLS.filter(c => c !== 'mine').map(async c => { out[c] = await getColl(c); }));
-    return json({ collections: out, stamp: (await A().get('stamp', { type: 'json' })) || {} });
+    const out = {}; await Promise.all(COLLS.filter(c => c !== 'mine').map(async c => { out[c] = shown(c) ? await getColl(c) : {}; }));
+    return json({ collections: out, hidden: HIDDEN, stamp: (await A().get('stamp', { type: 'json' })) || {} });
   }
   if (path === 'stamp' && method === 'GET') return json({ stamp: (await A().get('stamp', { type: 'json' })) || {} });
 
   const d = path.match(/^doc\/([a-z]+)\/(.+)$/);
   if (d && COLLS.includes(d[1]) && ID.test(decodeURIComponent(d[2]))) {
-    const c = d[1], id = decodeURIComponent(d[2]), map = await getColl(c);
+    const c = d[1], id = decodeURIComponent(d[2]);
+    if (!shown(c)) return fail(403, 'director');
+    const map = await getColl(c);
     if (method === 'PUT') {
       const body = await req.json().catch(() => null);
       if (!body || typeof body !== 'object' || Array.isArray(body)) return fail(400, 'doc');
@@ -560,11 +566,13 @@ export default async (req) => {
 
   /* ---------- AI assistant: write what happened, check the changes, apply ---------- */
   const loadAll = async () => { const D = {}; await Promise.all(COLLS.filter(c => c !== 'mine').map(async c => { D[c] = await getColl(c); })); return D; };
+  const loadShown = async () => { const D = await loadAll(); for (const c of HIDDEN) D[c] = {}; return D; };
+  const hiddenOp = ops => !director && ops.some(o => o && o.op === 'expense');
   if (path === 'ai' && method === 'POST') {
     const b = await req.json().catch(() => ({}));
     const msgs = (Array.isArray(b.messages) ? b.messages : []).filter(m => m && typeof m.content === 'string').slice(-12);
     if (!msgs.length || msgs.at(-1).role !== 'user') return fail(400, 'message');
-    const D = await loadAll();
+    const D = await loadShown();
     const files = (Array.isArray(b.files) ? b.files : []).filter(f => f && typeof f.data === 'string' && /^(image\/(jpeg|png|webp|gif)|application\/pdf)$/.test(f.type || '')).slice(0, 4);
     if (files.reduce((n, f) => n + f.data.length, 0) > 5.5e6) return fail(413, 'too big');
     let r; try { r = await chat(D, msgs, files); } catch (e) { console.error('ifadmin ai', e?.status, e?.message); return fail(502, 'ai'); }
@@ -581,6 +589,7 @@ export default async (req) => {
   if (path === 'ai/apply' && method === 'POST') {
     const b = await req.json().catch(() => ({}));
     if (!Array.isArray(b.ops) || !b.ops.length) return fail(400, 'ops');
+    if (hiddenOp(b.ops)) return fail(403, 'director');
     const D = await loadAll(), before = JSON.parse(JSON.stringify(D));
     const res = run(D, b.ops);
     if (!res.touched.size) return json({ lines: res.lines, saved: 0 });
@@ -616,12 +625,14 @@ export default async (req) => {
     const b = await req.json().catch(() => ({}));
     const u = /^[\w-]{10,40}$/.test(b.id || '') && await A().get('undo/' + b.id, { type: 'json' });
     if (!u) return fail(404, 'undo');
+    if (Object.keys(u.before || {}).some(c => !shown(c))) return fail(403, 'director');
     for (const [c, m] of Object.entries(u.before || {})) if (COLLS.includes(c)) await putColl(c, m || {});
     await A().delete('undo/' + b.id);
     return json({ ok: true });
   }
 
   if (path === 'restore' && method === 'POST') {
+    if (!director) return fail(403, 'director');
     const b = await req.json().catch(() => ({}));
     const cols = b?.collections || {}; const done = {};
     const prev = {}; for (const c of COLLS) prev[c] = await getColl(c);
