@@ -810,9 +810,11 @@ function wgSave(){gs.set('wc',WC)}
 function wgStop(){if(wtick){clearInterval(wtick);wtick=null}}
 function beep(f=880,d=.12){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;g.gain.value=.08;o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+d)}catch(e){}}
 const wopt=(k,l)=>`<button class="btn ${WC[k]?'on':''}" data-wopt="${k}" aria-pressed="${!!WC[k]}">${WC[k]?'✓ ':''}${l}</button>`;
+/* the class adventures that belong to a word game */
+const ADV={alias:'<a class="panel" href="summit/" style="gap:2px;text-decoration:none;color:#fff;background:#12363c"><b style="font-size:1.2rem">New: Summit Day</b><span style="font-size:1rem">Teams explain words to climb a mountain. Understand the weather report and choose the right path.</span></a>'};
 function wgSetup(){
   wgStop();WG=null;const n=pool().length;
-  app.innerHTML=`<div><h2>Alias · Taboo · Hot Seat</h2><p class="lead">Team word games. Choose the game, the words and the teams, then play rounds against the clock.</p></div>
+  app.innerHTML=`<div><h2>Alias · Taboo · Hot Seat</h2><p class="lead">Team word games. Choose the game, the words and the teams, then play rounds against the clock.</p></div>${ADV[WC.mode]||''}
   <section class="panel"><div class="lab">Game</div><div class="grid">${WMODES.map(m=>`<button class="tile ${WC.mode===m.id?'on':''}" data-wmode="${m.id}" aria-pressed="${WC.mode===m.id}"><strong class="gt">${m.name}</strong><span>${m.desc}</span></button>`).join('')}</div></section>
   ${vocabPanel('Words')}
   ${teamsPanel(WC)}
