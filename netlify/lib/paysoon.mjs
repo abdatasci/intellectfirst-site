@@ -22,7 +22,7 @@ export async function paymentsAhead(days = 7, { overdue = false } = {}) {
   const moves = P0.filter(x => x.kind === 'student' && !x.done && x.set && x.set.g).sort((a, b) => a.from.localeCompare(b.from));
   const at = (id, s, date) => { let gs = s.gs && s.gs.length ? s.gs : [s.g], xps = { ...(s.xps || {}) }; for (const x of moves) if (x.sid === id && x.from <= date) { gs = [x.set.g]; xps[x.set.g] = x.set.xps || xps[x.set.g] || x.from; } return { gs, xps }; };
   const future = {};
-  for (let i = 0; i <= days + 21; i++) {
+  for (let i = 0; i <= days + 45; i++) {   // far enough to count a part month and find next month's first lesson
     const d = addDays(today, i);
     const cl = pend.length ? classes.map(c => { const ch = pend.filter(x => x.classId === c.id && x.from <= d); return ch.length ? Object.assign({}, c, ...ch.map(x => x.set)) : c; }) : classes;   // timetable changes already planned
     for (const l of lessonsOn(cl, d, CH)) if (!l.cancelled && !l.movedTo) (future[l.classId] = future[l.classId] || []).push(d);
@@ -33,6 +33,21 @@ export async function paymentsAhead(days = 7, { overdue = false } = {}) {
   const paidFor = (id, d) => { const r = row(id, d); if (r && (+r.due || 0) - (+r.disc || 0) <= 0) return true;   // nothing to pay (waived month, barter)
     return !!(r && +r.paid > 0 && (+r.paid >= (+r.due || 0) - (+r.disc || 0)) && r.d && (r.d >= addDays(d, -10) || r.dd === d || /in advance/i.test(r.note || ''))); };   // paid in advance (e.g. January with the early-payment discount) counts (22 Dec 2026)
   const owed = (id, d) => { const r = row(id, d) || Object.values(P).map(m => (m.rows || {})[id]).filter(Boolean).pop(); return r ? (+r.due || 0) - (+r.disc || 0) : 0; };
+  // From January 2027 packages move to the start of the month (director, 23 Dec 2026): the package running at the New
+  // Year break finishes in January; then the rest of that month is paid per lesson (fee ÷ package × lessons left) and from
+  // the next month every package is 8 (or 12) lessons starting at the month's first lesson. seq: the payer's lessons from
+  // their package start (held + still to come). Returns the payment dates from ALIGN on, or null (not reached yet).
+  const ALIGN = '2027-01-01';
+  const aligned = (seq, size) => {
+    let nd0 = null; for (let i = 0; i < seq.length; i += size) if (seq[i] >= ALIGN) { nd0 = seq[i]; break; }
+    if (!nd0) return null;
+    const firstOf = m => seq.find(d => d.slice(0, 7) === m), out = [], m0 = nd0.slice(0, 7);
+    if (firstOf(m0) === nd0) out.push({ date: nd0 }); else out.push({ date: nd0, bridge: seq.filter(d => d >= nd0 && d.slice(0, 7) === m0).length });
+    for (let m = addDays(m0 + '-28', 7).slice(0, 7), k = 0; k < 3; m = addDays(m + '-28', 7).slice(0, 7), k++) { const f = firstOf(m); if (f) out.push({ date: f }); }
+    return out;
+  };
+  const dueFrom = (seq, size, fut) => { const a = aligned(seq, size); if (!a) return null; return a.find(x => fut.includes(x.date)) || null; };
+  const amtOf = (id, d, br, size) => { const f = owed(id, d); if (!br || Object.values(P).some(m => ((m.rows || {})[id] || {}).dd === d)) return f; return Math.round(f * br / size); };   // a row already made for that date has the part-month fee
   const items = [];
   for (const [g, gr] of Object.entries(G)) {
     if (g === 'ind' || g === 'indn' || !(gr.dates || []).length) continue;
@@ -42,19 +57,21 @@ export async function paymentsAhead(days = 7, { overdue = false } = {}) {
     const fut = (future[cls.id] || []).filter(d => !(dates.includes(d) && held(d)));
     const regular = [], groupDone = dates.filter(d => d >= ps && held(d)).length;
     const next = n => { const k = n % size; return n > 0 && k === 0 ? (fut[0] || today) : fut[size - k] || null; };   // full packages are paid; a finished one: the next lesson starts the new one
-    const gDue = next(groupDone), on = gDue || end;
+    const gAl = dueFrom([...new Set([...dates.filter(d => d >= ps && held(d)), ...fut])].sort(), size, fut);
+    const gDue = gAl ? gAl.date : next(groupDone), gBr = gAl && gAl.bridge, on = gDue || end;
     const members = Object.entries(S).filter(([id, s]) => s.st === 'active' && !s.nofee && at(id, s, on).gs.includes(g));
     for (const [id, s] of members) {
       const own = at(id, s, on).xps[g];
       if (own) {   // late joiner: own lessons (P/UA) since their own start
         const mk = (Att[g] || {})[id] || {}, n = Object.keys(mk).filter(d => d >= own && held(d) && (mk[d] === 'P' || mk[d] === 'UA')).length;
-        const d = own > today ? null : next(n);
+        const oAl = own > today ? null : dueFrom([...new Set([...Object.keys(mk).filter(d => d >= own && held(d) && (mk[d] === 'P' || mk[d] === 'UA')), ...fut])].sort(), size, fut);
+        const d = own > today ? null : oAl ? oAl.date : next(n), oBr = oAl && oAl.bridge;
         // a payment row due on the group's date (e.g. a student joining who pays with the group) puts them with the group
         if ((!d || d > end) && gDue && gDue <= end) { const r = row(id, gDue); if (r && r.dd === gDue) { regular.push([id, s]); continue; } }
-        if (d && d <= end && at(id, s, d).gs.includes(g)) items.push({ date: d, group: gr.n || cls.label, names: [{ id, n: s.n, paid: paidFor(id, d), amt: owed(id, d) }], own: `${n % size || (n ? size : 0)}/${size}` });
+        if (d && d <= end && at(id, s, d).gs.includes(g)) items.push({ date: d, group: gr.n || cls.label, names: [{ id, n: s.n, paid: paidFor(id, d), amt: amtOf(id, d, oBr, size), ...(oBr ? { bridge: oBr, size } : {}) }], own: `${n % size || (n ? size : 0)}/${size}`, ...(oBr ? { bridge: oBr } : {}) });
       } else regular.push([id, s]);
     }
-    if (gDue && gDue <= end && regular.length) items.push({ date: gDue, group: gr.n || cls.label, names: regular.map(([id, s]) => ({ id, n: s.n, paid: paidFor(id, gDue), amt: owed(id, gDue) })), done: `${groupDone % size || (groupDone ? size : 0)}/${size}` });
+    if (gDue && gDue <= end && regular.length) items.push({ date: gDue, group: gr.n || cls.label, names: regular.map(([id, s]) => ({ id, n: s.n, paid: paidFor(id, gDue), amt: amtOf(id, gDue, gBr, size), ...(gBr ? { bridge: gBr, size } : {}) })), done: `${groupDone % size || (groupDone ? size : 0)}/${size}`, ...(gBr ? { bridge: gBr } : {}) });
   }
   // monthly payers with a due day (website roster)
   for (const s of roster) {
@@ -128,6 +145,6 @@ function aheadText1(items, days) {
   if (!items.length) return `📅 Next ${days} days: no packages end and no payments fall due.`;
   const by = {}; items.forEach(x => (by[x.date] = by[x.date] || []).push(x));
   return `📅 Next ${days} days — payment due by:\n` + Object.keys(by).sort().map(d => `\n${DOW(d)} ${dm(d)}\n` + by[d].map(x =>
-    `• ${x.group}${x.done ? (x.done.split('/')[0] === x.done.split('/')[1] ? ' (package finished)' : ` (${x.done} lessons done)`) : x.own ? ` · own package ${x.own}` : ''}\n` + x.names.map(n => `   ${n.paid ? '✅' : '◻️'} ${n.n}${n.amt ? ' · ' + money(n.amt) : ''}`).join('\n')).join('\n')).join('\n') +
+    `• ${x.group}${x.bridge ? ` · rest of the month: ${x.bridge} lesson${x.bridge > 1 ? 's' : ''} (packages start on the 1st from next month)` : x.done ? (x.done.split('/')[0] === x.done.split('/')[1] ? ' (package finished)' : ` (${x.done} lessons done)`) : x.own ? ` · own package ${x.own}` : ''}\n` + x.names.map(n => `   ${n.paid ? '✅' : '◻️'} ${n.n}${n.amt ? ' · ' + money(n.amt) : ''}`).join('\n')).join('\n')).join('\n') +
     '\n\n✅ already paid · ◻️ still to pay';
 }

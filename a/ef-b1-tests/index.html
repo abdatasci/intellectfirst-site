@@ -878,6 +878,13 @@ async function unpack(code){{const mm=String(code).match(/IFA[01]\.[A-Za-z0-9_-]
 /* hand in (button or time up) also saves the result to the student's profile and the teachers' results page */
 function ifPullMarks(){try{if(RT.owner||!state||!state.tests)return;let ch=0;Promise.all(Object.keys(state.tests).map(async id=>{const st=state.tests[id];if(!st||!st.handed||!st.rid||!st.s||typeof st.s!=='object')return;const r=await fetch('/api/tests/marks/'+encodeURIComponent('ifr-'+st.rid));if(!r.ok)return;const j=await r.json();if(j&&j.s&&JSON.stringify(st.s)!==JSON.stringify(j.s)){st.s=Object.assign({},j.s);ch=1}})).then(()=>{if(ch){save();renderAll()}}).catch(()=>{})}catch(e){}}
 setTimeout(ifPullMarks,2500);document.addEventListener('visibilitychange',()=>{if(!document.hidden)ifPullMarks()});
+/* speaking done with the AI examiner after the test was handed in: the saved result (same id) gets the new marks (23 Dec 2026) */
+function ifResend(t){try{t=t||T();if(!t||RT.owner||!window.IFAutosave)return false;const st=ts(t.id);if(!st.handed||!st.rid||!secDone(t,'s'))return false;
+  const sig=JSON.stringify(st.s);if(st.spSent===sig)return false;st.spSent=sig;try{(typeof _save==='function'?_save:save)()}catch(e){}
+  const S=secsFor(t).map(s=>[s.name,teacherSec(s.k)&&!secDone(t,s.k)?null:secScore(t,s.k),s.max]),W=[isF(t)?(fw(t).text||''):''];
+  IFAutosave.save(document.createElement('div'),{id:st.rid,c:'English File Intermediate Test Centre',lv:'B1',t:t.title,v:'',n:state.name,cl:state.cls,s:S,w:W});return true}catch(e){console.error('resend',e);return false}}
+/* marks given on this phone in the last day that never left it */
+setTimeout(()=>{try{TESTS.forEach(t=>{const st=state.tests[t.id];if(st&&st.handed&&st.rid&&st.t0&&Date.now()-st.t0<864e5&&t.s&&secDone(t,'s'))ifResend(t)})}catch(e){}},7000);
 function ifSendNow(t){if(RT.owner)return;const st=ts(t.id),box=$('#codebox'),code='';if(!box)return;setTimeout(()=>{try{if(!window.IFR)return;if(!st.rid){st.rid=IFR.newId();try{(typeof _save==='function'?_save:save)()}catch(e){}}const S=secsFor(t).map(s=>[s.name,teacherSec(s.k)&&!secDone(t,s.k)?null:secScore(t,s.k),s.max]);const W=[isF(t)?(fw(t).text||''):''];box.innerHTML='';IFR.box(box,{id:st.rid,c:'English File Intermediate Test Centre',lv:'B1',t:t.title,v:'',n:state.name,cl:state.cls,s:S,w:W,x:code})}catch(e){console.error('IFR',e)}},0)}
 async function showCode(){
   const t=T(),st=ts(t.id);
@@ -1425,10 +1432,10 @@ importCode=async function(){
 renderAll();
 initRuntime();
 /* for /tests/extratime.js (teacher's extra time and listening reset, 2 Dec 2026): the page's own state and timer */
-window.__ifTC={state:()=>state,TESTS:TESTS,save:()=>save(),render:()=>renderAll(),tmUsed:x=>tmUsed(x),tmLimit:t=>tmLimit(t),alert:m=>uiAlert(m),sync:()=>{try{queueSync(true)}catch(e){}}};
+window.__ifTC={resend:()=>ifResend(),state:()=>state,TESTS:TESTS,save:()=>save(),render:()=>renderAll(),tmUsed:x=>tmUsed(x),tmLimit:t=>tmLimit(t),alert:m=>uiAlert(m),sync:()=>{try{queueSync(true)}catch(e){}}};
 })();
 </script>
 </body>
 </html>
 
-<script src="/a/ielts/identity.js?v=20261206"></script><script src="/tests/deeplink.js?v=1"></script><script src="/tests/autosave.js?v=14"></script><script src="/tests/extratime.js?v=4"></script><script src="/tests/speakai.js?v=12"></script><script src="/tests/lockhint.js?v=3"></script></body></html>
+<script src="/a/ielts/identity.js?v=20261206"></script><script src="/tests/deeplink.js?v=1"></script><script src="/tests/autosave.js?v=14"></script><script src="/tests/extratime.js?v=5"></script><script src="/tests/speakai.js?v=13"></script><script src="/tests/lockhint.js?v=3"></script></body></html>

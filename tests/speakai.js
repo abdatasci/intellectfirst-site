@@ -74,6 +74,7 @@
           if (b && b.getAttribute('aria-pressed') !== 'true') { var dis = b.disabled, lk = b.classList.contains('lk'); b.disabled = false; b.classList.remove('lk'); b.click(); b.disabled = dis; if (lk) b.classList.add('lk'); }
         });
         var tot = x.d.marks.reduce(function (a, v) { return a + (v || 0); }, 0);
+        sendMarks();
         note('', '<b>✓ AI marks: ' + got.join(' · ') + ' (' + tot + ' / ' + (x.d.maxes ? x.d.maxes.reduce(function (a, v) { return a + v; }, 0) : x.d.max * crit.length) + ')</b> ' + (x.d.comment ? esc(x.d.comment) : '') + ' <small>(your teacher can change them)</small>');
       }).catch(function () { note('no', '<b>The examiner could not start.</b> Your teacher will mark the speaking.'); })
         .then(function () { delete busy.crit; go.disabled = false; });
@@ -120,6 +121,7 @@
         var live = [].slice.call(document.querySelectorAll('.rate button[data-task="' + tk + '"]'));
         var b = (live.length ? live : btns).filter(function (z) { return +z.dataset.n === x.d.mark; })[0];
         if (b && b.getAttribute('aria-pressed') !== 'true') { var dis = b.disabled, lk = b.classList.contains('lk'); b.disabled = false; b.classList.remove('lk'); b.click(); b.disabled = dis; if (lk) b.classList.add('lk'); }
+        sendMarks();
         note('', '<b>✓ AI mark: ' + x.d.mark + ' / ' + x.d.max + '</b> ' + (x.d.comment ? esc(x.d.comment) : '') + ' <small>(your teacher can change it)</small>');
       }).catch(function () { note('no', '<b>The examiner could not start.</b> Your teacher will mark this task.'); })
         .then(function () { delete busy[tk]; go.disabled = false; });
@@ -127,6 +129,8 @@
     function note(cls, html) { var g = document.querySelector('.rate button[data-task="' + btns[0].dataset.task + '"]'), grp = g ? g.closest('.rate') : group, b2 = grp.previousElementSibling && grp.previousElementSibling.classList.contains('ifsa') ? grp.previousElementSibling : bar; var n = b2.parentNode.querySelector('.ifsa-res'); if (!n) { n = document.createElement('div'); b2.parentNode.insertBefore(n, b2.nextSibling); } n.className = 'ifsa-res ' + cls; n.innerHTML = html; lastNote[btns[0].dataset.task] = [cls, html]; }
   }
   var lastNote = {};
+  // a test already handed in: send the new speaking mark to the saved result too
+  function sendMarks() { try { if (window.__ifTC && window.__ifTC.resend) window.__ifTC.resend(); } catch (e) {} }
   /* Voice service down (7 Dec 2026): answers typed because speech could not be turned into text get no AI mark.
      They are kept and sent with the test, so the teacher reads them and gives the speaking mark. */
   function outage(ans, note) {

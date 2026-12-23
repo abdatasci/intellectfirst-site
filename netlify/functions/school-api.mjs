@@ -24,6 +24,7 @@ import ckey from '../lib/content-key.json';
 import { ablyToken, jaasToken, rtcConfig } from '../lib/classlive.mjs';
 import { loadStudents, saveStudents, loadAttendance, setAppLevel } from '../lib/students.mjs';
 import { migrate as runMigrations } from '../lib/migrate.mjs';
+import { adoptBot, sendLogin, unlinkedMatch, chatOf } from '../lib/logins.mjs';
 import { openTasks, dismissTask } from '../lib/tasks.mjs';
 import { libraryRoute } from '../lib/library.mjs';
 import { teaching as teachingHours, adminHours, shift as workShift, addManual as addWork, removeEntry as removeWork, teamAdmin } from '../lib/hours.mjs';
@@ -418,23 +419,26 @@ async function pdfResponse(id) {
   return new Response(bytes, { headers: { 'Content-Type': 'application/pdf', 'Content-Disposition': `attachment; filename="${PDF_FILES[id]}"`, 'Cache-Control': 'private, no-store' } });
 }
 /** School-made logins (login = phone number, one-time password) for IF Admin students; reset = new password. Also used by the IF Admin sync API. */
-export async function makeLogins(sids, reset) {
+export async function makeLogins(sids, reset, send) {
   const want = new Set((sids || []).slice(0, 12));
   const list = await doc('students'), L = (await S().get('logins', { type: 'json' })) || {};
   const dir = (await U().get('directory', { type: 'json' })) || {};
   const used = new Set(Object.values(L).map(l => l.login));
-  const done = [], errors = [];
+  const done = [], errors = [], sent = [], noBot = [];
+  const tell = async (st, uid) => { if (!send) return; const x = await sendLogin({ sid: st.id, uid, login: L[st.id].login, pw: L[st.id].pw }); (x === 'sent' ? sent : noBot).push(st.id); };
   for (const st of list.filter(x => want.has(x.id) && !/withdrawn|finished/i.test(x.status || ''))) {   // students who left never get a login
     try {
       const pw = otp();
       if (reset) {
         const uid2 = st.uid || L[st.id]?.uid; if (!uid2) throw new Error('no account');
         await idAdmin.updateUser(uid2, { password: pw });
-        const pr = await getProfile(uid2); if (pr) { pr.mustChange = true; await U().setJSON(`u/${uid2}/profile`, pr); }
-        L[st.id] = { ...(L[st.id] || {}), uid: uid2, login: L[st.id]?.login || dir[uid2]?.email || '', pw, at: new Date().toISOString(), changed: null };
-        done.push(st.id); continue;
+        const pr = await getProfile(uid2); if (pr && pr.mustChange) { delete pr.mustChange; await U().setJSON(`u/${uid2}/profile`, pr); }   // permanent password (director, 23 Dec 2026)
+        await adoptBot(st.id, uid2);
+        L[st.id] = { ...(L[st.id] || {}), uid: uid2, login: L[st.id]?.login || String(dir[uid2]?.email || '').replace(/@students\.intellectfirst\.com$/, ''), pw, at: new Date().toISOString(), changed: null };
+        done.push(st.id); await tell(st, uid2); continue;
       }
       if (st.uid) continue;                                            // already has an account
+      if (unlinkedMatch(st, dir)) throw new Error('has an account that is not linked');
       let base = phoneKey(st.phone); if (base.length < 10) base = 'if' + st.id.replace(/[^a-z0-9]/gi, '').toLowerCase();
       let login = base, n = 2; while (used.has(login)) login = `${base}-${n++}`;  // brothers and sisters can share a parent's phone
       const email = `${login}@students.intellectfirst.com`;
@@ -446,15 +450,16 @@ export async function makeLogins(sids, reset) {
       }
       used.add(login);
       const name = `${st.first} ${st.last}`.trim();
-      await putProfile(u.id, { name, email, phone: st.phone || '', role: 'student', since: new Date().toISOString(), studentId: st.id, mustChange: true, made: 'school', ...(st.status === 'withdrawn' ? { alumni: true, classChoice: 'IF Alumni' } : {}) });
+      await putProfile(u.id, { name, email, phone: st.phone || '', role: 'student', since: new Date().toISOString(), studentId: st.id, made: 'school', ...(st.status === 'withdrawn' ? { alumni: true, classChoice: 'IF Alumni' } : {}) });
       st.uid = u.id;
+      await adoptBot(st.id, u.id);
       L[st.id] = { uid: u.id, login, pw, at: new Date().toISOString() };
-      done.push(st.id);
+      done.push(st.id); await tell(st, u.id);
     } catch (e) { console.error('login', st.id, e); errors.push({ sid: st.id, error: String(e.message || e).slice(0, 120) }); }
   }
   await saveStudents(list);
   await S().setJSON('logins', L);
-  return { done, errors };
+  return { done, errors, sent, noBot };
 }
 export default async (req) => {
   await runMigrations();
@@ -530,7 +535,10 @@ export default async (req) => {
       for (const [u, l] of Object.entries(links)) if (l.ph && l.ph === ph && !u.includes(':')) hits.push(u);
       for (const st of (await doc('students')).filter(x => x.uid && (phoneKey(x.phone) === key || phoneKey(x.parentPhone) === key))) hits.push(st.uid);
     }
-    hits.splice(0, hits.length, ...[...new Set(hits)].slice(0, 4));
+    // a student known only from the bot ('sid:…') who has a website login too: that login is reset, in the same chat
+    const sidOf = u => u.startsWith('sid:') ? u.slice(4) : dir[u]?.studentId, realOf = u => u.startsWith('sid:') ? (Object.entries(dir).find(([k, d]) => !k.startsWith('sid:') && d.studentId === u.slice(4)) || [u])[0] : u;
+    for (const l of Object.keys(links)) if (l.startsWith('sid:') && !mail && key.length >= 10 && links[l].ph === phoneHash(key)) hits.push(l);
+    hits.splice(0, hits.length, ...[...new Set(hits.filter(u => !u.startsWith('tid:')).map(realOf))].slice(0, 4));
     // our own reset email (17 Dec 2026): Netlify's reset emails do not arrive. Sent through Resend when RESEND_API_KEY is set
     // (sender RESEND_FROM, e.g. "IF Academy <no-reply@intellectfirst.com>", a domain verified in Resend).
     const rkey = (globalThis.Netlify?.env?.get('RESEND_API_KEY')) || process.env.RESEND_API_KEY || '';
@@ -538,13 +546,14 @@ export default async (req) => {
       const e = Math.floor(Date.now() / 1000) + 1800, sg = recSig(u, e); if (!sg) break;
       const link = `${url.origin}/api/school/recover-ok?u=${encodeURIComponent(u)}&e=${e}&s=${sg}`;
       const from = (globalThis.Netlify?.env?.get('RESEND_FROM')) || process.env.RESEND_FROM || 'IF Academy <no-reply@intellectfirst.com>';
-      const html = `<div style="font:16px/1.5 Arial,sans-serif;color:#13233f;max-width:520px"><h2 style="font-family:Georgia,serif">IF Academy · password reset</h2><p>Press the button within 30 minutes to get a one-time password, then sign in and choose your own password.</p><p>Нажмите кнопку в течение 30 минут, чтобы получить одноразовый пароль, затем войдите и выберите свой пароль.</p><p><a href="${link}" style="display:inline-block;background:#13233f;color:#fff;padding:12px 22px;border-radius:10px;text-decoration:none">Get a new password / Получить новый пароль</a></p><p style="color:#667">If you did not ask for this, ignore this email. / Если вы не запрашивали сброс, просто игнорируйте это письмо.</p></div>`;
+      const html = `<div style="font:16px/1.5 Arial,sans-serif;color:#13233f;max-width:520px"><h2 style="font-family:Georgia,serif">IF Academy · password reset</h2><p>Press the button within 30 minutes to get a new permanent password. Save it; you can change it in My account.</p><p>Нажмите кнопку в течение 30 минут, чтобы получить новый постоянный пароль. Сохраните его; изменить его можно в «Мой аккаунт».</p><p><a href="${link}" style="display:inline-block;background:#13233f;color:#fff;padding:12px 22px;border-radius:10px;text-decoration:none">Get a new password / Получить новый пароль</a></p><p style="color:#667">If you did not ask for this, ignore this email. / Если вы не запрашивали сброс, просто игнорируйте это письмо.</p></div>`;
       await fetch('https://api.resend.com/emails', { method: 'POST', headers: { Authorization: `Bearer ${rkey}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ from, to: [mail], subject: 'IF Academy: reset your password / сброс пароля', html }) }).catch(e => console.error('reset email', e));
     }
-    for (const u of hits.filter(u => links[u]?.chatId)) {
+    for (const u of hits) {
+      const lk = chatOf(links, u, sidOf(u)); if (!lk) continue;
       const e = Math.floor(Date.now() / 1000) + 1800, sg = recSig(u, e); if (!sg) break;
-      const ru = (links[u].lang || 'ru') !== 'en', link = `${url.origin}/api/school/recover-ok?u=${encodeURIComponent(u)}&e=${e}&s=${sg}`;
-      await tgSend(links[u].chatId, ru ? '🔑 Сброс пароля на сайте IF Academy. Нажмите кнопку в течение 30 минут, чтобы получить одноразовый пароль. Если вы не просили сброс, просто ничего не делайте.' : '🔑 IF Academy password reset. Press the button within 30 minutes to get a one-time password. If you did not ask for this, do nothing.',
+      const ru = (lk.lang || 'ru') !== 'en', link = `${url.origin}/api/school/recover-ok?u=${encodeURIComponent(u)}&e=${e}&s=${sg}`;
+      await tgSend(lk.chatId, ru ? '🔑 Сброс пароля на сайте IF Academy. Нажмите кнопку в течение 30 минут, чтобы получить новый постоянный пароль. Если вы не просили сброс, просто ничего не делайте.' : '🔑 IF Academy password reset. Press the button within 30 minutes to get a new permanent password. If you did not ask for this, do nothing.',
         { reply_markup: { inline_keyboard: [[{ text: ru ? 'Получить новый пароль' : 'Get a new password', url: link }]] } }).catch(() => {});
     }
     return json({ ok: true });
@@ -552,16 +561,27 @@ export default async (req) => {
   if (path === 'recover-ok' && method === 'GET') {
     const u = url.searchParams.get('u') || '', e = +url.searchParams.get('e') || 0, sg = url.searchParams.get('s') || '';
     const page = (h, body) => new Response(`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>IF Academy</title><body style="font:18px system-ui;padding:28px;max-width:520px;margin:auto;text-align:center;color:#13233f"><h2>${h}</h2>${body}</body>`, { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' } });
-    const want = /^[\w-]{6,80}$/.test(u) && e * 1000 > Date.now() ? recSig(u, e) : '';
+    const want = /^(sid:)?[\w-]{2,80}$/.test(u) && e * 1000 > Date.now() ? recSig(u, e) : '';
     if (!want || sg.length !== want.length || !timingSafeEqual(Buffer.from(sg), Buffer.from(want))) return page('This link no longer works', '<p>Ask for a new one on the sign-in page: “Forgot password?”</p><p>Ссылка больше не действует. Запросите новую на странице входа.</p>');
     const used = 'rec/used/' + sg;
     if (await S().get(used)) return page('This link was already used', '<p>Ask for a new one on the sign-in page.</p><p>Ссылка уже использована. Запросите новую на странице входа.</p>');
     await S().set(used, '1');
-    const pw = otp(); await idAdmin.updateUser(u, { password: pw });
-    const pr = await getProfile(u); if (pr) { pr.mustChange = true; await U().setJSON(`u/${u}/profile`, pr); }
-    const dir = (await U().get('directory', { type: 'json' })) || {}, em = String(dir[u]?.email || pr?.email || ''), login = /@students\.intellectfirst\.com$/.test(em) ? em.split('@')[0] : em;
+    // the new password is permanent (director, 23 Dec 2026) and is also sent to the person's chat with the bot, to save
+    let pw = '', login = '', uid0 = u, sid0 = '';
+    if (u.startsWith('sid:')) {   // only the bot so far: make the website login now
+      sid0 = u.slice(4); const r = await makeLogins([sid0]), l = ((await S().get('logins', { type: 'json' })) || {})[sid0];
+      if (!r.done.includes(sid0) || !l) return page('Ask your teacher', '<p>We could not make a login automatically. Please ask IF Academy.</p><p>Не удалось создать логин. Напишите, пожалуйста, в IF Academy.</p>');
+      pw = l.pw; login = l.login; uid0 = l.uid;
+    } else {
+      pw = otp(); await idAdmin.updateUser(u, { password: pw });
+      const pr = await getProfile(u), dir = (await U().get('directory', { type: 'json' })) || {}, em = String(dir[u]?.email || pr?.email || '');
+      if (pr && pr.mustChange) { delete pr.mustChange; await U().setJSON(`u/${u}/profile`, pr); }
+      login = /@students\.intellectfirst\.com$/.test(em) ? em.split('@')[0] : em; sid0 = pr?.studentId || '';
+      if (sid0 && pr.role === 'student') { await adoptBot(sid0, u); const L = (await S().get('logins', { type: 'json' })) || {}; if (L[sid0]) { L[sid0] = { ...L[sid0], pw, at: new Date().toISOString(), changed: null }; await S().setJSON('logins', L); } }
+    }
+    await sendLogin({ sid: sid0, uid: uid0, login, pw }).catch(() => {});
     const esc2 = x => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-    return page('Your one-time password', `<p>Login / Логин:<br><b style="font-size:22px">${esc2(login)}</b></p><p>One-time password / Одноразовый пароль:<br><b style="font-size:26px;letter-spacing:1px">${pw}</b></p><p>Sign in with it, then choose your own password.<br>Войдите с ним и выберите свой пароль.</p><p><a href="/me/#/login" style="display:inline-block;background:#13233f;color:#fff;padding:12px 22px;border-radius:10px;text-decoration:none">Sign in / Войти</a></p>`);
+    return page('Your new password', `<p>Login / Логин:<br><b style="font-size:22px">${esc2(login)}</b></p><p>Password / Пароль:<br><b style="font-size:26px;letter-spacing:1px">${pw}</b></p><p>Save it: this password is permanent. We also sent it to your chat with the bot.<br>Сохраните его: пароль постоянный. Мы также отправили его в ваш чат с ботом.</p><p><a href="/me/#/login" style="display:inline-block;background:#13233f;color:#fff;padding:12px 22px;border-radius:10px;text-decoration:none">Sign in / Войти</a></p>`);
   }
 
   // Guest link for a live lesson (director, 17 Dec 2026): /call/?g=<class>.<expiry>.<sig>, made by the teacher in the room.
@@ -1045,10 +1065,10 @@ export default async (req) => {
     out.sort((a, b) => a.name.localeCompare(b.name));
     return json({ teachers: out, mine: profile.teacherChoice || null });
   }
-  const otp = path.match(/^online-teachers\/photo\/([A-Za-z0-9-]+)$/);
-  if (otp && method === 'GET') {
-    const t = await getProfile(otp[1]); if (!t || !t.online || !isStaff(t.role)) return new Response('Not found', { status: 404 });
-    const r = await P().getWithMetadata(otp[1], { type: 'arrayBuffer' }); if (!r) return new Response('Not found', { status: 404 });
+  const otPhoto = path.match(/^online-teachers\/photo\/([A-Za-z0-9-]+)$/);
+  if (otPhoto && method === 'GET') {
+    const t = await getProfile(otPhoto[1]); if (!t || !t.online || !isStaff(t.role)) return new Response('Not found', { status: 404 });
+    const r = await P().getWithMetadata(otPhoto[1], { type: 'arrayBuffer' }); if (!r) return new Response('Not found', { status: 404 });
     return new Response(r.data, { headers: { 'Content-Type': r.metadata?.type || 'image/jpeg', 'Cache-Control': 'private, max-age=300' } });
   }
   if (path === 'online-teachers/choose' && method === 'POST') {
@@ -1903,13 +1923,23 @@ export default async (req) => {
     if (path === 'admin/logins' && method === 'GET') {
       const list = await doc('students'), L = (await S().get('logins', { type: 'json' })) || {};
       const dir = (await U().get('directory', { type: 'json' })) || {};
+      const links = await getLinks(), me = profile.teacherId === DIRECTOR_ID;
       return json({ rows: list.filter(st => !/withdrawn|finished/i.test(st.status || '')).map(st => {
-        const l = L[st.id], acc = st.uid && dir[st.uid];
+        const l = L[st.id], acc = st.uid && dir[st.uid], m0 = st.uid ? null : unlinkedMatch(st, dir), m = m0 && (me || dir[m0.uid].track !== 'private') ? m0 : null;
         return { former: st.status === 'withdrawn', alumni: !!acc?.alumni, sid: st.id, name: `${st.first} ${st.last}`.trim(), phone: st.phone || '', classes: st.classes || [], uid: st.uid || null,
-          email: acc?.email || null, login: l?.login || null, pw: l?.pw || null, made: l?.at || null, changed: l?.changed || null, own: !!(st.uid && !l) };
+          email: acc?.email || null, login: l?.login || null, pw: l?.pw || null, made: l?.at || null, changed: l?.changed || null, own: !!(st.uid && !l),
+          bot: !!chatOf(links, st.uid, st.id), botOnly: !st.uid && !!dir['sid:' + st.id], match: m };
       }) });
     }
-    if ((path === 'admin/logins/create' || path === 'admin/logins/reset') && method === 'POST') return json(await makeLogins(b.sids, path === 'admin/logins/reset'));
+    if ((path === 'admin/logins/create' || path === 'admin/logins/reset') && method === 'POST') return json(await makeLogins(b.sids, path === 'admin/logins/reset', true));
+    // send the saved password to the student's own chat with the bot; it becomes permanent
+    if (path === 'admin/logins/send' && method === 'POST') {
+      const sid = String((b.sids || [])[0] || ''), L = (await S().get('logins', { type: 'json' })) || {}, l = L[sid];
+      if (!l || !l.pw || !l.uid) return fail(400, 'no password');
+      const pr = await getProfile(l.uid); if (pr && pr.mustChange) { delete pr.mustChange; await U().setJSON(`u/${l.uid}/profile`, pr); }
+      const moved = await adoptBot(sid, l.uid);
+      return json({ ok: true, result: await sendLogin({ sid, uid: l.uid, login: l.login, pw: l.pw }), moved });
+    }
     // a personal QR sign-in for a student's account (6 Dec 2026): scanning it keeps that phone signed in; a new code switches the old one off
     if (path === 'admin/logins/qr' && method === 'POST') {
       const sid = String((b.sids || [])[0] || ''), st = (await doc('students')).find(x => x.id === sid), L = (await S().get('logins', { type: 'json' })) || {};

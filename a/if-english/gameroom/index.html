@@ -728,6 +728,34 @@ function pool(){
     u[2].forEach(w=>r.push({w:w[0],def:w[1],ru:/^C/i.test(b)?'':w[2],t:w[3]&&w[3].length?w[3]:[],tag:bk.name+' · '+c+' '+u[1]}))});
   return r;
 }
+/* No repeated words (director, 23 Dec 2026). A deck holds every word once: first the chosen words, then NEW words of the same
+   level (other General English topics, or for a book its earlier units and then General English). Words shown in the last
+   3 hours on this device are left out, so a second game in the same lesson is new too. Only when fewer than `min` unused
+   words are left does the list start again. */
+const wkey=w=>String(w).toLowerCase().replace(/’/g,"'").replace(/\(.*?\)/g,' ').replace(/^\s*(to|the|an?)\s+/,'').replace(/\s+/g,' ').trim();
+const SEENMS=3*3600e3;
+let SEENW=gs.get('seen',{});
+const seenNow=()=>{const t=Date.now();Object.keys(SEENW).forEach(k=>{if(!(t-SEENW[k]<SEENMS))delete SEENW[k]});return SEENW};
+function markSeen(w){seenNow()[wkey(w)]=Date.now();gs.set('seen',SEENW)}
+const genWords=(lv,tps)=>tps.flatMap(tp=>(DECKS[tp]||[]).filter(x=>lv.includes(x.lv)).map(x=>({w:x.w,t:x.t,def:'',ru:'',tag:TOPIC[tp]+' · '+LV[x.lv]})));
+const BOOKLV={A1:'A',A2:'A',KET:'A',B1:'B',B2:'B',PET:'B',TeensB1:'B',TeensB2:'B',IELTS:'B',C1:'C'};
+function extraWords(){
+  if(VS.src==='gen')return shuffle(genWords(VS.lv,Object.keys(TOPIC).filter(tp=>!VS.tp.includes(tp))));
+  const near=[],lvs=new Set();
+  BOOKS.filter(b=>b.grp===VS.src&&VS.un.some(k=>k.startsWith(b.id+'|'))).forEach(b=>{
+    const on=b.units.map(u=>VS.un.includes(b.id+'|'+u[0])),last=on.lastIndexOf(true);if(BOOKLV[b.id])lvs.add(BOOKLV[b.id]);
+    b.units.forEach((u,i)=>{if(on[i]||(BOOKLV[b.id]&&i>last))return;u[2].forEach(w=>near.push({w:w[0],def:w[1],ru:/^C/i.test(b.id)?'':w[2],t:w[3]||[],tag:b.name+' · '+u[0]+' '+u[1]}))})});
+  return [...shuffle(near),...shuffle(genWords([...lvs],Object.keys(TOPIC)))];
+}
+function newDeck(min=10,ok=()=>true){
+  const had=new Set(),uniq=a=>a.filter(x=>{const k=wkey(x.w);if(!k||had.has(k)||!ok(x))return false;had.add(k);return true});
+  const all=[...uniq(shuffle(pool())).map(x=>({...x,own:true})),...uniq(extraWords())],seen=seenNow();
+  const fresh=all.filter(x=>!seen[wkey(x.w)]);
+  if(fresh.length>=min)return fresh;
+  all.forEach(x=>{delete SEENW[wkey(x.w)]});gs.set('seen',SEENW);all.again=true;return all;
+}
+/* the next word of a game that has no natural end (Board Race, Snowman, Noughts and Crosses, Battleships) */
+function nextWord(G,pos,ok){if(G[pos]>=G.deck.length){G.deck=newDeck(10,ok);G[pos]=0}const x=G.deck[G[pos]++];markSeen(x.w);return x}
 const clueOf=x=>x.def||x.t.join(' · ');
 function vocabPanel(title){
   const p=pool();let body;
@@ -804,20 +832,29 @@ function wgSetup(){
     if(b.id==='wgo')return wgNew();
     rerender(wgSetup)};
 }
-function wgNew(){WG={scores:WC.teams.map(()=>0),team:0,round:1,deck:shuffle(pool()),pos:0};wgReady()}
-function wgDraw(){if(WG.pos>=WG.deck.length){WG.deck=shuffle(WG.deck);WG.pos=0}return WG.deck[WG.pos++]}
+const WGMIN=5;   // a new round starts only when every team can still have at least this many new words
+const wgLeft=()=>WG.deck.length-WG.pos;
+function wgNew(){WG={scores:WC.teams.map(()=>0),team:0,round:1,deck:newDeck(WC.teams.length*WGMIN),pos:0};wgReady()}
+/* WG.cap: this turn's fair share of the words that are left, so the last team of the round never runs dry */
+function wgDraw(){if(WG.used>=WG.cap||wgLeft()<=0)return null;WG.used++;const x=WG.deck[WG.pos++];markSeen(x.w);return x}
+function wgNote(){
+  if(WG.deck.again&&WG.round===1&&!WG.team)return 'You have just used all these words, so the list starts again. Choose more topics or units for new words.';
+  if(wgLeft()<WC.teams.length*WGMIN*2&&!WG.team)return 'Few new words are left: this may be the last round.';
+  if(WG.deck[WG.pos]&&!WG.deck[WG.pos].own)return 'Your chosen words are finished. Now: new words at the same level.';
+  return '';
+}
 function wgReady(){
   wgStop();const m=WMODES.find(x=>x.id===WC.mode);
   app.innerHTML=`${scoreRow(WC.teams,WG.scores,WG.team)}
   <section class="panel center"><div class="lab">${m.name} · Round ${WG.round} · ${WC.time} seconds</div>
   <div class="who" style="color:${COLORS[WG.team]}">${esc(WC.teams[WG.team])}</div>
-  <p class="lead">${m.how}</p>
+  <p class="lead">${m.how}</p>${wgNote()?`<p class="muted">${wgNote()}</p>`:''}
   <div class="row center"><button class="btn gold big" id="begin">Start round</button><button class="btn" id="wback">Change game</button></div>
   <span class="muted small">Keyboard: → got it · ← skip${WC.mode==='taboo'?' · ↓ taboo word':''}</span></section>`;
   app.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='begin')wgPlay();if(b.id==='wback')wgSetup()};
 }
 function wgPlay(){
-  WG.log=[];WG.left=WC.time;WG.cur=wgDraw();
+  WG.log=[];WG.left=WC.time;WG.used=0;WG.cap=Math.floor(wgLeft()/(WC.teams.length-WG.team));WG.cur=wgDraw();
   app.innerHTML=`${scoreRow(WC.teams,WG.scores,WG.team)}
   <div class="prog"><i id="wbar" style="width:100%"></i></div>
   <div class="card wcard"><div class="row sp"><span class="wtag" id="wtag"></span><span class="timer wt" id="wtm"></span></div>
@@ -838,9 +875,9 @@ function wgShow(){
   $('#wtally').textContent=`✓ ${g}   ✕ ${s}`+(WC.mode==='taboo'?`   ⚠ ${t}`:'');wgUpd();
 }
 function wgUpd(f){const t=$('#wtm');if(!t)return;t.textContent=WG.left;t.classList.toggle('low',WG.left<=10);if(f!=null)$('#wbar').style.width=Math.max(0,f*100)+'%'}
-function wgMark(ok){if(!wtick)return;WG.log.push({...WG.cur,ok});WG.cur=wgDraw();wgShow()}
+function wgMark(ok){if(!wtick)return;WG.log.push({...WG.cur,ok});WG.cur=wgDraw();if(!WG.cur){wgStop();beep(330,.5);return wgTimeUp()}wgShow()}
 function wgTimeUp(){
-  if(WC.lastWord){
+  if(WC.lastWord&&WG.cur){
     app.innerHTML=`${scoreRow(WC.teams,WG.scores,WG.team)}<section class="panel center"><div class="lab">Time! Last word — any team may guess</div>
     <div class="card wcard"><div class="wword">${esc(WG.cur.w)}</div></div>
     <div class="row center">${WC.teams.map((t,i)=>`<button class="btn" data-lw="${i}" style="border-color:${COLORS[i]}">${esc(t)} guessed</button>`).join('')}<button class="btn" data-lw="-1">Nobody</button></div></section>`;
@@ -864,12 +901,12 @@ function wgNext(){
   WG.scores[WG.team]+=wgPts();if(WG.last&&WG.last.team>=0)WG.scores[WG.last.team]+=1;
   WG.team++;
   if(WG.team>=WC.teams.length){WG.team=0;const max=Math.max(...WG.scores);
-    if(max>=WC.target&&WG.scores.filter(s=>s===max).length===1)return wgFinish();WG.round++}
+    if(max>=WC.target&&WG.scores.filter(s=>s===max).length===1)return wgFinish();if(wgLeft()<WC.teams.length*WGMIN){WG.out=true;return wgFinish()}WG.round++}
   wgReady();
 }
 function wgFinish(){
   const order=WC.teams.map((t,i)=>({t,s:WG.scores[i]})).sort((a,b)=>b.s-a.s);
-  app.innerHTML=`<section class="panel center"><div class="lab">After ${WG.round} rounds</div><div class="win">${esc(order[0].t)} wins!</div>
+  app.innerHTML=`<section class="panel center"><div class="lab">${WG.out?'All the words are used · ':''}After ${WG.round} round${WG.round===1?'':'s'}</div><div class="win">${order[0].s===order[1].s?'It’s a draw!':esc(order[0].t)+' wins!'}</div>
   <div class="narrow">${order.map((o,k)=>`<div class="vote"><span>${k+1}. ${esc(o.t)}</span><strong class="n">${o.s}</strong></div>`).join('')}</div>
   <div class="row center"><button class="btn gold big" id="again">Play again</button><button class="btn big" id="wback">Change words</button></div></section>`;
   app.onclick=e=>{const id=e.target.closest('button')?.id;if(id==='again')wgNew();if(id==='wback')wgSetup()};
@@ -901,10 +938,10 @@ function raceSetup(){
   app.onclick=e=>{const b=e.target.closest('button');if(!b)return;readTeams(RC);
     if(vClick(b)||teamClick(b,RC)){gs.set('rc',RC);return rerender(raceSetup)}
     if(b.dataset.rs)RC.secs=+b.dataset.rs;gs.set('rc',RC);
-    if(b.id==='rgo'){RG={pos:RC.teams.map(()=>0),team:0,deck:shuffle(pool()),di:0,stage:'roll',die:null,from:0,msg:'',word:null,show:false,winner:null};return raceDraw()}
+    if(b.id==='rgo'){RG={pos:RC.teams.map(()=>0),team:0,deck:newDeck(),di:0,stage:'roll',die:null,from:0,msg:'',word:null,show:false,winner:null};return raceDraw()}
     rerender(raceSetup)};
 }
-function rWord(){if(RG.di>=RG.deck.length){RG.deck=shuffle(RG.deck);RG.di=0}return RG.deck[RG.di++]}
+function rWord(){return nextWord(RG,'di')}
 function raceBoard(){
   const cells=[];
   for(let n=1;n<=RLEN;n++){
@@ -941,7 +978,7 @@ function raceDraw(){
     if(b.id==='rtime'){timer('rtm',RC.secs,()=>beep(330,.5));return}
     if(b.id==='rok'){stopTimer();RG.msg=`${esc(RC.teams[RG.team])} stays on square ${RG.pos[RG.team]}.`;return raceNext()}
     if(b.id==='rno'){stopTimer();RG.pos[RG.team]=RG.from;RG.msg=`${esc(RC.teams[RG.team])} goes back to square ${RG.from}.`;return raceNext()}
-    if(b.id==='ragain'){RG={pos:RC.teams.map(()=>0),team:0,deck:shuffle(pool()),di:0,stage:'roll',die:null,from:0,msg:'',word:null,show:false,winner:null};return raceDraw()}
+    if(b.id==='ragain'){RG={pos:RC.teams.map(()=>0),team:0,deck:newDeck(),di:0,stage:'roll',die:null,from:0,msg:'',word:null,show:false,winner:null};return raceDraw()}
     if(b.id==='rback'||b.id==='rquit')return raceSetup();
   };
 }
@@ -1138,9 +1175,10 @@ function snowSetup(){
   <div class="row end">${needWords(5)}<button class="btn gold big" id="sgo" ${pool().length<5?'disabled':''}>Start</button></div>`;
   app.onclick=e=>{const b=e.target.closest('button');if(!b)return;readTeams(SNC);
     if(vClick(b)||teamClick(b,SNC)){gs.set('snc',SNC);return rerender(snowSetup)}
-    gs.set('snc',SNC);if(b.id==='sgo'){SN={deck:uniqPool().filter(x=>/[a-z]/i.test(x.w)),i:0,scores:SNC.teams.map(()=>0),team:0};snowWord();}};
+    gs.set('snc',SNC);if(b.id==='sgo'){SN={deck:newDeck(10,snOk),i:0,scores:SNC.teams.map(()=>0),team:0};snowWord();}};
 }
-function snowWord(){if(SN.i>=SN.deck.length){SN.deck=shuffle(SN.deck);SN.i=0}SN.cur=SN.deck[SN.i++];SN.got=new Set();SN.miss=new Set();SN.melt=0;SN.done=false;SN.full=false;SN.hint=false;snowDraw()}
+const snOk=x=>/[a-z]/i.test(x.w);
+function snowWord(){SN.cur=nextWord(SN,'i',snOk);SN.got=new Set();SN.miss=new Set();SN.melt=0;SN.done=false;SN.full=false;SN.hint=false;snowDraw()}
 function snowMan(m){
   const show=i=>i>=m?1:0; // parts disappear from the top: hat, scarf, nose, eyes, head, middle, base
   return `<svg viewBox="0 0 160 200" class="snowsvg" aria-label="Snowman, ${SNPARTS-m} of ${SNPARTS} parts left">
@@ -1454,10 +1492,10 @@ function xoSetup(){
   app.onclick=e=>{const b=e.target.closest('button');if(!b)return;readTeams(XC);
     if(vClick(b)){gs.set('xc',XC);return rerender(xoSetup)}
     if(b.dataset.xt)XC.task=b.dataset.xt;gs.set('xc',XC);
-    if(b.id==='xgo'){XG={wins:[0,0],deck:uniqPool(),di:0};return xoNew()}
+    if(b.id==='xgo'){XG={wins:[0,0],deck:newDeck(),di:0};return xoNew()}
     rerender(xoSetup)};
 }
-function xoNew(){const ts=Object.keys(XTASK);XG.cells=[...Array(9)].map((_,i)=>{if(XG.di>=XG.deck.length){XG.deck=shuffle(XG.deck);XG.di=0}return {x:XG.deck[XG.di++],o:null,task:XC.task==='mix'?ts[i%3]:XC.task}});XG.turn=XG.turn==null?0:XG.turn;XG.sel=null;XG.win=null;xoDraw()}
+function xoNew(){const ts=Object.keys(XTASK);XG.cells=[...Array(9)].map((_,i)=>{return {x:nextWord(XG,'di'),o:null,task:XC.task==='mix'?ts[i%3]:XC.task}});XG.turn=XG.turn==null?0:XG.turn;XG.sel=null;XG.win=null;xoDraw()}
 const XL=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
 function xoDraw(){
   const line=XL.find(l=>l.every(i=>XG.cells[i].o!==null&&XG.cells[i].o===XG.cells[l[0]].o));
@@ -1501,7 +1539,7 @@ function shipSetup(){
   <div class="row end">${needWords(10)}<button class="btn gold big" id="shgo" ${pool().length<10?'disabled':''}>Start</button></div>`;
   app.onclick=e=>{const b=e.target.closest('button');if(!b)return;readTeams(SHC);gs.set('shc',SHC);
     if(vClick(b))return rerender(shipSetup);
-    if(b.id==='shgo'){SH={ships:[fleet(),fleet()],shots:[new Set(),new Set()],turn:0,aim:null,stage:'aim',deck:uniqPool(),di:0,msg:'',win:null};shipDraw()}};
+    if(b.id==='shgo'){SH={ships:[fleet(),fleet()],shots:[new Set(),new Set()],turn:0,aim:null,stage:'aim',deck:newDeck(),di:0,msg:'',win:null};shipDraw()}};
 }
 const colL=i=>'ABCDEF'[i%SHN],rowN=i=>Math.floor(i/SHN)+1;
 function shipCellState(team,i){const enemy=1-team;const hit=SH.ships[enemy].some(s=>s.includes(i));return SH.shots[team].has(i)?(hit?'hit':'miss'):''}
@@ -1527,7 +1565,7 @@ function shipDraw(){
   app.innerHTML=`<div class="seas">${[0,1].map(team=>`<div class="panel ${team===t&&SH.win==null?'act-sea':''}"><div class="row sp"><strong>${dot(1-team)}${esc(SHC.teams[1-team])}’s sea</strong><span class="muted small">${esc(SHC.teams[team])} fires here · ${left(team)} ship${left(team)===1?'':'s'} left</span></div>${seaHTML(team,team===t&&SH.win==null)}</div>`).join('')}</div>
   <div class="panel">${side}<div><button class="lnk" id="shend">End and change words</button></div></div>`;
   app.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;
-    if(b.dataset.cell!=null){SH.aim=+b.dataset.cell;if(SH.di>=SH.deck.length){SH.deck=shuffle(SH.deck);SH.di=0}SH.word=SH.deck[SH.di++];SH.stage='task';return shipDraw()}
+    if(b.dataset.cell!=null){SH.aim=+b.dataset.cell;SH.word=nextWord(SH,'di');SH.stage='task';return shipDraw()}
     if(b.id==='sht')return timer('shtm',30,()=>beep(330,.5));
     if(b.id==='shok'){stopTimer();SH.shots[t].add(SH.aim);const ship=SH.ships[e].find(s=>s.includes(SH.aim));
       SH.msg=`${esc(SHC.teams[t])} fired at ${colL(SH.aim)}${rowN(SH.aim)}: ${ship?(sunk(t,ship)?'HIT — ship sunk!':'HIT!'):'miss.'}`;beep(ship?988:440,.2);SH.stage='aim';SH.aim=null;SH.turn=e;return shipDraw()}

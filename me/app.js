@@ -3274,36 +3274,43 @@
     view.innerHTML = head + '<div class="panel wide"><span class="spin"></span></div>';
     var d; try { d = await api('admin/logins'); } catch (e) { view.innerHTML = head + '<div class="panel wide">Could not load.</div>'; return; }
     var showFormer = false, all = d.rows.filter(function (r) { return !r.former; }), formerN = all.filter(function (r) { return r.former; }).length;
-    var rows = all.filter(function (r) { return showFormer ? r.former : !r.former; }), none = rows.filter(function (r) { return !r.uid; }), pending = rows.filter(function (r) { return r.pw; });
+    var rows = all.filter(function (r) { return showFormer ? r.former : !r.former; }), none = rows.filter(function (r) { return !r.uid && !r.match; }), pending = rows.filter(function (r) { return r.pw; });
     var site = location.origin + '/me/';
     function msg(r) {
       return 'IF Academy — ' + r.name + '\nYour student account / Ваш аккаунт ученика:\n' + site + '\nLogin / Логин: ' + r.login + '\nPassword / Пароль: ' + r.pw +
-        '\nThis password works once: after you sign in, choose your own. / Это временный пароль: после входа придумайте свой.';
+        '\nSave this message: the password is permanent. You can change it in My account. / Сохраните это сообщение: пароль постоянный. Изменить его можно в «Мой аккаунт».';
     }
     function wa(r) { var ph = String(r.phone || '').replace(/\D/g, ''); if (ph.length === 10) ph = '7' + ph; if (ph.length === 11 && ph[0] === '8') ph = '7' + ph.slice(1); return ph.length >= 11 ? 'https://wa.me/' + ph + '?text=' + encodeURIComponent(msg(r)) : null; }
     view.innerHTML = head +
-      '<div class="panel wide"><h2>Student logins</h2><p class="sub">Make an account for every student in IF Admin. The login is the student\'s phone number; the password works once, then the student chooses their own. Send each student their details by WhatsApp or Telegram, or print them.</p>' +
+      '<div class="panel wide"><h2>Student logins</h2><p class="sub">Make an account for every student in IF Admin. The login is the student\'s phone number. The password is permanent until the student changes it, and it goes to the student\'s chat with the bot. No bot: send it by WhatsApp or print it.</p>' +
             '<div class="row" style="gap:10px;flex-wrap:wrap"><button class="btn" id="mkall"' + (none.length ? '' : ' disabled') + '>Create accounts for ' + none.length + ' student' + (none.length === 1 ? '' : 's') + '</button>' +
       (pending.length ? '<button class="btn ghost" id="cpall">Copy all ' + pending.length + ' messages</button><button class="btn ghost" onclick="print()">Print</button>' : '') + '<span class="small" id="prog"></span></div>' +
-      '<div style="overflow-x:auto;margin-top:14px"><table class="t"><thead><tr><th>Student</th><th>Phone</th><th>Login</th><th>One-time password</th><th>Status</th><th></th></tr></thead><tbody>' +
+      '<div style="overflow-x:auto;margin-top:14px"><table class="t"><thead><tr><th>Student</th><th>Phone</th><th>Login</th><th>Password</th><th>Status</th><th></th></tr></thead><tbody>' +
       rows.map(function (r) {
-        var st = !r.uid ? '<span class="chip2 mute">No account</span>' : r.alumni && !r.pw ? '<span class="chip2 ok">🎓 Alumni</span>' : r.pw ? '<span class="chip2 warn">Waiting for first sign-in</span>' : r.own ? '<span class="chip2 ok">Own account</span>' : '<span class="chip2 ok">Active</span>';
+        var st = r.match ? '<span class="chip2 warn">' + (r.match.staff ? 'Staff account' : 'Has an account, not linked') + '</span><div class="small">' + esc(r.match.email) + '</div>' : r.botOnly ? '<span class="chip2 ok">Uses the bot</span><div class="small">no website login yet</div>' : !r.uid ? '<span class="chip2 mute">No account</span>' : r.alumni && !r.pw ? '<span class="chip2 ok">🎓 Alumni</span>' : r.pw ? '<span class="chip2 ok">Password given</span>' : r.own ? '<span class="chip2 ok">Own account</span>' : '<span class="chip2 ok">Active</span>';
         var w = r.pw && wa(r);
         return '<tr><td><b>' + esc(r.name) + '</b><div class="small">' + esc((r.classes || []).join(', ')) + '</div></td><td>' + esc(r.phone || '–') + '</td><td><code>' + esc(r.login || (r.email || '–')) + '</code></td><td>' + (r.pw ? '<code style="font-size:15px">' + esc(r.pw) + '</code>' : '–') + '</td><td>' + st + '</td><td style="white-space:nowrap">' +
-          (r.pw ? (w ? '<a class="linkbtn" target="_blank" rel="noopener" href="' + w + '">WhatsApp</a> · ' : '') + '<button class="linkbtn" data-cp="' + esc(r.sid) + '">Copy</button> · ' : '') +
-          (!r.uid ? '<button class="linkbtn" data-mk="' + esc(r.sid) + '">Create</button>' : '<button class="linkbtn" data-rs="' + esc(r.sid) + '">New password</button> · <button class="linkbtn" data-qrs="' + esc(r.sid) + '">QR</button>') + '</td></tr>';
+          (r.pw && r.bot ? '<button class="linkbtn" data-bs="' + esc(r.sid) + '">Send by bot</button> · ' : '') + (r.pw ? (w ? '<a class="linkbtn" target="_blank" rel="noopener" href="' + w + '">WhatsApp</a> · ' : '') + '<button class="linkbtn" data-cp="' + esc(r.sid) + '">Copy</button> · ' : '') +
+          (r.match ? (r.match.staff ? '' : '<button class="linkbtn" data-lk="' + esc(r.sid) + '">Link</button>') : !r.uid ? '<button class="linkbtn" data-mk="' + esc(r.sid) + '">Create</button>' : '<button class="linkbtn" data-rs="' + esc(r.sid) + '">New password</button> · <button class="linkbtn" data-qrs="' + esc(r.sid) + '">QR</button>') + '</td></tr>';
       }).join('') + '</tbody></table></div></div>';
     var byId = {}; rows.forEach(function (r) { byId[r.sid] = r; });
     async function run(path, ids) {
-      var p = $('#prog'), all = ids.slice(), errs = 0;
+      var p = $('#prog'), all = ids.slice(), errs = 0, sent = 0;
       for (var i = 0; i < all.length; i += 10) {
         p.innerHTML = '<span class="spin"></span> ' + Math.min(i + 10, all.length) + ' of ' + all.length + '…';
-        try { var r = await api(path, { method: 'POST', body: { sids: all.slice(i, i + 10) } }); errs += r.errors.length; } catch (e) { errs += 10; }
+        try { var r = await api(path, { method: 'POST', body: { sids: all.slice(i, i + 10) } }); errs += r.errors.length; sent += (r.sent || []).length; } catch (e) { errs += 10; }
       }
-      toast(errs ? 'Done, but ' + errs + ' could not be made. Try again.' : 'Done'); aLogins(head);
+      toast(errs ? 'Done, but ' + errs + ' could not be made. Try again.' : sent ? 'Done. Password sent to ' + sent + ' in the bot' : 'Done. Not in the bot yet: send it by WhatsApp or Copy'); aLogins(head);
     }
-    var mk = $('#mkall'); if (mk) mk.onclick = async function () { if (await ask('Create accounts for ' + none.length + ' students?')) run('admin/logins/create', none.map(function (r) { return r.sid; })); };
+    var mk = $('#mkall'); if (mk) mk.onclick = async function () { if (await ask('Create accounts for ' + none.length + ' students? Those who use the bot get their password there.')) run('admin/logins/create', none.map(function (r) { return r.sid; })); };
     view.querySelectorAll('[data-mk]').forEach(function (b) { b.onclick = function () { run('admin/logins/create', [b.dataset.mk]); }; });
+    view.querySelectorAll('[data-bs]').forEach(function (b) { b.onclick = async function () {
+      if (!(await ask('Send ' + byId[b.dataset.bs].name + ' the login and password in the bot?'))) return; b.disabled = true;
+      try { var r = await api('admin/logins/send', { method: 'POST', body: { sids: [b.dataset.bs] } }); toast(r.result === 'sent' ? 'Sent in the bot' : 'Could not send in the bot. Use Copy.'); } catch (e) { toast('Could not send. Try again.'); }
+      b.disabled = false; }; });
+    view.querySelectorAll('[data-lk]').forEach(function (b) { b.onclick = async function () {
+      var r = byId[b.dataset.lk]; if (!(await ask('Link ' + r.name + ' to the account ' + r.match.email + '?'))) return; b.disabled = true;
+      try { await api('admin/link', { method: 'POST', body: { uid: r.match.uid, studentId: r.sid } }); toast('Linked'); aLogins(head); } catch (e) { b.disabled = false; toast('Could not link'); } }; });
     // QR sign-in card (6 Dec 2026): the student scans it with the phone camera and stays signed in on that phone
     view.querySelectorAll('[data-qrs]').forEach(function (b) { b.onclick = async function () {
       var st = byId[b.dataset.qrs]; if (!(await ask('Make a QR sign-in code for ' + st.name + '? An older QR code for this student stops working.'))) return;
@@ -3318,7 +3325,7 @@
       ov.querySelector('[data-p]').onclick = function () { document.body.classList.add('printqr'); print(); setTimeout(function () { document.body.classList.remove('printqr'); }, 500); };
       ov.querySelector('[data-c]').onclick = function () { try { navigator.clipboard.writeText(r.link); toast('Link copied'); } catch (e) {} };
     }; });
-    view.querySelectorAll('[data-rs]').forEach(function (b) { b.onclick = async function () { if (await ask('Give ' + byId[b.dataset.rs].name + ' a new one-time password? Their current password stops working.')) run('admin/logins/reset', [b.dataset.rs]); }; });
+    view.querySelectorAll('[data-rs]').forEach(function (b) { b.onclick = async function () { if (await ask('Give ' + byId[b.dataset.rs].name + ' a new permanent password? Their current password stops working, and the new one goes to their chat with the bot.')) run('admin/logins/reset', [b.dataset.rs]); }; });
     view.querySelectorAll('[data-cp]').forEach(function (b) { b.onclick = function () { try { navigator.clipboard.writeText(msg(byId[b.dataset.cp])); toast('Message copied'); } catch (e) {} }; });
     var cp = $('#cpall'); if (cp) cp.onclick = function () { try { navigator.clipboard.writeText(pending.map(msg).join('\n\n———\n\n')); toast('All messages copied'); } catch (e) {} };
   }
