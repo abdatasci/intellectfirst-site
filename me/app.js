@@ -1172,7 +1172,7 @@
         (cont ? '<a class="btn sm" href="' + url(cont) + '">▶ Continue: ' + esc(cont.unit) + ' ' + esc(cont.title) + ' · slide ' + lp + '</a>' : '') +
         (next ? '<a class="btn ' + (cont ? 'ghost ' : '') + 'sm" href="' + url(next) + '">' + (cont ? '' : '▶ ') + 'Present next: ' + esc(next.unit) + ' ' + esc(next.title) + '</a>' : '') +
         '<a class="btn ghost sm" href="#/room/' + esc(cid) + '">🎥 Join online lesson</a>' + lib + '</div>' +
-        '<details class="clsdecks"><summary class="small" style="cursor:pointer;font-weight:700">All lessons in this book (' + list.length + ')</summary><div class="decks" style="margin-top:10px">' + list.map(function (d) { var t = taught[d.id]; return '<a class="deck' + (t ? ' done' : '') + '" href="' + url(d) + '"><b>' + (t ? '✓' : esc(d.unit)) + '</b><span>' + (t ? esc(d.unit) + ' · ' : '') + esc(d.title) + '</span><small>' + (t === 'earlier' ? 'Done earlier' : t ? 'Done ' + esc(t.slice(8) + '.' + t.slice(5, 7)) : d.slides + ' slides') + '</small></a>'; }).join('') + '</div></details>' +
+        '<details class="clsdecks"><summary class="small" style="cursor:pointer;font-weight:700">All lessons in this book (' + list.length + ')</summary><div class="decks" style="margin-top:10px">' + list.map(function (d) { var t = taught[d.id]; return '<a class="deck' + (t ? ' done' : '') + '" href="' + url(d) + '"><b>' + (t ? '✓' : esc(d.unit)) + '</b><span>' + (t ? esc(d.unit) + ' · ' : '') + esc(d.title) + '</span><small>' + (t === 'earlier' ? 'Done earlier' : t ? 'Done ' + esc(t.slice(8) + '.' + t.slice(5, 7)) : d.slides + (d.min ? ' slides · ' + d.min + ' min' : ' slides') + '') + '</small></a>'; }).join('') + '</div></details>' +
         '<p class="small" style="margin-top:8px">Presenting a lesson from here ticks it ✓ for this class and remembers the slide you stop at.</p></section>';
     } catch (e) { el.innerHTML = ''; }
   }
@@ -1394,7 +1394,7 @@
         (cur.booklet ? '<p style="margin:10px 0 4px">' + dl(cur.booklet, '📘 Student booklet: all worksheets, answer keys at the back (PDF)', cur.title + ' – student booklet.pdf') + '</p>' : '') +
         '<div class="mrows" style="margin-top:12px">' + cur.decks.map(function (d) {
           var nm = safe(d.unit + ' ' + d.title), base = '/lessons/' + d.id + '/';
-          return '<div class="mrow"><div><b>' + esc(d.unit) + ' ' + esc(d.title) + '</b><small>' + d.slides + ' slides' + (staff() ? ' · <a href="#/present/' + d.id + '">open in class</a>' : '') + '</small></div><div class="row" style="gap:6px;flex-wrap:wrap;justify-content:flex-end">' +
+          return '<div class="mrow"><div><b>' + esc(d.unit) + ' ' + esc(d.title) + '</b><small>' + d.slides + (d.min ? ' slides · ' + d.min + ' min' : ' slides') + '' + (staff() ? ' · <a href="#/present/' + d.id + '">open in class</a>' : '') + '</small></div><div class="row" style="gap:6px;flex-wrap:wrap;justify-content:flex-end">' +
             (cur.pptx ? dl(base + 'slides.pptx?v=' + d.v, '⬇ Slides (PowerPoint)', nm + ' – slides.pptx') : '') +
             dl(base + 'worksheet.pdf?v=' + d.v, '⬇ Worksheet', nm + ' – student worksheet.pdf') +
             (d.wk ? dl(base + 'key.pdf?v=' + d.v, '⬇ Answer key', nm + ' – answer key.pdf') : '') + '</div></div>';
@@ -1515,7 +1515,7 @@
         (p.book === 'b-ifge-b1' || (p.books && p.books.indexOf('b-ifge-b1') >= 0) ? '<a class="btn ghost sm" href="/lessons/ifge-b1-booklet.pdf?v=20261220b" target="_blank" rel="noopener" download>📘 B1 booklet (PDF)</a>' : '') +
         (p.book === 'b-ifge-c1' || (p.books && p.books.indexOf('b-ifge-c1') >= 0) ? '<a class="btn ghost sm" href="/lessons/ifge-c1-booklet.pdf?v=20261219d" target="_blank" rel="noopener" download>📘 C1 booklet (PDF)</a>' : '') +
         (staff() ? '<button class="btn ghost sm" data-copy="' + esc(location.origin + '/me/#/room/' + p.c.id) + '">🔗 Student link</button>' + bookPick(p.c, p.main) : '') + '</div>' +
-        (p.list.length ? '<div class="decks">' + p.list.map(function (d) { var t = p.taught[d.id]; return '<a class="deck' + (t ? ' done' : '') + '" href="#/present/' + d.id + '/' + esc(p.c.id) + '"><b>' + (t ? '✓' : esc(d.unit)) + '</b><span>' + (t ? esc(d.unit) + ' · ' : '') + esc(d.title) + '</span><small>' + (t === 'earlier' ? 'Done earlier' : t ? 'Done ' + esc(t.slice(8) + '.' + t.slice(5, 7)) : d.slides + ' slides') + '</small></a>'; }).join('') + '</div>' : '<div class="empty">Open any lesson from the library while teaching this class and its book is pinned here.</div>') +
+        (p.list.length ? '<div class="decks">' + p.list.map(function (d) { var t = p.taught[d.id]; return '<a class="deck' + (t ? ' done' : '') + '" href="#/present/' + d.id + '/' + esc(p.c.id) + '"><b>' + (t ? '✓' : esc(d.unit)) + '</b><span>' + (t ? esc(d.unit) + ' · ' : '') + esc(d.title) + '</span><small>' + (t === 'earlier' ? 'Done earlier' : t ? 'Done ' + esc(t.slice(8) + '.' + t.slice(5, 7)) : d.slides + (d.min ? ' slides · ' + d.min + ' min' : ' slides') + '') + '</small></a>'; }).join('') + '</div>' : '<div class="empty">Open any lesson from the library while teaching this class and its book is pinned here.</div>') +
         '</div></details>';
     }).join('') + '</div>' : '<div class="empty">' + (staff() ? 'No classes are linked to your account yet.' : 'Your class is not linked yet. Ask the school to check your phone number.') + '</div>';
     h += '</div>';
@@ -1534,7 +1534,7 @@
       '<label class="dd q"><span>Search</span><input id="libq" type="search" placeholder="Book, unit or title"></label></div>' +
       '<div id="libd"></div></div>';
     var cover = function (b) { var g = groupOf(b); return '<div class="cover3d g' + g + '"><i></i><b>' + esc(bname(b)) + '</b><small>' + esc(GROUPS[g][0]) + '</small></div>'; };
-    var deckHTML = function (d, sub) { return '<a class="deck" href="#/present/' + d.id + '"><b>' + esc(d.unit) + '</b><span>' + esc(d.title) + '</span><small>' + esc(sub || d.slides + ' slides') + '</small></a>'; };
+    var deckHTML = function (d, sub) { return '<a class="deck" href="#/present/' + d.id + '"><b>' + esc(d.unit) + '</b><span>' + esc(d.title) + '</span><small>' + esc(sub || d.slides + (d.min ? ' slides · ' + d.min + ' min' : ' slides') + '') + '</small></a>'; };
     var drawLib = function () {
       var gS = $('#libg'), kS = $('#libk'), out = $('#libd'), q = $('#libq'); if (!gS) return;
       if (!book) { out.innerHTML = '<div class="empty" style="margin-top:14px">Your course book appears here once your course or class is set. Ask your teacher.</div>'; return; }
@@ -1887,7 +1887,7 @@
     var SG = await signMedia(AUD);
     // ins: page-question slides from the private store put in after a slide (director 12 Dec 2026). {"16": 6} = six slides q/1…q/6 after
     // slide 16 of the deck as built; d.slides counts them. Everything else (sp, steps.json, audio, .bin) keeps the deck's own numbers.
-    var VM = null, QST = {};
+    var VM = null, QST = {}, XST = {};
     // bnk: [at, n] = n Grammar/Vocabulary Bank pages (lessons/<id>/bk/1…n.webp) after slide "at" of the deck as built (and after
     // its page questions), director 12 Dec 2026; d.slides counts them too
     // hide: slides of the deck as built that are not shown (IF AI listening removed from English File, director 20 Dec 2026);
@@ -1905,12 +1905,20 @@
       var par = null; VM.forEach(function (e, i) { if (typeof e === 'number') par = String(i + 1); else if (e.charAt(0) === 'q' && par && A2[par] && !A2[String(i + 1)]) A2[String(i + 1)] = A2[par].map(function (a) { var c = Object.assign({}, a); delete c.r; return c; }); });
       AUD = A2;
     }
+    // mix: the running order of a longer young learners lesson (director, 23 Dec 2026): a number = a slide of the deck as built,
+    // "x3" = IF's own new slide lessons/<id>/x/3.webp (tools/slides/build-longer.py). d.slides counts the running order.
+    if (d.mix) {
+      VM = d.mix.slice();
+      try { var xr = await fetch('/lessons/' + id + '/x/steps.json?v=' + d.xv); if (xr.ok) XST = await xr.json(); } catch (e) {}
+      var A3 = {}; Object.keys(AUD).forEach(function (k) { if (k === '*') { A3[k] = AUD[k]; return; } var at3 = VM.indexOf(+k); if (at3 >= 0) A3[String(at3 + 1)] = AUD[k]; }); AUD = A3;
+    }
     var fr = document.createElement('canvas'), fx; fr.width = d.w; fr.height = d.h; fx = fr.getContext('2d');   // the current frame, no watermark
     var old = document.createElement('canvas'), ox; old.width = d.w; old.height = d.h; ox = old.getContext('2d');
     function img(name, raw) {
       if (raw) { if (cache['o' + name]) return cache['o' + name]; } else if (cache[name]) return cache[name];
       var vn = name, vq = null;
       if (VM && !raw) { var mm = /^(\d+)(-\d+)?$/.exec(name), e0 = mm && VM[+mm[1] - 1]; if (typeof e0 === 'string') vq = e0 + (mm[2] || ''); else if (e0) name = e0 + (mm[2] || ''); }
+      if (vq && vq.charAt(0) === 'x') { cache[vn] = (async function () { var rx = await fetch('/lessons/' + id + '/x/' + vq.slice(1) + '.webp?v=' + d.xv); if (!rx.ok) throw new Error('slide ' + vn); return createImageBitmap(await rx.blob()); })(); cache[vn].catch(function () { delete cache[vn]; }); return cache[vn]; }
       if (vq) { cache[vn] = (async function () { var bk = vq.charAt(0) === 'k', rq = await fetch('/api/school/media/lessons/' + id + (bk ? '/bk/' : '/' + QF + '/') + vq.slice(1) + '.webp?v=' + (bk ? (d.bkv || d.v) : QV)); if (!rq.ok) throw new Error('slide ' + vn); return createImageBitmap(await rq.blob()); })(); cache[vn].catch(function () { delete cache[vn]; }); return cache[vn]; }
       if (VM && !raw) { cache[vn] = img(name, true); cache[vn].catch(function () { delete cache[vn]; }); return cache[vn]; }
       var ck = raw ? 'o' + name : name;
@@ -1930,7 +1938,7 @@
       Object.keys(cache).forEach(function (k) { if (!(Math.abs(parseInt(k.replace('o', ''), 10) - i) <= 6)) delete cache[k]; });
       return img(String(i));
     }
-    function stepsOf(i) { if (VM) { var e1 = VM[i - 1]; return (typeof e1 === 'string' ? (e1.charAt(0) === 'q' ? QST[e1.slice(1)] : null) : steps[e1]) || []; } return steps[i] || []; }
+    function stepsOf(i) { if (VM) { var e1 = VM[i - 1]; return (typeof e1 === 'string' ? (e1.charAt(0) === 'x' ? XST[e1.slice(1)] : e1.charAt(0) === 'q' ? QST[e1.slice(1)] : null) : steps[e1]) || []; } return steps[i] || []; }
     function mark() { /* no name watermark: the slides already carry the IF logo */ }
     // fade the new frame in over the old one
     function present(ms) {

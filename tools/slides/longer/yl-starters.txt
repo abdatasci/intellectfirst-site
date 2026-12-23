@@ -1,0 +1,72 @@
+@1
+T The pencil that can walk|Mia has a yellow pencil.|She puts it in her bag.|But where is it now? It isn’t in the bag!|The pencil is walking on the table.|“Hello, Mia!” it says. “Let’s draw!”
+Q T:The pencil is yellow.|F:Mia puts it in a box.|T:The pencil is on the table.|F:The pencil is sleeping.|T:The pencil can talk.
+S ✏️ Mia has a yellow pencil.|🎒 She puts it in her bag.|😮 The pencil is walking!|🎨 Mia and the pencil draw.
+B Name five school things.|What’s in your bag?|What colour is your pencil?|How many chairs can you see?|Spell “book”.|Your pencil can talk. What does it say?
+P My super school bag|Draw a big school bag.|Draw five things in it and colour them.|Show your bag to a friend.|This is my bag. I’ve got a … and a … .
+@2
+T The sad circle|Red Circle is sad. “I haven’t got a friend.”|Blue Square says, “Come here!”|Green Triangle and Yellow Star come too.|They stand together. Look! They are a house!|“I’m the sun!” says Red Circle, and he’s happy.
+Q T:The circle is red.|F:The square is green.|T:The star is yellow.|F:They make a car.|T:Red Circle is happy now.
+S 🔴 Red Circle is sad.|🟦 Blue Square says, “Come here!”|🏠 The shapes make a house.|☀️ Red Circle is the sun!
+B Name six colours.|What’s red in this room?|Draw a triangle in the air!|What shape is a pizza?|Find a square in five seconds!|What can you make with two circles?
+P Shape picture|Draw circles, squares, triangles and stars.|Make an animal or a robot with them.|Count the shapes with a friend.|It’s a … . It’s got … circles and … squares.
+@3
+T Grandma can dance|It’s a family party.|Mum is singing. Dad is eating cake.|“Where’s Grandma?” asks Tim.|Look! Grandma is dancing on the table!|“Come and dance with me!” she says.
+Q T:It’s a party.|F:Dad is singing.|T:Dad is eating cake.|F:Grandma is sleeping.|T:Grandma is on the table.
+S 🎉 It’s a family party.|🎤 Mum is singing.|💃 Grandma is dancing on the table!|🕺 Now all the family dance.
+B Name five family words.|Who’s in your family?|How old is your brother, sister or cousin?|What’s your grandma’s name?|Who’s funny in your family?|What does your family like doing?
+P My family house|Draw a house with big windows.|Draw one person in each window.|Tell a friend who they are.|This is my mum. This is my … .
+@4
+T Who has got my hat?|Duck has a red hat.|Snake wants it. Now Snake has the hat!|Horse wants it. Now Horse has the hat!|The hat is very small on Horse’s head.|“Here you are, Duck,” says Horse. “It’s yours.”
+Q T:The hat is red.|F:It’s Cat’s hat.|T:Snake takes the hat.|F:The hat is big on Horse.|T:Duck gets the hat.
+S 🦆 Duck has a red hat.|🐍 Snake takes the hat.|🐴 The hat is small on Horse.|🎩 Duck has the hat again!
+B Name six animals.|How many legs has a spider got?|Make an animal noise. We guess!|What animal has no legs?|What pet do you like?|Horse or fish: which is a good friend? Why?
+P Animal mix|Draw the head of one animal.|Draw the body of a different animal.|Give it a funny name!|It’s a cat and a … . It’s a … !
+@5
+T The monster’s glasses|Mo the monster has got five eyes.|He can’t see the board at school.|“You need glasses,” says the teacher.|In the shop, all the glasses are for two eyes!|So Mo wears three pairs of glasses. Now he can see!
+Q T:Mo has got five eyes.|F:Mo has got two noses.|T:He can’t see the board.|F:He goes to the toy shop for a robot.|T:Now he can see.
+S 👾 Mo has got five eyes.|🏫 He can’t see the board.|👓 He goes to the glasses shop.|😎 Now Mo can see!
+B Name six parts of the body.|Touch your ears and your nose!|What do you do with your hands?|How many legs have you and your friend got?|Say “hello” with no mouth!|You’ve got four arms! What do you do?
+P Monster at school|Draw a monster with a lot of eyes, arms and legs.|Give it clothes and a bag.|Say hello to your friend’s monster.|My monster has got … eyes and … arms.
+@6
+T The dancing socks|Jack has got new green socks.|He puts them on. His feet start to dance!|He dances in the kitchen. He dances in the bus!|“Stop!” says Jack, but the socks can’t stop.|He takes them off, and now the dog is wearing them!
+Q T:The socks are green.|F:The socks are old.|T:Jack dances in the bus.|F:Jack’s hat can dance.|T:The dog is wearing the socks.
+S 🧦 Jack has got new green socks.|🕺 His feet dance!|🚌 He dances in the bus.|🐶 Now the dog is dancing!
+B Name six clothes.|What are you wearing?|What colour are your shoes?|What do you wear when it’s cold?|Put on a jacket very fast. Act it!|What does a funny clown wear?
+P Dress the teddy|Draw a big teddy bear.|Draw funny clothes for it.|Have a teddy fashion show!|My teddy is wearing a … and … .
+@7
+T The hungry mouse|There’s a cake on the table.|A little mouse is very hungry.|He eats one egg, one apple and one carrot.|Then he eats all the cake!|Now the mouse is as big as a cat, and the cat runs!
+Q T:The cake is on the table.|F:The mouse is big at first.|T:He eats a carrot.|F:He doesn’t eat the cake.|T:The cat runs.
+S 🎂 There’s a cake on the table.|🐭 A mouse is hungry.|🥕 He eats and eats!|🙀 Now the cat is afraid!
+B Name six foods.|What food is yellow?|Do you like carrots?|What’s for breakfast?|Eat an ice cream. Act it!|Make a crazy cake. What’s in it?
+P My lunch box|Draw a big lunch box.|Put five foods in it.|Ask a friend: “Do you like …?”|I like … and … . I don’t like … .
+@8
+T Teddy goes up|Teddy sees ten balloons. “I want to fly!”|He holds the balloons. Up, up, up he goes!|He says hello to a bird and a plane.|Pop! Pop! Pop! Teddy comes down.|He sits on a kite and goes home. What a day!
+Q T:Teddy sees balloons.|F:There are two balloons.|T:Teddy says hello to a bird.|F:Teddy goes home by bus.|T:Teddy can fly today.
+S 🎈 Teddy holds ten balloons.|🐦 He says hello to a bird.|💥 Pop! Pop! Pop!|🪁 Teddy goes home on a kite.
+B Name six toys.|What’s your favourite toy?|Have you got a ball?|Be a robot! Walk and talk.|How many toys are in your room?|Your toy can talk. What does it say?
+P A new toy|Mix two toys: a car and a robot, a doll and a train …|Draw your new toy.|Tell friends what it can do.|This is my … . It can … !
+@9
+T The cat’s house|Pickle the cat has got a big box.|It has a door and a window.|Pickle puts a clock on the wall. It’s a house!|The family wants the box, but Pickle says, “Miaow! No!”|Now Dad sleeps on the sofa, and Pickle has the best house.
+Q T:Pickle is a cat.|F:The house is a bag.|T:There’s a clock on the wall.|F:Pickle gives the box to Dad.|T:Dad is on the sofa.
+S 📦 Pickle has got a big box.|🚪 It has a door and a window.|🕰️ There’s a clock on the wall.|😺 It’s the best house!
+B Name six things in a home.|Where’s your bed?|What’s in the bathroom?|Point to the door and the window!|What’s on your sofa?|Where can a cat sleep? Say three places!
+P A house for a cat|Draw a house for Pickle.|Put in a bed, a door and a toy.|Tell a friend where things are.|The bed is next to the … . The … is on the … .
+@10
+T Can we get there?|Rabbit wants to see Grandma.|He goes by bike. Oh no! There’s water.|He goes by boat. Oh no! There’s a mountain.|He goes by helicopter. Up and over!|“Hello, Grandma!” – “Hello! Why don’t you phone me?”
+Q T:Rabbit wants to see Grandma.|F:He goes by bus.|T:He goes by boat.|T:He goes by helicopter.|F:Grandma isn’t at home.
+S 🐰 Rabbit wants to see Grandma.|🚲 He goes by bike.|⛵ He goes by boat.|🚁 He flies in a helicopter!
+B Name six ways to travel.|What can fly?|What goes on water?|How do you go to school?|Make a noise: bus, bike, plane. We guess!|You’ve got a helicopter. Where do you go?
+P Race day|Draw a road from start to end.|Draw three things that go: a boat, a bike, a plane …|Race with a friend and a dice!|I go by … . Go, go, go!
+@11
+T The frog and the flower|Frog sits under a big red flower.|The sun is hot. The flower is good for him.|Then there’s a big cloud. Rain!|“The flower is my umbrella!” says Frog.|Snail, Ladybird and Bee come too. Now it’s a party!
+Q T:The flower is red.|F:The sun is cold.|T:There’s rain.|F:Frog has got a real umbrella.|T:Bee comes to the party.
+S 🐸 Frog sits under a flower.|☀️ The sun is hot.|🌧️ Now there’s rain!|🐝 His friends come too.
+B What’s outside? Say six things.|What colour is the sun?|What can you find on the beach?|Jump like a frog five times!|What’s the weather like today?|Sea or park? Why?
+P My window|Draw a big window.|Draw what you can see outside.|Ask a friend: “What can you see?”|I can see a … and two … .
+@12
+T The talent show|The animals have a talent show.|Fish can swim. Bird can sing. Horse can run.|“I can’t sing, and I can’t run,” says Elephant.|He stands on one leg and paints a picture with his nose!|“Wow!” say the animals. Elephant is the winner!
+Q T:Fish can swim.|F:Bird can paint.|T:Elephant can’t sing.|T:Elephant stands on one leg.|F:Horse is the winner.
+S 🎤 The animals have a show.|🐴 Horse can run fast.|🐘 Elephant can paint with his nose!|🏆 Elephant is the winner!
+B Say three things you can do.|What can’t you do?|Can a fish dance?|Sing a song for ten seconds!|What can your friend do? Ask!|Do something funny. We do it too!
+P Our talent show|Choose something you can do.|Practise it with a friend.|Show it to the class. Clap, clap, clap!|Hello! I’m … . I can … . Look!
