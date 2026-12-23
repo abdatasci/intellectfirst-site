@@ -166,7 +166,7 @@
       txt(s, W / 2, 74, 'Feathers: ' + f + ' / ' + total + '  ·  choose your level', 20, '#fff', { stroke: '#13294b', strokeThickness: 6 });
       var gear = button(s, W - 46, 40, 60, 60, '', { fill: 0x13294b, shadow: 0x0a1630, r: 30 }, function () { s.teacherMenu(); });
       gear.add(txt(s, 0, 0, '⚙️', 28, '#fff'));
-      button(s, W / 2, 328, 380, 44, '🏘️  New: explore Sunny Harbour', { fill: 0xff7a2f, shadow: 0xcf5512, color: '#fff', size: 21 }, function () { if (window.IFSay) IFSay.stop(); location.href = 'town/'; });
+      button(s, W / 2, 334, 380, 40, '🏘️  New: explore Sunny Harbour', { fill: 0xff7a2f, shadow: 0xcf5512, color: '#fff', size: 21 }, function () { if (window.IFSay) IFSay.stop(); location.href = 'town/'; });
       // opened for one level (?level=KET): go straight to that level's first land, once
       var QL = new URLSearchParams(location.search).get('level');
       if (QL && !window.__kqLv) { window.__kqLv = 1; var qi = LANDS.findIndex(function (l) { return l.level.toLowerCase() === QL.toLowerCase(); }); if (qi >= 0) { s.time.delayedCall(250, function () { s.landMenu(qi); }); return; } }
