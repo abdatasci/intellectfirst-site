@@ -539,6 +539,7 @@ function alibiBase(){
   const a=DATA.alibi;const crime=a.crimes[AL.crime];
   const diff=Object.values(AL.marks).filter(v=>v==='d').length;
   app.innerHTML=`<div><h2>Alibi</h2><p class="lead">Two students are suspects. They say they were together all evening. They prepare their story outside, then the class questions them one at a time. If their answers are different, they are guilty!</p></div>
+  <a class="panel" href="one-evening/" style="gap:2px;text-decoration:none;color:#fff;background:#8a3d12"><b style="font-size:1.2rem">New: One Evening</b><span style="font-size:1rem">Two suspects see and remember their evening. Detectives ask both the same questions, compare the answers and look for the lie.</span></a>
   <section class="panel"><div class="lab">The crime</div><p class="big-text">${esc(crime)}</p><div><button class="btn" id="newcrime">Another crime</button></div></section>
   <section class="panel"><div class="lab">Step 1 · Suspects prepare (5 min outside)</div><p>The class writes questions at the same time.</p><div class="row"><span class="timer" id="tm">5:00</span><button class="btn" id="t5">Start 5 min</button></div></section>
   <section class="panel"><div class="lab">Step 2 · Interview suspect 1, then suspect 2. Mark each answer.</div>
