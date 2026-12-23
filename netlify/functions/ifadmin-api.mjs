@@ -454,6 +454,43 @@ export default async (req) => {
       const { moveLesson } = await import('../lib/teachbot.mjs');
       try { return json({ ok: true, ...(await moveLesson(b.key, b.date, b.start, { by: 'Director (via Claude)', tell: !!b.tell })) }); } catch (e) { return json({ error: e.message }, 404); }
     }
+    // a school break: every lesson from..to is cancelled by the school (no make-up, not counted in packages, not paid);
+    // {from, to, note, keepTeachers:[ids] (their individual lessons go on), dry}. No message per lesson: the school
+    // tells classes and teachers once (classmsg / staffmsg).
+    if (path === 'breakcancel' && method === 'POST') {
+      const b = await req.json().catch(() => ({}));
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(b.from || '') || !/^\d{4}-\d{2}-\d{2}$/.test(b.to || '') || b.to < b.from) return fail(400, 'from/to');
+      const { doc, loadChanges, saveChanges, isIndividualClass } = await import('../lib/bot-core.mjs'), { lessonsOn } = await import('../lib/lessons.mjs');
+      const classes = await doc('classes'), CH = await loadChanges(), keep = new Set(Array.isArray(b.keepTeachers) ? b.keepTeachers : []);
+      const note = String(b.note || 'School holiday — no lesson (not counted, no make-up)').slice(0, 200), at = new Date().toISOString();
+      const cancelled = [], kept = [], logs = {};
+      for (let t = Date.parse(b.from + 'T00:00:00Z'); t <= Date.parse(b.to + 'T00:00:00Z'); t += 864e5) {
+        const date = new Date(t).toISOString().slice(0, 10);
+        for (const l of lessonsOn(classes, date, CH)) {
+          if (l.cancelled || l.movedTo) continue;
+          const cls = classes.find(c => c.id === l.classId) || {}, tid = (CH.cover && CH.cover[l.key] && CH.cover[l.key].teacherId) || l.teacherId || cls.teacherId;
+          if (keep.has(cls.teacherId) && isIndividualClass(cls)) { kept.push(`${date} ${l.start} ${cls.label}`); continue; }
+          if (l.kind === 'extra') { kept.push(`${date} ${l.start} ${cls.label} (extra lesson: cancel it by hand)`); continue; }
+          const ck = l.kind === 'moved' ? l.from : l.key;   // a moved lesson is cancelled at its original slot
+          cancelled.push({ key: ck, date, start: l.start, label: cls.label || l.label, teacherId: tid });
+          if (!b.dry) {
+            if (l.kind === 'moved') delete CH.moves[ck];
+            CH.cancel[ck] = { note, by: 'Director (via Claude)', at, reason: 'school', noMakeup: true, holiday: true };
+            const lk = date.slice(0, 7); (logs[lk] ||= []).push({ l: { ...l, key: ck, start: l.kind === 'moved' ? l.from.split('|')[2] : l.start }, cls, date: l.kind === 'moved' ? l.from.split('|')[1] : date });
+          }
+        }
+      }
+      if (!b.dry && cancelled.length) {
+        await saveChanges(CH);
+        const st = getStore({ name: 'school', consistency: 'strong' });
+        for (const [lk, arr] of Object.entries(logs)) {
+          const L = (await st.get('lessonlog/' + lk, { type: 'json' })) || {};
+          for (const { l, cls, date } of arr) { const e = L[l.key] || (L[l.key] = { classId: cls.id, label: cls.label, date, start: l.start, teacherId: cls.teacherId }); e.cancelled = true; e.cancelReason = 'school'; e.note = note; e.correctedAt = at; e.correctedBy = 'Director (via Claude): school break'; }
+          await st.setJSON('lessonlog/' + lk, L);
+        }
+      }
+      return json({ ok: true, dry: !!b.dry, cancelled, kept });
+    }
     if (path === 'lessoncancel' && method === 'POST') {
       const b = await req.json().catch(() => ({})), m = String(b.key || '').match(/^([^|]+)\|(\d{4}-\d{2}-\d{2})\|(\d{2}:\d{2})$/), why = String(b.reason || '');
       if (!m || (!b.undo && !['slate', 'son', 'teacher'].includes(why))) return fail(400, 'bad');
