@@ -1088,6 +1088,7 @@ function spyPlaces(){return PLACES.filter(p=>SC.lv==='all'||p[0]===SC.lv)}
 function spySetup(){
   stopTimer();if(SG&&SG.stage!=='done')return spyGame();
   app.innerHTML=`<div><h2>Spyfall</h2><p class="lead">Everyone gets the same secret place and a role, except the spy. Players ask each other questions about the place. The town wants to find the spy; the spy wants to guess the place without being caught.</p></div>
+  <a class="panel" href="secret-guest/" style="gap:2px;text-decoration:none;color:#fff;background:#1f6a5e"><b style="font-size:1.2rem">New: The Secret Guest</b><span style="font-size:1rem">Everybody secretly sees the same 3D place and a job there, except one guest. Ask, answer in your role, and find the guest.</span></a>
   <section class="panel"><div class="lab">Players</div>
    <div class="row"><button class="btn" id="sn-">−</button><span class="timer" style="font-size:2rem">${SC.n}</span><button class="btn" id="sn+">+</button><span class="muted">players (3–12)</span></div>
    <label class="f">Student names (optional, one per line)<textarea id="snames" placeholder="Aida&#10;Bekzat&#10;Dana…">${esc(SC.names)}</textarea></label></section>
