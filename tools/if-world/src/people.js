@@ -70,7 +70,7 @@ export class Crowd {
     const c = new T.Color(), pick = a => a[(rand() * a.length) | 0];
     for (let i = 0; i < n; i++) {
       const path = paths[i % paths.length]; this.p.push({ path, t: rand(), dir: rand() > 0.5 ? 1 : -1, v: 1 + rand() * 0.5, ph: rand() * 6, off: (rand() - 0.5) * 2.2, s: 0.92 + rand() * 0.13, stand: rand() < 0.22 });
-      const top = pick(cols.top), l = pick(cols.leg); this.m.torso.setColorAt(i, c.set(top)); this.m.la.setColorAt(i, c); this.m.ra.setColorAt(i, c); this.m.ll.setColorAt(i, c.set(l)); this.m.rl.setColorAt(i, c); this.m.head.setColorAt(i, c.set(pick(cols.skin))); this.m.hair.setColorAt(i, c.set(pick(cols.hair)));
+      const top = pick(cols.top), l = pick(cols.leg); this.m.torso.setColorAt(i, c.set(top)); this.m.la.setColorAt(i, c); this.m.ra.setColorAt(i, c); this.m.ll.setColorAt(i, c.set(l)); this.m.rl.setColorAt(i, c); const sk = pick(cols.skin); this.m.head.setColorAt(i, c.set(sk)); this.m.hair.setColorAt(i, c.set(pick(cols.skin.indexOf(sk) === 2 || cols.skin.indexOf(sk) === 3 ? cols.hair.slice(0, 2) : cols.hair)));
     }
     this.r = new T.Matrix4(); this.a = new T.Matrix4(); this.count = n;
   }
