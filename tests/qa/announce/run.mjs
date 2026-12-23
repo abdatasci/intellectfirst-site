@@ -101,4 +101,58 @@ K.calls.length = 0;
 const r2 = await M.announce(T);
 ok(K.calls.filter(([m]) => m === 'sendMessage').length === 0 && r2.alreadySent === 5, 'sending the same text again sends nothing (receipts kept)');
 
+// 8. group chats only: no private messages at all
+const T2 = 'Game Night: please bring a board game!';
+const dry2 = await M.announce(T2, { dry: true, groupsOnly: true });
+ok(dry2.students === 0 && dry2.toSend === 3, 'groups only (dry): 0 private chats, 3 group chats');
+K.calls.length = 0;
+const r3 = await M.announce(T2, { groupsOnly: true });
+const s3 = K.calls.filter(([m]) => m === 'sendMessage');
+ok(s3.length === 3 && s3.every(([, b]) => b.chat_id < 0 && b.text === T2) && r3.studentsSent === 0, 'groups only: sent to the 3 groups, no student chat, exact text');
+K.calls.length = 0; await M.announce(T2, { groupsOnly: true });
+ok(K.calls.filter(([m]) => m === 'sendMessage').length === 0, 'groups only: a repeat sends nothing');
+
+// 9. /announce_groups in the director's chat: preview says no private chats; Send goes to groups only
+K.calls.length = 0;
+const D = { role: 'admin', name: 'Director' }, T3 = 'Exact Saturday text 🎲';
+await M.announceText(900, D, { text: '/announce_groups' }); await M.announceText(900, D, { text: T3 });
+const pv = K.calls.filter(([m, b]) => m === 'sendMessage' && b.chat_id === 900).map(([, b]) => b.text).join('\n');
+ok(/Students privately: none/.test(pv) && /Send to 3 chats/.test(JSON.stringify(K.calls)), 'preview: "Students privately: none", 3 chats');
+K.calls.length = 0;
+await M.announceCallback({ id: 'q', data: 'an:go', message: { chat: { id: 900 }, message_id: 9 } }, D);
+const s4 = K.calls.filter(([m, b]) => m === 'sendMessage' && b.text === T3).map(([, b]) => b.chat_id);
+ok(s4.length === 3 && s4.every(id => id < 0), 'Send: only the 3 group chats got it');
+const MG = { manager: true, name: 'Manager' }; K.noDm.delete(901);
+K.calls.length = 0;
+await M.announceText(901, MG, { text: '/announce' });
+ok(!K.mem.get('bot/ann/pending/901') && /Only the director/.test(lastTo(901).text), 'manager: /announce (private chats) refused');
+await M.announceText(901, MG, { text: 'Manager text' });
+ok(!K.mem.get('bot/ann/pending/901'), 'manager: no private-chat draft is started');
+await M.announceText(901, MG, { text: '/announce_groups Manager group text' });
+ok(JSON.parse(K.mem.get('bot/ann/pending/901')).groupsOnly === true, 'manager: /announce_groups opens a group-only preview');
+K.calls.length = 0;
+await M.announceCallback({ id: 'q', data: 'an:go', message: { chat: { id: 901 }, message_id: 3 } }, MG);
+const s5 = K.calls.filter(([m, b]) => m === 'sendMessage' && b.text === 'Manager group text').map(([, b]) => b.chat_id);
+ok(s5.length === 3 && s5.every(id => id < 0), 'manager: Send reaches the 3 groups only');
+K.mem.set('bot/ann/pending/901', JSON.stringify({ exp: Date.now() + 60000, text: 'forged full send' }));
+K.calls.length = 0;
+await M.announceCallback({ id: 'q', data: 'an:go', message: { chat: { id: 901 }, message_id: 4 } }, MG);
+ok(!K.calls.some(([m, b]) => m === 'sendMessage' && b.text === 'forged full send'), 'manager: cannot confirm a send that includes private chats');
+const stTry = await M.announceText(100, { studentId: 's0' }, { text: '/announce_groups hi' });
+ok(stTry === false, 'a student cannot announce');
+
+// 10. forum groups: /linkclass in a topic → replies in that topic; announcements go to that topic
+K.calls.length = 0; K.noDm.delete(901);
+await M.onGroupMessage({ chat: { id: -6, type: 'supergroup', title: 'B1 Teen A forum', is_forum: true }, from: { id: 1 }, text: 'x' });
+await M.onGroupMessage({ chat: { id: -6, type: 'supergroup', title: 'B1 Teen A forum', is_forum: true }, from: { id: 900 }, text: '/linkclass', is_topic_message: true, message_thread_id: 77 });
+const inGroup = K.calls.filter(([m, b]) => m === 'sendMessage' && b.chat_id === -6);
+ok(inGroup.length === 1 && inGroup[0][1].message_thread_id === 77, 'reply goes to the topic where /linkclass was sent');
+const dm6 = lastTo(900), row6 = dm6.reply_markup.inline_keyboard.find(r => r[0].text === 'C1 Teen')[0].callback_data, [, tk6, ix6] = row6.split(':');
+await press(900, row6); await press(900, `glc:${tk6}:${ix6}`);
+const conf = K.calls.filter(([m, b]) => m === 'sendMessage' && b.chat_id === -6).at(-1)[1];
+ok(JSON.parse(K.mem.get('bot/groups'))['-6'].topic === 77 && conf.message_thread_id === 77, 'link saved with its topic; confirmation in the topic');
+K.calls.length = 0; await M.announce('Topic test', { groupsOnly: true });
+const tsend = K.calls.find(([m, b]) => m === 'sendMessage' && b.chat_id === -6);
+ok(tsend && tsend[1].message_thread_id === 77 && K.calls.filter(([m, b]) => m === 'sendMessage' && b.chat_id !== -6).every(([, b]) => !b.message_thread_id), 'announcement goes to that topic; other groups unchanged');
+
 console.log(fail ? `\n${fail} FAILED` : '\nAll passed'); process.exit(fail ? 1 : 0);
