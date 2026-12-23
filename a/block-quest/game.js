@@ -339,14 +339,15 @@
     Q.forEach(function (q, qi) {
       var hops = 3 + (qi % 2);
       for (var h = 0; h < hops; h++) {
-        z -= 4.6; x = Math.max(-4, Math.min(4, x + (Math.random() * 4 - 2))); y = Math.max(0, Math.min(5, y + (Math.random() < 0.5 ? 0.6 : -0.3)));
+        var after = qi > 0 && h === 0;   // the platform after a question: wide and close, so it is an easy jump from the left and the right answer too
+        z -= after ? 3.4 : 4.6; x = Math.max(-4, Math.min(4, x + (Math.random() * 4 - 2))); y = Math.max(0, Math.min(5, y + (Math.random() < 0.5 ? 0.6 : -0.3)));
         var mvng = qi > 1 && h === 1 && Math.random() < 0.6;
-        add(x, y, z - 1.5, 3, 3, PALETTE[(qi + h) % PALETTE.length], mvng ? 'move' : 'plain'); z -= 1.5;
+        add(after ? 0 : x, y, z - 1.5, after ? 10 : 3, 3, PALETTE[(qi + h) % PALETTE.length], mvng ? 'move' : 'plain'); z -= 1.5;
       }
       z -= 4.5; var cp = add(0, y, z - 2, 9, 4, 0x2f9e57, 'check'); cp.gate = qi; z -= 4;
       var flag = new THREE.Mesh(new THREE.BoxGeometry(0.15, 2.4, 0.15), mat(0xffffff)); flag.position.set(-4, y + 1.2, cp.z); scene.add(flag);
       var cloth = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.55, 0.05), mat(0xc9a24e)); cloth.position.set(-3.5, y + 2.1, cp.z); scene.add(cloth);
-      z -= 5.5; var row = z;
+      z -= 3.8; var row = z;   // near enough to jump onto an answer from the checkpoint
       var sign = textPlane((qi + 1) + '. ' + q.q, 12, 2.4, { size: 46 }); sign.position.set(0, y + 5.4, row - 1.6); scene.add(sign); signs.push(sign);
       // each answer has its own colour and letter (A red, B blue, C green), the same as the panel at the bottom of the screen
       var answers = q.opts.map(function (o, k) { var A = add((k - (q.opts.length - 1) / 2) * 4.6, y, row - 1.5, 3.6, 3, ANS_COL[k % 3], 'answer'); A.correct = k === q.a; A.gate = qi;
@@ -354,7 +355,7 @@
       gates.push({ q: q, cp: cp, answers: answers, missed: false, passed: false });
       z = row - 3; x = 0;
     });
-    z -= 5; var fin = add(0, y, z - 3, 10, 6, 0xffcf3f, 'finish');
+    z -= 3.4; var fin = add(0, y, z - 3, 10, 6, 0xffcf3f, 'finish');
     var trophy = new THREE.Group(), cup = new THREE.Mesh(new THREE.CylinderGeometry(0.8, 0.4, 1.2, 8), mat(0xffcf3f, { emissive: 0x6b4a00 })); cup.position.y = 1.6; trophy.add(cup);
     var stand = new THREE.Mesh(new THREE.BoxGeometry(1, 0.6, 1), mat(0x0b1f3a)); stand.position.y = 0.6; trophy.add(stand); trophy.position.set(0, y, fin.z); scene.add(trophy);
     var player = makePlayer(); scene.add(player);
