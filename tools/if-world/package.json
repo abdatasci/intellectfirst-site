@@ -1,0 +1,18 @@
+{
+  "name": "if-world",
+  "private": true,
+  "type": "module",
+  "description": "IF World games: source and tests. The built game goes to /a/if-world/ (static files).",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test test/*.test.mjs",
+    "test:browser": "node test/browser/run.mjs"
+  },
+  "dependencies": {
+    "cannon-es": "0.20.0",
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}
