@@ -413,7 +413,7 @@ export async function sendTodo(chatId, p, only) {
   const { openTasks } = await import('./tasks.mjs');
   let t = await openTasks(); if (only) t = t.filter(x => x.kind === only);
   let ahead = '';   // 💳 Payments due: also who pays in the coming week (director and manager)
-  if (only === 'payment') { try { const { paymentsAhead, aheadText } = await import('./paysoon.mjs'); ahead = '\n\n' + aheadText(await paymentsAhead(7)); } catch (e) { console.error('payments ahead', e.message); } }
+  if (only === 'payment') { try { const { paymentsAhead, aheadText } = await import('./paysoon.mjs'); ahead = '\n\n' + aheadText(await paymentsAhead(7, { overdue: true })); } catch (e) { console.error('payments ahead', e.message); } }
   const payKb = only === 'payment' ? { inline_keyboard: [[{ text: '✏️ Record a payment', callback_data: 'py' }]] } : null;   // lib/paybot.mjs
   if (!t.length) return tgSend(chatId, (only === 'payment' ? '💳 No overdue payments and no receipts waiting. 👍' : '📋 Nothing waiting — all done. 👍') + ahead, { reply_markup: payKb || kbFor(p) });
   const ICON = { attendance: '📋 Registers', reschedule: '🔁 Make-up lessons & covers', payment: '💳 Payments', accounts: '👤 Accounts & feedback' }, by = {};

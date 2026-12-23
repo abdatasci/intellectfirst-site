@@ -41,7 +41,7 @@ export async function ensureMonthRows(month, { dry = false } = {}) {
       const g = s.g; if (!g || /^ind/.test(g) || !groupFee[g]) continue;
       base = { due: groupFee[g] }; note = 'Fee from the group — check';
     } else if (+base.due % 5000 && !note) note = 'Fee copied from a part month — check';   // e.g. 48 500 for a late start
-    const perm = /permanent/i.test(base.note || '') ? +base.disc || 0 : 0;
+    const perm = /permanent|loyalty/i.test(base.note || '') ? +base.disc || 0 : 0;
     let dd = dueIn[sid] || '';
     if (!dd && base.dd && bm) { const [y, mo, d] = base.dd.split('-').map(Number), gap = (+month.slice(0, 4) - y) * 12 + (+month.slice(5, 7) - mo); if (gap >= 1 && gap <= 2) { const x = new Date(Date.UTC(y, mo - 1 + gap, Math.min(d, 28))); dd = x.toISOString().slice(0, 10); } }
     if (/^barter$/i.test(base.m || '')) {   // lessons paid by barter (e.g. deducted from a staff salary): settled the same way each month
