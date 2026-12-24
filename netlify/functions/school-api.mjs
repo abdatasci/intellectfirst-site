@@ -737,7 +737,8 @@ export default async (req) => {
 
   // the investor dashboard (/investor/): the director and the investor (role "investor", a QR account made by the director)
   if (path === 'investor' && method === 'GET') {
-    const r = profile && profile.role; if (r !== 'admin' && r !== 'investor') return fail(403, 'role');
+    // the manager (an admin account that is not the director) never sees school finance or profit (director, 23 Dec 2026)
+    const r = profile && profile.role; if (r !== 'investor' && !(r === 'admin' && profile.teacherId === 't-abdoulie')) return fail(403, 'role');
     const { investorData } = await import('../lib/investor.mjs');
     return Response.json(await investorData({ director: r === 'admin' && profile.teacherId === 't-abdoulie' }), { headers: { 'Cache-Control': 'private, no-store' } });
   }
@@ -1692,6 +1693,16 @@ export default async (req) => {
   /* ---- admin ---- */
   if (path.startsWith('admin/')) {
     if (profile.role !== 'admin') return fail(403, 'admin');
+    // the manager (and the director) add one ordinary office expense: add-only, the reply has no figures (24 Dec 2026)
+    if (path === 'admin/expense-submit') {
+      if (method !== 'POST') return fail(405, 'method');
+      const b0 = await req.json().catch(() => null);
+      const { submit } = await import('../lib/expsubmit.mjs');
+      const r = await submit(uid, profile.name, b0);
+      return r.ok ? json({ ok: true, ref: r.ref }) : fail(r.error === 'limit' ? 429 : 400, r.error);
+    }
+    // the school's income/expense ledger and the bulk import that writes it: the director only, never the manager (23 Dec 2026)
+    if ((/^admin\/finance(\/|$)/.test(path) || path === 'admin/import-all') && profile.teacherId !== DIRECTOR_ID) return fail(403, 'director');
     const b = method === 'GET' ? {} : await req.json().catch(() => ({}));
     if (path === 'admin/all' && method === 'GET') {
       const [students, classes, teachers, books] = await Promise.all([doc('students'), doc('classes'), doc('teachers'), doc('books')]);

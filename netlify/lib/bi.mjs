@@ -17,7 +17,7 @@ const nextDay = d => new Date(Date.parse(d + 'T00:00:00Z') + 864e5).toISOString(
 const nn = v => (v == null || Number.isNaN(+v) ? null : +v);
 
 /** Table rows for the mirror, from the investor figures and the raw daily records. Pure: no reading, no writing. */
-export function buildRows(inv, { log = {}, att = {}, placements = [] } = {}) {
+export function buildRows(inv, { log = {}, att = {}, placements = [], skipClass = () => false } = {}) {
   const monthly = (inv.months || []).map(m => ({ month: d1(m.month), students: nn(m.students), joined: nn(m.joined), left_school: nn(m.left),
     retention_pct: nn(m.retention), income: nn(m.income), expected: nn(m.expected), unpaid: nn(m.unpaid), expenses: nn(m.expenses),
     one_off_expenses: nn(m.oneOff), net: nn(m.net), net_underlying: nn(m.netUnderlying), margin_pct: nn(m.margin),
@@ -35,7 +35,7 @@ export function buildRows(inv, { log = {}, att = {}, placements = [] } = {}) {
   const today = inv.today, ok = d => typeof d === 'string' && d >= FIRST_DAY && d <= today;
   for (let d = FIRST_DAY; d <= today; d = nextDay(d)) row(d);
   for (const e of Object.values(log)) {
-    if (!e || !ok(e.date)) continue;
+    if (!e || !ok(e.date) || skipClass(e.classId)) continue;   // the director's private lessons are not IF Academy activity
     const r = row(e.date); r.lessons_logged++;
     if (e.cancelled) r.lessons_cancelled++;
     else if (e.checkIn) { r.lessons_checked_in++; if (e.lateMin > 2) r.lessons_late++; }
@@ -61,7 +61,10 @@ export async function biRows() {
   for (const m of months) Object.assign(log, (await S().get('lessonlog/' + m, { type: 'json' })) || {});
   const att = (await A().get('c/attendance', { type: 'json' })) || {};
   const placements = (await S().get('placements', { type: 'json' })) || [];
-  return { inv, rows: buildRows(inv, { log, att, placements }) };
+  const { doc, isPrivateClass } = await import('./bot-core.mjs');
+  const priv = new Set((await doc('classes').catch(() => [])).filter(isPrivateClass).map(c => c.id));
+  const skipClass = id => priv.has(id) || /^c-pv-/.test(id || '');
+  return { inv, rows: buildRows(inv, { log, att, placements, skipClass }) };
 }
 
 /** What the mirror can and cannot answer yet: shown on the BI page so missing data is never read as poor performance. */
