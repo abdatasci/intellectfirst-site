@@ -1,6 +1,6 @@
 /* "Watch how to play": the short tutorial film of a game, opened on the page itself.
    A new adventure adds itself to its start screen:  <script src="/a/_shared/film.js" data-film="town" defer></script>
-   Any other page puts a button where it wants one:  <button type="button" data-film="kart">Watch how to play</button>
+   Any other page puts a button where it wants one:  <button type="button" data-film="kart" data-game="IF Kart">How to play IF Kart</button>
    Nothing is downloaded until somebody presses the button. */
 (function () {
   var LEN = { air: 58, bay: 59, block: 44, case: 59, castle: 59, chess: 59, city: 54, evening: 55, guest: 57, isles: 59, kart: 43, kids: 47, mission: 58, money: 45, museum: 56, press: 54, rally: 59, road: 59, snow: 51, street: 59, summit: 56, town: 59, train: 56, tycoon: 47 };
@@ -13,14 +13,14 @@
   function open(key, from) {
     if (!window.HTMLDialogElement || !HTMLDialogElement.prototype.showModal) { window.open(AT + key + '.mp4', '_blank', 'noopener'); return; }
     close(); back = from; box = document.createElement('dialog'); box.id = 'if-film'; box.setAttribute('aria-labelledby', 'if-film-t');
-    box.innerHTML = '<header><h2 id="if-film-t">How to play</h2><button type="button">Close</button></header><video controls playsinline preload="metadata" poster="' + AT + key + '.jpg" src="' + AT + key + '.mp4"></video>';
+    box.innerHTML = '<header><h2 id="if-film-t">How to play' + (from.dataset.game ? ' ' + from.dataset.game : '') + '</h2><button type="button">Close</button></header><video controls playsinline preload="metadata" poster="' + AT + key + '.jpg" src="' + AT + key + '.mp4"></video>';
     box.querySelector('button').onclick = close; box.addEventListener('cancel', function (e) { e.preventDefault(); close(); });
     ['keydown', 'keyup'].forEach(function (t) { box.addEventListener(t, function (e) { e.stopPropagation(); }); });   // the game behind must not react to the player's keys
     box.addEventListener('click', function (e) { if (e.target === box) close(); });
     var v = box.querySelector('video'); v.onerror = function () { if (!v.getAttribute('src')) return; var p = document.createElement('p'); p.setAttribute('role', 'alert'); p.textContent = 'The video did not load. Check the internet and try again.'; v.replaceWith(p); box.querySelector('button').focus(); };
     document.body.appendChild(box); box.showModal(); var p = v.play(); if (p) p.catch(function () {});
   }
-  function dress(b) { var k = b.dataset.film; if (!LEN[k] || b.classList.contains('if-film')) return; b.classList.add('if-film'); b.innerHTML = '<i aria-hidden="true"></i><span>Watch how to play <small>' + LEN[k] + ' seconds</small></span>'; }
+  function dress(b) { var k = b.dataset.film; if (!LEN[k] || b.classList.contains('if-film')) return; b.classList.add('if-film'); b.innerHTML = '<i aria-hidden="true"></i><span>' + (b.dataset.game ? 'How to play ' + b.dataset.game : 'Watch how to play') + ' <small>' + LEN[k] + ' seconds</small></span>'; }
   document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('button[data-film]'); if (b) { e.preventDefault(); e.stopPropagation(); open(b.dataset.film, b); } }, true);
   function all() { document.querySelectorAll('button[data-film]').forEach(dress); }
   function start() {
