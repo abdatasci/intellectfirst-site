@@ -21,7 +21,7 @@ async function play(track, level, size, extra = '') {
     if (size === 'computer') await p.keyboard.press(String(good.indexOf(true) + 1)); else await p.tap('.pick >> nth=' + good.indexOf(true));
   }
   for (let i = 0; i < 60 && await p.evaluate(() => IFW.state) !== 'results'; i++) { await p.evaluate(() => IFW.step(10)); await p.waitForTimeout(100); }
-  assert.equal(await p.evaluate(() => IFW.state), 'results'); assert.deepEqual(errs, []); const r = await p.evaluate(() => ({ xp: IFW.S.xp, log: IFW.run.log.map(l => l.wrongs) })); assert.ok(r.log.reduce((a, b) => a + b) === (wrong ? 1 : 0), 'only the deliberate mistake was marked'); assert.deepEqual([...hosts].filter(x => !/^\/(a\/if-world\/|brand\/|favicon)/.test(x)), []);
+  assert.equal(await p.evaluate(() => IFW.state), 'results'); assert.deepEqual(errs, []); const r = await p.evaluate(() => ({ xp: IFW.S.xp, log: IFW.run.log.map(l => l.wrongs) })); assert.ok(r.log.reduce((a, b) => a + b) === (wrong ? 1 : 0), 'only the deliberate mistake was marked'); assert.deepEqual([...hosts].filter(x => !/^\/(a\/if-world\/|brand\/|a\/_shared\/film\.js|favicon)/.test(x)), []);
   ok(`${['kids', 'teens', 'adults'][track]} ${level} ${size}${extra ? ' map view' : ''}: finished, ${r.xp} XP, no page errors, nothing loaded from elsewhere`); await close();
 }
 async function controls() {

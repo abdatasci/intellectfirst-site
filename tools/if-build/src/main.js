@@ -24,7 +24,7 @@ function people() {
 }
 const place = (who, x, z, a) => { const p = V.folk[who]; Object.assign(p, { x, z, a, y: 5, home: [x, z, a], way: [] }); }, light = a => { V.beam.visible = true; V.beam.position.set(a[0] + .5, a[1] + .5, a[2] + .5); };
 function marks() { if (!G) return; const s = G.s; for (const j of G.jobs) V.mark(j.who, s.done[j.id] ? null : s.said[j.id] ? '?' : j.last && count() < FREE ? null : '!'); V.zone(G.jobs.filter(j => s.said[j.id] && !s.done[j.id]).map(j => ZONE[j.id])); }
-function track(id) { G.s.on = id; const e = $('#job'), j = id && J(id); if (!j) { e.style.display = 'none'; return; } e.style.display = ''; const said = G.s.said[id]; e.innerHTML = `<img src="${pics[j.who]}" alt=""><span><small>${Up(j.who)}</small><b>${esc(j.t)}</b>${said ? `<em>${esc(j.ask[1])}</em>` : '<em>Go and talk.</em>'}</span>`; e.setAttribute('aria-label', 'Jobs. Now: ' + j.t); }
+function track(id) { G.s.on = id; const e = $('#job'), j = id && J(id); if (!j) { e.style.display = 'none'; return; } e.style.display = ''; const said = G.s.said[id]; e.innerHTML = `<span style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Jobs. Now: </span><img src="${pics[j.who]}" alt=""><span><small>${Up(j.who)}</small><b>${esc(j.t)}</b>${said ? `<em>${esc(j.ask[1])}</em>` : '<em>Go and talk.</em>'}</span>`; }
 
 /* ---------- talking ---------- */
 function talk(id, text, opts = []) {
