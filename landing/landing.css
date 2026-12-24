@@ -156,6 +156,7 @@ html:has(>.ld){scroll-behavior:smooth;scroll-padding-top:92px;-webkit-text-size-
 .ld .from{display:inline-flex;align-items:baseline;gap:6px;white-space:nowrap;font-size:15px}
 .ld .from b{font:700 23px/1 var(--d);letter-spacing:-.035em;font-variant-numeric:tabular-nums}
 html[lang=kk] .ld .from>span[data-i18n=price_from]{order:2}
+html[lang=kk] .ld .bigp>span[data-i18n=price_from]{order:1}html[lang=kk] .ld .bigp>span:last-child{order:2}
 .ld .plist .unit{grid-column:2;justify-self:end;font-size:14px;color:var(--soft)}
 .ld .bigp{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
 .ld .bigp b{font:720 clamp(44px,4.5vw,70px)/.95 var(--d);letter-spacing:-.055em;font-variant-numeric:tabular-nums}
