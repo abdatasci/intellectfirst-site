@@ -814,7 +814,7 @@
       '<div><div class="eyebrow">' + roleLbl + (st ? ' · ' + esc((st.classes || []).join(', ')) : '') + '</div><h1>' + esc(p.name) + '</h1><p class="lead" style="font-size:15.5px">' + (/@students\.intellectfirst\.com$/.test(ME.user.email) ? 'Login: ' + esc(ME.user.email.split('@')[0]) : esc(ME.user.email)) + (p.phone ? ' · ' + esc(p.phone) : '') + '</p>' +
       '<div class="chips">' + (st ? statusChip(st.status) : '') + (st && st.appLevel && window.IFClass ? '<span class="chip2">App level: ' + esc(st.appLevel) + ' ' + esc(IFClass.levelName(st.appLevel)) + '</span>' : '') + (p.goals ? '<span class="chip2">Goal: ' + esc(p.goals) + '</span>' : '') + (p.since ? '<span class="chip2 mute">Member since ' + when(p.since) + '</span>' : '') + '<button class="btn ghost sm" id="editbtn" type="button">✏️ Edit profile</button></div></div></section>';
     if (r === 'student' || r === 'guest') h += joinBand(ME.classes);
-    if (r === 'admin') { h += '<div id="todo"></div>'; loadTasks().then(drawTasks); }
+    if (r === 'admin') { h += '<div id="todo"></div>'; loadTasks().then(function () { drawTasks(); sxBrief(); }); }
     if (p.smm && r !== 'admin') h += '<div class="panel wide" style="margin:14px 0"><div class="eyebrow">SMM</div><h2 style="margin:4px 0 6px">Today at IF Academy</h2><p class="small" style="margin:0 0 12px">Every lesson with its teacher and room — to plan filming and posts. Every morning at 08:00 the day\'s lessons also come to you on Telegram, and any change during the day.</p><div class="row" style="gap:8px;flex-wrap:wrap"><a class="btn sm" href="#/calendar">📆 Week calendar</a><a class="btn ghost sm" href="/live/">🎮 IF Live (class games to film)</a><a class="btn ghost sm" href="/#apps">IF App</a></div></div>';
     if ((r === 'teacher' || r === 'admin') && !(p.smm && r !== 'admin')) { h += '<div id="hrs"><p class="sub"><span class="spin"></span> Loading your hours…</p></div>'; loadHours().then(drawHours); }
     h += accessBand(p);
@@ -852,11 +852,12 @@
       '<label class="f">Repeat it</label><input class="inp" id="np2" type="password" autocomplete="new-password"><button class="btn" type="submit">Save new password</button></form></section></details>';
     // Student redesign (Dot + Claude, Dec 2026): students and guests get the grouped layout.
     // Staff dashboards (Dot + Claude, 23 Dec 2026): teachers get the teacher layout; managers and the director keep theirs.
+    // Staff home redesign (24 Dec 2026, for review): the director, the manager and teachers get the staff layout (layoutStaffHome).
     var learnerHome = r === 'student' || r === 'guest';
-    var teacherHome = r === 'teacher' && !p.smm;
-    view.innerHTML = learnerHome ? '<div class="hq-student-home">' + h + '</div>' : teacherHome ? '<div class="hq-teacher-home">' + h + '</div>' : h;
+    var staffHome = sxKind();
+    view.innerHTML = learnerHome ? '<div class="hq-student-home">' + h + '</div>' : staffHome ? '<div class="sx-home sx-' + staffHome + '">' + h + '</div>' : h;
     if (learnerHome) layoutLearnerHome();
-    if (teacherHome) layoutTeacherHome(tc.length);
+    if (staffHome) layoutStaffHome(staffHome);
     $('#ph').onclick = photoDialog; if ($('#editbtn')) $('#editbtn').onclick = function () { var d = $('#editp'); d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'start' }); }; wireDetails(); wirePw(); tgBand(); wirePro(); wireGoal(); wireMode();
     if (staff()) todayBox($('#todaybox'));
     if ($('#tuibox')) tuitionBox($('#tuibox'));
@@ -1032,81 +1033,339 @@
     var when = e.checkIn ? ' · ' + hm(e.checkIn) + (e.lateMin > 0 ? ' (' + e.lateMin + ' min after start)' : '') : '';
     return '<span class="chip2 ' + st[0] + '">' + st[1] + when + '</span>' + (e.takenAt ? ' <span class="chip2 ok">Register taken</span>' : '');
   }
-  /* Teacher workspace: uses existing link eligibility, cards and handlers. */
-  function layoutTeacherHome(classCount) {
-    var home = view.querySelector('.hq-teacher-home'), original = home && home.querySelector('.section.cols');
-    if (!original) return;
-    var sidebar = document.createElement('nav'); sidebar.className = 'hq-sidebar'; sidebar.setAttribute('aria-label','Teacher workspace');
-    var title = document.createElement('h2'); title.className = 'hq-sidebar-title'; title.textContent = 'Teacher workspace'; sidebar.append(title);
-    var nav = [
-      ['Workday',[['home','Overview','⌂'],['calendar','Calendar','▦'],['classes','My classes','▤']]],
-      ['Teach',[['classroom','Online classroom','▣'],['materials','Teaching materials','▱'],['live','IF Live','▷']]],
-      ['Review',[['activity','Student activity','↗'],['results','Test results','✓'],['tests','Test centres','▧'],['ielts','IELTS Centre','▥']]],
-      ['Support',[['teachers','Online teachers','○'],['assistant','Assistant','◇']]]
-    ];
-    function available(key){ var a=document.querySelector('#nav a[data-nav="'+key+'"]'); return a && !a.hidden ? a : null; }
-    function makeLink(key,label,glyph){
-      var source=available(key); if(!source)return null;
-      var a=document.createElement('a'); a.href=source.getAttribute('href'); a.textContent=label;
-      if(glyph){var mark=document.createElement('span');mark.className='hq-nav-icon';mark.setAttribute('aria-hidden','true');mark.textContent=glyph;a.prepend(mark);}
-      if(key==='home')a.setAttribute('aria-current','page');
-      return a;
-    }
-    nav.forEach(function(group){
-      var links=group[1].map(function(item){return makeLink(item[0],item[1],item[2]);}).filter(Boolean);
-      if(!links.length)return;
-      var label=document.createElement('p');label.className='hq-sidebar-label';label.textContent=group[0];sidebar.append(label);links.forEach(function(a){sidebar.append(a);});
-    });
-    var main=document.createElement('div');main.className='hq-main';
-    var all=Array.from(home.children); all.forEach(function(node){main.append(node);});home.append(sidebar,main);
-    var shortcuts=document.createElement('nav');shortcuts.className='hq-shortcuts';shortcuts.setAttribute('aria-label','Quick teacher actions');
-    [['calendar','Week calendar'],['materials','Teaching materials'],['activity','Student activity']].forEach(function(item){var a=makeLink(item[0],item[1],null);if(a)shortcuts.append(a);});
-    var profile = home.querySelector('.prof');
-    if (profile) profile.after(shortcuts); else main.prepend(shortcuts);
-    var kpis=document.createElement('section');kpis.className='hq-kpis';kpis.setAttribute('aria-label','Teaching overview');
-    function kpi(label,id,value,note){
-      var item=document.createElement('div');item.className='hq-kpi';
-      var l=document.createElement('span');l.textContent=label;
-      var v=document.createElement('strong');v.id=id;v.textContent=value;
-      var sub=document.createElement('small');sub.textContent=note;
-      item.append(l,v,sub);kpis.append(item);
-    }
-    kpi('Assigned classes','hq-classes-count',String(classCount),'Linked to your account');
-    kpi('Lessons today','hq-today-count','–','Scheduled lessons');
-    kpi('Registers taken','hq-register-count','–','Today');
-    kpi('Teaching hours','hq-hours-count','–','This month');
-    shortcuts.after(kpis);
-    var work=document.createElement('section');work.className='hq-work';
-    var workTitle=document.createElement('h2');workTitle.className='hq-section-title';workTitle.textContent='Today and my classes';
-    var grid=document.createElement('div');grid.className='hq-work-grid';
-    var right=document.createElement('div');right.className='hq-right';
-    var secondary=document.createElement('div');secondary.className='hq-secondary';
-    Array.from(original.children).forEach(function(card){
-      if(card.id==='todaybox'){grid.append(card);return;}
-      var h=card.querySelector('h3'), name=h && h.textContent.trim();
-      if(name==='My classes'||name==='Teaching materials'){if(name==='Teaching materials')card.dataset.hq='materials';right.append(card);}
-      else secondary.append(card);
-    });
-    // Preserve a predictable order, including loading and empty states.
-    grid.append(right);work.append(workTitle,grid);original.before(work);
-    var hrs=home.querySelector('#hrs');
-    var personal=document.createElement('section');personal.className='hq-personal';
-    var personalTitle=document.createElement('h2');personalTitle.className='hq-section-title';personalTitle.textContent='My work and account';
-    personal.append(personalTitle); if(hrs)personal.append(hrs); personal.append(secondary);
-    work.after(personal);original.remove();
+  /* ---------- Staff home: the director, the manager and teachers (redesign for review, 24 Dec 2026) ----------
+     Presentation only. vProfile builds the same cards, ids and handlers as before; this moves them into the new layout
+     and adds summaries from endpoints each role already uses: teach/today, teach/calendar, hours/me, admin/tasks,
+     admin/all (admin accounts) and bi (the director only). Nothing is written except through the existing buttons. */
+  var SX = { kind: '', today: null, school: null, bi: null, days: 30, index: null };
+  function sxKind() { var r = role(); if (r === 'admin') return hqManager() ? 'manager' : 'director'; return r === 'teacher' && !(ME.profile && ME.profile.smm) ? 'teacher' : ''; }
+  function sxToday() { return kzNow().toISOString().slice(0, 10); }
+  function sxNum(n) { return Math.round(+n || 0).toLocaleString('en-US').replace(/,/g, ' '); }
+  function sxPct(a, b) { return b > 0 ? Math.round(a / b * 100) : null; }
+  function sxKpi(o) {
+    var tag = o.href ? 'a' : 'div';
+    return '<' + tag + ' class="sx-kpi ' + (o.tone || '') + '"' + (o.href ? ' href="' + esc(o.href) + '"' : '') + '><span>' + esc(o.label) + '</span><strong' + (o.id ? ' id="' + o.id + '"' : '') + '>' + esc(o.value) + '</strong><small' + (o.id ? ' id="' + o.id + '-note"' : '') + '>' + esc(o.note || '') + '</small></' + tag + '>';
   }
-  function hqTeacherToday(el, lessons) {
-    if (!el || !el.closest('.hq-teacher-home') || el.id !== 'todaybox') return;
-    var count = document.getElementById('hq-today-count'), registers = document.getElementById('hq-register-count');
-    if (count) count.textContent = String(lessons.filter(function(l){return l.state !== 'cancelled' && !l.movedTo && !(l.entry && l.entry.cancelled);}).length);
-    if (registers) registers.textContent = String(lessons.filter(function(l){return l.entry && l.entry.takenAt && !l.entry.cancelled && l.state !== 'cancelled';}).length);
+  var SX_NAV = {
+    teacher: [
+      ['Workday', [['home', 'Today', '⌂'], ['calendar', 'Calendar', '▦'], ['classes', 'My classes', '▤']]],
+      ['Teach', [['classroom', 'Online classroom', '▣'], ['materials', 'Teaching materials', '▱'], ['live', 'IF Live', '▷']]],
+      ['Review', [['activity', 'Student activity', '↗'], ['results', 'Test results', '✓'], ['tests', 'Test centres', '▧'], ['ielts', 'IELTS Centre', '▥']]],
+      ['Support', [['teachers', 'Online teachers', '○'], ['assistant', 'Assistant', '◇']]]
+    ],
+    manager: [
+      ['Workday', [['home', 'Today', '⌂'], ['calendar', 'Calendar', '▦'], ['classes', 'Classes', '▤']]],
+      ['Office', [['#/admin/overview', 'Manager workspace', '▣'], ['#/admin/students', 'Student records', '▤'], ['#/admin/attendance', 'Attendance', '✓'], ['#/admin/payments', 'Payments', '₸'], ['#/admin/rem', 'Payment reminders', '◷'], ['#/admin/expense', 'Office expense', '+']]],
+      ['Teach', [['classroom', 'Online classroom', '▣'], ['materials', 'Teaching materials', '▱'], ['live', 'IF Live', '▷']]],
+      ['Review', [['activity', 'Student activity', '↗'], ['results', 'Test results', '✓'], ['tests', 'Test centres', '▧'], ['ielts', 'IELTS Centre', '▥']]],
+      ['Support', [['teachers', 'Online teachers', '○'], ['assistant', 'Assistant', '◇']]]
+    ],
+    director: [
+      ['Workday', [['home', 'Today', '⌂'], ['calendar', 'Calendar', '▦'], ['classes', 'Classes', '▤']]],
+      ['School', [['admin', 'School admin', '▣'], ['#/admin/students', 'Students', '▤'], ['#/admin/attendance', 'Attendance', '✓'], ['#/admin/payments', 'Payments', '₸']]],
+      ['Reports', [['bi', 'Business Intelligence', '▥'], ['investor', 'Performance', '↗']]],
+      ['Teach', [['classroom', 'Online classroom', '▣'], ['materials', 'Teaching materials', '▱'], ['live', 'IF Live', '▷']]],
+      ['Review', [['activity', 'Student activity', '↗'], ['results', 'Test results', '✓'], ['tests', 'Test centres', '▧'], ['ielts', 'IELTS Centre', '▥']]],
+      ['Support', [['teachers', 'Online teachers', '○'], ['assistant', 'Assistant', '◇']]]
+    ]
+  };
+  /** The sidebar: only links the header would show this account (role checks stay in header() and on the server). */
+  function sxSidebar(kind) {
+    var used = {}, h = '';
+    function src(key) { var a = document.querySelector('#nav a[data-nav="' + key + '"]'); return a && !a.hidden ? a : null; }
+    function link(key, label, glyph) {
+      var href;
+      if (key.charAt(0) === '#') { if (role() !== 'admin') return ''; href = key; }
+      else { var a = src(key); if (!a) return ''; href = a.getAttribute('href'); used[key] = 1; }
+      return '<a href="' + esc(href) + '"' + (key === 'home' ? ' aria-current="page"' : '') + '><span class="sx-ico" aria-hidden="true">' + esc(glyph) + '</span>' + esc(label) + '</a>';
+    }
+    SX_NAV[kind].forEach(function (g) {
+      var links = g[1].map(function (x) { return link(x[0], x[1], x[2]); }).join('');
+      if (links) h += '<p class="sx-side-label">' + esc(g[0]) + '</p>' + links;
+    });
+    // anything else the header offers this account stays reachable
+    var rest = Array.prototype.filter.call(document.querySelectorAll('#nav a[data-nav]'), function (a) { return !a.hidden && !used[a.dataset.nav]; });
+    if (rest.length) h += '<p class="sx-side-label">More</p>' + rest.map(function (a) { return '<a href="' + esc(a.getAttribute('href')) + '"><span class="sx-ico" aria-hidden="true">·</span>' + esc(a.textContent.trim()) + '</a>'; }).join('');
+    if (kind === 'director') h += '<button type="button" class="sx-side-ai" onclick="window.IFAdminAI&&IFAdminAI.open()"><span class="sx-ico" aria-hidden="true">✦</span>AI assistant</button>';
+    var title = { teacher: 'Teacher workspace', manager: 'Manager workspace', director: 'Director workspace' }[kind];
+    return '<aside class="sx-side" aria-label="' + title + '"><div class="sx-side-head"><span class="sx-mark" aria-hidden="true">IF</span><b>' + title + '</b>' +
+      '<button type="button" class="sx-menu-btn" aria-expanded="false" aria-controls="sx-side-nav">Menu</button></div><nav id="sx-side-nav" aria-label="' + title + ' pages">' + h + '</nav></aside>';
+  }
+  function sxTop(kind, p) {
+    var now = kzNow(), hr = now.getUTCHours(), first = String(p.name || '').trim().split(/\s+/)[0] || 'there';
+    var date = now.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
+    var acts = {
+      teacher: [['#/calendar', 'Week calendar', ''], ['#/classroom', 'Open classroom', 'ghost']],
+      manager: [['#/admin/expense', '+ Office expense', ''], ['#/admin/students', 'Student records', 'ghost']],
+      director: [['/bi/', 'Business Intelligence', ''], ['#/admin', 'School admin', 'ghost']]
+    }[kind];
+    return '<header class="sx-top"><div class="sx-hello"><p class="sx-date">' + esc(date) + ' · Kostanay</p><h1>' + (hr < 12 ? 'Good morning' : hr < 18 ? 'Good afternoon' : 'Good evening') + ', ' + esc(first) + '</h1></div>' +
+      '<div class="sx-search" role="search"><label class="sx-sr" for="sx-q">Search</label><input id="sx-q" type="search" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sx-q-list" placeholder="' + (kind === 'teacher' ? 'Search classes and pages' : 'Search students, classes, pages') + '"><ul id="sx-q-list" role="listbox" aria-label="Search results" hidden></ul></div>' +
+      '<div class="sx-actions">' + acts.map(function (a) { return '<a class="sx-btn ' + a[2] + '" href="' + a[0] + '">' + esc(a[1]) + '</a>'; }).join('') + '</div></header>';
+  }
+  /** Lays out the staff home. Called by vProfile after it has written its cards, before their handlers are wired. */
+  function layoutStaffHome(kind) {
+    var home = view.querySelector('.sx-home'), cols = home && home.querySelector('.section.cols'); if (!cols) return;
+    SX.kind = kind; SX.index = null; var p = ME.profile;
+    var take = function (sel) { var n = home.querySelector(sel); if (n) n.remove(); return n; };
+    var prof = take('.prof'), todo = take('#todo'), hrs = take('#hrs'), tg = take('#tgband'), editp = take('#editp'), pwbox = take('#pwbox');
+    var today = cols.querySelector('#todaybox'), cards = Array.prototype.slice.call(cols.children).filter(function (c) { return c !== today; });
+    var byTitle = function (t) { return cards.filter(function (c) { var h = c.querySelector('h3'); return h && h.textContent.trim() === t; })[0]; };
+    var classes = byTitle('My classes') || byTitle('All classes'), materials = byTitle('Teaching materials');
+    var rest = Array.prototype.slice.call(home.children).filter(function (n) { return n !== cols; });   // notices (access band and the like), kept in order
+    cols.remove(); rest.forEach(function (n) { n.remove(); });
+    var tc = ME.teaching || [];
+    home.innerHTML = '<a class="sx-skip" href="#sx-today">Skip to today</a>' + sxSidebar(kind) + '<div class="sx-main" id="sx-main">' + sxTop(kind, p) + '<div class="sx-notices"></div>' +
+      '<section class="sx-focus" id="sx-today" tabindex="-1" aria-label="Today">' + sxFocus(kind, tc) + '</section>' +
+      (kind === 'director' ? '<section class="sx-analytics" aria-labelledby="sx-an-h"><div class="sx-sec-head"><div><h2 id="sx-an-h">School at a glance</h2><p>From the Business Intelligence figures. <a href="/bi/">Open full reports</a></p></div>' +
+        '<div class="sx-range" role="group" aria-label="Date range">' + [7, 30, 90].map(function (n) { return '<button type="button" data-days="' + n + '" aria-pressed="' + (n === SX.days) + '">' + n + ' days</button>'; }).join('') + '</div></div><div class="sx-charts" id="sx-charts"><p class="sx-muted"><span class="spin"></span> Loading reports…</p></div></section>' : '') +
+      '<div class="sx-grid"><div class="sx-col-main"></div><div class="sx-col-side"></div></div>' +
+      '<section class="sx-sec sx-hours" aria-labelledby="sx-hrs-h"><div class="sx-sec-head"><h2 id="sx-hrs-h">' + (kind === 'teacher' ? 'My hours and pay' : 'My hours') + '</h2></div></section>' +
+      '<section class="sx-sec sx-more" aria-labelledby="sx-more-h" hidden><div class="sx-sec-head"><h2 id="sx-more-h">More for you</h2></div><div class="sx-cards"></div></section>' +
+      '<section class="sx-sec sx-account" id="sx-account" aria-labelledby="sx-acc-h"><div class="sx-sec-head"><h2 id="sx-acc-h">My account</h2></div></section></div>';
+    var main = home.querySelector('.sx-col-main'), side = home.querySelector('.sx-col-side'), notices = home.querySelector('.sx-notices');
+    rest.forEach(function (n) { notices.append(n); });
+    if (kind !== 'teacher') {
+      main.insertAdjacentHTML('beforeend', '<section class="sx-card sx-school" aria-labelledby="sx-sc-h"><div class="sx-card-head"><h2 id="sx-sc-h">Today at school</h2><a href="#/calendar">Calendar</a></div><div id="sx-school"><p class="sx-muted"><span class="spin"></span> Loading today\'s lessons…</p></div></section>');
+      main.insertAdjacentHTML('beforeend', '<section class="sx-card sx-follow" aria-labelledby="sx-fu-h"><h2 id="sx-fu-h">Follow-up</h2></section>');
+      if (todo) main.querySelector('.sx-follow').append(todo);
+    }
+    if (today) main.append(today);
+    if (kind === 'manager') side.insertAdjacentHTML('beforeend', '<section class="sx-card sx-quick" aria-labelledby="sx-q-h"><h2 id="sx-q-h">Quick actions</h2><div class="sx-quick-list">' +
+      [['#/admin/expense', '+', 'Add an office expense', 'Add-only: it goes to the director'], ['#/admin/students', '▤', 'Student records', 'Profiles, classes and parents'], ['#/admin/accounts', '○', 'Account requests', 'Approve new sign-ups'], ['#/admin/rem', '◷', 'Payment reminders', 'Who to remind today'], ['#/admin/attendance', '✓', 'Attendance', 'Registers by class']]
+        .map(function (q) { return '<a href="' + q[0] + '"><span aria-hidden="true">' + q[1] + '</span><b>' + q[2] + '</b><small>' + q[3] + '</small></a>'; }).join('') + '</div></section>');
+    if (kind === 'director') side.insertAdjacentHTML('beforeend', '<section class="sx-card sx-quick" aria-labelledby="sx-q-h"><h2 id="sx-q-h">Drill down</h2><div class="sx-quick-list">' +
+      [['/bi/', '▥', 'Business Intelligence', 'Income, expenses, groups, teachers'], ['#/admin/payments', '₸', 'Payments', 'Who paid and who has not'], ['#/admin/attendance', '✓', 'Attendance', 'Registers by class'], ['#/admin/hours', '◷', 'Team hours', 'Teaching and admin hours'], ['/investor/', '↗', 'Performance', 'The investor view']]
+        .map(function (q) { return '<a href="' + q[0] + '"><span aria-hidden="true">' + q[1] + '</span><b>' + q[2] + '</b><small>' + q[3] + '</small></a>'; }).join('') + '</div></section>');
+    if (classes) side.append(classes);
+    if (materials) { materials.dataset.sx = 'prep'; side.append(materials); }
+    var more = home.querySelector('.sx-more');
+    cards.forEach(function (c) { if (c !== classes && c !== materials) more.querySelector('.sx-cards').append(c); });
+    more.hidden = !more.querySelector('.sx-cards').children.length;
+    if (hrs) home.querySelector('.sx-hours').append(hrs);
+    var acc = home.querySelector('.sx-account');
+    if (prof) { var h1 = prof.querySelector('h1'); if (h1) { var h2 = document.createElement('h3'); h2.innerHTML = h1.innerHTML; h1.replaceWith(h2); } acc.append(prof); }
+    [tg, editp, pwbox].forEach(function (n) { if (n) acc.append(n); });
+    sxWire(home, kind);
+    if (kind !== 'teacher') sxSchool();
+    if (kind === 'manager') sxManagerKpis();
+    if (kind === 'director') sxDirector();
+  }
+  function sxFocus(kind, tc) {
+    if (kind === 'teacher') return '<div class="sx-next sx-card" aria-live="polite"><p class="sx-muted"><span class="spin"></span> Loading your next lesson…</p></div><div class="sx-kpis" aria-label="Teaching overview">' +
+      sxKpi({ label: 'Lessons today', id: 'hq-today-count', value: '–', note: 'On your timetable' }) +
+      sxKpi({ label: 'Registers taken', id: 'hq-register-count', value: '–', note: 'Today', tone: 'ok' }) +
+      sxKpi({ label: 'Teaching hours', id: 'hq-hours-count', value: '–', note: 'This month', href: '#sx-hrs-h' }) +
+      sxKpi({ label: 'My classes', id: 'hq-classes-count', value: String(tc.length), note: 'Linked to your account', href: '#/classes' }) + '</div>';
+    if (kind === 'manager') return '<div class="sx-brief sx-card" aria-live="polite"><p class="sx-muted"><span class="spin"></span> Loading today…</p></div><div class="sx-kpis" aria-label="School overview">' +
+      sxKpi({ label: 'Lessons today', id: 'sx-k-lessons', value: '–', note: 'Across the school', href: '#/calendar' }) +
+      sxKpi({ label: 'Active students', id: 'sx-k-active', value: '–', note: 'Student records', href: '#/admin/students' }) +
+      sxKpi({ label: 'Account requests', id: 'sx-k-req', value: '–', note: 'Awaiting review', href: '#/admin/accounts' }) +
+      sxKpi({ label: 'Overdue tuition', id: 'sx-k-overdue', value: '–', note: 'Active students, this month', href: '#/admin/payments', tone: 'warn' }) + '</div>';
+    return '<div class="sx-brief sx-card" aria-live="polite"><p class="sx-muted"><span class="spin"></span> Loading today…</p></div><div class="sx-kpis" aria-label="School overview">' +
+      sxKpi({ label: 'Active students', id: 'sx-k-active', value: '–', note: 'Today', href: '#/admin/students' }) +
+      sxKpi({ label: 'Tuition collected', id: 'sx-k-paid', value: '–', note: 'This month', href: '#/admin/payments' }) +
+      sxKpi({ label: 'Attendance', id: 'sx-k-att', value: '–', note: 'Last 30 days', href: '#/admin/attendance', tone: 'ok' }) +
+      sxKpi({ label: 'On-time check-ins', id: 'sx-k-ontime', value: '–', note: 'Last 30 days', href: '#/admin/hours' }) + '</div>';
+  }
+  function sxSet(id, v, note) { var e = document.getElementById(id); if (e) e.textContent = v; var n = document.getElementById(id + '-note'); if (n && note != null) n.textContent = note; }
+  /* the next lesson and its one action; the buttons press the real ones in Today, so check-in and the register work as before */
+  function sxNext(L, d) {
+    var box = view.querySelector('.sx-next'); if (!box) return;
+    var live = function (l) { return l.state !== 'cancelled' && !l.movedTo && !(l.entry && l.entry.cancelled); };
+    var pick = L.filter(function (l) { return live(l) && (l.state === 'open' || l.state === 'overdue') && !(l.entry && l.entry.checkIn); })[0] ||
+      L.filter(function (l) { return live(l) && l.entry && l.entry.checkIn && !l.entry.takenAt; })[0] ||
+      L.filter(function (l) { return live(l) && l.state === 'upcoming'; })[0];
+    if (!pick) { box.innerHTML = '<p class="sx-eyebrow">Next lesson</p><h2 class="sx-next-title">' + (L.length ? 'All done for today' : 'No lessons today') + '</h2><p class="sx-muted">' + (L.length ? 'Every lesson today is checked in and has its register.' : 'Nothing on your timetable today.') + '</p><div class="sx-next-acts"><a class="sx-btn ghost" href="#/calendar">See the week</a><a class="sx-btn ghost" href="#/classroom">Prepare a lesson</a></div>'; return; }
+    var i = L.indexOf(pick), e = pick.entry || {}, act;
+    if (!e.checkIn && (pick.state === 'open' || pick.state === 'overdue')) act = '<button type="button" class="sx-btn" data-sx="checkin">✓ Check in: I\'m here</button>';
+    else if (e.checkIn) act = '<button type="button" class="sx-btn" data-sx="register">📋 Take the register</button>';
+    else act = '<span class="sx-wait">Check-in opens at <b>' + hm(new Date(Date.parse(pick.at) - (d.early || 5) * 60000).toISOString()) + '</b></span>';
+    box.innerHTML = '<p class="sx-eyebrow">Next lesson' + (pick.state === 'overdue' ? ' · <span class="sx-bad">started</span>' : '') + '</p>' +
+      '<div class="sx-next-row"><div class="sx-next-time"><b>' + esc(pick.start) + '</b><span>' + esc(pick.end || '') + '</span></div><div class="sx-next-what"><h2 class="sx-next-title"><a href="#/class/' + esc(pick.classId) + '">' + esc(pick.label) + '</a></h2>' +
+      '<p class="sx-muted">' + [pick.room, (pick.students || []).length + ' student' + ((pick.students || []).length === 1 ? '' : 's'), pick.coverFor ? 'Cover' : ''].filter(Boolean).map(esc).join(' · ') + '</p><p>' + lessonLine(pick) + '</p></div></div>' +
+      '<div class="sx-next-acts">' + act + '<a class="sx-btn ghost" href="#/classroom">Lesson slides</a><a class="sx-btn ghost" href="#/class/' + esc(pick.classId) + '">Class page</a></div>';
+    var b = box.querySelector('[data-sx]'); if (!b) return;
+    b.onclick = function () {
+      var t = b.dataset.sx === 'checkin' ? document.querySelector('#todaybox .checkin[data-k="' + CSS.escape(pick.key) + '"]') : document.querySelector('#todaybox .regbtn[data-i="' + i + '"]');
+      if (!t) return toast('Open the lesson in Today below.');
+      if (b.dataset.sx === 'register') { var reg = document.getElementById('reg' + i); if (reg && !reg.hidden) { reg.scrollIntoView({ block: 'start' }); return; } }
+      t.click();
+      if (b.dataset.sx === 'register') { var r = document.getElementById('reg' + i); if (r) { r.scrollIntoView({ block: 'start' }); var f = r.querySelector('button'); if (f) f.focus({ preventScroll: true }); } }
+    };
+  }
+  /** Called by todayBox with the signed-in account's own lessons today. */
+  function hqTeacherToday(el, lessons, d) {
+    if (!el || el.id !== 'todaybox' || !el.closest('.sx-home')) return;
+    if (!lessons) { var nx = view.querySelector('.sx-next'); if (nx) nx.innerHTML = '<p class="sx-eyebrow">Next lesson</p><p class="sx-muted">Today\'s lessons could not be loaded. <a href="#/calendar">Open the calendar</a></p>'; SX.today = []; if (SX.kind !== 'teacher') sxBrief(); return; }
+    var live = lessons.filter(function (l) { return l.state !== 'cancelled' && !l.movedTo && !(l.entry && l.entry.cancelled); });
+    sxSet('hq-today-count', String(live.length));
+    sxSet('hq-register-count', String(live.filter(function (l) { return l.entry && l.entry.takenAt; }).length), live.length ? 'of ' + live.length + ' today' : 'Today');
+    SX.today = lessons; sxNext(lessons, d || {});
+    if (SX.kind !== 'teacher') sxBrief();
+  }
+  /* admins: every lesson at the school today (the calendar's "All teachers" view) */
+  async function sxSchool() {
+    var el = document.getElementById('sx-school'); if (!el) return;
+    var d; try { d = await api('teach/calendar?from=' + sxToday() + '&days=1&teacher=all'); } catch (e) { el.innerHTML = '<p class="sx-muted">Today\'s lessons could not be loaded. <a href="#/calendar">Open the calendar</a></p>'; return; }
+    if (!document.getElementById('sx-school')) return;
+    var L = (d.lessons || []).filter(function (l) { return l.date === sxToday(); }).sort(function (a, b) { return String(a.start).localeCompare(String(b.start)); });
+    SX.school = L;
+    el.innerHTML = L.length ? '<ul class="sx-timeline">' + L.map(function (l) {
+      var st = LSTATE[l.movedTo ? 'cancelled' : l.state] || ['mute', l.state], bad = l.state === 'missed' || l.state === 'overdue', e = l.entry || {};
+      return '<li class="' + (bad ? 'bad' : l.state === 'cancelled' || l.movedTo ? 'off' : '') + '"><time>' + esc(l.start) + (l.end ? '<small>' + esc(l.end) + '</small>' : '') + '</time><div><a href="#/class/' + esc(l.classId) + '">' + esc(l.label) + '</a><span>' + [l.teacher, l.room].filter(Boolean).map(esc).join(' · ') + '</span></div>' +
+        '<span class="chip2 ' + st[0] + '">' + (l.movedTo ? 'Moved' : st[1]) + '</span>' + (e.takenAt ? '<span class="chip2 ok">Register</span>' : '') + '</li>';
+    }).join('') + '</ul>' : '<p class="sx-muted">No lessons at the school today.</p>';
+    var live = L.filter(function (l) { return l.state !== 'cancelled' && !l.movedTo; });
+    sxSet('sx-k-lessons', String(live.length), live.length ? live.filter(function (l) { return l.state === 'in' || l.state === 'in-late'; }).length + ' checked in so far' : 'Across the school');
+    sxBrief();
+  }
+  /* the manager's and the director's "today" card: what needs attention first */
+  function sxBrief() {
+    var box = view.querySelector('.sx-brief'); if (!box) return;
+    var L = SX.school, own = SX.today, items = [];
+    if (L) {
+      var live = L.filter(function (l) { return l.state !== 'cancelled' && !l.movedTo; });
+      var missed = live.filter(function (l) { return l.state === 'missed' || l.state === 'overdue'; });
+      var noReg = live.filter(function (l) { return (l.state === 'in' || l.state === 'in-late') && !(l.entry && l.entry.takenAt); });
+      var next = live.filter(function (l) { return l.state === 'upcoming' || l.state === 'open'; })[0];
+      if (missed.length) items.push(['bad', missed.length + ' lesson' + (missed.length === 1 ? '' : 's') + ' without a check-in', missed.map(function (l) { return l.start + ' ' + l.label + (l.teacher ? ' (' + l.teacher + ')' : ''); }).join(', '), '#/calendar']);
+      if (noReg.length) items.push(['warn', noReg.length + ' register' + (noReg.length === 1 ? '' : 's') + ' still open', noReg.map(function (l) { return l.start + ' ' + l.label; }).join(', '), '#/calendar']);
+      if (next) items.push(['', 'Next at school: ' + next.start + ' ' + next.label, [next.teacher, next.room].filter(Boolean).join(' · '), '#/class/' + next.classId]);
+    }
+    if (TASKS && TASKS.length) items.push(['', TASKS.length + ' follow-up task' + (TASKS.length === 1 ? '' : 's'), 'Payments, attendance and requests', '#sx-fu-h']);
+    var mine = own && own.filter(function (l) { return l.state !== 'cancelled' && !l.movedTo && !(l.entry && l.entry.takenAt) && l.state !== 'missed'; })[0];
+    if (mine) items.push(['', 'Your lesson: ' + mine.start + ' ' + mine.label, mine.state === 'open' || mine.state === 'overdue' ? 'Check in now' : mine.entry && mine.entry.checkIn ? 'Take the register' : 'Later today', '#todaybox']);
+    box.innerHTML = '<p class="sx-eyebrow">Needs attention</p><h2 class="sx-next-title">' + (L ? (items.some(function (x) { return x[0]; }) ? 'Start here' : 'All on track') : 'Today') + '</h2>' +
+      (items.length ? '<ul class="sx-brief-list">' + items.map(function (x) { return '<li class="' + x[0] + '"><a href="' + esc(x[3]) + '"><b>' + esc(x[1]) + '</b><span>' + esc(x[2]) + '</span></a></li>'; }).join('') + '</ul>' : '<p class="sx-muted">' + (L ? 'Nothing needs attention right now.' : 'Loading…') + '</p>');
+  }
+  async function sxManagerKpis() {
+    try { await loadAdmin(); } catch (e) { ['sx-k-active', 'sx-k-req', 'sx-k-overdue'].forEach(function (id) { sxSet(id, '–', 'Not available'); }); return; }
+    if (!view.querySelector('.sx-manager')) return;
+    var active = ADMIN.students.filter(hqManagerActive), req = (ADMIN.accounts || []).filter(function (a) { return !!a.request; });
+    var overdue = active.filter(function (s) { var st = payState(s); return st && st.state === 'overdue'; });
+    sxSet('sx-k-active', String(active.length), 'Of ' + ADMIN.students.length + ' student records');
+    sxSet('sx-k-req', String(req.length), req.length ? 'Awaiting review' : 'Nothing waiting');
+    sxSet('sx-k-overdue', String(overdue.length), 'Active students, this month');
+    SX.index = null;
+  }
+
+  /* ---- the director: figures from the existing Business Intelligence report (director-only endpoint) ---- */
+  async function sxDirector() {
+    var el = document.getElementById('sx-charts');
+    try { SX.bi = await api('bi'); } catch (e) { SX.bi = null; }
+    if (!document.getElementById('sx-charts')) return;
+    if (!SX.bi || !Array.isArray(SX.bi.daily)) { el.innerHTML = '<p class="sx-muted">The reports could not be loaded. <a href="/bi/">Open Business Intelligence</a></p>'; ['sx-k-active', 'sx-k-paid', 'sx-k-att', 'sx-k-ontime'].forEach(function (id) { sxSet(id, '–', 'Not available'); }); return; }
+    var B = SX.bi, cur = (B.monthly || []).filter(function (m) { return String(m.month).slice(0, 7) === B.current; })[0];
+    var act = (B.daily || []).filter(function (r) { return r.active_students != null; }).slice(-1)[0];
+    sxSet('sx-k-active', act ? String(act.active_students) : cur && cur.students != null ? String(cur.students) : '–', act ? (act.frozen_students ? act.frozen_students + ' paused · ' : '') + 'as of ' + dm(act.day) : 'This month');
+    if (cur && cur.income != null) sxSet('sx-k-paid', sxNum(cur.income) + ' ₸', cur.expected ? (sxPct(cur.income, cur.expected) + '% of ' + sxNum(cur.expected) + ' ₸ expected') : monthLabel(B.current));
+    else sxSet('sx-k-paid', '–', 'No figures yet');
+    view.querySelectorAll('.sx-range button').forEach(function (b) { b.onclick = function () { SX.days = +b.dataset.days; view.querySelectorAll('.sx-range button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); sxCharts(); }; });
+    sxCharts();
+  }
+  function sxRange() {
+    var B = SX.bi, end = B.today || sxToday(), from = addDays(end, -(SX.days - 1));
+    return (B.daily || []).filter(function (r) { return r.day >= from && r.day <= end; });
+  }
+  function sxCharts() {
+    var el = document.getElementById('sx-charts'); if (!el || !SX.bi) return;
+    var R = sxRange(), sum = function (k) { return R.reduce(function (a, r) { return a + (+r[k] || 0); }, 0); };
+    var marked = sum('attendance_marked'), present = sum('attendance_present'), chk = sum('lessons_checked_in'), late = sum('lessons_late');
+    var att = sxPct(present, marked), ontime = sxPct(chk - late, chk), lbl = 'Last ' + SX.days + ' days';
+    sxSet('sx-k-att', att == null ? '–' : att + '%', att == null ? 'No registers in ' + lbl.toLowerCase() : present + ' of ' + marked + ' marks · ' + lbl.toLowerCase());
+    sxSet('sx-k-ontime', ontime == null ? '–' : ontime + '%', ontime == null ? 'No check-ins' : late + ' late of ' + chk + ' · ' + lbl.toLowerCase());
+    el.innerHTML = sxTrend(R, lbl, chk, att) + sxDonut() + sxHeat();
+  }
+  function sxTable(head, rows) { return '<details><summary>Show as a table</summary><div class="tscroll"><table class="t small"><thead><tr>' + head.map(function (h) { return '<th scope="col">' + esc(h) + '</th>'; }).join('') + '</tr></thead><tbody>' + rows.map(function (r) { return '<tr>' + r.map(function (c, i) { return i ? '<td>' + esc(c) + '</td>' : '<th scope="row">' + esc(c) + '</th>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div></details>'; }
+  function sxTrend(R, lbl, chk, att) {
+    var W = 560, H = 190, pl = 30, pr = 34, pt = 12, pb = 26, n = Math.max(1, R.length), bw = (W - pl - pr) / n;
+    var maxL = Math.max(1, Math.max.apply(null, R.map(function (r) { return +r.lessons_checked_in || 0; })));
+    var y = function (v, m) { return pt + (H - pt - pb) * (1 - v / m); };
+    var bars = R.map(function (r, i) { var v = +r.lessons_checked_in || 0; return v ? '<rect x="' + (pl + i * bw + bw * 0.18).toFixed(1) + '" y="' + y(v, maxL).toFixed(1) + '" width="' + Math.max(1, bw * 0.64).toFixed(1) + '" height="' + (H - pb - y(v, maxL)).toFixed(1) + '" rx="2" class="b"><title>' + dm(r.day) + ': ' + v + ' lessons</title></rect>' : ''; }).join('');
+    var pts = R.map(function (r, i) { var p = sxPct(+r.attendance_present || 0, +r.attendance_marked || 0); return p == null ? null : [pl + i * bw + bw / 2, y(p, 100), r.day, p]; });
+    var path = '', on = false; pts.forEach(function (q) { if (!q) { on = false; return; } path += (on ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1); on = true; });
+    var dots = SX.days <= 30 ? pts.filter(Boolean).map(function (q) { return '<circle cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="2.6" class="d"><title>' + dm(q[2]) + ': ' + q[3] + '% attendance</title></circle>'; }).join('') : '';
+    var ticks = R.length ? [0, Math.floor((R.length - 1) / 2), R.length - 1].map(function (i) { return '<text x="' + (pl + i * bw + bw / 2).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle">' + dm(R[i].day) + '</text>'; }).join('') : '';
+    var peak = R.reduce(function (a, r) { return (+r.lessons_checked_in || 0) > (+a.lessons_checked_in || 0) ? r : a; }, R[0] || {});
+    var aria = lbl + ': ' + chk + ' lessons delivered' + (att == null ? '' : ', attendance ' + att + '%') + (peak && peak.day ? '; busiest day ' + dm(peak.day) + ' with ' + (peak.lessons_checked_in || 0) + ' lessons' : '') + '.';
+    return '<figure class="sx-chart sx-chart-wide"><figcaption><b>Lessons and attendance</b><span class="sx-legend"><i class="lb"></i>Lessons delivered <i class="ll"></i>Attendance %</span></figcaption>' +
+      '<svg id="sx-trend" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(aria) + '">' +
+      [0, 50, 100].map(function (v) { var yy = y(v, 100).toFixed(1); return '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + yy + '" y2="' + yy + '" class="g"/><text x="' + (W - pr + 4) + '" y="' + (+yy + 4) + '" class="r">' + v + '%</text>'; }).join('') +
+      '<text x="' + (pl - 6) + '" y="' + (pt + 8) + '" text-anchor="end">' + maxL + '</text><text x="' + (pl - 6) + '" y="' + (H - pb) + '" text-anchor="end">0</text>' + bars + '<path d="' + path + '" class="l"/>' + dots + ticks + '</svg>' +
+      sxTable(['Day', 'Lessons delivered', 'Late check-ins', 'Attendance'], R.slice().reverse().map(function (r) { var p = sxPct(+r.attendance_present || 0, +r.attendance_marked || 0); return [dm(r.day), String(r.lessons_checked_in || 0), String(r.lessons_late || 0), p == null ? '–' : p + '% (' + r.attendance_present + ' of ' + r.attendance_marked + ')']; })) + '</figure>';
+  }
+  function sxDonut() {
+    var B = SX.bi, cur = (B.monthly || []).filter(function (m) { return String(m.month).slice(0, 7) === B.current; })[0];
+    if (!cur || cur.income == null || !(cur.expected > 0)) return '<figure class="sx-chart"><figcaption><b>Tuition this month</b></figcaption><p class="sx-muted">No tuition figures for this month yet.</p></figure>';
+    var paid = Math.max(0, +cur.income), out = cur.unpaid != null ? Math.max(0, +cur.unpaid) : Math.max(0, cur.expected - paid), tot = paid + out || 1, pc = sxPct(paid, cur.expected);
+    var C = 2 * Math.PI * 42, a = C * Math.min(1, paid / tot);
+    var aria = 'Tuition, ' + monthLabel(B.current) + (cur.is_partial ? ' so far' : '') + ': ' + sxNum(paid) + ' ₸ collected, ' + sxNum(out) + ' ₸ outstanding, ' + pc + '% of ' + sxNum(cur.expected) + ' ₸ expected.';
+    return '<figure class="sx-chart"><figcaption><b>Tuition · ' + esc(monthLabel(B.current)) + '</b><span class="sx-legend"><i class="lb"></i>Collected <i class="lg"></i>Outstanding</span></figcaption><div class="sx-donut">' +
+      '<svg viewBox="0 0 100 100" role="img" aria-label="' + esc(aria) + '"><circle cx="50" cy="50" r="42" class="o"/><circle cx="50" cy="50" r="42" class="p" stroke-dasharray="' + a.toFixed(2) + ' ' + C.toFixed(2) + '" transform="rotate(-90 50 50)"/><text x="50" y="49" text-anchor="middle" class="big">' + pc + '%</text><text x="50" y="62" text-anchor="middle">collected</text></svg>' +
+      '<dl><div><dt>Collected</dt><dd>' + sxNum(paid) + ' ₸</dd></div><div><dt>Outstanding</dt><dd>' + sxNum(out) + ' ₸</dd></div><div><dt>Expected</dt><dd>' + sxNum(cur.expected) + ' ₸</dd></div></dl></div>' +
+      sxTable(['Month', 'Collected', 'Outstanding', 'Expected'], (B.monthly || []).slice().reverse().filter(function (m) { return m.income != null; }).map(function (m) { return [monthLabel(String(m.month).slice(0, 7)) + (m.is_partial ? ' (so far)' : ''), sxNum(m.income) + ' ₸', m.unpaid == null ? '–' : sxNum(m.unpaid) + ' ₸', m.expected == null ? '–' : sxNum(m.expected) + ' ₸']; })) + '</figure>';
+  }
+  function sxHeat() {
+    var B = SX.bi, end = B.today || sxToday(), weeks = 12, start = addDays(mondayOf(new Date(end + 'T00:00:00Z')), -7 * (weeks - 1)), by = {};
+    (B.daily || []).forEach(function (r) { by[r.day] = r; });
+    var max = 1, cols = [];
+    for (var w = 0; w < weeks; w++) { var col = []; for (var k = 0; k < 7; k++) { var day = addDays(start, w * 7 + k), r = by[day]; var v = day > end ? null : r ? +r.lessons_checked_in || 0 : null; if (v > max) max = v; col.push([day, v]); } cols.push(col); }
+    var cs = 13, gap = 3, DN = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], W = 30 + weeks * (cs + gap), H = 7 * (cs + gap) + 16;
+    var busy = [0, 0, 0, 0, 0, 0, 0], total = 0;
+    var cells = cols.map(function (col, w) { return col.map(function (c, k) { if (c[1] != null) { busy[k] += c[1]; total += c[1]; } var lv = c[1] == null ? 'n' : c[1] === 0 ? '0' : Math.min(4, Math.ceil(c[1] / max * 4)); return '<rect x="' + (30 + w * (cs + gap)) + '" y="' + (k * (cs + gap)) + '" width="' + cs + '" height="' + cs + '" rx="3" class="h' + lv + '"><title>' + dm(c[0]) + ': ' + (c[1] == null ? 'no data' : c[1] + ' lessons') + '</title></rect>'; }).join(''); }).join('');
+    var top = busy.indexOf(Math.max.apply(null, busy));
+    var aria = 'Lessons delivered per day over the last ' + weeks + ' weeks: ' + total + ' in total; the busiest weekday is ' + DN[top] + '.';
+    return '<figure class="sx-chart"><figcaption><b>Teaching workload</b><span class="sx-legend">Lessons per day · last ' + weeks + ' weeks</span></figcaption><div class="sx-heat"><svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(aria) + '">' +
+      [0, 2, 4, 6].map(function (k) { return '<text x="0" y="' + (k * (cs + gap) + 10) + '">' + DN[k] + '</text>'; }).join('') + cells + '</svg></div>' +
+      sxTable(['Week from', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], cols.slice().reverse().map(function (col) { return [dm(col[0][0])].concat(col.map(function (c) { return c[1] == null ? '–' : String(c[1]); })); })) + '</figure>';
+  }
+
+  /* ---- search: pages, classes and (for admin accounts) students; keyboard: ↑ ↓ Enter Escape ---- */
+  function sxIndex() {
+    if (SX.index) return SX.index;
+    var out = [];
+    view.querySelectorAll('.sx-side nav a').forEach(function (a) { out.push({ t: a.textContent.replace(/^\W+/, '').trim(), s: 'Page', h: a.getAttribute('href') }); });
+    (ME.teaching || []).forEach(function (c) { out.push({ t: c.label, s: [c.schedule, c.room].filter(Boolean).join(' · ') || 'Class', h: '#/class/' + c.id }); });
+    if (role() === 'admin' && ADMIN && ADMIN.students) ADMIN.students.forEach(function (s) { var n = ((s.first || '') + ' ' + (s.last || '')).trim(); if (n) out.push({ t: n, s: 'Student · ' + (s.classes || []).join(', '), h: s.uid ? '#/student/' + encodeURIComponent(s.id) : '#/admin/students' }); });
+    return (SX.index = out);
+  }
+  function sxWire(home, kind) {
+    var mb = home.querySelector('.sx-menu-btn'), side = home.querySelector('.sx-side');
+    function menu(open) { mb.setAttribute('aria-expanded', String(open)); side.classList.toggle('open', open); }
+    mb.onclick = function () { menu(mb.getAttribute('aria-expanded') !== 'true'); };
+    side.addEventListener('keydown', function (e) { if (e.key === 'Escape' && side.classList.contains('open')) { menu(false); mb.focus(); } });
+    home.querySelectorAll('.sx-kpi[href^="#sx-"], .sx-brief-list a[href^="#sx-"], .sx-brief-list a[href="#todaybox"]').forEach(function (a) { a.onclick = function (e) { e.preventDefault(); var t = document.querySelector(a.getAttribute('href')); if (t) { t.scrollIntoView({ block: 'start' }); } }; });
+    home.addEventListener('click', function (e) {
+      var a = e.target.closest('a[href^="#sx-"], .sx-skip, a[href="#todaybox"]'); if (!a) return;
+      e.preventDefault(); var t = document.querySelector(a.getAttribute('href')); if (t) { if (!t.hasAttribute('tabindex')) t.tabIndex = -1; t.focus({ preventScroll: true }); t.scrollIntoView({ block: 'start' }); }
+    });
+    var q = home.querySelector('#sx-q'), list = home.querySelector('#sx-q-list'), hits = [], at = -1;
+    function close() { list.hidden = true; q.setAttribute('aria-expanded', 'false'); q.removeAttribute('aria-activedescendant'); at = -1; }
+    function draw() {
+      var t = q.value.trim().toLowerCase(); if (!t) { hits = []; return close(); }
+      hits = sxIndex().filter(function (x) { return (x.t + ' ' + x.s).toLowerCase().indexOf(t) >= 0; }).slice(0, 8);
+      list.innerHTML = hits.length ? hits.map(function (x, i) { return '<li role="option" id="sx-o' + i + '" aria-selected="' + (i === at) + '" data-i="' + i + '"><b>' + esc(x.t) + '</b><small>' + esc(x.s) + '</small></li>'; }).join('') : '<li class="none" role="option" aria-disabled="true">No matches</li>';
+      list.hidden = false; q.setAttribute('aria-expanded', 'true');
+      if (at >= 0) q.setAttribute('aria-activedescendant', 'sx-o' + at); else q.removeAttribute('aria-activedescendant');
+    }
+    function open(i) { var x = hits[i]; if (!x) return; close(); q.value = ''; if (x.h.charAt(0) === '#') location.hash = x.h; else location.href = x.h; }
+    q.addEventListener('focus', function () { if (role() === 'admin' && !ADMIN) loadAdmin().then(function () { SX.index = null; if (q.value) draw(); }, function () {}); });
+    q.addEventListener('input', function () { at = -1; draw(); });
+    q.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { if (!hits.length) return; e.preventDefault(); at = (at + (e.key === 'ArrowDown' ? 1 : hits.length - 1)) % hits.length; draw(); }
+      else if (e.key === 'Enter') { e.preventDefault(); open(at >= 0 ? at : 0); }
+      else if (e.key === 'Escape') { close(); }
+    });
+    list.addEventListener('mousedown', function (e) { var li = e.target.closest('[data-i]'); if (li) { e.preventDefault(); open(+li.dataset.i); } });
+    q.addEventListener('blur', function () { setTimeout(close, 150); });
   }
   /** Today's lessons for the signed-in teacher: check in, then take the register. `el` is filled; `onlyClass` limits it to one class. */
   async function todayBox(el, onlyClass) {
     if (!el) return;
-    var d; try { d = await api('teach/today'); } catch (e) { el.innerHTML = ''; return; }
+    var d; try { d = await api('teach/today'); } catch (e) { el.innerHTML = ''; hqTeacherToday(el, null); return; }
     var L = d.lessons.filter(function (l) { return !onlyClass || l.classId === onlyClass; });
-    hqTeacherToday(el, L);
+    hqTeacherToday(el, L, d);
     if (!L.length) { el.innerHTML = onlyClass ? '' : '<div class="box lessonsbox"><h3>Today</h3><p class="small">No lessons on your timetable today.</p>' + punct(d.me) + '</div>'; return; }
     el.innerHTML = '<div class="box lessonsbox"><h3>' + (onlyClass ? 'Today\'s lesson' : 'Today: your lessons') + '</h3><p class="small" style="margin:0 0 10px">Check in when you arrive (from ' + d.early + ' minutes before the start). Checking in is required before every lesson; after ' + d.grace + ' minutes past the start it counts as late. Then take the register.</p>' +
       L.map(function (l, i) {
@@ -2981,6 +3240,8 @@
     var el = document.getElementById('hrs'); if (el) el.innerHTML = hoursHTML();
     var kpi = document.getElementById('hq-hours-count');
     if (kpi) kpi.textContent = HRS.d && HRS.d.teaching ? hh(HRS.d.teaching.hours) : '–';
+    var P = HRS.d && HRS.d.pay;   // the teacher's own pay so far, as hours/me already gives it
+    if (kpi && P && P.total != null && !P.own && !P.salary) sxSet('hq-hours-count', kpi.textContent, 'This month · ' + tg(P.total) + ' so far');
   }
   document.addEventListener('click', async function (e) {
     var b = e.target.closest('[data-hrs]'); if (!b) return;

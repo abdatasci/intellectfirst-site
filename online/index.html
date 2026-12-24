@@ -3,357 +3,322 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0A182F">
+<meta name="theme-color" content="#0B1930">
 <title>IF Online Classroom — live online English lessons · IF Academy</title>
 <meta name="description" content="Live online English lessons with a native teacher from IF Academy, Kostanay. One-to-one and small groups, your slides and video on one screen, AI speaking practice and real progress tests.">
 <link rel="icon" href="/brand/favicon-64.png">
 <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-<style>
-:root{
-  --navy:#0B1930;--navy-deep:#0B1930;--navy-2:#203650;
-  --oak:#C8A55B;--oak-deep:#A47C58;--oak-light:#E9D7AE;--oak-wash:#F5F4F0;
-  --paper:#FFFFFF;--paper-dim:#F5F4F0;--ink:#0B1930;--ink-soft:#3A4D66;--line:rgba(11,25,48,.13);
-  --display:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;--sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;--serif:var(--display);   /* one clean sans family (director, 20 Dec 2026) */
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;font-family:var(--sans);font-size:16.5px;line-height:1.6;color:var(--ink);background:var(--paper)}
-a{color:inherit}
-img{max-width:100%;display:block}
-.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
-h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:-.03em;line-height:1.08;margin:0}
-.serif{font-family:var(--serif);font-weight:600;font-style:normal;letter-spacing:-.03em}
-.eyebrow{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--oak-deep)}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 24px;border-radius:2px;font-weight:700;font-size:15px;text-decoration:none;border:1.5px solid transparent;transition:transform .15s,box-shadow .15s,background .15s}
-.btn:hover{transform:translateY(-1px)}
-.btn-gold{background:var(--oak);color:#fff;box-shadow:0 12px 28px -14px rgba(142,99,58,.8)}
-.btn-gold:hover{background:var(--oak-deep)}
-.btn-line{border-color:rgba(255,255,255,.35);color:#fff}
-.btn-line:hover{background:rgba(255,255,255,.08)}
-.btn-navy{background:var(--navy);color:#fff}
-.btn-ghost{border-color:var(--line);color:var(--navy)}
-
-/* header */
-header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--navy-deep) 92%,transparent);backdrop-filter:blur(10px);color:#fff;border-bottom:1px solid rgba(255,255,255,.08)}
-header .wrap{display:flex;align-items:center;gap:22px;height:68px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
-.brand img{width:36px;height:36px}
-.brand b{font-family:var(--display);font-size:17px;letter-spacing:-.02em}
-.brand small{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.6);font-weight:500}
-nav.links{display:flex;gap:22px;margin-left:auto}
-nav.links a{font-size:14px;color:rgba(255,255,255,.78);text-decoration:none}
-nav.links a:hover{color:#fff}
-.lang{display:flex;background:rgba(255,255,255,.08);border-radius:999px;padding:3px}
-.lang button{border:0;background:none;color:rgba(255,255,255,.7);font:600 12.5px var(--sans);padding:6px 11px;border-radius:999px;cursor:pointer}
-.lang button.on{background:#fff;color:var(--navy)}
-.signin{font-size:14px;font-weight:600;text-decoration:none;padding:9px 16px;border-radius:2px;background:rgba(255,255,255,.1)}
-@media(max-width:900px){nav.links{display:none}.lang{margin-left:auto}}
-@media(max-width:560px){.brand small{display:none}.brand b{white-space:nowrap}header .wrap{gap:12px}.signin{padding:8px 12px}}
-
-/* hero */
-.hero{background:radial-gradient(1200px 520px at 85% -10%,rgba(184,137,90,.22),transparent 60%),linear-gradient(180deg,var(--navy-deep),var(--navy) 70%,#13294C);color:#fff;padding:72px 0 0;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:48px;align-items:center}
-.hero h1{font-size:clamp(38px,4.4vw,58px)}
-.hero h1 .serif{color:var(--oak-light);font-size:1.08em}
-.hero p.lead{font-size:18.5px;color:rgba(255,255,255,.78);max-width:540px;margin:22px 0 30px}
-.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
-.stats{display:flex;gap:0;margin:44px 0 64px;border-top:1px solid rgba(255,255,255,.14)}
-.stats div{flex:1;padding:18px 18px 0 0}
-.stats div+div{padding-left:18px;border-left:1px solid rgba(255,255,255,.14)}
-.stats b{display:block;font-family:var(--display);font-size:34px;letter-spacing:-.03em;color:#fff}
-.stats span{font-size:13.5px;color:rgba(255,255,255,.62)}
-@media(max-width:960px){.hero .wrap{grid-template-columns:1fr}.hero{padding-top:44px}}
-
-/* room mock */
-.room{background:#0B1426;border:1px solid rgba(255,255,255,.12);border-radius:4px;padding:12px;box-shadow:0 50px 90px -40px rgba(0,0,0,.8);margin-bottom:-60px;position:relative}
-.room .bar{display:flex;align-items:center;gap:8px;padding:2px 4px 10px;font-size:12px;color:rgba(255,255,255,.6)}
-.room .dot{width:8px;height:8px;border-radius:50%;background:#e25c5c}
-.room .live{margin-left:auto;background:rgba(226,92,92,.15);color:#ff9a9a;padding:3px 9px;border-radius:999px;font-weight:600;letter-spacing:.06em}
-.room .grid{display:grid;grid-template-columns:1fr 150px;gap:10px;align-items:start}
-.room .slide{border-radius:10px;overflow:hidden;position:relative;aspect-ratio:16/9;background:#1a2540}
-.room .slide img{width:100%;height:100%;object-fit:cover}.room .slide img.step{position:absolute;left:3.889%;top:25.679%;width:92.431%;height:auto;object-fit:fill}
-.room .slide.mock{background:linear-gradient(135deg,#13294B,#0B1930);color:#fff}
-.room .ms{position:absolute;inset:0;padding:5% 6%;display:flex;flex-direction:column;gap:2.2%;font-size:clamp(9px,1.05vw,15px)}
-.room .ms small{color:#C9A227;letter-spacing:.12em;text-transform:uppercase;font-size:.72em;font-weight:600}
-.room .ms b{font-family:var(--display);font-weight:400;font-size:2.1em;line-height:1.1}
-.room .ms p{margin:0;color:rgba(255,255,255,.85)}
-.room .ms ol{list-style:none;margin:2% 0 0;padding:0;display:flex;gap:4%}
-.room .ms li{padding:.45em .9em;border:1px solid rgba(255,255,255,.22);border-radius:8px}
-.room .ms li.pick{border-color:#C9A227;background:rgba(201,162,39,.16)}
-.room .ptr{position:absolute;left:52%;top:79%;width:14px;height:14px;border-radius:50%;background:#ff5b5b;box-shadow:0 0 0 6px rgba(255,91,91,.25)}
-.room .ink{position:absolute;left:31%;top:89%;width:17%;height:3px;background:#ffcf4d;border-radius:3px;transform:rotate(-2deg)}
-.room .side{display:flex;flex-direction:column;gap:8px}
-.tile{border-radius:10px;aspect-ratio:4/3;position:relative;overflow:hidden;background:linear-gradient(135deg,#24395f,#152340)}
-.tile img{width:100%;height:100%;object-fit:cover;object-position:top}
-.tile i{position:absolute;left:6px;bottom:5px;font-style:normal;font-size:10.5px;background:rgba(0,0,0,.5);padding:1px 6px;border-radius:6px}
-.tile.you{display:grid;place-items:center;font:600 22px var(--display);color:rgba(255,255,255,.75)}
-.chat{flex:1;background:rgba(255,255,255,.05);border-radius:10px;padding:8px;font-size:11px;line-height:1.4;color:rgba(255,255,255,.75)}
-.chat p{margin:0 0 6px}.chat b{color:var(--oak-light)}
-@media(max-width:560px){.room .grid{grid-template-columns:1fr}.room .side{flex-direction:row}.tile{flex:1}.chat{display:none}}
-
-/* sections */
-section{padding:110px 0}
-section.tight{padding:80px 0}
-.sec-head{max-width:720px;margin-bottom:46px}
-.sec-head h2{font-size:clamp(32px,3.6vw,46px);margin-top:12px}
-.sec-head p{color:var(--ink-soft);font-size:17.5px;margin:16px 0 0}
-.first{padding-top:150px}
-.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.cols4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-@media(max-width:900px){.cols3,.cols4{grid-template-columns:1fr 1fr}}
-@media(max-width:600px){.cols3,.cols4{grid-template-columns:1fr}}
-.card{background:#fff;border:1px solid var(--line);border-radius:3px;padding:26px}
-.card h3{font-size:20px;margin:14px 0 8px}
-.card p{color:var(--ink-soft);margin:0;font-size:15.5px}
-.ico{width:44px;height:44px;border-radius:2px;display:grid;place-items:center;background:var(--oak-wash);font-size:21px}
-.num{font-family:var(--serif);font-style:italic;font-size:44px;line-height:1;color:var(--oak)}
-.dim{background:var(--paper-dim)}
-
-/* live lesson features */
-.split{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
-@media(max-width:900px){.split{grid-template-columns:1fr}}
-.feat{list-style:none;padding:0;margin:0;display:grid;gap:18px}
-.feat li{display:grid;grid-template-columns:44px 1fr;gap:14px}
-.feat b{display:block;font-family:var(--display);font-size:17px;margin-bottom:2px}
-.feat span{color:var(--ink-soft);font-size:15.5px}
-.photo{border-radius:2px;overflow:hidden;aspect-ratio:4/5;background:var(--oak-wash)}
-.photo img{width:100%;height:100%;object-fit:cover}
-
-/* prices */
-.price{display:flex;flex-direction:column}
-.price .tag{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--oak-deep)}
-.price .amt{font-family:var(--display);font-size:30px;font-weight:600;letter-spacing:-.03em;margin:12px 0 2px}
-.price ul{padding-left:18px;color:var(--ink-soft);font-size:15px;margin:14px 0 22px}
-.price .btn{margin-top:auto;justify-content:center}
-.price.best{background:var(--navy);color:#fff;border-color:var(--navy)}
-.price.best .tag{color:var(--oak-light)}.price.best ul,.price.best p{color:rgba(255,255,255,.75)}
-
-/* teacher */
-.teacher{display:grid;grid-template-columns:380px 1fr;gap:56px;align-items:center}
-@media(max-width:900px){.teacher{grid-template-columns:1fr}}
-.quote{font-family:var(--serif);font-style:italic;font-size:clamp(24px,2.6vw,32px);line-height:1.25;color:var(--navy);margin:18px 0 22px}
-.creds{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-.creds span{font-size:13px;padding:6px 12px;border-radius:999px;background:var(--oak-wash);color:var(--oak-deep);font-weight:600}
-
-/* faq */
-details{border-bottom:1px solid var(--line);padding:20px 0}
-summary{cursor:pointer;font-family:var(--display);font-weight:600;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:20px}
-summary::after{content:'+';color:var(--oak);font-size:24px;line-height:1}
-details[open] summary::after{content:'–'}
-details p{color:var(--ink-soft);margin:12px 0 0;max-width:760px}
-
-/* final cta */
-.final{background:var(--navy);color:#fff;border-radius:3px;padding:64px;display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:center}
-.final h2{font-size:clamp(30px,3.4vw,44px)}
-.final p{color:rgba(255,255,255,.72);font-size:17px}
-.final .ctas{display:flex;flex-direction:column;gap:12px}
-.final .btn{justify-content:center}
-@media(max-width:900px){.final{grid-template-columns:1fr;padding:40px 28px}}
-footer{padding:48px 0 60px;color:var(--ink-soft);font-size:14px}
-footer .wrap{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between}
-footer a{text-decoration:none}
-.plans .card.price h3{margin:6px 0 2px;font-size:21px}
-.plans .amt small{font-size:14px;font-weight:400;opacity:.7;margin-left:3px}
-.plans .card.price p{flex:1}
-.plans-note{margin:18px 0 0;font-size:15.5px}.plans-note a{font-weight:700;color:inherit;text-decoration:underline;text-underline-offset:3px}
-.hdr-apply{background:var(--oak);color:var(--navy);font-weight:700;padding:9px 16px;border-radius:10px;text-decoration:none;font-size:15px;white-space:nowrap}
-.hdr-apply:hover{background:var(--oak-light)}
-@media(max-width:1100px){.plans{grid-template-columns:1fr 1fr}}
-@media(max-width:600px){.plans{grid-template-columns:1fr}.plans .best{order:-1}}
-@media(max-width:420px){.signin{display:none}.brand{min-width:0;flex:1}.brand span{min-width:0}.brand b{font-size:15px;overflow:hidden;text-overflow:ellipsis;display:block}.hdr-apply{padding:8px 12px}}
-</style>
+<link rel="preload" href="/landing/fonts/onest-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/landing/landing.css">
+<link rel="stylesheet" href="/landing/online.css">
 </head>
-<body>
-<header>
-  <div class="wrap">
-    <a class="brand" href="/"><img src="/brand/if-shield-256.webp" alt="IF Academy"><span><b>IF Online Classroom</b><small data-i="brand_sub">IF Academy online</small></span></a>
-    <nav class="links">
-      <a href="#lesson" data-i="nav_lesson">Live lessons</a>
-      <a href="#how" data-i="nav_how">How it works</a>
-      <a href="#prices" data-i="nav_plans">Plans &amp; prices</a>
-      <a href="#teacher" data-i="nav_teacher">Teacher</a>
-      <a href="#faq">FAQ</a>
+<body class="ld onl" data-no-nav>
+<a class="skip" href="#top">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-arrow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M13 5l7 7-7 7"/></g></symbol><symbol id="i-back" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4M11 5l-7 7 7 7"/></g></symbol><symbol id="i-menu" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18M3 16h18"/></g></symbol><symbol id="i-x" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 5L5 19"/></g></symbol><symbol id="i-plus" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M4 12h16"/></g></symbol><symbol id="i-chat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.5 7.5L3 21l1.6-5A8.5 8.5 0 1 1 21 12z"/></g></symbol><symbol id="i-send" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></g></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5 9.5 18 20 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
+<header class="top">
+  <div class="w">
+    <a class="brand" href="/"><img src="/brand/if-shield-3d-180.webp" alt="" width="40" height="51"><span><b>IF Online School</b><small data-i="brand_sub">IF Academy, Kostanay</small></span></a>
+    <nav class="nav" id="nav" aria-label="Main navigation">
+      <a href="#courses"><span data-i="nav_courses">Courses</span></a>
+      <a href="#lesson"><span data-i="nav_lesson">Live lessons</span></a>
+      <a href="#prices"><span data-i="nav_plans">Plans</span></a>
+      <a href="#teacher"><span data-i="nav_teacher">Teachers</span></a>
+      <a href="/me/#/login"><span data-i="signin">Sign in</span></a>
+      <a class="only-menu" href="/online/apply/"><span data-i="hdr_apply">Apply</span></a>
+      <a class="only-menu sub" href="/a/placement-test/"><span data-i="nav_test">Free level test</span></a>
+      <a class="only-menu sub" href="/app/">IF App</a>
+      <a class="only-menu sub" href="/"><span data-i="home">IF Academy in Kostanay</span></a>
     </nav>
-    <div class="lang"><button data-l="en" class="on">EN</button><button data-l="ru">RU</button></div>
-    <a class="signin" href="/me/" data-i="signin">Sign in</a>
-    <a class="hdr-apply" href="/online/apply/" data-i="hdr_apply">Apply</a>
+    <div class="lang" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true" aria-label="English">EN</button><button type="button" data-l="ru" aria-pressed="false" aria-label="Русский">RU</button></div>
+    <a class="btn" href="/online/apply/"><span data-i="hdr_apply">Apply</span></a>
+    <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
   </div>
 </header>
 
-<section class="hero" style="padding-bottom:0">
-  <div class="wrap">
-    <div>
-      <div class="eyebrow" style="color:var(--oak-light)" data-i="hero_eyebrow">IF Academy · Online school</div>
-      <h1 style="margin-top:16px"><span data-i="hero_h1a">Live English lessons</span><br><span class="serif" data-i="hero_h1b">with local and native teachers,</span><br><span data-i="hero_h1c">from anywhere.</span></h1>
-      <p class="lead" data-i="hero_lead">The same teachers, course books and care as our school in Kostanay — now on one screen: video, your lesson slides, a shared pen and chat. One-to-one or in a small group.</p>
-      <div class="ctas">
-        <a class="btn btn-gold" href="/online/apply/" data-i="cta_apply">Start studying online</a>
-        <a class="btn btn-line" href="https://t.me/abliem?text=Hello%21%20I%20would%20like%20a%20free%20trial%20online%20lesson%20at%20IF%20Academy." target="_blank" rel="noopener" data-i="cta_trial">Book a free trial lesson</a>
-        <a class="btn btn-line" href="/a/placement-test/" data-i="cta_test">Take the free level test</a>
-      </div>
-      <div class="stats">
-        <div><b>A0–C2</b><span data-i="stat1">every level, kids to adults</span></div>
-        <div><b>90+</b><span data-i="stat2">learning now</span></div>
-        <div><b data-i="stat3n">2025</b><span data-i="stat3">teaching since</span></div>
-      </div>
-    </div>
-    <div class="room" aria-label="IF Online Classroom live lesson">
-      <div class="bar"><span class="dot"></span><span data-i="room_title">B2 · Polite requests · slide 20 of 43</span><span class="live">LIVE</span></div>
-      <div class="grid">
-        <div class="slide mock" aria-hidden="true"><div class="ms"><small>IF General English · B2</small><b>Polite requests</b><p>Could you speak a little ____, please? We're in the library.</p><ol><li>a) louder</li><li class="pick">b) softer</li><li>c) faster</li></ol></div><span class="ink"></span><span class="ptr"></span></div>
-        <div class="side">
-          <div class="tile"><img src="/media/team/abdoulie.webp" alt=""><i>Abdoulie</i></div>
-          <div class="tile you">K<i data-i="room_you">Student</i></div>
-          <div class="chat"><p><b>Student:</b> <span data-i="chat1">b) softer?</span></p><p><b>Abdoulie:</b> <span data-i="chat2">Yes! Why?</span></p></div>
+<main id="top">
+  <section class="w" aria-labelledby="h1">
+    <div class="p navy stage on-navy">
+      <div class="intro">
+        <h1 class="h1" id="h1"><span data-i="h1a">Learn English online.</span> <em data-i="h1b">Speak it live.</em></h1>
+        <div class="foot">
+          <p class="lead" data-i="hero_lead">Study in the app at your own pace. Then meet your teacher and speak.</p>
+          <div class="btns"><a class="btn gold" href="/a/placement-test/"><span data-i="cta_test">Take the free level test</span></a><a class="btn line" href="#prices"><span data-i="cta_plans">See plans</span></a></div>
         </div>
       </div>
-    </div>
-  </div>
-</section>
-
-<section id="lesson" class="first">
-  <div class="wrap split">
-    <div>
-      <div class="eyebrow" data-i="l_eyebrow">What happens in a live lesson</div>
-      <h2 style="font-size:clamp(32px,3.6vw,46px);margin:12px 0 30px" data-i="l_h2">A real classroom, not a video call.</h2>
-      <ul class="feat">
-        <li><div class="ico">🖥</div><div><b data-i="f1t">Your teacher's slides, live</b><span data-i="f1">You see every slide your teacher shows — no screen sharing, no blur — with the pointer and pen moving in real time.</span></div></li>
-        <li><div class="ico">🎥</div><div><b data-i="f2t">Video and chat beside the lesson</b><span data-i="f2">Faces on the right, the lesson on the left, a chat for new words. It works in the browser and inside Telegram.</span></div></li>
-        <li><div class="ico">🎧</div><div><b data-i="f3t">Listening and speaking built in</b><span data-i="f3">Recordings play from the slide, and every unit has speaking tasks, debates and role-plays.</span></div></li>
-        <li><div class="ico">📩</div><div><b data-i="f4t">The link comes to you</b><span data-i="f4">15 minutes before each lesson the IF bot sends you the link. One tap and you are in class.</span></div></li>
-      </ul>
-    </div>
-    <div class="photo"><img src="/media/space/class-crest.webp" alt="IF Academy" loading="lazy"></div>
-  </div>
-</section>
-
-<section id="how" class="dim">
-  <div class="wrap">
-    <div class="sec-head"><div class="eyebrow" data-i="h_eyebrow">How it works</div><h2 data-i="h_h2">From first message to fluent in three steps.</h2></div>
-    <div class="cols3">
-      <div class="card"><div class="num">1</div><h3 data-i="s1t">Check your level</h3><p data-i="s1">Take the free level test online and get your CEFR level, from A1 to C2.</p></div>
-      <div class="card"><div class="num">2</div><h3 data-i="s2b_t">Choose a plan and a teacher</h3><p data-i="s2b">Apply in a few minutes: pick self-study, speaking sessions or 1-to-1 lessons, then choose your teacher from their profiles.</p></div>
-      <div class="card"><div class="num">3</div><h3 data-i="s3t">Learn and see progress</h3><p data-i="s3">Regular live lessons, homework in the IF English app, and progress tests with marks you can see after every unit.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="tight">
-  <div class="wrap">
-    <div class="sec-head"><div class="eyebrow" data-i="t_eyebrow">Everything in one account</div><h2 data-i="t_h2">The tools that keep you learning between lessons.</h2></div>
-    <div class="cols4">
-      <div class="card"><div class="ico">🏫</div><h3>IF Online Classroom</h3><p data-i="t1">Live lessons with video, slides, pen and chat.</p></div>
-      <div class="card"><div class="ico">📱</div><h3>IF English</h3><p data-i="t2">Courses, games and new words for your level, on your phone.</p></div>
-      <div class="card"><div class="ico">🎙</div><h3 data-i="t3t">AI speaking examiner</h3><p data-i="t3">NOVA and ATLAS ask the questions out loud and mark your speaking straight away.</p></div>
-      <div class="card"><div class="ico">💬</div><h3 data-i="t4t">IF bot in Telegram</h3><p data-i="t4">Your timetable, lesson links, homework and receipts in one chat.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="prices" class="dim">
-  <div class="wrap">
-    <div class="sec-head"><div class="eyebrow" data-i="p_eyebrow">Formats</div><h2 data-i="p_h2">Choose your plan.</h2><p data-i="p_lead2">Every plan includes the IF English app, homework and progress tests. Pay by Kaspi or bank transfer from Russia; you get a receipt for every payment.</p></div>
-    <div class="cols4 plans">
-      <div class="card price"><span class="tag" data-i="pl1tag">Start</span><h3 data-i="pl1t">Self-study only</h3><div class="amt"><span data-price="online.self">₸5,490</span><small data-i="pm">/month</small></div><p data-i="pl1">All IF apps and courses at your level, with AI speaking practice and marking. No live lessons with a teacher.</p><a class="btn btn-ghost" href="/online/apply/?plan=self" data-i="choose">Choose</a></div>
-      <div class="card price"><span class="tag" data-i="pl2tag">Speak every week</span><h3 data-i="pl2t">Self-study + 4 speaking sessions</h3><div class="amt"><span data-price="online.speak4">₸15,900</span><small data-i="pm">/month</small></div><p data-i="pl2">Everything in self-study, plus 4 × 30-minute speaking sessions with a teacher you choose.</p><a class="btn btn-ghost" href="/online/apply/?plan=speak4" data-i="choose">Choose</a></div>
-      <div class="card price best"><span class="tag" data-i="pl3tag">Most chosen</span><h3 data-i="pl3t">1-to-1 online, local teacher</h3><div class="amt"><span data-price="online.one8">₸55,000</span><small data-i="pm">/month</small></div><p data-i="pl3">8 × 60-minute lessons a month on IF Online Classroom with a local teacher, plus all apps.</p><a class="btn btn-gold" href="/online/apply/?plan=one8" data-i="choose">Choose</a></div>
-      <div class="card price"><span class="tag" data-i="pl4tag">Native speaker</span><h3 data-i="pl4t">1-to-1 online, native teacher</h3><div class="amt"><span data-price="online.one8n">₸88,000</span><small data-i="pm">/month</small></div><p data-i="pl4">8 × 60-minute lessons a month with a native English teacher, plus all apps.</p><a class="btn btn-ghost" href="/online/apply/?plan=one8n" data-i="choose">Choose</a></div>
-    </div>
-    <p class="plans-note"><span data-i="pl_note">Also: 8 speaking sessions for ₸28,900; 1-to-1 with a local teacher 12 × 60 or 8 × 90 minutes a month for ₸80,000; or join a school group online.</span> <a href="/online/apply/" data-i="p_apply">See all online plans and choose your teacher →</a></p>
-    <h3 style="margin:34px 0 14px" data-i="lx_h">Also online: Chinese and Spanish</h3>
-    <div class="cols3">
-      <div class="card"><b style="font-size:19px" data-i="zh_t">🇨🇳 Chinese (Mandarin)</b><p data-i="zh_p">From zero (A1): pinyin, tones, first characters and everyday conversation, in the IF Lingo app.</p><a href="/app/lingo/" data-i="lx_open">Open IF Lingo →</a></div>
-      <div class="card"><b style="font-size:19px" data-i="es_t">🇪🇸 Spanish</b><p data-i="es_p">From zero (A1), Spain or Latin America: pronunciation, everyday phrases and grammar, in the IF Lingo app.</p><a href="/app/lingo/" data-i="lx_open">Open IF Lingo →</a></div>
-    </div>
-  </div>
-</section>
-
-<section id="teacher">
-  <div class="wrap teacher">
-    <div class="photo"><img src="/media/team/abdoulie.webp" alt="Abdoulie Manneh" loading="lazy"></div>
-    <div>
-      <div class="eyebrow" data-i="te_eyebrow">Your teacher</div>
-      <h2 style="font-size:clamp(32px,3.6vw,46px);margin-top:12px">Abdoulie Manneh</h2>
-      <p class="quote" data-i="te_quote">“A language is learned by using it. Every student should leave a lesson able to say something they couldn't say before.”</p>
-      <p style="color:var(--ink-soft)" data-i="te_bio">Founder and Director of IF Academy and its native English-speaking teacher. Originally from The Gambia, he has taught for over 14 years in Africa, Russia and Kazakhstan, including corporate programmes for Lukoil and Rosatom.</p>
-      <div class="creds"><span data-i="c1">Native speaker</span><span>TESOL</span><span data-i="c2">14+ years teaching</span><span data-i="c3">DBA candidate, Maqsut Narikbayev University</span></div>
-    </div>
-  </div>
-</section>
-
-<section id="faq" class="dim">
-  <div class="wrap" style="max-width:900px">
-    <div class="sec-head"><div class="eyebrow">FAQ</div><h2 data-i="q_h2">Questions before you start.</h2></div>
-    <details><summary data-i="q1">What do I need for an online lesson?</summary><p data-i="a1">A phone, tablet or computer with a camera, headphones and a stable internet connection. Nothing to install: the lesson opens in your browser or in Telegram.</p></details>
-    <details><summary data-i="q2">Is it as good as coming to the school?</summary><p data-i="a2">You use the same course books, slides and tests as our classroom students, with the same teacher. Many of our students switch between online and in-person lessons.</p></details>
-    <details><summary data-i="q3">Can I move or cancel a lesson?</summary><p data-i="a3">Yes. Tell your teacher or the IF bot before the lesson and we will find a new time.</p></details>
-    <details><summary data-i="q4">How do I pay?</summary><p data-i="a4">By Kaspi transfer or Kaspi invoice. After every payment you get a signed electronic receipt in the IF bot.</p></details>
-    <details><summary data-i="q5">Do you prepare for IELTS online?</summary><p data-i="a5">Yes. IELTS students get full practice tests, and the AI examiner marks speaking straight away; your teacher reviews writing and speaking with you in the live lesson.</p></details>
-  </div>
-</section>
-
-<section class="tight">
-  <div class="wrap">
-    <div class="final">
-      <div><h2 data-i="f_h2">Your first online lesson is free.</h2><p data-i="f_p">Write to us in Telegram or WhatsApp. We will check your level, answer your questions and book a time that suits you.</p></div>
-      <div class="ctas">
-        <a class="btn btn-gold" href="https://t.me/abliem?text=Hello%21%20I%20would%20like%20a%20free%20trial%20online%20lesson%20at%20IF%20Academy." target="_blank" rel="noopener" data-i="cta_tg">Write in Telegram</a>
-        <a class="btn btn-line" href="https://wa.me/77073810988?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D0%BF%D0%BE%D0%B4%D1%80%D0%BE%D0%B1%D0%BD%D0%B5%D0%B5%20%D0%BE%20%D0%BA%D1%83%D1%80%D1%81%D0%B0%D1%85%20IF%20Academy.%20%D0%9F%D1%80%D0%B8%D1%88%D0%BB%D0%B8%D1%82%D0%B5%2C%20%D0%BF%D0%BE%D0%B6%D0%B0%D0%BB%D1%83%D0%B9%D1%81%D1%82%D0%B0%2C%20%D0%B1%D1%80%D0%BE%D1%88%D1%8E%D1%80%D1%83%20%D1%81%20%D1%86%D0%B5%D0%BD%D0%B0%D0%BC%D0%B8.%20/%20Hello%21%20I%20would%20like%20details%20about%20IF%20Academy%20courses%20%E2%80%94%20please%20send%20me%20the%20brochure%20with%20prices." target="_blank" rel="noopener" data-i="cta_wa">Write in WhatsApp</a>
-        <a class="btn btn-line" href="/brochure" target="_blank" rel="noopener" data-i="cta_br">Brochure &amp; prices (PDF)</a>
+      <div class="demo">
+        <section class="room" aria-label="Demo of a live lesson">
+          <div class="slide">
+            <p class="small" data-i="d_label">Demo of a live lesson</p>
+            <p class="ask1" lang="en">Could you speak a little <span style="white-space:nowrap"><span class="gap" id="gap">…</span>,</span> please? We’re in the library.</p>
+            <div class="opts" role="group" aria-label="Choose the word" lang="en"><button type="button" data-w="louder">louder</button><button type="button" data-w="softer">softer</button><button type="button" data-w="faster">faster</button></div>
+          </div>
+          <div class="side">
+            <figure class="cam"><img src="/landing/img/abdoulie.webp" alt="Abdoulie Manneh, teacher" width="600" height="800"><figcaption>Abdoulie</figcaption></figure>
+            <p class="bub" id="bub" aria-live="polite"><span id="bubT">Which word fits here?</span></p>
+          </div>
+        </section>
+        <div class="phone hp"><img src="/landing/img/lesson-stress.webp" alt="An IF App lesson: the word increase has two sounds, one as a noun and one as a verb" width="585" height="1200"></div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<footer>
-  <div class="wrap">
-    <span>© IF Academy · <span data-i="addr">19 Al-Farabi Avenue, Kostanay</span></span>
-    <span><a href="/" data-i="home">Main site</a> · <a href="/online/teach/" data-i="teachwith">Teach with IF</a> · <a href="/online/speak/" data-i="speaklink">Speaking sessions</a> · <a href="/me/" data-i="signin">Sign in</a> · <a href="/privacy/" data-i="privacy">Privacy</a></span>
+  <section class="sec w" id="courses" aria-labelledby="gH">
+    <div class="head"><h2 class="h2" id="gH" data-i="g_h">What is your goal?</h2><p class="lead" data-i="g_lead">Pick one and try a real lesson from the course.</p></div>
+    <div class="goals">
+      <div class="tabs" role="tablist" aria-label="Goals">
+        <button type="button" role="tab" id="gt-ge" aria-controls="g-ge" aria-selected="true"><span data-i="t_ge">General English</span></button>
+        <button type="button" role="tab" id="gt-be" aria-controls="g-be" aria-selected="false" tabindex="-1"><span data-i="t_be">Business English</span></button>
+        <button type="button" role="tab" id="gt-ie" aria-controls="g-ie" aria-selected="false" tabindex="-1">IELTS</button>
+      </div>
+      <div class="gp on-navy" id="g-ge" role="tabpanel" aria-labelledby="gt-ge" tabindex="0">
+        <div class="gx"><h3 class="h2" data-i="g_ge_h">Everyday English, from your first words.</h3>
+          <ul class="rows"><li><b data-i="g_ge_r0">Vocabulary and grammar</b><span data-i="g_ge_d0">Units for your level</span></li><li><b data-i="g_ge_r1">Listening and speaking</b><span data-i="g_ge_d1">Recordings and speaking tasks</span></li><li><b data-i="g_ge_r2">Progress</b><span data-i="g_ge_d2">A test after every unit</span></li></ul>
+          <div class="btns"><a class="btn gold" href="/app/#/lesson/ge-b1/u1/v"><span data-i="g_try">Try a lesson now</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn line" href="/app/#/course/ge-b1"><span data-i="g_course">See the course</span></a></div>
+          <p class="small" data-i="g_free">Unit 1 is open without an account.</p>
+        </div>
+        <div class="gi"><div class="phone"><img src="/landing/img/lesson-general.webp" alt="A word card from the General English course: apply for" width="585" height="1200" loading="lazy" decoding="async"></div></div>
+      </div>
+      <div class="gp on-navy" id="g-be" role="tabpanel" aria-labelledby="gt-be" tabindex="0" hidden>
+        <div class="gx"><h3 class="h2" data-i="g_be_h">English for the meeting, not the textbook.</h3>
+          <ul class="rows"><li><b data-i="g_be_r0">Meetings</b><span data-i="g_be_d0">Agendas, opinions, decisions</span></li><li><b data-i="g_be_r1">Presentations</b><span data-i="g_be_d1">Clear structure and delivery</span></li><li><b data-i="g_be_r2">Email</b><span data-i="g_be_d2">The right tone in writing</span></li></ul>
+          <div class="btns"><a class="btn gold" href="/app/#/lesson/be-b1/u1/v"><span data-i="g_try">Try a lesson now</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn line" href="/app/#/course/be-b1"><span data-i="g_course">See the course</span></a></div>
+          <p class="small" data-i="g_free">Unit 1 is open without an account.</p>
+        </div>
+        <div class="gi"><div class="phone"><img src="/landing/img/lesson-business.webp" alt="A word card from the Business English course: agenda" width="585" height="1200" loading="lazy" decoding="async"></div></div>
+      </div>
+      <div class="gp on-navy" id="g-ie" role="tabpanel" aria-labelledby="gt-ie" tabindex="0" hidden>
+        <div class="gx"><h3 class="h2" data-i="g_ie_h">All four skills, one target score.</h3>
+          <ul class="rows"><li><b data-i="g_ie_r0">Reading and Listening</b><span data-i="g_ie_d0">Full practice tests</span></li><li><b data-i="g_ie_r1">Speaking</b><span data-i="g_ie_d1">AI examiner marks it straight away</span></li><li><b data-i="g_ie_r2">Writing</b><span data-i="g_ie_d2">Reviewed with your teacher</span></li></ul>
+          <div class="btns"><a class="btn gold" href="/app/#/lesson/ielts/u1/v"><span data-i="g_try">Try a lesson now</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn line" href="/a/ielts/"><span data-i="g_course">See the course</span></a></div>
+          <p class="small" data-i="g_free">Unit 1 is open without an account.</p>
+        </div>
+        <div class="gi"><div class="phone"><img src="/landing/img/lesson-ielts.webp" alt="A lesson from the IELTS course: a sales chart and the word increase" width="585" height="1200" loading="lazy" decoding="async"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec w" id="how" aria-labelledby="jH">
+    <div class="head"><h2 class="h2" id="jH" data-i="j_h">How each week moves you forward</h2></div>
+    <ol class="journey">
+      <li class="p js "><span class="num" aria-hidden="true">1</span><div><h3 class="h3" data-i="j1t">Self-study</h3><p data-i="j1">Learn new words and grammar in IF App, on your phone.</p></div></li>
+      <li class="p js gold"><span class="num" aria-hidden="true">2</span><div><h3 class="h3" data-i="j2t">Live speaking</h3><p data-i="j2">Use them with your teacher in IF Online Classroom.</p></div></li>
+      <li class="p js mid on-navy"><span class="num" aria-hidden="true">3</span><div><h3 class="h3" data-i="j3t">Practice</h3><p data-i="j3">Do your homework and answer NOVA and ATLAS, the AI speaking examiners.</p></div></li>
+      <li class="p js navy on-navy"><span class="num" aria-hidden="true">4</span><div><h3 class="h3" data-i="j4t">Progress</h3><p data-i="j4">Take the unit test and see your marks.</p></div></li>
+    </ol>
+  </section>
+
+  <section class="sec w" id="lesson" aria-labelledby="lH">
+    <div class="live">
+      <figure class="p lp rise"><img class="fill" src="/media/space/class-crest.webp" srcset="/media/space/class-crest.webp 1000w, /media/space/class-crest-xl.webp 2000w" sizes="(max-width:900px) 100vw, 46vw" alt="A lesson at IF Academy in Kostanay" width="1000" height="750" loading="lazy" decoding="async"><figcaption class="notch bl"><b data-i="l_cap">From our classroom in Kostanay</b><span data-i="l_cap2">Online students use the same books, slides and tests.</span></figcaption></figure>
+      <div class="p lx rise">
+        <h2 class="h2" id="lH" data-i="l_h2">A real classroom, not a video call.</h2>
+        <ul class="feat">
+          <li><b data-i="f1t">Your teacher's slides, live</b><span data-i="f1">The pointer and pen move as your teacher speaks.</span></li>
+          <li><b data-i="f2t">Video and chat beside the lesson</b><span data-i="f2">It works in the browser and inside Telegram.</span></li>
+          <li><b data-i="f3t">Listening and speaking built in</b><span data-i="f3">Recordings play from the slide, with role-plays and debates.</span></li>
+          <li><b data-i="f4t">The link comes to you</b><span data-i="f4">The IF bot sends it 15 minutes before each lesson.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec w" id="prices" aria-labelledby="pH">
+    <div class="head"><h2 class="h2" id="pH" data-i="p_h2">Choose your plan</h2>
+      <div class="where"><p class="small" id="whereL" data-i="w_l">Where will you study from?</p><div class="seg" role="group" aria-labelledby="whereL"><button type="button" data-c="kz" aria-pressed="true"><span data-i="w_kz">Kazakhstan</span></button><button type="button" data-c="ru" aria-pressed="false"><span data-i="w_ru">Russia</span></button><button type="button" data-c="other" aria-pressed="false"><span data-i="w_ot">Another country</span></button></div></div>
+    </div>
+    <div class="plans">
+      <div class="p gold pl rise">
+        <div><h3 class="h3" id="pn-self" data-i="n_self">Self-study</h3><p data-i="s_self">All IF apps and courses at your level, with AI speaking practice and marking. No live lessons.</p></div>
+        <div class="pay"><span class="amt"><b data-plan="self"><span data-price="online.self">₸5,490</span></b><small data-i="pm">a month</small></span><a class="btn" href="/online/apply/?plan=self" aria-describedby="pn-self"><span data-cta>Choose</span></a></div>
+      </div>
+      <div class="p pl rise">
+        <div><h3 class="h3" data-i="k_speak">Self-study + speaking</h3><p data-i="k_speak_p">Everything in self-study, plus 30-minute live sessions with a teacher you choose.</p></div>
+        <ul class="pls">
+          <li><div><b class="nm" id="pn-speak4" data-i="n_speak4">4 sessions</b><span class="small" data-i="s_speak4">4 × 30 minutes</span></div><span class="amt"><b data-plan="speak4"><span data-price="online.speak4">₸15,900</span></b><small data-i="pm">a month</small></span><a class="btn go" href="/online/apply/?plan=speak4" aria-describedby="pn-speak4"><span data-cta>Choose</span></a></li>
+          <li><div><b class="nm" id="pn-speak8" data-i="n_speak8">8 sessions</b><span class="small" data-i="s_speak8">8 × 30 minutes, about twice a week</span></div><span class="amt"><b data-plan="speak8"><span data-price="online.speak8">₸28,900</span></b><small data-i="pm">a month</small></span><a class="btn go" href="/online/apply/?plan=speak8" aria-describedby="pn-speak8"><span data-cta>Choose</span></a></li>
+        </ul>
+      </div>
+      <div class="p navy pl tall on-navy rise">
+        <div><h3 class="h2" data-i="k_one">1-to-1 with a teacher</h3><p class="lead" data-i="k_one_p">Live lessons in IF Online Classroom, plus all IF apps.</p></div>
+        <ul class="pls">
+          <li><div><b class="nm" id="pn-one8" data-i="n_one8">Local teacher</b><span class="small" data-i="s_one8">8 lessons of 60 minutes</span></div><span class="amt"><b data-plan="one8"><span data-price="online.one8">₸55,000</span></b><small data-i="pm">a month</small></span><a class="btn go" href="/online/apply/?plan=one8" aria-describedby="pn-one8"><span data-cta>Choose</span></a></li>
+          <li><div><b class="nm" id="pn-one12" data-i="n_one12">Local teacher, three times a week</b><span class="small" data-i="s_one12">12 lessons of 60 minutes</span></div><span class="amt"><b data-plan="one12"><span data-price="online.one12">₸80,000</span></b><small data-i="pm">a month</small></span><a class="btn go" href="/online/apply/?plan=one12" aria-describedby="pn-one12"><span data-cta>Choose</span></a></li>
+          <li><div><b class="nm" id="pn-one8x90" data-i="n_one8x90">Local teacher, longer lessons</b><span class="small" data-i="s_one8x90">8 lessons of 90 minutes</span></div><span class="amt"><b data-plan="one8x90"><span data-price="online.one8x90">₸80,000</span></b><small data-i="pm">a month</small></span><a class="btn go" href="/online/apply/?plan=one8x90" aria-describedby="pn-one8x90"><span data-cta>Choose</span></a></li>
+          <li><div><b class="nm" id="pn-one8n" data-i="n_one8n">Native speaker</b><span class="small" data-i="s_one8n">8 lessons of 60 minutes</span></div><span class="amt"><b data-plan="one8n"><span data-price="online.one8n">₸88,000</span></b><small data-i="pm">a month</small></span><a class="btn go" href="/online/apply/?plan=one8n" aria-describedby="pn-one8n"><span data-cta>Choose</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="fine" id="payN" aria-live="polite"></p>
+    <div class="linkbar"><a class="more" href="/online/apply/"><span data-i="p_apply">Apply and choose your teacher</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="more" href="https://t.me/abliem?text=Hello%21%20I%20would%20like%20a%20free%20trial%20online%20lesson%20at%20IF%20Academy." target="_blank" rel="noopener"><span data-i="p_group">Ask about joining a school group online</span></a></div>
+  </section>
+
+  <section class="sec w" id="teacher" aria-labelledby="tH">
+    <div class="tone p navy on-navy">
+      <div class="ti"><img class="fill" src="/landing/img/abdoulie.webp" alt="Abdoulie Manneh" width="600" height="800" loading="lazy" decoding="async"></div>
+      <div class="tx">
+        <p class="quote" data-i="te_quote">“A language is learned by using it. Every student should leave a lesson able to say something they couldn’t say before.”</p>
+        <div><h2 class="h3" id="tH">Abdoulie Manneh</h2><p class="lead" data-i="te_bio">Founder and Director of IF Academy and its native English-speaking teacher. Originally from The Gambia, he has taught for over 14 years in Africa, Russia and Kazakhstan, including corporate programmes for Lukoil and Rosatom.</p><p class="small" data-i="te_c">TESOL · DBA candidate, Maqsut Narikbayev University</p></div>
+      </div>
+    </div>
+    <div class="tmore" id="tmore" hidden></div>
+    <div class="lingo">
+      <div><h2 class="h3" data-i="lx_h">Also online: Chinese and Spanish</h2><p data-i="lx_p">Start from zero (A1) in the IF Lingo app: Mandarin with pinyin, tones and first characters, or Spanish from Spain or Latin America.</p></div>
+      <a class="btn line" href="/app/lingo/"><span data-i="lx_open">Open IF Lingo</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </section>
+
+  <section class="sec w" id="faq" aria-labelledby="faqH">
+    <div class="faq"><h2 class="h2" id="faqH" data-i="q_h2">Before you start</h2><div>
+      <details><summary><span data-i="q1">What do I need for an online lesson?</span><svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p data-i="a1">A phone, tablet or computer with a camera, headphones and a stable internet connection. Nothing to install: the lesson opens in your browser or in Telegram.</p></details>
+      <details><summary><span data-i="q2">Is it as good as coming to the school?</span><svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p data-i="a2">You use the same course books, slides and tests as our classroom students, with the same teacher. Many of our students switch between online and in-person lessons.</p></details>
+      <details><summary><span data-i="q3">Can I move or cancel a lesson?</span><svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p data-i="a3">Yes. Tell your teacher or the IF bot before the lesson and we will find a new time.</p></details>
+      <details><summary><span data-i="q4">How do I pay?</span><svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p data-i="a4">In Kazakhstan, by Kaspi. In Russia, by bank transfer. From any other country you send an enquiry first and pay nothing; IF Academy then writes to agree how you pay. You get a receipt for every payment.</p></details>
+      <details><summary><span data-i="q5">Do you prepare for IELTS online?</span><svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p data-i="a5">Yes. IELTS students get full practice tests, and the AI examiner marks speaking straight away; your teacher reviews writing and speaking with you in the live lesson.</p></details>
+    </div></div>
+  </section>
+</main>
+
+<footer class="last on-navy">
+  <div class="in">
+    <div class="call"><h2 class="h1" data-i="f_h2">Your first online lesson is free.</h2><div class="r"><p class="lead" data-i="f_p">Write to us. We will check your level, answer your questions and book a time that suits you.</p><div class="btns"><a class="btn gold" href="https://t.me/abliem?text=Hello%21%20I%20would%20like%20a%20free%20trial%20online%20lesson%20at%20IF%20Academy." target="_blank" rel="noopener"><span data-i="cta_tg">Write in Telegram</span></a><a class="btn line" href="https://wa.me/77073810988?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D0%BF%D0%BE%D0%B4%D1%80%D0%BE%D0%B1%D0%BD%D0%B5%D0%B5%20%D0%BE%20%D0%BA%D1%83%D1%80%D1%81%D0%B0%D1%85%20IF%20Academy.%20%D0%9F%D1%80%D0%B8%D1%88%D0%BB%D0%B8%D1%82%D0%B5%2C%20%D0%BF%D0%BE%D0%B6%D0%B0%D0%BB%D1%83%D0%B9%D1%81%D1%82%D0%B0%2C%20%D0%B1%D1%80%D0%BE%D1%88%D1%8E%D1%80%D1%83%20%D1%81%20%D1%86%D0%B5%D0%BD%D0%B0%D0%BC%D0%B8.%20/%20Hello%21%20I%20would%20like%20details%20about%20IF%20Academy%20courses%20%E2%80%94%20please%20send%20me%20the%20brochure%20with%20prices." target="_blank" rel="noopener"><span data-i="cta_wa">Write in WhatsApp</span></a></div></div></div>
+    <div class="cols">
+      <div><h3 data-i="fc1">Start</h3><a href="/a/placement-test/"><span data-i="nav_test">Free level test</span></a><a href="/online/apply/"><span data-i="fc_apply">Apply for a plan</span></a><a href="/me/#/register"><span data-i="fc_reg">Create account</span></a><a href="/me/#/login"><span data-i="signin">Sign in</span></a></div>
+      <div><h3 data-i="fc2">Study</h3><a href="/app/">IF App</a><a href="/a/ielts/"><span data-i="fc_ielts">IELTS Centre</span></a><a href="/online/speak/"><span data-i="speaklink">Speaking sessions</span></a><a href="/app/lingo/">IF Lingo</a></div>
+      <div><h3 data-i="fc3">School</h3><a href="/"><span data-i="home">IF Academy in Kostanay</span></a><a href="/online/teach/"><span data-i="teachwith">Teach with IF</span></a><a href="/brochure" target="_blank" rel="noopener"><span data-i="cta_br">Brochure and prices (PDF)</span></a></div>
+      <div><h3 data-i="fc4">Contact</h3><a href="https://t.me/abliem" target="_blank" rel="noopener">Telegram: @abliem</a><a href="tel:+77073810988">+7 707 381 0988</a><p data-i="addr">19 Al-Farabi Avenue, Kostanay</p></div>
+    </div>
+    <div class="end"><span>© 2026 IF Academy</span><a href="/privacy/"><span data-i="privacy">Privacy</span></a></div>
   </div>
 </footer>
 
 <script src="/if-prices.js"></script>
 <script>
-(function(){
-  var RU={brand_sub:'Онлайн-школа IF Academy',nav_lesson:'Онлайн-урок',nav_how:'Как это работает',nav_prices:'Форматы',nav_teacher:'Преподаватель',signin:'Войти',
-  hero_eyebrow:'IF Academy · Онлайн-школа',hero_h1a:'Живые уроки английского',hero_h1b:'с местными преподавателями и носителями языка,',hero_h1c:'где бы вы ни были.',
-  hero_lead:'Те же преподаватели, учебники и забота, что в нашей школе в Костанае, — на одном экране: видео, слайды урока, общая ручка и чат. Индивидуально или в маленькой группе.',
-  cta_apply:'Начать учиться онлайн',p_apply:'Все онлайн-тарифы и выбор преподавателя →',teachwith:'Преподавать в IF',speaklink:'Разговорные сессии',cta_trial:'Записаться на бесплатный пробный урок',cta_test:'Пройти бесплатный тест на уровень',stat1:'все уровни, от детей до взрослых',stat2:'учатся сейчас',stat3n:'2025',stat3:'преподаём с',
-  room_title:'B2 · Вежливые просьбы · слайд 20 из 43',room_you:'Ученик',chat1:'b) softer?',chat2:'Yes! Why?',
-  l_eyebrow:'Как проходит онлайн-урок',l_h2:'Настоящий класс, а не просто видеозвонок.',
-  f1t:'Слайды преподавателя — вживую',f1:'Вы видите каждый слайд, который показывает преподаватель, — без демонстрации экрана и размытия, с указкой и ручкой в реальном времени.',
-  f2t:'Видео и чат рядом с уроком',f2:'Лица справа, урок слева, чат для новых слов. Работает в браузере и прямо в Telegram.',
-  f3t:'Аудирование и говорение встроены',f3:'Записи включаются прямо со слайда, а в каждом юните — задания на говорение, дебаты и ролевые игры.',
-  f4t:'Ссылка приходит сама',f4:'За 15 минут до урока бот IF присылает ссылку. Одно нажатие — и вы на уроке.',
-  h_eyebrow:'Как это работает',h_h2:'От первого сообщения к свободной речи — за три шага.',
-  s1t:'Узнайте свой уровень',s1:'Пройдите бесплатный онлайн-тест и узнайте свой уровень по шкале CEFR — от A1 до C2.',
-  s2t:'Бесплатный пробный урок',s2:'Познакомьтесь с преподавателем в IF Online Classroom. Обсудим ваши цели — работа, IELTS, путешествия, школа — и выберем учебник.',
-  s3t:'Учитесь и видите прогресс',s3:'Регулярные живые уроки, домашние задания в приложении IF English и тесты с оценками после каждого юнита.',
-  t_eyebrow:'Всё в одном аккаунте',t_h2:'Инструменты, которые помогают учиться между уроками.',t1:'Живые уроки с видео, слайдами, ручкой и чатом.',t2:'Курсы, игры и новые слова для вашего уровня — в телефоне.',
-  t3t:'ИИ-экзаменатор по говорению',t3:'NOVA и ATLAS задают вопросы вслух и сразу оценивают вашу речь.',t4t:'Бот IF в Telegram',t4:'Расписание, ссылки на уроки, домашние задания и чеки — в одном чате.',
-  lx_h:'Также онлайн: китайский и испанский',zh_t:'🇨🇳 Китайский (путунхуа)',zh_p:'С нуля (A1): пиньинь, тоны, первые иероглифы и бытовое общение — в приложении IF Lingo.',es_t:'🇪🇸 Испанский',es_p:'С нуля (A1), испанский или латиноамериканский вариант: произношение, бытовые фразы и грамматика — в приложении IF Lingo.',lx_open:'Открыть IF Lingo →',p_eyebrow:'Форматы',pl1tag:'Начало',pl1t:'Только самостоятельно',pm:'/мес',pl1:'Все приложения и курсы IF вашего уровня, ИИ-практика речи и проверка. Без живых уроков с преподавателем.',choose:'Выбрать',pl2tag:'Говорите каждую неделю',pl2t:'Самостоятельно + 4 разговорные сессии',pl2:'Всё из самостоятельного, плюс 4 разговорные сессии по 30 минут с выбранным преподавателем.',pl3tag:'Выбирают чаще всего',pl3t:'Индивидуально онлайн, местный преподаватель',pl3:'8 уроков по 60 минут в месяц в IF Online Classroom с местным преподавателем + все приложения.',pl4tag:'Носитель языка',pl4t:'Индивидуально онлайн, носитель языка',pl4:'8 уроков по 60 минут в месяц с носителем английского + все приложения.',pl_note:'Также: 8 разговорных сессий за {{online.speak8}}; индивидуально с местным преподавателем 12 × 60 или 8 × 90 минут в месяц за {{online.one12}}; или занятия в группе школы онлайн.',p_lead2:'В каждый тариф входят приложение IF English, домашние задания и тесты. Оплата через Kaspi или переводом из России; на каждый платёж — чек.',nav_plans:'Тарифы и цены',hdr_apply:'Записаться',s2b_t:'Выберите тариф и преподавателя',s2b:'Заявка за пару минут: самостоятельное обучение, разговорные сессии или индивидуальные уроки, затем выбор преподавателя по профилю.',p_h2:'Выберите тариф.',p_lead:'Во всех форматах — приложение IF English, домашние задания и тесты. Оплата через Kaspi; за каждую оплату — электронный чек с подписью.',
-  p1tag:'Попробовать',p1:'Один онлайн-урок 60 минут с носителем языка.',p1a:'Любой уровень и цель',p1b:'Подходит для разовой разговорной практики',book:'Записаться',
-  p2tag:'Чаще всего выбирают',p2amt:'Индивидуально онлайн',p2:'С носителем языка 2 или 3 раза в неделю, по 60 минут.',p2a:'Свой учебник и свой темп',p2b:'General, Business или IELTS',p2c:'Ссылка на урок приходит каждый раз',ask:'Узнать цену',
-  p3tag:'Вместе',p3amt:'Маленькие группы',p3:'Занимайтесь с одной из наших групп онлайн из дома.',p3a:'То же расписание, что в школе',p3b:'Разговорная практика с одногруппниками',
-  te_eyebrow:'Ваш преподаватель',te_quote:'«Язык учат, когда им пользуются. С каждого урока ученик должен уходить, умея сказать то, чего не мог сказать раньше».',
-  te_bio:'Основатель и директор IF Academy, преподаватель — носитель английского языка. Родом из Гамбии, более 14 лет преподаёт в Африке, России и Казахстане, в том числе корпоративные программы для «Лукойла» и «Росатома».',
-  c1:'Носитель языка',c2:'14+ лет преподавания',c3:'DBA, Университет Maqsut Narikbayev',
-  q_h2:'Вопросы перед началом.',q1:'Что нужно для онлайн-урока?',a1:'Телефон, планшет или компьютер с камерой, наушники и стабильный интернет. Ничего устанавливать не нужно: урок открывается в браузере или в Telegram.',
-  q2:'Это так же хорошо, как в школе?',a2:'Вы занимаетесь по тем же учебникам, слайдам и тестам, что и ученики в классе, с тем же преподавателем. Многие наши ученики совмещают онлайн и очные уроки.',
-  q3:'Можно перенести или отменить урок?',a3:'Да. Сообщите преподавателю или боту IF до урока, и мы подберём новое время.',
-  q4:'Как оплатить?',a4:'Переводом или счётом Kaspi. После каждой оплаты в боте IF приходит электронный чек с подписью.',
-  q5:'Готовите к IELTS онлайн?',a5:'Да. Ученики IELTS проходят полные пробные тесты, ИИ-экзаменатор сразу оценивает говорение, а преподаватель разбирает письмо и речь с вами на живом уроке.',
-  cta_br:'Брошюра и цены (PDF)',f_h2:'Первый онлайн-урок — бесплатно.',f_p:'Напишите нам в Telegram или WhatsApp. Мы определим ваш уровень, ответим на вопросы и подберём удобное время.',cta_tg:'Написать в Telegram',cta_wa:'Написать в WhatsApp',
-  addr:'Аль-Фараби 19, Костанай',home:'Основной сайт',privacy:'Конфиденциальность'};
-  var EN={};document.querySelectorAll('[data-i]').forEach(function(e){EN[e.dataset.i]=e.textContent});
-  function set(l,keep){document.documentElement.lang=l;var D=l==='ru'?RU:EN,P=window.IF_PRICES;document.querySelectorAll('[data-i]').forEach(function(e){var v=D[e.dataset.i];if(v!=null)e.textContent=P?P.tx(v,l):v});if(P)P.fill(l);
-    document.querySelectorAll('.lang button').forEach(function(b){b.classList.toggle('on',b.dataset.l===l)});if(!keep)try{localStorage.setItem('if_lang',l)}catch(e){}}
-  document.querySelectorAll('.lang button').forEach(function(b){b.onclick=function(){set(b.dataset.l)}});
-  var saved=null;try{saved=localStorage.getItem('if_lang')}catch(e){}
-  var q=new URLSearchParams(location.search).get('lang');set(q==='ru'||q==='en'?q:saved==='ru'||saved==='kk'?'ru':(saved?'en':(/^(ru|kk)/i.test(navigator.language||'')?'ru':'en')),true);
-})();
+/* Russian texts; the English ones are read from the page itself. */
+var RU={
+ "brand_sub": "IF Academy, Костанай",
+ "nav_courses": "Курсы",
+ "nav_lesson": "Онлайн-урок",
+ "nav_plans": "Тарифы",
+ "nav_teacher": "Преподаватели",
+ "signin": "Войти",
+ "hdr_apply": "Записаться",
+ "nav_test": "Бесплатный тест уровня",
+ "home": "IF Academy в Костанае",
+ "h1a": "Учите английский онлайн.",
+ "h1b": "Говорите вживую.",
+ "hero_lead": "Учитесь в приложении в своём темпе. А на живом уроке — говорите с преподавателем.",
+ "cta_test": "Пройти бесплатный тест",
+ "cta_plans": "Смотреть тарифы",
+ "d_label": "Демо живого урока",
+ "g_h": "Какая у вас цель?",
+ "g_lead": "Выберите цель и попробуйте настоящий урок из курса.",
+ "t_ge": "Общий английский",
+ "t_be": "Бизнес-английский",
+ "g_ge_h": "Английский для жизни — с первых слов.",
+ "g_ge_r0": "Лексика и грамматика",
+ "g_ge_d0": "Юниты вашего уровня",
+ "g_ge_r1": "Аудирование и речь",
+ "g_ge_d1": "Записи и задания на говорение",
+ "g_ge_r2": "Прогресс",
+ "g_ge_d2": "Тест после каждого юнита",
+ "g_try": "Попробовать урок",
+ "g_course": "Посмотреть курс",
+ "g_free": "Первый юнит открыт без регистрации.",
+ "g_be_h": "Английский для встреч, а не для учебника.",
+ "g_be_r0": "Встречи",
+ "g_be_d0": "Повестка, мнения, решения",
+ "g_be_r1": "Презентации",
+ "g_be_d1": "Чёткая структура и подача",
+ "g_be_r2": "Переписка",
+ "g_be_d2": "Верный тон в письме",
+ "g_ie_h": "Четыре навыка, один целевой балл.",
+ "g_ie_r0": "Чтение и аудирование",
+ "g_ie_d0": "Полные пробные тесты",
+ "g_ie_r1": "Говорение",
+ "g_ie_d1": "ИИ-экзаменатор сразу оценивает",
+ "g_ie_r2": "Письмо",
+ "g_ie_d2": "Разбор с преподавателем",
+ "j_h": "Как каждая неделя ведёт вперёд",
+ "j1t": "Самостоятельно",
+ "j1": "Новые слова и грамматика в IF App — в телефоне.",
+ "j2t": "Живая речь",
+ "j2": "Говорите с преподавателем в IF Online Classroom.",
+ "j3t": "Практика",
+ "j3": "Домашнее задание и ответы NOVA и ATLAS — ИИ-экзаменаторам по говорению.",
+ "j4t": "Прогресс",
+ "j4": "Тест по юниту — и ваши оценки перед глазами.",
+ "l_cap": "Из нашего класса в Костанае",
+ "l_cap2": "Онлайн — те же учебники, слайды и тесты.",
+ "l_h2": "Настоящий класс, а не просто видеозвонок.",
+ "f1t": "Слайды преподавателя — вживую",
+ "f1": "Указка и ручка движутся вместе с объяснением.",
+ "f2t": "Видео и чат рядом с уроком",
+ "f2": "Работает в браузере и прямо в Telegram.",
+ "f3t": "Аудирование и говорение встроены",
+ "f3": "Записи включаются со слайда, есть ролевые игры и дебаты.",
+ "f4t": "Ссылка приходит сама",
+ "f4": "Бот IF присылает её за 15 минут до урока.",
+ "p_h2": "Выберите тариф",
+ "w_kz": "Казахстан",
+ "w_ru": "Россия",
+ "w_ot": "Другая страна",
+ "n_self": "Самостоятельно",
+ "s_self": "Все приложения и курсы IF вашего уровня, ИИ-практика речи и проверка. Без живых уроков.",
+ "pm": "в месяц",
+ "k_speak": "Самостоятельно + разговор",
+ "k_speak_p": "Всё из самостоятельного, плюс живые сессии по 30 минут с выбранным преподавателем.",
+ "n_speak4": "4 сессии",
+ "s_speak4": "4 × 30 минут",
+ "n_speak8": "8 сессий",
+ "s_speak8": "8 × 30 минут, примерно 2 раза в неделю",
+ "k_one": "Индивидуально с преподавателем",
+ "k_one_p": "Живые уроки в IF Online Classroom и все приложения IF.",
+ "n_one8": "Местный преподаватель",
+ "s_one8": "8 уроков по 60 минут",
+ "n_one12": "Местный преподаватель, 3 раза в неделю",
+ "s_one12": "12 уроков по 60 минут",
+ "n_one8x90": "Местный преподаватель, длинные уроки",
+ "s_one8x90": "8 уроков по 90 минут",
+ "n_one8n": "Носитель языка",
+ "s_one8n": "8 уроков по 60 минут",
+ "p_apply": "Записаться и выбрать преподавателя",
+ "p_group": "Узнать про онлайн-занятия с группой школы",
+ "te_quote": "«Язык учат, когда им пользуются. С каждого урока ученик должен уходить, умея сказать то, чего не мог сказать раньше».",
+ "te_bio": "Основатель и директор IF Academy, преподаватель — носитель английского языка. Родом из Гамбии, более 14 лет преподаёт в Африке, России и Казахстане, в том числе корпоративные программы для «Лукойла» и «Росатома».",
+ "te_c": "TESOL · DBA, Университет Maqsut Narikbayev",
+ "lx_h": "Также онлайн: китайский и испанский",
+ "lx_p": "С нуля (A1) в приложении IF Lingo: китайский — пиньинь, тоны и первые иероглифы; испанский — вариант Испании или Латинской Америки.",
+ "lx_open": "Открыть IF Lingo",
+ "q_h2": "Перед началом",
+ "q1": "Что нужно для онлайн-урока?",
+ "a1": "Телефон, планшет или компьютер с камерой, наушники и стабильный интернет. Ничего устанавливать не нужно: урок открывается в браузере или в Telegram.",
+ "q2": "Это так же хорошо, как в школе?",
+ "a2": "Вы занимаетесь по тем же учебникам, слайдам и тестам, что и ученики в классе, с тем же преподавателем. Многие наши ученики совмещают онлайн и очные уроки.",
+ "q3": "Можно перенести или отменить урок?",
+ "a3": "Да. Сообщите преподавателю или боту IF до урока, и мы подберём новое время.",
+ "q4": "Как оплатить?",
+ "a4": "В Казахстане — через Kaspi. В России — банковским переводом. Из другой страны вы сначала отправляете заявку и ничего не платите; затем IF Academy напишет, чтобы договориться о способе оплаты. На каждый платёж — чек.",
+ "q5": "Готовите к IELTS онлайн?",
+ "a5": "Да. Ученики IELTS проходят полные пробные тесты, ИИ-экзаменатор сразу оценивает говорение, а преподаватель разбирает письмо и речь с вами на живом уроке.",
+ "f_h2": "Первый онлайн-урок — бесплатно.",
+ "f_p": "Напишите нам. Мы определим ваш уровень, ответим на вопросы и подберём удобное время.",
+ "cta_tg": "Написать в Telegram",
+ "cta_wa": "Написать в WhatsApp",
+ "fc1": "Начать",
+ "fc_apply": "Записаться на тариф",
+ "fc_reg": "Создать аккаунт",
+ "fc2": "Учёба",
+ "fc_ielts": "Центр IELTS",
+ "speaklink": "Разговорные сессии",
+ "fc3": "Школа",
+ "teachwith": "Преподавать в IF",
+ "cta_br": "Брошюра и цены (PDF)",
+ "fc4": "Контакты",
+ "addr": "Аль-Фараби 19, Костанай",
+ "privacy": "Конфиденциальность",
+ "w_l": "Откуда вы будете учиться?"
+};
 </script>
+<script src="/landing/online.js"></script>
 </body>
 </html>
