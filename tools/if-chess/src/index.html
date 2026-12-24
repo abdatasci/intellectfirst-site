@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>IF Chess Club</title>
+<meta name="description" content="Play chess with people who tell you their plans in English. Understand them, and you can stop them.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#24303f">
+<!-- This page opts out of the scripts that scripts/build.mjs adds to other pages: /voice.js (paid voice service), /tg.js (sign-in) and if-nav.js. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800&family=Fraunces:opsz,wght@9..144,700&display=swap">
+<style>/*CSS*/</style>
+</head>
+<body data-no-nav>
+<canvas id="view" aria-label="The chess board" tabindex="0"></canvas>
+<div id="hud">
+  <div id="top"><div class="ttl"><b id="nm"></b><span id="sc"></span></div><button class="rnd" id="bmap" aria-label="Back to the club">MAP</button><button class="rnd" id="bset" aria-label="Settings">COG</button></div>
+  <section id="say" aria-live="polite"></section>
+  <div id="acts"></div>
+  <div id="toast" role="status"></div>
+</div>
+<main id="home" class="scr"></main><div id="panel" class="scr" role="dialog" aria-modal="true"></div>
+<div id="load" class="scr on"><h1>Chess Club</h1><div class="bar"><i id="loadb"></i></div></div>
+<!--SCRIPT-->
+</body>
+</html>

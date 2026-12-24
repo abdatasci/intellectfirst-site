@@ -27,7 +27,7 @@ header p{margin:2px 0 0;color:var(--gold2);font-size:13.5px}
 .modes a.on small{color:rgba(20,33,61,.75)}
 main{flex:1;min-height:0;display:flex}
 iframe{flex:1;width:100%;border:0;background:var(--bg)}
-@media (max-width:640px){header{padding:10px 12px;gap:10px}header p{display:none}.modes{width:100%}.modes a{flex:1;justify-content:center;padding:8px}.modes a small{display:none}}
+@media (max-width:640px){header{padding:10px 12px;gap:10px}header p{display:none}.modes{width:100%}.modes a{flex:1;justify-content:center;padding:8px}.modes a small{display:none}.modes{gap:4px}.modes a{gap:6px}.modes a b{font-size:14px}}
 </style>
 </head>
 <body>
@@ -36,12 +36,13 @@ iframe{flex:1;width:100%;border:0;background:var(--bg)}
   <nav class="modes" aria-label="Mode">
     <a href="#quest" data-m="quest"><span class="i">🗺️</span><span><b>Quest</b><small>The units in order, as an adventure</small></span></a>
     <a href="#practice" data-m="practice"><span class="i">🧩</span><span><b>Practice</b><small>Any unit · any game</small></span></a>
+    <a href="#castle" data-m="castle"><span class="i">🏰</span><span><b>Storm Castle</b><small>New · when, while, until, unless</small></span></a>
   </nav>
 </header>
 <main><iframe id="f" title="Grammar games" allow="autoplay; fullscreen"></iframe></main>
 <script>
 (function () {
-  var SRC = { quest: '/a/grammar-in-use-quest/index.html', practice: '/a/grammar-game-centre/index.html' };
+  var SRC = { quest: '/a/grammar-in-use-quest/index.html', practice: '/a/grammar-game-centre/index.html', castle: '/a/grammar-arena/storm-castle/index.html' };
   var f = document.getElementById('f');
   function pick() {
     var m = (location.hash || '').slice(1);

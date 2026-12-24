@@ -191,6 +191,7 @@ body.in-lesson .ifnav{display:none!important}
 .card.locked{opacity:.72}
 .lockb{position:absolute;top:10px;right:10px;font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--line);color:var(--ink)}
 .lockb.free{background:var(--ok-bg);color:#2f9d65}
+.card p.advn,.join p.advn{align-self:flex-start;margin:2px 0 0;font-size:14px;font-weight:600;color:var(--ink)}.advn b{display:inline-block;margin-right:6px;padding:2px 9px;border-radius:999px;background:#1f5a8a;color:#fff;font-size:12px;font-weight:700}
 .taster{display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:space-between;background:var(--card);border:2px solid #e3c55a;border-radius:18px;padding:14px 18px;margin:6px 0 16px}
 .taster b{display:block;color:var(--ink);margin-bottom:3px}.taster span{font-size:14px;color:var(--soft)}
 .taster>div{flex:1;min-width:240px}

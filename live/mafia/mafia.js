@@ -242,7 +242,7 @@
     view.innerHTML = '<div class="mf-c" style="max-width:420px;margin:0 auto"><p class="mf-eyebrow">IF Live</p><h1 class="mf-h1">Mafia</h1><p class="mf-sub">Enter the game PIN from the host’s screen and your first name.</p>' +
       '<input class="mf-inp" id="pin" inputmode="numeric" maxlength="6" placeholder="Game PIN" value="' + esc(pin) + '"><input class="mf-inp" id="nm" maxlength="16" placeholder="Your name" value="' + esc(name) + '" autocomplete="given-name">' +
       (err ? '<p style="color:#ff9d94">' + esc(err) + '</p>' : '') + '<button class="btn" id="go" style="width:100%;margin-top:8px">Join the game</button>' +
-      '<p class="mf-sub" style="margin-top:22px">Want to start a game?</p><a class="btn ghost" href="?host=1">Host a game</a></div>';
+      '<p class="mf-sub" style="margin-top:22px">Want to start a game?</p><a class="btn ghost" href="?host=1">Host a game</a><a class="mf-adv" href="/live/mafia/snowed-in/"><b>New: Snowed In</b><span>One phone for the whole group. Repair a hotel in the snow and find out who secretly wants to stay. Nobody is removed from the game.</span></a></div>';
     $('#go').onclick = function () {
       var p = $('#pin').value.replace(/\D/g, ''), n = $('#nm').value.trim().slice(0, 16);
       if (p.length !== 6 || !n) return joinForm(p, n, 'Enter the 6-digit PIN and your name.');
@@ -278,7 +278,7 @@
   var saveG = function () { G.at = Date.now(); L.ls.set('mafia.host', G); };
   function say(text) {
     if (!voiceOn || !window.speechSynthesis) return;
-    try { speechSynthesis.cancel(); L.speak(text, G.players.map(function (p) { return p.name; }), { rate: .92, pitch: .9 }); } catch (e) {}
+    try { speechSynthesis.cancel(); L.speak(text, G.players.map(function (p) { return p.name; }), { rate: .92, pitch: .9, recorded: true }); } catch (e) {}
   }
   function deck(n) {
     var m = mafiaCount(n), d = [], room = n - m, i;

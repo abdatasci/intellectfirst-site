@@ -20,7 +20,7 @@
   };
   function say(text) {
     if (L.ls.get('mystery.voice') === false || !window.speechSynthesis) return;
-    try { speechSynthesis.cancel(); L.speak(text, [], { rate: .92 }); } catch (e) {}
+    try { speechSynthesis.cancel(); L.speak(text, [], { rate: .92, recorded: true }); } catch (e) {}
   }
   var statement = function (c, ch) { return '<p><i>Who:</i> ' + esc(ch.s.why) + '</p><p><i>' + esc(c.times[0]) + ':</i> ' + esc(ch.s.t1) + '</p><p><i>' + esc(c.times[1]) + ':</i> ' + esc(ch.s.t2) + '</p><p><i>Also:</i> ' + esc(ch.s.extra) + '</p>'; };
 
@@ -97,7 +97,7 @@
     view.innerHTML = '<div class="mf-c" style="max-width:420px;margin:0 auto"><p class="mf-eyebrow">IF Live</p><h1 class="mf-h1">Mystery</h1><p class="mf-sub">Enter the game PIN from the host’s screen and your first name.</p>' +
       '<input class="mf-inp" id="pin" inputmode="numeric" maxlength="6" placeholder="Game PIN" value="' + esc(pin) + '"><input class="mf-inp" id="nm" maxlength="16" placeholder="Your name" value="' + esc(name) + '" autocomplete="given-name">' +
       (err ? '<p style="color:#ff9d94">' + esc(err) + '</p>' : '') + '<button class="btn" id="go" style="width:100%;margin-top:8px">Join the game</button>' +
-      '<div class="mf-row" style="margin-top:24px"><a class="btn ghost" href="?host=1">Host a game</a><a class="btn ghost" href="?solo=1">Play alone</a></div></div>';
+      '<div class="mf-row" style="margin-top:24px"><a class="btn ghost" href="?host=1">Host a game</a><a class="btn ghost" href="?solo=1">Play alone</a></div><a class="mf-adv" href="/live/mystery/night-train/"><b>New: The Night Train</b><span>One phone or one big screen. Every team searches a different carriage, then you share what you found and name the thief before sunrise.</span></a></div>';
     $('#go').onclick = function () {
       var p = $('#pin').value.replace(/\D/g, ''), n = $('#nm').value.trim().slice(0, 16);
       if (p.length !== 6 || !n) return joinForm(p, n, 'Enter the 6-digit PIN and your name.');

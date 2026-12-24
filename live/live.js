@@ -249,10 +249,10 @@
      tools/voice/live-lines.mjs lists the fixed sentences so they can be recorded ahead (split the same way as here). */
   LIVE.sentences = function (t) { return String(t || '').replace(/\s+/g, ' ').trim().split(/(?<=[.!?])\s+(?=[A-Z0-9‘'"“(])/).filter(Boolean); };
   LIVE.speak = function (text, names, o) {
-    if (!window.speechSynthesis) return; o = o || {};
+    if (!window.speechSynthesis) return; o = o || {}; if (o.recorded && !speechSynthesis.__ifVoice) return;   // recorded: a saved voice or nothing, never the browser's own (Mafia Live, Mystery Live)
     var ns = (names || []).map(function (n) { return String(n || '').trim().toLowerCase(); }).filter(function (n) { return n.length > 1; });
     LIVE.sentences(text).forEach(function (s) {
-      var u = new SpeechSynthesisUtterance(s), low = s.toLowerCase(); u.lang = 'en-GB'; u.rate = o.rate || 1; if (o.pitch) u.pitch = o.pitch;
+      var u = new SpeechSynthesisUtterance(s), low = s.toLowerCase(); u.lang = 'en-GB'; u.rate = o.rate || 1; if (o.recorded) u.ifNoRobot = true; if (o.pitch) u.pitch = o.pitch;
       if (ns.some(function (n) { return low.indexOf(n) >= 0; })) u.ifTemp = true;
       speechSynthesis.speak(u);
     });
