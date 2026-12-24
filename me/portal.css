@@ -831,6 +831,9 @@ header.top .nav a,header.top .nav summary{white-space:nowrap}
 .rvpill{display:none}
 .room:fullscreen .rvpill:not([hidden]),.room.fsx .rvpill:not([hidden]){display:block;position:fixed;right:16px;top:12px;z-index:70;background:#13224A;color:#fff;border:1px solid rgba(201,162,39,.8);border-radius:999px;padding:10px 18px;font:600 15px/1 inherit;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.35)}
 /* IF General English C1 (13 Dec 2026): video and podcast inside the app, and Duolingo-style key-word flashcards */
+.pstage.inking .qrl a,.pstage.boarding .qrl a{pointer-events:none}.pstage.boarding .qrl{display:none}
+.qrl{z-index:1;position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}.qrl a{pointer-events:auto;cursor:pointer;outline:none}.qrl .qrc{fill:transparent}.qrl .qrb{fill:#1a2744;stroke:#e0b94f;stroke-width:2.5}.qrl path{fill:#f2cf6b}.qrl text{fill:#fff;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:800}
+.qrl a:hover .qrb{fill:#2b3d68}.qrl a:focus-visible .qrb{stroke:#fff;stroke-width:5}
 .ifchip{position:absolute;left:14px;bottom:14px;z-index:4;border:0;border-radius:14px;padding:11px 18px;font:800 15px/1 system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff;background:#58cc02;box-shadow:0 4px 0 #58a700;cursor:pointer;letter-spacing:.01em}
 .ifchip:hover{filter:brightness(1.05)}.ifchip:active{transform:translateY(3px);box-shadow:0 1px 0 #58a700}
 .ifinv{position:absolute;left:14px;bottom:14px;z-index:4;display:flex;align-items:center;gap:12px;background:#fff;border:2px solid #e5e5e5;border-radius:18px;padding:12px 14px;box-shadow:0 6px 20px rgba(0,0,0,.12);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;max-width:calc(100% - 28px)}
