@@ -32,7 +32,7 @@ const T = {
     const done = await wait(async () => {
       await Promise.all(P.map(p => p.evaluate(() => { const b = [...document.querySelectorAll('[data-a],[data-o],.ans button,button.ans,.opts button')].filter(x => x.offsetParent && !x.disabled); if (b.length > 1 && !window.__hit) { window.__hit = 1; b[Math.random() * b.length | 0].click(); setTimeout(() => { window.__hit = 0; }, 900); } }).catch(() => {})));
       if (q === 1 && !reloaded) { reloaded = 1; await P[2].reload(); }
-      for (const id of ['toboard', 'nextq']) { const b = h.locator('#' + id); if (await b.count()) { if (id === 'nextq') q++; await b.click().catch(() => {}); } } shown = await text(h); return [...S.stores.live.keys()].some(k => k.startsWith('res/') && k.endsWith(pin));
+      await new Promise(r => setTimeout(r, 300)); for (const id of ['toboard', 'nextq']) { /* a teacher is never quicker than this: the phones need 250 ms to show “Answer sent” */ const b = h.locator('#' + id); if (await b.count()) { if (id === 'nextq') q++; await b.click().catch(() => {}); } } shown = await text(h); return [...S.stores.live.keys()].some(k => k.startsWith('res/') && k.endsWith(pin));
     }, 60000, 400); ok(done, 'IF Live: the game reaches the final scores and they are saved' + (done ? '' : ' | ' + shown.replace(/\s+/g, ' ').slice(0, 300))); const r = done && JSON.parse([...S.stores.live.entries()].find(([k]) => k.startsWith('res/'))[1]); ok(r && r.players.length === 4 && r.players.every(p => p.answered >= 2), 'IF Live: all 4 results are there, also for the phone that reloaded ' + (r ? r.players.map(p => p.name + ' ' + p.answered + '/' + p.correct).join(', ') : ''));
   },
   async kart() {
