@@ -21,7 +21,7 @@ const T = {
     ok(await send(g.token, `live:${r.room.pin}:h`) === 403, 'a player cannot speak as the host'); ok(await send(g.token, `live:${r.room.pin}:p`) === 204, 'a player can speak to the host'); ok(await send(g.token, 'live:123456:p') === 403, 'a player cannot speak in another room');
     ok(await send({ ...g.token, capability: JSON.stringify({ [`live:${r.room.pin}:h`]: ['publish'] }) }, `live:${r.room.pin}:h`) === 403, 'a changed token is refused'); ok(!JSON.stringify(g).includes('made-up-secret'), 'the key is never sent to a browser');
     ok((await j('token', { pin: r.room.pin, as: 'host' }))[0] === 401, 'a player cannot take over the room');
-    const x = await j('join', { pin: r.room.pin, pid: '<img>' }); ok(/^p-[a-z0-9]+$/.test(x[1].pid), 'a made-up player number is replaced'); S.refused.length = 0;
+    const x = await j('join', { pin: r.room.pin, pid: '<img>' }); ok(/^p-[a-z0-9]+$/.test(x[1].pid), 'a made-up player number is replaced'); S.refused.length = 0; S.stores.live.clear();
   },
   async mafia() { await party('mafia', 5); }, async mystery() { await party('mystery', 4); },
   async live() {
