@@ -939,6 +939,7 @@
   var CAL = { from: null, teacher: '' };
   function mondayOf(d) { var x = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate())); x.setUTCDate(x.getUTCDate() - ((x.getUTCDay() + 6) % 7)); return x.toISOString().slice(0, 10); }
   function addDays(s, n) { var x = new Date(s + 'T00:00:00Z'); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); }
+  function fmtD(s) { return String(s || '').slice(8) + '.' + String(s || '').slice(5, 7); }
   async function vCalendar(start) {
     setNav('calendar'); if (!staff()) return go('#/');
     var today = new Date(Date.now() + 5 * 3600e3).toISOString().slice(0, 10);
@@ -947,7 +948,6 @@
     var d; try { d = await api('teach/calendar?from=' + CAL.from + '&days=7' + (CAL.teacher ? '&teacher=' + encodeURIComponent(CAL.teacher) : '')); } catch (e) { view.innerHTML = '<div class="empty" style="margin-top:30px">The calendar could not be loaded.</div>'; return; }
     var days = []; for (var i = 0; i < 7; i++) days.push(addDays(CAL.from, i));
     var DN = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-    var fmtD = function (s) { return s.slice(8) + '.' + s.slice(5, 7); };
     var stCls = function (l) { return l.movedTo ? 'moved' : l.state === 'cancelled' ? 'cancelled' : l.kind === 'extra' ? 'extra' : l.kind === 'moved' ? 'movedin' : l.state === 'in' || l.state === 'in-late' ? 'done' : l.state === 'missed' ? 'missed' : ''; };
     var tag = function (l) { if (l.coverFor && !l.movedTo && l.state !== 'cancelled') { var base0 = tag0(l); return '🔁 ' + (l.coverForName ? (l.teacherId === d.me ? 'Covering for ' + l.coverForName : l.teacher + ' covers for ' + l.coverForName) : 'Cover: ' + l.teacher) + (base0 ? ' · ' + base0 : ''); } return tag0(l); };
     var tag0 = function (l) { return l.movedTo ? '→ moved to ' + fmtD(l.movedTo.date) + ' ' + l.movedTo.start : l.state === 'cancelled' ? 'Cancelled' : l.kind === 'extra' ? 'Extra lesson' : l.kind === 'moved' ? 'Moved from ' + fmtD(l.movedFrom.date) + ' ' + l.movedFrom.start : l.state === 'in' ? '✓ Checked in' : l.state === 'in-late' ? '⏱ Late check-in' : l.state === 'missed' ? 'No check-in' : ''; };
@@ -1077,7 +1077,7 @@
       var href;
       if (key.charAt(0) === '#') { if (role() !== 'admin') return ''; href = key; }
       else { var a = src(key); if (!a) return ''; href = a.getAttribute('href'); used[key] = 1; }
-      return '<a href="' + esc(href) + '"' + (key === 'home' ? ' aria-current="page"' : '') + '><span class="sx-ico" aria-hidden="true">' + esc(glyph) + '</span>' + esc(label) + '</a>';
+      return sxNavLink(href, label, glyph);
     }
     SX_NAV[kind].forEach(function (g) {
       var links = g[1].map(function (x) { return link(x[0], x[1], x[2]); }).join('');
@@ -1085,11 +1085,63 @@
     });
     // anything else the header offers this account stays reachable
     var rest = Array.prototype.filter.call(document.querySelectorAll('#nav a[data-nav]'), function (a) { return !a.hidden && !used[a.dataset.nav]; });
-    if (rest.length) h += '<p class="sx-side-label">More</p>' + rest.map(function (a) { return '<a href="' + esc(a.getAttribute('href')) + '"><span class="sx-ico" aria-hidden="true">·</span>' + esc(a.textContent.trim()) + '</a>'; }).join('');
+    if (rest.length) h += '<p class="sx-side-label">More</p>' + rest.map(function (a) { return sxNavLink(a.getAttribute('href'), a.textContent.trim(), '·'); }).join('');
     if (kind === 'director') h += '<button type="button" class="sx-side-ai" onclick="window.IFAdminAI&&IFAdminAI.open()"><span class="sx-ico" aria-hidden="true">✦</span>AI assistant</button>';
     var title = { teacher: 'Teacher workspace', manager: 'Manager workspace', director: 'Director workspace' }[kind];
     return '<aside class="sx-side" aria-label="' + title + '"><div class="sx-side-head"><span class="sx-mark" aria-hidden="true">IF</span><b>' + title + '</b>' +
       '<button type="button" class="sx-menu-btn" aria-expanded="false" aria-controls="sx-side-nav">Menu</button></div><nav id="sx-side-nav" aria-label="' + title + ' pages">' + h + '</nav></aside>';
+  }
+  // Keep the role-specific navigation outside #view, which each route replaces.
+  // External tools open separately so the original staff workspace stays available.
+  function sxNavLink(href, label, glyph) {
+    var external = href.charAt(0) !== '#';
+    return '<a href="' + esc(href) + '"' + (external ? ' target="_blank" rel="noopener" title="Opens in a new tab"' : '') + '><span class="sx-ico" aria-hidden="true">' + esc(glyph) + '</span><span class="sx-link-label">' + esc(label) + '</span>' + (external ? '<span class="sx-external" aria-label="opens in a new tab">↗</span>' : '') + '</a>';
+  }
+  function sxWorkspace(parts) {
+    var key = parts[0], kind = sxKind(), shell = document.getElementById('sx-workspace');
+    var allowed = ['', 'calendar', 'classes', 'class', 'student', 'activity', 'admin', 'classroom', 'books', 'play', 'assistant', 'materials', 'results', 'teacher', 'teachers', 'staff'];
+    var show = kind && USER && !(ME.profile && ME.profile.mustChange) && allowed.indexOf(key) !== -1;
+    if (!show) {
+      if (shell) { var host = document.getElementById('ifaHost'); shell.parentNode.insertBefore(view, shell); if (host && shell.contains(host)) shell.parentNode.insertBefore(host, shell); shell.remove(); }
+      return;
+    }
+    if (!shell) {
+      shell = document.createElement('div'); shell.id = 'sx-workspace'; shell.className = 'sx-workspace';
+      view.parentNode.insertBefore(shell, view);
+      var content = document.createElement('div'); content.className = 'sx-content'; shell.appendChild(content); content.appendChild(view);
+      var host = document.getElementById('ifaHost'); if (host) content.appendChild(host);
+    }
+    if (shell.dataset.kind !== kind) {
+      var old = shell.querySelector('.sx-side'); if (old) old.remove();
+      shell.insertAdjacentHTML('afterbegin', sxSidebar(kind)); shell.dataset.kind = kind;
+      if (!shell.querySelector('.sx-skip')) {
+        shell.insertAdjacentHTML('afterbegin', '<a class="sx-skip" href="#view">Skip to content</a>');
+        shell.querySelector('.sx-skip').onclick = function(e) {
+          e.preventDefault(); var t = document.querySelector(this.getAttribute('href')); if (t) { t.focus({preventScroll:true}); t.scrollIntoView({block:'start'}); }
+        };
+      }
+      var side = shell.querySelector('.sx-side'), mb = side.querySelector('.sx-menu-btn');
+      function menu(open) { mb.setAttribute('aria-expanded', String(open)); side.classList.toggle('open', open); }
+      mb.onclick = function () { menu(mb.getAttribute('aria-expanded') !== 'true'); };
+      side.addEventListener('keydown', function (e) { if (e.key === 'Escape' && side.classList.contains('open')) { menu(false); mb.focus(); } });
+      side.addEventListener('click', function (e) { if (e.target.closest('a[href^="#/"]') && side.classList.contains('open')) menu(false); });
+    }
+    var skip = shell.querySelector('.sx-skip'); skip.href = key === '' ? '#sx-today' : '#view'; skip.textContent = key === '' ? 'Skip to today' : 'Skip to content';
+    // Select the most specific menu destination, with sensible parents for detail pages.
+    var target = '#/' + parts.join('/');
+    if (key === 'class' || key === 'student') target = '#/classes';
+    if (key === 'books' || key === 'play') target = '#/classroom';
+    if (key === 'teacher') target = '#/teachers';
+    if (key === 'staff') target = '#/admin';
+    var links = Array.prototype.slice.call(shell.querySelectorAll('.sx-side a[href^="#/"]'));
+    var match = links.filter(function (a) { var h = a.getAttribute('href'); return h === target || (h !== '#/' && target.indexOf(h + '/') === 0); })
+      .sort(function (a,b) { return b.getAttribute('href').length - a.getAttribute('href').length; })[0];
+    if (!match && key === 'admin') match = links.find(function (a) { return a.getAttribute('href') === '#/admin/overview'; });
+    links.forEach(function (a) { if (a === match) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    if (match) {
+      var side = shell.querySelector('.sx-side'), rect = match.getBoundingClientRect(), sr = side.getBoundingClientRect();
+      if (rect.height && (rect.bottom > sr.bottom || rect.top < sr.top)) side.scrollTop += rect.top - sr.top - 56;
+    }
   }
   function sxTop(kind, p) {
     var now = kzNow(), hr = now.getUTCHours(), first = String(p.name || '').trim().split(/\s+/)[0] || 'there';
@@ -1115,7 +1167,7 @@
     var rest = Array.prototype.slice.call(home.children).filter(function (n) { return n !== cols; });   // notices (access band and the like), kept in order
     cols.remove(); rest.forEach(function (n) { n.remove(); });
     var tc = ME.teaching || [];
-    home.innerHTML = '<a class="sx-skip" href="#sx-today">Skip to today</a>' + sxSidebar(kind) + '<div class="sx-main" id="sx-main">' + sxTop(kind, p) + '<div class="sx-notices"></div>' +
+    home.innerHTML = '<div class="sx-main" id="sx-main">' + sxTop(kind, p) + '<div class="sx-notices"></div>' +
       '<section class="sx-focus" id="sx-today" tabindex="-1" aria-label="Today">' + sxFocus(kind, tc) + '</section>' +
       (kind === 'director' ? '<section class="sx-analytics" aria-labelledby="sx-an-h"><div class="sx-sec-head"><div><h2 id="sx-an-h">School at a glance</h2><p>From the Business Intelligence figures. <a href="/bi/">Open full reports</a></p></div>' +
         '<div class="sx-range" role="group" aria-label="Date range">' + [7, 30, 90].map(function (n) { return '<button type="button" data-days="' + n + '" aria-pressed="' + (n === SX.days) + '">' + n + ' days</button>'; }).join('') + '</div></div><div class="sx-charts" id="sx-charts"><p class="sx-muted"><span class="spin"></span> Loading reports…</p></div></section>' : '') +
@@ -1325,16 +1377,12 @@
   function sxIndex() {
     if (SX.index) return SX.index;
     var out = [];
-    view.querySelectorAll('.sx-side nav a').forEach(function (a) { out.push({ t: a.textContent.replace(/^\W+/, '').trim(), s: 'Page', h: a.getAttribute('href') }); });
+    document.querySelectorAll('#sx-workspace .sx-side nav a').forEach(function (a) { out.push({ t: a.textContent.replace(/^\W+/, '').trim(), s: 'Page', h: a.getAttribute('href') }); });
     (ME.teaching || []).forEach(function (c) { out.push({ t: c.label, s: [c.schedule, c.room].filter(Boolean).join(' · ') || 'Class', h: '#/class/' + c.id }); });
     if (role() === 'admin' && ADMIN && ADMIN.students) ADMIN.students.forEach(function (s) { var n = ((s.first || '') + ' ' + (s.last || '')).trim(); if (n) out.push({ t: n, s: 'Student · ' + (s.classes || []).join(', '), h: s.uid ? '#/student/' + encodeURIComponent(s.id) : '#/admin/students' }); });
     return (SX.index = out);
   }
   function sxWire(home, kind) {
-    var mb = home.querySelector('.sx-menu-btn'), side = home.querySelector('.sx-side');
-    function menu(open) { mb.setAttribute('aria-expanded', String(open)); side.classList.toggle('open', open); }
-    mb.onclick = function () { menu(mb.getAttribute('aria-expanded') !== 'true'); };
-    side.addEventListener('keydown', function (e) { if (e.key === 'Escape' && side.classList.contains('open')) { menu(false); mb.focus(); } });
     home.querySelectorAll('.sx-kpi[href^="#sx-"], .sx-brief-list a[href^="#sx-"], .sx-brief-list a[href="#todaybox"]').forEach(function (a) { a.onclick = function (e) { e.preventDefault(); var t = document.querySelector(a.getAttribute('href')); if (t) { t.scrollIntoView({ block: 'start' }); } }; });
     home.addEventListener('click', function (e) {
       var a = e.target.closest('a[href^="#sx-"], .sx-skip, a[href="#todaybox"]'); if (!a) return;
@@ -1430,34 +1478,46 @@
   }
 
   /* ---------- teacher ---------- */
+  // Presentation-only filters: never request archived or extra records from the server.
+  function classClosed(c) { return !!(c.left || c.archived || c.closed || /^(closed|archived|finished)$/i.test(c.status || '')); }
+  function classLevel(c) {
+    var bk = bookOf(c.bookId), t = [c.level, c.label, bk && bk.title].filter(Boolean).join(' ');
+    var m = t.match(/\b(A0|A1|A2|B1|B2|C1|C2)\b(\s*\+)?/i);
+    return m ? (m[1] + (m[2] ? '+' : '')).toUpperCase() : (/starters|movers|flyers/i.exec(t) || ['Other'])[0].replace(/^./, function(x){return x.toUpperCase();});
+  }
   async function vClasses() {
     setNav('classes'); if (!staff()) return go('#/');
     view.innerHTML = '<p style="margin-top:30px"><span class="spin"></span></p>';
-    var d = await api('teach/classes');
-    view.innerHTML = '<section class="hero" style="padding-bottom:10px"><div class="eyebrow">' + (role() === 'admin' ? 'All classes · ' + d.classes.length : 'Teacher') + '</div><h1>' + (role() === 'admin' ? 'Classes' : 'My classes') + '</h1><div class="row" style="margin-top:12px"><button class="btn sm" id="exp">Export test results (Excel)</button></div></section>' +
-      // 3D square class blocks (director, 4 Dec 2026): one tile per class, coloured by room, tilting gently on hover
-      // the director sees every class: his own first, then each teacher's classes (4 Dec 2026)
-      (function () {
-        if (!d.classes.length) return '<div class="empty">No classes linked to your account yet.</div>';
-        var tile = function (c) {
-        var b = bookOf(c.bookId), t = teacherOf(c.teacherId), rm = String(c.room || ''), tone = /hub/i.test(rm) ? 'hub' : /lab/i.test(rm) ? 'lab' : /studio/i.test(rm) ? 'studio' : c.online ? 'online' : 'other';
-        return '<a class="cls-tile t-' + tone + '" href="#/class/' + c.id + '" aria-label="' + esc(c.label + ', ' + c.count + ' students') + '"><span class="cls-face"><span class="cls-top"><span class="cls-room">' + esc(rm || (c.online ? 'Online' : 'Class')) + '</span><span class="cls-n" title="Students">' + c.count + '</span></span>' +
-          '<b class="cls-name">' + esc(c.label) + '</b><span class="cls-when">' + esc(c.schedule || 'No timetable yet') + '</span><span class="cls-foot">' + (t ? esc(t.name) : '') + (b ? '<br><small>' + esc(b.title) + '</small>' : '') + '</span></span></a>';
-      };
-        var mine = (ME && ME.profile && ME.profile.teacherId) || '', groups = {}, order = [];
-        d.classes.forEach(function (c) { var k = c.teacherId || ''; if (!groups[k]) { groups[k] = []; order.push(k); } groups[k].push(c); });
-        if (role() !== 'admin' || order.length < 2) return '<div class="cls3d">' + d.classes.map(tile).join('') + '</div>';
-        order.sort(function (x, y) { return (x === mine ? -1 : y === mine ? 1 : 0) || (x ? 0 : 1) - (y ? 0 : 1) || groups[y].length - groups[x].length; });
-        return order.map(function (k) {
-          var t = teacherOf(k), h = k === mine ? 'My classes' : t ? esc(t.name) + '\u2019s classes' : 'No teacher assigned';
-          return '<h2 class="cls-h">' + h + ' <small>' + groups[k].length + '</small></h2><div class="cls3d">' + groups[k].map(tile).join('') + '</div>';
-        }).join('');
-      })();
-    $('#exp').onclick = function () { exportDialog('', d.classes); };
-    view.querySelectorAll('.cls-tile').forEach(function (el) {
-      el.addEventListener('pointermove', function (e) { var r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; el.style.setProperty('--ry', (x * 14) + 'deg'); el.style.setProperty('--rx', (-y * 14) + 'deg'); });
-      el.addEventListener('pointerleave', function () { el.style.setProperty('--ry', '0deg'); el.style.setProperty('--rx', '0deg'); });
-    });
+    var d = await api('teach/classes'), all = d.classes || [], active = all.filter(function(c){return !classClosed(c);});
+    var mine = ME.profile.teacherId || '', closedN = all.length - active.length;
+    var tname = function(c){var t=teacherOf(c.teacherId);return t ? t.name : 'Unassigned';};
+    var kinds = function(c){return /individual|^c-ind|^c-pv-/i.test([c.label,c.id].join(' ')) || /^c-ind|^c-pv-/.test(c.id) ? 'Individual' : 'Group';};
+    var options = function(list, f, label){return '<option value="">'+label+'</option>'+Array.from(new Set(list.map(f))).filter(Boolean).sort().map(function(x){return '<option value="'+esc(x)+'">'+esc(x)+'</option>';}).join('');};
+    view.innerHTML = '<section class="if-workspace if-class-index"><header class="ifw-header"><div><p class="ifw-kicker">Teaching workspace / Classes</p><h1>'+ (role()==='admin'?'Classes':'My classes') +'</h1><p>Find a class, open its materials or take attendance.</p></div><button id="exp" class="btn ghost sm">Export test results (Excel)</button></header>'+
+      '<div class="ifw-stats"><div><span>Active classes</span><strong>'+active.length+'</strong></div><div><span>Class enrolments</span><strong>'+active.reduce(function(n,c){return n+(Number(c.count)||0);},0)+'</strong></div><div><span>My classes</span><strong>'+active.filter(function(c){return c.teacherId===mine;}).length+'</strong></div></div>'+
+      '<section class="ifw-panel"><div class="ifw-topline"><h2>Class directory</h2><div class="ifw-switch" role="group" aria-label="Layout"><button type="button" id="ifw-grid" aria-pressed="true">Grid</button><button type="button" id="ifw-list" aria-pressed="false">List</button></div></div>'+
+      '<div class="ifw-filters"><label>Search<input id="ifw-q" type="search" placeholder="Class, teacher or course"></label><label>Level<select id="ifw-level">'+options(all,classLevel,'All levels')+'</select></label><label>Type<select id="ifw-kind">'+options(all,kinds,'All types')+'</select></label>'+
+      (role()==='admin'?'<label>Teacher<select id="ifw-teacher">'+options(all,tname,'All teachers')+'</select></label>':'')+
+      '<label>Status<select id="ifw-status"><option value="active">Active</option><option value="all">All available</option>'+(closedN?'<option value="closed">Closed / archived</option>':'')+'</select></label></div><p id="ifw-count" class="ifw-muted" role="status"></p><div id="ifw-results"></div></section></section>';
+    $('#exp').onclick=function(){exportDialog('',all);};
+    var listMode=false;
+    function tile(c) {
+      var b=bookOf(c.bookId), lv=classLevel(c), label=esc(c.label), url='#/class/'+esc(c.id), teacher=tname(c);
+      return '<article class="ifw-class-card"><div class="ifw-tags"><span class="ifw-badge">'+esc(lv)+'</span><span class="ifw-tag">'+esc(kinds(c))+'</span><span class="ifw-state '+(classClosed(c)?'past':'')+'">'+(classClosed(c)?'Closed':'Active')+'</span></div><h3><a href="'+url+'">'+label+'</a></h3><p class="ifw-course">'+esc(b?b.title:'Course not assigned')+'</p><dl><div><dt>Schedule</dt><dd>'+esc(c.schedule||'Not set')+'</dd></div><div><dt>Teacher</dt><dd>'+esc(teacher)+'</dd></div><div><dt>Room</dt><dd>'+esc(c.room||(c.online?'Online':'Not set'))+'</dd></div><div><dt>Learners</dt><dd>'+esc(String(c.count == null?'—':c.count))+'</dd></div></dl><div class="ifw-card-actions"><a class="btn sm" href="'+url+'">Open class</a><a class="btn ghost sm" href="'+url+'" data-ifw-att="'+esc(c.id)+'">Attendance</a></div></article>';
+    }
+    function draw(){
+      var q=$('#ifw-q').value.trim().toLowerCase(), lv=$('#ifw-level').value, k=$('#ifw-kind').value, t=$('#ifw-teacher'), st=$('#ifw-status').value;
+      var found=all.filter(function(c){var bk=bookOf(c.bookId), hay=[c.label,c.schedule,c.room,tname(c),bk&&bk.title].filter(Boolean).join(' ').toLowerCase(); return (!q||hay.indexOf(q)>=0)&&(!lv||classLevel(c)===lv)&&(!k||kinds(c)===k)&&(!t||!t.value||tname(c)===t.value)&&(st==='all'||(st==='closed'?classClosed(c):!classClosed(c)));});
+      found.sort(function(a,b){return Number(classClosed(a))-Number(classClosed(b))||Number(b.teacherId===mine)-Number(a.teacherId===mine)||String(a.label).localeCompare(String(b.label));});
+      var live=found.filter(function(c){return !classClosed(c);}), past=found.filter(classClosed);
+      var grid=function(x){return '<div class="ifw-class-grid'+(listMode?' ifw-list':'')+'">'+x.map(tile).join('')+'</div>';};
+      $('#ifw-count').textContent=found.length+' '+(found.length===1?'class':'classes');
+      $('#ifw-results').innerHTML=found.length?(live.length?grid(live):'')+(past.length?'<details class="ifw-archive"'+(st==='closed'?' open':'')+'><summary>Closed / archived ('+past.length+')</summary>'+grid(past)+'</details>':''):'<div class="empty">No matching classes. Try different filters.</div>';
+      $('#ifw-results').querySelectorAll('[data-ifw-att]').forEach(function(a){a.addEventListener('click',function(){try{sessionStorage.setItem('ifw:attendance',a.dataset.ifwAtt);}catch(e){}});});
+    }
+    view.querySelectorAll('.ifw-filters input,.ifw-filters select').forEach(function(x){x.addEventListener(x.tagName==='INPUT'?'input':'change',draw);});
+    ['grid','list'].forEach(function(m){$('#ifw-'+m).onclick=function(){listMode=m==='list';$('#ifw-grid').setAttribute('aria-pressed',String(!listMode));$('#ifw-list').setAttribute('aria-pressed',String(listMode));draw();};});
+    draw();
   }
   function studentCard(v) {
     var s = v.record, p = v.profile, i = v.ielts || {}, w = i.writing, sp = i.speaking;
@@ -1482,6 +1542,7 @@
       var lsb = document.createElement('div'); lsb.id = 'clessons'; tdy.after(lsb); classLessonsBox(lsb, c.id);
       var eb = document.createElement('div'); eb.id = 'cef'; view.appendChild(eb); efCoverBox(eb, c);
       var ab = document.createElement('div'); ab.id = 'catt'; var hw = view.querySelector('.hwset'); if (hw) hw.after(ab); else view.appendChild(ab); classAttBox(ab, c.id);
+      try { var attTarget = sessionStorage.getItem('ifw:attendance'); sessionStorage.removeItem('ifw:attendance'); if (attTarget === c.id) { ab.setAttribute('tabindex','-1'); ab.focus(); ab.scrollIntoView({block:'start'}); } } catch(e) {}
     } catch (e) { view.innerHTML = '<div class="empty" style="margin-top:30px">This class could not be loaded.</div>'; }
   }
   /* The class's lessons and slides on its own page (director, 5 Dec 2026: for lessons in class): continue where the class stopped,
@@ -1738,8 +1799,9 @@
     setNav('classroom'); if (!role()) return go('#/');
     view.innerHTML = '<p style="margin-top:30px"><span class="spin"></span></p>';
     var cl = (await api('classroom')).classes || [];
-    var h = '<div class="ifc"><section class="hero ifc-hero" style="padding-bottom:6px"><div class="eyebrow">IF Online Classroom</div><h1>' + (staff() ? 'Classroom' : 'Your lessons') + '</h1><p class="lead">' +
+    var h = '<div class="ifc' + (staff() ? ' if-workspace if-classroom-workspace' : '') + '"><section class="hero ifc-hero" style="padding-bottom:6px"><div class="eyebrow">IF Online Classroom</div><h1>' + (staff() ? 'Classroom' : 'Your lessons') + '</h1><p class="lead">' +
       (staff() ? 'Your classes, their books and online lessons.' : 'Your course book and your online lessons.') + '</p>' + (staff() ? '<p style="margin-top:8px"><a class="btn ghost sm" href="#/materials">⬇ Teaching materials: PowerPoints, worksheets, booklets</a></p>' : '') + '</section>';
+    if (staff()) h += '<section class="ifw-next" id="ifw-next" aria-label="Next classroom session"><div><p class="ifw-kicker">Today’s teaching</p><h2>Find your next class</h2><p>Open a class below or browse the lesson library.</p></div><a class="btn ghost sm" href="#/calendar">View timetable</a></section>';
     var online = '<h3 style="margin:34px 0 10px">Online lessons</h3>' + (cl.length ? (staff()
       ? '<p class="small" style="margin-bottom:10px"><b>Join online lesson</b> puts the video call and your slides on one page: students see the slide you show, click by click — no screen sharing needed.</p><div class="mrows">' + cl.map(function (c) {
           return '<div class="mrow"><div><b>' + esc(c.label) + '</b><small>' + esc(c.schedule || (/individual/i.test(c.label) ? 'Timetable not set yet' + (role() === 'admin' ? ' · add it in Admin → Classes' : '') : '')) + '</small></div><a class="btn sm" href="#/room/' + esc(c.id) + '">▶ Join online lesson</a><button class="btn ghost sm" data-copy="' + esc(location.origin + '/me/#/room/' + c.id) + '">🔗 Copy student link</button></div>';
@@ -1820,6 +1882,7 @@
     var onN = allPc.filter(function (p) { return p.c.online; }).length, mode = lsGet('ifc:mode') || 'all';
     if (dirView) h += '<div id="cfhead"></div>';
     else h += '<h3 style="margin:24px 0 4px">' + (staff() ? 'Your classes' : 'Your course') + '</h3><p class="small">' + (staff() ? 'Each class shows its own book. Lessons you present to a class are ticked ✓ for you and for the students.' : 'The book your class uses. ✓ = done in class.') + '</p>';
+    if (staff()) h += '<label class="ifw-classroom-search">Find a class<input type="search" id="ifw-classroom-q" placeholder="Search class, timetable or course"></label>';
     h += pinned.length ? '<div class="pins">' + pinned.map(function (p) {
       // the next lesson: the first one not done after the last lesson taught (Orkhan started IELTS with Writing, 5 Dec 2026), else the first not done
       var li = p.list.map(function (d) { return d.id; }).indexOf(p.c.lastDeck), undone = function (d) { return !p.taught[d.id]; };
@@ -1897,19 +1960,19 @@
       $('#libk').onchange = function () { book = this.value; drawLib(); };
       $('#libq').oninput = drawLib;
       var applyCf = function () {
-        if (!dirView) return;
-        var head = $('#cfhead'); if (!head) return;
-        var offN = allPc.length - onN, show = function (el) { var m = el.dataset.mine === '1', o = el.dataset.online === '1'; if (cf === 'mine') return m; if (el.dataset.solo === '1') return false; return mode === 'online' ? o : mode === 'offline' ? !o : true; };
-        head.innerHTML = cf === 'mine'
+        if (!staff()) return;
+        var head = $('#cfhead'), q = $('#ifw-classroom-q'), text = q ? q.value.trim().toLowerCase() : '';
+        var offN = allPc.length - onN, show = function (el) { var m = el.dataset.mine === '1', o = el.dataset.online === '1'; if (dirView && (cf === 'mine' ? !m : el.dataset.solo === '1' || (mode === 'online' ? !o : mode === 'offline' ? o : false))) return false; return !text || el.querySelector('summary').textContent.toLowerCase().indexOf(text) >= 0; };
+        if (head) head.innerHTML = cf === 'mine'
           ? '<h3 style="margin:24px 0 4px">My classes</h3><p class="small">The classes and individual students you teach yourself. Lessons you present are ticked ✓ for you and for the students.</p>'
           : '<h3 style="margin:24px 0 4px">All IF classes</h3><p class="small">Every class at IF Academy (your own individual students are under My classes only). Online = the class has 💻 Online class switched on in its room.</p>' +
             '<div class="chips" id="cfmode">' + [['all', 'All', allPc.length], ['online', '💻 Online', onN], ['offline', '🏫 Offline', offN]].map(function (x) { return '<button type="button" class="chip' + (mode === x[0] ? ' on' : '') + '" data-mode="' + x[0] + '">' + x[1] + ' <small>' + x[2] + '</small></button>'; }).join('') + '</div>';
         var shown = 0; document.querySelectorAll('#segcls .pin').forEach(function (el) { var v = show(el); el.hidden = !v; if (v) shown++; });
-        var em = $('#cfempty'); if (!em) { em = document.createElement('div'); em.id = 'cfempty'; em.className = 'empty'; var pins = $('#segcls .pins'); if (pins) pins.after(em); }
-        em.hidden = !!shown; em.textContent = cf === 'mine' ? 'No classes are set to you as their teacher yet. In Admin → Classes, set Teacher to Abdoulie.' : mode === 'online' ? 'No class is marked online yet. Open a class room and tick 💻 Online class.' : 'No classes here.';
+        var em = $('#cfempty'); if (!em) { var pins = $('#segcls .pins'); if (!pins) return; em = document.createElement('div'); em.id = 'cfempty'; em.className = 'empty'; pins.after(em); }
+        em.hidden = !!shown; em.textContent = text ? 'No classes match your search.' : !dirView ? 'No classes here.' : cf === 'mine' ? 'No classes are set to you as their teacher yet. In Admin → Classes, set Teacher to Abdoulie.' : mode === 'online' ? 'No class is marked online yet. Open a class room and tick 💻 Online class.' : 'No classes here.';
         var cm = $('#cfmode'); if (cm) cm.onclick = function (e) { var b = e.target.closest('[data-mode]'); if (!b) return; mode = b.dataset.mode; lsSet('ifc:mode', mode); applyCf(); };
       };
-      applyCf();
+      applyCf(); var classSearch = $('#ifw-classroom-q'); if (classSearch) classSearch.oninput = applyCf;
       // closed class tiles tilt gently under the pointer, like the Classes page blocks
       if (window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('#segcls .ifc-tile').forEach(function (el) {
         el.addEventListener('pointermove', function (e) { if (el.open) return; var r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; el.style.setProperty('--ry', (x * 12) + 'deg'); el.style.setProperty('--rx', (-y * 12) + 'deg'); });
@@ -1923,6 +1986,13 @@
     h += '</div>';
     view.innerHTML = h;
     if (staff()) {
+      var nextBox = $('#ifw-next');
+      api('teach/today').then(function(data){
+        if (!nextBox || !nextBox.isConnected) return;
+        var next = (data.lessons || []).filter(function(l){return cl.some(function(c){return c.id===l.classId&&!classClosed(c);}) && /^(open|upcoming|in)$/.test(l.state||'') && !(l.entry && (l.entry.cancelled || l.entry.takenAt)) && (l.state!=='in'||(l.end && data.now && l.date && Date.parse(l.date+'T'+l.end+':00+05:00') > Date.parse(data.now)));}).sort(function(a,b){return String(a.at||a.start).localeCompare(String(b.at||b.start));})[0];
+        if(!next) return;
+        nextBox.innerHTML='<div><p class="ifw-kicker">Today’s teaching · '+esc(next.start||'')+'</p><h2>'+esc(next.label)+'</h2><p>'+esc([next.end?'Until '+next.end:'',next.room].filter(Boolean).join(' · '))+'</p></div><div class="ifw-next-actions"><a class="btn sm" href="#/room/'+esc(next.classId)+'">Open lesson room</a><a class="btn ghost sm" href="#/class/'+esc(next.classId)+'">Class &amp; register</a></div>';
+      }).catch(function(){});
       var loadRec = async function () {
         var box = $('#orl'); if (!box) return; box.innerHTML = '<span class="spin"></span>';
         try {
@@ -4479,6 +4549,7 @@
     if (hq.length > 1) { try { var nx = new URLSearchParams(hq.slice(1).join('?')).get('next'); if (nx && /^\/(?![\/\\])/.test(nx)) sessionStorage.setItem('if.next', nx); } catch (e) {} history.replaceState(null, '', location.pathname + location.search + hq[0]); }
     var parts = hq[0].replace(/^#\/?/, '').split('/');
     hideRec(); if (parts[0] !== 'room') leaveRoom();
+    sxWorkspace(parts);
     try {
       switch (parts[0]) {
         case '': return vProfile();

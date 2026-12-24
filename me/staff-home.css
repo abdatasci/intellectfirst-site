@@ -1,10 +1,10 @@
 /* IF Academy staff home: the director, the manager and teachers (/me/#/). Redesign for review, 24 Dec 2026.
    Scoped to .sx-home, so student, parent and every other page keep their look. No web fonts, no libraries. */
 #view:has(.sx-home){max-width:1440px;padding:0 20px 64px}
-body:has(.sx-home){background:#f6f3ed}
-body:has(.sx-home) header.top .nav{display:none}
-body:has(.sx-home) header.top .bar{max-width:1440px;padding-inline:20px}
-.sx-home{--sx-navy:#10243e;--sx-navy2:#1b3756;--sx-ink:#1a2433;--sx-muted:#5f6878;--sx-line:#e6e0d4;--sx-card:#fffdf9;--sx-soft:#f1ece2;--sx-gold:#c9a24a;--sx-gold2:#e8d6ac;
+body:has(#sx-workspace){background:#f6f3ed}
+body:has(#sx-workspace) header.top .nav{display:none}
+body:has(#sx-workspace) header.top .bar{max-width:1440px;padding-inline:20px}
+.sx-home,.sx-workspace{--sx-navy:#10243e;--sx-navy2:#1b3756;--sx-ink:#1a2433;--sx-muted:#5f6878;--sx-line:#e6e0d4;--sx-card:#fffdf9;--sx-soft:#f1ece2;--sx-gold:#c9a24a;--sx-gold2:#e8d6ac;
   --sx-ok:#2e7d4f;--sx-ok-bg:#e6f2ea;--sx-warn:#94600c;--sx-warn-bg:#f8eedb;--sx-bad:#a83a32;--sx-bad-bg:#f8e4e1;--sx-r:14px;
   font-family:"Inter","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--sx-ink);
   display:grid;grid-template-columns:228px minmax(0,1fr);gap:24px;align-items:start;margin:18px 0}
@@ -229,3 +229,28 @@ a.sx-kpi:hover{border-color:var(--sx-gold)}
   .sx-account .prof .avatar{width:52px;height:52px;font-size:20px}
 }
 @media (prefers-reduced-motion:reduce){.sx-home *{transition:none!important;scroll-behavior:auto!important}}
+
+/* Persistent workspace: #view remains the same element; its content can reload independently. */
+.sx-workspace{max-width:1440px;margin:18px auto 0;padding:0 20px 64px;grid-template-columns:228px minmax(0,1fr);gap:24px}
+#sx-workspace > .sx-content{min-width:0}
+#sx-workspace > .sx-content > #view{width:100%;max-width:none;min-width:0;margin:0;padding:0 0 8px}
+#sx-workspace > .sx-content > #ifaHost{width:100%;max-width:none;min-width:0;margin:0;padding:0 0 32px}
+#sx-workspace > .sx-content > #ifaHost[hidden]{display:none}
+.sx-workspace .sx-home{display:block;margin:0;min-width:0}
+.sx-workspace .sx-side nav a{align-items:center}
+.sx-link-label{flex:1;min-width:0}
+.sx-external{font-size:11px;opacity:.75}
+.sx-workspace .sx-side :focus-visible{outline:3px solid #f5d78e;outline-offset:-2px}
+.sx-workspace .attwrap,.sx-workspace .preview-tbl{max-width:100%}
+@media(min-width:901px) and (max-width:1180px){
+  .sx-workspace{grid-template-columns:200px minmax(0,1fr);gap:18px}
+  .sx-workspace .ifw-filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sx-workspace .ifw-list .ifw-class-card{display:flex}
+  .sx-workspace .calgrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:900px){
+  .sx-workspace{grid-template-columns:minmax(0,1fr);gap:14px;padding:0 12px 56px;margin-top:10px}
+  .sx-workspace > .sx-side{position:sticky;top:69px;z-index:4}
+  .sx-workspace > .sx-side.open{max-height:calc(100dvh - 84px);overflow:auto}
+}
+@media print{.sx-workspace{display:block!important;padding:0;margin:0}.sx-workspace > .sx-side{display:none!important}}
