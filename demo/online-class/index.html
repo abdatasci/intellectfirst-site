@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Demo online lesson, IF Academy</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="/brand/favicon-64.png">
+<link rel="stylesheet" href="/a/ielts/style.css">
+<link rel="stylesheet" href="/me/portal.css">
+<link rel="stylesheet" href="/me/room.css">
+<style>
+#demo-tag{order:4;flex:none;padding:7px 12px;border-radius:10px;background:#E4B54F;color:#0B1930;font:620 13px/1.2 'Inter IF',sans-serif;white-space:nowrap}
+@media (max-width:899px){#demo-tag{font-size:12px;padding:6px 9px}#demo-tag span{display:none}}
+</style>
+</head>
+<body data-no-nav>
+<!-- The same header, hooks and scripts as /me/index.html, with shim.js in front of them -->
+<header class="top"><div class="bar"><a class="brand" href="/"><span><b>IF Academy</b></span></a><nav class="nav" id="nav">
+<a href="#/" data-nav="home">Home</a><a data-nav="classes" hidden></a><a data-nav="classroom" hidden></a><a data-nav="calendar" hidden></a><a data-nav="tests" hidden></a><a data-nav="admin" hidden></a><a data-nav="materials" hidden></a><a data-nav="results" hidden></a><a data-nav="activity" hidden></a><a data-nav="teachers" hidden></a><a data-nav="feedback" hidden></a><a data-nav="assistant" hidden></a><a data-nav="live" hidden></a><a data-nav="ielts" hidden></a><a data-nav="investor" hidden></a><a data-nav="bi" hidden></a></nav><div class="who" id="who"></div></div></header>
+<main id="view" class="wrap" tabindex="-1"></main>
+<div class="modal" id="modal" hidden><div class="modal-box" role="dialog" aria-modal="true"><button class="modal-x" id="modalX" aria-label="Close">×</button><div id="modalBody"></div></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="people.js"></script>
+<script src="shim.js"></script>
+<script type="text/plain" src="/live/vendor/ably.min.js"></script>
+<script>window.NFIdentity = { getUser: function () { return Promise.resolve(null); }, refreshSession: function () { return Promise.resolve(); }, handleAuthCallback: function () { return Promise.resolve(); } };</script>
+<script src="/class-access.js"></script>
+<script src="/me/room-ui.js"></script>
+<script src="/me/app.js"></script>
+<script src="lesson.js"></script>
+</body>
+</html>

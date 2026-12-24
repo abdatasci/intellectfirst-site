@@ -2549,7 +2549,7 @@
   function rotFit() {
     var el = document.querySelector('.fsx') || document.fullscreenElement || document.webkitFullscreenElement;
     document.querySelectorAll('.rot').forEach(function (x) { if (x !== el) x.classList.remove('rot'); });
-    if (!el || el.classList.contains('room')) return;
+    if (!el || el === document.documentElement || el.classList.contains('room')) return;
     el.classList.toggle('rot', !!(ROT_MQ && ROT_MQ.matches));
   }
   if (ROT_MQ) { try { ROT_MQ.addEventListener('change', rotFit); } catch (e) { ROT_MQ.addListener && ROT_MQ.addListener(rotFit); } }
@@ -2573,9 +2573,9 @@
     var req = el.requestFullscreen || el.webkitRequestFullscreen;
     var fallback = function () { el.classList.add('fsx'); document.body.classList.add('fsx-on'); document.dispatchEvent(new Event('fullscreenchange')); };
     if (!req) return fallback();
-    try { var pr = req.call(el); if (pr && pr.then) pr.then(function () { try { if (!el.classList.contains('room') && ROT_MQ && ROT_MQ.matches && screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(function () {}); } catch (e2) {} }, fallback); } catch (e) { fallback(); }
+    try { var pr = req.call(el); if (pr && pr.then) pr.then(function () { try { if (el !== document.documentElement && !el.classList.contains('room') && ROT_MQ && ROT_MQ.matches && screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(function () {}); } catch (e2) {} }, fallback); } catch (e) { fallback(); }
   }
-  function leaveRoom() { document.body.classList.remove('inroom', 'fsx-on'); document.querySelectorAll('.fsx').forEach(function (x) { x.classList.remove('fsx'); }); if (!ROOM) return; clearInterval(ROOM.hereT); clearInterval(ROOM.permT); clearInterval(ROOM.stateT); try { ROOM.deck && ROOM.deck.stop(); } catch (e) {} try { ROOM.client && ROOM.client.close(); } catch (e) {} try { if (ROOM.jitsi) { ROOM.jitsi.executeCommand('hangup'); var J0 = ROOM.jitsi; setTimeout(function () { try { J0.dispose(); } catch (e) {} }, 300); } } catch (e) {} ROOM = null; }
+  function leaveRoom() { if (ROOM && ROOM.ui) ROOM.ui.destroy(); document.body.classList.remove('inroom', 'fsx-on'); document.querySelectorAll('.fsx').forEach(function (x) { x.classList.remove('fsx'); }); if (!ROOM) return; clearInterval(ROOM.hereT); clearInterval(ROOM.permT); clearInterval(ROOM.stateT); try { ROOM.deck && ROOM.deck.stop(); } catch (e) {} try { ROOM.client && ROOM.client.close(); } catch (e) {} try { if (ROOM.jitsi) { ROOM.jitsi.executeCommand('hangup'); var J0 = ROOM.jitsi; setTimeout(function () { try { J0.dispose(); } catch (e) {} }, 300); } } catch (e) {} ROOM = null; }
   async function vRoom(classId, deckId) {
     setNav('classroom'); if (!role()) return go('#/');
     leaveRoom(); document.body.classList.add('inroom');   // the AI assistant button stays out of the lesson
@@ -2710,11 +2710,14 @@
         if (R.vstarted) { var fresh = await api('classroom/live?class=' + encodeURIComponent(classId) + RUQ); if (fresh.video) L.video = fresh.video; if (fresh.rtc) L.rtc = fresh.rtc; if (fresh.vmode) L.vmode = fresh.vmode; }   // a new sign-in token
         R.vstarted = true;
         if (ifc) {
-          await loadJs('/me/ifcall.js?v=2');
+          await loadJs('/me/ifcall.js?v=3');
           for (var w = 0; w < 60 && !(R.client && R.client.connection.state === 'connected'); w++) await new Promise(function (r) { setTimeout(r, 250); });
           if (!R.client) throw new Error('the live connection is not ready');
           R.myCallId = R.myCallId || (((ME.user && ME.user.id) || 'u') + '-' + Math.random().toString(36).slice(2, 7));
-          R.jitsi = new IFCall({ channel: R.client.channels.get(L.channel + ':rtc'), me: { id: R.myCallId, name: (ME.profile && ME.profile.name) || '' }, iceServers: (L.rtc || {}).iceServers, parentNode: $('#jaas') });
+          R.jitsi = new IFCall({ channel: R.client.channels.get(L.channel + ':rtc'), me: { id: R.myCallId, name: (ME.profile && ME.profile.name) || '' }, iceServers: (L.rtc || {}).iceServers, parentNode: $('#jaas'), teacher: teach,
+            stream: R.pre && R.pre.stream, mic: R.pre && R.pre.mic, cam: R.pre && R.pre.cam, audioId: R.pre && R.pre.audioId, videoId: R.pre && R.pre.videoId });
+          if (R.pre) R.pre.stream = null;   // used once: joining again asks the browser again
+          if (R.ui) R.ui.call(R.jitsi);
         } else {
         await loadJs('https://8x8.vc/' + L.video.appId + '/external_api.js');
         R.jitsi = new JitsiMeetExternalAPI(L.video.domain, { roomName: L.video.room, jwt: L.video.jwt, parentNode: $('#jaas'), width: '100%', height: '100%',
@@ -2756,8 +2759,15 @@
           R.micLocks = R.micLocks || []; R.micAll = !!R.micAll;
           var sendMic = function () { if (R.ch) R.ch.publish('mic', { locks: R.micLocks, all: R.micAll }).catch(function () {}); };
           clearInterval(R.micT); R.micT = setInterval(function () { if (ROOM === R && (R.micAll || R.micLocks.length)) sendMic(); }, 10000);
+          // the redesigned room shows the same list in its People panel: '*' = everyone, otherwise one person (ids = everyone in the call)
+          R.setMicLock = function (id, ids) {
+            if (id === '*') { R.micAll = !R.micAll; if (!R.micAll) R.micLocks = []; else try { R.jitsi.executeCommand('muteEveryone', 'audio'); } catch (x) {} }
+            else { if (R.micAll) { R.micAll = false; R.micLocks = ids.slice(); } var i = R.micLocks.indexOf(id); if (i >= 0) R.micLocks.splice(i, 1); else R.micLocks.push(id); }
+            sendMic();
+          };
           var pb = document.getElementById('rvppl');
-          if (!pb) { pb = document.createElement('button'); pb.id = 'rvppl'; pb.className = 'ic'; pb.title = 'People: mute a student'; pb.textContent = '👥'; mic.parentNode.insertBefore(pb, mic); }
+          if (R.ui) pb = document.createElement('button');
+          else if (!pb) { pb = document.createElement('button'); pb.id = 'rvppl'; pb.className = 'ic'; pb.title = 'People: mute a student'; pb.textContent = '👥'; mic.parentNode.insertBefore(pb, mic); }
           pb.onclick = async function () {
             var old = document.getElementById('rvpop'); if (old) { old.remove(); return; }
             var ps = []; try { ps = await R.jitsi.getRoomsInfo().then(function (r) { return ((r && r.rooms && r.rooms[0]) || {}).participants || []; }); } catch (x) {}
@@ -2852,7 +2862,9 @@
     here(); R.hereT = setInterval(here, 60000);
     if ($('#ronl')) $('#ronl').onchange = function () { var on = this.checked; api('classroom/online', { method: 'POST', body: { class: classId, on: on } }).then(function () { c.online = on; toast(on ? 'Online class: students get the room link in Telegram 15 minutes before each lesson' : 'Online class switched off'); }, function () { toast('Could not save'); }); };
     if ($('#rlink')) $('#rlink').onclick = function () { var u = location.origin + '/me/#/room/' + classId; (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(function () { toast('Student link copied: they sign in and join the video and slides at once'); }, function () { prompt('Copy this link for your students', u); }); };
-    startVideo();
+    /* the redesigned room (me/room-ui.js): it arranges the elements above and asks for the camera before joining */
+    R.ui = window.IFRoomUI ? IFRoomUI.mount({ R: R, teach: teach, label: c.label, name: (ME.profile && ME.profile.name) || '', toast: toast, toggleChat: toggleChat, start: startVideo }) : null;
+    if (R.ui) R.ui.check(function (pre) { if (ROOM !== R) return; R.pre = pre; startVideo(); }); else startVideo();
     addEventListener('pagehide', function () { try { R.jitsi && R.jitsi.executeCommand('hangup'); } catch (e) {} });
     // the teacher's mouse on the slide: students see it as a red dot (sent at most 10 times a second)
     var ptrT = 0, ptrTrail = 0, ptrDot = null, ptrHide = 0;
@@ -2899,8 +2911,8 @@
     }
     function myId() { return (USER && USER.id) || myName; }
     chatLog.forEach(function (m) { drawMsg(m); });
-    if (lsGet('ifc:chat-closed') !== '1') setTimeout(function () { toggleChat(true); }, 0);   // the chat shows from the start (closing it is remembered)
-    function toggleChat(on) { var c = $('#rchat'); c.hidden = on == null ? !c.hidden : !on; $('#room').classList.toggle('chaton', !c.hidden); if ((document.fullscreenElement || document.querySelector('.room.fsx')) && R.redrawVideo) setTimeout(R.redrawVideo, 300); if (!c.hidden) { unread = 0; badge(); setTimeout(function () { var i = $('#rci'); if (i) i.focus(); var l = $('#rcl'); l.scrollTop = l.scrollHeight; }, 30); } }
+    if (lsGet('ifc:chat-closed') !== '1' && !(R.ui && R.ui.narrow())) setTimeout(function () { toggleChat(true, true); }, 0);   // the chat shows from the start (closing it is remembered)
+    function toggleChat(on, quiet) { var c = $('#rchat'); c.hidden = on == null ? !c.hidden : !on; $('#room').classList.toggle('chaton', !c.hidden); if ((document.fullscreenElement || document.querySelector('.room.fsx')) && R.redrawVideo) setTimeout(R.redrawVideo, 300); if (!c.hidden) { unread = 0; badge(); setTimeout(function () { var i = $('#rci'); if (i && !quiet) i.focus(); var l = $('#rcl'); l.scrollTop = l.scrollHeight; }, 30); } }
     $('#rchatb').onclick = function () { toggleChat(); }; $('#rfschat').onclick = function () { toggleChat(); }; $('#rvchat').onclick = function () { toggleChat(); if (!$('#rchat').hidden) lsSet('ifc:chat-closed', '0'); };
     $('#rchat').querySelector('[data-cx]').onclick = function () { toggleChat(false); lsSet('ifc:chat-closed', '1'); };
     $('#rchatb').addEventListener('click', function () { if (!$('#rchat').hidden) lsSet('ifc:chat-closed', '0'); });
@@ -2984,8 +2996,8 @@
       if (R.deck) R.deck.stop();
       R.id = id; R.cur = { n: n || 1, s: undefined }; $('#rslides').innerHTML = stageHtml(d); if (R.onOpen) R.onOpen();
       if (!teach) { var st = $('#rstate'); if (st) st.textContent = d.unit + ' · ' + d.title; }
-      R.deck = await mountDeck(d, key, teach ? { start: n || 1, noFs: true, fsEl: $('#room'), onAudio: function (m) { if (R.ch) { m.deck = R.id; R.ch.publish('aud', m).catch(function () {}); } }, posKey: posKey(id, classId), onMove: function (i, x) { publish(i, x); queuePos(classId, id, i); }, onInk: function (m) { if (R.inkCh) { m.deck = R.id; R.inkCh.publish('ink', m).catch(function () {}); } }, allowed: !!R.allow, onAllow: function (on) { R.allow = on; sendPerm(); toast(on ? 'Students can now draw on the slide' : 'Students can no longer draw'); } }
-        : { start: n || 1, follow: true, noFs: true, fsEl: $('#room'), onInk: function (m) { if (R.inkCh && R.allow) { m.deck = R.id; R.inkCh.publish('ink', m).catch(function () {}); } }, onAllowed: function () { toast('Your teacher lets you draw on the slide ✏️'); } });
+      R.deck = await mountDeck(d, key, teach ? { start: n || 1, noFs: true, fsEl: R.ui ? document.documentElement : $('#room'), onAudio: function (m) { if (R.ch) { m.deck = R.id; R.ch.publish('aud', m).catch(function () {}); } }, posKey: posKey(id, classId), onMove: function (i, x) { publish(i, x); queuePos(classId, id, i); }, onInk: function (m) { if (R.inkCh) { m.deck = R.id; R.inkCh.publish('ink', m).catch(function () {}); } }, allowed: !!R.allow, onAllow: function (on) { R.allow = on; sendPerm(); toast(on ? 'Students can now draw on the slide' : 'Students can no longer draw'); } }
+        : { start: n || 1, follow: true, noFs: true, fsEl: R.ui ? document.documentElement : $('#room'), onInk: function (m) { if (R.inkCh && R.allow) { m.deck = R.id; R.inkCh.publish('ink', m).catch(function () {}); } }, onAllowed: function () { toast('Your teacher lets you draw on the slide ✏️'); } });
       if (!teach && R.deck.allow) R.deck.allow(!!R.allow);
       if (teach) { audioQR(d); ifgeMedia(d); }
       (R.inkWait || []).forEach(function (m) { if (m.deck === R.id && R.deck.ink) R.deck.ink(m); }); R.inkWait = [];
@@ -3014,6 +3026,7 @@
         });
         R.client.connection.on(function (x) {
           var el = $('#rsync'); if (!el || ROOM !== R) return;
+          if (R.ui) R.ui.live(x.current);
           if (x.current === 'connected') { el.textContent = teach ? '● Live: students see your slide, pen and pointer.' : '● Live: your slides follow the teacher.'; el.className = 'small live-ok'; return; }
           var why = x.reason ? ' (' + (x.reason.code ? x.reason.code + ': ' : '') + String(x.reason.message || '').slice(0, 120) + ')' : '';
           el.className = 'small live-bad';
@@ -3087,7 +3100,7 @@
       var first = deckId || c.lastDeck;
       if (first && decks.some(function (x) { return x.id === first; })) { var d0 = decks.filter(function (x) { return x.id === first; })[0]; q.value = bookName(d0.book) + ' · ' + label(d0); open(first, +((L.class.pos || {})[first] || lsGet(posKey(first, classId)) || 1)); if (!deckId) history.replaceState(null, '', location.pathname + location.search + '#/room/' + classId + '/' + first); }
     }
-    $('#pf').onclick = function () { fsToggle($('#room')); };
+    $('#pf').onclick = function () { fsToggle(R.ui ? document.documentElement : $('#room')); };   // the redesigned room already fills the page, so messages stay visible in full screen
     $('#rfsx').onclick = function () { var r0 = $('#room'); if (r0.classList.contains('fsx-temp')) { r0.classList.remove('fsx', 'fsx-temp'); document.body.classList.remove('fsx-on'); document.dispatchEvent(new Event('fullscreenchange')); } else fsToggle(r0); };
   }
   function groupOptions(decks, first) {
