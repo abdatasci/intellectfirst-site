@@ -11,6 +11,7 @@ import { join } from 'node:path';
 import { getUser, admin as idAdmin } from '@netlify/identity';
 import { refreshSession, userFromToken } from '../lib/refresh.mjs';   // never deletes the sign-in cookies (parallel requests)
 import { roleForCode, isStaff, lockKeysFromCode, verifyLockKeys, isPrivateCode } from '../lib/codes.mjs';
+import { onlinePhoto, onlineTeacherList } from '../lib/online-roster.mjs';
 import { listReceipts, decideReceipt, receiptFile, cashInfo, cashClaim } from '../lib/receipts.mjs';
 import { kaspiInfo, createInvoice } from '../lib/kaspi.mjs';
 import { publicFeedback, mine as myFeedback, submit as submitFeedback, removeMine as removeFeedback, decide as decideFeedback, loadFeedback, publicResults, loadResults, editResult } from '../lib/feedback.mjs';
@@ -1055,25 +1056,18 @@ export default async (req) => {
   /* ---- online teachers: students and new clients choose who they study with (director, 3 Dec 2026, "like Yandex Practicum").
      Students see a teacher's professional profile, never their phone or email; the director and the manager hear of every choice. */
   if (path === 'online-teachers' && method === 'GET') {
-    const dir = (await U().get('directory', { type: 'json' })) || {}, out = [];
-    for (const [id, d] of Object.entries(dir)) {
-      if (d.role !== 'teacher' && d.role !== 'admin') continue;
-      const t = await getProfile(id); if (!t || !t.online || !isStaff(t.role)) continue;
-      out.push({ uid: id, name: t.name || '', photo: t.photo || null, mode: t.teachMode || 'online', levels: t.onlineLevels || '', intro: t.onlineIntro || '', about: t.about || '', education: t.education || '', experience: t.experience || '',
-        skillsHard: t.skillsHard || '', skillsSoft: t.skillsSoft || '', hobbies: t.hobbies || '', certs: (t.certs || []).map(c => ({ title: c.title, issuer: c.issuer || '', year: c.year || '' })) });
-    }
-    out.sort((a, b) => a.name.localeCompare(b.name));
-    return json({ teachers: out, mine: profile.teacherChoice || null });
+    return json({ teachers: await onlineTeacherList(await U().get('directory', { type: 'json' }), getProfile), mine: profile.teacherChoice || null });
   }
   const otPhoto = path.match(/^online-teachers\/photo\/([A-Za-z0-9-]+)$/);
   if (otPhoto && method === 'GET') {
-    const t = await getProfile(otPhoto[1]); if (!t || !t.online || !isStaff(t.role)) return new Response('Not found', { status: 404 });
-    const r = await P().getWithMetadata(otPhoto[1], { type: 'arrayBuffer' }); if (!r) return new Response('Not found', { status: 404 });
-    return new Response(r.data, { headers: { 'Content-Type': r.metadata?.type || 'image/jpeg', 'Cache-Control': 'private, max-age=300' } });
+    const f = await onlinePhoto(otPhoto[1], getProfile, id => P().getWithMetadata(id, { type: 'arrayBuffer' }));
+    if (!f) return new Response('Not found', { status: 404 });
+    if (f.path) return new Response(null, { status: 302, headers: { Location: f.path, 'Cache-Control': 'private, max-age=300' } });
+    return new Response(f.data, { headers: { 'Content-Type': f.type, 'Cache-Control': 'private, max-age=300' } });
   }
   if (path === 'online-teachers/choose' && method === 'POST') {
     const b = await req.json().catch(() => ({})), tid = String(b.teacher || '');
-    const t = await getProfile(tid); if (!t || !t.online || !isStaff(t.role)) return fail(404, 'teacher');
+    const t = (await onlineTeacherList(await U().get('directory', { type: 'json' }), getProfile)).find(x => x.uid === tid); if (!t) return fail(404, 'teacher');
     const last = profile.teacherChoice; if (last && last.uid === tid && Date.now() - Date.parse(last.at) < 10 * 60e3) return json({ ok: true, mine: last, already: true });
     const choice = { uid: tid, name: t.name || '', at: new Date().toISOString(), note: str(b.note, 400), times: str(b.times, 160) };
     profile.teacherChoice = choice; await putProfile(uid, profile);

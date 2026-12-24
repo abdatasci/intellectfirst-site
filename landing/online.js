@@ -29,7 +29,7 @@
     L = l; document.documentElement.lang = l; var D = l === 'ru' ? RU : EN;
     all('[data-i]').forEach(function (e) { var v = D[e.dataset.i]; if (v != null) e.textContent = v; });
     all('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.l === l)); });
-    plans(); if (!keep) try { localStorage.setItem('if_lang', l); } catch (e) {}
+    plans(); if (TCH) teachers(); if (!keep) try { localStorage.setItem('if_lang', l); } catch (e) {}
   }
   all('.lang button').forEach(function (b) { b.onclick = function () { set(b.dataset.l); }; });
   var saved = null; try { saved = localStorage.getItem('if_lang'); } catch (e) {}
@@ -62,16 +62,19 @@
     tb.onkeydown = function (e) { var n = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: tabs.length - 1 }[e.key]; if (n == null) return; e.preventDefault(); open(tabs[(n + tabs.length) % tabs.length], true); };
   });
 
-  // other teachers who have opened an online profile (none are shown until the school publishes them)
-  fetch('/api/online/teachers').then(function (r) { return r.ok ? r.json() : {}; }).then(function (d) {
-    var l = (d.teachers || []).filter(function (x) { return x.name && !/abdoulie/i.test(x.name); }); if (!l.length) return;
-    l.forEach(function (x) {
+  // the other online teachers (Abdoulie has his own panel above)
+  var TCH = [];
+  function teachers() {
+    var box = $('tmore'); box.textContent = ''; box.hidden = !TCH.length;
+    TCH.forEach(function (x) {
       var c = document.createElement('div'), i = document.createElement('i'), w = document.createElement('div'), b = document.createElement('b'), s = document.createElement('span');
-      c.className = 'p tcard'; s.className = 'small'; b.textContent = x.name; s.textContent = x.intro || x.levels || '';
+      c.className = 'p tcard'; s.className = 'small'; b.textContent = x.name; s.textContent = (L === 'ru' && x.ru && x.ru.intro) || x.intro || x.levels || '';
       if (x.photo) i.style.backgroundImage = 'url(/api/online/photo/' + encodeURIComponent(x.uid) + ')'; else i.textContent = x.name[0];
-      w.append(b, s); c.append(i, w); $('tmore').append(c);
+      w.append(b, s); c.append(i, w); box.append(c);
     });
-    $('tmore').hidden = false;
+  }
+  fetch('/api/online/teachers').then(function (r) { return r.ok ? r.json() : {}; }).then(function (d) {
+    TCH = (d.teachers || []).filter(function (x) { return x.name && !/abdoulie/i.test(x.name); }); teachers();
   }).catch(function () {});
 
   // panels below the fold settle into place once
