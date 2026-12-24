@@ -29,6 +29,7 @@
   .mode .ic{font-size:34px}
   .lv{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
   .lv button{font:inherit;font-weight:800;border:2px solid #e4dccd;background:#fff;border-radius:12px;padding:10px 16px;cursor:pointer;color:var(--navy)}
+  .bay{display:block;margin-top:12px;padding:14px 18px;border-radius:18px;background:#1f6aa8;color:#fff;text-decoration:none}.bay b{display:block;font-size:19px}.bay span{display:block;font-size:14px;line-height:1.4;margin-top:2px}.bay:focus-visible{outline:4px solid var(--gold)}
   .lvh{flex-basis:100%;font:800 12px Inter,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#8a7a55;margin-top:4px}
   .avd{margin:0 0 12px;border:2px solid #e4dccd;border-radius:14px;padding:8px 12px;background:#fffdf7}.avd summary{cursor:pointer;font-weight:800;color:var(--navy)}
   .avr{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}.avr b{width:76px;font-size:13px;color:#5d6676}
@@ -87,6 +88,7 @@
       <button class="mode" data-mode="obby"><span class="ic">🏃</span><b>Grammar Obby</b><small>A parkour course in the sky. Jump onto the platform with the right answer — wrong ones fall!</small></button>
       <button class="mode" data-mode="tower"><span class="ic">🗼</span><b>Tower Climb</b><small>Climb the obby tower: dodge red kill bricks, bounce on green pads, grab coins and answer at every checkpoint.</small></button>
     </div>
+    <a class="bay" href="bay/"><b>New: Builders’ Bay</b><span>A storm broke the bay. Talk to the people, find the blocks, and build what they need.</span></a>
     <div class="lv" id="levels"></div>
     <details class="avd"><summary>🎨 My avatar</summary><div id="avatar"></div></details>
     <select id="crs" aria-label="Course and unit" style="width:100%;margin:0 0 12px;padding:10px 12px;border-radius:12px;border:1px solid rgba(0,0,0,.15);font:600 14px Inter,Arial,sans-serif;background:#fff;color:#1d2b4f"></select>

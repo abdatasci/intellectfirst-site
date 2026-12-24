@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>IF Alias: Summit Day</title>
+<meta name="description" content="Teams explain words to climb a mountain. Understand the weather report and choose the right path.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#12363c">
+<!-- This page opts out of the scripts that scripts/build.mjs adds to other pages: /voice.js (paid voice service), /tg.js (sign-in) and if-nav.js. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@500;600;700;800&display=swap">
+<style>/*CSS*/</style>
+</head>
+<body data-no-nav>
+<canvas id="view" aria-label="The mountain"></canvas>
+<div id="pins"></div>
+<div id="hud">
+  <div id="stat"></div>
+  <div id="btns"><button class="rnd" id="bset" aria-label="Settings">COG</button><button class="rnd" id="bmap" aria-label="Main menu">MAP</button></div>
+  <div id="toast" role="status"></div>
+  <div id="dock" aria-live="polite"></div>
+</div>
+<div id="word" aria-live="assertive"></div>
+<main id="home" class="scr"></main><div id="panel" class="scr" role="dialog" aria-modal="true"></div>
+<div id="load" class="scr on"><h1>Summit Day</h1><div class="bar"><i id="loadb"></i></div></div>
+<!--SCRIPT-->
+</body>
+</html>

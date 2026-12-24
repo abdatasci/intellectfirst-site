@@ -1,0 +1,5 @@
+/* Checks the rescue boards: the answer exists, is a legal move, and every checkmate answer is the only mate.  node check.mjs */
+import { readFileSync } from 'node:fs'; import { RESCUE, CLUB } from './src/club.js';
+const w = {}; new Function('window', 'exports', readFileSync(new URL('../../a/if-english/gameroom/chess-engine.js', import.meta.url), 'utf8') + ';window.Chess=window.Chess||(typeof Chess!=="undefined"?Chess:exports.Chess)')(w, {}); const { Chess } = w; let bad = 0;
+for (const r of RESCUE) { const g = new Chess(r.fen), ms = g.moves(), mates = ms.filter(m => m.includes('#')), miss = r.ok.filter(m => !ms.includes(m)); if (!g.validate_fen(r.fen).valid || miss.length || (r.ok[0].includes('#') && mates.length > r.ok.length)) { bad++; console.log('PROBLEM', r.t, r.ok, ms.join(' ')); } else console.log('ok', r.t, r.ok.join(), '| check now:', g.in_check(), '| mates:', mates.length); }
+for (const c of CLUB) { const g = c.fen === 'start' ? new Chess() : new Chess(c.fen); if (!g.moves().length) { bad++; console.log('PROBLEM', c.id); } } console.log(CLUB.length, 'club games start'); process.exit(bad ? 1 : 0);
