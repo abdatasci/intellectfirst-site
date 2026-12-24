@@ -307,7 +307,7 @@ html[lang=kk] .ld .bigp>span[data-i18n=price_from]{order:1}html[lang=kk] .ld .bi
   .ld .open .ph{min-height:0;aspect-ratio:1/1;max-height:560px;width:100%}
   /* the same connected idea as an accordion */
   .ld .who{display:block}
-  .ld .who-b{width:100%;padding:18px 22px;min-height:76px;border-top:1.5px solid var(--line);font-size:42px}
+  .ld .who-b{width:100%;padding:18px 22px;min-height:76px;border-top:1.5px solid var(--line);font-size:clamp(33px,10.4vw,42px)}
   .ld .who-b svg{opacity:1;transform:rotate(90deg);width:26px;height:26px}
   .ld .who-b[aria-expanded=true]{border-radius:var(--r) var(--r) 0 0;border-color:transparent}
   .ld .who-b[aria-expanded=true] svg{transform:rotate(-90deg)}
