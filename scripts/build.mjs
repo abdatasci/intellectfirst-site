@@ -1,6 +1,6 @@
 // Copies the static website into dist/ for Netlify, leaving out build-only files
 // (node_modules, serverless function sources, package files) so they are never published.
-import { cpSync, rmSync, readdirSync, readFileSync, writeFileSync, statSync } from 'node:fs';
+import { cpSync, rmSync, readdirSync, readFileSync, writeFileSync, statSync, renameSync } from 'node:fs';
 const SKIP = new Set(['node_modules', 'netlify', 'dist', 'scripts', '.git', '.gitignore', '.netlify',
   'package.json', 'package-lock.json', 'netlify.toml', 'README.md', 'tools', 'CLAUDE.md']);   // tools = lesson sources: served only through the API
 rmSync('dist', { recursive: true, force: true });
@@ -9,11 +9,14 @@ for (const name of readdirSync('.')) {
   cpSync(name, `dist/${name}`, { recursive: true });
 }
 console.log('Static site copied to dist/');
+// The homepage is landing/home.html. The root index.html is the source of /learn (scripts/seo.mjs turns it into index-learn.html).
+renameSync('dist/index.html', 'dist/learn-source.html');
+renameSync('dist/landing/home.html', 'dist/index.html');
 
 // Cache-busting: give the IELTS Centre's scripts, styles and data a version tag that changes
 // with every deploy, so phones never keep running an older copy from the offline cache.
 const V = (process.env.COMMIT_REF || Date.now().toString(36)).slice(0, 10);
-for (const f of ['dist/index.html', 'dist/a/ielts/index.html', 'dist/a/ielts/app.js', 'dist/a/ielts/rl.js', 'dist/me/index.html', 'dist/a/placement-test/index.html', 'dist/a/placement-test/pt.js']) {
+for (const f of ['dist/index.html', 'dist/learn-source.html', 'dist/online/index.html', 'dist/a/ielts/index.html', 'dist/a/ielts/app.js', 'dist/a/ielts/rl.js', 'dist/me/index.html', 'dist/a/placement-test/index.html', 'dist/a/placement-test/pt.js']) {
   let s = readFileSync(f, 'utf8');
   s = s.replace(/((?:src|href)=")((?:\/[a-z0-9\/-]+\/)?[a-z0-9-]+\.(?:js|css))(")/g, `$1$2?v=${V}$3`)
        .replace(/fetch\('data\/([a-z]+\.json)'\)/g, `fetch('data/$1?v=${V}')`);
@@ -57,7 +60,7 @@ let navCount = 0, voiceCount = 0;
 })('dist');
 console.log('Back/Home navigation added to', navCount, 'pages; real voices on', voiceCount, 'pages');
 
-// Public AI assistant: refresh its knowledge from the homepage on every deploy, so prices and courses never go stale.
+// Public AI assistant: refresh its knowledge from /learn's source on every deploy, so prices and courses never go stale.
 // Only public page text is used (sections below + class timetable), never student data.
 try {
   const page = readFileSync('index.html', 'utf8');
@@ -75,7 +78,7 @@ try {
   const cls = seed.classes.map(c => `- ${c.label}: ${c.schedule || 'by arrangement'}`).join('\n');
   if (parts.length >= 5 && tail.startsWith('## contacts')) {
     writeFileSync('netlify/lib/public-kb.json', JSON.stringify({ updated: new Date().toISOString().slice(0, 10), text: parts.join('\n\n') + '\n\n' + tail + `## current group timetable (local Kostanay time; ask the school to confirm a place in a group)\n${cls}` }));
-    console.log('Public assistant knowledge refreshed from the homepage');
+    console.log('Public assistant knowledge refreshed from index.html (/learn)');
   }
 } catch (e) { console.log('Public assistant knowledge not refreshed:', e.message); }
 

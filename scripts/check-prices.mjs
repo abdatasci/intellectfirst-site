@@ -24,11 +24,17 @@ want(mm && +mm[1] === P.data.app.month.kzt, `app.month: if-prices.js ${P.data.ap
 want(ms && +ms[1] === P.data.app.student.kzt, `app.student: if-prices.js ${P.data.app.student.kzt} ≠ school-api.mjs ${ms && ms[1]}`);
 
 // 2. the numbers written in the pages (fallback text inside data-price) and every {{token}}
-for (const f of ['index.html', 'online/index.html']) {
+for (const f of ['index.html', 'landing/home.html', 'online/index.html']) {
   const s = read(f);
   for (const m of s.matchAll(/data-price="([a-z0-9.]+)">([^<]*)</g))
     want(P.price(m[1], 'en') === m[2], `${f}: data-price="${m[1]}" shows "${m[2]}", list says "${P.price(m[1], 'en')}"`);
   for (const m of s.matchAll(/\{\{([a-z0-9.]+)\}\}/g)) want(P.price(m[1], 'en'), `${f}: unknown price token ${m[0]}`);
+}
+// 3. starting prices for lessons in class on the homepage must be ones the full price list (/learn) shows
+const full = read('index.html');
+for (const m of read('landing/home.html').matchAll(/data-kzt="(\d+)">([^<]*)</g)) {
+  want(m[2] === P.fmt(+m[1], 'en'), `landing/home.html: data-kzt="${m[1]}" shows "${m[2]}"`);
+  want(full.includes(m[2]), `landing/home.html: ${m[2]} is not in the price list on /learn (index.html)`);
 }
 if (bad.length) { console.error('Price check FAILED:\n- ' + bad.join('\n- ')); process.exit(1); }
 console.log('Price check passed: page prices, if-prices.js and server defaults agree.');

@@ -3,7 +3,7 @@
 //     (search engines, Yandex especially, read it without running the language switch),
 //     their own title, description, canonical and language links. _redirects serves them at /ru and /kk.
 //  2. sitemap.xml with every public page, so Google and Yandex find them.
-import { readFileSync, writeFileSync, existsSync, readdirSync, statSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, readdirSync, statSync, rmSync } from 'node:fs';
 
 const SITE = 'https://intellectfirst.com';
 const today = new Date().toISOString().slice(0, 10);
@@ -62,11 +62,13 @@ if (I18N && seoBlock.test(home)) {
 } else console.log('SEO: /ru and /kk homepages NOT written (I18N or seo block not found)');
 
 // ---------- 1b. /learn: the same page in its "courses, prices, staff and FAQs" view (redesign 20 Dec 2026) ----------
-// index.html shows the short homepage at / and the rest at /learn (class pg-learn, set from the address).
-if (seoBlock.test(home)) {
+// Its source is the root index.html, which build.mjs leaves at dist/learn-source.html (the homepage itself is landing/home.html).
+const learn = readFileSync('dist/learn-source.html', 'utf8');
+rmSync('dist/learn-source.html');
+if (seoBlock.test(learn)) {
   const t = 'English Courses and Prices in Kostanay & Online — IF Academy';
   const d = 'Compare IF Academy courses and prices: General English A0–C1, IELTS, Business English, kids and teens, in class in Kostanay or live online with local and native teachers.';
-  let s = home.replace(/<title>[^<]*<\/title>/, `<title>${esc(t)}</title>`);
+  let s = learn.replace(/<title>[^<]*<\/title>/, `<title>${esc(t)}</title>`);
   s = s.replace(seoBlock, block => block
     .replace(/<link rel="alternate" hreflang[^>]*>\n?/g, '')
     .replace(/(<meta name="description" content=")[^"]*/, `$1${esc(d)}`)
