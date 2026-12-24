@@ -1693,6 +1693,14 @@ export default async (req) => {
   /* ---- admin ---- */
   if (path.startsWith('admin/')) {
     if (profile.role !== 'admin') return fail(403, 'admin');
+    // the manager (and the director) add one ordinary office expense: add-only, the reply has no figures (24 Dec 2026)
+    if (path === 'admin/expense-submit') {
+      if (method !== 'POST') return fail(405, 'method');
+      const b0 = await req.json().catch(() => null);
+      const { submit } = await import('../lib/expsubmit.mjs');
+      const r = await submit(uid, profile.name, b0);
+      return r.ok ? json({ ok: true, ref: r.ref }) : fail(r.error === 'limit' ? 429 : 400, r.error);
+    }
     // the school's income/expense ledger and the bulk import that writes it: the director only, never the manager (23 Dec 2026)
     if ((/^admin\/finance(\/|$)/.test(path) || path === 'admin/import-all') && profile.teacherId !== DIRECTOR_ID) return fail(403, 'director');
     const b = method === 'GET' ? {} : await req.json().catch(() => ({}));

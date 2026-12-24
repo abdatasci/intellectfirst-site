@@ -111,5 +111,41 @@ await expect('director', 'admin/finance', 200);
   ok((await icall('teacher', 'all')).s === 403, 'teacher: no IF Admin');
 }
 
+// Office expense, add-only: the manager (and the director) can add one; the reply carries no figures; nothing else opens
+{
+  const kz = t => new Date(t + 5 * 3600e3).toISOString().slice(0, 10), today = kz(Date.now());
+  const good = { date: today, cat: 'Office supplies', amount: 4500, desc: 'FX printer paper, 2 packs' };
+  const before = JSON.parse(B.ifadmin.get('c/expenses'));
+  const r = await call('manager', 'admin/expense-submit', 'POST', good);
+  ok(r.s === 200 && r.j.ok === true && /^e\d{6}m\d{2}$/.test(r.j.ref) && Object.keys(r.j).sort().join() === 'ok,ref', 'manager adds an expense; reply is ok + ref only ' + JSON.stringify(r.j));
+  const E = JSON.parse(B.ifadmin.get('c/expenses')), m = today.slice(0, 7), it = E[m]?.items?.[r.j.ref];
+  ok(it && it.amt === 4500 && it.cat === 'Office supplies' && it.sub === 'fx-manager' && it.d === today, 'saved in IF Admin expenses, marked as the manager\'s');
+  ok(JSON.stringify(E['2026-12']?.items?.fx1 || null) === JSON.stringify(before['2026-12']?.items?.fx1 || null), 'existing expenses untouched');
+  const bad = [
+    [{ ...good, date: kz(Date.now() + 2 * 864e5) }, 'future date'], [{ ...good, date: kz(Date.now() - 60 * 864e5) }, 'too old'], [{ ...good, date: '2026-13-40' }, 'bad date'],
+    [{ ...good, cat: 'Salaries' }, 'salary category'], [{ ...good, cat: 'Rent' }, 'rent category'], [{ ...good, cat: 'Financial activities by Ruslan' }, 'partner category'],
+    [{ ...good, amount: 0 }, 'zero'], [{ ...good, amount: -5 }, 'negative'], [{ ...good, amount: 200001 }, 'too big'], [{ ...good, amount: 1.5 }, 'fraction'], [{ ...good, amount: '12abc' }, 'text amount'],
+    [{ ...good, desc: 'ab' }, 'short description'], [{ ...good, desc: 'x'.repeat(201) }, 'long description'],
+    [{ ...good, month: '2026-01' }, 'extra field'], [{ ...good, id: 'fx1' }, 'id field (overwrite)'], [[good], 'array body']];
+  for (const [b, why] of bad) { const x = await call('manager', 'admin/expense-submit', 'POST', b); ok(x.s === 400 && !('ref' in (x.j || {})), 'manager rejected: ' + why + ' → ' + x.s); }
+  ok(JSON.stringify(JSON.parse(B.ifadmin.get('c/expenses'))) === JSON.stringify(E), 'rejected submissions wrote nothing');
+  await expect('manager', 'admin/expense-submit', 405, 'GET');
+  for (const w of ['teacher', 'student', 'investor']) { const x = await call(w, 'admin/expense-submit', 'POST', good); ok(x.s === 403, w + ' cannot add an expense → ' + x.s); }
+  ok((await call(null, 'admin/expense-submit', 'POST', good)).s === 401, 'signed-out cannot add');
+  ok((await call('director', 'admin/expense-submit', 'POST', good)).s === 200, 'director can add too');
+  // after her submission the manager still sees no expenses, totals or ledger
+  const { default: ifa } = await import('../../../netlify/functions/ifadmin-api.mjs');
+  globalThis.__USER = { id: 'fx-manager' };
+  const all = await (await ifa(new Request('https://fx.invalid/api/ifadmin/all'))).json();
+  ok(Object.keys(all.collections.expenses).length === 0, 'manager: own submission not visible in IF Admin');
+  await expect('manager', 'admin/finance', 403); await expect('manager', 'investor', 403); await expect('manager', 'pay/month', 403);
+  globalThis.__USER = { id: 'fx-manager' };
+  const ed = await ifa(new Request('https://fx.invalid/api/ifadmin/doc/expenses/' + m, { method: 'PUT', headers: { 'content-type': 'application/json' }, body: '{"items":{}}' }));
+  ok(ed.status === 403, 'manager cannot edit her own month of expenses');
+  // daily limit
+  let last = 200; for (let i = 0; i < 25 && last === 200; i++) last = (await call('manager', 'admin/expense-submit', 'POST', good)).s;
+  ok(last === 429, 'daily limit reached → 429');
+}
+
 console.log(`${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

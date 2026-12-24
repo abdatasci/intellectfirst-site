@@ -2783,7 +2783,7 @@
     var groups = [
       ['Workspace',[['overview','Overview','⌂'],['students','Student records','▤'],['accounts','Accounts'+(waiting?' ('+waiting+')':''),'○'],['logins','Student logins','⚿'],['access','Student access','✓']]],
       ['School operations',[['lessons','Lessons','▦'],['attendance','Attendance','✓'],['classes','Classes','▣'],['teachers','Teachers','○'],['books','Books','▱']]],
-      ['Tuition operations',[['payments','Payments','₸'],['receipts','Receipts','▧'],['rem','Payment reminders','◷']]],
+      ['Tuition operations',[['payments','Payments','₸'],['receipts','Receipts','▧'],['rem','Payment reminders','◷'],['expense','Office expense','+']]],
       ['Performance & communication',[['results','Test results','▥'],['placement','Placement tests','▤'],['feedback','Feedback','◇'],['telegram','Telegram','▷'],['bot','Bot & reminders','◷']]]
     ];
     var label = groups.reduce(function(out,g){return out.concat(g[1]);},[]).filter(function(t){return t[0]===on;})[0];
@@ -2812,11 +2812,43 @@
       kpi('Classes',ADMIN.classes.length,ADMIN.teachers.length+' teacher records','classes','gold')+
       kpi('Account requests',pending.length,'Awaiting review','accounts','navy')+
       kpi('Overdue tuition',overdue.length,'Active students · this month','payments',overdue.length?'warn':'gold')+'</section>';
-    h+='<section class="hq-m-work"><div class="hq-m-work-main"><h2 class="hq-m-heading">Daily follow-up</h2><div id="todo">'+(TASKS===null?'<div class="box"><p class="small">Tasks unavailable. Open the relevant records directly.</p></div>':tasksHTML())+'</div></div><div class="hq-m-action-card"><h2 class="hq-m-heading">Quick actions</h2><a href="#/admin/students">Student records <span>Manage</span></a><a href="#/admin/receipts">Payment receipts <span>Review</span></a><a href="#/admin/attendance">Attendance <span>Open</span></a><a href="#/admin/lessons">Lesson monitor <span>Today</span></a></div></section>';
+    h+='<section class="hq-m-work"><div class="hq-m-work-main"><h2 class="hq-m-heading">Daily follow-up</h2><div id="todo">'+(TASKS===null?'<div class="box"><p class="small">Tasks unavailable. Open the relevant records directly.</p></div>':tasksHTML())+'</div></div><div class="hq-m-action-card"><h2 class="hq-m-heading">Quick actions</h2><a href="#/admin/students">Student records <span>Manage</span></a><a href="#/admin/receipts">Payment receipts <span>Review</span></a><a href="#/admin/attendance">Attendance <span>Open</span></a><a href="#/admin/lessons">Lesson monitor <span>Today</span></a><a href="#/admin/expense">Office expense <span>Add</span></a></div></section>';
     h+='<section class="hq-m-directory" aria-labelledby="hq-m-student-heading"><div class="hq-m-directory-head"><div><h2 id="hq-m-student-heading">Student directory</h2><p>Search school records and open existing student profiles.</p></div><a class="btn sm" href="#/admin/students">Manage students</a></div>'+
       '<div class="hq-m-filters"><label>Search<input class="inp" id="hq-ms-q" placeholder="Student name or class"></label><label>Status<select class="inp" id="hq-ms-status"><option value="">All statuses</option><option value="active">Active</option><option value="frozen">Paused</option><option value="withdrawn">Left</option><option value="finished">Finished</option></select></label><label>Tuition<select class="inp" id="hq-ms-pay"><option value="">All tuition</option><option value="overdue">Overdue</option><option value="due">Due today</option><option value="paid">Paid</option><option value="upcoming">Upcoming</option><option value="open">No due day</option><option value="none">No plan</option></select></label></div>'+
       '<div id="hq-ms-summary" class="hq-m-count" role="status"></div><div id="hq-ms-table" class="tscroll" tabindex="0" aria-label="Student directory table"></div><div class="hq-m-pagination"><button type="button" class="btn ghost sm" id="hq-ms-prev">Previous</button><span id="hq-ms-page"></span><button type="button" class="btn ghost sm" id="hq-ms-next">Next</button></div></section>';
     view.innerHTML=h;hqManagerDirectory();
+  }
+  /* Office expense, add-only (director, 24 Dec 2026): the server saves it and answers with a reference only. Nothing here
+     reads the expense list or totals, and the manager's earlier submissions are not shown again. */
+  var EXP_CATS = ['Office supplies', 'Stationery & printing', 'Cleaning & household', 'Kitchen & hospitality', 'Small equipment & repairs', 'Transport & delivery', 'Other office expense'];
+  function hqExpenseForm() {
+    hideRec();
+    var today = kzNow().toISOString().slice(0, 10);
+    view.innerHTML = adminTabs('expense') + '<section class="hq-m-hero"><div><div class="eyebrow">Tuition &amp; office</div><h1>Office expense</h1><p>Record something you paid for the office. It goes to the director; the expense list and totals stay with the director.</p></div></section>' +
+      '<section class="hq-m-directory hq-exp"><form id="hq-exp" novalidate>' +
+      '<div class="hq-m-filters"><label>Date<input class="inp" type="date" id="hx-d" required max="' + today + '" value="' + today + '"></label>' +
+      '<label>Category<select class="inp" id="hx-c" required><option value="">Choose…</option>' + EXP_CATS.map(function (c) { return '<option>' + esc(c) + '</option>'; }).join('') + '</select></label>' +
+      '<label>Amount (₸)<input class="inp" id="hx-a" inputmode="numeric" pattern="[0-9]*" required placeholder="e.g. 4500"></label></div>' +
+      '<div style="padding:0 clamp(12px,2vw,18px) clamp(12px,2vw,18px)"><label class="f" for="hx-n">What was it for?</label><input class="inp" id="hx-n" maxlength="200" required placeholder="e.g. Printer paper, 2 packs">' +
+      '<p class="hint">Up to 200 000 ₸ and 45 days back. Salaries, rent and other payments are recorded by the director.</p>' +
+      '<button class="btn" type="submit">Submit expense</button><div id="hx-msg" role="status" aria-live="polite" style="margin-top:12px"></div></div></form></section>';
+    var f = $('#hq-exp'), msg = $('#hx-msg');
+    f.onsubmit = async function (e) {
+      e.preventDefault();
+      var body = { date: $('#hx-d').value, cat: $('#hx-c').value, amount: String($('#hx-a').value).replace(/\s/g, ''), desc: $('#hx-n').value };
+      var why = !body.date ? 'Choose the date.' : !body.cat ? 'Choose a category.' : !/^\d+$/.test(body.amount) || +body.amount < 1 ? 'Type the amount in tenge, digits only.' : +body.amount > 200000 ? 'Amounts over 200 000 ₸ are recorded by the director.' : body.desc.trim().length < 3 ? 'Say what it was for.' : '';
+      if (why) { msg.innerHTML = '<div class="acc warn">' + esc(why) + '</div>'; return; }
+      var btn = f.querySelector('button'); btn.disabled = true; msg.innerHTML = '<span class="spin"></span> Sending…';
+      try {
+        var r = await api('admin/expense-submit', { method: 'POST', body: { date: body.date, cat: body.cat, amount: +body.amount, desc: body.desc } });
+        f.reset(); $('#hx-d').value = today;
+        msg.innerHTML = '<div class="acc ok"><b>Expense submitted ✓</b><span>Reference ' + esc(r.ref || '') + '. The director sees it in IF Admin.</span></div>';
+      } catch (er) {
+        var t = { date: 'Check the date (today or up to 45 days back).', category: 'Choose a category from the list.', amount: 'Check the amount (1 to 200 000 ₸).', description: 'Say what it was for (3 to 200 characters).', limit: 'That is the most for today. Ask the director to add the rest.' }[er.code] || 'Could not send. Please try again.';
+        msg.innerHTML = '<div class="acc warn">' + esc(t) + '</div>';
+      }
+      btn.disabled = false;
+    };
   }
   function hqManagerDirectory(){
     var q=$('#hq-ms-q'), status=$('#hq-ms-status'), pay=$('#hq-ms-pay'), prev=$('#hq-ms-prev'), next=$('#hq-ms-next'), page=0,size=12;
@@ -3088,9 +3120,10 @@
     setNav('admin'); if (role() !== 'admin') return go('#/');
     if (!tab) tab = 'overview';
     // Presentation only: protected data routes still require server-side role and record checks.
-    if (hqManager() && ['overview','students','accounts','logins','access','lessons','attendance','classes','teachers','books','payments','receipts','rem','results','placement','feedback','telegram','bot'].indexOf(tab) < 0) { hideRec(); view.innerHTML=adminTabs('overview')+'<section class="box"><h2>Director-only area</h2><p>This view is not part of the manager workspace.</p><a class="btn" href="#/admin/overview">Return to overview</a></section>'; return; }
+    if (hqManager() && ['overview','students','accounts','logins','access','lessons','attendance','classes','teachers','books','payments','receipts','rem','results','placement','feedback','telegram','bot','expense'].indexOf(tab) < 0) { hideRec(); view.innerHTML=adminTabs('overview')+'<section class="box"><h2>Director-only area</h2><p>This view is not part of the manager workspace.</p><a class="btn" href="#/admin/overview">Return to overview</a></section>'; return; }
     if (tab === 'finance' || tab === 'import') tab = 'payments';
     if (tab === 'overview' && hqManager()) return hqManagerOverview();
+    if (tab === 'expense') return hqExpenseForm();
     if (tab === 'results') { view.innerHTML = '<section class="hero" style="padding-bottom:4px"><div class="eyebrow">Administrator</div><h1>School admin</h1></section>' + adminTabs(tab); return aResultsAll(); }
     if (REC.some(function (t) { return t[0] === tab; })) {
       view.innerHTML = '<section class="hero" style="padding-bottom:4px"><div class="eyebrow">Administrator</div><h1>School admin</h1></section>' + adminTabs(tab);

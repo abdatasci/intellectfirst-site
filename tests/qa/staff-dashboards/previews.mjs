@@ -51,6 +51,7 @@ function answer(role, path) {
   if (path.startsWith('teach/classes')) return { classes: A.teaching.map(c => ({ ...c, count: 5 })) };
   if (path === 'admin/all') return role === 'teacher' ? [403, { error: 'admin' }] : { students: STUDENTS, classes: CLASSES, teachers: TEACHERS, books: [],
     accounts: [{ id: 'fx-u-req', name: 'FX New Parent', request: 'student', email: 'fx.parent@example.invalid' }] };
+  if (path === 'admin/expense-submit') return role === 'teacher' ? [403, { error: 'admin' }] : { ok: true, ref: 'e202612m00' };   // add-only: no figures back
   if (path === 'admin/attendance') return { attendance: {} };
   if (path === 'admin/tasks') return { tasks: [{ key: 'fx1', text: 'Call FX Ben Rowe about the January package', kind: 'pay' }, { key: 'fx2', text: 'Confirm FX Room 3 booking for Saturday', kind: 'other' }] };
   return {};
@@ -62,7 +63,7 @@ const banner = `(() => { const go = () => { if (document.getElementById('fx-bann
   document.body.appendChild(b); }; if (document.body) go(); else addEventListener('DOMContentLoaded', go); })();`;
 
 const SIZES = { desktop: { viewport: { width: 1440, height: 900 } }, phone: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true } };
-const PAGES = { teacher: ['/me/#/'], manager: ['/me/#/admin/overview'], director: ['/bi/'] };
+const PAGES = { teacher: ['/me/#/'], manager: ['/me/#/admin/overview', '/me/#/admin/expense'], director: ['/bi/'] };
 const browser = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {});
 const report = [];
 for (const role of Object.keys(PAGES)) for (const [sz, opt] of Object.entries(SIZES)) {
@@ -78,7 +79,11 @@ for (const role of Object.keys(PAGES)) for (const [sz, opt] of Object.entries(SI
   await ctx.addInitScript(`window.NFIdentity = window.NFIdentity || undefined;`);
   for (const p of PAGES[role]) {
     await page.goto(BASE + p, { waitUntil: 'load' }); await page.waitForTimeout(2500);
-    const file = `${OUT}/${role}-${sz}.png`; await page.screenshot({ path: file, fullPage: true });
+    if (p.endsWith('/expense')) {   // fill the add-only form with made-up values and send it (answered above, nothing saved)
+      await page.selectOption('#hx-c', 'Office supplies'); await page.fill('#hx-a', '4500'); await page.fill('#hx-n', 'FX printer paper, 2 packs');
+      await page.click('#hq-exp button[type=submit]'); await page.waitForSelector('#hx-msg .acc.ok', { timeout: 5000 });
+    }
+    const file = `${OUT}/${role}${p.endsWith('/expense') ? '-expense' : ''}-${sz}.png`; await page.screenshot({ path: file, fullPage: true });
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
     report.push({ role, size: sz, file, overflowPx: overflow, errors, calls: [...calls] });
   }
