@@ -1,0 +1,19 @@
+/* IF Live race: the picture and the information over it (live/race-world.js) */
+.rw{position:absolute;inset:0;overflow:hidden;background:#0b1a3d;font-family:Lato,system-ui,sans-serif;user-select:none}
+.rw canvas{display:block;width:100%;height:100%}
+.rw-hud{position:absolute;inset:0;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,transparent 62%,rgba(4,10,26,.34))}
+.rw-shade{position:absolute;inset:0;background:#050a16;opacity:0}
+.rw-tag{position:absolute;left:0;top:0;display:flex;align-items:center;gap:7px;white-space:nowrap;padding:3px 10px 3px 4px;border-radius:9px;background:rgba(8,16,40,.82);border:2px solid #fff;color:#fff;font-size:17px;font-weight:700;line-height:1.25;will-change:transform}
+.rw-tag b{min-width:22px;padding:0 5px;border-radius:6px;background:rgba(255,255,255,.16);text-align:center}
+.rw-tag em{font-style:normal;font-weight:800;color:#cfe0ff}
+.rw-tag.one{border-color:#e8c36a}.rw-tag.one b{background:#e8c36a;color:#0b1a3d}.rw-tag.one em{color:#f3cf72}
+.rw-list{position:absolute;left:14px;top:14px;margin:0;padding:6px;list-style:none;display:flex;flex-direction:column;gap:3px;width:clamp(170px,21%,270px);border-radius:14px;background:rgba(6,13,33,.72)}
+.rw-list li{display:flex;align-items:center;gap:8px;padding:clamp(1px,.45vh,4px) 9px clamp(1px,.45vh,4px) 0;border-radius:8px;background:rgba(255,255,255,.07);color:#fff;font-size:clamp(13px,1.9vh,18px);font-weight:700;overflow:hidden}
+.rw-list li i{align-self:stretch;width:6px;flex:none}
+.rw-list li b{width:1.5em;text-align:center;opacity:.85}
+.rw-list li span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rw-list li em{font-style:normal;font-weight:800;font-variant-numeric:tabular-nums}
+.rw-list li.one{background:rgba(232,195,106,.26)}.rw-list li.one em{color:#f7d987}
+.rw-cap{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);max-width:88%;padding:9px 24px;border-radius:14px;background:rgba(8,16,40,.86);border:2px solid #e8c36a;color:#fff;font-size:clamp(17px,3.2vh,28px);font-weight:700;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rw-cap[hidden]{display:none}
+@media (max-width:700px){.rw-list li:nth-child(n+7){display:none}.rw-tag{font-size:14px}}
