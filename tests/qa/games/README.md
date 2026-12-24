@@ -10,4 +10,4 @@ for Ably. Nothing reaches the live site, its data, Ably or ElevenLabs.
     node --import ./tests/qa/staff-dashboards/register.mjs tests/qa/games/play.test.mjs    # four adventures played to the end
     node --import ./tests/qa/staff-dashboards/register.mjs tests/qa/games/pin.test.mjs     # Mafia Live, Mystery Live, IF Live, IF Kart with a PIN
 
-The other nine adventures are played to the end by `tools/if-*/check.mjs`. Not covered: real phones and the real Ably service.
+The other adventures are played to the end by `tools/if-*/check.mjs`. Not covered: real phones and the real Ably service.
