@@ -11,7 +11,7 @@ const KEY = 'test.key:made-up-secret'; process.env.ABLY_API_KEY = KEY; delete pr
 const TYPE = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.mp4': 'video/mp4', '.mp3': 'audio/mpeg', '.woff2': 'font/woff2' };
 const now = new AsyncLocalStorage(); Object.defineProperty(globalThis, '__USER', { get: () => now.getStore() || null, set() {}, configurable: true });
 globalThis.__B = {};
-export const PEOPLE = { teacher: { id: 'fx-teacher', email: 'teacher@example.test', role: 'teacher', name: 'Test Teacher' }, student: { id: 'fx-student', email: 'student@example.test', role: 'student', name: 'Test Student' } };
+export const PEOPLE = { teacher: { id: 'fx-teacher', email: 'teacher@example.test', role: 'teacher', name: 'Test Teacher' }, student: { id: 'fx-student', email: 'student@example.test', role: 'student', name: 'Test Student' }, director: { id: 'fx-director', email: 'director@example.test', role: 'admin', name: 'Test Director', more: { teacherId: 't-abdoulie' } } };
 
 const RELAY = `(function(){'use strict';function R(o){var id=Math.random().toString(36).slice(2),tk=null,q=null,subs=[],on=[],me=this;
   function token(){return tk?Promise.resolve(tk):(q=q||new Promise(function(y,n){o.authCallback({},function(e,t){e||!t?n(new Error(String(e||'no token'))):y(tk=t)})}))}
@@ -27,10 +27,10 @@ function allowed(t, channel, right) {   // the same check Ably makes: signed by 
 }
 
 export async function serve({ voices = '' } = {}) {
-  const live = (await import('../../../netlify/functions/live-api.mjs')).default, voice = await import('../../../netlify/functions/game-voice.mjs').then(m => m, () => null);
+  const live = (await import('../../../netlify/functions/live-api.mjs')).default, school = (await import('../../../netlify/functions/school-api.mjs')).default, voice = await import('../../../netlify/functions/game-voice.mjs').then(m => m, () => null);
   const { getStore } = await import('../online-apply-intl/stub-blobs.mjs');
-  for (const p of Object.values(PEOPLE)) await getStore({ name: 'ielts' }).setJSON(`u/${p.id}/profile`, { name: p.name, role: p.role, tier: 'member' });
-  if (voices && voice) for (const p of voice.PAGES) { const at = join(voices, p, 'voice'); if (existsSync(at)) for (const f of readdirSync(at)) { const b = readFileSync(join(at, f)); await getStore({ name: 'game-voice' }).set(p + '/' + f, b.buffer.slice(b.byteOffset, b.byteOffset + b.length)); } }
+  for (const p of Object.values(PEOPLE)) await getStore({ name: 'ielts' }).setJSON(`u/${p.id}/profile`, { name: p.name, role: p.role, tier: 'member', ...p.more });
+  if (voices) for (const p of voice.PAGES) for (const f of voice.packsOf(p)) { const b = readFileSync(join(voices, p, 'voice', f)); await getStore({ name: 'media' }).set(voice.keyOf(p, f), b.buffer.slice(b.byteOffset, b.byteOffset + b.length)); }
   const calls = [], refused = [], last = {}, ears = {};
   const srv = http.createServer((q, s) => {
     const u = new URL(q.url, 'http://games.test'), path = decodeURIComponent(u.pathname), body = () => new Promise(r => { const c = []; q.on('data', d => c.push(d)); q.on('end', () => r(Buffer.concat(c))); });
@@ -43,6 +43,7 @@ export async function serve({ voices = '' } = {}) {
       s.writeHead(200, { 'content-type': 'text/event-stream' }); s.write(':ok\n\n'); const e = { s, id: u.searchParams.get('id') }; (ears[c] = ears[c] || new Set()).add(e); q.on('close', () => ears[c].delete(e)); if (u.searchParams.get('rewind') && last[c]) s.write('data: ' + last[c] + '\n\n'); return;
     }
     if (path === '/__relay/publish') return void body().then(b => { const m = JSON.parse(b); if (!allowed(m.t, m.c, 'publish')) { refused.push('publish ' + m.c); s.writeHead(403); return s.end(); } const d = JSON.stringify({ name: m.name, data: m.data, clientId: m.t.clientId }); last[m.c] = d; for (const e of ears[m.c] || []) if (e.id !== m.id) e.s.write('data: ' + d + '\n\n'); s.writeHead(204); s.end(); }).catch(oops);
+    if (path.startsWith('/api/school/media')) return void run(school, PEOPLE[(q.headers.cookie || '').match(/fx=(\w+)/)?.[1]]).catch(oops);   // the real private store routes, on made-up storage
     if (path.startsWith('/api/live')) return void run(live, PEOPLE[(q.headers.cookie || '').match(/fx=(\w+)/)?.[1]]).catch(oops);
     if (voice && voice.PAGES.some(p => path.startsWith('/' + p + '/voice/'))) return void run(voice.default).catch(oops);
     if (path.startsWith('/api/') || path.startsWith('/.netlify/')) { calls.push(path + u.search); s.writeHead(404, { 'content-type': 'application/json' }); return s.end('{"error":"test"}'); }

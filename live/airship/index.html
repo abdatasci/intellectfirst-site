@@ -24,7 +24,6 @@
 <main id="home" class="scr"></main><div id="panel" class="scr" role="dialog" aria-modal="true"></div>
 <div id="load" class="scr on"><h1>All Aboard</h1><div class="bar"><i id="loadb"></i></div></div>
 <div id="phone" hidden></div>
-<script src="/a/_shared/film.js?v=1" data-film="air" defer></script>
 <script>(function () {
   var q = new URLSearchParams(location.search), phone = q.has('pin') || q.has('join'), host = q.has('host'), L = ['/live/live.js?v=47'];
   if (phone || host) L.unshift('/a/ielts/identity.js?v=20261206', '/live/vendor/ably.min.js?v=3.1.0'); if (host) L.unshift('/live/vendor/qrcode.js');

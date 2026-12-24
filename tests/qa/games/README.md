@@ -11,3 +11,5 @@ Everything runs on this computer with made-up people. Nothing touches the live s
     node tools/if-*/check.mjs  # the other adventures have their own full test beside their source, and so has tools/if-world
 
 Not covered here: real phones (speed, heat, sound), Ably itself, and a room full of people.
+
+`upload.test.mjs` sends the saved recordings through the director's upload page on made-up storage (`VOICES=` the folder of packs).
