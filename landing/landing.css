@@ -323,7 +323,7 @@ html[lang=kk] .ld .bigp>span[data-i18n=price_from]{order:1}html[lang=kk] .ld .bi
 }
 @media(max-width:620px){
   .ld .btns .btn{flex:1 1 100%}
-  .ld .team{grid-template-columns:1fr 1fr}.ld .team .mate:nth-child(n){grid-column:auto;height:300px}.ld .mate:first-child .nm b{font-size:25px}
+  .ld .team{grid-template-columns:1fr 1fr}.ld .team .mate:nth-child(n){grid-column:auto;height:300px}.ld .mate:nth-child(n) .nm b{font-size:clamp(21px,6.2vw,25px)}.ld .mate .nm{padding:16px 14px}
   .ld .tiers{grid-template-columns:1fr;gap:16px}
   .ld .fields label,.ld .fields label.half{grid-column:1/7}
   .ld .bio-in{grid-template-columns:1fr}.ld .bio-in img{max-height:340px;object-position:50% 20%}
