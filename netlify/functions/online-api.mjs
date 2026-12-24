@@ -81,7 +81,9 @@ async function grant(a, by) {   // open the plan for a month: apps access, speak
     if (a.teacher) p.teacherChoice = { uid: a.teacher, name: a.teacherName, at: a.at, times: a.times, note: a.goal };
     await U().setJSON(`u/${a.uid}/profile`, p);
   }
-  if (a.cur === 'kzt') {   // the school's income list (rubles are recorded by hand, with the exchange rate of the day)
+  // the school's income list: Kaspi payments only. Rubles are recorded by hand (exchange rate of the day), and so are
+  // enquiries from other countries, whose amount and currency are agreed with the student (24 Dec 2026)
+  if (a.cur === 'kzt' && a.pay !== 'agree') {
     const fin = (await S().get('finance', { type: 'json' })) || [], today = new Date().toISOString().slice(0, 10);
     fin.push({ id: newId('f'), month: today.slice(0, 7), date: today, type: 'income', category: 'IF Online', amount: a.amount, note: `${a.name} · ${a.planName}`, source: `online:${a.id}` });
     await S().setJSON('finance', fin);
