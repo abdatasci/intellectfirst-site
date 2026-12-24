@@ -94,7 +94,7 @@
       var r = await fetch('/api/school/guest/join?g=' + encodeURIComponent(g), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: name }) });
       if (!r.ok) throw new Error(r.status === 410 ? 'This link has expired. Ask the teacher for a new one.' : 'Could not join. Try again.');
       var x = await r.json();
-      await load('/live/vendor/ably.min.js'); await load('/me/ifcall.js?v=2');
+      await load('/live/vendor/ably.min.js'); await load('/me/ifcall.js?v=3');
       var A = window.AblyPubSub || window.Ably, tok = x.token;
       var o = { authCallback: function (p, cb) {
         if (tok) { var t = tok; tok = null; return cb(null, t); }

@@ -13,7 +13,7 @@ import { refreshSession, userFromToken } from '../lib/refresh.mjs';
 import { tgAccount } from '../lib/tgauth.mjs';
 import { getLinks, tgSend, tgToken, addNote } from '../lib/bot-core.mjs';
 import { jaasToken } from '../lib/classlive.mjs';
-import { isStaff } from '../lib/codes.mjs';
+import { onlinePhoto, onlineTeacherList, teachesOnline } from '../lib/online-roster.mjs';
 
 const O = () => getStore({ name: 'online', consistency: 'strong' });
 const U = () => getStore({ name: 'ielts', consistency: 'strong' });
@@ -113,18 +113,8 @@ async function tellAdmins(text) {
     }
   } catch (e) { console.error('online notify', e.message); }
 }
-async function onlineTeachers() {
-  const dir = (await U().get('directory', { type: 'json' })) || {}, out = [];
-  for (const [id, d] of Object.entries(dir)) {
-    if (d.role !== 'teacher' && d.role !== 'admin') continue;
-    const t = await U().get(`u/${id}/profile`, { type: 'json' }).catch(() => null);
-    if (!t || !t.online || !isStaff(t.role)) continue;
-    out.push({ uid: id, name: t.name || '', photo: !!t.photo, levels: t.onlineLevels || '', intro: t.onlineIntro || '', about: t.about || '', education: t.education || '',
-      experience: t.experience || '', native: !!t.native || /abdoulie/i.test(t.name || ''), hobbies: t.hobbies || '',
-      certs: (t.certs || []).map(c => ({ title: c.title, issuer: c.issuer || '', year: c.year || '' })) });
-  }
-  return out.sort((a, b) => a.name.localeCompare(b.name));
-}
+const profileOf = id => U().get(`u/${id}/profile`, { type: 'json' }).catch(() => null);
+const onlineTeachers = async () => onlineTeacherList(await U().get('directory', { type: 'json' }), profileOf);
 // what a student sees about their own application (never the receipt file itself)
 const appView = (a, s) => ({ id: a.id, status: a.status, plan: a.plan, planName: a.planName, amount: a.amount, cur: a.cur, teacherName: a.teacherName || '', pay: a.pay,
   at: a.at, paidAt: a.paidAt || null, receipt: !!a.receipt, payInfo: a.status === 'paid' || a.pay === 'agree' ? '' : (a.pay === 'ru' ? s.ru : s.kaspi), payLink: a.status === 'paid' || a.pay === 'ru' || a.pay === 'agree' ? '' : s.kaspiLink });
@@ -143,10 +133,10 @@ export default async (req) => {
   if (path === 'teachers' && method === 'GET') return json({ teachers: await onlineTeachers() });
   const ph = path.match(/^photo\/([A-Za-z0-9-]+)$/);
   if (ph && method === 'GET') {
-    const t = await U().get(`u/${ph[1]}/profile`, { type: 'json' }).catch(() => null);
-    if (!t || !t.online || !isStaff(t.role)) return new Response('Not found', { status: 404 });
-    const r = await P().getWithMetadata(ph[1], { type: 'arrayBuffer' }); if (!r) return new Response('Not found', { status: 404 });
-    return new Response(r.data, { headers: { 'Content-Type': r.metadata?.type || 'image/jpeg', 'Cache-Control': 'public, max-age=600' } });
+    const f = await onlinePhoto(ph[1], profileOf, id => P().getWithMetadata(id, { type: 'arrayBuffer' }));
+    if (!f) return new Response('Not found', { status: 404 });
+    if (f.path) return new Response(null, { status: 302, headers: { Location: f.path, 'Cache-Control': 'public, max-age=600' } });
+    return new Response(f.data, { headers: { 'Content-Type': f.type, 'Cache-Control': 'public, max-age=600' } });
   }
 
   // a teacher applies to teach online (no account needed): a private link (token) lets them follow it and pick an interview slot
@@ -196,7 +186,8 @@ export default async (req) => {
     // other countries (22 Dec 2026): an enquiry. IF Academy agrees the way to pay and the times; no Kaspi details, no receipt.
     const agree = body.pay === 'agree';
     let teacher = null;
-    if (plan.kind !== 'self' && body.teacher && body.teacher !== 'any') { teacher = (await onlineTeachers()).find(t => t.uid === body.teacher) || null; }
+    if (plan.kind !== 'self' && body.teacher && body.teacher !== 'any') { teacher = (await onlineTeachers()).find(t => t.uid === body.teacher) || null;
+      if (teacher && plan.kind === 'one' && !!teacher.native !== (plan.id === 'one8n')) teacher = null; }   // 1-to-1 with the native teacher has its own plan and price
     const a = { id: newId('oa'), at: new Date().toISOString(), status: 'new', uid: user.id, name: str(body.name, 80) || profile?.name || '', email: profile?.email || user.email || '',
       contact: str(body.contact, 120), country: str(body.country, 40), level: str(body.level, 20), goal: str(body.goal, 200), times: str(body.times, 200), note: str(body.note, 500),
       plan: plan.id, planName: plan.en, kind: plan.kind, sessions: plan.sessions || 0, lessons: plan.lessons || 0, amount: plan[cur], cur, pay: agree ? 'agree' : cur === 'rub' ? 'ru' : 'kaspi', tz: agree ? str(body.tz, 12) : '',
@@ -230,7 +221,7 @@ export default async (req) => {
   /* ---------- speaking sessions (15 or 30 minutes, director 8 Dec 2026) ----------
      Online teachers open 30-minute slots; a student with a speaking plan books one for 15 or 30 minutes (minutes come off their plan),
      picks the self-study unit they finished, and both meet in a video room with that unit's speaking deck. */
-  const teacherOn = !!(profile && profile.online && isStaff(profile.role));
+  const teacherOn = teachesOnline(profile);
   const nowMs = Date.now();
   const sess = async () => (await listOf('sessions'));
   const sessView = (x, forTeacher) => ({ id: x.id, at: x.at, mins: x.mins, status: x.status, deck: x.deck, teacherName: x.teacherName, teacher: x.teacher,

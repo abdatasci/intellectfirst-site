@@ -9,7 +9,7 @@
 <link rel="icon" href="/brand/favicon-64.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Source+Sans+3:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="/online/kit.css?v=1">
+<link rel="stylesheet" href="/online/kit.css?v=2">
 <style>
 /* 22 Dec 2026: while the step form's bottom bar (.nav) is on screen, the site Back/Home pill sits just above it,
    so it never covers the form's ← Back or Next buttons. This page only; the pill drops back once the form is sent. */
@@ -78,12 +78,13 @@ body:has(> .nav) main{padding-bottom:190px}
         el.insertAdjacentHTML('beforeend', '<div class="group">🗣 ' + t('Self-study + speaking sessions (15 or 30 min)', 'Самостоятельно + разговорные сессии (15 или 30 мин)') + '</div>'); K.choice(el, g('speak'), s.plan, pick);
         el.insertAdjacentHTML('beforeend', '<div class="group">👩‍🏫 ' + t('1-to-1 online lessons', 'Индивидуальные онлайн-уроки') + '</div>'); K.choice(el, g('one'), s.plan, pick);
         el.insertAdjacentHTML('beforeend', '<p class="muted" style="margin-top:16px">' + t('Speaking sessions: you study the unit in the app, then book 15 or 30 minutes with a teacher and only speak. A 15-minute session uses half of a 30-minute one.', 'Разговорные сессии: вы проходите урок в приложении, затем бронируете 15 или 30 минут с преподавателем и только говорите. 15-минутная сессия — половина 30-минутной.') + '</p>');
-        function pick(v) { s.plan = v; K.$$('#kst .opt').forEach(function (b) { b.classList.toggle('on', b.dataset.v === v); }); if (plan() && plan().kind === 'self') s.teacher = ''; next(); }
+        function pick(v) { if (s.plan !== v) s.teacher = ''; s.plan = v; K.$$('#kst .opt').forEach(function (b) { b.classList.toggle('on', b.dataset.v === v); }); if (plan() && plan().kind === 'self') s.teacher = ''; next(); }
       }, ok: function (s) { return !!plan(); } },
     { id: 'teacher', show: function (s) { return plan() && plan().kind !== 'self'; }, render: async function (el, s, next, refresh) {
         el.innerHTML = '<h1>' + t('Choose your teacher', 'Выберите преподавателя') + '</h1><p class="lead">' + t('Tap a card to read about them. All lessons run on IF Online Classroom — you never need to share phone numbers.', 'Нажмите на карточку, чтобы узнать о преподавателе. Все занятия проходят в IF Online Classroom — номерами телефонов обмениваться не нужно.') + '</p><div class="tch" id="tl"><p class="muted">…</p></div>';
         if (!TEACHERS) { try { TEACHERS = (await K.api('teachers')).teachers; } catch (e) { TEACHERS = []; } }
-        var native = plan().id === 'one8n', list = TEACHERS.filter(function (x) { return !native || x.native; });
+        function say(x) { return K.lang === 'ru' && x.ru ? Object.assign({}, x, x.ru) : x; }
+        var native = plan().id === 'one8n', local = plan().kind === 'one' && !native, list = TEACHERS.map(say).filter(function (x) { return native ? x.native : !(local && x.native); });   // the native teacher's 1-to-1 lessons have their own plan and price
         var box = $('#tl'); if (!box) return;
         box.innerHTML = list.map(function (x) {
           return '<div class="opt' + (s.teacher === x.uid ? ' on' : '') + '" data-v="' + x.uid + '" role="button" tabindex="0"><div class="ph" style="' + (x.photo ? "background-image:url('/api/online/photo/" + x.uid + "')" : '') + '">' + (x.photo ? '' : esc((x.name || '?')[0])) + '</div><div class="bd"><b>' + esc(x.name) + '</b>' +
@@ -91,7 +92,7 @@ body:has(> .nav) main{padding-bottom:190px}
         }).join('') + '<div class="opt' + (s.teacher === 'any' ? ' on' : '') + '" data-v="any" role="button" tabindex="0"><div class="ph">✦</div><div class="bd"><b>' + t('Any teacher', 'Любой преподаватель') + '</b><small>' + t('IF Academy matches you with the best fit for your level and times', 'IF Academy подберёт лучший вариант под ваш уровень и время') + '</small></div><span class="tick">✓</span></div>';
         K.$$('.opt', box).forEach(function (b) { b.onclick = function (e) { if (e.target.dataset.more) return about(e.target.dataset.more); s.teacher = b.dataset.v; K.$$('.opt', box).forEach(function (x) { x.classList.toggle('on', x === b); }); refresh(); setTimeout(next, 180); }; });
         function about(uid) {
-          var x = TEACHERS.find(function (y) { return y.uid === uid; }); if (!x) return;
+          var x = TEACHERS.map(say).find(function (y) { return y.uid === uid; }); if (!x) return;
           var m = K.modal((x.photo ? '<img src="/api/online/photo/' + x.uid + '" alt="" style="width:96px;height:96px;border-radius:50%;object-fit:cover;float:right;margin-left:12px">' : '') + '<h2>' + esc(x.name) + '</h2>' + (x.levels ? '<p class="muted">' + esc(x.levels) + '</p>' : '') +
             [['', x.intro], [t('About', 'О себе'), x.about], [t('Education', 'Образование'), x.education], [t('Experience', 'Опыт'), x.experience], [t('Interests', 'Интересы'), x.hobbies]].filter(function (r) { return r[1]; }).map(function (r) { return '<p>' + (r[0] ? '<b>' + r[0] + '.</b> ' : '') + esc(r[1]) + '</p>'; }).join('') +
             (x.certs && x.certs.length ? '<p><b>' + t('Certificates', 'Сертификаты') + '.</b> ' + x.certs.map(function (c) { return esc(c.title + (c.year ? ' (' + c.year + ')' : '')); }).join(' · ') + '</p>' : '') +
