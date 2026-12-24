@@ -10,6 +10,7 @@ for (const [id, S] of Object.entries(Q)) for (const [k, L] of Object.entries(S))
   n++; assert.ok(decks[id] && +k <= decks[id].slides, id + ' ' + k); assert.ok(b[1] >= c[1] + c[3] && b[0] >= 0 && b[0] + b[2] <= 1600 && b[1] + b[3] <= 900, id + ' ' + k + ' box');
   const own = /intellectfirst\.com\/listen\/([^/]+)/.exec(u); if (own) assert.ok(fs.existsSync(`listen/audio/${own[1]}.mp3`), u);
 }
+assert.ok(!JSON.stringify(Q).includes('linguahouse.com/r/xWn'), 'the misdirected Alberta code (Teens B2-C1 4.2 slide 46) has no button');
 console.log('data ok:', n, 'codes');
 const T = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.mp3': 'audio/mpeg' };
 const srv = http.createServer((q, r) => { let f = path.join(ROOT, decodeURIComponent(q.url.split('?')[0])); try { if (fs.statSync(f).isDirectory()) f = path.join(f, 'index.html'); const b = fs.readFileSync(f); r.writeHead(200, { 'Content-Type': T[path.extname(f)] || 'application/octet-stream' }); r.end(b); } catch { r.writeHead(404); r.end(); } });

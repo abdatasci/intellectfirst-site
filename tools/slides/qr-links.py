@@ -45,13 +45,18 @@ LAYOUT = [
 ]
 
 
+# codes the printed coursebook itself points to the wrong place: no button, the slide and its code stay as they are
+# (director, 24 Dec 2026). Teens B2-C1 4.2 slide 46 opens a Canadian (Alberta) help page about bullying, not a recording.
+NO_BUTTON = {'https://www.linguahouse.com/r/xWn'}
+
+
 def scan(path):
     im = cv2.imread(path, 0)
     if im is None: return path, []
     f, out = 1600 / im.shape[1], []
     deck = os.path.basename(os.path.dirname(path))
     for r in zxingcpp.read_barcodes(im, formats=zxingcpp.BarcodeFormat.QRCode):
-        if not r.text.startswith('https://'): continue
+        if not r.text.startswith('https://') or r.text in NO_BUTTON: continue
         p = r.position; c = [p.top_left, p.top_right, p.bottom_left, p.bottom_right]
         x0, x1 = min(q.x for q in c) * f, max(q.x for q in c) * f
         y0, y1 = min(q.y for q in c) * f, max(q.y for q in c) * f

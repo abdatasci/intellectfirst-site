@@ -1800,7 +1800,7 @@
       else if (chip && !chip.hidden) { e.preventDefault(); chip.click(); }
       else if (yt) { e.preventDefault(); ifgeVideo(pst, { title: d.title || 'Video', src: 'YouTube', yt: yt[1] }); }
     });
-    (QRL ? Promise.resolve(QRL) : fetch('/lessons/qr-links.json?v=20261224').then(function (r) { return r.ok ? r.json() : {}; })).then(function (x) { QRL = x; D = x[d.id] || null; draw(); }).catch(function () {});
+    (QRL ? Promise.resolve(QRL) : fetch('/lessons/qr-links.json?v=20261224b').then(function (r) { return r.ok ? r.json() : {}; })).then(function (x) { QRL = x; D = x[d.id] || null; draw(); }).catch(function () {});
     return function (n) { if (n !== now) { now = n; draw(); } };
   }
   // an overlay on the slide; while it is open the arrow keys and Enter belong to it, not to the slides
