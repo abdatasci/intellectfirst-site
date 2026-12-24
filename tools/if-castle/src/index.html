@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>IF Grammar Arena: Storm Castle</title>
+<meta name="description" content="Read the forecast, write orders with when, while, before, until and unless, and watch your castle face the storm.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1d4f73">
+<!-- This page opts out of the scripts that scripts/build.mjs adds to other pages: /voice.js (paid voice service), /tg.js (sign-in) and if-nav.js. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@700;800&family=Figtree:wght@500;600;700;800&display=swap">
+<style>/*CSS*/</style>
+</head>
+<body data-no-nav>
+<canvas id="view" aria-label="The castle and the weather"></canvas>
+<div id="hud">
+  <div id="top"><div class="ttl"><b id="lvl"></b><span id="clock"></span></div><div id="hearts" aria-label="Castle strength"></div><div id="aims"></div><button class="rnd" id="bmap" aria-label="All storms">MAP</button><button class="rnd" id="bset" aria-label="Settings">COG</button></div>
+  <div id="line" aria-hidden="true"></div>
+  <div id="toast" role="status"></div>
+  <section id="book" aria-label="Order book"></section>
+  <div id="hands"></div>
+</div>
+<main id="home" class="scr"></main><div id="panel" class="scr" role="dialog" aria-modal="true"></div>
+<div id="load" class="scr on"><h1>Storm Castle</h1><div class="bar"><i id="loadb"></i></div></div><div class="sr" aria-live="polite" id="live"></div>
+<!--SCRIPT-->
+</body>
+</html>

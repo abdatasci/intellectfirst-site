@@ -155,7 +155,8 @@
   function closeModal() { $('#modal').hidden = true; }
   function setup() {
     var saved = null; try { saved = JSON.parse(localStorage.getItem('wordtiles')); } catch (e) {}
-    view().innerHTML = '<div class="setup"><h1>IF Word Tiles</h1><p class="lead">Build crossing English words on the board. Long words and coloured squares score more. <span class="mini">Like Scrabble, with our own board and letters.</span></p>' +
+    view().innerHTML = '<div class="setup"><h1>IF Word Tiles</h1><p class="lead">Build crossing English words on the board. Long words and coloured squares score more. <span class="mini">Our own board and letters.</span></p>' +
+      '<a class="isles" href="isles/"><b>New: Word Isles</b><span>Your words are bridges. Cross the sea, keep the chain and reach the treasure.</span><i>Play the adventure ▶</i></a>' +
       (saved && !saved.over ? '<p><button class="btn gold" id="resume">▶ Continue the last game</button></p>' : '') +
       '<div class="card"><h3>Players</h3><div class="seg" id="mode"><button data-v="ai" class="on">Me vs the computer</button><button data-v="2">2 players</button><button data-v="3">3 players</button><button data-v="4">4 players</button></div>' +
       '<div id="names"></div>' +

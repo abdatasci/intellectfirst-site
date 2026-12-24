@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>IF Word Tiles: Word Isles</title>
+<meta name="description" content="Build words as bridges across the sea, keep the chain going and reach the treasure.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1391b5">
+<!-- This page opts out of the scripts that scripts/build.mjs adds to other pages: /voice.js (paid voice service), /tg.js (sign-in) and if-nav.js. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap">
+<style>/*CSS*/</style>
+</head>
+<body data-no-nav>
+<canvas id="view" aria-label="The sea and its islands"></canvas>
+<div id="hud">
+  <div id="top"><div class="ttl"><b id="lvl"></b><span id="bag"></span></div><div id="chain"></div><button class="rnd" id="bmap" aria-label="All islands">MAP</button><button class="rnd" id="bset" aria-label="Settings">COG</button></div>
+  <div id="msgs"><div id="toast" role="status"></div><div id="talk"></div></div>
+  <div id="dock"><div id="say" aria-live="polite"></div><div id="hand"></div><div id="tools"><button id="turn" aria-label="Turn the arrow">TURN</button><button id="pop" aria-label="Remove a letter">BACK</button><button id="hint" aria-label="Hint">BULB</button><button id="swap" aria-label="Swap letters">SWAP</button><button id="undo" aria-label="Take the last bridge back">UNDO</button><button id="build">Build</button></div></div>
+</div>
+<main id="home" class="scr"></main><div id="panel" class="scr" role="dialog" aria-modal="true"></div>
+<div id="load" class="scr on"><h1>Word Isles</h1><div class="bar"><i id="loadb"></i></div></div><div class="sr" aria-live="polite" id="live"></div>
+<!--SCRIPT-->
+</body>
+</html>

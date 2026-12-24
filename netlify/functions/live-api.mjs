@@ -20,7 +20,7 @@ const json = (d, s = 200) => Response.json(d, { status: s, headers: { 'Cache-Con
 const fail = (s, error) => json({ error }, s);
 const str = (v, n = 80) => (v == null ? '' : String(v)).replace(/\s+/g, ' ').trim().slice(0, n);
 const ROOM_HOURS = 4;
-const PARTY = ['mafia', 'mystery', 'kart'];   // kart: an IF Kart live race (a/if-kart/live.js)
+const PARTY = ['mafia', 'mystery', 'kart', 'airship'];   // kart: an IF Kart live race (a/if-kart/live.js); airship: All Aboard (live/airship)
 const ARENA = ['race', 'gold', 'hack', 'fish', 'balloon', 'kart', 'mine', 'cash'];   // self-paced IF Live modes that IF Arena players can host
 
 function tokenRequest(clientId, capability) {

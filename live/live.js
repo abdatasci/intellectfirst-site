@@ -220,7 +220,7 @@
     boss: { name: 'Boss Battle', icon: '👾', tag: 'Whole class together', self: true, power: true, unit: 'hits', cur: '⚔️', blurb: 'The whole class fights Mumbleclaw the Word Monster. Every right answer is a hit; streaks hit harder. Beat the monster before time runs out!' },
     balloon: { name: 'Balloon Race', icon: '🎈', tag: 'Self-paced · great for kids', self: true, power: true, unit: 'm', cur: 'm', blurb: 'Every right answer lifts your hot-air balloon higher. The screen shows everyone floating up. Highest balloon wins!' },
     kart: { name: 'Kart Quest', icon: '🏎️', tag: 'Self-paced · great for kids', self: true, power: true, unit: 'laps', cur: '🏁', blurb: 'From IF Kids Quest: every right answer drives your kart forward, and 3 in a row gives a turbo boost. The big screen shows the whole class racing to the finish flag. A wrong answer makes your kart spin out!' },
-    mine: { name: 'Block Mine', icon: '⛏️', tag: 'Self-paced · like Minecraft', self: true, power: true, unit: 'gems', cur: '💎', blurb: 'From IF Block Quest: every right answer lets you mine one of three blocks — stone, coal, iron, gold or diamond… or TNT! Collect the most gems to win. A wrong answer drops some of your gems.' },
+    mine: { name: 'Block Mine', icon: '⛏️', tag: 'Self-paced', self: true, power: true, unit: 'gems', cur: '💎', blurb: 'From IF Block Quest: every right answer lets you mine one of three blocks — stone, coal, iron, gold or diamond… or TNT! Collect the most gems to win. A wrong answer drops some of your gems.' },
     cash: { name: 'Bank Heist', icon: '💰', tag: 'Self-paced · crew upgrades', self: true, power: true, unit: 'coins', cur: '💰', blurb: 'Break into the IF National Bank! Every right answer grabs cash for your money bag. Spend it in the crew shop on bigger bags, streak bonuses and getaway multipliers. The richest robber wins!' },
     match: { name: 'Team Match', icon: '🤝', tag: 'Teams · talk together', team: true, unit: 'points', blurb: 'Played in teams. The answers are split across teammates\' phones, so they must talk to find the right one. A wrong answer sends the team back to zero!' }
   };
@@ -249,10 +249,10 @@
      tools/voice/live-lines.mjs lists the fixed sentences so they can be recorded ahead (split the same way as here). */
   LIVE.sentences = function (t) { return String(t || '').replace(/\s+/g, ' ').trim().split(/(?<=[.!?])\s+(?=[A-Z0-9‘'"“(])/).filter(Boolean); };
   LIVE.speak = function (text, names, o) {
-    if (!window.speechSynthesis) return; o = o || {};
+    if (!window.speechSynthesis || !speechSynthesis.__ifVoice) return; o = o || {};   // saved voices only: without them the words stay on the screen, never a computer voice
     var ns = (names || []).map(function (n) { return String(n || '').trim().toLowerCase(); }).filter(function (n) { return n.length > 1; });
     LIVE.sentences(text).forEach(function (s) {
-      var u = new SpeechSynthesisUtterance(s), low = s.toLowerCase(); u.lang = 'en-GB'; u.rate = o.rate || 1; if (o.pitch) u.pitch = o.pitch;
+      var u = new SpeechSynthesisUtterance(s), low = s.toLowerCase(); u.lang = 'en-GB'; u.ifNoRobot = true; u.rate = o.rate || 1; if (o.pitch) u.pitch = o.pitch;
       if (ns.some(function (n) { return low.indexOf(n) >= 0; })) u.ifTemp = true;
       speechSynthesis.speak(u);
     });

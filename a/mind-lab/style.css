@@ -270,3 +270,5 @@ h1,h2,h3{font-family:var(--h);letter-spacing:.03em;margin:0}
 .kids .glass,.kids .gcard,.kids .lvls{background:linear-gradient(160deg,#2f6bd0,#3b49b4);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 14px 34px -14px rgba(20,45,120,.6),inset 0 1px 0 rgba(255,255,255,.25)}
 .kids .top .brand,.kids .top .brand small,.kids .top .brand b{color:#12306e}.kids .hexlogo{filter:none}
 .kids .lvls button{color:#fff}.kids .lvls button.on{background:#ffd34d;color:#12306e;box-shadow:none}.kids .exit{background:#fff;color:#12306e}
+
+.caselink{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:22px 26px;margin:18px 0;text-decoration:none;color:#fff;background:linear-gradient(110deg,#12305e,#1c5a86 60%,#1d8a78)}.caselink span{flex:1 1 300px}.caselink small{display:block;color:#ffb488;font-weight:700;font-size:15px}.caselink b{display:block;font-size:26px;line-height:1.2}.caselink em{font-style:normal;font-size:16px;line-height:1.4;display:block;max-width:44em}.caselink .btn{font-style:normal}

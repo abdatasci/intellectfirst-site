@@ -1,0 +1,8 @@
+/* Builds Kids Quest · Sunny Harbour:  a/kids-quest/town/index.html + game.js.  node build.mjs   (uses the libraries installed in tools/if-world) */
+import { createRequire } from 'node:module'; import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'; import { gzipSync } from 'node:zlib'; import { fileURLToPath } from 'node:url'; import { dirname, join } from 'node:path';
+const here = dirname(fileURLToPath(import.meta.url)), world = join(here, '../if-world'), { build } = createRequire(join(world, 'x.js'))('esbuild'), out = join(here, '../../a/kids-quest/town'); mkdirSync(out, { recursive: true });
+await build({ entryPoints: [join(here, 'src/main.js')], bundle: true, minify: true, format: 'iife', target: ['es2020', 'safari15'], legalComments: 'none', nodePaths: [join(world, 'node_modules')], outfile: join(out, 'game.js'), banner: { js: '/* IF Kids Quest: Sunny Harbour. Source: tools/if-town. Includes three.js r188 (MIT): see licenses.txt */' } });
+const css = readFileSync(join(here, 'src/ui.css'), 'utf8').replace(/\n\s*/g, ''), js = readFileSync(join(out, 'game.js'));
+writeFileSync(join(out, 'index.html'), readFileSync(join(here, 'src/index.html'), 'utf8').replace('/*CSS*/', () => css).replace('/*LOGO*/', '/brand/if-shield-3d-180.webp').replace('<!--SCRIPT-->', '<script src="game.js" defer></script>'));
+writeFileSync(join(out, 'licenses.txt'), 'IF Kids Quest: Sunny Harbour uses one open-source library.\n\n--- three.js 0.188.0 ---\n' + readFileSync(join(world, 'node_modules/three/LICENSE'), 'utf8'));
+console.log('game.js', (js.length / 1024 | 0) + ' KB,', (gzipSync(js).length / 1024 | 0) + ' KB compressed');

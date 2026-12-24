@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>IF Block Quest: Builders' Bay</title>
+<meta name="description" content="Read or hear what the people of the bay need, find the right blocks, and build it: a bridge, a lighthouse, a house and more.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2f86c9">
+<!-- This page opts out of the scripts that scripts/build.mjs adds to other pages: /voice.js (paid voice service), /tg.js (sign-in) and if-nav.js. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap">
+<style>/*CSS*/</style>
+</head>
+<body data-no-nav>
+<canvas id="view" aria-label="The bay"></canvas>
+<div id="hud">
+  <button id="job"></button>
+  <div id="btns"><button class="rnd" id="bmap" aria-label="Main menu">MAP</button><button class="rnd" id="bset" aria-label="Settings">COG</button></div>
+  <div id="ptr" aria-hidden="true"><i></i><img alt=""></div>
+  <div id="toast" role="status"></div>
+  <button id="act" class="btn go" style="display:none"></button>
+  <div id="bar" role="toolbar" aria-label="Tool and blocks"></div>
+  <div id="joy" aria-hidden="true"><i></i></div><button id="jump" aria-label="Jump">UP</button>
+</div>
+<div id="talk" role="dialog" aria-live="polite"></div>
+<main id="home" class="scr"></main><div id="panel" class="scr" role="dialog" aria-modal="true"></div>
+<div id="load" class="scr on"><h1>Builders’ Bay</h1><div class="bar"><i id="loadb"></i></div></div>
+<!--SCRIPT-->
+</body>
+</html>

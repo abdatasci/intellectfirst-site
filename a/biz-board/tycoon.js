@@ -239,7 +239,7 @@
   function setup() {
     var saved = null; try { saved = JSON.parse(localStorage.getItem('tycoon')); } catch (e) {}
     var mins = 30;
-    B.setupForm({ title: 'IF City Tycoon', lead: 'Buy businesses, charge rent and grow your empire — in English. <span class="mini">Like Monopoly, with our own board and cards.</span>',
+    B.setupForm({ title: 'IF City Tycoon', lead: 'Buy businesses, charge rent and grow your empire — in English.',
       speakLabel: 'Pitch bonus: +$20 when you tell the class why your new business is a good investment', speakDefault: true,
       extra: '<h3>Game length</h3><div class="seg" id="len">' + [[20, '20 min'], [30, '30 min'], [45, '45 min'], [0, 'No limit']].map(function (x) { return '<button data-v="' + x[0] + '"' + (x[0] === mins ? ' class="on"' : '') + '>' + x[1] + '</button>'; }).join('') + '</div>',
       bind: function () { $('#len').onclick = function (e) { var b = e.target.closest('button'); if (!b) return; mins = +b.dataset.v; this.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); }); }; },

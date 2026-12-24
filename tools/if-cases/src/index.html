@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>IF Mind Lab: Case files</title>
+<meta name="description" content="Search the station, question four people, find what cannot be true and decide what is fair.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0c1a33">
+<!-- This page opts out of the scripts that scripts/build.mjs adds to other pages: /voice.js (paid voice service), /tg.js (sign-in) and if-nav.js. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>/*CSS*/</style>
+</head>
+<body data-no-nav>
+<canvas id="view" aria-label="Aurora Station"></canvas>
+<div id="hud">
+  <div id="marks"></div>
+  <div id="top"><div id="clock"><b id="time"></b><span id="left"></span><em id="cost"></em></div><button class="rnd" id="bbook"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Notebook</span>BOOK<i></i></button><button class="rnd" id="bhint" aria-label="What next?">BULB</button><button class="rnd" id="bset" aria-label="Settings">COG</button></div>
+  <div id="msgs"><div id="note" role="status"></div><div id="toast" role="status"></div></div>
+  <nav id="nav" aria-label="Rooms"></nav><div id="say"></div>
+</div>
+<main id="home" class="scr"></main><div id="panel" class="scr" role="dialog" aria-modal="true"></div>
+<div id="load" class="scr on"><h1>Case files</h1><div class="bar"><i id="loadb"></i></div></div><div class="sr" aria-live="polite" id="live"></div>
+<!--SCRIPT-->
+</body>
+</html>

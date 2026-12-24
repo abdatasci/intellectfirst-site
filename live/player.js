@@ -34,13 +34,14 @@
     if (L.local) return;
     L.api('status').then(function (d) { STAFF = !!d.staff; try { sessionStorage.setItem('live.staff', STAFF ? '1' : '0'); } catch (e) {} put(); }).catch(function () {});
   }
+  var AIR = '<a href="/live/airship/" style="display:block;margin:26px auto 0;max-width:420px;padding:16px 20px;border-radius:16px;background:#1f5a9a;color:#fff;text-align:left;text-decoration:none"><b style="display:block;font-size:20px">New: All Aboard</b><span style="display:block;margin-top:4px;font-size:16px;line-height:1.35">Fly an airship together. Your order is on somebody else’s panel, so speak and listen. Play alone or with the whole class.</span></a>';
   async function vJoin(err) {
     var name = S.name || await prefill();
     show('<form class="join" id="f" novalidate><h1>Join the game</h1><p>Enter the PIN on your teacher\'s screen.</p>' +
       '<input class="field pin" id="pin" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="PIN" value="' + esc(S.pin) + '" aria-label="Game PIN">' +
       '<input class="field" id="nm" maxlength="24" autocomplete="given-name" placeholder="Your name" value="' + esc(name) + '" aria-label="Your name">' +
       '<button class="btn big" type="submit">Join</button><div class="err" id="err">' + esc(err || '') + '</div>' +
-      '<p style="margin-top:26px;color:rgba(255,255,255,.75)">No game PIN?</p><button type="button" class="btn ghost" id="solo" style="margin-top:8px">✨ Practise General English on my own</button></form>');
+      '<p style="margin-top:26px;color:rgba(255,255,255,.75)">No game PIN?</p><button type="button" class="btn ghost" id="solo" style="margin-top:8px">✨ Practise General English on my own</button>' + AIR + '</form>');
     $('#solo').onclick = vPractice; teachBar();
     $(S.pin ? '#nm' : '#pin').focus();
     $('#f').onsubmit = function (e) { e.preventDefault(); join($('#pin').value.replace(/\D/g, ''), $('#nm').value.trim()); };
@@ -53,7 +54,7 @@
     var saved = L.ls.get('live.p.' + pin);
     try {
       var r = L.local ? { pid: saved || 'p-' + Math.random().toString(36).slice(2, 10), token: null, account: null } : await L.api('join', { pin: pin, pid: saved });
-      if (r.mode === 'mafia' || r.mode === 'mystery') { location.replace('/live/' + r.mode + '/?pin=' + pin); return; }   // Mafia Live and Mystery Live have their own phone screens
+      if (r.mode === 'mafia' || r.mode === 'mystery' || r.mode === 'airship') { location.replace('/live/' + r.mode + '/?pin=' + pin); return; }   // Mafia Live, Mystery Live and All Aboard have their own phone screens
       S.pin = pin; S.name = name; S.pid = r.pid; S.uid = r.account && r.account.uid;
       L.ls.set('live.p.' + pin, r.pid); L.ls.set('live.name', name); L.ls.set('live.last', pin + '|' + Date.now());
       var first = r.token;
@@ -108,7 +109,7 @@
         S.answered[d.i] = k; S.bus.pub('p', 'ans', { pid: S.pid, q: d.i, c: k });
         if (navigator.vibrate) navigator.vibrate(30);
         view.querySelectorAll('.opt').forEach(function (x) { x.classList.add(x === b ? 'pick' : 'dim'); });
-        setTimeout(vQuestion, 250);
+        setTimeout(function () { if (S.st.phase === 'q') vQuestion(); }, 250);   // the game may have moved on in the meantime
       };
     });
     tick();
@@ -470,7 +471,7 @@
   function vPractice() {
     document.body.classList.add('light');
     show('<div class="join" style="max-width:560px;text-align:left"><h1 style="text-align:center;color:var(--navy)">Practise English</h1><p style="text-align:center;color:var(--muted)">Choose your level and a topic. AI writes new questions for you every time.</p><div id="pf"></div>' +
-      '<button class="btn navy big" id="pgo" style="margin-top:20px">Start</button><div class="err" id="perr" style="color:var(--bad)"></div><p style="text-align:center;margin-top:16px"><button class="linkbtn" id="pback">📱 Your teacher is running a class game? Join with the PIN</button></p></div>');
+      '<button class="btn navy big" id="pgo" style="margin-top:20px">Start</button><div class="err" id="perr" style="color:var(--bad)"></div><p style="text-align:center;margin-top:16px"><button class="linkbtn" id="pback">📱 Your teacher is running a class game? Join with the PIN</button></p>' + AIR + '</div>');
     var box = $('#pf'); box.innerHTML = L.genForm(P); L.genWire(box, P); teachBar();
     $('#pback').onclick = function () { document.body.classList.remove('light'); vJoin(); };
     $('#pgo').onclick = startPractice;

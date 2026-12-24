@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>IF Kids Quest: Sunny Harbour</title>
+<meta name="description" content="Explore a small harbour town, listen to people and help them in English.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#29a0d8">
+<!-- This page opts out of the scripts that scripts/build.mjs adds to other pages: /voice.js (paid voice service), /tg.js (sign-in) and if-nav.js. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap">
+<style>/*CSS*/</style>
+</head>
+<body data-no-nav>
+<canvas id="view" tabindex="-1" aria-label="The town of Sunny Harbour"></canvas>
+<div id="hud">
+  <section class="goal" id="goal" aria-label="What to do"></section>
+  <div id="top"></div>
+  <div id="ptr"><i><svg viewBox="0 0 24 24" fill="#ffc31f" stroke="#fff" stroke-width="1.500" stroke-linejoin="round"><path d="M12 3l8 15-8-4-8 4z"/></svg></i><b></b></div>
+  <div id="stick"><i id="knob"></i></div>
+  <button id="act"></button>
+  <button id="jump" aria-label="Jump"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l8 9h-5v4H9v-4H4z"/><rect x="6" y="18.500" width="12" height="2.500" rx="1.200"/></svg></button>
+  <div class="say" id="say"></div>
+  <div class="plan" id="plan"></div>
+  <div id="toast" role="status"></div>
+</div>
+<main id="home" class="scr"></main><div id="panel" class="scr" role="dialog" aria-modal="true"></div>
+<div id="load" class="scr on"><img src="/*LOGO*/" alt="IF Academy"><h1>Sunny Harbour</h1><div class="bar"><i id="loadb"></i></div></div>
+<div id="fade"></div><div class="sr" aria-live="polite" id="live"></div>
+<!--SCRIPT-->
+</body>
+</html>
