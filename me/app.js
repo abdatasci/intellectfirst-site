@@ -1580,13 +1580,13 @@
         (p.book && cbFor(p.book) ? (cbFor(p.book).ready ? '<a class="btn gold sm" href="#/books/read/' + esc(cbFor(p.book).id) + '">📖 ' + (staff() ? 'Student’s book' : 'Open my coursebook') + '</a>' : '<span class="btn ghost sm off" title="The PDF is not uploaded yet">📖 Coursebook coming soon</span>') : '') +
         '<a class="btn ' + (next ? 'ghost ' : '') + 'sm" href="#/room/' + esc(p.c.id) + '">▶ ' + 'Join online lesson' + '</a>' +
         /* Director, 19 Dec 2026: the PET Teens booklet (all worksheets + answer keys) from the class panel, for teachers and students */
-        (p.book === 'b-pet-teens' || (p.books && p.books.indexOf('b-pet-teens') >= 0) ? '<a class="btn ghost sm" href="/lessons/pet-teens-booklet.pdf?v=20261219c" target="_blank" rel="noopener" download>📘 Booklet (PDF)</a>' : '') +
-        (p.book === 'b-ifge-b2' || (p.books && p.books.indexOf('b-ifge-b2') >= 0) ? '<a class="btn ghost sm" href="/lessons/ifge-b2-booklet.pdf?v=20261220a" target="_blank" rel="noopener" download>📘 B2 booklet (PDF)</a>' : '') +
-        (p.book === 'b-ifge-b1p' || (p.books && p.books.indexOf('b-ifge-b1p') >= 0) ? '<a class="btn ghost sm" href="/lessons/ifge-b1p-booklet.pdf?v=20261220a" target="_blank" rel="noopener" download>📘 B1+ booklet (PDF)</a>' : '') +
-        (p.book === 'b-ifge-a1' || (p.books && p.books.indexOf('b-ifge-a1') >= 0) ? '<a class="btn ghost sm" href="/lessons/ifge-a1-booklet.pdf?v=20261220e" target="_blank" rel="noopener" download>📘 A1 booklet (PDF)</a>' : '') +
-        (p.book === 'b-ifge-a2' || (p.books && p.books.indexOf('b-ifge-a2') >= 0) ? '<a class="btn ghost sm" href="/lessons/ifge-a2-booklet.pdf?v=20261220c" target="_blank" rel="noopener" download>📘 A2 booklet (PDF)</a>' : '') +
-        (p.book === 'b-ifge-b1' || (p.books && p.books.indexOf('b-ifge-b1') >= 0) ? '<a class="btn ghost sm" href="/lessons/ifge-b1-booklet.pdf?v=20261220b" target="_blank" rel="noopener" download>📘 B1 booklet (PDF)</a>' : '') +
-        (p.book === 'b-ifge-c1' || (p.books && p.books.indexOf('b-ifge-c1') >= 0) ? '<a class="btn ghost sm" href="/lessons/ifge-c1-booklet.pdf?v=20261219d" target="_blank" rel="noopener" download>📘 C1 booklet (PDF)</a>' : '') +
+        (p.book === 'b-pet-teens' || (p.books && p.books.indexOf('b-pet-teens') >= 0) ? '<a class="btn ghost sm" href="/lessons/pet-teens-booklet.pdf?v=20261224q" target="_blank" rel="noopener" download>📘 Booklet (PDF)</a>' : '') +
+        (p.book === 'b-ifge-b2' || (p.books && p.books.indexOf('b-ifge-b2') >= 0) ? '<a class="btn ghost sm" href="/lessons/ifge-b2-booklet.pdf?v=20261224q" target="_blank" rel="noopener" download>📘 B2 booklet (PDF)</a>' : '') +
+        (p.book === 'b-ifge-b1p' || (p.books && p.books.indexOf('b-ifge-b1p') >= 0) ? '<a class="btn ghost sm" href="/lessons/ifge-b1p-booklet.pdf?v=20261224q" target="_blank" rel="noopener" download>📘 B1+ booklet (PDF)</a>' : '') +
+        (p.book === 'b-ifge-a1' || (p.books && p.books.indexOf('b-ifge-a1') >= 0) ? '<a class="btn ghost sm" href="/lessons/ifge-a1-booklet.pdf?v=20261224q" target="_blank" rel="noopener" download>📘 A1 booklet (PDF)</a>' : '') +
+        (p.book === 'b-ifge-a2' || (p.books && p.books.indexOf('b-ifge-a2') >= 0) ? '<a class="btn ghost sm" href="/lessons/ifge-a2-booklet.pdf?v=20261224q" target="_blank" rel="noopener" download>📘 A2 booklet (PDF)</a>' : '') +
+        (p.book === 'b-ifge-b1' || (p.books && p.books.indexOf('b-ifge-b1') >= 0) ? '<a class="btn ghost sm" href="/lessons/ifge-b1-booklet.pdf?v=20261224q" target="_blank" rel="noopener" download>📘 B1 booklet (PDF)</a>' : '') +
+        (p.book === 'b-ifge-c1' || (p.books && p.books.indexOf('b-ifge-c1') >= 0) ? '<a class="btn ghost sm" href="/lessons/ifge-c1-booklet.pdf?v=20261224q" target="_blank" rel="noopener" download>📘 C1 booklet (PDF)</a>' : '') +
         (staff() ? '<button class="btn ghost sm" data-copy="' + esc(location.origin + '/me/#/room/' + p.c.id) + '">🔗 Student link</button>' + bookPick(p.c, p.main) : '') + '</div>' +
         (p.list.length ? '<div class="decks">' + p.list.map(function (d) { var t = p.taught[d.id]; return '<a class="deck' + (t ? ' done' : '') + '" href="#/present/' + d.id + '/' + esc(p.c.id) + '"><b>' + (t ? '✓' : esc(d.unit)) + '</b><span>' + (t ? esc(d.unit) + ' · ' : '') + esc(d.title) + '</span><small>' + (t === 'earlier' ? 'Done earlier' : t ? 'Done ' + esc(t.slice(8) + '.' + t.slice(5, 7)) : d.slides + (d.min ? ' slides · ' + d.min + ' min' : ' slides') + '') + '</small></a>'; }).join('') + '</div>' : '<div class="empty">Open any lesson from the library while teaching this class and its book is pinned here.</div>') +
         '</div></details>';
@@ -1622,7 +1622,7 @@
       out.innerHTML = '<div class="libhead">' + cover(book) + '<div><div class="eyebrow">' + esc(GROUPS[groupOf(book)][0]) + '</div><h2>' + esc(bname(book)) + '</h2><p class="small">' + byBook[book].length + ' lessons · slides open here and are not downloadable</p>' +
         (staff() && COURSEBOOKS[book] ? '<div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap"><a class="btn sm" target="_blank" rel="noopener" href="/a/coursebook/?c=' + book.slice(2) + '">📘 Online coursebook ↗</a><button class="btn ghost sm" id="cbpdf" data-c="' + book.slice(2) + '">⬇ Printable PDF</button><a class="btn ghost sm" target="_blank" rel="noopener" href="/a/block-quest/?course=' + book.slice(2) + '">⛏️ Block Quest</a><a class="btn ghost sm" target="_blank" rel="noopener" href="/live/host/?bank=v-' + book.slice(2) + '">🎮 IF Live</a></div>' : '') + '</div></div>' +
         (REPLACED_BY[book] && byBook[REPLACED_BY[book]] ? '<div class="empty" style="margin:12px 0;text-align:left">These slides and this coursebook are being replaced by <b>' + esc(bname(REPLACED_BY[book])) + '</b> (' + byBook[REPLACED_BY[book]].length + ' lessons ready so far). The course in the IF App stays. <a href="#/classroom/' + REPLACED_BY[book] + '">Open the new lessons →</a></div>' : '') +
-        (byBook[book].some(function (d) { return d.ws; }) ? '<div class="empty" style="margin:12px 0;text-align:left">' + (book === 'b-pet-teens' ? '<a class="btn sm" style="margin-bottom:8px" href="/lessons/pet-teens-booklet.pdf?v=20261219c" target="_blank" rel="noopener" download>📘 Student booklet: all 36 worksheets, answer keys at the back (PDF)</a><br>' : '') + (book === 'b-ifge-b2' ? '<a class="btn sm" style="margin-bottom:8px" href="/lessons/ifge-b2-booklet.pdf?v=20261220a" target="_blank" rel="noopener" download>📘 Student booklet: all 36 worksheets, answer keys at the back (PDF)</a><br>' : '') + (book === 'b-ifge-b1p' ? '<a class="btn sm" style="margin-bottom:8px" href="/lessons/ifge-b1p-booklet.pdf?v=20261220a" target="_blank" rel="noopener" download>📘 Student booklet: all 36 worksheets, answer keys at the back (PDF)</a><br>' : '') + (book === 'b-ifge-a1' ? '<a class="btn sm" style="margin-bottom:8px" href="/lessons/ifge-a1-booklet.pdf?v=20261220e" target="_blank" rel="noopener" download>📘 Student booklet: all 30 worksheets, answer keys at the back (PDF)</a><br>' : '') + (book === 'b-ifge-a2' ? '<a class="btn sm" style="margin-bottom:8px" href="/lessons/ifge-a2-booklet.pdf?v=20261220c" target="_blank" rel="noopener" download>📘 Student booklet: all 30 worksheets, answer keys at the back (PDF)</a><br>' : '') + (book === 'b-ifge-b1' ? '<a class="btn sm" style="margin-bottom:8px" href="/lessons/ifge-b1-booklet.pdf?v=20261220b" target="_blank" rel="noopener" download>📘 Student booklet: all 30 worksheets, answer keys at the back (PDF)</a><br>' : '') + (book === 'b-ifge-c1' ? '<a class="btn sm" style="margin-bottom:8px" href="/lessons/ifge-c1-booklet.pdf?v=20261219d" target="_blank" rel="noopener" download>📘 Student booklet: all 30 worksheets, answer keys at the back (PDF)</a><br>' : '') + '<b>Worksheets (PDF, to print):</b> ' + byBook[book].filter(function (d) { return d.ws; }).map(function (d) { return '<a href="/lessons/' + d.id + '/worksheet.pdf?v=' + d.v + '" target="_blank" rel="noopener">' + esc(d.unit + ' ' + d.title) + '</a>' + (d.wk ? ' (<a href="/lessons/' + d.id + '/key.pdf?v=' + d.v + '" target="_blank" rel="noopener">answer key</a>)' : ''); }).join(' · ') + '</div>' : '') +
+        (byBook[book].some(function (d) { return d.ws; }) ? '<div class="empty" style="margin:12px 0;text-align:left">' + (book === 'b-pet-teens' ? '<a class="btn sm" style="margin-bottom:8px" href="/lessons/pet-teens-booklet.pdf?v=20261224q" target="_blank" rel="noopener" download>📘 Student booklet: all 36 worksheets, answer keys at the back (PDF)</a><br>' : '') + (book === 'b-ifge-b2' ? '<a class="btn sm" style="margin-bottom:8px" href="/lessons/ifge-b2-booklet.pdf?v=20261224q" target="_blank" rel="noopener" download>📘 Student booklet: all 36 worksheets, answer keys at the back (PDF)</a><br>' : '') + (book === 'b-ifge-b1p' ? '<a class="btn sm" style="margin-bottom:8px" href="/lessons/ifge-b1p-booklet.pdf?v=20261224q" target="_blank" rel="noopener" download>📘 Student booklet: all 36 worksheets, answer keys at the back (PDF)</a><br>' : '') + (book === 'b-ifge-a1' ? '<a class="btn sm" style="margin-bottom:8px" href="/lessons/ifge-a1-booklet.pdf?v=20261224q" target="_blank" rel="noopener" download>📘 Student booklet: all 30 worksheets, answer keys at the back (PDF)</a><br>' : '') + (book === 'b-ifge-a2' ? '<a class="btn sm" style="margin-bottom:8px" href="/lessons/ifge-a2-booklet.pdf?v=20261224q" target="_blank" rel="noopener" download>📘 Student booklet: all 30 worksheets, answer keys at the back (PDF)</a><br>' : '') + (book === 'b-ifge-b1' ? '<a class="btn sm" style="margin-bottom:8px" href="/lessons/ifge-b1-booklet.pdf?v=20261224q" target="_blank" rel="noopener" download>📘 Student booklet: all 30 worksheets, answer keys at the back (PDF)</a><br>' : '') + (book === 'b-ifge-c1' ? '<a class="btn sm" style="margin-bottom:8px" href="/lessons/ifge-c1-booklet.pdf?v=20261224q" target="_blank" rel="noopener" download>📘 Student booklet: all 30 worksheets, answer keys at the back (PDF)</a><br>' : '') + '<b>Worksheets (PDF, to print):</b> ' + byBook[book].filter(function (d) { return d.ws; }).map(function (d) { return '<a href="/lessons/' + d.id + '/worksheet.pdf?v=' + d.v + '" target="_blank" rel="noopener">' + esc(d.unit + ' ' + d.title) + '</a>' + (d.wk ? ' (<a href="/lessons/' + d.id + '/key.pdf?v=' + d.v + '" target="_blank" rel="noopener">answer key</a>)' : ''); }).join(' · ') + '</div>' : '') +
         '<div class="decks">' + byBook[book].map(function (d) { return deckHTML(d); }).join('') + '</div>';
       wirePdf(); tilt();
     };
@@ -1775,6 +1775,34 @@
       }
     }).catch(function () {});
   }
+  /* A button under every QR code on the slides (director, 24 Dec 2026: "so the teacher presenting can click to play instead of
+     scanning"). The slides are pictures, so the button and the code are links drawn over them, in an SVG that grows and turns with
+     the slide. Data: /lessons/qr-links.json (tools/slides/qr-links.py): {deck: {slide: [[url, kind, code box, button box]]}}.
+     IF's own recordings and the YouTube and BBC media open in the player on the slide; everything else opens in a new tab. */
+  var QRL = null, QRT = { play: 'Click to play', audio: 'Click to listen', video: 'Click to watch', read: 'Click to read', cards: 'Open the flashcards', game: 'Click to play' };
+  function qrLinks(d) {
+    var box = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), D = null, now = 0, cv = $('#pc');
+    box.setAttribute('class', 'qrl'); box.setAttribute('viewBox', '0 0 1600 ' + Math.round(1600 * d.h / d.w)); cv.parentNode.insertBefore(box, cv.nextSibling);   // under the pen layer
+    function draw() {
+      box.innerHTML = ((D || {})[now] || []).map(function (q) {
+        var c = q[2], b = q[3], t = QRT[q[1]] || QRT.play, fs = Math.min(24, b[3] * .48, b[2] / (t.length * .56 + 2)), tw = t.length * fs * .53, x = b[0] + (b[2] - tw - fs * 1.1) / 2, y = b[1] + b[3] / 2;
+        return '<a href="' + esc(q[0]) + '" target="_blank" rel="noopener" aria-label="' + esc(t) + '"><rect class="qrc" x="' + c[0] + '" y="' + c[1] + '" width="' + c[2] + '" height="' + c[3] + '"/>' +
+          '<rect class="qrb" x="' + b[0] + '" y="' + b[1] + '" width="' + b[2] + '" height="' + b[3] + '" rx="' + b[3] / 2 + '"/>' +
+          '<path d="M' + x + ' ' + (y - fs * .42) + 'l' + fs * .75 + ' ' + fs * .42 + 'l' + -fs * .75 + ' ' + fs * .42 + 'z"/><text x="' + (x + fs * 1.1) + '" y="' + (y + fs * .35) + '" font-size="' + fs + '" textLength="' + tw + '" lengthAdjust="spacingAndGlyphs">' + esc(t) + '</text></a>';
+      }).join('');
+    }
+    box.addEventListener('keydown', function (e) { if (e.key === 'Enter') e.stopPropagation(); });   // Enter on the button plays, it does not turn the slide
+    box.addEventListener('click', function (e) {
+      var a = e.target.closest('a'); if (!a) return; e.stopPropagation();
+      var pst = $('#pst'), u = a.getAttribute('href'), own = /^https:\/\/intellectfirst\.com\/listen\/([^\/]+)/.exec(u), yt = /youtube\.com\/watch\?v=([\w-]+)/.exec(u), chip = pst.querySelector('.ifchip');
+      if (own) { e.preventDefault(); ifgePod(pst, { title: d.title || 'Listening', src: 'IF Academy · Listening', mp3: '/listen/audio/' + own[1] + '.mp3', page: u, pageT: 'Open the listening page' }); }
+      else if (/bbc\.co\.uk\//.test(u) && !((((IFGE || {})[d.id] || {}).podcast || {}).mp3)) return;   // no download for this episode: straight to its BBC page
+      else if (chip && !chip.hidden) { e.preventDefault(); chip.click(); }
+      else if (yt) { e.preventDefault(); ifgeVideo(pst, { title: d.title || 'Video', src: 'YouTube', yt: yt[1] }); }
+    });
+    (QRL ? Promise.resolve(QRL) : fetch('/lessons/qr-links.json?v=20261224').then(function (r) { return r.ok ? r.json() : {}; })).then(function (x) { QRL = x; D = x[d.id] || null; draw(); }).catch(function () {});
+    return function (n) { if (n !== now) { now = n; draw(); } };
+  }
   // an overlay on the slide; while it is open the arrow keys and Enter belong to it, not to the slides
   function ifgeLayer(pst, cls, html, keys) {
     var old = pst.querySelector('.ifov'); if (old && old._close) old._close();
@@ -1791,10 +1819,10 @@
       '<div class="ifframe"><iframe src="https://www.youtube-nocookie.com/embed/' + esc(V.yt) + '?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="' + esc(V.title) + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div></div>');
   }
   function ifgePod(pst, P) {
-    var m = ifgeLayer(pst, 'ifpod', '<div class="ifbox"><div class="ifhd"><span>🎧 ' + esc(P.title) + '<small>BBC Learning English · ' + esc(P.series || '6 Minute English') + '</small></span><button class="ifx" data-x aria-label="Close">×</button></div>' +
+    var m = ifgeLayer(pst, 'ifpod', '<div class="ifbox"><div class="ifhd"><span>🎧 ' + esc(P.title) + '<small>' + esc(P.src || 'BBC Learning English · ' + (P.series || '6 Minute English')) + '</small></span><button class="ifx" data-x aria-label="Close">×</button></div>' +
       (P.mp3 ? '<audio controls autoplay preload="auto" src="' + esc(P.mp3) + '"></audio><div class="ifspd">Speed <button data-r="0.8">0.8×</button><button data-r="1" class="on">1×</button><button data-r="1.2">1.2×</button><button data-b>↺ 10 s</button></div>'
         : '<p class="ifnote">This episode has no download on the BBC site. Play it on the BBC page:</p>') +
-      '<p class="ifnote"><a href="' + esc(P.page) + '" target="_blank" rel="noopener">The BBC page: transcript, quiz and worksheet</a></p></div>',
+      '<p class="ifnote"><a href="' + esc(P.page) + '" target="_blank" rel="noopener">' + esc(P.pageT || 'The BBC page: transcript, quiz and worksheet') + '</a></p></div>',
       function (e) { var a = m && m.querySelector('audio'); if (!a) return; if (e.key === ' ') { if (a.paused) a.play(); else a.pause(); } else if (e.key === 'ArrowLeft') a.currentTime = Math.max(0, a.currentTime - 10); else if (e.key === 'ArrowRight') a.currentTime += 10; });
     m.addEventListener('click', function (e) {
       var a = m.querySelector('audio'), b = e.target.closest('button'); if (!a || !b) return;
@@ -2120,7 +2148,8 @@
       bar.insertBefore(b, bar.children[1]);
     }
     if (d.store || d.aud) cv.addEventListener('mousemove', function (e) { cv.style.cursor = audHit(e) ? 'pointer' : ''; });
-    function moved() { audUi(); var pk = document.getElementById('pk'); if (pk) pk.textContent = n + ' / ' + d.slides; if (ink && ink.page !== n && !ink.board) ink.go(n); if (opts.onMove) opts.onMove(n, s); }
+    var qrGo = qrLinks(d);
+    function moved() { audUi(); qrGo(VM ? VM[n - 1] : n); var pk = document.getElementById('pk'); if (pk) pk.textContent = n + ' / ' + d.slides; if (ink && ink.page !== n && !ink.board) ink.go(n); if (opts.onMove) opts.onMove(n, s); }
     var ink = null;
     /* a student in a live lesson: go straight to the teacher's slide and click */
     function set(i, k) {
