@@ -90,8 +90,8 @@ const T = {
     await tap(a, 'right'); await until(async () => Object.keys((await game(h)).ans).length === 1); const first = JSON.stringify((await game(h)).ans), m = a.sent[0];
     const again = c => fetch(S.url + '/__relay/publish', { method: 'POST', body: JSON.stringify({ ...m, id: 'again', data: { ...m.data, c } }) }).then(r => r.status);
     ok(await again(m.data.c) === 204 && await again((m.data.c + 1) % 4) === 204, 'the same message is delivered again, then once more with another answer'); await sleep(200); ok(JSON.stringify((await game(h)).ans) === first, 'repeated messages change nothing');
-    await a.reload(); await a.fill('#nm', 'Maya').catch(() => {}); if (await a.locator('#nm').count()) await a.locator('#nm').press('Enter'); await a.waitForSelector('.opt'); await tap(a, 'wrong'); await sleep(AFTER);
-    const g = await game(h); ok(a.sent.length === 2 && g.order.length === 2 && JSON.stringify(g.ans) === first, 'a student who reloads the page and answers again keeps the first answer'); await tap(b, 'wrong'); await until(async () => (await game(h)).phase === 'reveal'); await sleep(AFTER);
+    await a.reload(); const told = await until(async () => /Answer sent/.test(await screen(a))); await sleep(AFTER);
+    const g = await game(h); ok(told && a.sent.length === 1 && !(await a.locator('.opt').count()) && g.order.length === 2 && JSON.stringify(g.ans) === first, 'a student who reloads the page after answering keeps the first answer and cannot answer again'); await tap(b, 'wrong'); await until(async () => (await game(h)).phase === 'reveal'); await sleep(AFTER);
     ok(player(await game(h), 'Maya').answered === 1 && /Correct!/.test(await screen(a)), 'the result is for the first answer'); clean([h, a, b], 'duplicate answers'); await close();
   }
 };

@@ -434,7 +434,7 @@
     road += dt * (OPT.kind === 'mine' ? 5 : OPT.kind === 'treasure' ? 4 : OPT.kind === 'heist' ? 7 : 26);
     var zs = ids.map(function (id) { return cars[id].z; }), zmax = Math.max.apply(null, zs), zmin = Math.min.apply(null, zs), sp = zmax - zmin;
     var ld = ids.slice().sort(function (a, b) { return cars[b].score - cars[a].score; })[0];
-    if (leader && ld !== leader && cars[ld].score > cars[leader].score) { shot.kind = 'lead'; shot.id = ld; shot.until = now + 5500; cap = '🚀 ' + cars[ld].name + ' takes the lead!'; }
+    if (leader && cars[leader] && ld !== leader && cars[ld].score > cars[leader].score) { shot.kind = 'lead'; shot.id = ld; shot.until = now + 5500; cap = '🚀 ' + cars[ld].name + ' takes the lead!'; }
     leader = ld;
     if (now > shot.until || (shot.id && !cars[shot.id])) pickShot(now);
     var T = { x: 0, y: 8 + sp * .34, z: zmin - 15 - sp * .32, lx: 0, lz: zmin + sp * .45 + 3, f: 1 };
