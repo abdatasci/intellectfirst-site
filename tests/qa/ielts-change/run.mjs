@@ -114,6 +114,19 @@ await seed(pg, 3); await pg.evaluate(() => { const k = Object.keys(localStorage)
 await seed(pg, 'write'); await reopen(pg); await pg.fill('#ta', 'Overall, car use fell from 34'); ok(await pg.locator('.checks .on').count() === 3, 'writing: three of four points found');
 await pg.reload(); await pg.waitForSelector('#ta'); ok(await pg.inputValue('#ta') === 'Overall, car use fell from 34', 'the draft text is kept');
 
+console.log('-- inside the Telegram app: its Back button leaves the lesson');
+{ const c = await br.newContext({ viewport: { width: 390, height: 844 } }), tg = await c.newPage(); tg.err = [];
+  tg.on('pageerror', e => tg.err.push(String(e)));
+  await tg.addInitScript(() => { window.Telegram = { WebApp: { initData: 'fx-telegram-test', ready() {}, expand() {}, BackButton: { onClick(f) { window.__bb = f; }, show() { window.__bbShown = 1; }, hide() { window.__bbShown = 0; } } } }; });
+  await tg.route(u => !u.href.startsWith(B), r => r.abort());
+  await tg.route(B + '/api/**', r => { const u = new URL(r.request().url()); if (u.pathname === '/api/school/me') return r.fulfill({ contentType: 'application/json', body: JSON.stringify(USER) }); if (u.pathname === '/api/school/app/progress' && r.request().method() === 'GET') return r.fulfill({ contentType: 'application/json', body: '{"progress":null}' }); return r.fulfill({ contentType: 'application/json', body: '{}' }); });
+  await tg.goto(APP + L); await tg.waitForSelector('.lesson >> h1'); await tg.click('#nx');
+  ok(await tg.evaluate(() => window.__bbShown === 1 && typeof window.__bb === 'function'), 'Telegram Back button is shown in the lesson');
+  await tg.evaluate(() => window.__bb()); await tg.waitForFunction(m => location.hash === m && !document.querySelector('#ixc-host'), MAP);
+  ok(true, 'Telegram Back leaves to the course map'); await tg.evaluate(l => { location.hash = l; }, L); await tg.waitForSelector('.lesson >> h1');
+  ok(await step(tg) === 'd-stress' && !tg.err.length, 'and the lesson resumes on the same screen');
+  await c.close(); }
+
 console.log('-- sound: kept recordings only, words shown when there is none');
 pg = await page({ signed: true }); ok(await pg.evaluate(() => __au) === 0, 'no sound before a tap');
 await pg.click('.snd.big'); await pg.waitForTimeout(300); ok(await pg.evaluate(() => __au) === 1 && !await pg.locator('.tx').count(), 'a kept recording plays on tap');
