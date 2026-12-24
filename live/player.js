@@ -109,7 +109,7 @@
         S.answered[d.i] = k; S.bus.pub('p', 'ans', { pid: S.pid, q: d.i, c: k });
         if (navigator.vibrate) navigator.vibrate(30);
         view.querySelectorAll('.opt').forEach(function (x) { x.classList.add(x === b ? 'pick' : 'dim'); });
-        setTimeout(vQuestion, 250);
+        setTimeout(function () { if (S.st.phase === 'q') vQuestion(); }, 250);   // the game may have moved on in the meantime
       };
     });
     tick();
