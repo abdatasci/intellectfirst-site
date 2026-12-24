@@ -1,0 +1,9 @@
+{
+  "name": "live-race",
+  "private": true,
+  "type": "module",
+  "description": "IF Live · the race on the teacher's screen: source. The built file goes to /live/race-world.js.",
+  "scripts": { "build": "node build.mjs" },
+  "dependencies": { "three": "0.188.0" },
+  "devDependencies": { "esbuild": "0.28.2" }
+}
