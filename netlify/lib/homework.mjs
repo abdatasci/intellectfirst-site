@@ -10,9 +10,24 @@ const str = (v, n) => (v == null ? '' : String(v)).replace(/\s+/g, ' ').trim().s
 const today = () => new Date(Date.now() + 5 * 3600e3).toISOString().slice(0, 10);   // Kostanay
 
 export async function loadHomework() { return (await S().get('homework', { type: 'json' })) || []; }
-async function saveHomework(list) {
-  const cut = new Date(Date.now() - 60 * 864e5).toISOString().slice(0, 10);   // keep two months
-  await S().setJSON('homework', list.filter(h => h.due >= cut).slice(-800));
+/** Change the list safely: several students can hand in at the same moment, so a save made on an old copy is done again.
+    fn(list) edits the list in place, or returns { list, out }; the result of fn is returned. */
+export async function changeHomework(fn) {
+  for (let i = 0; i < 12; i++) {
+    const cur = await S().getWithMetadata('homework', { type: 'json' }), list = (cur && cur.data) || [], ids = list.map(h => h.id);
+    const r = await fn(list), next = r && r.list ? r.list : list;
+    const cut = new Date(Date.now() - 60 * 864e5).toISOString().slice(0, 10);   // keep two months
+    const keep = next.filter(h => h.due >= cut).slice(-800);
+    const w = await S().setJSON('homework', keep, i === 11 ? {} : cur && cur.etag ? { onlyIfMatch: cur.etag } : cur ? {} : { onlyIfNew: true });   // the last try always saves
+    if (w && w.modified === false) { await new Promise(ok => setTimeout(ok, 40 + Math.random() * 120 * (i + 1))); continue; }
+    const left = new Set(keep.map(h => h.id)); await dropFiles(ids.filter(id => !left.has(id)));
+    return r && r.list ? r.out : r;
+  }
+}
+/** Files the students handed in go when their homework goes. */
+async function dropFiles(ids) {
+  const F = ids.length && getStore({ name: 'hwfiles', consistency: 'strong' });
+  for (const id of ids) try { const { blobs } = await F.list({ prefix: id + '/' }); await Promise.all(blobs.map(b => F.delete(b.key))); } catch (e) { console.error('homework files', e.message); }
 }
 export function clean(b, cls, by) {
   // an online test: one of the IF test centres, opened by the students from the bot (signed in) or the website
@@ -26,31 +41,34 @@ export function clean(b, cls, by) {
   return { id: 'h' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), classId: cls.id, classLabel: cls.label, kind, text: tst && (!text || text === centre[1]) ? tst[1] : text, due, time, ...(centre ? { url: centre[2], centre: centre[1], ...(tst ? { test: tst[0], testTitle: tst[1] } : {}) } : {}), by: str(by, 80), at: new Date().toISOString() };
 }
 export async function addHomework(item) {
-  const l = await loadHomework(); l.push(item); await saveHomework(l);
+  await changeHomework(l => { l.push(item); });
   const { activity } = await import('./activity.mjs'); await activity(`📝 ${item.by || 'A teacher'} set ${item.kind === 'test' ? 'a test' : 'homework'} for ${item.classLabel || item.classId} (due ${item.due.slice(8)}.${item.due.slice(5, 7)}${item.time ? ' ' + item.time : ''}): ${String(item.text || '').slice(0, 120)}`);
   return item;
 }
 export async function removeHomework(id, canRemove) {
-  const l = await loadHomework(); const h = l.find(x => x.id === id);
+  const h = (await loadHomework()).find(x => x.id === id);
   if (!h || !canRemove(h)) return false;
-  await saveHomework(l.filter(x => x.id !== id)); return true;
+  return changeHomework(l => ({ list: l.filter(x => x.id !== id), out: true }));
 }
-/** Homework check: the student can say "I've done it" (claimed); only the teacher's mark counts — done, part or not.
-    item.checks = { [studentId]: { s: 'claimed'|'done'|'part'|'not', at, by } } */
+/** Homework check: the student can say "I've done it" (claimed); the teacher marks it done, part or not.
+    Handing in the work (lib/hwfiles.mjs) marks it done by itself (auto: true); the teacher can change that mark.
+    item.checks = { [studentId]: { s: 'claimed'|'done'|'part'|'not', at, by, auto } } */
 export const HW_FINAL = ['done', 'part', 'not'];
 export async function setCheck(id, sid, val, who, can) {
-  const l = await loadHomework(), h = l.find(x => x.id === id);
-  if (!h || !sid || !can(h)) return null;
-  h.checks = h.checks || {};
-  const cur = h.checks[sid];
-  if (val === 'claimed') { if (cur && HW_FINAL.includes(cur.s)) return h; h.checks[sid] = { s: 'claimed', at: new Date().toISOString() }; }
-  else if (HW_FINAL.includes(val)) h.checks[sid] = { s: val, at: new Date().toISOString(), by: str(who, 80), ...(cur && cur.s === 'claimed' ? { claimed: cur.at } : cur && cur.claimed ? { claimed: cur.claimed } : {}) };
-  else if (val === '') delete h.checks[sid];
-  else return null;
-  await saveHomework(l); return h;
+  if (!sid || !['claimed', '', ...HW_FINAL].includes(val)) return null;
+  return changeHomework(l => {
+    const h = l.find(x => x.id === id);
+    if (!h || !can(h)) return null;
+    h.checks = h.checks || {};
+    const cur = h.checks[sid];
+    if (val === 'claimed') { if (cur && HW_FINAL.includes(cur.s)) return h; h.checks[sid] = { s: 'claimed', at: new Date().toISOString() }; }
+    else if (HW_FINAL.includes(val)) h.checks[sid] = { s: val, at: new Date().toISOString(), by: str(who, 80), ...(cur && cur.s === 'claimed' ? { claimed: cur.at } : cur && cur.claimed ? { claimed: cur.claimed } : {}) };
+    else delete h.checks[sid];
+    return h;
+  });
 }
-/** What one student may see of an item: their own check only. */
-export const forStudent = (h, sid) => { const { checks, ...rest } = h; return { ...rest, my: (checks || {})[sid] || null }; };
+/** What one student may see of an item: their own check and their own files only. */
+export const forStudent = (h, sid) => { const { checks, files, ...rest } = h; return { ...rest, my: (checks || {})[sid] || null, myFiles: (files || {})[sid] || [] }; };
 /** Upcoming (due today or later) and recent (last 7 days) items for these class ids. */
 export function forClasses(list, classIds, { past = 7 } = {}) {
   const from = new Date(Date.now() + 5 * 3600e3 - past * 864e5).toISOString().slice(0, 10);

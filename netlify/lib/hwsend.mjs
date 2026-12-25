@@ -3,6 +3,7 @@ import { testLink } from './testcentres.mjs';
 // or WhatsApp for students not on Telegram. Used by the website (My classes) and by teachers in the Telegram bot.
 import { getStore } from '@netlify/blobs';
 import { hwText } from './homework.mjs';
+import { handInButton } from './hwfiles.mjs';
 import { doc, getLinks, tg, tgSend, tgToken, addNote, uidsByStudent, inClass, isPrivateClass, getProfile } from './bot-core.mjs';
 import { waReady, waSend, waNumber } from './whatsapp.mjs';
 
@@ -37,7 +38,7 @@ export async function tellClass(c, item, attach, opts = {}) {   // opts.since: r
       if (!opts.since && s.uid && !String(s.uid).startsWith('sid:')) await addNote(s.uid, { kind, text: hwText(kind, item, l ? lang : 'en', true), ...(item.url ? { url: testLink(item, s).replace('https://intellectfirst.com', '') } : {}) });
       if (l && tgToken()) {
         // an online test opens inside the bot (a web_app button passes the sign-in), so the student is in at once
-        await tgSend(l.chatId, hwText(kind, item, lang), item.url ? { reply_markup: { inline_keyboard: [[{ text: { en: '🖥 Open the test', ru: '🖥 Открыть тест', kk: '🖥 Тестті ашу' }[lang] || '🖥 Open the test', web_app: { url: testLink(item, s, true) } }]] } } : undefined); n++;
+        await tgSend(l.chatId, hwText(kind, item, lang), item.url ? { reply_markup: { inline_keyboard: [[{ text: { en: '🖥 Open the test', ru: '🖥 Открыть тест', kk: '🖥 Тестті ашу' }[lang] || '🖥 Open the test', web_app: { url: testLink(item, s, true) } }]] } } : item.kind === 'hw' ? { reply_markup: { inline_keyboard: [[handInButton(item, lang)]] } } : undefined); n++;
         sentTo.push(`${s.first} ${s.last}`.trim());
         await sendAttach(l.chatId, attach);
       }
