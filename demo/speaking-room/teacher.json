@@ -1,0 +1,68 @@
+{
+ "id": "ge-b1/u1",
+ "version": 1,
+ "activities": {
+  "opener": {
+   "say": "“Before we start, pick one question. I’d like to hear a real story, not a perfect one.”",
+   "listen": "Present perfect for news (has gone, I’ve finished). Note it, but don’t correct yet.",
+   "quiet": "Answer the question yourself in two sentences first, then ask it again with the easier start.",
+   "fast": "Skip the second question. Ask for the reason behind the first answer.",
+   "time": "Stop at 3 minutes even if it is going well. Come back to the story in the cue card."
+  },
+  "picture": {
+   "say": "“These two people are in the same meeting. What does each of them know?”",
+   "listen": "Guessing with a clue: must, might, looks as if, because I can see.",
+   "quiet": "Offer two answers: “Does Ben think she’s at the office or on the beach?” Then ask “How do you know?”",
+   "fast": "Ask what the cartoon is laughing at. Let them defend Dana, then Ben.",
+   "time": "About 3 minutes on the first question and 2 on the second. If they start listing objects, ask “So what?”",
+   "key": "Clues: the bookshelves on Ben’s screen are painted on a sheet at the beach; a palm leaf hangs into the picture; the office clock and the beach sign both say 4:55. Dana is working too, so don’t accept “lazy” without a reason, and keep the talk on the situation, not on men and women."
+  },
+  "roleplay": {
+   "say": "Give 30 seconds to read the card. Then: “I’m Sam, your manager. Come in.”",
+   "listen": "Polite requests, an offer in return, and checking the agreement at the end.",
+   "quiet": "Sam asks short questions: “Which days? From what time?” Let them read the first line aloud.",
+   "fast": "Refuse one request, or say that customers have complained. Don’t give in before they offer something.",
+   "time": "30 seconds to read, 3½ minutes of roleplay, 1 minute to repeat the agreement.",
+   "key": "You play Sam: friendly but busy. You can agree to one late start at once. For the rest, you need a reason, someone to answer the phone at nine, and a date to check. The follow-ups are Sam’s questions, so say them in the role."
+  },
+  "cue": {
+   "say": "“You have one minute to plan. Write words, not sentences. I’ll tell you when to start.”",
+   "listen": "A clear beginning, past simple for the story, and what they learned at the end. Count long pauses, not small mistakes.",
+   "quiet": "Point to the next line on the card. If they stop before one minute, ask “What was difficult about it?” once, then wait.",
+   "fast": "Let them speak for the full two minutes, then ask two short questions.",
+   "time": "1 minute to plan, up to 2 to speak, 3 for questions.",
+   "key": "Exam-style practice, not an official IELTS task. Don’t give a band score in this session."
+  },
+  "discuss": {
+   "say": "“I’m going to disagree with you, even if I think you’re right.”",
+   "listen": "Reason plus example, and an answer to your challenge rather than a new opinion.",
+   "quiet": "Use the easier question, then give a choice of two opinions. Count silently to five before you help.",
+   "fast": "Move to fairness early. Ask them to argue the opposite side for one minute.",
+   "time": "Two questions in depth are better than three quickly. Leave the third if time is short.",
+   "key": "Challenges: “A shop open six days needs more staff. Who pays?” · “You said people are tired. Would four longer days help?” · “So a nurse gets nothing?”"
+  },
+  "feedback": {
+   "say": "“First, something you said well. Then two sentences to fix together.”",
+   "listen": "The learner says the corrected sentences, not only reads them.",
+   "quiet": "Read the correction together once, then let them say it alone with their own ending.",
+   "fast": "Ask them to find the mistake before you show the correction.",
+   "time": "Prepare the three boxes during the discussion. 1 minute on the strong phrase, 2 on corrections, 1 on the next step.",
+   "key": "Choose mistakes that made you stop and think, or that came up more than once. Only two."
+  }
+ },
+ "sample": {
+  "private": "Long pause before “responsibility”. Very natural when telling the café story. Forgets “the”.",
+  "strong": "“I’d be happy to answer calls from home in return.” Polite, clear, and it moved the conversation on.",
+  "fix": [
+   [
+    "I work there since two years.",
+    "I’ve worked there for two years."
+   ],
+   [
+    "She said me to wait.",
+    "She told me to wait."
+   ]
+  ],
+  "next": "Record a one-minute voice message for a friend: three things that have changed at work or college this year. Use “I’ve” at least four times."
+ }
+}

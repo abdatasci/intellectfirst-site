@@ -1,0 +1,322 @@
+{
+ "id": "ge-b1/u1",
+ "format": "speak-30",
+ "version": 1,
+ "level": "B1",
+ "unit": 1,
+ "title": "Work and life",
+ "minutes": 30,
+ "aims": [
+  "tell someone about your work, studies and responsibilities",
+  "ask for a change politely and agree on the details",
+  "give an opinion, answer a challenge and give an example"
+ ],
+ "words": [
+  "apply for",
+  "salary",
+  "deadline",
+  "colleague",
+  "flexible",
+  "remote",
+  "stressful",
+  "balance"
+ ],
+ "activities": [
+  {
+   "id": "opener",
+   "name": "Opener",
+   "mins": 3,
+   "talk": 2,
+   "title": "Your week in real life",
+   "do": "Choose a question. Talk for about a minute, then answer a follow-up.",
+   "output": "You talk about yourself for about one minute.",
+   "prompts": [
+    {
+     "q": "What has gone well at work, at college or at home this month?",
+     "easier": "Finish this: “This month I’ve finished… and I feel…”",
+     "follow": [
+      "Who helped you, and how?",
+      "What was the hardest part?",
+      "How is this month different from last month?"
+     ],
+     "stretch": "What does “going well” mean to you? Has that changed?"
+    },
+    {
+     "q": "Which hour of your day feels the longest, and why?",
+     "easier": "Is it in the morning, the afternoon or the evening? What do you do then?",
+     "follow": [
+      "What do you do to make it go faster?",
+      "What would you do with one extra free hour?",
+      "Who has a harder day than you? Why do you think so?"
+     ],
+     "stretch": "Some people say a boring hour is good for you. Do you agree?"
+    }
+   ],
+   "lang": [
+    "I’ve just finished…",
+    "It’s been quite stressful because…",
+    "The best part has been…"
+   ]
+  },
+  {
+   "id": "picture",
+   "name": "Picture talk",
+   "mins": 5,
+   "talk": 3.5,
+   "title": "Same meeting, 4:55 p.m.",
+   "do": "Don’t list what you can see. Work out what is going on, and what each person knows.",
+   "output": "You make at least three guesses and give a clue from the picture for each one.",
+   "pics": [
+    {
+     "src": "img/office.webp",
+     "alt": "Cartoon. An office at 4:55. Ben, wide-eyed, sits behind a mountain of envelopes with a ringing phone. Messages say 99+, Quick question, Urgent, Any news and One more thing. On his screen Dana smiles in front of bookshelves, and a palm leaf hangs into the corner.",
+     "cap": "Ben, at the office"
+    },
+    {
+     "src": "img/beach.webp",
+     "alt": "Cartoon. A beach at 4:55. Dana, in a smart jacket, spotted shorts and flippers, is on the same video call from a deck chair. Behind her hangs a sheet painted with bookshelves. A seagull is about to steal her sandwich.",
+     "cap": "Dana, on the same call"
+    }
+   ],
+   "prompts": [
+    {
+     "q": "What does Ben believe about Dana? How do you know?",
+     "easier": "Look at Ben’s screen. Where does he think Dana is: at the office, or on the beach?",
+     "follow": [
+      "What could give Dana’s secret away?",
+      "Who do you think works harder today? What makes you say that?",
+      "Has Dana done anything wrong?"
+     ],
+     "stretch": "The cartoon is laughing at something. What is it: remote work, office life, or both?"
+    },
+    {
+     "q": "What has happened to Ben since this morning?",
+     "easier": "Finish this: “He’s had… messages, and he hasn’t…”",
+     "follow": [
+      "Which message would you answer first?",
+      "Which one could wait until tomorrow?",
+      "What should Ben’s manager change?"
+     ],
+     "stretch": "Is a busy person always a productive person? Use the picture to explain."
+    }
+   ],
+   "lang": [
+    "He must think that…",
+    "She might be… because I can see…",
+    "It looks as if…",
+    "I’m not sure, but perhaps…"
+   ]
+  },
+  {
+   "id": "roleplay",
+   "name": "Roleplay",
+   "mins": 5,
+   "talk": 3.5,
+   "title": "Can I change my hours?",
+   "do": "Speak to your manager. Leave the conversation with a clear agreement.",
+   "output": "You agree on three things: the days, the hours and a date to check how it is going.",
+   "card": {
+    "who": "You work at Harbour Books, a small online bookshop.",
+    "now": [
+     "Monday to Friday, 9 to 6",
+     "Always in the office"
+    ],
+    "want": [
+     "Start at 11 on Tuesdays and Thursdays: you have started a course",
+     "Work from home one day a week"
+    ],
+    "must": "Explain why, offer something in return, and stay polite."
+   },
+   "prompts": [
+    {
+     "q": "Start the conversation. Your manager, Sam, is free for a few minutes.",
+     "easier": "Begin with: “Hi Sam, have you got a minute? I’d like to talk about my hours.”",
+     "follow": [
+      "Our customers start calling at nine. Who will answer them?",
+      "Two of your colleagues have asked for the same thing. What do I tell them?",
+      "What if we try it and it doesn’t work?"
+     ],
+     "stretch": "Sam says no to one of your two requests. Suggest something in the middle."
+    }
+   ],
+   "lang": [
+    "Would it be possible to…?",
+    "I’d be happy to… in return.",
+    "What if we tried it for a month?",
+    "So, just to check, we’ve agreed that…"
+   ]
+  },
+  {
+   "id": "cue",
+   "name": "Cue card",
+   "mins": 6,
+   "talk": 4,
+   "title": "Something that taught you a lesson",
+   "do": "You have one minute to plan. Then speak for one to two minutes.",
+   "output": "You speak for one to two minutes without help, then answer two or three questions.",
+   "cue": {
+    "task": "Describe a job or a responsibility that taught you something.",
+    "say": [
+     "what the job or responsibility was",
+     "when you had it and who you did it with",
+     "what was difficult about it"
+    ],
+    "end": "and explain what it taught you.",
+    "tip": "No job yet? Choose looking after a pet, a child or a home, or leading a school project."
+   },
+   "prompts": [
+    {
+     "q": "Questions after your talk",
+     "easier": "What did you do on a normal day?",
+     "follow": [
+      "Have you used that lesson since then? When?",
+      "Would you do it again? Why, or why not?",
+      "What advice would you give someone who starts it tomorrow?"
+     ],
+     "stretch": "Can people learn responsibility at school, or only by doing something real?"
+    }
+   ],
+   "lang": [
+    "I’d like to talk about the time when…",
+    "At first I found it hard to…",
+    "It taught me how to…",
+    "Looking back, …"
+   ]
+  },
+  {
+   "id": "discuss",
+   "name": "Discussion",
+   "mins": 7,
+   "talk": 5,
+   "title": "Would four days be enough?",
+   "do": "Give your opinion and a reason. Your teacher will disagree with you, so be ready to answer back.",
+   "output": "You defend an opinion, answer one challenge and accept one good point from the other side.",
+   "prompts": [
+    {
+     "q": "Should people work four days a week for the same salary?",
+     "easier": "Imagine you have every Friday free. Name one good thing and one problem.",
+     "follow": [
+      "Who would find this difficult: a hospital, a school, a shop?",
+      "If the work takes five days, what happens to the fifth day’s work?",
+      "Would you accept four longer days instead?"
+     ],
+     "stretch": "Would a four-day week make people equal, or create a new difference between jobs?"
+    },
+    {
+     "q": "Does working longer mean getting more done?",
+     "easier": "When do you work best: in your first hour or your last hour? Why?",
+     "follow": [
+      "How can a manager see that someone works well?",
+      "What has helped you to get more done in less time?",
+      "Is it fair to pay people for results and not for hours?"
+     ],
+     "stretch": "Some people enjoy long hours. Should a company stop them?"
+    },
+    {
+     "q": "Is it fair that some people can work from home and others can’t?",
+     "easier": "Which jobs can you do from home? Which ones can’t you?",
+     "follow": [
+      "What could a company give to people who can’t work from home?",
+      "Should nurses and drivers get something extra?",
+      "Whose job is it to protect your free time: yours or your employer’s?"
+     ],
+     "stretch": "Think of a rule about free time that would be fair for everyone. What could go wrong with it?"
+    }
+   ],
+   "lang": [
+    "I see your point, but…",
+    "That may be true for…, but not for…",
+    "For example, …",
+    "You’re right about that. Still, …"
+   ]
+  },
+  {
+   "id": "feedback",
+   "name": "Feedback",
+   "mins": 4,
+   "talk": 1.5,
+   "title": "What to keep, what to change",
+   "do": "Look at your feedback. Say the two corrected sentences aloud and choose your next step.",
+   "output": "You say two corrected sentences and name one thing to practise before the next session.",
+   "prompts": [
+    {
+     "q": "Which answer today are you happiest with?",
+     "easier": "Was it the picture, the roleplay, the talk or the discussion?",
+     "follow": [
+      "What would you say differently now?",
+      "Which new phrase will you use this week, and where?",
+      "What was easier than you expected?"
+     ],
+     "stretch": "Give your teacher one piece of advice for the next session."
+    }
+   ],
+   "lang": [
+    "I’m happy with the way I…",
+    "Next time I’d like to…"
+   ]
+  }
+ ],
+ "extras": [
+  {
+   "id": "headline",
+   "name": "Funny headline",
+   "mins": 3,
+   "note": "Invented story",
+   "title": "Office plant promoted to manager after perfect attendance",
+   "pic": {
+    "src": "img/plant.webp",
+    "alt": "Cartoon. A large plant in a pot with a tie sits in a manager’s chair behind a desk. Its photo hangs on the wall as employee of the month for October, November and December."
+   },
+   "q": "Tell the story behind this headline. What happened before the promotion?",
+   "easier": "Finish this: “The plant has never been late, so…”",
+   "follow": [
+    "What do the plant’s colleagues say about it?",
+    "What is the plant better at than a real manager?",
+    "What does the joke say about “being present” at work?"
+   ],
+   "stretch": "Invent the next headline, one month later. Then explain it."
+  },
+  {
+   "id": "statement",
+   "name": "Unusual statement",
+   "mins": 3,
+   "title": "“Everyone should have the worst job in the company for one week a year.”",
+   "q": "Do you agree? Who would learn the most?",
+   "easier": "Which job in a school or an office would you NOT like to do? Why?",
+   "follow": [
+    "What would the director find surprising?",
+    "Who would do the director’s job that week?",
+    "Have you ever done a job nobody wanted?"
+   ],
+   "stretch": "Would this make people more respectful, or only more tired?"
+  },
+  {
+   "id": "dilemma",
+   "name": "Dilemma",
+   "mins": 4,
+   "title": "The deadline and the birthday",
+   "q": "Your team has a deadline tomorrow. Tonight is your best friend’s 30th birthday dinner. A colleague offers to finish your part, but last time they made mistakes. What do you do?",
+   "easier": "Choose: stay at work, go to the dinner, or go for one hour. Give one reason.",
+   "follow": [
+    "What do you say to your friend? Say the exact words.",
+    "What do you say to your colleague?",
+    "How will you feel tomorrow morning?"
+   ],
+   "stretch": "When has work been more important than people for you, or the other way round?"
+  },
+  {
+   "id": "debate",
+   "name": "Mini debate",
+   "mins": 5,
+   "title": "Cameras must be on in every online meeting",
+   "q": "You are FOR the rule. Speak for one minute. Your teacher speaks against it. Then change sides.",
+   "easier": "Give two reasons: “First, … Second, …”",
+   "follow": [
+    "Answer the other side’s strongest reason.",
+    "Is there anyone the rule is unfair to?",
+    "Give one example from your own experience."
+   ],
+   "stretch": "Finish with a rule that both sides could accept."
+  }
+ ]
+}
