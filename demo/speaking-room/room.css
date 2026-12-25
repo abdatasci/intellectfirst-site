@@ -101,3 +101,5 @@ textarea,input{width:100%;border:1px solid #8C9AAC;border-radius:10px;background
   .cams figure{width:118px}.slide{padding:14px 18px 16px;gap:10px}.slide h3{font-size:25px}.slide .do{font-size:16px;margin-top:3px}.q{font-size:21px;padding:10px 16px}.push{font-size:18px;padding:8px 16px}.cue{font-size:17px;padding:10px 16px}.cue strong{font-size:20px}.lang li{font-size:16px}
 }
 @media(max-height:520px){.cams{display:none}@container (min-width:940px){.work{margin-left:0}.nav{padding-left:14px}}}
+/* a wide student screen (laptop, projector): lesson text at the size of the class slides */
+@container (min-width:900px){#sslide h3{font-size:44px}#sslide .do{font-size:27px}#sslide .q{font-size:42px;padding:24px 30px}#sslide .push{font-size:32px}#sslide .push b{font-size:20px}#sslide .lang h4,#sslide h4{font-size:22px}#sslide .lang li{font-size:27px;padding:8px 16px}#sslide .cue,#sslide .role{font-size:29px}#sslide .cue strong{font-size:36px}#sslide .cue small,#sslide .goal{font-size:22px}#sslide .fb>div{font-size:29px}#sslide .wait{font-size:27px}}
