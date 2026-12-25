@@ -724,21 +724,70 @@
     var b = ev.target.closest && ev.target.closest('[data-hwdone]'); if (!b) return;
     b.disabled = true;
     try { var r = await api('me/homework/' + b.dataset.hwdone + '/done', { method: 'POST', body: {} }); (ME.homework || []).forEach(function (x) { if (x.id === r.item.id) x.my = r.item.my; });
-      b.outerHTML = '<span class="hwst wait">⏳ Waiting for your teacher to check</span>'; toast('Sent. Your teacher will check it.'); }
+      hwRefresh(r.item); toast('Sent. Your teacher will check it.'); }
     catch (e) { b.disabled = false; toast('Could not send. Please try again.'); }
   });
+  /* Hand in homework: photos (made smaller on the phone first), a PDF, a Word file or a recording. It is marked done at once. */
+  var HWACC = 'image/*,.heic,.pdf,.doc,.docx,.txt,.mp3,.m4a,.ogg,.wav', HWERR = { type: 'Please choose a photo, PDF, Word file or sound file.', 'too-big': 'This file is too big (4 MB at most). Try a photo or a smaller file.', 'too-many': 'You can hand in up to 10 files for one homework.', missing: 'This homework is no longer open.', checked: 'Your teacher has already checked this homework.' };
+  function shrinkPhoto(f) {
+    return new Promise(function (ok) {
+      if (!/^image\//.test(f.type)) return ok({ body: f, name: f.name });
+      var u = URL.createObjectURL(f), im = new Image();
+      im.onerror = function () { URL.revokeObjectURL(u); ok({ body: f, name: f.name }); };
+      im.onload = function () {
+        var k = Math.min(1, 2000 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas');
+        c.width = Math.max(1, Math.round(im.naturalWidth * k)); c.height = Math.max(1, Math.round(im.naturalHeight * k));
+        var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u);
+        c.toBlob(function (b) { ok(b ? { body: b, name: f.name.replace(/\.[^.]*$/, '') + '.jpg' } : { body: f, name: f.name }); }, 'image/jpeg', 0.85);
+      };
+      im.src = u;
+    });
+  }
+  async function sendHwFile(id, f) {
+    var x = await shrinkPhoto(f); if (x.body.size > 4 * 1024 * 1024) { var e = new Error('too-big'); e.code = 'too-big'; throw e; }
+    var go = function () { return fetch('/api/school/me/homework/' + id + '/file', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/octet-stream', 'X-File-Name': encodeURIComponent(x.name) }, body: x.body }); };
+    var r = await go(); if (r.status === 401) { try { await ID.refreshSession(); } catch (e2) {} r = await go(); }
+    var d = await r.json().catch(function () { return {}; }); if (!r.ok) { var er = new Error(d.error || r.status); er.code = d.error; throw er; }
+    return d.item;
+  }
+  function hwRefresh(item) {   // redraw this homework's row only
+    (ME.homework || []).forEach(function (x) { if (x.id === item.id) { x.my = item.my; x.myFiles = item.myFiles; } });
+    document.querySelectorAll('[data-hwmine="' + item.id + '"]').forEach(function (el) { el.innerHTML = hwMine((ME.homework || []).find(function (x) { return x.id === item.id; }) || item); });
+  }
+  document.addEventListener('change', async function (ev) {
+    var i = ev.target; if (!i.matches || !i.matches('[data-hwup]')) return;
+    var id = i.dataset.hwup, files = Array.prototype.slice.call(i.files || []); if (!files.length) return;
+    var lab = i.closest('label'), item = null, bad = ''; i.disabled = true; lab.classList.add('busy');
+    for (var n = 0; n < files.length; n++) {
+      lab.querySelector('span').textContent = 'Sending ' + (n + 1) + ' of ' + files.length + '…';
+      try { item = await sendHwFile(id, files[n]); } catch (e) { bad = HWERR[e.code] || 'Could not send ' + files[n].name + '. Please try again.'; if (e.code === 'too-many' || e.code === 'missing') break; }
+    }
+    hwRefresh(item || (ME.homework || []).find(function (x) { return x.id === id; }) || { id: id });
+    toast(bad || 'Homework handed in and marked as done. Well done!');
+  });
+  document.addEventListener('click', async function (ev) {
+    var b = ev.target.closest && ev.target.closest('[data-hwrm]'); if (!b) return;
+    var p = b.dataset.hwrm.split('|'); if (!(await ask('Remove this file from your homework?'))) return;
+    b.disabled = true;
+    try { hwRefresh((await api('me/homework/' + p[0] + '/file/' + p[1], { method: 'DELETE' })).item); }
+    catch (e) { b.disabled = false; toast(HWERR[e.code] || 'Could not remove the file. Please try again.'); }
+  });
+  function hwFileLinks(id, sid, files, rm) {
+    return files.length ? '<div class="hwfiles">' + files.map(function (f) { return '<span class="hwfile"><a href="/api/school/homework-file/' + esc(id) + '/' + esc(sid) + '/' + esc(f.id) + '" target="_blank" rel="noopener">' + (/^image/.test(f.type) ? '🖼' : /^audio/.test(f.type) ? '🎧' : '📄') + ' ' + esc(f.name) + '</a>' + (rm ? '<button type="button" data-hwrm="' + esc(id) + '|' + esc(f.id) + '" aria-label="Remove ' + esc(f.name) + '">✕</button>' : '') + '</span>'; }).join('') + '</div>' : '';
+  }
+  var HWS = { done: ['ok', '✅ Checked by your teacher: done'], part: ['mid', '🟡 Checked by your teacher: partly done'], not: ['no', '❌ Checked by your teacher: not done'], claimed: ['wait', '⏳ Waiting for your teacher to check'] };
+  function hwMine(x) {
+    var my = x.my, files = x.myFiles || [], open = !my || my.auto || my.s === 'claimed', m = my && (my.auto ? ['ok', '✅ Done: handed in'] : HWS[my.s]);
+    return (m ? '<span class="hwst ' + m[0] + '">' + m[1] + '</span>' : '') + hwFileLinks(x.id, (ME.profile || {}).studentId || '', files, open) +
+      '<div class="hwacts">' + (files.length < 10 && !(my && my.s === 'done' && !my.auto) ? '<label class="btn sm hwup' + (files.length ? ' ghost' : '') + '"><input type="file" multiple accept="' + HWACC + '" data-hwup="' + esc(x.id) + '"><span>' + (files.length ? 'Add another file' : 'Upload homework') + '</span></label>' : '') +
+      (my || files.length ? '' : '<button class="btn ghost sm hwdone" data-hwdone="' + esc(x.id) + '">I’ve done it on paper</button>') + '</div>';
+  }
   function hwBox(list) {
     var t = new Date(Date.now() + 5 * 3600e3).toISOString().slice(0, 10);
     var up = list.filter(function (x) { return x.due >= t; }), past = list.filter(function (x) { return x.due < t; }).reverse();
-    var HWS = { done: ['ok', '✅ Checked by your teacher: done'], part: ['mid', '🟡 Checked by your teacher: partly done'], not: ['no', '❌ Checked by your teacher: not done'], claimed: ['wait', '⏳ Waiting for your teacher to check'] };
-    var mine = function (x) {
-      if (x.kind !== 'hw' || x.url) return '';
-      var m = x.my && HWS[x.my.s];
-      if (m) return '<span class="hwst ' + m[0] + '">' + m[1] + '</span>';
-      return '<button class="btn ghost sm hwdone" data-hwdone="' + esc(x.id) + '">I’ve done it</button>';
-    };
+    var mine = function (x) { return x.kind !== 'hw' || x.url ? '' : '<div class="hwmine" data-hwmine="' + esc(x.id) + '">' + hwMine(x) + '</div>'; };
     var row = function (x) { return '<div class="hwrow' + (x.due < t && !(x.my && x.my.s !== 'claimed') ? ' past' : '') + '"><span class="hwk">' + (x.url ? '🖥 Online test' : x.kind === 'test' ? '🧪 Test' : '📝 Homework') + '</span><b>' + esc(x.text) + (x.url ? ' <a class="btn sm" style="margin-left:8px" href="' + esc(x.url + (x.test ? '?t=' + encodeURIComponent(x.test) + '&cls=' + encodeURIComponent(x.classLabel || '') + (ME.student ? '&name=' + encodeURIComponent(((ME.student.first || '') + ' ' + (ME.student.last || '')).trim()) : '') : '')) + '">Open the test</a>' : '') + '</b><small>' + esc(x.classLabel) + ' · ' + (x.kind === 'test' ? 'on ' : 'due ') + when(x.due) + (x.time ? ' ' + esc(x.time) : '') + '</small>' + mine(x) + '</div>'; };
-    return '<div class="box"><h3>Homework and tests</h3>' + (up.length ? up.map(row).join('') : '<p class="small">Nothing set for the coming days.</p>') + (past.length ? '<details style="margin-top:8px"' + (past.some(function (x) { return x.my; }) ? ' open' : '') + '><summary class="small">Last two weeks</summary>' + past.map(row).join('') + '</details>' : '') + '<p class="small" style="margin-top:8px">Reminders come on Telegram the evening before. Your teacher checks each homework; “I’ve done it” tells them it’s ready.</p></div>';
+    return '<div class="box"><h3>Homework and tests</h3>' + (up.length ? up.map(row).join('') : '<p class="small">Nothing set for the coming days.</p>') + (past.length ? '<details style="margin-top:8px"' + (past.some(function (x) { return x.my; }) ? ' open' : '') + '><summary class="small">Last two weeks</summary>' + past.map(row).join('') + '</details>' : '') + '<p class="small" style="margin-top:8px">Reminders come on Telegram the evening before. Upload a photo, PDF or Word file and your homework is marked as done; your teacher can open it. “I’ve done it on paper” asks your teacher to check it in class.</p></div>';
   }
   function accessBand(p) {
     if (role() !== 'guest') return '';
@@ -1595,17 +1644,17 @@
     var t = new Date(Date.now() + 5 * 3600e3), d = new Date(t.getTime() + 2 * 864e5); $('#hwd').value = d.toISOString().slice(0, 10);
     function draw(list) {
       $('#hwl').innerHTML = list.length ? list.slice().reverse().map(function (x) { return '<div class="hwrow" data-hwrow="' + esc(x.id) + '"><span class="hwk">' + (x.url ? '🖥 Online test' : x.kind === 'test' ? '🧪 Test' : '📝 Homework') + '</span><b>' + esc(x.text) + (x.url ? ' <a href="' + esc(x.url) + '" target="_blank" rel="noopener">Open ↗</a>' : '') + '</b><small>' + (x.kind === 'test' ? 'on ' : 'due ') + when(x.due) + (x.time ? ' ' + esc(x.time) : '') + ' · ' + esc(x.by || '') + ' <button class="linkbtn" data-del="' + x.id + '">Delete</button></small></div>'; }).join('') : '<p class="small">Nothing set yet.</p>';
-      view.querySelectorAll('[data-del]').forEach(function (b) { b.onclick = async function () { if (!(await ask('Delete this?'))) return; await api('teach/homework/' + b.dataset.del, { method: 'DELETE' }); load(); }; });
+      view.querySelectorAll('[data-del]').forEach(function (b) { b.onclick = async function () { var hx = list.find(function (y) { return y.id === b.dataset.del; }); if (!(await ask(hx && Object.keys(hx.files || {}).length ? 'Delete this homework and the files students handed in?' : 'Delete this?'))) return; await api('teach/homework/' + b.dataset.del, { method: 'DELETE' }); load(); }; });
       // homework check: ✓ done / ½ part / ✗ not for every student; "said done" shows who pressed "I've done it"
       list.forEach(function (x) {
         if (x.kind !== 'hw' || x.url || !studs.length) return;
         var rowEl = $('#hwl').querySelector('[data-hwrow="' + x.id + '"]'); if (!rowEl) return;
-        var ck = x.checks || {}, fin = studs.filter(function (s) { return ck[s.id] && ck[s.id].s !== 'claimed'; }).length, said = studs.filter(function (s) { return ck[s.id] && ck[s.id].s === 'claimed'; }).length;
-        var btn = document.createElement('button'); btn.className = 'btn ghost sm hwckb'; btn.textContent = '✓ Check homework · ' + fin + '/' + studs.length + (said ? ' · ' + said + ' say done' : '');
+        var ck = x.checks || {}, fin = studs.filter(function (s) { return ck[s.id] && ck[s.id].s !== 'claimed'; }).length, said = studs.filter(function (s) { return ck[s.id] && ck[s.id].s === 'claimed'; }).length, fl = x.files || {}, sent = studs.filter(function (s) { return (fl[s.id] || []).length; }).length;
+        var btn = document.createElement('button'); btn.className = 'btn ghost sm hwckb'; btn.textContent = '✓ Check homework · ' + fin + '/' + studs.length + (sent ? ' · 📤 ' + sent + ' handed in' : '') + (said ? ' · ' + said + ' say done' : '');
         var pan = document.createElement('div'); pan.className = 'hwck'; pan.hidden = !OPENCK[x.id];
         pan.innerHTML = studs.map(function (s) {
           var v = ck[s.id] && ck[s.id].s;
-          return '<div class="hwckr"><span>' + esc(s.first + ' ' + s.last) + (v === 'claimed' || (ck[s.id] && ck[s.id].claimed) ? ' <small class="said">said done</small>' : '') + '</span>' +
+          return '<div class="hwckr"><span>' + esc(s.first + ' ' + s.last) + (v === 'claimed' || (ck[s.id] && ck[s.id].claimed) ? ' <small class="said">said done</small>' : '') + ((ck[s.id] || {}).auto ? ' <small class="said">done on upload</small>' : '') + hwFileLinks(x.id, s.id, fl[s.id] || []) + '</span>' +
             [['done', '✓ Done'], ['part', '½ Part'], ['not', '✗ Not done']].map(function (o) { return '<button class="hwcko ' + o[0] + (v === o[0] ? ' on' : '') + '" data-ck="' + x.id + '|' + s.id + '|' + o[0] + '">' + o[1] + '</button>'; }).join('') + '</div>';
         }).join('');
         btn.onclick = function () { pan.hidden = !pan.hidden; OPENCK[x.id] = !pan.hidden; };
