@@ -37,8 +37,8 @@ export async function lessonWatch(classes, links) {
     if (!due.length) { const last = HW.filter(h => h.classId === l.classId && h.due < l.date).sort((a, b) => b.due.localeCompare(a.due))[0];
       return '\n\n📝 No homework was set for this lesson.' + (last ? `\nLast homework (due ${last.due.slice(8)}.${last.due.slice(5, 7)}): ${String(last.text).slice(0, 300)}` : ''); }
     return '\n\n📝 Homework for this lesson — check it at the start:\n' + due.map(h => {
-      const c = Object.values(h.checks || {}), said = c.filter(x => x.s === 'claimed').length;
-      return `• ${h.kind === 'test' ? '🧪 ' : ''}${String(h.text).slice(0, 400)}${said ? ` (${said} student${said === 1 ? '' : 's'} said they have done it)` : ''}`;
+      const c = Object.values(h.checks || {}), said = c.filter(x => x.s === 'claimed').length, sent = Object.values(h.files || {}).filter(f => f.length).length;
+      return `• ${h.kind === 'test' ? '🧪 ' : ''}${String(h.text).slice(0, 400)}${said ? ` (${said} student${said === 1 ? '' : 's'} said they have done it)` : ''}${sent ? ` (📤 ${sent} student${sent === 1 ? '' : 's'} handed it in — open the files on the website: My classes → this class)` : ''}`;
     }).join('\n');
   };
   for (const l of soon) {
