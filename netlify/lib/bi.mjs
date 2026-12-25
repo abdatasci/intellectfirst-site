@@ -102,7 +102,14 @@ export async function syncMirror(fetchImpl = fetch) {
   try {
     const { rows } = await biRows(), stamp = out.at;
     for (const [table, conflict, k] of TABLES) {
-      const list = rows[k].map(r => ({ ...r, synced_at: stamp }));
+      // The live dashboard includes due_later, but the deployed Supabase mirror's
+      // monthly schema does not yet have that column. Keep the existing mirror
+      // contract until an explicit additive database migration is applied.
+      const list = rows[k].map(r => {
+        const row = { ...r, synced_at: stamp };
+        if (table === 'bi_monthly_finance') delete row.due_later;
+        return row;
+      });
       for (let i = 0; i < list.length; i += 500) {
         const r = await send(table, '?on_conflict=' + conflict, list.slice(i, i + 500), 'resolution=merge-duplicates,return=minimal');
         if (!r.ok) throw new Error(table + ' ' + r.status);
