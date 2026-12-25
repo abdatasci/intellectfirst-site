@@ -87,7 +87,7 @@ if (seoBlock.test(learn)) {
 // Public pages only. Sign-in, staff, admin, lesson and redirected pages are left out on purpose.
 const PAGES = [
   ['/', 1.0, 'weekly'], ['/ru', 1.0, 'weekly'], ['/kk', 0.9, 'weekly'], ['/learn', 0.9, 'weekly'],
-  ['/online/', 0.9, 'monthly'], ['/a/placement-test/', 0.9, 'monthly'], ['/a/ielts/', 0.8, 'monthly'],
+  ['/online/', 0.9, 'monthly'], ['/a/placement-test/', 0.9, 'monthly'], ['/a/ielts/', 0.8, 'monthly'], ['/a/ielts/tips/', 0.6, 'monthly'],
   ['/a/young-learners/', 0.8, 'monthly'], ['/a/class-catalog/', 0.8, 'weekly'], ['/languages/', 0.7, 'monthly'],
   ['/articles/', 0.7, 'daily'], ['/app/', 0.6, 'monthly'], ['/courses/ielts/', 0.6, 'monthly'],
   ['/a/kids-quest/', 0.4, 'monthly'], ['/a/word-tiles/', 0.4, 'monthly'], ['/a/grammar-arena/', 0.4, 'monthly'],

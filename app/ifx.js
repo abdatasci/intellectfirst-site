@@ -362,6 +362,7 @@
       var c = BY.ielts, tools = IFX_DIR.filter(function (x) { return x.s === 'ielts'; }), usedU = {};
       h = appHero('IF IELTS', 'Four skills. In each one: learn the language and the strategy first, then practise with real-format tasks.', list);
       h += '<div id="ielts-band"></div>'; setTimeout(ieltsBand, 0);
+      h += '<div class="sec"><h2>💡 IF IELTS EDGE tips</h2></div><div class="grid"><a class="card" href="/a/ielts/tips/"><span class="ic">💡</span><h3>IF IELTS EDGE tips</h3><p>36 short strategy cards for Listening, Reading, Writing and Speaking, each with a common trap and a quick practice task.</p></a></div>';
       var books = COURSES.filter(function (k) { return k.track === 'ielts' && k.ef; });
       if (books.length) h += '<div class="sec"><h2>📘 Coursebook vocabulary</h2><p class="sec-d">Cambridge Vocabulary for IELTS, unit by unit: words, reading, listening, speaking and a unit check.</p></div><div class="grid">' + books.map(courseCard).join('') + '</div>';
       if (slidesOK('ielts')) { h += '<div id="ielts-slides"></div>'; setTimeout(ieltsSlides, 0); }

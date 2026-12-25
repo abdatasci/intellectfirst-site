@@ -181,12 +181,14 @@
     if (!full.length) return { href: '#/exam', title: 'Take your first Full Mock Exam', why: 'You have a result in all four skills. A full mock shows how you do across a whole test day.' };
     return { href: { listening: '#/listening', reading: '#/reading', writing: '#/writing', speaking: '#/speaking' }[weak], title: 'Practise ' + SKN[weak], why: 'Your lowest latest test result is ' + SKN[weak] + ' (' + band(tb[weak].band) + ').' };
   }
+  /* IF IELTS EDGE tips (25 Dec 2026): shown on Overview, Skill Practice and Study Resources only, never in tests or mock exams */
+  var TIPS_CARD = '<a class="card" href="/a/ielts/tips/"><span class="tag">Strategies · all four skills</span><h3>IF IELTS EDGE tips</h3><p>36 short strategy cards with a common trap and a quick practice task on each. For lessons and self-study.</p><span class="go">Open the tips →</span></a>';
   function entryCards() {
     return '<section class="section"><div class="grid">' +
       '<a class="card" href="#/practice"><span class="tag">Learn and improve</span><h3>1 · Practise a skill</h3><p>One part, task or topic at a time, with hints, explanations, transcripts and retries. Saved as practice.</p><span class="go">Skill Practice →</span></a>' +
       '<a class="card" href="#/tests"><span class="tag">Assess one skill</span><h3>2 · Take a skill test</h3><p>A complete, timed Listening, Reading, Writing or Speaking test. No hints; the result comes after you submit.</p><span class="go">Skill Tests →</span></a>' +
       '<a class="card" href="#/exam"><span class="tag">All four skills</span><h3>3 · Start a full mock exam</h3><p>Listening, Reading, Writing and Speaking in one sitting, about 2 h 45 min, with one overall estimated band.</p><span class="go">Full Mock Exams →</span></a>' +
-      '</div></section>';
+      TIPS_CARD + '</div></section>';
   }
   function vHome() {
     setNav();
@@ -217,7 +219,7 @@
       c('Speaking · Parts 1–3', 'Speaking', 'Answer one part on a topic out loud. You get an AI-estimated practice band and corrections.', [['Choose a topic', '#/speaking']]) +
       c('By IELTS topic', 'Practice by topic', 'Pick one of 20 IELTS topics: learn its key words, then answer Speaking and Writing questions on it.', [['Choose a topic', '#/topics']]) +
       c('Vocabulary · 1,000+ words', 'IELTS Vocabulary', 'Over 1,000 IELTS words in 20 topics with meanings, examples and Russian. Flashcards, quiz, gap-fill and spelling.', [['Start learning', '#/vocab']]) +
-      '</div></section>' +
+      TIPS_CARD + '</div></section>' +
       '<section class="section"><div class="sec-head"><div><h2>More study</h2><p>Vocabulary, grammar and lessons are in <a href="#/resources">Study Resources</a>.</p></div></div></section>';
   }
   async function vTests() {
@@ -247,7 +249,7 @@
     view.innerHTML = '<section class="hero"><div class="eyebrow">Study Resources</div><h1>Study Resources</h1><p class="lead">Courses, vocabulary, grammar and games that support your IELTS preparation.</p></section>' +
       '<section class="section"><div class="grid">' +
       '<a class="card" href="/app/ielts/"><span class="tag">Lessons · IF IELTS app</span><h3>IELTS lessons</h3><p>The IELTS course lesson by lesson, with the slides used in class.</p><span class="go">Open →</span></a>' +
-      APPS.filter(function (a) { return !a.hidden; }).map(function (a) { return '<a class="card" href="#/app/' + a.slug + '"><span class="tag">' + esc(a.tag) + '</span><h3>' + esc(a.name) + '</h3><p>' + esc(a.desc) + '</p><span class="go">Open →</span></a>'; }).join('') +
+      TIPS_CARD + APPS.filter(function (a) { return !a.hidden; }).map(function (a) { return '<a class="card" href="#/app/' + a.slug + '"><span class="tag">' + esc(a.tag) + '</span><h3>' + esc(a.name) + '</h3><p>' + esc(a.desc) + '</p><span class="go">Open →</span></a>'; }).join('') +
       '</div></section>' +
       '<section class="section"><div class="sec-head"><div><h2>Official free samples</h2><p>Real IELTS papers are copyrighted, so our tasks are original, written in the IELTS format. For official sample questions, use the free materials from the test owners.</p></div></div>' +
       '<div class="row"><a class="btn ghost sm" href="https://ielts.org/take-a-test/preparation-resources/sample-test-questions/academic-test" target="_blank" rel="noopener">IELTS.org samples ↗</a><a class="btn ghost sm" href="https://takeielts.britishcouncil.org/take-ielts/prepare/free-ielts-practice-tests/writing" target="_blank" rel="noopener">British Council practice ↗</a></div></section>';
