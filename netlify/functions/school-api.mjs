@@ -28,6 +28,7 @@ import { migrate as runMigrations } from '../lib/migrate.mjs';
 import { adoptBot, sendLogin, unlinkedMatch, chatOf } from '../lib/logins.mjs';
 import { openTasks, dismissTask } from '../lib/tasks.mjs';
 import { libraryRoute } from '../lib/library.mjs';
+import { resourcesRoute, resourceLink } from '../lib/resources.mjs';
 import { teaching as teachingHours, adminHours, shift as workShift, addManual as addWork, removeEntry as removeWork, teamAdmin } from '../lib/hours.mjs';
 import { lessonsOn, loadLog, withEntry, checkIn, saveRegister, setCancelled, correct, since as checkSince, monthLessons, punctuality, classAttendance, today as todayStr, GRACE_MIN, EARLY_MIN } from '../lib/lessons.mjs';
 
@@ -678,6 +679,9 @@ export default async (req) => {
     if (!want || !timingSafeEqual(Buffer.from(want), Buffer.from(sig))) return fail(403, 'link');
     return pdfResponse(id);
   }
+
+  // the same kind of link for a lesson's worksheet (lib/resources.mjs)
+  { const r = await resourceLink(path, method); if (r) return r; }
 
   // Re-sealing edited slide images (director, 3 Dec 2026): while a staff member has opened a short window (admin/seal-open),
   // POST a webp here and get it back encrypted with the slide key, ready to publish as /lessons/<deck>/<n>.bin.
@@ -1509,6 +1513,8 @@ export default async (req) => {
     if (b.on) c.online = true; else delete c.online; await save('classes', all);
     return json({ ok: true, online: !!c.online });
   }
+  // Lesson resources (director, 25 Dec 2026): worksheet, teacher key and links next to a lesson (lib/resources.mjs)
+  if (path.startsWith('resources/')) return resourcesRoute({ path: path.slice(10), method, req, profile });
   // IF Library (director, 10 Dec 2026): PDF coursebooks paired with their slides; teachers assign them to groups and students (lib/library.mjs)
   if (path === 'library' || path.startsWith('library/')) {
     const myClasses = async () => {
