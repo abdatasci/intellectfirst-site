@@ -1,7 +1,7 @@
 // Copies the static website into dist/ for Netlify, leaving out build-only files
 // (node_modules, serverless function sources, package files) so they are never published.
-import { cpSync, rmSync, readdirSync, readFileSync, writeFileSync, statSync, renameSync } from 'node:fs';
-const SKIP = new Set(['node_modules', 'netlify', 'dist', 'scripts', '.git', '.gitignore', '.netlify',
+import { cpSync, rmSync, readdirSync, readFileSync, writeFileSync, statSync, renameSync, existsSync } from 'node:fs';
+const SKIP = new Set(['private-materials', 'node_modules', 'netlify', 'dist', 'scripts', '.git', '.gitignore', '.netlify',
   'package.json', 'package-lock.json', 'netlify.toml', 'README.md', 'tools', 'CLAUDE.md']);   // tools = lesson sources: served only through the API
 rmSync('dist', { recursive: true, force: true });
 for (const name of readdirSync('.')) {
@@ -9,6 +9,14 @@ for (const name of readdirSync('.')) {
   cpSync(name, `dist/${name}`, { recursive: true });
 }
 console.log('Static site copied to dist/');
+// Booklets, worksheets and answer keys are not public files: signed-in people get them from /api/school/material/<name>
+// (netlify/lib/materials.mjs). Anything of the kind still in lessons/ stays out of the site.
+let kept = 0;
+for (const n of readdirSync('dist/lessons', { withFileTypes: true })) {
+  if (n.isFile() && /-booklet(-key)?\.pdf$/.test(n.name)) { rmSync('dist/lessons/' + n.name); kept++; }
+  if (n.isDirectory()) for (const f of ['worksheet.pdf', 'key.pdf']) if (existsSync(`dist/lessons/${n.name}/${f}`)) { rmSync(`dist/lessons/${n.name}/${f}`); kept++; }
+}
+console.log('Kept off the public site:', kept, 'booklets, worksheets and answer keys');
 // The homepage is landing/home.html. The root index.html is the source of /learn (scripts/seo.mjs turns it into index-learn.html).
 renameSync('dist/index.html', 'dist/learn-source.html');
 renameSync('dist/landing/home.html', 'dist/index.html');

@@ -10,3 +10,6 @@ __pycache__/
 # recordings stay in the private audio library, never in this public repo
 a/*/voice/
 a/*/*/voice/
+
+# worksheets, booklets and answer keys: private store only, never in this public repo
+private-materials/

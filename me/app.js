@@ -1748,6 +1748,19 @@
   var COURSEBOOKS = { 'b-teens-a2': 1, 'b-ge-a1': 1, 'b-ge-a2': 1, 'b-ge-b1': 1, 'b-ge-b2': 1, 'b-ge-c1': 1, 'b-ge-c2': 1 };   // IF's own courses: online + PDF coursebook
   function meetUrl(c) { return 'https://meet.jit.si/' + encodeURIComponent(c.meet) + '#userInfo.displayName=%22' + encodeURIComponent((ME && ME.profile && ME.profile.name) || '') + '%22'; }
   /** study PDF from /api/school/download/<id>: Telegram's own downloader in the mini-app, a normal download elsewhere */
+  /* booklets, worksheets and answer keys: any [data-mat] button; the server decides who may open what (lib/materials.mjs) */
+  function matBtn(id, label) { return '<button type="button" class="btn ghost sm" data-mat="' + esc(id) + '">' + label + '</button>'; }
+  document.addEventListener('click', async function (e) {
+    var b = e.target.closest && e.target.closest('[data-mat]'); if (!b) return;
+    e.preventDefault(); if (b.dataset.busy) return; b.dataset.busy = 1;
+    var id = b.dataset.mat, TG = window.Telegram && Telegram.WebApp && Telegram.WebApp.initData ? Telegram.WebApp : null;
+    try {
+      var d = await api('material/' + id + (TG ? '?link=1' : '?check=1'));
+      if (TG) { if (TG.downloadFile && TG.isVersionAtLeast && TG.isVersionAtLeast('8.0')) TG.downloadFile({ url: d.url, file_name: d.name }); else TG.openLink(d.url); }
+      else location.href = '/api/school/material/' + id;
+    } catch (x) { toast(x.code === 'teachers' ? 'Answer keys are for teachers.' : x.code === 'members' ? 'This PDF is for students of the course.' : x.status === 401 ? 'Please sign in first.' : 'The PDF could not be downloaded. Please try again.'); }
+    delete b.dataset.busy;
+  });
   async function pdfDownload(id) {
     var TG = window.Telegram && Telegram.WebApp && Telegram.WebApp.initData ? Telegram.WebApp : null;
     try {
@@ -1803,15 +1816,16 @@
      subscribed. They can access and download the materials for free." IF Academy's own courses: the editable PowerPoint of every
      lesson (lessons/<deck>/slides.pptx, made by tools/<course>/to-pptx-edit.py --site), the worksheet, the answer key and the
      student booklet. Free to download for IF Academy staff and for teachers with a paid Teacher plan (not during the free trial);
-     everyone else sees the list and the way to the Teacher plan. The files themselves are ordinary site files. */
+     everyone else sees the list and the way to the Teacher plan. Booklets, worksheets and answer keys come from the private store
+     (/api/school/material, lib/materials.mjs); the PowerPoints are ordinary site files. */
   var MATERIALS = [
-    { book: 'b-ifge-a1', title: 'IF General English A1', sub: 'Teens and adults · very easy real research, BBC podcasts and TED-Ed videos', booklet: '/lessons/ifge-a1-booklet.pdf', pptx: true },
-    { book: 'b-ifge-a2', title: 'IF General English A2', sub: 'Teens and adults · easy real research, BBC podcasts and TED-Ed videos', booklet: '/lessons/ifge-a2-booklet.pdf', pptx: true },
-    { book: 'b-ifge-b1', title: 'IF General English B1', sub: 'Teens and adults · real research, BBC podcasts and TED-Ed videos', booklet: '/lessons/ifge-b1-booklet.pdf', pptx: true },
-    { book: 'b-ifge-b1p', title: 'IF General English B1+', sub: 'Teens and adults · real articles, BBC podcasts and TED-Ed videos', booklet: '/lessons/ifge-b1p-booklet.pdf', pptx: true },
-    { book: 'b-ifge-b2', title: 'IF General English B2', sub: 'Teens and adults · real articles, BBC podcasts and TED-Ed videos', booklet: '/lessons/ifge-b2-booklet.pdf', pptx: true },
-    { book: 'b-ifge-c1', title: 'IF General English C1', sub: 'Adults · real articles, BBC podcasts and TED-Ed videos', booklet: '/lessons/ifge-c1-booklet.pdf', pptx: true },
-    { book: 'b-pet-teens', title: 'IF PET Teens B1+', sub: 'Ages 12–14 · B1 Preliminary practice with real articles and videos', booklet: '/lessons/pet-teens-booklet.pdf', pptx: true }
+    { book: 'b-ifge-a1', title: 'IF General English A1', sub: 'Teens and adults · very easy real research, BBC podcasts and TED-Ed videos', booklet: 'ifge-a1-booklet', pptx: true },
+    { book: 'b-ifge-a2', title: 'IF General English A2', sub: 'Teens and adults · easy real research, BBC podcasts and TED-Ed videos', booklet: 'ifge-a2-booklet', pptx: true },
+    { book: 'b-ifge-b1', title: 'IF General English B1', sub: 'Teens and adults · real research, BBC podcasts and TED-Ed videos', booklet: 'ifge-b1-booklet', pptx: true },
+    { book: 'b-ifge-b1p', title: 'IF General English B1+', sub: 'Teens and adults · real articles, BBC podcasts and TED-Ed videos', booklet: 'ifge-b1p-booklet', pptx: true },
+    { book: 'b-ifge-b2', title: 'IF General English B2', sub: 'Teens and adults · real articles, BBC podcasts and TED-Ed videos', booklet: 'ifge-b2-booklet', pptx: true },
+    { book: 'b-ifge-c1', title: 'IF General English C1', sub: 'Adults · real articles, BBC podcasts and TED-Ed videos', booklet: 'ifge-c1-booklet', pptx: true },
+    { book: 'b-pet-teens', title: 'IF PET Teens B1+', sub: 'Ages 12–14 · B1 Preliminary practice with real articles and videos', booklet: 'pet-teens-booklet', pptx: true }
   ];
   function canMaterials() { var p = ME && ME.profile; return staff() || !!(p && p.track === 'tutor' && paidActive(p)); }
   async function vMaterials(sel) {
@@ -1822,6 +1836,7 @@
     var cur = books.filter(function (m) { return m.book === sel; })[0] || books[0];
     var lock = function (label) { return '<span class="btn ghost sm off" title="Free with the Teacher plan">🔒 ' + label + '</span>'; };
     var dl = function (href, label, file) { return ok ? '<a class="btn ghost sm" href="' + href + '" download="' + esc(file) + '" target="_blank" rel="noopener">' + label + '</a>' : lock(label); };
+    var mat = function (id, label) { return ok ? matBtn(id, label) : lock(label); };
     var safe = function (t) { return String(t).replace(/[\\\/:*?"<>|]+/g, ' ').replace(/\s+/g, ' ').trim(); };
     var h = '<section class="hero" style="padding-bottom:6px"><div class="eyebrow">' + (staff() ? 'IF Academy teachers' : 'Teacher plan') + '</div><h1>Teaching materials</h1><p class="lead">' +
       'IF Academy’s own courses, ready to teach: an editable PowerPoint for every lesson, the student worksheet, the answer key and a printable student booklet for the whole course. ' +
@@ -1833,13 +1848,13 @@
     h += '<section class="section"><div class="chips" style="margin-bottom:14px">' + books.map(function (m) { return '<a class="chip' + (m === cur ? ' on' : '') + '" href="#/materials/' + m.book + '">📘 ' + esc(m.title) + ' · ' + m.decks.length + '</a>'; }).join('') + '</div>';
     if (cur) {
       h += '<div class="panel wide"><h2>' + esc(cur.title) + '</h2><p class="sub">' + esc(cur.sub) + ' · ' + cur.decks.length + ' lessons of 90 minutes</p>' +
-        (cur.booklet ? '<p style="margin:10px 0 4px">' + dl(cur.booklet, '📘 Student booklet: all worksheets, answer keys at the back (PDF)', cur.title + ' – student booklet.pdf') + '</p>' : '') +
+        (cur.booklet ? '<p style="margin:10px 0 4px">' + mat(cur.booklet, '📘 Student booklet: all worksheets (PDF)') + ' ' + mat(cur.booklet + '-key', '🔑 Answer keys for the whole course (PDF)') + '</p>' : '') +
         '<div class="mrows" style="margin-top:12px">' + cur.decks.map(function (d) {
           var nm = safe(d.unit + ' ' + d.title), base = '/lessons/' + d.id + '/';
           return '<div class="mrow"><div><b>' + esc(d.unit) + ' ' + esc(d.title) + '</b><small>' + d.slides + (d.min ? ' slides · ' + d.min + ' min' : ' slides') + '' + (staff() ? ' · <a href="#/present/' + d.id + '">open in class</a>' : '') + '</small></div><div class="row" style="gap:6px;flex-wrap:wrap;justify-content:flex-end">' +
             (cur.pptx ? dl(base + 'slides.pptx?v=' + d.v, '⬇ Slides (PowerPoint)', nm + ' – slides.pptx') : '') +
-            dl(base + 'worksheet.pdf?v=' + d.v, '⬇ Worksheet', nm + ' – student worksheet.pdf') +
-            (d.wk ? dl(base + 'key.pdf?v=' + d.v, '⬇ Answer key', nm + ' – answer key.pdf') : '') + '</div></div>';
+            mat(d.id + '-worksheet', '⬇ Worksheet') +
+            (d.wk ? mat(d.id + '-key', '⬇ Answer key') : '') + '</div></div>';
         }).join('') + '</div><p class="small" style="margin-top:12px">The PowerPoints open in PowerPoint, Keynote and Google Slides; the answers appear on click, as in IF Online Classroom. Photos are from Unsplash, credited on the slides.</p></div>';
     }
     view.innerHTML = h + '</section>';
@@ -1950,14 +1965,8 @@
         (next ? '<a class="btn ' + (staff() && cont ? 'ghost ' : '') + 'sm" href="#/present/' + esc(next.id) + '/' + esc(p.c.id) + '">' + (staff() ? 'Present next: ' : 'Next: ') + esc(next.unit) + ' ' + esc(next.title) + '</a>' : '') +
         (p.book && cbFor(p.book) ? (cbFor(p.book).ready ? '<a class="btn gold sm" href="#/books/read/' + esc(cbFor(p.book).id) + '">📖 ' + (staff() ? 'Student’s book' : 'Open my coursebook') + '</a>' : '<span class="btn ghost sm off" title="The PDF is not uploaded yet">📖 Coursebook coming soon</span>') : '') +
         '<a class="btn ' + (next ? 'ghost ' : '') + 'sm" href="#/room/' + esc(p.c.id) + '">▶ ' + 'Join online lesson' + '</a>' +
-        /* Director, 19 Dec 2026: the PET Teens booklet (all worksheets + answer keys) from the class panel, for teachers and students */
-        (p.book === 'b-pet-teens' || (p.books && p.books.indexOf('b-pet-teens') >= 0) ? '<a class="btn ghost sm" href="/lessons/pet-teens-booklet.pdf?v=20261224q" target="_blank" rel="noopener" download>📘 Booklet (PDF)</a>' : '') +
-        (p.book === 'b-ifge-b2' || (p.books && p.books.indexOf('b-ifge-b2') >= 0) ? '<a class="btn ghost sm" href="/lessons/ifge-b2-booklet.pdf?v=20261224q" target="_blank" rel="noopener" download>📘 B2 booklet (PDF)</a>' : '') +
-        (p.book === 'b-ifge-b1p' || (p.books && p.books.indexOf('b-ifge-b1p') >= 0) ? '<a class="btn ghost sm" href="/lessons/ifge-b1p-booklet.pdf?v=20261224q" target="_blank" rel="noopener" download>📘 B1+ booklet (PDF)</a>' : '') +
-        (p.book === 'b-ifge-a1' || (p.books && p.books.indexOf('b-ifge-a1') >= 0) ? '<a class="btn ghost sm" href="/lessons/ifge-a1-booklet.pdf?v=20261224q" target="_blank" rel="noopener" download>📘 A1 booklet (PDF)</a>' : '') +
-        (p.book === 'b-ifge-a2' || (p.books && p.books.indexOf('b-ifge-a2') >= 0) ? '<a class="btn ghost sm" href="/lessons/ifge-a2-booklet.pdf?v=20261224q" target="_blank" rel="noopener" download>📘 A2 booklet (PDF)</a>' : '') +
-        (p.book === 'b-ifge-b1' || (p.books && p.books.indexOf('b-ifge-b1') >= 0) ? '<a class="btn ghost sm" href="/lessons/ifge-b1-booklet.pdf?v=20261224q" target="_blank" rel="noopener" download>📘 B1 booklet (PDF)</a>' : '') +
-        (p.book === 'b-ifge-c1' || (p.books && p.books.indexOf('b-ifge-c1') >= 0) ? '<a class="btn ghost sm" href="/lessons/ifge-c1-booklet.pdf?v=20261224q" target="_blank" rel="noopener" download>📘 C1 booklet (PDF)</a>' : '') +
+        /* the course booklet from the class panel: students get the worksheets, teachers also get the separate answer keys (director, 25 Dec 2026) */
+        MATERIALS.filter(function (m) { return p.book === m.book || (p.books && p.books.indexOf(m.book) >= 0); }).map(function (m) { return matBtn(m.booklet, '📘 ' + m.title.replace(/^IF (General English )?/, '') + ' booklet (PDF)') + (staff() ? matBtn(m.booklet + '-key', '🔑 Answer keys (PDF)') : ''); }).join('') +
         (staff() ? '<button class="btn ghost sm" data-copy="' + esc(location.origin + '/me/#/room/' + p.c.id) + '">🔗 Student link</button>' + bookPick(p.c, p.main) : '') + '</div>' +
         (p.list.length ? '<div class="decks">' + p.list.map(function (d) { var t = p.taught[d.id]; return '<a class="deck' + (t ? ' done' : '') + '" href="#/present/' + d.id + '/' + esc(p.c.id) + '"><b>' + (t ? '✓' : esc(d.unit)) + '</b><span>' + (t ? esc(d.unit) + ' · ' : '') + esc(d.title) + '</span><small>' + (t === 'earlier' ? 'Done earlier' : t ? 'Done ' + esc(t.slice(8) + '.' + t.slice(5, 7)) : d.slides + (d.min ? ' slides · ' + d.min + ' min' : ' slides') + '') + '</small></a>'; }).join('') + '</div>' : '<div class="empty">Open any lesson from the library while teaching this class and its book is pinned here.</div>') +
         '</div></details>';
@@ -1993,7 +2002,7 @@
       out.innerHTML = '<div class="libhead">' + cover(book) + '<div><div class="eyebrow">' + esc(GROUPS[groupOf(book)][0]) + '</div><h2>' + esc(bname(book)) + '</h2><p class="small">' + byBook[book].length + ' lessons · slides open here and are not downloadable</p>' +
         (staff() && COURSEBOOKS[book] ? '<div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap"><a class="btn sm" target="_blank" rel="noopener" href="/a/coursebook/?c=' + book.slice(2) + '">📘 Online coursebook ↗</a><button class="btn ghost sm" id="cbpdf" data-c="' + book.slice(2) + '">⬇ Printable PDF</button><a class="btn ghost sm" target="_blank" rel="noopener" href="/a/block-quest/?course=' + book.slice(2) + '">⛏️ Block Quest</a><a class="btn ghost sm" target="_blank" rel="noopener" href="/live/host/?bank=v-' + book.slice(2) + '">🎮 IF Live</a></div>' : '') + '</div></div>' +
         (REPLACED_BY[book] && byBook[REPLACED_BY[book]] ? '<div class="empty" style="margin:12px 0;text-align:left">These slides and this coursebook are being replaced by <b>' + esc(bname(REPLACED_BY[book])) + '</b> (' + byBook[REPLACED_BY[book]].length + ' lessons ready so far). The course in the IF App stays. <a href="#/classroom/' + REPLACED_BY[book] + '">Open the new lessons →</a></div>' : '') +
-        (byBook[book].some(function (d) { return d.ws; }) ? '<div class="empty" style="margin:12px 0;text-align:left">' + (book === 'b-pet-teens' ? '<a class="btn sm" style="margin-bottom:8px" href="/lessons/pet-teens-booklet.pdf?v=20261224q" target="_blank" rel="noopener" download>📘 Student booklet: all 36 worksheets, answer keys at the back (PDF)</a><br>' : '') + (book === 'b-ifge-b2' ? '<a class="btn sm" style="margin-bottom:8px" href="/lessons/ifge-b2-booklet.pdf?v=20261224q" target="_blank" rel="noopener" download>📘 Student booklet: all 36 worksheets, answer keys at the back (PDF)</a><br>' : '') + (book === 'b-ifge-b1p' ? '<a class="btn sm" style="margin-bottom:8px" href="/lessons/ifge-b1p-booklet.pdf?v=20261224q" target="_blank" rel="noopener" download>📘 Student booklet: all 36 worksheets, answer keys at the back (PDF)</a><br>' : '') + (book === 'b-ifge-a1' ? '<a class="btn sm" style="margin-bottom:8px" href="/lessons/ifge-a1-booklet.pdf?v=20261224q" target="_blank" rel="noopener" download>📘 Student booklet: all 30 worksheets, answer keys at the back (PDF)</a><br>' : '') + (book === 'b-ifge-a2' ? '<a class="btn sm" style="margin-bottom:8px" href="/lessons/ifge-a2-booklet.pdf?v=20261224q" target="_blank" rel="noopener" download>📘 Student booklet: all 30 worksheets, answer keys at the back (PDF)</a><br>' : '') + (book === 'b-ifge-b1' ? '<a class="btn sm" style="margin-bottom:8px" href="/lessons/ifge-b1-booklet.pdf?v=20261224q" target="_blank" rel="noopener" download>📘 Student booklet: all 30 worksheets, answer keys at the back (PDF)</a><br>' : '') + (book === 'b-ifge-c1' ? '<a class="btn sm" style="margin-bottom:8px" href="/lessons/ifge-c1-booklet.pdf?v=20261224q" target="_blank" rel="noopener" download>📘 Student booklet: all 30 worksheets, answer keys at the back (PDF)</a><br>' : '') + '<b>Worksheets (PDF, to print):</b> ' + byBook[book].filter(function (d) { return d.ws; }).map(function (d) { return '<a href="/lessons/' + d.id + '/worksheet.pdf?v=' + d.v + '" target="_blank" rel="noopener">' + esc(d.unit + ' ' + d.title) + '</a>' + (d.wk ? ' (<a href="/lessons/' + d.id + '/key.pdf?v=' + d.v + '" target="_blank" rel="noopener">answer key</a>)' : ''); }).join(' · ') + '</div>' : '') +
+        (byBook[book].some(function (d) { return d.ws; }) ? '<div class="empty" style="margin:12px 0;text-align:left">' + MATERIALS.filter(function (m) { return m.book === book; }).map(function (m) { return '<div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:8px">' + matBtn(m.booklet, '📘 Student booklet: all ' + byBook[book].filter(function (d) { return d.ws; }).length + ' worksheets (PDF)') + (staff() ? matBtn(m.booklet + '-key', '🔑 Answer keys, for teachers (PDF)') : '') + '</div>'; }).join('') + '<b>Worksheets (PDF, to print):</b> ' + byBook[book].filter(function (d) { return d.ws; }).map(function (d) { return '<a href="#" data-mat="' + d.id + '-worksheet">' + esc(d.unit + ' ' + d.title) + '</a>' + (d.wk && staff() ? ' (<a href="#" data-mat="' + d.id + '-key">answer key</a>)' : ''); }).join(' · ') + '</div>' : '') +
         '<div class="decks">' + byBook[book].map(function (d) { return deckHTML(d); }).join('') + '</div>';
       wirePdf(); tilt();
     };
