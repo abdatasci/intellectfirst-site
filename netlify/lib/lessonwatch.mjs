@@ -3,7 +3,7 @@
 import { getStore } from '@netlify/blobs';
 import { doc, getProfile, loadChanges, tgSend, tgToken } from './bot-core.mjs';
 import { lessonsOn, loadLog, today as todayStr } from './lessons.mjs';
-import { lessonButtons } from './teachbot.mjs';
+import { lessonButtons, lessonData } from './teachbot.mjs';
 import { loadHomework } from './homework.mjs';
 
 /** Teachers: a nudge to clock in about 20 minutes before the lesson and a second one 5 minutes before (if still not clocked in); the director and managers: an alert when a lesson started
@@ -56,7 +56,7 @@ export async function lessonWatch(classes, links) {
   for (const l of late) {
     const e = entry(l); if (e.checkIn || e.cancelled || e.alerted) continue;
     const t = (teachers.find(x => x.id === l.teacherId) || {}).name || 'The teacher';
-    for (const s of staff.filter(x => x.role === 'admin' || x.manager)) { try { await tgSend(s.chatId, `⚠️ ${t} has not checked in for ${l.label} (started ${l.start}${l.room ? ', ' + l.room : ''}).\nIf the lesson is running, you can clock in for them here. Today's lessons: intellectfirst.com/me/#/admin/lessons`, { reply_markup: { inline_keyboard: [[{ text: '✅ Clock in for ' + t.split(' ')[0], callback_data: 'ci:' + l.key }]] } }); n++; } catch (x) {} }
+    for (const s of staff.filter(x => x.role === 'admin' || x.manager)) { try { await tgSend(s.chatId, `⚠️ ${t} has not checked in for ${l.label} (started ${l.start}${l.room ? ', ' + l.room : ''}).\nIf the lesson is running, you can clock in for them here. Today's lessons: intellectfirst.com/me/#/admin/lessons`, { reply_markup: { inline_keyboard: [[{ text: '✅ Clock in for ' + t.split(' ')[0], callback_data: lessonData('ci', l.key) }]] } }); n++; } catch (x) {} }
     for (const s of staff.filter(x => x.teacherId && x.teacherId === l.teacherId)) { try { await tgSend(s.chatId, `⚠️ You have not clocked in for ${l.label} (started ${l.start}). Press the button now:`, { reply_markup: { inline_keyboard: lessonButtons(l, e) } }); } catch (x) {} }
     for (const s of extra(l).filter(x => !(x.role === 'admin' || x.manager))) { try { await tgSend(s.chatId, `⚠️ ${first(l.teacherId)} has not clocked in for ${l.label} (started ${l.start}). If the lesson is running, clock in for them:`, { reply_markup: { inline_keyboard: lessonButtons(l, e) } }); } catch (x) {} }
     e.alerted = true; dirty = true;
