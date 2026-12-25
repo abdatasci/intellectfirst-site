@@ -19,7 +19,7 @@ const nn = v => (v == null || Number.isNaN(+v) ? null : +v);
 /** Table rows for the mirror, from the investor figures and the raw daily records. Pure: no reading, no writing. */
 export function buildRows(inv, { log = {}, att = {}, placements = [], skipClass = () => false } = {}) {
   const monthly = (inv.months || []).map(m => ({ month: d1(m.month), students: nn(m.students), joined: nn(m.joined), left_school: nn(m.left),
-    retention_pct: nn(m.retention), income: nn(m.income), expected: nn(m.expected), unpaid: nn(m.unpaid), expenses: nn(m.expenses),
+    retention_pct: nn(m.retention), income: nn(m.income), expected: nn(m.expected), unpaid: nn(m.unpaid), due_later: nn(m.dueLater), expenses: nn(m.expenses),
     one_off_expenses: nn(m.oneOff), net: nn(m.net), net_underlying: nn(m.netUnderlying), margin_pct: nn(m.margin),
     income_per_student: nn(m.perStudent), is_partial: !!m.partial }));
   const expenses = [];
@@ -102,7 +102,14 @@ export async function syncMirror(fetchImpl = fetch) {
   try {
     const { rows } = await biRows(), stamp = out.at;
     for (const [table, conflict, k] of TABLES) {
-      const list = rows[k].map(r => ({ ...r, synced_at: stamp }));
+      // The live dashboard includes due_later, but the deployed Supabase mirror's
+      // monthly schema does not yet have that column. Keep the existing mirror
+      // contract until an explicit additive database migration is applied.
+      const list = rows[k].map(r => {
+        const row = { ...r, synced_at: stamp };
+        if (table === 'bi_monthly_finance') delete row.due_later;
+        return row;
+      });
       for (let i = 0; i < list.length; i += 500) {
         const r = await send(table, '?on_conflict=' + conflict, list.slice(i, i + 500), 'resolution=merge-duplicates,return=minimal');
         if (!r.ok) throw new Error(table + ' ' + r.status);

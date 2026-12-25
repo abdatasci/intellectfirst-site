@@ -47,7 +47,11 @@ export async function investorData({ director = false } = {}) {
     set.forEach(id => seen.add(id));
     byMonth.push({ month: m, students: set.size, joined: m === FIRST ? null : joined, left: m === FIRST ? null : left,
       retention: kept == null || !prevSet.size ? null : Math.round(kept / prevSet.size * 100),
-      income: r0(income), expected: r0(expected), unpaid: r0(Math.max(0, expected - income)), expenses: r0(expenses), oneOff: r0(oneOff),
+      // outstanding (director, 24 Dec 2026): only packages that have started and aren't paid — a row counts once its due date has
+      // come (or, with no due date, once the month is over); students who left are not owed; not-yet-due rows are shown apart
+      income: r0(income), expected: r0(expected),
+      unpaid: r0(rows.reduce((a, [id, r]) => a + ((St[id] || {}).st === 'left' || (r.dd ? r.dd > t : m >= cur) ? 0 : Math.max(0, net(r) - (+r.paid || 0))), 0)),
+      dueLater: r0(rows.reduce((a, [id, r]) => a + ((St[id] || {}).st !== 'left' && (r.dd ? r.dd > t : m >= cur) ? Math.max(0, net(r) - (+r.paid || 0)) : 0), 0)), expenses: r0(expenses), oneOff: r0(oneOff),
       net: r0(income - expenses), netUnderlying: r0(income - (expenses - oneOff)),
       margin: income > 0 ? Math.round((income - expenses) / income * 100) : null, perStudent: set.size ? r0(income / set.size) : 0,
       cats: Object.fromEntries(Object.entries(cats).map(([k, v]) => [k, r0(v)])), partial: m === cur });
