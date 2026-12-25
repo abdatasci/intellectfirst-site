@@ -6,7 +6,8 @@
 //   activity = the average of
 //     attendance: (in-class and online lessons alike, both are on the register) lessons attended (P, or late) out of lessons held (P + L + UA); excused absences (EA, on-time
 //                 cancellations) and frozen lessons (FZ) do not count against the student;
-//     homework:   the teacher's homework checks for the student's classes in that month: done 1, part ½, not 0
+//     homework:   the teacher's homework checks for the student's classes in that month: done 1, part ½, not 0;
+//                 homework the student handed in counts as done unless the teacher changes the mark
 //                 (homework the teacher has not checked is not counted);
 //     app use:    days in the month with real study in the IF App or the IELTS Centre (5+ minutes in the app, or a
 //                 marked IELTS test or essay), out of APP_DAYS (12 days = 3 a week counts as 100%) (director, 3 Dec 2026:

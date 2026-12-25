@@ -173,6 +173,8 @@ async function classesForTeacher(profile) {
   const t = teachers.find(x => x.id === profile.teacherId);
   return classes.filter(c => t && (c.teacherId === t.id) && !c.left);
 }
+/** Whose handed-in homework this member of staff may open: an SMM account sees every class elsewhere, but not students' work. */
+const homeworkClasses = async p => (await classesForTeacher(p)).filter(c => p.role === 'admin' || !p.smm || (p.teacherId && c.teacherId === p.teacherId));
 /** Classes where this teacher covers at least one lesson (Telegram bot cover requests, or set by the admin). */
 async function coverClasses(teacherId, CH) {
   if (!teacherId) return [];
@@ -1293,7 +1295,9 @@ export default async (req) => {
   const hwc = path.match(/^teach\/homework\/([A-Za-z0-9-]+)$/);
   if (hwc && method === 'GET') {
     if (!isStaff(profile.role)) return fail(403, 'staff');
-    return json({ homework: forClasses(await loadHomework(), [hwc[1]], { past: 30 }) });
+    const list = forClasses(await loadHomework(), [hwc[1]], { past: 30 });
+    if (!(await homeworkClasses(profile)).some(c => c.id === hwc[1])) return json({ homework: list.map(({ files, ...h }) => h) });   // handed-in work: this class's teacher and the school's managers only
+    return json({ homework: list });
   }
   if (path === 'teach/homework' && method === 'POST') {
     if (!isStaff(profile.role)) return fail(403, 'staff');
@@ -1336,6 +1340,28 @@ export default async (req) => {
     const s0 = (await doc('students')).find(x => x.id === profile.studentId), cls = (await doc('classes')).filter(c => inClass(c, s0)).map(c => c.id);
     const h = await setCheck(hwm[1], profile.studentId, 'claimed', '', x => cls.includes(x.classId) && x.kind === 'hw');
     return h ? json({ item: forStudent(h, profile.studentId) }) : fail(404, 'missing');
+  }
+  // a student hands in homework: the file is kept and the homework is marked done at once (lib/hwfiles.mjs)
+  const hwu = path.match(/^me\/homework\/([A-Za-z0-9-]+)\/file(?:\/([a-z0-9]+))?$/);
+  if (hwu && ((method === 'POST' && !hwu[2]) || (method === 'DELETE' && hwu[2]))) {
+    if (!profile?.studentId) return fail(403, 'student');
+    const HF = await import('../lib/hwfiles.mjs'), sid = profile.studentId, s0 = (await doc('students')).find(x => x.id === sid), all = await doc('classes');
+    const ids = addAccountClasses(all.filter(c => inClass(c, s0)), all, uid).map(c => c.id), can = x => ids.includes(x.classId);
+    try {
+      if (method === 'DELETE') return json({ item: forStudent(await HF.takeBack(hwu[1], sid, hwu[2], can), sid) });
+      if (+req.headers.get('content-length') > HF.MAX_BYTES) return fail(413, 'too-big');
+      let name = ''; try { name = decodeURIComponent(req.headers.get('x-file-name') || ''); } catch {}
+      return json({ item: forStudent(await HF.handIn(hwu[1], sid, name, new Uint8Array(await req.arrayBuffer()), can), sid) });
+    } catch (e) { if (e.code) return fail({ missing: 404, 'too-big': 413, checked: 409 }[e.code] || 400, e.code); throw e; }
+  }
+  // open a handed-in file: the student who sent it, the class's teacher, the director and the manager
+  const hwf = path.match(/^homework-file\/([A-Za-z0-9-]+)\/([A-Za-z0-9_-]+)\/([a-z0-9]+)$/);
+  if (hwf && method === 'GET') {
+    if (!isStaff(profile?.role) && profile?.studentId !== hwf[2]) return fail(403, 'forbidden');
+    const h = (await loadHomework()).find(x => x.id === hwf[1]);
+    if (!h || !((h.files || {})[hwf[2]] || []).some(f => f.id === hwf[3])) return fail(404, 'missing');
+    if (isStaff(profile.role) && !(await homeworkClasses(profile)).some(c => c.id === h.classId)) return fail(403, 'forbidden');
+    return (await import('../lib/hwfiles.mjs')).fileResponse(hwf[1], hwf[2], hwf[3]);
   }
   const hwd = path.match(/^teach\/homework\/([A-Za-z0-9-]+)$/);
   if (hwd && method === 'DELETE') {
