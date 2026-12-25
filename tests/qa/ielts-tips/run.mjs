@@ -16,9 +16,10 @@ const data = JSON.parse(fs.readFileSync('a/ielts/tips/tips.json', 'utf8')), T = 
 ok(T.length === 36 && new Set(T.map(t => t.id)).size === 36, '36 tips with their own IDs');
 ok(T.every(t => Object.keys(t).every(k => ['id', 'skill', 'topic', 'title', 'move', 'why', 'trap', 'seconds', 'task', 'answer', 'sources', 'inClass'].includes(k))), 'public JSON has student fields only (no teacher notes)');
 const br = await chromium.launch({ executablePath: process.env.CHROME || undefined, proxy: arg('base') && process.env.HTTPS_PROXY ? { server: process.env.HTTPS_PROXY } : undefined });
-for (const [name, w, h] of [['desktop', 1280, 850], ['mobile', 375, 740]]) {
+await Promise.all([['desktop', 1280, 850], ['mobile', 375, 740]].map(async ([name, w, h]) => {
   const c = await br.newContext({ viewport: { width: w, height: h }, isMobile: name === 'mobile', hasTouch: name === 'mobile', ignoreHTTPSErrors: !!arg('base') });
   const pg = await c.newPage(), err = []; pg.on('pageerror', e => err.push(String(e)));
+  pg.on('requestfailed', r => { if (r.url().startsWith(B) && !/ERR_ABORTED/.test(r.failure().errorText)) console.log('note ' + name + ': request failed ' + r.url().slice(B.length) + ' ' + r.failure().errorText); });
   await pg.route(u => !u.href.startsWith(B) && !/^data:/.test(u.href), r => r.abort());
   await pg.route(B + '/api/**', r => r.fulfill({ status: 401, contentType: 'application/json', body: '{"error":"auth"}' }));
   const P = B + '/a/ielts/tips/', vis = () => pg.locator('.tip:visible').count(), say = m => `${name}: ${m}`;
@@ -50,6 +51,6 @@ for (const [name, w, h] of [['desktop', 1280, 850], ['mobile', 375, 740]]) {
   await pg.goto(B + '/app/ielts/'); await pg.waitForSelector(link, { timeout: 15000 }).catch(() => {}); ok(await pg.locator(link).count() === 1, say('IF IELTS self-study home has the tips card'));
   if (SHOTS) await pg.screenshot({ path: `${SHOTS}/${name}-selfstudy.png`, fullPage: true });
   ok(!err.length, say('no page errors ' + err.slice(0, 2).join(' | '))); await c.close();
-}
+}));
 await br.close(); if (srv) srv.close();
 console.log(`${n - bad}/${n} checks passed`); process.exit(bad ? 1 : 0);
