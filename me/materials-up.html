@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Booklets and answer keys upload · IF Academy</title>
+<style>
+body{font:15px/1.5 system-ui,sans-serif;background:#0f1d3a;color:#eef2fb;margin:0;padding:32px}
+main{max-width:760px;margin:auto}h1{font:600 26px Georgia,serif;margin:0 0 6px}p{color:#c3cde0}
+label{display:inline-block;background:#3e6cd6;color:#fff;padding:12px 20px;border-radius:10px;cursor:pointer;font-weight:600}
+label input{position:absolute;opacity:0;width:1px;height:1px}label:focus-within{outline:3px solid #d9b24a}
+#log{white-space:pre-wrap;font:13px/1.5 ui-monospace,monospace;background:#0a1530;border-radius:10px;padding:14px;margin-top:18px;max-height:60vh;overflow:auto}
+</style></head><body><main>
+<h1>Booklets and answer keys upload</h1>
+<p>Director only. Pick the <b>private-materials</b> folder. The PDFs go to the academy's private store: students can open
+booklets and worksheets, and only teachers can open files ending in “key”.</p>
+<label>Choose the folder<input id="dir" type="file" webkitdirectory multiple></label>
+<div id="log" role="status">Waiting for a folder…</div>
+</main>
+<script>
+// <name>-booklet.pdf, <name>-booklet-key.pdf, and <deck>/worksheet.pdf, <deck>/key.pdf → PUT /api/school/material-admin/<id>
+(function () {
+  var log = document.getElementById('log'), CS = 4 * 1024 * 1024;
+  function say(t) { log.textContent += '\n' + t; log.scrollTop = 1e9; }
+  function idOf(f) {
+    var p = (f.webkitRelativePath || f.name).split('/'), n = p.pop().replace(/\.pdf$/i, '');
+    if (n === 'worksheet' || n === 'key') n = p.pop() + '-' + n;
+    return /^[a-z0-9]+(-[a-z0-9]+)*-(booklet-key|booklet|worksheet|key)$/.test(n) ? n : null;
+  }
+  async function put(id, q, body) {
+    for (var t = 0; ; t++) {
+      var r = null; try { r = await fetch('/api/school/material-admin/' + id + '?' + q, { method: 'PUT', body: body, credentials: 'same-origin' }); } catch (e) {}
+      if (r && r.ok) return;
+      if (t === 2 || (r && r.status < 500)) throw new Error(id + ': ' + (r ? r.status + ' ' + (await r.text()).slice(0, 80) : 'no connection'));
+      await new Promise(function (ok) { setTimeout(ok, 1500 * (t + 1)); });
+    }
+  }
+  document.getElementById('dir').addEventListener('change', async function (e) {
+    var q = [].filter.call(e.target.files, function (f) { return /\.pdf$/i.test(f.name) && idOf(f); }), i = 0, sent = 0, bad = 0;
+    log.textContent = q.length + ' PDFs found.';
+    async function worker() {
+      while (i < q.length) {
+        var f = q[i++], id = idOf(f), v = Date.now().toString(36) + 'x', n = Math.ceil(f.size / CS);
+        try {
+          for (var k = 0; k < n; k++) await put(id, 'v=' + v + '&part=' + k, f.slice(k * CS, (k + 1) * CS));
+          await put(id, 'v=' + v + '&parts=' + n + '&size=' + f.size, null);
+          sent++; if (/booklet/.test(id)) say(id + ' ✓');
+        } catch (err) { bad++; say('Not sent: ' + err.message); }
+      }
+    }
+    await Promise.all([worker(), worker(), worker()]);
+    say('Done. ' + sent + ' of ' + q.length + ' sent.' + (bad ? ' Choose the folder again to retry.' : ''));
+  });
+})();
+</script>
+</body></html>
