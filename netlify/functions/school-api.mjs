@@ -669,6 +669,11 @@ export default async (req) => {
     if (!want || !timingSafeEqual(Buffer.from(want), Buffer.from(sig))) return fail(403, 'link');
     return serveMedia(key, req);
   }
+  // signed link to a booklet, worksheet or answer key (10 minutes), made by material/<name>?link=1 below
+  if (path.startsWith('mat/') && method === 'GET') {
+    const M = await import('../lib/materials.mjs'), mat = M.checkSigned(path);
+    return mat ? M.send(mat.id) : fail(403, 'link');
+  }
   // signed PDF link (10 minutes): Telegram's own downloader fetches it without the site's sign-in cookie
   const sdl = path.match(/^dl\/([a-z0-9-]+)\/(\d+)\.([a-f0-9]{32})\.pdf$/);
   if (sdl && method === 'GET') {
@@ -927,6 +932,30 @@ export default async (req) => {
     const { record } = await import('../lib/studyact.mjs'); return json(await record(uid, b));
   }
   if (path === 'app/activity' && method === 'GET') { const { summary } = await import('../lib/studyact.mjs'); return json({ activity: await summary(uid) }); }   // your own report
+
+  // booklets, worksheets (students and teachers) and answer keys (teachers only): lib/materials.mjs says who may open what
+  if (path.startsWith('material/') || path.startsWith('material-admin/')) {
+    const M = await import('../lib/materials.mjs'), mat = M.parse(path.slice(path.indexOf('/') + 1));
+    if (!mat) return fail(404, 'none');
+    if (path.startsWith('material-admin/')) {
+      if (!(profile && profile.role === 'admin' && profile.teacherId === 't-abdoulie')) return fail(403, 'role');
+      return method === 'PUT' ? M.put(mat.id, url, req) : fail(405, 'method');
+    }
+    if (method !== 'GET') return fail(405, 'method');
+    let inC = false;
+    if (!mat.key && profile?.studentId) {
+      const s = (await doc('students')).find(x => x.id === profile.studentId);
+      inC = !!s && !/withdrawn|finished|frozen/i.test(s.status || '') && (await doc('classes')).some(c => inClass(c, s));
+    }
+    if (!M.mayOpen(mat, profile, inC)) return fail(403, mat.key ? 'teachers' : 'members');
+    if (!(await M.info(mat.id))) return fail(404, 'missing');
+    if (url.searchParams.get('check')) return json({ ok: true });
+    if (url.searchParams.get('link')) {
+      const p = M.signedPath(mat.id); if (!p) return fail(503, 'link');
+      return json({ url: url.origin + p, name: `IF Academy - ${mat.id}.pdf` });
+    }
+    return M.send(mat.id);
+  }
 
   // study PDFs (IELTS Studio vocabulary and writing language banks): students and teachers only
   if (path.startsWith('download/') && method === 'GET') {
