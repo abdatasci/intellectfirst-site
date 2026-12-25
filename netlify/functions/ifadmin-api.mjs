@@ -290,7 +290,11 @@ export default async (req) => {
       return json({ items: (await loadHomework()).filter(h => !cid || h.classId === cid).slice(-20) });
     }
     if (path === 'homework/check' && method === 'POST') {
-      const b = await req.json().catch(() => ({})), { setCheck } = await import('../lib/homework.mjs');
+      const b = await req.json().catch(() => ({})), { setCheck, clean, addHomework } = await import('../lib/homework.mjs');
+      if (!b.id && b.create) {   // homework that was set in class but never entered: add it quietly (no message to the class), then check it
+        const { doc } = await import('../lib/bot-core.mjs'), cls = (await doc('classes')).find(c => c.id === b.create.classId); if (!cls) return fail(404, 'class');
+        const item = clean(b.create, cls, 'Abdoulie Manneh'); if (!item) return fail(400, 'homework'); await addHomework(item); b.id = item.id;
+      }
       let h = null; for (const [sid, s] of Object.entries(b.checks || {})) { h = await setCheck(String(b.id || ''), sid, s, 'Director', () => true); if (!h) return fail(400, 'check ' + sid); }
       return json({ ok: true, id: h && h.id, checks: h && h.checks });
     }
