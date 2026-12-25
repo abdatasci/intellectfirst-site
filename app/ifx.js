@@ -1096,6 +1096,20 @@
     var why = S.own ? 'Your teacher has set your level to <b>' + esc(top) + ' ' + esc(nm) + '</b>. This course opens when you have finished ' + OWN_PASS + '% of your ' + esc(top) + ' course.' : 'This course is for another level. Your account shows the courses and books of your class level, so you always know what to study.';
     view().innerHTML = '<a class="back" href="#/courses">← ' + esc(t('back')) + '</a><div class="hero" style="margin-top:14px"><h1>🔒 ' + esc(c.title) + '</h1><p>' + why + '</p><p><a class="btn gold" href="#/courses">Go to my courses</a></p></div>';
   }
+  /* booklets and answer keys: any [data-mat] button; the server decides who may open what (netlify/lib/materials.mjs) */
+  document.addEventListener('click', async function (e) {
+    var b = e.target.closest && e.target.closest('[data-mat]'); if (!b) return;
+    e.preventDefault(); if (b.dataset.busy) return; b.dataset.busy = 1;
+    var u = '/api/school/material/' + b.dataset.mat, W = TGW && TGW.initData ? TGW : null;
+    try {
+      var r = await fetch(u + (W ? '?link=1' : '?check=1'), { credentials: 'same-origin', headers: hdrs() }), d = await r.json().catch(function () { return {}; });
+      if (!r.ok) toast(r.status === 401 ? 'Please sign in first.' : d.error === 'teachers' ? 'Answer keys are for teachers.' : d.error === 'members' ? 'This booklet is for IF Academy students and paid learners.' : 'The PDF could not be downloaded. Please try again.');
+      else if (!W) location.href = u;
+      else if (W.downloadFile && W.isVersionAtLeast && W.isVersionAtLeast('8.0')) W.downloadFile({ url: d.url, file_name: d.name });
+      else W.openLink(d.url);
+    } catch (x) { toast('The PDF could not be downloaded. Please try again.'); }
+    delete b.dataset.busy;
+  });
   function vCourse(id) {
     setNav('courses');
     var c = BY[id]; if (!c) return go('#/courses');
@@ -1106,13 +1120,8 @@
     var html = '<div class="course-head"><span class="ic">' + c.icon + '</span><div class="grow"><p class="h-eyebrow">' + esc(c.level) + ' · ' + esc(c.track === 'exam' ? 'Exam' : c.track === 'business' ? 'Business English' : c.track === 'lang' ? 'IF Lingo' : c.track === 'kids' ? 'Young learners' : 'General English') + '</p><h1 style="font-size:28px">' + esc(c.title) + '</h1><p style="margin:4px 0 8px;color:var(--soft)">' + esc(c.blurb) + '</p><div class="bar" style="height:12px"><i style="width:' + s.p + '%"></i></div><p style="margin:6px 0 0;font-size:13.5px;color:var(--soft)">' + s.d + ' / ' + s.n + ' lessons · ' + s.p + '%' + (c.next ? ' · then: ' + esc(c.next) : '') + '</p></div></div>';
     var sd = window.IFStd && IFStd.course(c.id);
     if (/^(teens-a2|ge-(a1|a2|b1|b2|c1|c2))$/.test(c.id)) html += '<p style="margin:4px 0 14px;display:flex;gap:8px;flex-wrap:wrap"><a class="btn ghost" href="/a/coursebook/?c=' + c.id + '">📘 Coursebook (online · print)</a><a class="btn ghost" href="/a/block-quest/?course=' + c.id + '">⛏️ Block Quest</a></p>';
-    if (c.id === 'pet-teens') html += '<p style="margin:4px 0 14px"><a class="btn ghost" href="/lessons/pet-teens-booklet.pdf?v=20261219c" target="_blank" rel="noopener" download>📘 Student booklet: all worksheets + answer keys (PDF)</a></p>';   // director, 19 Dec 2026
-    if (c.id === 'ifge-b1p') html += '<p style="margin:4px 0 14px"><a class="btn ghost" href="/lessons/ifge-b1p-booklet.pdf?v=20261220a" target="_blank" rel="noopener" download>📘 Student booklet: all worksheets + answer keys (PDF)</a></p>';
-    if (c.id === 'ifge-a1') html += '<p style="margin:4px 0 14px"><a class="btn ghost" href="/lessons/ifge-a1-booklet.pdf?v=20261220e" target="_blank" rel="noopener" download>📘 Student booklet: all worksheets + answer keys (PDF)</a></p>';
-    if (c.id === 'ifge-a2') html += '<p style="margin:4px 0 14px"><a class="btn ghost" href="/lessons/ifge-a2-booklet.pdf?v=20261220c" target="_blank" rel="noopener" download>📘 Student booklet: all worksheets + answer keys (PDF)</a></p>';
-    if (c.id === 'ifge-b1') html += '<p style="margin:4px 0 14px"><a class="btn ghost" href="/lessons/ifge-b1-booklet.pdf?v=20261220b" target="_blank" rel="noopener" download>📘 Student booklet: all worksheets + answer keys (PDF)</a></p>';
-    if (c.id === 'ifge-c1') html += '<p style="margin:4px 0 14px"><a class="btn ghost" href="/lessons/ifge-c1-booklet.pdf?v=20261219d" target="_blank" rel="noopener" download>📘 Student booklet: all worksheets + answer keys (PDF)</a></p>';
-    if (c.id === 'ifge-b2') html += '<p style="margin:4px 0 14px"><a class="btn ghost" href="/lessons/ifge-b2-booklet.pdf?v=20261220a" target="_blank" rel="noopener" download>📘 Student booklet: all worksheets + answer keys (PDF)</a></p>';
+    // director, 25 Dec 2026: the student booklet has no answers; the answer keys are a separate PDF for teachers (/api/school/material)
+    if (/^(pet-teens|ifge-(a1|a2|b1|b1p|b2|c1))$/.test(c.id)) html += '<p style="margin:4px 0 14px;display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn ghost" data-mat="' + c.id + '-booklet">📘 Student booklet: all worksheets (PDF)</button>' + (a.teacher ? '<button type="button" class="btn ghost" data-mat="' + c.id + '-booklet-key">🔑 Answer keys, for teachers (PDF)</button>' : '') + '</p>';
     if (sd) html += '<div class="std"><div class="std-l"><b>' + esc(sd.level) + '</b><span>Standard</span></div><div class="grow"><p class="std-ref">📐 Referenced to the ' + esc(sd.ref) + '</p><p>' + esc(sd.desc) + '</p><div class="std-m">' + sd.modes.map(function (m) { return '<span>' + esc(m) + '</span>'; }).join('') + '</div></div></div>';
     c.units.forEach(function (u, ui) {
       var open = unlocked(ui, c.id), waitC = !open && ui === 1 && GATE && (GATE.done[c.id] || 0) < GATE.total;

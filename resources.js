@@ -1,7 +1,7 @@
 /* Lesson resources (director, 25 Dec 2026): the worksheet, the teacher's key and the links of a lesson, always beside the lesson.
    Used by the IF App (/app/#/lesson/…), the classroom slides (/me/#/present/…) and the live online room (IFRes.room).
    Wide screens: a panel on the right that stays while you work. Phones, tablets and the live room: a button that opens the same panel.
-   Who may see what is decided by the server (netlify/lib/resources.mjs); this page only shows its answer. */
+   Who may see what is decided by the server (netlify/lib/resources.mjs, materials.mjs); this page only shows its answer. */
 (function () {
   'use strict';
   // <course>/<unit>/<lesson>: [IF App lesson, classroom slides]. Same lessons as netlify/lib/resources.json (tests/qa/resources checks it).
@@ -34,14 +34,14 @@
   }
   function byDeck(id) { for (var k in LESSONS) if (LESSONS[k][1] === id) return k; return null; }
   function hdrs(o) { o = o || {}; var w = TG(); if (w) o['X-TG-Init'] = w.initData; return o; }
-  function get(path, o) { o = o || {}; o.credentials = 'same-origin'; o.headers = hdrs(o.headers); return fetch('/api/school/resources/' + path, o); }
+  function get(path, o) { o = o || {}; o.credentials = 'same-origin'; o.headers = hdrs(o.headers); return fetch('/api/school/' + path, o); }
 
   function clear() { [box, bar, rb].forEach(function (e) { if (e) e.remove(); }); box = bar = rb = null; now = data = roomEl = null; open = false; seq++; document.body.classList.remove('ifres-on'); }
   async function show(key, room) {
     if (key === now && room === roomEl && (!room || document.contains(rb))) return;
     clear(); if (!key) return;
     now = key; roomEl = room || null; var my = seq, r = null;
-    try { r = await get(key); if (my !== seq || !r.ok) return; data = await r.json(); } catch (e) { return; }   // signed out, not a member, or no connection: the lesson works as before
+    try { r = await get('resources/' + key); if (my !== seq || !r.ok) return; data = await r.json(); } catch (e) { return; }   // signed out, not a member, or no connection: the lesson works as before
     if (my !== seq) return;
     if (!document.getElementById('ifres-css')) { var st = document.createElement('style'); st.id = 'ifres-css'; st.textContent = CSS; document.head.appendChild(st); }
     box = document.createElement('aside'); box.className = 'ifres'; box.setAttribute('aria-label', T('Lesson resources', 'Материалы урока'));
@@ -75,7 +75,7 @@
     var here = roomEl ? 'deck' : /^#\/present\//.test(location.hash) ? 'deck' : 'app', d = data;
     var file = function (f) {
       return '<div class="ifres-f' + (f.teacher ? ' t' : '') + '"><div class="ifres-t">' + (f.teacher ? I.key : I.file) + '<span><b>' + esc(T(f.title, f.teacher ? 'Гид для учителя и ответы' : 'Рабочий лист ученика')) + '</b><small>' + (f.teacher ? T('Teachers only', 'Только для учителей') + ' · ' : '') + (f.ready ? 'PDF · ' + esc(T(f.note, f.note.replace('pages', 'стр.'))) : T('Not added yet', 'Ещё не добавлен')) + '</small></span></div>' +
-        (f.ready ? '<a class="ifres-d" data-f="' + esc(f.id) + '" href="/api/school/resources/file/' + esc(f.id) + '" download>' + I.down + T('Download', 'Скачать') + '</a>' : '') +
+        (f.ready ? '<a class="ifres-d" data-f="' + esc(f.id) + '" href="/api/school/material/' + esc(f.id) + '" download>' + I.down + T('Download', 'Скачать') + '</a>' : '') +
         (d.canAdd ? '<label class="ifres-add"><input type="file" accept="application/pdf" data-add="' + esc(f.id) + '">' + (f.ready ? T('Replace the PDF', 'Заменить PDF') : T('Add the PDF', 'Добавить PDF')) + '</label>' : '') + '</div>';
     };
     var link = function (k, icon, word, href) { return k === here ? '<span class="ifres-l" aria-current="page">' + icon + word + '<small>' + T('open now', 'открыто') + '</small></span>' : '<a class="ifres-l" href="' + esc(href) + '"' + (roomEl ? ' target="_blank" rel="noopener"' : '') + '>' + icon + word + '</a>'; };
@@ -91,15 +91,25 @@
     if (!a) return; e.preventDefault(); if (a.getAttribute('aria-busy') === 'true') return;
     a.setAttribute('aria-busy', 'true'); say('');
     try {   // a failed download says so instead of opening a page of code
-      if (w) { var r = await get('file/' + a.dataset.f + '?link=1'); if (!r.ok) throw 0; var d = await r.json(); if (w.downloadFile && w.isVersionAtLeast && w.isVersionAtLeast('8.0')) w.downloadFile({ url: d.url, file_name: d.name }); else w.openLink(d.url); }
-      else { var x = await get('file/' + a.dataset.f); if (!x.ok) throw 0; var n = /filename="([^"]+)"/.exec(x.headers.get('content-disposition') || ''), u = URL.createObjectURL(await x.blob()), t = document.createElement('a'); t.href = u; t.download = n ? n[1] : 'worksheet.pdf'; document.body.appendChild(t); t.click(); t.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 60000); }
+      var id = a.dataset.f, r = await get('material/' + id + (w ? '?link=1' : '?check=1')); if (!r.ok) throw 0; var d = await r.json();
+      if (!w) { var t = document.createElement('a'); t.href = '/api/school/material/' + id; t.download = ''; document.body.appendChild(t); t.click(); t.remove(); }
+      else if (w.downloadFile && w.isVersionAtLeast && w.isVersionAtLeast('8.0')) w.downloadFile({ url: d.url, file_name: d.name }); else w.openLink(d.url);
     } catch (err) { say(T('The PDF did not download. Check your connection and try again.', 'PDF не скачался. Проверьте интернет и попробуйте ещё раз.')); }
     a.removeAttribute('aria-busy');
   }, true);
   document.addEventListener('change', async function (e) {
     var i = e.target; if (!i.dataset || !i.dataset.add || !i.files[0]) return; var f = i.files[0], key = now, m = '';
     say(T('Adding…', 'Добавляю…'));
-    try { var r = await get('file/' + i.dataset.add, { method: 'PUT', headers: { 'Content-Type': 'application/pdf' }, body: f }); m = r.ok ? '' : r.status === 413 ? T('This PDF is over 4 MB. Please add a smaller one.', 'PDF больше 4 МБ. Добавьте файл поменьше.') : r.status === 400 ? T('This is not a PDF file.', 'Это не PDF-файл.') : T('The PDF was not added. Please try again.', 'PDF не добавлен. Попробуйте ещё раз.'); if (r.ok) { var g = await get(key); if (g.ok && key === now) data = await g.json(); } }
+    try {   // in pieces of 4 MB; the old file stays in use until the last call (lib/materials.mjs)
+      var P = 4 * 1024 * 1024, n = Math.ceil(f.size / P), u = 'material-admin/' + i.dataset.add + '?v=' + Date.now().toString(36) + 'r', r = null, k;
+      if (f.size > 19e6) m = T('This PDF is over 19 MB. Please add a smaller one.', 'PDF больше 19 МБ. Добавьте файл поменьше.');
+      else {
+        for (k = 0; k < n && (!r || r.ok); k++) r = await get(u + '&part=' + k, { method: 'PUT', body: f.slice(k * P, (k + 1) * P) });
+        if (r && r.ok) r = await get(u + '&parts=' + n + '&size=' + f.size, { method: 'PUT' });
+        if (r && r.ok) { var g = await get('resources/' + key); if (g.ok && key === now) data = await g.json(); }
+        else { var why = r ? (await r.json().catch(function () { return {}; })).error : ''; m = why === 'pdf' ? T('This is not a PDF file.', 'Это не PDF-файл.') : T('The PDF was not added. Please try again.', 'PDF не добавлен. Попробуйте ещё раз.'); }
+      }
+    }
     catch (err) { m = T('The PDF was not added. Please try again.', 'PDF не добавлен. Попробуйте ещё раз.'); }
     if (key === now && box) draw(m);
   });

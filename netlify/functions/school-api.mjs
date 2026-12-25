@@ -28,7 +28,7 @@ import { migrate as runMigrations } from '../lib/migrate.mjs';
 import { adoptBot, sendLogin, unlinkedMatch, chatOf } from '../lib/logins.mjs';
 import { openTasks, dismissTask } from '../lib/tasks.mjs';
 import { libraryRoute } from '../lib/library.mjs';
-import { resourcesRoute, resourceLink } from '../lib/resources.mjs';
+import { resourcesRoute } from '../lib/resources.mjs';
 import { teaching as teachingHours, adminHours, shift as workShift, addManual as addWork, removeEntry as removeWork, teamAdmin } from '../lib/hours.mjs';
 import { lessonsOn, loadLog, withEntry, checkIn, saveRegister, setCancelled, correct, since as checkSince, monthLessons, punctuality, classAttendance, today as todayStr, GRACE_MIN, EARLY_MIN } from '../lib/lessons.mjs';
 
@@ -670,6 +670,11 @@ export default async (req) => {
     if (!want || !timingSafeEqual(Buffer.from(want), Buffer.from(sig))) return fail(403, 'link');
     return serveMedia(key, req);
   }
+  // signed link to a booklet, worksheet or answer key (10 minutes), made by material/<name>?link=1 below
+  if (path.startsWith('mat/') && method === 'GET') {
+    const M = await import('../lib/materials.mjs'), mat = M.checkSigned(path);
+    return mat ? M.send(mat.id) : fail(403, 'link');
+  }
   // signed PDF link (10 minutes): Telegram's own downloader fetches it without the site's sign-in cookie
   const sdl = path.match(/^dl\/([a-z0-9-]+)\/(\d+)\.([a-f0-9]{32})\.pdf$/);
   if (sdl && method === 'GET') {
@@ -679,9 +684,6 @@ export default async (req) => {
     if (!want || !timingSafeEqual(Buffer.from(want), Buffer.from(sig))) return fail(403, 'link');
     return pdfResponse(id);
   }
-
-  // the same kind of link for a lesson's worksheet (lib/resources.mjs)
-  { const r = await resourceLink(path, method); if (r) return r; }
 
   // Re-sealing edited slide images (director, 3 Dec 2026): while a staff member has opened a short window (admin/seal-open),
   // POST a webp here and get it back encrypted with the slide key, ready to publish as /lessons/<deck>/<n>.bin.
@@ -931,6 +933,32 @@ export default async (req) => {
     const { record } = await import('../lib/studyact.mjs'); return json(await record(uid, b));
   }
   if (path === 'app/activity' && method === 'GET') { const { summary } = await import('../lib/studyact.mjs'); return json({ activity: await summary(uid) }); }   // your own report
+
+  const inOpenClass = async () => {   // the learner is in an open class now
+    if (!profile?.studentId) return false;
+    const s = (await doc('students')).find(x => x.id === profile.studentId);
+    return !!s && !/withdrawn|finished|frozen/i.test(s.status || '') && (await doc('classes')).some(c => inClass(c, s));
+  };
+  // the Resources panel beside a lesson: its worksheet, teacher key and links (lib/resources.mjs)
+  if (path.startsWith('resources/')) return resourcesRoute({ path: path.slice(10), method, profile, inOpenClass });
+  // booklets, worksheets (students and teachers) and answer keys (teachers only): lib/materials.mjs says who may open what
+  if (path.startsWith('material/') || path.startsWith('material-admin/')) {
+    const M = await import('../lib/materials.mjs'), mat = M.parse(path.slice(path.indexOf('/') + 1));
+    if (!mat) return fail(404, 'none');
+    if (path.startsWith('material-admin/')) {
+      if (!(profile && profile.role === 'admin' && profile.teacherId === 't-abdoulie')) return fail(403, 'role');
+      return method === 'PUT' ? M.put(mat.id, url, req) : fail(405, 'method');
+    }
+    if (method !== 'GET') return fail(405, 'method');
+    if (!M.mayOpen(mat, profile, !mat.key && await inOpenClass())) return fail(403, mat.key ? 'teachers' : 'members');
+    if (!(await M.info(mat.id))) return fail(404, 'missing');
+    if (url.searchParams.get('check')) return json({ ok: true });
+    if (url.searchParams.get('link')) {
+      const p = M.signedPath(mat.id); if (!p) return fail(503, 'link');
+      return json({ url: url.origin + p, name: `IF Academy - ${mat.id}.pdf` });
+    }
+    return M.send(mat.id);
+  }
 
   // study PDFs (IELTS Studio vocabulary and writing language banks): students and teachers only
   if (path.startsWith('download/') && method === 'GET') {
@@ -1513,8 +1541,6 @@ export default async (req) => {
     if (b.on) c.online = true; else delete c.online; await save('classes', all);
     return json({ ok: true, online: !!c.online });
   }
-  // Lesson resources (director, 25 Dec 2026): worksheet, teacher key and links next to a lesson (lib/resources.mjs)
-  if (path.startsWith('resources/')) return resourcesRoute({ path: path.slice(10), method, req, profile });
   // IF Library (director, 10 Dec 2026): PDF coursebooks paired with their slides; teachers assign them to groups and students (lib/library.mjs)
   if (path === 'library' || path.startsWith('library/')) {
     const myClasses = async () => {

@@ -1,5 +1,5 @@
 {
-  "about": "Lesson resources: one entry per lesson, keyed <course>/<unit>/<lesson>. app = IF App lessons, deck = classroom slides, speaking = 30-minute speaking session (online/speaking-decks.json). Files are private: they live in the Blobs store 'resources', never in this public repository. for: 'student' (students and teachers) or 'teacher' (staff only). The browser keeps a short map in resources.js; tests/qa/resources checks that the two agree.",
+  "about": "Lesson resources: one entry per lesson, keyed <course>/<unit>/<lesson>. app = IF App lessons, deck = classroom slides, speaking = 30-minute speaking session (online/speaking-decks.json). files: names in the private store 'materials' (netlify/lib/materials.mjs), never in this public repository; a name ending in -key opens for teachers only. The browser keeps a short map in resources.js; tests/qa/resources checks that the two agree.",
   "lessons": {
     "ge-b1/u1/a": {
       "title": "Jobs and working life",
@@ -8,8 +8,8 @@
       "deck": "ge-b1-1a",
       "speaking": "ge-b1/u1",
       "files": [
-        { "id": "ge-b1-u1-a-worksheet", "for": "student", "title": "Student worksheet", "note": "5 pages, A4", "name": "IF-GE-B1-Unit-1A-worksheet.pdf" },
-        { "id": "ge-b1-u1-a-teacher", "for": "teacher", "title": "Teacher’s guide and answer key", "note": "2 pages, A4", "name": "IF-GE-B1-Unit-1A-teacher-guide.pdf" }
+        { "id": "ge-b1-1a-worksheet", "title": "Student worksheet", "note": "5 pages, A4" },
+        { "id": "ge-b1-1a-key", "title": "Teacher’s guide and answer key", "note": "2 pages, A4" }
       ]
     }
   }
