@@ -67,9 +67,9 @@ function nextText(ctx, lang) {
   if (!ctx.lessons.length) return L[lang].none;
   return ctx.lessons.slice(0, 5).map(x => { const d = local(x.at); return `📅 ${DAY[lang][d.getUTCDay()]} ${x.date.slice(8)}.${x.date.slice(5, 7)} ${x.start}${x.end ? '–' + x.end : ''} — ${x.label}${x.room ? ' · ' + x.room : ''}`; }).join('\n');
 }
-const HWS = { en: { done: '✅ checked: done', part: '🟡 checked: partly done', not: '❌ checked: not done', claimed: '⏳ waiting for the teacher to check' }, ru: { done: '✅ проверено: выполнено', part: '🟡 проверено: частично', not: '❌ проверено: не выполнено', claimed: '⏳ ждёт проверки учителя' } };
+const HWS = { en: { done: '✅ checked: done', part: '🟡 checked: partly done', not: '❌ checked: not done', claimed: '⏳ waiting for the teacher to check', auto: '✅ done: handed in' }, ru: { done: '✅ проверено: выполнено', part: '🟡 проверено: частично', not: '❌ проверено: не выполнено', claimed: '⏳ ждёт проверки учителя', auto: '✅ выполнено: сдано' } };
 function hwListText(items, lang, sid, checked) {
-  const st = h => { const c = sid && h.checks && h.checks[sid]; return c ? ' — ' + ((HWS[lang] || HWS.en)[c.s] || '') : ''; };
+  const st = h => { const c = sid && h.checks && h.checks[sid]; return c ? ' — ' + ((HWS[lang] || HWS.en)[c.auto ? 'auto' : c.s] || '') : ''; };
   const all = items.concat((checked || []).filter(h => !items.includes(h)));
   if (!all.length) return L[lang].hwNone;
   return all.slice(0, 10).map(h => `${h.kind === 'test' ? '🧪' : '📝'} ${h.due.slice(8)}.${h.due.slice(5, 7)}${h.time ? ' ' + h.time : ''} · ${h.classLabel}: ${h.text}${st(h)}`).join('\n');
@@ -219,6 +219,11 @@ export default async (req) => {
       catch (e) { console.error('online button', e.message); }
       return new Response('ok');
     }
+    if (/^hs:/.test(String(q.data || ''))) {   // a student hands in homework (lib/hwfiles.mjs)
+      try { const uid = await S().get(`bot/chat/${q.message?.chat?.id || q.from?.id}`), lk = uid && (await getLinks())[uid]; const { handInCallback } = await import('../lib/hwfiles.mjs'); await handInCallback(q, uid ? await contextFor(uid) : null, (lk && lk.lang) || langOf(q.from?.language_code)); }
+      catch (e) { console.error('hand in button', e.message); await tg('answerCallbackQuery', { callback_query_id: q.id, text: 'Something went wrong. Try again.' }).catch(() => {}); }
+      return new Response('ok');
+    }
     if (/^lc:/.test(String(q.data || ''))) {   // a student cancels a lesson (lib/cancel.mjs)
       try { const uid = await S().get(`bot/chat/${q.message?.chat?.id || q.from?.id}`), lk = uid && (await getLinks())[uid]; const { botCallback } = await import('../lib/cancel.mjs'); await botCallback(q, uid, (lk && lk.lang) || langOf(q.from?.language_code)); }
       catch (e) { console.error('cancel button', e.message); await tg('answerCallbackQuery', { callback_query_id: q.id, text: 'Something went wrong. Try again.' }).catch(() => {}); }
@@ -334,6 +339,7 @@ export default async (req) => {
     if (isStaff(me) && /^📝 Send homework|^\/sendhw\b|^\/sethw\b/i.test(text)) { await startHomework(chatId, me); return new Response('ok'); }
     // Apps opened from the reply keyboard get no sign-in data from Telegram, so these buttons answer with buttons
     // under the message (which do), and the bot's Menu button (next to the text box) opens My account directly.
+    if (!isStaff(me) && await (await import('../lib/hwfiles.mjs')).handInMessage(chatId, m, () => contextFor(uid), lang)) return new Response('ok');   // homework photos and files, before receipts
     if (/^📚|^👤/.test(text)) {
       const en = lang === 'en', acc = /^👤/.test(text);
       await tgSend(chatId, acc ? (en ? '👤 Your IF Academy account — results, attendance, progress and payments. You are signed in automatically.' : '👤 Ваш аккаунт IF Academy — результаты, посещаемость, прогресс и оплаты. Вход выполняется автоматически.')
@@ -402,6 +408,7 @@ export default async (req) => {
       const items = ctx.classes.length ? forClasses(await loadHomework(), ctx.classes.map(c => c.id), { past: 0 }).filter(isUpcoming) : [];
       const sid0 = ctx.student && ctx.student.id, checked = sid0 ? forClasses(await loadHomework(), ctx.classes.map(c => c.id), { past: 7 }).filter(h => !isUpcoming(h) && h.checks && h.checks[sid0]) : [];
       await tgSend(chatId, ctx.classes.length ? hwListText(items, lang, sid0, checked) : L[lang].unlinkedRecord, { reply_markup: isStaff(ctx.profile) ? kbFor(ctx.profile) : KB });
+      if (!isStaff(ctx.profile)) await (await import('../lib/hwfiles.mjs')).offerHandIn(chatId, ctx, lang).catch(e => console.error('hand in offer', e.message));
       const online = items.filter(h => h.url).slice(0, 6);   // online tests: open straight from here, signed in
       if (online.length) await tgSend(chatId, { en: '🖥 Online tests', ru: '🖥 Онлайн-тесты', kk: '🖥 Онлайн-тесттер' }[lang] || '🖥 Online tests', { reply_markup: { inline_keyboard: online.map(h => [{ text: '🖥 ' + String(h.text).slice(0, 40), web_app: { url: testLink(h, ctx.student, true) } }]) } });
       return new Response('ok');

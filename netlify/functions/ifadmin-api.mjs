@@ -284,6 +284,16 @@ export default async (req) => {
     }
     // lesson clock-in log: read a month, or correct one lesson's clock-in time (the director's corrections)
     // resend a class's latest online test to the students who connected to the bot after it was sent: {classId, id?}
+    // a class's homework items (GET ?classId=) and the director's homework checks for students: {id, checks: {sid: done|part|not|''}}
+    if (path === 'homework' && method === 'GET') {
+      const { loadHomework } = await import('../lib/homework.mjs'), cid = url.searchParams.get('classId') || '';
+      return json({ items: (await loadHomework()).filter(h => !cid || h.classId === cid).slice(-20) });
+    }
+    if (path === 'homework/check' && method === 'POST') {
+      const b = await req.json().catch(() => ({})), { setCheck } = await import('../lib/homework.mjs');
+      let h = null; for (const [sid, s] of Object.entries(b.checks || {})) { h = await setCheck(String(b.id || ''), sid, s, 'Director', () => true); if (!h) return fail(400, 'check ' + sid); }
+      return json({ ok: true, id: h && h.id, checks: h && h.checks });
+    }
     if (path === 'homework/resend' && method === 'POST') {
       const b = await req.json().catch(() => ({}));
       const { loadHomework } = await import('../lib/homework.mjs'), { tellClass } = await import('../lib/hwsend.mjs'), { doc } = await import('../lib/bot-core.mjs');
