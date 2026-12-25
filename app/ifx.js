@@ -262,15 +262,16 @@
      app/ielts); progress, XP and the account are shared because they are stored under the same keys as before. */
   var APP = window.IFX_APP || '';
   var APPS = {
-    ge: { name: 'IF General English', icon: '🌍', path: '/app/general/', track: 'general', d: 'Two tracks for every level: AI-Generated General English and English Files', nav: [['home', '🏠'], ['courses', '📘'], ['vocab', '🔤'], ['grammar', '🧠'], ['tests', '📝']] },
+    ge: { name: 'IF English', icon: '🌍', path: '/app/general/', track: 'general', d: 'General English, live lessons and workplace English', nav: [['home', '🏠'], ['courses', '📘'], ['vocab', '🔤'], ['grammar', '🧠'], ['tests', '📝']] },
     be: { name: 'IF Business English', icon: '💼', path: '/app/business/', track: 'business', d: 'Meetings, presentations, emails, interviews and negotiations', nav: [['home', '🏠'], ['courses', '📘']] },
-    ielts: { name: 'IF IELTS', icon: '🎓', path: '/app/ielts/', track: 'exam', d: 'Listening, Reading, Writing and Speaking: lessons, then practice', nav: [['home', '🏠'], ['courses', '📘']] },
+    ielts: { name: 'IF Exams', icon: '🎓', path: '/app/ielts/', track: 'exam', d: 'Listening, Reading, Writing and Speaking: lessons, then practice', nav: [['home', '🏠'], ['courses', '📘']] },
+    kids: { name: 'IF Kids', icon: '★', path: '/app/kids/', track: 'kids', d: 'Starters, Movers and Flyers', nav: [['home', '🏠'], ['courses', '📘'], ['games', '🎮']] },
     /* IF Lingo (22 Nov 2026): other languages, for people who already speak English. Russian and Kazakh from zero. */
     lang: { name: 'IF Lingo', icon: '🗣️', path: '/app/lingo/', track: 'lang', d: 'Russian and Kazakh from zero, explained in English', nav: [['home', '🏠'], ['courses', '📘'], ['vocab', '🔤']] }
   };
   if (APP && APPS[APP]) NAV = APPS[APP].nav; else APP = '';
-  var appCourses = function () { return COURSES.filter(function (c) { return !c.daily && c.track === APPS[APP].track && !/^(ket|pet)/.test(c.id); }); };
-  var appItem = function (x) { return APP === 'lang' ? false : APP === 'ge' ? x.tr === 'general' : APP === 'ielts' ? (x.tags || []).indexOf('ielts') >= 0 : x.tr === 'business'; };
+  var appCourses = function () { return COURSES.filter(function (c) { return !c.daily && (APP === 'kids' ? c.track === 'kids' : c.track === APPS[APP].track && !/^(ket|pet)/.test(c.id)); }); };
+  var appItem = function (x) { return APP === 'kids' ? x.tr === 'kids' : APP === 'lang' ? false : APP === 'ge' ? x.tr === 'general' : APP === 'ielts' ? (x.tags || []).indexOf('ielts') >= 0 : x.tr === 'business'; };
   /* Young learners (Starters, Movers, Flyers, KET and PET, director 12 Dec 2026) only see the apps meant for them: no Business
      English, IELTS or IF Lingo tiles and no IELTS tab. Staff and teachers still see everything. */
   function youngLearner() {
@@ -313,7 +314,7 @@
     if (!best) { var P = mine().map(planOf).filter(function (p) { return p.course && list.indexOf(p.course) >= 0; })[0], c0 = (P && P.course) || list[0]; if (c0 && nextLesson(c0)) best = { c: c0, s: courseStats(c0), nx: nextLesson(c0) }; }
     var ik = { ge: 'english', be: 'business', ielts: 'ielts', lang: 'lingo' }[APP] || 'app', bs = best ? courseStats(best.c) : null;
     var al = [S.streak ? '🔥 ' + S.streak + '-day streak' : '🔥 Start a streak', S.today && S.today.xp ? '⚡ +' + S.today.xp + ' XP today' : (S.xp ? '⚡ ' + S.xp + ' XP' : ''), bs && bs.d ? '📘 ' + bs.d + '/' + bs.n + ' lessons' : ''];
-    return '<div class="page-h"><div><p class="h-eyebrow">IF ACADEMY</p><h1>' + esc(title) + '</h1><p>' + esc(lead) + '</p></div>' + (window.IFAppIcon ? '<div style="padding:10px 18px 14px 0">' + IFAppIcon.html(ik, al, 110) + '</div>' : '') + '</div>' +
+    return '<div class="page-h"><div><p class="h-eyebrow">IF ACADEMY</p><h1>' + esc(title) + '</h1><p>' + esc(lead) + '</p></div>' + (window.IFAppIcon ? '<div class="learner-brand-art" style="padding:10px 18px 14px 0">' + IFAppIcon.html(ik, al, 110) + '</div>' : '') + '</div>' +
       (best ? '<div class="hello"><div class="plan"><p class="h-eyebrow" style="color:var(--gold2)">' + esc(best.c.title) + '</p><h2>' + esc(best.nx.l.title) + '</h2><p>' + best.s.d + ' / ' + best.s.n + ' lessons</p><a class="btn gold" href="#/course/' + best.c.id + '">' + (best.s.d ? t('cont') : t('start')) + ' →</a><div class="lvbar"><div class="bar"><i style="width:' + best.s.p + '%"></i></div></div></div></div>' : '');
   }
   var BE_TASKS = [
@@ -327,7 +328,9 @@
   function vAppHome() {
     setNav('home');
     var list = appCourses().filter(function (c) { return !ownLocked(c); }), h = '';
-    if (APP === 'lang') {
+    if (APP === 'kids') {
+      h=appHero('IF Kids','Starters, Movers and Flyers',list)+'<div class="grid">'+list.map(courseCard).join('')+'</div>';
+    } else if (APP === 'lang') {
       var LG = [['ru-RU', '🇷🇺 Russian', 'Русский язык'], ['kk-KZ', '🇰🇿 Kazakh', 'Қазақ тілі'],
         ['zh-CN', '🀄 Mandarin Chinese · Simplified', '中文 · 简体字 (mainland China, Singapore) · HSK 3.0'], ['zh-TW', '🀄 Mandarin Chinese · Traditional', '中文 · 繁體字 (Taiwan, Hong Kong) · HSK 3.0 / TOCFL'],
         ['es-ES', '🇪🇸 Spanish · Spain', 'Español de España · CEFR (Instituto Cervantes)'], ['es-MX', '🌎 Spanish · Latin America', 'Español de América Latina · CEFR (Instituto Cervantes)'],
@@ -343,7 +346,7 @@
       h = appHero('IF General English', 'Choose a track. You can follow both: your progress is kept for each.', list) +
         (teensCards() ? '<div class="sec"><h2>🧑‍🎓 English for Teenagers</h2><p class="sec-d">Your class book: lessons and slides in IF Online Classroom, words and tests here.</p></div><div class="grid">' + teensCards() + '</div>' : '') +
         (vid.length ? '<div class="sec"><h2>🎬 IF General English · Video lessons</h2><p class="sec-d">The lessons you study in class: key words, the TED-Ed video, grammar, the Guardian article and the BBC podcast, with questions after each.</p></div><div class="grid">' + vid.map(courseCard).join('') + '</div>' : '') +
-        '<div class="sec"><h2>🤖 AI-Generated General English</h2><p class="sec-d">Original IF Academy units for every level, built around everyday communication: vocabulary, grammar, reading, listening and speaking in a clear order.</p></div><div class="grid">' + ai.map(courseCard).join('') + '</div>' +
+        '<div class="sec"><h2>🤖 IF General English</h2><p class="sec-d">Original IF Academy units for every level, built around everyday communication: vocabulary, grammar, reading, listening and speaking in a clear order.</p></div><div class="grid">' + ai.map(courseCard).join('') + '</div>' +
         '<div class="sec"><h2>📚 English Files</h2><p class="sec-d">The units of your coursebook, in the order you study them at IF Academy. Every unit of your level is open.</p></div><div class="grid">' + ef.map(function (c) { return courseCard(c).replace('<h3>', bookOfMine.indexOf(c.id) >= 0 ? '<span class="tag" style="float:right">Your class book</span><h3>' : '<h3>'); }).join('') + '</div>' +
         (rest.length ? '<div class="sec"><h2>More General English</h2></div><div class="grid">' + rest.map(courseCard).join('') + '</div>' : '');
     } else if (APP === 'be') {
@@ -375,6 +378,23 @@
         '<div class="sec"><h2>Full tests, video course and vocabulary</h2></div><div class="grid">' + tools.filter(function (x) { return x.id === 'ielts-centre' || x.id === 'ielts-video'; }).concat(IFX_DIR.filter(function (x) { return x.s === 'vocab' && (x.tags || []).indexOf('ielts') >= 0; })).map(itemCard).join('') + '<span id="ielts-mods" style="display:contents"></span></div>';
     }
     view().innerHTML = h + '<p style="text-align:center;margin:26px 0 8px"><a class="btn ghost sm" href="/app/">🧩 All IF Academy apps</a></p>';
+    styleLearnerAppHome();
+    // On a signed-in General English home, show assigned courses before the optional catalogue.
+    // Course access, lesson routes and progress remain controlled by the existing app.
+    if (APP === 'ge' && view().classList.contains('if-learner-home') && access().signed) {
+      var picked = mine().map(planOf).map(function(p){return p.course;}).filter(function(c,i,arr){return c && list.indexOf(c)>=0 && arr.indexOf(c)===i;});
+      var plan = view().querySelector('.hello');
+      if (picked.length && plan) {
+        var browse=document.createElement('details');browse.className='learner-catalog';
+        browse.innerHTML='<summary><span>Explore more courses</span><span aria-hidden="true">+</span></summary>';
+        var remaining=[];for(var after=plan.nextElementSibling;after;after=after.nextElementSibling) remaining.push(after);
+        var assigned=document.createElement('section');assigned.className='learner-assigned';
+        assigned.innerHTML='<div class="sec"><h2>My courses</h2></div><div class="grid">'+picked.map(courseCard).join('')+'</div>';
+        plan.after(assigned);assigned.after(browse);remaining.forEach(function(el){browse.appendChild(el);});
+        var lead=view().querySelector('.page-h p:not(.h-eyebrow)');if(lead) lead.textContent='Start with your own course. Explore other courses whenever you like.';
+        var btn=plan.querySelector('a.btn');if(btn) btn.textContent='Open my course →';
+      }
+    }
     $$('[data-say]').forEach(function (b) { b.onclick = function () { say(b.dataset.say); }; });
   }
 
@@ -806,17 +826,138 @@
     $('#nx').onclick = function () { recStop(); L.i++; drawStep(); };
   }
 
+  /* Learner information architecture: presentation-only. Existing lesson keys, account API,
+     enrollment and lock checks remain authoritative. Staff retain the original navigation. */
+  function focused() { return meLoaded && !S.teacher && !access().staff && !access().teacher && APP !== 'lang'; }
+  function focusKind() {
+    if (youngLearner()) { var hasExam=mine().some(function(k){return k==='pet'||k==='ket';}), hasKids=mine().some(function(k){return /^(yl:|maths$)/.test(k);}); return hasExam&&(APP==='ielts'||!hasKids)?'ielts':'kids'; }
+    if (APP === 'kids') return 'kids';
+    if (APP === 'ielts') return 'ielts';
+    if (APP === 'be') return 'ge';
+    if (APP === 'ge') return 'ge';
+    if (mine().indexOf('ielts') >= 0 && !mine().some(function(k){return /^(ge:|be:|book:)/.test(k);})) return 'ielts';
+    return mine().length ? 'ge' : '';
+  }
+  function focusText(en,ru,kk) { return lang === 'ru' ? ru : lang === 'kk' ? kk : en; }
+  function focusLabel(k) { return {home:focusText('Learn','Учёба','Оқу'),practice:focusText('Practice','Практика','Жаттығу'),progress:focusText('Progress','Прогресс','Ілгерілеу'),account:focusText('Account','Аккаунт','Аккаунт')}[k]; }
+  function focusNavMarkup() {
+    return [['home','home','#/'],['practice','games','#/practice'],['progress','courses','#/progress'],['account','apps','/me/#/']].map(function(n){
+      return '<a href="'+n[2]+'" data-k="'+n[0]+'"><i>'+IFXPath.nav(n[1])+'</i>'+focusLabel(n[0])+'</a>';
+    }).join('');
+  }
+  function focusBelongs(c,kind) {
+    if(!c || c.daily) return false;
+    if(kind==='kids') return c.track==='kids' && !/^(ket|pet)$/.test(c.id);
+    if(kind==='ielts') return c.track==='exam' || c.id==='cvi-ielts' || /^(ket|pet|ielts)$/.test(c.id);
+    return (c.track==='general'||c.track==='business') && !/^(yl-|maths$|ket|pet)/.test(c.id);
+  }
+  function focusAssigned(kind) {
+    var keys=mine(), plans=keys.map(planOf), picked=plans.map(function(p){
+      // A0 has no canonical ge-a0; use the existing A0 book, not a made-up course.
+      return p.course || (p.key==='ge:A0' ? BY['ef-a0'] : null);
+    }).filter(function(c,i,arr){return focusBelongs(c,kind)&&!ownLocked(c)&&arr.indexOf(c)===i;});
+    if(kind==='ielts'&&keys.indexOf('pet')>=0&&BY['pet-teens']&&!ownLocked(BY['pet-teens'])&&picked.indexOf(BY['pet-teens'])<0)picked.push(BY['pet-teens']);
+    // Prefer original GE over a companion book; retain an explicitly selected or previously studied book.
+    picked.sort(function(a,b){var pa=plans.find(function(p){return p.course===a;}),pb=plans.find(function(p){return p.course===b;});return (pb&&pb.key===S.active?100:0)-(pa&&pa.key===S.active?100:0) || (courseStats(b).d>0?10:0)-(courseStats(a).d>0?10:0) || (/^ge-/.test(b.id)?1:0)-(/^ge-/.test(a.id)?1:0);});
+    if(APP==='be') picked=picked.filter(function(c){return c.track==='business';});
+    return picked;
+  }
+  function focusCard(c) {
+    var name=/^ge-/.test(c.id)?'General English '+c.level:c.title;
+    var s=courseStats(c);
+    return '<a class="focus-course" href="#/course/'+esc(c.id)+'"><span class="focus-book">'+esc(c.level||'IF')+'</span><span><strong>'+esc(name)+'</strong><small>'+s.d+' / '+s.n+' '+focusText('lessons','уроков','сабақ')+'</small></span><b>›</b></a>';
+  }
+  function focusHeader(kind,title,sub) {
+    view().classList.add('if-learner-home','if-focus'); view().dataset.learner=kind==='kids'?'child':kind==='ielts'?'exam':'general';
+    return '<div class="focus-heading"><p>IF ACADEMY / '+esc(kind&&APPS[kind]?APPS[kind].name:'IF Learning')+'</p><h1>'+esc(title)+'</h1><div>'+esc(sub)+'</div></div>';
+  }
+  function focusApps(kind) {
+    var options=youngLearner()? ['kids','ielts'].filter(function(k){return k===kind||focusAssigned(k).length;}) : ['ge','kids','ielts'];
+    return '<div class="focus-products">'+options.map(function(k){var a=APPS[k];return '<a class="focus-product" data-product="'+k+'" href="'+a.path+'"><span class="focus-product-art">'+({ge:'EN',kids:'ABC',ielts:'9'}[k])+'</span><strong>'+esc(a.name)+'</strong><small>'+esc(a.d)+'</small><span class="focus-arrow">→</span></a>';}).join('')+'</div>';
+  }
+  function focusHome() {
+    setNav('home');var kind=focusKind(),a=access(),picked=focusAssigned(kind),p=picked.find(function(c){return !!nextLesson(c);})||picked[0],nx=p&&nextLesson(p);
+    var title=a.name?focusText('Hello, ','Привет, ','Сәлем, ')+a.name.split(' ')[0]+'!':focusText('Your learning journey','Ваш путь обучения','Оқу жолыңыз');
+    var h=focusHeader(kind,title,focusText('One step at a time. Learn, speak, apply.','Шаг за шагом: учитесь, говорите, применяйте.','Бір қадамнан: үйреніңіз, сөйлеңіз, қолданыңыз.'));
+    if(p){
+      var st=courseStats(p),href=nx&&unlocked(nx.ui,p.id)?'#/lesson/'+p.id+'/'+nx.u.id+'/'+nx.l.id:'#/course/'+p.id;
+      h+='<div class="focus-hero"><div class="focus-art" aria-hidden="true"><span>'+esc((p.level||'IF').length>4 ? 'IF' : p.level||'IF')+'</span><i></i></div><div><p class="focus-overline">'+esc(/^ge-/.test(p.id)?'IF General English '+p.level:p.title)+'</p><h2>'+esc(nx?nx.l.title:focusText('Course complete!','Курс завершён!','Курс аяқталды!'))+'</h2><p>'+esc(nx?nx.u.title:focusText('Review your progress','Проверьте прогресс','Ілгерілеуді қараңыз'))+'</p><div class="focus-meter"><i style="width:'+st.p+'%"></i></div><small>'+st.d+' / '+st.n+' '+focusText('lessons','уроков','сабақ')+'</small><a class="btn gold focus-main" href="'+esc(href)+'">'+esc(nx?focusText('Continue learning','Продолжить учёбу','Оқуды жалғастыру'):focusText('Review course','Повторить курс','Курсты қайталау'))+' →</a></div></div>';
+      if(picked.length>1)h+='<details class="focus-disclosure"><summary>'+focusText('Other assigned courses','Другие назначенные курсы','Басқа бекітілген курстар')+'</summary>'+picked.filter(function(c){return c!==p;}).map(focusCard).join('')+'</details>';
+    }else if(kind){
+      h+='<div class="focus-hero"><div><p class="focus-overline">'+esc(APPS[kind].name)+'</p><h2>'+focusText('Choose your learning plan','Выберите план обучения','Оқу жоспарын таңдаңыз')+'</h2><p>'+focusText('Find your level or browse the courses for this app.','Определите уровень или выберите курс.','Деңгейіңізді анықтаңыз немесе курс таңдаңыз.')+'</p><a class="btn gold focus-main" href="#/courses">'+focusText('Choose a course','Выбрать курс','Курс таңдау')+' →</a></div></div>';
+    }else{h+=focusApps(kind);}
+    var rooms=(ME&&ME.classes||[]).filter(function(c){return c&&c.id;});
+    if(kind)h+='<div class="focus-actions"><a href="'+(rooms.length===1?'/me/#/room/'+encodeURIComponent(rooms[0].id):rooms.length?'/me/#/':'/online/')+'"><strong>'+focusText(rooms.length===1?'Join live lesson':rooms.length?'Live class & homework':'Live classes',rooms.length===1?'Войти на урок':rooms.length?'Уроки и домашние задания':'Онлайн-уроки',rooms.length===1?'Сабаққа қосылу':rooms.length?'Тікелей сабақ және үй жұмысы':'Онлайн сабақтар')+'</strong><small>'+ (rooms.length?focusText('Open your classroom','Открыть кабинет','Сыныпты ашу'):focusText('Explore teacher-led learning','Узнайте об уроках с преподавателем','Мұғаліммен оқу туралы'))+'</small> →</a><a href="#/practice"><strong>'+focusText('Daily practice','Ежедневная практика','Күнделікті жаттығу')+'</strong><small>'+focusText('Review and play','Повторение и игры','Қайталау және ойындар')+'</small> →</a></div>';
+    if(!p&&kind==='ge')h+='<p><a href="/a/placement-test/">'+focusText('Not sure? Take a placement test','Не знаете уровень? Пройдите тест','Деңгейіңізді білмейсіз бе? Тест тапсырыңыз')+'</a></p>';
+    h+= '<details class="focus-disclosure"><summary>'+focusText('More learning options','Другие возможности','Басқа мүмкіндіктер')+'</summary>' +(kind?'<a class="focus-link" href="#/courses">'+focusText('Course library','Библиотека курсов','Курс кітапханасы')+'</a>':'')+(youngLearner()?(focusAssigned('kids').length&&focusAssigned('ielts').length?focusApps(kind):''):(kind?focusApps(kind):'')+'<a class="focus-link" href="/app/lingo/">IF Lingo →</a>')+'<a class="focus-link" href="/me/#/">'+focusText('My account and settings','Настройки аккаунта','Аккаунт параметрлері')+'</a></details>';
+    h+=ownerStrip()+trialHTML()+tasterHTML();
+    view().innerHTML=h;
+    if(rooms.length&&kind&&a.signed)focusUpcoming(rooms);
+  }
+  function focusUpcoming(rooms) {
+    var hero=$('.focus-hero'), parent=view();
+    if(!hero)return;
+    fetch('/api/school/me/lessons',{credentials:'same-origin',headers:hdrs()}).then(function(r){return r.ok?r.json():null;}).then(function(d){
+      if(!d||!hero.isConnected||!parent.contains(hero)||!Array.isArray(d.lessons))return;
+      var now=Date.now();
+      var lesson=d.lessons.filter(function(x){var at=Date.parse(x.at);return !x.cancelled&&at>=now&&at-now<=10*60000&&rooms.some(function(c){return String(c.id)===String(x.key||'').split('|')[0];});}).sort(function(a,b){return Date.parse(a.at)-Date.parse(b.at);})[0];
+      if(!lesson)return;
+      var id=String(lesson.key).split('|')[0],minutes=Math.max(1,Math.ceil((Date.parse(lesson.at)-now)/60000));
+      var banner=document.createElement('section');banner.className='focus-live';banner.innerHTML='<div><strong>'+focusText('Your live lesson starts soon','Скоро начнётся урок','Сабақ жақында басталады')+'</strong><small>'+esc(lesson.label||'')+' · '+minutes+' min</small></div><a class="btn gold" href="/me/#/room/'+encodeURIComponent(id)+'">'+focusText('Join lesson','Войти на урок','Сабаққа қосылу')+' →</a>';
+      var btn=hero.querySelector('.focus-main');if(btn){btn.classList.remove('gold');btn.classList.add('focus-secondary');}hero.before(banner);
+    }).catch(function(){});
+
+  }
+  function focusCourses() {
+    setNav('home');var kind=focusKind()||'ge',p=focusAssigned(kind),all=COURSES.filter(function(c){return focusBelongs(c,kind)&&!ownLocked(c);});
+    if(youngLearner()&&mine().length)all=all.filter(function(c){return p.indexOf(c)>=0;});
+    if(APP==='be')all=all.filter(function(c){return c.track==='business';});
+    var main=all.filter(function(c){return kind!=='ge'||/^ge-/.test(c.id)||c.track==='business';});
+    var rest=all.filter(function(c){return main.indexOf(c)<0&&p.indexOf(c)<0;});
+    var h=focusHeader(kind,focusText('My courses','Мои курсы','Менің курстарым'),focusText('Start with your assigned course.','Начните с назначенного курса.','Бекітілген курстан бастаңыз.'));
+    if(p.length)h+='<div class="focus-list">'+p.map(focusCard).join('')+'</div>';
+    if(kind==='ge'&&!youngLearner()) {
+      var companions=all.filter(function(c){return c.ef&&p.indexOf(c)>=0;});
+      if(companions.length)h+='<p class="note">English File · class companion. Your previous progress is kept.</p>';
+    }
+    if(main.some(function(c){return p.indexOf(c)<0;}))h+='<details class="focus-disclosure" '+(!p.length?'open':'')+'><summary>'+focusText('Explore courses','Другие курсы','Басқа курстар')+'</summary>'+main.filter(function(c){return p.indexOf(c)<0;}).map(focusCard).join('')+'</details>';
+    if(rest.length)h+='<details class="focus-disclosure"><summary>'+focusText('Supplementary books and video lessons','Дополнительные книги и видео','Қосымша кітаптар мен бейне сабақтар')+'</summary>'+rest.map(focusCard).join('')+'</details>';
+    h+='<a class="focus-link" href="#/onboard">'+focusText('Change study plan','Изменить план обучения','Оқу жоспарын өзгерту')+'</a>';
+    view().innerHTML=h;
+  }
+  function focusPractice(){
+    setNav('practice');var kind=focusKind()||'ge',ps=mine().map(planOf),p=focusAssigned(kind),items=[];
+    function add(x){if(x&&x.s!=='archive'&&items.indexOf(x)<0)items.push(x);}
+    ps.filter(function(x){return p.indexOf(x.course)>=0;}).forEach(function(x){add(x.voc);add(x.game);add(x.test);});
+    var games=IFX_DIR.filter(function(x){return x.s==='games'&&(kind==='kids'?x.tr==='kids':youngLearner()?fits(x)&&x.tr!=='business':x.tr!=='kids'&&(fits(x)||!mine().length));});
+    var h=focusHeader(kind,focusText('Practise and play','Практика и игры','Жаттығу және ойындар'),focusText('Strengthen the English you are learning.','Закрепляйте изученный английский.','Үйренген ағылшын тіліңізді бекітіңіз.'));
+    if(items.length)h+='<div class="sec"><h2>'+focusText('For your course','Для вашего курса','Курсыңыз үшін')+'</h2></div><div class="grid">'+items.slice(0,3).map(itemCard).join('')+'</div>';
+    if(kind==='ielts'&&(!youngLearner()||mine().indexOf('ielts')>=0))h+='<a class="focus-link" href="/a/ielts/">IELTS Exam Centre →</a><details class="focus-disclosure"><summary>IELTS skill practice and vocabulary</summary><div class="grid">'+IFX_DIR.filter(function(x){return x.s==='ielts'||(x.s==='vocab'&&(x.tags||[]).indexOf('ielts')>=0);}).map(itemCard).join('')+'</div></details>';
+    h+='<details class="focus-disclosure"><summary>'+focusText('Games and missions','Игры и миссии','Ойындар мен тапсырмалар')+'</summary><div class="grid">'+games.filter(function(x){return items.indexOf(x)<0;}).map(itemCard).join('')+'</div></details>';
+    h+='<a class="focus-link" href="/live/"> '+focusText('Join a class game with a PIN','Присоединиться к игре по PIN','PIN арқылы ойынға қосылу')+' →</a>';
+    if(kind==='ge')h+='<a class="focus-link" href="#/vocab">'+focusText('Vocabulary review','Повторение слов','Сөздерді қайталау')+' →</a><a class="focus-link" href="#/grammar">'+focusText('Grammar practice','Практика грамматики','Грамматика жаттығуы')+' →</a>';
+    view().innerHTML=h;
+  }
+  function focusProgress(){
+    setNav('progress');var kind=focusKind()||'ge',p=focusAssigned(kind);
+    var h=focusHeader(kind,focusText('My progress','Мой прогресс','Менің ілгерілеуім'),focusText('Track what you have completed.','Следите за своими результатами.','Нәтижелеріңізді бақылаңыз.'));
+    h+='<div class="focus-metrics"><div><strong>'+S.xp+'</strong><small>XP</small></div><div><strong>'+S.streak+'</strong><small>'+focusText('Day streak','Дней подряд','Күн қатарынан')+'</small></div></div><div class="focus-list">'+p.map(focusCard).join('')+'</div>';
+    h+='<a class="focus-link" href="/me/#/activity/me">'+focusText('Study report','Отчёт об учёбе','Оқу есебі')+' →</a>';
+    if(kind==='ielts'&&(!youngLearner()||mine().indexOf('ielts')>=0))h+='<a class="focus-link" href="/a/ielts/#/progress">IELTS progress →</a>';
+    view().innerHTML=h;
+  }
   function frame() {
     var a = access();
     var emb = document.body.classList.contains('embed');
     document.body.innerHTML =
-      '<header class="top"><div class="top-in"><a class="brand" href="#/"><img src="/brand/if-shield-3d-180.webp" alt=""><span>' + (APP ? esc(APPS[APP].name) : 'IF App') + '<small>IF ACADEMY</small></span></a>' +
+      '<header class="top"><div class="top-in"><a class="brand" href="#/"><img src="/brand/if-shield-3d-180.webp" alt=""><span>' + (focused() && focusKind() ? esc(APPS[focusKind()].name) : APP ? esc(APPS[APP].name) : 'IF App') + '<small>IF ACADEMY</small></span></a>' +
       '<label class="srch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="' + esc(t('search')) + '" autocomplete="off" aria-label="Search"></label>' +
       '<div class="stats"><span class="stat" title="' + esc(t('streak')) + '">🔥 <b id="stS">' + S.streak + '</b></span><span class="stat xp" title="XP">⚡ <b id="stX">' + S.xp + '</b></span>' +
       (window.IFVoice ? '<button class="lang" id="vox" title="Voice: British female / male" aria-label="Voice">' + (IFVoice.get() === 'male' ? '👨' : '👩') + '</button>' : '') +
       '<button class="lang" id="lng" aria-label="Language">' + lang.toUpperCase() + '</button>' +
       (a.signed ? '<a class="acct" href="/me/" title="' + esc(a.name) + '">' + esc((a.name || '?').charAt(0).toUpperCase()) + '</a>' : '<a class="btn sm" href="/me/#/login?next=/app/">' + esc(t('signin')) + '</a>') + '</div></div></header>' +
-      '<div class="shell"><nav class="side nav" aria-label="Sections">' + NAV.map(function (n) { return '<a href="#/' + (n[0] === 'home' ? '' : n[0]) + '" data-k="' + n[0] + '"><i>' + (IFXPath.nav(n[0]) || n[1]) + '</i>' + esc(t(n[0])) + '</a>'; }).join('') + (APP ? '<a class="more-link" href="/app/"><i>' + IFXPath.nav('apps') + '</i>All IF apps</a>' : '<a class="more-link" href="#/more" data-k="more"><i>' + IFXPath.nav('apps') + '</i>' + esc(t('more')) + '</a>') + '</nav><main class="main" id="view"></main></div><div class="toast" id="toast" role="status"></div>';
+      '<div class="shell"><nav class="side nav" aria-label="Sections">' + (focused() ? focusNavMarkup() : NAV.map(function (n) { return '<a href="#/' + (n[0] === 'home' ? '' : n[0]) + '" data-k="' + n[0] + '"><i>' + (IFXPath.nav(n[0]) || n[1]) + '</i>' + esc(t(n[0])) + '</a>'; }).join('') + (APP ? '<a class="more-link" href="/app/"><i>' + IFXPath.nav('apps') + '</i>All IF apps</a>' : '<a class="more-link" href="#/more" data-k="more"><i>' + IFXPath.nav('apps') + '</i>' + esc(t('more')) + '</a>')) + '</nav><main class="main" id="view"></main></div><div class="toast" id="toast" role="status"></div>';
+    document.body.classList.toggle('focused-learner', focused());
     if (emb) document.body.classList.add('embed');
     var q = $('#q'), qt;
     q.oninput = function () { clearTimeout(qt); qt = setTimeout(function () { var v = q.value.trim(); if (v) { if (location.hash.indexOf('#/search') !== 0) history.pushState(null, '', '#/search'); vSearch(v); } }, 180); };
@@ -824,7 +965,7 @@
     if ($('#vox')) $('#vox').onclick = function () { var n = IFVoice.toggle(); this.textContent = n === 'male' ? '👨' : '👩'; toast(n === 'male' ? 'British male voice' : 'British female voice'); say(n === 'male' ? 'Hello! This is the British male voice.' : 'Hello! This is the British female voice.'); };
     $('#lng').onclick = function () { lang = { en: 'ru', ru: 'kk', kk: 'en' }[lang]; try { localStorage.setItem('if.lang', lang); } catch (e) {} document.documentElement.lang = lang; frame(); route(); };
   }
-  function setNav(k) { var yl = !APP && youngLearner(); $$('.nav a').forEach(function (a) { a.classList.toggle('on', a.dataset.k === k); if (a.dataset.k === 'ielts') a.hidden = yl; }); var x = $('#stS'); if (x) { x.textContent = S.streak; $('#stX').textContent = S.xp; } }
+  function setNav(k) { if(focused()){if(['courses','course','lesson','onboard','level'].indexOf(k)>=0)k='home';if(['games','grammar','vocab','tests'].indexOf(k)>=0)k='practice';} var yl = !APP && youngLearner(); $$('.nav a').forEach(function (a) { a.classList.toggle('on', a.dataset.k === k); if(a.dataset.k===k)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current'); if (a.dataset.k === 'ielts') a.hidden = yl; }); var x = $('#stS'); if (x) { x.textContent = S.streak; $('#stX').textContent = S.xp; } }
   var view = function () { return $('#view'); };
 
   /* ---------- what each person studies: one or more courses and levels (from registration, changeable here) ---------- */
@@ -1003,6 +1144,12 @@
   }
 
   /* ---------- home ---------- */
+  // Home presentation only: leave route, progress, entitlements and teacher mode unchanged.
+  function styleLearnerAppHome() {
+    if (S.teacher || access().staff) return;
+    view().classList.add('if-learner-home');
+    view().dataset.learner = youngLearner() ? 'child' : 'general';
+  }
   function vHome() {
     setNav('home');
     var a = access();
@@ -1032,6 +1179,7 @@
       (S.teacher ? '<div class="sec"><h2>' + esc(t('forYou')) + '</h2><a href="#/courses">' + esc(t('all')) + ' →</a></div><div class="grid">' + myCourses().slice(0, 6).map(courseCard).join('') + '</div>' : '');
     if (!S.teacher && addOns().length) html += '<div class="goalbar" style="margin-top:18px">✨ <span>Ready for more?</span>' + addOnHTML() + '</div>';
     view().innerHTML = html;
+    styleLearnerAppHome();
     $$('[data-a]').forEach(function (b) { b.onclick = function () { S.active = b.dataset.a; save(); vHome(); }; });
     var ok = $('#actOk'); if (ok) ok.onclick = function (e) { e.preventDefault(); S.actSeen = 1; save(); var n = $('#actNote'); if (n) n.remove(); };
   }
@@ -1745,12 +1893,12 @@
     var n = norm(q || ''); if (!n) { view().innerHTML = '<div class="empty">Type to search lessons, words, games and tests.</div>'; return; }
     var words = n.split(' '), hit = function (s) { s = norm(s); return words.every(function (w) { return s.indexOf(w) >= 0; }); };
     var hl = function (s) { var out = esc(s); words.forEach(function (w) { if (w.length > 1) out = out.replace(new RegExp('(' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'ig'), '<mark>$1</mark>'); }); return out; };
-    var R = { lessons: [], words: [], apps: [] };
-    COURSES.forEach(function (c) { if (c.daily) return; c.units.forEach(function (u, ui) { u.lessons.forEach(function (l) {
+    var R = { lessons: [], words: [], apps: [] }, visibleYoung=focused()&&youngLearner()?focusAssigned(focusKind()):null;
+    COURSES.forEach(function (c) { if (c.daily || (visibleYoung&&visibleYoung.indexOf(c)<0)) return; c.units.forEach(function (u, ui) { u.lessons.forEach(function (l) {
       if (hit(c.title + ' ' + u.title + ' ' + u.topic + ' ' + l.title + ' ' + TYPE[l.type] + ' ' + c.level)) R.lessons.push({ c: c, u: u, ui: ui, l: l });
       (l.words || []).forEach(function (w) { if (hit(w.w + ' ' + w.d + ' ' + (w.ru || ''))) R.words.push({ c: c, u: u, l: l, w: w }); });
     }); }); });
-    IFX_DIR.forEach(function (it) { if (hit(it.t + ' ' + it.d + ' ' + (it.lv || []).join(' ') + ' ' + (it.tags || []).join(' ') + ' ' + it.s)) R.apps.push(it); });
+    IFX_DIR.forEach(function (it) { if (focused() && (it.s === 'archive' || (youngLearner() && !(focusKind()==='kids'?it.tr==='kids':fits(it)&&it.tr!=='business'&&(it.tags||[]).some(function(t){return t==='pet'||t==='ket';}))))) return; if (hit(it.t + ' ' + it.d + ' ' + (it.lv || []).join(' ') + ' ' + (it.tags || []).join(' ') + ' ' + it.s)) R.apps.push(it); });
     var html = '<div class="page-h"><div><p class="h-eyebrow">Search</p><h1>“' + esc(q) + '”</h1></div></div>';
     if (R.lessons.length) html += '<div class="res-grp"><h3>Lessons</h3>' + R.lessons.slice(0, 12).map(function (x) { return '<a class="res" href="#/lesson/' + x.c.id + '/' + x.u.id + '/' + x.l.id + '"><i>' + ICONS[x.l.type] + '</i><span><b>' + hl(x.l.title) + '</b><small>' + hl(x.c.title + ' · ' + x.u.title) + '</small></span></a>'; }).join('') + '</div>';
     if (R.words.length) html += '<div class="res-grp"><h3>Words</h3>' + R.words.slice(0, 12).map(function (x) { return '<a class="res" href="#/lesson/' + x.c.id + '/' + x.u.id + '/' + x.l.id + '"><i>🔤</i><span><b>' + hl(x.w.w) + '</b> <small>' + hl(x.w.d) + (x.w.ru ? ' · ' + hl(x.w.ru) : '') + ' — ' + esc(x.c.title) + '</small></span></a>'; }).join('') + '</div>';
@@ -1826,6 +1974,8 @@
     if (ME && Date.now() - gateAt > 20000) loadGate();
     var fb = $('#fb'); if (fb) fb.remove();
     document.body.classList.remove('teach');
+    view().classList.remove('if-learner-home','if-focus');
+    delete view().dataset.learner;
     var p = location.hash.replace(/^#\/?/, '').split('?')[0].split('/'), qs = new URLSearchParams(location.hash.split('?')[1] || '');
     window.scrollTo(0, 0);
     try { focusNav(); } catch (e) {}
@@ -1839,18 +1989,20 @@
     } catch (e) {}
     setTimeout(function () { try { wireAddOns(); } catch (e) {} }, 0);
     switch (p[0]) {
-      case '': setTimeout(classStrip, 0); if (APP) return vAppHome(); vHome();
+      case '': if(focused()) return focusHome(); setTimeout(classStrip, 0); if (APP) return vAppHome(); vHome();
         if ((mine().length || S.teacher) && !$('.apps3') && !kidOnly()) { if (S.teacher || access().staff) { if (view().firstElementChild) view().firstElementChild.insertAdjacentHTML('afterend', appsStrip()); } else view().insertAdjacentHTML('beforeend', appsStrip().replace('<h2>IF Academy apps</h2>', '<h2>More IF Academy apps</h2>')); }
         if (!$('.own-apps')) { var os = ownerStrip(), a3 = $('.apps3'); if (os) { if (a3) a3.insertAdjacentHTML('afterend', os); else view().insertAdjacentHTML('beforeend', os); } }
         return;
       case 'onboard': return vOnboard();
       case 'level': return vLevel();
-      case 'courses': return vCourses(p[1]);
+      case 'courses': return focused() ? focusCourses() : vCourses(p[1]);
+      case 'practice': return focused() ? focusPractice() : vSection('games');
+      case 'progress': return focused() ? focusProgress() : vHome();
       case 'course': return vCourse(p[1]);
       case 'lesson': return vLesson(p[1], p[2], p[3], qs.get('teach') === '1');
       case 'vocabulary': return vWords();
       case 'words': return vWords(p[1], p[2] && decodeURIComponent(p[2]), p[3]);
-      case 'join': return mine().length ? vHome() : vOnboard();
+      case 'join': return focused() && mine().length ? focusHome() : mine().length ? vHome() : vOnboard();
       case 'vocab': return vWords();
       case 'grammar': case 'games': case 'tests': return vSection(p[0]);
       case 'play': return vPlay(p[1]);
