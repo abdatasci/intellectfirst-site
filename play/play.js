@@ -23,7 +23,7 @@
   function colorOf(id) { var h = 0; for (var i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) | 0; return COLORS[Math.abs(h) % COLORS.length]; }
   function av(name, id) { return '<span class="av" style="background:' + colorOf(id) + '">' + esc((name || '?')[0].toUpperCase()) + '</span>'; }
   function flash(t) { var f = $('#flash'); f.textContent = t; f.classList.add('on'); clearTimeout(flash.t); flash.t = setTimeout(function () { f.classList.remove('on'); }, 2200); }
-  function say(t) { if (!speak || !window.speechSynthesis) return; try { var u = new SpeechSynthesisUtterance(t); u.lang = 'en-GB'; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {} }
+  function say(t) { if (!speak || !window.speechSynthesis) return; try { var u = new SpeechSynthesisUtterance(t); u.lang = 'en-GB'; u.ifNoRobot = true; speechSynthesis.cancel(); if (speechSynthesis.__ifVoice) speechSynthesis.speak(u); } catch (e) {} }
 
   /* ---------- transport: Ably, or BroadcastChannel for local testing ---------- */
   function ablyRT(token) {

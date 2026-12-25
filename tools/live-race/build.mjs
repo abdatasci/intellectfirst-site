@@ -1,0 +1,6 @@
+/* Builds live/race-world.js.  npm install && node build.mjs   (LIBS=<folder with node_modules> uses libraries installed elsewhere) */
+import { createRequire } from 'node:module'; import { readFileSync, writeFileSync } from 'node:fs'; import { gzipSync } from 'node:zlib'; import { fileURLToPath } from 'node:url'; import { dirname, join } from 'node:path';
+const here = dirname(fileURLToPath(import.meta.url)), libs = process.env.LIBS || here, { build } = createRequire(join(libs, 'x.js'))('esbuild'), out = join(here, '../../live/race-world.js');
+await build({ entryPoints: [join(here, 'src/main.js')], bundle: true, minify: true, format: 'iife', target: ['es2020', 'safari15'], legalComments: 'none', nodePaths: [join(libs, 'node_modules')], outfile: out, banner: { js: '/* IF Live: the race on the big screen. Source: tools/live-race. Includes three.js r188 (MIT): see live/race-world.licenses.txt */' } });
+writeFileSync(join(here, '../../live/race-world.licenses.txt'), 'The IF Live race uses one open-source library. Everything else (cars, city, people, textures) is original and drawn by code.\n\n--- three.js 0.188.0 ---\n' + readFileSync(join(libs, 'node_modules/three/LICENSE'), 'utf8'));
+const js = readFileSync(out); console.log('race-world.js', (js.length / 1024 | 0) + ' KB,', (gzipSync(js).length / 1024 | 0) + ' KB compressed');

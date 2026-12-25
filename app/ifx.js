@@ -1139,6 +1139,7 @@
     if (c.daily) { if (!artOpen(c, u)) { if (!meLoaded) { view().innerHTML = '<p style="text-align:center;margin-top:40px">Loading…</p>'; return; } return go('#/articles'); } }
     else if (!unlocked(ui, cid)) { if (!meLoaded) { view().innerHTML = '<p style="text-align:center;margin-top:40px">Loading…</p>'; return; } return go('#/course/' + cid); }
     teach = !!teach && access().teacher;
+    if (!teach && IXC_LESSONS[key3(cid, uid, lid)]) return ixcOpen(c, u, l);   // the new one-task-per-screen design (teach mode keeps the classic player)
     document.body.classList.toggle('teach', teach); document.body.classList.add('in-lesson');
     var items = [];
     if (l.type === 'vocab') { items.push({ k: 'learn' }); items = items.concat(vocabEx(l.words, otherWords(c, u))); }
@@ -1534,17 +1535,50 @@
     var ck = $('#ck'); ck.disabled = false; ck.className = 'btn ' + (ok ? 'ok' : 'bad'); ck.textContent = t('cont');
     ck.onclick = function () { fb.remove(); L.i++; drawStep(); }; setTimeout(function () { ck.focus(); }, 30);
   }
+  /* a finished lesson: best score, XP and streak, the words, the teacher's activity list and the account (pushSoon) */
+  function record(c, u, l, right, total, t0) {
+    var score = total ? Math.round(right / total * 100) : 100;
+    var k = key3(c.id, u.id, l.id), first = !S.done[k];
+    var xp = (first ? 10 : 4) + Math.round(score / 20);
+    S.done[k] = { score: Math.max(score, (S.done[k] || {}).score || 0), at: Date.now() };
+    if (l.words) l.words.forEach(function (w) { S.words[w.w] = 1; });
+    actEvent(c.daily ? (l.type === 'vocab' ? 'vocab' : 'article') : (l.type || 'lesson'), k, c.title + ' · ' + l.title, score, t0 ? Math.min(7200, Math.round((Date.now() - t0) / 1000)) : null);
+    addXP(xp);
+    var newLv = ownKeys(); if (newLv) setTimeout(function () { try { toast('🎉 Level ' + newLv + ' ' + IFClass.levelName(newLv) + ' is now open for you!'); } catch (e) {} }, 900);
+    return { score: score, xp: xp, first: first };
+  }
+  /* ---------- lessons in the new design (app/lessons/<name>/): one task per screen, in a shadow root so the styles stay
+     apart; progress goes through record() above, so XP, streak and the account work exactly as for every other lesson ---------- */
+  var IXC_LESSONS = { 'ielts/u1/v': 'ielts-change' }, IXC = null, IXC_V = 1;
+  function ixcBack() { var h = $('#ixc-host'); return h && h.shadowRoot ? h.shadowRoot.querySelector('#px') : null; }
+  function ixcClose() { if (IXC) { try { IXC.unmount(); } catch (e) {} IXC = null; document.body.classList.remove('in-lesson'); } }
+  function ixcLoad(name) {
+    var srcs = ['charts.js', 'steps.js', 'lesson.js'].map(function (f) { return '/app/lessons/' + name + '/' + f + '?v=' + IXC_V; });
+    return srcs.reduce(function (p, src) { return p.then(function () { return new Promise(function (ok, no) { if (document.querySelector('script[src="' + src + '"]')) return ok(); var sc = document.createElement('script'); sc.src = src; sc.onload = ok; sc.onerror = no; document.head.appendChild(sc); }); }); }, Promise.resolve());
+  }
+  function ixcOpen(c, u, l) {
+    if (!meLoaded) { view().innerHTML = '<p style="text-align:center;margin-top:40px">Loading…</p>'; return; }   // the saved place belongs to the account, so wait for it
+    var k = key3(c.id, u.id, l.id), here = location.hash, qs = new URLSearchParams(here.split('?')[1] || ''), t0 = Date.now();
+    var who = ME && ME.user && ME.user.id ? 'u' + String(ME.user.id).split('').reduce(function (h, ch) { return (h * 33 + ch.charCodeAt(0)) >>> 0; }, 5381).toString(36) : 'guest';
+    var RK = 'ifx.run.' + who + '.' + k;   // the place in the lesson, on this device, per account
+    if (!document.getElementById('ixccss')) { var st = document.createElement('style'); st.id = 'ixccss'; st.textContent = '.ixc-host{position:fixed;inset:0;z-index:60;overflow-y:auto;overscroll-behavior:contain;background:#F8F3E7}'; document.head.appendChild(st); }
+    document.body.classList.add('in-lesson');
+    view().innerHTML = '<div id="ixc-host" class="ixc-host" role="region" aria-label="' + esc(l.title) + '"></div>';
+    ixcLoad(IXC_LESSONS[k]).then(function () {
+      var host = $('#ixc-host'); if (!host || location.hash !== here || IXC) return;
+      IXC = window.IXChange.mount({
+        course: c, unit: u, lesson: l, host: host,
+        test: { audio: qs.get('audio') === 'off', mic: qs.get('mic') === 'denied', motion: qs.get('motion') === 'off' },
+        load: function () { try { return JSON.parse(localStorage.getItem(RK)); } catch (e) { return null; } },
+        save: function (run) { try { if (run) localStorage.setItem(RK, JSON.stringify(run)); else localStorage.removeItem(RK); } catch (e) {} },
+        complete: function (right, total) { var r = record(c, u, l, right, total, t0); return { score: r.score, xp: r.xp, first: r.first, streak: S.streak }; }
+      });
+    }).catch(function () { var host = $('#ixc-host'); if (host) host.outerHTML = '<div class="player" style="text-align:center"><p>This lesson could not load. Check your connection and try again.</p><p><a class="btn gold" href="' + esc(here) + '" onclick="location.reload();return false">Try again</a></p></div>'; document.body.classList.remove('in-lesson'); });
+  }
   function finish() {
     var fb = $('#fb'); if (fb) fb.remove();
     document.body.classList.remove('teach'); document.body.classList.remove('playing'); document.body.classList.remove('game-full'); document.body.classList.remove('in-lesson');
-    var score = L.total ? Math.round(L.right / L.total * 100) : 100;
-    var k = key3(L.c.id, L.u.id, L.l.id), first = !S.done[k];
-    var xp = (first ? 10 : 4) + Math.round(score / 20);
-    S.done[k] = { score: Math.max(score, (S.done[k] || {}).score || 0), at: Date.now() };
-    if (L.l.words) L.l.words.forEach(function (w) { S.words[w.w] = 1; });
-    actEvent(L.c.daily ? (L.l.type === 'vocab' ? 'vocab' : 'article') : (L.l.type || 'lesson'), k, L.c.title + ' · ' + L.l.title, score, L.t0 ? Math.min(7200, Math.round((Date.now() - L.t0) / 1000)) : null);
-    addXP(xp);
-    var newLv = ownKeys(); if (newLv) setTimeout(function () { try { toast('🎉 Level ' + newLv + ' ' + IFClass.levelName(newLv) + ' is now open for you!'); } catch (e) {} }, 900);
+    var rec = record(L.c, L.u, L.l, L.right, L.total, L.t0), score = rec.score, xp = rec.xp;
     if (L.c.daily) return artDone(score, xp);
     var nx = nextLesson(L.c), st = courseStats(L.c);
     view().innerHTML = '<div class="player done-box"><div class="big">' + (score >= 80 ? '🏆' : score >= 50 ? '⭐' : '💪') + '</div><h2>' + (score >= 80 ? 'Excellent!' : score >= 50 ? 'Well done!' : 'Good effort!') + '</h2><p style="color:var(--soft)">' + esc(L.l.title) + ' · ' + esc(L.c.title) + '</p>' + (window.IFStd && IFStd.unit(L.c.id, L.u.id) ? '<p class="cando done">🎯 Unit goal · ' + esc(IFStd.unit(L.c.id, L.u.id)) + '</p>' : '') +
@@ -1588,7 +1622,7 @@
   }
   function itemCard(it) {
     var lock = meLoaded && !canOpen(it);
-    return '<a class="card' + (lock ? ' locked' : '') + '" href="#/play/' + it.id + '">' + (lock ? '<span class="lockb">🔒 Free account</span>' : (!access().signed && isFree(it) ? '<span class="lockb free">Free to try</span>' : '')) + '<span class="ic">' + it.icon + '</span><h3>' + esc(it.t) + '</h3><p>' + esc(it.d) + '</p><div class="meta">' + (it.lv || []).slice(0, 3).map(function (l) { return '<span class="tag ' + tagFor(it.tr) + '">' + l + '</span>'; }).join('') + ((it.lv || []).length > 3 ? '<span class="tag">+</span>' : '') + (it.tr === 'exam' ? '<span class="tag ex">Exam</span>' : it.tr === 'kids' ? '<span class="tag kd">Kids</span>' : '') + '</div></a>';
+    return '<a class="card' + (lock ? ' locked' : '') + '" href="#/play/' + it.id + '">' + (lock ? '<span class="lockb">🔒 Free account</span>' : (!access().signed && isFree(it) ? '<span class="lockb free">Free to try</span>' : '')) + '<span class="ic">' + it.icon + '</span><h3>' + esc(it.t) + '</h3><p>' + esc(it.d) + '</p>' + (it.adv ? '<p class="advn"><b>New adventure</b> ' + esc(it.adv) + '</p>' : '') + '<div class="meta">' + (it.lv || []).slice(0, 3).map(function (l) { return '<span class="tag ' + tagFor(it.tr) + '">' + l + '</span>'; }).join('') + ((it.lv || []).length > 3 ? '<span class="tag">+</span>' : '') + (it.tr === 'exam' ? '<span class="tag ex">Exam</span>' : it.tr === 'kids' ? '<span class="tag kd">Kids</span>' : '') + '</div></a>';
   }
   function lessonsOf(type) {   // course lessons of a kind, as cards
     var out = [];
@@ -1613,7 +1647,7 @@
         grp('🧠 Mind Lab', 'Daily mind training that uses every skill: words, grammar, memory and logic.', gl(['mind-lab', 'mind-lab-kids'])) +
         grp('⚔️ Play online', 'See who is online and challenge them: Chess, Connect Four, a Word Duel, or any IF Live game (Treasure Hunt, Cyber Heist, Kart Quest, Tug of War, Boss Battle and more), 1 vs 1 or up to 8 players.', gl(['arena'])) +
         grp('👥 Play together', 'For the class or a group of friends: one screen or everyone on their phones.', gl(['live', 'mafia-live', 'mystery-live'])) +
-        grp('♟️ Board games', 'Card and board games for the class or friends on one screen: Word Tiles (like Scrabble), the business games City Tycoon (like Monopoly) and Money Map (like Cashflow), Alias, Taboo, Spyfall, Alibi and chess.', gl(['word-tiles', 'city-tycoon', 'money-map', 'alias', 'taboo', 'spyfall', 'alibi', 'chess-lessons', 'chess'])) +
+        grp('♟️ Board games', 'Card and board games for the class or friends on one screen: Word Tiles (like Scrabble), the business games City Tycoon and Money Map, Alias, Taboo, Spyfall, Alibi and chess.', gl(['word-tiles', 'city-tycoon', 'money-map', 'alias', 'taboo', 'spyfall', 'alibi', 'chess-lessons', 'chess'])) +
         grp('🏁 Adventure and racing', 'Play alone at your own level.', adv, adv.map(function (x) { return levelRow(x.id, x.id, true, kidsOK); }).join(''));
       return;
     }
@@ -1648,7 +1682,7 @@
     if (!canOpen(it)) {
       if (!meLoaded) { view().innerHTML = '<p style="text-align:center;margin-top:40px">Loading…</p>'; return; }
       if (S.cls && access().signed) { view().innerHTML = '<div class="join"><span class="ic">🏫</span><h2>' + esc(it.t) + '</h2><p>This isn\'t part of your class. You can open everything for your class and level: ' + esc(mine().map(function (k) { return SNAME[k]; }).join(', ')) + '.</p><div class="row" style="justify-content:center"><a class="btn gold" href="#/">Back to my class</a></div></div>'; return; }
-      view().innerHTML = '<div class="join"><span class="ic">' + it.icon + '</span><h2>' + esc(it.t) + '</h2><p>This is part of the full IF App. Create a free account (it takes a minute) to open it — you also get the first two units of every course and 7 days of full access.</p>' +
+      view().innerHTML = '<div class="join"><span class="ic">' + it.icon + '</span><h2>' + esc(it.t) + '</h2>' + (it.adv ? '<p class="advn"><b>New adventure</b> ' + esc(it.adv) + '</p>' : '') + '<p>This is part of the full IF App. Create a free account (it takes a minute) to open it — you also get the first two units of every course and 7 days of full access.</p>' +
         '<div class="row" style="justify-content:center;gap:10px;flex-wrap:wrap"><a class="btn gold" href="' + JOIN + '">Create a free account</a><a class="btn ghost" href="/me/#/login?next=' + encodeURIComponent('/app/#/play/' + it.id) + '">Sign in</a></div>' +
         '<p class="note">🎟 Have a guest pass from IF Academy? <a href="/pass/">Scan your QR code again or type your code</a>: every game opens for 3 days.</p>' +
         '<p class="note">Free without an account: the first unit of every course, the placement test, joining a class game (IF Live), the IELTS Centre and three vocabulary courses.</p>' +
@@ -1787,6 +1821,7 @@
   function go(h) { if (location.hash === h) route(); else location.hash = h; }
   function route() {
     try { speechSynthesis.cancel(); } catch (e) {}
+    ixcClose();
     actPlayEnd();
     if (ME && Date.now() - gateAt > 20000) loadGate();
     var fb = $('#fb'); if (fb) fb.remove();
@@ -1798,7 +1833,7 @@
       var tp = $('.top'); if (tp) document.documentElement.style.setProperty('--toph', tp.offsetHeight + 'px');
       var BB = window.Telegram && Telegram.WebApp && Telegram.WebApp.BackButton;
       if (BB && Telegram.WebApp.initData) {
-        if (!window.__ifBB) { window.__ifBB = 1; BB.onClick(function () { var px = $('#px'); if (px) px.click(); else if (window.IF_BACK()) return; else if (history.length > 1) history.back(); else go('#/'); }); }
+        if (!window.__ifBB) { window.__ifBB = 1; BB.onClick(function () { var px = $('#px') || ixcBack(); if (px) px.click(); else if (window.IF_BACK()) return; else if (history.length > 1) history.back(); else go('#/'); }); }
         if (p[0]) BB.show(); else BB.hide();
       }
     } catch (e) {}

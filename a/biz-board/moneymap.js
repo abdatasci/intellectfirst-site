@@ -1,4 +1,4 @@
-/* IF Money Map — an original personal-finance board game for business English (like Cashflow, with IF's own jobs,
+/* IF Money Map — an original personal-finance board game for business English (with IF's own jobs,
    deals, board and numbers). Each player starts with a job, a salary and monthly expenses. Buy assets that pay
    passive income; when your passive income is bigger than your expenses, you are financially free and win.
    Every card teaches a money word; each player's income statement and balance sheet are always on screen.
@@ -247,7 +247,7 @@
   function setup() {
     var saved = null; try { saved = JSON.parse(localStorage.getItem('moneymap')); } catch (e) {}
     var mins = 40;
-    B.setupForm({ title: 'IF Money Map', lead: 'Get a job, pay your bills, buy assets — and escape the 9-to-5. Learn the English of money. <span class="mini">Like Cashflow, with our own jobs, deals and board.</span>',
+    B.setupForm({ title: 'IF Money Map', lead: 'Get a job, pay your bills, buy assets — and escape the 9-to-5. Learn the English of money.',
       speakLabel: 'Speaking bonus: +$100 when you explain your decision to the class in English', speakDefault: true,
       extra: '<h3>Game length</h3><div class="seg" id="len">' + [[30, '30 min'], [40, '40 min'], [60, '60 min'], [0, 'No limit']].map(function (x) { return '<button data-v="' + x[0] + '"' + (x[0] === mins ? ' class="on"' : '') + '>' + x[1] + '</button>'; }).join('') + '</div>',
       bind: function () { $('#len').onclick = function (e) { var b = e.target.closest('button'); if (!b) return; mins = +b.dataset.v; this.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); }); }; },

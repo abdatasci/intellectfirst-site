@@ -289,8 +289,11 @@
   async function resumeGame(saved) {
     H = saved;
     try { var r = L.local ? { token: null } : await L.api('token', { pin: H.pin, as: 'host' }); await connect(r.token); }
-    catch (e) { L.ls.set('live.host', null); return vSetup(); }
-    if (H.phase === 'q') { H.i--; return next(); }
+    catch (e) {
+      H = null; if (e.code === 'room') { L.ls.set('live.host', null); return vSetup(); }   // the room is closed: nothing to go back to
+      await vSetup(); var rb = $('#resume'); if (rb) rb.parentNode.insertAdjacentHTML('beforeend', '<div class="err" role="alert">No connection. The game and all scores are safe on this computer: check the internet and press "Resume it" again.</div>'); return;
+    }
+    if (H.phase === 'q') { var sent = H.ans; H.i--; next(); H.ans = sent || {}; save(); if (Object.keys(H.ans).length >= activeCount()) return reveal(); render(); return push(true); }   // the question starts again, answers already given count
     render(); push(true);
     if (H.phase === 'race' || H.phase === 'match') raceLoop();
   }
@@ -351,6 +354,7 @@
       return;
     }
     if (name === 'race' && H.phase === 'race') {
+      if ((+d.n || 0) < p.answered) { if (Date.now() - (p.told || 0) > 5000) { p.told = Date.now(); sendQs(); } return; }   // a phone that started again from zero: it gets its score back instead of wiping it
       p.score = Math.max(0, Math.min(+d.s || 0, 100000));
       p.correct = Math.max(p.correct, +d.ok || 0); p.answered = Math.max(p.answered, +d.n || 0); scheduleRender(); return;
     }
@@ -497,7 +501,7 @@
     var s = { phase: H.phase, mode: H.mode, title: H.title, pin: H.pin, i: H.i, n: H.qs.length, teams: L.TEAMS.slice(0, H.teamsN), roster: roster, you: you,
       board: rk.slice(0, full ? 40 : 10).map(function (p) { return [p.name, p.score, p.team, p.correct, p.answered, p.lf || '', p.pid]; }), tboard: teamBoard(), count: rk.length };
     var q = H.qs[H.i];
-    if (H.phase === 'q') { s.q = { p: q.p, o: q.o }; s.left = Math.max(0, H.time * 1000 - (Date.now() - H.qStart)); s.dur = H.time * 1000; s.answered = Object.keys(H.ans).length; }
+    if (H.phase === 'q') { s.q = { p: q.p, o: q.o }; s.left = Math.max(0, H.time * 1000 - (Date.now() - H.qStart)); s.dur = H.time * 1000; s.got = Object.keys(H.ans); s.answered = s.got.length; }
     if (H.phase === 'reveal' || H.phase === 'board') {
       var counts = q.o.map(function () { return 0; }); Object.values(H.ans).forEach(function (a) { if (counts[a.c] != null) counts[a.c]++; });
       s.q = { p: q.p, o: q.o }; s.reveal = { a: q.a, counts: counts, x: q.x || '' }; s.answered = Object.keys(H.ans).length;
@@ -522,7 +526,10 @@
     if (now) return go();
     if (!pt) pt = setTimeout(go, 120);
   }
-  function sendQs() { BUS.pub('h', 'qs', { id: H.raceId, salt: H.salt, qs: H.qs.map(function (q) { return { p: q.p, o: q.o, h: L.hide(q.a, H.salt) }; }) }); }
+  function sendQs() {
+    var had = {}; H.order.forEach(function (pid) { var p = H.players[pid], n = Math.max(p.answered, p.lastN || 0); if (n) had[pid] = [p.score, p.correct, n, p.streak]; });   // so that a phone that comes back continues with its score
+    BUS.pub('h', 'qs', { id: H.raceId, salt: H.salt, had: had, qs: H.qs.map(function (q) { return { p: q.p, o: q.o, h: L.hide(q.a, H.salt) }; }) });
+  }
 
   function lobby() { H.phase = 'lobby'; save(); render(); push(true); }
   function begin() {

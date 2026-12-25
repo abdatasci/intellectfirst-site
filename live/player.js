@@ -73,19 +73,38 @@
   setInterval(function () { if (S.bus && (!S.st || !S.st.roster || !S.st.roster[S.pid])) hello(); }, 4000);
 
   /* ---------- host messages ---------- */
+  /* A race belongs to the phone and to the teacher's screen. The phone keeps a copy, so that loading the page again continues the race;
+     the teacher's list (d.had) helps when the copy is missing, for example on another phone. The one with more answers is right. */
+  function raceKey() { return 'live.r.' + S.pin; }
+  function raceKeep() { var R = S.race; if (R) L.ls.set(raceKey(), { id: R.id, order: R.order, i: R.i, s: R.s, ok: R.ok, n: R.n, streak: R.streak, lock: R.lock }); }
+  function raceStart(d) {
+    var R = S.race, fresh = !R || R.id !== d.id, had = d.had && d.had[S.pid], kept = fresh ? L.ls.get(raceKey()) : null;
+    if (fresh) {
+      R = S.race = { id: d.id, qs: d.qs, salt: d.salt, order: L.shuffle(d.qs.map(function (_, i) { return i; })), i: 0, s: 0, ok: 0, n: 0, streak: 0, lock: 0 };
+      if (kept && kept.id === d.id && Array.isArray(kept.order) && kept.order.length === d.qs.length) ['order', 'i', 's', 'ok', 'n', 'streak', 'lock'].forEach(function (k) { R[k] = kept[k]; });
+    }
+    if (had && had[2] > R.n) { R.s = had[0]; R.ok = had[1]; R.n = had[2]; R.streak = had[3] || 0; raceKeep(); return true; }
+    return fresh;
+  }
+  function raceSend() { var R = S.race; R.sent = Date.now(); raceKeep(); S.bus.pub('p', 'race', { pid: S.pid, s: R.s, ok: R.ok, n: R.n }); }
+  /* the teacher's screen shows another score than this phone: a message was lost, or one of them was away */
+  function raceCheck() {
+    var R = S.race, y = (S.st.you || {})[S.pid]; if (!R || !y || L.mode(S.st.mode).power || y[0] === Math.min(R.s, 100000) || Date.now() - (R.sent || 0) < 2500) return;
+    if (R.n) raceSend(); else { R.sent = Date.now(); S.bus.pub('p', 'need', { pid: S.pid }); }
+  }
   function onHost(name, d) {
-    if (name === 'qs') { if (!S.race || S.race.id !== d.id) S.race = { id: d.id, qs: d.qs, salt: d.salt, order: L.shuffle(d.qs.map(function (_, i) { return i; })), i: 0, s: 0, ok: 0, n: 0, streak: 0, lock: 0 }; if (S.st && S.st.phase === 'race' && !S.busy) vPlay(); return; }
+    if (name === 'qs') { if (raceStart(d) && S.st && S.st.phase === 'race' && !S.busy) vPlay(); return; }   // nothing new for this phone (the questions were sent for a classmate): its question stays on the screen
     if (name === 'ev') return onEvent(d);
     if (name !== 'st') return;
     var prev = S.st; S.st = d; d.at = Date.now();
     if (d.roster && d.roster[S.pid]) S.team = d.roster[S.pid][1];
     meChip();
     if (d.phase === 'lobby') return vWait();
-    if (d.phase === 'q') { if (!prev || prev.phase !== 'q' || prev.i !== d.i) return vQuestion(); return; }
+    if (d.phase === 'q') { if (!prev || prev.phase !== 'q' || prev.i !== d.i) return vQuestion(); if (d.got && S.answered[d.i] != null && d.got.indexOf(S.pid) < 0 && Date.now() - S.sent > 2500) ansSend(d.i); return; }
     if (d.phase === 'reveal' || d.phase === 'board') return vResult();
-    if (d.phase === 'race') { if (!S.race) { S.bus.pub('p', 'need', { pid: S.pid }); return vWait('Get ready…'); } if (!prev || prev.phase !== 'race') vPlay(); else raceTop(); return; }
+    if (d.phase === 'race') { if (!S.race) { S.bus.pub('p', 'need', { pid: S.pid }); return vWait('Get ready…'); } if (!prev || prev.phase !== 'race') vPlay(); else raceTop(); raceCheck(); return; }
     if (d.phase === 'match') return vMatch(prev);
-    if (d.phase === 'end') { S.busy = false; return vEnd(); }
+    if (d.phase === 'end') { L.ls.set(raceKey(), null); S.busy = false; return vEnd(); }
   }
   function teamTag() { var t = S.team; return t >= 0 && S.st && S.st.teams && S.st.teams.length ? '<div class="teamtag" style="background:' + L.HEX[t] + '">' + esc(S.st.teams[t]) + '</div>' : ''; }
   function vWait(msg) {
@@ -96,7 +115,8 @@
 
   /* ---------- classic question ---------- */
   function vQuestion() {
-    var d = S.st, q = d.q, mine = S.answered[d.i];
+    var d = S.st, q = d.q; if (S.answered[d.i] == null && d.got && d.got.indexOf(S.pid) >= 0) S.answered[d.i] = -1;   // answered before this page was loaded again
+    var mine = S.answered[d.i];
     if (mine != null) return show('<div class="wait"><div class="pulse"></div><h2>Answer sent</h2><p>Wait for the others…</p></div>');
     var long = L.isLong(q.o);
     show('<div class="pq"><div class="meta"><span>Question ' + (d.i + 1) + ' / ' + d.n + '</span><span id="tl"></span></div>' +
@@ -105,14 +125,15 @@
     view.querySelectorAll('.opt').forEach(function (b) {
       b.onclick = function () {
         var k = +b.dataset.k; if (S.answered[d.i] != null) return;
-        S.answered[d.i] = k; S.bus.pub('p', 'ans', { pid: S.pid, q: d.i, c: k });
+        S.answered[d.i] = k; ansSend(d.i);
         if (navigator.vibrate) navigator.vibrate(30);
         view.querySelectorAll('.opt').forEach(function (x) { x.classList.add(x === b ? 'pick' : 'dim'); });
-        setTimeout(vQuestion, 250);
+        setTimeout(function () { if (S.st.phase === 'q' && S.st.i === d.i) vQuestion(); }, 250);   // only if the teacher has not moved on in the meantime
       };
     });
     tick();
   }
+  function ansSend(i) { S.sent = Date.now(); S.bus.pub('p', 'ans', { pid: S.pid, q: i, c: S.answered[i] }); }
   function tick() {
     var el = $('#tl'); if (!el || !S.st || S.st.phase !== 'q') return;
     var left = Math.max(0, Math.ceil((S.st.left - (Date.now() - S.st.at)) / 1000)); el.textContent = left + ' s';
@@ -164,8 +185,8 @@
           var lk = $('#lk'); if (lk) lk.textContent = fine ? 'Wrong! −' + L.fmtN(fine) + ' ' + (power ? L.mode(S.st.mode).cur : 'points') : 'Wait a moment…';
         }
         R.i++;
-        if (power) { S.bus.pub('p', 'res', { pid: S.pid, ok: ok, n: R.n }); if (ok) { S.busy = true; return setTimeout(reward, 350); } return setTimeout(vPlay, 1500); }
-        S.bus.pub('p', 'race', { pid: S.pid, s: R.s, ok: R.ok, n: R.n });
+        if (power) { raceKeep(); S.bus.pub('p', 'res', { pid: S.pid, ok: ok, n: R.n }); if (ok) { S.busy = true; return setTimeout(reward, 350); } return setTimeout(vPlay, 1500); }
+        raceSend();
         if (S.st.drive) return setTimeout(function () { if (S.st && S.st.phase === 'race') drive(ok); }, ok ? 250 : 1500);
         setTimeout(vRace, ok ? 180 : 1500);
       };
@@ -189,12 +210,12 @@
     var end = function () {
       if (over) return; over = true; removeEventListener('keydown', key);
       R.s = Math.max(0, R.s + got);
-      if (S.bus && got) S.bus.pub('p', 'race', { pid: S.pid, s: R.s, ok: R.ok, n: R.n });
+      if (S.bus && got) raceSend();
       if (S.st && S.st.phase === 'race') vRace();
     };
     (function frame(now) {
       if (over) return;
-      if (!cv.isConnected || !S.st || S.st.phase !== 'race') { over = true; removeEventListener('keydown', key); R.s = Math.max(0, R.s + got); return; }
+      if (!cv.isConnected || !S.st || S.st.phase !== 'race') { over = true; removeEventListener('keydown', key); R.s = Math.max(0, R.s + got); raceKeep(); return; }
       var dt = Math.min(.05, (now - last) / 1000), el = now - t0; last = now;
       if (el >= DUR) return end();
       requestAnimationFrame(frame);

@@ -2,6 +2,7 @@
 // Works for every teacher — with a website account, or connected only by the phone number in their teacher record
 // (Admin → Teachers), which links the chat as 'tid:<teacherId>'. Everything is saved in the same lesson log the website
 // uses, so clock-ins and registers appear at once on the admin pages (Admin → Lessons, hours, IF Admin attendance).
+import { createHash } from 'node:crypto';
 import { getStore } from '@netlify/blobs';
 import { doc, loadChanges, saveChanges, inClass, tg, tgSend, local, getLinks, addNote, uidsByStudent, hidePrivate } from './bot-core.mjs';
 import { lessonsOn, loadLog, checkIn, saveRegister, today, EARLY_MIN } from './lessons.mjs';
@@ -51,11 +52,20 @@ const MARK = { '': '⬜', on: '✅', late: '⏰', exc: '❌', abs: '🟡' };
 const NEXT = { '': 'on', on: 'late', late: 'exc', exc: 'abs', abs: 'on' };
 const MARK_WORD = { on: 'present', late: 'late', exc: 'absent (EA)', abs: 'late cancellation (UA)' };
 
-async function findLesson(key) {
-  const [cid, date, start] = String(key).split('|'); if (!cid || !/^\d{4}-\d{2}-\d{2}$/.test(date || '')) return null;
+/* Telegram refuses a whole message if any button carries more than 64 bytes (BUTTON_DATA_INVALID). The key of a moved lesson
+   of a private student ("c-pv-<uid>|date|time|m~date~time") is longer, so long keys travel as "#date|hash" and findLesson
+   looks the lesson up again. Every button that carries a lesson key must be built with lessonData. */
+const keyHash = key => createHash('sha256').update(String(key)).digest('hex').slice(0, 20);
+export const lessonData = (prefix, key) => {
+  const full = `${prefix}:${key}`;
+  return Buffer.byteLength(full) <= 64 ? full : `${prefix}:#${String(key).split('|')[1]}|${keyHash(key)}`;
+};
+export async function findLesson(key) {
+  const short = String(key).match(/^#(\d{4}-\d{2}-\d{2})\|([0-9a-f]{20})$/);
+  const date = short ? short[1] : String(key).split('|')[1]; if (!/^\d{4}-\d{2}-\d{2}$/.test(date || '')) return null;
   const classes = await doc('classes');
-  const l = lessonsOn(classes, date, await loadChanges()).find(x => x.key === key && !x.cancelled && !x.movedTo);
-  return l ? { lesson: l, cls: classes.find(c => c.id === cid), start } : null;
+  const l = lessonsOn(classes, date, await loadChanges()).find(x => (short ? keyHash(x.key) === short[2] : x.key === key) && !x.cancelled && !x.movedTo);
+  return l ? { lesson: l, cls: classes.find(c => c.id === l.classId), start: l.start } : null;
 }
 async function roster(cls) {
   return (await doc('students')).filter(s => inClass(cls, s) && !/withdrawn|finished|frozen/i.test(s.status || ''))
@@ -66,8 +76,8 @@ const mine = (p, l) => canAll(p) || (p.teacherId && p.teacherId === l.teacherId)
 /** Buttons for one lesson, by its state. */
 export function lessonButtons(l, e) {
   if (e?.cancelled) return [];
-  if (!e?.checkIn) return [[{ text: '✅ Clock in', callback_data: 'ci:' + l.key }, { text: '❌ Cancel lesson', callback_data: 'lx:' + l.key }], [{ text: '↪️ Reschedule', callback_data: 'mv:' + l.key }]];
-  return [[{ text: e.takenAt ? '📋 Change register' : '📋 Take register', callback_data: 'ro:' + l.key }]];
+  if (!e?.checkIn) return [[{ text: '✅ Clock in', callback_data: lessonData('ci', l.key) }, { text: '❌ Cancel lesson', callback_data: lessonData('lx', l.key) }], [{ text: '↪️ Reschedule', callback_data: lessonData('mv', l.key) }]];
+  return [[{ text: e.takenAt ? '📋 Change register' : '📋 Take register', callback_data: lessonData('ro', l.key) }]];
 }
 function lessonLine(l, e, tName) {
   const st = e?.cancelled ? '— cancelled' : e?.takenAt ? '· clocked in, register taken ✓' : e?.checkIn ? `· clocked in ${hm(e.checkIn)}${e.lateMin > 0 ? ` (${e.lateMin} min late)` : ''}` : '· not clocked in yet';
@@ -168,7 +178,7 @@ export async function staffCallback(q, uid, p) {
     if (!mine(p, f.lesson)) { await answer(q, 'This is another teacher\'s lesson.', true); return true; }
     const L0 = f.lesson, head = `↪️ Reschedule ${L0.label}\nNow: ${dmy(L0.date)} · ${L0.start}${L0.end ? '–' + L0.end : ''}`;
     if (data.startsWith('mv:')) {
-      st.awaitingAny = true; await S().setJSON(`bot/mv/${chatId}`, st); await answer(q, '');
+      st.key = L0.key; st.awaitingAny = true; await S().setJSON(`bot/mv/${chatId}`, st); await answer(q, '');
       const days = []; for (let i = 0; i < 14; i++) days.push(addD(today(), i));
       const rows = []; for (let i = 0; i < days.length; i += 3) rows.push(days.slice(i, i + 3).map(d => ({ text: (d === L0.date ? '• ' : '') + dmy(d), callback_data: 'md:' + d })));
       rows.push([{ text: '↩ Keep it as it is', callback_data: 'mx' }]);
@@ -323,7 +333,7 @@ export async function startReschedule(chatId, p) {
   const CH = await loadChanges(), now = Date.now(), list = [];
   for (let i = 0; i < 8 && list.length < 24; i++) for (const l of lessonsOn(classes, addD(today(), i), CH)) if (!l.cancelled && !l.movedTo && Date.parse(l.at) > now - 3600e3 && list.length < 24) list.push(l);
   if (!list.length) return tgSend(chatId, 'No lessons in the next 7 days to reschedule.', { reply_markup: kbFor(p) });
-  return tgSend(chatId, '↪️ Which lesson do you want to move?', { reply_markup: { inline_keyboard: [...list.map(l => [{ text: `${dmy(l.date)} ${l.start} · ${l.label}`.slice(0, 60), callback_data: 'mv:' + l.key }]), [{ text: '↩ Close', callback_data: 'mx' }]] } });
+  return tgSend(chatId, '↪️ Which lesson do you want to move?', { reply_markup: { inline_keyboard: [...list.map(l => [{ text: `${dmy(l.date)} ${l.start} · ${l.label}`.slice(0, 60), callback_data: lessonData('mv', l.key) }]), [{ text: '↩ Close', callback_data: 'mx' }]] } });
 }
 /** The typed reason for a cancellation (after "✍️ Write the reason…"). Returns true if the message was used. */
 export async function cancelReasonText(chatId, text) {
@@ -473,9 +483,9 @@ export async function sendRegisterMenu(chatId, p) {
   const rows = [], lines = [];
   for (const l of all.slice(0, 20)) {
     const e = L[l.key] || {}, started = Date.parse(l.at) - EARLY_MIN * 60000 <= now, who = canAll(p) && l.teacherId !== p.teacherId ? ' · ' + tn(l.teacherId) : '';
-    if (e.takenAt) { lines.push(`📋 ${l.start} ${l.label}${who} — register taken ✓`); rows.push([{ text: `✏️ ${l.start} ${l.label} — change`.slice(0, 60), callback_data: 'ro:' + l.key }]); }
-    else if (e.checkIn || (canAll(p) && started)) { lines.push(`🟢 ${l.start} ${l.label}${who} — register open`); rows.push([{ text: `📋 ${l.start} ${l.label} — take register`.slice(0, 60), callback_data: 'ro:' + l.key }]); }
-    else if (started) { lines.push(`⚠️ ${l.start} ${l.label}${who} — clock in first`); rows.push([{ text: `✅ Clock in: ${l.start} ${l.label}`.slice(0, 60), callback_data: 'ci:' + l.key }]); }
+    if (e.takenAt) { lines.push(`📋 ${l.start} ${l.label}${who} — register taken ✓`); rows.push([{ text: `✏️ ${l.start} ${l.label} — change`.slice(0, 60), callback_data: lessonData('ro', l.key) }]); }
+    else if (e.checkIn || (canAll(p) && started)) { lines.push(`🟢 ${l.start} ${l.label}${who} — register open`); rows.push([{ text: `📋 ${l.start} ${l.label} — take register`.slice(0, 60), callback_data: lessonData('ro', l.key) }]); }
+    else if (started) { lines.push(`⚠️ ${l.start} ${l.label}${who} — clock in first`); rows.push([{ text: `✅ Clock in: ${l.start} ${l.label}`.slice(0, 60), callback_data: lessonData('ci', l.key) }]); }
     else lines.push(`⏳ ${l.start} ${l.label}${who} — opens at ${hm(new Date(Date.parse(l.at) - EARLY_MIN * 60000).toISOString())} (clock in first)`);
   }
   return tgSend(chatId, `📋 Registers today · ${date.slice(8)}.${date.slice(5, 7)}\n\n${lines.join('\n')}\n\nEvery student must be marked — or press ✅ All present. Saved to IF Admin straight away.`, { reply_markup: rows.length ? { inline_keyboard: rows } : kbFor(p) });
