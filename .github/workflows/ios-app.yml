@@ -7,10 +7,10 @@ on:
     paths: ['tools/ios-app/**', '.github/workflows/ios-app.yml']
 permissions:
   contents: read
-concurrency: { group: ios-app, cancel-in-progress: true }
+concurrency: { group: ios-app-b, cancel-in-progress: true }
 jobs:
   build:
-    runs-on: xcode-27
+    runs-on: macos-26   # the xcode-27 machines were too few and slow; both compile the app (Apple asks for the iOS 26 SDK or later)
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
@@ -47,7 +47,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: { name: built, path: /tmp/out.tgz, retention-days: 7, compression-level: 0 }
   release:
-    runs-on: xcode-27
+    runs-on: macos-26   # the xcode-27 machines were too few and slow; both compile the app (Apple asks for the iOS 26 SDK or later)
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
@@ -79,15 +79,14 @@ jobs:
         device: [iphone, ipad]
         part:
           - { name: pictures }
-          - { name: release, test: testReleaseTouch, net: offline }
-          - { name: turn, test: testReleaseTurn }
+          - { name: release-turn, test: 'testReleaseTouch testReleaseTurn', net: offline }
           - { name: access, test: testReleaseAccess }
           - { name: castle-road, test: testFinish, games: 'castle,road', net: offline }
           - { name: street-cases, test: testFinish, games: 'street,cases', net: offline }
           - { name: chess, test: testFinish, games: chess, net: offline }
           - { name: bay, test: testFinish, games: bay, net: offline }
     name: ${{ matrix.device }} ${{ matrix.part.name }}
-    runs-on: xcode-27
+    runs-on: macos-26   # the xcode-27 machines were too few and slow; both compile the app (Apple asks for the iOS 26 SDK or later)
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
@@ -103,7 +102,7 @@ jobs:
         env: { LIMIT: 1300 }
         run: |
           APP=/tmp/out/App.app; [ '${{ matrix.part.test }}' = testFinish ] && APP=/tmp/out/qa/App.app
-          bash tools/ios-app/test/ios/run.sh $APP /tmp/out/tests ${{ matrix.device }} ${{ matrix.part.test }} '${{ matrix.part.games }}' ${{ matrix.part.net }}
+          bash tools/ios-app/test/ios/run.sh $APP /tmp/out/tests ${{ matrix.device }} '${{ matrix.part.test }}' '${{ matrix.part.games }}' ${{ matrix.part.net }}
       - name: Small copies in the log, for a reader who can't open the artifact
         if: always()
         run: for f in /tmp/pictures/*.png; do sips -s format jpeg -s formatOptions 60 -Z 760 "$f" --out /tmp/small.jpg >/dev/null && echo "PIC $(basename "$f" .png) $(base64 -i /tmp/small.jpg | tr -d '\n')"; done

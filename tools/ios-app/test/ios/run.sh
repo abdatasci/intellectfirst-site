@@ -12,9 +12,9 @@ if [ "$OFF" = offline ]; then
   { echo 'set skip on lo0'; for a in $gh; do echo "pass out quick proto tcp to $a"; echo "pass in quick proto tcp from $a"; done; echo 'block drop quick all'; } > /tmp/cut.pf
   (sleep 1500; sudo pfctl -d) >/dev/null 2>&1 & TIMER=$!; trap 'sudo pfctl -d >/dev/null 2>&1' EXIT; sudo pfctl -f /tmp/cut.pf -e 2>&1 | grep -vi 'altq\|flush\|present\|^$'; curl -sS -m 6 -o /dev/null https://www.apple.com 2>&1 | head -1 | sed 's/^/the Mac without network: /'
 fi
-R=$(ls "$T"/Build/Products/*.xctestrun | head -1); set -o pipefail
-TEST_RUNNER_DEVICE=$NAME TEST_RUNNER_OUT=$OUT TEST_RUNNER_GAMES="$GAMES" TEST_RUNNER_LIMIT="${LIMIT:-900}" TEST_RUNNER_OFFLINE=$([ "$OFF" = offline ] && echo 1 || echo 0) xcodebuild test-without-building -xctestrun "$R" -destination "id=$u" -only-testing:"PlayTests/PlayTests/$TEST" -resultBundlePath "/tmp/result-$RANDOM" > /tmp/test.log 2>&1 & X=$!
+ONLY=(); for t in $TEST; do ONLY+=(-only-testing:"PlayTests/PlayTests/$t"); done; R=$(ls "$T"/Build/Products/*.xctestrun | head -1); set -o pipefail
+TEST_RUNNER_DEVICE=$NAME TEST_RUNNER_OUT=$OUT TEST_RUNNER_GAMES="$GAMES" TEST_RUNNER_LIMIT="${LIMIT:-900}" TEST_RUNNER_OFFLINE=$([ "$OFF" = offline ] && echo 1 || echo 0) xcodebuild test-without-building -xctestrun "$R" -destination "id=$u" "${ONLY[@]}" -resultBundlePath "/tmp/result-$RANDOM" > /tmp/test.log 2>&1 & X=$!; tail -n +1 -F /tmp/test.log 2>/dev/null | grep --line-buffered -E '^PLAY|error:|Test Case.*(passed|failed)' | cut -c1-900 & Y=$!   # shown at once, so that a stopped job still tells what it did
 # what the app itself opens on the network while the test runs (0 is expected)
 while kill -0 $X 2>/dev/null; do sleep 20; n=$(lsof -nP -i -a -c App -c 'com.apple.WebKit' 2>/dev/null | grep -cE '^(App|com\.apple\.WebKit)' ); [ "$n" = 0 ] || { log "open sockets of the app and its web view: $n"; lsof -nP -i -a -c App -c 'com.apple.WebKit' | head -5; }; done; wait $X; r=$?
 if [ "$OFF" = offline ]; then sudo pfctl -d 2>&1 | grep -i disabled; kill $TIMER 2>/dev/null; sleep 5; fi
-grep -E '^PLAY|error:|Test Case.*(passed|failed)|XCTAssert' /tmp/test.log | cut -c1-900; [ $r = 0 ] || { log "test ended with $r"; tail -25 /tmp/test.log | cut -c1-300; }; exit $r
+sleep 2; kill $Y 2>/dev/null; [ $r = 0 ] || { log "test ended with $r"; tail -25 /tmp/test.log | cut -c1-300; }; exit $r
