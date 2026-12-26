@@ -682,8 +682,11 @@ export default async (req) => {
   // signed link to a booklet, worksheet or answer key (10 minutes), made by material/<name>?link=1 below
   if (path.startsWith('mat/') && method === 'GET') {
     const M = await import('../lib/materials.mjs'), mat = M.checkSigned(path);
-    return mat ? M.send(mat.id) : fail(403, 'link');
+    if (!mat || (mat.key && !M.mayOpenKey(await getProfile(mat.uid), mat.uid, await doc('teachers')))) return fail(403, 'link');
+    return M.send(mat.id);
   }
+  // which store this copy of the site uses for booklets and keys: 'materials' or, on a test version, 'materials-preview'
+  if (path === 'material-store' && method === 'GET') return json({ store: (await import('../lib/materials.mjs')).storeName() });
   // signed PDF link (10 minutes): Telegram's own downloader fetches it without the site's sign-in cookie
   const sdl = path.match(/^dl\/([a-z0-9-]+)\/(\d+)\.([a-f0-9]{32})\.pdf$/);
   if (sdl && method === 'GET') {
@@ -797,7 +800,7 @@ export default async (req) => {
       if (await AS.stampActivity(profile, s0, uid)) await putProfile(uid, profile);
       if (s0) { const r = await AS.activityOf(s0, AS.thisMonth(), { uid }); actNow = { ...r, need: AS.ACT_NEED, from: AS.ACT_FROM, last: profile.act || null }; }
     }
-    const out = { user: { id: uid, email: user.email, name: profile?.name || user.name || '' }, profile, access: tier(profile), membership: await membership(), ...(actNow ? { activity: actNow } : {}) };
+    const out = { user: { id: uid, email: user.email, name: profile?.name || user.name || '' }, profile, access: tier(profile), keys: isStaff(profile?.role) && (await import('../lib/materials.mjs')).mayOpenKey(profile, uid, await doc('teachers')), membership: await membership(), ...(actNow ? { activity: actNow } : {}) };
     if (profile?.studentId) {
       const s = (await doc('students')).find(x => x.id === profile.studentId);
       const all = await doc('classes'), classes = addAccountClasses(all.filter(c => inClass(c, s)), all, uid);
@@ -957,8 +960,8 @@ export default async (req) => {
     return !!s && !/withdrawn|finished|frozen/i.test(s.status || '') && (await doc('classes')).some(c => inClass(c, s));
   };
   // the Resources panel beside a lesson: its worksheet, teacher key and links (lib/resources.mjs)
-  if (path.startsWith('resources/')) return resourcesRoute({ path: path.slice(10), method, profile, inOpenClass });
-  // booklets, worksheets (students and teachers) and answer keys (teachers only): lib/materials.mjs says who may open what
+  if (path.startsWith('resources/')) return resourcesRoute({ path: path.slice(10), method, profile, uid, teachers: () => doc('teachers'), inOpenClass });
+  // booklets, worksheets (students and teachers) and answer keys (the director and verified teachers only): lib/materials.mjs says who may open what
   if (path.startsWith('material/') || path.startsWith('material-admin/')) {
     const M = await import('../lib/materials.mjs'), mat = M.parse(path.slice(path.indexOf('/') + 1));
     if (!mat) return fail(404, 'none');
@@ -967,11 +970,11 @@ export default async (req) => {
       return method === 'PUT' ? M.put(mat.id, url, req) : fail(405, 'method');
     }
     if (method !== 'GET') return fail(405, 'method');
-    if (!M.mayOpen(mat, profile, !mat.key && await inOpenClass())) return fail(403, mat.key ? 'teachers' : 'members');
+    if (!M.mayOpen(mat, profile, !mat.key && await inOpenClass(), mat.key && M.mayOpenKey(profile, uid, await doc('teachers')))) return fail(403, mat.key ? 'teachers' : 'members');
     if (!(await M.info(mat.id))) return fail(404, 'missing');
     if (url.searchParams.get('check')) return json({ ok: true });
     if (url.searchParams.get('link')) {
-      const p = M.signedPath(mat.id); if (!p) return fail(503, 'link');
+      const p = M.signedPath(mat.id, uid); if (!p) return fail(503, 'link');
       return json({ url: url.origin + p, name: `IF Academy - ${mat.id}.pdf` });
     }
     return M.send(mat.id);

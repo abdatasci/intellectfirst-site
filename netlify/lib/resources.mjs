@@ -7,12 +7,13 @@ import { isStaff } from './codes.mjs';
 
 const json = (o, status = 200) => Response.json(o, { status, headers: { 'Cache-Control': 'private, no-store' } });
 
-export async function resourcesRoute({ path, method, profile, inOpenClass }) {
+export async function resourcesRoute({ path, method, profile, uid, teachers, inOpenClass }) {
   if (method !== 'GET') return json({ error: 'method' }, 405);
   const l = Object.hasOwn(REG.lessons, path) ? REG.lessons[path] : null;
   if (!l) return json({ error: 'none' }, 404);
   const staff = isStaff(profile?.role), inClass = !staff && await inOpenClass(), files = [];
-  const open = l.files.map(f => ({ ...f, key: M.parse(f.id).key })).filter(f => M.mayOpen(f, profile, inClass));
+  const keyOk = M.mayOpenKey(profile, uid, staff ? await teachers() : []);
+  const open = l.files.map(f => ({ ...f, key: M.parse(f.id).key })).filter(f => M.mayOpen(f, profile, inClass, keyOk));
   if (!open.length) return json({ error: 'members' }, 403);
   for (const f of open) {   // a student never learns that a teacher file exists, and never sees an empty item
     const ready = !!(await M.info(f.id));

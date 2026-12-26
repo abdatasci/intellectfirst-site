@@ -6,11 +6,11 @@ process.env.IFADMIN_SYNC_KEY = 'fx'.repeat(20);
 const B = globalThis.__B = {}, put = (n, k, v) => (B[n] = B[n] || new Map()).set(k, JSON.stringify(v)), iso = d => new Date(Date.now() + d * 864e5).toISOString();
 const ACC = {
   director: { role: 'admin', teacherId: 't-abdoulie' }, manager: { role: 'admin', teacherId: 't-fx-manager' }, teacher: { role: 'teacher', teacherId: 't-fx' },
-  student: { role: 'student', track: 'if', studentId: 'fx-s1' }, lapsed: { role: 'student', track: 'if', studentId: 'fx-s1', freeUntil: iso(-1) }, left: { role: 'student', track: 'if', studentId: 'fx-s2', limited: 'left' },
+  student: { role: 'student', track: 'if', studentId: 'fx-s1' }, lapsed: { role: 'student', track: 'if', studentId: 'fx-s1', freeUntil: iso(-1) }, unlinked: { role: 'teacher', teacherId: 't-fx' }, left: { role: 'student', track: 'if', studentId: 'fx-s2', limited: 'left' },
   paid: { role: 'guest', track: 'outside', paidUntil: iso(20) }, tutor: { role: 'guest', track: 'tutor', paidUntil: iso(20) }, trial: { role: 'guest', track: 'outside', trialUntil: iso(5) }, free: { role: 'guest', track: 'outside', trialUntil: iso(-3) }, investor: { role: 'investor' }
 };
 for (const [k, p] of Object.entries(ACC)) put('ielts', `u/fx-${k}/profile`, { name: 'FX ' + k, ...p });
-put('school', 'teachers', [{ id: 't-fx', name: 'FX Teacher' }]); put('school', 'classes', [{ id: 'c-fx', label: 'FX B1', group: 'fx-b1', teacherId: 't-fx' }]);
+put('school', 'teachers', [{ id: 't-fx', name: 'FX Teacher', uid: 'fx-teacher' }, { id: 't-fx-manager', name: 'FX Manager', uid: 'fx-manager' }]); put('school', 'classes', [{ id: 'c-fx', label: 'FX B1', group: 'fx-b1', teacherId: 't-fx' }]);
 put('school', 'students', [{ id: 'fx-s1', first: 'FX', last: 'One', status: 'active', classes: ['FX B1'], group: 'fx-b1' }, { id: 'fx-s2', first: 'FX', last: 'Two', status: 'withdrawn', classes: ['FX B1'], group: 'fx-b1' }]);
 const { default: handler } = await import('../../../netlify/functions/school-api.mjs'); const { parse } = await import('../../../netlify/lib/materials.mjs');
 async function call(who, path, method = 'GET', body) {
@@ -19,7 +19,7 @@ async function call(who, path, method = 'GET', body) {
 }
 let pass = 0, fail = 0; const ok = (c, m) => { if (c) pass++; else { fail++; console.log('FAIL', m); } };
 const is = async (who, path, want, method, body) => { const r = await call(who, path, method, body); ok(r.s === want, `${who || 'signed out'} ${method || 'GET'} ${path} → ${r.s} (want ${want})`); return r; };
-const L = 'resources/ge-b1/u1/a', W = 'ge-b1-1a-worksheet', K = 'ge-b1-1a-key', staff = ['director', 'manager', 'teacher'], learners = ['student', 'lapsed', 'paid'], none = ['left', 'trial', 'free', 'investor'];
+const L = 'resources/ge-b1/u1/a', W = 'ge-b1-1a-worksheet', K = 'ge-b1-1a-key', learners = ['student', 'lapsed', 'paid'], none = ['left', 'trial', 'free', 'investor'];
 
 { // the browser's short map, the registry, the file names, the decks and the speaking cards all name the same lesson
   const reg = JSON.parse(readFileSync('netlify/lib/resources.json', 'utf8')).lessons, map = new Function('return ' + readFileSync('resources.js', 'utf8').match(/var LESSONS = (\{.*?\});/)[1])();
@@ -30,11 +30,13 @@ const L = 'resources/ge-b1/u1/a', W = 'ge-b1-1a-worksheet', K = 'ge-b1-1a-key', 
     ok(decks.some(d => d.id === l.deck && d.book === 'b-' + c), k + ' slides exist'); ok(l.files.map(f => f.id).join() === `${l.deck}-worksheet,${l.deck}-key`, k + ' files named after the slides'); ok(!parse(l.files[0].id).key && parse(l.files[1].id).key, k + ' the key is a teacher file');
   }
 }
-for (const w of staff) { const r = await is(w, L, 200); ok(r.j.files.length === 2 && r.j.files.every(f => !f.ready), w + ' sees what is missing'); }
+// director, 27 Dec 2026: the teacher file is for the director and verified teachers only
+const keys = ['director', 'teacher'], noKey = ['manager', 'unlinked'];
+for (const w of [...keys, ...noKey]) { const r = await is(w, L, 200), n = keys.includes(w) ? 2 : 1; ok(r.j.files.length === n && r.j.files.every(f => !f.ready), w + ' sees what is missing'); }
 for (const w of learners) { const r = await is(w, L, 200); ok(r.j.files.length === 0, w + ' sees no empty item'); }
 for (const id of [W, K]) { const b = Buffer.from('%PDF-1.7 ' + id); await is('director', `material-admin/${id}?v=v00001&part=0`, 200, 'PUT', b); await is('director', `material-admin/${id}?v=v00001&parts=1&size=${b.length}`, 200, 'PUT'); }
-for (const w of [...staff, 'tutor']) { const r = await is(w, L, 200); ok(r.j.files.length === 2 && r.j.files.every(f => f.ready) && r.j.files[1].teacher, w + ' sees both files'); ok(!!r.j.canAdd === (w === 'director'), w + ' add button'); ok((await is(w, 'material/' + K, 200)).t.includes(K), w + ' opens the key'); }
-for (const w of learners) { const r = await is(w, L, 200); ok(r.j.files.length === 1 && r.j.files[0].id === W, w + ' sees the worksheet only'); ok(!/teacher|answer|-key/i.test(r.t), w + ': the answer never mentions the teacher file'); ok((await is(w, 'material/' + W, 200)).t.includes(W), w + ' opens the worksheet'); await is(w, 'material/' + K, 403); await is(w, 'material/' + K + '?link=1', 403); }
+for (const w of keys) { const r = await is(w, L, 200); ok(r.j.files.length === 2 && r.j.files.every(f => f.ready) && r.j.files[1].teacher, w + ' sees both files'); ok(!!r.j.canAdd === (w === 'director'), w + ' add button'); ok((await is(w, 'material/' + K, 200)).t.includes(K), w + ' opens the key'); }
+for (const w of [...learners, ...noKey, 'tutor']) { const r = await is(w, L, 200); ok(r.j.files.length === 1 && r.j.files[0].id === W && !r.j.canAdd, w + ' sees the worksheet only'); ok(!/teacher|answer|-key/i.test(r.t), w + ': the answer never mentions the teacher file'); ok((await is(w, 'material/' + W, 200)).t.includes(W), w + ' opens the worksheet'); await is(w, 'material/' + K, 403); await is(w, 'material/' + K + '?link=1', 403); }
 for (const w of none) { await is(w, L, 403); await is(w, 'material/' + W, 403); await is(w, 'material/' + K, 403); }
 for (const p of [L, 'material/' + W, 'material/' + K]) await is(null, p, 401);
 ok(!(await call('paid', L)).j.deck, 'paid online learner: no link to classroom slides they cannot open'); ok((await call('student', L)).j.deck === 'ge-b1-1a', 'student: link to the slides');
