@@ -1,6 +1,6 @@
 #!/bin/bash
 # simulator.sh <App.app> <pictures folder> iphone|ipad
-# Installs the app on one simulator, opens every tab and all six games by link, and saves a picture of each. Every step has a time limit.
+# Installs the app on one simulator, opens every tab and all six games by launch argument, and saves a picture of each. Every step has a time limit.
 set -u; APP="$1"; OUT="$2"; NAME="$3"; ID=com.intellectfirst.games; mkdir -p "$OUT"
 case "$NAME" in iphone) DEV='iPhone 17 (';; ipad) DEV='iPad Pro 13-inch';; *) echo "iphone or ipad?"; exit 1;; esac
 log() { echo "$(date +%T) $NAME: $*"; }
@@ -11,8 +11,7 @@ log booted; lim 30 xcrun simctl status_bar "$u" override --time 9:41 --batterySt
 lim 120 xcrun simctl install "$u" "$APP" || exit 1; log installed; lim 90 xcrun simctl launch "$u" $ID || exit 1; sleep 12
 pic() { lim 60 xcrun simctl io "$u" screenshot "$OUT/$NAME-$1.png" >/dev/null 2>&1; log "picture $1"; }
 pic 0-play
-for t in progress settings; do lim 60 xcrun simctl openurl "$u" "ifgames://tab/$t"; sleep 4; pic "1-$t"; done
-for g in bay castle chess street road cases; do
-  lim 30 xcrun simctl terminate "$u" $ID; lim 60 xcrun simctl launch "$u" $ID >/dev/null; sleep 5; lim 60 xcrun simctl openurl "$u" "ifgames://play/$g"; sleep 20; pic "2-$g"
-done
+show() { lim 60 xcrun simctl terminate "$u" $ID; lim 60 xcrun simctl launch "$u" $ID -CapacitorStorage.start "ifgames://$1" >/dev/null; sleep "$2"; pic "$3"; }
+show tab/progress 7 1-progress; show tab/settings 7 1-settings
+for g in bay castle chess street road cases; do show play/$g 25 "2-$g"; done
 lim 60 xcrun simctl spawn "$u" launchctl list | grep -q "$ID" && log "still running at the end" || { log "the app stopped"; exit 1; }
