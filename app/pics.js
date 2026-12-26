@@ -42,13 +42,17 @@
     cat:'🐱',dog:'🐶',fish:'🐟',bird:'🐦',snake:'🐍',spider:'🕷️',apple:'🍎',banana:'🍌',cake:'🎂',icecream:'🍦',egg:'🥚',carrot:'🥕',ball:'⚽',kite:'🪁',car:'🚗',robot:'🤖',balloon:'🎈',teddy:'🧸',star:'⭐',heart:'❤️',sun:'☀️'};
   var IMG = {}; (window.IFX_PIC_IMG || []).forEach(function (n) { IMG[n] = 1; });
   if (!document.getElementById('pic-emo-css')) { var st = document.createElement('style'); st.id = 'pic-emo-css'; st.textContent = '.pic.emo{display:flex;align-items:center;justify-content:center;aspect-ratio:1;font-size:clamp(40px,12vw,96px);line-height:1;font-style:normal}.pic.big.emo{font-size:min(150px,34vw)}.sc-i .pic.emo{font-size:34px}img.pic{object-fit:contain;aspect-ratio:1}'; (document.head || document.documentElement).appendChild(st); }
-  window.IFX_PIC = function (name, cls) {
+  var SCN = {};   // small scenes, 200 × 150 (app/vocab-bank.js)
+  window.IFX_PIC = function (name, cls, alt) {   // alt: another name for screen readers, so a question does not read its answer aloud
     var c = cls || 'pic';
+    if (alt != null) { var h = window.IFX_PIC(name, cls); return h.replace(/(aria-label|alt)="[^"]*"/, function (x, k) { return k + '="' + String(alt).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;') + '"'; }).replace(' loading="lazy"', ''); }
+    if (SCN[name]) return '<svg class="' + c + ' scn" viewBox="0 0 200 150" role="img" aria-label="' + name.replace(/^r-/, '') + '">' + SCN[name] + '</svg>';
     if (IMG[name]) return '<img class="' + c + '" src="/media/books/pics/' + name + '.webp" alt="' + name + '" loading="lazy">';
     var b = P[name]; if (b) return '<svg class="' + c + '" viewBox="0 0 100 100" role="img" aria-label="' + name + '">' + b + '</svg>';
     return EM[name] ? '<span class="' + c + ' emo" role="img" aria-label="' + name + '">' + EM[name] + '</span>' : '';
   };
-  window.IFX_PIC.has = function (n) { return !!(IMG[n] || P[n] || EM[n]); };
+  window.IFX_PIC.has = function (n) { return !!(IMG[n] || SCN[n] || P[n] || EM[n]); };
+  window.IFX_PIC.draw = function (map) { for (var k in map) SCN[k] = map[k]; };
   window.IFX_PIC.add = function (map) { for (var k in map) EM[k] = map[k]; };
   window.IFX_PIC.names = Object.keys(P);
 })();

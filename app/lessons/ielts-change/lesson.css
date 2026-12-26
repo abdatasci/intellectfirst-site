@@ -78,3 +78,5 @@ textarea,#ti{width:100%;border:2px solid var(--line-d);border-radius:18px;backgr
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 :host(.calm) *,:host(.calm) *::before,:host(.calm) *::after{animation:none!important;transition:none!important}
+
+.foot-in:has(.know){gap:8px}.foot-in:has(.know) #bk{padding:10px 13px}.foot-in:has(.know) #bk span{display:none}.foot .know{flex:1.25;white-space:normal;line-height:1.2;font-size:16px;padding:8px 10px}
