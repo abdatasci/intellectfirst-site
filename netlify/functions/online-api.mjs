@@ -12,7 +12,7 @@ import { randomBytes } from 'node:crypto';
 import { refreshSession, userFromToken } from '../lib/refresh.mjs';
 import { tgAccount } from '../lib/tgauth.mjs';
 import { getLinks, tgSend, tgToken, addNote } from '../lib/bot-core.mjs';
-import { jaasToken } from '../lib/classlive.mjs';
+import { jaasToken, ablyToken, rtcConfig } from '../lib/classlive.mjs';
 import { onlinePhoto, onlineTeacherList, teachesOnline } from '../lib/online-roster.mjs';
 
 const O = () => getStore({ name: 'online', consistency: 'strong' });
@@ -235,6 +235,7 @@ export default async (req) => {
         sessions: all.filter(x => x.uid === user.id && Date.parse(x.at) > nowMs - 7 * 864e5).map(x => sessView(x)) },
       teacher: teacherOn ? { mine: (await listOf('spSlots')).filter(x => x.uid === user.id && Date.parse(x.at) > nowMs - 864e5).map(x => ({ id: x.id, at: x.at, taken: !!x.taken })),
         sessions: all.filter(x => x.teacher === user.id && Date.parse(x.at) > nowMs - 7 * 864e5).map(x => sessView(x, true)) } : null,
+      tryRoom: teacherOn || !!admin,
       slots: slots.map(x => ({ id: x.id, at: x.at, teacher: x.uid, teacherName: x.name })), level: profile?.appLevel || profile?.level || '' });
   }
   if (path === 'speak/slots' && method === 'POST') {   // a teacher opens or removes their own slots
@@ -261,14 +262,23 @@ export default async (req) => {
     try { const links = await getLinks(), l = links[s.uid]; if (l && l.chatId && tgToken()) await tgSend(l.chatId, text); } catch (e) {}
     return json({ ok: true, session: sessView(x), credits: plan.credits });
   }
+  /* The pass of one session's room: IF Call (me/ifcall.js) and the slides. 25 Dec 2026: 8x8 refuses every call since 17 Dec and is
+     blocked in Russia, so sessions use the lesson room's own call. The teacher moves the slides, the student follows them. */
+  const roomPass = (id, lead) => { const ch = 'live:speak:' + id, token = ablyToken((lead ? 'teach-' : 'stu-') + user.id, { [ch]: lead ? ['publish', 'subscribe'] : ['subscribe'], [ch + ':rtc']: ['publish', 'subscribe', 'presence'] });
+    return token && { channel: ch, token, rtc: rtcConfig(user.id), me: { id: user.id, name: profile?.name || 'IF' }, teacher: lead }; };
+  if (path === 'speak/room/test' && method === 'GET') {   // a teacher tries the room on two devices of their own: nothing is booked, saved or sent
+    if (!teacherOn && !admin) return fail(403, 'teacher');
+    const v = roomPass('test-' + user.id, true); return v ? json({ ...v, test: true, session: { id: 'test', at: new Date(nowMs).toISOString(), mins: 30, deck: 'ge-b1/u1', status: 'test' } }) : fail(503, 'video');
+  }
   const sc = path.match(/^speak\/(cancel|room|done)\/([a-z0-9]+)$/);
   if (sc) {
     const all = await sess(), x = all.find(y => y.id === sc[2]); if (!x) return fail(404, 'missing');
     const isT = x.teacher === user.id, isS = x.uid === user.id; if (!isT && !isS && !admin) return fail(403, 'not yours');
     if (sc[1] === 'room' && method === 'GET') {   // opens 10 minutes before and closes an hour after the start
       const d = Date.parse(x.at) - nowMs; if (d > 10 * 60e3 || d < -3600e3) return fail(425, 'early', { at: x.at });
-      const v = jaasToken({ room: 'ifspeak-' + x.id, name: profile?.name || 'IF', email: profile?.email || '', id: user.id, moderator: isT || admin });
-      return v ? json({ video: v, session: sessView(x, isT || admin), teacher: isT || admin }) : fail(503, 'video');
+      if (x.status === 'cancelled') return fail(409, 'state');
+      const v = roomPass(x.id, isT || admin);
+      return v ? json({ ...v, session: sessView(x, isT || admin) }) : fail(503, 'video');
     }
     if (sc[1] === 'cancel' && method === 'POST') {   // students: until 4 hours before, minutes back; teachers: any time, minutes back
       if (x.status !== 'booked') return fail(409, 'state');
