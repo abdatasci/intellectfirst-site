@@ -1,0 +1,40 @@
+@irony|Irony and understatement|Feelings
+c2-c-0001|2|After a disastrous dinner, a guest says: “Well, that went swimmingly.” What is the tone?|Ironic|Sincere|Confused
+c2-c-0002|2|“He was, shall we say, somewhat tired and emotional.” In British journalism, what does this suggest?|He was drunk.|He was bereaved.|He was newly married.
+c2-c-0003|2|“She has never been knowingly under-dressed.” What is she like?|She always dresses very elaborately.|She never notices her clothes.|She dresses too lightly.
+c2-c-0004|2|“I’ve had worse evenings, though I’d struggle to name one.” How was the evening?|Terrible|Pleasant|Average
+c2-c-0005|2|“He has all the charm of a parking ticket.” What is the speaker’s view?|He’s thoroughly unpleasant.|He’s surprisingly charming.|He’s a traffic warden.
+c2-c-0006|2|“Your punctuality is legendary,” says the boss at 10.40. What does she mean?|You’re always late.|You’re admired for being on time.|You tell good stories.
+c2-c-0007|2|“One could be forgiven for thinking the report had been written by a committee of cats.” The report is …|incoherent|elegant|brief
+c2-c-0008|2|A referee writes: “This paper fills a much-needed gap.” Read closely, what might it say?|The gap was better than the paper.|The paper is essential.|The field has no gaps.
+@diplo|Diplomatic language|Work & jobs
+c2-c-0009|2|“The talks were frank and constructive.” In diplomatic code, “frank” suggests …|open disagreement|friendship|brevity
+c2-c-0010|2|“We have taken note of your concerns.” What has been promised?|Nothing|A full investigation|An apology
+c2-c-0011|2|“I wouldn’t want to pre-empt the committee’s decision.” What is the speaker doing?|Declining to answer|Announcing the result|Criticising the committee
+c2-c-0012|2|“That’s a brave decision, Minister.” What is the adviser hinting?|It could be politically dangerous.|The minister will be honoured.|The decision is popular.
+c2-c-0013|2|“Let me put that another way.” Why might a speaker say this?|To soften or clarify what was just said|To refuse to speak|To translate it into another language
+c2-c-0014|2|“I’d be inclined to look elsewhere.” What is the advice?|Don’t choose this one.|Look behind you.|Choose this one quickly.
+c2-c-0015|2|“With the greatest respect, that is a non sequitur.” What is the criticism?|The conclusion doesn’t follow.|The remark was too rude.|The speaker went on too long.
+c2-c-0016|2|“We must be careful not to throw the baby out with the bathwater.” What is the warning?|Don’t lose what’s good while removing what’s bad.|Don’t act so childishly.|Don’t waste water.
+@nuance|Nuance in conversation|Family & friends
+c2-c-0017|2|“You’ve certainly changed your tune.” What has the listener done?|Expressed a different opinion from before|Sung a new song|Bought an instrument
+c2-c-0018|2|“I’ll take that as a yes, then.” What probably happened?|The other person gave no clear answer.|The other person shouted yes.|The other person refused firmly.
+c2-c-0019|2|“Be my guest.” When asked “May I try?”, what does this mean?|Go ahead.|Come to dinner.|Please leave.
+c2-c-0020|2|“There’s no love lost between them.” How do they feel about each other?|They dislike each other.|They adore each other.|They’ve lost touch.
+c2-c-0021|2|“Tell me about it!” in reply to “The rent is ridiculous.” What does it mean?|I know exactly what you mean.|Please explain the rent to me.|I don’t believe you.
+c2-c-0022|2|“I wasn’t born yesterday.” What is the speaker saying?|I’m not easily fooled.|I’m older than you.|It’s not my birthday.
+c2-c-0023|2|“Never one to let the facts get in the way of a good story, he …” What is he like?|He exaggerates.|He’s a careful historian.|He dislikes stories.
+c2-c-0024|2|“You’re preaching to the converted.” Why is the argument unnecessary?|The listener already agrees.|The listener isn’t religious.|The listener can’t hear.
+c2-c-0025|2|“If the cap fits …” What is implied?|The criticism may well apply to you.|You should buy the hat.|You’ve grown.
+@mission|Mission clues: the curator’s secret|Films, music & art
+M|heist
+c2-c-0026|2|Will: “To my nephew, who always admired my clocks, I leave the time to regret selling them.” What does the nephew inherit?|Nothing of value|The clocks~He has already sold them.|A large sum of money~The only thing he is left is “time to regret”.
+c2-c-0027|3|Report: “The thief can’t but have known the building.” How well did the thief know it?|Well; there’s no doubt about it.|Not at all~“Can’t but have known” means must have known.|Perhaps a little~The phrase leaves no room for doubt.
+c2-c-0028|2|Diary: “I let it be known that the Vermeer was in the vault. It wasn’t, of course.” Why did the writer do this?|To mislead somebody|To warn the police about the vault~The information was deliberately false.|To sell the Vermeer~Nothing here is about a sale.
+c2-c-0029|3|Curator: “I shouldn’t be in the least surprised if he turned up in Lisbon.” What does the curator think?|He may very well be in Lisbon.|He’s certainly not in Lisbon.~“Shouldn’t be surprised if” means it’s quite likely.|He was surprised in Lisbon.~The curator is guessing, not reporting.
+c2-c-0030|3|Telegram: “Consignment delayed. Assume nothing. Trust Weiss no further than you can throw him.” How far should you trust Weiss?|Hardly at all|Completely~You can’t throw a person very far.|As far as the harbour~No distance is meant literally.
+c2-c-0031|2|Butler: “His lordship is not at home to visitors.” His coat and hat are in the hall. What does the butler mean?|He doesn’t want to see anyone.|He has gone abroad.~His coat and hat are still here.|He’s expecting you.~The butler is sending you away.
+c2-c-0032|3|Forger’s note: “Any fool can copy a brushstroke; it’s the hesitation one has to fake.” What does the forger find hardest?|Imitating the artist’s moments of doubt|Copying the strokes~“Any fool” can do that.|Working without hesitation~The hesitation has to be there.
+c2-c-0033|3|Clue: “Look where the ambassador’s eyes don’t.” In the portrait, he is gazing at the window. Where do you look?|Anywhere but the window|Out of the window~That is exactly where his eyes go.|Into his eyes~The clue is about direction, not about the eyes.
+c2-c-0034|2|Archivist: “The letters were ostensibly about gardening.” What does the archivist imply?|They were really about something else.|They were full of useful garden tips.~“Ostensibly” means only on the surface.|They were about nothing.~There was a hidden subject.
+c2-c-0035|3|Inspector: “Of the three keys, two were cut last week, and the oldest opens nothing.” Which key might be useful?|One of the new ones|The oldest~It opens nothing.|None can be useful~Only the oldest one is ruled out.

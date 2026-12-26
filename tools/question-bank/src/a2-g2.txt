@@ -1,0 +1,16 @@
+@mix|A2 review|Mixed
+a2-g-0177|2|I’ve never been ___ in my life!|so scared|such scared|scared so
+a2-g-0178|2|My new school is ___ from my house than the old one.|further|farer|more far
+a2-g-0179|2|Who’s that girl ___ to Marco?|talking|talks|talked
+a2-g-0180|2|I ___ know him, but we lost contact.|used to|use to|was used
+a2-g-0181|2|She asked me ___ the window.|to open|open|opening
+a2-g-0182|2|Is this seat ___?|taken|took|taking
+a2-g-0183|2|What’s the weather going to be ___ tomorrow?|like|as|how
+a2-g-0184|2|They’ve ___ moved in. The boxes are still in the hall.|just|yet|ever
+a2-g-0185|2|I’ll have the same ___ you.|as|than|like
+a2-g-0186|2|He plays the guitar, and he sings ___.|too|also well|either
+a2-g-0187|2|It takes me an hour ___ to work.|to get|getting|get
+a2-g-0188|2|We’ve got ___ homework tonight, only one exercise.|not much|not many|a few
+a2-g-0189|2|Don’t worry ___ the bill. I’ve paid it.|about|for|of
+a2-g-0190|2|The jeans ___ I bought are too long.|–|who|where
+a2-g-0191|2|Shall ___ you a taxi?|I call|I to call|call I

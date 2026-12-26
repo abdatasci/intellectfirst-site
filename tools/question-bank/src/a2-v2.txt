@@ -1,0 +1,25 @@
+@mix|Everyday words|Mixed
+O|heavy|empty|narrow|deep|wet|dark|loud|soft
+a2-v-0200|2|Children can’t swim here. The water is five metres ___.|deep
+a2-v-0201|2|I can’t lift this box. It’s too ___.|heavy
+a2-v-0202|2|The music was so ___ that we couldn’t talk.|loud
+a2-v-0203|2|There’s nothing in the fridge. It’s ___.|empty
+a2-v-0204|2|This cushion is lovely and ___.|soft
+a2-v-0205|2|It gets ___ early in winter, at about four o’clock.|dark
+@verbs|Everyday verbs|Mixed
+O|arrive|choose|share|repair|shout|smile|carry|invite|hide
+a2-v-0206|2|Our heating is broken. Can you ___ it?|repair
+a2-v-0207|2|There are three flavours. Which one did you ___?|choose|!hide,share
+a2-v-0208|2|Let’s ___ my best friend to dinner on Saturday.|invite
+a2-v-0209|2|Can you help me ___ these bags upstairs?|carry|!hide
+a2-v-0210|2|There’s only one pizza, so we have to ___ it.|share
+a2-v-0211|2|Look at the camera and ___!|smile|!shout
+a2-v-0212|2|You don’t need to ___. I can hear you!|shout
+a2-v-0213|2|Quick, ___ the present under the bed before she sees it!|hide
+@family|Life events|Family & friends
+a2-v-0214|2|They got ___ last year, and now they live in different houses.|divorced|married|engaged|born
+a2-v-0215|2|My sister is going to ___ a baby in April.|have|take|do|get up
+a2-v-0216|2|He asked her to marry him, and now they’re ___.|engaged|single|divorced|widowed
+a2-v-0217|2|My grandparents ___ away before I was born.|passed|went by|died|left of
+a2-v-0218|2|We ___ house last month. Here’s our new address.|moved|changed to|went|travelled
+a2-v-0219|2|He ___ from work when he was 65.|retired|finished off|resigned to|closed

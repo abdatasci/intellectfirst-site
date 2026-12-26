@@ -1,0 +1,20 @@
+@read|Stories and messages|Mixed
+T|Last Saturday Jack went to the farm with his aunt. He gave the goats some bread. One goat was very hungry, and it ate Jack’s hat too! Jack wasn’t angry. He laughed and laughed.
+movers-r-0001|1|What did the goat eat?|A hat and some bread|Only grass|A shoe
+movers-r-0002|2|How did Jack feel?|Happy|Angry|Afraid
+T|Mary can’t find her kitten. She looks under the bed and behind the sofa. Then she hears a noise in the washing basket. Two green eyes are looking at her!
+movers-r-0003|2|Where is the kitten?|In the basket|Behind the sofa|Under the bed
+T|Dear Grandma, we’re on an island. Every morning I swim in the sea, and yesterday I saw a dolphin! Dad doesn’t swim because he thinks the water is too cold. Love, Paul
+movers-r-0004|1|What did Paul see?|A dolphin|A shark|A whale
+movers-r-0005|2|Why doesn’t Dad swim?|He thinks it’s too cold.|He’s afraid of dolphins.|He can’t swim.
+T|There was a treasure map in Lily’s new book. She followed it to the tree at the end of the garden. There was a box there, and in the box there was a note: “Happy birthday! Look in the kitchen!” It was from her brother.
+movers-r-0006|2|Who made the treasure map, do you think?|Her brother|A pirate|Her teacher
+movers-r-0007|2|What must Lily do now?|Go to the kitchen|Climb the tree|Read the book again
+T|Charlie is the tallest boy in the class, and he’s good at basketball. Fred is the shortest, but he can run faster than Charlie. They are best friends.
+movers-r-0008|1|Who is the shortest?|Fred|Charlie|They are the same.
+movers-r-0009|2|What is Fred better at?|Running|Basketball|Swimming
+T|On Mondays it’s swimming, on Wednesdays it’s music, and on Fridays it’s art. Daisy’s favourite day is Wednesday, because she loves the piano.
+movers-r-0010|2|What does Daisy do on Wednesday?|She plays the piano.|She swims.|She paints.
+T|The dragon was very sad. All the children ran away when they saw him. “I only want to play!” he said. One little girl didn’t run. She gave him a ball and said, “Can you catch?”
+movers-r-0011|2|Why was the dragon sad?|The children were afraid of him.|He lost his ball.|He was hungry.
+movers-r-0012|2|What was the girl like?|Brave and kind|Naughty|Sleepy

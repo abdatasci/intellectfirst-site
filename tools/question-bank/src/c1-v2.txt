@@ -1,0 +1,135 @@
+@adj4|More adjectives|Mixed
+O|sceptical|volatile|obsolete|spontaneous|superficial|comprehensive|fragile|staggering|detrimental
+c1-v-0134|2|The guide is ___: it covers every village in the country.|comprehensive
+c1-v-0135|2|Too much screen time is ___ to children’s sleep.|detrimental
+c1-v-0136|2|I’m ___ about his claims. I’d like to see some proof.|sceptical
+c1-v-0137|2|We made a ___ decision to drive to the coast at midnight.|spontaneous
+c1-v-0138|2|The market is so ___ that prices can halve in a morning.|volatile
+c1-v-0139|2|The film cost a ___ 300 million dollars.|staggering
+c1-v-0140|2|The article gives only a ___ view of the crisis and never looks at the causes.|superficial
+@adj5|Places and objects|Travel
+O|bustling|quaint|rugged|dingy|state-of-the-art|sprawling|picturesque|derelict|scenic
+c1-v-0141|2|It’s a ___ market, full of noise, colour and people.|bustling|!quaint,sprawling
+c1-v-0142|2|The factory has been ___ since 1990, with broken windows and trees growing inside.|derelict
+c1-v-0143|2|Our room was small, dark and ___, with a grey carpet and one weak bulb.|dingy
+c1-v-0144|2|The lab has ___ equipment that no other university can afford.|state-of-the-art
+c1-v-0145|2|The ___ coastline, all rocks and cliffs, is popular with climbers.|rugged|!scenic,picturesque
+@emotion|Emotions|Feelings
+O|resentment|nostalgia|awe|contempt|envy|apathy|compassion|anticipation|embarrassment
+c1-v-0146|2|He looked at the thief with utter ___, as if he were dirt.|contempt
+c1-v-0147|2|There’s so much ___ among young voters that only a quarter turned out.|apathy
+c1-v-0148|2|The smell of chalk fills me with ___ for my school days.|nostalgia
+c1-v-0149|2|We stood in ___ before the giant waterfall.|awe|!anticipation
+c1-v-0150|2|She treats every patient with kindness and ___.|compassion
+c1-v-0151|2|There was a buzz of ___ in the crowd before the band came on.|anticipation
+c1-v-0152|2|Years of being passed over for promotion left him full of ___.|resentment|!contempt,envy
+@verb3|Verbs|School & study
+O|clarify|contradict|acknowledge|speculate|advocate|emphasise|summarise|exaggerate|distinguish
+c1-v-0153|2|Could you ___ what you mean by “soon”? Today or next week?|clarify
+c1-v-0154|2|Don’t ___! It wasn’t a hundred people, it was ten.|exaggerate|!speculate
+c1-v-0155|2|It’s hard to ___ between the twins.|distinguish
+c1-v-0156|2|We can only ___ about what happened, because nobody saw it.|speculate
+c1-v-0157|2|Please ___ the main points in two or three sentences.|summarise|!emphasise,clarify
+c1-v-0158|2|Your two statements ___ each other. Which one is true?|contradict
+c1-v-0159|2|Many doctors ___ a diet with less red meat.|advocate|!emphasise
+@verb4|Change|Nature & environment
+O|dwindle|soar|adapt|deteriorate|thrive|decay|evolve|expand|diminish
+c1-v-0160|2|These plants ___ in warm, wet conditions, growing up to a metre a month.|thrive|!expand
+c1-v-0161|2|His health began to ___, and he was taken to hospital.|deteriorate|!diminish,dwindle
+c1-v-0162|2|House prices continue to ___; they’ve doubled in five years.|soar
+c1-v-0163|2|Animals that cannot ___ to the changing climate will die out.|adapt
+c1-v-0164|2|Teeth ___ if you eat too much sugar.|decay
+c1-v-0165|2|Birds are thought to ___ from dinosaurs.|have evolved|have soared|have decayed|have expanded
+@phr3|Phrasal verbs 3|Family & friends
+O|talk round|own up|bottle up|pine for|grow apart|patch up|butter up|tell apart|warm to
+c1-v-0166|2|Come on, ___! Who ate the last piece of cake?|own up
+c1-v-0167|2|It isn’t healthy to ___ your feelings.|bottle up
+c1-v-0168|2|They had a terrible row, but they managed to ___ their friendship.|patch up
+c1-v-0169|2|The twins are so alike that even their father can’t ___.|tell them apart|patch them up|butter them up|talk them round
+c1-v-0170|2|He brought me flowers to ___ before asking for money.|butter me up|tell me apart|bottle me up|talk me out
+c1-v-0171|2|I didn’t like her at first, but I soon began to ___ her.|warm to
+@phr4|Phrasal verbs 4|Mixed
+c1-v-0172|2|The meeting dragged ___ for four hours.|on|up|off|to
+c1-v-0173|2|He was so rude that I hung ___ on him.|up|off|out|down
+c1-v-0174|2|She talked me ___ of quitting my job.|out|off|away|down
+c1-v-0175|2|Nobody believed his story; it just didn’t add ___.|up|on|out|in
+c1-v-0176|2|I’m sorry I snapped ___ you this morning.|at|on|to|with
+c1-v-0177|2|He came ___ a fortune when his uncle died.|into|by to|across from|up
+c1-v-0178|2|The old theatre was pulled ___ to make room for a car park.|down|off|out|away
+c1-v-0179|2|Prices have levelled ___ after months of increases.|off|in|down to|by
+c1-v-0180|2|The company is cashing ___ on the craze for retro games.|in|out|up|off
+c1-v-0181|2|I could barely make ___ the figure in the fog.|out|up|over|off
+c1-v-0182|2|She rose ___ the challenge.|to|for|at|on
+c1-v-0183|2|The police cordoned ___ the area.|off|out|in|over
+@idiom2|Idioms 2|Work & jobs
+c1-v-0184|2|We’ve been working round the ___ to finish this.|clock|day|hour|time
+c1-v-0185|2|He’s climbing the career ___ very fast.|ladder|stairs|hill|rope
+c1-v-0186|2|Let’s get the ball ___ with a quick introduction.|rolling|running|throwing|turning
+c1-v-0187|2|The new product is selling like hot ___.|cakes|bread|coffee|soup
+c1-v-0188|2|I’m afraid we’re back to the drawing ___.|board|table|paper|room
+c1-v-0189|2|She cut ___ to finish early, and the quality suffered.|corners|edges|sides|lines
+c1-v-0190|2|He learned the trade from the ___ up.|ground|floor|bottom of|foot
+c1-v-0191|2|It’s time to call the ___: either they pay or we stop.|shots|balls|cards|numbers
+c1-v-0192|2|They pulled the ___ on the project when money ran out.|plug|rope|string|switch
+c1-v-0193|2|He’s got his fingers in many ___: a bar, a gym and a radio station.|pies|cakes|jars|pots
+c1-v-0194|2|Two heads are better than ___.|one|none|three|a brain
+c1-v-0195|2|I’m up to my ___ in paperwork.|ears|toes|hair|hands
+c1-v-0196|2|She has a lot of irons in the ___.|fire|oven|water|box
+c1-v-0197|2|The deal fell at the final ___.|hurdle|wall|jump over|gate
+@coll2|Collocations 2|Mixed
+c1-v-0198|2|The judge ___ a heavy fine on the company.|imposed|composed|exposed|proposed
+c1-v-0199|2|He was ___ asleep and didn’t hear the storm.|fast|quick|heavy|hard
+c1-v-0200|2|The hotel ___ its name to the hill behind it.|owes|lends|gives|borrows
+c1-v-0201|2|We should ___ precautions against theft.|take|do|make|hold
+c1-v-0202|2|He ___ a living from selling old books.|scraped|scratched up|cut|broke
+c1-v-0203|2|There’s been a ___ rise in the number of cases.|sharp|pointed|cutting|spiky
+c1-v-0204|2|I have ___ respect for nurses.|the utmost|utter of|the uttermost of|most of
+c1-v-0205|2|She’s in ___ need of a holiday.|desperate|despair|despairing|hopeless of
+c1-v-0206|2|The two sides failed to find common ___.|ground|floor|land|earth
+c1-v-0207|2|It’s ___ knowledge that he’s leaving.|common|usual|normal|general of
+c1-v-0208|2|The rescue was a race against ___.|time|clock|hours|speed
+c1-v-0209|2|He gave us a ___ account of the battle.|vivid|lively of|alive|living
+c1-v-0210|2|They ___ every effort to find the child.|made|did|took|gave
+c1-v-0211|2|She has a ___ eye for detail.|keen|sharpen|clever|good at
+c1-v-0212|2|He ___ no time in calling a lawyer.|wasted|missed|dropped|left
+@food|Food and taste|Food & drink
+O|savoury|rancid|lavish|succulent|stale|tangy|scrumptious|ravenous|gourmet
+c1-v-0213|2|The butter had gone ___ and smelled terrible.|rancid|!stale
+c1-v-0214|2|This bread is two days old, and it’s ___.|stale
+c1-v-0215|2|After the hike, we were absolutely ___ and ate two pizzas each.|ravenous
+c1-v-0216|2|Do you prefer ___ snacks, like cheese and olives, or sweet ones?|savoury
+c1-v-0217|2|The lemon gives the sauce a nice ___ flavour.|tangy|!savoury
+c1-v-0218|2|They held a ___ banquet for five hundred guests.|lavish|!gourmet,succulent
+@verb5|Movement and force|Mixed
+O|lurch|plunge|clutch|hurl|trudge|soothe|trickle|shatter|dangle
+c1-v-0219|2|The vase fell and ___ into a thousand pieces.|shattered|plunged|trudged|dangled
+c1-v-0220|2|We had to ___ home through two feet of snow.|trudge
+c1-v-0221|2|The mother sang to ___ the crying baby.|soothe
+c1-v-0222|2|Protesters began to ___ stones at the police.|hurl
+c1-v-0223|2|The car went through the barrier and ___ into the river.|plunged|soothed|clutched|trickled
+c1-v-0224|2|The old lady held on tight, ___ her handbag to her chest.|clutching|hurling|dangling|shattering
+c1-v-0225|2|Only a thin ___ of water came out of the tap.|trickle
+@time|Time and frequency|Mixed
+O|simultaneously|intermittently|subsequently|momentarily|perpetually|punctually|sporadically|eventually
+c1-v-0226|2|The two runners crossed the line ___, so both got gold.|simultaneously
+c1-v-0227|2|He’s ___ late; I’ve never known him to be on time.|perpetually
+c1-v-0228|2|The train left ___ at 9.00, not a second later.|punctually
+c1-v-0229|2|He was arrested in May and ___ sentenced to six years.|subsequently|!eventually
+c1-v-0230|2|For a second I was ___ blinded by the flash.|momentarily
+@media|Media and persuasion|Films, music & art
+O|propaganda|plagiarism|satire|testimonial|slogan|spoiler|premiere|endorsement|copyright
+c1-v-0231|2|The programme uses ___ to make fun of politicians.|satire
+c1-v-0232|2|Don’t tell me the ending! No ___, please!|spoilers|slogans|premieres|testimonials
+c1-v-0233|2|The brand’s ___ is only three words long, but everybody knows it.|slogan
+c1-v-0234|2|The whole cast walked the red carpet at the ___.|premiere
+c1-v-0235|2|The regime used posters and films as ___ to control public opinion.|propaganda
+c1-v-0236|2|You can’t use this song without permission because it’s protected by ___.|copyright
+@adv|Adverbs|Mixed
+c1-v-0237|2|She was ___ injured, but she survived.|seriously|strongly|bigly|hardly
+c1-v-0238|2|I ___ believe that he’s innocent.|firmly|tightly|hardly to|solidly
+c1-v-0239|2|He was ___ dressed for the Arctic weather in a thin T-shirt.|inadequately|unsatisfied|unequally|disproportion
+c1-v-0240|2|The two events are ___ related.|closely|nearly|narrowly|nearby
+c1-v-0241|2|We ___ missed the lorry; it passed within centimetres.|narrowly|closely by|widely|thinly
+c1-v-0242|2|She ___ admitted that she had been wrong; you could see how hard it was.|grudgingly|cheerfully|eagerly|gladly
+c1-v-0243|2|He was ___ disappointed when the trip was cancelled.|bitterly|sourly|spicily|sharply of
+c1-v-0244|2|It’s ___ believed that the painting is a copy.|widely|largely by|broadly of|wildly

@@ -1,0 +1,6 @@
+@recorded|Recorded in the IF audio library|Travel
+@waiting|Scripts that still need a recording|Daily life
+S|man|I found his memoir curiously silent on the subject of his brother, which, given that they shared a house for thirty years, is something of an achievement.
+c2-l-0001|3|What does the speaker imply about the memoir?|It deliberately avoids an awkward subject.|It’s an admirable work of history.|It was written by the brother.
+S|woman|The new wing is certainly ambitious. One might even call it visible from space.
+c2-l-0002|3|What does the speaker think of the building?|It’s too big and showy.|It’s modest.|It’s useful to astronauts.

@@ -46,7 +46,10 @@
 
   /* ---------------- questions ---------------- */
   var BANKS = null;
-  function loadBanks() { return BANKS ? Promise.resolve(BANKS) : fetch('/live/banks.json').then(function (r) { return r.json(); }).then(function (d) { BANKS = d.banks; return BANKS; }).catch(function () { BANKS = []; return BANKS; }); }
+  /* Every other question comes from the IF question bank: ones this player has not had first. */
+  var QUICK = [], BANKLV = { starters: 'Starters', movers: 'Movers', flyers: 'Flyers', ket: 'A2', pet: 'B1' };
+  function loadBanks() { return Promise.all([loadLists(), IFQuick.get(BANKLV[LV.id], 60, { short: 24, options: 3 }).then(function (q) { QUICK = q; }, function () { QUICK = []; })]).then(function () { return BANKS; }); }
+  function loadLists() { return BANKS ? Promise.resolve(BANKS) : fetch('/live/banks.json').then(function (r) { return r.json(); }).then(function (d) { BANKS = d.banks; return BANKS; }).catch(function () { BANKS = []; return BANKS; }); }
   function questionsFor(lv) {
     var out = [];
     (BANKS || []).filter(function (b) { return lv.banks.indexOf(b.id) >= 0; }).forEach(function (b) {
@@ -59,7 +62,9 @@
       (l.kartQ || []).forEach(function (q) { var o = shuffle(q.o); out.push({ p: q.t, o: o, a: o.indexOf(q.a), say: q.t }); });
       (l.mine || []).forEach(function (m) { if (m.type === 'gap') { var o = shuffle(m.opts); out.push({ p: m.t, o: o, a: o.indexOf(m.opts[0]), say: m.t.replace('___', m.opts[0]) }); } });
     });
-    return shuffle(out);
+    out = shuffle(out);
+    var mix = []; for (var i = 0; i < Math.max(out.length, QUICK.length); i++) { if (out[i]) mix.push(out[i]); if (QUICK[i]) mix.push(QUICK[i]); }
+    return mix;
   }
 
   /* ---------------- voice and sounds ---------------- */
@@ -432,6 +437,7 @@
   function showQ(q, head, done) {
     var m = String(q.p).match(/^((?:\p{Extended_Pictographic}|\p{Emoji_Presentation}|‍|️)+)\s*(.*)$/u);
     $('#qh').textContent = head;
+    IFQuick.mark([q]);
     $('#qp').innerHTML = m ? '<span class="em">' + esc(m[1]) + '</span>' + esc(m[2]) : esc(q.p);
     $('#qo').innerHTML = q.o.map(function (o, i) { return '<button data-i="' + i + '"' + (/[\p{L}\p{N}]/u.test(o) ? '' : ' class="pic"') + ' style="background:' + BTN[i % 4] + '">' + esc(o) + '</button>'; }).join('');
     $('#q').style.display = 'flex'; if (q.say) say(q.say);

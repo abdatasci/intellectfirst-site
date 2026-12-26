@@ -1,0 +1,21 @@
+@more|Everyday situations|Cities & places
+b2-c-0046|2|“I’m dying for a coffee.” What does the speaker mean?|They really want one.|They’re ill.|They’re allergic to it.
+b2-c-0047|2|“Give me a ring when you land.” What should you do?|Phone|Buy jewellery|Knock on the door
+b2-c-0048|2|“That’s the least I could do.” When would you say this?|When someone thanks you for helping|When you refuse to help|When you’re paid too little
+b2-c-0049|2|“I’m broke until Friday.” What’s the problem?|No money|A broken arm|No free time
+b2-c-0050|2|“You’re telling me!” What does the speaker mean?|I agree completely.|Please tell me more.|You told the wrong person.
+b2-c-0051|2|“It’s a steal at that price.” What’s true?|It’s a real bargain.|It’s stolen.|It’s too expensive.
+b2-c-0052|2|“Hang on, let me check.” What does the speaker want?|You to wait a moment|You to hold something|You to pay
+b2-c-0053|2|“It’s now or never.” What’s the advice?|Do it immediately.|Never do it.|Wait for a better time.
+b2-c-0054|2|“I could eat a horse!” How does the speaker feel?|Very hungry|Very adventurous|Very ill
+b2-c-0055|2|“He’s driving me up the wall.” How does the speaker feel?|Annoyed|Excited|Lost
+b2-c-0056|2|“Better late than never.” What just happened, probably?|Someone finally arrived.|Someone came too early.|Someone never came.
+b2-c-0057|2|“Can you keep an eye on the soup?” What should you do?|Watch that it doesn’t burn|Taste it|Look for it
+b2-c-0058|2|“I’ll sleep on it.” When will the speaker decide?|Tomorrow or later|Right now|Never
+b2-c-0059|2|“Sorry, that came out wrong.” What is the speaker worried about?|They sounded rude by mistake.|The photo is bad.|The cake is burnt.
+b2-c-0060|2|“I’ve got a lot on my plate.” What’s the situation?|The person is very busy.|The person is eating too much.|The person is a waiter.
+b2-c-0061|2|“He’ll be here any minute.” When will he come?|Very soon|In exactly one minute|At any time today
+b2-c-0062|2|“Let me know if you change your mind.” What has the listener just done, probably?|Said no to an offer|Agreed happily|Forgotten something
+b2-c-0063|2|“It’s been a pleasure doing business with you.” When is this said?|At the end of a deal|Before the first meeting|During an argument
+b2-c-0064|2|“We’ll see.” said by a parent whose child asks for a puppy. What does it often mean?|Probably not|Yes, today|Look over there
+b2-c-0065|2|“It’s a long shot, but I’ll ask.” How likely is success?|Not very likely|Certain|Very likely

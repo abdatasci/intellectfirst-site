@@ -1,0 +1,51 @@
+@mix|C2 review|Mixed
+c2-g-0100|2|She is to journalism ___ Pelé is to football.|what|as that|how
+c2-g-0101|3|The committee, ___ members had been up all night, voted at dawn.|whose|who its|of who
+c2-g-0102|2|He would have us ___ that it was all an accident.|believe|to believe|believing
+c2-g-0103|3|I’d rather have been told than ___ to find out for myself.|left|leaving|to leave
+c2-g-0104|2|They have only themselves ___.|to blame|blaming|be blamed
+c2-g-0105|3|He’s not so clever ___ he thinks he is.|as|than|that
+c2-g-0106|2|The problem, ___ I see it, is one of trust.|as|how|like that
+c2-g-0107|2|I’ll not have you ___ to your mother like that!|speaking|to speak|spoken
+c2-g-0108|3|She couldn’t bring herself ___ him the truth.|to tell|telling|tell
+c2-g-0109|2|He as ___ as admitted that he’d lied.|good|well|much of
+c2-g-0110|3|___ of the two candidates impressed me; one was dull and the other rude.|Neither|None|Either
+c2-g-0111|2|He was all ___ asleep by the time we got home.|but|than|over
+c2-g-0112|3|What little ___ was spent on food.|money they had|of money had they|money had they
+c2-g-0113|2|The sooner this is over, ___.|the better|better|the best
+c2-g-0114|3|Hers was a life ___ lived.|well|good|goodly
+c2-g-0115|2|It’s one thing to promise and quite ___ to deliver.|another|other|the other one
+c2-g-0116|3|Much to ___, the car started first time.|my surprise|surprise me|my surprising
+c2-g-0117|2|There’s nothing for it but ___ again.|to start|starting|started
+c2-g-0118|3|He’s ___ a man to hold a grudge.|not|no|none
+c2-g-0119|2|The painting is worth ten times ___ they paid for it.|what|that|as
+c2-g-0120|3|She stood there, ___ to move.|unable|not being|cannot
+c2-g-0121|2|He speaks Greek, ___ rather badly.|if|although of|unless
+c2-g-0122|3|You can’t go blaming others ___ time something goes wrong.|every|all|whole
+c2-g-0123|2|We were given to ___ that the rooms had a sea view.|understand|understanding|be understood
+c2-g-0124|3|So as ___ any confusion, I’ll repeat the date.|to avoid|avoiding|for avoiding
+c2-g-0125|2|I wouldn’t go so far ___ to call him a genius.|as|than|so
+c2-g-0126|3|It remains ___ what the voters will make of it.|to be seen|to see it|seen
+c2-g-0127|2|Not that it ___, but where were you last night?|matters|is matter|matter to
+c2-g-0128|3|___ he to walk in now, I wouldn’t know what to say.|Were|Was|Would
+c2-g-0129|2|He’d no business ___ my letters.|reading|to have read of|read
+c2-g-0130|3|There’s more to him than ___ the eye.|meets|sees|reaches
+c2-g-0131|2|He left without so much ___ a goodbye.|as|like|than
+c2-g-0132|3|Were they to be believed, ___ a very rich man.|he’d be|he is being|he had been
+c2-g-0133|2|Give or ___ a few pounds, it cost a thousand.|take|have|get
+c2-g-0134|3|He is said to have been ___ of a tyrant at home.|something|some|somewhat
+c2-g-0135|2|She’s a force ___ with.|to be reckoned|reckoning|to reckoning
+c2-g-0136|3|Nor ___ the only one to complain.|was I|I was|did I
+c2-g-0137|2|You’d do well ___ his advice.|to heed|heeding|heed
+c2-g-0138|3|___ all else fail, we can always walk.|Should|Would|If should
+c2-g-0139|2|He can’t have been ___ older than twelve.|any|some|no
+c2-g-0140|3|That being the ___, we have no option but to resign.|case|cause|matter of
+c2-g-0141|2|She is nothing ___ thorough.|if not|but not|unless
+c2-g-0142|2|Whatever possessed you ___ such a thing?|to say|saying|say
+c2-g-0143|3|We had scarcely reached the gate ___ the storm broke.|when|than|that
+c2-g-0144|2|I’ll be hanged if I ___ him another penny.|lend|will have lent|had lent
+c2-g-0145|2|He is, to all ___ and purposes, the head of the firm.|intents|extents|intentions
+c2-g-0146|3|Such ___ the demand that tickets sold out in minutes.|was|had|did
+c2-g-0147|2|There’s no love like a mother’s, or so the saying ___.|goes|tells|speaks
+c2-g-0148|2|They got ___ more than they had bargained for.|far|very|so
+c2-g-0149|3|Try telling him that, and ___ if he listens!|see|seeing|you saw

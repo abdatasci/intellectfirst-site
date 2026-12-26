@@ -1,0 +1,25 @@
+@mix|Useful words|Mixed
+O|kitchen|garden|street|office|farm|beach|classroom|stadium
+a1-v-0191|2|There are cows and chickens on my uncle’s ___.|farm|!garden
+a1-v-0192|2|She works at a desk in an ___ from nine to five.|office
+a1-v-0193|2|Fifty thousand fans watched the match in the ___.|stadium
+a1-v-0194|2|Our teacher is waiting for us in the ___.|classroom|!street,office,garden
+O|open|find|sing|ride|swim|draw|laugh|cook
+a1-v-0195|2|That’s so funny! I can’t stop ___!|laughing|drinking|drawing|riding
+a1-v-0196|2|The children are ___ in the lake. The water is warm.|swimming|riding|drawing|opening
+a1-v-0197|2|Can you ___ a horse?|ride|!draw,find
+a1-v-0198|2|My little brother is under the bed! Did you ___ him?|find
+a1-v-0199|2|She has a beautiful voice. Listen to her ___!|sing|!laugh
+a1-v-0200|2|Give me a pencil and I’ll ___ you a cat.|draw
+a1-v-0201|2|It’s a small town, but it has a big football ___.|team|game over|ball|sport
+a1-v-0202|2|We have cereal and milk for ___ at 7 am.|breakfast|lunch|dinner|dessert
+a1-v-0203|2|A baby cat is a ___.|kitten|puppy|lamb|chicken
+a1-v-0204|2|A baby dog is a ___.|puppy|kitten|calf|lamb
+a1-v-0205|2|You need a ___ to open this door.|key|knife of|pen|ring
+a1-v-0206|2|The ___ of France is Paris.|capital|country|village|flag
+a1-v-0207|2|Blue and yellow make ___.|green|purple|orange|brown
+a1-v-0208|2|A triangle has three ___.|sides|rounds|circles|hours
+a1-v-0209|2|I’m left-___. I write with my left hand.|handed|armed|fingered|written
+a1-v-0210|2|The coffee is too hot. ___ a minute.|Wait|Drink|Hurry|Stay up
+a1-v-0211|2|Your birthday cake has ten ___ on it, one for every year.|candles|lamps|matches|fires
+a1-v-0212|2|I can’t hear the radio. Is it ___?|on|open|up|in

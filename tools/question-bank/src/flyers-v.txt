@@ -1,0 +1,82 @@
+@places|Places|Cities & places
+O|airport|castle|chemist’s|factory|fire station|museum|post office|theatre|university|police station
+flyers-v-0001|2|You go there to see very old things.|museum
+flyers-v-0002|2|A queen lived there a long time ago. It has high walls.|castle
+flyers-v-0003|2|People make cars and machines there.|factory
+flyers-v-0004|2|You buy medicine there.|chemist’s
+flyers-v-0005|2|You can watch actors on a stage there.|theatre
+flyers-v-0006|2|You go there after school to study to be an engineer or a doctor.|university
+flyers-v-0007|2|You take a letter there to send it.|post office
+@jobs|Jobs|Work & jobs
+O|astronaut|engineer|firefighter|journalist|mechanic|photographer|pilot|waiter|designer|secretary
+flyers-v-0008|2|This person travels into space in a rocket.|astronaut
+flyers-v-0009|2|This person puts out fires and saves people.|firefighter
+flyers-v-0010|2|This person repairs cars.|mechanic
+flyers-v-0011|2|This person writes for a newspaper.|journalist
+flyers-v-0012|2|This person brings your food in a restaurant.|waiter
+flyers-v-0013|2|This person takes pictures with a camera.|photographer
+@animals|Animals|Nature & environment
+O|beetle|camel|dinosaur|eagle|octopus|swan|tortoise|butterfly
+flyers-v-0015|2|It’s a big white bird with a long neck. It swims on lakes.|swan
+flyers-v-0016|2|It lived millions of years ago. There aren’t any now.|dinosaur
+flyers-v-0017|2|It has eight arms and lives in the sea.|octopus
+flyers-v-0018|2|It can live for a hundred years. It’s slow and has a hard shell.|tortoise
+flyers-v-0019|2|It was a caterpillar. Now it has beautiful wings.|butterfly
+flyers-v-0020|2|It walks across the desert and doesn’t need much water.|camel
+flyers-v-0021|2|It’s a big bird that catches small animals.|eagle
+@things|Things|Daily life
+O|comb|envelope|key|scissors|stamp|torch|umbrella|brush|soap
+flyers-v-0022|2|You need it when it’s dark in your tent.|torch
+flyers-v-0024|2|You put a letter inside it.|envelope
+flyers-v-0026|2|You open a locked door with it.|key
+@material|Made of …|Mixed
+O|glass|gold|metal|paper|plastic|wood|wool|silver
+flyers-v-0028|2|Windows are made of ___.|glass
+flyers-v-0029|2|A warm winter jumper is often made of ___.|wool
+flyers-v-0030|2|Books and newspapers are made of ___.|paper
+flyers-v-0031|2|It comes from trees, and we make tables from it.|wood
+flyers-v-0032|2|The winner gets a yellow medal. It’s made of ___.|gold
+@adj|Describing words|Feelings
+O|brave|broken|friendly|frightened|lazy|lucky|rich|unkind|ill
+flyers-v-0033|2|He has a lot of money. He’s ___.|rich
+flyers-v-0034|2|She isn’t afraid of anything. She’s ___.|brave
+flyers-v-0035|2|He won three prizes in one day! He’s very ___.|lucky|!rich,brave
+flyers-v-0036|2|He never does his homework or helps at home. He’s ___.|lazy
+flyers-v-0037|2|I can’t use my phone. It’s ___.|broken
+flyers-v-0038|2|She laughed when I fell over. That was ___.|unkind
+@school|School subjects|School & study
+O|art|geography|history|maths|music|science|sport
+flyers-v-0039|2|We learned about kings and queens from long ago in ___.|history
+flyers-v-0040|2|We looked at a map of Africa in ___.|geography
+flyers-v-0041|2|We added and subtracted numbers in ___.|maths
+flyers-v-0042|2|We sang a song in ___.|music
+flyers-v-0043|2|We learned how plants grow in ___.|science|!geography
+@food|Food|Food & drink
+O|biscuit|butter|flour|honey|jam|pepper|pizza|sugar|salt
+flyers-v-0044|2|Bees make it.|honey
+flyers-v-0045|2|You make it with strawberries and sugar, and you put it on bread.|jam
+flyers-v-0046|2|It’s white. You need it to make bread, but you can’t see it in the bread.|flour|!sugar,butter,salt
+flyers-v-0047|2|It’s a round food from Italy with cheese and tomato on top.|pizza
+flyers-v-0048|2|It’s in the sea water, and you put a little on your chips.|salt
+@time|Time and seasons|Nature & environment
+O|spring|summer|autumn|winter|midnight|midday|century
+flyers-v-0049|2|The leaves fall from the trees in ___.|autumn
+flyers-v-0050|2|It’s twelve o’clock at night. It’s ___.|midnight
+flyers-v-0051|2|The first flowers come out in ___.|spring|!summer
+flyers-v-0053|2|It’s the coldest season. It’s ___.|winter
+@verbs|Actions|Mixed
+O|arrive|believe|decide|explore|forget|invite|whisper|turn off|smell
+flyers-v-0054|2|Don’t ___ your umbrella! It’s going to rain.|forget
+flyers-v-0055|2|I’m going to ___ all my friends to my party.|invite
+flyers-v-0056|2|I can’t ___ which cake I want. They all look good!|decide|!believe
+flyers-v-0057|2|The astronauts want to ___ the planet and see what is there.|explore
+flyers-v-0058|2|Please ___ the TV before you go to bed.|turn off
+flyers-v-0059|2|You must ___ in the library. Don’t talk loudly.|whisper
+flyers-v-0060|2|These flowers ___ lovely!|smell
+@space|Outside and space|Nature & environment
+O|cave|hill|moon|planet|star|stream|wood|nest
+flyers-v-0061|2|We live on a ___ called Earth.|planet|!star
+flyers-v-0062|2|It goes round the Earth, and we see it at night.|moon|!star
+flyers-v-0063|2|It’s a dark place in the side of a mountain. Bats live there.|cave
+flyers-v-0064|2|It’s a very small river.|stream
+flyers-v-0065|2|Birds make it for their eggs.|nest

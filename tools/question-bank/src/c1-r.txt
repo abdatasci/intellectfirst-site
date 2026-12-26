@@ -1,0 +1,39 @@
+@ideas|Ideas and arguments|Technology
+T|We tend to blame our devices for our shrinking attention, as though distraction had been invented in a laboratory. Yet monks in the fourth century complained bitterly of minds that wandered from prayer to lunch. The itch is ancient; what is new is that somebody profits each time we scratch it.
+c1-r-0001|2|What is the writer’s main claim about distraction?|It’s old, but companies now make money from it.|It was created by modern technology.|It only affected monks.
+c1-r-0002|3|What does “scratch it” refer to?|Giving in to distraction|Damaging a device|Treating a skin problem
+T|A map that showed every stone and blade of grass would have to be as large as the country itself, and just as hard to find your way around. Usefulness lies in what is left out. The same might be said of a good summary, or a good friend’s advice.
+c1-r-0003|2|What do a map and good advice have in common, according to the writer?|They are helpful because they are selective.|They must include every detail.|They are quickly out of date.
+T|Politicians love to announce new roads as a cure for congestion. The evidence is less flattering. Wider roads invite people to drive who previously stayed at home or took the train, and within a few years the queues are back, only with more lanes.
+c1-r-0004|2|What does the writer say about building more roads?|It encourages more traffic.|It solves congestion permanently.|It’s cheaper than trains.
+c1-r-0005|2|What is the tone of the text?|Sceptical|Enthusiastic|Apologetic
+T|Critics called the bridge a monstrosity when it opened. Forty years later, the council’s proposal to paint it grey brought two thousand protesters onto the streets. Familiarity, it seems, breeds not contempt but affection.
+c1-r-0006|2|How did public opinion change?|People came to love the bridge.|People stopped using the bridge.|People still find it ugly.
+c1-r-0007|3|Which common saying does the writer reverse?|Familiarity breeds contempt.|Beauty is in the eye of the beholder.|Don’t cross your bridges before you come to them.
+@science|Science|Nature & environment
+T|Crows recognise human faces, and they hold grudges. Researchers wearing a particular mask captured several birds and later released them. Years afterwards, crows that had not even hatched at the time would still dive, screeching, at anyone who wore it.
+c1-r-0008|3|What does the last sentence suggest?|Crows pass on information about danger.|Crows live for only a year.|Crows are frightened of all people.
+c1-r-0009|2|What triggered the attacks?|The mask|The noise|The nest
+T|For decades, the placebo effect was treated as a nuisance, something to be subtracted from the results before the real work began. Only recently have scientists begun to ask the obvious question: if sugar pills relieve pain, what exactly is doing the relieving?
+c1-r-0010|2|How has the scientists’ attitude changed?|They now see the effect as worth studying.|They no longer believe in it.|They have started to sell sugar pills.
+T|The Atacama is so dry that some of its weather stations have never recorded a drop of rain. Yet every few years, when an unusual shower does fall, millions of seeds that have waited underground burst into flower within days, turning the desert purple.
+c1-r-0011|2|What had the seeds been doing?|Lying dormant until there was water|Growing slowly each year|Blowing in from other countries
+@fiction|Literary extracts|Feelings
+T|Mrs Adeyemi had a way of saying “How interesting” that could empty a room. She said it now, putting down her teacup with great care, and the young man, who had been describing his poetry for a quarter of an hour, went slowly pink.
+c1-r-0012|2|What does Mrs Adeyemi really feel?|Boredom|Fascination|Sympathy
+c1-r-0013|2|Why does the young man blush?|He understands that she isn’t impressed.|The tea is too hot.|He is in love.
+T|The house had been sold with everything in it: the clocks, the coats, a half-finished jigsaw on the dining table. For a week Elena walked around it as if it were asleep. On the eighth day she sat down and put in a piece of sky.
+c1-r-0014|3|What does the last action suggest?|She is beginning to feel at home.|She wants to sell the jigsaw.|She has found the previous owner.
+c1-r-0015|2|How did Elena behave in the first week?|She was careful not to disturb anything.|She threw everything away.|She slept most of the time.
+T|“Your brother’s doing so well,” my mother would say, handing me the potatoes, and there it was, the comma at the end of the sentence, hanging over the table like a question I was supposed to answer.
+c1-r-0016|3|What does the narrator hear in the mother’s words?|A silent comparison with himself or herself|A request for more potatoes|A mistake in grammar
+@work|Work and money|Work & jobs
+T|An experiment at a nursery is now famous among economists. Parents who collected their children late were charged a small fine. Lateness promptly doubled. What had been a source of guilt had become a service with a price, and a reasonable one at that.
+c1-r-0017|2|Why did more parents arrive late?|Paying made them feel it was acceptable.|They couldn’t afford the fine.|The nursery closed earlier.
+c1-r-0018|3|What does the example warn us about?|Money can weaken moral motivation.|Fines always work.|Economists are bad parents.
+T|The email thanked us for our “flexibility during this exciting transition”. By lunchtime, eleven desks were empty. I have worked in offices long enough to know that when the adjectives get warmer, it is time to update your CV.
+c1-r-0019|2|What has happened at the company?|People have lost their jobs.|Everyone has had a pay rise.|The office has been redecorated.
+c1-r-0020|2|What does the writer notice about such emails?|Cheerful language hides bad news.|They contain spelling mistakes.|They are always too short.
+T|Our refund policy is straightforward: goods returned unopened within thirty days will be refunded in full; opened goods may be exchanged at the manager’s discretion; items marked “final sale” are, alas, exactly that.
+c1-r-0021|2|You opened the box ten days ago. What are you entitled to?|Nothing for certain; the manager decides.|A full refund|An automatic exchange
+c1-r-0022|2|What can you do with a “final sale” item you don’t like?|Nothing; it can’t be returned.|Return it unopened|Exchange it within thirty days

@@ -129,12 +129,30 @@
     return L.shuffle(a.slice(0, na).concat(b.slice(0, nb)));
   }
   function buildQs() {
-    if (CFG.source === 'gen') return L.general(CFG, BANKS);
+    if (CFG.source === 'gen') { if (bankOn()) { var fresh = L.bank.pick(CFG, CFG.count === 'all' ? 30 : +CFG.count, CFG.cls, SEED, Date.now()); if (fresh.length) return fresh; } return L.general(CFG, BANKS); }
     if (CFG.source !== 'vg') return L.build(CFG, BANKS);
     var h = halves(), all = function (c) { return L.build(Object.assign({}, c, { count: 'all' }), BANKS); };
     return mixed(all(h[0]), all(h[1]), CFG.count === 'all' ? 0 : +CFG.count);
   }
+  /* General English comes from the IF question bank: unseen by this class first, never the same one twice in a game */
+  var SEED = newSeed();
+  function newSeed() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+  function bankOn() { return !!L.bank && L.bank.wants(CFG) && L.bank.ready(CFG); }
+  function noteShown() {   // which questions this class has really seen: classic by the question number, timed games by the phone that is furthest
+    if (!H || !L.bank || !H.qs.some(function (q) { return q.id; })) return;
+    var n = 0; if (H.phase === 'lobby') return;
+    if (H.mode === 'match') n = (H.tm || []).reduce(function (m, T) { return Math.max(m, T.k + 1); }, 0);
+    else if (L.mode(H.mode).self) n = H.order.reduce(function (m, pid) { return Math.max(m, H.players[pid].answered || 0, H.players[pid].lastN || 0); }, 0) + 1;
+    else n = H.i + 1;
+    if (H.mode === 'match' || L.mode(H.mode).self) n = Math.ceil(n / L.bank.BLOCK) * L.bank.BLOCK;
+    n = Math.min(n, H.qs.length); if (n <= (H.shown || 0)) return;
+    H.shown = n; L.bank.mark(H.cls, H.qs.slice(0, n), H.created);
+  }
   function poolQs() {
+    if (CFG.source === 'gen' && bankOn()) {
+      var own = L.bank.timed(CFG, CFG.cls, SEED, Date.now());
+      return own.length >= 150 || (CFG.focus !== 'mix' && own.length >= 40) ? own : own.concat(L.bigPool(CFG, BANKS).slice(0, 150 - own.length));   // a small level is topped up from the older lists
+    }
     if (CFG.source !== 'vg') return L.bigPool(CFG, BANKS);
     var h = halves(), g = L.bigPool(h[1], BANKS), v = L.bigPool(h[0], BANKS);
     return L.shuffle(v.slice(0, Math.max(120, 240 - g.length)).concat(g)).slice(0, 240);
@@ -143,8 +161,10 @@
   function srcBox() {
     var box = $('#srcbox');
     if (CFG.source === 'gen') {
-      box.innerHTML = L.genForm(CFG) + '<label class="f">Number of questions</label><div class="seg" id="cnt">' + ['10', '15', '20', '30'].map(function (s) { return '<button data-v="' + s + '" class="' + (CFG.count === s ? 'on' : '') + '">' + s + '</button>'; }).join('') + '</div>';
-      L.genWire(box, CFG, count);
+      var only = L.bank && L.bank.ONLY.indexOf(CFG.level) >= 0, own = L.bank && L.bank.wants(CFG), redraw = function () { var was = [only, own].join(), now = [L.bank && L.bank.ONLY.indexOf(CFG.level) >= 0, L.bank && L.bank.wants(CFG)].join(); if (was !== now && document.activeElement !== $('#gtx')) return srcBox(); count(); };
+      box.innerHTML = L.genForm(CFG) + (L.bank ? '<label class="f">Questions written by</label><div class="seg" id="gby"><button type="button" data-v="bank" class="' + (own ? 'on' : '') + '">IF question bank</button>' + (only ? '' : '<button type="button" data-v="ai" class="' + (own ? '' : 'on') + '">✨ AI, new every time</button>') + '</div><p class="mini" style="margin:6px 0 0">' + (own ? 'Checked questions. Your class gets the ones it has not seen yet first.' : 'AI writes them now. A topic you type yourself always uses AI.') + '</p>' : '') + '<label class="f">Number of questions</label><div class="seg" id="cnt">' + ['10', '15', '20', '30'].map(function (s) { return '<button data-v="' + s + '" class="' + (CFG.count === s ? 'on' : '') + '">' + s + '</button>'; }).join('') + '</div>';
+      L.genWire(box, CFG, redraw);
+      if ($('#gby')) $('#gby').querySelectorAll('button').forEach(function (b) { b.onclick = function () { CFG.by = b.dataset.v; if (CFG.by === 'bank' && !L.bank.known(CFG)) CFG.topic = ''; srcBox(); }; });
       var c0 = $('#cnt'); c0.querySelectorAll('button').forEach(function (bt) { bt.onclick = function () { c0.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === bt); }); CFG.count = bt.dataset.v; count(); }; });
       return count();
     }
@@ -215,7 +235,9 @@
   document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-addmin]'); if (b) addTime(+b.dataset.addmin); });
   function count() {
     var el = $('#qcount'); drawGroup();
-    if (useAI()) { if (el) el.textContent = '✨ AI will write ' + (CFG.count === 'all' ? 30 : CFG.count) + ' new questions (takes a few seconds)' + (L.mode(CFG.mode).self || L.mode(CFG.mode).team ? ' + ' + poolQs().length + ' from the course, shuffled' : ''); }
+    if (L.bank && L.bank.wants(CFG) && !L.bank.ready(CFG)) { if (el) el.textContent = 'Loading the questions…'; var lv = CFG.level; return L.bank.load(CFG).then(function (ok) { if (CFG.level === lv && $('#qcount')) { if (ok) count(); else $('#qcount').textContent = buildQs().length + ' questions ready'; } }); }
+    if (bankOn()) { var c1 = L.bank.count(CFG), tm1 = L.mode(CFG.mode).self || L.mode(CFG.mode).team; if (el) el.textContent = (CFG.topic ? (c1.topic || 'No') + ' questions on this topic, ' : '') + c1.all + ' at this level' + (tm1 ? ' — everyone gets the same questions, each phone in its own order' : ''); }
+    else if (useAI()) { if (el) el.textContent = '✨ AI will write ' + (CFG.count === 'all' ? 30 : CFG.count) + ' new questions (takes a few seconds)' + (L.mode(CFG.mode).self || L.mode(CFG.mode).team ? ' + ' + poolQs().length + ' from the course, shuffled' : ''); }
     else { var tm = L.mode(CFG.mode).self || L.mode(CFG.mode).team, n = (tm ? poolQs() : buildQs()).length; if (el) el.textContent = n ? n + ' questions ready' + (tm ? ' — shuffled for each student, every word asked in different ways' : '') : 'No questions yet'; }
     var t = $('#title'); if (t && !t.dataset.touched) t.placeholder = defaultTitle();
     if (t) t.oninput = function () { t.dataset.touched = 1; };
@@ -238,7 +260,7 @@
     } catch (e) { box.innerHTML = '<p class="mini">Could not load these scores.</p>'; }
   }
 
-  function useAI() { return CFG.source === 'gen' || (CFG.ai && (CFG.source === 'v' || CFG.source === 'g' || CFG.source === 'vg')); }
+  function useAI() { return (CFG.source === 'gen' && !(L.bank && L.bank.wants(CFG))) || (CFG.ai && (CFG.source === 'v' || CFG.source === 'g' || CFG.source === 'vg')); }
   var CFG0 = CFG;
   function aiRequest(c, n) {
     var CFG = c || CFG0; n = n || (CFG.count === 'all' ? 30 : +CFG.count);
@@ -257,7 +279,7 @@
     var title = ($('#title').value.trim() || defaultTitle());
     L.ls.set('live.cfg', Object.assign({}, CFG, { title: '' }));
     $('#go').disabled = true;
-    var qs = null;
+    var qs = null; SEED = newSeed(); if (L.bank && L.bank.wants(CFG)) await L.bank.load(CFG);
     if (useAI()) {
       err.style.color = 'var(--navy)'; err.textContent = '✨ AI is writing your questions…';
       try {
@@ -281,7 +303,7 @@
     try {
       var r = L.local ? { room: { pin: String(100000 + Math.floor(Math.random() * 899999)), created: Date.now() }, token: null } : await L.api('host', { title: title, mode: CFG.mode });
       H = { pin: r.room.pin, created: r.room.created, title: title, mode: CFG.mode, drive: CFG.mode === 'race' && CFG.drive !== false, time: +CFG.time, race: +CFG.race, teamsN: +CFG.teams, source: CFG.source === 'custom' ? 'My questions' : courseTitle(),
-        qs: qs, i: -1, phase: 'lobby', players: {}, order: [], ans: {}, qStart: 0, raceEnd: 0, raceId: 0, salt: Math.floor(Math.random() * 1000), feed: [], evn: 0, fzAt: 0, fzEnd: 0 };
+        seed: SEED, cls: CFG.cls || '', qs: qs, i: -1, phase: 'lobby', players: {}, order: [], ans: {}, qStart: 0, raceEnd: 0, raceId: 0, salt: Math.floor(Math.random() * 1000), feed: [], evn: 0, fzAt: 0, fzEnd: 0 };
       await connect(r.token);
       save(); lobby();
     } catch (e) { $('#go').disabled = false; err.innerHTML = e.code === 'not-configured' ? 'Live games are not switched on yet (see the note above).' : e.status === 401 ? 'Your sign-in has expired. <a href="/me/#/login" target="_blank" rel="noopener">Sign in again</a>, then press the button again — your settings are kept.' : 'Could not open the game room. Try again.'; }
@@ -301,7 +323,7 @@
     var pin = H.pin;
     BUS = await L.connect({ pin: pin, clientId: 'host', token: async function () { if (first) { var t = first; first = null; return t; } return (await L.api('token', { pin: pin, as: 'host' })).token; } });
     BUS.sub('p', onPlayer);
-    clearInterval(timers.beat); timers.beat = setInterval(function () { push(true); }, 5000);
+    clearInterval(timers.beat); timers.beat = setInterval(function () { noteShown(); push(true); }, 5000);
   }
   function save() { if (H && !H.arena) L.ls.set('live.host', H); }
   function list() { return H.order.map(function (pid) { return Object.assign({ pid: pid }, H.players[pid]); }); }
@@ -467,7 +489,7 @@
       L.shuffle(act).forEach(function (pid, i) { H.players[pid].team = i % H.teamsN; });
     }
     H.goal = Math.min(10, Math.max(4, H.qs.length));
-    H.tm = []; for (var t = 0; t < H.teamsN; t++) { H.tm.push({ order: L.shuffle(H.qs.map(function (_, i) { return i; })), k: 0, prog: 0, best: 0, seq: 0, last: null }); round(t); }
+    H.tm = []; for (var t = 0; t < H.teamsN; t++) { H.tm.push({ order: H.seed && window.IFBank ? IFBank.order(H.qs.length, H.seed, 'team' + t, 6) : L.shuffle(H.qs.map(function (_, i) { return i; })), k: 0, prog: 0, best: 0, seq: 0, last: null }); round(t); }
     H.phase = 'match'; H.raceEnd = Date.now() + H.race * 60000; save(); render(); push(true); raceLoop();
   }
   function round(t) {
@@ -528,7 +550,7 @@
   }
   function sendQs() {
     var had = {}; H.order.forEach(function (pid) { var p = H.players[pid], n = Math.max(p.answered, p.lastN || 0); if (n) had[pid] = [p.score, p.correct, n, p.streak]; });   // so that a phone that comes back continues with its score
-    BUS.pub('h', 'qs', { id: H.raceId, salt: H.salt, had: had, qs: H.qs.map(function (q) { return { p: q.p, o: q.o, h: L.hide(q.a, H.salt) }; }) });
+    BUS.pub('h', 'qs', { id: H.raceId, seed: H.seed ? H.seed + '|' + H.raceId : '', salt: H.salt, had: had, qs: H.qs.map(function (q) { return { p: q.p, o: q.o, h: L.hide(q.a, H.salt) }; }) });
   }
 
   function lobby() { H.phase = 'lobby'; save(); render(); push(true); }
@@ -552,7 +574,7 @@
     if (H.i >= H.qs.length) return finish();
     H.phase = 'q'; H.ans = {}; H.qStart = Date.now();
     list().forEach(function (p) { H.players[p.pid].gain = 0; H.players[p.pid].ok = null; });
-    save(); render(); push(true);
+    noteShown(); save(); render(); push(true);
     clearInterval(timers.q); timers.q = setInterval(function () {
       if (H.phase !== 'q') return clearInterval(timers.q);
       var left = H.time * 1000 - (Date.now() - H.qStart);
@@ -598,7 +620,7 @@
     try { var w1 = ranked().filter(function (p) { return !p.kicked; })[0]; if (L.narrate && w1 && H.phase !== 'end') L.narrate(H.teamsN || H.mode === 'boss' || H.mode === 'tug' ? 'Time is up! Well done, everyone!' : 'Time is up! The winner is ' + w1.name + '. Well done, everyone!', true); } catch (e) {}
     clearInterval(timers.q); clearInterval(timers.race);
     if (H.phase === 'end') return;
-    H.phase = 'end'; L.sfx('win'); save(); render(); push(true);
+    noteShown(); H.phase = 'end'; L.sfx('win'); save(); render(); push(true);
     if (L.local || H.saved) return;
     try {
       await L.api('end', { pin: H.pin, mode: H.mode, source: H.source, questions: H.mode === 'classic' ? H.qs.length : 0,
@@ -608,7 +630,7 @@
       var m = $('#savedmsg'); if (m) m.textContent = 'Scores saved to Recent results.';
     } catch (e) { var m2 = $('#savedmsg'); if (m2) m2.textContent = 'Could not save the scores (they are still on this screen).'; }
   }
-  function closeGame() { clearInterval(timers.beat); if (BUS) BUS.close(); BUS = null; H = null; L.ls.set('live.host', null); history.replaceState(null, '', location.pathname + (L.local ? '?bus=local' : '')); vSetup(); }
+  function closeGame() { noteShown(); clearInterval(timers.beat); if (BUS) BUS.close(); BUS = null; H = null; L.ls.set('live.host', null); history.replaceState(null, '', location.pathname + (L.local ? '?bus=local' : '')); vSetup(); }
 
   /* ================= stage rendering (host and watchers) ================= */
   function render() {
@@ -779,11 +801,12 @@
     L.narr.on = false; L.sfx.off = true;
     try {
       BANKS = (await (await fetch('/live/banks.json')).json()).banks;
-      CFG = Object.assign({}, CFG, { source: 'gen', level: A.level || 'B1', focus: 'mix', topic: '', ai: false, mode: A.mode, race: Math.max(2, Math.min(10, +A.mins || 4)), teams: 0, count: 'all', drive: false, time: 20 });
+      CFG = Object.assign({}, CFG, { source: 'gen', level: A.level || 'B1', focus: 'mix', topic: '', ai: false, mode: A.mode, race: Math.max(2, Math.min(10, +A.mins || 4)), teams: 0, count: 'all', drive: false, time: 20, by: 'bank', cls: 'arena' });
+      if (L.bank) await L.bank.load(CFG);
       var qs = poolQs(); if (!qs.length) qs = buildQs();
       var title = 'IF Arena · ' + L.mode(A.mode).name;
       var r = L.local ? { room: { pin: String(100000 + Math.floor(Math.random() * 899999)), created: Date.now() }, token: null } : await L.api('host', { title: title, mode: A.mode, arena: true });
-      H = { pin: r.room.pin, created: r.room.created, title: title, mode: A.mode, drive: false, time: 20, race: CFG.race, teamsN: 0, source: 'IF Arena · General English ' + CFG.level, arena: true,
+      H = { pin: r.room.pin, created: r.room.created, title: title, mode: A.mode, drive: false, time: 20, race: CFG.race, teamsN: 0, source: 'IF Arena · General English ' + CFG.level, arena: true, seed: SEED, cls: 'arena',
         qs: qs, i: -1, phase: 'lobby', players: {}, order: [], ans: {}, qStart: 0, raceEnd: 0, raceId: 0, salt: Math.floor(Math.random() * 1000), feed: [], evn: 0, fzAt: 0, fzEnd: 0 };
       await connect(r.token); lobby();
       up({ t: 'room', pin: H.pin });

@@ -1,0 +1,48 @@
+@science|Science and research|Technology
+T|In one study, people who carried a book in public were asked for directions far more often than those who carried a phone. The researchers suggest that a book makes a stranger seem both approachable and unhurried.
+b2-r-0001|2|Why did the people with books get more questions?|They looked friendly and not in a rush.|They knew the area better.|They were standing still.
+T|Honey found in ancient Egyptian tombs was still edible after three thousand years. Honey contains very little water and is naturally acidic, so bacteria cannot survive in it. As long as the jar stays sealed, it will keep almost indefinitely.
+b2-r-0002|2|What would make honey go off, according to the text?|Leaving the jar open|Keeping it for a long time|Its natural acid
+b2-r-0003|2|Why don’t bacteria grow in honey?|It’s too dry and acidic.|It’s too cold.|It’s too sweet for them to smell.
+T|When a Dutch town removed most of its traffic lights and road signs, many residents predicted chaos. Instead, accidents fell. Without instructions, drivers slowed down, made eye contact with others and paid more attention.
+b2-r-0004|2|What was the effect of removing the signs?|Drivers became more careful.|Drivers went faster.|Residents stopped driving.
+b2-r-0005|3|What does the text suggest about rules?|Too many may make people less attentive.|They always prevent accidents.|Nobody follows them.
+T|Trees in a forest are connected by a network of underground fungi. Through it, older trees can pass sugar to young ones growing in the shade. Some scientists welcome the nickname “the wood wide web”; others warn that it makes forests sound more generous than they are.
+b2-r-0006|2|What do the critics object to?|The idea that trees are being kind|The existence of the fungi|The number of old trees
+T|Volunteers were given either a cheap or an expensive “painkiller”. Both were sugar pills. Those who had been told their pill was expensive reported far less pain, even though the two were identical.
+b2-r-0007|2|What did the experiment show?|Our beliefs can change how we feel.|Expensive medicine is better.|Sugar reduces pain.
+@society|Society|Cities & places
+T|In Japan, schools rarely employ cleaners. For fifteen minutes a day, pupils sweep the corridors and wipe the desks themselves. The aim is not to save money, teachers insist, but to teach children that a shared space is everyone’s responsibility.
+b2-r-0008|2|What do the teachers say is the purpose of cleaning?|Learning to care for places people share|Cutting the school’s costs|Getting exercise
+T|The “tiny house” movement promises freedom: a small home, a small mortgage, few possessions. Yet a survey found that four in ten tiny-house owners moved out within two years. The most common reason was not space, but the difficulty of finding somewhere legal to park.
+b2-r-0009|2|Why did most of those people give up?|It was hard to find a permitted place for the house.|The houses were too small.|They couldn’t pay the mortgage.
+T|A supermarket in the Netherlands has opened “chat checkouts” for customers who are in no hurry. The queue moves slowly on purpose. For some elderly shoppers, the manager says, it is the only conversation they have all day.
+b2-r-0010|2|Who is the slow checkout mainly for?|People who would like some company|People with little shopping|People who are late
+b2-r-0011|2|What is unusual about this queue?|It’s meant to be slow.|It’s only for staff.|It’s faster than the others.
+T|When the last bookshop in town announced it was closing, customers formed a human chain and passed twelve thousand books, one by one, to a cheaper building down the street. It took them a single Sunday. The shop is still open.
+b2-r-0012|2|How did the customers help?|They moved the stock to new premises.|They bought all the books.|They paid the rent.
+@stories|Stories|Feelings
+T|“You’ve got your father’s hands,” the old piano teacher said, before Clara had touched a single key. Clara put them in her pockets. Nobody had mentioned her father in that house for six years, and she had been told he couldn’t tell a piano from a kitchen table.
+b2-r-0013|3|What does Clara realise?|She has been told something untrue about her father.|Her teacher has mistaken her for someone else.|Her father was a carpenter.
+b2-r-0014|2|How does she react to the remark?|She hides her hands.|She starts to play.|She leaves the house.
+T|The interview had gone perfectly. Sam shook hands, thanked everyone, opened the door with a confident smile and walked straight into the cupboard. He stood in the dark among the coats, wondering how long he could reasonably stay there.
+b2-r-0015|2|What mistake did Sam make?|He went through the wrong door.|He forgot his coat.|He arrived in the dark.
+b2-r-0016|2|How does he feel in the cupboard?|Embarrassed|Proud|Sleepy
+T|My aunt kept every letter my uncle wrote her during his years at sea. After her funeral we found them in a biscuit tin, tied with string. Not one had been opened. On the lid she had written: “Too late, Edward.”
+b2-r-0017|3|What does the tin tell us about the aunt?|She never forgave her husband.|She couldn’t read.|She read the letters every day.
+@reviews|Reviews and opinion|Films, music & art
+T|There is a good ninety-minute film hiding somewhere inside this three-hour one. The acting is superb and the photography takes your breath away, but by the fourth sunset I found myself checking my watch.
+b2-r-0018|2|What is the critic’s main complaint?|The film is too long.|The acting is weak.|The photography is dull.
+T|We are constantly told to learn to code. But the skill I look for when I hire is far rarer: the ability to explain a complicated idea in plain words. Code can be checked by a machine. A confusing email can cost you a client.
+b2-r-0019|2|Which candidate would the writer prefer?|One who communicates clearly|One who writes the best code|One who sends the most emails
+T|Critics of the four-day week say that people will simply cram five days’ stress into four. In the companies that have tried it, though, sick leave fell by a third, and almost none of them have gone back. Perhaps the fifth day was never as productive as we liked to think.
+b2-r-0020|2|What is the writer’s attitude to the four-day week?|Broadly positive|Strongly negative|Completely neutral
+b2-r-0021|3|What does the last sentence suggest?|People got little done on the fifth day anyway.|People should work on Saturdays.|Critics were right about stress.
+@practical|Emails and notices|Work & jobs
+T|Thank you for your application. While we were impressed by your experience, we have decided to offer the position to another candidate. We would, however, like to keep your details on file in case a similar vacancy arises.
+b2-r-0022|2|What is the result of the application?|The person didn’t get the job, but might be contacted again.|The person has got the job.|The person has to send more details.
+T|Guests are kindly asked to refrain from feeding the monkeys. They may look harmless, but they have learned to open bags, and they do not take “no” for an answer.
+b2-r-0023|2|What is the danger?|The monkeys may take guests’ things.|The monkeys are ill.|The monkeys are shy.
+T|Tenants must give at least two months’ written notice before moving out. The deposit will be returned within fourteen days, minus the cost of any repairs beyond normal wear and tear.
+b2-r-0024|2|When might a tenant not get the full deposit?|If they have damaged something|If they move out in summer|If the paint is a little old
+b2-r-0025|2|You want to leave on 1 September. When is the latest you should write?|1 July|1 August|15 August

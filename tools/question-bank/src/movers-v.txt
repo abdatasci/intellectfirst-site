@@ -1,0 +1,88 @@
+@animals|Animals|Nature & environment
+O|bat|kangaroo|panda|parrot|rabbit|shark|snail|whale|dolphin|penguin
+movers-v-0001|1|It’s got a pocket for its baby, and it hops.|kangaroo
+movers-v-0002|1|It’s black and white. It lives in China and eats bamboo.|panda
+movers-v-0003|2|It flies at night and sleeps in the day.|bat
+movers-v-0004|2|It’s a colourful bird, and it can say “Hello!”|parrot
+movers-v-0005|2|It’s very slow. It carries its house on its back.|snail
+movers-v-0006|2|It’s the biggest animal in the sea.|whale
+movers-v-0007|2|It’s a black and white bird. It loves cold water and it can’t fly.|penguin
+@body|Body and health|Health & sport
+O|a toothache|a cold|a headache|a stomach-ache|a cough|a temperature
+movers-v-0008|2|You must go to the dentist. You’ve got ___.|a toothache
+movers-v-0009|2|You ate ten ice creams! Now you’ve got ___.|a stomach-ache|!a toothache,a cold
+movers-v-0010|2|You’re very hot. You’ve got ___.|a temperature|!a headache
+movers-v-0011|2|Your nose is red, and you say “Atchoo!” You’ve got ___.|a cold|!a cough
+O|back|beard|neck|shoulder|stomach|tooth|moustache
+movers-v-0012|2|You use one ___ to bite an apple, and then the next one.|tooth
+movers-v-0013|2|Grandpa’s got long white hair on his chin. It’s a ___.|beard
+movers-v-0014|2|You put a scarf round your ___.|neck|!shoulder
+@weather|Weather|Nature & environment
+O|cloudy|rainbow|snowing|windy|sunny|raining
+movers-v-0015|1|You need an umbrella. It’s ___.|raining|!snowing
+movers-v-0016|2|We can make a snowman! It’s ___.|snowing
+movers-v-0017|2|Hold your hat! It’s very ___.|windy
+movers-v-0018|2|There are lots of colours in the sky after the rain. It’s a ___.|rainbow
+@town|In town|Cities & places
+O|cinema|hospital|library|market|sports centre|swimming pool|supermarket|bank|café|farm
+movers-v-0019|1|You can see a film there.|cinema
+movers-v-0020|2|Nurses and doctors work there.|hospital
+movers-v-0021|2|You can read lots of books there, and you must be quiet.|library
+movers-v-0022|2|You can play basketball and badminton there.|sports centre
+movers-v-0023|2|You sit down there and have a drink and a cake.|café|!cinema
+movers-v-0024|2|You put on your swimsuit and jump in!|swimming pool
+@country|In the country|Nature & environment
+O|forest|island|lake|mountain|river|waterfall|field|jungle
+movers-v-0025|2|It’s very high. It’s difficult to climb.|mountain
+movers-v-0026|2|There’s sea all round it.|island
+movers-v-0027|2|There are lots of trees here, and it’s hot. Monkeys and parrots live here.|jungle|!forest,island
+movers-v-0028|2|Water falls down from a high place here.|waterfall
+movers-v-0029|2|Cows eat grass here.|field
+@food|Food and drink|Food & drink
+O|cheese|coffee|pasta|salad|sandwich|soup|tea|pancake|noodles
+movers-v-0030|1|It’s two pieces of bread with cheese or meat between them.|sandwich
+movers-v-0031|2|It’s from Italy. You eat it with tomato sauce.|pasta|!noodles
+movers-v-0032|2|It’s made from milk. Mice like it!|cheese
+movers-v-0034|2|You put tomatoes, cucumbers and leaves in it. You don’t cook it.|salad
+movers-v-0035|2|It’s flat and round. You make it with eggs, milk and flour.|pancake
+@jobs|People|Work & jobs
+O|dentist|driver|farmer|nurse|pirate|clown|doctor|cook|film star
+movers-v-0036|1|This funny person works in a circus and makes you laugh.|clown
+movers-v-0037|2|This person looks at your teeth.|dentist
+movers-v-0038|2|This person drives a bus.|driver
+movers-v-0039|2|This person sails on the sea and looks for treasure.|pirate
+movers-v-0040|2|This person makes lunch at your school.|cook
+movers-v-0041|2|Everyone knows this person from the cinema.|film star
+@home|Home|Daily life
+O|balcony|basement|blanket|lift|shower|stairs|toothbrush|towel|roof
+movers-v-0043|2|You need this after a bath, when you’re wet.|towel
+movers-v-0044|2|It’s on your bed and it keeps you warm.|blanket
+movers-v-0045|2|It goes up and down in a tall building, and you stand in it.|lift
+movers-v-0046|2|It’s under the house.|basement
+movers-v-0047|2|You walk up them to go to bed.|stairs
+@adj|How is it?|Feelings
+O|afraid|bored|dangerous|hungry|naughty|surprised|thirsty|tired
+movers-v-0049|2|The puppy ate my shoe! It’s a ___ puppy.|naughty|!hungry
+movers-v-0050|2|Don’t swim with that shark! It’s ___.|dangerous|!hungry,naughty
+movers-v-0052|2|I walked and walked all day. Now I’m very ___.|tired|!thirsty,hungry
+movers-v-0053|2|She thinks there’s a monster in the cupboard. She’s ___.|afraid|!surprised
+@verbs|Doing things|Mixed
+O|climb|dream|help|hop|laugh|shout|skate|sail|dance
+movers-v-0054|2|Rabbits do this. They ___.|hop
+movers-v-0055|2|We put on our boots and ___ on the ice.|skate
+movers-v-0056|2|Funny films make me ___.|laugh|!dream
+movers-v-0057|2|Cats can ___ trees.|climb
+movers-v-0058|2|I ___ about dinosaurs when I’m asleep.|dream
+movers-v-0059|2|Pirates ___ their ships across the sea.|sail
+movers-v-0060|2|Please don’t ___! The baby’s sleeping.|shout|!dance,laugh
+@family|Family|Family & friends
+O|aunt|uncle|cousin|daughter|son|grandson|parents|granddaughter
+movers-v-0061|2|My mum’s sister is my ___.|aunt
+movers-v-0062|2|My dad’s brother is my ___.|uncle
+movers-v-0063|2|My uncle’s little girl is my ___.|cousin
+movers-v-0065|2|I’m a boy. Grandma says, “You’re my favourite ___!”|grandson
+@days|Days and numbers|School & study
+movers-v-0066|1|The day after Tuesday is ___.|Wednesday|Thursday|Monday
+movers-v-0067|2|We don’t go to school on Saturday and ___.|Sunday|Monday|Friday
+movers-v-0068|2|What comes after ninety-nine?|a hundred|ninety|eighty
+movers-v-0069|2|First, second, ___, fourth|third|three|thirteenth
