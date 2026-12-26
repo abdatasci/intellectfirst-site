@@ -28,6 +28,7 @@ import { migrate as runMigrations } from '../lib/migrate.mjs';
 import { adoptBot, sendLogin, unlinkedMatch, chatOf } from '../lib/logins.mjs';
 import { openTasks, dismissTask } from '../lib/tasks.mjs';
 import { libraryRoute } from '../lib/library.mjs';
+import { resourcesRoute } from '../lib/resources.mjs';
 import { teaching as teachingHours, adminHours, shift as workShift, addManual as addWork, removeEntry as removeWork, teamAdmin } from '../lib/hours.mjs';
 import { lessonsOn, loadLog, withEntry, checkIn, saveRegister, setCancelled, correct, since as checkSince, monthLessons, punctuality, classAttendance, today as todayStr, GRACE_MIN, EARLY_MIN } from '../lib/lessons.mjs';
 
@@ -935,6 +936,13 @@ export default async (req) => {
   }
   if (path === 'app/activity' && method === 'GET') { const { summary } = await import('../lib/studyact.mjs'); return json({ activity: await summary(uid) }); }   // your own report
 
+  const inOpenClass = async () => {   // the learner is in an open class now
+    if (!profile?.studentId) return false;
+    const s = (await doc('students')).find(x => x.id === profile.studentId);
+    return !!s && !/withdrawn|finished|frozen/i.test(s.status || '') && (await doc('classes')).some(c => inClass(c, s));
+  };
+  // the Resources panel beside a lesson: its worksheet, teacher key and links (lib/resources.mjs)
+  if (path.startsWith('resources/')) return resourcesRoute({ path: path.slice(10), method, profile, inOpenClass });
   // booklets, worksheets (students and teachers) and answer keys (teachers only): lib/materials.mjs says who may open what
   if (path.startsWith('material/') || path.startsWith('material-admin/')) {
     const M = await import('../lib/materials.mjs'), mat = M.parse(path.slice(path.indexOf('/') + 1));
@@ -944,12 +952,7 @@ export default async (req) => {
       return method === 'PUT' ? M.put(mat.id, url, req) : fail(405, 'method');
     }
     if (method !== 'GET') return fail(405, 'method');
-    let inC = false;
-    if (!mat.key && profile?.studentId) {
-      const s = (await doc('students')).find(x => x.id === profile.studentId);
-      inC = !!s && !/withdrawn|finished|frozen/i.test(s.status || '') && (await doc('classes')).some(c => inClass(c, s));
-    }
-    if (!M.mayOpen(mat, profile, inC)) return fail(403, mat.key ? 'teachers' : 'members');
+    if (!M.mayOpen(mat, profile, !mat.key && await inOpenClass())) return fail(403, mat.key ? 'teachers' : 'members');
     if (!(await M.info(mat.id))) return fail(404, 'missing');
     if (url.searchParams.get('check')) return json({ ok: true });
     if (url.searchParams.get('link')) {

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B1930">
+<title>Demo speaking session, IF Online</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="/brand/favicon-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Source+Sans+3:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="room.css?v=2">
+</head>
+<body data-no-nav data-view="both">
+<header class="top">
+  <img src="/brand/favicon-64.png" alt="" width="34" height="34">
+  <div class="ttl"><h1>Work and life</h1><p>B1 Unit 1<span>, 30-minute speaking session</span></p></div>
+  <div class="views" role="group" aria-label="Which screen to see">
+    <button type="button" data-v="both">Side by side</button><button type="button" data-v="teacher">Teacher</button><button type="button" data-v="student">Student</button>
+  </div>
+</header>
+<p class="tag">Demo with invented people. Nothing is recorded, saved or sent.</p>
+<main>
+  <section class="pane" id="T" aria-label="Teacher's screen">
+    <h2 class="who">Teacher’s screen</h2>
+    <div class="cams"><figure><canvas data-p="Emma" width="640" height="360"></canvas><figcaption>Emma, teacher</figcaption></figure><figure><canvas data-p="Maya" width="640" height="360"></canvas><figcaption>Maya, student</figcaption></figure>
+      <div class="clock"><div><b id="tot">0:00</b><span>of 30:00</span></div><button type="button" class="b gold" id="go">Start the clock</button><button type="button" class="b" id="zero">Reset</button></div>
+    </div>
+    <div class="work">
+      <nav class="steps" id="tsteps" aria-label="Parts of the session"></nav>
+      <div class="c1"><div class="slide" id="tslide"></div>
+      <details class="dr" id="fol"><summary>Follow-up questions <span id="fcount"></span></summary><div id="folb"></div></details></div>
+      <div class="c2"><section class="guide" id="guide" aria-label="Notes for this part"></section>
+      <details class="dr" id="exd"><summary>Extra activities <span>if there is time</span></summary><div id="exb"></div></details>
+      <details class="dr notes" id="nd" open><summary>Your notes <span>only you see these</span></summary>
+        <form id="notes" onsubmit="return false">
+          <p class="lab" id="wl">Unit words the student has used</p><div class="wd" id="wd" role="group" aria-labelledby="wl"></div>
+          <label for="n-private">Private notes</label><textarea id="n-private" rows="2" placeholder="Never shown to the student"></textarea>
+          <fieldset><legend>For the feedback screen</legend>
+          <label for="n-strong">Strongest phrase</label><textarea id="n-strong" rows="2"></textarea>
+          <div class="two"><div><label for="n-a1">Correction 1: the student said</label><input id="n-a1"></div><div><label for="n-b1">Better</label><input id="n-b1"></div></div>
+          <div class="two"><div><label for="n-a2">Correction 2: the student said</label><input id="n-a2"></div><div><label for="n-b2">Better</label><input id="n-b2"></div></div>
+          <label for="n-next">Next step for this student</label><textarea id="n-next" rows="2"></textarea></fieldset>
+          <div class="row"><button type="button" class="b gold" id="share">Show the feedback to the student</button><button type="button" class="b" id="sample">Fill in an example</button></div>
+          <p class="msg" id="nmsg" role="status"></p>
+        </form></details></div>
+    </div>
+    <div class="nav"><button type="button" class="b" id="back">Back</button><p id="pos"></p><button type="button" class="b navy" id="next">Next</button></div>
+  </section>
+  <section class="pane" id="S" aria-label="Student's screen">
+    <h2 class="who">Student’s screen</h2>
+    <div class="cams"><figure><canvas data-p="Emma" width="640" height="360"></canvas><figcaption>Emma, teacher</figcaption></figure><figure><canvas data-p="Maya" width="640" height="360"></canvas><figcaption>Maya, you</figcaption></figure></div>
+    <div class="work"><div class="steps" id="ssteps"></div><div class="slide" id="sslide"></div><p class="sr" id="said" aria-live="polite"></p></div>
+  </section>
+</main>
+<noscript><p style="padding:20px">This demo needs JavaScript.</p></noscript>
+<script src="/demo/online-class/people.js"></script>
+<script src="room.js?v=1"></script>
+</body>
+</html>

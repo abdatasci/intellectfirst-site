@@ -3103,7 +3103,7 @@
       var key = null; try { key = (d.plain || d.store) ? null : await contentKey(d.k); } catch (e) {}
       if (!d.plain && !d.store && !key) { $('#rslides').innerHTML = '<div class="empty" style="padding:40px 10px">' + (teach ? 'Unlock the lesson slides once in <a href="#/present/' + d.id + '">IF Online Classroom</a>, then come back.' : 'These slides are not open yet. Please tell your teacher.') + '</div>'; return; }
       if (R.deck) R.deck.stop();
-      R.id = id; R.cur = { n: n || 1, s: undefined }; $('#rslides').innerHTML = stageHtml(d); if (R.onOpen) R.onOpen();
+      R.id = id; R.cur = { n: n || 1, s: undefined }; $('#rslides').innerHTML = stageHtml(d); if (R.onOpen) R.onOpen(); if (window.IFRes) IFRes.room(d.id);
       if (!teach) { var st = $('#rstate'); if (st) st.textContent = d.unit + ' · ' + d.title; }
       R.deck = await mountDeck(d, key, teach ? { start: n || 1, noFs: true, fsEl: R.ui ? document.documentElement : $('#room'), onAudio: function (m) { if (R.ch) { m.deck = R.id; R.ch.publish('aud', m).catch(function () {}); } }, posKey: posKey(id, classId), onMove: function (i, x) { publish(i, x); queuePos(classId, id, i); }, onInk: function (m) { if (R.inkCh) { m.deck = R.id; R.inkCh.publish('ink', m).catch(function () {}); } }, allowed: !!R.allow, onAllow: function (on) { R.allow = on; sendPerm(); toast(on ? 'Students can now draw on the slide' : 'Students can no longer draw'); } }
         : { start: n || 1, follow: true, noFs: true, fsEl: R.ui ? document.documentElement : $('#room'), onInk: function (m) { if (R.inkCh && R.allow) { m.deck = R.id; R.inkCh.publish('ink', m).catch(function () {}); } }, onAllowed: function () { toast('Your teacher lets you draw on the slide ✏️'); } });
