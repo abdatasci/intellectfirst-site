@@ -642,6 +642,10 @@ export default async (req) => {
       const body = await req.json().catch(() => null);
       if (!body || typeof body !== 'object' || Array.isArray(body)) return fail(400, 'doc');
       if (JSON.stringify(body).length > 900000) return fail(413, 'big');
+      if (c === 'payments' && !director) {   // no double recording: a month paid in full is not paid again (director, 26.12.2026)
+        const { refuseDoc } = await import('../lib/payguard.mjs'), St = await getColl('students'), no = refuseDoc(map[id], body);
+        if (no.length) return json({ error: 'already paid', message: 'Not saved: ' + no.map(x => `${(St[x.sid] || {}).n || x.sid} — ${x.reason}`).join('; ') + '. If this is a real second payment, ask the director.', rows: no }, 409);
+      }
       map[id] = body; await putColl(c, map); return json({ ok: true });
     }
     if (method === 'DELETE') { delete map[id]; await putColl(c, map); return json({ ok: true }); }
@@ -676,6 +680,11 @@ export default async (req) => {
     const D = await loadAll(), before = JSON.parse(JSON.stringify(D));
     const res = run(D, b.ops);
     if (!res.touched.size) return json({ lines: res.lines, saved: 0 });
+    if (!director && res.touched.has('payments')) {   // the same check for payments made through the AI assistant
+      const { refuseDoc } = await import('../lib/payguard.mjs'), no = [];
+      for (const m of Object.keys(D.payments || {})) for (const x of refuseDoc(before.payments[m], D.payments[m])) no.push(`${(D.students[x.sid] || {}).n || x.sid} (${m}) — ${x.reason}`);
+      if (no.length) return json({ error: 'already paid', lines: [...res.lines, { ok: false, text: 'Not saved: ' + no.join('; ') + '. If this is a real second payment, ask the director.' }], saved: 0 }, 409);
+    }
     const id = new Date().toISOString().replace(/[:.]/g, '-');
     const undo = {}; for (const c of res.touched) undo[c] = before[c];
     await A().setJSON('undo/' + id, { at: new Date().toISOString(), by: user.email, ops: b.ops, before: undo });

@@ -12,6 +12,7 @@
 import { getStore } from '@netlify/blobs';
 import { tg, tgSend, money } from './bot-core.mjs';
 import { run } from './ifadmin-ai.mjs';
+import { refuseNew } from './payguard.mjs';
 
 const S = () => getStore({ name: 'school', consistency: 'strong' });
 const A = () => getStore({ name: 'ifadmin', consistency: 'strong' });
@@ -74,6 +75,7 @@ async function card(sid, month) {
 async function save(sid, month, code, amount, who, extra = {}) {
   const D = { students: await coll('students'), groups: await coll('groups'), payments: await coll('payments') };
   const prev = D.payments[month]?.rows?.[sid] ? { ...D.payments[month].rows[sid] } : null;
+  if (!extra.director) { const no = refuseNew(prev, amount); if (no) throw new Error(no); }   // no double recording (director, 26.12.2026)
   const res = run(D, [{ op: 'payment', student: sid, month, ...(prev && +prev.paid > 0 ? { add_paid: amount } : { paid: amount }), method: METHOD[code] || 'Kaspi Transfer', date: today(), note: [extra.note, prev && prev.note, `Recorded in the bot by ${who}`].filter(Boolean).join(' · ').slice(0, 300) }]);
   if (!res.touched.has('payments')) throw new Error(res.lines.map(l => l.text).join('; ') || 'not saved');
   if (extra.lessons) D.payments[month].rows[sid].lessons = extra.lessons;   // shown on the receipt: "Tuition fee · 6 lessons"
@@ -138,7 +140,7 @@ export async function payCallback(q, p) {
   if (data.startsWith('pm:')) {
     const [, sid, month, code, amt, skip] = data.split(':');
     if (amt && !skip) {   // another amount: ask for a note (e.g. the number of lessons) before saving
-      await S().setJSON(`bot/pay/${chatId}`, { sid, month, code, amt: +amt, noteAsk: true, by: p.name || 'staff', at: Date.now() }); await answer(q, '');
+      await S().setJSON(`bot/pay/${chatId}`, { sid, month, code, amt: +amt, noteAsk: true, by: p.name || 'staff', dir: p.teacherId === 't-abdoulie', at: Date.now() }); await answer(q, '');
       await edit(q, `${money(+amt)} by ${METHOD[code]}.\n` + NOTE_ASK, { inline_keyboard: [[{ text: '⏭ Skip', callback_data: `pm:${sid}:${month}:${code}:${amt}:s` }, { text: '✖ Cancel', callback_data: 'px' }]] });
       return true;
     }
@@ -146,7 +148,7 @@ export async function payCallback(q, p) {
     const c = amt ? null : await card(sid, month), amount = amt ? +amt : c.owed;
     if (!(amount > 0)) { await answer(q, 'Nothing to record: the month is already paid. Use "Another amount" to add more.', true); return true; }
     try {
-      const r = await save(sid, month, code, amount, p.name || 'staff');
+      const r = await save(sid, month, code, amount, p.name || 'staff', { director: p.teacherId === 't-abdoulie' });
       await S().setJSON(`bot/payundo/${chatId}`, { sid, month, prev: r.prev, at: Date.now() });
       await answer(q, 'Saved ✓');
       const okText = `✅ ${r.name} · ${mn(month)}: ${money(amount)} by ${METHOD[code]} recorded (${today().slice(8)}.${today().slice(5, 7)}).\nNow: paid ${money(r.row.paid)} of ${money((+r.row.due || 0) - (+r.row.disc || 0))} · ${r.row.s}.\nIt shows in IF Admin and stops the reminders.`;
@@ -197,7 +199,7 @@ export async function payText(chatId, text) {
     await S().delete(`bot/pay/${chatId}`).catch(() => {});
     const n = parseNote(text), p = st.by || 'staff';
     try {
-      const r = await save(st.sid, st.month, st.code, st.amt, p, n);
+      const r = await save(st.sid, st.month, st.code, st.amt, p, { ...n, director: !!st.dir });
       await S().setJSON(`bot/payundo/${chatId}`, { sid: st.sid, month: st.month, prev: r.prev, at: Date.now() });
       const rc = await receiptFor(st.sid, st.month, p, chatId);
       await tgSend(chatId, `✅ ${r.name} · ${mn(st.month)}: ${money(st.amt)} by ${METHOD[st.code]} recorded (${today().slice(8)}.${today().slice(5, 7)}).\n📝 ${n.note}\nNow: paid ${money(r.row.paid)} of ${money((+r.row.due || 0) - (+r.row.disc || 0))} · ${r.row.s}.${rc.line ? '\n' + rc.line : ''}`,

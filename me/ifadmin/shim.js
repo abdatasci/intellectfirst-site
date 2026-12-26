@@ -12,7 +12,7 @@
     if (opts.body !== undefined) init.body = JSON.stringify(opts.body);
     var r = await fetch('/api/ifadmin/' + path, init);
     if (r.status === 401 && !opts.retried && ID) { try { await ID.refreshSession(); } catch (e) {} return api(path, Object.assign({}, opts, { retried: true })); }
-    if (!r.ok) { var e = new Error(r.status); e.status = r.status; try { e.code = (await r.json()).error; } catch (x) {} throw e; }
+    if (!r.ok) { var e = new Error(r.status); e.status = r.status; try { var j = await r.json(); e.code = j.error; e.msg = j.message || ''; } catch (x) {} throw e; }
     return opts.text ? r.text() : r.json();
   }
 
@@ -25,7 +25,17 @@
     var i = path.indexOf('/'), c = path.slice(0, i), id = path.slice(i + 1);
     return {
       set: function (obj) { DATA[c] = DATA[c] || {}; DATA[c][id] = clone(obj); setTimeout(function () { emit(c); }); pending++;
-        return api('doc/' + c + '/' + encodeURIComponent(id), { method: 'PUT', body: obj }).finally(function () { pending--; }); },
+        return api('doc/' + c + '/' + encodeURIComponent(id), { method: 'PUT', body: obj }).catch(function (e) {
+          // a payment already recorded (by Claude, the bot or someone else) is not saved twice: say so and show the saved figures again
+          if (e.status === 409 && e.code === 'already paid') {
+            alert(e.msg || 'Not saved: this month is already paid.');
+            return api('doc/' + c + '/' + encodeURIComponent(id)).catch(function () { return null; }).then(function (d) {
+              api('all').then(function (a) { if (a && a.collections && a.collections[c]) { DATA[c] = a.collections[c]; emit(c); } }).catch(function () {});
+              throw e;
+            });
+          }
+          throw e;
+        }).finally(function () { pending--; }); },
       delete: function () { if (DATA[c]) delete DATA[c][id]; setTimeout(function () { emit(c); }); pending++;
         return api('doc/' + c + '/' + encodeURIComponent(id), { method: 'DELETE' }).finally(function () { pending--; }); },
       onSnapshot: function (cb) { var m = DATA[c] || {}; setTimeout(function () { cb({ exists: !!m[id], data: function () { return clone(m[id] || {}); } }); }); return function () {}; }
