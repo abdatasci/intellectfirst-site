@@ -49,7 +49,7 @@ export class View {
   walls(T) {
     const { C, eye: e } = this; for (const [i, z] of C.zones.entries()) { if (z.b < e || z.a > e + FAR) continue; const from = i ? z.a : -40;
       if (z.id === 'street') for (const side of [-1, 1]) for (let s = from + (side > 0 ? -22 : 0), n = side > 0 ? 1 : 0; s < z.b; s += 44, n += 2) if (s < e + FAR && s + 44 > e) this.wall(T, side, SKIN.street.wall, s, Math.min(z.b, s + 44), house(n % 4));
-      if (z.id === 'roof') for (const side of [-1, 1]) for (let s = from + 6 + (side > 0 ? 20 : 0), n = side > 0 ? 2 : 1; s < z.b - 44; s += 58, n += 2) if (s < e + FAR && s + 44 > e) this.wall(T, side, 10.5, s, s + 44, house(n % 4), -9.5);
+      if (z.id === 'roof' && e > z.a - .5) for (const side of [-1, 1]) for (let s = from + 6 + (side > 0 ? 20 : 0), n = side > 0 ? 2 : 1; s < z.b - 44; s += 58, n += 2) if (s < e + FAR && s + 44 > e) this.wall(T, side, 10.5, s, s + 44, house(n % 4), -9.5);
       if (z.id === 'park') for (const side of [-1, 1]) for (let s = from; s < z.b; s += 24) if (s < e + FAR && s + 24 > e) this.wall(T, side, SKIN.park.wall, s, Math.min(z.b, s + 24), hedge());
       if (z.id === 'hall') for (const side of [-1, 1]) for (let s = from; s < z.b + 40; s += 88) if (s < e + FAR && s + 88 > e) this.wall(T, side, SKIN.hall.wall, s, Math.min(z.b + 40, s + 88), gallery());
     }

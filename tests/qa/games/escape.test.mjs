@@ -2,7 +2,7 @@
      node scripts/build.mjs
      PLAYWRIGHT=… CHROME=… node --import ./tests/qa/staff-dashboards/register.mjs tests/qa/games/escape.test.mjs [keys|touch|class|eight|easy|pad] */
 import { serve, browser } from './server.mjs';
-const S = await serve(), B = await browser(), U = S.url + '/live/heist/race/', SHOTS = process.env.SHOTS, FAST = process.env.LEN || 'quick'; let bad = 0, n = 0;
+const S = await serve(), B = await browser(), U = (process.env.SITE || S.url) + '/live/heist/race/', SHOTS = process.env.SHOTS, FAST = process.env.LEN || 'quick'; let bad = 0, n = 0;
 const ok = (c, m, x) => { n++; console.log((c ? '  ok   ' : '  FAIL ') + m + (c || x === undefined ? '' : ': ' + JSON.stringify(x))); if (!c) bad++; }, sleep = ms => new Promise(r => setTimeout(r, ms)), until = async (f, ms = 15000) => { for (const t = Date.now(); ;) { const v = await f().catch(() => 0); if (v || Date.now() - t > ms) return v; await sleep(50); } };
 const PHONE = { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 }, shot = (p, name) => SHOTS && p.screenshot({ path: SHOTS + '/' + name + '.png', timeout: 60000 });
 async function page(o = {}, who = '') { const c = await B.newContext({ viewport: { width: 1000, height: 640 }, ...o }); c.setDefaultTimeout(20000); if (who) await c.addCookies([{ name: 'fx', value: who, url: S.url }]); const p = await c.newPage(); p.errors = []; p.on('pageerror', e => p.errors.push(e.stack.slice(0, 300))); p.touch = !!o.hasTouch; return p; }
