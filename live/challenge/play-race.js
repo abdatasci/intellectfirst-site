@@ -77,7 +77,7 @@ export function mount(root, m, { done, leave, name }) {
     raf = requestAnimationFrame(frame); const real = (now - last) / 1000, dt = Math.min(.1, real); last = now; S.t += dt; const ms = link.off == null ? -1e4 : link.now() - m.start, f = ms / R.TICK;
     if (car && !over && ms > 0) { const to = Math.min(R.LIMIT, Math.floor(f)); if (to > car.t) { if (to - car.t > 1 || !prev || prev.t !== car.t) prev = { d: car.d, x: car.x, t: car.t }; const from = car.t; car.c = to; const s0 = car.s, cn = car.cn, pd = car.pd, h = car.hit.length ? car.hit[car.hit.length - 1] : -1; prev = { d: car.d, x: car.x, t: from }; R.drive(car, trk, to, pend); fx(s0, cn, pd, h); } }
     /* count-down */
-    const n = ms < 0 && ms > -6000 ? Math.ceil(-ms / 1000) : ms >= 0 && ms < 900 ? 0 : null; if (n !== count) { count = n; if (!over) E.big.innerHTML = n == null ? '' : `<span class="cd">${n > 3 ? 'Ready?' : n || 'GO!'}</span>`; if (n != null && n <= 3) beep(n ? 'tick' : 'go'); }
+    const n = ms < 0 && ms > -6000 ? Math.ceil(-ms / 1000) : ms >= 0 && ms < 900 ? 0 : null; if (n !== count) { count = n; if (!over) E.big.innerHTML = n == null ? '' : `<span class="cd${n > 3 ? ' word' : ''}">${n > 3 ? 'Ready?' : n || 'GO!'}</span>`; if (n != null && n <= 3) beep(n ? 'tick' : 'go'); }
     S.intro = ms < 0 ? Math.min(1, -ms / 5000) : 0; if (car) paint(dt, ms, f); if (view && !document.hidden) { view.draw(S, dt); plates(); }
     if (view && view.kind === '3d' && !document.hidden && real < 1 && !ask.get('view')) { slow += real; fps++; if (slow > 2.5) { const x = fps / slow; slow = fps = 0; if (x < 25 && !(x > 12 && view.fewer())) { tier = view.tier === 'low' ? null : 'low'; show(light()); if (tier) load(); } } }
   }

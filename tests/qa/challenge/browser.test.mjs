@@ -25,7 +25,7 @@ const T1 = {
   async 'two students, phone and laptop: own screens, taps and keys at the same time, reload, a cut line, the finish, a rematch'() {
     const T = await serve(), G = table(T), A = await G.open('maya', PHONE), L = await G.open('leo', LAPTOP);
     await G.invite(A, ['Leo']); await L.waitForSelector('.inv:has-text("Maya challenges you")'); await G.shot(L, 'alert'); await G.accept(L); assert.deepEqual(await small(A), []);
-    await L.click('.cars [data-c="3"]'); await A.click('#rdy'); await L.click('#rdy'); await Promise.all([A, L].map(p => p.waitForSelector('.race')));
+    await L.click('.cars [data-c="3"]'); await A.click('#rdy'); await L.click('#rdy'); await Promise.all([A, L].map(p => p.waitForSelector('.race'))); await A.waitForSelector('.cd.word'); await new Promise(r => setTimeout(r, 950)); /* the word has stopped growing */ const cd = await A.evaluate(() => { const e = document.querySelector('.cd'), b = e && e.getBoundingClientRect(); return b && [e.textContent, b.left, innerWidth - b.right]; }); if (cd) assert(cd[1] >= 8 && cd[2] >= 8, 'the count-down fits: ' + cd); await G.shot(A, 'countdown');
     await until(async () => ((await see(A)) || {}).ms > 1200 && ((await see(L)) || {}).ms > 1200, 'both are driving'); let a = await see(A), l = await see(L); if (AT) console.log('line: Maya ' + Math.round(a.rtt) + ' ms, Leo ' + Math.round(l.rtt) + ' ms');
     assert.equal(a.view, 'light'); assert.equal(a.me, 'You'); assert.equal(l.me, 'You'); assert(a.board.join().includes('Leo') && l.board.join().includes('Maya')); assert.notEqual(a.color, l.color); assert.equal(l.color, 'rgb(36, 163, 102)'); assert.deepEqual(await fits(A), []); assert.deepEqual(await fits(L), []);
     /* both steer in the same moment, in different directions */
