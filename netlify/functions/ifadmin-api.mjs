@@ -271,8 +271,8 @@ export default async (req) => {
       const d = String(b.until || ''); if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || Date.parse(d) < Date.now()) return fail(400, 'until');
       Object.assign(p, { role: 'student', track: 'alumni', alumni: true, alumniUntil: d + 'T23:59:59+05:00' }); delete p.request; delete p.declined; delete p.limited;
       await U.setJSON(`u/${uid}/profile`, p);
-      const dir = (await U.get('directory', { type: 'json' })) || {}; dir[uid] = { ...(dir[uid] || {}), track: 'alumni', role: 'student' }; await U.setJSON('directory', dir);
-      return json({ ok: true, name: p.name || '', role: p.role, track: p.track, alumniUntil: p.alumniUntil });
+      const dir = (await U.get('directory', { type: 'json' })) || {}; dir[uid] = { ...(dir[uid] || {}), track: 'alumni', role: 'student', alumni: true, request: null }; await U.setJSON('directory', dir);   // request: null clears 'Waiting for you'
+      return json({ ok: true, name: p.name || '', role: p.role, track: p.track, alumniUntil: p.alumniUntil, request: dir[uid].request });
     }
     const pa = path.match(/^accounts\/([A-Za-z0-9-]+)\/private$/);
     if (pa && method === 'POST') {
