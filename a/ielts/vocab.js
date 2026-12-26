@@ -48,6 +48,12 @@
     var k = key(w), s = P[k] || [0, 0], box = right ? Math.min(5, s[0] + 1) : 1;
     P[k] = [box, today() + (right ? GAP[box] : 0)]; dirty[k] = P[k]; lsSet(LS, P); queueSave();
   }
+  // "I know it" is what a student says, not what a student has shown: the word comes back for review, but only a quiz,
+  // a gap-fill or a spelling answer can make it "learned" (box 3 and up). A saved box is never lowered.
+  function markSaid(w) {
+    var k = key(w), s = P[k] || [0, 0], box = Math.max(s[0], Math.min(2, s[0] + 1));
+    P[k] = [box, Math.max(s[1], today() + GAP[box])]; dirty[k] = P[k]; lsSet(LS, P); queueSave();
+  }
   function signedIn() { return !!(window.IFC && IFC.me && IFC.me()); }
   function queueSave() {
     if (!signedIn()) return;
@@ -161,12 +167,13 @@
       var w = round[i];
       if (mode === 'cards') {
         view.innerHTML = CSS + '<div class="vplay">' + head() + '<div class="vcard" id="vc"><div class="w">' + esc(w.w) + '</div><div class="pos">' + esc(w.p) + '</div><div class="hint">What does it mean? Say it, then tap to turn the card.</div></div>' +
-          '<div class="row" style="justify-content:center;gap:10px;margin-top:16px" id="vb"><button class="btn ghost" data-say="' + esc(w.w) + '">🔊 Listen</button><button class="btn" id="vturn">Turn the card</button></div></div>';
+          '<div class="row" style="justify-content:center;gap:10px;margin-top:16px" id="vb"><button class="btn ghost" data-say="' + esc(w.w) + '">🔊 Listen</button><button class="btn ghost" id="vknow">I know it / Next →</button><button class="btn" id="vturn">Turn the card</button></div></div>';
+        $('#vknow').onclick = function () { markSaid(w); right++; next(); };
         var turn = function () {
           $('#vc').innerHTML = '<div class="w" style="font-size:30px">' + esc(w.w) + '</div><div class="m">' + esc(w.m) + '</div><div class="ex">“' + esc(w.e) + '”</div>' + (ru ? '<div class="ru">' + esc(w.ru) + '</div>' : '');
           $('#vb').innerHTML = '<button class="btn ghost" id="vno">Still learning</button><button class="btn" id="vyes">I knew it ✓</button>';
           $('#vno').onclick = function () { mark(w, false); wrong.push(w); next(); };
-          $('#vyes').onclick = function () { mark(w, true); right++; next(); };
+          $('#vyes').onclick = function () { markSaid(w); right++; next(); };
         };
         $('#vc').onclick = function () { if ($('#vturn')) turn(); };
         $('#vturn').onclick = turn;
@@ -204,7 +211,7 @@
     };
     var finish = function () {
       var n = round.length;
-      view.innerHTML = CSS + '<div class="vplay"><p style="margin-top:18px"><a href="' + back + '">← ' + esc(name) + '</a></p><div class="vbox" style="text-align:center"><div class="eyebrow">Round finished</div><h2 style="margin-top:6px">' + right + ' / ' + n + '</h2><p>' + (right === n ? 'Excellent: every word right.' : right >= n * 0.7 ? 'Good work. The words you missed will come back soon.' : 'Keep going: the words you missed will come back in your next rounds.') + '</p>' +
+      view.innerHTML = CSS + '<div class="vplay"><p style="margin-top:18px"><a href="' + back + '">← ' + esc(name) + '</a></p><div class="vbox" style="text-align:center"><div class="eyebrow">Round finished</div><h2 style="margin-top:6px">' + right + ' / ' + n + '</h2><p>' + (mode === 'cards' ? 'You said you know ' + right + ' of these words. A quiz, a gap-fill or a spelling round shows if you can use them, and only those rounds make a word “learned”.' : right === n ? 'Excellent: every word right.' : right >= n * 0.7 ? 'Good work. The words you missed will come back soon.' : 'Keep going: the words you missed will come back in your next rounds.') + '</p>' +
         '<div class="row" style="justify-content:center;gap:8px;margin-top:10px;flex-wrap:wrap"><a class="btn" href="#/vocab/' + id + '/' + mode + '" id="vagain">Another round</a><a class="btn ghost" href="' + back + '">Back</a></div></div>' +
         (wrong.length ? '<div class="vbox"><h3>Words to look at again</h3><div class="vlist">' + wrong.map(function (w) { return '<div class="vrow"><span class="dot p"></span><div><b>' + esc(w.w) + '</b><div class="pos">' + esc(w.p) + '</div></div><div>' + esc(w.m) + '<div class="ex">' + esc(w.e) + '</div>' + (ru ? '<div class="ru">' + esc(w.ru) + '</div>' : '') + '</div></div>'; }).join('') + '</div></div>' : '') + '</div>';
       $('#vagain').onclick = function (e) { e.preventDefault(); vPlay(id, mode); };

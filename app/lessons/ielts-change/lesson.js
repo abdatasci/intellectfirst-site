@@ -14,7 +14,7 @@ window.IXChange = { mount: function (ctx) {
   const STEPS = window.IXC_STEPS, BY = Object.fromEntries(STEPS.map(s => [s.id, s])), TOTAL = STEPS.filter(s => s.s).length;
   const PARTS = [...new Set(STEPS.map(s => s.part))], CH = window.IXC_CHARTS, GEO = window.IXC_GEO;
   const W = w => WORDS.find(x => x.w === w), host = ctx.host, shadow = host.shadowRoot || host.attachShadow({ mode: 'open' });
-  shadow.innerHTML = '<link rel="stylesheet" href="/app/lessons/ielts-change/lesson.css?v=1"><div class="root"><div id="app"></div></div>';
+  shadow.innerHTML = '<link rel="stylesheet" href="/app/lessons/ielts-change/lesson.css?v=2"><div class="root"><div id="app"></div></div>';
   const $ = (s, r) => (r || shadow).querySelector(s), $$ = (s, r) => [...(r || shadow).querySelectorAll(s)], app = $('#app');
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const norm = s => String(s).toLowerCase().replace(/[’']/g, "'").replace(/[.?!,]/g, '').replace(/\s+/g, ' ').trim();
@@ -101,7 +101,9 @@ window.IXChange = { mount: function (ctx) {
   const DRAW = {
     word(s) {
       const w = W(s.word), e = esc(w.e).replace(new RegExp('\\b(' + { increase: 'increased', decline: 'decline', fluctuate: 'fluctuated', peak: 'peaked', 'remain stable': 'remained stable', overall: 'Overall' }[w.w] + ')\\b'), '<b>$1</b>');
-      screen(s, '<div class="card show">' + chart(s.chart, { draw: true }) + '</div><div class="card body"><div class="wline">' + listen(w.w, w.w, true) + '<div>' + h1(esc(w.w)) + '<p class="pos">' + esc(w.p) + '</p></div></div><p class="def">' + esc(w.d) + '</p><div class="ex" data-tx>' + listen(w.e, 'the example sentence') + '<p>' + e + '</p></div>' + (s.note ? '<p class="note">' + s.note + '</p>' : '') + ru(w) + '</div>', { split: true });
+      screen(s, '<div class="card show">' + chart(s.chart, { draw: true }) + '</div><div class="card body"><div class="wline">' + listen(w.w, w.w, true) + '<div>' + h1(esc(w.w)) + '<p class="pos">' + esc(w.p) + '</p></div></div><p class="def">' + esc(w.d) + '</p><div class="ex" data-tx>' + listen(w.e, 'the example sentence') + '<p>' + e + '</p></div>' + (s.note ? '<p class="note">' + s.note + '</p>' : '') + ru(w) + '</div>', { split: true, next: 'Practise', extra: '<button type="button" class="btn quiet know" id="kn">I know it / Next →</button>' });
+      // said, not shown: noted on this device only. No XP, no score; the word still comes up in the tasks
+      $('#kn').onclick = () => { if (ctx.know) ctx.know(w.w, true); go(1); }; $('#nx').onclick = () => { if (ctx.know) ctx.know(w.w, false); go(1); };
     },
     stress(s) {
       const card = (kind, a, b, up, ipa, ex, say, lab) => '<section class="card st"><p class="kind">' + kind + '</p><div class="syl" role="img" aria-label="' + lab + '"><span class="' + (up === 0 ? 'up' : 'low') + '">' + a + '</span><span class="' + (up === 1 ? 'up' : 'low') + '">' + b + '</span></div><p class="ipa">' + ipa + '</p><div class="ex" data-tx>' + listen(say, kind + ': ' + say) + '<p>' + ex + '</p></div></section>';
