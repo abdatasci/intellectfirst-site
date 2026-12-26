@@ -1145,10 +1145,32 @@
     if(kind==='ge')h+='<a class="focus-link" href="#/vocab">'+focusText('Vocabulary review','Повторение слов','Сөздерді қайталау')+' →</a><a class="focus-link" href="#/grammar">'+focusText('Grammar practice','Практика грамматики','Грамматика жаттығуы')+' →</a>';
     view().innerHTML=h;
   }
+  /* Practice points and streak. Points already earned are only shown here, never changed; they are practice scores, not money. */
+  var STARS = [50, 150, 300, 600, 1000, 1500, 2500, 4000, 6000, 9000, 13000, 20000];
+  var WEEK = { en: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], ru: ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'], kk: ['жс', 'дс', 'сс', 'ср', 'бс', 'жм', 'сн'] };   // not every browser knows Kazakh day names
+  function arcadeCoins() { var n = 0; try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (/(^|\|)ifp:p:/.test(k)) n += Math.max(0, +(JSON.parse(localStorage.getItem(k)) || {}).coins || 0); } } catch (e) {} return Math.round(n); }
+  function practicePanel() {
+    var loc = lang === 'ru' ? 'ru-RU' : lang === 'kk' ? 'kk-KZ' : 'en-GB', fmt = function (n) { return Number(n || 0).toLocaleString(loc); };
+    var xp = Math.max(0, Math.round(+S.xp || 0)), now = S.today && S.today.d === day() ? +S.today.xp || 0 : 0, st = visibleStreak(), done = S.last === day(), left = Math.max(0, GOAL_XP - now);
+    var got = STARS.filter(function (n) { return xp >= n; }).length, next = STARS[got], from = got ? STARS[got - 1] : 0, pct = next ? Math.round((xp - from) / (next - from) * 100) : 100;
+    var lastT = S.last ? Date.parse(S.last) : 0, firstT = lastT - (Math.max(1, +S.streak || 0) - 1) * 864e5, days = '';
+    for (var i = 6; i >= 0; i--) { var d = day(new Date(Date.now() - i * 864e5)), T = Date.parse(d), on = lastT && T >= firstT && T <= lastT, name = WEEK[lang === 'ru' ? 'ru' : lang === 'kk' ? 'kk' : 'en'][new Date(T).getUTCDay()];
+      days += '<li class="' + (on ? 'on' : '') + (i ? '' : ' now') + '"><i aria-hidden="true">' + (on ? '✓' : '') + '</i><span>' + esc(name) + '</span><span class="pp-sr">' + (on ? focusText('practised', 'занятие было', 'жаттығу болды') : focusText('no practice', 'без занятий', 'жаттығу жоқ')) + '</span></li>'; }
+    var say = done ? (left ? focusText('You practised today. Well done!', 'Сегодня вы занимались. Отлично!', 'Бүгін жаттықтыңыз. Жарайсыз!') : focusText('Today’s goal is done. Great work!', 'Цель на сегодня выполнена. Отличная работа!', 'Бүгінгі мақсат орындалды. Керемет!'))
+      : st ? focusText('One short lesson today keeps your streak.', 'Один короткий урок сегодня сохранит серию.', 'Бүгін бір қысқа сабақ қатарыңызды сақтайды.')
+      : xp ? focusText('Start a new streak today. Your points are safe.', 'Начните новую серию сегодня. Ваши баллы сохранены.', 'Бүгін жаңа қатар бастаңыз. Ұпайларыңыз сақталған.') : focusText('Finish one lesson to get your first points.', 'Пройдите один урок и получите первые баллы.', 'Алғашқы ұпай үшін бір сабақ аяқтаңыз.');
+    var coins = arcadeCoins();
+    return '<section class="pp" aria-label="' + focusText('Practice points and streak', 'Баллы за практику и серия', 'Жаттығу ұпайлары мен қатар') + '"><div class="pp-top"><div class="pp-pts"><span class="pp-star" aria-hidden="true">★</span><div><strong>' + fmt(xp) + '</strong><small>' + focusText('practice points (XP)', 'баллы за практику (XP)', 'жаттығу ұпайлары (XP)') + '</small></div></div>' +
+      '<div class="pp-day" style="--p:' + Math.min(100, Math.round(now / GOAL_XP * 100)) + '"><b>' + fmt(now) + '<small>/ ' + GOAL_XP + '</small></b><span>' + focusText('today', 'сегодня', 'бүгін') + '</span></div></div>' +
+      '<div class="pp-next"><div class="pp-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '" aria-label="' + focusText('Next star', 'Следующая звезда', 'Келесі жұлдыз') + '"><i style="width:' + pct + '%"></i></div><p>' + (got ? '<b>' + focusText('Stars: ', 'Звёзды: ', 'Жұлдыздар: ') + got + '</b> · ' : '') + (next ? focusText(fmt(next - xp) + ' more points to the next star', 'До следующей звезды: ' + fmt(next - xp), 'Келесі жұлдызға дейін: ' + fmt(next - xp)) : focusText('You have every star!', 'У вас все звёзды!', 'Барлық жұлдыз сізде!')) + '</p></div>' +
+      '<div class="pp-streak"><h2><span aria-hidden="true">🔥</span> ' + (st ? focusText(st + (st === 1 ? ' day' : ' days') + ' in a row', 'Дней подряд: ' + st, 'Қатарынан күн: ' + st) : focusText('Your streak', 'Ваша серия', 'Сіздің қатарыңыз')) + '</h2><ol class="pp-week">' + days + '</ol><p>' + say + '</p></div>' +
+      (coins ? '<p class="pp-coins">' + focusText('IF Arcade coins on this device: ', 'Монеты IF Arcade на этом устройстве: ', 'Осы құрылғыдағы IF Arcade тиындары: ') + '<b>' + fmt(coins) + '</b></p>' : '') +
+      '<p class="pp-note">' + focusText('Points show how much you practise. They are not money.', 'Баллы показывают, сколько вы занимаетесь. Это не деньги.', 'Ұпайлар қанша жаттыққаныңызды көрсетеді. Бұл ақша емес.') + '</p></section>';
+  }
   function focusProgress(){
     setNav('progress');var kind=focusKind()||'ge',p=focusAssigned(kind);
     var h=focusHeader(kind,focusText('My progress','Мой прогресс','Менің ілгерілеуім'),focusText('Track what you have completed.','Следите за своими результатами.','Нәтижелеріңізді бақылаңыз.'));
-    h+='<div class="focus-metrics"><div><strong>'+S.xp+'</strong><small>XP</small></div><div><strong>'+visibleStreak()+'</strong><small>'+focusText('Day streak','Дней подряд','Күн қатарынан')+'</small></div></div><div class="focus-list">'+p.map(focusCard).join('')+'</div>';
+    h+=practicePanel()+'<div class="focus-list">'+p.map(focusCard).join('')+'</div>';
     h+='<a class="focus-link" href="/me/#/activity/me">'+focusText('Study report','Отчёт об учёбе','Оқу есебі')+' →</a>';
     if(kind==='ielts'&&(!youngLearner()||mine().indexOf('ielts')>=0)){
       h+='<section class="if-ielts-progress"><h2>IELTS preparation</h2><p>See skills practice, feedback and mock results separately. Rewards never influence your band.</p><div class="if-reward-grid">'+['Listening','Reading','Speaking','Writing'].map(function(skill){

@@ -1,5 +1,6 @@
 // In-memory Blobs with a working list(). globalThis.__FAIL(store, key) = true makes one write fail.
 const all = globalThis.__B = globalThis.__B || {};
+export const getDeployStore = o => getStore({ name: 'deploy:' + (typeof o === 'string' ? o : o.name) });   // test versions' own store (rewards-api.mjs)
 export function getStore(o) {
   const name = typeof o === 'string' ? o : o.name, m = all[name] = all[name] || new Map();
   const write = (k, v) => { if (globalThis.__FAIL?.(name, k)) throw new Error('write failed'); m.set(k, v); };

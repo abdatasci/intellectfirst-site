@@ -1,0 +1,59 @@
+/* The test page of the reward wallet: made-up people on the real server code (/api/rewards/, test versions only). */
+(function () {
+  var q = new URLSearchParams(location.search), okW = /^[a-z0-9]{6,12}$/, w = okW.test(q.get('w') || '') ? q.get('w') : Array.from(crypto.getRandomValues(new Uint8Array(8)), function (n) { return 'abcdefghjkmnpqrstuvwxyz23456789'[n % 31]; }).join('');
+  var WHO = [['maya', 'Student Maya'], ['leo', 'Student Leo'], ['teacher', 'Teacher'], ['manager', 'Manager'], ['director', 'Director']], as = q.get('as') || 'maya', tok = {}, $ = function (s) { return document.querySelector(s); }, mt;
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }, tenge = function (n) { return '₸' + Number(n).toLocaleString('en-GB'); };
+  var WORDS = { 'redemption-off': 'Exchanging points is not open.', points: 'There are not enough points.', 'student-limit': 'This is more than the limit for one student this month.', 'academy-limit': 'The academy’s limit for this month is reached.', 'terms-changed': 'The rules changed after this request. Refuse it and ask again.', state: 'Somebody has already changed this request.', why: 'Write a short reason first.', fast: 'Take your time, then send your answers.', used: 'These answers were already sent.', late: 'This round is too old. Start a new one.', rest: 'That is enough practice for today. Come back tomorrow!', amount: 'Check the number of points.', integrity: 'This wallet is stopped: its history does not match. Run the check as the director.', off: 'Not open. This page works on test versions only.' };
+  function say(t) { $('#msg').textContent = t; clearTimeout(mt); mt = setTimeout(function () { $('#msg').textContent = ''; }, 3500); }
+  async function call(path, body) {
+    if (!tok[as]) { var e = await raw('demo/enter', { world: w, who: as }); tok[as] = e.token; } return raw(path, body, tok[as]);
+  }
+  async function raw(path, body, t) {
+    var r = await fetch('/api/rewards/' + path, { method: body ? 'POST' : 'GET', headers: Object.assign(body ? { 'Content-Type': 'application/json' } : {}, t ? { 'X-IF-Demo': t } : {}), body: body ? JSON.stringify(body) : undefined }), j = await r.json().catch(function () { return {}; });
+    if (!r.ok) throw new Error(WORDS[j.error] || 'Something went wrong. Please try again.'); return j;
+  }
+  var act = function (el, fn) { el.onclick = async function () { el.disabled = true; try { await fn(); } catch (e) { say(e.message); } el.disabled = false; }; }, each = function (s, f) { document.querySelectorAll(s).forEach(f); };
+  var NAME = { lesson: 'Lesson attended', homework: 'Homework checked', test: 'Test', practice: 'Practice round' }, STATE = { 'new': 'Being sent', waiting: 'Waiting for the manager', checked: 'Checked, waiting for the director', approving: 'Being approved', approved: 'Approved (test only)', closing: 'Being closed', refused: 'Refused', cancelled: 'Cancelled', 'void': 'Not possible' };
+
+  async function student() {
+    await call('sync', {}); var h = await call('home'), v = $('#v');
+    v.innerHTML = '<section><h2>Hello, ' + esc(h.name.replace(/ \(test\)/, '')) + '!</h2>' + (h.practiceOnly ? '<p>Your practice points and your streak are in <b>My progress</b>. Keep going!</p><a href="/app/kids/#/progress">Open My progress</a>' : '<div class="big">' + h.wallet.points + '</div><p>points your teachers have checked' + (h.wallet.onHold ? ' · ' + h.wallet.onHold + ' on hold' : '') + '</p>') + '</section>' +
+      '<section><h2>Practice round</h2><p>Five questions. The answers are marked on the school’s server.</p><div class="row" id="sets"><button data-s="everyday">Everyday words</button><button data-s="past">Past simple</button></div><div id="round"></div></section>' + (h.practiceOnly ? '' :
+      '<section><h2>Ask for a tuition credit</h2><p>One point is ' + tenge(h.tengePerPoint) + '. You can ask for up to ' + tenge(h.limit) + ' this month, from ' + h.minPoints + ' points. The manager checks it and the director decides.</p><div class="row"><label>Points <input id="pts" type="number" inputmode="numeric" min="' + h.minPoints + '" value="' + h.minPoints + '"></label><button class="go" id="ask">Send request</button></div><p id="calc"></p><ul>' + h.requests.map(function (r) { return '<li class="row"><span><b>' + r.points + ' points → ' + tenge(r.tenge) + '</b><br><small>' + STATE[r.state] + '</small></span>' + (['new', 'waiting', 'checked'].indexOf(r.state) >= 0 ? '<button class="no" data-c="' + esc(r.id) + '">Cancel</button>' : '') + '</li>'; }).join('') + '</ul></section>');
+    each('[data-s]', function (b) { act(b, async function () { round(await call('practice/start', { set: b.dataset.s })); }); }); each('[data-c]', function (b) { act(b, async function () { await call('cancel', { id: b.dataset.c }); await show(); }); });
+    if ($('#ask')) { var key = crypto.randomUUID(), calc = function () { var n = +$('#pts').value; $('#calc').textContent = n > 0 ? n + ' points = ' + tenge(n * h.tengePerPoint) + ' off the ' + h.month + ' fee, if approved.' : ''; }; $('#pts').oninput = function () { key = crypto.randomUUID(); calc(); }; calc(); act($('#ask'), async function () { await call('request', { points: +$('#pts').value, month: h.month, key: key }); say('Request sent.'); await show(); }); }
+  }
+  function round(t) {
+    $('#round').innerHTML = '<form id="f" style="margin-top:16px">' + t.questions.map(function (x, i) { return '<fieldset><legend>' + (i + 1) + '. ' + esc(x.q) + '</legend>' + x.options.map(function (o, k) { return '<label><input type="radio" name="q' + i + '" value="' + k + '" required>' + esc(o) + '</label>'; }).join('') + '</fieldset>'; }).join('') + '<button class="go" type="submit">Check my answers</button></form>';
+    $('#f').onsubmit = async function (e) { e.preventDefault(); var d = new FormData(e.target); try { var r = await call('practice/finish', { ticket: t.ticket, answers: t.questions.map(function (x, i) { return +d.get('q' + i); }) }); $('#round').innerHTML = '<p class="ok">' + r.right + ' out of ' + r.of + '. ' + (r.pct >= 80 ? 'Great work!' : 'Good try. Have another go!') + '</p>'; } catch (x) { say(x.message); } };
+  }
+  async function teacher() {
+    var d = await call('marks'), v = $('#v');
+    v.innerHTML = d.students.map(function (s) {
+      var L = Object.entries((d.attendance.fxg || {})[s.sid] || {}).sort().reverse();
+      return '<section><h2>' + esc(s.name) + '</h2><ul>' + L.map(function (x) { return '<li class="row"><span>Lesson ' + esc(x[0]) + '</span>' + sel('lesson', s.sid, x[0], [['P', 'Present'], ['L', 'Late'], ['UA', 'Absent'], ['EA', 'Excused']], x[1]) + '</li>'; }).join('') +
+        d.homework.map(function (h) { var c = h.checks[s.sid] || {}; return '<li class="row"><span>' + esc(h.text) + (c.auto ? '<br><small>Uploaded. Waiting for your check.</small>' : '') + '</span>' + sel('homework', s.sid, h.id, [['', 'Not checked'], ['done', 'Done'], ['part', 'Part'], ['not', 'Not done']], c.auto ? '' : c.s || '') + '</li>'; }).join('') + '</ul></section>';
+    }).join('');
+    each('select', function (x) { x.onchange = async function () { try { await call('mark', x.dataset.what === 'lesson' ? { what: 'lesson', sid: x.dataset.sid, day: x.dataset.id, mark: x.value } : { what: 'homework', sid: x.dataset.sid, id: x.dataset.id, mark: x.value }); say('Saved.'); } catch (e) { say(e.message); } }; });
+  }
+  var sel = function (what, sid, id, opts, on) { return '<select aria-label="Mark for ' + esc(id) + '" data-what="' + what + '" data-sid="' + esc(sid) + '" data-id="' + esc(id) + '">' + opts.map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === on ? ' selected' : '') + (o[0] ? '' : ' disabled') + '>' + o[1] + '</option>'; }).join('') + '</select>'; };
+  async function staff() {
+    var d = await call('queue'), v = $('#v'), boss = as === 'director';
+    v.innerHTML = '<section><h2>Requests</h2><p>' + (d.redemption ? 'Switched on for this test only. An approval changes no payment.' : '<b>Exchanging points is switched off.</b> No value, limit or discount is set.') + '</p><ul>' + (d.requests.map(function (r) { var mine = boss ? r.state === 'checked' || r.state === 'approving' : r.state === 'waiting', no = boss && ['waiting', 'checked'].indexOf(r.state) >= 0;
+      return '<li class="row"><span><b>' + esc(r.name) + ': ' + r.points + ' points → ' + tenge(r.tenge) + '</b><br><small>' + esc(r.month) + ' · ' + STATE[r.state] + '</small></span><span>' + (mine ? '<button class="go" data-yes="' + esc(r.id) + '">' + (boss ? 'Approve' : 'Checked') + '</button> ' : '') + (no ? '<button class="no" data-no="' + esc(r.id) + '">Refuse</button>' : '') + '</span></li>'; }).join('') || '<li>No requests.</li>') + '</ul></section>' +
+      '<section><h2>Wallets</h2><ul>' + d.students.map(function (s) { return '<li class="row"><span><b>' + esc(s.name) + '</b><br><small>' + s.points + ' checked points' + (s.onHold ? ' · ' + s.onHold + ' on hold' : '') + (s.used ? ' · ' + s.used + ' used' : '') + '</small></span><button data-w="' + esc(s.who) + '">History</button></li>'; }).join('') + '</ul></section><div id="hist"></div>' + (boss ? '<section><h2>Check the books</h2><p>Reads every entry again and compares wallets, requests and the monthly total.</p><button id="rec">Check now</button><div id="recout"></div></section>' : '');
+    each('[data-yes]', function (b) { act(b, async function () { await call(boss ? 'decide' : 'check', boss ? { id: b.dataset.yes, approve: true } : { id: b.dataset.yes }); await show(); }); });
+    each('[data-no]', function (b) { act(b, async function () { var why = prompt('Why? The reason is kept in the history.'); if (why == null) return; await call('decide', { id: b.dataset.no, approve: false, why: why }); await show(); }); });
+    each('[data-w]', function (b) { act(b, async function () { var h = await call('wallet?who=' + b.dataset.w); $('#hist').innerHTML = '<section><h2>' + esc(h.name) + ': history</h2><ul>' + (h.entries.map(line).join('') || '<li>No entries yet. Open the page as this student first.</li>') + '</ul></section>'; }); });
+    if (boss) act($('#rec'), async function () { var r = await call('reconcile'); $('#recout').innerHTML = r.ok ? '<p class="ok">Everything matches (' + r.wallets + ' wallets).</p>' : '<ul>' + r.problems.map(function (x) { return '<li class="bad">' + esc(x) + '</li>'; }).join('') + '</ul>'; });
+  }
+  function line(e) {
+    var what = e.type === 'award' ? NAME[e.kind] + ' · ' + e.day : e.type === 'reverse' ? 'Taken back: ' + NAME[e.kind] + ' · ' + e.day : e.type === 'hold' ? 'On hold for a request' : e.type === 'release' ? 'Hold released' : 'Used for an approved request (test only)';
+    return '<li class="row"><span><b>#' + e.seq + '</b> ' + esc(what) + '<br><small>' + esc(e.at.slice(0, 16).replace('T', ' ')) + ' UTC · ' + esc(e.why || (e.type === 'award' ? (e.pts < e.asked ? 'limit reached' : 'from the ' + (e.by === 'records' ? 'school’s records' : 'practice round')) : 'request')) + '</small></span><b>' + (e.pts > 0 ? '+' : '') + e.pts + '</b></li>';
+  }
+  async function show() {
+    history.replaceState(null, '', '?w=' + w + '&as=' + as); $('#who').innerHTML = WHO.map(function (x) { return '<button data-k="' + x[0] + '" aria-pressed="' + (x[0] === as) + '">' + x[1] + '</button>'; }).join(''); each('[data-k]', function (b) { b.onclick = function () { as = b.dataset.k; show(); }; });
+    var me = as; $('#v').innerHTML = '<p>Loading…</p>'; try { await (as === 'teacher' ? teacher : as === 'manager' || as === 'director' ? staff : student)(); } catch (e) { if (me === as) $('#v').innerHTML = '<section><p class="bad">' + esc(e.message) + '</p></section>'; }
+  }
+  if (!WHO.some(function (x) { return x[0] === as; })) as = 'maya'; show();
+})();
