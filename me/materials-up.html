@@ -10,13 +10,17 @@ label input{position:absolute;opacity:0;width:1px;height:1px}label:focus-within{
 </style></head><body><main>
 <h1>Booklets and answer keys upload</h1>
 <p>Director only. Pick the <b>private-materials</b> folder. The PDFs go to the academy's private store: students can open
-booklets and worksheets, and only teachers can open files ending in “key”.</p>
+booklets and worksheets. Files ending in “key” open only for the director and for teachers whose account is linked to their own teacher record.</p>
+<p id="where" role="status"></p>
 <label>Choose the folder<input id="dir" type="file" webkitdirectory multiple></label>
 <div id="log" role="status">Waiting for a folder…</div>
 </main>
 <script>
 // <name>-booklet.pdf, <name>-booklet-key.pdf, and <deck>/worksheet.pdf, <deck>/key.pdf → PUT /api/school/material-admin/<id>
 (function () {
+  fetch('/api/school/material-store').then(function (r) { return r.json(); }).then(function (d) {
+    document.getElementById('where').innerHTML = d.store === 'materials' ? 'Files go to the <b>academy’s real storage</b>.' : 'This is a <b>test version</b>: files go to separate test storage, and nobody on the real site can see them.';
+  }).catch(function () {});
   var log = document.getElementById('log'), CS = 4 * 1024 * 1024;
   function say(t) { log.textContent += '\n' + t; log.scrollTop = 1e9; }
   function idOf(f) {
