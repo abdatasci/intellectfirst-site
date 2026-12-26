@@ -3,8 +3,8 @@ import { Keeper } from './host.js';
 import { Picture } from './picture.js';
 import { CREW } from './look.js';
 import { LEVELS } from './content.js';
-import { pub, crewOf, scoreOf } from './rules.js';
-import { DOORS, HOME } from './map.js';
+import { pub, crewOf, scoreOf, moved } from './rules.js';
+import { DOORS } from './map.js';
 import { $, esc, S, get, put, clock, ICON, snd } from './ui.js';
 const STAGE = ['Looking for a witness', 'Following a clue', 'Opening the door', 'In the gallery', 'Bringing it home', 'Home!'], KEY = 'heist.host';
 export function teacher(root, L, Q) {
@@ -37,11 +37,11 @@ export function teacher(root, L, Q) {
   function loop(now) {
     if (!K || !pic || pic.dead) return; requestAnimationFrame(loop); const dt = Math.min(.05, (now - (prev || now)) / 1000); prev = now; const G = K.G, P = {}, doors = {}; for (const c of G.crews) for (const d of DOORS) if (c.doors[d.id]) doors[d.id] = 1;
     for (const p of G.players) if (p.crew >= 0 && p.on) { const q = pos[p.seat] = pos[p.seat] || { x: p.x, z: p.z, v: 0 }, k = 1 - Math.exp(-dt * 6), dx = (p.x - q.x) * k, dz = (p.z - q.z) * k; if (Math.hypot(p.x - q.x, p.z - q.z) > 12) { q.x = p.x; q.z = p.z; } else { q.x += dx; q.z += dz; if (dt) q.v += (Math.hypot(dx, dz) / dt - q.v) * Math.min(1, dt * 6); } const c = G.crews[p.crew]; P[p.seat] = { x: q.x, z: q.z, r: p.r, v: q.v, c: p.crew, n: p.name, carry: c.held === p.seat && !c.done ? c.art : -1, home: c.done ? 1 : 0, call: '' }; }
-    camera(dt, now); const drop = G.crews.find(c => c.drop); pic.frame(dt, { t: G.el / 1000, me: -1, P, doors, put: {}, keys: {}, notes: [], gone: G.crews.filter(c => c.held >= 0 || c.drop || c.done).map(c => c.art), drop: drop && [drop.drop.x, drop.drop.z], art: drop ? drop.art : 0, near: null, talk: '' }); if (now - (loop.ui || 0) > 400) { loop.ui = now; draw(); }
+    camera(dt, now); const drop = G.crews.find(c => c.drop); pic.frame(dt, { t: G.el / 1000, meet: G.crews.length ? [...new Set(G.crews.map(moved))] : [false], me: -1, P, doors, put: {}, keys: {}, notes: [], gone: G.crews.filter(c => c.held >= 0 || c.drop || c.done).map(c => c.art), drop: drop && [drop.drop.x, drop.drop.z], art: drop ? drop.art : 0, near: null, talk: '' }); if (now - (loop.ui || 0) > 400) { loop.ui = now; draw(); }
   }
   async function finish(pin) {
     const G = K.G, C = pub(G).C.slice().sort((a, b) => b.pt - a.pt), P = G.players.slice().sort((a, b) => scoreOf(G, b) - scoreOf(G, a)); snd.cue('win'); draw(); $('#full').hidden = false; $('#full').innerHTML = `<div class="in res"><p class="eye">Operation Lost Gallery</p><h1>${C.every(c => c.done) ? 'Every crew came home!' : C.filter(c => c.done).length + ' of ' + C.length + ' crews came home'}</h1><div class="podium">${C.map(q => { const c = CREW[q.id % CREW.length]; return `<div style="--c:${c.hex}"><b>${c.ic} ${c.n}</b><em>${q.pt}</em><small>${q.done ? 'Home in ' + clock(q.done) : STAGE[q.st]}</small></div>`; }).join('')}</div><table><tr><th>Player</th><th>English</th><th>Teamwork</th><th>Right answers</th><th>Points</th></tr>${P.map(p => `<tr><td>${esc(p.name)}</td><td>${p.eng}</td><td>${p.team}</td><td>${p.ok} of ${p.tried}</td><td><b>${scoreOf(G, p)}</b></td></tr>`).join('')}</table><p id="sv" class="small"></p><button class="btn" id="new">New game</button></div>`; $('#new').onclick = () => { put(KEY, null); K.stop(); location.href = '?host=1' + (local ? '&bus=local' : '') + (demo ? '&demo=' + demo : ''); };
     if (local || demo || saved) return; saved = true; try { await L.api('end', { pin, mode: 'heist', source: 'IF Heist ' + G.lv, questions: 0, players: P.map(p => ({ name: p.name, uid: p.uid || null, team: CREW[p.crew % CREW.length].n + ' crew', score: scoreOf(G, p), correct: p.ok, answered: p.tried })), teams: C.map(c => ({ name: CREW[c.id % CREW.length].n + ' crew', score: c.pt, size: G.players.filter(p => p.crew === c.id).length })) }); $('#sv').textContent = 'Results saved.'; } catch (e) { saved = false; $('#sv').textContent = 'The results could not be saved. Take a picture of this screen.'; }
   }
-  document.body.classList.toggle('large', S.big); setup(); if (demo && Q.get('go')) open(null).then(() => K && K.begin()); void HOME;
+  document.body.classList.toggle('large', S.big); setup(); if (demo && Q.get('go')) open(null).then(() => K && K.begin());
 }

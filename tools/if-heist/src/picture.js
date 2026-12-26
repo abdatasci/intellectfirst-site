@@ -1,7 +1,7 @@
 /* IF Heist · holds one of the two pictures and changes between them with one tap. Place, score and clock are not part of the picture, so nothing is lost. */
 import { View2D } from './view2d.js';
 import { CREW } from './look.js';
-import { PEOPLE } from './map.js';
+import { PEOPLE, adaAt } from './map.js';
 import { $, esc, S, save, snd, ICON } from './ui.js';
 const Q = new URLSearchParams(location.search), touch = matchMedia('(pointer:coarse)').matches;
 export const can3d = () => { if (Q.get('view') === 'classic') return false; try { const c = document.createElement('canvas'), g = c.getContext('webgl2'); if (!g) return false; const x = g.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); return true; } catch (e) { return false; } };
@@ -29,7 +29,7 @@ export class Picture {
     if (this.v.kind === '3d' && dt && !document.hidden) { const ms = Math.max(dt * 1000, performance.now() - t0); this.n++; this.avg = (this.avg || ms) + (ms - (this.avg || ms)) * .04; if (this.n > 90 && this.avg > 45 && !Q.get('view')) { if (this.v.scale > .55) { this.v.scale *= .75; this.v.resize(); this.n = 0; } else if (S.view === 'auto' && this.n > 240) { this.classic(); this.tell('The 3D picture was slow on this device, so this is the Classic view. You can change it in Settings.'); } } }
   }
   pinsAt(F) {
-    const L = {}; for (const s in F.P) { const p = F.P[s]; L['p' + s] = [p.x, 2.35 + (p.carry >= 0 && this.v.kind === '2d' ? 1.3 : 0), p.z, `<b style="--c:${CREW[p.c % CREW.length].hex}">${CREW[p.c % CREW.length].ic} ${esc(p.n)}</b>`, p.call, +s === F.me]; } const me = F.P[F.me]; for (const k in PEOPLE) { const p = PEOPLE[k]; if (k === 'guide' && me && me.z > -30 && !Object.keys(F.doors).length) continue; if (!me || Math.hypot(p.x - me.x, p.z - me.z) < 30) L['n' + k] = [p.x, 2.35, p.z, `<b class="npc">${p.name}</b>`, '', false]; }
+    const L = {}, up = this.v.kind === '2d' ? 2.95 : 2.35; for (const s in F.P) { const p = F.P[s]; L['p' + s] = [p.x, up, p.z, `<b style="--c:${CREW[p.c % CREW.length].hex}">${CREW[p.c % CREW.length].ic} ${esc(p.n)}</b>`, p.call, +s === F.me]; } const me = F.P[F.me]; for (const [k, p, id] of [...Object.keys(PEOPLE).filter(k => k !== 'ada').map(k => [k, PEOPLE[k], k]), ...F.meet.map(m => ['ada', adaAt(m), 'ada' + m])]) { if (k === 'guide' && me && me.z > -30 && !Object.keys(F.doors).length) continue; if (!me || Math.hypot(p.x - me.x, p.z - me.z) < 30) L['n' + id] = [p.x, up, p.z, `<b class="npc">${p.name}</b>`, '', false]; }
     const [W, H] = this.v.wh; for (const k in this.pin) if (!L[k]) { this.pin[k].e.remove(); delete this.pin[k]; } for (const k in L) { const [x, y, z, h, call, mine] = L[k]; let q = this.pin[k]; if (!q) { q = this.pin[k] = { e: document.createElement('div'), h: '' }; q.e.className = 'pin'; this.pins.append(q.e); } const full = (call ? `<q>${esc(call)}</q>` : '') + (mine ? '' : h); if (q.h !== full) { q.h = full; q.e.innerHTML = full; q.e.classList.toggle('call', !!call); } const [X, Y, ok] = this.v.px(x, y, z), far = me && !mine && Math.hypot(x - me.x, z - me.z) > 45; q.e.style.display = ok && !far && X > -40 && X < W + 40 && Y > -20 && Y < H + 20 ? '' : 'none'; q.e.style.transform = `translate(${X.toFixed(1)}px,${Y.toFixed(1)}px)`; }
   }
   dispose() { this.dead = true; removeEventListener('resize', this.resize); if (this.v) this.v.dispose(); }

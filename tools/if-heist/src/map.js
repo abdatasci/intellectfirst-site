@@ -47,6 +47,8 @@ export const PLINTHS = ROUNDS.filter(r => r.k === 'plinth').map((r, i) => ({ ...
 /* things that tell the story: nobody needs them, but the last report is much easier with them */
 export const EVIDENCE = [{ id: 0, x: -90, z: 12.5 }, { id: 1, x: -76, z: -62 }, { id: 2, x: -36, z: 34 }, { id: 3, x: 90, z: 24 }, { id: 4, x: 84, z: -34 }, { id: 5, x: 40, z: -14.8 }];
 export const HOME = { x: 0, z: 63, r: 6 };
+/* when a crew has its piece, Ada comes up to meet them on the north side of the plaza: the walk home is about 20 seconds, not 40. Nothing new is saved: it follows from "has the piece" */
+export const MEET = { x: 0, z: 12, r: 6 }, homeAt = moved => moved ? MEET : HOME, adaAt = moved => moved ? { ...PEOPLE.ada, x: 3.6, z: 10.5 } : PEOPLE.ada;
 /* robots with lamps walk the same way for everyone: the place depends only on the game clock */
 export const ROBOTS = [
   { v: 1.9, p: [[-94, -10.5], [-72, -10.5]] }, { v: 2.1, p: [[-68, -58], [-56, -42]] }, { v: 2.2, p: [[-34, -25], [-8, -25]] }, { v: 2.2, p: [[34, -25], [8, -25]] }, { v: 2, p: [[70, -24], [79, -24]] }, { v: 2.1, p: [[72, -46], [86, -52]] }, { v: 1.8, p: [[-12, -20], [12, -20]] }, { v: 1.7, p: [[-24, 38], [-10, 38], [-10, 50]] }

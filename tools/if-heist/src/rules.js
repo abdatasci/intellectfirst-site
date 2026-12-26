@@ -3,10 +3,12 @@
      input(G, player, message, now) → what happened, [{to: seat | 'c'+crew | 'all', k, …}]
      pub(G) → what everybody may see         view(G, player) → what only this player may see
    Time inside a game is G.el, milliseconds of play: it stops when the teacher pauses or the host's page is closed. */
-import { PEOPLE, FINDS, DOORS, ROUTES, STONES, PLINTHS, EVIDENCE, HOME, REACH, RUN, ROBOTS, robotAt, seen, blocked, clear } from './map.js';
+import { PEOPLE, FINDS, DOORS, ROUTES, STONES, PLINTHS, EVIDENCE, homeAt, adaAt, REACH, RUN, ROBOTS, robotAt, seen, blocked, clear } from './map.js';
 import { text, evidence, brief } from './content.js';
 export const ROLES = { nav: 'Navigator', lang: 'Language Expert', obs: 'Observer', keep: 'Key Keeper' }, MAX = 28, SIGNS = ['▲', '●', '■', '★', '◆', '✚'], CALLS = ['I have a clue!', 'Come to me, please.', 'Wait a moment.', 'Well done!'];
 const SPLIT = { 1: [['nav', 'lang', 'obs', 'keep']], 2: [['nav', 'keep'], ['lang', 'obs']], 3: [['nav', 'keep'], ['lang'], ['obs']], 4: [['nav'], ['lang'], ['obs'], ['keep']] }, AWAY = 20000, dist = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
+/* Ada and the green ring stand nearer to the museum as soon as this crew has lifted its piece */
+export const moved = c => c.held >= 0 || !!c.drop || !!c.done; const spot = (c, id) => id === 'ada' ? adaAt(moved(c)) : PEOPLE[id];
 const rand = G => { G.seed = (G.seed + 0x6d2b79f5) | 0; let t = Math.imul(G.seed ^ G.seed >>> 15, 1 | G.seed); t = (t + Math.imul(t ^ t >>> 7, 61 | t)) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 const mix = (G, a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rand(G) * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const newCrew = (G, id, art) => { const t = text(G.lv), R = {}; for (const r of ROUTES) { const F = FINDS.filter(f => f.route === r); R[r] = { talk: 0, by: -1, find: F[rand(G) * F.length | 0].id, key: 0, miss: 0, put: [], slip: 0, near: 0, words: mix(G, [...t.stones[r][0], t.stones[r][1]]) }; } return { id, R, doors: {}, tokens: 0, guide: 0, art, miss: 0, held: -1, drop: null, ev: [], obj: 0, done: 0, log: [] }; };
@@ -41,7 +43,7 @@ export function input(G, p, m, now) {
   if (c.done || (m.k !== 'use' && m.k !== 'ans')) return out;
   if (m.k === 'ans') return answer(G, p, c, m, out);
   if (G.el < p.wait) return out; const id = String(m.id), route = id.split(':')[1];
-  if (id === 'ada') { if (!near(p, PEOPLE.ada)) return out; if (c.held < 0) out.push(say(p, 'Ada: ' + brief(G.lv))); else { const away = crewOf(G, c).filter(q => q.on && !near(q, HOME, HOME.r + 5)); if (away.length) out.push(say(p, 'Ada: Wait for your crew! ' + away.map(q => q.name).join(' and ') + (away.length > 1 ? ' are' : ' is') + ' not here yet.')); else talkCard(G, p, c, 'ada', out); } return out; }
+  if (id === 'ada') { const home = homeAt(moved(c)); if (!near(p, spot(c, 'ada'))) return out; if (c.held < 0) out.push(say(p, 'Ada: ' + brief(G.lv))); else { const away = crewOf(G, c).filter(q => q.on && !near(q, home, home.r + 5)); if (away.length) out.push(say(p, 'Ada: Wait for your crew! ' + away.map(q => q.name).join(' and ') + (away.length > 1 ? ' are' : ' is') + ' not here yet.')); else talkCard(G, p, c, 'ada', out); } return out; }
   if (PEOPLE[id]) { if (!near(p, PEOPLE[id])) return out; if (id === 'guide' ? c.guide : c.R[id].talk > 1) { out.push(say(p, PEOPLE[id].name + ': ' + (id === 'guide' ? 'Compare your three clues and choose one piece.' : 'I have told you all I know. Share your clues with your crew.'))); return out; } talkCard(G, p, c, id, out); return out; }
   if (/^ev:\d$/.test(id)) { const e = EVIDENCE[route]; if (!e || !near(p, e) || c.ev.includes(e.id)) return out; c.ev.push(e.id); c.obj += 60; p.team += 20; out.push(crewSay(c, p.name + ' found something for your notes: ' + evidence(G.lv, G.truth, e.id))); return out; }
   if (/^find:/.test(id)) {
@@ -62,18 +64,18 @@ export function input(G, p, m, now) {
   if (/^art:/.test(id)) {
     const a = PLINTHS[route]; if (!a || !near(p, a) || c.held >= 0 || c.drop) return out; if (!c.guide) { out.push(say(p, 'Speak to Iris first. She decides who may touch the art.')); return out; } if (!rolesOf(G, p).has('keep')) { out.push(say(p, 'Only the Key Keeper can lift the art. Tell them which one is yours.')); return out; }
     p.tried++; if (a.i !== c.art) { c.miss++; p.wait = G.el + 6000; out.push({ to: p.seat, k: 'bad', t: 'Iris: Not that one. It does not match all three clues. Read them to each other again.' }); return out; }
-    p.ok++; c.tokens = Math.max(0, c.tokens - 1); c.held = p.seat; c.doors.clock = 1; c.obj += [250, 180, 120][Math.min(2, c.miss)]; p.eng += [40, 20, 10][Math.min(2, c.miss)]; out.push(crewSay(c, p.name + ' has the piece! The front door is open now. Go back to Ada together, and stay out of the lamps.')); return out;
+    p.ok++; c.tokens = Math.max(0, c.tokens - 1); c.held = p.seat; c.doors.clock = 1; c.obj += [250, 180, 120][Math.min(2, c.miss)]; p.eng += [40, 20, 10][Math.min(2, c.miss)]; out.push(crewSay(c, p.name + ' has the piece! The front door is open now. Ada is coming to meet you in front of the Clock Arcade. Go together, and stay out of the lamps.')); return out;
   }
   if (id === 'drop' && c.drop && near(p, c.drop) && rolesOf(G, p).has('keep')) { c.held = p.seat; c.drop = null; out.push(crewSay(c, p.name + ' is carrying the piece.')); }
   return out;
 }
 const source = (G, c, id) => { const t = text(G.lv); return id === 'ada' ? ['Well done! Look at your notes. What really happened?', [t.report[G.truth], ...t.report.filter((_, i) => i !== G.truth)], Array(2).fill('Your notes do not say that. Read them again with your crew.'), c.ev.length ? 'Your notes help you.' : 'You have no notes. Look round the city for them.', ''] : id === 'guide' ? t.guide[0] : t[id][c.R[id].talk]; };
 function talkCard(G, p, c, id, out) {
-  const busy = crewOf(G, c).find(q => q !== p && q.on && q.card && q.card.id === id && G.el - q.card.at < 45000 && near(q, PEOPLE[id], 8)); if (busy) { out.push(say(p, busy.name + ' is talking to ' + PEOPLE[id].name + '. Listen and help.')); return; }
+  const busy = crewOf(G, c).find(q => q !== p && q.on && q.card && q.card.id === id && G.el - q.card.at < 45000 && near(q, spot(c, id), 8)); if (busy) { out.push(say(p, busy.name + ' is talking to ' + PEOPLE[id].name + '. Listen and help.')); return; }
   if (!p.card || p.card.id !== id || p.card.n !== (c.R[id] ? c.R[id].talk : 0)) p.card = { id, n: c.R[id] ? c.R[id].talk : 0, order: mix(G, [0, 1, 2]), out: [], miss: 0, why: '', at: G.el }; p.card.at = G.el; out.push({ to: p.seat, k: 'card' });
 }
 function answer(G, p, c, m, out) {
-  const k = p.card; if (!k || G.el < (k.wait || 0) || !near(p, PEOPLE[k.id], 8)) return out; const s = source(G, c, k.id), i = k.order[m.i]; if (i == null || k.out.includes(i)) return out;
+  const k = p.card; if (!k || G.el < (k.wait || 0) || !near(p, spot(c, k.id), 8)) return out; const s = source(G, c, k.id), i = k.order[m.i]; if (i == null || k.out.includes(i)) return out;
   if (c.R[k.id] ? c.R[k.id].talk !== k.n : k.id === 'guide' && c.guide) { p.card = null; return out; }
   p.tried++; if (i) { k.out.push(i); k.miss++; k.why = s[2][i - 1]; k.wait = G.el + 3000; out.push({ to: p.seat, k: 'bad', t: '' }); return out; }
   p.ok++; const got = points(p, k.miss), who = PEOPLE[k.id].name; p.card = null;

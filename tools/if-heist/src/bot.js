@@ -1,13 +1,13 @@
 /* IF Heist · made-up players for the tests and for the teacher's trial (?demo=8). They walk real ways and use the same messages as a phone. Only the host's device can run them, because they look the answers up. */
-import { way, step, PEOPLE, FINDS, DOORS, ROUTES, STONES, PLINTHS, EVIDENCE, HOME, RUN, CARRY } from './map.js';
-import { crewOf, rolesOf } from './rules.js';
+import { way, step, PEOPLE, FINDS, DOORS, ROUTES, STONES, PLINTHS, EVIDENCE, homeAt, adaAt, RUN, CARRY } from './map.js';
+import { crewOf, rolesOf, moved } from './rules.js';
 import { text } from './content.js';
 export const NAMES = ['Maya', 'Alex', 'Olivia', 'Noah', 'Aisha', 'Leo', 'Sofia', 'Daniel'];
 export class Bot {
   constructor(seat, o = {}) { this.seat = seat; this.o = { slow: 1, wrong: 0, route: null, notes: true, ...o }; this.path = null; this.rest = 0; this.rnd = o.rnd || Math.random; this.log = []; }
   goal(G, p, c) {
-    const m = crewOf(G, c), n = m.indexOf(p), r = rolesOf(G, p), route = this.o.route || ROUTES[c.id % 3], R = c.R[route], d = DOORS.find(q => q.id === route), t = text(G.lv), wait = (x, z) => ({ x: x + (n % 2 ? 1.6 : -1.6), z: z + (n > 1 ? 1.6 : 0), near: 1.5 }), inside = !!c.doors[route];
-    if (c.done) return wait(HOME.x, HOME.z - 2); if (c.held >= 0) return p.seat === c.held && m.every(q => !q.on || Math.hypot(q.x - HOME.x, q.z - HOME.z) < 9) ? { ...PEOPLE.ada, use: 'ada', near: 2 } : wait(HOME.x, HOME.z - 1);
+    const m = crewOf(G, c), n = m.indexOf(p), r = rolesOf(G, p), route = this.o.route || ROUTES[c.id % 3], R = c.R[route], d = DOORS.find(q => q.id === route), t = text(G.lv), wait = (x, z) => ({ x: x + (n % 2 ? 1.6 : -1.6), z: z + (n > 1 ? 1.6 : 0), near: 1.5 }), inside = !!c.doors[route], HOME = homeAt(moved(c));
+    if (c.done) return wait(HOME.x, HOME.z - 2); if (c.held >= 0) return p.seat === c.held && m.every(q => !q.on || Math.hypot(q.x - HOME.x, q.z - HOME.z) < 9) ? { ...adaAt(true), use: 'ada', near: 2 } : wait(HOME.x, HOME.z - 1);
     if (c.drop) return r.has('keep') ? { ...c.drop, use: 'drop' } : wait(c.drop.x, c.drop.z);
     if (this.o.notes && r.has('obs') && c.ev.length < 2 && R.talk > 0 && !inside) { const e = EVIDENCE[{ garden: [0, 1], clock: [2, 5], canal: [3, 4] }[route][c.ev.length]]; if (!c.ev.includes(e.id)) return { ...e, use: 'ev:' + e.id, near: 1.8 }; }
     if (!inside) { if (R.talk < 2) return n === R.talk % m.length ? { ...PEOPLE[route], use: route, near: 2.2 } : wait(PEOPLE[route].x + 3, PEOPLE[route].z + 1);

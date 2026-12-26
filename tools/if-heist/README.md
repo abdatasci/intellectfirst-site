@@ -15,3 +15,5 @@ Page: `/live/heist/` (not linked from the site). Build: `node tools/if-heist/bui
 - Clues, jobs and answers are encrypted for one phone each (`net.js`).
 - Tests: `node tools/if-heist/sim.mjs` and `tests/qa/games/heist.test.mjs`.
 - Text only: no voices are used or generated.
+- Classic view (no 3D graphics): `art2d.js` paints stone, façades, trees and the ground once and keeps them; `person2d.js` draws walking people from a small skeleton; `view2d.js` is the camera and puts everything in order. A slow device gets a softer picture by itself. `prefers-reduced-motion` stops water, birds and swaying trees.
+- The walk home: when a crew lifts its piece, Ada waits on the plaza (`MEET` in `map.js`), at most 30 seconds from every piece. This follows from "has the piece", so saved games need nothing new.
