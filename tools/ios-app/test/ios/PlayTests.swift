@@ -53,7 +53,7 @@ final class PlayTests: XCTestCase {
         guard touch("Storm Castle"), touch("Play: First rain", 90), touch("Write your first order"), touch("While"), touch("Rain", 20) || touch("The rain", 20) else { return }
         touch("The pump"); picture("release-4-order"); touch("The pump will"); touch("Put it in the book"); touch("Start the storm"); let speed = button("Speed"); if speed.waitForExistence(timeout: 15) { speed.tap(); speed.tap() }; let next = button("Next storm"); XCTAssertTrue(next.waitForExistence(timeout: 120), "the first storm ends"); picture("release-5-storm-done"); log("release: first storm finished by touch \(next.exists)")
         // stop without warning, start again: the storm must still be done
-        app.terminate(); open(); touch("Storm Castle", 60); let go = button("Continue: High tide"); XCTAssertTrue(go.waitForExistence(timeout: 90), "progress kept after a full stop"); picture("release-6-after-stop"); log("release: progress kept after a full stop \(go.exists)")
+        app.terminate(); open(); touch("Storm Castle", 60); let go = button("Continue: High tide"); XCTAssertTrue(go.waitForExistence(timeout: 90), "progress kept after a full stop"); sleep(6); picture("release-6-after-stop"); log("release: progress kept after a full stop \(go.exists)")
         touch("All games"); touch("Progress"); picture("release-7-progress-after"); checkOffline("after")
     }
     func testReleaseTurn() {

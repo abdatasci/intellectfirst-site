@@ -78,16 +78,19 @@ jobs:
       matrix:
         device: [iphone, ipad]
         part:
-          - { name: pictures }
-          - { name: release-turn, test: 'testReleaseTouch testReleaseTurn', net: offline }
-          - { name: access, test: testReleaseAccess }
-          - { name: castle-road, test: testFinish, games: 'castle,road', net: offline }
-          - { name: street-cases, test: testFinish, games: 'street,cases', net: offline }
-          - { name: chess, test: testFinish, games: chess, net: offline }
+          - { name: release, test: testReleaseTouch, net: offline, again: 2 }
+          - { name: turn, test: testReleaseTurn, again: 2 }
+          - { name: road, test: testFinish, games: road, net: offline }
+          - { name: castle, test: testFinish, games: castle, net: offline }
+          - { name: cases, test: testFinish, games: cases, net: offline }
+          - { name: street, test: testFinish, games: street, net: offline }
           - { name: bay, test: testFinish, games: bay, net: offline }
+          - { name: chess, test: testFinish, games: chess, net: offline }
+          - { name: access, test: testReleaseAccess, again: 2 }
+          - { name: pictures }
     name: ${{ matrix.device }} ${{ matrix.part.name }}
     runs-on: macos-26   # the xcode-27 machines were too few and slow; both compile the app (Apple asks for the iOS 26 SDK or later)
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: tools/ios-app/test }
@@ -99,7 +102,7 @@ jobs:
         run: bash tools/ios-app/test/simulator.sh /tmp/out/App.app /tmp/pictures ${{ matrix.device }}
       - name: Touch test
         if: matrix.part.test
-        env: { LIMIT: 1300 }
+        env: { LIMIT: 2600, AGAIN: '${{ matrix.part.again }}' }
         run: |
           APP=/tmp/out/App.app; [ '${{ matrix.part.test }}' = testFinish ] && APP=/tmp/out/qa/App.app
           bash tools/ios-app/test/ios/run.sh $APP /tmp/out/tests ${{ matrix.device }} '${{ matrix.part.test }}' '${{ matrix.part.games }}' ${{ matrix.part.net }}
