@@ -5,6 +5,7 @@
 // so every candidate is measured against the same items. AI is used only where human judgement is needed.
 import { aiCreate } from '../lib/ai.mjs';
 import { tgAccount } from '../lib/tgauth.mjs';
+import { keepOut, wall } from '../lib/investor-wall.mjs';
 import { getStore } from '@netlify/blobs';
 import { getUser } from '@netlify/identity';
 import { refreshSession } from '../lib/refresh.mjs';   // never deletes the sign-in cookies (parallel requests)
@@ -66,7 +67,7 @@ async function rate(writing, speaking) {
 async function whoami(req) {
   let user = null; try { user = (await tgAccount(req)) || (await refreshSession().catch(() => null), await getUser()); } catch { user = null; }
   if (!user) return { user: null, profile: null };
-  const profile = (await U().get(`u/${user.id}/profile`, { type: 'json' })) || null;
+  const profile = keepOut((await U().get(`u/${user.id}/profile`, { type: 'json' })) || null);
   return { user, profile };
 }
 async function allow(id, staff) {
@@ -77,7 +78,7 @@ async function allow(id, staff) {
   return true;
 }
 
-export default async (req, context) => {
+export default wall(async (req, context) => {
   const url = new URL(req.url);
   const path = url.pathname.replace(/^\/api\/placement\/?/, '').replace(/\/$/, '');
   if (req.method !== 'POST') return fail(405, 'method');
@@ -173,6 +174,6 @@ export default async (req, context) => {
     return json({ id: entry.id, linked: !!entry.studentId });
   }
   return fail(404, 'route');
-};
+});
 
 export const config = { path: '/api/placement/*' };
