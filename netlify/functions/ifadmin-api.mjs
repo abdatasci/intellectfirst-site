@@ -261,6 +261,19 @@ export default async (req) => {
       await U.setJSON(`u/${fu[1]}/profile`, p);
       return json({ ok: true, role: p.role, studentId: p.studentId || null, fullUntil: p.fullUntil || null });
     }
+    // IF Alumni access for a set end date (director, 26 Dec 2026: an alumna for 6 months free, not the usual year):
+    // POST accounts/<uid>/alumni {until:'2027-06-26'} → role student, track alumni, alumniUntil; after that date a free account unless paid
+    const al = path.match(/^accounts\/([A-Za-z0-9-]+)\/alumni$/);
+    if (al && method === 'POST') {
+      const b = await req.json().catch(() => ({})), U = getStore({ name: 'ielts', consistency: 'strong' }), uid = al[1], p = await U.get(`u/${uid}/profile`, { type: 'json' });
+      if (!p) return fail(404, 'account');
+      if (p.role === 'teacher' || p.role === 'admin') return fail(400, 'staff');
+      const d = String(b.until || ''); if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || Date.parse(d) < Date.now()) return fail(400, 'until');
+      Object.assign(p, { role: 'student', track: 'alumni', alumni: true, alumniUntil: d + 'T23:59:59+05:00' }); delete p.request; delete p.declined; delete p.limited;
+      await U.setJSON(`u/${uid}/profile`, p);
+      const dir = (await U.get('directory', { type: 'json' })) || {}; dir[uid] = { ...(dir[uid] || {}), track: 'alumni', role: 'student' }; await U.setJSON('directory', dir);
+      return json({ ok: true, name: p.name || '', role: p.role, track: p.track, alumniUntil: p.alumniUntil });
+    }
     const pa = path.match(/^accounts\/([A-Za-z0-9-]+)\/private$/);
     if (pa && method === 'POST') {
       const b = await req.json().catch(() => ({})), U = getStore({ name: 'ielts', consistency: 'strong' }), uid = pa[1];
