@@ -3,9 +3,21 @@
   "appName": "IF Games",
   "webDir": "www",
   "backgroundColor": "#0A1222",
-  "ios": { "contentInset": "never", "allowsLinkPreview": false },
+  "ios": {
+    "contentInset": "never",
+    "allowsLinkPreview": false
+  },
   "plugins": {
-    "SplashScreen": { "launchAutoHide": false, "backgroundColor": "#ffffff", "showSpinner": false },
-    "LocalNotifications": { "presentationOptions": ["banner", "sound"] }
-  }
+    "SplashScreen": {
+      "launchAutoHide": false,
+      "backgroundColor": "#ffffff",
+      "showSpinner": false
+    }
+  },
+  "includePlugins": [
+    "@capacitor/app",
+    "@capacitor/haptics",
+    "@capacitor/preferences",
+    "@capacitor/splash-screen"
+  ]
 }

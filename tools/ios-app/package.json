@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
+  "sideEffects": ["./src/hub.js", "./src/bridge.js"],
   "description": "IF Games for iPhone and iPad: prototype. Not published, not connected to the live site.",
   "engines": {
     "node": ">=24"
@@ -11,7 +12,9 @@
     "build": "node build.mjs",
     "test": "node --test test/*.test.mjs",
     "test:browser": "node test/browser.mjs",
-    "sync": "node build.mjs && cap sync ios"
+    "sync": "node build.mjs && cap sync ios",
+    "build:demo": "EDITION=demo node build.mjs",
+    "sync:demo": "EDITION=demo node build.mjs && cap sync ios"
   },
   "dependencies": {
     "@capacitor/app": "9.0.3",

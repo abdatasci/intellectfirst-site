@@ -1,10 +1,14 @@
 /* Puts the app's pages together in www/: the hub, the six finished games copied from this repository, and local fonts.
-   Stops with an error if anything in the result would need the internet. Changes nothing outside this folder. */
+   Stops with an error if anything in the result would need the internet. Changes nothing outside this folder.
+   Two editions: the store release (www/, the default) has no challenges, accounts or alerts; EDITION=demo (www-demo/) adds the demo with
+   invented people. capacitor.config.json is written here so that the Xcode project always matches the edition. */
 import { build } from 'esbuild'; import { cpSync, mkdirSync, readFileSync, writeFileSync, rmSync, readdirSync, existsSync, statSync } from 'node:fs'; import { dirname, join } from 'node:path'; import { fileURLToPath } from 'node:url'; import { GAMES } from './src/games.js';
-const here = dirname(fileURLToPath(import.meta.url)), repo = join(here, '../..'), out = join(here, 'www'), bad = [];
+const here = dirname(fileURLToPath(import.meta.url)), repo = join(here, '../..'), DEMO = process.env.EDITION === 'demo', web = DEMO ? 'www-demo' : 'www', out = join(here, web), bad = [];
 rmSync(out, { recursive: true, force: true }); mkdirSync(join(out, 'fonts'), { recursive: true });
 const CSP = `<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self' 'unsafe-inline' blob:;style-src 'self' 'unsafe-inline';img-src 'self' data: blob:;font-src 'self';media-src 'self' data: blob:;connect-src 'self';worker-src 'self' blob:;base-uri 'none';form-action 'none'">`;
-await build({ entryPoints: { hub: join(here, 'src/hub.js'), bridge: join(here, 'src/bridge.js') }, bundle: true, minify: true, format: 'iife', target: ['safari16'], outdir: out, legalComments: 'none' });
+await build({ entryPoints: { hub: join(here, 'src/hub.js'), bridge: join(here, 'src/bridge.js') }, bundle: true, minify: true, format: 'iife', target: ['safari16'], outdir: out, legalComments: 'none', charset: 'utf8', define: { __DEMO__: String(DEMO) }, alias: DEMO ? {} : { '@capacitor/local-notifications': join(here, 'src/no-alerts.js') } });
+const CONF = join(here, 'capacitor.config.json'), conf = JSON.parse(readFileSync(CONF, 'utf8')); conf.webDir = web; conf.includePlugins = ['app', 'haptics', 'preferences', 'splash-screen', ...(DEMO ? ['local-notifications'] : [])].map(p => '@capacitor/' + p); if (DEMO) conf.plugins.LocalNotifications = { presentationOptions: ['banner', 'sound'] }; else delete conf.plugins.LocalNotifications; writeFileSync(CONF, JSON.stringify(conf, null, 2) + '\n');
+if (!DEMO) { const w = /demo-|Maya|classmate|одноклассник|LocalNotifications|leaderboard|coins/i.exec(readFileSync(join(out, 'hub.js'), 'utf8')); if (w) bad.push('the release still has demo code or words: ' + w[0]); }
 writeFileSync(join(out, 'index.html'), readFileSync(join(here, 'src/index.html'), 'utf8').replace('<!--CSP-->', CSP)); cpSync(join(here, 'src/hub.css'), join(out, 'hub.css')); cpSync(join(here, 'src/ifg'), join(out, 'ifg'), { recursive: true }); cpSync(join(here, 'src/art'), join(out, 'art'), { recursive: true });
 const FONTS = { 'Baloo 2': ['baloo-2', 'wght', '400 800'], Bitter: ['bitter', 'wght', '100 900'], Figtree: ['figtree', 'wght', '300 900'], Fraunces: ['fraunces', 'opsz', '100 900'], 'Space Grotesk': ['space-grotesk', 'wght', '300 700'] };
 let css = '', lic = 'IF Games uses this open-source software.\n';
@@ -20,4 +24,4 @@ for (const g of GAMES) {
 }
 lic += '\n--- Sofia Sans Extra Condensed and Onest (fonts) ---\n' + readFileSync(join(here, 'src/ifg/fonts/OFL.txt'), 'utf8'); rmSync(join(out, 'ifg/fonts/OFL.txt')); lic += '\n--- Capacitor ---\n' + readFileSync(join(here, 'node_modules/@capacitor/core/LICENSE'), 'utf8'); writeFileSync(join(out, 'licences.txt'), lic);
 if (bad.length) { console.error('Not ready for the app:\n  ' + bad.join('\n  ')); process.exit(1); }
-const size = d => readdirSync(d, { withFileTypes: true }).reduce((n, e) => n + (e.isDirectory() ? size(join(d, e.name)) : statSync(join(d, e.name)).size), 0); console.log(`www/ ready: ${GAMES.length} games, ${(size(out) / 1048576).toFixed(1)} MB, nothing loaded from the internet`);
+const size = d => readdirSync(d, { withFileTypes: true }).reduce((n, e) => n + (e.isDirectory() ? size(join(d, e.name)) : statSync(join(d, e.name)).size), 0); console.log(`${web}/ ready: ${GAMES.length} games, ${(size(out) / 1048576).toFixed(1)} MB, nothing loaded from the internet`);
