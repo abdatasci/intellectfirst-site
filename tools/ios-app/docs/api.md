@@ -1,7 +1,8 @@
 # What the app needs from the server (draft, nothing built)
 
 The demo server in `src/demo-server.js` already follows these rules, so its functions map one to one to the calls below.
-The invitation and match engine belongs to the Race challenge work (`feature/live-challenges`); names may change to follow it.
+The invitation and match engine now exists as a test version in the student challenge work (branch `feature/live-challenges`, pull request 236, not live). Its calls, all JSON under `/api/challenge/`, replace the invitation, match, report, block and mute rows below: `home`, `match?id=`, `create`, `act` (accept, decline, ready, go, leave, rematch), `sync`, `open` (link token to invitation), `prefs`, `mate` (mute, unmute, block, unblock), `report`. One function there, `who(req)`, identifies the player, so the app's token check goes in that one place; `forgetPerson(uid)` is the start of account deletion.
+Still missing for the app: sign-in with a token, CORS for the app, alert tokens, a parent's consent record, and account deletion as one call.
 
 ## Sign-in
 The site signs people in with cookies. The app's pages run from `capacitor://localhost`, so cookies will not reach the site.
@@ -33,7 +34,7 @@ First name, own level, class id (opaque), own coins and results. Never: surname,
 "Maya invites you to Word Race". First name and game only. Payload carries the invitation id, nothing else.
 
 ## Links
-`https://intellectfirst.com/live/challenge/i/<id>`: random id, no name, no sign-in power, dies with the invitation.
+`https://intellectfirst.com/live/challenge/?i=<token>`: random token, no name, no sign-in power, dies with the invitation. The app already opens this shape.
 
 ## Why the present IF Arena service can't be reused as it is
 - its lobby shows every signed-in player who is online, not only classmates;

@@ -2,7 +2,7 @@
   "applinks": {
     "details": [
       { "appIDs": ["TEAMID1234.com.intellectfirst.games"],
-        "components": [{ "/": "/live/challenge/i/*", "comment": "Race invitations only; the rest of the site stays in the browser" }] }
+        "components": [{ "/": "/live/challenge/*", "?": { "i": "?*" }, "comment": "Race invitations only; the rest of the site stays in the browser" }] }
     ]
   }
 }

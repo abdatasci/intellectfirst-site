@@ -2,9 +2,10 @@
 const HOSTS = ['intellectfirst.com', 'www.intellectfirst.com'];
 export function route(url) {
   let u; try { u = new URL(url); } catch { return null; }
-  let path; if (u.protocol === 'ifgames:') path = '/' + u.host + u.pathname; else if (u.protocol === 'https:' && HOSTS.includes(u.host)) path = u.pathname; else return null;
-  let m = /^(?:\/live)?\/challenge\/i\/([a-z0-9-]{8,60})\/?$/.exec(path); if (m) return { screen: 'invite', id: m[1] };
-  m = /^\/play\/([a-z]{2,12})\/?$/.exec(path); if (m && u.protocol === 'ifgames:') return { screen: 'game', id: m[1] };
-  m = /^\/tab\/(play|challenge|progress|settings)\/?$/.exec(path); if (m && u.protocol === 'ifgames:') return { screen: m[1] };
+  if (u.protocol === 'https:') { const i = u.searchParams.get('i') || ''; return HOSTS.includes(u.host) && /^\/live\/challenge\/?$/.test(u.pathname) && /^[\w-]{8,60}$/.test(i) ? { screen: 'invite', id: i } : null; }
+  if (u.protocol !== 'ifgames:') return null; const path = '/' + u.host + u.pathname;
+  let m = /^\/challenge\/i\/([\w-]{8,60})\/?$/.exec(path); if (m) return { screen: 'invite', id: m[1] };
+  m = /^\/play\/([a-z]{2,12})\/?$/.exec(path); if (m) return { screen: 'game', id: m[1] };
+  m = /^\/tab\/(play|challenge|progress|settings)\/?$/.exec(path); if (m) return { screen: m[1] };
   return null;
 }
