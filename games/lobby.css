@@ -1,0 +1,60 @@
+/* The game selection screen. The cover is the room; the words stand in its quiet third; the other games wait along the bottom. */
+html,body{margin:0;background:var(--w-deep)}
+.lob{min-height:100dvh;overflow-x:hidden}
+.lob-pic{position:fixed;inset:0;z-index:0;overflow:hidden;background:var(--w-deep)}
+.lob-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--at,70%) 30%;opacity:0;transform:scale(1.07);transition:opacity var(--ifg-scene) ease,transform 7s cubic-bezier(.1,.6,.3,1)}
+.lob-pic img.on{opacity:1;transform:none}
+/* words always stand on dark: from the left for the title, from below for the row of games */
+.lob-pic:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,color-mix(in srgb,var(--w-deep) 94%,transparent) 0,color-mix(in srgb,var(--w-deep) 80%,transparent) 30%,transparent 62%),linear-gradient(0deg,var(--w-deep) 6%,color-mix(in srgb,var(--w-deep) 72%,transparent) 24%,transparent 46%),linear-gradient(180deg,color-mix(in srgb,var(--w-deep) 78%,transparent),transparent 17%)}
+.lob-air{position:fixed;inset:0;z-index:1;width:100%;height:100%;pointer-events:none}
+.lob-top{position:relative;z-index:3;display:flex;align-items:center;gap:14px;padding:calc(16px + var(--ifg-st)) calc(clamp(14px,3vw,44px) + var(--ifg-sr)) 0 calc(clamp(14px,3vw,44px) + var(--ifg-sl))}
+.lob-name{margin:0;font-family:var(--ifg-display);font-weight:820;font-size:calc(1.8rem*var(--ifg-scale));line-height:1;white-space:nowrap}
+.lob-tabs{display:flex;gap:4px;margin:0 auto 0 clamp(4px,2vw,28px);min-width:0;overflow-x:auto;scrollbar-width:none;padding:4px}
+.lob-tabs::-webkit-scrollbar{display:none}
+.lob-tabs button{flex:none;min-height:var(--ifg-tap);padding:4px 14px;border:0;background:none;color:var(--ifg-ivory);cursor:pointer;font-weight:620;border-bottom:4px solid transparent;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.lob-tabs [aria-pressed=true]{border-color:var(--w-key);font-weight:760}
+.lob-main{position:relative;z-index:2;min-height:calc(100dvh - 72px - var(--ifg-st));display:flex;flex-direction:column;justify-content:flex-end;gap:clamp(16px,3.4vh,38px)}
+.lob-info{width:min(38rem,62vw);padding-left:calc(clamp(18px,4.4vw,72px) + var(--ifg-sl))}
+.lob-kind{margin:0 0 10px;color:var(--w-glow);font-weight:640}
+.lob-info h1{color:var(--ifg-ivory);text-shadow:0 3px 24px rgba(0,0,0,.45)}
+.lob-say{margin:16px 0 22px;max-width:27rem;font-size:calc(1.2rem*var(--ifg-scale));line-height:1.4;text-wrap:pretty}
+.lob-act{display:flex;flex-wrap:wrap;gap:12px}
+.lob-act .ifg-go{min-width:9.5rem}
+#old{background:rgba(10,18,34,.72);border:1px solid rgba(255,255,255,.3)}
+.lob-in>*{animation:lob-in .42s var(--ifg-ease) backwards}.lob-in>:nth-child(2){animation-delay:.05s}.lob-in>:nth-child(3){animation-delay:.1s}.lob-in>:nth-child(4){animation-delay:.14s}
+@keyframes lob-in{from{opacity:0;transform:translateX(-22px)}}
+.lob-rail{display:flex;align-items:flex-end;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding:12px calc(clamp(18px,4.4vw,72px) + var(--ifg-sr)) calc(22px + var(--ifg-sb)) calc(clamp(18px,4.4vw,72px) + var(--ifg-sl));scroll-padding:0 72px}
+.lob-rail::-webkit-scrollbar{display:none}
+.lob-rail button{flex:none;width:clamp(148px,13.5vw,212px);padding:0;border:0;background:none;color:var(--ifg-ivory);text-align:left;cursor:pointer;scroll-snap-align:center;touch-action:manipulation;transition:transform var(--ifg-move) var(--ifg-ease)}
+.lob-rail img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:var(--ifg-r-m);background:var(--w-mid);box-shadow:0 8px 20px rgba(0,0,0,.45);transition:box-shadow var(--ifg-fast)}
+.lob-rail span{display:block;margin:9px 2px 0;font-weight:620;font-size:calc(.98rem*var(--ifg-scale));line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 4px #000}
+.lob-rail button:active{transform:scale(.97)}
+.lob-rail [aria-pressed=true]{transform:translateY(-8px)}
+.lob-rail [aria-pressed=true] img{box-shadow:0 0 0 4px var(--w-key),0 14px 30px rgba(0,0,0,.55)}
+.lob-rail [aria-pressed=true] span{font-weight:760}
+.lob-rail button:focus-visible{outline:0;box-shadow:none}.lob-rail button:focus-visible img{outline:3px solid var(--ifg-focus);outline-offset:7px}
+
+/* tall screens: the picture on top, the words under it */
+@media(max-aspect-ratio:1/1){
+  .lob-pic{bottom:auto;height:clamp(300px,58dvh,760px);position:absolute}
+  .lob-air{position:absolute;height:clamp(300px,58dvh,760px)}
+  .lob-pic:after{background:linear-gradient(0deg,var(--w-deep) 1%,color-mix(in srgb,var(--w-deep) 82%,transparent) 20%,transparent 46%),linear-gradient(180deg,color-mix(in srgb,var(--w-deep) 82%,transparent),color-mix(in srgb,var(--w-deep) 50%,transparent) 24%,transparent 40%)}
+  .lob-top{flex-wrap:wrap;gap:8px 12px}.lob-name{margin-right:auto}.lob-tabs{order:9;width:100%;margin:0 -6px}
+  .lob-main{min-height:calc(100dvh - 132px - var(--ifg-st))}
+  .lob-info{width:auto;padding-right:18px}
+  .lob-say{margin:10px 0 16px;font-size:var(--ifg-t-body)}
+  .lob-kind{margin-bottom:6px;text-shadow:0 1px 4px #000}
+  .lob-act .ifg-go{flex:1 1 10rem}
+}
+@media(max-aspect-ratio:1/1) and (min-width:700px){.lob-info{max-width:40rem}.lob-act .ifg-go{flex:none}}
+/* a phone on its side */
+@media(min-aspect-ratio:1/1) and (max-height:520px){
+  :root{--ifg-t-title:calc(clamp(2.4rem,14vh,3.6rem)*var(--ifg-scale))}
+  .lob-top{padding-top:calc(8px + var(--ifg-st))}.lob-main{min-height:calc(100dvh - 58px);gap:8px}
+  .lob-kind{margin-bottom:4px}.lob-say{margin:8px 0 10px;font-size:var(--ifg-t-body);max-width:24rem}
+  .lob-act .ifg-go{min-height:50px}
+  .lob-rail{padding-top:10px;padding-bottom:calc(8px + var(--ifg-sb));gap:10px}.lob-rail button{width:112px}.lob-rail span{font-size:.82rem;margin-top:5px}
+}
+[data-ifg-motion=less] .lob-in>*{animation:none}[data-ifg-motion=less] .lob-pic img{transform:none;transition:none}[data-ifg-motion=less] .lob-rail button{transition:none}
+/* one voice for the shell: only a young learners' title changes its letters */
+.lob{--ifg-text:"IFG Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}.lob-name{--ifg-display:"IFG Display","Arial Narrow",Impact,sans-serif}

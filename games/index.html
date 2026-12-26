@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" data-world="rally" data-no-nav>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0A1222">
+<title>IF Games</title>
+<link rel="stylesheet" href="/a/_shared/ifg/tokens.css">
+<link rel="stylesheet" href="/a/_shared/ifg/kit.css">
+<link rel="stylesheet" href="lobby.css">
+</head>
+<body class="ifg lob">
+<div class="lob-pic" aria-hidden="true"></div>
+<canvas class="lob-air" aria-hidden="true"></canvas>
+<header class="lob-top">
+  <a class="ifg-btn ifg-ico" id="back" href="/app/#/games" aria-label="Back to IF App"></a>
+  <p class="lob-name">IF Games</p>
+  <nav class="lob-tabs" aria-label="Kinds of games"></nav>
+  <button class="ifg-btn ifg-ico" id="set" type="button" aria-label="Settings"></button>
+</header>
+<main class="lob-main">
+  <section class="lob-info" aria-live="polite">
+    <p class="lob-kind"></p>
+    <h1 class="ifg-title"></h1>
+    <p class="lob-say"></p>
+    <div class="lob-act">
+      <a class="ifg-btn ifg-go" id="play" href="#"></a>
+      <a class="ifg-btn" id="old" href="#" hidden></a>
+    </div>
+  </section>
+  <section class="lob-rail" aria-label="Games"></section>
+</main>
+<noscript><p style="padding:24px">IF Games needs JavaScript. <a href="/app/#/games">Open the games list</a></p></noscript>
+<script src="/a/_shared/ifg/kit.js"></script>
+<script src="/a/_shared/ifg/catalog.js"></script>
+<script src="/app/data.js"></script>
+<script src="lobby.js"></script>
+</body>
+</html>
