@@ -569,3 +569,43 @@ body.if-vocab-drill .v-match .opt{text-align:left;font-size:14px;white-space:nor
 #vmatch-msg{min-height:24px;font-weight:650;font-size:14px}
 @media(min-width:650px){.if-vocab-hub .vmodes{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:360px){.v-actions{grid-template-columns:1fr}.if-vocab-hub .vmode{gap:8px;padding:11px}}
+/* vocabulary practice, 26 Dec 2026: the screens of vfIntro, vfAsk and vqDone in ifx.js */
+body.if-vocab-study .shell{padding-bottom:calc(32px + env(safe-area-inset-bottom))}
+.if-vocab-action.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.if-vocab-action.two .btn{display:grid;place-items:center;text-align:center;white-space:normal;padding:12px 10px;font-size:16px;line-height:1.25}
+.if-vocab-action.two .btn.ghost{background:var(--card);color:var(--ink);border:2px solid #a8bbcc;box-shadow:0 4px 0 #ccd7e1;font-weight:700}
+.v-center{text-align:center;margin:12px 0 0}body.if-vocab-study .player>.v-card-hint,body.if-vocab-drill .player>.v-card-hint{color:var(--soft)}
+.v-note{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px;padding:6px 6px 6px 14px;border:1px solid #cfdde9;border-radius:14px;background:#edf5fb;color:#14213d;font-size:14.5px;line-height:1.35}
+.v-note button{flex:none;min-height:44px;padding:8px 14px;border:1px solid #adbdcf;border-radius:10px;background:#fff;color:#113c69;font:inherit;font-weight:750}
+.v-tag{margin:0 0 8px;font-size:14px;font-weight:700;color:var(--soft)}
+.v-gap{display:inline-block;width:3.2em;height:.9em;margin:0 .12em;border-bottom:3px solid #1d61a8;border-radius:2px;vertical-align:baseline}
+.v-talk{display:grid;gap:8px;margin:12px 0 0}.v-talk p{display:grid;gap:2px;margin:0;padding:10px 13px;border-radius:14px 14px 14px 4px;background:#edf5fb;font-size:17px;line-height:1.45}
+.v-talk p:nth-child(even){margin-left:18px;border-radius:14px 14px 4px 14px;background:#f6f1e7}.v-talk b{font-size:13px;color:#526277}.v-talk .v-gap{width:4em}
+.v-play{display:block;width:100%;min-height:52px;margin-top:14px}
+.v-question .qpic{margin-bottom:14px}.v-clue{margin:12px 0 0;font-size:17px;line-height:1.45}.v-clue>span:first-child{display:block;font-size:13px;font-weight:750;color:#526277}
+.v-quiet{display:block;min-height:44px;margin:8px auto 0;padding:8px 12px;border:0;background:none;color:inherit;font:inherit;font-size:15px;font-weight:650;text-decoration:underline;text-underline-offset:3px}
+.v-hint{min-height:22px;margin:8px 2px 0;font-size:15px;font-weight:650}
+.v-line{display:flex;flex-wrap:wrap;gap:8px 6px;min-height:62px;align-items:center;padding:9px;border:2px solid #a8bbcc;border-radius:14px;background:#fff}
+.v-line.ok{background:#e7f7ee;border-color:#1f9d55}.v-line.bad{background:#fdecec;border-color:#bd3434}
+.v-word{display:flex;flex-wrap:wrap;gap:6px}.v-word+.v-word{margin-left:12px}
+.v-slot{width:44px;height:44px;border-bottom:3px solid #c3d0dc}.v-build.words .v-slot{width:64px}
+.v-bank{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}
+.v-tile{min-width:44px;min-height:44px;padding:6px 10px;border:1px solid #a8bbcc;border-radius:11px;background:#fff;color:#14213d;box-shadow:0 3px 0 #ccd7e1;font:inherit;font-size:19px;font-weight:700;touch-action:manipulation}
+.v-tile:disabled{opacity:.28;box-shadow:none}.v-line .v-tile:disabled{opacity:1}.v-build.words .v-tile{font-size:17px}
+.v-response .v-ans{font-size:18px}.v-response .if-vocab-audio{margin-left:6px;font-size:14px}.v-response .v-full{font-size:16px}.v-response .v-why{font-size:15px}.v-response .btn{display:grid;place-items:center}
+.v-said{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px;padding:12px 14px;border:1px solid #cfdde9;border-radius:16px;background:#edf5fb;color:#14213d}
+.v-said b,.v-said small{display:block}.v-said small{margin-top:3px;font-size:13.5px;line-height:1.35;color:#46566a}.v-said .btn{flex:none;display:inline-grid;place-items:center;min-height:44px}
+.v-state{margin:4px 0 0;font-size:13px;font-weight:700;color:var(--soft)}.v-state:empty{display:none}
+.v-sum{margin-top:22px;text-align:left}.v-sum h3{margin:0 0 8px;font:800 18px/1.3 Inter,system-ui,sans-serif}.v-sum ul{list-style:none;margin:0;padding:0}
+.v-sum li{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;padding:9px 0;border-top:1px solid var(--line)}.v-sum li>span{flex:1 1 150px;min-width:0}.v-sum li b,.v-sum li small{display:block}.v-sum li small{font-size:13.5px;line-height:1.35;color:var(--soft)}
+.v-sum em{font-style:normal;font-size:13.5px;font-weight:750;color:var(--soft)}.v-sum em.weak{color:#b4541a}.v-sum .v-quiet{margin:0}.v-sum p{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0}.v-sum p .btn{display:inline-grid;place-items:center;min-height:44px}
+.pic.scn{border-radius:14px}.qpic .pic.big.scn{width:min(300px,72vw)}.learn-card .qpic .pic.big.scn{width:min(320px,74vw)}
+.opts.pics .opt .pic.scn{width:min(180px,26vw)}body.if-vocab-study .opts.pics .opt{padding:8px 6px;align-items:center;justify-content:center}
+@media(max-width:480px){.v-said{align-items:stretch;flex-direction:column}.v-question{padding:15px 14px}.opts.pics:has(.scn){grid-template-columns:1fr 1fr}.opts.pics .opt .pic.scn{width:min(150px,38vw)}}
+@media(max-width:340px){.if-vocab-action.two{grid-template-columns:1fr}.if-vocab-action.two .btn:last-child{order:-1}}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .v-sum em.weak{color:#f0a36d}}
+body.if-vocab-study .player #rcL,body.if-vocab-study .player #rcR{min-height:44px}
+.v-question .qh:focus,.learn-card .w:focus{outline:none}
+@media(max-width:700px){.if-vocab-action.two{position:sticky;bottom:0;z-index:5;margin:10px -16px 0;padding:10px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--sand) 12px)}}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .if-vocab-word>.if-vocab-label{color:var(--soft)}:root:not([data-theme=light]) .if-vocab-word .v-card-hint{color:var(--soft)}}
+.v-quiet[hidden]{display:none}.v-build.letters .v-line .v-slot{width:38px}.v-build.letters .v-line .v-tile{min-width:38px;padding:6px 4px}

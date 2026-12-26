@@ -53,6 +53,10 @@ parts.push(['wide: close, remember, open, leave', async t => {
   const n = p.S.calls.filter(c => c.includes('resources')).length; await p.evaluate(() => { location.hash = '#/lesson/ge-b1/u2/v'; }); await p.waitForTimeout(500); ok(await p.locator('.ifres').count() === 0 && p.S.calls.filter(c => c.includes('resources')).length === n, t + ' lessons without resources ask nothing');
   ok(!p.S.errs.length, t + ' errors ' + p.S.errs); await p.context().close();
 }]);
+for (const w of [1440, 390]) parts.push([`general page ${w}`, async t => {   // the General English app has its own address
+  const p = await page('student', w, 844); await p.goto(BASE + APP.replace('/app/', '/app/general/')); await p.waitForSelector('.player'); await p.waitForSelector('.ifres', { state: 'attached' }); await p.waitForTimeout(500);
+  ok(await vis(p, w > 1000 ? '.ifres' : '.ifres-o'), t + ' panel or button'); ok(await over(p) <= 0, t + ' fits'); ok(!p.S.errs.length, t + ' errors ' + p.S.errs); await p.context().close();
+}]);
 parts.push(['signed out', async t => { const p = await page(null, 1440, 900); await p.goto(BASE + APP); await p.waitForSelector('.player'); await p.waitForTimeout(600); ok(await p.locator('.ifres,.ifres-bar').count() === 0, t + ': no panel, the lesson opens'); ok(!p.S.errs.length, t + ' ' + p.S.errs); await p.context().close(); }]);
 parts.push(['director adds a file', async t => {
   const p = await page('director', 1440, 900, { ready: { 'ge-b1-1a-worksheet': false } }); await p.goto(BASE + PRES); await p.waitForSelector('.ifres-add'); ok(/Not added yet/.test(await p.innerText('.ifres')), t + ' says not added'); await shot(p, 'director-missing');
