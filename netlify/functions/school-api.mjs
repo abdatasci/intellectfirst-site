@@ -25,6 +25,7 @@ import ckey from '../lib/content-key.json';
 import { ablyToken, jaasToken, rtcConfig } from '../lib/classlive.mjs';
 import { loadStudents, saveStudents, loadAttendance, setAppLevel } from '../lib/students.mjs';
 import { migrate as runMigrations } from '../lib/migrate.mjs';
+import { isInvestor, isDirector } from '../lib/investor-wall.mjs';
 import { adoptBot, sendLogin, unlinkedMatch, chatOf } from '../lib/logins.mjs';
 import { openTasks, dismissTask } from '../lib/tasks.mjs';
 import { libraryRoute } from '../lib/library.mjs';
@@ -119,6 +120,11 @@ const STUDY = /^(ge:(A1|A2|B1|B2|C1|C2)|be:(A2|B1|B2|C1)|ielts|ket|pet|yl:(start
 function cleanStudy(a) { const all = [...new Set(a.map(x => String(x || '').trim()).filter(x => STUDY.test(x)))]; return [...all.filter(x => !x.startsWith('book:')).slice(0, 3), ...all.filter(x => x.startsWith('book:')).slice(0, 2)]; }
 function publicStudent(s) { return s && { id: s.id, first: s.first, last: s.last, classes: s.classes || [], status: s.status, level: s.level || '', appLevel: s.appLevel || '', tests: s.tests || [], uid: s.uid || null }; }
 
+/** Why Admin may not change this account ('' = it may). Investor accounts are changed only in admin/investors, no account becomes
+    an investor any other way, and only the director touches the director's account or hands out the director's teacher record. */
+const lockedAccount = (p, b, founder) => isInvestor(p) || b.role === 'investor' ? 'investor' : !founder && (isDirector(p) || b.teacherId === DIRECTOR_ID) ? 'director' : '';
+/** A school login, password reset or QR code made for a student must open a student's account, never a staff or investor one. */
+const notStudent = async uid => { const p = uid && await getProfile(uid); return !!p && (isStaff(p.role) || isInvestor(p)); };
 /** Link an account to its school record by phone (students) or name/phone (teachers). */
 async function linkByPhone(uid, profile) {
   const key = phoneKey(profile.phone), hasPhone = key && key.length >= 10;
@@ -136,9 +142,9 @@ async function linkByPhone(uid, profile) {
   if (isStaff(profile.role) && !profile.teacherId) {
     const list = await doc('teachers');
     const words = n => String(n || '').toLowerCase().replace(/[^a-zа-яёәғқңөұүһі\s-]/gi, ' ').split(/\s+/).filter(Boolean);
-    const me = words(profile.name), free = list.filter(t => !t.uid || t.uid === uid);
+    const me = words(profile.name), free = list.filter(t => (!t.uid && t.id !== DIRECTOR_ID) || t.uid === uid);   // a matching name or phone never makes anyone the director
     // 1) phone  2) same full name  3) same first name + (no surname on record, or same surname)
-    const hit = (hasPhone && list.find(t => phoneKey(t.phone) === key)) ||
+    const hit = (hasPhone && list.find(t => phoneKey(t.phone) === key && (t.id !== DIRECTOR_ID || t.uid === uid))) ||
       free.find(t => words(t.name).join(' ') === me.join(' ')) ||
       (me.length ? free.filter(t => { const w = words(t.name); return w[0] === me[0] && (w.length === 1 || me.length === 1 || w.at(-1) === me.at(-1)); }) : []).find((t, i, arr) => arr.length === 1);
     if (hit && (!hit.uid || hit.uid === uid)) { hit.uid = uid; profile.teacherId = hit.id; await save('teachers', list); }
@@ -434,6 +440,7 @@ export async function makeLogins(sids, reset, send) {
       const pw = otp();
       if (reset) {
         const uid2 = st.uid || L[st.id]?.uid; if (!uid2) throw new Error('no account');
+        if (await notStudent(uid2)) throw new Error('not a student account');
         await idAdmin.updateUser(uid2, { password: pw });
         const pr = await getProfile(uid2); if (pr && pr.mustChange) { delete pr.mustChange; await U().setJSON(`u/${uid2}/profile`, pr); }   // permanent password (director, 23 Dec 2026)
         await adoptBot(st.id, uid2);
@@ -711,6 +718,14 @@ export default async (req) => {
   if (!user) return fail(401, 'signin', req.tgWhy ? { tg: req.tgWhy } : {});
   const uid = user.id;
   let profile = await getProfile(uid);
+  // an investor account: the read-only summary, and its own name for the sign-in page. Nothing else, and never a write.
+  if (isInvestor(profile)) {
+    if (method !== 'GET' || profile.disabled) return fail(403, 'investor');
+    if (path === 'me') return json({ user: { id: uid, email: profile.email || '', name: profile.name || '' }, profile: { role: 'investor', name: profile.name || '' }, access: tier(profile) });
+    if (path !== 'investor') return fail(403, 'investor');
+    const { investorData, investorView } = await import('../lib/investor.mjs');
+    return Response.json(investorView(await investorData(), uid, profile), { headers: { 'Cache-Control': 'private, no-store' } });
+  }
   if (await ensureTrial(uid, profile)) await putProfile(uid, profile);   // free accounts made before the trial existed
 
   // book audio and video from the director's own sign-in (12 Dec 2026): the same store as media-up, without the key;
@@ -743,12 +758,12 @@ export default async (req) => {
     return fail(405, 'method');
   }
 
-  // the investor dashboard (/investor/): the director and the investor (role "investor", a QR account made by the director)
+  // the investor dashboard (/investor/), full figures: the director only (investor accounts are answered above, with less)
   if (path === 'investor' && method === 'GET') {
     // the manager (an admin account that is not the director) never sees school finance or profit (director, 23 Dec 2026)
-    const r = profile && profile.role; if (r !== 'investor' && !(r === 'admin' && profile.teacherId === 't-abdoulie')) return fail(403, 'role');
+    if (!isDirector(profile)) return fail(403, 'role');
     const { investorData } = await import('../lib/investor.mjs');
-    return Response.json(await investorData({ director: r === 'admin' && profile.teacherId === 't-abdoulie' }), { headers: { 'Cache-Control': 'private, no-store' } });
+    return Response.json(await investorData({ director: true }), { headers: { 'Cache-Control': 'private, no-store' } });
   }
   if (path === 'me' && method === 'GET') {
     // Alumni year and leavers' month: dates are stamped the first time they apply, so every page sees the same access
@@ -1742,6 +1757,14 @@ export default async (req) => {
   /* ---- admin ---- */
   if (path.startsWith('admin/')) {
     if (profile.role !== 'admin') return fail(403, 'admin');
+    const founder = isDirector(profile);
+    // investor accounts: the director only, never the manager
+    if (/^admin\/investors(\/|$)/.test(path)) {
+      if (!founder) return fail(403, 'director');
+      const { investorAdmin } = await import('../lib/investor-accounts.mjs');
+      const r = await investorAdmin(method, path.slice('admin/investors'.length), method === 'POST' ? (await req.json().catch(() => null)) || {} : {}, uid);
+      return json(r.body, r.status);
+    }
     // the manager (and the director) add one ordinary office expense: add-only, the reply has no figures (24 Dec 2026)
     if (path === 'admin/expense-submit') {
       if (method !== 'POST') return fail(405, 'method');
@@ -1757,7 +1780,7 @@ export default async (req) => {
       const [students, classes, teachers, books] = await Promise.all([doc('students'), doc('classes'), doc('teachers'), doc('books')]);
       const dir = (await U().get('directory', { type: 'json' })) || {};
       const me = profile.teacherId === DIRECTOR_ID;   // the director's private students are his alone
-      return json({ students, classes: hidePrivate(classes, profile), teachers, books, accounts: Object.entries(dir).filter(([, d]) => me || d.track !== 'private' || d.studentId).map(([id, d]) => ({ id, ...d })) });
+      return json({ students, classes: hidePrivate(classes, profile), teachers, books, accounts: Object.entries(dir).filter(([, d]) => me || (d.role !== 'investor' && (d.track !== 'private' || d.studentId))).map(([id, d]) => ({ id, ...d })) });
     }
     if (path === 'admin/tasks' && method === 'GET') return json({ tasks: await openTasks() });
     if (path === 'admin/tasks/done' && method === 'POST') { await dismissTask(b.key); return json({ tasks: await openTasks() }); }
@@ -1772,6 +1795,7 @@ export default async (req) => {
       if (!t && p2?.teacherId) t = teachers.find(x => x.id === p2.teacherId) || null;
       if (!t && !p2) return fail(404, 'missing');
       if (method === 'PUT') {
+        if (!founder && (t?.id === DIRECTOR_ID || isDirector(p2))) return fail(403, 'director');
         if (b.teacher && t) { for (const k of ['name', 'role', 'phone', 'email']) if (k in b.teacher) t[k] = str(b.teacher[k], 120); await save('teachers', teachers); }
         if (b.profile && p2) {
           for (const k of ['name', 'phone', 'city', 'birth', 'about']) if (k in b.profile) p2[k] = str(b.profile[k], k === 'about' ? 600 : 120);
@@ -1798,6 +1822,8 @@ export default async (req) => {
     if (coll && method === 'PUT') {
       // save one item (create or update)
       const list = await doc(coll[1]); const item = b.item || {};
+      // the director's teacher record, and which account a teacher record belongs to, decide who is signed in as the director
+      if (coll[1] === 'teachers' && !founder && (item.id === DIRECTOR_ID || (item.uid || null) !== ((list.find(x => x.id === item.id) || {}).uid || null) && 'uid' in item)) return fail(403, 'director');
       const prefix = { students: 's', classes: 'c', teachers: 't', books: 'b' }[coll[1]];
       let before = null;
       if (!item.id) { item.id = newId(prefix); list.push(item); }
@@ -1808,6 +1834,7 @@ export default async (req) => {
     }
     const del = path.match(/^admin\/(students|classes|teachers|books)\/([A-Za-z0-9-]+)$/);
     if (del && method === 'DELETE') {
+      if (!founder && del[1] === 'teachers' && del[2] === DIRECTOR_ID) return fail(403, 'director');
       const list = (await doc(del[1])).filter(x => x.id !== del[2]);
       await save(del[1], list);
       return json({ [del[1]]: list });
@@ -1826,6 +1853,7 @@ export default async (req) => {
     // free accounts: approve as a school / individual student, mark paid, or decline the request
     if (path === 'admin/access' && method === 'POST') {
       const p = await getProfile(str(b.uid, 60)); if (!p) return fail(404, 'missing');
+      if (lockedAccount(p, b, founder)) return fail(403, lockedAccount(p, b, founder));
       if (b.action === 'staff') {   // approve a staff sign-up: teacher / SMM / reception → staff account; manager → administrator
         const pos = ['teacher', 'manager', 'smm', 'reception', 'other'].includes(b.position) ? b.position : (p.staffPos || 'other');
         p.role = pos === 'manager' ? 'admin' : 'teacher'; p.staffPos = pos; p.track = ''; p.manager = pos === 'manager'; p.smm = pos === 'smm';
@@ -1885,6 +1913,7 @@ export default async (req) => {
     if (path === 'admin/link' && method === 'POST') {
       // manually link / unlink an account to a student or teacher record, or change role
       const p = await getProfile(str(b.uid, 60)); if (!p) return fail(404, 'missing');
+      if (lockedAccount(p, b, founder)) return fail(403, lockedAccount(p, b, founder));
       if ('role' in b && RANK[b.role]) p.role = b.role;
       if ('alumni' in b) p.alumni = !!b.alumni;
       if ('duty' in b) { p.manager = b.duty === 'manager'; p.smm = b.duty === 'smm'; if (p.smm && !isStaff(p.role)) p.role = 'teacher'; }
@@ -2001,6 +2030,7 @@ export default async (req) => {
     if (path === 'admin/logins/qr' && method === 'POST') {
       const sid = String((b.sids || [])[0] || ''), st = (await doc('students')).find(x => x.id === sid), L = (await S().get('logins', { type: 'json' })) || {};
       const uid = (st && st.uid) || L[sid]?.uid; if (!st || !uid) return fail(400, 'no account');
+      if (await notStudent(uid)) return fail(400, 'not-a-student');
       const code = await makeQr(uid, sid, `${st.first || ''} ${st.last || ''}`.trim());
       return json({ ok: true, name: `${st.first || ''} ${st.last || ''}`.trim(), link: 'https://intellectfirst.com/api/school/qr/' + code });
     }

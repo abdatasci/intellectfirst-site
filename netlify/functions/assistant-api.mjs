@@ -9,6 +9,7 @@
 import { getUser } from '@netlify/identity';
 import { refreshSession } from '../lib/refresh.mjs';   // never deletes the sign-in cookies (parallel requests)
 import { tgAccount } from '../lib/tgauth.mjs';
+import { keepOut, wall, isDirector, isInvestor, DIRECTOR_TID } from '../lib/investor-wall.mjs';
 import { aiCreate } from '../lib/ai.mjs';
 import { waReady, waSend, waState, waNumber } from '../lib/whatsapp.mjs';
 import KB from '../lib/public-kb.json';
@@ -69,14 +70,14 @@ async function publicRoute(req, path, context) {
   return null;
 }
 
-export default async (req, context) => {
+export default wall(async (req, context) => {
   const url = new URL(req.url);
   const path = url.pathname.replace(/^\/api\/assistant\/?/, '').replace(/\/$/, '');
   const method = req.method;
   if (path.startsWith('public/')) { const r = await publicRoute(req, path, context); if (r) return r; return fail(404, 'route'); }
   let user; try { user = (await tgAccount(req)) || (await refreshSession().catch(() => null), await getUser()); } catch { user = null; }
   if (!user) return fail(401, 'signin');
-  const profile = await getProfile(user.id);
+  const profile = keepOut(await getProfile(user.id));
   if (!profile?.role) return fail(403, 'activate');
   if (!isMember(profile) && path === 'chat') return fail(403, 'members');   // the AI assistant is part of full access
   const uid = user.id;
@@ -146,6 +147,7 @@ export default async (req, context) => {
       const dir = (await U().get('directory', { type: 'json' })) || {};
       if (b.teacherId) {   // a teacher: their website account if they have one, otherwise the teacher record itself
         const t = (await doc('teachers')).find(x => x.id === b.teacherId); if (!t) return fail(404, 'teacher');
+        if (t.id === DIRECTOR_TID && !isDirector(profile)) return fail(403, 'director');   // the link signs a chat in to that account
         const acc = t.uid && dir[t.uid] ? t.uid : Object.entries(dir).find(([, d]) => d.teacherId === t.id && (d.role === 'teacher' || d.role === 'admin'))?.[0];
         const c = code();
         await S().setJSON(`bot/link/${c}`, { uid: acc || 'tid:' + t.id, exp: Date.now() + 30 * 864e5, by: 'admin-invite' });
@@ -153,6 +155,7 @@ export default async (req, context) => {
       }
       const s = (await doc('students')).find(x => x.id === b.studentId); if (!s) return fail(404, 'student');
       const accUid = s.uid || Object.entries(dir).find(([, d]) => d.studentId === s.id)?.[0];
+      const ap = accUid && await getProfile(accUid); if (ap && (isStaff(ap.role) || isInvestor(ap))) return fail(400, 'not-a-student');   // the link signs a chat in to that account
       const c = code();
       await S().setJSON(`bot/link/${c}`, { uid: accUid || 'sid:' + s.id, exp: Date.now() + 30 * 864e5, by: 'admin-invite' });
       return json({ url: `https://t.me/${info.username}?start=${c}`, bot: info.username });
@@ -218,6 +221,6 @@ export default async (req, context) => {
     }
   }
   return fail(404, 'route');
-};
+});
 
 export const config = { path: ['/api/assistant', '/api/assistant/*'] };

@@ -83,6 +83,11 @@ export async function makeQr(uid, sid, name, go) {
   await S().setJSON('qr/index', idx);
   return code;
 }
+/** Switch off an account's QR sign-in: every device signed in with it is signed out. */
+export async function dropQr(uid) {
+  const idx = (await S().get('qr/index', { type: 'json' })) || {}; if (!idx[uid]) return;
+  await S().delete('qr/' + idx[uid]).catch(() => {}); delete idx[uid]; await S().setJSON('qr/index', idx);
+}
 /** A one-time link that signs a phone's normal browser in to the same account (14 Dec 2026): from the Telegram bot the
     camera does not work on iPhone/iPad, so the lesson room opens in Safari/Chrome. Valid 10 minutes, for one opening;
     it does not touch the child's printed QR code (no change to qr/index). go = /me/#/room/<class id> only. */
