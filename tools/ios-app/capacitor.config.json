@@ -2,7 +2,7 @@
   "appId": "com.intellectfirst.games",
   "appName": "IF Games",
   "webDir": "www",
-  "backgroundColor": "#0f2342",
+  "backgroundColor": "#0A1222",
   "ios": { "contentInset": "never", "allowsLinkPreview": false },
   "plugins": {
     "SplashScreen": { "launchAutoHide": false, "backgroundColor": "#ffffff", "showSpinner": false },

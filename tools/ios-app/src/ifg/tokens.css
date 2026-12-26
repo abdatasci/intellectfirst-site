@@ -1,0 +1,43 @@
+/* IF Games: shared design tokens. The one place for colours, type, spacing and motion of every IF game, on the web and in the app.
+   Use the names, not the values. <html data-world="rally"> picks a world; everything else follows. Rules: tools/games-style/STYLE.md */
+@font-face{font-family:"IFG Display";font-weight:200 900;font-display:swap;src:url(fonts/sofia-xc-latin.woff2) format("woff2");unicode-range:U+D,U+20-7E,U+A0-FF,U+131,U+152-153,U+2BC,U+2C6,U+2DA,U+2DC,U+300-301,U+303-304,U+308,U+200B,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2039-203A,U+2044,U+20AC,U+2122,U+2191,U+2193,U+2212}
+@font-face{font-family:"IFG Text";font-weight:200 900;font-display:swap;src:url(fonts/onest-latin.woff2) format("woff2");unicode-range:U+D,U+20-7E,U+A0-A3,U+A5,U+A7-AB,U+AE-B4,U+B6-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+300-301,U+303-304,U+308-309,U+323,U+329,U+2009,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2039-203A,U+2044,U+20AC,U+2122,U+2191,U+2193,U+2212}
+@font-face{font-family:"IFG Display";font-weight:200 900;font-display:swap;src:url(fonts/sofia-xc-latin-ext.woff2) format("woff2");unicode-range:U+D,U+20,U+A0,U+100-107,U+10A-113,U+116-11B,U+11E-123,U+126-127,U+12A-12B,U+12E-130,U+132-133,U+136-13E,U+141-148,U+14A-14D,U+150-151,U+154-15B,U+15E-167,U+16A-16B,U+16E-17E,U+192,U+218-21B,U+237,U+2BC,U+2C7,U+2DD,U+300-301,U+303-304,U+308,U+1E80-1E85,U+1E9E,U+1EF2-1EF3,U+2020}
+@font-face{font-family:"IFG Text";font-weight:200 900;font-display:swap;src:url(fonts/onest-latin-ext.woff2) format("woff2");unicode-range:U+D,U+20,U+A0,U+100-130,U+132-151,U+154-17F,U+181,U+186-18A,U+18E-194,U+196-199,U+19D,U+1A0-1A1,U+1A4-1A5,U+1AC-1AD,U+1AF-1B0,U+1B2-1B4,U+1B7,U+1CD-1DD,U+1E6-1E7,U+1F0,U+1F8-1F9,U+218-21B,U+237,U+244-245,U+24C-24D,U+253-254,U+256-257,U+259,U+25B,U+260,U+263,U+268-269,U+272,U+289,U+28B-28C,U+292,U+294,U+2B7,U+2BC,U+2C7,U+2DD,U+300-301,U+303-304,U+308-309,U+323,U+329,U+1E04-1E05,U+1E0C-1E0D,U+1E24-1E25,U+1E32-1E3B,U+1E3E-1E3F,U+1E42-1E47,U+1E56-1E57,U+1E5A-1E5D,U+1E62-1E63,U+1E6C-1E6D,U+1E80-1E85,U+1E90-1E93,U+1E9E,U+1EF2-1EF9,U+20B4,U+20B8,U+20BA,U+20BC-20BD,U+A78B-A78C}
+@font-face{font-family:"IFG Display";font-weight:200 900;font-display:swap;src:url(fonts/sofia-xc-cyrillic.woff2) format("woff2");unicode-range:U+D,U+20,U+A0,U+301,U+400-45F,U+490-491,U+2116}
+@font-face{font-family:"IFG Text";font-weight:200 900;font-display:swap;src:url(fonts/onest-cyrillic.woff2) format("woff2");unicode-range:U+D,U+20,U+A0,U+301,U+401-40C,U+40E-44F,U+451-45C,U+45E-45F,U+490-491,U+4B0-4B1,U+2116}
+@font-face{font-family:"IFG Display";font-weight:200 900;font-display:swap;src:url(fonts/sofia-xc-cyrillic-ext.woff2) format("woff2");unicode-range:U+D,U+20,U+A0,U+4C0,U+4CF,U+4E2-4E3,U+4EE-4EF}
+@font-face{font-family:"IFG Text";font-weight:200 900;font-display:swap;src:url(fonts/onest-cyrillic-ext.woff2) format("woff2");unicode-range:U+D,U+20,U+A0,U+492-49D,U+4A0-4A5,U+4AA-4AB,U+4AE-4AF,U+4B2-4B3,U+4B6-4BB,U+4C0-4C2,U+4CF-4D9,U+4DC-4DF,U+4E2-4EB,U+4EE-4F5,U+20B4}
+:root{
+  /* night: the base every game stands on */
+  --ifg-night:#0A1222;--ifg-deck:#121D33;--ifg-panel:#1A2742;--ifg-raise:#243453;--ifg-line:#3A4C70;
+  --ifg-ivory:#FFF8EA;--ifg-soft:#BFCBE0;
+  /* meaning: always with a shape or a word, never colour alone */
+  --ifg-gold:#FFC24B;--ifg-gold-ink:#241703;--ifg-ok:#46DDA0;--ifg-ok-ink:#04261A;--ifg-bad:#FF8778;--ifg-bad-ink:#330803;--ifg-info:#8CCBFF;--ifg-focus:#FFFFFF;
+  /* type: 1rem follows the phone's own text size */
+  --ifg-display:"IFG Display","Arial Narrow",Impact,sans-serif;--ifg-text:"IFG Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--ifg-scale:1;
+  --ifg-t-title:calc(clamp(3rem,9vw,6.5rem)*var(--ifg-scale));--ifg-t-1:calc(2.5rem*var(--ifg-scale));--ifg-t-2:calc(1.6rem*var(--ifg-scale));--ifg-t-body:calc(1.0625rem*var(--ifg-scale));--ifg-t-small:calc(.9rem*var(--ifg-scale));--ifg-t-hud:calc(1.3rem*var(--ifg-scale));
+  --ifg-1:4px;--ifg-2:8px;--ifg-3:12px;--ifg-4:16px;--ifg-5:24px;--ifg-6:40px;
+  --ifg-r-s:8px;--ifg-r-m:14px;--ifg-r-l:22px;
+  --ifg-tap:48px;--ifg-pad:76px;--ifg-pad-big:96px;
+  --ifg-fast:.12s;--ifg-move:.32s;--ifg-scene:.6s;--ifg-ease:cubic-bezier(.2,.8,.2,1);--ifg-pop:cubic-bezier(.3,1.5,.5,1);
+  --ifg-st:env(safe-area-inset-top,0px);--ifg-sr:env(safe-area-inset-right,0px);--ifg-sb:env(safe-area-inset-bottom,0px);--ifg-sl:env(safe-area-inset-left,0px);
+  /* the world (rally unless a page says otherwise): deep and mid are backgrounds, key is for the one main action and the player, glow is light and small text */
+  --w-deep:#141433;--w-mid:#2C2A66;--w-key:#FF9A3D;--w-glow:#FFD9A3;--w-ink:#251204;
+}
+[data-world="rally"]{--w-deep:#141433;--w-mid:#2C2A66;--w-key:#FF9A3D;--w-glow:#FFD9A3;--w-ink:#251204}
+[data-world="heist"]{--w-deep:#0B1730;--w-mid:#1E3A5F;--w-key:#E9B84E;--w-glow:#FFE7B0;--w-ink:#231703}
+[data-world="castle"]{--w-deep:#0E2433;--w-mid:#1C3E52;--w-key:#FF8A4C;--w-glow:#FFD1AE;--w-ink:#2A1103}
+[data-world="bay"]{--w-deep:#06303A;--w-mid:#0E5A63;--w-key:#FFB35C;--w-glow:#FFE3B8;--w-ink:#271603}
+[data-world="club"]{--w-deep:#2A1711;--w-mid:#53301F;--w-key:#F0C878;--w-glow:#FFEBC4;--w-ink:#2A1A05}
+[data-world="street"]{--w-deep:#3A1626;--w-mid:#6B2A3F;--w-key:#7FE0B2;--w-glow:#D6FFEA;--w-ink:#04261A}
+[data-world="road"]{--w-deep:#132B24;--w-mid:#25523F;--w-key:#FFC24B;--w-glow:#FFE9B5;--w-ink:#241803}
+[data-world="cases"]{--w-deep:#0F2537;--w-mid:#254C66;--w-key:#9BE3F5;--w-glow:#E0F8FF;--w-ink:#04222B}
+[data-world="stage"]{--w-deep:#241239;--w-mid:#4A2A72;--w-key:#FF8FB4;--w-glow:#FFD9E6;--w-ink:#33061A}
+[data-world="kids"]{--w-deep:#17456E;--w-mid:#1D5A8C;--w-key:#FFD54A;--w-glow:#FFF3C4;--w-ink:#2B1E00}
+[data-world="kids"]{--ifg-display:"IFG Kids","Arial Rounded MT Bold",sans-serif;--ifg-text:"IFG Kids",system-ui,sans-serif;--ifg-r-m:20px;--ifg-r-l:30px;--ifg-pad:88px;--ifg-pad-big:108px}
+/* player's own choices, set by kit.js on <html> */
+[data-ifg-text="large"]{--ifg-scale:1.15}[data-ifg-text="xl"]{--ifg-scale:1.32}
+[data-ifg-contrast="more"]{--ifg-night:#000;--ifg-deck:#060B16;--ifg-panel:#0B1424;--ifg-raise:#15223A;--ifg-line:#8FA3C8;--ifg-soft:#E6EDF9;--w-deep:#000;--w-mid:#0E1A30}
+[data-ifg-motion="less"]{--ifg-fast:.01s;--ifg-move:.01s;--ifg-scene:.01s}
+@media(prefers-contrast:more){:root{--ifg-line:#8FA3C8;--ifg-soft:#E6EDF9}}
