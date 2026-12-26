@@ -1,7 +1,7 @@
 /* IF Games: shared parts. Needs tokens.css. Every part: 48 px or more to touch, a pressed look, a keyboard focus ring, room for the notch. */
 .ifg,.ifg *{box-sizing:border-box}
 .ifg{font-family:var(--ifg-text);font-size:var(--ifg-t-body);line-height:1.4;color:var(--ifg-ivory);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
-.ifg button,.ifg input,.ifg select{font:inherit;color:inherit}.ifg [hidden]{display:none!important}
+:where(.ifg) :where(button,input,select){font:inherit;color:inherit}.ifg [hidden]{display:none!important}
 .ifg :focus-visible{outline:3px solid var(--ifg-focus);outline-offset:3px;box-shadow:0 0 0 7px rgba(0,0,0,.55)}
 .ifg-title{font-family:var(--ifg-display);font-weight:820;font-size:var(--ifg-t-title);line-height:.86;letter-spacing:-.012em;margin:0;text-wrap:balance}
 .ifg-h1{font-family:var(--ifg-display);font-weight:780;font-size:var(--ifg-t-1);line-height:.95;margin:0}.ifg-h2{font-family:var(--ifg-display);font-weight:720;font-size:var(--ifg-t-2);line-height:1;margin:0}

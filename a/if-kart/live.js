@@ -8,7 +8,7 @@
   'use strict';
   var G = window.IFKART, LIVE = window.LIVE, K = window.KLIVE = {};
   var $ = function (s) { return document.querySelector(s); }, esc = G.esc;
-  var MAXP = 10, EMO = { cat: '🐱', bunny: '🐰', bear: '🐻', fox: '🦊', panda: '🐼', frog: '🐸' };
+  var MAXP = 10, EMO = { cat: 1, bunny: 1, bear: 1, fox: 1, panda: 1, frog: 1 };
   var S;
   function reset() { if (S) { for (var k in S.timers) clearInterval(S.timers[k]); try { if (S.bus) S.bus.close(); } catch (e) {} } S = { role: '', pin: '', pid: '', name: '', bus: null, phase: 'idle', level: '', roster: [], seen: {}, pos: {}, fin: {}, firstFin: 0, final: null, lastPos: 0, sentAt: 0, timers: {}, msg: '' }; }
   reset();
@@ -22,19 +22,19 @@
     var box = $('#livebox'); if (!box) return;
     if (S.phase === 'idle' || S.phase === 'busy') {
       box.innerHTML = '<div class="lbl">Your name</div><input class="lv-in" id="lvname" maxlength="14" autocomplete="off" placeholder="First name" value="' + esc(G.save('name') || '') + '">' +
-        '<div class="lv-row"><button class="go" id="lvhost">👑 Host a race</button></div>' +
-        '<div class="lbl">or join a race</div><div class="lv-row"><input class="lv-in" id="lvpin" inputmode="numeric" maxlength="6" placeholder="PIN" value="' + esc(G.pin0 || '') + '" style="max-width:150px"><button class="go ghost" id="lvjoin">Join</button></div>' +
-        '<p id="lvmsg" style="margin:8px 0 0;color:#c2187a;font-weight:700">' + esc(S.msg) + '</p>';
+        '<div class="lv-row"><button class="ifg-btn ifg-go" id="lvhost">Host a race</button></div>' +
+        '<div class="lbl">or join a race</div><div class="lv-row"><input class="lv-in" id="lvpin" inputmode="numeric" maxlength="6" placeholder="PIN" value="' + esc(G.pin0 || '') + '" style="max-width:150px"><button class="ifg-btn ghost" id="lvjoin">Join</button></div>' +
+        '<p id="lvmsg" class="msg" role="status">' + esc(S.msg) + '</p>';
       $('#lvhost').onclick = host; $('#lvjoin').onclick = function () { join($('#lvpin').value); };
       return;
     }
     var hostMe = S.role === 'host', lv = G.levels.filter(function (l) { return l.id === S.level; })[0] || G.level();
     if (hostMe && S.phase === 'lobby') { if (S.level !== G.level().id) { S.level = G.level().id; pubSt(); } sync(); }
-    box.innerHTML = '<div class="lbl">Live race · PIN</div><div class="lv-pin">' + esc(S.pin) + '</div>' +
+    box.innerHTML = '<div class="lbl">Your PIN</div><div class="lv-pin">' + esc(S.pin) + '</div>' +
       '<p class="how" style="margin:2px 0 0">' + (hostMe ? 'Friends open IF Kart, choose Live race and type this PIN. You choose the level above.' : 'Level: <b>' + esc(lv.name) + '</b>, chosen by the host.') + '</p>' +
-      '<div class="lbl">On the grid (' + S.roster.length + ')</div><div class="lv-who">' + S.roster.map(function (p) { return '<span>' + (EMO[p.driver] || '🏎️') + ' ' + esc(p.name) + (p.pid === 'host' ? ' 👑' : '') + (p.pid === S.pid ? ' (you)' : '') + '</span>'; }).join('') + '</div>' +
-      (!hostMe && S.hostPhase === 'race' ? '<p class="how">A race is on. You will join the next one.</p>' : hostMe ? '<div class="lv-row"><button class="go" id="lvstart">▶ Start the race</button></div>' : '<p class="how">Waiting for the host to start…</p>') +
-      '<div class="lv-row"><button class="go ghost" id="lvleave">Leave</button></div><p id="lvmsg" style="margin:8px 0 0;color:#c2187a;font-weight:700">' + esc(S.msg) + '</p>';
+      '<div class="lbl">On the grid (' + S.roster.length + ')</div><div class="lv-who">' + S.roster.map(function (p) { return '<span>' + G.face(p.driver) + esc(p.name) + (p.pid === 'host' ? ' (host)' : '') + (p.pid === S.pid ? ' (you)' : '') + '</span>'; }).join('') + '</div>' +
+      (!hostMe && S.hostPhase === 'race' ? '<p class="how">A race is on. You will join the next one.</p>' : hostMe ? '<div class="lv-row"><button class="ifg-btn ifg-go" id="lvstart">Start the race</button></div>' : '<p class="how">Waiting for the host to start…</p>') +
+      '<div class="lv-row"><button class="ifg-btn ghost" id="lvleave">Leave</button></div><p id="lvmsg" class="msg" role="status">' + esc(S.msg) + '</p>';
     if ($('#lvstart')) $('#lvstart').onclick = start;
     $('#lvleave').onclick = function () { K.leave(); G.menu(); };
   };
@@ -139,18 +139,18 @@
   /* game.js has drawn its results card: swap the local table for the room's result */
   K.onResults = function () {
     var t = $('#resc table'); if (t) t.remove(); ['#again', '#next'].forEach(function (s) { var b = $(s); if (b) b.remove(); });
-    var row = $('#resc .row'); if (row && S.role === 'host' && !$('#lvnew')) { row.insertAdjacentHTML('afterbegin', '<button class="go" id="lvnew">▶ New race</button>'); $('#lvnew').onclick = function () { if (S.phase === 'race') checkEndNow(); S.phase = 'lobby'; S.final = null; S.pos = {}; S.fin = {}; clearInterval(S.timers.relay); pubSt(); G.menu(); }; }
-    var h = $('#resc h1'); if (h) h.textContent = '🏁 Finished!';
+    var row = $('#resc .row'); if (row && S.role === 'host' && !$('#lvnew')) { row.insertAdjacentHTML('afterbegin', '<button class="ifg-btn ifg-go" id="lvnew">New race</button>'); $('#lvnew').onclick = function () { if (S.phase === 'race') checkEndNow(); S.phase = 'lobby'; S.final = null; S.pos = {}; S.fin = {}; clearInterval(S.timers.relay); pubSt(); G.menu(); }; }
+    var h = $('#resc h1'); if (h) h.textContent = 'Finished!';
     var m = $('#tomenu'); if (m) { m.textContent = 'Leave'; m.onclick = function () { K.leave(); G.menu(); }; }
     showFinal();
   };
   function checkEndNow() { S.firstFin = 1; checkEnd(); }
   function showFinal() {
     var el = $('#board'); if (!el || $('#res').style.display === 'none') return;
-    if (!S.final) { el.innerHTML = '<p class="sub" style="text-align:center;margin:10px 0">⏳ Waiting for the other drivers to finish…</p>'; return; }
+    if (!S.final) { el.innerHTML = '<p class="sub" style="text-align:center;margin:10px 0">Waiting for the other drivers to finish</p>'; return; }
     var at = -1; S.final.forEach(function (r, i) { if (r.pid === S.pid) at = i; }); var h = $('#resc h1'), pl = at + 1, th = pl === 1 ? 'st' : pl === 2 ? 'nd' : pl === 3 ? 'rd' : 'th';
-    if (h && pl) h.textContent = !S.final[at].t ? 'Race over' : pl === 1 ? '🏆 You won!' : pl <= 3 ? ['', '', '🥈', '🥉'][pl] + ' ' + pl + th + ' place!' : 'Finished ' + pl + th;
-    el.innerHTML = '<div class="lbl" style="text-align:center">Live race · final result</div><table>' + S.final.map(function (r, i) { return '<tr class="' + (r.pid === S.pid ? 'me' : '') + '"><td>' + (i + 1) + '</td><td>' + (EMO[r.driver] || '') + ' ' + esc(r.name) + (r.pid === S.pid ? ' (you)' : '') + '</td><td style="text-align:right">' + (r.t ? G.fmt(r.t) : 'did not finish') + '</td></tr>'; }).join('') + '</table>' +
+    if (h && pl) h.textContent = !S.final[at].t ? 'Race over' : pl === 1 ? 'You won!' : pl + th + ' place';
+    el.innerHTML = '<div class="lbl" style="text-align:center">Live race, final result</div><table>' + S.final.map(function (r, i) { return '<tr class="' + (r.pid === S.pid ? 'me' : '') + '"><td>' + (i + 1) + '</td><td>' + G.face(r.driver) + '<span>' + esc(r.name) + (r.pid === S.pid ? ' (you)' : '') + '</span></td><td style="text-align:right">' + (r.t ? G.fmt(r.t) : 'did not finish') + '</td></tr>'; }).join('') + '</table>' +
       (S.role === 'host' ? '' : '<p class="sub" style="text-align:center">The host can start the next race.</p>');
   }
   K.leave = function () { try { if (S.bus && S.role === 'player') S.bus.pub('p', 'bye', { pid: S.pid }); } catch (e) {} var keep = ''; reset(); S.msg = keep; };
