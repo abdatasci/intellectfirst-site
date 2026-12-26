@@ -1,0 +1,817 @@
+{
+ "title": "IF IELTS EDGE Tip Bank",
+ "checked": "2026-12-25",
+ "tips": [
+  {
+   "id": "L-01",
+   "skill": "listening",
+   "topic": "Predicting the answer",
+   "title": "Let the grammar tell you",
+   "move": "In the preview time, read around each gap: “a/an” means a singular noun, “two” or “several” a plural, “at” a time or place, “£” a number. Write a tiny label next to each gap: N, pl., #, V.",
+   "why": "Official advice is to use the preview time to identify speakers and context, underline keywords and predict the type of answer. You then listen for one kind of word, not everything.",
+   "trap": "Predicting the topic but not the form, then writing “library” when the gap needs “libraries”.",
+   "seconds": 45,
+   "task": "Predict the answer type:\n1) “Bring two ______ to the first class.”\n2) “The tour starts at ______.”\n3) “The deposit is £______.”",
+   "answer": "1) a plural noun (e.g. photographs)  2) a time or a place (e.g. 9.30, the main gate)  3) a number",
+   "sources": [
+    {
+     "name": "IELTS.org: Learn the basics about preparing your students for IELTS",
+     "url": "https://ielts.org/news-and-insights/learn-the-basics-about-preparing-your-students-for-ielts"
+    },
+    {
+     "name": "British Council: Prepare for IELTS Listening",
+     "url": "https://takeielts.britishcouncil.org/index.php/prepare/ielts-academic/listening"
+    }
+   ],
+   "inClass": "Listening Module, slide 17"
+  },
+  {
+   "id": "L-02",
+   "skill": "listening",
+   "topic": "Numbers, spelling and plurals",
+   "title": "Spelling scores; capitals don’t",
+   "move": "Write numbers as digits, spell names letter by letter as you hear them, and check every plural. In the checking time at the end, read each answer against its question.",
+   "why": "Spelling counts but capital letters do not, and both UK and US spellings are accepted. Easy marks disappear with one missing letter or -s.",
+   "trap": "Worrying about capital letters while a plural -s or a double letter is missing.",
+   "seconds": 45,
+   "task": "Which answers lose the mark?\n(a) “Thursday” written “thursday”\n(b) “two bedroom” for “two bedrooms”\n(c) “colour” written “color”",
+   "answer": "Only (b): the missing plural -s makes it wrong. (a) Capitals do not count. (c) US spelling is accepted.",
+   "sources": [
+    {
+     "name": "Cambridge English: IELTS Academic FAQs (PDF)",
+     "url": "https://www.cambridgeenglish.org/Images/269898-ielts-academic-faqs.pdf"
+    },
+    {
+     "name": "British Council: Prepare for IELTS Listening",
+     "url": "https://takeielts.britishcouncil.org/index.php/prepare/ielts-academic/listening"
+    }
+   ],
+   "inClass": "Listening Module, slide 22"
+  },
+  {
+   "id": "L-03",
+   "skill": "listening",
+   "topic": "Distractors and self-corrections",
+   "title": "Wait for the final answer",
+   "move": "When a speaker says “actually”, “sorry, I mean”, “no, wait” or “that was last year”, cross out what you wrote and write the new detail. Then move straight to the next question.",
+   "why": "Speakers often change their minds or use negatives, so official advice is to listen for meaning rather than match isolated keywords.",
+   "trap": "Writing the first day or number you hear and moving on.",
+   "seconds": 45,
+   "task": "Teacher reads: “The class is on Tuesday — oh, sorry, they’ve moved it to Wednesday this term, at six, not half past.”\nWhich day? What time?",
+   "answer": "Wednesday; 6.00 (six o’clock). Tuesday and 6.30 are distractors.",
+   "sources": [
+    {
+     "name": "British Council: Prepare for IELTS Listening",
+     "url": "https://takeielts.britishcouncil.org/index.php/prepare/ielts-academic/listening"
+    }
+   ],
+   "inClass": "Listening Module, slide 25"
+  },
+  {
+   "id": "L-04",
+   "skill": "listening",
+   "topic": "Form completion and word limits",
+   "title": "Count the words before you write",
+   "move": "Circle the instruction, for example ONE WORD AND/OR A NUMBER. Write only the missing words, never the words already printed around the gap.",
+   "why": "An answer over the word limit is marked wrong even if the information is correct, and copying words from around the gap can push you over.",
+   "trap": "Writing “on 14 May” when only “14 May” fits and “on” is already printed.",
+   "seconds": 45,
+   "task": "Instruction: NO MORE THAN TWO WORDS AND/OR A NUMBER.\nForm: “Course length: ______ weeks.”\nYou hear: “It runs for twelve weeks in total.”\nWhat do you write?",
+   "answer": "12 (or twelve). “weeks” is already printed, so do not write it again.",
+   "sources": [
+    {
+     "name": "Cambridge English: IELTS Academic FAQs (PDF)",
+     "url": "https://www.cambridgeenglish.org/Images/269898-ielts-academic-faqs.pdf"
+    },
+    {
+     "name": "British Council Teach IELTS: Listening video tips",
+     "url": "https://takeielts.britishcouncil.org/teach-ielts/resources/videos/listening"
+    },
+    {
+     "name": "British Council: Prepare for IELTS Listening",
+     "url": "https://takeielts.britishcouncil.org/index.php/prepare/ielts-academic/listening"
+    }
+   ],
+   "inClass": "Listening Module, slide 29"
+  },
+  {
+   "id": "L-05",
+   "skill": "listening",
+   "topic": "Note completion: following the recording",
+   "title": "Ride the signposts",
+   "move": "Keep the next question in mind as you listen. Use the headings in the notes and spoken signposts (“first”, “turning to”, “finally”) to track your place. If you miss a gap, let it go and catch the next one.",
+   "why": "Each recording is played once. Tracking your place stops one missed answer from costing you the next two.",
+   "trap": "Staying stuck on a missed gap while the next answers go past.",
+   "seconds": 30,
+   "task": "Which phrases tell you the speaker is moving to a new heading?\n“Right, that’s the pool. Now, the gym…”\n“As I said earlier…”\n“Moving on to opening hours…”",
+   "answer": "“Now, the gym…” and “Moving on to opening hours…”. “As I said earlier” points back, not forward.",
+   "sources": [
+    {
+     "name": "IELTS.org: Sample test questions, Academic",
+     "url": "https://ielts.org/take-a-test/preparation-resources/sample-test-questions/academic-test"
+    },
+    {
+     "name": "Cambridge English: IELTS Academic FAQs (PDF)",
+     "url": "https://www.cambridgeenglish.org/Images/269898-ielts-academic-faqs.pdf"
+    }
+   ],
+   "inClass": "Listening Module, slide 33"
+  },
+  {
+   "id": "L-06",
+   "skill": "listening",
+   "topic": "Multiple choice",
+   "title": "Listen for the idea, not the echo",
+   "move": "Before the audio, underline the focus of the question (MAIN reason, FIRST step) and reduce each option to two or three words. While you listen, tick or cross options as speakers accept or reject them.",
+   "why": "Speakers often mention several options. The right one matches the question in meaning, so tracking what is accepted beats waiting for a matching word.",
+   "trap": "Choosing an option because you heard its words, even though the speaker rejected it.",
+   "seconds": 45,
+   "task": "Q: What is the MAIN problem with the venue?\nA cost   B size   C location\nTeacher reads: “It’s not cheap, but we can afford it. The real issue is that it only holds twenty people.”",
+   "answer": "B size. Cost is mentioned but dismissed (“we can afford it”).",
+   "sources": [
+    {
+     "name": "IELTS.org: Sample test questions, Academic",
+     "url": "https://ielts.org/take-a-test/preparation-resources/sample-test-questions/academic-test"
+    },
+    {
+     "name": "British Council: Prepare for IELTS Listening",
+     "url": "https://takeielts.britishcouncil.org/index.php/prepare/ielts-academic/listening"
+    }
+   ],
+   "inClass": "Listening Module, slide 41"
+  },
+  {
+   "id": "L-07",
+   "skill": "listening",
+   "topic": "Matching speakers and views",
+   "title": "Voice plus view equals a match",
+   "move": "Note each speaker’s name and voice in the first seconds. For every statement, wait until a speaker clearly holds that view, not just mentions the topic, before you match.",
+   "why": "Matching tasks test who thinks what. Two speakers can discuss the same idea while only one supports it.",
+   "trap": "Giving the statement to whoever said the key word first.",
+   "seconds": 45,
+   "task": "Statement: “Online sources need checking.”\nAnna: “Students love online sources.”\nBen: “True, but half of them aren’t reliable, so we’d have to verify everything.”\nWho holds the view?",
+   "answer": "Ben. Anna only mentions online sources; Ben says they need checking (“verify”).",
+   "sources": [
+    {
+     "name": "IELTS.org: Sample test questions, Academic",
+     "url": "https://ielts.org/take-a-test/preparation-resources/sample-test-questions/academic-test"
+    },
+    {
+     "name": "British Council: Prepare for IELTS Listening",
+     "url": "https://takeielts.britishcouncil.org/index.php/prepare/ielts-academic/listening"
+    }
+   ],
+   "inClass": "Listening Module, slide 44"
+  },
+  {
+   "id": "L-08",
+   "skill": "listening",
+   "topic": "Lecture notes (academic monologue)",
+   "title": "Follow the lecture’s skeleton",
+   "move": "Read the headings in the notes first: they are the plan of the lecture. Listen for organising language (“the first method…”, “a later development…”, “the main drawback…”) to know which part you are in.",
+   "why": "The lecture is heard once. Knowing its structure lets you expect the next gap and recover quickly after a miss.",
+   "trap": "Writing a whole phrase in your own words when the gap needs one or two words from the recording.",
+   "seconds": 30,
+   "task": "Put these signposts in the order a lecture would use them:\n“To sum up…”\n“Let’s begin with…”\n“A second approach was…”",
+   "answer": "“Let’s begin with…” → “A second approach was…” → “To sum up…”",
+   "sources": [
+    {
+     "name": "IELTS.org: Sample test questions, Academic",
+     "url": "https://ielts.org/take-a-test/preparation-resources/sample-test-questions/academic-test"
+    },
+    {
+     "name": "Cambridge English: IELTS Academic FAQs (PDF)",
+     "url": "https://www.cambridgeenglish.org/Images/269898-ielts-academic-faqs.pdf"
+    }
+   ],
+   "inClass": "Listening Module, slide 50"
+  },
+  {
+   "id": "L-09",
+   "skill": "listening",
+   "topic": "Plan, map and diagram labelling",
+   "title": "Start where the speaker starts",
+   "move": "Before the audio, find the starting point (entrance, “you are here”) and the main landmarks. Follow the directions with your finger: “opposite”, “next to”, “at the end of”.",
+   "why": "Plan, map and diagram labelling is an official Listening task type, and the answers depend on direction words.",
+   "trap": "Losing your place after one direction and guessing the rest.",
+   "seconds": 30,
+   "task": "“Go in through the main entrance and turn left. The café is the second room on your right, opposite the lifts.”\nWhere is the café in relation to the lifts?",
+   "answer": "Opposite the lifts.",
+   "sources": [
+    {
+     "name": "IELTS.org: Sample test questions, Academic",
+     "url": "https://ielts.org/take-a-test/preparation-resources/sample-test-questions/academic-test"
+    }
+   ]
+  },
+  {
+   "id": "R-01",
+   "skill": "reading",
+   "topic": "Skimming a passage",
+   "title": "Map before you mine",
+   "move": "Spend about two minutes on the title, the first sentence of each paragraph and any words that limit a claim. Write a two- or three-word label beside each paragraph.",
+   "why": "You have about 20 minutes per passage and no extra time to transfer answers. A paragraph map tells you where to look, so you stop rereading the whole text for every question.",
+   "trap": "Reading every word slowly before looking at the questions, then running out of time on the last passage.",
+   "seconds": 45,
+   "task": "Give each paragraph a three-word label from its first sentence only.\n(A) “Cities have always attracted birds, but few species thrive there.”\n(B) “One exception is the crow, whose diet changes with the seasons.”",
+   "answer": "For example: A = few birds thrive; B = crow adapts diet. Accept any label that names the main idea, not a detail.",
+   "sources": [
+    {
+     "name": "IELTS.org: Learn the basics about preparing your students for IELTS",
+     "url": "https://ielts.org/news-and-insights/learn-the-basics-about-preparing-your-students-for-ielts"
+    },
+    {
+     "name": "Cambridge English: IELTS Academic FAQs (PDF)",
+     "url": "https://www.cambridgeenglish.org/Images/269898-ielts-academic-faqs.pdf"
+    },
+    {
+     "name": "IELTS.org: IELTS Academic Reading format",
+     "url": "https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-reading"
+    }
+   ],
+   "inClass": "Reading Module, slide 35"
+  },
+  {
+   "id": "R-02",
+   "skill": "reading",
+   "topic": "Scanning and paraphrase",
+   "title": "Hunt the meaning, not the word",
+   "move": "Underline the key idea in the question and think of two synonyms. Scan for names, numbers or those synonyms, then read the whole sentence around the match before you answer.",
+   "why": "Questions usually say the same thing in different words. Scanning for meaning finds the evidence line faster and stops you choosing an answer because one word looks the same.",
+   "trap": "Spotting a copied word and answering without reading the sentence it sits in.",
+   "seconds": 45,
+   "task": "Question: “Teenagers sleep later than adults.” Which sentence is the evidence?\n(a) “Adults who sleep late are often teenagers at heart.”\n(b) “Adolescents’ body clocks shift, so they tend to fall asleep after their parents.”",
+   "answer": "(b): adolescents = teenagers; fall asleep after their parents = sleep later than adults. (a) copies “sleep late” and “teenagers” but says something different.",
+   "sources": [
+    {
+     "name": "IELTS.org: Learn the basics about preparing your students for IELTS",
+     "url": "https://ielts.org/news-and-insights/learn-the-basics-about-preparing-your-students-for-ielts"
+    }
+   ],
+   "inClass": "Reading Module, slide 10"
+  },
+  {
+   "id": "R-03",
+   "skill": "reading",
+   "topic": "True / False / Not Given",
+   "title": "Contradicted, or just missing?",
+   "move": "Find the exact line first. Choose FALSE only if the text says the opposite. Choose NOT GIVEN if the text never lets you check the claim. Leave your own knowledge out of it.",
+   "why": "FALSE means the statement contradicts the text; NOT GIVEN means there is no information on it. Deciding from the evidence line makes the difference visible.",
+   "trap": "Choosing FALSE because a claim sounds unlikely, or because the text does not mention it.",
+   "seconds": 60,
+   "task": "Text: “The bridge opened in 1932 and was widened in 1960.”\n1) The bridge first opened after 1950.\n2) The bridge was widened because of heavy traffic.",
+   "answer": "1) FALSE: it opened in 1932, which contradicts “after 1950”. 2) NOT GIVEN: the text gives no reason for the widening.",
+   "sources": [
+    {
+     "name": "IELTS.org: Sample test questions, Academic",
+     "url": "https://ielts.org/take-a-test/preparation-resources/sample-test-questions/academic-test"
+    },
+    {
+     "name": "IDP IELTS: Reading guide, True/False/Not Given",
+     "url": "https://ielts.com.au/australia/about/news-and-articles/article-ielts-reading-guide-true-false-not-given"
+    }
+   ],
+   "inClass": "Reading Module, slide 37"
+  },
+  {
+   "id": "R-04",
+   "skill": "reading",
+   "topic": "Multiple choice",
+   "title": "Delete the wrong ones, then choose",
+   "move": "Find the zone for the question, then cross out options that are too strong, about a different detail, or not mentioned. The option that survives must match the whole question.",
+   "why": "Wrong options are often built from real words in the passage. Eliminating with a reason is more reliable than choosing the option that feels right.",
+   "trap": "Picking the option that repeats the most words from the passage.",
+   "seconds": 45,
+   "task": "Text: “Some researchers think coffee may protect memory in older adults.” Which is supported?\nA Coffee protects memory.\nB Coffee might help older people’s memory.\nC Older adults drink more coffee.",
+   "answer": "B. A is too strong (“protects” vs “may protect”, and only some researchers think so). C is not mentioned.",
+   "sources": [
+    {
+     "name": "IELTS.org: Sample test questions, Academic",
+     "url": "https://ielts.org/take-a-test/preparation-resources/sample-test-questions/academic-test"
+    },
+    {
+     "name": "Cambridge English: IELTS Academic FAQs (PDF)",
+     "url": "https://www.cambridgeenglish.org/Images/269898-ielts-academic-faqs.pdf"
+    }
+   ],
+   "inClass": "Reading Module, slide 40"
+  },
+  {
+   "id": "R-05",
+   "skill": "reading",
+   "topic": "Matching information (which paragraph)",
+   "title": "Name the type of information",
+   "move": "Decide what kind of information each statement needs (an example, a reason, a figure, a comparison), then use your paragraph map. Check the instructions: a letter may be used more than once.",
+   "why": "These statements describe a type of information, not a paragraph’s main idea. Naming the type turns a slow search into a quick check.",
+   "trap": "Assuming every paragraph is used exactly once, then forcing the last answer to fit.",
+   "seconds": 45,
+   "task": "What kind of information does each statement ask for?\n1) “a reference to an unexpected finding”\n2) “a figure showing how long something takes”",
+   "answer": "1) A surprising result: look for words like “interestingly” or “contrary to”. 2) A number with a time unit (minutes, weeks, years).",
+   "sources": [
+    {
+     "name": "IELTS.org: On test day",
+     "url": "https://ielts.org/take-a-test/preparation-resources/on-test-day"
+    },
+    {
+     "name": "IELTS.org: Sample test questions, Academic",
+     "url": "https://ielts.org/take-a-test/preparation-resources/sample-test-questions/academic-test"
+    },
+    {
+     "name": "Cambridge English: IELTS Academic FAQs (PDF)",
+     "url": "https://www.cambridgeenglish.org/Images/269898-ielts-academic-faqs.pdf"
+    }
+   ],
+   "inClass": "Reading Module, slide 43"
+  },
+  {
+   "id": "R-06",
+   "skill": "reading",
+   "topic": "Matching headings",
+   "title": "One paragraph, one big idea",
+   "move": "Read the first and last sentences and ask what the whole paragraph is doing. Write your own four-word heading, then find the closest option. Do the easiest paragraphs first.",
+   "why": "A heading sums up the main idea of the whole paragraph. Writing your own first stops you being pulled towards a heading that matches one sentence.",
+   "trap": "Choosing a heading because one of its words appears in the paragraph.",
+   "seconds": 60,
+   "task": "Paragraph: “Early robots were expensive and slow. Within twenty years, prices fell sharply and speeds doubled. Today a small firm can afford one.” Best heading?\ni The first robots\nii Robots becoming affordable\niii Why speed matters",
+   "answer": "ii. “The first robots” fits only the first sentence and speed is a detail; the paragraph as a whole describes falling cost over time.",
+   "sources": [
+    {
+     "name": "IELTS.org: Sample test questions, Academic",
+     "url": "https://ielts.org/take-a-test/preparation-resources/sample-test-questions/academic-test"
+    },
+    {
+     "name": "Cambridge English: IELTS Academic FAQs (PDF)",
+     "url": "https://www.cambridgeenglish.org/Images/269898-ielts-academic-faqs.pdf"
+    }
+   ],
+   "inClass": "Reading Module, slide 49"
+  },
+  {
+   "id": "R-07",
+   "skill": "reading",
+   "topic": "Matching features",
+   "title": "Pin every option, then match",
+   "move": "Before reading the statements, scan the text and circle every option (names, dates, periods). Then match each statement to the evidence near it, and check whether options can be reused.",
+   "why": "The options appear all through the text. Locating them first makes each statement a short local check instead of a fresh search.",
+   "trap": "Matching a statement to the first date you see instead of the period the idea belongs to.",
+   "seconds": 45,
+   "task": "Text: “In the 1950s, writers imagined robot cooks; by the 1990s, the focus had moved to smart thermostats.” Match:\n1) devices that control temperature\n2) machines that prepare food",
+   "answer": "1) the 1990s  2) the 1950s",
+   "sources": [
+    {
+     "name": "IELTS.org: Sample test questions, Academic",
+     "url": "https://ielts.org/take-a-test/preparation-resources/sample-test-questions/academic-test"
+    }
+   ],
+   "inClass": "Reading Module, slide 52"
+  },
+  {
+   "id": "R-08",
+   "skill": "reading",
+   "topic": "Yes / No / Not Given",
+   "title": "Facts, or the writer’s mind?",
+   "move": "Yes/No/Not Given asks about the writer’s views or claims. Look for opinion signals (“clearly”, “unfortunately”, “it is a mistake to”) and check whether the writer agrees, disagrees or never says.",
+   "why": "This task tests what the writer thinks, not general facts. Opinion words show where the writer takes a position.",
+   "trap": "Writing TRUE/FALSE instead of YES/NO, or answering with your own opinion.",
+   "seconds": 45,
+   "task": "Writer: “Some argue homework builds discipline, but in my view it mainly builds stress.”\n1) The writer believes homework mainly causes stress.\n2) The writer believes homework should be banned.",
+   "answer": "1) YES  2) NOT GIVEN: the writer never says homework should be banned.",
+   "sources": [
+    {
+     "name": "IELTS.org: Sample test questions, Academic",
+     "url": "https://ielts.org/take-a-test/preparation-resources/sample-test-questions/academic-test"
+    }
+   ]
+  },
+  {
+   "id": "R-09",
+   "skill": "reading",
+   "topic": "Sentence and summary completion",
+   "title": "Copy it exactly, inside the limit",
+   "move": "Read the word limit, predict the word type from the grammar around the gap, then copy the word from the text with its exact spelling and form.",
+   "why": "The marker sees only your answer sheet, so the word must be complete and correctly spelt. Grammar tells you whether you need a plural noun, a verb or an adjective.",
+   "trap": "Writing the right idea in your own words, or dropping a plural -s.",
+   "seconds": 30,
+   "task": "“Most visitors arrive by ______.” (ONE WORD ONLY)\nText: “The majority of tourists travel to the museum by bus.”\nWhat do you write?",
+   "answer": "bus",
+   "sources": [
+    {
+     "name": "IELTS.org: On test day",
+     "url": "https://ielts.org/take-a-test/preparation-resources/on-test-day"
+    },
+    {
+     "name": "Cambridge English: IELTS Academic FAQs (PDF)",
+     "url": "https://www.cambridgeenglish.org/Images/269898-ielts-academic-faqs.pdf"
+    }
+   ]
+  },
+  {
+   "id": "W-01",
+   "skill": "writing",
+   "topic": "Task 1: the overview",
+   "title": "Big picture first, numbers later",
+   "move": "After the introduction, write one or two sentences that state the main trends or biggest differences with no exact figures. Ask: if I could tell a friend only two things about this chart, what would they be?",
+   "why": "Academic Task 1 asks you to select and report the main features and make comparisons. An overview shows you can see the main features, not just list data.",
+   "trap": "An “overview” full of numbers, or no overview at all.",
+   "seconds": 60,
+   "task": "Data, 2000 to 2020: cycling rose from 5% to 18%; driving fell from 60% to 45%; bus use stayed near 20%.\nWrite a one-sentence overview with no figures.",
+   "answer": "Model: “Overall, cycling and driving moved in opposite directions, with cycling growing strongly while car use declined, and bus travel remained broadly stable.”",
+   "sources": [
+    {
+     "name": "Cambridge English: IELTS Academic FAQs (PDF)",
+     "url": "https://www.cambridgeenglish.org/Images/269898-ielts-academic-faqs.pdf"
+    },
+    {
+     "name": "British Council: IELTS Writing test format",
+     "url": "https://takeielts.britishcouncil.org/what-is-ielts/how-it-works/test-format/writing"
+    }
+   ],
+   "inClass": "Writing Module, slide 22; Vocab Unit 23, slide 33"
+  },
+  {
+   "id": "W-02",
+   "skill": "writing",
+   "topic": "Task 1: meaningful comparisons",
+   "title": "Compare, don’t catalogue",
+   "move": "Group data that behaves the same way (risers and fallers, highest and lowest) and link figures with comparison language: “twice as many”, “whereas”, “the widest gap”.",
+   "why": "Academic Task 1 asks for comparisons where relevant. Grouping shows the examiner you have chosen what matters.",
+   "trap": "Describing every line or bar one by one in the order of the chart.",
+   "seconds": 30,
+   "task": "Join these into one comparison sentence: “Museum A had 40,000 visitors. Museum B had 20,000 visitors.”",
+   "answer": "Model: “Museum A attracted twice as many visitors as Museum B (40,000 compared with 20,000).”",
+   "sources": [
+    {
+     "name": "British Council: IELTS Writing test format",
+     "url": "https://takeielts.britishcouncil.org/what-is-ielts/how-it-works/test-format/writing"
+    }
+   ],
+   "inClass": "Writing Module, slide 12"
+  },
+  {
+   "id": "W-03",
+   "skill": "writing",
+   "topic": "Task 1: facts, not reasons",
+   "title": "Report it, don’t explain it",
+   "move": "Describe what the data shows: rises, falls, rankings, stages. Leave out causes, predictions and opinions unless the task itself gives them.",
+   "why": "Official advice is to summarise the main trends without guessing at reasons. A reason the chart does not show is not part of the task.",
+   "trap": "“Cinema visits fell because people started using streaming apps.”",
+   "seconds": 30,
+   "task": "Which sentence belongs in a Task 1 report?\n(a) “Visits fell sharply after 2015, probably due to rising prices.”\n(b) “Visits fell sharply after 2015, reaching their lowest point in 2020.”",
+   "answer": "(b). Sentence (a) guesses a reason that the chart does not show.",
+   "sources": [
+    {
+     "name": "Cambridge English: IELTS Academic FAQs (PDF)",
+     "url": "https://www.cambridgeenglish.org/Images/269898-ielts-academic-faqs.pdf"
+    }
+   ],
+   "inClass": "Writing Module, slide 17"
+  },
+  {
+   "id": "W-04",
+   "skill": "writing",
+   "topic": "Task 1: process diagrams",
+   "title": "Count the stages, then link them",
+   "move": "Count the stages and find the start and end before you write. Use the passive for what is done (“is collected”, “are sorted”) and sequencers (“first”, “once”, “finally”). The overview gives the number of stages and the start and end.",
+   "why": "A process has no rising or falling data, so its main features are how many stages there are and how it begins and ends.",
+   "trap": "Skipping a stage, or adding steps that are not in the diagram.",
+   "seconds": 45,
+   "task": "Rewrite in the passive with a sequencer: “Workers collect the food waste. Then they mix it with garden waste.”",
+   "answer": "Model: “First, the food waste is collected, after which it is mixed with garden waste.”",
+   "sources": [
+    {
+     "name": "IELTS.org: Sample test questions, Academic",
+     "url": "https://ielts.org/take-a-test/preparation-resources/sample-test-questions/academic-test"
+    },
+    {
+     "name": "British Council: IELTS Writing test format",
+     "url": "https://takeielts.britishcouncil.org/what-is-ielts/how-it-works/test-format/writing"
+    }
+   ],
+   "inClass": "Writing Module, slide 42; Vocab Unit 23, slide 40"
+  },
+  {
+   "id": "W-05",
+   "skill": "writing",
+   "topic": "Task 1: maps",
+   "title": "What appeared, vanished or moved",
+   "move": "Compare the two maps in three lists: new, removed, changed. Write the overview about the overall change (for example, “became more residential”), then describe changes area by area.",
+   "why": "Maps show change over time. Organising by area keeps the report clear and makes the comparison easy to follow.",
+   "trap": "Describing the first map in full, then the second, so the reader must compare them alone.",
+   "seconds": 45,
+   "task": "Turn these notes into one sentence: farmland · replaced by · housing estate · north of the river.",
+   "answer": "Model: “The farmland north of the river was replaced by a housing estate.”",
+   "sources": [
+    {
+     "name": "British Council: IELTS Writing test format",
+     "url": "https://takeielts.britishcouncil.org/what-is-ielts/how-it-works/test-format/writing"
+    }
+   ],
+   "inClass": "Writing Module, slide 37"
+  },
+  {
+   "id": "W-06",
+   "skill": "writing",
+   "topic": "Task 2: answering every part",
+   "title": "Tick every question mark",
+   "move": "Underline every question in the prompt and number them. Give each one a clear answer, usually in its own body paragraph, and check that the conclusion covers all of them.",
+   "why": "Task Response assesses how accurately and relevantly you cover the task requirements. A two-part question has two requirements.",
+   "trap": "A strong paragraph on why something happens, and nothing on whether it is positive or negative.",
+   "seconds": 30,
+   "task": "Prompt: “More people are working from home. Why is this happening? Is it a positive or negative development?”\nHow many things must you answer, and what are they?",
+   "answer": "Two: the reasons (why) and your evaluation (positive or negative, with reasons).",
+   "sources": [
+    {
+     "name": "IELTS.org: IELTS Academic Writing format",
+     "url": "https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-writing"
+    }
+   ],
+   "inClass": "Writing Module, slide 74"
+  },
+  {
+   "id": "W-07",
+   "skill": "writing",
+   "topic": "Task 2: a clear position",
+   "title": "Say it early, keep it steady",
+   "move": "State your view in the introduction in one plain sentence, make every body paragraph support it, and restate it in the conclusion in new words.",
+   "why": "Task 2 asks you to respond to a point of view, argument or problem. A position that appears early and stays the same keeps the whole essay relevant.",
+   "trap": "Agreeing in the introduction, arguing both sides equally, then “partly agreeing” in the conclusion.",
+   "seconds": 30,
+   "task": "Prompt: “Public transport should be free.” Write one sentence that states a clear, specific position.",
+   "answer": "Model: “I largely agree, because free buses and trams would cut traffic and help low-income workers, even if taxes had to rise slightly to pay for them.”",
+   "sources": [
+    {
+     "name": "IELTS.org: Sample test questions, Academic",
+     "url": "https://ielts.org/take-a-test/preparation-resources/sample-test-questions/academic-test"
+    },
+    {
+     "name": "IELTS.org: IELTS Academic Writing format",
+     "url": "https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-writing"
+    }
+   ],
+   "inClass": "Writing Module, slide 56; Vocab Unit 24, slide 39"
+  },
+  {
+   "id": "W-08",
+   "skill": "writing",
+   "topic": "Task 2: developing ideas",
+   "title": "Explain the “so what?”",
+   "move": "For each idea, add one sentence of explanation and one specific example, then a result linked back to the question. One developed idea beats three listed ones.",
+   "why": "Official advice is to support the claims you make in Task 2. Explanation and examples show how your idea answers the question.",
+   "trap": "Listing three reasons, one sentence each, with no development.",
+   "seconds": 45,
+   "task": "Develop this idea with one explanation and one example: “Learning to cook is useful for teenagers.”",
+   "answer": "Model: “It teaches them to plan and budget, because they have to buy ingredients within a limit. A student who cooks at university, for example, is far less likely to rely on expensive takeaways.”",
+   "sources": [
+    {
+     "name": "Cambridge English: IELTS Academic FAQs (PDF)",
+     "url": "https://www.cambridgeenglish.org/Images/269898-ielts-academic-faqs.pdf"
+    }
+   ],
+   "inClass": "Writing Module, slide 52"
+  },
+  {
+   "id": "W-09",
+   "skill": "writing",
+   "topic": "Both tasks: editing checklist",
+   "title": "Save three minutes to check",
+   "move": "In the last three minutes, check: every part answered · word count (150 / 250 minimum) · one clear position · tenses and plurals · spelling and informal words.",
+   "why": "You must write at least 150 words for Task 1 and 250 for Task 2, and short answers lose marks. Official advice is to proofread; a fixed checklist makes it fast.",
+   "trap": "Writing until the last second and never rereading.",
+   "seconds": 45,
+   "task": "Find three problems: “In my opinion, kids nowadays dont do enough excercise and there health are getting worse.”",
+   "answer": "kids → children (informal); dont → don’t (better still, do not in an essay); excercise → exercise; there → their; health are → health is. Accept any three.",
+   "sources": [
+    {
+     "name": "IELTS.org: IELTS Academic Writing format",
+     "url": "https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-writing"
+    },
+    {
+     "name": "Cambridge English: IELTS Academic FAQs (PDF)",
+     "url": "https://www.cambridgeenglish.org/Images/269898-ielts-academic-faqs.pdf"
+    },
+    {
+     "name": "British Council: IELTS Writing test format",
+     "url": "https://takeielts.britishcouncil.org/what-is-ielts/how-it-works/test-format/writing"
+    }
+   ],
+   "inClass": "Writing Module, slide 77"
+  },
+  {
+   "id": "W-10",
+   "skill": "writing",
+   "topic": "Task 2: discussion essays",
+   "title": "Both sides fairly, then yours",
+   "move": "Give each view its own paragraph with a reason and an example, written fairly. Then make your own opinion clear, in the introduction and conclusion or in a short paragraph of its own.",
+   "why": "“Discuss both views and give your own opinion” has three requirements. Missing your opinion leaves part of the task unanswered.",
+   "trap": "Presenting only the view you agree with, or giving no opinion at all.",
+   "seconds": 30,
+   "task": "Prompt: “Some people think children should start school at four; others think seven. Discuss both views and give your own opinion.”\nList the three things your essay must do.",
+   "answer": "1) Discuss the “start at four” view. 2) Discuss the “start at seven” view. 3) Give and justify your own opinion.",
+   "sources": [
+    {
+     "name": "IELTS.org: IELTS Academic Writing format",
+     "url": "https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-writing"
+    }
+   ],
+   "inClass": "Writing Module, slide 61"
+  },
+  {
+   "id": "W-11",
+   "skill": "writing",
+   "topic": "Both tasks: timing and weighting",
+   "title": "Protect your 40 minutes",
+   "move": "Plan about 20 minutes for Task 1 and 40 minutes for Task 2. Task 2 counts twice as much, so never let Task 1 eat into its time. Practise under timed conditions.",
+   "why": "Official guidance: at least 150 words in about 20 minutes for Task 1, at least 250 words in about 40 minutes for Task 2, and Task 2 contributes twice as much to the Writing score.",
+   "trap": "Polishing Task 1 for 30 minutes and rushing a short Task 2.",
+   "seconds": 30,
+   "task": "You have 25 minutes left and have not started Task 2. How would you split planning, writing and checking?",
+   "answer": "Suggested: 3–4 minutes planning, about 18 minutes writing, 3 minutes checking. Aim for at least 250 words and a full answer to every part.",
+   "sources": [
+    {
+     "name": "British Council: Preparing for IELTS, 10 effective strategies",
+     "url": "https://takeielts.britishcouncil.org/blog/preparing-for-ielts-10-effective-strategies"
+    },
+    {
+     "name": "IELTS.org: IELTS Academic Writing format",
+     "url": "https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-writing"
+    },
+    {
+     "name": "British Council: IELTS Writing test format",
+     "url": "https://takeielts.britishcouncil.org/what-is-ielts/how-it-works/test-format/writing"
+    }
+   ]
+  },
+  {
+   "id": "S-01",
+   "skill": "speaking",
+   "topic": "Part 1: short personal answers",
+   "title": "Answer, then add one real thing",
+   "move": "Answer directly in the first few words, then add one reason, example or contrast from your own life. Two or three sentences is usually enough in Part 1.",
+   "why": "Part 1 asks about you and familiar topics. Official advice is to answer with detail, so one real detail shows fluency and range without turning into a speech.",
+   "trap": "A one-word answer, or a learned paragraph that does not quite fit the question.",
+   "seconds": 30,
+   "task": "“Do you prefer studying in the morning or the evening?” Answer in about 20 seconds: direct answer plus one real reason.",
+   "answer": "Model: “Definitely the morning. My head’s clearest before nine, and by the evening I’m checking my phone every five minutes.”",
+   "sources": [
+    {
+     "name": "IELTS.org: Sample test questions, Academic",
+     "url": "https://ielts.org/take-a-test/preparation-resources/sample-test-questions/academic-test"
+    },
+    {
+     "name": "Cambridge English: IELTS Academic FAQs (PDF)",
+     "url": "https://www.cambridgeenglish.org/Images/269898-ielts-academic-faqs.pdf"
+    }
+   ],
+   "inClass": "Speaking Module, slide 15"
+  },
+  {
+   "id": "S-02",
+   "skill": "speaking",
+   "topic": "Part 2: one-minute planning",
+   "title": "One minute, one story",
+   "move": "Use the minute to choose ONE thing you can talk about easily, then write key words for each bullet point, not sentences. If a word on the card is unclear, point to it and ask what it means at the start of the minute.",
+   "why": "You get one minute to prepare and can make notes during it. Deciding fast leaves time to plan, and key words keep your eyes on the examiner.",
+   "trap": "Spending 40 seconds choosing the “best” topic, then writing sentences you cannot finish.",
+   "seconds": 60,
+   "task": "Cue card: “Describe a place you go to relax.” In 60 seconds, write up to eight key words covering where, when, what you do there and why it relaxes you.",
+   "answer": "Model notes: riverside path · evenings after class · walk + podcast · ducks · no screens · clears my head · 30 minutes",
+   "sources": [
+    {
+     "name": "British Council: Speaking Part 2 practice",
+     "url": "https://takeielts.britishcouncil.org/take-ielts/prepare/free-ielts-english-practice-tests/speaking-2/part-2"
+    },
+    {
+     "name": "Cambridge English: IELTS Academic FAQs (PDF)",
+     "url": "https://www.cambridgeenglish.org/Images/269898-ielts-academic-faqs.pdf"
+    },
+    {
+     "name": "IELTS.org: How to use the preparation time in Speaking Part 2",
+     "url": "https://ielts.org/news-and-insights/how-to-use-the-preparation-time-in-ielts-speaking-part-2"
+    }
+   ],
+   "inClass": "Speaking Module, slide 20"
+  },
+  {
+   "id": "S-03",
+   "skill": "speaking",
+   "topic": "Part 2: telling a coherent story",
+   "title": "Tell it in time order, end with why",
+   "move": "Open with one sentence that names your topic, move through the bullet points in time order with linkers (“at first”, “after that”), and finish with why it matters to you. Keep talking until the examiner stops you.",
+   "why": "You speak for one to two minutes. A simple timeline keeps the talk easy to follow, and the “why” gives you natural, extended language.",
+   "trap": "Answering each bullet point in one sentence and stopping after 40 seconds.",
+   "seconds": 45,
+   "task": "Cue card: “Describe an app you use every day.” Say only your opening sentence and your final sentence (about 20 seconds).",
+   "answer": "Model: “I’d like to talk about the calendar app on my phone, because it quietly runs my whole week.” … “Honestly, without it I’d be lost, so it’s the one app I’d keep.”",
+   "sources": [
+    {
+     "name": "IELTS.org: Learn the basics about preparing your students for IELTS",
+     "url": "https://ielts.org/news-and-insights/learn-the-basics-about-preparing-your-students-for-ielts"
+    },
+    {
+     "name": "British Council: Speaking Part 2 practice",
+     "url": "https://takeielts.britishcouncil.org/take-ielts/prepare/free-ielts-english-practice-tests/speaking-2/part-2"
+    },
+    {
+     "name": "Cambridge English: IELTS Academic FAQs (PDF)",
+     "url": "https://www.cambridgeenglish.org/Images/269898-ielts-academic-faqs.pdf"
+    }
+   ],
+   "inClass": "Speaking Module, slide 23"
+  },
+  {
+   "id": "S-04",
+   "skill": "speaking",
+   "topic": "Part 3: claim, reason, example",
+   "title": "Claim, because, for instance",
+   "move": "Make a clear claim, explain it with “because” or “that’s mainly due to”, then support it with a general or real example. Add a limit if it is only true sometimes.",
+   "why": "Part 3 is a longer discussion of ideas linked to Part 2. Official advice is to explain your opinions with examples, which turns an opinion into a discussion.",
+   "trap": "Saying “I agree” and stopping, or telling a personal story that never returns to the question.",
+   "seconds": 45,
+   "task": "“Should older people be taught to use smartphones?” Answer in 40 seconds: claim, reason, example.",
+   "answer": "Model: “Yes, I think so, mainly because so many services are online now, like banking and doctors’ appointments. My grandmother, for instance, used to queue for an hour to pay bills; now it takes her two minutes.”",
+   "sources": [
+    {
+     "name": "IELTS.org: Sample test questions, Academic",
+     "url": "https://ielts.org/take-a-test/preparation-resources/sample-test-questions/academic-test"
+    },
+    {
+     "name": "Cambridge English: IELTS Academic FAQs (PDF)",
+     "url": "https://www.cambridgeenglish.org/Images/269898-ielts-academic-faqs.pdf"
+    }
+   ],
+   "inClass": "Speaking Module, slide 27"
+  },
+  {
+   "id": "S-05",
+   "skill": "speaking",
+   "topic": "Part 3: nuance and balance",
+   "title": "Make it nuanced, not neutral",
+   "move": "Show degree and conditions: “in most cases”, “it depends on…”, “for younger people, though…”. Compare two groups, places or times to widen your answer.",
+   "why": "Part 3 questions are about ideas, and they rarely have one simple answer. Comparing and qualifying shows you can discuss, not just list.",
+   "trap": "Hedging everything (“maybe yes, maybe no”) so the examiner never hears what you think.",
+   "seconds": 30,
+   "task": "“Is it the government’s job to make people healthier?” Give a clear position plus one condition (“…but only if…”) in 30 seconds.",
+   "answer": "Model: “Partly, yes. Governments can make healthy choices cheaper, for example by taxing sugary drinks. But it only works if people understand why; otherwise they just buy the same thing somewhere else.”",
+   "sources": [
+    {
+     "name": "IELTS.org: Sample test questions, Academic",
+     "url": "https://ielts.org/take-a-test/preparation-resources/sample-test-questions/academic-test"
+    },
+    {
+     "name": "Cambridge English: IELTS Academic FAQs (PDF)",
+     "url": "https://www.cambridgeenglish.org/Images/269898-ielts-academic-faqs.pdf"
+    }
+   ],
+   "inClass": "Speaking Module, slide 53"
+  },
+  {
+   "id": "S-06",
+   "skill": "speaking",
+   "topic": "All parts: no memorised scripts",
+   "title": "Real answers beat rehearsed ones",
+   "move": "Prepare topics and vocabulary, not scripts. Practise by recording answers to new questions, then listen back for one thing to improve.",
+   "why": "Official advice is not to learn answers by heart, and examiners are trained to spot memorised answers that do not fit the question. Recording and reviewing practice is a recommended way to find weak points.",
+   "trap": "Believing a “Band 9 template” or a guaranteed phrase list will lift your score.",
+   "seconds": 30,
+   "task": "A partner asks a surprise question: “What’s something you changed your mind about recently?” Answer for 20 seconds with no preparation, then name one word you wish you had used.",
+   "answer": "No fixed answer. Listen for a direct start, one reason and natural linking. Praise fluency over “big words”.",
+   "sources": [
+    {
+     "name": "IELTS.org: Learn the basics about preparing your students for IELTS",
+     "url": "https://ielts.org/news-and-insights/learn-the-basics-about-preparing-your-students-for-ielts"
+    },
+    {
+     "name": "Cambridge English: IELTS Academic FAQs (PDF)",
+     "url": "https://www.cambridgeenglish.org/Images/269898-ielts-academic-faqs.pdf"
+    },
+    {
+     "name": "IDP IELTS: M is to memorise or not",
+     "url": "https://ielts.com.au/australia/prepare/article-m-is-to-memorise-or-not"
+    }
+   ],
+   "inClass": "Speaking Module, slide 10"
+  },
+  {
+   "id": "S-07",
+   "skill": "speaking",
+   "topic": "All parts: repairing mistakes",
+   "title": "Repair it and keep going",
+   "move": "If you make a slip, correct it quickly (“…he went, sorry, she went…”) and carry on. In Part 2, ask about an unclear word on the card at the start, not at the end of the minute.",
+   "why": "Self-correction is fine in the Speaking test, and IELTS advises asking about unclear words on the card early in the preparation time.",
+   "trap": "Stopping to apologise at length, or waiting until the minute is over to ask about a word.",
+   "seconds": 30,
+   "task": "Say this sentence, then fix the mistake naturally: “Last summer I go to the mountains with my cousins.”",
+   "answer": "“Last summer I go… I went to the mountains with my cousins.”",
+   "sources": [
+    {
+     "name": "Cambridge English: IELTS Academic FAQs (PDF)",
+     "url": "https://www.cambridgeenglish.org/Images/269898-ielts-academic-faqs.pdf"
+    },
+    {
+     "name": "IELTS.org: How to use the preparation time in Speaking Part 2",
+     "url": "https://ielts.org/news-and-insights/how-to-use-the-preparation-time-in-ielts-speaking-part-2"
+    }
+   ]
+  }
+ ]
+}

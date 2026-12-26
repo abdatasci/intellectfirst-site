@@ -263,9 +263,11 @@ export async function settle(sid, month, opt = {}) {
       out.issued.push(rec);
     } else if (paid < cov) {   // undone or lowered: cancel the latest receipts until what is covered fits again
       let c = cov; const mine = L.filter(x => x.sid === sid && x.month === month && !x.void).reverse();
+      const q = await quietMark(sid, month);   // receipts named in a director's quiet correction are cancelled without a message
       for (const x of mine) {
         if (c <= paid) break;
         x.void = new Date().toISOString(); c -= x.amount; out.voided.push(x);
+        if (q && q.nos.includes(x.no)) { Object.assign(x, { voidQuiet: true, voidReason: q.reason, voidBy: q.by }); continue; }
         for (const ch of await chatsFor(sid)) await tgSend(ch.chatId, (TXT[ch.lang] || TXT.ru).void(x.no)).catch(() => {});
       }
       await saveList(L);
@@ -273,6 +275,54 @@ export async function settle(sid, month, opt = {}) {
   } catch (e) { console.error('receipt settle', sid, month, e.message); out.error = e.message; }
   finally { await unlock(key); }
   return out;
+}
+
+/* ---------- quiet correction of a duplicate entry (director, 26 Dec 2026) ----------
+   A payment entered twice (once through Claude, once in the bot) is taken back without telling the family: these are IF's own
+   receipts, not fiscal (KKM) cheques. Only the receipt numbers the director names are affected; every other cancellation
+   still sends its message. The row change and the cancellation happen under the same lock settle() uses, so the 15-minute
+   sweep can neither issue a new receipt nor send a cancellation in between. The receipts stay in the list (void, with the
+   reason), the PDFs and the QR check page stay, and the row keeps an audit entry with what it was before. Running it again
+   changes nothing. */
+const qKey = (sid, month) => `rcpt/quiet/${sid}~${month}`;
+const quietMark = async (sid, month) => { const m = await S().get(qKey(sid, month), { type: 'json' }).catch(() => null); return m && Array.isArray(m.nos) ? m : null; };
+const PATCH_KEYS = ['paid', 'due', 'disc', 's', 'm', 'd', 'dd', 'note'];
+/** Receipts of one student and month, for checking (read only). */
+export async function receiptsFor(sid, month) {
+  return (await listAll()).filter(x => x.sid === sid && x.month === month)
+    .map(x => ({ no: x.no, amount: x.amount, date: x.date, payDate: x.payDate, method: x.method, by: x.by || '', void: x.void || null, voidQuiet: !!x.voidQuiet, voidReason: x.voidReason || '', replacedBy: x.replacedBy || null }));
+}
+/** {sid, month, nos: ['IF-YYYY-NNNN'], expect: {paid, d?, m?}, patch: {paid, due, s, m, d, note, …}, reason, by} */
+export async function quietCorrect({ sid, month, nos, expect, patch, reason, by = 'Director' } = {}) {
+  if (!/^[\w-]+$/.test(String(sid || '')) || !/^\d{4}-\d{2}$/.test(String(month || ''))) return { error: 'bad sid or month' };
+  if (!Array.isArray(nos) || !nos.length || nos.some(n => !/^IF-\d{4}-\d{4}$/.test(n))) return { error: 'receipt numbers needed' };
+  if (!patch || typeof patch !== 'object' || Object.keys(patch).some(k => !PATCH_KEYS.includes(k)) || !(+patch.paid >= 0)) return { error: 'bad patch' };
+  if (!expect || !(+expect.paid >= 0) || !String(reason || '').trim()) return { error: 'expect and reason needed' };
+  const key = sid + '~' + month; if (!(await lock(key))) return { error: 'busy' };
+  try {
+    const P = await coll('payments'), B = await base(P), L = await listAll(), row = ((P[month] || {}).rows || {})[sid];
+    if (!row) return { error: 'no payment row' };
+    const named = L.filter(x => nos.includes(x.no));
+    if (named.length !== nos.length || named.some(x => x.sid !== sid || x.month !== month)) return { error: 'receipt numbers do not belong to this student and month' };
+    const newPaid = +patch.paid;
+    if (+row.paid === newPaid && named.every(x => x.void)) return { ok: true, already: true, row, receipts: await receiptsFor(sid, month) };
+    if (+row.paid !== +expect.paid || ('d' in expect && (row.d || '') !== (expect.d || '')) || ('m' in expect && (row.m || '') !== (expect.m || ''))) return { error: 'row changed since it was checked', row };
+    if (named.some(x => x.void)) return { error: 'a named receipt is already cancelled', receipts: await receiptsFor(sid, month) };
+    const after = covered(B, L.filter(x => !nos.includes(x.no)), sid, month);
+    if (after !== newPaid) return { error: `after cancelling, receipts would cover ${after}, not ${newPaid}`, receipts: await receiptsFor(sid, month) };
+    const at = new Date().toISOString(), why = String(reason).trim().slice(0, 300);
+    // 1) the marker: even if a later step failed, settle() would cancel these receipts without a message
+    await S().setJSON(qKey(sid, month), { nos, reason: why, by, at });
+    // 2) the row, with what it was
+    const was = Object.fromEntries(PATCH_KEYS.filter(k => k in row).map(k => [k, row[k]]));
+    const next = { ...row, ...patch, audit: [...(Array.isArray(row.audit) ? row.audit : []), { at, by, reason: why, was, voided: nos, quiet: true }] };
+    P[month].rows[sid] = next; await A().setJSON('c/payments', P);
+    const st = (await A().get('stamp', { type: 'json' })) || {}; st.payments = Date.now(); await A().setJSON('stamp', st);
+    // 3) the receipts: cancelled, kept, no message
+    for (const x of named) Object.assign(x, { void: at, voidQuiet: true, voidReason: why, voidBy: by });
+    await saveList(L);
+    return { ok: true, row: next, voided: nos, receipts: await receiptsFor(sid, month) };
+  } catch (e) { return { error: e.message }; } finally { await unlock(key); }
 }
 
 /** The director's correction: cancel the month's receipts for this student and issue ONE receipt for everything paid that month

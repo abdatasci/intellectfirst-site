@@ -21,7 +21,7 @@
     '.ifres h3{font:700 14px/1.3 Inter,system-ui,sans-serif;margin:16px 0 2px;color:#0b1930}.ifres-l{display:flex;align-items:center;gap:10px;min-height:44px;color:#0b1930;text-decoration:none;font-weight:600;border-bottom:1px solid #e8ecf1}.ifres-l:last-child{border:0}.ifres-l:hover{text-decoration:underline}.ifres-l[aria-current]{color:#53647a;text-decoration:none}.ifres-l small{margin-left:auto;font-weight:500;color:#53647a;font-size:13px}.ifres-m{margin:8px 0 0;font-size:14px;color:#8a2a1a}.ifres :focus-visible,.ifres-bar :focus-visible,.ifres-rb:focus-visible{outline:3px solid #c08d1c;outline-offset:2px}' +
     '.ifres-bar{display:flex;justify-content:flex-end;padding:8px 16px 0;max-width:1200px;margin:0 auto}.ifres-o{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border:1px solid #c5ceda;border-radius:10px;background:#fff;color:#0b1930;font:700 15px/1.2 Inter,system-ui,sans-serif;cursor:pointer}.ifres-o:hover{border-color:#0b1930}' +
     '.ifres-rb{display:inline-flex;align-items:center;gap:8px;order:5;flex:none;min-width:44px;height:44px;justify-content:center;padding:0 12px;border:1px solid rgba(255,255,255,.35);border-radius:10px;background:transparent;color:#fff;font:600 14px/1 Inter,system-ui,sans-serif;cursor:pointer}.ifres-rb:hover{background:rgba(255,255,255,.12)}@media(max-width:899px){.ifres-rb{padding:0;border:0}.ifres-rb span{display:none}}' +
-    '.ifres.side{top:var(--ifres-top,84px);right:16px;width:288px;max-height:calc(100vh - var(--ifres-top,84px) - 16px);border-radius:16px}body.ifres-on{padding-right:304px}body.ifres-on header{margin-right:-304px}' +
+    '.ifres.dock{top:var(--ifres-top,84px);right:16px;width:288px;max-height:calc(100vh - var(--ifres-top,84px) - 16px);border-radius:16px}body.ifres-on{padding-right:304px}body.ifres-on header{margin-right:-304px}' +
     '.ifres.sheet{left:0;right:0;bottom:0;max-height:82vh;border-radius:18px 18px 0 0;padding-bottom:env(safe-area-inset-bottom);box-shadow:0 0 0 100vmax rgba(11,25,48,.45)}@media(min-width:700px){.ifres.sheet{left:auto;top:0;width:360px;max-height:none;border-radius:0}}' +
     '@media print{.ifres,.ifres-bar{display:none}body.ifres-on{padding-right:0}body.ifres-on header{margin-right:0}}';
   var wide = window.matchMedia('(min-width:1180px)'), now = null, data = null, box = null, bar = null, rb = null, open = false, roomEl = null, seq = 0;
@@ -61,7 +61,7 @@
     if (!box) return;
     var s = side(), on = s ? ls('ifres:off') !== '1' : open, h = document.querySelector('header'), hb = h && h.offsetParent !== null ? h.getBoundingClientRect() : null;
     box.style.setProperty('--ifres-top', Math.max(16, Math.min(140, hb && hb.top <= 4 ? hb.height + 16 : 16)) + 'px');
-    box.classList.toggle('side', s); box.classList.toggle('sheet', !s); box.hidden = !on;
+    box.classList.toggle('dock', s); box.classList.toggle('sheet', !s); box.hidden = !on;
     if (!s && on) { box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); } else { box.removeAttribute('role'); box.removeAttribute('aria-modal'); }
     if (bar) bar.hidden = s && on; if (rb) rb.setAttribute('aria-expanded', String(on));
     document.body.classList.toggle('ifres-on', s && on); window.dispatchEvent(new Event('ifres'));

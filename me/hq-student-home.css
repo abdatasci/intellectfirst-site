@@ -143,3 +143,103 @@
  body:has(.hq-student-home .hq-hub-nav) .ifnav{bottom:calc(74px + env(safe-area-inset-bottom,0px))!important}
  #view:has(.hq-student-home){padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))!important}
 }
+
+/* Premium learner workspace, isolated to students/guests. Existing account,
+   classroom, tuition and course picker remain the same functional controls. */
+.hq-student-home{
+ --learner-accent:#254e73;--learner-tint:#e9f1f8;--learner-hero:#edf3f7;
+ --hq-border:#dee5e9;--hq-paper:#ffffff;--hq-muted:#43566a;
+ font-family:Inter,var(--sans,system-ui),sans-serif;max-width:1200px;margin-inline:auto
+}
+.hq-student-home[data-learner="child"]{--learner-accent:#216c58;--learner-tint:#e0f3e8;--learner-hero:#eaf6ef}
+.hq-student-home[data-learner="teen"]{--learner-accent:#514ca0;--learner-tint:#ecebfc;--learner-hero:#f0effa}
+.hq-student-home[data-learner="parent"]{--learner-accent:#835819;--learner-tint:#faf1e1;--learner-hero:#fcf5e8}
+.hq-learner-intro{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 28px;margin-bottom:14px;border:1px solid var(--hq-border);border-radius:20px;background:linear-gradient(110deg,var(--learner-hero),#fff);overflow:hidden}
+.hq-learner-intro>div{min-width:0}
+.hq-learner-kicker{display:block;font:750 10.5px/1.25 Inter,system-ui,sans-serif;letter-spacing:.12em;color:var(--learner-accent)}
+.hq-learner-intro h2{font:750 clamp(24px,3vw,38px)/1.1 Inter,var(--sans,system-ui),sans-serif;letter-spacing:-.05em;color:#122d47;margin:7px 0}
+.hq-learner-intro p{font-size:14px;color:#43566a;line-height:1.5;margin:0;max-width:56ch}
+.hq-learner-art{width:90px;height:90px;object-fit:contain;border-radius:18px;box-shadow:0 9px 18px #152a441d;flex:none}
+.hq-student-home .prof{background:#fff;border-radius:18px;padding:19px 23px;border-color:var(--hq-border);box-shadow:0 3px 12px #122e4510}
+.hq-student-home .prof h1{font:760 clamp(25px,3vw,34px)/1.15 Inter,var(--sans,system-ui);letter-spacing:-.04em}
+.hq-student-home .prof .avatar{background:var(--learner-tint);color:var(--learner-accent);border-color:var(--hq-border)}
+.hq-student-home .prof .chip2,.hq-student-home .prof .btn{background:#f7f9fb;color:#243e55;border-color:#d9e1e8}
+.hq-student-home .joinband{background:#142e4a;color:white;border:0;padding:19px 24px;border-radius:18px;box-shadow:0 8px 20px #17314b18}
+.hq-student-home .joinband .eyebrow,.hq-student-home .joinband h2,.hq-student-home .joinband p{color:#fff}
+.hq-student-home .joinband .eyebrow{color:#ffe2a3}
+.hq-student-home .joinband .jb-btn{background:#f8d98d;color:#1c2b3a;border-radius:12px;min-height:48px}
+.hq-student-home .joinband .jb-btn small{color:#354457}
+.hq-student-home .hq-hub-nav{gap:6px;background:#f0f3f6;border-color:#dce4ea;padding:6px;border-radius:14px}
+.hq-student-home .hq-hub-nav button{display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;background:transparent;min-height:48px}
+.hq-student-home .hq-hub-nav button::before{content:"";display:block;flex:none;width:14px;height:14px;border:2px solid currentColor;border-radius:4px}
+.hq-student-home .hq-hub-nav button[data-section="progress"]::before{border-radius:50%;border-right-color:transparent;transform:rotate(-45deg)}
+.hq-student-home .hq-hub-nav button[data-section="practice"]::before{width:10px;height:10px;transform:rotate(45deg);border-radius:2px}
+.hq-student-home .hq-hub-nav button[data-section="settings"]::before{border-radius:50%}
+.hq-student-home .hq-hub-nav button[aria-current]{background:#fff;border-color:#d6e0e8;box-shadow:0 2px 7px #16334d12;color:var(--learner-accent)}
+.hq-student-home .hq-group-heading{font:750 24px/1.2 Inter,var(--sans,system-ui);letter-spacing:-.035em}
+.hq-student-home .hq-grid>.box{border-radius:18px;box-shadow:0 4px 14px #10233e08;padding:22px;min-width:0}
+.hq-student-home .hq-grid>[data-hq="courses"]{background:linear-gradient(145deg,#fff,var(--learner-hero));border-color:var(--hq-border)}
+.hq-student-home .mycrs{border-radius:14px;padding:10px;background:#fff;border-color:#dce4ea}
+.hq-student-home .hq-grid>[data-hq="report"]{border-top:3px solid var(--learner-accent)}
+.hq-student-home .hq-grid .btn{min-height:44px}
+.hq-student-home .hq-grid>.box h3{font-size:18px;font-weight:740}
+.hq-student-home [data-hq="homework"] .hwrow{background:var(--learner-hero)}
+.hq-student-home .hq-grid :is(a,button,summary):focus-visible{outline:3px solid var(--learner-accent);outline-offset:3px}
+@media(max-width:650px){
+ .hq-learner-intro{padding:16px;gap:11px;border-radius:16px;margin-bottom:10px}
+ .hq-learner-intro h2{font-size:25px;line-height:1.12}
+ .hq-learner-intro p{font-size:12.5px}
+ .hq-learner-art{width:62px;height:62px;border-radius:14px}
+ .hq-student-home .prof{padding:14px;gap:10px}
+ .hq-student-home .prof h1{font-size:24px}
+ .hq-student-home .joinband{padding:15px;border-radius:16px;gap:10px}
+ .hq-student-home .hq-grid>.box{padding:16px;border-radius:15px}
+ .hq-student-home .hq-hub-nav{border-radius:0;padding:7px 6px calc(7px + env(safe-area-inset-bottom,0px));gap:4px;background:#fff}
+ .hq-student-home .hq-hub-nav button{flex-direction:column;min-height:50px;padding:5px 2px;gap:5px;font-size:11px}
+ .hq-student-home .hq-hub-nav button[aria-current]{background:var(--learner-tint);box-shadow:none}
+ #view .hq-student-home .hq-course-card .mycrs{background:white;border-color:#dce4ea}
+ .hq-course-card .mycrs>span{background:var(--learner-accent);color:#fff}
+ .hq-student-home .hq-group-heading{font-size:22px}
+}
+.hq-student-home #hq-settings .prof{margin:0 0 15px}
+.hq-student-home .joinband .jb-go{min-width:0;max-width:100%}
+.hq-student-home .joinband h2{font-family:Inter,system-ui,sans-serif;font-weight:750;letter-spacing:-.025em}
+.hq-student-home .joinband .jb-ic{font-size:28px}
+@media(max-width:650px){
+ .hq-student-home .joinband .jb-go{width:100%;flex:1 1 100%}
+ .hq-student-home .joinband .jb-btn{width:100%;font-size:16px;padding:12px}
+ .hq-student-home .joinband h2{font-size:20px}
+}
+
+/* Navigation is a genuine four-view workspace, not one long scrolling dashboard. */
+.hq-student-home [hidden]{display:none!important}
+.hq-student-home .hq-hub-nav button::before{display:none}
+.hq-student-home .hq-hub-nav button svg{flex:none;width:20px;height:20px}
+.hq-student-home .hq-hub-nav button span{font-weight:720}
+.hq-student-home .hq-hub-nav button[aria-current]{background:var(--learner-tint);color:var(--learner-accent)}
+.hq-student-home .joinband .jb-ic{display:grid;place-items:center;min-width:46px;height:46px;border-radius:13px;background:#ffffff17;color:#ffe4a9}
+.hq-first-steps{border:1px solid var(--hq-border);border-radius:13px;background:#fff;margin:0 0 15px;color:#203c56;overflow:hidden}
+.hq-first-steps summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 15px;min-height:44px;font-size:14px;cursor:pointer;font-weight:680}
+.hq-first-steps summary::-webkit-details-marker{display:none}
+.hq-first-steps[open] summary>span:last-child{transform:rotate(45deg)}
+.hq-guide-inner{padding:0 15px 15px}
+.hq-guide-lang{display:flex;gap:7px;flex-wrap:wrap}
+.hq-guide-lang button{min-height:44px;border:1px solid var(--hq-border);background:#f6f8fa;border-radius:9px;padding:7px 12px;color:#203c56;font:inherit;font-size:13px;cursor:pointer}
+.hq-guide-lang button[aria-pressed="true"]{background:var(--learner-tint);color:var(--learner-accent);border-color:var(--learner-accent)}
+.hq-guide-list{margin:14px 0 0;padding-left:24px;display:grid;gap:9px}
+.hq-guide-list b{font-size:14px}.hq-guide-list p{font-size:13px;line-height:1.5;color:#43566a;margin:3px 0}
+.hq-guide-lang button:focus-visible,.hq-first-steps summary:focus-visible{outline:3px solid var(--learner-accent);outline-offset:-3px}
+.hq-student-home .hq-group .editp{margin:15px 0}
+@media(max-width:650px){
+ .hq-student-home .hq-hub-nav button svg{width:19px;height:19px}
+ .hq-student-home .hq-hub-nav button{font-size:12px}
+ .hq-student-home .hq-hub-nav button[aria-current]{border-color:var(--learner-accent)}
+ .hq-first-steps{margin-bottom:13px}
+ .hq-first-steps summary{font-size:13px}
+ .hq-student-home .joinband .jb-ic{width:38px;min-width:38px;height:38px}
+}
+/* Home is already the dashboard destination; avoid two competing Home controls. */
+@media(max-width:650px){
+ body:has(.hq-student-home) .ifnav{display:none!important}
+ #view:has(.hq-student-home){padding-bottom:calc(80px + env(safe-area-inset-bottom,0px))!important}
+}

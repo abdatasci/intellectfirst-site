@@ -98,7 +98,7 @@
     h += '<div class="center"><h2>IF City Tycoon</h2><div class="who"><span class="dot" style="display:inline-block;vertical-align:middle;background:' + p.color + '"></span> <b>' + esc(p.name) + '</b>' + (p.ai ? ' 🤖' : '') + '</div>' +
       '<div class="dice"><span class="die" id="d1">' + B.FACE[G.dice[0]] + '</span><span class="die" id="d2">' + B.FACE[G.dice[1]] + '</span></div>' +
       '<div class="msg">' + (msg || '') + '</div><div class="acts" id="acts">' + (acts || '') + '</div>' +
-      (G.end ? '<p class="mini">⏱ ' + Math.max(0, Math.ceil((G.end - Date.now()) / 60000)) + ' min left</p>' : '') + town() + '</div></div>' + town() + '</div>';
+      (G.end ? '<p class="mini">⏱ ' + Math.max(0, Math.ceil((G.end - Date.now()) / 60000)) + ' min left</p>' : '') + town() + '</div></div></div>';
     h += '<div class="side">' + G.players.map(function (q, pi) {
       var props = Object.keys(G.own).filter(function (i) { return G.own[i] === pi; }).map(Number).sort(function (a, b) { return a - b; });
       return '<div class="pl' + (pi === G.turn ? ' on' : '') + (q.out ? ' out' : '') + '"><h4><span class="dot" style="background:' + q.color + '"></span>' + esc(q.name) + (q.ai ? ' 🤖' : '') + (q.audit ? ' 🧾' : '') + '<span class="cash">' + (q.out ? 'out' : money(q.cash)) + '</span></h4>' +
@@ -175,15 +175,15 @@
     if (s.k !== 'biz') return;
     var o = G.own[p.pos];
     if (o == null) {
-      if (p.cash < s.p) { log(esc(p.name) + ' cannot afford ' + esc(s.n) + '.'); return; }
-      var buy = p.ai ? p.cash - s.p >= 120 : await B.ask('<span class="cardtag">For sale</span><h2>' + s.ic + ' ' + esc(s.n) + '</h2><p>Buy it for <b>' + money(s.p) + '</b>? You have ' + money(p.cash) + '. Rent from visitors: ' + money(Math.round(s.p / 10)) + (s.g === 'T' || s.g === 'U' ? ' or more' : '') + '.</p>', [['Buy for ' + money(s.p), true], ['No, thanks', false]]);
+      if (p.cash < s.p) { log(esc(p.name) + ' cannot afford ' + esc(s.n) + '.'); if(G.opt.auction)return auction(p.pos); return; }
+      var buy = p.ai ? p.cash - s.p >= 120 : await B.ask('<span class="cardtag">For sale</span><h2>' + s.ic + ' ' + esc(s.n) + '</h2><p>Buy it for <b>' + money(s.p) + '</b>? You have ' + money(p.cash) + '. Rent from visitors: ' + money(Math.round(s.p / 10)) + (s.g === 'T' || s.g === 'U' ? ' or more' : '') + '.</p><p>Cash after buying: <b>' + money(p.cash-s.p) + '</b>. Compare it with rent and tax you may need to pay next.</p>', [['Buy for ' + money(s.p), true], ['No, thanks', false]]);
       if (buy) {
         p.cash -= s.p; G.own[p.pos] = pi; log('🏷️ <b>' + esc(p.name) + '</b> bought ' + esc(s.n) + ' for ' + money(s.p) + '.');
         if (G.opt.speak && !p.ai) {
           var ok = await B.ask('<h2>🎤 Pitch bonus</h2><p>Tell the class in English why <b>' + esc(s.n) + '</b> is a good investment. (“I bought it because…”)</p><p>Does the class agree?</p>', [['Yes, +$20', true], ['No', false]]);
           if (ok) { p.cash += 20; log('🎤 ' + esc(p.name) + ' gave a good pitch: +$20.'); }
         }
-      }
+      } else if (G.opt.auction) await auction(p.pos);
       return;
     }
     if (o === pi || G.players[o].out) return;
@@ -192,6 +192,31 @@
     log('💸 ' + esc(p.name) + ' paid ' + money(r) + ' rent to ' + esc(G.players[o].name) + ' (' + esc(s.n) + ').');
     B.toast(p.name + ' pays ' + money(r) + ' rent to ' + G.players[o].name);
     if (!p.ai) await B.wait(300);
+  }
+  /* One sealed offer from each eligible player. Same menu and cash cap for computer and human. */
+  function bidOptions(price,cash) { return [.5,.75,1,1.25].map(function(m){return Math.round(price*m/5)*5;}).filter(function(v,i,L){return v>0&&v<=cash&&L.indexOf(v)===i;}); }
+  async function auction(i) {
+    if(G.own[i]!=null)return;
+    var s=SQ[i], offers=[], n=G.players.length;
+    for(var k=0;k<n;k++){
+      var qi=(G.turn+k)%n,q=G.players[qi]; if(q.out||q.audit)continue;
+      var opts=bidOptions(s.p,q.cash); if(!opts.length)continue;
+      var bid=0;
+      if(q.ai){
+        var near=Object.keys(G.own).some(function(j){return G.own[j]===qi&&SQ[j].g===s.g;}), pct=near?1.25:.75;
+        bid=opts.filter(function(v){return v<=s.p*pct&&q.cash-v>=120;}).pop()||0;
+      } else {
+        bid=await B.ask('<span class="cardtag">Sealed auction</span><h2>'+esc(q.name)+': bid for '+esc(s.n)+'</h2><p>Listed price '+money(s.p)+'. You have '+money(q.cash)+'. Every eligible player makes one offer without seeing earlier bids. Highest bid wins; a tie goes to the first bidder.</p>',opts.map(function(v){return [money(v)+' · leaves '+money(q.cash-v),v];}).concat([['Pass',0]]));
+      }
+      if(bid>0&&opts.indexOf(bid)>=0)offers.push({i:qi,bid:bid});
+    }
+    offers.sort(function(a,b){return b.bid-a.bid;});
+    if(!offers.length){log('No offers for '+esc(s.n)+'. It stays with the bank.');return;}
+    var winner=offers[0],q=G.players[winner.i];
+    if(G.own[i]!=null||winner.bid>q.cash)return;
+    q.cash-=winner.bid;G.own[i]=winner.i;
+    log('Auction: <b>'+esc(q.name)+'</b> buys '+esc(s.n)+' for '+money(winner.bid)+'.');
+    if(G.players.some(function(p){return !p.ai&&!p.out;}))await B.ask('<h2>Auction result</h2><p>'+esc(q.name)+' won '+esc(s.n)+' for '+money(winner.bid)+'.</p>',[['Continue',1]]);
   }
   async function news() {
     var p = cur(), pi = G.turn, c = NEWS[G.deck.pop()]; if (!G.deck.length) G.deck = B.shuffle(NEWS.map(function (_, i) { return i; }));
@@ -210,17 +235,18 @@
     var pi = G.turn, p = cur();
     return Object.keys(G.own).map(Number).filter(function (i) { var s = SQ[i]; return G.own[i] === pi && s.g !== 'T' && s.g !== 'U' && ownsAll(pi, s.g) && (G.lv[i] || 0) < 3 && p.cash >= upCost(i); });
   }
-  function buildMenu() {
+  function buildMenu(back) {
+    if (typeof back !== 'function') back=turn;
     var list = buildable();
     var m = B.modal('<h2>🏢 Open a branch</h2><p>You own every business in these colours. A branch makes the rent much higher.</p>' + list.map(function (i) { return '<p><button class="btn ghost" data-b="' + i + '" style="width:100%;text-align:left">' + SQ[i].ic + ' ' + esc(SQ[i].n) + ' — ' + money(upCost(i)) + ' (branches: ' + (G.lv[i] || 0) + '/3)</button></p>'; }).join('') + '<div class="row"><button class="btn" id="bx">Done</button></div>');
-    m.onclick = function (e) { var b = e.target.closest('[data-b]'); if (b) { var i = +b.dataset.b; cur().cash -= upCost(i); G.lv[i] = (G.lv[i] || 0) + 1; log('🏢 ' + esc(cur().name) + ' opened a branch of ' + esc(SQ[i].n) + '.'); save(); B.close(); turn(); } if (e.target.id === 'bx') { B.close(); turn(); } };
+    m.onclick = function (e) { var b = e.target.closest('[data-b]'); if (b) { var i = +b.dataset.b; cur().cash -= upCost(i); G.lv[i] = (G.lv[i] || 0) + 1; log('🏢 ' + esc(cur().name) + ' opened a branch of ' + esc(SQ[i].n) + '.'); save(); B.close(); back(); } if (e.target.id === 'bx') { B.close(); back(); } };
   }
   async function aiBuild() { var l; while ((l = buildable()).length && cur().cash - upCost(l[0]) >= 250) { var i = l[0]; cur().cash -= upCost(i); G.lv[i] = (G.lv[i] || 0) + 1; log('🏢 ' + esc(cur().name) + ' opened a branch of ' + esc(SQ[i].n) + '.'); } }
   function endTurn(again) {
     save(); if (checkEnd()) return;
     var p = cur();
     if (again) { if (!p.ai) { render('You rolled a double — roll again!', '<button class="btn gold big" id="roll">🎲 Roll again</button>'); $('#roll').onclick = roll; return; } return setTimeout(roll, 600); }
-    if (!p.ai) { render('', '<button class="btn gold" id="next">End turn ✓</button>' + (buildable().length ? ' <button class="btn ghost" id="build">🏢 Open a branch</button>' : '')); $('#next').onclick = next; var bd = $('#build'); if (bd) bd.onclick = function () { buildMenu(); }; return; }
+    if (!p.ai) { render('', '<button class="btn gold" id="next">End turn ✓</button>' + (buildable().length ? ' <button class="btn ghost" id="build">🏢 Open a branch</button>' : '')); $('#next').onclick = next; var bd = $('#build'); if (bd) bd.onclick = function () { buildMenu(function(){endTurn(false);}); }; return; }
     setTimeout(next, 500);
   }
   function next() { do { G.turn = (G.turn + 1) % G.players.length; } while (cur().out); save(); turn(); }
@@ -241,17 +267,17 @@
     var mins = 30;
     B.setupForm({ title: 'IF City Tycoon', lead: 'Buy businesses, charge rent and grow your empire — in English.',
       speakLabel: 'Pitch bonus: +$20 when you tell the class why your new business is a good investment', speakDefault: true,
-      extra: '<h3>Game length</h3><div class="seg" id="len">' + [[20, '20 min'], [30, '30 min'], [45, '45 min'], [0, 'No limit']].map(function (x) { return '<button data-v="' + x[0] + '"' + (x[0] === mins ? ' class="on"' : '') + '>' + x[1] + '</button>'; }).join('') + '</div>',
+      extra: '<label class="chk"><input type="checkbox" id="auction" checked> Sealed auctions: bid on a business when the landing player passes</label><h3>Game length</h3><div class="seg" id="len">' + [[20, '20 min'], [30, '30 min'], [45, '45 min'], [0, 'No limit']].map(function (x) { return '<button data-v="' + x[0] + '"' + (x[0] === mins ? ' class="on"' : '') + '>' + x[1] + '</button>'; }).join('') + '</div>',
       bind: function () { $('#len').onclick = function (e) { var b = e.target.closest('button'); if (!b) return; mins = +b.dataset.v; this.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); }); }; },
       resume: saved ? function () { G = saved; turn(); } : null,
       rules: '<ol><li>Roll the dice and move. Land on a business nobody owns? You can buy it.</li><li>Land on someone else’s business: pay them rent. Own every business of one colour and the rent doubles.</li><li>Own a whole colour? Open branches (up to 3) to make the rent much higher.</li><li>Pass START: collect $200. 📰 Business News cards bring surprises — and a new business word.</li><li>GO TO AUDIT sends you to the Audit office: roll a double or pay $50 to leave. No rent is collected while you are there.</li><li>Run out of money and your businesses are sold to the bank. Can’t pay? You are out. The last player — or the richest when time is up — wins.</li></ol>'
     }, function (ps, opt) {
-      opt.mins = mins;
+      opt.mins = mins; opt.auction=$('#auction').checked;
       G = { players: ps.map(function (p) { return { name: p.name, ai: p.ai, color: p.color, cash: START_CASH, pos: 0, audit: 0, out: false }; }), own: {}, lv: {}, turn: 0, dice: [1, 1], log: [], opt: opt,
         deck: B.shuffle(NEWS.map(function (_, i) { return i; })), end: mins ? Date.now() + mins * 60000 : 0 };
       log('The game begins. Everyone has ' + money(START_CASH) + '.'); save(); turn();
     });
   }
   setup();
-  window.__ty = { G: function () { return G; } };
+  window.__ty = { bidOptions:bidOptions, G: function () { return G; } };
 })();
