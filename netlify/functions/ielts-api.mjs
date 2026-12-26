@@ -5,6 +5,7 @@
 import Anthropic from '@anthropic-ai/sdk';
 import { noThinking } from '../lib/ai.mjs';
 import { tgAccount } from '../lib/tgauth.mjs';
+import { keepOut, wall } from '../lib/investor-wall.mjs';
 import { getStore } from '@netlify/blobs';
 import { getUser } from '@netlify/identity';
 import { refreshSession } from '../lib/refresh.mjs';   // never deletes the sign-in cookies (parallel requests)
@@ -221,7 +222,7 @@ Transcript: ${String(a.text || '(no speech detected)').slice(0, 3000)}`;
 }
 
 /* ---------- routes ---------- */
-export default async (req) => {
+export default wall(async (req) => {
   const url = new URL(req.url);
   const path = url.pathname.replace(/^\/api\/ielts\/?/, '').replace(/\/$/, '');
   const method = req.method;
@@ -232,7 +233,7 @@ export default async (req) => {
   try { user = (await tgAccount(req)) || (await refreshSession().catch(() => null), await getUser()); } catch { user = null; }
   if (!user) return fail(401, 'signin');
   const uid = user.id;
-  let profile = await getProfile(uid);
+  let profile = keepOut(await getProfile(uid));   // before activation: a code never changes an investor account
 
   if (path === 'me' && method === 'GET') {
     return json({ user: { id: uid, email: user.email, name: profile?.name || user.name || '' }, profile, attempts: profile ? await listAttempts(uid) : [] });
@@ -487,6 +488,6 @@ export default async (req) => {
   }
 
   return fail(404, 'route');
-};
+});
 
 export const config = { path: ['/api/ielts', '/api/ielts/*'] };

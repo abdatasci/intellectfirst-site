@@ -17,6 +17,7 @@ import enc from '../lib/ifadmin-app.json';
 import libCatalog from '../lib/library.json';
 import { chat, run } from '../lib/ifadmin-ai.mjs';
 import { applyTimetable } from '../lib/migrate.mjs';
+import { isInvestor } from '../lib/investor-wall.mjs';
 import { saveRegister } from '../lib/lessons.mjs';
 import { loadStudents, saveStudents } from '../lib/students.mjs';
 
@@ -106,6 +107,9 @@ export default async (req) => {
   const sk = req.headers.get('x-if-sync-key');
   if (sk) {
     if (!syncKeyOk(sk)) return fail(401, 'key');
+    // no accounts/<uid>/… action turns an investor account into anything else
+    const iv = method === 'GET' ? null : path.match(/^accounts\/([^/]+)\//);
+    if (iv && isInvestor(await U().get(`u/${iv[1]}/profile`, { type: 'json' }))) return fail(403, 'investor');
     if (path === 'all' && method === 'GET') {
       const out = {}; await Promise.all(COLLS.filter(c => c !== 'mine').map(async c => { out[c] = await getColl(c); }));
       return json({ collections: out, stamp: (await A().get('stamp', { type: 'json' })) || {} });
@@ -205,8 +209,8 @@ export default async (req) => {
       const name = String(b.name || 'Ruslan').slice(0, 80);
       const prof = (await U2.get(`u/${uid}/profile`, { type: 'json' })) || { createdAt: new Date().toISOString() };
       Object.assign(prof, { role: 'investor', name, via: 'qr' }); await U2.setJSON(`u/${uid}/profile`, prof);
-      const code = await makeQr(uid, '', name, '/investor/');
-      return json({ ok: true, uid, name, link: 'https://intellectfirst.com/api/school/qr/' + code });
+      const { investorQr } = await import('../lib/investor-accounts.mjs'), link = await investorQr(uid);
+      return link ? json({ ok: true, uid, name, link }) : fail(409, 'disabled');
     }
     if (path === 'qr' && method === 'POST') {
       const b = await req.json().catch(() => ({})), U2 = getStore({ name: 'ielts', consistency: 'strong' });

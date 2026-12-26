@@ -11,6 +11,7 @@ import { getUser } from '@netlify/identity';
 import { randomBytes } from 'node:crypto';
 import { refreshSession, userFromToken } from '../lib/refresh.mjs';
 import { tgAccount } from '../lib/tgauth.mjs';
+import { keepOut, wall } from '../lib/investor-wall.mjs';
 import { getLinks, tgSend, tgToken, addNote } from '../lib/bot-core.mjs';
 import { jaasToken } from '../lib/classlive.mjs';
 import { onlinePhoto, onlineTeacherList, teachesOnline } from '../lib/online-roster.mjs';
@@ -99,7 +100,7 @@ async function account(req) {
     if (!user && fresh) user = await userFromToken(fresh);
   }
   if (!user) return null;
-  const profile = (await U().get(`u/${user.id}/profile`, { type: 'json' })) || null;
+  const profile = keepOut((await U().get(`u/${user.id}/profile`, { type: 'json' })) || null);
   return { user, profile };
 }
 /** The director and the manager (administrator accounts): a site note and a Telegram message. */
@@ -121,7 +122,7 @@ const appView = (a, s) => ({ id: a.id, status: a.status, plan: a.plan, planName:
 const teachView = (t, slots) => ({ id: t.id, name: t.name, status: t.status, slot: t.slot || null, at: t.at,
   slots: t.status === 'invited' || t.status === 'booked' ? slots.filter(x => !x.taken && Date.parse(x.at) > Date.now() + 3600e3).map(x => x.at) : [] });
 
-export default async (req) => {
+export default wall(async (req) => {
   const url = new URL(req.url), path = url.pathname.replace(/^\/api\/online\/?/, ''), method = req.method;
   const body = method === 'POST' ? await req.json().catch(() => ({})) : {};
 
@@ -360,6 +361,6 @@ export default async (req) => {
     await O().setJSON('slots', keep); return json({ ok: true, slots: keep });
   }
   return fail(404, 'route');
-};
+});
 
 export const config = { path: ['/api/online', '/api/online/*'] };

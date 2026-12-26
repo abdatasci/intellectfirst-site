@@ -203,7 +203,7 @@
   window.addEventListener('pagehide', function () { actPlayEnd(); actSend(); });
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') actSend(); });
 
-  function pushSoon() { if (!ME || !ME.profile) return; clearTimeout(pushT); pushT = setTimeout(function () { fetch('/api/school/app/progress', { method: 'PUT', credentials: 'same-origin', headers: hdrs({ 'Content-Type': 'application/json' }), body: JSON.stringify(Object.assign({}, S, { u1: unit1Done() })) }).then(function () { loadGate(); }).catch(function () {}); }, 1500); }
+  function pushSoon() { if (!ME || !ME.profile) return; clearTimeout(pushT); pushT = setTimeout(function () { fetch('/api/school/app/progress', { method: 'PUT', credentials: 'same-origin', headers: hdrs({ 'Content-Type': 'application/json' }), body: JSON.stringify(Object.assign({}, S, { u1: unit1Done(), vp: undefined, vself: undefined })) }).then(function () { loadGate(); }).catch(function () {}); }, 1500); }
   /** Courses whose Unit 1 (every lesson) this student has finished. */
   function unit1Done() { var o = {}; COURSES.forEach(function (c) { var u = c.units && c.units[0]; if (u && u.lessons.length && u.lessons.every(function (l) { return isDone(c.id, u.id, l.id); })) o[c.id] = 1; }); return o; }
   /** Class gate: Unit 2 opens only when the whole class has finished Unit 1 (teachers and students without a class are not held back). */
@@ -523,7 +523,7 @@
     view().innerHTML = '<p style="text-align:center;margin-top:40px">Loading…</p>';
     var here = location.hash;
     fetch('/api/ef/' + c.id + '/' + encodeURIComponent(u.id), { credentials: 'same-origin', headers: hdrs() }).then(function (r) { if (r.status === 403) throw 'locked'; if (!r.ok) throw 'net'; return r.json(); }).then(function (d) {
-      efFill(u, d.unit);
+      L0c = c; efFill(u, d.unit);
       (EF[c.id] = EF[c.id] || { open: {}, classes: [], at: 0 }).open[u.id] = 1;
       if (location.hash === here) vLesson(c.id, u.id, l.id, teach);
     }).catch(function (err) { if (location.hash !== here) return; if (err === 'locked') { toast('This unit is not open for you yet.'); if (EF[c.id]) delete EF[c.id].open[u.id]; return go('#/course/' + c.id); } view().innerHTML = '<p style="text-align:center;margin-top:40px">This lesson could not be loaded. Check your connection and <a href="' + esc(here) + '" onclick="location.reload();return false">try again</a>.</p>'; });
@@ -532,7 +532,7 @@
      Replaces the old Vocabulary Arenas in the menus. Words come from the course lessons themselves (English Files
      units are fetched from /api/ef, so a unit that is not open cannot be studied here either). */
   var VREPL = { 'voc-a1': 'ef-a1', 'voc-a2': 'ef-a2', 'voc-b1': 'ef-b1', 'voc-b2': 'ef-b2', 'voc-c1': 'ef-c1', 'voc-ielts': 'ielts' };
-  var VMODES = [['cards', '01', 'Flashcards', 'Remember the meaning, flip and review'], ['learn', '02', 'Learn', 'Recall each word correctly twice'], ['write', '03', 'Write', 'Read the meaning and type the word'], ['match', '04', 'Match', 'Pair words and meanings against the clock'], ['test', '05', 'Test', 'Ten mixed questions with a score']];
+  var VMODES = [['cards', '01', 'Flashcards', 'Remember the meaning, flip and review'], ['learn', '02', 'Learn', 'Recall each word twice, in different ways'], ['write', '03', 'Write', 'Read the meaning and type the word'], ['match', '04', 'Match', 'Pair words and meanings against the clock'], ['test', '05', 'Test', 'Ten mixed questions with a score']];
   if (!S.vk) S.vk = {}; if (!S.vs) S.vs = {};
   function wordsOf(u) { if (u.words) return u.words; var a = [], seen = {}; u.lessons.forEach(function (l) { if (l.type === 'vocab') (l.words || []).forEach(function (w) { if (w.w && w.d && !seen[w.w]) { seen[w.w] = 1; a.push(w); } }); }); (u.xw || []).forEach(function (w) { if (!seen[w.w]) { seen[w.w] = 1; a.push(w); } }); return a; }
   var wordCount = function (c, u) { return c.ef && !u.words ? (u.n || 0) : wordsOf(u).length; };
@@ -552,6 +552,7 @@
     });
     return (c._vs = out);
   }
+  function vState(w) { var K = IFVocab.Know; return K.mastered(S, w.w) ? '★ Mastered in practice' : K.self(S, w.w) ? 'You said you know it' : S.vk[w.w] ? 'Marked as known' : ''; }
   function knownIn(c, u) { return wordsOf(u).filter(function (w) { return S.vk[w.w]; }).length; }
   function vTop(back, pct, label) {
     pct=Math.max(0,Math.min(100,Math.round(pct)||0));
@@ -604,50 +605,44 @@
     var ws = wordsOf(u), base = '#/words/' + c.id + '/' + encodeURIComponent(u.id), key = c.id + '/' + u.id;
     if (ws.length < 4) mode = '';
     if (!mode) {
-      var sc2 = S.vs[key] || {}, kn = knownIn(c, u);
-      view().innerHTML = '<div class="page-h"><div><p class="h-eyebrow"><a href="#/words/' + c.id + '">← ' + esc(c.title) + '</a></p><h1>' + esc(u.title) + '</h1><p>' + ws.length + ' words · ' + kn + ' known' + (sc2.test != null ? ' · best test ' + sc2.test + '%' : '') + (sc2.match ? ' · best match ' + sc2.match + ' s' : '') + '</p></div></div>' +
+      var sc2 = S.vs[key] || {}, kn = knownIn(c, u), K = IFVocab.Know, mast = ws.filter(function (w) { return K.mastered(S, w.w); }).length, said = ws.filter(function (w) { return S.vk[w.w] && !K.mastered(S, w.w); });
+      view().innerHTML = '<div class="page-h"><div><p class="h-eyebrow"><a href="#/words/' + c.id + '">← ' + esc(c.title) + '</a></p><h1>' + esc(u.title) + '</h1><p>' + ws.length + ' words · ' + kn + ' known' + (mast ? ' · ' + mast + ' mastered' : '') + (sc2.test != null ? ' · best test ' + sc2.test + '%' : '') + (sc2.match ? ' · best match ' + sc2.match + ' s' : '') + '</p></div></div>' +
         (ws.length >= 4 ? '<section class="if-v-mode-section"><h2>Choose your practice</h2><div class="vmodes">' + VMODES.map(function (m) { return '<a class="vmode" href="' + base + '/' + m[0] + '"><span class="v-mode-index" aria-hidden="true">' + m[1] + '</span><div><b>' + m[2] + '</b><small>' + m[3] + '</small></div><span class="v-mode-arrow" aria-hidden="true">→</span></a>'; }).join('') + '</div></section>' : '') +
-        '<div class="vlist">' + ws.map(function (w, i) { return '<div class="vrow' + (S.vk[w.w] ? ' known' : '') + '"><button class="say sm" data-w="' + i + '" aria-label="Listen">🔊</button><div><b>' + esc(w.w) + '</b>' + (w.p ? ' <i>' + esc(w.p) + '</i>' : '') + '<p>' + esc(w.d) + '</p>' + (w.e ? '<p class="ve">“' + esc(w.e) + '”</p>' : '') + (w.c ? '<p class="ve"><b>' + esc(w.c) + '</b>' + (w.ce ? ' · ' + esc(w.ce) : '') + '</p>' : '') + (w.ru ? (ruC(c) ? ruChip(w.ru + (w.rd ? '\n' + w.rd : '')) : '<p class="ve">🇷🇺 ' + esc(w.ru) + '</p>') : '') + '</div><button class="vk" data-k="' + i + '" aria-pressed="' + (!!S.vk[w.w]) + '" aria-label="I know ' + esc(w.w) + '" title="I know this word">✓</button></div>'; }).join('') + '</div>';
+        (said.length && ws.length >= 4 ? '<section class="v-said"><div><b>' + said.length + (said.length === 1 ? ' word' : ' words') + ' marked as known</b><small>Not checked twice yet. A short check shows if you can use ' + (said.length === 1 ? 'it' : 'them') + '. Press ✓ below to put a word back.</small></div><a class="btn ghost sm" id="vsaid" href="' + base + '/known">Check ' + (said.length === 1 ? 'it' : 'them') + ' →</a></section>' : '') +
+        '<div class="vlist">' + ws.map(function (w, i) { return '<div class="vrow' + (S.vk[w.w] ? ' known' : '') + '"><button class="say sm" data-w="' + i + '" aria-label="Listen">🔊</button><div><b>' + esc(w.w) + '</b>' + (w.p ? ' <i>' + esc(w.p) + '</i>' : '') + '<p>' + esc(w.d) + '</p>' + (w.e ? '<p class="ve">“' + esc(w.e) + '”</p>' : '') + (w.c ? '<p class="ve"><b>' + esc(w.c) + '</b>' + (w.ce ? ' · ' + esc(w.ce) : '') + '</p>' : '') + (w.ru ? (ruC(c) ? ruChip(w.ru + (w.rd ? '\n' + w.rd : '')) : '<p class="ve">🇷🇺 ' + esc(w.ru) + '</p>') : '') + '<p class="v-state" data-s="' + i + '">' + vState(w) + '</p></div><button class="vk" data-k="' + i + '" aria-pressed="' + (!!S.vk[w.w]) + '" aria-label="I know ' + esc(w.w) + '" title="I know this word">✓</button></div>'; }).join('') + '</div>';
       bindRu();
       $$('[data-w]').forEach(function (b) { b.onclick = function () { var w = ws[+b.dataset.w]; say(w.w + (w.e ? '. ' + w.e : '')); }; });
-      $$('[data-k]').forEach(function (b) { b.onclick = function () { var w = ws[+b.dataset.k]; if (S.vk[w.w]) delete S.vk[w.w]; else S.vk[w.w] = 1; save(); b.parentNode.classList.toggle('known', !!S.vk[w.w]); b.setAttribute('aria-pressed',String(!!S.vk[w.w])); }; });
+      $$('[data-k]').forEach(function (b) { b.onclick = function () { var w = ws[+b.dataset.k]; if (S.vk[w.w]) IFVocab.Know.forget(S, w.w); else IFVocab.Know.say(S, w.w); save(); $('[data-s="' + b.dataset.k + '"]').innerHTML = vState(w); b.parentNode.classList.toggle('known', !!S.vk[w.w]); b.setAttribute('aria-pressed',String(!!S.vk[w.w])); }; });
       return;
     }
-    if(!VMODES.some(function(m){return m[0]===mode;}))return go(base);
+    if(mode!=='known'&&!VMODES.some(function(m){return m[0]===mode;}))return go(base);
     document.body.classList.add('if-vocab-study','if-vocab-drill');
     view().classList.remove('if-vocab-hub');
-    var V = { t0: Date.now(), n: 0, ok: 0 }, v = view(), mName = (VMODES.filter(function (m) { return m[0] === mode; })[0] || VMODES[0])[2], label = mName + ' · ' + u.title;
-    var three = function (x) { return shuffle([x].concat(shuffle(ws.filter(function (y) { return y !== x && y.d !== x.d; })).slice(0, 3))); };
-    var blank = function (w) { return gapOf(w.w, w.e); };
-    var ruLine = function (w) { return w.ru ? (ruC(c) ? ruChip(w.ru + (w.rd ? '\n' + w.rd : '')) : '<p class="ve" style="text-align:center">🇷🇺 ' + esc(w.ru) + '</p>') : ''; };
-    var end = function (title, line, score) {
-      var secs = Math.round((Date.now() - V.t0) / 1000); addXP(5 + Math.round((score == null ? 100 : score) / 25)); save(); actEvent('vocab', key + '/' + mode, mName + ': ' + u.title, score == null ? null : score, secs);
+    var V = { t0: Date.now(), n: 0, ok: 0 }, v = view(), mName = mode === 'known' ? 'Known words' : (VMODES.filter(function (m) { return m[0] === mode; })[0] || VMODES[0])[2], label = mName + ' · ' + u.title;
+    var ctx = vCtx(c, u._ui != null ? c.units[u._ui] : u, ws), used = {}, Vo = IFVocab;
+    var end = function (title, line, score, idle) {   // idle: no word was opened or answered, so no XP and no streak
+      var secs = Math.round((Date.now() - V.t0) / 1000); if (idle) save(); else { addXP(5 + Math.round((score == null ? 100 : score) / 25)); save(); actEvent('vocab', key + '/' + mode, mName + ': ' + u.title, score == null ? null : score, secs); }
       v.innerHTML = '<div class="player">' + vTop(base, 100, label) + '<article class="if-vocab-word learn-card v-finish"><p class="if-vocab-label">PRACTICE COMPLETE</p><div class="w" role="status">' + esc(title) + '</div><div class="d">' + esc(line) + '</div><div class="v-actions"><a class="btn" href="' + base + '/' + mode + '" id="again">Practise again</a><a class="btn ghost" href="' + base + '">Back to the set</a></div></article></div>';
       $('#again').onclick = function (ev) { ev.preventDefault(); vWords(cid, uid, mode); };
     };
-    var mcQ = function (x, rev, done) {   // rev: show the meaning, choose the word
-      var o = three(x);
-      return { html: '<article class="v-question"><p class="if-vocab-label">'+(rev?'CHOOSE THE WORD':'CHOOSE THE MEANING')+'</p><h2 class="qh">' + (rev ? esc(x.d) : esc(x.w) + ' <button class="if-vocab-audio" id="vsay" aria-label="Listen to the word">▶ Listen</button>') + '</h2>' + (rev && blank(x) ? '<div class="if-vocab-context">“' + esc(blank(x)) + '”</div>' : '') + '</article><div class="opts">' + o.map(function (y, k) { return '<button class="opt" data-k="' + k + '">' + esc(rev ? y.w : y.d) + '</button>'; }).join('') + '</div>',
-        bind: function () { if ($('#vsay')) $('#vsay').onclick = function () { say(x.w); }; $$('.opts .opt').forEach(function (b) { b.onclick = function () { var ok = o[+b.dataset.k] === x; $$('.opts .opt').forEach(function (z, k) { z.disabled = true; if (o[k] === x) z.classList.add('ok'); }); if (!ok) b.classList.add('bad'); beep(ok); vFeedback(ok,rev?x.w:x.d,x.e||'',done); }; }); } };
+    // one recall question: the kind changes with the word, the level and earlier attempts; the answer is remembered as "shown", not "said"
+    var askQ = function (x, stage, done, only) {
+      var p = (S.vp || {})[x.w] || {}, T = (only && Vo.make(x, only, Object.assign({ free: true }, ctx))) || Vo.task(x, ctx, stage, used, p.f, p.n);
+      used[T.form] = (used[T.form] || 0) + 1;
+      return { html: '<article class="v-question">' + vqHead(T) + '</article>' + vqBody(T), bind: function () { vqBind(T, ctx, function (ok, info) { Vo.Know.seen(S, x.w, ok, T.form); save(); vqDone(T, ok, info, c, done); }, function () { ctx.mute = true; show(null, askQ(x, stage, done)); }); } };
     };
-    var wrQ = function (x, done) {
-      return { html: '<article class="v-question"><p class="if-vocab-label">RECALL THE WORD</p><h2 class="qh">Type the word or phrase.</h2><div class="if-vocab-context"><p>' + esc(x.d) + '</p>' + (blank(x) ? '<p>“' + esc(blank(x)) + '”</p>' : '') + '</div>' + ruLine(x) + '</article><label class="v-answer-label" for="gi">Your answer</label><input class="v-answer" id="gi" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="text" placeholder="Type here"><div class="v-actions"><button class="btn" id="vck">Check</button><button class="btn ghost" id="vdk">I don\'t know</button></div>',
-        bind: function () { bindRu(); var gi = $('#gi'), fin = false, go2 = function (ok) { if (fin) return; fin = true; gi.disabled = true; gi.classList.add(ok ? 'ok' : 'bad'); $('#vck').disabled=true;$('#vdk').disabled=true;beep(ok);vFeedback(ok,x.w,x.e||'',done); };
-          gi.onkeydown = function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); ev.stopPropagation(); if(gi.value.trim())go2(norm(gi.value) === norm(x.w)); } };
-          $('#vck').onclick = function () { if (gi.value.trim()) go2(norm(gi.value) === norm(x.w)); else gi.focus(); }; $('#vdk').onclick = function () { go2(false); }; } };
-    };
-    var show = function (pct, q) { v.innerHTML = '<div class="player">' + vTop(base, pct, label) + q.html + '</div>'; q.bind(); };
+    var shown = 0, show = function (pct, q) { if (pct == null) pct = shown; shown = pct; v.innerHTML = '<div class="player">' + vTop(base, pct, label) + q.html + '</div>'; q.bind(); };
     if (mode === 'cards') {
-      var q = shuffle(ws), i = 0, again = 0, knew = 0, seenAgain = {};
+      var q = shuffle(ws), i = 0, again = 0, knew = 0, opened = 0, seenAgain = {};
       var card = function () {
-        if (i >= q.length) return end('Set finished 🎉', knew + ' known · ' + again + ' to practise again', null);
+        if (i >= q.length) return end('Set finished 🎉', knew + ' marked as known · ' + again + ' to practise again' + (opened ? '' : '. You opened no meanings, so this round gives no XP.'), null, !opened);
         var w = q[i], model = w.w + (w.e ? '. ' + w.e : '');
-        v.innerHTML = '<div class="player">' + vTop(base, i / q.length * 100, label) + '<article class="if-vocab-word learn-card"><p class="if-vocab-label">FLASHCARD · '+(i+1)+' / '+q.length+'</p><div class="w">' + esc(w.w) + '</div>' + (w.p ? '<div class="pos">' + esc(w.p) + '</div>' : '') + '<p class="v-card-hint">Recall the meaning before revealing it.</p><button class="if-vocab-audio" id="sy" aria-label="Listen to the word">▶ Listen</button><button class="btn ghost v-reveal" id="vflip" aria-expanded="false" aria-controls="vdef">Show meaning</button><div id="vdef" hidden><div class="d">' + esc(w.d) + '</div>' + (w.e ? '<div class="if-vocab-context">“' + esc(w.e) + '”</div>' : '') + (w.c ? '<div class="patt"><b>' + esc(w.c) + '</b>' + (w.ce ? '<span>' + esc(w.ce) + '</span>' : '') + '</div>' : '') + ruLine(w) + recBox(model,12) + '</div></article><div class="v-actions"><button class="btn ghost" id="vno">Still learning</button><button class="btn" id="vyes">✓ Know it</button></div></div>';
+        v.innerHTML = '<div class="player">' + vTop(base, i / q.length * 100, label) + '<article class="if-vocab-word learn-card"><p class="if-vocab-label">FLASHCARD · '+(i+1)+' / '+q.length+'</p><div class="w">' + esc(w.w) + '</div>' + (w.p ? '<div class="pos">' + esc(w.p) + '</div>' : '') + '<p class="v-card-hint">Recall the meaning before revealing it.</p><button class="if-vocab-audio" id="sy" aria-label="Listen to the word">▶ Listen</button><button class="btn ghost v-reveal" id="vflip" aria-expanded="false" aria-controls="vdef">Show meaning</button><div id="vdef" hidden><div class="d">' + esc(w.d) + '</div>' + (w.e ? '<div class="if-vocab-context">“' + esc(w.e) + '”</div>' : '') + (w.c ? '<div class="patt"><b>' + esc(w.c) + '</b>' + (w.ce ? '<span>' + esc(w.ce) + '</span>' : '') + '</div>' : '') + (vRu(c, w) ? ruChip(vRu(c, w)) : '') + recBox(model,12) + '</div></article><div class="v-actions"><button class="btn ghost" id="vno">Still learning</button><button class="btn" id="vyes">I know it / Next →</button></div></div>';
         var flip=$('#vflip'),def=$('#vdef');
-        flip.onclick=function(){def.hidden=!def.hidden;flip.setAttribute('aria-expanded',String(!def.hidden));flip.textContent=def.hidden?'Show meaning':'Hide meaning';if(def.hidden)recStop();};
+        flip.onclick=function(){opened=1;def.hidden=!def.hidden;flip.setAttribute('aria-expanded',String(!def.hidden));flip.textContent=def.hidden?'Show meaning':'Hide meaning';if(def.hidden)recStop();};
         $('#sy').onclick = function () { say(w.w); }; bindRu(); bindRec(model);
-        $('#vno').onclick = function () { recStop(); delete S.vk[w.w]; if (!seenAgain[w.w]) { seenAgain[w.w] = 1; again++; q.push(w); } i++; card(); };
-        $('#vyes').onclick = function () { recStop(); S.vk[w.w] = 1; knew++; i++; card(); };
+        $('#vno').onclick = function () { recStop(); Vo.Know.unsay(S, w.w); if (!seenAgain[w.w]) { seenAgain[w.w] = 1; again++; q.push(w); } i++; card(); };
+        $('#vyes').onclick = function () { recStop(); if (!Vo.Know.mastered(S, w.w)) Vo.Know.say(S, w.w); knew++; i++; card(); };
       };
       return card();
     }
@@ -655,7 +650,7 @@
       var Q = shuffle(ws).slice(0, 12).map(function (w) { return { w: w, need: 2 }; }), total = Q.length * 2, got = 0, miss = 0;
       var nextL = function () {
         var it = Q.shift(); if (!it) return end('All learned 🎉', total / 2 + ' words · ' + miss + ' mistakes', Math.max(0, Math.round((1 - miss / (total + miss)) * 100)));
-        show(got / total * 100, mcQ(it.w, it.need === 1, function (ok) { if (ok) { got++; it.need--; if (it.need > 0) Q.push(it); else S.vk[it.w.w] = 1; } else { miss++; got -= 2 - it.need; it.need = 2; Q.splice(Math.min(3, Q.length), 0, it); } nextL(); }));
+        show(got / total * 100, askQ(it.w, it.need === 1 ? 2 : 1, function (ok) { if (ok) { got++; it.need--; if (it.need > 0) Q.push(it); else S.vk[it.w.w] = 1; } else { miss++; got -= 2 - it.need; it.need = 2; Q.splice(Math.min(3, Q.length), 0, it); } nextL(); }));
       };
       return nextL();
     }
@@ -663,12 +658,12 @@
       var QW = shuffle(ws).slice(0, 10), nW = QW.length, okW = 0, redo = {};
       var nextW = function () {
         var w = QW.shift(); if (!w) return end('Writing finished', okW + ' of ' + nW + ' right first time', Math.round(okW / nW * 100));
-        show((nW - QW.length - 1) / nW * 100, wrQ(w, function (ok) { if (ok && !redo[w.w]) okW++; if (!ok && !redo[w.w]) { redo[w.w] = 1; QW.push(w); } nextW(); }));
+        show((nW - QW.length - 1) / nW * 100, askQ(w, 2, function (ok) { if (ok && !redo[w.w]) okW++; if (!ok && !redo[w.w]) { redo[w.w] = 1; QW.push(w); } nextW(); }, 'type'));
       };
       return nextW();
     }
     if (mode === 'match') {
-      var six = shuffle(ws).slice(0, 6), left = shuffle(six.map(function (w, k) { return { s: w.w, k: k }; })), right = shuffle(six.map(function (w, k) { return { s: w.d, k: k }; })), sel = null, done = 0, tm = setInterval(function () { var el = $('#vtime'); if (!el) return clearInterval(tm); el.textContent = ((Date.now() - V.t0) / 1000).toFixed(1) + ' s'; }, 100);
+      var six = shuffle(ws).slice(0, 6), left = shuffle(six.map(function (w, k) { return { s: w.w, k: k }; })), right = shuffle(six.map(function (w, k) { return { s: Vo.mask(w.d, w.w), k: k }; })), sel = null, done = 0, tm = setInterval(function () { var el = $('#vtime'); if (!el) return clearInterval(tm); el.textContent = ((Date.now() - V.t0) / 1000).toFixed(1) + ' s'; }, 100);
       v.innerHTML = '<div class="player">' + vTop(base, 0, label) + '<article class="v-question"><p class="if-vocab-label">MATCHING CHALLENGE · <span id="vtime" aria-live="off">0.0 s</span></p><h2 class="qh">Match the pairs.</h2><p class="v-card-hint">Choose a word, then its meaning.</p></article><p id="vmatch-msg" role="status" aria-live="polite">Choose a word to begin.</p><div class="match v-match"><div class="opts" id="ml" role="group" aria-label="Words"><h3>Words</h3>' + left.map(function (x) { return '<button class="opt" aria-pressed="false" data-k="' + x.k + '">' + esc(x.s) + '</button>'; }).join('') + '</div><div class="opts" id="mr" role="group" aria-label="Meanings"><h3>Meanings</h3>' + right.map(function (x) { return '<button class="opt" data-k="' + x.k + '">' + esc(x.s) + '</button>'; }).join('') + '</div></div></div>';
       var pick = function (b, side) {
         if (side === 'l') { $$('#ml .opt').forEach(function (z) { z.classList.remove('sel');z.setAttribute('aria-pressed','false'); }); b.classList.add('sel');b.setAttribute('aria-pressed','true');sel = b;$('#vmatch-msg').textContent='Choose its meaning.';return; }
@@ -679,28 +674,42 @@
       $$('#ml .opt').forEach(function (b) { b.onclick = function () { pick(b, 'l'); }; }); $$('#mr .opt').forEach(function (b) { b.onclick = function () { pick(b, 'r'); }; });
       return;
     }
+    if (mode === 'known') {   // words the student marked as known: one question each, no new words
+      var QK = shuffle(ws.filter(function (w) { return S.vk[w.w] && !Vo.Know.mastered(S, w.w); })).slice(0, 10), nK = QK.length, okK = 0, back = [];
+      if (!nK) return go(base);
+      var nextK = function () {
+        var w = QK.shift(); if (!w) return end(okK + ' of ' + nK + ' right', back.length ? 'Back in your practice: ' + back.join(', ') : 'You can use every word you marked.', Math.round(okK / nK * 100));
+        show((nK - QK.length - 1) / nK * 100, askQ(w, 2, function (ok) { if (ok) okK++; else { delete S.vk[w.w]; save(); back.push(w.w); } nextK(); }));
+      };
+      return nextK();
+    }
     // test
     var QT = shuffle(ws).slice(0, 10), nT = QT.length, okT = 0, k = 0;
     var nextT = function () {
       if (k >= nT) { var sc3 = Math.round(okT / nT * 100), o = S.vs[key] = S.vs[key] || {}; o.test = Math.max(o.test || 0, sc3); return end(sc3 + '%', okT + ' of ' + nT + ' correct' + (sc3 >= 80 ? ' · well done!' : ' · study the set and try again'), sc3); }
       var w = QT[k], kind = k % 4, after = function (ok) { if (ok) okT++; k++; nextT(); };
-      if (kind === 3) return show(k / nT * 100, wrQ(w, after));
-      if (kind === 2) { var other = shuffle(ws.filter(function (y) { return y.d !== w.d; }))[0], truth = Math.random() < .5 || !other, d = truth ? w.d : other.d;
-        return show(k / nT * 100, { html: '<h2 class="qh">True or false?</h2><div class="rule" style="text-align:center"><p style="font-size:19px;margin:0"><b>' + esc(w.w) + '</b> means: ' + esc(d) + '</p></div><div class="opts" style="margin-top:14px"><button class="opt" data-k="1">True</button><button class="opt" data-k="0">False</button></div>', bind: function () { $$('.opts .opt').forEach(function (b) { b.onclick = function () { var ok = (b.dataset.k === '1') === truth; $$('.opts .opt').forEach(function (z) { z.disabled = true; }); b.classList.add(ok ? 'ok' : 'bad'); beep(ok);vFeedback(ok,truth?'True':'False',w.w+' · '+w.d,after); }; }); } }); }
-      show(k / nT * 100, mcQ(w, kind === 1, after));
+      if (kind === 3) return show(k / nT * 100, askQ(w, 2, after, 'type'));
+      if (kind === 2) { var other = Vo.distract(w, ws, [], 1, { def: true })[0] || shuffle(ws.filter(function (y) { return y.d !== w.d; }))[0], truth = Math.random() < .5 || !other, d = truth ? w.d : other.d;
+        return show(k / nT * 100, { html: '<h2 class="qh">True or false?</h2><div class="rule" style="text-align:center"><p style="font-size:19px;margin:0"><b>' + esc(w.w) + '</b> means: ' + esc(Vo.mask(d, truth ? w.w : other.w)) + '</p></div><div class="opts" style="margin-top:14px"><button class="opt" data-k="1">True</button><button class="opt" data-k="0">False</button></div>', bind: function () { $$('.opts .opt').forEach(function (b) { b.onclick = function () { var ok = (b.dataset.k === '1') === truth; $$('.opts .opt').forEach(function (z) { z.disabled = true; }); Vo.Know.seen(S, w.w, ok, 'tf'); save(); b.classList.add(ok ? 'ok' : 'bad'); beep(ok);vFeedback(ok,truth?'True':'False',w.w+' · '+w.d,after); }; }); } }); }
+      show(k / nT * 100, askQ(w, 1, after));
     };
     nextT();
   }
 
   function efCheck(u, g) {   // ten fresh questions each time: the unit's words, then its grammar
-    var pool = [], three = function (x) { return shuffle([x].concat(shuffle(u.words.filter(function (y) { return y !== x && y.d !== x.d; })).slice(0, 2))); };
+    var pool = [], ctx = function () { return { words: u.words, pool: [], unit: u, level: (L0c && L0c.level) || 'B1', n: 2 }; };
+    var three = function (x) { var d = IFVocab.distract(x, u.words, [], 2, { def: true }); return shuffle([x].concat(d.length === 2 ? d : shuffle(u.words.filter(function (y) { return y !== x && y.d !== x.d; })).slice(0, 2))); };
+    var meaning = function (x) { var o = three(x); return { t: 'mc', q: 'What does “' + x.w + '” mean?', o: o.map(function (y) { return IFVocab.mask(y.d, y.w); }), a: o.indexOf(x), say: x.w, why: x.e || '' }; };
     var item = function (i) {
       if (i === 0) pool = shuffle(u.words);
-      var x = pool[i % pool.length], o = three(x);
-      if (i < 4) return { t: 'mc', q: 'Which word or phrase means: “' + x.d + '”?', o: o.map(function (y) { return y.w; }), a: o.indexOf(x), say: x.w };
-      if (i < 7) return { t: 'mc', q: 'What does “' + x.w + '” mean?', o: o.map(function (y) { return y.d; }), a: o.indexOf(x), say: x.w };
+      var x = pool[i % pool.length];
+      if (i < 5) {
+        var T = i % 2 ? IFVocab.make(x, 'gap', ctx()) : IFVocab.make(x, 'mean', ctx());
+        if (T) return { t: 'mc', q: T.form === 'gap' ? T.q + (T.clue ? ' (' + T.clue + ')' : '') : 'Which word or phrase means: “' + T.q + '”?', o: T.o, a: T.a, why: T.full || x.e || '' };
+      }
+      if (i < 7) return meaning(x);
       if (i === 7) return { t: 'match', p: shuffle(u.words).slice(0, 4).map(function (y) { return [y.w, mside(y)]; }) };
-      var gx = g && g.ex && g.ex.length ? shuffle(g.ex)[0] : null; return gx || { t: 'mc', q: 'What does “' + x.w + '” mean?', o: o.map(function (y) { return y.d; }), a: o.indexOf(x), say: x.w };
+      return (g && g.ex && g.ex.length ? shuffle(g.ex)[0] : null) || meaning(x);
     };
     return [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (i) { return function () { return item(i); }; });
   }
@@ -851,30 +860,8 @@
       }
     };
   }
-  function drawLearn() {
-    var active = L.items[L.i], modern = active.card != null;
-    if (modern) L.card = active.card;
-    var w = L.l.words[L.card], v = view(), model = w.w + (w.e ? '. ' + w.e : ''), ruTxt = w.ru ? w.ru + (w.rd ? '\n' + w.rd : '') : '';
-    if (modern && !L.teach) {
-      recStop();
-      var speech = !w.pic && !L.c.lang;
-      v.innerHTML = '<div class="player if-vocab-player">'+pTop()+
-        '<article class="if-vocab-word learn-card"><p class="if-vocab-label">NEW WORD · '+(L.card+1)+' / '+L.l.words.length+'</p>'+
-        (w.pic ? '<div class="qpic">'+PIC(w.pic,'pic big')+'</div>' : '')+
-        '<div class="if-vocab-wordhead"><div class="w">'+esc(w.w)+'</div>'+(speech?'':'<button class="if-vocab-audio" id="sy" aria-label="Listen to the word">▶ Listen</button>')+'</div>'+
-        (w.p?'<div class="pos">'+esc(w.p)+'</div>':'')+'<div class="d">'+esc(w.d)+'</div>'+
-        (w.e?'<div class="if-vocab-context"><span class="if-vocab-label">IN CONTEXT</span><p>“'+esc(w.e)+'”</p><button class="if-vocab-example" id="sye" aria-label="Listen to example sentence">▶ Listen to example</button></div>':'')+
-        (w.c?'<div class="patt"><b>'+esc(w.c)+'</b>'+(w.ce?'<span>'+esc(w.ce)+'</span>':'')+'</div>':'')+
-        (ruTxt?ruChip(ruTxt):'')+(speech?sayBox(sayTarget(w.w)):'')+
-        '</article><div class="if-vocab-action"><button class="btn" id="nx">Practise this word →</button></div></div>';
-      bindTop();bindRu();
-      if ($('.say-it')) bindSay(sayTarget(w.w),$('.learn-card .w'));
-      if ($('#sy')) $('#sy').onclick=function(){say(w.w);};
-      if ($('#sye')) $('#sye').onclick=function(){say(w.e);};
-      // No automatic audio: learners can study silently; audio still uses IFVoice.
-      $('#nx').onclick=function(){recStop();try{speechSynthesis.cancel();}catch(e){}L.i++;drawStep();};
-      return;
-    }
+  function drawLearn() {   // teach mode: the whole set, one card after another, on the projector
+    var w = L.l.words[L.card], v = view(), ruTxt = w.ru ? w.ru + (w.rd ? '\n' + w.rd : '') : '';
     recStop();
     v.innerHTML = '<div class="player">' + pTop() + '<div class="learn-card">' + (w.pic ? '<div class="qpic">' + PIC(w.pic, 'pic big') + '</div>' : L.card === 0 ? '<div class="qpic">' + DOODLE(L.c.id, L.u.id, 'doodle lc') + '</div>' : '') +
       '<button class="say" id="sy" aria-label="Listen to the word">🔊</button><div class="w">' + esc(w.w) + '</div>' + (w.p ? '<div class="pos">' + esc(w.p) + '</div>' : '') + '<div class="d">' + esc(w.d) + '</div>' +
@@ -887,9 +874,154 @@
     bindTop(); bindRu(); if ($('.say-it')) bindSay(sayTarget(w.w), $('.learn-card .w')); say(w.w);
     $('#sy').onclick = function () { say(w.w); };
     if ($('#sye')) $('#sye').onclick = function () { say(w.e); };
-    $('#pv').onclick = function () { recStop(); if(modern){if(L.i>0){L.i--;drawStep();}}else{L.card--;drawStep();} };
-    $('#nx').onclick = function () { recStop(); if(modern){L.i++;drawStep();}else if (L.card < L.l.words.length - 1) { L.card++; drawStep(); } else { L.i++; drawStep(); } };
-    if(modern)$('#pv').disabled=L.i===0;
+    $('#pv').onclick = function () { recStop(); L.card--; drawStep(); };
+    $('#nx').onclick = function () { recStop(); if (L.card < L.l.words.length - 1) { L.card++; drawStep(); } else { L.i++; drawStep(); } };
+  }
+  /* ---------- vocabulary practice (26 Dec 2026): one player for every course ----------
+     Which word, when and how: app/vocab-engine.js. New sentences, situations and pictures: app/vocab-bank.js.
+     Here: the screens. The place in a lesson is kept on this device, per account, so a student can close Telegram and carry on. */
+  function vCtx(c, u, words) {
+    var all = words.slice(), bank = (window.IFVocabBank || {})[c.id + '/' + u.id] || {};
+    try { wordsOf(u).forEach(function (w) { if (all.indexOf(w) < 0) all.push(w); }); } catch (e) {}
+    return { words: all, pool: otherWords(c, u), unit: u, level: c.level, lang: c.lang || '', bank: function (w) { return bank[w.w]; } };
+  }
+  function vRu(c, w) { return w.ru && !/^C/.test(c.level || '') && !/ielts/.test(c.id) ? w.ru + (w.rd ? '\n' + w.rd : '') : ''; }
+  function vVoice(w, c) { return w.pic || (c && c.lang) ? w.w : sayTarget(w.w); }   // the same line as on the introduction, so no new recording is needed
+  function vqHead(T) {
+    return '<p class="if-vocab-label">' + T.label + '</p>' + (T.pic ? '<div class="qpic">' + IFX_PIC(T.pic, 'pic big', T.alt) + '</div>' : '') +
+      '<h2 class="qh" tabindex="-1">' + esc(T.q).replace('_____', '<span class="v-gap" role="img" aria-label="gap"></span>') + '</h2>' +
+      (T.lines ? '<div class="v-talk">' + T.lines.map(function (x) { return '<p><b>' + esc(x[0]) + '</b><span>' + esc(x[1]).replace('_____', '<span class="v-gap" role="img" aria-label="gap"></span>') + '</span></p>'; }).join('') + '</div>' : '') +
+      (T.audio ? '<button class="btn v-play" id="vplay">▶ Listen</button>' : '') +
+      (T.clue ? '<p class="v-clue"><span>Meaning</span> ' + esc(T.clue) + '</p>' : '') + (T.ctx ? '<p class="v-clue"><span>Example</span> ' + esc(T.ctx).replace('_____', '<span class="v-gap" role="img" aria-label="gap"></span>') + '</p>' : '') +
+      (T.note ? '<p class="v-card-hint">' + esc(T.note) + '</p>' : '');
+  }
+  function vqBody(T) {
+    if (T.kind === 'mc') return '<div class="opts" role="group" aria-label="Answers">' + T.o.map(function (o, k) { return '<button class="opt" data-k="' + k + '">' + esc(o) + '</button>'; }).join('') + '</div>' + (T.audio ? '<button class="v-quiet" id="vmute">I can’t listen now</button>' : '');
+    if (T.kind === 'pics') return '<div class="opts pics" role="group" aria-label="Pictures">' + T.o.map(function (o, k) { return '<button class="opt" data-k="' + k + '" aria-label="Picture ' + (k + 1) + ': ' + esc(T.alts[k]) + '">' + IFX_PIC(o, 'pic', '') + '</button>'; }).join('') + '</div>' + (T.audio ? '<button class="v-quiet" id="vmute">I can’t listen now</button>' : '');
+    if (T.kind === 'build') return '<div class="v-build ' + T.mode + '"><div class="v-line" id="vline" role="group" aria-label="Your answer"></div><div class="v-bank" id="vbank" role="group" aria-label="' + (T.mode === 'letters' ? 'Letters' : 'Words') + '"></div></div><div class="v-actions"><button class="btn" id="vck" disabled>Check</button><button class="btn ghost" id="vdk">I don’t know</button></div>';
+    return '<label class="v-answer-label" for="gi">Your answer</label><input class="v-answer" id="gi" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" inputmode="text" enterkeyhint="done" placeholder="Type here"><p class="v-hint" id="vhint" role="status"></p><div class="v-actions"><button class="btn" id="vck">Check</button><button class="btn ghost" id="vdk">I don’t know</button></div>' + (T.first ? '<button class="v-quiet" id="vfirst">Show the first letters</button>' : '');
+  }
+  /* onAnswer(ok, {chosen}) is called once. onMute: the student cannot listen now, so the same word is asked another way. */
+  function vqBind(T, ctx, onAnswer, onMute) {
+    var done = false, fin = function (ok, info) { if (done) return; done = true; $$('.player .opt, .player .v-tile, #vck, #vdk, #vmute, #vfirst').forEach(function (b) { b.disabled = true; }); ['#vmute', '#vfirst'].forEach(function (q) { if ($(q)) $(q).hidden = true; }); beep(ok); onAnswer(ok, info || {}); };
+    if ($('#vplay')) { var line = vVoice(T.w, ctx.lang ? { lang: ctx.lang } : null); $('#vplay').onclick = function () { say(line); }; setTimeout(function () { if (!done && $('#vplay')) say(line); }, 300); }
+    if ($('#vmute')) $('#vmute').onclick = function () { if (done) return; done = true; try { speechSynthesis.cancel(); } catch (e) {} onMute(); };
+    $$('.player .opt').forEach(function (b) { b.onclick = function () { var k = +b.dataset.k, ok = k === T.a, all = $$('.player .opt'); all[T.a].classList.add('ok'); if (!ok) b.classList.add('bad'); all.forEach(function (x, i) { if (i === T.a) x.setAttribute('aria-label', (x.getAttribute('aria-label') || x.textContent) + ', correct answer'); }); fin(ok, { chosen: ok ? null : T.words[k] }); }; });
+    if (T.kind === 'build') {
+      var pick = [], full = T.answer.length, sep = T.mode === 'letters' ? '' : ' ';
+      var paint = function () {
+        var html = '', k = 0, slot = function (i) { return pick[i] != null ? '<button class="v-tile in" data-p="' + i + '" aria-label="' + esc(T.tiles[pick[i]]) + ', place ' + (i + 1) + '. Press to take it back">' + esc(T.tiles[pick[i]]) + '</button>' : '<span class="v-slot"></span>'; };
+        if (T.mode === 'letters') T.sizes.forEach(function (n) { html += '<span class="v-word">'; for (var j = 0; j < n; j++) html += slot(k++); html += '</span>'; }); else for (; k < full; k++) html += slot(k);
+        $('#vline').innerHTML = html;
+        $('#vbank').innerHTML = T.tiles.map(function (x, i) { return '<button class="v-tile" data-b="' + i + '"' + (pick.indexOf(i) >= 0 ? ' disabled' : '') + '>' + esc(x) + '</button>'; }).join('');
+        $('#vck').disabled = pick.length !== full;
+        $$('[data-b]').forEach(function (b) { b.onclick = function () { if (done || pick.length >= full) return; pick.push(+b.dataset.b); paint(); var n = pick.length === full ? $('#vck') : $('#vbank .v-tile:not([disabled])'); if (n) n.focus({ preventScroll: true }); }; });
+        $$('[data-p]').forEach(function (b) { b.onclick = function () { if (done) return; pick.splice(+b.dataset.p, 1); paint(); }; });
+      };
+      paint();
+      $('#vck').onclick = function () { var got = pick.map(function (i) { return T.tiles[i]; }).join(sep), ok = norm(got) === norm(T.answer.join(sep)); $('#vline').classList.add(ok ? 'ok' : 'bad'); fin(ok, { typed: got }); };
+      $('#vdk').onclick = function () { fin(false, { skip: true }); };
+    }
+    if (T.kind === 'type') {
+      var gi = $('#gi'), near = 0, check = function () {
+        if (done) return; if (!gi.value.trim()) return gi.focus(); var r = IFVocab.typed(T, gi.value);
+        if (r === 'near' && !near) { near = 1; $('#vhint').textContent = 'Almost! Check the spelling: one letter is not right.'; gi.focus(); return; }
+        gi.disabled = true; gi.classList.add(r === 'ok' ? 'ok' : 'bad'); fin(r === 'ok', { typed: gi.value });
+      };
+      gi.onkeydown = function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); ev.stopPropagation(); check(); } };
+      $('#vck').onclick = check; $('#vdk').onclick = function () { gi.disabled = true; gi.classList.add('bad'); fin(false, { skip: true }); };
+      if ($('#vfirst')) $('#vfirst').onclick = function () { $('#vhint').textContent = T.first; this.hidden = true; gi.focus(); };
+    }
+  }
+  /* after the answer: the word, what it means, the whole sentence, and why the chosen answer is not right */
+  function vqDone(T, ok, info, c, next, extra) {
+    var w = T.w, ru = vRu(c, w), box = $('#v-response'), spoken = !w.pic && !c.lang, ch = info.chosen;
+    if (!box) { box = document.createElement('div'); box.id = 'v-response'; $('.player').appendChild(box); }
+    box.className = 'v-response ' + (ok ? 'ok' : 'bad');
+    var full = T.lines && typeof T.full === 'object' ? T.full.map(function (x) { return '<b>' + esc(x[0]) + ':</b> ' + esc(x[1]); }).join('<br>') : T.full ? '“' + esc(T.full) + '”' : w.e ? '“' + esc(w.e) + '”' : '';
+    box.innerHTML = '<div role="status" aria-live="polite"><strong>' + (ok ? '✓ Correct!' : info.skip ? 'Here is the answer' : '✗ Not quite') + '</strong>' +
+      '<p class="v-ans"><b>' + esc(w.w) + '</b>' + (w.p && w.p !== 'word' ? ' <i>' + esc(w.p) + '</i>' : '') + ' <button class="if-vocab-audio" id="vsay" aria-label="Listen to the word">▶ Listen</button></p><p>' + esc(w.d) + '</p>' + (full ? '<p class="v-full">' + full + '</p>' : '') +
+      (ch ? '<p class="v-why">You chose <b>' + esc(ch.w) + '</b>' + (ch.d ? ': ' + esc(ch.d) : '') + '.</p>' : info.typed && !ok ? '<p class="v-why">You wrote <b>' + esc(info.typed) + '</b>.</p>' : '') + (extra ? '<p class="v-why">' + esc(extra) + '</p>' : '') + '</div>' +
+      (ru ? ruChip(ru) : '') + (spoken ? '<button class="v-quiet" id="vtalk" aria-expanded="false">🎙 Say it aloud (optional)</button><div id="vtalkbox"></div>' : '') +
+      '<button id="vnext" class="btn ' + (ok ? 'ok' : 'bad') + '">Continue →</button>';
+    bindRu(); $('#vsay').onclick = function () { say(vVoice(w, c)); };
+    if ($('#vtalk')) $('#vtalk').onclick = function () { this.hidden = true; $('#vtalkbox').innerHTML = sayBox(sayTarget(w.w)); bindSay(sayTarget(w.w), $('.v-ans b')); };
+    $('#vnext').onclick = function () { this.disabled = true; recStop(); try { speechSynthesis.cancel(); } catch (e) {} next(ok); };
+    $('#vnext').focus({ preventScroll: true }); box.scrollIntoView({ block: 'nearest' });
+  }
+
+  function vfWho() { return ME && ME.user && ME.user.id ? 'u' + IFVocab.hash(ME.user.id).toString(36) : 'guest'; }
+  function vfSave() { try { L.vf.at = Date.now(); localStorage.setItem(L.rk, JSON.stringify(L.vf)); } catch (e) {} }
+  function vfOpen(c, u, ui, l, fresh) {
+    if (!meLoaded) { view().innerHTML = '<p style="text-align:center;margin-top:40px">Loading…</p>'; return; }   // the saved place belongs to the account
+    var Run = IFVocab.Run, rk = 'ifx.vrun.' + vfWho() + '.' + key3(c.id, u.id, l.id), R = null, kid = IFVocab.level(c.level) === 'kid';
+    if (!fresh) try { R = JSON.parse(localStorage.getItem(rk)); } catch (e) {}
+    var again = Run.ok(R, l.words);
+    if (!again) R = Run.start(l.words, { size: kid ? 3 : 4, mix: isDone(c.id, u.id, l.id) });
+    else if (R.q[R.i].a) Run.next(R);   // closed after the answer, before Continue
+    L = { t0: Date.now(), c: c, u: u, ui: ui, l: l, items: [{}], i: 0, total: 0, right: 0, tried: {}, card: 0, teach: false, vf: R, rk: rk, ctx: vCtx(c, u, l.words), note: again && R.i > 0 ? 'resume' : '' };
+    if (R.mute) L.ctx.mute = true;
+    vfSave(); vfDraw();
+  }
+  function vfDraw() {
+    var R = L.vf, it = IFVocab.Run.now(R); recStop();
+    if (!it || R.over) { L.right = R.right; L.total = R.total; try { localStorage.removeItem(L.rk); } catch (e) {} return finish(); }
+    if (it.k === 'new') vfIntro(it); else vfAsk(it);
+    window.scrollTo(0, 0);
+  }
+  // a small line above the task: undo after "I know it", or "start again" after a resume
+  function vfNote() {
+    var R = L.vf, w = IFVocab.Run.canUndo(R) && L.l.words[R.undo.w];
+    if (w) return '<div class="v-note" role="status"><span>“' + esc(w.w) + '” is marked as known. You will get one quick check later.</span><button id="vundo">Undo</button></div>';
+    return L.note === 'resume' ? '<div class="v-note" role="status"><span>You are back where you stopped.</span><button id="vfresh">Start again</button></div>' : '';
+  }
+  function vfBindNote() {
+    if ($('#vundo')) $('#vundo').onclick = function () { var w = L.l.words[L.vf.undo.w]; if (!L.vf.undo.had) IFVocab.Know.unsay(S, w.w); else if (S.vself) delete S.vself[w.w]; IFVocab.Run.undo(L.vf); save(); vfSave(); vfDraw(); };
+    if ($('#vfresh')) $('#vfresh').onclick = function () { vfOpen(L.c, L.u, L.ui, L.l, true); };
+    L.note = '';
+  }
+  function vfIntro(it) {
+    var w = L.l.words[it.w], c = L.c, R = L.vf, Run = IFVocab.Run, v = view(), bank = L.ctx.bank(w) || {}, pic = bank.pic || w.pic, speech = !w.pic && !c.lang, ru = vRu(c, w);
+    var no = R.q.slice(0, R.i + 1).filter(function (x) { return x.k === 'new'; }).length;
+    L.items = [{ k: 'learn' }];
+    v.innerHTML = '<div class="player if-vocab-player">' + pTop() + vfNote() +
+      '<article class="if-vocab-word learn-card"><p class="if-vocab-label">NEW WORD · ' + no + ' / ' + L.l.words.length + '</p>' + (pic ? '<div class="qpic">' + IFX_PIC(pic, 'pic big') + '</div>' : '') +
+      '<div class="if-vocab-wordhead"><div class="w" tabindex="-1">' + esc(w.w) + '</div>' + (speech ? '' : '<button class="if-vocab-audio" id="sy" aria-label="Listen to the word">▶ Listen</button>') + '</div>' +
+      (w.p && w.p !== 'word' ? '<div class="pos">' + esc(w.p) + '</div>' : '') + '<div class="d">' + esc(w.d) + '</div>' +
+      (w.e ? '<div class="if-vocab-context"><span class="if-vocab-label">IN CONTEXT</span><p>“' + esc(w.e) + '”</p><button class="if-vocab-example" id="sye" aria-label="Listen to example sentence">▶ Listen to example</button></div>' : '') +
+      (w.c ? '<div class="patt"><b>' + esc(w.c) + '</b>' + (w.ce && c.lang ? '<span>' + esc(w.ce) + '</span>' : '') + '</div>' : '') +   // the second example is kept for the practice
+      (ru ? ruChip(ru) : '') + (speech ? sayBox(sayTarget(w.w)) : '') + '</article>' +
+      '<div class="if-vocab-action two"><button class="btn ghost" id="vknow">I know it / Next →</button><button class="btn" id="nx">Practise this word</button></div><p class="v-card-hint v-center">You will practise it soon, mixed with other words.</p></div>';
+    bindTop(); bindRu(); vfBindNote();
+    if ($('.say-it')) bindSay(sayTarget(w.w), $('.learn-card .w'));
+    if ($('#sy')) $('#sy').onclick = function () { say(w.w); };
+    if ($('#sye')) $('#sye').onclick = function () { say(w.e); };
+    var leave = function (f) { return function () { recStop(); try { speechSynthesis.cancel(); } catch (e) {} f(); save(); vfSave(); vfDraw(); }; };
+    $('#nx').onclick = leave(function () { Run.learn(R); });
+    // Said, not shown: no XP, no streak, no score. One quick check at the end of the lesson decides.
+    $('#vknow').onclick = leave(function () { var had = !!(S.vk || {})[w.w]; if (!IFVocab.Know.mastered(S, w.w)) IFVocab.Know.say(S, w.w); Run.know(R); R.undo.had = had; });
+  }
+  function vfAsk(it) {
+    var w = L.l.words[it.w], R = L.vf, p = (S.vp || {})[w.w] || {}, v = view();
+    var T = IFVocab.task(w, L.ctx, it.r === 1 ? 1 : 2, R.used, R.last[it.w] || p.f, p.n);
+    L.items = [{ k: 'ex', e: { t: 'mc', q: T.q + (T.clue ? ' (' + T.clue + ')' : ''), o: T.o || [w.w], a: T.a || 0 } }];   // what "Report a problem" sends
+    v.innerHTML = '<div class="player if-vocab-player" data-form="' + T.form + '">' + pTop() + vfNote() + (it.r === 'k' ? '<p class="v-tag">Quick check · you marked this word as known</p>' : it.r === 'x' ? '<p class="v-tag">One more try</p>' : '') +
+      '<article class="v-question">' + vqHead(T) + '</article>' + vqBody(T) + '</div>';
+    bindTop(); vfBindNote();
+    vqBind(T, L.ctx, function (ok, info) {
+      var said = it.r === 'k', first = IFVocab.Run.answer(R, ok, T.form);
+      if (first) IFVocab.Know.seen(S, w.w, ok, T.form);
+      save(); vfSave(); if ($('#vundo')) $('.v-note').remove();
+      vqDone(T, ok, info, L.c, function () { IFVocab.Run.next(R); vfSave(); vfDraw(); }, !ok && said ? 'We put this word back in your practice.' : !ok && it.r !== 'x' ? 'You will see this word again soon.' : '');
+    }, function () { L.ctx.mute = true; R.mute = 1; vfSave(); vfDraw(); });
+    var h = $('.v-question .qh'); if (h && T.kind !== 'type') h.focus({ preventScroll: true });
+  }
+  function vfSummary() {
+    var R = L.vf, K = IFVocab.Know, ws = L.l.words, box = view().querySelector('.done-box'); if (!box) return;
+    var row = function (w, i) { return '<li><span><b>' + esc(w.w) + '</b><small>' + esc(w.d) + '</small></span><em class="' + (R.miss[i] ? 'weak' : 'good') + '">' + (R.miss[i] ? 'Practise again' : K.mastered(S, w.w) ? '★ Mastered' : K.self(S, w.w) ? 'You said you know it' : 'Learning') + '</em>' + (K.self(S, w.w) ? '<button class="v-quiet" data-back="' + i + '">Put back</button>' : '') + '</li>'; };
+    box.insertAdjacentHTML('beforeend', '<section class="v-sum"><h3>Your words</h3><ul>' + ws.map(row).join('') + '</ul><p><a class="btn ghost sm" href="#/lesson/' + L.c.id + '/' + L.u.id + '/' + L.l.id + '" id="vagain">Practise this set again</a> <a class="btn ghost sm" href="#/words/' + L.c.id + '/' + encodeURIComponent(L.u.id) + '">All words of this unit</a></p></section>');
+    $$('[data-back]').forEach(function (b) { b.onclick = function () { var w = ws[+b.dataset.back]; K.unsay(S, w.w); save(); b.previousElementSibling.textContent = 'Learning'; b.remove(); }; });
+    var c = L.c, u = L.u, ui = L.ui, l = L.l; $('#vagain').onclick = function (e) { e.preventDefault(); document.body.classList.add('in-lesson', 'if-vocab-study'); vfOpen(c, u, ui, l, true); };
   }
   function drawTalk() {
     var u = L.u, qs = u.talk && u.talk.length ? u.talk : ['Talk for about a minute about this topic: “' + u.title + '”. Give your own examples.', 'Then tell a short story or give your opinion using the new words.'];
@@ -1381,22 +1513,8 @@
     var items = [];
     document.body.classList.toggle('if-vocab-study',l.type==='vocab'&&!teach);
     if (l.type === 'vocab') {
-      if (teach || !l.words || !l.words.length) { items.push({ k: 'learn' }); items = items.concat(vocabEx(l.words, otherWords(c, u))); }
-      else {
-        var pool = otherWords(c,u), kid = l.words[0].pic;
-        l.words.forEach(function(w,i){
-          items.push({k:'learn',card:i});
-          if(kid || !w.d || !w.w) return;
-          var seen = {}; seen[w.d]=1;
-          var wrong=shuffle(l.words.concat(pool || []).filter(function(x){
-            if(!x || !x.d || x.w===w.w || seen[x.d])return false;seen[x.d]=1;return true;
-          })).slice(0,2).map(function(x){return x.d;});
-          if(wrong.length<2) return;
-          var opts=shuffle([w.d].concat(wrong));
-          items.push({k:'ex',e:{t:'mc',q:'What does “'+w.w+'” mean?',o:opts,a:opts.indexOf(w.d),say:w.w,why:w.e||w.d}});
-        });
-        items=items.concat(vocabEx(l.words,pool)); // delayed mixed review; incorrect attempts are retried normally
-      }
+      if (!teach && l.words && l.words.length) return vfOpen(c, u, ui, l);   // introductions, then spaced, varied recall
+      items.push({ k: 'learn' }); items = items.concat(vocabEx(l.words, otherWords(c, u)));
     }
     if (l.gen) l.ex = l.gen.map(function (f) { return f(); });   // fresh numbers every time
     if (l.type === 'context') { L0c = c; items = contextEx(u).map(function (e) { return { k: 'ex', e: e }; }); }
@@ -1496,9 +1614,10 @@
   function vocabEx(words, pool) {
     if (words[0] && words[0].pic) return kidsEx(words);
     var w = shuffle(words), out = []; pool = pool || [];
-    w.slice(0, 4).forEach(function (x) { var o = shuffle([x].concat(shuffle(words.filter(function (y) { return y !== x; })).slice(0, 2))); out.push({ k: 'ex', e: { t: 'mc', q: 'What does “' + x.w + '” mean?', o: o.map(function (y) { return y.d; }), a: o.indexOf(x), say: x.w } }); });
+    var near = function (x, o) { var d = IFVocab.distract(x, words, pool, 2, o); return shuffle([x].concat(d.length === 2 ? d : shuffle(words.filter(function (y) { return y !== x && y.d !== x.d; })).slice(0, 2))); };
+    w.slice(0, 4).forEach(function (x) { var o = near(x, { def: true }); out.push({ k: 'ex', e: { t: 'mc', q: 'What does “' + x.w + '” mean?', o: o.map(function (y) { return y.d; }), a: o.indexOf(x), say: x.w } }); });
     w.slice(4, 8).forEach(function (x) {
-      var o = shuffle([x].concat(shuffle(words.filter(function (y) { return y !== x; })).slice(0, 2))), g = gapOf(x.w, x.e);
+      var o = near(x), g = gapOf(x.w, x.e);
       if (g) o = shuffle([x].concat(gapWrong(x, words, pool, x.e)));
       if (g) out.push({ k: 'ex', e: { t: 'mc', q: g, o: o.map(function (y) { return y.w; }), a: o.indexOf(x), why: x.e } });
       else out.push({ k: 'ex', e: { t: 'mc', q: 'Which word or phrase means: “' + x.d + '”?', o: o.map(function (y) { return y.w; }), a: o.indexOf(x), say: x.w, why: x.e || '' } });
@@ -1507,12 +1626,12 @@
     return out;
   }
   function pTop() {
-    var p = L.items.length ? Math.round(L.i / L.items.length * 100) : 0;
+    var p = L.vf ? IFVocab.Run.pct(L.vf) : L.items.length ? Math.round(L.i / L.items.length * 100) : 0;
     return '<div class="p-top"><button class="x pback" id="px" aria-label="Back">← Back</button><div class="bar" role="progressbar" aria-label="Lesson progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+p+'"><i style="width:' + p + '%"></i></div>' + (access().teacher ? '<button class="chip' + (L.teach ? ' on' : '') + '" id="tm">👩‍🏫 ' + esc(t('teach')) + '</button>' : '') + (canReport() ? '<button class="x" id="qrep" title="Report a problem with this question" aria-label="Report a problem with this question" style="padding:6px 10px;opacity:.55;font-size:15px">⚑</button>' : '') + '</div><p class="p-title">' + esc(TYPE[L.l.type]) + ' · ' + esc(L.l.title) + '</p>';
   }
   function bindTop() {
     $('#px').onclick = function () { document.body.classList.remove('teach'); go('#/course/' + L.c.id); };
-    var tm = $('#tm'); if (tm) tm.onclick = function () { L.teach = !L.teach; document.body.classList.toggle('teach', L.teach); document.body.classList.toggle('if-vocab-study', L.l.type==='vocab'&&!L.teach); drawStep(); };
+    var tm = $('#tm'); if (tm) tm.onclick = function () { if (L.l.type === 'vocab') return vLesson(L.c.id, L.u.id, L.l.id, !L.teach); L.teach = !L.teach; document.body.classList.toggle('teach', L.teach); document.body.classList.toggle('if-vocab-study', L.l.type==='vocab'&&!L.teach); drawStep(); };
     var qr = $('#qrep'); if (qr) qr.onclick = reportAsk;
   }
   /* "Report a problem with this question" (director, 26 Nov 2026: moved off the answer bar, where students pressed it by
@@ -1804,7 +1923,7 @@
   }
   /* ---------- lessons in the new design (app/lessons/<name>/): one task per screen, in a shadow root so the styles stay
      apart; progress goes through record() above, so XP, streak and the account work exactly as for every other lesson ---------- */
-  var IXC_LESSONS = { 'ielts/u1/v': 'ielts-change' }, IXC = null, IXC_V = 1;
+  var IXC_LESSONS = { 'ielts/u1/v': 'ielts-change' }, IXC = null, IXC_V = 2;
   function ixcBack() { var h = $('#ixc-host'); return h && h.shadowRoot ? h.shadowRoot.querySelector('#px') : null; }
   function ixcClose() { if (IXC) { try { IXC.unmount(); } catch (e) {} IXC = null; document.body.classList.remove('in-lesson'); } }
   function ixcLoad(name) {
@@ -1826,6 +1945,7 @@
         test: { audio: qs.get('audio') === 'off', mic: qs.get('mic') === 'denied', motion: qs.get('motion') === 'off' },
         load: function () { try { return JSON.parse(localStorage.getItem(RK)); } catch (e) { return null; } },
         save: function (run) { try { if (run) localStorage.setItem(RK, JSON.stringify(run)); else localStorage.removeItem(RK); } catch (e) {} },
+        know: function (w, yes) { if (yes) { if (!IFVocab.Know.mastered(S, w)) IFVocab.Know.say(S, w); } else if (S.vself && S.vself[w]) IFVocab.Know.unsay(S, w); else return; save(); },
         complete: function (right, total) { var r = record(c, u, l, right, total, t0); return { score: r.score, xp: r.xp, first: r.first, streak: S.streak }; }
       });
     }).catch(function () { var host = $('#ixc-host'); if (host) host.outerHTML = '<div class="player" style="text-align:center"><p>This lesson could not load. Check your connection and try again.</p><p><a class="btn gold" href="' + esc(here) + '" onclick="location.reload();return false">Try again</a></p></div>'; document.body.classList.remove('in-lesson'); });
@@ -1842,6 +1962,7 @@
       '<div class="bar" style="max-width:420px;margin:0 auto 6px;height:12px;background:var(--line)"><i style="width:' + st.p + '%"></i></div><p style="color:var(--soft);font-size:14px">' + esc(L.c.title) + ': ' + st.p + '%</p>' +
       '<p style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px"><a class="btn ghost" href="#/course/' + L.c.id + '">Course map</a>' +
       (nx ? (unlocked(nx.ui, L.c.id) ? '<a class="btn gold" href="#/lesson/' + L.c.id + '/' + nx.u.id + '/' + nx.l.id + '">Next: ' + esc(nx.l.title) + ' →</a>' : '<a class="btn gold" href="/me/#/upgrade">🔒 Unlock the next unit</a>') : '<a class="btn gold" href="#/courses">🎉 Course complete — next level</a>') + '</p></div>';
+    if (L.vf) vfSummary();
     confetti(score >= 50 ? 120 : 40);
     setNav('courses');
   }
@@ -2195,7 +2316,7 @@
   function contextEx(u) {
     var all = unitWords(u), ok = shuffle(all.filter(inEx)), out = [], used = {};
     var pick = function (n, f) { var r = []; ok.forEach(function (w) { if (r.length < n && !used[w.w] && (!f || f(w))) { used[w.w] = 1; r.push(w); } }); return r; };
-    var three = function (x) { return shuffle([x].concat(shuffle(all.filter(function (y) { return y !== x; })).slice(0, 2))); };
+    var three = function (x) { var d = IFVocab.distract(x, all, [], 2, { text: x.e }); return shuffle([x].concat(d.length === 2 ? d : shuffle(all.filter(function (y) { return y !== x; })).slice(0, 2))); };
     pick(3).forEach(function (x) { var o = three(x); out.push({ t: 'mc', q: 'Listen. Which word or phrase do you hear?', listen: x.e, o: o.map(function (y) { return y.w; }), a: o.indexOf(x), why: x.e }); });
     pick(3).forEach(function (x) { var m = inEx(x); out.push({ t: 'gap', h: 'Listen and write the missing word or phrase.', listen: x.e, q: x.e.replace(m, '___'), a: [m, x.w], why: x.e }); });
     pick(2).forEach(function (x) {

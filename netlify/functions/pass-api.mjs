@@ -8,6 +8,7 @@
 // The full name stays in the store; the public answer carries the first name only.
 import { getStore } from '@netlify/blobs';
 import { tgAccount } from '../lib/tgauth.mjs';
+import { keepOut, wall } from '../lib/investor-wall.mjs';
 import { getUser } from '@netlify/identity';
 import { refreshSession } from '../lib/refresh.mjs';   // never deletes the sign-in cookies (parallel requests)
 import { isStaff } from '../lib/codes.mjs';
@@ -27,12 +28,12 @@ const newCode = () => Array.from({ length: 8 }, () => ABC[randomInt(ABC.length)]
 async function staff(req) {
   let user = null; try { user = (await tgAccount(req)) || (await refreshSession().catch(() => null), await getUser()); } catch {}
   if (!user) return null;
-  const profile = (await U().get(`u/${user.id}/profile`, { type: 'json' })) || null;
+  const profile = keepOut((await U().get(`u/${user.id}/profile`, { type: 'json' })) || null);
   return profile && isStaff(profile.role) ? { user, profile } : false;
 }
 const state = p => p.ended ? 'ended' : !p.started ? 'not opened yet' : Date.parse(p.until) < Date.now() ? 'finished' : 'active';
 
-export default async (req) => {
+export default wall(async (req) => {
   const path = new URL(req.url).pathname.replace(/^\/api\/pass\/?/, '');
   const body = req.method === 'POST' ? await req.json().catch(() => ({})) : {};
 
@@ -99,5 +100,5 @@ export default async (req) => {
   }
   const left = p.ended || !p.until ? 0 : Math.max(0, Date.parse(p.until) - Date.now());
   return json({ first: p.name.split(' ')[0], level: p.level, show: left ? p.show : [], until: p.until || null, left, days: p.days });
-};
+});
 export const config = { path: ['/api/pass', '/api/pass/*'] };
