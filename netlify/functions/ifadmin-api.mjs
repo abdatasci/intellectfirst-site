@@ -454,6 +454,16 @@ export default async (req) => {
       const { backfill } = await import('../lib/payreceipt.mjs');
       return json(await backfill(months, { max: Math.max(1, Math.min(15, +b.max || 8)), dry: !!b.dry, sids: Array.isArray(b.sids) ? b.sids : null }));
     }
+    if (path === 'receipt/list' && method === 'GET') {   // ?sid=&month=: one student's receipts for a month (read only)
+      const sid = url.searchParams.get('sid') || '', month = url.searchParams.get('month') || '';
+      if (!/^[\w-]+$/.test(sid) || !/^\d{4}-\d{2}$/.test(month)) return fail(400, 'bad');
+      const { receiptsFor } = await import('../lib/payreceipt.mjs'); return json({ sid, month, receipts: await receiptsFor(sid, month) });
+    }
+    if (path === 'receipt/quietfix' && method === 'POST') {   // the director's correction of a duplicate entry, without a message to the family
+      const b = await req.json().catch(() => ({})); const { quietCorrect } = await import('../lib/payreceipt.mjs');
+      const r = await quietCorrect({ sid: b.sid, month: b.month, nos: b.nos, expect: b.expect, patch: b.patch, reason: b.reason, by: 'Director (via Claude)' });
+      return json(r, r.error ? 409 : 200);
+    }
     if (path === 'receipt/reissue' && method === 'POST') {   // {sid, month}: one receipt for everything paid that month (old ones cancelled)
       const b = await req.json().catch(() => ({})); if (!/^[\w-]+$/.test(String(b.sid || '')) || !/^\d{4}-\d{2}$/.test(String(b.month || ''))) return fail(400, 'bad');
       const { reissue } = await import('../lib/payreceipt.mjs'); return json(await reissue(b.sid, b.month));
