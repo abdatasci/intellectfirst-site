@@ -58,6 +58,9 @@ Three volumes: sounds, music, voice. Captions. Voices are saved natural recordin
 - A slow phone gets a lighter picture by itself (fewer dots, then no shadows). Rules and times never change with it.
 - Leaving the page pauses a game played alone. Live games come back into the same room.
 
+- A 3D game needs a 2D picture of itself. It is the same game: same code, questions, save and stars; only the drawing changes. `IFG.start(load, { name, flat, more })` shows one message with the true reason (no 3D on this device, 3D that fails, a lost file, no internet, a mistake in the game) and one button, "Play in 2D". Address: `?view=2d` (`?view=classic` works too); it is remembered and can be changed in the settings.
+- Never say "check your internet" unless a file was lost or the device is offline. Extras that a game can do without (voice of the day, class service) carry `data-extra` and never stop it.
+
 ## 10. Safety for children
 No chat between strangers, no real names needed, no links out, no shop, no countdown that pushes a child to stay.
 

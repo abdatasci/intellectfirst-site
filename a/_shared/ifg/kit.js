@@ -22,7 +22,7 @@ window.IFG = window.IFG || (function () {
   G.icon = function (k) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.300" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + (P[k] || '') + '</svg>'; };
 
   /* ---------- settings ---------- */
-  var KEY = 'ifg.settings.v1', BASE = { sfx: 80, music: 45, voice: 100, captions: true, haptics: true, motion: 'auto', text: 'normal', contrast: 'auto', quality: 'auto', steer: 'buttons', hand: 'right', sens: 100, speed: 100, keys: {} }, V = Object.assign({}, BASE, store.get(KEY, {})), ears = [];
+  var KEY = 'ifg.settings.v1', BASE = { sfx: 80, music: 45, voice: 100, captions: true, haptics: true, motion: 'auto', text: 'normal', contrast: 'auto', quality: 'auto', view: 'auto', steer: 'buttons', hand: 'right', sens: 100, speed: 100, keys: {} }, V = Object.assign({}, BASE, store.get(KEY, {})), ears = [];
   function paint() { H.setAttribute('data-ifg-motion', G.calm() ? 'less' : 'full'); H.setAttribute('data-ifg-text', V.text); H.setAttribute('data-ifg-contrast', V.contrast); }
   G.calm = function () { return V.motion === 'less' || (V.motion !== 'full' && mq('(prefers-reduced-motion:reduce)')); };
   var set = function (k, v) { V[k] = v; store.set(KEY, V); paint(); ears.forEach(function (f) { f(k, v); }); };
@@ -33,9 +33,10 @@ window.IFG = window.IFG || (function () {
   var ROWS = {
     sfx: ['Sound effects', 'Engines, clicks, the crowd', 'range'], music: ['Music and background', '', 'range'], voice: ['Voices', 'People and the narrator', 'range'], captions: ['Captions', 'Show spoken words on the screen', 'sw'], haptics: ['Vibration', 'On phones and controllers that can', 'sw'],
     steer: ['Steering', 'How you drive on a touch screen', [['buttons', 'Arrows'], ['stick', 'Thumb stick'], ['halves', 'Tap a side']]], hand: ['Main buttons', 'Which thumb', [['left', 'Left hand'], ['right', 'Right hand']]], sens: ['Steering strength', '', 'range', 50, 150], speed: ['Game speed', 'Slower gives you more time', 'range', 60, 100],
-    text: ['Text size', '', [['normal', 'Normal'], ['large', 'Large'], ['xl', 'Extra large']]], contrast: ['Contrast', '', [['auto', 'Normal'], ['more', 'High']]], motion: ['Movement', 'Less: no shaking, sweeping or speed effects', [['auto', 'Same as phone'], ['full', 'Full'], ['less', 'Less']]], quality: ['Picture', 'Simple keeps older phones smooth', [['auto', 'Automatic'], ['low', 'Simple'], ['high', 'Best']]]
+    text: ['Text size', '', [['normal', 'Normal'], ['large', 'Large'], ['xl', 'Extra large']]], contrast: ['Contrast', '', [['auto', 'Normal'], ['more', 'High']]], motion: ['Movement', 'Less: no shaking, sweeping or speed effects', [['auto', 'Same as phone'], ['full', 'Full'], ['less', 'Less']]], quality: ['Picture', 'Simple keeps older phones smooth', [['auto', 'Automatic'], ['low', 'Simple'], ['high', 'Best']]], view: ['3D or 2D', '2D works on every device. Same game, same stars', [['auto', '3D'], ['2d', '2D']]]
   };
   function row(k) {
+    if (k === 'view' && !G.webgl2()) return el('div', 'ifg-set', '<div><span>2D picture</span><small>This device cannot show the 3D picture</small></div>');
     var r = ROWS[k], n = el('div', 'ifg-set'), id = 'ifg-' + k; n.appendChild(el('div', '', '<span id="' + id + '">' + r[0] + '</span>' + (r[1] ? '<small>' + r[1] + '</small>' : '')));
     if (r[2] === 'range') { var i = el('input'); i.type = 'range'; i.min = r[3] || 0; i.max = r[4] || 100; i.step = 5; i.value = V[k]; i.setAttribute('aria-labelledby', id); i.oninput = function () { set(k, +i.value); }; i.onchange = function () { if (k === 'sfx') cue('ok'); }; n.appendChild(i); }
     else if (r[2] === 'sw') { var s = el('button', 'ifg-sw'); s.type = 'button'; s.setAttribute('role', 'switch'); s.setAttribute('aria-labelledby', id); s.setAttribute('aria-checked', !!V[k]); s.onclick = function () { set(k, !V[k]); s.setAttribute('aria-checked', !!V[k]); cue('tick'); haptic('tap'); }; n.appendChild(s); }
@@ -50,7 +51,7 @@ window.IFG = window.IFG || (function () {
   function openSettings(extra, onClose) {
     extra = extra || []; return G.sheet('Settings', function (b, d) {
       var part = function (t, L) { if (!L.length) return; b.appendChild(el('h3', '', t)); L.forEach(function (k) { b.appendChild(row(k)); }); };
-      part('Sound', ['sfx'].concat(extra.indexOf('music') >= 0 ? ['music'] : [], ['voice', 'captions', 'haptics'])); part('Controls', extra.filter(function (k) { return ROWS[k] && k !== 'music'; })); if (I.names && I.names.length) keyRows(b); part('Seeing and moving', ['text', 'contrast', 'motion', 'quality']);
+      part('Sound', ['sfx'].concat(extra.indexOf('music') >= 0 ? ['music'] : [], ['voice', 'captions', 'haptics'])); part('Controls', extra.filter(function (k) { return ROWS[k] && k !== 'music' && k !== 'view'; })); if (I.names && I.names.length) keyRows(b); part('Seeing and moving', ['text', 'contrast', 'motion'].concat(extra.indexOf('view') >= 0 ? ['view'] : [], G.flat() ? [] : ['quality']));
       var r = el('button', 'ifg-btn', G.icon('again') + 'Put everything back'); r.type = 'button'; r.style.marginTop = '20px'; r.onclick = function () { G.settings.reset(); I.build(); d.close(); openSettings(extra, onClose); }; b.appendChild(r);
     }, onClose);
   }
@@ -118,13 +119,39 @@ window.IFG = window.IFG || (function () {
   /* ---------- loading, coming back, and pictures for every phone ---------- */
   G.load = function (o) {
     var n = el('div', 'ifg ifg-load', '<div class="ifg-title">' + esc(o.title || '') + '</div><p>' + esc(o.tip || '') + '</p><div class="ifg-bar" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100"><i></i></div><p class="ifg-small" role="status"></p>'), bar = n.querySelector('.ifg-bar'), msg = n.querySelector('[role=status]'), T = setTimeout(function () { msg.textContent = 'Still loading. A slow connection can take a little longer.'; }, 8000); if (o.cover) n.style.setProperty('--cover', 'url("' + o.cover + '")'); D.body.appendChild(n);
-    return { node: n, to: function (v) { bar.firstChild.style.setProperty('--v', v); bar.setAttribute('aria-valuenow', Math.round(v * 100)); }, done: function () { clearTimeout(T); this.to(1); n.classList.add('done'); setTimeout(function () { n.remove(); }, 900); }, fail: function (m, again) { clearTimeout(T); bar.hidden = true; msg.textContent = ''; var p = el('p', 'ifg-h2', esc(m)), b = el('button', 'ifg-btn ifg-go', G.icon('again') + 'Try again'); b.type = 'button'; b.style.justifySelf = 'start'; b.onclick = again || function () { location.reload(); }; n.appendChild(p); n.appendChild(b); b.focus(); } };
+    return { node: n, to: function (v) { bar.firstChild.style.setProperty('--v', v); bar.setAttribute('aria-valuenow', Math.round(v * 100)); }, done: function () { clearTimeout(T); this.to(1); n.classList.add('done'); setTimeout(function () { n.remove(); }, 900); }, failed: false,
+      /* one problem, one message: the first reason stays, a later one never lands on top of it.
+         o: { say: a second line, go: the button's words, icon, more: [[words, address]] } */
+      fail: function (m, again, o) {
+        if (this.failed) return; this.failed = true; o = o || {}; clearTimeout(T); bar.hidden = true; msg.hidden = true; n.querySelectorAll('p')[0].hidden = true; var c = el('div', 'ifg-fail', '<p class="ifg-h2">' + esc(m) + '</p>' + (o.say ? '<p>' + esc(o.say) + '</p>' : '')), d = el('div'), b = el('button', 'ifg-btn ifg-go', G.icon(o.icon || 'again') + esc(o.go || 'Try again'));
+        c.setAttribute('role', 'alert'); b.type = 'button'; b.onclick = again || function () { location.reload(); }; d.appendChild(b); (o.more || []).forEach(function (q) { var a = el('a', 'ifg-btn', esc(q[0])); a.href = q[1]; d.appendChild(a); }); c.appendChild(d); n.appendChild(c); b.focus();
+      } };
   };
   var note = null; G.note = function (t, act, f) { if (note) note.remove(); note = el('div', 'ifg ifg-note', '<span>' + esc(t) + '</span>'); note.setAttribute('role', 'status'); if (act) { var b = el('button', '', esc(act)); b.type = 'button'; b.onclick = function () { note.remove(); note = null; f && f(); }; note.appendChild(b); } D.body.appendChild(note); var me = note; if (!act) setTimeout(function () { if (note === me) { me.remove(); note = null; } }, 3800); return me; };
   W.addEventListener('offline', function () { G.note('You are offline. Your game carries on.'); }); W.addEventListener('online', function () { G.note('You are back online.'); });
   G.quality = function () { var q = V.quality; if (q === 'low' || q === 'high') return q; try { q = new URLSearchParams(location.search).get('q'); if (/^(low|mid|high)$/.test(q)) return q; } catch (e) {} var c = navigator.hardwareConcurrency || 4, m = navigator.deviceMemory || 4; return c <= 2 || m <= 2 ? 'low' : mq('(pointer:coarse)') || c <= 4 ? 'mid' : 'high'; };
   G.webgl = function () { try { var c = D.createElement('canvas'), g = c.getContext('webgl2') || c.getContext('webgl'); if (!g) return false; var x = g.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); return true; } catch (e) { return false; } };
-  G.guard = function (canvas, back) { canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); G.note('The picture stopped.', 'Start it again', back || function () { location.reload(); }); }); };
+  /* 3D needs WebGL 2. Without it, or when the player prefers it, a game draws itself in 2D: same rules, same save. */
+  var gl2 = null; G.webgl2 = function () { if (gl2 === null) try { var g = D.createElement('canvas').getContext('webgl2'), x = g && g.getExtension('WEBGL_lose_context'); gl2 = !!g; if (x) x.loseContext(); } catch (e) { gl2 = false; } return gl2; };
+  var asked = function () { try { return /^(2d|classic)$/.test(new URLSearchParams(location.search).get('view')); } catch (e) { return false; } };
+  G.flat = function () { return asked() || V.view === '2d'; };
+  G.goFlat = function (on) { set('view', on === false ? 'auto' : '2d'); var u = new URL(location.href); if (on === false) u.searchParams.delete('view'); else u.searchParams.set('view', '2d'); location.replace(u.href); };   // the address too, for browsers that keep nothing
+  /* The start of a game that needs 3D: watches for a lost file, a device without 3D and a 3D picture that will not start, and says which one it is.
+     o: { name: 'race', flat: 'The 2D race …', more: [[words, address]] }  → { stop: true when the game must not start, broke(error) } */
+  G.start = function (load, o) {
+    var s = { stop: false, on: true, broke: function (e) {
+      if (!s.on) return; s.stop = true; if (e && W.console) console.error(e);
+      if (!G.flat()) load.fail('The 3D ' + o.name + ' did not start on this device.', G.goFlat, { say: o.flat, go: 'Play in 2D', icon: 'play', more: o.more });
+      else load.fail('The ' + o.name + ' did not start.', null, { say: 'This is a mistake in the game, not in your internet. Your stars are safe.', more: o.more });
+    }, ready: function () { s.on = false; } };
+    W.addEventListener('error', function (e) {
+      var t = e.target; if (!s.on) return; if (t && t.tagName === 'SCRIPT') { if (t.hasAttribute('data-extra')) return; s.stop = true; return load.fail(navigator.onLine === false ? 'You are offline.' : 'A part of the game did not arrive.', null, { say: navigator.onLine === false ? 'Connect to the internet, then try again.' : 'Check your internet, then try again.', more: o.more }); }
+      if (e.error) s.broke(e.error);
+    }, true);
+    if (!G.flat() && !G.webgl2()) { s.stop = true; load.fail('This device cannot show the 3D ' + o.name + '.', G.goFlat, { say: o.flat, go: 'Play in 2D', icon: 'play', more: o.more }); }
+    return s;
+  };
+  G.guard = function (canvas, back) { canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); G.note('The 3D picture stopped.', 'Start it again', back || function () { location.reload(); }); }); };
   G.wipe = function (mid) { var w = el('div', 'ifg-wipe in'); D.body.appendChild(w); setTimeout(function () { try { mid(); } finally { w.className = 'ifg-wipe out'; setTimeout(function () { w.remove(); }, 420); } }, G.calm() ? 0 : 330); };
 
   /* ---------- the locker: looks only, earned by playing ---------- */

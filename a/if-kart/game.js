@@ -7,6 +7,7 @@
    "Live race": everybody with the PIN drives at the same moment (live.js, through the IF Live rooms). */
 (function () {
   'use strict';
+  if (window.KARTSTART && KARTSTART.stop) return;   // the start screen has already said why (no 3D here, or a lost file)
   var $ = function (s) { return document.querySelector(s); };
   var store = { get: function (k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
   var SAVE = store.get('ifkart') || {}, IFG = window.IFG, KW = window.KARTWORLD, QL = IFG.quality(), MOVES = new URLSearchParams(location.search);
@@ -96,9 +97,10 @@
   function engineOn(on) { if (on && !engine) engine = IFG.sound.engine(); if (!on && engine) { engine.stop(); engine = null; } }
 
   /* ---------------- three.js scene ---------------- */
-  var canvas = $('#c'), renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: QL !== 'low', powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(QL === 'low' ? 1 : QL === 'mid' ? 1.5 : 1.75, window.devicePixelRatio || 1)); IFG.guard(canvas);
-  var LOOK = new IFLook.Look(renderer); if (QL === 'low') LOOK.noShadow = true;   // shared drawing layer: sky, light, materials (a/_shared/look3d.js)
+  /* FL: the same race drawn in 2D (flat.js), for devices without 3D or players who prefer it */
+  var canvas = $('#c'), FL = IFG.flat() ? KARTFLAT(canvas) : null, renderer = FL ? FL.renderer : new THREE.WebGLRenderer({ canvas: canvas, antialias: QL !== 'low', powerPreference: 'high-performance' });
+  renderer.setPixelRatio(Math.min(QL === 'low' ? 1 : QL === 'mid' ? 1.5 : 1.75, window.devicePixelRatio || 1)); if (!FL) IFG.guard(canvas);
+  var LOOK = FL ? FL.look : new IFLook.Look(renderer); if (QL === 'low') LOOK.noShadow = true;   // shared drawing layer: sky, light, materials (a/_shared/look3d.js)
   if (THREE.SRGBColorSpace) renderer.outputColorSpace = THREE.SRGBColorSpace;
   var scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(62, 1, 0.1, 900);
   function resize() { var w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = w < h ? 78 : 62; frameShift(); camera.updateProjectionMatrix(); }
@@ -127,6 +129,7 @@
     var P = [], T = [], N = [];
     for (var k = 0; k < SAMPLES; k++) { var u = k / SAMPLES, p = curve.getPointAt(u), t = curve.getTangentAt(u).setY(0).normalize(); P.push(p); T.push(t); N.push(new THREE.Vector3(-t.z, 0, t.x)); }
     TRACK = { curve: curve, len: len, P: P, T: T, N: N };
+    if (FL) { FL.track({ TRACK: TRACK, SAMPLES: SAMPLES, ROAD_W: ROAD_W, lv: lv, seed: seed, th: th, deco: th.deco, world: WORLDID, stands: KW.STANDS, at0: place(new THREE.Object3D(), 0, 0, 0), mulberry: mulberry, nearTrack: nearTrack }); buildBoxes(); return; }
     // ground
     var gt = canvasTex(512, 512, function (x, w, h) {
       x.fillStyle = th.grass; x.fillRect(0, 0, w, h);
@@ -237,6 +240,7 @@
 
   /* ---------------- karts ---------------- */
   function makeKart(d, name, look) {
+    if (FL) return FL.kart(d, name, look);
     look = look || {}; var paintC = look.paint && look.paint[3]; if (paintC) d = Object.assign({}, d, { kart: paintC });
     var k = new THREE.Group(), body = new THREE.Group(), RB = IFLook.rbox, pt = IFLook.paint(d.kart), ink = mat(0x20222e), chrome = IFLook.mat({ color: 0xd9dee6, metalness: .9, roughness: .22 }), rimM = look.rim ? IFLook.mat({ color: look.rim[3], metalness: .55, roughness: .3 }) : chrome, cream = IFLook.paint(0xffffff); k.add(body);
     var add = function (g, m, x, y, z, rx, ry, rz) { var o = mesh(g, m, true); o.receiveShadow = true; o.position.set(x, y, z); if (rx || ry || rz) o.rotation.set(rx || 0, ry || 0, rz || 0); body.add(o); return o; };
@@ -384,14 +388,17 @@
     var lu = uOf(me.dist + 14), li = Math.floor(lu * SAMPLES) % SAMPLES, lp = TRACK.P[li], ln = TRACK.N[li];
     camera.lookAt(lp.x + ln.x * me.x * .6, 1.6, lp.z + ln.z * me.x * .6);
     camera.fov += ((innerWidth < innerHeight ? 78 : 62) + (me.turbo > 0 && !calm ? 10 : 0) - camera.fov) * Math.min(1, dt * 4); camera.updateProjectionMatrix();
-    var done = Math.min(1, Math.max(0, me.dist / TRACK.len) / (R.laps - .4)); LOOK.want = done; KW.tick(dt, done, { look: LOOK, scene: scene, camera: camera, me: me.k.position, u: uOf(me.dist), road: ROADM, calm: calm, cheer: me.done ? 1 : 0 }); LOOK.tick(dt, me.k.position); glowLamps(); dust(dt, me); if (SNOW) SNOW.tick(camera.position, Math.min(1, .25 + LOOK.k));   // the race starts in daylight and ends at dusk
+    var done = Math.min(1, Math.max(0, me.dist / TRACK.len) / (R.laps - .4)); LOOK.want = done; airTick(dt, done, { look: LOOK, scene: scene, camera: camera, me: me.k.position, u: uOf(me.dist), road: ROADM, calm: calm, cheer: me.done ? 1 : 0 }); LOOK.tick(dt, me.k.position); glowLamps(); dust(dt, me); if (SNOW) SNOW.tick(camera.position, Math.min(1, .25 + LOOK.k));   // the race starts in daylight and ends at dusk
     if (engine) engine.set(me.v / MAXV, me.turbo > 0 ? 1 : 0);
     hud();
   }
+  function airTick(dt, k, o) { if (FL) FL.tick(dt, k, o); else KW.tick(dt, k, o); }
+  if (FL) FL.state = function () { return { karts: R ? R.racers.map(function (r) { return r.k; }) : GAR ? [GAR.k] : [], boxes: BOXES }; };
   function glowLamps() { LAMPS.forEach(function (l) { l[0].emissiveIntensity = l[1] * Math.max(WORLDID === 'harbour' ? .85 : 0, LOOK.lamps - .2); }); }
   /* dust and tyre smoke behind the player: one small pool of points */
   var DUST = null;
   function dust(dt, me) {
+    if (FL) return FL.dust(me, Math.abs(me.x) > ROAD_W / 2 + .5, me.driftT > 0);
     if (!DUST || DUST.scene !== WORLD.uuid + R.QS.length + LV.id) { var n = 90, g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * 3).fill(-50), 3)); var t = canvasTex(64, 64, function (x) { var q = x.createRadialGradient(32, 32, 0, 32, 32, 32); q.addColorStop(0, 'rgba(255,255,255,.8)'); q.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = q; x.fillRect(0, 0, 64, 64); }); DUST = { scene: WORLD.uuid + R.QS.length + LV.id, i: 0, v: new Float32Array(n * 4), p: new THREE.Points(g, new THREE.PointsMaterial({ map: t, size: 2.2, transparent: true, opacity: .42, depthWrite: false, color: new THREE.Color(TH.grass).lerp(new THREE.Color(0xffffff), .55) })) }; DUST.p.frustumCulled = false; }
     if (DUST.p.parent !== WORLD) WORLD.add(DUST.p);
     var a = DUST.p.geometry.attributes.position, v = DUST.v, off = Math.abs(me.x) > ROAD_W / 2 + .5, drift = me.driftT > 0 || KW.wet > .35, i; DUST.p.material.opacity = KW.wet > .35 && !off ? .2 : .42; if (KW.wet > .35) DUST.p.material.color.setHex(0xdfe6ff);
@@ -434,6 +441,7 @@
   function opt(o) { var w = IFG_WORD(IFG_WORD.sign(o)); return w ? '<img src="' + w + '" alt="' + esc(IFG_WORD.sign(o)) + '" width="120" height="120">' : '<span>' + esc(o) + '</span>'; }
   function showQ(q, head, done) {
     var m = String(q.p).match(/^((?:\p{Extended_Pictographic}|\p{Emoji_Presentation}|‍|️)+)\s*(.*)$/u);
+    if (window.IFQuick) IFQuick.mark([q]);   // the shared question bank, when it is on the page: remembers what this player has had
     $('#qh').textContent = head; $('#qf').textContent = ''; $('#qf').className = 'q-fb';
     $('#qp').innerHTML = m ? picture(q, m[1]) + '<span>' + esc(m[2]) + '</span>' : esc(q.p);
     $('#qo').innerHTML = q.o.map(function (o, i) { return '<button class="ifg-btn' + (/[\p{L}\p{N}]/u.test(o) ? '' : ' pic') + '" data-i="' + i + '"><span class="ifg-key" aria-hidden="true">' + (i + 1) + '</span>' + opt(o) + '</button>'; }).join('');
@@ -512,6 +520,7 @@
   var FACES = {};
   function face(id) { return FACES[id] ? '<img class="face" src="' + FACES[id] + '" alt="" width="44" height="44">' : '<i class="face" style="background:#' + ('00000' + (DRIVERS.filter(function (d) { return d.id === id; })[0] || DRIVERS[0]).kart.toString(16)).slice(-6) + '"></i>'; }
   function makeFaces() {   // small portraits of the 3D drivers, drawn once
+    if (FL) { FACES = FL.faces(DRIVERS); return; }
     try {
       var KEY = 'ifkart.faces.2', old = JSON.parse(sessionStorage.getItem(KEY) || 'null'); if (old) { FACES = old; return; }
       var sc = new THREE.Scene(), cam = new THREE.PerspectiveCamera(30, 1, .1, 60), px = renderer.getPixelRatio(), cv = document.createElement('canvas'), s1 = new THREE.DirectionalLight(0xfff0dc, 3.2), cx; cv.width = cv.height = 132; cx = cv.getContext('2d'); s1.position.set(3, 7, 8); sc.add(s1); sc.add(new THREE.HemisphereLight(0xffffff, 0x8890b0, 1.7)); cam.position.set(1.5, 4.5, 7.4); cam.lookAt(0, 4.05, -.3);
@@ -573,7 +582,7 @@
     }, function () { if (again && alone) resume(); });
   }
   function resume() { if (!R) return; paused = false; engineOn(true); clock.getDelta(); }
-  function settings(done) { IFG.settings.open(['steer', 'hand', 'sens', 'speed'], done); }
+  function settings(done) { var was = IFG.settings.get('view'); IFG.settings.open(['steer', 'hand', 'sens', 'speed', 'view'], function () { if (IFG.settings.get('view') !== was) return IFG.goFlat(IFG.settings.get('view') === '2d'); if (done) done(); }); }
   $('#pause').onclick = pauseRace; $('#set').onclick = function () { settings(); }; IN.on('pause', pauseRace);
   document.addEventListener('visibilitychange', function () { if (document.hidden && R && solo() && !paused) pauseRace(); });
 
@@ -598,11 +607,11 @@
     var k = GAR.k, U = k.userData, t = performance.now() / 1000, calm = IFG.calm(); GAR.hop = Math.max(0, GAR.hop - dt * 1.6); GAR.spin += calm ? 0 : dt;
     var a = k.rotation.y + .62 + Math.sin(GAR.spin * .13) * .5, tall = innerHeight > innerWidth, d = tall ? 14.5 : 12.5, p = k.position; camera.position.set(p.x + Math.sin(a) * d, 3.7, p.z + Math.cos(a) * d); camera.lookAt(p.x, 2.7, p.z); camera.fov = tall ? 46 : 40; camera.updateProjectionMatrix();
     U.hd.rotation.y = Math.sin(t * .8) * .35 - .3; U.hd.rotation.z = Math.sin(t * 1.3) * .06; U.dr.rotation.z = Math.sin(t * .9) * .035; U.dr.position.y = Math.abs(Math.sin(GAR.hop * 7)) * GAR.hop * .5; U.body.position.y = Math.sin(t * 17) * .012;
-    KW.tick(dt, 0, { look: LOOK, scene: scene, camera: camera, me: p, u: .984, road: ROADM, calm: calm, menu: true }); LOOK.tick(dt, p); glowLamps();
+    airTick(dt, 0, { look: LOOK, scene: scene, camera: camera, me: p, u: .984, road: ROADM, calm: calm, menu: true }); LOOK.tick(dt, p); glowLamps();
   }
   function after(dt) {   // round the winner while the questions and the results are shown
     var me = R.me.k, t = AFTER += dt, a = me.rotation.y + .5 + (IFG.calm() ? 0 : t * .12), p = me.position; camera.position.lerp(new THREE.Vector3(p.x + Math.sin(a) * 13, 4.6, p.z + Math.cos(a) * 13), Math.min(1, dt * 2.4)); camera.lookAt(p.x, 2.6, p.z);
-    R.racers.forEach(function (r) { var U = r.k.userData; U.dr.position.y = Math.abs(Math.sin(t * 5 + U.ph)) * .2; U.flame.visible = false; }); KW.tick(dt, 1, { look: LOOK, scene: scene, camera: camera, me: p, u: uOf(R.me.dist), road: ROADM, calm: IFG.calm(), cheer: 1 }); LOOK.tick(dt, p); glowLamps();
+    R.racers.forEach(function (r) { var U = r.k.userData; U.dr.position.y = Math.abs(Math.sin(t * 5 + U.ph)) * .2; U.flame.visible = false; }); airTick(dt, 1, { look: LOOK, scene: scene, camera: camera, me: p, u: uOf(R.me.dist), road: ROADM, calm: IFG.calm(), cheer: 1 }); LOOK.tick(dt, p); glowLamps();
   }
   function frame(dt) {
     IN.poll(!paused && !!R);
@@ -622,13 +631,13 @@
   function loop(now) {
     requestAnimationFrame(loop); if (still) return; now = now || 0; if (paused && !AFTER && now - last < (ECO > 2 ? 240 : 30)) return;   // the garage needs no more than 30 pictures a second
     if (shown > 2) eco(now - last); last = now; frame(Math.min(.05, clock.getDelta())); renderer.render(scene, camera);
-    if (++shown === 2) { makeFaces(); [].forEach.call(document.querySelectorAll('#chars [data-d]'), function (b) { b.firstChild.outerHTML = face(b.dataset.d); }); }
+    if (++shown === 2 && !FL) { makeFaces(); [].forEach.call(document.querySelectorAll('#chars [data-d]'), function (b) { b.firstChild.outerHTML = face(b.dataset.d); }); }
   }
-  loop(); showMenu();
-  if (window.KARTLOAD) KARTLOAD.done();
+  if (FL) makeFaces(); loop(); showMenu();
+  if (window.KARTSTART) KARTSTART.ready(); if (window.KARTLOAD) KARTLOAD.done();
   window.IFKART = {
     /* tests and pictures: stop the clock, then move the race by hand */
-    still: function (v) { still = v !== false; }, tick: function (sec, dt) { dt = dt || 1 / 30; for (var t = 0; t < sec; t += dt) frame(dt); renderer.render(scene, camera); return R && { phase: R.phase, t: R.t, pos: R.pos, lap: R.me.lap, dist: R.me.dist }; }, info: function () { return { calls: renderer.info.render.calls, tris: renderer.info.render.triangles, q: QL, eco: ECO, world: WORLDID, len: TRACK.len }; }, face: face, pause: pauseRace, world: function (w) { if (w) { WORLDID = w; worldShown = ''; } return WORLDID; }, finish: function () { R.me.dist = R.laps * TRACK.len - 6; R.me.lap = R.laps - 1; }, start: function (lv) { if (lv) LV = LEVELS.filter(function (l) { return l.id === lv; })[0] || LV; return loadBanks().then(startRace); }, state: function () { return R; }, ask: function () { ask(); }, mode: function (m) { if (m) MODE = m; return MODE; }, online: function (d) { if (d) ONLINE = d; return ONLINE; },
+    still: function (v) { still = v !== false; }, tick: function (sec, dt) { dt = dt || 1 / 30; for (var t = 0; t < sec; t += dt) frame(dt); renderer.render(scene, camera); return R && { phase: R.phase, t: R.t, pos: R.pos, lap: R.me.lap, dist: R.me.dist }; }, info: function () { return { calls: renderer.info.render.calls, tris: renderer.info.render.triangles, q: QL, eco: ECO, flat: !!FL, world: WORLDID, len: TRACK.len }; }, face: face, pause: pauseRace, world: function (w) { if (w) { WORLDID = w; worldShown = ''; } return WORLDID; }, finish: function () { R.me.dist = R.laps * TRACK.len - 6; R.me.lap = R.laps - 1; }, start: function (lv) { if (lv) LV = LEVELS.filter(function (l) { return l.id === lv; })[0] || LV; return loadBanks().then(startRace); }, state: function () { return R; }, ask: function () { ask(); }, mode: function (m) { if (m) MODE = m; return MODE; }, online: function (d) { if (d) ONLINE = d; return ONLINE; },
     /* for live.js */
     pin0: PIN0, levels: LEVELS, level: function () { return LV; }, driver: function () { return ME; }, menu: showMenu, fmt: fmt, esc: esc, toast: toast,
     save: function (k, v) { if (arguments.length > 1) { SAVE[k] = v; store.set('ifkart', SAVE); } return SAVE[k]; },

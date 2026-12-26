@@ -60,7 +60,7 @@ body.racing[data-touch="1"] #ctlA,body.racing[data-touch="1"][data-steer=buttons
 }
 @media(max-aspect-ratio:1/1) and (min-width:700px){.chars{grid-template-columns:repeat(6,minmax(0,1fr))}.worlds{grid-template-columns:repeat(3,minmax(0,1fr))}.wd:last-child{grid-column:auto}.wd:last-child img{aspect-ratio:16/9}.lvls{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media(max-width:560px){.modes{grid-template-columns:1fr}:root{--ifg-pad-big:80px;--ifg-pad:62px}.card{padding:18px 16px}}
-@media(max-width:340px){#mini{position:absolute;right:0;top:150px}.res td{padding:5px 4px}.res td .face{margin-right:6px}:root{--ifg-pad-big:70px;--ifg-pad:62px}.ctl{gap:8px}#ctlS{left:10px}#ctlA{right:10px}}
+@media(max-width:340px){#mini{position:absolute;right:0;top:172px;width:92px;height:92px}.res td{padding:5px 4px}.res td .face{margin-right:6px}:root{--ifg-pad-big:70px;--ifg-pad:62px}.ctl{gap:8px}#ctlS{left:10px}#ctlA{right:10px}}
 /* ---------- phones on their side ---------- */
 @media(min-aspect-ratio:1/1) and (max-height:520px){
   .ga-panel{width:54vw}.wd span{font-size:.85rem;padding:6px 8px 8px}.wd b{font-size:.95rem}.chars{gap:7px}.ch{font-size:.85rem}.ga-scroll{padding:12px 16px}.ga-scroll h2{margin:16px 0 8px}.ga-go{padding:8px 16px 8px}.ga-go .ifg-go{min-height:52px;font-size:1.7rem}.ga-top{gap:10px}.ga-top h1{font-size:2.3rem}.lvls{grid-template-columns:repeat(3,minmax(0,1fr))}

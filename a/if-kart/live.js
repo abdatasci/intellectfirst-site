@@ -6,6 +6,7 @@
    The host drives too. game.js draws the karts; this file only keeps the room. */
 (function () {
   'use strict';
+  if (!window.IFKART) return;   // the game did not start; its start screen says why
   var G = window.IFKART, LIVE = window.LIVE, K = window.KLIVE = {};
   var $ = function (s) { return document.querySelector(s); }, esc = G.esc;
   var MAXP = 10, EMO = { cat: 1, bunny: 1, bear: 1, fox: 1, panda: 1, frog: 1 };

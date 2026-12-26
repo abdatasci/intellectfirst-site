@@ -25,3 +25,9 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 .btn:active,.rnd:active,.ppl button:active{transform:translateY(2px) scale(.98);filter:brightness(.92)}button:focus-visible{outline-color:#fff}.hb h1{font-weight:830;font-size:76px;line-height:.86}.card h2{font-size:36px;font-weight:800}.card h3{font-size:24px}#nm{font-size:25px;line-height:1}
 @media(max-width:820px){#nm{font-size:22px}}
 #home .ppl .stars i:not(.on){color:color-mix(in srgb,var(--ifg-ivory) 45%,transparent)}
+@media(max-height:460px){#sc{font-size:12px;gap:6px}#sc .turn{gap:5px}#sc .turn:before{width:10px;height:10px;border-width:2px}}
+/* a full match shows both clocks: they take the place of the title, and nothing runs under the buttons */
+.ttl{overflow:hidden}#sc i{overflow:hidden;text-overflow:ellipsis}.quick #nm{display:none}.quick #sc{flex-wrap:wrap}.quick .hist{display:none}@media(min-width:700px) and (max-width:820px) and (min-height:461px){.quick .hist{display:block}}
+@media(max-height:460px){.hr{width:auto;flex:1 1 0;max-width:400px}}
+@media(max-width:360px){#acts{flex-wrap:nowrap}#acts .btn{flex:1 1 0;padding:8px 6px;font-size:15px;gap:6px}#acts .red{flex-basis:0;white-space:normal;line-height:1.15}#say{min-height:86px!important}}
+#sc{min-width:0}#sc i{min-width:0}@media(max-width:360px){.ttl{padding:6px 10px}#sc{font-size:12.5px;gap:3px 9px}#sc .turn{gap:5px}#sc .turn:before{width:11px;height:11px;flex:none;border-width:2px}.quick #sc i:nth-child(4){display:none}}
