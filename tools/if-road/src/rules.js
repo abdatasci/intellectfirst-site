@@ -6,9 +6,18 @@ export const pick = (r, a) => a[(r() * a.length) | 0], shuffle = (r, a) => { a =
 export const money = n => (n < 0 ? '−$' : '$') + Math.abs(Math.round(n)).toLocaleString('en-US');
 const hash = s => [...s].reduce((a, c) => (a * 33 + c.charCodeAt(0)) >>> 0, 7), at = (t, k) => rng(t.seed * 131 + hash(k)), clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
-export function trip(seed) {
+export const MISSIONS = {classic:'Classic journey', budget:'Budget traveller', comfort:'Comfort first', smart:'Small-print detective'};
+export function missionStatus(t) {
+  const k=t.mission;if(!k||k==='classic')return null;
+  const deals=t.bills.filter(x=>x.said>0&&x.paid<=x.said).length;
+  if(k==='budget')return {name:MISSIONS[k],progress:money(t.cash)+' / $180 at the festival',done:t.cash>=180&&t.day<=DAYS};
+  if(k==='comfort')return {name:MISSIONS[k],progress:t.energy+'% / 75% energy, on time',done:t.energy>=75&&t.day<=DAYS};
+  if(k==='smart')return {name:MISSIONS[k],progress:deals+'/3 bookings without extra charges',done:deals>=3&&t.day<=DAYS};
+  return null;
+}
+export function trip(seed,mission='classic') {
   const r = rng(seed), f = { age: r() < .5 ? 17 : 24, bag: r() < .5 ? 'big' : 'small', card: r() < .5 ? 1 : 0, licence: r() < .5 ? 1 : 0 };
-  return { seed, facts: f, day: 1, cash: CASH, energy: 80, town: 'amber', path: ['amber'], step: 'road', road: null, bills: [], later: [], events: shuffle(r, EVENTS.map(e => e.id)), jobs: shuffle(r, JOBS.map((_, i) => i)), worked: {}, seen: 0 };
+  return { seed, mission, facts: f, day: 1, cash: CASH, energy: 80, town: 'amber', path: ['amber'], step: 'road', road: null, bills: [], later: [], events: shuffle(r, EVENTS.map(e => e.id)), jobs: shuffle(r, JOBS.map((_, i) => i)), worked: {}, seen: 0 };
 }
 export const roads = t => ROADS.filter(r => r[0] === t.town);
 /* what an offer really means for these travellers */

@@ -2,7 +2,7 @@
 import { PLACES, CLUES, ASK, EVENTS } from './data.js';
 export const rnd = g => { g.s = g.s + 0x6d2b79f5 | 0; let t = Math.imul(g.s ^ g.s >>> 15, 1 | g.s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 export const mix = (g, a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = rnd(g) * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
-export const game = o => { const g = { s: o.seed | 0, lvl: o.lvl, stops: o.stops, stop: 0, over: 0, been: [], guests: [], asked: [], seen: [], P: o.names.map((n, i) => ({ n, f: o.faces ? o.faces[i] : i, pts: 0 })) }; deal(g); return g; };
+export const game = o => { const g = { s: o.seed | 0, lvl: o.lvl, stops: o.stops, pace: o.pace === 1 ? 1 : 0, stop: 0, over: 0, been: [], guests: [], asked: [], seen: [], P: o.names.map((n, i) => ({ n, f: o.faces ? o.faces[i] : i, pts: 0 })) }; deal(g); return g; };
 const fits = (g, t) => g.table.filter(k => PLACES[k].tags.includes(t)).length;
 export function deal(g) {
   g.stop++; const N = g.P.length, all = Object.keys(PLACES), easy = all.filter(k => PLACES[k].a), odd = all.filter(k => !PLACES[k].a), left = L => L.filter(k => !g.been.includes(k));
@@ -11,7 +11,7 @@ export function deal(g) {
   const R = mix(g, [0, 1, 2, 3, 4]); g.roles = g.P.map((_, i) => i === g.guest ? -1 : R[i % 5]);
   /* the clue leaves several places possible, and is never wrong */
   const T = mix(g, PLACES[g.place].tags.filter(t => CLUES[t] && fits(g, t) >= 3 && fits(g, t) <= (g.lvl ? 7 : 6))); g.clue = T[0] || mix(g, PLACES[g.place].tags).sort((a, b) => fits(g, b) - fits(g, a))[0];
-  g.step = 'deal'; g.i = 0; g.q = 0; g.max = Math.max(4, Math.min(9, N + 1)); g.from = rnd(g) * N | 0; g.last = -1; g.to = null; g.count = g.P.map(() => 0); g.half = Math.ceil(g.max / 2); g.event = null; g.vote = null; g.guess = null; g.res = null; g.happy = null;
+  g.step = 'deal'; g.i = 0; g.q = 0; g.max = Math.max(4, N + (g.pace ? 4 : 1)); g.from = rnd(g) * N | 0; g.last = -1; g.to = null; g.count = g.P.map(() => 0); g.half = Math.ceil(g.max / 2); g.event = null; g.vote = null; g.guess = null; g.res = null; g.happy = null;
 }
 /* who may answer: not yourself, not the person who has just asked you, and people who have answered less come first */
 export const can = g => { const L = g.P.map((_, i) => i).filter(i => i !== g.from && (i !== g.last || g.P.length < 3)), m = Math.min(...L.map(i => g.count[i])); const none = g.count.filter(c => !c).length; return L.filter(i => g.count[i] <= (none >= g.max - g.q ? m : m + 1)); };

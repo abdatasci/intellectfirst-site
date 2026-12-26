@@ -179,9 +179,9 @@
       else if ((m = /^book:(teens-b[12])$/.exec(k))) add('b-' + m[1], nm, 'Lessons and slides', '#/classroom/b-' + m[1], 2);
       else if (/^be:/.test(k)) add(k, nm, 'IF App · Business', '/app/business/', 4);
       else if (k === 'ielts') add(k, 'IELTS', 'IF App · Exam', '/app/ielts/', 3);
-      else if ((m = /^yl:(starters|movers|flyers)$/.exec(k))) add(k, nm, 'IF App · Young Learners', '/app/general/#/course/yl-' + m[1], 2);   // straight to the course, not the app hub (QA 21 Dec 2026)
-      else if (k === 'ket' || k === 'pet') add(k, nm, 'IF App · Exam', '/app/general/#/course/' + k, 3);
-      else if (k === 'maths') add(k, nm, 'IF App · Young Learners', '/app/general/#/course/maths', 2);
+      else if ((m = /^yl:(starters|movers|flyers)$/.exec(k))) add(k, nm, 'IF App · Young Learners', '/app/kids/#/course/yl-' + m[1], 2);   // straight to the course, not the app hub (QA 21 Dec 2026)
+      else if (k === 'ket' || k === 'pet') add(k, nm, 'IF App · Exam', '/app/ielts/#/course/' + k, 3);
+      else if (k === 'maths') add(k, nm, 'IF App · Young Learners', '/app/kids/#/course/maths', 2);
       else add(k, nm, 'IF App', '/app/', 5);
     });
     var pending = !out.length && !p.studentId && (p.placementPending || p.level === 'Not sure');
@@ -867,7 +867,7 @@
     if (p.smm && r !== 'admin') h += '<div class="panel wide" style="margin:14px 0"><div class="eyebrow">SMM</div><h2 style="margin:4px 0 6px">Today at IF Academy</h2><p class="small" style="margin:0 0 12px">Every lesson with its teacher and room — to plan filming and posts. Every morning at 08:00 the day\'s lessons also come to you on Telegram, and any change during the day.</p><div class="row" style="gap:8px;flex-wrap:wrap"><a class="btn sm" href="#/calendar">📆 Week calendar</a><a class="btn ghost sm" href="/live/">🎮 IF Live (class games to film)</a><a class="btn ghost sm" href="/#apps">IF App</a></div></div>';
     if ((r === 'teacher' || r === 'admin') && !(p.smm && r !== 'admin')) { h += '<div id="hrs"><p class="sub"><span class="spin"></span> Loading your hours…</p></div>'; loadHours().then(drawHours); }
     h += accessBand(p);
-    if (r === 'student' && !st && p.track !== 'private' && !p.alumni) h += '<div class="banner"><b>We have not found your school record yet.</b> Check that your phone number below is the one you gave IF Academy (yours or your parent\'s). If it still does not match, your teacher can link your account.</div>';
+    if (r === 'student' && !st && p.track !== 'private' && !p.alumni) h += '<div class="banner"><b>We have not found your school record yet.</b> Open Account to check that your phone number is the one you gave IF Academy (yours or your parent\'s). If it still does not match, your teacher can link your account.</div>';
     h += '<div id="tgband"></div>';
     h += '<section class="section cols">';
     if (r === 'student' || r === 'guest') {
@@ -905,7 +905,7 @@
     var learnerHome = r === 'student' || r === 'guest';
     var staffHome = sxKind();
     view.innerHTML = learnerHome ? '<div class="hq-student-home">' + h + '</div>' : staffHome ? '<div class="sx-home sx-' + staffHome + '">' + h + '</div>' : h;
-    if (learnerHome) layoutLearnerHome();
+    if (learnerHome) layoutLearnerHome(p, ME.classes || []);
     if (staffHome) layoutStaffHome(staffHome);
     $('#ph').onclick = photoDialog; if ($('#editbtn')) $('#editbtn').onclick = function () { var d = $('#editp'); d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'start' }); }; wireDetails(); wirePw(); tgBand(); wirePro(); wireGoal(); wireMode();
     if (staff()) todayBox($('#todaybox'));
@@ -914,11 +914,19 @@
   }
   /* Presentation only: group existing learner cards; preserve their content and IDs.
      Unrecognised future cards are retained in the additional-services group. */
-  function layoutLearnerHome() {
+  function layoutLearnerHome(p, classes) {
     var home = view.querySelector('.hq-student-home'), original = home && home.querySelector('.section.cols');
     if (!original) return;
+    // Presentation only: distinguish family, young-learner, teen and adult workspaces
+    // using the already assigned plans/classes. No access or account changes.
+    var hints = (p.study || []).join(' ') + ' ' + classes.map(function(c) {
+      return [c.label, c.bookId, c.deckBook].join(' ');
+    }).join(' ');
+    home.dataset.learner = p.track === 'parent' ? 'parent' :
+      /(?:yl:|starters|movers|flyers|young|family and friends)/i.test(hints) ? 'child' :
+      /teen|\bket\b|\bpet\b/i.test(hints) ? 'teen' : 'adult';
     var groups = [
-      ['study', 'Learn', ['courses', 'lessons', 'homework', 'classes']],
+      ['study', 'Learn', ['courses', 'homework', 'lessons', 'classes']],
       ['progress', 'Progress', ['attendance', 'report', 'results', 'ielts']],
       ['practice', 'Practice', ['article', 'vocabulary', 'games', 'online']],
       ['settings', 'Account', ['tuition', 'mode', 'levels', 'other']]
@@ -936,7 +944,34 @@
         card.querySelector('#stsave') ? 'levels' : 'other');
     });
     var nav = document.createElement('nav'); nav.className = 'hq-hub-nav';
-    nav.setAttribute('aria-label','Dashboard sections'); var prof=home.querySelector('.prof'); if (prof) prof.after(nav); else original.before(nav);
+    nav.setAttribute('aria-label','Dashboard sections');
+    var prof=home.querySelector('.prof');
+    var intro=document.createElement('div'); intro.className='hq-learner-intro';
+    var kicker=document.createElement('span'); kicker.className='hq-learner-kicker'; kicker.textContent='INTELLECT FIRST • LEARNING SPACE';
+    var headline=document.createElement('h2'); headline.textContent=home.dataset.learner==='parent' ? 'Your child’s classroom' : 'Hello, ' + (String(p.name || '').trim().split(/\s+/)[0] || 'learner') + '!';
+    var detail=document.createElement('p'); detail.textContent=home.dataset.learner==='parent' ? 'Join a live class, open your child’s course or check their progress.' : home.dataset.learner==='child' ? 'Let’s learn something new today!' : 'Your lessons, homework and English practice — all in one place.';
+    var words=document.createElement('div'); words.append(kicker,headline,detail);
+    var image=document.createElement('img'); image.src='/brand/apps/english-256.webp'; image.alt=''; image.width=90; image.height=90; image.className='hq-learner-art'; intro.append(words,image);
+    // Put the existing online join action before account details.
+    if (prof) prof.before(intro); else original.before(intro);
+    var join=home.querySelector('.joinband');
+    if (join && prof) prof.before(join);
+    if (join) {
+      join.querySelector('.jb-ic').innerHTML='<svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="5" width="13" height="14" rx="3"/><path d="m15 10 6-4v12l-6-4"/></svg>';
+      join.querySelector('h2').textContent='Live class with your teacher';
+      join.querySelector('p').textContent='At lesson time, tap Join online lesson. Allow your camera and microphone.';
+    }
+    var guide=document.createElement('details'); guide.className='hq-first-steps';
+    guide.innerHTML='<summary><span>Need help getting started?</span><span aria-hidden="true">+</span></summary><div class="hq-guide-inner"><div class="hq-guide-lang" role="group" aria-label="Help language"><button type="button" data-lang="en" aria-pressed="true">English</button><button type="button" data-lang="ru" aria-pressed="false">Русский</button><button type="button" data-lang="kk" aria-pressed="false">Қазақша</button></div><ol class="hq-guide-list"></ol></div>';
+    var guideText={
+      en:[['Live class','At lesson time, tap Join online lesson (if you have a class). Allow camera and microphone.'],['Study on your own','Tap Open course. Your course contains the lessons and practice.'],['Homework and results','Find homework under Learn, results under Progress. Use Account for payments or password.']],
+      ru:[['Урок с преподавателем','В назначенное время нажмите Join online lesson (если у вас есть группа). Разрешите доступ к камере и микрофону.'],['Самостоятельное обучение','Нажмите Open course, чтобы открыть ваш курс и задания.'],['Домашние задания и результаты','Задания находятся в Learn, результаты — в Progress, оплата и пароль — в Account.']],
+      kk:[['Мұғаліммен сабақ','Сабақ уақытында Join online lesson батырмасын басыңыз (тобыңыз болса). Камера мен микрофонға рұқсат беріңіз.'],['Өз бетіңізше оқу','Курсыңызды және тапсырмаларды ашу үшін Open course батырмасын басыңыз.'],['Үй тапсырмасы және нәтижелер','Үй тапсырмасы — Learn, нәтижелер — Progress, төлем мен құпиясөз — Account.']]
+    };
+    function showGuide(lang){var list=guide.querySelector('.hq-guide-list');list.innerHTML='';list.lang=lang;guideText[lang].forEach(function(t){var li=document.createElement('li'),b=document.createElement('b'),p=document.createElement('p');b.textContent=t[0];p.textContent=t[1];li.append(b,p);list.appendChild(li);});guide.querySelectorAll('[data-lang]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.lang===lang));});}
+    guide.querySelectorAll('[data-lang]').forEach(function(b){b.onclick=function(){showGuide(b.dataset.lang);};});showGuide('en');
+    (join||intro).after(guide);
+    if (prof) prof.after(nav); else original.before(nav);
     groups.forEach(function(g) {
       var members = [];
       g[2].forEach(function(key) { cards.forEach(function(card) { if (card.dataset.hq === key) members.push(card); }); });
@@ -945,11 +980,27 @@
       var title = document.createElement('h2'); title.className = 'hq-group-heading'; title.textContent = g[1];
       title.id = section.id + '-heading'; title.tabIndex = -1; section.setAttribute('aria-labelledby',title.id);
       var grid = document.createElement('div'); grid.className = 'hq-grid';
-      section.append(title, grid); members.forEach(function(card) { grid.appendChild(card); });
+      section.append(title, grid);
+      if (g[0]==='settings') {
+        if (prof) section.insertBefore(prof,grid);
+        home.querySelectorAll('details.editp').forEach(function(d){section.appendChild(d);});
+      }
+      members.forEach(function(card) { grid.appendChild(card); });
       original.before(section);
-      var button = document.createElement('button'); button.type = 'button'; button.textContent = g[1];
+      var button = document.createElement('button'); button.type = 'button';
+      var iconPaths={study:'<path d="M3 4h7a2 2 0 0 1 2 2v15a3 3 0 0 0-3-3H3zM21 4h-7a2 2 0 0 0-2 2v15a3 3 0 0 1 3-3h6z"/>',progress:'<path d="M3 20h18M6 16v-5m6 5V5m6 11V8"/>',practice:'<path d="m13 2-9 12h7l-1 8 10-13h-8z"/>',settings:'<circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2z"/>'};
+      button.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+iconPaths[g[0]]+'</svg><span>'+g[1]+'</span>';
       button.setAttribute('aria-controls',section.id);
-      button.onclick = function() { title.focus({preventScroll:true}); section.scrollIntoView({block:'start',behavior:'auto'}); };
+      button.dataset.section=g[0];
+      if(g[0]==='study') button.setAttribute('aria-current','true'); else section.hidden=true;
+      button.onclick = function() {
+        nav.querySelectorAll('button').forEach(function(b){b.removeAttribute('aria-current');});
+        home.querySelectorAll('.hq-group').forEach(function(s){s.hidden=s!==section;});
+        intro.hidden=g[0]!=='study'; if(join) join.hidden=g[0]!=='study'; guide.hidden=g[0]!=='study';
+        button.setAttribute('aria-current','true');
+        title.focus({preventScroll:true});
+        if(g[0]==='study') window.scrollTo({top:0,behavior:'auto'}); else section.scrollIntoView({block:'start',behavior:'auto'});
+      };
       nav.appendChild(button);
     });
     original.remove();

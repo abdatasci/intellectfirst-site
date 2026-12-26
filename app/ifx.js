@@ -8,7 +8,32 @@
   var shuffle = function (a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
   var LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
   var COURSES = [], BY = {};
-  var IFX = window.IFX = { course: function (c) { COURSES.push(c); BY[c.id] = c; }, get: function (id) { return BY[id]; }, all: function () { return COURSES; },
+  /* Catalogue names are presentation metadata only. IDs, course level, units and progress keys remain unchanged. */
+  function catalogueName(c) {
+    var names = { A0: 'Beginner', A1: 'Elementary', A2: 'Pre-intermediate', B1: 'Intermediate', 'B1+': 'Intermediate Plus', B2: 'Upper-intermediate', C1: 'Advanced', C2: 'Proficiency' };
+    var m = /^(ifge|ge)-(a0|a1|a2|b1|b1p|b2|c1|c1x|c2)$/.exec(c.id || '');
+    if (!m) return c.title;
+    var level = m[2] === 'b1p' ? 'B1+' : m[2] === 'c1x' ? 'C1' : m[2].toUpperCase();
+    if (m[2] === 'c1x') return 'C1 Advanced · Extra practice';
+    if (m[1] === 'ifge') return level + ' ' + names[level] + ' · Classroom practice';
+    return 'IF General English · ' + level + ' ' + names[level];
+  }
+  function catalogueCourses(list) {
+    // Keep optional practice attached to its classroom course; never remove a standalone available course.
+    var parent = list.some(function (c) { return c.id === 'ifge-c1'; });
+    return list.filter(function (c) { return !parent || c.id !== 'ifge-c1x'; });
+  }
+  function catalogueExtra(c) {
+    var extra = c.id === 'ifge-c1' ? BY['ifge-c1x'] : null;
+    if (!extra || ownLocked(extra)) return '';
+    var s = courseStats(extra);
+    return '<details class="focus-disclosure" style="margin:6px 0 12px"><summary>Optional C1 practice · ' + s.d + ' / ' + s.n + ' lessons completed</summary><a class="focus-link" href="#/course/' + esc(extra.id) + '">C1 Advanced · Extra practice →</a><p class="note">Articles, podcasts and videos. Your earlier progress is preserved.</p></details>';
+  }
+  function catalogueCard(c, markup) {
+    var extra = catalogueExtra(c);
+    return extra ? '<div class="catalogue-course-group">' + markup + extra + '</div>' : markup;
+  }
+  var IFX = window.IFX = { course: function (c) { c.title = catalogueName(c); COURSES.push(c); BY[c.id] = c; }, get: function (id) { return BY[id]; }, all: function () { return COURSES; },
     /** Add more units to a course (full courses are written in parts). */
     ruNotes: function (cid, map) { var c = BY[cid]; if (c) c.units.forEach(function (u) { if (map[u.id]) u.lessons.forEach(function (l) { if (l.type === 'grammar') l.ru = map[u.id]; }); }); },
     /* The word bank: more words for a unit's Vocabulary set (not for its lesson). "word | part of speech | meaning | example | Russian" */
@@ -41,6 +66,12 @@
     S.xp += n; S.today.xp += n; save();
   }
   var GOAL_XP = 30;
+  // A displayed activity streak expires after a missed Kostanay day. This is
+  // informational only.
+  function visibleStreak() {
+    var yesterday = day(new Date(Date.now()-864e5));
+    return S.last === day() || S.last === yesterday ? Math.max(0, +S.streak || 0) : 0;
+  }
   var key3 = function (c, u, l) { return c + '/' + u + '/' + l; };
   var isDone = function (c, u, l) { return !!S.done[key3(c, u, l)]; };
   function courseStats(c) { var n = 0, d = 0; c.units.forEach(function (u) { u.lessons.forEach(function (l) { n++; if (isDone(c.id, u.id, l.id)) d++; }); }); return { n: n, d: d, p: n ? Math.round(d / n * 100) : 0 }; }
@@ -262,15 +293,16 @@
      app/ielts); progress, XP and the account are shared because they are stored under the same keys as before. */
   var APP = window.IFX_APP || '';
   var APPS = {
-    ge: { name: 'IF General English', icon: '🌍', path: '/app/general/', track: 'general', d: 'Two tracks for every level: AI-Generated General English and English Files', nav: [['home', '🏠'], ['courses', '📘'], ['vocab', '🔤'], ['grammar', '🧠'], ['tests', '📝']] },
+    ge: { name: 'IF English', icon: '🌍', path: '/app/general/', track: 'general', d: 'General English, live lessons and workplace English', nav: [['home', '🏠'], ['courses', '📘'], ['vocab', '🔤'], ['grammar', '🧠'], ['tests', '📝']] },
     be: { name: 'IF Business English', icon: '💼', path: '/app/business/', track: 'business', d: 'Meetings, presentations, emails, interviews and negotiations', nav: [['home', '🏠'], ['courses', '📘']] },
-    ielts: { name: 'IF IELTS', icon: '🎓', path: '/app/ielts/', track: 'exam', d: 'Listening, Reading, Writing and Speaking: lessons, then practice', nav: [['home', '🏠'], ['courses', '📘']] },
+    ielts: { name: 'IF Exams', icon: '🎓', path: '/app/ielts/', track: 'exam', d: 'Listening, Reading, Writing and Speaking: lessons, then practice', nav: [['home', '🏠'], ['courses', '📘']] },
+    kids: { name: 'IF Kids', icon: '★', path: '/app/kids/', track: 'kids', d: 'Starters, Movers and Flyers', nav: [['home', '🏠'], ['courses', '📘'], ['games', '🎮']] },
     /* IF Lingo (22 Nov 2026): other languages, for people who already speak English. Russian and Kazakh from zero. */
     lang: { name: 'IF Lingo', icon: '🗣️', path: '/app/lingo/', track: 'lang', d: 'Russian and Kazakh from zero, explained in English', nav: [['home', '🏠'], ['courses', '📘'], ['vocab', '🔤']] }
   };
   if (APP && APPS[APP]) NAV = APPS[APP].nav; else APP = '';
-  var appCourses = function () { return COURSES.filter(function (c) { return !c.daily && c.track === APPS[APP].track && !/^(ket|pet)/.test(c.id); }); };
-  var appItem = function (x) { return APP === 'lang' ? false : APP === 'ge' ? x.tr === 'general' : APP === 'ielts' ? (x.tags || []).indexOf('ielts') >= 0 : x.tr === 'business'; };
+  var appCourses = function () { return COURSES.filter(function (c) { return !c.daily && (APP === 'kids' ? c.track === 'kids' : c.track === APPS[APP].track && !/^(ket|pet)/.test(c.id)); }); };
+  var appItem = function (x) { return APP === 'kids' ? x.tr === 'kids' : APP === 'lang' ? false : APP === 'ge' ? x.tr === 'general' : APP === 'ielts' ? (x.tags || []).indexOf('ielts') >= 0 : x.tr === 'business'; };
   /* Young learners (Starters, Movers, Flyers, KET and PET, director 12 Dec 2026) only see the apps meant for them: no Business
      English, IELTS or IF Lingo tiles and no IELTS tab. Staff and teachers still see everything. */
   function youngLearner() {
@@ -313,7 +345,7 @@
     if (!best) { var P = mine().map(planOf).filter(function (p) { return p.course && list.indexOf(p.course) >= 0; })[0], c0 = (P && P.course) || list[0]; if (c0 && nextLesson(c0)) best = { c: c0, s: courseStats(c0), nx: nextLesson(c0) }; }
     var ik = { ge: 'english', be: 'business', ielts: 'ielts', lang: 'lingo' }[APP] || 'app', bs = best ? courseStats(best.c) : null;
     var al = [S.streak ? '🔥 ' + S.streak + '-day streak' : '🔥 Start a streak', S.today && S.today.xp ? '⚡ +' + S.today.xp + ' XP today' : (S.xp ? '⚡ ' + S.xp + ' XP' : ''), bs && bs.d ? '📘 ' + bs.d + '/' + bs.n + ' lessons' : ''];
-    return '<div class="page-h"><div><p class="h-eyebrow">IF ACADEMY</p><h1>' + esc(title) + '</h1><p>' + esc(lead) + '</p></div>' + (window.IFAppIcon ? '<div style="padding:10px 18px 14px 0">' + IFAppIcon.html(ik, al, 110) + '</div>' : '') + '</div>' +
+    return '<div class="page-h"><div><p class="h-eyebrow">IF ACADEMY</p><h1>' + esc(title) + '</h1><p>' + esc(lead) + '</p></div>' + (window.IFAppIcon ? '<div class="learner-brand-art" style="padding:10px 18px 14px 0">' + IFAppIcon.html(ik, al, 110) + '</div>' : '') + '</div>' +
       (best ? '<div class="hello"><div class="plan"><p class="h-eyebrow" style="color:var(--gold2)">' + esc(best.c.title) + '</p><h2>' + esc(best.nx.l.title) + '</h2><p>' + best.s.d + ' / ' + best.s.n + ' lessons</p><a class="btn gold" href="#/course/' + best.c.id + '">' + (best.s.d ? t('cont') : t('start')) + ' →</a><div class="lvbar"><div class="bar"><i style="width:' + best.s.p + '%"></i></div></div></div></div>' : '');
   }
   var BE_TASKS = [
@@ -327,7 +359,9 @@
   function vAppHome() {
     setNav('home');
     var list = appCourses().filter(function (c) { return !ownLocked(c); }), h = '';
-    if (APP === 'lang') {
+    if (APP === 'kids') {
+      h=appHero('IF Kids','Starters, Movers and Flyers',list)+'<div class="grid">'+list.map(courseCard).join('')+'</div>';
+    } else if (APP === 'lang') {
       var LG = [['ru-RU', '🇷🇺 Russian', 'Русский язык'], ['kk-KZ', '🇰🇿 Kazakh', 'Қазақ тілі'],
         ['zh-CN', '🀄 Mandarin Chinese · Simplified', '中文 · 简体字 (mainland China, Singapore) · HSK 3.0'], ['zh-TW', '🀄 Mandarin Chinese · Traditional', '中文 · 繁體字 (Taiwan, Hong Kong) · HSK 3.0 / TOCFL'],
         ['es-ES', '🇪🇸 Spanish · Spain', 'Español de España · CEFR (Instituto Cervantes)'], ['es-MX', '🌎 Spanish · Latin America', 'Español de América Latina · CEFR (Instituto Cervantes)'],
@@ -343,7 +377,7 @@
       h = appHero('IF General English', 'Choose a track. You can follow both: your progress is kept for each.', list) +
         (teensCards() ? '<div class="sec"><h2>🧑‍🎓 English for Teenagers</h2><p class="sec-d">Your class book: lessons and slides in IF Online Classroom, words and tests here.</p></div><div class="grid">' + teensCards() + '</div>' : '') +
         (vid.length ? '<div class="sec"><h2>🎬 IF General English · Video lessons</h2><p class="sec-d">The lessons you study in class: key words, the TED-Ed video, grammar, the Guardian article and the BBC podcast, with questions after each.</p></div><div class="grid">' + vid.map(courseCard).join('') + '</div>' : '') +
-        '<div class="sec"><h2>🤖 AI-Generated General English</h2><p class="sec-d">Original IF Academy units for every level, built around everyday communication: vocabulary, grammar, reading, listening and speaking in a clear order.</p></div><div class="grid">' + ai.map(courseCard).join('') + '</div>' +
+        '<div class="sec"><h2>🤖 IF General English</h2><p class="sec-d">Original IF Academy units for every level, built around everyday communication: vocabulary, grammar, reading, listening and speaking in a clear order.</p></div><div class="grid">' + ai.map(courseCard).join('') + '</div>' +
         '<div class="sec"><h2>📚 English Files</h2><p class="sec-d">The units of your coursebook, in the order you study them at IF Academy. Every unit of your level is open.</p></div><div class="grid">' + ef.map(function (c) { return courseCard(c).replace('<h3>', bookOfMine.indexOf(c.id) >= 0 ? '<span class="tag" style="float:right">Your class book</span><h3>' : '<h3>'); }).join('') + '</div>' +
         (rest.length ? '<div class="sec"><h2>More General English</h2></div><div class="grid">' + rest.map(courseCard).join('') + '</div>' : '');
     } else if (APP === 'be') {
@@ -376,6 +410,23 @@
         '<div class="sec"><h2>Full tests, video course and vocabulary</h2></div><div class="grid">' + tools.filter(function (x) { return x.id === 'ielts-centre' || x.id === 'ielts-video'; }).concat(IFX_DIR.filter(function (x) { return x.s === 'vocab' && (x.tags || []).indexOf('ielts') >= 0; })).map(itemCard).join('') + '<span id="ielts-mods" style="display:contents"></span></div>';
     }
     view().innerHTML = h + '<p style="text-align:center;margin:26px 0 8px"><a class="btn ghost sm" href="/app/">🧩 All IF Academy apps</a></p>';
+    styleLearnerAppHome();
+    // On a signed-in General English home, show assigned courses before the optional catalogue.
+    // Course access, lesson routes and progress remain controlled by the existing app.
+    if (APP === 'ge' && view().classList.contains('if-learner-home') && access().signed) {
+      var picked = mine().map(planOf).map(function(p){return p.course;}).filter(function(c,i,arr){return c && list.indexOf(c)>=0 && arr.indexOf(c)===i;});
+      var plan = view().querySelector('.hello');
+      if (picked.length && plan) {
+        var browse=document.createElement('details');browse.className='learner-catalog';
+        browse.innerHTML='<summary><span>Explore more courses</span><span aria-hidden="true">+</span></summary>';
+        var remaining=[];for(var after=plan.nextElementSibling;after;after=after.nextElementSibling) remaining.push(after);
+        var assigned=document.createElement('section');assigned.className='learner-assigned';
+        assigned.innerHTML='<div class="sec"><h2>My courses</h2></div><div class="grid">'+picked.map(courseCard).join('')+'</div>';
+        plan.after(assigned);assigned.after(browse);remaining.forEach(function(el){browse.appendChild(el);});
+        var lead=view().querySelector('.page-h p:not(.h-eyebrow)');if(lead) lead.textContent='Start with your own course. Explore other courses whenever you like.';
+        var btn=plan.querySelector('a.btn');if(btn) btn.textContent='Open my course →';
+      }
+    }
     $$('[data-say]').forEach(function (b) { b.onclick = function () { say(b.dataset.say); }; });
   }
 
@@ -481,7 +532,7 @@
      Replaces the old Vocabulary Arenas in the menus. Words come from the course lessons themselves (English Files
      units are fetched from /api/ef, so a unit that is not open cannot be studied here either). */
   var VREPL = { 'voc-a1': 'ef-a1', 'voc-a2': 'ef-a2', 'voc-b1': 'ef-b1', 'voc-b2': 'ef-b2', 'voc-c1': 'ef-c1', 'voc-ielts': 'ielts' };
-  var VMODES = [['cards', '🃏', 'Flashcards', 'Flip, listen and sort the words you know'], ['learn', '🧠', 'Learn', 'Each word comes back until you get it right twice'], ['write', '✍️', 'Write', 'Read the meaning and type the word'], ['match', '🧩', 'Match', 'Pair words and meanings against the clock'], ['test', '📝', 'Test', 'Ten mixed questions with a score']];
+  var VMODES = [['cards', '01', 'Flashcards', 'Remember the meaning, flip and review'], ['learn', '02', 'Learn', 'Recall each word correctly twice'], ['write', '03', 'Write', 'Read the meaning and type the word'], ['match', '04', 'Match', 'Pair words and meanings against the clock'], ['test', '05', 'Test', 'Ten mixed questions with a score']];
   if (!S.vk) S.vk = {}; if (!S.vs) S.vs = {};
   function wordsOf(u) { if (u.words) return u.words; var a = [], seen = {}; u.lessons.forEach(function (l) { if (l.type === 'vocab') (l.words || []).forEach(function (w) { if (w.w && w.d && !seen[w.w]) { seen[w.w] = 1; a.push(w); } }); }); (u.xw || []).forEach(function (w) { if (!seen[w.w]) { seen[w.w] = 1; a.push(w); } }); return a; }
   var wordCount = function (c, u) { return c.ef && !u.words ? (u.n || 0) : wordsOf(u).length; };
@@ -502,9 +553,26 @@
     return (c._vs = out);
   }
   function knownIn(c, u) { return wordsOf(u).filter(function (w) { return S.vk[w.w]; }).length; }
-  function vTop(back, pct, label) { return '<div class="p-top"><a class="x" href="' + back + '" aria-label="Close">✕</a><div class="bar"><i style="width:' + Math.round(pct) + '%"></i></div></div><p class="p-title">' + esc(label) + '</p>'; }
+  function vTop(back, pct, label) {
+    pct=Math.max(0,Math.min(100,Math.round(pct)||0));
+    return '<div class="p-top"><a class="x pback" href="' + back + '" aria-label="Back to vocabulary set">← Back</a><div class="bar" id="vbar" role="progressbar" aria-label="Practice progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'"><i style="width:'+pct+'%"></i></div><span class="v-pct" id="vpct">'+pct+'%</span></div><p class="p-title">' + esc(label) + '</p>';
+  }
+  function vProgress(pct) {
+    var b=$('#vbar'), p=$('#vpct');pct=Math.max(0,Math.min(100,Math.round(pct)||0));
+    if(b){b.setAttribute('aria-valuenow',pct);b.firstElementChild.style.width=pct+'%';} if(p)p.textContent=pct+'%';
+  }
+  function vFeedback(ok, answer, message, done) {
+    var box=$('#v-response');
+    if(!box){box=document.createElement('div');box.id='v-response';$('.if-vocab-drill .player').appendChild(box);}
+    box.className='v-response '+(ok?'ok':'bad');
+    box.innerHTML='<div role="status" aria-live="polite"><strong>'+(ok?'✓ Correct!':'Try again next time')+'</strong>'+(answer?'<p>Answer: <b>'+esc(answer)+'</b></p>':'')+(message?'<p>'+esc(message)+'</p>':'')+'</div><button id="vnext" class="btn '+(ok?'ok':'bad')+'">Continue →</button>';
+    $('#vnext').onclick=function(){this.disabled=true;done(ok);};
+    $('#vnext').focus({preventScroll:true}); box.scrollIntoView({block:'nearest'});
+  }
   function vWords(cid, uid, mode) {
     setNav('vocab'); recStop();
+    document.body.classList.remove('if-vocab-study','if-vocab-drill');
+    view().classList.add('if-vocab-hub');
     S.vk = S.vk || {}; S.vs = S.vs || {};
     var c = cid && BY[cid];
     if (!c || c.daily) {
@@ -538,32 +606,35 @@
     if (!mode) {
       var sc2 = S.vs[key] || {}, kn = knownIn(c, u);
       view().innerHTML = '<div class="page-h"><div><p class="h-eyebrow"><a href="#/words/' + c.id + '">← ' + esc(c.title) + '</a></p><h1>' + esc(u.title) + '</h1><p>' + ws.length + ' words · ' + kn + ' known' + (sc2.test != null ? ' · best test ' + sc2.test + '%' : '') + (sc2.match ? ' · best match ' + sc2.match + ' s' : '') + '</p></div></div>' +
-        (ws.length >= 4 ? '<div class="vmodes">' + VMODES.map(function (m) { return '<a class="vmode" href="' + base + '/' + m[0] + '"><span>' + m[1] + '</span><b>' + m[2] + '</b><small>' + m[3] + '</small></a>'; }).join('') + '</div>' : '') +
-        '<div class="vlist">' + ws.map(function (w, i) { return '<div class="vrow' + (S.vk[w.w] ? ' known' : '') + '"><button class="say sm" data-w="' + i + '" aria-label="Listen">🔊</button><div><b>' + esc(w.w) + '</b>' + (w.p ? ' <i>' + esc(w.p) + '</i>' : '') + '<p>' + esc(w.d) + '</p>' + (w.e ? '<p class="ve">“' + esc(w.e) + '”</p>' : '') + (w.c ? '<p class="ve"><b>' + esc(w.c) + '</b>' + (w.ce ? ' · ' + esc(w.ce) : '') + '</p>' : '') + (w.ru ? (ruC(c) ? ruChip(w.ru + (w.rd ? '\n' + w.rd : '')) : '<p class="ve">🇷🇺 ' + esc(w.ru) + '</p>') : '') + '</div><button class="vk" data-k="' + i + '" aria-label="I know this word" title="I know this word">✓</button></div>'; }).join('') + '</div>';
+        (ws.length >= 4 ? '<section class="if-v-mode-section"><h2>Choose your practice</h2><div class="vmodes">' + VMODES.map(function (m) { return '<a class="vmode" href="' + base + '/' + m[0] + '"><span class="v-mode-index" aria-hidden="true">' + m[1] + '</span><div><b>' + m[2] + '</b><small>' + m[3] + '</small></div><span class="v-mode-arrow" aria-hidden="true">→</span></a>'; }).join('') + '</div></section>' : '') +
+        '<div class="vlist">' + ws.map(function (w, i) { return '<div class="vrow' + (S.vk[w.w] ? ' known' : '') + '"><button class="say sm" data-w="' + i + '" aria-label="Listen">🔊</button><div><b>' + esc(w.w) + '</b>' + (w.p ? ' <i>' + esc(w.p) + '</i>' : '') + '<p>' + esc(w.d) + '</p>' + (w.e ? '<p class="ve">“' + esc(w.e) + '”</p>' : '') + (w.c ? '<p class="ve"><b>' + esc(w.c) + '</b>' + (w.ce ? ' · ' + esc(w.ce) : '') + '</p>' : '') + (w.ru ? (ruC(c) ? ruChip(w.ru + (w.rd ? '\n' + w.rd : '')) : '<p class="ve">🇷🇺 ' + esc(w.ru) + '</p>') : '') + '</div><button class="vk" data-k="' + i + '" aria-pressed="' + (!!S.vk[w.w]) + '" aria-label="I know ' + esc(w.w) + '" title="I know this word">✓</button></div>'; }).join('') + '</div>';
       bindRu();
       $$('[data-w]').forEach(function (b) { b.onclick = function () { var w = ws[+b.dataset.w]; say(w.w + (w.e ? '. ' + w.e : '')); }; });
-      $$('[data-k]').forEach(function (b) { b.onclick = function () { var w = ws[+b.dataset.k]; if (S.vk[w.w]) delete S.vk[w.w]; else S.vk[w.w] = 1; save(); b.parentNode.classList.toggle('known', !!S.vk[w.w]); }; });
+      $$('[data-k]').forEach(function (b) { b.onclick = function () { var w = ws[+b.dataset.k]; if (S.vk[w.w]) delete S.vk[w.w]; else S.vk[w.w] = 1; save(); b.parentNode.classList.toggle('known', !!S.vk[w.w]); b.setAttribute('aria-pressed',String(!!S.vk[w.w])); }; });
       return;
     }
+    if(!VMODES.some(function(m){return m[0]===mode;}))return go(base);
+    document.body.classList.add('if-vocab-study','if-vocab-drill');
+    view().classList.remove('if-vocab-hub');
     var V = { t0: Date.now(), n: 0, ok: 0 }, v = view(), mName = (VMODES.filter(function (m) { return m[0] === mode; })[0] || VMODES[0])[2], label = mName + ' · ' + u.title;
     var three = function (x) { return shuffle([x].concat(shuffle(ws.filter(function (y) { return y !== x && y.d !== x.d; })).slice(0, 3))); };
     var blank = function (w) { return gapOf(w.w, w.e); };
     var ruLine = function (w) { return w.ru ? (ruC(c) ? ruChip(w.ru + (w.rd ? '\n' + w.rd : '')) : '<p class="ve" style="text-align:center">🇷🇺 ' + esc(w.ru) + '</p>') : ''; };
     var end = function (title, line, score) {
       var secs = Math.round((Date.now() - V.t0) / 1000); addXP(5 + Math.round((score == null ? 100 : score) / 25)); save(); actEvent('vocab', key + '/' + mode, mName + ': ' + u.title, score == null ? null : score, secs);
-      v.innerHTML = '<div class="player">' + vTop(base, 100, label) + '<div class="learn-card"><div class="w">' + title + '</div><div class="d">' + line + '</div><p style="margin-top:18px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn" href="' + base + '/' + mode + '" id="again">Again</a><a class="btn ghost" href="' + base + '">Back to the set</a></p></div></div>';
+      v.innerHTML = '<div class="player">' + vTop(base, 100, label) + '<article class="if-vocab-word learn-card v-finish"><p class="if-vocab-label">PRACTICE COMPLETE</p><div class="w" role="status">' + esc(title) + '</div><div class="d">' + esc(line) + '</div><div class="v-actions"><a class="btn" href="' + base + '/' + mode + '" id="again">Practise again</a><a class="btn ghost" href="' + base + '">Back to the set</a></div></article></div>';
       $('#again').onclick = function (ev) { ev.preventDefault(); vWords(cid, uid, mode); };
     };
     var mcQ = function (x, rev, done) {   // rev: show the meaning, choose the word
       var o = three(x);
-      return { html: '<h2 class="qh">' + (rev ? esc(x.d) : esc(x.w) + ' <button class="say sm" id="vsay">🔊</button>') + '</h2>' + (rev && blank(x) ? '<p class="ve" style="text-align:center">“' + esc(blank(x)) + '”</p>' : '') + '<div class="opts">' + o.map(function (y, k) { return '<button class="opt" data-k="' + k + '">' + esc(rev ? y.w : y.d) + '</button>'; }).join('') + '</div>',
-        bind: function () { if ($('#vsay')) $('#vsay').onclick = function () { say(x.w); }; $$('.opts .opt').forEach(function (b) { b.onclick = function () { var ok = o[+b.dataset.k] === x; $$('.opts .opt').forEach(function (z, k) { z.disabled = true; if (o[k] === x) z.classList.add('ok'); }); if (!ok) b.classList.add('bad'); beep(ok); if (rev) say(x.w); setTimeout(function () { done(ok); }, ok ? 650 : 1500); }; }); } };
+      return { html: '<article class="v-question"><p class="if-vocab-label">'+(rev?'CHOOSE THE WORD':'CHOOSE THE MEANING')+'</p><h2 class="qh">' + (rev ? esc(x.d) : esc(x.w) + ' <button class="if-vocab-audio" id="vsay" aria-label="Listen to the word">▶ Listen</button>') + '</h2>' + (rev && blank(x) ? '<div class="if-vocab-context">“' + esc(blank(x)) + '”</div>' : '') + '</article><div class="opts">' + o.map(function (y, k) { return '<button class="opt" data-k="' + k + '">' + esc(rev ? y.w : y.d) + '</button>'; }).join('') + '</div>',
+        bind: function () { if ($('#vsay')) $('#vsay').onclick = function () { say(x.w); }; $$('.opts .opt').forEach(function (b) { b.onclick = function () { var ok = o[+b.dataset.k] === x; $$('.opts .opt').forEach(function (z, k) { z.disabled = true; if (o[k] === x) z.classList.add('ok'); }); if (!ok) b.classList.add('bad'); beep(ok); vFeedback(ok,rev?x.w:x.d,x.e||'',done); }; }); } };
     };
     var wrQ = function (x, done) {
-      return { html: '<h2 class="qh">Type the word or phrase.</h2><div class="rule" style="text-align:center"><p style="font-size:19px;margin:0">' + esc(x.d) + '</p>' + (blank(x) ? '<p class="ve">“' + esc(blank(x)) + '”</p>' : '') + '</div>' + ruLine(x) + '<p class="gapq" style="text-align:center"><input id="gi" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Answer"></p><p class="lrr-msg" id="vm"></p><p style="text-align:center"><button class="btn" id="vck">Check</button> <button class="btn ghost sm" id="vdk">I don\'t know</button></p>',
-        bind: function () { bindRu(); var gi = $('#gi'), fin = false, go2 = function (ok) { if (fin) return; fin = true; gi.disabled = true; gi.classList.add(ok ? 'ok' : 'bad'); beep(ok); say(x.w); $('#vm').innerHTML = ok ? 'Correct!' : 'Answer: <b>' + esc(x.w) + '</b>'; setTimeout(function () { done(ok); }, ok ? 800 : 2000); };
-          setTimeout(function () { gi.focus(); }, 50); gi.onkeydown = function (ev) { if (ev.key === 'Enter' && gi.value.trim()) go2(norm(gi.value) === norm(x.w)); };
-          $('#vck').onclick = function () { if (gi.value.trim()) go2(norm(gi.value) === norm(x.w)); }; $('#vdk').onclick = function () { go2(false); }; } };
+      return { html: '<article class="v-question"><p class="if-vocab-label">RECALL THE WORD</p><h2 class="qh">Type the word or phrase.</h2><div class="if-vocab-context"><p>' + esc(x.d) + '</p>' + (blank(x) ? '<p>“' + esc(blank(x)) + '”</p>' : '') + '</div>' + ruLine(x) + '</article><label class="v-answer-label" for="gi">Your answer</label><input class="v-answer" id="gi" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="text" placeholder="Type here"><div class="v-actions"><button class="btn" id="vck">Check</button><button class="btn ghost" id="vdk">I don\'t know</button></div>',
+        bind: function () { bindRu(); var gi = $('#gi'), fin = false, go2 = function (ok) { if (fin) return; fin = true; gi.disabled = true; gi.classList.add(ok ? 'ok' : 'bad'); $('#vck').disabled=true;$('#vdk').disabled=true;beep(ok);vFeedback(ok,x.w,x.e||'',done); };
+          gi.onkeydown = function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); ev.stopPropagation(); if(gi.value.trim())go2(norm(gi.value) === norm(x.w)); } };
+          $('#vck').onclick = function () { if (gi.value.trim()) go2(norm(gi.value) === norm(x.w)); else gi.focus(); }; $('#vdk').onclick = function () { go2(false); }; } };
     };
     var show = function (pct, q) { v.innerHTML = '<div class="player">' + vTop(base, pct, label) + q.html + '</div>'; q.bind(); };
     if (mode === 'cards') {
@@ -571,11 +642,10 @@
       var card = function () {
         if (i >= q.length) return end('Set finished 🎉', knew + ' known · ' + again + ' to practise again', null);
         var w = q[i], model = w.w + (w.e ? '. ' + w.e : '');
-        v.innerHTML = '<div class="player">' + vTop(base, i / q.length * 100, label) + '<div class="flip" id="fl"><div class="learn-card ff"><button class="say" id="sy" aria-label="Listen">🔊</button><div class="w">' + esc(w.w) + '</div>' + (w.p ? '<div class="pos">' + esc(w.p) + '</div>' : '') + '<p class="lrr-msg">Tap the card to see the meaning</p></div>' +
-          '<div class="learn-card fb2"><div class="d">' + esc(w.d) + '</div>' + (w.e ? '<div class="e">“' + esc(w.e) + '”</div>' : '') + (w.c ? '<div class="patt"><b>' + esc(w.c) + '</b>' + (w.ce ? '<span>' + esc(w.ce) + '</span>' : '') + '</div>' : '') + ruLine(w) + recBox(model, 12) + '</div></div>' +
-          '<div style="display:flex;gap:10px;justify-content:center;margin-top:16px"><button class="btn ghost" id="vno">↺ Still learning</button><button class="btn" id="vyes">✓ Know it</button></div></div>';
-        var fl = $('#fl'); fl.onclick = function (ev) { if (ev.target.closest('button')) return; fl.classList.toggle('on'); };
-        $('#sy').onclick = function () { say(w.w); }; bindRu(); bindRec(model); say(w.w);
+        v.innerHTML = '<div class="player">' + vTop(base, i / q.length * 100, label) + '<article class="if-vocab-word learn-card"><p class="if-vocab-label">FLASHCARD · '+(i+1)+' / '+q.length+'</p><div class="w">' + esc(w.w) + '</div>' + (w.p ? '<div class="pos">' + esc(w.p) + '</div>' : '') + '<p class="v-card-hint">Recall the meaning before revealing it.</p><button class="if-vocab-audio" id="sy" aria-label="Listen to the word">▶ Listen</button><button class="btn ghost v-reveal" id="vflip" aria-expanded="false" aria-controls="vdef">Show meaning</button><div id="vdef" hidden><div class="d">' + esc(w.d) + '</div>' + (w.e ? '<div class="if-vocab-context">“' + esc(w.e) + '”</div>' : '') + (w.c ? '<div class="patt"><b>' + esc(w.c) + '</b>' + (w.ce ? '<span>' + esc(w.ce) + '</span>' : '') + '</div>' : '') + ruLine(w) + recBox(model,12) + '</div></article><div class="v-actions"><button class="btn ghost" id="vno">Still learning</button><button class="btn" id="vyes">✓ Know it</button></div></div>';
+        var flip=$('#vflip'),def=$('#vdef');
+        flip.onclick=function(){def.hidden=!def.hidden;flip.setAttribute('aria-expanded',String(!def.hidden));flip.textContent=def.hidden?'Show meaning':'Hide meaning';if(def.hidden)recStop();};
+        $('#sy').onclick = function () { say(w.w); }; bindRu(); bindRec(model);
         $('#vno').onclick = function () { recStop(); delete S.vk[w.w]; if (!seenAgain[w.w]) { seenAgain[w.w] = 1; again++; q.push(w); } i++; card(); };
         $('#vyes').onclick = function () { recStop(); S.vk[w.w] = 1; knew++; i++; card(); };
       };
@@ -599,12 +669,12 @@
     }
     if (mode === 'match') {
       var six = shuffle(ws).slice(0, 6), left = shuffle(six.map(function (w, k) { return { s: w.w, k: k }; })), right = shuffle(six.map(function (w, k) { return { s: w.d, k: k }; })), sel = null, done = 0, tm = setInterval(function () { var el = $('#vtime'); if (!el) return clearInterval(tm); el.textContent = ((Date.now() - V.t0) / 1000).toFixed(1) + ' s'; }, 100);
-      v.innerHTML = '<div class="player">' + vTop(base, 0, label) + '<h2 class="qh">Match the pairs. <span id="vtime" style="float:right;font-size:16px">0.0 s</span></h2><div class="match"><div class="opts" id="ml">' + left.map(function (x) { return '<button class="opt" data-k="' + x.k + '">' + esc(x.s) + '</button>'; }).join('') + '</div><div class="opts" id="mr">' + right.map(function (x) { return '<button class="opt" data-k="' + x.k + '">' + esc(x.s) + '</button>'; }).join('') + '</div></div></div>';
+      v.innerHTML = '<div class="player">' + vTop(base, 0, label) + '<article class="v-question"><p class="if-vocab-label">MATCHING CHALLENGE · <span id="vtime" aria-live="off">0.0 s</span></p><h2 class="qh">Match the pairs.</h2><p class="v-card-hint">Choose a word, then its meaning.</p></article><p id="vmatch-msg" role="status" aria-live="polite">Choose a word to begin.</p><div class="match v-match"><div class="opts" id="ml" role="group" aria-label="Words"><h3>Words</h3>' + left.map(function (x) { return '<button class="opt" aria-pressed="false" data-k="' + x.k + '">' + esc(x.s) + '</button>'; }).join('') + '</div><div class="opts" id="mr" role="group" aria-label="Meanings"><h3>Meanings</h3>' + right.map(function (x) { return '<button class="opt" data-k="' + x.k + '">' + esc(x.s) + '</button>'; }).join('') + '</div></div></div>';
       var pick = function (b, side) {
-        if (side === 'l') { $$('#ml .opt').forEach(function (z) { z.classList.remove('sel'); }); b.classList.add('sel'); sel = b; return; }
+        if (side === 'l') { $$('#ml .opt').forEach(function (z) { z.classList.remove('sel');z.setAttribute('aria-pressed','false'); }); b.classList.add('sel');b.setAttribute('aria-pressed','true');sel = b;$('#vmatch-msg').textContent='Choose its meaning.';return; }
         if (!sel) return;
-        if (sel.dataset.k === b.dataset.k) { sel.classList.remove('sel'); sel.classList.add('gone'); b.classList.add('gone'); beep(true); sel = null; done++; if (done === six.length) { clearInterval(tm); var s = +((Date.now() - V.t0) / 1000).toFixed(1), o = S.vs[key] = S.vs[key] || {}; var best = !o.match || s < o.match; if (best) o.match = s; end(s + ' seconds', best ? 'Your best time for this set!' : 'Your best: ' + o.match + ' s', null); } }
-        else { V.t0 -= 2000; b.classList.add('bad'); beep(false); setTimeout(function () { b.classList.remove('bad'); }, 400); }
+        if (sel.dataset.k === b.dataset.k) { sel.classList.remove('sel');sel.setAttribute('aria-pressed','false'); sel.classList.add('gone'); b.classList.add('gone');sel.disabled=true;b.disabled=true;beep(true); sel = null; done++;vProgress(done/six.length*100);$('#vmatch-msg').textContent='Match found! '+done+' of '+six.length+' pairs.'; if (done === six.length) { clearInterval(tm); var s = +((Date.now() - V.t0) / 1000).toFixed(1), o = S.vs[key] = S.vs[key] || {}; var best = !o.match || s < o.match; if (best) o.match = s; end(s + ' seconds', best ? 'Your best time for this set!' : 'Your best: ' + o.match + ' s', null); } }
+        else { V.t0 -= 2000; b.classList.add('bad'); beep(false);$('#vmatch-msg').textContent='Not a match. Try again. +2 seconds.'; setTimeout(function () { b.classList.remove('bad'); }, 400); }
       };
       $$('#ml .opt').forEach(function (b) { b.onclick = function () { pick(b, 'l'); }; }); $$('#mr .opt').forEach(function (b) { b.onclick = function () { pick(b, 'r'); }; });
       return;
@@ -616,7 +686,7 @@
       var w = QT[k], kind = k % 4, after = function (ok) { if (ok) okT++; k++; nextT(); };
       if (kind === 3) return show(k / nT * 100, wrQ(w, after));
       if (kind === 2) { var other = shuffle(ws.filter(function (y) { return y.d !== w.d; }))[0], truth = Math.random() < .5 || !other, d = truth ? w.d : other.d;
-        return show(k / nT * 100, { html: '<h2 class="qh">True or false?</h2><div class="rule" style="text-align:center"><p style="font-size:19px;margin:0"><b>' + esc(w.w) + '</b> means: ' + esc(d) + '</p></div><div class="opts" style="margin-top:14px"><button class="opt" data-k="1">True</button><button class="opt" data-k="0">False</button></div>', bind: function () { $$('.opts .opt').forEach(function (b) { b.onclick = function () { var ok = (b.dataset.k === '1') === truth; $$('.opts .opt').forEach(function (z) { z.disabled = true; }); b.classList.add(ok ? 'ok' : 'bad'); beep(ok); setTimeout(function () { after(ok); }, ok ? 600 : 1300); }; }); } }); }
+        return show(k / nT * 100, { html: '<h2 class="qh">True or false?</h2><div class="rule" style="text-align:center"><p style="font-size:19px;margin:0"><b>' + esc(w.w) + '</b> means: ' + esc(d) + '</p></div><div class="opts" style="margin-top:14px"><button class="opt" data-k="1">True</button><button class="opt" data-k="0">False</button></div>', bind: function () { $$('.opts .opt').forEach(function (b) { b.onclick = function () { var ok = (b.dataset.k === '1') === truth; $$('.opts .opt').forEach(function (z) { z.disabled = true; }); b.classList.add(ok ? 'ok' : 'bad'); beep(ok);vFeedback(ok,truth?'True':'False',w.w+' · '+w.d,after); }; }); } }); }
       show(k / nT * 100, mcQ(w, kind === 1, after));
     };
     nextT();
@@ -782,7 +852,29 @@
     };
   }
   function drawLearn() {
+    var active = L.items[L.i], modern = active.card != null;
+    if (modern) L.card = active.card;
     var w = L.l.words[L.card], v = view(), model = w.w + (w.e ? '. ' + w.e : ''), ruTxt = w.ru ? w.ru + (w.rd ? '\n' + w.rd : '') : '';
+    if (modern && !L.teach) {
+      recStop();
+      var speech = !w.pic && !L.c.lang;
+      v.innerHTML = '<div class="player if-vocab-player">'+pTop()+
+        '<article class="if-vocab-word learn-card"><p class="if-vocab-label">NEW WORD · '+(L.card+1)+' / '+L.l.words.length+'</p>'+
+        (w.pic ? '<div class="qpic">'+PIC(w.pic,'pic big')+'</div>' : '')+
+        '<div class="if-vocab-wordhead"><div class="w">'+esc(w.w)+'</div>'+(speech?'':'<button class="if-vocab-audio" id="sy" aria-label="Listen to the word">▶ Listen</button>')+'</div>'+
+        (w.p?'<div class="pos">'+esc(w.p)+'</div>':'')+'<div class="d">'+esc(w.d)+'</div>'+
+        (w.e?'<div class="if-vocab-context"><span class="if-vocab-label">IN CONTEXT</span><p>“'+esc(w.e)+'”</p><button class="if-vocab-example" id="sye" aria-label="Listen to example sentence">▶ Listen to example</button></div>':'')+
+        (w.c?'<div class="patt"><b>'+esc(w.c)+'</b>'+(w.ce?'<span>'+esc(w.ce)+'</span>':'')+'</div>':'')+
+        (ruTxt?ruChip(ruTxt):'')+(speech?sayBox(sayTarget(w.w)):'')+
+        '</article><div class="if-vocab-action"><button class="btn" id="nx">Practise this word →</button></div></div>';
+      bindTop();bindRu();
+      if ($('.say-it')) bindSay(sayTarget(w.w),$('.learn-card .w'));
+      if ($('#sy')) $('#sy').onclick=function(){say(w.w);};
+      if ($('#sye')) $('#sye').onclick=function(){say(w.e);};
+      // No automatic audio: learners can study silently; audio still uses IFVoice.
+      $('#nx').onclick=function(){recStop();try{speechSynthesis.cancel();}catch(e){}L.i++;drawStep();};
+      return;
+    }
     recStop();
     v.innerHTML = '<div class="player">' + pTop() + '<div class="learn-card">' + (w.pic ? '<div class="qpic">' + PIC(w.pic, 'pic big') + '</div>' : L.card === 0 ? '<div class="qpic">' + DOODLE(L.c.id, L.u.id, 'doodle lc') + '</div>' : '') +
       '<button class="say" id="sy" aria-label="Listen to the word">🔊</button><div class="w">' + esc(w.w) + '</div>' + (w.p ? '<div class="pos">' + esc(w.p) + '</div>' : '') + '<div class="d">' + esc(w.d) + '</div>' +
@@ -795,8 +887,9 @@
     bindTop(); bindRu(); if ($('.say-it')) bindSay(sayTarget(w.w), $('.learn-card .w')); say(w.w);
     $('#sy').onclick = function () { say(w.w); };
     if ($('#sye')) $('#sye').onclick = function () { say(w.e); };
-    $('#pv').onclick = function () { recStop(); L.card--; drawStep(); };
-    $('#nx').onclick = function () { recStop(); if (L.card < L.l.words.length - 1) { L.card++; drawStep(); } else { L.i++; drawStep(); } };
+    $('#pv').onclick = function () { recStop(); if(modern){if(L.i>0){L.i--;drawStep();}}else{L.card--;drawStep();} };
+    $('#nx').onclick = function () { recStop(); if(modern){L.i++;drawStep();}else if (L.card < L.l.words.length - 1) { L.card++; drawStep(); } else { L.i++; drawStep(); } };
+    if(modern)$('#pv').disabled=L.i===0;
   }
   function drawTalk() {
     var u = L.u, qs = u.talk && u.talk.length ? u.talk : ['Talk for about a minute about this topic: “' + u.title + '”. Give your own examples.', 'Then tell a short story or give your opinion using the new words.'];
@@ -807,17 +900,143 @@
     $('#nx').onclick = function () { recStop(); L.i++; drawStep(); };
   }
 
+  /* Learner information architecture: presentation-only. Existing lesson keys, account API,
+     enrollment and lock checks remain authoritative. Staff retain the original navigation. */
+  function focused() { return meLoaded && !S.teacher && !access().staff && !access().teacher && APP !== 'lang'; }
+  function focusKind() {
+    if (youngLearner()) { var hasExam=mine().some(function(k){return k==='pet'||k==='ket';}), hasKids=mine().some(function(k){return /^(yl:|maths$)/.test(k);}); return hasExam&&(APP==='ielts'||!hasKids)?'ielts':'kids'; }
+    if (APP === 'kids') return 'kids';
+    if (APP === 'ielts') return 'ielts';
+    if (APP === 'be') return 'ge';
+    if (APP === 'ge') return 'ge';
+    if (mine().indexOf('ielts') >= 0 && !mine().some(function(k){return /^(ge:|be:|book:)/.test(k);})) return 'ielts';
+    return mine().length ? 'ge' : '';
+  }
+  function focusText(en,ru,kk) { return lang === 'ru' ? ru : lang === 'kk' ? kk : en; }
+  function focusLabel(k) { return {home:focusText('Learn','Учёба','Оқу'),practice:focusText('Practice','Практика','Жаттығу'),progress:focusText('Progress','Прогресс','Ілгерілеу'),account:focusText('Account','Аккаунт','Аккаунт')}[k]; }
+  function focusNavMarkup() {
+    return [['home','home','#/'],['practice','games','#/practice'],['progress','courses','#/progress'],['account','apps','/me/#/']].map(function(n){
+      return '<a href="'+n[2]+'" data-k="'+n[0]+'"><i>'+IFXPath.nav(n[1])+'</i>'+focusLabel(n[0])+'</a>';
+    }).join('');
+  }
+  function focusBelongs(c,kind) {
+    if(!c || c.daily) return false;
+    if(kind==='kids') return c.track==='kids' && !/^(ket|pet)$/.test(c.id);
+    if(kind==='ielts') return c.track==='exam' || c.id==='cvi-ielts' || /^(ket|pet|ielts)$/.test(c.id);
+    return (c.track==='general'||c.track==='business') && !/^(yl-|maths$|ket|pet)/.test(c.id);
+  }
+  function focusAssigned(kind) {
+    var keys=mine(), plans=keys.map(planOf), picked=plans.map(function(p){
+      // A0 has no canonical ge-a0; use the existing A0 book, not a made-up course.
+      return p.course || (p.key==='ge:A0' ? BY['ef-a0'] : null);
+    }).filter(function(c,i,arr){return focusBelongs(c,kind)&&!ownLocked(c)&&arr.indexOf(c)===i;});
+    if(kind==='ielts'&&keys.indexOf('pet')>=0&&BY['pet-teens']&&!ownLocked(BY['pet-teens'])&&picked.indexOf(BY['pet-teens'])<0)picked.push(BY['pet-teens']);
+    // Prefer original GE over a companion book; retain an explicitly selected or previously studied book.
+    picked.sort(function(a,b){var pa=plans.find(function(p){return p.course===a;}),pb=plans.find(function(p){return p.course===b;});return (pb&&pb.key===S.active?100:0)-(pa&&pa.key===S.active?100:0) || (courseStats(b).d>0?10:0)-(courseStats(a).d>0?10:0) || (/^ge-/.test(b.id)?1:0)-(/^ge-/.test(a.id)?1:0);});
+    if(APP==='be') picked=picked.filter(function(c){return c.track==='business';});
+    return picked;
+  }
+  function focusCard(c) {
+    var name=c.title;
+    var s=courseStats(c);
+    return catalogueCard(c, '<a class="focus-course" href="#/course/'+esc(c.id)+'"><span class="focus-book">'+esc(c.level||'IF')+'</span><span><strong>'+esc(name)+'</strong><small>'+s.d+' / '+s.n+' '+focusText('lessons','уроков','сабақ')+'</small></span><b>›</b></a>');
+  }
+  function focusHeader(kind,title,sub) {
+    view().classList.add('if-learner-home','if-focus'); view().dataset.learner=kind==='kids'?'child':kind==='ielts'?'exam':'general';
+    return '<div class="focus-heading"><p>IF ACADEMY / '+esc(kind&&APPS[kind]?APPS[kind].name:'IF Learning')+'</p><h1>'+esc(title)+'</h1><div>'+esc(sub)+'</div></div>';
+  }
+  function focusApps(kind) {
+    var options=youngLearner()? ['kids','ielts'].filter(function(k){return k===kind||focusAssigned(k).length;}) : ['ge','kids','ielts'];
+    return '<div class="focus-products">'+options.map(function(k){var a=APPS[k];return '<a class="focus-product" data-product="'+k+'" href="'+a.path+'"><span class="focus-product-art">'+({ge:'EN',kids:'ABC',ielts:'9'}[k])+'</span><strong>'+esc(a.name)+'</strong><small>'+esc(a.d)+'</small><span class="focus-arrow">→</span></a>';}).join('')+'</div>';
+  }
+  function focusHome() {
+    setNav('home');var kind=focusKind(),a=access(),picked=focusAssigned(kind),p=picked.find(function(c){return !!nextLesson(c);})||picked[0],nx=p&&nextLesson(p);
+    var title=a.name?focusText('Hello, ','Привет, ','Сәлем, ')+a.name.split(' ')[0]+'!':focusText('Your learning journey','Ваш путь обучения','Оқу жолыңыз');
+    var h=focusHeader(kind,title,focusText('One step at a time. Learn, speak, apply.','Шаг за шагом: учитесь, говорите, применяйте.','Бір қадамнан: үйреніңіз, сөйлеңіз, қолданыңыз.'));
+    if(p){
+      var st=courseStats(p),href=nx&&unlocked(nx.ui,p.id)?'#/lesson/'+p.id+'/'+nx.u.id+'/'+nx.l.id:'#/course/'+p.id;
+      h+='<div class="focus-hero"><div class="focus-art" aria-hidden="true"><span>'+esc((p.level||'IF').length>4 ? 'IF' : p.level||'IF')+'</span><i></i></div><div><p class="focus-overline">'+esc(p.title)+'</p><h2>'+esc(nx?nx.l.title:focusText('Course complete!','Курс завершён!','Курс аяқталды!'))+'</h2><p>'+esc(nx?nx.u.title:focusText('Review your progress','Проверьте прогресс','Ілгерілеуді қараңыз'))+'</p><div class="focus-meter"><i style="width:'+st.p+'%"></i></div><small>'+st.d+' / '+st.n+' '+focusText('lessons','уроков','сабақ')+'</small><a class="btn gold focus-main" href="'+esc(href)+'">'+esc(nx?focusText('Continue learning','Продолжить учёбу','Оқуды жалғастыру'):focusText('Review course','Повторить курс','Курсты қайталау'))+' →</a></div></div>';
+      if(picked.length>1)h+='<details class="focus-disclosure"><summary>'+focusText('Other assigned courses','Другие назначенные курсы','Басқа бекітілген курстар')+'</summary>'+picked.filter(function(c){return c!==p;}).map(focusCard).join('')+'</details>';
+    }else if(kind){
+      h+='<div class="focus-hero"><div><p class="focus-overline">'+esc(APPS[kind].name)+'</p><h2>'+focusText('Choose your learning plan','Выберите план обучения','Оқу жоспарын таңдаңыз')+'</h2><p>'+focusText('Find your level or browse the courses for this app.','Определите уровень или выберите курс.','Деңгейіңізді анықтаңыз немесе курс таңдаңыз.')+'</p><a class="btn gold focus-main" href="#/courses">'+focusText('Choose a course','Выбрать курс','Курс таңдау')+' →</a></div></div>';
+    }else{h+=focusApps(kind);}
+    var rooms=(ME&&ME.classes||[]).filter(function(c){return c&&c.id;});
+    if(kind)h+='<div class="focus-actions"><a href="'+(rooms.length===1?'/me/#/room/'+encodeURIComponent(rooms[0].id):rooms.length?'/me/#/':'/online/')+'"><strong>'+focusText(rooms.length===1?'Join live lesson':rooms.length?'Live class & homework':'Live classes',rooms.length===1?'Войти на урок':rooms.length?'Уроки и домашние задания':'Онлайн-уроки',rooms.length===1?'Сабаққа қосылу':rooms.length?'Тікелей сабақ және үй жұмысы':'Онлайн сабақтар')+'</strong><small>'+ (rooms.length?focusText('Open your classroom','Открыть кабинет','Сыныпты ашу'):focusText('Explore teacher-led learning','Узнайте об уроках с преподавателем','Мұғаліммен оқу туралы'))+'</small> →</a><a href="#/practice"><strong>'+focusText('Daily practice','Ежедневная практика','Күнделікті жаттығу')+'</strong><small>'+focusText('Review and play','Повторение и игры','Қайталау және ойындар')+'</small> →</a></div>';
+    if(kind==='ielts'&&(!youngLearner()||mine().indexOf('ielts')>=0))h+='<a class="focus-link" href="/a/ielts/tips/">💡 IF IELTS EDGE tips →</a>';
+    if(!p&&kind==='ge')h+='<p><a href="/a/placement-test/">'+focusText('Not sure? Take a placement test','Не знаете уровень? Пройдите тест','Деңгейіңізді білмейсіз бе? Тест тапсырыңыз')+'</a></p>';
+    h+= '<details class="focus-disclosure"><summary>'+focusText('More learning options','Другие возможности','Басқа мүмкіндіктер')+'</summary>' +(kind?'<a class="focus-link" href="#/courses">'+focusText('Course library','Библиотека курсов','Курс кітапханасы')+'</a>':'')+(youngLearner()?(focusAssigned('kids').length&&focusAssigned('ielts').length?focusApps(kind):''):(kind?focusApps(kind):'')+'<a class="focus-link" href="/app/lingo/">IF Lingo →</a>')+'<a class="focus-link" href="/me/#/">'+focusText('My account and settings','Настройки аккаунта','Аккаунт параметрлері')+'</a></details>';
+    h+=ownerStrip()+trialHTML()+tasterHTML();
+    view().innerHTML=h;
+    if(rooms.length&&kind&&a.signed)focusUpcoming(rooms);
+  }
+  function focusUpcoming(rooms) {
+    var hero=$('.focus-hero'), parent=view();
+    if(!hero)return;
+    fetch('/api/school/me/lessons',{credentials:'same-origin',headers:hdrs()}).then(function(r){return r.ok?r.json():null;}).then(function(d){
+      if(!d||!hero.isConnected||!parent.contains(hero)||!Array.isArray(d.lessons))return;
+      var now=Date.now();
+      var lesson=d.lessons.filter(function(x){var at=Date.parse(x.at);return !x.cancelled&&at>=now&&at-now<=10*60000&&rooms.some(function(c){return String(c.id)===String(x.key||'').split('|')[0];});}).sort(function(a,b){return Date.parse(a.at)-Date.parse(b.at);})[0];
+      if(!lesson)return;
+      var id=String(lesson.key).split('|')[0],minutes=Math.max(1,Math.ceil((Date.parse(lesson.at)-now)/60000));
+      var banner=document.createElement('section');banner.className='focus-live';banner.innerHTML='<div><strong>'+focusText('Your live lesson starts soon','Скоро начнётся урок','Сабақ жақында басталады')+'</strong><small>'+esc(lesson.label||'')+' · '+minutes+' min</small></div><a class="btn gold" href="/me/#/room/'+encodeURIComponent(id)+'">'+focusText('Join lesson','Войти на урок','Сабаққа қосылу')+' →</a>';
+      var btn=hero.querySelector('.focus-main');if(btn){btn.classList.remove('gold');btn.classList.add('focus-secondary');}hero.before(banner);
+    }).catch(function(){});
+
+  }
+  function focusCourses() {
+    setNav('home');var kind=focusKind()||'ge',p=focusAssigned(kind),all=COURSES.filter(function(c){return focusBelongs(c,kind)&&!ownLocked(c);});
+    if(youngLearner()&&mine().length)all=all.filter(function(c){return p.indexOf(c)>=0;});
+    if(APP==='be')all=all.filter(function(c){return c.track==='business';});
+    var main=all.filter(function(c){return kind!=='ge'||/^ge-/.test(c.id)||c.track==='business';});
+    var rest=catalogueCourses(all.filter(function(c){return main.indexOf(c)<0&&p.indexOf(c)<0;}));
+    var h=focusHeader(kind,focusText('My courses','Мои курсы','Менің курстарым'),focusText('Start with your assigned course.','Начните с назначенного курса.','Бекітілген курстан бастаңыз.'));
+    if(p.length)h+='<div class="focus-list">'+p.map(focusCard).join('')+'</div>';
+    if(kind==='ge'&&!youngLearner()) {
+      var companions=all.filter(function(c){return c.ef&&p.indexOf(c)>=0;});
+      if(companions.length)h+='<p class="note">English File · class companion. Your previous progress is kept.</p>';
+    }
+    if(main.some(function(c){return p.indexOf(c)<0;}))h+='<details class="focus-disclosure" '+(!p.length?'open':'')+'><summary>'+focusText('Explore courses','Другие курсы','Басқа курстар')+'</summary>'+main.filter(function(c){return p.indexOf(c)<0;}).map(focusCard).join('')+'</details>';
+    if(rest.length)h+='<details class="focus-disclosure"><summary>'+focusText('Supplementary books and video lessons','Дополнительные книги и видео','Қосымша кітаптар мен бейне сабақтар')+'</summary>'+rest.map(focusCard).join('')+'</details>';
+    h+='<a class="focus-link" href="#/onboard">'+focusText('Change study plan','Изменить план обучения','Оқу жоспарын өзгерту')+'</a>';
+    view().innerHTML=h;
+  }
+  function focusPractice(){
+    setNav('practice');var kind=focusKind()||'ge',ps=mine().map(planOf),p=focusAssigned(kind),items=[];
+    function add(x){if(x&&x.s!=='archive'&&items.indexOf(x)<0)items.push(x);}
+    ps.filter(function(x){return p.indexOf(x.course)>=0;}).forEach(function(x){add(x.voc);add(x.game);add(x.test);});
+    var games=curatedGames(kind);
+    var h=focusHeader(kind,focusText('Practise and play','Практика и игры','Жаттығу және ойындар'),focusText('Strengthen the English you are learning.','Закрепляйте изученный английский.','Үйренген ағылшын тіліңізді бекітіңіз.'));
+    if(items.length)h+='<div class="sec"><h2>'+focusText('For your course','Для вашего курса','Курсыңыз үшін')+'</h2></div><div class="grid">'+items.slice(0,3).map(itemCard).join('')+'</div>';
+    if(kind==='ielts'&&(!youngLearner()||mine().indexOf('ielts')>=0))h+='<a class="focus-link" href="/a/ielts/">IELTS Exam Centre →</a><details class="focus-disclosure"><summary>IELTS skill practice and vocabulary</summary><div class="grid">'+IFX_DIR.filter(function(x){return x.s==='ielts'||(x.s==='vocab'&&(x.tags||[]).indexOf('ielts')>=0);}).map(itemCard).join('')+'</div></details>';
+    h+='<details class="focus-disclosure"><summary>'+focusText('Games and missions','Игры и миссии','Ойындар мен тапсырмалар')+'</summary>'+gameShelf(games.filter(function(x){return items.indexOf(x)<0;}))+'</details>';
+    h+='<a class="focus-link" href="/live/"> '+focusText('Join a class game with a PIN','Присоединиться к игре по PIN','PIN арқылы ойынға қосылу')+' →</a>';
+    if(kind==='ge')h+='<a class="focus-link" href="#/vocab">'+focusText('Vocabulary review','Повторение слов','Сөздерді қайталау')+' →</a><a class="focus-link" href="#/grammar">'+focusText('Grammar practice','Практика грамматики','Грамматика жаттығуы')+' →</a>';
+    view().innerHTML=h;
+  }
+  function focusProgress(){
+    setNav('progress');var kind=focusKind()||'ge',p=focusAssigned(kind);
+    var h=focusHeader(kind,focusText('My progress','Мой прогресс','Менің ілгерілеуім'),focusText('Track what you have completed.','Следите за своими результатами.','Нәтижелеріңізді бақылаңыз.'));
+    h+='<div class="focus-metrics"><div><strong>'+S.xp+'</strong><small>XP</small></div><div><strong>'+visibleStreak()+'</strong><small>'+focusText('Day streak','Дней подряд','Күн қатарынан')+'</small></div></div><div class="focus-list">'+p.map(focusCard).join('')+'</div>';
+    h+='<a class="focus-link" href="/me/#/activity/me">'+focusText('Study report','Отчёт об учёбе','Оқу есебі')+' →</a>';
+    if(kind==='ielts'&&(!youngLearner()||mine().indexOf('ielts')>=0)){
+      h+='<section class="if-ielts-progress"><h2>IELTS preparation</h2><p>See skills practice, feedback and mock results separately. Rewards never influence your band.</p><div class="if-reward-grid">'+['Listening','Reading','Speaking','Writing'].map(function(skill){
+        return '<a href="/a/ielts/#/progress" class="if-ielts-skill">'+skill+' <span>View progress →</span></a>';
+      }).join('')+'</div><a class="focus-link" href="/a/ielts/tips/">Study strategies and tips →</a><a class="focus-link" href="/a/ielts/#/progress">View IELTS reports and full mock results →</a></section>';
+    }
+    view().innerHTML=h;
+  }
   function frame() {
     var a = access();
     var emb = document.body.classList.contains('embed');
     document.body.innerHTML =
-      '<header class="top"><div class="top-in"><a class="brand" href="#/"><img src="/brand/if-shield-3d-180.webp" alt=""><span>' + (APP ? esc(APPS[APP].name) : 'IF App') + '<small>IF ACADEMY</small></span></a>' +
+      '<header class="top"><div class="top-in"><a class="brand" href="#/"><img src="/brand/if-shield-3d-180.webp" alt=""><span>' + (focused() && focusKind() ? esc(APPS[focusKind()].name) : APP ? esc(APPS[APP].name) : 'IF App') + '<small>IF ACADEMY</small></span></a>' +
       '<label class="srch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="' + esc(t('search')) + '" autocomplete="off" aria-label="Search"></label>' +
-      '<div class="stats"><span class="stat" title="' + esc(t('streak')) + '">🔥 <b id="stS">' + S.streak + '</b></span><span class="stat xp" title="XP">⚡ <b id="stX">' + S.xp + '</b></span>' +
+      '<div class="stats"><span class="stat" title="' + esc(t('streak')) + '">🔥 <b id="stS">' + visibleStreak() + '</b></span><span class="stat xp" title="XP">⚡ <b id="stX">' + S.xp + '</b></span>' +
       (window.IFVoice ? '<button class="lang" id="vox" title="Voice: British female / male" aria-label="Voice">' + (IFVoice.get() === 'male' ? '👨' : '👩') + '</button>' : '') +
       '<button class="lang" id="lng" aria-label="Language">' + lang.toUpperCase() + '</button>' +
       (a.signed ? '<a class="acct" href="/me/" title="' + esc(a.name) + '">' + esc((a.name || '?').charAt(0).toUpperCase()) + '</a>' : '<a class="btn sm" href="/me/#/login?next=/app/">' + esc(t('signin')) + '</a>') + '</div></div></header>' +
-      '<div class="shell"><nav class="side nav" aria-label="Sections">' + NAV.map(function (n) { return '<a href="#/' + (n[0] === 'home' ? '' : n[0]) + '" data-k="' + n[0] + '"><i>' + (IFXPath.nav(n[0]) || n[1]) + '</i>' + esc(t(n[0])) + '</a>'; }).join('') + (APP ? '<a class="more-link" href="/app/"><i>' + IFXPath.nav('apps') + '</i>All IF apps</a>' : '<a class="more-link" href="#/more" data-k="more"><i>' + IFXPath.nav('apps') + '</i>' + esc(t('more')) + '</a>') + '</nav><main class="main" id="view"></main></div><div class="toast" id="toast" role="status"></div>';
+      '<div class="shell"><nav class="side nav" aria-label="Sections">' + (focused() ? focusNavMarkup() : NAV.map(function (n) { return '<a href="#/' + (n[0] === 'home' ? '' : n[0]) + '" data-k="' + n[0] + '"><i>' + (IFXPath.nav(n[0]) || n[1]) + '</i>' + esc(t(n[0])) + '</a>'; }).join('') + (APP ? '<a class="more-link" href="/app/"><i>' + IFXPath.nav('apps') + '</i>All IF apps</a>' : '<a class="more-link" href="#/more" data-k="more"><i>' + IFXPath.nav('apps') + '</i>' + esc(t('more')) + '</a>')) + '</nav><main class="main" id="view"></main></div><div class="toast" id="toast" role="status"></div>';
+    document.body.classList.toggle('focused-learner', focused());
     if (emb) document.body.classList.add('embed');
     var q = $('#q'), qt;
     q.oninput = function () { clearTimeout(qt); qt = setTimeout(function () { var v = q.value.trim(); if (v) { if (location.hash.indexOf('#/search') !== 0) history.pushState(null, '', '#/search'); vSearch(v); } }, 180); };
@@ -825,7 +1044,7 @@
     if ($('#vox')) $('#vox').onclick = function () { var n = IFVoice.toggle(); this.textContent = n === 'male' ? '👨' : '👩'; toast(n === 'male' ? 'British male voice' : 'British female voice'); say(n === 'male' ? 'Hello! This is the British male voice.' : 'Hello! This is the British female voice.'); };
     $('#lng').onclick = function () { lang = { en: 'ru', ru: 'kk', kk: 'en' }[lang]; try { localStorage.setItem('if.lang', lang); } catch (e) {} document.documentElement.lang = lang; frame(); route(); };
   }
-  function setNav(k) { var yl = !APP && youngLearner(); $$('.nav a').forEach(function (a) { a.classList.toggle('on', a.dataset.k === k); if (a.dataset.k === 'ielts') a.hidden = yl; }); var x = $('#stS'); if (x) { x.textContent = S.streak; $('#stX').textContent = S.xp; } }
+  function setNav(k) { if(focused()){if(['courses','course','lesson','onboard','level'].indexOf(k)>=0)k='home';if(['games','grammar','vocab','tests'].indexOf(k)>=0)k='practice';} var yl = !APP && youngLearner(); $$('.nav a').forEach(function (a) { a.classList.toggle('on', a.dataset.k === k); if(a.dataset.k===k)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current'); if (a.dataset.k === 'ielts') a.hidden = yl; }); var x = $('#stS'); if (x) { x.textContent = visibleStreak(); $('#stX').textContent = S.xp; } }
   var view = function () { return $('#view'); };
 
   /* ---------- what each person studies: one or more courses and levels (from registration, changeable here) ---------- */
@@ -1004,6 +1223,12 @@
   }
 
   /* ---------- home ---------- */
+  // Home presentation only: leave route, progress, entitlements and teacher mode unchanged.
+  function styleLearnerAppHome() {
+    if (S.teacher || access().staff) return;
+    view().classList.add('if-learner-home');
+    view().dataset.learner = youngLearner() ? 'child' : 'general';
+  }
   function vHome() {
     setNav('home');
     var a = access();
@@ -1033,6 +1258,7 @@
       (S.teacher ? '<div class="sec"><h2>' + esc(t('forYou')) + '</h2><a href="#/courses">' + esc(t('all')) + ' →</a></div><div class="grid">' + myCourses().slice(0, 6).map(courseCard).join('') + '</div>' : '');
     if (!S.teacher && addOns().length) html += '<div class="goalbar" style="margin-top:18px">✨ <span>Ready for more?</span>' + addOnHTML() + '</div>';
     view().innerHTML = html;
+    styleLearnerAppHome();
     $$('[data-a]').forEach(function (b) { b.onclick = function () { S.active = b.dataset.a; save(); vHome(); }; });
     var ok = $('#actOk'); if (ok) ok.onclick = function (e) { e.preventDefault(); S.actSeen = 1; save(); var n = $('#actNote'); if (n) n.remove(); };
   }
@@ -1060,8 +1286,8 @@
   }
   function courseCard(c) {
     var s = courseStats(c);
-    return '<a class="card" href="#/course/' + c.id + '"><span class="ic">' + c.icon + '</span><h3>' + esc(c.title) + '</h3><p>' + esc(c.sub) + '</p>' +
-      '<div class="bar" style="height:10px;margin-top:6px"><i style="width:' + s.p + '%"></i></div><div class="meta"><span class="tag ' + tagFor(c.track) + '">' + esc(c.level) + '</span><span class="tag">' + c.units.length + ' units · ' + s.n + ' lessons</span>' + (s.d ? '<span class="tag">' + s.p + '% done</span>' : '') + '</div></a>';
+    return catalogueCard(c, '<a class="card" href="#/course/' + c.id + '"><span class="ic">' + c.icon + '</span><h3>' + esc(c.title) + '</h3><p>' + esc(c.sub) + '</p>' +
+      '<div class="bar" style="height:10px;margin-top:6px"><i style="width:' + s.p + '%"></i></div><div class="meta"><span class="tag ' + tagFor(c.track) + '">' + esc(c.level) + '</span><span class="tag">' + c.units.length + ' units · ' + s.n + ' lessons</span>' + (s.d ? '<span class="tag">' + s.p + '% done</span>' : '') + '</div></a>');
   }
 
   /* ---------- courses ---------- */
@@ -1071,7 +1297,7 @@
     var full = fullView(), lc = (!APP || APP === 'ge') && !kidOnly() ? levelCourses() : null, list = lc || (APP ? appCourses() : full ? COURSES.filter(function (c) { return !c.daily && (f === 'all' || c.track === f); }) : myCourses());
     view().innerHTML = '<div class="page-h"><div><p class="h-eyebrow">' + esc(t('courses')) + '</p><h1>Real English courses</h1><p>Each unit: new words, the grammar, a reading with photos, and a unit check. Finish a level to unlock the next one.</p></div></div>' +
       (APP ? (ME && ME.student ? '<div class="goalbar">🎚 <span>Level: <b>' + esc(myLevel() || '—') + '</b></span><a href="#/level">Change level & materials</a></div>' : '') : full && !lc ? '<div class="chips">' + CTRACK.map(function (x) { return '<button class="chip' + (x[0] === f ? ' on' : '') + '" data-f="' + x[0] + '">' + esc(x[1]) + '</button>'; }).join('') + '</div>' : goalBar()) +
-      '<div class="grid">' + teensCards() + list.map(courseCard).join('') + '</div>' ;
+      '<div class="grid">' + teensCards() + catalogueCourses(list).map(courseCard).join('') + '</div>' ;
     $$('[data-f]').forEach(function (b) { b.onclick = function () { vCourses(b.dataset.f); }; });
   }
   /* A level course outside this student's level. Class students see their own level only (class-access.js gives the keys);
@@ -1119,6 +1345,7 @@
     if (c.ef) return vEfCourse(c);
     var s = courseStats(c), nx = nextLesson(c), a = access();
     var html = '<div class="course-head"><span class="ic">' + c.icon + '</span><div class="grow"><p class="h-eyebrow">' + esc(c.level) + ' · ' + esc(c.track === 'exam' ? 'Exam' : c.track === 'business' ? 'Business English' : c.track === 'lang' ? 'IF Lingo' : c.track === 'kids' ? 'Young learners' : 'General English') + '</p><h1 style="font-size:28px">' + esc(c.title) + '</h1><p style="margin:4px 0 8px;color:var(--soft)">' + esc(c.blurb) + '</p><div class="bar" style="height:12px"><i style="width:' + s.p + '%"></i></div><p style="margin:6px 0 0;font-size:13.5px;color:var(--soft)">' + s.d + ' / ' + s.n + ' lessons · ' + s.p + '%' + (c.next ? ' · then: ' + esc(c.next) : '') + '</p></div></div>';
+    html += catalogueExtra(c);
     var sd = window.IFStd && IFStd.course(c.id);
     if (/^(teens-a2|ge-(a1|a2|b1|b2|c1|c2))$/.test(c.id)) html += '<p style="margin:4px 0 14px;display:flex;gap:8px;flex-wrap:wrap"><a class="btn ghost" href="/a/coursebook/?c=' + c.id + '">📘 Coursebook (online · print)</a><a class="btn ghost" href="/a/block-quest/?course=' + c.id + '">⛏️ Block Quest</a></p>';
     // director, 25 Dec 2026: the student booklet has no answers; the answer keys are a separate PDF for teachers (/api/school/material)
@@ -1152,7 +1379,25 @@
     if (!teach && IXC_LESSONS[key3(cid, uid, lid)]) return ixcOpen(c, u, l);   // the new one-task-per-screen design (teach mode keeps the classic player)
     document.body.classList.toggle('teach', teach); document.body.classList.add('in-lesson');
     var items = [];
-    if (l.type === 'vocab') { items.push({ k: 'learn' }); items = items.concat(vocabEx(l.words, otherWords(c, u))); }
+    document.body.classList.toggle('if-vocab-study',l.type==='vocab'&&!teach);
+    if (l.type === 'vocab') {
+      if (teach || !l.words || !l.words.length) { items.push({ k: 'learn' }); items = items.concat(vocabEx(l.words, otherWords(c, u))); }
+      else {
+        var pool = otherWords(c,u), kid = l.words[0].pic;
+        l.words.forEach(function(w,i){
+          items.push({k:'learn',card:i});
+          if(kid || !w.d || !w.w) return;
+          var seen = {}; seen[w.d]=1;
+          var wrong=shuffle(l.words.concat(pool || []).filter(function(x){
+            if(!x || !x.d || x.w===w.w || seen[x.d])return false;seen[x.d]=1;return true;
+          })).slice(0,2).map(function(x){return x.d;});
+          if(wrong.length<2) return;
+          var opts=shuffle([w.d].concat(wrong));
+          items.push({k:'ex',e:{t:'mc',q:'What does “'+w.w+'” mean?',o:opts,a:opts.indexOf(w.d),say:w.w,why:w.e||w.d}});
+        });
+        items=items.concat(vocabEx(l.words,pool)); // delayed mixed review; incorrect attempts are retried normally
+      }
+    }
     if (l.gen) l.ex = l.gen.map(function (f) { return f(); });   // fresh numbers every time
     if (l.type === 'context') { L0c = c; items = contextEx(u).map(function (e) { return { k: 'ex', e: e }; }); }
     if (l.type === 'vocab' || l.type === 'context') {}
@@ -1263,11 +1508,11 @@
   }
   function pTop() {
     var p = L.items.length ? Math.round(L.i / L.items.length * 100) : 0;
-    return '<div class="p-top"><button class="x pback" id="px" aria-label="Back">← Back</button><div class="bar"><i style="width:' + p + '%"></i></div>' + (access().teacher ? '<button class="chip' + (L.teach ? ' on' : '') + '" id="tm">👩‍🏫 ' + esc(t('teach')) + '</button>' : '') + (canReport() ? '<button class="x" id="qrep" title="Report a problem with this question" aria-label="Report a problem with this question" style="padding:6px 10px;opacity:.55;font-size:15px">⚑</button>' : '') + '</div><p class="p-title">' + esc(TYPE[L.l.type]) + ' · ' + esc(L.l.title) + '</p>';
+    return '<div class="p-top"><button class="x pback" id="px" aria-label="Back">← Back</button><div class="bar" role="progressbar" aria-label="Lesson progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+p+'"><i style="width:' + p + '%"></i></div>' + (access().teacher ? '<button class="chip' + (L.teach ? ' on' : '') + '" id="tm">👩‍🏫 ' + esc(t('teach')) + '</button>' : '') + (canReport() ? '<button class="x" id="qrep" title="Report a problem with this question" aria-label="Report a problem with this question" style="padding:6px 10px;opacity:.55;font-size:15px">⚑</button>' : '') + '</div><p class="p-title">' + esc(TYPE[L.l.type]) + ' · ' + esc(L.l.title) + '</p>';
   }
   function bindTop() {
     $('#px').onclick = function () { document.body.classList.remove('teach'); go('#/course/' + L.c.id); };
-    var tm = $('#tm'); if (tm) tm.onclick = function () { L.teach = !L.teach; document.body.classList.toggle('teach', L.teach); drawStep(); };
+    var tm = $('#tm'); if (tm) tm.onclick = function () { L.teach = !L.teach; document.body.classList.toggle('teach', L.teach); document.body.classList.toggle('if-vocab-study', L.l.type==='vocab'&&!L.teach); drawStep(); };
     var qr = $('#qrep'); if (qr) qr.onclick = reportAsk;
   }
   /* "Report a problem with this question" (director, 26 Nov 2026: moved off the answer bar, where students pressed it by
@@ -1587,6 +1832,7 @@
   }
   function finish() {
     var fb = $('#fb'); if (fb) fb.remove();
+    document.body.classList.remove('if-vocab-study');
     document.body.classList.remove('teach'); document.body.classList.remove('playing'); document.body.classList.remove('game-full'); document.body.classList.remove('in-lesson');
     var rec = record(L.c, L.u, L.l, L.right, L.total, L.t0), score = rec.score, xp = rec.xp;
     if (L.c.daily) return artDone(score, xp);
@@ -1630,6 +1876,65 @@
     if (f === 'general' || f === 'business' || f === 'exam' || f === 'kids') return it.tr === f || (it.tags || []).indexOf(f) >= 0;
     return (it.tags || []).indexOf(f) >= 0;
   }
+  /* One canonical game card per family. Old #/play/:id URLs remain classic;
+     adventure links pass mode=adventure through the same account gate. */
+  var GAME_ADVENTURE = {
+    'mind-lab':'/a/mind-lab/cases/', 'city-tycoon':'/a/city-tycoon/street/', 'money-map':'/a/money-map/road/',
+    'block-quest':'/a/block-quest/bay/', 'chess':'/a/if-english/gameroom/chess-club/',
+    'chess-lessons':'/a/if-english/gameroom/chess-club/#garden', 'alias':'/a/if-english/gameroom/summit/',
+    'taboo':'/a/if-english/gameroom/front-page/', 'spyfall':'/a/if-english/gameroom/secret-guest/',
+    'alibi':'/a/if-english/gameroom/one-evening/', 'arena':'/play/districts/'
+  };
+  var GAME_GROUPS = [
+    ['Play solo','Quick practice, challenges and adventures.',['mind-lab','mind-lab-kids','if-kart','block-quest','bq-kids','kids-quest']],
+    ['Board and strategy','Play a friend, learn a tactic or challenge the computer.',['chess','chess-lessons','word-tiles','city-tycoon','money-map','arena']],
+    ['Play together','Class and speaking games for a group.',['live','alias','taboo','spyfall','alibi','mafia-live','mystery-live']]
+  ];
+  function curatedGames(kind) {
+    var kidsOK=fullView()||mine().some(function(q){return /^(yl:|maths|ket|pet)/.test(q);});
+    var kidsOnly=kind==='kids'||kidOnly();
+    return IFX_DIR.filter(function(x){
+      if(x.s!=='games')return false;
+      if(/^(kart|bq|obby|kq)-(ket|pet|flyers)$/.test(x.id)||/^(tower-climb|tower-kids)$/.test(x.id))return false;
+      if(kidsOnly)return x.tr==='kids'||x.id==='chess'||x.id==='chess-lessons'||x.id==='live';
+      if(x.id==='bq-kids')return false;
+      if(x.tr==='kids'&&!kidsOK)return false;
+      return true; // keep previously accessible non-archived games discoverable
+    });
+  }
+  function gameArtwork(id) {
+    var shape;
+    if (/^chess/.test(id)) shape='<path d="M40 80h75v9H40zM49 76v-8c0-10 18-14 25-29l-14 7-14-8 14-32 20 5 8-9 9 25c25 14 28 37 11 49Z" fill="#f6ddb0" stroke="#0e2037" stroke-width="3"/><circle cx="79" cy="31" r="3" fill="#0e2037"/>';
+    else if (/kart|quest|block/.test(id)) shape= id==='block-quest'||id==='bq-kids'?'<path d="M30 34l34-18 34 18-34 19z" fill="#edd7a1"/><path d="M30 34v35l34 19V53z" fill="#9ba8ba"/><path d="M98 34v35L64 88V53z" fill="#51749b"/><path d="M80 14l21-10 21 12-21 12z" fill="#fbf0ca"/>':'<path d="M0 87 L68 13h20l42 74Z" fill="#3f5872"/><path d="M78 35v10m-1 14v14" stroke="#ffd36c" stroke-width="3" stroke-dasharray="6 5"/><path d="M53 56l10-20h31l13 20v15H53z" fill="#e1ba62" stroke="#142b45" stroke-width="3"/><path d="M67 42h22l8 13H61z" fill="#8cb5d9"/><circle cx="65" cy="71" r="7" fill="#112136"/><circle cx="95" cy="71" r="7" fill="#112136"/>';
+    else if (/tycoon|money/.test(id)) shape='<rect x="34" y="43" width="26" height="43" rx="3" fill="#91aac0"/><rect x="65" y="28" width="27" height="58" rx="3" fill="#c59e59"/><rect x="97" y="9" width="27" height="77" rx="3" fill="#eedaa5"/><path d="M21 51 56 38 82 17 117 5" fill="none" stroke="#e7c87c" stroke-width="4"/>';
+    else if (/mind/.test(id)) shape='<path d="M57 85v-11C15 46 44 8 79 8s62 38 22 66v11" fill="#d4e5f5" stroke="#86abce" stroke-width="2"/><circle cx="78" cy="42" r="23" fill="#e9ca77"/><path d="M78 19v46M55 42h46" stroke="#5d7591" stroke-width="3"/><path d="M61 86h35m-30 7h25" stroke="#e7c87c" stroke-width="4" stroke-linecap="round"/>';
+    else if (/word-tiles/.test(id)) shape='<g font-family="Georgia,serif" font-size="24" text-anchor="middle" font-weight="bold"><rect x="27" y="20" width="42" height="42" rx="5" fill="#efd7a6"/><text x="48" y="48" fill="#172e4c">W</text><rect x="74" y="20" width="42" height="42" rx="5" fill="#e9c076"/><text x="95" y="48" fill="#172e4c">O</text><rect x="74" y="67" width="42" height="42" rx="5" fill="#d7e5ec"/><text x="95" y="95" fill="#172e4c">R</text></g>';
+    else shape='<path d="M19 20h88v40H68L53 76V60H19z" fill="#dce6ec"/><path d="M76 45h51v33H98L86 88V78H76z" fill="#e4bf73"/><path d="M33 36h59M33 45h42" stroke="#617d95" stroke-width="3" stroke-linecap="round"/><path d="M88 58h27M88 66h18" stroke="#87652e" stroke-width="3" stroke-linecap="round"/>';
+    return '<svg class="game-illustration" viewBox="0 0 160 108" aria-hidden="true" focusable="false">'+shape+'</svg>';
+  }
+  function kindKidsForGame(it){return fullView()||mine().some(function(q){return /^(yl:|maths|ket|pet)/.test(q);});}
+  function gameTile(it) {
+    var modern=GAME_ADVENTURE[it.id], lock=meLoaded&&!canOpen(it), lv=it.lv||[];
+    var label=modern?(it.id==='chess-lessons'?'Learn chess':'Play adventure'):'Play game';
+    return '<article class="game-tile"><a class="card game-main'+(lock?' locked':'')+'" href="#/play/'+esc(it.id)+(modern?'?mode=adventure':'')+'">'+
+      (lock?'<span class="lockb">🔒 Free account</span>':'')+
+      '<div class="game-art" data-game="'+esc(it.id)+'">'+gameArtwork(it.id)+'</div>'+
+      '<div class="game-copy"><h3>'+esc(it.adv||it.t)+'</h3><p>'+esc(it.adv?it.t:it.d)+'</p>'+
+      (it.adv?'<p class="game-desc">'+esc(it.d)+'</p>':'')+
+      '<div class="meta">'+(lv.length?'<span class="tag">'+esc(lv[0]+(lv.length>1?'–'+lv[lv.length-1]:''))+'</span>':'')+
+      '<span class="tag">'+((it.tags||[]).indexOf('class')>=0?'Group / class':'Solo practice')+'</span></div>'+
+      '<span class="game-cta">'+(lock?'Open details':label)+' →</span></div></a>'+
+      (modern?'<a class="game-classic" href="#/play/'+esc(it.id)+'">Classic '+esc(it.t)+' →</a>':'')+(GLEVELS[it.id]?levelRow(it.id,it.id,false,kindKidsForGame(it)):'')+'</article>';
+  }
+  function gameShelf(list) {
+    var used={},out='';
+    function section(title,desc,rows){if(!rows.length)return '';rows.forEach(function(x){used[x.id]=true;});
+      return '<section class="game-section"><div class="sec"><h2>'+esc(title)+'</h2><p class="sec-d">'+esc(desc)+'</p></div><div class="game-grid">'+rows.map(gameTile).join('')+'</div></section>';
+    }
+    GAME_GROUPS.forEach(function(g){var rows=g[2].map(function(id){return list.filter(function(x){return x.id===id;})[0];}).filter(Boolean);out+=section(g[0],g[1],rows);});
+    out+=section('More games','Choose another game to practise.',list.filter(function(x){return !used[x.id];}));
+    return out;
+  }
   function itemCard(it) {
     var lock = meLoaded && !canOpen(it);
     return '<a class="card' + (lock ? ' locked' : '') + '" href="#/play/' + it.id + '">' + (lock ? '<span class="lockb">🔒 Free account</span>' : (!access().signed && isFree(it) ? '<span class="lockb free">Free to try</span>' : '')) + '<span class="ic">' + it.icon + '</span><h3>' + esc(it.t) + '</h3><p>' + esc(it.d) + '</p>' + (it.adv ? '<p class="advn"><b>New adventure</b> ' + esc(it.adv) + '</p>' : '') + '<div class="meta">' + (it.lv || []).slice(0, 3).map(function (l) { return '<span class="tag ' + tagFor(it.tr) + '">' + l + '</span>'; }).join('') + ((it.lv || []).length > 3 ? '<span class="tag">+</span>' : '') + (it.tr === 'exam' ? '<span class="tag ex">Exam</span>' : it.tr === 'kids' ? '<span class="tag kd">Kids</span>' : '') + '</div></a>';
@@ -1648,20 +1953,12 @@
     var items = IFX_DIR.filter(function (x) { return x.s === k && (APP ? appItem(x) : match(x, f)); });
     if (k === 'games') { var TOP = ['mind-lab', 'mind-lab-kids']; items.sort(function (a, b) { var ia = TOP.indexOf(a.id), ib = TOP.indexOf(b.id); return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib); }); }   // IF Mind Lab first
     var EDITION = /^(kart|bq|obby|kq)-(ket|pet|flyers)$/;   // KET / PET / Flyers editions of the young learners' games
-    if (k === 'games') {   // games in groups; the exam and age editions are a level choice on the game itself
-      var kidsOK = fullView() || mine().some(function (q) { return /^(yl:|maths|ket|pet)/.test(q); });   // children's games only for young learners, staff and visitors
-      var gl = function (ids) { return ids.map(byId).filter(function (x) { return x && (kidsOK || !/^(mind-lab-kids|if-kart|kids-quest)$/.test(x.id)) && !(kidOnly() && x.id === 'mind-lab'); }); };
-      var grp = function (title, d, list, more) { return list.length ? '<div class="sec"><h2>' + title + '</h2><p class="sec-d">' + d + '</p></div><div class="grid">' + list.map(itemCard).join('') + '</div>' + (more || '') : ''; };
-      var adv = gl(['if-kart', 'block-quest', 'kids-quest']);
-      view().innerHTML = '<div class="page-h"><div><p class="h-eyebrow">' + esc(t(k)) + '</p><h1>' + esc(sc.h) + '</h1><p>' + esc(sc.p) + '</p></div></div>' + (full ? '' : goalBar()) + gamesChip(k) +
-        grp('🧠 Mind Lab', 'Daily mind training that uses every skill: words, grammar, memory and logic.', gl(['mind-lab', 'mind-lab-kids'])) +
-        grp('⚔️ Play online', 'See who is online and challenge them: Chess, Connect Four, a Word Duel, or any IF Live game (Treasure Hunt, Cyber Heist, Kart Quest, Tug of War, Boss Battle and more), 1 vs 1 or up to 8 players.', gl(['arena'])) +
-        grp('👥 Play together', 'For the class or a group of friends: one screen or everyone on their phones.', gl(['live', 'mafia-live', 'mystery-live'])) +
-        grp('♟️ Board games', 'Card and board games for the class or friends on one screen: Word Tiles (like Scrabble), the business games City Tycoon and Money Map, Alias, Taboo, Spyfall, Alibi and chess.', gl(['word-tiles', 'city-tycoon', 'money-map', 'alias', 'taboo', 'spyfall', 'alibi', 'chess-lessons', 'chess'])) +
-        grp('🏁 Adventure and racing', 'Play alone at your own level.', adv, adv.map(function (x) { return levelRow(x.id, x.id, true, kidsOK); }).join(''));
+    if (k === 'games') {
+      var gl=curatedGames(APP==='kids'?'kids':APP==='ge'?'ge':null);
+      view().innerHTML='<div class="page-h"><div><p class="h-eyebrow">'+esc(t(k))+'</p><h1>'+esc(sc.h)+'</h1><p>'+esc(sc.p)+'</p></div></div>'+
+        (full?'':goalBar())+gamesChip(k)+gameShelf(gl);
       return;
     }
-    if (k === 'games' && f !== 'fit') items = items.filter(function (x) { return !EDITION.test(x.id); });
     var extra = '';
     if (k === 'vocab') { var vl = lessonsOf(['vocab']).filter(function (x) { return f === 'all' || f === 'level' || (f === 'business' ? x.c.track === 'business' : f === 'exam' ? x.c.track === 'exam' : f === 'general' ? x.c.track === 'general' : f === 'fit' ? myCourses().indexOf(x.c) >= 0 : false); }); if (vl.length) extra = '<div class="sec"><h2>Vocabulary lessons</h2></div><div class="grid">' + vl.map(lessonCard).join('') + '</div>'; }
     if (k === 'grammar') { var gl = lessonsOf(['grammar']).filter(function (x) { return f === 'all' || f === 'fit' ? (f === 'all' || myCourses().indexOf(x.c) >= 0) : x.c.level === f; }); if (gl.length) extra = '<div class="sec"><h2>Grammar lessons</h2></div><div class="grid">' + gl.map(lessonCard).join('') + '</div>'; }
@@ -1683,7 +1980,7 @@
   var GLEVELS = { 'if-kart': [['if-kart', 'All levels'], ['kart-ket', 'A2 Key'], ['kart-pet', 'B1 PET']], 'block-quest': [['block-quest', 'All levels'], ['bq-kids', 'Kids A1'], ['bq-ket', 'A2 Key'], ['bq-pet', 'B1 PET']], 'kids-quest': [['kids-quest', 'All levels'], ['kq-flyers', 'Flyers'], ['kq-ket', 'A2 Key'], ['kq-pet', 'B1 PET']] };
   var GFAMILY = {}; Object.keys(GLEVELS).forEach(function (f) { GLEVELS[f].forEach(function (x) { GFAMILY[x[0]] = f; }); });
   function levelRow(fam, cur, named, kidsOK) { var L2 = GLEVELS[fam]; if (!L2) return ''; if (kidsOK === false) L2 = L2.filter(function (x) { return x[0] !== 'bq-kids'; }); var g = byId(fam); return '<div class="eds"><b>' + (named && g ? esc(g.t) + ' · level:' : 'Level:') + '</b> ' + L2.filter(function (x) { return byId(x[0]); }).map(function (x) { return '<a class="chip' + (x[0] === cur && !named ? ' on' : '') + '" href="#/play/' + x[0] + '">' + esc(x[1]) + '</a>'; }).join('') + '</div>'; }
-  function vPlay(id) {
+  function vPlay(id, mode) {
     if (OLD_IDS[id]) id = OLD_IDS[id];
     if (VREPL[id] && BY[VREPL[id]]) return go('#/words/' + VREPL[id]);
     var it = IFX_DIR.filter(function (x) { return x.id === id; })[0];
@@ -1706,6 +2003,7 @@
         '<a class="chip" href="#/' + (SEC[it.s] ? it.s : 'more') + '">← Back</a></div>';
       return;
     }
+    if (mode==='adventure' && GAME_ADVENTURE[it.id]) it=Object.assign({},it,{href:GAME_ADVENTURE[it.id]});
     if (/^mind-lab/.test(it.id)) { var mlv = myLevel(); if (mlv) it = Object.assign({}, it, { href: it.href + (it.href.indexOf('?') >= 0 ? '&' : '?') + 'lv=' + mlv }); }   // Mind Lab opens at the student's level
     view().innerHTML = '<div class="playbar"><a class="chip" href="#/' + (SEC[it.s] ? it.s : 'more') + '">← ' + esc(SEC[it.s] ? t(it.s) : t('more')) + '</a><b>' + it.icon + ' ' + esc(it.t) + '</b><a class="chip" href="' + esc(it.href) + '"' + (window.IF_TG ? '' : ' target="_blank" rel="noopener"') + ' data-gf="1">⛶ Full screen</a></div>' + levelRow(GFAMILY[it.id], it.id) +
       (ACT.play = { id: it.id, t: it.t, t0: Date.now() }, '') +
@@ -1755,12 +2053,12 @@
     var n = norm(q || ''); if (!n) { view().innerHTML = '<div class="empty">Type to search lessons, words, games and tests.</div>'; return; }
     var words = n.split(' '), hit = function (s) { s = norm(s); return words.every(function (w) { return s.indexOf(w) >= 0; }); };
     var hl = function (s) { var out = esc(s); words.forEach(function (w) { if (w.length > 1) out = out.replace(new RegExp('(' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'ig'), '<mark>$1</mark>'); }); return out; };
-    var R = { lessons: [], words: [], apps: [] };
-    COURSES.forEach(function (c) { if (c.daily) return; c.units.forEach(function (u, ui) { u.lessons.forEach(function (l) {
+    var R = { lessons: [], words: [], apps: [] }, visibleYoung=focused()&&youngLearner()?focusAssigned(focusKind()):null;
+    COURSES.forEach(function (c) { if (c.daily || (visibleYoung&&visibleYoung.indexOf(c)<0)) return; c.units.forEach(function (u, ui) { u.lessons.forEach(function (l) {
       if (hit(c.title + ' ' + u.title + ' ' + u.topic + ' ' + l.title + ' ' + TYPE[l.type] + ' ' + c.level)) R.lessons.push({ c: c, u: u, ui: ui, l: l });
       (l.words || []).forEach(function (w) { if (hit(w.w + ' ' + w.d + ' ' + (w.ru || ''))) R.words.push({ c: c, u: u, l: l, w: w }); });
     }); }); });
-    IFX_DIR.forEach(function (it) { if (hit(it.t + ' ' + it.d + ' ' + (it.lv || []).join(' ') + ' ' + (it.tags || []).join(' ') + ' ' + it.s)) R.apps.push(it); });
+    IFX_DIR.forEach(function (it) { if (focused() && (it.s === 'archive' || (youngLearner() && !(focusKind()==='kids'?it.tr==='kids':fits(it)&&it.tr!=='business'&&(it.tags||[]).some(function(t){return t==='pet'||t==='ket';}))))) return; if (hit(it.t + ' ' + it.d + ' ' + (it.lv || []).join(' ') + ' ' + (it.tags || []).join(' ') + ' ' + it.s)) R.apps.push(it); });
     var html = '<div class="page-h"><div><p class="h-eyebrow">Search</p><h1>“' + esc(q) + '”</h1></div></div>';
     if (R.lessons.length) html += '<div class="res-grp"><h3>Lessons</h3>' + R.lessons.slice(0, 12).map(function (x) { return '<a class="res" href="#/lesson/' + x.c.id + '/' + x.u.id + '/' + x.l.id + '"><i>' + ICONS[x.l.type] + '</i><span><b>' + hl(x.l.title) + '</b><small>' + hl(x.c.title + ' · ' + x.u.title) + '</small></span></a>'; }).join('') + '</div>';
     if (R.words.length) html += '<div class="res-grp"><h3>Words</h3>' + R.words.slice(0, 12).map(function (x) { return '<a class="res" href="#/lesson/' + x.c.id + '/' + x.u.id + '/' + x.l.id + '"><i>🔤</i><span><b>' + hl(x.w.w) + '</b> <small>' + hl(x.w.d) + (x.w.ru ? ' · ' + hl(x.w.ru) : '') + ' — ' + esc(x.c.title) + '</small></span></a>'; }).join('') + '</div>';
@@ -1835,7 +2133,9 @@
     actPlayEnd();
     if (ME && Date.now() - gateAt > 20000) loadGate();
     var fb = $('#fb'); if (fb) fb.remove();
-    document.body.classList.remove('teach');
+    document.body.classList.remove('teach','if-vocab-study','if-vocab-drill','in-lesson');
+    view().classList.remove('if-learner-home','if-focus','if-vocab-hub');
+    delete view().dataset.learner;
     var p = location.hash.replace(/^#\/?/, '').split('?')[0].split('/'), qs = new URLSearchParams(location.hash.split('?')[1] || '');
     window.scrollTo(0, 0);
     try { focusNav(); } catch (e) {}
@@ -1849,21 +2149,23 @@
     } catch (e) {}
     setTimeout(function () { try { wireAddOns(); } catch (e) {} }, 0);
     switch (p[0]) {
-      case '': setTimeout(classStrip, 0); if (APP) return vAppHome(); vHome();
+      case '': if(focused()) return focusHome(); setTimeout(classStrip, 0); if (APP) return vAppHome(); vHome();
         if ((mine().length || S.teacher) && !$('.apps3') && !kidOnly()) { if (S.teacher || access().staff) { if (view().firstElementChild) view().firstElementChild.insertAdjacentHTML('afterend', appsStrip()); } else view().insertAdjacentHTML('beforeend', appsStrip().replace('<h2>IF Academy apps</h2>', '<h2>More IF Academy apps</h2>')); }
         if (!$('.own-apps')) { var os = ownerStrip(), a3 = $('.apps3'); if (os) { if (a3) a3.insertAdjacentHTML('afterend', os); else view().insertAdjacentHTML('beforeend', os); } }
         return;
       case 'onboard': return vOnboard();
       case 'level': return vLevel();
-      case 'courses': return vCourses(p[1]);
+      case 'courses': return focused() ? focusCourses() : vCourses(p[1]);
+      case 'practice': return focused() ? focusPractice() : vSection('games');
+      case 'progress': return focused() ? focusProgress() : vHome();
       case 'course': return vCourse(p[1]);
       case 'lesson': return vLesson(p[1], p[2], p[3], qs.get('teach') === '1');
       case 'vocabulary': return vWords();
       case 'words': return vWords(p[1], p[2] && decodeURIComponent(p[2]), p[3]);
-      case 'join': return mine().length ? vHome() : vOnboard();
+      case 'join': return focused() && mine().length ? focusHome() : mine().length ? vHome() : vOnboard();
       case 'vocab': return vWords();
       case 'grammar': case 'games': case 'tests': return vSection(p[0]);
-      case 'play': return vPlay(p[1]);
+      case 'play': return vPlay(p[1],qs.get('mode'));
       case 'ielts': return vIelts();
       case 'articles': return vArticles(p[1]);
       case 'more': return vMore();

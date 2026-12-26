@@ -88,10 +88,12 @@
     var d = p.debt['Bank loan'] || [0, 0]; d[0] += k; d[1] += k / 10; p.debt['Bank loan'] = d; p.cash += k;
     log('🏦 ' + esc(p.name) + ' took a <b>bank loan</b> of ' + money(k) + ' (+' + money(k / 10) + ' a month).'); return k;
   }
-  function payOut(p, v) { if (p.cash < v) borrow(p, v - p.cash); p.cash -= v; }
+  function reserveGoal(p) { return Math.ceil(fin(p).exp*2/500)*500; }
+  function reserveMove(p,amount) { if(amount>0&&p.cash>=amount){p.cash-=amount;p.reserve=(p.reserve||0)+amount;return true;} if(amount<0&&(p.reserve||0)>=-amount){p.reserve+=amount;p.cash-=amount;return true;} return false; }
+  function payOut(p, v) { if (G.opt.reserve && p.cash<v && (p.reserve||0)>0 && p.ai)reserveMove(p,-Math.min(v-p.cash,p.reserve)); if (p.cash < v) borrow(p, v - p.cash); p.cash -= v; }
 
   /* ---------- drawing ---------- */
-  function statement(p) {
+  function statement(p,active) {
     var f = fin(p), pct = Math.min(100, Math.round(f.passive / Math.max(1, f.exp) * 100));
     return '<div class="card" style="margin:0 0 8px;padding:12px"><h3 style="margin-top:0"><span class="dot" style="display:inline-block;background:' + p.color + '"></span> ' + esc(p.name) + ' · ' + p.job.ic + ' ' + esc(p.job.n) + '</h3>' +
       '<div class="mini">Freedom: passive income ' + money(f.passive) + ' of ' + money(f.exp) + ' expenses</div><div style="height:10px;background:#eee;border-radius:6px;overflow:hidden;margin:4px 0 8px"><div style="height:100%;width:' + pct + '%;background:linear-gradient(90deg,#C8A55B,#2f9a68)"></div></div>' +
@@ -100,7 +102,7 @@
       '<tr class="tot"><td>Monthly cash flow</td><td class="' + (f.flow >= 0 ? 'up' : 'down') + '">' + money(f.flow) + '</td></tr><tr><td>Cash</td><td>' + money(p.cash) + '</td></tr></table>' +
       '<details class="mini"><summary>Balance sheet</summary><table class="stat"><tr><td><b>Assets</b></td><td></td></tr>' + p.assets.map(function (a) { return '<tr><td>' + esc(a.n) + (a.qty ? ' (' + a.qty + ' × ' + money(G.price[a.s]) + ')' : '') + '</td><td>' + money(a.qty ? a.qty * G.price[a.s] : a.cost) + '</td></tr>'; }).join('') +
       '<tr><td><b>Liabilities</b></td><td></td></tr>' + Object.keys(p.debt).map(function (k) { return '<tr><td>' + esc(k) + '</td><td>' + money(p.debt[k][0]) + '</td></tr>'; }).join('') + p.assets.filter(function (a) { return a.mort; }).map(function (a) { return '<tr><td>Mortgage: ' + esc(a.n) + '</td><td>' + money(a.mort) + '</td></tr>'; }).join('') + '</table></details>' +
-      (p.ai ? '' : '<div class="acts" style="justify-content:flex-start;margin-top:8px"><button class="btn ghost sm" id="loan">🏦 Borrow $1,000</button>' + (p.debt['Bank loan'] && p.cash >= 1000 ? '<button class="btn ghost sm" id="repay">Repay $1,000</button>' : '') + '</div>') + '</div>';
+      (p.ai || !active ? '' : '<div class="acts" style="justify-content:flex-start;margin-top:8px"><button class="btn ghost sm" id="loan">🏦 Borrow $1,000</button>' + (p.debt['Bank loan'] && p.cash >= 1000 ? '<button class="btn ghost sm" id="repay">Repay $1,000</button>' : '') + '</div>') + '</div>';
   }
   /* the street in the middle belongs to the player whose turn it is: every asset adds a building, and it becomes evening as freedom gets closer */
   function town(p) {
@@ -117,11 +119,14 @@
     });
     h += '<div class="center"><h2>IF Money Map</h2><div class="who"><span class="dot" style="display:inline-block;vertical-align:middle;background:' + p.color + '"></span> <b>' + esc(p.name) + '</b>' + (p.ai ? ' 🤖' : '') + ' · ' + p.job.ic + ' ' + esc(p.job.n) + (p.skip ? ' · ⏸ ' + p.skip : '') + (p.charity ? ' · 🤝 ' + p.charity : '') + '</div>' +
       '<div class="dice">' + G.dice.map(function (d) { return '<span class="die">' + B.FACE[d] + '</span>'; }).join('') + '</div><div class="msg">' + (msg || '') + '</div><div class="acts" id="acts">' + (acts || '') + '</div>' +
-      '<p class="mini">Shares today: ' + Object.keys(STOCKS).map(function (s) { return s + ' ' + money(G.price[s]); }).join(' · ') + (G.end ? ' · ⏱ ' + Math.max(0, Math.ceil((G.end - Date.now()) / 60000)) + ' min left' : '') + '</p>' + town(p) + '</div></div>' + town(p) + '</div>';
-    h += '<div class="side">' + statement(p) + G.players.filter(function (q) { return q !== p; }).map(function (q) { var f = fin(q); return '<div class="pl"><h4><span class="dot" style="background:' + q.color + '"></span>' + esc(q.name) + (q.ai ? ' 🤖' : '') + '<span class="cash">' + money(q.cash) + '</span></h4><div class="mini">' + q.job.ic + ' ' + esc(q.job.n) + ' · passive ' + money(f.passive) + ' / expenses ' + money(f.exp) + '</div></div>'; }).join('') +
+      '<p class="mini">Shares today: ' + Object.keys(STOCKS).map(function (s) { return s + ' ' + money(G.price[s]); }).join(' · ') + (G.end ? ' · ⏱ ' + Math.max(0, Math.ceil((G.end - Date.now()) / 60000)) + ' min left' : '') + '</p>' + town(p) + '</div></div></div>';
+    h += '<div class="side">' + statement(p,!!acts) + (G.opt.reserve?'<div class="pl"><h4>Emergency reserve <span class="cash">'+money(p.reserve||0)+'</span></h4><div class="mini">Goal: '+money(reserveGoal(p))+' (two months of expenses)</div>'+(!p.ai&&acts?'<div class="acts"><button class="btn ghost sm" id="save500" '+(p.cash>=500?'':'disabled')+'>Save $500</button><button class="btn ghost sm" id="use500" '+(p.reserve>=500?'':'disabled')+'>Release $500</button></div>':'')+'</div>':'') + G.players.filter(function (q) { return q !== p; }).map(function (q) { var f = fin(q); return '<div class="pl"><h4><span class="dot" style="background:' + q.color + '"></span>' + esc(q.name) + (q.ai ? ' 🤖' : '') + '<span class="cash">' + money(q.cash) + '</span></h4><div class="mini">' + q.job.ic + ' ' + esc(q.job.n) + ' · passive ' + money(f.passive) + ' / expenses ' + money(f.exp) + '</div></div>'; }).join('') +
       '<div class="log">' + G.log.map(function (t) { return '<div>' + t + '</div>'; }).join('') + '</div><p><button class="btn ghost sm" id="quit">New game</button></p></div></div>';
     $('#view').innerHTML = h;
     $('#quit').onclick = function () { if (confirm('Stop this game and start a new one?')) { localStorage.removeItem('moneymap'); setup(); } };
+    var se=$('#save500'), re=$('#use500');
+    if(se)se.onclick=function(){if(reserveMove(p,500)){save();render(msg,acts);rebind();}};
+    if(re)re.onclick=function(){if(reserveMove(p,-500)){save();render(msg,acts);rebind();}};
     var lo = $('#loan'); if (lo) lo.onclick = function () { borrow(p, 1000); save(); render(msg, acts); rebind(); };
     var rp = $('#repay'); if (rp) rp.onclick = function () { var d = p.debt['Bank loan']; p.cash -= 1000; d[0] -= 1000; d[1] -= 100; if (d[0] <= 0) delete p.debt['Bank loan']; log(esc(p.name) + ' repaid $1,000 of the bank loan.'); save(); render(msg, acts); rebind(); };
     document.querySelectorAll('.sq[data-k]').forEach(function (el) { el.onclick = function () { var K = KIND[el.dataset.k]; B.toast(K.ic + ' ' + K.n + ': ' + K.d); }; });
@@ -133,7 +138,7 @@
     if (checkEnd()) return;
     var p = cur();
     if (p.skip) { p.skip--; log('⏸ ' + esc(p.name) + ' misses a turn (laid off).'); render(esc(p.name) + ' misses this turn.'); await B.wait(p.ai ? 900 : 1400); return next(); }
-    if (p.ai) { render('Thinking…'); await B.wait(700); return roll(); }
+    if (p.ai) { if(G.opt.reserve&&p.cash>fin(p).exp+500&&(p.reserve||0)<reserveGoal(p))reserveMove(p,500); render('Thinking…'); await B.wait(700); return roll(); }
     render('Your turn! Watch your cash flow.', '<button class="btn gold big" id="roll">🎲 Roll' + (p.charity ? ' (2 dice)' : '') + '</button>');
     rebind = function () { var r = $('#roll'); if (r) r.onclick = roll; }; rebind();
   }
@@ -196,7 +201,7 @@
     var can = p.cash >= c.down, loan = Math.max(0, c.down - p.cash);
     var buy;
     if (p.ai) buy = can && p.cash - c.down >= 800 && c.cf > 0;
-    else buy = await B.ask(card(big ? '🏢 Big deal' : '🔑 Small deal', c, '<table class="stat"><tr><td>Price</td><td>' + money(c.cost) + '</td></tr><tr><td>You pay now</td><td>' + money(c.down) + '</td></tr>' + (c.mort ? '<tr><td>Mortgage</td><td>' + money(c.mort) + '</td></tr>' : '') + '<tr><td>Cash flow</td><td class="up">+' + money(c.cf) + ' a month</td></tr><tr><td>Return on your money</td><td>' + Math.round(c.cf * 12 / c.down * 100) + '% a year</td></tr></table>' + (loan ? '<p class="mini">You need a bank loan of ' + money(Math.ceil(loan / 1000) * 1000) + ' (+' + money(Math.ceil(loan / 1000) * 100) + ' a month).</p>' : '')), [['Buy it', true], ['No, thanks', false]]);
+    else buy = await B.ask(card(big ? '🏢 Big deal' : '🔑 Small deal', c, '<table class="stat"><tr><td>Price</td><td>' + money(c.cost) + '</td></tr><tr><td>You pay now</td><td>' + money(c.down) + '</td></tr>' + (c.mort ? '<tr><td>Mortgage</td><td>' + money(c.mort) + '</td></tr>' : '') + '<tr><td>Cash flow</td><td class="up">+' + money(c.cf) + ' a month</td></tr><tr><td>Return on your money</td><td>' + Math.round(c.cf * 12 / c.down * 100) + '% a year</td></tr></table>' + (loan ? '<p class="mini">New bank loan: ' + money(Math.ceil(loan / 1000) * 1000) + '. Monthly loan repayment: ' + money(Math.ceil(loan / 1000) * 100) + '. <b>Net monthly cash flow after this new loan: '+money(c.cf-Math.ceil(loan/1000)*100)+'</b>.</p>' : '')), [['Buy it', true], ['No, thanks', false]]);
     if (!buy) { log(esc(p.name) + ' passed on: ' + esc(c.n) + '.'); return; }
     payOut(p, c.down); p.assets.push({ n: c.n, type: c.type || 'small', cost: c.cost, down: c.down, cf: c.cf, mort: c.mort || 0 });
     log('🔑 <b>' + esc(p.name) + '</b> bought ' + esc(c.n) + ': +' + money(c.cf) + ' a month.'); await speak(p, c.n);
@@ -232,13 +237,13 @@
   }
   function next() { G.turn = (G.turn + 1) % G.players.length; save(); turn(); }
   function checkEnd() {
-    var free = G.players.filter(function (p) { var f = fin(p); return f.passive > f.exp; });
+    var free = G.players.filter(function (p) { var f = fin(p); return f.passive > f.exp && (!G.opt.reserve||(p.reserve||0)>=reserveGoal(p)); });
     var timeUp = G.end && Date.now() > G.end;
     if (!free.length && !timeUp) return false;
-    var rk = G.players.slice().sort(function (a, b) { var fa = fin(a), fb = fin(b); return fb.passive / fb.exp - fa.passive / fa.exp; });
+    var rk = G.players.slice().sort(function (a, b) { var fa = fin(a), fb = fin(b); return (G.opt.reserve?Math.min(fb.passive/Math.max(1,fb.exp),(b.reserve||0)/Math.max(1,reserveGoal(b))):fb.passive/fb.exp)-(G.opt.reserve?Math.min(fa.passive/Math.max(1,fa.exp),(a.reserve||0)/Math.max(1,reserveGoal(a))):fa.passive/fa.exp); });
     var win = free[0] || rk[0];
     localStorage.removeItem('moneymap');
-    $('#view').innerHTML = '<div class="setup"><h1>🏆 ' + esc(win.name) + ' wins!</h1><p class="lead">' + (free.length ? esc(win.name) + '’s passive income is bigger than their expenses: <b>financial freedom</b>!' : 'Time is up. The player closest to financial freedom wins.') + '</p><div class="card">' +
+    $('#view').innerHTML = '<div class="setup"><h1>🏆 ' + esc(win.name) + ' wins!</h1><p class="lead">' + (free.length ? esc(win.name) + '’s passive income is bigger than their expenses: <b>financial freedom</b>!'+(G.opt.reserve?' And they have an emergency reserve.':'')+'' : 'Time is up. The player closest to financial freedom wins.') + '</p><div class="card">' +
       rk.map(function (p, i) { var f = fin(p); return '<div class="prow"><span class="dot" style="background:' + p.color + '"></span><b style="flex:1">' + (i + 1) + '. ' + esc(p.name) + '</b>' + money(f.passive) + ' / ' + money(f.exp) + '</div>'; }).join('') + '</div>' +
       '<div class="card glossary"><h3>Money words from this game</h3>' + SMALL.concat(BIG, SPEND, MARKET).map(function (c) { return '<div>• ' + esc(c.w) + '</div>'; }).join('') + '</div><p><button class="btn gold big" id="again">Play again</button></p></div>';
     $('#again').onclick = setup;
@@ -249,18 +254,18 @@
     var mins = 40;
     B.setupForm({ title: 'IF Money Map', lead: 'Get a job, pay your bills, buy assets — and escape the 9-to-5. Learn the English of money.',
       speakLabel: 'Speaking bonus: +$100 when you explain your decision to the class in English', speakDefault: true,
-      extra: '<h3>Game length</h3><div class="seg" id="len">' + [[30, '30 min'], [40, '40 min'], [60, '60 min'], [0, 'No limit']].map(function (x) { return '<button data-v="' + x[0] + '"' + (x[0] === mins ? ' class="on"' : '') + '>' + x[1] + '</button>'; }).join('') + '</div>',
+      extra: '<label class="chk"><input type="checkbox" id="reserve"> Resilient investor: financial freedom also needs two months of emergency savings</label><h3>Game length</h3><div class="seg" id="len">' + [[30, '30 min'], [40, '40 min'], [60, '60 min'], [0, 'No limit']].map(function (x) { return '<button data-v="' + x[0] + '"' + (x[0] === mins ? ' class="on"' : '') + '>' + x[1] + '</button>'; }).join('') + '</div>',
       bind: function () { $('#len').onclick = function (e) { var b = e.target.closest('button'); if (!b) return; mins = +b.dataset.v; this.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); }); }; },
       resume: saved ? function () { G = saved; turn(); } : null,
       rules: '<ol><li>Everyone gets a random job with a salary, monthly expenses and some debts. Your <b>income statement</b> is on the right.</li><li>Roll and move. On 💰 PAYDAY you collect your <b>cash flow</b>: salary + passive income − expenses.</li><li>🔑 Opportunity: buy shares or <b>assets</b> (a room to rent, a coffee cart, a flat, a car wash…). Assets pay <b>passive income</b> every month.</li><li>🛒 Spend, 👶 Family and 📦 Laid off cost money. 📈 Market: share prices change, or buyers want your property.</li><li>Short of money? Borrow from the bank: $100 a month for each $1,000.</li><li>When your passive income is bigger than your expenses, you are <b>financially free</b> and win. When time is up, the player closest to freedom wins.</li></ol>'
     }, function (ps, opt) {
-      var jobs = B.shuffle(JOBS.slice());
+      opt.reserve=$('#reserve').checked; var jobs = B.shuffle(JOBS.slice());
       G = { players: ps.map(function (p, i) { var j = jobs[i % jobs.length], debt = {}; Object.keys(j.debt).forEach(function (k) { debt[k] = j.debt[k].slice(); });
-          return { name: p.name, ai: p.ai, color: p.color, job: { n: j.n, ic: j.ic }, sal: j.sal, cash: j.cash, ex: Object.assign({}, j.ex), debt: debt, assets: [], pos: 0, skip: 0, charity: 0 }; }),
+          return { name: p.name, ai: p.ai, color: p.color, job: { n: j.n, ic: j.ic }, sal: j.sal, cash: j.cash, reserve:0, ex: Object.assign({}, j.ex), debt: debt, assets: [], pos: 0, skip: 0, charity: 0 }; }),
         turn: 0, dice: [1], log: [], opt: opt, decks: {}, price: { IFT: 10, GRN: 20, SLK: 15 }, end: mins ? Date.now() + mins * 60000 : 0 };
       log('The game begins. Good luck with your money!'); save(); turn();
     });
   }
   setup();
-  window.__mm = { G: function () { return G; }, fin: fin };
+  window.__mm = { reserveGoal:reserveGoal, reserveMove:reserveMove, G: function () { return G; }, fin: fin };
 })();
