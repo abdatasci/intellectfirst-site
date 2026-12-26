@@ -12,3 +12,5 @@ for Ably. Nothing reaches the live site, its data, Ably or ElevenLabs.
     node --import ./tests/qa/staff-dashboards/register.mjs tests/qa/games/answers.test.mjs # IF Live: last, rapid, late and repeated answers (PLAYER_JS=<file> tests another live/player.js)
 
 The other adventures are played to the end by `tools/if-*/check.mjs`. Not covered: real phones and the real Ably service.
+
+Classic picture (no graphics card needed): `classic.test.mjs` opens the eleven adventures without 3D and tests the one-tap change. To play them to the end that way, run `play.test.mjs` and `tools/if-*/check.mjs` with a CHROME that starts with `--disable-3d-apis`.

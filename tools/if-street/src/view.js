@@ -1,5 +1,6 @@
 /* Market Street, drawn with the IF World kit: a small town with eight free places, its people, and every shop the player opens. Metres; the camera looks north from the river. */
 import * as T from 'three';
+import { renderer, surroundings } from '../../if-world/src/soft.js';
 import { surfaces, setAniso, soft, board } from '../../if-world/src/textures.js';
 import { materials, building, table } from '../../if-world/src/town.js';
 import { plateTexture } from '../../if-world/src/car.js';
@@ -31,7 +32,7 @@ const EMBLEM = {
 };
 export class View {
   constructor(canvas, q) {
-    this.canvas = canvas; this.q = q; this.t = 0; this.scale = 1; this.time = { value: 0 }; const r = this.r = new T.WebGLRenderer({ canvas, antialias: q !== 'low', powerPreference: 'high-performance' });
+    this.canvas = canvas; this.q = q; this.t = 0; this.scale = 1; this.time = { value: 0 }; const r = this.r = renderer(canvas, { antialias: q !== 'low', powerPreference: 'high-performance' });
     r.shadowMap.enabled = q !== 'low'; r.shadowMap.type = T.PCFShadowMap; r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = 1; this.scene = new T.Scene(); this.cam = new T.PerspectiveCamera(32, 1, 1, 700);
     this.look = { x: 0, z: 14, y: 0, d: 132, yaw: 0, pitch: .72 }; this.home = { ...this.look }; this.goal = { ...this.look }; this.live = {}; this.shopG = []; this.rise = null;
   }
@@ -40,7 +41,7 @@ export class View {
     M.toon = new T.MeshStandardMaterial({ vertexColors: true, roughness: .6 }); M.shop.emissiveIntensity = .35; M.grass.color.setRGB(1.25, 1.3, .95); s.fog = new T.Fog('#d5e4e6', 170, 520);
     this.key = new T.DirectionalLight('#ffe6bd', 3.3); this.key.position.set(-60, 72, 58); if (!low) { const k = this.key, c = k.shadow.camera; k.castShadow = true; k.shadow.mapSize.setScalar(this.q === 'high' ? 4096 : 2048); c.left = -84; c.right = 84; c.top = 62; c.bottom = -62; c.near = 10; c.far = 240; k.shadow.bias = -.0004; k.shadow.normalBias = .12; } this.hemi = new T.HemisphereLight('#d6ebff', '#8a8a62', 1.05); s.add(this.key, this.key.target, this.hemi); this.key.target.position.set(0, 0, 12);
     this.sky = new T.Mesh(new T.SphereGeometry(420, 24, 14), new T.ShaderMaterial({ side: T.BackSide, depthWrite: false, fog: false, vertexShader: 'varying vec3 p;void main(){p=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'varying vec3 p;void main(){float h=clamp(normalize(p).y*2.4,0.,1.);gl_FragColor=vec4(mix(vec3(.86,.9,.9),vec3(.28,.55,.86),pow(h,.6)),1.);\n#include <colorspace_fragment>\n}' })); s.add(this.sky);
-    { const e = new T.Scene(), g = new T.SphereGeometry(20, 16, 10), c = new Float32Array(g.attributes.position.count * 3); for (let i = 0; i < c.length / 3; i++) { const x = g.attributes.position.getX(i) / 20, y = g.attributes.position.getY(i) / 20; c.set(y > .55 && x < 0 ? [2.6, 2.3, 1.8] : y > 0 ? [.55, .72, .95] : [.34, .34, .28], i * 3); } g.setAttribute('color', new T.BufferAttribute(c, 3)); e.add(new T.Mesh(g, new T.MeshBasicMaterial({ vertexColors: true, side: T.BackSide }))); s.environment = new T.PMREMGenerator(this.r).fromScene(e, .03, 1, 60).texture; s.environmentIntensity = .6; }
+    { const e = new T.Scene(), g = new T.SphereGeometry(20, 16, 10), c = new Float32Array(g.attributes.position.count * 3); for (let i = 0; i < c.length / 3; i++) { const x = g.attributes.position.getX(i) / 20, y = g.attributes.position.getY(i) / 20; c.set(y > .55 && x < 0 ? [2.6, 2.3, 1.8] : y > 0 ? [.55, .72, .95] : [.34, .34, .28], i * 3); } g.setAttribute('color', new T.BufferAttribute(c, 3)); e.add(new T.Mesh(g, new T.MeshBasicMaterial({ vertexColors: true, side: T.BackSide }))); s.environment = surroundings(this.r, e, .03, 1, 60); s.environmentIntensity = .6; }
     this.town(); this.lots(); this.traffic(); this.people(); this.fx();
   }
   tree(b, r, x, z, k = 1) { b.add('wood', cyl(.14 * k, .24 * k, 2.6 * k, 7), mat4(x, 1.3 * k, z), '#6e4c32'); for (let i = 0; i < (this.q === 'low' ? 4 : 7); i++) b.add('wall', new T.IcosahedronGeometry((1 + r() * .6) * k, 1), mat4(x + (r() - .5) * 2 * k, (3 + r() * 1.9) * k, z + (r() - .5) * 2 * k, r() * 6), ['#4c8a3c', '#639f45', '#3d7a3e', '#7cae4e'][(r() * 4) | 0]); }
