@@ -76,9 +76,9 @@ function hwListText(items, lang, sid, checked) {
 }
 /** "📊 My results": school tests from IF Admin (English File, Cambridge, placement…) and IELTS Centre results. */
 const RES = {
-  en: { title: '📊 Your results', school: 'School tests', ielts: 'IELTS Centre', none: 'No test results yet. They appear here after your teacher records a test, or when you do a test in the IELTS Centre.', more: 'All results: intellectfirst.com/me (Results) and intellectfirst.com/a/ielts (Progress)', band: 'band', practice: 'practice', mock: 'mock' },
-  ru: { title: '📊 Ваши результаты', school: 'Тесты в школе', ielts: 'IELTS Centre', none: 'Результатов пока нет. Они появятся здесь, когда учитель внесёт тест или когда вы пройдёте тест в IELTS Centre.', more: 'Все результаты: intellectfirst.com/me (Results) и intellectfirst.com/a/ielts (Progress)', band: 'балл', practice: 'практика', mock: 'пробный тест' },
-  kk: { title: '📊 Нәтижелеріңіз', school: 'Мектептегі тесттер', ielts: 'IELTS Centre', none: 'Әзірге нәтиже жоқ. Мұғалім тестті енгізгенде немесе IELTS Centre-де тест тапсырғанда осында шығады.', more: 'Барлық нәтиже: intellectfirst.com/me (Results) және intellectfirst.com/a/ielts (Progress)', band: 'балл', practice: 'жаттығу', mock: 'сынақ тест' }
+  en: { title: '📊 Your results', school: 'School tests', ielts: 'IELTS Centre', none: 'No test results yet. They appear here after your teacher records a test, or when you do a test in the IELTS Centre.', more: 'All results: intellectfirst.com/me/ (Progress → Test results) and intellectfirst.com/a/ielts (Progress)', band: 'band', practice: 'practice', mock: 'mock' },
+  ru: { title: '📊 Ваши результаты', school: 'Тесты в школе', ielts: 'IELTS Centre', none: 'Результатов пока нет. Они появятся здесь, когда учитель внесёт тест или когда вы пройдёте тест в IELTS Centre.', more: 'Все результаты: intellectfirst.com/me/ (Progress → Test results) и intellectfirst.com/a/ielts (Progress)', band: 'балл', practice: 'практика', mock: 'пробный тест' },
+  kk: { title: '📊 Нәтижелеріңіз', school: 'Мектептегі тесттер', ielts: 'IELTS Centre', none: 'Әзірге нәтиже жоқ. Мұғалім тестті енгізгенде немесе IELTS Centre-де тест тапсырғанда осында шығады.', more: 'Барлық нәтиже: intellectfirst.com/me/ (Progress → Test results) және intellectfirst.com/a/ielts (Progress)', band: 'балл', practice: 'жаттығу', mock: 'сынақ тест' }
 };
 async function resultsText(ctx, uid, lang) {
   const t = RES[lang] || RES.en, out = [t.title];
