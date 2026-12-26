@@ -22,6 +22,9 @@ for (const g of GAMES) {
   if (!h.includes('Content-Security-Policy') || !h.includes('bridge.js')) bad.push(g.id + ': page not prepared'); const js = readdirSync(to).filter(f => f.endsWith('.js')).map(f => readFileSync(join(to, f), 'utf8')).join('\n'); if (/\/api\/|speechSynthesis/.test(js)) bad.push(g.id + ': calls the site or the device voice'); if (!js.includes(g.save)) bad.push(g.id + ': save name not found');
   for (const f of readdirSync(to).filter(f => f === 'licenses.txt')) { lic += '\n' + readFileSync(join(to, f), 'utf8') + '\n'; rmSync(join(to, f)); }
 }
+/* the web view sometimes says that the safe area is 0; CapacitorView.swift tells every page the real one as --sa-* */
+const text = d => readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? text(join(d, e.name)) : /\.(html|css|js)$/.test(e.name) ? [join(d, e.name)] : []);
+for (const f of text(out)) { const t = readFileSync(f, 'utf8'), n = t.replace(/env\(safe-area-inset-(top|right|bottom|left)(?:,\s*0(?:px)?)?\)/g, 'max(env(safe-area-inset-$1,0px),var(--sa-$1,0px))'); if (n !== t) writeFileSync(f, n); if (/env\(safe-area/.test(n.replace(/max\(env\(safe-area-inset-\w+,0px\),var/g, ''))) bad.push(f + ': safe area not prepared'); }
 lic += '\n--- Sofia Sans Extra Condensed and Onest (fonts) ---\n' + readFileSync(join(here, 'src/ifg/fonts/OFL.txt'), 'utf8'); rmSync(join(out, 'ifg/fonts/OFL.txt')); lic += '\n--- Capacitor ---\n' + readFileSync(join(here, 'node_modules/@capacitor/core/LICENSE'), 'utf8'); writeFileSync(join(out, 'licences.txt'), lic);
 if (bad.length) { console.error('Not ready for the app:\n  ' + bad.join('\n  ')); process.exit(1); }
 const size = d => readdirSync(d, { withFileTypes: true }).reduce((n, e) => n + (e.isDirectory() ? size(join(d, e.name)) : statSync(join(d, e.name)).size), 0); console.log(`${web}/ ready: ${GAMES.length} games, ${(size(out) / 1048576).toFixed(1)} MB, nothing loaded from the internet`);

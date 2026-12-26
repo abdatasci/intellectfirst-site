@@ -21,6 +21,9 @@ final class PlayTests: XCTestCase {
     func checkOffline(_ at: String) { var r = internet(); for _ in 0..<4 where env["OFFLINE"] == "1" && r.contains("answered") { sleep(12); r = internet() }  // run.sh opens the network for 25 seconds now and then
         log("internet \(at): \(r)"); if env["OFFLINE"] == "1" { XCTAssertFalse(r.contains("answered"), "the network was not cut: \(r)") } }
 
+    /// the way back must be below the clock and the camera of an iPhone, where a finger can reach it
+    func clear(_ g: String, _ at: String) { let f = button("All games").frame; log("\(g) \(at): the All games button starts \(Int(f.minY)) points from the top"); if device == "iphone" && app.windows.firstMatch.frame.width < 500 { XCTAssertGreaterThan(f.minY, 50, "\(g) \(at): the All games button is under the clock") } }
+
     // ---------- whole games ----------
     func testFinish() {
         checkOffline("before"); for g in (env["GAMES"] ?? "castle").split(separator: ",").map(String.init) { finish(g) }; checkOffline("after")
@@ -41,7 +44,7 @@ final class PlayTests: XCTestCase {
             if v[2] == "tap" { p.tap() } else if a.count >= 5 { p.press(forDuration: 0.03, thenDragTo: zero.withOffset(CGVector(dx: a[2], dy: a[3])), withVelocity: 2400, thenHoldForDuration: a[4] / 1000) }
             if touches == 12 || Date().timeIntervalSince(shot) > 75, n < 4 { n += 1; shot = Date(); picture("\(g)-play-\(n)") }
         }
-        picture("\(g)-finished"); touch("All games"); XCTAssertTrue(button("Settings").waitForExistence(timeout: 40), "\(g): back to the first screen")
+        picture("\(g)-finished"); clear(g, "after the game"); touch("All games"); XCTAssertTrue(button("Settings").waitForExistence(timeout: 40), "\(g): back to the first screen")
         // stop the app completely, open it again and look at the game's own first screen
         app.terminate(); open("play/\(g)"); _ = mark.waitForExistence(timeout: 90); sleep(3); let t = app.webViews.staticTexts.allElementsBoundByIndex.prefix(60).map(\.label).filter { !$0.isEmpty }.joined(separator: " / "); log("REOPENED \(g): \(t.prefix(420))"); picture("\(g)-reopened"); app.terminate()
     }
@@ -62,7 +65,7 @@ final class PlayTests: XCTestCase {
         for g in ["", "bay", "castle", "chess", "street", "road", "cases"] {
             open(g.isEmpty ? nil : "play/\(g)"); let b = g.isEmpty ? button("Settings") : button("All games"); guard b.waitForExistence(timeout: 90) else { XCTFail("\(g) did not open"); continue }; sleep(g.isEmpty ? 1 : 15); let up = app.windows.firstMatch.frame; XCUIDevice.shared.orientation = .landscapeLeft; sleep(4); let side = app.windows.firstMatch.frame, n = g.isEmpty ? "hub" : g
             XCTAssertTrue(side.width > side.height, "\(n) turned"); let ok = ready(b); XCTAssertTrue(ok, "\(n): button can be touched sideways"); sleep(5); picture("turn-\(n)"); let small = app.webViews.buttons.allElementsBoundByIndex.filter { $0.isHittable && ($0.frame.width < 43.5 || $0.frame.height < 43.5) }.map { "\($0.label.prefix(20)) \(Int($0.frame.width))x\(Int($0.frame.height))" }
-            XCUIDevice.shared.orientation = .portrait; sleep(3); let again = app.windows.firstMatch.frame; XCTAssertEqual(again.size, up.size, "\(n) turned back"); let back = ready(b); XCTAssertTrue(back, "\(n): button can be touched after turning back"); picture("turn-back-\(n)"); log("TURN \(n): \(Int(up.width))x\(Int(up.height)) to \(Int(side.width))x\(Int(side.height)) and back, buttons under 44 points sideways: \(small)"); app.terminate()
+            XCUIDevice.shared.orientation = .portrait; sleep(3); let again = app.windows.firstMatch.frame; XCTAssertEqual(again.size, up.size, "\(n) turned back"); let back = ready(b); XCTAssertTrue(back, "\(n): button can be touched after turning back"); picture("turn-back-\(n)"); if !g.isEmpty { clear(g, "turned back") }; log("TURN \(n): \(Int(up.width))x\(Int(up.height)) to \(Int(side.width))x\(Int(side.height)) and back, buttons under 44 points sideways: \(small)"); app.terminate()
         }
     }
     func testReleaseAccess() throws {

@@ -7,7 +7,7 @@ on:
     paths: ['tools/ios-app/**', '.github/workflows/ios-app.yml']
 permissions:
   contents: read
-concurrency: { group: ios-app-b, cancel-in-progress: true }
+concurrency: { group: ios-app-c, cancel-in-progress: true }
 jobs:
   build:
     runs-on: macos-26-intel   # more memory and usually free; the arm64 macos-26 machines had long queues
