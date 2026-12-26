@@ -8,6 +8,7 @@
 // Store "tests": t/<code>, r/<code>/<rid>, u/<uid> (index), quota/<uid>/<day>
 import { getStore } from '@netlify/blobs';
 import { tgAccount } from '../lib/tgauth.mjs';
+import { keepOut, wall } from '../lib/investor-wall.mjs';
 import { getUser } from '@netlify/identity';
 import { refreshSession } from '../lib/refresh.mjs';   // never deletes the sign-in cookies (parallel requests)
 import { randomInt } from 'node:crypto';
@@ -77,7 +78,7 @@ async function addRecent(row, key) {
 }
 async function who(req) {
   let user = null; try { user = (await tgAccount(req)) || (await refreshSession().catch(() => null), await getUser()); } catch {}
-  const profile = user ? (await U().get(`u/${user.id}/profile`, { type: 'json' })) || null : null;
+  const profile = user ? keepOut((await U().get(`u/${user.id}/profile`, { type: 'json' })) || null) : null;
   if (user && profile && await ensureTrial(user.id, profile)) await U().setJSON(`u/${user.id}/profile`, profile);
   return { user, profile, staff: isStaff(profile?.role), free: !!profile && !isMember(profile) };
 }
@@ -154,7 +155,7 @@ JSON shape: {${sec ? '"writing":{"score":6.5,"content":3,"organisation":1.5,"lan
 }
 
 const normKey = v => String(v || '').toLowerCase().replace(/[^a-z0-9а-яё]+/gi, ' ').trim();
-export default async (req) => {
+export default wall(async (req) => {
   const path = new URL(req.url).pathname.replace(/^\/api\/tests\/?/, '');
   const body = req.method === 'POST' ? await req.json().catch(() => ({})) : {};
   const { user, profile, staff, free } = await who(req);
@@ -516,6 +517,6 @@ ${rows.map(r => `<tr><td>${e(new Date(Date.parse(r.at) + 5 * 3600e3).toISOString
   }
   if (path === 'mine') return json((await T().get('u/' + user.id, { type: 'json' })) || { made: [], taken: [] });
   return fail(404, 'unknown');
-};
+});
 
 export const config = { path: ['/api/tests', '/api/tests/*'] };

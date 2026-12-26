@@ -1,7 +1,7 @@
 // The investor dashboard (intellectfirst.com/investor/): the school's performance month by month, read live from the
 // records (IF Admin payments, expenses, students, attendance; the lesson log and the payroll). Counts and totals only:
-// no student names. Individual staff pay is shown to the director only; the investor sees the staff total and each
-// teacher's income ÷ pay. Months start in September 2026, when the website records began.
+// no student names. The director sees everything here; an investor account gets investorView() only.
+// Months start in September 2026, when the website records began.
 import { getStore } from '@netlify/blobs';
 import { doc, DIRECTOR_TID } from './bot-core.mjs';
 
@@ -112,4 +112,20 @@ export async function investorData({ director = false } = {}) {
   return { updated: new Date().toISOString(), today: t, current: cur, payMonth: pm, director, active, frozen, individual: indiv,
     months: byMonth, last, now, groups, groupMonth: gm, teachers: staffRows, staffTotal: r0(staffTotal), outlook, me,
     split: [{ who: 'Abdoulie', share: 62 }, { who: 'Ruslan', share: 30 }, { who: 'Dana', share: 8 }] };
+}
+
+const MONTH_KEYS = ['month', 'partial', 'students', 'joined', 'left', 'retention', 'income', 'expected', 'unpaid', 'dueLater', 'expenses', 'net', 'margin', 'perStudent'];
+const pick = (o, keys) => Object.fromEntries(keys.map(k => [k, o[k]]));
+/** What an investor account receives: school totals by month and the investor's own agreed share. Built field by field, so a
+    figure added to investorData later stays private until it is listed here. Left out: groups, teachers and staff pay, the
+    director's pay, the other partners' shares, and what was paid out to each partner (shown as one combined expense line). */
+export function investorView(d, uid, profile) {
+  const months = d.months.map(m => {
+    const cats = {};
+    for (const [k, v] of Object.entries(m.cats)) { const n = k === 'Partner withdrawals' || k === 'Investor repayments' ? 'Partner and investor payments' : k; cats[n] = (cats[n] || 0) + v; }
+    return { ...pick(m, MONTH_KEYS), cats };
+  });
+  const mine = d.split.find(x => profile.share ? x.who === profile.share : uid === 'inv-' + x.who.toLowerCase());   // QR accounts are named inv-<partner>
+  return { scope: 'investor', ...pick(d, ['updated', 'today', 'current', 'payMonth', 'active', 'frozen', 'individual']), months,
+    outlook: pick(d.outlook, ['nextMonth', 'nextExpected', 'unpaidNow']), share: mine ? mine.share : null };
 }
