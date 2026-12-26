@@ -6,6 +6,14 @@
 (function () {
   'use strict';
   var N = 15, C = 7, RACK = 7, BINGO = 40, SENT = 5;
+  var MISSIONS = [
+    {n:'Word builder',d:'Create a word of five letters or more.',check:function(t,e){return e.words.some(function(w){return w.w.length>=5;});}},
+    {n:'Crossfire',d:'Form two or more valid words in one move.',check:function(t,e){return e.words.length>=2;}},
+    {n:'Rare find',d:'Place a J, Q, X or Z tile.',check:function(t,e){return Object.keys(t).some(function(k){return /[jqxz]/.test(t[k].l)&&!t[k].b;});}},
+    {n:'Big step',d:'Place four or more tiles in the same move.',check:function(t,e){return Object.keys(t).length>=4;}}
+  ];
+  function mission(){return G&&G.opt&&G.opt.missions?MISSIONS[Math.floor(G.log.length/G.players.length)%MISSIONS.length]:null;}
+  function missionBonus(t,e){var m=mission();return m&&e.ok&&m.check(t,e)?8:0;}
   // IF letter values and tile counts (100 tiles, 2 blanks)
   var VAL = { a: 1, b: 3, c: 2, d: 2, e: 1, f: 4, g: 3, h: 3, i: 1, j: 9, k: 5, l: 1, m: 2, n: 1, o: 1, p: 3, q: 10, r: 1, s: 1, t: 1, u: 2, v: 5, w: 4, x: 8, y: 3, z: 10 };
   var CNT = { a: 9, b: 2, c: 3, d: 4, e: 12, f: 2, g: 3, h: 3, i: 8, j: 1, k: 1, l: 4, m: 3, n: 6, o: 8, p: 2, q: 1, r: 6, s: 5, t: 6, u: 3, v: 2, w: 2, x: 1, y: 2, z: 1, '?': 2 };
@@ -112,7 +120,7 @@
             for (k = 0; k < len; k++) { var ch = w.charCodeAt(k), pk = pat[s + k]; if (pk) { if (pk.charCodeAt(0) !== ch) { ok = false; break; } } else { var L = w[k]; need[L] = (need[L] || 0) + 1; if (need[L] > (rc[L] || 0)) { nb++; if (nb > blanks) { ok = false; break; } } } }
             if (!ok) continue;
             var tiles = {}, used = {}; for (k = 0; k < len; k++) if (!pat[s + k]) { var L2 = w[k]; used[L2] = (used[L2] || 0) + 1; tiles[cellsOf(s + k)] = { l: L2, b: used[L2] > (rc[L2] || 0) }; }
-            var ev = evaluate(tiles); if (ev.ok) moves.push({ tiles: tiles, score: ev.score, ev: ev });
+            var ev = evaluate(tiles); if (ev.ok) moves.push({ tiles: tiles, score: ev.score + missionBonus(tiles,ev), ev: ev });
             if (moves.length > 4000) break;
           }
         }
@@ -129,8 +137,8 @@
   function commit(tiles, ev, who) {
     var p = cur();
     Object.keys(tiles).forEach(function (i) { G.board[i] = tiles[i]; var k = p.rack.indexOf(tiles[i].b ? '?' : tiles[i].l); if (k >= 0) p.rack.splice(k, 1); });
-    p.score += ev.score; G.first = false; G.passes = 0;
-    G.log.unshift({ p: G.turn, words: ev.words.map(function (x) { return x.w; }), score: ev.score, bingo: ev.bingo });
+    var extra=missionBonus(tiles,ev); p.score += ev.score+extra; G.first = false; G.passes = 0;
+    G.log.unshift({ p: G.turn, words: ev.words.map(function (x) { return x.w; }), score: ev.score, mission: extra, bingo: ev.bingo });
     draw(p);
     if (!p.rack.length && !G.bag.length) return finish();
     if (G.opt.sentence && !p.ai) return sentence(ev.words[0].w, next); else next();
@@ -160,6 +168,7 @@
       '<div class="card"><h3>Players</h3><div class="seg" id="mode"><button data-v="ai" class="on">Me vs the computer</button><button data-v="2">2 players</button><button data-v="3">3 players</button><button data-v="4">4 players</button></div>' +
       '<div id="names"></div>' +
       '<div id="lvl"><h3>Computer</h3><div class="seg" id="level"><button data-v="easy" class="on">Easy</button><button data-v="normal">Normal</button><button data-v="hard">Hard</button></div></div>' +
+      '<label class="chk"><input type="checkbox" id="missions"> Mission cards: eight bonus points for the round challenge (also available to the computer)</label>'+
       '<label class="chk"><input type="checkbox" id="sent"> Sentence bonus: +' + SENT + ' when you say a good sentence with your word (for class)</label>' +
       '<p><button class="btn gold big" id="go">Start the game</button></p></div>' +
       '<details class="card"><summary>How to play</summary><ol><li>Tap a tile on your rack, then tap a square on the board. Tap a placed tile to take it back.</li><li>The first word must cover the ★. After that, every word must join the words on the board, in one row or one column.</li><li>Every new word you make (also the short words across) must be English. Coloured squares: <b class="b2l">2L</b> letter ×2, <b class="b3l">3L</b> letter ×3, <b class="b2w">2W</b> word ×2, <b class="b3w">3W</b> word ×3.</li><li>Use all 7 tiles in one turn: +' + BINGO + '. A blank tile (?) can be any letter and scores 0.</li><li>Stuck? Swap tiles or pass. The game ends when the bag is empty and someone uses their last tile.</li></ol></details></div>';
@@ -172,7 +181,7 @@
       var ns = Array.prototype.map.call(document.querySelectorAll('[data-n]'), function (x, i) { return x.value.trim() || 'Player ' + (i + 1); });
       try { localStorage.setItem('wordtiles.names', JSON.stringify(ns)); } catch (e) {}
       var ps = ns.map(function (n) { return { name: n }; }); if (mode === 'ai') ps.push({ name: 'Computer', ai: true });
-      start(ps, { sentence: $('#sent').checked, level: level });
+      start(ps, { sentence: $('#sent').checked, missions: $('#missions').checked, level: level });
     };
     var rs = $('#resume'); if (rs) rs.onclick = function () { G = saved; place = []; sel = -1; play(); };
   }
@@ -194,14 +203,14 @@
   }
   function play() {
     if (G.over) return end();
-    var p = cur(), preview = place.length ? evaluate(tilesNow()) : null;
+    var p = cur(), preview = place.length ? evaluate(tilesNow()) : null, missionNow=mission();
     view().innerHTML = '<div class="game"><div class="side">' +
       '<div class="scores">' + G.players.map(function (q, i) { return '<div class="sc' + (i === G.turn ? ' on' : '') + '"><b>' + esc(q.name) + (q.ai ? ' 🤖' : '') + '</b><span>' + q.score + '</span></div>'; }).join('') + '</div>' +
       '<p class="mini">🎒 ' + G.bag.length + ' tiles left in the bag</p>' +
-      '<div class="log"><h3>Moves</h3>' + (G.log.slice(0, 12).map(function (m) { return '<div><b>' + esc(G.players[m.p].name) + '</b> ' + (m.pass ? '<i>' + esc(m.pass) + '</i>' : m.words.map(function (w) { return '<a href="https://dictionary.cambridge.org/dictionary/english/' + encodeURIComponent(w) + '" target="_blank" rel="noopener" title="Look it up">' + esc(w.toUpperCase()) + '</a>'; }).join(', ') + ' <span class="pts">+' + m.score + (m.bingo ? ' 🎉' : '') + (m.sent ? ' 💬+' + SENT : '') + '</span>') + '</div>'; }).join('') || '<p class="mini">No moves yet.</p>') + '</div>' +
+      '<div class="log"><h3>Moves</h3>' + (G.log.slice(0, 12).map(function (m) { return '<div><b>' + esc(G.players[m.p].name) + '</b> ' + (m.pass ? '<i>' + esc(m.pass) + '</i>' : m.words.map(function (w) { return '<a href="https://dictionary.cambridge.org/dictionary/english/' + encodeURIComponent(w) + '" target="_blank" rel="noopener" title="Look it up">' + esc(w.toUpperCase()) + '</a>'; }).join(', ') + ' <span class="pts">+' + m.score + (m.bingo ? ' 🎉' : '') + (m.mission ? ' · Mission +'+m.mission : '') + (m.sent ? ' 💬+' + SENT : '') + '</span>') + '</div>'; }).join('') || '<p class="mini">No moves yet.</p>') + '</div>' +
       '<p><button class="btn ghost sm" id="quit">New game</button></p></div>' +
-      '<div class="main">' + boardHtml() +
-      '<div class="turn"><b>' + esc(p.name) + '</b>, your turn' + (preview ? (preview.ok ? ' · <span class="ok">' + preview.words.map(function (x) { return x.w.toUpperCase(); }).join(', ') + ' = ' + preview.score + ' points</span>' : ' · <span class="no">' + esc(preview.why) + '</span>') : '') + '</div>' +
+      '<div class="main">' + (missionNow?'<div class="mission-card"><b>'+esc(missionNow.n)+' · +8</b><span>'+esc(missionNow.d)+'</span></div>':'') + boardHtml() +
+      '<div class="turn"><b>' + esc(p.name) + '</b>, your turn' + (preview ? (preview.ok ? ' · <span class="ok">' + preview.words.map(function (x) { return x.w.toUpperCase(); }).join(', ') + ' = ' + preview.score + ' points'+(missionBonus(tilesNow(),preview)?' +8 mission':'')+'</span>' : ' · <span class="no">' + esc(preview.why) + '</span>') : '') + '</div>' +
       (p.ai ? '<div class="thinking">🤖 Thinking…</div>' : rackHtml(p) +
         '<div class="ctrl"><button class="btn gold" id="ok"' + (preview && preview.ok ? '' : ' disabled') + '>Play word</button><button class="btn ghost" id="back">↩ Take back</button><button class="btn ghost" id="mix">🔀 Shuffle</button><button class="btn ghost" id="hint">💡 Hint</button><button class="btn ghost" id="swap"' + (G.bag.length >= RACK ? '' : ' disabled') + '>Swap</button><button class="btn ghost" id="pass">Pass</button></div>') +
       '</div></div>';
@@ -223,7 +232,7 @@
       if (l === '?') { modal('<h2>Blank tile</h2><p>Which letter should it be?</p><div class="abc">' + 'abcdefghijklmnopqrstuvwxyz'.split('').map(function (x) { return '<button class="tile" data-l="' + x + '">' + x.toUpperCase() + '</button>'; }).join('') + '</div>'); $('#modal').onclick = function (ev) { var bb = ev.target.closest('[data-l]'); if (!bb) return; closeModal(); $('#modal').onclick = null; put(bb.dataset.l, true); }; return; }
       put(l, false);
     };
-    $('#ok').onclick = function () { var t = tilesNow(), ev = evaluate(t); if (!ev.ok) return toast(ev.why, true); G.lastCells = Object.keys(t).map(Number); toast('+' + ev.score + (ev.bingo ? ' — all 7 tiles! 🎉' : '')); commit(t, ev); };
+    $('#ok').onclick = function () { var t = tilesNow(), ev = evaluate(t); if (!ev.ok) return toast(ev.why, true); G.lastCells = Object.keys(t).map(Number); toast('+' + (ev.score+missionBonus(t,ev)) + (ev.bingo ? ' — all 7 tiles! 🎉' : '')); commit(t, ev); };
     $('#back').onclick = function () { place = []; sel = -1; play(); };
     $('#mix').onclick = function () { if (place.length) return toast('Take your tiles back first.'); shuffle(p.rack); play(); };
     $('#hint').onclick = function () { if (place.length) { place = []; } var m = aiMove(p, 'hard'); if (!m) return toast('No word found — try swapping tiles.', true); var w = m.ev.words[0].w; toast('💡 Try a word with ' + w.length + ' letters that starts with ' + w[0].toUpperCase() + ' (' + m.score + ' points).'); };

@@ -5,7 +5,16 @@ export const rng = seed => { let a = seed >>> 0; return () => { a = (a + 0x6d2b7
 const pick = (r, a) => a[(r() * a.length) | 0], shuffle = (r, a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = (r() * (i + 1)) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 export const money = n => (n < 0 ? '−$' : '$') + Math.abs(Math.round(n)).toLocaleString('en-US');
 
-export function town(seed) { const t = { seed, week: 1, cash: START, happy: 50, shops: [], due: 0, step: 'listen', heard: [] }; t.job = job(t); return t; }
+export const MISSIONS = {classic:'Classic street', community:'Community champion', budget:'Cash-smart founder', negotiator:'Master negotiator'};
+export function missionStatus(t) {
+  const k=t.mission; if(!k||k==='classic')return null;
+  const full=t.shops.filter(s=>s.fit.every(Boolean)).length, deals=t.shops.filter(s=>s.asking&&s.price<s.asking).length;
+  if(k==='community')return {name:MISSIONS[k],progress:t.happy+'% happy · '+full+'/4 perfect shops',done:t.happy>=90&&full>=4};
+  if(k==='budget')return {name:MISSIONS[k],progress:money(t.cash)+' / $11,000 after final builder bill',done:t.cash>=11000};
+  if(k==='negotiator')return {name:MISSIONS[k],progress:deals+'/3 discounts negotiated',done:deals>=3};
+  return null;
+}
+export function town(seed,mission='classic') { const t = { seed, mission, week: 1, cash: START, happy: 50, shops: [], due: 0, step: 'listen', heard: [] }; t.job = job(t); return t; }
 
 /* this week's need: a business the street does not have yet, in a part of the town that still has a free place */
 export function job(t) {
@@ -46,7 +55,7 @@ export function move(d, kind, v) {
 }
 /* the plan and the deal become a shop */
 export function sign(t, plan, d) {
-  const s = { ...plan, fit: fit(t.job, plan), price: d.price, open: t.week + (d.given === 'time' ? 1 : 0), long: d.given === 'long' ? 1 : 0, name: d.given === 'name' ? d.who : null }, all = d.given === 'cash', now = all ? d.price : Math.round(d.price / 2);
+  const s = { ...plan, fit: fit(t.job, plan), price: d.price, asking:d.start, open: t.week + (d.given === 'time' ? 1 : 0), long: d.given === 'long' ? 1 : 0, name: d.given === 'name' ? d.who : null }, all = d.given === 'cash', now = all ? d.price : Math.round(d.price / 2);
   t.cash -= now; t.due += d.price - now; t.shops.push(s); return s;
 }
 /* the week goes by: money from every open shop, repairs, the second half of last week's bill, and what people think */
