@@ -1,0 +1,5 @@
+/* Makes a copy of the web pages for the play-through test: the same files plus one test script in every game page.
+   node test/qa/copy.mjs <folder with the built pages> [<copy>]   (without <copy>, the folder itself is changed: use it only on a copied App.app/public) */
+import { cpSync, readFileSync, writeFileSync } from 'node:fs'; import { join, dirname } from 'node:path'; import { fileURLToPath } from 'node:url'; import { GAMES } from '../../src/games.js';
+const [from, to = from] = process.argv.slice(2), here = dirname(fileURLToPath(import.meta.url)); if (to !== from) cpSync(from, to, { recursive: true });
+cpSync(join(here, 'brain.js'), join(to, 'qa-brain.js')); for (const g of GAMES) { const p = join(to, 'games', g.id, 'index.html'), h = readFileSync(p, 'utf8'); if (h.includes('qa-brain')) continue; writeFileSync(p, h.replace('</body>', `<script src="../../qa-brain.js" data-game="${g.id}"></script></body>`)); if (!readFileSync(p, 'utf8').includes('qa-brain')) throw new Error('no place for the test script in ' + g.id); } console.log('test copy ready:', to);
