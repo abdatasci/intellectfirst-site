@@ -5,7 +5,7 @@
 (function () {
   'use strict';
   // <course>/<unit>/<lesson>: [IF App lesson, classroom slides]. Same lessons as netlify/lib/resources.json (tests/qa/resources checks it).
-  var LESSONS = { 'ge-b1/u1/a': ['ge-b1/u1/v', 'ge-b1-1a'] };
+  var LESSONS = { 'ge-b1/u1/a': ['ge-b1/u1/v', 'ge-b1-1a'], 'ge-b1/u1/b': ['ge-b1/u1/g', 'ge-b1-1b'], 'ge-b1/u1/c': ['ge-b1/u1/r', 'ge-b1-1c'], 'ge-c2/u1/a': ['ge-c2/u1/v', 'ge-c2-1a'], 'ge-c2/u1/b': ['ge-c2/u1/g', 'ge-c2-1b'], 'ge-c2/u1/c': ['ge-c2/u1/r', 'ge-c2-1c'] };
   var RU = /^(ru|kk|be|uk|ky|uz)/i.test(navigator.language || ''), T = function (en, ru) { return RU ? ru : en; };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var ic = function (d) { return '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; };
