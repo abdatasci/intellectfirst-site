@@ -8,11 +8,12 @@ export class Host {
     const p = this.G.players.find(q => q.pid === pid); if (!p || !this.keys[pid]) return; if (n === 'hb') p.seen = now; if (n === 'mv') { const was = p.n; for (const e of input(this.G, p, d, now)) this.on(e.k, p); if (p.n !== was || p.fin) this.dirty = true; }
   }
   /* a player who comes back gets the place, answers and points back, locked with the player's own key */
-  async back(p, pid) { this.bus.pub('h', 'pub', pub(this.G)); const m = mine(this.G, p); this.bus.pub('h', 'me', [await tag(pid), await lock(this.keys[pid], m)]); }
+  async back(p, pid) { this.bus.pub('h', 'pub', pub(this.G)); if (this.G.ph !== 'lobby') this.where(); const m = mine(this.G, p); this.bus.pub('h', 'me', [await tag(pid), await lock(this.keys[pid], m)]); }
   beat() {
-    const now = Date.now(), ms = Math.min(1500, now - this.last), G = this.G, was = G.ph; this.last = now; for (const e of tick(G, ms, now)) { this.on(e.k, G.players[e.s]); this.dirty = true; } if (was !== G.ph) this.dirty = true; if (G.ph === 'play' && now - this.posAt > (G.players.length > 8 ? 600 : 330)) { this.posAt = now; this.bus.pub('h', 'pos', { e: Math.round(G.el), r: G.run ? 1 : 0, k: spots(G) }); }
+    const now = Date.now(), ms = Math.min(1500, now - this.last), G = this.G, was = G.ph; this.last = now; for (const e of tick(G, ms, now)) { this.on(e.k, G.players[e.s]); this.dirty = true; } if (was !== G.ph) this.dirty = true; if (G.ph === 'play' && now - this.posAt > (G.players.length > 8 ? 600 : 330)) { this.where(now); }
     if ((this.dirty && now - this.pubAt > 250) || now - this.pubAt > 3000) { this.pubAt = now; this.dirty = false; this.bus.pub('h', 'pub', pub(G)); } if (now - this.saveAt > 1000) { this.saveAt = now; this.on('save'); }
   }
+  where(now = Date.now()) { const G = this.G; this.posAt = now; this.bus.pub('h', 'pos', { e: Math.round(G.el), r: G.run ? 1 : 0, k: spots(G) }); }
   begin() { start(this.G); this.dirty = true; } pause(on) { if (this.G.ph === 'play') { this.G.run = !on; this.dirty = true; } } more(m) { this.G.max += m * 60000; this.dirty = true; } end() { if (this.G.ph !== 'play') return; this.G.max = Math.max(1, this.G.el); this.G.run = true; this.beat(); }
   demo(n, o = {}) { for (let i = 0; i < Math.min(n, MAX); i++) { join(this.G, 'p-demo' + String.fromCharCode(97 + i), NAMES[i % 8], Date.now(), { skill: o.skill, read: o.read }); } this.dirty = true; }
   stop() { clearInterval(this.timer); this.bus.close(); }

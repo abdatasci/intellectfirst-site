@@ -25,6 +25,12 @@ export function input(G, p, m, now) {
 export const scoreOf = (G, p) => p.eng + Math.min(100, p.got) + Math.round(300 * Math.min(1, p.s / courseOf(G).L)) + (p.fin ? Math.max(0, Math.round((G.max - p.fin) / 1000)) : 0);
 /* who is in front: first those who are home, by time; then by distance */
 export const order = G => G.players.slice().sort((a, b) => (a.fin || 1e12) - (b.fin || 1e12) || b.s - a.s || a.seat - b.seat);
+/* the same order on a phone, for one runner: P = everybody in the race (as pub sends it), seat = this runner, me = { s, f }, far = the others' distances by seat.
+   Only people in P count, each once and never the runner itself, so the place is always between 1 and P.length. Level runners stand in the order of joining, as on the teacher's screen. */
+export function placeOf(P, seat, me, far) {
+  const dm = s => Math.round((s || 0) * 10), mine = [me.f || 1e12, -dm(me.s), seat]; let n = 1; const seen = new Set([seat]);
+  for (const p of P) { if (seen.has(p.s)) continue; seen.add(p.s); const o = [p.f || 1e12, -dm(far[p.s]), p.s], k = o.findIndex((v, i) => v !== mine[i]); if (o[k] < mine[k]) n++; } return n;
+}
 export function tick(G, ms, now) {
   const out = []; for (const p of G.players) if (!p.bot) p.on = now - p.seen < AWAY; if (G.ph !== 'play' || !G.run) return out; G.el = Math.min(G.max, G.el + ms); for (const p of G.players) if (p.bot && !p.fin) out.push(...drive(G, p, ms / 1000, now));
   const wait = G.players.filter(p => p.on && !p.fin && (!p.bot || G.players.every(q => q.bot))); if (G.el >= G.max || (G.el > 0 && !wait.length)) { G.ph = 'end'; G.run = false; out.push({ to: 'all', k: 'end' }); } return out;
