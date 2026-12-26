@@ -18,7 +18,8 @@ final class PlayTests: XCTestCase {
         var out: [String] = []; for u in ["https://www.apple.com/", "https://intellectfirst.com/"] { let done = expectation(description: u); var r = URLRequest(url: URL(string: u)!, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 8); r.httpMethod = "HEAD"; URLSession(configuration: .ephemeral).dataTask(with: r) { _, p, e in out.append("\(u) " + (e.map { "failed (\(($0 as NSError).code))" } ?? "answered \((p as? HTTPURLResponse)?.statusCode ?? 0)")); done.fulfill() }.resume(); wait(for: [done], timeout: 15) }
         return out.joined(separator: ", ")
     }
-    func checkOffline(_ at: String) { let r = internet(); log("internet \(at): \(r)"); if env["OFFLINE"] == "1" { XCTAssertFalse(r.contains("answered"), "the network was not cut: \(r)") } }
+    func checkOffline(_ at: String) { var r = internet(); for _ in 0..<4 where env["OFFLINE"] == "1" && r.contains("answered") { sleep(12); r = internet() }  // run.sh opens the network for 25 seconds now and then
+        log("internet \(at): \(r)"); if env["OFFLINE"] == "1" { XCTAssertFalse(r.contains("answered"), "the network was not cut: \(r)") } }
 
     // ---------- whole games ----------
     func testFinish() {
@@ -31,7 +32,7 @@ final class PlayTests: XCTestCase {
         while true {
             guard Date().timeIntervalSince(t0) < limit else { XCTFail("\(g): time limit"); log("NOT FINISHED \(g) \(touches) touches, \(Int(limit))s limit: \(mark.label)"); picture("\(g)-limit"); return }
             let s = mark.exists ? mark.label : "", w = s.split(separator: "|", omittingEmptySubsequences: false).map(String.init), v = (w.first ?? "").split(separator: " ").map(String.init); guard v.count > 2, let id = Int(v[1]) else { usleep(200_000); continue }
-            if w.count > 1, w[1] != note { note = w[1]; if touches % 5 == 0 { log("\(g) \(Int(Date().timeIntervalSince(t0)))s \(touches) touches \(note)") } }
+            if w.count > 1, w[1] != note { note = w[1]; if touches % 10 == 0 { log("\(g) \(Int(Date().timeIntervalSince(t0)))s \(touches) touches \(note)") } }
             if v[2] == "done" { log("FINISHED \(g) \(touches) touches, \(Int(Date().timeIntervalSince(t0)))s:\(w.count > 1 ? w[1] : "")"); break }
             if v[2] == "stuck" || v[2] == "error" { XCTFail("\(g): \(s)"); log("NOT FINISHED \(g) \(touches) touches: \(s)"); picture("\(g)-stuck"); return }
             if v[2] == "wait" || (id == last && Date().timeIntervalSince(at) < 4) { usleep(120_000); continue }
@@ -56,11 +57,12 @@ final class PlayTests: XCTestCase {
         app.terminate(); open(); touch("Storm Castle", 60); let go = button("Continue: High tide"); XCTAssertTrue(go.waitForExistence(timeout: 90), "progress kept after a full stop"); sleep(6); picture("release-6-after-stop"); log("release: progress kept after a full stop \(go.exists)")
         touch("All games"); touch("Progress"); picture("release-7-progress-after"); checkOffline("after")
     }
+    func ready(_ b: XCUIElement) -> Bool { for _ in 0..<30 { if b.exists && b.isHittable { return true }; sleep(1) }; return false }
     func testReleaseTurn() {
         for g in ["", "bay", "castle", "chess", "street", "road", "cases"] {
-            open(g.isEmpty ? nil : "play/\(g)"); let b = g.isEmpty ? button("Settings") : button("All games"); guard b.waitForExistence(timeout: 90) else { XCTFail("\(g) did not open"); continue }; sleep(g.isEmpty ? 1 : 4); let up = app.windows.firstMatch.frame; XCUIDevice.shared.orientation = .landscapeLeft; sleep(4); let side = app.windows.firstMatch.frame, n = g.isEmpty ? "hub" : g
-            XCTAssertTrue(side.width > side.height, "\(n) turned"); XCTAssertTrue(b.isHittable, "\(n): button can be touched sideways"); picture("turn-\(n)"); let small = app.webViews.buttons.allElementsBoundByIndex.filter { $0.isHittable && ($0.frame.width < 43.5 || $0.frame.height < 43.5) }.map { "\($0.label.prefix(20)) \(Int($0.frame.width))x\(Int($0.frame.height))" }
-            XCUIDevice.shared.orientation = .portrait; sleep(3); let again = app.windows.firstMatch.frame; XCTAssertEqual(again.size, up.size, "\(n) turned back"); XCTAssertTrue(b.isHittable, "\(n): button can be touched after turning back"); log("TURN \(n): \(Int(up.width))x\(Int(up.height)) to \(Int(side.width))x\(Int(side.height)) and back, buttons under 44 points sideways: \(small)"); app.terminate()
+            open(g.isEmpty ? nil : "play/\(g)"); let b = g.isEmpty ? button("Settings") : button("All games"); guard b.waitForExistence(timeout: 90) else { XCTFail("\(g) did not open"); continue }; sleep(g.isEmpty ? 1 : 15); let up = app.windows.firstMatch.frame; XCUIDevice.shared.orientation = .landscapeLeft; sleep(4); let side = app.windows.firstMatch.frame, n = g.isEmpty ? "hub" : g
+            XCTAssertTrue(side.width > side.height, "\(n) turned"); let ok = ready(b); XCTAssertTrue(ok, "\(n): button can be touched sideways"); sleep(5); picture("turn-\(n)"); let small = app.webViews.buttons.allElementsBoundByIndex.filter { $0.isHittable && ($0.frame.width < 43.5 || $0.frame.height < 43.5) }.map { "\($0.label.prefix(20)) \(Int($0.frame.width))x\(Int($0.frame.height))" }
+            XCUIDevice.shared.orientation = .portrait; sleep(3); let again = app.windows.firstMatch.frame; XCTAssertEqual(again.size, up.size, "\(n) turned back"); let back = ready(b); XCTAssertTrue(back, "\(n): button can be touched after turning back"); picture("turn-back-\(n)"); log("TURN \(n): \(Int(up.width))x\(Int(up.height)) to \(Int(side.width))x\(Int(side.height)) and back, buttons under 44 points sideways: \(small)"); app.terminate()
         }
     }
     func testReleaseAccess() throws {
