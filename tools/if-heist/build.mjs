@@ -1,0 +1,10 @@
+/* Builds IF Heist into live/heist/: index.html, game.js (rules, screens, Classic view) and world3d.js (the 3D city, loaded only when it is used).
+     cd tools/if-world && npm install      once: three.js and esbuild
+     node tools/if-heist/build.mjs */
+import { createRequire } from 'node:module'; import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'; import { gzipSync } from 'node:zlib'; import { createHash } from 'node:crypto'; import { fileURLToPath } from 'node:url'; import { dirname, join } from 'node:path';
+const here = dirname(fileURLToPath(import.meta.url)), libs = join(here, '../if-world'), { build } = createRequire(join(libs, 'x.js'))('esbuild'), out = join(here, '../../live/heist'); mkdirSync(out, { recursive: true });
+const pack = (from, to, note) => build({ entryPoints: [join(here, 'src', from)], bundle: true, minify: true, format: 'iife', target: ['es2020', 'safari15'], legalComments: 'none', nodePaths: [join(libs, 'node_modules')], outfile: join(out, to), banner: { js: note } });
+await Promise.all([pack('main.js', 'game.js', '/* IF Heist. Source: tools/if-heist */'), pack('world3d.js', 'world3d.js', '/* IF Heist: the 3D city. Source: tools/if-heist. Includes three.js r188 (MIT): see licenses.txt */')]);
+const js = readFileSync(join(out, 'game.js')), w = readFileSync(join(out, 'world3d.js')), v = createHash('sha256').update(js).update(w).digest('hex').slice(0, 8), css = readFileSync(join(here, 'src/ui.css'), 'utf8').replace(/\n\s*/g, '');
+writeFileSync(join(out, 'index.html'), readFileSync(join(here, 'src/index.html'), 'utf8').replace('/*CSS*/', () => css).replace('<!--SCRIPT-->', () => `<script>window.HEIST_V='${v}'</script>\n<script src="/live/heist/game.js?v=${v}"></script>`)); writeFileSync(join(out, 'licenses.txt'), 'IF Heist uses one open-source library. The city, people, words and sounds are original and made by code.\n\n--- three.js 0.188.0 ---\n' + readFileSync(join(libs, 'node_modules/three/LICENSE'), 'utf8'));
+for (const [n, b] of [['game.js', js], ['world3d.js', w]]) console.log(n, (b.length / 1024 | 0) + ' KB,', (gzipSync(b).length / 1024 | 0) + ' KB compressed');
