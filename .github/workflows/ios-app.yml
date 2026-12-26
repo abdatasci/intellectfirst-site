@@ -1,0 +1,47 @@
+# Builds the IF Games iPhone and iPad prototype (tools/ios-app) on a cloud Mac and takes simulator pictures.
+# Runs only for the feature/ios-app branch. No signing, no secrets, no upload to Apple, nothing sent to the website.
+name: iOS app prototype
+on:
+  push:
+    branches: [feature/ios-app]
+    paths: ['tools/ios-app/**', '.github/workflows/ios-app.yml']
+permissions:
+  contents: read
+concurrency: { group: ios-app, cancel-in-progress: true }
+jobs:
+  simulator:
+    runs-on: xcode-27
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            tools/ios-app
+            a/block-quest/bay
+            a/grammar-arena/storm-castle
+            a/if-english/gameroom/chess-club
+            a/city-tycoon/street
+            a/money-map/road
+            a/mind-lab/cases
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - name: Pages
+        working-directory: tools/ios-app
+        run: npm ci && npm test && npm run sync
+      - name: Build for the simulator
+        working-directory: tools/ios-app/ios/App
+        run: |
+          set -o pipefail
+          xcodebuild -version
+          xcodebuild -project App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath /tmp/dd CODE_SIGNING_ALLOWED=NO build 2>&1 | tee /tmp/build.log | grep -E 'error:|warning: .*(App/|privacy)|BUILD' || (tail -60 /tmp/build.log; exit 1)
+      - name: Build for a real device without signing (checks that it compiles in Release)
+        working-directory: tools/ios-app/ios/App
+        run: |
+          set -o pipefail
+          xcodebuild -project App.xcodeproj -scheme App -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath /tmp/dr CODE_SIGNING_ALLOWED=NO build 2>&1 | tee /tmp/release.log | grep -E 'error:|BUILD' || (tail -60 /tmp/release.log; exit 1)
+          APP=$(ls -d /tmp/dr/Build/Products/Release-iphoneos/*.app); du -sh "$APP"; ls "$APP"; test -f "$APP/PrivacyInfo.xcprivacy"
+      - name: Run on iPhone and iPad simulators
+        run: bash tools/ios-app/test/simulator.sh /tmp/dd/Build/Products/Debug-iphonesimulator/App.app /tmp/pictures
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: simulator-pictures, path: /tmp/pictures, if-no-files-found: ignore, retention-days: 30 }

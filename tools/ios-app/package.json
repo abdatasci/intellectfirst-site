@@ -1,0 +1,35 @@
+{
+  "name": "if-games-ios",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "IF Games for iPhone and iPad: prototype. Not published, not connected to the live site.",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test test/*.test.mjs",
+    "test:browser": "node test/browser.mjs",
+    "sync": "node build.mjs && cap sync ios"
+  },
+  "dependencies": {
+    "@capacitor/app": "9.0.3",
+    "@capacitor/core": "9.2.1",
+    "@capacitor/haptics": "9.0.0",
+    "@capacitor/ios": "9.2.1",
+    "@capacitor/local-notifications": "9.0.1",
+    "@capacitor/preferences": "9.0.3",
+    "@capacitor/splash-screen": "9.0.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "9.2.1",
+    "@fontsource-variable/baloo-2": "6.0.0",
+    "@fontsource-variable/bitter": "6.0.0",
+    "@fontsource-variable/figtree": "6.0.0",
+    "@fontsource-variable/fraunces": "6.0.0",
+    "@fontsource-variable/space-grotesk": "6.0.0",
+    "axe-core": "4.14.1",
+    "esbuild": "0.28.2"
+  }
+}
