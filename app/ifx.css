@@ -608,3 +608,4 @@ body.if-vocab-study .player #rcL,body.if-vocab-study .player #rcR{min-height:44p
 .v-question .qh:focus,.learn-card .w:focus{outline:none}
 @media(max-width:700px){.if-vocab-action.two{position:sticky;bottom:0;z-index:5;margin:10px -16px 0;padding:10px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--sand) 12px)}}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .if-vocab-word>.if-vocab-label{color:var(--soft)}:root:not([data-theme=light]) .if-vocab-word .v-card-hint{color:var(--soft)}}
+.v-quiet[hidden]{display:none}.v-build.letters .v-line .v-slot{width:38px}.v-build.letters .v-line .v-tile{min-width:38px;padding:6px 4px}
