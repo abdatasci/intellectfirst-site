@@ -429,13 +429,14 @@
   /* One question card. head: the small line on top; done(ok) runs after the answer has been shown.
      Right and wrong are shown with a sign and a word, not only with a colour. Keys 1 to 4 answer too. */
   function picture(q, sign) {   // our own drawing when we have one for this word, the sign from the question when not
-    var w = String(q.o[q.a]).toLowerCase(); if (window.KART_PICS && KART_PICS[w]) return '<img class="q-pic" src="' + KART_PICS[w] + '" alt="">'; if (window.IFX_PIC && IFX_PIC.names.indexOf(w) >= 0) return '<span class="q-pic">' + IFX_PIC(w, 'pic', '') + '</span>'; return '<span class="em">' + esc(sign) + '</span>';
+    var w = String(q.o[q.a]).toLowerCase(); if (IFG_WORD(w)) return '<img class="q-pic" src="' + IFG_WORD(w) + '" alt="" width="210" height="210">'; if (window.IFX_PIC && IFX_PIC.names.indexOf(w) >= 0) return '<span class="q-pic">' + IFX_PIC(w, 'pic', '') + '</span>'; return '<span class="em">' + esc(sign) + '</span>';
   }
+  function opt(o) { var w = IFG_WORD(IFG_WORD.sign(o)); return w ? '<img src="' + w + '" alt="' + esc(IFG_WORD.sign(o)) + '" width="120" height="120">' : '<span>' + esc(o) + '</span>'; }
   function showQ(q, head, done) {
     var m = String(q.p).match(/^((?:\p{Extended_Pictographic}|\p{Emoji_Presentation}|‍|️)+)\s*(.*)$/u);
     $('#qh').textContent = head; $('#qf').textContent = ''; $('#qf').className = 'q-fb';
-    $('#qp').innerHTML = m ? picture(q, m[1]) + esc(m[2]) : esc(q.p);
-    $('#qo').innerHTML = q.o.map(function (o, i) { return '<button class="ifg-btn' + (/[\p{L}\p{N}]/u.test(o) ? '' : ' pic') + '" data-i="' + i + '"><span class="ifg-key" aria-hidden="true">' + (i + 1) + '</span><span>' + esc(o) + '</span></button>'; }).join('');
+    $('#qp').innerHTML = m ? picture(q, m[1]) + '<span>' + esc(m[2]) + '</span>' : esc(q.p);
+    $('#qo').innerHTML = q.o.map(function (o, i) { return '<button class="ifg-btn' + (/[\p{L}\p{N}]/u.test(o) ? '' : ' pic') + '" data-i="' + i + '"><span class="ifg-key" aria-hidden="true">' + (i + 1) + '</span>' + opt(o) + '</button>'; }).join('');
     $('#q').style.display = 'flex'; if (q.say) say(q.say); $('#qo button').focus({ preventScroll: true });
     $('#qs').onclick = function () { say(q.say || q.p); };
     var fin = false;

@@ -58,3 +58,4 @@ html,body{margin:0;background:var(--w-deep)}
 [data-ifg-motion=less] .lob-in>*{animation:none}[data-ifg-motion=less] .lob-pic img{transform:none;transition:none}[data-ifg-motion=less] .lob-rail button{transition:none}
 /* one voice for the shell: only a young learners' title changes its letters */
 .lob{--ifg-text:"IFG Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}.lob-name{--ifg-display:"IFG Display","Arial Narrow",Impact,sans-serif}
+.lob-top .ifg-ico{flex:none}
