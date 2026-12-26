@@ -9,6 +9,7 @@ import { getStore } from '@netlify/blobs';
 import { getUser } from '@netlify/identity';
 import { refreshSession } from '../lib/refresh.mjs';   // never deletes the sign-in cookies (parallel requests)
 import { tgAccount } from '../lib/tgauth.mjs';
+import { keepOut, wall } from '../lib/investor-wall.mjs';
 import { tier } from '../lib/access.mjs';
 import { doc, inClass } from '../lib/bot-core.mjs';
 import { BOOKS, classBook, canOpen } from '../lib/efcourse.mjs';
@@ -33,12 +34,12 @@ const live = s => !/withdrawn|finished|frozen/i.test(s?.status || '');
 async function who(req) {
   let user = null; try { user = (await tgAccount(req)) || (await refreshSession().catch(() => null), await getUser()); } catch {}
   if (!user) return { user: null, profile: null, level: 'none' };
-  const profile = (await U().get(`u/${user.id}/profile`, { type: 'json' })) || null;
+  const profile = keepOut((await U().get(`u/${user.id}/profile`, { type: 'json' })) || null);
   return { user, profile, level: tier(profile) };
 }
 const coverOf = async classId => (await U().get(`ef/cover/${classId}`, { type: 'json' }).catch(() => null)) || {};
 
-export default async (req) => {
+export default wall(async (req) => {
   const url = new URL(req.url), [book, unit] = url.pathname.replace(/^\/api\/ef\/?/, '').split('/').map(decodeURIComponent);
   if (book === 'class' && req.method === 'GET') {   // for the class page in My account: this class's book, its units and what is covered
     const w = await who(req); if (w.level !== 'staff') return fail(403, 'staff');
@@ -90,5 +91,5 @@ export default async (req) => {
   const pool = []; for (const id of ids) if (id !== unit) for (const w of B.units[id].words || []) if (w[0]) pool.push(w[0]);
   for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
   return json({ unit: { id: unit, ...u, pool: pool.slice(0, 150) } });
-};
+});
 export const config = { path: ['/api/ef/*'] };

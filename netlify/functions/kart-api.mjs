@@ -7,6 +7,7 @@ import { getStore } from '@netlify/blobs';
 import { getUser } from '@netlify/identity';
 import { refreshSession } from '../lib/refresh.mjs';   // never deletes the sign-in cookies (parallel requests)
 import { tgAccount } from '../lib/tgauth.mjs';
+import { keepOut, wall } from '../lib/investor-wall.mjs';
 import { tier } from '../lib/access.mjs';
 
 export const config = { path: ['/api/kart/*'] };
@@ -20,7 +21,7 @@ const first = p => String(p?.name || '').trim().split(/\s+/)[0].replace(/[^\p{L}
 async function who(req) {
   let user = null; try { user = (await tgAccount(req)) || (await refreshSession().catch(() => null), await getUser()); } catch {}
   if (!user) return { user: null, profile: null, level: 'none' };
-  const profile = (await U().get(`u/${user.id}/profile`, { type: 'json' })) || null;
+  const profile = keepOut((await U().get(`u/${user.id}/profile`, { type: 'json' })) || null);
   return { user, profile, level: tier(profile) };
 }
 const runsOf = async lv => (await U().get(`kart/runs/${lv}`, { type: 'json' }).catch(() => null)) || [];
@@ -40,7 +41,7 @@ function cleanRec(rec, time) {
   return rec;
 }
 
-export default async (req) => {
+export default wall(async (req) => {
   const url = new URL(req.url), what = url.pathname.replace(/^\/api\/kart\/?/, '');
   const { user, profile, level } = await who(req);
   if (!user) return fail(401, 'sign-in');
@@ -74,4 +75,4 @@ export default async (req) => {
     return json({ ok: true, best, board: board(runs, user.id) });
   }
   return fail(404, 'not found');
-};
+});

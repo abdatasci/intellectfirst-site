@@ -7,6 +7,7 @@
 // Store "arena": s/<uid> {name, w, d, l, r}   (r = rating, starts at 1000)
 import { getStore } from '@netlify/blobs';
 import { tgAccount } from '../lib/tgauth.mjs';
+import { keepOut, wall } from '../lib/investor-wall.mjs';
 import { getUser } from '@netlify/identity';
 import { refreshSession } from '../lib/refresh.mjs';   // never deletes the sign-in cookies (parallel requests)
 import { createHmac, randomBytes } from 'node:crypto';
@@ -27,7 +28,7 @@ function tokenRequest(clientId, capability) {
 async function who(req) {
   let user = null; try { user = (await tgAccount(req)) || (await refreshSession().catch(() => null), await getUser()); } catch {}
   if (!user) return null;
-  const p = (await U().get(`u/${user.id}/profile`, { type: 'json' })) || {};
+  const p = keepOut((await U().get(`u/${user.id}/profile`, { type: 'json' })) || {});
   const full = str(p.name || user.user_metadata?.full_name || '', 60);
   // Only a first name and the first letter of the surname are shown to other players.
   const parts = full.split(' ').filter(Boolean), name = parts.length ? parts[0] + (parts[1] ? ' ' + parts[1][0] + '.' : '') : 'Player';
@@ -35,7 +36,7 @@ async function who(req) {
 }
 const K = 24, expected = (a, b) => 1 / (1 + Math.pow(10, (b - a) / 400));
 
-export default async (req) => {
+export default wall(async (req) => {
   const path = new URL(req.url).pathname.replace(/^\/api\/arena\/?/, '');
   const body = req.method === 'POST' ? await req.json().catch(() => ({})) : {};
 
@@ -74,5 +75,5 @@ export default async (req) => {
     return json({ ok: true, r: Math.round(s.r), w: s.w, d: s.d, l: s.l });
   }
   return fail(404, 'not-found');
-};
+});
 export const config = { path: ['/api/arena/*'] };

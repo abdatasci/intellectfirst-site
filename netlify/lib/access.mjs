@@ -24,7 +24,7 @@ export function accessUntil(p) {
 }
 export const TRIAL_DAYS = 7;
 export function tier(p) {
-  if (!p?.role) return 'none';
+  if (!p?.role || p.role === 'investor') return 'none';   // an investor account opens the investor summary only (investor-wall.mjs)
   if (p.role === 'teacher' || p.role === 'admin') return 'staff';
   if (p.role === 'student') {
     // IF Alumni: free full access for a year (alumniUntil).

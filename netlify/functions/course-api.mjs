@@ -9,6 +9,7 @@ import { getStore } from '@netlify/blobs';
 import { getUser } from '@netlify/identity';
 import { refreshSession } from '../lib/refresh.mjs';   // never deletes the sign-in cookies (parallel requests)
 import { tgAccount } from '../lib/tgauth.mjs';
+import { keepOut, wall } from '../lib/investor-wall.mjs';
 import { tier } from '../lib/access.mjs';
 
 const C = () => getStore({ name: 'courses', consistency: 'strong' });
@@ -21,7 +22,7 @@ const FREE_UNITS = 1, SIGNED_UNITS = 2;
 async function who(req) {
   let user = null; try { user = (await tgAccount(req)) || (await refreshSession().catch(() => null), await getUser()); } catch {}
   if (!user) return { user: null, profile: null, level: 'none' };
-  const profile = (await U().get(`u/${user.id}/profile`, { type: 'json' })) || null;
+  const profile = keepOut((await U().get(`u/${user.id}/profile`, { type: 'json' })) || null);
   return { user, profile, level: tier(profile) };
 }
 const canWatch = (level, unitNo) => unitNo <= FREE_UNITS || (level !== 'none' && unitNo <= SIGNED_UNITS) || level === 'member' || level === 'staff';
@@ -29,7 +30,7 @@ const canWatch = (level, unitNo) => unitNo <= FREE_UNITS || (level !== 'none' &&
 const ytId = v => { const s = String(v || '').trim(); const m = s.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/) || s.match(/^(?:s:)?([\w-]{11})$/); return m ? ((/shorts\/|^s:/.test(s) ? 's:' : '') + m[1]) : ''; };
 const unitOf = lessonId => +((String(lessonId).match(/^u(\d+)/) || [])[1] || 0);
 
-export default async (req) => {
+export default wall(async (req) => {
   const url = new URL(req.url), path = url.pathname.replace(/^\/api\/course\/?/, ''), [cid, action, arg] = path.split('/');
   if (!COURSES[cid]) return fail(404, 'course');
   const { user, profile, level } = await who(req), staff = level === 'staff';
@@ -86,5 +87,5 @@ export default async (req) => {
     return json({ ok: true });
   }
   return fail(404, 'route');
-};
+});
 export const config = { path: ['/api/course/*'] };
