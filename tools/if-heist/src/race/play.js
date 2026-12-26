@@ -37,7 +37,7 @@ export class Play {
   solve(q, o) {
     const n = this.tries[q.i] = (this.tries[q.i] || 0) + 1, order = q.kind === 'order', ok = order ? o.every((v, k) => q.o[v] === q.o[q.a[k]]) : o === q.a; this.log.push([q.i, o]); const whole = order ? q.why : q.kind === 'gate' ? q.q.replace('___', q.o[q.a]) : q.q; if (n === 1) { this.first += ok ? 1 : 0; if (!ok) this.wrong.push([whole, order ? '' : q.why]); }
     if (ok || !order || n >= 3) { this.ans[q.i] = ok ? 1 : 2; this.R.go = 0; answered(this.R, q, ok, n === 1); }
-    if (ok) { snd.cue('good'); buzz(20); this.view.burst(26); this.say('good', q.kind === 'fork' ? 'Right way! Shortcut!' : order ? (n === 1 ? 'Gate open! Boost!' : 'Gate open!') : 'Right! Boost!', order ? '' : whole); }
+    if (ok) { snd.cue('good'); buzz(20); this.view.burst(26); this.say('good', q.kind === 'fork' ? 'Right way! Shortcut!' : order ? (n === 1 ? 'Gate open! Boost!' : 'Gate open!') : 'Right! Boost!', order ? '' : q.kind === 'fork' ? q.why : whole); }
     else { snd.cue('bad'); buzz([30, 40, 30]); if (order && n < 3) { const k = o.findIndex((v, j) => q.o[v] !== q.o[q.a[j]]); this.put = o.slice(0, k); this.say('bad', 'Not yet. Try again.', k ? 'The beginning is right.' : 'Look for the capital letter: that piece is first.'); } else this.say('bad', q.kind === 'fork' ? 'The long way round' : order ? 'The gate opens slowly' : 'Not that one', (order ? 'The sentence is: ' : '') + whole + (order ? '' : ' ' + q.why)); }
     this.post();
   }
