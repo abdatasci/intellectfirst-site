@@ -8,6 +8,7 @@
 //                                  !x,y after the right answer keeps x and y out, because they could also be right
 //   T|text                         a shared reading text for the items below, until a new T, O or @    (T| alone ends it)
 //   S|who|script                   a listening script that still needs a recording     A|library id|script   one that is already recorded
+//   P|file|seconds|script         a published recording, listen/audio/<file>.mp3: IF Live plays it on the teacher's screen
 //   M|tag                          mission tag (until the next @)
 //   (a wrong answer may carry its reason: wrong~why it is wrong; then all of them must)
 //   [id|]difficulty|prompt|right answer|wrong|wrong[|wrong][|=explanation]
@@ -37,6 +38,7 @@ for (const f of files) {
     if (p[0] === 'M') { m = p[1]; return; }
     if (p[0] === 'T') { opts = null; rec = null; g = ''; if (p[1]) { g = 't' + hash(tidy(p.slice(1).join('|'))).toString(36); texts[g] = tidy(p.slice(1).join('|')); } return; }
     if (p[0] === 'S' || p[0] === 'A') { opts = null; const say = tidy(p.slice(2).join('|')); g = 's' + hash(say).toString(36); rec = p[0] === 'A' ? { id: p[1], say } : { who: p[1], say }; return; }
+    if (p[0] === 'P') { opts = null; g = 's' + hash(p[1]).toString(36); rec = { f: p[1], n: +p[2] }; if (!fs.existsSync(new URL('../../listen/audio/' + p[1] + '.mp3', import.meta.url)) || !(rec.n > 0 && rec.n <= 30)) errors.push(at + ' recording missing, or longer than 30 seconds: ' + p[1]); return; }
     let id = ID.test(p[0]) ? p.shift() : '';
     if (!id) { if (!stamp) { errors.push(at + ' has no id (run with --stamp)'); } else { last[key] = (last[key] || 0) + 1; id = key + '-' + String(last[key]).padStart(4, '0'); lines[i] = id + '|' + ln; } }
     else { const n = +id.slice(-4); if (id.replace(/-\d+$/, '') !== key) errors.push(at + ' id does not fit the file'); if (n > (last[key] || 0)) last[key] = n; }
@@ -94,8 +96,8 @@ const old = JSON.parse(fs.readFileSync(new URL('../banks.json', OUT), 'utf8')).b
 const oldSet = new Map(old); items.forEach(q => { if (oldSet.has(norm(q.p)) && !q.g && norm(q.p).split(' ').length > 3) errors.push(`${q.at} already in ${oldSet.get(norm(q.p))}: ${q.p}`); });
 
 /* ---- report ---- */
-const table = {}; for (const q of items) { const r = table[q.l] ||= { total: 0, g: 0, v: 0, r: 0, c: 0, l_recorded: 0, l_waiting: 0, d1: 0, d2: 0, d3: 0, longestRight: 0, n: 0 }; r.total++; if (q.s === 'l') r[q.r.id ? 'l_recorded' : 'l_waiting']++; else r[q.s]++; r['d' + q.d]++; r.n++; const m = Math.max(...q.o.slice(1).map(z => z.length)); if (q.o[0].length > m) r.longestRight++; }
-Object.values(table).forEach(r => { r.playable = r.total - r.l_waiting - r.l_recorded; r.longestRight = Math.round(100 * r.longestRight / r.n) + '%'; delete r.n; }); console.table(table);
+const table = {}; for (const q of items) { const r = table[q.l] ||= { total: 0, g: 0, v: 0, r: 0, c: 0, l_plays: 0, l_private: 0, l_waiting: 0, d1: 0, d2: 0, d3: 0, longestRight: 0, n: 0 }; r.total++; if (q.s === 'l') r[q.r.f ? 'l_plays' : q.r.id ? 'l_private' : 'l_waiting']++; else r[q.s]++; r['d' + q.d]++; r.n++; const m = Math.max(...q.o.slice(1).map(z => z.length)); if (q.o[0].length > m) r.longestRight++; }
+Object.values(table).forEach(r => { r.playable = r.total - r.l_waiting - r.l_private; r.longestRight = Math.round(100 * r.longestRight / r.n) + '%'; delete r.n; }); console.table(table);
 if (process.env.DRAWN) fs.writeFileSync(process.env.DRAWN, items.filter(q => q.drawn).map(q => q.id + ' ' + q.p + ' → ' + q.o[0] + ' ✗ ' + q.o.slice(1).join(' / ')).join('\n'));
 console.log(items.length, 'items,', new Set(items.map(q => q.id)).size, 'ids,', Object.keys(texts).length, 'texts,', Object.values(size).filter(n => n > 1).length, 'likeness groups');
 if (errors.length) { console.log(errors.length + ' problems'); console.log(errors.slice(0, +(process.env.MAX || 60)).join('\n')); process.exitCode = 1; }

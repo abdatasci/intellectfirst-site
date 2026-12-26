@@ -1,0 +1,49 @@
+# Two questions about each published Young Learners recording (listen/audio/yl-flyers-N-11.mp3). Scripts: app/courses/yl-flyers.js.
+@school|School|School & study
+P|yl-flyers-1-11|26.6|Priya: Look, Ben! Our new timetable. On Monday we have maths, English and PE. Ben: Great, I love PE. What do we have on Wednesday? Priya: Science and history. Then art in the afternoon. Ben: History is boring for me. My favourite subject is science. Priya: I prefer art. On Friday we have music — we’re learning a song for the school concert!
+flyers-l-0001|2|Which subject does the boy find boring?|History|Science|PE
+flyers-l-0002|2|What are they doing in music lessons?|Learning a song for a concert|Making a film|Learning to dance
+@quiz|Quiz time|Nature & environment
+P|yl-flyers-2-11|21.1|Teacher: Question one: where do camels live? Ben: In the desert! Teacher: Correct. Question two: what colour is the flag of Japan? Priya: Red and white. There’s a big red circle on it. Teacher: Very good! Last question: what’s the biggest ocean? Ben: The Pacific Ocean!
+flyers-l-0003|2|What was the last question about?|The biggest ocean|A flag|Camels
+flyers-l-0004|2|What’s on the flag of Japan?|A circle|A star|A lion
+@jobs|Jobs|Work & jobs
+P|yl-flyers-3-11|23.5|Visitor: Hello! I’m Dana. I’m a scientist. I study plants that grow in the desert. Ben: Is your job difficult? Visitor: Sometimes, but it’s really interesting. What are you going to be, Ben? Ben: I’m going to be an engineer. I want to build bridges. Priya: And I’m going to be a photographer. I love taking photos of animals.
+flyers-l-0005|2|What does Dana study?|Desert plants|Wild animals|Old bridges
+flyers-l-0006|2|What’s the boy going to be?|An engineer|A photographer|A scientist
+@story|A story|Films, music & art
+P|yl-flyers-4-11|26.7|Ben: One night, there was a terrible storm. The king and queen were sleeping in the castle. Ben: Suddenly, a young girl called Zara saw a light in the mountains. Ben: She went to a cave. A green dragon was sitting on a box of treasure. Ben: The dragon wasn’t angry. It was crying! “I’m lonely,” it said. Ben: So Zara took the dragon home, and they were friends for ever.
+flyers-l-0007|2|Why was the dragon crying?|It was lonely.|It was hungry.|It was hurt.
+flyers-l-0008|2|Where was the dragon?|In a cave|In the castle|On the roof
+@space|Space|Technology
+P|yl-flyers-5-11|23.7|Priya: What was the best thing about space? Astronaut: Looking at the Earth from the window. It’s so blue and beautiful! Priya: Will people live on Mars one day? Astronaut: I think they will, in about fifty years. But it will be very cold! Priya: Will you go to space again? Astronaut: Yes, I will. Next year I’m going to the space station again.
+flyers-l-0009|2|What did the astronaut like best?|Looking at the Earth|Walking on Mars|Eating space food
+flyers-l-0010|2|When is the astronaut going to space again?|Next year|In fifty years|Never
+@health|Health|Health & sport
+P|yl-flyers-6-11|19.1|Nurse: Hello Ben. What’s the matter? Ben: I fell over in PE. I’ve cut my knee. Nurse: Let me see… It’s not bad. I’ll put a plaster on it. Ben: Should I go home? Nurse: No, you shouldn’t. But you shouldn’t play football today. Sit down and have some water.
+flyers-l-0011|2|How did the boy hurt his knee?|He fell over.|He fell off his bike.|He kicked a wall.
+flyers-l-0012|2|What shouldn’t the boy do today?|Play football|Drink water|Stay at school
+@perfect|Have you ever …?|Travel
+P|yl-flyers-7-11|21.0|Priya: Ben, have you ever been on a roller coaster? Ben: Yes, I have. Lots of times! I love them. Priya: Have you ever been horse riding? Ben: Yes — last summer in my grandpa’s village. But I’ve never been surfing. Priya: Me neither. But I’ve been diving in Turkey. I saw a turtle!
+flyers-l-0013|2|What has the boy never done?|Been surfing|Been horse riding|Been on a roller coaster
+flyers-l-0014|2|Where did the girl see a turtle?|In Turkey|In Spain|In a zoo
+@made|Made of …|Family & friends
+P|yl-flyers-8-11|21.7|Ben: This is my great-grandpa’s cup. It’s made of metal and it’s very old. Priya: And I’ve got a wooden box from my grandma. Inside there’s a small gold ring. Ben: Wow! What’s this, Priya? Priya: It’s a toy horse. It’s made of wool. My grandma made it. Ben: It’s beautiful!
+flyers-l-0015|2|What is the old cup made of?|Metal|Glass|Wood
+flyers-l-0016|2|Who made the toy horse?|Priya’s grandma|Priya’s mum|Ben’s great-grandpa
+@animals|Animals|Nature & environment
+P|yl-flyers-9-11|26.0|Presenter: Did you know? The blue whale is the biggest animal that has ever lived — bigger than any dinosaur! Priya: Wow! Is it the heaviest too? Presenter: Yes. And the oldest animals in the world are tortoises. Some live for more than 150 years. Ben: What’s the strongest animal? Presenter: For its size, the ant! It can carry fifty times its own weight.
+flyers-l-0017|2|Which animals can live for more than 150 years?|Tortoises|Whales|Ants
+flyers-l-0018|2|Which animal is the strongest for its size?|The ant|The whale|The dinosaur
+@green|Green rules|Nature & environment
+P|yl-flyers-10-11|24.2|Priya: OK, green team. Rule one: we must recycle all paper and plastic bottles. Ben: Rule two: we mustn’t leave the lights on in empty classrooms. Priya: Good. And rule three: everyone should bring a metal water bottle. Ben: Can we plant some trees next to the school too? Priya: Great idea! Let’s ask the director.
+flyers-l-0019|2|What should everyone bring to school?|A metal bottle|A small tree|A plastic bag
+flyers-l-0020|2|What mustn’t they do?|Leave the lights on|Plant trees|Recycle paper
+@band|The band|Films, music & art
+P|yl-flyers-11-11|21.4|Ben: Let’s start a band for the school concert! Priya: Good idea. I can play the piano. I’ve played it for four years. Ben: I’m learning the guitar. And my friend Kenji is great at the drums. Priya: Who’s going to sing? Ben: Not me! I’m terrible at singing. Let’s ask Lina — she loves singing.
+flyers-l-0021|2|How long has the girl played the piano?|For four years|For two years|For ten years
+flyers-l-0022|2|Who are they going to ask to sing?|Lina|Kenji|Ben
+@party|The party|Holidays & celebrations
+P|yl-flyers-12-11|21.3|Priya: The end-of-year party is on the twenty-fifth of May. Shall we have a costume party? Ben: Yes! I’m going to be an astronaut. Priya: I’m going to make the invitations. Can you buy the decorations? Ben: OK. And what about food? Priya: Everyone is going to bring something. But not too many sweets!
+flyers-l-0023|2|When is the party?|On 25th May|On 20th May|On 5th March
+flyers-l-0024|2|What’s the girl going to make?|The invitations|The decorations|A costume

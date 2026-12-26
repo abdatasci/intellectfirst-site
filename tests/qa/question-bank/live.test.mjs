@@ -1,6 +1,6 @@
 /* IF Live with the question bank: a class of three made-up students plays game after game. Closed copy of the site, no live data.
      node scripts/build.mjs && PLAYWRIGHT=… CHROME=… node --import ./tests/qa/staff-dashboards/register.mjs tests/qa/question-bank/live.test.mjs <part> [folder for pictures]
-   part = classic, timed or other: they do not depend on each other and can run at the same time. */
+   part = classic, timed, listen or other: they do not depend on each other and can run at the same time. */
 import { serve, browser } from '../games/server.mjs';
 const S = await serve(), B = await browser(), PART = process.argv[2] || 'classic', PICS = process.argv[3]; let bad = 0;
 const ok = (c, m, x) => { console.log((c ? '  ok   ' : '  FAIL ') + m + (c || x === undefined ? '' : ': ' + JSON.stringify(x))); if (!c) bad++; };
@@ -67,6 +67,33 @@ await P[0].reload(); await P[0].waitForSelector('.opt, #nm'); if (await P[0].loc
 await P[1].evaluate(() => { Object.keys(localStorage).filter(k => k.startsWith('live.r.')).forEach(k => localStorage.removeItem(k)); }); await P[1].reload(); await P[1].waitForSelector('.opt, #nm'); if (await P[1].locator('#nm').count()) { await P[1].fill('#nm', 'Leo'); await P[1].locator('#nm').press('Enter'); } await P[1].waitForSelector('.opt'); await sleep(600); await step(1, 6); ok(!twice(got[1]) && got[1].length === 18, 'a phone that lost its own copy: still no question twice', got[1]);
 await sleep(700); await h.evaluate(() => window.__later(3600e3)); await until(async () => (await game(h)).phase === 'end'); const now = await seen(h); ok(s.qs.slice(0, 18).every(q => now.includes(q.id)) && now.length <= 1 + 24, `history: only the questions that were reached (${now.length - 1}), not the whole list of ${s.qs.length}`); await shut(P);
 
+}
+if (PART === 'listen') {
+console.log('Listening questions in a classic game');
+await h.context().addInitScript(() => { const A = window.Audio; window.__a = []; window.Audio = function (u) { const a = new A(u); if (/listen/.test(u)) window.__a.push(a); return a; }; });
+await setup(h, { level: 'C1', topic: '', focus: 'mix', count: '10' }); ok(await h.locator('#lsn button').count() === 0, 'a level without a recording that can be played offers no listening');
+await setup(h, { level: 'Movers', topic: '', focus: 'mix', mode: 'race' }); ok(await h.locator('#lsn button').count() === 0, 'a timed mode offers no listening'); ok(!(await open(h)).qs.some(q => q.s === 'l'), 'and has no listening question');
+await setup(h, { level: 'Movers', topic: '', focus: 'mix', count: '30' }); await h.click('#lsn [data-v="0"]'); ok(!(await open(h)).qs.some(q => q.s === 'l'), 'the teacher can leave listening out');
+await setup(h, { level: 'Movers', topic: '', focus: 'mix', count: '30' }); await h.click('#lsn [data-v="1"]'); await shot(h, 'listen-setup'); const g = await open(h), k = g.qs.findIndex(q => q.s === 'l');
+ok(k >= 0 && g.qs.filter(q => q.s === 'l').every(q => q.r && q.r.f && q.p.startsWith('🎧 ')), `${g.qs.filter(q => q.s === 'l').length} of 30 are listening, each with a recording`);
+const P = await join(h); for (const p of P) await p.evaluate(() => { const A = window.Audio; window.__a = 0; window.Audio = function (u) { if (/listen/.test(u)) window.__a++; return new A(u); }; }); await h.click('#begin');
+const pick = (p, right) => p.evaluate(r => [...document.querySelectorAll('.opt')].find(b => (b.lastChild.textContent === r[0]) === r[1]).click(), [g.qs[k].o[g.qs[k].a], right]);
+for (let i = 0; i < k; i++) { await until(async () => { const s = await game(h); return s.phase === 'q' && s.i === i; }); await h.click('#skip'); await h.click('#toboard'); await h.click('#nextq'); }
+await until(async () => { const s = await game(h); return s.phase === 'q' && s.i === k; }); const q = g.qs[k], sound = () => h.evaluate(() => { const a = window.__a[window.__a.length - 1]; return a ? { src: a.src, t: a.currentTime, d: a.duration, paused: a.paused, err: a.error && a.error.code } : null; });
+ok(/Read the question/.test(await h.innerText('#hear')) && (await sound()).t === 0, 'first a few seconds to read the question'); await shot(h, 'listen-read');
+await until(async () => (await sound()).t > .3); let a = await sound(); ok(a.src.endsWith(`/listen/audio/${q.r.f}.mp3`) && a.t > 0 && !a.paused && Math.abs(a.d - q.r.n) < .4, 'then the right recording plays on the teacher’s screen', a); await shot(h, 'listen-play');
+for (const p of P) await p.waitForSelector('.opt'); await shot(P[0], 'listen-phone'); ok((await P[0].innerText('.prompt')).includes(q.p.slice(3)), 'the phones show the question');
+await pick(P[0], true); await until(async () => Object.keys((await game(h)).ans).length === 1);
+await P[1].reload(); await P[1].waitForSelector('.opt, #nm'); if (await P[1].locator('#nm').count()) { await P[1].fill('#nm', 'Leo'); await P[1].locator('#nm').press('Enter'); } await P[1].waitForSelector('.opt'); ok((await P[1].innerText('.prompt')).includes(q.p.slice(3)) && (await game(h)).order.length === 3, 'a phone that comes back during the recording gets the same question and is not a new player');
+await h.reload(); await h.waitForSelector('#hear, #resume'); if (await h.locator('#resume').count()) await h.click('#resume'); await h.waitForSelector('#hear'); let s = await game(h); ok(s.i === k && s.phase === 'q' && Object.keys(s.ans).length === 1, 'the teacher’s screen loaded again: same question, the answer is still there');
+await until(async () => { if (/▶/.test(await h.innerText('#hear'))) await h.click('#hear'); const x = await sound(); return x && x.t > .3; }); ok((await sound()).t > .3, 'and the recording starts again');
+await until(async () => /Play again/.test(await h.innerText('#hear')), 40000); s = await game(h); const past = await h.evaluate(t => Date.now() - t, s.qStart); ok(s.phase === 'q' && past >= q.r.n * 1000 + 3500 && past < q.r.n * 1000 + 7000, 'the question is still open when the recording ends', past);
+await sleep(1500); await pick(P[1], true); await until(async () => Object.keys((await game(h)).ans).length === 2); await h.evaluate(() => window.__later(1e3 * (JSON.parse(localStorage.getItem('live.host')).time - 4))); await h.click('#hear'); await until(async () => (await sound()).t > .3); await sleep(2500);
+s = await game(h); ok(s.phase === 'q' && s.more > 0, 'Play again near the end gives more time instead of cutting the recording off', s.more); await pick(P[2], false); await until(async () => (await game(h)).phase === 'reveal'); s = await game(h);
+const by = n => Object.values(s.players).find(p => p.name === n), [m, l, f] = NAMES.map(by); ok(m.gain === 1000 && l.gain > 900 && l.gain < 1000 && f.ok === 0 && f.score === 0, 'points: the time of the recording is not counted against anybody', [m.gain, l.gain, f.score]); ok((await sound()).paused, 'the recording stops when the answer is shown'); await shot(h, 'listen-answer');
+const score = x => Object.values(x.players).map(p => [p.name, p.score, p.answered, p.correct]).sort(), was = score(s); await h.reload(); await h.waitForSelector('#toboard, #resume'); if (await h.locator('#resume').count()) await h.click('#resume'); await h.waitForSelector('#toboard'); await P[0].reload(); await P[0].waitForSelector('#nm, .opt, .fb, body'); if (await P[0].locator('#nm').count()) { await P[0].fill('#nm', 'Maya'); await P[0].locator('#nm').press('Enter'); } await sleep(1200); ok(same(score(await game(h)), was), 'scores are the same after the screen and a phone load again', [was, score(await game(h))]);
+ok((await Promise.all(P.slice(1).map(p => p.evaluate(() => window.__a || 0)))).every(n => n === 0), 'the phones never play the recording');
+await h.route('**/listen/audio/**', r => r.abort()); await h.click('#toboard'); let again = false; for (let i = k + 1; i < 30 && !again; i++) { await h.click('#nextq'); await until(async () => (await game(h)).i === i); if (g.qs[i].s === 'l') { await until(async () => /did not load/.test(await h.innerText('#hear'))); again = (await h.locator('#hear').innerText()); await h.evaluate(() => window.__later(120e3)); await sleep(700); ok((await game(h)).phase === 'q', 'a recording that does not load: the clock waits and the teacher can try again or go on'); } await h.click('#skip'); await h.click('#toboard'); }
 }
 if (PART === 'other') {
 console.log('Other levels, modes and sources');

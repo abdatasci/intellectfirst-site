@@ -22,7 +22,10 @@
   Q.mark = function (who, qs, at) { var ids = qs.map(function (q) { return q.id; }).filter(Boolean); if (ids.length) L.ls.set(key(who), B.trim(B.mark(Q.seen(who), ids, at), 3000)); };
 
   function skills(c) { return FOCUS[c.focus] || B.MIX; }
-  function pool(c) { return B.filter(FILE[c.level] || [], { skills: Object.keys(skills(c)) }); }
+  /** Listening questions need one recording for everybody at the same time, so only a Classic game on the teacher's screen has them. */
+  Q.hears = function (c) { return c.mode === 'classic' && !!skills(c).l && c.listen !== false && c.cls !== 'arena'; };
+  Q.recordings = function (c) { return (FILE[c.level] || []).filter(B.plays).length; };
+  function pool(c) { return B.filter(FILE[c.level] || [], { skills: Object.keys(skills(c)), audio: Q.hears(c) }); }
   /** How many different questions this choice has. */
   Q.count = function (c) { var p = pool(c), t = c.topic ? p.filter(function (q) { return q.t === c.topic; }).length : p.length; return { all: p.length, topic: t }; };
   /** n shared questions for one game: unseen by this class first; a chosen topic first, then the rest of the level if the topic is short. */

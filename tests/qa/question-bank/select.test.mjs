@@ -1,5 +1,6 @@
 /* Question bank: choosing questions for consecutive matches. Made-up players, no network. node tests/qa/question-bank/select.test.mjs */
 import fs from 'node:fs';
+import { createHash } from 'node:crypto';
 import '../../../live/bank/select.js';
 const B = globalThis.IFBank, DAY = 864e5, T0 = Date.UTC(2027, 0, 4, 9); let bad = 0;
 const ok = (c, m, x) => { console.log((c ? '  ok   ' : '  FAIL ') + m + (c || x === undefined ? '' : ': ' + JSON.stringify(x))); if (!c) bad++; };
@@ -12,8 +13,14 @@ console.log('The files');
 const every = LEVELS.flatMap(l => ALL[l]); ok(!twice(every.map(q => q.id)), `${every.length} questions, every id is used once`);
 ok(!twice(every.map(q => [q.txt || (q.r && q.r.say) || '', q.p, q.o[0]].join('|').toLowerCase())), 'no question is there twice');
 ok(every.every(q => q.id && q.l && q.s && q.u && q.t && [1, 2, 3].includes(q.d) && q.o.length >= 3 && !twice(q.o)), 'every question has its level, unit, topic, skill, difficulty and 3 or 4 different answers');
-for (const l of B.LEVELS) ok(play(l).length >= 500, `${l}: ${play(l).length} can be played without a recording`);
-ok(LEVELS.every(l => play(l).every(q => q.s !== 'l')), 'listening is left out unless a recording can be played');
+for (const l of LEVELS) ok(play(l).length >= 500, `${l}: ${play(l).length} can be played without a recording`);
+ok(LEVELS.every(l => play(l).every(q => q.s !== 'l')), 'listening is left out unless a game asks for it');
+{ const L = LEVELS.flatMap(l => B.filter(ALL[l], { audio: true, skills: ['l'] })), no = every.filter(q => q.s === 'l' && !B.plays(q)), file = q => new URL(`../../../listen/audio/${q.r.f}.mp3`, import.meta.url);
+  ok(L.length > 0 && L.every(q => fs.existsSync(file(q)) && q.r.n > 0 && q.r.n <= 30), `a game that asks for listening gets ${L.length} questions, each with a recording that is on the site`);
+  ok(no.length > 0 && !no.some(q => L.includes(q)) && no.every(q => !q.r.f), `${no.length} listening questions without a published recording are never chosen`); }
+{ const like = JSON.parse(fs.readFileSync(new URL('../../../tools/question-bank/src/likeness.json', import.meta.url))), by = Object.fromEntries(every.map(q => [q.id, q])), full = q => /___/.test(q.p) ? q.p.replace('___', q.o[0]) : q.p + ' ' + q.o[0];
+  ok(createHash('sha256').update(every.map(q => q.id + full(q)).sort((a, b) => a < b ? -1 : 1).join('\n')).digest('hex').slice(0, 16) === like.checked, 'the check by meaning has seen every question as it is now');
+  ok(like.pairs.every(([a, b, s]) => by[a].l !== by[b].l ? s < like.across : s < like.same && by[a].c && by[a].c === by[b].c), `${like.pairs.length} pairs with a close meaning: none nearly the same, and never two in one match`); }
 const heist = LEVELS.flatMap(l => B.filter(ALL[l], { mission: 'heist' })); ok(heist.filter(q => q.w).every(q => { const v = B.toLive(q, 's'); return v.w.every((r, i) => (i === v.a) === !r); }), 'mission clues: every wrong answer has its reason, the right one has none');
 
 console.log('Two competitors');
@@ -34,7 +41,7 @@ for (const l of LEVELS) {
     H = H.map(h => B.mark(h, r.ids, now)); if (new Set(Q.map(q => q.s)).size >= 3) bal++;
   }
   ok(!inMatch && !close, `${l}: ${games} matches, no repeat inside a match; first question seen before in match ${first || '—'}; ${seen.size} of ${p.length} used`);
-  if (B.LEVELS.includes(l)) ok(first === 0 || first > 40, `${l}: more than 40 matches without a repeat`, first);
+  ok(first === 0 || first > 40, `${l}: more than 40 matches without a repeat`, first);
 }
 { const p = play('B1'); let H = [{}], last = {}, min = Infinity;
   for (let m = 0; m < 120; m++) { const r = B.pick({ pool: p, n: 10, seed: 'z' + m, now: T0 + m * DAY, history: H }); r.ids.forEach(i => { if (last[i] !== undefined) min = Math.min(min, m - last[i]); last[i] = m; }); H = [B.mark(H[0], r.ids, T0 + m * DAY)]; }

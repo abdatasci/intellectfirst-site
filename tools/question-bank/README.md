@@ -9,11 +9,17 @@ Original questions for the games, made for this site. `src/*.txt` is the source,
 An id such as `b1-g-0157` is given once and never changed or used again: the history on the phones depends on it. The source format is at the top of `build.mjs`.
 Every item has a level, skill (g grammar, v vocabulary, c everyday English and mission clues, r reading, l listening), syllabus point (`u`), topic (`t`) and
 difficulty (`d` 1-3, an estimate by the writer, not measured with students). The build stops on: a repeated question, a repeated or empty answer, a missing id or tag.
-Items that are too alike get the same likeness group (`c`) and never meet in one match. Likeness is measured by shared words, not by meaning.
+Items that are too alike get the same likeness group (`c`) and never meet in one match. `build.mjs` compares words;
+`meaning.py` compares meaning (all-MiniLM-L6-v2, on your own computer) and saves the close pairs in `src/likeness.json`. The build refuses two questions that say nearly the same
+thing, and says so when questions changed after the last check by meaning:
+
+    node tools/question-bank/build.mjs; python3 tools/question-bank/meaning.py <folder>; node tools/question-bank/build.mjs
+
+`<folder>` holds `model.onnx` and `tokenizer.json`, from https://chroma-onnx-models.s3.amazonaws.com/all-MiniLM-L6-v2/onnx.tar.gz (`pip install onnxruntime tokenizers numpy`).
 
 ## Using it in a game
 
-    <script src="/live/bank/select.js?v=1"></script>
+    <script src="/live/bank/select.js?v=2"></script>
     const pool = IFBank.filter(await IFBank.load(['B1']), { skills: ['g', 'v', 'c'] });          // Heist clues: items with m === 'heist'
     const m = IFBank.pick({ pool, n: 10, seed: matchId, now: startedAt, history: [historyA, historyB] });
     m.qs   // [{ id, p, o, a, x, k, … }]  p question, o answers, a index of the right one, x explanation
@@ -30,6 +36,12 @@ Items that are too alike get the same likeness group (`c`) and never meet in one
 
 IF Live with "General English" (`live/bank/bridge.js`), IF Arena (Word Duel, Quiz Chess, party games) and IF Kart, where it is mixed with the picture questions.
 Not changed: book vocabulary, grammar sets, Young Learners books, PET, teachers' own questions, the Test Centre, Block Quest and games with their own story content.
-Listening items are not played in any game yet; the ones marked `S|` still need a recording.
 
-Browser tests, after `node scripts/build.mjs`: `tests/qa/question-bank/live.test.mjs <classic|timed|other>` and `arena.test.mjs <duel|chess|kart>`.
+## Listening
+
+- `P|` lines use a recording that is already published on the site (`listen/audio/`, 30 seconds at most). Only these can be played: `IFBank.plays(q)`, file `q.r.f`, seconds `q.r.n`.
+- `IFBank.filter` leaves every listening question out unless the game passes `audio: true`. Do that only if everybody hears the recording at the same time or has their own player.
+- IF Live plays them in Classic mode, on the teacher's screen: 4 seconds to read, the recording, then the whole time to answer. The recording does not count in the points.
+- `S|` lines still need a recording, `A|` lines have one in the private library. Both stay out of every game.
+
+Browser tests, after `node scripts/build.mjs`: `tests/qa/question-bank/live.test.mjs <classic|timed|listen|other>` and `arena.test.mjs <duel|chess|kart>`.

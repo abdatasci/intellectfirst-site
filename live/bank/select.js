@@ -3,7 +3,7 @@
 
    Stored item  {id, l, s, u, t, d, p, o:[right, wrong…], x, c, g?, m?, r?}
      l level · s skill (g grammar, v vocabulary, r reading, l listening, c everyday English / mission clue) · u syllabus point · t topic
-     d difficulty 1-3 · c likeness group (items that are too alike share it) · g shared text · m mission tag · r recording needed or used
+     d difficulty 1-3 · c likeness group (items that are too alike share it) · g shared text · m mission tag · r recording: {f, n} = published file /listen/audio/<f>.mp3 of n seconds; {id} = private library; {who, say} = still to record
      w {wrong answer: why it is wrong} (mission clues)
    Question for a match = the shape IF Live already uses, {p, o, a, x, k}, with the tags above kept beside it. */
 (function (make) { var B = make(); globalThis.IFBank = B; if (typeof module === 'object' && module.exports) module.exports = B; })(function () {
@@ -28,19 +28,22 @@
   /** Stored item → question for a match. The option order depends only on the seed and the id. */
   B.toLive = function (it, seed) {
     var right = it.o[0], o = byHash(it.o, seed + '|' + it.id, String);
-    var q = { id: it.id, p: it.txt ? it.txt + '\n' + it.p : it.p, o: o, a: o.indexOf(right), x: it.x || '', k: it.s === 'g' ? 'g' : 'v', l: it.l, s: it.s, u: it.u, t: it.t, d: it.d };
+    var q = { id: it.id, p: it.txt ? it.txt + '\n' + it.p : B.plays(it) ? '🎧 ' + it.p : it.p, o: o, a: o.indexOf(right), x: it.x || '', k: it.s === 'g' ? 'g' : 'v', l: it.l, s: it.s, u: it.u, t: it.t, d: it.d };
     if (it.g) q.g = it.g; if (it.m) q.m = it.m; if (it.r) q.r = it.r;
     if (it.w) q.w = o.map(function (z) { return it.w[z] || ''; });   // a reason for each wrong answer, in the same order as o
     return q;
   };
 
-  /** Items a game may use. f: {levels, skills, topics, units, mission, audio}. Listening items are left out unless audio is true,
-      or a function that says whether a recording can be played (no recording, no question; never a computer voice). */
+  /** Can a page play this one? Only recordings that are already published on the site. */
+  B.plays = function (q) { return !!(q.r && q.r.f); };
+
+  /** Items a game may use. f: {levels, skills, topics, units, mission, audio}. Listening items are left out unless audio is true
+      (then only those with a published recording come in) or a function that chooses them. No recording, no question; never a computer voice. */
   B.filter = function (items, f) {
     f = f || {}; var has = function (list, v) { return !list || !list.length || list.indexOf(v) >= 0; };
     return items.filter(function (q) {
       return has(f.levels, q.l) && has(f.skills, q.s) && has(f.topics, q.t) && has(f.units, q.u) && (!f.mission || q.m === f.mission) &&
-        (q.s !== 'l' || (typeof f.audio === 'function' ? !!f.audio(q) : !!f.audio && !!(q.r && q.r.id)));
+        (q.s !== 'l' || (typeof f.audio === 'function' ? !!f.audio(q) : !!f.audio && B.plays(q)));
     });
   };
 
@@ -97,7 +100,7 @@
 
   /** Browser only: loads the levels asked for, once. */
   var got = {};
-  B.VERSION = 1;
+  B.VERSION = 2;
   B.load = function (levels) {
     return Promise.all(levels.map(function (l) { return got[l] || (got[l] = fetch('/live/bank/' + l.toLowerCase() + '.json?v=' + B.VERSION).then(function (r) { if (!r.ok) throw new Error('bank ' + l); return r.json(); }).then(B.unpack).catch(function (e) { delete got[l]; throw e; })); })).then(function (a) { return [].concat.apply([], a); });
   };
