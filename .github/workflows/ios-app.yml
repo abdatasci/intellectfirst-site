@@ -10,7 +10,7 @@ permissions:
 concurrency: { group: ios-app-b, cancel-in-progress: true }
 jobs:
   build:
-    runs-on: macos-26   # the xcode-27 machines were too few and slow; both compile the app (Apple asks for the iOS 26 SDK or later)
+    runs-on: macos-26-intel   # more memory and usually free; the arm64 macos-26 machines had long queues
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
@@ -47,7 +47,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: { name: built, path: /tmp/out.tgz, retention-days: 7, compression-level: 0 }
   release:
-    runs-on: macos-26   # the xcode-27 machines were too few and slow; both compile the app (Apple asks for the iOS 26 SDK or later)
+    runs-on: xcode-27
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
@@ -89,7 +89,7 @@ jobs:
           - { name: access, test: testReleaseAccess, again: 2 }
           - { name: pictures }
     name: ${{ matrix.device }} ${{ matrix.part.name }}
-    runs-on: macos-26   # the xcode-27 machines were too few and slow; both compile the app (Apple asks for the iOS 26 SDK or later)
+    runs-on: macos-26-intel
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
