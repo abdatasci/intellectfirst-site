@@ -44,6 +44,9 @@ jobs:
       - name: Run on iPhone and iPad simulators
         timeout-minutes: 20
         run: bash tools/ios-app/test/simulator.sh /tmp/dd/Build/Products/Debug-iphonesimulator/App.app /tmp/pictures ${{ matrix.device }}
+      - name: Small copies in the log, for a reader who can't open the artifact
+        if: always()
+        run: for f in /tmp/pictures/*.png; do sips -s format jpeg -s formatOptions 60 -Z 760 "$f" --out /tmp/small.jpg >/dev/null && echo "PIC $(basename "$f" .png) $(base64 -i /tmp/small.jpg | tr -d '\n')"; done
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: 'simulator-pictures-${{ matrix.device }}', path: /tmp/pictures, if-no-files-found: ignore, retention-days: 30 }
