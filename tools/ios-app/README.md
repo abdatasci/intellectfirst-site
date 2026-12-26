@@ -26,7 +26,15 @@ Needs Node 24. For the last step, a Mac with Xcode 27.
     npm run test:browser     # iPhone and iPad sizes, internet cut off (needs PLAYWRIGHT and CHROME); EDITION=demo for the demo
     open ios/App/App.xcodeproj
 
-A push to `feature/ios-app` also builds it on a cloud Mac and takes simulator pictures (`.github/workflows/ios-app.yml`).
+## Touch tests on the simulators
+A push to `feature/ios-app` builds the app on a cloud Mac and tests it on an iPhone and an iPad simulator (`.github/workflows/ios-app.yml`):
+
+- `test/ios/PlayTests.swift` real touches by Apple's XCUITest. `testFinish` plays whole games, `testRelease…` checks touch, saved progress, rotation and accessibility on the app exactly as built
+- `test/qa/brain.js` says where the next sensible touch is; it never presses anything itself. `test/qa/copy.mjs` adds it to a copy of the built app, never to the app. `node test/qa/play.mjs <copy> <games> phone|ipad` does the same in a browser (`FAST=1` for a quick check of the logic)
+- `test/ios/run.sh … offline` cuts the Mac's network during the test, because a simulator has no airplane switch
+- `test/ios/audit.sh` looks inside the unsigned Release build for adverts, purchases, tracking, sign-in, permissions and demo words
+- `./archive.sh <folder>` packs the source with everything needed to build it offline, and writes its SHA-256
+
 Before merging to main, leave the workflow out or add `.github` to SKIP in `scripts/build.mjs`, or it is copied to the website.
 
 ## Before a store build

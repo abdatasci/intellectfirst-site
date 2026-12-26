@@ -20,6 +20,6 @@ Read tools/ios-app/README.md next. Not signed, not submitted, not published.
 The finished games are in a/..., their own source is in tools/if-... .
 TXT
 (cd "$T" && zip -qrX "$OUT/$N.zip.new" "$N"); mv "$OUT/$N.zip.new" "$OUT/$N.zip"
-mkdir "$T/try"; (cd "$T/try" && unzip -q "$OUT/$N.zip" && cd "$N/tools/ios-app" && ${NONET:-} bash -c 'npm ci --offline --no-audit --no-fund --cache ../../npm-packages >/dev/null && npm test 2>&1 | grep -E "^# (pass|fail)" && node build.mjs' && (cd www && find . -type f | sort | xargs sha256sum | sha256sum) | sed 's/^/pages built from the zip: /')
+mkdir "$T/try"; (cd "$T/try" && unzip -q "$OUT/$N.zip" && cd "$N/tools/ios-app" && ${NONET:-} bash -c 'npm ci --offline --no-audit --no-fund --cache ../../npm-packages >/dev/null && npm test 2>&1 | grep -E "^. (pass|fail) " && node build.mjs' && (cd www && find . -type f | sort | xargs sha256sum | sha256sum) | sed 's/^/pages built from the zip: /')
 node tools/ios-app/build.mjs >/dev/null; (cd tools/ios-app/www && find . -type f | sort | xargs sha256sum | sha256sum) | sed 's/^/pages built from the repository: /'
 (cd "$OUT" && sha256sum "$N.zip" | tee "$N.zip.sha256"; du -h "$N.zip")
