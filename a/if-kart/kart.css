@@ -69,3 +69,4 @@ body.racing[data-touch="1"] #ctlA,body.racing[data-touch="1"][data-steer=buttons
 }
 @media(prefers-reduced-motion:reduce){#big{transition:none}}
 [data-ifg-motion=less] #big,[data-ifg-motion=less] #speed{transition:none}
+.narr{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;font-weight:620}.narr i{width:50px;height:30px;flex:none;border-radius:15px;background:var(--ifg-line);position:relative;transition:background .15s}.narr i:after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:var(--ifg-ivory);transition:transform .15s}.narr[aria-checked=true] i{background:var(--w-key)}.narr[aria-checked=true] i:after{transform:translateX(20px);background:var(--w-ink)}

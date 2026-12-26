@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#141433">
 <link rel="stylesheet" href="/a/_shared/ifg/tokens.css">
 <link rel="stylesheet" href="/a/_shared/ifg/kit.css">
-<link rel="stylesheet" href="kart.css?v=1">
+<link rel="stylesheet" href="kart.css?v=2">
 </head>
 <body class="ifg garage" data-no-nav>
 <canvas id="c" role="img" aria-label="IF Kart race"></canvas>
@@ -35,7 +35,7 @@
       <h2 class="ifg-h2">Driver</h2><div class="chars" id="chars"></div>
       <h2 class="ifg-h2">Place</h2><div class="worlds" id="worlds"></div>
       <h2 class="ifg-h2">English level</h2><div class="lvls" id="lvls"></div>
-      <h2 class="ifg-h2">How to play</h2><div class="modes" id="modes"></div><p class="how" id="how"></p>
+      <h2 class="ifg-h2">How to play</h2><div class="modes" id="modes"></div><p class="how" id="how"></p><button class="ifg-pick narr" id="narr" type="button" role="switch" aria-checked="true"><span>A voice talks about your race</span><i aria-hidden="true"></i></button>
       <div id="livebox" style="display:none"></div>
       <h2 class="ifg-h2">Your kart</h2><p class="how">These change how your kart looks, never how fast it is. Stars from races open more.</p><p class="msg" id="lkmsg" role="status"></p><div id="looks"></div>
     </div>
@@ -64,7 +64,7 @@ window.addEventListener('error', function (e) { if (!window.IFKART && !window.KA
 <script src="/a/_shared/speech.js?v=2"></script>
 <script src="worlds.js?v=1"></script>
 <script>KARTLOAD.to(.8)</script>
-<script src="game.js?v=8"></script>
+<script src="game.js?v=9"></script>
 <script src="live.js?v=2"></script>
 </body>
 </html>
