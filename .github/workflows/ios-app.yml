@@ -10,7 +10,8 @@ permissions:
 concurrency: { group: ios-app, cancel-in-progress: true }
 jobs:
   simulator:
-    runs-on: xcode-27
+    strategy: { fail-fast: false, matrix: { mac: [xcode-27, macos-26] } }   # xcode-27 is what the App Store build needs; macos-26 is a second opinion when the queue is long
+    runs-on: ${{ matrix.mac }}
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
@@ -44,4 +45,4 @@ jobs:
         run: bash tools/ios-app/test/simulator.sh /tmp/dd/Build/Products/Debug-iphonesimulator/App.app /tmp/pictures
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: simulator-pictures, path: /tmp/pictures, if-no-files-found: ignore, retention-days: 30 }
+        with: { name: 'simulator-pictures-${{ matrix.mac }}', path: /tmp/pictures, if-no-files-found: ignore, retention-days: 30 }
