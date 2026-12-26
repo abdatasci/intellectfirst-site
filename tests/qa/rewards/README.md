@@ -3,18 +3,22 @@
 Runs only on test versions, with made-up people and a store that belongs to that one deploy. On the live site `/api/rewards/*` answers 404 "off".
 The money settings are off by default. No real discount, payment, receipt or message can be reached from this code.
 
-Try it: `/app/rewards/test/` on a test version. `?w=<6–12 letters or digits>` keeps one set of made-up people.
+Contract for the apps, states and open points: `netlify/lib/rewards/CONTRACT.md`.
+
+Try it: `/app/rewards/test/` on a test version. The made-up person is kept in the browser tab, never in the address. To try a discount: Teacher → add two
+months of made-up lessons; Director → type invented money settings (kept in that one test); Student → ask; Manager → check; Director → approve; Student → use.
 
     npm install
-    node --import ./tests/qa/rewards/register.mjs tests/qa/rewards/server.test.mjs    # abuse, several devices, duplicates, crashes, reconciliation
+    node --import ./tests/qa/rewards/register.mjs tests/qa/rewards/server.test.mjs    # about 30 seconds; REWARDS_TRY_TERMS='{…}' for other settings
     node scripts/build.mjs                                                            # do not commit netlify/lib/public-kb.json
     PLAYWRIGHT=… CHROME=… OUT=/tmp/shots node --import ./tests/qa/rewards/register.mjs tests/qa/rewards/pages.test.mjs
 
-- `netlify/lib/rewards/rules.mjs`: what earns points, limits, money settings (`REWARDS_TEST_TERMS`, off unless complete; the numbers in the tests are invented).
-- `ledger.mjs`: one numbered, signed list of entries per student; entries are only added. `redeem.mjs`: ask → manager checks → director decides.
-- `practice.mjs`: single-use tickets marked by the server. `demo.mjs`: made-up people and records. `store.mjs`: test storage only.
-- `practicePanel()` in `app/ifx.js`: practice points and streak in My progress. It reads the old scores and never changes them.
+In `netlify/lib/rewards/`: `rules.mjs` points, limits, money settings (off unless complete; numbers in the tests are invented) · `sources.mjs` what may pay, and why
+the rest may not · `ledger.mjs` one numbered, signed list of entries per student, and the streak · `redeem.mjs` request, coupon, repair, reconciliation ·
+`invoices.mjs` made-up invoices in a second test store · `identity.mjs` the rule for real accounts (not connected) · `practice.mjs` single-use tickets ·
+`demo.mjs` made-up people · `store.mjs` test storage only.
 
-Before any launch, each needing the director's approval: real terms, a live store, sign-in with school accounts, reading the real register and
-homework, a signing key kept outside the store, a separate field for this credit in payments (the monthly job copies a whole discount forward
-when its note says "permanent" or "loyalty"), and a security review.
+`practicePanel()` in `app/ifx.js` shows practice points and streak of this device in My progress. It reads the old scores and never changes them.
+
+Before any launch, each needing the director's approval: agreed terms, billing as described in the contract, a live store, sign-in with school accounts, reading
+the real register, homework and tests, a signing key kept outside the store, and a security review.

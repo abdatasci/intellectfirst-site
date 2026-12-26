@@ -1,0 +1,30 @@
+// Which activities may earn points. The rule: the server itself must know that the work was done and by whom.
+// 'ready'    works in the test version, on made-up records of the same shape as the real ones
+// 'blocked'  pays nothing. Today the browser reports the result, so anyone could send a better one
+// A source that is not in this list does not exist for the wallet. There is no route that takes an event, a score or an amount from a page.
+export const SOURCES = {
+  lesson:             { app: 'school', state: 'ready', event: 'lesson:<group>:<day>', proof: 'the teacher marks the register' },
+  homework:           { app: 'school', state: 'ready', event: 'homework:<id>', proof: 'the teacher checks it; an automatic "done" after an upload waits' },
+  test:               { app: 'tests', state: 'ready', event: 'test:<code>', proof: 'answers are marked on the server; only tests made by staff, signed-in students, first attempt' },
+  'ielts-writing':    { app: 'ielts', state: 'ready', event: 'ielts:writing:<task>', proof: 'marked on the server and confirmed by a teacher', needs: 'a "confirmed by" mark in the IELTS teacher view: a pasted model answer gets a good band too' },
+  practice:           { app: 'any', state: 'ready', event: 'practice:<set>:<day>', proof: 'the server sets the questions, marks them and gives a single-use ticket' },
+
+  'ielts-reading':    { app: 'ielts', state: 'blocked', why: 'the page marks the answers and sends the score', needs: 'marking on the server against a key the page never gets' },
+  'ielts-listening':  { app: 'ielts', state: 'blocked', why: 'the page marks the answers and sends the score', needs: 'marking on the server against a key the page never gets' },
+  'ielts-speaking':   { app: 'ielts', state: 'blocked', why: 'the page sends the text of what was said', needs: 'the recording transcribed on the server, or a teacher\'s confirmation' },
+  'ielts-vocabulary': { app: 'ielts', state: 'blocked', why: 'progress is kept in the browser', needs: 'rounds set and marked by the server' },
+  'app-lesson':       { app: 'english, kids', state: 'blocked', why: 'the page reports finished lessons, XP and streak', needs: 'lesson checks set and marked by the server' },
+  'video-course':     { app: 'courses', state: 'blocked', why: 'the page reports watched videos and quiz scores', needs: 'quizzes marked on the server' },
+  'study-time':       { app: 'any', state: 'blocked', why: 'the page reports its own minutes; an open page is not learning', needs: 'nothing planned: time will not pay' },
+  arcade:             { app: 'games', state: 'blocked', why: 'coins and scores live in one browser and can be typed in', needs: 'rounds set and marked by the server' },
+  'live-class':       { app: 'games', state: 'blocked', why: 'the teacher\'s page works out and sends the final scores', needs: 'answers checked on the server, players tied to accounts' },
+  arena:              { app: 'games', state: 'blocked', why: 'each player reports their own win', needs: 'moves checked on the server' },
+  kart:               { app: 'games', state: 'blocked', why: 'the page sends its own race time', needs: 'questions marked on the server' },
+  challenge:          { app: 'games', state: 'blocked', why: 'a pilot that is not live yet; its server does judge matches', needs: 'the pilot approved, and its finished matches readable by the wallet' },
+  adventures:         { app: 'games', state: 'blocked', why: 'the game runs in the browser and only sends progress', needs: 'questions marked on the server' }
+};
+/** The kind of a wallet entry → the source it belongs to. */
+const OF = { lesson: 'lesson', homework: 'homework', test: 'test', ielts: 'ielts-writing', practice: 'practice' };
+export const mayPay = kind => Object.hasOwn(OF, kind || '') && SOURCES[OF[kind]].state === 'ready';
+/** For the page: what counts and what does not yet. */
+export const publicSources = () => Object.entries(SOURCES).map(([id, s]) => ({ id, app: s.app, counts: s.state === 'ready' }));
