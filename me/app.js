@@ -4050,16 +4050,41 @@
       try { var r = await api('admin/membership', { method: 'PUT', body: { plans: plans, trialDays: +$('#mst').value || 0, offer: $('#mso').value, how: $('#msh').value } }); ME.membership = r.membership; toast('Saved'); } catch (e) { toast('Could not save'); }
     };
   }
+  // Investor accounts (director only; the server checks it): a separate sign-in that opens the read-only summary at /investor/ and nothing else
+  async function investorBlock(shown) {
+    var box = $('#invacc'), d; if (!box) return;
+    try { d = await api('admin/investors'); } catch (e) { box.innerHTML = '<h2>Investor access</h2><p class="small">Could not load investor accounts.</p>'; return; }
+    box.innerHTML = '<h2>Investor access</h2><p class="sub">An investor signs in and sees only the school’s monthly totals and their own agreed share. No students, classes, staff or other pages. Only you can see this box.</p>' +
+      (shown ? '<div class="panel" style="margin:10px 0"><b>' + esc(shown.title) + '</b><p style="font-family:monospace;overflow-wrap:anywhere;user-select:all">' + esc(shown.value) + '</p><p class="small">Copy it now and give it to the investor privately. It is not saved and will not be shown again.</p></div>' : '') +
+      (d.investors.length ? '<div class="tscroll"><table class="t"><thead><tr><th>Name</th><th>Sign-in</th><th>Share line</th><th></th></tr></thead><tbody>' + d.investors.map(function (v) {
+        var btn = function (act, label) { return '<button class="btn ghost sm" type="button" data-inv="' + act + '" data-u="' + esc(v.id) + '">' + label + '</button> '; };
+        return '<tr><td><b>' + esc(v.name) + '</b>' + (v.disabled ? ' <span class="chip2 mute">Switched off</span>' : '') + '</td><td>' + (v.via === 'qr' ? 'QR link only' : esc(v.email)) + '</td><td>' + esc(v.share || '—') + '</td><td>' +
+          (v.disabled ? btn('enable', 'Switch on') : (v.via === 'qr' ? '' : btn('password', 'New password')) + btn('qr', 'New QR link') + btn('disable', 'Switch off')) + '</td></tr>';
+      }).join('') + '</tbody></table></div>' : '<p class="small">No investor accounts yet.</p>') +
+      '<details style="margin-top:12px"><summary><b>Add an investor</b></summary><form id="invf" style="margin-top:10px"><label class="f">Full name</label><input class="inp" id="invn" required maxlength="80" autocomplete="off"><label class="f">Email (not used by another account)</label><input class="inp" id="inve" type="email" required maxlength="160" autocomplete="off">' +
+      '<label class="f">Agreed share to show them</label><select class="inp" id="invs"><option value="">None</option>' + d.shares.map(function (s) { return '<option>' + esc(s) + '</option>'; }).join('') + '</select><button class="btn sm" style="margin-top:10px" type="submit">Create account</button></form></details>';
+    var ERR = { 'email-in-use': 'This email already has an account', email: 'Check the email', name: 'Check the name', disabled: 'This account is switched off' };
+    var send = async function (b, path, body, title) {
+      b.disabled = true;
+      try { var r = await api('admin/investors' + path, { method: 'POST', body: body || {} }); investorBlock(r.password || r.link ? { title: title + ' · ' + r.investor.name, value: r.password || r.link } : null); }
+      catch (e) { b.disabled = false; toast(ERR[e.code] || 'Could not save'); }
+    };
+    box.querySelectorAll('[data-inv]').forEach(function (b) { b.onclick = function () {
+      var act = b.dataset.inv, ask = { password: 'Make a new password? The old one stops working.', qr: 'Make a new QR link? The old link stops working.', disable: 'Switch off this investor’s access?' }[act];
+      if (!ask || confirm(ask)) send(b, '/' + b.dataset.u + '/' + act, null, act === 'qr' ? 'Sign-in link' : 'Password');
+    }; });
+    $('#invf').onsubmit = function (ev) { ev.preventDefault(); send(ev.target.querySelector('button'), '', { name: $('#invn').value, email: $('#inve').value, share: $('#invs').value }, 'Password'); };
+  }
   function aAccounts(head) {
     var A = ADMIN.accounts.slice().sort(function (a, b) { return String(a.name).localeCompare(String(b.name)); });
-    view.innerHTML = head + onlineBlock(A) + '<p class="small" style="margin-bottom:10px">Everyone who has registered. Change a role, or link an account to a student or teacher record by hand when the phone number did not match.</p>' +
+    view.innerHTML = head + onlineBlock(A) + (hqManager() ? '' : '<div class="panel wide" id="invacc" style="margin-bottom:16px"></div>') + '<p class="small" style="margin-bottom:10px">Everyone who has registered. Change a role, or link an account to a student or teacher record by hand when the phone number did not match.</p>' +
       '<div class="tscroll"><table class="t"><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Linked record</th><th></th></tr></thead><tbody>' + A.map(function (a) {
         return '<tr><td><b>' + esc(a.name) + '</b>' + (a.level || a.classChoice ? '<div class="small">' + esc([a.level, a.classChoice].filter(Boolean).join(' · ')) + '</div>' : '') + (a.phone ? '<div class="small">' + esc(a.phone) + '</div>' : '') + (a.track === 'private' ? '<div class="small">Individual student</div>' : '') + (a.role === 'student' ? '<label class="small" style="display:flex;gap:6px;align-items:center;margin-top:4px;cursor:pointer"><input type="checkbox" data-alum="' + a.id + '"' + (a.alumni ? ' checked' : '') + '> 🎓 IF Alumni</label>' : '') + '</td><td>' + esc(/@students\.intellectfirst\.com$/.test(a.email || '') ? 'login ' + a.email.split('@')[0] : a.email) + '</td><td><select class="inp" data-role="' + a.id + '" style="padding:6px 8px">' + [['guest', 'free / online'], ['student', 'student'], ['teacher', 'teacher'], ['admin', 'admin']].map(function (r) { return '<option value="' + r[0] + '"' + (a.role === r[0] ? ' selected' : '') + '>' + r[1] + '</option>'; }).join('') + '</select></td>' +
           '<td>' + ((a.role === 'teacher' || a.role === 'admin') ? '<select class="inp" data-duty="' + a.id + '" style="padding:6px 8px;margin-bottom:6px" title="Duty: gets the day\'s lessons every morning"><option value="">Duty: —</option><option value="manager"' + (a.duty === 'manager' ? ' selected' : '') + '>Manager</option><option value="smm"' + (a.duty === 'smm' ? ' selected' : '') + '>SMM</option></select>' : '') + '<select class="inp" data-link="' + a.id + '" data-kind="' + ((a.role === 'student' || a.role === 'guest') ? 'studentId' : 'teacherId') + '" style="padding:6px 8px">' +
           ((a.role === 'student' || a.role === 'guest') ? opts(ADMIN.students.slice().sort(function (x, y) { return (x.first + x.last).localeCompare(y.first + y.last); }), a.studentId, function (s) { return s.first + ' ' + s.last + (s.phone ? ' · ' + s.phone : ''); }, '— not linked —')
             : opts(ADMIN.teachers, a.teacherId, function (t) { return t.name; }, '— not linked —')) + '</select></td><td></td></tr>';
       }).join('') + '</tbody></table></div>';
-    wireOnline();
+    wireOnline(); if (!hqManager()) investorBlock();
     view.querySelectorAll('[data-alum]').forEach(function (c) { c.onchange = async function () { await api('admin/link', { method: 'POST', body: { uid: c.dataset.alum, alumni: c.checked } }); toast(c.checked ? 'Moved to IF Alumni' : 'Removed from IF Alumni'); }; });
     view.querySelectorAll('[data-duty]').forEach(function (s) { s.onchange = async function () { await api('admin/link', { method: 'POST', body: { uid: s.dataset.duty, duty: s.value } }); toast(s.value === 'smm' ? 'SMM: gets every day\'s lessons on Telegram and the website' : s.value === 'manager' ? 'Manager: day\'s lessons and the to-do reminders' : 'Duty removed'); vAdmin('accounts'); }; });
     view.querySelectorAll('[data-role]').forEach(function (s) { s.onchange = async function () { await api('admin/link', { method: 'POST', body: { uid: s.dataset.role, role: s.value } }); toast('Role updated'); vAdmin('accounts'); }; });

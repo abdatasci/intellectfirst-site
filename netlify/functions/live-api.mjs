@@ -7,6 +7,7 @@
 // Store "live": r/<PIN> room, res/<date>-<PIN> finished game summaries.
 import { getStore } from '@netlify/blobs';
 import { tgAccount } from '../lib/tgauth.mjs';
+import { keepOut, wall } from '../lib/investor-wall.mjs';
 import { getUser } from '@netlify/identity';
 import { refreshSession } from '../lib/refresh.mjs';   // never deletes the sign-in cookies (parallel requests)
 import { isStaff } from '../lib/codes.mjs';
@@ -35,7 +36,7 @@ function tokenRequest(clientId, capability) {
 async function who(req) {
   let user = null; try { user = (await tgAccount(req)) || (await refreshSession().catch(() => null), await getUser()); } catch {}
   if (!user) return { user: null, profile: null };
-  const profile = (await U().get(`u/${user.id}/profile`, { type: 'json' })) || null;
+  const profile = keepOut((await U().get(`u/${user.id}/profile`, { type: 'json' })) || null);
   if (user && profile && await ensureTrial(user.id, profile)) await U().setJSON(`u/${user.id}/profile`, profile);
   return { user, profile };
 }
@@ -58,7 +59,7 @@ async function myGroups(profile) {
 }
 const hostCap = pin => ({ [`live:${pin}:h`]: ['publish', 'subscribe', 'presence'], [`live:${pin}:p`]: ['subscribe', 'presence'] });
 
-export default async (req) => {
+export default wall(async (req) => {
   const path = new URL(req.url).pathname.replace(/^\/api\/live\/?/, '');
   const body = req.method === 'POST' ? await req.json().catch(() => ({})) : {};
   const ready = !!(process.env.ABLY_API_KEY || '').includes(':');
@@ -181,7 +182,7 @@ export default async (req) => {
     return r ? json(r) : fail(404, 'missing');
   }
   return fail(404, 'unknown');
-};
+});
 
 /* ---------- AI question writer ---------- */
 const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
