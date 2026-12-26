@@ -1,0 +1,152 @@
+@animals|Animals|Nature & environment
+starters-v-0064|1|This animal says “meow”.|a cat|a cow|a duck
+starters-v-0065|1|This animal says “baa”. We get wool from it.|a sheep|a fish|a horse
+starters-v-0066|2|This animal has a very long nose.|an elephant|a mouse|a lizard
+starters-v-0067|2|It’s very small and grey. Cats run after it.|a mouse|a bear|a hippo
+starters-v-0068|2|It lives in the water. It can’t walk.|a fish|a goat|a tiger
+starters-v-0069|2|It’s orange and black. It’s a very big cat.|a tiger|a chicken|a sheep
+starters-v-0070|2|It’s black and white, and it looks like a horse.|a zebra|a polar bear|a crocodile
+starters-v-0071|2|It’s brown and funny. It likes bananas.|a monkey|a snake|a jellyfish
+starters-v-0072|2|It’s big and white. It lives in the snow.|a polar bear|a giraffe|a frog
+starters-v-0073|2|It’s a farm bird. It gives us eggs.|a chicken|a donkey|a bee
+starters-v-0074|2|This little animal makes honey.|a bee|a spider|a lizard
+starters-v-0075|2|You can sit on this farm animal and ride it.|a horse|a chicken|a duck
+starters-v-0076|2|A cat, a dog and a fish can be your ___.|pets|toys|shoes
+starters-v-0077|2|A bird has got two ___.|wings|hands|noses
+starters-v-0078|2|My dog is happy. Look at its ___!|tail|hat|hands
+@body2|My body|Health & sport
+starters-v-0081|1|You kick a ball with your ___.|foot|nose|ear
+starters-v-0082|2|Your hand is at the end of your ___.|arm|leg|face
+starters-v-0083|2|Your eyes, nose and mouth are on your ___.|face|foot|arm
+starters-v-0084|2|You stand on your two ___.|legs|arms|ears
+starters-v-0085|2|A monster has got one big ___ on its face. It can see you!|eye|leg|arm
+starters-v-0086|2|Her ___ is long and brown.|hair|foot|mouth
+starters-v-0087|2|Open your ___ and say “Aaah”.|mouth|ear|hand
+starters-v-0088|2|Put your hat on your ___.|head|leg|hand
+@food2|Food and drink|Food & drink
+starters-v-0090|1|You drink it. It isn’t white, red or orange. Fish live in it.|water|milk|orange juice
+starters-v-0091|2|It’s a big fruit. It’s green, and it’s red inside.|a watermelon|a potato|an onion
+starters-v-0092|2|It’s a round fruit. Its name is a colour.|an orange|a banana|a pear
+starters-v-0094|2|You make chips with them.|potatoes|lemons|apples
+starters-v-0095|2|It makes you cry in the kitchen!|an onion|a cake|a mango
+starters-v-0096|2|It’s red. You put it in a salad.|a tomato|a banana|an egg
+starters-v-0097|2|It’s sweet and brown. I love it!|chocolate|rice|chicken
+starters-v-0098|2|You eat it with a spoon in China and India. It’s small and white.|rice|a burger|a sausage
+starters-v-0099|2|It’s meat in bread. You eat it with your hands.|a burger|an ice cream|a pear
+starters-v-0101|2|We eat ___ in the evening.|dinner|breakfast|a shop
+starters-v-0102|2|I’m thirsty. Can I have some ___, please?|juice|bread|meat
+starters-v-0103|2|Carrots, potatoes and onions are ___.|vegetables|animals|sweets
+starters-v-0104|2|Apples, pears and bananas are ___.|fruit|meat|drinks
+@home2|My house|Daily life
+starters-v-0105|1|You go in and out of the house here.|the door|the lamp|the bath
+starters-v-0106|2|You sit on it.|a chair|a clock|a lamp
+starters-v-0107|2|You can see the garden from here. It’s made of glass.|the window|the floor|the cupboard
+starters-v-0108|2|We cook here.|the kitchen|the bathroom|the bedroom
+starters-v-0109|2|I sleep here.|my bedroom|the kitchen|the hall
+starters-v-0110|2|We wash here.|the bathroom|the garden|the hall
+starters-v-0111|2|We watch TV here.|the living room|the bathroom|the garden
+starters-v-0112|2|There are flowers and trees here. It’s next to our house.|the garden|the bedroom|the bath
+starters-v-0114|2|Put the cups in the ___.|cupboard|clock|mirror
+starters-v-0115|2|There’s a nice big ___ on the wall. My brother painted it.|picture|floor|bath
+starters-v-0116|2|You can talk to Grandma on this.|the phone|the rug|the lamp
+starters-v-0117|2|You sit on this mat on the floor.|a rug|a wall|a lamp
+starters-v-0118|2|You look at it, and there are cartoons on it.|the TV|the table|the bed
+@toys2|Toys and play|Health & sport
+starters-v-0119|2|It’s a toy, and it goes choo-choo!|a train|a doll|a kite
+starters-v-0120|2|You play this with your feet and a ball.|football|tennis|the piano
+starters-v-0121|2|You do this in the water, with your arms and legs.|swimming|painting|reading
+starters-v-0122|2|You play this with a racket and a small ball.|tennis|football|the guitar
+starters-v-0123|2|You can play songs on this. It’s got six strings.|a guitar|a robot|a board game
+starters-v-0124|2|You play this with black and white keys.|a piano|a guitar|a kite
+starters-v-0126|2|Let’s paint! Where are my ___?|paints|boots|grapes
+starters-v-0127|2|Throw the ball, and I can ___ it!|catch|eat|read
+starters-v-0128|2|Can you ___ the ball with your bat?|hit|drink|sing
+starters-v-0129|2|He’s got a book with pictures of superheroes. It’s a ___.|comic|robot|kite
+@clothes2|Clothes|Shopping & money
+starters-v-0131|2|They’re blue, and you wear them on your legs.|jeans|glasses|gloves
+starters-v-0132|2|Lucy is wearing a pretty red ___ to the party.|dress|desk|door
+starters-v-0133|2|It’s hot! I’m wearing a T-shirt and ___.|shorts|a coat|boots
+starters-v-0134|2|It’s raining. Put on your ___ and jump in the water!|boots|glasses|bag
+starters-v-0136|2|A ___ is for girls. It isn’t a dress.|skirt|clock|kite
+starters-v-0137|2|Take off your ___ and put on your shoes. Let’s go out!|slippers|glasses|hair
+@school2|At school|School & study
+starters-v-0139|2|You can take a pencil line away with this.|a rubber|a crayon|a ruler
+starters-v-0140|2|The teacher writes on it, and we all look at it.|the board|the floor|the bin
+starters-v-0141|2|You play games and do homework on it. It has a keyboard.|a computer|a ruler|a poster
+starters-v-0142|2|Don’t put paper on the floor! Put it in the ___.|bin|milk|bath
+starters-v-0143|2|A, B, C, D … These are ___.|letters|numbers|colours
+starters-v-0144|2|One, two, three, four … These are ___.|numbers|letters|toys
+starters-v-0145|2|I don’t understand. Can I ask a ___?|question|pencil|door
+starters-v-0146|2|My friends and I are in the same ___.|class|pencil|bag
+starters-v-0148|2|Tick the right answer and put a ___ next to the wrong one.|cross|chair|sock
+starters-v-0149|2|Look at the picture and ___ the story.|read|eat|wear
+@colour2|Colours and shapes|Mixed
+starters-v-0150|1|A banana is ___.|yellow|blue|black
+starters-v-0151|1|The sea is ___.|blue|pink|orange
+starters-v-0153|2|Black and white make ___.|grey|orange|yellow
+starters-v-0154|2|An elephant is ___.|grey|green|pink
+starters-v-0155|2|Chocolate is ___.|brown|blue|green
+starters-v-0156|2|Blue and red make ___.|purple|yellow|white
+starters-v-0157|2|A ball is ___.|round|long|thin
+@numbers2|Numbers|School & study
+starters-v-0159|1|What comes before five?|four|six|seven
+starters-v-0160|2|six + five = ___|eleven|ten|twelve
+starters-v-0161|2|ten + ten = ___|twenty|two|eleven
+starters-v-0162|2|I’ve got two hands. How many fingers have I got?|ten|two|five
+starters-v-0163|2|How many wheels has a car got?|four|three|two
+starters-v-0164|2|Ben has got three cars. Mum gives him one car. Now he’s got ___.|four|three|two
+starters-v-0165|2|There are five birds. Two birds fly away. Now there are ___.|three|two|seven
+starters-v-0166|2|How many legs have two birds got?|four|two|six
+starters-v-0167|2|11, 12, ___, 14|13|15|10
+starters-v-0168|2|20, 19, 18, ___|17|16|21
+starters-v-0169|2|five, ___, fifteen, twenty|ten|six|eleven
+@family2|Family and friends|Family & friends
+starters-v-0170|1|She’s a girl. We’ve got the same mum and dad. She’s my ___.|sister|brother|dad
+starters-v-0171|2|Mum, Dad, my brother and I are a ___.|family|class|house
+starters-v-0173|2|Mrs Hill is Ben’s mum, and Mr Hill is Ben’s ___.|dad|grandma|sister
+starters-v-0174|2|Tom likes me, and I like Tom. He’s my ___.|friend|teacher|baby
+starters-v-0175|2|A boy grows up. Now he’s a ___.|man|girl|woman
+starters-v-0176|2|A girl grows up. Now she’s a ___.|woman|boy|man
+starters-v-0177|2|One child, two ___.|children|childs|child
+@places2|Places and things that go|Cities & places
+starters-v-0178|1|It’s big, and lots of people go to school in it.|a bus|a bike|a kite
+starters-v-0179|2|It goes in the sky, but it hasn’t got wings like a plane.|a helicopter|a lorry|a ship
+starters-v-0180|2|It’s big, and it goes on the road with lots of boxes in it.|a lorry|a boat|a plane
+starters-v-0181|2|It has two wheels and an engine. It’s very fast!|a motorbike|a bus|a car
+starters-v-0182|2|You learn to read and write here.|at school|at the beach|in the bath
+starters-v-0183|2|You can see lots of animals from hot countries here.|the zoo|the bookshop|the bathroom
+starters-v-0184|2|You buy stories here.|a bookshop|a zoo|a farm
+starters-v-0185|2|You can run and play here. There’s green grass and big trees.|the park|the kitchen|the shop
+starters-v-0186|2|I live in a ___. It’s got a red door.|house|tree|shoe
+starters-v-0187|2|My ___ is 14 Park Street.|address|name|phone
+starters-v-0188|2|You find them on the beach. Some are white and some are pink.|shells|socks|pencils
+starters-v-0189|2|In the day, you see it in the sky. It’s yellow and hot.|the sun|the sand|the bird
+@verbs|Doing things|Mixed
+starters-v-0190|1|You do this in bed at night.|sleep|jump|swim
+starters-v-0191|1|You do this with a book.|read|kick|ride
+starters-v-0192|2|You do this with a pencil and paper.|draw|sleep|catch
+starters-v-0193|2|You do this with your mouth when you’re happy.|smile|walk|wave
+starters-v-0194|2|You do this with your hand when you say “goodbye”.|wave|sing|sleep
+starters-v-0195|2|Birds do this in the sky.|fly|ride|write
+starters-v-0196|2|You do this to an apple. Yum!|eat it|wear it|read it
+starters-v-0197|2|You do this to a bike.|ride it|eat it|drink it
+starters-v-0198|2|You do this to your hands before lunch.|wash them|throw them|open them
+starters-v-0199|2|You do this to a present on your birthday.|open it|kick it|drink it
+starters-v-0201|2|Listen! Ann is ___ a song.|singing|eating|throwing
+starters-v-0202|2|Stop! Don’t ___ in the house. Walk, please.|run|sit|sleep
+starters-v-0203|2|Kim can ___ very high. She’s like a frog!|jump|sleep|read
+starters-v-0204|2|Please ___ the cat some milk.|give|swim|draw
+starters-v-0205|2|___ to the story and point to the picture.|Listen|Eat|Kick
+@adj|What’s it like?|Feelings
+starters-v-0206|1|An elephant isn’t small. It’s ___.|big|new|short
+starters-v-0207|2|My shoes aren’t clean. They’re ___.|dirty|happy|short
+starters-v-0208|2|Grandpa isn’t young. He’s ___.|old|new|long
+starters-v-0209|2|It isn’t my old bike. It’s my ___ bike!|new|sad|old
+starters-v-0210|2|A snake isn’t short. It’s ___.|long|clean|sad
+starters-v-0211|2|The girl is crying. She’s ___.|sad|happy|beautiful
+starters-v-0212|2|It’s my birthday! I’m very ___!|happy|sad|ugly
+starters-v-0213|2|The monster isn’t beautiful. It’s ___!|ugly|good|clean
+starters-v-0214|2|Two and two is five? No, that’s ___.|wrong|right|good
+starters-v-0215|2|The clown makes me laugh. He’s ___.|funny|sad|angry
+starters-v-0216|2|Who ate my cake? I’m ___!|angry|beautiful|clean
+starters-v-0217|2|The door isn’t open. It’s ___.|closed|clean|old

@@ -77,8 +77,8 @@ movers-v-0059|2|Pirates ___ their ships across the sea.|sail
 movers-v-0060|2|Please don’t ___! The baby’s sleeping.|shout|!dance,laugh
 @family|Family|Family & friends
 O|aunt|uncle|cousin|daughter|son|grandson|parents|granddaughter
-movers-v-0061|2|My mum’s sister is my ___.|aunt
-movers-v-0062|2|My dad’s brother is my ___.|uncle
+movers-v-0061|2|Aunt Daisy is my mum’s ___.|sister|brother|daughter
+movers-v-0062|2|Dad and Uncle Fred had the same bedroom when they were boys. They’re ___.|brothers|cousins|sisters
 movers-v-0063|2|My uncle’s little girl is my ___.|cousin
 movers-v-0065|2|I’m a boy. Grandma says, “You’re my favourite ___!”|grandson
 @days|Days and numbers|School & study

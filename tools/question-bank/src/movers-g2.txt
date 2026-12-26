@@ -1,0 +1,112 @@
+@past2|Yesterday|Travel
+movers-g-0048|1|We ___ football last Saturday.|played|play|plays
+movers-g-0049|2|He ___ his leg in the park on Sunday.|hurt|hurts|hurting
+movers-g-0050|2|Mum ___ me a new book yesterday.|gave|give|gives
+movers-g-0051|2|The children ___ a sandcastle at the beach last summer.|made|make|making
+movers-g-0052|2|I ___ a very funny dream last night.|had|have|has
+movers-g-0053|2|She ___ all her lunch and asked for more.|ate|eat|eats
+movers-g-0054|2|We ___ to the island by boat last year.|came|come|comes
+movers-g-0055|2|My dad ___ to work yesterday. The car was broken.|walked|walks|walk
+movers-g-0056|2|Vicky ___ the first question, but she got the second one wrong.|answered|answer|answers
+movers-g-0057|2|He ___ his hat on the bus, and now he can’t find it.|left|leave|leaves
+movers-g-0058|2|They ___ their homework, and then they went out.|did|do|does
+movers-g-0059|2|I ___ a noise in the kitchen last night. It was the cat!|heard|hear|hears
+movers-g-0060|2|My aunt ___ us a letter from Australia last week.|sent|send|sends
+movers-g-0061|2|I ___ very tired after the race.|was|were|am
+movers-g-0062|2|Where ___ you on Saturday morning?|were|was|are
+movers-g-0063|2|___ you see the rainbow yesterday?|Did|Do|Were
+movers-g-0064|2|What ___ she buy at the market yesterday?|did|does|was
+movers-g-0065|2|Where did the kangaroo ___?|go|went|goes
+movers-g-0066|2|We ___ find the cinema, so we asked a policeman.|couldn’t|can’t|don’t
+movers-g-0067|2|“Was it a good film?” “No, it ___.”|wasn’t|didn’t|weren’t
+movers-g-0068|2|They ___ at home last night. They were at the circus.|weren’t|wasn’t|aren’t
+movers-g-0069|2|I didn’t ___ my breakfast this morning.|eat|ate|eating
+movers-g-0070|2|There ___ a lot of people at the party on Friday.|were|was|are
+movers-g-0071|2|Yesterday Dad ___ up at five o’clock!|got|gets|get
+movers-g-0072|2|I ___ my bed this morning, Mum. Look!|made|make|making
+@comp2|Bigger and best|Mixed
+movers-g-0073|2|My bag is ___ than yours. I can’t carry it!|heavier|heavy|heaviest
+movers-g-0074|2|This is the ___ day of my life!|best|good|better
+movers-g-0075|2|Today is ___ than yesterday. Put on a sweater.|colder|cold|coldest
+movers-g-0076|2|This story is ___ than that one. I laughed a lot.|funnier|funny|funniest
+movers-g-0077|2|The blue whale is the ___ animal in the world.|biggest|bigger|big
+movers-g-0078|2|I think maths is ___ than English.|easier|easy|easiest
+movers-g-0079|2|She’s the ___ girl in the school. She always wins races.|fastest|faster|fast
+movers-g-0080|2|My cold is ___ than yesterday. I must stay in bed.|worse|bad|worst
+movers-g-0081|2|The cinema is ___ than the library. We can walk there in two minutes.|nearer|near|nearest
+movers-g-0082|2|Your picture is ___ beautiful than mine.|more|most|much
+movers-g-0083|2|What’s the ___ exciting sport?|most|more|much
+movers-g-0084|2|Tom runs ___ than his brother.|faster|fastest|more fast
+movers-g-0085|2|Is a lion ___ than a bear?|stronger|strong|strongest
+movers-g-0086|2|A mouse is smaller ___ a cat.|than|then|that
+movers-g-0087|2|Who’s ___, you or your sister?|taller|tall|more tall
+@must2|must, have to, can|School & study
+movers-g-0088|2|You ___ wear a helmet when you ride a horse.|must|mustn’t|have
+movers-g-0090|2|Dad ___ to get up very early every day.|has|have|must
+movers-g-0092|2|Do you ___ to go now?|have|must|has
+movers-g-0093|2|Children must ___ to the teacher.|listen|to listen|listening
+movers-g-0094|2|When he was two, he ___ talk, but he could walk.|couldn’t|can’t|mustn’t
+movers-g-0095|2|___ you help me, please? This box is very heavy.|Could|Must|Are
+movers-g-0096|2|I had ___ my room before the party.|to clean|clean|cleaning
+@freq2|How often?|Daily life
+movers-g-0097|2|I ___ go to bed late. I must sleep a lot!|never|always|often
+movers-g-0099|2|We go to the cinema ___ a month.|once|one|first
+movers-g-0100|2|Do you ___ eat fruit?|often|many|every
+movers-g-0101|2|She plays the piano ___ day.|every|often|always
+movers-g-0102|2|He ___ late. He’s never on time.|is always|always is|is never
+movers-g-0103|2|I have a music lesson three ___ a week.|times|time|days in
+movers-g-0104|2|I don’t eat fish every day, but I ___ eat it.|sometimes|never|yesterday
+movers-g-0105|2|My party is ___ the evening.|in|on|at
+movers-g-0107|2|The film starts ___ seven o’clock.|at|on|in
+movers-g-0109|2|I always have a shower ___ I play football.|after|because of|that
+@prep3|Where?|Cities & places
+movers-g-0110|2|The boy ran ___ the stairs to his bedroom.|up|of|between
+movers-g-0111|2|The dog jumped ___ the water.|into|between|at
+movers-g-0112|2|The bank is ___ the cinema, on the other side of the street.|opposite|into|up
+movers-g-0113|2|She’s climbing ___ the tree because it’s time for lunch.|down|of|into to
+movers-g-0114|2|There’s a big tree ___ the house. I can’t see the house!|in front of|behind|under
+movers-g-0115|2|Walk ___ the corner, and you’ll see the station.|round|between|above
+movers-g-0116|2|The clouds are ___ the mountain.|above|between|in of
+movers-g-0117|2|We sat ___ the fire and sang songs.|round|into|between
+movers-g-0118|2|He got ___ the bus and said hello to the driver.|on|of|under
+movers-g-0119|2|The cat came ___ of the box.|out|off|up
+movers-g-0120|2|I live near ___ sea.|the|a|an
+@which2|who, which, where, when|Mixed
+movers-g-0122|2|This is the shop ___ I bought my scarf.|where|who|which
+movers-g-0123|2|This is the bus ___ goes to the zoo.|which|who|where
+movers-g-0124|2|The girl ___ is wearing the green coat is my sister.|who|which|she
+movers-g-0125|2|I drink hot chocolate ___ it’s cold outside.|when|who|that
+movers-g-0126|2|I’m going to bed ___ I’m tired.|because|but|when is
+movers-g-0127|2|Do you want to play tennis ___ badminton?|or|but|because
+movers-g-0128|2|It was raining, ___ we went to the beach!|but|because|or
+@going|now and tomorrow|Travel
+movers-g-0129|2|Look at those clouds! It’s ___ to rain.|going|go|goes
+movers-g-0130|2|What ___ you going to do tomorrow?|are|do|is
+movers-g-0131|2|We’re going to ___ our grandparents next week.|visit|visiting|visited
+movers-g-0132|2|Mum’s in the garden. She ___ the flowers.|’s watering|waters every|watering
+movers-g-0133|2|“Is he going to come?” “No, he ___.”|isn’t|doesn’t|won’t go
+movers-g-0136|2|What time does the shop ___?|open|opens|opening
+@other2|More|Mixed
+movers-g-0137|2|How ___ bread have we got?|much|many|lot
+movers-g-0138|2|How ___ sandwiches do you want?|many|much|lot
+movers-g-0139|2|There’s ___ in the box. It’s empty!|nothing|anything|something is
+movers-g-0140|2|Is there ___ at the door?|someone|no|everywhere
+movers-g-0141|2|There’s ___ under my bed! I can hear it.|something|nothing|anywhere
+movers-g-0142|2|I can’t see ___. It’s very dark.|anything|nothing|some
+movers-g-0143|2|We haven’t got ___ cheese. Can you buy some?|any|some|a
+movers-g-0144|2|I’ve only got a ___ of sweets: one for you and one for me.|couple|lot|many
+movers-g-0145|2|He’s good ___ drawing.|at|in|for
+movers-g-0146|2|I’m afraid ___ spiders.|of|from|at
+movers-g-0147|2|Mum helped ___ with my homework.|me|I|my
+movers-g-0148|2|Those are our bikes. They’re ___.|ours|our|us
+movers-g-0149|2|This isn’t my coat. It’s ___.|hers|her|she
+movers-g-0151|2|I like ___ stories to my little brother.|reading|read|reads
+movers-g-0152|2|Shall I ___ the window?|open|opening|to open
+movers-g-0153|2|Mum told me ___ my hands.|to wash|wash|washing it
+movers-g-0154|2|What a ___ day! Let’s have a picnic.|lovely|well|slowly
+movers-g-0155|2|He plays the guitar very ___. Listen! It’s beautiful.|well|good|bad
+movers-g-0156|2|She opened the box ___. She didn’t want to break it.|carefully|careful|care
+movers-g-0157|2|He shouted ___, and everyone heard him.|loudly|loud and|quiet
+movers-g-0158|2|How ___ going for a swim?|about|do|are
+movers-g-0159|2|I’m not ___ to reach the top shelf.|tall enough|enough tall|too tall for
+movers-g-0160|2|“I don’t like onions.” “___ do I.”|Neither|So|Not

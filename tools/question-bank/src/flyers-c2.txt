@@ -1,0 +1,53 @@
+@talk2|Talking|Family & friends
+flyers-c-0015|2|“How long have you lived here?”|Since 2020.|In 2020 I go.|Next year.
+flyers-c-0016|2|“What’s the date today?”|It’s the 14th of April.|It’s quarter past two.|It’s spring.
+flyers-c-0018|2|“Have you finished with the scissors?”|Yes, here you are.|Yes, I do.|They’re scissors.
+flyers-c-0019|2|“Shall I carry one of your bags?”|That’s very kind. Thank you.|Yes, you shall it.|It’s a heavy day.
+flyers-c-0020|2|“How far is the beach?”|About ten minutes on foot.|At ten o’clock.|It’s very hot.
+flyers-c-0021|2|“I didn’t win the competition.”|Bad luck! Maybe next time.|Congratulations!|Thank you.
+flyers-c-0022|2|“What was the film about?”|It was about a lost dinosaur.|It was at the cinema.|It was two hours long.
+flyers-c-0023|2|“Is anyone sitting here?”|No, it’s free. Sit down.|Yes, I’m anyone.|No, I’m standing up.
+flyers-c-0024|2|“Could you turn the music down, please?”|Oh, sorry! Is that better?|Yes, I like music.|It’s a sad song.
+flyers-c-0025|2|“Why don’t we make a cake?”|Great idea! Have we got any eggs?|Because we don’t.|It was delicious.
+flyers-c-0026|2|“What does your cousin look like?”|He’s tall, and he wears glasses.|He likes football.|He’s very well, thanks.
+flyers-c-0027|2|“When did you start playing the piano?”|When I was six.|For six hours.|In the living room.
+flyers-c-0028|2|“I’m bored.”|Why don’t you read a book?|You’re interesting.|Sleep well!
+flyers-c-0029|2|“Did you remember to feed the cat?”|Oh no! I’ll do it now.|Yes, I’m hungry.|I remember my name.
+flyers-c-0030|2|“How much time do we have before the train?”|Only five minutes. Run!|At platform five.|Two tickets, please.
+flyers-c-0031|2|“Would you rather go to the zoo or the museum?”|The museum. I love old things.|Yes, I would.|I went yesterday.
+flyers-c-0032|2|“My grandpa is in hospital.”|I’m sorry to hear that. I hope he’ll be better soon.|Well done!|Where’s your homework?
+flyers-c-0033|2|“What’s this made of?”|I think it’s wood.|It’s mine.|It was cheap.
+flyers-c-0034|2|“How often do you see your grandparents?”|About once a month.|They’re very old.|In a small village.
+flyers-c-0035|2|“You look worried. What’s wrong?”|I can’t find my passport.|I’m fifteen.|It’s right.
+flyers-c-0036|2|“I’ve just bought a new bike.”|Lucky you! What colour is it?|Bad luck!|Get well soon!
+flyers-c-0037|2|“Did anyone phone while I was out?”|Yes, your aunt did.|Yes, it’s a phone.|I’m out, too.
+flyers-c-0038|2|“Do you fancy a game of chess?”|Yes, OK. I’ll get the board.|It’s very fancy.|I don’t eat chess.
+flyers-c-0039|2|“What’s your favourite subject?”|Science, because I love experiments.|It’s on Tuesday.|My teacher is nice.
+flyers-c-0040|2|“Have a good holiday!”|Thanks! You too.|I have.|It was good.
+flyers-c-0041|2|“May I speak to Mr Jones, please?”|I’m sorry, he’s not here at the moment.|I speak English.|Mr Jones is tall.
+flyers-c-0042|2|“What time will the film finish?”|At about nine, I think.|It started late.|Two weeks ago.
+flyers-c-0043|2|“Can you explain that again, please?”|Of course. Which part don’t you understand?|I explained it.|No, thank you.
+flyers-c-0044|2|“I’ve never been on a plane.”|Really? Are you afraid of flying?|Me too! I flew last week.|It’s a plane.
+@say2|What do you say?|School & study
+flyers-c-0045|2|You want to know the price of a kite. What do you ask?|How much does this kite cost?|How long is this kite?|How is this kite?
+flyers-c-0046|2|A visitor to your town asks for the castle. You don’t know where it is. What do you say?|I’m sorry, I don’t know.|It’s a castle.|You’re welcome.
+flyers-c-0047|2|You want to say your friend’s idea is a good one. What do you say?|That’s a great idea!|I don’t agree.|What a pity!
+flyers-c-0048|2|Your classmate is going to do a difficult test. What do you say?|Good luck!|Get well soon!|Happy New Year!
+flyers-c-0050|2|You want to leave the classroom for a minute. What do you ask?|May I go out for a minute, please?|Must I go out?|Why am I here?
+flyers-c-0051|2|You spill juice on your friend’s book. What do you say?|I’m so sorry! I’ll clean it.|It isn’t my book.|Do you like juice?
+flyers-c-0052|2|You answer the phone, but it’s for your sister. What do you say?|Just a moment. I’ll get her.|She’s my sister.|Who am I?
+flyers-c-0053|2|You finish an email to your friend. What do you write at the end?|Write back soon!|Dear Alex,|To whom?
+flyers-c-0054|2|You want someone to be quiet in the cinema. What do you say?|Could you be quiet, please?|Could you speak up, please?|Is this a cinema?
+@mission2|Clues|Mixed
+flyers-c-0055|2|Clue: “It was midnight. The museum guard heard the window break, but he saw no one. In the morning, there were feathers on the floor.” Who broke the window?|A bird|A thief with a ladder|The guard
+flyers-c-0056|2|Code: Each letter becomes the next letter. CAT = DBU. What is DOG?|EPH|CNF|GOD
+flyers-c-0057|2|Map: “Start at the bridge and walk north for 100 metres. Then go east to the old well.” Which way do you go first?|North|East|South
+flyers-c-0058|2|Note: “If the light in the tower is green, come in. If it’s red, wait.” The light is red. What do you do?|Wait|Go in|Turn off the light
+flyers-c-0059|2|Police: “The thief left at ten. Holly was at school from nine to three.” Can Holly be the thief?|No, she was at school.|Yes, she left at ten.|Yes, she’s very quick.
+flyers-c-0060|2|Clue: “I have a mouth, but I never eat. I have a bed, but I never sleep.” What is it?|A river|A baby|A hotel
+flyers-c-0061|2|Clue: “You can break me without touching me. You make me with words.” What is it?|A promise|A window|A pencil
+flyers-c-0062|2|Diary: “I hid the gold where the clock can’t see it.” The clock is on the wall above the fireplace and looks at the whole room. Where is the gold?|Behind the clock|On the table|On the floor in front of the clock
+flyers-c-0063|2|Message: “Meet me one hour before midnight.” What time do you meet?|11 p.m.|1 a.m.|12 a.m.
+flyers-c-0064|2|Three friends found a box. George can’t lift it. Emma can’t lift it. Together, they can. What do we know?|The box is very heavy.|The box is empty.|The box is small.
+flyers-c-0065|2|Witness: “The man was carrying an umbrella, but his coat was wet.” What do we know?|He didn’t use his umbrella.|It was sunny.|He didn’t have a coat.
+flyers-c-0066|2|Letter: “The first letters tell you the place: Lions Always Keep Eggs.” Where is it?|At the lake|At the zoo|At the farm

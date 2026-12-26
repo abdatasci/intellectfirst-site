@@ -1,0 +1,52 @@
+@talk3|Talking|Family & friends
+movers-c-0016|2|“What time is it?”|It’s half past ten.|It’s on Monday.|It’s ten years old.
+movers-c-0017|2|“When’s your birthday?”|It’s in June.|I’m ten.|It’s a cake.
+movers-c-0018|2|“Do you want to come to my house after school?”|Yes, please! I’ll ask my mum.|Yes, I am.|My house is big.
+movers-c-0019|2|“How do you go to school?”|By bus.|At eight.|With my bag.
+movers-c-0020|2|“What does your sister look like?”|She’s tall, with curly hair.|She likes chocolate.|She looks at me.
+movers-c-0021|2|“What would you like to eat?”|I’d like a salad, please.|I like eating.|Yes, I would.
+movers-c-0022|2|“Do you like basketball?”|It’s OK, but I like hockey more.|I’m a ball.|Yes, it does.
+movers-c-0023|2|“Did you see my cat in the garden?”|No, I didn’t. Sorry.|No, I don’t.|No, she isn’t.
+movers-c-0025|2|“Can I use your phone, please?”|Yes, but be careful with it.|Yes, it’s a phone.|I can phone you.
+movers-c-0026|2|“I’m thirsty.”|Have some of my water.|Have some of my bread.|I’m Peter.
+movers-c-0027|2|“Mum, I can’t sleep.”|Shall I read you a story?|Good morning!|Eat your breakfast.
+movers-c-0028|2|“I’ve got a headache.”|Go and lie down.|Turn the music up!|Well done!
+movers-c-0029|2|“Look! I got ten out of ten!”|That’s brilliant!|What a pity!|Never mind.
+movers-c-0030|2|“I’m sorry, I lost your pencil.”|Never mind. I’ve got another one.|Yes, please.|Congratulations!
+movers-c-0031|2|“Which hat do you like best?”|The purple one.|Yes, I do.|I’ve got a hat.
+movers-c-0032|2|“Who did you go to the cinema with?”|With my aunt.|On Friday.|To see a film.
+movers-c-0033|2|“How many people are in your family?”|There are five of us.|They’re my family.|I’m five.
+movers-c-0034|2|“Why is the baby crying?”|I think she’s hungry.|She’s one.|Yes, she is.
+movers-c-0035|2|“Where did you put my book?”|On the shelf, next to the lamp.|At two o’clock.|It’s about pirates.
+movers-c-0036|2|“Let’s have a picnic tomorrow.”|OK! I’ll make some sandwiches.|It was very good.|It’s a picnic.
+movers-c-0037|2|“Do you have to wear a uniform?”|No, we don’t.|No, we aren’t.|No, we haven’t it.
+movers-c-0038|2|“What’s the biggest animal in the zoo?”|The elephant, I think.|It’s bigger.|At the zoo.
+movers-c-0039|2|“Excuse me, where’s the bank?”|It’s opposite the library.|It’s open.|It’s a bank.
+movers-c-0040|2|“How much is this comic?”|Three pounds.|It’s about dogs.|There are two.
+movers-c-0041|2|“Hurry up! The bus is coming!”|OK, I’m coming too!|No, it’s a car.|Yes, it’s slow.
+movers-c-0042|2|“Would you like to try my soup?”|Mmm, yes, please. It smells good.|Yes, I’m soup.|I tried yesterday.
+movers-c-0043|2|“Don’t be afraid. The dog is friendly.”|OK. Can I touch him?|I’m a friend.|It’s raining.
+movers-c-0044|2|“What are you going to do on Saturday?”|I’m going to help my dad.|I played tennis.|On Saturday.
+@say|What do you say?|School & study
+movers-c-0046|2|You want to sit next to Jane on the bus. What do you ask?|Can I sit here, please?|Where do you live?|Is this your bus?
+movers-c-0047|2|Your friend has got a cold. What do you say?|I hope you’re better soon.|Congratulations!|You’re welcome.
+movers-c-0048|2|You’re at a friend’s house. Dinner was great. What do you say?|Thank you! That was very nice.|I don’t want it.|Is this food?
+movers-c-0049|2|You can’t hear the teacher at the back of the class. What do you say?|Sorry, can you say that again, please?|I don’t like you.|Talk to me tomorrow.
+movers-c-0050|2|Your friend wants to climb a very old wall. What do you say?|Be careful! It’s dangerous.|Go higher!|Goodnight!
+movers-c-0051|2|You want to pay for your ice cream. What do you ask?|How much is it, please?|How many are you?|What time is it?
+movers-c-0052|2|You open your present, and it’s a kite. What do you say?|Wow, thank you! I love it.|Sorry, I’m late.|It’s my kite, not yours.
+movers-c-0053|2|You see a girl. She’s lost. What do you say?|Are you OK? Can I help you?|Well done!|What’s for lunch?
+movers-c-0054|2|Your little brother is afraid of the dark. What do you say?|It’s OK. I’m here with you.|There’s a monster!|Turn off the light.
+@mission2|Clues|Mixed
+movers-c-0055|2|Pirate’s map: “Walk past the lake. Turn left at the big rock. Dig under the tallest tree.” Where’s the treasure?|Under a tree|In the lake|Under the rock
+movers-c-0056|2|Clue: “I’ve got keys, but I can’t open doors. You make music with me.” What is it?|A piano|A car|A bank
+movers-c-0057|2|Clue: “I’ve got pages, but I’m not a tree. Open me and read.” What is it?|A book|A door|A window
+movers-c-0058|2|Clue: “I follow you in the sun, but I’m never there in the dark.” What is it?|Your shadow|Your dog|Your brother
+movers-c-0059|2|Clue: “The more it dries, the wetter it gets.” What is it?|A towel|A cloud|A river
+movers-c-0060|2|Footprints: “The animal had two legs, and it jumped a very long way each time.” Which animal was it?|A kangaroo|A snail|A snake
+movers-c-0061|2|Mia says, “The thief wasn’t tall, and he had a beard.” Who is the thief?|A short man with a beard|A tall man with a beard|A short man with no beard
+movers-c-0062|2|Note: “Don’t open the blue door. The green door is the way out.” Which door do you open?|The green door|The blue door|Both doors
+movers-c-0063|2|Letter: “Meet me at the café next to the station, not at the station.” Where do you go?|To the café|To the station|To the bus stop
+movers-c-0064|2|The shop closed at five. Paul came at half past five. What did Paul find?|The shop was closed.|The shop was open.|The shop was full.
+movers-c-0065|2|Ann is older than Ben. Ben is older than Cam. Who’s the youngest?|Cam|Ben|Ann
+movers-c-0066|2|There was one biscuit on the plate. Now the dog looks very happy. Where’s the biscuit?|In the dog’s stomach|On the plate|In the cupboard

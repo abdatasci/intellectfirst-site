@@ -12,6 +12,7 @@
 //   (a wrong answer may carry its reason: wrong~why it is wrong; then all of them must)
 //   [id|]difficulty|prompt|right answer|wrong|wrong[|wrong][|=explanation]
 import fs from 'node:fs';
+import { createHash } from 'node:crypto';
 import '../../live/bank/select.js';
 const { hash } = globalThis.IFBank;
 const SRC = new URL('./src/', import.meta.url), OUT = new URL('../../live/bank/', import.meta.url);
@@ -78,6 +79,12 @@ bags.forEach((b, i) => { const cand = new Map(); b.forEach(w => { (index.get(w) 
   cand.forEach((n, j) => { const A = items[i], C = items[j]; if (A.g && A.g === C.g) return; const s = n / (b.size + bags[j].size - n), same = norm(A.o[0]) === norm(C.o[0]);
     if (n >= 3 && (s >= .75 || (s >= .6 && same))) near.push([s, A, C]); if ((n >= 3 && s >= .45) || (n >= 2 && s >= .5 && same)) parent[root(i)] = root(j); }); });
 near.forEach(([s, a, b]) => errors.push(`${a.at} too close (${s.toFixed(2)}) to ${b.at}: ${a.p} ~ ${b.p}`));
+// close in meaning (tools/question-bank/meaning.py): kept out of the same match, or refused when nearly the same
+const LIKE = new URL('likeness.json', SRC), like = fs.existsSync(LIKE) ? JSON.parse(fs.readFileSync(LIKE, 'utf8')) : { same: .9, across: .92, checked: '', pairs: [] };
+const full = q => /___/.test(q.p) ? q.p.replace('___', q.o[0]) : q.p + ' ' + q.o[0], place = new Map(items.map((q, i) => [q.id, i]));
+const checked = createHash('sha256').update(items.map(q => q.id + full(q)).sort().join('\n')).digest('hex').slice(0, 16) === like.checked;
+if (checked) like.pairs.forEach(([x, y, s]) => { const i = place.get(x), j = place.get(y), a = items[i], b = items[j];
+  if (s >= (a.l === b.l ? like.same : like.across)) errors.push(`${b.at} means the same (${s}) as ${a.at}: ${full(b)} ~ ${full(a)}`); else if (a.l === b.l) parent[root(i)] = root(j); });
 // vocabulary: the same answer word is one likeness group, so a word is asked once in a match
 const word = new Map(); items.forEach((q, i) => { if (q.s !== 'v') return; const k = q.l + norm(q.o[0]); if (word.has(k)) parent[root(i)] = root(word.get(k)); else word.set(k, i); });
 const size = {}; items.forEach((_, i) => size[root(i)] = (size[root(i)] || 0) + 1);
@@ -96,4 +103,5 @@ else {
   for (const l of Object.values(NAMES)) { const list = items.filter(q => q.l === l); if (!list.length) continue; const tx = {}; list.forEach(q => { if (q.g && texts[q.g]) tx[q.g] = texts[q.g]; });
     fs.writeFileSync(new URL(l.toLowerCase() + '.json', OUT), '{"l":"' + l + '","texts":' + JSON.stringify(tx) + ',"items":[\n' + list.map(({ l, at, drawn, ...q }) => { if (!q.x) delete q.x; return JSON.stringify(q); }).join(',\n') + '\n]}\n'); }
   console.log('built live/bank/*.json');
+  if (!checked) { console.log('MEANING CHECK OUT OF DATE: run tools/question-bank/meaning.py, then build again'); process.exitCode = 1; }
 }

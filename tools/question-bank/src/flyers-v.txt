@@ -3,7 +3,7 @@ O|airport|castle|chemist’s|factory|fire station|museum|post office|theatre|uni
 flyers-v-0001|2|You go there to see very old things.|museum
 flyers-v-0002|2|A queen lived there a long time ago. It has high walls.|castle
 flyers-v-0003|2|People make cars and machines there.|factory
-flyers-v-0004|2|You buy medicine there.|chemist’s
+flyers-v-0004|2|You’ve got a cough. Go there and ask for something to help.|chemist’s
 flyers-v-0005|2|You can watch actors on a stage there.|theatre
 flyers-v-0006|2|You go there after school to study to be an engineer or a doctor.|university
 flyers-v-0007|2|You take a letter there to send it.|post office

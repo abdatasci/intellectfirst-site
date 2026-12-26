@@ -7,7 +7,7 @@ starters-c-0005|2|“Who’s that?”|That’s my teacher.|That’s my bag.|That
 starters-c-0006|2|“Where’s the cat?”|It’s under the bed.|It’s black.|It’s a cat.
 starters-c-0007|2|“What colour is your bike?”|It’s red.|It’s big.|It’s new.
 starters-c-0008|2|“Can I play with you?”|Yes, come on!|Yes, it is.|No, it’s a ball.
-starters-c-0009|2|“Would you like some cake?”|Yes, please!|Yes, I am.|It’s a cake.
+starters-c-0009|2|“Would you like an apple?”|Yes, please!|Yes, I am.|It’s an apple.
 starters-c-0010|2|“How many books have you got?”|I’ve got four.|I’m four.|It’s a book.
 starters-c-0011|2|“Do you like dogs?”|Yes, I do.|Yes, it is.|It’s a dog.
 starters-c-0012|2|“Let’s go to the beach!”|Great! I love the sea.|It’s a beach.|I’m a fish.

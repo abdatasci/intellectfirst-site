@@ -27,7 +27,7 @@ O|bed|bath|clock|lamp|mat|mirror|sofa|table
 starters-v-0021|1|You sleep in it.|bed
 starters-v-0022|1|You sit in the water and wash in it.|bath
 starters-v-0023|2|It has numbers. It says “It’s three o’clock”.|clock
-starters-v-0024|2|You see your face in it.|mirror
+starters-v-0024|2|Look in it. Who is that? It’s you!|mirror
 starters-v-0025|2|You sit on it with Mum and Dad and watch TV.|sofa|!bed,mat
 @toys|Toys and play|Health & sport
 O|ball|kite|doll|bike|robot|teddy bear|balloon
@@ -48,7 +48,7 @@ O|pencil|book|ruler|crayon|desk|teacher|playground
 starters-v-0037|1|You read it.|book
 starters-v-0038|1|You sit at it and write.|desk
 starters-v-0039|2|You draw with it. It’s grey.|pencil|!crayon
-starters-v-0040|2|You draw a long line with it.|ruler
+starters-v-0040|2|It’s long, and it’s got numbers on it. It’s in your pencil case.|ruler
 starters-v-0041|2|You run and play here with your friends.|playground
 starters-v-0042|2|She says, “Open your books, please.”|teacher
 @colour|Colours|Mixed
@@ -69,11 +69,11 @@ starters-v-0053|2|How many eyes have two cats got?|four|two|eight
 O|mum|dad|brother|sister|grandma|grandpa|baby
 starters-v-0055|1|He’s a boy. We’ve got the same mum and dad. He’s my ___.|brother
 starters-v-0056|2|My dad’s mum is my ___.|grandma
-starters-v-0057|2|My mum’s dad is my ___.|grandpa
+starters-v-0057|2|Look at this old man with my mum. He’s her dad, and he’s my ___.|grandpa|grandma|brother
 starters-v-0058|2|He’s very small. He can’t walk. He’s a ___.|baby
 @places|Places and things|Cities & places
 starters-v-0059|2|You see sand and the sea here.|the beach|the kitchen|the shop
 starters-v-0060|2|You see cows and horses here.|a farm|a bathroom|a car
 starters-v-0061|2|You buy toys here.|a toy shop|a garden|a bus
 starters-v-0062|2|It has wings and goes up in the sky.|a plane|a boat|a train
-starters-v-0063|2|It goes on the water.|a boat|a lorry|a bike
+starters-v-0063|2|You go across the sea in it.|a boat|a lorry|a bike

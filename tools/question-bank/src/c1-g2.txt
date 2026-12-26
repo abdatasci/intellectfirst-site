@@ -39,7 +39,7 @@ c1-g-0151|3|Every bit ___ important is the question of cost.|as|so|more
 c1-g-0152|2|All things ___, it was a good day.|considered|considering|to consider
 c1-g-0153|3|I’ll be there, rain or ___.|shine|sun|shining
 c1-g-0154|2|She has written six novels, the best ___ which is her first.|of|from|in
-c1-g-0155|2|I’m sorry ___ you, but is this seat taken?|to disturb|for disturb|disturbing to
+c1-g-0155|2|I’m sorry ___ you, but could you help me with this suitcase?|to disturb|for disturb|disturbing to
 c1-g-0156|2|The minister refused to be drawn ___ the subject.|on|for|to
 c1-g-0157|3|___ I to win, I’d give half of it away.|Were|Was|Had
 c1-g-0158|2|We’d better ___ a move on.|get|to get|getting

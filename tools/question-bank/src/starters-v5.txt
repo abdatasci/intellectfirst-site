@@ -1,0 +1,11 @@
+@more5|Even more words|Mixed
+starters-v-0270|1|Mum, look! A frog is in my ___! My foot is wet.|shoe|hat|book
+starters-v-0271|1|How many legs has a chicken got?|two|four|six
+starters-v-0273|1|A jellyfish lives in the ___.|sea|tree|house
+starters-v-0274|1|It’s small. It says “meow”.|a kitten|a duck|a sheep
+starters-v-0275|1|A goat has got two ___ on its head.|horns|hands|shoes
+starters-v-0276|1|It’s big, and it has got a very long nose.|an elephant|a giraffe|a mouse
+starters-v-0277|1|You say this at night, in bed.|Good night!|Good morning!|Hello!
+starters-v-0278|1|Ten and ten is ___.|twenty|twelve|eleven
+starters-v-0280|1|Which one is a drink?|lemonade|bread|a pear
+starters-v-0281|1|Which one is very small?|an ant|a hippo|a bus
