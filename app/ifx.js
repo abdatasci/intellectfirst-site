@@ -1073,7 +1073,7 @@
   function focusCard(c) {
     var name=c.title;
     var s=courseStats(c);
-    return catalogueCard(c, '<a class="focus-course" href="#/course/'+esc(c.id)+'"><span class="focus-book">'+esc(c.level||'IF')+'</span><span><strong>'+esc(name)+'</strong><small>'+s.d+' / '+s.n+' '+focusText('lessons','уроков','сабақ')+'</small></span><b>›</b></a>');
+    return catalogueCard(c, '<a class="focus-course" href="#/course/'+esc(c.id)+'"><span class="focus-book'+(String(c.level||'').length>3?' long':'')+'">'+esc(c.level||'IF')+'</span><span><strong>'+esc(name)+'</strong><small>'+s.d+' / '+s.n+' '+focusText('lessons','уроков','сабақ')+'</small></span><b>›</b></a>');
   }
   function focusHeader(kind,title,sub) {
     view().classList.add('if-learner-home','if-focus'); view().dataset.learner=kind==='kids'?'child':kind==='ielts'?'exam':'general';
@@ -1574,7 +1574,7 @@
       var b = $('#msub'); if (b.dataset.sure) return true;
       ex.forEach(function (e, i) { if (pick[i] == null) $('#mq' + i).classList.add('miss'); });
       b.dataset.sure = 1; b.textContent = 'Finish anyway (' + (ex.length - Object.keys(pick).length) + ' unanswered) →';
-      var m = $('#mq' + first); if (m) m.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      var m = $('#mq' + first); if (m) m.scrollIntoView({ behavior: calm() ? 'auto' : 'smooth', block: 'center' });
       return false;
     }
     $('#msub').onclick = function () { submit(false); };
@@ -1762,7 +1762,7 @@
       spans.slice(from).forEach(function (el, k) {
         try {
           var u = new SpeechSynthesisUtterance(el.textContent.trim()); u.lang = langOf(el.textContent); u.rate = .95;
-          u.onstart = function () { if (my !== tok) return; clear(); el.classList.add('on'); try { var r = el.getBoundingClientRect(); if (r.top < 90 || r.bottom > innerHeight - 110) el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {} };
+          u.onstart = function () { if (my !== tok) return; clear(); el.classList.add('on'); try { var r = el.getBoundingClientRect(); if (r.top < 90 || r.bottom > innerHeight - 110) el.scrollIntoView({ block: 'center', behavior: calm() ? 'auto' : 'smooth' }); } catch (e) {} };
           if (from + k === spans.length - 1) u.onend = function () { if (my === tok) stop(); };
           speechSynthesis.speak(u);
         } catch (e) {}
@@ -1982,7 +1982,9 @@
     confetti(score >= 50 ? 120 : 40);
     setNav('courses');
   }
+  var calm = function () { return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); };   // the phone's "reduce motion" setting
   function confetti(n) {
+    if (calm()) return;
     var c = document.createElement('canvas'); c.className = 'confetti'; c.width = innerWidth; c.height = innerHeight; document.body.appendChild(c);
     var x = c.getContext('2d'), P = []; for (var i = 0; i < n; i++) P.push({ x: Math.random() * c.width, y: -20 - Math.random() * c.height * .5, vx: (Math.random() - .5) * 3, vy: 2 + Math.random() * 4, r: Math.random() * 6.28, s: 5 + Math.random() * 6, c: ['#C9A227', '#0B2545', '#16a34a', '#2f80ed', '#ea580c', '#db2777'][i % 6] });
     var f = 0; (function tick() { f++; x.clearRect(0, 0, c.width, c.height); P.forEach(function (p) { p.x += p.vx; p.y += p.vy; p.r += .1; x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.fillStyle = p.c; x.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); x.restore(); }); if (f < 160) requestAnimationFrame(tick); else c.remove(); })();
