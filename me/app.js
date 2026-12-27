@@ -43,6 +43,8 @@
   function go(h) { if (location.hash === h) route(); else location.hash = h; }
   function role() { return ME && ME.profile && ME.profile.role; }
   function staff() { return role() === 'teacher' || role() === 'admin'; }
+  /* answer keys: the director and verified IF teachers (and paid tutors on the live site); the server decides (lib/materials.mjs, mayOpenKey) */
+  function mayKeys() { return !!(ME && ME.keys); }
   function paidActive(p) { return !!(p && p.paidUntil && Date.parse(p.paidUntil) > Date.now()); }
   function freeAcct() { var p = ME.profile; return role() === 'guest' && !paidActive(p) && !(p && p.trialUntil && Date.parse(p.trialUntil) > Date.now()); }
   var TRACKS = {
@@ -1899,13 +1901,13 @@
     h += '<section class="section"><div class="chips" style="margin-bottom:14px">' + books.map(function (m) { return '<a class="chip' + (m === cur ? ' on' : '') + '" href="#/materials/' + m.book + '">📘 ' + esc(m.title) + ' · ' + m.decks.length + '</a>'; }).join('') + '</div>';
     if (cur) {
       h += '<div class="panel wide"><h2>' + esc(cur.title) + '</h2><p class="sub">' + esc(cur.sub) + ' · ' + cur.decks.length + ' lessons of 90 minutes</p>' +
-        (cur.booklet ? '<p style="margin:10px 0 4px">' + mat(cur.booklet, '📘 Student booklet: all worksheets (PDF)') + ' ' + mat(cur.booklet + '-key', '🔑 Answer keys for the whole course (PDF)') + '</p>' : '') +
+        (cur.booklet ? '<p style="margin:10px 0 4px">' + mat(cur.booklet, '📘 Student booklet: all worksheets (PDF)') + (!ok || mayKeys() ? ' ' + mat(cur.booklet + '-key', '🔑 Answer keys for the whole course (PDF)') : '') + '</p>' : '') +
         '<div class="mrows" style="margin-top:12px">' + cur.decks.map(function (d) {
           var nm = safe(d.unit + ' ' + d.title), base = '/lessons/' + d.id + '/';
           return '<div class="mrow"><div><b>' + esc(d.unit) + ' ' + esc(d.title) + '</b><small>' + d.slides + (d.min ? ' slides · ' + d.min + ' min' : ' slides') + '' + (staff() ? ' · <a href="#/present/' + d.id + '">open in class</a>' : '') + '</small></div><div class="row" style="gap:6px;flex-wrap:wrap;justify-content:flex-end">' +
             (cur.pptx ? dl(base + 'slides.pptx?v=' + d.v, '⬇ Slides (PowerPoint)', nm + ' – slides.pptx') : '') +
             mat(d.id + '-worksheet', '⬇ Worksheet') +
-            (d.wk ? mat(d.id + '-key', '⬇ Answer key') : '') + '</div></div>';
+            (d.wk && (!ok || mayKeys()) ? mat(d.id + '-key', '⬇ Answer key') : '') + '</div></div>';
         }).join('') + '</div><p class="small" style="margin-top:12px">The PowerPoints open in PowerPoint, Keynote and Google Slides; the answers appear on click, as in IF Online Classroom. Photos are from Unsplash, credited on the slides.</p></div>';
     }
     view.innerHTML = h + '</section>';
@@ -2017,7 +2019,7 @@
         (p.book && cbFor(p.book) ? (cbFor(p.book).ready ? '<a class="btn gold sm" href="#/books/read/' + esc(cbFor(p.book).id) + '">📖 ' + (staff() ? 'Student’s book' : 'Open my coursebook') + '</a>' : '<span class="btn ghost sm off" title="The PDF is not uploaded yet">📖 Coursebook coming soon</span>') : '') +
         '<a class="btn ' + (next ? 'ghost ' : '') + 'sm" href="#/room/' + esc(p.c.id) + '">▶ ' + 'Join online lesson' + '</a>' +
         /* the course booklet from the class panel: students get the worksheets, teachers also get the separate answer keys (director, 25 Dec 2026) */
-        MATERIALS.filter(function (m) { return p.book === m.book || (p.books && p.books.indexOf(m.book) >= 0); }).map(function (m) { return matBtn(m.booklet, '📘 ' + m.title.replace(/^IF (General English )?/, '') + ' booklet (PDF)') + (staff() ? matBtn(m.booklet + '-key', '🔑 Answer keys (PDF)') : ''); }).join('') +
+        MATERIALS.filter(function (m) { return p.book === m.book || (p.books && p.books.indexOf(m.book) >= 0); }).map(function (m) { return matBtn(m.booklet, '📘 ' + m.title.replace(/^IF (General English )?/, '') + ' booklet (PDF)') + (mayKeys() ? matBtn(m.booklet + '-key', '🔑 Answer keys (PDF)') : ''); }).join('') +
         (staff() ? '<button class="btn ghost sm" data-copy="' + esc(location.origin + '/me/#/room/' + p.c.id) + '">🔗 Student link</button>' + bookPick(p.c, p.main) : '') + '</div>' +
         (p.list.length ? '<div class="decks">' + p.list.map(function (d) { var t = p.taught[d.id]; return '<a class="deck' + (t ? ' done' : '') + '" href="#/present/' + d.id + '/' + esc(p.c.id) + '"><b>' + (t ? '✓' : esc(d.unit)) + '</b><span>' + (t ? esc(d.unit) + ' · ' : '') + esc(d.title) + '</span><small>' + (t === 'earlier' ? 'Done earlier' : t ? 'Done ' + esc(t.slice(8) + '.' + t.slice(5, 7)) : d.slides + (d.min ? ' slides · ' + d.min + ' min' : ' slides') + '') + '</small></a>'; }).join('') + '</div>' : '<div class="empty">Open any lesson from the library while teaching this class and its book is pinned here.</div>') +
         '</div></details>';
@@ -2053,7 +2055,7 @@
       out.innerHTML = '<div class="libhead">' + cover(book) + '<div><div class="eyebrow">' + esc(GROUPS[groupOf(book)][0]) + '</div><h2>' + esc(bname(book)) + '</h2><p class="small">' + byBook[book].length + ' lessons · slides open here and are not downloadable</p>' +
         (staff() && COURSEBOOKS[book] ? '<div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap"><a class="btn sm" target="_blank" rel="noopener" href="/a/coursebook/?c=' + book.slice(2) + '">📘 Online coursebook ↗</a><button class="btn ghost sm" id="cbpdf" data-c="' + book.slice(2) + '">⬇ Printable PDF</button><a class="btn ghost sm" target="_blank" rel="noopener" href="/a/block-quest/?course=' + book.slice(2) + '">⛏️ Block Quest</a><a class="btn ghost sm" target="_blank" rel="noopener" href="/live/host/?bank=v-' + book.slice(2) + '">🎮 IF Live</a></div>' : '') + '</div></div>' +
         (REPLACED_BY[book] && byBook[REPLACED_BY[book]] ? '<div class="empty" style="margin:12px 0;text-align:left">These slides and this coursebook are being replaced by <b>' + esc(bname(REPLACED_BY[book])) + '</b> (' + byBook[REPLACED_BY[book]].length + ' lessons ready so far). The course in the IF App stays. <a href="#/classroom/' + REPLACED_BY[book] + '">Open the new lessons →</a></div>' : '') +
-        (byBook[book].some(function (d) { return d.ws; }) ? '<div class="empty" style="margin:12px 0;text-align:left">' + MATERIALS.filter(function (m) { return m.book === book; }).map(function (m) { return '<div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:8px">' + matBtn(m.booklet, '📘 Student booklet: all ' + byBook[book].filter(function (d) { return d.ws; }).length + ' worksheets (PDF)') + (staff() ? matBtn(m.booklet + '-key', '🔑 Answer keys, for teachers (PDF)') : '') + '</div>'; }).join('') + '<b>Worksheets (PDF, to print):</b> ' + byBook[book].filter(function (d) { return d.ws; }).map(function (d) { return '<a href="#" data-mat="' + d.id + '-worksheet">' + esc(d.unit + ' ' + d.title) + '</a>' + (d.wk && staff() ? ' (<a href="#" data-mat="' + d.id + '-key">answer key</a>)' : ''); }).join(' · ') + '</div>' : '') +
+        (byBook[book].some(function (d) { return d.ws; }) ? '<div class="empty" style="margin:12px 0;text-align:left">' + MATERIALS.filter(function (m) { return m.book === book; }).map(function (m) { return '<div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:8px">' + matBtn(m.booklet, '📘 Student booklet: all ' + byBook[book].filter(function (d) { return d.ws; }).length + ' worksheets (PDF)') + (mayKeys() ? matBtn(m.booklet + '-key', '🔑 Answer keys, for teachers (PDF)') : '') + '</div>'; }).join('') + '<b>Worksheets (PDF, to print):</b> ' + byBook[book].filter(function (d) { return d.ws; }).map(function (d) { return '<a href="#" data-mat="' + d.id + '-worksheet">' + esc(d.unit + ' ' + d.title) + '</a>' + (d.wk && mayKeys() ? ' (<a href="#" data-mat="' + d.id + '-key">answer key</a>)' : ''); }).join(' · ') + '</div>' : '') +
         '<div class="decks">' + byBook[book].map(function (d) { return deckHTML(d); }).join('') + '</div>';
       wirePdf(); tilt();
     };
@@ -3103,7 +3105,7 @@
       var key = null; try { key = (d.plain || d.store) ? null : await contentKey(d.k); } catch (e) {}
       if (!d.plain && !d.store && !key) { $('#rslides').innerHTML = '<div class="empty" style="padding:40px 10px">' + (teach ? 'Unlock the lesson slides once in <a href="#/present/' + d.id + '">IF Online Classroom</a>, then come back.' : 'These slides are not open yet. Please tell your teacher.') + '</div>'; return; }
       if (R.deck) R.deck.stop();
-      R.id = id; R.cur = { n: n || 1, s: undefined }; $('#rslides').innerHTML = stageHtml(d); if (R.onOpen) R.onOpen();
+      R.id = id; R.cur = { n: n || 1, s: undefined }; $('#rslides').innerHTML = stageHtml(d); if (R.onOpen) R.onOpen(); if (window.IFRes) IFRes.room(d.id);
       if (!teach) { var st = $('#rstate'); if (st) st.textContent = d.unit + ' · ' + d.title; }
       R.deck = await mountDeck(d, key, teach ? { start: n || 1, noFs: true, fsEl: R.ui ? document.documentElement : $('#room'), onAudio: function (m) { if (R.ch) { m.deck = R.id; R.ch.publish('aud', m).catch(function () {}); } }, posKey: posKey(id, classId), onMove: function (i, x) { publish(i, x); queuePos(classId, id, i); }, onInk: function (m) { if (R.inkCh) { m.deck = R.id; R.inkCh.publish('ink', m).catch(function () {}); } }, allowed: !!R.allow, onAllow: function (on) { R.allow = on; sendPerm(); toast(on ? 'Students can now draw on the slide' : 'Students can no longer draw'); } }
         : { start: n || 1, follow: true, noFs: true, fsEl: R.ui ? document.documentElement : $('#room'), onInk: function (m) { if (R.inkCh && R.allow) { m.deck = R.id; R.inkCh.publish('ink', m).catch(function () {}); } }, onAllowed: function () { toast('Your teacher lets you draw on the slide ✏️'); } });

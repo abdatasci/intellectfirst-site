@@ -1,0 +1,46 @@
+{
+ "id": "ge-b1-1a", "out": "demo/ge-b1-1a/slides", "label": "General English B1, Unit 1A",
+ "slides": [
+  {"k": "cover", "eb": "General English B1, Unit 1A", "h": "Jobs and working life", "p": "Work and life", "pic": "gulls"},
+  {"k": "list", "h": "By the end of this lesson", "do": "You can…", "items": ["ask for the details of a job", "interview someone, and be interviewed", "defend a choice with good reasons"]},
+
+  {"k": "q", "h": "Three numbers", "chip": "10 min, pairs", "do": "Show your numbers from task 3. Don’t explain them yet.", "items": ["Partner: guess what each number means.", "Which number would you like to change? Why?"]},
+
+  {"k": "word", "h": "Guess, reveal, say it", "chip": "15 min", "items": [["apply for", "to ask officially for a job or a place, usually in writing", "She *applied* for a job at a bank."], ["salary", "the money you earn every month from your job", "The *salary* is good, but the hours are long."]]},
+  {"k": "word", "h": "Guess, reveal, say it", "items": [["deadline", "the time or date when work must be finished", "The *deadline* for the report is Friday."], ["colleague", "a person you work with", "My *colleagues* are very helpful."]]},
+  {"k": "word", "h": "Guess, reveal, say it", "items": [["flexible", "able to change easily, for example working hours", "I have *flexible* hours, so I can start at ten."], ["remote", "done from home or another place, not at the office", "*Remote* work is popular in IT."]]},
+  {"k": "word", "h": "Guess, reveal, say it", "items": [["stressful", "making you feel worried and tired", "Exams are *stressful* for many students."], ["balance", "a good mix of different things, such as work and free time", "It’s hard to find a *balance* between work and family."]]},
+  {"k": "pair", "h": "Which words go together?", "do": "Check task 1. Click for each answer.", "items": [["apply for", "a job online"], ["earn", "a good salary"], ["miss", "a deadline"], ["work", "flexible hours"]]},
+  {"k": "pair", "h": "Which words go together?", "do": "Now say one true sentence with each phrase.", "items": [["have a very", "stressful job"], ["find a balance", "between work and family"], ["ask a", "colleague for help"], ["do a", "remote job"]]},
+  {"k": "q", "h": "True for you", "chip": "pairs", "do": "Look at your sentences from task 2.", "items": ["Read one aloud. Your partner asks “Why?”", "Whose sentence was the biggest surprise?"]},
+
+  {"k": "q", "h": "The job nobody wanted", "chip": "10 min", "do": "Read the story in task 4.", "pic": "gulls", "items": ["Why did Iris leave the bank, do you think?"]},
+  {"k": "qa", "h": "Check the details", "do": "Compare with a partner. Then click.", "items": [["What did visitors lose?", "Their sandwiches: 214 in one summer."], ["What did Iris do before?", "She worked in a bank for nine years."]]},
+  {"k": "qa", "h": "Check the details", "do": "Find the sentence that proves it.", "items": [["What is worse in the new job?", "The salary isn’t high."], ["What is better? Find two things.", "Flexible hours, a better balance, good sleep."]]},
+  {"k": "q", "h": "Would you do it?", "chip": "pairs", "items": ["Would you apply for this job?", "What would you miss most about your life now?", "What question would you ask Iris?"]},
+
+  {"k": "duo", "h": "Two jobs, one choice", "chip": "15 min, pairs", "do": "Task 5. Don’t show your half.", "pics": [["baker", "Night baker"], ["lost", "Lost property officer"]]},
+  {"k": "list", "h": "Ask for the details", "do": "Complete your table. Click for help.", "hide": true, "items": ["What are the hours?", "How much is the salary?", "What’s the problem with it?"]},
+  {"k": "list", "h": "Meet Timur, 24", "do": "He needs one of these jobs.", "items": ["He studies from six to eight, three evenings a week.", "He doesn’t like working alone.", "He’d like at least £1,500 a month."]},
+  {"k": "q", "h": "Choose for Timur", "do": "Agree with your partner.", "items": ["Which job is better for him? Give two reasons.", "What should he ask before he says yes?"]},
+
+  {"k": "list", "h": "The interview", "chip": "20 min, fours", "do": "Task 6. Two interviewers, two applicants.", "items": ["Prepare: 4 minutes", "Interview, then change roles: 6 + 6 minutes", "Decide and explain: 4 minutes"]},
+  {"k": "list", "h": "Interviewers", "do": "Choose a job. Write four questions.", "items": ["Have you ever…?", "Why do you want…?", "What do you do when…?"]},
+  {"k": "list", "h": "Applicants", "do": "You have two good reasons and one secret problem.", "items": ["I’d be good at this because…", "To be honest, I sometimes…", "Could you tell me about…?"]},
+  {"k": "q", "h": "Who gets the job?", "do": "Interviewers, tell the class.", "items": ["Which answer helped you decide?", "What was the secret problem? Is it serious?"]},
+
+  {"k": "chips", "h": "What makes a job good?", "chip": "15 min", "do": "Task 7. Put these in order for you.", "items": ["a high salary", "kind colleagues", "flexible hours", "interesting work", "a short journey", "a safe job for years"]},
+  {"k": "list", "h": "Agree on one list", "do": "Meet another pair. Change at least one thing.", "items": ["For me, … matters more than …", "I’d rather have … than …", "Good point. Let’s move it up."]},
+  {"k": "q", "h": "Think bigger", "chip": "fours", "do": "Now talk about people in general, not only about you.", "items": ["Why do some people stay in a job they don’t like?", "Will the same things matter to workers in 2050?"]},
+
+  {"k": "goals", "h": "Goals check", "chip": "5 min", "do": "Click to tick. Give one example for each.", "items": ["I asked for the details of a job.", "I took part in an interview.", "I defended my choice."]},
+  {"k": "study", "h": "Study on your own", "do": "About 25 minutes, after class.", "items": [["Must do", "Worksheet tasks 8 and 9"], ["Must do", "IF App: Unit 1, Jobs and working life"], ["Extra", "Task 10: record one minute"]]},
+
+  {"k": "q", "extra": true, "h": "Finish the sentence", "do": "Then ask your partner one more question.", "items": ["With my first salary, I bought (or I’ll buy)…", "The funniest thing a colleague or classmate has said is…", "The best advice I’ve had about work or study is…"]},
+  {"k": "q", "extra": true, "h": "Question wall 1", "do": "Pick one. Speak for 30 seconds.", "items": ["Which new word is the most useful for you? Why?", "What would you change about work in Kostanay?", "Who has a job that you couldn’t do?"]},
+  {"k": "q", "extra": true, "h": "Question wall 2", "do": "Pick one. Speak for 30 seconds.", "items": ["What’s the strangest job you’ve ever heard of?", "Should people change jobs every five years?", "Which job should a robot never do?"]},
+  {"k": "race", "extra": true, "h": "Word race", "do": "Two teams. Name the word. Then use it.", "items": [["Miss it, and your teacher won’t be happy.", "deadline"], ["It arrives once a month.", "salary"], ["You see this person every working day.", "colleague"]]},
+  {"k": "race", "extra": true, "h": "Word race", "do": "Two teams. Name the word. Then use it.", "items": [["You do this when you see a good advert.", "apply for"], ["You can do this job from a mountain.", "remote"], ["Moving house is often like this.", "stressful"]]},
+  {"k": "race", "extra": true, "h": "Word race: last two", "do": "Two teams. Name the word. Then use it.", "items": [["A gymnast’s body is like this.", "flexible"], ["You need it on a bicycle and in your life.", "balance"]]}
+ ]
+}

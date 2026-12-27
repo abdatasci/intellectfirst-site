@@ -1,0 +1,77 @@
+{
+  "about": "Lesson resources: one entry per lesson, keyed <course>/<unit>/<lesson>. app = IF App lessons, deck = classroom slides, speaking = 30-minute speaking session (online/speaking-decks.json). files: names in the private store 'materials' (netlify/lib/materials.mjs), never in this public repository; a name ending in -key opens for the director and verified teachers only; <course>-u<n>-booklet is the student booklet of a whole unit. The browser keeps a short map in resources.js; tests/qa/resources checks that the two agree.",
+  "lessons": {
+    "ge-b1/u1/a": {
+      "title": "Jobs and working life",
+      "course": "General English B1",
+      "app": "ge-b1/u1/v",
+      "deck": "ge-b1-1a",
+      "speaking": "ge-b1/u1",
+      "files": [
+        { "id": "ge-b1-1a-worksheet", "title": "Student worksheet", "note": "5 pages, A4" },
+        { "id": "ge-b1-u1-booklet", "title": "Unit 1 booklet", "note": "All three lessons, 18 pages, A4" },
+        { "id": "ge-b1-1a-key", "title": "Teacher’s guide and answer key", "note": "2 pages, A4" }
+      ]
+    },
+    "ge-b1/u1/b": {
+      "title": "The story behind it",
+      "course": "General English B1",
+      "app": "ge-b1/u1/g",
+      "deck": "ge-b1-1b",
+      "speaking": "ge-b1/u1",
+      "files": [
+        { "id": "ge-b1-1b-worksheet", "title": "Student worksheet", "note": "6 pages, A4" },
+        { "id": "ge-b1-u1-booklet", "title": "Unit 1 booklet", "note": "All three lessons, 18 pages, A4" },
+        { "id": "ge-b1-1b-key", "title": "Teacher’s guide and answer key", "note": "2 pages, A4" }
+      ]
+    },
+    "ge-b1/u1/c": {
+      "title": "Is the office dead?",
+      "course": "General English B1",
+      "app": "ge-b1/u1/r",
+      "deck": "ge-b1-1c",
+      "speaking": "ge-b1/u1",
+      "files": [
+        { "id": "ge-b1-1c-worksheet", "title": "Student worksheet", "note": "5 pages, A4" },
+        { "id": "ge-b1-u1-booklet", "title": "Unit 1 booklet", "note": "All three lessons, 18 pages, A4" },
+        { "id": "ge-b1-1c-key", "title": "Teacher’s guide and answer key", "note": "2 pages, A4" }
+      ]
+    },
+    "ge-c2/u1/a": {
+      "title": "Say it without saying it",
+      "course": "General English C2",
+      "app": "ge-c2/u1/v",
+      "deck": "ge-c2-1a",
+      "speaking": "ge-c2/u1",
+      "files": [
+        { "id": "ge-c2-1a-worksheet", "title": "Student worksheet", "note": "5 pages, A4" },
+        { "id": "ge-c2-u1-booklet", "title": "Unit 1 booklet", "note": "All three lessons, 17 pages, A4" },
+        { "id": "ge-c2-1a-key", "title": "Teacher’s guide and answer key", "note": "2 pages, A4" }
+      ]
+    },
+    "ge-c2/u1/b": {
+      "title": "What I’m really saying",
+      "course": "General English C2",
+      "app": "ge-c2/u1/g",
+      "deck": "ge-c2-1b",
+      "speaking": "ge-c2/u1",
+      "files": [
+        { "id": "ge-c2-1b-worksheet", "title": "Student worksheet", "note": "5 pages, A4" },
+        { "id": "ge-c2-u1-booklet", "title": "Unit 1 booklet", "note": "All three lessons, 17 pages, A4" },
+        { "id": "ge-c2-1b-key", "title": "Teacher’s guide and answer key", "note": "2 pages, A4" }
+      ]
+    },
+    "ge-c2/u1/c": {
+      "title": "The trouble with idioms",
+      "course": "General English C2",
+      "app": "ge-c2/u1/r",
+      "deck": "ge-c2-1c",
+      "speaking": "ge-c2/u1",
+      "files": [
+        { "id": "ge-c2-1c-worksheet", "title": "Student worksheet", "note": "5 pages, A4" },
+        { "id": "ge-c2-u1-booklet", "title": "Unit 1 booklet", "note": "All three lessons, 17 pages, A4" },
+        { "id": "ge-c2-1c-key", "title": "Teacher’s guide and answer key", "note": "2 pages, A4" }
+      ]
+    }
+  }
+}
