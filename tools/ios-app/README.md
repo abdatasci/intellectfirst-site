@@ -31,9 +31,10 @@ A push to `feature/ios-app` builds the app on a cloud Mac and tests it on an iPh
 
 - `test/ios/PlayTests.swift` real touches by Apple's XCUITest. `testFinish` plays whole games, `testRelease…` checks touch, saved progress, rotation and accessibility on the app exactly as built
 - `test/qa/brain.js` says where the next sensible touch is; it never presses anything itself. `test/qa/copy.mjs` adds it to a copy of the built app, never to the app. `node test/qa/play.mjs <copy> <games> phone|ipad` does the same in a browser (`FAST=1` for a quick check of the logic)
-- `test/ios/run.sh … offline` cuts the Mac's network during the test, because a simulator has no airplane switch
+- `test/ios/run.sh … offline` cuts the Mac's network during the test, because a simulator has no airplane switch. It comes back for 25 seconds every 5 minutes, or GitHub drops the job; the app's own connections are watched all the time (expected: none)
 - `test/ios/audit.sh` looks inside the unsigned Release build for adverts, purchases, tracking, sign-in, permissions and demo words
 - `./archive.sh <folder>` packs the source with everything needed to build it offline, and writes its SHA-256
+- `ios/App/App/CapacitorView.swift` tells every page the real safe area, because the web view sometimes says 0 and the top buttons then slide under the iPhone's clock
 
 Before merging to main, leave the workflow out or add `.github` to SKIP in `scripts/build.mjs`, or it is copied to the website.
 
