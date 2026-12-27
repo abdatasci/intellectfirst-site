@@ -23,6 +23,7 @@ const r = await IFRewards().me();
 `r.data`:
 
 ```
+active   true|false: does the wallet count at the moment? false: show nothing about earning points
 contract 1, today 'YYYY-MM-DD' (Kostanay, the server's clock), learner { name }
 points   { balance, today, dayMax, meaning: 'practice' }
 streak   { days, today: true|false, best, week: [{ day, done } × 7] }
@@ -53,7 +54,7 @@ Rules for every app:
 | `POST practice/finish` | `{ ticket, answers }` | `{ right, of, pct, counted }`; `fast`, `late`, `used`, `ticket` |
 | `POST request` | `{ tier, invoice, key }` | the request; `points`, `month-used`, `no-stack`, `not-renewal`, `period`, `invoice`, `restricted`, `redemption-off` |
 | `POST cancel` | `{ id }` | the request |
-| `POST coupon/use` | `{ code, invoice }` | the request; `used`, `expired`, `no-stack`, `invoice-closed`, `invoice-write` (nothing changed, try again) |
+| `POST coupon/use` | `{ code, invoice }` | the request; `used`, `expired`, `no-stack`, `invoice-closed`, `invoice-issued`, `too-late`, `invoice-write` (nothing changed, try again) |
 
 `key` is a random text made once per form, so that a repeated send is the same request.
 
@@ -127,12 +128,24 @@ Every activity needs the same five things. Whoever connects one adds a small fil
 
 Suggested order: IELTS writing, Test Centre, IELTS vocabulary, app lessons, then IELTS reading and listening. New events share the daily and monthly limits.
 
+## The start date
+
+Nothing counts until a start is set (`start.mjs`). There is no start by default, no setting that begins one, and no route for real accounts.
+
+- The start is now or later, by the server's clock. Once it has passed, it cannot be moved.
+- Only what happens after it counts. With an exact time (practice, tests): from that moment. With only a day (lessons, homework): from the next full day in
+  Kostanay, because nobody can tell whether a lesson on the day of the start was before it.
+- While the wallet is switched off nothing is added, requested, checked, approved or used, and that time never counts later. Corrections still take points
+  back, and a request can still be refused or cancelled.
+- A test world can "rehearse": pretend that it began long ago, because its made-up lessons lie in the past. That works in a test world only.
+
 ## From points to a discount
 
 ```
 new → waiting → checked → approved → applying → applied → returned
         (student)  (manager)  (director: coupon)  (student uses it)   (invoice cancelled or refunded)
 refused / cancelled / expired: possible until the coupon is used; the points come back
+applied → returned also when used points were taken back while the invoice was still a draft
 ```
 
 - Points go on hold with the request and are used only after the invoice has the discount.
@@ -141,8 +154,14 @@ refused / cancelled / expired: possible until the coupon is used; the points com
 - The amount is worked out on the server from the fee on the invoice, never above what was approved.
 - Rules changed before approval: the request has to be made again. After approval: the coupon keeps what was approved. Switched off: nothing can be used.
 - The storage has no transaction over several records. The request is locked first (`applying`, with an attempt number), then the invoice, then the
-  wallet. A failed write is rolled back, and the failed attempt can never be written later. If the storage is down, the coupon stays locked until the next
-  try or **Repair**. **Check the books** compares wallets, requests, invoices and the monthly total.
+  wallet. The invoice decides. A failed write is rolled back, and the failed attempt can never be written later: it is closed on the invoice before the
+  coupon is free again. One attempt has a time limit (`applyMinutes`); after it the student's next step or **Repair** closes it. **Check the books** compares wallets, requests, invoices and the monthly total.
+- Invoices go draft → issued → paid → refunded. A coupon goes on or off a draft only. Leaving the draft seals amount, discount and total; **Check the
+  books** finds any later change. The marks are read again just before an invoice is issued.
+- Used points are taken back when a mark is corrected. If the balance and the points on hold no longer cover them, coupons are taken off drafts, the newest
+  first, and the academy's monthly promise becomes free. An issued invoice stays: the balance stays below zero and blocks new requests.
+- The discount is a multiple of `roundStep`, rounded `down` or to the `nearest`, never above the limit. A coupon keeps the rounding it was approved with.
+- An approval that stopped half way keeps its place in the monthly limit until somebody approves again or refuses. The check names it.
 - A full cancellation or refund gives the points back once. A part refund is left to a person.
 
 ## What billing must offer before this can be real
@@ -152,6 +171,40 @@ and write back whole, without a check for changes in between. Two of them saving
 be connected to it as it is. Needed:
 
 1. one record per student and month (or compare-and-swap for every writer of payments);
-2. a permanent invoice id, a status (open, paid, cancelled, refunded) and a mark for renewals;
+2. a permanent invoice id, a status (draft, issued, paid, cancelled, refunded) and a mark for renewals;
 3. a separate field for this discount, which the monthly job never copies forward and receipts show on its own line;
 4. every way of changing a fee, discount, refund or cancellation going through the same checks.
+
+## From the first version to this one: nothing to run
+
+There is no migration script, and none is needed. A record without the new fields is read as it is and never rewritten:
+
+| Old record | What it means now |
+|---|---|
+| no start date | off: nothing is added, asked, approved or used |
+| money settings without `roundStep`, `roundMode`, `applyMinutes` | off, not guessed |
+| an invoice with status `open` | takes no coupon, because nobody knows whether the family has seen it; a person can still mark it paid or cancelled |
+| an old request or coupon | readable, its signature and amount stay valid; usable only after a start and only on a draft |
+
+The test compares every record byte for byte before and after reading, syncing, checking and repairing. Going back to the first version: do it only while no
+coupon is on an invoice, because that version does not know drafts, issued invoices or the start date and would count records of the last 45 days.
+
+## Still to be shown before anything real
+
+These cannot be answered by tests on one computer. None is done, and each needs the director's approval.
+
+**Storage**
+1. The same checks against real Netlify Blobs, in a store made only for this and with made-up records: does the service compare and write in one step when
+   several functions write at the same moment, does every read bring a version, how old can a list be.
+2. The time one step takes there. The client waits 5 seconds before it repeats a lost request, up to 5 times; a function can be stopped before that. `applyMinutes`
+   must be longer than the longest function.
+3. A store for the live site, a signing key kept outside that store, a copy to restore from, and a practised restore.
+4. Repair and the check of the books on a schedule, and who is told when they find something.
+
+**Supervised trial**
+5. Billing with drafts, issued invoices and one record per student and month (below). Today's payments have none of these.
+6. School sign-in connected (`identity.mjs`), with two different people for the check and the approval.
+7. Only sources that are ready, read from the real register without writing to it.
+8. All money settings and the start date set by the director, in writing; a named person who watches; a way to stop (it exists) and to tell families.
+9. A dry run beside the real invoices that writes no discount, compared by hand.
+10. A security review.

@@ -20,8 +20,9 @@ export async function finish(uid, id, answers) {
   const qs = SETS[t.set].qs; if (!Array.isArray(answers) || answers.length !== qs.length) throw err('answers');
   const secs = (clock.now() - t.at) / 1000, right = qs.filter((q, i) => answers[i] === q[2]).length, pct = Math.round(right / qs.length * 100);
   if (secs > RULES.practice.minutes * 60) throw err('late', 409); if (secs < RULES.practice.minSeconds) throw err('fast', 429);
-  await change('t/' + id, x => { if (x.used) throw err('used', 409); return { ...x, used: true, pct }; });   // one ticket, one result: a second send stops here (and a crash after this line pays nothing, never twice)
+  const send = randomBytes(9).toString('base64url');
+  await change('t/' + id, x => { if (x.used === send) return undefined; if (x.used) throw err('used', 409); return { ...x, used: send, pct }; });   // one ticket, one result: a second send stops here (and a crash after this line pays nothing, never twice)
   const day = dayOf(t.at);
-  const got = pct >= RULES.practice.pass ? (await award(uid, { id: `practice:${t.set}:${day}`, kind: 'practice', day, points: RULES.pay.practice }, 'practice')).entry : null;   // each set pays once a day
+  const got = pct >= RULES.practice.pass ? (await award(uid, { id: `practice:${t.set}:${day}`, kind: 'practice', day, at: new Date(t.at).toISOString(), points: RULES.pay.practice }, 'practice')).entry : null;   // each set pays once a day
   return { right, of: qs.length, pct, counted: !!got };
 }

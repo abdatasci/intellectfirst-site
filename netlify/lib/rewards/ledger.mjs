@@ -7,6 +7,7 @@ import { createHmac } from 'node:crypto';
 import { get, putNew, change, secret, clock, dayOf, nap, err } from './store.mjs';
 import { RULES } from './rules.mjs';
 import { mayPay } from './sources.mjs';
+import { spans, scopeOf, counts, firstDay } from './start.mjs';
 
 const K = (uid, n) => `e/${uid}/${String(n).padStart(6, '0')}`;
 export const blank = () => ({ n: 0, hash: '', pts: 0, held: 0, spent: 0, ev: {}, day: {}, mon: {}, red: {}, open: {}, used: {} });
@@ -47,11 +48,14 @@ async function append(uid, make) {
   throw err('busy', 503);
 }
 
-/** Pay one verified event, once. The points are cut to what is left of the day and month limits; the result is final, even when it is 0. */
+/** Pay one verified event, once. The points are cut to what is left of the day and month limits; the result is final, even when it is 0.
+    An event from before the start date, or while the wallet is off, pays nothing. One that was paid before can be corrected at any time. */
 export const award = async (uid, ev, by) => {
   if (!mayPay(ev.kind) || !String(ev.id).startsWith(ev.kind + ':') || !Number.isInteger(ev.points) || ev.points < 1 || ev.points > RULES.pay[ev.kind] || !/^\d{4}-\d{2}-\d{2}$/.test(ev.day || '') || ev.day > dayOf()) throw err('event');   // the last gate: whatever code calls this, an unknown source or a larger amount pays nothing
+  if (ev.at !== undefined) { const t = Date.parse(ev.at); if (!(t <= clock.now()) || dayOf(t) !== ev.day) throw err('event'); }
+  const on = await spans(scopeOf(uid));
   return append(uid, s => {
-  const had = s.ev[ev.id]; if (had && had.on) return null;
+  const had = s.ev[ev.id]; if (had ? had.on : !counts(on, ev)) return null;
   const month = ev.day.slice(0, 7), left = Math.max(0, Math.min(RULES.dayMax - (s.day[ev.day] || 0), RULES.monthMax - (s.mon[month] || 0))), pts = Math.min(ev.points, left);
   return { type: 'award', ref: ev.id, kind: ev.kind, day: ev.day, pts, asked: ev.points, turn: (had ? had.turn : 0) + 1, by };
   });
@@ -107,6 +111,7 @@ export async function audit(uid) {
     if (e.type === 'reverse') paid[e.ref] = 0;
     try { fold(s, e); } catch { bad.push(`entry ${e.seq}: has nothing to act on`); }
   }
+  const from = firstDay(await spans(scopeOf(uid))); if (Object.values(s.ev).some(a => !from || a.day < from)) bad.push(from ? `points for days before the start (${from})` : 'points were counted, but there is no start date');
   for (const [d, v] of Object.entries(s.day)) if (v > RULES.dayMax) bad.push(`${d}: over the day limit`);
   for (const [m, v] of Object.entries(s.mon)) if (v > RULES.monthMax) bad.push(`${m}: over the month limit`);
   if (s.held !== Object.values(s.open).reduce((a, h) => a + h.pts, 0)) bad.push('points on hold do not match the open requests');

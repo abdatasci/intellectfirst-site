@@ -2,6 +2,7 @@
 import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 import { get, putNew, change, keys, secret, clock, dayOf, err } from './store.mjs';
 import { RULES, readTerms } from './rules.mjs';
+import * as S from './start.mjs';
 import * as I from './invoices.mjs';
 import { CODE, grade, completions } from './testcentre.mjs';
 
@@ -53,8 +54,11 @@ export const tests = async w => Promise.all((await keys(at(w, 't/'))).sort().map
 /** Every test this student really finished: the event list for the wallet. */
 export const testEvents = async (w, p) => (await completions(reader(w), [p.uid], { now: clock.now(), from: new Date(clock.now() - (RULES.backDays + 1) * 864e5).toISOString(), isKnown: u => WHO_IDS.some(k => person(w, k).uid === u) })).map(e => ({ ...e, day: dayOf(Date.parse(e.at)) }));
 /* money settings of one test world: off until its made-up director types invented numbers in. Never written in this public repository. */
-export const terms = async w => { const t = await get('terms/' + w); return readTerms(t ? t.terms : process.env.REWARDS_TEST_TERMS); };
-export async function setTerms(w, t) { if (t !== null && !readTerms(t).enabled) throw err('terms'); await change('terms/' + w, () => ({ terms: t })); return readTerms(t); }
+/** The start date of one test world. how: 'now', 'rehearsal' (as if it had started long ago, because the made-up lessons lie in the past) or 'stop'. */
+export async function begin(w, who, how) { const s = S.demoScope(w); if (how === 'now') await S.setStart(s, who, clock.now()); else if (how === 'rehearsal') await S.rehearse(s, who); else if (how === 'stop') await S.stop(s, who); else throw err('start'); return { on: await started(w) }; }
+export const started = w => S.active(S.demoScope(w));
+export const terms = async w => { if (!await started(w)) return readTerms(null); const t = await get('terms/' + w); return readTerms(t ? t.terms : process.env.REWARDS_TEST_TERMS); };
+export async function setTerms(w, t) { if (t !== null && !readTerms(t).enabled) throw err('terms'); if (t !== null && !await started(w)) throw err('not-started', 409); await change('terms/' + w, () => ({ terms: t })); return readTerms(t); }
 export const records = async w => (await get('src/' + w)) || (await invoices(w), await centre(w), change('src/' + w, x => x ? undefined : first()));
 /** The test teacher changes a made-up mark: {what:'lesson', sid, day, mark} or {what:'homework', sid, id, mark}, confirm an IELTS essay
     {what:'ielts', sid, id}, or fill in two months of made-up lessons {what:'history', sid} so that there are enough points to try a request. */

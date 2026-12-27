@@ -19,7 +19,7 @@ const bill = i => ({ id: i.id, sid: i.sid, month: i.month, kind: i.kind, fee: i.
 /** Who may call what. A path that is not in this list does not exist. */
 const ALLOW = { me: ['student'], history: ['student'], sync: ['student'], 'practice/start': ['student'], 'practice/finish': ['student'], tests: ['student'], 'test/open': ['student'], 'test/send': ['student'], request: ['student'], cancel: ['student'], 'coupon/use': ['student'],
   marks: ['teacher'], mark: ['teacher'], queue: ['manager', 'director'], wallet: ['manager', 'director'], check: ['manager'], 'invoice/status': ['manager'], 'invoice/discount': ['manager'],
-  decide: ['director'], reconcile: ['director'], repair: ['director'], 'demo/terms': ['director'], sources: ['student', 'teacher', 'manager', 'director'] };
+  decide: ['director'], reconcile: ['director'], repair: ['director'], 'demo/terms': ['director'], 'demo/start': ['director'], sources: ['student', 'teacher', 'manager', 'director'] };
 const READ = ['me', 'tests', 'history', 'marks', 'queue', 'wallet', 'reconcile', 'sources'];
 /** The one place that says who is asking. Test versions: a signed made-up person. For real accounts see principal() in identity.mjs: not connected. */
 const who = req => D.user(req.headers.get('x-if-demo'));
@@ -27,11 +27,11 @@ const who = req => D.user(req.headers.get('x-if-demo'));
 /** What every app shows about the signed-in student: the same answer for IF English, Kids, IELTS and Games. Takes nothing from the request. */
 async function me(p, T) {
   const today = dayOf(), s = await L.load(p.uid), w = p.world;
-  const out = { contract: CONTRACT, test: true, learner: { name: p.name }, today, points: { balance: s.pts, today: s.day[today] || 0, dayMax: RULES.dayMax, meaning: 'practice' }, streak: L.streak(s, today), practice: P.SET_IDS, money: T.enabled && !p.paused };
+  const out = { contract: CONTRACT, test: true, active: await D.started(w), learner: { name: p.name }, today, points: { balance: s.pts, today: s.day[today] || 0, dayMax: RULES.dayMax, meaning: 'practice' }, streak: L.streak(s, today), practice: P.SET_IDS, money: T.enabled && !p.paused };
   if (!out.money) return out;   // until launch: points and streak only. No value, limit, coupon or invoice is even mentioned
   const bills = (await I.all(w)).filter(i => i.sid === p.sid), now = today.slice(0, 7);
   return { ...out, points: { ...out.points, onHold: s.held, used: s.spent }, tiers: T.tiers.map(t => ({ points: t.points, percent: t.basisPoints / 100, maxTenge: T.maxTenge })), couponDays: T.couponDays,
-    invoices: bills.filter(i => i.month >= now).map(i => ({ ...bill(i), sid: undefined, canUse: i.status === 'open' && i.kind === 'renewal' && !i.disc && !i.reward && !s.red[i.month], offers: T.tiers.map(t => ({ points: t.points, tenge: discount(i.fee, t.basisPoints, T.maxTenge) })) })), requests: (await R.requests(w)).filter(r => r.uid === p.uid).map(mine) };
+    invoices: bills.filter(i => i.month >= now).map(i => ({ ...bill(i), sid: undefined, canUse: i.status === 'draft' && i.kind === 'renewal' && !i.disc && !i.reward && !s.red[i.month], offers: T.tiers.map(t => ({ points: t.points, tenge: discount(i.fee, t.basisPoints, T.maxTenge, T) })) })), requests: (await R.requests(w)).filter(r => r.uid === p.uid).map(mine) };
 }
 
 export default async (req, context) => {
@@ -53,7 +53,8 @@ export default async (req, context) => {
     // the student: everything is about the signed-in account; an id, amount or balance in the request is never used
     if (path === 'me') return json(await me(p, T));
     if (path === 'history') return json({ entries: (await L.entries(p.uid)).reverse().slice(0, 50).filter(e => T.enabled || ['award', 'reverse'].includes(e.type)).map(e => ({ at: e.at, type: e.type, kind: e.kind, day: e.day, points: e.pts })) });
-    if (path === 'sync') return json(await L.sync(p.uid, schoolEvents(p.sid, rec, today, await D.testEvents(w, p)), today));
+    const recount = async s => { const r = await L.sync(s.uid, schoolEvents(s.sid, rec, today, await D.testEvents(w, s)), today); if (!r.more) await R.tidy(w, s.uid).catch(e => console.error('rewards tidy', e.code || e.message)); return r; };
+    if (path === 'sync') return json(await recount(p));
     if (path === 'practice/start') return json(await P.start(p.uid, b.set));
     if (path === 'practice/finish') return json(await P.finish(p.uid, b.ticket, b.answers));
     if (path === 'tests') return json({ tests: await D.tests(w) });
@@ -66,13 +67,15 @@ export default async (req, context) => {
     // staff
     if (path === 'marks') return json({ students: people.map(s => ({ sid: s.sid, name: s.name })), attendance: rec.attendance, homework: rec.homework, ielts: rec.ielts });
     if (path === 'mark') { await D.mark(w, b); return json({ ok: true }); }
-    if (path === 'queue') return json({ redemption: T.enabled, terms: T, rules: RULES, students: await Promise.all(people.map(async s => { const x = await L.load(s.uid); return { who: s.uid.split('-').pop(), sid: s.sid, name: s.name, ...L.summary(x), streak: L.streak(x, today).days }; })), requests: (await R.requests(w)).map(({ coupon: c, ...r }) => ({ ...r, coupon: c ? { code: c.code, exp: c.exp } : null })), invoices: (await I.all(w)).map(bill) });
+    if (path === 'queue') return json({ active: await D.started(w), redemption: T.enabled, terms: T, rules: RULES, students: await Promise.all(people.map(async s => { const x = await L.load(s.uid); return { who: s.uid.split('-').pop(), sid: s.sid, name: s.name, ...L.summary(x), streak: L.streak(x, today).days }; })), requests: (await R.requests(w)).map(({ coupon: c, ...r }) => ({ ...r, coupon: c ? { code: c.code, exp: c.exp } : null })), invoices: (await I.all(w)).map(bill) });
     if (path === 'wallet') { const s = people.find(x => x.uid.split('-').pop() === url.searchParams.get('who')); if (!s) throw err('student', 404); return json({ name: s.name, entries: (await L.entries(s.uid)).reverse().slice(0, 200) }); }
     if (path === 'check') return json(await R.check(T, w, p, b.id));
     if (path === 'decide') { if (typeof b.approve !== 'boolean') throw err('approve'); return json(await R.decide(T, w, p, b.id, b.approve, b.why)); }
+    if (path === 'invoice/status' && b.status === 'issued') { const i = await I.find(w, b.id), s = i && people.find(x => x.sid === i.sid); if (s) while ((await recount(s)).more); return json(bill(await R.issue(w, b.id))); }   // the marks are read again first
     if (path === 'invoice/status') { const i = await I.setStatus(w, b.id, b.status); await R.settle(w, b.id); return json(bill(await I.find(w, i.id))); }
     if (path === 'invoice/discount') return json(bill(await I.setDiscount(w, b.id, b.disc)));
     if (path === 'demo/terms') return json(await D.setTerms(w, b.terms ?? null));
+    if (path === 'demo/start') return json(await D.begin(w, p, b.how));
     if (path === 'repair') return json({ did: await R.repair(w) });
     if (path === 'reconcile') {
       const bad = []; for (const s of people) bad.push(...(await L.audit(s.uid)).bad.map(x => `${s.name}: ${x}`));
