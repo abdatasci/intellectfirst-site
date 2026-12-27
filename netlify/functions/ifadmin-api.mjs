@@ -491,6 +491,7 @@ export default async (req) => {
       if (!/^[\w-]+$/.test(sid) || !/^\d{4}-\d{2}$/.test(month)) return fail(400, 'bad');
       const { receiptsFor } = await import('../lib/payreceipt.mjs'); return json({ sid, month, receipts: await receiptsFor(sid, month) });
     }
+    if (path === 'receipt/silent-correct') return fail(403, 'director-signin');   // the director in person only, never with the key (lib/paycorrect.mjs)
     if (path === 'receipt/quietfix' && method === 'POST') {   // the director's correction of a duplicate entry, without a message to the family
       const b = await req.json().catch(() => ({})); const { quietCorrect } = await import('../lib/payreceipt.mjs');
       const r = await quietCorrect({ sid: b.sid, month: b.month, nos: b.nos, expect: b.expect, patch: b.patch, reason: b.reason, by: 'Director (via Claude)' });
@@ -635,6 +636,18 @@ export default async (req) => {
   // results, but never the school's expenses or financial reports (director, 23 Dec 2026). The sync-key routes above are unchanged.
   const director = profile.teacherId === 't-abdoulie', HIDDEN = director ? [] : ['expenses'];
   const shown = c => !HIDDEN.includes(c);
+  // A paid amount that was typed too high, corrected without a message to anybody (lib/paycorrect.mjs). Only the director, signed in.
+  if (path === 'receipt/silent-correct') {
+    if (!director) return fail(403, 'director');
+    const { lookAt, silentCorrect } = await import('../lib/paycorrect.mjs');
+    let r; if (method === 'GET') r = await lookAt(url.searchParams.get('sid'), url.searchParams.get('month'));
+    else if (method === 'POST') {
+      const from = req.headers.get('origin'); if (from && from !== url.origin) return fail(403, 'origin');
+      if (!/^application\/json/.test(req.headers.get('content-type') || '')) return fail(415, 'json');
+      r = await silentCorrect(await req.json().catch(() => null), { uid: user.id });
+    } else return fail(405, 'method');
+    return json(r, r.ok ? 200 : r.error === 'bad' ? 400 : r.error === 'unfinished' ? 503 : 409);
+  }
 
   if (path === 'app' && method === 'GET') {
     let html; try { html = await appHtml(); } catch (e) { console.error('ifadmin decrypt', e?.message); html = null; }

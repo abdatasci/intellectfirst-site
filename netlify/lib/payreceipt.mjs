@@ -46,27 +46,47 @@ const TXT = {
 
 /* ---------- ledger ---------- */
 export const listAll = async () => (await S().get('rcpt/list', { type: 'json' })) || [];
-const saveList = l => S().setJSON('rcpt/list', l.slice(-2000));
+/** Changes the receipt list: fn(L) works on the newest list and it is saved only if nobody saved in between; otherwise fn runs again. So fn must give the
+ *  same result when its change is already there, and must not send anything. fn returns false when there is nothing to save, and throws to refuse. */
+export async function changeList(fn) {
+  let lost = null;
+  for (let i = 0; i < 15; i++) {
+    if (i) await new Promise(r => setTimeout(r, 15 + Math.random() * 40 * (i + 1)));
+    let cur; try { cur = await S().getWithMetadata('rcpt/list', { type: 'json' }); } catch (e) { lost = e; continue; }
+    const L = (cur && cur.data) || []; if (cur && !cur.etag) throw payError('busy', 'The storage gave no version of the receipt list. Nothing was saved.');
+    if (fn(L) === false) return;
+    try { if ((await S().setJSON('rcpt/list', L.slice(-2000), cur ? { onlyIfMatch: cur.etag } : { onlyIfNew: true }))?.modified) return; } catch (e) { lost = e; }
+  }
+  throw payError(lost ? 'unsure' : 'busy', 'The receipt list could not be saved.');
+}
+const markIn = (no, change) => changeList(L => { const x = L.find(y => y.no === no); if (!x) return false; Object.assign(x, change); });
+const addRec = rec => changeList(L => { if (L.some(x => x.no === rec.no)) return false; L.push(rec); });
 /** The first time: every payment already in IF Admin counts as covered, so old payments get no receipts. */
-async function base(P) {
+export async function base(P) {
   let b = await S().get('rcpt/base', { type: 'json' });
   if (b) return b;
   P = P || await coll('payments'); b = {};
   for (const [m, d] of Object.entries(P)) for (const [sid, r] of Object.entries(d?.rows || {})) if (+r.paid > 0) (b[m] ||= {})[sid] = +r.paid;
   await S().setJSON('rcpt/base', b); return b;
 }
-const covered = (B, L, sid, m) => (+(B[m] || {})[sid] || 0) + L.filter(x => x.sid === sid && x.month === m && !x.void).reduce((s, x) => s + x.amount, 0);
-async function lock(key) {
+export const covered = (B, L, sid, m) => (+(B[m] || {})[sid] || 0) + L.filter(x => x.sid === sid && x.month === m && !x.void).reduce((s, x) => s + x.amount, 0);
+export async function lock(key) {
   const k = 'rcpt/lock/' + key, r = await S().set(k, String(Date.now()), { onlyIfNew: true });
   if (r && r.modified === false) { const t = +(await S().get(k)) || 0; if (Date.now() - t < 120e3) return false; await S().set(k, String(Date.now())); }
   return true;
 }
-const unlock = key => S().delete('rcpt/lock/' + key).catch(() => {});
-async function nextNo() {
-  const y = today().slice(0, 4), seq = (await S().get('rcpt/seq', { type: 'json' })) || {};
-  seq[y] = (+seq[y] || 0) + 1; await S().setJSON('rcpt/seq', seq);
-  return `IF-${y}-${String(seq[y]).padStart(4, '0')}`;
+export const unlock = key => S().delete('rcpt/lock/' + key).catch(() => {});
+export async function nextNo() {   // two receipts made at the same moment never get the same number
+  const y = today().slice(0, 4);
+  for (let i = 0; i < 15; i++) {
+    if (i) await new Promise(r => setTimeout(r, 15 + Math.random() * 40 * (i + 1)));
+    const cur = await S().getWithMetadata('rcpt/seq', { type: 'json' }), seq = (cur && cur.data) || {}; seq[y] = (+seq[y] || 0) + 1;
+    if ((await S().setJSON('rcpt/seq', seq, cur ? { onlyIfMatch: cur.etag } : { onlyIfNew: true }))?.modified) return `IF-${y}-${String(seq[y]).padStart(4, '0')}`;
+  }
+  throw payError('busy', 'No receipt number could be taken.');
 }
+/** A silent correction (lib/paycorrect.mjs) that has begun and not ended for this student and month. */
+export const openFix = key => S().get('rcpt/fix/' + key, { type: 'json' });
 export function verifyToken(no) {
   const k = env('IFADMIN_SYNC_KEY') || env('TELEGRAM_BOT_TOKEN');
   return createHmac('sha256', k || 'if').update('rcpt|' + no).digest('hex').slice(0, 16);
@@ -142,6 +162,7 @@ export async function makePdf(r) {
   T('Квитанция об оплате', W - M, H - 65, serifI, 8.6, SOFT, { align: 'right' });
   T('No. ' + r.no, W - M, H - 80, sansB, 9, INK, { align: 'right' });
   T('Issued / Выдана: ' + dmy(r.date), W - M, H - 92, sans, 7.2, SOFT, { align: 'right' });
+  if (r.corrects) T('Corrected; replaces / Исправлена; заменяет: ' + r.corrects, W - M, H - 101, sans, 6, SOFT, { align: 'right' });
   pg.drawRectangle({ x: M, y: H - 106, width: W - 2 * M, height: 1.4, color: GOLD });
   // received from
   let y = H - 128;
@@ -212,7 +233,7 @@ export async function makePdf(r) {
 }
 
 /* ---------- issuing ---------- */
-async function details(sid, month, P) {
+export async function details(sid, month, P) {
   const [St, G] = await Promise.all([coll('students'), coll('groups')]), s = St[sid] || {};
   const row = ((P[month] || {}).rows || {})[sid] || {};
   const gs = (s.gs && s.gs.length ? s.gs : [s.g]).filter(Boolean).map(g => (G[g] || {}).n || g).join(', ');
@@ -250,6 +271,8 @@ export async function settle(sid, month, opt = {}) {
   if (!tgToken()) return out;
   if (!(await lock(key))) return out;
   try {
+    // a silent correction that was cut off is ended first; until then nothing is issued, cancelled or sent for this row
+    if (await openFix(key)) { const { finishFix } = await import('./paycorrect.mjs'); if (!(await finishFix(key))) { out.held = true; return out; } }
     const P = await coll('payments'), B = await base(P), L = await listAll();
     const row = ((P[month] || {}).rows || {})[sid], paid = +(row?.paid) || 0, cov = covered(B, L, sid, month);
     if (paid > cov) {
@@ -258,9 +281,9 @@ export async function settle(sid, month, opt = {}) {
       if (+row.lessons) rec.lessons = +row.lessons;
       const bytes = await makePdf({ ...rec, group: d.group, fee: +row.due || 0, disc: +row.disc || 0, paidTotal: paid });
       await R().set('pdf/' + no, bytes, { metadata: { type: 'application/pdf' } });
-      L.push(rec); await saveList(L);
+      await addRec(rec);
       out.sent = rec.sent = await deliver(rec, bytes, opt);
-      await saveList(L.map(x => x.no === no ? rec : x));
+      await markIn(no, { sent: rec.sent });
       out.issued.push(rec);
     } else if (paid < cov) {   // undone or lowered: cancel the latest receipts until what is covered fits again
       let c = cov; const mine = L.filter(x => x.sid === sid && x.month === month && !x.void).reverse();
@@ -268,10 +291,11 @@ export async function settle(sid, month, opt = {}) {
       for (const x of mine) {
         if (c <= paid) break;
         x.void = new Date().toISOString(); c -= x.amount; out.voided.push(x);
-        if (q && q.nos.includes(x.no)) { Object.assign(x, { voidQuiet: true, voidReason: q.reason, voidBy: q.by }); continue; }
+        if (q && q.nos.includes(x.no)) Object.assign(x, { voidQuiet: true, voidReason: q.reason, voidBy: q.by });
+        await markIn(x.no, { void: x.void, ...(x.voidQuiet ? { voidQuiet: true, voidReason: x.voidReason, voidBy: x.voidBy } : {}) });
+        if (x.voidQuiet) continue;
         for (const ch of await chatsFor(sid)) await tgSend(ch.chatId, (TXT[ch.lang] || TXT.ru).void(x.no)).catch(() => {});
       }
-      await saveList(L);
     }
   } catch (e) { console.error('receipt settle', sid, month, e.message); out.error = e.message; }
   finally { await unlock(key); }
@@ -291,7 +315,7 @@ const PATCH_KEYS = ['paid', 'due', 'disc', 's', 'm', 'd', 'dd', 'note'];
 /** Receipts of one student and month, for checking (read only). */
 export async function receiptsFor(sid, month) {
   return (await listAll()).filter(x => x.sid === sid && x.month === month)
-    .map(x => ({ no: x.no, amount: x.amount, date: x.date, payDate: x.payDate, method: x.method, by: x.by || '', void: x.void || null, voidQuiet: !!x.voidQuiet, voidReason: x.voidReason || '', replacedBy: x.replacedBy || null }));
+    .map(x => ({ no: x.no, amount: x.amount, date: x.date, payDate: x.payDate, method: x.method, by: x.by || '', void: x.void || null, voidQuiet: !!x.voidQuiet, voidReason: x.voidReason || '', replacedBy: x.replacedBy || null, superseded: !!x.superseded, corrects: x.corrects || null }));
 }
 /** {sid, month, nos: ['IF-YYYY-NNNN'], expect: {paid, d?, m?}, patch: {paid, due, s, m, d, note, …}, reason, by} */
 export async function quietCorrect({ sid, month, nos, expect, patch, reason, by = 'Director' } = {}) {
@@ -301,6 +325,7 @@ export async function quietCorrect({ sid, month, nos, expect, patch, reason, by 
   if (!expect || !(+expect.paid >= 0) || !String(reason || '').trim()) return { error: 'expect and reason needed' };
   const key = sid + '~' + month; if (!(await lock(key))) return { error: 'busy' };
   try {
+    if (await openFix(key)) return { error: 'a silent correction of this payment is not finished yet' };
     const P = await coll('payments'), B = await base(P), L = await listAll(), row = ((P[month] || {}).rows || {})[sid];
     if (!row) return { error: 'no payment row' };
     const named = L.filter(x => nos.includes(x.no));
@@ -320,8 +345,7 @@ export async function quietCorrect({ sid, month, nos, expect, patch, reason, by 
     try { await changePayments(N => { const now = rowOf(N, month, sid); if (same(now, next)) return { skip: true }; if (!same(now, row)) throw payError('stale', 'row changed since it was checked'); putRow(N, month, sid, next); }); }
     catch (e) { if (e.code !== 'unsure') { if (before) await S().setJSON(qKey(sid, month), before); else await S().delete(qKey(sid, month)); } throw e; }   // refused: no marker is left behind
     // 3) the receipts: cancelled, kept, no message
-    for (const x of named) Object.assign(x, { void: at, voidQuiet: true, voidReason: why, voidBy: by });
-    await saveList(L);
+    await changeList(N => { for (const x of N) if (nos.includes(x.no) && !x.void) Object.assign(x, { void: at, voidQuiet: true, voidReason: why, voidBy: by }); });
     return { ok: true, row: next, voided: nos, receipts: await receiptsFor(sid, month) };
   } catch (e) { return { error: e.message }; } finally { await unlock(key); }
 }
@@ -331,6 +355,7 @@ export async function quietCorrect({ sid, month, nos, expect, patch, reason, by 
 export async function reissue(sid, month, opt = {}) {
   const key = sid + '~' + month; if (!(await lock(key))) return { error: 'busy' };
   try {
+    if (await openFix(key)) return { error: 'a silent correction of this payment is not finished yet' };
     const P = await coll('payments'), B = await base(P), L = await listAll(), row = ((P[month] || {}).rows || {})[sid], paid = +(row?.paid) || 0;
     if (!paid) return { error: 'nothing paid' };
     const old = L.filter(x => x.sid === sid && x.month === month && !x.void), d = await details(sid, month, P), no = await nextNo();
@@ -339,8 +364,8 @@ export async function reissue(sid, month, opt = {}) {
     const rec = { no, sid, month, amount: paid, method: row.m || '', payDate: row.d || today(), date: today(), name: d.name, at: new Date().toISOString(), by: opt.by || 'Director', replaces: old.map(x => x.no), ...(+row.lessons ? { lessons: +row.lessons } : {}) };
     const bytes = await makePdf({ ...rec, group: d.group, fee: +row.due || 0, disc: +row.disc || 0, paidTotal: paid });
     await R().set('pdf/' + no, bytes, { metadata: { type: 'application/pdf' } });
-    L.push(rec); await saveList(L);
-    rec.sent = await deliver(rec, bytes, opt); await saveList(L.map(x => x.no === no ? rec : x));
+    await changeList(N => { if (N.some(x => x.no === no)) return false; for (const x of N) { const o = old.find(y => y.no === x.no); if (o) Object.assign(x, { void: o.void, replacedBy: no }); } N.push(rec); });
+    rec.sent = await deliver(rec, bytes, opt); await markIn(no, { sent: rec.sent });
     return { ok: true, issued: rec, voided: old.map(x => x.no) };
   } catch (e) { return { error: e.message }; } finally { await unlock(key); }
 }
@@ -405,6 +430,7 @@ export async function verifyPage(no, k) {
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const initials = n => String(n || '').split(/\s+/).filter(Boolean).map((w, i) => i === 0 ? w : w[0] + '.').join(' ');
   const body = !rec ? `<h1 class="bad">✗ Not found</h1><p>This receipt number or link is not valid. Please contact IF Academy.</p>`
+    : rec.superseded ? `<h1 class="bad">✗ Replaced</h1><p>Receipt <b>${esc(no)}</b> was replaced by a corrected receipt on ${esc(dmy(rec.void.slice(0, 10)))}.</p>`
     : rec.void ? `<h1 class="bad">✗ Cancelled</h1><p>Receipt <b>${esc(no)}</b> was cancelled on ${esc(dmy(rec.void.slice(0, 10)))}.</p>`
     : `<h1 class="ok">✓ Valid receipt</h1><table><tr><th>No.</th><td>${esc(no)}</td></tr><tr><th>Issued</th><td>${esc(dmy(rec.date))}</td></tr><tr><th>Student</th><td>${esc(initials(rec.name))}</td></tr><tr><th>Period</th><td>${esc(monthName(rec.month))}</td></tr><tr><th>Amount</th><td>${esc(tenge(rec.amount))}</td></tr><tr><th>Method</th><td>${esc(rec.method || '—')}</td></tr></table>`;
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>IF Academy · Receipt check</title>
