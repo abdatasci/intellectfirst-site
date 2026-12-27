@@ -635,3 +635,5 @@ body.if-vocab-study .player #rcL,body.if-vocab-study .player #rcR{min-height:44p
 .pp-note{margin:14px 0 0;font-size:14px;color:#56657a}
 .pp-week span{overflow-wrap:anywhere}@media(max-width:359px){.pp-streak{padding:14px 10px}.pp-week{font-size:12px;gap:3px}.pp-star{width:48px;height:48px;flex-basis:48px;font-size:26px;border-radius:16px}}
 .pp-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* The device's "reduce motion" setting: nothing in the app moves or slides */
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}}
