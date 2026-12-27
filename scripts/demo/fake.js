@@ -26,7 +26,7 @@
       var a = u.origin === location.origin ? answer(u.pathname, m) : [404, { error: 'demo' }];
       return new Promise(function (ok) { setTimeout(function () { ok(new Response(JSON.stringify(a[1]), { status: a[0], headers: { 'Content-Type': 'application/json' } })); }, 250); });   // about what the real server takes
     }
-    if (get('demo.cut') && u.pathname.indexOf('/app/content/') === 0) return new Promise(function (_, no) { setTimeout(function () { no(new TypeError('demo: connection cut')); }, 400); });
+    if (get('demo.cut') && /^\/app\/(_v|content)\/(?!core|outline)/.test(u.pathname)) return new Promise(function (_, no) { setTimeout(function () { no(new TypeError('demo: connection cut')); }, 400); });
     return raw(input, init);
   };
   window.XMLHttpRequest = window.WebSocket = window.EventSource = function () { throw new Error('not in the demo'); };
