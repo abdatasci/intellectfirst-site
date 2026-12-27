@@ -126,7 +126,7 @@
     var long = L.isLong(q.o);
     show('<div class="pq"><div class="meta"><span>Question ' + (d.i + 1) + ' / ' + d.n + '</span><span id="tl"></span></div>' +
       '<div class="prompt">' + L.qhtml(q.p, esc) + '</div>' +
-      '<div class="opts' + (long ? ' long' : '') + '">' + L.shuffle(q.o.map(function (_, k) { return k; })).map(function (k, pos) { return '<button class="opt o' + pos + '" data-k="' + k + '"><span class="sh">' + L.SHAPES[pos] + '</span>' + esc(q.o[k]) + '</button>'; }).join('') + '</div></div>');
+      '<div class="opts' + (long ? ' long' : '') + L.ocls(q) + '">' + L.shuffle(q.o.map(function (_, k) { return k; })).map(function (k, pos) { return '<button class="opt o' + pos + '" data-k="' + k + '"><span class="sh">' + L.SHAPES[pos] + '</span>' + L.ohtml(q, k, esc) + '</button>'; }).join('') + '</div></div>');
     view.querySelectorAll('.opt').forEach(function (b) {
       b.onclick = function () {
         var k = +b.dataset.k; if (S.answered[d.i] != null) return;
@@ -149,7 +149,7 @@
     if (!y) return vWait('You will play from the next question.');
     var ok = y[3], cls = ok === 1 ? 'good' : 'bad';
     var title = ok === 1 ? 'Correct!' : ok === 0 ? 'Not this time' : 'Time\'s up';
-    var right = d.reveal && d.q ? d.q.o[d.reveal.a] : '';
+    var right = d.reveal && d.q ? d.q.o[d.reveal.a] : ''; if (right && window.IFG_WORD && IFG_WORD.sign(right)) right = IFG_WORD.sign(right);
     show('<div class="res ' + cls + '"><div class="big">' + title + '</div>' +
       (ok === 1 ? '<div class="gain">+' + y[2] + ' points</div>' : (ok === 0 && y && y[2] < 0 ? '<div class="gain" style="color:#ff8a8a">' + y[2] + ' points</div>' : '') + (right ? '<p>Answer: <b>' + esc(right) + '</b></p>' : '')) +
       (y[4] > 1 ? '<div class="streak">🔥 Streak ' + y[4] + '</div>' : '') +
@@ -172,7 +172,7 @@
     var q = R.qs[R.order[R.i]], long = L.isLong(q.o);
     show('<div class="pq"><div class="meta"><span id="rk"></span><span class="score-chip" id="rs">' + (power ? L.fmtN(myScore()) + ' ' + L.mode(S.st.mode).cur : R.s) + '</span></div>' + (S.st.mode === 'fish' && S.st.fz ? '<div class="fzline">🌊 FRENZY — catches ×2</div>' : '') +
       '<div class="prompt">' + L.qhtml(q.p, esc) + '</div><div class="lock" id="lk"></div>' +
-      '<div class="opts' + (long ? ' long' : '') + '">' + L.shuffle(q.o.map(function (_, k) { return k; })).map(function (k, pos) { return '<button class="opt o' + pos + '" data-k="' + k + '"><span class="sh">' + L.SHAPES[pos] + '</span>' + esc(q.o[k]) + '</button>'; }).join('') + '</div></div>');
+      '<div class="opts' + (long ? ' long' : '') + L.ocls(q) + '">' + L.shuffle(q.o.map(function (_, k) { return k; })).map(function (k, pos) { return '<button class="opt o' + pos + '" data-k="' + k + '"><span class="sh">' + L.SHAPES[pos] + '</span>' + L.ohtml(q, k, esc) + '</button>'; }).join('') + '</div></div>');
     raceTop();
     var done = false;   // one answer per question: a double tap must not count twice
     view.querySelectorAll('.opt').forEach(function (b) {
@@ -524,7 +524,7 @@
     show('<div class="pq"><div class="meta"><span>' + esc(L.genTitle(P)) + ' · ' + (R.i + 1) + ' / ' + R.qs.length + '</span><span class="score-chip">' + R.score + '</span></div>' +
       (R.note && R.i === 0 ? '<p style="font-size:14px;color:var(--gold)">' + esc(R.note) + '</p>' : '') +
       '<div class="prompt">' + L.qhtml(q.p, esc) + '</div>' +
-      '<div class="opts' + (long ? ' long' : '') + '">' + q.o.map(function (o, k) { return '<button class="opt o' + k + '" data-k="' + k + '"><span class="sh">' + L.SHAPES[k] + '</span>' + esc(o) + '</button>'; }).join('') + '</div><div id="fb"></div></div>');
+      '<div class="opts' + (long ? ' long' : '') + L.ocls(q) + '">' + q.o.map(function (o, k) { return '<button class="opt o' + k + '" data-k="' + k + '"><span class="sh">' + L.SHAPES[k] + '</span>' + L.ohtml(q, k, esc) + '</button>'; }).join('') + '</div><div id="fb"></div></div>');
     view.querySelectorAll('.opt').forEach(function (b) {
       b.onclick = function () {
         if (R.done === R.i) return; R.done = R.i;

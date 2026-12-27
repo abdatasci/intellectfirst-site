@@ -4,7 +4,7 @@
    Tower Climb: an obby tower — climb the spiral of colourful stages, dodge the red kill bricks, bounce on jump
    pads, grab coins, and answer at every checkpoint floor to keep climbing.
    Avatar: build your own blocky character (skin, shirt, trousers, hat) — used in every game.
-   Kids (Starters, Movers, Flyers): picture words and sentences from the Young Learners banks and IF Kids Quest.
+   Kids (Starters, Movers, Flyers): big pictures, words and sentences (a/_shared/ifg/pics.js) from the Young Learners banks and IF Kids Quest.
    Teens and adults (A1–C2): questions from the IF App courses (vocabulary definitions and grammar items).
    Original IF Academy game: no Minecraft or Roblox assets, names or characters. */
 (function () {
@@ -14,22 +14,16 @@
   var isKid = function (l) { return KIDS.indexOf(l) >= 0; };
   var KB = null;   // Young Learners banks (/live/banks.json), loaded when a kids level is played
   function loadKids() { return KB ? Promise.resolve(KB) : fetch('/live/banks.json').then(function (r) { return r.json(); }).then(function (d) { KB = d.banks || []; return KB; }).catch(function () { KB = []; return KB; }); }
-  /** Kids questions: word → picture/meaning from the Young Learners banks, plus Kids Quest sentence gaps. */
-  function kidQuestions(level, n) {
-    var out = [], id = 'y-' + level.toLowerCase();
-    (KB || []).filter(function (b) { return b.id === id; }).forEach(function (b) { b.units.forEach(function (u) {
-      if (u.w) u.w.forEach(function (w) { var others = shuffle(u.w.filter(function (x) { return x[0] !== w[0]; })).slice(0, 2).map(function (x) { return x[0]; }); if (others.length < 2) return; var o = shuffle([w[0]].concat(others)); out.push({ kind: 'Words', q: (w[1].charAt(0).toUpperCase() + w[1].slice(1)) + ' — which word?', opts: o, a: o.indexOf(w[0]), say: w[0] }); });
-      if (u.q) u.q.forEach(function (q) { if (q[1].length < 2) return; var right = q[1][q[2]], o = shuffle(q[1]).slice(0, 3); if (o.indexOf(right) < 0) o[0] = right; o = shuffle(o); out.push({ kind: 'Sentences', q: q[0], opts: o, a: o.indexOf(right), say: q[0].replace('___', right) }); });
-    }); });
-    (window.KQ_LANDS || []).filter(function (l) { return l.level === level; }).forEach(function (l) {
-      (l.kartQ || []).forEach(function (q) { var o = shuffle(q.o); out.push({ kind: 'Sentences', q: q.t, opts: o, a: o.indexOf(q.a), say: q.t.replace('___', q.a) }); });
-    });
-    return shuffle(out.filter(function (q) { return q.opts.every(function (o) { return String(o).length <= 26; }); })).slice(0, n);
+  /** Kids questions: big pictures, words, meanings and real sentences (a/_shared/ifg/pics.js); the sentences of Kids Quest are added. */
+  var HEARD = {};   // level → which words have a saved recording ("listen" questions only use those)
+  function kidQuestions(level, n, mix) {
+    var more = []; (window.KQ_LANDS || []).filter(function (l) { return l.level === level; }).forEach(function (l) { (l.kartQ || []).forEach(function (q) { if (/___/.test(q.t)) more.push({ t: 'gap', q: q.t, o: q.o, a: q.o.indexOf(q.a) }); }); });
+    return IFPic.pick(KB || [], level, n, { text: more, canSay: HEARD[level], mix: mix, start: mix ? 0 : null }).map(function (q) { q.kind = q.label; q.q = q.ask; q.opts = q.cards.map(function (c) { return c.w; }); q.kid = level; return q; });
   }
   var SAVE = (function () { try { return JSON.parse(localStorage.getItem('ifbq') || '{}'); } catch (e) { return {}; } })();
   var persist = function () { try { localStorage.setItem('ifbq', JSON.stringify(SAVE)); } catch (e) {} };
   var shuffle = function (a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
-  var say = function (t) { if (t) IFSay(t); };   // saved natural recordings only (a/_shared/speech.js)
+  var say = function (t) { if (!t) return; if (isKid(LEVEL)) IFPic.say(t); else IFSay(t); };   // saved natural recordings only (a/_shared/speech.js)
   /* The narrator: every message on the screen is also read aloud (the next say() replaces it, so a question or
      an answer is never talked over). Missions give the mine a story: collect 3, 6, 10, 15… gems. */
   var NARR = true; try { NARR = localStorage.getItem('bq.narr') !== '0'; } catch (e) {}
@@ -111,6 +105,19 @@
     return new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex, side: THREE.DoubleSide, toneMapped: false }));
   }
 
+  /** A board in the world: words, or for the kids' picture questions the picture itself with its letter. */
+  function answerPlane(q, k, w, h, size) {
+    var c = q.cards && q.cards[k], L = ANS_L[k]; if (!c || !c.img) return textPlane(L + '  ' + q.opts[k], w, h, { size: size });
+    return picPlane(c.img, 3, ANS_CSS[k % 3], L);
+  }
+  function picPlane(src, w, col, letter) {
+    var c = document.createElement('canvas'), x = c.getContext('2d'); c.width = c.height = 384; x.fillStyle = '#fff6e3'; x.fillRect(0, 0, 384, 384);
+    var tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+    var draw = function () { x.lineWidth = 26; x.strokeStyle = col; x.strokeRect(13, 13, 358, 358); if (letter) { x.fillStyle = col; x.beginPath(); x.arc(56, 56, 48, 0, 7); x.fill(); x.fillStyle = '#fff'; x.font = '800 62px Inter, Arial, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(letter, 56, 60); } tex.needsUpdate = true; };
+    draw(); var im = new Image(); im.onload = function () { x.drawImage(im, 14, 14, 356, 356); draw(); }; im.src = src;
+    return new THREE.Mesh(new THREE.PlaneGeometry(w, w), new THREE.MeshBasicMaterial({ map: tex, side: THREE.DoubleSide, toneMapped: false }));
+  }
+
   /* ---------------- the player: an original blocky avatar, built by the player (Avatar menu) ---------------- */
   var AV_OPT = {
     skin: [0xf2c8a0, 0xe0a979, 0xb97a4e, 0x7a4b2c, 0xffd9b8],
@@ -147,9 +154,11 @@
   window.addEventListener('keydown', function (e) { keys[e.code] = true; if (e.code === 'Space') { wantJump = true; e.preventDefault(); } if (e.code === 'KeyE') wantMine = true; });
   window.addEventListener('keyup', function (e) { keys[e.code] = false; });
   var drag = null;
-  canvas.addEventListener('pointerdown', function (e) { drag = { x: e.clientX, y: e.clientY, id: e.pointerId }; });
+  canvas.addEventListener('pointerdown', function (e) { drag = { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, id: e.pointerId }; });
   window.addEventListener('pointermove', function (e) { if (!drag || drag.id !== e.pointerId) return; yaw -= (e.clientX - drag.x) * 0.006; pitch = Math.max(0.05, Math.min(1.1, pitch + (e.clientY - drag.y) * 0.004)); drag.x = e.clientX; drag.y = e.clientY; });
-  window.addEventListener('pointerup', function (e) { if (drag && drag.id === e.pointerId) drag = null; });
+  window.addEventListener('pointerup', function (e) { if (drag && drag.id === e.pointerId) { if (e.target === canvas && G && G.mode === 'mine' && !paused && Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) < 12) tapBlock(e); drag = null; } });
+  /** A tap on a word block that is near enough mines it, the same as the button. */
+  function tapBlock(e) { var r = new THREE.Raycaster(); r.setFromCamera(new THREE.Vector2(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2), camera); if (r.intersectObjects(G.ores.filter(function (o) { return !o.done; }).map(function (o) { return o.mesh; }), true).length) wantMine = true; }
   (function () {
     var J = $('#joy'), knob = J.querySelector('i'), id = null, cx = 0, cy = 0;
     J.addEventListener('pointerdown', function (e) { id = e.pointerId; var r = J.getBoundingClientRect(); cx = r.left + r.width / 2; cy = r.top + r.height / 2; J.setPointerCapture(id); move(e); e.stopPropagation(); });
@@ -165,6 +174,7 @@
   var G = null, paused = false;
   function hud(html) { $('#hud').innerHTML = html; }
   function ask(q, cb) {
+    if (q.kid) { paused = true; for (var kk in keys) keys[kk] = false; return IFPic.ask(q, { level: q.kid, onRight: function () { beep('ok'); }, onWrong: function () { beep('bad'); }, onDone: function (first, tries) { paused = false; cb(first, tries); } }); }
     paused = true; var box = $('#q'); $('#qk').textContent = q.kind; $('#qt').textContent = q.q;
     var O = $('#qo'); O.innerHTML = ''; var tries = 0;
     q.opts.forEach(function (o, i) { var b = document.createElement('button'); b.textContent = o; if (!/[\p{L}\p{N}]/u.test(o)) b.className = 'pic'; b.onclick = function () {
@@ -227,6 +237,8 @@
 
   /* ================= WORD MINE ================= */
   var N = 30;
+  /* the mine is a word game: pictures first, one or two real sentences in a round */
+  var MINE_MIX = { Starters: ['find', 'name', 'listen', 'find', 'yes', 'name', 'find', 'listen', 'name', 'find'], Movers: ['clue', 'find', 'name', 'listen', 'clue', 'name', 'gap', 'find', 'clue', 'talk'], Flyers: ['clue', 'name', 'listen', 'word', 'clue', 'gap', 'name', 'word', 'clue', 'talk'] };
   function startMine(level) {
     var sun = baseScene({ top: 0x3b8de0, horizon: 0xb4dcf5, ground: 0x3f7f9a, clouds: .55, fog: [70, 330], range: 26, az: .8 });
     var H = [], i, j;
@@ -255,7 +267,7 @@
       tr.position.set(ti - N / 2 + 0.5, H[ti][tj], tj - N / 2 + 0.5); IFLook.merge(tr, 1e4);
       scene.add(tr); H[ti][tj] += 3; }
     // word blocks
-    var Q = questions(level, 10, false), ores = [], gold = blockTex('#ffcf3f', ['#ffe07a', '#f2b632', '#fff2b0'], null);
+    var Q = isKid(level) ? kidQuestions(level, 10, MINE_MIX[level]) : questions(level, 10, false), ores = [], gold = blockTex('#ffcf3f', ['#ffe07a', '#f2b632', '#fff2b0'], null);
     var oreMat = IFLook.mat({ map: gold, emissive: 0xffa51e, emissiveIntensity: 0.45, roughness: .3 }), halo = new THREE.SpriteMaterial({ color: 0xffc23d, transparent: true, opacity: .55, depthWrite: false, blending: THREE.AdditiveBlending, map: IFLook.tex(64, 64, function (x) { var g = x.createRadialGradient(32, 32, 4, 32, 32, 32); g.addColorStop(0, '#fff'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); }) });
     var used = {};
     for (var q = 0; q < Q.length; q++) {
@@ -265,22 +277,67 @@
       var tag = textPlane('?', 0.7, 0.7, { bg: '#0b1f3a', color: '#ffcf3f', border: '#ffcf3f', size: 90 }); tag.position.set(ore.position.x, ore.position.y + 1.2, ore.position.z); scene.add(tag);
       ores.push({ mesh: ore, tag: tag, i: oi, j: oj, q: Q[q], done: false }); H[oi][oj] += 1;
     }
+    if (isKid(level)) ores.slice().sort(function (a, b) { return Math.hypot(a.i - N / 2, a.j - N / 2) - Math.hypot(b.i - N / 2, b.j - N / 2); }).forEach(function (o, k) { o.q = Q[k]; });   // the nearest blocks hold the picture questions
     var player = makePlayer(); scene.add(player);
     var p = { x: 0.5, y: H[N / 2][N / 2] + 0.01, z: 0.5, vy: 0, ground: true };
-    G = { mode: 'mine', level: level, player: player, p: p, H: H, ores: ores, gems: 0, total: ores.length, sun: sun, t0: performance.now(), done: 0 };
+    G = { mode: 'mine', level: level, player: player, p: p, H: H, ores: ores, gems: 0, total: ores.length, sun: sun, t0: performance.now(), done: 0, book: [], boards: [], gold: 0, swing: 0 };
+    if (isKid(level)) guide();
     mission(); setTimeout(function () { if (G && G.mode === 'mine' && !G.over) toast('Welcome to the Word Mine! Find the glowing blocks and mine them. Your first mission: collect ' + G.goal + ' gems.'); }, 900);
     $('#hint').textContent = 'Find the glowing gold blocks · walk next to one and press E (or ⛏) to mine it';
     updateMineHud();
+  }
+  /** Kids: a light beam on every word block and an arrow over the head that shows the way to the nearest one. */
+  function guide() {
+    var bm = new THREE.MeshBasicMaterial({ color: 0xffe08a, transparent: true, opacity: .16, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, map: IFLook.tex(8, 64, function (x, w, h) { var g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#000'); g.addColorStop(1, '#fff'); x.fillStyle = g; x.fillRect(0, 0, w, h); }) });
+    G.ores.forEach(function (o) { var b = new THREE.Mesh(new THREE.CylinderGeometry(.3, .4, 7, 14, 1, true), bm); b.position.y = 4; o.mesh.add(b); });
+    var s = new THREE.Shape(); [[0, .62], [.46, 0], [.17, 0], [.17, -.5], [-.17, -.5], [-.17, 0], [-.46, 0]].forEach(function (p, i) { s[i ? 'lineTo' : 'moveTo'](p[0], p[1]); });
+    var ar = new THREE.Mesh(new THREE.ExtrudeGeometry(s, { depth: .14, bevelSize: .03, bevelThickness: .03, bevelSegments: 2 }), new THREE.MeshBasicMaterial({ color: 0xff7a2a })); ar.geometry.rotateX(-Math.PI / 2); G.arrow = ar; scene.add(ar);
+  }
+  function guideTick(dt, near) {
+    var p = G.p, best = 1e9, to = null; G.ores.forEach(function (o) { if (o.done) return; var d = Math.hypot(o.mesh.position.x - p.x, o.mesh.position.z - p.z); if (d < best) { best = d; to = o; } });
+    G.arrow.visible = !!to && !near; if (to) { G.arrow.position.set(p.x, p.y + 2.75 + Math.sin(performance.now() / 220) * .07, p.z); G.arrow.rotation.y = Math.atan2(-(to.mesh.position.x - p.x), -(to.mesh.position.z - p.z)); }
+    G.boards.forEach(function (b) { if (b.userData.pop < 1) { b.userData.pop = Math.min(1, b.userData.pop + dt * 1.8); var k = b.userData.pop; b.scale.setScalar(Math.max(.01, k < .7 ? k / .7 * 1.15 : 1.15 - (k - .7) / .3 * .15)); } });
   }
   /** Block islands on the horizon, so the sea does not look empty. */
   function farIslands(geo, mats, tex) {
     var L = [], S = []; [[-62, -70, 9], [58, -84, 11], [-92, 24, 10], [84, 40, 9], [6, 96, 10], [18, -130, 14]].forEach(function (o, q) { for (var i = -o[2]; i <= o[2]; i++) for (var j = -o[2]; j <= o[2]; j++) { var e = 1 - Math.hypot(i, j) / o[2]; if (e <= 0) continue; var h = Math.round(e * (7 + q % 3 * 3) + 1.6 * Math.sin(i * .8 + q) + 1.3 * Math.cos(j * .7 + q)); if (h > 0) { L.push([o[0] + i * 2, h * 2, o[1] + j * 2]); if (h > 1) S.push([o[0] + i * 2, h * 2 - 2, o[1] + j * 2]); } } });
     [[L, mats], [S, IFLook.mat({ map: tex.stone })]].forEach(function (d) { var im = new THREE.InstancedMesh(geo, d[1], d[0].length), M = new THREE.Matrix4(); d[0].forEach(function (p, i) { M.makeScale(2, 2, 2).setPosition(p[0], p[1] - 1.4, p[2]); im.setMatrixAt(i, M); }); scene.add(im); });
   }
+  /* Kids: the pickaxe swings three times, the block opens, and the picture card comes out. The right picture is put up on
+     the island and fills the picture book. After a wrong answer the block hops to a new place: find it again to win its gem. */
+  function digKid(o) {
+    if (G.digging) return; G.digging = o; var n = 0, g = G; G.player.rotation.y = Math.atan2(-(o.mesh.position.x - G.p.x), -(o.mesh.position.z - G.p.z));
+    var hit = function () {
+      if (G !== g || G.over) return; n++; G.swing = 1; beep('dig'); burst(o.mesh.position, 0xffcf3f); o.mesh.scale.setScalar(1 - n * .12);
+      if (n < 3) return setTimeout(hit, 230);
+      setTimeout(function () { if (G !== g) return; ask(o.q, function (first, tries) { if (G !== g) return; G.digging = null; dugKid(o, first); }); }, 260);
+    }; hit();
+  }
+  function dugKid(o, first) {
+    burst(o.mesh.position, first ? 0xffcf3f : 0x6fd0f5); G.H[o.i][o.j] -= 1; o.mesh.scale.setScalar(1);
+    var w = o.q.w || '', src = o.q.img || (o.q.cards[o.q.a].img) || (w && IFPic.pic(w));
+    if (!first && !o.again) {
+      o.again = true; var s = spot(o); o.i = s[0]; o.j = s[1]; o.mesh.position.set(s[0] - N / 2 + .5, G.H[s[0]][s[1]] + .5, s[1] - N / 2 + .5); o.tag.position.set(o.mesh.position.x, o.mesh.position.y + 1.2, o.mesh.position.z); G.H[s[0]][s[1]] += 1; o.q = turnKid(o.q);
+      toast('The block hops away! Find it again and win the gem.'); return updateMineHud();
+    }
+    o.done = true; G.done++; G.gems++; if (first && !o.again) G.gold = (G.gold || 0) + 1; beep('gem'); scene.remove(o.tag); scene.remove(o.mesh);
+    if (src && w) { board(src, w); G.book.push({ w: w, src: src }); }
+    if (G.goal && G.gems >= G.goal && G.gems < G.total) { var was = G.goal; mission(); toast('Mission complete: ' + was + ' gems! Next mission: ' + G.goal + ' gems.'); } else toast(src && w ? 'One more picture for your island!' : 'You win a gem!');
+    updateMineHud(); if (G.done >= G.total) setTimeout(function () { if (G && G.mode === 'mine' && !G.over) finish(); }, 1200);
+  }
+  /** The same word in a new order the second time, never with the answer in the same place. */
+  function turnKid(q) { var right = q.cards[q.a], c = q.cards.slice(), k = 0; do { c = shuffle(c); } while (c.indexOf(right) === q.a && k++ < 20); var n = Object.assign({}, q, { cards: c, a: c.indexOf(right) }); n.opts = c.map(function (x) { return x.w; }); return n; }
+  function spot(old) { for (var t = 0; t < 300; t++) { var i = 2 + (Math.random() * (N - 4) | 0), j = 2 + (Math.random() * (N - 4) | 0); if (G.H[i][j] >= 2 && G.H[i][j] < 7 && Math.hypot(i - N / 2, j - N / 2) > 3 && Math.hypot(i - old.i, j - old.j) > 5 && [[1, 0], [-1, 0], [0, 1], [0, -1]].some(function (c) { var h = G.H[i + c[0]][j + c[1]]; return h > 0 && Math.abs(h - G.H[i][j]) < 2; }) && !G.ores.some(function (o) { return o !== old && !o.done && Math.abs(o.i - i) < 2 && Math.abs(o.j - j) < 2; })) return [i, j]; } return [old.i, old.j]; }
+  /** Won pictures stand in a ring around the middle of the island. */
+  function board(src, w) {
+    var k = G.book.length, a = k / Math.max(8, G.total) * 6.283 + .3, x = Math.cos(a) * 4.6, z = Math.sin(a) * 4.6, y = Math.max(1, heightAt(x, z)), g = new THREE.Group();
+    put(g, new THREE.CylinderGeometry(.08, .1, 1.3, 8), mat(0x74503a), 0, .65, 0); put(g, IFLook.rbox(1.76, 1.76, .1, .05), mat(0xffcf3f), 0, 2, 0); var pl = picPlane(src, 1.6, '#ffffff'); pl.position.set(0, 2, .07); g.add(pl); var bk = pl.clone(); bk.rotation.y = Math.PI; bk.position.z = -.07; g.add(bk);
+    g.position.set(x, y, z); g.rotation.y = Math.atan2(x, z); g.scale.setScalar(.01); g.userData.pop = 0; scene.add(g); G.boards.push(g);
+  }
   function heightAt(x, z) { var i = Math.floor(x + N / 2), j = Math.floor(z + N / 2); if (i < 0 || j < 0 || i >= N || j >= N) return -5; return G.H[i][j]; }
-  function updateMineHud() { hud('<span>⛏ Word Mine · ' + G.level + '</span><span>💎 ' + G.gems + ' / ' + G.total + '</span><span>' + (G.total - G.done) + ' blocks left</span>'); }
+  function updateMineHud() { if (isKid(G.level)) return hud('<span>⛏ Word Mine · ' + G.level + '</span><span>💎 ' + G.gems + ' / ' + G.total + '</span><span>⭐ Mission: ' + G.goal + '</span>'); hud('<span>⛏ Word Mine · ' + G.level + '</span><span>💎 ' + G.gems + ' / ' + G.total + '</span><span>' + (G.total - G.done) + ' blocks left</span>'); }
   function stepMine(dt) {
-    var p = G.p, sp = 5.2, mv = moveVec();
+    var p = G.p, sp = G.digging ? 0 : 5.2, mv = moveVec();
     var nx = p.x + mv.x * sp * dt, nz = p.z + mv.z * sp * dt;
     // walls: a block more than half a block above the feet stops you; one step up happens by itself
     var hx = heightAt(nx, p.z), hz = heightAt(p.x, nz);
@@ -294,10 +351,10 @@
     // nearest word block
     var near = null, best = 9;
     G.ores.forEach(function (o) { if (o.done) return; var d = Math.hypot(o.mesh.position.x - p.x, o.mesh.position.z - p.z), dy = Math.abs(o.mesh.position.y - (p.y + 0.5)); if (d < 2.3 && dy < 2 && d < best) { best = d; near = o; } o.tag.lookAt(camera.position); o.mesh.rotation.y += dt * 0.4; });
-    $('#act').style.display = near ? 'block' : 'none';
-    if (near && wantMine) {
+    $('#act').style.display = near && !G.digging ? 'block' : 'none'; if (G.arrow) guideTick(dt, near);
+    if (near && wantMine && !G.digging) {
       beep('dig');
-      ask(near.q, function (first) {
+      if (near.q.kid) digKid(near); else ask(near.q, function (first) {
         near.done = true; G.done++; scene.remove(near.tag); burst(near.mesh.position, first ? 0xffcf3f : 0x8f96a3);
         scene.remove(near.mesh); G.H[near.i][near.j] -= 1;
         if (first) { G.gems++; beep('gem'); if (G.goal && G.gems >= G.goal && G.gems < G.total) { var was = G.goal; mission(); toast('⭐ Mission complete: ' + was + ' gems! Next mission: ' + G.goal + ' gems.'); } else toast('💎 +1 gem! ' + (G.goal ? (G.goal - G.gems) + ' more for your mission.' : '')); } else toast('The block crumbled — no gem this time.');
@@ -313,16 +370,26 @@
   function qPanel(g) {
     var el = $('#qpanel'); if (!el) return;
     if (!g) { el.style.display = 'none'; return; }
+    var here = !g.q.kid || g.announced || g.missed; if (!here) { el.style.display = 'none'; el.dataset.g = ''; return; }   // kids: the big pictures come at the checkpoint, so they never hide the jumps
     if (el.dataset.g === String(G.gates.indexOf(g))) return; el.dataset.g = G.gates.indexOf(g);
+    el.className = g.q.kid ? 'kid' + (g.q.cards[0].img ? ' pics' : '') : ''; if (g.q.kid) return kidPanel(el, g);
     el.innerHTML = '<div class="qq">' + (G.gates.indexOf(g) + 1) + '. ' + escH(g.q.q) + '</div><div class="qa">' + g.q.opts.map(function (o, k) { return '<button type="button" data-k="' + k + '" style="background:' + ANS_CSS[k % 3] + '"><b>' + ANS_L[k] + '</b> ' + escH(o) + '</button>'; }).join('') + '</div><div class="qh">Tap an answer (or press 1, 2, 3) — or jump onto the platform with the same colour</div>';
     el.style.display = 'block';
     [].forEach.call(el.querySelectorAll('button'), function (b) { b.onclick = function (e) { e.stopPropagation(); pickAnswer(g, +b.dataset.k); }; b.onpointerdown = function (e) { e.stopPropagation(); }; });
+  }
+  /** The same question for the kids: pictures at least 100 px high, a speaker when there is a recording. */
+  function kidPanel(el, g) {
+    var q = g.q; IFPic.mark(q.kid, q); el.innerHTML = (q.img ? '<img class="big" src="' + escH(q.img) + '" alt="">' : '') + '<div class="kb"><div class="kt"><div class="qq"><small>' + escH(q.label) + '</small>' + escH(q.ask).replace(/___/g, '<u>&emsp;&emsp;</u>') + '</div><button type="button" class="ks" hidden aria-label="Listen">🔊</button></div><div class="qa">' + q.cards.map(function (c, k) { return '<button type="button" data-k="' + k + '" style="--c:' + ANS_CSS[k % 3] + '"' + (c.img ? ' aria-label="Picture ' + ANS_L[k] + '"' : '') + '><b>' + ANS_L[k] + '</b>' + (c.img ? '<img src="' + escH(c.img) + '" alt="">' : '') + (c.img && q.t !== 'clue' ? '' : '<span>' + escH(c.w) + '</span>') + '</button>'; }).join('') + '</div></div>';
+    el.style.display = 'flex'; var say1 = q.t === 'find' || q.t === 'listen' ? q.say : q.ask, sp = el.querySelector('.ks');
+    IFPic.canSay(say1).then(function (y) { if (!y) return; sp.hidden = false; sp.onclick = function (e) { e.stopPropagation(); IFPic.say(say1); }; if (q.t === 'listen' || q.t === 'find') IFPic.say(say1); });
+    [].forEach.call(el.querySelectorAll('.qa button'), function (b) { b.onclick = function (e) { e.stopPropagation(); pickAnswer(g, +b.dataset.k); }; });
+    el.onpointerdown = function (e) { e.stopPropagation(); };
   }
   /** Tapping an answer: the player jumps onto that answer's platform (right → it stays; wrong → it falls). */
   addEventListener('keydown', function (e) { if (!G || G.mode === 'mine' || paused) return; var k = '123'.indexOf(e.key); if (k < 0) return; var g = G.gates.filter(function (x) { return !x.passed; })[0]; if (g) pickAnswer(g, k); });
   function pickAnswer(g, k) {
     if (!G || G.mode === 'mine' || g.passed) return;
-    if (G.mode === 'tower' && G.p.on !== g.cp) return toast('Climb to the green checkpoint first, then choose your answer.');   // the climb itself can't be skipped
+    if (G.mode === 'tower' && G.p.on !== g.cp && !(g.q.kid && g.announced)) return toast('Climb to the green checkpoint first, then choose your answer.');   // the climb itself can't be skipped
     var A = g.answers[k]; if (!A || A.gone) return;
     var p = G.p; p.cp = { x: g.cp.x, y: g.cp.y, z: g.cp.z }; g.announced = true;
     p.x = A.x; p.z = A.z; p.y = A.y + 2.2; p.vy = 2; p.ground = false; p.on = null; beep('jump');
@@ -348,10 +415,10 @@
       var flag = new THREE.Mesh(new THREE.BoxGeometry(0.15, 2.4, 0.15), mat(0xffffff)); flag.position.set(-4, y + 1.2, cp.z); scene.add(flag);
       var cloth = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.55, 0.05), mat(0xc9a24e)); cloth.position.set(-3.5, y + 2.1, cp.z); scene.add(cloth);
       z -= 3.8; var row = z;   // near enough to jump onto an answer from the checkpoint
-      var sign = textPlane((qi + 1) + '. ' + q.q, 12, 2.4, { size: 46 }); sign.position.set(0, y + 5.4, row - 1.6); scene.add(sign); signs.push(sign);
+      var sign = textPlane((qi + 1) + '. ' + q.q, 12, 2.4, { size: 46 }); sign.position.set(0, y + 5.4, row - 1.6); scene.add(sign); signs.push(sign); if (q.img) { var big = picPlane(q.img, 4.6, '#c9a24e'); big.position.set(0, y + 9, row - 1.7); scene.add(big); }
       // each answer has its own colour and letter (A red, B blue, C green), the same as the panel at the bottom of the screen
       var answers = q.opts.map(function (o, k) { var A = add((k - (q.opts.length - 1) / 2) * 4.6, y, row - 1.5, 3.6, 3, ANS_COL[k % 3], 'answer'); A.correct = k === q.a; A.gate = qi;
-        var lab = textPlane(ANS_L[k] + '  ' + o, 4.4, 1.5, { size: 52 }); lab.position.set(A.x, y + 2.1, A.z + 1.2); scene.add(lab); A.label = lab; return A; });
+        var lab = answerPlane(q, k, 4.4, 1.5, 52); lab.position.set(A.x, y + (q.cards && q.cards[k].img ? 2.9 : 2.1), A.z + (q.cards && q.cards[k].img ? -1.7 : 1.2)); scene.add(lab); A.label = lab; return A; });
       gates.push({ q: q, cp: cp, answers: answers, missed: false, passed: false });
       z = row - 3; x = 0;
     });
@@ -384,7 +451,7 @@
       if (Math.abs(p.x - P.x) <= P.w / 2 + 0.2 && Math.abs(p.z - P.z) <= P.d / 2 + 0.2 && oldY >= P.y - 0.05 && p.y <= P.y + 0.01) { landed = P; }
     });
     if (landed) { p.y = landed.y; p.vy = 0; p.ground = true; if (p.on !== landed) onLand(landed); p.on = landed; } else p.on = null;
-    if (p.y < (G.mode === 'tower' ? p.cp.y - 18 : -25)) { G.falls++; beep('fall'); p.x = p.cp.x; p.y = p.cp.y + 0.5; p.z = p.cp.z; p.vy = 0; toast('Back to the last checkpoint!'); updateObbyHud(); }
+    if (p.y < (isKid(G.level) ? p.cp.y - 8 : G.mode === 'tower' ? p.cp.y - 18 : -25)) { G.falls++; beep('fall'); p.x = p.cp.x; p.y = p.cp.y + 0.5; p.z = p.cp.z; p.vy = 0; toast('Back to the last checkpoint!'); updateObbyHud(); }
     G.trophy.rotation.y += dt;
     if (G.coins) for (var ci = G.coins.length - 1; ci >= 0; ci--) { var co = G.coins[ci]; co.rotation.z += dt * 3; if (Math.abs(co.position.x - p.x) < 0.9 && Math.abs(co.position.z - p.z) < 0.9 && Math.abs(co.position.y - (p.y + 1)) < 1.2) { scene.remove(co); G.coins.splice(ci, 1); G.got++; beep('gem'); updateObbyHud(); } }
     qPanel(G.gates.filter(function (g) { return !g.passed; })[0] || null);
@@ -395,11 +462,11 @@
     var p = G.p;
     if (P.kind === 'kill') { G.falls++; beep('fall'); burst(new THREE.Vector3(p.x, p.y + 0.5, p.z), 0xff3b3b); toast('Ouch! Red bricks send you back to the checkpoint.'); p.x = p.cp.x; p.y = p.cp.y + 0.5; p.z = p.cp.z; p.vy = 0; p.on = null; updateObbyHud(); return; }
     if (P.kind === 'pad') { p.vy = 15; p.ground = false; beep('jump'); return; }
-    if (P.kind === 'check') { p.cp = { x: P.x, y: P.y, z: P.z }; var g = G.gates[P.gate]; if (g && !g.announced) { g.announced = true; toast('Checkpoint ✓ Read the question on the sign!'); say(g.q.q.replace(/___/g, 'blank')); } }
+    if (P.kind === 'check') { p.cp = { x: P.x, y: P.y, z: P.z }; var g = G.gates[P.gate]; if (g && !g.announced) { g.announced = true; toast(g.q.kid ? 'Checkpoint! Tap your answer or jump on it.' : 'Checkpoint ✓ Read the question on the sign!'); if (!g.q.kid) say(g.q.q.replace(/___/g, 'blank')); } }
     if (P.kind === 'answer') {
       var gate = G.gates[P.gate];
-      if (P.correct) { if (!gate.passed) { gate.passed = true; if (!gate.missed) G.right++; beep('ok'); burst(new THREE.Vector3(P.x, P.y + 0.5, P.z), 0x4cc76a); say(gate.q.say || ''); toast(gate.missed ? 'Correct — keep going!' : '✅ Correct! ' + (function () { var d = G.gates.filter(function (g) { return g.passed; }).length, n = G.gates.length; return d >= n ? 'That was the last one. Run to the trophy!' : d + ' of ' + n + ' done.'; })()); P.m.material = mat(0x4cc76a); p.cp = { x: P.x, y: P.y, z: P.z }; updateObbyHud(); } }
-      else { gate.missed = true; P.m.material = mat(0xd64545); beep('bad'); toast('✗ Wrong — it falls!'); setTimeout(function () { P.dropping = true; P.gone = true; }, 350); }
+      if (P.correct) { if (!gate.passed) { gate.passed = true; if (!gate.missed) G.right++; beep('ok'); burst(new THREE.Vector3(P.x, P.y + 0.5, P.z), 0x4cc76a); say(gate.q.say || ''); toast(gate.missed ? (gate.q.kid ? 'Good try. You found it!' : 'Correct — keep going!') : '✅ Correct! ' + (function () { var d = G.gates.filter(function (g) { return g.passed; }).length, n = G.gates.length; return d >= n ? 'That was the last one. Run to the trophy!' : d + ' of ' + n + ' done.'; })()); P.m.material = mat(0x4cc76a); p.cp = { x: P.x, y: P.y, z: P.z }; updateObbyHud(); } }
+      else { gate.missed = true; P.m.material = mat(0xd64545); beep('bad'); toast(gate.q.kid ? 'Oops! Look again and choose another one.' : '✗ Wrong — it falls!'); if (gate.q.kid) { var wb = $('#qpanel [data-k="' + gate.answers.indexOf(P) + '"]'); if (wb) wb.disabled = true; } setTimeout(function () { P.dropping = true; P.gone = true; }, 350); }
     }
     if (P.kind === 'finish' && !G.over) finish();
   }
@@ -437,12 +504,12 @@
       var cp = add(C.x, y, C.z, 5, 5, 0x2f9e57, 'check'); cp.gate = qi;
       var flag = new THREE.Mesh(new THREE.BoxGeometry(0.15, 2.4, 0.15), mat(0xffffff)); flag.position.set(C.x + 2, y + 1.2, C.z); scene.add(flag);
       var cloth = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.55, 0.05), mat(0xc9a24e)); cloth.position.set(C.x + 2.5, y + 2.1, C.z); scene.add(cloth);
-      var S0 = at(ang + 0.25, R - 3.6), sign = textPlane((qi + 1) + '. ' + q.q, 7, 1.8, { size: 44 }); sign.position.set(S0.x, y + 4.2, S0.z); sign.lookAt(S0.x * 3, y + 4.2, S0.z * 3); scene.add(sign);
+      var S0 = at(ang + 0.25, R - 3.6), sign = textPlane((qi + 1) + '. ' + q.q, 7, 1.8, { size: 44 }); sign.position.set(S0.x, y + 4.2, S0.z); sign.lookAt(S0.x * 3, y + 4.2, S0.z * 3); scene.add(sign); if (q.img) { var big = picPlane(q.img, 3, '#c9a24e'); big.position.set(S0.x, y + 6.7, S0.z); big.lookAt(S0.x * 3, y + 6.7, S0.z * 3); scene.add(big); }
       // answer pads side by side across the path (inner, middle, outer), all one jump from the checkpoint; behind them a
       // walkway one step up, reachable from whichever pad is right, leads on to the next part of the climb
       ang += 0.5; y += 0.4; var n3 = q.opts.length, RAD = [R - 2.4, R + 0.4, R + 3.2];
       var answers = q.opts.map(function (o, k) { var A0 = at(ang, RAD[k] != null ? RAD[k] : R), A = add(A0.x, y, A0.z, 2.4, 2.4, ANS_COL[k % 3], 'answer'); A.correct = k === q.a; A.gate = qi;
-        var lab = textPlane(ANS_L[k] + '  ' + o, 2.6, 1.0, { size: 50 }); lab.position.set(A.x, y + 1.8, A.z); lab.lookAt(A.x * 2, y + 1.8, A.z * 2); scene.add(lab); A.label = lab; return A; });
+        var lab = answerPlane(q, k, 2.6, 1.0, 50), hi = q.cards && q.cards[k].img; if (hi) lab.scale.setScalar(.72); lab.position.set(A.x, y + (hi ? 3.2 : 1.8), A.z); lab.lookAt(A.x * 2, y + 1.8, A.z * 2); scene.add(lab); A.label = lab; return A; });
       gates.push({ q: q, cp: cp, answers: answers, missed: false, passed: false });
       ang += 0.36; var wy = y + 1.0;
       [R - 2.4, R - 0.4, R + 1.6, R + 3.4].forEach(function (r) { var W0 = at(ang, r); add(W0.x, wy, W0.z, 2.4, 2.4, 0xdfe7f3, 'walk'); });
@@ -475,12 +542,13 @@
   function burst(pos, color) { for (var i = 0; i < 18; i++) { var m = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.18, 0.18), mat(color)); m.position.copy(pos); m.userData.v = new THREE.Vector3((Math.random() - 0.5) * 6, Math.random() * 6 + 2, (Math.random() - 0.5) * 6); m.userData.life = 1; scene.add(m); parts.push(m); } }
   function finish() {
     G.over = true; paused = true; beep('win');
-    var secs = Math.round((performance.now() - G.t0) / 1000), key = G.mode + ':' + G.level, score = G.mode === 'mine' ? G.gems : G.right, total = G.mode === 'mine' ? G.total : G.gates.length;
+    var secs = Math.round((performance.now() - G.t0) / 1000), key = G.mode + ':' + G.level, score = G.mode === 'mine' ? (isKid(G.level) ? G.gold : G.gems) : G.right, total = G.mode === 'mine' ? G.total : G.gates.length;
     var best = SAVE[key] || 0, isBest = score > best; if (isBest) { SAVE[key] = score; persist(); }
     var stars = score >= total * 0.9 ? 3 : score >= total * 0.6 ? 2 : score >= total * 0.3 ? 1 : 0;
     var box = $('#q'); $('#qk').textContent = G.mode === 'mine' ? 'Word Mine complete' : G.mode === 'tower' ? 'You reached the top!' : 'Course complete';
-    $('#qt').innerHTML = '⭐'.repeat(stars) + '☆'.repeat(3 - stars) + '<br>' + (G.mode === 'mine' ? '💎 ' + score + ' gems out of ' + total : '✅ ' + score + ' / ' + total + ' first try' + (G.mode === 'tower' ? ' · 🪙 ' + G.got + ' coins' : '') + ' · 💥 ' + G.falls + ' falls') + ' · ⏱ ' + secs + 's' + (isBest ? '<br><small style="color:#1f9d55">New best for ' + G.level + '!</small>' : '');
+    $('#qt').innerHTML = '⭐'.repeat(stars) + '☆'.repeat(3 - stars) + '<br>' + (G.mode === 'mine' && isKid(G.level) ? '💎 ' + G.gems + ' gems · ' + score + ' first try' : G.mode === 'mine' ? '💎 ' + score + ' gems out of ' + total : '✅ ' + score + ' / ' + total + ' first try' + (G.mode === 'tower' ? ' · 🪙 ' + G.got + ' coins' : '') + ' · 💥 ' + G.falls + ' falls') + ' · ⏱ ' + secs + 's' + (isBest ? '<br><small style="color:#1f9d55">New best for ' + G.level + '!</small>' : '');
     $('#qo').innerHTML = '<button id="again">↻ Play again</button><button id="tomenu">☰ Choose another game or level</button>';
+    if (G.book && G.book.length) { var bk = document.createElement('div'); bk.className = 'pbook'; bk.innerHTML = '<b>My pictures</b><div>' + G.book.map(function (x) { return '<figure><img src="' + escH(x.src) + '" alt=""><figcaption>' + escH(x.w) + '</figcaption></figure>'; }).join('') + '</div>'; $('#qo').insertBefore(bk, $('#qo').firstChild); }
     $('#again').onclick = function () { box.style.display = 'none'; begin(G.mode, G.level); };
     $('#tomenu').onclick = function () { box.style.display = 'none'; showMenu(); };
     box.style.display = 'flex';
@@ -495,7 +563,7 @@
     pl.position.set(p.x, p.y, p.z);
     if (mv.len > 0.1 && !paused) { var target = Math.atan2(-mv.x, -mv.z); var d = target - pl.rotation.y; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; pl.rotation.y += d * Math.min(1, dt * 12); walkT += dt * 10; }
     var sw = mv.len > 0.1 && p.ground && !paused ? Math.sin(walkT) * 0.6 : 0;
-    pl.userData.legs[0].rotation.x = sw; pl.userData.legs[1].rotation.x = -sw; pl.userData.arms[0].rotation.x = -sw; pl.userData.arms[1].rotation.x = sw;
+    pl.userData.legs[0].rotation.x = sw; pl.userData.legs[1].rotation.x = -sw; pl.userData.arms[0].rotation.x = -sw; pl.userData.arms[1].rotation.x = sw; if (G.swing > 0) { G.swing = Math.max(0, G.swing - dt * 4.6); pl.userData.arms[1].rotation.x = 2.6 * Math.sin(G.swing * Math.PI); }
     var dist = 7.5, cx = p.x + Math.sin(yaw) * Math.cos(pitch) * dist, cz = p.z + Math.cos(yaw) * Math.cos(pitch) * dist, cy = p.y + 1.4 + Math.sin(pitch) * dist;
     camera.position.lerp(new THREE.Vector3(cx, cy, cz), Math.min(1, dt * 8)); camera.lookAt(p.x, p.y + 1.4, p.z);
     for (var i = parts.length - 1; i >= 0; i--) { var m = parts[i]; m.userData.v.y -= 15 * dt; m.position.addScaledVector(m.userData.v, dt); m.userData.life -= dt; m.scale.setScalar(Math.max(0.01, m.userData.life)); if (m.userData.life <= 0) { scene.remove(m); parts.splice(i, 1); } }
@@ -538,14 +606,15 @@
     [].forEach.call(el.querySelectorAll('[data-av]'), function (b) { b.onclick = function () { var v = b.dataset.av.split(':'); AV[v[0]] = +v[1]; SAVE.av = AV; persist(); avatarPanel(); }; });
   }
   function begin(mode, level) {
-    if (isKid(level) && !KB) { loadKids().then(function () { begin(mode, level); }); return; }
+    if (isKid(level) && !HEARD[level]) { loadKids().then(function (k) { return IFPic.heard(k, level, 24); }).catch(function () { return function () { return false; }; }).then(function (f) { HEARD[level] = f; begin(mode, level); }); return; }
+    IFPic.close();
     MODE = mode; LEVEL = level; SAVE.mode = mode; SAVE.level = level; persist();
     $('#start').style.display = 'none'; paused = false; yaw = 0; pitch = 0.32;
     parts = []; var qp = $('#qpanel'); if (qp) { qp.style.display = 'none'; qp.dataset.g = ''; } (mode === 'mine' ? startMine : mode === 'tower' ? startTower : startObby)(level);
     camera.position.set(G.p.x, G.p.y + 6, G.p.z + 9);
   }
   $('#play').onclick = function () { begin(MODE, LEVEL); };
-  $('#menu').onclick = function () { $('#q').style.display = 'none'; showMenu(); };
+  $('#menu').onclick = function () { IFPic.close(); $('#q').style.display = 'none'; showMenu(); };
   $('#home').onclick = function () { location.href = '/app/#/games'; };
   showMenu();
   window.IFBQ = { begin: begin, state: function () { return G; } };

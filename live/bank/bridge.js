@@ -29,14 +29,17 @@
   /** How many different questions this choice has. */
   Q.count = function (c) { var p = pool(c), t = c.topic ? p.filter(function (q) { return q.t === c.topic; }).length : p.length; return { all: p.length, topic: t }; };
   /** n shared questions for one game: unseen by this class first; a chosen topic first, then the rest of the level if the topic is short. */
-  Q.pick = function (c, n, who, seed, now) {
+  Q.pick = function (c, n, who, seed, now) { return cards(c, pick(c, n, who, seed, now)); };
+  /* Starters, Movers and Flyers: a word question whose answers can all be drawn is played with pictures (LIVE.pics looks for the sign) */
+  function cards(c, qs) { return B.KIDS.indexOf(c.level) < 0 || c.cls === 'arena' || !L.drawn ? qs : qs.map(function (q) { return /-v-/.test(q.id) && L.drawn(q.o) ? Object.assign({}, q, { p: '📖 ' + q.p }) : q; }); }
+  function pick(c, n, who, seed, now) {
     var p = pool(c), h = [Q.seen(who)], mix = skills(c), o = { n: n, seed: seed, now: now, history: h, mix: mix };
     if (!c.topic || !Q.known(c)) return B.pick(Object.assign({ pool: p }, o)).qs;
     var a = B.pick(Object.assign({ pool: p.filter(function (q) { return q.t === c.topic; }) }, o)), by = {}, no = {};
     p.forEach(function (q) { by[q.id] = q; }); a.ids.forEach(function (id) { var q = by[id]; if (q.c) no['c' + q.c] = 1; if (q.g) no['g' + q.g] = 1; });
     if (a.qs.length >= n) return a.qs;
     return a.qs.concat(B.pick(Object.assign({ pool: p.filter(function (q) { return q.t !== c.topic && !no['c' + q.c] && !no['g' + q.g]; }) }, o, { n: n - a.qs.length })).qs);
-  };
+  }
   /** Questions for a timed game, no more than fit into one message. */
   Q.timed = function (c, who, seed, now) { var sum = 0; return Q.pick(c, 200, who, seed, now).filter(function (q) { sum += size(q); return sum < SIZE; }); };
   function size(q) { return new Blob([JSON.stringify({ p: q.p, o: q.o, h: 10 })]).size + 1; }
