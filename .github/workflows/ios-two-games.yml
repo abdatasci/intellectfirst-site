@@ -1,0 +1,28 @@
+# Temporary: the two long games that lost their cloud Mac, with the app already built by the other workflow. Network off for the first 7 minutes and
+# again from the end of the game; the app's own connections are watched all the time.
+name: iOS two long games
+on: { push: { branches: [feature/ios-app], paths: ['.github/workflows/ios-two-games.yml'] } }
+permissions: { contents: read, actions: read }
+jobs:
+  play:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { device: iphone, game: bay, mac: xcode-27 }
+          - { device: ipad, game: street, mac: macos-26-intel }
+    name: ${{ matrix.device }} ${{ matrix.game }} again
+    runs-on: ${{ matrix.mac }}
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: tools/ios-app/test }
+      - uses: actions/download-artifact@v4
+        with: { name: built, path: /tmp, run-id: 52042292996, github-token: '${{ github.token }}' }
+      - run: mkdir -p /tmp/out && tar xzf /tmp/out.tgz -C /tmp/out
+      - env: { LIMIT: 3300 }
+        run: |
+          perl -pi -e 's#\(while sleep 240; do .*?; done\)#(sleep 420; sudo pfctl -d; until grep -q FINISHED /tmp/test.log; do sleep 1; done; sudo pfctl -f /tmp/cut.pf -e)#' tools/ios-app/test/ios/run.sh; grep -c 'until grep -q FINISHED' tools/ios-app/test/ios/run.sh
+          bash tools/ios-app/test/ios/run.sh /tmp/out/qa/App.app /tmp/out/tests ${{ matrix.device }} testFinish ${{ matrix.game }} offline
+      - if: always()
+        run: for f in /tmp/pictures/*.png; do sips -s format jpeg -s formatOptions 60 -Z 760 "$f" --out /tmp/small.jpg >/dev/null && echo "PIC $(basename "$f" .png) $(base64 -i /tmp/small.jpg | tr -d '\n')"; done
