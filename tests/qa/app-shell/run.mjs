@@ -57,6 +57,17 @@ const tests = [];
 const test = (name, fn, live = false) => { if (!LIVE || live) tests.push([name, fn]); };
 const NEW = 'menu:home,practice,progress,account';
 
+for (const [who, url] of [['child', '/app/kids/'], ['parent', '/app/kids/'], ['adult', '/app/general/'], [null, '/app/kids/']]) for (const w of [320, 360, 393, 430])
+  test(`${who || 'visitor'} ${url} at ${w}px: the level badge ("Movers", "Ages 6–10", "B1") holds its word and does not touch the title`, async () => {
+    const pg = await open(who, url, { w }); let n = 0;
+    for (const h of ['#/progress', '#/courses', '#/']) {
+      await pg.evaluate(x => { location.hash = x; }, h); await pg.waitForTimeout(80);
+      const bad = await pg.$$eval('.focus-book', l => l.filter(b => b.offsetWidth).map(b => { const r = document.createRange(); r.selectNodeContents(b); const t = r.getBoundingClientRect(), k = b.getBoundingClientRect(), n = b.nextElementSibling.getBoundingClientRect(); return [b.textContent, t.left >= k.left && t.right <= k.right + .5 && k.right <= n.left]; }));
+      n += bad.length; assert.deepEqual(bad.filter(x => !x[1]), [], h); await fits(pg);
+    }
+    assert.ok(n > 0, 'badges seen'); await done(pg);
+  });
+
 for (const [url, name] of Object.entries(APPS)) for (const w of [1440, 393]) {
   test(`${name} at ${w}px: loading screen, then the final menu, never the old one; switcher works`, async () => {
     const pg = await open(null, url, { w, h: w < 500 ? 852 : 900, wait: 300 });
