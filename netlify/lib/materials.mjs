@@ -1,6 +1,7 @@
 // Worksheets, course booklets and answer keys (director, 25 Dec 2026): PDFs live in the private Blobs store "materials",
 // never in the public repository or the site's files. The name says who may open a file:
-//   <course>-booklet, <course>-<unit>-<lesson>-worksheet     students of the academy, paid learners, teachers
+//   <course>-booklet, <course>-<unit>-<lesson>-worksheet     students of that course, teachers
+//                                                             (which courses an account may open: material-scope.mjs)
 //   anything ending in -key                                   the director and verified IF teachers only (director, 27 Dec 2026):
 //                                                             not managers, other staff, students, guests or investors.
 //                                                             Paid tutors: see TUTOR_KEYS_ON_LIVE below
@@ -9,11 +10,11 @@
 // The store is separate from "media" on purpose: students in a class may read any "media" file.
 import { getStore } from '@netlify/blobs';
 import { createHmac, timingSafeEqual } from 'node:crypto';
-import { isMember, paidActive, tier } from './access.mjs';
+import { paidActive } from './access.mjs';
 import { isDirector } from './investor-wall.mjs';
+import { parse, sha256 } from './materials-manifest.mjs';
+export { parse };
 
-const PIECE = 4 * 1024 * 1024;      // upload size limit of a function
-export const MAX_SIZE = 19e6;       // a streamed answer may be 20 MB at most
 const REAL_HOSTS = ['intellectfirst.com', 'www.intellectfirst.com'];
 /** 'materials' only on the published site. A Blobs store with a fixed name is shared by every deploy of the project, so a test
     version gets 'materials-preview'. When the kind of deploy is unknown and the address is not the academy's: the test store. */
@@ -25,11 +26,6 @@ export function storeName(c = globalThis.Netlify?.context) {
 }
 const st = () => getStore({ name: storeName(), consistency: 'strong' });
 
-/** 'ifge-b2-booklet' → { id, key } or null when it is not a material name */
-export function parse(name) {
-  const m = /^([a-z0-9]+(?:-[a-z0-9]+)*)-(booklet-key|booklet|worksheet|key)$/.exec(String(name || '').replace(/\.pdf$/, ''));
-  return m && m[0].length <= 80 ? { id: m[0], key: /key$/.test(m[2]) } : null;
-}
 /** Paid tutors were promised answer keys in their Teacher plan. The stricter rule for them is only tried on test versions of the
     site; the published site keeps their access until the director decides otherwise (27 Dec 2026). To end it, set this to false
     and change the Teacher plan text in me/app.js in the same release. */
@@ -43,61 +39,41 @@ export function mayOpenKey(profile, uid, teachers) {
   if (profile.role !== 'teacher' || profile.manager || profile.smm || (profile.staffPos && profile.staffPos !== 'teacher')) return false;
   return !!profile.teacherId && (teachers || []).some(t => t.id === profile.teacherId && t.uid === uid);
 }
-/** keyOk: the answer of mayOpenKey(). inClass: the learner is in an open class now (keeps a class student's booklet when the free-access rule ends) */
-export function mayOpen(mat, profile, inClass, keyOk) {
-  if (mat.key) return keyOk === true;
-  if (tier(profile) === 'staff') return true;
-  const paid = paidActive(profile);            // a free trial does not open downloads
-  return paid || inClass || (profile?.role === 'student' && isMember(profile));
-}
-
 const secret = () => (globalThis.Netlify?.env?.get('IFADMIN_SYNC_KEY')) || process.env.IFADMIN_SYNC_KEY || '';
-const sig = (id, exp, uid = '') => secret().length >= 32 ? createHmac('sha256', secret()).update('material|' + id + '|' + exp + (uid ? '|' + uid : '')).digest('hex').slice(0, 32) : '';
+const sig = (id, exp, uid) => secret().length >= 32 ? createHmac('sha256', secret()).update('material|' + id + '|' + exp + '|' + uid).digest('hex').slice(0, 32) : '';
 const UID = /^[A-Za-z0-9-]{1,64}$/;
-/** A link that works without the sign-in (Telegram downloads files itself); null when it cannot be signed. A student file: 10 minutes.
-    A teacher file: 2 minutes, made for one account, and that account's right to open it is checked again when the link is used. */
+/** A link that works without the sign-in (Telegram downloads files itself); null when it cannot be signed. A student file: 10 minutes,
+    a teacher file: 2 minutes. It is made for one account, and that account's right to open the file is checked again when it is used. */
 export function signedPath(id, uid) {
-  const key = parse(id)?.key; if (key && !UID.test(uid || '')) return null;
-  const exp = String(Math.floor(Date.now() / 1000) + (key ? 120 : 600)), s = sig(id, exp, key ? uid : '');
-  return s ? `/api/school/mat/${id}/${exp}.${s}${key ? '.' + uid : ''}.pdf` : null;
+  const mat = parse(id); if (!mat || !UID.test(uid || '')) return null;
+  const exp = String(Math.floor(Date.now() / 1000) + (mat.key ? 120 : 600)), s = sig(id, exp, uid);
+  return s ? `/api/school/mat/${id}/${exp}.${s}.${uid}.pdf` : null;
 }
-/** → { id, key, uid } or null. For a key the caller must still ask mayOpenKey() for uid. */
+/** → { id, key, uid } or null. The caller must still ask whether uid may open the file. */
 export function checkSigned(path) {
-  const m = /^mat\/([a-z0-9-]+)\/(\d{1,12})\.([a-f0-9]{32})(?:\.([A-Za-z0-9-]{1,64}))?\.pdf$/.exec(path), mat = m && parse(m[1]);
-  if (!mat || +m[2] < Date.now() / 1000 || mat.key !== !!m[4]) return null;
+  const m = /^mat\/([a-z0-9-]+)\/(\d{1,12})\.([a-f0-9]{32})\.([A-Za-z0-9-]{1,64})\.pdf$/.exec(path), mat = m && parse(m[1]);
+  if (!mat || +m[2] < Date.now() / 1000) return null;
   const want = sig(mat.id, m[2], m[4]);
-  return want && timingSafeEqual(Buffer.from(want), Buffer.from(m[3])) ? { ...mat, uid: m[4] || '' } : null;
+  return want && timingSafeEqual(Buffer.from(want), Buffer.from(m[3])) ? { ...mat, uid: m[4] } : null;
 }
 
-export const info = id => st().get(id + '~meta', { type: 'json' });
+/* One entry, 'current', lists every file on offer with its SHA-256: material-batch.mjs replaces it in one step. The pieces are
+   stored under their file's SHA-256, so a new version never writes over the one in use. */
+export const pieceKey = (f, i) => `${f.id}~${f.sha256.slice(0, 32)}~${i}`;
+export const current = async () => (await st().get('current', { type: 'json' })) || { batch: null, files: {}, history: [] };
+export const info = async id => { const f = (await current()).files[id]; return f ? { id, ...f } : null; };
 export async function send(id) {
   const m = await info(id); if (!m) return Response.json({ error: 'missing' }, { status: 404 });
-  let i = 0;
+  const piece = async i => {   // never send bytes that are not the approved ones
+    const b = await st().get(pieceKey(m, i), { type: 'arrayBuffer' });
+    if (!b || sha256(new Uint8Array(b)) !== m.parts[i]) throw new Error('stored piece is damaged: ' + id);
+    return new Uint8Array(b);
+  };
+  let i = 0, next; try { next = await piece(0); } catch { return Response.json({ error: 'damaged' }, { status: 503, headers: { 'Cache-Control': 'no-store' } }); }
   const body = new ReadableStream({
     async pull(c) {
-      if (i >= m.n) return c.close();
-      const b = await st().get(`${id}~${m.v}~${i++}`, { type: 'arrayBuffer' });
-      if (!b) return c.error(new Error('piece missing'));
-      c.enqueue(new Uint8Array(b));
+      try { c.enqueue(next); if (++i >= m.parts.length) return c.close(); next = await piece(i); } catch (e) { c.error(e); }
     }
   });
-  return new Response(body, { headers: { 'Content-Type': 'application/pdf', 'Content-Disposition': `attachment; filename="IF Academy - ${id}.pdf"`, 'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex' } });
-}
-/** Upload (director only, checked by the caller): ?v=<version>&part=0, 1, … then ?v=<version>&parts=<count>&size=<bytes>.
-    The old version stays in use until the last call. */
-export async function put(id, url, req) {
-  const q = k => url.searchParams.get(k), v = q('v'), bad = w => Response.json({ error: w }, { status: 400 });
-  if (!/^[a-z0-9]{6,20}$/.test(v || '')) return bad('version');
-  if (q('part') != null) {
-    const b = await req.arrayBuffer();
-    if (!/^\d$/.test(q('part')) || !b.byteLength || b.byteLength > PIECE) return bad('part');
-    if (q('part') === '0' && Buffer.from(b.slice(0, 5)).toString() !== '%PDF-') return bad('pdf');
-    await st().set(`${id}~${v}~${q('part')}`, b); return Response.json({ ok: true });
-  }
-  const n = +q('parts'), size = +q('size');
-  if (!(n >= 1 && n <= 9) || !(size > 0 && size <= MAX_SIZE) || Math.ceil(size / PIECE) !== n) return bad('size');
-  let have = 0; for (let i = 0; i < n; i++) have += (await st().get(`${id}~${v}~${i}`, { type: 'arrayBuffer' }))?.byteLength || 0;
-  if (have !== size) return bad('incomplete');
-  await st().setJSON(id + '~meta', { v, n, size, at: new Date().toISOString() });
-  return Response.json({ ok: true });
+  return new Response(body, { headers: { 'Content-Type': 'application/pdf', 'Content-Length': String(m.size), 'Content-Disposition': `attachment; filename="IF Academy - ${id}.pdf"`, 'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex' } });
 }

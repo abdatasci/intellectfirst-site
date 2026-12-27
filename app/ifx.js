@@ -1462,7 +1462,7 @@
     var u = '/api/school/material/' + b.dataset.mat, W = TGW && TGW.initData ? TGW : null;
     try {
       var r = await fetch(u + (W ? '?link=1' : '?check=1'), { credentials: 'same-origin', headers: hdrs() }), d = await r.json().catch(function () { return {}; });
-      if (!r.ok) toast(r.status === 401 ? 'Please sign in first.' : d.error === 'teachers' ? 'Answer keys are for teachers.' : d.error === 'members' ? 'This booklet is for IF Academy students and paid learners.' : 'The PDF could not be downloaded. Please try again.');
+      if (!r.ok) toast(r.status === 401 ? 'Please sign in first.' : d.error === 'teachers' ? 'Answer keys are for teachers.' : d.error === 'members' || d.error === 'course' ? (/-key$/.test(b.dataset.mat) ? 'This key opens for teachers of the course. Ask the director if you are covering it.' : 'This booklet is for students of the course.') : 'The PDF could not be downloaded. Please try again.');
       else if (!W) location.href = u;
       else if (W.downloadFile && W.isVersionAtLeast && W.isVersionAtLeast('8.0')) W.downloadFile({ url: d.url, file_name: d.name });
       else W.openLink(d.url);
@@ -1481,7 +1481,7 @@
     var sd = window.IFStd && IFStd.course(c.id);
     if (/^(teens-a2|ge-(a1|a2|b1|b2|c1|c2))$/.test(c.id)) html += '<p style="margin:4px 0 14px;display:flex;gap:8px;flex-wrap:wrap"><a class="btn ghost" href="/a/coursebook/?c=' + c.id + '">📘 Coursebook (online · print)</a><a class="btn ghost" href="/a/block-quest/?course=' + c.id + '">⛏️ Block Quest</a></p>';
     // director, 25 Dec 2026: the student booklet has no answers; the answer keys are a separate PDF for teachers (/api/school/material)
-    if (/^(pet-teens|ifge-(a1|a2|b1|b1p|b2|c1))$/.test(c.id)) html += '<p style="margin:4px 0 14px;display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn ghost" data-mat="' + c.id + '-booklet">📘 Student booklet: all worksheets (PDF)</button>' + (ME && ME.keys ? '<button type="button" class="btn ghost" data-mat="' + c.id + '-booklet-key">🔑 Answer keys, for teachers (PDF)</button>' : '') + '</p>';
+    if (/^(pet-teens|ifge-(a1|a2|b1|b1p|b2|c1))$/.test(c.id)) html += '<p style="margin:4px 0 14px;display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn ghost" data-mat="' + c.id + '-booklet">📘 Student booklet: all worksheets (PDF)</button>' + (ME && ME.keyCourses && (ME.keyCourses === '*' || ME.keyCourses.indexOf(c.id) >= 0) ? '<button type="button" class="btn ghost" data-mat="' + c.id + '-booklet-key">🔑 Answer keys, for teachers (PDF)</button>' : '') + '</p>';
     if (sd) html += '<div class="std"><div class="std-l"><b>' + esc(sd.level) + '</b><span>Standard</span></div><div class="grow"><p class="std-ref">📐 Referenced to the ' + esc(sd.ref) + '</p><p>' + esc(sd.desc) + '</p><div class="std-m">' + sd.modes.map(function (m) { return '<span>' + esc(m) + '</span>'; }).join('') + '</div></div></div>';
     c.units.forEach(function (u, ui) {
       var open = unlocked(ui, c.id), waitC = !open && ui === 1 && GATE && (GATE.done[c.id] || 0) < GATE.total;

@@ -87,6 +87,10 @@ async function migrate() {
   }
   await S().setJSON('version', seed.version);
 }
+/** Why this account may not open the file, or '' when it may (lib/material-scope.mjs). */
+async function matScope(uid, profile, mat) { const M = await import('../lib/material-scope.mjs'); return M.refused(mat, await M.scope(uid, profile, doc, loadChanges)); }
+/** For the pages: keys = may open answer keys at all; keyCourses = of which courses ('*' = all). The server decides again on every download. */
+async function matFlags(uid, profile) { const { keys } = await (await import('../lib/material-scope.mjs')).scope(uid, profile, doc, loadChanges); return { keys: keys.length > 0, keyCourses: keys }; }
 const save = (name, v) => name === 'students' ? saveStudents(v) : S().setJSON(name, v);
 async function getProfile(uid) { return (await U().get(`u/${uid}/profile`, { type: 'json' })) || null; }
 async function putProfile(uid, p) {
@@ -681,7 +685,7 @@ export default async (req) => {
   // signed link to a booklet, worksheet or answer key (10 minutes), made by material/<name>?link=1 below
   if (path.startsWith('mat/') && method === 'GET') {
     const M = await import('../lib/materials.mjs'), mat = M.checkSigned(path);
-    if (!mat || (mat.key && !M.mayOpenKey(await getProfile(mat.uid), mat.uid, await doc('teachers')))) return fail(403, 'link');
+    if (!mat || (await matScope(mat.uid, await getProfile(mat.uid), mat))) return fail(403, 'link');
     return M.send(mat.id);
   }
   // which store this copy of the site uses for booklets and keys: 'materials' or, on a test version, 'materials-preview'
@@ -799,7 +803,7 @@ export default async (req) => {
       if (await AS.stampActivity(profile, s0, uid)) await putProfile(uid, profile);
       if (s0) { const r = await AS.activityOf(s0, AS.thisMonth(), { uid }); actNow = { ...r, need: AS.ACT_NEED, from: AS.ACT_FROM, last: profile.act || null }; }
     }
-    const out = { user: { id: uid, email: user.email, name: profile?.name || user.name || '' }, profile, access: tier(profile), keys: (await import('../lib/materials.mjs')).mayOpenKey(profile, uid, await doc('teachers')), membership: await membership(), ...(actNow ? { activity: actNow } : {}) };
+    const out = { user: { id: uid, email: user.email, name: profile?.name || user.name || '' }, profile, access: tier(profile), ...(await matFlags(uid, profile)), membership: await membership(), ...(actNow ? { activity: actNow } : {}) };
     if (profile?.studentId) {
       const s = (await doc('students')).find(x => x.id === profile.studentId);
       const all = await doc('classes'), classes = addAccountClasses(all.filter(c => inClass(c, s)), all, uid);
@@ -953,21 +957,30 @@ export default async (req) => {
   }
   if (path === 'app/activity' && method === 'GET') { const { summary } = await import('../lib/studyact.mjs'); return json({ activity: await summary(uid) }); }   // your own report
 
-  const inOpenClass = async () => {   // the learner is in an open class now
-    if (!profile?.studentId) return false;
-    const s = (await doc('students')).find(x => x.id === profile.studentId);
-    return !!s && !/withdrawn|finished|frozen/i.test(s.status || '') && (await doc('classes')).some(c => inClass(c, s));
-  };
-  // booklets, worksheets (students and teachers) and answer keys (the director and verified teachers only): lib/materials.mjs says who may open what
-  if (path.startsWith('material/') || path.startsWith('material-admin/')) {
-    const M = await import('../lib/materials.mjs'), mat = M.parse(path.slice(path.indexOf('/') + 1));
-    if (!mat) return fail(404, 'none');
-    if (path.startsWith('material-admin/')) {
-      if (!(profile && profile.role === 'admin' && profile.teacherId === 't-abdoulie')) return fail(403, 'role');
-      return method === 'PUT' ? M.put(mat.id, url, req) : fail(405, 'method');
+  // the director only: uploading a release of booklets and keys, and opening a course for one teacher or student (me/materials-up.html, me/materials-access.html)
+  if (path === 'material-batch' || path.startsWith('material-batch/') || path === 'material-grants') {
+    if (!isDirector(profile)) return fail(403, 'role');
+    if (path !== 'material-grants') return (await import('../lib/material-batch.mjs')).batchRoute(path.slice(15), method, req, url, profile.name || uid);
+    const G = await import('../lib/material-scope.mjs'), M = await import('../lib/materials.mjs');
+    if (method === 'GET') {
+      const dir = (await U().get('directory', { type: 'json' })) || {}, teachers = await doc('teachers');
+      const people = teachers.filter(t => t.uid && t.id !== profile.teacherId && t.status !== 'left').map(t => ({ uid: t.uid, name: t.name, kind: 'teacher' }))
+        .concat(Object.entries(dir).filter(([, d]) => d.role === 'student' || d.role === 'guest').map(([id, d]) => ({ uid: id, name: d.name || 'No name', kind: 'student' })));
+      const files = Object.keys((await M.current()).files);
+      return json({ store: M.storeName(), grants: await G.listGrants(), people, courses: [...new Set(files.map(G.courseOf))].sort() });
     }
+    if (method !== 'POST') return fail(405, 'method');
+    const b = await req.json().catch(() => ({}));
+    if (b.revoke) return (await G.revokeGrant(String(b.revoke))) ? json({ ok: true }) : fail(409, 'busy');
+    const r = await G.addGrant(b, /^[A-Za-z0-9-]{1,64}$/.test(b.uid || '') ? await getProfile(b.uid) : null, await doc('teachers'), uid);
+    return r.error ? fail(r.error === 'busy' ? 409 : 400, r.error) : json(r);
+  }
+  // booklets, worksheets and answer keys: lib/material-scope.mjs says which courses an account may open
+  if (path.startsWith('material/')) {
+    const M = await import('../lib/materials.mjs'), mat = M.parse(path.slice(9));
+    if (!mat) return fail(404, 'none');
     if (method !== 'GET') return fail(405, 'method');
-    if (!M.mayOpen(mat, profile, !mat.key && await inOpenClass(), mat.key && M.mayOpenKey(profile, uid, await doc('teachers')))) return fail(403, mat.key ? 'teachers' : 'members');
+    const no = await matScope(uid, profile, mat); if (no) return fail(403, no);
     if (!(await M.info(mat.id))) return fail(404, 'missing');
     if (url.searchParams.get('check')) return json({ ok: true });
     if (url.searchParams.get('link')) {
