@@ -23,6 +23,12 @@
 [functions."ifadmin-api"]
   included_files = ["netlify/files/fonts/*.ttf", "netlify/files/receipt/*.png"]
 
+# The IF App's packs (scripts/app-split.mjs): the name changes with the content, so browsers and the relay for Russia may keep them.
+[[headers]]
+  for = "/app/_v/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+    Content-Type = "application/octet-stream"
 # Lesson slides are encrypted and versioned (?v=), so browsers may keep them.
 [[headers]]
   for = "/lessons/*"

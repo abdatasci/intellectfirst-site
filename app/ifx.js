@@ -35,7 +35,7 @@
   }
   /* ---------- content on demand ----------
      On the published site scripts/app-split.mjs replaces the course files of the app pages with one small outline (titles, units and
-     lesson names) and puts the content of each course in /app/content/<id>.json. A course marked _lz has only its outline; need() gets
+     lesson names) and puts the content of each course in /app/_v/<id>.<hash>.bin (and /app/content/<id>.txt). A course marked _lz has only its outline; need() gets
      the rest when a lesson, word set, search or article is opened. Without the outline (source pages) every course is complete from
      the start and nothing here runs. */
   var LZ = null, lzJobs = {}, lzTurn = 0;
@@ -51,17 +51,14 @@
     });
     delete c._lz; delete c._vn; delete c._vs;
   }
-  function lzScript(src) {
-    return new Promise(function (ok, no) { var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = function () { s.remove(); no(new Error('load')); }; document.head.appendChild(s); });
-  }
   function lzOnce(key, job) { return lzJobs[key] || (lzJobs[key] = job().catch(function (e) { delete lzJobs[key]; throw e; })); }
-  function lzChain(list) { return list.reduce(function (p, src) { return p.then(function () { return lzOnce('js:' + src, function () { return lzScript(src); }); }); }, Promise.resolve()); }
+  function lzChain(list) { return list.reduce(function (p, src) { return p.then(function () { return lzOnce('js:' + src, function () { return IFLoad.run(src); }); }); }, Promise.resolve()); }
   function lzCourse(c) {
     if (!c._lz) return Promise.resolve();
     if (c.daily) return lzChain(LZ.articles).then(function () { ART = window.IF_ARTICLES || null; });
     return lzOnce(c.id, function () {
-      var code = LZ.scripts[c.id], get = function () { return fetch(LZ.files[c.id]).then(function (r) { if (!r.ok) throw new Error('load'); return r.json(); }); };
-      return Promise.all([get().catch(get), code && lzScript(code)]).then(function (got) {
+      var code = LZ.scripts[c.id], get = function () { return IFLoad.text(LZ.files[c.id]).then(JSON.parse); };
+      return Promise.all([get(), code && IFLoad.run(code)]).then(function (got) {
         if (!c._lz) return;
         lzFill(c, got[0]);
         if (code) LZ.code[c.id].units.forEach(function (U) { U.lessons.forEach(function (x) { if (x.gen) c.units.forEach(function (u) { if (u.id === U.id) u.lessons.forEach(function (l) { if (l.id === x.id) l.gen = x.gen; }); }); }); });   // exercises made fresh every time (Maths)
@@ -83,7 +80,7 @@
     });
     return true;
   }
-  function lzTools() { return Promise.all(LZ.tools.map(function (x) { return lzOnce('js:' + x, function () { return lzScript(x); }).then(function () { LZ.got[x] = 1; }); })); }
+  function lzTools() { return Promise.all(LZ.tools.map(function (x) { return lzOnce('js:' + x, function () { return IFLoad.run(x); }).then(function () { LZ.got[x] = 1; }); })); }
   /* When the first page is ready and the phone is idle: the lesson tools and the learner's own next course, so opening it does not wait.
      Where the offline copy is on, the other courses are saved too, one at a time, so they still open without internet as before. */
   function lzAhead() {
@@ -92,9 +89,10 @@
       var first = []; try { first = mine().map(planOf).map(function (p) { return p.course; }).filter(function (c) { return c && c._lz; }).slice(0, 2); } catch (e) {}
       var p = lzTools().catch(function () {});
       first.forEach(function (c) { p = p.then(function () { return lzCourse(c); }).catch(function () {}); });
-      if (!(navigator.serviceWorker && navigator.serviceWorker.controller)) return;
-      Object.keys(LZ.files).map(function (id) { return LZ.files[id]; }).concat(LZ.articles, Object.keys(LZ.scripts).map(function (id) { return LZ.scripts[id]; })).forEach(function (src) {
-        p = p.then(function () { return fetch(src, { priority: 'low' }); }).then(function (r) { return r.text(); }).catch(function () {});
+      var line = navigator.connection || {};
+      if (!(navigator.serviceWorker && navigator.serviceWorker.controller) || line.saveData || /2g|3g/.test(line.effectiveType || '')) return;   // a weak connection is kept for what the learner opens
+      Object.keys(LZ.files).map(function (id) { return LZ.files[id]; }).concat(LZ.articles, Object.keys(LZ.scripts).map(function (id) { return LZ.scripts[id]; })).forEach(function (f) {
+        p = p.then(function () { return IFLoad.keep(f); }).catch(function () {});
       });
     }, 2500);
   }
@@ -147,7 +145,7 @@
   function nextLesson(c) { for (var i = 0; i < c.units.length; i++) for (var j = 0; j < c.units[i].lessons.length; j++) { var u = c.units[i], l = u.lessons[j]; if (!isDone(c.id, u.id, l.id)) return { u: u, l: l, ui: i, li: j }; } return null; }
 
   /* ---------- account (optional) ---------- */
-  var ME = null, meLoaded = false;
+  var ME = null, meLoaded = false, early = false;
   /* Inside the Telegram bot: Telegram signs the launch data, and the server uses the chat's bot connection to sign the
      student in (no password), so their access and progress are the same as on the website. */
   var TGW = window.Telegram && window.Telegram.WebApp, TGI = '';
@@ -223,8 +221,19 @@
     var n = gameLeft();
     return '<div class="gleft' + (n ? '' : ' none') + '">🎮 ' + (n ? n + ' of ' + GAME_LIMIT + ' free games left today' : 'No free games left today — come back tomorrow') + ' · <a href="/me/#/upgrade">Unlimited with full access</a></div>';
   }
+  /* The app is on screen before the account arrives, so a slow answer must never hold it: each question has a time limit and is asked
+     twice. ME stays null if there is no answer; meAgain() keeps asking quietly. */
+  function ask(path, ms) {
+    var ac = window.AbortController ? new AbortController() : null, timer, late = new Promise(function (ok, no) { timer = setTimeout(function () { no(new Error('slow')); if (ac) ac.abort(); }, ms); });
+    var go = fetch(path, { credentials: 'same-origin', headers: hdrs(), signal: ac ? ac.signal : undefined }).then(function (r) { if (r.status >= 500) throw new Error('server'); return r.ok ? r.json() : null; });
+    go.catch(function () {});
+    return Promise.race([go, late]).then(function (d) { clearTimeout(timer); return d; }, function (e) { clearTimeout(timer); throw e; });
+  }
+  var synced = false;   // the account's progress has been read and merged; until then nothing is written over it
   async function loadMe() {
-    try { var r = await fetch('/api/school/me', { credentials: 'same-origin', headers: hdrs() }); if (r.ok) ME = await r.json(); } catch (e) {}
+    var me = null;
+    try { me = await ask('/api/school/me', 12000).catch(function () { return ask('/api/school/me', 20000); }); } catch (e) { return false; }
+    ME = me;
     var pf = ME && ME.profile;
     if (pf) {   // the account decides: courses chosen at registration or in My account
       if (pf.study && pf.study.length) S.study = pf.study.slice();
@@ -236,14 +245,37 @@
       try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
     }
     if (ME && ME.profile) {
-      try {   // merge progress from the account
-        var r2 = await fetch('/api/school/app/progress', { credentials: 'same-origin', headers: hdrs() });
-        if (r2.ok) { var srv = (await r2.json()).progress; if (srv && srv.done) mergeProgress(srv); }
-      } catch (e) {}
+      await syncProgress();
       ownKeys();
-      try { pushSoon(); await loadGate(); } catch (e) {}   // tell the class this student's Unit 1 status, and fetch the class's
+      try { pushSoon(); loadGate(); } catch (e) {}   // tell the class this student's Unit 1 status, and fetch the class's
     }
+    return true;
   }
+  function syncProgress() {   // merge progress from the account
+    return ask('/api/school/app/progress', 12000).catch(function () { return ask('/api/school/app/progress', 20000); }).then(function (d) {
+      if (!d) return; if (d.progress && d.progress.done) mergeProgress(d.progress); synced = true;
+    }).catch(function () {});
+  }
+  /** Draws the page again for the account. A lesson the learner has already started stays as it is; the next page is drawn new. */
+  var tapAt = 0; ['pointerdown', 'keydown'].forEach(function (ev) { window.addEventListener(ev, function () { tapAt = Date.now(); }, { passive: true, capture: true }); });
+  function showMe(since) {
+    var draw = function () { frame(); route(); meNote(); document.documentElement.dataset.ready = 1; };
+    if (document.body.classList.contains('in-lesson') && tapAt > since) window.addEventListener('hashchange', function f() { window.removeEventListener('hashchange', f); draw(); });
+    else draw();
+  }
+  var meWait = 0, meTimer;
+  function wasSigned() { try { return !!localStorage.getItem('gotrue.user') || !!window.IF_TG; } catch (e) { return false; } }
+  function meNote() {   // only for somebody who is signed in on this device
+    var n = $('#menote'); if (n) n.remove(); if (!meWait || !wasSigned() || !$('#view')) return;
+    n = document.createElement('div'); n.id = 'menote'; n.setAttribute('role', 'status'); n.style.cssText = 'display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:0 0 14px;padding:12px 14px;border-radius:14px;background:#fff4d6;color:#4a3200;font-weight:600';
+    n.innerHTML = '<span>' + L10('Your account has not loaded: the connection is poor. Your progress is safe.') + '</span><button type="button" class="btn sm" style="min-height:48px">' + L10('Try again') + '</button>';
+    n.querySelector('button').onclick = function () { this.disabled = true; meAgain(0); }; $('#view').before(n);
+  }
+  function meAgain(ms) {
+    meWait = ms || 15000; clearTimeout(meTimer); meNote();
+    meTimer = setTimeout(async function () { var since = Date.now(), ok = await loadMe(); if (!ok) return meAgain(Math.min(meWait * 2, 240000)); meWait = 0; showMe(since); }, ms);
+  }
+  window.addEventListener('online', function () { if (meWait) meAgain(0); });
   function mergeProgress(srv) {
     Object.keys(srv.done || {}).forEach(function (k) { if (!S.done[k] || (srv.done[k].at || 0) > (S.done[k].at || 0)) S.done[k] = srv.done[k]; });
     if ((srv.xp || 0) > S.xp) { S.xp = srv.xp; }
@@ -272,12 +304,12 @@
   window.addEventListener('pagehide', function () { actPlayEnd(); actSend(); });
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') actSend(); });
 
-  function pushSoon() { if (!ME || !ME.profile) return; clearTimeout(pushT); pushT = setTimeout(function () { fetch('/api/school/app/progress', { method: 'PUT', credentials: 'same-origin', headers: hdrs({ 'Content-Type': 'application/json' }), body: JSON.stringify(Object.assign({}, S, { u1: unit1Done(), vp: undefined, vself: undefined })) }).then(function () { loadGate(); }).catch(function () {}); }, 1500); }
+  function pushSoon() { if (!ME || !ME.profile) return; clearTimeout(pushT); pushT = setTimeout(async function () { if (!synced) { var since = Date.now(); await syncProgress(); if (!synced) return; if (/^#?\/?$/.test(location.hash)) showMe(since); } fetch('/api/school/app/progress', { method: 'PUT', credentials: 'same-origin', headers: hdrs({ 'Content-Type': 'application/json' }), body: JSON.stringify(Object.assign({}, S, { u1: unit1Done(), vp: undefined, vself: undefined })) }).then(function () { loadGate(); }).catch(function () {}); }, 1500); }
   /** Courses whose Unit 1 (every lesson) this student has finished. */
   function unit1Done() { var o = {}; COURSES.forEach(function (c) { var u = c.units && c.units[0]; if (u && u.lessons.length && u.lessons.every(function (l) { return isDone(c.id, u.id, l.id); })) o[c.id] = 1; }); return o; }
   /** Class gate: Unit 2 opens only when the whole class has finished Unit 1 (teachers and students without a class are not held back). */
   var GATE = null, gateAt = 0;
-  function loadGate() { if (!ME || !ME.profile || access().staff || S.teacher) { GATE = null; return Promise.resolve(); } gateAt = Date.now(); return fetch('/api/school/app/gate', { credentials: 'same-origin', headers: hdrs() }).then(function (r) { return r.ok ? r.json() : null; }).then(function (g) { var was = JSON.stringify(GATE); GATE = g && g.class ? g : null; if (JSON.stringify(GATE) !== was && /^#\/(course|lesson)/.test(location.hash)) route(); }).catch(function () {}); }
+  function loadGate() { if (!ME || !ME.profile || access().staff || S.teacher) { GATE = null; return Promise.resolve(); } gateAt = Date.now(); return fetch('/api/school/app/gate', { credentials: 'same-origin', headers: hdrs() }).then(function (r) { return r.ok ? r.json() : null; }).then(function (g) { var was = JSON.stringify(GATE); GATE = g && g.class ? g : null; if (CLASS_GATE && JSON.stringify(GATE) !== was && /^#\/(course|lesson)/.test(location.hash)) route(); }).catch(function () {}); }
   /* Director's rule from 20 Nov 2026: IF Academy students open every unit of their level. The older class rule
      (Unit 2 waits until every classmate has finished Unit 1) is switched off here; set CLASS_GATE to true to bring it back. */
   var CLASS_GATE = false;
@@ -2013,9 +2045,10 @@
   var IXC_LESSONS = { 'ielts/u1/v': 'ielts-change' }, IXC = null, IXC_V = 2;
   function ixcBack() { var h = $('#ixc-host'); return h && h.shadowRoot ? h.shadowRoot.querySelector('#px') : null; }
   function ixcClose() { if (IXC) { try { IXC.unmount(); } catch (e) {} IXC = null; document.body.classList.remove('in-lesson'); } }
+  var ixcFiles = {};   // each file once; one that failed is asked for again, one still on its way is waited for
   function ixcLoad(name) {
     var srcs = ['charts.js', 'steps.js', 'lesson.js'].map(function (f) { return '/app/lessons/' + name + '/' + f + '?v=' + IXC_V; });
-    return srcs.reduce(function (p, src) { return p.then(function () { return new Promise(function (ok, no) { if (document.querySelector('script[src="' + src + '"]')) return ok(); var sc = document.createElement('script'); sc.src = src; sc.onload = ok; sc.onerror = no; document.head.appendChild(sc); }); }); }, Promise.resolve());
+    return srcs.reduce(function (p, src) { return p.then(function () { return ixcFiles[src] || (ixcFiles[src] = new Promise(function (ok, no) { var sc = document.createElement('script'); sc.src = src; sc.onload = ok; sc.onerror = function (e) { delete ixcFiles[src]; sc.remove(); no(e); }; document.head.appendChild(sc); })); }); }, Promise.resolve());
   }
   function ixcOpen(c, u, l) {
     if (!meLoaded) { view().innerHTML = '<p style="text-align:center;margin-top:40px">Loading…</p>'; return; }   // the saved place belongs to the account, so wait for it
@@ -2346,7 +2379,7 @@
   function go(h) { if (location.hash === h) route(); else location.hash = h; }
   function route() {
     lzTurn++;
-    if (!meLoaded) return;   // the page's own loading screen stays until the account is known (no old menu, no raw catalogue)
+    if (!meLoaded && !early) return;   // the page's own loading screen stays until the account is known (no old menu, no raw catalogue)
     try { speechSynthesis.cancel(); } catch (e) {}
     ixcClose();
     actPlayEnd();
@@ -2432,7 +2465,10 @@
     document.documentElement.lang = lang;
     if (/[?&]embed=1/.test(location.search)) { document.body.classList.add('embed'); document.addEventListener('click', function (e) { var a = e.target.closest('a[href]'); if (a && a.getAttribute('href').charAt(0) !== '#') a.target = '_top'; }); }
     ART = window.IF_ARTICLES || null;
-    prepCourses();
-    await loadMe(); meLoaded = true; frame(); route(); lzAhead();
+    prepCourses(); if (window.IFX_BUILD) return;   // scripts/app-split.mjs only needs the finished courses
+    /* The page's own loading screen stays until the account is known, but not for ever: on a slow line the app is drawn after 4 seconds without it. */
+    var asked = Date.now(), late = setTimeout(function () { early = true; frame(); route(); }, 4000);
+    var ok = await loadMe(); clearTimeout(late); meLoaded = true; showMe(asked); lzAhead();
+    if (!ok) meAgain(15000);
   });
 })();
