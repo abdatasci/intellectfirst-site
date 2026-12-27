@@ -3,7 +3,7 @@
 import { serve, browser } from '../games/server.mjs';
 const S = await serve(), B = await browser(), PART = process.argv[2] || 'duel', errors = []; let bad = 0;
 const ok = (c, m, x) => { console.log((c ? '  ok   ' : '  FAIL ') + m + (c || x === undefined ? '' : ': ' + JSON.stringify(x))); if (!c) bad++; };
-const twice = a => a.length !== new Set(a).size, C = await B.newContext({ viewport: { width: 1100, height: 850 } }); C.setDefaultTimeout(60000);   // the tab behind is slowed down by the browser: its player can be 20 s behind
+const twice = a => a.length !== new Set(a).size, C = await B.newContext({ viewport: { width: 1100, height: 850 } }); C.setDefaultTimeout(15000);
 const page = async url => { const p = await C.newPage(); p.on('pageerror', e => errors.push(e.message)); await p.goto(S.url + url); return p; };
 const seen = p => p.evaluate(() => IFQuick.seen());
 async function challenge(a, b, game, lv) {
@@ -16,7 +16,8 @@ async function duel(P) {
       await p.waitForFunction(i => new RegExp('Question ' + i + ' of 10').test(document.querySelector('.duel')?.textContent || '') && document.querySelector('.os button:not([disabled])'), i);
       L.push(await p.evaluate(() => [document.querySelector('.q').textContent, ...[...document.querySelectorAll('.os button')].map(b => b.textContent)].join('|'))); await p.click('.os button');
     }
-    await p.waitForSelector('#again'); return L; }));
+    await p.waitForSelector('#again', { timeout: 90000 }); return L;   // full Chrome slows the tab behind: that player needs 3 to 4 seconds an answer
+    }));
 }
 if (PART !== 'kart') {
   const P = [await page('/play/?local=Maya'), await page('/play/?local=Leo')];
