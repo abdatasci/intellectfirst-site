@@ -33,7 +33,72 @@
     var extra = catalogueExtra(c);
     return extra ? '<div class="catalogue-course-group">' + markup + extra + '</div>' : markup;
   }
-  var IFX = window.IFX = { course: function (c) { c.title = catalogueName(c); COURSES.push(c); BY[c.id] = c; }, get: function (id) { return BY[id]; }, all: function () { return COURSES; },
+  /* ---------- content on demand ----------
+     On the published site scripts/app-split.mjs replaces the course files of the app pages with one small outline (titles, units and
+     lesson names) and puts the content of each course in /app/_v/<id>.<hash>.bin (and /app/content/<id>.txt). A course marked _lz has only its outline; need() gets
+     the rest when a lesson, word set, search or article is opened. Without the outline (source pages) every course is complete from
+     the start and nothing here runs. */
+  var LZ = null, lzJobs = {}, lzTurn = 0;
+  function lzFill(c, full) {   // keeps the same course, unit and lesson objects, so what is already on screen stays correct
+    var old = {}; c.units.forEach(function (u) { old[u.id] = u; });
+    Object.keys(full).forEach(function (k) { if (k !== 'units' && k !== 'title') c[k] = full[k]; });
+    c.units = full.units.map(function (U) {
+      var u = old[U.id], ls = {}; if (!u) return U;
+      u.lessons.forEach(function (l) { ls[l.id] = l; });
+      Object.keys(U).forEach(function (k) { if (k !== 'lessons') u[k] = U[k]; });
+      u.lessons = U.lessons.map(function (l) { return ls[l.id] ? Object.assign(ls[l.id], l) : l; });
+      delete u._wn; return u;
+    });
+    delete c._lz; delete c._vn; delete c._vs;
+  }
+  function lzOnce(key, job) { return lzJobs[key] || (lzJobs[key] = job().catch(function (e) { delete lzJobs[key]; throw e; })); }
+  function lzChain(list) { return list.reduce(function (p, src) { return p.then(function () { return lzOnce('js:' + src, function () { return IFLoad.run(src); }); }); }, Promise.resolve()); }
+  function lzCourse(c) {
+    if (!c._lz) return Promise.resolve();
+    if (c.daily) return lzChain(LZ.articles).then(function () { ART = window.IF_ARTICLES || null; });
+    return lzOnce(c.id, function () {
+      var code = LZ.scripts[c.id], get = function () { return IFLoad.text(LZ.files[c.id]).then(JSON.parse); };
+      return Promise.all([get(), code && IFLoad.run(code)]).then(function (got) {
+        if (!c._lz) return;
+        lzFill(c, got[0]);
+        if (code) LZ.code[c.id].units.forEach(function (U) { U.lessons.forEach(function (x) { if (x.gen) c.units.forEach(function (u) { if (u.id === U.id) u.lessons.forEach(function (l) { if (l.id === x.id) l.gen = x.gen; }); }); }); });   // exercises made fresh every time (Maths)
+      });
+    });
+  }
+  /** Are these courses complete, and the lesson tools loaded? If not: show the loading line, get them, then open the same page again. */
+  function need(list, tools) {
+    if (!LZ) return false;
+    var miss = list.filter(function (c) { return c && c._lz; }), getTools = tools && LZ.tools.some(function (x) { return !LZ.got[x]; });
+    if (!miss.length && !getTools) return false;
+    var turn = ++lzTurn, here = location.hash;
+    view().innerHTML = '<p class="if-wait" role="status" style="text-align:center;margin-top:40px">' + L10('Loading…') + '</p>';
+    var jobs = miss.map(lzCourse); if (getTools) jobs.push(lzTools());
+    Promise.all(jobs).then(function () { if (turn === lzTurn && location.hash === here) route(); }, function () {
+      if (turn !== lzTurn || location.hash !== here) return;
+      view().innerHTML = '<div class="if-wait" role="alert" style="text-align:center;margin-top:40px"><p>' + L10('This page could not be loaded. Check your connection and try again.') + '</p><button type="button" class="btn gold" id="lzagain" style="min-height:48px">' + L10('Try again') + '</button></div>';
+      $('#lzagain').onclick = route;
+    });
+    return true;
+  }
+  function lzTools() { return Promise.all(LZ.tools.map(function (x) { return lzOnce('js:' + x, function () { return IFLoad.run(x); }).then(function () { LZ.got[x] = 1; }); })); }
+  /* When the first page is ready and the phone is idle: the lesson tools and the learner's own next course, so opening it does not wait.
+     Where the offline copy is on, the other courses are saved too, one at a time, so they still open without internet as before. */
+  function lzAhead() {
+    if (!LZ) return;
+    setTimeout(function () {
+      var first = []; try { first = mine().map(planOf).map(function (p) { return p.course; }).filter(function (c) { return c && c._lz; }).slice(0, 2); } catch (e) {}
+      var p = lzTools().catch(function () {});
+      first.forEach(function (c) { p = p.then(function () { return lzCourse(c); }).catch(function () {}); });
+      var line = navigator.connection || {};
+      if (!(navigator.serviceWorker && navigator.serviceWorker.controller) || line.saveData || /2g|3g/.test(line.effectiveType || '')) return;   // a weak connection is kept for what the learner opens
+      Object.keys(LZ.files).map(function (id) { return LZ.files[id]; }).concat(LZ.articles, Object.keys(LZ.scripts).map(function (id) { return LZ.scripts[id]; })).forEach(function (f) {
+        p = p.then(function () { return IFLoad.keep(f); }).catch(function () {});
+      });
+    }, 2500);
+  }
+  var IFX = window.IFX = { course: function (c) { if (BY[c.id] && BY[c.id]._lz) { if (LZ.scripts[c.id]) LZ.code[c.id] = c; else lzFill(BY[c.id], c); return; } c.title = catalogueName(c); COURSES.push(c); BY[c.id] = c; },
+    /** The outline made by scripts/app-split.mjs. */
+    outline: function (list, files) { LZ = files; LZ.got = {}; LZ.code = {}; list.forEach(function (c) { COURSES.push(c); BY[c.id] = c; }); }, get: function (id) { return BY[id]; }, all: function () { return COURSES; },
     /** Add more units to a course (full courses are written in parts). */
     ruNotes: function (cid, map) { var c = BY[cid]; if (c) c.units.forEach(function (u) { if (map[u.id]) u.lessons.forEach(function (l) { if (l.type === 'grammar') l.ru = map[u.id]; }); }); },
     /* The word bank: more words for a unit's Vocabulary set (not for its lesson). "word | part of speech | meaning | example | Russian" */
@@ -80,7 +145,7 @@
   function nextLesson(c) { for (var i = 0; i < c.units.length; i++) for (var j = 0; j < c.units[i].lessons.length; j++) { var u = c.units[i], l = u.lessons[j]; if (!isDone(c.id, u.id, l.id)) return { u: u, l: l, ui: i, li: j }; } return null; }
 
   /* ---------- account (optional) ---------- */
-  var ME = null, meLoaded = false;
+  var ME = null, meLoaded = false, early = false;
   /* Inside the Telegram bot: Telegram signs the launch data, and the server uses the chat's bot connection to sign the
      student in (no password), so their access and progress are the same as on the website. */
   var TGW = window.Telegram && window.Telegram.WebApp, TGI = '';
@@ -156,8 +221,19 @@
     var n = gameLeft();
     return '<div class="gleft' + (n ? '' : ' none') + '">🎮 ' + (n ? n + ' of ' + GAME_LIMIT + ' free games left today' : 'No free games left today — come back tomorrow') + ' · <a href="/me/#/upgrade">Unlimited with full access</a></div>';
   }
+  /* The app is on screen before the account arrives, so a slow answer must never hold it: each question has a time limit and is asked
+     twice. ME stays null if there is no answer; meAgain() keeps asking quietly. */
+  function ask(path, ms) {
+    var ac = window.AbortController ? new AbortController() : null, timer, late = new Promise(function (ok, no) { timer = setTimeout(function () { no(new Error('slow')); if (ac) ac.abort(); }, ms); });
+    var go = fetch(path, { credentials: 'same-origin', headers: hdrs(), signal: ac ? ac.signal : undefined }).then(function (r) { if (r.status >= 500) throw new Error('server'); return r.ok ? r.json() : null; });
+    go.catch(function () {});
+    return Promise.race([go, late]).then(function (d) { clearTimeout(timer); return d; }, function (e) { clearTimeout(timer); throw e; });
+  }
+  var synced = false;   // the account's progress has been read and merged; until then nothing is written over it
   async function loadMe() {
-    try { var r = await fetch('/api/school/me', { credentials: 'same-origin', headers: hdrs() }); if (r.ok) ME = await r.json(); } catch (e) {}
+    var me = null;
+    try { me = await ask('/api/school/me', 12000).catch(function () { return ask('/api/school/me', 20000); }); } catch (e) { return false; }
+    ME = me;
     var pf = ME && ME.profile;
     if (pf) {   // the account decides: courses chosen at registration or in My account
       if (pf.study && pf.study.length) S.study = pf.study.slice();
@@ -169,14 +245,37 @@
       try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
     }
     if (ME && ME.profile) {
-      try {   // merge progress from the account
-        var r2 = await fetch('/api/school/app/progress', { credentials: 'same-origin', headers: hdrs() });
-        if (r2.ok) { var srv = (await r2.json()).progress; if (srv && srv.done) mergeProgress(srv); }
-      } catch (e) {}
+      await syncProgress();
       ownKeys();
-      try { pushSoon(); await loadGate(); } catch (e) {}   // tell the class this student's Unit 1 status, and fetch the class's
+      try { pushSoon(); loadGate(); } catch (e) {}   // tell the class this student's Unit 1 status, and fetch the class's
     }
+    return true;
   }
+  function syncProgress() {   // merge progress from the account
+    return ask('/api/school/app/progress', 12000).catch(function () { return ask('/api/school/app/progress', 20000); }).then(function (d) {
+      if (!d) return; if (d.progress && d.progress.done) mergeProgress(d.progress); synced = true;
+    }).catch(function () {});
+  }
+  /** Draws the page again for the account. A lesson the learner has already started stays as it is; the next page is drawn new. */
+  var tapAt = 0; ['pointerdown', 'keydown'].forEach(function (ev) { window.addEventListener(ev, function () { tapAt = Date.now(); }, { passive: true, capture: true }); });
+  function showMe(since) {
+    var draw = function () { frame(); route(); meNote(); document.documentElement.dataset.ready = 1; };
+    if (document.body.classList.contains('in-lesson') && tapAt > since) window.addEventListener('hashchange', function f() { window.removeEventListener('hashchange', f); draw(); });
+    else draw();
+  }
+  var meWait = 0, meTimer;
+  function wasSigned() { try { return !!localStorage.getItem('gotrue.user') || !!window.IF_TG; } catch (e) { return false; } }
+  function meNote() {   // only for somebody who is signed in on this device
+    var n = $('#menote'); if (n) n.remove(); if (!meWait || !wasSigned() || !$('#view')) return;
+    n = document.createElement('div'); n.id = 'menote'; n.setAttribute('role', 'status'); n.style.cssText = 'display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:0 0 14px;padding:12px 14px;border-radius:14px;background:#fff4d6;color:#4a3200;font-weight:600';
+    n.innerHTML = '<span>' + L10('Your account has not loaded: the connection is poor. Your progress is safe.') + '</span><button type="button" class="btn sm" style="min-height:48px">' + L10('Try again') + '</button>';
+    n.querySelector('button').onclick = function () { this.disabled = true; meAgain(0); }; $('#view').before(n);
+  }
+  function meAgain(ms) {
+    meWait = ms || 15000; clearTimeout(meTimer); meNote();
+    meTimer = setTimeout(async function () { var since = Date.now(), ok = await loadMe(); if (!ok) return meAgain(Math.min(meWait * 2, 240000)); meWait = 0; showMe(since); }, ms);
+  }
+  window.addEventListener('online', function () { if (meWait) meAgain(0); });
   function mergeProgress(srv) {
     Object.keys(srv.done || {}).forEach(function (k) { if (!S.done[k] || (srv.done[k].at || 0) > (S.done[k].at || 0)) S.done[k] = srv.done[k]; });
     if ((srv.xp || 0) > S.xp) { S.xp = srv.xp; }
@@ -205,12 +304,12 @@
   window.addEventListener('pagehide', function () { actPlayEnd(); actSend(); });
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') actSend(); });
 
-  function pushSoon() { if (!ME || !ME.profile) return; clearTimeout(pushT); pushT = setTimeout(function () { fetch('/api/school/app/progress', { method: 'PUT', credentials: 'same-origin', headers: hdrs({ 'Content-Type': 'application/json' }), body: JSON.stringify(Object.assign({}, S, { u1: unit1Done(), vp: undefined, vself: undefined })) }).then(function () { loadGate(); }).catch(function () {}); }, 1500); }
+  function pushSoon() { if (!ME || !ME.profile) return; clearTimeout(pushT); pushT = setTimeout(async function () { if (!synced) { var since = Date.now(); await syncProgress(); if (!synced) return; if (/^#?\/?$/.test(location.hash)) showMe(since); } fetch('/api/school/app/progress', { method: 'PUT', credentials: 'same-origin', headers: hdrs({ 'Content-Type': 'application/json' }), body: JSON.stringify(Object.assign({}, S, { u1: unit1Done(), vp: undefined, vself: undefined })) }).then(function () { loadGate(); }).catch(function () {}); }, 1500); }
   /** Courses whose Unit 1 (every lesson) this student has finished. */
   function unit1Done() { var o = {}; COURSES.forEach(function (c) { var u = c.units && c.units[0]; if (u && u.lessons.length && u.lessons.every(function (l) { return isDone(c.id, u.id, l.id); })) o[c.id] = 1; }); return o; }
   /** Class gate: Unit 2 opens only when the whole class has finished Unit 1 (teachers and students without a class are not held back). */
   var GATE = null, gateAt = 0;
-  function loadGate() { if (!ME || !ME.profile || access().staff || S.teacher) { GATE = null; return Promise.resolve(); } gateAt = Date.now(); return fetch('/api/school/app/gate', { credentials: 'same-origin', headers: hdrs() }).then(function (r) { return r.ok ? r.json() : null; }).then(function (g) { var was = JSON.stringify(GATE); GATE = g && g.class ? g : null; if (JSON.stringify(GATE) !== was && /^#\/(course|lesson)/.test(location.hash)) route(); }).catch(function () {}); }
+  function loadGate() { if (!ME || !ME.profile || access().staff || S.teacher) { GATE = null; return Promise.resolve(); } gateAt = Date.now(); return fetch('/api/school/app/gate', { credentials: 'same-origin', headers: hdrs() }).then(function (r) { return r.ok ? r.json() : null; }).then(function (g) { var was = JSON.stringify(GATE); GATE = g && g.class ? g : null; if (CLASS_GATE && JSON.stringify(GATE) !== was && /^#\/(course|lesson)/.test(location.hash)) route(); }).catch(function () {}); }
   /* Director's rule from 20 Nov 2026: IF Academy students open every unit of their level. The older class rule
      (Unit 2 waits until every classmate has finished Unit 1) is switched off here; set CLASS_GATE to true to bring it back. */
   var CLASS_GATE = false;
@@ -537,7 +636,7 @@
   var VMODES = [['cards', '01', 'Flashcards', 'Remember the meaning, flip and review'], ['learn', '02', 'Learn', 'Recall each word twice, in different ways'], ['write', '03', 'Write', 'Read the meaning and type the word'], ['match', '04', 'Match', 'Pair words and meanings against the clock'], ['test', '05', 'Test', 'Ten mixed questions with a score']];
   if (!S.vk) S.vk = {}; if (!S.vs) S.vs = {};
   function wordsOf(u) { if (u.words) return u.words; var a = [], seen = {}; u.lessons.forEach(function (l) { if (l.type === 'vocab') (l.words || []).forEach(function (w) { if (w.w && w.d && !seen[w.w]) { seen[w.w] = 1; a.push(w); } }); }); (u.xw || []).forEach(function (w) { if (!seen[w.w]) { seen[w.w] = 1; a.push(w); } }); return a; }
-  var wordCount = function (c, u) { return c.ef && !u.words ? (u.n || 0) : wordsOf(u).length; };
+  var wordCount = function (c, u) { return c._lz ? (u._wn || 0) : c.ef && !u.words ? (u.n || 0) : wordsOf(u).length; };
   var ruC = function (c) { return /^(PA1|A0|A1|A2)/.test(c.level || ''); };
   function vocCourses() { var list = APP ? appCourses() : fullView() ? COURSES.filter(function (c) { return !c.daily; }) : myCourses(); return list.filter(function (c) { return c.units.some(function (u) { return wordCount(c, u) > 0; }); }); }
   /* Vocabulary sets. A unit with a word bank (u.xw) is shown as several sets of about 22 words, so no set is too long to study
@@ -583,12 +682,13 @@
       view().innerHTML = '<div class="page-h"><div><p class="h-eyebrow">' + esc(t('vocab')) + '</p><h1>Vocabulary</h1><p>The words of your courses, unit by unit. Study each set five ways: flashcards, learn, write, match and test.</p></div></div>' +
         '<div class="grid">' + list.map(function (k) {
           var n = 0; k.units.forEach(function (u) { n += wordCount(k, u); });
-          return '<a class="card" href="#/words/' + k.id + '"><span class="ic">' + k.icon + '</span><h3>' + esc(k.title) + '</h3><p>' + vsets(k).length + ' sets · ' + n + ' words</p><div class="meta"><span class="tag ' + tagFor(k.track) + '">' + esc(k.level) + '</span>' + (k.ef || k.book ? '<span class="tag">English Files</span>' : '') + '</div></a>';
+          return '<a class="card" href="#/words/' + k.id + '"><span class="ic">' + k.icon + '</span><h3>' + esc(k.title) + '</h3><p>' + (k._lz ? k._vn : vsets(k).length) + ' sets · ' + n + ' words</p><div class="meta"><span class="tag ' + tagFor(k.track) + '">' + esc(k.level) + '</span>' + (k.ef || k.book ? '<span class="tag">English Files</span>' : '') + '</div></a>';
         }).join('') + '</div>' + (list.length ? '' : '<p class="sec-d">Choose your courses first: <a href="#/onboard">My courses and levels</a>.</p>') +
         (other.length ? '<div class="sec"><h2>Word lists for young learners and Cambridge exams</h2></div><div class="grid">' + other.map(itemCard).join('') + '</div>' : '');
       return;
     }
     if (c.ef && (!EF[c.id] || Date.now() - EF[c.id].at > 60000)) { var here = location.hash, had = !!(EF[c.id] && EF[c.id].at); efLoad(c.id).then(function () { if (location.hash === here && !had) vWords(cid, uid, mode); }); if (!had) { view().innerHTML = '<p style="text-align:center;margin-top:40px">Loading…</p>'; return; } }
+    if (need([c], true)) return;
     var VS = vsets(c), vi = uid ? VS.findIndex(function (x) { return x.id === uid; }) : -1, u = VS[vi], ui = u ? (u._ui != null ? u._ui : c.units.indexOf(u)) : -1;
     if (!u) {
       view().innerHTML = '<div class="page-h"><div><p class="h-eyebrow"><a href="#/vocab">← Vocabulary</a></p><h1>' + esc(c.title) + '</h1><p>Choose a set. Locked sets open with the unit itself.</p></div></div><div class="vsets">' + VS.map(function (x) {
@@ -1518,11 +1618,14 @@
     setNav('courses');
     var c = BY[cid]; if (!c) return go('#/courses');
     if (ownLocked(c)) return ownWall(c);
+    if (c.daily && need([c], true)) return;
     var ui = c.units.findIndex(function (u) { return u.id === uid; }); var u = c.units[ui]; if (!u) return go('#/course/' + cid);
     var l = u.lessons.filter(function (x) { return x.id === lid; })[0]; if (!l) return go('#/course/' + cid);
+    if (c.ef && need([], true)) return;
     if (c.ef && !l.ready) return efOpen(c, u, ui, l, teach);
     if (c.daily) { if (!artOpen(c, u)) { if (!meLoaded) { view().innerHTML = '<p style="text-align:center;margin-top:40px">Loading…</p>'; return; } return go('#/articles'); } }
     else if (!unlocked(ui, cid)) { if (!meLoaded) { view().innerHTML = '<p style="text-align:center;margin-top:40px">Loading…</p>'; return; } return go('#/course/' + cid); }
+    if (need([c], true)) return;
     teach = !!teach && access().teacher;
     if (!teach && IXC_LESSONS[key3(cid, uid, lid)]) return ixcOpen(c, u, l);   // the new one-task-per-screen design (teach mode keeps the classic player)
     document.body.classList.toggle('teach', teach); document.body.classList.add('in-lesson');
@@ -1942,9 +2045,10 @@
   var IXC_LESSONS = { 'ielts/u1/v': 'ielts-change' }, IXC = null, IXC_V = 2;
   function ixcBack() { var h = $('#ixc-host'); return h && h.shadowRoot ? h.shadowRoot.querySelector('#px') : null; }
   function ixcClose() { if (IXC) { try { IXC.unmount(); } catch (e) {} IXC = null; document.body.classList.remove('in-lesson'); } }
+  var ixcFiles = {};   // each file once; one that failed is asked for again, one still on its way is waited for
   function ixcLoad(name) {
     var srcs = ['charts.js', 'steps.js', 'lesson.js'].map(function (f) { return '/app/lessons/' + name + '/' + f + '?v=' + IXC_V; });
-    return srcs.reduce(function (p, src) { return p.then(function () { return new Promise(function (ok, no) { if (document.querySelector('script[src="' + src + '"]')) return ok(); var sc = document.createElement('script'); sc.src = src; sc.onload = ok; sc.onerror = no; document.head.appendChild(sc); }); }); }, Promise.resolve());
+    return srcs.reduce(function (p, src) { return p.then(function () { return ixcFiles[src] || (ixcFiles[src] = new Promise(function (ok, no) { var sc = document.createElement('script'); sc.src = src; sc.onload = ok; sc.onerror = function (e) { delete ixcFiles[src]; sc.remove(); no(e); }; document.head.appendChild(sc); })); }); }, Promise.resolve());
   }
   function ixcOpen(c, u, l) {
     if (!meLoaded) { view().innerHTML = '<p style="text-align:center;margin-top:40px">Loading…</p>'; return; }   // the saved place belongs to the account, so wait for it
@@ -2190,6 +2294,7 @@
     setNav('');
     var input = $('#q'); if (input && input.value !== q) input.value = q || '';
     var n = norm(q || ''); if (!n) { view().innerHTML = '<div class="empty">Type to search lessons, words, games and tests.</div>'; return; }
+    if (need(COURSES.filter(function (c) { return !c.daily; }))) return;
     var words = n.split(' '), hit = function (s) { s = norm(s); return words.every(function (w) { return s.indexOf(w) >= 0; }); };
     var hl = function (s) { var out = esc(s); words.forEach(function (w) { if (w.length > 1) out = out.replace(new RegExp('(' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'ig'), '<mark>$1</mark>'); }); return out; };
     var R = { lessons: [], words: [], apps: [] }, visibleYoung=focused()&&youngLearner()?focusAssigned(focusKind()):null;
@@ -2211,7 +2316,7 @@
   var fmtDate = function (iso) { try { return new Date(iso + 'T00:00:00Z').toLocaleDateString(lang === 'en' ? 'en-GB' : lang, { day: 'numeric', month: 'long', timeZone: 'UTC' }); } catch (e) { return iso; } };
   /** The level for articles: the one chosen on the Articles page, or the level of the active course. null = young learner (no articles). */
   function artLevel() {
-    if (!ART) return null;
+    if (!ART && !LZ) return null;
     if (S.artLv && LEVELS.indexOf(S.artLv) >= 0) return S.artLv;
     var keys = mine(), act = keys.indexOf(S.active) >= 0 ? S.active : keys[0];
     var plans = (act ? [act] : []).concat(keys).map(planOf).filter(function (P) { return !P.kids; });
@@ -2226,7 +2331,12 @@
     var td = ART.today(c.level); return (td && td.id === u.id) || access().signed;
   }
   function artHomeHTML() {
-    var lv = artLevel(), a = lv && ART.today(lv); if (!a) return '';
+    var lv = artLevel();
+    if (lv && !ART) {   // the articles arrive after the page itself
+      lzCourse(COURSES.filter(function (c) { return c.daily; })[0]).then(function () { var box = $('#arthome'); if (box) box.outerHTML = artHomeHTML(); }).catch(function () {});
+      return '<div id="arthome" style="min-height:190px"></div>';
+    }
+    var a = lv && ART.today(lv); if (!a) return '';
     var cid = 'art-' + lv.toLowerCase(), done = isDone(cid, a.id, 'r');
     return '<div class="sec"><h2>📰 Today\'s article</h2><a href="#/articles">All articles →</a></div>' +
       '<a class="artcard' + (done ? ' done' : '') + '" href="#/lesson/' + cid + '/' + a.id + '/r"><div><p class="h-eyebrow">' + esc(fmtDate(ART.dateOf(a))) + ' · ' + esc(lv) + ' · ' + esc(a.topic) + '</p><h3>' + esc(a.t) + '</h3>' +
@@ -2234,6 +2344,7 @@
   }
   function vArticles(lvArg) {
     setNav('home');
+    if (need(COURSES.filter(function (c) { return c.daily; }).slice(0, 1))) return;
     if (!ART) return go('#/');
     if (lvArg && LEVELS.indexOf(lvArg.toUpperCase()) >= 0) { S.artLv = lvArg.toUpperCase(); save(); }
     var lv = artLevel() || 'A1', cid = 'art-' + lv.toLowerCase(), list = ART.list(lv), td = list[0], signed = access().signed;
@@ -2267,7 +2378,8 @@
   /* ---------- router ---------- */
   function go(h) { if (location.hash === h) route(); else location.hash = h; }
   function route() {
-    if (!meLoaded) return;   // the page's own loading screen stays until the account is known (no old menu, no raw catalogue)
+    lzTurn++;
+    if (!meLoaded && !early) return;   // the page's own loading screen stays until the account is known (no old menu, no raw catalogue)
     try { speechSynthesis.cancel(); } catch (e) {}
     ixcClose();
     actPlayEnd();
@@ -2317,7 +2429,7 @@
      lesson: listen and choose, listen and write, which sentence is right, listen and order, then say it aloud. */
   function prepCourses() {
     COURSES.forEach(function (c) {
-      if (c.daily || c.ef) return;
+      if (c.daily || c.ef || c._lz) return;   // an outline and its content are made after this step
       var adv = /^C/.test(c.level || '') || /^ielts/.test(c.id);   // IELTS is English only too (director, 24 Nov 2026: no translation activities)
       c.units.forEach(function (u) {
         u.lessons.forEach(function (l) { if (adv) (l.words || []).forEach(function (w) { delete w.ru; }); });
@@ -2353,7 +2465,10 @@
     document.documentElement.lang = lang;
     if (/[?&]embed=1/.test(location.search)) { document.body.classList.add('embed'); document.addEventListener('click', function (e) { var a = e.target.closest('a[href]'); if (a && a.getAttribute('href').charAt(0) !== '#') a.target = '_top'; }); }
     ART = window.IF_ARTICLES || null;
-    prepCourses();
-    await loadMe(); meLoaded = true; frame(); route();
+    prepCourses(); if (window.IFX_BUILD) return;   // scripts/app-split.mjs only needs the finished courses
+    /* The page's own loading screen stays until the account is known, but not for ever: on a slow line the app is drawn after 4 seconds without it. */
+    var asked = Date.now(), late = setTimeout(function () { early = true; frame(); route(); }, 4000);
+    var ok = await loadMe(); clearTimeout(late); meLoaded = true; showMe(asked); lzAhead();
+    if (!ok) meAgain(15000);
   });
 })();

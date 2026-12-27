@@ -2,6 +2,11 @@
    The key is the English text used in ifx.js or data.js; anything missing here stays in English.
    Course, book and game titles are names, so they stay in English. {n}-style parts are filled in by ifx.js. */
 window.IFShellText = {
+  /* the connection */
+  'Loading…': ['Загрузка…', 'Жүктелуде…'],
+  'This page could not be loaded. Check your connection and try again.': ['Не удалось загрузить страницу. Проверьте соединение и попробуйте ещё раз.', 'Бет жүктелмеді. Байланысты тексеріп, қайталап көріңіз.'],
+  'Your account has not loaded: the connection is poor. Your progress is safe.': ['Аккаунт не загрузился: плохое соединение. Ваш прогресс сохранён.', 'Аккаунт жүктелмеді: байланыс нашар. Прогресіңіз сақталған.'],
+  'Try again': ['Попробовать ещё раз', 'Қайталап көру'],
   /* apps and switcher */
   'All IF apps': ['Все приложения IF', 'Барлық IF қолданбасы'],
   'Switch app': ['Сменить приложение', 'Қолданбаны ауыстыру'],
