@@ -10,10 +10,11 @@
 // tidy() does this for one student at every step they take, repair() for everybody. Both also take a coupon off a draft again when its points are gone.
 import { createHash, createHmac } from 'node:crypto';
 import { get, change, keys, secret, clock, dayOf, err } from './store.mjs';
-import { discount } from './rules.mjs';
+import { worth, choice } from './rules.mjs';
 import { hold, release, spend, refund, load } from './ledger.mjs';
 import { active, demoScope } from './start.mjs';
 import * as I from './invoices.mjs';
+import { isIn, reserve } from './pilot.mjs';
 
 const RK = (w, id) => `r/${w}/${id}`, BK = (w, m) => `b/${w}/${m}`, sum = o => Object.values(o).reduce((a, v) => a + v, 0);
 const note = (r, by, did, why) => { r.log.push({ at: new Date(clock.now()).toISOString(), by, did, ...(why ? { why } : {}) }); return r; };
@@ -24,14 +25,15 @@ const late = r => !!r.until && clock.now() >= r.until;
 const move = (w, id, from, to, by, why, more) => change(RK(w, id), r => { if (!r) throw err('unknown', 404); if (r.state === to) return undefined; if (!from.includes(r.state)) throw err('state', 409); r.state = to; if (more) Object.assign(r, more(r)); return note(r, by, to, why); });
 const find = async (w, id) => { const r = typeof id === 'string' && /^[\w-]{20}$/.test(id) && await get(RK(w, id)); if (!r) throw err('unknown', 404); return r; };
 const unpromise = (w, r) => change(BK(w, r.month), x => { if (!x || !(r.id in x)) return undefined; delete x[r.id]; return x; });
-const seal = async c => createHmac('sha256', await secret('coupon')).update(JSON.stringify([c.request, c.uid, c.sid, c.month, c.points, c.basisPoints, c.maxTenge, c.amount, c.exp, ...(c.roundStep ? [c.roundStep, c.roundMode] : [])])).digest('base64url');
+const seal = async c => createHmac('sha256', await secret('coupon')).update(JSON.stringify([c.request, c.uid, c.sid, c.month, c.points, c.basisPoints, c.maxTenge, c.amount, c.exp, ...(c.roundStep ? [c.roundStep, c.roundMode] : []), ...(c.perCoin ? ['coin', c.perCoin] : [])])).digest('base64url');
 const codeOf = async id => 'IF-' + createHmac('sha256', await secret('coupon')).update('code|' + id).digest('hex').slice(0, 12).toUpperCase();
 const ENDED = ['closing', 'refused', 'cancelled', 'expired', 'void'];
 
 /** me: the signed-in student. b: {tier: points, invoice, key}. key is made by the page, so a repeated send is the same request. Amounts come from the server only. */
 export async function request(T, w, me, b) {
   await on(T, w); if (me.paused) throw err('restricted', 403); await tidy(w, me.uid);
-  const tier = T.tiers.find(t => t.points === b.tier), now = dayOf().slice(0, 7); if (!tier) throw err('tier');
+  if (T.mode === 'coins' && !await isIn(w, me.sid)) throw err('not-in-pilot', 403);
+  const tier = choice(T, b.tier), now = dayOf().slice(0, 7); if (!tier) throw err('tier');
   if (typeof b.key !== 'string' || !/^[\w-]{8,64}$/.test(b.key)) throw err('key');
   const id = createHash('sha256').update(me.uid + '|' + b.key).digest('base64url').slice(0, 20), had = await get(RK(w, id));
   if (had && (had.points !== tier.points || had.invoice !== b.invoice)) throw err('key-used', 409);
@@ -40,8 +42,8 @@ export async function request(T, w, me, b) {
   const i = await I.find(w, b.invoice); if (!i || i.sid !== me.sid) throw err('invoice', 404);
   if (![now, nextMonth(now)].includes(i.month)) throw err('period', 409);
   const no = I.refuse(i, { sid: me.sid, month: i.month, request: id }); if (no) throw err(no, 409);
-  const amount = discount(i.fee, tier.basisPoints, T.maxTenge, T); if (amount < 1) throw err('no-fee', 409);
-  const r = await change(RK(w, id), old => old ? undefined : note({ id, uid: me.uid, sid: me.sid, name: me.name, points: tier.points, basisPoints: tier.basisPoints, maxTenge: T.maxTenge, roundStep: T.roundStep, roundMode: T.roundMode, amount, invoice: i.id, month: i.month, terms: T.print, state: 'new', turn: 0, log: [] }, me.uid, 'asked'));
+  const amount = worth(i.fee, { ...T, ...tier }); if (amount < 1) throw err('no-fee', 409);
+  const r = await change(RK(w, id), old => old ? undefined : note({ id, uid: me.uid, sid: me.sid, name: me.name, ...(tier.perCoin ? { points: tier.points, perCoin: tier.perCoin } : { points: tier.points, basisPoints: tier.basisPoints, roundStep: T.roundStep, roundMode: T.roundMode }), maxTenge: T.maxTenge, amount, invoice: i.id, month: i.month, terms: T.print, state: 'new', turn: 0, log: [] }, me.uid, 'asked'));
   if (r.points !== tier.points || r.invoice !== b.invoice) throw err('key-used', 409);
   if (r.state !== 'new') return known(r);
   try { await hold(me.uid, r); } catch (e) { if (e.code === 'points' || e.code === 'month-used') await move(w, id, ['new'], 'void', 'rules', e.code); throw e; }
@@ -67,9 +69,11 @@ export async function decide(T, w, me, id, yes, why) {
   if (r.checkedBy === me.uid) throw err('same-person', 403);
   if (r.terms !== T.print) throw err('terms-changed', 409);
   const s = await load(r.uid); if (!s.open[id] || s.pts < 0) throw err('points', 409);   // marks were corrected since: the points on hold are no longer covered
-  await change(BK(w, r.month), x => { const o = x || {}; if (id in o) return undefined; if (sum(o) + r.amount > T.academyMonthMax) throw err('academy-limit', 409); return { ...o, [id]: r.amount }; });
+  const most = T.mode === 'coins' ? await reserve(w, r.month) : T.academyMonthMax; if (!most) throw err('no-budget', 409);
+  if (T.mode === 'coins' && !await isIn(w, r.sid)) throw err('not-in-pilot', 409);
+  await change(BK(w, r.month), x => { const o = x || {}; if (id in o) return undefined; if (sum(o) + r.amount > Math.min(most, T.academyMonthMax)) throw err('academy-limit', 409); return { ...o, [id]: r.amount }; });
   const end = Date.parse(nextMonth(r.month) + '-01T00:00:00Z') - 5 * 3600e3, exp = Math.min(clock.now() + T.couponDays * 864e5, end); if (exp <= clock.now()) { await unpromise(w, r); throw err('period', 409); }   // never later than the month it is for (Kostanay)
-  const c = { code: await codeOf(id), request: id, uid: r.uid, sid: r.sid, month: r.month, points: r.points, basisPoints: r.basisPoints, maxTenge: r.maxTenge, amount: r.amount, exp, ...(r.roundStep ? { roundStep: r.roundStep, roundMode: r.roundMode } : {}) }; c.sig = await seal(c);
+  const c = { code: await codeOf(id), request: id, uid: r.uid, sid: r.sid, month: r.month, points: r.points, ...(r.perCoin ? { perCoin: r.perCoin } : { basisPoints: r.basisPoints }), maxTenge: r.maxTenge, amount: r.amount, exp, ...(r.roundStep ? { roundStep: r.roundStep, roundMode: r.roundMode } : {}) }; c.sig = await seal(c);
   try { return await move(w, id, ['checked'], 'approved', me.uid, '', () => ({ coupon: c })); } catch (e) {   // refused, cancelled or approved at the same moment
     const n = await get(RK(w, id)); if (['approved', 'applying', 'applied'].includes(n.state)) return n; if ([...ENDED, 'returned'].includes(n.state)) await unpromise(w, r); throw e; }
 }
@@ -177,7 +181,7 @@ export async function auditRequests(T, w) {
   for (const i of inv) if (i.reward) {
     const r = list.find(x => x.id === i.reward.request); if (!r) { bad.push(`invoice ${i.id}: a discount without a request`); continue; }
     if (r.sid !== i.sid || r.month !== i.month || r.usedOn !== i.id) bad.push(`invoice ${i.id}: the discount belongs to another student, month or invoice`);
-    if (i.reward.amount > r.amount || i.reward.amount > discount(i.reward.fee, r.basisPoints, r.maxTenge, r)) bad.push(`invoice ${i.id}: more than was approved`);
+    if (i.reward.amount > r.amount || i.reward.amount > worth(i.reward.fee, r)) bad.push(`invoice ${i.id}: more than was approved`);
     if (i.fee !== i.reward.fee) bad.push(`invoice ${i.id}: the fee changed after the discount`);
     if (i.disc) bad.push(`invoice ${i.id}: two discounts`);
     const closed = ['cancelled', 'refunded'].includes(i.status); if (closed !== !!i.reward.void) bad.push(`invoice ${i.id}: ${i.status}, points not settled, press Repair`);

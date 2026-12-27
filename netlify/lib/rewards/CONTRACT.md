@@ -27,7 +27,9 @@ active   true|false: does the wallet count at the moment? false: show nothing ab
 contract 1, today 'YYYY-MM-DD' (Kostanay, the server's clock), learner { name }
 points   { balance, today, dayMax, meaning: 'practice' }
 streak   { days, today: true|false, best, week: [{ day, done } × 7] }
-practice [ids of server-marked rounds]
+practice [ids of server-marked rounds]; empty while they pay nothing
+tasks    [{ id, app, title, kind: 'lesson'|'game', done, reviews, reviewFrom, points }]   points: what a pass would add now, before the daily limit
+bonus    [{ days, points, got }]
 money    false → stop here. No value, coupon or invoice may be shown or promised.
 ```
 
@@ -52,11 +54,31 @@ Rules for every app:
 | `GET history` | | the last 50 entries |
 | `POST practice/start` | `{ set }` | questions and a single-use `ticket`; `rest` after the daily number of rounds |
 | `POST practice/finish` | `{ ticket, answers }` | `{ right, of, pct, counted }`; `fast`, `late`, `used`, `ticket` |
+| `POST task/start` | `{ task }` | mixed questions and a single-use `ticket`; `rest`, `task` |
+| `POST task/finish` | `{ ticket, answers }` | `{ right, of, passed, points, bonus }`; `fast`, `late`, `used`, `ticket`. Never which answers were wrong |
+| `POST pilot/join`, `pilot/leave` | `{}` | `{ joined }`; `pilot-full`, `restricted`, `redemption-off` |
 | `POST request` | `{ tier, invoice, key }` | the request; `points`, `month-used`, `no-stack`, `not-renewal`, `period`, `invoice`, `restricted`, `redemption-off` |
 | `POST cancel` | `{ id }` | the request |
 | `POST coupon/use` | `{ code, invoice }` | the request; `used`, `expired`, `no-stack`, `invoice-closed`, `invoice-issued`, `too-late`, `invoice-write` (nothing changed, try again) |
 
 `key` is a random text made once per form, so that a repeated send is the same request.
+
+## The rules for points (set by the director for test versions, 28 December 2026)
+
+| What | Points | How often |
+|---|---|---|
+| A lesson finished for the first time, with mastery | 10 | once per student and lesson, on any device |
+| A spaced review of a finished lesson, with mastery | 5 | 1, 3, 7, 14 and 30 days after the step before, each step once |
+| A learning game finished with mastery | 5 | once per game round; winning, speed and coins in the game do not count |
+| 7 days in a row / 30 days in a row | 20 / 50 | each once per student, outside the daily limit |
+
+At most 20 points a day without the bonuses. Signing in, being present, homework, tests and doing a rewarded thing again pay nothing. A day counts for the
+streak when something on this list was done that day. IELTS lessons follow the same rules; nothing here reads or changes a band. The numbers are in `rules.mjs`.
+
+Chosen by Claude and still to be confirmed: mastery is 80% (4 of 5), the days between reviews, a game round pays once ever and has no reviews, ten tries a
+day, and a lesson finished after the daily limit gets no points later. A teacher can take a lesson back; reviews and bonuses built on it go too.
+
+**The questions in `tasks.mjs` are made up and public**, so they may never count for a real student. A real lesson needs its own check, kept outside this repository.
 
 ## What counts
 
@@ -64,6 +86,9 @@ The list is `netlify/lib/rewards/sources.mjs`; anything not in it, or marked `bl
 
 | Source | Event | State |
 |---|---|---|
+| Lesson check | `check:<lesson>` | ready: set, mixed and marked by the server. **Pays** |
+| Spaced review | `review:<lesson>:<step>` | ready: the same check when it is due. **Pays** |
+| Game round | `game:<round>` | ready: its questions, marked by the server. **Pays** |
 | Lesson | `lesson:<group>:<day>` | ready: the teacher marks the register |
 | Homework | `homework:<id>` | ready: the teacher checked it |
 | Test Centre | `test:<code>` | ready: `testcentre.mjs` checks the Test Centre's own records, see below |
@@ -78,7 +103,7 @@ The list is `netlify/lib/rewards/sources.mjs`; anything not in it, or marked `bl
 Opening a game, a lesson or an embedded page is not an event. To unblock a source, its server has to set the task, mark it, tie it to the
 signed-in account and keep an id that never changes; then it is added to the list with a test.
 
-"Ready" means tested on made-up records of the same shape. No real record is read yet.
+"Ready" means that the proof is good enough; only the rows with **Pays** have points today. It means tested on made-up records of the same shape. No real record is read yet.
 
 ### Test Centre: the worked example
 
@@ -168,6 +193,16 @@ applied → returned also when used points were taken back while the invoice was
 - An approval that stopped half way keeps its place in the monthly limit until somebody approves again or refuses. The check names it.
 - A full cancellation or refund gives the points back once. A part refund is left to a person.
 
+### A small group with a fixed value for each point
+
+A second kind of money settings, `mode: 'coins'`, off like the first: `perCoin`, `minPoints`, `maxTenge` per student and month, `academyMonthMax`, `maxStudents`,
+`couponDays`, `applyMinutes`. The numbers belong in a private setting, never in this repository. Everything above stays true, and in addition:
+
+- A student has to join. The number of places is limited; a place that was used stays used until the end of the month. Leaving stops new requests and approvals.
+- **No approval without a budget.** The director writes down the checked profit of the last closed month and the amount for discounts. A loss, or an amount above
+  the profit, is refused. The limit of a month is the smaller one of the budget and `academyMonthMax`. The code cannot check the profit itself.
+- The discount is all or nothing: when the fee is smaller, the coupon is refused and stays free. No cash, no passing on to another student, no adding up.
+
 ## What billing must offer before this can be real
 
 `netlify/lib/rewards/invoices.mjs` is a made-up stand-in in its own test store. The real payments are one shared document that several functions read
@@ -221,7 +256,7 @@ These cannot be answered by tests on one computer. None is done, and each needs 
 **Supervised trial**
 5. Billing with drafts, issued invoices and one record per student and month (below). Today's payments have none of these.
 6. School sign-in connected (`identity.mjs`), with two different people for the check and the approval.
-7. Only sources that are ready, read from the real register without writing to it.
+7. Real lesson checks and game rounds with unpublished questions, and only sources that are ready, read from the real register without writing to it.
 8. All money settings and the start date set by the director, in writing; a named person who watches; a way to stop (it exists) and to tell families.
 9. A dry run beside the real invoices that writes no discount, compared by hand.
 10. A security review.

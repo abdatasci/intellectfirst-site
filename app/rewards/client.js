@@ -15,7 +15,9 @@
       me: async function () { for (var i = 0, s; i < 20; i++) { s = await call('sync', {}); if (s.state !== 'ok') return s; if (!s.data.more) break; } return call('me'); },
       history: function () { return call('history'); },
       startPractice: function (set) { return call('practice/start', { set: set }); },
-      finishPractice: function (ticket, answers) { return call('practice/finish', { ticket: ticket, answers: answers }); }
+      finishPractice: function (ticket, answers) { return call('practice/finish', { ticket: ticket, answers: answers }); },
+      startTask: function (task) { return call('task/start', { task: task }); },
+      finishTask: function (ticket, answers) { return call('task/finish', { ticket: ticket, answers: answers }); }
     };
   };
 })(window);

@@ -5,6 +5,7 @@ const child = process.argv[2] === 'worker';
 if (!child) { H.refuseReal(); process.env.NODE_ENV = 'test'; }   // 'test': the client repeats a failed request after 1 ms instead of 5 seconds
 H.onlyLocal();
 const FX = { enabled: true, version: 'fx-store', tiers: [{ points: 60, basisPoints: 70 }, { points: 130, basisPoints: 190 }], maxTenge: 700, couponDays: 9, academyMonthMax: 5000, roundStep: 1, roundMode: 'down', applyMinutes: 5 }, FEE = 40000;
+await import('./placeholder.mjs');
 const api = (await import('../../../netlify/functions/rewards-api.mjs')).default, L = await import('../../../netlify/lib/rewards/ledger.mjs'), R = await import('../../../netlify/lib/rewards/redeem.mjs'), I = await import('../../../netlify/lib/rewards/invoices.mjs'), St = await import('../../../netlify/lib/rewards/store.mjs'), { rehearse } = await import('../../../netlify/lib/rewards/start.mjs');
 const { get, putNew, change, keys, clock, dayOf } = St, all = (n, f) => Promise.all(Array.from({ length: n }, (_, i) => f(i))), code = p => p.then(() => 'ok', e => e.code || e.name);
 async function call(tok, path, body) { const r = await api(new Request('https://fx.invalid/api/rewards/' + path, { method: body ? 'POST' : 'GET', headers: { ...(tok ? { 'x-if-demo': tok } : {}), ...(body ? { 'content-type': 'application/json' } : {}) }, body: body && JSON.stringify(body) }), { deploy: { context: 'dev' } }); return { s: r.status, j: await r.json() }; }

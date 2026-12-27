@@ -7,12 +7,12 @@
 // one record per invoice, each change a compare-and-swap, and a separate `reward` field that is never copied into the next month.
 import { createHmac } from 'node:crypto';
 import { open, err, clock, secret } from './store.mjs';
-import { discount } from './rules.mjs';
+import { worth } from './rules.mjs';
 const DB = open('rewards-invoices'), okId = id => typeof id === 'string' && /^[\w-]{3,40}$/.test(id), K = (w, id) => { if (!okId(id)) throw err('invoice', 404); return `i/${w}/${id}`; };
 export const find = async (w, id) => okId(id) ? DB.get(K(w, id)) : null;
 export const all = async w => (await Promise.all((await DB.keys(`i/${w}/`)).map(DB.get))).filter(Boolean).sort((a, b) => a.id < b.id ? -1 : 1);
 export const toPay = i => i.fee - i.disc - (i.reward && !i.reward.void ? i.reward.amount : 0);
-const what = i => [i.id, i.sid, i.month, i.kind, i.fee, i.disc, i.reward ? [i.reward.request, i.reward.points, i.reward.basisPoints, i.reward.fee, i.reward.amount] : null, i.fee - i.disc - (i.reward ? i.reward.amount : 0)];
+const what = i => [i.id, i.sid, i.month, i.kind, i.fee, i.disc, i.reward ? [i.reward.request, i.reward.points, i.reward.basisPoints, i.reward.fee, i.reward.amount, ...(i.reward.perCoin ? [i.reward.perCoin] : [])] : null, i.fee - i.disc - (i.reward ? i.reward.amount : 0)];
 const sealed = async i => createHmac('sha256', await secret('invoice')).update(JSON.stringify(what(i))).digest('base64url');
 /** Is an invoice that left the draft still what it was at that moment? One from before there were seals has nothing to compare. */
 export const intact = async i => i.seal ? i.seal.sig === await sealed(i) : i.status === 'draft' || (i.v !== 2 && i.status !== 'issued');
@@ -31,8 +31,8 @@ export async function apply(w, id, c, turn, until) {
   const i = await DB.change(K(w, id), i => {
     const no = refuse(i, c); if (no) throw err(no, no === 'invoice' ? 404 : 409); if (i.reward) return undefined;
     if ((i.fence[c.request] || 0) >= turn) throw err('retry', 503); if (until && clock.now() >= until) throw err('too-late', 409);
-    const amount = Math.min(c.amount, discount(i.fee, c.basisPoints, c.maxTenge, c)); if (amount < 1) throw err('no-fee', 409);   // from the fee on the invoice now, never more than was approved
-    return { ...i, reward: { request: c.request, points: c.points, basisPoints: c.basisPoints, fee: i.fee, amount, at: new Date(clock.now()).toISOString() } };
+    const amount = Math.min(c.amount, worth(i.fee, c)); if (amount < 1) throw err('no-fee', 409);   // from the fee on the invoice now, never more than was approved
+    return { ...i, reward: { request: c.request, points: c.points, ...(c.perCoin ? { perCoin: c.perCoin } : { basisPoints: c.basisPoints }), fee: i.fee, amount, at: new Date(clock.now()).toISOString() } };
   });
   return i.reward;
 }

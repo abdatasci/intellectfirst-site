@@ -69,7 +69,7 @@ export async function mark(w, b) {
   return change('src/' + w, r => {
     if (b.what === 'lesson' && ['P', 'L', 'UA', 'EA', 'FZ'].includes(b.mark) && /^\d{4}-\d{2}-\d{2}$/.test(b.day || '')) { (r.attendance.fxg[b.sid] ||= {})[b.day] = b.mark; return r; }
     const a = b.what === 'ielts' && r.ielts.find(x => x.id === b.id && x.sid === b.sid && x.skill === 'writing'); if (a) { a.checkedBy = b.mark === 'no' ? '' : 'teacher'; return r; }
-    if (b.what === 'history') { const n = {}, full = Math.ceil(RULES.monthMax / RULES.dayMax); for (let i = 1; i <= RULES.backDays; i++) { const d = ago(i), m = d.slice(0, 7); if ((n[m] = (n[m] || 0) + 1) <= full) for (const g of ['fxa', 'fxb', 'fxc']) ((r.attendance[g] ||= {})[b.sid] ||= {})[d] = 'P'; } return r; }
+    if (b.what === 'history' && RULES.pay.lesson) { const n = {}, full = Math.ceil(RULES.monthMax / RULES.dayMax); for (let i = 1; i <= RULES.backDays; i++) { const d = ago(i), m = d.slice(0, 7); if ((n[m] = (n[m] || 0) + 1) <= full) for (const g of ['fxa', 'fxb', 'fxc']) ((r.attendance[g] ||= {})[b.sid] ||= {})[d] = 'P'; } return r; }
     const h = b.what === 'homework' && r.homework.find(x => x.id === b.id); if (h && ['done', 'part', 'not'].includes(b.mark)) { h.checks[b.sid] = { s: b.mark }; return r; }
     throw err('mark');
   });

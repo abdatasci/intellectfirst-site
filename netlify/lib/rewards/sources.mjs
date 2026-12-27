@@ -1,8 +1,14 @@
 // Which activities may earn points. The rule: the server itself must know that the work was done and by whom.
 // 'ready'    works in the test version, on made-up records of the same shape as the real ones
+// 'ready' means that the proof is good enough. Whether it pays, and how much, is in rules.mjs: today only 'lesson-check', 'review' and 'game-round'.
 // 'blocked'  pays nothing. Today the browser reports the result, so anyone could send a better one
 // A source that is not in this list does not exist for the wallet. There is no route that takes an event, a score or an amount from a page.
+import { RULES } from './rules.mjs';
 export const SOURCES = {
+  'lesson-check':     { app: 'any', state: 'ready', event: 'check:<lesson>', proof: 'the check at the end of a lesson: set, mixed and marked by the server, single-use ticket (tasks.mjs)', needs: 'questions that were never published, for each real lesson' },
+  review:             { app: 'any', state: 'ready', event: 'review:<lesson>:<step>', proof: 'the same check again, when it is due' },
+  'game-round':       { app: 'games', state: 'ready', event: 'game:<round>', proof: 'the questions of a game round, marked by the server; winning, speed and coins in the game do not count', needs: 'each game to take its questions from the server' },
+
   lesson:             { app: 'school', state: 'ready', event: 'lesson:<group>:<day>', proof: 'the teacher marks the register' },
   homework:           { app: 'school', state: 'ready', event: 'homework:<id>', proof: 'the teacher checks it; an automatic "done" after an upload waits' },
   test:               { app: 'tests', state: 'ready', event: 'test:<code>', proof: 'testcentre.mjs marks the kept answers again: tests made by staff, signed-in students, first attempt', needs: 'to hold back the right answers, and an account for every try (CONTRACT.md, Test Centre)' },
@@ -24,7 +30,7 @@ export const SOURCES = {
   adventures:         { app: 'games', state: 'blocked', why: 'the game runs in the browser and only sends progress', needs: 'questions marked on the server' }
 };
 /** The kind of a wallet entry → the source it belongs to. */
-const OF = { lesson: 'lesson', homework: 'homework', test: 'test', ielts: 'ielts-writing', practice: 'practice' };
+const OF = { check: 'lesson-check', review: 'review', game: 'game-round', lesson: 'lesson', homework: 'homework', test: 'test', ielts: 'ielts-writing', practice: 'practice' };
 export const mayPay = kind => Object.hasOwn(OF, kind || '') && SOURCES[OF[kind]].state === 'ready';
 /** For the page: what counts and what does not yet. */
-export const publicSources = () => Object.entries(SOURCES).map(([id, s]) => ({ id, app: s.app, counts: s.state === 'ready' }));
+export const publicSources = () => Object.entries(SOURCES).map(([id, s]) => ({ id, app: s.app, counts: s.state === 'ready' && Object.keys(OF).some(k => OF[k] === id && RULES.pay[k] > 0) }));

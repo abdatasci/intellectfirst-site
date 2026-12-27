@@ -4,7 +4,7 @@ import { get, putNew, change, clock, dayOf, err } from './store.mjs';
 import { RULES } from './rules.mjs';
 import { award } from './ledger.mjs';
 
-const SETS = {   // [question, options, right answer]
+export const SETS = {   // [question, options, right answer]
   everyday: { title: 'Everyday words', qs: [['You sleep in a …', ['bed', 'cup', 'shoe'], 0], ['We drink water from a …', ['door', 'glass', 'hat'], 1], ['It is raining. Take an …', ['orange', 'eraser', 'umbrella'], 2], ['You read a …', ['book', 'spoon', 'sock'], 0], ['A baby cat is a …', ['puppy', 'kitten', 'chick'], 1]] },
   past: { title: 'Past simple', qs: [['Yesterday we … to the park.', ['go', 'went', 'gone'], 1], ['She … a cake last night.', ['made', 'makes', 'making'], 0], ['Did you … the film?', ['liked', 'likes', 'like'], 2], ['They … at home on Sunday.', ['was', 'were', 'are'], 1], ['I … see him this morning.', ["didn't", "don't", "wasn't"], 0]] }
 };
@@ -23,6 +23,6 @@ export async function finish(uid, id, answers) {
   const send = randomBytes(9).toString('base64url');
   await change('t/' + id, x => { if (x.used === send) return undefined; if (x.used) throw err('used', 409); return { ...x, used: send, pct }; });   // one ticket, one result: a second send stops here (and a crash after this line pays nothing, never twice)
   const day = dayOf(t.at);
-  const got = pct >= RULES.practice.pass ? (await award(uid, { id: `practice:${t.set}:${day}`, kind: 'practice', day, at: new Date(t.at).toISOString(), points: RULES.pay.practice }, 'practice')).entry : null;   // each set pays once a day
+  const got = pct >= RULES.practice.pass && RULES.pay.practice ? (await award(uid, { id: `practice:${t.set}:${day}`, kind: 'practice', day, at: new Date(t.at).toISOString(), points: RULES.pay.practice }, 'practice')).entry : null;   // each set pays once a day
   return { right, of: qs.length, pct, counted: !!got && got.pts > 0 };
 }
