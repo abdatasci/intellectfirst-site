@@ -12,7 +12,7 @@
     if (opts.body !== undefined) init.body = JSON.stringify(opts.body);
     var r = await fetch('/api/ifadmin/' + path, init);
     if (r.status === 401 && !opts.retried && ID) { try { await ID.refreshSession(); } catch (e) {} return api(path, Object.assign({}, opts, { retried: true })); }
-    if (!r.ok) { var e = new Error(r.status); e.status = r.status; try { e.code = (await r.json()).error; } catch (x) {} throw e; }
+    if (!r.ok) { var e = new Error(r.status); e.status = r.status; try { var j = await r.json(); e.code = j.error; e.say = j.message; e.rows = j.rows; } catch (x) {} throw e; }
     return opts.text ? r.text() : r.json();
   }
 
@@ -21,13 +21,29 @@
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
   function snap(c) { var m = DATA[c] || {}; return { docs: Object.keys(m).map(function (id) { return { id: id, data: function () { return clone(m[id]); } }; }) }; }
   function emit(c) { (LIS[c] || []).forEach(function (cb) { try { cb(snap(c)); } catch (e) { console.error(e); } }); }
+  /* Payments: one save after another, each with the month as it was before that edit. If somebody else changed the same payment, the server refuses:
+     the person is told once, the edits waiting behind it are dropped, and the page shows the newest numbers. */
+  var payQ = Promise.resolve(), payGen = 0;
+  function payNames(rows) { var S = DATA.students || {}; return (rows || []).map(function (r) { return ((S[r.sid] || {}).n || r.sid || '') + ' (' + r.month + ')'; }).filter(Boolean).join(', '); }
+  async function payReload() { var all = await api('all'); if (all.collections) { DATA.payments = all.collections.payments || {}; if (all.stamp) STAMP.payments = all.stamp.payments; emit('payments'); } }
+  function savePay(id, seen, doc) {
+    var gen = payGen, run = async function () {
+      if (gen !== payGen) { var d = new Error('dropped'); d.code = 'payment-stale'; throw d; }
+      try { return await api('doc/payments/' + encodeURIComponent(id), { method: doc === undefined ? 'DELETE' : 'PUT', body: doc === undefined ? { seen: seen } : { seen: seen, doc: doc } }); }
+      catch (e) {
+        payGen++; try { await payReload(); } catch (x) {}
+        alert((e.say || 'The payment was not saved. Please check it and try again.') + (e.rows && e.rows.length ? '\n\n' + payNames(e.rows) : '')); throw e;
+      }
+    };
+    var p = payQ.then(run, run); payQ = p.catch(function () {}); return p;
+  }
   function docRef(path) {
     var i = path.indexOf('/'), c = path.slice(0, i), id = path.slice(i + 1);
     return {
-      set: function (obj) { DATA[c] = DATA[c] || {}; DATA[c][id] = clone(obj); setTimeout(function () { emit(c); }); pending++;
-        return api('doc/' + c + '/' + encodeURIComponent(id), { method: 'PUT', body: obj }).finally(function () { pending--; }); },
-      delete: function () { if (DATA[c]) delete DATA[c][id]; setTimeout(function () { emit(c); }); pending++;
-        return api('doc/' + c + '/' + encodeURIComponent(id), { method: 'DELETE' }).finally(function () { pending--; }); },
+      set: function (obj) { DATA[c] = DATA[c] || {}; var seen = clone(DATA[c][id] || null); DATA[c][id] = clone(obj); setTimeout(function () { emit(c); }); pending++;
+        return (c === 'payments' ? savePay(id, seen, clone(obj)) : api('doc/' + c + '/' + encodeURIComponent(id), { method: 'PUT', body: obj })).finally(function () { pending--; }); },
+      delete: function () { var seen = clone((DATA[c] || {})[id] || null); if (DATA[c]) delete DATA[c][id]; setTimeout(function () { emit(c); }); pending++;
+        return (c === 'payments' ? savePay(id, seen) : api('doc/' + c + '/' + encodeURIComponent(id), { method: 'DELETE' })).finally(function () { pending--; }); },
       onSnapshot: function (cb) { var m = DATA[c] || {}; setTimeout(function () { cb({ exists: !!m[id], data: function () { return clone(m[id] || {}); } }); }); return function () {}; }
     };
   }
@@ -73,14 +89,14 @@
     if (!f) return;
     var b; try { b = JSON.parse(await f.text()); } catch (e) { alert('That file is not an IF Admin backup.'); return; }
     if (!b || b.format !== 'if-admin-backup' || !b.collections) { alert('That file is not an IF Admin backup.'); return; }
-    var n = Object.keys(b.collections.students || {}).length;
+    var n = Object.keys(b.collections.students || {}).length, now; try { now = await api('all'); } catch (e) { alert('Could not read the current data. Please try again.'); return; }
     if (!confirm('Load this backup (' + n + ' students, ' + Object.keys(b.collections.payments || {}).length + ' months of payments)? It replaces the data currently in IF Admin. A copy of the current data is kept on the server.')) return;
-    try { var r = await api('restore', { method: 'POST', body: { collections: b.collections } }); alert('Backup loaded: ' + Object.keys(r.restored).map(function (k) { return k + ' ' + r.restored[k]; }).join(', ')); location.reload(); }
-    catch (e) { alert('Could not load the backup. Please try again.'); }
+    try { var r = await api('restore', { method: 'POST', body: { collections: b.collections, seenPayments: now.collections.payments || {} } }); alert('Backup loaded: ' + Object.keys(r.restored).map(function (k) { return k + ' ' + r.restored[k]; }).join(', ')); location.reload(); }
+    catch (e) { alert(e.say || 'Could not load the backup. Please try again.'); }
   }
 
   /* ---------- AI assistant panel (write what happened; it proposes the changes) ---------- */
-  function aiChat() { var sc = document.createElement('script'); sc.src = '/me/ifadmin/ai-chat.js'; document.body.appendChild(sc); }
+  function aiChat() { var sc = document.createElement('script'); sc.src = '/me/ifadmin/ai-chat.js?v=20261227p'; document.body.appendChild(sc); }
 
   /* ---------- small fixes to the app, and the embedded (merged Admin) mode ---------- */
   function patch(html) {

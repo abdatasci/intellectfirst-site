@@ -30,7 +30,7 @@ import { adoptBot, sendLogin, unlinkedMatch, chatOf } from '../lib/logins.mjs';
 import { openTasks, dismissTask } from '../lib/tasks.mjs';
 import { libraryRoute } from '../lib/library.mjs';
 import { teaching as teachingHours, adminHours, shift as workShift, addManual as addWork, removeEntry as removeWork, teamAdmin } from '../lib/hours.mjs';
-import { lessonsOn, loadLog, withEntry, checkIn, saveRegister, setCancelled, correct, since as checkSince, monthLessons, punctuality, classAttendance, today as todayStr, GRACE_MIN, EARLY_MIN } from '../lib/lessons.mjs';
+import { uncancel, lessonsOn, loadLog, withEntry, checkIn, saveRegister, setCancelled, correct, since as checkSince, monthLessons, punctuality, classAttendance, today as todayStr, GRACE_MIN, EARLY_MIN } from '../lib/lessons.mjs';
 
 const S = () => getStore({ name: 'school', consistency: 'strong' });
 const U = () => getStore({ name: 'ielts', consistency: 'strong' });
@@ -1304,7 +1304,7 @@ export default async (req) => {
       await saveChanges(CH);
       if (b.notify !== false) told = await tellLesson(c, lang => LCH[lang].move(c, { date: l.date, start: l.start }, to, note));
     } else if (b.action === 'restore') {
-      delete CH.cancel[orig]; delete CH.moves[orig]; await saveChanges(CH);
+      delete CH.cancel[orig]; delete CH.moves[orig]; await saveChanges(CH); await uncancel(orig);
       if (b.notify !== false) told = await tellLesson(c, lang => LCH[lang].back(c, origL));
     } else return fail(400, 'action');
     // the lesson's own teacher (or the cover teacher), when someone else changed it
@@ -1902,7 +1902,7 @@ export default async (req) => {
     /* payment receipts sent to the Telegram bot */
     if (path === 'admin/receipts' && method === 'GET') return json({ receipts: (await listReceipts()).filter(r => !r.private || profile.teacherId === 't-abdoulie').slice(-120).reverse().map(({ chatId, msgId, ...r }) => r) });
     const rd = path.match(/^admin\/receipts\/([a-z0-9]+)$/);
-    if (rd && method === 'POST') { const r = await decideReceipt(rd[1], !!b.ok, profile.name); return r ? json({ receipt: r }) : fail(404, 'missing'); }
+    if (rd && method === 'POST') { let r; try { r = await decideReceipt(rd[1], !!b.ok, profile.name); } catch (e) { if (typeof e.code !== 'string') throw e; console.error('receipt decision', e.message); return fail(e.code === 'unsure' ? 503 : 409, 'payment-' + e.code); } return r ? json({ receipt: r }) : fail(404, 'missing'); }
     const rf = path.match(/^admin\/receipt-file\/([a-z0-9]+)$/);
     if (rf && method === 'GET') { const f = await receiptFile(rf[1]); if (!f) return fail(404, 'missing'); return new Response(f.data, { headers: { 'Content-Type': f.metadata?.type || 'application/octet-stream', 'Cache-Control': 'private, max-age=3600' } }); }
     if (path === 'admin/membership' && method === 'PUT') {
