@@ -1,6 +1,9 @@
 /* IF Live with the question bank: a class of three made-up students plays game after game. Closed copy of the site, no live data.
      node scripts/build.mjs && PLAYWRIGHT=… CHROME=… node --import ./tests/qa/staff-dashboards/register.mjs tests/qa/question-bank/live.test.mjs <part> [folder for pictures]
+   OLD_PHONES=<folder with live.js and player.js of an earlier version>: the phones still run a page they had opened before the release.
+     Then two checks of `timed` fail, as expected: that older page shuffles the questions by itself, as it always did. Everything else must pass.
    part = classic, timed, listen or other: they do not depend on each other and can run at the same time. */
+import fs from 'node:fs';
 import { serve, browser } from '../games/server.mjs';
 const S = await serve(), B = await browser(), PART = process.argv[2] || 'classic', PICS = process.argv[3]; let bad = 0;
 const ok = (c, m, x) => { console.log((c ? '  ok   ' : '  FAIL ') + m + (c || x === undefined ? '' : ': ' + JSON.stringify(x))); if (!c) bad++; };
@@ -10,6 +13,7 @@ const NAMES = ['Maya', 'Leo', 'Sofia'], errors = [];
 async function device(who, w, h) {
   const c = await B.newContext({ viewport: { width: w, height: h } }); c.setDefaultTimeout(9000); if (who) await c.addCookies([{ name: 'fx', value: who, url: S.url }]);
   await c.addInitScript(() => { const n = Date.now.bind(Date); let k = 0; Date.now = () => n() + k; window.__later = ms => { k += ms; }; });
+  if (!who && process.env.OLD_PHONES) for (const f of ['live.js', 'player.js']) await c.route(u => u.pathname === '/live/' + f, r => r.fulfill({ contentType: 'text/javascript', body: fs.readFileSync(process.env.OLD_PHONES + '/' + f, 'utf8') }));
   const p = await c.newPage(); p.on('pageerror', e => errors.push(e.message)); return p;
 }
 const game = h => h.evaluate(() => JSON.parse(localStorage.getItem('live.host')));
