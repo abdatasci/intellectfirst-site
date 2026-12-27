@@ -16,7 +16,8 @@ async function duel(P) {
       await p.waitForFunction(i => new RegExp('Question ' + i + ' of 10').test(document.querySelector('.duel')?.textContent || '') && document.querySelector('.os button:not([disabled])'), i);
       L.push(await p.evaluate(() => [document.querySelector('.q').textContent, ...[...document.querySelectorAll('.os button')].map(b => b.textContent)].join('|'))); await p.click('.os button');
     }
-    await p.waitForSelector('#again'); return L; }));
+    await p.waitForSelector('#again', { timeout: 90000 }); return L;   // full Chrome slows the tab behind: that player needs 3 to 4 seconds an answer
+    }));
 }
 if (PART !== 'kart') {
   const P = [await page('/play/?local=Maya'), await page('/play/?local=Leo')];
