@@ -5,6 +5,7 @@
 // (monthly payers). Rows that exist are never touched. Runs once a day from lesson-watch (this month, and next month
 // from the 25th) and on request (sync route monthrows).
 import { getStore } from '@netlify/blobs';
+import { changePayments, readPayments } from './paybook.mjs';
 
 const A = () => getStore({ name: 'ifadmin', consistency: 'strong' });
 const coll = async c => (await A().get('c/' + c, { type: 'json' })) || {};
@@ -13,14 +14,15 @@ const addM = (m, n) => new Date(Date.UTC(+m.slice(0, 4), +m.slice(5, 7) - 1 + n,
 const lastDay = m => new Date(Date.UTC(+m.slice(0, 4), +m.slice(5, 7), 0)).toISOString().slice(0, 10);
 
 export async function ensureMonthRows(month, { dry = false } = {}) {
-  const [St, P] = await Promise.all([coll('students'), coll('payments')]);
-  const doc = P[month] || { rows: {} }; doc.rows = doc.rows || {};
+  const St = await coll('students');
   // the date each group student's next package starts, if it falls in the month (the timetable reaches ~45 days ahead)
   const dueIn = {}, partIn = {};   // partIn: the rest of the month paid per lesson (packages move to the 1st)
   try {
     const { paymentsAhead } = await import('./paysoon.mjs'), t = today(), days = Math.max(7, Math.round((Date.parse(lastDay(month)) - Date.parse(t)) / 864e5));
     for (const it of await paymentsAhead(Math.min(days, 60))) if (it.date.slice(0, 7) === month) for (const x of it.names) if (x.id && !dueIn[x.id]) { dueIn[x.id] = it.date; if (x.bridge) partIn[x.id] = { n: x.bridge, size: x.size }; }
   } catch (e) { console.error('month rows: due dates', e.message); }
+  const fill = P => {   // worked out on the newest payments, again if somebody saved in between; it only adds rows
+  const doc = P[month] || { rows: {} }; doc.rows = doc.rows || {};
   // each group's usual fee: the most common full fee (a multiple of 5 000) in its members' latest rows
   const groupFee = {}, cnt = {};
   for (const [sid, s] of Object.entries(St)) {
@@ -53,10 +55,9 @@ export async function ensureMonthRows(month, { dry = false } = {}) {
     doc.rows[sid] = { d: '', ...(dd ? { dd } : {}), disc: pd, due: fee, m: '', note: [perm ? 'Permanent discount' : '', note].filter(Boolean).join(' · '), paid: 0, s: 'Pending' };
     added.push({ sid, n: s.n, due: fee, disc: pd, dd, note });
   }
-  if (added.length && !dry) {
-    P[month] = doc; await A().setJSON('c/payments', P);
-    const st = (await A().get('stamp', { type: 'json' })) || {}; st.payments = Date.now(); await A().setJSON('stamp', st);
-  }
+  if (!added.length) return { skip: true, added }; P[month] = doc; return { added };
+  };
+  const { added } = dry ? fill(await readPayments()) : await changePayments(fill);
   return { month, added };
 }
 
@@ -66,6 +67,6 @@ export async function dailyMonthRows() {
   if ((await A().get(key)) === t) return [];
   await A().set(key, t);
   const months = [t.slice(0, 7)]; if (+t.slice(8) >= 25) months.push(addM(t.slice(0, 7), 1));
-  const out = []; for (const m of months) out.push(await ensureMonthRows(m));
+  const out = []; try { for (const m of months) out.push(await ensureMonthRows(m)); } catch (e) { await A().delete(key).catch(() => {}); throw e; }   // not saved: the next run (5-15 minutes) tries again
   return out;
 }

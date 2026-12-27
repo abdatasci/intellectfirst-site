@@ -1899,7 +1899,7 @@ export default async (req) => {
     /* payment receipts sent to the Telegram bot */
     if (path === 'admin/receipts' && method === 'GET') return json({ receipts: (await listReceipts()).filter(r => !r.private || profile.teacherId === 't-abdoulie').slice(-120).reverse().map(({ chatId, msgId, ...r }) => r) });
     const rd = path.match(/^admin\/receipts\/([a-z0-9]+)$/);
-    if (rd && method === 'POST') { const r = await decideReceipt(rd[1], !!b.ok, profile.name); return r ? json({ receipt: r }) : fail(404, 'missing'); }
+    if (rd && method === 'POST') { let r; try { r = await decideReceipt(rd[1], !!b.ok, profile.name); } catch (e) { if (typeof e.code !== 'string') throw e; console.error('receipt decision', e.message); return fail(e.code === 'unsure' ? 503 : 409, 'payment-' + e.code); } return r ? json({ receipt: r }) : fail(404, 'missing'); }
     const rf = path.match(/^admin\/receipt-file\/([a-z0-9]+)$/);
     if (rf && method === 'GET') { const f = await receiptFile(rf[1]); if (!f) return fail(404, 'missing'); return new Response(f.data, { headers: { 'Content-Type': f.metadata?.type || 'application/octet-stream', 'Cache-Control': 'private, max-age=3600' } }); }
     if (path === 'admin/membership' && method === 'PUT') {

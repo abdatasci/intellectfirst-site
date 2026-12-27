@@ -16,6 +16,8 @@ import { refreshSession } from '../lib/refresh.mjs';   // never deletes the sign
 import enc from '../lib/ifadmin-app.json';
 import libCatalog from '../lib/library.json';
 import { chat, run } from '../lib/ifadmin-ai.mjs';
+import { changePayments, hasOp, addOp, payError, readPayments, replaceAll, rowChanges, rowOf, same, saveMonth, stamp, undoRows } from '../lib/paybook.mjs';
+import { refuseDoc } from '../lib/payguard.mjs';
 import { applyTimetable } from '../lib/migrate.mjs';
 import { isInvestor } from '../lib/investor-wall.mjs';
 import { saveRegister } from '../lib/lessons.mjs';
@@ -64,9 +66,8 @@ function syncKeyOk(k) {
 
 const getColl = async c => (await A().get('c/' + c, { type: 'json' })) || {};
 async function putColl(c, map) {
-  await A().setJSON('c/' + c, map);
-  const st = (await A().get('stamp', { type: 'json' })) || {};
-  st[c] = Date.now(); await A().setJSON('stamp', st);
+  if (c === 'payments') throw new Error('payments are saved by lib/paybook.mjs only');
+  await A().setJSON('c/' + c, map); await stamp(c);
   if (c === 'groups') await syncClassTimes(map).catch(e => console.error('class times', e.message));
 }
 /* A group's timetable in IF Admin (e.g. "Mon 15:15–16:45, Fri 16:50–18:20") is also the website class's timetable:
@@ -84,6 +85,26 @@ async function syncClassTimes(groups) {
   if (changed.length) await W.setJSON('classes', classes);
   return changed;
 }
+
+/* ---------- payments: refused instead of written over somebody else's change (lib/paybook.mjs) ---------- */
+const payFail = e => { if (!e.code || !['stale', 'busy', 'unsure', 'reload', 'bad', 'undone', 'paid'].includes(e.code)) throw e; console.error('payments', e.code, e.message); return json({ error: 'payment-' + e.code, message: e.message, rows: e.rows || [] }, { stale: 409, undone: 409, paid: 409, reload: 428, bad: 400 }[e.code] || 503); };
+/** No double recording (lib/payguard.mjs): stops a save by anyone but the director. Called with the newest saved months, inside the save itself. */
+const notTwice = (St, before, after) => {
+  const no = Object.keys(after).flatMap(m => refuseDoc(before[m], after[m]).map(x => `${(St[x.sid] || {}).n || x.sid} (${m}): ${x.reason}`));
+  if (no.length) throw payError('paid', 'Not saved: ' + no.join('; ') + '. If this is a real second payment, ask the director.');
+};
+/** PUT { seen, doc }: the month as the page (or the assistant) had it before, and as it should be. DELETE { seen }. A plain month without "seen" is refused. */
+async function payMonth(req, month, guard) {
+  const b = await req.json().catch(() => null); if (b && JSON.stringify(b).length > 1800000) return fail(413, 'big');
+  const has = k => b && typeof b === 'object' && !Array.isArray(b) && Object.hasOwn(b, k), okDoc = d => d === null || (d && typeof d === 'object' && !Array.isArray(d)), del = req.method === 'DELETE';
+  try {
+    if (!has('seen') || !(del || has('doc'))) throw payError('reload', 'This page is out of date. Reload it and enter the change again. Nothing was saved.');
+    if (!okDoc(b.seen) || (!del && (!b.doc || !okDoc(b.doc)))) return fail(400, 'doc');
+    const St = guard && !del ? await getColl('students') : null;
+    return json({ ok: true, doc: (await saveMonth(month, b.seen, del ? null : b.doc, St && ((now, next) => notTwice(St, { [month]: now }, { [month]: next })))).doc });
+  } catch (e) { return payFail(e); }
+}
+const seenKey = x => x.month + '/' + x.sid;
 
 async function appHtml() {
   const k = await S().get('contentKey', { type: 'json' });
@@ -116,7 +137,8 @@ export default async (req) => {
     }
     const kd = path.match(/^doc\/([a-z]+)\/(.+)$/);
     if (kd && COLLS.includes(kd[1]) && ID.test(decodeURIComponent(kd[2]))) {
-      const c = kd[1], id = decodeURIComponent(kd[2]), map = await getColl(c);
+      const c = kd[1], id = decodeURIComponent(kd[2]); if (c === 'payments' && (method === 'PUT' || method === 'DELETE')) return payMonth(req, id);
+      const map = await getColl(c);
       if (method === 'GET') return map[id] ? json({ id, data: map[id] }) : fail(404, 'doc');
       if (method === 'PUT') {
         const body = await req.json().catch(() => null);
@@ -476,6 +498,7 @@ export default async (req) => {
       if (!/^[\w-]+$/.test(sid) || !/^\d{4}-\d{2}$/.test(month)) return fail(400, 'bad');
       const { receiptsFor } = await import('../lib/payreceipt.mjs'); return json({ sid, month, receipts: await receiptsFor(sid, month) });
     }
+    if (path === 'receipt/silent-correct') return fail(403, 'director-signin');   // the director in person only, never with the key (lib/paycorrect.mjs)
     if (path === 'receipt/quietfix' && method === 'POST') {   // the director's correction of a duplicate entry, without a message to the family
       const b = await req.json().catch(() => ({})); const { quietCorrect } = await import('../lib/payreceipt.mjs');
       const r = await quietCorrect({ sid: b.sid, month: b.month, nos: b.nos, expect: b.expect, patch: b.patch, reason: b.reason, by: 'Director (via Claude)' });
@@ -620,6 +643,18 @@ export default async (req) => {
   // results, but never the school's expenses or financial reports (director, 23 Dec 2026). The sync-key routes above are unchanged.
   const director = profile.teacherId === 't-abdoulie', HIDDEN = director ? [] : ['expenses'];
   const shown = c => !HIDDEN.includes(c);
+  // A paid amount that was typed too high, corrected without a message to anybody (lib/paycorrect.mjs). Only the director, signed in.
+  if (path === 'receipt/silent-correct') {
+    if (!director) return fail(403, 'director');
+    const { lookAt, silentCorrect } = await import('../lib/paycorrect.mjs');
+    let r; if (method === 'GET') r = await lookAt(url.searchParams.get('sid'), url.searchParams.get('month'));
+    else if (method === 'POST') {
+      const from = req.headers.get('origin'); if (from && from !== url.origin) return fail(403, 'origin');
+      if (!/^application\/json/.test(req.headers.get('content-type') || '')) return fail(415, 'json');
+      r = await silentCorrect(await req.json().catch(() => null), { uid: user.id });
+    } else return fail(405, 'method');
+    return json(r, r.ok ? 200 : r.error === 'bad' ? 400 : r.error === 'unfinished' ? 503 : 409);
+  }
 
   if (path === 'app' && method === 'GET') {
     let html; try { html = await appHtml(); } catch (e) { console.error('ifadmin decrypt', e?.message); html = null; }
@@ -637,6 +672,7 @@ export default async (req) => {
   if (d && COLLS.includes(d[1]) && ID.test(decodeURIComponent(d[2]))) {
     const c = d[1], id = decodeURIComponent(d[2]);
     if (!shown(c)) return fail(403, 'director');
+    if (c === 'payments' && (method === 'PUT' || method === 'DELETE')) return payMonth(req, id, !director);
     const map = await getColl(c);
     if (method === 'PUT') {
       const body = await req.json().catch(() => null);
@@ -659,7 +695,8 @@ export default async (req) => {
     const files = (Array.isArray(b.files) ? b.files : []).filter(f => f && typeof f.data === 'string' && /^(image\/(jpeg|png|webp|gif)|application\/pdf)$/.test(f.type || '')).slice(0, 4);
     if (files.reduce((n, f) => n + f.data.length, 0) > 5.5e6) return fail(413, 'too big');
     let r; try { r = await chat(D, msgs, files); } catch (e) { console.error('ifadmin ai', e?.status, e?.message); return fail(502, 'ai'); }
-    if (r.ops && r.ops.length) { const pv = run(JSON.parse(JSON.stringify(D)), r.ops); r.lines = pv.lines; r.errors = pv.errors; }
+    if (r.ops && r.ops.length) { const C = JSON.parse(JSON.stringify(D)), pv = run(C, r.ops); r.lines = pv.lines; r.errors = pv.errors;
+      r.seen = Object.fromEntries(rowChanges(D.payments, C.payments).map(x => [seenKey(x), x.before])); }   // the payments this proposal was made from: comes back with "Apply"
     return json(r);
   }
   if (path === 'testtime' && method === 'POST') {   // the signed-in director or manager: extra test minutes / reopen the listening today (2 Dec 2026)
@@ -673,13 +710,32 @@ export default async (req) => {
     const b = await req.json().catch(() => ({}));
     if (!Array.isArray(b.ops) || !b.ops.length) return fail(400, 'ops');
     if (hiddenOp(b.ops)) return fail(403, 'director');
-    const D = await loadAll(), before = JSON.parse(JSON.stringify(D));
-    const res = run(D, b.ops);
+    // key: one press of "Apply". Sent again (no answer, a second tap) it is the same press, not a second payment
+    const id = /^[\w-]{16,40}$/.test(b.key || '') ? b.key : new Date().toISOString().replace(/[:.]/g, '-') + '-' + Math.random().toString(36).slice(2, 8), op = 'ai:' + id;
+    const had = b.key ? await A().get('undo/' + id, { type: 'json' }) : null;
+    if (had?.undone) return payFail(payError('undone', 'These changes were already undone.')); if (had?.done) return json({ ...had.done, undo: id });
+    const before = await loadAll(), copy = () => JSON.parse(JSON.stringify(before)); let D = copy(), res = run(D, b.ops);
     if (!res.touched.size) return json({ lines: res.lines, saved: 0 });
-    const id = new Date().toISOString().replace(/[:.]/g, '-');
-    const undo = {}; for (const c of res.touched) undo[c] = before[c];
-    await A().setJSON('undo/' + id, { at: new Date().toISOString(), by: user.email, ops: b.ops, before: undo });
-    for (const c of res.touched) await putColl(c, D[c]);
+    const undo = {}; for (const c of res.touched) if (c !== 'payments') undo[c] = before[c];
+    let entry = { at: new Date().toISOString(), by: user.email, ops: b.ops, before: undo, payRows: [] };
+    if (res.touched.has('payments')) {   // first, because it is the part that can be refused; then nothing else is saved either
+      try {
+        const o = await changePayments(async P => {
+          const mine = Object.entries(P).flatMap(([month, d]) => Object.entries(d?.rows || {}).filter(([, r]) => hasOp(r, op)).map(([sid]) => ({ month, sid })));
+          if (mine.length) return { skip: true, repeated: true };
+          const was = JSON.parse(JSON.stringify(P)); D = copy(); D.payments = P; res = run(D, b.ops); const ch = rowChanges(was, P);
+          if (ch.length && (!b.seen || typeof b.seen !== 'object')) throw payError('reload', 'This page is out of date. Reload it and ask again. Nothing was saved.');
+          const bad = ch.filter(x => !Object.hasOwn(b.seen, seenKey(x)) || !same(b.seen[seenKey(x)], x.before)).map(({ month, sid }) => ({ month, sid }));
+          if (bad.length) throw payError('stale', 'These payments have changed since the assistant looked at them. Nothing was saved. Please ask again.', { rows: bad });
+          if (!director) notTwice(D.students, was, P);
+          for (const x of ch) addOp(rowOf(P, x.month, x.sid), op);
+          if (D.payments !== P) throw new Error('payments moved'); entry.lines = res.lines; entry.payRows = ch.map(x => ({ ...x, after: rowOf(P, x.month, x.sid) }));
+          await A().setJSON('undo/' + id, entry); return ch.length ? {} : { skip: true };
+        });
+        if (o.repeated) { entry = had || entry; if (entry.lines) res.lines = entry.lines; }
+      } catch (e) { return payFail(e); }
+    } else await A().setJSON('undo/' + id, entry);
+    for (const c of res.touched) if (c !== 'payments') await putColl(c, D[c]);
     // a new group also becomes a website class (teacher, timetable, room): "My classes", check-in and registers use it
     for (const g of D.newGroups || []) {
       try {
@@ -702,15 +758,19 @@ export default async (req) => {
         res.lines.push({ ok: true, text: `Website: ${D.slots.length} individual timetable${D.slots.length > 1 ? 's' : ''} saved${miss.length ? ' (teacher not found: ' + miss.join(', ') + ' — set it in Admin → Classes)' : ''}` });
       } catch (e) { console.error('slots', e.message); }
     }
-    return json({ lines: res.lines, saved: res.lines.filter(l => l.ok).length, undo: id });
+    const done = { lines: res.lines, saved: res.lines.filter(l => l.ok).length }; await A().setJSON('undo/' + id, { ...entry, done }).catch(e => console.error('undo record', e.message));
+    return json({ ...done, undo: id });
   }
   if (path === 'ai/undo' && method === 'POST') {
     const b = await req.json().catch(() => ({}));
     const u = /^[\w-]{10,40}$/.test(b.id || '') && await A().get('undo/' + b.id, { type: 'json' });
     if (!u) return fail(404, 'undo');
     if (Object.keys(u.before || {}).some(c => !shown(c))) return fail(403, 'director');
+    if (u.undone) return json({ ok: true });
+    // payments first: only the rows these changes touched, and only while nobody has changed them since
+    try { if (u.before?.payments) throw payError('stale', 'These changes were saved before an update. Please correct the payment by hand.', { rows: [] }); if (u.payRows?.length) await undoRows(u.payRows); } catch (e) { return payFail(e); }
     for (const [c, m] of Object.entries(u.before || {})) if (COLLS.includes(c)) await putColl(c, m || {});
-    await A().delete('undo/' + b.id);
+    await A().setJSON('undo/' + b.id, { at: u.at, by: u.by, undone: new Date().toISOString() });
     return json({ ok: true });
   }
 
@@ -719,10 +779,14 @@ export default async (req) => {
     const b = await req.json().catch(() => ({}));
     const cols = b?.collections || {}; const done = {};
     const prev = {}; for (const c of COLLS) prev[c] = await getColl(c);
-    if (Object.values(prev).some(m => Object.keys(m).length)) await A().setJSON('backup/' + new Date().toISOString().replace(/[:.]/g, '-'), prev);
+    const bk = 'backup/' + new Date().toISOString().replace(/[:.]/g, '-'), keep = async P => { prev.payments = P; if (Object.values(prev).some(m => Object.keys(m).length)) await A().setJSON(bk, prev); };
+    const cleaned = m => Object.fromEntries(Object.entries(m).filter(([id, doc]) => ID.test(id) && doc && typeof doc === 'object'));
+    if (cols.payments && typeof cols.payments === 'object') {   // seenPayments: what the page had when the director said yes. The backup holds exactly what is replaced
+      try { if (!b.seenPayments || typeof b.seenPayments !== 'object') throw payError('reload', 'This page is out of date. Reload it and choose the backup again. Nothing was replaced.'); done.payments = (await replaceAll(b.seenPayments, cleaned(cols.payments), keep)).months; } catch (e) { return payFail(e); }
+    } else await keep(prev.payments);
     for (const c of COLLS) {
-      const m = cols[c]; if (!m || typeof m !== 'object') continue;
-      const clean = {}; for (const [id, doc] of Object.entries(m)) if (ID.test(id) && doc && typeof doc === 'object') clean[id] = doc;
+      const m = cols[c]; if (c === 'payments' || !m || typeof m !== 'object') continue;
+      const clean = cleaned(m);
       await putColl(c, clean); done[c] = Object.keys(clean).length;
     }
     return json({ restored: done });

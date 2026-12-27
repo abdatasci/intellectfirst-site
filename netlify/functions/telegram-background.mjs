@@ -266,7 +266,7 @@ export default async (req) => {
       const r = await decideReceipt(mm[2], mm[1] === 'ok', p.name);
       await tg('answerCallbackQuery', { callback_query_id: q.id, text: !r ? 'Not found' : r.status === 'confirmed' ? 'Confirmed ✓' : r.status === 'rejected' ? 'Marked not right' : 'Already done' });
       if (r && q.message) await tg('editMessageReplyMarkup', { chat_id: q.message.chat.id, message_id: q.message.message_id, reply_markup: { inline_keyboard: [[{ text: r.status === 'confirmed' ? '✅ Confirmed' + (r.saved ? ' · saved in IF Admin' : '') : '❌ Not right', callback_data: 'rc:done' }]] } }).catch(() => {});
-    } catch (e) { console.error('receipt decision', e.message); }
+    } catch (e) { console.error('receipt decision', e.message); await tg('answerCallbackQuery', { callback_query_id: q.id, text: ('Not saved: ' + e.message).slice(0, 190), show_alert: true }).catch(() => {}); }
     return new Response('ok');
   }
   // group chats: the bot remembers the groups it is in, and /linkclass links one to its class (lib/announce.mjs)
