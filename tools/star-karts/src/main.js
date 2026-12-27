@@ -93,7 +93,7 @@ const K = klass(G);
 
 /* ---------- start ---------- */
 (async () => {
-  if (window.SKSTART && SKSTART.stop) return; try { SKLOAD.to(.4); [content, banks] = await Promise.all([json('content.json'), json('/live/banks.json').then(b => b.banks || b)]); SKLOAD.to(.7); await viewer(); SKLOAD.to(.9); menu(); SKLOAD.done(); SKSTART.ready(); K.start(Q); } catch (e) { SKSTART.broke(e); }
+  if (window.SKSTART && SKSTART.stop) return; try { await window.SKWAIT; SKLOAD.to(.4); [content, banks] = await Promise.all([json('content.json'), json('/live/banks.json').then(b => b.banks || b)]); SKLOAD.to(.7); await viewer(); SKLOAD.to(.9); menu(); SKLOAD.done(); SKSTART.ready(); K.start(Q); } catch (e) { SKSTART.broke(e); }
   /* the next time without internet: keep the other places, the other levels and the pictures */
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || new URLSearchParams(location.search).has('sw'))) { try { await navigator.serviceWorker.register('/sw.js'); await navigator.serviceWorker.ready; setTimeout(async () => { for (const u of [...Object.keys(LEVELS).map(l => `/live/bank/${l}.json`), 'art/atlas.json', ...IFG_WORD.names.map(w => IFG_WORD(w))]) await fetch(u).catch(() => {}); }, 6000); } catch (e) {} }
 })();
