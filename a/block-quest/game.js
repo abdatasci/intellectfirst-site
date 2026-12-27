@@ -13,7 +13,7 @@
   var LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'], KIDS = ['Starters', 'Movers', 'Flyers'];
   var isKid = function (l) { return KIDS.indexOf(l) >= 0; };
   var KB = null;   // Young Learners banks (/live/banks.json), loaded when a kids level is played
-  function loadKids() { return KB ? Promise.resolve(KB) : fetch('/live/banks.json').then(function (r) { return r.json(); }).then(function (d) { KB = d.banks || []; return KB; }).catch(function () { KB = []; return KB; }); }
+  function loadKids() { return KB ? Promise.resolve(KB) : fetch('/live/banks.json').then(function (r) { return r.json(); }).then(function (d) { return (KB = d.banks || []); }); }
   /** Kids questions: big pictures, words, meanings and real sentences (a/_shared/ifg/pics.js); the sentences of Kids Quest are added. */
   var HEARD = {};   // level → which words have a saved recording ("listen" questions only use those)
   function kidQuestions(level, n, mix) {
@@ -261,11 +261,12 @@
     farIslands(geo, grassMats, tex); var blades = [], blooms = []; for (i = 0; i < N; i++) for (j = 0; j < N; j++) if (H[i][j] > 1) for (var b0 = 0; b0 < 3; b0++) (rr() < .1 ? blooms : blades).push([i - N / 2 + rr(), H[i][j], j - N / 2 + rr()]);
     scene.add(IFLook.tufts(blades, [0x7ccf62, 0x98dc78, 0x68bb52], .55)); if (blooms.length) scene.add(IFLook.tufts(blooms, [0xffffff, 0xffd84a, 0xff8fb8, 0xb9a0ff], .6, true));
     // trees
+    var land = H.map(function (c) { return c.slice(); }), trees = [];   // where the leaves are: the camera never stands inside them
     for (var t = 0; t < 14; t++) { var ti = 3 + (Math.random() * (N - 6) | 0), tj = 3 + (Math.random() * (N - 6) | 0); if (H[ti][tj] < 2 || Math.hypot(ti - N / 2, tj - N / 2) < 5) continue;
       var tr = new THREE.Group(), lf = [mat(0x3b9a48), mat(0x4db157), mat(0x2f8740)], tall = 2 + (t % 2) * .8; put(tr, CUBE, mat(0x74503a), 0, tall / 2, 0, [.5, tall, .5]);
       for (var bx = -2; bx <= 2; bx++) for (var by = 0; by < 4; by++) for (var bz = -2; bz <= 2; bz++) { var rad = by === 3 ? 1 : by === 0 ? 2.3 : 2.5; if (Math.hypot(bx, bz) > rad - rr() * .5 || (!by && !bx && !bz)) continue; if (Math.abs(bx) < 2 && Math.abs(bz) < 2 && by > 0 && by < 2 && (bx || bz) && rr() < .8) continue; put(tr, CUBE, lf[(bx + by + bz + 9) % 3], bx * .58, tall + by * .58, bz * .58, .58); }
       tr.position.set(ti - N / 2 + 0.5, H[ti][tj], tj - N / 2 + 0.5); IFLook.merge(tr, 1e4);
-      scene.add(tr); H[ti][tj] += 3; }
+      trees.push({ m: tr, x: tr.position.x, z: tr.position.z, lo: H[ti][tj] + tall - .55, hi: H[ti][tj] + tall + 2.3 }); scene.add(tr); H[ti][tj] += 3; }
     // word blocks
     var Q = isKid(level) ? kidQuestions(level, 10, MINE_MIX[level]) : questions(level, 10, false), ores = [], gold = blockTex('#ffcf3f', ['#ffe07a', '#f2b632', '#fff2b0'], null);
     var oreMat = IFLook.mat({ map: gold, emissive: 0xffa51e, emissiveIntensity: 0.45, roughness: .3 }), halo = new THREE.SpriteMaterial({ color: 0xffc23d, transparent: true, opacity: .55, depthWrite: false, blending: THREE.AdditiveBlending, map: IFLook.tex(64, 64, function (x) { var g = x.createRadialGradient(32, 32, 4, 32, 32, 32); g.addColorStop(0, '#fff'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); }) });
@@ -280,7 +281,7 @@
     if (isKid(level)) ores.slice().sort(function (a, b) { return Math.hypot(a.i - N / 2, a.j - N / 2) - Math.hypot(b.i - N / 2, b.j - N / 2); }).forEach(function (o, k) { o.q = Q[k]; });   // the nearest blocks hold the picture questions
     var player = makePlayer(); scene.add(player);
     var p = { x: 0.5, y: H[N / 2][N / 2] + 0.01, z: 0.5, vy: 0, ground: true };
-    G = { mode: 'mine', level: level, player: player, p: p, H: H, ores: ores, gems: 0, total: ores.length, sun: sun, t0: performance.now(), done: 0, book: [], boards: [], gold: 0, swing: 0 };
+    G = { mode: 'mine', level: level, player: player, p: p, H: H, land: land, trees: trees, ores: ores, gems: 0, total: ores.length, sun: sun, t0: performance.now(), done: 0, book: [], boards: [], gold: 0, swing: 0 };
     if (isKid(level)) guide();
     mission(); setTimeout(function () { if (G && G.mode === 'mine' && !G.over) toast('Welcome to the Word Mine! Find the glowing blocks and mine them. Your first mission: collect ' + G.goal + ' gems.'); }, 900);
     $('#hint').textContent = 'Find the glowing gold blocks · walk next to one and press E (or ⛏) to mine it';
@@ -553,6 +554,47 @@
     $('#tomenu').onclick = function () { box.style.display = 'none'; showMenu(); };
     box.style.display = 'flex';
   }
+  /* The camera behind the player. In the mine it stays out of the hills and the leaves: it moves up or closer when something is in the way. */
+  var CAM = 7.5;
+  function inLeaves(t, x, y, z) { return y > t.lo && y < t.hi && Math.hypot(x - t.x, z - t.z) < 2; }
+  function landAt(x, z) { var col = G.land[Math.floor(x + N / 2)]; return col && col[Math.floor(z + N / 2)] || 0; }
+  /** How far the camera can go from the player's head in this direction. Trees the player stands in are only hidden, see camClear. */
+  function camFree(dx, dy, dz, max) {
+    if (G.mode !== 'mine') return max;
+    var x0 = G.p.x, y0 = G.p.y + 1.4, z0 = G.p.z, T = G.thin ? [] : G.trees.filter(function (t) { return !inLeaves(t, x0, y0, z0); });
+    for (var d = .5; d < max + .2; d += .2) { var x = x0 + dx * d, y = y0 + dy * d, z = z0 + dz * d, w = d > 1 ? .4 : 0, top = Math.max(landAt(x - w, z - w), landAt(x + w, z - w), landAt(x - w, z + w), landAt(x + w, z + w));
+      if (top && y < top + .3 || y < .8 || T.some(function (t) { return inLeaves(t, x, y, z); }) || (d > 3 && G.ores.some(function (o) { var m = o.mesh.position; return !o.done && y < m.y + 1.8 && Math.hypot(x - m.x, z - m.z) < 1.1; }))) return Math.max(.5, d - .3); }
+    return max;
+  }
+  function camSpot(turn) {
+    G.thin = false; var B = camSeek(turn); if (B.far < 2) { G.thin = true; B = camSeek(turn); } return B;   // between a wall and low leaves: look through the leaves (camClear hides them)
+  }
+  function camSeek(turn) {
+    var best = 0, B; for (var up = pitch; !B || (best < 5 && up < 1.4); up += .2) { var c = Math.cos(up), dx = Math.sin(turn) * c, dy = Math.sin(up), dz = Math.cos(turn) * c, d = camFree(dx, dy, dz, CAM); if (!B || d > best + .5) { best = d; B = new THREE.Vector3(G.p.x + dx * d, G.p.y + 1.4 + dy * d, G.p.z + dz * d); B.far = d; } }
+    return B;
+  }
+  function camClear() {
+    if (G.mode !== 'mine') return;
+    var p = G.p, c = camera.position, y0 = p.y + 1.4, v = new THREE.Vector3(c.x - p.x, c.y - y0, c.z - p.z), L = v.length() || 1; v.divideScalar(L);
+    L = Math.min(L, camFree(v.x, v.y, v.z, L));
+    if (L < 2) { v.copy(camSpot(yaw)).sub(new THREE.Vector3(p.x, y0, p.z)); L = v.length() || 1; v.divideScalar(L); }   // against a wall: straight to the free place above
+    c.set(p.x + v.x * L, y0 + v.y * L, p.z + v.z * L);
+    G.trees.forEach(function (t) { var hit = false; for (var d = 0; d <= L + .2 && !hit; d += .3) { var x = p.x + v.x * d, y = y0 + v.y * d, z = p.z + v.z * d; hit = inLeaves(t, x, y, z) || (y < t.hi && Math.hypot(x - t.x, z - t.z) < .7); } t.m.visible = !hit; });
+  }
+  /** The first view of a game: from the side where nothing stands between the camera and the player. */
+  function camStart() {
+    camera.position.set(G.p.x, G.p.y + 6, G.p.z + 9); if (G.mode !== 'mine') return;
+    var best = null, c = Math.cos(pitch), p = G.p; [0, .4, -.4, .8, -.8, 1.2, -1.2, 1.6, -1.6, 2, -2, 2.4, -2.4, 2.8, -2.8, 3.1].forEach(function (a) {
+      var dx = Math.sin(a) * c, dy = Math.sin(pitch), dz = Math.cos(a) * c, s = camFree(dx, dy, dz, CAM);
+      var ex = p.x + dx * CAM, ey = p.y + 1.4 + dy * CAM, ez = p.z + dz * CAM;
+      // a word block with its sign in front of the camera counts too, and so do a hill in front of the player's legs and anything big close to the camera
+      G.ores.forEach(function (o) { var m = o.mesh.position; for (var d = .5; d < CAM + .8; d += .3) if (Math.hypot(p.x + dx * d - m.x, p.z + dz * d - m.z) < 1.1 && p.y + 1.4 + dy * d < m.y + 1.8) { s = Math.min(s, d); break; } if (Math.hypot(ex - m.x, ez - m.z) < 2.6 && ey < m.y + 2.6) s -= 1.5; });
+      G.trees.forEach(function (t) { if (Math.hypot(ex - t.x, ez - t.z) < 4 && ey > t.lo - 2 && ey < t.hi + 1) s -= 1.5; });
+      for (var l = 1; l < 6; l += .25) { if (landAt(p.x + dx * l, p.z + dz * l) > p.y + .5 + l / CAM * (ey - p.y - .5)) { s -= 2; break; } }
+      if (!best || s > best.s + .2) best = { s: s, a: a };
+    });
+    yaw = best.a; G.player.rotation.y = yaw; camera.position.copy(camSpot(yaw)); camClear(); camera.lookAt(p.x, p.y + 1.4, p.z);
+  }
   var lastT = 0, walkT = 0;
   function loop(now) {
     requestAnimationFrame(loop);
@@ -564,10 +606,9 @@
     if (mv.len > 0.1 && !paused) { var target = Math.atan2(-mv.x, -mv.z); var d = target - pl.rotation.y; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; pl.rotation.y += d * Math.min(1, dt * 12); walkT += dt * 10; }
     var sw = mv.len > 0.1 && p.ground && !paused ? Math.sin(walkT) * 0.6 : 0;
     pl.userData.legs[0].rotation.x = sw; pl.userData.legs[1].rotation.x = -sw; pl.userData.arms[0].rotation.x = -sw; pl.userData.arms[1].rotation.x = sw; if (G.swing > 0) { G.swing = Math.max(0, G.swing - dt * 4.6); pl.userData.arms[1].rotation.x = 2.6 * Math.sin(G.swing * Math.PI); }
-    var dist = 7.5, cx = p.x + Math.sin(yaw) * Math.cos(pitch) * dist, cz = p.z + Math.cos(yaw) * Math.cos(pitch) * dist, cy = p.y + 1.4 + Math.sin(pitch) * dist;
-    camera.position.lerp(new THREE.Vector3(cx, cy, cz), Math.min(1, dt * 8)); camera.lookAt(p.x, p.y + 1.4, p.z);
+    camera.position.lerp(camSpot(yaw), Math.min(1, dt * 8)); camClear(); camera.lookAt(p.x, p.y + 1.4, p.z);
     for (var i = parts.length - 1; i >= 0; i--) { var m = parts[i]; m.userData.v.y -= 15 * dt; m.position.addScaledVector(m.userData.v, dt); m.userData.life -= dt; m.scale.setScalar(Math.max(0.01, m.userData.life)); if (m.userData.life <= 0) { scene.remove(m); parts.splice(i, 1); } }
-    lookTick(dt); renderer.render(scene, camera);
+    lookTick(dt); if (!window.IFBQ.still) renderer.render(scene, camera);
   }
   requestAnimationFrame(loop);
 
@@ -590,6 +631,7 @@
     el.onchange = function () { var v = el.value.split('|'); PICK.c = v[0] || ''; PICK.u = v[1] || ''; };
   }
   function showMenu() {
+    READY++; $('#play').disabled = false; $('#play').textContent = '▶ Play';
     paused = true; $('#start').style.display = 'flex';
     var lvb = function (l) { var b = SAVE['mine:' + l] || SAVE['obby:' + l] || SAVE['tower:' + l]; return '<button data-lv="' + l + '" class="' + (l === LEVEL ? 'on' : '') + '">' + l + (b ? ' <small>★</small>' : '') + '</button>'; };
     $('#levels').innerHTML = '<span class="lvh">🧒 Kids</span>' + KIDS.map(lvb).join('') + '<span class="lvh">🎧 Teens &amp; adults</span>' + LEVELS.map(lvb).join('');
@@ -605,17 +647,26 @@
     el.innerHTML = row('skin', 'Skin') + row('shirt', 'Shirt') + row('pants', 'Trousers') + row('hat', 'Head');
     [].forEach.call(el.querySelectorAll('[data-av]'), function (b) { b.onclick = function () { var v = b.dataset.av.split(':'); AV[v[0]] = +v[1]; SAVE.av = AV; persist(); avatarPanel(); }; });
   }
+  /** Kids: the word lists first, then which words can be heard. The button says so, and a slow answer about the voices does not hold up the game. */
+  var READY = 0;
+  function getReady(mode, level) {
+    var me = ++READY, b = $('#play'), done = function (t) { b.disabled = false; b.textContent = t; }, none = function () { return false; };
+    b.disabled = true; b.textContent = 'Getting the words ready…';
+    loadKids().then(function (k) {
+      return Promise.race([IFPic.heard(k, level, 24), new Promise(function (ok) { setTimeout(ok, 2500, null); })]).catch(function () { return null; }).then(function (f) { if (me !== READY) return; HEARD[level] = f || none; done('▶ Play'); begin(mode, level); if (!f) delete HEARD[level]; });
+    }, function () { if (me === READY) done('↻ No connection. Try again'); });
+  }
   function begin(mode, level) {
-    if (isKid(level) && !HEARD[level]) { loadKids().then(function (k) { return IFPic.heard(k, level, 24); }).catch(function () { return function () { return false; }; }).then(function (f) { HEARD[level] = f; begin(mode, level); }); return; }
+    if (isKid(level) && !HEARD[level]) return getReady(mode, level);
     IFPic.close();
     MODE = mode; LEVEL = level; SAVE.mode = mode; SAVE.level = level; persist();
     $('#start').style.display = 'none'; paused = false; yaw = 0; pitch = 0.32;
     parts = []; var qp = $('#qpanel'); if (qp) { qp.style.display = 'none'; qp.dataset.g = ''; } (mode === 'mine' ? startMine : mode === 'tower' ? startTower : startObby)(level);
-    camera.position.set(G.p.x, G.p.y + 6, G.p.z + 9);
+    camStart();
   }
   $('#play').onclick = function () { begin(MODE, LEVEL); };
   $('#menu').onclick = function () { IFPic.close(); $('#q').style.display = 'none'; showMenu(); };
   $('#home').onclick = function () { location.href = '/app/#/games'; };
   showMenu();
-  window.IFBQ = { begin: begin, state: function () { return G; } };
+  window.IFBQ = { begin: begin, state: function () { return G; }, view: function () { return { scene: scene, camera: camera }; }, still: false };
 })();
