@@ -3,6 +3,7 @@
 //                  staff and paid tutors: every course (the Teacher plan promises it)
 //   answer keys    the director: every course. A verified teacher: the courses of their own classes, of a lesson they cover
 //                  (from the moment the cover is agreed until the day after the lesson) and of a grant from the director
+//                  A class's book that somebody else chose opens its keys once the director confirms it (materials-policy.mjs)
 // Nothing is stored with the account, so access ends as soon as the class, the cover or the grant ends.
 // A name whose course cannot be worked out matches no class: only the director can open it.
 import { getStore } from '@netlify/blobs';
@@ -10,6 +11,7 @@ import { paidActive, tier, isMember } from './access.mjs';
 import { inClass, dayLessons } from './bot-core.mjs';
 import { isDirector } from './investor-wall.mjs';
 import { mayOpenKey, storeName } from './materials.mjs';
+import { POLICY, rule } from './materials-policy.mjs';
 
 /** 'ifge-b2-3-1-worksheet' → 'ifge-b2'; 'ge-b1-1b-key' → 'ge-b1'; 'ge-b1-u1-booklet' → 'ge-b1'. The course's lesson book is 'b-' + course. */
 export const courseOf = id => String(id).replace(/-(booklet-key|booklet|worksheet|key)$/, '').replace(/-(\d+-\d+|\d+[a-z]|u\d+)$/, '');
@@ -35,6 +37,23 @@ export function classCourses(c, books) {
   if (!own.length) { const l = levelCourse(c, books); if (l) out.push(l); }
   return out;
 }
+
+// ---- books chosen on the Classroom page by somebody other than the director: one entry each, 'bookchoice/<class>/<book>', in the
+// school store beside the classes. The entry is written before the class is saved, so a choice can never count as confirmed by mistake.
+const C = () => getStore({ name: 'school', consistency: 'strong' }), cKey = (cls, book) => `bookchoice/${cls}/${book}`;
+export async function bookChosen(c, list, books, uid, director) {
+  if (director) return Promise.all(list.map(b => C().delete(cKey(c.id, b))));
+  const had = classCourses(c, books).map(x => 'b-' + x);
+  for (const b of list) if (!had.includes(b)) await C().setJSON(cKey(c.id, b), { by: uid, at: new Date().toISOString() });
+}
+const choices = async () => (await C().list({ prefix: 'bookchoice/' })).blobs.map(b => { const [, cls, book] = b.key.split('/'); return { cls, book }; });
+/** Choices still in use that wait for the director. */
+export async function waitingChoices(classes, books) {
+  const by = Object.fromEntries(classes.map(c => [c.id, c]));
+  return Promise.all((await choices()).filter(x => by[x.cls] && openClass(by[x.cls]) && classCourses(by[x.cls], books).includes(x.book.slice(2)))
+    .map(async x => ({ class: x.cls, label: by[x.cls].label, book: x.book, ...(await C().get(cKey(x.cls, x.book), { type: 'json' })) })));
+}
+export const confirmChoice = (cls, book) => C().delete(cKey(cls, book));
 
 // ---- the director's grants: { id, uid, kind: 'teacher' | 'student', course, until: 'YYYY-MM-DD', by, at }.
 // Kept in the materials store, so a grant made on a test version never reaches the published site.
@@ -63,7 +82,7 @@ export async function addGrant(b, profile, teachers, by) {
 export const revokeGrant = id => change(l => l.filter(g => g.id !== id));
 
 /** The courses this account may open, or '*'. doc: reads a school document; changes: () => lessonchanges. */
-export async function scope(uid, profile, doc, changes, now = Date.now()) {
+export async function scope(uid, profile, doc, changes, now = Date.now(), policy = POLICY) {
   const none = { files: [], keys: [] };
   if (!uid || !profile || profile.disabled) return none;
   if (isDirector(profile)) return { files: '*', keys: '*' };
@@ -79,9 +98,12 @@ export async function scope(uid, profile, doc, changes, now = Date.now()) {
       const [cid, date] = k.split('|'); if (!(date >= addDays(day, -1))) return false;
       return dayLessons(open.filter(c => c.id === cid), date, CH).some(l => l.key === k && !l.cancelled && !l.movedTo);   // the lesson still takes place
     }).map(([k]) => k.split('|')[0]));
-    return { files: '*', keys: [...new Set(of(open.filter(c => c.teacherId === profile.teacherId || covered.has(c.id))).concat(granted('teacher')))] };
+    const wait = rule('chosenBook', policy) === 'open' ? new Set() : new Set((await choices()).map(x => x.cls + '/' + x.book));
+    const own = open.filter(c => c.teacherId === profile.teacherId || covered.has(c.id)).flatMap(c => classCourses(c, books).filter(x => !wait.has(`${c.id}/b-${x}`)));
+    return { files: '*', keys: [...new Set(own.concat(granted('teacher')))] };
   }
   if (!['student', 'guest'].includes(profile.role)) return none;
+  if (profile.role === 'guest' && paidActive(profile) && rule('paidWithoutClass', policy) === 'every-course') return { files: '*', keys: [] };
   const s = profile.studentId && (await doc('students')).find(x => x.id === profile.studentId), active = s && !/withdrawn|finished|frozen/i.test(s.status || '');
   const mine = open.filter(c => (active && inClass(c, s)) || (Array.isArray(c.uids) && c.uids.includes(uid) && isMember(profile)));
   return { files: [...new Set(of(mine).concat(granted('student')))], keys: [] };

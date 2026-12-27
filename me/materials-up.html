@@ -7,6 +7,8 @@ main{max-width:760px;margin:auto}h1{font:600 26px Georgia,serif;margin:0 0 6px}p
 label{display:inline-block;background:#3e6cd6;color:#fff;padding:12px 20px;border-radius:10px;cursor:pointer;font-weight:600}
 label input{position:absolute;opacity:0;width:1px;height:1px}label:focus-within{outline:3px solid #d9b24a}
 button{font:inherit;font-weight:600;background:#d9b24a;color:#0f1d3a;border:0;padding:12px 20px;border-radius:10px;cursor:pointer;margin-left:10px}
+h2{font:600 19px Georgia,serif;margin:28px 0 4px}ul{list-style:none;padding:0}li{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;border-top:1px solid #2a3c66;padding:9px 0}
+li button{background:#24365f;color:#eef2fb;padding:8px 14px}#undo{border:1px solid #d9b24a;border-radius:10px;padding:14px}#undo input{font:inherit;padding:10px;border-radius:10px;border:1px solid #3a4d78;background:#0a1530;color:inherit;width:9em}#audit li{font-size:13px;display:block}
 #log{white-space:pre-wrap;font:13px/1.5 ui-monospace,monospace;background:#0a1530;border-radius:10px;padding:14px;margin-top:18px;max-height:60vh;overflow:auto}
 </style></head><body><main>
 <h1>Booklets and answer keys upload</h1>
@@ -16,6 +18,10 @@ first, and nothing changes on the site until you press <b>Publish</b>. If anythi
 <label>Choose the folder<input id="dir" type="file" webkitdirectory multiple></label>
 <button id="go" type="button" hidden>Publish</button>
 <div id="log" role="status">Waiting for a folder…</div>
+<h2>Releases</h2><p>Going back takes two steps: every file of the older release is read back and checked, then you type its code. No file is deleted.</p>
+<ul id="rel"></ul>
+<div id="undo" hidden><p id="uw" role="status"></p><div id="uf" hidden><label for="uc" style="all:unset">Type the code to go back: </label><input id="uc" autocomplete="off"> <button id="ug" type="button">Go back</button></div></div>
+<h2>Log</h2><ul id="audit"></ul>
 </main>
 <script>
 /* folder → compared with manifest.json here → pieces to /api/school/material-batch → the server reads every file back → Publish.
@@ -99,10 +105,46 @@ first, and nothing changes on the site until you press <b>Publish</b>. If anythi
       if (await where() !== STORE) stop('the storage changed');
       var b = BATCH, r = await call('POST', '/' + b + '/publish'), now = await (await fetch('/api/school/material-batch', { cache: 'no-store', credentials: 'same-origin' })).json();
       if (now.batch !== b || now.count !== r.count || now.store !== STORE) stop('the site does not show the new release');
-      say('PUBLISHED. ' + now.count + ' files are on the site.');
+      say('PUBLISHED. ' + now.count + ' files are on the site.'); releases().catch(function () {});
     } catch (err) { say('NOT CONFIRMED. ' + err.message + '\nChoose the folder again to see whether this release is on the site.'); }
     finally { busy = false; }
   });
+  /* releases, undo, log */
+  var UNDO = null, NAME = { 'publish-start': 'Publishing started', published: 'Published', 'publish-refused': 'Publishing refused', 'undo-prepared': 'Undo prepared', 'undo-start': 'Undo started', undone: 'Undone', 'undo-refused': 'Undo refused', 'grant-asked': 'Course opened or asked for', 'grant-ended': 'Course ended', 'book-confirmed': 'Class book confirmed' };
+  function row(ul, t, label, f) { var li = document.createElement('li'), s = document.createElement('span'); s.textContent = t; li.append(s); if (f) { var b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.onclick = f; li.append(b); } ul.append(li); }
+  function when(x) { return new Date(Date.parse(x) + 5 * 36e5).toISOString().slice(0, 16).replace('T', ' '); }
+  async function read(p) { var r = await fetch('/api/school/material-batch' + p, { cache: 'no-store', credentials: 'same-origin' }); if (!r.ok) throw new Error('not allowed'); return r.json(); }
+  async function releases() {
+    var d = await read(''), l = await read('/log'), ul = $('rel'); ul.textContent = ''; $('audit').textContent = '';
+    d.history.forEach(function (h) { var on = h.batch === d.batch; row(ul, h.batch.slice(0, 8) + ' · ' + h.count + ' files · ' + when(h.at) + (on ? ' · ON THE SITE' : ''), 'Go back to this', on || !d.batch ? null : function () { prepare(d, h.batch); }); });
+    if (d.batch) row(ul, 'No files at all', 'Take everything off the site', function () { prepare(d, null); }); else row(ul, 'No files are on the site.');
+    l.log.forEach(function (e) { row($('audit'), when(e.at) + ' · ' + (NAME[e.action] || e.action) + ' · ' + e.name + (e.to !== undefined && e.from !== undefined ? ' · ' + (e.from || 'none').slice(0, 8) + ' → ' + (e.to || 'none').slice(0, 8) : '') + (e.course ? ' · ' + e.course : '') + (e.why ? ' · ' + e.why : '')); });
+    if (!l.log.length) row($('audit'), 'Empty.');
+  }
+  async function prepare(d, to) {
+    if (busy) return; busy = true; UNDO = null; $('undo').hidden = false; $('uf').hidden = true; $('uw').textContent = 'Preparing…';
+    try {
+      if (await where() !== d.store) stop('the storage changed');
+      var p = await call('POST', '/undo', JSON.stringify({ store: d.store, from: d.batch, to: to })), i = 0, ok = 0, bad = null;
+      var worker = async function () { while (i < p.files.length && !bad) { var id = p.files[i++]; try { await call('POST', '/undo/' + p.plan + '/' + id); ok++; $('uw').textContent = ok + ' of ' + p.count + ' files read back'; } catch (e) { bad = bad || new Error(id + ': ' + e.message); } } };
+      await Promise.all([worker(), worker(), worker(), worker()]);
+      if (bad) throw bad; if (ok !== p.count) stop(ok + ' of ' + p.count + ' files checked');
+      UNDO = p; $('uc').value = ''; $('uf').hidden = false;
+      $('uw').textContent = 'CHECKED. The site now has ' + p.now + ' files. Going back leaves ' + p.count + '. Code: ' + p.code;
+    } catch (e) { $('uw').textContent = 'STOPPED. ' + e.message + '. Nothing changed on the site.'; }
+    finally { busy = false; releases().catch(function () {}); }
+  }
+  $('ug').addEventListener('click', async function () {
+    if (busy || !UNDO) return; if ($('uc').value.trim() !== UNDO.code) { $('uw').textContent = 'That is not the code. Nothing changed. Code: ' + UNDO.code; return; }
+    busy = true; $('uf').hidden = true; var p = UNDO; UNDO = null;
+    try {
+      var r = await call('POST', '/undo/' + p.plan + '/confirm', JSON.stringify({ code: p.code })), now = await read('');
+      if (now.batch !== p.to || now.count !== p.count || r.count !== p.count) stop('the site does not show the older release');
+      $('uw').textContent = 'DONE. ' + now.count + ' files are on the site.' + (r.logged === false ? ' The last log entry could not be saved.' : '');
+    } catch (e) { $('uw').textContent = 'NOT CONFIRMED. ' + e.message + '. Look at the list of releases to see what is on the site.'; }
+    finally { busy = false; releases().catch(function () {}); }
+  });
+  releases().catch(function () { $('rel').textContent = 'Only the director can see this.'; });
   where().catch(function () { $('where').textContent = 'The storage could not be read. Uploading is not possible now.'; });
 })();
 </script>

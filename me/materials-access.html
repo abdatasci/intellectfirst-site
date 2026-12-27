@@ -23,6 +23,7 @@ their class’s course. Use this for anything else. It ends by itself on the las
 <button>Open the course</button>
 </form>
 <p id="msg" role="status"></p><h2>Open now</h2><ul id="list"></ul>
+<h2>Books waiting for you</h2><p>Somebody else chose these books for a class. Students can use them; the class’s teacher gets the answer keys when you confirm.</p><ul id="books"></ul>
 </main>
 <script>
 (function () {
@@ -44,6 +45,11 @@ their class’s course. Use this for anything else. It ends by itself on the las
       s.textContent = (p ? p.name : g.uid) + ' · ' + g.course + ' · ' + (g.kind === 'teacher' ? 'answer keys' : 'student PDFs') + ' · until ' + g.until;
       b.type = 'button'; b.textContent = 'End now'; b.onclick = function () { run({ revoke: g.id }, 'Ended.'); }; li.append(s, b); $('list').append(li);
     });
+    $('books').textContent = ''; D.choices.forEach(function (c) {
+      var li = document.createElement('li'), s = document.createElement('span'), b = document.createElement('button'), p = D.people.filter(function (p) { return p.uid === c.by; })[0];
+      s.textContent = c.label + ' · ' + c.book.slice(2) + (p ? ' · chosen by ' + p.name : ''); b.type = 'button'; b.textContent = 'Confirm'; b.onclick = function () { run({ confirm: { class: c.class, book: c.book } }, 'Confirmed.'); }; li.append(s, b); $('books').append(li);
+    });
+    if (!D.choices.length) $('books').textContent = 'None.';
     if (!on.length) $('list').textContent = 'Nothing extra is open.';
   }
   async function run(body, done) { try { await api(body); await load(); $('msg').textContent = done; } catch (e) { $('msg').textContent = e.message; } }

@@ -960,18 +960,27 @@ export default async (req) => {
   // the director only: uploading a release of booklets and keys, and opening a course for one teacher or student (me/materials-up.html, me/materials-access.html)
   if (path === 'material-batch' || path.startsWith('material-batch/') || path === 'material-grants') {
     if (!isDirector(profile)) return fail(403, 'role');
-    if (path !== 'material-grants') return (await import('../lib/material-batch.mjs')).batchRoute(path.slice(15), method, req, url, profile.name || uid);
-    const G = await import('../lib/material-scope.mjs'), M = await import('../lib/materials.mjs');
+    if (path !== 'material-grants') return (await import('../lib/material-batch.mjs')).batchRoute(path.slice(15), method, req, url, { uid, name: profile.name || uid });
+    const G = await import('../lib/material-scope.mjs'), M = await import('../lib/materials.mjs'), { audit, note } = await import('../lib/materials-log.mjs'), who = { uid, name: profile.name || uid };
     if (method === 'GET') {
       const dir = (await U().get('directory', { type: 'json' })) || {}, teachers = await doc('teachers');
       const people = teachers.filter(t => t.uid && t.id !== profile.teacherId && t.status !== 'left').map(t => ({ uid: t.uid, name: t.name, kind: 'teacher' }))
         .concat(Object.entries(dir).filter(([, d]) => d.role === 'student' || d.role === 'guest').map(([id, d]) => ({ uid: id, name: d.name || 'No name', kind: 'student' })));
       const files = Object.keys((await M.current()).files);
-      return json({ store: M.storeName(), grants: await G.listGrants(), people, courses: [...new Set(files.map(G.courseOf))].sort() });
+      return json({ store: M.storeName(), grants: await G.listGrants(), choices: await G.waitingChoices(await doc('classes'), await doc('books')), people, courses: [...new Set(files.map(G.courseOf))].sort() });
     }
     if (method !== 'POST') return fail(405, 'method');
     const b = await req.json().catch(() => ({}));
-    if (b.revoke) return (await G.revokeGrant(String(b.revoke))) ? json({ ok: true }) : fail(409, 'busy');
+    if (b.revoke) {   // access ends first; the log follows
+      if (!(await G.revokeGrant(String(b.revoke)))) return fail(409, 'busy');
+      return json({ ok: true, logged: await note(who, 'grant-ended', { grant: String(b.revoke).slice(0, 40) }) });
+    }
+    if (b.confirm) {   // a class's book that somebody else chose: its keys open to the class's teacher from now on
+      const x = (await G.waitingChoices(await doc('classes'), await doc('books'))).find(x => x.class === b.confirm.class && x.book === b.confirm.book); if (!x) return fail(404, 'none');
+      try { await audit(who, 'book-confirmed', { class: x.class, book: x.book, chosenBy: x.by }); } catch { return fail(503, 'log'); }
+      await G.confirmChoice(x.class, x.book); return json({ ok: true });
+    }
+    try { await audit(who, 'grant-asked', { for: String(b.uid).slice(0, 64), kind: String(b.kind).slice(0, 10), course: String(b.course).slice(0, 40), until: String(b.until).slice(0, 10) }); } catch { return fail(503, 'log'); }
     const r = await G.addGrant(b, /^[A-Za-z0-9-]{1,64}$/.test(b.uid || '') ? await getProfile(b.uid) : null, await doc('teachers'), uid);
     return r.error ? fail(r.error === 'busy' ? 409 : 400, r.error) : json(r);
   }
@@ -1618,6 +1627,7 @@ export default async (req) => {
     const list = Array.isArray(b.books) ? [...new Set(b.books.map(x => String(x).slice(0, 60)))].slice(0, 8) : (book ? [book] : []);
     if (list.some(x => !/^b-[a-z0-9-]{1,40}$/.test(x))) return fail(400, 'book');
     const all = await doc('classes'), c = all.find(x => x.id === id); if (!c) return fail(404, 'missing');
+    await (await import('../lib/material-scope.mjs')).bookChosen(c, list, await doc('books'), uid, isDirector(profile));   // whose choice it was decides whether it opens answer keys
     if (list.length) { const was = c.deckBook; c.deckBook = list[0]; if (Array.isArray(b.books)) c.deckBooks = list; else c.deckBooks = [list[0]].concat((c.deckBooks || []).filter(x => x !== list[0] && x !== was)).slice(0, 8); }
     else { delete c.deckBook; delete c.deckBooks; }
     await save('classes', all);
@@ -1655,7 +1665,7 @@ export default async (req) => {
       // the class's book, its last lesson or a lesson "done" — the class's book changes only in "Choose the book" (classroom/book)
       const own = [c.bookId, c.deckBook].concat(Array.isArray(c.deckBooks) ? c.deckBooks : []).filter(Boolean);
       if (book && own.length && !own.includes(book)) return json({ ok: true, other: true, taught: c.taught });
-      c.lastDeck = deck; if (book && !own.length) c.deckBook = book; if (deck && !c.taught[deck]) c.taught[deck] = new Date(Date.now() + 5 * 3600e3).toISOString().slice(0, 10);
+      c.lastDeck = deck; if (book && !own.length) { if (/^b-[a-z0-9-]{1,40}$/.test(book)) await (await import('../lib/material-scope.mjs')).bookChosen(c, [book], await doc('books'), uid, isDirector(profile)); c.deckBook = book; } if (deck && !c.taught[deck]) c.taught[deck] = new Date(Date.now() + 5 * 3600e3).toISOString().slice(0, 10);
     }
     const keys = Object.keys(c.taught); if (keys.length > 400) keys.slice(0, keys.length - 400).forEach(k => delete c.taught[k]);
     await save('classes', all);
