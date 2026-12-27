@@ -24,3 +24,27 @@ Students in Russia use **https://ru.intellectfirst.com**, with no VPN. Nothing i
   and add the TURN_SECRET it prints in Netlify (Environment variables, scope Functions). If the hosting company has its own
   firewall panel, open UDP and TCP 3478 and UDP 49160–49999 there too.
 - No passwords or keys are stored on this server.
+
+## Faster relay (proposed 27 Dec 2026, not installed; the director approves each step)
+Why: the present settings send scripts, styles and data uncompressed (My account: about 1.2 MB instead of 0.36 MB), use HTTP/1.1 and
+open a new connection to the real site for every file. DNS, certificates and TLS settings stay as they are.
+
+**Step 1, compression only.** One added file, nothing else changes:
+```
+curl -fsSL https://raw.githubusercontent.com/abdatasci/intellectfirst-site/main/tools/relay/ru-speed.conf -o /etc/nginx/conf.d/ru-speed.conf
+nginx -t && systemctl reload nginx
+curl -sI -H 'Accept-Encoding: gzip' https://ru.intellectfirst.com/me/app.js | grep -i content-encoding     # should say gzip
+```
+Undo: `rm /etc/nginx/conf.d/ru-speed.conf && systemctl reload nginx`. If `nginx -t` reports a problem, remove the file: the running relay is not touched until the reload.
+
+**Step 2, HTTP/2, connections kept open, and a copy of the app's public packs.** Only after step 1, at a quiet hour. `nginx-ru-v2.conf`
+replaces the site file that certbot has edited, so compare them first (`diff`), and keep a copy:
+```
+cp -L /etc/nginx/sites-available/ru-intellectfirst /root/ru-intellectfirst.before
+curl -fsSL https://raw.githubusercontent.com/abdatasci/intellectfirst-site/main/tools/relay/nginx-ru-v2.conf -o /tmp/ru-v2.conf
+diff /root/ru-intellectfirst.before /tmp/ru-v2.conf
+cp /tmp/ru-v2.conf /etc/nginx/sites-available/ru-intellectfirst && nginx -t && systemctl reload nginx
+```
+Then sign in, open a lesson, send a test, listen to a voice. Undo: copy `/root/ru-intellectfirst.before` back and reload.
+nginx finds the real site's address only at start or reload. With both the present and the new file, a daily reload is wise:
+`echo '20 4 * * * root nginx -t -q && systemctl reload nginx' > /etc/cron.d/if-relay-reload`
