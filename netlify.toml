@@ -37,3 +37,7 @@
   for = "/lessons/index-more.json"
   [headers.values]
     Cache-Control = "no-cache"
+
+# Demo branch only (preview/app-start-demo): a copy without server code or real data. Production keeps the command at the top.
+[context.deploy-preview]
+  command = "node scripts/demo-build.mjs"
