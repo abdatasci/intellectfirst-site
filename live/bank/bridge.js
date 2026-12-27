@@ -14,7 +14,7 @@
   /** Does this choice use the bank? A topic typed by hand goes to the AI, as before, and so does "written by AI". */
   Q.wants = function (c) { return c.source === 'gen' && L.GENLEVELS.indexOf(c.level) >= 0 && (Q.ONLY.indexOf(c.level) >= 0 || (c.by !== 'ai' && Q.known(c))); };
   Q.ready = function (c) { return !!FILE[c.level]; };
-  Q.load = function (c) { return FILE[c.level] ? Promise.resolve(true) : B.load([c.level]).then(function (items) { FILE[c.level] = items; return true; }, function () { return false; }); };
+  Q.load = function (c) { var l = c.level; return FILE[l] ? Promise.resolve(true) : B.load([l]).then(function (items) { FILE[l] = items; return true; }, function () { return false; }); };   // l is kept: the teacher may choose another level while this one is loading
 
   function key(who) { return 'live.seen.' + (who || 'all'); }
   Q.seen = function (who) { return L.ls.get(key(who)) || {}; };
