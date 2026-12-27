@@ -10,6 +10,7 @@
 //   store "receipts": pdf/<no> → the PDF
 // Optional Netlify variable RECEIPT_ISSUER: the legal line printed under the school name (e.g. the business name and BIN).
 import { getStore } from '@netlify/blobs';
+import { changePayments, payError, putRow, rowOf, same } from './paybook.mjs';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { createHmac } from 'node:crypto';
@@ -312,12 +313,12 @@ export async function quietCorrect({ sid, month, nos, expect, patch, reason, by 
     if (after !== newPaid) return { error: `after cancelling, receipts would cover ${after}, not ${newPaid}`, receipts: await receiptsFor(sid, month) };
     const at = new Date().toISOString(), why = String(reason).trim().slice(0, 300);
     // 1) the marker: even if a later step failed, settle() would cancel these receipts without a message
-    await S().setJSON(qKey(sid, month), { nos, reason: why, by, at });
+    const before = await S().get(qKey(sid, month), { type: 'json' }); await S().setJSON(qKey(sid, month), { nos, reason: why, by, at });
     // 2) the row, with what it was
     const was = Object.fromEntries(PATCH_KEYS.filter(k => k in row).map(k => [k, row[k]]));
     const next = { ...row, ...patch, audit: [...(Array.isArray(row.audit) ? row.audit : []), { at, by, reason: why, was, voided: nos, quiet: true }] };
-    P[month].rows[sid] = next; await A().setJSON('c/payments', P);
-    const st = (await A().get('stamp', { type: 'json' })) || {}; st.payments = Date.now(); await A().setJSON('stamp', st);
+    try { await changePayments(N => { const now = rowOf(N, month, sid); if (same(now, next)) return { skip: true }; if (!same(now, row)) throw payError('stale', 'row changed since it was checked'); putRow(N, month, sid, next); }); }
+    catch (e) { if (e.code !== 'unsure') { if (before) await S().setJSON(qKey(sid, month), before); else await S().delete(qKey(sid, month)); } throw e; }   // refused: no marker is left behind
     // 3) the receipts: cancelled, kept, no message
     for (const x of named) Object.assign(x, { void: at, voidQuiet: true, voidReason: why, voidBy: by });
     await saveList(L);
