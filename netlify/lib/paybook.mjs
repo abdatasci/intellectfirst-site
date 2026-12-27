@@ -69,8 +69,9 @@ export function rowChanges(before, after) {
 
 /* ---- a whole month from the payments page ---- */
 /** seen: the month as the page had it before the edit (null: there was none). doc: as it wants it now (null: delete). Only what the person really changed
-    is saved; other rows stay as they are now. A changed row that is no longer as it was seen stops the whole save. */
-export function saveMonth(month, seen, doc) {
+    is saved; other rows stay as they are now. A changed row that is no longer as it was seen stops the whole save.
+    check(now, next): a last look at the newest month and the month about to be saved; it throws to refuse. */
+export function saveMonth(month, seen, doc, check) {
   if (!/^\d{4}-\d{2}$/.test(month)) throw payError('bad', 'Not a month.');
   if (seen === undefined || doc === undefined) throw payError('reload', 'This page is out of date. Reload it and enter the change again. Nothing was saved.');
   return changePayments(P => {
@@ -84,7 +85,7 @@ export function saveMonth(month, seen, doc) {
     }
     for (const k of new Set([...Object.keys(seen || {}), ...Object.keys(doc)])) { if (k === 'rows' || same((seen || {})[k], doc[k]) || same(doc[k], next[k])) continue; if (!same((seen || {})[k], next[k])) { bad.push({ month, sid: '' }); continue; } if (doc[k] === undefined) delete next[k]; else next[k] = doc[k]; }
     if (bad.length) throw payError('stale', 'Somebody else changed this payment after you opened the page. Your change was not saved. The page now shows the newest numbers.', { rows: bad });
-    if (same(now, next)) return { skip: true, doc: now }; P[month] = next; return { doc: next };
+    if (same(now, next)) return { skip: true, doc: now }; if (check) check(now, next); P[month] = next; return { doc: next };
   });
 }
 /** Replaces everything (a backup file). keep(P): stores a copy of exactly what is being replaced, before it is replaced. */

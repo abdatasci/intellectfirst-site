@@ -17,6 +17,7 @@ import enc from '../lib/ifadmin-app.json';
 import libCatalog from '../lib/library.json';
 import { chat, run } from '../lib/ifadmin-ai.mjs';
 import { changePayments, hasOp, addOp, payError, readPayments, replaceAll, rowChanges, rowOf, same, saveMonth, stamp, undoRows } from '../lib/paybook.mjs';
+import { refuseDoc } from '../lib/payguard.mjs';
 import { applyTimetable } from '../lib/migrate.mjs';
 import { isInvestor } from '../lib/investor-wall.mjs';
 import { saveRegister } from '../lib/lessons.mjs';
@@ -86,15 +87,21 @@ async function syncClassTimes(groups) {
 }
 
 /* ---------- payments: refused instead of written over somebody else's change (lib/paybook.mjs) ---------- */
-const payFail = e => { if (!e.code || !['stale', 'busy', 'unsure', 'reload', 'bad', 'undone'].includes(e.code)) throw e; console.error('payments', e.code, e.message); return json({ error: 'payment-' + e.code, message: e.message, rows: e.rows || [] }, { stale: 409, undone: 409, reload: 428, bad: 400 }[e.code] || 503); };
+const payFail = e => { if (!e.code || !['stale', 'busy', 'unsure', 'reload', 'bad', 'undone', 'paid'].includes(e.code)) throw e; console.error('payments', e.code, e.message); return json({ error: 'payment-' + e.code, message: e.message, rows: e.rows || [] }, { stale: 409, undone: 409, paid: 409, reload: 428, bad: 400 }[e.code] || 503); };
+/** No double recording (lib/payguard.mjs): stops a save by anyone but the director. Called with the newest saved months, inside the save itself. */
+const notTwice = (St, before, after) => {
+  const no = Object.keys(after).flatMap(m => refuseDoc(before[m], after[m]).map(x => `${(St[x.sid] || {}).n || x.sid} (${m}): ${x.reason}`));
+  if (no.length) throw payError('paid', 'Not saved: ' + no.join('; ') + '. If this is a real second payment, ask the director.');
+};
 /** PUT { seen, doc }: the month as the page (or the assistant) had it before, and as it should be. DELETE { seen }. A plain month without "seen" is refused. */
-async function payMonth(req, month) {
+async function payMonth(req, month, guard) {
   const b = await req.json().catch(() => null); if (b && JSON.stringify(b).length > 1800000) return fail(413, 'big');
   const has = k => b && typeof b === 'object' && !Array.isArray(b) && Object.hasOwn(b, k), okDoc = d => d === null || (d && typeof d === 'object' && !Array.isArray(d)), del = req.method === 'DELETE';
   try {
     if (!has('seen') || !(del || has('doc'))) throw payError('reload', 'This page is out of date. Reload it and enter the change again. Nothing was saved.');
     if (!okDoc(b.seen) || (!del && (!b.doc || !okDoc(b.doc)))) return fail(400, 'doc');
-    return json({ ok: true, doc: (await saveMonth(month, b.seen, del ? null : b.doc)).doc });
+    const St = guard && !del ? await getColl('students') : null;
+    return json({ ok: true, doc: (await saveMonth(month, b.seen, del ? null : b.doc, St && ((now, next) => notTwice(St, { [month]: now }, { [month]: next })))).doc });
   } catch (e) { return payFail(e); }
 }
 const seenKey = x => x.month + '/' + x.sid;
@@ -665,7 +672,7 @@ export default async (req) => {
   if (d && COLLS.includes(d[1]) && ID.test(decodeURIComponent(d[2]))) {
     const c = d[1], id = decodeURIComponent(d[2]);
     if (!shown(c)) return fail(403, 'director');
-    if (c === 'payments' && (method === 'PUT' || method === 'DELETE')) return payMonth(req, id);
+    if (c === 'payments' && (method === 'PUT' || method === 'DELETE')) return payMonth(req, id, !director);
     const map = await getColl(c);
     if (method === 'PUT') {
       const body = await req.json().catch(() => null);
@@ -720,6 +727,7 @@ export default async (req) => {
           if (ch.length && (!b.seen || typeof b.seen !== 'object')) throw payError('reload', 'This page is out of date. Reload it and ask again. Nothing was saved.');
           const bad = ch.filter(x => !Object.hasOwn(b.seen, seenKey(x)) || !same(b.seen[seenKey(x)], x.before)).map(({ month, sid }) => ({ month, sid }));
           if (bad.length) throw payError('stale', 'These payments have changed since the assistant looked at them. Nothing was saved. Please ask again.', { rows: bad });
+          if (!director) notTwice(D.students, was, P);
           for (const x of ch) addOp(rowOf(P, x.month, x.sid), op);
           if (D.payments !== P) throw new Error('payments moved'); entry.lines = res.lines; entry.payRows = ch.map(x => ({ ...x, after: rowOf(P, x.month, x.sid) }));
           await A().setJSON('undo/' + id, entry); return ch.length ? {} : { skip: true };
