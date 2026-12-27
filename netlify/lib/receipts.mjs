@@ -7,6 +7,7 @@ import { aiCreate } from './ai.mjs';
 import { S, tg, tgSend, tgToken, getLinks, getProfile, payStatus, addNote, money, local, doc, isPrivateClass, DIRECTOR_TID } from './bot-core.mjs';
 import { loadStudents } from './students.mjs';
 import { run } from './ifadmin-ai.mjs';
+import { changeRow, payError } from './paybook.mjs';
 import { waReady, waSend, waNumber } from './whatsapp.mjs';
 
 const R = () => getStore({ name: 'receipts', consistency: 'strong' });
@@ -106,15 +107,14 @@ export async function decideReceipt(id, ok, by) {
   if (!rec || rec.status !== 'pending') return rec || null;
   rec.status = ok ? 'confirmed' : 'rejected'; rec.decidedAt = new Date().toISOString(); rec.by = by || '';
   if (ok && rec.studentId) {
-    const D = { students: (await A().get('c/students', { type: 'json' })) || {}, groups: (await A().get('c/groups', { type: 'json' })) || {}, payments: (await A().get('c/payments', { type: 'json' })) || {} };
-    const prev = D.payments[rec.month]?.rows?.[rec.studentId];
-    const amount = rec.amount || (prev ? Math.max(0, (+prev.due || 0) - (+prev.disc || 0)) : 0) || await expected(rec);
-    const res = run(D, [{ op: 'payment', student: rec.studentId, month: rec.month, ...(prev && +prev.paid > 0 ? { add_paid: amount } : { paid: amount }), method: rec.method || 'Kaspi Transfer', date: rec.date || undefined, note: rec.cash ? 'Cash (reported by the student, confirmed)' : 'Receipt via Telegram' }]);
-    if (res.touched.has('payments')) {
-      await A().setJSON('c/payments', D.payments);
-      const st = (await A().get('stamp', { type: 'json' })) || {}; st.payments = Date.now(); await A().setJSON('stamp', st);
-    }
-    rec.saved = res.lines.map(l => l.text).join('; ');
+    const [students, groups, fee] = await Promise.all([A().get('c/students', { type: 'json' }), A().get('c/groups', { type: 'json' }), rec.amount ? 0 : expected(rec)]);
+    const o = await changeRow(rec.month, rec.studentId, 'receipt:' + id, (payments, prev) => {   // the receipt's id: confirmed twice, saved once
+      const amount = rec.amount || (prev ? Math.max(0, (+prev.due || 0) - (+prev.disc || 0)) : 0) || fee;
+      const res = run({ students: students || {}, groups: groups || {}, payments }, [{ op: 'payment', student: rec.studentId, month: rec.month, ...(prev && +prev.paid > 0 ? { add_paid: amount } : { paid: amount }), method: rec.method || 'Kaspi Transfer', date: rec.date || undefined, note: rec.cash ? 'Cash (reported by the student, confirmed)' : 'Receipt via Telegram' }]);
+      const text = res.lines.map(l => l.text).join('; '); if (!res.touched.has('payments')) throw payError('not-saved', text || 'The payment was not saved.');   // the receipt stays open
+      return text;
+    });
+    rec.saved = o.repeated ? 'already recorded' : o.result;
   }
   if (ok && rec.private && rec.classId) {
     const C = (await S().get('classes', { type: 'json' })) || [], c = C.find(x => x.id === rec.classId);
