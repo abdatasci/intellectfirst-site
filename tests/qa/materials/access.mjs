@@ -78,10 +78,17 @@ async function keyLink(who, id, u) {
   ok(await upload('director', 'fx-test-booklet', pdf) === 200 && await upload('director', 'fx-real-booklet', pdf.subarray(0, 9000), 'v00009') === 200, 'upload on a preview');
   ok(JSON.stringify([...B.materials.keys()]) === before, 'preview upload leaves the real store unchanged');
   as('production', 'https://intellectfirst.com/'); ok((await call('director', 'material/fx-test-booklet')).status === 404 && Buffer.from(await (await call('director', 'material/fx-real-booklet')).arrayBuffer()).equals(pdf), 'the real site has the real file and no test file');
+  // the Teacher plan on the published site is unchanged: a paid tutor opens keys there; everybody else follows the strict rule
+  ok(await upload('director', 'fx-real-booklet-key', pdf) === 200, 'key on the published site');
+  for (const [w, want] of [['tutor', 200], ['director', 200], ['teacher', 200], ['tutortrial', 403], ['manager', 403], ['smm', 403], ['reception', 403], ['unlinked', 403], ['borrowed', 403], ['norecord', 403], ['student', 403], ['lapsed', 403], ['left', 403], ['paid', 403], ['trial', 403], ['free', 403], ['claims', 403], ['parent', 403], ['investor', 403], [null, 401]]) for (const q of ['', '?check=1', '?link=1']) { const s = (await call(w, 'material/fx-real-booklet-key' + q)).status; ok(s === want, `published site, key${q}, ${w}: ${s}`); }
+  const tl = new URL((await (await call('tutor', 'material/fx-real-booklet-key?link=1')).json()).url).pathname.replace('/api/school/', ''); ok((await call(null, tl)).status === 200, 'published site: tutor link works');
+  { const p0 = B.ielts.get('u/fx-tutor/profile'); B.ielts.set('u/fx-tutor/profile', JSON.stringify({ ...JSON.parse(p0), paidUntil: before })); ok((await call(null, tl)).status === 403 && (await call('tutor', 'material/fx-real-booklet-key')).status === 403, 'plan ended: no key, and the old link stops'); B.ielts.set('u/fx-tutor/profile', p0); }
+  ok((await (await call('tutor', 'me')).json()).keys === true && (await (await call('manager', 'me')).json()).keys === false, 'published site: key buttons for a paid tutor, not for a manager');
+  as('deploy-preview', 'https://deploy-preview-1--x.netlify.app/'); ok((await (await call('tutor', 'me')).json()).keys === false, 'test version: strict rule for tutors');
   globalThis.Netlify = N; if (N === undefined) delete globalThis.Netlify;
 }
 
-const students = ['director', 'manager', 'teacher', 'student', 'lapsed', 'paid', 'tutor', 'unlinked', 'borrowed', 'norecord', 'smm', 'reception'], teachers = ['director', 'teacher'];   // director, 27 Dec 2026: no manager, paid tutor or other staff
+const students = ['director', 'manager', 'teacher', 'student', 'lapsed', 'paid', 'tutor', 'unlinked', 'borrowed', 'norecord', 'smm', 'reception'], teachers = ['director', 'teacher'];   // director, 27 Dec 2026: no manager or other staff; a paid tutor only on the published site
 for (const who of [null, ...Object.keys(ACC)]) for (const id of names) {
   const may = (/key$/.test(id) ? teachers : students).includes(who), want = who ? (may ? 200 : 403) : 401;
   for (const q of ['', '?check=1', '?link=1']) {

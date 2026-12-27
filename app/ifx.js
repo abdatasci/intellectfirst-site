@@ -1462,7 +1462,7 @@
     var u = '/api/school/material/' + b.dataset.mat, W = TGW && TGW.initData ? TGW : null;
     try {
       var r = await fetch(u + (W ? '?link=1' : '?check=1'), { credentials: 'same-origin', headers: hdrs() }), d = await r.json().catch(function () { return {}; });
-      if (!r.ok) toast(r.status === 401 ? 'Please sign in first.' : d.error === 'teachers' ? 'Answer keys are for IF Academy teachers.' : d.error === 'members' ? 'This booklet is for IF Academy students and paid learners.' : 'The PDF could not be downloaded. Please try again.');
+      if (!r.ok) toast(r.status === 401 ? 'Please sign in first.' : d.error === 'teachers' ? 'Answer keys are for teachers.' : d.error === 'members' ? 'This booklet is for IF Academy students and paid learners.' : 'The PDF could not be downloaded. Please try again.');
       else if (!W) location.href = u;
       else if (W.downloadFile && W.isVersionAtLeast && W.isVersionAtLeast('8.0')) W.downloadFile({ url: d.url, file_name: d.name });
       else W.openLink(d.url);

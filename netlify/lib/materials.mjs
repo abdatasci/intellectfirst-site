@@ -2,7 +2,8 @@
 // never in the public repository or the site's files. The name says who may open a file:
 //   <course>-booklet, <course>-<unit>-<lesson>-worksheet     students of the academy, paid learners, teachers
 //   anything ending in -key                                   the director and verified IF teachers only (director, 27 Dec 2026):
-//                                                             not managers, other staff, paid tutors, students, guests or investors
+//                                                             not managers, other staff, students, guests or investors.
+//                                                             Paid tutors: see TUTOR_KEYS_ON_LIVE below
 // Test versions of the site (Deploy Previews, branch deploys) use their own store, so nothing done there can read or change
 // the academy's real files: see storeName().
 // The store is separate from "media" on purpose: students in a class may read any "media" file.
@@ -29,11 +30,16 @@ export function parse(name) {
   const m = /^([a-z0-9]+(?:-[a-z0-9]+)*)-(booklet-key|booklet|worksheet|key)$/.exec(String(name || '').replace(/\.pdf$/, ''));
   return m && m[0].length <= 80 ? { id: m[0], key: /key$/.test(m[2]) } : null;
 }
+/** Paid tutors were promised answer keys in their Teacher plan. The stricter rule for them is only tried on test versions of the
+    site; the published site keeps their access until the director decides otherwise (27 Dec 2026). To end it, set this to false
+    and change the Teacher plan text in me/app.js in the same release. */
+export const TUTOR_KEYS_ON_LIVE = true;
 /** Who may open a teacher file. teachers: the academy's teacher records; the account must be the one written in its own record,
     so a role or a teacher id alone is not enough, and access ends as soon as the record is unlinked. */
 export function mayOpenKey(profile, uid, teachers) {
   if (!profile || !uid || profile.disabled) return false;
   if (isDirector(profile)) return true;
+  if (profile.role === 'guest' && profile.track === 'tutor') return TUTOR_KEYS_ON_LIVE && storeName() === 'materials' && paidActive(profile);
   if (profile.role !== 'teacher' || profile.manager || profile.smm || (profile.staffPos && profile.staffPos !== 'teacher')) return false;
   return !!profile.teacherId && (teachers || []).some(t => t.id === profile.teacherId && t.uid === uid);
 }

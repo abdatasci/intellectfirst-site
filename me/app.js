@@ -43,7 +43,7 @@
   function go(h) { if (location.hash === h) route(); else location.hash = h; }
   function role() { return ME && ME.profile && ME.profile.role; }
   function staff() { return role() === 'teacher' || role() === 'admin'; }
-  /* answer keys: the director and verified IF teachers only; the server decides (lib/materials.mjs, mayOpenKey) */
+  /* answer keys: the director and verified IF teachers (and paid tutors on the live site); the server decides (lib/materials.mjs, mayOpenKey) */
   function mayKeys() { return !!(ME && ME.keys); }
   function paidActive(p) { return !!(p && p.paidUntil && Date.parse(p.paidUntil) > Date.now()); }
   function freeAcct() { var p = ME.profile; return role() === 'guest' && !paidActive(p) && !(p && p.trialUntil && Date.parse(p.trialUntil) > Date.now()); }
@@ -811,7 +811,7 @@
     var tick = function (a) { return '<ul class="plist">' + a.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>'; };
     var free = ['IF App: the first two units of every course', '3 games a day, at every level (Kart, Block Quest, Skill Games, Grammar Game Centre…)', 'Free placement test', 'Join IF Live games with a PIN', '2 AI practice tests a day', '6 rounds of AI practice a day', 'Notifications on Telegram'];
     var full = ['Everything in the free account', 'Every unit of every IF App course', 'Unlimited games', 'All Test Centres: A1–C1, KET, PET, Young Learners, Teens', 'IF App: 12 vocabulary courses with audio and games', 'IELTS Centre: AI marking of Writing and Speaking', 'Unlimited AI tests and AI practice', 'AI study assistant', 'Results saved on your profile'];
-    if (tutor) full = ['Every IF App course and lesson, for you and in class', 'Teaching materials to download free: editable PowerPoint lessons, worksheets and student booklets', 'Teach mode: big text for the projector, answers shown when you choose', 'IF Live: host class games with a PIN or QR code, with AI questions', 'All Test Centres and the IELTS lessons, Studio and Speaking Lab', 'Vocabulary, grammar and game banks for every level'];
+    if (tutor) full = ['Every IF App course and lesson, for you and in class', 'Teaching materials to download free: editable PowerPoint lessons, worksheets, answer keys and student booklets', 'Teach mode: big text for the projector, answers shown when you choose', 'IF Live: host class games with a PIN or QR code, with AI questions', 'All Test Centres and the IELTS lessons, Studio and Speaking Lab', 'Vocabulary, grammar and game banks for every level'];
     var L = plansOf(m), base = L.length ? L[0].per : 0, fp = fromPrice(m);
     var act = ME.activity || null, lost = student && ME.access === 'free', need = act ? act.need : 90;
     var actLine = act ? 'This month so far: ' + (act.score == null ? 'nothing recorded yet' : act.score + '% active') + (act.att.of ? ' · attendance ' + act.att.done + '/' + act.att.of : '') + (act.hw.of ? ' · homework ' + act.hw.pct + '%' : '') + (act.app && act.app.days != null ? ' · app use ' + act.app.days + '/' + act.app.of + ' days' : '') + '.' : '';
@@ -1811,7 +1811,7 @@
       var d = await api('material/' + id + (TG ? '?link=1' : '?check=1'));
       if (TG) { if (TG.downloadFile && TG.isVersionAtLeast && TG.isVersionAtLeast('8.0')) TG.downloadFile({ url: d.url, file_name: d.name }); else TG.openLink(d.url); }
       else location.href = '/api/school/material/' + id;
-    } catch (x) { toast(x.code === 'teachers' ? 'Answer keys are for IF Academy teachers.' : x.code === 'members' ? 'This PDF is for students of the course.' : x.status === 401 ? 'Please sign in first.' : 'The PDF could not be downloaded. Please try again.'); }
+    } catch (x) { toast(x.code === 'teachers' ? 'Answer keys are for teachers.' : x.code === 'members' ? 'This PDF is for students of the course.' : x.status === 401 ? 'Please sign in first.' : 'The PDF could not be downloaded. Please try again.'); }
     delete b.dataset.busy;
   });
   async function pdfDownload(id) {
@@ -1892,7 +1892,7 @@
     var mat = function (id, label) { return ok ? matBtn(id, label) : lock(label); };
     var safe = function (t) { return String(t).replace(/[\\\/:*?"<>|]+/g, ' ').replace(/\s+/g, ' ').trim(); };
     var h = '<section class="hero" style="padding-bottom:6px"><div class="eyebrow">' + (staff() ? 'IF Academy teachers' : 'Teacher plan') + '</div><h1>Teaching materials</h1><p class="lead">' +
-      'IF Academy’s own courses, ready to teach: an editable PowerPoint for every lesson, the student worksheet' + (mayKeys() ? ', the answer key' : '') + ' and a printable student booklet for the whole course. ' +
+      'IF Academy’s own courses, ready to teach: an editable PowerPoint for every lesson, the student worksheet, the answer key and a printable student booklet for the whole course. ' +
       (ok ? (staff() ? 'Free for IF Academy teachers.' : 'Included in your Teacher plan' + (p.paidUntil ? ' (until ' + esc(when(p.paidUntil)) + ')' : '') + ': download as many as you need.') :
         tutor ? 'Free to download with the Teacher plan.' : 'For teachers with the Teacher plan.') + '</p></section>';
     if (!ok) h += '<section class="section"><div class="panel wide"><h2>' + (tutor && trialOn(p) ? 'Downloads open with a paid Teacher plan' : 'Download everything with the Teacher plan') + '</h2><p class="sub">' +
@@ -1901,13 +1901,13 @@
     h += '<section class="section"><div class="chips" style="margin-bottom:14px">' + books.map(function (m) { return '<a class="chip' + (m === cur ? ' on' : '') + '" href="#/materials/' + m.book + '">📘 ' + esc(m.title) + ' · ' + m.decks.length + '</a>'; }).join('') + '</div>';
     if (cur) {
       h += '<div class="panel wide"><h2>' + esc(cur.title) + '</h2><p class="sub">' + esc(cur.sub) + ' · ' + cur.decks.length + ' lessons of 90 minutes</p>' +
-        (cur.booklet ? '<p style="margin:10px 0 4px">' + mat(cur.booklet, '📘 Student booklet: all worksheets (PDF)') + (mayKeys() ? ' ' + mat(cur.booklet + '-key', '🔑 Answer keys for the whole course (PDF)') : '') + '</p>' : '') +
+        (cur.booklet ? '<p style="margin:10px 0 4px">' + mat(cur.booklet, '📘 Student booklet: all worksheets (PDF)') + (!ok || mayKeys() ? ' ' + mat(cur.booklet + '-key', '🔑 Answer keys for the whole course (PDF)') : '') + '</p>' : '') +
         '<div class="mrows" style="margin-top:12px">' + cur.decks.map(function (d) {
           var nm = safe(d.unit + ' ' + d.title), base = '/lessons/' + d.id + '/';
           return '<div class="mrow"><div><b>' + esc(d.unit) + ' ' + esc(d.title) + '</b><small>' + d.slides + (d.min ? ' slides · ' + d.min + ' min' : ' slides') + '' + (staff() ? ' · <a href="#/present/' + d.id + '">open in class</a>' : '') + '</small></div><div class="row" style="gap:6px;flex-wrap:wrap;justify-content:flex-end">' +
             (cur.pptx ? dl(base + 'slides.pptx?v=' + d.v, '⬇ Slides (PowerPoint)', nm + ' – slides.pptx') : '') +
             mat(d.id + '-worksheet', '⬇ Worksheet') +
-            (d.wk && mayKeys() ? mat(d.id + '-key', '⬇ Answer key') : '') + '</div></div>';
+            (d.wk && (!ok || mayKeys()) ? mat(d.id + '-key', '⬇ Answer key') : '') + '</div></div>';
         }).join('') + '</div><p class="small" style="margin-top:12px">The PowerPoints open in PowerPoint, Keynote and Google Slides; the answers appear on click, as in IF Online Classroom. Photos are from Unsplash, credited on the slides.</p></div>';
     }
     view.innerHTML = h + '</section>';

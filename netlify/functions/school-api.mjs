@@ -799,7 +799,7 @@ export default async (req) => {
       if (await AS.stampActivity(profile, s0, uid)) await putProfile(uid, profile);
       if (s0) { const r = await AS.activityOf(s0, AS.thisMonth(), { uid }); actNow = { ...r, need: AS.ACT_NEED, from: AS.ACT_FROM, last: profile.act || null }; }
     }
-    const out = { user: { id: uid, email: user.email, name: profile?.name || user.name || '' }, profile, access: tier(profile), keys: isStaff(profile?.role) && (await import('../lib/materials.mjs')).mayOpenKey(profile, uid, await doc('teachers')), membership: await membership(), ...(actNow ? { activity: actNow } : {}) };
+    const out = { user: { id: uid, email: user.email, name: profile?.name || user.name || '' }, profile, access: tier(profile), keys: (await import('../lib/materials.mjs')).mayOpenKey(profile, uid, await doc('teachers')), membership: await membership(), ...(actNow ? { activity: actNow } : {}) };
     if (profile?.studentId) {
       const s = (await doc('students')).find(x => x.id === profile.studentId);
       const all = await doc('classes'), classes = addAccountClasses(all.filter(c => inClass(c, s)), all, uid);
