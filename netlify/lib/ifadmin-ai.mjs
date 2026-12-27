@@ -3,6 +3,7 @@
 // Nothing is written until the director presses Apply; every change is checked again on the server,
 // and the collections it touched are saved first so the change can be undone.
 import Anthropic from '@anthropic-ai/sdk';
+import { pkgSize } from './pkgsize.mjs';
 
 export const AI_MODEL = process.env.IFADMIN_AI_MODEL || 'claude-sonnet-5-5';
 const MARKS = { P: 'present', UA: 'absent', EA: 'excused absence', FZ: 'frozen' };
@@ -17,15 +18,14 @@ const num = v => { if (v === '' || v == null) return null; const n = Math.round(
 const today = () => new Date(Date.now() + 5 * 3600e3).toISOString().slice(0, 10);   // Kostanay time
 
 /* ---------------- lesson packages and payment alerts (same rules as the IF Admin app) ----------------
-   A group's package starts at groups[g].ps (pkg lessons, default 8; IELTS and Starters 12). Late joiners count their own
+   A group's package starts at groups[g].ps (size: lib/pkgsize.mjs). Late joiners count their own
    lessons from students[id].xps[g] (only P and UA count). Individual groups ('ind', 'indn') use students[id].ps / pkg (default 12).
    An alert shows one lesson before a package ends and stays until a new package is started. Recording a payment does NOT clear it. */
-const INDG = ['ind', 'indn'], PKG_DEF = { ielts: 12, st: 12 };
+const INDG = ['ind', 'indn'];
 const nextDay = d => { const x = new Date(d + 'T12:00:00Z'); x.setUTCDate(x.getUTCDate() + 1); return x.toISOString().slice(0, 10); };
-const pkgOf = (D, g) => +((D.groups[g] || {}).pkg) || PKG_DEF[g] || 8;
 const psOf = (D, g) => { const G = D.groups[g] || {}; return G.ps || ((G.dates || []).slice().sort()[0]) || ''; };
 function cyc(dates, ps, size) { const t = today(), inC = dates.filter(d => d >= ps).sort(), done = inC.filter(d => d <= t).length; return { size, ps, done, last: inC[size - 1] || '', next: inC.find(d => d > t) || '', after: inC[size] || '' }; }
-const gCycle = (D, g) => cyc(((D.groups[g] || {}).dates || []).slice(), psOf(D, g), pkgOf(D, g));
+const gCycle = (D, g) => cyc(((D.groups[g] || {}).dates || []).slice(), psOf(D, g), pkgSize(g, D.groups[g], psOf(D, g)));
 function sCycle(D, id, g) { const S = D.students[id] || {}, mk = ((D.attendance?.[g] || {})[id]) || {}, ds = Object.keys(mk).filter(d => mk[d] && mk[d] !== 'FZ').sort(); return cyc(ds, S.ps || ds[0] || '', +S.pkg || 12); }
 const stuGroups = S => (S.gs && S.gs.length ? S.gs : [S.g]).filter(Boolean);
 function xCycle(D, id, g) {
@@ -34,7 +34,7 @@ function xCycle(D, id, g) {
   const ps = own || Object.keys(mk).filter(d => d >= gps && mk[d]).sort()[0] || '';
   if (!ps || !(own || ps > gps)) return null;
   const t = today(), cnt = Object.keys(mk).filter(d => d >= ps && d <= t && (mk[d] === 'P' || mk[d] === 'UA')).sort();
-  return { size: pkgOf(D, g), ps, done: cnt.length, lastDone: cnt[cnt.length - 1] || '', next: (G.dates || []).filter(d => d > t).sort()[0] || '' };
+  return { size: pkgSize(g, D.groups[g], ps), ps, done: cnt.length, lastDone: cnt[cnt.length - 1] || '', next: (G.dates || []).filter(d => d > t).sort()[0] || '' };
 }
 const remState = c => c.done >= c.size ? 'due' : c.done === c.size - 1 ? 'remind' : 'ok';
 export function payAlerts(D) {
@@ -83,7 +83,7 @@ RULES
 - Use the lookup tool when you need existing records (who has paid, past attendance, an expense list) or to answer a question.
 - Questions ("who hasn't paid for November?") get a plain answer, no changes.
 - ATTENDANCE GRID (Attendance tab): one row per lesson date, one column per student. Use op attendance to mark (it also adds a new lesson date), lesson_move to change a lesson's date (all marks move with it), lesson_remove to delete a lesson date and its marks, group_member to add a student to a group (keeping other groups) or remove them from it.
-- PAYMENT ALERTS / REMINDERS on the IF Admin Payments page come from LESSON PACKAGES, not from payment rows. A package is 8 lessons (IELTS and Starters 12; individual students 12). The alert shows one lesson before the package ends and stays until a NEW PACKAGE IS STARTED. Recording a payment does not remove it. When he says someone has paid, or asks to remove someone/a group from the alerts or reminders, propose op "package" (start the next package) for that group or student, plus the payment row if it is not recorded yet. Use lookup kind "alerts" to see the current alerts first.
+- PAYMENT ALERTS / REMINDERS on the IF Admin Payments page come from LESSON PACKAGES, not from payment rows. A package is 8 lessons (Starters 12; individual students 12). IELTS: 8 lessons of 90 minutes; a package started before 2027 may still be counted as 12, so use the size shown by lookup "alerts". The alert shows one lesson before the package ends and stays until a NEW PACKAGE IS STARTED. Recording a payment does not remove it. When he says someone has paid, or asks to remove someone/a group from the alerts or reminders, propose op "package" (start the next package) for that group or student, plus the payment row if it is not recorded yet. Use lookup kind "alerts" to see the current alerts first.
 - For a whole group, use op "package" with the group id. For one student who has their own package (late joiner or individual), use op "package" with student (and group).
 - If he attaches a photo or PDF (a receipt, an attendance sheet, a list), read it carefully and turn it into changes; say what you could not read.
 - Keep replies short. Never invent students, groups or amounts.

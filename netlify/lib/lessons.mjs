@@ -87,6 +87,15 @@ export async function setCancelled(lesson, cancelled, note) {
   await saveLog(month, L); return e;
 }
 
+/** A cancelled lesson is brought back (calendar): its log entry must not go on saying "cancelled" (a school break writes it
+    there too), or there is no clock-in, no reminder and no pay for it. Attendance marks are not touched. */
+export async function uncancel(key) {
+  const month = String(key).split('|')[1].slice(0, 7), L = await loadLog(month), e = L[key];
+  if (!e || !e.cancelled) return false;
+  for (const f of ['cancelled', 'cancelReason', 'note', 'alerted']) delete e[f];
+  await saveLog(month, L); return true;
+}
+
 /** When check-in started (set the first time it is used): every lesson that started earlier counts as on time. */
 export async function since() {
   let d = await S().get('lessons/since');
