@@ -1092,7 +1092,7 @@
   function switchOpen(on,back) { var b=$('#appsw'),m=$('#appsw-m');if(!b||m.hidden===!on)return;m.hidden=!on;b.setAttribute('aria-expanded',on?'true':'false');if(on)m.querySelector('a').focus({preventScroll:true});else if(back)b.focus(); }
   document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#appsw');if(b)return switchOpen($('#appsw-m').hidden);if(!e.target.closest||!e.target.closest('#appsw-m')||e.target.closest('a'))switchOpen(false);});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&$('#appsw-m')&&!$('#appsw-m').hidden)switchOpen(false,true);});
-  window.addEventListener('pageshow',function(){switchOpen(false);});   // coming back with the browser's Back button: the list is closed
+  window.addEventListener('pageshow',function(e){if(e.persisted)switchOpen(false);});   // coming back with the browser's Back button: the list is closed
   function focusApps(kind) {
     var options=youngLearner()? ['kids','ielts'].filter(function(k){return k===kind||focusAssigned(k).length;}) : ['ge','kids','ielts'];
     return '<div class="focus-products">'+options.map(function(k){var a=APPS[k];return '<a class="focus-product" data-product="'+k+'" href="'+a.path+'"><span class="focus-product-art">'+({ge:'EN',kids:'ABC',ielts:'9'}[k])+'</span><strong>'+esc(a.name)+'</strong><small>'+esc(L10(a.d))+'</small><span class="focus-arrow">→</span></a>';}).join('')+'</div>';

@@ -27,6 +27,7 @@ const writes = [];
 async function open(who, url, { w = 393, h = 852, lang, wait = 0, hang = false, ready = '#view h1' } = {}) {
   const ctx = await browser.newContext({ viewport: { width: w, height: h }, isMobile: w < 500, hasTouch: w < 500 }), pg = await ctx.newPage(); pg.errors = [];
   pg.on('pageerror', e => pg.errors.push(e.message)); pg.on('crash', () => pg.errors.push('page crashed'));
+  if (LIVE) await pg.route(/^https:\/\/app\.netlify\.com\//, r => r.abort());
   if (!LIVE) await pg.route(/^https?:\/\/(?!localhost)/, r => r.abort());
   if (!LIVE) await pg.route(u => /^\/(api|\.netlify)\//.test(u.pathname), async r => {
     const p = new URL(r.request().url()).pathname, A = WHO[who], json = (b, status = 200) => r.fulfill({ status, contentType: 'application/json', body: JSON.stringify(b) }).catch(() => {});
@@ -38,6 +39,7 @@ async function open(who, url, { w = 393, h = 852, lang, wait = 0, hang = false, 
   });
   // LIVE: the preview's own server answers (signed out). Netlify's review toolbar covers the bottom of the screen: hidden.
   await pg.addInitScript(([l]) => {
+    if (window !== top) return;   // not in frames (Netlify's toolbar is one)
     if (l && !sessionStorage.qaLang) { sessionStorage.qaLang = 1; localStorage.setItem('if.lang', l); }
     window.__seen = []; let last = '';
     const look = () => { const b = document.body, s = !b ? '' : document.getElementById('ifboot') ? 'loading' : document.querySelector('.side') ? 'menu:' + [...document.querySelectorAll('.side a')].map(a => a.dataset.k || 'x').join() : b.children.length ? 'empty' : ''; if (s && s !== last) window.__seen.push(last = s); requestAnimationFrame(look); }; requestAnimationFrame(look);
@@ -135,6 +137,9 @@ test('phone: controls are at least 44px and the bottom menu is not covered', asy
 test('server never answers: the loading screen stays, then offers a reload; no crash', async () => {
   const pg = await open(null, '/app/general/#/practice', { hang: true, ready: '#ifboot' }); await pg.evaluate(() => { location.hash = '#/progress'; }); await pg.waitForSelector('#ifboot button:not([hidden])', { timeout: 25000 }); await shot(pg, 'slow'); await done(pg);
 });
+test('the list stays open when the page finishes loading late', async () => {
+  const pg = await open(null, '/app/general/'); await pg.click('#appsw'); await pg.evaluate(() => window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: false }))); assert.equal(await pg.locator('#appsw-m').isVisible(), true);
+  await pg.evaluate(() => window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true }))); assert.equal(await pg.locator('#appsw-m').isVisible(), false); await done(pg); });
 test('embedded lesson view still opens', async () => { const pg = await open('active', '/app/general/?embed=1#/course/ge-b1', { ready: '#view :is(h1,h2)' }); assert.equal(await pg.locator('.top').isVisible(), false); await done(pg); });
 
 const log = []; let i = 0;
