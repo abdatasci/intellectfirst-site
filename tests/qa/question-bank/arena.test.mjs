@@ -3,7 +3,7 @@
 import { serve, browser } from '../games/server.mjs';
 const S = await serve(), B = await browser(), PART = process.argv[2] || 'duel', errors = []; let bad = 0;
 const ok = (c, m, x) => { console.log((c ? '  ok   ' : '  FAIL ') + m + (c || x === undefined ? '' : ': ' + JSON.stringify(x))); if (!c) bad++; };
-const twice = a => a.length !== new Set(a).size, C = await B.newContext({ viewport: { width: 1100, height: 850 } }); C.setDefaultTimeout(15000);
+const twice = a => a.length !== new Set(a).size, C = await B.newContext({ viewport: { width: 1100, height: 850 } }); C.setDefaultTimeout(60000);   // the tab behind is slowed down by the browser: its player can be 20 s behind
 const page = async url => { const p = await C.newPage(); p.on('pageerror', e => errors.push(e.message)); await p.goto(S.url + url); return p; };
 const seen = p => p.evaluate(() => IFQuick.seen());
 async function challenge(a, b, game, lv) {
