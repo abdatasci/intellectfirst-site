@@ -9,6 +9,7 @@ import { getStore } from '@netlify/blobs';
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import { S, tgSend, tgToken, getLinks, getProfile, addNote, money, local } from './bot-core.mjs';
 import { loadStudents } from './students.mjs';
+import { changeRow } from './paybook.mjs';
 import { run } from './ifadmin-ai.mjs';
 import { waReady, waSend, waNumber } from './whatsapp.mjs';
 import { monthFor, mname } from './receipts.mjs';
@@ -170,19 +171,21 @@ async function apply(rec, inv) {
 }
 
 async function paid(rec) {
+  if (await S().get(`kaspi/done/${rec.id}`)) return rec;
+  let saved = '', failed = '';
+  if (!rec.test && !sandbox()) try {
+    const [students, groups] = await Promise.all(['students', 'groups'].map(async c => (await A().get('c/' + c, { type: 'json' })) || {}));
+    const o = await changeRow(rec.month, rec.studentId, 'kaspi:' + rec.id, (payments, prev) => {   // the invoice id: reported twice, saved once
+      const res = run({ students, groups, payments }, [{ op: 'payment', student: rec.studentId, month: rec.month, ...(prev && +prev.paid > 0 ? { add_paid: rec.amount } : { paid: rec.amount }), method: 'Kaspi Invoice', date: local().toISOString().slice(0, 10), note: 'Kaspi invoice, paid in the Kaspi app (automatic)' }]);
+      if (!res.touched.has('payments')) throw new Error(res.lines.map(x => x.text).join('; ') || 'not saved');
+      return res.lines.map(x => x.text).join('; ');
+    });
+    saved = o.repeated ? 'already recorded' : o.result;
+  } catch (e) { console.error('kaspi books', e.message); failed = e.message || 'error'; }
+  // after the money, not before it: if the function stops in between, the next report finds the payment by its id and only sends the messages
   const first = await S().set(`kaspi/done/${rec.id}`, new Date().toISOString(), { onlyIfNew: true });
   if (first && first.modified === false) return rec;
-  let saved = '';
-  if (!rec.test && !sandbox()) try {
-    const D = { students: (await A().get('c/students', { type: 'json' })) || {}, groups: (await A().get('c/groups', { type: 'json' })) || {}, payments: (await A().get('c/payments', { type: 'json' })) || {} };
-    const prev = D.payments[rec.month]?.rows?.[rec.studentId];
-    const res = run(D, [{ op: 'payment', student: rec.studentId, month: rec.month, ...(prev && +prev.paid > 0 ? { add_paid: rec.amount } : { paid: rec.amount }), method: 'Kaspi Invoice', date: local().toISOString().slice(0, 10), note: 'Kaspi invoice, paid in the Kaspi app (automatic)' }]);
-    if (res.touched.has('payments')) {
-      await A().setJSON('c/payments', D.payments);
-      const st = (await A().get('stamp', { type: 'json' })) || {}; st.payments = Date.now(); await A().setJSON('stamp', st);
-    }
-    saved = res.lines.map(x => x.text).join('; ');
-  } catch (e) { console.error('kaspi books', e.message); saved = ''; await tellAdmins(`⚠️ Kaspi invoice paid by ${rec.name} (${money(rec.amount)}, ${mname(rec.month, 'en')}) but it could not be saved in IF Admin. Please record it by hand.`); }
+  if (failed) await tellAdmins(`⚠️ Kaspi invoice paid by ${rec.name} (${money(rec.amount)}, ${mname(rec.month, 'en')}) but it could not be saved in IF Admin. Please check the month and record it by hand if it is not there.`);
   const out = await patch(rec.id, { status: 'paid', paidAt: new Date().toISOString(), saved });
   const lang = await langOf(rec), tag = rec.test || sandbox() ? '🧪 TEST · ' : '';
   await tell(rec, tag + kaspiTexts(lang).paid(money(rec.amount), mname(rec.month, lang)));

@@ -79,9 +79,9 @@ const assign = (pg, id) => pg.evaluate(id => fetch('/api/school/placement/assign
 // 1. New adult: pending dashboard -> placement B2 -> first course -> first lesson link
 // A course is in an app when the page names it and its content is there to load (scripts/app-split.mjs), or the page loads its script.
 // English File, KET and PET (ef: true) have no content file: the server gives their units.
-const inApp = (app, id) => { const h = fs.readFileSync(`dist/app/${app}/index.html`, 'utf8'), o = /\/app\/content\/outline-\w+\.js/.exec(h); if (!o) return h.includes(`courses/${id}.js`);
-  let list; new Function('IFX', 'IFX_PIC', fs.readFileSync('dist' + o[0], 'utf8'))({ outline: l => { list = l; } }, { add() {} }); const c = list.find(x => x.id === id);
-  return !!c && c.units.length > 0 && (c.ef === true || JSON.parse(fs.readFileSync(`dist/app/content/${id}.json`, 'utf8')).units.length === c.units.length); };
+const inApp = (app, id) => { const h = fs.readFileSync(`dist/app/${app}/index.html`, 'utf8'), o = /outline-[a-z]+(?=\.\w+\")/.exec(h); if (!o) return h.includes(`courses/${id}.js`);
+  let list; new Function('IFX', 'IFX_PIC', fs.readFileSync(`dist/app/content/${o[0]}.txt`, 'utf8'))({ outline: l => { list = l; } }, { add() {} }); const c = list.find(x => x.id === id);
+  return !!c && c.units.length > 0 && (c.ef === true || JSON.parse(fs.readFileSync(`dist/app/content/${id}.txt`, 'utf8')).units.length === c.units.length); };
 await step('new learner sees "Find the right level" and a placement button, no course picker', async () => {
   const pg = await page('newAdult'); await home(pg); await shot(pg, '1-new-pending');
   assert.match(await pg.textContent('.hq-course-card'), /Find the right level/);

@@ -145,8 +145,9 @@ test('phone: controls are at least 44px and the bottom menu is not covered', asy
   const small = await pg.$$eval('.top :is(button,.acct,.btn), .side a, .focus-main, #view summary, .focus-actions a', e => e.filter(x => { const r = x.getBoundingClientRect(); return r.height && (r.height < 44 || r.width < 44); }).map(x => x.id || x.textContent.slice(0, 30))); assert.deepEqual(small, []);
   const [a, b] = await pg.evaluate(() => ['.ifnav', '.side'].map(s => document.querySelector(s).getBoundingClientRect()).map(r => [r.top, r.bottom])); assert.ok(a[1] <= b[0] + 1, 'Back/Home above the menu'); await shot(pg, 'home-adult'); await done(pg);
 });
-test('server never answers: the loading screen stays, then offers a reload; no crash', async () => {
-  const pg = await open(null, '/app/general/#/practice', { hang: true, ready: '#ifboot' }); await pg.evaluate(() => { location.hash = '#/progress'; }); await pg.waitForSelector('#ifboot button:not([hidden])', { timeout: 25000 }); await shot(pg, 'slow'); await done(pg);
+test('server never answers: the loading screen gives way to the app after 4 seconds; no crash', async () => {
+  const pg = await open(null, '/app/general/#/practice', { hang: true, ready: '#ifboot' }); await pg.evaluate(() => { location.hash = '#/progress'; }); await pg.waitForTimeout(1500); assert.equal(await pg.locator('#ifboot').count(), 1, 'no old menu before that');
+  await pg.waitForSelector('.nav a', { timeout: 8000, state: 'attached' }); assert.equal(await pg.locator('#ifboot').count(), 0); await shot(pg, 'slow'); await done(pg);
 });
 test('the list stays open when the page finishes loading late', async () => {
   const pg = await open(null, '/app/general/'); await pg.click('#appsw'); await pg.evaluate(() => window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: false }))); assert.equal(await pg.locator('#appsw-m').isVisible(), true);

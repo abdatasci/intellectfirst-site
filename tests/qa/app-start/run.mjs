@@ -39,19 +39,20 @@ async function open(base, who, url, { lang, before, w = 393 } = {}) {
     let seed = 7; Math.random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;   // the same "random" order in both copies
     addEventListener('hashchange', () => { seed = 7; }, true);
     window.__missed = [];       // a screen that reads content which has not arrived yet is a mistake, even if it looks right
-    document.addEventListener('DOMContentLoaded', () => {
+    const install = () => {
       const watch = (c, o, keys, name) => keys.forEach(k => { if (!(k in o)) Object.defineProperty(o, k, { configurable: true, enumerable: false, get() { if (c._lz) __missed.push(name + '.' + k + ' ' + location.hash); }, set(v) { Object.defineProperty(o, k, { configurable: true, enumerable: true, writable: true, value: v }); } }); });
       IFX.all().forEach(c => { if (c._lz && !c.daily) c.units.forEach(u => { watch(c, u, ['xw', 'talk', 'wu', 'sp', 'task'], c.id + '/' + u.id); u.lessons.forEach(l => watch(c, l, ['words', 'ex', 'rule', 'text', 'script', 'chart', 'intro'], c.id + '/' + u.id + '/' + l.id)); }); });
-    });
+    };
+    let ifx; Object.defineProperty(window, 'IFX', { configurable: true, get: () => ifx, set(v) { ifx = v; const o = v.outline; v.outline = (...a) => { o(...a); install(); }; } });
   }, lang);
   if (before) await before(pg);
   await pg.goto(base + url, { waitUntil: 'domcontentloaded' }); await settled(pg); return pg;
 }
-const settled = pg => pg.waitForFunction(() => { const v = document.querySelector('#view'); return v && v.firstElementChild && !v.querySelector('.if-wait') && !document.querySelector('#ifboot') && !/^Loading…$/.test(v.textContent.trim()) && !(document.querySelector('#arthome') && !document.querySelector('#arthome').firstChild); }, null, { timeout: 9000, polling: 20 });
+const settled = pg => pg.waitForFunction(() => { const v = document.querySelector('#view'); return document.documentElement.dataset.ready && v && v.firstElementChild && !v.querySelector('.if-wait') && !document.querySelector('#ifboot') && !/^Loading…$/.test(v.textContent.trim()) && !(document.querySelector('#arthome') && !document.querySelector('#arthome').firstChild); }, null, { timeout: 9000, polling: 20 });
 const show = async (pg, hash) => { await pg.evaluate(h => { if (location.hash === h) dispatchEvent(new Event('hashchange')); else location.hash = h; }, hash); await pg.evaluate(() => new Promise(r => setTimeout(r, 5))); await settled(pg).catch(e => { throw new Error(hash + ' never finished: ' + e.message); }); };
 const html = pg => pg.evaluate(() => { const c = document.querySelector('#view').cloneNode(true); c.querySelectorAll('style,canvas').forEach(x => x.remove()); 
   c.querySelectorAll('#vcap,#vbig,#vtime').forEach(x => { x.textContent = ''; }); c.querySelectorAll('.player button').forEach(x => { x.disabled = false; }); c.querySelectorAll('.ifbots').forEach(x => { x.innerHTML = [...x.children].map(y => y.dataset.s).join(); x.className = ''; }); c.querySelectorAll('svg [style]').forEach(x => x.removeAttribute('style'));   // clocks, moving pictures, and voices that get ready in their own time
-  return document.body.className + '\n' + c.innerHTML; });
+  return document.body.className + '\n' + c.innerHTML.replace(/(id="|#)rough\d+/g, '$1rough').replace(/(numOctaves="1" seed=")\d+/g, '$1'); });   // charts are numbered by how often one was drawn
 const clean = async (...pgs) => { for (const pg of pgs) { assert.deepEqual(pg.errors, []); assert.deepEqual(await pg.evaluate(() => [...new Set(__missed)]), [], 'reads content before it is there'); await pg.context().close(); } };
 const diff = (a, b, what) => { if (a === b) return; let i = 0; while (a[i] === b[i]) i++; assert.fail(`${what}: differs at ${i}\n full:  …${a.slice(Math.max(0, i - 80), i + 160)}\n split: …${b.slice(Math.max(0, i - 80), i + 160)}`); };
 const tests = []; const test = (part, name, fn) => { if (!ONLY || ONLY === part) tests.push([part + ': ' + name, fn]); };
@@ -87,33 +88,34 @@ for (const [url, part, of] of [['/app/', 0, 3], ['/app/', 1, 3], ['/app/', 2, 3]
 
 const LINKS = ['/app/#/lesson/ge-b1/u1/v', '/app/general/#/lesson/ifge-b1/u1/v', '/app/kids/#/lesson/yl-movers/u1/v', '/app/kids/#/lesson/maths/u1/n', '/app/kids/#/lesson/maths/u1/li', '/app/ielts/#/lesson/ielts/u1/v', '/app/business/#/lesson/be-b1/u1/g', '/app/lingo/#/lesson/ru-a1/u1/v', '/app/general/#/words/ge-b1/u1/test', '/app/general/#/words/ge-b1/u1/match'];
 for (const link of LINKS) test('loading', `deep link ${link}`, async () => {
-  const [a, b] = await Promise.all([FULL, SPLIT].map(x => open(x, 'staff', link))); diff(await html(a), await html(b), link); assert.equal(await b.evaluate(() => location.hash), await a.evaluate(() => location.hash)); await clean(a, b);
+  const [a, b] = await Promise.all([FULL, SPLIT].map(x => open(x, 'staff', link))); if (/words/.test(link)) await Promise.all([a, b].map(p => show(p, link.slice(link.indexOf('#')))));   // the page is drawn again for the account; the same random order for both
+  diff(await html(a), await html(b), link); assert.equal(await b.evaluate(() => location.hash), await a.evaluate(() => location.hash)); await clean(a, b);
 });
 test('loading', 'the start gets no course content; a lesson gets only its own course', async () => {
-  const pg = await open(SPLIT, 'visitor', '/app/general/'), big = () => pg.asked.filter(p => /content\/(?!outline)|articles|courses\/(?!standards)|vocab-/.test(p));
+  const pg = await open(SPLIT, 'visitor', '/app/general/'), big = () => pg.asked.filter(p => /_v\/(?!outline|core)|content\/|courses\/|vocab-/.test(p));
   assert.deepEqual(big(), []); await show(pg, '#/course/ge-b1'); await show(pg, '#/lesson/ge-b1/u1/v');
-  assert.deepEqual([...new Set(big())].filter(p => /content/.test(p)), ['/app/content/ge-b1.json']); await clean(pg);
+  assert.deepEqual([...new Set(big())].map(p => p.replace(/\.\w+\.bin$/, '')).sort(), ['/app/_v/ge-b1', '/app/_v/tools']); await clean(pg);
 });
 test('loading', 'after a quiet moment the learner\'s own next course is ready, and nothing else', async () => {
   const pg = await open(SPLIT, 'adult', '/app/general/'); await pg.waitForFunction(() => window.IFVocab && !IFX.get('ge-b1')._lz, null, { timeout: 8000 }); await pg.waitForTimeout(300);
-  assert.ok(new Set(pg.asked.filter(p => /content\/(?!outline)/.test(p))).size <= 2); const n = pg.asked.length;
+  assert.ok(new Set(pg.asked.filter(p => /_v\/(?!outline|core|tools|articles)/.test(p))).size <= 2); const n = pg.asked.length;
   await pg.evaluate(() => { location.hash = '#/lesson/ge-b1/u1/v'; }); assert.equal(await pg.evaluate(() => new Promise(r => setTimeout(() => r(document.querySelectorAll('.if-wait').length), 30))), 0, 'opens at once');
-  assert.equal(pg.asked.slice(n).filter(p => /content/.test(p)).length, 0); await clean(pg);
+  assert.equal(pg.asked.slice(n).filter(p => /_v|content/.test(p)).length, 0); await clean(pg);
 });
 for (const [lang, wait, sorry, again] of [['en', 'Loading…', /could not be loaded/, 'Try again'], ['ru', 'Загрузка…', /Не удалось/, 'Попробовать ещё раз'], ['kk', 'Жүктелуде…', /жүктелмеді/, 'Қайталап көру']])
   test('loading', `a lost connection: message and button in ${lang}, then it works`, async () => {
     let down = true, hold; const held = new Promise(r => { hold = r; });
-    const pg = await open(SPLIT, 'visitor', '/app/general/', { lang, before: p => p.route(/content\/ge-b1\.json/, async r => { await held; return down ? r.abort() : r.continue(); }) });
+    const pg = await open(SPLIT, 'visitor', '/app/general/', { lang, before: p => p.route(/\/(_v|content)\/ge-b1\./, async r => { await held; return down ? r.abort() : r.continue(); }) });
     await pg.evaluate(() => { location.hash = '#/lesson/ge-b1/u1/v'; }); await pg.waitForSelector('.if-wait[role=status]'); assert.equal(await pg.innerText('.if-wait'), wait);
     hold(); await pg.waitForSelector('#lzagain'); assert.match(await pg.innerText('.if-wait'), sorry); assert.equal(await pg.innerText('#lzagain'), again); assert.ok((await pg.locator('#lzagain').boundingBox()).height >= 44);
     down = false; await pg.click('#lzagain'); await settled(pg); assert.ok(await pg.locator('.learn-card').count()); await clean(pg);
   });
 test('loading', 'a server page in place of content counts as a failure, not as a lesson', async () => {
-  let bad = true; const pg = await open(SPLIT, 'visitor', '/app/general/', { before: p => p.route(/content\/ge-b1\.json/, r => bad ? r.fulfill({ status: 200, contentType: 'text/html', body: '<!doctype html>' }) : r.continue()) });
+  let bad = true; const pg = await open(SPLIT, 'visitor', '/app/general/', { before: p => p.route(/\/(_v|content)\/ge-b1\./, r => bad ? r.fulfill({ status: 200, contentType: 'text/html', body: '<!doctype html>' }) : r.continue()) });
   await pg.evaluate(() => { location.hash = '#/lesson/ge-b1/u1/v'; }); await pg.waitForSelector('#lzagain'); bad = false; await pg.click('#lzagain'); await settled(pg); assert.ok(await pg.locator('.learn-card').count()); await clean(pg);
 });
 test('loading', 'leaving while a lesson loads: the late answer does not pull the learner back', async () => {
-  let hold; const held = new Promise(r => { hold = r; }); const pg = await open(SPLIT, 'visitor', '/app/general/', { before: p => p.route(/content\/ge-b1\.json/, async r => { await held; return r.continue(); }) });
+  let hold; const held = new Promise(r => { hold = r; }); const pg = await open(SPLIT, 'visitor', '/app/general/', { before: p => p.route(/\/(_v|content)\/ge-b1\./, async r => { await held; return r.continue(); }) });
   await pg.evaluate(() => { location.hash = '#/lesson/ge-b1/u1/v'; }); await pg.waitForSelector('.if-wait'); await pg.evaluate(() => { location.hash = '#/practice'; }); await settled(pg); const h = await html(pg);
   hold(); await pg.waitForFunction(() => !IFX.get('ge-b1')._lz); await pg.waitForTimeout(100); assert.equal(await html(pg), h); await clean(pg);
 });
