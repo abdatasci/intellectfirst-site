@@ -230,8 +230,21 @@
     if (bd) return LIVE.board(bd[1]) + '<span class="qbt">' + esc(t.slice(bd[0].length)) + '</span>';
     var nl = t.lastIndexOf('\n'); if (nl > 0) return '<span class="qread"><span class="qpass">' + esc(t.slice(0, nl)) + '</span><span>' + esc(t.slice(nl + 1)) + '</span></span>';   // a short text to read, then the question
     var m = t.match(/^((?:\p{Extended_Pictographic}|\p{Emoji_Presentation}|\u200d|\ufe0f)+)\s*(.*)$/u);
+    if (m && m[1] === '📖') return '<span class="qkind">Read and choose</span>' + esc(m[2]);
+    var w = m && window.IFG_WORD ? IFG_WORD.sign(m[1]) : ''; if (w) return '<span class="qbig"><img src="' + esc(IFG_WORD(w)) + '" alt=""></span><span class="qbt">' + esc(m[2]) + '</span>';
+    var f = /^Find: (.+)$/.exec(t); if (f) return '<span class="qkind">Find the picture</span>' + esc(f[1]);
     return m ? '<span class="qpic">' + esc(m[1]) + '</span>' + esc(m[2]) : esc(t);
   };
+  /* Young Learners answers: pictures instead of small signs, and a picture above the word when a meaning is asked.
+     Only when every answer has a picture, so that a picture never gives the answer away. */
+  LIVE.pics = function (q) {
+    if (!q || !window.IFG_WORD || !q.o || q.o.length < 2) return null; var p = String(q.p || ''), sign = /^Find: /.test(p), read = /^📖/.test(p) || /^(This|These) (person|animal|people|place|bird|things?) [^_?]+\.$/.test(p); if (!sign && !read) return null;
+    var L = q.o.map(function (o) { var w = sign ? IFG_WORD.sign(o) : o; return w && IFG_WORD(w) ? { src: IFG_WORD(w), t: sign ? '' : o } : null; }); return L.every(Boolean) ? L : null;
+  };
+  /* true when every answer has a picture of its own (not "swim, swims, swimming") */
+  LIVE.drawn = function (o) { var had = {}; return !!window.IFG_WORD && o.length > 1 && o.every(function (t) { var u = IFG_WORD(t); if (!u || had[u]) return false; return (had[u] = 1); }); };
+  LIVE.ohtml = function (q, k, esc) { var P = LIVE.pics(q); return P ? '<span class="opic"><img src="' + esc(P[k].src) + '" alt="' + (P[k].t ? '' : 'Picture ' + (k + 1)) + '">' + (P[k].t ? '<b>' + esc(P[k].t) + '</b>' : '') + '</span>' : esc(q.o[k]); };
+  LIVE.ocls = function (q) { return LIVE.pics(q) ? ' pics' : ''; };
   LIVE.mode = function (m) { return LIVE.MODES[m] || LIVE.MODES.classic; };
   LIVE.PASSWORDS = ['pancake', 'dragon42', 'lemonade', 'galaxy', 'tiger7', 'banana', 'rocket', 'snowball', 'pizza99', 'thunder', 'unicorn', 'cactus',
     'falcon', 'meteor', 'pixel88', 'cobra', 'jupiter', 'waffle', 'blizzard', 'panda', 'neon77', 'avocado', 'vortex', 'koala', 'laser', 'mango', 'nebula', 'penguin',

@@ -8,6 +8,7 @@
 <meta name="theme-color" content="#0b1f3a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="/a/_shared/ifg/pics.css?v=2">
 <style>
   :root{--navy:#0b1f3a;--gold:#c9a24e;--ink:#1b2333;--ok:#1f9d55;--bad:#d64545}
   *{box-sizing:border-box}
@@ -53,9 +54,20 @@
   #qpanel .qa button:hover{filter:brightness(1.08);transform:translateY(-1px)}#qpanel .qa button:active{transform:translateY(3px);box-shadow:none}
   #qpanel .qa b{display:inline-block;background:rgba(255,255,255,.95);color:#0b1f3a;border-radius:6px;padding:0 6px;margin-right:4px}
   #qpanel .qh{font-size:12px;opacity:.75;margin-top:6px}
+  /* kids: the picture question at a checkpoint */
+  #qpanel.kid{gap:14px;align-items:center;background:#fff6e3;color:#24324f;border:5px solid #fff;border-radius:24px;padding:12px 14px;font-family:"IFG Kids",Inter,sans-serif;width:max-content;max-width:calc(100vw - 20px);text-align:left}
+  #qpanel.kid .kb{min-width:0}#qpanel.kid .kt{display:flex;align-items:center;gap:12px;margin-bottom:8px}#qpanel.kid .qq{flex:1;margin:0;font-size:clamp(19px,2.6vw,26px)}#qpanel.kid .qq small{display:block;font-size:14px;color:#8a4b12}
+  #qpanel.kid .ks{width:52px;height:52px;border:0;border-radius:50%;background:#2f7fe0;font-size:24px;cursor:pointer}#qpanel.kid .big{width:clamp(130px,20vw,210px);aspect-ratio:1;border-radius:18px;object-fit:cover}
+  #qpanel.kid .qa{flex-wrap:nowrap;gap:10px}#qpanel.kid .qa button{position:relative;background:#fff;color:#24324f;border:4px solid var(--c);padding:10px 14px;min-height:52px;font-size:20px;border-radius:16px;box-shadow:0 5px 0 rgba(36,50,79,.22)}
+  #qpanel.kid .qa button:disabled{opacity:.35}#qpanel.kid .qa b{background:var(--c);color:#fff;border-radius:10px;padding:1px 8px}#qpanel.kid .qa b{background:color-mix(in srgb,var(--c) 78%,#0a1530)}
+  #qpanel.kid.pics .qa button{padding:3px;line-height:1.1;text-align:center;overflow:hidden}#qpanel.kid.pics .qa b{position:absolute;left:4px;top:4px;margin:0}#qpanel.kid.pics .qa img{display:block;width:clamp(104px,15vw,170px);aspect-ratio:1;object-fit:cover;border-radius:10px}#qpanel.kid.pics .qa span{display:block;padding:3px 0}
+  @media (max-width:560px){#qpanel.kid{flex-direction:column;width:calc(100vw - 20px)}#qpanel.kid .kb{width:100%}#qpanel.kid.pics .qa button{flex:1;min-width:0}#qpanel.kid.pics .qa img{width:100%}#qpanel.kid:not(.pics) .qa{flex-direction:column}}
+  .q .card{max-height:calc(100dvh - 20px);overflow:auto;touch-action:pan-y}
+  @media (orientation:landscape) and (max-height:520px){.q{padding:8px}.q .card{padding:14px 18px;max-width:640px}.q .card:has(.pbook) .opts{grid-template-columns:1fr 1fr;margin-top:8px}.q .pbook{grid-column:1/-1;padding:6px 10px}.q .pbook div{display:flex!important;overflow-x:auto;touch-action:pan-x}.q .pbook figure{flex:0 0 92px}.q .card:has(.pbook) .opts button{padding:10px 12px;font-size:15px}}
+  .pbook{border-radius:16px;background:#fff6e3;padding:10px 12px;color:#24324f}.pbook b{display:block;margin-bottom:6px}.pbook div{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;max-height:34vh;overflow:auto;touch-action:pan-y}.pbook figure{margin:0;text-align:center;font-weight:700;font-size:15px}.pbook img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;background:#fff}
   @media (pointer:coarse){#qpanel{bottom:auto;top:58px}}
   /* phone held sideways: the question sits at the right, so the player and the platforms stay in view */
-  @media (pointer:coarse) and (orientation:landscape) and (max-height:520px){#qpanel{left:auto;right:10px;top:50px;transform:none;width:min(36vw,320px);padding:8px 10px;border-radius:14px}#qpanel .qq{font-size:15px;margin-bottom:6px;text-align:left}#qpanel .qa{flex-direction:column;gap:6px}#qpanel .qa button{text-align:left;padding:7px 10px;font-size:14px;box-shadow:none}#qpanel .qh{display:none}.jump{width:80px;height:80px;bottom:18px}.toast{bottom:22px;max-width:48vw}}
+  @media (pointer:coarse) and (orientation:landscape) and (max-height:520px){#qpanel{left:auto;right:10px;top:50px;transform:none;width:min(36vw,320px);padding:8px 10px;border-radius:14px}#qpanel .qq{font-size:15px;margin-bottom:6px;text-align:left}#qpanel .qa{flex-direction:column;gap:6px}#qpanel .qa button{text-align:left;padding:7px 10px;font-size:14px;box-shadow:none}#qpanel .qh{display:none}#qpanel.kid{left:50%;right:auto;top:46px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 20px);padding:6px 10px;border-radius:18px;border-width:3px}#qpanel.kid .kt{margin-bottom:4px}#qpanel.kid .qq{font-size:18px;margin:0}#qpanel.kid .qq small{font-size:12px}#qpanel.kid .ks{width:44px;height:44px;font-size:20px}#qpanel.kid .qa{flex-direction:row;gap:8px}#qpanel.kid .qa button{padding:6px 12px;font-size:18px;min-height:46px}#qpanel.kid.pics .qa button{padding:2px}#qpanel.kid.pics .qa img{width:112px;height:104px}#qpanel.kid .big{width:118px}.jump{width:80px;height:80px;bottom:18px}.toast{bottom:22px;max-width:48vw}}
   @media (max-width:900px){.hud{left:auto;right:10px;transform:none;gap:5px}.hud span{padding:6px 10px;font-size:12px}.top-l button{padding:7px 10px;font-size:13px}}
   @media (max-width:560px){.toast{border-radius:18px;width:max-content;max-width:86vw;font-size:14px}.hud{top:52px;right:auto;left:10px;flex-wrap:wrap}@media (pointer:coarse){#qpanel{top:120px}}}
   .act{position:fixed;right:22px;bottom:150px;z-index:8;display:none}
@@ -124,6 +136,8 @@
 <script src="/a/kids-quest/content.js?v=3"></script>
 <script src="/a/_shared/look3d.js?v=1"></script>
 <script src="/a/_shared/speech.js?v=1"></script>
-<script src="game.js?v=11"></script>
+<script src="/a/_shared/ifg/words.js?v=2"></script>
+<script src="/a/_shared/ifg/pics.js?v=3"></script>
+<script src="game.js?v=12"></script>
 </body>
 </html>
