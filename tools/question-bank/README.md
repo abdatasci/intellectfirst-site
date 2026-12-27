@@ -44,4 +44,6 @@ Not changed: book vocabulary, grammar sets, Young Learners books, PET, teachers'
 - IF Live plays them in Classic mode, on the teacher's screen: 4 seconds to read, the recording, then the whole time to answer. The recording does not count in the points.
 - `S|` lines still need a recording, `A|` lines have one in the private library. Both stay out of every game.
 
+The app start never loads the bank; a level is one file (about 25 KB compressed), fetched when a game with that level starts, or when a teacher chooses it. `tests/qa/question-bank/load.test.mjs` checks this, and play without internet.
+
 Browser tests, after `node scripts/build.mjs`: `tests/qa/question-bank/live.test.mjs <classic|timed|listen|other>` and `arena.test.mjs <duel|chess|kart>`.

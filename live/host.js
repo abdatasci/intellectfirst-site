@@ -286,7 +286,7 @@
     var title = ($('#title').value.trim() || defaultTitle());
     L.ls.set('live.cfg', Object.assign({}, CFG, { title: '' }));
     $('#go').disabled = true;
-    var qs = null; SEED = newSeed(); if (L.bank && L.bank.wants(CFG)) await L.bank.load(CFG);
+    var qs = null; SEED = newSeed(); while (L.bank && L.bank.wants(CFG) && !L.bank.ready(CFG)) if (!await L.bank.load(CFG)) break;   // again if the level was changed meanwhile
     if (useAI()) {
       err.style.color = 'var(--navy)'; err.textContent = '✨ AI is writing your questions…';
       try {
