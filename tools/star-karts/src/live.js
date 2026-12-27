@@ -21,7 +21,7 @@ export function klass(G) {
   /* ---------- the teacher ---------- */
   const quiet = { pub() {}, sub() {}, close() {} };   // robots only: nobody else is listening
   async function host(robots) {
-    let pin = '482913', tok = null, bus = quiet; if (local()) { pin = new URLSearchParams(location.search).get('pin') || pin; bus = await LIVE.connect({ pin, clientId: 'host' }); } else if (!robots) { const d = await LIVE.api('host', { mode: 'starkarts', title: 'Star Karts' }); pin = d.room.pin; tok = d.token; bus = await LIVE.connect({ pin, clientId: 'host', token: async () => { if (tok) { const t = tok; tok = null; return t; } return (await LIVE.api('token', { pin, as: 'host' })).token; } }); }
+    if (!window.SKPREVIEW && (!robots || /[?&]bus=local/.test(location.search))) await G.net(); let pin = '482913', tok = null, bus = quiet; if (local()) { pin = new URLSearchParams(location.search).get('pin') || pin; bus = await LIVE.connect({ pin, clientId: 'host' }); } else if (!robots) { const d = await LIVE.api('host', { mode: 'starkarts', title: 'Star Karts' }); pin = d.room.pin; tok = d.token; bus = await LIVE.connect({ pin, clientId: 'host', token: async () => { if (tok) { const t = tok; tok = null; return t; } return (await LIVE.api('token', { pin, as: 'host' })).token; } }); }
     T = { pin, bus, demo: robots, phase: 'lobby', level: S.level, place: S.place, ease: S.calmTime ? 1.45 : 1, players: new Map(), qs: [], bots: [], marks: [] }; bus.sub('p', hear); document.body.className = 'ifg teach'; $('#menu').hidden = true; $('#teach').hidden = false;
     for (let i = 0; i < robots; i++) add({ pid: 'bot' + i, name: DRIVERS[i % 6].name, driver: ids[i % 6] }); T.beat = setInterval(beat, 400); lobby(); say(); return T;
   }
@@ -62,6 +62,7 @@ export function klass(G) {
 
   /* ---------- a child's phone ---------- */
   async function join(pin, name) {
+    await G.net();
     let tok = null, pid = S.pid; if (!local()) { const d = await LIVE.api('join', { pin, pid }); if (d.mode !== 'starkarts') throw { code: 'room' }; pid = d.pid; tok = d.token; } else pid = 'p-' + (new URLSearchParams(location.search).get('me') || Math.random().toString(36).slice(2, 10)); S.pid = pid; G.keep();
     const bus = await LIVE.connect({ pin, clientId: pid, token: async () => { if (tok) { const t = tok; tok = null; return t; } return (await LIVE.api('join', { pin, pid })).token; } }); P = { pid, name, bus, phase: 'wait', no: 0, sent: 0, heard: Date.now() }; bus.sub('h', fromHost); const hi = ask => P && P.bus.pub('p', 'hi', { pid, name: P.name, driver: S.driver, ask }); hi(1); P.beat = setInterval(() => { if (P && P.phase !== 'race') hi(P.heard < Date.now() - 9000 ? 1 : 0); }, 4000); wait();
   }
@@ -71,7 +72,7 @@ export function klass(G) {
     if (!P || !m) return; P.heard = Date.now();
     if (name === 'st') { if (m.phase === 'closed') { const was = P; leave(); G.menu(); IFG.note(was.phase === 'done' ? 'The class race is over.' : 'Your teacher closed the race.'); return; } if (m.phase === 'lobby' && (P.phase === 'race' || P.phase === 'done')) { P.res = null; G.menu(); wait(); return; }
       if (m.phase === 'race' && m.no !== P.no) { const me = (m.roster || []).find(p => p.pid === P.pid); if (!me) return P.bus.pub('p', 'hi', { pid: P.pid, name: P.name, driver: S.driver, ask: 1 }); P.no = m.no; P.phase = 'race'; P.res = null; $('#wait').hidden = true; const L = LEVELS[m.level], qs = await G.open(m.qs), b = (m.back || {})[P.pid]; if (!P) return; P.field = m.roster.filter(p => p.pid !== P.pid).slice(0, 14); P.L = L;
-        await G.race({ level: m.level, place: m.place, seed: m.seed, qs, ease: m.ease, driver: me.driver, slot: me.slot, field: P.field, back: b && { stars: b[0], right: b[1], second: b[2], next: b[3] }, live: hooks }); P.R = STARKARTS.state().R; } }
+        await G.race({ level: m.level, place: m.place, seed: m.seed, qs, ease: m.ease, driver: me.driver, slot: me.slot, field: P.field, back: b && { stars: b[0], right: b[1], second: b[2], next: b[3] }, live: hooks }).then(() => { if (P) P.R = STARKARTS.state().R; }, e => { if (P) { P.no = 0; wait('The race is slow to arrive on this phone.'); } G.slow(e); }); } }
     else if (name === 'pos' && P.R) { m.k.forEach(([pid, s, u]) => { const k = P.R.rivals.find(r => r.pid === pid); if (k) { P.R.heard(k, s, u); if (!k.done && s >= P.R.length) k.done = P.R.t; } }); } else if (name === 'end') { P.res = m; hooks.shown(); }
   }
   const hooks = { leave, tick(R) { const now = performance.now(); if (!P || now - P.sent < 420 || R.phase === 'grid') return; P.sent = now; P.bus.pub('p', 'pos', { pid: P.pid, s: Math.round(R.me.s * 10) / 10, u: Math.round(R.me.u * 10) / 10 }); }, answer(g) { if (!P) return; const R = STARKARTS.state().R; P.bus.pub('p', 'ans', { pid: P.pid, i: g.i, ok: g.ok, retry: g.retry, st: R.me.stars, n: R.next, r: R.me.right, c: R.me.second }); }, finished(R) { if (!P) return; P.phase = 'done'; P.R = null; P.bus.pub('p', 'fin', { pid: P.pid, t: R.time, st: R.me.stars, r: R.me.right, c: R.me.second }); },

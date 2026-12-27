@@ -8,12 +8,18 @@ if (LEVELS[Q.get('level')]) S.level = Q.get('level'); if (PLACES.includes(Q.get(
 const calm = () => IFG.calm(), flat = IFG.flat() || !IFG.webgl2(), G = { S, DRIVERS, PLACE, LEVELS, PLACES, $, esc, keep, lean, word: w => window.IFG_WORD(w) }; let view = null, R = null, cast = null, run = null, last = 0, still = false, content, banks, bank = {}, ears = {}, motor = null, wake = null, asked = null, verdictT = 0;
 
 /* ---------- what is needed for a race ---------- */
-const json = async u => { const r = await fetch(u); if (!r.ok) throw Error(u + ' ' + r.status); return r.json(); };
+const within = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(Object.assign(Error('too slow'), { lost: true })), ms))]);
+/* a file that hangs is asked for again; after three tries it counts as lost, never as "still loading" */
+const json = async (u, n = 0) => { const a = new AbortController(), t = setTimeout(() => a.abort(), 10000 + n * 5000); try { const r = await fetch(u, { signal: a.signal }); if (!r.ok) throw Error(u + ' ' + r.status); return await r.json(); } catch (e) { if (n < 2 && navigator.onLine !== false) return await json(u, n + 1); throw Object.assign(Error(u), { lost: true }); } finally { clearTimeout(t); } };
+/* class races need the message service and the sign-in; a child who plays alone never waits for them */
+let net = null; G.net = () => net = net || (async () => { for (const u of ['/a/ielts/identity.js?v=20261206', '/live/vendor/ably.min.js?v=3.1.0', '/live/live.js?v=47']) await within(new Promise((ok, no) => { const s = document.createElement('script'); s.dataset.extra = ''; s.src = u; s.onload = ok; s.onerror = () => no(Error(u)); document.head.appendChild(s); }), 20000); })().catch(e => { net = null; throw e; });
+const saying = new Promise(f => { const n = document.querySelector('script[src*="speech.js"]'); if (!n || window.IFSay) return f(); n.addEventListener('load', f); n.addEventListener('error', f); });
 async function voices(lv) {   // which words of this level have a saved recording; the game never asks for a new one
   if (ears[lv] || !(IFG.settings.get('voice') > 0)) return ears[lv] || (() => false); const ok = {}, late = new Promise(f => setTimeout(f, 2600)), L = content.words.map(w => w.w).sort(() => Math.random() - .5).slice(0, 16).concat(lv === 'starters' ? [] : content.heard.map(q => q[0]).sort(() => Math.random() - .5).slice(0, 8)); let more = () => false;
-  await Promise.race([Promise.all([IFPic.heard(banks, LEVELS[lv].name, 20).then(f => { more = f; }), ...L.map(t => IFPic.canSay(t).then(y => { if (y) ok[t] = 1; }))]), late]).catch(() => {}); return ears[lv] = t => !!ok[t] || more(t);
+  await Promise.race([saying, late]); await Promise.race([Promise.all([IFPic.heard(banks, LEVELS[lv].name, 20).then(f => { more = f; }), ...L.map(t => IFPic.canSay(t).then(y => { if (y) ok[t] = 1; }))]), late]).catch(() => {}); return ears[lv] = t => !!ok[t] || more(t);
 }
 G.questions = async (lv, n, seed) => {
+  if (window.SKWAIT) await within(window.SKWAIT, 8000).catch(() => {});
   if (!bank[lv]) bank[lv] = await json(`/live/bank/${lv}.json`).catch(() => ({ items: [] })); const canSay = await voices(lv), items = bank[lv].items || bank[lv];
   return deck(lv, n, { banks, content, pool: pool(lv, content, Array.isArray(items) ? items : [], canSay), B: IFBank, IFPic, seed, now: Date.now(), history: [S.had], canSay });
 };
@@ -32,11 +38,13 @@ function menu() {
 G.menu = menu; $('#ease').onclick = () => { S.calmTime = S.calmTime ? 0 : 1; keep(); cue('tick'); paint(); }; $('#set').onclick = () => IFG.settings.open(['view']); $('#class').onclick = () => K.sheet();
 
 /* ---------- a race ---------- */
-async function solo() { const b = $('#go'); b.disabled = true; const L = LEVELS[S.level], seed = Math.random() * 1e9 | 0; try { const raw = await G.questions(S.level, L.gates, seed), qs = await G.open(raw); if (qs.length < L.gates) throw Error('questions'); const rest = DRIVERS.filter(d => d.id !== S.driver).sort(() => Math.random() - .5).slice(0, 3); await G.race({ level: S.level, place: S.place, seed, qs, raw, ease: S.calmTime ? 1.45 : 1, rivals: rest.map(d => ({ driver: d.id, name: d.name })) }); } catch (e) { console.error(e); b.disabled = false; IFG.note(navigator.onLine === false ? 'You are offline. Open the game once with internet first.' : 'The race did not start. Please try again.'); } }
+const slow = e => { console.error(e); const off = navigator.onLine === false; if (flat || off) return IFG.note(off ? 'You are offline. Open the game once with internet first.' : 'The race did not start. Please try again.'); IFG.note(e && e.lost ? 'The 3D picture is slow to arrive.' : 'The 3D race did not start.', 'Play in 2D', IFG.goFlat); };
+G.slow = slow;
+async function solo() { const b = $('#go'), was = b.innerHTML; b.disabled = true; const T = setTimeout(() => { b.textContent = 'Getting ready…'; }, 500), back = () => { clearTimeout(T); b.innerHTML = was; b.disabled = false; }; const L = LEVELS[S.level], seed = Math.random() * 1e9 | 0; try { const raw = await G.questions(S.level, L.gates, seed), qs = await G.open(raw); if (qs.length < L.gates) throw Error('questions'); const rest = DRIVERS.filter(d => d.id !== S.driver).sort(() => Math.random() - .5).slice(0, 3); await G.race({ level: S.level, place: S.place, seed, qs, raw, ease: S.calmTime ? 1.45 : 1, rivals: rest.map(d => ({ driver: d.id, name: d.name })) }); back(); } catch (e) { back(); slow(e); } }
 $('#go').onclick = solo;
 /* o: level, place, seed, qs, raw, ease, rivals: [{driver, name}] or field: [{pid, name, driver, slot}] with slot and live: hooks of a class race */
 G.race = async o => {
-  const View = await viewer(); stop(); run = o; R = new Race(o); if (o.back) R.resume(o.back); cast = { me: { driver: o.driver || S.driver, name: '' }, rivals: o.field || o.rivals };
+  const View = await within(viewer(), 30000); stop(); run = o; R = new Race(o); if (o.back) R.resume(o.back); cast = { me: { driver: o.driver || S.driver, name: '' }, rivals: o.field || o.rivals };
   document.body.className = 'ifg race'; $('#menu').hidden = true; $('#res').hidden = true; $('#game').hidden = false; hide(); if (!view) { const c = $('#c'); view = new View(c, { quality: IFG.quality(), calm: calm(), still }); if (!flat) IFG.guard(c); } view.o.calm = calm(); view.size(); view.load(R, cast); if (R.gate) view.gate(R.gate);
   $('#trk').innerHTML = R.gates.map(g => `<i style="left:${g / R.length * 100}%"></i>`).join('') + cast.rivals.slice(0, 11).map((c, i) => `<img src="art/face-${c.driver}.webp" alt="" data-i="${i}">`).join('') + `<img class="me" src="art/face-${cast.me.driver}.webp" alt="">`; $('#stars').innerHTML = star + '<b>' + R.me.stars + '</b>'; $('#big').textContent = ''; IFG.input.clear(); aim = null; drag = null; motor = IFG.sound.engine(); try { wake = navigator.wakeLock && await navigator.wakeLock.request('screen'); } catch (e) {}
   hint(); $('#c').focus({ preventScroll: true }); last = performance.now(); if (!still) requestAnimationFrame(loop);
@@ -93,9 +101,11 @@ const K = klass(G);
 
 /* ---------- start ---------- */
 (async () => {
-  if (window.SKSTART && SKSTART.stop) return; try { await window.SKWAIT; SKLOAD.to(.4); [content, banks] = await Promise.all([json('content.json'), json('/live/banks.json').then(b => b.banks || b)]); SKLOAD.to(.7); await viewer(); SKLOAD.to(.9); menu(); SKLOAD.done(); SKSTART.ready(); K.start(Q); } catch (e) { SKSTART.broke(e); }
+  if (window.SKSTART && SKSTART.stop) return; try { SKLOAD.to(.5); content = await json('content.json'); banks = content.banks; SKLOAD.to(.9); if (SKLOAD.failed) return; menu(); SKLOAD.done(); SKSTART.ready(); window.SKOK = 1; viewer().catch(() => {}); K.start(Q); } catch (e) { if (e && e.lost) return SKLOAD.fail(navigator.onLine === false ? 'You are offline.' : 'A part of the game did not arrive.', null, { say: 'Check your internet, then try again. Your stars are safe.' }); SKSTART.broke(e); }
   /* the next time without internet: keep the other places, the other levels and the pictures */
-  if ('serviceWorker' in navigator && (location.protocol === 'https:' || new URLSearchParams(location.search).has('sw'))) { try { await navigator.serviceWorker.register('/sw.js'); await navigator.serviceWorker.ready; setTimeout(async () => { for (const u of [...Object.keys(LEVELS).map(l => `/live/bank/${l}.json`), 'art/atlas.json', ...IFG_WORD.names.map(w => IFG_WORD(w))]) await fetch(u).catch(() => {}); }, 6000); } catch (e) {} }
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || new URLSearchParams(location.search).has('sw'))) { try { await navigator.serviceWorker.register('/sw.js'); await navigator.serviceWorker.ready; setTimeout(async () => { await import('./view2d.js').catch(() => {}); const here = location.pathname; for (const u of [location.href, here, here + '?view=2d']) await fetch(u, { headers: { accept: 'text/html' } }).catch(() => {});
+    const used = performance.getEntriesByType('resource').map(e => new URL(e.name)).filter(u => u.origin === location.origin && !/^\/(api|\.netlify)\//.test(u.pathname)).map(u => u.pathname + u.search);   // what this first visit used came before the helper was there
+    for (const u of [...new Set(used), ...Object.keys(LEVELS).map(l => `/live/bank/${l}.json`), 'art/atlas.json', ...IFG_WORD.names.map(w => IFG_WORD(w))]) await fetch(u).catch(() => {}); }, 4000); } catch (e) {} }
 })();
 /* for the tests: the clock is moved by hand */
 window.STARKARTS = { still: () => { still = true; if (view) view.o.still = true; }, tick, robot, state: () => ({ R, asked, run, S, view }), questions: G.questions, dress: qs => qs.map(q => dress(q, G.word)), menu, K };

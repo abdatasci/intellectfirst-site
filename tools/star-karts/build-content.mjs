@@ -6,4 +6,7 @@ for (const w of words) { if (!existsSync(join(root, 'a/_shared/ifg/words', w.w.r
 /* words that would also fit as a wrong picture beside this one */
 const NOT = { girl: ['doll'], boy: ['doll'], baby: ['doll'], doll: ['girl', 'baby', 'dress'], dress: ['girl', 'doll'], foot: ['shoe', 'sock'], shoe: ['foot'], sock: ['foot'], man: ['jacket'], woman: ['jacket'] }; words.forEach(w => { if (NOT[w.w]) w.not = NOT[w.w]; });
 if (bad.length) { console.error(bad.join('\n')); process.exit(1); }
-writeFileSync(join(root, 'a/star-karts/content.json'), JSON.stringify({ words, heard: JSON.parse(readFileSync(join(here, 'src/heard.json'), 'utf8')) })); console.log(words.length + ' words, ' + words.length * 3 + ' clues');
+/* the three young learners lists travel with the game (200 KB), so that it does not wait for all the lists of the school (700 KB) */
+const all = JSON.parse(readFileSync(join(root, 'live/banks.json'), 'utf8')), banks = (all.banks || all).filter(b => /^y-/.test(b.id));
+if (banks.length !== 3) { console.error('young learners lists: ' + banks.length); process.exit(1); }
+writeFileSync(join(root, 'a/star-karts/content.json'), JSON.stringify({ banks, words, heard: JSON.parse(readFileSync(join(here, 'src/heard.json'), 'utf8')) })); console.log(words.length + ' words, ' + words.length * 3 + ' clues');

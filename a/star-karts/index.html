@@ -7,11 +7,15 @@
 <meta name="description" content="Star Karts: a kart race for young learners of English. Drive, collect stars and choose the lane with the right picture. Starters, Movers and Flyers.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#17456E">
+<style>body{margin:0;background:#17456e}#boot{position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;background:#17456e;color:#fff6e3;font:700 18px/1.4 system-ui,sans-serif}#boot b{font-size:34px}#boot button{min-height:52px;padding:0 24px;border:0;border-radius:16px;background:#ffc92e;color:#17304a;font:inherit}#boot [hidden]{display:none}</style>
+</head>
+<body class="ifg menu" data-no-nav>
+<!-- on the screen before any other file has arrived; a file that never comes ends in a button, not in an endless wait -->
+<div id="boot" role="status"><b>Star Karts</b><span>Loading…</span><button type="button" hidden onclick="location.reload()">Try again</button></div>
+<script>setTimeout(function () { if (window.SKOK) return; if (window.SKLOAD) return SKLOAD.fail('The game is slow to arrive.', null, { say: 'Check your internet, then try again. Your stars are safe.' }); var b = document.getElementById('boot'); b.children[1].textContent = 'Your internet is slow. Try again.'; b.children[2].hidden = false; }, 45000);</script>
 <link rel="stylesheet" href="/a/_shared/ifg/tokens.css">
 <link rel="stylesheet" href="/a/_shared/ifg/kit.css?v=2">
 <link rel="stylesheet" href="karts.css?v=1">
-</head>
-<body class="ifg menu" data-no-nav>
 <main id="menu" hidden>
   <header class="mtop"><a class="ifg-btn ifg-ico" href="/games/" aria-label="All games"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></a><h1 class="ifg-title">Star Karts</h1><p class="ifg-chip" id="total" role="img"></p><button class="ifg-btn ifg-ico" id="set" type="button" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.300" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.800"/><circle cx="8" cy="17" r="2.800"/></svg></button></header>
   <div class="mhero"><img id="hero" alt="" width="420" height="420"><p id="hname"></p></div>
@@ -37,15 +41,13 @@
 <script src="/a/_shared/ifg/kit.js?v=3"></script>
 <script>
 window.SKLOAD = IFG.load({ title: 'Star Karts', tip: 'Answer well and your kart gets a turbo.', cover: new URL('art/place-park.webp', location.href).href });
+document.getElementById('boot').remove();
 window.SKSTART = IFG.start(SKLOAD, { name: 'race', flat: 'The 2D race has the same roads, questions and stars.', more: [['All games', '/games/']] });
 </script>
-<script data-extra src="/a/ielts/identity.js?v=20261206"></script>
-<script data-extra src="/live/vendor/ably.min.js?v=3.1.0"></script>
-<script data-extra src="/live/live.js?v=47"></script>
 <script src="/a/_shared/ifg/words.js?v=2"></script>
 <script src="/a/_shared/ifg/pics.js?v=3"></script>
 <script src="/live/bank/select.js?v=1"></script>
-<script data-extra src="/a/_shared/speech.js?v=2"></script>
-<script type="module" src="game.js?v=1"></script>
+<script async data-extra src="/a/_shared/speech.js?v=2"></script>
+<script type="module" src="game.js?v=2"></script>
 </body>
 </html>
