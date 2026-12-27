@@ -92,3 +92,6 @@ try {
 
 // SEO: /ru and /kk homepages with their text in the HTML, and sitemap.xml (scripts/seo.mjs).
 await import('./seo.mjs');
+
+// IF App pages: names first, the content of a course when it is opened (scripts/app-split.mjs).
+(await import('./app-split.mjs')).trySplit('dist');

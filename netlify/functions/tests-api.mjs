@@ -3,6 +3,7 @@
 //   POST /api/tests/create    store a finished test → 6-character code students can open
 //   GET  /api/tests/t/<code>  the test without answers
 //   POST /api/tests/submit    score it, AI marks the writing and gives advice, result saved (and added to the student's record)
+//                             Right answers and explanations: only to signed-in people, about their own finished test
 //   GET  /api/tests/results/<code>   all results of a test (its creator or staff)
 //   GET  /api/tests/mine      my tests and results
 // Store "tests": t/<code>, r/<code>/<rid>, u/<uid> (index), quota/<uid>/<day>
@@ -123,6 +124,15 @@ const slim = t => ({ sections: t.sections.map(s => ({ kind: s.kind, title: s.tit
 function reviewOf(t, ans) {
   return t.sections.map((s, si) => s.qs ? s.qs.map((q, qi) => { const c = ans?.[si]?.[qi]; const has = c != null && c !== ''; return { c: has ? +c : null, a: q.a, x: q.x, ok: has && +c === q.a }; }) : null);
 }
+// The teacher who made the test and staff see the whole key. Everybody else signed in sees the right answer only for the
+// questions they answered themselves, so an empty test does not hand out the key.
+const seesKey = (t, user, staff) => !!user && (!!staff || t.by === user.id);
+function feedbackOf(t, ans, user, staff) {
+  if (!user) return null;
+  const all = reviewOf(t, ans);
+  const chose = (r, si, qi) => Number.isInteger(r.c) && r.c >= 0 && r.c < t.sections[si].qs[qi].o.length;   // one of the options on the page
+  return seesKey(t, user, staff) ? all : all.map((sec, si) => sec && sec.map((r, qi) => chose(r, si, qi) ? r : { c: null, a: null, x: '', ok: false }));
+}
 function publicTest(t) {
   return { code: t.code, title: t.title, course: t.course, level: t.level, minutes: t.minutes, by: t.byName, sections: t.sections.map(s => {
     const o = { kind: s.kind, title: s.title };
@@ -174,18 +184,16 @@ export default wall(async (req) => {
     if (!t) return fail(404, 'test');
     const name = str(body.name, 60) || profile?.name || '';
     if (!name) return fail(400, 'name');
-    const ans = body.answers || {}, wrong = [], review = [];
+    const ans = body.answers || {}, wrong = [];
     let score = 0, max = 0;
     const per = t.sections.map((s, si) => {
       if (!s.qs) return null;
       let got = 0;
-      const items = s.qs.map((q, qi) => {
+      s.qs.forEach((q, qi) => {
         const c = ans[si]?.[qi]; const ok = +c === q.a && c != null && c !== '';
-        if (ok) got++; else wrong.push(`${q.p} → correct: ${q.o[q.a]}${c != null && c !== '' && q.o[+c] ? ` (student chose: ${q.o[+c]})` : ' (no answer)'}`);
-        return { c: c == null || c === '' ? null : +c, a: q.a, x: q.x, ok };
+        if (ok) got++; else wrong.push(c != null && c !== '' && q.o[+c] ? `${q.p} → correct: ${q.o[q.a]} (student chose: ${q.o[+c]})` : `${q.p} (no answer)`);   // the advice is for the student: no key for a question left empty
       });
       score += got; max += s.qs.length;
-      review[si] = items;
       return { title: s.title, got, of: s.qs.length };
     });
     const wsec = t.sections.find(s => s.kind === 'writing'), wtext = str(body.writing, 6000).length ? String(body.writing).slice(0, 6000) : '';
@@ -210,7 +218,9 @@ export default wall(async (req) => {
         } catch (e) { console.error('record', e); }
       }
     }
-    return json({ result, review, test: slim(t) });
+    // without an account: the score and the marking of their own writing. The advice is written from the right answers, so it stays with the teacher.
+    if (!user) return json({ result: { ...result, advice: '' }, review: null, test: null, signin: true });
+    return json({ result, review: feedbackOf(t, ans, user, staff), test: slim(t) });
   }
 
   // teacher's speaking marks for a handed-in test: the student's page asks for them by result id and shows the updated score
@@ -507,12 +517,12 @@ ${rows.map(r => `<tr><td>${e(new Date(Date.parse(r.at) + 5 * 3600e3).toISOString
     if (!r) return fail(404, 'result');
     const t = await T().get('t/' + r.code, { type: 'json' });
     if (r.uid !== user.id && !staff && t?.by !== user.id) return fail(403, 'forbidden');
-    return json({ result: r, review: t ? reviewOf(t, r.answers) : null, test: t ? slim(t) : null });
+    return json({ result: r, review: t ? feedbackOf(t, r.answers, user, staff) : null, test: t ? slim(t) : null });
   }
   if (path.startsWith('key/')) {
     const t = await T().get('t/' + path.slice(4).toUpperCase(), { type: 'json' });
     if (!t) return fail(404, 'test');
-    if (t.by !== user.id && !staff) return fail(403, 'forbidden');
+    if (!seesKey(t, user, staff)) return fail(403, 'forbidden');
     return json({ title: t.title, test: slim(t), review: reviewOf(t, {}) });
   }
   if (path === 'mine') return json((await T().get('u/' + user.id, { type: 'json' })) || { made: [], taken: [] });

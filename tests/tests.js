@@ -206,12 +206,12 @@
     try {
       var r = await api('submit', { code: RUN.code, name: name, answers: RUN.ans, writing: RUN.writing });
       L.ls.set('tests.ans.' + RUN.code, null);
-      report(r.result, r.review, r.test);
+      report(r.result, r.review, r.test, r.signin);
     } catch (e) { RUN.sending = false; $('#sub').disabled = false; $('#serr').style.color = ''; $('#serr').textContent = 'Could not send your answers. Check the internet and press the button again — your answers are kept.'; }
   }
 
   /* ================= result ================= */
-  function report(r, review, test) {
+  function report(r, review, test, signin) {
     window.scrollTo(0, 0);
     var h = '<div class="test"><div class="thead"><h1>' + esc(r.title) + '</h1><span class="meta">' + esc(r.name) + ' · ' + when(r.at) + '</span><button class="btn ghost sm noprint" onclick="print()">Print</button></div>' +
       '<div class="score"><div><div class="big">' + r.score + ' / ' + r.max + '</div><div class="pc">' + r.pct + '%</div></div><div class="grade">' + grade(r.pct) + '</div></div>' +
@@ -221,6 +221,7 @@
     if (r.writing) h += '<section class="sec"><h2>Your writing</h2><div class="task"><p><b>' + r.writing.score + '/10</b> · content ' + r.writing.content + '/4 · organisation ' + r.writing.organisation + '/2 · language ' + r.writing.language + '/4' + (r.writing.level ? ' · about ' + esc(r.writing.level) : '') + '</p><p style="margin-top:6px">' + esc(r.writing.comment) + '</p>' +
       (r.writing.corrections.length ? '<div class="corr">' + r.writing.corrections.map(function (c) { return '<div><s>' + esc(c.original) + '</s> → <ins>' + esc(c.better) + '</ins> <span class="mini">' + esc(c.why) + '</span></div>'; }).join('') + '</div>' : '') + '</div></section>';
     else if (r.writingPending) h += '<div class="advice">Your writing was saved. The AI marker was busy, so your teacher will mark it.</div>';
+    if (signin) h += '<div class="advice" id="noKey">Your answers were saved for your teacher. The right answers and advice are shown only to signed-in students: sign in before your next test.</div>';
     if (review && test) {
       var n = 0;
       test.sections.forEach(function (s, si) {
@@ -228,7 +229,7 @@
         h += '<section class="sec"><h2>' + esc(s.title) + ' · answers</h2>';
         s.qs.forEach(function (q, qi) {
           n++; var rv = review[si][qi];
-          h += '<div class="q ' + (rv.ok ? 'ok' : 'no') + '"><div class="p"><b>' + n + '</b>' + esc(q.p) + '</div><div class="ch">' + q.o.map(function (o, k) { return '<label class="' + (k === rv.a ? 'right' : k === rv.c ? 'wrong' : '') + '">' + (k === rv.a ? '✓ ' : k === rv.c ? '✕ ' : '') + esc(o) + '</label>'; }).join('') + '</div>' + (rv.x ? '<div class="x">' + esc(rv.x) + '</div>' : '') + '</div>';
+          h += '<div class="q ' + (rv.ok ? 'ok' : 'no') + '"><div class="p"><b>' + n + '</b>' + esc(q.p) + '</div><div class="ch">' + q.o.map(function (o, k) { return '<label class="' + (k === rv.a ? 'right' : k === rv.c ? 'wrong' : '') + '">' + (k === rv.a ? '✓ ' : k === rv.c ? '✕ ' : '') + esc(o) + '</label>'; }).join('') + '</div>' + (rv.a == null ? '<div class="x">Not answered.</div>' : rv.x ? '<div class="x">' + esc(rv.x) + '</div>' : '') + '</div>';
         });
         h += '</section>';
       });
