@@ -36,7 +36,7 @@
 <main id="teach" hidden></main>
 <script src="/a/_shared/ifg/kit.js?v=3"></script>
 <script>
-window.SKLOAD = IFG.load({ title: 'Star Karts', tip: 'Answer well and your kart gets a turbo.', cover: 'art/place-park.webp' });
+window.SKLOAD = IFG.load({ title: 'Star Karts', tip: 'Answer well and your kart gets a turbo.', cover: new URL('art/place-park.webp', location.href).href });
 window.SKSTART = IFG.start(SKLOAD, { name: 'race', flat: 'The 2D race has the same roads, questions and stars.', more: [['All games', '/games/']] });
 </script>
 <script data-extra src="/a/ielts/identity.js?v=20261206"></script>
