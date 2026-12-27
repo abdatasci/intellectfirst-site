@@ -11,7 +11,7 @@
     var r = await fetch('/api/ifadmin/' + path, { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
     if (r.status === 401 && window.NFIdentity && !api.r) { api.r = 1; try { await NFIdentity.refreshSession(); } catch (e) {} api.r = 0; return api(path, body); }
     var d = await r.json().catch(function () { return {}; });
-    if (!r.ok) { var e = new Error(d.error || r.status); e.code = d.error; throw e; }
+    if (!r.ok) { var e = new Error(d.error || r.status); e.code = d.error; e.say = d.message; throw e; }
     return d;
   }
   var css = '#ifa-ai-b{position:fixed;right:18px;bottom:84px;z-index:2147483000;border:0;border-radius:999px;padding:12px 18px;font:700 15px/1 system-ui,-apple-system,Segoe UI,sans-serif;background:#14213D;color:#fff;box-shadow:0 12px 28px -10px rgba(10,24,47,.6);cursor:pointer;display:flex;gap:8px;align-items:center}' +
@@ -67,13 +67,14 @@
   function changed() { try { window.dispatchEvent(new Event('ifadmin:changed')); } catch (e) {} }
   async function apply(i, b) {
     var m = H[i]; b.disabled = true; b.textContent = 'Saving…';
-    try { var r = await api('ai/apply', { ops: m.ops }); m.state = 'saved'; m.undo = r.undo; m.lines = (r.lines && r.lines.length) ? r.lines : m.lines; H.push({ role: 'user', content: '(Applied and saved.)', hidden: true }); save(); draw(); changed(); }
-    catch (e) { b.disabled = false; b.textContent = 'Apply'; alert('Could not save. Please try again.'); }
+    if (!m.key) { m.key = Date.now().toString(36) + '-' + Array.from(crypto.getRandomValues(new Uint8Array(12)), function (x) { return (x % 36).toString(36); }).join(''); save(); }   // the same press sent twice is saved once
+    try { var r = await api('ai/apply', { ops: m.ops, seen: m.seen, key: m.key }); m.state = 'saved'; m.undo = r.undo; m.lines = (r.lines && r.lines.length) ? r.lines : m.lines; H.push({ role: 'user', content: '(Applied and saved.)', hidden: true }); save(); draw(); changed(); }
+    catch (e) { b.disabled = false; b.textContent = 'Apply'; alert(e.say || 'Could not save. Please try again.'); }
   }
   async function undo(i, b) {
     var m = H[i]; b.disabled = true;
     try { await api('ai/undo', { id: m.undo }); m.state = 'undone'; H.push({ role: 'user', content: '(Undone: those changes were reversed.)', hidden: true }); save(); draw(); changed(); }
-    catch (e) { b.disabled = false; alert('Could not undo (maybe something else changed since). Please fix it by hand.'); }
+    catch (e) { b.disabled = false; alert(e.say || 'Could not undo (maybe something else changed since). Please fix it by hand.'); }
   }
   /* attachments: photos are shrunk to 1600px JPEG; PDFs up to 4 MB */
   var FILES = [], att = p.querySelector('.att'), fin = p.querySelector('.clip input');
@@ -105,7 +106,7 @@
     ta.value = ''; form.querySelector('button').disabled = true;
     ms.insertAdjacentHTML('beforeend', '<div class="typing">✨ Working it out…</div>'); ms.scrollTop = ms.scrollHeight;
     var msgs = H.map(function (m) { return { role: m.role, content: m.role === 'assistant' ? (m.content || '') + (m.lines ? '\n[Proposed: ' + m.lines.map(function (l) { return l.text; }).join(' | ') + ']' + (m.state ? ' [' + m.state + ']' : '') : '') : m.content }; });
-    try { var r = await api('ai', { messages: merge(msgs), files: files.map(function (f) { return { type: f.type, data: f.data }; }) }); H.push({ role: 'assistant', content: r.reply || r.summary || '', ops: r.ops || null, lines: r.lines || null }); }
+    try { var r = await api('ai', { messages: merge(msgs), files: files.map(function (f) { return { type: f.type, data: f.data }; }) }); H.push({ role: 'assistant', content: r.reply || r.summary || '', ops: r.ops || null, seen: r.seen || {}, lines: r.lines || null }); }
     catch (e) { H.push({ role: 'assistant', content: e.code === 'ai' ? 'The AI is busy right now. Please try again in a moment.' : e.code === 'too big' ? 'The attachments are too large. Send fewer or smaller files.' : 'Something went wrong. Please try again.' }); }
     save(); form.querySelector('button').disabled = false; draw(); ta.focus();
   }
