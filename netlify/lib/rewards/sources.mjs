@@ -5,7 +5,7 @@
 export const SOURCES = {
   lesson:             { app: 'school', state: 'ready', event: 'lesson:<group>:<day>', proof: 'the teacher marks the register' },
   homework:           { app: 'school', state: 'ready', event: 'homework:<id>', proof: 'the teacher checks it; an automatic "done" after an upload waits' },
-  test:               { app: 'tests', state: 'ready', event: 'test:<code>', proof: 'answers are marked on the server; only tests made by staff, signed-in students, first attempt' },
+  test:               { app: 'tests', state: 'ready', event: 'test:<code>', proof: 'testcentre.mjs marks the kept answers again: tests made by staff, signed-in students, first attempt', needs: 'to hold back the right answers, and an account for every try (CONTRACT.md, Test Centre)' },
   'ielts-writing':    { app: 'ielts', state: 'ready', event: 'ielts:writing:<task>', proof: 'marked on the server and confirmed by a teacher', needs: 'a "confirmed by" mark in the IELTS teacher view: a pasted model answer gets a good band too' },
   practice:           { app: 'any', state: 'ready', event: 'practice:<set>:<day>', proof: 'the server sets the questions, marks them and gives a single-use ticket' },
 

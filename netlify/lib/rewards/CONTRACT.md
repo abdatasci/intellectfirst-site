@@ -65,7 +65,7 @@ The list is `netlify/lib/rewards/sources.mjs`; anything not in it, or marked `bl
 |---|---|---|
 | Lesson | `lesson:<group>:<day>` | ready: the teacher marks the register |
 | Homework | `homework:<id>` | ready: the teacher checked it |
-| Test Centre | `test:<code>` | ready: made by staff, marked on the server, signed in, first attempt |
+| Test Centre | `test:<code>` | ready: `testcentre.mjs` checks the Test Centre's own records, see below |
 | IELTS writing | `ielts:writing:<task>` | ready with a teacher's confirmation, which the IELTS teacher view does not have yet |
 | Practice rounds | `practice:<set>:<day>` | ready: set and marked by the server |
 | IELTS reading, listening | | blocked: the page sends the score |
@@ -78,6 +78,54 @@ Opening a game, a lesson or an embedded page is not an event. To unblock a sourc
 signed-in account and keep an id that never changes; then it is added to the list with a test.
 
 "Ready" means tested on made-up records of the same shape. No real record is read yet.
+
+### Test Centre: the worked example
+
+`netlify/lib/rewards/testcentre.mjs` reads a test, its results and the student's list of tests, and answers "finished" or a reason. It has no way to
+write. It says yes only when all of this is true:
+
+| Check | Reason when not |
+|---|---|
+| the test was made by staff | `not-by-staff` |
+| the result belongs to an account of this student, and it is their first one, on any of their accounts | `not-taken` |
+| nobody without a known account sent the test before (the right answers are shown after sending) | `answers-known` |
+| the times are readable, after the test was made and not in the future | `test-date`, `result-date` |
+| marking the kept answers again gives the same marks as were kept | `mismatch`, `key` |
+| at least 5 questions with options; writing marked by an AI is left out | `too-short` |
+| at least half of them right | `below-pass` |
+
+The event is `test:<code>`, on the Kostanay day of the result. It pays once, whatever the number of devices or tries. If the record stops matching later,
+the points go back. Its tests also run it on records written by the real `tests-api.mjs`, so a change of shape there is noticed.
+
+Before it may read real tests: (1) the Test Centre must keep the right answers back until the teacher closes the test, or give every student different
+questions, because a classmate who finishes first can pass them on; (2) taking a test that counts must need a sign-in; (3) all accounts of a student must
+be linked to one school record; (4) a start time should be kept. (1), (2) and (4) change the live Test Centre and need the director's approval.
+
+### The way for the other activities
+
+Every activity needs the same five things. Whoever connects one adds a small file like `testcentre.mjs`, a line in `sources.mjs` and the same tests.
+
+1. **Set by the server**: which task, for whom, when. The key is not sent.
+2. **Done by a signed-in student** with a school record; nothing is taken from the address, a form field or browser storage.
+3. **Marked by the server** from the kept answers, or confirmed by a named teacher. A score that a page sends is never used.
+4. **A permanent event id** of task and student, so that a repeat, a second device or a new attempt pays nothing.
+5. **Kept records** (answers, time, who confirmed), so that the check can be made again and points can go back.
+
+| Activity | What is missing | Event | Size |
+|---|---|---|---|
+| IELTS writing | a "confirmed by" name and time from the teacher view (3) | `ielts:writing:<task>` | small |
+| IELTS vocabulary | rounds set and marked by the server, as in `practice.mjs` (1, 3) | `ielts:vocab:<set>:<day>` | small |
+| App lessons (English, Kids) | a short check at the end of a lesson, as in `practice.mjs`; XP stays local (1, 3) | `app:<course>:<lesson>` | medium |
+| Video courses | the quiz marked on the server; watching never counts (1, 3) | `video:<course>:<unit>` | medium |
+| IELTS reading, listening | the key taken out of the page, answers sent and marked on the server (1, 3, 5) | `ielts:<skill>:<test>` | medium |
+| IELTS speaking | the recording kept and confirmed by a teacher (3, 5) | `ielts:speaking:<task>` | medium |
+| IF Live challenges (PR 236) | its server judges already; needs approval of the pilot, a final record that can be read, school accounts (2, 5) | `challenge:<match>` | medium |
+| IF Live in class | answers checked on the server, players tied to accounts, not names (1, 2, 3) | `live:<session>` | large |
+| Adventures, IF Kart, arcade | only a question round set and marked by the server can count; speed, coins and wins never (1, 3) | `round:<game>:<set>:<day>` | large |
+| IF Arena | moves checked on the server, both players signed in; two friends could still agree who wins, so finishing may count, winning may not (2, 3) | `arena:<match>` | large |
+| Study time | not planned: an open page proves nothing | | |
+
+Suggested order: IELTS writing, Test Centre, IELTS vocabulary, app lessons, then IELTS reading and listening. New events share the daily and monthly limits.
 
 ## From points to a discount
 

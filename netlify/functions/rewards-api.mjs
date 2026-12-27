@@ -17,10 +17,10 @@ const TEST = ['deploy-preview', 'branch-deploy', 'dev'];
 const mine = r => ({ id: r.id, points: r.points, percent: r.basisPoints / 100, tenge: r.result ? r.result.amount : r.amount, month: r.month, invoice: r.usedOn || r.invoice, state: r.state, coupon: ['approved', 'applying', 'applied'].includes(r.state) ? { code: r.coupon.code, until: new Date(r.coupon.exp).toISOString() } : null });
 const bill = i => ({ id: i.id, sid: i.sid, month: i.month, kind: i.kind, fee: i.fee, otherDiscount: i.disc, reward: i.reward && !i.reward.void ? i.reward.amount : 0, toPay: I.toPay(i), status: i.status });
 /** Who may call what. A path that is not in this list does not exist. */
-const ALLOW = { me: ['student'], history: ['student'], sync: ['student'], 'practice/start': ['student'], 'practice/finish': ['student'], request: ['student'], cancel: ['student'], 'coupon/use': ['student'],
+const ALLOW = { me: ['student'], history: ['student'], sync: ['student'], 'practice/start': ['student'], 'practice/finish': ['student'], tests: ['student'], 'test/open': ['student'], 'test/send': ['student'], request: ['student'], cancel: ['student'], 'coupon/use': ['student'],
   marks: ['teacher'], mark: ['teacher'], queue: ['manager', 'director'], wallet: ['manager', 'director'], check: ['manager'], 'invoice/status': ['manager'], 'invoice/discount': ['manager'],
   decide: ['director'], reconcile: ['director'], repair: ['director'], 'demo/terms': ['director'], sources: ['student', 'teacher', 'manager', 'director'] };
-const READ = ['me', 'history', 'marks', 'queue', 'wallet', 'reconcile', 'sources'];
+const READ = ['me', 'tests', 'history', 'marks', 'queue', 'wallet', 'reconcile', 'sources'];
 /** The one place that says who is asking. Test versions: a signed made-up person. For real accounts see principal() in identity.mjs: not connected. */
 const who = req => D.user(req.headers.get('x-if-demo'));
 
@@ -53,9 +53,12 @@ export default async (req, context) => {
     // the student: everything is about the signed-in account; an id, amount or balance in the request is never used
     if (path === 'me') return json(await me(p, T));
     if (path === 'history') return json({ entries: (await L.entries(p.uid)).reverse().slice(0, 50).filter(e => T.enabled || ['award', 'reverse'].includes(e.type)).map(e => ({ at: e.at, type: e.type, kind: e.kind, day: e.day, points: e.pts })) });
-    if (path === 'sync') return json(await L.sync(p.uid, schoolEvents(p.sid, rec, today), today));
+    if (path === 'sync') return json(await L.sync(p.uid, schoolEvents(p.sid, rec, today, await D.testEvents(w, p)), today));
     if (path === 'practice/start') return json(await P.start(p.uid, b.set));
     if (path === 'practice/finish') return json(await P.finish(p.uid, b.ticket, b.answers));
+    if (path === 'tests') return json({ tests: await D.tests(w) });
+    if (path === 'test/open') return json(await D.openTest(w, b.code));
+    if (path === 'test/send') return json(await D.sendTest(w, p, b.code, b.answers));
     if (path === 'request') return json(mine(await R.request(T, w, p, b)));
     if (path === 'cancel') return json(mine(await R.cancel(w, p, b.id)));
     if (path === 'coupon/use') return json(mine(await R.use(T, w, p, b)));

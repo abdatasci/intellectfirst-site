@@ -35,7 +35,7 @@ export const discount = (fee, basisPoints, maxTenge) => Number.isInteger(fee) &&
      tests      [{ code, rid, sid, at, pct, set }]                              set = made by the school's staff; only the first attempt counts
      ielts      [{ id, sid, skill, taskId, at, band, checkedBy }]               writing marked on the server AND confirmed by a teacher
    Which app and game sources may pay at all, and why the others may not: sources.mjs. */
-export function schoolEvents(sid, rec, today, R = RULES) {
+export function schoolEvents(sid, rec, today, tests = [], R = RULES) {
   const out = [], from = new Date(Date.parse(today) - R.backDays * 864e5).toISOString().slice(0, 10);
   const add = (id, kind, day, points) => { if (/^\d{4}-\d{2}-\d{2}$/.test(day || '') && day <= today && day >= from) out.push({ id, kind, day, points }); };
   for (const [g, by] of Object.entries(rec.attendance || {})) for (const [d, m] of Object.entries((by || {})[sid] || {})) if (m === 'P' || m === 'L') add(`lesson:${g}:${d}`, 'lesson', d, R.pay.lesson);
@@ -43,8 +43,7 @@ export function schoolEvents(sid, rec, today, R = RULES) {
     const c = h.kind !== 'test' && h.checks && h.checks[sid]; if (!c || c.auto) continue;
     if (c.s === 'done') add(`homework:${h.id}`, 'homework', h.due, R.pay.homework); else if (c.s === 'part') add(`homework:${h.id}`, 'homework', h.due, R.pay.homeworkPart);
   }
-  const first = {}; for (const t of rec.tests || []) if (t.sid === sid && t.set && (!first[t.code] || t.at < first[t.code].at)) first[t.code] = t;
-  for (const t of Object.values(first)) if (t.pct >= 50) add(`test:${t.code}`, 'test', String(t.at).slice(0, 10), R.pay.test);
+  for (const t of tests) add(`test:${t.code}`, 'test', t.day, R.pay.test);   // already checked by testcentre.mjs; nothing in a school record can add one
   const task = {}; for (const a of rec.ielts || []) if (a.sid === sid && a.skill === 'writing' && a.checkedBy && a.band != null && (!task[a.taskId] || a.at < task[a.taskId].at)) task[a.taskId] = a;   // one payment per task, however often it is written
   for (const a of Object.values(task)) add(`ielts:writing:${a.taskId}`, 'ielts', String(a.at).slice(0, 10), R.pay.ielts);
   return out.sort((a, b) => a.day < b.day ? -1 : a.day > b.day ? 1 : a.id < b.id ? -1 : 1);

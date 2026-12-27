@@ -10,12 +10,14 @@ months of made-up lessons; Director → type invented money settings (kept in th
 
     npm install
     node --import ./tests/qa/rewards/register.mjs tests/qa/rewards/server.test.mjs    # about 30 seconds; REWARDS_TRY_TERMS='{…}' for other settings
+    node --import ./tests/qa/investor-access/register.mjs tests/qa/rewards/testcentre.test.mjs    # the Test Centre check, also on records of the real tests-api.mjs
     node scripts/build.mjs                                                            # do not commit netlify/lib/public-kb.json
     PLAYWRIGHT=… CHROME=… OUT=/tmp/shots node --import ./tests/qa/rewards/register.mjs tests/qa/rewards/pages.test.mjs
 
 In `netlify/lib/rewards/`: `rules.mjs` points, limits, money settings (off unless complete; numbers in the tests are invented) · `sources.mjs` what may pay, and why
 the rest may not · `ledger.mjs` one numbered, signed list of entries per student, and the streak · `redeem.mjs` request, coupon, repair, reconciliation ·
 `invoices.mjs` made-up invoices in a second test store · `identity.mjs` the rule for real accounts (not connected) · `practice.mjs` single-use tickets ·
+`testcentre.mjs` the check of a finished Test Centre test ·
 `demo.mjs` made-up people · `store.mjs` test storage only.
 
 `practicePanel()` in `app/ifx.js` shows practice points and streak of this device in My progress. It reads the old scores and never changes them.
