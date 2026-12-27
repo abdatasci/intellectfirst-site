@@ -31,7 +31,7 @@
     home: 'table sofa armchair bed bin blanket bottle bowl chair clock cup cupboard door fork glass key knife lamp lift oven shower spoon stairs toothbrush towel window',
     thing: 'ruler backpack bag ball balloon basketball book brush cage camera chess comb computer doll drum flag globe glue guitar kite laptop letter map medicine pen pencil phone piano present racket robot scissors stamp swing telephone tent ticket torch'
   }, GROUP = {}, NAMES = (window.IFG_WORD && IFG_WORD.names) || [];
-  Object.keys(GROUPS).forEach(function (g) { NAMES.forEach(function (w) { if ((' ' + GROUPS[g] + ' ').indexOf(' ' + w + ' ') >= 0 && !(w === 'bear' && GROUP[w]) && !GROUP[w]) GROUP[w] = g; }); });
+  Object.keys(GROUPS).forEach(function (g) { NAMES.forEach(function (w) { if ((' ' + GROUPS[g] + ' ').indexOf(' ' + w + ' ') >= 0 && !(w === 'bear' && GROUP[w]) && !(w === 'bike' && g === 'doing') && !GROUP[w]) GROUP[w] = g; }); });
   /* pictures that could both be right: never side by side */
   var CLASH = 'museum,bank|sofa,armchair|watch,clock|airport,plane,helicopter|hotel,skyscraper,city|ride a bike,bike|ski,snow,sledge,mountain|ice,glass|surprised,shout,angry|forest,tree,wood,leaf,garden|sing,singer,shout|skate,ice skates,roller skates|field,grass,garden,sheep|lake,river,swan,duck,waterfall|beach,island,desert|boat,ship|phone,telephone|computer,laptop|bag,backpack|hat,cap,helmet,crown|happy,laugh,jump|sad,cry,tired|rain,storm,cloud,wind|zoo,giraffe,elephant|boots,shoe,ice skates,roller skates|coat,jacket,sweater|jeans,trousers|shirt,T-shirt,sweater|tooth,mouth,dentist,toothache,toothbrush|swim,swimming pool,swimsuit|sleep,bed,tired,blanket|climb,mountain|go fishing,fish|chair,armchair|city,skyscraper|village,house|cup,glass,bottle|train,station|car,taxi,car park|brush,comb|sun,star,planet,moon|rocket,spaceship,astronaut|plane,pilot|cook,oven|doctor,nurse,hospital,ambulance,medicine|glasses,sunglasses|temperature,cough,headache,toothache,earache,stomach-ache,tired|man,boy,beard,moustache,farmer|girl,woman,teacher,singer|actor,clown,singer|boy,girl,baby|ball,basketball|fire engine,firefighter|snow,sledge,skate|bird,parrot,owl,eagle,swan,duck,chicken|bear,polar bear,panda|police officer,car|vegetables,salad,carrot,tomato,onion,potato|sweets,chocolate|bread,sandwich,burger|letter,stamp|photographer,camera|painter,brush|butter,cheese,milk|stone,mountain,cave|flower,garden,grass|circus,clown,tent|hop,skip,jump,dance|market,vegetables|motorbike,bike|wheel,bike'.split('|').map(function (x) { return x.split(','); });
   var clash = function (a, b) { return a === b || CLASH.some(function (g) { return g.indexOf(a) >= 0 && g.indexOf(b) >= 0; }); };
@@ -68,10 +68,12 @@
   var line = function (s) { s = String(s).trim(); s = s.charAt(0).toUpperCase() + s.slice(1); return /[.?!…]$/.test(s) ? s : s + '.'; };
   /* a meaning that already has the answer in it is not a question */
   var tells = function (d, w) { var low = ' ' + d.toLowerCase().replace(/[^a-zé]+/g, ' ') + ' '; return [w, word(w)].some(function (x) { x = String(x || '').toLowerCase().replace(/[^a-zé]+/g, ' ').trim(); return x && [x, x + 's', x + 'es', x.replace(/s$/, '')].some(function (y) { return low.indexOf(' ' + y + ' ') >= 0; }); }) || /^make your bed$/i.test(w); };
+  /* a meaning that is right for the word but not for our picture of it (a letter in an envelope is not A, B and C) */
+  var OTHER = { letter: /^A, B/i, wood: /forest/i, glass: /material/i, temperature: /something is/i, telephone: /^call/i };
   /* the bank is the same for the whole visit: words with their meanings, and real sentences and dialogues */
   function read(banks, level) {
     var id = 'y-' + String(level).toLowerCase(), words = {}, text = [];
-    var add = function (w, d, o) { var x = words[w.toLowerCase()] = words[w.toLowerCase()] || { w: w, d: [] }; if (d && !/[Ѐ-ӿ]/.test(d) && !tells(d, w) && !x.d.some(function (y) { return y.d === d; })) x.d.push({ d: d, o: o }); };
+    var add = function (w, d, o) { var x = words[w.toLowerCase()] = words[w.toLowerCase()] || { w: w, d: [] }; if (d && !/[Ѐ-ӿ]/.test(d) && !tells(d, w) && !(OTHER[w.toLowerCase()] && OTHER[w.toLowerCase()].test(d)) && !x.d.some(function (y) { return y.d === d; })) x.d.push({ d: d, o: o }); };
     (banks || []).filter(function (b) { return b.id === id; }).forEach(function (b) { b.units.forEach(function (u) {
       (u.w || []).forEach(function (w) { add(w[0], w[1]); });
       (u.q || []).forEach(function (q) {

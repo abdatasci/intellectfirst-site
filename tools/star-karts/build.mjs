@@ -1,0 +1,4 @@
+/* node build.mjs: the content list and the game → a/star-karts/ (game.js, and one more file each for the 3D and the 2D picture) */
+import './build-content.mjs'; import { buildSync } from 'esbuild'; import { rmSync, readdirSync } from 'node:fs'; import { fileURLToPath } from 'node:url'; import { dirname, join } from 'node:path';
+const here = dirname(fileURLToPath(import.meta.url)), out = join(here, '../../a/star-karts'); for (const f of readdirSync(out)) if (/\.js$/.test(f)) rmSync(join(out, f));
+const r = buildSync({ entryPoints: { game: join(here, 'src/main.js') }, bundle: true, splitting: true, format: 'esm', minify: true, target: 'es2020', outdir: out, chunkNames: 'part-[hash]', metafile: true, nodePaths: [join(here, 'node_modules')], legalComments: 'none' }); for (const f in r.metafile.outputs) console.log(f.split('/').pop(), Math.round(r.metafile.outputs[f].bytes / 1024) + ' KB');

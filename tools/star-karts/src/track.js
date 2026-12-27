@@ -14,6 +14,6 @@ export function makeTrack(place, length) {
   for (let i = 1; i < n - 1; i++) C[i] = (H[i + 1] - H[i - 1]) / 2;
   const get = (A, s) => { const f = clamp(s + PAD, 0, n - 1.001), i = f | 0, t = f - i; return A[i] + (A[i + 1] - A[i]) * t; };
   /* height of the ground beside the road: flat near it, soft hills further away; on the sea side it goes down to the beach */
-  const land = (s, u) => { const d = Math.abs(u), base = get(Y, s); if (S.sea && u > 0) return mix(base, -3.2, smooth(13, 40, d)); const w = smooth(HALF + 3, 60, d); return base + w * (3.2 * Math.sin(s * .031 + u * .05 + a[1]) + 2.4 * Math.sin(u * .083 + s * .012)) + smooth(55, 135, d) * (S.sea ? 9 : 12); };
+  const land = (s, u) => { const d = Math.abs(u), base = get(Y, s); if (S.sea && u > 0) return mix(base, -3.2, smooth(13, 40, d)); const w = smooth(HALF + 3, 60, d), y = base + w * (3.2 * Math.sin(s * .031 + u * .05 + a[1]) + 2.4 * Math.sin(u * .083 + s * .012)) + smooth(55, 135, d) * (S.sea ? 9 : 12); return S.sea ? Math.max(y, -1.7) : y; };
   return { place, length, sea: S.sea, end: n - PAD - 2, at(s, u = 0, o = {}) { const h = get(H, s); o.h = h; o.x = get(X, s) + Math.cos(h) * u; o.z = get(Z, s) + Math.sin(h) * u; o.y = Math.abs(u) <= HALF + 1.6 ? get(Y, s) : land(s, u); return o; }, curve: s => get(C, s), slope: s => (get(Y, s + 2) - get(Y, s - 2)) / 4, land };
 }

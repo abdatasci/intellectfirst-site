@@ -38,7 +38,8 @@ export class Race {
     this.t = 0; this.phase = 'grid'; this.count = 3.6; this.got = new Uint8Array(this.stars.length); this.hit = new Uint8Array(this.stones.length); this.log = [];
     this.me = { s: 0, u: LANES[1], v: 0, w: 0, turbo: 0, wob: 0, off: 0, stars: 0, right: 0, second: 0, wrong: 0, streak: 0, best: 0, aim: null };
     this.next = 0; this.gate = null; this.open = false; this.lastGate = null;
-    const r = rng(this.seed + 7); this.rivals = Array.from({ length: o.rivals == null ? 3 : o.rivals }, (_, i) => ({ i, s: 0, u: [LANES[0], LANES[2], LANES[0]][i % 3], v: 0, lane: i % 3, a: r() * 6.28, f: .16 + r() * .1, bias: [9, -2, -12][i % 3], done: 0, back: i > 1 ? 6 : 0 })); this.rivals.forEach(k => { k.s = -k.back; });
+    const r = rng(this.seed + 7); this.rivals = Array.from({ length: Array.isArray(o.rivals) ? o.rivals.length : o.rivals == null ? 3 : o.rivals }, (_, i) => ({ i, s: 0, u: [LANES[0], LANES[2], LANES[0]][i % 3], v: 0, lane: i % 3, a: r() * 6.28, f: .16 + r() * .1, bias: [9, -2, -12][i % 3], done: 0, back: i > 1 ? 6 : 0 })); this.rivals.forEach(k => { k.s = -k.back; });
+    if (o.field) { this.rivals = o.field.map(f => ({ ...f, net: 1, s: -(f.slot / 3 | 0) * 6, u: LANES[f.slot % 3], v: 0, w: 0, ts: null, tu: LANES[f.slot % 3], done: 0 })); this.me.s = -(o.slot / 3 | 0) * 6; this.me.u = LANES[o.slot % 3]; }   // a class: real players, their places come from their own phones
     this.setGate();
   }
   setGate(retry) {
@@ -73,10 +74,13 @@ export class Race {
     }
     /* friends on the road: they stay near, so it is always a race, and a child who answers well is usually in front */
     const lead = this.next ? (m.right + m.second * .4) / this.next : .5;
-    this.rivals.forEach(k => { const gap = k.bias + 13 * Math.sin(this.t * k.f + k.a) + 9 - lead * 22, ahead = m.s + gap - k.s, near = this.phase === 'done' ? L.v * .9 : m.v; const v = clamp(near + clamp(ahead * .45, -7, 6.5), 3, L.v * 1.45); k.v += (v - k.v) * Math.min(1, dt * 1.6); k.s += k.v * dt; if ((this.t * .23 + k.a) % 1 < dt * .23) k.lane = (k.lane + (Math.sin(k.a + this.t) > 0 ? 1 : 2)) % 3; let to = LANES[k.lane]; if (Math.abs(k.s - m.s) < 6 && Math.abs(to - m.u) < 2.6) to = m.u > 0 ? LANES[0] : LANES[2]; k.w = clamp((to - k.u) * 1.1, -4, 4); k.u += k.w * dt; if (!k.done && k.s >= this.length) k.done = this.t; });
+    this.rivals.forEach(k => { if (k.net) { if (k.ts == null) return; k.ts += k.tv * dt; const p = k.u; k.v += (k.tv - k.v) * Math.min(1, dt * 3); k.s += k.v * dt + (k.ts - k.s) * Math.min(1, dt * 3); k.u += (k.tu - k.u) * Math.min(1, dt * 4); k.w = (k.u - p) / Math.max(dt, .001); return; }
+      const gap = k.bias + 13 * Math.sin(this.t * k.f + k.a) + 9 - lead * 22, ahead = m.s + gap - k.s, near = this.phase === 'done' ? L.v * .9 : m.v; const v = clamp(near + clamp(ahead * .45, -7, 6.5), 3, L.v * 1.45); k.v += (v - k.v) * Math.min(1, dt * 1.6); k.s += k.v * dt; if ((this.t * .23 + k.a) % 1 < dt * .23) k.lane = (k.lane + (Math.sin(k.a + this.t) > 0 ? 1 : 2)) % 3; let to = LANES[k.lane]; if (Math.abs(k.s - m.s) < 6 && Math.abs(to - m.u) < 2.6) to = m.u > 0 ? LANES[0] : LANES[2]; k.w = clamp((to - k.u) * 1.1, -4, 4); k.u += k.w * dt; if (!k.done && k.s >= this.length) k.done = this.t; });
     if (this.phase === 'race' && m.s >= this.length) { this.phase = 'done'; this.time = this.t; m.turbo = 0; E.push(['finish', this.rank()]); }
     return E;
   }
+  /* a place that came over the network */
+  heard(k, s, u) { const now = this.t; if (k.ts == null) { k.s = s; k.ts = s; k.tv = 0; } else { const d = Math.max(.15, now - k.at); k.tv = clamp((s - k.last) / d, 0, 45); k.ts = s; } k.last = s; k.at = now; k.tu = u; }
   rank() { return 1 + this.rivals.filter(k => k.done ? !this.time || k.done < this.time : k.s > this.me.s).length; }
   summary() { const m = this.me; return { stars: m.stars, right: m.right, second: m.second, asked: this.qs.length, best: m.best, time: Math.round(this.time || this.t), log: this.log }; }
 }
