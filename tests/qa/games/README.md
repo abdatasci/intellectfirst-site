@@ -12,5 +12,6 @@ for Ably. Nothing reaches the live site, its data, Ably or ElevenLabs.
     node --import ./tests/qa/staff-dashboards/register.mjs tests/qa/games/answers.test.mjs # IF Live: last, rapid, late and repeated answers (PLAYER_JS=<file> tests another live/player.js)
     node --import ./tests/qa/staff-dashboards/register.mjs tests/qa/games/pictures.test.mjs # young learners: picture cards in IF Live with the question bank, saved progress in Block Quest and Kids Quest
     node --import ./tests/qa/staff-dashboards/register.mjs tests/qa/games/mine-start.test.mjs # Block Quest: first view, walking, slow and broken connections
+    node --import ./tests/qa/staff-dashboards/register.mjs tests/qa/games/block-classic.test.mjs # Block Quest without 3D (Classic picture): menu, all three games to the end, scores, 3D lost in the middle
 
 The other adventures are played to the end by `tools/if-*/check.mjs`. Not covered: real phones and the real Ably service.

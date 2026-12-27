@@ -1,4 +1,5 @@
 /* IF Block Quest — 3D English games for kids, teens and adults, built on Three.js (WebGL).
+   Without WebGL the same scene is drawn in the Classic picture (a/_shared/classic3d.js): same games, questions, saves and scores.
    Word Mine: a block island with glowing word blocks — mine them and answer to collect gems.
    Grammar Obby: a sky parkour course — jump onto the platform with the right answer; wrong ones fall.
    Tower Climb: an obby tower — climb the spiral of colourful stages, dodge the red kill bricks, bounce on jump
@@ -69,7 +70,7 @@
   }
 
   /* ---------------- three.js basics ---------------- */
-  var canvas = $('#c'), renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true });
+  var pic = IFClassic.make($('#c'), { antialias: true }), canvas = pic.canvas, renderer = pic.r;
   renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
   renderer.shadowMap.enabled = true;
   var scene, camera = new THREE.PerspectiveCamera(65, 1, 0.1, 900), clock = new THREE.Clock();
@@ -154,7 +155,9 @@
   window.addEventListener('keydown', function (e) { keys[e.code] = true; if (e.code === 'Space') { wantJump = true; e.preventDefault(); } if (e.code === 'KeyE') wantMine = true; });
   window.addEventListener('keyup', function (e) { keys[e.code] = false; });
   var drag = null;
-  canvas.addEventListener('pointerdown', function (e) { drag = { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, id: e.pointerId }; });
+  function onCanvas() { canvas.addEventListener('pointerdown', startDrag); if (!renderer.soft) canvas.addEventListener('webglcontextlost', lost3d); }
+  function startDrag(e) { drag = { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, id: e.pointerId }; }
+  onCanvas();
   window.addEventListener('pointermove', function (e) { if (!drag || drag.id !== e.pointerId) return; yaw -= (e.clientX - drag.x) * 0.006; pitch = Math.max(0.05, Math.min(1.1, pitch + (e.clientY - drag.y) * 0.004)); drag.x = e.clientX; drag.y = e.clientY; });
   window.addEventListener('pointerup', function (e) { if (drag && drag.id === e.pointerId) { if (e.target === canvas && G && G.mode === 'mine' && !paused && Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) < 12) tapBlock(e); drag = null; } });
   /** A tap on a word block that is near enough mines it, the same as the button. */
@@ -186,6 +189,12 @@
   }
   /* ---------------- the world around the game: drawing only (rules, blocks and platforms below are unchanged) ---------------- */
   var LOOK = new IFLook.Look(renderer); LOOK.onresize = resize;
+  function classicLook() { LOOK.env = function () { this.envK = this.k; }; LOOK.onresize = null; renderer.setPixelRatio = function () {}; }   // no reflections; the Classic picture sets its own size
+  if (renderer.soft) classicLook();
+  /** To the Classic picture in the middle of anything: the game, the answers and the score go on. */
+  function toClassic() { if (renderer.soft) return; try { renderer.dispose(); } catch (e) {} pic = IFClassic.swap(canvas); canvas = pic.canvas; renderer = pic.r; LOOK.r = renderer; renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1)); classicLook(); onCanvas(); resize(); viewButton(); }
+  /** The device took 3D away: three.js gets it back by itself if it can, otherwise Classic takes over. */
+  function lost3d() { var r = renderer, back = false; canvas.addEventListener('webglcontextrestored', function () { back = true; }, { once: true }); setTimeout(function () { if (!back && r === renderer) toClassic(); }, 1500); }
   var RS = 7; function rr() { RS = (RS * 16807) % 2147483647; return RS / 2147483647; }   // its own dice, so scenery never changes the questions or the course
   function baseScene(pal) {
     if (scene) scene.traverse(function (o) { if (o.geometry) o.geometry.dispose(); if (o.material && o.material.map && !Array.isArray(o.material)) o.material.map.dispose(); });
@@ -637,8 +646,13 @@
     $('#levels').innerHTML = '<span class="lvh">🧒 Kids</span>' + KIDS.map(lvb).join('') + '<span class="lvh">🎧 Teens &amp; adults</span>' + LEVELS.map(lvb).join('');
     avatarPanel();
     [].forEach.call(document.querySelectorAll('[data-lv]'), function (b) { b.onclick = function () { LEVEL = b.dataset.lv; showMenu(); }; });
-    courseMenu();
+    courseMenu(); viewButton();
     [].forEach.call(document.querySelectorAll('.mode'), function (b) { b.classList.toggle('on', b.dataset.mode === MODE); b.onclick = function () { MODE = b.dataset.mode; showMenu(); }; });
+  }
+  /** The menu button for the picture: 3D or Classic, kept on this device. */
+  function viewButton() {
+    var b = $('#view'); if (!b) return; b.textContent = renderer.soft ? (pic.no3d ? '🖼 Classic picture: this device can’t show 3D right now. Same games and scores.' : '🖼 Classic picture is on. Switch to 3D') : '🖼 Slow or dark picture? Switch to Classic'; b.disabled = !!pic.no3d;
+    b.onclick = function () { if (!renderer.soft) { IFClassic.keep('classic'); return toClassic(); } IFClassic.keep('3d'); SAVE.mode = MODE; SAVE.level = LEVEL; persist(); var u = new URL(location.href); u.searchParams.delete('view'); u.searchParams.delete('mode'); u.searchParams.delete('level'); if (PICK.c) u.searchParams.set('course', PICK.c); else u.searchParams.delete('course'); if (PICK.u) u.searchParams.set('unit', PICK.u); else u.searchParams.delete('unit'); if (u.href === location.href) location.reload(); else location.replace(u); };
   }
   function avatarPanel() {
     var el = $('#avatar'); if (!el) return;
