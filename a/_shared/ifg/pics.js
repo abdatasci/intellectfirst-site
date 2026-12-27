@@ -8,7 +8,7 @@
 
    A question: { t, label, ask, img, say, a, cards: [{ w, img }] }
    t: 'find' which picture is a field? · 'listen' hear the word, find the picture · 'clue' read a meaning, find the picture ·
-      'name' one big picture, choose its word · 'word' read a meaning, choose the word · 'gap' finish the sentence · 'talk' choose the best answer · 'yes' yes or no */
+      'name' one big picture, choose its word · 'word' read a meaning, choose the word · 'gap' finish the sentence · 'talk' choose the best answer · 'yes' yes or no · 'order' put q.words in order */
 (function () {
   'use strict';
   var BASE = (document.currentScript || {}).src || '';
@@ -19,21 +19,21 @@
   /* ---- words that belong together: near words make good wrong answers when the word itself is given, and bad ones when only its meaning is */
   var GROUPS = {
     animal: 'bat bear bee bird butterfly camel cat chicken cow crocodile dinosaur dog dolphin donkey duck eagle elephant fish frog giraffe goat hippo horse jellyfish kangaroo lion monkey mouse octopus owl panda parrot penguin polar bear rabbit shark sheep snail snake spider swan tiger tortoise whale zebra',
-    nature: 'beach cave cloud desert field flower forest garden grass island lake leaf moon mountain planet rain rainbow river snow star stone storm sun tree volcano waterfall wind wood',
-    place: 'balcony bank bridge café car park castle cinema circus city factory hospital house library market school skyscraper station swimming pool village zoo',
+    nature: 'ice beach cave cloud desert field flower forest garden grass island lake leaf moon mountain planet rain rainbow river snow star stone storm sun tree volcano waterfall wind wood',
+    place: 'museum airport hotel balcony bank bridge café car park castle cinema circus city factory hospital house library market school skyscraper station swimming pool village zoo',
     food: 'apple banana bread burger butter cake carrot cereal cheese chips chocolate coconut egg grapes honey ice cream jam juice lemon milk noodles onion orange pancake pear pineapple pizza potato rice salad salt sandwich sausage soup sweets tomato vegetables watermelon',
-    clothes: 'belt boots cap coat crown dress glasses gloves hat helmet ice skates jacket jeans pyjamas ring roller skates scarf shirt shoe sock sunglasses sweater swimsuit T-shirt trousers umbrella',
+    clothes: 'watch belt boots cap coat crown dress glasses gloves hat helmet ice skates jacket jeans pyjamas ring roller skates scarf shirt shoe sock sunglasses sweater swimsuit T-shirt trousers umbrella',
     people: 'actor astronaut baby boy clown cook dentist doctor farmer firefighter girl man mechanic nurse painter photographer pilot pirate police officer singer teacher waiter woman',
-    doing: 'climb cry dance go fishing hop jump laugh shout sing skate skip sleep swim',
-    feeling: 'angry cough earache happy headache hungry sad stomach-ache temperature thirsty tired toothache',
+    doing: 'ski ride a bike climb cry dance go fishing hop jump laugh shout sing skate skip sleep swim',
+    feeling: 'surprised angry cough earache happy headache hungry sad stomach-ache temperature thirsty tired toothache',
     body: 'beard ear eye foot hand moustache mouth nose tooth',
     vehicle: 'ambulance bike boat bus car fire engine helicopter lorry motorbike plane rocket ship skateboard sledge spaceship taxi tractor train wheel',
-    home: 'armchair bed bin blanket bottle bowl chair clock cup cupboard door fork glass key knife lamp lift oven shower spoon stairs toothbrush towel window',
-    thing: 'backpack bag ball balloon basketball book brush cage camera chess comb computer doll drum flag globe glue guitar kite laptop letter map medicine pen pencil phone piano present racket robot scissors stamp swing telephone tent ticket torch'
+    home: 'table sofa armchair bed bin blanket bottle bowl chair clock cup cupboard door fork glass key knife lamp lift oven shower spoon stairs toothbrush towel window',
+    thing: 'ruler backpack bag ball balloon basketball book brush cage camera chess comb computer doll drum flag globe glue guitar kite laptop letter map medicine pen pencil phone piano present racket robot scissors stamp swing telephone tent ticket torch'
   }, GROUP = {}, NAMES = (window.IFG_WORD && IFG_WORD.names) || [];
   Object.keys(GROUPS).forEach(function (g) { NAMES.forEach(function (w) { if ((' ' + GROUPS[g] + ' ').indexOf(' ' + w + ' ') >= 0 && !(w === 'bear' && GROUP[w]) && !GROUP[w]) GROUP[w] = g; }); });
   /* pictures that could both be right: never side by side */
-  var CLASH = 'forest,tree,wood,leaf,garden|sing,singer,shout|skate,ice skates,roller skates|field,grass,garden,sheep|lake,river,swan,duck,waterfall|beach,island,desert|boat,ship|phone,telephone|computer,laptop|bag,backpack|hat,cap,helmet,crown|happy,laugh,jump|sad,cry,tired|rain,storm,cloud,wind|zoo,giraffe,elephant|boots,shoe,ice skates,roller skates|coat,jacket,sweater|jeans,trousers|shirt,T-shirt,sweater|tooth,mouth,dentist,toothache,toothbrush|swim,swimming pool,swimsuit|sleep,bed,tired,blanket|climb,mountain|go fishing,fish|chair,armchair|city,skyscraper|village,house|cup,glass,bottle|train,station|car,taxi,car park|brush,comb|sun,star,planet,moon|rocket,spaceship,astronaut|plane,pilot|cook,oven|doctor,nurse,hospital,ambulance,medicine|glasses,sunglasses|temperature,cough,headache,toothache,earache,stomach-ache,tired|man,boy,beard,moustache,farmer|girl,woman,teacher,singer|actor,clown,singer|boy,girl,baby|ball,basketball|fire engine,firefighter|snow,sledge,skate|bird,parrot,owl,eagle,swan,duck,chicken|bear,polar bear,panda|police officer,car|vegetables,salad,carrot,tomato,onion,potato|sweets,chocolate|bread,sandwich,burger|letter,stamp|photographer,camera|painter,brush|butter,cheese,milk|stone,mountain,cave|flower,garden,grass|circus,clown,tent|hop,skip,jump,dance|market,vegetables|motorbike,bike|wheel,bike'.split('|').map(function (x) { return x.split(','); });
+  var CLASH = 'museum,bank|sofa,armchair|watch,clock|airport,plane,helicopter|hotel,skyscraper,city|ride a bike,bike|ski,snow,sledge,mountain|ice,glass|surprised,shout,angry|forest,tree,wood,leaf,garden|sing,singer,shout|skate,ice skates,roller skates|field,grass,garden,sheep|lake,river,swan,duck,waterfall|beach,island,desert|boat,ship|phone,telephone|computer,laptop|bag,backpack|hat,cap,helmet,crown|happy,laugh,jump|sad,cry,tired|rain,storm,cloud,wind|zoo,giraffe,elephant|boots,shoe,ice skates,roller skates|coat,jacket,sweater|jeans,trousers|shirt,T-shirt,sweater|tooth,mouth,dentist,toothache,toothbrush|swim,swimming pool,swimsuit|sleep,bed,tired,blanket|climb,mountain|go fishing,fish|chair,armchair|city,skyscraper|village,house|cup,glass,bottle|train,station|car,taxi,car park|brush,comb|sun,star,planet,moon|rocket,spaceship,astronaut|plane,pilot|cook,oven|doctor,nurse,hospital,ambulance,medicine|glasses,sunglasses|temperature,cough,headache,toothache,earache,stomach-ache,tired|man,boy,beard,moustache,farmer|girl,woman,teacher,singer|actor,clown,singer|boy,girl,baby|ball,basketball|fire engine,firefighter|snow,sledge,skate|bird,parrot,owl,eagle,swan,duck,chicken|bear,polar bear,panda|police officer,car|vegetables,salad,carrot,tomato,onion,potato|sweets,chocolate|bread,sandwich,burger|letter,stamp|photographer,camera|painter,brush|butter,cheese,milk|stone,mountain,cave|flower,garden,grass|circus,clown,tent|hop,skip,jump,dance|market,vegetables|motorbike,bike|wheel,bike'.split('|').map(function (x) { return x.split(','); });
   var clash = function (a, b) { return a === b || CLASH.some(function (g) { return g.indexOf(a) >= 0 && g.indexOf(b) >= 0; }); };
 
   /* ---- a small voice: only what is already recorded */
@@ -56,9 +56,9 @@
 
   /* ---- from the lists of live/banks.json to questions ---- */
   var MANY = 'boots gloves grapes chips jeans glasses sunglasses trousers stairs scissors noodles vegetables sweets pyjamas ice skates roller skates'.split(' ').concat(['ice skates', 'roller skates']);
-  var NOART = 'bread butter cheese chocolate rice milk juice soup rain snow wind grass jam honey salt cereal medicine wood glue chess'.split(' ');
+  var NOART = 'ice bread butter cheese chocolate rice milk juice soup rain snow wind grass jam honey salt cereal medicine wood glue chess'.split(' ');
   function which(w) {
-    var g = GROUP[w]; if (g === 'doing') return 'Who is ' + ({ swim: 'swimming', climb: 'climbing', skate: 'skating', sing: 'singing', dance: 'dancing', sleep: 'sleeping', cry: 'crying', laugh: 'laughing', jump: 'jumping', shout: 'shouting', skip: 'skipping', hop: 'hopping', 'go fishing': 'fishing' })[w] + '?';
+    var g = GROUP[w]; if (g === 'doing') return 'Who is ' + ({ swim: 'swimming', climb: 'climbing', skate: 'skating', sing: 'singing', dance: 'dancing', sleep: 'sleeping', cry: 'crying', laugh: 'laughing', jump: 'jumping', shout: 'shouting', skip: 'skipping', ski: 'skiing', 'ride a bike': 'riding a bike', hop: 'hopping', 'go fishing': 'fishing' })[w] + '?';
     if (/^(headache|toothache|earache|stomach-ache|cough|temperature)$/.test(w)) return 'Who has got ' + (w === 'earache' ? 'an ' : 'a ') + w + '?';
     if (g === 'feeling') return 'Who is ' + w + '?'; if (/^(sun|moon)$/.test(w)) return 'Which picture is the ' + w + '?';
     if (MANY.indexOf(w) >= 0 || NOART.indexOf(w) >= 0) return 'Which picture shows ' + w + '?';
@@ -66,10 +66,12 @@
   }
   var what = function (w) { var g = GROUP[w]; return g === 'doing' ? 'Which word is it?' : g === 'feeling' ? 'What is the matter?' : g === 'people' ? 'Who is it?' : MANY.indexOf(w) >= 0 ? 'What are they?' : 'What is it?'; };
   var line = function (s) { s = String(s).trim(); s = s.charAt(0).toUpperCase() + s.slice(1); return /[.?!…]$/.test(s) ? s : s + '.'; };
+  /* a meaning that already has the answer in it is not a question */
+  var tells = function (d, w) { var low = ' ' + d.toLowerCase().replace(/[^a-zé]+/g, ' ') + ' '; return [w, word(w)].some(function (x) { x = String(x || '').toLowerCase().replace(/[^a-zé]+/g, ' ').trim(); return x && [x, x + 's', x + 'es', x.replace(/s$/, '')].some(function (y) { return low.indexOf(' ' + y + ' ') >= 0; }); }) || /^make your bed$/i.test(w); };
   /* the bank is the same for the whole visit: words with their meanings, and real sentences and dialogues */
   function read(banks, level) {
     var id = 'y-' + String(level).toLowerCase(), words = {}, text = [];
-    var add = function (w, d, o) { var x = words[w.toLowerCase()] = words[w.toLowerCase()] || { w: w, d: [] }; if (d && !/[Ѐ-ӿ]/.test(d) && d.toLowerCase().split(/[^a-zé'-]+/).indexOf(w.toLowerCase()) < 0 && !x.d.some(function (y) { return y.d === d; })) x.d.push({ d: d, o: o }); };
+    var add = function (w, d, o) { var x = words[w.toLowerCase()] = words[w.toLowerCase()] || { w: w, d: [] }; if (d && !/[Ѐ-ӿ]/.test(d) && !tells(d, w) && !x.d.some(function (y) { return y.d === d; })) x.d.push({ d: d, o: o }); };
     (banks || []).filter(function (b) { return b.id === id; }).forEach(function (b) { b.units.forEach(function (u) {
       (u.w || []).forEach(function (w) { add(w[0], w[1]); });
       (u.q || []).forEach(function (q) {
@@ -85,8 +87,8 @@
     return { words: Object.keys(words).map(function (k) { return words[k]; }), text: text };
   }
   /* what each level does, in turn */
-  var MIX = { Starters: ['find', 'name', 'listen', 'find', 'yes'], Movers: ['clue', 'find', 'name', 'listen', 'gap', 'clue', 'name', 'talk'], Flyers: ['clue', 'name', 'gap', 'word', 'listen', 'clue', 'talk', 'word'] };
-  var LABEL = { find: 'Find the picture', listen: 'Listen and find', clue: 'Read and find', name: 'Look and say', word: 'Read and choose', gap: 'Finish the sentence', talk: 'Choose the best answer', yes: 'Yes or no?' };
+  var MIX = { Starters: ['find', 'name', 'listen', 'find', 'name', 'listen', 'find', 'yes'], Movers: ['clue', 'find', 'name', 'listen', 'gap', 'clue', 'name', 'talk'], Flyers: ['clue', 'name', 'gap', 'word', 'listen', 'clue', 'talk', 'word'] };
+  var LABEL = { find: 'Find the picture', listen: 'Listen and find', clue: 'Read and find', name: 'Look and say', word: 'Read and choose', gap: 'Finish the sentence', talk: 'Choose the best answer', yes: 'Yes or no?', order: 'Make a sentence' };
   var cards = function (l) { return l.map(function (w) { return { w: w, img: pic(w) }; }); };
   function make(t, x, all, r) {
     var w = word(x.w), q, right, near;
@@ -137,7 +139,34 @@
   /* ---- the card ---- */
   var SPK = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 12h5l7-6v20l-7-6H5z" fill="currentColor"/><path d="M21 11c2.7 2.6 2.7 7.4 0 10M25 7.5c4.7 4.6 4.7 12.4 0 17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
   var open = null;
+  /* 'order': put the words in order. q.words is the right order; a wrong word wobbles and can be tried again, a second one gets a hint */
+  function order(q, o) {
+    o = o || {}; close(); var box = document.createElement('div'), tries = 0, slips = 0, at = 0, back = document.activeElement, id = 'ifp' + Date.now().toString(36), calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var full = q.words.join(' '), tiles = shuffle(q.words); if (tiles.join(' ') === full) tiles.push(tiles.shift());
+    box.className = 'ifp t-order' + (q.img ? ' has-img' : '') + (calm ? ' calm' : ''); box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-labelledby', id);
+    box.innerHTML = '<div class="ifp-in"><div class="ifp-top"><div class="ifp-q"><p class="ifp-k">' + esc(LABEL.order) + '</p><h2 id="' + id + '">Put the words in order.</h2></div><button type="button" class="ifp-say" aria-label="Listen" hidden>' + SPK + '</button></div>'
+      + (q.img ? '<div class="ifp-big"><img src="' + esc(q.img) + '" alt=""></div>' : '') + '<p class="ifp-line" aria-live="polite">' + q.words.map(function () { return '<span></span>'; }).join('') + '</p>'
+      + '<div class="ifp-tiles">' + tiles.map(function (w) { return '<button type="button" class="ifp-t">' + esc(w) + '</button>'; }).join('') + '</div><p class="ifp-f" role="status"></p></div>';
+    (o.into || document.body).appendChild(box); open = box;
+    var B = [].slice.call(box.querySelectorAll('.ifp-t')), L = box.querySelectorAll('.ifp-line span'), F = box.querySelector('.ifp-f'), S = box.querySelector('.ifp-say');
+    canSay(full).then(function (y) { if (y && open === box) { S.hidden = false; S.onclick = function () { say(full); }; } });
+    B.forEach(function (b, i) { b.onclick = function () {
+      if (b.disabled || at >= q.words.length) return;
+      if (tiles[i] === q.words[at]) {
+        L[at].textContent = tiles[i]; L[at].className = 'in'; at++; slips = 0; b.disabled = true; B.forEach(function (x) { x.classList.remove('hint'); }); F.textContent = ''; if (o.onStep) o.onStep(at);
+        if (at === q.words.length) { F.textContent = tries ? 'Good try. That’s the sentence!' : 'Great sentence!'; F.className = 'ifp-f good'; box.classList.add('won'); if (o.onRight) o.onRight(tries); say(full); setTimeout(function () { close(box); if (o.onDone) o.onDone(tries === 0, tries); }, o.wait || 1700); }
+        else { var n = B.filter(function (x) { return !x.disabled; })[0]; if (document.activeElement === document.body && n) n.focus({ preventScroll: true }); }
+      } else { tries++; slips++; b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); if (o.onWrong) o.onWrong(tries); F.textContent = at ? 'Not yet. What comes next?' : 'Not yet. Which word is first?'; F.className = 'ifp-f soft'; if (slips > 1) B.some(function (x, k) { if (!x.disabled && tiles[k] === q.words[at]) { x.classList.add('hint'); return true; } }); }
+    }; });
+    box.addEventListener('keydown', function (e) {
+      var f = [].slice.call(box.querySelectorAll('button:not([disabled]):not([hidden])')), z = f.indexOf(document.activeElement), d = e.key === 'Tab' ? (e.shiftKey ? -1 : 1) : { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key], n = +e.key;
+      e.stopPropagation(); if (n && B[n - 1]) B[n - 1].click(); else if (d && f.length) f[(z + d + f.length) % f.length].focus(); if (e.key !== 'Enter' && e.key !== ' ') e.preventDefault();
+    });
+    ['pointerdown', 'pointermove', 'touchstart', 'touchmove', 'wheel'].forEach(function (n) { box.addEventListener(n, function (e) { e.stopPropagation(); }, { passive: true }); });
+    box.tabIndex = -1; box.focus({ preventScroll: true }); if (o.level && q.id) mark(o.level, q); return box;
+  }
   function ask(q, o) {
+    if (q.t === 'order') return order(q, o);
     o = o || {}; close(); var box = document.createElement('div'), tries = 0, done = false, back = document.activeElement, id = 'ifp' + Date.now().toString(36);
     var pics = q.cards.some(function (c) { return c.img; }), calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     box.className = 'ifp t-' + q.t + (pics ? ' is-pics' : ' is-words') + (q.img ? ' has-img' : '') + (calm ? ' calm' : '') + ' n' + q.cards.length;
@@ -177,5 +206,5 @@
   function said(w) { var g = GROUP[word(w)]; return g === 'doing' || /ache$|^(cough|temperature)$/.test(w) || g === 'feeling' || g === undefined || NOART.indexOf(w) >= 0 || MANY.indexOf(w) >= 0 ? (/^(sun|moon)$/.test(w) ? 'the ' : '') + '“' + w + '”' : (/^(sun|moon)$/.test(w) ? 'the ' : /^[aeiou]/i.test(w) ? 'an ' : 'a ') + w; }
   function close(b) { b = b || open; if (b && b.parentNode) b.parentNode.removeChild(b); if (open === b) open = null; }
 
-  window.IFPic = { pick: pick, ask: ask, close: close, say: say, canSay: canSay, heard: heard, mark: mark, read: read, pic: pic, word: word, which: which, group: function (w) { return GROUP[word(w)]; }, clash: clash, label: LABEL, isOpen: function () { return !!open; }, base: BASE };
+  window.IFPic = { pick: pick, ask: ask, close: close, say: say, canSay: canSay, heard: heard, mark: mark, read: read, pic: pic, word: word, which: which, group: function (w) { return GROUP[word(w)]; }, clash: clash, scene: scene, said: said, label: LABEL, isOpen: function () { return !!open; }, base: BASE };
 })();

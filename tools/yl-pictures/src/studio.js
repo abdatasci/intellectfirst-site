@@ -1,8 +1,8 @@
 /* The photo studio: one warm light, one soft sky light, a cream floor that takes the shadow. window.shot(name, size) gives a picture. */
 import * as T from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { L as A } from './list1.js'; import { L as B } from './list2.js';
-const L = { ...A, ...B }; delete L.giraffe2; window.names = Object.keys(L);
+import { L as A } from './list1.js'; import { L as B } from './list2.js'; import { L as C } from './list3.js';
+const L = { ...A, ...B, ...C }; delete L.giraffe2; window.names = Object.keys(L);
 const S = 1024, r = new T.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.setSize(S, S, false); r.shadowMap.enabled = true; r.shadowMap.type = T.PCFSoftShadowMap; r.toneMapping = T.NoToneMapping;
 const env = new T.PMREMGenerator(r).fromScene(new RoomEnvironment(), .04).texture;
 window.shot = name => {

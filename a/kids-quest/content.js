@@ -70,7 +70,7 @@ window.KQ_LANDS = [
       { t: 'There are two ___ in the tree.', a: 'balloons', o: ['balloons', 'balloon', 'ball'] },
       { t: 'The robot ___ walk.', a: 'can\'t', o: ['can\'t', 'isn\'t', 'don\'t'] },
       { t: 'Bolt can jump very ___.', a: 'high', o: ['high', 'tall', 'big'] },
-      { t: 'Whose kite is ___?', a: 'this', o: ['this', 'it', 'is'] },
+      { t: 'Whose kite is ___?', a: 'this', o: ['this', 'these', 'they'] },
       { t: 'The teddy is ___ the box.', a: 'in', o: ['in', 'at', 'of'] },
       { t: 'I want to ___ the drum.', a: 'play', o: ['play', 'make', 'do'] },
       { t: 'The train is ___ than the car.', a: 'longer', o: ['longer', 'long', 'longest'] },

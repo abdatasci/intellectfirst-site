@@ -12,19 +12,21 @@
   html,body{margin:0;height:100%;background:#2a1f5c;overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
   #game{position:fixed;inset:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
   #rotate{display:none;position:fixed;inset:0;z-index:9;background:rgba(20,14,50,.94);color:#fff;font:800 22px "Baloo 2",Arial,sans-serif;text-align:center;align-items:center;justify-content:center;flex-direction:column;gap:14px;padding:24px}
-  #rotate .ph{font-size:64px;animation:turn 1.6s ease-in-out infinite}
+  #rotate .ph{animation:turn 1.6s ease-in-out infinite}
   #rotate button{font:inherit;font-size:17px;border:0;border-radius:999px;padding:10px 20px;background:#7c4dff;color:#fff}
   @keyframes turn{0%,30%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
   @media (orientation:portrait) and (max-width:700px){#rotate.show{display:flex}}
 </style>
+<link rel="stylesheet" href="/a/_shared/ifg/pics.css?v=2">
 </head>
 <body data-no-nav>
 <div id="game"></div>
-<div id="rotate" class="show"><div class="ph">📱</div><div>Turn your phone sideways to play</div><small style="opacity:.75;font-size:15px">Поверните телефон горизонтально</small><button onclick="this.parentNode.classList.remove('show')">Play like this</button></div>
+<div id="rotate" class="show"><svg class="ph" width="56" height="84" viewBox="0 0 28 42" aria-hidden="true"><rect x="2" y="2" width="24" height="38" rx="4" fill="#fff" stroke="#7c4dff" stroke-width="3"/><circle cx="14" cy="35.500" r="1.800" fill="#7c4dff"/></svg><div>Turn your phone sideways to play</div><small style="opacity:.75;font-size:15px">Поверните телефон горизонтально</small><button onclick="this.parentNode.classList.remove('show')">Play like this</button></div>
 <script src="lib/phaser-3.90.0.min.js"></script>
 <script src="/app/pics-img.js?v=1"></script><script src="/app/pics.js?v=2"></script>
+<script src="/a/_shared/ifg/words.js?v=2"></script><script src="/a/_shared/ifg/pics.js?v=2"></script>
 <script src="art.js?v=2"></script>
-<script src="content.js?v=3"></script>
-<script src="game.js?v=3"></script>
+<script src="content.js?v=4"></script>
+<script src="game.js?v=4"></script>
 </body>
 </html>

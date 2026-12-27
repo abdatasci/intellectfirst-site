@@ -27,6 +27,11 @@
 .ifp-star{position:absolute;left:50%;top:45%;width:20px;height:20px;margin:-10px;background:#ffc21f;clip-path:polygon(50% 0,63% 34%,100% 36%,71% 59%,81% 95%,50% 74%,19% 95%,29% 59%,0 36%,37% 34%);animation:ifp-star .9s ease-out forwards;pointer-events:none}
 @keyframes ifp-in{from{transform:scale(.8);opacity:0}}@keyframes ifp-no{25%{transform:translateX(-9px)}50%{transform:translateX(8px)}75%{transform:translateX(-5px)}}
 @keyframes ifp-beat{50%{transform:scale(1.05)}}@keyframes ifp-star{from{transform:rotate(var(--a)) translateY(0) scale(.4)}to{transform:rotate(var(--a)) translateY(calc(var(--d)*-1)) scale(1.2);opacity:0}}
+/* put the words in order */
+.ifp-line{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0;min-height:52px;font-weight:800;font-size:clamp(20px,2.8vw,30px)}.ifp-line span{min-width:54px;height:48px;line-height:46px;padding:0 10px;text-align:center;border-bottom:4px solid #e9b98a}.ifp-line .in{border-radius:14px;background:#e4f5e2;border:2px solid #2f9d4c;color:#1d6b33;line-height:44px}
+.ifp-tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 12px}.ifp-t{min-width:64px;min-height:58px;padding:6px 18px 8px;border:0;border-radius:18px;background:#fff;color:inherit;font:800 clamp(20px,2.8vw,30px)/1.2 "IFG Kids","Baloo 2",sans-serif;box-shadow:0 0 0 4px #3a82dc,0 7px 0 4px #28589a;cursor:pointer;touch-action:manipulation}
+.ifp-t:active{transform:translateY(5px)}.ifp-t:disabled{opacity:.18;cursor:default}.ifp-t.no{animation:ifp-no .4s}.ifp-t.hint{box-shadow:0 0 0 6px #2f9d4c,0 7px 0 6px #1d6b33}.ifp-t:focus-visible{outline:5px solid #24324f;outline-offset:6px}
+.t-order .ifp-big img{width:min(34vw,24vh,240px)}
 /* upright phone: two pictures above, one below, so that each stays big */
 @media (max-width:600px) and (orientation:portrait){.ifp-in{padding:14px 12px}.ifp.is-pics.n3 .ifp-cards{grid-template-columns:repeat(4,1fr)}.ifp.is-pics.n3 .ifp-c{grid-column:span 2}.ifp.is-pics.n3 .ifp-c:nth-child(3){grid-column:2/span 2}.ifp-c img{max-height:26vh}.ifp.is-words .ifp-cards{grid-template-columns:1fr}.is-words.n2 .ifp-cards{grid-template-columns:1fr 1fr}.is-words .ifp-c{margin-bottom:9px;min-height:62px}.ifp-big img{width:min(66vw,34vh)}}
 /* phone held sideways */
@@ -37,3 +42,4 @@
 /* tablets and computers: everything grows */
 @media (min-width:760px) and (min-height:600px){.ifp-in{padding:26px 30px}.ifp{--gap:18px}.ifp-k{font-size:19px}.ifp-say{width:78px;height:78px;padding:17px}.ifp-n{min-width:40px;height:40px;border-radius:20px;font-size:22px;line-height:41px}.has-img.t-gap .ifp-big img,.has-img.t-talk .ifp-big img{width:min(34vh,300px)}}
 .ifp.calm *,.ifp.calm .ifp-in{animation:none!important;transition:none!important}
+@media (orientation:landscape) and (max-height:520px){.ifp-line{min-height:44px}.ifp-line span{height:42px;line-height:40px}.ifp-line .in{line-height:38px}.ifp-t{min-height:50px;padding:4px 16px 6px}.t-order.has-img .ifp-big{display:none}}

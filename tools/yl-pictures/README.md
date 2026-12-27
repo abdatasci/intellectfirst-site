@@ -3,8 +3,8 @@
 Asked for by the director on 27 December 2026 after playing Word Mine Movers on a phone: big clear pictures instead of small emojis and text-only choices.
 
 ## The pictures
-- `a/_shared/ifg/words/`: 294 of our own pictures (soft 3D clay on cream `#FFF6E3`, one thing, no written word on it). The first 90 are 288 px, the 204 newer ones 448 px.
-- The newer ones are modelled in code, so they cost nothing: `src/kit.js` (shapes and one jointed person), `src/list1.js` (animals, nature, places), `src/list2.js` (people, actions, feelings, clothes, food, things, vehicles), `src/studio.js` (light and camera).
+- `a/_shared/ifg/words/`: 305 of our own pictures (soft 3D clay on cream `#FFF6E3`, one thing, no written word on it). The first 90 are 288 px, the 215 newer ones 448 px.
+- The newer ones are modelled in code, so they cost nothing: `src/kit.js` (shapes and one jointed person), `src/list1.js` (animals, nature, places), `src/list2.js` (people, actions, feelings, clothes, food, things, vehicles), `src/list3.js` (words from the class games), `src/studio.js` (light and camera).
 - `npm install` in `tools/star-karts`, then `PLAYWRIGHT=… CHROME=… node render.mjs out kangaroo,field` draws PNG files. Save them as WebP in the words folder and add the word to the list in `words.js`.
 - A picture must not show its own word (a bank has coins on it, not "BANK").
 

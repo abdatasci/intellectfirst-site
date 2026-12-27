@@ -49,7 +49,11 @@
   /* ---------------- questions ---------------- */
   var BANKS = null;
   function loadBanks() { return BANKS ? Promise.resolve(BANKS) : fetch('/live/banks.json').then(function (r) { return r.json(); }).then(function (d) { BANKS = d.banks; return BANKS; }).catch(function () { BANKS = []; return BANKS; }); }
+  /* Starters, Movers and Flyers: big picture cards (a/_shared/ifg/pics.js), new words first, a second try instead of a wrong answer */
+  var YOUNG = function (lv) { return window.IFPic && LEVELS.indexOf(lv) < 3; }, HEARD = {};
+  function listen(lv) { return !YOUNG(lv) || HEARD[lv.id] ? Promise.resolve() : Promise.race([IFPic.heard(BANKS || [], lv.kq, 24).then(function (f) { HEARD[lv.id] = f; }), new Promise(function (ok) { setTimeout(ok, 2500); })]).catch(function () {}); }
   function questionsFor(lv) {
+    if (YOUNG(lv)) { var L = IFPic.pick(BANKS || [], lv.kq, 14, { canSay: HEARD[lv.id] || function () { return false; } }); if (L.length) return L; }
     var out = [];
     (BANKS || []).filter(function (b) { return lv.banks.indexOf(b.id) >= 0; }).forEach(function (b) {
       b.units.forEach(function (u) {
@@ -440,6 +444,10 @@
   }
   function opt(o) { var w = IFG_WORD(IFG_WORD.sign(o)); return w ? '<img src="' + w + '" alt="' + esc(IFG_WORD.sign(o)) + '" width="120" height="120">' : '<span>' + esc(o) + '</span>'; }
   function showQ(q, head, done) {
+    if (q.cards) {
+      $('#q').style.display = 'none';
+      return IFPic.ask(q, { level: LV.kq, speak: IFG.settings.get('voice') > 0, onRight: function () { sfx('ok'); IFG.haptic('win'); }, onWrong: function () { sfx('no'); IFG.haptic('no'); }, onDone: function (first) { R.asked++; if (first) { R.right++; R.gems++; } done(true, first); } });
+    }
     var m = String(q.p).match(/^((?:\p{Extended_Pictographic}|\p{Emoji_Presentation}|‍|️)+)\s*(.*)$/u);
     if (window.IFQuick) IFQuick.mark([q]);   // the shared question bank, when it is on the page: remembers what this player has had
     $('#qh').textContent = head; $('#qf').textContent = ''; $('#qf').className = 'q-fb';
@@ -463,7 +471,7 @@
   function ask() {
     if (!R.QS.length) return;
     var q = R.QS[R.qi++ % R.QS.length]; paused = true;
-    showQ(q, 'Gift box', function (ok) { $('#q').style.display = 'none'; paused = false; clock.getDelta(); if (ok) { R.me.turbo = 2.6; toast('Turbo!'); sfx('box'); } else { R.me.spin = 1.1; toast('Oops! ' + q.o[q.a]); } });
+    showQ(q, 'Gift box', function (ok, first) { $('#q').style.display = 'none'; paused = false; clock.getDelta(); if (ok) { R.me.turbo = first === false ? 1.5 : 2.6; toast(first === false ? 'Good try. Small turbo!' : 'Turbo!'); sfx('box'); } else { R.me.spin = 1.1; toast('Oops! ' + q.o[q.a]); } });
   }
   /* Race first: after the finish line, a pit stop of five questions. Two are about the race the player has just driven,
      the rest come from the level's question bank. */
@@ -472,7 +480,12 @@
     var winner = order[0].me ? 'I did!' : nm(order[0]), o1 = shuffle([winner].concat(names.filter(function (n) { return n !== winner; }).slice(0, 2)));
     var cap = function (w) { return w.charAt(0).toUpperCase() + w.slice(1); }, o2 = shuffle([pos].concat(shuffle([1, 2, 3, 4, 5, 6].filter(function (n) { return n !== pos; })).slice(0, 2))).map(function (n) { return cap(ORD[n]); });
     var list = [{ p: 'Who won the race?', o: o1, a: o1.indexOf(winner), say: 'Who won the race?', fb: order[0].me ? 'You won the race!' : nm(order[0]) + ' won the race.' }, { p: 'Where did you finish?', o: o2, a: o2.indexOf(cap(ORD[pos])), say: 'Where did you finish?', fb: 'You finished ' + ORD[pos] + '.' }];
-    for (var i = 0; i < 3 && R.QS.length; i++) list.push(R.QS[R.qi++ % R.QS.length]);
+    if (YOUNG(LV)) {   // the race questions as cards too: the drivers' faces, and the place on the podium
+      var who = order.slice(0, 3), F = who.map(function (x) { return { w: x.me ? 'me' : nm(x), img: FACES[x.d.id] || '' }; }), fi = shuffle([0, 1, 2]);
+      list = [{ t: 'talk', label: 'Your race', ask: 'Who won the race?', say: '', a: fi.indexOf(0), w: '', id: 'race:won', cards: fi.map(function (i) { return F[i]; }) }];
+      if (LEVELS.indexOf(LV) > 0) list.push({ t: 'talk', label: 'Your race', ask: 'Where did you finish?', say: '', a: o2.indexOf(cap(ORD[pos])), w: '', id: 'race:place', cards: o2.map(function (x) { return { w: x, img: '' }; }) });
+    }
+    for (var i = 0; i < (YOUNG(LV) ? 2 : 3) && R.QS.length; i++) list.push(R.QS[R.qi++ % R.QS.length]);
     var k = 0; narr('pit', 2);
     (function next() {
       if (k >= list.length) { $('#q').style.display = 'none'; return then(); }
@@ -565,7 +578,7 @@
   }
   $('#go').onclick = function () {
     var GO = $('#go'), label = GO.innerHTML; GO.textContent = 'Loading'; GO.disabled = true; $('#msg').textContent = ''; var back = function () { GO.innerHTML = label; GO.disabled = false; };
-    Promise.all([loadBanks(), loadOnline()]).then(function () {
+    Promise.all([loadBanks().then(function () { return listen(LV); }), loadOnline()]).then(function () {
       back(); IFG.wipe(startRace);
       if (MODE === 'online' && ONLINE && !ONLINE.ghosts.length) toast('You are the first online racer here!');
     }, function (e) { back(); $('#msg').textContent = typeof e === 'string' ? e : 'The race could not start. Check your internet and try again.'; });
@@ -637,7 +650,7 @@
   if (window.KARTSTART) KARTSTART.ready(); if (window.KARTLOAD) KARTLOAD.done();
   window.IFKART = {
     /* tests and pictures: stop the clock, then move the race by hand */
-    still: function (v) { still = v !== false; }, tick: function (sec, dt) { dt = dt || 1 / 30; for (var t = 0; t < sec; t += dt) frame(dt); renderer.render(scene, camera); return R && { phase: R.phase, t: R.t, pos: R.pos, lap: R.me.lap, dist: R.me.dist }; }, info: function () { return { calls: renderer.info.render.calls, tris: renderer.info.render.triangles, q: QL, eco: ECO, flat: !!FL, world: WORLDID, len: TRACK.len }; }, face: face, pause: pauseRace, world: function (w) { if (w) { WORLDID = w; worldShown = ''; } return WORLDID; }, finish: function () { R.me.dist = R.laps * TRACK.len - 6; R.me.lap = R.laps - 1; }, start: function (lv) { if (lv) LV = LEVELS.filter(function (l) { return l.id === lv; })[0] || LV; return loadBanks().then(startRace); }, state: function () { return R; }, ask: function () { ask(); }, mode: function (m) { if (m) MODE = m; return MODE; }, online: function (d) { if (d) ONLINE = d; return ONLINE; },
+    still: function (v) { still = v !== false; }, tick: function (sec, dt) { dt = dt || 1 / 30; for (var t = 0; t < sec; t += dt) frame(dt); renderer.render(scene, camera); return R && { phase: R.phase, t: R.t, pos: R.pos, lap: R.me.lap, dist: R.me.dist }; }, info: function () { return { calls: renderer.info.render.calls, tris: renderer.info.render.triangles, q: QL, eco: ECO, flat: !!FL, world: WORLDID, len: TRACK.len }; }, face: face, pause: pauseRace, world: function (w) { if (w) { WORLDID = w; worldShown = ''; } return WORLDID; }, finish: function () { R.me.dist = R.laps * TRACK.len - 6; R.me.lap = R.laps - 1; }, start: function (lv) { if (lv) LV = LEVELS.filter(function (l) { return l.id === lv; })[0] || LV; return loadBanks().then(function () { return listen(LV); }).then(startRace); }, state: function () { return R; }, ask: function () { ask(); }, mode: function (m) { if (m) MODE = m; return MODE; }, online: function (d) { if (d) ONLINE = d; return ONLINE; },
     /* for live.js */
     pin0: PIN0, levels: LEVELS, level: function () { return LV; }, driver: function () { return ME; }, menu: showMenu, fmt: fmt, esc: esc, toast: toast,
     save: function (k, v) { if (arguments.length > 1) { SAVE[k] = v; store.set('ifkart', SAVE); } return SAVE[k]; },
