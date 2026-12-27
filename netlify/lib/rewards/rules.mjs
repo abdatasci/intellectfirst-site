@@ -51,6 +51,6 @@ export function schoolEvents(sid, rec, today, tests = [], R = RULES) {
   }
   for (const t of tests) add(`test:${t.code}`, 'test', t.day, R.pay.test, t.at);   // already checked by testcentre.mjs; nothing in a school record can add one
   const task = {}; for (const a of rec.ielts || []) if (a.sid === sid && a.skill === 'writing' && a.checkedBy && a.band != null && (!task[a.taskId] || a.at < task[a.taskId].at)) task[a.taskId] = a;   // one payment per task, however often it is written
-  for (const a of Object.values(task)) add(`ielts:writing:${a.taskId}`, 'ielts', String(a.at).slice(0, 10), R.pay.ielts);
+  for (const a of Object.values(task)) { const t = Date.parse(a.at); if (Number.isFinite(t)) add(`ielts:writing:${a.taskId}`, 'ielts', new Date(t + 5 * 3600e3).toISOString().slice(0, 10), R.pay.ielts, new Date(t).toISOString()); }   // the day in Kostanay
   return out.sort((a, b) => a.day < b.day ? -1 : a.day > b.day ? 1 : a.id < b.id ? -1 : 1);
 }

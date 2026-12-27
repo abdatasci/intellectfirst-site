@@ -10,7 +10,7 @@ const SETS = {   // [question, options, right answer]
 };
 export const SET_IDS = Object.keys(SETS);
 export async function start(uid, set) {
-  const S = Object.hasOwn(SETS, set || '') && SETS[set]; if (!S) throw err('set');
+  const S = typeof set === 'string' && Object.hasOwn(SETS, set || '') && SETS[set]; if (!S) throw err('set');
   const day = dayOf(); await change(`p/${uid}/${day}`, n => { if ((n || 0) >= RULES.practice.startsPerDay) throw err('rest', 429); return (n || 0) + 1; });
   const id = randomBytes(18).toString('base64url'); await putNew('t/' + id, { uid, set, at: clock.now(), used: false });
   return { ticket: id, title: S.title, questions: S.qs.map(([q, options]) => ({ q, options })) };
@@ -24,5 +24,5 @@ export async function finish(uid, id, answers) {
   await change('t/' + id, x => { if (x.used === send) return undefined; if (x.used) throw err('used', 409); return { ...x, used: send, pct }; });   // one ticket, one result: a second send stops here (and a crash after this line pays nothing, never twice)
   const day = dayOf(t.at);
   const got = pct >= RULES.practice.pass ? (await award(uid, { id: `practice:${t.set}:${day}`, kind: 'practice', day, at: new Date(t.at).toISOString(), points: RULES.pay.practice }, 'practice')).entry : null;   // each set pays once a day
-  return { right, of: qs.length, pct, counted: !!got };
+  return { right, of: qs.length, pct, counted: !!got && got.pts > 0 };
 }

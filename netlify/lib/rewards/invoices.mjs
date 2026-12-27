@@ -15,8 +15,8 @@ export const toPay = i => i.fee - i.disc - (i.reward && !i.reward.void ? i.rewar
 const what = i => [i.id, i.sid, i.month, i.kind, i.fee, i.disc, i.reward ? [i.reward.request, i.reward.points, i.reward.basisPoints, i.reward.fee, i.reward.amount] : null, i.fee - i.disc - (i.reward ? i.reward.amount : 0)];
 const sealed = async i => createHmac('sha256', await secret('invoice')).update(JSON.stringify(what(i))).digest('base64url');
 /** Is an invoice that left the draft still what it was at that moment? One from before there were seals has nothing to compare. */
-export const intact = async i => i.seal ? i.seal.sig === await sealed(i) : i.status !== 'issued';
-export async function create(w, i) { if (!okId(i.id) || !Number.isInteger(i.fee) || i.fee <= 0) throw err('invoice'); await DB.putNew(K(w, i.id), { disc: 0, status: 'draft', kind: 'renewal', reward: null, fence: {}, ...i }); return find(w, i.id); }
+export const intact = async i => i.seal ? i.seal.sig === await sealed(i) : i.status === 'draft' || (i.v !== 2 && i.status !== 'issued');
+export async function create(w, i) { if (!okId(i.id) || !Number.isInteger(i.fee) || i.fee <= 0) throw err('invoice'); await DB.putNew(K(w, i.id), { v: 2, disc: 0, status: 'draft', kind: 'renewal', reward: null, fence: {}, ...i }); return find(w, i.id); }
 
 /** Why this invoice cannot take the coupon, or '' when it can. Somebody else's invoice looks the same as one that does not exist. */
 export function refuse(i, c) {

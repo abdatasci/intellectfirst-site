@@ -22,20 +22,21 @@ export function counts(list, ev) {
   return isOn(list) && list.some(x => x.from <= a && (x.to === null || b <= x.to));
 }
 const boss = who => { if (!who || who.role !== 'director') throw err('role', 403); }, note = (r, who, did, from) => [...((r && r.log) || []), { at: new Date(clock.now()).toISOString(), by: who.uid, did, ...(from ? { from } : {}) }];
-/** from: now or later, by the server's clock. A start that has not come yet can be moved; one that has passed cannot. */
+/** from: 'now' or later, by the server's clock. A start that has not come yet can be moved; one that has passed cannot. */
 export async function setStart(scope, who, from) {
-  boss(who); const now = clock.now(); if (!whole(from) || from < now) throw err('start-past', 409);
+  boss(who); const now = clock.now(), asap = from === 'now'; if (asap) from = now; if (!whole(from) || from < now) throw err('start-past', 409);
   return change(K(scope), r => {
-    const list = readSpans(scope, r), last = list.at(-1); if (last && last.to === null) { if (last.from === from) return undefined; if (last.from <= now) throw err('start-fixed', 409); list.pop(); }
+    const list = readSpans(scope, r), last = list.at(-1); if (last && last.to === null) { if (last.from === from || (asap && last.from <= now)) return undefined; if (last.from <= now) throw err('start-fixed', 409); list.pop(); }
     if (list.length && from < list.at(-1).to) throw err('start-past', 409);
     return { ...(r && r.rehearsal ? { rehearsal: true } : {}), spans: [...list, { from, to: null }], log: note(r, who, 'start', from) };
   });
 }
-/** Off from now on. Points that were counted stay, a corrected mark still takes points back, and open requests can still be refused or cancelled. */
+/** Off from now on. Points that were counted stay, a corrected mark still takes points back, and open requests can still be refused or cancelled.
+    It always writes, also when nothing is on: a start whose answer got lost can then not arrive afterwards. */
 export const stop = (scope, who) => { boss(who); return change(K(scope), r => {
-  const now = clock.now(), list = readSpans(scope, r), last = list.at(-1); if (!last || last.to !== null) return undefined;
-  return { ...r, spans: last.from > now ? list.slice(0, -1) : [...list.slice(0, -1), { ...last, to: now }], log: note(r, who, 'stop') }; }); };
+  const now = clock.now(), list = readSpans(scope, r), last = list.at(-1); const open = last && last.to === null;
+  return { ...r, spans: !open ? list : last.from > now ? list.slice(0, -1) : [...list.slice(0, -1), { ...last, to: now }], log: note(r, who, 'stop') }; }); };
 /** A test world can pretend that it started long ago, because its made-up lessons lie in the past. Only in a test world, only once, only before any other start. */
 export const rehearse = (scope, who, days = 400) => { boss(who); if (!scope.startsWith('demo-')) throw err('rehearsal', 403);
-  return change(K(scope), r => { if (r) { if (r.rehearsal) return undefined; throw err('start-fixed', 409); } return { rehearsal: true, spans: [{ from: Math.floor(clock.now() - days * DAY), to: null }], log: note(r, who, 'rehearsal') }; }); };
+  return change(K(scope), r => { if (readSpans(scope, r).length) { if (r.rehearsal) return undefined; throw err('start-fixed', 409); } return { rehearsal: true, spans: [{ from: Math.floor(clock.now() - days * DAY), to: null }], log: note(r, who, 'rehearsal') }; }); };
 export const firstDay = list => list.length ? dayOf(list[0].from) : '';

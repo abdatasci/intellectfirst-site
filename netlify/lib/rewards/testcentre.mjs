@@ -37,8 +37,9 @@ export function completion(test, results, uids, { now, isKnown }) {
   return g.pct >= LIMITS.pass ? { ok: true, event: { code: test.code, at: new Date(r.t).toISOString(), pct: g.pct } } : { ok: false, why: 'below-pass', pct: g.pct };
 }
 /** Reads the records and checks every test this student has taken since `from` (ISO). read: { get(key), keys(prefix) }; there is no way to write. */
-export async function completions(read, uids, { now, from, isKnown }) {
-  const codes = new Set(); for (const u of uids) for (const x of ((await read.get('u/' + u)) || {}).taken || []) if (x && CODE.test(x.code || '') && !(when(x.at) < when(from))) codes.add(x.code);
-  const out = await Promise.all([...codes].map(async code => { const [t, ks] = await Promise.all([read.get('t/' + code), read.keys(`r/${code}/`)]); return completion(t, await Promise.all(ks.map(read.get)), uids, { now, isKnown }); }));
+export async function completions(read, uids, { now, from, isKnown, also = [] }) {
+  const codes = new Set(also.filter(c => CODE.test(c))); for (const u of uids) for (const x of ((await read.get('u/' + u)) || {}).taken || []) if (x && CODE.test(x.code || '') && !(when(x.at) < when(from))) codes.add(x.code);
+  const out = await Promise.all([...codes].map(async code => { const [t, ks] = await Promise.all([read.get('t/' + code), read.keys(`r/${code}/`)]), rs = await Promise.all(ks.map(read.get)); if (rs.some(r => !r || r.code !== code)) return { ok: false, why: 'record' };   // a try that cannot be read could have been the first one
+    return completion(t, rs, uids, { now, isKnown }); }));
   return out.filter(x => x.ok).map(x => x.event);
 }

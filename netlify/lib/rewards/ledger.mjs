@@ -15,7 +15,8 @@ const plus = (o, k, v) => { o[k] = (o[k] || 0) + v; };
 /** Add one entry to a running total. Pure. */
 export function fold(s, e) {
   s.n = e.seq; s.hash = e.hash; s.pts += e.pts; s.held += e.held;
-  if (e.type === 'award') { s.ev[e.ref] = { on: true, pts: e.pts, asked: e.asked, turn: e.turn, day: e.day, kind: e.kind }; plus(s.day, e.day, e.pts); plus(s.mon, e.day.slice(0, 7), e.pts); }
+  if (e.type === 'award') { s.ev[e.ref] = { on: true, pts: e.pts, asked: e.asked, turn: e.turn, day: e.day, kind: e.kind, when: e.when }; plus(s.day, e.day, e.pts); plus(s.mon, e.day.slice(0, 7), e.pts); }
+  if (e.type === 'adjust') { const a = s.ev[e.ref], now = a.pts + e.pts; plus(s.day, a.day, -a.pts); plus(s.mon, a.day.slice(0, 7), -a.pts); Object.assign(a, { pts: now, asked: e.asked, day: e.day, when: e.when }); plus(s.day, e.day, now); plus(s.mon, e.day.slice(0, 7), now); }
   if (e.type === 'reverse') { const a = s.ev[e.ref]; a.on = false; plus(s.day, a.day, e.pts); plus(s.mon, a.day.slice(0, 7), e.pts); }
   // red: month → the one request that has this month's discount, so a second one for the same month cannot be held
   if (e.type === 'hold') { s.open[e.ref] = { pts: e.held, month: e.month }; s.red[e.month] = e.ref; }
@@ -30,8 +31,8 @@ const sign = async o => createHmac('sha256', await secret('ledger')).update(JSON
 /** The wallet now. Stops with "integrity" when the shortcut and the entries disagree, so nothing is ever added to a damaged wallet. */
 export async function load(uid) {
   const { sig, ...s } = (await get('h/' + uid)) || blank(); if (s.n && sig !== await seal(s)) throw err('integrity', 409);
-  if (s.n) { const last = await get(K(uid, s.n)); if (!last || last.hash !== s.hash || last.hash !== await seal(last)) throw err('integrity', 409); }
-  for (;;) { const e = await get(K(uid, s.n + 1)); if (!e) return s; if (e.prev !== s.hash || e.hash !== await seal(e)) throw err('integrity', 409); fold(s, e); }
+  if (s.n) { const last = await get(K(uid, s.n)); if (!last || last.uid !== uid || last.seq !== s.n || last.hash !== s.hash || last.hash !== await seal(last)) throw err('integrity', 409); }
+  for (;;) { const e = await get(K(uid, s.n + 1)); if (!e) return s; if (e.uid !== uid || e.seq !== s.n + 1 || e.prev !== s.hash || e.hash !== await seal(e)) throw err('integrity', 409); fold(s, e); }
 }
 /** make(wallet) → the entry to add, or null for "nothing to do". It runs again after every clash, against the newest history. */
 async function append(uid, make) {
@@ -49,17 +50,24 @@ async function append(uid, make) {
 }
 
 /** Pay one verified event, once. The points are cut to what is left of the day and month limits; the result is final, even when it is 0.
-    An event from before the start date, or while the wallet is off, pays nothing. One that was paid before can be corrected at any time. */
-export const award = async (uid, ev, by) => {
+    An event from before the start date, or while the wallet is off, pays nothing. One that was paid before can be corrected at any time,
+    as long as it is still the same event on the same day.
+    change: the event is paid already, but its record has changed (another mark, another day). Then ONE entry holds the difference, so that nobody can
+    see the wallet between "taken back" and "given again". */
+const same = (a, ev) => a.day === ev.day && (a.when || '') === (ev.at || '');
+const given = async (uid, ev, by, change) => {
   if (!mayPay(ev.kind) || !String(ev.id).startsWith(ev.kind + ':') || !Number.isInteger(ev.points) || ev.points < 1 || ev.points > RULES.pay[ev.kind] || !/^\d{4}-\d{2}-\d{2}$/.test(ev.day || '') || ev.day > dayOf()) throw err('event');   // the last gate: whatever code calls this, an unknown source or a larger amount pays nothing
   if (ev.at !== undefined) { const t = Date.parse(ev.at); if (!(t <= clock.now()) || dayOf(t) !== ev.day) throw err('event'); }
   const on = await spans(scopeOf(uid));
   return append(uid, s => {
-  const had = s.ev[ev.id]; if (had ? had.on : !counts(on, ev)) return null;
-  const month = ev.day.slice(0, 7), left = Math.max(0, Math.min(RULES.dayMax - (s.day[ev.day] || 0), RULES.monthMax - (s.mon[month] || 0))), pts = Math.min(ev.points, left);
-  return { type: 'award', ref: ev.id, kind: ev.kind, day: ev.day, pts, asked: ev.points, turn: (had ? had.turn : 0) + 1, by };
+  const had = s.ev[ev.id], edit = change && had && had.on; if (had && had.on && (!edit || (had.asked === ev.points && same(had, ev)))) return null;
+  if (!(had && same(had, ev)) && !counts(on, ev)) return edit ? { type: 'reverse', ref: ev.id, kind: had.kind, day: had.day, pts: had.pts ? -had.pts : 0, by, why: 'mark changed' } : null;
+  const month = ev.day.slice(0, 7), mine = k => edit && had.day.startsWith(k) ? had.pts : 0, left = Math.max(0, Math.min(RULES.dayMax - (s.day[ev.day] || 0) + mine(ev.day), RULES.monthMax - (s.mon[month] || 0) + mine(month))), pts = Math.min(ev.points, left);
+  if (edit) return { type: 'adjust', ref: ev.id, kind: ev.kind, day: ev.day, pts: pts - had.pts, asked: ev.points, ...(ev.at ? { when: ev.at } : {}), by, why: 'mark changed' };
+  return { type: 'award', ref: ev.id, kind: ev.kind, day: ev.day, pts, asked: ev.points, turn: (had ? had.turn : 0) + 1, ...(ev.at ? { when: ev.at } : {}), by };
   });
 };
+export const award = (uid, ev, by) => given(uid, ev, by, false);
 /** The record behind an award changed: take the points back with a new entry. The balance may go below 0 when they were already used. */
 export const reverse = (uid, ref, by, why) => append(uid, s => { const a = s.ev[ref]; return a && a.on ? { type: 'reverse', ref, kind: a.kind, day: a.day, pts: a.pts ? -a.pts : 0, by, why } : null; });
 
@@ -70,7 +78,7 @@ export async function sync(uid, events, today) {
   const want = new Map(events.map(e => [e.id, e])), s = await load(uid), from = new Date(Date.parse(today) - RULES.backDays * 864e5).toISOString().slice(0, 10); let added = 0;
   for (const [ref, a] of Object.entries(s.ev)) if (a.on && FROM_RECORDS.includes(a.kind) && a.day >= from) {
     if (added >= STEP) return { added, more: true };
-    const w = want.get(ref); if (!w || w.points !== a.asked || w.day !== a.day) added += (await reverse(uid, ref, 'records', w ? 'mark changed' : 'record withdrawn')).entry ? 1 : 0;
+    const w = want.get(ref); if (!w) added += (await reverse(uid, ref, 'records', 'record withdrawn')).entry ? 1 : 0; else if (w.points !== a.asked || w.day !== a.day || (a.when && a.when !== w.at)) added += (await given(uid, w, 'records', true)).entry ? 1 : 0;
   }
   const now = await load(uid); for (const e of events) { if (now.ev[e.id] && now.ev[e.id].on) continue; if (added >= STEP) return { added, more: true }; if ((await award(uid, e, 'records')).entry) added++; }
   return { added, more: false };
@@ -108,6 +116,7 @@ export async function audit(uid) {
     if (e.prev !== s.hash) bad.push(`entry ${e.seq}: does not follow the one before`);
     if (e.hash !== await seal(e)) bad.push(`entry ${e.seq}: changed after it was written`);
     if (e.type === 'award') { if (paid[e.ref]) bad.push(`entry ${e.seq}: ${e.ref} paid twice`); paid[e.ref] = 1; if (e.pts < 0 || e.pts > Math.max(...Object.values(RULES.pay))) bad.push(`entry ${e.seq}: amount out of range`); }
+    if (e.type === 'adjust' && !paid[e.ref]) bad.push(`entry ${e.seq}: changes something that is not paid`);
     if (e.type === 'reverse') paid[e.ref] = 0;
     try { fold(s, e); } catch { bad.push(`entry ${e.seq}: has nothing to act on`); }
   }

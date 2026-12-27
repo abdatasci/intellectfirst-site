@@ -137,6 +137,8 @@ Nothing counts until a start is set (`start.mjs`). There is no start by default,
   Kostanay, because nobody can tell whether a lesson on the day of the start was before it.
 - While the wallet is switched off nothing is added, requested, checked, approved or used, and that time never counts later. Corrections still take points
   back, and a request can still be refused or cancelled.
+- Stop is always written down, also when nothing is on, so that a start whose answer was lost cannot arrive afterwards.
+- A record that changes its time or day is checked against the start again. An essay belongs to its day in Kostanay.
 - A test world can "rehearse": pretend that it began long ago, because its made-up lessons lie in the past. That works in a test world only.
 
 ## From points to a discount
@@ -155,10 +157,12 @@ applied → returned also when used points were taken back while the invoice was
 - Rules changed before approval: the request has to be made again. After approval: the coupon keeps what was approved. Switched off: nothing can be used.
 - The storage has no transaction over several records. The request is locked first (`applying`, with an attempt number), then the invoice, then the
   wallet. The invoice decides. A failed write is rolled back, and the failed attempt can never be written later: it is closed on the invoice before the
-  coupon is free again. One attempt has a time limit (`applyMinutes`); after it the student's next step or **Repair** closes it. **Check the books** compares wallets, requests, invoices and the monthly total.
+  coupon is free again. One attempt has a time limit (`applyMinutes`); after it the student's next step or **Repair** closes it. Neither of them ever
+  writes a discount: they only finish one that is on the invoice already, or free the coupon. A try never lasts longer than the coupon. **Check the books** compares wallets, requests, invoices and the monthly total.
 - Invoices go draft → issued → paid → refunded. A coupon goes on or off a draft only. Leaving the draft seals amount, discount and total; **Check the
   books** finds any later change. The marks are read again just before an invoice is issued.
-- Used points are taken back when a mark is corrected. If the balance and the points on hold no longer cover them, coupons are taken off drafts, the newest
+- Used points are taken back when a mark is corrected. A changed mark is one entry (`adjust`) with the difference, so nobody sees the wallet between "taken
+  back" and "given again". A coupon comes off only after the student's records have just been read to the end. If the balance and the points on hold no longer cover them, coupons are taken off drafts, the newest
   first, and the academy's monthly promise becomes free. An issued invoice stays: the balance stays below zero and blocks new requests.
 - The discount is a multiple of `roundStep`, rounded `down` or to the `nearest`, never above the limit. A coupon keeps the rounding it was approved with.
 - An approval that stopped half way keeps its place in the monthly limit until somebody approves again or refuses. The check names it.
@@ -186,8 +190,21 @@ There is no migration script, and none is needed. A record without the new field
 | an invoice with status `open` | takes no coupon, because nobody knows whether the family has seen it; a person can still mark it paid or cancelled |
 | an old request or coupon | readable, its signature and amount stay valid; usable only after a start and only on a draft |
 
-The test compares every record byte for byte before and after reading, syncing, checking and repairing. Going back to the first version: do it only while no
-coupon is on an invoice, because that version does not know drafts, issued invoices or the start date and would count records of the last 45 days.
+The test compares every record byte for byte before and after reading, syncing, checking and repairing.
+
+**A store for real accounts must start empty.** Points that a test store collected before a start date existed stay in it, and a start does not remove them.
+
+**Going back to the first version** is safe only when both are true: no coupon is approved, being used or on an invoice, and the functions of this version no
+longer run. The first version does not know drafts, issued invoices, the start date or the `adjust` entry: it refuses coupons approved here (`integrity`)
+and would count records of the last 45 days although the wallet is stopped. Better: stop, and repair forwards.
+
+## Known limits, accepted for the test version
+
+- The seal of an invoice covers amount, discount and total, not its status or the name of the test world.
+- Two tries of one test kept with exactly the same time are ordered by their random ids.
+- The signing key of the test version lies beside the data. It shows mistakes, not an attacker who can write to the store (see 3 below).
+- Anybody who can open a test version can enter as any made-up person, the director included.
+- Points cut by the daily or monthly limit are not added later when room appears.
 
 ## Still to be shown before anything real
 

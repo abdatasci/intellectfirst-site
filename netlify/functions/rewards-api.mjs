@@ -52,8 +52,8 @@ export default async (req, context) => {
 
     // the student: everything is about the signed-in account; an id, amount or balance in the request is never used
     if (path === 'me') return json(await me(p, T));
-    if (path === 'history') return json({ entries: (await L.entries(p.uid)).reverse().slice(0, 50).filter(e => T.enabled || ['award', 'reverse'].includes(e.type)).map(e => ({ at: e.at, type: e.type, kind: e.kind, day: e.day, points: e.pts })) });
-    const recount = async s => { const r = await L.sync(s.uid, schoolEvents(s.sid, rec, today, await D.testEvents(w, s)), today); if (!r.more) await R.tidy(w, s.uid).catch(e => console.error('rewards tidy', e.code || e.message)); return r; };
+    if (path === 'history') return json({ entries: (await L.entries(p.uid)).reverse().slice(0, 50).filter(e => T.enabled || ['award', 'reverse', 'adjust'].includes(e.type)).map(e => ({ at: e.at, type: e.type, kind: e.kind, day: e.day, points: e.pts })) });
+    const recount = async (s, tidy = true) => { const r = await L.sync(s.uid, schoolEvents(s.sid, rec, today, await D.testEvents(w, s)), today); if (!r.more && tidy) await R.tidy(w, s.uid, true).catch(e => console.error('rewards tidy', e.code || e.message)); return r; };
     if (path === 'sync') return json(await recount(p));
     if (path === 'practice/start') return json(await P.start(p.uid, b.set));
     if (path === 'practice/finish') return json(await P.finish(p.uid, b.ticket, b.answers));
@@ -71,12 +71,12 @@ export default async (req, context) => {
     if (path === 'wallet') { const s = people.find(x => x.uid.split('-').pop() === url.searchParams.get('who')); if (!s) throw err('student', 404); return json({ name: s.name, entries: (await L.entries(s.uid)).reverse().slice(0, 200) }); }
     if (path === 'check') return json(await R.check(T, w, p, b.id));
     if (path === 'decide') { if (typeof b.approve !== 'boolean') throw err('approve'); return json(await R.decide(T, w, p, b.id, b.approve, b.why)); }
-    if (path === 'invoice/status' && b.status === 'issued') { const i = await I.find(w, b.id), s = i && people.find(x => x.sid === i.sid); if (s) while ((await recount(s)).more); return json(bill(await R.issue(w, b.id))); }   // the marks are read again first
+    if (path === 'invoice/status' && b.status === 'issued') { const i = await I.find(w, b.id), s = i && people.find(x => x.sid === i.sid); if (s) while ((await recount(s)).more); return json(bill(await R.issue(w, b.id, true))); }   // the marks are read again first
     if (path === 'invoice/status') { const i = await I.setStatus(w, b.id, b.status); await R.settle(w, b.id); return json(bill(await I.find(w, i.id))); }
     if (path === 'invoice/discount') return json(bill(await I.setDiscount(w, b.id, b.disc)));
     if (path === 'demo/terms') return json(await D.setTerms(w, b.terms ?? null));
     if (path === 'demo/start') return json(await D.begin(w, p, b.how));
-    if (path === 'repair') return json({ did: await R.repair(w) });
+    if (path === 'repair') { const done = new Set(); for (const s of people) try { const x = await L.load(s.uid); if (x.pts + x.held >= 0) continue; while ((await recount(s, false)).more); done.add(s.uid); } catch (e) { console.error('rewards recount', e.code || e.message); } return json({ did: await R.repair(w, uid => done.has(uid)) }); }
     if (path === 'reconcile') {
       const bad = []; for (const s of people) bad.push(...(await L.audit(s.uid)).bad.map(x => `${s.name}: ${x}`));
       try { bad.push(...await R.auditRequests(T, w)); } catch (e) { if (e.code !== 'integrity') throw e; bad.push('requests not compared: a wallet is damaged'); }

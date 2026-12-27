@@ -13,6 +13,7 @@ months of made-up lessons; Director → type invented money settings (kept in th
     npm install
     node --import ./tests/qa/rewards/register.mjs tests/qa/rewards/server.test.mjs    # about 30 seconds; REWARDS_TRY_TERMS='{…}' for other settings
     node --import ./tests/qa/rewards/register.mjs tests/qa/rewards/two-step.test.mjs  # start date, time limit, issued invoices, coupons taken off drafts, rounding, old records; ROUNDS=250 for more random rounds
+    node --import ./tests/qa/rewards/register.mjs tests/qa/rewards/review.test.mjs    # every fault the independent review of 27 Dec 2026 found
     node tests/qa/rewards/storage.test.mjs                                            # the real @netlify/blobs client against a stand-in on this computer; about 35 seconds
     node --import ./tests/qa/investor-access/register.mjs tests/qa/rewards/testcentre.test.mjs    # the Test Centre check, also on records of the real tests-api.mjs
     node scripts/build.mjs                                                            # do not commit netlify/lib/public-kb.json

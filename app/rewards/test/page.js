@@ -69,7 +69,7 @@
     if (boss) act($('#rec'), async function () { var r = await call('reconcile'); $('#recout').innerHTML = r.ok ? '<p class="ok">Everything matches (' + r.wallets + ' wallets, ' + r.invoices + ' made-up invoices).</p>' : '<ul>' + r.problems.map(function (x) { return '<li class="bad">' + esc(x) + '</li>'; }).join('') + '</ul>'; });
   }
   function line(e) {
-    var what = e.type === 'award' ? NAME[e.kind] + ' · ' + e.day : e.type === 'reverse' ? 'Taken back: ' + NAME[e.kind] + ' · ' + e.day : e.type === 'hold' ? 'On hold for a request' : e.type === 'release' ? 'Hold released' : e.type === 'refund' ? 'Returned: ' + (e.why || '') : 'Used for a coupon (test only)';
+    var what = e.type === 'award' ? NAME[e.kind] + ' · ' + e.day : e.type === 'adjust' ? 'Changed: ' + NAME[e.kind] + ' · ' + e.day : e.type === 'reverse' ? 'Taken back: ' + NAME[e.kind] + ' · ' + e.day : e.type === 'hold' ? 'On hold for a request' : e.type === 'release' ? 'Hold released' : e.type === 'refund' ? 'Returned: ' + (e.why || '') : 'Used for a coupon (test only)';
     return '<li class="row"><span><b>#' + e.seq + '</b> ' + esc(what) + '<br><small>' + esc(e.at.slice(0, 16).replace('T', ' ')) + ' UTC · ' + esc(e.why || (e.type === 'award' ? (e.pts < e.asked ? 'limit reached' : 'from the ' + (e.by === 'records' ? 'school’s records' : 'practice round')) : 'request')) + '</small></span><b>' + (e.pts > 0 ? '+' : '') + e.pts + '</b></li>';
   }
   async function show() {
