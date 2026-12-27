@@ -77,6 +77,11 @@ async function step(name, fn) { try { await fn(); ok(name); } catch (e) { bad(na
 const assign = (pg, id) => pg.evaluate(id => fetch('/api/school/placement/assign', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id }) }).then(r => r.json()), id);
 
 // 1. New adult: pending dashboard -> placement B2 -> first course -> first lesson link
+// A course is in an app when the page names it and its content is there to load (scripts/app-split.mjs), or the page loads its script.
+// English File, KET and PET (ef: true) have no content file: the server gives their units.
+const inApp = (app, id) => { const h = fs.readFileSync(`dist/app/${app}/index.html`, 'utf8'), o = /\/app\/content\/outline-\w+\.js/.exec(h); if (!o) return h.includes(`courses/${id}.js`);
+  let list; new Function('IFX', 'IFX_PIC', fs.readFileSync('dist' + o[0], 'utf8'))({ outline: l => { list = l; } }, { add() {} }); const c = list.find(x => x.id === id);
+  return !!c && c.units.length > 0 && (c.ef === true || JSON.parse(fs.readFileSync(`dist/app/content/${id}.json`, 'utf8')).units.length === c.units.length); };
 await step('new learner sees "Find the right level" and a placement button, no course picker', async () => {
   const pg = await page('newAdult'); await home(pg); await shot(pg, '1-new-pending');
   assert.match(await pg.textContent('.hq-course-card'), /Find the right level/);
@@ -92,7 +97,7 @@ await step('placement B2 (overall 4.5) selects General English B2 and nothing el
   await home(pg); await shot(pg, '2-new-assigned');
   assert.match(await pg.textContent('.hq-course-card'), /Placement: B2/);
   const href = await pg.getAttribute('.hq-course-card a.mycrs', 'href'); assert.equal(href, '/app/general/#/course/ge-b2');
-  assert.ok(fs.existsSync('dist/app/general/index.html') && fs.readFileSync('dist/app/general/index.html', 'utf8').includes('ge-b2'), 'first lesson target exists');
+  assert.ok(inApp('general', 'ge-b2'), 'first lesson target exists');
   await pg.context().close();
 });
 await step('retake does not overwrite the assigned course', async () => {
@@ -144,7 +149,7 @@ await step('kids and exam course cards open their own course in IF App', async (
   FIX.parent.profile.study = Object.keys(want).slice(3); await home(pg);
   hrefs = hrefs.concat(await pg.$$eval('.hq-course-card a.mycrs', a => a.map(x => x.getAttribute('href'))));
   assert.deepEqual(hrefs, Object.values(want).map(id => (id === 'pet' || id === 'ket' ? '/app/ielts/' : '/app/kids/') + '#/course/' + id));
-  for (const id of Object.values(want)) { const app=fs.readFileSync('dist/app/'+(id==='pet'||id==='ket'?'ielts':'kids')+'/index.html','utf8'); assert.ok(app.includes(`courses/${id}.js`), `${id} loads in its dedicated app`); }
+  for (const id of Object.values(want)) { assert.ok(inApp(id === 'pet' || id === 'ket' ? 'ielts' : 'kids', id), `${id} loads in its dedicated app`); }
   await pg.context().close();
 });
 // 4. Legacy coursebook IDs survive the picker
