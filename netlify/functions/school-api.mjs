@@ -30,7 +30,7 @@ import { adoptBot, sendLogin, unlinkedMatch, chatOf } from '../lib/logins.mjs';
 import { openTasks, dismissTask } from '../lib/tasks.mjs';
 import { libraryRoute } from '../lib/library.mjs';
 import { teaching as teachingHours, adminHours, shift as workShift, addManual as addWork, removeEntry as removeWork, teamAdmin } from '../lib/hours.mjs';
-import { lessonsOn, loadLog, withEntry, checkIn, saveRegister, setCancelled, correct, since as checkSince, monthLessons, punctuality, classAttendance, today as todayStr, GRACE_MIN, EARLY_MIN } from '../lib/lessons.mjs';
+import { uncancel, lessonsOn, loadLog, withEntry, checkIn, saveRegister, setCancelled, correct, since as checkSince, monthLessons, punctuality, classAttendance, today as todayStr, GRACE_MIN, EARLY_MIN } from '../lib/lessons.mjs';
 
 const S = () => getStore({ name: 'school', consistency: 'strong' });
 const U = () => getStore({ name: 'ielts', consistency: 'strong' });
@@ -1301,7 +1301,7 @@ export default async (req) => {
       await saveChanges(CH);
       if (b.notify !== false) told = await tellLesson(c, lang => LCH[lang].move(c, { date: l.date, start: l.start }, to, note));
     } else if (b.action === 'restore') {
-      delete CH.cancel[orig]; delete CH.moves[orig]; await saveChanges(CH);
+      delete CH.cancel[orig]; delete CH.moves[orig]; await saveChanges(CH); await uncancel(orig);
       if (b.notify !== false) told = await tellLesson(c, lang => LCH[lang].back(c, origL));
     } else return fail(400, 'action');
     // the lesson's own teacher (or the cover teacher), when someone else changed it

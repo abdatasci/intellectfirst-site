@@ -21,6 +21,7 @@ import { refuseDoc } from '../lib/payguard.mjs';
 import { applyTimetable } from '../lib/migrate.mjs';
 import { isInvestor } from '../lib/investor-wall.mjs';
 import { saveRegister } from '../lib/lessons.mjs';
+import { pkgSize } from '../lib/pkgsize.mjs';
 import { loadStudents, saveStudents } from '../lib/students.mjs';
 
 const COLLS = ['students', 'groups', 'attendance', 'payments', 'expenses', 'settings', 'staff', 'results', 'access', 'mine'];
@@ -39,7 +40,7 @@ function paymentAlerts(G, S, Att, P, today) {
   const out = [];
   for (const [g, gr] of Object.entries(G).sort()) {
     if (g === 'ind' || g === 'indn' || !(gr.dates || []).length) continue;
-    const size = +gr.pkg || (g === 'ielts' || g === 'st' ? 12 : 8), dates = [...gr.dates].sort(), ps = gr.ps || dates[0];
+    const dates = [...gr.dates].sort(), ps = gr.ps || dates[0], size = pkgSize(g, gr, ps);
     const done = dates.filter(d => d >= ps && d <= today), att = Att[g] || {};
     const reg = [], exc = [];
     for (const [id, s] of Object.entries(S)) {
@@ -47,7 +48,7 @@ function paymentAlerts(G, S, Att, P, today) {
       const marks = att[id] && typeof att[id] === 'object' ? att[id] : {};
       const xps = (s.xps || {})[g], fm = Object.keys(marks).filter(d => marks[d] && d >= ps).sort()[0], own = xps || fm;
       const who = { id, name: s.n, phone: s.ph || '', ...pay(id) };
-      if (xps || (fm && fm > ps)) { const c = Object.entries(marks).filter(([d, v]) => d >= own && d <= today && (v === 'P' || v === 'UA')).length; if (c >= size - 1) exc.push({ ...who, own: c, size }); }
+      if (xps || (fm && fm > ps)) { const size = pkgSize(g, gr, own), c = Object.entries(marks).filter(([d, v]) => d >= own && d <= today && (v === 'P' || v === 'UA')).length; if (c >= size - 1) exc.push({ ...who, own: c, size }); }
       else reg.push(who);
     }
     const pi = Math.max(0, dates.indexOf(ps)); let status = null, when = '';

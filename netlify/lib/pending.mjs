@@ -7,6 +7,7 @@
 //     over (director, 25 Nov 2026: students pay for what they attended, whatever the group): the marks since the package
 //     started in the old group are copied into the new group's attendance and xps[new group] = that package start.
 import { getStore } from '@netlify/blobs';
+import { pkgSize } from './pkgsize.mjs';
 
 const A = () => getStore({ name: 'ifadmin', consistency: 'strong' });
 const W = () => getStore({ name: 'school', consistency: 'strong' });
@@ -34,9 +35,9 @@ export async function applyPending(day = today()) {
     if (x.kind === 'student' && students[x.sid] && x.set.g) {
       const s = students[x.sid], og = s.g, ng = x.set.g, G = groups[og] || {};
       // where the current package began: full packages (size lessons) since the start are skipped; the rest carries over
-      const mk = (att[og] || {})[x.sid] || {}, size = +G.pkg || ({ ielts: 12, st: 12 })[og] || 8, own = (s.xps || {})[og];
+      const mk = (att[og] || {})[x.sid] || {}, own = (s.xps || {})[og];
       const base = own ? Object.keys(mk).filter(d => mk[d] === 'P' || mk[d] === 'UA') : (G.dates || []);
-      const ps = own || G.ps || ((G.dates || []).slice().sort()[0]) || x.from, ds = base.filter(d => d >= ps && d < x.from).sort();
+      const ps = own || G.ps || ((G.dates || []).slice().sort()[0]) || x.from, size = pkgSize(og, G, ps), ds = base.filter(d => d >= ps && d < x.from).sort();
       const cur = ds[Math.floor(ds.length / size) * size] || null;   // null: the last package is complete, nothing to carry
       const carry = cur && !x.set.xps ? Object.keys(mk).filter(d => d >= cur && d < x.from && mk[d]) : [];   // set.xps: the new package start is given (pays with the old group)
       if (carry.length) { att[ng] = att[ng] || {}; const to = att[ng][x.sid] = att[ng][x.sid] || {}; for (const d of carry) if (!to[d]) to[d] = mk[d]; touched.add('attendance'); }
