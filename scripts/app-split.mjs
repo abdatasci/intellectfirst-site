@@ -31,7 +31,7 @@ export function coursesOf(root, html) {
   const none = () => {}, ready = [];
   const w = { console, setTimeout: none, setInterval: none, clearTimeout: none, URLSearchParams, addEventListener: none, matchMedia: () => ({ matches: false, addEventListener: none }),
     fetch: () => new Promise(none), localStorage: { getItem: () => null, setItem: none }, sessionStorage: { getItem: () => null, setItem: none },
-    location: { hash: '', search: '', pathname: '/app/' }, navigator: {}, history: {} };
+    location: { hash: '', search: '', pathname: '/app/' }, navigator: {}, history: {}, IFX_BUILD: true };
   w.window = w;
   w.document = { addEventListener: (e, f) => { if (e === 'DOMContentLoaded') ready.push(f); }, querySelector: () => null, querySelectorAll: () => [], getElementById: () => null, createElement: element, head: element(), body: element(), documentElement: element() };
   vm.createContext(w);
@@ -46,7 +46,7 @@ export function coursesOf(root, html) {
     const own = CONTENT(f) && w.IFX.get(f.slice(12, -3)); if (own) coded[own.id] = codeIn(own);
     const extra = CONTENT(f) && Object.keys(w).filter(k => !before.has(k)); if (extra && extra.length) throw new Error(`${f} adds window.${extra[0]}`);
   }
-  ready.forEach(f => f());   // ifx.js finishes the courses (prepCourses) before its first wait
+  ready.forEach(f => f());   // ifx.js finishes the courses (prepCourses) and stops there, see IFX_BUILD
   return { list: w.IFX.all(), pics, coded };
 }
 const codeIn = c => c.units.flatMap(u => u.lessons.filter(hasCode).map(l => u.id + '/' + l.id)).join();

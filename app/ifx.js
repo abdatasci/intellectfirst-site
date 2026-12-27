@@ -2454,7 +2454,8 @@
     document.documentElement.lang = lang;
     if (/[?&]embed=1/.test(location.search)) { document.body.classList.add('embed'); document.addEventListener('click', function (e) { var a = e.target.closest('a[href]'); if (a && a.getAttribute('href').charAt(0) !== '#') a.target = '_top'; }); }
     ART = window.IF_ARTICLES || null;
-    prepCourses(); frame(); route();
+    prepCourses(); if (window.IFX_BUILD) return;   // scripts/app-split.mjs only needs the finished courses
+    frame(); route();
     var asked = Date.now(), ok = await loadMe(); meLoaded = true; showMe(asked); lzAhead();
     if (!ok) meAgain(15000);
   });
