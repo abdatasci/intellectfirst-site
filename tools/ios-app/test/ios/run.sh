@@ -1,17 +1,17 @@
 #!/bin/bash
 # run.sh <App.app> <folder with the built tests> iphone|ipad <test, e.g. testFinish> [games] [offline]
 # Runs one group of touch tests on one simulator. With "offline" the Mac's network is cut while the test runs: a simulator has no airplane
-# switch and uses the Mac's network. It comes back for a moment every 5 minutes, so that the job can report. Undone at the end and by a timer.
+# switch and uses the Mac's network. It comes back for a moment every 4 minutes, so that the job can report. Undone at the end and by a timer.
 set -u; APP="$1"; T="$2"; NAME="$3"; TEST="$4"; GAMES="${5:-}"; OFF="${6:-}"; OUT=/tmp/pictures; mkdir -p $OUT; chmod 777 $OUT
 case "$NAME" in iphone) DEV='iPhone 17 (';; ipad) DEV='iPad Pro 13-inch';; *) exit 1;; esac; log() { echo "$(date +%T) $NAME: $*"; }
 u=$(xcrun simctl list devices available | grep -F "$DEV" | tail -1 | grep -oE '[0-9A-F-]{36}'); [ -n "$u" ] || { log "no simulator"; exit 1; }
 log "start $(xcrun simctl list devices available | grep "$u" | head -1), $(xcrun simctl list runtimes | grep iOS | tail -1)"; xcrun simctl boot "$u"; perl -e 'alarm 480; exec @ARGV' xcrun simctl bootstatus "$u" || exit 1
 xcrun simctl status_bar "$u" override --time 9:41 --batteryState charged --batteryLevel 100; xcrun simctl install "$u" "$APP" || exit 1; log installed; TIMER=; KEEP=
 if [ "$OFF" = offline ]; then
-  # GitHub gives a job up when its runner is silent for about ten minutes, so the network comes back for 25 seconds every 5 minutes. What the app
+  # GitHub gives a job up when its runner is silent for about ten minutes, so the network comes back for 40 seconds every 4 minutes. What the app
   # and its web view open is written down all the time, in those seconds too.
   printf '%s\n' 'set skip on lo0' 'block drop quick all' > /tmp/cut.pf
-  (while sleep 300; do sudo pfctl -d; sleep 25; sudo pfctl -f /tmp/cut.pf -e; done) >/dev/null 2>&1 & KEEP=$!
+  (while sleep 240; do sudo pfctl -d; sleep 40; sudo pfctl -f /tmp/cut.pf -e; done) >/dev/null 2>&1 & KEEP=$!
   (sleep 6000; sudo pfctl -d) >/dev/null 2>&1 & TIMER=$!; trap 'sudo pfctl -d >/dev/null 2>&1' EXIT; sudo pfctl -f /tmp/cut.pf -e 2>&1 | grep -vi 'altq\|flush\|present\|^$'; curl -sS -m 6 -o /dev/null https://www.apple.com 2>&1 | head -1 | sed 's/^/the Mac without network: /'
 fi
 ONLY=(); for t in $TEST; do ONLY+=(-only-testing:"PlayTests/PlayTests/$t"); done; R=$(ls "$T"/Build/Products/*.xctestrun | head -1); set -o pipefail

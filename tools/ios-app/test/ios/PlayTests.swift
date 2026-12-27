@@ -18,7 +18,7 @@ final class PlayTests: XCTestCase {
         var out: [String] = []; for u in ["https://www.apple.com/", "https://intellectfirst.com/"] { let done = expectation(description: u); var r = URLRequest(url: URL(string: u)!, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 8); r.httpMethod = "HEAD"; URLSession(configuration: .ephemeral).dataTask(with: r) { _, p, e in out.append("\(u) " + (e.map { "failed (\(($0 as NSError).code))" } ?? "answered \((p as? HTTPURLResponse)?.statusCode ?? 0)")); done.fulfill() }.resume(); wait(for: [done], timeout: 15) }
         return out.joined(separator: ", ")
     }
-    func checkOffline(_ at: String) { var r = internet(); for _ in 0..<4 where env["OFFLINE"] == "1" && r.contains("answered") { sleep(12); r = internet() }  // run.sh opens the network for 25 seconds now and then
+    func checkOffline(_ at: String) { var r = internet(); for _ in 0..<6 where env["OFFLINE"] == "1" && r.contains("answered") { sleep(12); r = internet() }  // run.sh opens the network for 40 seconds now and then
         log("internet \(at): \(r)"); if env["OFFLINE"] == "1" { XCTAssertFalse(r.contains("answered"), "the network was not cut: \(r)") } }
 
     /// the way back must be below the clock and the camera of an iPhone, where a finger can reach it

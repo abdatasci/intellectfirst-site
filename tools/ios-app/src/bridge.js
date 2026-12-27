@@ -11,6 +11,14 @@ addEventListener('DOMContentLoaded', () => {
   const home = document.querySelector('#home'), panel = document.querySelector('#panel'), load = document.querySelector('#load');
   const show = () => b.classList.toggle('on', (home?.classList.contains('on') || load?.classList.contains('on')) && !panel?.classList.contains('on')); show();
   for (const e of [home, panel, load]) if (e) new MutationObserver(show).observe(e, { attributes: true, attributeFilter: ['class'] });
+  /* the 3D picture did not start: try twice more, then say what helps here (the games' own message speaks of the website) */
+  const again = 'ifg.again.' + id, left = () => { try { return 2 - (+sessionStorage.getItem(again) || 0); } catch { return 0; } };
+  if (load) new MutationObserver(() => {
+    if (load.dataset.told || !load.querySelector('p') || load.querySelector('.bar')) return; load.dataset.told = 1; const n = left(); if (n > 0) { load.querySelector('p').textContent = ''; try { sessionStorage.setItem(again, 3 - n); } catch {} setTimeout(() => location.reload(), 1500); return; }
+    load.querySelector('p').textContent = ru ? '3D-картинка не запустилась. Полностью закройте IF Games и откройте снова.' : 'The 3D picture did not start. Close IF Games completely, then open it again.';
+    const r = document.createElement('button'); r.type = 'button'; r.textContent = ru ? 'Попробовать ещё раз' : 'Try again'; r.style.cssText = 'min-height:48px;padding:0 22px;border:0;border-radius:24px;background:#ffc531;color:#0f2342;font:600 17px/1 -apple-system,system-ui,sans-serif'; r.onclick = () => location.reload(); load.append(r);
+  }).observe(load, { childList: true });
+  if (home) new MutationObserver(() => { if (home.classList.contains('on')) try { sessionStorage.removeItem(again); } catch {} }).observe(home, { attributes: true, attributeFilter: ['class'] });
   const toast = document.querySelector('#toast'); if (toast) { let was = ''; new MutationObserver(() => { const k = toast.classList.contains('on') ? toast.classList.contains('bad') ? 'bad' : toast.classList.contains('good') ? 'good' : '' : ''; if (k && k !== was) buzz(k); was = k; }).observe(toast, { attributes: true, attributeFilter: ['class'] }); }
   document.addEventListener('click', e => { const a = e.target.closest?.('a[href]'); if (a) { e.preventDefault(); leave(); } }, true);   // the games' only links lead to other pages of the website, which are not in the app
   ready();

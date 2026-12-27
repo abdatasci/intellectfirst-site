@@ -78,12 +78,12 @@ jobs:
       matrix:
         device: [iphone, ipad]
         part:
-          - { name: turn, test: testReleaseTurn, again: 2 }
-          - { name: road, test: testFinish, games: road, net: offline }
-          - { name: castle, test: testFinish, games: castle, net: offline }
-          - { name: cases, test: testFinish, games: cases, net: offline }
           - { name: bay, test: testFinish, games: bay, net: offline }
+          - { name: road, test: testFinish, games: road, net: offline }
           - { name: street, test: testFinish, games: street, net: offline }
+          - { name: turn, test: testReleaseTurn, again: 2 }
+          - { name: cases, test: testFinish, games: cases, net: offline }
+          - { name: castle, test: testFinish, games: castle, net: offline }
           - { name: chess, test: testFinish, games: chess, net: offline }
           - { name: release, test: testReleaseTouch, net: offline, again: 2 }
           - { name: access, test: testReleaseAccess, again: 2 }
