@@ -2616,21 +2616,29 @@
       if (!AU) { AU = document.createElement('div'); AU.className = 'paud'; pst.appendChild(AU); }
       var src = mediaSrc(a.f, d.v, SG);
       AU.className = 'paud' + (a.v ? ' pvid' : '');
+      var home = (a.v && cv.closest('.pcw')) || pst; if (AU.parentNode !== home) home.appendChild(AU);   // a video fills the slide, a recording stays a small bar
       AU.innerHTML = '<span>' + (a.v ? '🎬 ' : '🎧 ') + esc(audLabel(a)) + '</span>' + (a.v ? '<video controls autoplay playsinline src="' + src + '"></video>' : '<audio controls autoplay src="' + src + '"></audio>') +
         '<button data-qr title="Play on a phone: QR code" aria-label="QR code">▦</button><button data-x aria-label="Close">×</button>';
-      AU.hidden = false; AU.dataset.f = a.f;
-      AU.querySelector('[data-x]').onclick = function (ev) { ev.stopPropagation(); AU.querySelector('audio,video').pause(); AU.hidden = true; var q = $('#pst .paud-qr'); if (q) q.remove(); if (opts.onAudio && !silent) opts.onAudio({ op: 'stop' }); };
+      AU.hidden = false; AU.dataset.f = a.f; delete AU.dataset.shut;
+      AU.querySelector('[data-x]').onclick = function (ev) { ev.stopPropagation(); AU.querySelector('audio,video').pause(); AU.hidden = true; AU.dataset.shut = '1'; var q = $('#pst .paud-qr'); if (q) q.remove(); if (opts.onAudio && !silent) opts.onAudio({ op: 'stop' }); };
+      AU.querySelector('[data-qr]').onclick = function (ev) { ev.stopPropagation(); audQr(); };
+      AU.onclick = function (ev) { ev.stopPropagation(); };
       /* online lesson (director, 10 Dec 2026): the call does not carry this sound, so the teacher's play / pause / seek
          is sent to the students and their own browser plays the same track in step */
       var me = AU.querySelector('audio,video');
+      // a file that is not in the store (or can't be decoded) says so, instead of an empty box
+      me.addEventListener('error', function () { if (AU.querySelector('.paud-no')) return; me.hidden = true; var x = document.createElement('div'); x.className = 'paud-no'; x.setAttribute('role', 'alert'); x.textContent = 'This ' + (a.v ? 'video' : 'recording') + ' could not be played. It may not be uploaded yet.'; AU.appendChild(x); });
+      // a student's own play or pause is respected until the teacher presses something again (see audio)
+      if (silent) me._led = 9e15;   // the teacher's command starts it, not the student
+      me.addEventListener('play', function () { if (Date.now() - (me._led || 0) > 800) me._own = true; }); me.addEventListener('pause', function () { if (!me.ended && Date.now() - (me._led || 0) > 800) me._own = true; });
       if (opts.onAudio && !silent) {
-        var tell = function (op) { opts.onAudio({ op: op, f: a.f, tr: a.t, l: a.l || '', v: a.v ? 1 : 0, t: me.currentTime, at: Date.now() }); };
-        me.addEventListener('play', function () { tell('play'); }); me.addEventListener('pause', function () { if (!me.ended) tell('pause'); });
+        // every 5 seconds the place is told again, so a student who joins late or comes back gets the clip too
+        var hb = setInterval(function () { if (!me.isConnected || !live) return clearInterval(hb); if (!AU.hidden && me.readyState && !me.ended && me.currentTime > 0) tell(me.paused ? 'pause' : 'play', 1); }, 5000);
+        var tell = function (op, again) { opts.onAudio({ hb: again ? 1 : 0, op: op, f: a.f, tr: a.t, l: a.l || '', v: a.v ? 1 : 0, t: me.currentTime, at: Date.now() }); };
+        me.addEventListener('play', function () { tell('play'); }); me.addEventListener('pause', function () { if (!me.ended && !AU.hidden) tell('pause'); });   // not after ×: this event comes late and opened the closed clip again for the students
         me.addEventListener('seeked', function () { tell(me.paused ? 'pause' : 'play'); });
       }
       return me;
-      AU.querySelector('[data-qr]').onclick = function (ev) { ev.stopPropagation(); audQr(); };
-      AU.onclick = function (ev) { ev.stopPropagation(); };
     }
     function audLabel(a) { return a.l || (a.v ? 'Video ' : 'Track ') + a.t; }
     /* QR code: the slide's audio and video on a phone (intellectfirst.com/me/#/play/<lesson>/<slide>; signed-in students) */
@@ -2685,12 +2693,14 @@
       var audio = function (m) {
         if (m.op === 'stop') { if (AU && !AU.hidden) { AU.querySelector('audio,video').pause(); AU.hidden = true; } return; }
         if (!m.f) return;
+        if (m.hb && AU && AU.dataset.f === m.f && (AU.dataset.shut || (!AU.hidden && AU.querySelector('audio,video')._own))) return;
         var el = AU && !AU.hidden && AU.dataset.f === m.f ? AU.querySelector('audio,video') : audPlay({ f: m.f, t: m.tr, l: m.l, v: m.v }, true);
         if (!el) return;
         var t = (m.t || 0) + (m.op === 'play' ? Math.max(0, Math.min(5, (Date.now() - (m.at || Date.now())) / 1000)) : 0);
-        var go = function () { try { if (Math.abs(el.currentTime - t) > 0.6) el.currentTime = t; } catch (e) {}
-          if (m.op === 'pause') return el.pause();
-          var p = el.play(); if (p && p.catch) p.catch(function () { if (AU.querySelector('.paud-tap')) return; var b = document.createElement('button'); b.className = 'paud-tap'; b.textContent = '🔊 Tap to hear the audio'; b.onclick = function (ev) { ev.stopPropagation(); b.remove(); el.play().catch(function () {}); }; AU.appendChild(b); }); };
+        if (!m.hb) el._own = false;
+        var go = function () { el._led = Date.now(); if (m.hb && el.ended) return; try { if (Math.abs(el.currentTime - t) > (m.hb ? 1.5 : 0.6)) el.currentTime = t; } catch (e) {}
+          if (m.op === 'pause') return el.pause(); if (m.hb && !el.paused) return;
+          var p = el.play(); if (p && p.catch) p.catch(function () { if (AU.querySelector('.paud-tap')) return; var b = document.createElement('button'); b.className = 'paud-tap'; b.textContent = '🔊 Tap to hear the audio'; b.onclick = function (ev) { ev.stopPropagation(); b.remove(); el._led = Date.now(); el.play().catch(function () {}); }; AU.appendChild(b); }); };
         if (el.readyState >= 1) go(); else el.addEventListener('loadedmetadata', go, { once: true });
       };
       return { set: set, stop: function () { live = false; if (ZM) ZM.stop(); }, ink: function (m) { if (ink) ink.apply(m); }, allow: function (on) { if (ink) ink.allow(on); }, audio: audio };
@@ -2703,7 +2713,7 @@
     if ($('#pf') && !opts.noFs) $('#pf').onclick = function () { fsToggle(stage); };
     ink = inkLayer(d, $('#pst'), stage, function () { return n; }, { emit: opts.onInk, live: !!opts.onAllow, onAllow: opts.onAllow, allowed0: opts.allowed });
     document.onkeydown = function (e) {
-      if (!document.getElementById('pc') || /input|textarea/i.test(e.target.tagName)) return;
+      if (!document.getElementById('pc') || /input|textarea|audio|video/i.test(e.target.tagName)) return;   // Space and the arrows belong to the player while it has the focus
       if (ink && ink.key(e)) return;
       if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].indexOf(e.key) >= 0) { e.preventDefault(); fwd(); }
       else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].indexOf(e.key) >= 0) { e.preventDefault(); back(); }
