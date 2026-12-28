@@ -1966,7 +1966,7 @@
        (netlify/lib/class-course.mjs; the server decides, this only shows the buttons) */
     var ownCourse = function (c, books) {
       var dir = role() === 'admin' && ME.profile.teacherId === 't-abdoulie';
-      return [['b-ge-c1', 'ge-c1', 'C1', 'tests'], ['b-ge-b2', 'ge-b2', 'B2', 'tests'], ['b-ge-a2', 'ge-a2', 'A2', 'tests']].map(function (o) {
+      return [['b-ge-c1', 'ge-c1', 'C1', 'tests'], ['b-ge-b2', 'ge-b2', 'B2', 'tests'], ['b-ge-b1', 'ge-b1', 'B1', 'tests'], ['b-ge-a2', 'ge-a2', 'A2', 'tests']].map(function (o) {
       var b = o[0], L = o[2] + ' Adult'; if ((books || []).indexOf(b) < 0) return '';
       if ((c.own || []).indexOf(b) >= 0) return staff() && !c.ownKey ? (c.mine ? '<span class="btn ghost sm off" title="The director opens it for a new teacher or account">🔒 ' + L + ' booklet and key: ask the director</span>' : '') : matBtn(o[1] + '-booklet', '📘 ' + L + ' booklet (PDF)') + (staff() ? matBtn(o[1] + '-booklet-key', '🔑 ' + L + ' teacher key (PDF)') + (o[3] ? matBtn(o[1] + '-tests-key', '📝 ' + L + ' tests with key (PDF, teacher only)') : '') : '');
       return dir ? '<button type="button" class="btn gold sm" data-own="' + esc(c.id) + '" data-have="' + esc(books.join(',')) + '">Open the ' + L + ' booklet and interactive lessons for this class</button>' : '';
@@ -2669,7 +2669,7 @@
      answer; a page that was opened before a release then loads the new player by itself, so nobody teaches with an old one.
      CVFIT: what this page gives a player (the call of mount in openCanvas). A player that needs more has a higher number in
      "needs"; then this page keeps the player it has and the teacher is asked to reload. */
-  var CVER = '4', CVFIT = 4, CVP = {};
+  var CVER = '5', CVFIT = 4, CVP = {};
   async function loadCanvas() {   // the player of version CVER, or the one this page already has
     var v = CVER, src = '/me/canvas.js?v=' + v, last = window.IFCanvas; if (CVP[v]) return CVP[v];
     try { await loadJs(src); } catch (e) { if (!last) throw e; }

@@ -6,7 +6,7 @@
 // account that was linked to that teacher then, and the director; no other staff. A new teacher or account needs the director again.
 // The PDFs are in the store "class-materials": versions of the site from before these rules don't know it.
 import { isDirector } from './investor-wall.mjs';
-export const CLASS_COURSES = { 'ge-c1': 'b-ge-c1', 'ge-b2': 'b-ge-b2', 'ge-a2': 'b-ge-a2' };
+export const CLASS_COURSES = { 'ge-c1': 'b-ge-c1', 'ge-b2': 'b-ge-b2', 'ge-a2': 'b-ge-a2', 'ge-b1': 'b-ge-b1' };
 
 /** 'ge-c1-booklet-key' or 'ge-c1-4b' → 'ge-c1'; '' for every other name */
 export const courseOf = id => Object.keys(CLASS_COURSES).find(c => String(id || '').startsWith(c + '-')) || '';
