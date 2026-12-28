@@ -617,7 +617,9 @@ export default async (req) => {
   // classes for the registration form (names and times only)
   if (path === 'classes' && method === 'GET') {
     const cl = hidePrivate(await doc('classes'), null).filter(c => !c.left);   // closed classes are not offered at sign-up
-    return json({ classes: [...cl.map(c => ({ id: c.id, label: c.label, schedule: c.schedule || '', kind: c.kind || '' })), { id: 'alumni', label: 'IF Alumni', schedule: 'Former students who finished their course', kind: 'alumni' }], membership: await membership() });
+    // anyone can read this list: individual lessons carry the student's name, so they are one entry without name, id or time (director, 28 Dec 2026)
+    const one = c => /individual|индив|\(pv\)/i.test(c.label || '') || /^c-(pv|ind)/.test(c.id || '') || ['private', 'individual'].includes(c.kind) || !!c.uids?.length;
+    return json({ classes: [...cl.filter(c => !one(c)).map(c => ({ id: c.id, label: c.label, schedule: c.schedule || '', kind: c.kind || '' })), { id: 'individual', label: 'Individual lessons', schedule: '', kind: 'individual' }, { id: 'alumni', label: 'IF Alumni', schedule: 'Former students who finished their course', kind: 'alumni' }], membership: await membership() });
   }
   /* the public class catalogue (/a/class-catalog/): group classes only, from the live timetable (director, 3 Dec 2026).
      Individual and private lessons are never listed; no student names. */
