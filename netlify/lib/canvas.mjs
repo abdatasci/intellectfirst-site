@@ -11,6 +11,15 @@
 import { createHash, randomBytes } from 'node:crypto';
 
 export const TRIES = 3;
+/** The version of me/canvas.js and me/canvas.css. Raise it here, in me/canvas.js and in me/app.js (CVER) with every change of the player. */
+export const PLAYER = '4';
+/** Every answer names the player that belongs to this server; the page loads it when it has another one (pv = the page's own version).
+    Pages from before 29 Dec 2026 send no pv and cannot do that, so there the teacher reads above the task what to do. */
+export function stamp(r, pv, staff) {
+  const o = { ...r, player: PLAYER };
+  if (staff && !pv && r.step) o.step = { ...r.step, say: 'This page is an older version. Reload it to do the task yourself: Cmd + Shift + R on a Mac, Ctrl + F5 on Windows. ' + (r.step.say || '') };
+  return o;
+}
 const no = (code, status = 400) => Object.assign(new Error(code), { code, status });
 const own = (o, k) => o && Object.prototype.hasOwnProperty.call(o, k) ? o[k] : undefined;
 const hash = s => createHash('sha256').update(s).digest('hex');

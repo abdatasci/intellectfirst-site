@@ -32,7 +32,7 @@ import { libraryRoute } from '../lib/library.mjs';
 import { teaching as teachingHours, adminHours, shift as workShift, addManual as addWork, removeEntry as removeWork, teamAdmin } from '../lib/hours.mjs';
 import { uncancel, lessonsOn, loadLog, withEntry, checkIn, saveRegister, setCancelled, correct, since as checkSince, monthLessons, punctuality, classAttendance, today as todayStr, GRACE_MIN, EARLY_MIN } from '../lib/lessons.mjs';
 
-import { canvas, blobStores } from '../lib/canvas.mjs';
+import { canvas, blobStores, stamp } from '../lib/canvas.mjs';
 import { CLASS_COURSES, courseOf, hasCourse, markOwn, mayOpenMaterial, mayTeach } from '../lib/class-course.mjs';
 const S = () => getStore({ name: 'school', consistency: 'strong' });
 const U = () => getStore({ name: 'ielts', consistency: 'strong' });
@@ -1694,7 +1694,7 @@ export default async (req) => {
           if (m && +m[1] < size) { const end = m[2] ? Math.min(+m[2], size - 1) : size - 1; return new Response(r.media.slice(+m[1], end + 1), { status: 206, headers: { ...h, 'Content-Range': `bytes ${m[1]}-${end}/${size}` } }); }
           return new Response(r.media, { headers: h });
         }
-        return json(r);
+        return json(stamp(r, url.searchParams.get('pv'), staffNow));
       } catch (e) { if (!e.status) throw e; return fail(e.status, e.code); }
     }
     // Class chat attachments (director, 5 Dec 2026): anyone in the lesson sends a file (5 MB max); only that class's

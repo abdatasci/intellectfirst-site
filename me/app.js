@@ -2663,7 +2663,21 @@
      The teacher picks a deck and moves through it; every student's slides follow (Ably channel class:<room>, rewind 1
      so late joiners land on the current slide). Video: JaaS embedded when set up, otherwise the call opens in its own window. */
   var ROOM = null;
-  function loadJs(src) { return new Promise(function (ok, no) { if (document.querySelector('script[src="' + src + '"]')) return ok(); var t = document.createElement('script'); t.src = src; t.onload = ok; t.onerror = no; document.head.appendChild(t); }); }
+  var JSP = {};   // files that are loaded or on their way; one that failed is asked for again next time
+  function loadJs(src) { return JSP[src] || (JSP[src] = new Promise(function (ok, no) { if (document.querySelector('script[src="' + src + '"]')) return ok(); var t = document.createElement('script'); t.src = src; t.onload = ok; t.onerror = function (e) { delete JSP[src]; t.remove(); no(e); }; document.head.appendChild(t); })); }
+  /* The lesson player's version (29 Dec 2026). The server names the one that belongs to it (PLAYER in netlify/lib/canvas.mjs) in every
+     answer; a page that was opened before a release then loads the new player by itself, so nobody teaches with an old one.
+     CVFIT: what this page gives a player (the call of mount in openCanvas). A player that needs more has a higher number in
+     "needs"; then this page keeps the player it has and the teacher is asked to reload. */
+  var CVER = '4', CVFIT = 4, CVP = {};
+  async function loadCanvas() {   // the player of version CVER, or the one this page already has
+    var v = CVER, src = '/me/canvas.js?v=' + v, last = window.IFCanvas; if (CVP[v]) return CVP[v];
+    try { await loadJs(src); } catch (e) { if (!last) throw e; }
+    var got = window.IFCanvas; if (got && got.v && (got.needs || 0) <= CVFIT) CVP[got.v] = got; else if (last) window.IFCanvas = last;
+    if (!CVP[v]) { delete JSP[src]; document.querySelectorAll('script[src="' + src + '"]').forEach(function (t) { t.remove(); }); }   // not the one that was asked for: ask again next time
+    return CVP[v] || last || got;
+  }
+  function canvasCss(v) { var l = document.getElementById('cv-css'), h = '/me/canvas.css?v=' + v; if (!l) { l = document.createElement('link'); l.id = 'cv-css'; l.rel = 'stylesheet'; document.head.appendChild(l); } if (l.getAttribute('href') !== h) l.href = h; }
   // full screen that also works on iPhone/iPad (they have no full-screen for pages): the element then covers the window (.fsx)
   /* phones (director, 12 Dec 2026): full-screen slides turn sideways when the phone is held upright, so a 16:9 slide
      fills the screen; the Telegram Mini App cannot turn itself, so the page turns (.rot). Taps are mapped back (slideXY). */
@@ -3131,27 +3145,40 @@
        the number of the last change, and a student's page asks the server for its own view when that number is new. */
     function stateMsg() { var m = { deck: R.id, n: R.cur.n, s: R.cur.s }; if (R.canvas) m.cv = R.cv || 1; return m; }
     function closeCanvas() { if (R.canvas) { R.canvas.stop(); R.canvas = null; $('#room').classList.remove('cv-on'); if (R.ui && R.ui.place) R.ui.place(); } canvasBtn(); }
+    function cvApi(q, o) { return api(q + '&pv=' + CVER, o).then(function (x) { if (x && x.player) newer(x.player); return x; }); }
+    /* The server has a newer player: load it and put it in the place of the old one, when nobody is in the middle of something there.
+       Answers that were not sent yet and the teacher's own copy are kept in the tab and come back with the new player. The call and
+       the rest of the room stay as they are. */
+    async function newer(v) {
+      if (v === CVER || R.cvTry && R.cvTry.v === v && Date.now() - R.cvTry.at < 60e3) return; R.cvTry = { v: v, at: Date.now() };
+      var was = CVER, P = null; CVER = v; try { P = await loadCanvas(); } catch (e) {}
+      if (!P || P.v !== v) { CVER = was; if (teach && ROOM === R && R.cvSaid !== v) { R.cvSaid = v; toast('A new version of the lesson player is ready. Please reload this page after the lesson.'); } return; }
+      (function swap() {
+        if (ROOM !== R || !R.canvas || R.canvas.v === v) return; if (R.canvas.busy && R.canvas.busy()) return void setTimeout(swap, 1000);
+        R.canvas.stop(); $('#rslides').innerHTML = '<div class="cv" id="cv"></div>'; R.cvMount(P); if (R.ui && R.ui.place) R.ui.place();
+      })();
+    }
     async function openCanvas(id, cv, home) {   // home: a student's homework, on their own; the lesson replaces it when the teacher opens something
       if (R.canvasWait) return; R.canvasWait = true;
       try {
-        if (!document.getElementById('cv-css')) { var l = document.createElement('link'); l.id = 'cv-css'; l.rel = 'stylesheet'; l.href = '/me/canvas.css?v=3'; document.head.appendChild(l); }
-        await loadJs('/me/canvas.js?v=3'); if (ROOM !== R) return;
+        var P = await loadCanvas(); if (ROOM !== R) return;
         var q = 'classroom/canvas?class=' + encodeURIComponent(classId);
-        if (teach) R.cv = (await api(q, { method: 'POST', body: { op: 'open', lesson: id } })).rev;
+        if (teach) { R.cv = (await cvApi(q, { method: 'POST', body: { op: 'open', lesson: id } })).rev; P = await loadCanvas(); }   // the answer may name a newer player
         if (ROOM !== R) return; if (R.deck) { R.deck.stop(); R.deck = null; }
         R.id = id; R.homeOn = !!home; R.cur = R.cur || { n: 1 }; if (!teach && !home) { var cd = idx.decks.filter(function (x) { return x.id === id; })[0]; if (cd && $('#rstate')) $('#rstate').textContent = cd.unit + ' · ' + cd.title; } $('#rslides').innerHTML = '<div class="cv" id="cv"></div>'; $('#room').classList.add('cv-on');
-        R.canvas = IFCanvas.mount({ root: $('#cv'), teach: teach, toast: toast, home: !!home, homework: function () { return api(q + '&home=1'); }, leave: home ? function () { closeCanvas(); R.id = null; R.homeOn = false; $('#rslides').innerHTML = '<div class="empty" style="padding:40px 10px">Your teacher opens the lesson here.</div>'; } : null, call: function (body) { return api(q, body ? { method: 'POST', body: body } : {}); }, media: function (f, hw) { return '/api/school/' + q + (hw ? '&hw=' + encodeURIComponent(hw) : '') + '&media=' + encodeURIComponent(f); },
+        R.cvMount = function (P) { canvasCss(P.v || CVER); R.canvas = P.mount({ root: $('#cv'), teach: teach, toast: toast, home: !!home, homework: function () { return cvApi(q + '&home=1'); }, leave: home ? function () { closeCanvas(); R.id = null; R.homeOn = false; $('#rslides').innerHTML = '<div class="empty" style="padding:40px 10px">Your teacher opens the lesson here.</div>'; } : null, call: function (body) { return cvApi(q, body ? { method: 'POST', body: body } : {}); }, media: function (f, hw) { return '/api/school/' + q + (hw ? '&hw=' + encodeURIComponent(hw) : '') + '&media=' + encodeURIComponent(f); },
           moved: function (rev) { R.cv = rev; if (R.ch) R.ch.publish('state', stateMsg()).catch(function () {}); }, nudge: function () { if (R.inkCh) R.inkCh.publish('cv', {}).catch(function () {}); }, live: function () { return !!(R.client && R.client.connection.state === 'connected'); },
-          slides: function () { open(id, R.cur.n || 1); setTimeout(function () { publish(R.cur.n, R.cur.s); }, 300); } });
+          slides: function () { open(id, R.cur.n || 1); setTimeout(function () { publish(R.cur.n, R.cur.s); }, 300); } }); };
+        R.cvMount(P);
         if (R.ui && R.ui.place) R.ui.place(); canvasBtn(); if (teach && R.ch) R.ch.publish('state', stateMsg()).catch(function () {});
       } catch (e) { if (teach) toast('The interactive lesson did not open. The slides are still here.'); } finally { R.canvasWait = false; }
     }
-    if (!teach) api('classroom/canvas?home=1&class=' + encodeURIComponent(classId)).then(function (x) {
+    if (!teach) cvApi('classroom/canvas?home=1&class=' + encodeURIComponent(classId)).then(function (x) {
       var todo = (x.home || []).filter(function (h) { return !h.done; }).length; if (ROOM !== R || !(x.home || []).length || $('#rhw')) return;
       var b = document.createElement('button'); b.type = 'button'; b.id = 'rhw'; b.className = 'btn ghost sm'; b.textContent = 'Homework' + (todo ? ' (' + todo + ')' : ''); b.onclick = function () { if (!R.canvas) openCanvas(null, 0, true); else if (!R.homeOn) toast('Your homework is under “At home” at the end of the lesson.'); }; $('.pvbar').appendChild(b);
     }).catch(function () {});
     function canvasBtn() { var b = $('#rcv'); if (!b) return; var id = R.lock || R.id; b.hidden = !id || (R.canvases || []).indexOf(id) < 0; b.setAttribute('aria-pressed', String(!!R.canvas)); b.textContent = R.canvas ? 'Slides' : 'Interactive'; b.title = R.canvas ? 'Go back to the slides' : 'Open this lesson as interactive tasks'; }
-    if (teach) api('classroom/canvas?list=1&class=' + encodeURIComponent(classId)).then(function (x) {
+    if (teach) cvApi('classroom/canvas?list=1&class=' + encodeURIComponent(classId)).then(function (x) {
       if (ROOM !== R || !(x.lessons || []).length) return; R.canvases = x.lessons;
       var b = document.createElement('button'); b.type = 'button'; b.id = 'rcv'; b.className = 'btn ghost sm'; b.onclick = function () { if (R.canvas) R.canvas.slides(); else openCanvas(R.lock || R.id); };
       $('.pvbar').insertBefore(b, $('.rpick') ? $('.rpick').nextSibling : null); canvasBtn();

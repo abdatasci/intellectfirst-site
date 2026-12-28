@@ -107,5 +107,12 @@ if (ids.includes('ge-c1-fx-plan')) {   // 60 or 90 minutes, homework, and the te
   for (const one of [false, true]) { await T({ op: 'single', on: one }); for (const st of L.steps) { v = (await T({ op: 'go', step: st.id })).j; const k = K.steps[st.id]; for (const f of ['notes', 'prompts', 'easier', 'harder', 'solo']) if (k[f]) ok(JSON.stringify(v.key[f]) === JSON.stringify(k[f]), N(st.id + ' ' + f + ' for the teacher')); await kid(); if (MARKED.includes(st.type)) await T({ op: 'reveal', step: st.id }); await kid(); await kid(null, 'daniel'); } }
   const all = said.join('\n'); for (const w of ['NOTE-', 'PROMPT-', 'EASIER-', 'HARDER-', 'SOLO-', 'SCRIPT-', '"easier"', '"harder"', '"solo":', '"notes"', '"script"', '"ext"', '"began"', '"key"', '"people"']) ok(!all.includes(w), N('no student ever receives ' + w)); ok(said.length > 60, N(said.length + ' answers to students were read'));
 }
+{ // The player's version: one number in three files, named in every answer; a page that sends no version gets a line for the teacher only
+  const src = f => readFileSync(new URL('../../../' + f, import.meta.url), 'utf8'), n = (/PLAYER = '(\d+)'/.exec(src('netlify/lib/canvas.mjs')) || [])[1];
+  ok(n && src('me/canvas.js').includes("const VER = '" + n + "'") && src('me/app.js').includes("var CVER = '" + n + "'"), 'the same player version in canvas.mjs, canvas.js and app.js');
+  ok((/needs: (\d+)/.exec(src('me/canvas.js')) || [])[1] <= (/CVFIT = (\d+)/.exec(src('me/app.js')) || [])[1], 'app.js gives the player what it needs');
+  await T({ op: 'open', lesson: ids[0], fresh: true }); const old = /older version/, a = (await api('emma')).j, b = (await api('emma', null, '&pv=' + n)).j, c = (await api('maya')).j;
+  ok([a, b, c].every(x => x.player === n), 'every answer names the player'); ok(old.test(a.step.say) && !old.test(JSON.stringify(b)) && !old.test(JSON.stringify(c)), 'only a teacher with an old page is told to reload');
+}
 process.env.IF_CANVAS = 'off'; ok((await api('emma')).s === 404 && (await api('emma', null, '&list=1')).s === 404, 'switched off: nothing answers'); ok(!outside.length, 'no request to the outside world ' + outside);
 console.log(`${pass} passed, ${fail} failed (${ids.join(', ')})`); process.exit(fail ? 1 : 0);
