@@ -13,7 +13,7 @@
   const store = { get(k) { try { return JSON.parse(sessionStorage.getItem(k) || 'null'); } catch (e) { return null; } }, set(k, v) { try { v == null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
 
   function mount(o) {
-    const root = o.root, teach = o.teach; let V = null, L = {}, sel = null, seq = 0, dead = false, skew = 0, drawer = '', tickT = 0, pollT = 0, busy = false, again = false, lost = false, sig = '', drag = null, checking = false, nudgeT = 0;
+    const root = o.root, teach = o.teach; let V = null, L = {}, T = teach, tryIt = '', boardT = 0, tryN = 0, sel = null, seq = 0, dead = false, skew = 0, drawer = '', tickT = 0, pollT = 0, busy = false, again = false, lost = false, sig = '', drag = null, checking = false, nudgeT = 0;
     root.innerHTML = '<div class="cv-in"><div class="cv-prog" role="img"></div><div class="cv-mid"><div class="cv-vid" hidden></div><div class="cv-body" tabindex="-1"></div></div><div class="cv-pod" role="region" aria-label="Podcast" hidden></div><div class="cv-bar"></div></div><div class="cv-say" role="status" aria-live="polite"></div>';
     const inn = root.querySelector('.cv-in'), body = root.querySelector('.cv-body'), bar = root.querySelector('.cv-bar'), prog = root.querySelector('.cv-prog'), sayEl = root.querySelector('.cv-say');
     const say = t => { sayEl.textContent = ''; setTimeout(() => { sayEl.textContent = t; }, 30); };
@@ -28,7 +28,7 @@
     }
     /* Answers go out by themselves. What could not be sent stays in this browser and is sent when the internet is back. */
     const pkey = (s, ep) => 'ifc:cv:' + V.lesson.id + ':' + s + ':' + ep, pend = {}; let saveT = 0, sending = false;
-    function changed() { const k = pkey(V.step.id, V.ep); pend[k] = { op: 'save', step: V.step.id, ep: V.ep, seq: ++seq, a: L.a }; store.set(k, pend[k]); remark(); L.dirty = true; clearTimeout(saveT); saveT = setTimeout(flush, 500); netUi(); }
+    function changed() { if (teach) { remark(); keepOwn(); return; } const k = pkey(V.step.id, V.ep); pend[k] = { op: 'save', step: V.step.id, ep: V.ep, seq: ++seq, a: L.a }; store.set(k, pend[k]); remark(); L.dirty = true; clearTimeout(saveT); saveT = setTimeout(flush, 500); netUi(); }
     /** A mark belongs to the answer that got it: change the answer, and only that mark goes. */
     function remark() { if (!L.m) return; const a = L.a || {}, m = {}; for (const id in L.m) if (flat(a[id]) === flat((L.at || {})[id])) m[id] = L.m[id]; L.m = Object.keys(m).length ? m : null; }
     const marks = m => { L.m = m && Object.keys(m).length ? m : null; L.at = JSON.parse(JSON.stringify(L.a || {})); };
@@ -40,6 +40,38 @@
           lost = false; if (pend[k] === p) { delete pend[k]; store.set(k, null); L.dirty = false; } if (!dead && fresher(v)) apply(v); tell();
         }
       } finally { sending = false; if (Object.keys(pend).length && !lost && !dead) { clearTimeout(saveT); saveT = setTimeout(flush, 200); } netUi(); }   // something was changed while the last answer was on its way
+    }
+    /* ---------- the teacher's own copy of a task ----------
+       The teacher can do every task too: on a practice copy in this browser, which counts for nobody. "Show my student" sends the
+       words on it (never marks) to the students as an example to look at. Their own answers, tries and marks stay as they are.
+       T = this screen only looks (the answers are open, or it is a question of opinion that the students answer). */
+    const OPINION = s => s.type === 'poll' || s.type === 'rank' || s.type === 'sort' && !!s.open, tkey = v => 'ifc:cvt:' + v.lesson.id + ':' + v.step.id + ':' + v.ep;
+    const setT = () => { const s = V && V.open && V.step; T = !!teach && !(s && !V.shown && (MARKED[s.type] && !s.open || OPINION(s) && tryIt === tkey(V))); root.classList.toggle('own', !!teach && !T); };
+    function keepOwn() { store.set(tkey(V), L.a == null ? null : L.a); if (!V.board) return; const at = tkey(V); clearTimeout(boardT); boardT = setTimeout(() => { if (!dead && V.open && tkey(V) === at && V.board) showOwn(true); }, 250); }
+    const showOwn = on => boss({ op: 'board', on, step: V.step.id, a: L.a });
+    async function own(what) {
+      if (what === 'try') { tryIt = tryIt === tkey(V) ? '' : tkey(V); sel = null; if (!tryIt && V.board) showOwn(false); return redraw(); }
+      if (what === 'clear') { L = {}; sel = null; pg = 0; keepOwn(); redraw(); return say('Your copy is empty again.'); }
+      if (what === 'show') { if (V.step.type === 'rank' && !Array.isArray(L.a)) L.a = V.step.items.map(x => x.id); clearTimeout(boardT); const on = !V.board; if (await showOwn(on)) say(on ? 'Shown as an example.' : 'Only you can see your copy now.'); return; }
+      const n = ++tryN, at = tkey(V), a = JSON.parse(JSON.stringify(A())); let v; try { v = await o.call({ op: 'try', step: V.step.id, a }); } catch (e) { return o.toast && o.toast('Not checked. Please try again.'); }
+      if (dead || n !== tryN || !v || !v.tried || !V.open || tkey(V) !== at) return; L.m = v.tried; L.at = a; remark(); redraw(); const g = Object.values(v.tried).filter(Boolean).length; say(g + ' of ' + count(V.step) + ' right.');
+    }
+    /** The line above the task on the teacher's screen: who works on what, and what the teacher can do here. */
+    function ownBar(s) {
+      if (!teach || !(MARKED[s.type] || OPINION(s))) return ''; const kid = V.single ? (V.people[0] || {}).n || 'Your student' : 'The students', b = (k, t, more) => '<button type="button" class="cv-b soft" data-own="' + k + '"' + (more || '') + '>' + t + '</button>', wrap = (t, r) => '<div class="cv-own-bar' + (V.board && !T ? ' shown' : '') + '" role="group" aria-label="Your copy of the task"><p>' + t + '</p>' + (r ? '<div>' + r + '</div>' : '') + '</div>';
+      if (V.shown) return wrap('<b>' + (MARKED[s.type] && !s.open ? 'The answers are open for everyone.' : 'The result is open for everyone.') + '</b> Reset closes the task and clears it for everyone.');
+      if (T) return wrap('<b>' + esc(kid) + (V.single ? ' answers this.' : ' answer this.') + '</b> ' + (V.single ? 'The answer shows here on your screen.' : 'You can show the result later.'), b('try', 'Try it myself'));
+      const n = MARKED[s.type] ? Object.keys(A()).length : 0, P = pagesOf(s), good = L.m ? Object.values(L.m).filter(Boolean).length : -1;
+      return wrap(I.solo + '<span><b>' + (V.board ? esc(kid) + (V.single ? ' sees' : ' see') + ' your copy.' : 'Your copy: try it here.') + '</b> ' + (V.board ? 'It is an example to look at. ' : 'Only you can see it. ') + esc(kid) + (V.single ? ' answers' : ' answer') + ' on ' + (V.single ? 'another screen.' : 'their own screens.') + (good >= 0 ? ' <strong>' + good + ' of ' + count(s) + ' right.</strong>' : '') + '</span>',
+        (pg < P.length - 1 ? '<button type="button" class="cv-b soft" data-b="pgn">Next ' + (NAME[s.type] || '').toLowerCase() + '</button>' : '') + (MARKED[s.type] && !s.open ? b('check', 'Check mine', n ? '' : ' disabled') : b('try', 'Back to ' + (V.single ? 'the student' : 'the students'))) + (MARKED[s.type] ? b('clear', 'Clear mine', n ? '' : ' disabled') : '') + b('show', V.board ? 'Stop showing' : V.single ? 'Show my student' : 'Show the class', ' aria-pressed="' + !!V.board + '"'));
+    }
+    /** The teacher's example on a student's screen: only to look at. */
+    function boardHtml(s) {
+      const c = V.board && V.board.cells; if (teach || !c || V.answers) return ''; const by = Object.fromEntries(c.map(x => [x.id, x.t])), li = (l, t) => '<li><span>' + esc(l) + '</span>' + (t ? '<b>' + esc(t) + '</b>' : '') + '</li>'; let h = '';
+      if (s.type === 'gap') h = s.items.filter(it => slotsOf(s, it).some(id => by[id])).map(it => '<li><span>' + esc(it.t).replace(/\{(\d+)\}/g, (_, g) => by[it.id + '.' + g] ? '<b>' + esc(by[it.id + '.' + g]) + '</b>' : '____') + '</span></li>').join('');
+      else if (s.type === 'rank' || s.type === 'poll') h = c.map((x, i) => li((s.type === 'rank' ? i + 1 + '. ' : '') + x.t)).join('');
+      else if (s.type === 'order') h = c.map(x => li('', x.t)).join(''); else h = [...(s.left || s.items)].filter(x => by[x.id]).map(x => li(x.t, by[x.id])).join('');
+      return '<aside class="cv-board" aria-label="Your teacher’s example"><p><b>Your teacher’s example</b> Only to look at. Your own answers are below.</p>' + (h ? '<ul>' + h + '</ul>' : '<p class="cv-none">Your teacher is starting. Watch here.</p>') + '</aside>';
     }
     function tell() { clearTimeout(nudgeT); nudgeT = setTimeout(() => o.nudge && o.nudge(), 250); }   // "something changed" for the teacher's page: no names and no answers in it
     async function send(op, more) {
@@ -58,6 +90,7 @@
     function apply(v, mine) {
       const was = V, sameStep = was && was.open && v.open && was.step.id === v.step.id && was.ep === v.ep && was.lesson.id === v.lesson.id;
       V = v; skew = (v.now || Date.now()) - Date.now();
+      if (teach && v.open && !sameStep) { clearTimeout(boardT); tryN++; L = { a: store.get(tkey(v)) || undefined }; sel = null; } setT();
       if (!v.open) { player(null); sig = ''; prog.innerHTML = ''; bar.innerHTML = ''; body.innerHTML = '<div class="cv-wait"><b>The interactive lesson has not started yet</b><p>It opens here when your teacher starts it.</p></div>'; return; }
       if (!teach) {
         const m = v.mine;
@@ -66,11 +99,11 @@
         if (v.said === 'reset' && was) say('Your teacher has cleared this task. You can start it again.');
       }
       const s2 = sigOf(v);
-      if (s2 !== sig && drag && drag.on && sameStep) later = true; else if (s2 !== sig) { if (drag) done(); const newStep = !sameStep; if (newStep) pg = Math.max(0, pagesOf(v.step).findIndex(q => q.some(id => A()[id] === undefined))); sig = s2; paint(newStep); if (newStep && was) { body.scrollTop = 0; say('Now: ' + v.step.title); } else if (!teach && v.answers && !(was || {}).answers) say('The answers are open.'); }
+      if (s2 !== sig && drag && drag.on && sameStep) later = true; else if (s2 !== sig) { if (drag) done(); const newStep = !sameStep; if (newStep) pg = Math.max(0, pagesOf(v.step).findIndex(q => q.some(id => A()[id] === undefined))); sig = s2; paint(newStep); if (newStep && was) { body.scrollTop = 0; say('Now: ' + v.step.title); } else if (!teach && v.answers && !(was || {}).answers) say('The answers are open.'); else if (!teach && v.board && !(was || {}).board) say('Your teacher is showing an example.'); }
       player(v); paintBar(); if (teach && drawer) paintDrawer(); tick(); netUi();
     }
     /** Everything that the step shows. The step is drawn again only when this has changed, so nothing moves under a finger. */
-    const sigOf = v => teach ? JSON.stringify([v.step.id, v.shown, v.results, v.quote, v.wait, v.single, v.card, v.before, v.single && v.people.map(p => [p.n, p.text, v.step.open && p.cells]), v.rev && v.lesson.id, v.step.id && v.quote ? (v.people.find(p => p.uid === v.quote) || {}).text : '']) : JSON.stringify([v.step.id, v.ep, v.answers ? 1 : 0, v.backs, v.results, v.role, v.quote, v.model, v.wait, v.single, v.before, v.step.say, flat(L.a), flat(L.m), [v.mine.tries, v.mine.done]]);
+    const sigOf = v => teach ? JSON.stringify([T, v.board ? 1 : 0, flat(L.a), flat(L.m), v.step.id, v.ep, v.shown, v.results, v.quote, v.wait, v.single, v.card, v.before, v.single && v.people.map(p => [p.n, p.text, v.step.open && p.cells]), v.rev && v.lesson.id, v.step.id && v.quote ? (v.people.find(p => p.uid === v.quote) || {}).text : '']) : JSON.stringify([v.step.id, v.ep, v.board, v.answers ? 1 : 0, v.backs, v.results, v.role, v.quote, v.model, v.wait, v.single, v.before, v.step.say, flat(L.a), flat(L.m), [v.mine.tries, v.mine.done]]);
     const flat = a => JSON.stringify(a && typeof a === 'object' && !Array.isArray(a) ? Object.entries(a).sort((x, y) => x[0] < y[0] ? -1 : 1) : a);   // the server may send the same answers in another order
     let later = false;   // something changed while a tile was being dragged: drawn when it is dropped
 
@@ -79,9 +112,11 @@
        The answers stay one list for the whole step, so nothing changes for saving, checking and the teacher's panel. */
     let pg = 0;
     const cut = (l, max) => { const n = Math.ceil(l.length / max), out = []; for (let i = 0, at = 0; i < n; i++) { const size = Math.ceil((l.length - at) / (n - i)); out.push(l.slice(at, at + size)); at += size; } return out; };
+    /** Four sentences at a time; one is never left alone at the end (the same rule as on the server). */
+    const fours = l => l.length % 4 === 1 ? cut(l, 4) : l.reduce((o, x, i) => { if (i % 4) o[o.length - 1].push(x); else o.push([x]); return o; }, []);
     const slotsOf = (s, it) => s.type === 'gap' ? [...it.t.matchAll(/\{(\d+)\}/g)].map(m => it.id + '.' + m[1]) : [it.id];
     /** The answer places of every set: [[ids], [ids]]. */
-    const pagesOf = s => { if (teach || !MARKED[s.type] || s.type === 'sort') return []; if (s.type === 'match') return s.sets ? s.sets.map(q => q.left) : [s.left.map(x => x.id)]; const by = s.type === 'gap' ? 3 : 1; return (s.sets ? s.sets.map(q => q.items.map(i => s.items.find(x => x.id === i))) : cut(s.items, by)).map(l => l.flatMap(it => slotsOf(s, it))); };
+    const pagesOf = s => { if (T || !MARKED[s.type] || s.type === 'sort') return []; if (s.type === 'match') return s.sets ? s.sets.map(q => q.left) : [s.left.map(x => x.id)]; return (s.sets ? s.sets.map(q => q.items.map(i => s.items.find(x => x.id === i))) : s.type === 'gap' ? fours(s.items) : cut(s.items, 1)).map(l => l.flatMap(it => slotsOf(s, it))); };
     /** The step with only the set that is open now. */
     function part(s, n) {
       const P = pagesOf(s); if (P.length < 2) return s; const ids = P[n], q = s.sets && s.sets[n];
@@ -94,9 +129,9 @@
 
     const st = () => V.step, A = () => (L.a && typeof L.a === 'object' && !Array.isArray(L.a)) ? L.a : (L.a = {});
     const ansOf = () => teach ? (V.shown && MARKED[st().type] && !st().open ? V.key : null) : V.answers || null;
-    const locked = () => teach || !!V.answers || V.wait || (MARKED[st().type] && !st().open && V.mine.tries >= 3);
+    const locked = () => teach ? T : !!V.answers || V.wait || (MARKED[st().type] && !st().open && V.mine.tries >= 3);
     const flag = ok => ok === undefined ? '' : ok ? '<span class="cv-fl ok">' + I.ok + '<i>Right</i></span>' : '<span class="cv-fl no">' + I.no + '<i>Not yet</i></span>';
-    const mk = id => !teach && L.m ? L.m[id] : undefined, cls = id => { const m = mk(id); return m === undefined ? '' : m ? ' ok' : ' no'; };
+    const mk = id => !T && L.m ? L.m[id] : undefined, cls = id => { const m = mk(id); return m === undefined ? '' : m ? ' ok' : ' no'; };
     const pic = l => l.img ? '<img src="' + esc(o.media(l.img)) + '" alt="">' : '';
     const tok = (id, t, extra, kind) => '<button type="button" class="cv-tok' + (kind ? ' ' + kind : '') + (sel && sel.tok === String(id) ? ' on' : '') + '" data-tok="' + esc(id) + '" aria-pressed="' + !!(sel && sel.tok === String(id)) + '"' + (locked() ? ' disabled' : '') + (extra || '') + '>' + esc(t) + '</button>';
     const zone = (id, inner, label, filled) => '<button type="button" class="cv-zone' + (filled ? ' in' : '') + (sel && sel.zone === id ? ' on' : '') + cls(id) + '" data-zone="' + esc(id) + '" aria-label="' + esc(label) + '"' + (locked() ? ' disabled' : '') + '>' + inner + '</button>';
@@ -108,41 +143,48 @@
       match(s) {
         const a = A(), ans = ansOf(), used = Object.values(a), name = id => (s.right.find(r => r.id === id) || {}).t || '';
         /* words on the left, meanings on the right; a meaning that is chosen moves beside its word. Free meanings fill the other rows. */
-        const pairs = s.reuse ? '' : (s.sets && teach ? s.sets.map(q => ({ left: s.left.filter(x => q.left.includes(x.id)), right: s.right.filter(x => q.tiles.includes(x.id)) })) : [s]).map(q => {
-          const row = q.right.map(r => r.id); q.left.forEach((l, i) => { const v = ans && teach ? ans.pairs[l.id].find(x => row.includes(x)) : a[l.id], j = v ? row.indexOf(v) : -1; if (j >= 0) { row[j] = row[i]; row[i] = v; } });
-          return '<ul class="cv-rows">' + q.left.map((l, i) => { const v = a[l.id], good = ans && ans.pairs[l.id], on = teach ? !!good : !!v, shown = row[i];
-            return '<li class="cv-row' + (on ? ' in' : '') + (teach && good ? ' ok' : cls(l.id)) + '">' + (teach ? '<span class="cv-l">' + pic(l) + esc(l.t) + '</span>' : zone(l.id, pic(l) + '<b>' + esc(l.t) + '</b>', l.t + ': ' + (v ? name(v) : 'no match yet'), v)) + '<span class="cv-link" aria-hidden="true"></span>' +
-              (shown ? (teach || on && locked() ? '<span class="cv-tok' + (on ? ' mated' : '') + '">' + esc(name(shown)) + '</span>' : tok(shown, name(shown), '', on ? 'mated' : 'loose')) : '<span class="cv-tok gone"></span>') + flag(mk(l.id)) + (good && !teach && !(L.m || {})[l.id] ? right(name(good[0])) : '') + why(ans, l.id) + '</li>'; }).join('') +
-            (row.length > q.left.length && !ans ? '<li class="cv-more">' + row.slice(q.left.length).filter(Boolean).map(id => teach ? '<span class="cv-tok">' + esc(name(id)) + '</span>' : tok(id, name(id), '', 'loose')).join('') + '</li>' : '') + '</ul>'; }).join('');
+        const pairs = s.reuse ? '' : (s.sets && T ? s.sets.map(q => ({ left: s.left.filter(x => q.left.includes(x.id)), right: s.right.filter(x => q.tiles.includes(x.id)) })) : [s]).map(q => {
+          const row = q.right.map(r => r.id); q.left.forEach((l, i) => { const v = ans && T ? ans.pairs[l.id].find(x => row.includes(x)) : a[l.id], j = v ? row.indexOf(v) : -1; if (j >= 0) { row[j] = row[i]; row[i] = v; } });
+          return '<ul class="cv-rows">' + q.left.map((l, i) => { const v = a[l.id], good = ans && ans.pairs[l.id], on = T ? !!good : !!v, shown = row[i];
+            return '<li class="cv-row' + (on ? ' in' : '') + (T && good ? ' ok' : cls(l.id)) + '">' + (T ? '<span class="cv-l">' + pic(l) + esc(l.t) + '</span>' : zone(l.id, pic(l) + '<b>' + esc(l.t) + '</b>', l.t + ': ' + (v ? name(v) : 'no match yet'), v)) + '<span class="cv-link" aria-hidden="true"></span>' +
+              (shown ? (T || on && locked() ? '<span class="cv-tok' + (on ? ' mated' : '') + '">' + esc(name(shown)) + '</span>' : tok(shown, name(shown), '', on ? 'mated' : 'loose')) : '<span class="cv-tok gone"></span>') + flag(mk(l.id)) + (good && !T && !(L.m || {})[l.id] ? right(name(good[0])) : '') + why(ans, l.id) + '</li>'; }).join('') +
+            (row.length > q.left.length && !ans ? '<li class="cv-more">' + row.slice(q.left.length).filter(Boolean).map(id => T ? '<span class="cv-tok">' + esc(name(id)) + '</span>' : tok(id, name(id), '', 'loose')).join('') + '</li>' : '') + '</ul>'; }).join('');
         if (!s.reuse) return '<div class="cv-pairs">' + pairs + '</div>';
         return '<div class="cv-two"><ul class="cv-rows many">' + s.left.map(l => { const v = a[l.id], good = ans && ans.pairs[l.id];
-          return '<li class="cv-row' + (v ? ' in' : '') + '"><span class="cv-l">' + pic(l) + esc(l.t) + '</span><span class="cv-r">' + (teach ? (good ? right(name(good[0])) : '<span class="cv-zone ghost"></span>') : zone(l.id, v ? esc(name(v)) : '<em>Choose a match</em>', l.t + ': ' + (v ? name(v) : 'no match yet'), v) + flag(mk(l.id)) + (good && !(L.m || {})[l.id] ? right(name(good[0])) : '')) + why(ans, l.id) + '</span></li>'; }).join('') +
+          return '<li class="cv-row' + (v ? ' in' : '') + '"><span class="cv-l">' + pic(l) + esc(l.t) + '</span><span class="cv-r">' + (T ? (good ? right(name(good[0])) : '<span class="cv-zone ghost"></span>') : zone(l.id, v ? esc(name(v)) : '<em>Choose a match</em>', l.t + ': ' + (v ? name(v) : 'no match yet'), v) + flag(mk(l.id)) + (good && !(L.m || {})[l.id] ? right(name(good[0])) : '')) + why(ans, l.id) + '</span></li>'; }).join('') +
           '</ul>' + (ans ? '' : '<div class="cv-tray" data-home="1" role="group" aria-label="Matches to choose from">' + s.right.map(r => tok(r.id, r.t, '', 'loose')).join('') + '</div>') + '</div>';
       },
       gap(s) {
         const a = A(), ans = ansOf(), left = s.bank ? s.bank.slice() : []; Object.values(a).forEach(v => { const i = left.indexOf(v); if (i >= 0) left.splice(i, 1); });
-        return '<ol class="cv-items cv-gaps" style="counter-reset:q ' + (s.from || 0) + '">' + gapList() + '</ol>' + (s.bank && !(ans && !teach) ? '<div class="cv-tray flat" data-home="1" role="group" aria-label="Words to choose from">' + left.map(t => tok(t, t)).join('') + (left.length ? '' : '<span class="cv-none">Every word is used</span>') + '</div>' : '');
+        return bank() + '<ol class="cv-items cv-gaps" style="counter-reset:q ' + (s.from || 0) + '">' + gapList() + '</ol>';
+        /* The words stand above the sentences, in mixed order. A word that is used keeps its place, so nothing below it moves. */
+        function bank() {
+          if (s.box) return '<div class="cv-bank still' + (V.answers ? ' over' : '') + '"><p><b>Words to use</b></p><ul class="cv-tray">' + s.box.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul></div>';
+          if (!s.bank || ans && !teach) return ''; const free = left.slice();
+          return '<div class="cv-bank' + (sel ? ' picking' : '') + '"><p><b>Word bank</b> <span>' + (T ? '' : sel && sel.tok != null ? 'Now tap a gap for “' + esc(sel.tok) + '”.' : sel ? 'Now tap a word for this gap.' : !left.length ? 'Every word is used. Tap a gap to take its word out.' : 'Tap a word, then a gap. Or drag it.') + '</span></p><div class="cv-tray flat" data-home="1" role="group" aria-label="Word bank">' +
+            s.bank.map(t => { const i = free.indexOf(t); if (i >= 0) free.splice(i, 1); return T ? '<span class="cv-tok">' + esc(t) + '</span>' : i >= 0 ? tok(t, t) : '<span class="cv-tok used" aria-hidden="true">' + esc(t) + '</span>'; }).join('') + '</div></div>';
+        }
         function gapList() { return s.items.map((it, n) => '<li><span class="cv-txt">' + esc(it.t).replace(/\{(\d+)\}/g, (_, g) => { const id = it.id + '.' + g, v = a[id], good = ans && ans.gaps[id];
-            if (teach) return good ? '<mark>' + esc(good) + '</mark>' : '<span class="cv-blank"></span>';
+            if (T) return good ? '<mark>' + esc(good) + '</mark>' : '<span class="cv-blank"></span>';
             const f = flag(mk(id)) + (good && !(L.m || {})[id] ? '<mark>' + esc(good) + '</mark>' : '');
             return (s.bank ? zone(id, v ? esc(v) : '<em>&nbsp;</em>', 'Gap ' + (n + 1) + ': ' + (v || 'empty'), v) : '<input class="cv-in-t' + cls(id) + '" data-gap="' + esc(id) + '" value="' + esc(v || '') + '" aria-label="Sentence ' + (n + 1) + ', gap" maxlength="80" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"' + (locked() ? ' disabled' : '') + '>') + f; }) + '</span>' + why(ans, it.id) + '</li>').join(''); }
       },
       order(s) {
         const a = A(), ans = ansOf();
         return '<ol class="cv-items cv-ord" style="counter-reset:q ' + (s.from || 0) + '">' + s.items.map((it, n) => { const v = a[it.id] || [], good = ans && ans.orders[it.id];
-          if (teach) return '<li>' + (good ? right(good[0]) : '<div class="cv-tray flat">' + it.tiles.map(t => '<span class="cv-tok">' + esc(t) + '</span>').join('') + '</div>') + (it.hint ? '<p class="cv-hint">' + esc(it.hint) + '</p>' : '') + why(ans, it.id) + '</li>';
+          if (T) return '<li>' + (good ? right(good[0]) : '<div class="cv-tray flat">' + it.tiles.map(t => '<span class="cv-tok">' + esc(t) + '</span>').join('') + '</div>') + (it.hint ? '<p class="cv-hint">' + esc(it.hint) + '</p>' : '') + why(ans, it.id) + '</li>';
           return '<li>' + (it.hint ? '<p class="cv-hint">' + esc(it.hint) + '</p>' : '') + '<div class="cv-line' + cls(it.id) + '" data-line="' + esc(it.id) + '" role="group" aria-label="Sentence ' + (n + 1) + ', your order">' + (v.length ? v.map((x, i) => '<button type="button" class="cv-tok" data-placed="' + esc(it.id) + '" data-i="' + i + '" aria-label="' + esc(it.tiles[x]) + ', place ' + (i + 1) + ' of ' + v.length + '. Arrow keys move it, Enter takes it out"' + (locked() ? ' disabled' : '') + '>' + esc(it.tiles[x]) + '</button>').join('') : '<span class="cv-none">Your sentence</span>') + '</div>' + flag(mk(it.id)) +
             (ans ? (!(L.m || {})[it.id] ? right(good[0]) : '') : '<div class="cv-tray flat" data-back="' + esc(it.id) + '" role="group" aria-label="Words for sentence ' + (n + 1) + '">' + it.tiles.map((t, i) => v.includes(i) ? '' : '<button type="button" class="cv-tok" data-add="' + esc(it.id) + '" data-i="' + i + '"' + (locked() ? ' disabled' : '') + '>' + esc(t) + '</button>').join('') + '</div>') + why(ans, it.id) + '</li>'; }).join('') + '</ol>';
       },
       sort(s) {
         const res = s.open && !V.single && (teach ? V.shown : true) && V.results;
         if (res) return '<ul class="cv-tally">' + res.cards.map(c => { const sum = Math.max(1, c.c.reduce((x, y) => x + y, 0)); return '<li><b>' + esc((s.items.find(x => x.id === c.id) || {}).t) + '</b><div>' + s.cols.map((k, i) => c.c[i] ? '<span class="c' + i + '" style="flex-grow:' + c.c[i] / sum * 100 + '">' + esc(k.t) + ' ' + c.c[i] + '</span>' : '').join('') + '</div></li>'; }).join('') + '</ul><p class="cv-hint">Nobody sees who chose what.</p>';
-        const kid = teach && V.single && s.open && V.people[0], picked = kid ? Object.fromEntries(kid.cells.map(c => [c.id, (s.cols.find(k => k.t === c.t) || {}).id])) : null;
-        const a = A(), ans = ansOf(), at = id => picked ? picked[id] : teach ? (ans ? ans.cols[id][0] : undefined) : a[id];
-        return '<div class="cv-tray flat" data-home="1" role="group" aria-label="Cards to sort">' + (s.items.filter(x => !at(x.id)).slice(0, teach ? 99 : 4).map(x => teach ? '<span class="cv-tok">' + esc(x.t) + '</span>' : tok(x.id, x.t)).join('') || '<span class="cv-none">Every card is sorted</span>') + (teach ? '' : (n => n > 4 ? '<span class="cv-left">' + (n - 4) + ' more to come</span>' : '')(s.items.filter(x => !at(x.id)).length)) + '</div>' +
-          '<div class="cv-cols" style="--c:' + s.cols.length + '">' + s.cols.map(c => '<section class="cv-col c' + s.cols.indexOf(c) + '" data-col="' + esc(c.id) + '">' + (teach ? '<h3>' + esc(c.t) + '</h3>' : '<button type="button" class="cv-colh" data-zone="' + esc(c.id) + '"' + (locked() ? ' disabled' : '') + '>' + esc(c.t) + '</button>') + '<div>' +
-            s.items.filter(x => at(x.id) === c.id).map(x => { const m = mk(x.id); return '<div class="cv-put' + cls(x.id) + '">' + (teach ? '<span class="cv-tok">' + esc(x.t) + '</span>' : tok(x.id, x.t)) + flag(m) + (ans && !teach && !m ? right((s.cols.find(k => k.id === ans.cols[x.id][0]) || {}).t) : '') + why(ans, x.id) + '</div>'; }).join('') + '</div></section>').join('') + '</div>' +
-          (ans && !teach ? s.items.filter(x => !a[x.id]).map(x => '<p class="cv-miss">' + esc(x.t) + right((s.cols.find(k => k.id === ans.cols[x.id][0]) || {}).t) + '</p>').join('') : '');
+        const kid = T && V.single && s.open && V.people[0], picked = kid ? Object.fromEntries(kid.cells.map(c => [c.id, (s.cols.find(k => k.t === c.t) || {}).id])) : null;
+        const a = A(), ans = ansOf(), at = id => picked ? picked[id] : T ? (ans ? ans.cols[id][0] : undefined) : a[id];
+        return '<div class="cv-tray flat" data-home="1" role="group" aria-label="Cards to sort">' + (s.items.filter(x => !at(x.id)).slice(0, T ? 99 : 4).map(x => T ? '<span class="cv-tok">' + esc(x.t) + '</span>' : tok(x.id, x.t)).join('') || '<span class="cv-none">Every card is sorted</span>') + (T ? '' : (n => n > 4 ? '<span class="cv-left">' + (n - 4) + ' more to come</span>' : '')(s.items.filter(x => !at(x.id)).length)) + '</div>' +
+          '<div class="cv-cols" style="--c:' + s.cols.length + '">' + s.cols.map(c => '<section class="cv-col c' + s.cols.indexOf(c) + '" data-col="' + esc(c.id) + '">' + (T ? '<h3>' + esc(c.t) + '</h3>' : '<button type="button" class="cv-colh" data-zone="' + esc(c.id) + '"' + (locked() ? ' disabled' : '') + '>' + esc(c.t) + '</button>') + '<div>' +
+            s.items.filter(x => at(x.id) === c.id).map(x => { const m = mk(x.id); return '<div class="cv-put' + cls(x.id) + '">' + (T ? '<span class="cv-tok">' + esc(x.t) + '</span>' : tok(x.id, x.t)) + flag(m) + (ans && !T && !m ? right((s.cols.find(k => k.id === ans.cols[x.id][0]) || {}).t) : '') + why(ans, x.id) + '</div>'; }).join('') + '</div></section>').join('') + '</div>' +
+          (ans && !T ? s.items.filter(x => !a[x.id]).map(x => '<p class="cv-miss">' + esc(x.t) + right((s.cols.find(k => k.id === ans.cols[x.id][0]) || {}).t) + '</p>').join('') : '');
       },
       choice(s) {
         const a = A(), ans = ansOf();
@@ -150,17 +192,17 @@
           return '<label class="cv-opt' + (on ? ' on' + cls(it.id) : '') + (good ? ' good' : '') + '"><input type="radio" name="cv-' + esc(it.id) + '" data-ch="' + esc(it.id) + '" value="' + i + '"' + (on ? ' checked' : '') + (locked() ? ' disabled' : '') + '><i class="cv-abc" aria-hidden="true">' + 'ABCDEF'[i] + '</i><span>' + esc(t) + '</span>' + (on ? flag(mk(it.id)) : '') + (good ? '<span class="cv-fl ok">' + I.ok + '<i>Answer</i></span>' : '') + '</label>'; }).join('') + why(ans, it.id) + '</fieldset></li>').join('') + '</ol>';
       },
       reveal: s => '<div class="cv-cards">' + s.cards.map((c, i) => { const open = teach ? !!(V.shown || {})[c.id] : !!(V.backs || {})[c.id], back = teach ? (V.key.backs || {})[c.id] || c.back : (V.backs || {})[c.id];
-        return (teach && !open ? '<button type="button" data-card="' + esc(c.id) + '" aria-label="Show card ' + (i + 1) + '"' : '<div') + ' class="cv-card' + (open ? ' open' : '') + '"><span class="cv-n">' + (i + 1) + '</span><span class="cv-f">' + esc(c.front) + '</span><span class="cv-bk">' + (open ? esc(back) : teach ? 'Tap to show' : '?') + '</span></' + (teach && !open ? 'button' : 'div') + '>'; }).join('') + '</div>',
+        return (teach && !open ? '<button type="button" data-card="' + esc(c.id) + '" aria-label="Show card ' + (i + 1) + '"' : '<div') + ' class="cv-card' + (open ? ' open' : '') + '"><span class="cv-n">' + (i + 1) + '</span><span class="cv-f">' + esc(c.front) + '</span><span class="cv-bk">' + (open ? esc(back) : teach ? 'Tap to show everyone' : '?') + '</span></' + (teach && !open ? 'button' : 'div') + '>'; }).join('') + '</div>',
       poll(s) {
-        const one = V.single, r = V.results, show = !one && (teach ? V.shown : r), kid = one && teach && V.people[0], a = kid ? s.options.indexOf(kid.text) : L.a, max = show ? Math.max(1, ...r.now, ...(r.before || [])) : 1, n = show ? r.now.reduce((x, y) => x + y, 0) : 0;
-        return '<fieldset class="cv-ch cv-poll"><legend>' + esc(s.q) + '</legend>' + s.options.map((t, i) => '<label class="cv-opt' + (a === i ? ' on' : '') + '">' + (teach ? '' : '<input type="radio" name="cv-poll" data-poll value="' + i + '"' + (a === i ? ' checked' : '') + (V.wait || show ? ' disabled' : '') + '><i class="cv-abc" aria-hidden="true"></i>') + '<span>' + esc(t) + '</span>' + (one && V.before === i ? '<small class="cv-was">before</small>' : '') +
-          (show ? '<span class="cv-votes">' + (r.before ? '<span class="was"><b style="width:' + r.before[i] / max * 100 + '%"></b><i>before ' + r.before[i] + '</i></span>' : '') + '<span><b style="width:' + r.now[i] / max * 100 + '%"></b><i>' + (r.before ? 'now ' : '') + r.now[i] + '</i></span></span>' : '') + '</label>').join('') + '</fieldset>' + (show ? '<p class="cv-hint">' + n + (n === 1 ? ' vote' : ' votes') + '. Nobody sees who voted for what.</p>' : one ? '<p class="cv-hint">' + (teach ? (a >= 0 ? esc(kid.n) + ' has chosen. Ask why.' : 'Your student’s choice shows here.') : a == null ? 'Choose one. Your teacher sees your choice.' : 'Your teacher sees your choice. You can still change it.') + '</p>' : teach ? '' : '<p class="cv-hint">' + (a == null ? 'Choose one. You can change your vote until the result is shown.' : 'Your vote is in. You can still change it.') + '</p>');
+        const one = V.single, r = V.results, show = !one && (teach ? V.shown : r), kid = one && T && V.people[0], a = kid ? s.options.indexOf(kid.text) : L.a, max = show ? Math.max(1, ...r.now, ...(r.before || [])) : 1, n = show ? r.now.reduce((x, y) => x + y, 0) : 0;
+        return '<fieldset class="cv-ch cv-poll"><legend>' + esc(s.q) + '</legend>' + s.options.map((t, i) => '<label class="cv-opt' + (a === i ? ' on' : '') + '">' + (T ? '' : '<input type="radio" name="cv-poll" data-poll value="' + i + '"' + (a === i ? ' checked' : '') + (!teach && V.wait || show ? ' disabled' : '') + '><i class="cv-abc" aria-hidden="true"></i>') + '<span>' + esc(t) + '</span>' + (one && V.before === i ? '<small class="cv-was">before</small>' : '') +
+          (show ? '<span class="cv-votes">' + (r.before ? '<span class="was"><b style="width:' + r.before[i] / max * 100 + '%"></b><i>before ' + r.before[i] + '</i></span>' : '') + '<span><b style="width:' + r.now[i] / max * 100 + '%"></b><i>' + (r.before ? 'now ' : '') + r.now[i] + '</i></span></span>' : '') + '</label>').join('') + '</fieldset>' + (show ? '<p class="cv-hint">' + n + (n === 1 ? ' vote' : ' votes') + '. Nobody sees who voted for what.</p>' : teach && !T ? '' : one ? '<p class="cv-hint">' + (T ? (a >= 0 ? esc(kid.n) + ' has chosen. Ask why.' : 'Your student’s choice shows here.') : a == null ? 'Choose one. Your teacher sees your choice.' : 'Your teacher sees your choice. You can still change it.') + '</p>' : T ? '' : '<p class="cv-hint">' + (a == null ? 'Choose one. You can change your vote until the result is shown.' : 'Your vote is in. You can still change it.') + '</p>');
       },
       rank(s) {
         const r = V.results, show = !V.single && (teach ? V.shown : r); let a = Array.isArray(L.a) ? L.a : s.items.map(x => x.id); const nm = id => (s.items.find(x => x.id === id) || {}).t;
-        if (teach && V.single) { const kid = V.people[0], l = kid && kid.text ? kid.text.split(' › ') : null; return '<ol class="cv-rank">' + (l || s.items.map(x => x.t)).map((t, i) => '<li data-n="' + (l ? i + 1 : '·') + '"><span>' + esc(t) + '</span></li>').join('') + '</ol><p class="cv-hint">' + (l ? esc(kid.n) + '’s order.' : 'Your student’s order shows here.') + '</p>'; }
-        if (teach) return '<ol class="cv-rank">' + (show ? r.order : s.items).map((x, i) => '<li data-n="' + (show ? i + 1 : '·') + '"><span>' + esc(x.t) + '</span></li>').join('') + '</ol>' + (show ? '<p class="cv-hint">The class order, from ' + r.n + (r.n === 1 ? ' list.' : ' lists.') + '</p>' : '');
-        return '<div class="' + (show ? 'cv-two even' : '') + '"><ol class="cv-rank" aria-label="Your order">' + a.map((id, i) => '<li data-n="' + (i + 1) + '" data-rank="' + esc(id) + '"><span>' + esc(nm(id)) + '</span><button type="button" data-mv="-1" data-id="' + esc(id) + '" aria-label="Move up: ' + esc(nm(id)) + '"' + (i && !show && !V.wait ? '' : ' disabled') + '>' + I.up + '</button><button type="button" data-mv="1" data-id="' + esc(id) + '" aria-label="Move down: ' + esc(nm(id)) + '"' + (i < a.length - 1 && !show && !V.wait ? '' : ' disabled') + '>' + I.down + '</button></li>').join('') + '</ol>' +
+        if (T && V.single) { const kid = V.people[0], l = kid && kid.text ? kid.text.split(' › ') : null; return '<ol class="cv-rank">' + (l || s.items.map(x => x.t)).map((t, i) => '<li data-n="' + (l ? i + 1 : '·') + '"><span>' + esc(t) + '</span></li>').join('') + '</ol><p class="cv-hint">' + (l ? esc(kid.n) + '’s order.' : 'Your student’s order shows here.') + '</p>'; }
+        if (T) return '<ol class="cv-rank">' + (show ? r.order : s.items).map((x, i) => '<li data-n="' + (show ? i + 1 : '·') + '"><span>' + esc(x.t) + '</span></li>').join('') + '</ol>' + (show ? '<p class="cv-hint">The class order, from ' + r.n + (r.n === 1 ? ' list.' : ' lists.') + '</p>' : '');
+        return '<div class="' + (show ? 'cv-two even' : '') + '"><ol class="cv-rank" aria-label="Your order">' + a.map((id, i) => '<li data-n="' + (i + 1) + '" data-rank="' + esc(id) + '"><span>' + esc(nm(id)) + '</span><button type="button" data-mv="-1" data-id="' + esc(id) + '" aria-label="Move up: ' + esc(nm(id)) + '"' + (i && !show && (teach || !V.wait) ? '' : ' disabled') + '>' + I.up + '</button><button type="button" data-mv="1" data-id="' + esc(id) + '" aria-label="Move down: ' + esc(nm(id)) + '"' + (i < a.length - 1 && !show && (teach || !V.wait) ? '' : ' disabled') + '>' + I.down + '</button></li>').join('') + '</ol>' +
           (show ? '<div><h3>The class order</h3><ol class="cv-rank flat">' + r.order.map((x, i) => '<li data-n="' + (i + 1) + '"><span>' + esc(x.t) + '</span></li>').join('') + '</ol></div>' : '') + '</div>';
       },
       roles(s) {
@@ -181,21 +223,22 @@
     const clock = n => Math.floor(n / 60) + ':' + String(n % 60).padStart(2, '0');
 
     function paint(fresh) {
-      const s = V.step, f = document.activeElement, keep = f && body.contains(f) ? keyOf(f) : null, caret = f && f.selectionStart, tab = body.querySelector('.cv-text'), sc = tab ? tab.scrollTop : 0;
+      setT(); const s = V.step, was = !fresh && body.scrollTop > 0 && body.querySelector('.cv-main'), top = was ? was.getBoundingClientRect().top : 0, f = document.activeElement, keep = f && body.contains(f) ? keyOf(f) : null, caret = f && f.selectionStart, tab = body.querySelector('.cv-text'), sc = tab ? tab.scrollTop : 0;
       inn.dataset.type = s.type; inn.classList.toggle('talky', !!TALKY[s.type]); inn.classList.toggle('pic', !!s.img); if (pg >= pagesOf(s).length) pg = 0;
       const n = teach ? V.steps.length : V.of; prog.setAttribute('aria-label', 'Step ' + (V.at + 1) + ' of ' + n); prog.innerHTML = '<div><i style="width:' + Math.max(3, V.at / Math.max(1, n - 1) * 100) + '%"></i></div><span>' + (V.at + 1) + ' / ' + n + '</span>';
       const cover = s.type === 'cover', meta = cover ? '' : (s.with ? '<span>' + (s.with === 'solo' ? I.solo : I.people) + esc(teach && s.with === 'teacher' ? 'You and your student' : WITH[s.with]) + '</span>' : '') + (s.mins ? '<span>' + I.clock + s.mins + ' min</span>' : '') + (s.page ? '<span>' + I.list + esc(s.page) + '</span>' : '');
       const listen = s.listen ? '<div class="cv-listen">' + I.ear + (s.listen.audio ? '<audio controls preload="metadata" controlslist="nodownload" src="' + esc(o.media(s.listen.audio)) + '"></audio>' + (s.listen.plays ? '<span>Listen ' + (s.listen.plays === 2 ? 'twice' : s.listen.plays === 1 ? 'once' : s.listen.plays + ' times') + '</span>' : '') : '<span>' + (teach ? 'Read this aloud. The script is under Class, Key.' : 'Listen: your teacher reads this aloud.') + '</span>') + '</div>' : '';
       const audio = s.media && s.media.kind !== 'youtube' ? '<button type="button" class="cv-b soft cv-openpod" data-m="open"' + (P && P.shut === false ? ' hidden' : '') + '>' + I.ear + '<span>Open the podcast</span></button>' : '';
       const img = s.img ? '<figure class="cv-img"><img src="' + esc(o.media(s.img)) + '" alt="' + esc(s.alt || 'Picture for this task') + '"></figure>' : '', text = s.text ? '<article class="cv-text" tabindex="0" aria-label="Reading text"><h3>' + esc(s.text.title) + '</h3>' + s.text.paras.map(p => '<p>' + esc(p) + '</p>').join('') + '</article>' : '';
-      const main = '<div class="cv-main">' + audio + listen + (s.text ? dots(s) : '') + (R[s.type] || (() => ''))(part(s, pg)) + '</div>';
+      const example = boardHtml(s), main = ownBar(s) + (V.wait ? '' : example) + '<div class="cv-main">' + audio + listen + (s.text ? dots(s) : '') + (R[s.type] || (() => ''))(part(s, pg)) + '</div>';
       body.innerHTML = '<header class="cv-head"><div><p class="cv-meta"><b>' + esc(cover ? 'Lesson ' + (V.lesson.unit || '') + (V.lesson.level ? ' · ' + V.lesson.level : '') : s.stage || '') + '</b>' + meta + '</p><h2>' + esc(s.title) + '</h2>' + (s.say ? '<p class="cv-do">' + esc(s.say) + '</p>' : '') + '</div><div class="cv-big" aria-hidden="true" hidden></div>' + (s.text ? '' : dots(s)) + '</header>' +
-        (img || text ? '<div class="cv-split' + (img && !text ? ' pic' : '') + '">' + img + text + main + '</div>' : main) + (s.phrases ? '<ul class="cv-phr" aria-label="Useful language">' + s.phrases.map(p => '<li>' + esc(p) + '</li>').join('') + '</ul>' : '') + (!teach && V.wait ? '<div class="cv-hold" role="status"><b>Eyes on your teacher</b><p>Your answers are saved. The task comes back in a moment.</p></div>' : '');
+        (img || text ? '<div class="cv-split' + (img && !text ? ' pic' : '') + '">' + img + text + '<div class="cv-side">' + main + '</div></div>' : main) + (s.phrases ? '<ul class="cv-phr" aria-label="Useful language">' + s.phrases.map(p => '<li>' + esc(p) + '</li>').join('') + '</ul>' : '') + (!teach && V.wait ? '<div class="cv-hold" role="status"><b>Eyes on your teacher</b><p>Your answers are saved. The task comes back in a moment.</p>' + example + '</div>' : '');
       if (keep) { const e = body.querySelector(keep); if (e && !e.disabled) { e.focus({ preventScroll: true }); if (caret != null && e.setSelectionRange && /INPUT|TEXTAREA/.test(e.tagName) && e.type !== 'radio') try { e.setSelectionRange(caret, caret); } catch (x) {} } else body.focus({ preventScroll: true }); }
+      if (was) body.scrollTop += body.querySelector('.cv-main').getBoundingClientRect().top - top;   // an example that opens above the task moves nothing under a finger
       if (!fresh && sc) { const t = body.querySelector('.cv-text'); if (t) t.scrollTop = sc; } body.classList.toggle('fresh', !!fresh); tick();
     }
-    function keyOf(e) { for (const k of ['data-tok', 'data-zone', 'data-gap', 'data-card', 'data-pg']) if (e.hasAttribute(k)) return '[' + k + '="' + CSS.escape(e.getAttribute(k)) + '"]'; if (e.dataset.ch) return '[data-ch="' + CSS.escape(e.dataset.ch) + '"][value="' + e.value + '"]'; if (e.dataset.poll !== undefined) return '[data-poll][value="' + e.value + '"]'; if (e.dataset.mv) return '[data-mv="' + e.dataset.mv + '"][data-id="' + CSS.escape(e.dataset.id) + '"]'; if (e.dataset.placed) return '[data-placed="' + CSS.escape(e.dataset.placed) + '"][data-i="' + e.dataset.i + '"]'; if (e.dataset.add) return '[data-add="' + CSS.escape(e.dataset.add) + '"][data-i="' + e.dataset.i + '"]'; return e.tagName === 'TEXTAREA' ? 'textarea' : null; }
-    const redraw = () => { sig = sigOf(V); paint(false); paintBar(); };
+    function keyOf(e) { for (const k of ['data-own', 'data-tok', 'data-zone', 'data-gap', 'data-card', 'data-pg']) if (e.hasAttribute(k)) return '[' + k + '="' + CSS.escape(e.getAttribute(k)) + '"]'; if (e.dataset.ch) return '[data-ch="' + CSS.escape(e.dataset.ch) + '"][value="' + e.value + '"]'; if (e.dataset.poll !== undefined) return '[data-poll][value="' + e.value + '"]'; if (e.dataset.mv) return '[data-mv="' + e.dataset.mv + '"][data-id="' + CSS.escape(e.dataset.id) + '"]'; if (e.dataset.placed) return '[data-placed="' + CSS.escape(e.dataset.placed) + '"][data-i="' + e.dataset.i + '"]'; if (e.dataset.add) return '[data-add="' + CSS.escape(e.dataset.add) + '"][data-i="' + e.dataset.i + '"]'; return e.tagName === 'TEXTAREA' ? 'textarea' : null; }
+    const redraw = () => { setT(); sig = sigOf(V); paint(false); paintBar(); };
 
     /* ---------- the bar under the step ---------- */
     function paintBar() {
@@ -285,7 +328,7 @@
     let block = 0;
     root.addEventListener('pointerdown', e => {
       block = 0;   // only the click that belongs to the drop itself is swallowed, never the next press
-      if (e.button || drag || teach) return; const b = e.target.closest('.cv-tok,.cv-rank>li[data-rank]'); if (!b || b.disabled || e.target.closest('[data-mv]') || locked() || (b.dataset.rank && V.results)) return;
+      if (e.button || drag || T) return; const b = e.target.closest('.cv-tok,.cv-rank>li[data-rank]'); if (!b || b.disabled || e.target.closest('[data-mv]') || locked() || (b.dataset.rank && !teach && V.results)) return;
       drag = { b, id: e.pointerId, x: e.clientX, y: e.clientY, on: false, touch: e.pointerType === 'touch', at: Date.now() };
     });
     function over(x, y) { const g = drag.g; g.hidden = true; const e = document.elementFromPoint(x, y); g.hidden = false; return e && root.contains(e) ? e : null; }
@@ -318,7 +361,7 @@
     root.addEventListener('click', e => {
       if (Date.now() - block < 350) { e.preventDefault(); e.stopPropagation(); return; }
       const b = e.target.closest('button'); if (!b || b.disabled) return; const d = b.dataset; if (d.m) return pressMedia(d.m);
-      if (d.tok !== undefined) return pickTok(d.tok); if (d.zone !== undefined) return pickZone(d.zone); if (d.add) return add(d.add, +d.i); if (d.placed) return line(d.placed, +d.i, -1); if (d.mv) return rank(d.id, +d.mv);
+      if (d.own) return own(d.own); if (d.tok !== undefined) return pickTok(d.tok); if (d.zone !== undefined) return pickZone(d.zone); if (d.add) return add(d.add, +d.i); if (d.placed) return line(d.placed, +d.i, -1); if (d.mv) return rank(d.id, +d.mv);
       if (d.card) return boss({ op: 'reveal', card: d.card, step: V.step.id }); if (d.secs) return boss({ op: 'timer', secs: +d.secs, t: d.t, step: V.step.id });
       if (d.close !== undefined) { const w = drawer === 'steps' ? 'list' : 'class'; openDrawer(drawer); const x = bar.querySelector('[data-b="' + w + '"]'); if (x) x.focus(); return; }
       if (d.tab) { drawer = d.tab; paintDrawer(true); const x = dr.querySelector('[data-tab="' + d.tab + '"]'); if (x) x.focus(); return paintBar(); }
@@ -330,7 +373,7 @@
       if (d.b === 'show') return boss({ op: 'reveal', step: V.step.id }); if (d.b === 'time') return boss({ op: 'timer', secs: V.timer && V.timer.step === V.step.id ? 0 : V.step.secs, step: V.step.id });
       if (d.b === 'check' || d.b === 'hand') { if (V.step.type === 'rank' && !Array.isArray(L.a)) L.a = V.step.items.map(x => x.id); return send('check').then(v => { if (v && L.m && d.b === 'check') { redraw(); const g = Object.values(L.m).filter(Boolean).length; say(g + ' of ' + count(V.step) + ' right.' + (V.mine.tries < 3 && g < count(V.step) ? ' Change the others and check again.' : '')); } }); } if (d.b === 'ready') return send('ready', { on: !V.mine.done });
     });
-    root.addEventListener('input', e => { const t = e.target; if (t.dataset.gap) { if (t.value.trim()) A()[t.dataset.gap] = t.value; else delete A()[t.dataset.gap]; if (mk(t.dataset.gap) !== undefined || t.classList.contains('no') || t.classList.contains('ok')) { t.classList.remove('ok', 'no'); const f = t.nextElementSibling; if (f && f.classList.contains('cv-fl')) f.remove(); } changed(); sig = ''; paintBar(); } else if (t.classList.contains('cv-ta')) { L.a = t.value; changed(); const n = (t.value.trim().match(/\S+/g) || []).length; body.querySelector('.cv-wc').textContent = n + (V.step.words ? ' of about ' + V.step.words : '') + ' words'; paintBar(); } });
+    root.addEventListener('input', e => { const t = e.target; if (t.dataset.gap) { if (t.value.trim()) A()[t.dataset.gap] = t.value; else delete A()[t.dataset.gap]; if (mk(t.dataset.gap) !== undefined || t.classList.contains('no') || t.classList.contains('ok')) { t.classList.remove('ok', 'no'); const f = t.nextElementSibling; if (f && f.classList.contains('cv-fl')) f.remove(); } changed(); sig = ''; paintBar(); const own = body.querySelector('.cv-own-bar'); if (own) own.outerHTML = ownBar(V.step); } else if (t.classList.contains('cv-ta')) { L.a = t.value; changed(); const n = (t.value.trim().match(/\S+/g) || []).length; body.querySelector('.cv-wc').textContent = n + (V.step.words ? ' of about ' + V.step.words : '') + ' words'; paintBar(); } });
     root.addEventListener('change', e => { const t = e.target; if (t.dataset.ch) { A()[t.dataset.ch] = +t.value; changed(); redraw(); } else if (t.dataset.poll !== undefined) { L.a = +t.value; changed(); redraw(); } });
     root.addEventListener('keydown', e => {
       const t = e.target, d = t.dataset || {}; if (e.key === 'Escape') { if (sel) { sel = null; redraw(); e.stopPropagation(); } else if (drawer) { const w = drawer === 'steps' ? 'list' : 'class'; openDrawer(drawer); const x = bar.querySelector('[data-b="' + w + '"]'); if (x) x.focus(); e.stopPropagation(); } return; }

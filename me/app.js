@@ -3135,8 +3135,8 @@
     async function openCanvas(id, cv) {
       if (R.canvasWait) return; R.canvasWait = true;
       try {
-        if (!document.getElementById('cv-css')) { var l = document.createElement('link'); l.id = 'cv-css'; l.rel = 'stylesheet'; l.href = '/me/canvas.css?v=1'; document.head.appendChild(l); }
-        await loadJs('/me/canvas.js?v=1'); if (ROOM !== R) return;
+        if (!document.getElementById('cv-css')) { var l = document.createElement('link'); l.id = 'cv-css'; l.rel = 'stylesheet'; l.href = '/me/canvas.css?v=2'; document.head.appendChild(l); }
+        await loadJs('/me/canvas.js?v=2'); if (ROOM !== R) return;
         var q = 'classroom/canvas?class=' + encodeURIComponent(classId);
         if (teach) R.cv = (await api(q, { method: 'POST', body: { op: 'open', lesson: id } })).rev;
         if (ROOM !== R) return; if (R.deck) { R.deck.stop(); R.deck = null; }
