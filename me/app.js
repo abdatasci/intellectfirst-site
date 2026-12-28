@@ -2551,7 +2551,7 @@
       var home = (a.v && cv.closest('.pcw')) || pst; if (AU.parentNode !== home) home.appendChild(AU);   // a video fills the slide, a recording stays a small bar
       AU.innerHTML = '<span>' + (a.v ? '🎬 ' : '🎧 ') + esc(audLabel(a)) + '</span>' + (a.v ? '<video controls autoplay playsinline src="' + src + '"></video>' : '<audio controls autoplay src="' + src + '"></audio>') +
         '<button data-qr title="Play on a phone: QR code" aria-label="QR code">▦</button><button data-x aria-label="Close">×</button>';
-      AU.hidden = false; AU.dataset.f = a.f; delete AU.dataset.shut;
+      AU.hidden = false; AU.dataset.f = a.f; AU.dataset.n = n; delete AU.dataset.shut;
       AU.querySelector('[data-x]').onclick = function (ev) { ev.stopPropagation(); AU.querySelector('audio,video').pause(); AU.hidden = true; AU.dataset.shut = '1'; var q = $('#pst .paud-qr'); if (q) q.remove(); if (opts.onAudio && !silent) opts.onAudio({ op: 'stop' }); };
       AU.querySelector('[data-qr]').onclick = function (ev) { ev.stopPropagation(); audQr(); };
       AU.onclick = function (ev) { ev.stopPropagation(); };
@@ -2584,16 +2584,26 @@
       pst.appendChild(m);
     }
     function audUi() {
-      var bar = document.querySelector('#pst .ptools'), L = (AUD[n] || AUD['*'] || []).filter(function (a, i, A) { return A.findIndex(function (b) { return b.f === a.f; }) === i; });   // '*': media for the whole lesson (on slides with no tracks of their own)
-      if (AU && !AU.hidden && !L.some(function (a) { return AU.dataset.f === a.f; })) { AU.querySelector('audio,video').pause(); AU.hidden = true; var q0 = $('#pst .paud-qr'); if (q0) q0.remove(); }
-      if (!bar) return; var old = bar.querySelector('[data-aud]'); if (old) old.remove();
-      if (!L.length) return;
-      var b = document.createElement('button'); b.dataset.aud = 1; b.title = 'Play the audio or video of this slide'; b.textContent = (L.every(function (a) { return a.v; }) ? '🎬 ' : '🎧 ') + L.map(function (a) { return a.v ? 'Video' : a.t; }).join(' · ');
-      b.onclick = function (ev) { ev.stopPropagation(); if (L.length === 1) return audPlay(L[0]); var m = document.createElement('div'); m.className = 'paud-pick';
-        m.innerHTML = L.map(function (a, i) { return '<button data-i="' + i + '">▶ ' + esc(audLabel(a)) + '</button>'; }).join('');
-        m.onclick = function (e2) { e2.stopPropagation(); var t = e2.target.closest('[data-i]'); if (t) audPlay(L[+t.dataset.i]); m.remove(); };
-        var o = $('#pst .paud-pick'); if (o) o.remove(); $('#pst').appendChild(m); };
-      bar.insertBefore(b, bar.children[1]);
+      var once = function (a, i, A) { return A.findIndex(function (b) { return b.f === a.f; }) === i; }, all = AUD['*'] || [], own = (AUD[n] || []).filter(once);
+      var L = own.length ? own : all.filter(once);   // '*': media for the whole lesson (on slides with no tracks of their own)
+      var B = own.length ? all.filter(function (a) { return a.b && !own.some(function (o) { return o.f === a.f; }); }).filter(once) : [];   // b: a clip of the coursebook lesson, offered on every slide
+      var on = AU && !AU.hidden && AU.dataset.f, clip = on && all.some(function (a) { return a.b && a.f === on; });
+      // a clip of the whole lesson covers the slide, so turning the page closes it
+      if (on && (!L.concat(B).some(function (a) { return on === a.f; }) || (clip && +AU.dataset.n !== n))) { AU.querySelector('audio,video').pause(); AU.hidden = true; var q0 = $('#pst .paud-qr'); if (q0) q0.remove(); }
+      var bar = document.querySelector('#pst .ptools'); if (!bar) return;
+      bar.querySelectorAll('[data-aud],[data-vids]').forEach(function (x) { x.remove(); }); var o0 = $('#pst .paud-pick'); if (o0) o0.remove();
+      var add = function (L, key, text) {
+        if (!L.length) return;
+        var b = document.createElement('button'); b.dataset[key] = 1; b.title = key === 'vids' ? 'The coursebook videos of this lesson' : 'Play the audio or video of this slide'; b.textContent = text;
+        b.onclick = function (ev) { ev.stopPropagation(); var o = $('#pst .paud-pick'); if (o) { o.remove(); if (o.dataset.k === key) return; }   // the same button again closes its list
+          if (L.length === 1) return audPlay(L[0]); var m = document.createElement('div'); m.className = 'paud-pick'; m.dataset.k = key;
+          m.innerHTML = L.map(function (a, i) { return '<button data-i="' + i + '">▶ ' + esc(audLabel(a)) + '</button>'; }).join('');
+          m.onclick = function (e2) { e2.stopPropagation(); var t = e2.target.closest('[data-i]'); if (t) audPlay(L[+t.dataset.i]); m.remove(); };
+          $('#pst').appendChild(m); };
+        bar.insertBefore(b, bar.children[1]);
+      };
+      add(B, 'vids', '🎬 Videos (' + B.length + ')');
+      add(L, 'aud', L.length > 2 && L.every(function (a) { return a.v; }) ? '🎬 Videos (' + L.length + ')' : (L.every(function (a) { return a.v; }) ? '🎬 ' : '🎧 ') + L.map(function (a) { return a.v ? 'Video' : a.t; }).join(' · '));
     }
     if (d.store || d.aud) cv.addEventListener('mousemove', function (e) { cv.style.cursor = audHit(e) ? 'pointer' : ''; });
     var qrGo = qrLinks(d);
@@ -4695,7 +4705,7 @@
     var item = function (a) { var src = mediaSrc(a.f, d.v, SG); return '<div class="play-it"><b>' + (a.v ? '🎬 ' : '🎧 ') + esc(a.l || (a.v ? 'Video ' : 'Track ') + a.t) + '</b>' + (a.v ? '<video controls playsinline preload="metadata" src="' + src + '"></video>' : '<audio controls preload="none" src="' + src + '"></audio>') + '</div>'; };
     var bk = bookOf(d.book), mine = (A[here] || []).filter(function (a) { if (seen[a.f]) return false; seen[a.f] = 1; return true; });
     if (!mine.length && A['*']) mine = A['*'].filter(function (a) { if (seen[a.f]) return false; seen[a.f] = 1; return true; });
-    var rest = []; keys.forEach(function (k) { if (k === here) return; A[k].forEach(function (a) { if (!seen[a.f]) { seen[a.f] = 1; rest.push(a); } }); });
+    var rest = []; keys.concat(A['*'] ? ['*'] : []).forEach(function (k) { if (k === here) return; A[k].forEach(function (a) { if (!seen[a.f]) { seen[a.f] = 1; rest.push(a); } }); });
     view.innerHTML = '<div class="play"><small>' + esc(bk ? bk.title : '') + ' · ' + esc(d.unit) + '</small><h2>' + esc(d.title) + '</h2>' + mine.map(item).join('') +
       (rest.length ? '<details' + (mine.length ? '' : ' open') + '><summary>All audio and video of this lesson (' + rest.length + ')</summary>' + rest.map(item).join('') + '</details>' : '') + '</div>';
   }

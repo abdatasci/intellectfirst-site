@@ -34,6 +34,30 @@ lessons need are sent; tracks already on the site are skipped. Nothing leaves th
     for (var i = 0; i < n; i++) await put(key, f.slice(i * CS, (i + 1) * CS), '?part=' + i);
     await put(key, new Blob([]), '?parts=' + n + '&size=' + f.size);
   }
+  // videos (28 Dec 2026): the same file name can lie in two folders. Equal content (SHA-256) counts as one file; different
+  // content is never guessed, it is reported and not sent.
+  async function sha(f) { var h = new Uint8Array(await crypto.subtle.digest('SHA-256', await f.arrayBuffer())); return [].map.call(h, function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }
+  function at(f) { return f.webkitRelativePath || f.name; }
+  async function one(L) {
+    L = L.slice().sort(function (a, b) { return at(a) < at(b) ? -1 : 1; });
+    if (L.length < 2) return { f: L[0] || null };
+    var same = L.every(function (f) { return f.size === L[0].size; });
+    if (same) { var h = await sha(L[0]); for (var i = 1; i < L.length && same; i++) same = (await sha(L[i])) === h; }
+    return same ? { f: L[0], copies: L.length - 1 } : { f: null, clash: L.map(at) };
+  }
+  async function sizeOn(key) { try { var r = await fetch('/api/school/media/' + key + '?x=' + Date.now(), { headers: { Range: 'bytes=0-0' }, credentials: 'same-origin' }); return r.ok ? +((r.headers.get('Content-Range') || '').split('/')[1] || 0) : -1; } catch (e) { return -1; } }
+  var V = window.__up.video = { sent: [], there: [], copies: 0, clash: [], other: [], missing: [], bad: [] };
+  // one video: true when the right file is on the site afterwards
+  async function video(a, all) {
+    var nm = a.f.split('/').pop(), p = await one(all.filter(function (f) { return base(f.name) === nm; })), n = await sizeOn(a.f);
+    if (p.clash) { V.clash.push(nm); say('  ! ' + nm + ': two different files with this name, not sent: ' + p.clash.join(' | ')); return n > 0; }
+    if (p.copies) V.copies += p.copies;
+    if (n >= 0) { if (p.f && n && n !== p.f.size) { V.other.push(nm); say('  ! ' + nm + ': the site already has another file with this name, left as it is'); } else if (V.there.indexOf(nm) < 0 && V.sent.indexOf(nm) < 0) V.there.push(nm); return true; }
+    if (!p.f) { V.missing.push(nm); return false; }
+    await send(a.f, p.f); S.sent++; n = await sizeOn(a.f);
+    if (n !== p.f.size) { V.bad.push(nm); say('  ! ' + nm + ': sent, but the site gives back ' + n + ' bytes instead of ' + p.f.size); return false; }
+    V.sent.push(nm); return true;
+  }
   document.getElementById('dir').addEventListener('change', async function (e) {
     var F = {}, all = [].filter.call(e.target.files, function (f) { return /\.(mp3|m4a|mp4)$/i.test(f.name); });
     all.forEach(function (f) { F[base(f.name)] = f; });
@@ -71,6 +95,11 @@ lessons need are sent; tracks already on the site are skipped. Nothing leaves th
             var L = cur[sl] || (cur[sl] = []);
             for (var k = 0; k < plan[deck][sl].length; k++) {
               var a = plan[deck][sl][k];
+              if (a.v && !a.s) {
+                if (!(await video(a, all))) gone.push(a.f.split('/').pop());
+                else if (!L.some(function (b) { return b.f === a.f; })) { L.push(Object.assign({}, a)); add++; }
+                continue;
+              }
               if (L.some(function (b) { return b.f === a.f || (b.t === a.t && !b.v && !a.v); })) continue;
               var nm = a.s || a.f.split('/').pop();
               if (!(await have(a.f))) {
@@ -88,7 +117,8 @@ lessons need are sent; tracks already on the site are skipped. Nothing leaves th
           say(deck + ': +' + add + ' track' + (add === 1 ? '' : 's') + (gone.length ? ' · not in the folder: ' + gone.join(', ') : ''));
         }
       }
-      S.state = 'done'; say('Done. ' + S.sent + ' files sent, ' + S.skipped + ' already there.');
+      S.state = 'done'; say('Done. ' + S.sent + ' files sent, ' + (S.skipped + V.there.length) + ' already there.');
+      if (V.sent.length + V.there.length + V.missing.length + V.clash.length + V.other.length + V.bad.length) say('Videos: ' + V.sent.length + ' sent and checked, ' + V.there.length + ' already there, ' + V.missing.length + ' not in the folder, ' + V.clash.length + ' with two different files, ' + V.other.length + ' different on the site, ' + V.bad.length + ' failed the check. ' + V.copies + ' identical copies were not sent twice.');
     } catch (err) { S.state = 'error'; S.errors.push(String(err.message || err)); say('Stopped: ' + (err.message || err)); }
   });
 })();
