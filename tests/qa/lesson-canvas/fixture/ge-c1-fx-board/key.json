@@ -1,0 +1,68 @@
+{
+ "format": "if-key/1",
+ "id": "ge-c1-fx-board",
+ "steps": {
+  "pairs": {
+   "pairs": {
+    "a": "1",
+    "b": "2",
+    "c": "3",
+    "d": "4",
+    "e": "5"
+   }
+  },
+  "bank": {
+   "gaps": {
+    "g1.1": "umbrella",
+    "g2.1": "map",
+    "g3.1": "candle",
+    "g4.1": "violin",
+    "g5.1": "ticket",
+    "g6.1": "soup"
+   }
+  },
+  "typed": {
+   "gaps": {
+    "t1.1": [
+     "baked",
+     "has baked"
+    ],
+    "t2.1": "singing"
+   }
+  },
+  "order": {
+   "orders": {
+    "o1": [
+     "the cat is asleep on the bus"
+    ],
+    "o2": [
+     "nobody has seen my hat"
+    ]
+   }
+  },
+  "sort": {
+   "cols": {
+    "s1": "h",
+    "s2": "c",
+    "s3": "h",
+    "s4": "c",
+    "s5": "h"
+   }
+  },
+  "choice": {
+   "right": {
+    "c1": 0,
+    "c2": 1
+   }
+  },
+  "open": {},
+  "rank": {},
+  "poll": {},
+  "cards": {
+   "backs": {
+    "k1": "Paris",
+    "k2": "forty-two"
+   }
+  }
+ }
+}
