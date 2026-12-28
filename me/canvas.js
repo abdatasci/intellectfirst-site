@@ -19,7 +19,7 @@
     const inn = root.querySelector('.cv-in'), body = root.querySelector('.cv-body'), bar = root.querySelector('.cv-bar'), prog = root.querySelector('.cv-prog'), sayEl = root.querySelector('.cv-say');
     const say = t => { sayEl.textContent = ''; setTimeout(() => { sayEl.textContent = t; }, 30); };
     const mediaOf = f => o.media(f, HW && HW.l);
-    let sureOf = ''; const armed = (b, t) => { b.classList.add('sure'); (b.querySelector('span') || b).textContent = t; };
+    let sureOf = '', sureT = 0; const armed = (b, t) => { b.classList.add('sure'); (b.querySelector('span') || b).textContent = t; };
     let HW = null, homeList = false;   // a homework task: { l: lesson, s: step }. The student opens it alone, also after the lesson
     root.classList.toggle('teach', !!teach);
 
@@ -405,7 +405,7 @@
       if (d.tab) { drawer = d.tab; paintDrawer(true); const x = dr.querySelector('[data-tab="' + d.tab + '"]'); if (x) x.focus(); return paintBar(); }
       if (d.go) { openDrawer(drawer); return boss({ op: 'go', step: d.go }); } if (d.wait !== undefined) return boss({ op: 'wait', on: !V.wait }); if (d.single !== undefined) return boss({ op: 'single', on: !V.single }); if (d.regroup !== undefined) return boss({ op: 'regroup', step: V.step.id });
       if (d.quote) return boss({ op: 'show', uid: d.quote, step: V.step.id }); if (d.one) return boss({ op: 'reset', uid: d.one, step: V.step.id });
-      if (d.over !== undefined || d.b === 'reset') { if (b.classList.contains('sure')) return (sureOf = ''), boss(d.b ? { op: 'reset', step: V.step.id } : { op: 'open', lesson: V.lesson.id, fresh: true }); armed(b, d.b ? 'Clear answers?' : 'Clear every answer? Tap again'); if (d.b) sureOf = V.step.id; say('Tap again to clear the answers'); setTimeout(() => { sureOf = ''; bar.dataset.h = ''; paintBar(); if (dr) paintDrawer(); }, 3500); return; }
+      if (d.over !== undefined || d.b === 'reset') { if (b.classList.contains('sure')) return (sureOf = ''), clearTimeout(sureT), (bar.dataset.h = ''), boss(d.b ? { op: 'reset', step: V.step.id } : { op: 'open', lesson: V.lesson.id, fresh: true }); armed(b, d.b ? 'Clear answers?' : 'Clear every answer? Tap again'); if (d.b) sureOf = V.step.id; say('Tap again to clear the answers'); clearTimeout(sureT); sureT = setTimeout(() => { sureOf = ''; bar.dataset.h = ''; paintBar(); if (dr) paintDrawer(); }, 3500); return; }
       if (d.pg !== undefined) return toPage(+d.pg); if (d.b === 'pgn') return toPage(pg + 1, true); if (d.b === 'fix') return toPage(pagesOf(V.step).findIndex(q => q.some(id => mk(id) === false)), true);
       if (d.b === 'prev' || d.b === 'next') return boss({ op: 'go', step: near(d.b === 'next' ? 1 : -1).id }); if (d.b === 'list') return openDrawer('steps'); if (d.b === 'class') return openDrawer('class'); if (d.b === 'guide') return openDrawer('key');
       if (d.long !== undefined) return boss({ op: 'plan', long: d.long === '1' }).then(v => v && say(v.long ? 'With extension.' : 'Core lesson.')); if (d.home) return boss({ op: 'home', step: d.home, on: b.getAttribute('aria-pressed') !== 'true' }).then(v => v && say('Changed.'));
