@@ -53,6 +53,15 @@ export async function waitingChoices(classes, books) {
   return Promise.all((await choices()).filter(x => by[x.cls] && openClass(by[x.cls]) && classCourses(by[x.cls], books).includes(x.book.slice(2)))
     .map(async x => ({ class: x.cls, label: by[x.cls].label, book: x.book, ...(await C().get(cKey(x.cls, x.book), { type: 'json' })) })));
 }
+/** For the director's check before an upload: what each open class opens, and for whom. accounts: [{ uid, profile }]; no student names. */
+export async function classCheck(classes, books, teachers, students, accounts) {
+  const wait = rule('chosenBook') === 'open' ? new Set() : new Set((await choices()).map(x => x.cls + '/' + x.book)), day = today(), uids = new Map(accounts.map(a => [a.uid, a.profile]));
+  return classes.filter(c => openClass(c, day)).map(c => {
+    const courses = classCourses(c, books), t = teachers.find(t => t.id === c.teacherId), who = students.filter(s => !/withdrawn|finished|frozen/i.test(s.status || '') && inClass(c, s));
+    return { id: c.id, label: /^c-(ind|pv)/.test(c.id) ? 'Individual lessons' : c.label || '', chosen: !!c.deckBook || !!c.deckBooks?.length || /^b-/.test(c.bookId || '') && courses.includes(c.bookId.slice(2)), courses: [...new Set(courses)].map(x => ({ course: x, keysWait: wait.has(`${c.id}/b-${x}`) })),
+      teacher: t?.name || '', teacherOk: !!t?.uid && mayOpenKey(uids.get(t.uid), t.uid, teachers), students: who.length, accounts: who.filter(s => accounts.some(a => a.profile?.role === 'student' && a.profile.studentId === s.id && !a.profile.disabled)).length };
+  });
+}
 export const confirmChoice = (cls, book) => C().delete(cKey(cls, book));
 
 // ---- the director's grants: { id, uid, kind: 'teacher' | 'student', course, until: 'YYYY-MM-DD', by, at }.

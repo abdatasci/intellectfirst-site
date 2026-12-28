@@ -966,6 +966,11 @@ export default async (req) => {
       const dir = (await U().get('directory', { type: 'json' })) || {}, teachers = await doc('teachers');
       const people = teachers.filter(t => t.uid && t.id !== profile.teacherId && t.status !== 'left').map(t => ({ uid: t.uid, name: t.name, kind: 'teacher' }))
         .concat(Object.entries(dir).filter(([, d]) => d.role === 'student' || d.role === 'guest').map(([id, d]) => ({ uid: id, name: d.name || 'No name', kind: 'student' })));
+      if (url.searchParams.get('check')) {
+        const students = await doc('students'), want = new Set(teachers.map(t => t.uid).filter(Boolean)), ids = Object.entries(dir).filter(([id, d]) => want.has(id) || d.role === 'student').map(([id]) => id).concat([...want].filter(id => !dir[id])), accounts = [];
+        for (let i = 0; i < ids.length; i += 20) accounts.push(...await Promise.all(ids.slice(i, i + 20).map(async id => ({ uid: id, profile: /^[A-Za-z0-9-]{1,64}$/.test(id) ? await getProfile(id) : null }))));
+        return json({ classes: await G.classCheck(await doc('classes'), await doc('books'), teachers, students, accounts), staff: accounts.filter(a => a.profile && a.profile.role !== 'student').map(a => ({ name: teachers.find(t => t.uid === a.uid)?.name || '', role: isDirector(a.profile) ? 'director' : a.profile.manager || a.profile.role === 'admin' ? 'manager' : a.profile.staffPos || a.profile.role, keys: M.mayOpenKey(a.profile, a.uid, teachers) })) });
+      }
       const files = Object.keys((await M.current()).files);
       return json({ store: M.storeName(), grants: await G.listGrants(), choices: await G.waitingChoices(await doc('classes'), await doc('books')), people, courses: [...new Set(files.map(G.courseOf))].sort() });
     }

@@ -179,6 +179,13 @@ section('class files and the Teacher plan are separate');
   for (const w of ['manager', 'managerTeacher', 'smm', 'investor', 'parent', 'studentB', 'paid', 'tutorTrial']) ok(!may(await of(w), 'ge-b2-booklet-key'), 'its key stays closed: ' + w);
   deploy('deploy-preview'); await S.setJSON('classes', CLS); }
 
+section('the director’s check of classes and roles');
+{ for (const w of [null, ...Object.keys(ACC).filter(k => k !== 'director')]) ok((await get(w, 'material-grants?check=1')).s === (w ? 403 : 401), 'the check is closed to ' + w);
+  const before = JSON.stringify(await S.list()), r = await get('director', 'material-grants?check=1'), c = id => r.j.classes.find(x => x.id === id), one = id => c(id).courses.map(x => x.course).join(); ok(r.s === 200 && !c('c-cl'), 'open classes only');
+  ok(one('c-a') === 'fx-aa' && c('c-a').chosen && c('c-a').teacherOk && c('c-a').students === 2 && c('c-a').accounts === 2, 'group A ' + JSON.stringify(c('c-a'))); ok(one('c-lv') === 'ifge-b2' && !c('c-lv').chosen && c('c-lv').teacherOk, 'a course that follows only from the level says so'); ok(!c('c-mt').teacherOk && !c('c-smm').teacherOk, 'a manager or SMM as class teacher opens no keys');
+  const st = Object.fromEntries(r.j.staff.map(x => [x.name, x])); ok(st['FX t-a'].keys && !st['FX t-m'].keys && !st['FX t-smm'].keys, 'roles are listed'); ok(!/fx-student|s-ab|"last"/.test(r.b.toString()), 'no student is named'); ok(JSON.stringify(await S.list()) === before, 'and nothing was written');
+  const pg = await (await br.newContext({ extraHTTPHeaders: { cookie: 'fx=director' } })).newPage(); await pg.goto(BASE + '/me/materials-access.html'); await pg.click('#chk'); await pg.waitForSelector('#out table'); ok(/c-lv[\s\S]*by level/.test(await pg.innerText('#out')), 'the page shows it'); if (process.env.SHOT) await pg.screenshot({ path: process.env.SHOT, fullPage: true }); await pg.context().close(); }
+
 section('links');
 for (const [w, id, life] of [['studentA', W, 600], ['teacherA', K, 120]]) { const l = await link(w, id), now = Date.now, at = async s => { Date.now = () => now() + s * 1e3; try { return (await get(null, l)).s; } finally { Date.now = now; } };
   ok(await at(life - 3) === 200 && await at(life + 1) === 403, `${id}: works for ${life} s, then not`); const other = w === 'studentA' ? 'fx-director' : 'fx-teacherB';

@@ -9,7 +9,7 @@ form{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1
 label{display:grid;gap:4px;font-weight:600}select,input,button{font:inherit;padding:10px;border-radius:10px;border:1px solid #3a4d78;background:#0a1530;color:inherit;min-width:0}
 button{background:#d9b24a;color:#0f1d3a;font-weight:600;cursor:pointer;border:0;align-self:end}
 li{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;border-top:1px solid #2a3c66;padding:10px 0}ul{list-style:none;padding:0}
-li button{background:#24365f;color:#eef2fb}:focus-visible{outline:3px solid #d9b24a}
+li button{background:#24365f;color:#eef2fb}.tw{overflow-x:auto;margin:14px 0}table{border-collapse:collapse;font-size:13px}td,th{border:1px solid #2a3c66;padding:6px 8px;text-align:left}:focus-visible{outline:3px solid #d9b24a}
 </style></head><body><main>
 <h1>Open a course for a teacher or student</h1>
 <p>Director only. Teachers already open the answer keys of their own classes and of lessons they cover, and students the PDFs of
@@ -24,6 +24,7 @@ their class’s course. Use this for anything else. It ends by itself on the las
 </form>
 <p id="msg" role="status"></p><h2>Open now</h2><ul id="list"></ul>
 <h2>Books waiting for you</h2><p>Somebody else chose these books for a class. Students can use them; the class’s teacher gets the answer keys when you confirm.</p><ul id="books"></ul>
+<h2>Check before an upload</h2><p>What every open class would open, and whether its teacher’s account is linked. Reading only, nothing changes.</p><button id="chk" type="button">Check the classes</button><div id="out" role="status"></div>
 </main>
 <script>
 (function () {
@@ -53,6 +54,15 @@ their class’s course. Use this for anything else. It ends by itself on the las
     if (!on.length) $('list').textContent = 'Nothing extra is open.';
   }
   async function run(body, done) { try { await api(body); await load(); $('msg').textContent = done; } catch (e) { $('msg').textContent = e.message; } }
+  $('chk').onclick = async function () {
+    var o = $('out'); o.textContent = 'Checking…';
+    try {
+      var r = await fetch('/api/school/material-grants?check=1', { credentials: 'same-origin', cache: 'no-store' }), d = await r.json(); if (!r.ok) throw 0; o.textContent = '';
+      var add = function (head, rows) { var w = document.createElement('div'), t = document.createElement('table'); w.className = 'tw'; [head].concat(rows).forEach(function (row, i) { var tr = t.insertRow(); row.forEach(function (x) { var c = document.createElement(i ? 'td' : 'th'); c.textContent = x; tr.append(c); }); }); w.append(t); o.append(w); };
+      add(['Class ID', 'Class', 'Opens', 'Book', 'Teacher', 'Keys for the teacher', 'Students', 'With an account'], d.classes.map(function (c) { return [c.id, c.label, c.courses.map(function (x) { return x.course + (x.keysWait ? ' (keys wait for you)' : ''); }).join(', ') || 'nothing', c.chosen ? 'chosen' : 'by level', c.teacher || 'none', c.teacherOk ? 'yes' : 'NO', c.students, c.accounts]; }));
+      add(['Staff account', 'Role', 'May open keys'], d.staff.map(function (s) { return [s.name, s.role, s.keys ? (s.role === 'director' ? 'all' : 'own classes') : 'no']; }));
+    } catch (e) { o.textContent = 'The check did not work. Nothing was changed.'; }
+  };
   $('kind').onchange = people;
   $('f').onsubmit = function (e) { e.preventDefault(); run({ uid: $('uid').value, kind: $('kind').value, course: $('course').value, until: $('until').value }, 'Opened.'); };
   load().catch(function (e) { $('msg').textContent = e.message; });
