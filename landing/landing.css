@@ -194,7 +194,7 @@ html[lang=kk] .ld .bigp>span[data-i18n=price_from]{order:1}html[lang=kk] .ld .bi
 .ld .arrows button:hover{background:var(--navy3)}.ld .arrows svg{width:20px;height:20px}
 
 /* teachers */
-.ld .team{display:grid;grid-template-columns:minmax(0,1.62fr) repeat(3,minmax(0,1fr));gap:var(--g)}
+.ld .team{display:grid;grid-template-columns:minmax(0,1.62fr) repeat(2,minmax(0,1fr));gap:var(--g)}
 .ld .mate{display:block;width:100%;border:0;text-align:left;padding:0;height:clamp(420px,37vw,570px);color:#fff}
 .ld .mate img{transition:transform .7s cubic-bezier(.2,.7,.2,1)}
 .ld .mate:hover img{transform:scale(1.03)}
@@ -293,7 +293,7 @@ html[lang=kk] .ld .bigp>span[data-i18n=price_from]{order:1}html[lang=kk] .ld .bi
 @media(prefers-reduced-motion:reduce){html:has(>.ld){scroll-behavior:auto}.ld *,.ld *::before,.ld *::after{transition:none!important;animation:none!important}}
 
 @media(max-width:1100px){
-  .ld .team{grid-template-columns:1fr 1fr 1fr}.ld .team .mate:first-child{grid-column:1/4;height:clamp(420px,62vw,640px)}
+  .ld .team{grid-template-columns:1fr 1fr}.ld .team .mate:first-child{grid-column:1/3;height:clamp(420px,62vw,640px)}
   .ld .cols{grid-template-columns:1fr 1fr}
   .ld .who-p{grid-template-columns:1fr;grid-template-rows:auto 1fr}.ld .who-i{margin:0 var(--g) var(--g);min-height:240px}
 }
@@ -323,7 +323,7 @@ html[lang=kk] .ld .bigp>span[data-i18n=price_from]{order:1}html[lang=kk] .ld .bi
 }
 @media(max-width:620px){
   .ld .btns .btn{flex:1 1 100%}
-  .ld .team{grid-template-columns:1fr 1fr}.ld .team .mate:nth-child(n){grid-column:auto;height:300px}.ld .mate:nth-child(n) .nm b{font-size:clamp(21px,6.2vw,25px)}.ld .mate .nm{padding:16px 14px}
+  .ld .team{grid-template-columns:1fr 1fr}.ld .team .mate:nth-child(n){grid-column:auto;height:300px}.ld .mate:nth-child(n) .nm b{font-size:clamp(21px,6.2vw,25px)}.ld .mate .nm{padding:16px 14px}.ld .team .mate:first-child{grid-column:1/3}
   .ld .tiers{grid-template-columns:1fr;gap:16px}
   .ld .fields label,.ld .fields label.half{grid-column:1/7}
   .ld .bio-in{grid-template-columns:1fr}.ld .bio-in img{max-height:340px;object-position:50% 20%}
