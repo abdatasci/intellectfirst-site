@@ -12,7 +12,7 @@ import { createHash, randomBytes } from 'node:crypto';
 
 export const TRIES = 3;
 /** The version of me/canvas.js and me/canvas.css. Raise it here, in me/canvas.js and in me/app.js (CVER) with every change of the player. */
-export const PLAYER = '5';
+export const PLAYER = '6';
 /** Every answer names the player that belongs to this server; the page loads it when it has another one (pv = the page's own version).
     Pages from before 29 Dec 2026 send no pv and cannot do that, so there the teacher reads above the task what to do. */
 export function stamp(r, pv, staff) {
