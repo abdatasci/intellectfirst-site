@@ -10,18 +10,19 @@ const ROOT = new URL('../../../', import.meta.url).pathname, LESSONS = process.e
 const als = new AsyncLocalStorage(); Object.defineProperty(globalThis, '__USER', { get: () => als.getStore() || null });
 const blocked = []; globalThis.fetch = async u => { blocked.push(String(u).slice(0, 60)); return new Response('{"ok":true,"result":{}}', { status: 200, headers: { 'content-type': 'application/json' } }); };
 const { getStore } = await import('./stub-blobs.mjs'), { default: school } = await import('../../../netlify/functions/school-api.mjs');
-export const PEOPLE = { emma: 'Emma', maya: 'Maya', daniel: 'Daniel', sofia: 'Sofia', outsider: 'Oscar' };
+export const PEOPLE = { director: 'Dina', emma: 'Emma', maya: 'Maya', daniel: 'Daniel', sofia: 'Sofia', outsider: 'Oscar' };
 export const CLASS = 'fx-room';
-const S = getStore('ielts'), M = getStore('media'), MEDIA = process.env.MEDIA;
+const S = getStore('ielts'); export const M = getStore('media'), MEDIA = process.env.MEDIA;
 export const ids = ['ef-b1-7a'];
 const idx = JSON.parse(await readFile(join(ROOT, 'lessons/index.json'), 'utf8')); let more = { decks: [] }; try { more = JSON.parse(await readFile(join(ROOT, 'lessons/index-more.json'), 'utf8')); } catch {}
 const known = idx.decks.concat(more.decks).map(d => d.id);
-for (const f of await readdir(MEDIA + '/s')) await M.set('lessons/ef-b1-7a/g2/' + f, await readFile(MEDIA + '/s/' + f));
+export const B1 = idx.decks.filter(d => d.book === 'b-ef-b1').map(d => d.id);   // every Intermediate lesson gets the same stand-in slides
+for (const f of await readdir(MEDIA + '/s')) { const b = await readFile(MEDIA + '/s/' + f); for (const d of B1) await M.set('lessons/' + d + '/g2/' + f, b); }
 export const CLIP = 'ef/b1/ef5e_int_7a_1a_vocabulary.mp4', putClip = async f => { const b = await readFile(f), cs = 4 * 1024 * 1024; await M.delete(CLIP); if (process.env.PIECES || b.length > cs) { const c = b.length > cs ? cs : cs; for (let i = 0; i * c < b.length; i++) await M.set(CLIP + '~' + i, b.subarray(i * c, (i + 1) * c)); await M.setJSON(CLIP + '~meta', { n: Math.ceil(b.length / c), size: b.length, cs: c }); } else await M.set(CLIP, b); };
 export const dropClip = async () => { for (const k of ['', '~meta', '~0', '~1', '~2', '~3', '~4', '~5', '~6']) await M.delete(CLIP + k); };
 if (!process.env.NOCLIP) await putClip(process.env.CLIP || MEDIA + '/h264.mp4');
 await M.set('ef/b1/english_file_fifth_edition_intermediate_student_book_7-1.mp3', await readFile(process.env.MP3)); await getStore('ielts').setJSON('contentKey', { key: Buffer.alloc(32, 7).toString('base64') });
-for (const [u, name] of Object.entries(PEOPLE)) await S.setJSON('u/fx-' + u + '/profile', u === 'emma' ? { role: 'teacher', teacherId: 't-fx', name, approved: true } : { role: 'student', name, track: 'private', approved: true });
+for (const [u, name] of Object.entries(PEOPLE)) await S.setJSON('u/fx-' + u + '/profile', u === 'director' ? { role: 'admin', teacherId: 't-abdoulie', name, approved: true } : u === 'emma' ? { role: 'teacher', teacherId: 't-fx', name, approved: true } : { role: 'student', name, track: 'private', approved: true });
 await getStore('school').setJSON('teachers', [{ id: 't-fx', name: 'Emma' }]); await getStore('school').setJSON('version', 1e6);
 await getStore('school').setJSON('classes', [{ id: CLASS, label: 'Test class', teacherId: 't-fx', meet: 'fx-meet', schedule: '', uids: ['fx-maya', 'fx-daniel', 'fx-sofia'], studentIds: [], bookId: 'b-ef-b1', deckBook: 'b-ef-b1', pos: { 'ef-b1-7a': 9 }, online: true, lastDeck: ids[0] || '' }]);
 /** One request to the real school-api.mjs. */
