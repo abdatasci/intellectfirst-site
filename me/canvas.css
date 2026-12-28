@@ -90,6 +90,21 @@
 .cv-in-t{width:min(100%,205px);height:48px;margin:0 3px;padding:0 13px;border:2px solid #A9B4C4;border-radius:14px;background:var(--bg);font-weight:560!important}
 .cv-in-t:focus{border-color:var(--n);background:#fff}
 .cv-blank{display:inline-block;width:96px;border-bottom:2.5px solid #A9B4C4;margin:0 5px}
+/* the word bank: above the sentences, and it stays in sight while they scroll */
+.cv-bank{position:sticky;top:-20px;z-index:4;display:grid;gap:7px;padding:12px 16px 14px;border-radius:18px;background:#F4EFE0;box-shadow:0 8px 14px -10px rgba(11,25,48,.35)}
+.cv-bank p{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;font-size:16px;color:#3A4960}.cv-bank p b{font:680 17px/1.3 Onest,sans-serif;color:var(--n)}.cv-bank .cv-tray{justify-content:flex-start;padding:0}
+.cv-bank .used{opacity:.38;border-style:dashed;border-bottom-width:1.5px;background:none}.cv-bank .cv-tok.on,.cv-row .cv-tok.on,.cv-tray .cv-tok.on{outline:2.5px solid var(--gold3);outline-offset:1px}
+.cv-bank.over{position:static}
+.cv-bank.picking~.cv-gaps .cv-zone{border-color:var(--gold3)}
+.cv-bank li{padding:8px 13px;border-radius:12px;background:#fff;font-weight:560;color:var(--n)}
+
+/* the teacher's own copy, and the example that students see */
+.cv-side{display:grid;gap:16px;min-width:0}
+.cv-own-bar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:10px 16px;border-radius:16px;background:var(--sky);color:var(--n);font-size:16px;line-height:1.4}.cv-own-bar.shown{background:var(--gold2);box-shadow:inset 0 0 0 2px var(--gold)}
+.cv-own-bar p{flex:1 1 300px;display:flex;gap:9px}.cv-own-bar p:not(:has(svg)){display:block}.cv-own-bar p svg{flex:none;margin-top:1px}.cv-own-bar>div{display:flex;flex-wrap:wrap;gap:7px}.cv-own-bar .cv-b.soft{min-height:44px;padding:0 14px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--edge)}.cv-own-bar .cv-b:disabled{opacity:.6}
+.cv-board{padding:14px 18px;border-radius:18px;background:var(--gold2);box-shadow:inset 0 0 0 2px var(--gold);text-align:left;color:#33270A}.cv-board>p{font-size:15.5px}.cv-board>p b{font:680 17px/1.3 Onest,sans-serif;margin-right:8px}.cv-board ul{display:grid;gap:6px;margin-top:9px;max-height:min(230px,34cqh);overflow:auto}
+.cv-board li{display:flex;flex-wrap:wrap;gap:3px 12px;align-items:baseline;padding:7px 12px;border-radius:11px;background:#fff}.cv-board li b{color:var(--n)}.cv-hold .cv-board{width:min(100%,680px);margin-top:12px}.cv-hold .cv-board>p{font-size:0}.cv-hold .cv-board>p b{font-size:17px}
+
 /* building a sentence: the tiles stand on a line */
 .cv .cv-ord>li{gap:12px}.cv-ord>li>*{flex:0 1 auto}
 .cv-ord .cv-hint,.cv-ord .cv-line,.cv-ord .cv-tray{flex:1 1 100%}.cv-ord .cv-hint{font-size:17.5px;color:var(--ink)}
@@ -114,7 +129,7 @@
 .cv-ch legend{padding:0 0 12px;font:640 clamp(19px,2.3cqw,23px)/1.35 Onest,sans-serif;color:var(--n)}
 .cv-qs>li,.cv-qs>li:only-child{padding:0;background:none;box-shadow:none}.cv-qs>li::before{display:none}
 .cv-opt{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;min-height:60px;padding:11px 18px;border:1.5px solid var(--edge);border-bottom-width:4px;border-radius:17px;background:#fff;cursor:pointer;font-weight:520}
-.cv-opt>span:first-of-type{flex:1 1 55%}.teach .cv-opt{cursor:default;border-bottom-width:1.5px}
+.cv-opt>span:first-of-type{flex:1 1 55%}.teach:not(.own) .cv-opt{cursor:default;border-bottom-width:1.5px}
 .cv-opt input{position:absolute;left:18px;top:14px;width:32px;height:32px;margin:0;opacity:0}
 .cv-abc{flex:none;width:32px;height:32px;border-radius:10px;background:var(--pale);color:var(--n2);font:660 15.5px/32px Onest,sans-serif;text-align:center}
 .cv-poll .cv-abc{border-radius:50%;background:#fff;box-shadow:inset 0 0 0 2px #A9B4C4}.cv-poll .on .cv-abc{box-shadow:inset 0 0 0 10px var(--n)}
@@ -154,6 +169,7 @@ li.cv-ghost{display:flex;align-items:center}li.cv-ghost button{display:none}
 .cv-prompts{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
 .cv-prompts li{--k:var(--gold2);display:flex;flex-direction:column;gap:14px;padding:22px 24px 26px;border-radius:22px;background:#fff;box-shadow:var(--up);color:var(--n);font:620 clamp(19px,2.3cqw,24px)/1.34 Onest,sans-serif;letter-spacing:-.01em}
 .cv-prompts li:nth-child(3n+2){--k:var(--teal2)}.cv-prompts li:nth-child(3n){--k:var(--sky)}
+.cv-split .cv-prompts li{flex-direction:row;align-items:center;gap:14px;padding:13px 18px;font-size:18.5px;border-radius:18px}.cv-split .cv-prompts{gap:10px}
 .cv-prompts svg{width:44px;height:44px;padding:11px;border-radius:14px;background:var(--k)}
 .cv-prompts.n1 li{flex-direction:row;align-items:center;gap:20px;font-size:clamp(20px,2.9cqw,30px);padding:28px}
 .cv-rounds{display:grid;gap:9px}.cv-rounds li{display:flex;align-items:center;gap:12px;min-height:56px;padding:7px 10px 7px 17px;border-radius:16px;background:#fff;box-shadow:var(--up)}.cv-rounds svg{color:var(--soft)}.cv-rounds b{flex:1;font-weight:570}.cv-rounds span{padding-right:7px;font:660 17px/1 Onest,sans-serif;font-variant-numeric:tabular-nums}.cv-rounds .on{box-shadow:0 0 0 2.5px var(--gold)}
@@ -247,7 +263,9 @@ li.cv-ghost{display:flex;align-items:center}li.cv-ghost button{display:none}
   .cv-two .cv-tray{position:sticky;bottom:-14px;z-index:4;background:var(--bg);padding:9px 0}
   .cv-items{gap:10px}.cv-items>li{padding:9px 12px 9px 46px}.cv-items>li::before{left:10px;top:14px;width:27px;height:27px;line-height:27px}.cv-items>li:only-child{padding:14px}.cv-txt{line-height:2.4;font-size:16.5px}.cv-txt .cv-zone{min-width:88px;padding:7px 10px;min-height:44px}.cv-in-t{width:150px;height:44px}
   .cv-main>.cv-dots{margin:4px auto 0}
-  .cv-gaps~.cv-tray{position:sticky;bottom:-14px;z-index:4;margin:0 -16px;padding:8px 16px 10px;background:var(--bg);gap:8px}.cv-gaps~.cv-tray .cv-tok{min-height:46px;padding:8px 13px}
+  .cv-bank{margin:0 -16px;border-radius:0;padding:9px 16px 11px}.cv-bank .cv-tray{gap:8px}.cv-bank .cv-tok{min-height:46px;padding:8px 13px}
+  .cv-bank.still{gap:5px}.cv-bank.still .cv-tray{gap:5px}.cv-bank.still li{padding:3px 9px;font-size:16px;border-radius:9px}
+  .cv-own-bar{padding:10px 12px}.cv-own-bar .cv-b{flex:1 1 auto}
   .cv-cols{gap:8px}.cv-cols[style*="--c:4"],.cv-cols[style*="--c:5"]{grid-template-columns:repeat(2,minmax(0,1fr))}.cv-colh,.cv-col h3,.cv-put .cv-tok{min-width:0;overflow-wrap:break-word;hyphens:auto}.cv-col{padding:6px;border-radius:15px;min-height:96px}.cv-colh,.cv-col h3{font-size:14.5px!important;padding:6px 8px}.cv-put .cv-tok{padding:8px 10px;font-size:15px}
   .cv-in[data-type=sort] .cv-tray{position:sticky;top:-12px;z-index:4;margin:0 -16px;padding:8px 16px;background:var(--bg);gap:8px}.cv-in[data-type=sort] .cv-tray .cv-tok{padding:8px 13px;font-size:15.5px;min-height:46px}
   .cv-opt{min-height:54px;padding:8px 13px;border-radius:15px}.cv-ch{gap:9px}
@@ -277,3 +295,4 @@ li.cv-ghost{display:flex;align-items:center}li.cv-ghost button{display:none}
 @media (forced-colors:active){.cv-tok,.cv-zone,.cv-opt{border:2px solid}.cv-tok.on,.cv-opt.on{outline:3px solid Highlight}}
 #room.rm2 #rcv{order:3;flex:none;height:42px;border:0;border-radius:13px;background:#E4B54F;color:#0B1930;padding:0 14px;font-weight:650;font-size:14px;white-space:nowrap}
 .cv-study li>*{min-width:0;overflow-wrap:anywhere}.cv-study li>i{flex:none;overflow-wrap:normal}
+@media (max-width:760px) and (max-height:560px){.cv-bank.still{position:static}}   /* the phone's keyboard is open: the sentence needs the room */

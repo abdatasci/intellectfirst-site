@@ -30,7 +30,7 @@ export function studentStep(st, seed) {
   if (st.media) o.media = pick(st.media, MEDIA);
   if (st.type === 'cover') Object.assign(o, pick(st, ['lead', 'goals']));
   if (st.type === 'match') { o.left = st.left.map(x => pick(x, ['id', 't', 'img', 'audio'])); o.right = mix(st.right, s).map(x => ({ id: token(s, x.id), t: x.t })); o.reuse = !!st.reuse; }
-  if (st.type === 'gap') { o.items = st.items.map(x => pick(x, ['id', 't'])); if (st.bank) o.bank = mix(st.bank, s); }
+  if (st.type === 'gap') { o.items = st.items.map(x => pick(x, ['id', 't'])); if (st.bank) o.bank = mix(st.bank, s); if (st.box) o.box = mix(st.box, s); }
   if (st.type === 'order') o.items = st.items.map(x => ({ ...pick(x, ['id', 'hint']), tiles: mix(x.tiles, s + x.id) }));
   if (st.type === 'sort') { o.cols = st.cols.map(x => pick(x, ['id', 't'])); o.items = mix(st.items, s).map(x => pick(x, ['id', 't'])); }
   if (st.type === 'choice') o.items = st.items.map(x => pick(x, ['id', 't', 'o']));
@@ -68,7 +68,7 @@ function answersFor(st, k, seed) {
   return o;
 }
 
-/** Long tasks come in small sets of three or four, so a phone shows one set without scrolling. Each set of places comes with its own
+/** Long tasks come in small sets of up to four, so a phone shows one set without scrolling. Each set of places comes with its own
     tiles, in mixed order; which tile belongs where is not said. Worked out here, because only the server knows the key. */
 export function setsOf(st, k, seed) {
   const s = seed + '|' + st.id, cut = (l, max) => { const n = Math.ceil(l.length / max), out = []; for (let i = 0, at = 0; i < n; i++) { const size = Math.ceil((l.length - at) / (n - i)); out.push(l.slice(at, at + size)); at += size; } return out; };
@@ -77,8 +77,9 @@ export function setsOf(st, k, seed) {
     const sets = cut(st.left.map(x => x.id), 4), spare = st.right.filter(r => tile[r.id] === undefined).map(r => r.id);
     return sets.map((left, i) => ({ left, tiles: mix(st.right, s).filter(r => left.includes(tile[r.id]) || spare.indexOf(r.id) % sets.length === i).map(r => token(s, r.id)) }));
   }
-  if (st.type === 'gap' && st.bank && k.gaps && st.items.length > 3) {
-    const sets = cut(st.items, 3).map(l => ({ items: l.map(x => x.id), bank: [] })), rest = st.bank.slice();
+  if (st.type === 'gap' && st.bank && k.gaps && st.items.length > 4) {
+    const four = st.items.length % 4 === 1 ? cut(st.items, 4) : Array.from({ length: Math.ceil(st.items.length / 4) }, (_, i) => st.items.slice(i * 4, i * 4 + 4));   // four sentences at a time; one is never left alone at the end
+    const sets = four.map(l => ({ items: l.map(x => x.id), bank: [] })), rest = st.bank.slice();
     sets.forEach((q, i) => st.items.filter(x => q.items.includes(x.id)).flatMap(gapsOf).forEach(g => { const n = rest.findIndex(w => list(k.gaps[g]).some(x => norm(x) === norm(w))); if (n >= 0) q.bank.push(...rest.splice(n, 1)); }));
     rest.forEach((w, i) => sets[i % sets.length].bank.push(w)); return sets.map((q, i) => ({ items: q.items, bank: mix(q.bank, s + i) }));
   }
@@ -137,6 +138,14 @@ function inWords(st, a, m, seed) {
   });
 }
 
+/** The words on the teacher's own copy, for the students' screens: what stands where, never whether it is right. */
+function boardOf(st, a, seed) {
+  if (isMarked(st.type)) return { cells: inWords(st, a, {}, seed).map(({ id, t }) => ({ id, t })) };
+  if (st.type === 'poll') return { cells: a == null ? [] : [{ id: String(a), t: st.options[a] }] };
+  return { cells: (a || []).map(i => ({ id: i, t: (st.items.find(x => x.id === i) || {}).t })) };
+}
+const SHOWS = st => isMarked(st.type) || st.type === 'poll' || st.type === 'rank';
+
 /* ---------- storage ---------- */
 /** Read, change, write; again when somebody else wrote in between, so a change is never lost. */
 async function change(store, key, f) {
@@ -182,23 +191,26 @@ export async function canvas(ctx, body, want = {}) {
 
   /* ----- the teacher ----- */
   if (me.staff) {
-    if (body && body.op !== 'open') {
+    let tried;
+    if (body && body.op === 'try') { const st = steps[find(body.step)]; if (!marked(st)) throw no('try'); tried = mark(st, keyOf(st), clean(st, body.a, S.sid + '|teacher'), S.sid + '|teacher'); }   // the teacher's own copy: marked and forgotten
+    else if (body && body.op !== 'open') {
       const at = body.step ? find(body.step) : S.at, st = steps[at], here = body.op === 'go' && st.type === 'roles' || body.op === 'regroup' ? (await people()).filter(p => now - p.seen < 10 * 60e3).map(p => p.uid) : [];
       S = await change(store, sk, S => {
         S.rev = Math.max(S.rev + 1, now);
-        if (body.op === 'go') { if (S.at !== at) { S.timer = null; S.play = null; } S.at = at; S.max = Math.max(S.max, at); S.wait = false; if (st.type === 'roles' && !(S.groups || {})[st.id]) deal(S, st, keyOf(st).cards.length, here); }
+        if (body.op === 'go') { if (S.at !== at) { S.timer = null; S.play = null; S.board = null; } S.at = at; S.max = Math.max(S.max, at); S.wait = false; if (st.type === 'roles' && !(S.groups || {})[st.id]) deal(S, st, keyOf(st).cards.length, here); }
         else if (body.op === 'reveal') {
           if (st.type === 'reveal') { const c = S.shown[st.id] = S.shown[st.id] || {}; if (body.card) { if (!st.cards.some(x => x.id === body.card)) throw no('card'); c[body.card] = 1; } else st.cards.forEach(x => { c[x.id] = 1; }); }
-          else S.shown[st.id] = 1;
+          else { S.shown[st.id] = 1; S.board = null; }
         }
         else if (body.op === 'show') { if (st.type !== 'write' || !/^[\w:.@-]{1,80}$/.test(body.uid || '')) throw no('show'); S.quote = S.quote || {}; if (S.quote[st.id] === body.uid) delete S.quote[st.id]; else S.quote[st.id] = body.uid; }
         else if (body.op === 'reset') {
           if (body.uid) { if (!/^[\w:.@-]{1,80}$/.test(body.uid)) throw no('uid'); const k = st.id + '|' + body.uid; S.one[k] = (S.one[k] || 0) + 1; if (S.quote && S.quote[st.id] === body.uid) delete S.quote[st.id]; }
-          else { S.resets[st.id] = (S.resets[st.id] || 0) + 1; delete S.shown[st.id]; if (S.quote) delete S.quote[st.id]; }
+          else { S.resets[st.id] = (S.resets[st.id] || 0) + 1; delete S.shown[st.id]; S.board = null; if (S.quote) delete S.quote[st.id]; }
         }
         else if (body.op === 'timer') { const n = Math.round(+body.secs || 0); if (n < 0 || n > 3600) throw no('secs'); S.timer = n ? { step: st.id, secs: n, end: now + n * 1000, t: String(body.t || '').slice(0, 60) } : null; }
         else if (body.op === 'play') { if (!st.media) throw no('media'); const p = +body.pos; if (!(p >= 0 && p < 36000)) throw no('pos'); S.play = { step: st.id, on: !!body.on, pos: Math.round(p * 10) / 10, at: now, n: ((S.play || {}).n || 0) + 1 }; }   // the teacher starts, stops or moves the video or podcast for everyone
-        else if (body.op === 'single') { S.single = !!body.on; S.timer = null; }   // one student with the teacher, or a class
+        else if (body.op === 'single') { S.single = !!body.on; S.timer = null; S.board = null; }   // one student with the teacher, or a class
+        else if (body.op === 'board') { if (!SHOWS(st)) throw no('board'); if (S.at === at && !S.shown[st.id]) S.board = body.on ? { step: st.id, a: clean(st, body.a, S.sid + '|teacher') } : null; }   // the teacher's own copy as an example; a late one for another step is dropped
         else if (body.op === 'wait') S.wait = !!body.on;
         else if (body.op === 'regroup') { if (st.type !== 'roles') throw no('roles'); if (S.single) { S.swap = S.swap || {}; S.swap[st.id] = (S.swap[st.id] || 0) + 1; S.timer = null; } else deal(S, st, keyOf(st).cards.length, mix(here, S.sid + S.rev)); }
         else throw no('op');
@@ -209,7 +221,7 @@ export async function canvas(ctx, body, want = {}) {
     const st = steps[S.at], k = marked(st) || !isMarked(st.type) ? keyOf(st) : { notes: keyOf(st).notes, model: keyOf(st).model }, P = await people(), seed = u => S.sid + '|' + u, g = ((S.groups || {})[st.id] || {}).who || {};
     const fin = (p, s) => { const r = (p.st || {})[s.id]; if (!r || r.ep !== epoch(S, s.id, p.uid)) return null; return r; };
     const doneOf = (p, s) => { const r = fin(p, s); if (!r) return 0; if (marked(s)) return r.tries > 0 ? 1 : 0; return r.done || (['poll', 'rank'].includes(s.type) && r.a != null) ? 1 : 0; };
-    return { open: true, staff: true, rev: S.rev, now, lesson: { id, title: L.lesson.title, unit: L.lesson.unit, level: L.lesson.level }, at: S.at, max: S.max, wait: !!S.wait, single: !!S.single, timer: S.timer || null, play: S.play || null, card: S.single && st.type === 'roles' ? k.cards[swapOf(S, st, k.cards)[1]] : undefined, before: S.single && st.again ? P.map(p => (fin(p, steps.find(s => s.id === st.again)) || {}).a)[0] : undefined,
+    return { open: true, staff: true, rev: S.rev, now, ep: epoch(S, st.id, ''), board: !!(S.board && S.board.step === st.id), tried, lesson: { id, title: L.lesson.title, unit: L.lesson.unit, level: L.lesson.level }, at: S.at, max: S.max, wait: !!S.wait, single: !!S.single, timer: S.timer || null, play: S.play || null, card: S.single && st.type === 'roles' ? k.cards[swapOf(S, st, k.cards)[1]] : undefined, before: S.single && st.again ? P.map(p => (fin(p, steps.find(s => s.id === st.again)) || {}).a)[0] : undefined,
       steps: steps.map(s => ({ id: s.id, type: s.type, stage: s.stage, title: s.title, mins: s.mins, talk: s.talk || 0, done: P.filter(p => doneOf(p, s)).length })),
       step: { ...studentStep(st, S.sid + '|teacher'), sets: marked(st) ? setsOf(st, keyOf(st), S.sid + '|teacher') : undefined, n: S.at }, shown: S.shown[st.id] || 0, key: { ...answersFor2(st, k, S.sid + '|teacher'), script: k.script, notes: k.notes, model: k.model, cards: k.cards, backs: st.type === 'reveal' ? backsOf(st, k) : undefined },
       results: tally(st, steps, S, P, fin), quote: (S.quote || {})[st.id] || '',
@@ -241,6 +253,7 @@ export async function canvas(ctx, body, want = {}) {
   if (st.type === 'roles' && !S.single && !((S.groups[st.id] || {}).who || {})[me.uid]) S = await change(store, sk, x => { seat(x, st, k.cards.length, me.uid); return x; });
   const out = { open: true, rev: S.rev, now, lesson: { id, title: L.lesson.title, unit: L.lesson.unit, level: L.lesson.level }, at: S.at, of: steps.length, wait: !!S.wait, single: !!S.single, timer: S.timer || null, play: S.play || null, ep, step: { ...studentStep(st, seed), sets: marked(st) ? setsOf(st, k, seed) : undefined }, said };
   out.mine = r ? { a: r.a, seq: r.seq, tries: r.tries, m: r.m || null, done: !!r.done } : { seq: 0, tries: 0, m: null, done: false };
+  if (S.board && S.board.step === st.id && !S.shown[st.id]) out.board = boardOf(st, S.board.a, S.sid + '|teacher');
   if (S.shown[st.id] && marked(st)) { out.answers = answersFor(st, k, seed); out.mine.m = mark(st, k, (r || {}).a || {}, seed); }
   if (st.type === 'reveal') out.backs = Object.fromEntries(Object.keys(S.shown[st.id] || {}).map(c => [c, backsOf(st, k)[c] || '']));
   if (S.single && st.again) { const b = own(rec.st, st.again); if (b && b.ep === epoch(S, st.again, me.uid) && b.a != null) out.before = b.a; }

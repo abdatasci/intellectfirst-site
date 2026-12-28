@@ -73,6 +73,14 @@ const h = b => createHash('sha256').update(b).digest('hex'), a = Buffer.from('{"
 ok((await put('finish')).status === 409, 'not finished while a file is missing'); ok((await put(h(a), Buffer.from('other'))).status === 400 && (await put(h(pdf), pdf)).status === 404 && (await put('__proto__', a)).status === 404, 'only the listed bytes');
 ok((await put(h(a), a)).status === 200 && (await (await put(h(a), Buffer.from('other'))).json()).had, 'taken once, never replaced'); ok((await put('finish')).status === 200 && (await L.get('index', { type: 'json' })).join() === 'ge-c1-1a,ge-b2-1a,ge-c1-9z', 'added to the list of lessons');
 await getStore('class-materials').setJSON('zz-booklet~meta', { v: 'newer1' }); await put('finish'); ok((await getStore('class-materials').get('zz-booklet~meta', { type: 'json' })).v === 'newer1', 'a newer upload stays');
+// a correction: only the file it names, only over the version it names, and "finish" waits for it
+const b2 = Buffer.from('{"a":2}'), c3 = Buffer.from('{"a":3}'), P1 = 'canvas-lessons/ge-c1-9z/lesson.json', fix = (n, b, r) => releaseFile(n, new Request('https://fx.invalid/', { method: 'PUT', body: b }), { ...R, files: { [h(b2)]: P1 }, replaces: r }), text = async () => String(await getStore('canvas-lessons').get('ge-c1-9z/lesson.json', { type: 'arrayBuffer' }));
+ok((await fix(h(b2), b2, {})).status === 200 && await text() === '{"a":1}', 'without "replaces" a file that exists stays');
+ok((await fix(h(b2), b2, { [h(b2)]: h(c3) })).status === 409 && await text() === '{"a":1}', 'a correction for another version changes nothing');
+ok((await fix('finish', undefined, { [h(b2)]: h(a) })).status === 409, 'a correction that has not arrived: not finished');
+ok((await fix(h(b2), c3, { [h(b2)]: h(a) })).status === 400 && await text() === '{"a":1}', 'a correction with other content is refused');
+ok((await fix(h(b2), b2, { [h(b2)]: h(a) })).status === 200 && await text() === '{"a":2}', 'the listed correction replaces the version it names');
+ok((await (await fix(h(b2), b2, { [h(b2)]: h(a) })).json()).had === true && (await fix('finish', undefined, { [h(b2)]: h(a) })).status === 200, 'sent twice is fine, and finished');
 ok(await st(null, 'release/' + 'a'.repeat(64)) === 405 && await st(null, 'release/' + 'a'.repeat(64), 'PUT', a) === 404, 'nothing can be read or added from outside');
 ok(Object.values(RELEASE.files).every(p => /^(canvas-lessons\/ge-c1-|class-materials\/ge-c1-)/.test(p)) && RELEASE.lessons.length === 36 && Object.keys(RELEASE.pdfs).sort().join() === 'ge-c1-booklet,ge-c1-booklet-key', 'the release holds General English C1 only');
 if (process.env.FILES) {   // the real files, the way scripts/release-files.mjs sends them
