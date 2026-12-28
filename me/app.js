@@ -2669,7 +2669,7 @@
      answer; a page that was opened before a release then loads the new player by itself, so nobody teaches with an old one.
      CVFIT: what this page gives a player (the call of mount in openCanvas). A player that needs more has a higher number in
      "needs"; then this page keeps the player it has and the teacher is asked to reload. */
-  var CVER = '4', CVFIT = 4, CVP = {};
+  var CVER = '5', CVFIT = 4, CVP = {};
   async function loadCanvas() {   // the player of version CVER, or the one this page already has
     var v = CVER, src = '/me/canvas.js?v=' + v, last = window.IFCanvas; if (CVP[v]) return CVP[v];
     try { await loadJs(src); } catch (e) { if (!last) throw e; }
