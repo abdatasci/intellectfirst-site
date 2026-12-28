@@ -15,6 +15,8 @@ const P = (o) => ({ role: 'student', name: 'QA Learner', phone: '', since: '2026
 const WHO = {
   adult:   { profile: P({ study: ['ge:B1'] }) },
   exams:   { profile: P({ study: ['ielts'] }) },
+  work:    { profile: P({ study: ['be:B1'] }) },
+  two:     { profile: P({ study: ['ge:B1', 'ielts'] }) },
   child:   { profile: P({ study: ['yl:movers'] }) },
   parent:  { profile: P({ role: 'guest', track: 'parent', child: 'QA Child', study: ['yl:starters'] }) },
   trial:   { profile: P({ role: 'guest', study: ['ge:B1'], trialUntil: new Date(Date.now() + 3 * 864e5).toISOString() }) },
@@ -75,7 +77,7 @@ for (const [url, name] of Object.entries(APPS)) for (const w of [1440, 393]) {
     assert.equal(seen.filter(s => s.startsWith('menu')).length, 1, 'one menu only: ' + seen);
     if (url !== '/app/lingo/') assert.equal(seen.at(-1), NEW);
     await fits(pg); const b = await pg.locator('#appsw').boundingBox(); assert.ok(b.height >= 44 && b.x >= 0 && b.x + b.width <= w, 'switcher on screen');
-    assert.match(await pg.locator('#appsw').innerText(), /All IF apps/);
+    assert.match(await pg.locator('#appsw').innerText(), /Other IF Apps/);
     await pg.click('#appsw'); assert.equal(await pg.getAttribute('#appsw', 'aria-expanded'), 'true');
     const box = await pg.locator('#appsw-m').boundingBox(); assert.ok(box.x >= 0 && box.x + box.width <= w && box.y + box.height <= 900, 'list on screen');
     assert.deepEqual(await pg.$$eval('#appsw-m a', a => a.map(x => x.dataset.app)), ['ge', 'kids', 'ielts', 'be', 'lang', 'app']);
@@ -110,6 +112,15 @@ test('Practice, Progress, courses: tap, refresh on the route, Back', async () =>
 for (const [url, want] of [['/app/general/#/course/ge-b1', /Intermediate/], ['/app/kids/#/course/yl-movers', /Movers/], ['/app/ielts/#/course/ielts', /IELTS/], ['/app/business/#/course/be-b1', /Business/], ['/app/general/#/practice', /Practise and play/], ['/app/ielts/#/progress', /My progress/], ['/app/#/courses', /My courses/], ['/app/general/#/vocab', /./]])
   test('direct link and refresh: ' + url, async () => { const pg = await open('active', url, { ready: '#view :is(h1,h2)' }); assert.match(await pg.locator('#view').innerText(), want); await pg.reload(); await pg.waitForSelector('#view :is(h1,h2)'); assert.match(await pg.locator('#view').innerText(), want); assert.equal(new URL(pg.url()).hash, url.slice(url.indexOf('#'))); await done(pg); });
 test('direct link to a lesson opens the lesson', async () => { const pg = await open('active', '/app/general/', {}); const href = await pg.getAttribute('.focus-main', 'href'); await done(pg); const p2 = await open('active', '/app/general/' + href, { ready: '.player,.learn-card' }); await done(p2); });
+/* director, 28 Dec 2026: a student sees the app of their own course; the rest waits under "Other IF Apps" */
+for (const [who, own, name] of [['adult', ['ge'], 'IF English'], ['work', ['be'], 'IF Business English'], ['exams', ['ielts'], 'IF Exams'], ['two', ['ge', 'ielts'], 'IF English'], ['child', ['kids'], 'IF Kids'], ['parent', ['kids'], 'IF Kids']]) for (const w of [1440, 393])
+  test(`${who} at ${w}px: the home shows only ${own.join(' and ')}, everything else is one tap away`, async () => {
+    const pg = await open(who, '/app/', { w }), kid = own[0] === 'kids'; assert.match(await pg.locator('.focus-heading').innerText(), new RegExp(name, 'i'));
+    assert.deepEqual(await pg.$$eval('.focus-product', a => a.map(x => x.dataset.product)), own.slice(1)); assert.equal(await pg.locator('#view a[href="/app/lingo/"]').count(), 0);
+    assert.match(await pg.locator('#appsw').innerText(), kid ? /My IF apps/ : /Other IF Apps/); await shot(pg, `own-${who}-${w}`, true); await pg.click('#appsw');
+    assert.deepEqual(await pg.$$eval('#appsw-m > *', a => a.map(x => x.dataset.app || x.textContent)), kid ? ['kids', 'app'] : ['For your course', ...own, 'app', 'Other IF Apps', ...['ge', 'kids', 'ielts', 'be', 'lang'].filter(k => !own.includes(k))]);
+    await fits(pg); await shot(pg, `own-${who}-${w}-open`); await done(pg);
+  });
 test('young learner and parent: only their own apps, no Business, Lingo or IELTS', async () => {
   for (const who of ['child', 'parent']) { const pg = await open(who, '/app/kids/'); await pg.click('#appsw'); assert.deepEqual(await pg.$$eval('#appsw-m a', a => a.map(x => x.dataset.app)), ['kids', 'app']);
     assert.equal(await pg.locator('.focus-ielts').count(), 0); await pg.click('.nav [data-k="practice"]'); await pg.waitForSelector('.game-section', { state: 'attached' }); assert.equal(await pg.locator('#view a[href^="/a/ielts"]').count(), 0); await shot(pg, 'kids-' + who); await done(pg); }
@@ -119,7 +130,7 @@ test('student and parent screens have no staff, manager, director or investor li
     const pg = await open(who, u); const bad = await pg.$$eval('a[href]', a => a.map(x => x.getAttribute('href')).filter(h => /\/(bi|investor|report)\b|#\/(teacher|admin|hq|staff|finance|manager)|ifadmin|-key\b/.test(h))); assert.deepEqual(bad, []);
     assert.equal(await pg.locator('#tm').count(), 0); await done(pg); }
 });
-test('staff keep their original menu', async () => { const pg = await open('staff', '/app/general/', { w: 1440, h: 900 }); assert.deepEqual(await nav(pg), ['Home', 'Courses', 'Vocabulary', 'Grammar', 'Tests', 'All IF apps']); assert.equal(await pg.locator('body.focused-learner').count(), 0); await done(pg); });
+test('staff keep their original menu', async () => { const pg = await open('staff', '/app/general/', { w: 1440, h: 900 }); assert.deepEqual(await nav(pg), ['Home', 'Courses', 'Vocabulary', 'Grammar', 'Tests', 'Other IF Apps']); assert.equal(await pg.locator('body.focused-learner').count(), 0); await done(pg); });
 test('IF Exams home: four IELTS skills and the exam centre, and each link opens that page', async () => {
   const pg = await open('exams', '/app/ielts/'); assert.deepEqual(await pg.$$eval('.focus-ielts>div a', a => a.map(x => x.getAttribute('href'))), ['listening', 'reading', 'writing', 'speaking'].map(k => '/a/ielts/#/' + k));
   assert.equal(await pg.locator('.focus-ielts a[href="/a/ielts/"]').isVisible(), true); await fits(pg); await shot(pg, 'exams-home', true);

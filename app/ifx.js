@@ -1180,22 +1180,32 @@
     return '<div class="focus-heading"><p>IF ACADEMY / '+esc(focusName(kind)||L10('IF Learning'))+'</p><h1>'+esc(title)+'</h1><div>'+esc(sub)+'</div></div>';
   }
   /* The name of the app on screen: Business English shares the learner's General English plan but keeps its own name. */
-  function focusName(kind) { return APP === 'be' && kind === 'ge' ? APPS.be.name : kind && APPS[kind] ? APPS[kind].name : ''; }
+  function focusName(kind) { return (APP === 'be' || !APP && ownApps()[0] === 'be') && kind === 'ge' ? APPS.be.name : kind && APPS[kind] ? APPS[kind].name : ''; }
   /* App switcher in the header of every app, so nobody depends on the browser's Back button (Telegram, phones).
      Same rule as the app cards: a young learner sees only the apps of their own courses. */
   function switchApps() { return youngLearner() ? ['kids','ielts'].filter(function(k){return k===APP||k===focusKind()||focusAssigned(k).length;}) : ['ge','kids','ielts','be','lang']; }
+  /* The apps of a learner's own courses (director, 28 Dec 2026: "show them only the app relevant to them"); the rest waits
+     under "Other IF Apps". Empty for visitors, for staff and before a course is chosen: nothing can be left out then. */
+  function ownApps() {
+    if (fullView()) return []; if (youngLearner()) return switchApps();
+    var has = function (re) { return mine().some(function (k) { return re.test(k); }); };
+    return [['ge', /^(?!be:|ielts$|ket$|pet$|yl:|maths$)/], ['be', /^be:/], ['ielts', /^(ielts|ket|pet)$/], ['kids', /^(yl:|maths$)/]].filter(function (x) { return has(x[1]); }).map(function (x) { return x[0]; });
+  }
+  var APP_ART = { ge: 'EN', kids: 'ABC', ielts: '9', be: '💼', lang: '🗣️' };
   function switchHTML() {
     var row=function(k,path,name,d,art,on){return '<a class="appsw-a" data-app="'+k+'" href="'+(on?'#/':path)+'"'+(on?' aria-current="true"':'')+'><span class="appsw-i" aria-hidden="true">'+art+'</span><span><strong>'+esc(name)+'</strong><small>'+esc(L10(d))+(on?' · <em>'+esc(L10('Open now'))+'</em>':'')+'</small></span></a>';};
-    return '<div class="appsw"><button type="button" class="appsw-b" id="appsw" aria-expanded="false" aria-controls="appsw-m"><i aria-hidden="true">'+IFXPath.nav('apps')+'</i><span>'+esc(L10('All IF apps'))+'</span></button><nav class="appsw-m" id="appsw-m" aria-label="'+esc(L10('Switch app'))+'" hidden>'+
-      switchApps().map(function(k){var a=APPS[k];return row(k,a.path,a.name,a.d,{ge:'EN',kids:'ABC',ielts:'9',be:'💼',lang:'🗣️'}[k],APP===k);}).join('')+row('app','/app/',L10('IF App home'),'All your courses in one place','IF',!APP)+'</nav></div>';
+    var app=function(k){var a=APPS[k];return row(k,a.path,a.name,a.d,APP_ART[k],APP===k);},home=row('app','/app/',L10('IF App home'),'All your courses in one place','IF',!APP);
+    var own=ownApps(),rest=switchApps().filter(function(k){return own.indexOf(k)<0;}),head=function(x){return own.length&&rest.length?'<p class="appsw-h">'+esc(L10(x))+'</p>':'';};
+    return '<div class="appsw"><button type="button" class="appsw-b" id="appsw" aria-expanded="false" aria-controls="appsw-m"><i aria-hidden="true">'+IFXPath.nav('apps')+'</i><span>'+esc(L10(rest.length?'Other IF Apps':'My IF apps'))+'</span></button><nav class="appsw-m" id="appsw-m" aria-label="'+esc(L10('Switch app'))+'" hidden>'+
+      (own.length?head('For your course')+own.map(app).join('')+home+head('Other IF Apps')+rest.map(app).join(''):rest.map(app).join('')+home)+'</nav></div>';
   }
   function switchOpen(on,back) { var b=$('#appsw'),m=$('#appsw-m');if(!b||m.hidden===!on)return;m.hidden=!on;b.setAttribute('aria-expanded',on?'true':'false');if(on)m.querySelector('a').focus({preventScroll:true});else if(back)b.focus(); }
   document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#appsw');if(b)return switchOpen($('#appsw-m').hidden);if(!e.target.closest||!e.target.closest('#appsw-m')||e.target.closest('a'))switchOpen(false);});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&$('#appsw-m')&&!$('#appsw-m').hidden)switchOpen(false,true);});
   window.addEventListener('pageshow',function(e){if(e.persisted)switchOpen(false);});   // coming back with the browser's Back button: the list is closed
-  function focusApps(kind) {
-    var options=youngLearner()? ['kids','ielts'].filter(function(k){return k===kind||focusAssigned(k).length;}) : ['ge','kids','ielts'];
-    return '<div class="focus-products">'+options.map(function(k){var a=APPS[k];return '<a class="focus-product" data-product="'+k+'" href="'+a.path+'"><span class="focus-product-art">'+({ge:'EN',kids:'ABC',ielts:'9'}[k])+'</span><strong>'+esc(a.name)+'</strong><small>'+esc(L10(a.d))+'</small><span class="focus-arrow">→</span></a>';}).join('')+'</div>';
+  function focusApps(kind,list) {
+    var options=list ? list : youngLearner()? ['kids','ielts'].filter(function(k){return k===kind||focusAssigned(k).length;}) : ['ge','kids','ielts'];
+    return '<div class="focus-products">'+options.map(function(k){var a=APPS[k];return '<a class="focus-product" data-product="'+k+'" href="'+a.path+'"><span class="focus-product-art">'+APP_ART[k]+'</span><strong>'+esc(a.name)+'</strong><small>'+esc(L10(a.d))+'</small><span class="focus-arrow">→</span></a>';}).join('')+'</div>';
   }
   function focusHome() {
     setNav('home');var kind=focusKind(),a=access(),picked=focusAssigned(kind),p=picked.find(function(c){return !!nextLesson(c);})||picked[0],nx=p&&nextLesson(p);
@@ -1208,11 +1218,12 @@
     }else if(kind){
       h+='<div class="focus-hero"><div><p class="focus-overline">'+esc(focusName(kind))+'</p><h2>'+focusText('Choose your learning plan','Выберите план обучения','Оқу жоспарын таңдаңыз')+'</h2><p>'+focusText('Find your level or browse the courses for this app.','Определите уровень или выберите курс.','Деңгейіңізді анықтаңыз немесе курс таңдаңыз.')+'</p><a class="btn gold focus-main" href="#/courses">'+focusText('Choose a course','Выбрать курс','Курс таңдау')+' →</a></div></div>';
     }else{h+=focusApps(kind);}
+    var also=p?ownApps().filter(function(k,i,o){return k!==(APP||(kind==='ge'&&o[0]==='be'?'be':kind));}):[];if(also.length)h+=focusApps(kind,also);   // two kinds of courses: both apps are in sight
     var rooms=(ME&&ME.classes||[]).filter(function(c){return c&&c.id;});
     if(kind)h+='<div class="focus-actions"><a href="'+(rooms.length===1?'/me/#/room/'+encodeURIComponent(rooms[0].id):rooms.length?'/me/#/':'/online/')+'"><strong>'+focusText(rooms.length===1?'Join live lesson':rooms.length?'Live class & homework':'Live classes',rooms.length===1?'Войти на урок':rooms.length?'Уроки и домашние задания':'Онлайн-уроки',rooms.length===1?'Сабаққа қосылу':rooms.length?'Тікелей сабақ және үй жұмысы':'Онлайн сабақтар')+'</strong><small>'+ (rooms.length?focusText('Open your classroom','Открыть кабинет','Сыныпты ашу'):focusText('Explore teacher-led learning','Узнайте об уроках с преподавателем','Мұғаліммен оқу туралы'))+'</small> →</a><a href="#/practice"><strong>'+focusText('Daily practice','Ежедневная практика','Күнделікті жаттығу')+'</strong><small>'+focusText('Review and play','Повторение и игры','Қайталау және ойындар')+'</small> →</a></div>';
     if(kind==='ielts'&&(!youngLearner()||mine().indexOf('ielts')>=0))h+='<section class="focus-ielts"><h2>'+L10('IELTS: four skills')+'</h2><p>'+L10('Lessons and practice for each part of the exam.')+'</p><div>'+[['🎧','Listening'],['📖','Reading'],['✍️','Writing'],['🗣️','Speaking']].map(function(x){return '<a href="/a/ielts/#/'+x[1].toLowerCase()+'"><i aria-hidden="true">'+x[0]+'</i>'+x[1]+'</a>';}).join('')+'</div><a class="focus-link" href="/a/ielts/">'+L10('IELTS Exam Centre: full mock exams')+' →</a><a class="focus-link" href="/a/ielts/tips/">💡 '+L10('IF IELTS EDGE tips')+' →</a></section>';
     if(!p&&kind==='ge')h+='<p><a href="/a/placement-test/">'+focusText('Not sure? Take a placement test','Не знаете уровень? Пройдите тест','Деңгейіңізді білмейсіз бе? Тест тапсырыңыз')+'</a></p>';
-    h+= '<details class="focus-disclosure"><summary>'+focusText('More learning options','Другие возможности','Басқа мүмкіндіктер')+'</summary>' +(kind?'<a class="focus-link" href="#/courses">'+focusText('Course library','Библиотека курсов','Курс кітапханасы')+'</a>':'')+(youngLearner()?(focusAssigned('kids').length&&focusAssigned('ielts').length?focusApps(kind):''):(kind?focusApps(kind):'')+'<a class="focus-link" href="/app/lingo/">IF Lingo →</a>')+'<a class="focus-link" href="/me/#/">'+focusText('My account and settings','Настройки аккаунта','Аккаунт параметрлері')+'</a></details>';
+    h+= '<details class="focus-disclosure"><summary>'+focusText('More learning options','Другие возможности','Басқа мүмкіндіктер')+'</summary>' +(kind?'<a class="focus-link" href="#/courses">'+focusText('Course library','Библиотека курсов','Курс кітапханасы')+'</a>':'')+(kind?'':'<a class="focus-link" href="/app/lingo/">IF Lingo →</a>')+'<a class="focus-link" href="/me/#/">'+focusText('My account and settings','Настройки аккаунта','Аккаунт параметрлері')+'</a></details>';
     h+=ownerStrip()+trialHTML()+tasterHTML();
     view().innerHTML=h;
     if(rooms.length&&kind&&a.signed)focusUpcoming(rooms);
@@ -1302,7 +1313,7 @@
       (window.IFVoice ? '<button class="lang" id="vox" title="Voice: British female / male" aria-label="' + esc(L10('Voice')) + '">' + (IFVoice.get() === 'male' ? '👨' : '👩') + '</button>' : '') +
       '<button class="lang" id="lng" aria-label="' + esc(L10('Language')) + ': ' + lang.toUpperCase() + '">' + lang.toUpperCase() + '</button>' +
       (a.signed ? '<a class="acct" href="/me/" title="' + esc(a.name) + '">' + esc((a.name || '?').charAt(0).toUpperCase()) + '</a>' : '<a class="btn sm" href="/me/#/login?next=/app/">' + esc(t('signin')) + '</a>') + '</div></div></header>' +
-      '<div class="shell"><nav class="side nav" aria-label="' + esc(L10('Sections')) + '">' + (focused() ? focusNavMarkup() : NAV.map(function (n) { return '<a href="#/' + (n[0] === 'home' ? '' : n[0]) + '" data-k="' + n[0] + '"><i>' + (IFXPath.nav(n[0]) || n[1]) + '</i>' + esc(t(n[0])) + '</a>'; }).join('') + (APP ? '<a class="more-link" href="/app/"><i>' + IFXPath.nav('apps') + '</i>' + esc(L10('All IF apps')) + '</a>' : '<a class="more-link" href="#/more" data-k="more"><i>' + IFXPath.nav('apps') + '</i>' + esc(t('more')) + '</a>')) + '</nav><main class="main" id="view"></main></div><div class="toast" id="toast" role="status"></div>';
+      '<div class="shell"><nav class="side nav" aria-label="' + esc(L10('Sections')) + '">' + (focused() ? focusNavMarkup() : NAV.map(function (n) { return '<a href="#/' + (n[0] === 'home' ? '' : n[0]) + '" data-k="' + n[0] + '"><i>' + (IFXPath.nav(n[0]) || n[1]) + '</i>' + esc(t(n[0])) + '</a>'; }).join('') + (APP ? '<a class="more-link" href="/app/"><i>' + IFXPath.nav('apps') + '</i>' + esc(L10('Other IF Apps')) + '</a>' : '<a class="more-link" href="#/more" data-k="more"><i>' + IFXPath.nav('apps') + '</i>' + esc(t('more')) + '</a>')) + '</nav><main class="main" id="view"></main></div><div class="toast" id="toast" role="status"></div>';
     document.body.classList.toggle('focused-learner', focused());
     if (emb) document.body.classList.add('embed');
     var q = $('#q'), qt;
@@ -1597,7 +1608,7 @@
     var u = '/api/school/material/' + b.dataset.mat, W = TGW && TGW.initData ? TGW : null;
     try {
       var r = await fetch(u + (W ? '?link=1' : '?check=1'), { credentials: 'same-origin', headers: hdrs() }), d = await r.json().catch(function () { return {}; });
-      if (!r.ok) toast(r.status === 401 ? 'Please sign in first.' : d.error === 'teachers' ? 'Answer keys are for teachers.' : d.error === 'members' ? 'This booklet is for IF Academy students and paid learners.' : 'The PDF could not be downloaded. Please try again.');
+      if (!r.ok) toast(r.status === 401 ? 'Please sign in first.' : d.error === 'teachers' ? 'Answer keys are for teachers.' : d.error === 'members' ? 'This booklet is for IF Academy students and paid learners.' : r.status === 404 ? 'This PDF is not on the website yet.' : 'The PDF could not be downloaded. Please try again.');
       else if (!W) location.href = u;
       else if (W.downloadFile && W.isVersionAtLeast && W.isVersionAtLeast('8.0')) W.downloadFile({ url: d.url, file_name: d.name });
       else W.openLink(d.url);
