@@ -11,6 +11,7 @@ import { getStore } from '@netlify/blobs';
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import { isMember, paidActive, tier } from './access.mjs';
 import { isDirector } from './investor-wall.mjs';
+import { courseOf } from './class-course.mjs';
 
 const PIECE = 4 * 1024 * 1024;      // upload size limit of a function
 export const MAX_SIZE = 19e6;       // a streamed answer may be 20 MB at most
@@ -23,7 +24,7 @@ export function storeName(c = globalThis.Netlify?.context) {
   let host = ''; try { host = new URL(c.url).hostname; } catch {}
   return REAL_HOSTS.includes(host) ? 'materials' : 'materials-preview';
 }
-const st = () => getStore({ name: storeName(), consistency: 'strong' });
+const st = id => getStore({ name: (courseOf(id) ? 'class-' : '') + storeName(), consistency: 'strong' });   // courses for named classes: a store of their own (lib/class-course.mjs)
 
 /** 'ifge-b2-booklet' → { id, key } or null when it is not a material name */
 export function parse(name) {
@@ -69,14 +70,14 @@ export function checkSigned(path) {
   return want && timingSafeEqual(Buffer.from(want), Buffer.from(m[3])) ? { ...mat, uid: m[4] || '' } : null;
 }
 
-export const info = id => st().get(id + '~meta', { type: 'json' });
+export const info = id => st(id).get(id + '~meta', { type: 'json' });
 export async function send(id) {
   const m = await info(id); if (!m) return Response.json({ error: 'missing' }, { status: 404 });
   let i = 0;
   const body = new ReadableStream({
     async pull(c) {
       if (i >= m.n) return c.close();
-      const b = await st().get(`${id}~${m.v}~${i++}`, { type: 'arrayBuffer' });
+      const b = await st(id).get(`${id}~${m.v}~${i++}`, { type: 'arrayBuffer' });
       if (!b) return c.error(new Error('piece missing'));
       c.enqueue(new Uint8Array(b));
     }
@@ -92,12 +93,12 @@ export async function put(id, url, req) {
     const b = await req.arrayBuffer();
     if (!/^\d$/.test(q('part')) || !b.byteLength || b.byteLength > PIECE) return bad('part');
     if (q('part') === '0' && Buffer.from(b.slice(0, 5)).toString() !== '%PDF-') return bad('pdf');
-    await st().set(`${id}~${v}~${q('part')}`, b); return Response.json({ ok: true });
+    await st(id).set(`${id}~${v}~${q('part')}`, b); return Response.json({ ok: true });
   }
   const n = +q('parts'), size = +q('size');
   if (!(n >= 1 && n <= 9) || !(size > 0 && size <= MAX_SIZE) || Math.ceil(size / PIECE) !== n) return bad('size');
-  let have = 0; for (let i = 0; i < n; i++) have += (await st().get(`${id}~${v}~${i}`, { type: 'arrayBuffer' }))?.byteLength || 0;
+  let have = 0; for (let i = 0; i < n; i++) have += (await st(id).get(`${id}~${v}~${i}`, { type: 'arrayBuffer' }))?.byteLength || 0;
   if (have !== size) return bad('incomplete');
-  await st().setJSON(id + '~meta', { v, n, size, at: new Date().toISOString() });
+  await st(id).setJSON(id + '~meta', { v, n, size, at: new Date().toISOString() });
   return Response.json({ ok: true });
 }
