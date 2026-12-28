@@ -3,7 +3,7 @@
    window: the same step fits a laptop, a phone and the small card beside the people. */
 #room.rm2.cv-on #rslides{align-items:stretch;justify-content:stretch}
 .cv{--n:#0B1930;--n2:#1C3557;--ink:#16243A;--soft:#55637A;--line:#E4E1D8;--edge:#C9CFD9;--pale:#F3F1EB;--bg:#FBFAF6;--gold:#E4B54F;--gold2:#FCF2DA;--gold3:#9C7415;--teal:#0E7A74;--teal2:#E3F4F1;--coral:#B4412F;--coral2:#FDECE7;--sky:#EAF1FA;--up:0 1px 2px rgba(11,25,48,.05),0 6px 18px rgba(11,25,48,.07);
-  position:relative;flex:1;display:flex;min-width:0;min-height:0;width:100%;height:100%;border-radius:22px;overflow:hidden;background:var(--bg);color:var(--ink);font:400 17px/1.5 'Inter IF',system-ui,sans-serif;text-align:left;box-shadow:0 1px 2px rgba(11,25,48,.08),0 14px 34px rgba(11,25,48,.1);-webkit-tap-highlight-color:transparent}
+  position:relative;flex:1;display:flex;min-width:0;min-height:0;width:100%;height:100%;container:cvroot/inline-size;border-radius:22px;overflow:hidden;background:var(--bg);color:var(--ink);font:400 17px/1.5 'Inter IF',system-ui,sans-serif;text-align:left;box-shadow:0 1px 2px rgba(11,25,48,.08),0 14px 34px rgba(11,25,48,.1);-webkit-tap-highlight-color:transparent}
 .cv *,.cv *::before,.cv *::after{box-sizing:border-box}
 .cv ul,.cv ol{list-style:none;margin:0;padding:0}.cv p,.cv h2,.cv h3,.cv h4{margin:0}
 :where(.cv) :where(button,input,textarea){font:inherit;color:inherit}.cv button{cursor:pointer;touch-action:manipulation}.cv button:disabled{cursor:default}
@@ -237,6 +237,11 @@ li.cv-ghost{display:flex;align-items:center}li.cv-ghost button{display:none}
 .cv-pt{margin-top:8px!important;padding:10px 12px;border-radius:11px;background:var(--pale);white-space:pre-line}.cv-pa:empty{display:none}
 .cv-all{display:flex;gap:4px;height:22px;margin-top:9px}.cv-all i{flex:1;max-width:34px;border-radius:4px;background:#E4E9F0;display:flex;align-items:flex-end;overflow:hidden}.cv-all i.d{background:var(--coral2)}.cv-all u{display:block;width:100%;background:var(--teal)}
 .cv-key{display:grid;gap:7px;line-height:1.5}.cv-key h4{font:660 16px/1.3 Onest,sans-serif;margin-top:9px;color:var(--teal)}.cv-key .scr{padding:12px 14px;border-radius:13px;background:#FBF7EC;font-size:17.5px;line-height:1.6;white-space:pre-line}.cv-key ol{list-style:decimal;padding-left:22px}.cv-kl li{padding:7px 0;border-bottom:1px solid var(--line);font-weight:580}.cv-kl em{display:block;font-style:normal;font-weight:400;color:var(--soft);font-size:15px}
+.cv-steps .off{opacity:.55}
+.cv-long{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:4px 0 8px;padding:4px;border-radius:14px;background:var(--pale)}.cv-long button{display:grid;gap:1px;min-height:50px;padding:6px 10px;border:0;border-radius:11px;background:none;text-align:left;color:var(--n)}.cv-long b{font-weight:640}.cv-long small{color:var(--soft);font-size:14px}.cv-long [aria-pressed=true]{background:#fff;box-shadow:var(--up)}
+.cv-time{padding:10px 13px;border-radius:13px;background:var(--sky);line-height:1.45}.cv-time>p:first-child b{font:660 17px/1.3 Onest,sans-serif}.cv-time span{color:var(--soft)}.cv-used .late{color:var(--coral)}.cv-ask{display:grid;gap:6px}.cv-ask li{padding:8px 12px;border-radius:11px;background:var(--gold2)}.cv-key h4.e{color:var(--teal)}.cv-key h4.d{color:var(--coral)}.cv-nx{margin-top:8px;padding-top:10px;border-top:1px solid var(--line);color:var(--soft)}.cv-nx b{color:var(--n)}
+.cv-hw{margin-bottom:14px}.cv-hw small{color:var(--soft)}
+@supports (width:1cqw){@container cvroot (min-width:1000px){.cv-dr{width:340px;box-shadow:none}.cv-in:has(~.cv-dr){margin-right:340px}}}
 .cv-steps button{display:grid;grid-template-columns:30px 1fr;text-align:left;width:100%;min-height:54px;padding:8px 10px;border:0;border-radius:12px;background:none;align-items:center}.cv-steps button:hover{background:var(--pale)}.cv-steps span{grid-row:1/3;color:var(--soft);font:640 15px/1 Onest,sans-serif}.cv-steps small{color:var(--soft);font-size:14.5px}.cv-steps b{font-weight:600}.cv-steps [aria-current]{background:var(--gold2)}
 
 @container cv (min-width:820px){
@@ -287,12 +292,13 @@ li.cv-ghost{display:flex;align-items:center}li.cv-ghost button{display:none}
 @container cv (max-height:560px){   /* a low lesson area: the cards to sort stay above the columns */
   .cv-in[data-type=sort] .cv-tray{position:sticky;top:-20px;z-index:4;background:var(--bg)}
 }
-@container cv (max-width:760px){.cv-b.soft[data-b=reset]:not(.sure) span{display:none}}
+@container cv (max-width:760px){.cv-b.soft[data-b=reset]:not(.sure) span,.teach .cv-bar .cv-b.soft[data-b=guide] span{display:none}.teach .cv-bar{flex-wrap:nowrap}.teach .cv-bar .cv-b.soft,.teach .cv-bar .cv-ib.wide{padding-inline:9px;min-width:44px}.teach .cv-bar{gap:2px;padding-inline:12px}}
 @container cv (max-height:330px){.cv-prog{padding-top:7px}.cv-body{padding-top:9px;gap:10px}.cv-bar{min-height:50px;padding:4px 12px}.cv-b,.cv-ib{min-height:44px}.cv-head h2{font-size:23px!important}.cv-in .cv-img,.cv-art{display:none!important}}
 /* beside the people (Speaker and Grid views) the lesson is a small card: only what it is, not a place to work */
 @container cv (max-height:215px){.cv-bar,.cv-main,.cv-do,.cv-split,.cv-phr,.cv-vid,.cv-pod{display:none!important}.cv-body{justify-content:center}}
 @media (prefers-reduced-motion:reduce){.cv *{animation:none!important;transition:none!important}}
 @media (forced-colors:active){.cv-tok,.cv-zone,.cv-opt{border:2px solid}.cv-tok.on,.cv-opt.on{outline:3px solid Highlight}}
+#room.rm2 #rhw{order:3;flex:none;height:36px;border:0;border-radius:18px;background:#E4B54F;color:#0B1930;padding:0 13px;font:650 13.5px/1 'Inter IF',system-ui,sans-serif;white-space:nowrap}
 #room.rm2 #rcv{order:3;flex:none;height:42px;border:0;border-radius:13px;background:#E4B54F;color:#0B1930;padding:0 14px;font-weight:650;font-size:14px;white-space:nowrap}
 .cv-study li>*{min-width:0;overflow-wrap:anywhere}.cv-study li>i{flex:none;overflow-wrap:normal}
 @media (max-width:760px) and (max-height:560px){.cv-bank.still{position:static}}   /* the phone's keyboard is open: the sentence needs the room */

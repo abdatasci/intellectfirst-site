@@ -6,6 +6,8 @@
 //   now/<class>            which lesson is open in this class
 //   s/<class>/<lesson>     the teacher's side: step, revealed, timer, resets, groups (one writer at a time, see change())
 //   a/<sid>/<uid>          one student's answers; each student writes only their own
+//   hw/<class>             steps that the teacher set as homework, by lesson; they stay open after the lesson
+// A step may be an extension (ext: true): the 60-minute lesson goes past it. A reading or listening step may be homework (home: "reading").
 import { createHash, randomBytes } from 'node:crypto';
 
 export const TRIES = 3;
@@ -156,7 +158,7 @@ async function change(store, key, f) {
   }
   throw no('busy', 503);
 }
-const K = { now: c => 'now/' + c, s: (c, l) => `s/${c}/${l}`, a: (sid, u) => `a/${sid}/${u}` };
+const K = { now: c => 'now/' + c, hw: c => 'hw/' + c, s: (c, l) => `s/${c}/${l}`, a: (sid, u) => `a/${sid}/${u}` };
 const LID = /^[a-z0-9][a-z0-9-]{2,60}$/;
 /** Changes with every reset and every new start, so an answer that was sent late never lands in a fresh task. */
 const epoch = (S, step, uid) => hash(S.sid).slice(0, 5) + '.' + ((S.resets || {})[step] || 0) + '.' + ((S.one || {})[step + '|' + uid] || 0);
@@ -171,22 +173,32 @@ function seat(S, st, cards, uid) {
 }
 function deal(S, st, cards, uids) { S.groups = S.groups || {}; S.groups[st.id] = { n: Math.max(1, Math.floor(uids.length / (st.size || cards))), who: {} }; uids.forEach(u => seat(S, st, cards, u)); }
 
+/** The way through the lesson: without the extension (unless the teacher has 90 minutes) and without what is homework. */
+const onWay = (S, s) => (!s.ext || !!S.long) && !(S.home || {})[s.id];
+const HOME = { reading: 1, listening: 1 };
+
 /* ---------- requests ---------- */
 /** ctx = { store, lessons: { list(), get(id) → { lesson, key } }, me: { uid, name, staff }, cls, now }. body null = just looking. */
 export async function canvas(ctx, body, want = {}) {
   const { store, lessons, me, cls } = ctx, now = ctx.now || Date.now();
   if (body && body.op === 'open' && me.staff) {
     if (!LID.test(body.lesson || '')) throw no('lesson'); const L = await lessons.get(body.lesson); if (!L) throw no('lesson', 404);
-    await change(store, K.s(cls, body.lesson), S => S && !body.fresh ? undefined : { sid: randomBytes(9).toString('hex'), lesson: body.lesson, rev: now, at: 0, max: 0, shown: {}, resets: {}, one: {}, groups: {}, single: S ? !!S.single : !!ctx.one, was: S ? S.sid : undefined });
+    await change(store, K.s(cls, body.lesson), S => S && !body.fresh ? undefined : { sid: randomBytes(9).toString('hex'), lesson: body.lesson, rev: now, began: now, since: now, at: 0, max: 0, shown: {}, resets: {}, one: {}, groups: {}, single: S ? !!S.single : !!ctx.one, was: S ? S.sid : undefined });
     const S = (await store.get(K.s(cls, body.lesson))).v; if (S.was) { for (const k of await store.list(`a/${S.was}/`)) await store.del(k); await change(store, K.s(cls, body.lesson), x => { delete x.was; return x; }); }
     await change(store, K.now(cls), () => ({ lesson: body.lesson }));
   }
   if (want.list) { if (!me.staff) throw no('staff', 403); return { lessons: await lessons.list() }; }
-  const open = await store.get(K.now(cls)); if (!open || !open.v.lesson) return { open: false };
-  const id = open.v.lesson, L = await lessons.get(id), sk = K.s(cls, id); if (!L) return { open: false };
+  if (want.home) {   // a student's homework in this class, from every lesson that is open to them
+    const H = ((await store.get(K.hw(cls))) || { v: {} }).v, out = [];
+    for (const l of Object.keys(H)) { const L = await lessons.get(l), S = (await store.get(K.s(cls, l)) || {}).v; if (!L || !S) continue; const R = ((await store.get(K.a(S.sid, me.uid))) || { v: {} }).v; out.push(...homework(S, L, R, me.uid)); }
+    return { home: out };
+  }
+  const hw = me.staff ? '' : String((body ? body.hw : want.hw) || ''); if (hw && !LID.test(hw)) throw no('lesson');
+  const open = hw ? { v: { lesson: hw } } : await store.get(K.now(cls)); if (!open || !open.v.lesson) return { open: false };
+  const id = open.v.lesson, L = await lessons.get(id), sk = K.s(cls, id); if (!L) { if (hw) throw no('lesson', 404); return { open: false }; }
   const raw = L.lesson.steps, keyOf = st => L.key.steps[st.id] || {}, find = x => { const i = raw.findIndex(s => s.id === x); if (i < 0) throw no('step', 404); return i; };
-  let S = (await store.get(sk)).v, steps = S.single ? raw.map(forOne) : raw;
-  if (want.media) { const st = me.staff ? steps : steps.slice(0, S.max + 1); if (!st.some(s => s.img === want.media || (s.listen && s.listen.audio === want.media) || (s.media && s.media.kind === 'podcast' && s.media.src === want.media) || (s.left || []).some(x => x.img === want.media || x.audio === want.media))) throw no('missing', 404); return { media: await lessons.media(id, want.media) }; }
+  let S = (await store.get(sk) || {}).v; if (!S) throw no('lesson', 404); let steps = S.single ? raw.map(forOne) : raw;
+  if (want.media) { const st = me.staff ? steps : steps.filter((s, i) => !hw && i <= S.max || (S.home || {})[s.id]); if (!st.some(s => s.img === want.media || (s.listen && s.listen.audio === want.media) || (s.media && s.media.kind === 'podcast' && s.media.src === want.media) || (s.left || []).some(x => x.img === want.media || x.audio === want.media))) throw no('missing', 404); return { media: await lessons.media(id, want.media) }; }
   const people = async () => (await Promise.all((await store.list(`a/${S.sid}/`)).map(async k => { const r = await store.get(k); return r && { uid: k.split('/').pop(), ...r.v }; }))).filter(Boolean).sort((a, b) => (a.first - b.first) || (a.uid < b.uid ? -1 : 1));
 
   /* ----- the teacher ----- */
@@ -194,10 +206,12 @@ export async function canvas(ctx, body, want = {}) {
     let tried;
     if (body && body.op === 'try') { const st = steps[find(body.step)]; if (!marked(st)) throw no('try'); tried = mark(st, keyOf(st), clean(st, body.a, S.sid + '|teacher'), S.sid + '|teacher'); }   // the teacher's own copy: marked and forgotten
     else if (body && body.op !== 'open') {
+      if (body.op === 'home' && !HOME[raw[find(body.step)].home]) throw no('home');
       const at = body.step ? find(body.step) : S.at, st = steps[at], here = body.op === 'go' && st.type === 'roles' || body.op === 'regroup' ? (await people()).filter(p => now - p.seen < 10 * 60e3).map(p => p.uid) : [];
       S = await change(store, sk, S => {
+        if (!S.began || now - S.rev > 3 * 3600e3) { S.began = now; S.since = now; }   // the lesson's clock; a lesson that goes on another day starts it again
         S.rev = Math.max(S.rev + 1, now);
-        if (body.op === 'go') { if (S.at !== at) { S.timer = null; S.play = null; S.board = null; } S.at = at; S.max = Math.max(S.max, at); S.wait = false; if (st.type === 'roles' && !(S.groups || {})[st.id]) deal(S, st, keyOf(st).cards.length, here); }
+        if (body.op === 'go') { if (S.at !== at) { S.timer = null; S.play = null; S.board = null; S.since = now; } S.at = at; S.max = Math.max(S.max, at); S.wait = false; if (st.type === 'roles' && !(S.groups || {})[st.id]) deal(S, st, keyOf(st).cards.length, here); }
         else if (body.op === 'reveal') {
           if (st.type === 'reveal') { const c = S.shown[st.id] = S.shown[st.id] || {}; if (body.card) { if (!st.cards.some(x => x.id === body.card)) throw no('card'); c[body.card] = 1; } else st.cards.forEach(x => { c[x.id] = 1; }); }
           else { S.shown[st.id] = 1; S.board = null; }
@@ -212,18 +226,22 @@ export async function canvas(ctx, body, want = {}) {
         else if (body.op === 'single') { S.single = !!body.on; S.timer = null; S.board = null; }   // one student with the teacher, or a class
         else if (body.op === 'board') { if (!SHOWS(st)) throw no('board'); if (S.at === at && !S.shown[st.id]) S.board = body.on ? { step: st.id, a: clean(st, body.a, S.sid + '|teacher') } : null; }   // the teacher's own copy as an example; a late one for another step is dropped
         else if (body.op === 'wait') S.wait = !!body.on;
+        else if (body.op === 'plan') S.long = !!body.long;   // 60 or 90 minutes
+        else if (body.op === 'home') { S.home = S.home || {}; if (body.on) S.home[st.id] = 1; else delete S.home[st.id]; }
         else if (body.op === 'regroup') { if (st.type !== 'roles') throw no('roles'); if (S.single) { S.swap = S.swap || {}; S.swap[st.id] = (S.swap[st.id] || 0) + 1; S.timer = null; } else deal(S, st, keyOf(st).cards.length, mix(here, S.sid + S.rev)); }
         else throw no('op');
         return S;
       });
       steps = S.single ? raw.map(forOne) : raw;
+      if (body.op === 'home') await change(store, K.hw(cls), H => { H = H || {}; const l = Object.keys(S.home); if (l.length) H[id] = l; else delete H[id]; return H; });
     }
-    const st = steps[S.at], k = marked(st) || !isMarked(st.type) ? keyOf(st) : { notes: keyOf(st).notes, model: keyOf(st).model }, P = await people(), seed = u => S.sid + '|' + u, g = ((S.groups || {})[st.id] || {}).who || {};
+    const st = steps[S.at], k = marked(st) || !isMarked(st.type) ? keyOf(st) : { notes: keyOf(st).notes, model: keyOf(st).model, prompts: keyOf(st).prompts, easier: keyOf(st).easier, harder: keyOf(st).harder, solo: keyOf(st).solo }, P = await people(), seed = u => S.sid + '|' + u, g = ((S.groups || {})[st.id] || {}).who || {};
     const fin = (p, s) => { const r = (p.st || {})[s.id]; if (!r || r.ep !== epoch(S, s.id, p.uid)) return null; return r; };
     const doneOf = (p, s) => { const r = fin(p, s); if (!r) return 0; if (marked(s)) return r.tries > 0 ? 1 : 0; return r.done || (['poll', 'rank'].includes(s.type) && r.a != null) ? 1 : 0; };
     return { open: true, staff: true, rev: S.rev, now, ep: epoch(S, st.id, ''), board: !!(S.board && S.board.step === st.id), tried, lesson: { id, title: L.lesson.title, unit: L.lesson.unit, level: L.lesson.level }, at: S.at, max: S.max, wait: !!S.wait, single: !!S.single, timer: S.timer || null, play: S.play || null, card: S.single && st.type === 'roles' ? k.cards[swapOf(S, st, k.cards)[1]] : undefined, before: S.single && st.again ? P.map(p => (fin(p, steps.find(s => s.id === st.again)) || {}).a)[0] : undefined,
-      steps: steps.map(s => ({ id: s.id, type: s.type, stage: s.stage, title: s.title, mins: s.mins, talk: s.talk || 0, done: P.filter(p => doneOf(p, s)).length })),
-      step: { ...studentStep(st, S.sid + '|teacher'), sets: marked(st) ? setsOf(st, keyOf(st), S.sid + '|teacher') : undefined, n: S.at }, shown: S.shown[st.id] || 0, key: { ...answersFor2(st, k, S.sid + '|teacher'), script: k.script, notes: k.notes, model: k.model, cards: k.cards, backs: st.type === 'reveal' ? backsOf(st, k) : undefined },
+      long: !!S.long, began: S.began || 0, since: S.since || 0,
+      steps: steps.map(s => ({ id: s.id, type: s.type, stage: s.stage, title: s.title, mins: s.mins, talk: s.talk || 0, ext: !!s.ext, home: HOME[s.home] ? s.home : '', hw: !!(S.home || {})[s.id], on: onWay(S, s), done: P.filter(p => doneOf(p, s)).length })),
+      step: { ...studentStep(st, S.sid + '|teacher'), sets: marked(st) ? setsOf(st, keyOf(st), S.sid + '|teacher') : undefined, n: S.at }, shown: S.shown[st.id] || 0, key: { ...answersFor2(st, k, S.sid + '|teacher'), script: k.script, notes: k.notes, model: k.model, prompts: k.prompts, easier: k.easier, harder: k.harder, solo: k.solo, cards: k.cards, backs: st.type === 'reveal' ? backsOf(st, k) : undefined },
       results: tally(st, steps, S, P, fin), quote: (S.quote || {})[st.id] || '',
       people: P.map(p => { const r = fin(p, st) || {}, m = marked(st) ? mark(st, k, r.a || {}, seed(p.uid)) : {}; return { uid: p.uid, n: p.n, on: now - p.seen < 45e3, done: doneOf(p, st), tries: r.tries || 0, total: slots(st).length, right: Object.values(m).filter(Boolean).length,
         cells: inWords(st, r.a || {}, m, seed(p.uid)), text: st.type === 'write' ? r.a || '' : st.type === 'poll' && r.a != null ? st.options[r.a] : st.type === 'rank' && r.a ? r.a.map(i => (st.items.find(x => x.id === i) || {}).t).join(' › ') : '', group: g[p.uid] || null, all: steps.filter(marked).map(s => { const q = fin(p, s); return { id: s.id, done: doneOf(p, s), right: q ? Object.values(mark(s, keyOf(s), q.a || {}, seed(p.uid))).filter(Boolean).length : 0, total: slots(s).length }; }) }; }) };
@@ -232,8 +250,9 @@ export async function canvas(ctx, body, want = {}) {
   /* ----- a student ----- */
   const seed = S.sid + '|' + me.uid, ak = K.a(S.sid, me.uid); let rec = null, said = null;
   if (body) {
-    const i = find(body.step), st = steps[i]; if (i > S.max) throw no('step', 404);
-    if (body.ep !== epoch(S, st.id, me.uid)) said = 'reset'; else if (S.shown[st.id] && marked(st)) said = 'closed';
+    const i = find(body.step), st = steps[i]; if (hw ? !(S.home || {})[st.id] : i > S.max) throw no('step', 404);
+    if (body.op === 'look' && hw) ;   // opening a homework task
+    else if (body.ep !== epoch(S, st.id, me.uid)) said = 'reset'; else if (S.shown[st.id] && marked(st)) said = 'closed';
     else rec = await change(store, ak, R => {
       R = R || { n: me.name, first: now, st: {} }; R.n = me.name; R.seen = now;
       let r = own(R.st, st.id); if (!r || r.ep !== body.ep) r = { ep: body.ep, seq: 0, tries: 0 };
@@ -249,9 +268,10 @@ export async function canvas(ctx, body, want = {}) {
     });
   }
   if (!rec) { const had = await store.get(ak); if (!had || now - had.v.seen > 20e3) rec = await change(store, ak, R => { R = R || { first: now, st: {} }; R.n = me.name; R.seen = now; return R; }); else rec = had.v; }
-  const st = steps[S.at], k = keyOf(st), ep = epoch(S, st.id, me.uid), r0 = own(rec.st, st.id), r = r0 && r0.ep === ep ? r0 : null;
+  const at = hw ? find(body.step) : S.at, way = steps.filter((s, i) => i === S.at || onWay(S, s));
+  const st = steps[at], k = keyOf(st), ep = epoch(S, st.id, me.uid), r0 = own(rec.st, st.id), r = r0 && r0.ep === ep ? r0 : null;
   if (st.type === 'roles' && !S.single && !((S.groups[st.id] || {}).who || {})[me.uid]) S = await change(store, sk, x => { seat(x, st, k.cards.length, me.uid); return x; });
-  const out = { open: true, rev: S.rev, now, lesson: { id, title: L.lesson.title, unit: L.lesson.unit, level: L.lesson.level }, at: S.at, of: steps.length, wait: !!S.wait, single: !!S.single, timer: S.timer || null, play: S.play || null, ep, step: { ...studentStep(st, seed), sets: marked(st) ? setsOf(st, k, seed) : undefined }, said };
+  const out = { open: true, rev: S.rev, now, lesson: { id, title: L.lesson.title, unit: L.lesson.unit, level: L.lesson.level }, at: hw ? 0 : way.indexOf(steps[S.at]), of: hw ? 1 : way.length, hw: hw ? st.home : undefined, home: homework(S, L, rec, me.uid), wait: !hw && !!S.wait, single: !!S.single, timer: hw ? null : S.timer || null, play: hw ? null : S.play || null, ep, step: { ...studentStep(st, seed), sets: marked(st) ? setsOf(st, k, seed) : undefined }, said };
   out.mine = r ? { a: r.a, seq: r.seq, tries: r.tries, m: r.m || null, done: !!r.done } : { seq: 0, tries: 0, m: null, done: false };
   if (S.board && S.board.step === st.id && !S.shown[st.id]) out.board = boardOf(st, S.board.a, S.sid + '|teacher');
   if (S.shown[st.id] && marked(st)) { out.answers = answersFor(st, k, seed); out.mine.m = mark(st, k, (r || {}).a || {}, seed); }
@@ -263,6 +283,10 @@ export async function canvas(ctx, body, want = {}) {
   if (st.type === 'write' && S.quote && S.quote[st.id]) { const q = await store.get(K.a(S.sid, S.quote[st.id])), x = q && own(q.v.st, st.id); if (x && x.ep === epoch(S, st.id, S.quote[st.id])) out.quote = x.a; }
   if (st.type === 'write' && S.shown[st.id] && k.model) out.model = k.model;
   return out;
+}
+/** What a student has to do at home from one lesson: titles only, and whether it is done. */
+function homework(S, L, R, uid) {
+  return L.lesson.steps.filter(s => (S.home || {})[s.id]).map(s => { const r = own((R || {}).st, s.id); return { lesson: S.lesson, unit: L.lesson.unit, step: s.id, title: s.title, kind: s.home, mins: s.mins, done: !!(r && r.ep === epoch(S, s.id, uid) && (r.tries > 0 || r.done)) }; });
 }
 /** For the teacher the right answers are readable without tokens too. */
 function answersFor2(st, k, seed) { return marked(st) ? answersFor(st, k, seed) : { why: k.why || {} }; }

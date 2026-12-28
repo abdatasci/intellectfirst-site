@@ -1,4 +1,4 @@
-// Courses that open only for the classes the director has given them (director, 28 Dec 2026; the first is General English C1, Adult).
+// Courses that open only for the classes the director has given them (director, 28 Dec 2026; the first is General English C1, Adult; then B2, Adult).
 // Such a course has three private parts: the student booklet, the separate teacher key and the interactive lessons. They open when
 //   1. the course's book is one of the class's books (classroom/book), and
 //   2. the director set that book. A teacher or manager may choose the book for its slides, but that opens none of the private parts.
@@ -6,7 +6,7 @@
 // account that was linked to that teacher then, and the director; no other staff. A new teacher or account needs the director again.
 // The PDFs are in the store "class-materials": versions of the site from before these rules don't know it.
 import { isDirector } from './investor-wall.mjs';
-export const CLASS_COURSES = { 'ge-c1': 'b-ge-c1' };
+export const CLASS_COURSES = { 'ge-c1': 'b-ge-c1', 'ge-b2': 'b-ge-b2' };
 
 /** 'ge-c1-booklet-key' or 'ge-c1-4b' → 'ge-c1'; '' for every other name */
 export const courseOf = id => Object.keys(CLASS_COURSES).find(c => String(id || '').startsWith(c + '-')) || '';

@@ -68,6 +68,13 @@ ok(await setBook('adult', 'c-adult', ['b-ef-c1']) === 200 && await st('s1', B) =
 process.env.IF_CANVAS = 'off'; ok(await st('adult', cv) === 404, 'IF_CANVAS=off'); delete process.env.IF_CANVAS;
 ok(old[0] === await who(OLD) && old[1] === await who(OLDK) && old[0].includes('paid') && old[1].includes('tutor'), 'older courses open for the same people as before: ' + old.join(' | '));
 
+// 3b. B2 (Adult), the second course: one course does not open the other
+for (const id of ['ge-b2-booklet', 'ge-b2-booklet-key', 'ge-b2-tests-key']) { await call('director', `material-admin/${id}?v=v00001&part=0`, 'PUT', pdf); ok(await st('director', `material-admin/${id}?v=v00001&parts=1&size=${pdf.length}`, 'PUT') === 200, 'upload ' + id); }
+const B2 = 'material/ge-b2-booklet?check=1', K2 = 'material/ge-b2-booklet-key?check=1', T2 = 'material/ge-b2-tests-key?check=1';
+ok(await who(B2) === 'director' && await who(K2) === 'director', 'B2: closed for the C1 class and for everybody else'); ok(await setBook('teen', 'c-b2t', ['b-ef-c1', 'b-ge-b2']) === 200 && await who(B2) === 'director', 'B2: a teacher’s choice opens nothing');
+ok(await setBook('director', 'c-b2t', ['b-ef-c1', 'b-ge-b2']) === 200 && await who(B2) === 'director,teen,s2' && await who(K2) === 'director,teen' && await who(T2) === 'director,teen', 'B2: the class that the director opened: ' + await who(B2)); ok(await list('teen', 'c-b2t') === 'ge-b2-1a' && await list('adult', 'c-adult') === 'ge-c1-1a', 'each class sees its own course only');
+ok(await st('teen', K) === 403 && await st('s2', B) === 403 && await st('adult', K2) === 403 && await st('adult', T2) === 403 && await st('s2', T2) === 403 && await st('s1', B2) === 403, 'no key or booklet of the other course');
+
 // 4. files of a release
 const h = b => createHash('sha256').update(b).digest('hex'), a = Buffer.from('{"a":1}'), R = { lessons: ['ge-c1-9z'], pdfs: { 'zz-booklet': { v: 'abcdef', n: 1, size: a.length } }, files: { [h(a)]: 'canvas-lessons/ge-c1-9z/lesson.json' } }, put = (n, b) => releaseFile(n, new Request('https://fx.invalid/', { method: 'PUT', body: b }), R);
 ok((await put('finish')).status === 409, 'not finished while a file is missing'); ok((await put(h(a), Buffer.from('other'))).status === 400 && (await put(h(pdf), pdf)).status === 404 && (await put('__proto__', a)).status === 404, 'only the listed bytes');
@@ -82,12 +89,12 @@ ok((await fix(h(b2), c3, { [h(b2)]: h(a) })).status === 400 && await text() === 
 ok((await fix(h(b2), b2, { [h(b2)]: h(a) })).status === 200 && await text() === '{"a":2}', 'the listed correction replaces the version it names');
 ok((await (await fix(h(b2), b2, { [h(b2)]: h(a) })).json()).had === true && (await fix('finish', undefined, { [h(b2)]: h(a) })).status === 200, 'sent twice is fine, and finished');
 ok(await st(null, 'release/' + 'a'.repeat(64)) === 405 && await st(null, 'release/' + 'a'.repeat(64), 'PUT', a) === 404, 'nothing can be read or added from outside');
-ok(Object.values(RELEASE.files).every(p => /^(canvas-lessons\/ge-c1-|class-materials\/ge-c1-)/.test(p)) && RELEASE.lessons.length === 36 && Object.keys(RELEASE.pdfs).sort().join() === 'ge-c1-booklet,ge-c1-booklet-key', 'the release holds General English C1 only');
+const RC = RELEASE.course; ok(['ge-c1', 'ge-b2'].includes(RC) && Object.values(RELEASE.files).every(p => p.startsWith(`canvas-lessons/${RC}-`) || p.startsWith(`class-materials/${RC}-`)) && RELEASE.lessons.length === 36 && Object.keys(RELEASE.pdfs).sort().join() === `${RC}-booklet,${RC}-booklet-key` + (RC === 'ge-b2' ? ',ge-b2-tests-key' : ''), 'the release holds one course only: ' + RC);
 if (process.env.FILES) {   // the real files, the way scripts/release-files.mjs sends them
-  for (const n of ['canvas-lessons', 'class-materials']) globalThis.__B[n].clear(); const { spawn } = await import('node:child_process'), http = await import('node:http');
+  await setBook('director', 'c-adult', ['b-ef-c1', 'b-' + RC]); for (const n of ['canvas-lessons', 'class-materials']) globalThis.__B[n].clear(); const { spawn } = await import('node:child_process'), http = await import('node:http');
   const srv = http.createServer(async (q, a) => { const b = []; for await (const x of q) b.push(x); const r = await school(new Request('http://x' + q.url, { method: q.method, body: q.method === 'PUT' ? Buffer.concat(b) : undefined, headers: { 'content-length': q.headers['content-length'] || '0' } })); a.writeHead(r.status); a.end(Buffer.from(await r.arrayBuffer())); }); globalThis.__USER = null; await new Promise(k => srv.listen(0, k));
   const code = await new Promise(k => spawn(process.execPath, ['scripts/release-files.mjs', 'send', process.env.FILES, 'http://127.0.0.1:' + srv.address().port], { stdio: 'inherit' }).on('exit', k)); srv.close(); ok(code === 0, 'all files sent');
-  for (const id of ['ge-c1-booklet', 'ge-c1-booklet-key']) ok(Buffer.from(await (await call('adult', 'material/' + id)).arrayBuffer()).equals(readFileSync(join(process.env.FILES, 'pdf', id + '.pdf'))), id + ' comes back byte for byte');
+  for (const id of Object.keys(RELEASE.pdfs)) ok(Buffer.from(await (await call('adult', 'material/' + id)).arrayBuffer()).equals(readFileSync(join(process.env.FILES, 'pdf', id + '.pdf'))), id + ' comes back byte for byte');
   ok((await list('adult', 'c-adult')).split(',').length === 36, 'all 36 lessons are listed'); for (const id of readdirSync(join(process.env.FILES, 'lessons'))) { const v = await (await call('adult', cv, 'POST', { op: 'open', lesson: id, fresh: true })).json(); ok(v.open && v.steps.length > 5 && v.lesson.id === id, id + ' opens'); }
 }
 console.log(pass + ' passed, ' + fail + ' failed'); process.exit(fail ? 1 : 0);

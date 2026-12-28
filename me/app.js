@@ -1795,7 +1795,7 @@
   /* ---------- IF Online Classroom: online lessons (Jitsi) + lesson slides (view-only) ---------- */
   var LESSONS = null, CKEYS = {}, VIEWER = null;
   var BOOKS_ORDER = ['b-speak-a2b1', 'b-conv-b2', 'b-teensbook-a2b1', 'b-tourism', 'b-ifge-a1', 'b-ifge-a2', 'b-ifge-b1', 'b-ifge-b1p', 'b-ifge-b2', 'b-ifge-c1', 'b-teens-a2', 'b-teens-b1', 'b-ef-a0', 'b-ef-a1', 'b-ef-a2', 'b-ef-b1', 'b-ef-b1p', 'b-ef-b2', 'b-ef-c1', 'b-ef-c1p', 'b-gold-b2', 'b-teens-b2', 'b-ge-a1', 'b-ge-a2', 'b-ge-b1', 'b-ge-b2', 'b-ge-c1', 'b-ge-c2', 'b-wl', 'b-starters', 'b-movers', 'b-flyers', 'b-ket', 'b-ownit2', 'b-pet', 'b-pet-teens', 'b-ielts', 'b-giu', 'b-eslb-a1', 'b-eslb-a2', 'b-eslb-a2b1-biz', 'b-eslb-b1', 'b-eslb-b1b2-teen', 'b-eslb-b2', 'b-eslb-b2c1', 'b-eslb-c1', 'b-eslb-c1c2'];
-  var REPLACED_BY = { 'b-teens-a2': 'b-teensbook-a2b1', 'b-ge-a2': 'b-speak-a2b1', 'b-ge-b2': 'b-conv-b2' };   // AI-written slides and coursebook give way to the IF coursebook and its lessons (the app course stays)
+  var REPLACED_BY = { 'b-teens-a2': 'b-teensbook-a2b1', 'b-ge-a2': 'b-speak-a2b1' };   // AI-written slides and coursebook give way to the IF coursebook and its lessons (the app course stays)
   var COURSEBOOKS = { 'b-teens-a2': 1, 'b-ge-a1': 1, 'b-ge-a2': 1, 'b-ge-b1': 1, 'b-ge-b2': 1, 'b-ge-c1': 1, 'b-ge-c2': 1 };   // IF's own courses: online + PDF coursebook
   function meetUrl(c) { return 'https://meet.jit.si/' + encodeURIComponent(c.meet) + '#userInfo.displayName=%22' + encodeURIComponent((ME && ME.profile && ME.profile.name) || '') + '%22'; }
   /** study PDF from /api/school/download/<id>: Telegram's own downloader in the mini-app, a normal download elsewhere */
@@ -1962,13 +1962,15 @@
     };
     var bookDrop = function (c, b) { return '<button class="btn ghost sm" style="margin-left:auto" data-bookdrop="' + esc(c.id) + '" data-book="' + esc(b) + '" data-have="' + esc((c.deckBooks || []).join(',')) + '">✕ Remove this book from the class</button>'; };
     /* several lesson books per class (director, 12 Dec 2026): one card per book; the first is the class's main book */
-    /* General English C1 (Adult), 28 Dec 2026: booklet, teacher key and interactive lessons only for the classes the director opened it for
+    /* General English C1 and B2 (Adult), 28 Dec 2026: booklet, teacher key and interactive lessons only for the classes the director opened it for
        (netlify/lib/class-course.mjs; the server decides, this only shows the buttons) */
     var ownCourse = function (c, books) {
-      var b = 'b-ge-c1'; if ((books || []).indexOf(b) < 0) return '';
       var dir = role() === 'admin' && ME.profile.teacherId === 't-abdoulie';
-      if ((c.own || []).indexOf(b) >= 0) return staff() && !c.ownKey ? (c.mine ? '<span class="btn ghost sm off" title="The director opens it for a new teacher or account">🔒 C1 Adult booklet and key: ask the director</span>' : '') : matBtn('ge-c1-booklet', '📘 C1 Adult booklet (PDF)') + (staff() ? matBtn('ge-c1-booklet-key', '🔑 C1 Adult teacher key (PDF)') : '');
-      return dir ? '<button type="button" class="btn gold sm" data-own="' + esc(c.id) + '" data-have="' + esc(books.join(',')) + '">Open the C1 Adult booklet and interactive lessons for this class</button>' : '';
+      return [['b-ge-c1', 'ge-c1', 'C1'], ['b-ge-b2', 'ge-b2', 'B2', 'tests']].map(function (o) {
+      var b = o[0], L = o[2] + ' Adult'; if ((books || []).indexOf(b) < 0) return '';
+      if ((c.own || []).indexOf(b) >= 0) return staff() && !c.ownKey ? (c.mine ? '<span class="btn ghost sm off" title="The director opens it for a new teacher or account">🔒 ' + L + ' booklet and key: ask the director</span>' : '') : matBtn(o[1] + '-booklet', '📘 ' + L + ' booklet (PDF)') + (staff() ? matBtn(o[1] + '-booklet-key', '🔑 ' + L + ' teacher key (PDF)') + (o[3] ? matBtn(o[1] + '-tests-key', '📝 ' + L + ' tests with key (PDF, teacher only)') : '') : '');
+      return dir ? '<button type="button" class="btn gold sm" data-own="' + esc(c.id) + '" data-have="' + esc(books.join(',')) + '">Open the ' + L + ' booklet and interactive lessons for this class</button>' : '';
+      }).join('');
     };
     var geMain = function (c) {
       var bk = c.bookId ? bookOf(c.bookId) : null, text = (c.label || '') + ' ' + ((bk && bk.title) || ''), t = text.toLowerCase();
@@ -3129,21 +3131,25 @@
        the number of the last change, and a student's page asks the server for its own view when that number is new. */
     function stateMsg() { var m = { deck: R.id, n: R.cur.n, s: R.cur.s }; if (R.canvas) m.cv = R.cv || 1; return m; }
     function closeCanvas() { if (R.canvas) { R.canvas.stop(); R.canvas = null; $('#room').classList.remove('cv-on'); if (R.ui && R.ui.place) R.ui.place(); } canvasBtn(); }
-    async function openCanvas(id, cv) {
+    async function openCanvas(id, cv, home) {   // home: a student's homework, on their own; the lesson replaces it when the teacher opens something
       if (R.canvasWait) return; R.canvasWait = true;
       try {
-        if (!document.getElementById('cv-css')) { var l = document.createElement('link'); l.id = 'cv-css'; l.rel = 'stylesheet'; l.href = '/me/canvas.css?v=2'; document.head.appendChild(l); }
-        await loadJs('/me/canvas.js?v=2'); if (ROOM !== R) return;
+        if (!document.getElementById('cv-css')) { var l = document.createElement('link'); l.id = 'cv-css'; l.rel = 'stylesheet'; l.href = '/me/canvas.css?v=3'; document.head.appendChild(l); }
+        await loadJs('/me/canvas.js?v=3'); if (ROOM !== R) return;
         var q = 'classroom/canvas?class=' + encodeURIComponent(classId);
         if (teach) R.cv = (await api(q, { method: 'POST', body: { op: 'open', lesson: id } })).rev;
         if (ROOM !== R) return; if (R.deck) { R.deck.stop(); R.deck = null; }
-        R.id = id; R.cur = R.cur || { n: 1 }; if (!teach) { var cd = idx.decks.filter(function (x) { return x.id === id; })[0]; if (cd && $('#rstate')) $('#rstate').textContent = cd.unit + ' · ' + cd.title; } $('#rslides').innerHTML = '<div class="cv" id="cv"></div>'; $('#room').classList.add('cv-on');
-        R.canvas = IFCanvas.mount({ root: $('#cv'), teach: teach, toast: toast, call: function (body) { return api(q, body ? { method: 'POST', body: body } : {}); }, media: function (f) { return '/api/school/' + q + '&media=' + encodeURIComponent(f); },
+        R.id = id; R.homeOn = !!home; R.cur = R.cur || { n: 1 }; if (!teach && !home) { var cd = idx.decks.filter(function (x) { return x.id === id; })[0]; if (cd && $('#rstate')) $('#rstate').textContent = cd.unit + ' · ' + cd.title; } $('#rslides').innerHTML = '<div class="cv" id="cv"></div>'; $('#room').classList.add('cv-on');
+        R.canvas = IFCanvas.mount({ root: $('#cv'), teach: teach, toast: toast, home: !!home, homework: function () { return api(q + '&home=1'); }, leave: home ? function () { closeCanvas(); R.id = null; R.homeOn = false; $('#rslides').innerHTML = '<div class="empty" style="padding:40px 10px">Your teacher opens the lesson here.</div>'; } : null, call: function (body) { return api(q, body ? { method: 'POST', body: body } : {}); }, media: function (f, hw) { return '/api/school/' + q + (hw ? '&hw=' + encodeURIComponent(hw) : '') + '&media=' + encodeURIComponent(f); },
           moved: function (rev) { R.cv = rev; if (R.ch) R.ch.publish('state', stateMsg()).catch(function () {}); }, nudge: function () { if (R.inkCh) R.inkCh.publish('cv', {}).catch(function () {}); }, live: function () { return !!(R.client && R.client.connection.state === 'connected'); },
           slides: function () { open(id, R.cur.n || 1); setTimeout(function () { publish(R.cur.n, R.cur.s); }, 300); } });
         if (R.ui && R.ui.place) R.ui.place(); canvasBtn(); if (teach && R.ch) R.ch.publish('state', stateMsg()).catch(function () {});
       } catch (e) { if (teach) toast('The interactive lesson did not open. The slides are still here.'); } finally { R.canvasWait = false; }
     }
+    if (!teach) api('classroom/canvas?home=1&class=' + encodeURIComponent(classId)).then(function (x) {
+      var todo = (x.home || []).filter(function (h) { return !h.done; }).length; if (ROOM !== R || !(x.home || []).length || $('#rhw')) return;
+      var b = document.createElement('button'); b.type = 'button'; b.id = 'rhw'; b.className = 'btn ghost sm'; b.textContent = 'Homework' + (todo ? ' (' + todo + ')' : ''); b.onclick = function () { if (!R.canvas) openCanvas(null, 0, true); else if (!R.homeOn) toast('Your homework is under “At home” at the end of the lesson.'); }; $('.pvbar').appendChild(b);
+    }).catch(function () {});
     function canvasBtn() { var b = $('#rcv'); if (!b) return; var id = R.lock || R.id; b.hidden = !id || (R.canvases || []).indexOf(id) < 0; b.setAttribute('aria-pressed', String(!!R.canvas)); b.textContent = R.canvas ? 'Slides' : 'Interactive'; b.title = R.canvas ? 'Go back to the slides' : 'Open this lesson as interactive tasks'; }
     if (teach) api('classroom/canvas?list=1&class=' + encodeURIComponent(classId)).then(function (x) {
       if (ROOM !== R || !(x.lessons || []).length) return; R.canvases = x.lessons;
@@ -3202,7 +3208,7 @@
         if (!teach) R.ch.subscribe('end', function (m) { if (ROOM === R && m.data && m.data.at && Date.now() - m.data.at < 20 * 60e3) endedCard('teacher', m.data.at); });
         if (!teach) R.ch.subscribe('aud', function (m) { var v = m.data || {}; if (ROOM !== R || v.deck !== R.id || !R.deck || !R.deck.audio) return; R.deck.audio(v); });
         if (teach) R.inkCh.subscribe('cv', function () { if (ROOM === R && R.canvas) R.canvas.poke(); });
-        if (!teach) R.ch.subscribe('state', function (m) { var v = m.data || {}; if (ROOM !== R || !v.deck) return; if (v.cv) { if (R.canvas && R.id === v.deck) R.canvas.poke(v.cv); else openCanvas(v.deck, v.cv); return; } if (R.canvas) { open(v.deck, v.n, v.s); return; } if (v.deck !== R.id) open(v.deck, v.n, v.s); else if (R.deck) R.deck.set(v.n, v.s); });
+        if (!teach) R.ch.subscribe('state', function (m) { var v = m.data || {}; if (ROOM !== R || !v.deck) return; if (R.homeOn) { closeCanvas(); R.id = null; R.homeOn = false; } if (v.cv) { if (R.canvas && R.id === v.deck) R.canvas.poke(v.cv); else openCanvas(v.deck, v.cv); return; } if (R.canvas) { open(v.deck, v.n, v.s); return; } if (v.deck !== R.id) open(v.deck, v.n, v.s); else if (R.deck) R.deck.set(v.n, v.s); });
         else R.ch.presence.enter({ teacher: true }).catch(function () {});
         if (!teach) R.ch.presence.enter({ student: true }).catch(function () {});
       } catch (e) { $('#rsync').textContent = 'Live sync is not available right now — students can still follow on the shared screen.'; }
