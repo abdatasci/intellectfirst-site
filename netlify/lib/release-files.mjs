@@ -15,7 +15,7 @@ export async function releaseFile(name, req, R = RELEASE) {
   if (name === 'finish') {
     const all = Object.values(R.files), there = await Promise.all(all.map(has)), missing = there.filter(x => !x).length;
     if (missing) return Response.json({ error: 'missing', missing }, { status: 409 });
-    for (const [id, m] of Object.entries(R.pdfs)) await st('materials').setJSON(id + '~meta', { ...m, at: new Date().toISOString() }, { onlyIfNew: true });   // a newer upload by the director stays
+    for (const [id, m] of Object.entries(R.pdfs)) await st('class-materials').setJSON(id + '~meta', { ...m, at: new Date().toISOString() }, { onlyIfNew: true });   // a newer upload by the director stays
     const L = st('canvas-lessons'), had = (await L.get('index', { type: 'json' })) || [], add = R.lessons.filter(x => !had.includes(x));
     if (add.length) await L.setJSON('index', had.concat(add));
     return Response.json({ ok: true, files: all.length, lessons: R.lessons.length, pdfs: Object.keys(R.pdfs) });

@@ -33,7 +33,7 @@ import { teaching as teachingHours, adminHours, shift as workShift, addManual as
 import { uncancel, lessonsOn, loadLog, withEntry, checkIn, saveRegister, setCancelled, correct, since as checkSince, monthLessons, punctuality, classAttendance, today as todayStr, GRACE_MIN, EARLY_MIN } from '../lib/lessons.mjs';
 
 import { canvas, blobStores } from '../lib/canvas.mjs';
-import { courseOf, hasCourse, markOwn, mayOpenMaterial, mayTeach } from '../lib/class-course.mjs';
+import { CLASS_COURSES, courseOf, hasCourse, markOwn, mayOpenMaterial, mayTeach } from '../lib/class-course.mjs';
 const S = () => getStore({ name: 'school', consistency: 'strong' });
 const U = () => getStore({ name: 'ielts', consistency: 'strong' });
 const P = () => getStore({ name: 'photos', consistency: 'strong' });
@@ -972,7 +972,7 @@ export default async (req) => {
     if (course) {   // a course for named classes only (lib/class-course.mjs)
       const all = await doc('classes'), s = profile?.studentId && (await doc('students')).find(x => x.id === profile.studentId), on = !!s && !/withdrawn|finished|frozen/i.test(s.status || '');
       const mine = profile?.role === 'student' ? addAccountClasses(on ? all.filter(c => inClass(c, s)) : [], s && !on ? [] : all, uid) : [];
-      if (!mayOpenMaterial(mat, course, profile, all, mine)) return fail(403, isStaff(profile?.role) || mat.key ? 'teachers' : 'members');
+      if (!mayOpenMaterial(mat, course, profile, uid, all, mine)) return fail(403, isStaff(profile?.role) || mat.key ? 'teachers' : 'members');
     } else if (!M.mayOpen(mat, profile, inC)) return fail(403, mat.key ? 'teachers' : 'members');
     if (!(await M.info(mat.id))) return fail(404, 'missing');
     if (url.searchParams.get('check')) return json({ ok: true });
@@ -1613,7 +1613,7 @@ export default async (req) => {
     const all = await doc('classes'), c = all.find(x => x.id === id); if (!c) return fail(404, 'missing');
     if (list.length) { const was = c.deckBook; c.deckBook = list[0]; if (Array.isArray(b.books)) c.deckBooks = list; else c.deckBooks = [list[0]].concat((c.deckBooks || []).filter(x => x !== list[0] && x !== was)).slice(0, 8); }
     else { delete c.deckBook; delete c.deckBooks; }
-    markOwn(c, isDirector(profile));
+    markOwn(c, isDirector(profile), await doc('teachers'));
     await save('classes', all);
     return json({ ok: true, deckBook: c.deckBook || '', deckBooks: Array.isArray(c.deckBooks) ? c.deckBooks : (c.deckBook ? [c.deckBook] : []), deckBooks: c.deckBooks || [] });
   }
@@ -1683,7 +1683,7 @@ export default async (req) => {
       const c = mine.find(x => x.id === url.searchParams.get('class')); if (!c) return fail(404, 'missing');
       const text = method === 'POST' ? await req.text() : ''; if (text.length > 20000) return fail(413, 'long');
       let b = null; if (method === 'POST') { try { b = JSON.parse(text); } catch {} if (!b || typeof b !== 'object') return fail(400, 'json'); }
-      const staffNow = isStaff(profile.role), open = id => { const k = courseOf(id); return !!k && (staffNow ? mayTeach(profile, c, k) : hasCourse(c, k)); }, B = blobStores(getStore);
+      const staffNow = isStaff(profile.role), open = id => { const k = courseOf(id); return !!k && (staffNow ? mayTeach(profile, user.id, c, k) : hasCourse(c, k)); }, B = blobStores(getStore);
       const lessons = { list: async () => (await B.lessons.list()).filter(open), get: async id => open(id) ? B.lessons.get(id) : null, media: async (id, f) => open(id) ? B.lessons.media(id, f) : null };
       try {
         const r = await canvas({ store: B.store, lessons, cls: c.id, one: SOLO_RX.test(c.label || '') || new Set([...(c.studentIds || []), ...(c.uids || [])]).size === 1, me: { uid: user.id, name: profile.name || 'Student', staff: staffNow } }, b, { list: url.searchParams.get('list') === '1', media: url.searchParams.get('media') || '' });
@@ -1752,7 +1752,7 @@ export default async (req) => {
     // online: the class is taught online (the room's "Online class" box); mine: the signed-in teacher teaches it (the director's own
     // classes on his "My classes" tab, director 11 Dec 2026)
     const myT = profile.teacherId || (profile.role === 'admin' ? DIRECTOR_ID : '');
-    return json({ classes: mine.map(c => ({ id: c.id, label: c.label, schedule: c.schedule || '', room: c.room || '', bookId: c.bookId || '', teacherId: c.teacherId || '', meet: c.meet, deckBook: c.deckBook || '', deckBooks: Array.isArray(c.deckBooks) ? c.deckBooks : (c.deckBook ? [c.deckBook] : []), lastDeck: c.lastDeck || '', taught: c.taught || {}, pos: c.pos || {}, online: !!c.online, own: c.own || [], mine: !!myT && c.teacherId === myT })) });
+    return json({ classes: mine.map(c => ({ id: c.id, label: c.label, schedule: c.schedule || '', room: c.room || '', bookId: c.bookId || '', teacherId: c.teacherId || '', meet: c.meet, deckBook: c.deckBook || '', deckBooks: Array.isArray(c.deckBooks) ? c.deckBooks : (c.deckBook ? [c.deckBook] : []), lastDeck: c.lastDeck || '', taught: c.taught || {}, pos: c.pos || {}, online: !!c.online, own: c.own || [], ownKey: Object.values(CLASS_COURSES).some(b => mayTeach(profile, user.id, c, courseOf(b.slice(2) + '-'))), mine: !!myT && c.teacherId === myT })) });
   }
 
   /* ---- export (admin: everything; teachers: their own classes) ---- */
@@ -1856,7 +1856,7 @@ export default async (req) => {
       // the director's teacher record, and which account a teacher record belongs to, decide who is signed in as the director
       if (coll[1] === 'teachers' && !founder && (item.id === DIRECTOR_ID || (item.uid || null) !== ((list.find(x => x.id === item.id) || {}).uid || null) && 'uid' in item)) return fail(403, 'director');
       const prefix = { students: 's', classes: 'c', teachers: 't', books: 'b' }[coll[1]];
-      if (coll[1] === 'classes' && !founder) delete item.own;   // only the director opens a private course for a class
+      if (coll[1] === 'classes' && !founder) { delete item.own; delete item.ownFor; }   // only the director opens a private course for a class
       let before = null;
       if (!item.id) { item.id = newId(prefix); list.push(item); }
       else { const i = list.findIndex(x => x.id === item.id); before = i >= 0 ? structuredClone(list[i]) : null; if (i < 0) list.push(item); else list[i] = { ...list[i], ...item }; }

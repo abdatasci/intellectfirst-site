@@ -20,7 +20,7 @@ for (const id of ids) { for (const f of ['lesson.json', 'key.json']) await C.set
 await C.setJSON('index', ids);
 for (const [u, name] of Object.entries(PEOPLE)) await S.setJSON('u/fx-' + u + '/profile', u === 'emma' ? { role: 'teacher', teacherId: 't-fx', name, approved: true } : { role: 'student', name, track: 'private', approved: true });
 await getStore('school').setJSON('teachers', [{ id: 't-fx', name: 'Emma' }]); await getStore('school').setJSON('version', 1e6);
-await getStore('school').setJSON('classes', [{ id: CLASS, label: 'Test class', teacherId: 't-fx', meet: 'fx-meet', schedule: '', uids: ['fx-maya', 'fx-daniel', 'fx-sofia'], studentIds: [], bookId: '', deckBook: 'b-ge-c1', deckBooks: ['b-ge-c1'], own: ['b-ge-c1'], online: true, lastDeck: ids[0] || '' }]);
+await getStore('school').setJSON('classes', [{ id: CLASS, label: 'Test class', teacherId: 't-fx', meet: 'fx-meet', schedule: '', uids: ['fx-maya', 'fx-daniel', 'fx-sofia'], studentIds: [], bookId: '', deckBook: 'b-ge-c1', deckBooks: ['b-ge-c1'], own: ['b-ge-c1'], ownFor: { t: 't-fx', u: 'fx-emma' }, online: true, lastDeck: ids[0] || '' }]);
 /** One request to the real school-api.mjs as one of the made-up people. */
 export async function api(who, body, more = '', cls = CLASS) { const r = await als.run(who ? { id: 'fx-' + who, email: who + '@example.invalid' } : null, () => school(new Request('http://fx.test/api/school/classroom/canvas?class=' + cls + more, { method: body ? 'POST' : 'GET', headers: { 'content-type': 'application/json' }, body: body ? JSON.stringify(body) : undefined }))); const j = /json/.test(r.headers.get('content-type') || '') ? await r.json() : null; return { s: r.status, j, r }; }
 /* ---- the live connection ---- */

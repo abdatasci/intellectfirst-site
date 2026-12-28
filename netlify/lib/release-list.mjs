@@ -160,11 +160,11 @@ export const RELEASE = {
   "fce2a52b8e1bfe39a3c08b5bbc05a3a7973c02b53f7a961ba437d21581ff0494": "canvas-lessons/ge-c1-12c/lesson.json",
   "d87be1aa0e700efbec9df89d78e4efff4bd5d11a1abb27709576d58b447f4df3": "canvas-lessons/ge-c1-12c/key.json",
   "c1c7358f4531cc53bde65521ace85664ef2e71737091628df700d6ad43e1fe41": "canvas-lessons/ge-c1-12c/media/c12h.webp",
-  "074c745e1467b2dc2a92433dee2345441ab69848b0b25238b70d11cac07690ae": "materials/ge-c1-booklet-key~074c745e1467b2dc~0",
-  "d69bad19aa24f9c219cf3a77d7fbf6528b790140eed2d5551349718a1600811c": "materials/ge-c1-booklet~99f81f17b0945aeb~0",
-  "3f6237f88c91c3ef572e1dd4affde22ffb4dc430bb62dca97da35eae6ca1378a": "materials/ge-c1-booklet~99f81f17b0945aeb~1",
-  "539b7bd79e622eff0e56539a94e30f6ec496dd02d2acda2b41d82048062481fc": "materials/ge-c1-booklet~99f81f17b0945aeb~2",
-  "fc38a877c0545a7a3c4ee941a8705cac8d1a6d12654b120b486b0177488d860e": "materials/ge-c1-booklet~99f81f17b0945aeb~3",
-  "533342434c9407e654985951de1bcfc882489cedd2c6512dadeb753c6a51bc78": "materials/ge-c1-booklet~99f81f17b0945aeb~4"
+  "074c745e1467b2dc2a92433dee2345441ab69848b0b25238b70d11cac07690ae": "class-materials/ge-c1-booklet-key~074c745e1467b2dc~0",
+  "d69bad19aa24f9c219cf3a77d7fbf6528b790140eed2d5551349718a1600811c": "class-materials/ge-c1-booklet~99f81f17b0945aeb~0",
+  "3f6237f88c91c3ef572e1dd4affde22ffb4dc430bb62dca97da35eae6ca1378a": "class-materials/ge-c1-booklet~99f81f17b0945aeb~1",
+  "539b7bd79e622eff0e56539a94e30f6ec496dd02d2acda2b41d82048062481fc": "class-materials/ge-c1-booklet~99f81f17b0945aeb~2",
+  "fc38a877c0545a7a3c4ee941a8705cac8d1a6d12654b120b486b0177488d860e": "class-materials/ge-c1-booklet~99f81f17b0945aeb~3",
+  "533342434c9407e654985951de1bcfc882489cedd2c6512dadeb753c6a51bc78": "class-materials/ge-c1-booklet~99f81f17b0945aeb~4"
  }
 };

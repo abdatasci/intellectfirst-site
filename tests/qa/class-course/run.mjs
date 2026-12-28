@@ -9,13 +9,13 @@ globalThis.fetch = async () => new Response('{"ok":true,"result":{}}', { status:
 let pass = 0, fail = 0; const ok = (c, m) => { c ? pass++ : (fail++, console.log('FAIL', m)); };
 const later = new Date(Date.now() + 30 * 864e5).toISOString(), U = getStore('ielts'), S = getStore('school');
 const ACC = {
-  director: { role: 'admin', teacherId: 't-abdoulie' }, manager: { role: 'admin', teacherId: 't-man' }, adult: { role: 'teacher', teacherId: 't-adult' }, teen: { role: 'teacher', teacherId: 't-teen' }, smm: { role: 'teacher', smm: true, teacherId: 't-smm' }, nolink: { role: 'teacher' },
+  director: { role: 'admin', teacherId: 't-abdoulie' }, manager: { role: 'admin', teacherId: 't-man' }, adult: { role: 'teacher', teacherId: 't-adult' }, teen: { role: 'teacher', teacherId: 't-teen' }, smm: { role: 'teacher', smm: true, teacherId: 't-smm' }, nolink: { role: 'teacher' }, second: { role: 'teacher', teacherId: 't-adult' },
   s1: { role: 'student', track: 'if', studentId: 's1' }, s2: { role: 'student', track: 'if', studentId: 's2' }, left: { role: 'student', track: 'if', studentId: 's3' }, own: { role: 'student', track: 'private' },
   paid: { role: 'guest', track: 'outside', paidUntil: later }, tutor: { role: 'guest', track: 'tutor', paidUntil: later }, investor: { role: 'investor' }
 };
 for (const [k, p] of Object.entries(ACC)) await U.setJSON(`u/fx-${k}/profile`, { name: 'FX ' + k, approved: true, ...p });
 await S.setJSON('version', 1e6); await S.setJSON('books', []);
-await S.setJSON('teachers', ['t-abdoulie', 't-man', 't-adult', 't-teen', 't-smm'].map(id => ({ id, name: id })));
+await S.setJSON('teachers', ['t-abdoulie', 't-man', 't-adult', 't-teen', 't-smm'].map(id => ({ id, name: id, uid: 'fx-' + { 't-abdoulie': 'director', 't-man': 'manager' }[id] })).map(t => ({ ...t, uid: /undefined/.test(t.uid) ? 'fx-' + t.id.slice(2) : t.uid })));
 await S.setJSON('students', [{ id: 's1', first: 'A', last: 'A', status: 'active', classes: ['C1 Adults'] }, { id: 's2', first: 'B', last: 'B', status: 'active', classes: ['C1 Teen'] }, { id: 's3', first: 'C', last: 'C', status: 'withdrawn', classes: ['C1 Adults'] }]);
 const classes = [{ id: 'c-adult', label: 'C1 Adults', teacherId: 't-adult', meet: 'm1', schedule: '', deckBook: 'b-ef-c1', deckBooks: ['b-ef-c1'], lastDeck: 'ef-c1-1a', taught: { 'ef-c1-1a': '2026-12-01' }, pos: { 'ef-c1-1a': 4 } }, { id: 'c-b2t', label: 'C1 Teen', teacherId: 't-teen', meet: 'm2', schedule: '', deckBook: 'b-ef-c1', deckBooks: ['b-ef-c1'] }, { id: 'c-pv-own', label: 'FX (individual)', teacherId: 't-abdoulie', meet: 'm3', schedule: '', uids: ['fx-own'], private: true }];
 await S.setJSON('classes', classes);
@@ -55,6 +55,13 @@ r = await (await call('manager', cv)).json(); ok(!r.open && !r.key, 'a manager i
 r = await call('s1', 'material/ge-c1-booklet?link=1'); const link = new URL((await r.json()).url).pathname.replace('/api/school/', ''); ok(await st(null, link) === 200 && await st(null, link.replace('ge-c1-booklet', 'ge-c1-booklet-key')) === 403, 'a booklet link cannot become a key link');
 ok(await st('s1', 'media/ge-c1-booklet-key~v00001~0') !== 200, 'not readable as lesson media');
 
+// a manager cannot become the teacher of an open class, and a second account on the teacher's record gets nothing
+ok(await st('second', K) === 403 && await list('second', 'c-adult') === '', 'another account linked to the teacher’s record: no key, no lessons');
+const form = item => st('manager', 'admin/classes', 'PUT', { item: { id: 'c-adult', ...item } });
+ok(await form({ teacherId: 't-man', own: ['b-ge-c1'], ownFor: { t: 't-man', u: 'fx-manager' } }) === 200 && await st('manager', K) === 403 && await st('manager', B) === 403 && await list('manager', 'c-adult') === '', 'a manager who makes themselves the teacher gets no key and no lessons'); ok(await st('adult', K) === 403 && await st('s1', B) === 200, 'the class without its teacher: the students keep the booklet');
+ok(await form({ teacherId: 't-adult' }) === 200 && await st('adult', K) === 200, 'the teacher is back: open again');
+ok([...globalThis.__B['class-materials'].keys()].every(k => k.startsWith('ge-c1-')) && ![...globalThis.__B.materials.keys()].some(k => k.startsWith('ge-c1-')), 'the PDFs are in a store that older versions of the site do not read');
+
 // 3. a private student of the director; removing the book closes it
 ok(await setBook('director', 'c-pv-own', ['b-ge-c1']) === 200 && await st('own', B) === 200 && await st('own', K) === 403, 'an individual student: booklet, no key');
 ok(await setBook('adult', 'c-adult', ['b-ef-c1']) === 200 && await st('s1', B) === 403 && await st('adult', K) === 403, 'book removed: closed'); ok(await setBook('adult', 'c-adult', ['b-ef-c1', 'b-ge-c1']) === 200 && await st('adult', K) === 200, 'put back by the teacher of a class the director opened');
@@ -65,11 +72,11 @@ ok(old[0] === await who(OLD) && old[1] === await who(OLDK) && old[0].includes('p
 const h = b => createHash('sha256').update(b).digest('hex'), a = Buffer.from('{"a":1}'), R = { lessons: ['ge-c1-9z'], pdfs: { 'zz-booklet': { v: 'abcdef', n: 1, size: a.length } }, files: { [h(a)]: 'canvas-lessons/ge-c1-9z/lesson.json' } }, put = (n, b) => releaseFile(n, new Request('https://fx.invalid/', { method: 'PUT', body: b }), R);
 ok((await put('finish')).status === 409, 'not finished while a file is missing'); ok((await put(h(a), Buffer.from('other'))).status === 400 && (await put(h(pdf), pdf)).status === 404 && (await put('__proto__', a)).status === 404, 'only the listed bytes');
 ok((await put(h(a), a)).status === 200 && (await (await put(h(a), Buffer.from('other'))).json()).had, 'taken once, never replaced'); ok((await put('finish')).status === 200 && (await L.get('index', { type: 'json' })).join() === 'ge-c1-1a,ge-b2-1a,ge-c1-9z', 'added to the list of lessons');
-await getStore('materials').setJSON('zz-booklet~meta', { v: 'newer1' }); await put('finish'); ok((await getStore('materials').get('zz-booklet~meta', { type: 'json' })).v === 'newer1', 'a newer upload stays');
+await getStore('class-materials').setJSON('zz-booklet~meta', { v: 'newer1' }); await put('finish'); ok((await getStore('class-materials').get('zz-booklet~meta', { type: 'json' })).v === 'newer1', 'a newer upload stays');
 ok(await st(null, 'release/' + 'a'.repeat(64)) === 405 && await st(null, 'release/' + 'a'.repeat(64), 'PUT', a) === 404, 'nothing can be read or added from outside');
-ok(Object.values(RELEASE.files).every(p => /^(canvas-lessons\/ge-c1-|materials\/ge-c1-)/.test(p)) && RELEASE.lessons.length === 36 && Object.keys(RELEASE.pdfs).sort().join() === 'ge-c1-booklet,ge-c1-booklet-key', 'the release holds General English C1 only');
+ok(Object.values(RELEASE.files).every(p => /^(canvas-lessons\/ge-c1-|class-materials\/ge-c1-)/.test(p)) && RELEASE.lessons.length === 36 && Object.keys(RELEASE.pdfs).sort().join() === 'ge-c1-booklet,ge-c1-booklet-key', 'the release holds General English C1 only');
 if (process.env.FILES) {   // the real files, the way scripts/release-files.mjs sends them
-  for (const n of ['canvas-lessons', 'materials']) globalThis.__B[n].clear(); const { spawn } = await import('node:child_process'), http = await import('node:http');
+  for (const n of ['canvas-lessons', 'class-materials']) globalThis.__B[n].clear(); const { spawn } = await import('node:child_process'), http = await import('node:http');
   const srv = http.createServer(async (q, a) => { const b = []; for await (const x of q) b.push(x); const r = await school(new Request('http://x' + q.url, { method: q.method, body: q.method === 'PUT' ? Buffer.concat(b) : undefined, headers: { 'content-length': q.headers['content-length'] || '0' } })); a.writeHead(r.status); a.end(Buffer.from(await r.arrayBuffer())); }); globalThis.__USER = null; await new Promise(k => srv.listen(0, k));
   const code = await new Promise(k => spawn(process.execPath, ['scripts/release-files.mjs', 'send', process.env.FILES, 'http://127.0.0.1:' + srv.address().port], { stdio: 'inherit' }).on('exit', k)); srv.close(); ok(code === 0, 'all files sent');
   for (const id of ['ge-c1-booklet', 'ge-c1-booklet-key']) ok(Buffer.from(await (await call('adult', 'material/' + id)).arrayBuffer()).equals(readFileSync(join(process.env.FILES, 'pdf', id + '.pdf'))), id + ' comes back byte for byte');

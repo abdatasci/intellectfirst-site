@@ -13,7 +13,7 @@ for (const id of readdirSync(join(dir, 'lessons')).sort((a, b) => a.localeCompar
 }
 for (const f of readdirSync(join(dir, 'pdf')).sort()) {
   const id = f.replace(/\.pdf$/, ''), b = readFileSync(join(dir, 'pdf', f)), v = sha(b).slice(0, 16), n = Math.ceil(b.length / PIECE);
-  for (let i = 0; i < n; i++) add(`materials/${id}~${v}~${i}`, b.subarray(i * PIECE, (i + 1) * PIECE));
+  for (let i = 0; i < n; i++) add(`class-materials/${id}~${v}~${i}`, b.subarray(i * PIECE, (i + 1) * PIECE));
   pdfs[id] = { v, n, size: b.length };
 }
 if (what === 'list') {
