@@ -12,6 +12,7 @@ import { getStore } from '@netlify/blobs';
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import { paidActive } from './access.mjs';
 import { isDirector } from './investor-wall.mjs';
+import { courseOf } from './class-course.mjs';
 import { parse, sha256 } from './materials-manifest.mjs';
 export { parse };
 
@@ -61,9 +62,23 @@ export function checkSigned(path) {
    stored under their file's SHA-256, so a new version never writes over the one in use. */
 export const pieceKey = (f, i) => `${f.id}~${f.sha256.slice(0, 32)}~${i}`;
 export const current = async () => (await st().get('current', { type: 'json' })) || { batch: null, files: {}, history: [] };
-export const info = async id => { const f = (await current()).files[id]; return f ? { id, ...f } : null; };
+/* Courses for named classes (class-course.mjs) are not part of that list: they have a store of their own, which older versions of the
+   site do not know, and arrive with release-files.mjs: <id>~meta = { v, n, size }, pieces <id>~<v>~<i>. */
+const own = () => getStore({ name: 'class-' + storeName(), consistency: 'strong' });
+async function sendOwn(id, m) {
+  const piece = async i => { const b = await own().get(`${id}~${m.v}~${i}`, { type: 'arrayBuffer' }); if (!b) throw new Error('piece missing: ' + id); return new Uint8Array(b); };
+  let i = 0, next; try { next = await piece(0); } catch { return Response.json({ error: 'damaged' }, { status: 503, headers: { 'Cache-Control': 'no-store' } }); }
+  const body = new ReadableStream({ async pull(c) { try { c.enqueue(next); if (++i >= m.n) return c.close(); next = await piece(i); } catch (e) { c.error(e); } } });
+  return new Response(body, { headers: headers(id, m.size) });
+}
+const headers = (id, size) => ({ 'Content-Type': 'application/pdf', 'Content-Length': String(size), 'Content-Disposition': `attachment; filename="IF Academy - ${id}.pdf"`, 'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex' });
+export const info = async id => {
+  if (courseOf(id)) return own().get(id + '~meta', { type: 'json' });
+  const f = (await current()).files[id]; return f ? { id, ...f } : null;
+};
 export async function send(id) {
   const m = await info(id); if (!m) return Response.json({ error: 'missing' }, { status: 404 });
+  if (courseOf(id)) return sendOwn(id, m);
   const piece = async i => {   // never send bytes that are not the approved ones
     const b = await st().get(pieceKey(m, i), { type: 'arrayBuffer' });
     if (!b || sha256(new Uint8Array(b)) !== m.parts[i]) throw new Error('stored piece is damaged: ' + id);
@@ -75,5 +90,5 @@ export async function send(id) {
       try { c.enqueue(next); if (++i >= m.parts.length) return c.close(); next = await piece(i); } catch (e) { c.error(e); }
     }
   });
-  return new Response(body, { headers: { 'Content-Type': 'application/pdf', 'Content-Length': String(m.size), 'Content-Disposition': `attachment; filename="IF Academy - ${id}.pdf"`, 'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex' } });
+  return new Response(body, { headers: headers(id, m.size) });
 }

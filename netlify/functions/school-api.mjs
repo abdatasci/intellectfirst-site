@@ -32,6 +32,8 @@ import { libraryRoute } from '../lib/library.mjs';
 import { teaching as teachingHours, adminHours, shift as workShift, addManual as addWork, removeEntry as removeWork, teamAdmin } from '../lib/hours.mjs';
 import { uncancel, lessonsOn, loadLog, withEntry, checkIn, saveRegister, setCancelled, correct, since as checkSince, monthLessons, punctuality, classAttendance, today as todayStr, GRACE_MIN, EARLY_MIN } from '../lib/lessons.mjs';
 
+import { canvas, blobStores } from '../lib/canvas.mjs';
+import { CLASS_COURSES, courseOf, hasCourse, markOwn, mayOpenMaterial, mayTeach } from '../lib/class-course.mjs';
 const S = () => getStore({ name: 'school', consistency: 'strong' });
 const U = () => getStore({ name: 'ielts', consistency: 'strong' });
 const P = () => getStore({ name: 'photos', consistency: 'strong' });
@@ -88,7 +90,16 @@ async function migrate() {
   await S().setJSON('version', seed.version);
 }
 /** Why this account may not open the file, or '' when it may (lib/material-scope.mjs). */
-async function matScope(uid, profile, mat) { const M = await import('../lib/material-scope.mjs'); return M.refused(mat, await M.scope(uid, profile, doc, loadChanges)); }
+/** The booklet or key of a course for named classes (lib/class-course.mjs): may this account open it? */
+async function openCourse(mat, course, profile, uid) {
+  const all = await doc('classes'), s = profile?.studentId && (await doc('students')).find(x => x.id === profile.studentId), on = !!s && !/withdrawn|finished|frozen/i.test(s.status || '');
+  const mine = profile?.role === 'student' ? addAccountClasses(on ? all.filter(c => inClass(c, s)) : [], s && !on ? [] : all, uid) : [];
+  return mayOpenMaterial(mat, course, profile, uid, all, mine);
+}
+async function matScope(uid, profile, mat) {
+  const course = courseOf(mat.id); if (course) return await openCourse(mat, course, profile, uid) ? '' : mat.key || isStaff(profile?.role) ? 'teachers' : 'members';
+  const M = await import('../lib/material-scope.mjs'); return M.refused(mat, await M.scope(uid, profile, doc, loadChanges));
+}
 /** For the pages: keys = may open answer keys at all; keyCourses = of which courses ('*' = all). The server decides again on every download. */
 async function matFlags(uid, profile) { const { keys } = await (await import('../lib/material-scope.mjs')).scope(uid, profile, doc, loadChanges); return { keys: keys.length > 0, keyCourses: keys }; }
 const save = (name, v) => name === 'students' ? saveStudents(v) : S().setJSON(name, v);
@@ -682,6 +693,8 @@ export default async (req) => {
     if (!want || !timingSafeEqual(Buffer.from(want), Buffer.from(sig))) return fail(403, 'link');
     return serveMedia(key, req);
   }
+  // the private files of a release: only files listed by fingerprint in lib/release-list.mjs are taken (lib/release-files.mjs)
+  if (path.startsWith('release/')) return method === 'PUT' ? (await import('../lib/release-files.mjs')).releaseFile(path.slice(8), req) : fail(405, 'method');
   // signed link to a booklet, worksheet or answer key (10 minutes), made by material/<name>?link=1 below
   if (path.startsWith('mat/') && method === 'GET') {
     const M = await import('../lib/materials.mjs'), mat = M.checkSigned(path);
@@ -1635,6 +1648,7 @@ export default async (req) => {
     await (await import('../lib/material-scope.mjs')).bookChosen(c, list, await doc('books'), uid, isDirector(profile));   // whose choice it was decides whether it opens answer keys
     if (list.length) { const was = c.deckBook; c.deckBook = list[0]; if (Array.isArray(b.books)) c.deckBooks = list; else c.deckBooks = [list[0]].concat((c.deckBooks || []).filter(x => x !== list[0] && x !== was)).slice(0, 8); }
     else { delete c.deckBook; delete c.deckBooks; }
+    markOwn(c, isDirector(profile), await doc('teachers'));
     await save('classes', all);
     return json({ ok: true, deckBook: c.deckBook || '', deckBooks: Array.isArray(c.deckBooks) ? c.deckBooks : (c.deckBook ? [c.deckBook] : []), deckBooks: c.deckBooks || [] });
   }
@@ -1676,7 +1690,7 @@ export default async (req) => {
     await save('classes', all);
     return json({ ok: true, taught: c.taught });
   }
-  if ((path === 'classroom' || path === 'classroom/live' || path === 'classroom/guest-link') && method === 'GET' || path === 'classroom/file' && (method === 'GET' || method === 'POST')) {
+  if ((path === 'classroom' || path === 'classroom/live' || path === 'classroom/guest-link') && method === 'GET' || (path === 'classroom/file' || path === 'classroom/canvas') && (method === 'GET' || method === 'POST')) {
     if (!profile) return fail(403, 'profile');
     let mine = [];
     if (isStaff(profile.role)) mine = await classesForTeacher(profile);
@@ -1697,6 +1711,27 @@ export default async (req) => {
     // the catch-all "Individual (local / native teacher)" groups are not a class anyone teaches together: each student has a row
     mine = mine.filter(c => !(SOLO_RX.test(c.label || '') && /^individual\b/i.test(c.label || '') && !(c.studentIds || []).length && !(c.uids || []).length));
     mine.sort((a, b) => (/individual/i.test(a.label) - /individual/i.test(b.label)) || String(a.label).localeCompare(String(b.label)));
+    // Interactive lessons (27 Dec 2026, lib/canvas.mjs): the open step, private answers and the teacher's controls. Only lessons of a
+    // course that the director opened for this class (lib/class-course.mjs). IF_CANVAS=off switches them off for the whole site.
+    if (path === 'classroom/canvas') {
+      if (((globalThis.Netlify?.env?.get('IF_CANVAS')) || process.env.IF_CANVAS) === 'off') return fail(404, 'off');
+      const c = mine.find(x => x.id === url.searchParams.get('class')); if (!c) return fail(404, 'missing');
+      const text = method === 'POST' ? await req.text() : ''; if (text.length > 20000) return fail(413, 'long');
+      let b = null; if (method === 'POST') { try { b = JSON.parse(text); } catch {} if (!b || typeof b !== 'object') return fail(400, 'json'); }
+      const staffNow = isStaff(profile.role), open = id => { const k = courseOf(id); return !!k && (staffNow ? mayTeach(profile, user.id, c, k) : hasCourse(c, k)); }, B = blobStores(getStore);
+      const lessons = { list: async () => (await B.lessons.list()).filter(open), get: async id => open(id) ? B.lessons.get(id) : null, media: async (id, f) => open(id) ? B.lessons.media(id, f) : null };
+      try {
+        const r = await canvas({ store: B.store, lessons, cls: c.id, one: SOLO_RX.test(c.label || '') || new Set([...(c.studentIds || []), ...(c.uids || [])]).size === 1, me: { uid: user.id, name: profile.name || 'Student', staff: staffNow } }, b, { list: url.searchParams.get('list') === '1', media: url.searchParams.get('media') || '' });
+        if ('media' in r) {
+          if (!r.media) return fail(404, 'missing');
+          const f = url.searchParams.get('media'), size = r.media.byteLength, h = { 'Content-Type': ({ webp: 'image/webp', png: 'image/png', jpg: 'image/jpeg', mp3: 'audio/mpeg', m4a: 'audio/mp4' })[f.split('.').pop()] || 'application/octet-stream', 'X-Content-Type-Options': 'nosniff', 'Cache-Control': 'private, max-age=86400', 'Accept-Ranges': 'bytes' };
+          const m = /^bytes=(\d+)-(\d*)$/.exec(req.headers.get('range') || '');   // iPhones play sound only from a server that sends parts of a file
+          if (m && +m[1] < size) { const end = m[2] ? Math.min(+m[2], size - 1) : size - 1; return new Response(r.media.slice(+m[1], end + 1), { status: 206, headers: { ...h, 'Content-Range': `bytes ${m[1]}-${end}/${size}` } }); }
+          return new Response(r.media, { headers: h });
+        }
+        return json(r);
+      } catch (e) { if (!e.status) throw e; return fail(e.status, e.code); }
+    }
     // Class chat attachments (director, 5 Dec 2026): anyone in the lesson sends a file (5 MB max); only that class's
     // members can open it. Kept in the "roomfiles" store under <class>/<id>.
     if (path === 'classroom/file') {
@@ -1752,7 +1787,7 @@ export default async (req) => {
     // online: the class is taught online (the room's "Online class" box); mine: the signed-in teacher teaches it (the director's own
     // classes on his "My classes" tab, director 11 Dec 2026)
     const myT = profile.teacherId || (profile.role === 'admin' ? DIRECTOR_ID : '');
-    return json({ classes: mine.map(c => ({ id: c.id, label: c.label, schedule: c.schedule || '', room: c.room || '', bookId: c.bookId || '', teacherId: c.teacherId || '', meet: c.meet, deckBook: c.deckBook || '', deckBooks: Array.isArray(c.deckBooks) ? c.deckBooks : (c.deckBook ? [c.deckBook] : []), lastDeck: c.lastDeck || '', taught: c.taught || {}, pos: c.pos || {}, online: !!c.online, mine: !!myT && c.teacherId === myT })) });
+    return json({ classes: mine.map(c => ({ id: c.id, label: c.label, schedule: c.schedule || '', room: c.room || '', bookId: c.bookId || '', teacherId: c.teacherId || '', meet: c.meet, deckBook: c.deckBook || '', deckBooks: Array.isArray(c.deckBooks) ? c.deckBooks : (c.deckBook ? [c.deckBook] : []), lastDeck: c.lastDeck || '', taught: c.taught || {}, pos: c.pos || {}, online: !!c.online, own: c.own || [], ownKey: Object.values(CLASS_COURSES).some(b => mayTeach(profile, user.id, c, courseOf(b.slice(2) + '-'))), mine: !!myT && c.teacherId === myT })) });
   }
 
   /* ---- export (admin: everything; teachers: their own classes) ---- */
@@ -1856,6 +1891,7 @@ export default async (req) => {
       // the director's teacher record, and which account a teacher record belongs to, decide who is signed in as the director
       if (coll[1] === 'teachers' && !founder && (item.id === DIRECTOR_ID || (item.uid || null) !== ((list.find(x => x.id === item.id) || {}).uid || null) && 'uid' in item)) return fail(403, 'director');
       const prefix = { students: 's', classes: 'c', teachers: 't', books: 'b' }[coll[1]];
+      if (coll[1] === 'classes' && !founder) { delete item.own; delete item.ownFor; }   // only the director opens a private course for a class
       let before = null;
       if (!item.id) { item.id = newId(prefix); list.push(item); }
       else { const i = list.findIndex(x => x.id === item.id); before = i >= 0 ? structuredClone(list[i]) : null; if (i < 0) list.push(item); else list[i] = { ...list[i], ...item }; }

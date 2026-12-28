@@ -1,0 +1,405 @@
+/* Interactive lessons in the online classroom: one lesson step as tasks that every student does on their own screen.
+   The room (app.js, room-ui.js) keeps the call, chat and slides; this file only fills the lesson area.
+   Rules and answers are on the server (netlify/lib/canvas.mjs): this page gets the open step without its answers.
+     IFCanvas.mount({ root, teach, call(body) → view, media(file) → address, moved(rev), nudge(), live(), slides(), toast })
+   Every tile can be used in three ways: drag it, tap it and then tap its place, or Tab and Enter on a keyboard. */
+(function () {
+  'use strict';
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const svg = d => '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
+  const I = { ok: svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>'), no: svg('<path d="M7 7l10 10M17 7L7 17"/>'), back: svg('<path d="M15 5l-7 7 7 7"/>'), next: svg('<path d="M9 5l7 7-7 7"/>'), up: svg('<path d="M6 15l6-6 6 6"/>'), down: svg('<path d="M6 9l6 6 6-6"/>'), clock: svg('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/>'), eye: svg('<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>'), reset: svg('<path d="M4 11a8 8 0 1 1 2.3 5.7M4 4v7h7"/>'), people: svg('<circle cx="9" cy="8.5" r="3.5"/><path d="M2.8 19.5c.5-3.6 3-5.5 6.2-5.5s5.7 1.9 6.2 5.5M16 5.3a3.5 3.5 0 0 1 0 6.4M18 14.6c1.9.8 3 2.5 3.3 4.9"/>'), x: svg('<path d="M6 6l12 12M18 6L6 18"/>'), list: svg('<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>'), ear: svg('<path d="M4 14v-2a8 8 0 0 1 16 0v2M4 14a2 2 0 0 1 2-2h1v7H6a2 2 0 0 1-2-2zM20 14a2 2 0 0 0-2-2h-1v7h1a2 2 0 0 0 2-2z"/>'), talk: svg('<path d="M4 5.5h16v10.5H11l-4.5 3.8V16H4z"/>'), solo: svg('<circle cx="12" cy="8" r="3.8"/><path d="M5 20c.6-4 3.4-6 7-6s6.4 2 7 6"/>'), lock: svg('<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>') };
+  const PLAY = svg('<path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/>'), PAUSE = svg('<path d="M9 6v12M15 6v12" stroke-width="3.5"/>');
+  const WITH = { teacher: 'With your teacher', solo: 'On your own', pairs: 'In pairs', groups: 'In groups', class: 'Whole class' }, TALKY = { cover: 1, talk: 1, roles: 1 }, MARKED = { match: 1, gap: 1, order: 1, sort: 1, choice: 1 };
+  const store = { get(k) { try { return JSON.parse(sessionStorage.getItem(k) || 'null'); } catch (e) { return null; } }, set(k, v) { try { v == null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+
+  function mount(o) {
+    const root = o.root, teach = o.teach; let V = null, L = {}, sel = null, seq = 0, dead = false, skew = 0, drawer = '', tickT = 0, pollT = 0, busy = false, again = false, lost = false, sig = '', drag = null, checking = false, nudgeT = 0;
+    root.innerHTML = '<div class="cv-in"><div class="cv-prog" role="img"></div><div class="cv-mid"><div class="cv-vid" hidden></div><div class="cv-body" tabindex="-1"></div></div><div class="cv-pod" role="region" aria-label="Podcast" hidden></div><div class="cv-bar"></div></div><div class="cv-say" role="status" aria-live="polite"></div>';
+    const inn = root.querySelector('.cv-in'), body = root.querySelector('.cv-body'), bar = root.querySelector('.cv-bar'), prog = root.querySelector('.cv-prog'), sayEl = root.querySelector('.cv-say');
+    const say = t => { sayEl.textContent = ''; setTimeout(() => { sayEl.textContent = t; }, 30); };
+    root.classList.toggle('teach', !!teach);
+
+    /* ---------- the server ---------- */
+    async function load(req) {
+      if (dead) return; if (busy && !req) { again = true; return; } busy = !req || busy;
+      try { const v = await o.call(req); lost = false; if (!dead && fresher(v)) apply(v); return v; }
+      catch (e) { if (e.status && e.status < 500 && req) throw e; lost = true; netUi(); if (req) throw e; }
+      finally { if (!req) { busy = false; if (again) { again = false; load(); } } }
+    }
+    /* Answers go out by themselves. What could not be sent stays in this browser and is sent when the internet is back. */
+    const pkey = (s, ep) => 'ifc:cv:' + V.lesson.id + ':' + s + ':' + ep, pend = {}; let saveT = 0, sending = false;
+    function changed() { const k = pkey(V.step.id, V.ep); pend[k] = { op: 'save', step: V.step.id, ep: V.ep, seq: ++seq, a: L.a }; store.set(k, pend[k]); remark(); L.dirty = true; clearTimeout(saveT); saveT = setTimeout(flush, 500); netUi(); }
+    /** A mark belongs to the answer that got it: change the answer, and only that mark goes. */
+    function remark() { if (!L.m) return; const a = L.a || {}, m = {}; for (const id in L.m) if (flat(a[id]) === flat((L.at || {})[id])) m[id] = L.m[id]; L.m = Object.keys(m).length ? m : null; }
+    const marks = m => { L.m = m && Object.keys(m).length ? m : null; L.at = JSON.parse(JSON.stringify(L.a || {})); };
+    async function flush() {
+      clearTimeout(saveT); if (sending || dead) return; sending = true;
+      try {
+        for (const k of Object.keys(pend)) {
+          const p = pend[k]; let v; try { v = await o.call(p); } catch (e) { if (e.status && e.status < 500 && e.status !== 401 && e.status !== 408 && e.status !== 429) { delete pend[k]; store.set(k, null); continue; } lost = true; saveT = setTimeout(flush, 3000); break; }
+          lost = false; if (pend[k] === p) { delete pend[k]; store.set(k, null); L.dirty = false; } if (!dead && fresher(v)) apply(v); tell();
+        }
+      } finally { sending = false; if (Object.keys(pend).length && !lost && !dead) { clearTimeout(saveT); saveT = setTimeout(flush, 200); } netUi(); }   // something was changed while the last answer was on its way
+    }
+    function tell() { clearTimeout(nudgeT); nudgeT = setTimeout(() => o.nudge && o.nudge(), 250); }   // "something changed" for the teacher's page: no names and no answers in it
+    async function send(op, more) {
+      clearTimeout(saveT); const k = pkey(V.step.id, V.ep), m = Object.assign({ op, step: V.step.id, ep: V.ep, seq: ++seq, a: L.a }, more);
+      if (checking) return; checking = true; paintBar();
+      try { while (sending) await new Promise(r => setTimeout(r, 40)); delete pend[k]; const v = await o.call(m); store.set(k, null); lost = false; L.dirty = false; apply(v, true); tell(); return v; }
+      catch (e) { if (!e.status || e.status >= 500) { pend[k] = Object.assign(m, { op: 'save' }); store.set(k, pend[k]); lost = true; saveT = setTimeout(flush, 3000); say('No internet. Your answers are safe on this device.'); } else o.toast && o.toast('That did not work. Please try again.'); }
+      finally { checking = false; paintBar(); netUi(); }
+    }
+    async function boss(req) { try { const v = await load(req); if (v && o.moved) o.moved(v.rev); return v; } catch (e) { o.toast && o.toast('Not done: no connection. Please try again.'); } }
+
+    /** An answer from the server that was overtaken by a newer one is not shown. */
+    const fresher = v => !V || !V.open || !v.open || v.rev > V.rev || v.rev === V.rev && (teach ? v.now >= V.now : v.ep !== V.ep || v.step.id !== V.step.id || v.mine.seq >= V.mine.seq);
+
+    /* ---------- a new view from the server ---------- */
+    function apply(v, mine) {
+      const was = V, sameStep = was && was.open && v.open && was.step.id === v.step.id && was.ep === v.ep && was.lesson.id === v.lesson.id;
+      V = v; skew = (v.now || Date.now()) - Date.now();
+      if (!v.open) { player(null); sig = ''; prog.innerHTML = ''; bar.innerHTML = ''; body.innerHTML = '<div class="cv-wait"><b>The interactive lesson has not started yet</b><p>It opens here when your teacher starts it.</p></div>'; return; }
+      if (!teach) {
+        const m = v.mine;
+        if (!sameStep) { const p = store.get(pkey(v.step.id, v.ep)); L = { a: m.a }; marks(m.m); seq = m.seq; sel = null; if (p && p.seq > m.seq && !v.answers) { L.a = p.a; remark(); seq = p.seq; pend[pkey(v.step.id, v.ep)] = p; clearTimeout(saveT); saveT = setTimeout(flush, 200); } }
+        else { seq = Math.max(seq, m.seq); if (!L.dirty || v.answers || mine) { if (flat(m.a) !== flat(L.a) && !L.dirty || v.answers) L.a = m.a; marks(m.m); } }
+        if (v.said === 'reset' && was) say('Your teacher has cleared this task. You can start it again.');
+      }
+      const s2 = sigOf(v);
+      if (s2 !== sig && drag && drag.on && sameStep) later = true; else if (s2 !== sig) { if (drag) done(); const newStep = !sameStep; if (newStep) pg = Math.max(0, pagesOf(v.step).findIndex(q => q.some(id => A()[id] === undefined))); sig = s2; paint(newStep); if (newStep && was) { body.scrollTop = 0; say('Now: ' + v.step.title); } else if (!teach && v.answers && !(was || {}).answers) say('The answers are open.'); }
+      player(v); paintBar(); if (teach && drawer) paintDrawer(); tick(); netUi();
+    }
+    /** Everything that the step shows. The step is drawn again only when this has changed, so nothing moves under a finger. */
+    const sigOf = v => teach ? JSON.stringify([v.step.id, v.shown, v.results, v.quote, v.wait, v.single, v.card, v.before, v.single && v.people.map(p => [p.n, p.text, v.step.open && p.cells]), v.rev && v.lesson.id, v.step.id && v.quote ? (v.people.find(p => p.uid === v.quote) || {}).text : '']) : JSON.stringify([v.step.id, v.ep, v.answers ? 1 : 0, v.backs, v.results, v.role, v.quote, v.model, v.wait, v.single, v.before, v.step.say, flat(L.a), flat(L.m), [v.mine.tries, v.mine.done]]);
+    const flat = a => JSON.stringify(a && typeof a === 'object' && !Array.isArray(a) ? Object.entries(a).sort((x, y) => x[0] < y[0] ? -1 : 1) : a);   // the server may send the same answers in another order
+    let later = false;   // something changed while a tile was being dragged: drawn when it is dropped
+
+    /* ---------- drawing a step ---------- */
+    /* A long task is shown in small sets, one at a time (the sets come from the server; sentences and questions are cut here).
+       The answers stay one list for the whole step, so nothing changes for saving, checking and the teacher's panel. */
+    let pg = 0;
+    const cut = (l, max) => { const n = Math.ceil(l.length / max), out = []; for (let i = 0, at = 0; i < n; i++) { const size = Math.ceil((l.length - at) / (n - i)); out.push(l.slice(at, at + size)); at += size; } return out; };
+    const slotsOf = (s, it) => s.type === 'gap' ? [...it.t.matchAll(/\{(\d+)\}/g)].map(m => it.id + '.' + m[1]) : [it.id];
+    /** The answer places of every set: [[ids], [ids]]. */
+    const pagesOf = s => { if (teach || !MARKED[s.type] || s.type === 'sort') return []; if (s.type === 'match') return s.sets ? s.sets.map(q => q.left) : [s.left.map(x => x.id)]; const by = s.type === 'gap' ? 3 : 1; return (s.sets ? s.sets.map(q => q.items.map(i => s.items.find(x => x.id === i))) : cut(s.items, by)).map(l => l.flatMap(it => slotsOf(s, it))); };
+    /** The step with only the set that is open now. */
+    function part(s, n) {
+      const P = pagesOf(s); if (P.length < 2) return s; const ids = P[n], q = s.sets && s.sets[n];
+      if (s.type === 'match') return { ...s, left: s.left.filter(x => ids.includes(x.id)), right: s.right.filter(x => !q || q.tiles.includes(x.id)) };
+      return { ...s, items: s.items.filter(it => slotsOf(s, it).some(id => ids.includes(id))), bank: q ? q.bank : s.bank, from: s.items.findIndex(it => slotsOf(s, it).includes(ids[0])) };
+    }
+    const toPage = (n, focus) => { const k = pagesOf(V.step).length; pg = Math.max(0, Math.min(k - 1, n)); sel = null; redraw(); body.scrollTop = 0; say('Part ' + (pg + 1) + ' of ' + k); if (focus) { const e = body.querySelector('.cv-main button:not([disabled]):not([data-pg]),.cv-main input'); if (e) e.focus({ preventScroll: true }); } };
+    const NAME = { match: 'Set', gap: 'Part', order: 'Sentence', choice: 'Question' };
+    function dots(s) { const P = pagesOf(s); if (P.length < 2) return ''; return '<nav class="cv-dots" aria-label="Parts of this task">' + P.map((ids, i) => { const a = A(), full = ids.every(id => a[id] !== undefined), bad = ids.some(id => mk(id) === false), good = ids.every(id => mk(id)); return '<button type="button" data-pg="' + i + '" data-has="' + esc(ids.join(' ')) + '"' + (i === pg ? ' aria-current="true"' : '') + ' class="' + (bad ? 'no' : good ? 'ok' : full ? 'in' : '') + '" aria-label="' + NAME[s.type] + ' ' + (i + 1) + (bad ? ', something to change' : good ? ', all right' : full ? ', filled' : '') + '"><span>' + (bad ? '!' : good ? I.ok : i + 1) + '</span></button>'; }).join('') + '</nav>'; }
+
+    const st = () => V.step, A = () => (L.a && typeof L.a === 'object' && !Array.isArray(L.a)) ? L.a : (L.a = {});
+    const ansOf = () => teach ? (V.shown && MARKED[st().type] && !st().open ? V.key : null) : V.answers || null;
+    const locked = () => teach || !!V.answers || V.wait || (MARKED[st().type] && !st().open && V.mine.tries >= 3);
+    const flag = ok => ok === undefined ? '' : ok ? '<span class="cv-fl ok">' + I.ok + '<i>Right</i></span>' : '<span class="cv-fl no">' + I.no + '<i>Not yet</i></span>';
+    const mk = id => !teach && L.m ? L.m[id] : undefined, cls = id => { const m = mk(id); return m === undefined ? '' : m ? ' ok' : ' no'; };
+    const pic = l => l.img ? '<img src="' + esc(o.media(l.img)) + '" alt="">' : '';
+    const tok = (id, t, extra, kind) => '<button type="button" class="cv-tok' + (kind ? ' ' + kind : '') + (sel && sel.tok === String(id) ? ' on' : '') + '" data-tok="' + esc(id) + '" aria-pressed="' + !!(sel && sel.tok === String(id)) + '"' + (locked() ? ' disabled' : '') + (extra || '') + '>' + esc(t) + '</button>';
+    const zone = (id, inner, label, filled) => '<button type="button" class="cv-zone' + (filled ? ' in' : '') + (sel && sel.zone === id ? ' on' : '') + cls(id) + '" data-zone="' + esc(id) + '" aria-label="' + esc(label) + '"' + (locked() ? ' disabled' : '') + '>' + inner + '</button>';
+    const why = (a, id) => a && a.why && a.why[id] ? '<p class="cv-why">' + esc(a.why[id]) + '</p>' : '';
+    const right = t => '<span class="cv-right">' + I.ok + '<span><i>Answer: </i>' + esc(t) + '</span></span>';
+
+    const R = {
+      cover: s => '<div class="cv-cover">' + (s.img ? '' : ART) + '<p class="cv-lead">' + esc(s.lead) + '</p><ul class="cv-goals" aria-label="In this lesson">' + (s.goals || []).map(g => '<li>' + I.ok + '<span>' + esc(g) + '</span></li>').join('') + '</ul></div>',
+      match(s) {
+        const a = A(), ans = ansOf(), used = Object.values(a), name = id => (s.right.find(r => r.id === id) || {}).t || '';
+        /* words on the left, meanings on the right; a meaning that is chosen moves beside its word. Free meanings fill the other rows. */
+        const pairs = s.reuse ? '' : (s.sets && teach ? s.sets.map(q => ({ left: s.left.filter(x => q.left.includes(x.id)), right: s.right.filter(x => q.tiles.includes(x.id)) })) : [s]).map(q => {
+          const row = q.right.map(r => r.id); q.left.forEach((l, i) => { const v = ans && teach ? ans.pairs[l.id].find(x => row.includes(x)) : a[l.id], j = v ? row.indexOf(v) : -1; if (j >= 0) { row[j] = row[i]; row[i] = v; } });
+          return '<ul class="cv-rows">' + q.left.map((l, i) => { const v = a[l.id], good = ans && ans.pairs[l.id], on = teach ? !!good : !!v, shown = row[i];
+            return '<li class="cv-row' + (on ? ' in' : '') + (teach && good ? ' ok' : cls(l.id)) + '">' + (teach ? '<span class="cv-l">' + pic(l) + esc(l.t) + '</span>' : zone(l.id, pic(l) + '<b>' + esc(l.t) + '</b>', l.t + ': ' + (v ? name(v) : 'no match yet'), v)) + '<span class="cv-link" aria-hidden="true"></span>' +
+              (shown ? (teach || on && locked() ? '<span class="cv-tok' + (on ? ' mated' : '') + '">' + esc(name(shown)) + '</span>' : tok(shown, name(shown), '', on ? 'mated' : 'loose')) : '<span class="cv-tok gone"></span>') + flag(mk(l.id)) + (good && !teach && !(L.m || {})[l.id] ? right(name(good[0])) : '') + why(ans, l.id) + '</li>'; }).join('') +
+            (row.length > q.left.length && !ans ? '<li class="cv-more">' + row.slice(q.left.length).filter(Boolean).map(id => teach ? '<span class="cv-tok">' + esc(name(id)) + '</span>' : tok(id, name(id), '', 'loose')).join('') + '</li>' : '') + '</ul>'; }).join('');
+        if (!s.reuse) return '<div class="cv-pairs">' + pairs + '</div>';
+        return '<div class="cv-two"><ul class="cv-rows many">' + s.left.map(l => { const v = a[l.id], good = ans && ans.pairs[l.id];
+          return '<li class="cv-row' + (v ? ' in' : '') + '"><span class="cv-l">' + pic(l) + esc(l.t) + '</span><span class="cv-r">' + (teach ? (good ? right(name(good[0])) : '<span class="cv-zone ghost"></span>') : zone(l.id, v ? esc(name(v)) : '<em>Choose a match</em>', l.t + ': ' + (v ? name(v) : 'no match yet'), v) + flag(mk(l.id)) + (good && !(L.m || {})[l.id] ? right(name(good[0])) : '')) + why(ans, l.id) + '</span></li>'; }).join('') +
+          '</ul>' + (ans ? '' : '<div class="cv-tray" data-home="1" role="group" aria-label="Matches to choose from">' + s.right.map(r => tok(r.id, r.t, '', 'loose')).join('') + '</div>') + '</div>';
+      },
+      gap(s) {
+        const a = A(), ans = ansOf(), left = s.bank ? s.bank.slice() : []; Object.values(a).forEach(v => { const i = left.indexOf(v); if (i >= 0) left.splice(i, 1); });
+        return '<ol class="cv-items cv-gaps" style="counter-reset:q ' + (s.from || 0) + '">' + gapList() + '</ol>' + (s.bank && !(ans && !teach) ? '<div class="cv-tray flat" data-home="1" role="group" aria-label="Words to choose from">' + left.map(t => tok(t, t)).join('') + (left.length ? '' : '<span class="cv-none">Every word is used</span>') + '</div>' : '');
+        function gapList() { return s.items.map((it, n) => '<li><span class="cv-txt">' + esc(it.t).replace(/\{(\d+)\}/g, (_, g) => { const id = it.id + '.' + g, v = a[id], good = ans && ans.gaps[id];
+            if (teach) return good ? '<mark>' + esc(good) + '</mark>' : '<span class="cv-blank"></span>';
+            const f = flag(mk(id)) + (good && !(L.m || {})[id] ? '<mark>' + esc(good) + '</mark>' : '');
+            return (s.bank ? zone(id, v ? esc(v) : '<em>&nbsp;</em>', 'Gap ' + (n + 1) + ': ' + (v || 'empty'), v) : '<input class="cv-in-t' + cls(id) + '" data-gap="' + esc(id) + '" value="' + esc(v || '') + '" aria-label="Sentence ' + (n + 1) + ', gap" maxlength="80" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"' + (locked() ? ' disabled' : '') + '>') + f; }) + '</span>' + why(ans, it.id) + '</li>').join(''); }
+      },
+      order(s) {
+        const a = A(), ans = ansOf();
+        return '<ol class="cv-items cv-ord" style="counter-reset:q ' + (s.from || 0) + '">' + s.items.map((it, n) => { const v = a[it.id] || [], good = ans && ans.orders[it.id];
+          if (teach) return '<li>' + (good ? right(good[0]) : '<div class="cv-tray flat">' + it.tiles.map(t => '<span class="cv-tok">' + esc(t) + '</span>').join('') + '</div>') + (it.hint ? '<p class="cv-hint">' + esc(it.hint) + '</p>' : '') + why(ans, it.id) + '</li>';
+          return '<li>' + (it.hint ? '<p class="cv-hint">' + esc(it.hint) + '</p>' : '') + '<div class="cv-line' + cls(it.id) + '" data-line="' + esc(it.id) + '" role="group" aria-label="Sentence ' + (n + 1) + ', your order">' + (v.length ? v.map((x, i) => '<button type="button" class="cv-tok" data-placed="' + esc(it.id) + '" data-i="' + i + '" aria-label="' + esc(it.tiles[x]) + ', place ' + (i + 1) + ' of ' + v.length + '. Arrow keys move it, Enter takes it out"' + (locked() ? ' disabled' : '') + '>' + esc(it.tiles[x]) + '</button>').join('') : '<span class="cv-none">Your sentence</span>') + '</div>' + flag(mk(it.id)) +
+            (ans ? (!(L.m || {})[it.id] ? right(good[0]) : '') : '<div class="cv-tray flat" data-back="' + esc(it.id) + '" role="group" aria-label="Words for sentence ' + (n + 1) + '">' + it.tiles.map((t, i) => v.includes(i) ? '' : '<button type="button" class="cv-tok" data-add="' + esc(it.id) + '" data-i="' + i + '"' + (locked() ? ' disabled' : '') + '>' + esc(t) + '</button>').join('') + '</div>') + why(ans, it.id) + '</li>'; }).join('') + '</ol>';
+      },
+      sort(s) {
+        const res = s.open && !V.single && (teach ? V.shown : true) && V.results;
+        if (res) return '<ul class="cv-tally">' + res.cards.map(c => { const sum = Math.max(1, c.c.reduce((x, y) => x + y, 0)); return '<li><b>' + esc((s.items.find(x => x.id === c.id) || {}).t) + '</b><div>' + s.cols.map((k, i) => c.c[i] ? '<span class="c' + i + '" style="flex-grow:' + c.c[i] / sum * 100 + '">' + esc(k.t) + ' ' + c.c[i] + '</span>' : '').join('') + '</div></li>'; }).join('') + '</ul><p class="cv-hint">Nobody sees who chose what.</p>';
+        const kid = teach && V.single && s.open && V.people[0], picked = kid ? Object.fromEntries(kid.cells.map(c => [c.id, (s.cols.find(k => k.t === c.t) || {}).id])) : null;
+        const a = A(), ans = ansOf(), at = id => picked ? picked[id] : teach ? (ans ? ans.cols[id][0] : undefined) : a[id];
+        return '<div class="cv-tray flat" data-home="1" role="group" aria-label="Cards to sort">' + (s.items.filter(x => !at(x.id)).slice(0, teach ? 99 : 4).map(x => teach ? '<span class="cv-tok">' + esc(x.t) + '</span>' : tok(x.id, x.t)).join('') || '<span class="cv-none">Every card is sorted</span>') + (teach ? '' : (n => n > 4 ? '<span class="cv-left">' + (n - 4) + ' more to come</span>' : '')(s.items.filter(x => !at(x.id)).length)) + '</div>' +
+          '<div class="cv-cols" style="--c:' + s.cols.length + '">' + s.cols.map(c => '<section class="cv-col c' + s.cols.indexOf(c) + '" data-col="' + esc(c.id) + '">' + (teach ? '<h3>' + esc(c.t) + '</h3>' : '<button type="button" class="cv-colh" data-zone="' + esc(c.id) + '"' + (locked() ? ' disabled' : '') + '>' + esc(c.t) + '</button>') + '<div>' +
+            s.items.filter(x => at(x.id) === c.id).map(x => { const m = mk(x.id); return '<div class="cv-put' + cls(x.id) + '">' + (teach ? '<span class="cv-tok">' + esc(x.t) + '</span>' : tok(x.id, x.t)) + flag(m) + (ans && !teach && !m ? right((s.cols.find(k => k.id === ans.cols[x.id][0]) || {}).t) : '') + why(ans, x.id) + '</div>'; }).join('') + '</div></section>').join('') + '</div>' +
+          (ans && !teach ? s.items.filter(x => !a[x.id]).map(x => '<p class="cv-miss">' + esc(x.t) + right((s.cols.find(k => k.id === ans.cols[x.id][0]) || {}).t) + '</p>').join('') : '');
+      },
+      choice(s) {
+        const a = A(), ans = ansOf();
+        return '<ol class="cv-items cv-qs" style="counter-reset:q ' + (s.from || 0) + '">' + s.items.map(it => '<li><fieldset class="cv-ch"><legend>' + esc(it.t) + '</legend>' + it.o.map((t, i) => { const on = a[it.id] === i, good = ans && ans.right[it.id].includes(i);
+          return '<label class="cv-opt' + (on ? ' on' + cls(it.id) : '') + (good ? ' good' : '') + '"><input type="radio" name="cv-' + esc(it.id) + '" data-ch="' + esc(it.id) + '" value="' + i + '"' + (on ? ' checked' : '') + (locked() ? ' disabled' : '') + '><i class="cv-abc" aria-hidden="true">' + 'ABCDEF'[i] + '</i><span>' + esc(t) + '</span>' + (on ? flag(mk(it.id)) : '') + (good ? '<span class="cv-fl ok">' + I.ok + '<i>Answer</i></span>' : '') + '</label>'; }).join('') + why(ans, it.id) + '</fieldset></li>').join('') + '</ol>';
+      },
+      reveal: s => '<div class="cv-cards">' + s.cards.map((c, i) => { const open = teach ? !!(V.shown || {})[c.id] : !!(V.backs || {})[c.id], back = teach ? (V.key.backs || {})[c.id] || c.back : (V.backs || {})[c.id];
+        return (teach && !open ? '<button type="button" data-card="' + esc(c.id) + '" aria-label="Show card ' + (i + 1) + '"' : '<div') + ' class="cv-card' + (open ? ' open' : '') + '"><span class="cv-n">' + (i + 1) + '</span><span class="cv-f">' + esc(c.front) + '</span><span class="cv-bk">' + (open ? esc(back) : teach ? 'Tap to show' : '?') + '</span></' + (teach && !open ? 'button' : 'div') + '>'; }).join('') + '</div>',
+      poll(s) {
+        const one = V.single, r = V.results, show = !one && (teach ? V.shown : r), kid = one && teach && V.people[0], a = kid ? s.options.indexOf(kid.text) : L.a, max = show ? Math.max(1, ...r.now, ...(r.before || [])) : 1, n = show ? r.now.reduce((x, y) => x + y, 0) : 0;
+        return '<fieldset class="cv-ch cv-poll"><legend>' + esc(s.q) + '</legend>' + s.options.map((t, i) => '<label class="cv-opt' + (a === i ? ' on' : '') + '">' + (teach ? '' : '<input type="radio" name="cv-poll" data-poll value="' + i + '"' + (a === i ? ' checked' : '') + (V.wait || show ? ' disabled' : '') + '><i class="cv-abc" aria-hidden="true"></i>') + '<span>' + esc(t) + '</span>' + (one && V.before === i ? '<small class="cv-was">before</small>' : '') +
+          (show ? '<span class="cv-votes">' + (r.before ? '<span class="was"><b style="width:' + r.before[i] / max * 100 + '%"></b><i>before ' + r.before[i] + '</i></span>' : '') + '<span><b style="width:' + r.now[i] / max * 100 + '%"></b><i>' + (r.before ? 'now ' : '') + r.now[i] + '</i></span></span>' : '') + '</label>').join('') + '</fieldset>' + (show ? '<p class="cv-hint">' + n + (n === 1 ? ' vote' : ' votes') + '. Nobody sees who voted for what.</p>' : one ? '<p class="cv-hint">' + (teach ? (a >= 0 ? esc(kid.n) + ' has chosen. Ask why.' : 'Your student’s choice shows here.') : a == null ? 'Choose one. Your teacher sees your choice.' : 'Your teacher sees your choice. You can still change it.') + '</p>' : teach ? '' : '<p class="cv-hint">' + (a == null ? 'Choose one. You can change your vote until the result is shown.' : 'Your vote is in. You can still change it.') + '</p>');
+      },
+      rank(s) {
+        const r = V.results, show = !V.single && (teach ? V.shown : r); let a = Array.isArray(L.a) ? L.a : s.items.map(x => x.id); const nm = id => (s.items.find(x => x.id === id) || {}).t;
+        if (teach && V.single) { const kid = V.people[0], l = kid && kid.text ? kid.text.split(' › ') : null; return '<ol class="cv-rank">' + (l || s.items.map(x => x.t)).map((t, i) => '<li data-n="' + (l ? i + 1 : '·') + '"><span>' + esc(t) + '</span></li>').join('') + '</ol><p class="cv-hint">' + (l ? esc(kid.n) + '’s order.' : 'Your student’s order shows here.') + '</p>'; }
+        if (teach) return '<ol class="cv-rank">' + (show ? r.order : s.items).map((x, i) => '<li data-n="' + (show ? i + 1 : '·') + '"><span>' + esc(x.t) + '</span></li>').join('') + '</ol>' + (show ? '<p class="cv-hint">The class order, from ' + r.n + (r.n === 1 ? ' list.' : ' lists.') + '</p>' : '');
+        return '<div class="' + (show ? 'cv-two even' : '') + '"><ol class="cv-rank" aria-label="Your order">' + a.map((id, i) => '<li data-n="' + (i + 1) + '" data-rank="' + esc(id) + '"><span>' + esc(nm(id)) + '</span><button type="button" data-mv="-1" data-id="' + esc(id) + '" aria-label="Move up: ' + esc(nm(id)) + '"' + (i && !show && !V.wait ? '' : ' disabled') + '>' + I.up + '</button><button type="button" data-mv="1" data-id="' + esc(id) + '" aria-label="Move down: ' + esc(nm(id)) + '"' + (i < a.length - 1 && !show && !V.wait ? '' : ' disabled') + '>' + I.down + '</button></li>').join('') + '</ol>' +
+          (show ? '<div><h3>The class order</h3><ol class="cv-rank flat">' + r.order.map((x, i) => '<li data-n="' + (i + 1) + '"><span>' + esc(x.t) + '</span></li>').join('') + '</ol></div>' : '') + '</div>';
+      },
+      roles(s) {
+        const c = V.role, task = '<ul class="cv-task">' + (s.task || []).map((t, i) => '<li data-n="' + (i + 1) + '">' + esc(t) + '</li>').join('') + '</ul>';
+        const card = (c, head) => '<div class="cv-role"><i class="cv-av" aria-hidden="true">' + esc((c.name || '?').replace(/^(the|an?) /i, '')[0].toUpperCase()) + '</i><small>' + I.lock + ' ' + head + '</small><h3>' + esc(c.name) + '</h3>' + (c.text || []).map(t => '<p>' + esc(t) + '</p>').join('') + '</div>';
+        if (teach && V.card) return '<p class="cv-scene">' + esc(s.scene) + '</p><div class="cv-two role">' + card(V.card, 'Your card. Your student can’t see it') + '<div>' + task + '</div></div>';
+        if (teach) return '<p class="cv-scene">' + esc(s.scene) + '</p>' + task + '<p class="cv-hint">' + I.lock + ' Every student sees only their own card.</p>';
+        return '<p class="cv-scene">' + esc(s.scene) + '</p><div class="cv-two role">' + card(c, 'Only you see this card' + (c.group ? ' · Group ' + c.group : '')) + '<div>' + task + '<p class="cv-mates">' + (c.with.length ? 'With you: ' + c.with.map(w => '<b>' + esc(w.n) + '</b> (' + esc(w.as) + ')').join(', ') : 'Your group is joining.') + '</p></div></div>';
+      },
+      talk: s => '<ul class="cv-prompts n' + (s.prompts || []).length + '">' + (s.prompts || []).map(t => '<li>' + I.talk + '<span>' + esc(t) + '</span></li>').join('') + '</ul>' + (s.rounds ? '<ol class="cv-rounds">' + s.rounds.map((r, i) => { const on = V.timer && V.timer.step === s.id && V.timer.t === r.t; return '<li class="' + (on ? 'on' : '') + '">' + I.clock + '<b>' + esc(r.t) + '</b><span>' + clock(r.secs) + '</span>' + (teach ? '<button type="button" data-secs="' + r.secs + '" data-t="' + esc(r.t) + '">Start</button>' : '') + '</li>'; }).join('') + '</ol>' : ''),
+      write(s) {
+        const n = w => (String(w || '').trim().match(/\S+/g) || []).length, q = teach ? (V.quote ? (V.people.find(p => p.uid === V.quote) || {}).text : '') : V.quote, model = teach ? V.shown && V.key.model : V.model;
+        return '<p class="cv-q">' + esc(s.q) + '</p>' + (teach ? '<p class="cv-hint">' + I.lock + (V.single ? ' Your student’s text shows here when it is sent.</p>' + (V.people[0] && V.people[0].text ? '<blockquote class="cv-quote"><small>' + esc(V.people[0].n) + '</small>' + esc(V.people[0].text) + '</blockquote>' : '') : ' Answers are private. Open Class to read them, or to show one without a name.</p>') : '<textarea class="cv-ta" rows="4" maxlength="1500" aria-label="Your answer"' + (V.wait ? ' disabled' : '') + '>' + esc(typeof L.a === 'string' ? L.a : '') + '</textarea><p class="cv-hint"><span>' + I.lock + ' Only your teacher can read this.</span><span class="cv-wc">' + n(L.a) + (s.words ? ' of about ' + s.words : '') + ' words</span></p>') +
+          (q ? '<blockquote class="cv-quote"><small>From the class</small>' + esc(q) + '</blockquote>' : '') + (model ? '<blockquote class="cv-quote model"><small>One possible answer</small>' + esc(model) + '</blockquote>' : '');
+      },
+      study: s => '<ul class="cv-study">' + s.items.map(x => '<li><b>' + esc(x.ref) + '</b><span>' + esc(x.what) + '</span><i class="' + (x.must ? 'must' : '') + '">' + (x.must ? 'Please do' : x.skip ? 'Not needed' : 'If you like') + '</i></li>').join('') + '</ul>'
+    };
+    const clock = n => Math.floor(n / 60) + ':' + String(n % 60).padStart(2, '0');
+
+    function paint(fresh) {
+      const s = V.step, f = document.activeElement, keep = f && body.contains(f) ? keyOf(f) : null, caret = f && f.selectionStart, tab = body.querySelector('.cv-text'), sc = tab ? tab.scrollTop : 0;
+      inn.dataset.type = s.type; inn.classList.toggle('talky', !!TALKY[s.type]); inn.classList.toggle('pic', !!s.img); if (pg >= pagesOf(s).length) pg = 0;
+      const n = teach ? V.steps.length : V.of; prog.setAttribute('aria-label', 'Step ' + (V.at + 1) + ' of ' + n); prog.innerHTML = '<div><i style="width:' + Math.max(3, V.at / Math.max(1, n - 1) * 100) + '%"></i></div><span>' + (V.at + 1) + ' / ' + n + '</span>';
+      const cover = s.type === 'cover', meta = cover ? '' : (s.with ? '<span>' + (s.with === 'solo' ? I.solo : I.people) + esc(teach && s.with === 'teacher' ? 'You and your student' : WITH[s.with]) + '</span>' : '') + (s.mins ? '<span>' + I.clock + s.mins + ' min</span>' : '') + (s.page ? '<span>' + I.list + esc(s.page) + '</span>' : '');
+      const listen = s.listen ? '<div class="cv-listen">' + I.ear + (s.listen.audio ? '<audio controls preload="metadata" controlslist="nodownload" src="' + esc(o.media(s.listen.audio)) + '"></audio>' + (s.listen.plays ? '<span>Listen ' + (s.listen.plays === 2 ? 'twice' : s.listen.plays === 1 ? 'once' : s.listen.plays + ' times') + '</span>' : '') : '<span>' + (teach ? 'Read this aloud. The script is under Class, Key.' : 'Listen: your teacher reads this aloud.') + '</span>') + '</div>' : '';
+      const audio = s.media && s.media.kind !== 'youtube' ? '<button type="button" class="cv-b soft cv-openpod" data-m="open"' + (P && P.shut === false ? ' hidden' : '') + '>' + I.ear + '<span>Open the podcast</span></button>' : '';
+      const img = s.img ? '<figure class="cv-img"><img src="' + esc(o.media(s.img)) + '" alt="' + esc(s.alt || 'Picture for this task') + '"></figure>' : '', text = s.text ? '<article class="cv-text" tabindex="0" aria-label="Reading text"><h3>' + esc(s.text.title) + '</h3>' + s.text.paras.map(p => '<p>' + esc(p) + '</p>').join('') + '</article>' : '';
+      const main = '<div class="cv-main">' + audio + listen + (s.text ? dots(s) : '') + (R[s.type] || (() => ''))(part(s, pg)) + '</div>';
+      body.innerHTML = '<header class="cv-head"><div><p class="cv-meta"><b>' + esc(cover ? 'Lesson ' + (V.lesson.unit || '') + (V.lesson.level ? ' · ' + V.lesson.level : '') : s.stage || '') + '</b>' + meta + '</p><h2>' + esc(s.title) + '</h2>' + (s.say ? '<p class="cv-do">' + esc(s.say) + '</p>' : '') + '</div><div class="cv-big" aria-hidden="true" hidden></div>' + (s.text ? '' : dots(s)) + '</header>' +
+        (img || text ? '<div class="cv-split' + (img && !text ? ' pic' : '') + '">' + img + text + main + '</div>' : main) + (s.phrases ? '<ul class="cv-phr" aria-label="Useful language">' + s.phrases.map(p => '<li>' + esc(p) + '</li>').join('') + '</ul>' : '') + (!teach && V.wait ? '<div class="cv-hold" role="status"><b>Eyes on your teacher</b><p>Your answers are saved. The task comes back in a moment.</p></div>' : '');
+      if (keep) { const e = body.querySelector(keep); if (e && !e.disabled) { e.focus({ preventScroll: true }); if (caret != null && e.setSelectionRange && /INPUT|TEXTAREA/.test(e.tagName) && e.type !== 'radio') try { e.setSelectionRange(caret, caret); } catch (x) {} } else body.focus({ preventScroll: true }); }
+      if (!fresh && sc) { const t = body.querySelector('.cv-text'); if (t) t.scrollTop = sc; } body.classList.toggle('fresh', !!fresh); tick();
+    }
+    function keyOf(e) { for (const k of ['data-tok', 'data-zone', 'data-gap', 'data-card', 'data-pg']) if (e.hasAttribute(k)) return '[' + k + '="' + CSS.escape(e.getAttribute(k)) + '"]'; if (e.dataset.ch) return '[data-ch="' + CSS.escape(e.dataset.ch) + '"][value="' + e.value + '"]'; if (e.dataset.poll !== undefined) return '[data-poll][value="' + e.value + '"]'; if (e.dataset.mv) return '[data-mv="' + e.dataset.mv + '"][data-id="' + CSS.escape(e.dataset.id) + '"]'; if (e.dataset.placed) return '[data-placed="' + CSS.escape(e.dataset.placed) + '"][data-i="' + e.dataset.i + '"]'; if (e.dataset.add) return '[data-add="' + CSS.escape(e.dataset.add) + '"][data-i="' + e.dataset.i + '"]'; return e.tagName === 'TEXTAREA' ? 'textarea' : null; }
+    const redraw = () => { sig = sigOf(V); paint(false); paintBar(); };
+
+    /* ---------- the bar under the step ---------- */
+    function paintBar() {
+      if (!V || !V.open) return; const s = V.step, f = document.activeElement, fk = f && bar.contains(f) ? f.dataset.b : ''; let h = '';
+      if (teach) {
+        const done = V.people.filter(p => p.done).length, on = V.people.filter(p => p.on).length, sh = s.type === 'reveal' ? s.cards.every(c => (V.shown || {})[c.id]) : V.shown, can = (MARKED[s.type] && !s.open) || (V.single ? ['reveal'] : ['poll', 'rank', 'reveal', 'sort']).includes(s.type) || (s.type === 'write' && V.key.model);
+        const word = { poll: ['Show the result', 'Result shown'], rank: ['Show the class order', 'Class order shown'], reveal: ['Show all cards', 'All cards shown'], write: ['Show a model', 'Model shown'] }[s.type] || (s.type === 'sort' && s.open && ['Show the result', 'Result shown']) || ['Show answers', 'Answers shown'];
+        h = '<button type="button" class="cv-ib" data-b="prev" aria-label="Previous step"' + (V.at ? '' : ' disabled') + '>' + I.back + '</button><button type="button" class="cv-ib wide" data-b="list" aria-expanded="' + (drawer === 'steps') + '" aria-label="All steps">' + I.list + '<span>' + (V.at + 1) + ' / ' + V.steps.length + '</span></button><span class="cv-tm"></span>' +
+          '<span class="cv-sp"></span>' + (s.secs ? '<button type="button" class="cv-b soft" data-b="time">' + I.clock + '<span>' + (V.timer && V.timer.step === s.id ? 'Stop' : clock(s.secs)) + '</span></button>' : '') +
+          (can ? '<button type="button" class="cv-b soft" data-b="show"' + (sh ? ' disabled' : '') + '>' + I.eye + '<span>' + word[sh ? 1 : 0] + '</span></button>' : '') + (MARKED[s.type] || ['poll', 'rank', 'reveal', 'write'].includes(s.type) ? '<button type="button" class="cv-b soft" data-b="reset" title="Clear this step for everyone" aria-label="Reset this step">' + I.reset + '<span>Reset</span></button>' : '') +
+          '<button type="button" class="cv-b soft" data-b="class" aria-expanded="' + (drawer === 'class' || drawer === 'key') + '">' + (V.single ? (done ? I.ok : I.solo) + '<span>' + esc((V.people[0] || {}).n || 'Student') + '</span>' : I.people + '<span>Class ' + done + ' / ' + on + '</span>') + '</button><button type="button" class="cv-b" data-b="next"' + (V.at < V.steps.length - 1 ? '' : ' disabled') + '><span>Next</span>' + I.next + '</button>';
+      } else {
+        const m = V.mine, marked = MARKED[s.type] && !s.open, total = count(s), n = marked || s.type === 'sort' ? Object.keys(A()).length : 0, good = L.m ? Object.values(L.m).filter(Boolean).length : 0;
+        h = '<span class="cv-tm"></span><span class="cv-net"></span><span class="cv-sp"></span>';
+        const P = pagesOf(s), a = marked ? A() : {}, full = P[pg] && P[pg].every(id => a[id] !== undefined), bad = P.findIndex(q => q.some(id => mk(id) === false)), checked = L.m && Object.keys(a).every(id => id in L.m), left = 3 - m.tries, next = '<button type="button" class="cv-b' + (full ? '' : ' soft') + '" data-b="pgn"><span>Next ' + (NAME[s.type] || '').toLowerCase() + '</span>' + I.next + '</button>';
+        const fb = (ok, big, small) => '<span class="cv-fb ' + (ok ? 'ok' : 'no') + '"><i>' + (ok ? I.ok : I.reset) + '</i><span class="cv-res"><b>' + big + '</b>' + (small ? ' <small>' + small + '</small>' : '') + '</span></span>'; let tone = '';
+        if (V.answers) { h += fb(good === total, good + ' of ' + total + ' right', 'The answers are open.') + (pg < P.length - 1 ? next.replace(' soft', '') : ''); tone = good === total ? 'ok' : 'no'; }
+        else if (marked) {
+          if (checked && good === total) { h += fb(1, 'Well done. All right!', ''); tone = 'ok'; }
+          else if (checked) { h += fb(0, good + ' of ' + total + ' right', left > 0 ? 'Change the marked ones. ' + (left === 1 ? 'One more try.' : left + ' more tries.') : 'Your answers are in.'); tone = 'no'; if (left > 0) h += bad >= 0 && bad !== pg ? '<button type="button" class="cv-b" data-b="fix">Show me</button>' : '<button type="button" class="cv-b" data-b="check" disabled>Check again</button>'; }
+          else if (m.tries >= 3) h += '<span class="cv-res">Your answers are in</span>';
+          else if (pg < P.length - 1 && n < total) h += next;
+          else h += '<button type="button" class="cv-b" data-b="check"' + (n && !checking && !V.wait ? '' : ' disabled') + '>' + (checking ? 'Checking' : m.tries ? 'Check again' : 'Check') + (n < total ? ' (' + n + ' of ' + total + ')' : '') + '</button>';
+        }
+        bar.dataset.tone = tone;
+        if (marked || V.answers) ; else if (['write', 'rank', 'sort'].includes(s.type) && !V.results) h += '<button type="button" class="cv-b" data-b="hand"' + (checking || V.wait || (s.type === 'write' && !String(L.a || '').trim()) || (s.type === 'sort' && !n) ? ' disabled' : '') + '>' + (m.done && !L.dirty ? I.ok + '<span>Sent</span>' : '<span>Send to my teacher</span>') + '</button>';
+        else if (['talk', 'roles'].includes(s.type)) h += '<button type="button" class="cv-b' + (m.done ? ' soft' : '') + '" data-b="ready" aria-pressed="' + !!m.done + '">' + (m.done ? I.ok : '') + '<span>' + (m.done ? 'Ready' : 'I’m ready') + '</span></button>';
+      }
+      if (bar.dataset.h !== h) { bar.dataset.h = h; bar.innerHTML = h; if (fk) { const b = bar.querySelector('[data-b="' + fk + '"]'); if (b && !b.disabled) b.focus(); else body.focus({ preventScroll: true }); } tick(); netUi(); }
+    }
+    const ART = '<svg class="cv-art" viewBox="0 0 420 300" aria-hidden="true"><path d="M24 210C10 120 70 34 178 26s214 40 220 128-60 122-170 124S38 290 24 210z" fill="#FBF1D9"/><path d="M66 74h176a22 22 0 0 1 22 22v72a22 22 0 0 1-22 22H142l-34 30v-30H66a22 22 0 0 1-22-22V96a22 22 0 0 1 22-22z" fill="#fff" stroke="#0B1930" stroke-width="5" stroke-linejoin="round"/><path d="M78 112h132M78 136h150M78 160h84" stroke="#CBD5E3" stroke-width="9" stroke-linecap="round"/><path d="M250 138h108a20 20 0 0 1 20 20v58a20 20 0 0 1-20 20h-14v26l-30-26h-64a20 20 0 0 1-20-20v-58a20 20 0 0 1 20-20z" fill="#E4B54F" stroke="#0B1930" stroke-width="5" stroke-linejoin="round"/><circle cx="274" cy="188" r="8" fill="#0B1930"/><circle cx="304" cy="188" r="8" fill="#0B1930"/><circle cx="334" cy="188" r="8" fill="#0B1930"/></svg>';
+    const count = s => s.type === 'match' ? s.left.length : s.type === 'gap' ? s.items.reduce((n, x) => n + (x.t.match(/\{\d+\}/g) || []).length, 0) : MARKED[s.type] ? s.items.length : 0;
+    function netUi() { const e = bar.querySelector('.cv-net'); if (!e) { if (teach) root.classList.toggle('lost', lost); return; } const w = Object.keys(pend).length; const t = lost ? (w ? 'No internet. Your answers are safe here and go out when it is back.' : 'No internet. Trying again.') : ''; if (e.textContent !== t) e.textContent = t; root.classList.toggle('lost', lost); }
+    function tick() {
+      clearTimeout(tickT); const e = bar.querySelector('.cv-tm'), t = V && V.timer, big = body.querySelector('.cv-big'); if (big) { const s = V.open && V.step, on = t && s && t.step === s.id, all = on ? t.secs : s && s.secs, left = on ? Math.max(0, Math.ceil((t.end - (Date.now() + skew)) / 1000)) : all; big.hidden = !all; if (all) { big.className = 'cv-big' + (on ? ' on' : '') + (on && left <= 10 ? ' low' : ''); big.style.setProperty('--p', on ? left / all : 1); big.innerHTML = '<b>' + (on && !left ? 'Time!' : clock(left)) + '</b><small>' + esc(on ? t.t || 'to talk' : 'to talk') + '</small>'; } } if (!e) return; if (!t || !V.open || t.step !== V.step.id) { e.textContent = ''; e.className = 'cv-tm'; return; }
+      const left = Math.max(0, Math.ceil((t.end - (Date.now() + skew)) / 1000)); e.className = 'cv-tm on' + (left <= 10 ? ' low' : ''); e.innerHTML = I.clock + '<b>' + (left ? clock(left) : 'Time!') + '</b>' + (t.t ? '<span>' + esc(t.t) + '</span>' : ''); if (left === 10 || left === 0) { if (e.dataset.said !== String(left)) { e.dataset.said = left; say(left ? 'Ten seconds left' : 'Time is up'); } }
+      if (left) tickT = setTimeout(tick, 250);
+    }
+
+    /* ---------- the teacher's side panel: only on the teacher's own screen ---------- */
+    let dr = null;
+    function openDrawer(k) { drawer = drawer === k || (k === 'class' && drawer === 'key') ? '' : k; if (!drawer) { if (dr) dr.remove(); dr = null; paintBar(); return; } if (!dr) { dr = document.createElement('aside'); dr.className = 'cv-dr'; root.appendChild(dr); } paintDrawer(true); paintBar(); const b = dr.querySelector('button'); if (b) b.focus(); }
+    function paintDrawer(first) {
+      const s = V.step, f = document.activeElement, fk = f && dr.contains(f) ? f.dataset.k : '', top = dr.scrollTop, tab = (k, t) => '<button type="button" role="tab" data-k="t' + k + '" data-tab="' + k + '" aria-selected="' + (drawer === k) + '">' + t + '</button>'; let h;
+      dr.setAttribute('aria-label', drawer === 'steps' ? 'All steps' : 'Class and key');
+      if (drawer === 'steps') h = '<div class="cv-dh"><b>Lesson ' + esc(V.lesson.unit) + '</b><button type="button" class="cv-ib" data-k="x" data-close aria-label="Close">' + I.x + '</button></div><ol class="cv-steps">' + V.steps.map((x, i) => '<li><button type="button" data-k="s' + i + '" data-go="' + esc(x.id) + '"' + (i === V.at ? ' aria-current="step"' : '') + '><span>' + (i + 1) + '</span><b>' + esc(x.title) + '</b><small>' + esc([x.stage, x.mins ? x.mins + ' min' : '', x.done ? x.done + ' done' : ''].filter(Boolean).join(' · ')) + '</small></button></li>').join('') + '</ol>';
+      else {
+        h = '<div class="cv-dh"><div role="tablist">' + tab('class', 'Class') + tab('key', 'Key and notes') + '</div><button type="button" class="cv-ib" data-k="x" data-close aria-label="Close">' + I.x + '</button></div>';
+        if (drawer === 'key') { const k = V.key, a = k; h += '<div class="cv-key">' + (k.notes ? '<h4>Notes</h4><p>' + esc(k.notes) + '</p>' : '') + (k.script ? '<h4>Read aloud</h4><p class="scr">' + esc(k.script) + '</p>' : '') + keyList(s, a) + (k.model ? '<h4>Model answer</h4><p>' + esc(k.model) + '</p>' : '') + (k.cards ? '<h4>Role cards</h4>' + k.cards.map(c => '<p><b>' + esc(c.name) + '.</b> ' + esc((c.text || []).join(' ')) + '</p>').join('') : '') + (k.backs ? '<h4>Cards</h4><ol>' + s.cards.map(c => '<li>' + esc(k.backs[c.id] || c.back || '') + '</li>').join('') + '</ol>' : '') + '</div>'; }
+        else h += '<p class="cv-priv">' + I.lock + ' Only on your screen. Do not share this window.</p><div class="cv-tools"><button type="button" data-k="w" data-wait aria-pressed="' + V.wait + '">' + (V.wait ? 'Give the screens back' : 'Eyes on me') + '</button>' + (s.type === 'roles' ? '<button type="button" data-k="g" data-regroup>' + (V.single ? 'Swap cards' : 'New groups') + '</button>' : '') + '<button type="button" data-k="1" data-single aria-pressed="' + !!V.single + '">One student</button><button type="button" data-k="o" data-over>Start lesson again</button></div>' +
+          (V.people.length ? '<ul class="cv-ppl">' + V.people.map(p => '<li><div class="cv-ph"><b>' + esc(p.n) + '</b><span class="' + (p.on ? 'here' : '') + '">' + (p.on ? 'here' : 'away') + '</span>' + (p.group && !V.single ? '<span>Group ' + (p.group[0] + 1) + ', ' + esc((V.key.cards[p.group[1]] || {}).name) + '</span>' : '') + (p.total && !s.open ? '<span class="sc">' + p.right + ' / ' + p.total + (p.tries ? ' · checked ' + p.tries : p.cells.length ? ' · working' : '') + '</span>' : p.done ? '<span class="sc">' + (['talk', 'roles'].includes(s.type) ? 'ready' : 'sent') + '</span>' : '') + '</div>' +
+            (p.cells.length ? '<ul class="cv-cells">' + p.cells.map(c => '<li class="' + (c.ok === undefined ? '' : c.ok ? 'ok' : 'no') + '">' + (c.ok === undefined ? '' : c.ok ? I.ok : I.no) + '<span><small>' + esc(label(s, c.id)) + '</small>' + esc(c.t) + '</span></li>').join('') + '</ul>' : '') + (p.text ? '<p class="cv-pt">' + esc(p.text) + '</p>' : '') +
+            '<div class="cv-pa">' + (s.type === 'write' && p.text && !V.single ? '<button type="button" data-k="q' + esc(p.uid) + '" data-quote="' + esc(p.uid) + '">' + (V.quote === p.uid ? 'Stop showing' : 'Show without the name') + '</button>' : '') + (p.cells.length || p.text || p.done ? '<button type="button" data-k="r' + esc(p.uid) + '" data-one="' + esc(p.uid) + '" aria-label="Reset this step for ' + esc(p.n) + '">Reset for ' + esc(p.n) + '</button>' : '') + '</div>' +
+            '<div class="cv-all" role="img" aria-label="' + esc('Whole lesson: ' + p.all.map(x => title(x.id) + ' ' + (x.done ? x.right + ' of ' + x.total : 'not checked')).join(', ')) + '">' + p.all.map(x => '<i title="' + esc(title(x.id)) + '" class="' + (x.done ? 'd' : '') + '"><u style="height:' + (x.total ? x.right / x.total * 100 : 0) + '%"></u></i>').join('') + '</div></li>').join('') + '</ul>' : '<p class="cv-none">Nobody has opened the lesson yet. Students see it as soon as they join.</p>');
+      }
+      dr.innerHTML = h; dr.scrollTop = first ? 0 : top; if (fk) { const b = dr.querySelector('[data-k="' + CSS.escape(fk) + '"]'); if (b) b.focus({ preventScroll: true }); }
+    }
+    const title = id => (V.steps.find(x => x.id === id) || {}).title || '';
+    function label(s, id) { if (s.type === 'match') return s.left.find(x => x.id === id).t; if (s.type === 'gap') { const p = id.split('.'), n = s.items.findIndex(x => x.id === p.slice(0, -1).join('.')); return 'Sentence ' + (n + 1); } if (s.type === 'order') return 'Sentence ' + (s.items.findIndex(x => x.id === id) + 1); return s.items.find(x => x.id === id).t; }
+    function keyList(s, a) {
+      const li = (id, t) => '<li><small>' + esc(label(s, id)) + '</small>' + esc(t) + (a.why && a.why[id] ? '<em>' + esc(a.why[id]) + '</em>' : '') + '</li>'; if (!MARKED[s.type] || s.open) return ''; let h = '';
+      if (s.type === 'match') h = s.left.map(l => li(l.id, a.pairs[l.id].map(r => (s.right.find(x => x.id === r) || {}).t).join(' / '))).join('');
+      if (s.type === 'gap') h = Object.keys(a.gaps).map(g => li(g, a.gaps[g])).join('');
+      if (s.type === 'order') h = s.items.map(x => li(x.id, a.orders[x.id].join(' / '))).join('');
+      if (s.type === 'sort') h = s.items.map(x => li(x.id, a.cols[x.id].map(c => s.cols.find(k => k.id === c).t).join(' / '))).join('');
+      if (s.type === 'choice') h = s.items.map(x => li(x.id, a.right[x.id].map(i => x.o[i]).join(' / '))).join('');
+      return '<h4>Answers</h4><ul class="cv-kl">' + h + '</ul>';
+    }
+
+    /* ---------- moving tiles ---------- */
+    /** Puts a tile in a place, for tapping, dragging and the keyboard alike. */
+    function put(t, z) {
+      const s = V.step, a = A(); if (locked()) return; sel = null;
+      if (s.type === 'match') { if (!s.reuse) for (const k in a) if (a[k] === t) delete a[k]; a[z] = t; say(s.left.find(x => x.id === z).t + ': ' + s.right.find(x => x.id === t).t); }
+      else if (s.type === 'gap') { a[z] = t; say(t + ' is in the gap'); }
+      else if (s.type === 'sort') { a[t] = z; say(s.items.find(x => x.id === t).t + ', in ' + s.cols.find(x => x.id === z).t); }
+      changed(); redraw(); const n = body.querySelector('.cv-tray .cv-tok:not([disabled]),.cv-tok.loose:not([disabled])'); if (n && document.activeElement === body) n.focus({ preventScroll: true });
+    }
+    function take(z) { const s = V.step, a = A(); if (locked()) return; if (s.type === 'sort' ? a[z] : a[z] !== undefined) { delete a[z]; changed(); say('Taken out'); } sel = null; redraw(); }
+    function pickTok(t) { if (V.step.type === 'match' && !V.step.reuse && !(sel && sel.zone != null)) { const z = Object.keys(A()).find(k => A()[k] === t); if (z && !(sel && sel.tok === t)) { delete A()[z]; changed(); } } if (sel && sel.zone != null) return put(t, sel.zone); sel = sel && sel.tok === t ? null : { tok: t }; redraw(); if (sel) say('Chosen. Now choose its place.'); }
+    function pickZone(z) { const s = V.step, a = A(); if (sel && sel.tok != null) return put(sel.tok, z); if (s.type === 'sort') return; if (a[z] !== undefined) return take(z); sel = sel && sel.zone === z ? null : { zone: z }; redraw(); if (sel) say('Now choose what goes here.'); }
+    function line(id, from, to) { const a = A(), v = (a[id] || []).slice(); const [x] = v.splice(from, 1); if (to >= 0) v.splice(to, 0, x); if (v.length) a[id] = v; else delete a[id]; changed(); redraw(); const n = body.querySelector('[data-placed="' + CSS.escape(id) + '"][data-i="' + Math.min(Math.max(to, to < 0 ? from : 0), Math.max(0, v.length - 1)) + '"]') || body.querySelector('[data-add="' + CSS.escape(id) + '"]'); if (n) n.focus({ preventScroll: true }); }
+    function add(id, i, at) { const a = A(), v = (a[id] || []).slice(); if (v.includes(i)) return; v.splice(at == null ? v.length : at, 0, i); a[id] = v; changed(); redraw(); const n = body.querySelector('[data-add="' + CSS.escape(id) + '"]') || body.querySelector('[data-placed="' + CSS.escape(id) + '"]'); if (n && document.activeElement === body) n.focus({ preventScroll: true }); }
+    function rank(id, d) { const s = V.step, a = Array.isArray(L.a) ? L.a.slice() : s.items.map(x => x.id), i = a.indexOf(id), j = Math.max(0, Math.min(a.length - 1, i + d)); if (i === j) return; a.splice(i, 1); a.splice(j, 0, id); L.a = a; changed(); redraw(); say('Now number ' + (j + 1)); const b = body.querySelector('[data-id="' + CSS.escape(id) + '"][data-mv="' + (d < 0 ? -1 : 1) + '"]'); const t = b && !b.disabled ? b : body.querySelector('[data-id="' + CSS.escape(id) + '"]:not([disabled])'); if (t) t.focus({ preventScroll: true }); }
+
+    /* dragging with a finger, a pen or the mouse; a short press without moving stays a tap */
+    let block = 0;
+    root.addEventListener('pointerdown', e => {
+      block = 0;   // only the click that belongs to the drop itself is swallowed, never the next press
+      if (e.button || drag || teach) return; const b = e.target.closest('.cv-tok,.cv-rank>li[data-rank]'); if (!b || b.disabled || e.target.closest('[data-mv]') || locked() || (b.dataset.rank && V.results)) return;
+      drag = { b, id: e.pointerId, x: e.clientX, y: e.clientY, on: false, touch: e.pointerType === 'touch', at: Date.now() };
+    });
+    function over(x, y) { const g = drag.g; g.hidden = true; const e = document.elementFromPoint(x, y); g.hidden = false; return e && root.contains(e) ? e : null; }
+    function insertAt(lineEl, x, y) { const k = [...lineEl.querySelectorAll('.cv-tok:not(.lift)')]; for (let i = 0; i < k.length; i++) { const r = k[i].getBoundingClientRect(); if (y < r.top || (y <= r.bottom && x < r.left + r.width / 2)) return i; } return k.length; }
+    addEventListener('pointermove', mv, { passive: false }); addEventListener('pointerup', up); addEventListener('pointercancel', cancel); body.addEventListener('touchmove', e => { if (drag && drag.on) e.preventDefault(); }, { passive: false });
+    function mv(e) {
+      if (!drag || e.pointerId !== drag.id) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (!drag.on) {
+        if (Math.hypot(dx, dy) < 7) return;
+        const tray = drag.b.closest('.cv-tray'), side = tray && tray.scrollWidth > tray.clientWidth + 2;   // on a phone the tray scrolls sideways and the page up and down: only the other direction starts a drag
+        if (drag.touch && (side ? Math.abs(dx) > Math.abs(dy) : body.scrollHeight > body.clientHeight + 2 && Math.abs(dy) > Math.abs(dx) * 1.6 && !drag.b.dataset.rank)) { drag = null; return; }
+        const r = drag.b.getBoundingClientRect(); drag.on = true; drag.ox = drag.x - r.left; drag.oy = drag.y - r.top; const g = drag.g = drag.b.cloneNode(true); g.className = 'cv-tok cv-ghost'; g.removeAttribute('data-tok'); g.style.width = r.width + 'px'; root.appendChild(g); drag.b.classList.add('lift'); root.classList.add('dragging'); try { root.setPointerCapture(drag.id); } catch (x) {}
+      }
+      e.preventDefault(); const R0 = root.getBoundingClientRect(); drag.g.style.transform = 'translate(' + (e.clientX - R0.left - drag.ox) + 'px,' + (e.clientY - R0.top - drag.oy) + 'px)';
+      root.querySelectorAll('.hot').forEach(x => x.classList.remove('hot')); const t = target(e); if (t) t.classList.add('hot');
+      const b = body.getBoundingClientRect(); if (e.clientY < b.top + 20) body.scrollTop -= 7; else if (e.clientY > b.bottom - 20) body.scrollTop += 7;
+    }
+    function target(e) { const el = over(e.clientX, e.clientY), d = drag.b.dataset, s = V.step; if (!el) return null; if (d.rank) return el.closest('li[data-rank]'); if (d.placed || d.add) { const l = el.closest('.cv-line,[data-back]'), id = d.placed || d.add; return l && (l.dataset.line === id || l.dataset.back === id) ? l : null; } const row = s.type === 'match' && el.closest('.cv-row'); return (row && row.querySelector('.cv-zone')) || el.closest(s.type === 'sort' ? '.cv-col' : '.cv-zone') || el.closest('[data-home]'); }
+    function done() { if (drag.g) drag.g.remove(); drag.b.classList.remove('lift'); root.classList.remove('dragging'); root.querySelectorAll('.hot').forEach(x => x.classList.remove('hot')); drag = null; if (later) { later = false; setTimeout(() => { if (!dead && V && V.open) redraw(); }, 0); } }
+    function cancel(e) { if (drag && e.pointerId === drag.id) done(); }
+    function up(e) {
+      if (!drag || e.pointerId !== drag.id) return; if (!drag.on) { drag = null; return; }
+      const t = target(e), d = drag.b.dataset, s = V.step, at = t && t.classList.contains('cv-line') ? insertAt(t, e.clientX, e.clientY) : 0; done(); block = Date.now(); if (locked()) return;
+      if (d.rank) { if (t && t.dataset.rank !== d.rank) { const a = Array.isArray(L.a) ? L.a : s.items.map(x => x.id); rank(d.rank, a.indexOf(t.dataset.rank) - a.indexOf(d.rank)); } return; }
+      if (d.add) { if (t && t.dataset.line) add(d.add, +d.i, at); return; } if (d.placed) { line(d.placed, +d.i, t && t.dataset.line ? at : -1); return; }
+      if (!t) return; if (t.dataset.home) { if (s.type === 'sort') take(d.tok); return; } put(d.tok, t.dataset.col || t.dataset.zone);
+    }
+
+    /* ---------- taps, typing, keys ---------- */
+    root.addEventListener('click', e => {
+      if (Date.now() - block < 350) { e.preventDefault(); e.stopPropagation(); return; }
+      const b = e.target.closest('button'); if (!b || b.disabled) return; const d = b.dataset; if (d.m) return pressMedia(d.m);
+      if (d.tok !== undefined) return pickTok(d.tok); if (d.zone !== undefined) return pickZone(d.zone); if (d.add) return add(d.add, +d.i); if (d.placed) return line(d.placed, +d.i, -1); if (d.mv) return rank(d.id, +d.mv);
+      if (d.card) return boss({ op: 'reveal', card: d.card, step: V.step.id }); if (d.secs) return boss({ op: 'timer', secs: +d.secs, t: d.t, step: V.step.id });
+      if (d.close !== undefined) { const w = drawer === 'steps' ? 'list' : 'class'; openDrawer(drawer); const x = bar.querySelector('[data-b="' + w + '"]'); if (x) x.focus(); return; }
+      if (d.tab) { drawer = d.tab; paintDrawer(true); const x = dr.querySelector('[data-tab="' + d.tab + '"]'); if (x) x.focus(); return paintBar(); }
+      if (d.go) { openDrawer(drawer); return boss({ op: 'go', step: d.go }); } if (d.wait !== undefined) return boss({ op: 'wait', on: !V.wait }); if (d.single !== undefined) return boss({ op: 'single', on: !V.single }); if (d.regroup !== undefined) return boss({ op: 'regroup', step: V.step.id });
+      if (d.quote) return boss({ op: 'show', uid: d.quote, step: V.step.id }); if (d.one) return boss({ op: 'reset', uid: d.one, step: V.step.id });
+      if (d.over !== undefined || d.b === 'reset') { if (b.classList.contains('sure')) return boss(d.b ? { op: 'reset', step: V.step.id } : { op: 'open', lesson: V.lesson.id, fresh: true }); b.classList.add('sure'); (b.querySelector('span') || b).textContent = d.b ? 'Clear answers?' : 'Clear every answer? Tap again'; say('Tap again to clear the answers'); setTimeout(() => { bar.dataset.h = ''; paintBar(); if (dr) paintDrawer(); }, 3500); return; }
+      if (d.pg !== undefined) return toPage(+d.pg); if (d.b === 'pgn') return toPage(pg + 1, true); if (d.b === 'fix') return toPage(pagesOf(V.step).findIndex(q => q.some(id => mk(id) === false)), true);
+      if (d.b === 'prev' || d.b === 'next') return boss({ op: 'go', step: V.steps[V.at + (d.b === 'next' ? 1 : -1)].id }); if (d.b === 'list') return openDrawer('steps'); if (d.b === 'class') return openDrawer('class');
+      if (d.b === 'show') return boss({ op: 'reveal', step: V.step.id }); if (d.b === 'time') return boss({ op: 'timer', secs: V.timer && V.timer.step === V.step.id ? 0 : V.step.secs, step: V.step.id });
+      if (d.b === 'check' || d.b === 'hand') { if (V.step.type === 'rank' && !Array.isArray(L.a)) L.a = V.step.items.map(x => x.id); return send('check').then(v => { if (v && L.m && d.b === 'check') { redraw(); const g = Object.values(L.m).filter(Boolean).length; say(g + ' of ' + count(V.step) + ' right.' + (V.mine.tries < 3 && g < count(V.step) ? ' Change the others and check again.' : '')); } }); } if (d.b === 'ready') return send('ready', { on: !V.mine.done });
+    });
+    root.addEventListener('input', e => { const t = e.target; if (t.dataset.gap) { if (t.value.trim()) A()[t.dataset.gap] = t.value; else delete A()[t.dataset.gap]; if (mk(t.dataset.gap) !== undefined || t.classList.contains('no') || t.classList.contains('ok')) { t.classList.remove('ok', 'no'); const f = t.nextElementSibling; if (f && f.classList.contains('cv-fl')) f.remove(); } changed(); sig = ''; paintBar(); } else if (t.classList.contains('cv-ta')) { L.a = t.value; changed(); const n = (t.value.trim().match(/\S+/g) || []).length; body.querySelector('.cv-wc').textContent = n + (V.step.words ? ' of about ' + V.step.words : '') + ' words'; paintBar(); } });
+    root.addEventListener('change', e => { const t = e.target; if (t.dataset.ch) { A()[t.dataset.ch] = +t.value; changed(); redraw(); } else if (t.dataset.poll !== undefined) { L.a = +t.value; changed(); redraw(); } });
+    root.addEventListener('keydown', e => {
+      const t = e.target, d = t.dataset || {}; if (e.key === 'Escape') { if (sel) { sel = null; redraw(); e.stopPropagation(); } else if (drawer) { const w = drawer === 'steps' ? 'list' : 'class'; openDrawer(drawer); const x = bar.querySelector('[data-b="' + w + '"]'); if (x) x.focus(); e.stopPropagation(); } return; }
+      if (d.placed && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { const v = A()[d.placed], i = +d.i, j = i + (e.key === 'ArrowLeft' ? -1 : 1); if (j >= 0 && j < v.length) line(d.placed, i, j); e.preventDefault(); }
+      if ((d.zone !== undefined || d.placed || d.tok !== undefined) && (e.key === 'Delete' || e.key === 'Backspace')) { if (d.placed) line(d.placed, +d.i, -1); else if (d.zone !== undefined && V.step.type !== 'sort') take(d.zone); else if (V.step.type === 'sort') take(d.tok); e.preventDefault(); }
+      if (e.key === 'Enter' && d.gap) { const all = [...body.querySelectorAll('[data-gap]')], n = all[all.indexOf(t) + 1]; if (n) n.focus(); e.preventDefault(); }
+      e.stopPropagation();   // the slides' own keys stay out of the lesson
+    });
+
+    /* ---------- video and podcasts, inside the lesson ----------
+       The player stands beside the step and not in it, so it goes on playing while answers are saved and drawn. When the teacher
+       starts, stops or moves it, everybody's player does the same (view.play: where it was, and when). Volume, and a pause of
+       one's own, stay with each person. The provider's own player is used as it is, with nothing on top of it. */
+    const vid = root.querySelector('.cv-vid'), pod = root.querySelector('.cv-pod'); let P = null;
+    const mmss = n => { n = Math.max(0, Math.round(n || 0)); return clock(n); }, loud = () => { const v = store.get('ifc:cv:vol'); return v == null ? 80 : v; };
+    const YT_WHY = { 2: 'The address of this video is wrong.', 5: 'This browser cannot play the video.', 100: 'This video is no longer on YouTube.', 101: 'The owner does not allow this video outside YouTube.', 150: 'The owner does not allow this video outside YouTube.', 153: 'YouTube did not accept this page.' };
+    const credit = m => '<p class="cv-by"><b>' + esc(m.title || '') + '</b>' + (m.by ? ' ' + esc(m.by) : '') + (m.end ? ' · ' + mmss(m.start || 0) + ' to ' + mmss(m.end) : '') + '</p>';
+    const volume = () => '<label class="cv-vol">' + svg('<path d="M4 10v4h4l5 4V6L8 10zM16.5 9a4 4 0 0 1 0 6"/>') + '<input type="range" min="0" max="100" step="5" value="' + loud() + '" aria-label="Volume, only for you" data-vol></label>';
+    function player(v) {
+      const m = v && v.open && v.step.media, id = m ? v.lesson.id + '|' + v.step.id : '';
+      if (P && P.id !== id) { P.end(); P = null; vid.hidden = pod.hidden = true; vid.innerHTML = pod.innerHTML = ''; inn.classList.remove('has-vid'); }
+      if (!m) return; if (!P) { P = m.kind === 'youtube' ? tube(m) : m.kind === 'podcast' ? cast(m) : frame(m); P.id = id; P.n = 0; paintOpen(); }   // the step was drawn while the last podcast was still open
+      if (v.play && v.play.step === v.step.id && v.play.n !== P.n) { const first = !P.n; P.n = v.play.n; P.want = v.play; if (!teach || first) follow(); }
+    }
+    /** Where everybody should be now. */
+    const should = () => { const w = P.want; return w.pos + (w.on ? Math.max(0, (Date.now() + skew - w.at) / 1000) : 0); };
+    function follow() {
+      if (!P || !P.want || !P.ready) return; const w = P.want, m = P.m, to = should(); if (m.end && to >= m.end) { P.pause(); return; }
+      if (P.open && w.on) P.open(); if (Math.abs(P.time() - to) > 1.2) P.seek(to); w.on ? P.play() : P.pause(); clearTimeout(P.t);
+      if (w.on) P.t = setTimeout(() => { if (!P || P.want !== w) return; mediaSay(P.playing() ? '' : P.asked ? 'It is still not playing. The provider may be slow or blocked on this internet connection.' + (teach ? ' Your notes say what to do without it.' : ' Your teacher can help.') : teach ? 'It has not started yet. One tap may help.' : 'The class is listening now. Your browser needs one tap to start the sound.', !P.playing()); if (P.playing() && Math.abs(P.time() - should()) > 1.5) P.seek(should()); }, 2200); else mediaSay('');   // a browser may refuse to start sound without a tap
+    }
+    function mediaSay(t, join) { const e = root.querySelector('.cv-msay'); if (!e) return; const h = t ? '<span>' + esc(t) + '</span>' + (join ? '<button type="button" class="cv-b" data-m="join">Join in</button>' : '') : ''; if (e.dataset.h !== h) { e.dataset.h = h; e.innerHTML = h; } }
+    /** The teacher's player moved: everybody else's follows. Small steps of the clock are not news. */
+    function lead(on) { if (!teach || !P) return; const pos = P.time(), w = P.want; if (w && w.on === on && Math.abs(should() - pos) < 1.2) return; P.want = { on, pos, at: Date.now() + skew }; clearTimeout(P.lt); P.lt = setTimeout(() => { if (P) boss({ op: 'play', step: V.step.id, on, pos: P.time() }).then(v => { if (v && v.play && P) P.n = v.play.n; }); }, 120); }
+    function pressMedia(k) {
+      if (!P) return; if (k === 'join') { P.asked = true; follow(); if (P.want && P.want.on) P.play(); mediaSay(''); return; }
+      if (k === 'open') { P.open(); return pod.querySelector('button').focus(); } if (k === 'close') { P.pause(); P.shut = true; pod.hidden = true; paintOpen(); const b = body.querySelector('[data-m=open]'); if (b) b.focus(); return; }
+      if (k === 'toggle') { P.playing() ? P.pause() : P.play(); return; } if (k === 'again') { P.seek(P.m.start || 0); P.play(); if (teach) { P.want = null; lead(true); } return; } if (k === 'back' || k === 'fwd') { P.seek(Math.max(P.m.start || 0, P.time() + (k === 'back' ? -10 : 10))); if (teach) lead(P.playing()); }
+    }
+    root.addEventListener('input', e => { if (e.target.dataset.vol !== undefined) { store.set('ifc:cv:vol', +e.target.value); if (P && P.vol) P.vol(+e.target.value); } if (e.target.dataset.seek !== undefined && P) { P.seek(+e.target.value); if (teach) lead(P.playing()); } });
+    let ytLoading = null;
+    function ytApi() { return ytLoading = ytLoading || new Promise((yes, no) => { if (window.YT && YT.Player) return yes(); const was = window.onYouTubeIframeAPIReady; window.onYouTubeIframeAPIReady = () => { if (was) was(); yes(); }; const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; s.onerror = () => { ytLoading = null; no(); }; document.head.appendChild(s); setTimeout(no, 12000); }); }
+    function tube(m) {
+      let y = null, st = -1; inn.classList.add('has-vid'); vid.hidden = false; vid.innerHTML = '<div class="cv-yt"><div></div></div><div class="cv-vb">' + credit(m) + (teach ? '<button type="button" class="cv-b soft" data-m="again">' + I.reset + '<span>From the start</span></button>' : '') + volume() + '</div><div class="cv-msay" role="status"></div>';
+      const me = { m, ready: false, time: () => y && me.ready ? y.getCurrentTime() || 0 : 0, playing: () => st === 1 || st === 3, play: () => y && y.playVideo(), pause: () => y && y.pauseVideo(), seek: s => y && y.seekTo(s, true), vol: n => y && y.setVolume && y.setVolume(n), end() { clearTimeout(me.t); clearTimeout(me.lt); me.gone = true; try { y && y.destroy(); } catch (e) {} } };
+      const bad = t => { if (!me.gone && P === me) mediaSay(t + (teach ? ' Use the text or your own voice, and tell the director which lesson it was.' : ' Your teacher can help.')); };
+      ytApi().then(() => { if (me.gone) return; y = new YT.Player(vid.querySelector('.cv-yt>div'), { host: 'https://www.youtube-nocookie.com', videoId: m.id, width: '100%', height: '100%', playerVars: { playsinline: 1, rel: 0, start: Math.floor(m.start || 0), end: m.end ? Math.ceil(m.end) : undefined, cc_load_policy: m.captions ? 1 : undefined, cc_lang_pref: 'en', origin: location.origin },
+        events: { onReady() { if (me.gone) return; me.ready = true; me.vol(loud()); const f = vid.querySelector('iframe'); if (f) f.title = 'Video: ' + (m.title || ''); follow(); }, onStateChange(e) { st = e.data; if (me.gone) return; if (st === 1) { mediaSay(''); lead(true); } if (st === 2 || st === 0) lead(false); }, onError(e) { bad(YT_WHY[e.data] || 'The video did not open.'); } } }); }, () => bad('YouTube does not open on this internet connection.'));
+      return me;
+    }
+    function paintOpen() { const e = body.querySelector('.cv-openpod'); if (e) e.hidden = !(P && P.shut !== false); }
+    function cast(m) {
+      const own = !/^https:/.test(m.src), a = new Audio(); a.preload = 'metadata'; a.src = own ? o.media(m.src) : m.src; a.volume = loud() / 100; const from = m.start || 0;
+      pod.innerHTML = '<button type="button" class="cv-ib play" data-m="toggle" aria-label="Play">' + PLAY + '</button><button type="button" class="cv-ib" data-m="back" aria-label="Back 10 seconds">' + I.reset + '</button><div class="cv-pm">' + credit(m) + '<div class="cv-ps"><span class="cv-pt1">0:00</span><input type="range" data-seek aria-label="Place in the podcast" min="' + from + '" max="' + (m.end || from + 60) + '" step="1" value="' + from + '"><span class="cv-pt2"></span></div></div>' + volume() + '<button type="button" class="cv-ib" data-m="close" aria-label="Close the podcast">' + I.x + '</button><div class="cv-msay" role="status"></div>';
+      const sk = pod.querySelector('[data-seek]'), me = { m, shut: true, ready: true, time: () => a.currentTime || from, playing: () => !a.paused, play() { me.open(); if (a.currentTime < from) a.currentTime = from; const p = a.play(); if (p) p.catch(() => {}); }, pause: () => a.pause(), seek(s) { if (a.readyState) a.currentTime = s; else a.addEventListener('loadedmetadata', () => { a.currentTime = me.want && P === me ? should() : s; }, { once: true }); show(); }, vol: n => { a.volume = n / 100; }, open() { me.shut = false; pod.hidden = false; paintOpen(); }, end() { clearTimeout(me.t); clearTimeout(me.lt); me.gone = true; a.pause(); a.removeAttribute('src'); a.load(); } };
+      const show = () => { if (me.gone) return; const t = me.time(); sk.value = t; sk.setAttribute('aria-valuetext', mmss(t)); pod.querySelector('.cv-pt1').textContent = mmss(t - from); pod.querySelector('.cv-pt2').textContent = mmss((m.end || a.duration || 0) - from); }, btn = () => { const b = pod.querySelector('[data-m=toggle]'); b.innerHTML = a.paused ? PLAY : PAUSE; b.setAttribute('aria-label', a.paused ? 'Play' : 'Pause'); };
+      a.addEventListener('loadedmetadata', () => { if (!m.end) sk.max = Math.floor(a.duration) || 60; if (!a.currentTime && from) a.currentTime = from; show(); }); a.addEventListener('timeupdate', () => { if (m.end && a.currentTime >= m.end && !a.paused) a.pause(); show(); });
+      a.addEventListener('playing', () => { if (me.gone) return; btn(); mediaSay(''); lead(true); }); a.addEventListener('pause', () => { if (me.gone) return; btn(); lead(false); }); a.addEventListener('error', () => { if (!me.gone && P === me) { me.open(); mediaSay('The podcast did not open.' + (teach ? ' Read the script aloud, and tell the director which lesson it was.' : ' Your teacher can help.')); } }); setTimeout(show, 0);
+      return me;
+    }
+    /** A podcast that may be played only in the provider's own small player: everybody starts it themselves. */
+    function frame(m) { const no = () => {}, me = { m, shut: true, ready: false, time: () => 0, playing: () => false, play: no, pause: no, seek: no, open() { me.shut = false; pod.hidden = false; if (!pod.querySelector('iframe')) pod.querySelector('.cv-fr').innerHTML = '<iframe' + (h => h ? ' style="height:' + h + 'px"' : '')(/libsyn/.test(m.src) ? 128 : /omny\.fm/.test(m.src) ? 180 : /storycorps/.test(m.src) ? 200 : /npr\.org/.test(m.src) ? 290 : 0) + ' src="' + esc(m.src) + '" title="' + esc('Podcast: ' + (m.title || '')) + '" allow="encrypted-media; autoplay" loading="lazy"></iframe>'; paintOpen(); }, end: no }; pod.innerHTML = '<div class="cv-pm cv-own">' + credit(m) + '<p class="cv-by">Press play yourself.</p><div class="cv-fr"></div></div><button type="button" class="cv-ib" data-m="close" aria-label="Close the podcast">' + I.x + '</button>'; const shut = me.pause; me.pause = () => { shut(); const f = pod.querySelector('.cv-fr'); if (f) f.innerHTML = ''; }; return me; }
+
+    /* ---------- staying up to date ---------- */
+    const online = () => { flush(); load(); }, seen = () => { if (!document.hidden) online(); }; addEventListener('online', online); document.addEventListener('visibilitychange', seen);
+    /* The live connection says when something changed. Without it (or when a message was lost) this asks by itself: often only while there is no live connection. */
+    let asked = Date.now(); pollT = setInterval(() => { const up = o.live && o.live() && !lost; if (document.hidden || Date.now() - asked < (up ? 20000 : 2900)) return; asked = Date.now(); load(); }, 1000);
+    load();
+    return { poke(rev) { if (rev && V && V.open && rev <= V.rev) return; load(); }, stop() { dead = true; player(null); clearTimeout(tickT); clearInterval(pollT); clearTimeout(saveT); clearTimeout(nudgeT); removeEventListener('online', online); document.removeEventListener('visibilitychange', seen); removeEventListener('pointermove', mv); removeEventListener('pointerup', up); removeEventListener('pointercancel', cancel); if (dr) dr.remove(); root.innerHTML = ''; }, view: () => V, slides: o.slides };
+  }
+  window.IFCanvas = { mount };
+})();
