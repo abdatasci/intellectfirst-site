@@ -10,7 +10,7 @@
   const I = { ok: svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>'), no: svg('<path d="M7 7l10 10M17 7L7 17"/>'), back: svg('<path d="M15 5l-7 7 7 7"/>'), next: svg('<path d="M9 5l7 7-7 7"/>'), up: svg('<path d="M6 15l6-6 6 6"/>'), down: svg('<path d="M6 9l6 6 6-6"/>'), clock: svg('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/>'), eye: svg('<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>'), reset: svg('<path d="M4 11a8 8 0 1 1 2.3 5.7M4 4v7h7"/>'), people: svg('<circle cx="9" cy="8.5" r="3.5"/><path d="M2.8 19.5c.5-3.6 3-5.5 6.2-5.5s5.7 1.9 6.2 5.5M16 5.3a3.5 3.5 0 0 1 0 6.4M18 14.6c1.9.8 3 2.5 3.3 4.9"/>'), x: svg('<path d="M6 6l12 12M18 6L6 18"/>'), book: svg('<path d="M12 6.5C10 5 7 4.5 3.5 5v13.5c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5V20"/>'), home: svg('<path d="M4 11l8-7 8 7M6 9.5V20h12V9.5"/>'), list: svg('<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>'), ear: svg('<path d="M4 14v-2a8 8 0 0 1 16 0v2M4 14a2 2 0 0 1 2-2h1v7H6a2 2 0 0 1-2-2zM20 14a2 2 0 0 0-2-2h-1v7h1a2 2 0 0 0 2-2z"/>'), talk: svg('<path d="M4 5.5h16v10.5H11l-4.5 3.8V16H4z"/>'), solo: svg('<circle cx="12" cy="8" r="3.8"/><path d="M5 20c.6-4 3.4-6 7-6s6.4 2 7 6"/>'), lock: svg('<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>') };
   const PLAY = svg('<path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/>'), PAUSE = svg('<path d="M9 6v12M15 6v12" stroke-width="3.5"/>');
   const WITH = { teacher: 'With your teacher', solo: 'On your own', pairs: 'In pairs', groups: 'In groups', class: 'Whole class' }, TALKY = { cover: 1, talk: 1, roles: 1 }, MARKED = { match: 1, gap: 1, order: 1, sort: 1, choice: 1 };
-  const VER = '5';   // the player's version: the same number as PLAYER in netlify/lib/canvas.mjs and CVER in me/app.js (tests/qa/lesson-canvas/rules.mjs checks it)
+  const VER = '6';   // the player's version: the same number as PLAYER in netlify/lib/canvas.mjs and CVER in me/app.js (tests/qa/lesson-canvas/rules.mjs checks it)
   const store = { get(k) { try { return JSON.parse(sessionStorage.getItem(k) || 'null'); } catch (e) { return null; } }, set(k, v) { try { v == null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
 
   function mount(o) {
@@ -31,7 +31,8 @@
       finally { if (!req) { busy = false; if (again) { again = false; load(); } } }
     }
     /* Answers go out by themselves. What could not be sent stays in this browser and is sent when the internet is back. */
-    const pkey = (s, ep) => 'ifc:cv:' + V.lesson.id + ':' + s + ':' + ep, pend = {}; let saveT = 0, sending = false;
+    /* here() = the task on the screen: a late answer about the task before says nothing about what was just placed in this one. */
+    const here = () => V && V.open ? pkey(V.step.id, V.ep) : ''; const pkey = (s, ep) => 'ifc:cv:' + V.lesson.id + ':' + s + ':' + ep, pend = {}; let saveT = 0, sending = false;
     function changed() { if (teach) { remark(); keepOwn(); return; } const k = pkey(V.step.id, V.ep); pend[k] = { op: 'save', step: V.step.id, ep: V.ep, seq: ++seq, a: L.a, hw: HW ? HW.l : undefined }; store.set(k, pend[k]); remark(); L.dirty = true; clearTimeout(saveT); saveT = setTimeout(flush, 500); netUi(); }
     /** A mark belongs to the answer that got it: change the answer, and only that mark goes. */
     function remark() { if (!L.m) return; const a = L.a || {}, m = {}; for (const id in L.m) if (flat(a[id]) === flat((L.at || {})[id])) m[id] = L.m[id]; L.m = Object.keys(m).length ? m : null; }
@@ -41,7 +42,7 @@
       try {
         for (const k of Object.keys(pend)) {
           const p = pend[k], mine = HW; let v; try { v = await o.call(p); } catch (e) { if (e.status && e.status < 500 && e.status !== 401 && e.status !== 408 && e.status !== 429) { delete pend[k]; store.set(k, null); continue; } lost = true; saveT = setTimeout(flush, 3000); break; }
-          lost = false; if (pend[k] === p) { delete pend[k]; store.set(k, null); L.dirty = false; } if (!dead && mine === HW && (p.hw ? HW && HW.l === p.hw && HW.s === p.step : !HW) && fresher(v)) apply(v); tell();
+          lost = false; if (pend[k] === p) { delete pend[k]; store.set(k, null); if (k === here()) L.dirty = false; } if (!dead && mine === HW && (p.hw ? HW && HW.l === p.hw && HW.s === p.step : !HW) && fresher(v)) apply(v); tell();
         }
       } finally { sending = false; if (Object.keys(pend).length && !lost && !dead) { clearTimeout(saveT); saveT = setTimeout(flush, 200); } netUi(); }   // something was changed while the last answer was on its way
     }
@@ -81,7 +82,7 @@
     async function send(op, more) {
       clearTimeout(saveT); const k = pkey(V.step.id, V.ep), m = Object.assign({ op, step: V.step.id, ep: V.ep, seq: ++seq, a: L.a, hw: HW ? HW.l : undefined }, more), mine = HW;
       if (checking) return; checking = true; paintBar();
-      try { while (sending) await new Promise(r => setTimeout(r, 40)); delete pend[k]; const v = await o.call(m); store.set(k, null); lost = false; if (mine !== HW) return; L.dirty = false; apply(v, true); tell(); return v; }
+      try { while (sending) await new Promise(r => setTimeout(r, 40)); delete pend[k]; const v = await o.call(m); store.set(k, null); lost = false; if (mine !== HW) return; const cur = k === here(); if (cur) L.dirty = false; apply(v, cur); tell(); return v; }
       catch (e) { if (!e.status || e.status >= 500) { pend[k] = Object.assign(m, { op: 'save' }); store.set(k, pend[k]); lost = true; saveT = setTimeout(flush, 3000); say('No internet. Your answers are safe on this device.'); } else o.toast && o.toast('That did not work. Please try again.'); }
       finally { checking = false; paintBar(); netUi(); }
     }
@@ -252,7 +253,7 @@
       body.innerHTML = '<header class="cv-head"><div><p class="cv-meta"><b>' + esc(HW ? 'Homework · ' + (s.stage || '') : cover ? 'Lesson ' + (V.lesson.unit || '') + (V.lesson.level ? ' · ' + V.lesson.level : '') : s.stage || '') + '</b>' + meta + '</p><h2>' + esc(s.title) + '</h2>' + (s.say ? '<p class="cv-do">' + esc(s.say) + '</p>' : '') + '</div><div class="cv-big" aria-hidden="true" hidden></div>' + (s.text ? '' : dots(s)) + '</header>' +
         (img || text ? '<div class="cv-split' + (img && !text ? ' pic' : '') + '">' + img + text + '<div class="cv-side">' + main + '</div></div>' : main) + (s.phrases ? '<ul class="cv-phr" aria-label="Useful language">' + s.phrases.map(p => '<li>' + esc(p) + '</li>').join('') + '</ul>' : '') + (!teach && V.wait ? '<div class="cv-hold" role="status"><b>Eyes on your teacher</b><p>Your answers are saved. The task comes back in a moment.</p>' + example + '</div>' : '');
       if (keep) { const e = body.querySelector(keep); if (e && !e.disabled) { e.focus({ preventScroll: true }); if (caret != null && e.setSelectionRange && /INPUT|TEXTAREA/.test(e.tagName) && e.type !== 'radio') try { e.setSelectionRange(caret, caret); } catch (x) {} } else body.focus({ preventScroll: true }); }
-      { const k = body.querySelector('.cv-bank'); if (k && k.offsetHeight > scr().clientHeight * .55) k.classList.add('flow'); }   // under a film on a phone, a bank that stays on top would hide every gap
+      { const k = body.querySelector('.cv-bank') || s.type === 'sort' && body.querySelector('.cv-tray[data-home]'); if (k && k.offsetHeight > scr().clientHeight * .55) k.classList.add('flow'); }   // under a film on a phone, a bank or a tray of cards that stays on top would hide every gap or column
       if (was) scr().scrollTop += body.querySelector('.cv-main').getBoundingClientRect().top - top;   // an example that opens above the task moves nothing under a finger
       if (!fresh && sc) { const t = body.querySelector('.cv-text'); if (t) t.scrollTop = sc; } body.classList.toggle('fresh', !!fresh); tick();
     }
@@ -355,13 +356,16 @@
       else if (s.type === 'gap') { a[z] = t; say(t + ' is in the gap'); }
       else if (s.type === 'sort') { a[t] = z; say(s.items.find(x => x.id === t).t + ', in ' + s.cols.find(x => x.id === z).t); }
       changed(); redraw(); const n = body.querySelector('.cv-tray .cv-tok:not([disabled]),.cv-tok.loose:not([disabled])'); if (n && document.activeElement === body) n.focus({ preventScroll: true });
+      if (s.type === 'sort') sortInView('.cv-tray');
     }
     function take(z) { const s = V.step, a = A(); if (locked()) return; if (s.type === 'sort' ? a[z] : a[z] !== undefined) { delete a[z]; changed(); say('Taken out'); } sel = null; redraw(); }
     /** What scrolls: the task, or on a low phone screen the film and the task together (canvas.css, .has-vid .cv-mid). */
     function scr() { return getComputedStyle(body).overflowY === 'visible' ? body.parentElement : body; }
     /** On a small screen the word bank can lie over the only empty gap: after a word is picked, bring a gap into sight. */
     function gapInView() { const k = body.querySelector('.cv-bank'); if (!k || !sel || sel.tok == null) return; const Z = [...body.querySelectorAll('.cv-zone:not(.in):not([disabled])')], b = scr().getBoundingClientRect(), hid = z => { const r = z.getBoundingClientRect(); return r.bottom > b.bottom - 6 ? r.bottom - b.bottom + 14 : r.top < k.getBoundingClientRect().bottom + 2 ? -1 : 0; }; if (!Z.length || Z.some(z => !hid(z))) return; for (let n = 0; n < 30 && hid(Z[0]) ; n++) { const t = scr().scrollTop, d = hid(Z[0]); scr().scrollTop += d > 0 ? Math.min(d, 60) : k.getBoundingClientRect().top > b.top + 2 ? 40 : -40; if (scr().scrollTop === t) break; } }
-    function pickTok(t) { if (V.step.type === 'match' && !V.step.reuse && !(sel && sel.zone != null)) { const z = Object.keys(A()).find(k => A()[k] === t); if (z && !(sel && sel.tok === t)) { delete A()[z]; changed(); } } if (sel && sel.zone != null) return put(t, sel.zone); sel = sel && sel.tok === t ? null : { tok: t }; redraw(); gapInView(); if (sel) say('Chosen. Now choose its place.'); }
+    function pickTok(t) { if (V.step.type === 'match' && !V.step.reuse && !(sel && sel.zone != null)) { const z = Object.keys(A()).find(k => A()[k] === t); if (z && !(sel && sel.tok === t)) { delete A()[z]; changed(); } } if (sel && sel.zone != null) return put(t, sel.zone); sel = sel && sel.tok === t ? null : { tok: t }; redraw(); gapInView(); if (sel) sortInView('.cv-cols'); if (sel) say('Chosen. Now choose its place.'); }
+    /** The same for cards to sort, when their tray doesn't stay on top: first the columns, then the next card. */
+    function sortInView(q) { if (V.step.type !== 'sort' || !body.querySelector('.cv-tray.flow')) return; const e = body.querySelector(q); if (e) scr().scrollTop += e.getBoundingClientRect().top - scr().getBoundingClientRect().top - 8; }
     function pickZone(z) { const s = V.step, a = A(); if (sel && sel.tok != null) return put(sel.tok, z); if (s.type === 'sort') return; if (a[z] !== undefined) return take(z); sel = sel && sel.zone === z ? null : { zone: z }; redraw(); if (sel) say('Now choose what goes here.'); }
     function line(id, from, to) { const a = A(), v = (a[id] || []).slice(); const [x] = v.splice(from, 1); if (to >= 0) v.splice(to, 0, x); if (v.length) a[id] = v; else delete a[id]; changed(); redraw(); const n = body.querySelector('[data-placed="' + CSS.escape(id) + '"][data-i="' + Math.min(Math.max(to, to < 0 ? from : 0), Math.max(0, v.length - 1)) + '"]') || body.querySelector('[data-add="' + CSS.escape(id) + '"]'); if (n) n.focus({ preventScroll: true }); }
     function add(id, i, at) { const a = A(), v = (a[id] || []).slice(); if (v.includes(i)) return; v.splice(at == null ? v.length : at, 0, i); a[id] = v; changed(); redraw(); const n = body.querySelector('[data-add="' + CSS.escape(id) + '"]') || body.querySelector('[data-placed="' + CSS.escape(id) + '"]'); if (n && document.activeElement === body) n.focus({ preventScroll: true }); }
