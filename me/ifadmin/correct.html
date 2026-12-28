@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Correct a paid amount · IF Admin</title>
+<link rel="icon" href="/brand/favicon-64.png">
+<style>
+body{margin:0;font:16px/1.5 Calibri,Carlito,"Segoe UI",system-ui,Arial,sans-serif;background:#F4F7FB;color:#1F2937}
+main{max-width:560px;margin:32px auto;padding:28px;background:#fff;border:1px solid #D8E1EE;border-radius:16px;box-sizing:border-box}
+@media(max-width:600px){main{margin:0;border:0;border-radius:0;padding:20px;min-height:100vh}}
+h1{font-family:Cambria,Georgia,serif;margin:0 0 8px;color:#14213D;font-size:26px}p{margin:8px 0}.note{color:#5B6B82}
+label{display:block;font-weight:700;margin-top:14px}input,textarea{font:inherit;padding:10px 11px;border:1px solid #8a99b0;border-radius:8px;width:100%;box-sizing:border-box;margin-top:4px}
+input[type=checkbox]{width:20px;height:20px;margin:2px 10px 0 0;flex:none}.tick{display:flex;font-weight:400}
+button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:12px 18px;margin-top:16px;cursor:pointer;background:#14213D;color:#fff}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #C9A227;outline-offset:2px}
+table{width:100%;border-collapse:collapse;margin:16px 0}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid #D8E1EE}td+td{font-weight:700}
+#say{margin-top:16px;padding:12px 14px;border-radius:10px;background:#EEF3FA}#say.bad{background:#FBECEC;color:#8a1f1f}#say.good{background:#E9F5EE;color:#1d6b3a}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<h1>Correct a paid amount</h1>
+<p class="note">For a payment that was typed too high. The old receipt is kept as replaced. Nobody gets a message. This is not a refund.</p>
+<form id="look"><label for="sid">Student ID</label><input id="sid" required autocomplete="off" autocapitalize="off" spellcheck="false">
+<label for="month">Month</label><input id="month" type="month" required placeholder="2026-12" pattern="\d{4}-\d{2}"><button>Check</button></form>
+<form id="fix" hidden><table><tbody id="rows"></tbody></table>
+<label for="why">Reason</label><textarea id="why" rows="3" required minlength="10" maxlength="300"></textarea>
+<label class="tick"><input type="checkbox" id="sure" required><span id="sureText"></span></label><button id="save">Save the correction</button></form>
+<div id="say" role="status" aria-live="polite" hidden></div>
+</main>
+<script src="/a/ielts/identity.js?v=20261206"></script>
+<script src="correct.js?v=1"></script>
+</body>
+</html>
