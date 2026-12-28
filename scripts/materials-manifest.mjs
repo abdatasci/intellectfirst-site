@@ -21,5 +21,8 @@ for (const e of readdirSync(dir, { recursive: true, withFileTypes: true })) {
 }
 if (files.length !== expect) stop(`${files.length} PDFs found, ${expect} expected`);
 let m; try { m = readManifest({ v: 1, count: files.length, files, removes: opt('removes').split(',').filter(Boolean) }); } catch (x) { stop(x.message); }
+const { restricted } = await import('../netlify/lib/materials-policy.mjs'), { courseOf } = await import('../netlify/lib/material-course.mjs');
+const by = {}; for (const f of m.files) { const c = courseOf(f.id); by[c] = (by[c] || 0) + 1; }
+for (const [t, want] of [['Paid plans and classes', false], ['Only classes with this book', true]]) console.log(`${t}: ` + (Object.entries(by).filter(([c]) => restricted(c) === want).map(([c, n]) => `${c} (${n})`).join(', ') || 'none'));
 const { fingerprint, ...out } = m; writeFileSync(join(dir, 'manifest.json'), JSON.stringify(out));
 console.log(`manifest.json written: ${m.count} files\nfingerprint ${fingerprint}`);

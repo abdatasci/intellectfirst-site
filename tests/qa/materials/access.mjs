@@ -87,8 +87,8 @@ async function keyLink(who, id, u) {
   globalThis.Netlify = N; if (N === undefined) delete globalThis.Netlify;
 }
 
-// 27 Dec 2026: students get the PDFs of their class's course only; a paid learner without a class needs a grant from the director (../materials-scope)
-const students = ['director', 'manager', 'teacher', 'student', 'lapsed', 'tutor', 'unlinked', 'borrowed', 'norecord', 'smm', 'reception'], teachers = ['director', 'teacher'];   // director, 27 Dec 2026: no manager or other staff; a paid tutor only on the published site
+// 27 Dec 2026: students get the PDFs of their class's course only; paid learners keep the courses in PAID_COURSES (../materials-scope)
+const students = ['director', 'manager', 'teacher', 'student', 'paid', 'lapsed', 'tutor', 'unlinked', 'borrowed', 'norecord', 'smm', 'reception'], teachers = ['director', 'teacher'];   // director, 27 Dec 2026: no manager or other staff; a paid tutor only on the published site
 for (const who of [null, ...Object.keys(ACC)]) for (const id of names) {
   const may = (/key$/.test(id) ? teachers : students).includes(who), want = who ? (may ? 200 : 403) : 401;
   for (const q of ['', '?check=1', '?link=1']) {

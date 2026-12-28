@@ -1,20 +1,21 @@
 // Which courses' booklets, worksheets and answer keys an account may open (director, 27 Dec 2026).
 //   student PDFs   students: the courses of their own open classes, or a course the director opened for them
-//                  staff: every course. Paid tutors: the courses of the Teacher plan (TEACHER_PLAN), with their keys, and no other
+//                  staff: every course. Paid tutors: PAID_COURSES with their keys. Paid learners: the student PDFs of
+//                  PAID_COURSES. Every other course is restricted to the classes that have exactly that book
 //   answer keys    the director: every course. A verified teacher: the courses of their own classes, of a lesson they cover
 //                  (from the moment the cover is agreed until the day after the lesson) and of a grant from the director
 //                  A class's book that somebody else chose opens its keys once the director confirms it (materials-policy.mjs)
 // Nothing is stored with the account, so access ends as soon as the class, the cover or the grant ends.
 // A name whose course cannot be worked out matches no class: only the director can open it.
+import { courseOf } from './material-course.mjs';
 import { getStore } from '@netlify/blobs';
 import { paidActive, tier, isMember } from './access.mjs';
 import { inClass, dayLessons } from './bot-core.mjs';
 import { isDirector } from './investor-wall.mjs';
 import { mayOpenKey, storeName } from './materials.mjs';
-import { POLICY, TEACHER_PLAN, rule } from './materials-policy.mjs';
+import { PAID_COURSES, POLICY, restricted, rule } from './materials-policy.mjs';
 
-/** 'ifge-b2-3-1-worksheet' → 'ifge-b2'; 'ge-b1-1b-key' → 'ge-b1'; 'ge-b1-u1-booklet' → 'ge-b1'. The course's lesson book is 'b-' + course. */
-export const courseOf = id => String(id).replace(/-(booklet-key|booklet|worksheet|key)$/, '').replace(/-(\d+-\d+|\d+[a-z]|u\d+)$/, '');
+export { courseOf };
 
 const today = (now = Date.now()) => new Date(now + 5 * 3600e3).toISOString().slice(0, 10);   // Kostanay
 const addDays = (date, n) => new Date(Date.parse(date) + n * 864e5).toISOString().slice(0, 10);
@@ -34,7 +35,7 @@ export function levelCourse(c, books) {
 export function classCourses(c, books) {
   const own = [c.deckBook].concat(Array.isArray(c.deckBooks) ? c.deckBooks : []).filter(Boolean);
   const out = own.concat(c.bookId || []).filter(b => /^b-/.test(b)).map(b => b.slice(2));
-  if (!own.length) { const l = levelCourse(c, books); if (l) out.push(l); }
+  if (!own.length) { const l = levelCourse(c, books); if (l && !restricted(l)) out.push(l); }   // a restricted book is never given by level
   return out;
 }
 
@@ -96,7 +97,7 @@ export async function scope(uid, profile, doc, changes, now = Date.now(), policy
   if (!uid || !profile || profile.disabled) return none;
   if (isDirector(profile)) return { files: '*', keys: '*' };
   const day = today(now), tutor = profile.role === 'guest' && profile.track === 'tutor';
-  if (tutor) return paidActive(profile) ? { files: TEACHER_PLAN, keys: mayOpenKey(profile, uid, []) ? TEACHER_PLAN : [] } : none;
+  if (tutor) return paidActive(profile) ? { files: PAID_COURSES, keys: mayOpenKey(profile, uid, []) ? PAID_COURSES : [] } : none;
   const [classes, books, grants] = await Promise.all([doc('classes'), doc('books'), listGrants()]);
   const granted = kind => grants.filter(g => g.uid === uid && g.kind === kind && g.until >= day).map(g => g.course);
   const open = classes.filter(c => openClass(c, day)), of = list => list.flatMap(c => classCourses(c, books));
@@ -112,10 +113,9 @@ export async function scope(uid, profile, doc, changes, now = Date.now(), policy
     return { files: '*', keys: [...new Set(own.concat(granted('teacher')))] };
   }
   if (!['student', 'guest'].includes(profile.role)) return none;
-  if (profile.role === 'guest' && paidActive(profile) && rule('paidWithoutClass', policy) === 'every-course') return { files: '*', keys: [] };
   const s = profile.studentId && (await doc('students')).find(x => x.id === profile.studentId), active = s && !/withdrawn|finished|frozen/i.test(s.status || '');
   const mine = open.filter(c => (active && inClass(c, s)) || (Array.isArray(c.uids) && c.uids.includes(uid) && isMember(profile)));
-  return { files: [...new Set(of(mine).concat(granted('student')))], keys: [] };
+  return { files: [...new Set(of(mine).concat(granted('student'), paidActive(profile) ? PAID_COURSES : []))], keys: [] };
 }
 /** '' = may open it, otherwise why not: 'teachers' | 'members' | 'course' */
 export function refused(mat, sc) {

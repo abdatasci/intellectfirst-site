@@ -14,7 +14,7 @@ li button{background:#24365f;color:#eef2fb}.tw{overflow-x:auto;margin:14px 0}tab
 <h1>Open a course for a teacher or student</h1>
 <p>Director only. Teachers already open the answer keys of their own classes and of lessons they cover, and students the PDFs of
 their class’s course. Use this for anything else. It ends by itself on the last day you choose.
-Paid tutors open the courses on the Teaching materials page, and no other course.</p>
+Paid teachers and paid learners keep the courses they can open today. New class books open only for a class that has exactly that book.</p>
 <p id="where" role="status"></p>
 <form id="f">
 <label>For<select id="kind"><option value="teacher">A teacher: answer keys</option><option value="student">A student: booklet and worksheets</option></select></label>
@@ -54,13 +54,14 @@ Paid tutors open the courses on the Teaching materials page, and no other course
     if (!D.choices.length) $('books').textContent = 'None.';
     if (!on.length) $('list').textContent = 'Nothing extra is open.';
   }
+  function signIn(o) { var a = document.createElement('a'); a.href = '/me/#/login'; a.style.color = '#d9b24a'; a.textContent = 'Sign in as the director'; o.textContent = 'You are signed out on this address. '; o.append(a, ', then open this page again and press the button. A sign-in on intellectfirst.com does not carry over to a test version.'); }
   async function run(body, done) { try { await api(body); await load(); $('msg').textContent = done; } catch (e) { $('msg').textContent = e.message; } }
   $('chk').onclick = async function () {
     var o = $('out'); o.textContent = 'Checking…';
     try {
-      var r = await fetch('/api/school/material-grants?check=1', { credentials: 'same-origin', cache: 'no-store' }), d = await r.json(); if (!r.ok) throw 0; o.textContent = '';
+      var r = await fetch('/api/school/material-grants?check=1', { credentials: 'same-origin', cache: 'no-store' }), d = await r.json().catch(function () { return {}; }); if (r.status === 401) { signIn(o); return; } if (r.status === 403) { o.textContent = WHY.role; return; } if (!r.ok) throw 0; o.textContent = '';
       var add = function (head, rows) { var w = document.createElement('div'), t = document.createElement('table'); w.className = 'tw'; [head].concat(rows).forEach(function (row, i) { var tr = t.insertRow(); row.forEach(function (x) { var c = document.createElement(i ? 'td' : 'th'); c.textContent = x; tr.append(c); }); }); w.append(t); o.append(w); };
-      add(['Class ID', 'Class', 'Opens', 'Book', 'Teacher', 'Keys for the teacher', 'Students', 'With an account'], d.classes.map(function (c) { return [c.id, c.label, c.courses.map(function (x) { return x.course + (x.keysWait ? ' (keys wait for you)' : ''); }).join(', ') || 'nothing', c.chosen ? 'chosen' : 'by level', c.teacher || 'none', c.teacherOk ? 'yes' : 'NO', c.students, c.accounts]; }));
+      add(['Class ID', 'Class', 'Opens', 'Book', 'Teacher', 'Keys for the teacher', 'Students', 'With an account'], d.classes.map(function (c) { return [c.id, c.label, c.courses.map(function (x) { return x.course + (x.keysWait ? ' (keys wait for you)' : ''); }).join(', ') || 'nothing', c.chosen ? 'chosen' : c.courses.length ? 'by level' : 'none chosen', c.teacher || 'none', c.teacherOk ? 'yes' : 'NO', c.students, c.accounts]; }));
       add(['Staff account', 'Role', 'May open keys'], d.staff.map(function (s) { return [s.name, s.role, s.keys ? (s.role === 'director' ? 'all' : 'own classes') : 'no']; }));
     } catch (e) { o.textContent = 'The check did not work. Nothing was changed.'; }
   };
