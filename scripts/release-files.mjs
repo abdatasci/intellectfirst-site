@@ -1,5 +1,5 @@
 // Private course files of a release → their fingerprints (netlify/lib/release-list.mjs), and then the private stores of the site.
-//   node scripts/release-files.mjs list <folder> <course>     writes the list; commit it with the release
+//   node scripts/release-files.mjs list <folder> <course>     writes the list; commit it with the release (two courses in one release: ge-b2,ge-a2)
 //                                                              a file that is live in another version is listed under "replaces"
 //   node scripts/release-files.mjs send <folder> <site>       after the release is live; only the listed files are accepted
 // <folder>/lessons/<id>/{lesson.json,key.json,media/*} and <folder>/pdf/<name>.pdf. The folder itself never goes into this public repository.
@@ -19,7 +19,7 @@ for (const f of readdirSync(join(dir, 'pdf')).sort()) {
   pdfs[id] = { v, n, size: b.length };
 }
 if (what === 'list') {
-  const all = [...lessons, ...Object.keys(pdfs)]; if (!arg || all.some(x => !x.startsWith(arg + '-'))) throw new Error('a file of another course: ' + all.filter(x => !x.startsWith(arg + '-')));
+  const all = [...lessons, ...Object.keys(pdfs)], other = all.filter(x => !String(arg || '').split(',').some(c => c && x.startsWith(c + '-'))); if (other.length) throw new Error('a file of another course: ' + other);
   let live = {}; try { live = JSON.parse(execFileSync('git', ['show', 'origin/main:netlify/lib/release-list.mjs'], { encoding: 'utf8', maxBuffer: 1e8 }).split('export const RELEASE = ')[1].replace(/;\s*$/, '')).files; } catch { console.log('No list on main: nothing is replaced.'); }
   const was = Object.fromEntries(Object.entries(live).map(([h, k]) => [k, h])), replaces = Object.fromEntries(files.filter(f => was[f.key] && was[f.key] !== f.h).map(f => [f.h, was[f.key]]));
   writeFileSync('netlify/lib/release-list.mjs', `// Made by scripts/release-files.mjs: the private files of the release, by SHA-256. No content and no answers here.\nexport const RELEASE = ${JSON.stringify({ course: arg, lessons, pdfs, files: Object.fromEntries(files.map(f => [f.h, f.key])), replaces }, null, 1)};\n`);

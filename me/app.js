@@ -1795,7 +1795,7 @@
   /* ---------- IF Online Classroom: online lessons (Jitsi) + lesson slides (view-only) ---------- */
   var LESSONS = null, CKEYS = {}, VIEWER = null;
   var BOOKS_ORDER = ['b-speak-a2b1', 'b-conv-b2', 'b-teensbook-a2b1', 'b-tourism', 'b-ifge-a1', 'b-ifge-a2', 'b-ifge-b1', 'b-ifge-b1p', 'b-ifge-b2', 'b-ifge-c1', 'b-teens-a2', 'b-teens-b1', 'b-ef-a0', 'b-ef-a1', 'b-ef-a2', 'b-ef-b1', 'b-ef-b1p', 'b-ef-b2', 'b-ef-c1', 'b-ef-c1p', 'b-gold-b2', 'b-teens-b2', 'b-ge-a1', 'b-ge-a2', 'b-ge-b1', 'b-ge-b2', 'b-ge-c1', 'b-ge-c2', 'b-wl', 'b-starters', 'b-movers', 'b-flyers', 'b-ket', 'b-ownit2', 'b-pet', 'b-pet-teens', 'b-ielts', 'b-giu', 'b-eslb-a1', 'b-eslb-a2', 'b-eslb-a2b1-biz', 'b-eslb-b1', 'b-eslb-b1b2-teen', 'b-eslb-b2', 'b-eslb-b2c1', 'b-eslb-c1', 'b-eslb-c1c2'];
-  var REPLACED_BY = { 'b-teens-a2': 'b-teensbook-a2b1', 'b-ge-a2': 'b-speak-a2b1' };   // AI-written slides and coursebook give way to the IF coursebook and its lessons (the app course stays)
+  var REPLACED_BY = { 'b-teens-a2': 'b-teensbook-a2b1' };   // AI-written slides and coursebook give way to the IF coursebook and its lessons (the app course stays)
   var COURSEBOOKS = { 'b-teens-a2': 1, 'b-ge-a1': 1, 'b-ge-a2': 1, 'b-ge-b1': 1, 'b-ge-b2': 1, 'b-ge-c1': 1, 'b-ge-c2': 1 };   // IF's own courses: online + PDF coursebook
   function meetUrl(c) { return 'https://meet.jit.si/' + encodeURIComponent(c.meet) + '#userInfo.displayName=%22' + encodeURIComponent((ME && ME.profile && ME.profile.name) || '') + '%22'; }
   /** study PDF from /api/school/download/<id>: Telegram's own downloader in the mini-app, a normal download elsewhere */
@@ -1962,11 +1962,11 @@
     };
     var bookDrop = function (c, b) { return '<button class="btn ghost sm" style="margin-left:auto" data-bookdrop="' + esc(c.id) + '" data-book="' + esc(b) + '" data-have="' + esc((c.deckBooks || []).join(',')) + '">✕ Remove this book from the class</button>'; };
     /* several lesson books per class (director, 12 Dec 2026): one card per book; the first is the class's main book */
-    /* General English C1 and B2 (Adult), 28 Dec 2026: booklet, teacher key and interactive lessons only for the classes the director opened it for
+    /* General English C1, B2 and A2 (Adult), 28 Dec 2026: booklet, teacher key and interactive lessons only for the classes the director opened it for
        (netlify/lib/class-course.mjs; the server decides, this only shows the buttons) */
     var ownCourse = function (c, books) {
       var dir = role() === 'admin' && ME.profile.teacherId === 't-abdoulie';
-      return [['b-ge-c1', 'ge-c1', 'C1'], ['b-ge-b2', 'ge-b2', 'B2', 'tests']].map(function (o) {
+      return [['b-ge-c1', 'ge-c1', 'C1'], ['b-ge-b2', 'ge-b2', 'B2', 'tests'], ['b-ge-a2', 'ge-a2', 'A2', 'tests']].map(function (o) {
       var b = o[0], L = o[2] + ' Adult'; if ((books || []).indexOf(b) < 0) return '';
       if ((c.own || []).indexOf(b) >= 0) return staff() && !c.ownKey ? (c.mine ? '<span class="btn ghost sm off" title="The director opens it for a new teacher or account">🔒 ' + L + ' booklet and key: ask the director</span>' : '') : matBtn(o[1] + '-booklet', '📘 ' + L + ' booklet (PDF)') + (staff() ? matBtn(o[1] + '-booklet-key', '🔑 ' + L + ' teacher key (PDF)') + (o[3] ? matBtn(o[1] + '-tests-key', '📝 ' + L + ' tests with key (PDF, teacher only)') : '') : '');
       return dir ? '<button type="button" class="btn gold sm" data-own="' + esc(c.id) + '" data-have="' + esc(books.join(',')) + '">Open the ' + L + ' booklet and interactive lessons for this class</button>' : '';
