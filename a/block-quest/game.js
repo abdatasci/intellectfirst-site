@@ -93,7 +93,7 @@
   function textPlane(text, w, h, opt) {
     opt = opt || {};
     var c = document.createElement('canvas'), S = 2; c.width = Math.round(w * 128 * S / 2); c.height = Math.round(h * 128 * S / 2);
-    var x = c.getContext('2d'); x.fillStyle = opt.bg || '#fffdf7'; x.fillRect(0, 0, c.width, c.height);
+    var x = c.getContext('2d', { willReadFrequently: true }); x.fillStyle = opt.bg || '#fffdf7'; x.fillRect(0, 0, c.width, c.height);
     x.strokeStyle = opt.border || '#c9a24e'; x.lineWidth = 10; x.strokeRect(5, 5, c.width - 10, c.height - 10);
     x.fillStyle = opt.color || '#0b1f3a'; x.textAlign = 'center'; x.textBaseline = 'middle';
     var size = opt.size || 44, words = String(text).split(' '), lines = [], cur = '';
@@ -112,7 +112,7 @@
     return picPlane(c.img, 3, ANS_CSS[k % 3], L);
   }
   function picPlane(src, w, col, letter) {
-    var c = document.createElement('canvas'), x = c.getContext('2d'); c.width = c.height = 384; x.fillStyle = '#fff6e3'; x.fillRect(0, 0, 384, 384);
+    var c = document.createElement('canvas'), x = c.getContext('2d', { willReadFrequently: true }); c.width = c.height = 384; x.fillStyle = '#fff6e3'; x.fillRect(0, 0, 384, 384);
     var tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
     var draw = function () { x.lineWidth = 26; x.strokeStyle = col; x.strokeRect(13, 13, 358, 358); if (letter) { x.fillStyle = col; x.beginPath(); x.arc(56, 56, 48, 0, 7); x.fill(); x.fillStyle = '#fff'; x.font = '800 62px Inter, Arial, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(letter, 56, 60); } tex.needsUpdate = true; };
     draw(); var im = new Image(); im.onload = function () { x.drawImage(im, 14, 14, 356, 356); draw(); }; im.src = src;
@@ -194,10 +194,10 @@
   /** To the Classic picture in the middle of anything: the game, the answers and the score go on. */
   function toClassic() { if (renderer.soft) return; try { renderer.dispose(); } catch (e) {} pic = IFClassic.swap(canvas); canvas = pic.canvas; renderer = pic.r; LOOK.r = renderer; renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1)); classicLook(); onCanvas(); resize(); viewButton(); }
   /** The device took 3D away: three.js gets it back by itself if it can, otherwise Classic takes over. */
-  function lost3d() { var r = renderer, back = false; canvas.addEventListener('webglcontextrestored', function () { back = true; }, { once: true }); setTimeout(function () { if (!back && r === renderer) toClassic(); }, 1500); }
+  function lost3d() { var r = renderer, back = false; canvas.addEventListener('webglcontextrestored', function () { back = true; setTimeout(function () { if (scene && r === renderer) LOOK.env(); }); }, { once: true }); setTimeout(function () { if (!back && r === renderer) toClassic(); }, 1500); }
   var RS = 7; function rr() { RS = (RS * 16807) % 2147483647; return RS / 2147483647; }   // its own dice, so scenery never changes the questions or the course
   function baseScene(pal) {
-    if (scene) scene.traverse(function (o) { if (o.geometry) o.geometry.dispose(); if (o.material && o.material.map && !Array.isArray(o.material)) o.material.map.dispose(); });
+    if (scene) scene.traverse(function (o) { if (o.geometry) o.geometry.dispose(); if (o.isInstancedMesh) o.dispose(); if (o.isLight && o.shadow) o.dispose(); [].concat(o.material || []).forEach(function (m) { if (m.map) m.map.dispose(); }); });   // everything goes back to the graphics card, or it runs out after some games
     scene = new THREE.Scene(); RS = 7; LOOK.sky(scene, pal); return LOOK.sun;
   }
   function put(par, geo, m, x, y, z, s) { var o = new THREE.Mesh(geo, m); o.position.set(x, y, z); if (s) { if (s.length) o.scale.set(s[0], s[1], s[2]); else o.scale.setScalar(s); } o.castShadow = o.receiveShadow = true; par.add(o); return o; }
@@ -350,9 +350,9 @@
     var p = G.p, sp = G.digging ? 0 : 5.2, mv = moveVec();
     var nx = p.x + mv.x * sp * dt, nz = p.z + mv.z * sp * dt;
     // walls: a block more than half a block above the feet stops you; one step up happens by itself
-    var hx = heightAt(nx, p.z), hz = heightAt(p.x, nz);
-    if (hx <= p.y + 0.55) { if (hx > p.y && p.ground) p.y = hx; p.x = nx; }
-    if (hz <= p.y + 0.55) { if (hz > p.y && p.ground) p.y = hz; p.z = nz; }
+    var hx = heightAt(nx, p.z), hz = heightAt(p.x, nz), up = p.y < .5 && p.ground ? 1 : 0.55;   // out of the shallow water onto the sand by itself
+    if (hx <= p.y + up) { if (hx > p.y && p.ground) p.y = hx; p.x = nx; }
+    if (hz <= p.y + up) { if (hz > p.y && p.ground) p.y = hz; p.z = nz; }
     var g = heightAt(p.x, p.z);
     if (wantJump && p.ground) { p.vy = 8.2; p.ground = false; beep('jump'); }
     p.vy -= 24 * dt; p.y += p.vy * dt;
