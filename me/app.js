@@ -1967,7 +1967,7 @@
     var ownCourse = function (c, books) {
       var b = 'b-ge-c1'; if ((books || []).indexOf(b) < 0) return '';
       var dir = role() === 'admin' && ME.profile.teacherId === 't-abdoulie';
-      if ((c.own || []).indexOf(b) >= 0) return matBtn('ge-c1-booklet', '📘 C1 Adult booklet (PDF)') + (staff() && (dir || c.mine) ? matBtn('ge-c1-booklet-key', '🔑 C1 Adult teacher key (PDF)') : '');
+      if ((c.own || []).indexOf(b) >= 0) return staff() && !dir && !c.mine ? '' : matBtn('ge-c1-booklet', '📘 C1 Adult booklet (PDF)') + (staff() ? matBtn('ge-c1-booklet-key', '🔑 C1 Adult teacher key (PDF)') : '');
       return dir ? '<button type="button" class="btn gold sm" data-own="' + esc(c.id) + '" data-have="' + esc(books.join(',')) + '">Open the C1 Adult booklet and interactive lessons for this class</button>' : '';
     };
     var geMain = function (c) {
