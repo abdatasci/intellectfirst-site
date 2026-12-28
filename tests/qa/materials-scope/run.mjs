@@ -114,7 +114,7 @@ await sendAll(B, { files: [m0.files[15]] }, F);
 for (const id of FILES) ok(is(await get('director', 'material/' + id), id), 'whole file, byte for byte: ' + id);
 
 section('who opens which course');
-const FILE_OK = { studentA: ['fx-aa'], studentB: ['fx-bb'], studentAB: ['fx-aa', 'fx-bb'], studentLevel: ['ifge-b2'], privateB: ['fx-bb'], teacherA: '*', teacherB: '*', teacherSub: '*', teacherUnlinked: '*', teacherBorrowed: '*', smm: '*', managerTeacher: '*', manager: '*', director: '*', tutorPaid: '*' }, KEY_OK = { teacherA: ['fx-aa'], teacherB: ['fx-bb', 'ifge-b2'], director: '*' };
+const FILE_OK = { studentA: ['fx-aa'], studentB: ['fx-bb'], studentAB: ['fx-aa', 'fx-bb'], studentLevel: ['ifge-b2'], privateB: ['fx-bb'], teacherA: '*', teacherB: '*', teacherSub: '*', teacherUnlinked: '*', teacherBorrowed: '*', smm: '*', managerTeacher: '*', manager: '*', director: '*', tutorPaid: ['ifge-b2'] }, KEY_OK = { teacherA: ['fx-aa'], teacherB: ['fx-bb', 'ifge-b2'], director: '*' };
 for (const who of [null, ...Object.keys(ACC)]) { const may = new Set(files(FILE_OK[who] || []).concat(keys(KEY_OK[who] || [])));
   for (const id of FILES) for (const q of ['', '?check=1', '?link=1']) { const r = await get(who, 'material/' + id + q), want = who ? may.has(id) ? 200 : 403 : 401; ok(r.s === want && (!q && want === 200 ? is(r, id) : !isPdf(r)) && /no-store/.test(r.h['cache-control']), `${who} ${id}${q}: ${r.s}, want ${want}`); }
   if (who) { const j = (await get(who, 'me')).j, k = KEY_OK[who] || []; ok(who === 'investor' || JSON.stringify(j?.keyCourses === '*' ? '*' : (j?.keyCourses || []).slice().sort()) === JSON.stringify(k === '*' ? '*' : k), `${who}: pages show keys of ${JSON.stringify(j?.keyCourses)}`); } }
@@ -166,6 +166,18 @@ section('rules not decided yet: closed by default');
   ok((await post('director', 'material-grants', conf)).s === 200 && await has('teacherA', 'fx-bb') && !(await wait_()).length, 'confirmed: the keys open'); await choose('teacherA', 'c-a', ['b-fx-aa']); ok(!await has('teacherA', 'fx-bb'), 'book taken off: closed'); await choose('teacherA', 'c-a', ['b-fx-aa', 'b-fx-bb']); ok(!await has('teacherA', 'fx-bb'), 'chosen again: waits again');
   await choose('director', 'c-a', ['b-fx-aa', 'b-fx-bb']); ok(await has('teacherA', 'fx-bb'), 'the director’s own choice needs no confirmation'); await choose('manager', 'c-a', ['b-fx-aa', 'b-fx-bb', 'b-fx-cc']); ok(!await has('teacherA', 'fx-cc') && !await can('manager', 'fx-cc-1-1-key'), 'a book the manager chooses opens no keys either');
   await S.setJSON('classes', CLS); for (const b of (await S.list({ prefix: 'bookchoice/' })).blobs) await S.delete(b.key); }
+
+section('class files and the Teacher plan are separate');
+{ const { TEACHER_PLAN } = await import('../../../netlify/lib/materials-policy.mjs'), page = readFileSync(join(ROOT, 'me/app.js'), 'utf8'), sold = page.slice(page.indexOf('var MATERIALS = ['), page.indexOf('];', page.indexOf('var MATERIALS = [')));
+  ok(JSON.stringify([...sold.matchAll(/book: 'b-([a-z0-9-]+)'/g)].map(m => m[1]).sort()) === JSON.stringify([...TEACHER_PLAN].sort()), 'the plan opens exactly the courses its page offers');
+  const docs = async n => (await S.get(n, { type: 'json' })) || [], CH = async () => ({ cancel: {}, moves: {}, extra: [], cover: {} }), of = w => SC.scope('fx-' + w, { name: 'x', ...ACC[w] }, docs, CH), may = (s, id) => SC.refused(MF.parse(id), s) === '';
+  await S.setJSON('classes', CLS.map(c => c.id === 'c-a' ? { ...c, ...book('ge-b2') } : c)); deploy('production');
+  const t = await of('tutorPaid'), st = await of('studentA'), te = await of('teacherA'), other = await of('teacherB');
+  for (const c of TEACHER_PLAN) for (const x of ['booklet', 'booklet-key', '1-1-worksheet', '1-1-key']) ok(may(t, `${c}-${x}`), `published site: a paid tutor keeps ${c}-${x}`);
+  for (const c of ['ge-b2', 'ge-c1', 'ge-b1p', 'teens-b2', 'ef-b1', 'ket-teens', 'ifge-c2']) for (const x of ['booklet', 'booklet-key', '1-1-worksheet', '1-1-key']) ok(!may(t, `${c}-${x}`), `a class file is closed to a paid tutor: ${c}-${x}`);
+  ok(may(st, 'ge-b2-booklet') && may(st, 'ge-b2-1a-worksheet') && !may(st, 'ge-b2-booklet-key') && !may(st, 'ifge-b2-booklet'), 'the class’s students open its booklet, not its key, and no other course'); ok(may(te, 'ge-b2-booklet-key') && !may(te, 'ifge-b2-booklet-key') && !may(other, 'ge-b2-booklet-key'), 'its key opens for its own teacher only');
+  for (const w of ['manager', 'managerTeacher', 'smm', 'investor', 'parent', 'studentB', 'paid', 'tutorTrial']) ok(!may(await of(w), 'ge-b2-booklet-key'), 'its key stays closed: ' + w);
+  deploy('deploy-preview'); await S.setJSON('classes', CLS); }
 
 section('links');
 for (const [w, id, life] of [['studentA', W, 600], ['teacherA', K, 120]]) { const l = await link(w, id), now = Date.now, at = async s => { Date.now = () => now() + s * 1e3; try { return (await get(null, l)).s; } finally { Date.now = now; } };

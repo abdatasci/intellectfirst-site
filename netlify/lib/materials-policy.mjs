@@ -9,5 +9,9 @@
 // A choice is recorded from this version on. Books chosen before it carry no record and count as confirmed.
 export const POLICY = { paidWithoutClass: null, chosenBook: null };
 export const OPTIONS = { paidWithoutClass: ['grant', 'every-course'], chosenBook: ['confirm', 'open'] };
+// The courses in the Teacher plan (the Teaching materials page, MATERIALS in me/app.js): paid tutors keep all their PDFs and keys.
+// Any other course is for its own classes only, also when it is uploaded later. Adding or removing one changes what the plan
+// gives: only with the director's approval (28 Dec 2026). A new book for classes only needs its own course name, not one of these.
+export const TEACHER_PLAN = ['ifge-a1', 'ifge-a2', 'ifge-b1', 'ifge-b1p', 'ifge-b2', 'ifge-c1', 'pet-teens'];
 /** The option in force; anything that is not exactly a listed option means the closed one. */
 export const rule = (name, policy = POLICY) => OPTIONS[name].includes(policy?.[name]) ? policy[name] : OPTIONS[name][0];

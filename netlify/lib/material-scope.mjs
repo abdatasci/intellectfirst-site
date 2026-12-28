@@ -1,6 +1,6 @@
 // Which courses' booklets, worksheets and answer keys an account may open (director, 27 Dec 2026).
 //   student PDFs   students: the courses of their own open classes, or a course the director opened for them
-//                  staff and paid tutors: every course (the Teacher plan promises it)
+//                  staff: every course. Paid tutors: the courses of the Teacher plan (TEACHER_PLAN), with their keys, and no other
 //   answer keys    the director: every course. A verified teacher: the courses of their own classes, of a lesson they cover
 //                  (from the moment the cover is agreed until the day after the lesson) and of a grant from the director
 //                  A class's book that somebody else chose opens its keys once the director confirms it (materials-policy.mjs)
@@ -11,7 +11,7 @@ import { paidActive, tier, isMember } from './access.mjs';
 import { inClass, dayLessons } from './bot-core.mjs';
 import { isDirector } from './investor-wall.mjs';
 import { mayOpenKey, storeName } from './materials.mjs';
-import { POLICY, rule } from './materials-policy.mjs';
+import { POLICY, TEACHER_PLAN, rule } from './materials-policy.mjs';
 
 /** 'ifge-b2-3-1-worksheet' → 'ifge-b2'; 'ge-b1-1b-key' → 'ge-b1'; 'ge-b1-u1-booklet' → 'ge-b1'. The course's lesson book is 'b-' + course. */
 export const courseOf = id => String(id).replace(/-(booklet-key|booklet|worksheet|key)$/, '').replace(/-(\d+-\d+|\d+[a-z]|u\d+)$/, '');
@@ -87,7 +87,7 @@ export async function scope(uid, profile, doc, changes, now = Date.now(), policy
   if (!uid || !profile || profile.disabled) return none;
   if (isDirector(profile)) return { files: '*', keys: '*' };
   const day = today(now), tutor = profile.role === 'guest' && profile.track === 'tutor';
-  if (tutor) return paidActive(profile) ? { files: '*', keys: mayOpenKey(profile, uid, []) ? '*' : [] } : none;
+  if (tutor) return paidActive(profile) ? { files: TEACHER_PLAN, keys: mayOpenKey(profile, uid, []) ? TEACHER_PLAN : [] } : none;
   const [classes, books, grants] = await Promise.all([doc('classes'), doc('books'), listGrants()]);
   const granted = kind => grants.filter(g => g.uid === uid && g.kind === kind && g.until >= day).map(g => g.course);
   const open = classes.filter(c => openClass(c, day)), of = list => list.flatMap(c => classCourses(c, books));
