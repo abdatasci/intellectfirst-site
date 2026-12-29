@@ -2260,7 +2260,7 @@
       else if (chip && !chip.hidden) { e.preventDefault(); chip.click(); }
       else if (yt) { e.preventDefault(); ifgeVideo(pst, { title: d.title || 'Video', src: 'YouTube', yt: yt[1] }); }
     });
-    (QRL ? Promise.resolve(QRL) : fetch('/lessons/qr-links.json?v=20261224b').then(function (r) { return r.ok ? r.json() : {}; })).then(function (x) { QRL = x; D = x[d.id] || null; draw(); }).catch(function () {});
+    (QRL ? Promise.resolve(QRL) : fetch('/lessons/qr-links.json?v=20261229a').then(function (r) { return r.ok ? r.json() : {}; })).then(function (x) { QRL = x; D = x[d.id] || null; draw(); }).catch(function () {});
     return function (n) { if (n !== now) { now = n; draw(); } };
   }
   // an overlay on the slide; while it is open the arrow keys and Enter belong to it, not to the slides
@@ -2348,7 +2348,7 @@
      Slide, arrows, pen, pointer and links are one layer, so everything stays where it belongs. A drag moves the enlarged slide. */
   function slideZoom(pst, o) {
     var box = pst.querySelector('.pcw'), inn = pst.querySelector('.pzi'); if (!box || !inn) return null;
-    var z = 1, x = 0, y = 0, dead = 0, pin = null, pan = null, L = [1, 1.25, 1.5, 2, 2.5, 3], me = {};
+    var z = 1, told = 1, x = 0, y = 0, dead = 0, pin = null, pan = null, L = [1, 1.25, 1.5, 2, 2.5, 3], me = {};
     var sv = function (d) { return '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>'; };
     var ui = document.createElement('div'); ui.className = 'pzm'; ui.setAttribute('role', 'group'); ui.setAttribute('aria-label', 'Slide size, only on your screen');
     ui.innerHTML = '<button type="button" data-z="-" aria-label="Smaller">' + sv('M6 12h12') + '</button><button type="button" data-z="0"></button><button type="button" data-z="+" aria-label="Larger">' + sv('M12 6v12M6 12h12') + '</button><span role="status" aria-live="polite"></span>';
@@ -2358,8 +2358,8 @@
     /* a point of the glass in the slide area's own units, also when the page is turned sideways */
     function pt(cx, cy) { var r = box.getBoundingClientRect(); return rot() ? [cy - r.top, r.right - cx] : [cx - r.left, cy - r.top]; }
     function draw(say) {
-      var s = size(); x = Math.min(0, Math.max(s[0] * (1 - z), x)); y = Math.min(0, Math.max(s[1] * (1 - z), y)); if (z === 1) x = y = 0;
-      inn.style.transform = z === 1 ? '' : 'translate(' + x + 'px,' + y + 'px) scale(' + z + ')'; pst.classList.toggle('zoomed', z !== 1);
+      var s = size(); var full = inn.offsetHeight * z; x = Math.min(0, Math.max(s[0] * (1 - z), x)); y = full <= s[1] ? (s[1] - full) / 2 : Math.min(0, Math.max(s[1] - full, y)); if (z === 1) x = y = 0;   // the room can give an enlarged slide more height than its own (a phone held upright)
+      inn.style.transform = z === 1 ? '' : 'translate(' + x + 'px,' + y + 'px) scale(' + z + ')'; if (pst.classList.contains('zoomed') !== (z !== 1)) pst.classList.toggle('zoomed', z !== 1); if (z !== told) { told = z; pst.dispatchEvent(new CustomEvent('slidezoom', { bubbles: true, detail: z })); }
       var t = Math.round(z * 100) + '%', b = ui.children; b[0].disabled = z === 1; b[2].disabled = z === 3; b[1].innerHTML = '<b>' + t + '</b>' + (z === 1 ? '' : sv('M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5')); b[1].setAttribute('aria-label', 'Fit to the screen. Now ' + t); if (say) b[3].textContent = 'Size ' + t;
     }
     function to(n, px, py, say) { n = Math.max(1, Math.min(3, n)); if (Math.abs(n - 1) < .03) n = 1; var s = size(); if (px == null) { px = s[0] / 2; py = s[1] / 2; } x = px - (px - x) * n / z; y = py - (py - y) * n / z; z = n; draw(say); }
@@ -2381,7 +2381,7 @@
     box.addEventListener('click', function (e) { if (Date.now() - dead < 350) { e.preventDefault(); e.stopPropagation(); } }, true);   // the end of a drag or of two fingers is not a click on the slide
     function key(e) {
       if (!pst.isConnected) return removeEventListener('keydown', key, true);
-      if (e.ctrlKey || e.metaKey || e.altKey || !pst.offsetWidth || e.target.closest && e.target.closest('input,textarea,select,[contenteditable],.cv')) return;
+      if (e.ctrlKey || e.metaKey || e.altKey || !pst.offsetWidth || e.target.closest && e.target.closest('input,textarea,select,[contenteditable],[role=separator],.cv')) return;
       if (e.key === '+' || e.key === '=') step(1); else if (e.key === '-' || e.key === '_') step(-1); else if (e.key === '0') step(0);
       else if (z > 1 && /^Arrow/.test(e.key) && (o.arrows || e.shiftKey)) { x += { ArrowLeft: 70, ArrowRight: -70 }[e.key] || 0; y += { ArrowUp: 70, ArrowDown: -70 }[e.key] || 0; draw(); } else return;   // the teacher's arrow keys change the slide; with Shift they move an enlarged one
       e.preventDefault(); e.stopPropagation();
@@ -2496,7 +2496,7 @@
     var SG = await signMedia(AUD);
     // ins: page-question slides from the private store put in after a slide (director 12 Dec 2026). {"16": 6} = six slides q/1…q/6 after
     // slide 16 of the deck as built; d.slides counts them. Everything else (sp, steps.json, audio, .bin) keeps the deck's own numbers.
-    var VM = null, QST = {}, XST = {};
+    var VM = null, QST = {}, XST = {}, XTX = null;
     // bnk: [at, n] = n Grammar/Vocabulary Bank pages (lessons/<id>/bk/1…n.webp) after slide "at" of the deck as built (and after
     // its page questions), director 12 Dec 2026; d.slides counts them too
     // hide: slides of the deck as built that are not shown (IF AI listening removed from English File, director 20 Dec 2026);
@@ -2519,6 +2519,7 @@
     if (d.mix) {
       VM = d.mix.slice();
       try { var xr = await fetch('/lessons/' + id + '/x/steps.json?v=' + d.xv); if (xr.ok) XST = await xr.json(); } catch (e) {}
+      if (d.xt) { wordFonts(); XTX = function () { return XTX.p || (XTX.p = fetch('/lessons/' + id + '/x/texts.json?v=' + d.xv).then(function (r) { if (!r.ok) throw new Error('texts'); return r.json(); }).then(function (j) { return j.s; }).catch(function (e) { XTX.p = null; throw e; })); }; XTX().catch(function () {}); }
       var A3 = {}; Object.keys(AUD).forEach(function (k) { if (k === '*') { A3[k] = AUD[k]; return; } var at3 = VM.indexOf(+k); if (at3 >= 0) A3[String(at3 + 1)] = AUD[k]; }); AUD = A3;
     }
     var fr = document.createElement('canvas'), fx; fr.width = d.w; fr.height = d.h; fx = fr.getContext('2d');   // the current frame, no watermark
@@ -2527,6 +2528,7 @@
       if (raw) { if (cache['o' + name]) return cache['o' + name]; } else if (cache[name]) return cache[name];
       var vn = name, vq = null;
       if (VM && !raw) { var mm = /^(\d+)(-\d+)?$/.exec(name), e0 = mm && VM[+mm[1] - 1]; if (typeof e0 === 'string') vq = e0 + (mm[2] || ''); else if (e0) name = e0 + (mm[2] || ''); }
+      if (vq && vq.charAt(0) === 'x' && XTX) { cache[vn] = XTX().then(function (T) { return wordSlide(T, vq.slice(1)); }); cache[vn].catch(function () { delete cache[vn]; }); return cache[vn]; }
       if (vq && vq.charAt(0) === 'x') { cache[vn] = (async function () { var rx = await fetch('/lessons/' + id + '/x/' + vq.slice(1) + '.webp?v=' + d.xv); if (!rx.ok) throw new Error('slide ' + vn); return createImageBitmap(await rx.blob()); })(); cache[vn].catch(function () { delete cache[vn]; }); return cache[vn]; }
       if (vq) { cache[vn] = (async function () { var bk = vq.charAt(0) === 'k', rq = await fetch('/api/school/media/lessons/' + id + (bk ? '/bk/' : '/' + QF + '/') + vq.slice(1) + '.webp?v=' + (bk ? (d.bkv || d.v) : QV)); if (!rq.ok) throw new Error('slide ' + vn); return createImageBitmap(await rq.blob()); })(); cache[vn].catch(function () { delete cache[vn]; }); return cache[vn]; }
       if (VM && !raw) { cache[vn] = img(name, true); cache[vn].catch(function () { delete cache[vn]; }); return cache[vn]; }
@@ -2616,21 +2618,37 @@
       if (!AU) { AU = document.createElement('div'); AU.className = 'paud'; pst.appendChild(AU); }
       var src = mediaSrc(a.f, d.v, SG);
       AU.className = 'paud' + (a.v ? ' pvid' : '');
-      AU.innerHTML = '<span>' + (a.v ? '🎬 ' : '🎧 ') + esc(audLabel(a)) + '</span>' + (a.v ? '<video controls autoplay playsinline src="' + src + '"></video>' : '<audio controls autoplay src="' + src + '"></audio>') +
+      var home = (a.v && cv.closest('.pcw')) || pst; if (AU.parentNode !== home) home.appendChild(AU);   // a video fills the slide, a recording stays a small bar
+      AU.innerHTML = '<span>' + (a.v ? '🎬 ' : '🎧 ') + esc(audLabel(a)) + '</span>' + (a.v ? '<video controls controlslist="nodownload" autoplay playsinline src="' + src + '"></video>' : '<audio controls autoplay src="' + src + '"></audio>') +
         '<button data-qr title="Play on a phone: QR code" aria-label="QR code">▦</button><button data-x aria-label="Close">×</button>';
-      AU.hidden = false; AU.dataset.f = a.f;
-      AU.querySelector('[data-x]').onclick = function (ev) { ev.stopPropagation(); AU.querySelector('audio,video').pause(); AU.hidden = true; var q = $('#pst .paud-qr'); if (q) q.remove(); if (opts.onAudio && !silent) opts.onAudio({ op: 'stop' }); };
+      AU.hidden = false; AU.dataset.f = a.f; AU.dataset.n = n; delete AU.dataset.shut;
+      AU.querySelector('[data-x]').onclick = function (ev) { ev.stopPropagation(); AU.querySelector('audio,video').pause(); AU.hidden = true; AU.dataset.shut = '1'; var q = $('#pst .paud-qr'); if (q) q.remove(); if (opts.onAudio && !silent) opts.onAudio({ op: 'stop' }); };
+      AU.querySelector('[data-qr]').onclick = function (ev) { ev.stopPropagation(); audQr(); };
+      AU.onclick = function (ev) { ev.stopPropagation(); };
       /* online lesson (director, 10 Dec 2026): the call does not carry this sound, so the teacher's play / pause / seek
          is sent to the students and their own browser plays the same track in step */
       var me = AU.querySelector('audio,video');
+      // a file that is not in the store (or can't be decoded) says so, instead of an empty box
+      // The clip is asked for again once by itself: a sign-in that ran out, or a lesson that was opened a moment ago. The place is kept.
+      var no = function (text) { if (!me.isConnected || AU.querySelector('.paud-no')) return; me.hidden = true; var x = document.createElement('div'); x.className = 'paud-no'; x.setAttribute('role', 'alert'); x.textContent = text + ' '; var ag = document.createElement('button'); ag.className = 'btn sm'; ag.textContent = 'Try again'; ag.onclick = function (ev) { ev.stopPropagation(); x.remove(); me.hidden = false; again(); }; x.appendChild(ag); AU.appendChild(x); };
+      var again = async function () { var t = me.currentTime || at, went = Date.now(), on = !me.paused || !me.readyState, r = await signMedia({ x: [a] }, 1); at = t; if (!me.isConnected) return;
+        if (r.no && r.no.indexOf(a.f) >= 0) return no('This video opens only for a class that uses this book.');
+        for (var k in r) if (k !== 'no') SG[k] = r[k];
+        me.src = mediaSrc(a.f, d.v, SG); me.addEventListener('loadedmetadata', function () { if (silent && on) at += (Date.now() - went) / 1000; if (at > 0 && Math.abs(me.currentTime - at) > 0.6) { me._led = Date.now(); me.currentTime = at; } if (on) { me._led = Date.now(); var p = me.play(); if (p && p.catch) p.catch(function () {}); } }, { once: true }); };
+      var at = 0, tried = 0; me.addEventListener('timeupdate', function () { if (me.currentTime > 0) at = me.currentTime; });
+      me.addEventListener('error', function () { if (Date.now() - tried > 60000) { tried = Date.now(); at = me.currentTime || at; return void setTimeout(again, 1200); } no('This ' + (a.v ? 'video' : 'recording') + ' could not be played. The connection may be weak, or the file is not uploaded yet.'); });
+      // a student's own play or pause is respected until the teacher presses something again (see audio)
+      me.addEventListener('playing', function () { if (me._sk && Date.now() - me._sk > 3000 && !me._pl) me._slow = true; me._pl = true; }); me.addEventListener('seeking', function () { me._pl = false; });
+      if (silent) me._led = 9e15;   // the teacher's command starts it, not the student
+      me.addEventListener('play', function () { if (Date.now() - (me._led || 0) > 800) me._own = true; }); me.addEventListener('pause', function () { if (!me.ended && Date.now() - (me._led || 0) > 800) me._own = true; });
       if (opts.onAudio && !silent) {
-        var tell = function (op) { opts.onAudio({ op: op, f: a.f, tr: a.t, l: a.l || '', v: a.v ? 1 : 0, t: me.currentTime, at: Date.now() }); };
-        me.addEventListener('play', function () { tell('play'); }); me.addEventListener('pause', function () { if (!me.ended) tell('pause'); });
+        // every 5 seconds the place is told again, so a student who joins late or comes back gets the clip too
+        var hb = setInterval(function () { if (!me.isConnected || !live) return clearInterval(hb); if (!AU.hidden && me.readyState && !me.ended && me.currentTime > 0) tell(me.paused ? 'pause' : 'play', 1); }, 5000);
+        var tell = function (op, again) { opts.onAudio({ hb: again ? 1 : 0, op: op, f: a.f, tr: a.t, l: a.l || '', v: a.v ? 1 : 0, t: me.currentTime, at: Date.now() }); };
+        me.addEventListener('play', function () { tell('play'); }); me.addEventListener('pause', function () { if (!me.ended && !AU.hidden) tell('pause'); });   // not after ×: this event comes late and opened the closed clip again for the students
         me.addEventListener('seeked', function () { tell(me.paused ? 'pause' : 'play'); });
       }
       return me;
-      AU.querySelector('[data-qr]').onclick = function (ev) { ev.stopPropagation(); audQr(); };
-      AU.onclick = function (ev) { ev.stopPropagation(); };
     }
     function audLabel(a) { return a.l || (a.v ? 'Video ' : 'Track ') + a.t; }
     /* QR code: the slide's audio and video on a phone (intellectfirst.com/me/#/play/<lesson>/<slide>; signed-in students) */
@@ -2644,16 +2662,26 @@
       pst.appendChild(m);
     }
     function audUi() {
-      var bar = document.querySelector('#pst .ptools'), L = (AUD[n] || AUD['*'] || []).filter(function (a, i, A) { return A.findIndex(function (b) { return b.f === a.f; }) === i; });   // '*': media for the whole lesson (on slides with no tracks of their own)
-      if (AU && !AU.hidden && !L.some(function (a) { return AU.dataset.f === a.f; })) { AU.querySelector('audio,video').pause(); AU.hidden = true; var q0 = $('#pst .paud-qr'); if (q0) q0.remove(); }
-      if (!bar) return; var old = bar.querySelector('[data-aud]'); if (old) old.remove();
-      if (!L.length) return;
-      var b = document.createElement('button'); b.dataset.aud = 1; b.title = 'Play the audio or video of this slide'; b.textContent = (L.every(function (a) { return a.v; }) ? '🎬 ' : '🎧 ') + L.map(function (a) { return a.v ? 'Video' : a.t; }).join(' · ');
-      b.onclick = function (ev) { ev.stopPropagation(); if (L.length === 1) return audPlay(L[0]); var m = document.createElement('div'); m.className = 'paud-pick';
-        m.innerHTML = L.map(function (a, i) { return '<button data-i="' + i + '">▶ ' + esc(audLabel(a)) + '</button>'; }).join('');
-        m.onclick = function (e2) { e2.stopPropagation(); var t = e2.target.closest('[data-i]'); if (t) audPlay(L[+t.dataset.i]); m.remove(); };
-        var o = $('#pst .paud-pick'); if (o) o.remove(); $('#pst').appendChild(m); };
-      bar.insertBefore(b, bar.children[1]);
+      var once = function (a, i, A) { return A.findIndex(function (b) { return b.f === a.f; }) === i; }, all = AUD['*'] || [], own = (AUD[n] || []).filter(once);
+      var L = own.length ? own : all.filter(once);   // '*': media for the whole lesson (on slides with no tracks of their own)
+      var B = own.length ? all.filter(function (a) { return a.b && !own.some(function (o) { return o.f === a.f; }); }).filter(once) : [];   // b: a clip of the coursebook lesson, offered on every slide
+      var on = AU && !AU.hidden && AU.dataset.f, clip = on && all.some(function (a) { return a.b && a.f === on; });
+      // a clip of the whole lesson covers the slide, so turning the page closes it
+      if (on && (!L.concat(B).some(function (a) { return on === a.f; }) || (clip && +AU.dataset.n !== n))) { AU.querySelector('audio,video').pause(); AU.hidden = true; var q0 = $('#pst .paud-qr'); if (q0) q0.remove(); }
+      var bar = document.querySelector('#pst .ptools'); if (!bar) return;
+      bar.querySelectorAll('[data-aud],[data-vids]').forEach(function (x) { x.remove(); }); var o0 = $('#pst .paud-pick'); if (o0) o0.remove();
+      var add = function (L, key, text) {
+        if (!L.length) return;
+        var b = document.createElement('button'); b.dataset[key] = 1; b.title = key === 'vids' ? 'The coursebook videos of this lesson' : 'Play the audio or video of this slide'; b.textContent = text;
+        b.onclick = function (ev) { ev.stopPropagation(); var o = $('#pst .paud-pick'); if (o) { o.remove(); if (o.dataset.k === key) return; }   // the same button again closes its list
+          if (L.length === 1) return audPlay(L[0]); var m = document.createElement('div'); m.className = 'paud-pick'; m.dataset.k = key;
+          m.innerHTML = L.map(function (a, i) { return '<button data-i="' + i + '">▶ ' + esc(audLabel(a)) + '</button>'; }).join('');
+          m.onclick = function (e2) { e2.stopPropagation(); var t = e2.target.closest('[data-i]'); if (t) audPlay(L[+t.dataset.i]); m.remove(); };
+          $('#pst').appendChild(m); };
+        bar.insertBefore(b, bar.children[1]);
+      };
+      add(B, 'vids', '🎬 Videos (' + B.length + ')');
+      add(L, 'aud', L.length > 2 && L.every(function (a) { return a.v; }) ? '🎬 Videos (' + L.length + ')' : (L.every(function (a) { return a.v; }) ? '🎬 ' : '🎧 ') + L.map(function (a) { return a.v ? 'Video' : a.t; }).join(' · '));
     }
     if (d.store || d.aud) cv.addEventListener('mousemove', function (e) { cv.style.cursor = audHit(e) ? 'pointer' : ''; });
     var qrGo = qrLinks(d);
@@ -2682,15 +2710,21 @@
       cv.onclick = function (e) { var a = audHit(e); if (a) audPlay(a); };   // students can play the slide's audio themselves
       set(n, 0);
       // the teacher's audio, played here in step (see onAudio)
-      var audio = function (m) {
+      var lags = [], audio = function (m) {
         if (m.op === 'stop') { if (AU && !AU.hidden) { AU.querySelector('audio,video').pause(); AU.hidden = true; } return; }
         if (!m.f) return;
+        if (m.hb && AU && AU.dataset.f === m.f && (AU.dataset.shut || (!AU.hidden && AU.querySelector('audio,video')._own))) return;
         var el = AU && !AU.hidden && AU.dataset.f === m.f ? AU.querySelector('audio,video') : audPlay({ f: m.f, t: m.tr, l: m.l, v: m.v }, true);
         if (!el) return;
-        var t = (m.t || 0) + (m.op === 'play' ? Math.max(0, Math.min(5, (Date.now() - (m.at || Date.now())) / 1000)) : 0);
-        var go = function () { try { if (Math.abs(el.currentTime - t) > 0.6) el.currentTime = t; } catch (e) {}
-          if (m.op === 'pause') return el.pause();
-          var p = el.play(); if (p && p.catch) p.catch(function () { if (AU.querySelector('.paud-tap')) return; var b = document.createElement('button'); b.className = 'paud-tap'; b.textContent = '🔊 Tap to hear the audio'; b.onclick = function (ev) { ev.stopPropagation(); b.remove(); el.play().catch(function () {}); }; AU.appendChild(b); }); };
+        // two devices never show the same time: the quickest of the last messages is taken as "no delay", the rest counts from there
+        var got = Date.now(), late = 0; if (m.at) { lags.push(got - m.at); if (lags.length > 6) lags.shift(); late = Math.max(0, Math.min(5000, got - m.at - Math.min.apply(null, lags))); }
+        if (!m.hb) el._own = false;
+        var go = function () { var t = (m.t || 0) + (m.op === 'play' ? (late + Date.now() - got) / 1000 : 0); el._led = Date.now(); if (m.hb && el.ended) return;
+          // a weak connection: every jump starts the loading again, so while the clip is still loading it is left alone, and after a slow jump for 30 seconds
+          var leave = m.hb && el._sk && (el.readyState < 3 || (el._slow && Date.now() - el._sk < 30000));
+          try { if (!leave && Math.abs(el.currentTime - t) > (m.hb ? 1 : 0.6)) { el.currentTime = t; el._sk = Date.now(); el._slow = false; } } catch (e) {}
+          if (m.op === 'pause') return el.pause(); if (m.hb && !el.paused) return;
+          var p = el.play(); if (p && p.catch) p.catch(function () { if (AU.querySelector('.paud-tap')) return; var b = document.createElement('button'); b.className = 'paud-tap'; b.textContent = '🔊 Tap to hear the audio'; b.onclick = function (ev) { ev.stopPropagation(); b.remove(); el._led = Date.now(); el.play().catch(function () {}); }; AU.appendChild(b); }); };
         if (el.readyState >= 1) go(); else el.addEventListener('loadedmetadata', go, { once: true });
       };
       return { set: set, stop: function () { live = false; if (ZM) ZM.stop(); }, ink: function (m) { if (ink) ink.apply(m); }, allow: function (on) { if (ink) ink.allow(on); }, audio: audio };
@@ -2703,7 +2737,7 @@
     if ($('#pf') && !opts.noFs) $('#pf').onclick = function () { fsToggle(stage); };
     ink = inkLayer(d, $('#pst'), stage, function () { return n; }, { emit: opts.onInk, live: !!opts.onAllow, onAllow: opts.onAllow, allowed0: opts.allowed });
     document.onkeydown = function (e) {
-      if (!document.getElementById('pc') || /input|textarea/i.test(e.target.tagName)) return;
+      if (!document.getElementById('pc') || /input|textarea|audio|video/i.test(e.target.tagName)) return;   // Space and the arrows belong to the player while it has the focus
       if (ink && ink.key(e)) return;
       if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].indexOf(e.key) >= 0) { e.preventDefault(); fwd(); }
       else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].indexOf(e.key) >= 0) { e.preventDefault(); back(); }
@@ -2728,7 +2762,7 @@
      answer; a page that was opened before a release then loads the new player by itself, so nobody teaches with an old one.
      CVFIT: what this page gives a player (the call of mount in openCanvas). A player that needs more has a higher number in
      "needs"; then this page keeps the player it has and the teacher is asked to reload. */
-  var CVER = '8', CVFIT = 4, CVP = {};
+  var CVER = '9', CVFIT = 4, CVP = {};
   async function loadCanvas() {   // the player of version CVER, or the one this page already has
     var v = CVER, src = '/me/canvas.js?v=' + v, last = window.IFCanvas; if (CVP[v]) return CVP[v];
     try { await loadJs(src); } catch (e) { if (!last) throw e; }
@@ -2771,10 +2805,32 @@
     try { var pr = req.call(el); if (pr && pr.then) pr.then(function () { try { if (el !== document.documentElement && !el.classList.contains('room') && ROT_MQ && ROT_MQ.matches && screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(function () {}); } catch (e2) {} }, fallback); } catch (e) { fallback(); }
   }
   function leaveRoom() { if (ROOM && ROOM.ui) ROOM.ui.destroy(); document.body.classList.remove('inroom', 'fsx-on'); document.querySelectorAll('.fsx').forEach(function (x) { x.classList.remove('fsx'); }); if (!ROOM) return; clearInterval(ROOM.hereT); clearInterval(ROOM.permT); clearInterval(ROOM.stateT); try { ROOM.deck && ROOM.deck.stop(); ROOM.canvas && ROOM.canvas.stop(); } catch (e) {} try { ROOM.client && ROOM.client.close(); } catch (e) {} try { if (ROOM.jitsi) { ROOM.jitsi.executeCommand('hangup'); var J0 = ROOM.jitsi; setTimeout(function () { try { J0.dispose(); } catch (e) {} }, 300); } } catch (e) {} ROOM = null; }
+  /* larger-text slides (tools/slides/slide_text.py): the words are text, drawn here over a drawing that lessons share; a slide costs a few KB */
+  var WF = null, WART = {}, WN = ['Carlito-Regular', 'Carlito-Bold', 'Carlito-Italic', 'Carlito-BoldItalic', 'Caladea-Regular', 'Caladea-Bold', 'Caladea-Italic', 'Caladea-BoldItalic'];
+  function wordFonts() {      // our own two fonts; without them (blocked, very old browser) the words come in the device's fonts, fitted to the same width
+    if (!WF) WF = Promise.race([new Promise(function (d) { setTimeout(d, 8000); }), Promise.all(WN.map(function (n, i) { try { var f = new FontFace('IFslide' + i, 'url(/lessons/x-art/fonts/' + n + '.woff2)', { weight: i & 1 ? 'bold' : 'normal', style: i & 2 ? 'italic' : 'normal' }); document.fonts.add(f); return f.load().catch(function () { }); } catch (e) { return null; } }))]);
+    return WF;
+  }
+  function wordArt(k) {
+    if (!WART[k]) { WART[k] = fetch('/lessons/x-art/' + k + '.webp').then(function (r) { if (!r.ok) throw new Error('drawing ' + k); return r.blob(); }); WART[k].catch(function () { delete WART[k]; }); }
+    return WART[k].then(function (b) { return createImageBitmap(b); });
+  }
+  async function wordSlide(T, name) {
+    var e = T[name], b0 = T[name.split('-')[0]]; if (!e) throw new Error('slide ' + name);
+    var r = e.b || [0, 0, 2880, 1620], got = await Promise.all([wordArt(e.a || b0.a), wordFonts()]), art = got[0], c = document.createElement('canvas'), g, k = art.width / 2880; c.width = r[2]; c.height = r[3]; g = c.getContext('2d');
+    if (e.a) g.drawImage(art, 0, 0, r[2], r[3]); else g.drawImage(art, r[0] * k, r[1] * k, r[2] * k, r[3] * k, 0, 0, r[2], r[3]);
+    if (art.close) art.close();
+    g.textBaseline = 'alphabetic';
+    e.t.forEach(function (l) {
+      g.font = (l[0] & 2 ? 'italic ' : '') + (l[0] & 1 ? 'bold ' : '') + l[1] + 'px IFslide' + l[0] + (l[0] > 3 ? ', Cambria, Georgia, serif' : ', Calibri, Arial, sans-serif'); g.fillStyle = '#' + l[2];
+      for (var i = 0; i < l[4].length; i += 3) (function (w) { var m = g.measureText(w[2]).width, q = m ? w[1] / m : 1; g.save(); g.translate(w[0], l[3]); if (Math.abs(q - 1) > .004) g.scale(q, 1); g.fillText(w[2], 0, 0); g.restore(); })(l[4].slice(i, i + 3));
+    });
+    var o = await createImageBitmap(c); c.width = c.height = 0; return o;
+  }
   async function vRoom(classId, deckId) {
     setNav('classroom'); if (!role()) return go('#/');
     leaveRoom(); document.body.classList.add('inroom');   // the AI assistant button stays out of the lesson
-    view.innerHTML = '<p style="margin-top:30px"><span class="spin"></span></p>';
+    view.innerHTML = '<p class="rm-open" role="status"><span class="spin"></span> Opening the classroom…</p>'; var ixP = lessonsIndex().catch(function () { LESSONS = null; return null; });   // the list of lessons loads together with the class, not after it
     /* IF Call (11 Dec 2026): opening the room from ru.intellectfirst.com switches the class to the call that works in Russia */
     var RUQ = /^ru\./.test(location.hostname) ? '&ru=1' : '';
     var L; try { L = await api('classroom/live?class=' + encodeURIComponent(classId) + RUQ); } catch (e) { view.innerHTML = '<div class="empty" style="margin-top:30px">This online room was not found. <a href="#/classroom">Back</a></div>'; return; }
@@ -2783,7 +2839,9 @@
     var IC = { mic: sv('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>'), micOff: sv('<path d="M3 3l18 18M9 9v2a3 3 0 0 0 5 2.2M15 9.3V6a3 3 0 0 0-5.7-1.3M5 11a7 7 0 0 0 11.5 5.4M19 11a7 7 0 0 1-.6 2.8M12 18v3"/>'),
       cam: sv('<rect x="3" y="6" width="13" height="12" rx="3"/><path d="M16 10l5-3v10l-5-3"/>'), link: sv('<path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/>'), end: sv('<path d="M3 14.5c5-4.7 13-4.7 18 0l-2.4 2.4-3.3-1.6v-2.6a12 12 0 0 0-6.6 0v2.6l-3.3 1.6z"/>'), scr: sv('<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M12 13V7M9 10l3-3 3 3"/>'), camOff: sv('<path d="M3 3l18 18M16 16v0a3 3 0 0 1-3 2H6a3 3 0 0 1-3-3V9a3 3 0 0 1 2-2.8M9 6h4a3 3 0 0 1 3 3v1l5-3v10"/>'),
       chat: sv('<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"/>'), re: sv('<path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/>'), sz: sv('<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>'), min: sv('<path d="M5 12h14"/>'), rec: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.5" fill="#ff5a5f"/></svg>', stop: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/></svg>' };
-    var c = L.class, teach = L.teacher, idx = await lessonsIndex(), R = ROOM = { deck: null, id: null, client: null, ch: null, jitsi: null };
+    var c = L.class, teach = L.teacher, idx = await ixP;
+    if (!idx) { view.innerHTML = '<div class="empty" style="margin-top:30px">The classroom could not load. Check the internet and try again.<br><button type="button" class="btn" id="rretry" style="margin-top:14px">Try again</button></div>'; $('#rretry').onclick = function () { vRoom(classId, deckId); }; return; }
+    var R = ROOM = { deck: null, id: null, client: null, ch: null, jitsi: null };
     var bkOfClass = (ME.books || []).filter(function (b) { return b.id === c.bookId; })[0];
     var decks = idx.decks.concat.apply(idx.decks, [c.deckBook].concat(c.deckBooks || []).filter(function (b, i, l) { return idx.live[b] && l.indexOf(b) === i; }).map(function (b) { return idx.live[b]; })), mineFirst = decks.filter(function (d) { return c.deckBook ? d.book === c.deckBook : bkOfClass && bookOf(d.book) && bookOf(d.book).title === bkOfClass.title; });
     var bookName = function (k) { var b = bookOf(k); return b ? b.title : k; };
@@ -4785,10 +4843,12 @@
   /* bb [at, n]: n Grammar/Vocabulary Bank slides were put in at slide at (12 Dec 2026); audio.json keeps the old slide numbers */
   /* signed links for the lesson's audio and video (12 Dec 2026): inside the Telegram Mini App the sign-in travels in a
      header that <audio> and <video> cannot send, so they get links that work for 6 hours */
-  async function signMedia(A) {
+  async function signMedia(A, all) {   // all: also "no", the clips this person may not play now (lib/clips.mjs)
     var keys = []; Object.keys(A || {}).forEach(function (k) { (A[k] || []).forEach(function (a) { if (a && a.f && keys.indexOf(a.f) < 0) keys.push(a.f); }); });
     if (!keys.length) return {};
-    try { var r = await api('media-sign', { method: 'POST', body: { keys: keys } }); return (r && r.s) || {}; } catch (e) { return {}; }
+    try { var r = await api('media-sign', { method: 'POST', body: { keys: keys } }); var S = (r && r.s) || {}; if (all) S.no = r.no;
+      else if (r && r.gone && r.gone.length) Object.keys(A).forEach(function (k) { A[k] = A[k].filter(function (a) { return r.gone.indexOf(a.f) < 0; }); if (!A[k].length) delete A[k]; });   // a clip that is not on the site gets no button
+      return S; } catch (e) { return {}; }
   }
   function mediaSrc(f, v, SG) { return '/api/school/media/' + esc(f) + '?v=' + esc(v) + (SG && SG[f] ? '&s=' + esc(SG[f]) : ''); }
   function audShift(A, d) {
@@ -4815,7 +4875,7 @@
     var item = function (a) { var src = mediaSrc(a.f, d.v, SG); return '<div class="play-it"><b>' + (a.v ? '🎬 ' : '🎧 ') + esc(a.l || (a.v ? 'Video ' : 'Track ') + a.t) + '</b>' + (a.v ? '<video controls playsinline preload="metadata" src="' + src + '"></video>' : '<audio controls preload="none" src="' + src + '"></audio>') + '</div>'; };
     var bk = bookOf(d.book), mine = (A[here] || []).filter(function (a) { if (seen[a.f]) return false; seen[a.f] = 1; return true; });
     if (!mine.length && A['*']) mine = A['*'].filter(function (a) { if (seen[a.f]) return false; seen[a.f] = 1; return true; });
-    var rest = []; keys.forEach(function (k) { if (k === here) return; A[k].forEach(function (a) { if (!seen[a.f]) { seen[a.f] = 1; rest.push(a); } }); });
+    var rest = []; keys.concat(A['*'] ? ['*'] : []).forEach(function (k) { if (k === here) return; A[k].forEach(function (a) { if (!seen[a.f]) { seen[a.f] = 1; rest.push(a); } }); });
     view.innerHTML = '<div class="play"><small>' + esc(bk ? bk.title : '') + ' · ' + esc(d.unit) + '</small><h2>' + esc(d.title) + '</h2>' + mine.map(item).join('') +
       (rest.length ? '<details' + (mine.length ? '' : ' open') + '><summary>All audio and video of this lesson (' + rest.length + ')</summary>' + rest.map(item).join('') + '</details>' : '') + '</div>';
   }

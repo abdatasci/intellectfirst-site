@@ -38,7 +38,7 @@
 
   // teacher profiles
   var bio = $('bio'), who = null;
-  var P = { abdoulie: ['teacher_abdoulie_role', 'teacher_abdoulie_desc', 'teacher_abdoulie_philosophy'], aitach: ['teacher_aitach_role', 'teacher_aitach_desc'], alina: ['teacher_alina_role', 'teacher_alina_desc', 'teacher_alina_philosophy'], olya: ['teacher_olya_role', 'teacher_olya_desc'] };
+  var P = { abdoulie: ['teacher_abdoulie_role', 'teacher_abdoulie_desc', 'teacher_abdoulie_philosophy'], aitach: ['teacher_aitach_role', 'teacher_aitach_desc'], alina: ['teacher_alina_role', 'teacher_alina_desc', 'teacher_alina_philosophy'] };
   all('[data-bio]').forEach(function (b) {
     b.onclick = function () {
       var k = P[b.dataset.bio], im = b.querySelector('img'); who = b;

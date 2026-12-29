@@ -4,7 +4,7 @@
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import assert from 'node:assert/strict';
 const { chromium } = await import(process.env.PLAYWRIGHT || 'playwright');
 const ROOT = path.resolve('dist'), SHOTS = (process.argv.find(a => a.startsWith('--shots=')) || '').slice(8); if (SHOTS) fs.mkdirSync(SHOTS, { recursive: true });
-const decks = ['index', 'index-more'].flatMap(f => JSON.parse(fs.readFileSync(`lessons/${f}.json`)).decks).filter(d => d.mix);
+const decks = ['index', 'index-more'].flatMap(f => JSON.parse(fs.readFileSync(`lessons/${f}.json`)).decks).filter(d => d.mix && d.min);   // the young learners lessons; other courses with their own running order: play-review.mjs
 // 1. files: every new slide and click patch of every deck exists, the running order is complete
 for (const d of decks) {
   const x = `lessons/${d.id}/x/`, st = JSON.parse(fs.readFileSync(x + 'steps.json')), own = d.mix.filter(e => typeof e === 'string').map(e => +e.slice(1));

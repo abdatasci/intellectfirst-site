@@ -327,6 +327,10 @@ li.cv-ghost{display:flex;align-items:center}li.cv-ghost button{display:none}
 @container cv (max-width:560px) and (max-height:560px){   /* a small phone: the film takes nearly all the room, so the film and the task scroll together */
   .has-vid .cv-mid{display:block;overflow:auto;overscroll-behavior:contain}.has-vid .cv-body{overflow:visible}
 }
+@container cv (min-width:561px) and (max-width:819.9px) and (max-height:560px){   /* a phone on its side, or a tablet with the chat open: the film beside its task, not over it */
+  .has-vid .cv-mid{flex-direction:row}.has-vid .cv-vid{width:48%;padding:10px 0 10px 16px;overflow:auto}.has-vid .cv-yt{min-height:0;max-height:max(120px,54cqh)}.has-vid .cv-yt:has(iframe){min-height:200px}.has-vid .cv-sheet{padding:10px 16px 14px}
+  .has-vid .cv-head{flex-wrap:wrap;gap:8px}.has-vid .cv-head>div:first-child{flex:1 1 100%}.has-vid .cv-dots{margin:0 auto -4px -6px}.has-vid :is(.cv-two,.cv-split){grid-template-columns:minmax(0,1fr)!important}
+}
 @container cv (max-width:560px) and (max-height:500px){
   .cv-pod{padding:6px 8px;gap:0 8px}.cv-pm{flex-basis:120px}.cv-pod .cv-pm:not(.cv-own) .cv-by{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14.5px}.cv-ps input{height:32px}.cv-pod .cv-vol input{height:28px}   /* the podcast in two short rows, so that the task keeps its room */
 }
