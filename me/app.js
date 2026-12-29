@@ -2073,6 +2073,7 @@
     var cover = function (b) { var g = groupOf(b); return '<div class="cover3d g' + g + '"><i></i><b>' + esc(bname(b)) + '</b><small>' + esc(GROUPS[g][0]) + '</small></div>'; };
     var deckHTML = function (d, sub) { if (d.live) return '<div class="deck"><b>' + esc(d.unit) + '</b><span>' + esc(d.title) + '</span><small>' + esc(sub || deckSize(d)) + '</small></div>'; return '<a class="deck" href="#/present/' + d.id + '"><b>' + esc(d.unit) + '</b><span>' + esc(d.title) + '</span><small>' + esc(sub || d.slides + (d.min ? ' slides · ' + d.min + ' min' : ' slides') + '') + '</small></a>'; };
     /* The Activity Lab of a course: the earlier video lessons, by unit. They keep their own ids, slides, worksheets and ticks. */
+    var showOld = false;
     var labHTML = function (book) {
       if (!one || !staff()) return '';
       var from = Object.keys(one.books).filter(function (k) { return one.books[k] === book; })[0], list = from && byBook[from] || []; if (!list.length) return '';
@@ -2081,18 +2082,21 @@
       var K = pick('K'), L = pick('L'), P = pick('R');
       var mats = MATERIALS.filter(function (m) { return m.book === from; }).map(function (m) { return '<div class="row" style="gap:8px;flex-wrap:wrap;margin:8px 0">' + matBtn(m.booklet, '📘 Earlier booklet (PDF)') + matBtn(m.booklet + '-key', '🔑 Earlier answer keys (PDF)') + '</div>'; }).join('');
       return '<section id="gelab" style="margin-top:28px"><h3 style="margin:0 0 4px">Activity Lab</h3><p class="small">Optional activities for each unit. A lesson from the Lab gets its own ✓. It never counts as one of the ' + byBook[book].length + ' lessons of the course.</p>' +
-        (K.length ? '<h4 style="margin:14px 0 6px">Extra grammar for this level (' + K.length + ')</h4><div class="decks">' + K.map(card).join('') + '</div>' : '') +
         (L.length ? '<h4 style="margin:14px 0 6px">More to talk about (' + L.length + ')</h4><div class="decks">' + L.map(card).join('') + '</div>' : '') +
-        '<details id="gewas"' + (earlier ? ' open' : '') + ' style="margin-top:16px"><summary style="cursor:pointer;font-weight:700">All ' + list.length + ' earlier video lessons, in their old order</summary><p class="small">' + P.length + ' of them repeat a topic that the course already has. They all still open, and classes that use this book keep it.</p>' + mats +
-        '<div class="decks">' + list.map(function (d) { return deckHTML(d, one.lessons[d.id] && one.lessons[d.id][1] === 'R' ? 'Now in ' + one.lessons[d.id][0].split('-').pop().toUpperCase() : ''); }).join('') + '</div>' + (list.some(function (d) { return d.ws; }) ? '<p class="small" style="margin-top:10px"><b>Worksheets (PDF, to print):</b> ' + list.filter(function (d) { return d.ws; }).map(function (d) { return '<a href="#" data-mat="' + d.id + '-worksheet">' + esc(d.unit) + '</a>' + (d.wk ? ' (<a href="#" data-mat="' + d.id + '-key">key</a>)' : ''); }).join(' · ') + '</p>' : '') + '</details></section>';
+        (K.length ? '<h4 style="margin:14px 0 6px">More grammar practice (' + K.length + ')</h4><p class="small">The course teaches this grammar in its own lessons. These are a second look at it.</p><div class="decks">' + K.map(card).join('') + '</div>' : '') +
+        // Lessons that repeat the course stay out of the normal pages: only on request, or when somebody comes by the old address of the book
+        '<div id="gewas" style="margin-top:16px">' + (earlier || showOld ? '<h4 style="margin:0 0 6px">Earlier video lessons, in their old order (' + list.length + ')</h4><p class="small">' + P.length + ' of them repeat a topic of the course and are marked. They all still open, and classes that use this book keep it.</p>' + mats +
+        '<div class="decks">' + list.map(function (d) { return deckHTML(d, one.lessons[d.id] && one.lessons[d.id][1] === 'R' ? 'Repeats ' + one.lessons[d.id][0].split('-').pop().toUpperCase() : ''); }).join('') + '</div>' + (list.some(function (d) { return d.ws; }) ? '<p class="small" style="margin-top:10px"><b>Worksheets (PDF, to print):</b> ' + list.filter(function (d) { return d.ws; }).map(function (d) { return '<a href="#" data-mat="' + d.id + '-worksheet">' + esc(d.unit) + '</a>' + (d.wk ? ' (<a href="#" data-mat="' + d.id + '-key">key</a>)' : ''); }).join(' · ') + '</p>' : '')
+          : '<button type="button" class="btn ghost sm" id="geold">Show the earlier book' + (P.length ? ' and ' + P.length + ' repeated lessons' : '') + '</button>') + '</div></section>';
     };
     var drawLib = function () {
       var gS = $('#libg'), kS = $('#libk'), out = $('#libd'), q = $('#libq'); if (!gS) return;
       if (!book) { out.innerHTML = '<div class="empty" style="margin-top:14px">Your course book appears here once your course or class is set. Ask your teacher.</div>'; return; }
       var t = q.value.trim().toLowerCase();
       if (t) {
-        var ws = t.split(/\s+/), hit = idx.decks.filter(function (d) { if (!staff() && ids.indexOf(d.book) < 0) return false; if (d.book === 'b-ielts' && byBook['b-ielts'].indexOf(d) < 0) return false; var hay = (bname(d.book) + ' ' + d.unit + ' ' + d.title).toLowerCase(); return ws.every(function (w) { return hay.indexOf(w) >= 0; }); }).slice(0, 80);
-        out.innerHTML = '<p class="small" style="margin:14px 0 8px">' + hit.length + (hit.length === 80 ? '+' : '') + ' lessons found</p>' + (hit.length ? '<div class="decks">' + hit.map(function (d) { return deckHTML(d, bname(d.book)); }).join('') + '</div>' : '<div class="empty">Nothing found for “' + esc(q.value) + '”.</div>');
+        var ws = t.split(/\s+/), hit = idx.decks.filter(function (d) { if (!staff() && ids.indexOf(d.book) < 0) return false; if (d.book === 'b-ielts' && byBook['b-ielts'].indexOf(d) < 0) return false; var hay = (bname(d.book) + ' ' + d.unit + ' ' + d.title).toLowerCase(); return ws.every(function (w) { return hay.indexOf(w) >= 0; }); }), again = function (d) { return staff() && one && one.lessons[d.id] && one.lessons[d.id][1] === 'R'; };
+        hit = hit.filter(function (d) { return !again(d); }).concat(hit.filter(again)).slice(0, 80);
+        out.innerHTML = '<p class="small" style="margin:14px 0 8px">' + hit.length + (hit.length === 80 ? '+' : '') + ' lessons found</p>' + (hit.length ? '<div class="decks">' + hit.map(function (d) { return deckHTML(d, bname(d.book) + (again(d) ? ' · repeats ' + one.lessons[d.id][0].split('-').pop().toUpperCase() : '')); }).join('') + '</div>' : '<div class="empty">Nothing found for “' + esc(q.value) + '”.</div>');
         return tilt();
       }
       if (!idx.live[book]) lsSet('ifc:book', book);
@@ -2102,6 +2106,7 @@
         (REPLACED_BY[book] && byBook[REPLACED_BY[book]] ? '<div class="empty" style="margin:12px 0;text-align:left">These slides and this coursebook are being replaced by <b>' + esc(bname(REPLACED_BY[book])) + '</b> (' + byBook[REPLACED_BY[book]].length + ' lessons ready so far). The course in the IF App stays. <a href="#/classroom/' + REPLACED_BY[book] + '">Open the new lessons →</a></div>' : '') +
         (byBook[book].some(function (d) { return d.ws; }) ? '<div class="empty" style="margin:12px 0;text-align:left">' + MATERIALS.filter(function (m) { return m.book === book; }).map(function (m) { return '<div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:8px">' + matBtn(m.booklet, '📘 Student booklet: all ' + byBook[book].filter(function (d) { return d.ws; }).length + ' worksheets (PDF)') + (staff() ? matBtn(m.booklet + '-key', '🔑 Answer keys, for teachers (PDF)') : '') + '</div>'; }).join('') + '<b>Worksheets (PDF, to print):</b> ' + byBook[book].filter(function (d) { return d.ws; }).map(function (d) { return '<a href="#" data-mat="' + d.id + '-worksheet">' + esc(d.unit + ' ' + d.title) + '</a>' + (d.wk && staff() ? ' (<a href="#" data-mat="' + d.id + '-key">answer key</a>)' : ''); }).join(' · ') + '</div>' : '') +
         '<div class="decks">' + byBook[book].map(function (d) { return deckHTML(d); }).join('') + '</div>' + labHTML(book);
+      var old = $('#geold'); if (old) old.onclick = function () { showOld = true; drawLib(); };
       wirePdf(); tilt();
     };
     var fillBooks = function () { var g = +$('#libg').value; $('#libk').innerHTML = booksIn(g).map(function (b) { return '<option value="' + b + '"' + (b === book ? ' selected' : '') + '>' + esc(bname(b)) + ' · ' + byBook[b].length + '</option>'; }).join(''); if (groupOf(book) !== g) book = booksIn(g)[0]; };
