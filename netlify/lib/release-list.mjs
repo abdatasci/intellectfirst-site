@@ -507,19 +507,19 @@ export const RELEASE = {
    "size": 1626510
   },
   "it13-b2-booklet-key": {
-   "v": "4fc50bb0512dc2fd",
+   "v": "0ff1988dfff2ebce",
    "n": 4,
-   "size": 14746029
+   "size": 15838185
   },
   "it13-b2-booklet": {
-   "v": "3422b94e853297ab",
+   "v": "7f0b797fd2f92fee",
    "n": 5,
-   "size": 18016339
+   "size": 18014776
   },
   "it13-b2-tests-key": {
-   "v": "86b1a99cea0c9283",
+   "v": "a657a9b294e8faf3",
    "n": 2,
-   "size": 4788770
+   "size": 4788881
   }
  },
  "files": {
@@ -1923,17 +1923,17 @@ export const RELEASE = {
   "e7a58aa4c0a5740d4641d977b6d0490f2d92a82f578939cad0a7f339cd4f84c9": "class-materials/ge-c2-booklet~777f9159cf8a1b71~2",
   "7ad86d6c6d0e7201dc6397e57124e70bb23c8173402fe6a38e2bbb870873cf46": "class-materials/ge-c2-booklet~777f9159cf8a1b71~3",
   "4ecf34afac3210e3c2286adbf9fd72726874ff5bd2fee712fd4d5cecb6fb14d4": "class-materials/ge-c2-tests-key~4ecf34afac3210e3~0",
-  "42a235d726446f76f8a8a08244afe0802f3507655be70489cfaebe77b3aa545a": "class-materials/it13-b2-booklet-key~4fc50bb0512dc2fd~0",
-  "a9830ba3bc69924bd89adc6194d532fffb62ea6a7c582071f3d7681d5e4f68dd": "class-materials/it13-b2-booklet-key~4fc50bb0512dc2fd~1",
-  "e9ea8206662b3168d0e99f0fcf23e2da154f11e631a9b3a269021616203607cb": "class-materials/it13-b2-booklet-key~4fc50bb0512dc2fd~2",
-  "1fae5bd64de37bbc3f8d04440fcd38002511fd59723dc338a4d9d944d7bd845c": "class-materials/it13-b2-booklet-key~4fc50bb0512dc2fd~3",
-  "cbb37e2990361523a8cdb628bc75226dd742f1d96a36995f2b4c2af3c5fbd2a4": "class-materials/it13-b2-booklet~3422b94e853297ab~0",
-  "627a272d6c1f56d948da4117255118d937905766c58353a014c4a5c6c411ef90": "class-materials/it13-b2-booklet~3422b94e853297ab~1",
-  "fa6b79f233dc6eade48ac43b807572451237c3026220d812b67f4ea2d0a0ce3a": "class-materials/it13-b2-booklet~3422b94e853297ab~2",
-  "233e2f86ca882ed0d1e541b5257082954f0b752771da4f4ebce127f71faf7b3f": "class-materials/it13-b2-booklet~3422b94e853297ab~3",
-  "835b47b7667b3aea1cee939e94c6a6843f21c7ebf0be350771b07c18883f05ab": "class-materials/it13-b2-booklet~3422b94e853297ab~4",
-  "10d85fe3b7990b07fc2f0a8c1b8df1111f244fe6754fa6b475093b08d9216908": "class-materials/it13-b2-tests-key~86b1a99cea0c9283~0",
-  "f026b7e67456002ada6551778355ca25be836eccf6aec743a1701310a5149f03": "class-materials/it13-b2-tests-key~86b1a99cea0c9283~1"
+  "f0055911bd1bf593597cc3bfb80ee48bad06b08f4f7340b3bc2bbf8e9fd8d501": "class-materials/it13-b2-booklet-key~0ff1988dfff2ebce~0",
+  "466d4a15cb462d3c14ae67bd05abedcc5667e00e5fcd9636d219f16cfbb5621b": "class-materials/it13-b2-booklet-key~0ff1988dfff2ebce~1",
+  "a16deb7e7ae1229a6f43d870f0246d06ec1264ee5fc8b4ff4445d1014cdaebb4": "class-materials/it13-b2-booklet-key~0ff1988dfff2ebce~2",
+  "8790504affc3364589447702194d437bac328f02e803f1b1464449813cafab29": "class-materials/it13-b2-booklet-key~0ff1988dfff2ebce~3",
+  "f7f2ae809950ef64e243131a1ee1707a0d7f4f262b2ce3ff9cfec2b8b008e4cc": "class-materials/it13-b2-booklet~7f0b797fd2f92fee~0",
+  "c7088b9dd142ae27e2320587b713712490d428be0c88d0910809020e8cf75714": "class-materials/it13-b2-booklet~7f0b797fd2f92fee~1",
+  "ea30b30d294e409a83afe385a158e07744b41ec6dac5feda7855b430c5cfd265": "class-materials/it13-b2-booklet~7f0b797fd2f92fee~2",
+  "b57f40942626332bfcabaff3675e37ae5d10e6a96c1480d8e6121d62de556e32": "class-materials/it13-b2-booklet~7f0b797fd2f92fee~3",
+  "2a911aa678658789f0cfa8d6ce2ada2c051af1b7037f20f2432d15822da08c9e": "class-materials/it13-b2-booklet~7f0b797fd2f92fee~4",
+  "1325ce311015d06d1ea096c4f03e90f312d90c88fbd987bdaf2e77f0b71f0cb5": "class-materials/it13-b2-tests-key~a657a9b294e8faf3~0",
+  "de1ddbd77c4fecead8573b8f047e292f3a05d33c91480b870e1a1fcc28f6a1b8": "class-materials/it13-b2-tests-key~a657a9b294e8faf3~1"
  },
  "replaces": {
   "41f104e1e2424ecc2b9e12623d3bbbd77cc84745b99b5f3763cefe381d07c1ee": "4800710689fc83e902aa4b10f626ded6c731cfd4bd13a550fe232cfbe72b22a2",
