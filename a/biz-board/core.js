@@ -29,24 +29,26 @@ window.BB = (function () {
   /* players setup: returns { players:[{name, ai, color}], opt } through onStart */
   function setupForm(o, onStart) {
     var saved = []; try { saved = JSON.parse(localStorage.getItem('bb.players') || '[]'); } catch (e) {}
-    var n = Math.max(2, Math.min(6, saved.length || 3));
+    var mf = o.game && window.BBMUI ? BBMUI.form(o.game) : null, n = Math.max(2, Math.min(6, saved.length || 3));
     function rows() {
-      $('#prs').innerHTML = Array.from({ length: n }, function (_, i) { var s = saved[i] || {}; return '<div class="prow"><span class="dot" style="background:' + COLORS[i] + '"></span><input class="field" data-n="' + i + '" maxlength="16" placeholder="Player ' + (i + 1) + '" value="' + esc(s.name || '') + '"><select data-a="' + i + '"><option value="">Person</option><option value="1"' + (s.ai || (i > 0 && !saved.length) ? ' selected' : '') + '>Computer</option></select></div>'; }).join('');
+      $('#prs').innerHTML = Array.from({ length: n }, function (_, i) { var s = saved[i] || {}; return '<div class="prow"><span class="dot" style="background:' + COLORS[i] + '"></span><input class="field" data-n="' + i + '" maxlength="16" aria-label="Name of player ' + (i + 1) + '" placeholder="Player ' + (i + 1) + '" value="' + esc(s.name || '') + '"><select data-a="' + i + '" aria-label="Player ' + (i + 1) + ': person or computer"><option value="">Person</option><option value="1"' + (s.ai || (i > 0 && !saved.length) ? ' selected' : '') + '>Computer</option></select></div>'; }).join('');
     }
-    $('#view').innerHTML = '<div class="setup"><h1>' + esc(o.title) + '</h1><p class="lead">' + o.lead + '</p>' + (o.resume ? '<p><button class="btn gold" id="resume">▶ Continue the last game</button></p>' : '') +
-      '<div class="card"><h3>Players</h3><div class="seg" id="cnt">' + [2, 3, 4, 5, 6].map(function (k) { return '<button data-v="' + k + '"' + (k === n ? ' class="on"' : '') + '>' + k + '</button>'; }).join('') + '</div><div id="prs"></div>' +
-      (o.extra || '') + '<label class="chk"><input type="checkbox" id="speak"' + (o.speakDefault ? ' checked' : '') + '> ' + o.speakLabel + '</label>' +
-      '<p><button class="btn gold big" id="go">Start the game</button></p></div>' + (o.rules ? '<details class="card"><summary>How to play</summary>' + o.rules + '</details>' : '') + '</div>';
+    $('#view').innerHTML = '<div class="setup"><h1>' + esc(o.title) + '</h1><p class="lead">' + o.lead + '</p>' + (o.card ? '<div data-game-card="' + o.card + '"></div>' : '') + (mf && mf.saved ? '<p><button class="btn gold" id="mresume">▶ Continue the last short game</button></p>' : '') + (o.resume ? '<p><button class="btn gold" id="resume">▶ Continue the last ' + (mf ? 'board ' : '') + 'game</button></p>' : '') +
+      '<div class="card">' + (mf ? mf.html : '') + '<h3>Players</h3><div class="seg" id="cnt">' + [2, 3, 4, 5, 6].map(function (k) { return '<button data-v="' + k + '"' + (k === n ? ' class="on"' : '') + '>' + k + '</button>'; }).join('') + '</div><div id="prs"></div>' +
+      '<div id="bopt"' + (mf ? ' hidden' : '') + '>' + (o.extra || '') + '<label class="chk"><input type="checkbox" id="speak"' + (o.speakDefault ? ' checked' : '') + '> ' + o.speakLabel + '</label></div>' +
+      '<p><button class="btn gold big" id="go">Start the game</button></p></div>' + (o.rules ? '<details class="card"><summary>' + (mf ? 'How to play the full board game' : 'How to play') + '</summary>' + o.rules + '</details>' : '') + '</div>';
     rows();
     $('#cnt').onclick = function (e) { var b = e.target.closest('button'); if (!b) return; n = +b.dataset.v; this.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); }); rows(); };
-    if (o.bind) o.bind();
+    if (o.bind) o.bind(); if (mf) mf.bind(); if (window.IFCard && o.card) IFCard.mount($('[data-game-card]'), o.card);
     $('#go').onclick = function () {
       var ps = Array.from({ length: n }, function (_, i) { var nm = $('[data-n="' + i + '"]').value.trim(), ai = !!$('[data-a="' + i + '"]').value; return { name: nm || (ai ? 'Computer ' + (i + 1) : 'Player ' + (i + 1)), ai: ai, color: COLORS[i] }; });
       if (!ps.some(function (p) { return !p.ai; })) ps[0].ai = false;
       try { localStorage.setItem('bb.players', JSON.stringify(ps.map(function (p) { return { name: p.ai ? '' : p.name, ai: p.ai }; }))); } catch (e) {}
+      if (mf && mf.s.mode === 'short') return BBMUI.start(o.game, ps, { min: mf.s.min, lv: mf.s.lv }, o.home);
       onStart(ps, { speak: $('#speak').checked });
     };
     var rs = $('#resume'); if (rs) rs.onclick = o.resume;
+    var mr = $('#mresume'); if (mr) mr.onclick = function () { if (!BBMUI.resume(o.game, o.home)) o.home(); };
   }
   return { $: $, esc: esc, shuffle: shuffle, money: money, COLORS: COLORS, toast: toast, modal: modal, close: close, ask: ask, ringPos: ringPos, dice: dice, FACE: FACE, wait: wait, setupForm: setupForm };
 })();
