@@ -3,6 +3,7 @@
 //   store "ielts"  – u/{uid}/profile (shared with the IELTS Centre), u/{uid}/index (IELTS attempts), directory
 //   store "school" – students, classes, teachers, books (one JSON document each)
 //   store "photos" – profile photos by account id
+import { isLab } from '../lib/ge-one.mjs';
 import { getStore } from '@netlify/blobs';
 import { asPage, guard, isClip, mayPlay, ticketCookie, ticketUid } from '../lib/clips.mjs';
 import { DEV_COOKIE, qrLookup, tgAccount, claimQr, pendingQr, makeQr, makeBrowserLink, useBrowserLink } from '../lib/tgauth.mjs';
@@ -35,6 +36,8 @@ import { uncancel, lessonsOn, loadLog, withEntry, checkIn, saveRegister, setCanc
 
 import { canvas, blobStores, stamp } from '../lib/canvas.mjs';
 import { CLASS_COURSES, courseOf, hasCourse, markOwn, mayOpenMaterial, mayTeach } from '../lib/class-course.mjs';
+const booksOf = c => [c.bookId, c.deckBook].concat(Array.isArray(c.deckBooks) ? c.deckBooks : []).filter(Boolean);
+
 const S = () => getStore({ name: 'school', consistency: 'strong' });
 const U = () => getStore({ name: 'ielts', consistency: 'strong' });
 const P = () => getStore({ name: 'photos', consistency: 'strong' });
@@ -1687,7 +1690,7 @@ export default async (req) => {
     c.pos = c.pos && typeof c.pos === 'object' ? c.pos : {};
     delete c.pos[deck]; c.pos[deck] = n;   // newest last; keep the last 30 lessons
     const ks = Object.keys(c.pos); if (ks.length > 30) ks.slice(0, ks.length - 30).forEach(k => delete c.pos[k]);
-    c.lastDeck = deck;
+    if (!isLab(booksOf(c), deck)) c.lastDeck = deck;   // an extra from the Activity Lab doesn't move the class's place in its course
     await save('classes', all);
     return json({ ok: true });
   }
@@ -1706,9 +1709,10 @@ export default async (req) => {
     else {
       // a lesson from a book the class doesn't use (the teacher looking at another level, 22 Dec 2026): it no longer becomes
       // the class's book, its last lesson or a lesson "done" — the class's book changes only in "Choose the book" (classroom/book)
-      const own = [c.bookId, c.deckBook].concat(Array.isArray(c.deckBooks) ? c.deckBooks : []).filter(Boolean);
-      if (book && own.length && !own.includes(book)) return json({ ok: true, other: true, taught: c.taught });
-      c.lastDeck = deck; if (book && !own.length) { if (/^b-[a-z0-9-]{1,40}$/.test(book)) await (await import('../lib/material-scope.mjs')).bookChosen(c, [book], await doc('books'), uid, isDirector(profile)); c.deckBook = book; } if (deck && !c.taught[deck]) c.taught[deck] = new Date(Date.now() + 5 * 3600e3).toISOString().slice(0, 10);
+      const own = booksOf(c), lab = isLab(own, deck);
+      if (lab) { if (!c.taught[deck]) c.taught[deck] = new Date(Date.now() + 5 * 3600e3).toISOString().slice(0, 10); }
+      else if (book && own.length && !own.includes(book)) return json({ ok: true, other: true, taught: c.taught });
+      if (!lab) { c.lastDeck = deck; if (book && !own.length) { if (/^b-[a-z0-9-]{1,40}$/.test(book)) await (await import('../lib/material-scope.mjs')).bookChosen(c, [book], await doc('books'), uid, isDirector(profile)); c.deckBook = book; } if (deck && !c.taught[deck]) c.taught[deck] = new Date(Date.now() + 5 * 3600e3).toISOString().slice(0, 10); }
     }
     const keys = Object.keys(c.taught); if (keys.length > 400) keys.slice(0, keys.length - 400).forEach(k => delete c.taught[k]);
     await save('classes', all);
