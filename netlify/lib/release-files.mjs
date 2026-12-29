@@ -14,23 +14,28 @@ const now = async path => { const [s, k] = split(path), r = await s.getWithMetad
 const MAX = 4 * 1024 * 1024;
 
 const own = (o, k) => o && Object.prototype.hasOwnProperty.call(o, k) ? o[k] : '';
+/** One file can belong in two places (a photo that two lessons share): then the list names both. */
+const each = p => p ? [].concat(p) : [];
 /** PUT release/<sha-256> with the file, then PUT release/finish when all are there. */
 export async function releaseFile(name, req, R = RELEASE) {
   if (name === 'finish') {
-    const all = Object.entries(R.files), there = await Promise.all(all.map(async ([h, path]) => own(R.replaces, h) ? ((await now(path)) || {}).h === h : has(path))), missing = there.filter(x => !x).length;
+    const all = Object.entries(R.files).flatMap(([h, p]) => each(p).map(x => [h, x])), there = await Promise.all(all.map(async ([h, path]) => own(R.replaces, h) ? ((await now(path)) || {}).h === h : has(path))), missing = there.filter(x => !x).length;
     if (missing) return Response.json({ error: 'missing', missing }, { status: 409 });
     for (const [id, m] of Object.entries(R.pdfs)) await st('class-materials').setJSON(id + '~meta', { ...m, at: new Date().toISOString() }, { onlyIfNew: true });   // a newer upload by the director stays
     const L = st('canvas-lessons'), had = (await L.get('index', { type: 'json' })) || [], add = R.lessons.filter(x => !had.includes(x));
     if (add.length) await L.setJSON('index', had.concat(add));
     return Response.json({ ok: true, files: all.length, lessons: R.lessons.length, pdfs: Object.keys(R.pdfs) });
   }
-  const path = own(R.files, name), old = own(R.replaces, name); if (!path) return Response.json({ error: 'none' }, { status: 404 });
-  const cur = old ? await now(path) : null; if (cur ? cur.h === name : await has(path)) return Response.json({ ok: true, had: true });
-  if (cur && cur.h !== old) return Response.json({ error: 'changed' }, { status: 409 });   // somebody changed it since: look first
+  const paths = each(own(R.files, name)), old = own(R.replaces, name); if (!paths.length) return Response.json({ error: 'none' }, { status: 404 });
+  const todo = [];
+  for (const path of paths) { const cur = old ? await now(path) : null; if (cur ? cur.h === name : await has(path)) continue; if (cur && cur.h !== old) return Response.json({ error: 'changed' }, { status: 409 }); todo.push([path, cur]); }   // somebody changed it since: look first
+  if (!todo.length) return Response.json({ ok: true, had: true });
   if (+(req.headers.get('content-length') || 0) > MAX) return Response.json({ error: 'long' }, { status: 413 });
   const b = Buffer.from(await req.arrayBuffer());
   if (b.length > MAX || sha(b) !== name) return Response.json({ error: 'other' }, { status: 400 });
-  const [s, k] = split(path), w = await s.set(k, b, cur ? { onlyIfMatch: cur.etag } : { onlyIfNew: true });
-  if (cur && w && w.modified === false) return Response.json({ error: 'changed' }, { status: 409 });
+  for (const [path, cur] of todo) {
+    const [s, k] = split(path), w = await s.set(k, b, cur ? { onlyIfMatch: cur.etag } : { onlyIfNew: true });
+    if (cur && w && w.modified === false) return Response.json({ error: 'changed' }, { status: 409 });
+  }
   return Response.json({ ok: true });
 }

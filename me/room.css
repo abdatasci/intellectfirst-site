@@ -52,8 +52,9 @@ body.inroom:has(#room.rm2){overflow:hidden}
 #room.rm2 #rslides .pcw{position:relative;display:block!important;flex:none;width:var(--sw,100%)!important;margin:0!important;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 1px 2px rgba(11,25,48,.08),0 14px 34px rgba(11,25,48,.1);line-height:0}
 #room.rm2 #rslides #pc{width:100%!important;height:auto!important;max-width:none!important;max-height:none!important;border-radius:0}
 #room.rm2 .pnav{width:48px;height:64px;border-radius:16px;background:rgba(11,25,48,.78);opacity:0}
+#room.rm2 .zfoot .pzm{position:static;flex:none;margin-top:6px}#room.rm2 .mini .pzm{display:none}
 #room.rm2 .pstage:hover .pnav,#room.rm2 .pnav:focus-visible{opacity:1}
-#room.rm2 .pcount{right:calc(var(--px,0px) + 14px);bottom:calc(var(--py,0px) + 12px);background:rgba(11,25,48,.78);font-size:13px;font-weight:600;border-radius:10px;padding:5px 10px}
+#room.rm2 .pcount{right:calc(var(--px,0px) + 14px);bottom:calc(var(--py,0px) + var(--foot,0px) + 12px);background:rgba(11,25,48,.78);font-size:13px;font-weight:600;border-radius:10px;padding:5px 10px}
 #room.rm2 .pgrid{display:none}
 #room.rm2 #rslides .ptools{position:static!important;transform:none!important;order:-1;align-self:center!important;flex:none;max-width:100%;overflow-x:auto;scrollbar-width:none;margin:0 0 8px!important;padding:4px;gap:2px;border-radius:16px;background:var(--n)!important;opacity:1!important;backdrop-filter:none}
 #room.rm2 #rslides .ptools.view,#room.rm2 #rslides .ptools[hidden]{display:none!important}
@@ -268,7 +269,7 @@ body.inroom .toast{z-index:80;bottom:104px}
   #room.rm2 .rm-foot{gap:0;justify-content:space-around;padding-left:4px;padding-right:4px}
   #room.rm2 .rm-ctl{width:auto;flex:1 1 0;min-width:0}#room.rm2 .rm-ctl>button{width:min(50px,100%)}#room.rm2 .c-end{margin-left:0}#room.rm2 .c-end>button{width:min(54px,100%)}
   #room.rm2 .rm-more{left:8px;right:8px;width:auto;transform:none;bottom:90px}
-  #room.rm2 .pcount{right:calc(var(--px,0px) + 8px);bottom:calc(var(--py,0px) + 8px);font-size:11.5px;padding:3px 7px;border-radius:8px}#room.rm2 .ifc-tile{border-radius:16px}#room.rm2 #rslides .pcw{border-radius:14px}
+  #room.rm2 .pcount{right:calc(var(--px,0px) + 8px);bottom:calc(var(--py,0px) + var(--foot,0px) + 8px);font-size:11.5px;padding:3px 7px;border-radius:8px}#room.rm2 .ifc-tile{border-radius:16px}#room.rm2 #rslides .pcw{border-radius:14px}
   #room.rm2 .rm-conn{padding:0 10px;font-size:12.5px;height:32px}
   #room.rm2[data-role=teacher] .rm-conn:not([data-k=bad]) span{display:none}
   #room.rm2 #rslides .ptools{align-self:stretch!important;justify-content:flex-start}
