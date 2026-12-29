@@ -99,4 +99,4 @@ await import('./seo.mjs');
 // One General English course per level: one switch, "on" in lessons/ge-one.json, for the library, the server and the IF App. The app needs only the switch.
 writeFileSync('dist/lessons/ge-switch.json', JSON.stringify({ on: JSON.parse(readFileSync('lessons/ge-one.json', 'utf8')).on === true }));
 // Test versions only (never the live site): the same pages signed in with made-up accounts.
-if (process.env.CONTEXT === 'deploy-preview' || process.env.IF_PREVIEW === '1') await import('./preview-one-course.mjs').catch(e => console.log('No test version with made-up accounts:', e.message));
+if (process.env.CONTEXT === 'deploy-preview' || process.env.IF_PREVIEW === '1') await import('./preview-one-course.mjs').catch(e => { console.log('No test version with made-up accounts:', e.message); if (process.env.HEAD === 'draft/ge-one-course') throw e; });   // on its own branch the build must fail, so a finished preview is proof of the page
