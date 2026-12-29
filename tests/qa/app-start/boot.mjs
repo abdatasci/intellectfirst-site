@@ -97,6 +97,18 @@ test('service worker: sign-in and school data are never kept', async S => {
   S.signed = true; const p = await open(S, '/app/general/', { sw: 'allow' }); await ready(p); await worker(p); await p.reload(); await ready(p); await p.waitForTimeout(300);
   assert.deepEqual(await p.evaluate(async () => (await (await caches.open('if-original-brand-v3')).keys()).map(k => k.url).filter(u => /\/api\/|\.netlify/.test(u))), []);
 });
+test('service worker: /me/ tries again, and a saved copy of it says that it is one', async S => {
+  const P = /^\/me\/$/, asked = () => S.log.filter(x => x === 'GET /me/').length, fresh = b => Buffer.from(b.toString().replace('<title>', '<title>New ')), note = p => p.locator('#swOld');
+  S.signed = true; const p = await open(S, '/me/', { sw: 'allow' }); await p.waitForTimeout(2000); /* if-lock.js opens the page once more after sign-in */ await worker(p); await p.reload(); await p.waitForTimeout(500); assert.equal(await note(p).count(), 0, 'a normal visit shows no line');
+  S.swap['/me/'] = fresh;   // a new version is on the site
+  for (const how of ['502', 'cut']) { S.rules = [[P, how]]; S.log.length = 0; await p.reload(); await note(p).waitFor(); assert.ok(how === '502' ? asked() === 2 : asked() >= 2, how + ': asked again, ' + asked());   /* the browser itself repeats a cut request */ assert.equal((await p.title()).startsWith('New'), false); }
+  await p.setViewportSize({ width: 320, height: 640 }); const box = await note(p).boundingBox(), btn = await note(p).locator('button').first().boundingBox(); assert.ok(box.x >= 0 && box.x + box.width <= 320 && btn.height >= 44, 'fits a small phone');
+  assert.ok(!await p.evaluate(async () => (await (await caches.match('/me/')).text()).includes('swOld')), 'the line itself is never saved');
+  await note(p).getByLabel('Close this message').click(); assert.equal(await note(p).count(), 0, 'it can be closed'); await p.reload(); await note(p).waitFor();
+  S.rules = []; await Promise.all([p.waitForEvent('load'), note(p).locator('button').first().click()]); assert.ok((await p.title()).startsWith('New'), 'its button brings the new page'); assert.equal(await note(p).count(), 0);
+  S.swap['/me/'] = b => Buffer.from(fresh(b).toString().replace('New ', 'Newer ')); S.rules = [[P, '502']]; S.log.length = 0; const once = setInterval(() => { if (asked()) { S.rules = []; clearInterval(once); } }, 20);
+  await p.reload(); assert.ok((await p.title()).startsWith('Newer'), 'one short failure: the second try brings the new page'); assert.equal(await note(p).count(), 0); assert.deepEqual(p.errors, []);
+});
 let bad = 0, next = 0; const only = process.argv[2], list = tests.filter(t => !only || t[0].includes(only)), t0 = Date.now();
 await Promise.all([1, 2, 3, 4].map(async () => { while (next < list.length) { const [n, f] = list[next++], S = await site(); try { await f(S); console.log('ok   ' + n); } catch (e) { bad++; console.log('FAIL ' + n + '\n     ' + String(e.message).slice(0, 500)); } S.close(); } }));
 await browser.close(); console.log(`${list.length - bad} of ${list.length} passed in ${Math.round((Date.now() - t0) / 1000)} s`); process.exit(bad ? 1 : 0);
