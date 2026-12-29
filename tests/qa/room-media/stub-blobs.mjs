@@ -6,6 +6,7 @@ export function getStore(o) {
   return {
     async get(k, o) { await wait(); const h = m.get(k); return h ? read(h.v, o && o.type) : null; },
     async getWithMetadata(k, o) { await wait(); const h = m.get(k); return h ? { data: read(h.v, o && o.type), etag: h.e, metadata: {} } : null; },
+    async getMetadata(k) { await wait(); const h = m.get(k); return h ? { etag: h.e, metadata: {} } : null; },
     async setJSON(k, v, c) { await wait(); return put(k, JSON.stringify(v), c); }, async set(k, v, c) { await wait(); return put(k, v, c); },
     async list(o = {}) { await wait(); return { blobs: [...m].filter(([k]) => k.startsWith(o.prefix || '')).map(([key, h]) => ({ key, etag: h.e })), directories: [] }; }, async delete(k) { m.delete(k); }
   };

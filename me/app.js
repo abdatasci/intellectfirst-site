@@ -4820,7 +4820,9 @@
   async function signMedia(A, all) {   // all: also "no", the clips this person may not play now (lib/clips.mjs)
     var keys = []; Object.keys(A || {}).forEach(function (k) { (A[k] || []).forEach(function (a) { if (a && a.f && keys.indexOf(a.f) < 0) keys.push(a.f); }); });
     if (!keys.length) return {};
-    try { var r = await api('media-sign', { method: 'POST', body: { keys: keys } }); var S = (r && r.s) || {}; if (all) S.no = r.no; return S; } catch (e) { return {}; }
+    try { var r = await api('media-sign', { method: 'POST', body: { keys: keys } }); var S = (r && r.s) || {}; if (all) S.no = r.no;
+      else if (r && r.gone && r.gone.length) Object.keys(A).forEach(function (k) { A[k] = A[k].filter(function (a) { return r.gone.indexOf(a.f) < 0; }); if (!A[k].length) delete A[k]; });   // a clip that is not on the site gets no button
+      return S; } catch (e) { return {}; }
   }
   function mediaSrc(f, v, SG) { return '/api/school/media/' + esc(f) + '?v=' + esc(v) + (SG && SG[f] ? '&s=' + esc(SG[f]) : ''); }
   function audShift(A, d) {

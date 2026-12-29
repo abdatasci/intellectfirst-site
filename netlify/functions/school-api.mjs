@@ -1568,8 +1568,10 @@ export default async (req) => {
     if (!clips.length) return json({ s: out });
     // course-book clips get no link: no = the ones this person may not play now
     const open = await clipOpen(profile, uid); for (const k of clips) if (!open(k)) no.push(k);
+    // gone = the clips that are not on the site (yet): the lesson shows no button for them
+    const MS = getStore({ name: 'media', consistency: 'strong' }), gone = (await Promise.all(clips.map(async k => await MS.getMetadata(k) || await MS.getMetadata(k + '~meta') ? '' : k))).filter(Boolean);
     const c = user.telegram && no.length < clips.length ? ticketCookie(uid) : '';
-    return Response.json({ s: out, no }, { headers: { 'Cache-Control': 'no-store', ...(c ? { 'Set-Cookie': c } : {}) } });
+    return Response.json({ s: out, no, gone }, { headers: { 'Cache-Control': 'no-store', ...(c ? { 'Set-Cookie': c } : {}) } });
   }
   if (path === 'materials' && method === 'GET') {
     // staff, and every IF Academy student who is in a class (they open the slide lessons of their own level in IF Classroom)
