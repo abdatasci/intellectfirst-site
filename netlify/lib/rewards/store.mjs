@@ -5,18 +5,23 @@ import { randomBytes } from 'node:crypto';
 
 export const err = (code, status = 400) => Object.assign(new Error(code), { code, status });
 export const nap = i => new Promise(r => setTimeout(r, 10 + Math.random() * 30 * (i + 1)));
+/** An answer that says neither yes nor no is not a yes. */
+const wrote = r => { if (!r || typeof r.modified !== 'boolean') throw err('no-answer', 503); return r.modified; };
 /** One test store with the four operations the wallet needs. */
 export function open(name) {
   const B = () => getDeployStore({ name, consistency: 'strong' });
   const get = async k => (await B().get(k, { type: 'json' })) ?? null;
   /** Writes only when the key is free. True when this call wrote it. */
-  const putNew = async (k, v) => (await B().setJSON(k, v, { onlyIfNew: true })).modified;
-  /** Compare-and-swap. fn(value or null) → new value, or undefined to leave it as it is. fn can run more than once and may throw. */
+  const putNew = async (k, v) => wrote(await B().setJSON(k, v, { onlyIfNew: true }));
+  /** Compare-and-swap. fn(value or null) → new value, or undefined to leave it as it is. fn can run more than once and may throw.
+      The client repeats a request by itself when the answer is lost. The repeat then finds our own value and says "not written", so fn must
+      recognise its own work and return undefined. */
   async function change(k, fn) {
     for (let i = 0; i < 20; i++) {
       const old = await B().getWithMetadata(k, { type: 'json' }), was = old ? old.data : null, next = await fn(was);
       if (next === undefined) return was;
-      if ((await B().setJSON(k, next, old ? { onlyIfMatch: old.etag } : { onlyIfNew: true })).modified) return next;
+      if (old && !old.etag) throw err('no-version', 503);   // without a version the client would write unconditionally, over somebody else's change
+      if (wrote(await B().setJSON(k, next, old ? { onlyIfMatch: old.etag } : { onlyIfNew: true }))) return next;
       await nap(i);
     }
     throw err('busy', 503);

@@ -2,11 +2,13 @@
 import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 import { get, putNew, change, keys, secret, clock, dayOf, err } from './store.mjs';
 import { RULES, readTerms } from './rules.mjs';
+import * as S from './start.mjs';
+import { load } from './ledger.mjs';
 import * as I from './invoices.mjs';
 import { CODE, grade, completions } from './testcentre.mjs';
 
 const WHO = { maya: { role: 'student', name: 'Maya (test)', sid: 'fx-maya' }, leo: { role: 'student', name: 'Leo (test)', sid: 'fx-leo' }, sam: { role: 'student', name: 'Sam (test, lessons paused)', sid: 'fx-sam', paused: true }, guest: { role: 'guest', name: 'Test guest' }, teacher: { role: 'teacher', name: 'Test teacher' }, manager: { role: 'manager', name: 'Test manager' }, director: { role: 'director', name: 'Test director' } };
-export const WHO_IDS = Object.keys(WHO), okWorld = w => /^[a-z0-9]{6,12}$/.test(w || '');
+export const WHO_IDS = Object.keys(WHO), okWorld = w => typeof w === 'string' && /^[a-z0-9]{6,12}$/.test(w || '');
 const person = (w, k) => ({ ...WHO[k], world: w, uid: `demo-${w}-${k}` });
 export const students = w => WHO_IDS.filter(k => WHO[k].sid).map(k => person(w, k));
 const sign = async t => createHmac('sha256', await secret('demo')).update(t).digest('base64url');
@@ -46,15 +48,19 @@ async function result(w, code, p, answers, time, rid) {
   return { right: g.right, of: g.of, pct: g.pct };
 }
 /** The student opens a test: questions only, never the key. */
-export async function openTest(w, code) { const t = CODE.test(code || '') && await get(at(w, 't/' + code)); if (!t) throw err('test', 404); return { code, title: t.title, questions: t.sections.flatMap((s, i) => s.qs.map((x, k) => ({ section: i, n: k, q: x.p, options: x.o }))) }; }
+export async function openTest(w, code) { const t = typeof code === 'string' && CODE.test(code) && await get(at(w, 't/' + code)); if (!t) throw err('test', 404); return { code, title: t.title, questions: t.sections.flatMap((s, i) => s.qs.map((x, k) => ({ section: i, n: k, q: x.p, options: x.o }))) }; }
 /** Marked on the server. The right answers do not go back, unlike in the real Test Centre today. */
 export async function sendTest(w, p, code, answers) { const t = await openTest(w, code); if (!answers || typeof answers !== 'object' || t.questions.some(x => !Number.isInteger(answers[x.section]?.[x.n]))) throw err('answers'); return result(w, code, p, answers, new Date(clock.now()).toISOString(), clock.now().toString(36) + randomBytes(4).toString('hex')); }
 export const tests = async w => Promise.all((await keys(at(w, 't/'))).sort().map(async k => { const t = await get(k); return { code: t.code, title: t.title, counts: t.staff }; }));
-/** Every test this student really finished: the event list for the wallet. */
-export const testEvents = async (w, p) => (await completions(reader(w), [p.uid], { now: clock.now(), from: new Date(clock.now() - (RULES.backDays + 1) * 864e5).toISOString(), isKnown: u => WHO_IDS.some(k => person(w, k).uid === u) })).map(e => ({ ...e, day: dayOf(Date.parse(e.at)) }));
+/** Every test this student really finished: the event list for the wallet. Tests that were counted before are looked at again even when the
+    student's own list has lost them. */
+export const testEvents = async (w, p) => (await completions(reader(w), [p.uid], { also: Object.keys((await load(p.uid)).ev).filter(r => r.startsWith('test:')).map(r => r.slice(5)), now: clock.now(), from: new Date(clock.now() - (RULES.backDays + 1) * 864e5).toISOString(), isKnown: u => WHO_IDS.some(k => person(w, k).uid === u) })).map(e => ({ ...e, day: dayOf(Date.parse(e.at)) }));
 /* money settings of one test world: off until its made-up director types invented numbers in. Never written in this public repository. */
-export const terms = async w => { const t = await get('terms/' + w); return readTerms(t ? t.terms : process.env.REWARDS_TEST_TERMS); };
-export async function setTerms(w, t) { if (t !== null && !readTerms(t).enabled) throw err('terms'); await change('terms/' + w, () => ({ terms: t })); return readTerms(t); }
+/** The start date of one test world. how: 'now', 'rehearsal' (as if it had started long ago, because the made-up lessons lie in the past) or 'stop'. */
+export async function begin(w, who, how) { const s = S.demoScope(w); if (how === 'now') await S.setStart(s, who, 'now'); else if (how === 'rehearsal') await S.rehearse(s, who); else if (how === 'stop') await S.stop(s, who); else throw err('start'); return { on: await started(w) }; }
+export const started = w => S.active(S.demoScope(w));
+export const terms = async w => { if (!await started(w)) return readTerms(null); const t = await get('terms/' + w); return readTerms(t ? t.terms : process.env.REWARDS_TEST_TERMS); };
+export async function setTerms(w, t) { if (t !== null && !readTerms(t).enabled) throw err('terms'); if (t !== null && !await started(w)) throw err('not-started', 409); await change('terms/' + w, () => ({ terms: t })); return readTerms(t); }
 export const records = async w => (await get('src/' + w)) || (await invoices(w), await centre(w), change('src/' + w, x => x ? undefined : first()));
 /** The test teacher changes a made-up mark: {what:'lesson', sid, day, mark} or {what:'homework', sid, id, mark}, confirm an IELTS essay
     {what:'ielts', sid, id}, or fill in two months of made-up lessons {what:'history', sid} so that there are enough points to try a request. */
@@ -63,7 +69,7 @@ export async function mark(w, b) {
   return change('src/' + w, r => {
     if (b.what === 'lesson' && ['P', 'L', 'UA', 'EA', 'FZ'].includes(b.mark) && /^\d{4}-\d{2}-\d{2}$/.test(b.day || '')) { (r.attendance.fxg[b.sid] ||= {})[b.day] = b.mark; return r; }
     const a = b.what === 'ielts' && r.ielts.find(x => x.id === b.id && x.sid === b.sid && x.skill === 'writing'); if (a) { a.checkedBy = b.mark === 'no' ? '' : 'teacher'; return r; }
-    if (b.what === 'history') { const n = {}, full = Math.ceil(RULES.monthMax / RULES.dayMax); for (let i = 1; i <= RULES.backDays; i++) { const d = ago(i), m = d.slice(0, 7); if ((n[m] = (n[m] || 0) + 1) <= full) for (const g of ['fxa', 'fxb', 'fxc']) ((r.attendance[g] ||= {})[b.sid] ||= {})[d] = 'P'; } return r; }
+    if (b.what === 'history' && RULES.pay.lesson) { const n = {}, full = Math.ceil(RULES.monthMax / RULES.dayMax); for (let i = 1; i <= RULES.backDays; i++) { const d = ago(i), m = d.slice(0, 7); if ((n[m] = (n[m] || 0) + 1) <= full) for (const g of ['fxa', 'fxb', 'fxc']) ((r.attendance[g] ||= {})[b.sid] ||= {})[d] = 'P'; } return r; }
     const h = b.what === 'homework' && r.homework.find(x => x.id === b.id); if (h && ['done', 'part', 'not'].includes(b.mark)) { h.checks[b.sid] = { s: b.mark }; return r; }
     throw err('mark');
   });
