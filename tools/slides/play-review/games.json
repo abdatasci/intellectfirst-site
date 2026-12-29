@@ -1,0 +1,262 @@
+{
+ "checked": "2026-12-29",
+ "source": "app/data.js, s:\"games\" (active). Every address answered 200 on the live site and opened without signing in.",
+ "rule": "Only these games. Archived games (KET Booster Arcade, KET Quest Arena, PET Arcade, PET Quest, Flyers Arcade, Young Learners games, IF Kids English) and the games that were taken off the menus on 21 Nov 2026 (Board Race, Battleships, Secret Agents, Quiz Board and others in the old Game Room) are never recommended. Alias and Taboo are active, but not recommended here: the director took the Alias slides out.",
+ "not_included_kids": {
+  "kids-quest": "https://intellectfirst.com/a/kids-quest/",
+  "block-quest": "https://intellectfirst.com/a/block-quest/",
+  "note": "active, for young learners; add them here when a young learners lesson needs them"
+ },
+ "games": [
+  {
+   "id": "word-tiles",
+   "name": "Word Tiles",
+   "kind": "board",
+   "url": "https://intellectfirst.com/a/word-tiles/",
+   "app_route": "https://intellectfirst.com/app/#/play/word-tiles",
+   "levels": [
+    "A2",
+    "B1",
+    "B2",
+    "C1",
+    "C2"
+   ],
+   "ages": "teens, adults",
+   "players": [
+    1,
+    4
+   ],
+   "minutes": [
+    15,
+    30
+   ],
+   "one_to_one": "yes: against the teacher or the computer",
+   "online_group": "one shared screen",
+   "good_for": [
+    "spelling",
+    "word building",
+    "prefixes and suffixes",
+    "homophones",
+    "any vocabulary: +5 for a good sentence"
+   ],
+   "facts": "1–4 players  ·  one screen"
+  },
+  {
+   "id": "city-tycoon",
+   "name": "City Tycoon",
+   "kind": "board",
+   "url": "https://intellectfirst.com/a/city-tycoon/",
+   "app_route": "https://intellectfirst.com/app/#/play/city-tycoon",
+   "levels": [
+    "A2",
+    "B1",
+    "B2",
+    "C1"
+   ],
+   "ages": "teens, adults",
+   "players": [
+    2,
+    6
+   ],
+   "minutes": [
+    20,
+    45
+   ],
+   "one_to_one": "yes: with computer players",
+   "online_group": "one shared screen",
+   "good_for": [
+    "business and city words",
+    "persuading",
+    "giving reasons",
+    "conditionals",
+    "comparing"
+   ],
+   "facts": "2–6 players  ·  computer can play too"
+  },
+  {
+   "id": "money-map",
+   "name": "Money Map",
+   "kind": "board",
+   "url": "https://intellectfirst.com/a/money-map/",
+   "app_route": "https://intellectfirst.com/app/#/play/money-map",
+   "levels": [
+    "B1",
+    "B2",
+    "C1"
+   ],
+   "ages": "teens 13+, adults",
+   "players": [
+    2,
+    6
+   ],
+   "minutes": [
+    30,
+    60
+   ],
+   "one_to_one": "yes: with computer players",
+   "online_group": "one shared screen",
+   "good_for": [
+    "money and work words",
+    "decisions",
+    "advice",
+    "numbers",
+    "risk and probability"
+   ],
+   "facts": "2–6 players  ·  computer can play too"
+  },
+  {
+   "id": "chess",
+   "name": "Chess",
+   "kind": "board",
+   "url": "https://intellectfirst.com/a/if-english/gameroom/index.html?only=chess#chess",
+   "app_route": "https://intellectfirst.com/app/#/play/chess",
+   "levels": [
+    "A1",
+    "A2",
+    "B1",
+    "B2",
+    "C1",
+    "C2"
+   ],
+   "ages": "all",
+   "players": [
+    1,
+    2
+   ],
+   "minutes": [
+    15,
+    40
+   ],
+   "one_to_one": "yes: against the teacher or the computer",
+   "online_group": "one shared screen",
+   "good_for": [
+    "explaining a decision",
+    "linking words",
+    "regrets",
+    "describing"
+   ],
+   "facts": "2 players  ·  or against the computer"
+  },
+  {
+   "id": "spyfall",
+   "name": "Spyfall",
+   "kind": "talking",
+   "url": "https://intellectfirst.com/a/if-english/gameroom/index.html?only=spy#spy",
+   "app_route": "https://intellectfirst.com/app/#/play/spyfall",
+   "levels": [
+    "A2",
+    "B1",
+    "B2",
+    "C1"
+   ],
+   "ages": "teens, adults",
+   "players": [
+    3,
+    12
+   ],
+   "minutes": [
+    10,
+    20
+   ],
+   "one_to_one": "no",
+   "online_group": "no: one phone is passed round",
+   "good_for": [
+    "questions",
+    "places",
+    "describing without saying too much"
+   ],
+   "facts": "3–12 players  ·  one phone, same room"
+  },
+  {
+   "id": "alibi",
+   "name": "Alibi",
+   "kind": "talking",
+   "url": "https://intellectfirst.com/a/if-english/gameroom/index.html?only=alibi#alibi",
+   "app_route": "https://intellectfirst.com/app/#/play/alibi",
+   "levels": [
+    "A2",
+    "B1",
+    "B2"
+   ],
+   "ages": "teens, adults",
+   "players": [
+    4,
+    null
+   ],
+   "minutes": [
+    20,
+    30
+   ],
+   "one_to_one": "no",
+   "online_group": "yes: two suspects in a breakout room",
+   "good_for": [
+    "past tenses",
+    "question forms",
+    "reported speech",
+    "third conditional"
+   ],
+   "facts": "Group game  ·  two suspects, one story"
+  },
+  {
+   "id": "mafia-live",
+   "name": "Mafia Live",
+   "kind": "talking",
+   "url": "https://intellectfirst.com/live/mafia/",
+   "app_route": "https://intellectfirst.com/app/#/play/mafia-live",
+   "levels": [
+    "A2",
+    "B1",
+    "B2",
+    "C1"
+   ],
+   "ages": "teens, adults",
+   "players": [
+    4,
+    24
+   ],
+   "minutes": [
+    30,
+    60
+   ],
+   "one_to_one": "no",
+   "online_group": "yes: everyone joins with a PIN",
+   "good_for": [
+    "opinions",
+    "persuading",
+    "defending yourself",
+    "agreeing and disagreeing"
+   ],
+   "facts": "4–24 players  ·  phones and a game PIN"
+  },
+  {
+   "id": "mystery-live",
+   "name": "Mystery Live",
+   "kind": "talking",
+   "url": "https://intellectfirst.com/live/mystery/",
+   "app_route": "https://intellectfirst.com/app/#/play/mystery-live",
+   "levels": [
+    "A2",
+    "B1",
+    "B2"
+   ],
+   "ages": "teens, adults",
+   "players": [
+    1,
+    null
+   ],
+   "minutes": [
+    30,
+    90
+   ],
+   "one_to_one": "yes: button “Play alone”",
+   "online_group": "yes: everyone joins with a PIN",
+   "good_for": [
+    "reading for detail",
+    "deduction",
+    "comparing",
+    "reporting"
+   ],
+   "facts": "Group with a PIN  ·  or alone"
+  }
+ ]
+}

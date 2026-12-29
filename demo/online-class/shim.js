@@ -4,40 +4,46 @@
      ?view=student (Maya, default) or ?view=teacher (Emma)
      ?solo=1   no drawn classmates: open the page in two tabs (student + teacher) for a real two-way call
      ?cam=1    with solo: use this computer's own camera and microphone
+     ?lesson=teens-b2-5-1  a real slide lesson instead of the drawn one     ?people=2 … 13  how many people are in the room
      ?slide=3  first slide     ?play=1  the lesson plays by itself (for filming) */
 (function () {
   'use strict';
   var Q = new URLSearchParams(location.search), VIEW = Q.get('view') === 'teacher' ? 'teacher' : 'student', SOLO = Q.get('solo') === '1', CAM = Q.get('cam') === '1';
   var ME_NAME = VIEW === 'teacher' ? 'Emma' : 'Maya', CLASS = 'demo-class', CH = 'demo:lesson', LESSON = '/demo/online-class/lesson/';
-  var D = window.IFDemo = { view: VIEW, me: ME_NAME, solo: SOLO, q: Q, slide: Math.min(6, Math.max(1, +Q.get('slide') || 2)) };
+  var D = window.IFDemo = { view: VIEW, me: ME_NAME, solo: SOLO, q: Q, slide: Math.max(1, +Q.get('slide') || 2) };
   var DECK = { id: 'demo-missed-flight', book: 'Travel English', unit: 'Lesson 4', title: 'What if you missed your flight?', slides: 6, w: 2880, h: 1620, v: '1', plain: true };
+  var REAL = /^[a-z0-9-]{3,40}$/.test(Q.get('lesson') || '') && Q.get('lesson'); if (REAL) DECK = { id: REAL, book: '' }; else D.slide = Math.min(6, D.slide); D.deck = DECK.id;
   if (!/^#\/room\//.test(location.hash)) history.replaceState(null, '', location.pathname + location.search + '#/room/' + CLASS);
 
   /* ---- the server ---- */
   var teacher = VIEW === 'teacher';
   function answer(path) {
     if (path === 'me') return { user: { id: 'demo-' + ME_NAME.toLowerCase(), email: '' }, profile: { role: teacher ? 'teacher' : 'student', name: ME_NAME, teacherId: teacher ? 't-demo' : '' }, teaching: [], teachers: [], books: [] };
-    if (path.indexOf('classroom/live') === 0) return { class: { id: CLASS, label: 'Travel English B1', bookId: '', meet: 'demo', deckBook: 'Travel English', deckBooks: ['Travel English'], lastDeck: DECK.id, pos: { 'demo-missed-flight': D.slide }, online: true }, channel: CH, token: { demo: true }, video: null, teacher: teacher, vmode: 'if', rtc: { iceServers: [] } };
+    if (path.indexOf('classroom/live') === 0) return { class: { id: CLASS, label: 'Travel English B1', bookId: '', meet: 'demo', deckBook: REAL ? '' : 'Travel English', deckBooks: REAL ? [] : ['Travel English'], lastDeck: DECK.id, pos: (function (o) { o[DECK.id] = D.slide; return o; })({}), online: true }, channel: CH, token: { demo: true }, video: null, teacher: teacher, vmode: 'if', rtc: { iceServers: [] } };
     if (path.indexOf('classroom/guest-link') === 0) return { link: location.origin + '/call/?g=demo-only' };
     return {};
   }
-  var realFetch = window.fetch.bind(window);
+  /* the class is named after the lesson that the address asks for */
+  var realFetch = window.fetch.bind(window), INDEX = null, index = function () { return INDEX || (INDEX = Promise.all(['/lessons/index.json', '/lessons/index-more.json'].map(function (f) { return realFetch(f).then(function (x) { return x.ok ? x.json() : { decks: [] }; }).catch(function () { return { decks: [] }; }); })).then(function (a) { var d = a[0].decks.concat(a[1].decks).filter(function (d) { return d.id === REAL && d.plain && !d.store; })[0]; D.lesson = d || null; return d; })); };
   window.fetch = function (u, o) {
     var url = new URL(typeof u === 'string' ? u : u.url, location.href), p = url.pathname;
     var json = function (b, s) { return Promise.resolve(new Response(JSON.stringify(b), { status: s || 200, headers: { 'Content-Type': 'application/json' } })); };
     if (url.origin !== location.origin) return Promise.reject(new TypeError('the demo stays offline'));
+    if (REAL && p === '/api/school/classroom/live') return index().then(function (d) { var a = answer('classroom/live'); a.class.label = d ? ({ 'b-teens-b2': 'English for Teenagers B2–C1', 'b-teens-b1': 'English for Teenagers B1–B2' }[d.book] || 'Demo class') : 'Demo class: this lesson was not found'; return json(a); });
     if (p.indexOf('/api/school/') === 0) return json(answer(p.slice(12) + url.search));
     if (p.indexOf('/api/') === 0 || p.indexOf('/.netlify/') === 0) return json({}, 401);
+    if (REAL && p === '/lessons/index.json') return index().then(function (d) { return json({ updated: '', decks: d ? [d] : [] }); });
     if (p === '/lessons/index.json') return json({ updated: '', decks: [DECK] });
     if (p === '/lessons/index-more.json') return json({ decks: [] });
-    if (p.indexOf('/lessons/' + DECK.id + '/') === 0) return realFetch(LESSON + p.slice(('/lessons/' + DECK.id + '/').length));
+    if (!REAL && p.indexOf('/lessons/' + DECK.id + '/') === 0) return realFetch(LESSON + p.slice(('/lessons/' + DECK.id + '/').length));
     return realFetch(u, o);
   };
 
   /* ---- the live connection: the small part of Ably that the room uses, inside this browser only (all tabs of the demo) ---- */
   var subs = {}, last = {}, conn = [], state = 'connected';
   // the room lets one person have one call, so a second tab closes the first; here the two tabs are two different people
-  if (SOLO && window.BroadcastChannel) { var BC = window.BroadcastChannel; window.BroadcastChannel = function (n) { return new BC(n === 'ifc-video' ? n + VIEW : n); }; }
+  // without solo each tab is a lesson of its own, so nothing is shared at all
+  if (window.BroadcastChannel) { var BC = window.BroadcastChannel, OWN = SOLO ? VIEW : Math.random().toString(36).slice(2); window.BroadcastChannel = function (n) { return new BC(n === 'ifc-video' ? n + OWN : n); }; }
   var bc = SOLO && window.BroadcastChannel ? new BroadcastChannel('if-demo-lesson') : null;
   function deliver(ch, m, from) { (subs[ch] || []).slice().forEach(function (s) { if (s.who !== from && (!s.name || s.name === m.name)) setTimeout(function () { try { s.f(m); } catch (e) { console.error(e); } }, 0); }); }
   if (bc) bc.onmessage = function (e) { if (state !== 'connected') return; last[e.data.ch] = e.data.m; deliver(e.data.ch, e.data.m, null); };

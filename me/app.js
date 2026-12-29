@@ -2260,7 +2260,7 @@
       else if (chip && !chip.hidden) { e.preventDefault(); chip.click(); }
       else if (yt) { e.preventDefault(); ifgeVideo(pst, { title: d.title || 'Video', src: 'YouTube', yt: yt[1] }); }
     });
-    (QRL ? Promise.resolve(QRL) : fetch('/lessons/qr-links.json?v=20261224b').then(function (r) { return r.ok ? r.json() : {}; })).then(function (x) { QRL = x; D = x[d.id] || null; draw(); }).catch(function () {});
+    (QRL ? Promise.resolve(QRL) : fetch('/lessons/qr-links.json?v=20261229a').then(function (r) { return r.ok ? r.json() : {}; })).then(function (x) { QRL = x; D = x[d.id] || null; draw(); }).catch(function () {});
     return function (n) { if (n !== now) { now = n; draw(); } };
   }
   // an overlay on the slide; while it is open the arrow keys and Enter belong to it, not to the slides
@@ -2348,7 +2348,7 @@
      Slide, arrows, pen, pointer and links are one layer, so everything stays where it belongs. A drag moves the enlarged slide. */
   function slideZoom(pst, o) {
     var box = pst.querySelector('.pcw'), inn = pst.querySelector('.pzi'); if (!box || !inn) return null;
-    var z = 1, x = 0, y = 0, dead = 0, pin = null, pan = null, L = [1, 1.25, 1.5, 2, 2.5, 3], me = {};
+    var z = 1, told = 1, x = 0, y = 0, dead = 0, pin = null, pan = null, L = [1, 1.25, 1.5, 2, 2.5, 3], me = {};
     var sv = function (d) { return '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>'; };
     var ui = document.createElement('div'); ui.className = 'pzm'; ui.setAttribute('role', 'group'); ui.setAttribute('aria-label', 'Slide size, only on your screen');
     ui.innerHTML = '<button type="button" data-z="-" aria-label="Smaller">' + sv('M6 12h12') + '</button><button type="button" data-z="0"></button><button type="button" data-z="+" aria-label="Larger">' + sv('M12 6v12M6 12h12') + '</button><span role="status" aria-live="polite"></span>';
@@ -2358,8 +2358,8 @@
     /* a point of the glass in the slide area's own units, also when the page is turned sideways */
     function pt(cx, cy) { var r = box.getBoundingClientRect(); return rot() ? [cy - r.top, r.right - cx] : [cx - r.left, cy - r.top]; }
     function draw(say) {
-      var s = size(); x = Math.min(0, Math.max(s[0] * (1 - z), x)); y = Math.min(0, Math.max(s[1] * (1 - z), y)); if (z === 1) x = y = 0;
-      inn.style.transform = z === 1 ? '' : 'translate(' + x + 'px,' + y + 'px) scale(' + z + ')'; pst.classList.toggle('zoomed', z !== 1);
+      var s = size(); var full = inn.offsetHeight * z; x = Math.min(0, Math.max(s[0] * (1 - z), x)); y = full <= s[1] ? (s[1] - full) / 2 : Math.min(0, Math.max(s[1] - full, y)); if (z === 1) x = y = 0;   // the room can give an enlarged slide more height than its own (a phone held upright)
+      inn.style.transform = z === 1 ? '' : 'translate(' + x + 'px,' + y + 'px) scale(' + z + ')'; if (pst.classList.contains('zoomed') !== (z !== 1)) pst.classList.toggle('zoomed', z !== 1); if (z !== told) { told = z; pst.dispatchEvent(new CustomEvent('slidezoom', { bubbles: true, detail: z })); }
       var t = Math.round(z * 100) + '%', b = ui.children; b[0].disabled = z === 1; b[2].disabled = z === 3; b[1].innerHTML = '<b>' + t + '</b>' + (z === 1 ? '' : sv('M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5')); b[1].setAttribute('aria-label', 'Fit to the screen. Now ' + t); if (say) b[3].textContent = 'Size ' + t;
     }
     function to(n, px, py, say) { n = Math.max(1, Math.min(3, n)); if (Math.abs(n - 1) < .03) n = 1; var s = size(); if (px == null) { px = s[0] / 2; py = s[1] / 2; } x = px - (px - x) * n / z; y = py - (py - y) * n / z; z = n; draw(say); }
@@ -2381,7 +2381,7 @@
     box.addEventListener('click', function (e) { if (Date.now() - dead < 350) { e.preventDefault(); e.stopPropagation(); } }, true);   // the end of a drag or of two fingers is not a click on the slide
     function key(e) {
       if (!pst.isConnected) return removeEventListener('keydown', key, true);
-      if (e.ctrlKey || e.metaKey || e.altKey || !pst.offsetWidth || e.target.closest && e.target.closest('input,textarea,select,[contenteditable],.cv')) return;
+      if (e.ctrlKey || e.metaKey || e.altKey || !pst.offsetWidth || e.target.closest && e.target.closest('input,textarea,select,[contenteditable],[role=separator],.cv')) return;
       if (e.key === '+' || e.key === '=') step(1); else if (e.key === '-' || e.key === '_') step(-1); else if (e.key === '0') step(0);
       else if (z > 1 && /^Arrow/.test(e.key) && (o.arrows || e.shiftKey)) { x += { ArrowLeft: 70, ArrowRight: -70 }[e.key] || 0; y += { ArrowUp: 70, ArrowDown: -70 }[e.key] || 0; draw(); } else return;   // the teacher's arrow keys change the slide; with Shift they move an enlarged one
       e.preventDefault(); e.stopPropagation();
@@ -2496,7 +2496,7 @@
     var SG = await signMedia(AUD);
     // ins: page-question slides from the private store put in after a slide (director 12 Dec 2026). {"16": 6} = six slides q/1…q/6 after
     // slide 16 of the deck as built; d.slides counts them. Everything else (sp, steps.json, audio, .bin) keeps the deck's own numbers.
-    var VM = null, QST = {}, XST = {};
+    var VM = null, QST = {}, XST = {}, XTX = null;
     // bnk: [at, n] = n Grammar/Vocabulary Bank pages (lessons/<id>/bk/1…n.webp) after slide "at" of the deck as built (and after
     // its page questions), director 12 Dec 2026; d.slides counts them too
     // hide: slides of the deck as built that are not shown (IF AI listening removed from English File, director 20 Dec 2026);
@@ -2519,6 +2519,7 @@
     if (d.mix) {
       VM = d.mix.slice();
       try { var xr = await fetch('/lessons/' + id + '/x/steps.json?v=' + d.xv); if (xr.ok) XST = await xr.json(); } catch (e) {}
+      if (d.xt) { wordFonts(); XTX = function () { return XTX.p || (XTX.p = fetch('/lessons/' + id + '/x/texts.json?v=' + d.xv).then(function (r) { if (!r.ok) throw new Error('texts'); return r.json(); }).then(function (j) { return j.s; }).catch(function (e) { XTX.p = null; throw e; })); }; XTX().catch(function () {}); }
       var A3 = {}; Object.keys(AUD).forEach(function (k) { if (k === '*') { A3[k] = AUD[k]; return; } var at3 = VM.indexOf(+k); if (at3 >= 0) A3[String(at3 + 1)] = AUD[k]; }); AUD = A3;
     }
     var fr = document.createElement('canvas'), fx; fr.width = d.w; fr.height = d.h; fx = fr.getContext('2d');   // the current frame, no watermark
@@ -2527,6 +2528,7 @@
       if (raw) { if (cache['o' + name]) return cache['o' + name]; } else if (cache[name]) return cache[name];
       var vn = name, vq = null;
       if (VM && !raw) { var mm = /^(\d+)(-\d+)?$/.exec(name), e0 = mm && VM[+mm[1] - 1]; if (typeof e0 === 'string') vq = e0 + (mm[2] || ''); else if (e0) name = e0 + (mm[2] || ''); }
+      if (vq && vq.charAt(0) === 'x' && XTX) { cache[vn] = XTX().then(function (T) { return wordSlide(T, vq.slice(1)); }); cache[vn].catch(function () { delete cache[vn]; }); return cache[vn]; }
       if (vq && vq.charAt(0) === 'x') { cache[vn] = (async function () { var rx = await fetch('/lessons/' + id + '/x/' + vq.slice(1) + '.webp?v=' + d.xv); if (!rx.ok) throw new Error('slide ' + vn); return createImageBitmap(await rx.blob()); })(); cache[vn].catch(function () { delete cache[vn]; }); return cache[vn]; }
       if (vq) { cache[vn] = (async function () { var bk = vq.charAt(0) === 'k', rq = await fetch('/api/school/media/lessons/' + id + (bk ? '/bk/' : '/' + QF + '/') + vq.slice(1) + '.webp?v=' + (bk ? (d.bkv || d.v) : QV)); if (!rq.ok) throw new Error('slide ' + vn); return createImageBitmap(await rq.blob()); })(); cache[vn].catch(function () { delete cache[vn]; }); return cache[vn]; }
       if (VM && !raw) { cache[vn] = img(name, true); cache[vn].catch(function () { delete cache[vn]; }); return cache[vn]; }
@@ -2803,10 +2805,32 @@
     try { var pr = req.call(el); if (pr && pr.then) pr.then(function () { try { if (el !== document.documentElement && !el.classList.contains('room') && ROT_MQ && ROT_MQ.matches && screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(function () {}); } catch (e2) {} }, fallback); } catch (e) { fallback(); }
   }
   function leaveRoom() { if (ROOM && ROOM.ui) ROOM.ui.destroy(); document.body.classList.remove('inroom', 'fsx-on'); document.querySelectorAll('.fsx').forEach(function (x) { x.classList.remove('fsx'); }); if (!ROOM) return; clearInterval(ROOM.hereT); clearInterval(ROOM.permT); clearInterval(ROOM.stateT); try { ROOM.deck && ROOM.deck.stop(); ROOM.canvas && ROOM.canvas.stop(); } catch (e) {} try { ROOM.client && ROOM.client.close(); } catch (e) {} try { if (ROOM.jitsi) { ROOM.jitsi.executeCommand('hangup'); var J0 = ROOM.jitsi; setTimeout(function () { try { J0.dispose(); } catch (e) {} }, 300); } } catch (e) {} ROOM = null; }
+  /* larger-text slides (tools/slides/slide_text.py): the words are text, drawn here over a drawing that lessons share; a slide costs a few KB */
+  var WF = null, WART = {}, WN = ['Carlito-Regular', 'Carlito-Bold', 'Carlito-Italic', 'Carlito-BoldItalic', 'Caladea-Regular', 'Caladea-Bold', 'Caladea-Italic', 'Caladea-BoldItalic'];
+  function wordFonts() {      // our own two fonts; without them (blocked, very old browser) the words come in the device's fonts, fitted to the same width
+    if (!WF) WF = Promise.race([new Promise(function (d) { setTimeout(d, 8000); }), Promise.all(WN.map(function (n, i) { try { var f = new FontFace('IFslide' + i, 'url(/lessons/x-art/fonts/' + n + '.woff2)', { weight: i & 1 ? 'bold' : 'normal', style: i & 2 ? 'italic' : 'normal' }); document.fonts.add(f); return f.load().catch(function () { }); } catch (e) { return null; } }))]);
+    return WF;
+  }
+  function wordArt(k) {
+    if (!WART[k]) { WART[k] = fetch('/lessons/x-art/' + k + '.webp').then(function (r) { if (!r.ok) throw new Error('drawing ' + k); return r.blob(); }); WART[k].catch(function () { delete WART[k]; }); }
+    return WART[k].then(function (b) { return createImageBitmap(b); });
+  }
+  async function wordSlide(T, name) {
+    var e = T[name], b0 = T[name.split('-')[0]]; if (!e) throw new Error('slide ' + name);
+    var r = e.b || [0, 0, 2880, 1620], got = await Promise.all([wordArt(e.a || b0.a), wordFonts()]), art = got[0], c = document.createElement('canvas'), g, k = art.width / 2880; c.width = r[2]; c.height = r[3]; g = c.getContext('2d');
+    if (e.a) g.drawImage(art, 0, 0, r[2], r[3]); else g.drawImage(art, r[0] * k, r[1] * k, r[2] * k, r[3] * k, 0, 0, r[2], r[3]);
+    if (art.close) art.close();
+    g.textBaseline = 'alphabetic';
+    e.t.forEach(function (l) {
+      g.font = (l[0] & 2 ? 'italic ' : '') + (l[0] & 1 ? 'bold ' : '') + l[1] + 'px IFslide' + l[0] + (l[0] > 3 ? ', Cambria, Georgia, serif' : ', Calibri, Arial, sans-serif'); g.fillStyle = '#' + l[2];
+      for (var i = 0; i < l[4].length; i += 3) (function (w) { var m = g.measureText(w[2]).width, q = m ? w[1] / m : 1; g.save(); g.translate(w[0], l[3]); if (Math.abs(q - 1) > .004) g.scale(q, 1); g.fillText(w[2], 0, 0); g.restore(); })(l[4].slice(i, i + 3));
+    });
+    var o = await createImageBitmap(c); c.width = c.height = 0; return o;
+  }
   async function vRoom(classId, deckId) {
     setNav('classroom'); if (!role()) return go('#/');
     leaveRoom(); document.body.classList.add('inroom');   // the AI assistant button stays out of the lesson
-    view.innerHTML = '<p style="margin-top:30px"><span class="spin"></span></p>';
+    view.innerHTML = '<p class="rm-open" role="status"><span class="spin"></span> Opening the classroom…</p>'; var ixP = lessonsIndex().catch(function () { LESSONS = null; return null; });   // the list of lessons loads together with the class, not after it
     /* IF Call (11 Dec 2026): opening the room from ru.intellectfirst.com switches the class to the call that works in Russia */
     var RUQ = /^ru\./.test(location.hostname) ? '&ru=1' : '';
     var L; try { L = await api('classroom/live?class=' + encodeURIComponent(classId) + RUQ); } catch (e) { view.innerHTML = '<div class="empty" style="margin-top:30px">This online room was not found. <a href="#/classroom">Back</a></div>'; return; }
@@ -2815,7 +2839,9 @@
     var IC = { mic: sv('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>'), micOff: sv('<path d="M3 3l18 18M9 9v2a3 3 0 0 0 5 2.2M15 9.3V6a3 3 0 0 0-5.7-1.3M5 11a7 7 0 0 0 11.5 5.4M19 11a7 7 0 0 1-.6 2.8M12 18v3"/>'),
       cam: sv('<rect x="3" y="6" width="13" height="12" rx="3"/><path d="M16 10l5-3v10l-5-3"/>'), link: sv('<path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/>'), end: sv('<path d="M3 14.5c5-4.7 13-4.7 18 0l-2.4 2.4-3.3-1.6v-2.6a12 12 0 0 0-6.6 0v2.6l-3.3 1.6z"/>'), scr: sv('<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M12 13V7M9 10l3-3 3 3"/>'), camOff: sv('<path d="M3 3l18 18M16 16v0a3 3 0 0 1-3 2H6a3 3 0 0 1-3-3V9a3 3 0 0 1 2-2.8M9 6h4a3 3 0 0 1 3 3v1l5-3v10"/>'),
       chat: sv('<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"/>'), re: sv('<path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/>'), sz: sv('<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>'), min: sv('<path d="M5 12h14"/>'), rec: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.5" fill="#ff5a5f"/></svg>', stop: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/></svg>' };
-    var c = L.class, teach = L.teacher, idx = await lessonsIndex(), R = ROOM = { deck: null, id: null, client: null, ch: null, jitsi: null };
+    var c = L.class, teach = L.teacher, idx = await ixP;
+    if (!idx) { view.innerHTML = '<div class="empty" style="margin-top:30px">The classroom could not load. Check the internet and try again.<br><button type="button" class="btn" id="rretry" style="margin-top:14px">Try again</button></div>'; $('#rretry').onclick = function () { vRoom(classId, deckId); }; return; }
+    var R = ROOM = { deck: null, id: null, client: null, ch: null, jitsi: null };
     var bkOfClass = (ME.books || []).filter(function (b) { return b.id === c.bookId; })[0];
     var decks = idx.decks.concat.apply(idx.decks, [c.deckBook].concat(c.deckBooks || []).filter(function (b, i, l) { return idx.live[b] && l.indexOf(b) === i; }).map(function (b) { return idx.live[b]; })), mineFirst = decks.filter(function (d) { return c.deckBook ? d.book === c.deckBook : bkOfClass && bookOf(d.book) && bookOf(d.book).title === bkOfClass.title; });
     var bookName = function (k) { var b = bookOf(k); return b ? b.title : k; };

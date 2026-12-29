@@ -84,6 +84,7 @@
     c.restore();
     if (hand) { c.save(); c.translate(500, 236 + Math.sin(t * 2.2) * 4); c.rotate(.1 + Math.sin(t * 2.2) * .04); c.fillStyle = p.top; c.beginPath(); c.moveTo(-34, 140); c.lineTo(-22, 66); c.lineTo(24, 66); c.lineTo(42, 140); c.fill(); c.fillStyle = p.skin; rr(c, -17, 30, 36, 44, 10); rr(c, -29, -22, 58, 62, 18); [[-28, -62, 13, 56], [-13, -78, 13, 66], [2, -76, 13, 64], [17, -60, 12, 52]].forEach(function (f) { rr(c, f[0], f[1], f[2], f[3], 6.5); }); c.save(); c.translate(-26, 10); c.rotate(-.7); rr(c, -9, -38, 14, 48, 7); c.restore(); c.strokeStyle = p.shade; c.lineWidth = 2; c.beginPath(); c.moveTo(-14, -20); c.lineTo(-14, -4); c.moveTo(1, -20); c.lineTo(1, -4); c.moveTo(16, -18); c.lineTo(16, -4); c.stroke(); c.restore(); }
   }
+  ['Leo', 'Nina', 'Omar', 'Zoe', 'Hugo', 'Iris', 'Theo', 'Ada', 'Finn'].forEach(function (n, i) { P[n] = Object.assign({}, P[['Daniel', 'Maya', 'Daniel', 'Sofia', 'Daniel', 'Maya', 'Daniel', 'Sofia', 'Daniel'][i]], { top: ['#8A2F3B', '#1F6F5C', '#5B3C88', '#A4612A', '#2B5C8A', '#7A2D66', '#3F6B2A', '#28506B', '#875338'][i], freq: 150 + i * 14 }); });   // a fuller class: the same drawn faces in other colours (?people=)
   var S = {}, AC = null;
   /** The camera and microphone of one drawn person. .talk and .hand can be switched while the lesson runs. */
   function person(name) {
