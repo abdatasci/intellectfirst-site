@@ -2485,7 +2485,7 @@
     var SG = await signMedia(AUD);
     // ins: page-question slides from the private store put in after a slide (director 12 Dec 2026). {"16": 6} = six slides q/1…q/6 after
     // slide 16 of the deck as built; d.slides counts them. Everything else (sp, steps.json, audio, .bin) keeps the deck's own numbers.
-    var VM = null, QST = {}, XST = {};
+    var VM = null, QST = {}, XST = {}, XTX = null;
     // bnk: [at, n] = n Grammar/Vocabulary Bank pages (lessons/<id>/bk/1…n.webp) after slide "at" of the deck as built (and after
     // its page questions), director 12 Dec 2026; d.slides counts them too
     // hide: slides of the deck as built that are not shown (IF AI listening removed from English File, director 20 Dec 2026);
@@ -2508,6 +2508,7 @@
     if (d.mix) {
       VM = d.mix.slice();
       try { var xr = await fetch('/lessons/' + id + '/x/steps.json?v=' + d.xv); if (xr.ok) XST = await xr.json(); } catch (e) {}
+      if (d.xt) { wordFonts(); XTX = function () { return XTX.p || (XTX.p = fetch('/lessons/' + id + '/x/texts.json?v=' + d.xv).then(function (r) { if (!r.ok) throw new Error('texts'); return r.json(); }).then(function (j) { return j.s; }).catch(function (e) { XTX.p = null; throw e; })); }; XTX().catch(function () {}); }
       var A3 = {}; Object.keys(AUD).forEach(function (k) { if (k === '*') { A3[k] = AUD[k]; return; } var at3 = VM.indexOf(+k); if (at3 >= 0) A3[String(at3 + 1)] = AUD[k]; }); AUD = A3;
     }
     var fr = document.createElement('canvas'), fx; fr.width = d.w; fr.height = d.h; fx = fr.getContext('2d');   // the current frame, no watermark
@@ -2516,6 +2517,7 @@
       if (raw) { if (cache['o' + name]) return cache['o' + name]; } else if (cache[name]) return cache[name];
       var vn = name, vq = null;
       if (VM && !raw) { var mm = /^(\d+)(-\d+)?$/.exec(name), e0 = mm && VM[+mm[1] - 1]; if (typeof e0 === 'string') vq = e0 + (mm[2] || ''); else if (e0) name = e0 + (mm[2] || ''); }
+      if (vq && vq.charAt(0) === 'x' && XTX) { cache[vn] = XTX().then(function (T) { return wordSlide(T, vq.slice(1)); }); cache[vn].catch(function () { delete cache[vn]; }); return cache[vn]; }
       if (vq && vq.charAt(0) === 'x') { cache[vn] = (async function () { var rx = await fetch('/lessons/' + id + '/x/' + vq.slice(1) + '.webp?v=' + d.xv); if (!rx.ok) throw new Error('slide ' + vn); return createImageBitmap(await rx.blob()); })(); cache[vn].catch(function () { delete cache[vn]; }); return cache[vn]; }
       if (vq) { cache[vn] = (async function () { var bk = vq.charAt(0) === 'k', rq = await fetch('/api/school/media/lessons/' + id + (bk ? '/bk/' : '/' + QF + '/') + vq.slice(1) + '.webp?v=' + (bk ? (d.bkv || d.v) : QV)); if (!rq.ok) throw new Error('slide ' + vn); return createImageBitmap(await rq.blob()); })(); cache[vn].catch(function () { delete cache[vn]; }); return cache[vn]; }
       if (VM && !raw) { cache[vn] = img(name, true); cache[vn].catch(function () { delete cache[vn]; }); return cache[vn]; }
@@ -2746,6 +2748,28 @@
     try { var pr = req.call(el); if (pr && pr.then) pr.then(function () { try { if (el !== document.documentElement && !el.classList.contains('room') && ROT_MQ && ROT_MQ.matches && screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(function () {}); } catch (e2) {} }, fallback); } catch (e) { fallback(); }
   }
   function leaveRoom() { if (ROOM && ROOM.ui) ROOM.ui.destroy(); document.body.classList.remove('inroom', 'fsx-on'); document.querySelectorAll('.fsx').forEach(function (x) { x.classList.remove('fsx'); }); if (!ROOM) return; clearInterval(ROOM.hereT); clearInterval(ROOM.permT); clearInterval(ROOM.stateT); try { ROOM.deck && ROOM.deck.stop(); ROOM.canvas && ROOM.canvas.stop(); } catch (e) {} try { ROOM.client && ROOM.client.close(); } catch (e) {} try { if (ROOM.jitsi) { ROOM.jitsi.executeCommand('hangup'); var J0 = ROOM.jitsi; setTimeout(function () { try { J0.dispose(); } catch (e) {} }, 300); } } catch (e) {} ROOM = null; }
+  /* larger-text slides (tools/slides/slide_text.py): the words are text, drawn here over a drawing that lessons share; a slide costs a few KB */
+  var WF = null, WART = {}, WN = ['Carlito-Regular', 'Carlito-Bold', 'Carlito-Italic', 'Carlito-BoldItalic', 'Caladea-Regular', 'Caladea-Bold', 'Caladea-Italic', 'Caladea-BoldItalic'];
+  function wordFonts() {      // our own two fonts; without them (blocked, very old browser) the words come in the device's fonts, fitted to the same width
+    if (!WF) WF = Promise.race([new Promise(function (d) { setTimeout(d, 8000); }), Promise.all(WN.map(function (n, i) { try { var f = new FontFace('IFslide' + i, 'url(/lessons/x-art/fonts/' + n + '.woff2)', { weight: i & 1 ? 'bold' : 'normal', style: i & 2 ? 'italic' : 'normal' }); document.fonts.add(f); return f.load().catch(function () { }); } catch (e) { return null; } }))]);
+    return WF;
+  }
+  function wordArt(k) {
+    if (!WART[k]) { WART[k] = fetch('/lessons/x-art/' + k + '.webp').then(function (r) { if (!r.ok) throw new Error('drawing ' + k); return r.blob(); }); WART[k].catch(function () { delete WART[k]; }); }
+    return WART[k].then(function (b) { return createImageBitmap(b); });
+  }
+  async function wordSlide(T, name) {
+    var e = T[name], b0 = T[name.split('-')[0]]; if (!e) throw new Error('slide ' + name);
+    var r = e.b || [0, 0, 2880, 1620], got = await Promise.all([wordArt(e.a || b0.a), wordFonts()]), art = got[0], c = document.createElement('canvas'), g, k = art.width / 2880; c.width = r[2]; c.height = r[3]; g = c.getContext('2d');
+    if (e.a) g.drawImage(art, 0, 0, r[2], r[3]); else g.drawImage(art, r[0] * k, r[1] * k, r[2] * k, r[3] * k, 0, 0, r[2], r[3]);
+    if (art.close) art.close();
+    g.textBaseline = 'alphabetic';
+    e.t.forEach(function (l) {
+      g.font = (l[0] & 2 ? 'italic ' : '') + (l[0] & 1 ? 'bold ' : '') + l[1] + 'px IFslide' + l[0] + (l[0] > 3 ? ', Cambria, Georgia, serif' : ', Calibri, Arial, sans-serif'); g.fillStyle = '#' + l[2];
+      for (var i = 0; i < l[4].length; i += 3) (function (w) { var m = g.measureText(w[2]).width, q = m ? w[1] / m : 1; g.save(); g.translate(w[0], l[3]); if (Math.abs(q - 1) > .004) g.scale(q, 1); g.fillText(w[2], 0, 0); g.restore(); })(l[4].slice(i, i + 3));
+    });
+    var o = await createImageBitmap(c); c.width = c.height = 0; return o;
+  }
   async function vRoom(classId, deckId) {
     setNav('classroom'); if (!role()) return go('#/');
     leaveRoom(); document.body.classList.add('inroom');   // the AI assistant button stays out of the lesson
