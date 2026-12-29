@@ -1952,7 +1952,7 @@
     var GROUPS = [['IF Coursebook', /^b-(ifge-|ge-|teens-a2$)/], ['English File', /^b-ef-/], ['Young Learners', /^b-(ff\d*|yl|yl-.*|flyers|starters|movers)$/], ['Teens', /^b-(teensbook-|teens-b|gold-)/], ['Exams', /^b-(ket|pet|ownit2|ielts)$/], ['Speaking & Conversation', /^b-(eslb-|speak-|conv-)/], ['Grammar & Business', /^b-(giu|wl|tourism)$/]];
     var groupOf = function (b) { for (var g = 0; g < GROUPS.length; g++) if (GROUPS[g][1].test(b)) return g; return GROUPS.length - 1; };
     var one = idx.one, courseOfBook = function (b) { var x = one && Object.prototype.hasOwnProperty.call(one.books, b) ? one.books[b] : ''; return x && byBook[x] ? x : ''; };   // an earlier video book → the course of its level
-    var bname = function (b) { if (one && one.names[b]) return one.names[b]; var bk = bookOf(b), n = bk ? bk.title.replace(/\s*\(.*\)$/, '') : b; return courseOfBook(b) ? n.replace('Video lessons', 'Earlier video lessons') : n; };
+    var bname = function (b) { if (one && staff() && one.names[b]) return one.names[b]; var bk = bookOf(b), n = bk ? bk.title.replace(/\s*\(.*\)$/, '') : b; return staff() && courseOfBook(b) ? n.replace('Video lessons', 'Earlier video lessons') : n; };
     var mineBooks = staff() ? [] : studentBooks();
     /* Director, 4 Dec 2026: the teacher chooses the class's book; students see that book (young learners keep the IF course in
        the app as well). Young learners: Family and Friends, Fun for Starters/Movers/Flyers or IF Young Learners. */

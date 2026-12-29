@@ -5,6 +5,8 @@
 //   levels: all eight levels there and back, and the 216 earlier slide lessons that keep their own number (BASE_INDEX=<lessons/index.json of the live branch> compares them)
 //   same (needs BASE_DIST): every app course shows the same progress as before · urls: every earlier lesson and app address still opens (PART=k/n)
 //   adult needs ADULT=<private folder with the adult slides, <level>/<lesson>/…>: every one of these lessons opens and steps to its end
+//   roll needs BASE_ROOT=<the site without this change, built>: the one switch off = library, IF App and server as before, also after weeks of use;
+//        a page left open from before with the new server, and a new page with the server of before
 //   back needs BASE_DIST=<dist of the branch without this change>: with the switch off, the pages must read the same
 import http from 'node:http'; import { createRequire } from 'node:module';
 import { existsSync, readFileSync, statSync, mkdirSync } from 'node:fs'; import { join, extname } from 'node:path';
@@ -95,7 +97,8 @@ if (/all|levels/.test(WHAT)) {
   ok(std.length === 216 && LV.every(l => std.filter(d => d.book === 'b-ge-' + l).length === 36), 'standard track: 6 levels of 36');
   for (const d of std) ok(new RegExp(`^${d.book.slice(2)}-([1-9]|1[0-2])[abc]$`).test(d.id) && !one.lessons[d.id] && existsSync(join(ROOT, 'lessons', d.id)) && !live.some(x => x.id === d.id), 'standard lesson keeps its number and its slides: ' + d.id);
   if (process.env.BASE_INDEX) { const was = JSON.parse(readFileSync(process.env.BASE_INDEX, 'utf8')).decks; ok(was.length > 1000, 'the live list was read');
-    const same = id => JSON.stringify(was.find(x => x.id === id)) === JSON.stringify(idx.find(x => x.id === id)); for (const d of was.filter(x => /^b-(ge|ifge)-/.test(x.book))) ok(same(d.id), 'title, slides and version as on the live site: ' + d.id); }
+    const bare = (l, id) => { const { v, steps, ...d } = l.find(x => x.id === id) || {}; return JSON.stringify(d); }, same = id => bare(was, id) === bare(idx, id);   // 264 decks have a new last game slide: another version tag, the same number of slides
+ for (const d of was.filter(x => /^b-(ge|ifge)-/.test(x.book))) ok(same(d.id), 'title and slides as on the live site: ' + d.id); }
   await call('director', 'classroom/book', 'POST', { class: 'c-ef', books: ['b-ef-b1'] });   // the first save writes the site's own staff list into the empty store
   // 7. every level: a class on the earlier slides (none at A0 and B1+) gets the course from the director, goes on, goes back, goes on
   const START = { a0: null, b1p: 'b-ifge-b1p' };
@@ -117,12 +120,13 @@ if (/all|levels/.test(WHAT)) {
 }
 
 const T = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.webp': 'image/webp' };
-const fromAdult = new Set(); let who = null, off = false, dist = DIST, writes = [];
+const fromAdult = new Set(); let useServer = null, who = null, off = false, dist = DIST, writes = [];
 const srv = http.createServer(async (q, s) => {
   const u = new URL(q.url, 'http://localhost');
   if (u.pathname.startsWith('/api/school/')) { const ch = []; for await (const c of q) ch.push(c); if (q.method !== 'GET') writes.push(q.method + ' ' + u.pathname); globalThis.__USER = user(who);
-    const r = await handler(new Request('http://localhost' + q.url, { method: q.method, headers: { 'content-type': q.headers['content-type'] || '' }, body: ch.length ? Buffer.concat(ch) : undefined })); s.writeHead(r.status, Object.fromEntries(r.headers)); return s.end(Buffer.from(await r.arrayBuffer())); }
+    const r = await (useServer || handler)(new Request('http://localhost' + q.url, { method: q.method, headers: { 'content-type': q.headers['content-type'] || '' }, body: ch.length ? Buffer.concat(ch) : undefined })); s.writeHead(r.status, Object.fromEntries(r.headers)); return s.end(Buffer.from(await r.arrayBuffer())); }
   if (u.pathname.startsWith('/api/') || u.pathname.startsWith('/.netlify/')) { s.writeHead(401, { 'content-type': 'application/json' }); return s.end('{}'); }
+  if (off && u.pathname === '/lessons/ge-switch.json') { s.writeHead(200, { 'content-type': 'application/json' }); return s.end('{"on":false}'); }
   if (off && u.pathname === '/lessons/ge-one.json') { s.writeHead(200, { 'content-type': 'application/json' }); return s.end(JSON.stringify({ ...one, on: false })); }
   let f = join(dist, decodeURIComponent(u.pathname)); const own = process.env.ADULT && /^\/lessons\/((ifge-[\w-]+)\/[\w.-]+)$/.exec(u.pathname); if (own && existsSync(join(process.env.ADULT, own[2].split('-')[1], own[1]))) { f = join(process.env.ADULT, own[2].split('-')[1], own[1]); fromAdult.add(own[2]); }
   if (existsSync(f) && statSync(f).isDirectory()) f = join(f, 'index.html'); if (!existsSync(f)) { s.writeHead(404); return s.end(); }
@@ -152,7 +156,7 @@ if (/all|pages/.test(WHAT)) {
     ok(!p.errs.length, 'errors: ' + p.errs); await p.context().close(); }
   { // old addresses
     let p = await open('teacher', '/me/#/classroom/b-ifge-b1'); let v = await p.evaluate(() => ({ h: document.querySelector('.libhead h2').textContent, open: !document.querySelector('#geold') && document.querySelectorAll('#gewas .deck').length === 30, ws: document.querySelectorAll('#gewas [data-mat$="-worksheet"]').length, keys: document.querySelectorAll('#gewas [data-mat$="-key"]').length })); ok(v.h === 'IF General English B1' && v.open && v.ws === 30 && v.keys === 31, 'old book address, teacher: ' + JSON.stringify(v)); await p.context().close();
-    p = await open('sold', '/me/#/classroom/b-ifge-b1'); v = await p.evaluate(() => ({ h: document.querySelector('.libhead h2').textContent, n: document.querySelectorAll('#libd > .decks > a.deck').length, ws: document.querySelectorAll('[data-mat$="-worksheet"]').length, keys: document.querySelectorAll('[data-mat$="-key"]').length, lab: !!document.querySelector('#gelab') })); ok(/Earlier video lessons/.test(v.h) && v.n === 30 && v.ws === 30 && !v.keys && !v.lab, 'old book address, student of that book: ' + JSON.stringify(v)); await p.context().close();
+    p = await open('sold', '/me/#/classroom/b-ifge-b1'); v = await p.evaluate(() => ({ h: document.querySelector('.libhead h2').textContent, n: document.querySelectorAll('#libd > .decks > a.deck').length, ws: document.querySelectorAll('[data-mat$="-worksheet"]').length, keys: document.querySelectorAll('[data-mat$="-key"]').length, lab: !!document.querySelector('#gelab') })); ok(/Video lessons$/.test(v.h) && v.n === 30 && v.ws === 30 && !v.keys && !v.lab, 'old book address, student of that book: ' + JSON.stringify(v)); await p.context().close();
     for (const [w, d] of [['teacher', 'ifge-b1-2-2'], ['sold', 'ifge-b1-2-2'], ['snew', 'ge-b1-1a']]) { p = await open(w, '/me/#/present/' + d); const x = await p.evaluate(() => document.querySelector('.ptitle') ? document.querySelector('.ptitle').textContent : document.body.innerText.slice(0, 200)); ok(new RegExp(idx.find(e => e.id === d).title.slice(0, 8).replace(/[?]/g, '.')).test(x), `old lesson address ${w} ${d}: ${x}`); await p.context().close(); }
   }
   { // class cards
@@ -195,5 +199,29 @@ if (/urls/.test(WHAT)) { // every earlier lesson address, for a teacher: the sli
   const [k, m] = (process.env.PART || '1/1').split('/').map(Number), all = idx.filter(d => /^b-(ge|ifge)-/.test(d.book)), mine = all.filter((_, i) => i % m === k - 1), p = await open('teacher', '/me/#/classroom', { wait: 2000 }); ok(all.length === 408, 'addresses: ' + all.length); const w0 = writes.length;
   for (const d of mine) { await p.evaluate(h => { location.hash = h; }, '#/present/' + d.id); const good = await p.waitForFunction(([t, n]) => { const e = document.querySelector('.ptitle'); return e && e.textContent.includes(t) && document.querySelector('.pvbar,.stage,#stage,.pv') && new RegExp('/\\s*' + n + '\\b').test(document.body.innerText); }, [d.title.slice(0, 14), d.slides], { timeout: 6000 }).then(() => true, () => false); ok(good, 'address: ' + d.id + ' ' + (good ? '' : await p.evaluate(() => (document.querySelector('.ptitle') || document.body).innerText.slice(0, 120)))); }
   ok(!p.errs.length, 'errors: ' + p.errs); ok(writes.slice(w0).every(x => !/classroom\/book/.test(x)), 'nothing moved'); await p.context().close(); console.log('addresses opened:', mine.length);
+}
+if (/roll/.test(WHAT)) { // the one switch, and pages and servers of different versions together
+  const { pathToFileURL } = await import('node:url'), R = process.env.BASE_ROOT.replace(/\/?$/, '/'), was = (await import(pathToFileURL(R + 'netlify/functions/school-api.mjs').href)).default, ONE = (await import('../../../lessons/ge-one.json')).default;
+  const copy = () => Object.fromEntries(Object.entries(B).map(([n, m]) => [n, [...m]])), back = x => { for (const n in B) { const m = B[n]; m.clear(); for (const [k, v] of x[n] || []) m.set(k, v); } }, books = Object.keys(one.books).concat(Object.keys(one.names), 'b-ef-b1');
+  const lessons = [...idx, ...live].filter(d => books.includes(d.book)), cl = C.map(c => c.id), people = [...Object.keys(ACC), null]; let seedN = 7; const rnd = n => (seedN = (seedN * 1103515245 + 12345) % 2147483648) % n, one1 = a => a[rnd(a.length)];
+  const step = () => { const d = one1(lessons), c = one1(cl), w = rnd(4) ? one1(['teacher', 'director']) : one1(people), t = rnd(10);
+    return t < 5 ? [w, 'classroom/deck', 'POST', { class: c, deck: d.id, book: d.book }] : t < 6 ? [w, 'classroom/deck', 'POST', { class: c, deck: d.id, undo: true }] : t < 8 ? [w, 'classroom/pos', 'POST', { class: c, deck: d.id, n: 1 + rnd(20) }] : t < 9 ? [w, 'classroom/book', 'POST', { class: c, books: [one1(books)] }] : [w, 'classroom', 'GET']; };
+  const go = async (h, [w, path, m, body]) => { globalThis.__USER = user(w); const r = await h(new Request('https://fx.invalid/api/school/' + path, { method: m, body: body && JSON.stringify(body) })); return r.status + (await r.text()); };
+  seed(); for (let i = 0; i < 600; i++) await go(handler, step()); ok(cl.some(c => Object.keys(cls(c).taught || {}).some(k => /^ifge/.test(k))), 'weeks of use with the switch on');
+  ONE.on = false; let same = 0; for (let i = 0; i < 1500; i++) { const x = step(), a = copy(), r1 = await go(handler, x), s1 = JSON.stringify(copy()); back(a); const r2 = await go(was, x), s2 = JSON.stringify(copy()); if (r1 === r2 && s1 === s2) same++; else ok(false, 'switch off, other answer than before: ' + JSON.stringify(x) + r1.slice(0, 120) + ' | ' + r2.slice(0, 120)); } ok(same === 1500, `switch off, server: ${same} of 1500 steps give the same answer and store the same as before the change`);
+  // the same switch in the pages, with the records of those weeks
+  const see = async (w, path) => { const p = await open(w, path, { wait: 2500 }); const t = await p.evaluate(() => { const m = document.querySelector('#view,main') || document.body; m.querySelectorAll('details').forEach(d => { d.open = true; }); return m.innerText; }); const e = p.errs.join(); await p.context().close(); return t + e; };
+  for (const [w, path] of [['teacher', '/app/general/#/courses'], ['sold', '/app/general/#/courses'], ['snew', '/app/#/courses'], ['teacher', '/app/general/#/'], ['teacher', '/me/#/classroom'], ['sold', '/me/#/classroom'], ['snew', '/me/#/classroom']]) { const x = copy(); off = true; dist = DIST; useServer = handler; const a = await see(w, path); back(x); off = false; dist = R + 'dist/'; useServer = was; const b = await see(w, path); back(x); ok(a === b && a.length > 60, `switch off, ${w} ${path}: the same page as before (${a.length} / ${b.length})`); }
+  // on again: nothing was lost
+  ONE.on = true; const t0 = JSON.stringify(get('school', 'classes')); await go(handler, ['teacher', 'classroom', 'GET']); ok(JSON.stringify(get('school', 'classes')) === t0, 'on again: the records stay');
+  // versions side by side
+  for (const [name, d, h] of [['an open page from before, new server', R + 'dist/', handler], ['a new page, server of before', DIST, was]]) { seed(); dist = d; useServer = h; off = false;
+    const p = await open('teacher', '/me/#/classroom', { wait: 2000 }), r = await p.evaluate(async () => { const f = (x, b) => fetch('/api/school/' + x, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(b) }).then(r => r.status); return [await f('classroom/deck', { class: 'c-new', deck: 'ge-b1-1b', book: 'b-ge-b1' }), await f('classroom/deck', { class: 'c-new', deck: 'ifge-b1-9-1', book: 'b-ifge-b1' }), await f('classroom/pos', { class: 'c-old', deck: 'ifge-b1-1-3', n: 3 }), await f('classroom/book', { class: 'c-old', books: ['b-ge-b1', 'b-ifge-b1'] })].join(); });
+    ok(r === '200,200,200,200' && !p.errs.length && cls('c-new').lastDeck === 'ge-b1-1b' && cls('c-new').taught['ge-b1-1a'] === D && cls('c-new').taught['ge-b1-1b'] && cls('c-old').taught['ifge-b1-1-1'] === D && cls('c-old').deckBook === 'b-ge-b1', name + ': lessons, places and book saved, nothing lost: ' + r + p.errs); await p.context().close();
+    for (const w of ['snew', 'sold', 'director']) { const q = await open(w, '/me/#/classroom', { wait: 1500 }), n = await q.evaluate(() => document.querySelectorAll('a.deck').length); ok(n >= 30 && !q.errs.length, `${name}: ${w} sees ${n} lessons ${q.errs}`); await q.context().close(); } }
+  // a learner whose group has no chosen course
+  put('school', 'students', [...get('school', 'students'), { id: 's-none', first: 's-none', last: 'FX', status: 'active', classes: ['FX Group B1'] }]); put('ielts', 'u/fx-snone/profile', { name: 'FX snone', approved: true, role: 'student', track: 'if', studentId: 's-none' }); const nx = [];
+  for (const [d, h] of [[R + 'dist/', was], [DIST, handler]]) { dist = d; useServer = h; nx.push([await see('snone', '/me/#/classroom')]); } ok(nx[0][0] === nx[1][0] && nx[0][0].length > 100, 'a learner whose group has no course: the same page as before'); console.log(nx[1][0].replace(/\n+/g, ' / ').slice(0, 300));
+  useServer = null; dist = DIST; off = false; seed();
 }
 if (browser) await browser.close(); srv.close(); console.log(`${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
