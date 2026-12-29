@@ -63,6 +63,7 @@ details summary{cursor:pointer;font-weight:700}
 /* phones: the squares show a clear icon and price; tap a square for its name and details */
 @media(max-width:560px){.center h2{display:none}.sq .lv{right:auto;left:1px;top:7px;bottom:auto;font-size:8px}.sq{align-items:center;text-align:center;padding:2px 1px}.sq .band{align-self:stretch;margin:-2px -1px 2px;height:5px}.sq .nm{display:none}.sq.corner .nm{display:block;font-size:8.5px}.sq .ic{font-size:19px}.sq .pr{font-size:10.5px;white-space:nowrap}.tokens{bottom:14px}.tok{width:13px;height:13px}.msg{font-size:15px}.btn{min-height:44px}}
 /* the short mission game */
+body:has(.mgame) :is(.street,.road){display:none!important}
 [hidden]{display:none!important}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.mini2{font-size:17px;margin:4px 0 10px;color:var(--soft)}
 .seg button{min-height:44px;font-size:16px}.btn.sm{min-height:44px;font-size:15.5px}:is(.btn,.seg button,.mopts button,.field,select,summary):focus-visible{outline:3px solid #1f6fb2;outline-offset:2px}
 .mgame{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start;font-size:18px;line-height:1.5}.mgame:not(:has(.mside)){grid-template-columns:minmax(0,820px);justify-content:center}

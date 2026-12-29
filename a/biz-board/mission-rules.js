@@ -6,8 +6,8 @@
   var M = root.BBM = {}, shuffle = function (a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
   /* missions: how much is needed grows with the number of rounds */
   M.MISSIONS = [
-    { id: 'save', n: 'Safe hands', d: function (G, v) { return 'Finish with $' + v + ' or more after your loans are paid back.'; }, need: function (r, g) { return M.data(g).cash - 60 + (g === 'city' ? 65 : 85) * r; }, have: function (p) { return p.cash - p.debt; } },
-    { id: 'earn', n: 'Steady growth', d: function (G, v) { return 'Finish with $' + v + ' or more coming in every ' + M.data(G.game).unit + '.'; }, need: function (r, g) { return M.data(g).base + 70 * r; }, have: function (p) { return p.inc; } },
+    { id: 'save', n: 'Safe hands', d: function (G, v) { return 'Finish with $' + v.toLocaleString('en-US') + ' or more after your loans are paid back.'; }, need: function (r, g) { return M.data(g).cash - 100 + (g === 'city' ? 75 : 95) * r; }, have: function (p) { return p.cash - p.debt; } },
+    { id: 'earn', n: 'Steady growth', d: function (G, v) { return 'Finish with $' + v.toLocaleString('en-US') + ' or more coming in every ' + M.data(G.game).unit + '.'; }, need: function (r, g) { return M.data(g).base + 70 * r; }, have: function (p) { return p.inc; } },
     { id: 'heart', n: function (g) { return g === 'city' ? 'Good neighbour' : 'A good life'; }, d: function (G, v) { return 'Finish with ' + v + ' or more ' + M.data(G.game).heart.toLowerCase() + ' points.'; }, need: function (r) { return 3 + 2 * r; }, have: function (p) { return p.heart; } }
   ];
   M.data = function (g) { return root.BBMDATA[g]; };
