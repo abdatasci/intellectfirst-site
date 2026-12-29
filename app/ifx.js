@@ -20,8 +20,16 @@
   }
   /* One General English course per level (draft, 29 Dec 2026): the earlier video course of a level sits inside the card of the course
      as its Activity Lab, like the C1 extra practice before. Its address, lessons and progress stay as they were, and it never adds
-     to the progress of the course. A level without a course of its own (B1+) keeps the card. false = the old list. */
-  var ONE_COURSE = true;
+     to the progress of the course. A level without a course of its own in this app (B1+) keeps the card.
+     The switch is "on" in lessons/ge-one.json, the same one as for the library and the server; off = the old list. The page starts with the
+     last answer it had and draws the course lists again only if the answer has changed. */
+  var ONE_COURSE = false; try { ONE_COURSE = localStorage.getItem('ifx.one') !== '0'; } catch (e) {}
+  function oneSwitch() {
+    fetch('/lessons/ge-switch.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+      if (!d || typeof d.on !== 'boolean') return; try { localStorage.setItem('ifx.one', d.on ? '1' : '0'); } catch (e) {}
+      if (d.on === ONE_COURSE) return; ONE_COURSE = d.on; if (/^#?\/?(courses|course\/[\w-]+)?$/.test(location.hash.split('?')[0])) route();
+    }).catch(function () {});
+  }
   function labParent(c) { var m = ONE_COURSE && /^ifge-(a1|a2|b1|b2|c1)$/.exec(c.id || ''); return m && BY['ge-' + m[1]] && !ownLocked(BY['ge-' + m[1]]) ? BY['ge-' + m[1]] : null; }
   function inLab(c, shown) { var p = labParent(c); return !!p && shown.indexOf(p) >= 0; }   // only when the course itself is on the page
   function catalogueCourses(list, shown) {
@@ -2482,7 +2490,7 @@
     if (/[?&]embed=1/.test(location.search)) { document.body.classList.add('embed'); document.addEventListener('click', function (e) { var a = e.target.closest('a[href]'); if (a && a.getAttribute('href').charAt(0) !== '#') a.target = '_top'; }); }
     ART = window.IF_ARTICLES || null;
     prepCourses(); if (window.IFX_BUILD) return;   // scripts/app-split.mjs only needs the finished courses
-    frame(); route();
+    frame(); route(); oneSwitch();
     var asked = Date.now(), ok = await loadMe(); meLoaded = true; showMe(asked); lzAhead();
     if (!ok) meAgain(15000);
   });
