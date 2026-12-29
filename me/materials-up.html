@@ -6,48 +6,146 @@ body{font:15px/1.5 system-ui,sans-serif;background:#0f1d3a;color:#eef2fb;margin:
 main{max-width:760px;margin:auto}h1{font:600 26px Georgia,serif;margin:0 0 6px}p{color:#c3cde0}
 label{display:inline-block;background:#3e6cd6;color:#fff;padding:12px 20px;border-radius:10px;cursor:pointer;font-weight:600}
 label input{position:absolute;opacity:0;width:1px;height:1px}label:focus-within{outline:3px solid #d9b24a}
+button{font:inherit;font-weight:600;background:#d9b24a;color:#0f1d3a;border:0;padding:12px 20px;border-radius:10px;cursor:pointer;margin-left:10px}
+h2{font:600 19px Georgia,serif;margin:28px 0 4px}ul{list-style:none;padding:0}li{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;border-top:1px solid #2a3c66;padding:9px 0}
+li button{background:#24365f;color:#eef2fb;padding:8px 14px}#undo{border:1px solid #d9b24a;border-radius:10px;padding:14px}#undo input{font:inherit;padding:10px;border-radius:10px;border:1px solid #3a4d78;background:#0a1530;color:inherit;width:9em}#audit li{font-size:13px;display:block}
 #log{white-space:pre-wrap;font:13px/1.5 ui-monospace,monospace;background:#0a1530;border-radius:10px;padding:14px;margin-top:18px;max-height:60vh;overflow:auto}
 </style></head><body><main>
 <h1>Booklets and answer keys upload</h1>
-<p>Director only. Pick the <b>private-materials</b> folder. The PDFs go to the academy's private store: students can open
-booklets and worksheets, and only teachers can open files ending in “key”.</p>
+<p>Director only. Pick the <b>private-materials</b> folder with its <b>manifest.json</b>. Every file is compared with the manifest
+first, and nothing changes on the site until you press <b>Publish</b>. If anything is wrong, it stops.</p>
+<p id="where" role="status"></p>
 <label>Choose the folder<input id="dir" type="file" webkitdirectory multiple></label>
+<button id="go" type="button" hidden>Publish</button>
 <div id="log" role="status">Waiting for a folder…</div>
+<h2>Releases</h2><p>Going back takes two steps: every file of the older release is read back and checked, then you type its code. No file is deleted.</p>
+<ul id="rel"></ul>
+<div id="undo" hidden><p id="uw" role="status"></p><div id="uf" hidden><label for="uc" style="all:unset">Type the code to go back: </label><input id="uc" autocomplete="off"> <button id="ug" type="button">Go back</button></div></div>
+<h2>Log</h2><ul id="audit"></ul>
 </main>
 <script>
-// <name>-booklet.pdf, <name>-booklet-key.pdf, and <deck>/worksheet.pdf, <deck>/key.pdf → PUT /api/school/material-admin/<id>
+/* folder → compared with manifest.json here → pieces to /api/school/material-batch → the server reads every file back → Publish.
+   Every path that is not a complete success ends in STOPPED and leaves the site as it was (netlify/lib/material-batch.mjs). */
 (function () {
-  var log = document.getElementById('log'), CS = 4 * 1024 * 1024;
+  var $ = function (id) { return document.getElementById(id); }, log = $('log'), CS = 4 * 1024 * 1024, STORE = '', BATCH = '', busy = false;
   function say(t) { log.textContent += '\n' + t; log.scrollTop = 1e9; }
+  function stop(w) { throw new Error(w); }
+  function hex(b) { return [].map.call(new Uint8Array(b), function (x) { return x.toString(16).padStart(2, '0'); }).join(''); }
+  async function sha(b) { return hex(await crypto.subtle.digest('SHA-256', b)); }
+  // a lost connection, a busy server and "too many requests" are tried again; any other refusal stops the upload
+  async function call(method, path, body) {
+    for (var t = 0; ; t++) {
+      var r = null, d = {};
+      try { r = await fetch('/api/school/material-batch' + path, { method: method, body: body, credentials: 'same-origin' }); d = await r.json(); } catch (e) { if (r && r.ok) r = null; }
+      if (r && r.ok && d.ok) return d;
+      if (r && r.status < 500 && r.status !== 429 && r.status !== 408 || t === 4) { var x = new Error(r ? r.status + ' ' + (d.error || '') + (d.why ? ': ' + d.why : '') + (d.missing ? ' ' + d.missing.join(', ') : '') : 'no connection'); x.code = d.error; throw x; }
+      await new Promise(function (ok) { setTimeout(ok, 700 * Math.pow(2, t)); });
+    }
+  }
   function idOf(f) {
-    var p = (f.webkitRelativePath || f.name).split('/'), n = p.pop().replace(/\.pdf$/i, '');
+    var p = (f.webkitRelativePath || f.name).split('/'), n = p.pop(); if (!/\.pdf$/.test(n)) return null; n = n.slice(0, -4);
     if (n === 'worksheet' || n === 'key') n = p.pop() + '-' + n;
     return /^[a-z0-9]+(-[a-z0-9]+)*-(booklet-key|booklet|worksheet|key)$/.test(n) ? n : null;
   }
-  async function put(id, q, body) {
-    for (var t = 0; ; t++) {
-      var r = null; try { r = await fetch('/api/school/material-admin/' + id + '?' + q, { method: 'PUT', body: body, credentials: 'same-origin' }); } catch (e) {}
-      if (r && r.ok) return;
-      if (t === 2 || (r && r.status < 500)) throw new Error(id + ': ' + (r ? r.status + ' ' + (await r.text()).slice(0, 80) : 'no connection'));
-      await new Promise(function (ok) { setTimeout(ok, 1500 * (t + 1)); });
-    }
+  async function where() {
+    var d = await (await fetch('/api/school/material-store', { cache: 'no-store' })).json();
+    if (d.store !== 'materials' && d.store !== 'materials-preview') stop('the site did not say which storage it uses');
+    $('where').innerHTML = d.store === 'materials' ? 'Files go to the <b>academy’s real storage</b>.' : 'This is a <b>test version</b>: files go to separate test storage, and nobody on the real site can see them.';
+    return d.store;
   }
-  document.getElementById('dir').addEventListener('change', async function (e) {
-    var q = [].filter.call(e.target.files, function (f) { return /\.pdf$/i.test(f.name) && idOf(f); }), i = 0, sent = 0, bad = 0;
-    log.textContent = q.length + ' PDFs found.';
-    async function worker() {
-      while (i < q.length) {
-        var f = q[i++], id = idOf(f), v = Date.now().toString(36) + 'x', n = Math.ceil(f.size / CS);
-        try {
-          for (var k = 0; k < n; k++) await put(id, 'v=' + v + '&part=' + k, f.slice(k * CS, (k + 1) * CS));
-          await put(id, 'v=' + v + '&parts=' + n + '&size=' + f.size, null);
-          sent++; if (/booklet/.test(id)) say(id + ' ✓');
-        } catch (err) { bad++; say('Not sent: ' + err.message); }
-      }
+  /* the folder must hold exactly the files of the manifest, byte for byte */
+  async function compare(list) {
+    var mf = list.filter(function (f) { return f.name === 'manifest.json'; }); if (mf.length !== 1) stop('manifest.json is not in the folder');
+    var m; try { m = JSON.parse(await mf[0].text()); } catch (e) { stop('manifest.json cannot be read'); }
+    if (!m || !Array.isArray(m.files) || m.count !== m.files.length) stop('manifest.json is not complete');
+    var by = {}, extra = [];
+    list.forEach(function (f) {
+      if (f === mf[0] || /^(\.DS_Store|Thumbs\.db|desktop\.ini)$/.test(f.name)) return;
+      var id = idOf(f); if (!id || by[id]) extra.push(f.webkitRelativePath || f.name); else by[id] = f;
+    });
+    var want = {}; m.files.forEach(function (x) { want[x.id] = 1; });
+    Object.keys(by).forEach(function (id) { if (!want[id]) extra.push(id); });
+    var missing = m.files.filter(function (x) { return !by[x.id]; }).map(function (x) { return x.id; });
+    if (missing.length) stop(missing.length + ' of ' + m.count + ' files are missing: ' + missing.slice(0, 5).join(', '));
+    if (extra.length) stop(extra.length + ' files are not in the manifest: ' + extra.slice(0, 5).join(', '));
+    say('Comparing ' + m.count + ' files with the manifest…');
+    for (var i = 0; i < m.files.length; i++) {
+      var x = m.files[i], f = by[x.id]; if (f.size !== x.size || await sha(await f.arrayBuffer()) !== x.sha256) stop(x.id + ' is not the file in the manifest');
     }
-    await Promise.all([worker(), worker(), worker()]);
-    say('Done. ' + sent + ' of ' + q.length + ' sent.' + (bad ? ' Choose the folder again to retry.' : ''));
+    say('All ' + m.count + ' files match.'); return { m: m, by: by };
+  }
+  async function send(b, x, f) {
+    try { await call('POST', '/' + b + '/' + x.id); return; } catch (e) { if (e.code !== 'pieces') throw e; }   // already there from an earlier try?
+    for (var k = 0; k < x.parts.length; k++) await call('PUT', '/' + b + '/' + x.id + '?part=' + k, await f.slice(k * CS, (k + 1) * CS).arrayBuffer());
+    await call('POST', '/' + b + '/' + x.id);
+  }
+  $('dir').addEventListener('change', async function (e) {
+    if (busy) return; busy = true; $('go').hidden = true; BATCH = ''; log.textContent = 'Reading the folder…';
+    try {
+      STORE = await where();
+      var c = await compare([].slice.call(e.target.files)), o = await call('POST', '', JSON.stringify({ store: STORE, manifest: c.m }));
+      say('Fingerprint ' + o.fingerprint);
+      if (o.live) { say('This release is already on the site. Nothing to do.'); return; }
+      var done = {}; o.done.forEach(function (id) { done[id] = 1; });
+      var q = c.m.files.filter(function (x) { return !done[x.id]; }), i = 0, ok = o.done.length, bad = null;
+      if (ok) say(ok + ' files were sent and checked before.');
+      var worker = async function () {
+        while (i < q.length && !bad) { var x = q[i++]; try { await send(o.batch, x, c.by[x.id]); ok++; if (ok % 25 === 0) say(ok + ' of ' + c.m.count + ' checked'); } catch (err) { bad = bad || new Error(x.id + ': ' + err.message); } }
+      };
+      await Promise.all([worker(), worker(), worker()]);
+      if (bad) throw bad; if (ok !== c.m.count) stop(ok + ' of ' + c.m.count + ' files checked');
+      BATCH = o.batch; $('go').textContent = 'Publish ' + ok + ' files'; $('go').hidden = false;
+      say('READY. ' + ok + ' of ' + c.m.count + ' files stored, read back and checked. Not on the site yet: press Publish.');
+    } catch (err) { say('STOPPED. ' + err.message + '\nNothing changed on the site. Put it right and choose the folder again.'); }
+    finally { busy = false; e.target.value = ''; }
   });
+  $('go').addEventListener('click', async function () {
+    if (busy || !BATCH) return; busy = true; $('go').hidden = true;
+    try {
+      if (await where() !== STORE) stop('the storage changed');
+      var b = BATCH, r = await call('POST', '/' + b + '/publish'), now = await (await fetch('/api/school/material-batch', { cache: 'no-store', credentials: 'same-origin' })).json();
+      if (now.batch !== b || now.count !== r.count || now.store !== STORE) stop('the site does not show the new release');
+      say('PUBLISHED. ' + now.count + ' files are on the site.'); releases().catch(function () {});
+    } catch (err) { say('NOT CONFIRMED. ' + err.message + '\nChoose the folder again to see whether this release is on the site.'); }
+    finally { busy = false; }
+  });
+  /* releases, undo, log */
+  var UNDO = null, NAME = { 'publish-start': 'Publishing started', published: 'Published', 'publish-refused': 'Publishing refused', 'undo-prepared': 'Undo prepared', 'undo-start': 'Undo started', undone: 'Undone', 'undo-refused': 'Undo refused', 'grant-asked': 'Course opened or asked for', 'grant-ended': 'Course ended', 'book-confirmed': 'Class book confirmed' };
+  function row(ul, t, label, f) { var li = document.createElement('li'), s = document.createElement('span'); s.textContent = t; li.append(s); if (f) { var b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.onclick = f; li.append(b); } ul.append(li); }
+  function when(x) { return new Date(Date.parse(x) + 5 * 36e5).toISOString().slice(0, 16).replace('T', ' '); }
+  async function read(p) { var r = await fetch('/api/school/material-batch' + p, { cache: 'no-store', credentials: 'same-origin' }); if (!r.ok) throw new Error('not allowed'); return r.json(); }
+  async function releases() {
+    var d = await read(''), l = await read('/log'), ul = $('rel'); ul.textContent = ''; $('audit').textContent = '';
+    d.history.forEach(function (h) { var on = h.batch === d.batch; row(ul, h.batch.slice(0, 8) + ' · ' + h.count + ' files · ' + when(h.at) + (on ? ' · ON THE SITE' : ''), 'Go back to this', on || !d.batch ? null : function () { prepare(d, h.batch); }); });
+    if (d.batch) row(ul, 'No files at all', 'Take everything off the site', function () { prepare(d, null); }); else row(ul, 'No files are on the site.');
+    l.log.forEach(function (e) { row($('audit'), when(e.at) + ' · ' + (NAME[e.action] || e.action) + ' · ' + e.name + (e.to !== undefined && e.from !== undefined ? ' · ' + (e.from || 'none').slice(0, 8) + ' → ' + (e.to || 'none').slice(0, 8) : '') + (e.course ? ' · ' + e.course : '') + (e.why ? ' · ' + e.why : '')); });
+    if (!l.log.length) row($('audit'), 'Empty.');
+  }
+  async function prepare(d, to) {
+    if (busy) return; busy = true; UNDO = null; $('undo').hidden = false; $('uf').hidden = true; $('uw').textContent = 'Preparing…';
+    try {
+      if (await where() !== d.store) stop('the storage changed');
+      var p = await call('POST', '/undo', JSON.stringify({ store: d.store, from: d.batch, to: to })), i = 0, ok = 0, bad = null;
+      var worker = async function () { while (i < p.files.length && !bad) { var id = p.files[i++]; try { await call('POST', '/undo/' + p.plan + '/' + id); ok++; $('uw').textContent = ok + ' of ' + p.count + ' files read back'; } catch (e) { bad = bad || new Error(id + ': ' + e.message); } } };
+      await Promise.all([worker(), worker(), worker(), worker()]);
+      if (bad) throw bad; if (ok !== p.count) stop(ok + ' of ' + p.count + ' files checked');
+      UNDO = p; $('uc').value = ''; $('uf').hidden = false;
+      $('uw').textContent = 'CHECKED. The site now has ' + p.now + ' files. Going back leaves ' + p.count + '. Code: ' + p.code;
+    } catch (e) { $('uw').textContent = 'STOPPED. ' + e.message + '. Nothing changed on the site.'; }
+    finally { busy = false; releases().catch(function () {}); }
+  }
+  $('ug').addEventListener('click', async function () {
+    if (busy || !UNDO) return; if ($('uc').value.trim() !== UNDO.code) { $('uw').textContent = 'That is not the code. Nothing changed. Code: ' + UNDO.code; return; }
+    busy = true; $('uf').hidden = true; var p = UNDO; UNDO = null;
+    try {
+      var r = await call('POST', '/undo/' + p.plan + '/confirm', JSON.stringify({ code: p.code })), now = await read('');
+      if (now.batch !== p.to || now.count !== p.count || r.count !== p.count) stop('the site does not show the older release');
+      $('uw').textContent = 'DONE. ' + now.count + ' files are on the site.' + (r.logged === false ? ' The last log entry could not be saved.' : '');
+    } catch (e) { $('uw').textContent = 'NOT CONFIRMED. ' + e.message + '. Look at the list of releases to see what is on the site.'; }
+    finally { busy = false; releases().catch(function () {}); }
+  });
+  releases().catch(function () { $('rel').textContent = 'Only the director can see this.'; });
+  where().catch(function () { $('where').textContent = 'The storage could not be read. Uploading is not possible now.'; });
 })();
 </script>
 </body></html>
