@@ -1,0 +1,362 @@
+{
+ "teens-b2-1-1": {
+  "games": [
+   {
+    "id": "word-tiles",
+    "mission": "Try to build a word with **mis-**: mistake, mislead, misuse. Say a sentence with your word for the +5 bonus."
+   },
+   {
+    "id": "spyfall",
+    "mission": "Ask careful questions. At the end, say who you **mistrust** and why."
+   }
+  ]
+ },
+ "teens-b2-1-2": {
+  "games": [
+   {
+    "id": "money-map",
+    "mission": "Live an adult life: a job, bills, choices. Before you choose, say if it is **an informed decision**."
+   },
+   {
+    "id": "mystery-live",
+    "mission": "Study the evidence and make **an informed decision** before you accuse anyone."
+   }
+  ]
+ },
+ "teens-b2-1-3": {
+  "games": [
+   {
+    "id": "city-tycoon",
+    "mission": "After a bad move, say what went wrong: “**If I had** bought the café, I **would have** won.”"
+   },
+   {
+    "id": "alibi",
+    "mission": "Test the suspects: “**If you had been** at the cinema, you **would have seen**…”"
+   }
+  ]
+ },
+ "teens-b2-1-4": {
+  "games": [
+   {
+    "id": "city-tycoon",
+    "mission": "Build a **thriving** street. Compare two businesses before you buy: “Both…, but this one…”"
+   },
+   {
+    "id": "mystery-live",
+    "mission": "Compare two suspects: what is similar in their stories, and what is different?"
+   }
+  ]
+ },
+ "teens-b2-1-5": {
+  "games": [
+   {
+    "id": "money-map",
+    "mission": "Play in pairs with one piece. Agree on every choice with **Let’s…** or **Let’s not…**"
+   },
+   {
+    "id": "alibi",
+    "mission": "Suspects, plan your story together: “**Let’s say** we were at…” Then face the questions."
+   }
+  ]
+ },
+ "teens-b2-2-1": {
+  "games": [
+   {
+    "id": "word-tiles",
+    "mission": "Explain each word you build in a polite, softer way. Can your partner guess it?"
+   },
+   {
+    "id": "spyfall",
+    "mission": "Answer politely but not directly. Use a **euphemism** to hide what you know."
+   }
+  ]
+ },
+ "teens-b2-2-2": {
+  "games": [
+   {
+    "id": "city-tycoon",
+    "mission": "Say whose business it is on every turn: “This is **Dana’s** café. That is **the Smiths’** hotel.”"
+   },
+   {
+    "id": "alibi",
+    "mission": "Ask about people and things: “**Whose** car was it? What was the **waiter’s** name?”"
+   }
+  ]
+ },
+ "teens-b2-2-3": {
+  "games": [
+   {
+    "id": "chess",
+    "mission": "Describe your moves with a simile: “My knight is **as quiet as** a spider.”"
+   },
+   {
+    "id": "mafia-live",
+    "mission": "Describe a suspect with a simile: “You are **as nervous as**…” Then vote."
+   }
+  ]
+ },
+ "teens-b2-2-4": {
+  "games": [
+   {
+    "id": "word-tiles",
+    "mission": "Can you make a small, cute word? Try the endings **-let**, **-ling**, **-y** and **-ie**."
+   },
+   {
+    "id": "mafia-live",
+    "mission": "What do your **instincts** tell you? Give one reason before you vote."
+   }
+  ]
+ },
+ "teens-b2-2-5": {
+  "games": [
+   {
+    "id": "city-tycoon",
+    "mission": "Pitch your new business twice: first with **fillers** (like, you know), then without them."
+   },
+   {
+    "id": "spyfall",
+    "mission": "Need time to think? Use a **filler**: “Well…”, “I mean…”, “You know…”"
+   }
+  ]
+ },
+ "teens-b2-3-1": {
+  "games": [
+   {
+    "id": "money-map",
+    "mission": "Give the other players advice: “**If I were you, I’d**…” or “**Why don’t you try**…?”"
+   },
+   {
+    "id": "mystery-live",
+    "mission": "Advise your detective team: “**Why don’t we** ask…?” “**You’d better** check…”"
+   }
+  ]
+ },
+ "teens-b2-3-2": {
+  "games": [
+   {
+    "id": "word-tiles",
+    "mission": "**Go out of your comfort zone**: build your longest word. Then use an idiom from today in a sentence."
+   },
+   {
+    "id": "mystery-live",
+    "mission": "Take short notes on every suspect. Then compare notes and name the culprit."
+   }
+  ]
+ },
+ "teens-b2-3-3": {
+  "games": [
+   {
+    "id": "chess",
+    "mission": "Train your memory: before you move, say the last three moves in the right order."
+   },
+   {
+    "id": "alibi",
+    "mission": "Build a **memory palace** for your story. Every detail must match your partner’s."
+   }
+  ]
+ },
+ "teens-b2-3-4": {
+  "games": [
+   {
+    "id": "city-tycoon",
+    "mission": "Talk about your own decisions: “I only have **myself** to blame.” “We built it **ourselves**.”"
+   },
+   {
+    "id": "mafia-live",
+    "mission": "Defend **yourself**! Then ask: who is giving **themselves** away?"
+   }
+  ]
+ },
+ "teens-b2-3-5": {
+  "games": [
+   {
+    "id": "chess",
+    "mission": "Follow the command words: **describe** your move, **justify** it, then **evaluate** it."
+   },
+   {
+    "id": "mystery-live",
+    "mission": "**Compare** two suspects, **justify** your choice, then **evaluate** the evidence."
+   }
+  ]
+ },
+ "teens-b2-4-1": {
+  "games": [
+   {
+    "id": "word-tiles",
+    "mission": "Build a word. Then say it in a sentence for a teacher and in a text to a **mate**."
+   },
+   {
+    "id": "spyfall",
+    "mission": "Speak informally: “**Dunno, mate.**” “That sounds a bit **sus**!”"
+   }
+  ]
+ },
+ "teens-b2-4-2": {
+  "games": [
+   {
+    "id": "money-map",
+    "mission": "Report your money with statistics: “**Just over half** of my income goes on rent.”"
+   },
+   {
+    "id": "mystery-live",
+    "mission": "Report the votes: “**Two thirds** of us think… **Only a small minority**…”"
+   }
+  ]
+ },
+ "teens-b2-4-3": {
+  "games": [
+   {
+    "id": "city-tycoon",
+    "mission": "Explain your strategy: “My plan is **opening** a cinema.” “My worry is **paying** the rent.”"
+   },
+   {
+    "id": "mafia-live",
+    "mission": "Finish the sentence each round: “The hardest part is **trusting**…”"
+   }
+  ]
+ },
+ "teens-b2-4-4": {
+  "games": [
+   {
+    "id": "chess",
+    "mission": "Give a reason for every move: “**because**…”, “**unless** you…”, “**although** it’s risky…”"
+   },
+   {
+    "id": "spyfall",
+    "mission": "It is like **algospeak**: say enough for your friends, but not enough for the spy."
+   }
+  ]
+ },
+ "teens-b2-4-5": {
+  "games": [
+   {
+    "id": "money-map",
+    "mission": "Check every offer: “**There is** a risk that…” “**It is** worth buying because…”"
+   },
+   {
+    "id": "mystery-live",
+    "mission": "What is **authentic** and what is a lie? “**There is** no proof that…”"
+   }
+  ]
+ },
+ "teens-b2-5-1": {
+  "games": [
+   {
+    "id": "city-tycoon",
+    "mission": "Play in teams of two. Before you buy, check with your friend: “Are we **on the same page**?”"
+   },
+   {
+    "id": "alibi",
+    "mission": "Two best friends, one story. Are they really **on the same page**?"
+   }
+  ]
+ },
+ "teens-b2-5-2": {
+  "games": [
+   {
+    "id": "word-tiles",
+    "mission": "Look for a word with a **homophone**: sea and see, right and write. Say a sentence with each."
+   },
+   {
+    "id": "mafia-live",
+    "mission": "Who is acting **weird**, and who is just being normal? Give an example before you vote."
+   }
+  ]
+ },
+ "teens-b2-5-3": {
+  "games": [
+   {
+    "id": "chess",
+    "mission": "Talk while you play. Use **anyway**, **actually** and **to be honest** to comment on a move."
+   },
+   {
+    "id": "mafia-live",
+    "mission": "Do not **jump to conclusions**! Give two reasons before you accuse someone."
+   }
+  ]
+ },
+ "teens-b2-5-4": {
+  "games": [
+   {
+    "id": "chess",
+    "mission": "After each mistake, say what you regret: “**If only I had seen** your bishop!”"
+   },
+   {
+    "id": "alibi",
+    "mission": "After the verdict, each suspect says one regret: “**If only we had**…”"
+   }
+  ]
+ },
+ "teens-b2-5-5": {
+  "games": [
+   {
+    "id": "money-map",
+    "mission": "React to every card: “I’m **annoyed**.” “This bill is **annoying**.”"
+   },
+   {
+    "id": "mystery-live",
+    "mission": "React to the clues: “That’s **surprising**.” “I’m **confused** by her answer.”"
+   }
+  ]
+ },
+ "teens-b2-6-1": {
+  "games": [
+   {
+    "id": "city-tycoon",
+    "mission": "Pitch your business with **anaphora**: “We need… We need… We need…”"
+   },
+   {
+    "id": "mafia-live",
+    "mission": "Defend yourself with **anaphora**: “I was asleep. I was at home. I was…”"
+   }
+  ]
+ },
+ "teens-b2-6-2": {
+  "games": [
+   {
+    "id": "chess",
+    "mission": "Comment on your moves like a game streamer, in an Australian accent: “**Level up**, mate!”"
+   },
+   {
+    "id": "spyfall",
+    "mission": "Ask and answer in an Australian accent: “**G’day, mate!** What do you do here?”"
+   }
+  ]
+ },
+ "teens-b2-6-3": {
+  "games": [
+   {
+    "id": "money-map",
+    "mission": "**Bankruptcy** or a big win? Report the last move: “She **said she had paid off** her loan.”"
+   },
+   {
+    "id": "alibi",
+    "mission": "Report what the first suspect said: “He **told us they had been** at…”"
+   }
+  ]
+ },
+ "teens-b2-6-4": {
+  "games": [
+   {
+    "id": "word-tiles",
+    "mission": "Build a word, then say two more words that **rhyme** with it. Can you make a line of a rap?"
+   },
+   {
+    "id": "mafia-live",
+    "mission": "Say your last words before the vote as two lines that **rhyme**."
+   }
+  ]
+ },
+ "teens-b2-6-5": {
+  "games": [
+   {
+    "id": "city-tycoon",
+    "mission": "Advertise your bakery or restaurant with sound words: **crunch**, **sizzle**, **pop**!"
+   },
+   {
+    "id": "spyfall",
+    "mission": "Give clues with sounds: “I often hear a **buzz**.” “Something goes **bang**!”"
+   }
+  ]
+ }
+}

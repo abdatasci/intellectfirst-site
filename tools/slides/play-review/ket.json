@@ -1,0 +1,146 @@
+{
+ "ket-01": {
+  "title": "Daily life, places and services",
+  "games": [
+   {
+    "id": "city-tycoon",
+    "mission": "Say what people do in each place: “You **buy stamps** at the post office.”"
+   }
+  ]
+ },
+ "ket-02": {
+  "title": "Shopping, food and home",
+  "games": [
+   {
+    "id": "city-tycoon",
+    "mission": "Ask before you buy: “**How much** is it?” “It’s **too expensive**!”"
+   }
+  ]
+ },
+ "ket-03": {
+  "title": "Friends, feelings and hobbies",
+  "games": [
+   {
+    "id": "word-tiles",
+    "mission": "Make a word. Ask your partner a question with it: “**Have** you **ever**…?” “**Have** you… **yet**?”"
+   }
+  ]
+ },
+ "ket-04": {
+  "title": "Nature, school and travel",
+  "games": [
+   {
+    "id": "chess",
+    "mission": "Agree or disagree with each move: “**I agree**.” “**I’m not sure about that**.”"
+   }
+  ]
+ },
+ "ket-05": {
+  "title": "Sport, media and transport",
+  "games": [
+   {
+    "id": "chess",
+    "mission": "Compare the pieces: “The queen is **stronger than** the bishop.”"
+   }
+  ]
+ },
+ "ket-06": {
+  "title": "Weather, clothes and people",
+  "games": [
+   {
+    "id": "word-tiles",
+    "mission": "Make a word about the **weather** or **clothes** if you can. What are you wearing today?"
+   }
+  ]
+ },
+ "ket-07": {
+  "title": "Daily life and travel",
+  "games": [
+   {
+    "id": "city-tycoon",
+    "mission": "Tell the story of your last turn: “I **bought** a café. Then I **paid** for the bus.”"
+   }
+  ]
+ },
+ "ket-08": {
+  "title": "Hobbies, sport and food",
+  "games": [
+   {
+    "id": "word-tiles",
+    "mission": "Make a word about **food** or **sport** if you can. Say what you prefer and why."
+   }
+  ]
+ },
+ "ket-09": {
+  "title": "Health, family and media",
+  "games": [
+   {
+    "id": "mystery-live",
+    "mission": "Write down each person’s **name**, **age** and **job**. Then find who did it."
+   }
+  ]
+ },
+ "ket-10": {
+  "title": "Places, shopping and school",
+  "games": [
+   {
+    "id": "city-tycoon",
+    "mission": "Say every **price** aloud in English. A wrong number? Try again!"
+   }
+  ]
+ },
+ "ket-11": {
+  "title": "Food, hobbies and countries",
+  "games": [
+   {
+    "id": "word-tiles",
+    "mission": "Make a word. Is it **countable** or **uncountable**? Say a sentence with it."
+   }
+  ]
+ },
+ "ket-12": {
+  "title": "Free time and technology",
+  "games": [
+   {
+    "id": "city-tycoon",
+    "mission": "Ask about each place: “**What time** does it open?” “**How much** is a ticket?”"
+   }
+  ]
+ },
+ "ket-13": {
+  "title": "Plans, health and dates",
+  "games": [
+   {
+    "id": "chess",
+    "mission": "Give advice: “You **should** move your king.” “You **might** lose your queen.”"
+   }
+  ]
+ },
+ "ket-14": {
+  "title": "Home, media and school",
+  "games": [
+   {
+    "id": "word-tiles",
+    "mission": "Say the rules: “You **must** use your own letters.” “You **don’t have to** hurry.”"
+   }
+  ]
+ },
+ "ket-15": {
+  "title": "You, your family and your day",
+  "games": [
+   {
+    "id": "mystery-live",
+    "mission": "Read about each person. Then introduce one of them: **name**, **job**, **family**, **daily life**."
+   }
+  ]
+ },
+ "ket-16": {
+  "title": "Hobbies, sport and travel",
+  "games": [
+   {
+    "id": "city-tycoon",
+    "mission": "Talk about your turn with an **action verb**: buy, build, pay, win, lose, travel."
+   }
+  ]
+ }
+}
