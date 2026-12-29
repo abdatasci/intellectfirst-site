@@ -361,7 +361,8 @@ async function appProgress(uid, method, req) {
     let p; try { p = JSON.parse(raw); } catch { return fail(400, 'bad'); }
     const old = (await U().get(`u/${uid}/ifx`, { type: 'json' })) || { done: {} };
     const done = { ...(old.done || {}) };
-    for (const [k, v] of Object.entries(p.done || {})) if (/^[\w-]+\/[\w-]+\/[\w-]+$/.test(k) && v && (!done[k] || (+v.at || 0) > (+done[k].at || 0))) done[k] = { score: Math.max(0, Math.min(100, Math.round(+v.score || 0))), at: +v.at || Date.now() };
+    // a dot is allowed in the lesson id: the video courses have lessons such as 1.1v, and their scores were left out here until 29 Dec 2026
+    for (const [k, v] of Object.entries(p.done || {})) if (/^[\w-]+\/[\w-]+\/[\w.-]+$/.test(k) && k.length <= 80 && v && (!done[k] || (+v.at || 0) > (+done[k].at || 0))) done[k] = { score: Math.max(0, Math.min(100, Math.round(+v.score || 0))), at: +v.at || Date.now() };
     const u1 = {}; for (const [k, v] of Object.entries(p.u1 || {})) if (/^[\w-]{1,40}$/.test(k) && v) u1[k] = 1;   // courses whose Unit 1 this student has finished
     const out = { done, u1, xp: Math.max(+old.xp || 0, Math.min(1e7, Math.round(+p.xp || 0))), streak: Math.min(5000, Math.round(+p.streak || 0)), last: String(p.last || '').slice(0, 10),
       goal: String(p.goal || '').slice(0, 20), level: String(p.level || '').slice(0, 4), at: Date.now() };
