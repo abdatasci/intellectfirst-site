@@ -265,6 +265,22 @@ export default async (req) => {
       dir[uid] = { ...(dir[uid] || {}), role: p.role, staffPos: pos, duty: p.smm ? 'smm' : p.manager ? 'manager' : '', track: '', request: null, teacherId: p.teacherId || null }; await U.setJSON('directory', dir);
       return json({ ok: true, profile: { name: p.name, role: p.role, staffPos: pos, teacherId: p.teacherId || null } });
     }
+    // a staff member has left the team (28 Dec 2026): the account keeps its sign-in but loses staff access (no dashboard,
+    // no staff bot), with no free study access either. Past lessons and pay stay under the teacher's id. Never the director.
+    const lx = path.match(/^accounts\/([A-Za-z0-9-]+)\/leftstaff$/);
+    if (lx && method === 'POST') {
+      const U = getStore({ name: 'ielts', consistency: 'strong' }), uid = lx[1];
+      const dir = (await U.get('directory', { type: 'json' })) || {}, p = await U.get(`u/${uid}/profile`, { type: 'json' });
+      if (!p) return fail(404, 'account');
+      if (p.teacherId === 't-abdoulie' || p.founder) return fail(403, 'director');
+      const was = { role: p.role, staffPos: p.staffPos || '', teacherId: p.teacherId || '' };
+      p.role = 'guest'; p.track = 'outside'; p.declined = true; p.manager = false; p.smm = false;
+      delete p.staffPos; delete p.teacherId; delete p.request; p.paidUntil = null; p.trialUntil = new Date(0).toISOString();
+      p.leftStaff = { at: new Date().toISOString(), was };
+      await U.setJSON(`u/${uid}/profile`, p);
+      dir[uid] = { ...(dir[uid] || {}), role: 'guest', staffPos: '', duty: '', track: 'outside', request: null, teacherId: null, declined: true }; await U.setJSON('directory', dir);
+      return json({ ok: true, profile: { name: p.name, role: p.role }, was });
+    }
     // the courses a student studies in their account (the "Goal" on My account and IF App levels), e.g. after a move to a higher group
     //   POST accounts/<uid>/study {study: ['ge:B1'], goals: 'General English B1 Intermediate'} (director, 21 Dec 2026)
     const sy = path.match(/^accounts\/([A-Za-z0-9-]+)\/study$/);

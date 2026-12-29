@@ -20,8 +20,15 @@ for (const f of readdirSync(join(dir, 'pdf')).sort()) {
 }
 if (what === 'list') {
   const all = [...lessons, ...Object.keys(pdfs)], other = all.filter(x => !String(arg || '').split(',').some(c => c && x.startsWith(c + '-'))); if (other.length) throw new Error('a file of another course: ' + other);
-  let live = {}; try { live = JSON.parse(execFileSync('git', ['show', 'origin/main:netlify/lib/release-list.mjs'], { encoding: 'utf8', maxBuffer: 1e8 }).split('export const RELEASE = ')[1].replace(/;\s*$/, '')).files; } catch { console.log('No list on main: nothing is replaced.'); }
-  const was = Object.fromEntries(Object.entries(live).flatMap(([h, k]) => [].concat(k).map(x => [x, h]))), replaces = Object.fromEntries(files.filter(f => was[f.key] && was[f.key] !== f.h).map(f => [f.h, was[f.key]]));
+  // what is live now: every list that main has had, the newest first (a list names only the files of its own release)
+  const live = {}, livePdf = {}, git = a => execFileSync('git', a, { encoding: 'utf8', maxBuffer: 1e8 }), F = 'netlify/lib/release-list.mjs';
+  for (const c of git(['log', '--first-parent', '--format=%H', 'origin/main', '--', F]).split('\n').filter(Boolean)) {
+    const R = JSON.parse(git(['show', c + ':' + F]).split('export const RELEASE = ')[1].replace(/;\s*$/, ''));
+    for (const [h, k] of Object.entries(R.files)) for (const x of [].concat(k)) live[x] = live[x] || h;
+    for (const [id, m] of Object.entries(R.pdfs)) livePdf[id] = livePdf[id] || m.v;
+  }
+  for (const [id, m] of Object.entries(pdfs)) if (livePdf[id] && livePdf[id] !== m.v) m.was = livePdf[id];   // a new edition of a live booklet
+  const was = live, replaces = Object.fromEntries(files.filter(f => was[f.key] && was[f.key] !== f.h).map(f => [f.h, was[f.key]]));
   const placed = {}; for (const f of files) placed[f.h] = placed[f.h] ? [].concat(placed[f.h], f.key) : f.key;   // the same photo in two lessons: both places
   if (files.some(f => replaces[f.h] && Array.isArray(placed[f.h]))) throw new Error('a file with two places replaces a live file: check by hand');
   writeFileSync('netlify/lib/release-list.mjs', `// Made by scripts/release-files.mjs: the private files of the release, by SHA-256. No content and no answers here.\nexport const RELEASE = ${JSON.stringify({ course: arg, lessons, pdfs, files: placed, replaces }, null, 1)};\n`);

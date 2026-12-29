@@ -215,9 +215,10 @@ def decks_for(ui, u):
                       ''.join('<li>' + re.sub(r'<b>(.*?)</b>', lambda mm, i=i: f'<span class="gapk"><span class="ans" data-k="{i + 1}">{mm.group(1)}</span></span>', mark(w['e'], w['w']), count=1) + '</li>' for i, w in enumerate(c)) + '</ol></div>'))
         pick = [w['w'] for w in rnd(k + 's').sample(words, min(6, len(words)))]
         S.append(page(hd('Speaking · about you', 'How about you?', 'Make a true sentence with each word. Your partner asks one follow-up question.', 10, 'Pairs') + cards([f'Use “{w}” to talk about your life.' for w in pick])))
-        S.append(part(3, DN[2], 'Speak, play and check your goals.', ['Question wall', 'Word race', 'Goals']))
+        S.append(part(3, DN[2], 'Speak, play and check your goals.', ['Question wall', 'Play & review', 'Goals']))
         S.append(page(hd('Speaking · question wall', f'Question wall: {e(V["title"])}', 'Pick a number. Answer for 30 seconds. The class asks one more question.', 12, 'Class') + cards(['Which word from today is most useful for you? Why?', 'Describe a person you know using two new words.', f'What would you change about {topic} in Kostanay?', 'Tell a story that uses three of the words.', f'Agree or disagree: {topic} is more important now than ten years ago.', 'Teach your partner the hardest word from today.'], 3)))
-        S.append(page(hd('Game · two teams', 'Word race', 'The teacher reads a meaning. First team to say the word wins a point. Bonus: use it in a sentence.', 8, 'Teams') + '<div class="body"><div class="bank">' + ''.join(f'<span class="chip" style="font-size:28px;padding:8px 20px" data-k="{i + 1}">{e(w["w"])}</span>' for i, w in enumerate(words)) + '</div></div>'))
+        # Director, 29 Dec 2026: no "Word race", Alias, Charades or Memory slides. The page keeps its number; tools/slides/play-review.md says how its picture is made.
+        S.append(page(hd('Optional', 'Play & review', 'Only if there is time, or at home.', 0, 'Optional') + '<div class="body"></div>'))
         S.append(goals([f'I know {len(words)} new words about {e(topic)}', 'I can use them in sentences', 'I can talk about my own life with them'], hw(V['title'])))
         out[k] = (V['title'], S)
 
