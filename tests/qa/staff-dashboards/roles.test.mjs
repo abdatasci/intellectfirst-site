@@ -38,6 +38,11 @@ let pass = 0, fail = 0;
 const ok = (c, m) => { if (c) pass++; else { fail++; console.log('FAIL', m); } };
 const expect = async (who, path, want, method) => { const { s } = await call(who, path, method); ok(s === want, `${who || 'signed-out'} ${method || 'GET'} ${path} → ${s} (want ${want})`); };
 
+// The class list on the sign-up page is public: groups by name, individual lessons as one entry without a name, id or time
+{ const r = await call(null, 'classes'), t = JSON.stringify(r.j.classes);
+  ok(r.s === 200 && /FX B1 Teens/.test(t) && /FX B2 Adults/.test(t), 'sign-up list: groups are there');
+  ok(!/FX Learner|FX Private|c-ind|c-pv/.test(t) && r.j.classes.filter(c => c.kind === 'individual').length === 1, 'sign-up list: no individual student is named'); }
+
 // Director reporting (/bi/) and the mirror copy: the founder only
 await expect(null, 'bi', 401);
 for (const w of ['manager', 'teacher', 'other', 'student', 'investor']) { await expect(w, 'bi', 403); await expect(w, 'bi/sync', 403, 'POST'); }
