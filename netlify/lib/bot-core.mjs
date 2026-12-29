@@ -392,11 +392,24 @@ export const langOf = code => /^ru/i.test(code || '') ? 'ru' : /^kk/i.test(code 
 
 /* ---------- which reminders are due now ----------
    Run every 15 minutes. Lessons: 2 hours before (sent 60–125 min ahead) and the evening before (19:00–21:00 local).
-   Homework: the evening before it is due (19:00–21:00) and 5 hours before that day's lesson of the class (never before
-   07:00 local, so an early lesson is reminded at 07:00). Neither is sent once the student has marked the homework as done.
+   Homework (director, 29 Dec 2026): the evening before (19:00–21:00) and 3 hours before the lesson it is for (never before
+   07:00 local, so an early lesson is reminded at 07:00). That lesson is the class's first one on or after the due date, so
+   a moved or cancelled lesson takes the reminders with it. Neither is sent once the homework is marked as done.
    Payments (10:00–13:00 local): 3 days before, on the due day, 3 days after if still unpaid. Each reminder is sent once. */
+/** The lesson this homework is for: { lesson } (null: already held, or called off with none in the coming week), or
+    { none: true } when the class has no timetable (then the due date itself is used). */
+function homeworkLesson(h, cls, now, changes) {
+  const today = ymd(now), day = (iso, n) => new Date(Date.parse(iso + 'T12:00:00Z') + n * 864e5).toISOString().slice(0, 10);
+  if (h.due < day(today, -14)) return { lesson: null };
+  let planned = false;
+  for (let d = h.due; d <= day(today, 7); d = day(d, 1)) for (const x of dayLessons([cls], d, changes)) {
+    planned = true;
+    if (!x.cancelled && !x.movedTo) return { lesson: new Date(x.at) > now ? { ...x, at: new Date(x.at) } : null };
+  }
+  return planned ? { lesson: null } : { lesson: null, none: true };
+}
 export function dueReminders({ students, classes, homework = [], receipts = {}, changes = NO_CHANGES, now = new Date(), skip = null }) {
-  const out = [], l = local(now), hour = l.getUTCHours();
+  const out = [], l = local(now), hour = l.getUTCHours(), hwFor = new Map();   // homework id → its lesson
   for (const s of students) {
     if (/withdrawn|finished|frozen/i.test(s.status || '')) continue;
     if (!s.uid && !s.phone && !s.parentPhone) continue;   // no account and no phone: nobody to tell
@@ -409,16 +422,18 @@ export function dueReminders({ students, classes, homework = [], receipts = {}, 
       if (hour >= 19 && hour < 21 && x.date === ymd(new Date(now.getTime() + 86400000)))
         out.push({ uid: s.uid || null, studentId: s.id, phones: [s.phone, s.parentPhone].filter(Boolean), kind: 'lessonEve', key: `le:${x.classId}:${x.date}:${x.start}`, lesson: x });
     }
-    // homework the evening before it is due; tests the evening before and on the morning of the test
+    // homework the evening before and 3 hours before its lesson; tests the evening before and on the morning of the test
     const tomorrow = ymd(new Date(now.getTime() + 86400000)), todayD = ymd(now), ids = mine.map(c => c.id);
     for (const h of homework.filter(h => ids.includes(h.classId))) {
       const base = { uid: s.uid || null, studentId: s.id, phones: [s.phone, s.parentPhone].filter(Boolean), hw: h };
       const mineDone = h.kind !== 'test' && !!(h.checks && h.checks[s.id]);   // the student ticked "done" (or the teacher marked it): no more nudges
-      if (hour >= 19 && hour < 21 && h.due === tomorrow && !mineDone) out.push({ ...base, kind: h.kind === 'test' ? 'testEve' : 'hwEve', key: `h:e:${h.id}` });
-      if (h.kind !== 'test' && !mineDone && h.due === todayD && hour >= 7) {
-        const x = ups.find(u => u.classId === h.classId && u.date === h.due && !(skip && skip.has(u.key + '|' + s.id)));
-        const mins = x ? (x.at - now) / 60000 : 0;
-        if (x && mins > 60 && mins <= 300) out.push({ ...base, hw: { ...h, at: x.start }, kind: 'hw5h', key: `h:5:${h.id}:${x.start}` });
+      if (h.kind === 'test' && hour >= 19 && hour < 21 && h.due === tomorrow) out.push({ ...base, kind: 'testEve', key: `h:e:${h.id}` });
+      if (h.kind !== 'test' && !mineDone && h.due <= tomorrow) {
+        if (!hwFor.has(h.id)) hwFor.set(h.id, homeworkLesson(h, mine.find(c => c.id === h.classId), now, changes));
+        const { lesson: x, none } = hwFor.get(h.id), off = x && skip && skip.has(x.key + '|' + s.id);   // off: the student cancelled this lesson
+        const mins = x ? (x.at - now) / 60000 : 0, hw = x ? { ...h, lessonAt: x.start } : h;
+        if (hour >= 19 && hour < 21 && !off && (x ? x.date === tomorrow : none && h.due === tomorrow)) out.push({ ...base, hw, kind: 'hwEve', key: `h:e:${h.id}${x && x.date !== h.due ? ':' + x.date : ''}` });
+        if (x && !off && x.date === todayD && hour >= 7 && mins >= 30 && mins <= 180) out.push({ ...base, hw, kind: 'hw3h', key: `h:3:${h.id}:${x.date}:${x.start}` });
       }
       if (h.kind === 'test' && hour >= 8 && hour < 10 && h.due === todayD) out.push({ ...base, kind: 'testDay', key: `h:d:${h.id}` });
       // daily nudge (homework set with daily: true, director 9 Dec 2026): every day 17:00–19:00 from dailyFrom until the evening
