@@ -32,6 +32,8 @@ import { libraryRoute } from '../lib/library.mjs';
 import { teaching as teachingHours, adminHours, shift as workShift, addManual as addWork, removeEntry as removeWork, teamAdmin } from '../lib/hours.mjs';
 import { uncancel, lessonsOn, loadLog, withEntry, checkIn, saveRegister, setCancelled, correct, since as checkSince, monthLessons, punctuality, classAttendance, today as todayStr, GRACE_MIN, EARLY_MIN } from '../lib/lessons.mjs';
 
+import { canvas, blobStores, stamp } from '../lib/canvas.mjs';
+import { CLASS_COURSES, courseOf, hasCourse, markOwn, mayOpenMaterial, mayTeach } from '../lib/class-course.mjs';
 const S = () => getStore({ name: 'school', consistency: 'strong' });
 const U = () => getStore({ name: 'ielts', consistency: 'strong' });
 const P = () => getStore({ name: 'photos', consistency: 'strong' });
@@ -357,13 +359,8 @@ async function appProgress(uid, method, req) {
   if (method === 'PUT') {
     const raw = await req.text(); if (raw.length > 300000) return fail(413, 'big');
     let p; try { p = JSON.parse(raw); } catch { return fail(400, 'bad'); }
-    const old = (await U().get(`u/${uid}/ifx`, { type: 'json' })) || { done: {} };
-    const done = { ...(old.done || {}) };
-    for (const [k, v] of Object.entries(p.done || {})) if (/^[\w-]+\/[\w-]+\/[\w-]+$/.test(k) && v && (!done[k] || (+v.at || 0) > (+done[k].at || 0))) done[k] = { score: Math.max(0, Math.min(100, Math.round(+v.score || 0))), at: +v.at || Date.now() };
-    const u1 = {}; for (const [k, v] of Object.entries(p.u1 || {})) if (/^[\w-]{1,40}$/.test(k) && v) u1[k] = 1;   // courses whose Unit 1 this student has finished
-    const out = { done, u1, xp: Math.max(+old.xp || 0, Math.min(1e7, Math.round(+p.xp || 0))), streak: Math.min(5000, Math.round(+p.streak || 0)), last: String(p.last || '').slice(0, 10),
-      goal: String(p.goal || '').slice(0, 20), level: String(p.level || '').slice(0, 4), at: Date.now() };
-    await U().setJSON(`u/${uid}/ifx`, out);
+    const { saveProgress } = await import('../lib/keepsave.mjs');   // two devices at the same moment: nothing is lost
+    try { await saveProgress(uid, p); } catch (e) { console.error('progress', e.cause?.message || e.message); return fail(503, 'busy'); }   // the app keeps it and sends it again
     return json({ ok: true });
   }
   return null;
@@ -617,7 +614,9 @@ export default async (req) => {
   // classes for the registration form (names and times only)
   if (path === 'classes' && method === 'GET') {
     const cl = hidePrivate(await doc('classes'), null).filter(c => !c.left);   // closed classes are not offered at sign-up
-    return json({ classes: [...cl.map(c => ({ id: c.id, label: c.label, schedule: c.schedule || '', kind: c.kind || '' })), { id: 'alumni', label: 'IF Alumni', schedule: 'Former students who finished their course', kind: 'alumni' }], membership: await membership() });
+    // anyone can read this list: individual lessons carry the student's name, so they are one entry without name, id or time (director, 28 Dec 2026)
+    const one = c => /individual|индив|\(pv\)/i.test(c.label || '') || /^c-(pv|ind)/.test(c.id || '') || ['private', 'individual'].includes(c.kind) || !!c.uids?.length;
+    return json({ classes: [...cl.filter(c => !one(c)).map(c => ({ id: c.id, label: c.label, schedule: c.schedule || '', kind: c.kind || '' })), { id: 'individual', label: 'Individual lessons', schedule: '', kind: 'individual' }, { id: 'alumni', label: 'IF Alumni', schedule: 'Former students who finished their course', kind: 'alumni' }], membership: await membership() });
   }
   /* the public class catalogue (/a/class-catalog/): group classes only, from the live timetable (director, 3 Dec 2026).
      Individual and private lessons are never listed; no student names. */
@@ -678,6 +677,8 @@ export default async (req) => {
     if (!want || !timingSafeEqual(Buffer.from(want), Buffer.from(sig))) return fail(403, 'link');
     return serveMedia(key, req);
   }
+  // the private files of a release: only files listed by fingerprint in lib/release-list.mjs are taken (lib/release-files.mjs)
+  if (path.startsWith('release/')) return method === 'PUT' ? (await import('../lib/release-files.mjs')).releaseFile(path.slice(8), req) : fail(405, 'method');
   // signed link to a booklet, worksheet or answer key (10 minutes), made by material/<name>?link=1 below
   if (path.startsWith('mat/') && method === 'GET') {
     const M = await import('../lib/materials.mjs'), mat = M.checkSigned(path);
@@ -946,7 +947,7 @@ export default async (req) => {
   if (path === 'app/activity' && method === 'POST') {
     const raw = await req.text(); if (raw.length > 20000) return fail(413, 'big');
     let b; try { b = JSON.parse(raw); } catch { return fail(400, 'bad'); }
-    const { record } = await import('../lib/studyact.mjs'); return json(await record(uid, b));
+    const { record } = await import('../lib/studyact.mjs'); try { return json(await record(uid, b)); } catch (e) { console.error('activity', e.cause?.message || e.message); return fail(503, 'busy'); }
   }
   if (path === 'app/activity' && method === 'GET') { const { summary } = await import('../lib/studyact.mjs'); return json({ activity: await summary(uid) }); }   // your own report
 
@@ -964,7 +965,12 @@ export default async (req) => {
       const s = (await doc('students')).find(x => x.id === profile.studentId);
       inC = !!s && !/withdrawn|finished|frozen/i.test(s.status || '') && (await doc('classes')).some(c => inClass(c, s));
     }
-    if (!M.mayOpen(mat, profile, inC)) return fail(403, mat.key ? 'teachers' : 'members');
+    const course = courseOf(mat.id);
+    if (course) {   // a course for named classes only (lib/class-course.mjs)
+      const all = await doc('classes'), s = profile?.studentId && (await doc('students')).find(x => x.id === profile.studentId), on = !!s && !/withdrawn|finished|frozen/i.test(s.status || '');
+      const mine = profile?.role === 'student' ? addAccountClasses(on ? all.filter(c => inClass(c, s)) : [], s && !on ? [] : all, uid) : [];
+      if (!mayOpenMaterial(mat, course, profile, uid, all, mine)) return fail(403, isStaff(profile?.role) || mat.key ? 'teachers' : 'members');
+    } else if (!M.mayOpen(mat, profile, inC)) return fail(403, mat.key ? 'teachers' : 'members');
     if (!(await M.info(mat.id))) return fail(404, 'missing');
     if (url.searchParams.get('check')) return json({ ok: true });
     if (url.searchParams.get('link')) {
@@ -1604,6 +1610,7 @@ export default async (req) => {
     const all = await doc('classes'), c = all.find(x => x.id === id); if (!c) return fail(404, 'missing');
     if (list.length) { const was = c.deckBook; c.deckBook = list[0]; if (Array.isArray(b.books)) c.deckBooks = list; else c.deckBooks = [list[0]].concat((c.deckBooks || []).filter(x => x !== list[0] && x !== was)).slice(0, 8); }
     else { delete c.deckBook; delete c.deckBooks; }
+    markOwn(c, isDirector(profile), await doc('teachers'));
     await save('classes', all);
     return json({ ok: true, deckBook: c.deckBook || '', deckBooks: Array.isArray(c.deckBooks) ? c.deckBooks : (c.deckBook ? [c.deckBook] : []), deckBooks: c.deckBooks || [] });
   }
@@ -1645,7 +1652,7 @@ export default async (req) => {
     await save('classes', all);
     return json({ ok: true, taught: c.taught });
   }
-  if ((path === 'classroom' || path === 'classroom/live' || path === 'classroom/guest-link') && method === 'GET' || path === 'classroom/file' && (method === 'GET' || method === 'POST')) {
+  if ((path === 'classroom' || path === 'classroom/live' || path === 'classroom/guest-link') && method === 'GET' || (path === 'classroom/file' || path === 'classroom/canvas') && (method === 'GET' || method === 'POST')) {
     if (!profile) return fail(403, 'profile');
     let mine = [];
     if (isStaff(profile.role)) mine = await classesForTeacher(profile);
@@ -1666,6 +1673,27 @@ export default async (req) => {
     // the catch-all "Individual (local / native teacher)" groups are not a class anyone teaches together: each student has a row
     mine = mine.filter(c => !(SOLO_RX.test(c.label || '') && /^individual\b/i.test(c.label || '') && !(c.studentIds || []).length && !(c.uids || []).length));
     mine.sort((a, b) => (/individual/i.test(a.label) - /individual/i.test(b.label)) || String(a.label).localeCompare(String(b.label)));
+    // Interactive lessons (27 Dec 2026, lib/canvas.mjs): the open step, private answers and the teacher's controls. Only lessons of a
+    // course that the director opened for this class (lib/class-course.mjs). IF_CANVAS=off switches them off for the whole site.
+    if (path === 'classroom/canvas') {
+      if (((globalThis.Netlify?.env?.get('IF_CANVAS')) || process.env.IF_CANVAS) === 'off') return fail(404, 'off');
+      const c = mine.find(x => x.id === url.searchParams.get('class')); if (!c) return fail(404, 'missing');
+      const text = method === 'POST' ? await req.text() : ''; if (text.length > 20000) return fail(413, 'long');
+      let b = null; if (method === 'POST') { try { b = JSON.parse(text); } catch {} if (!b || typeof b !== 'object') return fail(400, 'json'); }
+      const staffNow = isStaff(profile.role), open = id => { const k = courseOf(id); return !!k && (staffNow ? mayTeach(profile, user.id, c, k) : hasCourse(c, k)); }, B = blobStores(getStore);
+      const lessons = { list: async () => (await B.lessons.list()).filter(open), get: async id => open(id) ? B.lessons.get(id) : null, media: async (id, f) => open(id) ? B.lessons.media(id, f) : null };
+      try {
+        const r = await canvas({ store: B.store, lessons, cls: c.id, one: SOLO_RX.test(c.label || '') || new Set([...(c.studentIds || []), ...(c.uids || [])]).size === 1, me: { uid: user.id, name: profile.name || 'Student', staff: staffNow } }, b, { list: url.searchParams.get('list') === '1', home: url.searchParams.get('home') === '1', hw: url.searchParams.get('hw') || '', media: url.searchParams.get('media') || '' });
+        if ('media' in r) {
+          if (!r.media) return fail(404, 'missing');
+          const f = url.searchParams.get('media'), size = r.media.byteLength, h = { 'Content-Type': ({ webp: 'image/webp', png: 'image/png', jpg: 'image/jpeg', mp3: 'audio/mpeg', m4a: 'audio/mp4' })[f.split('.').pop()] || 'application/octet-stream', 'X-Content-Type-Options': 'nosniff', 'Cache-Control': 'private, max-age=86400', 'Accept-Ranges': 'bytes' };
+          const m = /^bytes=(\d+)-(\d*)$/.exec(req.headers.get('range') || '');   // iPhones play sound only from a server that sends parts of a file
+          if (m && +m[1] < size) { const end = m[2] ? Math.min(+m[2], size - 1) : size - 1; return new Response(r.media.slice(+m[1], end + 1), { status: 206, headers: { ...h, 'Content-Range': `bytes ${m[1]}-${end}/${size}` } }); }
+          return new Response(r.media, { headers: h });
+        }
+        return json(stamp(r, url.searchParams.get('pv'), staffNow));
+      } catch (e) { if (!e.status) throw e; return fail(e.status, e.code); }
+    }
     // Class chat attachments (director, 5 Dec 2026): anyone in the lesson sends a file (5 MB max); only that class's
     // members can open it. Kept in the "roomfiles" store under <class>/<id>.
     if (path === 'classroom/file') {
@@ -1721,7 +1749,7 @@ export default async (req) => {
     // online: the class is taught online (the room's "Online class" box); mine: the signed-in teacher teaches it (the director's own
     // classes on his "My classes" tab, director 11 Dec 2026)
     const myT = profile.teacherId || (profile.role === 'admin' ? DIRECTOR_ID : '');
-    return json({ classes: mine.map(c => ({ id: c.id, label: c.label, schedule: c.schedule || '', room: c.room || '', bookId: c.bookId || '', teacherId: c.teacherId || '', meet: c.meet, deckBook: c.deckBook || '', deckBooks: Array.isArray(c.deckBooks) ? c.deckBooks : (c.deckBook ? [c.deckBook] : []), lastDeck: c.lastDeck || '', taught: c.taught || {}, pos: c.pos || {}, online: !!c.online, mine: !!myT && c.teacherId === myT })) });
+    return json({ classes: mine.map(c => ({ id: c.id, label: c.label, schedule: c.schedule || '', room: c.room || '', bookId: c.bookId || '', teacherId: c.teacherId || '', meet: c.meet, deckBook: c.deckBook || '', deckBooks: Array.isArray(c.deckBooks) ? c.deckBooks : (c.deckBook ? [c.deckBook] : []), lastDeck: c.lastDeck || '', taught: c.taught || {}, pos: c.pos || {}, online: !!c.online, own: c.own || [], ownKey: Object.values(CLASS_COURSES).some(b => mayTeach(profile, user.id, c, courseOf(b.slice(2) + '-'))), mine: !!myT && c.teacherId === myT })) });
   }
 
   /* ---- export (admin: everything; teachers: their own classes) ---- */
@@ -1825,6 +1853,7 @@ export default async (req) => {
       // the director's teacher record, and which account a teacher record belongs to, decide who is signed in as the director
       if (coll[1] === 'teachers' && !founder && (item.id === DIRECTOR_ID || (item.uid || null) !== ((list.find(x => x.id === item.id) || {}).uid || null) && 'uid' in item)) return fail(403, 'director');
       const prefix = { students: 's', classes: 'c', teachers: 't', books: 'b' }[coll[1]];
+      if (coll[1] === 'classes' && !founder) { delete item.own; delete item.ownFor; }   // only the director opens a private course for a class
       let before = null;
       if (!item.id) { item.id = newId(prefix); list.push(item); }
       else { const i = list.findIndex(x => x.id === item.id); before = i >= 0 ? structuredClone(list[i]) : null; if (i < 0) list.push(item); else list[i] = { ...list[i], ...item }; }

@@ -1,0 +1,327 @@
+{
+ "format": "if-lesson/1",
+ "id": "ge-c1-fx-board",
+ "course": "b-ge-c1",
+ "unit": "0",
+ "title": "Test of the teacher’s copy",
+ "level": "C1",
+ "minutes": 28,
+ "steps": [
+  {
+   "id": "pairs",
+   "type": "match",
+   "stage": "Words",
+   "title": "Five pairs",
+   "say": "Tap a word, then its meaning. You can also drag.",
+   "mins": 3,
+   "talk": 0,
+   "with": "solo",
+   "left": [
+    {
+     "id": "a",
+     "t": "kettle"
+    },
+    {
+     "id": "b",
+     "t": "ladder"
+    },
+    {
+     "id": "c",
+     "t": "pillow"
+    },
+    {
+     "id": "d",
+     "t": "whistle"
+    },
+    {
+     "id": "e",
+     "t": "anchor"
+    }
+   ],
+   "right": [
+    {
+     "id": "1",
+     "t": "it boils water"
+    },
+    {
+     "id": "2",
+     "t": "you climb it"
+    },
+    {
+     "id": "3",
+     "t": "you sleep on it"
+    },
+    {
+     "id": "4",
+     "t": "a referee blows it"
+    },
+    {
+     "id": "5",
+     "t": "it holds a ship"
+    }
+   ]
+  },
+  {
+   "id": "bank",
+   "type": "gap",
+   "stage": "Words",
+   "title": "Six gaps and a bank",
+   "say": "Tap a word in the word bank, then a gap. You can also drag.",
+   "mins": 3,
+   "talk": 0,
+   "with": "solo",
+   "bank": [
+    "soup",
+    "boots",
+    "map",
+    "candle",
+    "spoon",
+    "umbrella",
+    "violin",
+    "ticket"
+   ],
+   "items": [
+    {
+     "id": "g1",
+     "t": "In the rain, take an {1}."
+    },
+    {
+     "id": "g2",
+     "t": "We were lost without a {1}."
+    },
+    {
+     "id": "g3",
+     "t": "Light a {1}, please."
+    },
+    {
+     "id": "g4",
+     "t": "She plays the {1}."
+    },
+    {
+     "id": "g5",
+     "t": "You need a {1} for the train."
+    },
+    {
+     "id": "g6",
+     "t": "He ate his {1} slowly."
+    }
+   ]
+  },
+  {
+   "id": "typed",
+   "type": "gap",
+   "stage": "Words",
+   "title": "Typed, with a list",
+   "say": "Type a word from the list. Change its form if you need to.",
+   "mins": 3,
+   "talk": 0,
+   "with": "solo",
+   "box": [
+    "bake",
+    "sing",
+    "carry",
+    "borrow"
+   ],
+   "items": [
+    {
+     "id": "t1",
+     "t": "She {1} a cake yesterday."
+    },
+    {
+     "id": "t2",
+     "t": "He was {1} in the shower."
+    }
+   ]
+  },
+  {
+   "id": "order",
+   "type": "order",
+   "stage": "Grammar",
+   "title": "Build it",
+   "say": "Put the words in order.",
+   "mins": 3,
+   "talk": 0,
+   "with": "solo",
+   "items": [
+    {
+     "id": "o1",
+     "tiles": [
+      "the cat",
+      "is asleep",
+      "on the bus"
+     ],
+     "hint": "Where is the cat?"
+    },
+    {
+     "id": "o2",
+     "tiles": [
+      "nobody",
+      "has seen",
+      "my hat"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sort",
+   "type": "sort",
+   "stage": "Words",
+   "title": "Hot or cold",
+   "say": "Sort the cards.",
+   "mins": 3,
+   "talk": 0,
+   "with": "solo",
+   "cols": [
+    {
+     "id": "h",
+     "t": "hot"
+    },
+    {
+     "id": "c",
+     "t": "cold"
+    }
+   ],
+   "items": [
+    {
+     "id": "s1",
+     "t": "lava"
+    },
+    {
+     "id": "s2",
+     "t": "ice"
+    },
+    {
+     "id": "s3",
+     "t": "steam"
+    },
+    {
+     "id": "s4",
+     "t": "snow"
+    },
+    {
+     "id": "s5",
+     "t": "toast"
+    }
+   ]
+  },
+  {
+   "id": "choice",
+   "type": "choice",
+   "stage": "Reading",
+   "title": "Choose",
+   "say": "Choose one.",
+   "mins": 3,
+   "talk": 0,
+   "with": "solo",
+   "items": [
+    {
+     "id": "c1",
+     "t": "Two and two?",
+     "o": [
+      "four",
+      "five"
+     ]
+    },
+    {
+     "id": "c2",
+     "t": "A dozen?",
+     "o": [
+      "ten",
+      "twelve",
+      "twenty"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "open",
+   "type": "sort",
+   "open": true,
+   "stage": "Talk",
+   "title": "Fine or not",
+   "say": "Where do they go for you?",
+   "mins": 3,
+   "talk": 2,
+   "with": "pairs",
+   "cols": [
+    {
+     "id": "f",
+     "t": "fine"
+    },
+    {
+     "id": "n",
+     "t": "not for me"
+    }
+   ],
+   "items": [
+    {
+     "id": "x1",
+     "t": "cold pizza"
+    },
+    {
+     "id": "x2",
+     "t": "wet socks"
+    }
+   ]
+  },
+  {
+   "id": "rank",
+   "type": "rank",
+   "stage": "Talk",
+   "title": "Best first",
+   "say": "Make your own order.",
+   "mins": 3,
+   "talk": 2,
+   "with": "pairs",
+   "items": [
+    {
+     "id": "r1",
+     "t": "sea"
+    },
+    {
+     "id": "r2",
+     "t": "forest"
+    },
+    {
+     "id": "r3",
+     "t": "city"
+    }
+   ]
+  },
+  {
+   "id": "poll",
+   "type": "poll",
+   "stage": "Talk",
+   "title": "Vote",
+   "say": "Choose one.",
+   "mins": 2,
+   "talk": 1,
+   "with": "class",
+   "q": "Tea or coffee?",
+   "options": [
+    "tea",
+    "coffee"
+   ]
+  },
+  {
+   "id": "cards",
+   "type": "reveal",
+   "stage": "Talk",
+   "title": "Two cards",
+   "say": "Say your answer before the card turns.",
+   "mins": 2,
+   "talk": 1,
+   "with": "pairs",
+   "cards": [
+    {
+     "id": "k1",
+     "front": "The capital of France?"
+    },
+    {
+     "id": "k2",
+     "front": "Seven times six?"
+    }
+   ]
+  }
+ ]
+}
