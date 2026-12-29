@@ -1812,7 +1812,7 @@
       var d = await api('material/' + id + (TG ? '?link=1' : '?check=1'));
       if (TG) { if (TG.downloadFile && TG.isVersionAtLeast && TG.isVersionAtLeast('8.0')) TG.downloadFile({ url: d.url, file_name: d.name }); else TG.openLink(d.url); }
       else location.href = '/api/school/material/' + id;
-    } catch (x) { toast(x.code === 'teachers' ? 'Answer keys are for teachers.' : x.code === 'members' || x.code === 'course' ? (/-key$/.test(id) ? 'This key opens for teachers of the course. Ask the director if you are covering it.' : 'This PDF is for students of the course.') : x.status === 401 ? 'Please sign in first.' : 'The PDF could not be downloaded. Please try again.'); }
+    } catch (x) { toast(x.code === 'teachers' ? 'Answer keys are for teachers.' : x.code === 'members' || x.code === 'course' ? (/-key$/.test(id) ? 'This key opens for teachers of the course. Ask the director if you are covering it.' : 'This PDF is for students of the course.') : x.status === 401 ? 'Please sign in first.' : x.status === 404 ? 'This PDF is not on the website yet.' : 'The PDF could not be downloaded. Please try again.'); }
     delete b.dataset.busy;
   });
   async function pdfDownload(id) {

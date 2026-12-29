@@ -692,6 +692,7 @@ export default async (req) => {
   }
   // the private files of a release: only files listed by fingerprint in lib/release-list.mjs are taken (lib/release-files.mjs)
   if (path.startsWith('release/')) return method === 'PUT' ? (await import('../lib/release-files.mjs')).releaseFile(path.slice(8), req) : fail(405, 'method');
+  if (path === 'material-delivery' || path.startsWith('material-delivery/')) return (await import('../lib/material-batch.mjs')).delivery(path.slice(18), method, req, url);   // the one approved release of booklets and keys
   // signed link to a booklet, worksheet or answer key (10 minutes), made by material/<name>?link=1 below
   if (path.startsWith('mat/') && method === 'GET') {
     const M = await import('../lib/materials.mjs'), mat = M.checkSigned(path);

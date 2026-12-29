@@ -143,3 +143,21 @@ export async function batchRoute(path, method, req, url, who, approved = APPROVE
   if ((await st().get(okKey(b, id), { type: 'json' }))?.sha256 !== f.sha256) return no(503, 'readback');
   return say({ ok: true, pages: r.pages });
 }
+
+/* The release named in materials-release.mjs may also be delivered by the person who publishes the site, without the director's
+   sign-in (director, 30 Dec 2026: no upload by hand): PUT/POST material-delivery/… with the same steps as above, in the same order.
+   It takes that one release only: its list must have the approved fingerprint and each piece the SHA-256 in that list, so whoever
+   sends a file already has exactly that file. It gives nothing back, cannot undo, and is closed for good once the release has been
+   published, also after an undo. */
+export async function delivery(path, method, req, url, approved = APPROVED) {
+  if (!(approved.count > 0) || !/^[a-f0-9]{64}$/.test(approved.fingerprint)) return no(404, 'none');
+  const B = approved.fingerprint.slice(0, 32), [b, id, more] = path.split('/'), who = { uid: 'site-release', name: 'Website release' };
+  if (more !== undefined || (path && (b !== B || !id)) || !(method === 'POST' || (method === 'PUT' && path && id !== 'publish'))) return no(404, 'none');
+  if (+(req.headers.get('content-length') || 0) > PIECE) return no(413, 'long');
+  const c = await current();
+  if (c.batch === B || c.history.some(h => h.batch === B)) return c.batch === B && (!path || id === 'publish') ? say({ ok: true, batch: B, count: Object.keys(c.files).length, already: true }) : no(410, 'closed');
+  if (path) return batchRoute(path, method, req, url, who, approved);
+  let m; try { m = readManifest((await req.json()).manifest); } catch { return no(400, 'manifest'); }
+  if (m.fingerprint !== approved.fingerprint || m.count !== approved.count) return no(403, 'not-approved');
+  return batchRoute('', 'POST', new Request(req.url, { method: 'POST', body: JSON.stringify({ store: storeName(), manifest: m }) }), url, who, approved);
+}
