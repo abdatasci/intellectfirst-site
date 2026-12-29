@@ -5,9 +5,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from pptx import Presentation
 from pptx.oxml.ns import qn
 T = importlib.import_module('larger-text'); Y = T.Y; Y.L = T
-FIRST = re.compile(r'^(Put the words in order|What[’\']s the word|Word upgrade|Real or fake\? You decide|Guess the word: )'); GAME = re.compile(r'^(Memory|Quick fire)\b')      # run from the teacher's screen
+FIRST = re.compile(r'^(Put the words in order|Grammar check: |What[’\']s the word|Word upgrade|Real or fake\? You decide|Guess the word: )'); GAME = re.compile(r'^(Memory|Quick fire)\b')      # run from the teacher's screen
 def tx(s): return s.text_frame.text if s.has_text_frame else ' '.join(tx(q) for q in s.shapes) if s.shape_type == 6 else ''
-SAY = [(' Then look at the answer.', ''), (' Click to check, then say the sentence aloud.', ' Say the sentence aloud.'), (' Click: the next card flips.', ''), ('Click to reveal each part. ', ''), (' Click to check.', ''), (' Click for the rules.', '')]
+SAY = [(' Then click to check, one answer at a time.', ''), (' Then look at the answer.', ''), (' Click to check, then say the sentence aloud.', ' Say the sentence aloud.'), (' Click: the next card flips.', ''), ('Click to reveal each part. ', ''), (' Click to check.', ''), (' Click for the rules.', '')]
 def make(src, dst):
     P = Presentation(src); I = P.slides._sldIdLst; out = []; left = 0
     for i, sl in enumerate(list(P.slides)):

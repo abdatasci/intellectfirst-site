@@ -1,0 +1,434 @@
+{
+ "pet-teens-1-1": {
+  "games": [
+   {
+    "id": "word-tiles",
+    "mission": "Build words, then use one in a sentence about your sleep: “I usually **stay up** late on…”"
+   },
+   {
+    "id": "alibi",
+    "mission": "Night owls! Where were you both at midnight? Ask about every hour of the night."
+   }
+  ]
+ },
+ "pet-teens-1-2": {
+  "games": [
+   {
+    "id": "city-tycoon",
+    "mission": "Say your plans with the right form: “I **want to buy** the café.” “I **avoid paying** rent.”"
+   },
+   {
+    "id": "spyfall",
+    "mission": "Ask questions about habits here: “Do people **enjoy coming** to this place?”"
+   }
+  ]
+ },
+ "pet-teens-1-3": {
+  "games": [
+   {
+    "id": "money-map",
+    "mission": "Give advice before each choice: “You **ought to** save.” “You’d **better** not buy it.”"
+   },
+   {
+    "id": "mystery-live",
+    "mission": "Advise your team: “We **should** ask her again.” “**If I were you, I’d** open a clue.”"
+   }
+  ]
+ },
+ "pet-teens-2-1": {
+  "games": [
+   {
+    "id": "chess",
+    "mission": "Look for hidden dangers, like hidden sugar: say why each move is **safe** or **risky**."
+   },
+   {
+    "id": "mystery-live",
+    "mission": "Find the facts and numbers in each story. Which **fact** proves who did it?"
+   }
+  ]
+ },
+ "pet-teens-2-2": {
+  "games": [
+   {
+    "id": "city-tycoon",
+    "mission": "Talk about money: “I’ve got **a lot of** shops, but only **a little** cash.” “How **much** is it?”"
+   },
+   {
+    "id": "spyfall",
+    "mission": "Ask with **much** and **many**: “How **many** people work here?” “How **much** does it cost?”"
+   }
+  ]
+ },
+ "pet-teens-2-3": {
+  "games": [
+   {
+    "id": "money-map",
+    "mission": "Is it a good choice? “That’s **too much** money.” “I haven’t got **enough** cash.”"
+   },
+   {
+    "id": "mafia-live",
+    "mission": "Give your reason: “You talk **too much**!” “That isn’t **enough** to be sure.”"
+   }
+  ]
+ },
+ "pet-teens-3-1": {
+  "games": [
+   {
+    "id": "word-tiles",
+    "mission": "Build a word about phones or the internet if you can. Say your **tech rule** with it."
+   },
+   {
+    "id": "mafia-live",
+    "mission": "Agree on one rule for the game first, then vote. Explain your vote in one sentence."
+   }
+  ]
+ },
+ "pet-teens-3-2": {
+  "games": [
+   {
+    "id": "chess",
+    "mission": "Say what has changed: “I**’ve lost** a pawn.” “You **took** it two moves ago.”"
+   },
+   {
+    "id": "alibi",
+    "mission": "Ask in the past: “When **did** you **leave**?” “**Have** you ever **been** there before?”"
+   }
+  ]
+ },
+ "pet-teens-3-3": {
+  "games": [
+   {
+    "id": "city-tycoon",
+    "mission": "Say your rules: “**If** I land on a hotel, I buy it.” “**When** I have $500, I build.”"
+   },
+   {
+    "id": "spyfall",
+    "mission": "Focus! Say facts about the place: “**When** people come here, they usually…”"
+   }
+  ]
+ },
+ "pet-teens-4-1": {
+  "games": [
+   {
+    "id": "city-tycoon",
+    "mission": "Build a greener street. Say how each business can use **less plastic**."
+   },
+   {
+    "id": "mystery-live",
+    "mission": "Read every message carefully. Then agree together: which clue is the most important?"
+   }
+  ]
+ },
+ "pet-teens-4-2": {
+  "games": [
+   {
+    "id": "chess",
+    "mission": "Think ahead: “**If** I move here, you**’ll take** my knight.” “I won’t move **unless**…”"
+   },
+   {
+    "id": "mafia-live",
+    "mission": "Say what will happen: “**If** we vote for Anna, we**’ll lose** a friend.”"
+   }
+  ]
+ },
+ "pet-teens-4-3": {
+  "games": [
+   {
+    "id": "money-map",
+    "mission": "Describe each step: “The salary **is paid**. Then the bills **are paid**. Then…”"
+   },
+   {
+    "id": "mystery-live",
+    "mission": "Report the crime in the passive: “The room **was locked**.” “The key **was found**…”"
+   }
+  ]
+ },
+ "pet-teens-5-1": {
+  "games": [
+   {
+    "id": "chess",
+    "mission": "Train your brain: explain your plan in one sentence before every move."
+   },
+   {
+    "id": "spyfall",
+    "mission": "Move around the room while you ask. Use a new question every time."
+   }
+  ]
+ },
+ "pet-teens-5-2": {
+  "games": [
+   {
+    "id": "city-tycoon",
+    "mission": "Compare before you buy: “The gym is **cheaper than** the hotel, but the bank is **the best**.”"
+   },
+   {
+    "id": "alibi",
+    "mission": "Compare the answers: whose story is **more detailed**? Who is **the worst** liar?"
+   }
+  ]
+ },
+ "pet-teens-5-3": {
+  "games": [
+   {
+    "id": "word-tiles",
+    "mission": "Play in two teams. Compare your words: “Ours isn’t **as long as** yours, but it scores more!”"
+   },
+   {
+    "id": "mafia-live",
+    "mission": "Work as a **team**. Who speaks **more confidently** than before?"
+   }
+  ]
+ },
+ "pet-teens-6-1": {
+  "games": [
+   {
+    "id": "chess",
+    "mission": "Be as clever as an octopus: describe your opponent’s plan before you move."
+   },
+   {
+    "id": "spyfall",
+    "mission": "Hide like a cuttlefish: answer truthfully, but don’t show too much."
+   }
+  ]
+ },
+ "pet-teens-6-2": {
+  "games": [
+   {
+    "id": "money-map",
+    "mission": "Say the rules: “I **must** pay the bill.” “I **don’t have to** buy it.”"
+   },
+   {
+    "id": "mafia-live",
+    "mission": "Give two sides before you vote: “On the one hand… On the other hand…”"
+   }
+  ]
+ },
+ "pet-teens-6-3": {
+  "games": [
+   {
+    "id": "word-tiles",
+    "mission": "Explain your word with **who**, **which**, **that** or **where**: “It’s a thing **that**…”"
+   },
+   {
+    "id": "mystery-live",
+    "mission": "Describe the suspects: “She’s the woman **who**…” “This is the room **where**…”"
+   }
+  ]
+ },
+ "pet-teens-7-1": {
+  "games": [
+   {
+    "id": "chess",
+    "mission": "Play your favourite quiet music. After ten moves, say if it helped you to **concentrate**."
+   },
+   {
+    "id": "spyfall",
+    "mission": "Is there music in this place? Ask what people **hear** and do here."
+   }
+  ]
+ },
+ "pet-teens-7-2": {
+  "games": [
+   {
+    "id": "money-map",
+    "mission": "Talk about your player’s past: “I **used to** be a nurse. I **would** walk to work.”"
+   },
+   {
+    "id": "alibi",
+    "mission": "Ask about old habits too: “Did you two **use to** meet every Friday?”"
+   }
+  ]
+ },
+ "pet-teens-7-3": {
+  "games": [
+   {
+    "id": "word-tiles",
+    "mission": "Say sentences with your words: “I **enjoy playing**…”, “I **hope to win**…”"
+   },
+   {
+    "id": "mafia-live",
+    "mission": "Defend yourself: “I **promise to**…” “I **don’t mind answering**…”"
+   }
+  ]
+ },
+ "pet-teens-8-1": {
+  "games": [
+   {
+    "id": "city-tycoon",
+    "mission": "Build a **network**: tell the others which two businesses help each other, and how."
+   },
+   {
+    "id": "mafia-live",
+    "mission": "Who is friends with whom? Say who always votes together."
+   }
+  ]
+ },
+ "pet-teens-8-2": {
+  "games": [
+   {
+    "id": "chess",
+    "mission": "Stop every three moves and report: “You **said** you **were going to** attack.”"
+   },
+   {
+    "id": "alibi",
+    "mission": "Report the first sister’s or brother’s answers: “She **said** they **had stayed** at home.”"
+   }
+  ]
+ },
+ "pet-teens-8-3": {
+  "games": [
+   {
+    "id": "city-tycoon",
+    "mission": "Play in pairs with your best friend. Decide together, and never **fall out** about money!"
+   },
+   {
+    "id": "spyfall",
+    "mission": "Can you **rely on** your friends? Ask one friendly question each."
+   }
+  ]
+ },
+ "pet-teens-9-1": {
+  "games": [
+   {
+    "id": "money-map",
+    "mission": "You need a strong crew. Say which jobs you would take to Mars, and why."
+   },
+   {
+    "id": "mafia-live",
+    "mission": "One of the crew is not a friend. Say who you **trust** on this mission."
+   }
+  ]
+ },
+ "pet-teens-9-2": {
+  "games": [
+   {
+    "id": "chess",
+    "mission": "Guess the plan: “You **might** take my queen.” “That **can’t** be a good move!”"
+   },
+   {
+    "id": "mystery-live",
+    "mission": "Say how sure you are: “It **must** be Tom.” “It **can’t** be Anna, because…”"
+   }
+  ]
+ },
+ "pet-teens-9-3": {
+  "games": [
+   {
+    "id": "city-tycoon",
+    "mission": "Say how you feel after each turn: “I’m **worried**.” “This tax is **annoying**!”"
+   },
+   {
+    "id": "alibi",
+    "mission": "How did you feel? “I was **frightened**.” “The film was **boring**.”"
+   }
+  ]
+ },
+ "pet-teens-10-1": {
+  "games": [
+   {
+    "id": "word-tiles",
+    "mission": "Say your word in two languages. Is there a word that looks the same in both?"
+   },
+   {
+    "id": "spyfall",
+    "mission": "Ask in English only. If you get stuck, explain the word in another way."
+   }
+  ]
+ },
+ "pet-teens-10-2": {
+  "games": [
+   {
+    "id": "money-map",
+    "mission": "Say how long: “I**’ve been saving** for three months.” “I**’ve been paying** this loan since…”"
+   },
+   {
+    "id": "mafia-live",
+    "mission": "Ask: “How long **have** you **been smiling** like that?” Then vote."
+   }
+  ]
+ },
+ "pet-teens-10-3": {
+  "games": [
+   {
+    "id": "chess",
+    "mission": "Link two ideas: “**Although** I lost my rook, I…” “**Despite** that, I can still win.”"
+   },
+   {
+    "id": "mystery-live",
+    "mission": "Contrast the stories: “He says he was at home; **however**, …”"
+   }
+  ]
+ },
+ "pet-teens-11-1": {
+  "games": [
+   {
+    "id": "city-tycoon",
+    "mission": "Would your business hurt a river? Say one way to make it **cleaner**."
+   },
+   {
+    "id": "spyfall",
+    "mission": "What do people **wear** in this place? Ask about clothes, but be careful!"
+   }
+  ]
+ },
+ "pet-teens-11-2": {
+  "games": [
+   {
+    "id": "money-map",
+    "mission": "Dream a little: “**If** I **had** $10,000, I **would**…” Then make your real choice."
+   },
+   {
+    "id": "mafia-live",
+    "mission": "Imagine: “**If** I **were** in the Mafia, I **wouldn’t** say that!”"
+   }
+  ]
+ },
+ "pet-teens-11-3": {
+  "games": [
+   {
+    "id": "city-tycoon",
+    "mission": "Say what you pay for: “I **get** my hair **cut** here.” “I **have** my car **washed** there.”"
+   },
+   {
+    "id": "alibi",
+    "mission": "Ask about services: “Did you **have** anything **repaired** that day?”"
+   }
+  ]
+ },
+ "pet-teens-12-1": {
+  "games": [
+   {
+    "id": "chess",
+    "mission": "You against the machine! Say what the computer is trying to do with each move."
+   },
+   {
+    "id": "mystery-live",
+    "mission": "Think like a machine: list the facts first, then name the suspect."
+   }
+  ]
+ },
+ "pet-teens-12-2": {
+  "games": [
+   {
+    "id": "chess",
+    "mission": "Predict the next move: “The computer **will probably**…” “It **might**…”"
+   },
+   {
+    "id": "mafia-live",
+    "mission": "Predict the vote: “I think they**’re going to** choose…”"
+   }
+  ]
+ },
+ "pet-teens-12-3": {
+  "games": [
+   {
+    "id": "money-map",
+    "mission": "Three kinds of if: “**If** I **pay**… / **If** I **get** a bonus, I**’ll**… / **If** I **were** rich, I**’d**…”"
+   },
+   {
+    "id": "spyfall",
+    "mission": "Learn from the answers, like a machine: what do you know after three questions?"
+   }
+  ]
+ }
+}

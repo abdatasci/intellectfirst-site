@@ -10,7 +10,7 @@ from pptx.util import Pt, Emu
 from pptx.oxml.ns import qn
 from PIL import ImageFont
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import slide_text as T, slide_layout as Y, matching_arrows as M
+import slide_text as T, slide_layout as Y, matching_arrows as M, play_review as P
 Y.L = sys.modules[__name__]; fixed = set()
 
 IN = 914400; FD = '/usr/share/fonts/truetype/crosextra/'
@@ -299,7 +299,11 @@ if __name__ == '__main__':
     E = [s._element for s in prs.slides if s._element.get('show') != '0']; assert len(E) == len(order); name = {id(e): o for e, o in zip(E, order)}; new = []      # matching answers: both columns stay, one arrow for each click
     def add(e):
         if id(e) not in name: name[id(e)] = None; new.append(e)
-    pairs = M.arrows(prs, d, E, add); want = [(e, n) for e, n in want if any(e is x for x in E)]
+    pairs = M.arrows(prs, d, E, add)
+    G = P.plans().get(d); topic = next((x.text_frame.text.split(':', 1)[1].strip() for sl in prs.slides for x in sl.shapes if x.has_text_frame and x.text_frame.text.startswith('Alias & Charades:')), None)      # no card fillers at the end, one optional "Play & review" slide (play_review.py)
+    P.swap(prs); E[:] = [e for e in E if any(e is sl._element for sl in prs.slides)]
+    if G: e = P.add(prs, G.get('title') or topic, G['games'], G.get('course', 'IF Academy'))._element; E.append(e); add(e)
+    want = [(e, n) for e, n in want if any(e is x for x in E)]
     for e in new: name[id(e)] = f'x{k}'; want.append((e, k)); k += 1
     order = [name[id(e)] for e in E]; assert [s._element for s in prs.slides if s._element.get('show') != '0'] == E
     order = [base_of(o) if isinstance(o, int) else o for o in order]; os.makedirs(f'{out}/pptx', exist_ok=True); f = f'{out}/pptx/{d}.pptx'; prs.save(f); json.dump({'order': order, 'report': rep}, open(f'{out}/{d}.json', 'w'), ensure_ascii=False, indent=0)
