@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>IF English · Board & Mystery Games</title><link rel="stylesheet" href="../shared/reset.css"><link rel="stylesheet" href="../shared/fonts.css"><script src="../shared/capacitor.js"></script><script src="../config.js"></script><script>window.IFEN_ROOT="../";window.IFEN_NS="GR";</script><script src="/if-lock.js"></script><script src="../shared/ifen.js"></script></head><body>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>IF English · Board & Mystery Games</title><link rel="stylesheet" href="../shared/reset.css"><link rel="stylesheet" href="../shared/fonts.css"><script src="../shared/capacitor.js"></script><script src="../config.js"></script><script>window.IFEN_ROOT="../";window.IFEN_NS="GR";</script><script src="/if-lock.js"></script><script src="../shared/ifen.js"></script><script src="/a/_shared/game-card.js?v=1" defer></script></head><body>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 /* Layout: one dark "case room" — navy night, gold lamp light. Tabs across the top, one game at a time, big type for the classroom board */
@@ -815,7 +815,7 @@ const wopt=(k,l)=>`<button class="btn ${WC[k]?'on':''}" data-wopt="${k}" aria-pr
 const ADV={alias:'<a class="panel" href="summit/" style="gap:2px;text-decoration:none;color:#fff;background:#12363c"><b style="font-size:1.2rem">New: Summit Day</b><span style="font-size:1rem">Teams explain words to climb a mountain. Understand the weather report and choose the right path.</span></a>',taboo:'<a class="panel" href="front-page/" style="gap:2px;text-decoration:none;color:#fff;background:#6d1f33"><b style="font-size:1.2rem">New: Front Page</b><span style="font-size:1rem">Teams are rival newspapers. Understand the phone calls, find the biggest story, and report it without the taboo words.</span></a>'};
 function wgSetup(){
   wgStop();WG=null;const n=pool().length;
-  app.innerHTML=`<div><h2>Alias · Taboo · Hot Seat</h2><p class="lead">Team word games. Choose the game, the words and the teams, then play rounds against the clock.</p></div>${ADV[WC.mode]||''}
+  app.innerHTML=`<div><h2>Alias · Taboo · Hot Seat</h2><p class="lead">Team word games. Choose the game, the words and the teams, then play rounds against the clock.</p></div><div id="gcard" data-game-card="${WC.mode}"></div>${ADV[WC.mode]||''}
   <section class="panel"><div class="lab">Game</div><div class="grid">${WMODES.map(m=>`<button class="tile ${WC.mode===m.id?'on':''}" data-wmode="${m.id}" aria-pressed="${WC.mode===m.id}"><strong class="gt">${m.name}</strong><span>${m.desc}</span></button>`).join('')}</div></section>
   ${vocabPanel('Words')}
   ${teamsPanel(WC)}
@@ -824,7 +824,9 @@ function wgSetup(){
    <div class="row"><span class="sublab w">Points to win</span>${[20,30,50].map(t=>`<button class="btn ${WC.target==t?'on':''}" data-wtarget="${t}">${t}</button>`).join('')}</div>
    <div class="row">${wopt('penalty','Skip = −1 point')}${wopt('lastWord','Last word open to all teams')}${wopt('ru','Show Russian hint')}</div>
   </section>
-  <div class="row end"><button class="btn gold big" id="wgo" ${n<5?'disabled':''}>Start game</button></div>`;
+  <section class="panel"><div class="lab">Where do the players see the word?</div><p class="muted">${WC.mode==='hotseat'?'On this screen the whole class sees the word. With phones, only the team that explains sees it.':'On this screen, the player who explains must hold the device. With phones, the word is only on that player’s phone, so this screen can be on the wall or shared online.'}</p>
+  <div class="row"><button class="btn gold big" id="wgo" ${n<5?'disabled':''}>${WC.mode==='hotseat'?'On this screen':'On this device, passed round'}</button><button class="btn big" id="wphones" ${n<5?'disabled':''}>On the players’ phones, with a PIN</button></div></section>`;
+  window.IFCard&&IFCard.mount($('#gcard'),WC.mode);
   app.onclick=e=>{const b=e.target.closest('button');if(!b)return;readTeams(WC);
     if(vClick(b)||teamClick(b,WC)){wgSave();return rerender(wgSetup)}
     if(b.dataset.wmode)WC.mode=b.dataset.wmode;
@@ -833,10 +835,18 @@ function wgSetup(){
     if(b.dataset.wopt)WC[b.dataset.wopt]=!WC[b.dataset.wopt];
     wgSave();
     if(b.id==='wgo')return wgNew();
+    if(b.id==='wphones')return wgPhones();
     rerender(wgSetup)};
 }
 const WGMIN=5;   // a new round starts only when every team can still have at least this many new words
 const wgLeft=()=>WG.deck.length-WG.pos;
+/* the same words, but on private phones: /live/words/ reads this list on the host's computer and marks the words as used here too */
+function wgPhones(){
+  const name=VS.src==='gen'?VS.tp.map(t=>TOPIC[t]).slice(0,3).join(', ')+(VS.tp.length>3?' and more':'')+' · '+VS.lv.map(l=>LV[l]).join(', '):[...new Set(VS.un.map(k=>k.split('|')[0]))].filter(b=>BOOK[b]&&BOOK[b].grp===VS.src).map(b=>BOOK[b].name+' '+VS.un.filter(k=>k.startsWith(b+'|')).map(k=>k.split('|')[1]).slice(0,4).join(', ')).join('; ');
+  const words=newDeck(60).slice(0,400).map(x=>({w:x.w,t:(x.t||[]).slice(0,5),def:x.def||'',ru:x.ru||''}));
+  try{localStorage.setItem('if.words.deck',JSON.stringify({name,words}))}catch(e){}
+  location.href='/live/words/?host=1&game='+WC.mode;
+}
 function wgNew(){WG={scores:WC.teams.map(()=>0),team:0,round:1,deck:newDeck(WC.teams.length*WGMIN),pos:0};wgReady()}
 /* WG.cap: this turn's fair share of the words that are left, so the last team of the round never runs dry */
 function wgDraw(){if(WG.used>=WG.cap||wgLeft()<=0)return null;WG.used++;const x=WG.deck[WG.pos++];markSeen(x.w);return x}
@@ -863,11 +873,12 @@ function wgPlay(){
   <div class="card wcard"><div class="row sp"><span class="wtag" id="wtag"></span><span class="timer wt" id="wtm"></span></div>
    <div class="wword" id="wword"></div><div class="wtab" id="wtab"></div><div class="wru" id="wru"></div></div>
   <div class="acts ${WC.mode==='taboo'?'three':''}"><button class="act no" id="wskip">✕ ${WC.mode==='hotseat'?'Pass':'Skip'}</button>${WC.mode==='taboo'?'<button class="act tb" id="wtb">⚠ Taboo!</button>':''}<button class="act ok" id="wgot">✓ Got it</button></div>
+  <div class="row center"><button class="btn" id="wpause" aria-pressed="false">Pause and cover the word</button></div>
   <p class="muted center" id="wtally"></p>`;
   wgShow();
-  app.onclick=e=>{const id=e.target.closest('button')?.id;if(id==='wgot')wgMark(true);if(id==='wskip')wgMark(false);if(id==='wtb')wgMark('taboo')};
-  const t0=Date.now();
-  wtick=setInterval(()=>{const l=Math.max(0,WC.time-Math.floor((Date.now()-t0)/1000));if(l!==WG.left){WG.left=l;if(l<=5&&l>0)beep(660,.08)}wgUpd(1-(Date.now()-t0)/(WC.time*1000));if(l<=0){wgStop();beep(330,.5);wgTimeUp()}},200);
+  app.onclick=e=>{const id=e.target.closest('button')?.id;if(id==='wgot')wgMark(true);if(id==='wskip')wgMark(false);if(id==='wtb')wgMark('taboo');if(id==='wpause')wgPause()};
+  let t0=Date.now();WG.off=0;
+  wtick=setInterval(()=>{if(WG.off){t0+=Date.now()-WG.off;WG.off=Date.now();return}const l=Math.max(0,WC.time-Math.floor((Date.now()-t0)/1000));if(l!==WG.left){WG.left=l;if(l<=5&&l>0)beep(660,.08)}wgUpd(1-(Date.now()-t0)/(WC.time*1000));if(l<=0){wgStop();beep(330,.5);wgTimeUp()}},200);
 }
 function wgShow(){
   const c=WG.cur,w=$('#wword');w.textContent=c.w;w.classList.remove('pop');void w.offsetWidth;w.classList.add('pop');
@@ -878,7 +889,9 @@ function wgShow(){
   $('#wtally').textContent=`✓ ${g}   ✕ ${s}`+(WC.mode==='taboo'?`   ⚠ ${t}`:'');wgUpd();
 }
 function wgUpd(f){const t=$('#wtm');if(!t)return;t.textContent=WG.left;t.classList.toggle('low',WG.left<=10);if(f!=null)$('#wbar').style.width=Math.max(0,f*100)+'%'}
-function wgMark(ok){if(!wtick)return;WG.log.push({...WG.cur,ok});WG.cur=wgDraw();if(!WG.cur){wgStop();beep(330,.5);return wgTimeUp()}wgShow()}
+/* paused: the clock stands still and the word is covered, so nobody gets extra time to look at it */
+function wgPause(){if(!wtick)return;WG.off=WG.off?0:Date.now();const b=$('#wpause');b.textContent=WG.off?'Go on':'Pause and cover the word';b.setAttribute('aria-pressed',!!WG.off);document.querySelector('.wcard').style.visibility=WG.off?'hidden':'';document.querySelectorAll('.act').forEach(x=>{x.disabled=!!WG.off})}
+function wgMark(ok){if(!wtick||WG.off)return;WG.log.push({...WG.cur,ok});WG.cur=wgDraw();if(!WG.cur){wgStop();beep(330,.5);return wgTimeUp()}wgShow()}
 function wgTimeUp(){
   if(WC.lastWord&&WG.cur){
     app.innerHTML=`${scoreRow(WC.teams,WG.scores,WG.team)}<section class="panel center"><div class="lab">Time! Last word — any team may guess</div>

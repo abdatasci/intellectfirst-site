@@ -21,10 +21,10 @@ const json = (d, s = 200) => Response.json(d, { status: s, headers: { 'Cache-Con
 const fail = (s, error) => json({ error }, s);
 const str = (v, n = 80) => (v == null ? '' : String(v)).replace(/\s+/g, ' ').trim().slice(0, n);
 const ROOM_HOURS = 4;
-const PARTY = ['mafia', 'mystery', 'kart', 'detective', 'guest'];   // kart: an IF Kart live race (a/if-kart/live.js)
+const PARTY = ['mafia', 'mystery', 'kart', 'detective', 'guest', 'words'];   // kart: an IF Kart live race (a/if-kart/live.js)
 // Games with private phones (live/room/room.js): the host sends each player's cards on live:<PIN>:x:<player id>, and a player's token
 // opens only that player's own private channel. Player ids are secret: the game never shows them to the other phones.
-const PRIVATE = ['detective', 'guest'];
+const PRIVATE = ['detective', 'guest', 'words'];
 const ARENA = ['race', 'gold', 'hack', 'fish', 'balloon', 'kart', 'mine', 'cash'];   // self-paced IF Live modes that IF Arena players can host
 
 function tokenRequest(clientId, capability) {
