@@ -23,14 +23,16 @@
     if (path.indexOf('classroom/guest-link') === 0) return { link: location.origin + '/call/?g=demo-only' };
     return {};
   }
-  var realFetch = window.fetch.bind(window);
+  /* the class is named after the lesson that the address asks for */
+  var realFetch = window.fetch.bind(window), INDEX = null, index = function () { return INDEX || (INDEX = Promise.all(['/lessons/index.json', '/lessons/index-more.json'].map(function (f) { return realFetch(f).then(function (x) { return x.ok ? x.json() : { decks: [] }; }).catch(function () { return { decks: [] }; }); })).then(function (a) { var d = a[0].decks.concat(a[1].decks).filter(function (d) { return d.id === REAL && d.plain && !d.store; })[0]; D.lesson = d || null; return d; })); };
   window.fetch = function (u, o) {
     var url = new URL(typeof u === 'string' ? u : u.url, location.href), p = url.pathname;
     var json = function (b, s) { return Promise.resolve(new Response(JSON.stringify(b), { status: s || 200, headers: { 'Content-Type': 'application/json' } })); };
     if (url.origin !== location.origin) return Promise.reject(new TypeError('the demo stays offline'));
+    if (REAL && p === '/api/school/classroom/live') return index().then(function (d) { var a = answer('classroom/live'); a.class.label = d ? ({ 'b-teens-b2': 'English for Teenagers B2–C1', 'b-teens-b1': 'English for Teenagers B1–B2' }[d.book] || 'Demo class') : 'Demo class: this lesson was not found'; return json(a); });
     if (p.indexOf('/api/school/') === 0) return json(answer(p.slice(12) + url.search));
     if (p.indexOf('/api/') === 0 || p.indexOf('/.netlify/') === 0) return json({}, 401);
-    if (REAL && p === '/lessons/index.json') return realFetch(u, o).then(function (x) { return x.json(); }).then(function (x) { return json({ updated: '', decks: x.decks.filter(function (d) { return d.id === REAL && d.plain && !d.store; }) }); });
+    if (REAL && p === '/lessons/index.json') return index().then(function (d) { return json({ updated: '', decks: d ? [d] : [] }); });
     if (p === '/lessons/index.json') return json({ updated: '', decks: [DECK] });
     if (p === '/lessons/index-more.json') return json({ decks: [] });
     if (!REAL && p.indexOf('/lessons/' + DECK.id + '/') === 0) return realFetch(LESSON + p.slice(('/lessons/' + DECK.id + '/').length));
@@ -40,7 +42,8 @@
   /* ---- the live connection: the small part of Ably that the room uses, inside this browser only (all tabs of the demo) ---- */
   var subs = {}, last = {}, conn = [], state = 'connected';
   // the room lets one person have one call, so a second tab closes the first; here the two tabs are two different people
-  if (SOLO && window.BroadcastChannel) { var BC = window.BroadcastChannel; window.BroadcastChannel = function (n) { return new BC(n === 'ifc-video' ? n + VIEW : n); }; }
+  // without solo each tab is a lesson of its own, so nothing is shared at all
+  if (window.BroadcastChannel) { var BC = window.BroadcastChannel, OWN = SOLO ? VIEW : Math.random().toString(36).slice(2); window.BroadcastChannel = function (n) { return new BC(n === 'ifc-video' ? n + OWN : n); }; }
   var bc = SOLO && window.BroadcastChannel ? new BroadcastChannel('if-demo-lesson') : null;
   function deliver(ch, m, from) { (subs[ch] || []).slice().forEach(function (s) { if (s.who !== from && (!s.name || s.name === m.name)) setTimeout(function () { try { s.f(m); } catch (e) { console.error(e); } }, 0); }); }
   if (bc) bc.onmessage = function (e) { if (state !== 'connected') return; last[e.data.ch] = e.data.m; deliver(e.data.ch, e.data.m, null); };

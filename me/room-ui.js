@@ -101,7 +101,7 @@
 
   function mount(o) {
     var room = $('#room'), R = o.R, teach = o.teach, rv = $('#rvideo'), bar = $('.pvbar', room), stage = $('.rmain', room), side = $('.rside', room), rvid = $('#rvid'), chat = $('#rchat'), call = null, off = [], dead = false;
-    var S = { view: 'lesson', panel: '', pin: '', speaker: '', spT: 0, weak: false, veryWeak: false, relay: false, live: '', joined: false, audioOnly: false, hand: false, rail: +ls('ifc:rail') || RAIL, off: ls('ifc:rail-off') === '1', focus: false, zoom: 1 };
+    var S = { view: 'lesson', panel: '', pin: '', speaker: '', spT: 0, weak: false, veryWeak: false, relay: false, live: '', joined: false, audioOnly: false, hand: false, rail: +ls('ifc:rail') || RAIL, off: ls('ifc:rail-off') === '1', focus: false, side: false, zoom: 1 };
     room.classList.add('rm2'); room.dataset.role = teach ? 'teacher' : 'student';
     function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html) e.innerHTML = html; return e; }
     function on(t, ev, f, op) { t.addEventListener(ev, f, op); off.push(function () { t.removeEventListener(ev, f, op); }); }
@@ -133,6 +133,12 @@
     rb.onclick = function () { if (S.focus) { S.off = false; ls('ifc:rail-off', '0'); setFocus(false); return; } S.off = !S.off; if (S.off) shut(); ls('ifc:rail-off', S.off ? '1' : '0'); fitUi(); place(); };
     fb.onclick = function () { setFocus(!S.focus); };
     ['fullscreenchange', 'webkitfullscreenchange'].forEach(function (ev) { on(document, ev, function () { if (S.focus && !fsNow()) { S.focus = false; fitUi(); } place(); }); });
+    /* a phone held upright: the slide alone, turned sideways over the whole glass, with its own size buttons, the microphone and a way back */
+    var big = el('button', 'rm-big', I.fs + '<span>Large slide</span>'), sx = el('button', 'rm-sx', I.close), sm = el('button', 'rm-sm'); big.type = sx.type = sm.type = 'button'; big.title = 'Large slide: turn the phone'; big.setAttribute('aria-label', 'Large slide, turned sideways'); sx.setAttribute('aria-label', 'Back to the lesson with the cameras'); stage.appendChild(big); stage.appendChild(sx); stage.appendChild(sm);
+    function setSide(v) { if (S.side === v) return; S.side = v; if (v) shut(); micSide(); place(); (v ? sx : big).focus({ preventScroll: true }); }
+    function micSide() { var m = $('#rvmic'); if (!m) return; var x = m.querySelector('svg'), h = x ? x.outerHTML : ''; if (sm.innerHTML !== h) sm.innerHTML = h; sm.className = 'rm-sm' + (/off/i.test(m.getAttribute('aria-label') || '') && !/on\. Turn it off/.test(m.getAttribute('aria-label') || '') ? ' off' : ''); sm.setAttribute('aria-label', m.getAttribute('aria-label') || 'Microphone'); sm.hidden = m.hidden; }
+    big.onclick = function () { setSide(true); }; sx.onclick = function () { setSide(false); }; sm.onclick = function () { $('#rvmic').click(); setTimeout(micSide, 60); };
+    on(document, 'keydown', function (e) { if (e.key === 'Escape' && S.side) { setSide(false); e.stopPropagation(); } }, true);
     function setRail(f, keep) { S.rail = Math.max(.12, Math.min(.34, f)); if (S.off && !S.focus) { S.off = false; ls('ifc:rail-off', '0'); fitUi(); } if (keep) ls('ifc:rail', S.rail.toFixed(3)); place(); }
     var drag = false; grip.addEventListener('pointerdown', function (e) { if (e.button) return; drag = true; grip.setPointerCapture(e.pointerId); room.classList.add('rm-drag'); e.preventDefault(); grip.focus(); });
     grip.addEventListener('pointermove', function (e) { if (drag) { var r = body.getBoundingClientRect(); setRail((r.right - e.clientX - 10) / r.width); } });
@@ -240,6 +246,7 @@
     function isMe(t) { return t.classList.contains('me'); }
     function place() {
       if (dead) return; var L = S.view === 'lesson', iw = innerWidth, ih = innerHeight, bars = L && ((ih < 460 && iw >= 560) || (iw >= 1180 && (S.focus || (ih - 166) * R169 * 1.03 < iw * (1 - RAIL) - 24))) ? 'one' : 'two'; if (room.dataset.bars !== bars) room.dataset.bars = bars;
+      var up = iw < ih && iw <= 640 && L && !R.canvas && !!$('.pstage', stage); if (!up) S.side = false; room.classList.toggle('rm-sided', S.side);
       var w = body.clientWidth, h = body.clientHeight, ts = call ? call.tiles() : [], grid = $('.ifc-grid', rv); if (!w || !h) return;
       room.dataset.panel = S.panel; var card = rv.querySelector('.rcall');
       var sharing = ts.filter(function (t) { return t.classList.contains('scr') && !isMe(t); })[0], id = function (x) { return ts.filter(function (t) { return t.dataset.id === x; })[0]; };
@@ -251,10 +258,12 @@
       if (P.rest.length && P.rest.length < rest.length) { var talk = rest.findIndex(function (t) { return t.dataset.id === S.speaker; }); if (talk >= P.rest.length) rest.splice(P.rest.length - 1, 0, rest.splice(talk, 1)[0]); }   // no room for everybody: whoever speaks is among those shown
       stage.dataset.lane = P.lane; stage.dataset.nav = P.nav || ''; grip.hidden = !P.grip; if (P.grip) { grip.style.cssText = 'left:' + P.grip.x + 'px;top:' + P.grip.y + 'px;width:' + P.grip.w + 'px;height:' + P.grip.h + 'px'; grip.setAttribute('aria-valuenow', Math.round(S.rail * 100)); }
       var put = function (e, q) { if (!q) { e.style.visibility = 'hidden'; return; } e.style.visibility = ''; e.style.left = Math.round(q.x) + 'px'; e.style.top = Math.round(q.y) + 'px'; e.style.width = Math.round(q.w) + 'px'; e.style.height = Math.round(q.h) + 'px'; e.classList.toggle('sm', q.w < 190); e.classList.toggle('xs', q.w < 120); };
+      stage.classList.toggle('rm-side', S.side); stage.classList.toggle('rot', S.side); stage.classList.toggle('rm-up', up && !S.side);
+      if (S.side) { P.stage = box(0, 0, h, w); P.lane = 'left'; P.nav = 'right'; stage.dataset.lane = 'left'; stage.dataset.nav = 'right'; }
       put(stage, P.stage); stage.classList.toggle('mini', P.mini); panel.hidden = !P.panel; if (P.panel) put(panel, P.panel);
       if (P.stage) {
-        var sw = P.stage.w - (P.lane === 'left' ? LANE : 0) - (P.nav === 'right' ? LANE : 0), sh = P.stage.h - (P.lane === 'top' ? LANE : 0) - (P.nav === 'bottom' ? LANE : 0), k = Math.min(sw, sh * R169), kh = k / R169; if (S.zoom > 1 && w < 900) { k = sw; kh = Math.min(sh, k / R169 * S.zoom); }   // enlarged on a phone: all the room there is
-        stage.style.setProperty('--sw', Math.floor(k) + 'px'); stage.style.setProperty('--sh', S.zoom > 1 && w < 900 ? Math.floor(kh) + 'px' : 'auto'); stage.style.setProperty('--px', Math.floor((sw - k) / 2) + 'px'); stage.style.setProperty('--py', Math.floor((sh - kh) / 2) + 'px');
+        var sw = P.stage.w - (P.lane === 'left' ? LANE : 0) - (P.nav === 'right' ? LANE : 0), sh = P.stage.h - (P.lane === 'top' ? LANE : 0) - (P.nav === 'bottom' ? LANE : 0), k = Math.min(sw, sh * R169), kh = k / R169; if (S.side) { sw = h - 2 * LANE - 12; sh = w - 8; k = Math.min(sw, sh * R169); kh = k / R169; } else if (S.zoom > 1 && w < 900) { k = sw; kh = Math.min(sh, k / R169 * S.zoom); }   // enlarged on a phone: all the room there is
+        stage.style.setProperty('--sw', Math.floor(k) + 'px'); stage.style.setProperty('--sh', S.zoom > 1 && w < 900 && !S.side ? Math.floor(kh) + 'px' : 'auto'); stage.style.setProperty('--px', Math.floor((sw - k) / 2) + 'px'); stage.style.setProperty('--py', Math.floor((sh - kh) / 2) + 'px');
       }
       if (card) { put(rv, P.lead || box(12, 12, w - 24, h - 24)); rv.classList.add('card'); } else { rv.classList.remove('card'); rv.removeAttribute('style'); }
       if (grid) { ts.forEach(function (t) { t.classList.toggle('lead', t === lead); t.classList.toggle('pinned', t.dataset.id === S.pin); }); if (lead) put(lead, sharing === lead && P.stage && !P.mini ? P.stage : P.lead); rest.forEach(function (t, i) { put(t, t === sharing && P.stage && !P.mini ? P.stage : P.rest[i]); }); }

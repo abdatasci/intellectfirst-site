@@ -288,3 +288,15 @@ body.inroom .toast{z-index:80;bottom:104px}
 @media (max-width:640px),(max-height:460px){#room.rm2 .rmain:not([data-lane=""]) .ptools [data-t=board]{order:-1}#room.rm2 .rmain:not([data-lane=""]) .ptools [data-t=board] span{display:none}}
 @media (max-height:460px) and (max-width:760px){#room.rm2[data-bars=one] .rm-conn:not([data-k=bad]) span{display:none}#room.rm2[data-bars=one] .rm-conn{padding:0 9px}}
 @media (max-width:640px){#room.rm2 .rmain[data-lane=top] .paud{left:0;right:0;transform:none;width:auto;max-width:none;padding:6px 8px 6px 12px;gap:6px}#room.rm2 .rmain[data-lane=top] .paud audio{flex:1 1 0;min-width:0}}
+.rm-open{min-height:60vh;display:flex;align-items:center;justify-content:center;gap:12px;margin:0;font-size:18px;color:#46566e}
+/* the large slide on a phone held upright (.rot in portal.css turns it) */
+#room.rm2 .rm-big,#room.rm2 .rm-sx,#room.rm2 .rm-sm{display:none;place-items:center;border:0;cursor:pointer;color:#fff;background:var(--n2);border-radius:14px;width:44px;height:44px;padding:0}
+#room.rm2 .rm-big svg,#room.rm2 .rm-sx svg,#room.rm2 .rm-sm svg{width:20px;height:20px}
+#room.rm2 .rmain.rm-up .rm-big{position:absolute;z-index:3;display:flex;align-items:center;justify-content:center;gap:7px;top:0;left:62px;width:auto;padding:0 13px;font-size:14px;font-weight:620;white-space:nowrap}
+#room.rm2[data-role=teacher] .rmain.rm-up .rm-big{top:auto;bottom:0;left:164px;width:44px;padding:0}#room.rm2[data-role=teacher] .rmain.rm-up .rm-big span{display:none}
+#room.rm2 .rmain.rm-side{z-index:60;background:#0b1930;box-sizing:border-box;padding:4px 6px}
+#room.rm2 .rmain.rm-side .pcount{color:#fff}
+#room.rm2 .rmain.rm-side .rm-sx,#room.rm2 .rmain.rm-side .rm-sm:not([hidden]){position:absolute;z-index:3;right:6px;display:grid}
+#room.rm2 .rmain.rm-side .rm-sx{top:6px}#room.rm2 .rmain.rm-side .rm-sm{bottom:6px}#room.rm2 .rmain.rm-side .rm-sm.off{background:var(--red)}
+@media (max-width:374px){#room.rm2[data-role=student] .rmain.rm-up .rm-big span{display:none}}
+#room.rm2.rm-sided>.pvbar,#room.rm2.rm-sided>.rm-foot{display:none}

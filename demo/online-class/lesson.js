@@ -41,11 +41,13 @@
   };
   function start() {
     if (started) return; started = true; cast.forEach(function (n, i) { setTimeout(function () { join(n); }, 150 * i); });
-    setTimeout(function () { talk('Emma'); if (D.view === 'student') go(D.slide, +D.q.get('step') || 0); }, 900);
+    setTimeout(function () { talk('Emma'); if (D.view === 'student' && !(D.now && D.now[0] !== D.slide)) go(D.slide, +D.q.get('step') || 0); }, 900);
     if (D.view === 'student') setInterval(function () { if (D.now) go(D.now[0], D.now[1]); }, 10000);
-    setTimeout(function () { chat('Emma', 'Hello everyone! Today we travel to London.'); }, 1200); setTimeout(function () { chat('Sofia', 'Hi Emma! I love airports.'); }, 1900);
+    var real = D.lesson; setTimeout(function () { chat('Emma', real ? 'Hello everyone! Today: ' + real.title + '.' : 'Hello everyone! Today we travel to London.'); }, 1200); setTimeout(function () { chat('Sofia', real ? 'Hi Emma! I am ready.' : 'Hi Emma! I love airports.'); }, 1900);
     if (D.q.get('play') === '1') setTimeout(D.scene, 3500);
   }
+  // the teacher of a real slide lesson has it open already: a student sees it behind the camera check, not a waiting page
+  if (D.view === 'student' && D.deck !== 'demo-missed-flight') { var early = setInterval(function () { if (document.querySelector('#pst')) return clearInterval(early); if (document.querySelector('#room')) go(D.slide, +D.q.get('step') || 0); }, 400); }
   // the classmates come in when the visitor joins the call
   var wait = setInterval(function () { if (window.IFCall && document.querySelector('#jaas .ifc-grid')) { clearInterval(wait); start(); } }, 120);
 })();
