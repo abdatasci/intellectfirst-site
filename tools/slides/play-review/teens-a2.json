@@ -1,0 +1,110 @@
+{
+ "teens-a2-1a": {
+  "title": "Hobbies and personality",
+  "games": [
+   {
+    "id": "word-tiles",
+    "mission": "Make a word. Then say a sentence about you: “I am **into**…” or “My friend is very **shy**.”"
+   }
+  ]
+ },
+ "teens-a2-2a": {
+  "title": "School subjects and rules",
+  "games": [
+   {
+    "id": "city-tycoon",
+    "mission": "You have a language school in this city! Say one **school rule** every time you pay rent."
+   }
+  ]
+ },
+ "teens-a2-3a": {
+  "title": "Phones and online life",
+  "games": [
+   {
+    "id": "chess",
+    "mission": "Put your phones away and play face to face. Say every move in English."
+   }
+  ]
+ },
+ "teens-a2-4a": {
+  "title": "Weekend activities",
+  "games": [
+   {
+    "id": "word-tiles",
+    "mission": "Make a word. Then say what you did: “**Last weekend** I…” “**Two days ago** I…”"
+   }
+  ]
+ },
+ "teens-a2-5a": {
+  "title": "Food and drink",
+  "games": [
+   {
+    "id": "city-tycoon",
+    "mission": "Try to buy the café, the bakery or the restaurant. Say what is on your **menu**."
+   }
+  ]
+ },
+ "teens-a2-6a": {
+  "title": "Sport and fitness",
+  "games": [
+   {
+    "id": "chess",
+    "mission": "Chess is a sport for your brain! Say who is **winning** and why."
+   }
+  ]
+ },
+ "teens-a2-7a": {
+  "title": "Jobs and the future",
+  "games": [
+   {
+    "id": "city-tycoon",
+    "mission": "Say the **job** people do in each place: “In a hotel you can be a…”"
+   }
+  ]
+ },
+ "teens-a2-8a": {
+  "title": "Travel and experiences",
+  "games": [
+   {
+    "id": "city-tycoon",
+    "mission": "Land on the hotel or the train? Ask a player: “**Have you ever stayed** in a hotel?”"
+   }
+  ]
+ },
+ "teens-a2-9a": {
+  "title": "Online life and safety",
+  "games": [
+   {
+    "id": "city-tycoon",
+    "mission": "On the Internet Provider or the Tech Start-up? Say one **rule** for staying safe online."
+   }
+  ]
+ },
+ "teens-a2-10a": {
+  "title": "Music and films",
+  "games": [
+   {
+    "id": "word-tiles",
+    "mission": "Make a word. Can you say a **film** or a **song** with this word in English?"
+   }
+  ]
+ },
+ "teens-a2-11a": {
+  "title": "Animals and the environment",
+  "games": [
+   {
+    "id": "chess",
+    "mission": "Say your move for the knight as a horse: “My horse **jumps over**…”"
+   }
+  ]
+ },
+ "teens-a2-12a": {
+  "title": "Adventures at camp",
+  "games": [
+   {
+    "id": "mystery-live",
+    "mission": "A mystery is perfect for a camp evening. Read the clues aloud and find who did it."
+   }
+  ]
+ }
+}

@@ -22,7 +22,7 @@ header .wrap{display:flex;align-items:center;gap:14px;padding-block:16px 12px;fl
 header img{width:44px;height:auto}
 header h1{font:700 clamp(1.5rem,4vw,2.1rem)/1 var(--serif);margin:0;letter-spacing:.01em}
 header small{display:block;font:700 .72rem var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--night);border-bottom:1px solid var(--line)}
+nav:not(.ifnav){position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--night);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:10px;scrollbar-width:none}
 nav a{flex:none;text-decoration:none;color:var(--dim);font-weight:700;padding:8px 16px;border-radius:999px;border:1px solid var(--line)}
 nav a.on{background:var(--gold);color:var(--gold-ink);border-color:var(--gold)}

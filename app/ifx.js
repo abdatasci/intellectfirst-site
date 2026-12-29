@@ -18,16 +18,38 @@
     if (m[1] === 'ifge') return level + ' ' + names[level] + ' · Classroom practice';
     return 'IF General English · ' + level + ' ' + names[level];
   }
-  function catalogueCourses(list) {
+  /* One General English course per level (draft, 29 Dec 2026): the earlier video course of a level sits inside the card of the course
+     as its Activity Lab, like the C1 extra practice before. Its address, lessons and progress stay as they were, and it never adds
+     to the progress of the course. A level without a course of its own in this app (B1+) keeps the card.
+     The switch is "on" in lessons/ge-one.json, the same one as for the library and the server; off = the old list. The page starts with the
+     last answer it had and draws the course lists again only if the answer has changed. */
+  var ONE_COURSE = false; try { ONE_COURSE = localStorage.getItem('ifx.one') !== '0'; } catch (e) {}
+  function oneSwitch() {
+    fetch('/lessons/ge-switch.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+      if (!d || typeof d.on !== 'boolean') return; try { localStorage.setItem('ifx.one', d.on ? '1' : '0'); } catch (e) {}
+      if (d.on === ONE_COURSE) return; ONE_COURSE = d.on; if (/^#?\/?(courses|course\/[\w-]+)?$/.test(location.hash.split('?')[0])) route();
+    }).catch(function () {});
+  }
+  function labParent(c) { var m = ONE_COURSE && /^ifge-(a1|a2|b1|b2|c1)$/.exec(c.id || ''); return m && BY['ge-' + m[1]] && !ownLocked(BY['ge-' + m[1]]) ? BY['ge-' + m[1]] : null; }
+  function inLab(c, shown) { var p = labParent(c); return !!p && shown.indexOf(p) >= 0; }   // only when the course itself is on the page
+  function catalogueCourses(list, shown) {
+    shown = shown || list; list = list.filter(function (c) { return !inLab(c, shown); });
+    if (ONE_COURSE && shown.indexOf(BY['ge-c1']) >= 0) list = list.filter(function (c) { return c.id !== 'ifge-c1x'; });
     // Keep optional practice attached to its classroom course; never remove a standalone available course.
     var parent = list.some(function (c) { return c.id === 'ifge-c1'; });
     return list.filter(function (c) { return !parent || c.id !== 'ifge-c1x'; });
   }
+  function labHTML(c) {
+    var m = /^ge-(a1|a2|b1|b2|c1)$/.exec(c.id || ''), lab = m && BY['ifge-' + m[1]];
+    if (!lab || labParent(lab) !== c || ownLocked(lab)) return '';
+    var s = courseStats(lab);
+    return '<details class="focus-disclosure" data-lab="' + esc(lab.id) + '" style="margin:6px 0 12px"><summary>Activity Lab ' + esc(c.level) + ' · ' + s.d + ' / ' + s.n + ' done</summary><a class="focus-link" href="#/course/' + esc(lab.id) + '">Earlier video lessons: articles, podcasts and films →</a><p class="note">Optional. Your earlier progress is kept here and is counted separately from the course.</p></details>';
+  }
   function catalogueExtra(c) {
-    var extra = c.id === 'ifge-c1' ? BY['ifge-c1x'] : null;
-    if (!extra || ownLocked(extra)) return '';
+    var extra = c.id === 'ifge-c1' || (ONE_COURSE && c.id === 'ge-c1') ? BY['ifge-c1x'] : null;
+    if (!extra || ownLocked(extra)) return labHTML(c);
     var s = courseStats(extra);
-    return '<details class="focus-disclosure" style="margin:6px 0 12px"><summary>' + L10('Optional C1 practice') + ' · ' + s.d + ' / ' + s.n + ' ' + L10('lessons completed') + '</summary><a class="focus-link" href="#/course/' + esc(extra.id) + '">C1 Advanced · Extra practice →</a><p class="note">' + L10('Articles, podcasts and videos. Your earlier progress is preserved.') + '</p></details>';
+    return labHTML(c) + '<details class="focus-disclosure" style="margin:6px 0 12px"><summary>' + L10('Optional C1 practice') + ' · ' + s.d + ' / ' + s.n + ' ' + L10('lessons completed') + '</summary><a class="focus-link" href="#/course/' + esc(extra.id) + '">C1 Advanced · Extra practice →</a><p class="note">' + L10('Articles, podcasts and videos. Your earlier progress is preserved.') + '</p></details>';
   }
   function catalogueCard(c, markup) {
     var extra = catalogueExtra(c);
@@ -487,7 +509,7 @@
     } else if (APP === 'ge') {
       var myLv = (S.cls || []).filter(function (k) { return /^ge:/.test(k); }).map(function (k) { return 'ge-' + k.slice(3).toLowerCase(); }), ai = list.filter(function (c) { return /^ge-/.test(c.id); }).sort(function (a, b) { return (myLv.indexOf(b.id) >= 0) - (myLv.indexOf(a.id) >= 0); }), bookOfMine = mine().filter(function (k) { return /^book:/.test(k); }).map(function (k) { return k.slice(5); });
       var ef = list.filter(function (c) { return c.ef || c.book; }).sort(function (a, b) { return (bookOfMine.indexOf(b.id) >= 0) - (bookOfMine.indexOf(a.id) >= 0); });
-      var vid = list.filter(function (c) { return c.video; }), rest = list.filter(function (c) { return ai.indexOf(c) < 0 && ef.indexOf(c) < 0 && vid.indexOf(c) < 0; });
+      var vid = list.filter(function (c) { return c.video && !inLab(c, list); }), rest = list.filter(function (c) { return ai.indexOf(c) < 0 && ef.indexOf(c) < 0 && vid.indexOf(c) < 0 && !inLab(c, list); });
       h = appHero('IF General English', 'Choose a track. You can follow both: your progress is kept for each.', list) +
         (teensCards() ? '<div class="sec"><h2>🧑‍🎓 English for Teenagers</h2><p class="sec-d">Your class book: lessons and slides in IF Online Classroom, words and tests here.</p></div><div class="grid">' + teensCards() + '</div>' : '') +
         (vid.length ? '<div class="sec"><h2>🎬 IF General English · Video lessons</h2><p class="sec-d">The lessons you study in class: key words, the TED-Ed video, grammar, the Guardian article and the BBC podcast, with questions after each.</p></div><div class="grid">' + vid.map(courseCard).join('') + '</div>' : '') +
@@ -1260,7 +1282,7 @@
     if(youngLearner()&&mine().length)all=all.filter(function(c){return p.indexOf(c)>=0;});
     if(APP==='be')all=all.filter(function(c){return c.track==='business';});
     var main=all.filter(function(c){return kind!=='ge'||/^ge-/.test(c.id)||c.track==='business';});
-    var rest=catalogueCourses(all.filter(function(c){return main.indexOf(c)<0&&p.indexOf(c)<0;}));
+    var rest=catalogueCourses(all.filter(function(c){return main.indexOf(c)<0&&p.indexOf(c)<0;}),all);
     var h=focusHeader(kind,focusText('My courses','Мои курсы','Менің курстарым'),focusText('Start with your assigned course.','Начните с назначенного курса.','Бекітілген курстан бастаңыз.'));
     if(p.length)h+='<div class="focus-list">'+p.map(focusCard).join('')+'</div>';
     if(kind==='ge'&&!youngLearner()) {
@@ -1621,7 +1643,7 @@
     var u = '/api/school/material/' + b.dataset.mat, W = TGW && TGW.initData ? TGW : null;
     try {
       var r = await fetch(u + (W ? '?link=1' : '?check=1'), { credentials: 'same-origin', headers: hdrs() }), d = await r.json().catch(function () { return {}; });
-      if (!r.ok) toast(r.status === 401 ? 'Please sign in first.' : d.error === 'teachers' ? 'Answer keys are for teachers.' : d.error === 'members' ? 'This booklet is for IF Academy students and paid learners.' : r.status === 404 ? 'This PDF is not on the website yet.' : 'The PDF could not be downloaded. Please try again.');
+      if (!r.ok) toast(r.status === 401 ? 'Please sign in first.' : d.error === 'teachers' ? 'Answer keys are for teachers.' : d.error === 'members' || d.error === 'course' ? (/-key$/.test(b.dataset.mat) ? 'This key opens for teachers of the course. Ask the director if you are covering it.' : 'This booklet is for students of the course.') : r.status === 404 ? 'This PDF is not on the website yet.' : 'The PDF could not be downloaded. Please try again.');
       else if (!W) location.href = u;
       else if (W.downloadFile && W.isVersionAtLeast && W.isVersionAtLeast('8.0')) W.downloadFile({ url: d.url, file_name: d.name });
       else W.openLink(d.url);
@@ -1640,7 +1662,7 @@
     var sd = window.IFStd && IFStd.course(c.id);
     if (/^(teens-a2|ge-(a1|a2|b1|b2|c1|c2))$/.test(c.id)) html += '<p style="margin:4px 0 14px;display:flex;gap:8px;flex-wrap:wrap"><a class="btn ghost" href="/a/coursebook/?c=' + c.id + '">📘 Coursebook (online · print)</a><a class="btn ghost" href="/a/block-quest/?course=' + c.id + '">⛏️ Block Quest</a></p>';
     // director, 25 Dec 2026: the student booklet has no answers; the answer keys are a separate PDF for teachers (/api/school/material)
-    if (/^(pet-teens|ifge-(a1|a2|b1|b1p|b2|c1))$/.test(c.id)) html += '<p style="margin:4px 0 14px;display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn ghost" data-mat="' + c.id + '-booklet">📘 Student booklet: all worksheets (PDF)</button>' + (ME && ME.keys ? '<button type="button" class="btn ghost" data-mat="' + c.id + '-booklet-key">🔑 Answer keys, for teachers (PDF)</button>' : '') + '</p>';
+    if (/^(pet-teens|ifge-(a1|a2|b1|b1p|b2|c1))$/.test(c.id)) html += '<p style="margin:4px 0 14px;display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn ghost" data-mat="' + c.id + '-booklet">📘 Student booklet: all worksheets (PDF)</button>' + (ME && ME.keyCourses && (ME.keyCourses === '*' || ME.keyCourses.indexOf(c.id) >= 0) ? '<button type="button" class="btn ghost" data-mat="' + c.id + '-booklet-key">🔑 Answer keys, for teachers (PDF)</button>' : '') + '</p>';
     if (sd) html += '<div class="std"><div class="std-l"><b>' + esc(sd.level) + '</b><span>Standard</span></div><div class="grow"><p class="std-ref">📐 Referenced to the ' + esc(sd.ref) + '</p><p>' + esc(sd.desc) + '</p><div class="std-m">' + sd.modes.map(function (m) { return '<span>' + esc(m) + '</span>'; }).join('') + '</div></div></div>';
     c.units.forEach(function (u, ui) {
       var open = unlocked(ui, c.id), waitC = !open && ui === 1 && GATE && (GATE.done[c.id] || 0) < GATE.total;
@@ -2511,7 +2533,7 @@
     prepCourses(); if (window.IFX_BUILD) return;   // scripts/app-split.mjs only needs the finished courses
     /* The page's own loading screen stays until the account is known, but not for ever: on a slow line the app is drawn after 4 seconds without it. */
     var asked = Date.now(), late = setTimeout(function () { early = true; frame(); route(); }, 4000);
-    var ok = await loadMe(); clearTimeout(late); meLoaded = true; showMe(asked); lzAhead();
+    oneSwitch(); var ok = await loadMe(); clearTimeout(late); meLoaded = true; showMe(asked); lzAhead();
     if (!ok) meAgain(15000);
   });
 })();

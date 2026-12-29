@@ -22,7 +22,7 @@ const ACC = {
 };
 for (const [k, p] of Object.entries(ACC)) put('ielts', `u/fx-${k}/profile`, { name: 'FX ' + k, ...p });
 put('school', 'teachers', [{ id: 't-abdoulie', name: 'FX Director' }, { id: 't-fx-manager', name: 'FX Manager', uid: 'fx-manager' }, { id: 't-fx', name: 'FX Teacher', uid: 'fx-teacher' }, { id: 't-fx-free', name: 'FX Unlinked' }, { id: 't-fx-smm', name: 'FX Smm', uid: 'fx-smm' }, { id: 't-fx-rec', name: 'FX Reception', uid: 'fx-reception' }]);
-put('school', 'classes', [{ id: 'c-fx', label: 'FX B2', group: 'fx-b2', teacherId: 't-fx', deckBook: 'b-ifge-b2', deckBooks: ['b-ifge-b2'] }]);
+put('school', 'classes', [{ id: 'c-fx', label: 'FX B2', group: 'fx-b2', teacherId: 't-fx', deckBook: 'b-ifge-b2', deckBooks: ['b-ifge-b2', 'b-fx-real'] }]);
 put('school', 'students', [{ id: 'fx-s1', first: 'FX', last: 'One', status: 'active', classes: ['FX B2'], group: 'fx-b2' }, { id: 'fx-s2', first: 'FX', last: 'Two', status: 'withdrawn', classes: ['FX B2'], group: 'fx-b2' }]);
 
 const { default: handler } = await import('../../../netlify/functions/school-api.mjs');
@@ -30,18 +30,16 @@ const user = who => who ? { id: 'fx-' + who, email: `fx-${who}@example.invalid` 
 async function call(who, path, method = 'GET', body) { globalThis.__USER = user(who); return handler(new Request('https://fx.invalid/api/school/' + path, { method, body })); }
 let pass = 0, fail = 0; const ok = (c, m) => { if (c) pass++; else { fail++; console.log('FAIL', m); } };
 
-// a made-up PDF bigger than one 4 MB piece, sent the way /me/materials-up.html sends it
-const CS = 4 * 1024 * 1024, pdf = Buffer.alloc(CS + 5000, 'x'); pdf.write('%PDF-1.7');
-async function upload(who, id, buf, v = 'v00001') {
-  const n = Math.ceil(buf.length / CS); let r;
-  for (let i = 0; i < n; i++) { r = await call(who, `material-admin/${id}?v=${v}&part=${i}`, 'PUT', buf.subarray(i * CS, (i + 1) * CS)); if (r.status !== 200) return r.status; }
-  return (await call(who, `material-admin/${id}?v=${v}&parts=${n}&size=${buf.length}`, 'PUT')).status;
+// a made-up PDF bigger than one 4 MB piece, put straight into the store (uploading a release: ../materials-scope/run.mjs)
+const pdf = Buffer.alloc(4 * 1024 * 1024 + 5000, 'x'); pdf.write('%PDF-1.7');
+const { pieceKey } = await import('../../../netlify/lib/materials.mjs'), { entry, PIECE } = await import('../../../netlify/lib/materials-manifest.mjs');
+function seed(store, id) {
+  const f = entry(id, pdf), m = B[store] = B[store] || new Map(), cur = JSON.parse(m.get('current') || '{"batch":"fx","files":{},"history":[]}');
+  f.parts.forEach((_, i) => m.set(pieceKey(f, i), new Uint8Array(pdf.subarray(i * PIECE, (i + 1) * PIECE)).buffer)); cur.files[id] = f; m.set('current', JSON.stringify(cur));
 }
-for (const w of [null, 'student', 'teacher', 'manager', 'paid', 'tutor']) { const s = await upload(w, 'ifge-b2-booklet', pdf); ok(s === (w ? 403 : 401), `upload by ${w}: ${s}`); }
+for (const w of [null, 'student', 'teacher', 'manager', 'paid', 'tutor']) { const s = (await call(w, 'material-batch', 'POST', '{}')).status; ok(s === (w ? 403 : 401), `upload by ${w}: ${s}`); }
 const names = ['ifge-b2-booklet', 'ifge-b2-booklet-key', 'ifge-b2-1-1-worksheet', 'ifge-b2-1-1-key'];
-for (const id of names) ok(await upload('director', id, pdf) === 200, 'director upload ' + id);
-ok(await upload('director', 'ifge-b2-booklet', Buffer.from('<html>'), 'v00002') === 400, 'not a PDF: refused');
-ok((await call('director', 'material-admin/ifge-b2-booklet?v=v00003&parts=2&size=' + pdf.length, 'PUT')).status === 400, 'incomplete upload: refused');
+for (const id of names) seed('materials-preview', id);
 
 // a key link: for one account, two minutes, and the account's right is checked again when the link is used
 async function keyLink(who, id, u) {
@@ -62,8 +60,8 @@ async function keyLink(who, id, u) {
   const now = Math.floor(Date.now() / 1000), sg = (t, k = process.env.IFADMIN_SYNC_KEY) => createHmac('sha256', k).update(t).digest('hex').slice(0, 32), P = (id, e, s, u) => `mat/${id}/${e}.${s}${u ? '.' + u : ''}.pdf`, K = 'ifge-b2-booklet-key', W = 'ifge-b2-booklet';
   ok(!checkSigned(P(K, now + 60, sg(`material|${K}|${now + 60}|fx-teacher`, 'guess'.repeat(8)), 'fx-teacher')), 'wrong secret');
   ok(!checkSigned(P(K, now + 60, sg(`material|${K}|${now + 60}`))), 'old-style key link (before this change) refused');
-  ok(!checkSigned(P(K, now - 1, sg(`material|${K}|${now - 1}|fx-teacher`), 'fx-teacher')) && !checkSigned(P(W, now - 1, sg(`material|${W}|${now - 1}`))), 'expired links');
-  ok(checkSigned(P(W, now + 60, sg(`material|${W}|${now + 60}`)))?.id === W && signedPath(K) === null, 'a key link needs an account');
+  ok(!checkSigned(P(K, now - 1, sg(`material|${K}|${now - 1}|fx-teacher`), 'fx-teacher')) && !checkSigned(P(W, now - 1, sg(`material|${W}|${now - 1}|fx-student`), 'fx-student')), 'expired links');
+  ok(checkSigned(P(W, now + 60, sg(`material|${W}|${now + 60}|fx-student`), 'fx-student'))?.id === W && !checkSigned(P(W, now + 60, sg(`material|${W}|${now + 60}`))) && signedPath(K) === null && signedPath(W) === null, 'every link needs an account');
   ok((await call(null, P(K, now + 60, sg(`material|${K}|${now + 60}|fx-manager`), 'fx-manager'))).status === 403, 'even a correctly signed link does not open a key for a manager');
   // the store: the academy's real files only on the published site
   const c = (context, url) => ({ deploy: context ? { context } : undefined, url });
@@ -71,24 +69,26 @@ async function keyLink(who, id, u) {
 }
 { // a preview writes only to the test store, and a file there is not on the real site
   const N = globalThis.Netlify, as = (context, url) => { globalThis.Netlify = { ...(N || {}), env: { get: k => process.env[k] }, context: { deploy: { context }, url } }; };
-  as('production', 'https://intellectfirst.com/'); ok((await (await call(null, 'material-store')).json()).store === 'materials', 'published site: real store'); ok(await upload('director', 'fx-real-booklet', pdf) === 200, 'upload on the published site');
+  as('production', 'https://intellectfirst.com/'); ok((await (await call(null, 'material-store')).json()).store === 'materials', 'published site: real store'); seed('materials', 'fx-real-booklet');
   const before = JSON.stringify([...B.materials.keys()]);
   as('deploy-preview', 'https://deploy-preview-1--x.netlify.app/'); ok((await (await call(null, 'material-store')).json()).store === 'materials-preview', 'preview: test store');
   ok((await call('director', 'material/fx-real-booklet')).status === 404, 'preview cannot read a real file');
-  ok(await upload('director', 'fx-test-booklet', pdf) === 200 && await upload('director', 'fx-real-booklet', pdf.subarray(0, 9000), 'v00009') === 200, 'upload on a preview');
+  seed('materials-preview', 'fx-test-booklet');
   ok(JSON.stringify([...B.materials.keys()]) === before, 'preview upload leaves the real store unchanged');
   as('production', 'https://intellectfirst.com/'); ok((await call('director', 'material/fx-test-booklet')).status === 404 && Buffer.from(await (await call('director', 'material/fx-real-booklet')).arrayBuffer()).equals(pdf), 'the real site has the real file and no test file');
-  // the Teacher plan on the published site is unchanged: a paid tutor opens keys there; everybody else follows the strict rule
-  ok(await upload('director', 'fx-real-booklet-key', pdf) === 200, 'key on the published site');
-  for (const [w, want] of [['tutor', 200], ['director', 200], ['teacher', 200], ['tutortrial', 403], ['manager', 403], ['smm', 403], ['reception', 403], ['unlinked', 403], ['borrowed', 403], ['norecord', 403], ['student', 403], ['lapsed', 403], ['left', 403], ['paid', 403], ['trial', 403], ['free', 403], ['claims', 403], ['parent', 403], ['investor', 403], [null, 401]]) for (const q of ['', '?check=1', '?link=1']) { const s = (await call(w, 'material/fx-real-booklet-key' + q)).status; ok(s === want, `published site, key${q}, ${w}: ${s}`); }
-  const tl = new URL((await (await call('tutor', 'material/fx-real-booklet-key?link=1')).json()).url).pathname.replace('/api/school/', ''); ok((await call(null, tl)).status === 200, 'published site: tutor link works');
-  { const p0 = B.ielts.get('u/fx-tutor/profile'); B.ielts.set('u/fx-tutor/profile', JSON.stringify({ ...JSON.parse(p0), paidUntil: before })); ok((await call(null, tl)).status === 403 && (await call('tutor', 'material/fx-real-booklet-key')).status === 403, 'plan ended: no key, and the old link stops'); B.ielts.set('u/fx-tutor/profile', p0); }
+  // the Teacher plan on the published site is unchanged: a paid tutor opens the keys of the plan's courses there, and no other course; everybody else follows the strict rule
+  seed('materials', 'fx-real-booklet-key'); seed('materials', 'ifge-b2-booklet-key');
+  for (const [w, want] of [['tutor', 403], ['director', 200], ['teacher', 200], ['tutortrial', 403], ['manager', 403], ['smm', 403], ['reception', 403], ['unlinked', 403], ['borrowed', 403], ['norecord', 403], ['student', 403], ['lapsed', 403], ['left', 403], ['paid', 403], ['trial', 403], ['free', 403], ['claims', 403], ['parent', 403], ['investor', 403], [null, 401]]) for (const q of ['', '?check=1', '?link=1']) { const s = (await call(w, 'material/fx-real-booklet-key' + q)).status; ok(s === want, `published site, key${q}, ${w}: ${s}`); }
+  for (const q of ['', '?check=1', '?link=1']) ok((await call('tutor', 'material/ifge-b2-booklet-key' + q)).status === 200, 'published site: a paid tutor opens a key of the Teacher plan' + q);
+  const tl = new URL((await (await call('tutor', 'material/ifge-b2-booklet-key?link=1')).json()).url).pathname.replace('/api/school/', ''); ok((await call(null, tl)).status === 200, 'published site: tutor link works');
+  { const p0 = B.ielts.get('u/fx-tutor/profile'); B.ielts.set('u/fx-tutor/profile', JSON.stringify({ ...JSON.parse(p0), paidUntil: before })); ok((await call(null, tl)).status === 403 && (await call('tutor', 'material/ifge-b2-booklet-key')).status === 403, 'plan ended: no key, and the old link stops'); B.ielts.set('u/fx-tutor/profile', p0); }
   ok((await (await call('tutor', 'me')).json()).keys === true && (await (await call('manager', 'me')).json()).keys === false, 'published site: key buttons for a paid tutor, not for a manager');
   as('deploy-preview', 'https://deploy-preview-1--x.netlify.app/'); ok((await (await call('tutor', 'me')).json()).keys === false, 'test version: strict rule for tutors');
   globalThis.Netlify = N; if (N === undefined) delete globalThis.Netlify;
 }
 
-const students = ['director', 'manager', 'teacher', 'student', 'lapsed', 'paid', 'tutor', 'unlinked', 'borrowed', 'norecord', 'smm', 'reception'], teachers = ['director', 'teacher'];   // director, 27 Dec 2026: no manager or other staff; a paid tutor only on the published site
+// 27 Dec 2026: students get the PDFs of their class's course only; paid learners keep the courses in PAID_COURSES (../materials-scope)
+const students = ['director', 'manager', 'teacher', 'student', 'paid', 'lapsed', 'tutor', 'unlinked', 'borrowed', 'norecord', 'smm', 'reception'], teachers = ['director', 'teacher'];   // director, 27 Dec 2026: no manager or other staff; a paid tutor only on the published site
 for (const who of [null, ...Object.keys(ACC)]) for (const id of names) {
   const may = (/key$/.test(id) ? teachers : students).includes(who), want = who ? (may ? 200 : 403) : 401;
   for (const q of ['', '?check=1', '?link=1']) {
@@ -151,13 +151,6 @@ for (const [w, path] of [['student', '/me/#/classroom/b-ifge-b2'], ['teacher', '
   const p = await open(w, path), all = await p.evaluate(() => [...document.querySelectorAll('[data-mat]')].map(e => e.dataset.mat)), keys = all.filter(x => /key$/.test(x));
   ok(all.includes('ifge-b2-booklet') && all.includes('ifge-b2-1-1-worksheet') && (keys.length > 0) === (w === 'teacher'), `${path} ${w}: ${all.length} files, ${keys.length} keys`);
   await p.screenshot({ path: `${OUT}/me-${w}-${path.split('/')[3]}.png` }); ok(!p.errs.length, `me errors ${w}: ${p.errs}`); await p.context().close();
-}
-{ // the upload page, as the director
-  const dir = join(mkdtempSync(join(tmpdir(), 'fx-')), 'private-materials'); mkdirSync(dir + '/ifge-a1-1-1', { recursive: true });
-  writeFileSync(dir + '/ifge-a1-booklet.pdf', pdf); writeFileSync(dir + '/ifge-a1-1-1/key.pdf', pdf.subarray(0, 9000));
-  const p = await open('director', '/me/materials-up.html'); await p.setInputFiles('#dir', dir); await p.waitForFunction(() => /Done\./.test(document.getElementById('log').textContent), null, { timeout: 20000 });
-  ok(/2 of 2 sent/.test(await p.textContent('#log')), 'upload page: ' + await p.textContent('#log'));
-  ok((await call('student', 'material/ifge-a1-booklet')).status === 200 && (await call('student', 'material/ifge-a1-1-1-key')).status === 403, 'uploaded files follow the rules'); await p.context().close();
 }
 await browser.close(); srv.close();
 console.log(`${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);

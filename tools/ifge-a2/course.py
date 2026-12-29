@@ -25,3 +25,8 @@ BOOKLET_BLURB = 'Worksheets for all 10 units and 30 lessons: easy IF texts about
 BOOKLET_LEVEL = 'A2 Elementary · teens and adults'
 
 MEDIA_NOTES = {'article': 'Scan the code on page 1 to see the original article at home. It is in harder English: try to find two facts from the IF text.'}
+
+# Director, 29 Dec 2026: no "Word race", Alias, Charades or Memory slides. The clues stay in the printed worksheet only.
+# After build.py run the step in tools/slides/play-review.md, which puts "Play & review" on that page. Without it the old slide would come back.
+import os as _os
+if not _os.environ.get('IF_PLAY_REVIEW'): raise SystemExit('First read tools/slides/play-review.md, then build with IF_PLAY_REVIEW=1 and run the step described there.')

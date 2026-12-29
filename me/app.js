@@ -44,7 +44,8 @@
   function role() { return ME && ME.profile && ME.profile.role; }
   function staff() { return role() === 'teacher' || role() === 'admin'; }
   /* answer keys: the director and verified IF teachers (and paid tutors on the live site); the server decides (lib/materials.mjs, mayOpenKey) */
-  function mayKeys() { return !!(ME && ME.keys); }
+  /* answer keys of one course ('ifge-b2' or 'b-ifge-b2'); the server decides again on every download */
+  function mayKeys(course) { var k = ME && ME.keyCourses; return k === '*' || !!(k && k.indexOf(String(course).replace(/^b-/, '')) >= 0); }
   function paidActive(p) { return !!(p && p.paidUntil && Date.parse(p.paidUntil) > Date.now()); }
   function freeAcct() { var p = ME.profile; return role() === 'guest' && !paidActive(p) && !(p && p.trialUntil && Date.parse(p.trialUntil) > Date.now()); }
   var TRACKS = {
@@ -290,7 +291,7 @@
     mo.addEventListener('toggle', place); addEventListener('resize', place); addEventListener('scroll', place, { passive: true });
     document.addEventListener('click', function (e) { if (mo.open && !mo.contains(e.target)) mo.open = false; }); })();
   function setNav(k) { document.querySelectorAll('.nav a').forEach(function (a) { a.classList.toggle('on', a.dataset.nav === k); }); var mo = document.getElementById('navMore'); if (mo) { mo.open = false; mo.classList.toggle('on', !!mo.querySelector('a.on')); } }
-  var BOOK_NAMES = { 'b-ge-b1p': 'IF General English B1+', 'b-yl-starters': 'IF Young Learners: Starters', 'b-yl-movers': 'IF Young Learners: Movers', 'b-yl-flyers': 'IF Young Learners: Flyers', 'b-ff': 'Family and Friends (Oxford)', 'b-ff1': 'Family and Friends 1 (Oxford)', 'b-ff2': 'Family and Friends 2 (Oxford)', 'b-ff3': 'Family and Friends 3 (Oxford)', 'b-yl': 'Fun for Starters / Movers (Cambridge)', 'b-ef-a0': 'English File Beginner (A0)', 'b-ef-b1p': 'English File Intermediate Plus (B1+)', 'b-ef-c1p': 'English File Advanced Plus (C1+)', 'b-flyers': 'A2 Flyers (Fun for Flyers)', 'b-starters': 'Pre A1 Starters (Fun for Starters)', 'b-movers': 'A1 Movers (Fun for Movers)', 'b-ownit2': 'Own It! 2 (Cambridge) · PET', 'b-pet': 'B1 Preliminary (PET)', 'b-ket': 'A2 Key (KET)', 'b-gold-b2': 'Gold Experience B2', 'b-teens-b1': 'English for Teens 13–15 (B1–B2)',
+  var BOOK_NAMES = { 'b-ifteens13-b2': 'IF General English Teen B2, Book 1', 'b-ge-b1p': 'IF General English B1+', 'b-yl-starters': 'IF Young Learners: Starters', 'b-yl-movers': 'IF Young Learners: Movers', 'b-yl-flyers': 'IF Young Learners: Flyers', 'b-ff': 'Family and Friends (Oxford)', 'b-ff1': 'Family and Friends 1 (Oxford)', 'b-ff2': 'Family and Friends 2 (Oxford)', 'b-ff3': 'Family and Friends 3 (Oxford)', 'b-yl': 'Fun for Starters / Movers (Cambridge)', 'b-ef-a0': 'English File Beginner (A0)', 'b-ef-b1p': 'English File Intermediate Plus (B1+)', 'b-ef-c1p': 'English File Advanced Plus (C1+)', 'b-flyers': 'A2 Flyers (Fun for Flyers)', 'b-starters': 'Pre A1 Starters (Fun for Starters)', 'b-movers': 'A1 Movers (Fun for Movers)', 'b-ownit2': 'Own It! 2 (Cambridge) · PET', 'b-pet': 'B1 Preliminary (PET)', 'b-ket': 'A2 Key (KET)', 'b-gold-b2': 'Gold Experience B2', 'b-teens-b1': 'English for Teens 13–15 (B1–B2)',
     'b-speak-a2b1': 'IF Speak A2–B1', 'b-conv-b2': 'IF Conversation B2 · new', 'b-teensbook-a2b1': 'IF Teens A2–B1 · Coursebook lessons', 'b-tourism': 'IF Tourism and Hospitality · Coursebook lessons', 'b-ifge-c1': 'IF General English C1 · Video lessons', 'b-ifge-a1': 'IF General English A1 · Video lessons', 'b-ifge-a2': 'IF General English A2 · Video lessons', 'b-ifge-b1': 'IF General English B1 · Video lessons', 'b-ifge-b1p': 'IF General English B1+ · Video lessons', 'b-ifge-b2': 'IF General English B2 · Video lessons', 'b-pet-teens': 'IF PET Teens B1+ · Video and article lessons', 'b-eslb-a1': 'IF Conversation A1', 'b-eslb-a2': 'IF Conversation A2', 'b-eslb-a2b1-biz': 'IF Conversation A2–B1 Business', 'b-eslb-b1': 'IF Conversation B1', 'b-eslb-b1b2-teen': 'IF Conversation B1–B2 Teens',
     'b-eslb-b2': 'IF Conversation B2 · old slides', 'b-eslb-b2c1': 'IF Conversation B2–C1', 'b-eslb-c1': 'IF Conversation C1', 'b-eslb-c1c2': 'IF Conversation C1–C2' };
   function bookOf(id) { return ((ME && ME.books) || []).filter(function (b) { return b.id === id; })[0] || (BOOK_NAMES[id] ? { id: id, title: BOOK_NAMES[id] } : /^b-(ge|ef|teens)-[a-c][0-2]$/.test(id || '') ? { id: id, title: { ge: 'IF General English ', ef: 'English File ', teens: 'IF Teens ' }[id.split('-')[1]] + id.split('-')[2].toUpperCase() } : undefined); }
@@ -1796,7 +1797,7 @@
 
   /* ---------- IF Online Classroom: online lessons (Jitsi) + lesson slides (view-only) ---------- */
   var LESSONS = null, CKEYS = {}, VIEWER = null;
-  var BOOKS_ORDER = ['b-speak-a2b1', 'b-conv-b2', 'b-teensbook-a2b1', 'b-tourism', 'b-ifge-a1', 'b-ifge-a2', 'b-ifge-b1', 'b-ifge-b1p', 'b-ifge-b2', 'b-ifge-c1', 'b-teens-a2', 'b-teens-b1', 'b-ef-a0', 'b-ef-a1', 'b-ef-a2', 'b-ef-b1', 'b-ef-b1p', 'b-ef-b2', 'b-ef-c1', 'b-ef-c1p', 'b-gold-b2', 'b-teens-b2', 'b-ge-a1', 'b-ge-a2', 'b-ge-b1', 'b-ge-b2', 'b-ge-c1', 'b-ge-c2', 'b-wl', 'b-starters', 'b-movers', 'b-flyers', 'b-ket', 'b-ownit2', 'b-pet', 'b-pet-teens', 'b-ielts', 'b-giu', 'b-eslb-a1', 'b-eslb-a2', 'b-eslb-a2b1-biz', 'b-eslb-b1', 'b-eslb-b1b2-teen', 'b-eslb-b2', 'b-eslb-b2c1', 'b-eslb-c1', 'b-eslb-c1c2'];
+  var BOOKS_ORDER = ['b-speak-a2b1', 'b-conv-b2', 'b-teensbook-a2b1', 'b-tourism', 'b-ifge-a1', 'b-ifge-a2', 'b-ifge-b1', 'b-ifge-b1p', 'b-ifge-b2', 'b-ifge-c1', 'b-teens-a2', 'b-teens-b1', 'b-ifteens13-b2', 'b-ef-a0', 'b-ef-a1', 'b-ef-a2', 'b-ef-b1', 'b-ef-b1p', 'b-ef-b2', 'b-ef-c1', 'b-ef-c1p', 'b-gold-b2', 'b-teens-b2', 'b-ge-a1', 'b-ge-a2', 'b-ge-b1', 'b-ge-b2', 'b-ge-c1', 'b-ge-c2', 'b-wl', 'b-starters', 'b-movers', 'b-flyers', 'b-ket', 'b-ownit2', 'b-pet', 'b-pet-teens', 'b-ielts', 'b-giu', 'b-eslb-a1', 'b-eslb-a2', 'b-eslb-a2b1-biz', 'b-eslb-b1', 'b-eslb-b1b2-teen', 'b-eslb-b2', 'b-eslb-b2c1', 'b-eslb-c1', 'b-eslb-c1c2'];
   var REPLACED_BY = { 'b-teens-a2': 'b-teensbook-a2b1' };   // AI-written slides and coursebook give way to the IF coursebook and its lessons (the app course stays)
   var COURSEBOOKS = { 'b-teens-a2': 1, 'b-ge-a1': 1, 'b-ge-a2': 1, 'b-ge-b1': 1, 'b-ge-b2': 1, 'b-ge-c1': 1, 'b-ge-c2': 1 };   // IF's own courses: online + PDF coursebook
   function meetUrl(c) { return 'https://meet.jit.si/' + encodeURIComponent(c.meet) + '#userInfo.displayName=%22' + encodeURIComponent((ME && ME.profile && ME.profile.name) || '') + '%22'; }
@@ -1811,7 +1812,7 @@
       var d = await api('material/' + id + (TG ? '?link=1' : '?check=1'));
       if (TG) { if (TG.downloadFile && TG.isVersionAtLeast && TG.isVersionAtLeast('8.0')) TG.downloadFile({ url: d.url, file_name: d.name }); else TG.openLink(d.url); }
       else location.href = '/api/school/material/' + id;
-    } catch (x) { toast(x.code === 'teachers' ? 'Answer keys are for teachers.' : x.code === 'members' ? 'This PDF is for students of the course.' : x.status === 401 ? 'Please sign in first.' : x.status === 404 ? 'This PDF is not on the website yet.' : 'The PDF could not be downloaded. Please try again.'); }
+    } catch (x) { toast(x.code === 'teachers' ? 'Answer keys are for teachers.' : x.code === 'members' || x.code === 'course' ? (/-key$/.test(id) ? 'This key opens for teachers of the course. Ask the director if you are covering it.' : 'This PDF is for students of the course.') : x.status === 401 ? 'Please sign in first.' : x.status === 404 ? 'This PDF is not on the website yet.' : 'The PDF could not be downloaded. Please try again.'); }
     delete b.dataset.busy;
   });
   async function pdfDownload(id) {
@@ -1833,6 +1834,8 @@
       try { var r2 = await fetch('/lessons/index-more.json', { cache: 'no-cache' }); if (r2.ok) { var have = {}; LESSONS.decks.forEach(function (d) { have[d.id] = 1; }); ((await r2.json()).decks || []).forEach(function (d) { if (!have[d.id]) LESSONS.decks.push(d); }); } } catch (e) {}
       // courses that are only interactive lessons, without slides (29 Dec 2026: General English A0): they show in the classes that use them, never in the library
       LESSONS.live = {}; try { var r3 = await fetch('/lessons/index-live.json', { cache: 'no-cache' }); if (r3.ok) { var had = {}; LESSONS.decks.forEach(function (d) { had[d.id] = 1; }); ((await r3.json()).decks || []).forEach(function (d) { if (!had[d.id]) { d.live = true; (LESSONS.live[d.book] = LESSONS.live[d.book] || []).push(d); } }); } } catch (e) {}
+      // one General English course per level (draft, 29 Dec 2026): the library shows the course; the earlier video lessons become its Activity Lab. Books of classes, lessons done and old links stay as they are
+      LESSONS.one = null; try { var r4 = await fetch('/lessons/ge-one.json', { cache: 'no-cache' }), one = r4.ok ? await r4.json() : null; if (one && one.on && one.books && one.lessons) LESSONS.one = one; } catch (e) {}
       // only books whose units are all like 1A, 2B, 10 are re-ordered; others (Starter, Fluency Time …) keep their own order
       var first = {}, plainU = {}; LESSONS.decks.forEach(function (d, i) { if (!(d.book in first)) { first[d.book] = i; plainU[d.book] = true; } if (!/^\d+[a-z]?$/i.test(String(d.unit || ''))) plainU[d.book] = false; });
       LESSONS.decks = LESSONS.decks.map(function (d, i) { return [d, i]; }).sort(function (x, y) {
@@ -1906,13 +1909,13 @@
     h += '<section class="section"><div class="chips" style="margin-bottom:14px">' + books.map(function (m) { return '<a class="chip' + (m === cur ? ' on' : '') + '" href="#/materials/' + m.book + '">📘 ' + esc(m.title) + ' · ' + m.decks.length + '</a>'; }).join('') + '</div>';
     if (cur) {
       h += '<div class="panel wide"><h2>' + esc(cur.title) + '</h2><p class="sub">' + esc(cur.sub) + ' · ' + cur.decks.length + ' lessons of 90 minutes</p>' +
-        (cur.booklet ? '<p style="margin:10px 0 4px">' + mat(cur.booklet, '📘 Student booklet: all worksheets (PDF)') + (!ok || mayKeys() ? ' ' + mat(cur.booklet + '-key', '🔑 Answer keys for the whole course (PDF)') : '') + '</p>' : '') +
+        (cur.booklet ? '<p style="margin:10px 0 4px">' + mat(cur.booklet, '📘 Student booklet: all worksheets (PDF)') + (!ok || mayKeys(cur.book) ? ' ' + mat(cur.booklet + '-key', '🔑 Answer keys for the whole course (PDF)') : '') + '</p>' : '') +
         '<div class="mrows" style="margin-top:12px">' + cur.decks.map(function (d) {
           var nm = safe(d.unit + ' ' + d.title), base = '/lessons/' + d.id + '/';
           return '<div class="mrow"><div><b>' + esc(d.unit) + ' ' + esc(d.title) + '</b><small>' + d.slides + (d.min ? ' slides · ' + d.min + ' min' : ' slides') + '' + (staff() ? ' · <a href="#/present/' + d.id + '">open in class</a>' : '') + '</small></div><div class="row" style="gap:6px;flex-wrap:wrap;justify-content:flex-end">' +
             (cur.pptx ? dl(base + 'slides.pptx?v=' + d.v, '⬇ Slides (PowerPoint)', nm + ' – slides.pptx') : '') +
             mat(d.id + '-worksheet', '⬇ Worksheet') +
-            (d.wk && (!ok || mayKeys()) ? mat(d.id + '-key', '⬇ Answer key') : '') + '</div></div>';
+            (d.wk && (!ok || mayKeys(cur.book)) ? mat(d.id + '-key', '⬇ Answer key') : '') + '</div></div>';
         }).join('') + '</div><p class="small" style="margin-top:12px">The PowerPoints open in PowerPoint, Keynote and Google Slides; the answers appear on click, as in IF Online Classroom. Photos are from Unsplash, credited on the slides.</p></div>';
     }
     view.innerHTML = h + '</section>';
@@ -1951,7 +1954,8 @@
     // the library's course types; also colour the class tiles (director, 14 Dec 2026)
     var GROUPS = [['IF Coursebook', /^b-(ifge-|ge-|teens-a2$)/], ['English File', /^b-ef-/], ['Young Learners', /^b-(ff\d*|yl|yl-.*|flyers|starters|movers)$/], ['Teens', /^b-(teensbook-|teens-b|gold-)/], ['Exams', /^b-(ket|pet|ownit2|ielts)$/], ['Speaking & Conversation', /^b-(eslb-|speak-|conv-)/], ['Grammar & Business', /^b-(giu|wl|tourism)$/]];
     var groupOf = function (b) { for (var g = 0; g < GROUPS.length; g++) if (GROUPS[g][1].test(b)) return g; return GROUPS.length - 1; };
-    var bname = function (b) { var bk = bookOf(b); return bk ? bk.title.replace(/\s*\(.*\)$/, '') : b; };
+    var one = idx.one, courseOfBook = function (b) { var x = one && Object.prototype.hasOwnProperty.call(one.books, b) ? one.books[b] : ''; return x && byBook[x] ? x : ''; };   // an earlier video book → the course of its level
+    var bname = function (b) { if (one && staff() && one.names[b]) return one.names[b]; var bk = bookOf(b), n = bk ? bk.title.replace(/\s*\(.*\)$/, '') : b; return staff() && courseOfBook(b) ? n.replace('Video lessons', 'Earlier video lessons') : n; };
     var mineBooks = staff() ? [] : studentBooks();
     /* Director, 4 Dec 2026: the teacher chooses the class's book; students see that book (young learners keep the IF course in
        the app as well). Young learners: Family and Friends, Fun for Starters/Movers/Flyers or IF Young Learners. */
@@ -1961,8 +1965,9 @@
       // kids' lessons are book-based only (director, 18 Dec 2026): Fun for Starters/Movers/Flyers and Family and Friends; the IF Young Learners decks are no longer offered
       if (yl) list = [yl === 'flyers' ? 'b-flyers' : yl === 'starters' ? 'b-starters' : 'b-movers'].concat(yl === 'starters' ? ['b-ff1'] : yl === 'movers' ? ['b-ff2', 'b-ff3'] : ['b-ff3', 'b-ff']);
       else list = Object.keys(byBook).filter(function (b) { return !/^b-(yl-|ff\d*$)/.test(b) && (!idx.live[b] || dirHere); });
+      if (!yl) list = list.filter(function (b) { return !courseOfBook(b); });   // an earlier video book isn't offered for a new choice; the class that has it keeps it (next line)
       if (cur && list.indexOf(cur) < 0) list.unshift(cur);
-      var have = (c.deckBooks && c.deckBooks.length ? c.deckBooks : [cur]).filter(Boolean), all = Object.keys(byBook).filter(function (b) { return have.indexOf(b) < 0 && !/^b-yl-/.test(b) && (!idx.live[b] || dirHere); });
+      var have = (c.deckBooks && c.deckBooks.length ? c.deckBooks : [cur]).filter(Boolean), all = Object.keys(byBook).filter(function (b) { return have.indexOf(b) < 0 && !/^b-yl-/.test(b) && !courseOfBook(b) && (!idx.live[b] || dirHere); });
       return '<label class="dd" style="margin-left:auto"><span>Book</span><select data-bookfor="' + esc(c.id) + '">' + (cur ? '' : '<option value="">— choose —</option>') +
         list.map(function (b) { return '<option value="' + esc(b) + '"' + (b === cur ? ' selected' : '') + '>' + esc(bname(b)) + (byBook[b] ? '' : ' (no slides yet)') + '</option>'; }).join('') + '</select></label>' +
         (cur ? '<label class="dd"><span>+ Add a lesson book</span><select data-bookadd="' + esc(c.id) + '" data-have="' + esc(have.join(',')) + '"><option value="">— add —</option>' +
@@ -1974,8 +1979,8 @@
        (netlify/lib/class-course.mjs; the server decides, this only shows the buttons) */
     var ownCourse = function (c, books) {
       var dir = role() === 'admin' && ME.profile.teacherId === 't-abdoulie';
-      return [['b-ge-c2', 'ge-c2', 'C2', 'tests'], ['b-ge-c1', 'ge-c1', 'C1', 'tests'], ['b-ge-b2', 'ge-b2', 'B2', 'tests'], ['b-ge-b1p', 'ge-b1p', 'B1+', 'tests'], ['b-ge-b1', 'ge-b1', 'B1', 'tests'], ['b-ge-a2', 'ge-a2', 'A2', 'tests'], ['b-ge-a1', 'ge-a1', 'A1', 'tests'], ['b-ge-a0', 'ge-a0', 'A0', 'tests']].map(function (o) {
-      var b = o[0], L = o[2] + ' Adult'; if ((books || []).indexOf(b) < 0) return '';
+      return [['b-ifteens13-b2', 'it13-b2', 'B2', 'tests', 'Teen B2, Book 1'], ['b-ge-c2', 'ge-c2', 'C2', 'tests'], ['b-ge-c1', 'ge-c1', 'C1', 'tests'], ['b-ge-b2', 'ge-b2', 'B2', 'tests'], ['b-ge-b1p', 'ge-b1p', 'B1+', 'tests'], ['b-ge-b1', 'ge-b1', 'B1', 'tests'], ['b-ge-a2', 'ge-a2', 'A2', 'tests'], ['b-ge-a1', 'ge-a1', 'A1', 'tests'], ['b-ge-a0', 'ge-a0', 'A0', 'tests']].map(function (o) {
+      var b = o[0], L = o[4] || o[2] + ' Adult'; if ((books || []).indexOf(b) < 0) return '';
       if ((c.own || []).indexOf(b) >= 0) return staff() && !c.ownKey ? (c.mine ? '<span class="btn ghost sm off" title="The director opens it for a new teacher or account">🔒 ' + L + ' booklet and key: ask the director</span>' : '') : matBtn(o[1] + '-booklet', '📘 ' + L + ' booklet (PDF)') + (staff() ? matBtn(o[1] + '-booklet-key', '🔑 ' + L + ' teacher key (PDF)') + (o[3] ? matBtn(o[1] + '-tests-key', '📝 ' + L + ' tests with key (PDF, teacher only)') : '') : '');
       return dir ? '<button type="button" class="btn gold sm" data-own="' + esc(c.id) + '" data-have="' + esc(books.join(',')) + '">Open the ' + L + ' booklet and interactive lessons for this class</button>' : '';
       }).join('');
@@ -2016,6 +2021,13 @@
     if (dirView) h += '<div id="cfhead"></div>';
     else h += '<h3 style="margin:24px 0 4px">' + (staff() ? 'Your classes' : 'Your course') + '</h3><p class="small">' + (staff() ? 'Each class shows its own book. Lessons you present to a class are ticked ✓ for you and for the students.' : 'The book your class uses. ✓ = done in class.') + '</p>';
     if (staff()) h += '<label class="ifw-classroom-search">Find a class<input type="search" id="ifw-classroom-q" placeholder="Search class, timetable or course"></label>';
+    var metBefore = function (p, d) { if (!one || !staff() || p.taught[d.id]) return ''; var k = Object.keys(one.lessons).filter(function (x) { return one.lessons[x][0] === d.id && one.lessons[x][1] === 'R' && p.taught[x]; })[0]; return k ? 'Topic met before · ' : ''; };
+    // the Activity Lab inside a class on the course: extras with their own ✓, outside the count of lessons
+    var labFor = function (p) {
+      if (!one || !staff()) return ''; var from = Object.keys(one.books).filter(function (k) { return one.books[k] === p.book; })[0]; if (!from || p.books.indexOf(from) >= 0) return '';
+      var U = function (d) { return parseInt(one.lessons[d.id][0].split('-').pop(), 10); }, L = (byBook[from] || []).filter(function (d) { var m = one.lessons[d.id]; return m && (m[1] !== 'R' || p.taught[d.id]); }).sort(function (a, b) { return U(a) - U(b); }); if (!L.length) return '';
+      return '<details class="gelab" style="margin-top:12px"><summary style="cursor:pointer;font-weight:700">Activity Lab: ' + L.length + ' optional activities</summary><div class="decks" style="margin-top:10px">' + L.map(function (d) { var t = p.taught[d.id], m = one.lessons[d.id]; return '<a class="deck' + (t ? ' done' : '') + '" href="' + deckUrl(d, p.c.id) + '"><b>' + (t ? '✓' : 'U' + U(d)) + '</b><span>' + (t ? 'U' + U(d) + ' · ' : '') + esc(m[1] === 'R' ? d.title : m[2]) + '</span><small>' + (t === 'earlier' ? 'Done earlier' : t ? 'Done ' + esc(t.slice(8) + '.' + t.slice(5, 7)) : m[1] === 'K' ? 'Extra grammar' : 'Extra') + '</small></a>'; }).join('') + '</div></details>';
+    };
     h += pinned.length ? '<div class="pins">' + pinned.map(function (p) {
       // the next lesson: the first one not done after the last lesson taught (Orkhan started IELTS with Writing, 5 Dec 2026), else the first not done
       var li = p.list.map(function (d) { return d.id; }).indexOf(p.c.lastDeck), undone = function (d) { return !p.taught[d.id]; };
@@ -2035,20 +2047,25 @@
         (p.book && cbFor(p.book) ? (cbFor(p.book).ready ? '<a class="btn gold sm" href="#/books/read/' + esc(cbFor(p.book).id) + '">📖 ' + (staff() ? 'Student’s book' : 'Open my coursebook') + '</a>' : '<span class="btn ghost sm off" title="The PDF is not uploaded yet">📖 Coursebook coming soon</span>') : '') +
         '<a class="btn ' + (next ? 'ghost ' : '') + 'sm" href="#/room/' + esc(p.c.id) + '">▶ ' + 'Join online lesson' + '</a>' +
         /* the course booklet from the class panel: students get the worksheets, teachers also get the separate answer keys (director, 25 Dec 2026) */
-        MATERIALS.filter(function (m) { return p.book === m.book || (p.books && p.books.indexOf(m.book) >= 0); }).map(function (m) { return matBtn(m.booklet, '📘 ' + m.title.replace(/^IF (General English )?/, '') + ' booklet (PDF)') + (mayKeys() ? matBtn(m.booklet + '-key', '🔑 Answer keys (PDF)') : ''); }).join('') +
+        MATERIALS.filter(function (m) { return p.book === m.book || (p.books && p.books.indexOf(m.book) >= 0); }).map(function (m) { return matBtn(m.booklet, '📘 ' + m.title.replace(/^IF (General English )?/, '') + ' booklet (PDF)') + (mayKeys(m.book) ? matBtn(m.booklet + '-key', '🔑 Answer keys (PDF)') : ''); }).join('') +
         ownCourse(p.c, p.books) +
         (staff() ? '<button class="btn ghost sm" data-copy="' + esc(location.origin + '/me/#/room/' + p.c.id) + '">🔗 Student link</button>' + bookPick(p.c, p.main) : '') + '</div>' +
-        (p.list.length ? '<div class="decks">' + p.list.map(function (d) { var t = p.taught[d.id]; return '<a class="deck' + (t ? ' done' : '') + '" href="' + deckUrl(d, p.c.id) + '"><b>' + (t ? '✓' : esc(d.unit)) + '</b><span>' + (t ? esc(d.unit) + ' · ' : '') + esc(d.title) + '</span><small>' + (t === 'earlier' ? 'Done earlier' : t ? 'Done ' + esc(t.slice(8) + '.' + t.slice(5, 7)) : deckSize(d)) + '</small></a>'; }).join('') + '</div>' : '<div class="empty">Open any lesson from the library while teaching this class and its book is pinned here.</div>') +
+        (p.list.length ? '<div class="decks">' + p.list.map(function (d) { var t = p.taught[d.id]; return '<a class="deck' + (t ? ' done' : '') + '" href="' + deckUrl(d, p.c.id) + '"><b>' + (t ? '✓' : esc(d.unit)) + '</b><span>' + (t ? esc(d.unit) + ' · ' : '') + esc(d.title) + '</span><small>' + (t === 'earlier' ? 'Done earlier' : t ? 'Done ' + esc(t.slice(8) + '.' + t.slice(5, 7)) : metBefore(p, d) + deckSize(d)) + '</small></a>'; }).join('') + '</div>' : '<div class="empty">Open any lesson from the library while teaching this class and its book is pinned here.</div>') + labFor(p) +
         '</div></details>';
     }).join('') + '</div>' : '<div class="empty">' + (staff() ? 'No classes are linked to your account yet.' : 'Your class is not linked yet. Ask the school to check your phone number.') + '</div>';
     h += '</div>';
     // the library: two dropdowns (kind of course, book) and a search; changing them redraws only the lesson grid
     var ids = Object.keys(byBook).sort(function (a, b) { return (BOOKS_ORDER.indexOf(a) + 99) % 99 - (BOOKS_ORDER.indexOf(b) + 99) % 99; });
     // kids' lessons are book-based only (director, 18 Dec 2026): the IF Young Learners decks stay only for a class that still has them
-    ids = ids.filter(function (b) { return !idx.live[b]; }).filter(function (b) { return !/^b-yl-/.test(b) || pinned.some(function (p) { return p.book === b; }); });
+    ids = ids.filter(function (b) { return !idx.live[b] || (one && staff() && one.names[b]); }).filter(function (b) { return !/^b-yl-/.test(b) || pinned.some(function (p) { return p.book === b; }); });
     /* Director, 3 Dec 2026: a student's classroom shows their own course only (the class book, or the one course they chose) */
     if (!staff()) { var ownB = pinned.map(function (p) { return p.book; }).filter(Boolean); if (!ownB.length) ownB = mineBooks.filter(function (x) { return byBook[x]; }).slice(0, 1); ids = ids.filter(function (b) { return ownB.indexOf(b) >= 0; }); }
-    var book = tab && byBook[tab] ? tab : (lsGet('ifc:book') && byBook[lsGet('ifc:book')] ? lsGet('ifc:book') : ids[0]);
+    // the old address of an earlier video book opens the course of its level, with the earlier lessons unfolded; a student whose class uses that book still sees the book itself
+    var earlier = false, toCourse = function (b) { var x = staff() && courseOfBook(b); if (x) earlier = true; return x || b; };
+    if (staff()) ids = ids.filter(function (b) { return !courseOfBook(b); });
+    if (one && staff()) { var GE1 = Object.keys(one.names), at = ids.findIndex(function (b) { return one.names[b]; }); if (at >= 0) { ids = ids.filter(function (b) { return !one.names[b]; }); ids.splice.apply(ids, [at, 0].concat(GE1.filter(function (b) { return byBook[b]; }))); } }   // A0 to C2 in order
+    tab = tab && byBook[tab] ? toCourse(tab) : tab;
+    var book = tab && byBook[tab] ? tab : (lsGet('ifc:book') && byBook[lsGet('ifc:book')] ? (staff() && courseOfBook(lsGet('ifc:book'))) || lsGet('ifc:book') : ids[0]);
     if (!staff() && ids.indexOf(book) < 0) book = ids[0];
     var booksIn = function (g) { return ids.filter(function (b) { return groupOf(b) === g; }); };
     h += '<div id="seglib"' + (seg === 'lib' ? '' : ' hidden') + '><div class="libbar">' +
@@ -2057,23 +2074,42 @@
       '<label class="dd q"><span>Search</span><input id="libq" type="search" placeholder="Book, unit or title"></label></div>' +
       '<div id="libd"></div></div>';
     var cover = function (b) { var g = groupOf(b); return '<div class="cover3d g' + g + '"><i></i><b>' + esc(bname(b)) + '</b><small>' + esc(GROUPS[g][0]) + '</small></div>'; };
-    var deckHTML = function (d, sub) { return '<a class="deck" href="#/present/' + d.id + '"><b>' + esc(d.unit) + '</b><span>' + esc(d.title) + '</span><small>' + esc(sub || d.slides + (d.min ? ' slides · ' + d.min + ' min' : ' slides') + '') + '</small></a>'; };
+    var deckHTML = function (d, sub) { if (d.live) return '<div class="deck"><b>' + esc(d.unit) + '</b><span>' + esc(d.title) + '</span><small>' + esc(sub || deckSize(d)) + '</small></div>'; return '<a class="deck" href="#/present/' + d.id + '"><b>' + esc(d.unit) + '</b><span>' + esc(d.title) + '</span><small>' + esc(sub || d.slides + (d.min ? ' slides · ' + d.min + ' min' : ' slides') + '') + '</small></a>'; };
+    /* The Activity Lab of a course: the earlier video lessons, by unit. They keep their own ids, slides, worksheets and ticks. */
+    var showOld = false;
+    var labHTML = function (book) {
+      if (!one || !staff()) return '';
+      var from = Object.keys(one.books).filter(function (k) { return one.books[k] === book; })[0], list = from && byBook[from] || []; if (!list.length) return '';
+      var U = function (d) { return parseInt(one.lessons[d.id][0].split('-').pop(), 10); }, pick = function (k) { return list.filter(function (d) { return one.lessons[d.id] && one.lessons[d.id][1] === k; }).sort(function (a, b) { return U(a) - U(b); }); };
+      var card = function (d) { var m = one.lessons[d.id]; return '<a class="deck" data-lab="' + m[1] + '" href="#/present/' + d.id + '"><b>U' + U(d) + '</b><span>' + esc(m[2]) + '</span><small>' + esc('Earlier lesson ' + d.unit + ' · ' + d.title + ' · goes with ' + m[0].split('-').pop().toUpperCase()) + '</small></a>'; };
+      var K = pick('K'), L = pick('L'), P = pick('R');
+      var mats = MATERIALS.filter(function (m) { return m.book === from; }).map(function (m) { return '<div class="row" style="gap:8px;flex-wrap:wrap;margin:8px 0">' + matBtn(m.booklet, '📘 Earlier booklet (PDF)') + (mayKeys(m.book) ? matBtn(m.booklet + '-key', '🔑 Earlier answer keys (PDF)') : '') + '</div>'; }).join('');
+      return '<section id="gelab" style="margin-top:28px"><h3 style="margin:0 0 4px">Activity Lab</h3><p class="small">Optional activities for each unit. A lesson from the Lab gets its own ✓. It never counts as one of the ' + byBook[book].length + ' lessons of the course.</p>' +
+        (L.length ? '<h4 style="margin:14px 0 6px">More to talk about (' + L.length + ')</h4><div class="decks">' + L.map(card).join('') + '</div>' : '') +
+        (K.length ? '<h4 style="margin:14px 0 6px">More grammar practice (' + K.length + ')</h4><p class="small">The course teaches this grammar in its own lessons. These are a second look at it.</p><div class="decks">' + K.map(card).join('') + '</div>' : '') +
+        // Lessons that repeat the course stay out of the normal pages: only on request, or when somebody comes by the old address of the book
+        '<div id="gewas" style="margin-top:16px">' + (earlier || showOld ? '<h4 style="margin:0 0 6px">Earlier video lessons, in their old order (' + list.length + ')</h4><p class="small">' + P.length + ' of them repeat a topic of the course and are marked. They all still open, and classes that use this book keep it.</p>' + mats +
+        '<div class="decks">' + list.map(function (d) { return deckHTML(d, one.lessons[d.id] && one.lessons[d.id][1] === 'R' ? 'Repeats ' + one.lessons[d.id][0].split('-').pop().toUpperCase() : ''); }).join('') + '</div>' + (list.some(function (d) { return d.ws; }) ? '<p class="small" style="margin-top:10px"><b>Worksheets (PDF, to print):</b> ' + list.filter(function (d) { return d.ws; }).map(function (d) { return '<a href="#" data-mat="' + d.id + '-worksheet">' + esc(d.unit) + '</a>' + (d.wk && mayKeys(from) ? ' (<a href="#" data-mat="' + d.id + '-key">key</a>)' : ''); }).join(' · ') + '</p>' : '')
+          : '<button type="button" class="btn ghost sm" id="geold">Show the earlier book' + (P.length ? ' and ' + P.length + ' repeated lessons' : '') + '</button>') + '</div></section>';
+    };
     var drawLib = function () {
       var gS = $('#libg'), kS = $('#libk'), out = $('#libd'), q = $('#libq'); if (!gS) return;
       if (!book) { out.innerHTML = '<div class="empty" style="margin-top:14px">Your course book appears here once your course or class is set. Ask your teacher.</div>'; return; }
       var t = q.value.trim().toLowerCase();
       if (t) {
-        var ws = t.split(/\s+/), hit = idx.decks.filter(function (d) { if (!staff() && ids.indexOf(d.book) < 0) return false; if (d.book === 'b-ielts' && byBook['b-ielts'].indexOf(d) < 0) return false; var hay = (bname(d.book) + ' ' + d.unit + ' ' + d.title).toLowerCase(); return ws.every(function (w) { return hay.indexOf(w) >= 0; }); }).slice(0, 80);
-        out.innerHTML = '<p class="small" style="margin:14px 0 8px">' + hit.length + (hit.length === 80 ? '+' : '') + ' lessons found</p>' + (hit.length ? '<div class="decks">' + hit.map(function (d) { return deckHTML(d, bname(d.book)); }).join('') + '</div>' : '<div class="empty">Nothing found for “' + esc(q.value) + '”.</div>');
+        var ws = t.split(/\s+/), hit = idx.decks.filter(function (d) { if (!staff() && ids.indexOf(d.book) < 0) return false; if (d.book === 'b-ielts' && byBook['b-ielts'].indexOf(d) < 0) return false; var hay = (bname(d.book) + ' ' + d.unit + ' ' + d.title).toLowerCase(); return ws.every(function (w) { return hay.indexOf(w) >= 0; }); }), again = function (d) { return staff() && one && one.lessons[d.id] && one.lessons[d.id][1] === 'R'; };
+        hit = hit.filter(function (d) { return !again(d); }).concat(hit.filter(again)).slice(0, 80);
+        out.innerHTML = '<p class="small" style="margin:14px 0 8px">' + hit.length + (hit.length === 80 ? '+' : '') + ' lessons found</p>' + (hit.length ? '<div class="decks">' + hit.map(function (d) { return deckHTML(d, bname(d.book) + (again(d) ? ' · repeats ' + one.lessons[d.id][0].split('-').pop().toUpperCase() : '')); }).join('') + '</div>' : '<div class="empty">Nothing found for “' + esc(q.value) + '”.</div>');
         return tilt();
       }
-      lsSet('ifc:book', book);
+      if (!idx.live[book]) lsSet('ifc:book', book);
       try { history.replaceState(null, '', '#/classroom/' + book); } catch (e) {}
-      out.innerHTML = '<div class="libhead">' + cover(book) + '<div><div class="eyebrow">' + esc(GROUPS[groupOf(book)][0]) + '</div><h2>' + esc(bname(book)) + '</h2><p class="small">' + byBook[book].length + ' lessons · slides open here and are not downloadable</p>' +
+      out.innerHTML = '<div class="libhead">' + cover(book) + '<div><div class="eyebrow">' + esc(GROUPS[groupOf(book)][0]) + '</div><h2>' + esc(bname(book)) + '</h2><p class="small">' + byBook[book].length + ' lessons · ' + (idx.live[book] ? 'interactive, 60 minutes and up to 90. They open in the online room of a class that has this course' : 'slides open here and are not downloadable') + '</p>' +
         (staff() && COURSEBOOKS[book] ? '<div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap"><a class="btn sm" target="_blank" rel="noopener" href="/a/coursebook/?c=' + book.slice(2) + '">📘 Online coursebook ↗</a><button class="btn ghost sm" id="cbpdf" data-c="' + book.slice(2) + '">⬇ Printable PDF</button><a class="btn ghost sm" target="_blank" rel="noopener" href="/a/block-quest/?course=' + book.slice(2) + '">⛏️ Block Quest</a><a class="btn ghost sm" target="_blank" rel="noopener" href="/live/host/?bank=v-' + book.slice(2) + '">🎮 IF Live</a></div>' : '') + '</div></div>' +
         (REPLACED_BY[book] && byBook[REPLACED_BY[book]] ? '<div class="empty" style="margin:12px 0;text-align:left">These slides and this coursebook are being replaced by <b>' + esc(bname(REPLACED_BY[book])) + '</b> (' + byBook[REPLACED_BY[book]].length + ' lessons ready so far). The course in the IF App stays. <a href="#/classroom/' + REPLACED_BY[book] + '">Open the new lessons →</a></div>' : '') +
-        (byBook[book].some(function (d) { return d.ws; }) ? '<div class="empty" style="margin:12px 0;text-align:left">' + MATERIALS.filter(function (m) { return m.book === book; }).map(function (m) { return '<div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:8px">' + matBtn(m.booklet, '📘 Student booklet: all ' + byBook[book].filter(function (d) { return d.ws; }).length + ' worksheets (PDF)') + (mayKeys() ? matBtn(m.booklet + '-key', '🔑 Answer keys, for teachers (PDF)') : '') + '</div>'; }).join('') + '<b>Worksheets (PDF, to print):</b> ' + byBook[book].filter(function (d) { return d.ws; }).map(function (d) { return '<a href="#" data-mat="' + d.id + '-worksheet">' + esc(d.unit + ' ' + d.title) + '</a>' + (d.wk && mayKeys() ? ' (<a href="#" data-mat="' + d.id + '-key">answer key</a>)' : ''); }).join(' · ') + '</div>' : '') +
-        '<div class="decks">' + byBook[book].map(function (d) { return deckHTML(d); }).join('') + '</div>';
+        (byBook[book].some(function (d) { return d.ws; }) ? '<div class="empty" style="margin:12px 0;text-align:left">' + MATERIALS.filter(function (m) { return m.book === book; }).map(function (m) { return '<div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:8px">' + matBtn(m.booklet, '📘 Student booklet: all ' + byBook[book].filter(function (d) { return d.ws; }).length + ' worksheets (PDF)') + (mayKeys(m.book) ? matBtn(m.booklet + '-key', '🔑 Answer keys, for teachers (PDF)') : '') + '</div>'; }).join('') + '<b>Worksheets (PDF, to print):</b> ' + byBook[book].filter(function (d) { return d.ws; }).map(function (d) { return '<a href="#" data-mat="' + d.id + '-worksheet">' + esc(d.unit + ' ' + d.title) + '</a>' + (d.wk && mayKeys(book) ? ' (<a href="#" data-mat="' + d.id + '-key">answer key</a>)' : ''); }).join(' · ') + '</div>' : '') +
+        '<div class="decks">' + byBook[book].map(function (d) { return deckHTML(d); }).join('') + '</div>' + labHTML(book);
+      var old = $('#geold'); if (old) old.onclick = function () { showOld = true; drawLib(); };
       wirePdf(); tilt();
     };
     var fillBooks = function () { var g = +$('#libg').value; $('#libk').innerHTML = booksIn(g).map(function (b) { return '<option value="' + b + '"' + (b === book ? ' selected' : '') + '>' + esc(bname(b)) + ' · ' + byBook[b].length + '</option>'; }).join(''); if (groupOf(book) !== g) book = booksIn(g)[0]; };
@@ -2259,7 +2295,7 @@
       else if (chip && !chip.hidden) { e.preventDefault(); chip.click(); }
       else if (yt) { e.preventDefault(); ifgeVideo(pst, { title: d.title || 'Video', src: 'YouTube', yt: yt[1] }); }
     });
-    (QRL ? Promise.resolve(QRL) : fetch('/lessons/qr-links.json?v=20261224b').then(function (r) { return r.ok ? r.json() : {}; })).then(function (x) { QRL = x; D = x[d.id] || null; draw(); }).catch(function () {});
+    (QRL ? Promise.resolve(QRL) : fetch('/lessons/qr-links.json?v=20261230b').then(function (r) { return r.ok ? r.json() : {}; })).then(function (x) { QRL = x; D = x[d.id] || null; draw(); }).catch(function () {});
     return function (n) { if (n !== now) { now = n; draw(); } };
   }
   // an overlay on the slide; while it is open the arrow keys and Enter belong to it, not to the slides
@@ -2347,7 +2383,7 @@
      Slide, arrows, pen, pointer and links are one layer, so everything stays where it belongs. A drag moves the enlarged slide. */
   function slideZoom(pst, o) {
     var box = pst.querySelector('.pcw'), inn = pst.querySelector('.pzi'); if (!box || !inn) return null;
-    var z = 1, x = 0, y = 0, dead = 0, pin = null, pan = null, L = [1, 1.25, 1.5, 2, 2.5, 3], me = {};
+    var z = 1, told = 1, x = 0, y = 0, dead = 0, pin = null, pan = null, L = [1, 1.25, 1.5, 2, 2.5, 3], me = {};
     var sv = function (d) { return '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>'; };
     var ui = document.createElement('div'); ui.className = 'pzm'; ui.setAttribute('role', 'group'); ui.setAttribute('aria-label', 'Slide size, only on your screen');
     ui.innerHTML = '<button type="button" data-z="-" aria-label="Smaller">' + sv('M6 12h12') + '</button><button type="button" data-z="0"></button><button type="button" data-z="+" aria-label="Larger">' + sv('M12 6v12M6 12h12') + '</button><span role="status" aria-live="polite"></span>';
@@ -2357,8 +2393,8 @@
     /* a point of the glass in the slide area's own units, also when the page is turned sideways */
     function pt(cx, cy) { var r = box.getBoundingClientRect(); return rot() ? [cy - r.top, r.right - cx] : [cx - r.left, cy - r.top]; }
     function draw(say) {
-      var s = size(); x = Math.min(0, Math.max(s[0] * (1 - z), x)); y = Math.min(0, Math.max(s[1] * (1 - z), y)); if (z === 1) x = y = 0;
-      inn.style.transform = z === 1 ? '' : 'translate(' + x + 'px,' + y + 'px) scale(' + z + ')'; pst.classList.toggle('zoomed', z !== 1);
+      var s = size(); var full = inn.offsetHeight * z; x = Math.min(0, Math.max(s[0] * (1 - z), x)); y = full <= s[1] ? (s[1] - full) / 2 : Math.min(0, Math.max(s[1] - full, y)); if (z === 1) x = y = 0;   // the room can give an enlarged slide more height than its own (a phone held upright)
+      inn.style.transform = z === 1 ? '' : 'translate(' + x + 'px,' + y + 'px) scale(' + z + ')'; if (pst.classList.contains('zoomed') !== (z !== 1)) pst.classList.toggle('zoomed', z !== 1); if (z !== told) { told = z; pst.dispatchEvent(new CustomEvent('slidezoom', { bubbles: true, detail: z })); }
       var t = Math.round(z * 100) + '%', b = ui.children; b[0].disabled = z === 1; b[2].disabled = z === 3; b[1].innerHTML = '<b>' + t + '</b>' + (z === 1 ? '' : sv('M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5')); b[1].setAttribute('aria-label', 'Fit to the screen. Now ' + t); if (say) b[3].textContent = 'Size ' + t;
     }
     function to(n, px, py, say) { n = Math.max(1, Math.min(3, n)); if (Math.abs(n - 1) < .03) n = 1; var s = size(); if (px == null) { px = s[0] / 2; py = s[1] / 2; } x = px - (px - x) * n / z; y = py - (py - y) * n / z; z = n; draw(say); }
@@ -2380,7 +2416,7 @@
     box.addEventListener('click', function (e) { if (Date.now() - dead < 350) { e.preventDefault(); e.stopPropagation(); } }, true);   // the end of a drag or of two fingers is not a click on the slide
     function key(e) {
       if (!pst.isConnected) return removeEventListener('keydown', key, true);
-      if (e.ctrlKey || e.metaKey || e.altKey || !pst.offsetWidth || e.target.closest && e.target.closest('input,textarea,select,[contenteditable],.cv')) return;
+      if (e.ctrlKey || e.metaKey || e.altKey || !pst.offsetWidth || e.target.closest && e.target.closest('input,textarea,select,[contenteditable],[role=separator],.cv')) return;
       if (e.key === '+' || e.key === '=') step(1); else if (e.key === '-' || e.key === '_') step(-1); else if (e.key === '0') step(0);
       else if (z > 1 && /^Arrow/.test(e.key) && (o.arrows || e.shiftKey)) { x += { ArrowLeft: 70, ArrowRight: -70 }[e.key] || 0; y += { ArrowUp: 70, ArrowDown: -70 }[e.key] || 0; draw(); } else return;   // the teacher's arrow keys change the slide; with Shift they move an enlarged one
       e.preventDefault(); e.stopPropagation();
@@ -2495,7 +2531,7 @@
     var SG = await signMedia(AUD);
     // ins: page-question slides from the private store put in after a slide (director 12 Dec 2026). {"16": 6} = six slides q/1…q/6 after
     // slide 16 of the deck as built; d.slides counts them. Everything else (sp, steps.json, audio, .bin) keeps the deck's own numbers.
-    var VM = null, QST = {}, XST = {};
+    var VM = null, QST = {}, XST = {}, XTX = null;
     // bnk: [at, n] = n Grammar/Vocabulary Bank pages (lessons/<id>/bk/1…n.webp) after slide "at" of the deck as built (and after
     // its page questions), director 12 Dec 2026; d.slides counts them too
     // hide: slides of the deck as built that are not shown (IF AI listening removed from English File, director 20 Dec 2026);
@@ -2518,6 +2554,7 @@
     if (d.mix) {
       VM = d.mix.slice();
       try { var xr = await fetch('/lessons/' + id + '/x/steps.json?v=' + d.xv); if (xr.ok) XST = await xr.json(); } catch (e) {}
+      if (d.xt) { wordFonts(); XTX = function () { return XTX.p || (XTX.p = fetch('/lessons/' + id + '/x/texts.json?v=' + d.xv).then(function (r) { if (!r.ok) throw new Error('texts'); return r.json(); }).then(function (j) { return j.s; }).catch(function (e) { XTX.p = null; throw e; })); }; XTX().catch(function () {}); }
       var A3 = {}; Object.keys(AUD).forEach(function (k) { if (k === '*') { A3[k] = AUD[k]; return; } var at3 = VM.indexOf(+k); if (at3 >= 0) A3[String(at3 + 1)] = AUD[k]; }); AUD = A3;
     }
     var fr = document.createElement('canvas'), fx; fr.width = d.w; fr.height = d.h; fx = fr.getContext('2d');   // the current frame, no watermark
@@ -2526,6 +2563,7 @@
       if (raw) { if (cache['o' + name]) return cache['o' + name]; } else if (cache[name]) return cache[name];
       var vn = name, vq = null;
       if (VM && !raw) { var mm = /^(\d+)(-\d+)?$/.exec(name), e0 = mm && VM[+mm[1] - 1]; if (typeof e0 === 'string') vq = e0 + (mm[2] || ''); else if (e0) name = e0 + (mm[2] || ''); }
+      if (vq && vq.charAt(0) === 'x' && XTX) { cache[vn] = XTX().then(function (T) { return wordSlide(T, vq.slice(1)); }); cache[vn].catch(function () { delete cache[vn]; }); return cache[vn]; }
       if (vq && vq.charAt(0) === 'x') { cache[vn] = (async function () { var rx = await fetch('/lessons/' + id + '/x/' + vq.slice(1) + '.webp?v=' + d.xv); if (!rx.ok) throw new Error('slide ' + vn); return createImageBitmap(await rx.blob()); })(); cache[vn].catch(function () { delete cache[vn]; }); return cache[vn]; }
       if (vq) { cache[vn] = (async function () { var bk = vq.charAt(0) === 'k', rq = await fetch('/api/school/media/lessons/' + id + (bk ? '/bk/' : '/' + QF + '/') + vq.slice(1) + '.webp?v=' + (bk ? (d.bkv || d.v) : QV)); if (!rq.ok) throw new Error('slide ' + vn); return createImageBitmap(await rq.blob()); })(); cache[vn].catch(function () { delete cache[vn]; }); return cache[vn]; }
       if (VM && !raw) { cache[vn] = img(name, true); cache[vn].catch(function () { delete cache[vn]; }); return cache[vn]; }
@@ -2759,7 +2797,7 @@
      answer; a page that was opened before a release then loads the new player by itself, so nobody teaches with an old one.
      CVFIT: what this page gives a player (the call of mount in openCanvas). A player that needs more has a higher number in
      "needs"; then this page keeps the player it has and the teacher is asked to reload. */
-  var CVER = '8', CVFIT = 4, CVP = {};
+  var CVER = '9', CVFIT = 4, CVP = {};
   async function loadCanvas() {   // the player of version CVER, or the one this page already has
     var v = CVER, src = '/me/canvas.js?v=' + v, last = window.IFCanvas; if (CVP[v]) return CVP[v];
     try { await loadJs(src); } catch (e) { if (!last) throw e; }
@@ -2802,10 +2840,32 @@
     try { var pr = req.call(el); if (pr && pr.then) pr.then(function () { try { if (el !== document.documentElement && !el.classList.contains('room') && ROT_MQ && ROT_MQ.matches && screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(function () {}); } catch (e2) {} }, fallback); } catch (e) { fallback(); }
   }
   function leaveRoom() { if (ROOM && ROOM.ui) ROOM.ui.destroy(); document.body.classList.remove('inroom', 'fsx-on'); document.querySelectorAll('.fsx').forEach(function (x) { x.classList.remove('fsx'); }); if (!ROOM) return; clearInterval(ROOM.hereT); clearInterval(ROOM.permT); clearInterval(ROOM.stateT); try { ROOM.deck && ROOM.deck.stop(); ROOM.canvas && ROOM.canvas.stop(); } catch (e) {} try { ROOM.client && ROOM.client.close(); } catch (e) {} try { if (ROOM.jitsi) { ROOM.jitsi.executeCommand('hangup'); var J0 = ROOM.jitsi; setTimeout(function () { try { J0.dispose(); } catch (e) {} }, 300); } } catch (e) {} ROOM = null; }
+  /* larger-text slides (tools/slides/slide_text.py): the words are text, drawn here over a drawing that lessons share; a slide costs a few KB */
+  var WF = null, WART = {}, WN = ['Carlito-Regular', 'Carlito-Bold', 'Carlito-Italic', 'Carlito-BoldItalic', 'Caladea-Regular', 'Caladea-Bold', 'Caladea-Italic', 'Caladea-BoldItalic'];
+  function wordFonts() {      // our own two fonts; without them (blocked, very old browser) the words come in the device's fonts, fitted to the same width
+    if (!WF) WF = Promise.race([new Promise(function (d) { setTimeout(d, 8000); }), Promise.all(WN.map(function (n, i) { try { var f = new FontFace('IFslide' + i, 'url(/lessons/x-art/fonts/' + n + '.woff2)', { weight: i & 1 ? 'bold' : 'normal', style: i & 2 ? 'italic' : 'normal' }); document.fonts.add(f); return f.load().catch(function () { }); } catch (e) { return null; } }))]);
+    return WF;
+  }
+  function wordArt(k) {
+    if (!WART[k]) { WART[k] = fetch('/lessons/x-art/' + k + '.webp').then(function (r) { if (!r.ok) throw new Error('drawing ' + k); return r.blob(); }); WART[k].catch(function () { delete WART[k]; }); }
+    return WART[k].then(function (b) { return createImageBitmap(b); });
+  }
+  async function wordSlide(T, name) {
+    var e = T[name], b0 = T[name.split('-')[0]]; if (!e) throw new Error('slide ' + name);
+    var r = e.b || [0, 0, 2880, 1620], got = await Promise.all([wordArt(e.a || b0.a), wordFonts()]), art = got[0], c = document.createElement('canvas'), g, k = art.width / 2880; c.width = r[2]; c.height = r[3]; g = c.getContext('2d');
+    if (e.a) g.drawImage(art, 0, 0, r[2], r[3]); else g.drawImage(art, r[0] * k, r[1] * k, r[2] * k, r[3] * k, 0, 0, r[2], r[3]);
+    if (art.close) art.close();
+    g.textBaseline = 'alphabetic';
+    e.t.forEach(function (l) {
+      g.font = (l[0] & 2 ? 'italic ' : '') + (l[0] & 1 ? 'bold ' : '') + l[1] + 'px IFslide' + l[0] + (l[0] > 3 ? ', Cambria, Georgia, serif' : ', Calibri, Arial, sans-serif'); g.fillStyle = '#' + l[2];
+      for (var i = 0; i < l[4].length; i += 3) (function (w) { var m = g.measureText(w[2]).width, q = m ? w[1] / m : 1; g.save(); g.translate(w[0], l[3]); if (Math.abs(q - 1) > .004) g.scale(q, 1); g.fillText(w[2], 0, 0); g.restore(); })(l[4].slice(i, i + 3));
+    });
+    var o = await createImageBitmap(c); c.width = c.height = 0; return o;
+  }
   async function vRoom(classId, deckId) {
     setNav('classroom'); if (!role()) return go('#/');
     leaveRoom(); document.body.classList.add('inroom');   // the AI assistant button stays out of the lesson
-    view.innerHTML = '<p style="margin-top:30px"><span class="spin"></span></p>';
+    view.innerHTML = '<p class="rm-open" role="status"><span class="spin"></span> Opening the classroom…</p>'; var ixP = lessonsIndex().catch(function () { LESSONS = null; return null; });   // the list of lessons loads together with the class, not after it
     /* IF Call (11 Dec 2026): opening the room from ru.intellectfirst.com switches the class to the call that works in Russia */
     var RUQ = /^ru\./.test(location.hostname) ? '&ru=1' : '';
     var L; try { L = await api('classroom/live?class=' + encodeURIComponent(classId) + RUQ); } catch (e) { view.innerHTML = '<div class="empty" style="margin-top:30px">This online room was not found. <a href="#/classroom">Back</a></div>'; return; }
@@ -2814,7 +2874,9 @@
     var IC = { mic: sv('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>'), micOff: sv('<path d="M3 3l18 18M9 9v2a3 3 0 0 0 5 2.2M15 9.3V6a3 3 0 0 0-5.7-1.3M5 11a7 7 0 0 0 11.5 5.4M19 11a7 7 0 0 1-.6 2.8M12 18v3"/>'),
       cam: sv('<rect x="3" y="6" width="13" height="12" rx="3"/><path d="M16 10l5-3v10l-5-3"/>'), link: sv('<path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/>'), end: sv('<path d="M3 14.5c5-4.7 13-4.7 18 0l-2.4 2.4-3.3-1.6v-2.6a12 12 0 0 0-6.6 0v2.6l-3.3 1.6z"/>'), scr: sv('<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M12 13V7M9 10l3-3 3 3"/>'), camOff: sv('<path d="M3 3l18 18M16 16v0a3 3 0 0 1-3 2H6a3 3 0 0 1-3-3V9a3 3 0 0 1 2-2.8M9 6h4a3 3 0 0 1 3 3v1l5-3v10"/>'),
       chat: sv('<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"/>'), re: sv('<path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/>'), sz: sv('<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>'), min: sv('<path d="M5 12h14"/>'), rec: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.5" fill="#ff5a5f"/></svg>', stop: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/></svg>' };
-    var c = L.class, teach = L.teacher, idx = await lessonsIndex(), R = ROOM = { deck: null, id: null, client: null, ch: null, jitsi: null };
+    var c = L.class, teach = L.teacher, idx = await ixP;
+    if (!idx) { view.innerHTML = '<div class="empty" style="margin-top:30px">The classroom could not load. Check the internet and try again.<br><button type="button" class="btn" id="rretry" style="margin-top:14px">Try again</button></div>'; $('#rretry').onclick = function () { vRoom(classId, deckId); }; return; }
+    var R = ROOM = { deck: null, id: null, client: null, ch: null, jitsi: null };
     var bkOfClass = (ME.books || []).filter(function (b) { return b.id === c.bookId; })[0];
     var decks = idx.decks.concat.apply(idx.decks, [c.deckBook].concat(c.deckBooks || []).filter(function (b, i, l) { return idx.live[b] && l.indexOf(b) === i; }).map(function (b) { return idx.live[b]; })), mineFirst = decks.filter(function (d) { return c.deckBook ? d.book === c.deckBook : bkOfClass && bookOf(d.book) && bookOf(d.book).title === bkOfClass.title; });
     var bookName = function (k) { var b = bookOf(k); return b ? b.title : k; };
@@ -4819,7 +4881,9 @@
   async function signMedia(A, all) {   // all: also "no", the clips this person may not play now (lib/clips.mjs)
     var keys = []; Object.keys(A || {}).forEach(function (k) { (A[k] || []).forEach(function (a) { if (a && a.f && keys.indexOf(a.f) < 0) keys.push(a.f); }); });
     if (!keys.length) return {};
-    try { var r = await api('media-sign', { method: 'POST', body: { keys: keys } }); var S = (r && r.s) || {}; if (all) S.no = r.no; return S; } catch (e) { return {}; }
+    try { var r = await api('media-sign', { method: 'POST', body: { keys: keys } }); var S = (r && r.s) || {}; if (all) S.no = r.no;
+      else if (r && r.gone && r.gone.length) Object.keys(A).forEach(function (k) { A[k] = A[k].filter(function (a) { return r.gone.indexOf(a.f) < 0; }); if (!A[k].length) delete A[k]; });   // a clip that is not on the site gets no button
+      return S; } catch (e) { return {}; }
   }
   function mediaSrc(f, v, SG) { return '/api/school/media/' + esc(f) + '?v=' + esc(v) + (SG && SG[f] ? '&s=' + esc(SG[f]) : ''); }
   function audShift(A, d) {

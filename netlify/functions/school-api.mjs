@@ -3,6 +3,7 @@
 //   store "ielts"  – u/{uid}/profile (shared with the IELTS Centre), u/{uid}/index (IELTS attempts), directory
 //   store "school" – students, classes, teachers, books (one JSON document each)
 //   store "photos" – profile photos by account id
+import { isLab } from '../lib/ge-one.mjs';
 import { getStore } from '@netlify/blobs';
 import { asPage, guard, isClip, mayPlay, ticketCookie, ticketUid } from '../lib/clips.mjs';
 import { DEV_COOKIE, qrLookup, tgAccount, claimQr, pendingQr, makeQr, makeBrowserLink, useBrowserLink } from '../lib/tgauth.mjs';
@@ -35,6 +36,8 @@ import { uncancel, lessonsOn, loadLog, withEntry, checkIn, saveRegister, setCanc
 
 import { canvas, blobStores, stamp } from '../lib/canvas.mjs';
 import { CLASS_COURSES, courseOf, hasCourse, markOwn, mayOpenMaterial, mayTeach } from '../lib/class-course.mjs';
+const booksOf = c => [c.bookId, c.deckBook].concat(Array.isArray(c.deckBooks) ? c.deckBooks : []).filter(Boolean);
+
 const S = () => getStore({ name: 'school', consistency: 'strong' });
 const U = () => getStore({ name: 'ielts', consistency: 'strong' });
 const P = () => getStore({ name: 'photos', consistency: 'strong' });
@@ -90,6 +93,19 @@ async function migrate() {
   }
   await S().setJSON('version', seed.version);
 }
+/** Why this account may not open the file, or '' when it may (lib/material-scope.mjs). */
+/** The booklet or key of a course for named classes (lib/class-course.mjs): may this account open it? */
+async function openCourse(mat, course, profile, uid) {
+  const all = await doc('classes'), s = profile?.studentId && (await doc('students')).find(x => x.id === profile.studentId), on = !!s && !/withdrawn|finished|frozen/i.test(s.status || '');
+  const mine = profile?.role === 'student' ? addAccountClasses(on ? all.filter(c => inClass(c, s)) : [], s && !on ? [] : all, uid) : [];
+  return mayOpenMaterial(mat, course, profile, uid, all, mine);
+}
+async function matScope(uid, profile, mat) {
+  const course = courseOf(mat.id); if (course) return await openCourse(mat, course, profile, uid) ? '' : mat.key || isStaff(profile?.role) ? 'teachers' : 'members';
+  const M = await import('../lib/material-scope.mjs'); return M.refused(mat, await M.scope(uid, profile, doc, loadChanges));
+}
+/** For the pages: keys = may open answer keys at all; keyCourses = of which courses ('*' = all). The server decides again on every download. */
+async function matFlags(uid, profile) { const { keys } = await (await import('../lib/material-scope.mjs')).scope(uid, profile, doc, loadChanges); return { keys: keys.length > 0, keyCourses: keys }; }
 const save = (name, v) => name === 'students' ? saveStudents(v) : S().setJSON(name, v);
 async function getProfile(uid) { return (await U().get(`u/${uid}/profile`, { type: 'json' })) || null; }
 async function putProfile(uid, p) {
@@ -483,12 +499,6 @@ export async function makeLogins(sids, reset, send) {
   await S().setJSON('logins', L);
   return { done, errors, sent, noBot };
 }
-/** The booklet or key of a course for named classes (lib/class-course.mjs): may this account open it? */
-async function openCourse(mat, course, profile, uid) {
-  const all = await doc('classes'), s = profile?.studentId && (await doc('students')).find(x => x.id === profile.studentId), on = !!s && !/withdrawn|finished|frozen/i.test(s.status || '');
-  const mine = profile?.role === 'student' ? addAccountClasses(on ? all.filter(c => inClass(c, s)) : [], s && !on ? [] : all, uid) : [];
-  return mayOpenMaterial(mat, course, profile, uid, all, mine);
-}
 export default async (req) => {
   await runMigrations();
   const url = new URL(req.url);
@@ -700,11 +710,11 @@ export default async (req) => {
   }
   // the private files of a release: only files listed by fingerprint in lib/release-list.mjs are taken (lib/release-files.mjs)
   if (path.startsWith('release/')) return method === 'PUT' ? (await import('../lib/release-files.mjs')).releaseFile(path.slice(8), req) : fail(405, 'method');
+  if (path === 'material-delivery' || path.startsWith('material-delivery/')) return (await import('../lib/material-batch.mjs')).delivery(path.slice(18), method, req, url);   // the one approved release of booklets and keys
   // signed link to a booklet, worksheet or answer key (10 minutes), made by material/<name>?link=1 below
   if (path.startsWith('mat/') && method === 'GET') {
     const M = await import('../lib/materials.mjs'), mat = M.checkSigned(path);
-    const course = mat && courseOf(mat.id);
-    if (!mat || (mat.key && !(course ? await openCourse(mat, course, await getProfile(mat.uid), mat.uid) : M.mayOpenKey(await getProfile(mat.uid), mat.uid, await doc('teachers'))))) return fail(403, 'link');
+    if (!mat || (await matScope(mat.uid, await getProfile(mat.uid), mat))) return fail(403, 'link');
     return M.send(mat.id);
   }
   // which store this copy of the site uses for booklets and keys: 'materials' or, on a test version, 'materials-preview'
@@ -823,7 +833,7 @@ export default async (req) => {
       if (await AS.stampActivity(profile, s0, uid)) await putProfile(uid, profile);
       if (s0) { const r = await AS.activityOf(s0, AS.thisMonth(), { uid }); actNow = { ...r, need: AS.ACT_NEED, from: AS.ACT_FROM, last: profile.act || null }; }
     }
-    const out = { user: { id: uid, email: user.email, name: profile?.name || user.name || '' }, profile, access: tier(profile), keys: (await import('../lib/materials.mjs')).mayOpenKey(profile, uid, await doc('teachers')), membership: await membership(), ...(actNow ? { activity: actNow } : {}) };
+    const out = { user: { id: uid, email: user.email, name: profile?.name || user.name || '' }, profile, access: tier(profile), ...(await matFlags(uid, profile)), membership: await membership(), ...(actNow ? { activity: actNow } : {}) };
     if (profile?.studentId) {
       const s = (await doc('students')).find(x => x.id === profile.studentId);
       const all = await doc('classes'), classes = addAccountClasses(all.filter(c => inClass(c, s)), all, uid);
@@ -977,22 +987,44 @@ export default async (req) => {
   }
   if (path === 'app/activity' && method === 'GET') { const { summary } = await import('../lib/studyact.mjs'); return json({ activity: await summary(uid) }); }   // your own report
 
-  const inOpenClass = async () => {   // the learner is in an open class now
-    if (!profile?.studentId) return false;
-    const s = (await doc('students')).find(x => x.id === profile.studentId);
-    return !!s && !/withdrawn|finished|frozen/i.test(s.status || '') && (await doc('classes')).some(c => inClass(c, s));
-  };
-  // booklets, worksheets (students and teachers) and answer keys (the director and verified teachers only): lib/materials.mjs says who may open what
-  if (path.startsWith('material/') || path.startsWith('material-admin/')) {
-    const M = await import('../lib/materials.mjs'), mat = M.parse(path.slice(path.indexOf('/') + 1));
-    if (!mat) return fail(404, 'none');
-    if (path.startsWith('material-admin/')) {
-      if (!(profile && profile.role === 'admin' && profile.teacherId === 't-abdoulie')) return fail(403, 'role');
-      return method === 'PUT' ? M.put(mat.id, url, req) : fail(405, 'method');
+  // the director only: uploading a release of booklets and keys, and opening a course for one teacher or student (me/materials-up.html, me/materials-access.html)
+  if (path === 'material-batch' || path.startsWith('material-batch/') || path === 'material-grants') {
+    if (!isDirector(profile)) return fail(403, 'role');
+    if (path !== 'material-grants') return (await import('../lib/material-batch.mjs')).batchRoute(path.slice(15), method, req, url, { uid, name: profile.name || uid });
+    const G = await import('../lib/material-scope.mjs'), M = await import('../lib/materials.mjs'), { audit, note } = await import('../lib/materials-log.mjs'), who = { uid, name: profile.name || uid };
+    if (method === 'GET') {
+      const dir = (await U().get('directory', { type: 'json' })) || {}, teachers = await doc('teachers');
+      const people = teachers.filter(t => t.uid && t.id !== profile.teacherId && t.status !== 'left').map(t => ({ uid: t.uid, name: t.name, kind: 'teacher' }))
+        .concat(Object.entries(dir).filter(([, d]) => d.role === 'student' || d.role === 'guest').map(([id, d]) => ({ uid: id, name: d.name || 'No name', kind: 'student' })));
+      if (url.searchParams.get('check')) {
+        const students = await doc('students'), want = new Set(teachers.map(t => t.uid).filter(Boolean)), ids = Object.entries(dir).filter(([id, d]) => want.has(id) || d.role === 'student').map(([id]) => id).concat([...want].filter(id => !dir[id])), accounts = [];
+        for (let i = 0; i < ids.length; i += 20) accounts.push(...await Promise.all(ids.slice(i, i + 20).map(async id => ({ uid: id, profile: /^[A-Za-z0-9-]{1,64}$/.test(id) ? await getProfile(id) : null }))));
+        return json({ classes: await G.classCheck(await doc('classes'), await doc('books'), teachers, students, accounts), staff: accounts.filter(a => a.profile && a.profile.role !== 'student').map(a => ({ name: teachers.find(t => t.uid === a.uid)?.name || '', role: isDirector(a.profile) ? 'director' : a.profile.manager || a.profile.role === 'admin' ? 'manager' : a.profile.staffPos || a.profile.role, keys: M.mayOpenKey(a.profile, a.uid, teachers) })) });
+      }
+      const files = Object.keys((await M.current()).files);
+      return json({ store: M.storeName(), grants: await G.listGrants(), choices: await G.waitingChoices(await doc('classes'), await doc('books')), people, courses: [...new Set(files.map(G.courseOf))].sort() });
     }
+    if (method !== 'POST') return fail(405, 'method');
+    const b = await req.json().catch(() => ({}));
+    if (b.revoke) {   // access ends first; the log follows
+      if (!(await G.revokeGrant(String(b.revoke)))) return fail(409, 'busy');
+      return json({ ok: true, logged: await note(who, 'grant-ended', { grant: String(b.revoke).slice(0, 40) }) });
+    }
+    if (b.confirm) {   // a class's book that somebody else chose: its keys open to the class's teacher from now on
+      const x = (await G.waitingChoices(await doc('classes'), await doc('books'))).find(x => x.class === b.confirm.class && x.book === b.confirm.book); if (!x) return fail(404, 'none');
+      try { await audit(who, 'book-confirmed', { class: x.class, book: x.book, chosenBy: x.by }); } catch { return fail(503, 'log'); }
+      await G.confirmChoice(x.class, x.book); return json({ ok: true });
+    }
+    try { await audit(who, 'grant-asked', { for: String(b.uid).slice(0, 64), kind: String(b.kind).slice(0, 10), course: String(b.course).slice(0, 40), until: String(b.until).slice(0, 10) }); } catch { return fail(503, 'log'); }
+    const r = await G.addGrant(b, /^[A-Za-z0-9-]{1,64}$/.test(b.uid || '') ? await getProfile(b.uid) : null, await doc('teachers'), uid);
+    return r.error ? fail(r.error === 'busy' ? 409 : 400, r.error) : json(r);
+  }
+  // booklets, worksheets and answer keys: lib/material-scope.mjs says which courses an account may open
+  if (path.startsWith('material/')) {
+    const M = await import('../lib/materials.mjs'), mat = M.parse(path.slice(9));
+    if (!mat) return fail(404, 'none');
     if (method !== 'GET') return fail(405, 'method');
-    const course = courseOf(mat.id);   // a course for named classes only (lib/class-course.mjs)
-    if (course ? !(await openCourse(mat, course, profile, uid)) : !M.mayOpen(mat, profile, !mat.key && await inOpenClass(), mat.key && M.mayOpenKey(profile, uid, await doc('teachers')))) return fail(403, mat.key || course && isStaff(profile?.role) ? 'teachers' : 'members');
+    const no = await matScope(uid, profile, mat); if (no) return fail(403, no);
     if (!(await M.info(mat.id))) return fail(404, 'missing');
     if (url.searchParams.get('check')) return json({ ok: true });
     if (url.searchParams.get('link')) {
@@ -1539,8 +1571,10 @@ export default async (req) => {
     if (!clips.length) return json({ s: out });
     // course-book clips get no link: no = the ones this person may not play now
     const open = await clipOpen(profile, uid); for (const k of clips) if (!open(k)) no.push(k);
+    // gone = the clips that are not on the site (yet): the lesson shows no button for them
+    const MS = getStore({ name: 'media', consistency: 'strong' }), gone = (await Promise.all(clips.map(async k => await MS.getMetadata(k) || await MS.getMetadata(k + '~meta') ? '' : k))).filter(Boolean);
     const c = user.telegram && no.length < clips.length ? ticketCookie(uid) : '';
-    return Response.json({ s: out, no }, { headers: { 'Cache-Control': 'no-store', ...(c ? { 'Set-Cookie': c } : {}) } });
+    return Response.json({ s: out, no, gone }, { headers: { 'Cache-Control': 'no-store', ...(c ? { 'Set-Cookie': c } : {}) } });
   }
   if (path === 'materials' && method === 'GET') {
     // staff, and every IF Academy student who is in a class (they open the slide lessons of their own level in IF Classroom)
@@ -1638,6 +1672,7 @@ export default async (req) => {
     const list = Array.isArray(b.books) ? [...new Set(b.books.map(x => String(x).slice(0, 60)))].slice(0, 8) : (book ? [book] : []);
     if (list.some(x => !/^b-[a-z0-9-]{1,40}$/.test(x))) return fail(400, 'book');
     const all = await doc('classes'), c = all.find(x => x.id === id); if (!c) return fail(404, 'missing');
+    await (await import('../lib/material-scope.mjs')).bookChosen(c, list, await doc('books'), uid, isDirector(profile));   // whose choice it was decides whether it opens answer keys
     if (list.length) { const was = c.deckBook; c.deckBook = list[0]; if (Array.isArray(b.books)) c.deckBooks = list; else c.deckBooks = [list[0]].concat((c.deckBooks || []).filter(x => x !== list[0] && x !== was)).slice(0, 8); }
     else { delete c.deckBook; delete c.deckBooks; }
     markOwn(c, isDirector(profile), await doc('teachers'));
@@ -1655,7 +1690,7 @@ export default async (req) => {
     c.pos = c.pos && typeof c.pos === 'object' ? c.pos : {};
     delete c.pos[deck]; c.pos[deck] = n;   // newest last; keep the last 30 lessons
     const ks = Object.keys(c.pos); if (ks.length > 30) ks.slice(0, ks.length - 30).forEach(k => delete c.pos[k]);
-    c.lastDeck = deck;
+    if (!isLab(booksOf(c), deck)) c.lastDeck = deck;   // an extra from the Activity Lab doesn't move the class's place in its course
     await save('classes', all);
     return json({ ok: true });
   }
@@ -1674,9 +1709,10 @@ export default async (req) => {
     else {
       // a lesson from a book the class doesn't use (the teacher looking at another level, 22 Dec 2026): it no longer becomes
       // the class's book, its last lesson or a lesson "done" — the class's book changes only in "Choose the book" (classroom/book)
-      const own = [c.bookId, c.deckBook].concat(Array.isArray(c.deckBooks) ? c.deckBooks : []).filter(Boolean);
-      if (book && own.length && !own.includes(book)) return json({ ok: true, other: true, taught: c.taught });
-      c.lastDeck = deck; if (book && !own.length) c.deckBook = book; if (deck && !c.taught[deck]) c.taught[deck] = new Date(Date.now() + 5 * 3600e3).toISOString().slice(0, 10);
+      const own = booksOf(c), lab = isLab(own, deck);
+      if (lab) { if (!c.taught[deck]) c.taught[deck] = new Date(Date.now() + 5 * 3600e3).toISOString().slice(0, 10); }
+      else if (book && own.length && !own.includes(book)) return json({ ok: true, other: true, taught: c.taught });
+      if (!lab) { c.lastDeck = deck; if (book && !own.length) { if (/^b-[a-z0-9-]{1,40}$/.test(book)) await (await import('../lib/material-scope.mjs')).bookChosen(c, [book], await doc('books'), uid, isDirector(profile)); c.deckBook = book; } if (deck && !c.taught[deck]) c.taught[deck] = new Date(Date.now() + 5 * 3600e3).toISOString().slice(0, 10); }
     }
     const keys = Object.keys(c.taught); if (keys.length > 400) keys.slice(0, keys.length - 400).forEach(k => delete c.taught[k]);
     await save('classes', all);
