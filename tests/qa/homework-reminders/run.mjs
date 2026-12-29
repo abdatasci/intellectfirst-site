@@ -10,10 +10,10 @@ const cls = (schedule, x = {}) => ({ id: 'c1', label: 'FX B1', schedule, ...x })
 const kid = { id: 's1', uid: 'u1', first: 'FX', last: 'One', status: 'active', classes: ['FX B1'] };
 const hw = (x = {}) => ({ id: 'h1', classId: 'c1', classLabel: 'FX B1', kind: 'hw', text: 'Workbook p. 24', due: '2027-01-12', time: '', at: '2027-01-08T10:00:00.000Z', ...x });
 /** Every homework/test reminder from 9 to 17 January: "day hh:mm kind", local time, once per key as in the job. */
-function run({ c = cls('Tue, Thu 15:30–17:00'), h = hw(), changes = none, skip = null, students = [kid] } = {}) {
+function run({ c = cls('Tue, Thu 15:30–17:00'), h = hw(), changes = none, skip = null, students = [kid], hw3h = true, due = dueReminders } = {}) {
   const seen = new Set(), out = [];
   for (let t = Date.parse('2027-01-09T00:00:00+05:00'); t < Date.parse('2027-01-18T00:00:00+05:00'); t += 15 * 60000)
-    for (const r of dueReminders({ students, classes: [c], homework: [h], changes, skip, now: new Date(t + 4000) })) {   // the job starts a few seconds late
+    for (const r of due({ students, classes: [c], homework: [h], changes, skip, hw3h, now: new Date(t + 4000) })) {   // the job starts a few seconds late
       if (!r.hw || seen.has(r.studentId + r.key)) continue; seen.add(r.studentId + r.key);
       const k = new Date(t + 5 * 3600e3).toISOString(); out.push([`${+k.slice(8, 10)} ${k.slice(11, 16)} ${r.kind}`, r]);
     }
