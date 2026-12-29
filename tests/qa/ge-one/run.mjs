@@ -1,7 +1,9 @@
 // One General English course per level: classes, lessons done, scores and old links of both series stay as they were.
 // Real school-api.mjs and the real pages with made-up classes and people, storage in memory. Nothing leaves this machine.
 //   node scripts/build.mjs
-//   node --import ./tests/qa/staff-dashboards/register.mjs tests/qa/ge-one/run.mjs [data|pages|app|back]
+//   node --import ./tests/qa/staff-dashboards/register.mjs tests/qa/ge-one/run.mjs [data|levels|pages|app|back|same|urls]
+//   levels: all eight levels there and back, and the 216 earlier slide lessons that keep their own number (BASE_INDEX=<lessons/index.json of the live branch> compares them)
+//   same (needs BASE_DIST): every app course shows the same progress as before · urls: every earlier lesson and app address still opens (PART=k/n)
 //   adult needs ADULT=<private folder with the adult slides, <level>/<lesson>/…>: every one of these lessons opens and steps to its end
 //   back needs BASE_DIST=<dist of the branch without this change>: with the switch off, the pages must read the same
 import http from 'node:http'; import { createRequire } from 'node:module';
@@ -87,6 +89,33 @@ if (/all|data/.test(WHAT)) {
   seed();
 }
 
+if (/all|levels/.test(WHAT)) {
+  // 6. the 216 earlier slide lessons of General English: the lesson of the course has the same number, so nothing is mapped, moved or ticked twice
+  const std = idx.filter(d => /^b-ge-/.test(d.book)), LV = ['a1', 'a2', 'b1', 'b2', 'c1', 'c2'];
+  ok(std.length === 216 && LV.every(l => std.filter(d => d.book === 'b-ge-' + l).length === 36), 'standard track: 6 levels of 36');
+  for (const d of std) ok(new RegExp(`^${d.book.slice(2)}-([1-9]|1[0-2])[abc]$`).test(d.id) && !one.lessons[d.id] && existsSync(join(ROOT, 'lessons', d.id)) && !live.some(x => x.id === d.id), 'standard lesson keeps its number and its slides: ' + d.id);
+  if (process.env.BASE_INDEX) { const was = JSON.parse(readFileSync(process.env.BASE_INDEX, 'utf8')).decks; ok(was.length > 1000, 'the live list was read');
+    const same = id => JSON.stringify(was.find(x => x.id === id)) === JSON.stringify(idx.find(x => x.id === id)); for (const d of was.filter(x => /^b-(ge|ifge)-/.test(x.book))) ok(same(d.id), 'title, slides and version as on the live site: ' + d.id); }
+  await call('director', 'classroom/book', 'POST', { class: 'c-ef', books: ['b-ef-b1'] });   // the first save writes the site's own staff list into the empty store
+  // 7. every level: a class on the earlier slides (none at A0 and B1+) gets the course from the director, goes on, goes back, goes on
+  const START = { a0: null, b1p: 'b-ifge-b1p' };
+  for (const lv of ['a0', 'a1', 'a2', 'b1', 'b1p', 'b2', 'c1', 'c2']) {
+    const to = 'b-ge-' + lv, from = lv in START ? START[lv] : to, news = [...idx, ...live].filter(d => d.book === to).map(d => d.id), olds = from ? idx.filter(d => d.book === from).map(d => d.id) : [], id = 'c-lv-' + lv; ok(news.length === 36, 'course ' + lv);
+    const start = { id, label: 'FX Level ' + lv, teacherId: 't-fx', meet: 'm-' + id, schedule: 'Tue 18:00', bookId: 'wb-' + lv, ...(from ? { deckBook: from, deckBooks: [from], lastDeck: olds[4], pos: { [olds[4]]: 6 } } : {}), taught: Object.fromEntries(olds.slice(0, 5).map((d, i) => [d, i ? '2026-11-1' + i : 'earlier'])) };
+    put('school', 'classes', [...get('school', 'classes').filter(c => c.id !== id), start]);
+    const rest = () => JSON.stringify([get('school', 'classes').filter(c => c.id !== id), get('school', 'students'), get('school', 'teachers'), ...Object.keys(ACC).map(a => get('ielts', `u/fx-${a}/profile`))]), r0 = rest(), book = (b, w = 'director') => call(w, 'classroom/book', 'POST', { class: id, books: b ? [b] : [] });
+    const kept = c => olds.slice(0, 5).every(d => c.taught[d] === start.taught[d]) && (!from || c.pos[olds[4]] === 6) && c.schedule === start.schedule && c.bookId === start.bookId && c.meet === start.meet && c.teacherId === 't-fx';
+    for (const w of ['sold', null]) ok((await book(to, w)).status >= 400 && JSON.stringify(cls(id)) === JSON.stringify(start), `a student or a visitor cannot move a class: ${lv}`);
+    ok((await book(to)).status === 200, 'open the course: ' + lv); let c = cls(id); ok(c.deckBook === to && kept(c) && Object.keys(c.taught).length === Object.keys(start.taught).length, 'nothing is ticked, lost or moved by opening it: ' + lv);
+    const done = c => news.filter(d => c.taught[d]).length, before = done(c); ok(before === (from === to ? 5 : 0), `the course counts ${before} of 36: ` + lv);
+    const next = news[from === to ? 5 : 0]; await deck(id, next, to); await deck(id, next, to); c = cls(id); ok(done(c) === before + 1 && c.lastDeck === next && kept(c), 'one lesson, opened twice, is one tick: ' + lv);
+    const keep = JSON.stringify(c.taught); ok((await book(from)).status === 200, 'back: ' + lv); c = cls(id); ok((c.deckBook || null) === from && JSON.stringify(c.taught) === keep && kept(c), 'back again, every tick is kept: ' + lv);
+    if (from) { await deck(id, olds[8], from); c = cls(id); ok(c.taught[olds[8]] && c.lastDeck === olds[8] && kept(c) && c.taught[next], 'and it goes on there: ' + lv); }
+    const k2 = JSON.stringify(cls(id).taught); await book(to); ok(JSON.stringify(cls(id).taught) === k2, 'there a second time: ' + lv); ok(rest() === r0, 'no other class, learner, teacher or account changed: ' + lv);
+  }
+  seed();
+}
+
 const T = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.webp': 'image/webp' };
 const fromAdult = new Set(); let who = null, off = false, dist = DIST, writes = [];
 const srv = http.createServer(async (q, s) => {
@@ -154,5 +183,17 @@ if (process.env.ADULT && /adult/.test(WHAT)) { // the adult editions in the real
     if (id === ids[0]) await p.screenshot({ path: `${OUT}/adult-first.png` });
     for (let i = 0; i < 160 && c[0] !== last; i++) { await p.keyboard.press('ArrowRight'); await p.waitForTimeout(235); c = await count(); } await p.waitForTimeout(150);
     ok(first === 1 && c[0] === last && c[1] === last && !miss.length && !p.errs.length && fromAdult.has(id), `adult ${id}: ${first} to ${c} of ${last} ${miss.slice(0, 2)} ${p.errs}`); if (id === ids[0]) await p.screenshot({ path: `${OUT}/adult-last.png` }); await p.context().close(); }
+}
+if (/same/.test(WHAT)) { // every app course shows the same page and progress as on the site without this change; only the added links to the earlier lessons are left out
+  const J1 = {}, ids = ['a1', 'a2', 'b1', 'b2', 'c1', 'c2'].map(l => 'ge-' + l).concat(['a1', 'a2', 'b1', 'b1p', 'b2', 'c1', 'c1x'].map(l => 'ifge-' + l)); let n = 0;
+  dist = DIST; { const p = await open('teacher', '/app/general/', { wait: 2000 }); for (const id of ids) { await p.evaluate(h => { location.hash = h; }, '#/course/' + id); await p.waitForTimeout(500); const L = await p.evaluate(() => { document.querySelectorAll('details').forEach(d => { d.open = true; }); return [...new Set([...document.querySelectorAll('a[href^="#/lesson/"]')].map(a => a.getAttribute('href').slice(9)))]; }); L.forEach((k, i) => { if ((i * 7 + id.length) % 5 < 2) J1[k] = { score: 60 + i % 40, at: 1700000000000 + n++ }; }); } await p.context().close(); }
+  ok(n > 100, 'made-up scores: ' + n); const ls = { 'ifx.v1': JSON.stringify({ done: J1 }) }, see = [];
+  for (const d of [DIST, process.env.BASE_DIST.replace(/\/?$/, '/')]) { dist = d; const p = await open('teacher', '/app/general/', { ls, wait: 2000 }), o = {}; for (const id of ids) { await p.evaluate(h => { location.hash = h; }, '#/course/' + id); await p.waitForTimeout(500); o[id] = await p.evaluate(() => { const m = document.querySelector('#main,main') || document.body; m.querySelectorAll('details.focus-disclosure').forEach(e => { if (/ifge-/.test(e.innerHTML)) e.remove(); }); return [m.innerText, [...m.querySelectorAll('a[href^="#/"]')].map(a => a.getAttribute('href')).join()].join('|'); }); } o.errs = p.errs.join(); see.push(o); await p.context().close(); }
+  for (const id of ids) { const pc = (see[0][id].match(/\d+ ?%|\d+ ?\/ ?\d+|\d+ of \d+/g) || []).slice(0, 2).join(' '); ok(see[0][id] === see[1][id] && see[0][id].length > 300 && pc, `${id}: same page, ${pc}`); console.log(' ', id, pc); } ok(!see[0].errs, see[0].errs);
+}
+if (/urls/.test(WHAT)) { // every earlier lesson address, for a teacher: the slides open under the lesson's own title
+  const [k, m] = (process.env.PART || '1/1').split('/').map(Number), all = idx.filter(d => /^b-(ge|ifge)-/.test(d.book)), mine = all.filter((_, i) => i % m === k - 1), p = await open('teacher', '/me/#/classroom', { wait: 2000 }); ok(all.length === 408, 'addresses: ' + all.length); const w0 = writes.length;
+  for (const d of mine) { await p.evaluate(h => { location.hash = h; }, '#/present/' + d.id); const good = await p.waitForFunction(([t, n]) => { const e = document.querySelector('.ptitle'); return e && e.textContent.includes(t) && document.querySelector('.pvbar,.stage,#stage,.pv') && new RegExp('/\\s*' + n + '\\b').test(document.body.innerText); }, [d.title.slice(0, 14), d.slides], { timeout: 6000 }).then(() => true, () => false); ok(good, 'address: ' + d.id + ' ' + (good ? '' : await p.evaluate(() => (document.querySelector('.ptitle') || document.body).innerText.slice(0, 120)))); }
+  ok(!p.errs.length, 'errors: ' + p.errs); ok(writes.slice(w0).every(x => !/classroom\/book/.test(x)), 'nothing moved'); await p.context().close(); console.log('addresses opened:', mine.length);
 }
 if (browser) await browser.close(); srv.close(); console.log(`${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
