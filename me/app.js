@@ -2617,7 +2617,7 @@
       var src = mediaSrc(a.f, d.v, SG);
       AU.className = 'paud' + (a.v ? ' pvid' : '');
       var home = (a.v && cv.closest('.pcw')) || pst; if (AU.parentNode !== home) home.appendChild(AU);   // a video fills the slide, a recording stays a small bar
-      AU.innerHTML = '<span>' + (a.v ? '🎬 ' : '🎧 ') + esc(audLabel(a)) + '</span>' + (a.v ? '<video controls autoplay playsinline src="' + src + '"></video>' : '<audio controls autoplay src="' + src + '"></audio>') +
+      AU.innerHTML = '<span>' + (a.v ? '🎬 ' : '🎧 ') + esc(audLabel(a)) + '</span>' + (a.v ? '<video controls controlslist="nodownload" autoplay playsinline src="' + src + '"></video>' : '<audio controls autoplay src="' + src + '"></audio>') +
         '<button data-qr title="Play on a phone: QR code" aria-label="QR code">▦</button><button data-x aria-label="Close">×</button>';
       AU.hidden = false; AU.dataset.f = a.f; AU.dataset.n = n; delete AU.dataset.shut;
       AU.querySelector('[data-x]').onclick = function (ev) { ev.stopPropagation(); AU.querySelector('audio,video').pause(); AU.hidden = true; AU.dataset.shut = '1'; var q = $('#pst .paud-qr'); if (q) q.remove(); if (opts.onAudio && !silent) opts.onAudio({ op: 'stop' }); };
@@ -2627,8 +2627,16 @@
          is sent to the students and their own browser plays the same track in step */
       var me = AU.querySelector('audio,video');
       // a file that is not in the store (or can't be decoded) says so, instead of an empty box
-      me.addEventListener('error', function () { if (AU.querySelector('.paud-no')) return; me.hidden = true; var x = document.createElement('div'); x.className = 'paud-no'; x.setAttribute('role', 'alert'); x.textContent = 'This ' + (a.v ? 'video' : 'recording') + ' could not be played. It may not be uploaded yet.'; AU.appendChild(x); });
+      // The clip is asked for again once by itself: a sign-in that ran out, or a lesson that was opened a moment ago. The place is kept.
+      var no = function (text) { if (!me.isConnected || AU.querySelector('.paud-no')) return; me.hidden = true; var x = document.createElement('div'); x.className = 'paud-no'; x.setAttribute('role', 'alert'); x.textContent = text + ' '; var ag = document.createElement('button'); ag.className = 'btn sm'; ag.textContent = 'Try again'; ag.onclick = function (ev) { ev.stopPropagation(); x.remove(); me.hidden = false; again(); }; x.appendChild(ag); AU.appendChild(x); };
+      var again = async function () { var t = me.currentTime || at, went = Date.now(), on = !me.paused || !me.readyState, r = await signMedia({ x: [a] }, 1); at = t; if (!me.isConnected) return;
+        if (r.no && r.no.indexOf(a.f) >= 0) return no('This video opens only for a class that uses this book.');
+        for (var k in r) if (k !== 'no') SG[k] = r[k];
+        me.src = mediaSrc(a.f, d.v, SG); me.addEventListener('loadedmetadata', function () { if (silent && on) at += (Date.now() - went) / 1000; if (at > 0 && Math.abs(me.currentTime - at) > 0.6) { me._led = Date.now(); me.currentTime = at; } if (on) { me._led = Date.now(); var p = me.play(); if (p && p.catch) p.catch(function () {}); } }, { once: true }); };
+      var at = 0, tried = 0; me.addEventListener('timeupdate', function () { if (me.currentTime > 0) at = me.currentTime; });
+      me.addEventListener('error', function () { if (Date.now() - tried > 60000) { tried = Date.now(); at = me.currentTime || at; return void setTimeout(again, 1200); } no('This ' + (a.v ? 'video' : 'recording') + ' could not be played. The connection may be weak, or the file is not uploaded yet.'); });
       // a student's own play or pause is respected until the teacher presses something again (see audio)
+      me.addEventListener('playing', function () { if (me._sk && Date.now() - me._sk > 3000 && !me._pl) me._slow = true; me._pl = true; }); me.addEventListener('seeking', function () { me._pl = false; });
       if (silent) me._led = 9e15;   // the teacher's command starts it, not the student
       me.addEventListener('play', function () { if (Date.now() - (me._led || 0) > 800) me._own = true; }); me.addEventListener('pause', function () { if (!me.ended && Date.now() - (me._led || 0) > 800) me._own = true; });
       if (opts.onAudio && !silent) {
@@ -2700,15 +2708,19 @@
       cv.onclick = function (e) { var a = audHit(e); if (a) audPlay(a); };   // students can play the slide's audio themselves
       set(n, 0);
       // the teacher's audio, played here in step (see onAudio)
-      var audio = function (m) {
+      var lags = [], audio = function (m) {
         if (m.op === 'stop') { if (AU && !AU.hidden) { AU.querySelector('audio,video').pause(); AU.hidden = true; } return; }
         if (!m.f) return;
         if (m.hb && AU && AU.dataset.f === m.f && (AU.dataset.shut || (!AU.hidden && AU.querySelector('audio,video')._own))) return;
         var el = AU && !AU.hidden && AU.dataset.f === m.f ? AU.querySelector('audio,video') : audPlay({ f: m.f, t: m.tr, l: m.l, v: m.v }, true);
         if (!el) return;
-        var t = (m.t || 0) + (m.op === 'play' ? Math.max(0, Math.min(5, (Date.now() - (m.at || Date.now())) / 1000)) : 0);
+        // two devices never show the same time: the quickest of the last messages is taken as "no delay", the rest counts from there
+        var got = Date.now(), late = 0; if (m.at) { lags.push(got - m.at); if (lags.length > 6) lags.shift(); late = Math.max(0, Math.min(5000, got - m.at - Math.min.apply(null, lags))); }
         if (!m.hb) el._own = false;
-        var go = function () { el._led = Date.now(); if (m.hb && el.ended) return; try { if (Math.abs(el.currentTime - t) > (m.hb ? 1.5 : 0.6)) el.currentTime = t; } catch (e) {}
+        var go = function () { var t = (m.t || 0) + (m.op === 'play' ? (late + Date.now() - got) / 1000 : 0); el._led = Date.now(); if (m.hb && el.ended) return;
+          // a weak connection: every jump starts the loading again, so while the clip is still loading it is left alone, and after a slow jump for 30 seconds
+          var leave = m.hb && el._sk && (el.readyState < 3 || (el._slow && Date.now() - el._sk < 30000));
+          try { if (!leave && Math.abs(el.currentTime - t) > (m.hb ? 1 : 0.6)) { el.currentTime = t; el._sk = Date.now(); el._slow = false; } } catch (e) {}
           if (m.op === 'pause') return el.pause(); if (m.hb && !el.paused) return;
           var p = el.play(); if (p && p.catch) p.catch(function () { if (AU.querySelector('.paud-tap')) return; var b = document.createElement('button'); b.className = 'paud-tap'; b.textContent = '🔊 Tap to hear the audio'; b.onclick = function (ev) { ev.stopPropagation(); b.remove(); el._led = Date.now(); el.play().catch(function () {}); }; AU.appendChild(b); }); };
         if (el.readyState >= 1) go(); else el.addEventListener('loadedmetadata', go, { once: true });
@@ -4805,10 +4817,10 @@
   /* bb [at, n]: n Grammar/Vocabulary Bank slides were put in at slide at (12 Dec 2026); audio.json keeps the old slide numbers */
   /* signed links for the lesson's audio and video (12 Dec 2026): inside the Telegram Mini App the sign-in travels in a
      header that <audio> and <video> cannot send, so they get links that work for 6 hours */
-  async function signMedia(A) {
+  async function signMedia(A, all) {   // all: also "no", the clips this person may not play now (lib/clips.mjs)
     var keys = []; Object.keys(A || {}).forEach(function (k) { (A[k] || []).forEach(function (a) { if (a && a.f && keys.indexOf(a.f) < 0) keys.push(a.f); }); });
     if (!keys.length) return {};
-    try { var r = await api('media-sign', { method: 'POST', body: { keys: keys } }); return (r && r.s) || {}; } catch (e) { return {}; }
+    try { var r = await api('media-sign', { method: 'POST', body: { keys: keys } }); var S = (r && r.s) || {}; if (all) S.no = r.no; return S; } catch (e) { return {}; }
   }
   function mediaSrc(f, v, SG) { return '/api/school/media/' + esc(f) + '?v=' + esc(v) + (SG && SG[f] ? '&s=' + esc(SG[f]) : ''); }
   function audShift(A, d) {
