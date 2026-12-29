@@ -10,6 +10,8 @@ L = None      # larger-text.py (set by it): runs, base, height, room, clicks, pr
 
 def clone(prs, sl, at):
     new = prs.slides.add_slide(sl.slide_layout)
+    from pptx.opc.packuri import PackURI      # a number that no other slide has, also after slides were taken out
+    new.part.partname = PackURI(f'/ppt/slides/slide{max(int(re.search(r"(\d+)\.xml", str(p.partname)).group(1)) for p in prs.part.package.iter_parts() if str(p.partname).startswith("/ppt/slides/slide")) + 1}.xml')
     for s in list(new.shapes): s._element.getparent().remove(s._element)
     rel = {r.rId: new.part.relate_to(r.target_part, r.reltype) for r in sl.part.rels.values() if 'image' in r.reltype}
     rel.update({r.rId: new.part.relate_to(r.target_ref, r.reltype, is_external=True) for r in sl.part.rels.values() if r.is_external})

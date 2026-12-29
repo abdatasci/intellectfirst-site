@@ -10,7 +10,7 @@ from pptx.util import Pt, Emu
 from pptx.oxml.ns import qn
 from PIL import ImageFont
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import slide_text as T, slide_layout as Y
+import slide_text as T, slide_layout as Y, matching_arrows as M
 Y.L = sys.modules[__name__]; fixed = set()
 
 IN = 914400; FD = '/usr/share/fonts/truetype/crosextra/'
@@ -296,7 +296,14 @@ if __name__ == '__main__':
         if skip: gone.append(el[m])
     for e2 in gone: at2 = at(e2); prs.part.drop_rel(prs.slides._sldIdLst[at2].rId); prs.slides._sldIdLst.remove(prs.slides._sldIdLst[at2])
     base_of = lambda m: m if m <= 5 else m - 1      # the number of the picture online: "Guess the word" was one slide there
+    E = [s._element for s in prs.slides if s._element.get('show') != '0']; assert len(E) == len(order); name = {id(e): o for e, o in zip(E, order)}; new = []      # matching answers: both columns stay, one arrow for each click
+    def add(e):
+        if id(e) not in name: name[id(e)] = None; new.append(e)
+    pairs = M.arrows(prs, d, E, add); want = [(e, n) for e, n in want if any(e is x for x in E)]
+    for e in new: name[id(e)] = f'x{k}'; want.append((e, k)); k += 1
+    order = [name[id(e)] for e in E]; assert [s._element for s in prs.slides if s._element.get('show') != '0'] == E
     order = [base_of(o) if isinstance(o, int) else o for o in order]; os.makedirs(f'{out}/pptx', exist_ok=True); f = f'{out}/pptx/{d}.pptx'; prs.save(f); json.dump({'order': order, 'report': rep}, open(f'{out}/{d}.json', 'w'), ensure_ascii=False, indent=0)
+    json.dump(pairs, open(f'{out}/{d}-pairs.json', 'w'), ensure_ascii=False, indent=1)
     print(d, len(L), 'slides became', len(order)); [print(*r, sep=' | ') for r in rep]
     if DRY: sys.exit()
     st = pictures(f, [(at(e), k) for e, k in want], f'{out}/lessons/{d}/x', 1); json.dump(st, open(f'{out}/lessons/{d}/x/steps.json', 'w'), separators=(',', ':'))
