@@ -6,7 +6,7 @@
   var tagC = setInterval(function () { var c = document.querySelector('.rm-check'); if (!c) return; clearInterval(tagC); var t = document.createElement('div'); t.className = 'demo-pre'; t.textContent = 'Demo lesson, fictional people'; c.appendChild(t); }, 60);
   var tagT = setInterval(function () { var b = document.querySelector('#room>.pvbar'); if (!b) return; clearInterval(tagT); var t = document.createElement('div'); t.id = 'demo-tag'; t.innerHTML = 'Demo lesson<span>, fictional people</span>'; b.insertBefore(t, b.querySelector('.rm-conn')); }, 60);
   var D = window.IFDemo, bots = {}, T = [], started = false; if (!D || D.solo) return;
-  var DECK = 'demo-missed-flight', cast = ['Emma', 'Maya', 'Daniel', 'Sofia'].filter(function (n) { return n !== D.me; });
+  var DECK = D.deck, EXTRA = ['Leo', 'Nina', 'Omar', 'Zoe', 'Hugo', 'Iris', 'Theo', 'Ada', 'Finn'], cast = (D.view === 'teacher' ? ['Emma', 'Maya', 'Daniel', 'Sofia'] : ['Maya', 'Emma', 'Daniel', 'Sofia']).concat(EXTRA).slice(0, Math.max(2, Math.min(13, +D.q.get('people') || 4))).filter(function (n) { return n !== D.me; });
   var ink = D.channel('Emma', 'teach-demo-emma', 'ink'), main = D.channel('Emma', 'teach-demo-emma', '');
   function at(ms, f) { T.push(setTimeout(f, ms)); }
   function join(n) {

@@ -2329,8 +2329,56 @@
     next();
   }
   function stageHtml(d) {
-    return '<div class="pstage" id="pst"><div class="pcw"><canvas id="pc" width="' + d.w + '" height="' + d.h + '"></canvas><canvas id="pdr" width="' + d.w + '" height="' + d.h + '"></canvas></div><button class="pnav l" id="pp" aria-label="Previous">‹</button><button class="pnav r" id="pn" aria-label="Next">›</button><div class="pcount" id="pk"></div></div>' +
+    return '<div class="pstage" id="pst"><div class="pcw"><div class="pzi"><canvas id="pc" width="' + d.w + '" height="' + d.h + '"></canvas><canvas id="pdr" width="' + d.w + '" height="' + d.h + '"></canvas></div></div><button class="pnav l" id="pp" aria-label="Previous">‹</button><button class="pnav r" id="pn" aria-label="Next">›</button><div class="pcount" id="pk"></div></div>' +
       '<div class="pgrid" id="pgd" hidden>' + Array.from({ length: d.slides }, function (_, i) { return '<button data-go="' + (i + 1) + '">' + (i + 1) + '</button>'; }).join('') + '</div>';
+  }
+  /* Zoom on the slides (director, 29 Dec 2026): everybody makes the slide larger for themselves: two fingers, the + and - buttons,
+     Ctrl and the wheel, or the keys + - 0. It is never sent, and it stays when the teacher goes to another slide or clicks.
+     Slide, arrows, pen, pointer and links are one layer, so everything stays where it belongs. A drag moves the enlarged slide. */
+  function slideZoom(pst, o) {
+    var box = pst.querySelector('.pcw'), inn = pst.querySelector('.pzi'); if (!box || !inn) return null;
+    var z = 1, told = 1, x = 0, y = 0, dead = 0, pin = null, pan = null, L = [1, 1.25, 1.5, 2, 2.5, 3], me = {};
+    var sv = function (d) { return '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>'; };
+    var ui = document.createElement('div'); ui.className = 'pzm'; ui.setAttribute('role', 'group'); ui.setAttribute('aria-label', 'Slide size, only on your screen');
+    ui.innerHTML = '<button type="button" data-z="-" aria-label="Smaller">' + sv('M6 12h12') + '</button><button type="button" data-z="0"></button><button type="button" data-z="+" aria-label="Larger">' + sv('M12 6v12M6 12h12') + '</button><span role="status" aria-live="polite"></span>';
+    pst.appendChild(ui);
+    function rot() { return !!pst.closest('.rot'); }
+    function size() { return [box.clientWidth, box.clientHeight]; }
+    /* a point of the glass in the slide area's own units, also when the page is turned sideways */
+    function pt(cx, cy) { var r = box.getBoundingClientRect(); return rot() ? [cy - r.top, r.right - cx] : [cx - r.left, cy - r.top]; }
+    function draw(say) {
+      var s = size(); var full = inn.offsetHeight * z; x = Math.min(0, Math.max(s[0] * (1 - z), x)); y = full <= s[1] ? (s[1] - full) / 2 : Math.min(0, Math.max(s[1] - full, y)); if (z === 1) x = y = 0;   // the room can give an enlarged slide more height than its own (a phone held upright)
+      inn.style.transform = z === 1 ? '' : 'translate(' + x + 'px,' + y + 'px) scale(' + z + ')'; if (pst.classList.contains('zoomed') !== (z !== 1)) pst.classList.toggle('zoomed', z !== 1); if (z !== told) { told = z; pst.dispatchEvent(new CustomEvent('slidezoom', { bubbles: true, detail: z })); }
+      var t = Math.round(z * 100) + '%', b = ui.children; b[0].disabled = z === 1; b[2].disabled = z === 3; b[1].innerHTML = '<b>' + t + '</b>' + (z === 1 ? '' : sv('M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5')); b[1].setAttribute('aria-label', 'Fit to the screen. Now ' + t); if (say) b[3].textContent = 'Size ' + t;
+    }
+    function to(n, px, py, say) { n = Math.max(1, Math.min(3, n)); if (Math.abs(n - 1) < .03) n = 1; var s = size(); if (px == null) { px = s[0] / 2; py = s[1] / 2; } x = px - (px - x) * n / z; y = py - (py - y) * n / z; z = n; draw(say); }
+    function step(d) { to(d ? d > 0 ? L.filter(function (q) { return q > z + .02; })[0] || 3 : L.filter(function (q) { return q < z - .02; }).pop() || 1 : 1, null, null, true); }
+    ui.addEventListener('click', function (e) { e.stopPropagation(); var b = e.target.closest('button'); if (!b || b.disabled) return; step({ '-': -1, '+': 1 }[b.dataset.z] || 0); if (b.disabled) ui.children[1].focus(); });
+    function drawing() { return pst.classList.contains('inking'); }
+    function two(e) { var a = pt(e.touches[0].clientX, e.touches[0].clientY), b = pt(e.touches[1].clientX, e.touches[1].clientY); return [Math.max(20, Math.hypot(a[0] - b[0], a[1] - b[1])), (a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; }
+    box.addEventListener('touchstart', function (e) { if (drawing()) return; if (e.touches.length === 2) { var t = two(e); pin = { d: t[0], z: z, x: t[1], y: t[2] }; pan = null; dead = Date.now(); } else if (e.touches.length === 1 && z > 1) pan = { p: pt(e.touches[0].clientX, e.touches[0].clientY), on: false }; }, { passive: true });
+    box.addEventListener('touchmove', function (e) {
+      if (pin && e.touches.length === 2) { if (e.cancelable) e.preventDefault(); var t = two(e); x += t[1] - pin.x; y += t[2] - pin.y; pin.x = t[1]; pin.y = t[2]; to(pin.z * t[0] / pin.d, t[1], t[2]); dead = Date.now(); }
+      else if (pan && e.touches.length === 1) { if (e.cancelable) e.preventDefault(); move(pt(e.touches[0].clientX, e.touches[0].clientY)); }
+    }, { passive: false });
+    function move(p) { if (!pan.on && Math.hypot(p[0] - pan.p[0], p[1] - pan.p[1]) < 6) return; pan.on = true; dead = Date.now(); x += p[0] - pan.p[0]; y += p[1] - pan.p[1]; pan.p = p; draw(); }
+    ['touchend', 'touchcancel'].forEach(function (ev) { box.addEventListener(ev, function (e) { if (pin && e.touches.length < 2) { pin = null; dead = Date.now(); ui.children[3].textContent = 'Size ' + Math.round(z * 100) + '%'; } if (!e.touches.length) pan = null; }); });
+    box.addEventListener('mousedown', function (e) { if (z === 1 || e.button || drawing()) return; pan = { p: pt(e.clientX, e.clientY), on: false }; e.preventDefault(); });
+    function mm(e) { if (pan && !pin) move(pt(e.clientX, e.clientY)); } function mu() { if (pan && pan.on) dead = Date.now(); pan = null; }
+    addEventListener('mousemove', mm); addEventListener('mouseup', mu);
+    box.addEventListener('wheel', function (e) { if (!e.ctrlKey) return; e.preventDefault(); var p = pt(e.clientX, e.clientY); to(z * Math.exp(-Math.max(-40, Math.min(40, e.deltaY)) / 120), p[0], p[1]); }, { passive: false });
+    box.addEventListener('click', function (e) { if (Date.now() - dead < 350) { e.preventDefault(); e.stopPropagation(); } }, true);   // the end of a drag or of two fingers is not a click on the slide
+    function key(e) {
+      if (!pst.isConnected) return removeEventListener('keydown', key, true);
+      if (e.ctrlKey || e.metaKey || e.altKey || !pst.offsetWidth || e.target.closest && e.target.closest('input,textarea,select,[contenteditable],[role=separator],.cv')) return;
+      if (e.key === '+' || e.key === '=') step(1); else if (e.key === '-' || e.key === '_') step(-1); else if (e.key === '0') step(0);
+      else if (z > 1 && /^Arrow/.test(e.key) && (o.arrows || e.shiftKey)) { x += { ArrowLeft: 70, ArrowRight: -70 }[e.key] || 0; y += { ArrowUp: 70, ArrowDown: -70 }[e.key] || 0; draw(); } else return;   // the teacher's arrow keys change the slide; with Shift they move an enlarged one
+      e.preventDefault(); e.stopPropagation();
+    }
+    addEventListener('keydown', key, true);
+    var ro = window.ResizeObserver ? new ResizeObserver(function () { draw(); }) : null; if (ro) ro.observe(box);
+    me.on = function () { return z > 1 || !!pin || Date.now() - dead < 350; }; me.stop = function () { removeEventListener('mousemove', mm); removeEventListener('mouseup', mu); removeEventListener('keydown', key, true); if (ro) ro.disconnect(); ui.remove(); };
+    draw(); return me;
   }
   /* Pen and whiteboard on the slides (director, 29 Nov 2026): a toolbar on the slide with full screen, pen, highlighter,
      eraser, colours, clear and a blank whiteboard. What is drawn stays with its slide while the teacher moves around
@@ -2613,6 +2661,8 @@
         st.forEach(function (_, x) { img(i + '-' + (x + 1)).catch(function () {}); });
       });
     }
+    if (!cv.isConnected) { live = false; var no = function () {}; return { set: no, stop: no, ink: no, allow: no, audio: no, now: function () { return [n, s]; } }; }   // the lesson was changed or left while the files of this one were still loading
+    var ZM = slideZoom(cv.closest('.pstage'), { arrows: !!opts.follow });
     if (opts.follow) {
       ink = inkLayer(d, $('#pst'), opts.fsEl || $('#pst'), function () { return n; }, { view: true, student: !!opts.onInk, emit: opts.onInk, onAllowed: opts.onAllowed });
       ['pp', 'pn', 'pg'].forEach(function (x) { var el = document.getElementById(x); if (el) el.hidden = true; });
@@ -2632,7 +2682,7 @@
           var p = el.play(); if (p && p.catch) p.catch(function () { if (AU.querySelector('.paud-tap')) return; var b = document.createElement('button'); b.className = 'paud-tap'; b.textContent = '🔊 Tap to hear the audio'; b.onclick = function (ev) { ev.stopPropagation(); b.remove(); el.play().catch(function () {}); }; AU.appendChild(b); }); };
         if (el.readyState >= 1) go(); else el.addEventListener('loadedmetadata', go, { once: true });
       };
-      return { set: set, stop: function () { live = false; }, ink: function (m) { if (ink) ink.apply(m); }, allow: function (on) { if (ink) ink.allow(on); }, audio: audio };
+      return { set: set, stop: function () { live = false; if (ZM) ZM.stop(); }, ink: function (m) { if (ink) ink.apply(m); }, allow: function (on) { if (ink) ink.allow(on); }, audio: audio };
     }
     $('#pp').onclick = back; $('#pn').onclick = fwd;
     cv.onclick = function (e) { var a = audHit(e); if (a) return audPlay(a); if (slideXY(cv, e)[0] < 1 / 3) back(); else fwd(); };
@@ -2651,9 +2701,9 @@
     };
     var tx = null, rotT = function () { return !!(cv.closest && cv.closest('.rot')); };   // turned sideways: a swipe along the slide is up/down on the glass
     cv.addEventListener('touchstart', function (e) { tx = rotT() ? e.touches[0].clientY : e.touches[0].clientX; }, { passive: true });
-    cv.addEventListener('touchend', function (e) { if (tx == null) return; var dx = (rotT() ? e.changedTouches[0].clientY : e.changedTouches[0].clientX) - tx; if (Math.abs(dx) > 40) { if (dx < 0) fwd(); else back(); } tx = null; });
+    cv.addEventListener('touchend', function (e) { if (tx == null) return; if (ZM && ZM.on()) { tx = null; return; } var dx = (rotT() ? e.changedTouches[0].clientY : e.changedTouches[0].clientX) - tx; if (Math.abs(dx) > 40) { if (dx < 0) fwd(); else back(); } tx = null; });
     show(n, false, false);
-    return { set: function (i, k) { show(i).then(function () { var go = Math.min(k | 0, stepsOf(n).length); for (var x = 0; x < go; x++) fwd(); }); }, stop: function () { live = false; document.onkeydown = null; }, now: function () { return [n, s]; } };
+    return { set: function (i, k) { show(i).then(function () { var go = Math.min(k | 0, stepsOf(n).length); for (var x = 0; x < go; x++) fwd(); }); }, stop: function () { live = false; document.onkeydown = null; if (ZM) ZM.stop(); }, now: function () { return [n, s]; } };
   }
 
 
@@ -2999,7 +3049,7 @@
       R.inkCh.publish('ink', out ? { op: 'ptr', deck: R.id, hide: 1 } : { op: 'ptr', deck: R.id, x: Math.round(x * 1000) / 1000, y: Math.round(y * 1000) / 1000 }).catch(function () {});
     }
     function showPtr(v) {
-      var cw = document.querySelector('#pst .pcw'); if (!cw) return;
+      var cw = document.querySelector('#pst .pzi'); if (!cw) return;
       if (!ptrDot || !cw.contains(ptrDot)) { ptrDot = document.createElement('div'); ptrDot.className = 'rptr'; cw.appendChild(ptrDot); }
       if (v.hide) { ptrDot.hidden = true; return; }
       ptrDot.hidden = false; ptrDot.style.left = (v.x * 100) + '%'; ptrDot.style.top = (v.y * 100) + '%';

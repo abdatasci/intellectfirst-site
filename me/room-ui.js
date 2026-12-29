@@ -2,7 +2,8 @@
    vRoom in app.js still owns the lesson (slides, chat, attendance, recording, permissions) and ifcall.js still owns the call.
    This file only arranges their own elements, with their ids and handlers, and adds what the page did not have: a camera check
    before joining, lesson / speaker / grid views, a people list, raised hands, a clear connection state and "audio only".
-   Without this file the room works in the old layout. */
+   Lesson view (director, 29 Dec 2026): the lesson comes first, about 80% of the width on a laptop, with a narrow camera column
+   that can be resized or made small, and a focus view. Speaker and Grid keep their places. Without this file the room works in the old layout. */
 (function () {
   'use strict';
   var RU = !/^en/i.test(navigator.language || 'en') && /^(ru|kk|be|uk|ky|uz)/i.test(navigator.language || '');
@@ -16,7 +17,8 @@
     pin: svg('<path d="M9 4h6l-1 6 3 3v2H7v-2l3-3zM12 15v5"/>'), close: svg('<path d="M6 6l12 12M18 6L6 18"/>'), ear: svg('<path d="M5 14v-2a7 7 0 0 1 14 0v2M5 14a2 2 0 0 1 2-2h1v7H7a2 2 0 0 1-2-2zM19 14a2 2 0 0 0-2-2h-1v7h1a2 2 0 0 0 2-2z"/>'),
     mic: svg('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>'), micOff: svg('<path d="M3 3l18 18M9 9v2a3 3 0 0 0 5 2.2M15 9.3V6a3 3 0 0 0-5.7-1.3M5 11a7 7 0 0 0 11.5 5.4M19 11a7 7 0 0 1-.6 2.8M12 18v3"/>'),
     cam: svg('<rect x="3" y="6" width="13" height="12" rx="3"/><path d="M16 10l5-3v10l-5-3"/>'), camOff: svg('<path d="M3 3l18 18M16 16a3 3 0 0 1-3 2H6a3 3 0 0 1-3-3V9a3 3 0 0 1 2-2.8M9 6h4a3 3 0 0 1 3 3v1l5-3v10"/>'),
-    pen: svg('<path d="M4 20l1-4.5L16.5 4a2 2 0 0 1 3 3L8 18.8z"/>'), hl: svg('<path d="M9 14l-3 3v3h4l2-2M9 14l7.5-9 4 3.5L13 18z"/>'), er: svg('<path d="M8 20l-4-4a2 2 0 0 1 0-2.8L13 4.3l7 7L11.5 20zM8.5 9l7 7M8 20h12"/>'), clr: svg('<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>'), fs: svg('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'), board: svg('<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21l4-4 4 4"/>')
+    pen: svg('<path d="M4 20l1-4.5L16.5 4a2 2 0 0 1 3 3L8 18.8z"/>'), hl: svg('<path d="M9 14l-3 3v3h4l2-2M9 14l7.5-9 4 3.5L13 18z"/>'), er: svg('<path d="M8 20l-4-4a2 2 0 0 1 0-2.8L13 4.3l7 7L11.5 20zM8.5 9l7 7M8 20h12"/>'), clr: svg('<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>'), fs: svg('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'), board: svg('<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21l4-4 4 4"/>'),
+    rail: svg('<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M15.5 4v16M8 9.5l2.7 2.5L8 14.5"/>'), railOff: svg('<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M15.5 4v16M10.7 9.5L8 12l2.7 2.5"/>')
   };
   var $ = function (s, r) { return (r || document).querySelector(s); }, ls = function (k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
 
@@ -35,17 +37,50 @@
   }
   /** One row of n equal tiles, for the strip under an interactive lesson on a phone. */
   function fitRow(n, w, h, gap) { var tw = Math.min((w - gap * (n - 1)) / n, h * 16 / 9), x0 = (w - tw * n - gap * (n - 1)) / 2, out = []; for (var i = 0; i < n; i++) out.push({ x: x0 + i * (tw + gap), y: 0, w: tw, h: h }); return out; }
+  var RAIL = .195;   // the camera column's share of the width until somebody drags it
   function box(x, y, w, h) { return { x: x, y: y, w: Math.max(0, w), h: Math.max(0, h) }; }
-  /** All the rectangles of one view. n = people besides the lead, tools = height of the pen toolbar above the slide. */
+  var LANE = 48, R169 = 16 / 9;   // the line for the pen and the size buttons, above the slide or on its left
+  function shift(a, x, y) { return a.map(function (q) { return box(q.x + x, q.y + y, q.w, q.h); }); }
+  /** The biggest 16:9 slide in w × h with the tools above it or on its left, whichever leaves the larger slide. */
+  function slideIn(w, h, tools) { if (!tools) return { k: Math.min(w, h * R169), lane: '' }; var t = Math.min(w, (h - LANE) * R169), l = Math.min(w - LANE, h * R169); return l > t + 8 ? { k: l, lane: 'left' } : { k: t, lane: 'top' }; }
+  /** Lesson view: the lesson first. o.rail = the share of the width for the cameras, o.off = small cameras, o.zoom = the slide is enlarged. */
+  function lessonPlan(o) {
+    var W = o.w, H = o.h, n = o.rest, out = { stage: null, panel: null, lead: null, rest: [], mini: false, grip: null, lane: '', nav: '' }, tools = !o.app, nav = tools && o.teach, i;
+    var small = function (m, w, cols, most) {   // m small tiles in rows of cols, from the left
+      var g = 6, a = [], tw = (w - g * (cols - 1)) / cols, th = tw * (cols > 2 ? .7 : .66); for (i = 0; i < Math.min(m, most || 99); i++) a.push(box((i % cols) * (tw + g), Math.floor(i / cols) * (th + g), tw, th)); return a;
+    }, bottom = function (a) { return a.length ? a[a.length - 1].y + a[a.length - 1].h : 0; };
+    if (W < 900 && W <= H * 1.15) {   // phones and upright tablets: the slide over the whole width, people under it
+      var p = 6, sw = W - 2 * p, under = nav && W <= 640 ? LANE : 0, sh = sw / R169 + (tools ? LANE : 0) + under, strip = Math.max(64, Math.min(104, H * .14)), tight = o.app || o.off || o.zoom > 1;
+      if (tight) { sh = o.app ? H - 3 * p - strip : o.zoom > 1 ? Math.min(H - 3 * p - strip, sw / R169 * o.zoom + LANE + under) : sh; }
+      else sh = Math.min(sh, H * .66);
+      out.stage = box(p, p, sw, sh); out.lane = tools ? 'top' : ''; out.nav = under ? 'bottom' : ''; var y = p + sh + p, rh = H - y - p;
+      if (o.panel) out.panel = box(0, y, W, H - y);
+      if (tight) { var many = Math.min(n + 1, Math.floor((sw + 6) / 72)), row = shift(fitRow(many, sw, strip, 6), p, y); out.lead = row[0]; out.rest = row.slice(1); return out; }
+      if (!n) { out.lead = shift(fit(1, sw, Math.min(rh, H * .34), 6, true), p, y)[0]; return out; }
+      if (W >= 600) { var lw = (sw - 8) * .58; out.lead = box(p, y, lw, Math.min(rh, lw * .75)); out.rest = shift(fit(n, sw - 8 - lw, rh, 8, true), p + lw + 8, y); return out; }
+      var cols = n === 1 ? 3 : Math.min(n, n === 4 ? 2 : 3), rows = Math.ceil(n / cols), cw = (sw - 6 * (cols - 1)) / cols, sm = Math.min(rh * (rows > 1 ? .5 : .36), cw * 3 / 4 * rows + 6 * (rows - 1)), lh = Math.min(rh - sm - 6, sw * 3 / 4), wide = Math.min(sw, lh * R169);
+      out.lead = box((W - wide) / 2, y, wide, lh); out.rest = shift(fit(n, sw, sm, 6, true), p, y + lh + 6); return out;
+    }
+    if (H < 460) {   // a phone on its side
+      var q = 6, need = o.app ? 0 : slideIn(9999, H - 2 * q, tools).k + LANE + (nav ? LANE : 0), rl = o.off ? 88 : Math.max(112, Math.min(W * .26, W - 3 * q - need)), stw = W - 3 * q - rl, x = 2 * q + stw;
+      out.stage = box(q, q, stw, H - 2 * q); out.lane = tools ? 'left' : ''; out.nav = nav ? 'right' : ''; if (o.panel) out.panel = box(Math.min(x, W * .55), 0, W - Math.min(x, W * .55), H);
+      if (o.off) { out.lead = box(x, q, rl, 66); return out; }
+      var b = shift(fit(n + 1, rl, H - 2 * q, 6, true), x, q); out.lead = b[0]; out.rest = b.slice(1); return out;
+    }
+    var g = 8, rw = o.panel ? Math.max(272, Math.min(440, W * o.rail)) : o.off ? 128 : Math.max(148, Math.min(W * .34, 440, W * o.rail)), mw = W - 3 * g - rw, rx = W - g - rw, full = H - 2 * g, ld = rw * (o.off && !o.panel ? .7 : 9 / 16);
+    out.stage = box(g, g, mw, full); out.lane = slideIn(mw, full, tools).lane; out.lead = box(rx, g, rw, ld); if (!o.off || o.panel) out.grip = box(rx - g - 2, g, g + 4, full);
+    if (o.off && !o.panel) return out;   // small cameras: only the person who speaks (for a student: the teacher)
+    if (o.panel) { var few = o.off ? [] : small(n, rw, n > 3 ? 4 : 3, 12), fh = few.length ? bottom(few) + g : 0; out.rest = shift(few, rx, g + ld + g); out.panel = box(rx, g + ld + g + fh, rw, full - ld - g - fh); return out; }
+    var c = 2, room = full - ld - g; while (c < 5 && bottom(small(n, rw, c)) > room && (rw - 6 * c) / (c + 1) >= 60) c++;
+    out.rest = shift(small(n, rw, c, Math.max(1, Math.floor((room + 6) / ((rw - 6 * (c - 1)) / c * (c > 2 ? .7 : .66) + 6))) * c), rx, g + ld + g); return out;
+  }
+  /** Speaker and grid: all the rectangles of one view. n = people besides the lead. */
   function plan(o) {
-    var W = o.w, H = o.h, g = W < 700 ? 8 : 12, p = g, n = o.rest, out = { stage: null, panel: null, lead: null, rest: [], mini: false }, sl = function (w) { return w * 9 / 16 + o.tools; };
-    var shift = function (a, x, y) { return a.map(function (q) { return box(q.x + x, q.y + y, q.w, q.h); }); };
-    if (W < 900 && W <= H * 1.15) {   // phones and upright tablets: the slide on top, people under it, chat slides over the people
-      var sh = o.view === 'lesson' ? (o.app ? H - 2 * p - g - Math.max(76, Math.min(112, H * .17)) : Math.min(sl(W - 2 * p), H * .62)) : 0, y = p + (sh ? sh + g : 0), rh = H - y - p;
-      if (sh) out.stage = box(p, p, W - 2 * p, sh);
-      if (o.panel) out.panel = box(0, sh ? y : Math.max(0, H * .3), W, H - (sh ? y : Math.max(0, H * .3)));
+    if (o.view === 'lesson') return lessonPlan(o);
+    var W = o.w, H = o.h, g = W < 700 ? 8 : 12, p = g, n = o.rest, out = { stage: null, panel: null, lead: null, rest: [], mini: false, lane: '' };
+    if (W < 900 && W <= H * 1.15) {   // phones and upright tablets: chat slides over the people
+      var y = p, rh = H - y - p; if (o.panel) out.panel = box(0, Math.max(0, H * .3), W, H - Math.max(0, H * .3));
       if (o.view === 'grid') { var a = shift(fit(n + 1, W - 2 * p, rh, g), p, y); out.lead = a[0]; out.rest = a.slice(1); return out; }
-      if (o.app && sh) { var ap = shift(fitRow(n + 1, W - 2 * p, rh, g), p, y); out.lead = ap[0]; out.rest = ap.slice(1); return out; }   // an interactive lesson needs the height: everyone in one row
       if (!n) { out.lead = shift(fit(1, W - 2 * p, rh, g, true), p, y)[0]; return out; }
       if (W >= 600) { var lw = (W - 2 * p - g) * .58; out.lead = box(p, y, lw, Math.min(rh, lw * .92)); out.rest = shift(fit(n, W - 2 * p - g - lw, rh, g, true), p + lw + g, y); return out; }
       var cols = Math.min(n, n === 4 ? 2 : 3), rows = Math.ceil(n / cols), cw = (W - 2 * p - g * (cols - 1)) / cols, small = Math.min(rh * (rows > 1 ? .5 : .36), cw * 3 / 4 * rows + g * (rows - 1)), lh = Math.min(rh - small - g, W - 2 * p);
@@ -53,21 +88,10 @@
       out.rest = shift(fit(n, W - 2 * p, small, g, true), p, y + lh + g); return out;
     }
     if (H < 460) {   // a phone on its side
-      var sw = o.view === 'lesson' ? Math.min(o.app ? W : (H - 2 * p - o.tools) * 16 / 9, W * (o.app ? .8 : .7)) : 0, rx = p + (sw ? sw + g : 0);
-      if (sw) out.stage = box(p, p, sw, H - 2 * p); if (o.panel) out.panel = box(Math.min(rx, W * .55), 0, W - Math.min(rx, W * .55), H);
-      var b = shift(fit(n + 1, W - rx - p, H - 2 * p, g), rx, p); out.lead = b[0]; out.rest = b.slice(1); return out;
+      if (o.panel) out.panel = box(p, 0, W - p, H); var b = shift(fit(n + 1, W - 2 * p, H - 2 * p, g), p, p); out.lead = b[0]; out.rest = b.slice(1); return out;
     }
     var rw = Math.round(Math.max(264, Math.min(372, W * .252))), mw = W - 2 * p - g - rw, rx2 = W - p - rw, lead = rw * 9 / 16, main = box(p, p, mw, H - 2 * p);
-    if (o.view === 'lesson') {
-      out.lead = box(rx2, p, rw, lead);
-      if (o.panel) {
-        out.panel = box(rx2, p + lead + g, rw, H - 2 * p - lead - g);
-        if (n) { var free = main.h - sl(mw) - g, strip = o.app ? Math.min(104, main.h * .16) : Math.max(Math.min(150, main.h * .19), Math.min(free, 190)); out.stage = box(p, p, mw, main.h - strip - g); out.rest = shift(fit(n, mw, strip, g), p, p + main.h - strip); }
-        else out.stage = main;
-      } else { out.stage = main; out.rest = shift(fit(n, rw, H - 2 * p - lead - g, g, true), rx2, p + lead + g); }
-      return out;
-    }
-    // speaker and grid: people in the middle, the lesson stays visible as a small card
+    // people in the middle, the lesson stays visible as a small card
     out.stage = box(rx2, p, rw, lead); out.mini = true; if (o.panel) out.panel = box(rx2, p + lead + g, rw, H - 2 * p - lead - g);
     if (o.view === 'grid') { var c = shift(fit(n + 1, mw, main.h, g), p, p); out.lead = c[0]; out.rest = c.slice(1); return out; }
     if (o.panel || !n) { var st = n ? Math.min(150, main.h * .2) : 0; out.lead = shift(fit(1, mw, main.h - (st ? st + g : 0), g), p, p)[0]; if (n) out.rest = shift(fit(n, mw, st, g), p, p + main.h - st); }
@@ -77,7 +101,7 @@
 
   function mount(o) {
     var room = $('#room'), R = o.R, teach = o.teach, rv = $('#rvideo'), bar = $('.pvbar', room), stage = $('.rmain', room), side = $('.rside', room), rvid = $('#rvid'), chat = $('#rchat'), call = null, off = [], dead = false;
-    var S = { view: 'lesson', panel: '', pin: '', speaker: '', spT: 0, weak: false, veryWeak: false, relay: false, live: '', joined: false, audioOnly: false, hand: false };
+    var S = { view: 'lesson', panel: '', pin: '', speaker: '', spT: 0, weak: false, veryWeak: false, relay: false, live: '', joined: false, audioOnly: false, hand: false, rail: +ls('ifc:rail') || RAIL, off: ls('ifc:rail-off') === '1', focus: false, zoom: 1 };
     room.classList.add('rm2'); room.dataset.role = teach ? 'teacher' : 'student';
     function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html) e.innerHTML = html; return e; }
     function on(t, ev, f, op) { t.addEventListener(ev, f, op); off.push(function () { t.removeEventListener(ev, f, op); }); }
@@ -96,6 +120,28 @@
     var pill = el('button', 'rm-conn'); pill.type = 'button'; pill.setAttribute('aria-live', 'polite'); bar.appendChild(pill);
     var seg = el('div', 'rm-views'); seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', 'View');
     seg.innerHTML = [['lesson', 'Lesson', 'The lesson in the middle'], ['speaker', 'Speaker', 'The person who is speaking in the middle'], ['grid', 'Grid', 'Everyone the same size']].map(function (v) { return '<button type="button" data-v="' + v[0] + '" title="' + v[2] + '">' + I[v[0]] + '<span>' + v[1] + '</span></button>'; }).join(''); bar.appendChild(seg);
+    /* the lesson's size: small cameras and focus (full screen, small cameras). The choice stays on this device and is never sent. */
+    var fitb = el('div', 'rm-fit'), rb = el('button', '', I.rail), fb = el('button', '', I.fs); rb.type = fb.type = 'button'; rb.id = 'rm-rail'; fb.id = 'rm-focus'; fitb.appendChild(rb); fitb.appendChild(fb); bar.appendChild(fitb);
+    var grip = el('div', 'rm-grip', '<i></i>'); grip.tabIndex = 0; grip.setAttribute('role', 'separator'); grip.setAttribute('aria-orientation', 'vertical'); grip.setAttribute('aria-label', 'Width of the cameras'); grip.setAttribute('aria-valuemin', '12'); grip.setAttribute('aria-valuemax', '34'); grip.hidden = true; body.appendChild(grip);
+    function fsNow() { return document.fullscreenElement || document.webkitFullscreenElement || document.querySelector('.fsx'); }
+    function fitUi() {
+      var small = S.off || S.focus; rb.innerHTML = small ? I.railOff : I.rail; rb.setAttribute('aria-pressed', String(small)); rb.title = small ? 'Show all cameras' : 'Small cameras, larger lesson'; rb.setAttribute('aria-label', rb.title);
+      fb.setAttribute('aria-pressed', String(S.focus)); fb.title = S.focus ? 'Leave the focus view' : 'Focus: the lesson on the full screen'; fb.setAttribute('aria-label', fb.title); room.classList.toggle('rm-focus', S.focus);
+    }
+    function shut() { if (S.panel) openPanel(''); }   // small cameras and focus put the chat away: its button brings it back
+    function setFocus(v) { S.focus = v; if (v) shut(); fitUi(); if (!!fsNow() !== v) $('#pf').click(); place(); }
+    rb.onclick = function () { if (S.focus) { S.off = false; ls('ifc:rail-off', '0'); setFocus(false); return; } S.off = !S.off; if (S.off) shut(); ls('ifc:rail-off', S.off ? '1' : '0'); fitUi(); place(); };
+    fb.onclick = function () { setFocus(!S.focus); };
+    ['fullscreenchange', 'webkitfullscreenchange'].forEach(function (ev) { on(document, ev, function () { if (S.focus && !fsNow()) { S.focus = false; fitUi(); } place(); }); });
+    function setRail(f, keep) { S.rail = Math.max(.12, Math.min(.34, f)); if (S.off && !S.focus) { S.off = false; ls('ifc:rail-off', '0'); fitUi(); } if (keep) ls('ifc:rail', S.rail.toFixed(3)); place(); }
+    var drag = false; grip.addEventListener('pointerdown', function (e) { if (e.button) return; drag = true; grip.setPointerCapture(e.pointerId); room.classList.add('rm-drag'); e.preventDefault(); grip.focus(); });
+    grip.addEventListener('pointermove', function (e) { if (drag) { var r = body.getBoundingClientRect(); setRail((r.right - e.clientX - 10) / r.width); } });
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (ev) { grip.addEventListener(ev, function () { if (!drag) return; drag = false; room.classList.remove('rm-drag'); setRail(S.rail, true); }); });
+    grip.addEventListener('dblclick', function () { setRail(RAIL, true); });
+    grip.addEventListener('keydown', function (e) { var d = { ArrowLeft: .02, ArrowRight: -.02 }[e.key]; if (d) setRail(S.rail + d, true); else if (e.key === 'Home' || e.key === 'Enter') setRail(RAIL, true); else return; e.preventDefault(); e.stopPropagation(); });
+    on(stage, 'slidezoom', function (e) { S.zoom = e.detail; place(); });
+    /* Enter and Space on a button press that button, they do not turn the slide */
+    on(document.body, 'keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('button,a[href],select,[role=button]')) e.stopPropagation(); });
     seg.onclick = function (e) { var b = e.target.closest('[data-v]'); if (b) setView(b.dataset.v); };
     function setView(v) { S.view = v; seg.querySelectorAll('[data-v]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.v === v)); }); room.dataset.view = v; place(); }
 
@@ -193,16 +239,23 @@
     /* people: who is big, who is in the strip */
     function isMe(t) { return t.classList.contains('me'); }
     function place() {
-      if (dead) return; var w = body.clientWidth, h = body.clientHeight, ts = call ? call.tiles() : [], grid = $('.ifc-grid', rv); if (!w || !h) return;
+      if (dead) return; var L = S.view === 'lesson', iw = innerWidth, ih = innerHeight, bars = L && ((ih < 460 && iw >= 560) || (iw >= 1180 && (S.focus || (ih - 166) * R169 * 1.03 < iw * (1 - RAIL) - 24))) ? 'one' : 'two'; if (room.dataset.bars !== bars) room.dataset.bars = bars;
+      var w = body.clientWidth, h = body.clientHeight, ts = call ? call.tiles() : [], grid = $('.ifc-grid', rv); if (!w || !h) return;
       room.dataset.panel = S.panel; var card = rv.querySelector('.rcall');
       var sharing = ts.filter(function (t) { return t.classList.contains('scr') && !isMe(t); })[0], id = function (x) { return ts.filter(function (t) { return t.dataset.id === x; })[0]; };
       var tch = ts.filter(function (t) { return t.dataset.role === 'teacher'; })[0], others = ts.filter(function (t) { return !isMe(t); });
       var lead = id(S.pin) || (S.view === 'lesson' && !teach && tch) || (S.speaker && id(S.speaker)) || (!teach && tch) || others[0] || ts[0];
-      var rest = ts.filter(function (t) { return t !== lead; }), tb = $('.ptools', stage), tools = S.view === 'lesson' && tb && !tb.hidden && tb.children.length && getComputedStyle(tb).display !== 'none' ? tb.offsetHeight + 8 : 0;
-      var P = plan({ w: w, h: h, rest: rest.length, view: S.view, panel: !!S.panel, tools: tools, app: !!R.canvas });
+      var rest = ts.filter(function (t) { return t !== lead; });
+      if (!$('.pstage.zoomed', stage)) S.zoom = 1;
+      var P = plan({ w: w, h: h, rest: rest.length, view: S.view, panel: !!S.panel, app: !!R.canvas, teach: teach, rail: S.rail, off: S.off || S.focus, zoom: S.zoom });
+      if (P.rest.length && P.rest.length < rest.length) { var talk = rest.findIndex(function (t) { return t.dataset.id === S.speaker; }); if (talk >= P.rest.length) rest.splice(P.rest.length - 1, 0, rest.splice(talk, 1)[0]); }   // no room for everybody: whoever speaks is among those shown
+      stage.dataset.lane = P.lane; stage.dataset.nav = P.nav || ''; grip.hidden = !P.grip; if (P.grip) { grip.style.cssText = 'left:' + P.grip.x + 'px;top:' + P.grip.y + 'px;width:' + P.grip.w + 'px;height:' + P.grip.h + 'px'; grip.setAttribute('aria-valuenow', Math.round(S.rail * 100)); }
       var put = function (e, q) { if (!q) { e.style.visibility = 'hidden'; return; } e.style.visibility = ''; e.style.left = Math.round(q.x) + 'px'; e.style.top = Math.round(q.y) + 'px'; e.style.width = Math.round(q.w) + 'px'; e.style.height = Math.round(q.h) + 'px'; e.classList.toggle('sm', q.w < 190); e.classList.toggle('xs', q.w < 120); };
       put(stage, P.stage); stage.classList.toggle('mini', P.mini); panel.hidden = !P.panel; if (P.panel) put(panel, P.panel);
-      if (P.stage) { var sw = P.stage.w, sh = P.stage.h - tools, k = Math.min(sw, sh * 16 / 9); stage.style.setProperty('--sw', Math.floor(k) + 'px'); stage.style.setProperty('--px', Math.floor((sw - k) / 2) + 'px'); stage.style.setProperty('--py', Math.floor((sh - k * 9 / 16) / 2) + 'px'); }
+      if (P.stage) {
+        var sw = P.stage.w - (P.lane === 'left' ? LANE : 0) - (P.nav === 'right' ? LANE : 0), sh = P.stage.h - (P.lane === 'top' ? LANE : 0) - (P.nav === 'bottom' ? LANE : 0), k = Math.min(sw, sh * R169), kh = k / R169; if (S.zoom > 1 && w < 900) { k = sw; kh = Math.min(sh, k / R169 * S.zoom); }   // enlarged on a phone: all the room there is
+        stage.style.setProperty('--sw', Math.floor(k) + 'px'); stage.style.setProperty('--sh', S.zoom > 1 && w < 900 ? Math.floor(kh) + 'px' : 'auto'); stage.style.setProperty('--px', Math.floor((sw - k) / 2) + 'px'); stage.style.setProperty('--py', Math.floor((sh - kh) / 2) + 'px');
+      }
       if (card) { put(rv, P.lead || box(12, 12, w - 24, h - 24)); rv.classList.add('card'); } else { rv.classList.remove('card'); rv.removeAttribute('style'); }
       if (grid) { ts.forEach(function (t) { t.classList.toggle('lead', t === lead); t.classList.toggle('pinned', t.dataset.id === S.pin); }); if (lead) put(lead, sharing === lead && P.stage && !P.mini ? P.stage : P.lead); rest.forEach(function (t, i) { put(t, t === sharing && P.stage && !P.mini ? P.stage : P.rest[i]); }); }
       stage.classList.toggle('covered', !!(sharing && P.stage && !P.mini));
@@ -220,7 +273,7 @@
     function dressTools() {
       var tb = $('.ptools', stage); if (!tb || tb.dataset.rm) return; tb.dataset.rm = '1'; tb.setAttribute('role', 'toolbar'); tb.setAttribute('aria-label', 'Pen and whiteboard');
       [['fs', I.fs], ['pen', I.pen], ['hl', I.hl], ['er', I.er], ['clr', I.clr]].forEach(function (x) { var b = $('[data-t="' + x[0] + '"]', tb); if (b) { b.innerHTML = x[1]; b.setAttribute('aria-label', b.title); } });
-      var bd = $('[data-t="board"]', tb); if (bd) bd.innerHTML = I.board + '<span>Whiteboard</span>'; tb.querySelectorAll('.pcol').forEach(function (b) { b.setAttribute('aria-label', b.title + ' ink'); });
+      var bd = $('[data-t="board"]', tb); if (bd) bd.innerHTML = I.board + '<span>Whiteboard</span>'; tb.querySelectorAll('.pcol').forEach(function (b) { b.setAttribute('aria-label', b.title + ' ink'); }); var al = $('.pallow', tb); if (al) al.setAttribute('aria-label', al.title);
       var f = $('[data-t="fs"]', tb); if (f) { var sp = f.nextElementSibling; f.remove(); if (sp && sp.className === 'psep') sp.remove(); }
       var lb = $('.plbl', tb); if (lb) lb.textContent = 'You can draw';
       var tO = new MutationObserver(place); tO.observe(tb, { attributes: true, attributeFilter: ['hidden'] }); off.push(function () { tO.disconnect(); }); place();
@@ -287,9 +340,9 @@
       ui(); join.focus(); ask();
     }
 
-    setView('lesson'); sync(); status();
+    fitUi(); setView('lesson'); sync(); status();
     return { place: place,
-      check: check, call: attach, narrow: function () { return innerWidth < 900 || innerHeight < 460; },
+      check: check, call: attach, narrow: function () { return S.off || innerWidth < 900 || innerHeight < 460; },
       live: function (s) { S.live = s; room.classList.toggle('slidesoff', s === 'failed' || s === 'suspended'); status(); }, destroy: function () { dead = true; off.forEach(function (f) { try { f(); } catch (e) {} }); off = []; }
     };
   }

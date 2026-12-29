@@ -4,20 +4,22 @@
      ?view=student (Maya, default) or ?view=teacher (Emma)
      ?solo=1   no drawn classmates: open the page in two tabs (student + teacher) for a real two-way call
      ?cam=1    with solo: use this computer's own camera and microphone
+     ?lesson=teens-b2-5-1  a real slide lesson instead of the drawn one     ?people=2 … 13  how many people are in the room
      ?slide=3  first slide     ?play=1  the lesson plays by itself (for filming) */
 (function () {
   'use strict';
   var Q = new URLSearchParams(location.search), VIEW = Q.get('view') === 'teacher' ? 'teacher' : 'student', SOLO = Q.get('solo') === '1', CAM = Q.get('cam') === '1';
   var ME_NAME = VIEW === 'teacher' ? 'Emma' : 'Maya', CLASS = 'demo-class', CH = 'demo:lesson', LESSON = '/demo/online-class/lesson/';
-  var D = window.IFDemo = { view: VIEW, me: ME_NAME, solo: SOLO, q: Q, slide: Math.min(6, Math.max(1, +Q.get('slide') || 2)) };
+  var D = window.IFDemo = { view: VIEW, me: ME_NAME, solo: SOLO, q: Q, slide: Math.max(1, +Q.get('slide') || 2) };
   var DECK = { id: 'demo-missed-flight', book: 'Travel English', unit: 'Lesson 4', title: 'What if you missed your flight?', slides: 6, w: 2880, h: 1620, v: '1', plain: true };
+  var REAL = /^[a-z0-9-]{3,40}$/.test(Q.get('lesson') || '') && Q.get('lesson'); if (REAL) DECK = { id: REAL, book: '' }; else D.slide = Math.min(6, D.slide); D.deck = DECK.id;
   if (!/^#\/room\//.test(location.hash)) history.replaceState(null, '', location.pathname + location.search + '#/room/' + CLASS);
 
   /* ---- the server ---- */
   var teacher = VIEW === 'teacher';
   function answer(path) {
     if (path === 'me') return { user: { id: 'demo-' + ME_NAME.toLowerCase(), email: '' }, profile: { role: teacher ? 'teacher' : 'student', name: ME_NAME, teacherId: teacher ? 't-demo' : '' }, teaching: [], teachers: [], books: [] };
-    if (path.indexOf('classroom/live') === 0) return { class: { id: CLASS, label: 'Travel English B1', bookId: '', meet: 'demo', deckBook: 'Travel English', deckBooks: ['Travel English'], lastDeck: DECK.id, pos: { 'demo-missed-flight': D.slide }, online: true }, channel: CH, token: { demo: true }, video: null, teacher: teacher, vmode: 'if', rtc: { iceServers: [] } };
+    if (path.indexOf('classroom/live') === 0) return { class: { id: CLASS, label: 'Travel English B1', bookId: '', meet: 'demo', deckBook: REAL ? '' : 'Travel English', deckBooks: REAL ? [] : ['Travel English'], lastDeck: DECK.id, pos: (function (o) { o[DECK.id] = D.slide; return o; })({}), online: true }, channel: CH, token: { demo: true }, video: null, teacher: teacher, vmode: 'if', rtc: { iceServers: [] } };
     if (path.indexOf('classroom/guest-link') === 0) return { link: location.origin + '/call/?g=demo-only' };
     return {};
   }
@@ -28,9 +30,10 @@
     if (url.origin !== location.origin) return Promise.reject(new TypeError('the demo stays offline'));
     if (p.indexOf('/api/school/') === 0) return json(answer(p.slice(12) + url.search));
     if (p.indexOf('/api/') === 0 || p.indexOf('/.netlify/') === 0) return json({}, 401);
+    if (REAL && p === '/lessons/index.json') return realFetch(u, o).then(function (x) { return x.json(); }).then(function (x) { return json({ updated: '', decks: x.decks.filter(function (d) { return d.id === REAL && d.plain && !d.store; }) }); });
     if (p === '/lessons/index.json') return json({ updated: '', decks: [DECK] });
     if (p === '/lessons/index-more.json') return json({ decks: [] });
-    if (p.indexOf('/lessons/' + DECK.id + '/') === 0) return realFetch(LESSON + p.slice(('/lessons/' + DECK.id + '/').length));
+    if (!REAL && p.indexOf('/lessons/' + DECK.id + '/') === 0) return realFetch(LESSON + p.slice(('/lessons/' + DECK.id + '/').length));
     return realFetch(u, o);
   };
 
