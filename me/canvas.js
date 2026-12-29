@@ -7,16 +7,16 @@
   'use strict';
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const svg = d => '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
-  const I = { ok: svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>'), no: svg('<path d="M7 7l10 10M17 7L7 17"/>'), back: svg('<path d="M15 5l-7 7 7 7"/>'), next: svg('<path d="M9 5l7 7-7 7"/>'), up: svg('<path d="M6 15l6-6 6 6"/>'), down: svg('<path d="M6 9l6 6 6-6"/>'), clock: svg('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/>'), eye: svg('<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>'), reset: svg('<path d="M4 11a8 8 0 1 1 2.3 5.7M4 4v7h7"/>'), people: svg('<circle cx="9" cy="8.5" r="3.5"/><path d="M2.8 19.5c.5-3.6 3-5.5 6.2-5.5s5.7 1.9 6.2 5.5M16 5.3a3.5 3.5 0 0 1 0 6.4M18 14.6c1.9.8 3 2.5 3.3 4.9"/>'), x: svg('<path d="M6 6l12 12M18 6L6 18"/>'), book: svg('<path d="M12 6.5C10 5 7 4.5 3.5 5v13.5c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5V20"/>'), home: svg('<path d="M4 11l8-7 8 7M6 9.5V20h12V9.5"/>'), list: svg('<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>'), ear: svg('<path d="M4 14v-2a8 8 0 0 1 16 0v2M4 14a2 2 0 0 1 2-2h1v7H6a2 2 0 0 1-2-2zM20 14a2 2 0 0 0-2-2h-1v7h1a2 2 0 0 0 2-2z"/>'), talk: svg('<path d="M4 5.5h16v10.5H11l-4.5 3.8V16H4z"/>'), solo: svg('<circle cx="12" cy="8" r="3.8"/><path d="M5 20c.6-4 3.4-6 7-6s6.4 2 7 6"/>'), lock: svg('<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>') };
+  const I = { ok: svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>'), no: svg('<path d="M7 7l10 10M17 7L7 17"/>'), back: svg('<path d="M15 5l-7 7 7 7"/>'), next: svg('<path d="M9 5l7 7-7 7"/>'), up: svg('<path d="M6 15l6-6 6 6"/>'), down: svg('<path d="M6 9l6 6 6-6"/>'), clock: svg('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/>'), eye: svg('<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>'), reset: svg('<path d="M4 11a8 8 0 1 1 2.3 5.7M4 4v7h7"/>'), people: svg('<circle cx="9" cy="8.5" r="3.5"/><path d="M2.8 19.5c.5-3.6 3-5.5 6.2-5.5s5.7 1.9 6.2 5.5M16 5.3a3.5 3.5 0 0 1 0 6.4M18 14.6c1.9.8 3 2.5 3.3 4.9"/>'), x: svg('<path d="M6 6l12 12M18 6L6 18"/>'), book: svg('<path d="M12 6.5C10 5 7 4.5 3.5 5v13.5c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5V20"/>'), home: svg('<path d="M4 11l8-7 8 7M6 9.5V20h12V9.5"/>'), list: svg('<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>'), ear: svg('<path d="M4 14v-2a8 8 0 0 1 16 0v2M4 14a2 2 0 0 1 2-2h1v7H6a2 2 0 0 1-2-2zM20 14a2 2 0 0 0-2-2h-1v7h1a2 2 0 0 0 2-2z"/>'), talk: svg('<path d="M4 5.5h16v10.5H11l-4.5 3.8V16H4z"/>'), solo: svg('<circle cx="12" cy="8" r="3.8"/><path d="M5 20c.6-4 3.4-6 7-6s6.4 2 7 6"/>'), minus: svg('<path d="M6 12h12"/>'), plus: svg('<path d="M12 6v12M6 12h12"/>'), fit: svg('<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>'), lock: svg('<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>') };
   const PLAY = svg('<path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/>'), PAUSE = svg('<path d="M9 6v12M15 6v12" stroke-width="3.5"/>');
   const WITH = { teacher: 'With your teacher', solo: 'On your own', pairs: 'In pairs', groups: 'In groups', class: 'Whole class' }, TALKY = { cover: 1, talk: 1, roles: 1 }, MARKED = { match: 1, gap: 1, order: 1, sort: 1, choice: 1 };
-  const VER = '7';   // the player's version: the same number as PLAYER in netlify/lib/canvas.mjs and CVER in me/app.js (tests/qa/lesson-canvas/rules.mjs checks it)
+  const VER = '8';   // the player's version: the same number as PLAYER in netlify/lib/canvas.mjs and CVER in me/app.js (tests/qa/lesson-canvas/rules.mjs checks it)
   const store = { get(k) { try { return JSON.parse(sessionStorage.getItem(k) || 'null'); } catch (e) { return null; } }, set(k, v) { try { v == null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
 
   function mount(o) {
     const root = o.root, teach = o.teach; let V = null, L = {}, T = teach, tryIt = '', boardT = 0, tryN = 0, sel = null, seq = 0, dead = false, skew = 0, drawer = '', tickT = 0, pollT = 0, busy = false, again = false, lost = false, sig = '', drag = null, checking = false, nudgeT = 0, typed = 0;
-    root.innerHTML = '<div class="cv-in"><div class="cv-prog" role="img"></div><div class="cv-mid"><div class="cv-vid" hidden></div><div class="cv-body" tabindex="-1"></div></div><div class="cv-pod" role="region" aria-label="Podcast" hidden></div><div class="cv-bar"></div></div><div class="cv-say" role="status" aria-live="polite"></div>';
-    const inn = root.querySelector('.cv-in'), body = root.querySelector('.cv-body'), bar = root.querySelector('.cv-bar'), prog = root.querySelector('.cv-prog'), sayEl = root.querySelector('.cv-say');
+    root.innerHTML = '<div class="cv-in"><div class="cv-top"><div class="cv-prog" role="img"></div><div class="cv-zm" role="group" aria-label="Size, only on your screen"><button type="button" data-z="-" aria-label="Smaller">' + I.minus + '</button><button type="button" data-z="0" title="Fit the whole task" aria-label="Fit the whole task. Now 100%"><b>100%</b>' + I.fit + '</button><button type="button" data-z="+" aria-label="Larger">' + I.plus + '</button></div></div><div class="cv-mid"><div class="cv-vid" hidden></div><div class="cv-body" tabindex="-1"><div class="cv-sheet"></div></div></div><div class="cv-pod" role="region" aria-label="Podcast" hidden></div><div class="cv-bar"></div></div><div class="cv-say" role="status" aria-live="polite"></div>';
+    const inn = root.querySelector('.cv-in'), body = root.querySelector('.cv-body'), sheet = root.querySelector('.cv-sheet'), bar = root.querySelector('.cv-bar'), prog = root.querySelector('.cv-prog'), sayEl = root.querySelector('.cv-say');
     const say = t => { sayEl.textContent = ''; setTimeout(() => { sayEl.textContent = t; }, 30); };
     const mediaOf = f => o.media(f, HW && HW.l);
     let sureOf = '', sureT = 0; const armed = (b, t) => { b.classList.add('sure'); (b.querySelector('span') || b).textContent = t; };
@@ -64,7 +64,7 @@
     /** The line above the task on the teacher's screen: who works on what, and what the teacher can do here. */
     function ownBar(s) {
       if (!teach || !(MARKED[s.type] || OPINION(s))) return ''; const kid = V.single ? (V.people[0] || {}).n || 'Your student' : 'The students', b = (k, t, more) => '<button type="button" class="cv-b soft" data-own="' + k + '"' + (more || '') + '>' + t + '</button>', wrap = (t, r) => '<div class="cv-own-bar' + (V.board && !T ? ' shown' : '') + '" role="group" aria-label="Your copy of the task"><p>' + t + '</p>' + (r ? '<div>' + r + '</div>' : '') + '</div>';
-      if (V.shown) return wrap('<b>' + (MARKED[s.type] && !s.open ? 'The answers are open for everyone.' : 'The result is open for everyone.') + '</b> Reset closes the task and clears it for everyone.');
+      if (V.shown) return wrap('<b>' + (MARKED[s.type] && !s.open ? V.step.lines && V.shown < s.left.length ? V.shown + ' of ' + s.left.length + ' arrows are shown.' : 'The answers are open for everyone.' : 'The result is open for everyone.') + '</b> Reset closes the task and clears it for everyone.');
       if (T) return wrap('<b>' + esc(kid) + (V.single ? ' answers this.' : ' answer this.') + '</b> ' + (V.single ? 'The answer shows here on your screen.' : 'You can show the result later.'), b('try', 'Try it myself'));
       const n = MARKED[s.type] ? Object.keys(A()).length : 0, P = pagesOf(s), good = L.m ? Object.values(L.m).filter(Boolean).length : -1;
       return wrap(I.solo + '<span><b>' + (V.board ? esc(kid) + (V.single ? ' sees' : ' see') + ' your copy.' : 'Your copy: try it here.') + '</b> ' + (V.board ? 'It is an example to look at. ' : 'Only you can see it. ') + esc(kid) + (V.single ? ' answers' : ' answer') + ' on ' + (V.single ? 'another screen.' : 'their own screens.') + (good >= 0 ? ' <strong>' + good + ' of ' + count(s) + ' right.</strong>' : '') + '</span>',
@@ -96,7 +96,7 @@
       const was = V, sameStep = was && was.open && v.open && was.step.id === v.step.id && was.ep === v.ep && was.lesson.id === v.lesson.id;
       V = v; skew = (v.now || Date.now()) - Date.now();
       if (teach && v.open && !sameStep) { clearTimeout(boardT); tryN++; L = { a: store.get(tkey(v)) || undefined }; sel = null; } setT();
-      if (!v.open) { player(null); sig = ''; prog.innerHTML = ''; bar.innerHTML = ''; body.innerHTML = '<div class="cv-wait"><b>The interactive lesson has not started yet</b><p>It opens here when your teacher starts it.</p></div>'; return; }
+      if (!v.open) { player(null); sig = ''; prog.innerHTML = ''; bar.innerHTML = ''; sheet.innerHTML = '<div class="cv-wait"><b>The interactive lesson has not started yet</b><p>It opens here when your teacher starts it.</p></div>'; return; }
       if (!teach) {
         const m = v.mine;
         if (!sameStep) { const p = store.get(pkey(v.step.id, v.ep)); L = { a: m.a }; marks(m.m); seq = m.seq; sel = null; if (p && p.seq > m.seq && !v.answers) { L.a = p.a; remark(); seq = p.seq; pend[pkey(v.step.id, v.ep)] = p; clearTimeout(saveT); saveT = setTimeout(flush, 200); } }
@@ -104,11 +104,11 @@
         if (v.said === 'reset' && was) say('Your teacher has cleared this task. You can start it again.');
       }
       const s2 = sigOf(v);
-      if (s2 !== sig && drag && drag.on && sameStep) later = true; else if (s2 !== sig) { if (drag) done(); const newStep = !sameStep; if (newStep) pg = Math.max(0, pagesOf(v.step).findIndex(q => q.some(id => A()[id] === undefined))); sig = s2; paint(newStep); if (newStep && was) { scr().scrollTop = 0; say('Now: ' + v.step.title); } else if (!teach && v.answers && !(was || {}).answers) say('The answers are open.'); else if (!teach && v.board && !(was || {}).board) say('Your teacher is showing an example.'); }
+      if (s2 !== sig && drag && drag.on && sameStep) later = true; else if (s2 !== sig) { if (drag) done(); const newStep = !sameStep; if (newStep) pg = Math.max(0, pagesOf(v.step).findIndex(q => q.some(id => A()[id] === undefined))); sig = s2; paint(newStep); if (newStep && was) { scr().scrollTop = scr().scrollLeft = 0; say('Now: ' + v.step.title); } else if (!teach && v.answers && !(was || {}).answers) say('The answers are open.'); else if (!teach && v.arrows && Object.keys(v.arrows).length > Object.keys((was || {}).arrows || {}).length) { const l = v.step.left[Object.keys(v.arrows).length - 1], g = v.arrows[l.id]; say(l.t + ': ' + (v.step.right.find(q => g.includes(q.id)) || {}).t); } else if (!teach && v.board && !(was || {}).board) say('Your teacher is showing an example.'); }
       player(v); paintBar(); if (teach && V.open && !was && !drawer && root.clientWidth >= 1000 && store.get('ifc:cv:guide') !== 0) openDrawer('key', true); else if (teach && drawer) paintDrawer(!sameStep && drawer === 'key'); tick(); netUi();
     }
     /** Everything that the step shows. The step is drawn again only when this has changed, so nothing moves under a finger. */
-    const sigOf = v => teach ? JSON.stringify([T, v.board ? 1 : 0, flat(L.a), flat(L.m), v.step.id, v.ep, v.shown, v.results, v.quote, v.wait, v.single, v.card, v.before, v.single && v.people.map(p => [p.n, p.text, v.step.open && p.cells]), v.rev && v.lesson.id, v.step.type === 'study' && v.steps.map(x => x.hw), v.long, v.step.id && v.quote ? (v.people.find(p => p.uid === v.quote) || {}).text : '']) : JSON.stringify([v.step.id, v.ep, v.board, v.answers ? 1 : 0, v.backs, v.results, v.role, v.quote, v.model, v.wait, v.single, v.before, v.step.say, v.step.type === 'study' && v.home, flat(L.a), flat(L.m), [v.mine.tries, v.mine.done]]);
+    const sigOf = v => teach ? JSON.stringify([T, v.board ? 1 : 0, flat(L.a), flat(L.m), v.step.id, v.ep, v.shown, v.results, v.quote, v.wait, v.single, v.card, v.before, v.single && v.people.map(p => [p.n, p.text, v.step.open && p.cells]), v.rev && v.lesson.id, v.step.type === 'study' && v.steps.map(x => x.hw), v.long, v.step.id && v.quote ? (v.people.find(p => p.uid === v.quote) || {}).text : '']) : JSON.stringify([v.step.id, v.ep, v.board, v.arrows, v.answers ? 1 : 0, v.backs, v.results, v.role, v.quote, v.model, v.wait, v.single, v.before, v.step.say, v.step.type === 'study' && v.home, flat(L.a), flat(L.m), [v.mine.tries, v.mine.done]]);
     const flat = a => JSON.stringify(a && typeof a === 'object' && !Array.isArray(a) ? Object.entries(a).sort((x, y) => x[0] < y[0] ? -1 : 1) : a);   // the server may send the same answers in another order
     let later = false;   // something changed while a tile was being dragged: drawn when it is dropped
 
@@ -143,9 +143,26 @@
     const why = (a, id) => a && a.why && a.why[id] ? '<p class="cv-why">' + esc(a.why[id]) + '</p>' : '';
     const right = t => '<span class="cv-right">' + I.ok + '<span><i>Answer: </i>' + esc(t) + '</span></span>';
 
+    const LET = 'abcdefghijklmnop';
+    function linesHtml(s) {
+      const a = A(), used = Object.values(a), nth = id => LET[s.right.findIndex(r => r.id === id)] || '', open = teach ? (V.shown ? Object.fromEntries(s.left.slice(0, V.shown).map(l => [l.id, V.key.pairs[l.id][0]])) : {}) : Object.fromEntries(Object.entries(V.arrows || (V.answers || {}).pairs || {}).map(([l, r]) => [l, r[0]]));
+      const mate = l => open[l.id] || (T ? '' : a[l.id]) || '', mark = l => open[l.id] ? 'ok' : mk(l.id) === undefined ? '' : mk(l.id) ? 'ok' : 'no';
+      return '<div class="cv-lwrap"><div class="cv-lines' + (Math.max(...s.left.map(l => l.t.length)) > 34 ? ' long' : '') + '"><svg aria-hidden="true"></svg><ol class="cv-lw" aria-label="Words">' + s.left.map((l, i) => { const m = mate(l), k = mark(l), t = l.t + ': ' + (m ? 'match ' + nth(m) + ', ' + s.right.find(r => r.id === m).t : 'no match yet') + (k === 'ok' ? ', right' : k === 'no' ? ', not yet' : ''), inner = '<i>' + (i + 1) + '</i><b>' + esc(l.t) + '</b><span class="cv-mate' + (k ? ' ' + k : '') + '">' + (m ? nth(m) : '') + (k ? k === 'ok' ? I.ok : I.no : '') + '</span>';
+        return '<li data-lw="' + esc(l.id) + '">' + (T ? '<div class="cv-zone" role="group" aria-label="' + esc(t) + '">' + inner + '</div>' : zone(l.id, inner, t, m).replace('data-zone', 'data-lz data-zone')) + '</li>'; }).join('') + '</ol><ol class="cv-ld" aria-label="Definitions">' +
+        s.right.map((r, i) => { const inner = '<i>' + LET[i] + '</i><span>' + esc(r.t) + '</span>', on = sel && sel.tok === r.id; return '<li data-ld="' + esc(r.id) + '">' + (T ? '<div class="cv-tok">' + inner + '</div>' : '<button type="button" class="cv-tok' + (on ? ' on' : '') + (used.includes(r.id) ? ' mated' : '') + '" data-tok="' + esc(r.id) + '" aria-pressed="' + !!on + '"' + (locked() ? ' disabled' : '') + '>' + inner + '</button>') + '</li>'; }).join('') + '</ol></div></div>' +
+        (V.answers && V.answers.why ? s.left.map(l => why(V.answers, l.id)).join('') : '');
+    }
+    /** Pictures to name: large pictures with a letter, and a bank of words. */
+    function picsHtml(s) {
+      const a = A(), ans = ansOf(), used = Object.values(a), name = id => (s.right.find(r => r.id === id) || {}).t || '';
+      return (ans && !teach ? '' : '<div class="cv-bank' + (sel ? ' picking' : '') + '"><p><b>Word bank</b> <span>' + (T ? '' : sel && sel.tok != null ? 'Now tap a picture for “' + esc(name(sel.tok)) + '”.' : sel ? 'Now tap a word for this picture.' : 'Tap a word, then a picture. Or drag it.') + '</span></p><div class="cv-tray flat" data-home="1" role="group" aria-label="Word bank">' + s.right.map(r => T ? '<span class="cv-tok">' + esc(r.t) + '</span>' : used.includes(r.id) ? '<span class="cv-tok used" aria-hidden="true">' + esc(r.t) + '</span>' : tok(r.id, r.t)).join('') + '</div></div>') +
+        '<ul class="cv-pics">' + s.left.map(l => { const v = a[l.id], good = ans && ans.pairs[l.id]; return '<li class="' + cls(l.id).trim() + '"><figure><img src="' + esc(mediaOf(l.img)) + '" alt="' + esc(l.alt || 'Picture ' + l.t) + '"><i>' + esc(l.t) + '</i></figure>' + (T ? good ? right(name(good[0])) : '<span class="cv-zone ghost"></span>' : zone(l.id, v ? esc(name(v)) : '<em>What is it?</em>', 'Picture ' + l.t + ': ' + (v ? name(v) : 'no word yet'), v) + flag(mk(l.id)) + (good && !(L.m || {})[l.id] ? right(name(good[0])) : '')) + '</li>'; }).join('') + '</ul>';
+    }
+
     const R = {
       cover: s => '<div class="cv-cover">' + (s.img ? '' : ART) + '<p class="cv-lead">' + esc(s.lead) + '</p><ul class="cv-goals" aria-label="In this lesson">' + (s.goals || []).map(g => '<li>' + I.ok + '<span>' + esc(g) + '</span></li>').join('') + '</ul></div>',
       match(s) {
+        if (s.lines) return linesHtml(s); if (s.pics) return picsHtml(s);
         const a = A(), ans = ansOf(), used = Object.values(a), name = id => (s.right.find(r => r.id === id) || {}).t || '';
         /* words on the left, meanings on the right; a meaning that is chosen moves beside its word. Free meanings fill the other rows. */
         const pairs = s.reuse ? '' : (s.sets && T ? s.sets.map(q => ({ left: s.left.filter(x => q.left.includes(x.id)), right: s.right.filter(x => q.tiles.includes(x.id)) })) : [s]).map(q => {
@@ -160,7 +177,7 @@
           '</ul>' + (ans ? '' : '<div class="cv-tray" data-home="1" role="group" aria-label="Matches to choose from">' + s.right.map(r => tok(r.id, r.t, '', 'loose')).join('') + '</div>') + '</div>';
       },
       gap(s) {
-        const a = A(), ans = ansOf(), left = s.bank ? s.bank.slice() : []; Object.values(a).forEach(v => { const i = left.indexOf(v); if (i >= 0) left.splice(i, 1); });
+        const a = A(), ans = ansOf(), left = s.bank ? s.bank.slice() : []; const here = s.sets ? s.items.flatMap(it => slotsOf(s, it)) : Object.keys(a); here.forEach(g => { const i = left.indexOf(a[g]); if (i >= 0) left.splice(i, 1); });   // each set has its own words: an answer in another set uses none of these
         return bank() + '<ol class="cv-items cv-gaps" style="counter-reset:q ' + (s.from || 0) + '">' + gapList() + '</ol>';
         /* The words stand above the sentences, in mixed order. A word that is used keeps its place, so nothing below it moves. */
         function bank() {
@@ -234,7 +251,7 @@
     async function homePage() {
       homeList = true; HW = null; let l = []; try { l = (await o.homework()).home || []; } catch (e) { o.toast && o.toast('Your homework did not open. Please try again.'); } if (dead || !homeList) return;
       player(null); V = { open: false, home: l }; sig = ''; prog.innerHTML = ''; bar.dataset.h = ''; bar.innerHTML = '<span class="cv-sp"></span><button type="button" class="cv-b soft" data-b="live"><span>To the lesson</span></button>'; inn.dataset.type = 'home'; inn.classList.remove('talky', 'pic');
-      body.innerHTML = '<header class="cv-head"><div><p class="cv-meta"><b>At home</b></p><h2>Your homework</h2><p class="cv-do">Do it on your own. Your teacher sees your answers.</p></div></header><div class="cv-main">' + (l.length ? homeRows() : '<p class="cv-none">There is no homework right now.</p>') + '</div>';
+      sheet.innerHTML = '<header class="cv-head"><div><p class="cv-meta"><b>At home</b></p><h2>Your homework</h2><p class="cv-do">Do it on your own. Your teacher sees your answers.</p></div></header><div class="cv-main">' + (l.length ? homeRows() : '<p class="cv-none">There is no homework right now.</p>') + '</div>';
     }
     function openHome(l, s) { clearTimeout(saveT); flush(); player(null); homeList = false; HW = l ? { l, s } : null; V = { open: false }; sig = ''; L = {}; load(); }
     const clock = n => Math.floor(n / 60) + ':' + String(n % 60).padStart(2, '0');
@@ -247,15 +264,16 @@
       const [at, n] = place(); prog.hidden = !!HW; prog.setAttribute('aria-label', 'Step ' + at + ' of ' + n); prog.innerHTML = '<div><i style="width:' + Math.max(3, (at - 1) / Math.max(1, n - 1) * 100) + '%"></i></div><span>' + at + ' / ' + n + '</span>';
       const cover = s.type === 'cover', meta = cover ? '' : (s.with ? '<span>' + (s.with === 'solo' ? I.solo : I.people) + esc(teach && s.with === 'teacher' ? 'You and your student' : WITH[s.with]) + '</span>' : '') + (s.mins ? '<span>' + I.clock + s.mins + ' min</span>' : '') + (s.page ? '<span>' + I.list + esc(s.page) + '</span>' : '');
       const listen = s.listen ? '<div class="cv-listen">' + I.ear + (s.listen.audio ? '<audio controls preload="metadata" controlslist="nodownload" src="' + esc(mediaOf(s.listen.audio)) + '"></audio>' + (s.listen.plays ? '<span>Listen ' + (s.listen.plays === 2 ? 'twice' : s.listen.plays === 1 ? 'once' : s.listen.plays + ' times') + '</span>' : '') : '<span>' + (teach ? 'Read this aloud. The script is in the Guide.' : 'Listen: your teacher reads this aloud.') + '</span>') + '</div>' : '';
-      const audio = s.media && s.media.kind !== 'youtube' ? '<button type="button" class="cv-b soft cv-openpod" data-m="open"' + (P && P.shut === false ? ' hidden' : '') + '>' + I.ear + '<span>Open the podcast</span></button>' : '';
+      const audio = s.media && !['youtube', 'video'].includes(s.media.kind) ? '<button type="button" class="cv-b soft cv-openpod" data-m="open"' + (P && P.shut === false ? ' hidden' : '') + '>' + I.ear + '<span>Open the podcast</span></button>' : '';
       const img = s.img ? '<figure class="cv-img"><img src="' + esc(mediaOf(s.img)) + '" alt="' + esc(s.alt || 'Picture for this task') + '"></figure>' : '', text = s.text ? '<article class="cv-text" tabindex="0" aria-label="Reading text"><h3>' + esc(s.text.title) + '</h3>' + s.text.paras.map(p => '<p>' + esc(p) + '</p>').join('') + '</article>' : '';
       const example = boardHtml(s), main = ownBar(s) + (V.wait ? '' : example) + '<div class="cv-main">' + audio + listen + (s.text ? dots(s) : '') + (R[s.type] || (() => ''))(part(s, pg)) + '</div>';
-      body.innerHTML = '<header class="cv-head"><div><p class="cv-meta"><b>' + esc(HW ? 'Homework · ' + (s.stage || '') : cover ? 'Lesson ' + (V.lesson.unit || '') + (V.lesson.level ? ' · ' + V.lesson.level : '') : s.stage || '') + '</b>' + meta + '</p><h2>' + esc(s.title) + '</h2>' + (s.say ? '<p class="cv-do">' + esc(s.say) + '</p>' : '') + '</div><div class="cv-big" aria-hidden="true" hidden></div>' + (s.text ? '' : dots(s)) + '</header>' +
+      sheet.innerHTML = '<header class="cv-head"><div><p class="cv-meta"><b>' + esc(HW ? 'Homework · ' + (s.stage || '') : cover ? 'Lesson ' + (V.lesson.unit || '') + (V.lesson.level ? ' · ' + V.lesson.level : '') : s.stage || '') + '</b>' + meta + '</p><h2>' + esc(s.title) + '</h2>' + (s.say ? '<p class="cv-do">' + esc(s.say) + '</p>' : '') + '</div><div class="cv-big" aria-hidden="true" hidden></div>' + (s.text ? '' : dots(s)) + '</header>' +
         (img || text ? '<div class="cv-split' + (img && !text ? ' pic' : '') + '">' + img + text + '<div class="cv-side">' + main + '</div></div>' : main) + (s.phrases ? '<ul class="cv-phr" aria-label="Useful language">' + s.phrases.map(p => '<li>' + esc(p) + '</li>').join('') + '</ul>' : '') + (!teach && V.wait ? '<div class="cv-hold" role="status"><b>Eyes on your teacher</b><p>Your answers are saved. The task comes back in a moment.</p>' + example + '</div>' : '');
+      if (watch) { watch.disconnect(); const b = sheet.querySelector('.cv-lines'); if (b) watch.observe(b); watch.observe(sheet); } arrows(); under();
       if (keep) { const e = body.querySelector(keep); if (e && !e.disabled) { e.focus({ preventScroll: true }); if (caret != null && e.setSelectionRange && /INPUT|TEXTAREA/.test(e.tagName) && e.type !== 'radio') try { e.setSelectionRange(caret, caret); } catch (x) {} } else body.focus({ preventScroll: true }); }
-      { const k = body.querySelector('.cv-bank') || s.type === 'sort' && body.querySelector('.cv-tray[data-home]'); if (k && k.offsetHeight > scr().clientHeight * .55) k.classList.add('flow'); }   // under a film on a phone, a bank or a tray of cards that stays on top would hide every gap or column
+      { const k = body.querySelector('.cv-bank') || s.type === 'sort' && body.querySelector('.cv-tray[data-home]'); if (k && k.offsetHeight * Z > scr().clientHeight * .55) k.classList.add('flow'); }   // under a film on a phone, a bank or a tray of cards that stays on top would hide every gap or column
       if (was) scr().scrollTop += body.querySelector('.cv-main').getBoundingClientRect().top - top;   // an example that opens above the task moves nothing under a finger
-      if (!fresh && sc) { const t = body.querySelector('.cv-text'); if (t) t.scrollTop = sc; } body.classList.toggle('fresh', !!fresh); tick();
+      if (!fresh && sc) { const t = body.querySelector('.cv-text'); if (t) t.scrollTop = sc; } sheet.classList.toggle('fresh', !!fresh); tick();
     }
     function keyOf(e) { for (const k of ['data-own', 'data-tok', 'data-zone', 'data-gap', 'data-card', 'data-pg']) if (e.hasAttribute(k)) return '[' + k + '="' + CSS.escape(e.getAttribute(k)) + '"]'; if (e.dataset.ch) return '[data-ch="' + CSS.escape(e.dataset.ch) + '"][value="' + e.value + '"]'; if (e.dataset.poll !== undefined) return '[data-poll][value="' + e.value + '"]'; if (e.dataset.mv) return '[data-mv="' + e.dataset.mv + '"][data-id="' + CSS.escape(e.dataset.id) + '"]'; if (e.dataset.placed) return '[data-placed="' + CSS.escape(e.dataset.placed) + '"][data-i="' + e.dataset.i + '"]'; if (e.dataset.add) return '[data-add="' + CSS.escape(e.dataset.add) + '"][data-i="' + e.dataset.i + '"]'; return e.tagName === 'TEXTAREA' ? 'textarea' : null; }
     const redraw = () => { setT(); sig = sigOf(V); paint(false); paintBar(); };
@@ -264,8 +282,8 @@
     function paintBar() {
       if (!V || !V.open) return; const s = V.step, f = document.activeElement, fk = f && bar.contains(f) ? f.dataset.b : ''; let h = '';
       if (teach) {
-        const done = V.people.filter(p => p.done).length, on = V.people.filter(p => p.on).length, sh = s.type === 'reveal' ? s.cards.every(c => (V.shown || {})[c.id]) : V.shown, can = (MARKED[s.type] && !s.open) || (V.single ? ['reveal'] : ['poll', 'rank', 'reveal', 'sort']).includes(s.type) || (s.type === 'write' && V.key.model);
-        const word = { poll: ['Show the result', 'Result shown'], rank: ['Show the class order', 'Class order shown'], reveal: ['Show all cards', 'All cards shown'], write: ['Show a model', 'Model shown'] }[s.type] || (s.type === 'sort' && s.open && ['Show the result', 'Result shown']) || ['Show answers', 'Answers shown'];
+        const done = V.people.filter(p => p.done).length, on = V.people.filter(p => p.on).length, sh = s.type === 'reveal' ? s.cards.every(c => (V.shown || {})[c.id]) : s.lines ? V.shown >= s.left.length : V.shown, can = (MARKED[s.type] && !s.open) || (V.single ? ['reveal'] : ['poll', 'rank', 'reveal', 'sort']).includes(s.type) || (s.type === 'write' && V.key.model);
+        const word = { poll: ['Show the result', 'Result shown'], rank: ['Show the class order', 'Class order shown'], reveal: ['Show all cards', 'All cards shown'], write: ['Show a model', 'Model shown'] }[s.type] || (s.type === 'sort' && s.open && ['Show the result', 'Result shown']) || s.lines && ['Next arrow <i>' + ((V.shown || 0) + 1) + ' of ' + s.left.length + '</i>', 'All arrows shown'] || ['Show answers', 'Answers shown'];
         h = '<button type="button" class="cv-ib" data-b="prev" aria-label="Previous step"' + (near(-1) ? '' : ' disabled') + '>' + I.back + '</button><button type="button" class="cv-ib wide" data-b="list" aria-expanded="' + (drawer === 'steps') + '" aria-label="All steps">' + I.list + '<span>' + place().join(' / ') + '</span></button><span class="cv-tm"></span>' +
           '<span class="cv-sp"></span>' + (s.secs ? '<button type="button" class="cv-b soft" data-b="time">' + I.clock + '<span>' + (V.timer && V.timer.step === s.id ? 'Stop' : clock(s.secs)) + '</span></button>' : '') +
           (can ? '<button type="button" class="cv-b soft" data-b="show"' + (sh ? ' disabled' : '') + '>' + I.eye + '<span>' + word[sh ? 1 : 0] + '</span></button>' : '') + (MARKED[s.type] || ['poll', 'rank', 'reveal', 'write'].includes(s.type) ? '<button type="button" class="cv-b soft" data-b="reset" title="Clear this step for everyone" aria-label="Reset this step">' + I.reset + '<span>Reset</span></button>' : '') +
@@ -348,6 +366,54 @@
       return '<h4>Answers</h4><ul class="cv-kl">' + h + '</ul>';
     }
 
+    /* ---------- zoom ----------
+       Everybody has a size of their own: it is never sent, and it stays when the teacher moves on. The sheet is only drawn larger and
+       the lesson area scrolls over it, so answers, arrows and places keep their positions and nothing is laid out again. */
+    const ZOOMS = [.5, .65, .8, 1, 1.25, 1.5, 2, 2.5, 3], zm = root.querySelector('.cv-zm'); let Z = 1, pinch = null, pan = null;
+    function zoom(z, x, y, quiet) {
+      z = Math.max(.5, Math.min(3, z)); if (Math.abs(z - 1) < .03) z = 1; if (z === Z) return; const s = scr(), at = Z < 1 || z < 1 ? s.scrollTop / Math.max(1, s.scrollHeight - s.clientHeight) : -1, b = s.getBoundingClientRect(), r = sheet.getBoundingClientRect(); if (x == null) { x = b.left + b.width / 2; y = b.top + b.height / 2; }
+      const u = (x - r.left) / Z, w = (y - r.top) / Z; Z = z; sheet.style.transform = z === 1 ? '' : 'scale(' + z + ')'; sheet.style.width = sheet.style.minHeight = z < 1 ? 100 / z + '%' : ''; sheet.style.marginRight = z < 1 ? 100 - 100 / z + '%' : ''; under(); root.classList.toggle('zoomed', z > 1);   // smaller than 100%: more of the task fits, over the full width
+      const q = sheet.getBoundingClientRect(); if (at < 0) { s.scrollLeft += q.left + u * z - x; s.scrollTop += q.top + w * z - y; } else { s.scrollLeft = 0; s.scrollTop = at * (s.scrollHeight - s.clientHeight); arrows(); } if (z === 1) s.scrollLeft = 0;
+      const t = Math.round(z * 100) + '%', f = zm.querySelector('[data-z="0"]'); f.innerHTML = '<b>' + t + '</b>' + (z === 1 ? I.fit : ''); f.setAttribute('aria-label', z === 1 ? 'Fit the whole task. Now 100%' : 'Back to 100%. Now ' + t); f.title = z === 1 ? 'Fit the whole task' : 'Back to 100%'; zm.querySelector('[data-z="-"]').disabled = z === .5; zm.querySelector('[data-z="+"]').disabled = z === 3; if (!quiet) say('Size ' + t);
+    }
+    const zoomBy = d => zoom(d ? d > 0 ? ZOOMS.find(q => q > Z + .02) || 3 : [...ZOOMS].reverse().find(q => q < Z - .02) || .5 : Z === 1 ? fit() : 1);
+    /** A smaller sheet leaves no empty room below it. */
+    const under = () => { sheet.style.marginBottom = Z < 1 ? -Math.floor(sheet.offsetHeight * (1 - Z)) + 'px' : ''; };
+    /** The largest size at which the whole task is on the screen, down to a half. */
+    function fit() { const s = scr(); let z = .95; for (; z > .5; z = Math.round((z - .05) * 100) / 100) { sheet.style.width = 100 / z + '%'; sheet.style.minHeight = '0'; if (sheet.offsetHeight * z <= s.clientHeight + 1) break; } sheet.style.width = sheet.style.minHeight = ''; return z; }
+    zm.addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.disabled) return; e.stopPropagation(); zoomBy({ '-': -1, '+': 1 }[b.dataset.z] || 0); if (b.disabled) zm.querySelector('[data-z="0"]').focus({ preventScroll: true }); });
+    const two = e => { const [a, b] = e.touches; return { d: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY), x: (a.clientX + b.clientX) / 2, y: (a.clientY + b.clientY) / 2 }; };
+    body.addEventListener('touchstart', e => { if (e.touches.length !== 2) return; if (drag) done(); const t = two(e); pinch = { d: Math.max(20, t.d), z: Z, x: t.x, y: t.y }; }, { passive: true });
+    body.addEventListener('touchmove', e => { if (!pinch || e.touches.length !== 2) return; if (e.cancelable) e.preventDefault(); const t = two(e), s = scr(); s.scrollLeft -= t.x - pinch.x; s.scrollTop -= t.y - pinch.y; pinch.x = t.x; pinch.y = t.y; zoom(pinch.z * t.d / pinch.d, t.x, t.y, true); }, { passive: false });
+    const pinchEnd = e => { if (pinch && e.touches.length < 2) { pinch = null; block = Date.now(); say('Size ' + Math.round(Z * 100) + '%'); } }; body.addEventListener('touchend', pinchEnd); body.addEventListener('touchcancel', pinchEnd);
+    body.addEventListener('wheel', e => { if (!e.ctrlKey) return; e.preventDefault(); zoom(Z * Math.exp(-Math.max(-40, Math.min(40, e.deltaY)) / 120), e.clientX, e.clientY, true); }, { passive: false });
+    /* the mouse moves an enlarged sheet by its empty places; a finger scrolls it as usual */
+    body.addEventListener('mousedown', e => { if (Z <= 1 || e.button || e.target.closest('button,input,textarea,label,a,audio,.cv-text')) return; pan = { x: e.clientX, y: e.clientY }; root.classList.add('panning'); e.preventDefault(); body.focus({ preventScroll: true }); });
+    const panMove = e => { if (!pan) return; const s = scr(); s.scrollLeft -= e.clientX - pan.x; s.scrollTop -= e.clientY - pan.y; pan = { x: e.clientX, y: e.clientY }; }, panEnd = () => { pan = null; root.classList.remove('panning'); }; addEventListener('mousemove', panMove); addEventListener('mouseup', panEnd);
+    function zoomKey(e) {
+      if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) && e.target.type !== 'radio' || e.ctrlKey || e.metaKey || e.altKey) return false;
+      if (e.key === '+' || e.key === '=') zoomBy(1); else if (e.key === '-' || e.key === '_') zoomBy(-1); else if (e.key === '0') zoomBy(0);
+      else if (Z > 1 && /^Arrow/.test(e.key) && !e.target.closest('[data-placed],[role=radio],input')) { const s = scr(), d = 70; s.scrollLeft += { ArrowLeft: -d, ArrowRight: d }[e.key] || 0; s.scrollTop += { ArrowUp: -d, ArrowDown: d }[e.key] || 0; } else return false;
+      e.preventDefault(); return true;
+    }
+
+    /* ---------- matching with arrows ----------
+       Both columns stand still in the order of the book. A match is an arrow from the word to its meaning; the arrows are measured in the
+       sheet's own units, so they stay on their cards at every size. */
+    function arrows() {
+      const box = sheet.querySelector('.cv-lines'); if (!box) return; const g = box.querySelector('svg'), B = (q, id) => box.querySelector('[' + q + '="' + CSS.escape(id) + '"]'), at = e => { let x = 0, y = 0, n = e; while (n && n !== box) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; } return { x, y, w: e.offsetWidth, h: e.offsetHeight }; };
+      const L2 = links(V.step); g.setAttribute('viewBox', '0 0 ' + box.offsetWidth + ' ' + box.offsetHeight); g.style.width = box.offsetWidth + 'px'; g.style.height = box.offsetHeight + 'px';
+      g.innerHTML = L2.map(l => { const a = B('data-lw', l.l), b = B('data-ld', l.r); if (!a || !b) return ''; const p = at(a), q = at(b), x1 = p.x + p.w + 2, y1 = p.y + p.h / 2, x2 = q.x - 3, y2 = q.y + q.h / 2, d = Math.hypot(x2 - x1, y2 - y1) || 1, ux = (x2 - x1) / d, uy = (y2 - y1) / d, h = Math.min(13, d * .4), bx = x2 - ux * h, by = y2 - uy * h;
+        return '<g class="' + l.c + (l.fresh ? ' fresh' : '') + '" data-from="' + esc(l.l) + '" data-to="' + esc(l.r) + '"><path pathLength="1" d="M' + [x1, y1].map(n => n.toFixed(1)) + 'L' + [bx, by].map(n => n.toFixed(1)) + '"/><polygon points="' + [[x2, y2], [bx - uy * h * .55, by + ux * h * .55], [bx + uy * h * .55, by - ux * h * .55]].map(c => c.map(n => n.toFixed(1))).join(' ') + '"/></g>'; }).join('');
+    }
+    /** The arrows to draw: the teacher's, one after another, and the person's own. */
+    function links(s) {
+      const a = A(), open = teach ? (V.shown && V.key.pairs ? Object.fromEntries(s.left.slice(0, V.shown).map(l => [l.id, V.key.pairs[l.id]])) : {}) : V.arrows || (V.answers ? V.answers.pairs : {}), out = [];
+      for (const l of s.left) { const good = open[l.id], v = !T && a[l.id]; if (v && !(good && good.includes(v))) out.push({ l: l.id, r: v, c: 'me' + (mk(l.id) === false || good ? ' no' : mk(l.id) ? ' ok' : '') }); if (good) out.push({ l: l.id, r: good[0], c: 'key', fresh: !drawn[V.ep + l.id] }); }
+      setTimeout(() => { for (const id in open) drawn[V.ep + id] = 1; }, 0); return out;
+    }
+    const drawn = {}, watch = window.ResizeObserver ? new ResizeObserver(() => { if (!dead) { arrows(); under(); } }) : null;
+
     /* ---------- moving tiles ---------- */
     /** Puts a tile in a place, for tapping, dragging and the keyboard alike. */
     function put(t, z) {
@@ -375,7 +441,7 @@
     let block = 0;
     root.addEventListener('pointerdown', e => {
       block = 0;   // only the click that belongs to the drop itself is swallowed, never the next press
-      if (e.button || drag || T) return; const b = e.target.closest('.cv-tok,.cv-rank>li[data-rank]'); if (!b || b.disabled || e.target.closest('[data-mv]') || locked() || (b.dataset.rank && !teach && V.results)) return;
+      if (e.button || drag || T) return; const b = e.target.closest('.cv-tok,.cv-rank>li[data-rank],.cv-lines [data-zone]'); if (!b || b.disabled || e.target.closest('[data-mv]') || locked() || (b.dataset.rank && !teach && V.results)) return;
       drag = { b, id: e.pointerId, x: e.clientX, y: e.clientY, on: false, touch: e.pointerType === 'touch', at: Date.now() };
     });
     function over(x, y) { const g = drag.g; g.hidden = true; const e = document.elementFromPoint(x, y); g.hidden = false; return e && root.contains(e) ? e : null; }
@@ -387,21 +453,26 @@
         if (Math.hypot(dx, dy) < 7) return;
         const tray = drag.b.closest('.cv-tray'), side = tray && tray.scrollWidth > tray.clientWidth + 2;   // on a phone the tray scrolls sideways and the page up and down: only the other direction starts a drag
         if (drag.touch && (side ? Math.abs(dx) > Math.abs(dy) : scr().scrollHeight > scr().clientHeight + 2 && Math.abs(dy) > Math.abs(dx) * 1.6 && !drag.b.dataset.rank)) { drag = null; return; }
-        const r = drag.b.getBoundingClientRect(); drag.on = true; drag.ox = drag.x - r.left; drag.oy = drag.y - r.top; const g = drag.g = drag.b.cloneNode(true); g.className = 'cv-tok cv-ghost'; g.removeAttribute('data-tok'); g.style.width = r.width + 'px'; root.appendChild(g); drag.b.classList.add('lift'); root.classList.add('dragging'); try { root.setPointerCapture(drag.id); } catch (x) {}
+        const r = drag.b.getBoundingClientRect(); drag.on = true; drag.ox = drag.x - r.left; drag.oy = drag.y - r.top; const g = drag.g = drag.b.cloneNode(true); g.className = 'cv-tok cv-ghost'; g.removeAttribute('data-tok'); g.style.width = r.width / Z + 'px'; root.appendChild(g); drag.b.classList.add('lift'); root.classList.add('dragging'); try { root.setPointerCapture(drag.id); } catch (x) {}
       }
-      e.preventDefault(); const R0 = root.getBoundingClientRect(); drag.g.style.transform = 'translate(' + (e.clientX - R0.left - drag.ox) + 'px,' + (e.clientY - R0.top - drag.oy) + 'px)';
+      e.preventDefault(); const R0 = root.getBoundingClientRect(); drag.g.style.transform = 'translate(' + (e.clientX - R0.left - drag.ox) + 'px,' + (e.clientY - R0.top - drag.oy) + 'px)' + (Z === 1 ? '' : ' scale(' + Z + ')');
       root.querySelectorAll('.hot').forEach(x => x.classList.remove('hot')); const t = target(e); if (t) t.classList.add('hot');
-      const b = scr().getBoundingClientRect(); if (e.clientY < b.top + 20) scr().scrollTop -= 7; else if (e.clientY > b.bottom - 20) scr().scrollTop += 7;
+      drag.px = e.clientX; drag.py = e.clientY; edge(); if (!drag.t) drag.t = setInterval(edge, 30);
     }
-    function target(e) { const el = over(e.clientX, e.clientY), d = drag.b.dataset, s = V.step; if (!el) return null; if (d.rank) return el.closest('li[data-rank]'); if (d.placed || d.add) { const l = el.closest('.cv-line,[data-back]'), id = d.placed || d.add; return l && (l.dataset.line === id || l.dataset.back === id) ? l : null; } const row = s.type === 'match' && el.closest('.cv-row'); return (row && row.querySelector('.cv-zone')) || el.closest(s.type === 'sort' ? '.cv-col' : '.cv-zone') || el.closest('[data-home]'); }
-    function done() { if (drag.g) drag.g.remove(); drag.b.classList.remove('lift'); root.classList.remove('dragging'); root.querySelectorAll('.hot').forEach(x => x.classList.remove('hot')); drag = null; if (later) { later = false; setTimeout(() => { if (!dead && V && V.open) redraw(); }, 0); } }
+    /** A tile that is held at the edge moves the task along, also while the hand is still. */
+    function edge() {
+      if (!drag || !drag.on) return; const s = scr(), b = s.getBoundingClientRect(), x = drag.px, y = drag.py; if (y < b.top + 20) s.scrollTop -= 7; else if (y > b.bottom - 20) s.scrollTop += 7;
+      if (Z > 1) { if (x < b.left + 28) s.scrollLeft -= 7; else if (x > b.right - 28) s.scrollLeft += 7; }
+    }
+    function target(e) { const el = over(e.clientX, e.clientY), d = drag.b.dataset, s = V.step; if (!el) return null; if (d.lz !== undefined) { const l = el.closest('[data-ld]'); return l && l.querySelector('.cv-tok'); } if (V.step.lines) { const l = el.closest('[data-lw]'); return l && l.querySelector('.cv-zone'); } if (d.rank) return el.closest('li[data-rank]'); if (d.placed || d.add) { const l = el.closest('.cv-line,[data-back]'), id = d.placed || d.add; return l && (l.dataset.line === id || l.dataset.back === id) ? l : null; } const row = s.type === 'match' && el.closest('.cv-row'); return (row && row.querySelector('.cv-zone')) || el.closest(s.type === 'sort' ? '.cv-col' : '.cv-zone') || el.closest('[data-home]'); }
+    function done() { clearInterval(drag.t); if (drag.g) drag.g.remove(); drag.b.classList.remove('lift'); root.classList.remove('dragging'); root.querySelectorAll('.hot').forEach(x => x.classList.remove('hot')); drag = null; if (later) { later = false; setTimeout(() => { if (!dead && V && V.open) redraw(); }, 0); } }
     function cancel(e) { if (drag && e.pointerId === drag.id) done(); }
     function up(e) {
       if (!drag || e.pointerId !== drag.id) return; if (!drag.on) { drag = null; return; }
       const t = target(e), d = drag.b.dataset, s = V.step, at = t && t.classList.contains('cv-line') ? insertAt(t, e.clientX, e.clientY) : 0; done(); block = Date.now(); if (locked()) return;
       if (d.rank) { if (t && t.dataset.rank !== d.rank) { const a = Array.isArray(L.a) ? L.a : s.items.map(x => x.id); rank(d.rank, a.indexOf(t.dataset.rank) - a.indexOf(d.rank)); } return; }
       if (d.add) { if (t && t.dataset.line) add(d.add, +d.i, at); return; } if (d.placed) { line(d.placed, +d.i, t && t.dataset.line ? at : -1); return; }
-      if (!t) return; if (t.dataset.home) { if (s.type === 'sort') take(d.tok); return; } put(d.tok, t.dataset.col || t.dataset.zone);
+      if (!t) return; if (d.lz !== undefined) return put(t.dataset.tok, d.zone); if (t.dataset.home) { if (s.type === 'sort') take(d.tok); return; } put(d.tok, t.dataset.col || t.dataset.zone);
     }
 
     /* ---------- taps, typing, keys ---------- */
@@ -419,14 +490,14 @@
       if (d.b === 'prev' || d.b === 'next') return boss({ op: 'go', step: near(d.b === 'next' ? 1 : -1).id }); if (d.b === 'list') return openDrawer('steps'); if (d.b === 'class') return openDrawer('class'); if (d.b === 'guide') return openDrawer('key');
       if (d.long !== undefined) return boss({ op: 'plan', long: d.long === '1' }).then(v => v && say(v.long ? 'With extension.' : 'Core lesson.')); if (d.home) return boss({ op: 'home', step: d.home, on: b.getAttribute('aria-pressed') !== 'true' }).then(v => v && say('Changed.'));
       if (d.hw) return openHome(d.l, d.hw); if (d.b === 'homes') return homePage(); if (d.b === 'live') return o.leave ? o.leave() : openHome();
-      if (d.b === 'show') return boss({ op: 'reveal', step: V.step.id }); if (d.b === 'time') return boss({ op: 'timer', secs: V.timer && V.timer.step === V.step.id ? 0 : V.step.secs, step: V.step.id });
+      if (d.b === 'show') return boss({ op: 'reveal', step: V.step.id, n: V.step.lines ? (V.shown || 0) + 1 : undefined }); if (d.b === 'time') return boss({ op: 'timer', secs: V.timer && V.timer.step === V.step.id ? 0 : V.step.secs, step: V.step.id });
       if (d.b === 'check' || d.b === 'hand') { if (V.step.type === 'rank' && !Array.isArray(L.a)) L.a = V.step.items.map(x => x.id); return send('check').then(v => { if (v && L.m && d.b === 'check') { redraw(); const g = Object.values(L.m).filter(Boolean).length; say(g + ' of ' + count(V.step) + ' right.' + (V.mine.tries < 3 && g < count(V.step) ? ' Change the others and check again.' : '')); } }); } if (d.b === 'ready') return send('ready', { on: !V.mine.done });
     });
     root.addEventListener('input', () => { typed = Date.now(); });
     root.addEventListener('input', e => { const t = e.target; if (t.dataset.gap) { if (t.value.trim()) A()[t.dataset.gap] = t.value; else delete A()[t.dataset.gap]; if (mk(t.dataset.gap) !== undefined || t.classList.contains('no') || t.classList.contains('ok')) { t.classList.remove('ok', 'no'); const f = t.nextElementSibling; if (f && f.classList.contains('cv-fl')) f.remove(); } changed(); sig = ''; paintBar(); const own = body.querySelector('.cv-own-bar'); if (own) own.outerHTML = ownBar(V.step); } else if (t.classList.contains('cv-ta')) { L.a = t.value; changed(); const n = (t.value.trim().match(/\S+/g) || []).length; body.querySelector('.cv-wc').textContent = n + (V.step.words ? ' of about ' + V.step.words : '') + ' words'; paintBar(); } });
     root.addEventListener('change', e => { const t = e.target; if (t.dataset.ch) { A()[t.dataset.ch] = +t.value; changed(); redraw(); } else if (t.dataset.poll !== undefined) { L.a = +t.value; changed(); redraw(); } });
     root.addEventListener('keydown', e => {
-      const t = e.target, d = t.dataset || {}; if (e.key === 'Escape') { if (sel) { sel = null; redraw(); e.stopPropagation(); } else if (drawer) { const w = drawer === 'steps' ? 'list' : drawer === 'key' ? 'guide' : 'class'; openDrawer(drawer); const x = bar.querySelector('[data-b="' + w + '"]'); if (x) x.focus(); e.stopPropagation(); } return; }
+      const t = e.target, d = t.dataset || {}; if (zoomKey(e)) { e.stopPropagation(); return; } if (e.key === 'Escape') { if (sel) { sel = null; redraw(); e.stopPropagation(); } else if (drawer) { const w = drawer === 'steps' ? 'list' : drawer === 'key' ? 'guide' : 'class'; openDrawer(drawer); const x = bar.querySelector('[data-b="' + w + '"]'); if (x) x.focus(); e.stopPropagation(); } return; }
       if (d.placed && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { const v = A()[d.placed], i = +d.i, j = i + (e.key === 'ArrowLeft' ? -1 : 1); if (j >= 0 && j < v.length) line(d.placed, i, j); e.preventDefault(); }
       if ((d.zone !== undefined || d.placed || d.tok !== undefined) && (e.key === 'Delete' || e.key === 'Backspace')) { if (d.placed) line(d.placed, +d.i, -1); else if (d.zone !== undefined && V.step.type !== 'sort') take(d.zone); else if (V.step.type === 'sort') take(d.tok); e.preventDefault(); }
       if (e.key === 'Enter' && d.gap) { const all = [...body.querySelectorAll('[data-gap]')], n = all[all.indexOf(t) + 1]; if (n) n.focus(); e.preventDefault(); }
@@ -445,7 +516,7 @@
     function player(v) {
       const m = v && v.open && v.step.media, id = m ? v.lesson.id + '|' + v.step.id : '';
       if (P && P.id !== id) { P.end(); P = null; vid.hidden = pod.hidden = true; vid.innerHTML = pod.innerHTML = ''; inn.classList.remove('has-vid'); }
-      if (!m) return; if (!P) { P = m.kind === 'youtube' ? tube(m) : m.kind === 'podcast' ? cast(m) : frame(m); P.id = id; P.n = 0; paintOpen(); }   // the step was drawn while the last podcast was still open
+      if (!m) return; if (!P) { P = m.kind === 'youtube' ? tube(m) : m.kind === 'video' ? film(m) : m.kind === 'podcast' ? cast(m) : frame(m); P.id = id; P.n = 0; paintOpen(); }   // the step was drawn while the last podcast was still open
       if (v.play && v.play.step === v.step.id && v.play.n !== P.n) { const first = !P.n; P.n = v.play.n; P.want = v.play; if (!teach || first) follow(); }
     }
     /** Where everybody should be now. */
@@ -474,6 +545,18 @@
         events: { onReady() { if (me.gone) return; me.ready = true; me.vol(loud()); const f = vid.querySelector('iframe'); if (f) f.title = 'Video: ' + (m.title || ''); follow(); }, onStateChange(e) { st = e.data; if (me.gone) return; if (st === 1) { mediaSay(''); lead(true); } if (st === 2 || st === 0) lead(false); }, onError(e) { bad(YT_WHY[e.data] || 'The video did not open.'); } } }); }, () => bad('YouTube does not open on this internet connection.'));
       return me;
     }
+    /** A film file from a publisher who gives it free (Voice of America): the browser plays it, with its own buttons. It stops at the end of the clip. */
+    function film(m) {
+      inn.classList.add('has-vid'); vid.hidden = false; vid.innerHTML = '<div class="cv-yt"><video controls playsinline preload="metadata"></video></div><div class="cv-vb">' + credit(m) + (teach ? '<button type="button" class="cv-b soft" data-m="again">' + I.reset + '<span>From the start</span></button>' : '') + volume() + '</div><div class="cv-msay" role="status"></div>';
+      const a = vid.querySelector('video'), from = m.start || 0; a.setAttribute('aria-label', 'Video: ' + (m.title || '')); a.volume = loud() / 100;
+      const me = { m, ready: false, time: () => me.ready ? a.currentTime : from, playing: () => !a.paused, play() { const p = a.play(); if (p) p.catch(() => {}); }, pause: () => a.pause(), seek(s) { if (me.ready) a.currentTime = s; }, vol: n => { a.volume = n / 100; }, end() { clearTimeout(me.t); clearTimeout(me.lt); me.gone = true; a.pause(); a.removeAttribute('src'); a.load(); } };
+      a.addEventListener('loadedmetadata', () => { if (me.gone) return; me.ready = true; if (from) a.currentTime = from; follow(); });
+      a.addEventListener('play', () => { if (m.end && a.currentTime >= m.end - .3) a.currentTime = from; });
+      a.addEventListener('timeupdate', () => { if (m.end && a.currentTime >= m.end && !a.paused) a.pause(); });
+      a.addEventListener('playing', () => { if (me.gone) return; mediaSay(''); lead(true); }); a.addEventListener('pause', () => { if (!me.gone && !a.seeking) lead(false); }); a.addEventListener('seeked', () => { if (!me.gone && P === me && P.want) lead(!a.paused); });
+      a.addEventListener('error', () => { if (!me.gone && P === me) mediaSay('The film did not open on this internet connection.' + (teach ? ' Read the script aloud, and tell the director which lesson it was.' : ' Your teacher can help.')); });
+      a.src = m.src; return me;
+    }
     function paintOpen() { const e = body.querySelector('.cv-openpod'); if (e) e.hidden = !(P && P.shut !== false); }
     function cast(m) {
       const own = !/^https:/.test(m.src), a = new Audio(); a.preload = 'metadata'; a.src = own ? mediaOf(m.src) : m.src; a.volume = loud() / 100; const from = m.start || 0;
@@ -492,9 +575,9 @@
     /* The live connection says when something changed. Without it (or when a message was lost) this asks by itself: often only while there is no live connection. */
     let asked = Date.now(); const clockT = teach ? setInterval(used, 5000) : 0; pollT = setInterval(() => { const up = o.live && o.live() && !lost; if (document.hidden || Date.now() - asked < (up ? 20000 : 2900)) return; asked = Date.now(); if (!homeList) load(); }, 1000);
     if (o.home) homePage(); else load();
-    return { poke(rev) { if (homeList || HW || rev && V && V.open && rev <= V.rev) return; load(); }, stop() { dead = true; clearInterval(clockT); player(null); clearTimeout(tickT); clearInterval(pollT); clearTimeout(saveT); clearTimeout(nudgeT); removeEventListener('online', online); document.removeEventListener('visibilitychange', seen); removeEventListener('pointermove', mv); removeEventListener('pointerup', up); removeEventListener('pointercancel', cancel); if (dr) dr.remove(); root.innerHTML = ''; }, view: () => V, slides: o.slides, v: VER,
+    return { poke(rev) { if (homeList || HW || rev && V && V.open && rev <= V.rev) return; load(); }, stop() { dead = true; if (watch) watch.disconnect(); removeEventListener('mousemove', panMove); removeEventListener('mouseup', panEnd); clearInterval(clockT); player(null); clearTimeout(tickT); clearInterval(pollT); clearTimeout(saveT); clearTimeout(nudgeT); removeEventListener('online', online); document.removeEventListener('visibilitychange', seen); removeEventListener('pointermove', mv); removeEventListener('pointerup', up); removeEventListener('pointercancel', cancel); if (dr) dr.remove(); root.innerHTML = ''; }, view: () => V, slides: o.slides, v: VER,
       /** Somebody is in the middle of something here: moving a tile, typing, listening, an answer on its way, homework, an opinion task tried out. Then a newer player waits. */
-      busy: () => !!(drag || checking || sending || busy || sel || Object.keys(pend).length || HW || homeList || tryIt && V && V.open && tryIt === tkey(V) || P && (P.playing() || P.want && P.want.on || P.m.kind !== 'youtube' && P.shut === false) || Date.now() - typed < 4000) };
+      busy: () => !!(drag || checking || sending || busy || sel || Object.keys(pend).length || HW || homeList || tryIt && V && V.open && tryIt === tkey(V) || P && (P.playing() || P.want && P.want.on || P.shut === false) || Date.now() - typed < 4000) };
   }
   window.IFCanvas = { mount, v: VER, needs: 4 };   // needs: raise it, with CVFIT in me/app.js, when mount asks the page for something new
 })();

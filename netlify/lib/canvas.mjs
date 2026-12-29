@@ -12,7 +12,7 @@ import { createHash, randomBytes } from 'node:crypto';
 
 export const TRIES = 3;
 /** The version of me/canvas.js and me/canvas.css. Raise it here, in me/canvas.js and in me/app.js (CVER) with every change of the player. */
-export const PLAYER = '7';
+export const PLAYER = '8';
 /** Every answer names the player that belongs to this server; the page loads it when it has another one (pv = the page's own version).
     Pages from before 29 Dec 2026 send no pv and cannot do that, so there the teacher reads above the task what to do. */
 export function stamp(r, pv, staff) {
@@ -40,7 +40,7 @@ export function studentStep(st, seed) {
   if (st.listen) o.listen = pick(st.listen, ['audio', 'plays']);
   if (st.media) o.media = pick(st.media, MEDIA);
   if (st.type === 'cover') Object.assign(o, pick(st, ['lead', 'goals']));
-  if (st.type === 'match') { o.left = st.left.map(x => pick(x, ['id', 't', 'img', 'audio'])); o.right = mix(st.right, s).map(x => ({ id: token(s, x.id), t: x.t })); o.reuse = !!st.reuse; }
+  if (st.type === 'match') { o.left = st.left.map(x => pick(x, ['id', 't', 'img', 'alt', 'audio'])); o.right = (st.lines ? st.right : mix(st.right, s)).map(x => ({ id: token(s, x.id), t: x.t })); o.reuse = !!st.reuse; if (st.lines) o.lines = true; if (st.pics) o.pics = true; }   // lines: both columns stay as they are in the book
   if (st.type === 'gap') { o.items = st.items.map(x => pick(x, ['id', 't'])); if (st.bank) o.bank = mix(st.bank, s); if (st.box) o.box = mix(st.box, s); }
   if (st.type === 'order') o.items = st.items.map(x => ({ ...pick(x, ['id', 'hint']), tiles: mix(x.tiles, s + x.id) }));
   if (st.type === 'sort') { o.cols = st.cols.map(x => pick(x, ['id', 't'])); o.items = mix(st.items, s).map(x => pick(x, ['id', 't'])); }
@@ -81,9 +81,18 @@ function answersFor(st, k, seed) {
 
 /** Long tasks come in small sets of up to four, so a phone shows one set without scrolling. Each set of places comes with its own
     tiles, in mixed order; which tile belongs where is not said. Worked out here, because only the server knows the key. */
+/** Words and meanings are matched with arrows (director, 29 Dec 2026): both columns stand still and the teacher shows one arrow at a
+    time. This holds for every matching step of up to eight pairs without pictures; "lines": false in lesson.json keeps the older form. */
+export function arrowsFor(lesson, key) {
+  return { ...lesson, steps: lesson.steps.map(st => {
+    if (st.type !== 'match' || st.lines !== undefined || st.pics || st.reuse || st.left.length > 8 || st.right.length > 9 || st.left.some(x => x.img || x.audio)) return st;
+    const P = ((key.steps || {})[st.id] || {}).pairs || {}, same = st.left.filter((l, i) => st.right[i] && list(P[l.id])[0] === st.right[i].id).length;
+    return { ...st, lines: true, right: same > st.left.length / 2 ? mix(st.right, lesson.id + st.id) : st.right };   // answers that stand in a row give themselves away
+  }) };
+}
 export function setsOf(st, k, seed) {
   const s = seed + '|' + st.id, cut = (l, max) => { const n = Math.ceil(l.length / max), out = []; for (let i = 0, at = 0; i < n; i++) { const size = Math.ceil((l.length - at) / (n - i)); out.push(l.slice(at, at + size)); at += size; } return out; };
-  if (st.type === 'match' && !st.reuse && k.pairs && st.left.length > 4) {
+  if (st.type === 'match' && !st.reuse && !st.lines && !st.pics && k.pairs && st.left.length > 4) {
     const tile = {}, place = (l, seen) => { for (const r of list(k.pairs[l] || [])) { if (seen.has(r)) continue; seen.add(r); if (tile[r] === undefined || place(tile[r], seen)) { tile[r] = l; return true; } } return false; }; st.left.forEach(x => place(x.id, new Set()));
     const sets = cut(st.left.map(x => x.id), 4), spare = st.right.filter(r => tile[r.id] === undefined).map(r => r.id);
     return sets.map((left, i) => ({ left, tiles: mix(st.right, s).filter(r => left.includes(tile[r.id]) || spare.indexOf(r.id) % sets.length === i).map(r => token(s, r.id)) }));
@@ -101,6 +110,8 @@ const MARKED = ['match', 'gap', 'order', 'sort', 'choice'];
 export const isMarked = t => MARKED.includes(t);
 /** open: true = a question of opinion (a sort without right answers): collected, never marked. */
 const marked = st => isMarked(st.type) && !st.open;
+/** The answers are open for everyone. With arrows that is only after the last one: until then students go on matching. */
+const closed = (S, st) => marked(st) && (st.lines ? (S.shown[st.id] || 0) >= st.left.length : !!S.shown[st.id]);
 /** Every answer slot of a step: used to clean, to mark and to count. */
 export function slots(st) {
   if (st.type === 'match') return st.left.map(x => x.id);
@@ -223,6 +234,7 @@ export async function canvas(ctx, body, want = {}) {
         if (body.op === 'go') { if (S.at !== at) { S.timer = null; S.play = null; S.board = null; S.since = now; } S.at = at; S.max = Math.max(S.max, at); S.wait = false; if (st.type === 'roles' && !(S.groups || {})[st.id]) deal(S, st, keyOf(st).cards.length, here); }
         else if (body.op === 'reveal') {
           if (st.type === 'reveal') { const c = S.shown[st.id] = S.shown[st.id] || {}; if (body.card) { if (!st.cards.some(x => x.id === body.card)) throw no('card'); c[body.card] = 1; } else st.cards.forEach(x => { c[x.id] = 1; }); }
+          else if (st.type === 'match' && st.lines) { const all = st.left.length, n = Number.isInteger(body.n) ? body.n : all; S.shown[st.id] = Math.max(S.shown[st.id] || 0, Math.min(all, Math.max(1, n), (S.shown[st.id] || 0) + 1)); if (body.n === undefined) S.shown[st.id] = all; S.board = null; }   // arrows, one at a time; n = which one, so a double tap shows only one
           else { S.shown[st.id] = 1; S.board = null; }
         }
         else if (body.op === 'show') { if (st.type !== 'write' || !/^[\w:.@-]{1,80}$/.test(body.uid || '')) throw no('show'); S.quote = S.quote || {}; if (S.quote[st.id] === body.uid) delete S.quote[st.id]; else S.quote[st.id] = body.uid; }
@@ -261,7 +273,7 @@ export async function canvas(ctx, body, want = {}) {
   if (body) {
     const i = find(body.step), st = steps[i]; if (hw ? !(S.home || {})[st.id] : i > S.max) throw no('step', 404);
     if (body.op === 'look' && hw) ;   // opening a homework task
-    else if (body.ep !== epoch(S, st.id, me.uid)) said = 'reset'; else if (S.shown[st.id] && marked(st)) said = 'closed';
+    else if (body.ep !== epoch(S, st.id, me.uid)) said = 'reset'; else if (closed(S, st)) said = 'closed';
     else rec = await change(store, ak, R => {
       R = R || { n: me.name, first: now, st: {} }; R.n = me.name; R.seen = now;
       let r = own(R.st, st.id); if (!r || r.ep !== body.ep) r = { ep: body.ep, seq: 0, tries: 0 };
@@ -283,7 +295,8 @@ export async function canvas(ctx, body, want = {}) {
   const out = { open: true, rev: S.rev, now, lesson: { id, title: L.lesson.title, unit: L.lesson.unit, level: L.lesson.level }, at: hw ? 0 : way.indexOf(steps[S.at]), of: hw ? 1 : way.length, hw: hw ? st.home : undefined, home: homework(S, L, rec, me.uid), wait: !hw && !!S.wait, single: !!S.single, timer: hw ? null : S.timer || null, play: hw ? null : S.play || null, ep, step: { ...studentStep(st, seed), sets: marked(st) ? setsOf(st, k, seed) : undefined }, said };
   out.mine = r ? { a: r.a, seq: r.seq, tries: r.tries, m: r.m || null, done: !!r.done } : { seq: 0, tries: 0, m: null, done: false };
   if (S.board && S.board.step === st.id && !S.shown[st.id]) out.board = boardOf(st, S.board.a, S.sid + '|teacher');
-  if (S.shown[st.id] && marked(st)) { out.answers = answersFor(st, k, seed); out.mine.m = mark(st, k, (r || {}).a || {}, seed); }
+  if (S.shown[st.id] && st.lines && !closed(S, st)) out.arrows = Object.fromEntries(st.left.slice(0, S.shown[st.id]).map(l => [l.id, answersFor(st, k, seed).pairs[l.id]]));   // only the arrows that the teacher has shown
+  if (closed(S, st)) { out.answers = answersFor(st, k, seed); out.mine.m = mark(st, k, (r || {}).a || {}, seed); }
   if (st.type === 'reveal') out.backs = Object.fromEntries(Object.keys(S.shown[st.id] || {}).map(c => [c, backsOf(st, k)[c] || '']));
   if (S.single && st.again) { const b = own(rec.st, st.again); if (b && b.ep === epoch(S, st.again, me.uid) && b.a != null) out.before = b.a; }
   if (st.type === 'roles' && S.single) { const [a, b] = swapOf(S, st, k.cards); out.role = { ...k.cards[a], group: 0, with: [{ n: 'your teacher', as: k.cards[b].name }] }; }
@@ -318,7 +331,7 @@ export function blobStores(getStore) {
     },
     lessons: {
       async list() { return (await C.get('index', { type: 'json' })) || []; },
-      async get(id) { const [lesson, key] = await Promise.all([C.get(id + '/lesson.json', { type: 'json' }), C.get(id + '/key.json', { type: 'json' })]); return lesson && key ? { lesson, key } : null; },
+      async get(id) { const [lesson, key] = await Promise.all([C.get(id + '/lesson.json', { type: 'json' }), C.get(id + '/key.json', { type: 'json' })]); return lesson && key ? { lesson: arrowsFor(lesson, key), key } : null; },
       async media(id, f) { return /^[\w.-]{1,80}$/.test(f) ? C.get(id + '/media/' + f, { type: 'arrayBuffer' }) : null; }
     }
   };
