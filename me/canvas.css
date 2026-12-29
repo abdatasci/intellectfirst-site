@@ -295,11 +295,12 @@ li.cv-ghost{display:flex;align-items:center}li.cv-ghost button{display:none}
 @container cv (max-width:760px){.cv-b.soft[data-b=reset]:not(.sure) span,.teach .cv-bar .cv-b.soft[data-b=guide] span{display:none}.teach .cv-bar{flex-wrap:nowrap}.teach .cv-bar .cv-b.soft,.teach .cv-bar .cv-ib.wide{padding-inline:9px;min-width:44px}.teach .cv-bar{gap:2px;padding-inline:12px}.cv-bar .cv-b i{font-style:normal}}
 @container cv (max-width:430px){   /* the teacher's bar on a phone: everything fits in one row, so Next is never cut off */
   .teach .cv-bar{gap:2px;padding-inline:6px;justify-content:space-between}.teach .cv-bar .cv-ib,.teach .cv-bar .cv-b.soft{width:auto;min-width:40px;padding-inline:5px}.teach .cv-bar [data-b=next]{min-width:48px;padding-inline:8px}
-  .teach .cv-bar [data-b=class] span{max-width:4.6em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cv-tm.on{padding:0 6px;gap:0}.cv-tm.on svg{display:none}
+  .teach .cv-bar [data-b=class] span{max-width:4.6em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cv-tm.on{padding:0 6px;gap:0}.cv-bar .cv-tm.on svg{display:none!important}
   .teach .cv-bar .cv-b.soft.sure{width:auto;padding-inline:10px;white-space:nowrap}
   .teach .cv-bar [data-b=list] svg,.teach .cv-bar [data-b=next] span,.teach .cv-bar [data-b=class] i,.teach .cv-bar:has(.sure) [data-b=class] span,.teach .cv-bar:has(.cv-tm.on) .cv-b.soft[data-b=class] span,.teach .cv-bar:has(.cv-tm.on) [data-b=prev],.teach .cv-bar:has(.sure) :is([data-b=show],[data-b=guide],[data-b=time]){display:none!important}
 }
-@container cv (max-width:365px){.teach .cv-bar [data-b=prev]{display:none}.teach .cv-bar [data-b=class] span{max-width:3.9em}.teach .cv-bar .cv-b.soft{padding-inline:4px}}   /* "All steps" goes back too */
+@container cv (max-width:365px){.teach .cv-bar [data-b=prev]{display:none}.teach .cv-bar [data-b=class] span{max-width:3.9em}.teach .cv-bar .cv-b.soft{padding-inline:4px}.teach .cv-bar .cv-tm.on{padding:0 4px}.teach .cv-bar .cv-tm b{font-size:17px}}   /* "All steps" goes back too */
+@container cv (max-width:325px){.teach .cv-bar{gap:0;padding-inline:4px}.teach .cv-bar .cv-ib,.teach .cv-bar .cv-b.soft{min-width:36px;padding-inline:2px}}
 @container cv (max-width:560px) and (max-height:560px){   /* a small phone: the film takes nearly all the room, so the film and the task scroll together */
   .has-vid .cv-mid{display:block;overflow:auto;overscroll-behavior:contain}.has-vid .cv-body{overflow:visible}
 }
