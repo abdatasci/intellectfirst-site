@@ -291,7 +291,7 @@
     mo.addEventListener('toggle', place); addEventListener('resize', place); addEventListener('scroll', place, { passive: true });
     document.addEventListener('click', function (e) { if (mo.open && !mo.contains(e.target)) mo.open = false; }); })();
   function setNav(k) { document.querySelectorAll('.nav a').forEach(function (a) { a.classList.toggle('on', a.dataset.nav === k); }); var mo = document.getElementById('navMore'); if (mo) { mo.open = false; mo.classList.toggle('on', !!mo.querySelector('a.on')); } }
-  var BOOK_NAMES = { 'b-yl-starters': 'IF Young Learners: Starters', 'b-yl-movers': 'IF Young Learners: Movers', 'b-yl-flyers': 'IF Young Learners: Flyers', 'b-ff': 'Family and Friends (Oxford)', 'b-ff1': 'Family and Friends 1 (Oxford)', 'b-ff2': 'Family and Friends 2 (Oxford)', 'b-ff3': 'Family and Friends 3 (Oxford)', 'b-yl': 'Fun for Starters / Movers (Cambridge)', 'b-ef-a0': 'English File Beginner (A0)', 'b-ef-b1p': 'English File Intermediate Plus (B1+)', 'b-ef-c1p': 'English File Advanced Plus (C1+)', 'b-flyers': 'A2 Flyers (Fun for Flyers)', 'b-starters': 'Pre A1 Starters (Fun for Starters)', 'b-movers': 'A1 Movers (Fun for Movers)', 'b-ownit2': 'Own It! 2 (Cambridge) · PET', 'b-pet': 'B1 Preliminary (PET)', 'b-ket': 'A2 Key (KET)', 'b-gold-b2': 'Gold Experience B2', 'b-teens-b1': 'English for Teens 13–15 (B1–B2)',
+  var BOOK_NAMES = { 'b-ge-b1p': 'IF General English B1+', 'b-yl-starters': 'IF Young Learners: Starters', 'b-yl-movers': 'IF Young Learners: Movers', 'b-yl-flyers': 'IF Young Learners: Flyers', 'b-ff': 'Family and Friends (Oxford)', 'b-ff1': 'Family and Friends 1 (Oxford)', 'b-ff2': 'Family and Friends 2 (Oxford)', 'b-ff3': 'Family and Friends 3 (Oxford)', 'b-yl': 'Fun for Starters / Movers (Cambridge)', 'b-ef-a0': 'English File Beginner (A0)', 'b-ef-b1p': 'English File Intermediate Plus (B1+)', 'b-ef-c1p': 'English File Advanced Plus (C1+)', 'b-flyers': 'A2 Flyers (Fun for Flyers)', 'b-starters': 'Pre A1 Starters (Fun for Starters)', 'b-movers': 'A1 Movers (Fun for Movers)', 'b-ownit2': 'Own It! 2 (Cambridge) · PET', 'b-pet': 'B1 Preliminary (PET)', 'b-ket': 'A2 Key (KET)', 'b-gold-b2': 'Gold Experience B2', 'b-teens-b1': 'English for Teens 13–15 (B1–B2)',
     'b-speak-a2b1': 'IF Speak A2–B1', 'b-conv-b2': 'IF Conversation B2 · new', 'b-teensbook-a2b1': 'IF Teens A2–B1 · Coursebook lessons', 'b-tourism': 'IF Tourism and Hospitality · Coursebook lessons', 'b-ifge-c1': 'IF General English C1 · Video lessons', 'b-ifge-a1': 'IF General English A1 · Video lessons', 'b-ifge-a2': 'IF General English A2 · Video lessons', 'b-ifge-b1': 'IF General English B1 · Video lessons', 'b-ifge-b1p': 'IF General English B1+ · Video lessons', 'b-ifge-b2': 'IF General English B2 · Video lessons', 'b-pet-teens': 'IF PET Teens B1+ · Video and article lessons', 'b-eslb-a1': 'IF Conversation A1', 'b-eslb-a2': 'IF Conversation A2', 'b-eslb-a2b1-biz': 'IF Conversation A2–B1 Business', 'b-eslb-b1': 'IF Conversation B1', 'b-eslb-b1b2-teen': 'IF Conversation B1–B2 Teens',
     'b-eslb-b2': 'IF Conversation B2 · old slides', 'b-eslb-b2c1': 'IF Conversation B2–C1', 'b-eslb-c1': 'IF Conversation C1', 'b-eslb-c1c2': 'IF Conversation C1–C2' };
   function bookOf(id) { return ((ME && ME.books) || []).filter(function (b) { return b.id === id; })[0] || (BOOK_NAMES[id] ? { id: id, title: BOOK_NAMES[id] } : /^b-(ge|ef|teens)-[a-c][0-2]$/.test(id || '') ? { id: id, title: { ge: 'IF General English ', ef: 'English File ', teens: 'IF Teens ' }[id.split('-')[1]] + id.split('-')[2].toUpperCase() } : undefined); }
@@ -1654,7 +1654,7 @@
     el.innerHTML = '<section class="panel wide" style="margin-top:18px"><h3 style="margin:0">Lessons and slides</h3><p class="small"><span class="spin"></span></p></section>';
     try {
       var c = ((await api('classroom')).classes || []).filter(function (x) { return x.id === cid; })[0];
-      var idx = await lessonsIndex(), byBook = {}; idx.decks.forEach(function (d) { (byBook[d.book] = byBook[d.book] || []).push(d); });
+      var idx = await lessonsIndex(), byBook = Object.assign({}, idx.live); idx.decks.forEach(function (d) { (byBook[d.book] = byBook[d.book] || []).push(d); });
       var bk = c && (c.deckBook && byBook[c.deckBook] ? c.deckBook : c.bookId && byBook[c.bookId] ? c.bookId : ''), list = bk ? byBook[bk] : [], taught = (c && c.taught) || {};
       ((c && c.deckBooks) || []).forEach(function (x) { if (x !== bk && byBook[x]) list = list.concat(byBook[x]); });   // several lesson books (12 Dec 2026)
       var lib = '<a class="btn ghost sm" href="#/classroom/library">📚 Library</a>';
@@ -1662,13 +1662,13 @@
       var ids = list.map(function (d) { return d.id; }), li = ids.indexOf(c.lastDeck), undone = function (d) { return !taught[d.id]; };
       var next = (li >= 0 && list.slice(li + 1).filter(undone)[0]) || list.filter(undone)[0];
       var ld = li >= 0 ? list[li] : null, lp = ld && c.pos ? +c.pos[ld.id] : 0, cont = ld && lp > 1 && lp < ld.slides ? ld : null;
-      var done = list.filter(function (d) { return taught[d.id]; }).length, bkt = bookOf(bk), url = function (d) { return '#/present/' + esc(d.id) + '/' + esc(cid); };
+      var done = list.filter(function (d) { return taught[d.id]; }).length, bkt = bookOf(bk), url = function (d) { return deckUrl(d, cid); };
       el.innerHTML = '<section class="panel wide" style="margin-top:18px"><div class="row" style="justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px"><h3 style="margin:0">Lessons and slides</h3><span class="small">' + esc(bkt ? bkt.title.replace(/\s*\(.*\)$/, '') : bk) + ' · ' + done + ' of ' + list.length + ' done</span></div>' +
         '<div class="row" style="gap:8px;flex-wrap:wrap;margin:12px 0">' +
         (cont ? '<a class="btn sm" href="' + url(cont) + '">▶ Continue: ' + esc(cont.unit) + ' ' + esc(cont.title) + ' · slide ' + lp + '</a>' : '') +
         (next ? '<a class="btn ' + (cont ? 'ghost ' : '') + 'sm" href="' + url(next) + '">' + (cont ? '' : '▶ ') + 'Present next: ' + esc(next.unit) + ' ' + esc(next.title) + '</a>' : '') +
         '<a class="btn ghost sm" href="#/room/' + esc(cid) + '">🎥 Join online lesson</a>' + lib + '</div>' +
-        '<details class="clsdecks"><summary class="small" style="cursor:pointer;font-weight:700">All lessons in this book (' + list.length + ')</summary><div class="decks" style="margin-top:10px">' + list.map(function (d) { var t = taught[d.id]; return '<a class="deck' + (t ? ' done' : '') + '" href="' + url(d) + '"><b>' + (t ? '✓' : esc(d.unit)) + '</b><span>' + (t ? esc(d.unit) + ' · ' : '') + esc(d.title) + '</span><small>' + (t === 'earlier' ? 'Done earlier' : t ? 'Done ' + esc(t.slice(8) + '.' + t.slice(5, 7)) : d.slides + (d.min ? ' slides · ' + d.min + ' min' : ' slides') + '') + '</small></a>'; }).join('') + '</div></details>' +
+        '<details class="clsdecks"><summary class="small" style="cursor:pointer;font-weight:700">All lessons in this book (' + list.length + ')</summary><div class="decks" style="margin-top:10px">' + list.map(function (d) { var t = taught[d.id]; return '<a class="deck' + (t ? ' done' : '') + '" href="' + url(d) + '"><b>' + (t ? '✓' : esc(d.unit)) + '</b><span>' + (t ? esc(d.unit) + ' · ' : '') + esc(d.title) + '</span><small>' + (t === 'earlier' ? 'Done earlier' : t ? 'Done ' + esc(t.slice(8) + '.' + t.slice(5, 7)) : deckSize(d)) + '</small></a>'; }).join('') + '</div></details>' +
         '<p class="small" style="margin-top:8px">Presenting a lesson from here ticks it ✓ for this class and remembers the slide you stop at.</p></section>';
     } catch (e) { el.innerHTML = ''; }
   }
@@ -1798,7 +1798,7 @@
   /* ---------- IF Online Classroom: online lessons (Jitsi) + lesson slides (view-only) ---------- */
   var LESSONS = null, CKEYS = {}, VIEWER = null;
   var BOOKS_ORDER = ['b-speak-a2b1', 'b-conv-b2', 'b-teensbook-a2b1', 'b-tourism', 'b-ifge-a1', 'b-ifge-a2', 'b-ifge-b1', 'b-ifge-b1p', 'b-ifge-b2', 'b-ifge-c1', 'b-teens-a2', 'b-teens-b1', 'b-ef-a0', 'b-ef-a1', 'b-ef-a2', 'b-ef-b1', 'b-ef-b1p', 'b-ef-b2', 'b-ef-c1', 'b-ef-c1p', 'b-gold-b2', 'b-teens-b2', 'b-ge-a1', 'b-ge-a2', 'b-ge-b1', 'b-ge-b2', 'b-ge-c1', 'b-ge-c2', 'b-wl', 'b-starters', 'b-movers', 'b-flyers', 'b-ket', 'b-ownit2', 'b-pet', 'b-pet-teens', 'b-ielts', 'b-giu', 'b-eslb-a1', 'b-eslb-a2', 'b-eslb-a2b1-biz', 'b-eslb-b1', 'b-eslb-b1b2-teen', 'b-eslb-b2', 'b-eslb-b2c1', 'b-eslb-c1', 'b-eslb-c1c2'];
-  var REPLACED_BY = { 'b-teens-a2': 'b-teensbook-a2b1', 'b-ge-a2': 'b-speak-a2b1', 'b-ge-b2': 'b-conv-b2' };   // AI-written slides and coursebook give way to the IF coursebook and its lessons (the app course stays)
+  var REPLACED_BY = { 'b-teens-a2': 'b-teensbook-a2b1' };   // AI-written slides and coursebook give way to the IF coursebook and its lessons (the app course stays)
   var COURSEBOOKS = { 'b-teens-a2': 1, 'b-ge-a1': 1, 'b-ge-a2': 1, 'b-ge-b1': 1, 'b-ge-b2': 1, 'b-ge-c1': 1, 'b-ge-c2': 1 };   // IF's own courses: online + PDF coursebook
   function meetUrl(c) { return 'https://meet.jit.si/' + encodeURIComponent(c.meet) + '#userInfo.displayName=%22' + encodeURIComponent((ME && ME.profile && ME.profile.name) || '') + '%22'; }
   /** study PDF from /api/school/download/<id>: Telegram's own downloader in the mini-app, a normal download elsewhere */
@@ -1824,11 +1824,16 @@
   }
   /* lessons in book order: 1A, 1B, 2A … 10A (not 10A before 1A), a starter unit first (director, 11 Dec 2026) */
   function unitKey(u) { u = String(u || '').toLowerCase(); if (/^(s|starter|intro|welcome)/.test(u)) return [-1, u]; var m = u.match(/\d+/); return [m ? +m[0] : 999, u.replace(/\d+/, '')]; }
+  /* a lesson without slides opens in the class's online room; every other one opens as slides */
+  function deckUrl(d, cid) { return d.live ? '#/room/' + esc(cid) + '/' + esc(d.id) : '#/present/' + esc(d.id) + '/' + esc(cid); }
+  function deckSize(d) { return d.live ? 'Interactive · 60–90 min' : d.slides + (d.min ? ' slides · ' + d.min + ' min' : ' slides'); }
   async function lessonsIndex() {
     if (!LESSONS) {
       var r = await fetch('/lessons/index.json', { cache: 'no-cache' }); LESSONS = r.ok ? await r.json() : { decks: [] };
       // more decks kept in their own index (12 Dec 2026: Fun for Starters/Movers and Own It! 2 while another session is changing index.json)
       try { var r2 = await fetch('/lessons/index-more.json', { cache: 'no-cache' }); if (r2.ok) { var have = {}; LESSONS.decks.forEach(function (d) { have[d.id] = 1; }); ((await r2.json()).decks || []).forEach(function (d) { if (!have[d.id]) LESSONS.decks.push(d); }); } } catch (e) {}
+      // courses that are only interactive lessons, without slides (29 Dec 2026: General English A0): they show in the classes that use them, never in the library
+      LESSONS.live = {}; try { var r3 = await fetch('/lessons/index-live.json', { cache: 'no-cache' }); if (r3.ok) { var had = {}; LESSONS.decks.forEach(function (d) { had[d.id] = 1; }); ((await r3.json()).decks || []).forEach(function (d) { if (!had[d.id]) { d.live = true; (LESSONS.live[d.book] = LESSONS.live[d.book] || []).push(d); } }); } } catch (e) {}
       // only books whose units are all like 1A, 2B, 10 are re-ordered; others (Starter, Fluency Time …) keep their own order
       var first = {}, plainU = {}; LESSONS.decks.forEach(function (d, i) { if (!(d.book in first)) { first[d.book] = i; plainU[d.book] = true; } if (!/^\d+[a-z]?$/i.test(String(d.unit || ''))) plainU[d.book] = false; });
       LESSONS.decks = LESSONS.decks.map(function (d, i) { return [d, i]; }).sort(function (x, y) {
@@ -1930,7 +1935,7 @@
       : '<div class="empty">' + (staff() ? 'No classes are linked to your account yet.' : 'Your class is not linked yet. Ask the school to check your phone number.') + '</div>');
     /* Director, 2 Dec 2026: each class (or individual student) has its own book pinned at the top, with the lessons
        already taught ticked, for the teacher and the students alike; the whole library stays one search away. */
-    var idx = await lessonsIndex(), byBook = {};
+    var idx = await lessonsIndex(), byBook = Object.assign({}, idx.live);
     /* Director, 11 Dec 2026: the IF coursebook (PDF, re-designed) paired with the class's slides opens from the class card too */
     var libAll = []; try { libAll = (await api('library')).books || []; } catch (e) {}
     var libBooks = libAll.filter(function (b) { return b.ed === 's' && b.deck; });
@@ -1951,13 +1956,14 @@
     var mineBooks = staff() ? [] : studentBooks();
     /* Director, 4 Dec 2026: the teacher chooses the class's book; students see that book (young learners keep the IF course in
        the app as well). Young learners: Family and Friends, Fun for Starters/Movers/Flyers or IF Young Learners. */
+    var dirHere = role() === 'admin' && ME.profile.teacherId === 't-abdoulie';   // a course without slides opens only through the director
     var bookPick = function (c, cur) {
       var t = String(c.label || '').toLowerCase(), yl = (t.match(/starters|movers|flyers/) || [''])[0], list;
       // kids' lessons are book-based only (director, 18 Dec 2026): Fun for Starters/Movers/Flyers and Family and Friends; the IF Young Learners decks are no longer offered
       if (yl) list = [yl === 'flyers' ? 'b-flyers' : yl === 'starters' ? 'b-starters' : 'b-movers'].concat(yl === 'starters' ? ['b-ff1'] : yl === 'movers' ? ['b-ff2', 'b-ff3'] : ['b-ff3', 'b-ff']);
-      else list = Object.keys(byBook).filter(function (b) { return !/^b-(yl-|ff\d*$)/.test(b); });
+      else list = Object.keys(byBook).filter(function (b) { return !/^b-(yl-|ff\d*$)/.test(b) && (!idx.live[b] || dirHere); });
       if (cur && list.indexOf(cur) < 0) list.unshift(cur);
-      var have = (c.deckBooks && c.deckBooks.length ? c.deckBooks : [cur]).filter(Boolean), all = Object.keys(byBook).filter(function (b) { return have.indexOf(b) < 0 && !/^b-yl-/.test(b); });
+      var have = (c.deckBooks && c.deckBooks.length ? c.deckBooks : [cur]).filter(Boolean), all = Object.keys(byBook).filter(function (b) { return have.indexOf(b) < 0 && !/^b-yl-/.test(b) && (!idx.live[b] || dirHere); });
       return '<label class="dd" style="margin-left:auto"><span>Book</span><select data-bookfor="' + esc(c.id) + '">' + (cur ? '' : '<option value="">— choose —</option>') +
         list.map(function (b) { return '<option value="' + esc(b) + '"' + (b === cur ? ' selected' : '') + '>' + esc(bname(b)) + (byBook[b] ? '' : ' (no slides yet)') + '</option>'; }).join('') + '</select></label>' +
         (cur ? '<label class="dd"><span>+ Add a lesson book</span><select data-bookadd="' + esc(c.id) + '" data-have="' + esc(have.join(',')) + '"><option value="">— add —</option>' +
@@ -1965,13 +1971,15 @@
     };
     var bookDrop = function (c, b) { return '<button class="btn ghost sm" style="margin-left:auto" data-bookdrop="' + esc(c.id) + '" data-book="' + esc(b) + '" data-have="' + esc((c.deckBooks || []).join(',')) + '">✕ Remove this book from the class</button>'; };
     /* several lesson books per class (director, 12 Dec 2026): one card per book; the first is the class's main book */
-    /* General English C1 (Adult), 28 Dec 2026: booklet, teacher key and interactive lessons only for the classes the director opened it for
+    /* General English C1, B2 and A2 (Adult), 28 Dec 2026: booklet, teacher key and interactive lessons only for the classes the director opened it for
        (netlify/lib/class-course.mjs; the server decides, this only shows the buttons) */
     var ownCourse = function (c, books) {
-      var b = 'b-ge-c1'; if ((books || []).indexOf(b) < 0) return '';
       var dir = role() === 'admin' && ME.profile.teacherId === 't-abdoulie';
-      if ((c.own || []).indexOf(b) >= 0) return staff() && !c.ownKey ? (c.mine ? '<span class="btn ghost sm off" title="The director opens it for a new teacher or account">🔒 C1 Adult booklet and key: ask the director</span>' : '') : matBtn('ge-c1-booklet', '📘 C1 Adult booklet (PDF)') + (staff() ? matBtn('ge-c1-booklet-key', '🔑 C1 Adult teacher key (PDF)') : '');
-      return dir ? '<button type="button" class="btn gold sm" data-own="' + esc(c.id) + '" data-have="' + esc(books.join(',')) + '">Open the C1 Adult booklet and interactive lessons for this class</button>' : '';
+      return [['b-ge-c2', 'ge-c2', 'C2', 'tests'], ['b-ge-c1', 'ge-c1', 'C1', 'tests'], ['b-ge-b2', 'ge-b2', 'B2', 'tests'], ['b-ge-b1p', 'ge-b1p', 'B1+', 'tests'], ['b-ge-b1', 'ge-b1', 'B1', 'tests'], ['b-ge-a2', 'ge-a2', 'A2', 'tests'], ['b-ge-a1', 'ge-a1', 'A1', 'tests'], ['b-ge-a0', 'ge-a0', 'A0', 'tests']].map(function (o) {
+      var b = o[0], L = o[2] + ' Adult'; if ((books || []).indexOf(b) < 0) return '';
+      if ((c.own || []).indexOf(b) >= 0) return staff() && !c.ownKey ? (c.mine ? '<span class="btn ghost sm off" title="The director opens it for a new teacher or account">🔒 ' + L + ' booklet and key: ask the director</span>' : '') : matBtn(o[1] + '-booklet', '📘 ' + L + ' booklet (PDF)') + (staff() ? matBtn(o[1] + '-booklet-key', '🔑 ' + L + ' teacher key (PDF)') + (o[3] ? matBtn(o[1] + '-tests-key', '📝 ' + L + ' tests with key (PDF, teacher only)') : '') : '');
+      return dir ? '<button type="button" class="btn gold sm" data-own="' + esc(c.id) + '" data-have="' + esc(books.join(',')) + '">Open the ' + L + ' booklet and interactive lessons for this class</button>' : '';
+      }).join('');
     };
     var geMain = function (c) {
       var bk = c.bookId ? bookOf(c.bookId) : null, text = (c.label || '') + ' ' + ((bk && bk.title) || ''), t = text.toLowerCase();
@@ -1980,7 +1988,7 @@
       if (/\b(pet|ket|ielts|fce|cae|preliminary|a2 key|b2 first)\b|business|tourism/.test(t)) return '';            // exam and specialist groups
       var lv = /b1\s*(\+|plus)|intermediate\s*(\+|plus)/.test(t) ? 'b1p' : String((window.IFClass && IFClass.level(text)) || '').toLowerCase();
       if (lv === 'a0') lv = 'a1'; if (!lv) return '';
-      return ['b-ifge-' + lv, 'b-ge-' + lv].concat(lv === 'b1p' ? ['b-ge-b1'] : []).filter(function (x) { return byBook[x]; })[0] || '';
+      return ['b-ifge-' + lv, 'b-ge-' + lv].concat(lv === 'b1p' ? ['b-ge-b1'] : []).filter(function (x) { return byBook[x] && !idx.live[x]; })[0] || '';
     };
     var pinned = [];
     cl.forEach(function (c) {
@@ -2023,22 +2031,22 @@
         '<span class="ifc-foot"><span class="ifc-bk">' + esc(p.books && p.books.length > 1 ? p.books.map(bname).join(' + ') : p.book ? bname(p.book) : 'No book set yet') + '</span>' +
         (p.list.length ? '<span class="pin-p"><span>' + done + ' of ' + p.list.length + ' lessons</span><i><u style="width:' + pct + '%"></u></i></span>' : '') + '</span><span class="ifc-open" aria-hidden="true"></span></summary>' +
         '<div class="pin-b">' + (p.books && p.books.length > 1 ? '<div class="chips" style="margin-bottom:10px">' + p.books.map(function (x) { return '<button type="button" class="chip' + (x === p.book ? ' on' : '') + '" data-bksel="' + esc(p.c.id) + '" data-b="' + esc(x) + '">📘 ' + esc(bname(x)) + '</button>' + (staff() && x !== p.main ? '<button type="button" class="chip" title="Remove this book from the class" data-bookdrop="' + esc(p.c.id) + '" data-book="' + esc(x) + '" data-have="' + esc((p.c.deckBooks || []).join(',')) + '">✕</button>' : ''); }).join('') + '</div>' : '') + '<div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:10px">' +
-        (staff() && cont ? '<a class="btn sm" href="#/present/' + esc(cont.id) + '/' + esc(p.c.id) + '">Continue: ' + esc(cont.unit) + ' ' + esc(cont.title) + ' · slide ' + lp + '</a>' : '') +
-        (next ? '<a class="btn ' + (staff() && cont ? 'ghost ' : '') + 'sm" href="#/present/' + esc(next.id) + '/' + esc(p.c.id) + '">' + (staff() ? 'Present next: ' : 'Next: ') + esc(next.unit) + ' ' + esc(next.title) + '</a>' : '') +
+        (staff() && cont ? '<a class="btn sm" href="' + deckUrl(cont, p.c.id) + '">Continue: ' + esc(cont.unit) + ' ' + esc(cont.title) + ' · slide ' + lp + '</a>' : '') +
+        (next ? '<a class="btn ' + (staff() && cont ? 'ghost ' : '') + 'sm" href="' + deckUrl(next, p.c.id) + '">' + (staff() ? next.live ? 'Open next: ' : 'Present next: ' : 'Next: ') + esc(next.unit) + ' ' + esc(next.title) + '</a>' : '') +
         (p.book && cbFor(p.book) ? (cbFor(p.book).ready ? '<a class="btn gold sm" href="#/books/read/' + esc(cbFor(p.book).id) + '">📖 ' + (staff() ? 'Student’s book' : 'Open my coursebook') + '</a>' : '<span class="btn ghost sm off" title="The PDF is not uploaded yet">📖 Coursebook coming soon</span>') : '') +
         '<a class="btn ' + (next ? 'ghost ' : '') + 'sm" href="#/room/' + esc(p.c.id) + '">▶ ' + 'Join online lesson' + '</a>' +
         /* the course booklet from the class panel: students get the worksheets, teachers also get the separate answer keys (director, 25 Dec 2026) */
         MATERIALS.filter(function (m) { return p.book === m.book || (p.books && p.books.indexOf(m.book) >= 0); }).map(function (m) { return matBtn(m.booklet, '📘 ' + m.title.replace(/^IF (General English )?/, '') + ' booklet (PDF)') + (mayKeys(m.book) ? matBtn(m.booklet + '-key', '🔑 Answer keys (PDF)') : ''); }).join('') +
         ownCourse(p.c, p.books) +
         (staff() ? '<button class="btn ghost sm" data-copy="' + esc(location.origin + '/me/#/room/' + p.c.id) + '">🔗 Student link</button>' + bookPick(p.c, p.main) : '') + '</div>' +
-        (p.list.length ? '<div class="decks">' + p.list.map(function (d) { var t = p.taught[d.id]; return '<a class="deck' + (t ? ' done' : '') + '" href="#/present/' + d.id + '/' + esc(p.c.id) + '"><b>' + (t ? '✓' : esc(d.unit)) + '</b><span>' + (t ? esc(d.unit) + ' · ' : '') + esc(d.title) + '</span><small>' + (t === 'earlier' ? 'Done earlier' : t ? 'Done ' + esc(t.slice(8) + '.' + t.slice(5, 7)) : d.slides + (d.min ? ' slides · ' + d.min + ' min' : ' slides') + '') + '</small></a>'; }).join('') + '</div>' : '<div class="empty">Open any lesson from the library while teaching this class and its book is pinned here.</div>') +
+        (p.list.length ? '<div class="decks">' + p.list.map(function (d) { var t = p.taught[d.id]; return '<a class="deck' + (t ? ' done' : '') + '" href="' + deckUrl(d, p.c.id) + '"><b>' + (t ? '✓' : esc(d.unit)) + '</b><span>' + (t ? esc(d.unit) + ' · ' : '') + esc(d.title) + '</span><small>' + (t === 'earlier' ? 'Done earlier' : t ? 'Done ' + esc(t.slice(8) + '.' + t.slice(5, 7)) : deckSize(d)) + '</small></a>'; }).join('') + '</div>' : '<div class="empty">Open any lesson from the library while teaching this class and its book is pinned here.</div>') +
         '</div></details>';
     }).join('') + '</div>' : '<div class="empty">' + (staff() ? 'No classes are linked to your account yet.' : 'Your class is not linked yet. Ask the school to check your phone number.') + '</div>';
     h += '</div>';
     // the library: two dropdowns (kind of course, book) and a search; changing them redraws only the lesson grid
     var ids = Object.keys(byBook).sort(function (a, b) { return (BOOKS_ORDER.indexOf(a) + 99) % 99 - (BOOKS_ORDER.indexOf(b) + 99) % 99; });
     // kids' lessons are book-based only (director, 18 Dec 2026): the IF Young Learners decks stay only for a class that still has them
-    ids = ids.filter(function (b) { return !/^b-yl-/.test(b) || pinned.some(function (p) { return p.book === b; }); });
+    ids = ids.filter(function (b) { return !idx.live[b]; }).filter(function (b) { return !/^b-yl-/.test(b) || pinned.some(function (p) { return p.book === b; }); });
     /* Director, 3 Dec 2026: a student's classroom shows their own course only (the class book, or the one course they chose) */
     if (!staff()) { var ownB = pinned.map(function (p) { return p.book; }).filter(Boolean); if (!ownB.length) ownB = mineBooks.filter(function (x) { return byBook[x]; }).slice(0, 1); ids = ids.filter(function (b) { return ownB.indexOf(b) >= 0; }); }
     var book = tab && byBook[tab] ? tab : (lsGet('ifc:book') && byBook[lsGet('ifc:book')] ? lsGet('ifc:book') : ids[0]);
@@ -2332,8 +2340,56 @@
     next();
   }
   function stageHtml(d) {
-    return '<div class="pstage" id="pst"><div class="pcw"><canvas id="pc" width="' + d.w + '" height="' + d.h + '"></canvas><canvas id="pdr" width="' + d.w + '" height="' + d.h + '"></canvas></div><button class="pnav l" id="pp" aria-label="Previous">‹</button><button class="pnav r" id="pn" aria-label="Next">›</button><div class="pcount" id="pk"></div></div>' +
+    return '<div class="pstage" id="pst"><div class="pcw"><div class="pzi"><canvas id="pc" width="' + d.w + '" height="' + d.h + '"></canvas><canvas id="pdr" width="' + d.w + '" height="' + d.h + '"></canvas></div></div><button class="pnav l" id="pp" aria-label="Previous">‹</button><button class="pnav r" id="pn" aria-label="Next">›</button><div class="pcount" id="pk"></div></div>' +
       '<div class="pgrid" id="pgd" hidden>' + Array.from({ length: d.slides }, function (_, i) { return '<button data-go="' + (i + 1) + '">' + (i + 1) + '</button>'; }).join('') + '</div>';
+  }
+  /* Zoom on the slides (director, 29 Dec 2026): everybody makes the slide larger for themselves: two fingers, the + and - buttons,
+     Ctrl and the wheel, or the keys + - 0. It is never sent, and it stays when the teacher goes to another slide or clicks.
+     Slide, arrows, pen, pointer and links are one layer, so everything stays where it belongs. A drag moves the enlarged slide. */
+  function slideZoom(pst, o) {
+    var box = pst.querySelector('.pcw'), inn = pst.querySelector('.pzi'); if (!box || !inn) return null;
+    var z = 1, x = 0, y = 0, dead = 0, pin = null, pan = null, L = [1, 1.25, 1.5, 2, 2.5, 3], me = {};
+    var sv = function (d) { return '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>'; };
+    var ui = document.createElement('div'); ui.className = 'pzm'; ui.setAttribute('role', 'group'); ui.setAttribute('aria-label', 'Slide size, only on your screen');
+    ui.innerHTML = '<button type="button" data-z="-" aria-label="Smaller">' + sv('M6 12h12') + '</button><button type="button" data-z="0"></button><button type="button" data-z="+" aria-label="Larger">' + sv('M12 6v12M6 12h12') + '</button><span role="status" aria-live="polite"></span>';
+    pst.appendChild(ui);
+    function rot() { return !!pst.closest('.rot'); }
+    function size() { return [box.clientWidth, box.clientHeight]; }
+    /* a point of the glass in the slide area's own units, also when the page is turned sideways */
+    function pt(cx, cy) { var r = box.getBoundingClientRect(); return rot() ? [cy - r.top, r.right - cx] : [cx - r.left, cy - r.top]; }
+    function draw(say) {
+      var s = size(); x = Math.min(0, Math.max(s[0] * (1 - z), x)); y = Math.min(0, Math.max(s[1] * (1 - z), y)); if (z === 1) x = y = 0;
+      inn.style.transform = z === 1 ? '' : 'translate(' + x + 'px,' + y + 'px) scale(' + z + ')'; pst.classList.toggle('zoomed', z !== 1);
+      var t = Math.round(z * 100) + '%', b = ui.children; b[0].disabled = z === 1; b[2].disabled = z === 3; b[1].innerHTML = '<b>' + t + '</b>' + (z === 1 ? '' : sv('M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5')); b[1].setAttribute('aria-label', 'Fit to the screen. Now ' + t); if (say) b[3].textContent = 'Size ' + t;
+    }
+    function to(n, px, py, say) { n = Math.max(1, Math.min(3, n)); if (Math.abs(n - 1) < .03) n = 1; var s = size(); if (px == null) { px = s[0] / 2; py = s[1] / 2; } x = px - (px - x) * n / z; y = py - (py - y) * n / z; z = n; draw(say); }
+    function step(d) { to(d ? d > 0 ? L.filter(function (q) { return q > z + .02; })[0] || 3 : L.filter(function (q) { return q < z - .02; }).pop() || 1 : 1, null, null, true); }
+    ui.addEventListener('click', function (e) { e.stopPropagation(); var b = e.target.closest('button'); if (!b || b.disabled) return; step({ '-': -1, '+': 1 }[b.dataset.z] || 0); if (b.disabled) ui.children[1].focus(); });
+    function drawing() { return pst.classList.contains('inking'); }
+    function two(e) { var a = pt(e.touches[0].clientX, e.touches[0].clientY), b = pt(e.touches[1].clientX, e.touches[1].clientY); return [Math.max(20, Math.hypot(a[0] - b[0], a[1] - b[1])), (a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; }
+    box.addEventListener('touchstart', function (e) { if (drawing()) return; if (e.touches.length === 2) { var t = two(e); pin = { d: t[0], z: z, x: t[1], y: t[2] }; pan = null; dead = Date.now(); } else if (e.touches.length === 1 && z > 1) pan = { p: pt(e.touches[0].clientX, e.touches[0].clientY), on: false }; }, { passive: true });
+    box.addEventListener('touchmove', function (e) {
+      if (pin && e.touches.length === 2) { if (e.cancelable) e.preventDefault(); var t = two(e); x += t[1] - pin.x; y += t[2] - pin.y; pin.x = t[1]; pin.y = t[2]; to(pin.z * t[0] / pin.d, t[1], t[2]); dead = Date.now(); }
+      else if (pan && e.touches.length === 1) { if (e.cancelable) e.preventDefault(); move(pt(e.touches[0].clientX, e.touches[0].clientY)); }
+    }, { passive: false });
+    function move(p) { if (!pan.on && Math.hypot(p[0] - pan.p[0], p[1] - pan.p[1]) < 6) return; pan.on = true; dead = Date.now(); x += p[0] - pan.p[0]; y += p[1] - pan.p[1]; pan.p = p; draw(); }
+    ['touchend', 'touchcancel'].forEach(function (ev) { box.addEventListener(ev, function (e) { if (pin && e.touches.length < 2) { pin = null; dead = Date.now(); ui.children[3].textContent = 'Size ' + Math.round(z * 100) + '%'; } if (!e.touches.length) pan = null; }); });
+    box.addEventListener('mousedown', function (e) { if (z === 1 || e.button || drawing()) return; pan = { p: pt(e.clientX, e.clientY), on: false }; e.preventDefault(); });
+    function mm(e) { if (pan && !pin) move(pt(e.clientX, e.clientY)); } function mu() { if (pan && pan.on) dead = Date.now(); pan = null; }
+    addEventListener('mousemove', mm); addEventListener('mouseup', mu);
+    box.addEventListener('wheel', function (e) { if (!e.ctrlKey) return; e.preventDefault(); var p = pt(e.clientX, e.clientY); to(z * Math.exp(-Math.max(-40, Math.min(40, e.deltaY)) / 120), p[0], p[1]); }, { passive: false });
+    box.addEventListener('click', function (e) { if (Date.now() - dead < 350) { e.preventDefault(); e.stopPropagation(); } }, true);   // the end of a drag or of two fingers is not a click on the slide
+    function key(e) {
+      if (!pst.isConnected) return removeEventListener('keydown', key, true);
+      if (e.ctrlKey || e.metaKey || e.altKey || !pst.offsetWidth || e.target.closest && e.target.closest('input,textarea,select,[contenteditable],.cv')) return;
+      if (e.key === '+' || e.key === '=') step(1); else if (e.key === '-' || e.key === '_') step(-1); else if (e.key === '0') step(0);
+      else if (z > 1 && /^Arrow/.test(e.key) && (o.arrows || e.shiftKey)) { x += { ArrowLeft: 70, ArrowRight: -70 }[e.key] || 0; y += { ArrowUp: 70, ArrowDown: -70 }[e.key] || 0; draw(); } else return;   // the teacher's arrow keys change the slide; with Shift they move an enlarged one
+      e.preventDefault(); e.stopPropagation();
+    }
+    addEventListener('keydown', key, true);
+    var ro = window.ResizeObserver ? new ResizeObserver(function () { draw(); }) : null; if (ro) ro.observe(box);
+    me.on = function () { return z > 1 || !!pin || Date.now() - dead < 350; }; me.stop = function () { removeEventListener('mousemove', mm); removeEventListener('mouseup', mu); removeEventListener('keydown', key, true); if (ro) ro.disconnect(); ui.remove(); };
+    draw(); return me;
   }
   /* Pen and whiteboard on the slides (director, 29 Nov 2026): a toolbar on the slide with full screen, pen, highlighter,
      eraser, colours, clear and a blank whiteboard. What is drawn stays with its slide while the teacher moves around
@@ -2616,6 +2672,8 @@
         st.forEach(function (_, x) { img(i + '-' + (x + 1)).catch(function () {}); });
       });
     }
+    if (!cv.isConnected) { live = false; var no = function () {}; return { set: no, stop: no, ink: no, allow: no, audio: no, now: function () { return [n, s]; } }; }   // the lesson was changed or left while the files of this one were still loading
+    var ZM = slideZoom(cv.closest('.pstage'), { arrows: !!opts.follow });
     if (opts.follow) {
       ink = inkLayer(d, $('#pst'), opts.fsEl || $('#pst'), function () { return n; }, { view: true, student: !!opts.onInk, emit: opts.onInk, onAllowed: opts.onAllowed });
       ['pp', 'pn', 'pg'].forEach(function (x) { var el = document.getElementById(x); if (el) el.hidden = true; });
@@ -2635,7 +2693,7 @@
           var p = el.play(); if (p && p.catch) p.catch(function () { if (AU.querySelector('.paud-tap')) return; var b = document.createElement('button'); b.className = 'paud-tap'; b.textContent = '🔊 Tap to hear the audio'; b.onclick = function (ev) { ev.stopPropagation(); b.remove(); el.play().catch(function () {}); }; AU.appendChild(b); }); };
         if (el.readyState >= 1) go(); else el.addEventListener('loadedmetadata', go, { once: true });
       };
-      return { set: set, stop: function () { live = false; }, ink: function (m) { if (ink) ink.apply(m); }, allow: function (on) { if (ink) ink.allow(on); }, audio: audio };
+      return { set: set, stop: function () { live = false; if (ZM) ZM.stop(); }, ink: function (m) { if (ink) ink.apply(m); }, allow: function (on) { if (ink) ink.allow(on); }, audio: audio };
     }
     $('#pp').onclick = back; $('#pn').onclick = fwd;
     cv.onclick = function (e) { var a = audHit(e); if (a) return audPlay(a); if (slideXY(cv, e)[0] < 1 / 3) back(); else fwd(); };
@@ -2654,9 +2712,9 @@
     };
     var tx = null, rotT = function () { return !!(cv.closest && cv.closest('.rot')); };   // turned sideways: a swipe along the slide is up/down on the glass
     cv.addEventListener('touchstart', function (e) { tx = rotT() ? e.touches[0].clientY : e.touches[0].clientX; }, { passive: true });
-    cv.addEventListener('touchend', function (e) { if (tx == null) return; var dx = (rotT() ? e.changedTouches[0].clientY : e.changedTouches[0].clientX) - tx; if (Math.abs(dx) > 40) { if (dx < 0) fwd(); else back(); } tx = null; });
+    cv.addEventListener('touchend', function (e) { if (tx == null) return; if (ZM && ZM.on()) { tx = null; return; } var dx = (rotT() ? e.changedTouches[0].clientY : e.changedTouches[0].clientX) - tx; if (Math.abs(dx) > 40) { if (dx < 0) fwd(); else back(); } tx = null; });
     show(n, false, false);
-    return { set: function (i, k) { show(i).then(function () { var go = Math.min(k | 0, stepsOf(n).length); for (var x = 0; x < go; x++) fwd(); }); }, stop: function () { live = false; document.onkeydown = null; }, now: function () { return [n, s]; } };
+    return { set: function (i, k) { show(i).then(function () { var go = Math.min(k | 0, stepsOf(n).length); for (var x = 0; x < go; x++) fwd(); }); }, stop: function () { live = false; document.onkeydown = null; if (ZM) ZM.stop(); }, now: function () { return [n, s]; } };
   }
 
 
@@ -2664,7 +2722,21 @@
      The teacher picks a deck and moves through it; every student's slides follow (Ably channel class:<room>, rewind 1
      so late joiners land on the current slide). Video: JaaS embedded when set up, otherwise the call opens in its own window. */
   var ROOM = null;
-  function loadJs(src) { return new Promise(function (ok, no) { if (document.querySelector('script[src="' + src + '"]')) return ok(); var t = document.createElement('script'); t.src = src; t.onload = ok; t.onerror = no; document.head.appendChild(t); }); }
+  var JSP = {};   // files that are loaded or on their way; one that failed is asked for again next time
+  function loadJs(src) { return JSP[src] || (JSP[src] = new Promise(function (ok, no) { if (document.querySelector('script[src="' + src + '"]')) return ok(); var t = document.createElement('script'); t.src = src; t.onload = ok; t.onerror = function (e) { delete JSP[src]; t.remove(); no(e); }; document.head.appendChild(t); })); }
+  /* The lesson player's version (29 Dec 2026). The server names the one that belongs to it (PLAYER in netlify/lib/canvas.mjs) in every
+     answer; a page that was opened before a release then loads the new player by itself, so nobody teaches with an old one.
+     CVFIT: what this page gives a player (the call of mount in openCanvas). A player that needs more has a higher number in
+     "needs"; then this page keeps the player it has and the teacher is asked to reload. */
+  var CVER = '8', CVFIT = 4, CVP = {};
+  async function loadCanvas() {   // the player of version CVER, or the one this page already has
+    var v = CVER, src = '/me/canvas.js?v=' + v, last = window.IFCanvas; if (CVP[v]) return CVP[v];
+    try { await loadJs(src); } catch (e) { if (!last) throw e; }
+    var got = window.IFCanvas; if (got && got.v && (got.needs || 0) <= CVFIT) CVP[got.v] = got; else if (last) window.IFCanvas = last;
+    if (!CVP[v]) { delete JSP[src]; document.querySelectorAll('script[src="' + src + '"]').forEach(function (t) { t.remove(); }); }   // not the one that was asked for: ask again next time
+    return CVP[v] || last || got;
+  }
+  function canvasCss(v) { var l = document.getElementById('cv-css'), h = '/me/canvas.css?v=' + v; if (!l) { l = document.createElement('link'); l.id = 'cv-css'; l.rel = 'stylesheet'; document.head.appendChild(l); } if (l.getAttribute('href') !== h) l.href = h; }
   // full screen that also works on iPhone/iPad (they have no full-screen for pages): the element then covers the window (.fsx)
   /* phones (director, 12 Dec 2026): full-screen slides turn sideways when the phone is held upright, so a 16:9 slide
      fills the screen; the Telegram Mini App cannot turn itself, so the page turns (.rot). Taps are mapped back (slideXY). */
@@ -2713,7 +2785,7 @@
       chat: sv('<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"/>'), re: sv('<path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/>'), sz: sv('<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>'), min: sv('<path d="M5 12h14"/>'), rec: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.5" fill="#ff5a5f"/></svg>', stop: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/></svg>' };
     var c = L.class, teach = L.teacher, idx = await lessonsIndex(), R = ROOM = { deck: null, id: null, client: null, ch: null, jitsi: null };
     var bkOfClass = (ME.books || []).filter(function (b) { return b.id === c.bookId; })[0];
-    var decks = idx.decks.slice(), mineFirst = decks.filter(function (d) { return c.deckBook ? d.book === c.deckBook : bkOfClass && bookOf(d.book) && bookOf(d.book).title === bkOfClass.title; });
+    var decks = idx.decks.concat.apply(idx.decks, [c.deckBook].concat(c.deckBooks || []).filter(function (b, i, l) { return idx.live[b] && l.indexOf(b) === i; }).map(function (b) { return idx.live[b]; })), mineFirst = decks.filter(function (d) { return c.deckBook ? d.book === c.deckBook : bkOfClass && bookOf(d.book) && bookOf(d.book).title === bkOfClass.title; });
     var bookName = function (k) { var b = bookOf(k); return b ? b.title : k; };
     view.innerHTML = '<div class="room" id="room"><div class="rmain"><div class="pvbar"><a class="btn ghost sm" href="#/classroom">← IF Online Classroom</a><div class="ptitle"><small>Online lesson</small><b>' + esc(c.label) + '</b></div><span class="spacer"></span>' +
       (teach ? '<div class="rpick"><input class="inp sm" id="rdq" autocomplete="off" placeholder="🔍 Search slides: book, unit or title"><div class="rdl" id="rdl" hidden></div></div><button type="button" class="btn ghost sm" id="rnext" hidden title="Open the next lesson of this book">Next lesson ▸</button>' : '<span class="tag" id="rstate">Waiting for the teacher’s slides…</span>') +
@@ -3002,7 +3074,7 @@
       R.inkCh.publish('ink', out ? { op: 'ptr', deck: R.id, hide: 1 } : { op: 'ptr', deck: R.id, x: Math.round(x * 1000) / 1000, y: Math.round(y * 1000) / 1000 }).catch(function () {});
     }
     function showPtr(v) {
-      var cw = document.querySelector('#pst .pcw'); if (!cw) return;
+      var cw = document.querySelector('#pst .pzi'); if (!cw) return;
       if (!ptrDot || !cw.contains(ptrDot)) { ptrDot = document.createElement('div'); ptrDot.className = 'rptr'; cw.appendChild(ptrDot); }
       if (v.hide) { ptrDot.hidden = true; return; }
       ptrDot.hidden = false; ptrDot.style.left = (v.x * 100) + '%'; ptrDot.style.top = (v.y * 100) + '%';
@@ -3113,7 +3185,8 @@
     if (teach) { $('#rslides').addEventListener('pointermove', sendPtr); $('#rslides').addEventListener('pointerleave', function () { if (R.inkCh && R.id) R.inkCh.publish('ink', { op: 'ptr', deck: R.id, hide: 1 }).catch(function () {}); }); }
     // slides
     async function open(id, n, k) {
-      var d = idx.decks.filter(function (x) { return x.id === id; })[0]; if (!d) return;
+      var d = decks.filter(function (x) { return x.id === id; })[0]; if (!d) return;
+      if (d.live) { if (R.canvas && R.id === id) return; closeCanvas(); R.lock = null; R.cur = { n: 1 }; if (teach) { await openCanvas(id); if (R.onOpen) R.onOpen(); } return; }   // no slides: straight to the tasks
       var key = null; try { key = (d.plain || d.store) ? null : await contentKey(d.k); } catch (e) {}
       if (!d.plain && !d.store && !key) { R.lock = teach ? id : null; canvasBtn();   // locked slides do not lock the interactive lesson
         $('#rslides').innerHTML = '<div class="empty" style="padding:40px 10px">' + (teach ? 'Unlock the lesson slides once in <a href="#/present/' + d.id + '">IF Online Classroom</a>, then come back.' : 'These slides are not open yet. Please tell your teacher.') + '</div>'; return; }
@@ -3132,23 +3205,40 @@
        the number of the last change, and a student's page asks the server for its own view when that number is new. */
     function stateMsg() { var m = { deck: R.id, n: R.cur.n, s: R.cur.s }; if (R.canvas) m.cv = R.cv || 1; return m; }
     function closeCanvas() { if (R.canvas) { R.canvas.stop(); R.canvas = null; $('#room').classList.remove('cv-on'); if (R.ui && R.ui.place) R.ui.place(); } canvasBtn(); }
-    async function openCanvas(id, cv) {
+    function cvApi(q, o) { return api(q + '&pv=' + CVER, o).then(function (x) { if (x && x.player) newer(x.player); return x; }); }
+    /* The server has a newer player: load it and put it in the place of the old one, when nobody is in the middle of something there.
+       Answers that were not sent yet and the teacher's own copy are kept in the tab and come back with the new player. The call and
+       the rest of the room stay as they are. */
+    async function newer(v) {
+      if (v === CVER || R.cvTry && R.cvTry.v === v && Date.now() - R.cvTry.at < 60e3) return; R.cvTry = { v: v, at: Date.now() };
+      var was = CVER, P = null; CVER = v; try { P = await loadCanvas(); } catch (e) {}
+      if (!P || P.v !== v) { CVER = was; if (teach && ROOM === R && R.cvSaid !== v) { R.cvSaid = v; toast('A new version of the lesson player is ready. Please reload this page after the lesson.'); } return; }
+      (function swap() {
+        if (ROOM !== R || !R.canvas || R.canvas.v === v) return; if (R.canvas.busy && R.canvas.busy()) return void setTimeout(swap, 1000);
+        R.canvas.stop(); $('#rslides').innerHTML = '<div class="cv" id="cv"></div>'; R.cvMount(P); if (R.ui && R.ui.place) R.ui.place();
+      })();
+    }
+    async function openCanvas(id, cv, home) {   // home: a student's homework, on their own; the lesson replaces it when the teacher opens something
       if (R.canvasWait) return; R.canvasWait = true;
       try {
-        if (!document.getElementById('cv-css')) { var l = document.createElement('link'); l.id = 'cv-css'; l.rel = 'stylesheet'; l.href = '/me/canvas.css?v=2'; document.head.appendChild(l); }
-        await loadJs('/me/canvas.js?v=2'); if (ROOM !== R) return;
+        var P = await loadCanvas(); if (ROOM !== R) return;
         var q = 'classroom/canvas?class=' + encodeURIComponent(classId);
-        if (teach) R.cv = (await api(q, { method: 'POST', body: { op: 'open', lesson: id } })).rev;
+        if (teach) { R.cv = (await cvApi(q, { method: 'POST', body: { op: 'open', lesson: id } })).rev; P = await loadCanvas(); }   // the answer may name a newer player
         if (ROOM !== R) return; if (R.deck) { R.deck.stop(); R.deck = null; }
-        R.id = id; R.cur = R.cur || { n: 1 }; if (!teach) { var cd = idx.decks.filter(function (x) { return x.id === id; })[0]; if (cd && $('#rstate')) $('#rstate').textContent = cd.unit + ' · ' + cd.title; } $('#rslides').innerHTML = '<div class="cv" id="cv"></div>'; $('#room').classList.add('cv-on');
-        R.canvas = IFCanvas.mount({ root: $('#cv'), teach: teach, toast: toast, call: function (body) { return api(q, body ? { method: 'POST', body: body } : {}); }, media: function (f) { return '/api/school/' + q + '&media=' + encodeURIComponent(f); },
+        R.id = id; R.homeOn = !!home; R.cur = R.cur || { n: 1 }; if (!teach && !home) { var cd = decks.filter(function (x) { return x.id === id; })[0]; if (cd && $('#rstate')) $('#rstate').textContent = cd.unit + ' · ' + cd.title; } $('#rslides').innerHTML = '<div class="cv" id="cv"></div>'; $('#room').classList.add('cv-on');
+        R.cvMount = function (P) { canvasCss(P.v || CVER); R.canvas = P.mount({ root: $('#cv'), teach: teach, toast: toast, home: !!home, homework: function () { return cvApi(q + '&home=1'); }, leave: home ? function () { closeCanvas(); R.id = null; R.homeOn = false; $('#rslides').innerHTML = '<div class="empty" style="padding:40px 10px">Your teacher opens the lesson here.</div>'; } : null, call: function (body) { return cvApi(q, body ? { method: 'POST', body: body } : {}); }, media: function (f, hw) { return '/api/school/' + q + (hw ? '&hw=' + encodeURIComponent(hw) : '') + '&media=' + encodeURIComponent(f); },
           moved: function (rev) { R.cv = rev; if (R.ch) R.ch.publish('state', stateMsg()).catch(function () {}); }, nudge: function () { if (R.inkCh) R.inkCh.publish('cv', {}).catch(function () {}); }, live: function () { return !!(R.client && R.client.connection.state === 'connected'); },
-          slides: function () { open(id, R.cur.n || 1); setTimeout(function () { publish(R.cur.n, R.cur.s); }, 300); } });
+          slides: function () { open(id, R.cur.n || 1); setTimeout(function () { publish(R.cur.n, R.cur.s); }, 300); } }); };
+        R.cvMount(P);
         if (R.ui && R.ui.place) R.ui.place(); canvasBtn(); if (teach && R.ch) R.ch.publish('state', stateMsg()).catch(function () {});
-      } catch (e) { if (teach) toast('The interactive lesson did not open. The slides are still here.'); } finally { R.canvasWait = false; }
+      } catch (e) { if (teach) toast((idx.live[c.deckBook] || []).some(function (x) { return x.id === id; }) ? 'This lesson did not open. The director opens the course for a class in IF Online Classroom.' : 'The interactive lesson did not open. The slides are still here.'); } finally { R.canvasWait = false; }
     }
-    function canvasBtn() { var b = $('#rcv'); if (!b) return; var id = R.lock || R.id; b.hidden = !id || (R.canvases || []).indexOf(id) < 0; b.setAttribute('aria-pressed', String(!!R.canvas)); b.textContent = R.canvas ? 'Slides' : 'Interactive'; b.title = R.canvas ? 'Go back to the slides' : 'Open this lesson as interactive tasks'; }
-    if (teach) api('classroom/canvas?list=1&class=' + encodeURIComponent(classId)).then(function (x) {
+    if (!teach) cvApi('classroom/canvas?home=1&class=' + encodeURIComponent(classId)).then(function (x) {
+      var todo = (x.home || []).filter(function (h) { return !h.done; }).length; if (ROOM !== R || !(x.home || []).length || $('#rhw')) return;
+      var b = document.createElement('button'); b.type = 'button'; b.id = 'rhw'; b.className = 'btn ghost sm'; b.textContent = 'Homework' + (todo ? ' (' + todo + ')' : ''); b.onclick = function () { if (!R.canvas) openCanvas(null, 0, true); else if (!R.homeOn) toast('Your homework is under “At home” at the end of the lesson.'); }; $('.pvbar').appendChild(b);
+    }).catch(function () {});
+    function canvasBtn() { var b = $('#rcv'); if (!b) return; var id = R.lock || R.id; b.hidden = !id || (R.canvases || []).indexOf(id) < 0 || decks.some(function (x) { return x.id === id && x.live; }); b.setAttribute('aria-pressed', String(!!R.canvas)); b.textContent = R.canvas ? 'Slides' : 'Interactive'; b.title = R.canvas ? 'Go back to the slides' : 'Open this lesson as interactive tasks'; }
+    if (teach) cvApi('classroom/canvas?list=1&class=' + encodeURIComponent(classId)).then(function (x) {
       if (ROOM !== R || !(x.lessons || []).length) return; R.canvases = x.lessons;
       var b = document.createElement('button'); b.type = 'button'; b.id = 'rcv'; b.className = 'btn ghost sm'; b.onclick = function () { if (R.canvas) R.canvas.slides(); else openCanvas(R.lock || R.id); };
       $('.pvbar').insertBefore(b, $('.rpick') ? $('.rpick').nextSibling : null); canvasBtn();
@@ -3205,7 +3295,7 @@
         if (!teach) R.ch.subscribe('end', function (m) { if (ROOM === R && m.data && m.data.at && Date.now() - m.data.at < 20 * 60e3) endedCard('teacher', m.data.at); });
         if (!teach) R.ch.subscribe('aud', function (m) { var v = m.data || {}; if (ROOM !== R || v.deck !== R.id || !R.deck || !R.deck.audio) return; R.deck.audio(v); });
         if (teach) R.inkCh.subscribe('cv', function () { if (ROOM === R && R.canvas) R.canvas.poke(); });
-        if (!teach) R.ch.subscribe('state', function (m) { var v = m.data || {}; if (ROOM !== R || !v.deck) return; if (v.cv) { if (R.canvas && R.id === v.deck) R.canvas.poke(v.cv); else openCanvas(v.deck, v.cv); return; } if (R.canvas) { open(v.deck, v.n, v.s); return; } if (v.deck !== R.id) open(v.deck, v.n, v.s); else if (R.deck) R.deck.set(v.n, v.s); });
+        if (!teach) R.ch.subscribe('state', function (m) { var v = m.data || {}; if (ROOM !== R || !v.deck) return; if (R.homeOn) { closeCanvas(); R.id = null; R.homeOn = false; } if (v.cv) { if (R.canvas && R.id === v.deck) R.canvas.poke(v.cv); else openCanvas(v.deck, v.cv); return; } if (R.canvas) { open(v.deck, v.n, v.s); return; } if (v.deck !== R.id) open(v.deck, v.n, v.s); else if (R.deck) R.deck.set(v.n, v.s); });
         else R.ch.presence.enter({ teacher: true }).catch(function () {});
         if (!teach) R.ch.presence.enter({ student: true }).catch(function () {});
       } catch (e) { $('#rsync').textContent = 'Live sync is not available right now — students can still follow on the shared screen.'; }
