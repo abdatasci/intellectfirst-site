@@ -370,7 +370,11 @@ input,textarea,[contenteditable]{caret-color:currentColor}
 .room .pvbar select{flex:1 1 220px}
 
 /* pen and whiteboard on the slides (29 Nov 2026) */
-.pcw{position:relative}
+.pcw{position:relative;overflow:hidden}
+/* zoom on the slides: a size of one's own */
+.pzi{position:relative;transform-origin:0 0;line-height:0}.pcw{touch-action:pan-x pan-y}.pstage.zoomed .pcw{touch-action:none}.pstage.zoomed #pc{cursor:grab}
+@media (max-width:700px){.pstage .pzm{position:static;justify-content:center;border-radius:0;box-shadow:none}#room.rm2 .pstage .pzm{border-radius:14px;box-shadow:0 1px 3px rgba(11,25,48,.3)}}
+.pzm{position:absolute;left:10px;bottom:10px;z-index:4;display:flex;border-radius:14px;background:rgba(255,255,255,.94);color:#0b1930;box-shadow:0 1px 3px rgba(11,25,48,.3);line-height:1}.pzm button{width:44px;height:44px;padding:0;border:0;background:none;color:inherit;display:grid;place-items:center;border-radius:14px;cursor:pointer}.pzm [data-z="0"]{width:auto;min-width:54px;display:flex;gap:4px;align-items:center;justify-content:center;font:650 14.5px/1 'Inter IF',system-ui,sans-serif}.pzm [data-z="0"] svg{width:15px;height:15px}.pzm button:disabled{opacity:.35;cursor:default}.pzm button:focus-visible{outline:3px solid #2F6FED;outline-offset:1px}.pzm>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #pdr{position:absolute!important;left:0;top:0;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;pointer-events:none;cursor:default}
 .pstage.inking #pdr{pointer-events:auto;cursor:crosshair;touch-action:none}
 .ptools{position:absolute;top:10px;right:10px;display:flex;align-items:center;gap:4px;padding:5px;border-radius:14px;background:rgba(11,31,58,.72);backdrop-filter:blur(6px);opacity:.25;transition:opacity .2s;z-index:3}
