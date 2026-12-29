@@ -703,7 +703,7 @@ export const RELEASE = {
   "6f3a0d33014b239d4ad5153c7c6cdef671e1b0a2d34e869876b9ba2a56c61a44": "canvas-lessons/ge-b1p-7b/media/p07a-wide.webp",
   "8fb2c005c0f04b71425c13b5040cb499886aa6cc4c74575829040f33c6998221": "canvas-lessons/ge-b1p-7b/media/p07h.webp",
   "88f42a7936eabd2432fe60f7174d0424397c27f305c606d99ea150044addc213": "canvas-lessons/ge-b1p-7c/lesson.json",
-  "a95f94b7947e64d05dda4e5c32f872e7a16b9a02b244aec4ad4066e52b555b25": "canvas-lessons/ge-b1p-7c/key.json",
+  "128a538fc5fedc1899fd1ea217ef590d1bad87d9f63ab9faeff2ad4afe5fcc65": "canvas-lessons/ge-b1p-7c/key.json",
   "8cd7daa9fb0df08d362ed49fa5d25ddaa1b8e2b292d0554bf1a18677c1880ad9": "canvas-lessons/ge-b1p-7c/media/p07h.webp",
   "37de541a973b360f9339e0c0e7c0d6b5e7514ad1fc8e3fcccd8bc06b8dcb1fa4": "canvas-lessons/ge-b1p-7c/media/p07s-wide.webp",
   "b65af6f7e4907f2bfedf5a02344c2bd8c2ea033510a421b9a5f54d6b1054fca8": "canvas-lessons/ge-b1p-8a/lesson.json",
