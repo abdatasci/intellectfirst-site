@@ -12,9 +12,9 @@ for (const f of readdirSync(join(ROOT, 'app/courses')).filter(f => f.endsWith('.
 const keysOf = c => (c.units || []).flatMap(u => (u.lessons || []).filter(l => l.id).map(l => `${c.id}/${u.id}/${l.id}`)), courses = Object.fromEntries(Object.entries(ids).map(([k, c]) => [k, keysOf(c)]).filter(x => x[1].length)), all = Object.values(courses).flat(), dotted = all.filter(k => k.includes('.'));
 
 // the server with the change, and the server as it was before (for the way back)
-const FN = join(ROOT, 'netlify/functions/'), src = readFileSync(FN + 'school-api.mjs', 'utf8'), NEW = '[\\w.-]+$/.test(k) && k.length <= 80 && v', OLD = '[\\w-]+$/.test(k) && v';
-ok(src.split(NEW).length === 2, 'the rule for the lesson name is where this test expects it');
-writeFileSync(FN + '_before.tmp.mjs', src.replace(NEW, OLD));
+const FN = join(ROOT, 'netlify/functions/'), src = readFileSync(FN + 'school-api.mjs', 'utf8'), OLD = readFileSync(new URL('./live-save.txt', import.meta.url), 'utf8'), PART = /    const \{ saveProgress \}[^]*?fail\(503, 'busy'\); \}.*\n/;   // OLD: the save as it is on the live site
+ok(PART.test(src), 'the save is where this test expects it');
+writeFileSync(FN + '_before.tmp.mjs', src.replace(PART, () => OLD));
 let after, before; try { after = (await import(FN + 'school-api.mjs')).default; before = (await import(FN + '_before.tmp.mjs')).default; } finally { rmSync(FN + '_before.tmp.mjs', { force: true }); }
 const person = (id, x = {}) => put('ielts', `u/fx-${id}/profile`, { name: 'FX ' + id, approved: true, role: 'student', track: 'if', ...x });
 for (const n of ['a', 'b', 'c', 'd', 'e']) person(n); put('school', 'classes', []); put('school', 'students', []); put('school', 'teachers', []);
