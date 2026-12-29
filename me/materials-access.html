@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Open a course for a teacher or student · IF Academy</title>
+<style>
+:root{color-scheme:dark}
+body{font:15px/1.5 system-ui,sans-serif;background:#0f1d3a;color:#eef2fb;margin:0;padding:24px}
+main{max-width:760px;margin:auto}h1{font:600 26px Georgia,serif;margin:0 0 6px}p{color:#c3cde0}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:18px 0}
+label{display:grid;gap:4px;font-weight:600}select,input,button{font:inherit;padding:10px;border-radius:10px;border:1px solid #3a4d78;background:#0a1530;color:inherit;min-width:0}
+button{background:#d9b24a;color:#0f1d3a;font-weight:600;cursor:pointer;border:0;align-self:end}
+li{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;border-top:1px solid #2a3c66;padding:10px 0}ul{list-style:none;padding:0}
+li button{background:#24365f;color:#eef2fb}.tw{overflow-x:auto;margin:14px 0}table{border-collapse:collapse;font-size:13px}td,th{border:1px solid #2a3c66;padding:6px 8px;text-align:left}:focus-visible{outline:3px solid #d9b24a}
+</style></head><body><main>
+<h1>Open a course for a teacher or student</h1>
+<p>Director only. Teachers already open the answer keys of their own classes and of lessons they cover, and students the PDFs of
+their class’s course. Use this for anything else. It ends by itself on the last day you choose.
+Paid teachers and paid learners keep the courses they can open today. New class books open only for a class that has exactly that book.</p>
+<p id="where" role="status"></p>
+<form id="f">
+<label>For<select id="kind"><option value="teacher">A teacher: answer keys</option><option value="student">A student: booklet and worksheets</option></select></label>
+<label>Person<select id="uid" required></select></label>
+<label>Course<select id="course" required></select></label>
+<label>Last day<input id="until" type="date" required></label>
+<button>Open the course</button>
+</form>
+<p id="msg" role="status"></p><h2>Open now</h2><ul id="list"></ul>
+<h2>Books waiting for you</h2><p>Somebody else chose these books for a class. Students can use them; the class’s teacher gets the answer keys when you confirm.</p><ul id="books"></ul>
+<h2>Check before an upload</h2><p>What every open class would open, and whether its teacher’s account is linked. Reading only, nothing changes.</p><button id="chk" type="button">Check the classes</button><div id="out" role="status"></div>
+</main>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); }, D = null;
+  var WHY = { until: 'Choose a last day: up to 60 days for a teacher, one year for a student.', account: 'This account cannot get it: a teacher must be linked to their own teacher record.', busy: 'Someone else changed the list. Try again.', role: 'Only the director can do this.', signin: 'Please sign in first.' };
+  async function api(body) {
+    var r = await fetch('/api/school/material-grants', { method: body ? 'POST' : 'GET', body: body && JSON.stringify(body), credentials: 'same-origin', cache: 'no-store' }), d = await r.json().catch(function () { return {}; });
+    if (!r.ok) throw new Error(WHY[d.error] || (r.status === 401 ? WHY.signin : 'It did not work. Nothing was changed.')); return d;
+  }
+  function options(sel, list) { sel.textContent = ''; list.forEach(function (x) { sel.add(new Option(x[1], x[0])); }); }
+  function people() { options($('uid'), D.people.filter(function (p) { return p.kind === $('kind').value; }).map(function (p) { return [p.uid, p.name]; }).sort(function (a, b) { return a[1].localeCompare(b[1]); })); }
+  async function load() {
+    D = await api(); people(); options($('course'), D.courses.map(function (c) { return [c, c]; }));
+    $('where').textContent = D.store === 'materials' ? '' : 'This is a test version: nothing here changes the real site.';
+    var day = new Date(Date.now() + 5 * 36e5).toISOString().slice(0, 10);
+    $('list').textContent = ''; var on = D.grants.filter(function (g) { return g.until >= day; });
+    on.forEach(function (g) {
+      var li = document.createElement('li'), s = document.createElement('span'), b = document.createElement('button'), p = D.people.filter(function (p) { return p.uid === g.uid; })[0];
+      s.textContent = (p ? p.name : g.uid) + ' · ' + g.course + ' · ' + (g.kind === 'teacher' ? 'answer keys' : 'student PDFs') + ' · until ' + g.until;
+      b.type = 'button'; b.textContent = 'End now'; b.onclick = function () { run({ revoke: g.id }, 'Ended.'); }; li.append(s, b); $('list').append(li);
+    });
+    $('books').textContent = ''; D.choices.forEach(function (c) {
+      var li = document.createElement('li'), s = document.createElement('span'), b = document.createElement('button'), p = D.people.filter(function (p) { return p.uid === c.by; })[0];
+      s.textContent = c.label + ' · ' + c.book.slice(2) + (p ? ' · chosen by ' + p.name : ''); b.type = 'button'; b.textContent = 'Confirm'; b.onclick = function () { run({ confirm: { class: c.class, book: c.book } }, 'Confirmed.'); }; li.append(s, b); $('books').append(li);
+    });
+    if (!D.choices.length) $('books').textContent = 'None.';
+    if (!on.length) $('list').textContent = 'Nothing extra is open.';
+  }
+  function signIn(o) { var a = document.createElement('a'); a.href = '/me/#/login'; a.style.color = '#d9b24a'; a.textContent = 'Sign in as the director'; o.textContent = 'You are signed out on this address. '; o.append(a, ', then open this page again and press the button. A sign-in on intellectfirst.com does not carry over to a test version.'); }
+  async function run(body, done) { try { await api(body); await load(); $('msg').textContent = done; } catch (e) { $('msg').textContent = e.message; } }
+  $('chk').onclick = async function () {
+    var o = $('out'); o.textContent = 'Checking…';
+    try {
+      var r = await fetch('/api/school/material-grants?check=1', { credentials: 'same-origin', cache: 'no-store' }), d = await r.json().catch(function () { return {}; }); if (r.status === 401) { signIn(o); return; } if (r.status === 403) { o.textContent = WHY.role; return; } if (!r.ok) throw 0; o.textContent = '';
+      var add = function (head, rows) { var w = document.createElement('div'), t = document.createElement('table'); w.className = 'tw'; [head].concat(rows).forEach(function (row, i) { var tr = t.insertRow(); row.forEach(function (x) { var c = document.createElement(i ? 'td' : 'th'); c.textContent = x; tr.append(c); }); }); w.append(t); o.append(w); };
+      add(['Class ID', 'Class', 'Opens', 'Book', 'Teacher', 'Keys for the teacher', 'Students', 'With an account'], d.classes.map(function (c) { return [c.id, c.label, c.courses.map(function (x) { return x.course + (x.keysWait ? ' (keys wait for you)' : ''); }).join(', ') || 'nothing', c.chosen ? 'chosen' : c.courses.length ? 'by level' : 'none chosen', c.teacher || 'none', c.teacherOk ? 'yes' : 'NO', c.students, c.accounts]; }));
+      add(['Staff account', 'Role', 'May open keys'], d.staff.map(function (s) { return [s.name, s.role, s.keys ? (s.role === 'director' ? 'all' : 'own classes') : 'no']; }));
+    } catch (e) { o.textContent = 'The check did not work. Nothing was changed.'; }
+  };
+  $('kind').onchange = people;
+  $('f').onsubmit = function (e) { e.preventDefault(); run({ uid: $('uid').value, kind: $('kind').value, course: $('course').value, until: $('until').value }, 'Opened.'); };
+  load().catch(function (e) { $('msg').textContent = e.message; });
+})();
+</script>
+</body></html>

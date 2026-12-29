@@ -1,4 +1,4 @@
-// Every 15 minutes: lesson reminders (evening before, 2 hours before), homework (evening before it is due and 5 hours before the lesson), tests
+// Every 15 minutes: lesson reminders (evening before, 2 hours before), homework (evening before and 3 hours before the lesson), tests
 // (evening before and that morning) and tuition reminders (3 days before, due day, 3 days overdue; paused while a
 // receipt waits for confirmation). Saved as website notifications for students with an account, sent on Telegram to students who
 // connected the bot, and on WhatsApp to the student's (and parent's) phone number from IF Admin.
@@ -7,7 +7,7 @@ const JOIN = {
   ru: ['💻 Не получается прийти? К занятию можно подключиться онлайн.', '💻 Подключиться онлайн'],
   kk: ['💻 Келе алмайсыз ба? Сабаққа онлайн қосылуға болады.', '💻 Онлайн қосылу'],
 };
-import { S, doc, getLinks, getProfile, uidsByStudent, loadChanges, dueReminders, reminderText, tgSend, tgToken, tg, tgSecret, addNote, ymd, hidePrivate, isPrivateClass, DIRECTOR_TID, money } from '../lib/bot-core.mjs';
+import { S, doc, getLinks, getProfile, uidsByStudent, loadChanges, dueReminders, homework3h, claimSent, reminderText, tgSend, tgToken, tg, tgSecret, addNote, ymd, hidePrivate, isPrivateClass, DIRECTOR_TID, money } from '../lib/bot-core.mjs';
 import { waReady, waSend, waNumber } from '../lib/whatsapp.mjs';
 import { loadHomework } from '../lib/homework.mjs';
 import { migrate } from '../lib/migrate.mjs';
@@ -75,20 +75,23 @@ export default async () => {
       button: kaspiReady() ? lang => ({ inline_keyboard: [[{ text: kaspiTexts(lang).btn, callback_data: 'kp:start' }]] }) : null });
     if (n) console.log('package payment reminders', n);
   } catch (e) { console.error('package reminders', e.message); }
-  const due = dueReminders({ changes, students: [...students.map(s => s.uid || !bySid[s.id] ? s : { ...s, uid: bySid[s.id] }), ...priv], classes, homework, receipts, now, skip });
+  const due = dueReminders({ changes, students: [...students.map(s => s.uid || !bySid[s.id] ? s : { ...s, uid: bySid[s.id] }), ...priv], classes, homework, receipts, now, skip, hw3h: homework3h() });
   if (!due.length) return new Response('nothing due');
-  const sentKey = `bot/sent/${ymd(now).slice(0, 7)}`;
-  const sent = (await S().get(sentKey, { type: 'json' })) || {};
+  const month = ymd(now).slice(0, 7);
+  const sent = (await S().get(`bot/sent/${month}`, { type: 'json' })) || {};
   const prefs = (await S().get('waPrefs', { type: 'json' })) || {};   // {studentId: {off: true, lang}}
   const wa = waReady();
   let tgCount = 0, siteCount = 0, waCount = 0;
-  for (const r of due) {
-    const who = r.uid || 'sid:' + r.studentId;
-    const mine = sent[who] || (sent[who] = []);
-    if (mine.includes(r.key)) continue;
-    mine.push(r.key);
+  const whoOf = r => r.uid || 'sid:' + r.studentId;
+  // the 5-hour and the 3-hour homework reminder are the same reminder: whoever got one before the change does not get the other
+  const twin = r => r.kind === 'hw3h' ? `h:5:${r.hw.id}:${r.hw.lessonAt}` : r.kind === 'hw5h' ? `h:3:${r.hw.id}:${r.hw.due}:${r.hw.at}` : '';
+  const todo = due.filter(r => { const l = sent[whoOf(r)] || []; return !l.includes(r.key) && !l.includes(twin(r)); });
+  // ten at a time: marked as sent first, then sent, so that a second run at the same moment or a run that stops halfway repeats nothing
+  for (let i = 0; i < todo.length; i++) {
+    if (i % 10 === 0) { const got = new Set((await claimSent(month, todo.slice(i, i + 10).map(r => [whoOf(r), r.key]))).map(x => x.join('|'))); for (let j = i; j < Math.min(i + 10, todo.length); j++) todo[j].mine = got.delete(whoOf(todo[j]) + '|' + todo[j].key); }
+    const r = todo[i]; if (!r.mine) continue;
     const l = r.uid && links[r.uid], lang = l?.lang || prefs[r.studentId]?.lang || 'ru';
-    if (r.uid) { await addNote(r.uid, { kind: r.kind, text: reminderText(r, l ? lang : 'en') }); siteCount++; }
+    if (r.uid) try { await addNote(r.uid, { kind: r.kind, text: reminderText(r, l ? lang : 'en') }); siteCount++; } catch (e) { console.error('note', r.uid, e.message); }
     if (l && tgToken()) {
       // in-class groups (director, 5 Dec 2026): the lesson reminder also says the student may join online, with the room button
       const cl = /^lesson(2h|Eve)$/.test(r.kind) && r.lesson && classes.find(c => c.id === r.lesson.classId);
@@ -149,7 +152,7 @@ export default async () => {
     }
   } catch (e) { console.error('private copy', e.message); }
   try { await (await import('../lib/party.mjs')).partyTick(); } catch (e) { console.error('party tick', e.message); }   // Game Night reminders (20, 25, 26 Dec)
-  await S().setJSON(sentKey, sent);
+  const extra = Object.entries(sent).flatMap(([who, l]) => l.map(k => [who, k])); if (extra.length) await claimSent(month, extra);   // the private payment notes above
   return new Response(`sent ${tgCount} telegram, ${waCount} whatsapp, ${siteCount} website`);
 };
 

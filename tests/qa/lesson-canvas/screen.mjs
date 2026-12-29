@@ -85,8 +85,9 @@ if (run('room')) {
   ok(!/would stop/.test(await s.content()), 'no key in the student’s page');
   // touch drag on the phone
   await go(i); await t.click('[data-b=reset]'); await t.click('[data-b=reset]'); ok(await until(s, () => !document.querySelector('.cv-zone.in')), 'reset for everyone, after a second tap'); await s.waitForTimeout(3600);
-  const cdp = await s.context().newCDPSession(s), A = await s.locator('.cv-tok.loose,.cv-lines .cv-tok:not(.mated)').first().boundingBox(), Z = await s.locator('.cv-zone').nth(1).boundingBox(), T = (type, x, y) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y }] });
-  await T('touchStart', A.x + 40, A.y + 20); for (let n = 1; n <= 12; n++) await T('touchMove', A.x + 40 + (Z.x + 60 - A.x - 40) * n / 12, A.y + 20 + (Z.y + 20 - A.y - 20) * n / 12); await T('touchEnd'); ok(await until(s, () => document.querySelectorAll('.cv-zone')[1].classList.contains('in')), 'a finger drags a tile to its place');
+  const cdp = await s.context().newCDPSession(s), T = (type, x, y) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y }] });
+  await ways.finger(s, '.cv-tok.loose,.cv-lines .cv-tok:not(.mated)', '.cv-zone');   // the first place: on a phone the tiles of a long task cover the places further down until the page is scrolled
+  ok(await until(s, () => document.querySelectorAll('.cv-zone')[0].classList.contains('in')), 'a finger drags a tile to its place');
   const y0 = await s.evaluate(() => document.querySelector('.cv-body').scrollTop); await T('touchStart', 200, 330); for (let n = 1; n <= 8; n++) await T('touchMove', 200, 330 - n * 18); await T('touchEnd'); await s.waitForTimeout(300); ok(await s.evaluate(y => { const b = document.querySelector('.cv-body'); return b.scrollTop > y + 40 || b.scrollHeight - b.clientHeight < 60; }, y0), 'a finger still scrolls the page');
   await s.locator('.cv-zone.in').first().tap(); ok(await until(s, () => !document.querySelector('.cv-zone.in')), 'tapping a filled place takes the tile back');
   // keyboard: the slides' keys stay out, everything can be reached
