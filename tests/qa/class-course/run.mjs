@@ -4,6 +4,7 @@
 //   FILES=<private release folder> also sends the real files of the release and reads them back
 import { createHash } from 'node:crypto'; import { readFileSync, readdirSync } from 'node:fs'; import { join } from 'node:path';
 process.env.IFADMIN_SYNC_KEY = 'fx'.repeat(20);
+globalThis.Netlify = { context: { deploy: { context: 'production' } } };   // the published site: test versions have stores of their own
 const { getStore } = await import('../lesson-canvas/stub-blobs.mjs'), { default: school } = await import('../../../netlify/functions/school-api.mjs'), { releaseFile } = await import('../../../netlify/lib/release-files.mjs'), { RELEASE } = await import('../../../netlify/lib/release-list.mjs');
 globalThis.fetch = async () => new Response('{"ok":true,"result":{}}', { status: 200, headers: { 'content-type': 'application/json' } });
 let pass = 0, fail = 0; const ok = (c, m) => { c ? pass++ : (fail++, console.log('FAIL', m)); };
@@ -25,7 +26,11 @@ const setBook = (who, id, books) => st(who, 'classroom/book', 'POST', { class: i
 
 // the files: synthetic PDFs and one lesson
 const pdf = Buffer.alloc(9000, 'x'); pdf.write('%PDF-1.7');
-for (const id of ['ge-c1-booklet', 'ge-c1-booklet-key', 'ifge-c1-booklet', 'ifge-c1-booklet-key']) { await call('director', `material-admin/${id}?v=v00001&part=0`, 'PUT', pdf); ok(await st('director', `material-admin/${id}?v=v00001&parts=1&size=${pdf.length}`, 'PUT') === 200, 'upload ' + id); }
+const own = async id => { const M = getStore('class-materials'); await M.set(`${id}~v00001~0`, pdf); await M.setJSON(id + '~meta', { v: 'v00001', n: 1, size: pdf.length }); };   // as the release puts them there
+const sum = createHash('sha256').update(pdf).digest('hex'), files = {};
+for (const id of ['ge-c1-booklet', 'ge-c1-booklet-key']) { const M = getStore('class-materials'); await M.set(`${id}~v00001~0`, pdf); await M.setJSON(id + '~meta', { v: 'v00001', n: 1, size: pdf.length }); }
+for (const id of ['ifge-c1-booklet', 'ifge-c1-booklet-key']) { files[id] = { id, sha256: sum, size: pdf.length, parts: [sum] }; await getStore('materials').set(`${id}~${sum.slice(0, 32)}~0`, pdf); }
+await getStore('materials').setJSON('current', { batch: 'fx', files, history: [] });   // the list that material-batch.mjs writes
 const FX = new URL('../lesson-canvas/fixture/ge-c1-fx-media/', import.meta.url).pathname, L = getStore('canvas-lessons');
 for (const id of ['ge-c1-1a', 'ge-b2-1a']) for (const f of ['lesson.json', 'key.json']) await L.set(id + '/' + f, readFileSync(join(FX, f), 'utf8'));
 await L.setJSON('index', ['ge-c1-1a', 'ge-b2-1a']);
@@ -62,6 +67,10 @@ ok(await form({ teacherId: 't-man', own: ['b-ge-c1'], ownFor: { t: 't-man', u: '
 ok(await form({ teacherId: 't-adult' }) === 200 && await st('adult', K) === 200, 'the teacher is back: open again');
 ok([...globalThis.__B['class-materials'].keys()].every(k => k.startsWith('ge-c1-')) && ![...globalThis.__B.materials.keys()].some(k => k.startsWith('ge-c1-')), 'the PDFs are in a store that older versions of the site do not read');
 
+const klink = new URL((await (await call('adult', 'material/ge-c1-booklet-key?link=1')).json()).url).pathname.replace('/api/school/', '');
+ok(await st(null, klink) === 200, 'the teacher’s signed key link works'); await call('manager', 'admin/classes', 'PUT', { item: { id: 'c-adult', teacherId: 't-man' } });
+ok(await st(null, klink) === 403 && await who(K) === 'director', 'the class changes teacher: the signed key link stops too'); await call('director', 'admin/classes', 'PUT', { item: { id: 'c-adult', teacherId: 't-adult' } });
+
 // 3. a private student of the director; removing the book closes it
 ok(await setBook('director', 'c-pv-own', ['b-ge-c1']) === 200 && await st('own', B) === 200 && await st('own', K) === 403, 'an individual student: booklet, no key');
 ok(await setBook('adult', 'c-adult', ['b-ef-c1']) === 200 && await st('s1', B) === 403 && await st('adult', K) === 403, 'book removed: closed'); ok(await setBook('adult', 'c-adult', ['b-ef-c1', 'b-ge-c1']) === 200 && await st('adult', K) === 200, 'put back by the teacher of a class the director opened');
@@ -69,43 +78,43 @@ process.env.IF_CANVAS = 'off'; ok(await st('adult', cv) === 404, 'IF_CANVAS=off'
 ok(old[0] === await who(OLD) && old[1] === await who(OLDK) && old[0].includes('paid') && old[1].includes('tutor'), 'older courses open for the same people as before: ' + old.join(' | '));
 
 // 3b. B2 (Adult), the second course: one course does not open the other
-for (const id of ['ge-b2-booklet', 'ge-b2-booklet-key', 'ge-b2-tests-key']) { await call('director', `material-admin/${id}?v=v00001&part=0`, 'PUT', pdf); ok(await st('director', `material-admin/${id}?v=v00001&parts=1&size=${pdf.length}`, 'PUT') === 200, 'upload ' + id); }
+for (const id of ['ge-b2-booklet', 'ge-b2-booklet-key', 'ge-b2-tests-key']) await own(id);
 const B2 = 'material/ge-b2-booklet?check=1', K2 = 'material/ge-b2-booklet-key?check=1', T2 = 'material/ge-b2-tests-key?check=1';
 ok(await who(B2) === 'director' && await who(K2) === 'director', 'B2: closed for the C1 class and for everybody else'); ok(await setBook('teen', 'c-b2t', ['b-ef-c1', 'b-ge-b2']) === 200 && await who(B2) === 'director', 'B2: a teacher’s choice opens nothing');
 ok(await setBook('director', 'c-b2t', ['b-ef-c1', 'b-ge-b2']) === 200 && await who(B2) === 'director,teen,s2' && await who(K2) === 'director,teen' && await who(T2) === 'director,teen', 'B2: the class that the director opened: ' + await who(B2)); ok(await list('teen', 'c-b2t') === 'ge-b2-1a' && await list('adult', 'c-adult') === 'ge-c1-1a', 'each class sees its own course only');
 ok(await st('teen', K) === 403 && await st('s2', B) === 403 && await st('adult', K2) === 403 && await st('adult', T2) === 403 && await st('s2', T2) === 403 && await st('s1', B2) === 403, 'no key or booklet of the other course');
 
 // 3c. A2 (Adult), the third course: the same rules
-for (const id of ['ge-a2-booklet', 'ge-a2-booklet-key', 'ge-a2-tests-key']) { await call('director', `material-admin/${id}?v=v00001&part=0`, 'PUT', pdf); ok(await st('director', `material-admin/${id}?v=v00001&parts=1&size=${pdf.length}`, 'PUT') === 200, 'upload ' + id); }
-await call('director', 'material-admin/ge-c1-tests-key?v=v00001&part=0', 'PUT', pdf); ok(await st('director', `material-admin/ge-c1-tests-key?v=v00001&parts=1&size=${pdf.length}`, 'PUT') === 200, 'upload ge-c1-tests-key'); ok(await who('material/ge-c1-tests-key?check=1') === await who(K) && !/s1|manager/.test(await who(K)), 'C1 tests: the same people as the C1 key, no student and no manager');
+for (const id of ['ge-a2-booklet', 'ge-a2-booklet-key', 'ge-a2-tests-key']) await own(id);
+await own('ge-c1-tests-key'); ok(await who('material/ge-c1-tests-key?check=1') === await who(K) && !/s1|manager/.test(await who(K)), 'C1 tests: the same people as the C1 key, no student and no manager');
 const A2 = 'material/ge-a2-booklet?check=1', AK = 'material/ge-a2-booklet-key?check=1', AT = 'material/ge-a2-tests-key?check=1';
 ok(await who(A2) === 'director' && await who(AK) === 'director' && await who(AT) === 'director', 'A2: closed for the C1 and the B2 class'); ok(await setBook('teen', 'c-b2t', ['b-ef-c1', 'b-ge-b2', 'b-ge-a2']) === 200 && await who(A2) === 'director', 'A2: a teacher’s choice opens nothing');
 ok(await setBook('director', 'c-b2t', ['b-ef-c1', 'b-ge-a2']) === 200 && await who(A2) === 'director,teen,s2' && await who(AK) === 'director,teen' && await who(AT) === 'director,teen', 'A2: the class that the director opened: ' + await who(A2)); ok(await st('s2', B2) === 403 && await st('teen', K2) === 403, 'B2 closes when its book is removed');
 
 // 3d. B1 (Adult), the fourth course: the same rules
-for (const id of ['ge-b1-booklet', 'ge-b1-booklet-key', 'ge-b1-tests-key']) { await call('director', `material-admin/${id}?v=v00001&part=0`, 'PUT', pdf); ok(await st('director', `material-admin/${id}?v=v00001&parts=1&size=${pdf.length}`, 'PUT') === 200, 'upload ' + id); }
+for (const id of ['ge-b1-booklet', 'ge-b1-booklet-key', 'ge-b1-tests-key']) await own(id);
 const B1 = 'material/ge-b1-booklet?check=1', BK = 'material/ge-b1-booklet-key?check=1', BT = 'material/ge-b1-tests-key?check=1';
 ok(await who(B1) === 'director' && await who(BK) === 'director' && await who(BT) === 'director', 'B1: closed for the classes of the other courses'); ok(await setBook('teen', 'c-b2t', ['b-ef-c1', 'b-ge-a2', 'b-ge-b1']) === 200 && await who(B1) === 'director', 'B1: a teacher’s choice opens nothing');
 ok(await setBook('director', 'c-b2t', ['b-ef-c1', 'b-ge-b1']) === 200 && await who(B1) === 'director,teen,s2' && await who(BK) === 'director,teen' && await who(BT) === 'director,teen', 'B1: the class that the director opened: ' + await who(B1)); ok(await st('s2', A2) === 403 && await st('teen', AK) === 403, 'A2 closes when its book is removed');
 
 // 3e. A1 (Adult), the fifth course: the same rules
-for (const id of ['ge-a1-booklet', 'ge-a1-booklet-key', 'ge-a1-tests-key']) { await call('director', `material-admin/${id}?v=v00001&part=0`, 'PUT', pdf); ok(await st('director', `material-admin/${id}?v=v00001&parts=1&size=${pdf.length}`, 'PUT') === 200, 'upload ' + id); }
+for (const id of ['ge-a1-booklet', 'ge-a1-booklet-key', 'ge-a1-tests-key']) await own(id);
 const E1 = 'material/ge-a1-booklet?check=1', EK = 'material/ge-a1-booklet-key?check=1', ET = 'material/ge-a1-tests-key?check=1';
 ok(await who(E1) === 'director' && await who(EK) === 'director' && await who(ET) === 'director', 'A1: closed for the classes of the other courses'); ok(await setBook('teen', 'c-b2t', ['b-ef-c1', 'b-ge-b1', 'b-ge-a1']) === 200 && await who(E1) === 'director', 'A1: a teacher’s choice opens nothing');
 ok(await setBook('director', 'c-b2t', ['b-ef-c1', 'b-ge-a1']) === 200 && await who(E1) === 'director,teen,s2' && await who(EK) === 'director,teen' && await who(ET) === 'director,teen', 'A1: the class that the director opened: ' + await who(E1)); ok(await st('s2', B1) === 403 && await st('teen', BK) === 403, 'B1 closes when its book is removed');
 
 // 3f. A0 (Adult), the sixth course: the same rules
-for (const id of ['ge-a0-booklet', 'ge-a0-booklet-key', 'ge-a0-tests-key']) { await call('director', `material-admin/${id}?v=v00001&part=0`, 'PUT', pdf); ok(await st('director', `material-admin/${id}?v=v00001&parts=1&size=${pdf.length}`, 'PUT') === 200, 'upload ' + id); }
+for (const id of ['ge-a0-booklet', 'ge-a0-booklet-key', 'ge-a0-tests-key']) await own(id);
 const F1 = 'material/ge-a0-booklet?check=1', FK = 'material/ge-a0-booklet-key?check=1', FT = 'material/ge-a0-tests-key?check=1';
 ok(await who(F1) === 'director' && await who(FK) === 'director' && await who(FT) === 'director', 'A0: closed for the classes of the other courses'); ok(await setBook('teen', 'c-b2t', ['b-ef-c1', 'b-ge-a1', 'b-ge-a0']) === 200 && await who(F1) === 'director', 'A0: a teacher’s choice opens nothing');
 ok(await setBook('director', 'c-b2t', ['b-ef-c1', 'b-ge-a0']) === 200 && await who(F1) === 'director,teen,s2' && await who(FK) === 'director,teen' && await who(FT) === 'director,teen', 'A0: the class that the director opened: ' + await who(F1)); ok(await st('s2', E1) === 403 && await st('teen', EK) === 403, 'A1 closes when its book is removed');
 // 3g. B1+ (Adult), the seventh course: the same rules
-for (const id of ['ge-b1p-booklet', 'ge-b1p-booklet-key', 'ge-b1p-tests-key']) { await call('director', `material-admin/${id}?v=v00001&part=0`, 'PUT', pdf); ok(await st('director', `material-admin/${id}?v=v00001&parts=1&size=${pdf.length}`, 'PUT') === 200, 'upload ' + id); }
+for (const id of ['ge-b1p-booklet', 'ge-b1p-booklet-key', 'ge-b1p-tests-key']) await own(id);
 const G1 = 'material/ge-b1p-booklet?check=1', GK = 'material/ge-b1p-booklet-key?check=1', GT = 'material/ge-b1p-tests-key?check=1';
 ok(await who(G1) === 'director' && await who(GK) === 'director' && await who(GT) === 'director', 'B1+: closed for the classes of the other courses'); ok(await setBook('teen', 'c-b2t', ['b-ef-c1', 'b-ge-a0', 'b-ge-b1p']) === 200 && await who(G1) === 'director', 'B1+: a teacher’s choice opens nothing');
 ok(await setBook('director', 'c-b2t', ['b-ef-c1', 'b-ge-b1p']) === 200 && await who(G1) === 'director,teen,s2' && await who(GK) === 'director,teen' && await who(GT) === 'director,teen', 'B1+: the class that the director opened: ' + await who(G1)); ok(await st('s2', F1) === 403 && await st('teen', FK) === 403, 'A0 closes when its book is removed');
 // 3h. C2 (Adult), the eighth course: the same rules
-for (const id of ['ge-c2-booklet', 'ge-c2-booklet-key', 'ge-c2-tests-key']) { await call('director', `material-admin/${id}?v=v00001&part=0`, 'PUT', pdf); ok(await st('director', `material-admin/${id}?v=v00001&parts=1&size=${pdf.length}`, 'PUT') === 200, 'upload ' + id); }
+for (const id of ['ge-c2-booklet', 'ge-c2-booklet-key', 'ge-c2-tests-key']) await own(id);
 const H1 = 'material/ge-c2-booklet?check=1', HK = 'material/ge-c2-booklet-key?check=1', HT = 'material/ge-c2-tests-key?check=1';
 ok(await who(H1) === 'director' && await who(HK) === 'director' && await who(HT) === 'director', 'C2: closed for the classes of the other courses'); ok(await setBook('teen', 'c-b2t', ['b-ef-c1', 'b-ge-b1p', 'b-ge-c2']) === 200 && await who(H1) === 'director', 'C2: a teacher’s choice opens nothing');
 ok(await setBook('director', 'c-b2t', ['b-ef-c1', 'b-ge-c2']) === 200 && await who(H1) === 'director,teen,s2' && await who(HK) === 'director,teen' && await who(HT) === 'director,teen', 'C2: the class that the director opened: ' + await who(H1)); ok(await st('s2', G1) === 403 && await st('teen', GK) === 403, 'B1+ closes when its book is removed');
