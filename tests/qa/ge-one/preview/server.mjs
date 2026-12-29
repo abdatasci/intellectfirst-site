@@ -25,7 +25,7 @@ let kept = null; try { kept = JSON.parse(sessionStorage.getItem(KEY)); } catch {
 if (kept && Q.get('new') !== '1') for (const n in kept) B[n] = new Map(kept[n]);
 else {
   for (const [k, p] of Object.entries(ACC)) put('ielts', `u/demo-${k}/profile`, { approved: true, ...p });
-  put('school', 'teachers', [{ id: 't-abdoulie', name: 'Test Director' }, { id: 't-demo', name: 'Test Teacher' }]); put('school', 'classes', C);
+  put('school', 'teachers', [{ id: 't-abdoulie', name: 'Test Director' }, { id: 't-demo', name: 'Test Teacher', uid: 'demo-teacher' }]); put('school', 'classes', C);
   put('school', 'students', Object.entries(S).map(([id, c], i) => ({ id, first: 'Student ' + (i + 1), last: 'Test', status: 'active', classes: [C.find(x => x.id === c).label] })));
 }
 const keep = () => { try { sessionStorage.setItem(KEY, JSON.stringify(Object.fromEntries(Object.entries(B).map(([n, m]) => [n, [...m]])))); } catch {} };
