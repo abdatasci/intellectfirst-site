@@ -18,16 +18,30 @@
     if (m[1] === 'ifge') return level + ' ' + names[level] + ' · Classroom practice';
     return 'IF General English · ' + level + ' ' + names[level];
   }
-  function catalogueCourses(list) {
+  /* One General English course per level (draft, 29 Dec 2026): the earlier video course of a level sits inside the card of the course
+     as its Activity Lab, like the C1 extra practice before. Its address, lessons and progress stay as they were, and it never adds
+     to the progress of the course. A level without a course of its own (B1+) keeps the card. false = the old list. */
+  var ONE_COURSE = true;
+  function labParent(c) { var m = ONE_COURSE && /^ifge-(a1|a2|b1|b2|c1)$/.exec(c.id || ''); return m && BY['ge-' + m[1]] && !ownLocked(BY['ge-' + m[1]]) ? BY['ge-' + m[1]] : null; }
+  function inLab(c, shown) { var p = labParent(c); return !!p && shown.indexOf(p) >= 0; }   // only when the course itself is on the page
+  function catalogueCourses(list, shown) {
+    shown = shown || list; list = list.filter(function (c) { return !inLab(c, shown); });
+    if (ONE_COURSE && shown.indexOf(BY['ge-c1']) >= 0) list = list.filter(function (c) { return c.id !== 'ifge-c1x'; });
     // Keep optional practice attached to its classroom course; never remove a standalone available course.
     var parent = list.some(function (c) { return c.id === 'ifge-c1'; });
     return list.filter(function (c) { return !parent || c.id !== 'ifge-c1x'; });
   }
+  function labHTML(c) {
+    var m = /^ge-(a1|a2|b1|b2|c1)$/.exec(c.id || ''), lab = m && BY['ifge-' + m[1]];
+    if (!lab || labParent(lab) !== c || ownLocked(lab)) return '';
+    var s = courseStats(lab);
+    return '<details class="focus-disclosure" data-lab="' + esc(lab.id) + '" style="margin:6px 0 12px"><summary>Activity Lab ' + esc(c.level) + ' · ' + s.d + ' / ' + s.n + ' done</summary><a class="focus-link" href="#/course/' + esc(lab.id) + '">Earlier video lessons: articles, podcasts and films →</a><p class="note">Optional. Your earlier progress is kept here and is counted separately from the course.</p></details>';
+  }
   function catalogueExtra(c) {
-    var extra = c.id === 'ifge-c1' ? BY['ifge-c1x'] : null;
-    if (!extra || ownLocked(extra)) return '';
+    var extra = c.id === 'ifge-c1' || (ONE_COURSE && c.id === 'ge-c1') ? BY['ifge-c1x'] : null;
+    if (!extra || ownLocked(extra)) return labHTML(c);
     var s = courseStats(extra);
-    return '<details class="focus-disclosure" style="margin:6px 0 12px"><summary>Optional C1 practice · ' + s.d + ' / ' + s.n + ' lessons completed</summary><a class="focus-link" href="#/course/' + esc(extra.id) + '">C1 Advanced · Extra practice →</a><p class="note">Articles, podcasts and videos. Your earlier progress is preserved.</p></details>';
+    return labHTML(c) + '<details class="focus-disclosure" style="margin:6px 0 12px"><summary>Optional C1 practice · ' + s.d + ' / ' + s.n + ' lessons completed</summary><a class="focus-link" href="#/course/' + esc(extra.id) + '">C1 Advanced · Extra practice →</a><p class="note">Articles, podcasts and videos. Your earlier progress is preserved.</p></details>';
   }
   function catalogueCard(c, markup) {
     var extra = catalogueExtra(c);
@@ -480,7 +494,7 @@
     } else if (APP === 'ge') {
       var myLv = (S.cls || []).filter(function (k) { return /^ge:/.test(k); }).map(function (k) { return 'ge-' + k.slice(3).toLowerCase(); }), ai = list.filter(function (c) { return /^ge-/.test(c.id); }).sort(function (a, b) { return (myLv.indexOf(b.id) >= 0) - (myLv.indexOf(a.id) >= 0); }), bookOfMine = mine().filter(function (k) { return /^book:/.test(k); }).map(function (k) { return k.slice(5); });
       var ef = list.filter(function (c) { return c.ef || c.book; }).sort(function (a, b) { return (bookOfMine.indexOf(b.id) >= 0) - (bookOfMine.indexOf(a.id) >= 0); });
-      var vid = list.filter(function (c) { return c.video; }), rest = list.filter(function (c) { return ai.indexOf(c) < 0 && ef.indexOf(c) < 0 && vid.indexOf(c) < 0; });
+      var vid = list.filter(function (c) { return c.video && !inLab(c, list); }), rest = list.filter(function (c) { return ai.indexOf(c) < 0 && ef.indexOf(c) < 0 && vid.indexOf(c) < 0 && !inLab(c, list); });
       h = appHero('IF General English', 'Choose a track. You can follow both: your progress is kept for each.', list) +
         (teensCards() ? '<div class="sec"><h2>🧑‍🎓 English for Teenagers</h2><p class="sec-d">Your class book: lessons and slides in IF Online Classroom, words and tests here.</p></div><div class="grid">' + teensCards() + '</div>' : '') +
         (vid.length ? '<div class="sec"><h2>🎬 IF General English · Video lessons</h2><p class="sec-d">The lessons you study in class: key words, the TED-Ed video, grammar, the Guardian article and the BBC podcast, with questions after each.</p></div><div class="grid">' + vid.map(courseCard).join('') + '</div>' : '') +
@@ -1228,7 +1242,7 @@
     if(youngLearner()&&mine().length)all=all.filter(function(c){return p.indexOf(c)>=0;});
     if(APP==='be')all=all.filter(function(c){return c.track==='business';});
     var main=all.filter(function(c){return kind!=='ge'||/^ge-/.test(c.id)||c.track==='business';});
-    var rest=catalogueCourses(all.filter(function(c){return main.indexOf(c)<0&&p.indexOf(c)<0;}));
+    var rest=catalogueCourses(all.filter(function(c){return main.indexOf(c)<0&&p.indexOf(c)<0;}),all);
     var h=focusHeader(kind,focusText('My courses','Мои курсы','Менің курстарым'),focusText('Start with your assigned course.','Начните с назначенного курса.','Бекітілген курстан бастаңыз.'));
     if(p.length)h+='<div class="focus-list">'+p.map(focusCard).join('')+'</div>';
     if(kind==='ge'&&!youngLearner()) {

@@ -47,3 +47,7 @@
   for = "/lessons/index-live.json"
   [headers.values]
     Cache-Control = "no-cache"
+[[headers]]
+  for = "/lessons/ge-one.json"
+  [headers.values]
+    Cache-Control = "no-cache"
