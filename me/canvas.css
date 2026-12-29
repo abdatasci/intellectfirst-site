@@ -3,7 +3,7 @@
    window: the same step fits a laptop, a phone and the small card beside the people. */
 #room.rm2.cv-on #rslides{align-items:stretch;justify-content:stretch}
 .cv{--n:#0B1930;--n2:#1C3557;--ink:#16243A;--soft:#55637A;--line:#E4E1D8;--edge:#C9CFD9;--pale:#F3F1EB;--bg:#FBFAF6;--gold:#E4B54F;--gold2:#FCF2DA;--gold3:#9C7415;--teal:#0E7A74;--teal2:#E3F4F1;--coral:#B4412F;--coral2:#FDECE7;--sky:#EAF1FA;--up:0 1px 2px rgba(11,25,48,.05),0 6px 18px rgba(11,25,48,.07);
-  position:relative;flex:1;display:flex;min-width:0;min-height:0;width:100%;height:100%;container:cvroot/inline-size;border-radius:22px;overflow:hidden;background:var(--bg);color:var(--ink);font:400 17px/1.5 'Inter IF',system-ui,sans-serif;text-align:left;box-shadow:0 1px 2px rgba(11,25,48,.08),0 14px 34px rgba(11,25,48,.1);-webkit-tap-highlight-color:transparent}
+  position:relative;flex:1;display:flex;min-width:0;min-height:0;width:100%;height:100%;container:cvroot/inline-size;border-radius:22px;overflow:hidden;overflow:clip;background:var(--bg);color:var(--ink);font:400 17px/1.5 'Inter IF',system-ui,sans-serif;text-align:left;box-shadow:0 1px 2px rgba(11,25,48,.08),0 14px 34px rgba(11,25,48,.1);-webkit-tap-highlight-color:transparent}
 .cv *,.cv *::before,.cv *::after{box-sizing:border-box}
 .cv ul,.cv ol{list-style:none;margin:0;padding:0}.cv p,.cv h2,.cv h3,.cv h4{margin:0}
 :where(.cv) :where(button,input,textarea){font:inherit;color:inherit}.cv button{cursor:pointer;touch-action:manipulation}.cv button:disabled{cursor:default}
@@ -292,7 +292,14 @@ li.cv-ghost{display:flex;align-items:center}li.cv-ghost button{display:none}
 @container cv (max-height:560px){   /* a low lesson area: the cards to sort stay above the columns */
   .cv-in[data-type=sort] .cv-tray{position:sticky;top:-20px;z-index:4;background:var(--bg)}
 }
-@container cv (max-width:760px){.cv-b.soft[data-b=reset]:not(.sure) span,.teach .cv-bar .cv-b.soft[data-b=guide] span{display:none}.teach .cv-bar{flex-wrap:nowrap}.teach .cv-bar .cv-b.soft,.teach .cv-bar .cv-ib.wide{padding-inline:9px;min-width:44px}.teach .cv-bar{gap:2px;padding-inline:12px}}
+@container cv (max-width:760px){.cv-b.soft[data-b=reset]:not(.sure) span,.teach .cv-bar .cv-b.soft[data-b=guide] span{display:none}.teach .cv-bar{flex-wrap:nowrap}.teach .cv-bar .cv-b.soft,.teach .cv-bar .cv-ib.wide{padding-inline:9px;min-width:44px}.teach .cv-bar{gap:2px;padding-inline:12px}.cv-bar .cv-b i{font-style:normal}}
+@container cv (max-width:430px){   /* the teacher's bar on a phone: everything fits in one row, so Next is never cut off */
+  .teach .cv-bar{gap:2px;padding-inline:6px;justify-content:space-between}.teach .cv-bar .cv-ib,.teach .cv-bar .cv-b.soft{width:auto;min-width:40px;padding-inline:5px}.teach .cv-bar [data-b=next]{min-width:48px;padding-inline:8px}
+  .teach .cv-bar [data-b=class] span{max-width:4.6em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cv-tm.on{padding:0 6px;gap:0}.cv-tm.on svg{display:none}
+  .teach .cv-bar .cv-b.soft.sure{width:auto;padding-inline:10px;white-space:nowrap}
+  .teach .cv-bar [data-b=list] svg,.teach .cv-bar [data-b=next] span,.teach .cv-bar [data-b=class] i,.teach .cv-bar:has(.sure) [data-b=class] span,.teach .cv-bar:has(.cv-tm.on) .cv-b.soft[data-b=class] span,.teach .cv-bar:has(.cv-tm.on) [data-b=prev],.teach .cv-bar:has(.sure) :is([data-b=show],[data-b=guide],[data-b=time]){display:none!important}
+}
+@container cv (max-width:365px){.teach .cv-bar [data-b=prev]{display:none}}   /* "All steps" goes back too */
 @container cv (max-width:560px) and (max-height:560px){   /* a small phone: the film takes nearly all the room, so the film and the task scroll together */
   .has-vid .cv-mid{display:block;overflow:auto;overscroll-behavior:contain}.has-vid .cv-body{overflow:visible}
 }
