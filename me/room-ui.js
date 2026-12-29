@@ -199,10 +199,12 @@
       var tch = ts.filter(function (t) { return t.dataset.role === 'teacher'; })[0], others = ts.filter(function (t) { return !isMe(t); });
       var lead = id(S.pin) || (S.view === 'lesson' && !teach && tch) || (S.speaker && id(S.speaker)) || (!teach && tch) || others[0] || ts[0];
       var rest = ts.filter(function (t) { return t !== lead; }), tb = $('.ptools', stage), tools = S.view === 'lesson' && tb && !tb.hidden && tb.children.length && getComputedStyle(tb).display !== 'none' ? tb.offsetHeight + 8 : 0;
-      var P = plan({ w: w, h: h, rest: rest.length, view: S.view, panel: !!S.panel, tools: tools, app: !!R.canvas });
+      var plans = function (t) { return plan({ w: w, h: h, rest: rest.length, view: S.view, panel: !!S.panel, tools: t, app: !!R.canvas }); }, P = plans(tools), wide = function (q) { return Math.min(q.w, (q.h - tools) * 16 / 9); };
+      /* the size buttons never lie on the slide: they stand beside it when there is room, or else get a line of their own below it */
+      var foot = !R.canvas && $('.pzm', stage) && P.stage && !P.mini && (P.stage.w - wide(P.stage)) / 2 < 156 ? 50 : 0; if (foot) P = plans(tools + foot); stage.classList.toggle('zfoot', !!foot); stage.style.setProperty('--foot', foot + 'px');
       var put = function (e, q) { if (!q) { e.style.visibility = 'hidden'; return; } e.style.visibility = ''; e.style.left = Math.round(q.x) + 'px'; e.style.top = Math.round(q.y) + 'px'; e.style.width = Math.round(q.w) + 'px'; e.style.height = Math.round(q.h) + 'px'; e.classList.toggle('sm', q.w < 190); e.classList.toggle('xs', q.w < 120); };
       put(stage, P.stage); stage.classList.toggle('mini', P.mini); panel.hidden = !P.panel; if (P.panel) put(panel, P.panel);
-      if (P.stage) { var sw = P.stage.w, sh = P.stage.h - tools, k = Math.min(sw, sh * 16 / 9); stage.style.setProperty('--sw', Math.floor(k) + 'px'); stage.style.setProperty('--px', Math.floor((sw - k) / 2) + 'px'); stage.style.setProperty('--py', Math.floor((sh - k * 9 / 16) / 2) + 'px'); }
+      if (P.stage) { var sw = P.stage.w, sh = P.stage.h - tools - foot, k = Math.min(sw, sh * 16 / 9); stage.style.setProperty('--sw', Math.floor(k) + 'px'); stage.style.setProperty('--px', Math.floor((sw - k) / 2) + 'px'); stage.style.setProperty('--py', Math.floor((sh - k * 9 / 16) / 2) + 'px'); }
       if (card) { put(rv, P.lead || box(12, 12, w - 24, h - 24)); rv.classList.add('card'); } else { rv.classList.remove('card'); rv.removeAttribute('style'); }
       if (grid) { ts.forEach(function (t) { t.classList.toggle('lead', t === lead); t.classList.toggle('pinned', t.dataset.id === S.pin); }); if (lead) put(lead, sharing === lead && P.stage && !P.mini ? P.stage : P.lead); rest.forEach(function (t, i) { put(t, t === sharing && P.stage && !P.mini ? P.stage : P.rest[i]); }); }
       stage.classList.toggle('covered', !!(sharing && P.stage && !P.mini));
