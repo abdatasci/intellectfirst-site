@@ -359,13 +359,8 @@ async function appProgress(uid, method, req) {
   if (method === 'PUT') {
     const raw = await req.text(); if (raw.length > 300000) return fail(413, 'big');
     let p; try { p = JSON.parse(raw); } catch { return fail(400, 'bad'); }
-    const old = (await U().get(`u/${uid}/ifx`, { type: 'json' })) || { done: {} };
-    const done = { ...(old.done || {}) };
-    for (const [k, v] of Object.entries(p.done || {})) if (/^[\w-]+\/[\w-]+\/[\w-]+$/.test(k) && v && (!done[k] || (+v.at || 0) > (+done[k].at || 0))) done[k] = { score: Math.max(0, Math.min(100, Math.round(+v.score || 0))), at: +v.at || Date.now() };
-    const u1 = {}; for (const [k, v] of Object.entries(p.u1 || {})) if (/^[\w-]{1,40}$/.test(k) && v) u1[k] = 1;   // courses whose Unit 1 this student has finished
-    const out = { done, u1, xp: Math.max(+old.xp || 0, Math.min(1e7, Math.round(+p.xp || 0))), streak: Math.min(5000, Math.round(+p.streak || 0)), last: String(p.last || '').slice(0, 10),
-      goal: String(p.goal || '').slice(0, 20), level: String(p.level || '').slice(0, 4), at: Date.now() };
-    await U().setJSON(`u/${uid}/ifx`, out);
+    const { saveProgress } = await import('../lib/keepsave.mjs');   // two devices at the same moment: nothing is lost
+    try { await saveProgress(uid, p); } catch (e) { console.error('progress', e.cause?.message || e.message); return fail(503, 'busy'); }   // the app keeps it and sends it again
     return json({ ok: true });
   }
   return null;
@@ -950,7 +945,7 @@ export default async (req) => {
   if (path === 'app/activity' && method === 'POST') {
     const raw = await req.text(); if (raw.length > 20000) return fail(413, 'big');
     let b; try { b = JSON.parse(raw); } catch { return fail(400, 'bad'); }
-    const { record } = await import('../lib/studyact.mjs'); return json(await record(uid, b));
+    const { record } = await import('../lib/studyact.mjs'); try { return json(await record(uid, b)); } catch (e) { console.error('activity', e.cause?.message || e.message); return fail(503, 'busy'); }
   }
   if (path === 'app/activity' && method === 'GET') { const { summary } = await import('../lib/studyact.mjs'); return json({ activity: await summary(uid) }); }   // your own report
 
