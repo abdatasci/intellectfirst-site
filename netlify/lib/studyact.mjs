@@ -3,19 +3,28 @@
 // Stored in the "ielts" store at u/<uid>/act: { days: { 'YYYY-MM-DD': { s: active seconds, h: { hour: seconds }, n: items, ev: [ … ] } } }
 // A day is a day in Kostanay (UTC+5). The last 120 days are kept. History starts on the day this went live.
 import { getStore } from '@netlify/blobs';
+import { changeDoc } from './keepsave.mjs';
 const U = () => getStore({ name: 'ielts', consistency: 'strong' });
 const KEEP_DAYS = 120, DAY_EVENTS = 80, DAY_SECS = 16 * 3600;
 const local = (t = Date.now()) => new Date(t + 5 * 3600e3);
 export const dayOf = t => local(t).toISOString().slice(0, 10);
 const clean = (v, n) => String(v == null ? '' : v).replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, n);
 
-/** Add what the IF App reports: seconds of active use since its last report, and finished items. */
+/** Add what the IF App reports: seconds of active use since its last report, and finished items.
+    body.id: the report's own id. A report that is sent again because the answer got lost is counted once. */
 export async function record(uid, body) {
   const secs = Math.max(0, Math.min(900, Math.round(+body?.secs || 0)));
   const evs = Array.isArray(body?.ev) ? body.ev.slice(0, 20) : [];
   if (!secs && !evs.length) return { ok: true };
-  const doc = (await U().get(`u/${uid}/act`, { type: 'json' })) || { days: {} };
-  const now = local(), date = now.toISOString().slice(0, 10), hour = now.getUTCHours();
+  const id = /^[\w-]{8,40}$/.test(body.id || '') ? body.id : '', t = Date.now(), tag = Math.random().toString(36).slice(2, 12);
+  await changeDoc(`u/${uid}/act`, d => addReport(d, { secs, evs, id: id || tag, t }));
+  return { ok: true };
+}
+/** The document with one report added, or null when it is already there. */
+export function addReport(old, { secs, evs, id, t }) {
+  const doc = old || { days: {} }; doc.days = doc.days || {}; if ((doc.ids || []).includes(id)) return null;
+  doc.ids = [...(doc.ids || []), id].slice(-60);
+  const now = local(t), date = now.toISOString().slice(0, 10), hour = now.getUTCHours();
   const D = doc.days[date] = doc.days[date] || { s: 0, h: {}, n: 0, ev: [] };
   const add = Math.min(secs, Math.max(0, DAY_SECS - D.s)); D.s += add; if (add) D.h[hour] = (D.h[hour] || 0) + add;
   for (const e of evs) {
@@ -26,9 +35,8 @@ export async function record(uid, body) {
     D.n++; if (D.ev.length < DAY_EVENTS) D.ev.push(item);
   }
   const keep = Object.keys(doc.days).sort().slice(-KEEP_DAYS); for (const k of Object.keys(doc.days)) if (!keep.includes(k)) delete doc.days[k];
-  doc.at = Date.now();
-  await U().setJSON(`u/${uid}/act`, doc);
-  return { ok: true };
+  doc.at = t;
+  return doc;
 }
 
 const lastDays = n => { const out = [], t = Date.now(); for (let i = n - 1; i >= 0; i--) out.push(dayOf(t - i * 864e5)); return out; };

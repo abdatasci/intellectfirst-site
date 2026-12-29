@@ -1,0 +1,178 @@
+{
+ "format": "if-lesson/1",
+ "id": "ge-c1-fx-plan",
+ "course": "b-ge-c1",
+ "unit": "0",
+ "title": "Test of core and extension",
+ "level": "C1",
+ "minutes": 90,
+ "steps": [
+  {
+   "id": "cover",
+   "type": "cover",
+   "stage": "Start",
+   "title": "A made-up plan",
+   "mins": 1,
+   "talk": 0,
+   "lead": "A test lesson.",
+   "goals": [
+    "one"
+   ],
+   "with": "class"
+  },
+  {
+   "id": "first",
+   "type": "talk",
+   "stage": "First thought",
+   "title": "Quick start",
+   "say": "Talk about it.",
+   "mins": 9,
+   "talk": 9,
+   "prompts": [
+    "What did you eat today?"
+   ],
+   "with": "pairs"
+  },
+  {
+   "id": "read",
+   "type": "choice",
+   "stage": "Read",
+   "title": "A short text",
+   "say": "Read and choose.",
+   "mins": 10,
+   "talk": 2,
+   "home": "reading",
+   "text": {
+    "title": "The cat",
+    "paras": [
+     "The cat sat on the bus. It paid for a ticket."
+    ]
+   },
+   "items": [
+    {
+     "id": "q1",
+     "t": "Where was the cat?",
+     "o": [
+      "on the bus",
+      "at home"
+     ]
+    },
+    {
+     "id": "q2",
+     "t": "Did it pay?",
+     "o": [
+      "no",
+      "yes"
+     ]
+    }
+   ],
+   "with": "solo"
+  },
+  {
+   "id": "extra1",
+   "type": "talk",
+   "stage": "Talk",
+   "title": "An extra argument",
+   "say": "Argue.",
+   "mins": 15,
+   "talk": 15,
+   "ext": true,
+   "prompts": [
+    "Should cats pay?"
+   ],
+   "with": "groups"
+  },
+  {
+   "id": "listen",
+   "type": "gap",
+   "stage": "Listen",
+   "title": "A sound to follow",
+   "say": "Listen and type.",
+   "mins": 10,
+   "talk": 2,
+   "home": "listening",
+   "media": {
+    "kind": "podcast",
+    "src": "tone.mp3",
+    "start": 0,
+    "end": 20,
+    "title": "Test sound",
+    "by": "Test maker"
+   },
+   "items": [
+    {
+     "id": "g",
+     "t": "Type one word: {1}."
+    }
+   ],
+   "with": "solo"
+  },
+  {
+   "id": "main",
+   "type": "talk",
+   "stage": "Talk",
+   "title": "The main talk",
+   "say": "Discuss.",
+   "mins": 30,
+   "talk": 28,
+   "prompts": [
+    "Is the bus a good place for a cat?"
+   ],
+   "with": "groups"
+  },
+  {
+   "id": "extra2",
+   "type": "sort",
+   "stage": "Words",
+   "title": "Extra sorting",
+   "say": "Sort the cards.",
+   "mins": 15,
+   "talk": 5,
+   "ext": true,
+   "cols": [
+    {
+     "id": "a",
+     "t": "animal"
+    },
+    {
+     "id": "b",
+     "t": "thing"
+    }
+   ],
+   "items": [
+    {
+     "id": "s1",
+     "t": "cat"
+    },
+    {
+     "id": "s2",
+     "t": "ticket"
+    }
+   ],
+   "with": "solo"
+  },
+  {
+   "id": "home",
+   "type": "study",
+   "stage": "At home",
+   "title": "Finish it yourself",
+   "say": "Do these.",
+   "mins": 0,
+   "talk": 0,
+   "items": [
+    {
+     "ref": "Page 1",
+     "what": "Read it again",
+     "must": true
+    }
+   ],
+   "with": "solo"
+  }
+ ],
+ "media": {
+  "tone.mp3": {
+   "alt": "",
+   "rights": "a test tone made for this test"
+  }
+ }
+}
