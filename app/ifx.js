@@ -313,18 +313,31 @@
     if (ACT.play ? Date.now() - ACT.play.t0 < 3 * 3600e3 : Date.now() - ACT.touch < 90000) ACT.secs += 15;
   }, 15000);
   function actEvent(k, id, title, score, secs) { if (!ME || !ME.profile) return; ACT.ev.push({ k: k, id: id, t: title, s: score, d: secs }); if (ACT.ev.length > 40) ACT.ev.shift(); actSend(); }
-  function actSend() {
-    if (!ME || !ME.profile || ACT.busy || (!ACT.secs && !ACT.ev.length)) return;
-    var body = { secs: ACT.secs, ev: ACT.ev.splice(0, 20) }; ACT.secs = 0; ACT.busy = true;
+  function actSend() {   // each report has its own id; without an answer the same report is sent again, and the server counts it once
+    if (!ME || !ME.profile || ACT.busy || (!ACT.wait && !ACT.secs && !ACT.ev.length)) return;
+    var body = ACT.wait, again = !!body;
+    if (!body) { body = { id: Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 12), secs: ACT.secs, ev: ACT.ev.splice(0, 20) }; ACT.secs = 0; } ACT.wait = body; ACT.busy = true;
     fetch('/api/school/app/activity', { method: 'POST', keepalive: true, credentials: 'same-origin', headers: hdrs({ 'Content-Type': 'application/json' }), body: JSON.stringify(body) })
-      .then(function (r) { if (!r.ok && r.status >= 500) throw 0; }).catch(function () { ACT.secs += body.secs; ACT.ev = body.ev.concat(ACT.ev).slice(0, 40); }).then(function () { ACT.busy = false; });
+      .then(function (r) { if (!r.ok && r.status >= 500) throw 0; ACT.wait = null; }).catch(function () {}).then(function () { ACT.busy = false; if (again && !ACT.wait) actSend(); });
   }
   function actPlayEnd() { var g = ACT.play; if (!g) return; ACT.play = null; var d = Math.round((Date.now() - g.t0) / 1000); if (d >= 20) actEvent('game', g.id, g.t, null, Math.min(d, 3 * 3600)); }
   setInterval(actSend, 120000);
   window.addEventListener('pagehide', function () { actPlayEnd(); actSend(); });
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') actSend(); });
 
-  function pushSoon() { if (!ME || !ME.profile) return; clearTimeout(pushT); pushT = setTimeout(async function () { if (!synced) { var since = Date.now(); await syncProgress(); if (!synced) return; if (/^#?\/?$/.test(location.hash)) showMe(since); } fetch('/api/school/app/progress', { method: 'PUT', credentials: 'same-origin', headers: hdrs({ 'Content-Type': 'application/json' }), body: JSON.stringify(Object.assign({}, S, { u1: unit1Done(), vp: undefined, vself: undefined })) }).then(function () { loadGate(); }).catch(function () {}); }, 1500); }
+  var pushN = 0;   // tries without an answer
+  /** Sends this device's progress to the account. The server adds it to what is there, so sending the same again changes nothing.
+      When the server is busy or the connection is gone, it is sent again after 5, 10, 20 … seconds (at most 5 minutes apart). */
+  function pushSoon(ms) {
+    if (!ME || !ME.profile) return; clearTimeout(pushT);
+    pushT = setTimeout(async function () {
+      if (!synced) { var since = Date.now(); await syncProgress(); if (!synced) return pushAgain(); if (/^#?\/?$/.test(location.hash)) showMe(since); }
+      fetch('/api/school/app/progress', { method: 'PUT', credentials: 'same-origin', headers: hdrs({ 'Content-Type': 'application/json' }), body: JSON.stringify(Object.assign({}, S, { u1: unit1Done(), vp: undefined, vself: undefined })) })
+        .then(function (r) { if (r.status >= 500 || r.status === 429) throw 0; pushN = 0; loadGate(); }).catch(pushAgain);
+    }, ms > 0 ? ms : 1500);
+  }
+  function pushAgain() { if (pushN >= 8) return; pushN++; pushSoon(Math.min(300000, 2500 * Math.pow(2, pushN)) + Math.random() * 1000); }
+  window.addEventListener('online', function () { if (pushN) { pushN = 0; pushSoon(); } });
   /** Courses whose Unit 1 (every lesson) this student has finished. */
   function unit1Done() { var o = {}; COURSES.forEach(function (c) { var u = c.units && c.units[0]; if (u && u.lessons.length && u.lessons.every(function (l) { return isDone(c.id, u.id, l.id); })) o[c.id] = 1; }); return o; }
   /** Class gate: Unit 2 opens only when the whole class has finished Unit 1 (teachers and students without a class are not held back). */
