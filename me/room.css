@@ -225,7 +225,11 @@ body.inroom:has(#room.rm2){overflow:hidden}
 #room.rm2[data-view=lesson] .ifc-tile.sm.me:not(.lost) .ifc-name{font-size:0;gap:0}#room.rm2[data-view=lesson] .ifc-tile.sm.me:not(.lost) .ifc-name::before{content:"You";font-size:12px}
 #room.rm2[data-view=lesson] .ifc-tile.sm.me .ifc-name::after{content:none}#room.rm2[data-view=lesson] .ifc-tile.xs .ifc-name{font-size:11.5px;padding:3px 6px;left:4px;bottom:4px;border-radius:8px}#room.rm2[data-view=lesson] .ifc-tile.xs.me:not(.lost) .ifc-name{font-size:0}
 #room.rm2 .mini .pzm{display:none}
+/* sound and film of a slide: never on the arrows, the pens or the size buttons; for students beside the page number, off the slide */
+#room.rm2 .rmain[data-lane=top] .paud{top:52px}#room.rm2 .rmain[data-lane=left] .paud{top:6px;margin-left:24px}
+#room.rm2 .rmain[data-lane=top] .paud-pick{top:48px;left:0;right:auto}#room.rm2 .rmain[data-lane=left] .paud-pick{top:0;left:48px;right:auto}
 @media (min-width:900px) and (min-height:460px){
+  #room.rm2[data-role=student] .rmain[data-lane=top] .paud:not(.pvid){top:0;left:0;transform:none;height:44px;max-width:calc(100% - 226px);padding:0 6px 0 14px;border-radius:14px;box-shadow:none;white-space:nowrap}
   #room.rm2 .rmain[data-lane=left] .ptools button{height:34px}#room.rm2 .rmain[data-lane=left] .ptools .pcol{width:20px;min-width:20px;height:20px;margin:3px 0}
   #room.rm2[data-view=lesson]>.pvbar{height:50px}#room.rm2[data-view=lesson] .rm-back{height:42px}#room.rm2[data-view=lesson] .ptitle small{display:none}#room.rm2[data-view=lesson] .ptitle{align-items:center}
   #room.rm2[data-view=lesson][data-bars=two] .rm-foot{gap:4px;padding:5px 12px calc(5px + env(safe-area-inset-bottom))}
@@ -283,3 +287,4 @@ body.inroom .toast{z-index:80;bottom:104px}
 @media (forced-colors:active){#room.rm2 .ifc-tile.talk{outline:3px solid Highlight}#room.rm2 button{border:1px solid ButtonText}}
 @media (max-width:640px),(max-height:460px){#room.rm2 .rmain:not([data-lane=""]) .ptools [data-t=board]{order:-1}#room.rm2 .rmain:not([data-lane=""]) .ptools [data-t=board] span{display:none}}
 @media (max-height:460px) and (max-width:760px){#room.rm2[data-bars=one] .rm-conn:not([data-k=bad]) span{display:none}#room.rm2[data-bars=one] .rm-conn{padding:0 9px}}
+@media (max-width:640px){#room.rm2 .rmain[data-lane=top] .paud{left:0;right:0;transform:none;width:auto;max-width:none;padding:6px 8px 6px 12px;gap:6px}#room.rm2 .rmain[data-lane=top] .paud audio{flex:1 1 0;min-width:0}}
