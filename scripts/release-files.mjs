@@ -1,5 +1,5 @@
 // Private course files of a release → their fingerprints (netlify/lib/release-list.mjs), and then the private stores of the site.
-//   node scripts/release-files.mjs list <folder> <course>     writes the list; commit it with the release
+//   node scripts/release-files.mjs list <folder> <course>     writes the list; commit it with the release (two courses in one release: ge-b2,ge-a2)
 //                                                              a file that is live in another version is listed under "replaces"
 //   node scripts/release-files.mjs send <folder> <site>       after the release is live; only the listed files are accepted
 // <folder>/lessons/<id>/{lesson.json,key.json,media/*} and <folder>/pdf/<name>.pdf. The folder itself never goes into this public repository.
@@ -19,10 +19,12 @@ for (const f of readdirSync(join(dir, 'pdf')).sort()) {
   pdfs[id] = { v, n, size: b.length };
 }
 if (what === 'list') {
-  const all = [...lessons, ...Object.keys(pdfs)]; if (!arg || all.some(x => !x.startsWith(arg + '-'))) throw new Error('a file of another course: ' + all.filter(x => !x.startsWith(arg + '-')));
+  const all = [...lessons, ...Object.keys(pdfs)], other = all.filter(x => !String(arg || '').split(',').some(c => c && x.startsWith(c + '-'))); if (other.length) throw new Error('a file of another course: ' + other);
   let live = {}; try { live = JSON.parse(execFileSync('git', ['show', 'origin/main:netlify/lib/release-list.mjs'], { encoding: 'utf8', maxBuffer: 1e8 }).split('export const RELEASE = ')[1].replace(/;\s*$/, '')).files; } catch { console.log('No list on main: nothing is replaced.'); }
-  const was = Object.fromEntries(Object.entries(live).map(([h, k]) => [k, h])), replaces = Object.fromEntries(files.filter(f => was[f.key] && was[f.key] !== f.h).map(f => [f.h, was[f.key]]));
-  writeFileSync('netlify/lib/release-list.mjs', `// Made by scripts/release-files.mjs: the private files of the release, by SHA-256. No content and no answers here.\nexport const RELEASE = ${JSON.stringify({ course: arg, lessons, pdfs, files: Object.fromEntries(files.map(f => [f.h, f.key])), replaces }, null, 1)};\n`);
+  const was = Object.fromEntries(Object.entries(live).flatMap(([h, k]) => [].concat(k).map(x => [x, h]))), replaces = Object.fromEntries(files.filter(f => was[f.key] && was[f.key] !== f.h).map(f => [f.h, was[f.key]]));
+  const placed = {}; for (const f of files) placed[f.h] = placed[f.h] ? [].concat(placed[f.h], f.key) : f.key;   // the same photo in two lessons: both places
+  if (files.some(f => replaces[f.h] && Array.isArray(placed[f.h]))) throw new Error('a file with two places replaces a live file: check by hand');
+  writeFileSync('netlify/lib/release-list.mjs', `// Made by scripts/release-files.mjs: the private files of the release, by SHA-256. No content and no answers here.\nexport const RELEASE = ${JSON.stringify({ course: arg, lessons, pdfs, files: placed, replaces }, null, 1)};\n`);
   console.log(files.length, 'files,', lessons.length, 'lessons,', Object.keys(pdfs).join(', '), '·', Object.keys(replaces).length, 'replace a live file');
 } else if (what === 'send') {
   const put = async (p, body) => { for (let t = 0; ; t++) { const r = await fetch(arg + '/api/school/release/' + p, { method: 'PUT', body }).catch(e => ({ status: 599, text: async () => e.message })); if (r.status === 200) return r.json(); if (t === 3 || r.status < 500) throw new Error(p.slice(0, 12) + ': ' + r.status + ' ' + (await r.text()).slice(0, 120)); await new Promise(ok => setTimeout(ok, 1500 * (t + 1))); } };

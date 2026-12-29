@@ -12,6 +12,7 @@ lesson with a video and a podcast, and one for the teacher's own copy.
     FIXTURE=1 $N/rules.mjs            # the rules on the server
     $N/screen.mjs tasks|room|sizes    # in the browser (Playwright); FIXTURE=1 $N/screen.mjs media
     FIXTURE=1 $N/screen.mjs board     # the teacher's own copy and the word bank; WAYS=click,drag,key,tap,finger; FLIP=1 swaps group and one-to-one
+    FIXTURE=1 $N/screen.mjs plan      # 60 or 90 minutes, homework, the teacher guide; reads everything a student receives
     ONLY=<lesson with media> $N/screen.mjs web   # the real YouTube and podcast players; needs the internet
     node tests/qa/lesson-canvas/check.mjs /path/to/lessons/<id>
 
