@@ -1,0 +1,54 @@
+{
+ "format": "if-key/1",
+ "id": "ge-c1-fx-plan",
+ "steps": {
+  "cover": {
+   "notes": "NOTE-cover"
+  },
+  "first": {
+   "notes": "NOTE-first",
+   "prompts": [
+    "PROMPT-one?",
+    "PROMPT-two?"
+   ],
+   "easier": "EASIER-first",
+   "harder": "HARDER-first",
+   "solo": "SOLO-first"
+  },
+  "read": {
+   "notes": "NOTE-read",
+   "right": {
+    "q1": 0,
+    "q2": 1
+   },
+   "why": {
+    "q1": "WHY-q1"
+   },
+   "easier": "EASIER-read"
+  },
+  "extra1": {
+   "notes": "NOTE-extra1"
+  },
+  "listen": {
+   "notes": "NOTE-listen",
+   "script": "SCRIPT-listen",
+   "gaps": {
+    "g.1": "banana"
+   }
+  },
+  "main": {
+   "notes": "NOTE-main",
+   "solo": "SOLO-main"
+  },
+  "extra2": {
+   "notes": "NOTE-extra2",
+   "cols": {
+    "s1": "a",
+    "s2": "b"
+   }
+  },
+  "home": {
+   "notes": "NOTE-home"
+  }
+ }
+}

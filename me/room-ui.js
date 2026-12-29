@@ -33,16 +33,19 @@
     for (var i = 0; i < n; i++) { var row = Math.floor(i / best.c), inRow = row === best.r - 1 ? n - row * best.c : best.c, W = inRow * best.w + gap * (inRow - 1); out.push({ x: (w - W) / 2 + (i % best.c) * (best.w + gap), y: y0 + row * (best.h + gap), w: best.w, h: best.h }); }
     return out;
   }
+  /** One row of n equal tiles, for the strip under an interactive lesson on a phone. */
+  function fitRow(n, w, h, gap) { var tw = Math.min((w - gap * (n - 1)) / n, h * 16 / 9), x0 = (w - tw * n - gap * (n - 1)) / 2, out = []; for (var i = 0; i < n; i++) out.push({ x: x0 + i * (tw + gap), y: 0, w: tw, h: h }); return out; }
   function box(x, y, w, h) { return { x: x, y: y, w: Math.max(0, w), h: Math.max(0, h) }; }
   /** All the rectangles of one view. n = people besides the lead, tools = height of the pen toolbar above the slide. */
   function plan(o) {
     var W = o.w, H = o.h, g = W < 700 ? 8 : 12, p = g, n = o.rest, out = { stage: null, panel: null, lead: null, rest: [], mini: false }, sl = function (w) { return w * 9 / 16 + o.tools; };
     var shift = function (a, x, y) { return a.map(function (q) { return box(q.x + x, q.y + y, q.w, q.h); }); };
     if (W < 900 && W <= H * 1.15) {   // phones and upright tablets: the slide on top, people under it, chat slides over the people
-      var sh = o.view === 'lesson' ? Math.min(sl(W - 2 * p), H * .62) : 0, y = p + (sh ? sh + g : 0), rh = H - y - p;
+      var sh = o.view === 'lesson' ? (o.app ? H - 2 * p - g - Math.max(76, Math.min(112, H * .17)) : Math.min(sl(W - 2 * p), H * .62)) : 0, y = p + (sh ? sh + g : 0), rh = H - y - p;
       if (sh) out.stage = box(p, p, W - 2 * p, sh);
       if (o.panel) out.panel = box(0, sh ? y : Math.max(0, H * .3), W, H - (sh ? y : Math.max(0, H * .3)));
       if (o.view === 'grid') { var a = shift(fit(n + 1, W - 2 * p, rh, g), p, y); out.lead = a[0]; out.rest = a.slice(1); return out; }
+      if (o.app && sh) { var ap = shift(fitRow(n + 1, W - 2 * p, rh, g), p, y); out.lead = ap[0]; out.rest = ap.slice(1); return out; }   // an interactive lesson needs the height: everyone in one row
       if (!n) { out.lead = shift(fit(1, W - 2 * p, rh, g, true), p, y)[0]; return out; }
       if (W >= 600) { var lw = (W - 2 * p - g) * .58; out.lead = box(p, y, lw, Math.min(rh, lw * .92)); out.rest = shift(fit(n, W - 2 * p - g - lw, rh, g, true), p + lw + g, y); return out; }
       var cols = Math.min(n, n === 4 ? 2 : 3), rows = Math.ceil(n / cols), cw = (W - 2 * p - g * (cols - 1)) / cols, small = Math.min(rh * (rows > 1 ? .5 : .36), cw * 3 / 4 * rows + g * (rows - 1)), lh = Math.min(rh - small - g, W - 2 * p);
@@ -50,7 +53,7 @@
       out.rest = shift(fit(n, W - 2 * p, small, g, true), p, y + lh + g); return out;
     }
     if (H < 460) {   // a phone on its side
-      var sw = o.view === 'lesson' ? Math.min((H - 2 * p - o.tools) * 16 / 9, W * .7) : 0, rx = p + (sw ? sw + g : 0);
+      var sw = o.view === 'lesson' ? Math.min(o.app ? W : (H - 2 * p - o.tools) * 16 / 9, W * (o.app ? .8 : .7)) : 0, rx = p + (sw ? sw + g : 0);
       if (sw) out.stage = box(p, p, sw, H - 2 * p); if (o.panel) out.panel = box(Math.min(rx, W * .55), 0, W - Math.min(rx, W * .55), H);
       var b = shift(fit(n + 1, W - rx - p, H - 2 * p, g), rx, p); out.lead = b[0]; out.rest = b.slice(1); return out;
     }
@@ -59,7 +62,7 @@
       out.lead = box(rx2, p, rw, lead);
       if (o.panel) {
         out.panel = box(rx2, p + lead + g, rw, H - 2 * p - lead - g);
-        if (n) { var free = main.h - sl(mw) - g, strip = Math.max(Math.min(150, main.h * .19), Math.min(free, 190)); out.stage = box(p, p, mw, main.h - strip - g); out.rest = shift(fit(n, mw, strip, g), p, p + main.h - strip); }
+        if (n) { var free = main.h - sl(mw) - g, strip = o.app ? Math.min(104, main.h * .16) : Math.max(Math.min(150, main.h * .19), Math.min(free, 190)); out.stage = box(p, p, mw, main.h - strip - g); out.rest = shift(fit(n, mw, strip, g), p, p + main.h - strip); }
         else out.stage = main;
       } else { out.stage = main; out.rest = shift(fit(n, rw, H - 2 * p - lead - g, g, true), rx2, p + lead + g); }
       return out;
@@ -196,10 +199,12 @@
       var tch = ts.filter(function (t) { return t.dataset.role === 'teacher'; })[0], others = ts.filter(function (t) { return !isMe(t); });
       var lead = id(S.pin) || (S.view === 'lesson' && !teach && tch) || (S.speaker && id(S.speaker)) || (!teach && tch) || others[0] || ts[0];
       var rest = ts.filter(function (t) { return t !== lead; }), tb = $('.ptools', stage), tools = S.view === 'lesson' && tb && !tb.hidden && tb.children.length && getComputedStyle(tb).display !== 'none' ? tb.offsetHeight + 8 : 0;
-      var P = plan({ w: w, h: h, rest: rest.length, view: S.view, panel: !!S.panel, tools: tools });
+      var plans = function (t) { return plan({ w: w, h: h, rest: rest.length, view: S.view, panel: !!S.panel, tools: t, app: !!R.canvas }); }, P = plans(tools), wide = function (q) { return Math.min(q.w, (q.h - tools) * 16 / 9); };
+      /* the size buttons never lie on the slide: they stand beside it when there is room, or else get a line of their own below it */
+      var foot = !R.canvas && $('.pzm', stage) && P.stage && !P.mini && (P.stage.w - wide(P.stage)) / 2 < 156 ? 50 : 0; if (foot) P = plans(tools + foot); stage.classList.toggle('zfoot', !!foot); stage.style.setProperty('--foot', foot + 'px');
       var put = function (e, q) { if (!q) { e.style.visibility = 'hidden'; return; } e.style.visibility = ''; e.style.left = Math.round(q.x) + 'px'; e.style.top = Math.round(q.y) + 'px'; e.style.width = Math.round(q.w) + 'px'; e.style.height = Math.round(q.h) + 'px'; e.classList.toggle('sm', q.w < 190); e.classList.toggle('xs', q.w < 120); };
       put(stage, P.stage); stage.classList.toggle('mini', P.mini); panel.hidden = !P.panel; if (P.panel) put(panel, P.panel);
-      if (P.stage) { var sw = P.stage.w, sh = P.stage.h - tools, k = Math.min(sw, sh * 16 / 9); stage.style.setProperty('--sw', Math.floor(k) + 'px'); stage.style.setProperty('--px', Math.floor((sw - k) / 2) + 'px'); stage.style.setProperty('--py', Math.floor((sh - k * 9 / 16) / 2) + 'px'); }
+      if (P.stage) { var sw = P.stage.w, sh = P.stage.h - tools - foot, k = Math.min(sw, sh * 16 / 9); stage.style.setProperty('--sw', Math.floor(k) + 'px'); stage.style.setProperty('--px', Math.floor((sw - k) / 2) + 'px'); stage.style.setProperty('--py', Math.floor((sh - k * 9 / 16) / 2) + 'px'); }
       if (card) { put(rv, P.lead || box(12, 12, w - 24, h - 24)); rv.classList.add('card'); } else { rv.classList.remove('card'); rv.removeAttribute('style'); }
       if (grid) { ts.forEach(function (t) { t.classList.toggle('lead', t === lead); t.classList.toggle('pinned', t.dataset.id === S.pin); }); if (lead) put(lead, sharing === lead && P.stage && !P.mini ? P.stage : P.lead); rest.forEach(function (t, i) { put(t, t === sharing && P.stage && !P.mini ? P.stage : P.rest[i]); }); }
       stage.classList.toggle('covered', !!(sharing && P.stage && !P.mini));
@@ -285,7 +290,7 @@
     }
 
     setView('lesson'); sync(); status();
-    return {
+    return { place: place,
       check: check, call: attach, narrow: function () { return innerWidth < 900 || innerHeight < 460; },
       live: function (s) { S.live = s; room.classList.toggle('slidesoff', s === 'failed' || s === 'suspended'); status(); }, destroy: function () { dead = true; off.forEach(function (f) { try { f(); } catch (e) {} }); off = []; }
     };
