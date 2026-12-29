@@ -28,7 +28,7 @@ const RELAY = `(function(){'use strict';function R(o){var id=Math.random().toStr
   window.AblyPubSub={createClient:function(o){return new R(o)}};window.Ably={Realtime:R}})();`;
 function allowed(t, channel, right) {   // the same check Ably makes: signed by our key, and this channel with this right
   try { const [name, secret] = KEY.split(':'); if (t.keyName !== name) return false; const text = [t.keyName, t.ttl, t.capability, t.clientId, t.timestamp, t.nonce].join('\n') + '\n';
-    return createHmac('sha256', secret).update(text).digest('base64') === t.mac && Date.now() < t.timestamp + t.ttl && (JSON.parse(t.capability)[channel] || []).includes(right); } catch { return false; }
+    return createHmac('sha256', secret).update(text).digest('base64') === t.mac && Date.now() < t.timestamp + t.ttl && Object.entries(JSON.parse(t.capability)).some(([k, v]) => (k === channel || (k.endsWith(':*') && channel.startsWith(k.slice(0, -1)) && channel.length > k.length - 1)) && v.includes(right)); } catch { return false; }
 }
 
 export async function serve() {

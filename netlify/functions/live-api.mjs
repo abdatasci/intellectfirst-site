@@ -21,7 +21,10 @@ const json = (d, s = 200) => Response.json(d, { status: s, headers: { 'Cache-Con
 const fail = (s, error) => json({ error }, s);
 const str = (v, n = 80) => (v == null ? '' : String(v)).replace(/\s+/g, ' ').trim().slice(0, n);
 const ROOM_HOURS = 4;
-const PARTY = ['mafia', 'mystery', 'kart'];   // kart: an IF Kart live race (a/if-kart/live.js)
+const PARTY = ['mafia', 'mystery', 'kart', 'detective', 'guest'];   // kart: an IF Kart live race (a/if-kart/live.js)
+// Games with private phones (live/room/room.js): the host sends each player's cards on live:<PIN>:x:<player id>, and a player's token
+// opens only that player's own private channel. Player ids are secret: the game never shows them to the other phones.
+const PRIVATE = ['detective', 'guest'];
 const ARENA = ['race', 'gold', 'hack', 'fish', 'balloon', 'kart', 'mine', 'cash'];   // self-paced IF Live modes that IF Arena players can host
 
 function tokenRequest(clientId, capability) {
@@ -57,7 +60,7 @@ async function myGroups(profile) {
   return mine.filter(c => !c.left && !/^c-(ind|pv)-/.test(c.id || '') && !/\(individual\)/i.test(c.label || '') && !(c.studentIds && c.studentIds.length === 1 && c.group))
     .map(c => ({ id: c.id, label: str(c.label, 60), book: str((books.find(b => b.id === c.bookId) || {}).title, 90), ...(c.cover ? { cover: true } : {}) }));
 }
-const hostCap = pin => ({ [`live:${pin}:h`]: ['publish', 'subscribe', 'presence'], [`live:${pin}:p`]: ['subscribe', 'presence'] });
+const hostCap = (pin, mode) => ({ [`live:${pin}:h`]: ['publish', 'subscribe', 'presence'], [`live:${pin}:p`]: ['subscribe', 'presence'], ...(PRIVATE.includes(mode) ? { [`live:${pin}:x:*`]: ['publish'] } : {}) });
 
 export default wall(async (req) => {
   const path = new URL(req.url).pathname.replace(/^\/api\/live\/?/, '');
@@ -77,7 +80,8 @@ export default wall(async (req) => {
     if (!ready) return fail(503, 'not-configured');
     const pid = /^p-[a-z0-9]{6,16}$/.test(body.pid || '') ? body.pid : 'p-' + randomBytes(5).toString('hex');
     const { user, profile } = await who(req);
-    const tr = tokenRequest(pid, { [`live:${pin}:h`]: ['subscribe'], [`live:${pin}:p`]: ['presence', 'publish'] });
+    const tr = tokenRequest(pid, PRIVATE.includes(room.mode) ? { [`live:${pin}:h`]: ['subscribe'], [`live:${pin}:p`]: ['publish'], [`live:${pin}:x:${pid}`]: ['subscribe'] }
+      : { [`live:${pin}:h`]: ['subscribe'], [`live:${pin}:p`]: ['presence', 'publish'] });
     return json({ pid, title: room.title, mode: room.mode || '', token: tr, account: user ? { uid: user.id, name: profile?.name || '' } : null });
   }
 
@@ -109,11 +113,11 @@ export default wall(async (req) => {
     if (!pin) return fail(500, 'busy');
     const room = { pin, title: str(body.title, 120) || 'Mafia Live', mode: body.mode, party: true, arena: !!body.arena, host: user.id, hostName: profile?.name || 'Host', created: Date.now(), status: 'lobby' };
     await L().setJSON('r/' + pin, room);
-    return json({ room, token: tokenRequest('host-' + user.id, hostCap(pin)) });
+    return json({ room, token: tokenRequest('host-' + user.id, hostCap(pin, room.mode)) });
   }
   if (path === 'token' && body.as === 'host') {   // the host of a party game reconnects
     const pin = str(body.pin, 8).replace(/\D/g, ''), room = pin && await L().get('r/' + pin, { type: 'json' });
-    if (alive(room) && room.party && room.host === user.id) return ready ? json({ room, token: tokenRequest('host-' + user.id, hostCap(pin)) }) : fail(503, 'not-configured');
+    if (alive(room) && room.party && room.host === user.id) return ready ? json({ room, token: tokenRequest('host-' + user.id, hostCap(pin, room.mode)) }) : fail(503, 'not-configured');
   }
   if (!isStaff(profile?.role)) return fail(403, 'staff');
   const me = { uid: user.id, name: profile.name || user.email };
@@ -125,7 +129,7 @@ export default wall(async (req) => {
     if (!pin) return fail(500, 'busy');
     const room = { pin, title: str(body.title, 120) || 'Live game', mode: str(body.mode, 20), host: me.uid, hostName: me.name, created: Date.now(), status: 'lobby' };
     await L().setJSON('r/' + pin, room);
-    return json({ room, token: tokenRequest('host-' + me.uid, hostCap(pin)) });
+    return json({ room, token: tokenRequest('host-' + me.uid, hostCap(pin, room.mode)) });
   }
   if (path === 'token') {                      // host reconnects, or another teacher watches / takes over
     const pin = str(body.pin, 8).replace(/\D/g, '');
@@ -134,7 +138,7 @@ export default wall(async (req) => {
     if (!ready) return fail(503, 'not-configured');
     if (body.as === 'host') {
       if (room.host !== me.uid) { room.host = me.uid; room.hostName = me.name; await L().setJSON('r/' + pin, room); }
-      return json({ room, token: tokenRequest('host-' + me.uid, hostCap(pin)) });
+      return json({ room, token: tokenRequest('host-' + me.uid, hostCap(pin, room.mode)) });
     }
     return json({ room, token: tokenRequest('watch-' + me.uid + '-' + randomBytes(3).toString('hex'), { [`live:${pin}:h`]: ['subscribe'], [`live:${pin}:p`]: ['subscribe'] }) });
   }
