@@ -159,6 +159,7 @@
         '<ul class="cv-pics">' + s.left.map(l => { const v = a[l.id], good = ans && ans.pairs[l.id]; return '<li class="' + cls(l.id).trim() + '"><figure><img src="' + esc(mediaOf(l.img)) + '" alt="' + esc(l.alt || 'Picture ' + l.t) + '"><i>' + esc(l.t) + '</i></figure>' + (T ? good ? right(name(good[0])) : '<span class="cv-zone ghost"></span>' : zone(l.id, v ? esc(name(v)) : '<em>What is it?</em>', 'Picture ' + l.t + ': ' + (v ? name(v) : 'no word yet'), v) + flag(mk(l.id)) + (good && !(L.m || {})[l.id] ? right(name(good[0])) : '')) + '</li>'; }).join('') + '</ul>';
     }
 
+    const turned = new Set();   // cards that have made their turn: drawing the step again does not turn them again
     const R = {
       cover: s => '<div class="cv-cover">' + (s.img ? '' : ART) + '<p class="cv-lead">' + esc(s.lead) + '</p><ul class="cv-goals" aria-label="In this lesson">' + (s.goals || []).map(g => '<li>' + I.ok + '<span>' + esc(g) + '</span></li>').join('') + '</ul></div>',
       match(s) {
@@ -213,8 +214,8 @@
         return '<ol class="cv-items cv-qs" style="counter-reset:q ' + (s.from || 0) + '">' + s.items.map(it => '<li><fieldset class="cv-ch"><legend>' + esc(it.t) + '</legend>' + it.o.map((t, i) => { const on = a[it.id] === i, good = ans && ans.right[it.id].includes(i);
           return '<label class="cv-opt' + (on ? ' on' + cls(it.id) : '') + (good ? ' good' : '') + '"><input type="radio" name="cv-' + esc(it.id) + '" data-ch="' + esc(it.id) + '" value="' + i + '"' + (on ? ' checked' : '') + (locked() ? ' disabled' : '') + '><i class="cv-abc" aria-hidden="true">' + 'ABCDEF'[i] + '</i><span>' + esc(t) + '</span>' + (on ? flag(mk(it.id)) : '') + (good ? '<span class="cv-fl ok">' + I.ok + '<i>Answer</i></span>' : '') + '</label>'; }).join('') + why(ans, it.id) + '</fieldset></li>').join('') + '</ol>';
       },
-      reveal: s => '<div class="cv-cards">' + s.cards.map((c, i) => { const open = teach ? !!(V.shown || {})[c.id] : !!(V.backs || {})[c.id], back = teach ? (V.key.backs || {})[c.id] || c.back : (V.backs || {})[c.id];
-        return (teach && !open ? '<button type="button" data-card="' + esc(c.id) + '" aria-label="Show card ' + (i + 1) + '"' : '<div') + ' class="cv-card' + (open ? ' open' : '') + '"><span class="cv-n">' + (i + 1) + '</span><span class="cv-f">' + esc(c.front) + '</span><span class="cv-bk">' + (open ? esc(back) : teach ? 'Tap to show everyone' : '?') + '</span></' + (teach && !open ? 'button' : 'div') + '>'; }).join('') + '</div>',
+      reveal: s => '<div class="cv-cards">' + s.cards.map((c, i) => { const open = teach ? !!(V.shown || {})[c.id] : !!(V.backs || {})[c.id], back = teach ? (V.key.backs || {})[c.id] || c.back : (V.backs || {})[c.id], k = V.step.id + ' ' + V.ep + ' ' + c.id, now = open && !turned.has(k); if (now) turned.add(k); else if (!open) turned.delete(k);
+        return (teach && !open ? '<button type="button" data-card="' + esc(c.id) + '" aria-label="Show card ' + (i + 1) + '"' : '<div') + ' class="cv-card' + (open ? ' open' : '') + (now ? ' now' : '') + '"><span class="cv-n">' + (i + 1) + '</span><span class="cv-f">' + esc(c.front) + '</span><span class="cv-bk">' + (open ? esc(back) : teach ? 'Tap to show everyone' : '?') + '</span></' + (teach && !open ? 'button' : 'div') + '>'; }).join('') + '</div>',
       poll(s) {
         const one = V.single, r = V.results, show = !one && (teach ? V.shown : r), kid = one && T && V.people[0], a = kid ? s.options.indexOf(kid.text) : L.a, max = show ? Math.max(1, ...r.now, ...(r.before || [])) : 1, n = show ? r.now.reduce((x, y) => x + y, 0) : 0;
         return '<fieldset class="cv-ch cv-poll"><legend>' + esc(s.q) + '</legend>' + s.options.map((t, i) => '<label class="cv-opt' + (a === i ? ' on' : '') + '">' + (T ? '' : '<input type="radio" name="cv-poll" data-poll value="' + i + '"' + (a === i ? ' checked' : '') + (!teach && V.wait || show ? ' disabled' : '') + '><i class="cv-abc" aria-hidden="true"></i>') + '<span>' + esc(t) + '</span>' + (one && V.before === i ? '<small class="cv-was">before</small>' : '') +
@@ -412,6 +413,7 @@
       for (const l of s.left) { const good = open[l.id], v = !T && a[l.id]; if (v && !(good && good.includes(v))) out.push({ l: l.id, r: v, c: 'me' + (mk(l.id) === false || good ? ' no' : mk(l.id) ? ' ok' : '') }); if (good) out.push({ l: l.id, r: good[0], c: 'key', fresh: !drawn[V.ep + l.id] }); }
       setTimeout(() => { for (const id in open) drawn[V.ep + id] = 1; }, 0); return out;
     }
+    sheet.addEventListener('animationend', e => { const c = e.target.closest('.cv-card.now'), g = e.animationName === 'cv-pop' && e.target.closest('g.fresh'); if (c) c.classList.remove('now'); if (g) g.classList.remove('fresh'); });   // a card turns once and an arrow is drawn once: browsers can start a finished animation again inside a size container
     const drawn = {}, watch = window.ResizeObserver ? new ResizeObserver(() => { if (!dead) { arrows(); under(); } }) : null;
 
     /* ---------- moving tiles ---------- */

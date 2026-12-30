@@ -164,7 +164,7 @@
 .cv button.cv-card:hover{border-color:#8FA3BF}
 .cv-n{position:absolute;right:16px;top:15px;font:650 14px/1 Onest,sans-serif;color:var(--soft)}
 .cv-f{padding-right:20px;font-size:17px}.cv-bk{padding:11px 14px;border-radius:13px;background:var(--gold2);font-weight:620;color:#5E450B}
-.cv-card.open{border-color:var(--teal)}.cv-card.open .cv-bk{background:var(--teal);color:#fff;font:650 20px/1.2 Onest,sans-serif;animation:cvb .28s ease-out}
+.cv-card.open{border-color:var(--teal)}.cv-card.open .cv-bk{background:var(--teal);color:#fff;font:650 20px/1.2 Onest,sans-serif}.cv-card.now .cv-bk{animation:cvb .28s ease-out both}
 @keyframes cvb{from{transform:rotateX(80deg);opacity:.2}}
 
 /* own order */
