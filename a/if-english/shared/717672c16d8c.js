@@ -235,7 +235,7 @@ function ruHTML(x){ if (!C.ru || !x.ru) return ''; return `<div class="ru" lang=
 function reveal(x, ok, yours){
   return `<div class="ifs-fb ${ok ? 'ok' : 'no'}" role="status"><div class="h">${ok ? 'Correct!' : 'Not quite. The answer is:'}</div><div class="aw">${esc(x.w)}</div><div>${esc(x.d)}</div>${ruHTML(x)}${yours ? `<div class="yours">You wrote: ${esc(yours)}</div>` : ''}</div>`;
 }
-function mcqOpts(x, field){ const others = shuf(C.words.filter(y => y !== x && norm(y[field]) !== norm(x[field]))).slice(0, 3); return shuf([x].concat(others)); }
+function mcqOpts(x, field){ const others = shuf(C.words.filter(y => y !== x && norm(y[field]) !== norm(x[field]) && !(x.no && x.no.includes(y.w)))).slice(0, 3); return shuf([x].concat(others)); }
 
 /* ---------- Flashcards (Know it / Still learning) ---------- */
 function cardsInit(){
