@@ -76,7 +76,7 @@ export function split(root) {
       const text = JSON.stringify(c, (k, v) => k === 'gen' ? undefined : v);
       files.set(c.id, text); LZ.files[c.id] = pack(c.id, text);
       o._vn = sets(c);
-      o.units = c.units.map(u => { const { id, title, topic } = u, lessons = u.lessons; return { id, title, topic, _wn: words(u), lessons: lessons.map(l => ({ id: l.id, type: l.type, title: l.title })) }; });
+      o.units = c.units.map(u => { const { id, title, topic } = u, lessons = u.lessons; return { id, title, topic, _wn: words(u), lessons: lessons.map(l => ({ id: l.id, type: l.type, title: l.title, ...(l.opt ? { opt: 1 } : {}) })) }; });
       return o;
     });
     if (list.length < 10) throw new Error(`${page}: only ${list.length} courses`);

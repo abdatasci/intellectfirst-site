@@ -1,6 +1,6 @@
 """IF General English A1–C2 in the IF App: each unit's real video or podcast (the same one as lesson C of the class deck)
 as an extra lesson after the IF listening. Reads tools/slides/ge-media.json, writes app/courses/ge-media.js. Nothing is
-copied: videos play from YouTube, podcasts from the BBC; the questions are IF Academy's own."""
+copied: cleared films play in YouTube's player, podcasts from the VOA page (rights: the media register, 30 Dec 2026); the questions are IF Academy's own."""
 import json, os
 R = os.path.join(os.path.dirname(__file__), '../..')
 G = json.load(open(os.path.join(R, 'tools/slides/ge-media.json'), encoding='utf-8')); G.pop('_note', None)
@@ -11,8 +11,10 @@ for k, m in G.items():
          'src': m['src'], 'ex': m['gist'] + m['ex']}
     if m['type'] == 'video': l['yt'] = m['yt']
     else: l.update({'page': m['url'], **({'mp3': m['mp3']} if m.get('mp3') else {}), 'series': m.get('series', '')})
+    l.update({f: m[f] for f in ('ok', 'cl') if m.get(f)})   # ok = may play inside the app; cl = its cleared parts
+    if m.get('extra'): l['opt'] = 1   # added to a unit that keeps its IF listening: a finished unit stays finished
     out.append([f'ge-{lv}', f'u{n}', l])
-js = ('/* IF General English A1–C2 (19 Dec 2026): each unit\'s real video or podcast, the same one as lesson C of the class deck,\n'
+js = ('/* IF General English A1–C2 (30 Dec 2026): each unit\'s real video or podcast, the same one as lesson C of the class deck,\n'
       '   as a lesson after the IF listening. Built by tools/slides/build-ge-media-app.py from tools/slides/ge-media.json. */\n'
       '(function () {\n  var M = ' + json.dumps(out, ensure_ascii=False) + ';\n'
       '  M.forEach(function (x) { var c = IFX.get(x[0]), u = c && c.units.filter(function (y) { return y.id === x[1]; })[0]; if (!u || u.lessons.some(function (l) { return l.id === x[2].id; })) return;\n'
