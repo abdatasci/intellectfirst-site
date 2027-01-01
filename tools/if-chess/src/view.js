@@ -1,5 +1,6 @@
 /* The Chess Club, drawn with the IF World kit: the club room, the garden of giant chess, the pieces and the people. One square is one unit; the board's middle is at 0, 0. */
 import * as T from 'three';
+import { renderer, surroundings } from '../../if-world/src/soft.js';
 import { surfaces, setAniso, soft, rng } from '../../if-world/src/textures.js';
 import { materials } from '../../if-world/src/town.js';
 import { plateTexture } from '../../if-world/src/car.js';
@@ -24,11 +25,11 @@ function shapes() {
   for (const k in o) { o[k].deleteAttribute('color'); o[k].scale(1, .84, 1); o[k].computeVertexNormals(); } return o;
 }
 export class View {
-  constructor(canvas, q) { this.canvas = canvas; this.q = q; this.t = 0; this.scale = 1; this.time = { value: 0 }; const r = this.r = new T.WebGLRenderer({ canvas, antialias: q !== 'low', powerPreference: 'high-performance' }); r.shadowMap.enabled = q !== 'low'; r.shadowMap.type = T.PCFShadowMap; r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = .9; this.scene = new T.Scene(); this.cam = new T.PerspectiveCamera(32, 1, .5, 400); this.men = {}; this.out = []; this.mode = 'club'; this.lit = 0; this.o = {}; this.mayaX = -3; }
+  constructor(canvas, q) { this.canvas = canvas; this.q = q; this.t = 0; this.scale = 1; this.time = { value: 0 }; const r = this.r = renderer(canvas, { antialias: q !== 'low', powerPreference: 'high-performance' }); r.shadowMap.enabled = q !== 'low'; r.shadowMap.type = T.PCFShadowMap; r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = .9; this.scene = new T.Scene(); this.cam = new T.PerspectiveCamera(32, 1, .5, 400); this.men = {}; this.out = []; this.mode = 'club'; this.lit = 0; this.o = {}; this.mayaX = -3; }
   build() {
     const s = this.scene, N = { low: 128, medium: 256, high: 512 }[this.q]; setAniso(4); this.soft = soft(); const sf = surfaces(N), M = this.M = materials(sf, { wet: { value: 0 }, time: this.time }, this.soft, plateTexture()); M.toon = new T.MeshStandardMaterial({ vertexColors: true, roughness: .72 }); M.bulb.emissiveIntensity = 1.6; M.wood.roughness = .55; M.grass.color.setRGB(1.5, 1.45, 1.1); M.lampOn = new T.MeshStandardMaterial({ color: '#fff3c4', emissive: '#ffd36b', emissiveIntensity: 2.2 });
     this.key = new T.DirectionalLight('#fff', 3); if (this.q !== 'low') { const k = this.key; k.castShadow = true; k.shadow.mapSize.setScalar(this.q === 'high' ? 2048 : 1024); const c = k.shadow.camera; c.left = c.bottom = -9; c.right = c.top = 9; c.far = 60; k.shadow.bias = -.0004; k.shadow.normalBias = .03; } this.hemi = new T.HemisphereLight('#fff', '#a08a70', 1); s.add(this.key, this.hemi);
-    { const e = new T.Scene(), g = new T.SphereGeometry(20, 16, 10), c = new Float32Array(g.attributes.position.count * 3); for (let i = 0; i < c.length / 3; i++) { const x = g.attributes.position.getX(i) / 20, y = g.attributes.position.getY(i) / 20; c.set(y > .5 && x > 0 ? [2.6, 2.4, 2] : y > 0 ? [.62, .68, .74] : [.36, .3, .25], i * 3); } g.setAttribute('color', new T.BufferAttribute(c, 3)); e.add(new T.Mesh(g, new T.MeshBasicMaterial({ vertexColors: true, side: T.BackSide }))); s.environment = new T.PMREMGenerator(this.r).fromScene(e, .02, 1, 60).texture; s.environmentIntensity = .5; }
+    { const e = new T.Scene(), g = new T.SphereGeometry(20, 16, 10), c = new Float32Array(g.attributes.position.count * 3); for (let i = 0; i < c.length / 3; i++) { const x = g.attributes.position.getX(i) / 20, y = g.attributes.position.getY(i) / 20; c.set(y > .5 && x > 0 ? [2.6, 2.4, 2] : y > 0 ? [.62, .68, .74] : [.36, .3, .25], i * 3); } g.setAttribute('color', new T.BufferAttribute(c, 3)); e.add(new T.Mesh(g, new T.MeshBasicMaterial({ vertexColors: true, side: T.BackSide }))); s.environment = surroundings(this.r, e, .02, 1, 60); s.environmentIntensity = .5; }
     this.geo = shapes(); this.mw = new T.MeshPhysicalMaterial({ roughness: .34, clearcoat: .7, clearcoatRoughness: .2 }); this.mb = this.mw.clone(); this.skin(0);
     this.club(); this.garden(); this.board(); this.marks(); this.folk(); this.fx(); this.place('club');
   }
