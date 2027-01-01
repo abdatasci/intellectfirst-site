@@ -10,7 +10,7 @@ await getStore({ name: 'ielts' }).setJSON('directory', { adm1: { role: 'admin' }
 const base = { plan: 'speak4', level: 'B1', goal: 'speak', teacher: 'any', times: 'mon · day', name: 'Test Person', contact: '@test_fixture', lang: 'en' };
 for (const [cc, pay, extra] of [['Kazakhstan', 'kaspi', {}], ['Russia', 'ru', {}], ['Other: Brazil', 'agree', { tz: 'UTC−3' }]]) {
   globalThis.__USER = { id: 'u-' + pay }; globalThis.__NOTES = [];
-  const r = await call('apply', { ...base, country: cc, pay, ...extra });
+  const r = await call('apply', { ...base, country: cc, pay, speakingPolicy: 2, quotedAmount: pay === 'ru' ? 4290 : 20490, ...extra });
   const a = r.j.app || {};
   ok(r.s === 200, `${cc}: apply accepted`);
   if (pay === 'agree') {

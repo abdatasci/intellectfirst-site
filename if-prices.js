@@ -8,8 +8,8 @@
   var P = {
     online: {
       self:   { kzt: 5490 },                               // self-study: apps only, no live teacher (= app.month)
-      speak4: { kzt: 15900, sessions: 4, minutes: 30 },    // self-study + 4 live speaking sessions
-      speak8: { kzt: 28900, sessions: 8, minutes: 30 },
+      speak4: { kzt: 20490, sessions: 4, minutes: 20 },    // self-study + 4 live speaking sessions
+      speak8: { kzt: 34990, sessions: 8, minutes: 20 },
       one8:   { kzt: 55000, lessons: 8, minutes: 60 },     // 1-to-1, local teacher (in class the brochure price is 60 000)
       one12:  { kzt: 80000, lessons: 12, minutes: 60 },    // 3 lessons a week
       one8x90:{ kzt: 80000, lessons: 8, minutes: 90 },     // the same 12 hours

@@ -14,7 +14,9 @@ import { tgAccount } from '../lib/tgauth.mjs';
 import { keepOut, wall } from '../lib/investor-wall.mjs';
 import { getLinks, tgSend, tgToken, addNote } from '../lib/bot-core.mjs';
 import { jaasToken } from '../lib/classlive.mjs';
-import { onlinePhoto, onlineTeacherList, teachesOnline } from '../lib/online-roster.mjs';
+import { onlinePhoto, onlineTeacherList, teachesOnline, speakingEligible } from '../lib/online-roster.mjs';
+
+import { SPEAK_POLICY, speakingBalances, speakingOptions, grantSpeaking, debitSpeaking, refundSpeaking } from '../lib/speak-policy.mjs';
 
 const O = () => getStore({ name: 'online', consistency: 'strong' });
 const U = () => getStore({ name: 'ielts', consistency: 'strong' });
@@ -28,15 +30,15 @@ const newId = p => p + Date.now().toString(36) + randomBytes(3).toString('hex');
 const SITE = 'https://intellectfirst.com';
 
 /* Market prices (8 Dec 2026): Kostanay / Kazakhstan online tutors 3,500–4,500 ₸ for 60 min with a local teacher; IF native lesson 14,000 ₸.
-   Self-study is the IF app membership for people who do not study at IF Academy. 19 Dec 2026 (director): Kazakhstan is never dearer than Russia, at par or a little less, at the Bank of Russia rate (about 5.50 ₸ per ruble, 2 Dec 2026). Self-study 5,490 ₸ / 990 ₽, speaking 4 15,900 ₸ / 2,890 ₽, speaking 8 28,900 ₸ / 5,290 ₽. Rubles set against Russian self-study apps (Puzzle English Premium 999 ₽, Skyeng Self-Study 649–999 ₽, Lingualeo Premium 749 ₽ a month): 990 ₽. Editable in /online/admin/. Rubles for clients in Russia. */
+   Self-study is the IF app membership for people who do not study at IF Academy. 19 Dec 2026 (director): Kazakhstan is never dearer than Russia, at par or a little less, at the Bank of Russia rate (about 5.50 ₸ per ruble, 2 Dec 2026). Self-study 5,490 ₸ / 990 ₽, speaking prices updated 1 Jan 2027 for native/foreign teachers only. Rubles set against Russian self-study apps (Puzzle English Premium 999 ₽, Skyeng Self-Study 649–999 ₽, Lingualeo Premium 749 ₽ a month): 990 ₽. Editable in /online/admin/. Rubles for clients in Russia. */
 const KASPI_PAY = 'https://pay.kaspi.kz/pay/mpzu5cjx';   // IF Academy business account
 export const DEFAULT_PLANS = [
   { id: 'self', kind: 'self', kzt: 5490, rub: 990, sessions: 0, en: 'Self-study', ru: 'Самостоятельно',
     sub_en: 'All IF apps and courses at your level, AI speaking practice and marking', sub_ru: 'Все приложения и курсы IF вашего уровня, ИИ-практика речи и проверка' },
-  { id: 'speak4', kind: 'speak', kzt: 15900, rub: 2890, sessions: 4, en: 'Self-study + 4 speaking sessions', ru: 'Самостоятельно + 4 разговорные сессии',
-    sub_en: 'Everything in self-study, plus 4 × 30 min with a teacher of your choice a month', sub_ru: 'Всё из самостоятельного + 4 × 30 мин с выбранным преподавателем в месяц' },
-  { id: 'speak8', kind: 'speak', kzt: 28900, rub: 5290, sessions: 8, en: 'Self-study + 8 speaking sessions', ru: 'Самостоятельно + 8 разговорных сессий',
-    sub_en: 'Everything in self-study, plus 8 × 30 min a month — about twice a week', sub_ru: 'Всё из самостоятельного + 8 × 30 мин в месяц — примерно дважды в неделю' },
+  { id: 'speak4', kind: 'speak', kzt: 20490, rub: 4290, sessions: 4, minutes: 20, speakingPolicy: SPEAK_POLICY, en: 'Self-study + 4 × 20-minute speaking sessions', ru: 'Самостоятельно + 4 разговорные сессии по 20 минут',
+    sub_en: 'Everything in self-study, plus 4 × 20 min with a native or foreign teacher per month', sub_ru: 'Всё из самостоятельного + 4 × 20 мин с носителем языка или иностранным преподавателем в месяц' },
+  { id: 'speak8', kind: 'speak', kzt: 34990, rub: 7590, sessions: 8, minutes: 20, speakingPolicy: SPEAK_POLICY, en: 'Self-study + 8 × 20-minute speaking sessions', ru: 'Самостоятельно + 8 разговорных сессий по 20 минут',
+    sub_en: 'Everything in self-study, plus 8 × 20 min with a native or foreign teacher per month — about twice a week', sub_ru: 'Всё из самостоятельного + 8 × 20 мин с носителем языка или иностранным преподавателем в месяц — примерно дважды в неделю' },
   // 19 Dec 2026 (director): online with a local teacher is 55 000 ₸ for 8 × 60 min (9 900 ₽ unchanged); 12 × 60 min and
   // 8 × 90 min (the same 12 hours) are 80 000 ₸ / 13 900 ₽. In class the brochure price for 8 × 60 min stays 60 000 ₸.
   { id: 'one8', kind: 'one', kzt: 55000, rub: 9900, lessons: 8, mins: 60, en: '1-to-1 online, local teacher', ru: 'Индивидуально онлайн, местный преподаватель',
@@ -53,12 +55,11 @@ async function settings() {
   // 16 Dec 2026: 1-to-1 online with a local teacher went from 36 000 to 52 000 ₸ (director); an old saved price is replaced
   // ruble prices set against Russian online schools (Skyford, Skyeng, Englex): 9 900 ₽ local, 19 900 ₽ native
   // 19 Dec 2026: 55 000 ₸ / 9 900 ₽; the two earlier saved prices are replaced, any other saved price is kept
-  const fix = p => p.id === 'one8' ? { ...p, kzt: [36000, 52000].includes(+p.kzt) ? 55000 : p.kzt, rub: +p.rub === 5790 ? 9900 : p.rub }
+  const fix = p => { const d = DEFAULT_PLANS.find(x => x.id === p.id); if (d?.kind === 'speak') return p.speakingPolicy === SPEAK_POLICY ? { ...d, kzt: p.kzt, rub: p.rub } : { ...d }; return p.id === 'one8' ? { ...p, kzt: [36000, 52000].includes(+p.kzt) ? 55000 : p.kzt, rub: +p.rub === 5790 ? 9900 : p.rub }
     : p.id === 'one8n' && +p.rub === 13900 ? { ...p, rub: 19900 }
     // 19 Dec 2026: Kazakhstan at par with Russia: self-study 5 490 ₸ / 990 ₽ (was 4 990 ₸ / 790 ₽), speaking 4 15 900 ₸ (was 17 900), speaking 8 28 900 ₸ (was 32 900)
     : p.id === 'self' && [4990, 8990].includes(+p.kzt) ? { ...p, kzt: 5490, rub: [790, 1390].includes(+p.rub) ? 990 : p.rub }
-    : p.id === 'speak4' && +p.kzt === 17900 ? { ...p, kzt: 15900 }
-    : p.id === 'speak8' && +p.kzt === 32900 ? { ...p, kzt: 28900 } : p;
+    : p; };
   // a price list saved in /online/admin/ before a plan existed still gets the new plan, in the order of DEFAULT_PLANS
   const merged = saved => { const out = saved.map(fix), at = id => DEFAULT_PLANS.findIndex(d => d.id === id);
     for (const d of DEFAULT_PLANS) if (!out.some(p => p.id === d.id)) out.push(d);
@@ -78,7 +79,7 @@ async function grant(a, by) {   // open the plan for a month: apps access, speak
     const from = p.paidUntil && Date.parse(p.paidUntil) > Date.now() ? new Date(p.paidUntil) : new Date(); from.setMonth(from.getMonth() + 1);
     p.paidUntil = from.toISOString(); p.track = p.track || 'outside'; delete p.request;
     p.onlinePlan = { ...(p.onlinePlan || {}), plan: a.plan, kind: a.kind, teacher: a.teacher || '', teacherName: a.teacherName || '', until: p.paidUntil,
-      credits: (a.kind === 'speak' ? (a.sessions || 0) * 30 : 0) + (+(p.onlinePlan?.credits) || 0), lessons: (a.lessons || 0) + (+(p.onlinePlan?.lessons) || 0) };   // credits in minutes: a 15-min session uses 15
+      ...grantSpeaking(p.onlinePlan, a), lessons: (a.lessons || 0) + (+(p.onlinePlan?.lessons) || 0) };   // legacy and new minutes remain separate
     if (a.teacher) p.teacherChoice = { uid: a.teacher, name: a.teacherName, at: a.at, times: a.times, note: a.goal };
     await U().setJSON(`u/${a.uid}/profile`, p);
   }
@@ -117,7 +118,7 @@ async function tellAdmins(text) {
 const profileOf = id => U().get(`u/${id}/profile`, { type: 'json' }).catch(() => null);
 const onlineTeachers = async () => onlineTeacherList(await U().get('directory', { type: 'json' }), profileOf);
 // what a student sees about their own application (never the receipt file itself)
-const appView = (a, s) => ({ id: a.id, status: a.status, plan: a.plan, planName: a.planName, amount: a.amount, cur: a.cur, teacherName: a.teacherName || '', pay: a.pay,
+const appView = (a, s) => ({ id: a.id, status: a.status, plan: a.plan, planName: a.planName, speakingMinutes: a.speakingMinutes || (a.kind === 'speak' ? 30 : null), amount: a.amount, cur: a.cur, teacherName: a.teacherName || '', pay: a.pay,
   at: a.at, paidAt: a.paidAt || null, receipt: !!a.receipt, payInfo: a.status === 'paid' || a.pay === 'agree' ? '' : (a.pay === 'ru' ? s.ru : s.kaspi), payLink: a.status === 'paid' || a.pay === 'ru' || a.pay === 'agree' ? '' : s.kaspiLink });
 const teachView = (t, slots) => ({ id: t.id, name: t.name, status: t.status, slot: t.slot || null, at: t.at,
   slots: t.status === 'invited' || t.status === 'booked' ? slots.filter(x => !x.taken && Date.parse(x.at) > Date.now() + 3600e3).map(x => x.at) : [] });
@@ -184,14 +185,16 @@ export default wall(async (req) => {
   if (path === 'apply' && method === 'POST') {
     const s = await settings(), plan = s.plans.find(p => p.id === body.plan); if (!plan) return fail(400, 'plan');
     const cur = body.pay === 'ru' ? 'rub' : 'kzt';
+    if (plan.kind === 'speak' && (body.speakingPolicy !== SPEAK_POLICY || +body.quotedAmount !== plan[cur])) return fail(409, 'quote_changed');
     // other countries (22 Dec 2026): an enquiry. IF Academy agrees the way to pay and the times; no Kaspi details, no receipt.
     const agree = body.pay === 'agree';
     let teacher = null;
     if (plan.kind !== 'self' && body.teacher && body.teacher !== 'any') { teacher = (await onlineTeachers()).find(t => t.uid === body.teacher) || null;
+      if (plan.kind === 'speak' && !teacher?.speakingEligible) return fail(400, 'teacher');
       if (teacher && plan.kind === 'one' && !!teacher.native !== (plan.id === 'one8n')) teacher = null; }   // 1-to-1 with the native teacher has its own plan and price
     const a = { id: newId('oa'), at: new Date().toISOString(), status: 'new', uid: user.id, name: str(body.name, 80) || profile?.name || '', email: profile?.email || user.email || '',
       contact: str(body.contact, 120), country: str(body.country, 40), level: str(body.level, 20), goal: str(body.goal, 200), times: str(body.times, 200), note: str(body.note, 500),
-      plan: plan.id, planName: plan.en, kind: plan.kind, sessions: plan.sessions || 0, lessons: plan.lessons || 0, amount: plan[cur], cur, pay: agree ? 'agree' : cur === 'rub' ? 'ru' : 'kaspi', tz: agree ? str(body.tz, 12) : '',
+      plan: plan.id, planName: plan.en, kind: plan.kind, speakingPolicy: plan.speakingPolicy || null, speakingMinutes: plan.minutes || null, sessions: plan.sessions || 0, lessons: plan.lessons || 0, amount: plan[cur], cur, pay: agree ? 'agree' : cur === 'rub' ? 'ru' : 'kaspi', tz: agree ? str(body.tz, 12) : '',
       teacher: teacher ? teacher.uid : '', teacherName: teacher ? teacher.name : '', lang: body.lang === 'ru' ? 'ru' : 'en' };
     const all = await listOf('apps'); all.push(a); await saveList('apps', all);
     if (profile) { profile.onlineApp = a.id; await U().setJSON(`u/${user.id}/profile`, profile); }
@@ -219,8 +222,8 @@ export default wall(async (req) => {
     return json({ ok: true, app: appView(a, await settings()) });
   }
 
-  /* ---------- speaking sessions (15 or 30 minutes, director 8 Dec 2026) ----------
-     Online teachers open 30-minute slots; a student with a speaking plan books one for 15 or 30 minutes (minutes come off their plan),
+  /* ---------- speaking sessions (20 minutes for new plans, legacy 15/30 retained) ----------
+     Online teachers reserve 30-minute blocks, leaving a 10-minute buffer for new 20-minute sessions; legacy bookings remain unchanged.
      picks the self-study unit they finished, and both meet in a video room with that unit's speaking deck. */
   const teacherOn = teachesOnline(profile);
   const nowMs = Date.now();
@@ -230,13 +233,15 @@ export default wall(async (req) => {
   if (path === 'speak' && method === 'GET') {
     const slots = (await listOf('spSlots')).filter(x => Date.parse(x.at) > nowMs + 2 * 3600e3 && !x.taken);
     const all = await sess(), plan = profile?.onlinePlan || null;
+    const eligible = new Map((await onlineTeachers()).map(t => [t.uid, t.speakingEligible]));
+    const balances = speakingBalances(plan);
     const active = !!(plan && profile.paidUntil && Date.parse(profile.paidUntil) > nowMs);
     return json({
-      student: { plan: plan ? { plan: plan.plan, kind: plan.kind, teacher: plan.teacher, teacherName: plan.teacherName, credits: plan.credits || 0, until: profile.paidUntil } : null, active,
+      student: { plan: plan ? { plan: plan.plan, kind: plan.kind, teacher: plan.teacher, teacherName: plan.teacherName, credits: balances.total, premiumCredits: balances.premium, legacyCredits: balances.legacy, until: profile.paidUntil } : null, active,
         sessions: all.filter(x => x.uid === user.id && Date.parse(x.at) > nowMs - 7 * 864e5).map(x => sessView(x)) },
       teacher: teacherOn ? { mine: (await listOf('spSlots')).filter(x => x.uid === user.id && Date.parse(x.at) > nowMs - 864e5).map(x => ({ id: x.id, at: x.at, taken: !!x.taken })),
         sessions: all.filter(x => x.teacher === user.id && Date.parse(x.at) > nowMs - 7 * 864e5).map(x => sessView(x, true)) } : null,
-      slots: slots.map(x => ({ id: x.id, at: x.at, teacher: x.uid, teacherName: x.name })), level: profile?.appLevel || profile?.level || '' });
+      slots: slots.map(x => ({ id: x.id, at: x.at, teacher: x.uid, teacherName: x.name, durations: speakingOptions(plan, !!eligible.get(x.uid)) })).filter(x => x.durations.length), level: profile?.appLevel || profile?.level || '' });
   }
   if (path === 'speak/slots' && method === 'POST') {   // a teacher opens or removes their own slots
     if (!teacherOn) return fail(403, 'teacher');
@@ -249,11 +254,14 @@ export default wall(async (req) => {
   }
   if (path === 'speak/book' && method === 'POST') {
     const plan = profile?.onlinePlan; if (!plan || !(profile.paidUntil && Date.parse(profile.paidUntil) > nowMs)) return fail(402, 'plan');
-    const mins = +body.mins === 15 ? 15 : 30; if ((plan.credits || 0) < mins) return fail(402, 'minutes');
+    const mins = +body.mins; if (![15, 20, 30].includes(mins)) return fail(400, 'duration');
     const sl = await listOf('spSlots'), s = sl.find(x => x.id === body.slot && !x.taken); if (!s || Date.parse(s.at) < nowMs + 2 * 3600e3) return fail(409, 'taken');
+    const eligible = speakingEligible(await profileOf(s.uid)) && (await onlineTeachers()).some(t => t.uid === s.uid && t.speakingEligible);
+    if (mins === 20 && !eligible) return fail(403, 'teacher');
+    const balance = debitSpeaking(plan, mins, eligible); if (!balance) return fail(402, 'minutes');
     const deck = /^ge-(a1|a2|b1|b2|c1|c2)\/u\d{1,2}$/.test(String(body.deck || '')) ? body.deck : '';
-    const x = { id: newId('ss'), at: s.at, slot: s.id, mins, deck, uid: user.id, studentName: profile.name || '', teacher: s.uid, teacherName: s.name, status: 'booked', level: str(body.level, 10), goal: str(body.goal, 200), made: new Date().toISOString() };
-    s.taken = x.id; plan.credits = (plan.credits || 0) - mins; profile.onlinePlan = plan;
+    const x = { id: newId('ss'), at: s.at, slot: s.id, mins, speakingPolicy: mins === 20 ? SPEAK_POLICY : null, deck, uid: user.id, studentName: profile.name || '', teacher: s.uid, teacherName: s.name, status: 'booked', level: str(body.level, 10), goal: str(body.goal, 200), made: new Date().toISOString() };
+    s.taken = x.id; Object.assign(plan, balance); profile.onlinePlan = plan;
     const all = await sess(); all.push(x);
     await O().setJSON('spSlots', sl); await saveList('sessions', all); await U().setJSON(`u/${user.id}/profile`, profile);
     const when = new Date(s.at).toLocaleString('en-GB', { timeZone: 'Asia/Qostanay', weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
@@ -277,7 +285,7 @@ export default wall(async (req) => {
       x.status = 'cancelled'; x.cancelledBy = isT ? 'teacher' : isS ? 'student' : 'admin';
       const sl = await listOf('spSlots'), s = sl.find(y => y.id === x.slot); if (s) delete s.taken; await O().setJSON('spSlots', sl);
       const sp = await U().get(`u/${x.uid}/profile`, { type: 'json' }).catch(() => null);
-      if (sp && sp.onlinePlan) { sp.onlinePlan.credits = (sp.onlinePlan.credits || 0) + x.mins; await U().setJSON(`u/${x.uid}/profile`, sp); }
+      if (sp && sp.onlinePlan) { Object.assign(sp.onlinePlan, refundSpeaking(sp.onlinePlan, x)); await U().setJSON(`u/${x.uid}/profile`, sp); }
       await saveList('sessions', all);
       await addNote(isT ? x.uid : x.teacher, { kind: 'online', text: `❌ Speaking session on ${new Date(x.at).toLocaleString('en-GB', { timeZone: 'Asia/Qostanay', dateStyle: 'medium', timeStyle: 'short' })} was cancelled by the ${x.cancelledBy}.` }).catch(() => {});
       return json({ ok: true });
