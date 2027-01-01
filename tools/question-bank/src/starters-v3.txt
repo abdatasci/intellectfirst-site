@@ -1,0 +1,36 @@
+@day|My day|Daily life
+starters-v-0218|1|The sun is up. It’s ___.|morning|night|evening
+starters-v-0219|2|After lunch, in the ___, we play outside.|afternoon|night|morning
+starters-v-0220|2|You do this first in the morning.|wake up|go to sleep|say goodnight
+starters-v-0222|2|You do this with water and soap when you’re dirty.|have a bath|have lunch|go to bed
+starters-v-0223|2|Today is my birthday. I’ve got lots of ___!|presents|windows|feet
+@things|Things I know|Mixed
+starters-v-0224|2|You put flowers and water in it.|a vase|a shoe|a hat
+starters-v-0225|2|You read about animals, kings and monsters in it.|a story book|a cupboard|a lamp
+starters-v-0226|2|You put it on your bed, under your head.|a pillow|a plate|a boot
+starters-v-0227|2|Mum puts apples and bread in this at the shop.|a bag|a bath|a book
+starters-v-0228|2|You walk or ride your bike on this in town.|the street|the ceiling|the sofa
+starters-v-0229|2|It’s in the garden, and it’s tall. Birds sit in it.|a tree|a flower|a rug
+starters-v-0230|2|You go to sleep, and you see this in the sky.|the moon|a rainbow|a kite
+@who|Who is it?|Family & friends
+starters-v-0232|2|This person lives on a farm and has lots of animals.|a farmer|a teacher|a baby
+starters-v-0233|2|This person learns at school.|a pupil|a grandpa|a baby
+starters-v-0234|2|This person isn’t a boy, a girl or a man.|a woman|a robot|a dog
+starters-v-0235|2|It walks and talks, but it isn’t a person or an animal.|a robot|a parrot|a baby
+@game|Play with words|School & study
+starters-v-0236|2|Which one can you eat?|a pear|a pen|a park
+starters-v-0237|2|Which one can fly?|a bird|a cow|a fish
+starters-v-0238|2|Which one is an animal?|a goat|a boat|a coat
+starters-v-0239|2|Which one is a toy?|a doll|a door|a duck
+starters-v-0240|2|Which one do you wear?|a hat|a cat|a bat
+starters-v-0241|2|Which one is very big?|a house|a mouse|a shell
+starters-v-0242|2|Which one is a colour?|pink|drink|think
+starters-v-0243|2|Which one is in the bathroom?|a bath|a path|a cow
+starters-v-0244|2|Which one has got leaves?|a tree|a bee|a key
+starters-v-0245|2|Which one is a number?|three|tree|he
+starters-v-0246|2|Which one is for your foot?|a sock|a clock|a rock
+starters-v-0247|2|Which word is different: red, blue, dog, green?|dog|red|blue
+starters-v-0248|2|Which word is different: cat, bed, sheep, horse?|bed|cat|sheep
+starters-v-0249|2|Which word is different: hand, leg, arm, chair?|chair|hand|leg
+starters-v-0250|2|Which word is different: apple, onion, sofa, egg?|sofa|apple|onion
+starters-v-0251|2|Which word is different: train, bus, spider, lorry?|spider|train|bus

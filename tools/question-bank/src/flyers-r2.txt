@@ -1,0 +1,43 @@
+@read2|Stories, facts and messages|Mixed
+T|Emma’s grandfather gave her an old camera. “It only has one photo left,” he said. “Choose carefully.” All summer Emma carried the camera with her. She didn’t photograph the castle or the sea. On the last day of the holiday, she took a photo of her grandfather.
+flyers-r-0014|2|Why did Emma have to be careful?|She could take only one photo.|The camera was broken.|The camera was heavy.
+flyers-r-0015|2|What was the most important thing for Emma?|Her grandfather|The castle|The sea
+T|Octopuses are very clever animals. They have three hearts and blue blood. When an octopus is in danger, it can change colour or hide in a very small hole, because it has no bones.
+flyers-r-0016|2|Why can an octopus get into a small hole?|It has no bones.|It has three hearts.|It has blue blood.
+flyers-r-0017|2|What can an octopus do when it’s in danger?|Change its colour|Make a loud noise|Grow a new heart
+T|Dear Mr Hunt, I’m sorry, but Oliver can’t come to school today. He has a temperature, and the doctor says he must stay in bed until Thursday. Could you please send his homework by email? Yours, Mrs Lane
+flyers-r-0018|2|Who is Mrs Lane, do you think?|Oliver’s mother|Oliver’s teacher|A doctor
+flyers-r-0019|2|What does Mrs Lane want?|Oliver’s homework|Some medicine|A visit from Mr Hunt
+T|On Friday night, the Baker family saw a light moving in their garden. “It’s a ghost!” said little Betty. Dad went outside with a torch. A minute later, he came back with their neighbour, Mr Grey. He was looking for his tortoise.
+flyers-r-0020|2|What was the light?|Mr Grey’s torch|A ghost|The moon
+flyers-r-0021|2|Why was Mr Grey in the garden?|His pet was lost.|He was a thief.|He wanted dinner.
+T|The first bicycles had no pedals. People sat on them and pushed the ground with their feet. Later, there was a bike with a very big wheel at the front and a small one at the back. It was fast, but it was hard to get on, and it hurt when you fell off!
+flyers-r-0022|2|How did the first bicycles move?|People pushed with their feet.|They had an engine.|Horses pulled them.
+flyers-r-0023|2|What was the problem with the bike with the big wheel?|It was dangerous to fall from.|It was too slow.|It had no seat.
+T|Young Cooks’ Club! Are you between 9 and 12? Do you like making food? Come to the school kitchen every Wednesday from 3.30 to 5.00. This month: pizza and biscuits. You can take home what you make. Bring an apron and a box!
+flyers-r-0024|2|When is the club?|After school on Wednesdays|Before school|At the weekend
+flyers-r-0025|2|Why do the children need a box?|To carry their food home|To sit on|To keep their apron in
+T|William’s team was losing 2–0. In the last ten minutes, it started to rain, and the grass got very wet. The other team kept falling over, but William’s team often trained in the rain. They scored three goals!
+flyers-r-0026|2|What was the final score for William’s team?|They won 3–2.|They lost 2–0.|It was 2–2.
+flyers-r-0027|2|Why did the rain help William’s team?|They were used to it.|They had better boots.|The match stopped.
+T|Antarctica is the coldest place on Earth. No people live there all the time, but scientists stay for a few months. They study the ice, the weather and the penguins. In winter, the sun doesn’t come up for weeks.
+flyers-r-0028|2|Who goes to Antarctica?|Scientists|Farmers|Nobody
+flyers-r-0029|2|What is winter like in Antarctica?|Dark|Sunny|Rainy
+T|Hi Lucy! Thanks for the birthday present. The puzzle has a thousand pieces! My brother and I worked on it all weekend. We’ve finished it now, but one piece is missing. I think the dog ate it. Love, Robert
+flyers-r-0030|2|What did Lucy give Robert?|A puzzle|A dog|A book
+flyers-r-0031|2|What does Robert think about the missing piece?|It’s inside the dog.|It’s in the box.|His brother has it.
+T|A farmer found a small eagle and put it with his chickens. The eagle ate like a chicken and walked like a chicken. One day, it saw a big bird high in the sky. “I wish I could fly like that,” it said. A strong wind came. The eagle opened its wings, and up it went.
+flyers-r-0032|2|What didn’t the eagle know?|That it could fly|How to eat|Where the farmer was
+flyers-r-0033|2|What does the story teach us?|We can do more than we think.|Farms are dangerous.|Chickens can fly.
+T|Yesterday our class visited a chocolate factory. We had to wear white coats and funny hats. A machine makes 500 chocolates every minute! At the end, we got a small bag each. Mine was empty before I got home.
+flyers-r-0034|2|What did the writer do with the chocolates?|Ate them on the way home|Gave them to Mum|Lost them in the factory
+flyers-r-0035|2|What did the children have to wear?|Coats and hats|School uniforms|Gloves and boots
+T|Katy is afraid of the dark. Her brother gave her a small lamp that looks like the moon. “When you’re at camp,” he said, “turn it on. I’ll look at the real moon at nine o’clock, and you look at this one.” Katy didn’t need the lamp after the second night.
+flyers-r-0036|2|What was special about the lamp?|It looked like the moon.|It was very big.|It could talk.
+flyers-r-0037|2|What do we learn at the end?|Katy stopped being afraid.|The lamp was broken.|Katy went home early.
+T|Today’s weather: It’ll be foggy in the morning, so please drive slowly. The sun will come out at about eleven. In the evening, there’ll be a storm in the west, with strong winds. Don’t leave your bikes outside!
+flyers-r-0038|2|When is the best time for a picnic?|At lunchtime|Early in the morning|In the evening
+flyers-r-0039|2|Why should drivers be careful in the morning?|It’ll be hard to see.|There’ll be ice.|It’ll be windy.
+T|Michael wants to buy a skateboard. It costs 40 pounds, and he has 25. His aunt pays him 5 pounds each time he washes her car.
+flyers-r-0040|2|How many times must Michael wash the car?|Three|Five|Two
+flyers-r-0041|2|How does Michael get money?|He works for his aunt.|He sells his toys.|He finds it.

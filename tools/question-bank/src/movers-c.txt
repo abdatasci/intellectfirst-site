@@ -1,0 +1,15 @@
+@talk|Talking|Family & friends
+movers-c-0001|1|“How are you today?”|Not very well. I’ve got a cold.|I’m nine.|It’s Monday.
+movers-c-0002|2|“What’s the matter?”|My tooth hurts.|It’s a tooth.|I’m a dentist.
+movers-c-0003|2|“Shall we go to the park?”|Good idea!|It’s a park.|Yes, I shall it.
+movers-c-0004|2|“What did you do at the weekend?”|I went to the zoo.|I go to the zoo.|It’s on Sunday.
+movers-c-0005|2|“How often do you ride your bike?”|Every day.|Yes, I do.|It’s green.
+movers-c-0006|2|“Where were you this morning?”|I was at the market.|I’m a market.|You were there.
+movers-c-0007|2|“Which boy is your cousin?”|The one with the red cap.|Yes, he’s my cousin.|It’s a boy.
+movers-c-0008|2|“Can you help me carry this, please?”|Of course!|You’re welcome.|I’m carrying you.
+movers-c-0009|2|“I fell off my bike!”|Oh dear! Are you OK?|Well done!|I like bikes.
+movers-c-0010|2|“I won the race!”|Well done!|Oh dear!|Sorry!
+movers-c-0011|2|“Whose jacket is this?”|It’s Vicky’s.|It’s Vicky.|She’s Vicky.
+movers-c-0012|2|“Why are you wearing two jumpers?”|Because it’s very cold.|Because it’s hot.|They’re jumpers.
+movers-c-0013|2|“What’s your new teacher like?”|She’s kind and funny.|She likes pizza.|Yes, I like her.
+movers-c-0014|2|“Could I have some more juice, please?”|Yes, here you are.|Yes, you are.|It’s juice.

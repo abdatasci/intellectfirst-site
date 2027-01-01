@@ -1,0 +1,9 @@
+@recorded|Recorded in the IF audio library|Travel
+A|game.if-world.lost-luggage.brief.milo.6d6c5a807e|Hi! I'm Milo. I work at the airport. Oh no! The bags are lost. Can you help me? Listen and drive!
+a0-l-0001|1|Where does Milo work?|At the airport|At school|At the zoo
+a0-l-0002|2|What is the problem?|The bags are lost.|The plane is late.|Milo is ill.
+@waiting|Scripts that still need a recording|Daily life
+S|woman|Hello, my name is Sara. That’s S-A-R-A. My phone number is five, five, two, nine.
+a0-l-0003|2|What’s the last number?|Nine|Five|Two
+S|man|The lesson is in room fourteen, not room forty.
+a0-l-0004|2|Which room is it?|14|40|4

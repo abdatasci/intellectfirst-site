@@ -39,7 +39,7 @@
 
   var ls = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: function (k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} } };
   var choice = ls.get('live.music') || 'auto', vol = +(ls.get('live.musicvol') || .5);
-  var AC = null, master = null, comp = null, cur = null, step = 0, nextT = 0, timer = null, hurry = false, rnd = 1, lastLead = 0;
+  var AC = null, master = null, comp = null, cur = null, step = 0, nextT = 0, timer = null, hurry = false, ducked = false, rnd = 1, lastLead = 0;
 
   function ctx() {
     if (AC) return AC;
@@ -101,7 +101,7 @@
     if (!id || !TRACKS[id]) return;
     try { ctx(); if (AC.state === 'suspended') AC.resume(); } catch (e) { return; }
     cur = id; step = 0; rnd = 7 + id.length * 31; lastLead = 0; nextT = AC.currentTime + .08;
-    master.gain.cancelScheduledValues(AC.currentTime); master.gain.setValueAtTime(.0001, AC.currentTime); master.gain.exponentialRampToValueAtTime(Math.max(.0001, vol * .55), AC.currentTime + 1.2);
+    master.gain.cancelScheduledValues(AC.currentTime); master.gain.setValueAtTime(.0001, AC.currentTime); master.gain.exponentialRampToValueAtTime(ducked ? .0001 : Math.max(.0001, vol * .55), AC.currentTime + 1.2);
     timer = setInterval(tick, 40); tick(); paint();
   }
   function stop() { clearInterval(timer); timer = null; cur = null; paint(); }
@@ -123,7 +123,8 @@
       var w = want(); if (w !== cur) start(w);
     },
     set: function (id) { choice = id; ls.set('live.music', id); start(want()); },
-    volume: function (v) { vol = Math.max(0, Math.min(1, v)); ls.set('live.musicvol', String(vol)); if (master) master.gain.setTargetAtTime(Math.max(.0001, vol * .55), AC.currentTime, .1); },
+    duck: function (on) { ducked = !!on; if (master) master.gain.setTargetAtTime(ducked ? .0001 : Math.max(.0001, vol * .55), AC.currentTime, .1); },   // silent while a recording plays
+    volume: function (v) { vol = Math.max(0, Math.min(1, v)); ls.set('live.musicvol', String(vol)); if (master && !ducked) master.gain.setTargetAtTime(Math.max(.0001, vol * .55), AC.currentTime, .1); },
     unlock: function () { try { ctx(); if (AC.state === 'suspended') AC.resume(); } catch (e) {} },
     playing: function () { return cur; }
   };

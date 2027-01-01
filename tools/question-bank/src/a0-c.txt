@@ -1,0 +1,78 @@
+@hello|Hello and goodbye|Family & friends
+a0-c-0001|1|You meet your teacher at 9 in the morning. What do you say?|Good morning!|Good night!|Goodbye!
+a0-c-0002|1|“Nice to meet you.”|Nice to meet you, too.|I’m from Spain.|Yes, please.
+a0-c-0003|1|“How are you?”|I’m fine, thanks.|I’m a student.|I’m twenty.
+a0-c-0004|1|“See you tomorrow!”|Bye! See you!|Hello! Come in!|You’re welcome.
+a0-c-0005|1|It’s 11 pm and you are going to bed. What do you say to your family?|Good night.|Good evening.|Good afternoon.
+a0-c-0006|2|You don’t know the woman’s name. What do you ask?|What’s your name, please?|How old is your name?|Who’s your name?
+a0-c-0007|2|“What’s your surname?”|It’s Petrov.|I’m Ivan’s friend.|It’s my name.
+a0-c-0008|2|“How do you spell your name?”|S-A-M.|It’s Sam.|I’m Sam, and you?
+a0-c-0009|2|“This is my friend Laura.”|Hi, Laura!|Bye, Laura!|Sorry, Laura.
+@please|Please, thank you, sorry|Daily life
+a0-c-0010|1|Somebody gives you a present. What do you say?|Thank you very much!|You’re welcome!|Excuse me!
+a0-c-0011|1|“Thank you for your help.”|You’re welcome.|Yes, please.|I’m sorry.
+a0-c-0012|1|You are late for class. What do you say?|I’m sorry I’m late.|I’m fine today.|You’re welcome.
+a0-c-0013|2|You want to ask a man in the street a question. What do you say first?|Excuse me.|Goodbye.|You’re welcome.
+a0-c-0014|2|“Would you like some tea?” You want tea.|Yes, please.|No, thanks.|Yes, I am.
+a0-c-0015|2|“Sorry!”|That’s OK.|Yes, please.|You’re sorry.
+a0-c-0016|2|You don’t understand the teacher. What do you say?|Can you say that again, please?|Can I go home, please?|What’s your phone number?
+a0-c-0017|2|You don’t know an English word. What do you ask?|How do you say this in English?|Do you speak this word?|Where is English?
+@cafe|In a café|Food & drink
+a0-c-0018|1|Waiter: “Can I help you?”|A coffee, please.|I’m a waiter.|Yes, you can help.
+a0-c-0019|1|“Anything else?” You don’t want more.|No, thank you.|Yes, a cake.|Nothing is here.
+a0-c-0020|2|“Eat here or take away?” You want to sit in the café.|Here, please.|Take away, please.|Go away, please.
+a0-c-0021|2|You want to pay. What do you say?|Can I have the bill, please?|Can I have the menu, please?|Can I have a table, please?
+a0-c-0022|2|“How much is the soup?”|It’s four euros.|It’s very hot.|It’s in the bowl.
+a0-c-0023|2|“Milk and sugar?” You like only milk.|Just milk, please.|Just sugar, please.|No milk, please.
+a0-c-0024|2|Your tea is cold. What do you say?|Excuse me, my tea is cold.|I like tea, thanks.|I’m cold, please.
+@shop|In a shop|Shopping & money
+a0-c-0025|1|You want to know the price of a bag. What do you ask?|How much is this bag?|Where is this bag?|How old is this bag?
+a0-c-0026|2|“What size are you?”|Medium.|I’m tall.|Blue.
+a0-c-0027|2|“That’s nine dollars fifty.”|Here you are.|Here I am.|There is it.
+a0-c-0028|2|The T-shirt is small. What do you ask?|Do you have a bigger one?|Do you have a cheaper one?|Is it a T-shirt?
+a0-c-0029|2|“Can I pay by card?”|Yes, of course.|Yes, it’s a card.|I pay cash, thanks.
+a0-c-0030|2|Shop assistant: “Can I help you?” You only want to look.|I’m just looking, thanks.|I’m helping, thanks.|I look good, thanks.
+@way|Where is it?|Cities & places
+a0-c-0031|1|“Where’s the toilet, please?”|It’s over there, on the left.|It’s ten o’clock.|It’s my toilet.
+a0-c-0032|1|“Is there a bank near here?”|Yes, in Green Street.|Yes, on Monday.|Yes, it’s a man.
+a0-c-0033|2|“Excuse me, where’s the station?” You don’t know the town.|Sorry, I don’t know.|Sorry, I’m a station.|You’re welcome.
+a0-c-0034|2|The sign says PUSH. What do you do at the door?|Push it.|Pull it.|Close it.
+a0-c-0035|2|The sign says CLOSED. Can you go into the shop now?|No, not now.|Yes, you can.|Yes, but only with a friend.
+a0-c-0036|2|“Turn left at the bank.” Where do you go at the bank?|Left|Right|Straight on
+@time|Time and plans|Daily life
+a0-c-0037|1|“What time is the lesson?”|At four o’clock.|On the fourth floor.|Four hours long.
+a0-c-0038|1|“What day is it today?”|It’s Tuesday.|It’s ten past two.|It’s April.
+a0-c-0039|2|“Are you free on Saturday?” You want to meet.|Yes, I am. What time?|No, I’m busy.|It’s Saturday today.
+a0-c-0040|2|“Let’s go to the cinema!” You like the idea.|Good idea!|No, thanks.|I don’t like films.
+a0-c-0041|2|“Happy birthday!”|Thank you!|You too!|Me too!|=You say Thank you, because it isn’t their birthday.
+a0-c-0042|2|“Have a nice weekend!”|Thanks, you too!|Yes, I have.|It’s nice.
+@phone|Phone and messages|Technology
+a0-c-0043|2|Your phone rings. It’s your friend. What do you say?|Hi, Marat!|Goodbye, Marat!|Marat is me.
+a0-c-0044|2|“Can I speak to Ann, please?” You are Ann.|Yes, it’s me.|Yes, she can speak.|No, I’m not Ann.
+a0-c-0045|2|“What’s your email address?”|It’s dana@mail.com.|It’s 15 Park Street.|It’s 555 2041.
+a0-c-0046|2|“What’s your phone number?”|It’s 555 7130.|It’s a new phone.|It’s number one.
+a0-c-0047|2|Message: “I’m outside. Open the door, please!” What do you do?|Open the door|Go to bed|Close the window
+@mission|Clues at the museum|Cities & places
+M|heist
+a0-c-0048|1|The guide says: “The key is under the red chair.” Where do you look?|Under the red chair|On the red table|Behind the door
+a0-c-0049|1|The note says: “Room 12, second floor.” Where do you go?|To the second floor|To the first floor|To floor twelve
+a0-c-0050|2|The card says: “She has short black hair and glasses.” Who do you look for?|A woman with glasses and black hair|A man with black glasses|A woman with long hair
+a0-c-0051|2|“The box is between the lamp and the clock.” Which two things do you look for?|A lamp and a clock|A box and a door|A clock and a chair
+a0-c-0052|2|The guard says: “Don’t touch the picture!” What can you do?|Look at the picture|Take the picture|Put your hand on the picture
+a0-c-0053|2|“The door opens at half past three.” When do you come?|3.30|2.30|3.15
+a0-c-0054|2|“The blue bag is Leo’s. The green bag is Maya’s.” You need Maya’s bag. Which one do you take?|The green one|The blue one|Both bags
+a0-c-0055|2|“Go up the stairs and turn right.” What do you do first?|Go up the stairs|Turn right|Go down
+a0-c-0056|3|“The number is my age. I’m not twelve. I’m one year older.” What’s the number?|13|11|12
+a0-c-0057|3|“It isn’t on the wall and it isn’t on the table. It’s in the box.” Where is it?|In the box|On the wall|On the table
+@class|In the classroom|School & study
+a0-c-0058|1|You want to go out of the classroom for a minute. What do you say?|Can I go out, please?|Can you go out, please?|Go out, please!
+a0-c-0059|2|Teacher: “Work with a partner.” What do you do?|Work with another student|Work alone|Work with the teacher
+a0-c-0060|2|You have no pen. What do you ask your friend?|Can I use your pen, please?|Can you use my pen, please?|Is this a pen?
+a0-c-0061|2|Teacher: “Any questions?” You understand everything.|No, that’s fine, thanks.|Yes, I don’t understand.|No, I don’t understand.
+a0-c-0062|2|Teacher: “Listen and repeat.” What do you do after you listen?|Say it|Write it|Read a book
+a0-c-0063|2|The teacher says: “Turn to page 30.” What do you do?|Open page 30|Write the number 30|Read 30 pages
+@home|Visiting a friend|Family & friends
+a0-c-0064|2|Your friend opens the door. What does your friend say?|Come in!|Go out!|See you!
+a0-c-0065|2|“Is this your sister in the photo?”|No, it’s my cousin.|No, he’s my cousin.|Yes, it’s my brother.
+a0-c-0066|2|“Are you cold? I can close the window.” You are cold.|Yes, please.|No, it’s hot.|Yes, open it.
+a0-c-0067|2|You are at a friend’s house and you want to wash your hands. What do you ask?|Where’s the bathroom, please?|Where’s the balcony, please?|What’s in the bathroom?

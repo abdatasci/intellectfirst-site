@@ -1,0 +1,12 @@
+@read4|More stories|Mixed
+T|Vicky’s family has a boat with a small kitchen and four beds. In the summer they don’t stay in a hotel. They sleep on the river, and in the morning ducks come to the window for bread.
+movers-r-0043|1|Where does the family sleep in summer?|On their boat|In a hotel|In a tent
+movers-r-0044|1|Who comes to the window?|Ducks|Fish|Vicky’s friends
+T|There was a new boy in Peter’s class. He didn’t speak English, and he sat alone. At break, Peter gave him a ball and smiled. They played all afternoon and didn’t need any words.
+movers-r-0045|1|Why was the new boy quiet?|He didn’t know English.|He was angry.|He was ill.
+movers-r-0046|1|How did Peter help him?|He played with him.|He taught him to read.|He took him home.
+T|The Moon Café opens when other cafés close. At night, nurses, taxi drivers and bakers come in for soup. Mr Moon goes to bed at eight in the morning.
+movers-r-0047|1|When does Mr Moon work?|At night|In the morning|In the afternoon
+movers-r-0048|1|What do people eat at the café?|Soup|Ice cream|Only bread
+T|Sally’s snowman had a carrot nose. On Tuesday the nose wasn’t there. On Wednesday Sally gave him a new one, and she watched from the window. A rabbit came.
+movers-r-0050|1|How many carrots did Sally give the snowman?|Two|One|Three

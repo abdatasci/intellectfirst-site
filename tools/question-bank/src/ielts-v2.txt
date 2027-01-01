@@ -1,0 +1,224 @@
+@trends2|Describing trends|School & study
+ielts-v-0049|2|Unemployment fell ___, from 12% to 11.8%.|marginally|dramatically|sharply|steeply
+ielts-v-0050|2|The number of users climbed ___, by about two thousand every year.|steadily|erratically|abruptly|suddenly
+ielts-v-0051|2|After falling for a decade, sales finally ___ and returned to their earlier level.|recovered|collapsed|declined|levelled
+ielts-v-0052|2|Attendance ___ at around 300 throughout the period, with almost no change.|remained stable|shot up|plunged|bottomed out
+ielts-v-0053|2|Prices ___ in March, their lowest point, before rising again.|bottomed out|peaked|soared|topped out
+ielts-v-0054|2|In 2010 the two lines crossed: online sales ___ shop sales for the first time.|overtook|overcame|overlooked|overdid
+ielts-v-0055|2|The two countries show ___ patterns: both rose, then fell.|similar|opposite|contrasting|conflicting
+ielts-v-0056|2|The figure for women was ___ that for men: 40% compared with 20%.|twice|half|a third of|equal to
+ielts-v-0057|2|One in four is the same as a ___.|quarter|third|half|fifth
+ielts-v-0058|2|From 1,000 to 3,000 users: the number ___.|tripled|doubled|halved|quadrupled
+ielts-v-0059|2|Two thirds is ___ than half.|slightly more|far less|exactly the same|slightly fewer
+ielts-v-0060|2|Only 3% cycled to work, a ___ proportion.|tiny|vast|considerable|substantial
+ielts-v-0061|2|A graph that goes up and down many times shows ___.|fluctuations|a plateau|stability|a trough
+ielts-v-0062|2|The steepest line on a graph shows the ___ change.|fastest|smallest|slowest|earliest
+ielts-v-0063|2|The highest point on a graph is the ___.|peak|trough|dip|base
+ielts-v-0064|2|The lowest point between two rises is a ___.|trough|peak|plateau|surge
+ielts-v-0065|2|Spending on food ___ 30% of the family budget.|accounted for|resulted in|consisted in|summed in
+ielts-v-0066|2|Coal was the main source of energy, ___ by oil and gas.|followed|continued|next|chased
+ielts-v-0067|2|Sales rose from 50 to 60, an increase ___ 10.|of|by|to|with
+ielts-v-0068|2|Sales increased ___ 20%, from 100 to 120.|by|of|to|at
+ielts-v-0069|2|Figures for 2020 are missing, so the writer says they are ___.|unavailable|unreliable|unavoidable|unbelievable
+ielts-v-0070|2|The ___ age of the group is 25: the total of all ages divided by the number of people.|average|maximum|major|overall
+@acad2|Academic verbs|School & study
+ielts-v-0071|2|To check whether a claim is true, scientists test a ___.|hypothesis|headline|bibliography|conclusion
+ielts-v-0073|2|Researchers ___ an experiment with 200 volunteers.|conducted|made up|did out|performed on
+ielts-v-0074|2|The writer ___ her argument with figures from two surveys.|supports|holds|carries|lifts
+ielts-v-0075|2|The results ___ the earlier findings: both studies reached the same conclusion.|confirm|contradict|question|ignore
+ielts-v-0076|2|These results ___ the old theory, which must now be rejected.|contradict|confirm|support|repeat
+ielts-v-0077|2|The author ___ between needs and wants, explaining how they differ.|distinguishes|combines|confuses|connects
+ielts-v-0078|2|To ___ data is to examine it in detail.|analyse|invent|publish|store
+ielts-v-0079|2|To ___ a figure is to give a rough idea of it without exact measurement.|estimate|calculate precisely|record|erase
+ielts-v-0080|2|The scientist could not ___ how the fire had started.|determine|terminate|dominate|nominate
+ielts-v-0081|2|The new law aims to ___ smoking in public by punishing it with heavy fines.|discourage|encourage|promote|permit
+ielts-v-0082|2|Governments should ___ the problem of waste.|address|dress|speak|answer to
+ielts-v-0083|2|The programme was ___ in 2015 and is still running.|launched|abolished|cancelled|concluded
+ielts-v-0084|2|Wealth is not always ___ with happiness.|associated|associated to|connected by|related on
+ielts-v-0085|2|The town has ___ from a fishing village into a modern port.|evolved|revolved|involved|resolved
+ielts-v-0086|2|Hard work alone does not ___ success. Luck plays a part too.|guarantee|prevent|threaten|deny
+ielts-v-0087|2|The figures ___ that fewer people smoke today.|indicate|dictate|instruct|imitate
+ielts-v-0088|2|The factory’s chemicals ___ the river, and the fish died.|contaminated|filtered|purified|preserved
+ielts-v-0089|2|Critics ___ that the plan is too expensive.|argue|quarrel|discuss|debate
+ielts-v-0090|2|The report ___ on three areas: health, housing and work.|focuses|looks|depends|insists
+ielts-v-0091|2|Volunteers were ___ into two groups.|divided|separated between|cut|shared
+ielts-v-0092|2|The museum aims to ___ the past for future generations.|preserve|reserve|observe|deserve
+ielts-v-0093|2|Machines have ___ many workers in car factories.|replaced|placed|misplaced|displayed
+ielts-v-0094|2|The aim is to ___ the gap between rich and poor.|narrow|slim|thin|shorten out
+ielts-v-0095|2|The city’s wealth ___ from trade.|derives|arrives|drives|deprives
+@nouns|Academic nouns|School & study
+ielts-v-0096|2|A small group chosen to represent a larger one is a ___.|sample|majority|crowd|theory
+ielts-v-0097|2|The people who take part in a study are its ___.|participants|observers|spectators|authors
+ielts-v-0098|2|The reason why something happens is its ___.|cause|effect|result|outcome
+ielts-v-0099|2|What happens because of something is its ___.|consequence|source|origin|motive
+ielts-v-0100|2|Facts and figures that support a claim are ___.|evidence|opinions|assumptions|guesses
+ielts-v-0101|2|Something accepted as true without proof is an ___.|assumption|experiment|observation|exception
+ielts-v-0102|2|A detailed study of one person or situation is a ___.|case study|control group|questionnaire|footnote
+ielts-v-0103|2|A set of printed questions used to collect opinions is a ___.|questionnaire|dictionary|timetable|dissertation
+ielts-v-0104|2|A brief statement of the main points is a ___.|summary|detail|reference|quotation
+ielts-v-0105|2|Someone’s own words, copied exactly, are a ___.|quotation|paraphrase|summary|translation
+ielts-v-0106|2|Copying another writer’s work without saying so is ___.|plagiarism|criticism|journalism|optimism
+ielts-v-0107|2|A person who studies the distant past by digging up objects is ___.|an archaeologist|an economist|a biologist|a psychologist
+ielts-v-0108|2|A person who studies the mind and behaviour is ___.|a psychologist|a geologist|an economist|an astronomer
+ielts-v-0109|2|A person who studies rocks is ___.|a geologist|a zoologist|a sociologist|a linguist
+ielts-v-0110|2|The arrival of people to live in a new country is ___.|immigration|innovation|imagination|imitation
+ielts-v-0111|2|The growth of cities as people leave the countryside is ___.|urbanisation|globalisation|privatisation|civilisation
+ielts-v-0112|2|The increasing links between countries’ economies and cultures are called ___.|globalisation|isolation|urbanisation|specialisation
+ielts-v-0113|2|The money and support a government gives to keep prices low is a ___.|subsidy|tax|fine|penalty
+ielts-v-0114|2|The number of babies born per 1,000 people is the ___.|birth rate|life expectancy|census|generation gap
+ielts-v-0115|2|The number of years a person will probably live is their ___.|life expectancy|birth rate|date of birth|pension
+ielts-v-0116|2|An official count of everyone in a country is a ___.|census|survey sample|vote|crowd
+ielts-v-0117|2|The roads, railways, water and power systems of a country are its ___.|infrastructure|architecture|agriculture|culture
+ielts-v-0118|2|Being able to read and write is ___.|literacy|literature|numeracy|fluency
+@link2|Linking words|School & study
+ielts-v-0119|2|___ the high cost, thousands of people visit every year.|Despite|Although|However|Even
+ielts-v-0120|2|___ tourism creates jobs, it can damage local culture.|While|Despite|Whereas of|However
+ielts-v-0121|2|City life is exciting. ___, it can be stressful.|On the other hand|For this reason|In other words|As a result
+ielts-v-0122|2|Many animals are at risk; ___, there are only a few hundred of these tigers left.|for instance|however|otherwise|in contrast
+ielts-v-0123|2|She lives in the north, ___ her brother lives in the south.|whereas|therefore|unless|because
+ielts-v-0124|2|Take notes during the talk; ___, you will forget the details.|otherwise|similarly|moreover|likewise
+ielts-v-0125|2|The plan is cheap, quick and, ___, safe. Safety matters more than anything.|above all|after all that|at all|all over
+ielts-v-0126|2|He is bilingual. ___, he speaks two languages.|In other words|On the contrary|In contrast|Even so
+ielts-v-0127|2|The evidence is weak. ___, many people believe the story.|Nonetheless|Therefore|Accordingly|For instance
+ielts-v-0128|2|Schools should teach cooking ___ children learn to eat well.|so that|in order to|so as to|because of
+ielts-v-0129|2|___ to the weather, the match was cancelled.|Owing|Because|Since|Thanks for
+ielts-v-0130|2|First, heat the water. ___, add the salt.|Then|Finally of|Lastly that|Meantime of
+ielts-v-0131|2|___ of the two methods is perfect; each has weaknesses.|Neither|None|Both|Every
+ielts-v-0132|2|The number of buses fell, and the number of trains did ___.|likewise|similar|alike|same
+@para2|Paraphrase|School & study
+ielts-v-0133|2|Closest in meaning to “significant”:|important|symbolic|tiny|secret
+ielts-v-0134|2|Closest in meaning to “sufficient”:|enough|efficient|too much|rare
+ielts-v-0135|2|Closest in meaning to “to conceal”:|to hide|to reveal|to cancel|to advise
+ielts-v-0136|2|Closest in meaning to “inevitable”:|certain to happen|easy to avoid|unlikely|invisible
+ielts-v-0137|2|Closest in meaning to “to diminish”:|to become less|to finish|to demand|to grow
+ielts-v-0138|2|Closest in meaning to “beneficial”:|helpful|harmful|official|final
+ielts-v-0139|2|Closest in meaning to “adjacent to”:|next to|far from|similar to|according to
+ielts-v-0140|2|Closest in meaning to “to commence”:|to begin|to comment|to end|to command
+ielts-v-0141|2|Closest in meaning to “predominantly”:|mainly|previously|rarely|unexpectedly
+ielts-v-0142|2|Closest in meaning to “prosperous”:|successful and rich|probable|poor|generous
+ielts-v-0143|2|Closest in meaning to “obsolete”:|out of date|complete|brand new|absolute
+ielts-v-0144|2|Closest in meaning to “to acquire”:|to get|to ask|to lose|to require
+ielts-v-0145|2|Closest in meaning to “rural areas”:|the countryside|the suburbs|city centres|the coast
+ielts-v-0146|2|Closest in meaning to “youngsters”:|young people|beginners|babies|students’ parents
+ielts-v-0147|2|Closest in meaning to “to be fond of”:|to like|to find|to avoid|to be afraid of
+ielts-v-0148|2|Closest in meaning to “on a regular basis”:|frequently|once|at first|by accident
+ielts-v-0149|2|Closest in meaning to “a novel idea”:|a new idea|an idea from a book|a bad idea|a popular idea
+ielts-v-0150|2|Closest in meaning to “to postpone”:|to delay|to cancel|to send|to prevent
+ielts-v-0151|2|Closest in meaning to “harsh conditions”:|difficult conditions|ideal conditions|legal conditions|early conditions
+ielts-v-0152|2|Closest in meaning to “vital”:|necessary|lively|optional|typical
+ielts-v-0153|2|Closest in meaning to “to alter”:|to change|to repeat|to choose|to keep
+ielts-v-0154|2|Closest in meaning to “fatigue”:|tiredness|hunger|anger|fitness
+ielts-v-0155|2|Closest in meaning to “prior to”:|before|more than|because of|after
+@opp|Opposites|School & study
+ielts-v-0156|2|The opposite of “urban” is ___.|rural|modern|suburban|human
+ielts-v-0157|2|The opposite of “artificial” is ___.|natural|official|plastic|superficial
+ielts-v-0158|2|The opposite of “abstract” is ___.|concrete|theoretical|vague|extract
+ielts-v-0159|2|The opposite of “voluntary” is ___.|compulsory|charitable|optional|willing
+ielts-v-0160|2|The opposite of “temporary” is ___.|permanent|contemporary|brief|punctual
+ielts-v-0161|2|The opposite of “to expand” is ___.|to contract|to contrast|to extend|to explode
+ielts-v-0162|2|The opposite of “scarcity” is ___.|abundance|shortage|security|poverty
+ielts-v-0163|2|The opposite of “former” is ___.|latter|later|formal|older
+ielts-v-0164|2|The opposite of “domestic” flights is ___ flights.|international|local|cheap|direct
+ielts-v-0165|2|The opposite of “export” is ___.|import|deport|support|expert
+ielts-v-0166|2|The opposite of “optimistic” is ___.|pessimistic|realistic|artistic|hopeful
+@forms|Word forms|School & study
+ielts-v-0167|2|Use a form of “economy”: The country is facing ___ problems.|economic|economy|economise|economically
+ielts-v-0168|2|Use a form of “pollute”: The river is badly ___.|polluted|pollution|pollute|pollutant
+ielts-v-0169|2|Use a form of “grow”: The report describes the ___ of the city.|growth|grow|grown|growing up
+ielts-v-0170|2|Use a form of “decide”: It was a ___ moment in the war.|decisive|decide|decision|decidedly
+ielts-v-0171|2|Use a form of “compete”: The job market is highly ___.|competitive|competition|compete|competitor
+ielts-v-0172|2|Use a form of “solve”: There is no simple ___.|solution|solve|solving|solvent
+ielts-v-0173|2|Use a form of “long”: The ___ of the bridge is 2 kilometres.|length|long|longer|lengthy
+ielts-v-0174|2|Use a form of “high”: The tree reaches a ___ of 30 metres.|height|high|highness|highly
+ielts-v-0175|2|Use a form of “strong”: Exercise can ___ your bones.|strengthen|strength|strong|strongly
+ielts-v-0176|2|Use a form of “wide”: They plan to ___ the road.|widen|width|wide|widely
+ielts-v-0177|2|Use a form of “depend”: Many islands are ___ on tourism.|dependent|depend|dependence|depended
+ielts-v-0178|2|Use a form of “recently”: There has been a rise in prices in ___ years.|recent|recently|recentness|late
+ielts-v-0179|2|Use a form of “analyse”: The writer gives a careful ___ of the data.|analysis|analyse|analytical|analyst
+ielts-v-0180|2|Use a form of “reliable”: Critics question the ___ of the figures.|reliability|reliable|rely|reliably
+ielts-v-0181|2|Use a form of “able”: Regular reading will ___ you to write better.|enable|able|ability|unable
+@topic2|Education, work and society|Work & jobs
+ielts-v-0182|2|Lessons that take place over the internet are ___ learning.|distance|distant|far|remoted
+ielts-v-0183|2|The money a student pays a university is the ___ fee.|tuition|intuition|teacher|scholar
+ielts-v-0184|2|Money given to a good student so that they can study is a ___.|scholarship|mortgage|salary|pension
+ielts-v-0185|2|A person who has finished a university course is a ___.|graduate|freshman|principal|pupil
+ielts-v-0186|2|Learning facts by repeating them is learning by ___.|heart|head|mind|brain
+ielts-v-0187|2|Working outside the office, usually from home, is ___ work.|remote|manual|seasonal|voluntary
+ielts-v-0188|2|Work done with the hands is ___ labour.|manual|mental|annual|casual
+ielts-v-0189|2|A person who runs their own business and has no boss is ___.|self-employed|unemployed|underpaid|employable
+ielts-v-0190|2|Someone looking for a job but unable to find one is ___.|unemployed|retired|promoted|self-made
+ielts-v-0191|2|Hours worked above the normal time are ___.|overtime|part-time|free time|time off
+ielts-v-0192|2|Being moved to a higher position at work is a ___.|promotion|resignation|commotion|demotion
+ielts-v-0193|2|Someone who has stopped working because of their age is ___.|retired|fired|hired|on strike
+ielts-v-0194|2|Doing two or more tasks at the same time is ___.|multitasking|networking|teamwork|overtime
+ielts-v-0195|2|Having enough time for both your job and your family is a good ___ balance.|work–life|day–night|job–rest|home–office
+ielts-v-0196|2|Treating people unfairly because of their age or race is ___.|discrimination|determination|distribution|admiration
+ielts-v-0197|2|A law against something makes it ___.|illegal|illogical|unlikely|unusual
+ielts-v-0198|2|Young people who commit crimes are young ___.|offenders|defenders|victims|witnesses
+ielts-v-0199|2|Work for the community given instead of prison is community ___.|service|servant|centre|spirit
+ielts-v-0200|2|A family with parents, children, grandparents and aunts living together is ___ family.|an extended|a nuclear|a single-parent|an expanded
+ielts-v-0201|2|A lack of understanding between old and young people is the generation ___.|gap|hole|space|break
+ielts-v-0202|2|Someone who buys and uses goods is a ___.|consumer|producer|manufacturer|supplier
+ielts-v-0203|2|Paid messages that try to make you buy things are ___.|advertisements|announcements|achievements|arguments
+@env2|Environment|Nature & environment
+ielts-v-0204|2|Cutting down large areas of forest is ___.|deforestation|reforestation|conservation|cultivation
+ielts-v-0205|2|A period with very little rain is a ___.|drought|flood|draught|famine
+ielts-v-0206|2|Gases such as carbon dioxide that trap heat are ___ gases.|greenhouse|household|glasshouse|warming
+ielts-v-0207|2|Animals at risk of disappearing are ___ species.|endangered|dangerous|extinct|domestic
+ielts-v-0208|2|The variety of plants and animals in an area is its ___.|biodiversity|biography|population|geography
+ielts-v-0209|2|Bags you can use many times are ___.|reusable|disposable|single-use|refundable
+ielts-v-0210|2|Products that break down naturally are ___.|biodegradable|unbreakable|bilingual|durable
+ielts-v-0211|2|The amount of carbon dioxide a person produces is their carbon ___.|footprint|handprint|footstep|fingerprint
+ielts-v-0212|2|A place where waste is buried is a ___.|landfill|landmark|landscape|landlord
+ielts-v-0213|2|Taking too many fish from the sea is ___.|overfishing|overgrowing|overflowing|overeating
+ielts-v-0214|2|Growing crops without chemicals is ___ farming.|organic|original|intensive|industrial
+ielts-v-0215|2|The rise in the Earth’s average temperature is global ___.|warming|heating up|burning|warning
+ielts-v-0216|2|Energy from heat under the ground is ___ energy.|geothermal|geological|tidal|wind
+ielts-v-0217|2|A place where animals live safely and hunting is banned is a nature ___.|reserve|reservation desk|service|resort
+ielts-v-0218|2|Animals that hunt other animals are ___.|predators|prey|herbivores|pets
+ielts-v-0219|2|Animals that eat only plants are ___.|herbivores|carnivores|predators|omnivores
+ielts-v-0220|2|The natural home of an animal or plant is its ___.|habitat|habit|climate|shelter
+@city2|Cities, travel and health|Cities & places
+ielts-v-0221|2|People who travel to work every day are ___.|commuters|computers|tourists|immigrants
+ielts-v-0222|2|The time of day when the roads are busiest is the rush ___.|hour|time|period|minute
+ielts-v-0223|2|A long line of slow cars is traffic ___.|congestion|connection|collection|suggestion
+ielts-v-0224|2|Residential areas on the edge of a city are ___.|suburbs|villages|centres|docks
+ielts-v-0225|2|A very poor and crowded area of a city is a ___.|slum|suburb|resort|district council
+ielts-v-0226|2|Streets where cars are not allowed are ___ zones.|pedestrian|passenger|parking|public
+ielts-v-0227|2|A historical building or statue that people recognise easily is a ___.|landmark|landfill|landlord|landslide
+ielts-v-0228|2|Tourism that tries not to harm nature is ___.|ecotourism|mass tourism|space tourism|business travel
+ielts-v-0229|2|A holiday where everything is included in one price is a ___ holiday.|package|parcel|baggage|bargain
+ielts-v-0230|2|A diet with the right amount of different foods is a ___ diet.|balanced|strict|heavy|level
+ielts-v-0231|2|Being extremely overweight is ___.|obesity|poverty|fitness|allergy
+ielts-v-0232|2|Food such as burgers, prepared and served quickly, is ___ food.|fast|quick|hurry|rapid
+ielts-v-0233|2|A lifestyle with a lot of sitting and little exercise is ___.|sedentary|secondary|sensible|energetic
+ielts-v-0234|2|An injection that protects you from a disease is a ___.|vaccine|vacation|bandage|symptom
+ielts-v-0235|2|A cough and a high temperature are ___ of flu.|symptoms|symbols|causes|cures
+ielts-v-0236|2|Preventing illness is better than ___ it.|curing|caring|catching|spreading
+ielts-v-0237|2|A disease that passes easily from person to person is ___.|infectious|inherited|ambitious|harmless
+@media2|Technology and media|Technology
+ielts-v-0238|2|A machine that can do human work automatically is an example of ___.|automation|information|animation|immigration
+ielts-v-0239|2|False stories presented as news are ___ news.|fake|false friend|fiction|breaking
+ielts-v-0240|2|A person who cannot stop using a phone is ___ to it.|addicted|attracted by|attached from|adapted
+ielts-v-0241|2|Stealing information by breaking into a computer is ___.|hacking|browsing|downloading|streaming
+ielts-v-0242|2|The difference in access to technology between rich and poor is the digital ___.|divide|border|wall|part
+ielts-v-0243|2|Newspapers, television and the internet together are the mass ___.|media|medium|meeting|message
+ielts-v-0244|2|A new invention or way of doing something is an ___.|innovation|imitation|invitation|irritation
+ielts-v-0245|2|A telephone that works by satellite can be used ___, even at sea.|anywhere|nowhere|somewhere else|elsewhere
+ielts-v-0246|2|Very modern equipment is ___.|cutting-edge|old-fashioned|second-hand|out of order
+ielts-v-0247|2|Information about you that others should not see is ___.|confidential|confident|public|commercial
+@speak2|Speaking phrases|Feelings
+ielts-v-0248|2|“I’m really into jazz” means I ___ jazz.|love|play|dislike|study
+ielts-v-0249|2|“I’m not keen on crowds” means I ___ them.|dislike|enjoy|miss|join
+ielts-v-0250|2|“It slipped my mind” means I ___.|forgot|fell|agreed|guessed
+ielts-v-0251|2|“Once in a blue moon” means ___.|very rarely|every night|once a month|in winter
+ielts-v-0252|2|“It cost an arm and a leg” means it was ___.|very expensive|dangerous|painful|a bargain
+ielts-v-0253|2|“I’m a night owl” means I ___.|stay up late|keep birds|sleep badly|get up early
+ielts-v-0254|2|“I was over the moon” means I was ___.|delighted|far away|confused|exhausted
+ielts-v-0255|2|“It’s a piece of cake” means it’s ___.|very easy|delicious|a small part|expensive
+ielts-v-0256|2|“I’m under the weather” means I’m ___.|not well|outdoors|cold|sad about the rain
+ielts-v-0257|2|“We hit it off” means we ___.|liked each other at once|had a fight|played tennis|left early
+ielts-v-0258|2|“It’s not my cup of tea” means ___.|I don’t like it|it’s too hot|I didn’t order it|it’s yours
+ielts-v-0259|2|“To kill two birds with one stone” means to ___.|achieve two things at once|be cruel|waste time|hunt
+ielts-v-0260|2|“I can’t put my finger on it” means I ___.|can’t say exactly what it is|can’t touch it|am hurt|can’t reach it
+ielts-v-0261|2|“To broaden your horizons” means to ___.|get new experiences|travel by sea|buy more land|look at the view

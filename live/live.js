@@ -119,11 +119,11 @@
   LIVE.LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1'];
   LIVE.FOCUS = [['mix', 'Mixed'], ['vocab', 'Vocabulary'], ['grammar', 'Grammar'], ['speaking', 'Everyday English'], ['exam', 'Exam practice']];
   LIVE.TOPICS = ['Daily life', 'Food & drink', 'Travel', 'Family & friends', 'School & study', 'Work & jobs', 'Technology', 'Health & sport', 'Shopping & money', 'Nature & environment', 'Cities & places', 'Films, music & art', 'Feelings', 'Holidays & celebrations'];
-  var LEVEL_BANKS = { A1: ['v-A1', 'v-Movers', 'v-ge-a1', 'g-ge-a1'], A2: ['v-A2', 'v-Flyers', 'v-KET', 'g-A2', 'v-ge-a2', 'g-ge-a2', 'v-teens-a2', 'g-teens-a2'], B1: ['v-B1', 'v-PET', 'v-TeensB1', 'g-B1', 'v-ge-b1', 'g-ge-b1'], B2: ['v-B2', 'v-TeensB2', 'g-B2', 'v-ge-b2', 'g-ge-b2'], C1: ['v-C1', 'v-IELTS', 'g-C1', 'g-IELTS', 'v-ge-c1', 'g-ge-c1'], C2: ['v-ge-c2', 'g-ge-c2', 'v-C1', 'g-C1'] };
+  var LEVEL_BANKS = { A0: ['v-A0', 'g-ge-a1'], Starters: ['y-starters'], Movers: ['y-movers', 'v-Movers'], Flyers: ['y-flyers', 'v-Flyers'], IELTS: ['v-IELTS', 'g-IELTS'], A1: ['v-A1', 'v-Movers', 'v-ge-a1', 'g-ge-a1'], A2: ['v-A2', 'v-Flyers', 'v-KET', 'g-A2', 'v-ge-a2', 'g-ge-a2', 'v-teens-a2', 'g-teens-a2'], B1: ['v-B1', 'v-PET', 'v-TeensB1', 'g-B1', 'v-ge-b1', 'g-ge-b1'], B2: ['v-B2', 'v-TeensB2', 'g-B2', 'v-ge-b2', 'g-ge-b2'], C1: ['v-C1', 'v-IELTS', 'g-C1', 'g-IELTS', 'v-ge-c1', 'g-ge-c1'], C2: ['v-ge-c2', 'g-ge-c2', 'v-C1', 'g-C1'] };
   function seg(id, items, on) { return '<div class="seg" id="' + id + '">' + items.map(function (s) { return '<button type="button" data-v="' + LIVE.esc(s[0]) + '" class="' + (on === s[0] ? 'on' : '') + '">' + LIVE.esc(s[1]) + '</button>'; }).join('') + '</div>'; }
   LIVE.genForm = function (c) {
     var t = LIVE.TOPICS.indexOf(c.topic) >= 0 || !c.topic ? c.topic : '';
-    return '<label class="f">Level</label>' + seg('glv', LIVE.LEVELS.map(function (l) { return [l, l]; }), c.level) +
+    return '<label class="f">Level</label>' + seg('glv', (LIVE.GENLEVELS || LIVE.LEVELS).map(function (l) { return [l, l]; }), c.level) +
       '<label class="f">Focus</label>' + seg('gfo', LIVE.FOCUS, c.focus) +
       '<label class="f">Topic</label>' + seg('gtp', [['', 'Any topic']].concat(LIVE.TOPICS.map(function (x) { return [x, x]; })), t) +
       '<input class="inp" id="gtx" maxlength="100" style="margin-top:8px" placeholder="…or type any topic: Christmas, phrasal verbs with get, job interviews" value="' + LIVE.esc(t ? '' : c.topic || '') + '">';
@@ -228,6 +228,7 @@
   LIVE.qhtml = function (p, esc) {
     var t = String(p || ''), bd = t.match(/^⟦([^⟧]+)⟧\s*/);
     if (bd) return LIVE.board(bd[1]) + '<span class="qbt">' + esc(t.slice(bd[0].length)) + '</span>';
+    var nl = t.lastIndexOf('\n'); if (nl > 0) return '<span class="qread"><span class="qpass">' + esc(t.slice(0, nl)) + '</span><span>' + esc(t.slice(nl + 1)) + '</span></span>';   // a short text to read, then the question
     var m = t.match(/^((?:\p{Extended_Pictographic}|\p{Emoji_Presentation}|\u200d|\ufe0f)+)\s*(.*)$/u);
     return m ? '<span class="qpic">' + esc(m[1]) + '</span>' + esc(m[2]) : esc(t);
   };

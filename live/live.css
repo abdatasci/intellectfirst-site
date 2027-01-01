@@ -420,3 +420,7 @@ body.heist .cashshop button:not([disabled]){border-color:#4fa35a;box-shadow:0 0 
 
 /* Cyber Heist: strike back after being hacked */
 .revbtn{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:60;background:linear-gradient(90deg,#e0453a,#f2a516);color:#fff;font-weight:900;font-size:18px;padding:16px 22px;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.45);animation:drop .35s ease-out;white-space:nowrap}
+
+/* a short text to read, then the question (question bank) */
+.qread{display:flex;flex-direction:column;gap:12px;width:100%}
+.qpass{font-weight:500;font-size:.82em;line-height:1.5;text-align:left;white-space:pre-line;padding:12px 14px;border-radius:12px;background:rgba(127,127,127,.14)}

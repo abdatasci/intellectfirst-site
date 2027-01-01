@@ -1,0 +1,51 @@
+@notices|Notices and messages|Cities & places
+T|Residents are reminded that bicycles must not be left in the hallway. Any bikes found there after Monday will be moved to the basement.
+b1-r-0001|2|What will happen to a bike in the hallway on Tuesday?|Someone will take it to the basement.|Someone will throw it away.|The owner will pay a fine.
+T|Hi Jo, I’ve swapped shifts with Priya, so I’m free on Saturday after all. If you still have a spare ticket, count me in! If not, no worries. Lee
+b1-r-0002|2|Why is Lee writing?|To say that he can now come|To cancel a plan|To sell a ticket
+b1-r-0003|2|What has Priya done?|Agreed to work at a different time|Bought a ticket|Changed her job
+T|This medicine may make you sleepy. Do not drive or use machines. Take with food. If you miss a dose, do not take two together.
+b1-r-0004|2|You forgot to take your tablet this morning. What should you do this evening?|Take one as usual|Take two|Stop taking them
+T|Wanted: volunteers for Beach Clean Day. No experience necessary. We provide gloves and bags; you provide the energy! Free lunch for all helpers. Meet at the lighthouse, 9 am.
+b1-r-0005|2|What do volunteers need to bring?|Nothing special|Gloves|Lunch
+@stories|Stories|Travel
+T|Kenji had never missed a flight in his life. That morning he arrived three hours early, bought a coffee and opened his book. It was the best novel he had read in years. When he finally looked up, the gate was empty and a cleaner was sweeping the floor.
+b1-r-0006|2|Why did Kenji miss his plane?|He was too interested in his book.|He arrived too late.|He fell asleep.
+b1-r-0007|3|What is surprising about the story?|He was so early, but he still missed it.|The coffee was free.|The cleaner was the pilot.
+T|When we moved house, our cat Biscuit disappeared on the first night. We put up posters and searched for a week. Then our old neighbours phoned: Biscuit was sitting outside our old front door, eight kilometres away, waiting to be let in.
+b1-r-0008|2|Where did the cat go?|Back to the old house|To the new neighbours|To the vet
+b1-r-0009|2|How did the family find out?|They got a phone call.|They saw a poster.|The cat came home.
+T|Every Friday an old man bought two coffees at my café. He drank one and left the other on the table, untouched. After months, I asked him why. “My wife and I came here every Friday for forty years,” he said. “I still don’t like to drink alone.”
+b1-r-0010|3|What can we understand about his wife?|She is probably no longer alive.|She doesn’t like coffee.|She was always late.
+b1-r-0011|2|Who is telling the story?|Someone who works at the café|The man’s daughter|Another customer
+T|Nadia wanted to surprise her brother, so she flew to Dublin for his birthday without telling him. She rang his doorbell at noon. No answer. Then her phone buzzed. It was a photo from her brother, standing outside her flat in Prague, holding a cake.
+b1-r-0012|3|What had her brother done?|He had gone to visit her.|He had forgotten his birthday.|He had moved to Prague.
+@articles|Short articles|Health & sport
+T|Scientists at a sleep laboratory asked volunteers to nap for twenty minutes after lunch. In tests that afternoon, the nappers remembered more than the group who stayed awake. But volunteers who slept for over an hour felt worse, not better.
+b1-r-0013|2|According to the text, which is best?|A short nap|A long nap|No nap at all
+b1-r-0014|2|What was tested?|Memory|Speed|Strength
+T|Learning to juggle changes your brain. After three months of practice, new jugglers had more grey matter in areas that deal with movement and vision. When they stopped practising, the changes slowly disappeared.
+b1-r-0015|2|What happened when people stopped juggling?|The effect was lost over time.|Their brains kept growing.|They couldn’t see well.
+T|The city of Ghent in Belgium has a “vegetarian day” every Thursday. Restaurants offer extra dishes without meat, and schools serve vegetarian lunches. Nobody is forced to take part, but thousands of people do.
+b1-r-0016|2|What is true about the day in Ghent?|People can choose whether to join in.|Meat is banned.|Only schools take part.
+T|Most people think goldfish have a three-second memory, but it’s a myth. In one experiment, fish learned to press a lever for food, and they remembered when it worked and when it didn’t. They could still do it months later.
+b1-r-0017|2|What did the experiment show?|Goldfish have a better memory than we think.|Goldfish forget everything in seconds.|Goldfish can’t learn.
+T|Why do we cry when we cut onions? The onion produces a gas that irritates our eyes, and tears wash it away. If you put the onion in the fridge first, it produces less gas. A sharp knife helps too, because it does less damage to the onion.
+b1-r-0018|2|How can you cry less?|Use a cold onion|Use an old knife|Cut the onion slowly
+b1-r-0019|2|What is the job of the tears?|To clean the eyes|To cool the eyes|To smell the onion
+@opinion|Opinions and advice|Work & jobs
+T|I used to answer work emails at midnight. My colleagues thought I was hard-working; my family thought I was a ghost. Now my phone stays in a kitchen drawer after seven. Nothing terrible has happened. The emails are still there in the morning.
+b1-r-0020|2|What has the writer changed?|He doesn’t work in the evening any more.|He has a new job.|He has lost his phone.
+b1-r-0021|3|Why did his family call him a ghost?|He was at home but didn’t spend time with them.|He was very pale.|He came home at midnight.
+T|People often tell young graduates to “follow your passion”. I disagree. I didn’t love accounting at first. I became good at it, people trusted me, and slowly I started to enjoy it. Sometimes passion comes second.
+b1-r-0022|3|What is the writer’s main point?|You can learn to love your job.|Accounting is boring.|Graduates should change jobs often.
+T|Review: The Blue Door serves the best fish soup in town, and the staff couldn’t be kinder. Just don’t go if you’re in a hurry: we waited fifty minutes for our main course. Bring a friend you like talking to!
+b1-r-0023|2|What was the problem?|The service was slow.|The staff were rude.|The soup was cold.
+b1-r-0024|2|Why does the writer suggest taking a friend?|Because you’ll have to wait|Because the food is expensive|Because the tables are big
+@email|Emails|School & study
+T|Dear Ms Novak, I am writing about the evening Italian course. Your website says it starts on 3 October, but the leaflet says 10 October. Could you tell me which date is right? I’d also like to know if beginners can join. Regards, Tim Ross
+b1-r-0025|2|What is the main reason for the email?|The information is not the same in two places.|Tim wants to change his course.|Tim can’t come on 3 October.
+b1-r-0026|2|What do we learn about Tim?|He may not know any Italian.|He speaks Italian well.|He teaches Italian.
+T|To: all students. The exam on Friday will now be in the sports hall, not Room 12, as we expect more people than usual. Please arrive at 8.45, fifteen minutes before the start. Phones must be left at the desk.
+b1-r-0027|2|Why has the room changed?|More students are coming.|Room 12 is dirty.|The exam is a sports exam.
+b1-r-0028|1|What time does the exam begin?|9.00|8.45|9.15

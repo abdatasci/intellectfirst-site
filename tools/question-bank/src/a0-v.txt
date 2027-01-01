@@ -1,0 +1,218 @@
+@numbers|Numbers|School & study
+a0-v-0001|1|ten, eleven, ___, thirteen|twelve|twenty|two|fifteen
+a0-v-0002|1|20 = ___|twenty|twelve|two|thirty
+a0-v-0003|2|15 + 15 = ___|thirty|thirteen|fifty|forty
+a0-v-0004|2|A week has ___ days.|seven|six|ten|twelve
+a0-v-0005|2|How do you say 40?|forty|fourteen|four|fifty
+a0-v-0006|2|100 = a ___|hundred|thousand|ten|million
+a0-v-0007|2|A year has ___ months.|twelve|ten|seven|twenty
+a0-v-0008|3|50 – 1 = ___|forty-nine|fifty-one|thirty-nine|forty-one
+@days|Days, months, seasons|Daily life
+a0-v-0009|1|Monday, ___, Wednesday|Tuesday|Thursday|Sunday|Friday
+a0-v-0010|1|Saturday and Sunday are the ___.|weekend|week|month|holiday
+a0-v-0011|2|The day after Thursday is ___.|Friday|Wednesday|Saturday|Tuesday
+a0-v-0012|2|The first month of the year is ___.|January|June|July|March
+a0-v-0013|2|March, April and May are in ___ in Europe.|spring|winter|autumn|summer
+a0-v-0014|2|June, ___, August|July|January|May|September
+a0-v-0015|2|“It’s Monday today.” Yesterday was ___.|Sunday|Tuesday|Saturday|Friday
+a0-v-0016|2|A day has twenty-four ___.|hours|minutes|weeks|months
+@family|Family|Family & friends
+O|mother|father|sister|brother|grandmother|grandfather|son|daughter|uncle|aunt
+a0-v-0017|1|My mother’s mother is my ___.|grandmother
+a0-v-0018|1|My father’s father is my ___.|grandfather
+a0-v-0019|2|My parents have two boys: me and my ___.|brother
+a0-v-0020|2|My mum’s brother is my ___.|uncle
+a0-v-0021|2|My dad’s sister is my ___.|aunt
+a0-v-0022|2|Mr and Mrs Smith have a girl. She is their ___.|daughter
+a0-v-0023|2|Mr and Mrs Hill have a boy. He is their ___.|son
+a0-v-0024|2|Mum and dad are your ___.|parents|cousins|children|sisters
+a0-v-0025|2|My uncle’s children are my ___.|cousins|brothers|aunts|parents
+a0-v-0026|3|David is married to Jane. Jane is his ___.|wife|husband|sister|aunt
+@colours|Colours|Mixed
+O|red|yellow|green|blue|white|black|brown|orange
+a0-v-0027|1|Snow is ___.|white
+a0-v-0028|1|Bananas and the sun are ___.|yellow
+a0-v-0029|1|Grass is ___.|green
+a0-v-0030|2|At night the sky is ___.|black
+a0-v-0031|2|Chocolate and coffee are ___.|brown
+a0-v-0032|2|On a sunny day the sky is ___.|blue
+a0-v-0033|2|Stop! The traffic light is ___.|red
+@jobs|Jobs|Work & jobs
+O|teacher|doctor|waiter|driver|cook|singer|farmer|police officer|pilot|hairdresser
+a0-v-0034|1|He works in a school with children. He’s a ___.|teacher
+a0-v-0035|1|She helps ill people in a hospital. She’s a ___.|doctor
+a0-v-0036|1|He brings food to your table in a restaurant. He’s a ___.|waiter
+a0-v-0037|2|She flies planes. She’s a ___.|pilot
+a0-v-0038|2|He works on a bus or in a taxi. He’s a ___.|driver
+a0-v-0039|2|She makes food in a restaurant kitchen. She’s a ___.|cook
+a0-v-0040|2|He has cows and sheep. He’s a ___.|farmer
+a0-v-0041|2|She cuts people’s hair. She’s a ___.|hairdresser
+a0-v-0042|2|He sings on TV. He’s a ___.|singer
+a0-v-0043|3|This person catches bad people. He’s a ___.|police officer
+@food|Food and drink|Food & drink
+O|bread|cheese|rice|soup|ice cream|salad|fish|cake|eggs
+a0-v-0044|1|You eat this hot, with a spoon, from a bowl.|soup
+a0-v-0045|1|It’s cold and sweet. You eat it in summer.|ice cream
+a0-v-0046|2|It comes from milk. It’s yellow or white and you put it on pizza.|cheese
+a0-v-0047|2|They come from chickens.|eggs
+a0-v-0048|2|You make a sandwich with this.|bread|!fish,cheese,eggs,salad
+a0-v-0049|2|It’s small and white. People in China eat a lot of it.|rice|!fish,eggs
+a0-v-0050|2|You eat it on your birthday, with candles on it.|cake
+a0-v-0051|2|It lives in water and people eat it.|fish
+a0-v-0052|2|It’s tomatoes, cucumbers and other vegetables, and it’s cold.|salad
+@drinks|Drinks and fruit|Food & drink
+O|water|milk|tea|juice|apple|lemon|grapes|orange
+a0-v-0053|1|It has no colour and no taste. You drink it every day.|water
+a0-v-0054|2|It’s white and it comes from cows.|milk
+a0-v-0055|2|People in England drink this hot, with milk.|tea
+a0-v-0056|2|You make this drink from fruit.|juice
+a0-v-0057|2|This fruit is yellow and not sweet.|lemon
+a0-v-0058|2|These fruits are small and green or purple. You eat a lot of them together.|grapes
+a0-v-0059|2|This fruit has the same name as a colour.|orange
+@house|Rooms and things|Daily life
+O|kitchen|bedroom|bathroom|living room|garden|garage
+a0-v-0060|1|You sleep in the ___.|bedroom
+a0-v-0061|1|You cook in the ___.|kitchen
+a0-v-0062|1|You have a shower in the ___.|bathroom
+a0-v-0063|2|The sofa and the TV are in the ___.|living room
+a0-v-0064|2|There are flowers and trees in the ___.|garden
+a0-v-0065|2|The car is in the ___.|garage
+O|bed|chair|table|fridge|lamp|mirror|door|sofa|cupboard
+a0-v-0066|1|You sit on it. It’s for one person.|chair|!bed,sofa
+a0-v-0067|2|It’s cold inside. You put milk in it.|fridge
+a0-v-0068|2|You look at your face in it.|mirror
+a0-v-0069|2|It gives you light at night.|lamp
+a0-v-0070|2|You open it and go into a room.|door
+a0-v-0071|2|You put plates and cups in it.|cupboard
+a0-v-0072|2|Two or three people can sit on it and watch TV.|sofa|!bed
+@school|Classroom things|School & study
+O|pen|ruler|bag|dictionary|board|scissors|rubber|notebook
+a0-v-0073|1|You write with it.|pen
+a0-v-0074|2|The teacher writes on it.|board|!notebook
+a0-v-0075|2|You carry your books in it.|bag
+a0-v-0076|2|You look for new words in it.|dictionary
+a0-v-0077|2|You cut paper with them.|scissors
+a0-v-0078|2|You make a straight line with it.|ruler
+a0-v-0079|2|You write your homework in it.|notebook
+@clothes|Clothes|Shopping & money
+O|hat|shoes|gloves|scarf|T-shirt|coat|socks|sunglasses
+a0-v-0080|1|You wear it on your head.|hat
+a0-v-0081|1|You wear them on your hands in winter.|gloves
+a0-v-0082|2|You wear them on your feet, in your shoes.|socks
+a0-v-0083|2|You wear it on your neck when it’s cold.|scarf
+a0-v-0084|2|You wear them on your eyes when it’s sunny.|sunglasses
+a0-v-0085|2|It’s big and warm, with long sleeves and pockets. You wear it outside in winter.|coat
+a0-v-0086|2|You wear this light thing with short sleeves in summer.|T-shirt
+@body|Body|Health & sport
+O|eyes|ears|nose|mouth|hands|legs|hair|teeth
+a0-v-0087|1|You see with your ___.|eyes
+a0-v-0088|1|You hear with your ___.|ears
+a0-v-0089|2|You walk with your ___.|legs
+a0-v-0090|2|You smell flowers with your ___.|nose
+a0-v-0091|2|You open your ___ when you speak.|mouth
+a0-v-0092|2|You clean your ___ with a toothbrush.|teeth
+a0-v-0093|2|You hold a cup in your ___.|hands
+@animals|Animals|Nature & environment
+O|dog|cat|horse|cow|bird|fish|elephant|lion|rabbit|mouse
+a0-v-0094|1|It says “woof”.|dog
+a0-v-0095|2|You can ride it. It runs very fast.|horse
+a0-v-0096|2|It’s very big and grey, with a long nose.|elephant
+a0-v-0097|2|It can fly and it sings in the morning.|bird
+a0-v-0098|2|It’s very small and grey. It likes cheese and doesn’t like cats.|mouse
+a0-v-0099|2|It has long ears and it eats carrots.|rabbit
+a0-v-0100|2|It’s a big cat from Africa.|lion
+@places|Places in town|Cities & places
+O|bank|supermarket|hospital|school|cinema|restaurant|airport|museum|library|station
+a0-v-0101|1|You buy milk, bread and apples at the ___.|supermarket
+a0-v-0102|1|You watch films at the ___.|cinema
+a0-v-0103|1|Planes leave from the ___.|airport
+a0-v-0104|2|You get a train at the ___.|station
+a0-v-0105|2|You are very ill. You go to the ___.|hospital
+a0-v-0106|2|You read and borrow books at the ___.|library
+a0-v-0107|2|You have dinner with friends at a ___.|restaurant
+a0-v-0108|2|You see old and interesting things at a ___.|museum
+a0-v-0109|2|You need money. You go to the ___.|bank
+@transport|Transport|Travel
+O|car|bus|train|plane|bike|boat
+a0-v-0110|1|It has two wheels and no engine.|bike
+a0-v-0111|2|It flies.|plane
+a0-v-0112|2|It goes on water.|boat
+a0-v-0113|2|A lot of people sit in it. It stops in every street.|bus|!train
+a0-v-0114|2|It’s very long and it goes from station to station.|train
+@adjectives|Opposites|Mixed
+a0-v-0115|1|The opposite of big is ___.|small|long|old|fast
+a0-v-0116|1|The opposite of hot is ___.|cold|wet|warm|sunny
+a0-v-0117|1|The opposite of new is ___.|old|young|big|short
+a0-v-0118|2|The opposite of expensive is ___.|cheap|rich|easy|small
+a0-v-0119|2|The opposite of happy is ___.|sad|angry|bad|tired
+a0-v-0120|2|The opposite of difficult is ___.|easy|good|cheap|slow
+a0-v-0121|2|The opposite of fast is ___.|slow|short|late|old
+a0-v-0122|2|The opposite of full is ___.|empty|open|clean|small
+a0-v-0123|2|The opposite of right is ___.|wrong|late|bad|correct
+a0-v-0124|2|The opposite of clean is ___.|dirty|dry|dark|wet
+a0-v-0125|2|The opposite of open is ___.|closed|empty|dark|full
+a0-v-0126|2|My grandfather is 90. He’s very ___.|old|new|young|long
+@feelings|How do you feel?|Feelings
+O|hungry|thirsty|tired|cold|ill|angry|happy|bored
+a0-v-0127|1|I want to eat. I’m ___.|hungry
+a0-v-0128|1|I want to drink some water. I’m ___.|thirsty
+a0-v-0129|1|I want to sleep. I’m ___.|tired|!ill
+a0-v-0130|2|I need a coat. I’m ___.|cold
+a0-v-0131|2|I need a doctor. I’m ___.|ill
+a0-v-0132|2|My brother broke my phone! I’m ___!|angry
+a0-v-0133|2|It’s my birthday and all my friends are here. I’m ___!|happy
+a0-v-0134|2|There’s nothing to do here. I’m ___.|bored
+@weather|Weather|Nature & environment
+O|sunny|raining|snowing|windy|cloudy|hot
+a0-v-0135|1|Take your umbrella. It’s ___.|raining|!snowing
+a0-v-0136|1|Where are my sunglasses? It’s ___.|sunny|!hot
+a0-v-0137|2|Everything is white. It’s ___.|snowing|!cloudy
+a0-v-0138|2|My hat is flying away! It’s ___.|windy
+a0-v-0139|2|It’s 38 degrees. It’s very ___.|hot|!sunny
+a0-v-0140|2|We can’t see the sun today. It’s ___.|cloudy|!raining,snowing
+@verbs|Everyday verbs|Daily life
+a0-v-0141|1|I ___ up at seven o’clock.|get|go|have|do
+a0-v-0142|1|She ___ to bed at ten.|goes|gets|does|makes
+a0-v-0143|1|We ___ lunch at school.|have|do|go|make a
+a0-v-0144|2|He ___ a shower every morning.|has|makes|does|goes
+a0-v-0145|2|I ___ my homework after dinner.|do|make|go|have
+a0-v-0146|2|My mum ___ dinner in the evening.|makes|does|goes|plays
+a0-v-0147|2|They ___ shopping on Saturday.|go|do a|make|have
+a0-v-0148|2|I ___ to music on the bus.|listen|hear|watch|look
+a0-v-0149|2|We ___ TV in the evening.|watch|look|see at|listen
+a0-v-0150|2|I ___ a book before I sleep.|read|write to|speak|say
+a0-v-0151|2|Can you ___ English?|speak|say|talk to|tell
+a0-v-0152|2|Dad ___ the car to work.|drives|rides|flies|walks
+a0-v-0153|2|She ___ emails at work.|writes|speaks|listens|draws
+a0-v-0154|2|I ___ my teeth twice a day.|brush|wash up|do|make
+a0-v-0155|2|He ___ his bike to school.|rides|drives|goes|walks
+@countries|Countries and languages|Travel
+a0-v-0156|1|She’s from Spain. She’s ___.|Spanish|Spain|Spainish|Spaniard’s
+a0-v-0157|1|He’s from Japan. He’s ___.|Japanese|Japan|Japanish|Japaner
+a0-v-0158|2|They’re from France. They speak ___.|French|France|Francish|Frenchs
+a0-v-0159|2|I’m from ___. I’m Italian.|Italy|Italian|Italia|Ital
+a0-v-0160|2|My friend is from Turkey. She’s ___.|Turkish|Turk|Turkey|Turkian
+a0-v-0161|2|People in Brazil speak ___.|Portuguese|Brazilian|Spanish|English
+a0-v-0162|2|He’s American. He’s from the ___.|USA|UK|America’s|English
+@things|Things in my bag|Daily life
+O|keys|umbrella|wallet|passport|glasses|phone|watch|camera
+a0-v-0163|1|You open your front door with your ___.|keys
+a0-v-0164|2|You take photos with a ___.|camera
+a0-v-0165|2|You put your money and cards in your ___.|wallet
+a0-v-0166|2|You need your ___ when you go to a different country.|passport|!wallet,phone
+a0-v-0167|2|You wear it on your arm and it tells you the time.|watch
+a0-v-0168|2|You call your friends with it.|phone
+a0-v-0169|2|My grandfather can’t read without his ___.|glasses
+@free|Free time|Health & sport
+O|football|chess|the guitar|photos|computer games|a picture|swimming
+a0-v-0170|1|You play this with a ball and eleven players.|football
+a0-v-0171|2|You play this quiet game on a black and white board.|chess
+a0-v-0172|2|You play ___ with your hands and you make music.|the guitar
+a0-v-0173|2|You take ___ with your phone.|photos
+a0-v-0174|2|You draw ___ with a pencil.|a picture
+a0-v-0175|2|You go ___ in a pool.|swimming
+@prices|Money|Shopping & money
+a0-v-0176|2|€1 = one ___|euro|dollar|pound|cent
+a0-v-0177|2|Twenty dollars for a coffee? That’s very ___!|expensive|cheap|rich|big
+a0-v-0178|2|You pay with coins, with notes or by ___.|card|ticket|price|menu
+a0-v-0179|2|You put your shopping in a ___.|bag|shop|bill|coin

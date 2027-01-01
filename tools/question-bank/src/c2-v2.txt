@@ -1,0 +1,175 @@
+@adj3|More precise adjectives|Mixed
+O|inscrutable|ludicrous|nebulous|pernicious|poignant|redundant|scrupulous|trite|unequivocal|vicarious
+c2-v-0125|2|Her face was ___; I had no idea what she was thinking.|inscrutable
+c2-v-0126|2|The minister’s denial was ___: “It is false, every word of it.”|unequivocal
+c2-v-0127|2|He offered the usual ___ remarks about time healing all wounds.|trite|!redundant,nebulous
+c2-v-0128|2|I take ___ pleasure in my brother’s travels, since I never go anywhere.|vicarious
+c2-v-0129|2|The plan is still ___; nobody can say what it would actually involve.|nebulous
+c2-v-0130|2|She is ___ about returning every borrowed penny.|scrupulous
+c2-v-0131|2|A man of two metres in a child’s car? He looked ___.|ludicrous
+c2-v-0132|3|Such rumours have a ___ effect, quietly poisoning trust.|pernicious
+@adj4|Describing objects and places|Travel
+O|dilapidated|labyrinthine|pristine|opulent|arid|secluded|verdant|precarious|squalid
+c2-v-0133|2|The barn was so ___ that daylight came through the roof and the door had fallen off.|dilapidated|!precarious
+c2-v-0134|2|We got lost in the ___ alleys of the old quarter.|labyrinthine|!squalid
+c2-v-0135|2|The snow lay ___, without a single footprint.|pristine
+c2-v-0136|2|The ballroom was ___, all silk, crystal and gold leaf.|opulent
+c2-v-0137|2|Nothing grows on that ___ plain, where rain falls once in ten years.|arid
+c2-v-0138|2|They rented a ___ cottage, five miles from the nearest neighbour.|secluded
+c2-v-0139|2|The climber was in a ___ position, hanging by one hand.|precarious
+c2-v-0140|2|After the desert, the ___ hills of the north were a relief to the eye.|verdant|!secluded
+c2-v-0141|2|Ten men shared one ___ room, with rats and no running water.|squalid|!dilapidated
+@verb3|Verbs of thought and speech|School & study
+O|surmise|refute|allude to|disparage|extol|concede|insinuate|reiterate|retract
+c2-v-0142|2|The paper had to ___ the story and print an apology.|retract
+c2-v-0143|2|Let me ___, for the third time: the answer is no.|reiterate
+c2-v-0144|2|She never tires of ___ the virtues of cold showers.|extolling|refuting|retracting|insinuating
+c2-v-0145|2|He used new data to ___ his rival’s theory completely.|refute
+c2-v-0146|2|Are you trying to ___ that I took the money?|insinuate
+c2-v-0147|2|It was unkind of him to ___ her first novel in front of everyone. “Childish,” he called it.|disparage
+c2-v-0148|2|From the mud on his boots, I could only ___ that he had been in the garden.|surmise
+c2-v-0149|2|He had to ___ that his opponent had made a better argument.|concede
+@verb4|Verbs of change and action|Work & jobs
+O|dwindle|escalate|languish|burgeon|stagnate|plummet|fluctuate|proliferate|abate
+c2-v-0150|2|Supplies began to ___, until there was only a bag of rice left.|dwindle|!plummet
+c2-v-0151|2|The storm finally started to ___, and we ventured outside.|abate|!dwindle
+c2-v-0152|2|The temperature can ___ wildly here: thirty degrees at noon, freezing by night, warm again at dawn.|fluctuate
+c2-v-0153|2|Share prices may ___ if the news is bad: some fear a fall of 60% in a day.|plummet|!fluctuate,stagnate
+c2-v-0154|2|A small border dispute could easily ___ into war.|escalate
+c2-v-0155|2|He was left to ___ in prison for eleven years without trial.|languish
+c2-v-0156|3|With no new ideas and no investment, the industry has begun to ___.|stagnate|!languish,dwindle
+@noun2|More nouns|Feelings
+O|animosity|trepidation|equanimity|remorse|serendipity|ennui|empathy|nonchalance|exasperation
+c2-v-0157|2|He showed no ___ for his crimes, even in court.|remorse|!empathy
+c2-v-0158|2|By pure ___, the stranger beside me on the train was my long-lost cousin.|serendipity
+c2-v-0159|2|She received the terrible news with remarkable ___, calm to the last.|equanimity
+c2-v-0160|2|It was with some ___ that I opened the door to the lion’s enclosure.|trepidation
+c2-v-0161|2|There is a long history of ___ between the two clans, who have not spoken since 1910.|animosity
+c2-v-0162|2|He threw up his hands in ___ after explaining it for the tenth time.|exasperation
+c2-v-0163|2|He strolled into the exam forty minutes late with studied ___.|nonchalance
+c2-v-0164|3|Rich, idle and tired of everything, he was a victim of ___.|ennui
+@science|Science and thought|Technology
+O|anomaly|paradigm|entropy|symbiosis|attrition|placebo|corollary|empirical|heuristic
+c2-v-0165|2|One reading was so unlike the others that we treated it as an ___.|anomaly
+c2-v-0166|2|Bees and flowers live in ___: each depends on the other.|symbiosis
+c2-v-0167|2|Half the patients received the drug and half a ___.|placebo
+c2-v-0168|2|We need ___ evidence, gathered by observation, not another theory.|empirical
+c2-v-0169|2|Einstein’s work led to a ___ shift in physics.|paradigm
+@law|Law and business|Work & jobs
+O|liability|plaintiff|perjury|embezzlement|injunction|arbitration|insolvent|precedent|clemency
+c2-v-0170|2|She lied under oath and was charged with ___.|perjury
+c2-v-0171|2|The accountant was jailed for ___ after moving two million from the firm into his own account.|embezzlement
+c2-v-0172|2|The court issued an ___ to stop the newspaper from printing the photographs.|injunction
+c2-v-0173|2|The firm was declared ___, unable to pay its debts.|insolvent
+c2-v-0174|2|Rather than go to court, they settled the dispute through ___.|arbitration
+c2-v-0175|2|This ruling sets a ___ that later courts will have to follow.|precedent
+c2-v-0176|2|The prisoner’s family begged the president for ___.|clemency
+@idiom3|More idioms|Mixed
+c2-v-0177|2|That’s the pot calling the ___ black.|kettle|pan|cup|stove
+c2-v-0178|2|He’s been given enough ___ to hang himself.|rope|string|time off|cloth
+c2-v-0179|2|The new boss is a wolf in sheep’s ___.|clothing|skin|dress|wool
+c2-v-0180|2|It’s the tip of the ___; there are hundreds of similar cases.|iceberg|mountain|tongue|knife
+c2-v-0181|2|She’s sitting on a ___ of gold with that patent.|pot|cup|bag of|hill
+c2-v-0182|2|We’re flogging a dead ___ here; nobody wants to buy fax machines.|horse|donkey|dog|cow
+c2-v-0183|2|His career has gone to the ___ since the scandal.|dogs|cats|pigs|rats
+c2-v-0184|2|The two proposals are as different as ___ and cheese.|chalk|bread|milk|salt
+c2-v-0185|2|Give him an ___ and he’ll take a mile.|inch|hour|hand|apple
+c2-v-0186|2|I’d take that story with caution; he does tend to over-___ the pudding.|egg|sugar|cook|bake
+c2-v-0187|2|She’s been thrown in at the deep ___ on her first day.|end|side|water|pool
+c2-v-0188|2|You’ve made your ___, and now you must lie in it.|bed|nest|room|grave
+c2-v-0189|2|It’s an open ___ that they’re getting divorced.|secret|door|book|question
+c2-v-0190|2|They closed ___ to protect their colleague.|ranks|lines up|rows|hands
+c2-v-0191|2|I’m on the horns of a ___.|dilemma|bull|problem|decision
+c2-v-0192|2|It’s swings and ___: you save on rent but pay more for travel.|roundabouts|slides|ladders|arrows
+c2-v-0193|2|Being told off by him is like being savaged by a dead ___.|sheep|wolf|lion|tiger
+c2-v-0194|2|The minister was hoist by his own ___.|petard|sword|rope|flag
+c2-v-0195|2|He came up ___ when he looked for proof of the family legend.|empty-handed|empty-headed|light-handed|high-handed
+c2-v-0196|2|I’ve half a ___ to report them.|mind|heart|head|wish
+@coll2|More collocations|Mixed
+c2-v-0197|2|The witness was subjected to ___ questioning for six hours.|relentless|endlessly|restless|helpless
+c2-v-0198|2|She has an ___ memory for faces.|uncanny|unlucky|unlikely|unruly
+c2-v-0199|2|They live in the ___ of luxury.|lap|knee|arm|hand
+c2-v-0200|2|His theory rests on ___ foundations.|shaky|trembling|wobbled|shivery
+c2-v-0201|2|It’s a ___ kept secret.|closely|nearly|strictly|tight of
+c2-v-0202|2|Tempers ___ during the final hour of debate.|frayed|fried|froze up|flew off
+c2-v-0203|2|He gave a ___ defence of free speech.|spirited|ghostly|spiritual|spirit
+c2-v-0204|2|The town was ___ to the ground by the invading army.|razed|raised|rose|risen
+c2-v-0205|2|She ___ a blank when I asked her the date.|drew|painted|made|wrote
+c2-v-0206|2|I harbour no ___ about how hard this will be.|illusions|allusions|delusion|elusions
+c2-v-0207|2|There were ___ cries of “Resign!” from the back benches.|repeated|repetitive of|repeatable|repeating to
+c2-v-0208|2|The measures were ___ inadequate.|woefully|joyfully|woodenly|wilfully
+c2-v-0209|2|The dispute has ___ the headlines for weeks.|dominated|domineered|ruled over|governed
+c2-v-0210|2|He ___ himself a reputation as a trouble-maker.|earned|won over|gained up|profited
+c2-v-0211|2|They ___ the seeds of their own defeat.|sowed|planted out|sewed|dug
+c2-v-0212|2|The film was ___ received by critics, though audiences loved it.|coolly|coldness|chilly|freezing
+@word|Words about words|School & study
+O|oxymoron|euphemism|hyperbole|malapropism|onomatopoeia|palindrome|cliché|pun|alliteration
+c2-v-0213|2|“Deafening silence” is an ___.|oxymoron
+c2-v-0214|2|“Buzz”, “crash” and “hiss” are examples of ___.|onomatopoeia
+c2-v-0215|2|The word “level” is a ___, because it reads the same backwards.|palindrome
+c2-v-0216|2|“I’ve told you a million times” is an example of ___.|hyperbole
+c2-v-0217|2|“Peter Piper picked a peck” is an example of ___.|alliteration
+c2-v-0218|2|Saying “passed away” instead of “died” is an example of ___.|euphemism|hyperbole|onomatopoeia|alliteration
+c2-v-0219|2|“At the end of the day” has been used so often that it’s a ___.|cliché
+c2-v-0220|2|“I used to be a banker, but I lost interest” is a ___.|pun
+@body|Body language and movement|Health & sport
+O|grimace|squint|cower|swagger|fidget|flinch|slouch|saunter|wince
+c2-v-0221|2|Sit still and stop ___ with your pen!|fidgeting|cowering|slouching|swaggering
+c2-v-0222|2|He had to ___ into the sun to see who was coming.|squint
+c2-v-0223|2|She didn’t even ___ when the balloon burst beside her ear.|flinch|!wince
+c2-v-0224|2|The puppy would ___ under the table whenever it thundered.|cower
+c2-v-0225|2|Don’t ___ in your chair. Sit up straight!|slouch
+c2-v-0226|2|He came into the bar with a ___, as if he owned the place.|swagger
+@verb5|Verbs of force and subtlety|Mixed
+O|placate|ostracise|encroach|bequeath|harangue|cajole|exude|quell|scupper
+c2-v-0227|2|He tried to ___ his angry wife with roses.|placate|!cajole
+c2-v-0228|2|She will ___ her entire library to the university in her will.|bequeath
+c2-v-0229|2|Troops were sent in to ___ the riot.|quell|!placate
+c2-v-0230|2|The new houses ___ on what little woodland is left.|encroach
+c2-v-0231|2|A last-minute strike could ___ our plans completely.|scupper
+c2-v-0232|2|Some candidates simply ___ confidence from the moment they walk in.|exude
+c2-v-0233|2|After he informed on his colleagues, they began to ___ him: nobody ate or spoke with him.|ostracise
+c2-v-0234|2|With patience and chocolate, I managed to ___ the child into the dentist’s chair.|cajole
+@money|Money and value|Shopping & money
+O|frugal|affluent|destitute|exorbitant|philanthropist|austerity|usury|windfall|parsimonious
+c2-v-0235|2|An unexpected ___ from a forgotten insurance policy paid for the roof.|windfall
+c2-v-0236|2|The ___ gave ninety million to hospitals.|philanthropist
+c2-v-0237|2|Fourteen pounds for a sandwich? That’s ___!|exorbitant
+c2-v-0238|2|The war left thousands of families ___, without homes or food.|destitute
+c2-v-0239|2|They live in an ___ suburb with private pools and two cars per house.|affluent
+c2-v-0240|2|Years of ___ meant closed libraries and frozen wages.|austerity
+@adverb|Adverbs and degree|Mixed
+O|inadvertently|ostensibly|vehemently|surreptitiously|unwittingly|seldom|painstakingly|categorically
+c2-v-0241|2|He ___ slipped the note under the table while the teacher wrote on the board.|surreptitiously
+c2-v-0242|2|I ___ deleted the file. It was a complete accident.|inadvertently|!unwittingly
+c2-v-0243|2|The mosaic was ___ restored, one tiny stone at a time, over nine years.|painstakingly
+c2-v-0244|2|He was ___ there on business, but in truth he came to see her.|ostensibly
+c2-v-0245|2|She was ___ opposed to the plan and shouted down every speaker.|vehemently|!categorically
+@time|Time and age|Mixed
+O|antiquated|nascent|imminent|perennial|interim|posthumous|belated|contemporary|bygone
+c2-v-0246|2|The medal was ___; he had died a year before.|posthumous
+c2-v-0247|2|I’m sending you a ___ birthday card. Sorry, I forgot!|belated
+c2-v-0248|2|An ___ manager will run the team until a permanent one is found.|interim
+c2-v-0249|2|Lack of money is a ___ problem for the theatre; it comes up every single year.|perennial
+c2-v-0250|2|The office still uses an ___ telephone system from the 1960s.|antiquated
+c2-v-0251|2|Steam trains belong to a ___ age.|bygone
+c2-v-0252|3|The country’s ___ space industry has launched just one small rocket so far.|nascent
+@people|People|Family & friends
+O|charlatan|recluse|connoisseur|maverick|protégé|turncoat|curmudgeon|novice|scapegoat
+c2-v-0253|2|He hasn’t left his house or seen anyone for years. He’s a ___.|recluse|!curmudgeon
+c2-v-0254|2|A ___ of fine cheese, he could name the village each one came from.|connoisseur
+c2-v-0255|2|The “doctor” turned out to be a ___ selling coloured water.|charlatan
+c2-v-0256|2|They needed a ___, so they blamed the youngest clerk for everything.|scapegoat
+c2-v-0257|2|She has always been a ___, ignoring convention and doing things her own way.|maverick
+c2-v-0258|2|I’m a complete ___ at chess. I only learned the rules yesterday.|novice
+c2-v-0259|3|The great violinist chose one gifted ___ and trained her for ten years.|protégé
+@misc|Words in context|Mixed
+c2-v-0260|2|The path ___ gently between the hills before vanishing into mist.|meanders|staggers|stutters|squabbles
+c2-v-0261|2|A ___ of laughter ran round the courtroom.|ripple|puddle|drizzle|splash of
+c2-v-0262|2|He has a ___ for saying the wrong thing at the wrong time.|knack|knob|notch|nook
+c2-v-0263|2|The old rivals finally buried the ___ over dinner.|hatchet|shovel|sword|spade
+c2-v-0264|2|Her argument was ___: not one word could be challenged.|watertight|waterlogged|waterproofed|watered
+c2-v-0265|2|The regime clung to power by the skin of its ___.|teeth|nose|hands|bones
+c2-v-0266|2|After a century of neglect, the garden had become a ___ jungle.|tangled|tingled|twinkled|tackled
+c2-v-0267|2|He gave a ___ excuse about a missing bus, and no one was fooled.|flimsy|filmy of|flimflam|flinty
+c2-v-0268|2|The judge took a ___ view of his behaviour.|dim|dull|blind|grey

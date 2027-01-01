@@ -1,0 +1,207 @@
+@past-cont|Past continuous|Daily life
+a2-g-0001|1|I ___ dinner when the lights went out.|was cooking|cooked|am cooking
+a2-g-0002|1|They ___ for a taxi when it started to snow.|were waiting|waited|was waiting
+a2-g-0003|2|What ___ at nine o’clock last night?|were you doing|you were doing|are you doing
+a2-g-0004|2|She fell while she ___ down the stairs.|was running|ran|is running
+a2-g-0005|2|When we arrived, the band ___ our favourite song.|was playing|were play|is playing
+a2-g-0006|2|While I ___ the car, I found your earring.|was cleaning|cleaned up|am cleaning
+a2-g-0007|3|He ___ attention when the teacher asked him a question.|wasn’t paying|didn’t paying|isn’t paying
+a2-g-0008|2|It ___ hard, so we stopped the car.|was raining|is raining|rains
+@past-simple-cont|Past simple or continuous|Travel
+a2-g-0009|2|I was reading in bed when somebody ___ on the door.|knocked|was knocking|knocks
+a2-g-0010|2|The phone ___ three times while we were watching the film.|rang|was ring|rung
+a2-g-0011|2|We were driving home when we ___ a deer on the road.|saw|were seeing|seen
+a2-g-0012|3|She hurt her ankle when she ___ off the bus.|was getting|got to|gets
+a2-g-0013|2|As soon as he ___ the news, he called his wife.|heard|was hearing|hears
+@perfect-exp|Present perfect: experience|Travel
+a2-g-0014|1|Have you ever ___ a horse?|ridden|rode|ride
+a2-g-0015|1|I’ve ___ this book twice.|read|reading|readed
+a2-g-0016|2|She’s never ___ in the sea.|swum|swam|swim
+a2-g-0017|2|We’ve ___ to that restaurant many times.|been|gone|went
+a2-g-0018|2|Has your brother ever ___ a prize?|won|win|wins
+a2-g-0019|2|It’s the best pizza I’ve ___ eaten.|ever|never|yet
+a2-g-0020|2|He ___ never forgotten my birthday.|has|have|is
+a2-g-0021|3|“Where’s Amir?” “He’s ___ to the shop. He’ll be back soon.”|gone|been|went
+@perfect-just|just, already, yet|Daily life
+a2-g-0022|1|I’ve ___ had lunch, so I’m not hungry.|just|yet|ever
+a2-g-0023|2|Have you finished your project ___?|yet|just|never
+a2-g-0024|2|Don’t buy milk. I’ve ___ bought some.|already|yet|ever
+a2-g-0025|2|The parcel hasn’t arrived ___.|yet|already|just
+a2-g-0026|2|Look! Somebody ___ the window!|has broken|have broken|has broke
+a2-g-0027|2|My parents ___ just come back from holiday.|have|has|are
+a2-g-0028|2|“Can I speak to Eva?” “Sorry, she ___ just left.”|’s|have|’ve
+@for-since|for and since|Family & friends
+O|for|since
+a2-g-0029|1|My neighbours have had that parrot ___ twenty years.|for|since|from
+a2-g-0030|2|I’ve had this watch ___ my birthday.|since|for|from
+a2-g-0031|2|She’s worked here ___ last summer.|since|for|in
+a2-g-0032|2|We haven’t seen each other ___ ages.|for|since|by
+a2-g-0033|2|He’s been in hospital ___ Monday.|since|for|on
+a2-g-0034|3|How long ___ your best friend?|have you known|do you know|are you knowing
+a2-g-0035|3|I’ve lived in this street ___ I was born.|since|for|when
+@perfect-past|Present perfect or past simple|Work & jobs
+a2-g-0036|2|I ___ my leg last winter.|broke|have broken|broken
+a2-g-0037|2|___ you ever worked in a shop?|Have|Did|Were
+a2-g-0038|2|When ___ to this city?|did you move|have you moved|you moved
+a2-g-0039|2|I’ve been to Berlin. I ___ there with my school in May.|went|have gone|have been
+a2-g-0040|2|She ___ three emails so far this morning.|has written|wrote yet|have written
+a2-g-0041|3|My grandfather ___ in 1950 and still works on his farm.|was born|has born|is born
+@future|will, going to, present continuous|Work & jobs
+a2-g-0042|1|“I’m thirsty.” “I ___ you some water.”|’ll get|get|’m getting to
+a2-g-0043|2|We ___ Tom’s parents tonight. We booked a table for eight.|’re meeting|’ll meeting|meet to
+a2-g-0044|2|I’ve decided. I ___ my hair.|’m going to cut|’ll to cut|cut
+a2-g-0045|2|I promise I ___ tell anyone.|won’t|don’t|’m not
+a2-g-0046|2|Do you think people ___ on Mars one day?|will live|are living|live
+a2-g-0047|2|Watch out! That glass ___!|is going to fall|will to fall|falls
+a2-g-0048|2|“What ___ on Friday night?” “Nothing. Why?”|are you doing|will you to do|did you do
+a2-g-0049|3|The train ___ at 6.40, according to the timetable.|leaves|is leave|will leaving
+a2-g-0050|2|I’m sure you ___ the exam. You’ve worked so hard.|’ll pass|’re passing|pass
+@first-cond|First conditional|Nature & environment
+X|If + present simple, will + verb
+a2-g-0051|1|If it’s sunny tomorrow, we ___ a picnic.|’ll have|have had|had
+a2-g-0052|2|If you ___ now, you’ll catch the bus.|leave|will leave|left
+a2-g-0053|2|You’ll be tired tomorrow if you ___ to bed.|don’t go|won’t go|didn’t go
+a2-g-0054|2|What will you do if you ___ the job?|don’t get|won’t get|aren’t get
+a2-g-0055|2|If she ___ me, I’ll tell her the truth.|asks|will ask|ask
+a2-g-0056|3|I won’t go to the party ___ you come with me.|unless|if|when
+a2-g-0057|3|When I ___ home, I’ll send you the photos.|get|’ll get|got
+@second-cond|Second conditional|Shopping & money
+a2-g-0058|2|If I ___ a million dollars, I’d buy a boat.|had|have|would have
+a2-g-0059|2|If I were you, I ___ the red one.|’d take|’ll take|took
+a2-g-0060|3|What would you do if you ___ a snake in your room?|found|find|would find
+a2-g-0061|3|He ___ happier if he lived near the sea.|would be|will be|was
+@comparison|Comparing|Mixed
+a2-g-0062|1|Gold is ___ than silver.|more expensive|expensiver|most expensive
+a2-g-0063|2|This exercise isn’t ___ hard as the last one.|as|so more|than
+a2-g-0064|2|It’s the ___ day of my life!|happiest|happyest|most happy
+a2-g-0065|2|My sister sings ___ than me.|better|weller|more good
+a2-g-0066|2|She works ___ than anyone else in the office.|harder|hardlier|more hard
+a2-g-0067|2|People are living ___ today than a hundred years ago.|longer|more long|longest
+a2-g-0068|2|Which is ___, the Nile or the Amazon?|longer|longest|the more long
+a2-g-0069|3|He’s ___ than his brother. He never helps at home.|lazier|lazyer|more lazier
+a2-g-0070|2|There are ___ cars on the road at night.|fewer|less|little|=Fewer goes with things we can count.
+a2-g-0071|3|It’s ___ too expensive for us.|much|very|more
+@quantity|too, enough, much, many|Food & drink
+a2-g-0072|2|There’s ___ salt in this soup. I can’t eat it.|too much|too many|enough
+a2-g-0073|2|I’ve eaten ___ biscuits and I feel sick.|too many|too much|enough of
+a2-g-0074|2|Are you warm ___ in that jacket?|enough|too|much
+a2-g-0075|2|We haven’t got ___ to buy a new car.|enough money|money enough of|too money
+a2-g-0076|2|The tea is ___ hot to drink.|too|enough|too much
+a2-g-0077|2|Only ___ people came to the meeting: four or five.|a few|a little|much
+a2-g-0078|2|I speak ___ Spanish, so I can order food.|a little|a few|many
+a2-g-0079|3|“How many eggs are left?” “___.”|None|No|Any
+@modals|must, have to, should, might|School & study
+a2-g-0080|1|You ___ be 18 to vote in this country.|have to|should to|can
+a2-g-0081|2|Tomorrow’s a holiday, so we ___ go to school.|don’t have to|mustn’t|haven’t to
+a2-g-0082|2|You ___ touch that wire! It’s dangerous.|mustn’t|don’t have to|might not
+a2-g-0083|2|You ___ try this cake. It’s wonderful!|should|ought|have
+a2-g-0084|2|Take an umbrella. It ___ rain later.|might|must to|can to
+a2-g-0085|2|In my first job, I ___ start at 5 am every day.|had to|must|have to
+a2-g-0086|2|What time ___ you have to start work?|do|have|are
+a2-g-0087|3|I’m not sure, but I ___ go away this weekend.|might|should|must
+a2-g-0088|3|She ___ work last Saturday, so she missed the party.|had to|must|has to
+@ing-to|Verb + -ing or to|Films, music & art
+a2-g-0089|1|I’m learning ___ the violin.|to play|playing|play
+a2-g-0090|2|Would you mind ___ the music down?|turning|to turn|turn
+a2-g-0091|2|He decided ___ his job.|to leave|leaving|leave
+a2-g-0092|2|She’s stopped ___ meat.|eating|to eating|eat
+a2-g-0093|2|We hope ___ you again soon.|to see|seeing|see
+a2-g-0094|2|Don’t forget ___ the door when you leave.|to lock|locking|lock
+a2-g-0095|2|___ is good for your heart.|Swimming|Swim|To swimming
+a2-g-0096|2|I’m really bad at ___ names.|remembering|to remember|remember
+a2-g-0097|2|Thanks for ___ me.|inviting|to invite|invite
+a2-g-0098|3|She left without ___ goodbye.|saying|to say|say
+a2-g-0099|3|My parents let me ___ up late on Fridays.|stay|to stay|staying
+a2-g-0100|3|I finished ___ the kitchen at midnight.|painting|to paint|paint
+@used-to|used to|Family & friends
+a2-g-0101|2|I ___ long hair when I was a teenager.|used to have|use to have|used have
+a2-g-0102|2|Did you ___ comics as a child?|use to read|used to read|used read
+a2-g-0103|2|My dad ___ like coffee, but now he loves it.|didn’t use to|didn’t used|not used to
+a2-g-0104|3|There ___ a cinema here, but they closed it.|used to be|use to be|used be
+@passive|Simple passive|Technology
+a2-g-0105|2|This bridge ___ in 1890.|was built|built|is built
+a2-g-0106|2|These phones ___ in Korea.|are made|made|are making
+a2-g-0107|2|The first computer mouse ___ of wood.|was made|made|has made
+a2-g-0108|2|English ___ in many countries.|is spoken|speaks|is speaking
+a2-g-0109|3|The thieves ___ by a police dog.|were found|found|was found
+a2-g-0110|3|When ___ the telephone invented?|was|did|has
+a2-g-0111|2|The Olympic Games ___ every four years.|are held|hold|are holding
+@relative|who, which, where|Family & friends
+O|who|which|where
+a2-g-0112|1|That’s the woman ___ lives upstairs.|who|which|where
+a2-g-0113|2|This is the shop ___ I bought my boots.|where|which|who
+a2-g-0114|2|A kettle is a thing ___ boils water.|which|who|where
+a2-g-0115|2|Is that the boy ___ won the race?|who|which|whose
+a2-g-0116|2|I need a bag ___ is big enough for my laptop.|which|who|where
+a2-g-0117|2|The village ___ my mother was born is very small.|where|which|who
+@articles|a, the, –|Mixed
+a2-g-0118|2|My aunt works in ___ hospital in Madrid. It’s near her flat.|a|an|–
+a2-g-0119|2|___ sun was very hot at midday.|The|A|–
+a2-g-0120|2|My sister wants to be ___ architect.|an|the|–
+a2-g-0121|2|I don’t like ___ spiders.|–|the|a
+a2-g-0122|3|Are you going to ___ school today, or are you still ill?|–|the|a
+a2-g-0123|2|It’s ___ biggest lake in the country.|the|a|–
+a2-g-0124|3|We went to France by ___ train.|–|the|a
+@pronouns|something, anyone, nowhere|Mixed
+a2-g-0125|2|I’m bored. Let’s do ___ fun.|something|anything|nothing
+a2-g-0126|2|There isn’t ___ at home. Everybody’s at work.|anyone|someone|no one
+a2-g-0127|2|I can’t find my passport ___!|anywhere|somewhere|nowhere
+a2-g-0128|2|___ has eaten my sandwich! Was it you?|Somebody|Anybody|Nobody
+a2-g-0129|3|She said ___ and walked out of the room in silence.|nothing|anything|something
+a2-g-0130|2|He cut ___ while he was cooking.|himself|him|his
+a2-g-0131|3|My friend and I write to ___ every week.|each other|us|ourselves
+@tags|Echo and short questions|Family & friends
+a2-g-0132|2|“I’ve got twins.” “___ you? How lovely!”|Have|Do|Are
+a2-g-0133|2|“I love jazz.” “So ___ I.”|do|am|have
+a2-g-0134|3|“I’m not hungry.” “___ am I.”|Neither|So|Too
+a2-g-0135|3|“I didn’t enjoy the show.” “Neither ___ I.”|did|do|was
+@prep|Prepositions after adjectives and verbs|Feelings
+O|in|on|at|of|for|to|about|with
+a2-g-0136|2|She’s afraid ___ the dark.|of
+a2-g-0137|2|Are you interested ___ history?|in
+a2-g-0138|2|I’m worried ___ my exam results.|about
+a2-g-0139|2|What are you looking ___? Have you lost something?|for
+a2-g-0140|2|It depends ___ the weather.|on
+a2-g-0141|2|This town is famous ___ its cheese.|for
+a2-g-0142|2|He’s married ___ a Brazilian singer.|to
+a2-g-0143|2|I spent a lot of money ___ clothes.|on
+a2-g-0144|2|The bag is full ___ sand.|of
+a2-g-0145|2|I agree ___ you. It’s a bad idea.|with
+a2-g-0146|3|She’s angry ___ me because I broke her tablet.|with|!at,about
+a2-g-0147|2|Who does this jacket belong ___?|to
+a2-g-0148|2|We laughed ___ the clown’s big shoes.|at|!about
+@movement|Prepositions of movement|Health & sport
+a2-g-0149|2|The cat jumped ___ the wall and ran into the garden.|over|among|at
+a2-g-0150|2|We drove ___ a long tunnel under the mountain.|through|along to|over
+a2-g-0151|2|She ran ___ the hill to the café at the top.|up|down|off
+a2-g-0152|2|He took his wallet ___ his pocket.|out of|off|from of
+a2-g-0153|2|The dog swam ___ the boat.|towards|onwards|at
+a2-g-0154|3|I walked ___ the bank without seeing it.|past|pass|passed
+@order|Phrasal verb order|Daily life
+a2-g-0155|2|This coat’s wet. Take ___.|it off|off it|it on
+a2-g-0156|2|Your shoes are on the floor. Please ___.|pick them up|pick up them|pick up they
+a2-g-0157|3|I don’t know this word. I’ll ___.|look it up|look up it|look at up
+@connect|Connectors|Mixed
+O|although|however|because|so|while
+a2-g-0158|2|___ it was cold, we ate outside.|Although|Because|So
+a2-g-0159|2|I missed the bus, ___ I was late.|so|because|although
+a2-g-0160|2|He fell asleep ___ he was watching TV.|while|during|so
+a2-g-0161|2|The hotel was cheap. ___, it was very clean.|However|Although|Because
+a2-g-0162|3|We went inside ___ of the rain.|because|so|although
+a2-g-0163|2|She went to university ___ medicine.|to study|for study|for to study
+@past-perfect|had + past participle|Travel
+a2-g-0164|3|When I got to the station, the train ___.|had left|has left|leaves
+a2-g-0165|3|She was sad because she ___ her ring.|had lost|has lost|loses
+a2-g-0166|3|We couldn’t get in because we ___ the key at home.|had left|have left|leave
+@reported|say and tell|Family & friends
+a2-g-0167|3|He ___ me that he was tired.|told|said|talked
+a2-g-0168|3|She ___ she was going to be late.|said|told|spoke
+a2-g-0169|3|Dana said she ___ like the soup.|didn’t|doesn’t to|not
+@q-forms|Questions|School & study
+a2-g-0170|2|Who ___ the World Cup in 2018?|won|did win|did won
+a2-g-0171|2|How long ___ it take to get to your office?|does|is|has
+a2-g-0172|2|What ___ of music do you like?|kind|sort for|kinds of
+a2-g-0173|2|What ___ you like to drink?|would|do want|are
+a2-g-0174|3|Can you tell me where ___?|the station is|is the station|does the station
+a2-g-0175|2|Who ___ you go to the concert with?|did|have|were
+a2-g-0176|3|What happened ___ the end of the film?|at|in|on

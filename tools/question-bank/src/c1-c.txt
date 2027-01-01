@@ -1,0 +1,44 @@
+@imply|Reading between the lines|Feelings
+c1-c-0001|2|“I hear what you’re saying.” What does a British manager often mean?|I don’t agree, but I won’t say so directly.|Your voice is very clear.|I’ll do exactly what you ask.
+c1-c-0002|2|“That’s certainly one way of looking at it.” What is implied?|The speaker thinks differently.|There is only one view.|The view is excellent.
+c1-c-0003|2|“She doesn’t suffer fools gladly.” What is she like?|Impatient with people she finds stupid|Often ill|Kind to everyone
+c1-c-0004|2|“He could do with a lesson in manners.” What does the speaker think?|He’s rude.|He’s a good teacher.|He wants to study.
+c1-c-0005|2|“I’ll bear it in mind.” In reply to a suggestion, what does this often signal?|A polite way of not promising anything|A firm yes|Anger
+c1-c-0006|2|“With friends like that, who needs enemies?” What does the speaker think of the friends?|They behave badly.|They are very loyal.|They are too few.
+c1-c-0007|2|“It’s not bad at all!” From a very reserved colleague, this is …|high praise|a complaint|a refusal
+c1-c-0008|2|“I wouldn’t hold your breath.” What does the speaker expect?|It won’t happen soon.|It will happen at once.|You’ll be ill.
+c1-c-0009|2|“You’re a fine one to talk!” What is the speaker saying?|You do the same thing yourself.|You speak beautifully.|You should talk more.
+c1-c-0010|2|“Far be it from me to criticise, but …” What follows?|A criticism|An apology for being far away|A compliment
+@diplo|Diplomacy at work|Work & jobs
+c1-c-0011|2|A colleague’s idea is unrealistic. Which reply is most tactful?|I like the ambition. How would we fund it, though?|That will never work.|Who came up with this?
+c1-c-0012|2|You need to refuse extra work. Which is best?|I’d love to help, but I couldn’t do it justice before Friday.|That’s not my problem.|I’m not in the mood.
+c1-c-0013|2|You want to correct a senior client’s figure.|I may be mistaken, but I had a slightly different number.|You’ve got it wrong again.|Can’t you read the report?
+c1-c-0014|2|“We’ll have to take this offline.” What is being suggested in the meeting?|Discussing it separately later|Turning off the internet|Stopping the project
+c1-c-0015|2|“I’m going to play devil’s advocate here.” What will the speaker do?|Argue the opposite view to test the idea|Refuse to speak|Call a lawyer
+c1-c-0016|2|“The ball is in your court.” Who has to act next?|You|The speaker|A judge
+c1-c-0017|2|“Let’s park that for now.” What happens to the topic?|It’s left for later.|It’s decided at once.|It’s moved to the car park.
+c1-c-0018|2|“Can I pick your brains?” What does your colleague want?|Your ideas and knowledge|Your vote|Your password
+c1-c-0019|2|“To cut a long story short …” What will the speaker give you?|A summary|Every detail|A written story
+c1-c-0020|2|“We’re not on the same page.” What’s the problem?|We understand things differently.|We have different books.|We work in different offices.
+@respond|Responding|Family & friends
+c1-c-0021|2|“I’ve been let go.” Best reply?|I’m so sorry. Did you see it coming?|Lucky you! Where are you going?|Who was holding you?
+c1-c-0022|2|“I put my foot in it at dinner.” What happened?|The person said something embarrassing.|The person hurt a foot.|The person paid the bill.
+c1-c-0023|2|“You must be over the moon!” When would you say this?|To someone with wonderful news|To an astronaut|To someone who can’t sleep
+c1-c-0024|2|“Don’t get me started on the trains!” What does the speaker feel?|They could complain about them for hours.|They love train journeys.|They want to leave now.
+c1-c-0025|2|“I’m only pulling your leg.” What was the speaker doing?|Joking|Helping you stretch|Apologising
+c1-c-0026|2|“It slipped my mind.” What happened?|They forgot.|They fell over.|They had a new idea.
+c1-c-0027|2|“Suit yourself.” How does the speaker sound?|Slightly annoyed that you won’t take the advice|Impressed by your clothes|Grateful for your help
+c1-c-0028|2|“I can’t get my head round it.” What’s the problem?|They can’t understand it.|They have a headache.|The hat is too small.
+c1-c-0029|2|“She’s got a lot to answer for.” What is she?|To blame for something|Good at quizzes|Very popular
+@mission|Mission clues: the vanished masterpiece|Films, music & art
+M|heist
+c1-c-0030|2|Critic’s note: “Whoever painted this knew the master’s style inside out, yet the blue wasn’t manufactured until 1935.” The master died in 1902. What follows?|The painting is a fake.|The master painted it late in life.~He was dead by 1935.|The blue has been removed.~The blue is there; that’s the problem.
+c1-c-0031|2|Concierge: “I can neither confirm nor deny that the gentleman stayed here.” What does this reply tell you?|He won’t say either way.|The man never stayed there.~He refuses to deny it too.|The man is still upstairs.~He gives no such information.
+c1-c-0032|3|Letter: “Were it to fall into the wrong hands, the catalogue would ruin us both.” Is the catalogue already in the wrong hands?|No, the writer fears that it might be.|Yes, it has ruined them.~“Were it to …” describes something imagined.|Yes, but only half of it.~Nothing in the letter says so.
+c1-c-0033|2|Witness: “He claimed to be a plumber, but his hands were immaculate.” Why is the witness suspicious?|A plumber’s hands are rarely so clean.|He had no hands-on tools.~The witness says nothing about tools.|He asked for soap.~Immaculate means perfectly clean already.
+c1-c-0034|3|Ledger: “Paid in full, barring the courier, who has yet to receive a penny.” Who hasn’t been paid?|The courier|Everybody~“Paid in full” covers all the others.|Nobody~“Barring the courier” makes an exception.
+c1-c-0035|3|Guard: “Hardly had I started my round when the lights failed.” When did the lights go out?|Just after the round began|Long after the round~“Hardly … when” means almost immediately.|Before the round~He had already started.
+c1-c-0036|2|Dealer: “The seller was conspicuously reluctant to discuss where it came from.” What does the dealer suspect?|The object may be stolen.|The seller was shy about the price.~The question was about its origin.|The seller was very open.~“Reluctant” is the opposite of open.
+c1-c-0037|3|Captain: “We’d have made port by dawn but for the fog.” What happened?|Fog made them late.|They arrived at dawn.~“Would have … but for” means they didn’t.|There was no fog.~“But for the fog” means the fog was the cause.
+c1-c-0038|2|Message: “Take nothing he says at face value.” How should you treat his words?|With caution|As exact truth~That is taking them at face value.|As a joke about faces~It’s a fixed phrase about believing.
+c1-c-0039|3|Inventory: “All items accounted for save one bronze key.” What’s missing?|A key|All the items~“Accounted for” means they were found.|Nothing~“Save” here means “except”.

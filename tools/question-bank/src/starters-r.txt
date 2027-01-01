@@ -1,0 +1,15 @@
+@read|Little texts|Mixed
+T|This is Pip. Pip is a green bird. He lives in a tree in our garden. He likes bread.
+starters-r-0001|1|What colour is Pip?|Green|Red|Blue
+starters-r-0002|2|Where does Pip live?|In a tree|In a box|In a shoe
+T|I’m Kim. I’ve got a robot. It’s small and black. It can walk and sing, but it can’t swim.
+starters-r-0003|1|What has Kim got?|A robot|A kite|A cat
+starters-r-0004|2|What can’t the robot do?|Swim|Sing|Walk
+T|Look at Grandpa! He’s in the kitchen. He’s got a big hat, and he’s making a cake for my birthday.
+starters-r-0005|1|Where is Grandpa?|In the kitchen|In the garden|In the car
+starters-r-0006|2|What is Grandpa doing?|Making a cake|Making a hat|Eating an apple
+T|Ben has got three balls. Two balls are red and one ball is blue. The blue ball is under the bed.
+starters-r-0007|1|How many balls has Ben got?|Three|Two|One
+starters-r-0008|2|Which ball is under the bed?|The blue ball|A red ball|A green ball
+T|Tom’s cat is on the sofa. Tom’s dog is under the table. Tom is between the sofa and the table.
+starters-r-0009|2|Who is under the table?|The dog|The cat|Tom

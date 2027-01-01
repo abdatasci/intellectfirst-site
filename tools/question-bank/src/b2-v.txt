@@ -1,0 +1,190 @@
+@phr1|Phrasal verbs 1|Mixed
+O|cut down on|come up with|put up with|get away with|keep up with|look forward to|go through with|live up to|do away with
+b2-v-0001|2|I don’t know how you ___ that noise all day.|put up with|!keep up with
+b2-v-0002|2|She ___ a brilliant idea for the campaign.|came up with|put up with|got away with|kept up with
+b2-v-0003|2|My doctor told me to ___ sugar.|cut down on
+b2-v-0004|2|He cheated in the exam and thought he could ___ it.|get away with
+b2-v-0005|2|You walk so fast! I can’t ___ you.|keep up with
+b2-v-0006|2|The film didn’t ___ my expectations. I was quite disappointed.|live up to|!keep up with
+b2-v-0007|3|Many people want to ___ school uniforms altogether.|do away with
+b2-v-0008|3|At the last minute she couldn’t ___ the wedding.|go through with
+@phr2|Phrasal verbs 2|Work & jobs
+O|take on|lay off|take over|carry out|hand in|back up|draw up|step down|bring forward
+b2-v-0009|2|The company is going to ___ two hundred workers because of falling sales.|lay off|!take on
+b2-v-0010|2|We’re so busy that we need to ___ more staff.|take on|!lay off
+b2-v-0011|2|They’re going to ___ a survey of customer opinion.|carry out|!draw up
+b2-v-0012|2|The lawyers will ___ a new contract by Friday.|draw up|!hand in,carry out,take over,take on
+b2-v-0013|2|After the scandal, the minister had to ___.|step down
+b2-v-0014|2|Can we ___ the meeting from Thursday to Tuesday?|bring forward
+b2-v-0015|2|A larger firm wants to ___ our business.|take over|!take on,back up
+@phr3|Phrasal verbs 3|Family & friends
+O|turn out|wear off|pass away|cheer up|calm down|show off|open up|drift apart
+b2-v-0016|2|He only bought that car to ___ to his friends.|show off
+b2-v-0017|2|It took years for him to ___ about his childhood.|open up
+b2-v-0018|2|The painkillers are starting to ___, and my tooth hurts again.|wear off
+b2-v-0019|2|Here’s some chocolate. Come on, ___!|cheer up|wear off|drift apart|pass away
+b2-v-0020|2|We used to be close, but we began to ___ after school.|drift apart
+b2-v-0021|2|The stranger ___ to be my cousin.|turned out|wore off|opened up|calmed down
+@work|Work and business|Work & jobs
+O|entrepreneur|redundancy|workload|freelance|recruitment|negotiate|bankrupt|outsource|incentive
+b2-v-0022|2|She works ___, so she can choose her own projects and clients.|freelance
+b2-v-0023|2|The firm went ___ and all its shops closed.|bankrupt
+b2-v-0024|2|He’s a young ___ who has already started three companies.|entrepreneur
+b2-v-0025|2|My ___ has doubled since my colleague left. I work every weekend.|workload
+b2-v-0026|2|You should ___ a higher salary before you accept.|negotiate
+b2-v-0027|2|A yearly bonus is a good ___ for staff to work harder.|incentive
+b2-v-0028|2|Many firms ___ their customer service to call centres abroad.|outsource
+@money|Economy and money|Shopping & money
+O|inflation|budget|interest rate|recession|profit|consumer|overdraft|tax return
+b2-v-0029|2|Prices went up by 9% last year because of high ___.|inflation
+b2-v-0030|2|We made a ___ of €20,000 after paying all our costs.|profit
+b2-v-0031|2|If we stick to our ___, we can afford a holiday in May.|budget
+b2-v-0032|2|During the ___, unemployment rose and many businesses failed.|recession
+b2-v-0033|2|If the ___ goes up, your mortgage will cost more.|interest rate
+b2-v-0034|2|I went €200 into my ___ because my salary was late.|overdraft
+@character|Character|Feelings
+O|open-minded|arrogant|considerate|impulsive|resourceful|cynical|down-to-earth|narrow-minded|conscientious
+b2-v-0035|2|He thinks he’s better than everyone else. He’s so ___.|arrogant|!narrow-minded
+b2-v-0036|2|She does things without thinking. Yesterday she bought a boat! She’s very ___.|impulsive
+b2-v-0037|2|Although she’s famous, she’s practical and friendly. She’s really ___.|down-to-earth
+b2-v-0038|2|He always checks his work twice and never misses a deadline. He’s ___.|conscientious
+b2-v-0039|2|She’s willing to listen to new ideas. She’s ___.|open-minded
+b2-v-0040|2|He always asks if his music is bothering me. He’s very ___.|considerate
+b2-v-0041|3|He believes that people only act for money. He’s rather ___.|cynical|!narrow-minded
+b2-v-0042|3|Give her a rope and a knife and she’ll build a house. She’s very ___.|resourceful
+@feel|Emotions|Feelings
+O|overwhelmed|homesick|relieved|devastated|frustrated|grateful|bewildered|guilty
+b2-v-0043|2|I was so ___ when the doctor said it was nothing serious.|relieved|!overwhelmed,grateful
+b2-v-0044|2|She was ___ when her dog was killed by a car.|devastated
+b2-v-0045|2|I’ve tried ten times and it still doesn’t work! I’m so ___!|frustrated|!overwhelmed,bewildered
+b2-v-0046|2|In my first term at university I was ___ and phoned my mum every night.|homesick
+b2-v-0047|2|I feel ___ about shouting at him. It wasn’t his fault.|guilty
+b2-v-0048|2|We’re very ___ for all your support.|grateful
+@health|Health|Health & sport
+O|contagious|side effect|diagnosis|immune system|vaccine|chronic|surgery|check-up
+b2-v-0049|2|Stay at home. Chickenpox is highly ___.|contagious
+b2-v-0050|2|Sleepiness is a common ___ of this drug.|side effect
+b2-v-0051|2|Eating well helps your ___ fight disease.|immune system
+b2-v-0052|2|He’s had ___ back pain for fifteen years.|chronic
+b2-v-0053|2|A new ___ protects children against the virus.|vaccine
+b2-v-0054|2|I see my dentist twice a year for a ___.|check-up|!surgery
+@env|Environment|Nature & environment
+O|biodegradable|deforestation|carbon footprint|habitat|fossil fuels|extinct|landfill|sustainable
+b2-v-0055|2|Flying less is a good way to reduce your ___.|carbon footprint
+b2-v-0056|2|These bags are ___, so they break down naturally.|biodegradable|!sustainable
+b2-v-0057|2|Coal, oil and gas are ___.|fossil fuels
+b2-v-0058|2|The dodo has been ___ since the seventeenth century.|extinct
+b2-v-0059|2|Because of ___, an area of trees the size of a football pitch disappears every few seconds.|deforestation
+b2-v-0060|2|Tonnes of waste are buried in ___ sites every day.|landfill
+b2-v-0061|2|Tigers are losing their natural ___ as villages grow.|habitat
+@tech|Technology and science|Technology
+O|breakthrough|cutting-edge|obsolete|user-friendly|glitch|encrypted|experiment|prototype
+b2-v-0062|2|Fax machines are almost ___. Hardly anybody uses them.|obsolete
+b2-v-0063|2|The app is so ___ that my grandfather learned it in five minutes.|user-friendly|!cutting-edge
+b2-v-0064|2|Scientists have made a major ___ in the treatment of cancer.|breakthrough
+b2-v-0065|2|A small ___ in the system meant that some people were paid twice.|glitch
+b2-v-0066|2|Your messages are ___, so nobody else can read them.|encrypted
+b2-v-0067|2|This is only a ___. The final robot will be smaller and faster.|prototype
+@crime|Crime and law|Cities & places
+O|shoplifting|fraud|bribery|arson|vandalism|kidnapping|smuggling|blackmail
+b2-v-0068|2|He was arrested for ___ after hiding two shirts under his coat.|shoplifting
+b2-v-0069|2|Somebody started the fire on purpose. The police are treating it as ___.|arson|!vandalism
+b2-v-0070|2|They broke the bus shelter and painted on the walls. It’s pure ___.|vandalism
+b2-v-0071|2|He pretended to be a bank employee and stole thousands. He’s in prison for ___.|fraud
+b2-v-0072|2|The officer accepted money to ignore the crime. He was charged with ___.|bribery|!fraud
+b2-v-0073|2|They hid cigarettes in the lorry. ___ is common on this border.|Smuggling|Arson|Blackmail|Vandalism
+@media|Media|Films, music & art
+O|biased|censorship|circulation|coverage|tabloid|editorial|sensational|anonymous
+b2-v-0074|2|The article only shows one side of the story. It’s completely ___.|biased|!sensational
+b2-v-0075|2|There was live ___ of the election all night.|coverage
+b2-v-0076|2|The information came from an ___ source who refused to give a name.|anonymous
+b2-v-0077|2|Because of ___, some books couldn’t be published.|censorship
+b2-v-0078|2|That ___ is full of gossip about film stars.|tabloid
+@travel|Travel|Travel
+O|off the beaten track|budget airline|stopover|excursion|remote|unspoilt|vaccination|peak season
+b2-v-0079|2|There’s a six-hour ___ in Dubai on the way to Bangkok.|stopover|!excursion
+b2-v-0080|2|Prices double in the ___, so go in October instead.|peak season
+b2-v-0081|2|The village is so ___ that the nearest shop is 90 km away.|remote|!off the beaten track
+b2-v-0082|2|We went on a day ___ to the volcano.|excursion
+b2-v-0083|2|It was a cheap flight with a ___, so there was no free food.|budget airline
+@wf|Word formation|Mixed
+b2-v-0084|2|His ___ of the story was hard to believe.|version|verse|versed|versify
+b2-v-0085|2|Her ___ to detail makes her an excellent editor.|attention|attentive|attend|attentively
+b2-v-0086|2|There’s a strong ___ that he’ll resign.|likelihood|likely|alike|likeness
+b2-v-0087|2|He spoke with great ___ about his plans.|enthusiasm|enthusiastic|enthuse|enthusiast
+b2-v-0088|2|The evidence was ___, so he was released.|insufficient|sufficiency|sufficiently|suffice
+b2-v-0089|2|We need to ___ the road. It’s too narrow for buses.|widen|wide|width|widely
+b2-v-0090|2|I’m sorry for the ___. Your order will arrive tomorrow.|inconvenience|convenient|inconvenient|conveniently
+b2-v-0091|2|It was an ___ mistake. Anyone could have made it.|understandable|understanding|misunderstood|understand
+b2-v-0092|2|He’s completely ___. You never know what he’ll do next.|unpredictable|predictable|prediction|predict
+b2-v-0093|2|Smoking is ___ harmful.|undeniably|undeniable|denial|deny
+b2-v-0094|2|The ___ of the old theatre took three years.|restoration|restore|restorer|restorative
+b2-v-0095|2|She was praised for her ___ in rescuing the child.|bravery|brave|bravely|braver
+b2-v-0096|2|They have ___ the price twice this year.|lowered|low|lowly|lowness
+b2-v-0097|2|The disagreement led to the ___ of the company into two parts.|division|divide|divisive|dividend
+@colloc|Collocations|Mixed
+b2-v-0098|2|We need to ___ action before it’s too late.|take|make|do|hold
+b2-v-0099|2|The new manager has ___ a lot of changes.|made|done|put|held
+b2-v-0100|2|It’s important to ___ a balance between work and family.|strike|hit|beat|punch
+b2-v-0101|2|The film is ___ on a true story.|based|founded|built up|grounded in
+b2-v-0102|2|She has a ___ sense of humour. You either love it or hate it.|dry|wet|heavy|flat
+b2-v-0103|2|It’s ___ impossible to park here.|virtually|strongly|deeply|closely
+b2-v-0104|2|I’m ___ aware of the problem, thank you.|fully|highly|heavily|strongly
+b2-v-0105|2|She ___ a speech at her sister’s wedding.|gave|said|told|spoke
+b2-v-0106|2|He’s ___ a grudge against me since school.|held|made|done|kept up
+b2-v-0107|2|Can you ___ me a favour and keep this secret?|do|make|give|pay
+b2-v-0108|2|You should ___ a complaint about the service.|make|do|say|put
+b2-v-0109|2|The two countries have ___ an agreement.|reached|arrived|come|got to
+b2-v-0110|2|I didn’t ___ much attention to what he was saying.|pay|give to|make|do
+b2-v-0111|2|There’s a ___ chance that it’ll snow, maybe one in ten.|slim|thin of|narrow|weak
+b2-v-0112|2|Her new book has ___ a lot of interest.|attracted|pulled|called|dragged
+b2-v-0113|2|He ___ a risk when he left his job.|took|made|did|put
+@idioms|Idioms|Mixed
+b2-v-0114|2|I’m not sure he’s serious. I think he’s ___ your leg.|pulling|pushing|holding|breaking
+b2-v-0115|2|Don’t beat about the ___. Tell me what happened.|bush|tree|grass|garden
+b2-v-0116|2|She let the ___ out of the bag about the surprise party.|cat|dog|mouse|rabbit
+b2-v-0117|2|I have to face the ___ and tell my boss I lost the client.|music|mirror|storm|wall
+b2-v-0118|2|That joke went right over my ___.|head|hat|hair|nose
+b2-v-0119|2|You’ve hit the ___ on the head. That’s exactly the problem.|nail|hammer|screw|stone
+b2-v-0120|2|He’s a man of few words, but once in a while he really speaks his ___.|mind|heart|head|brain
+b2-v-0121|2|It’s no use crying over spilt ___.|milk|water|wine|tea
+b2-v-0122|2|I’ll keep my fingers ___ for you tomorrow.|crossed|closed|folded|tied
+b2-v-0123|2|They get on like a ___ on fire.|house|barn|tree|ship
+b2-v-0124|2|After the merger, everything was up in the ___.|air|sky|clouds|roof
+b2-v-0125|2|He got cold ___ before the wedding and ran away.|feet|hands|legs|toes
+@confuse|Easily confused words|Mixed
+b2-v-0126|2|We waited for hours, but ___ the bus came.|eventually|actually|at the end|lately
+b2-v-0127|2|The hotel was very ___ about our late arrival.|sympathetic|nice-looking|likeable|sympathising of
+b2-v-0128|2|My diary shows that we have to ___ the appointment to a later date.|postpone|delay of|cancel|prevent
+b2-v-0129|2|The medicine had no ___ on his cough.|effect|affect|result of|defect
+b2-v-0130|2|He’s very ___. He notices everyone’s feelings.|sensitive|sensible|sensational|senseless
+b2-v-0131|2|She ___ to be ill, but she was really at the beach.|pretended|intended|attended|tended
+b2-v-0132|2|The bank was ___ yesterday. The thieves got away with a million.|robbed|stolen|burgled up|shoplifted
+b2-v-0133|2|He ___ the opportunity to study in Japan.|seized|ceased|sized|caught up
+b2-v-0134|2|The ___ thing about him is that he never complains.|remarkable|remarking|marked|noticeably
+b2-v-0135|2|Prices have ___ steadily since May.|risen|raised|aroused|lifted
+b2-v-0136|2|There’s no ___ in arguing. He won’t change his mind.|point|reason of|meaning|aim
+b2-v-0137|2|The road was closed, so we had to find an ___ route.|alternative|alternate of|optional|other
+@social|Society|Cities & places
+O|poverty|generation gap|minority|volunteer|homeless|charity|equality|discrimination
+b2-v-0138|2|She works for a ___ that builds schools in poor countries.|charity
+b2-v-0139|2|Paying women less for the same job is ___.|discrimination
+b2-v-0140|2|Only a small ___ voted against the plan: about 8%.|minority
+b2-v-0141|2|My parents can’t understand my music. It’s the ___.|generation gap
+b2-v-0142|2|Millions of people live in ___, without enough food or clean water.|poverty
+b2-v-0143|2|After losing his house he was ___ for a year and slept in a hostel.|homeless
+@arts|The arts|Films, music & art
+O|sculpture|masterpiece|exhibition|rehearsal|sequel|abstract|portrait|critic
+b2-v-0144|2|The first film was great, but the ___ was a disappointment.|sequel
+b2-v-0145|2|It’s an ___ painting, just shapes and colours.|abstract
+b2-v-0146|2|The queen sat for three hours while he painted her ___.|portrait
+b2-v-0147|2|The actors were tired after the final ___, but they felt ready for the first night.|rehearsal
+b2-v-0148|2|Michelangelo’s David is probably the most famous ___ in the world.|sculpture|!masterpiece,portrait
+b2-v-0149|2|One ___ wrote that the play was “three hours of pain”.|critic
+@food|Food and restaurants|Food & drink
+O|nutritious|bland|takeaway|undercooked|seasoning|appetite|allergic|processed
+b2-v-0150|2|This soup is ___. It needs salt and pepper.|bland
+b2-v-0151|2|The chicken was pink inside. It was ___.|undercooked
+b2-v-0152|2|Lentils are cheap and very ___.|nutritious
+b2-v-0153|2|I’ve lost my ___. I can’t eat anything.|appetite
+b2-v-0154|2|Sausages, crisps and ready meals are examples of ___ food.|processed|!takeaway,bland

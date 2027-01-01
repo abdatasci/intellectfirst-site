@@ -1,0 +1,14 @@
+@recorded|Recorded in the IF audio library|Travel
+A|game.if-world.lost-luggage.brief.milo.526e21044a|Hi! I'm Milo and I work at the airport. The wind took our boxes and bags all over town! Listen carefully, and please help me find them.
+a1-l-0001|2|Why are the bags all over town?|Because of the wind|Because of the rain|Because of a thief
+A|game.if-world.lost-luggage.bags.milo.d2201d4467|There are some bags on this road. Pick up the two yellow ones, please.
+a1-l-0002|1|What must the driver take?|Two yellow bags|Three yellow bags|Two red bags
+A|game.if-world.lost-luggage.deliver.milo.0d1eddff6e|Bring everything to me, please. I'm waiting next to the fountain. Stop there!
+a1-l-0003|2|Where is Milo waiting?|Beside the fountain|Behind the fountain|Opposite the bus
+A|game.if-world.lost-luggage.turn.milo.99536f6f7a|Now drive to the blue sign and turn left there.
+a1-l-0004|1|What should the driver do at the blue sign?|Turn left|Turn right|Go straight on
+@waiting|Scripts that still need a recording|Daily life
+S|woman|Hi, it’s Kate. I’m at the station. My train is twenty minutes late, so please don’t wait for me. Start dinner!
+a1-l-0005|2|What does Kate want?|The others to eat without her|Someone to come to the station|To have dinner on the train
+S|man|I wanted a blue jacket, but they only had black and brown. So I bought the brown one.
+a1-l-0006|1|What colour did he buy?|Brown|Blue|Black

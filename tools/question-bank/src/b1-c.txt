@@ -1,0 +1,57 @@
+@opinion|Giving opinions|Films, music & art
+b1-c-0001|2|Which answer politely disagrees?|I see what you mean, but I’m not convinced.|That’s rubbish.|Absolutely!
+b1-c-0002|2|“As far as I’m concerned, it’s a waste of money.” What is the speaker doing?|Giving an opinion|Asking for a refund|Talking about distance
+b1-c-0003|2|“I couldn’t agree more.” Does the speaker agree?|Yes, completely|No, not at all|Only partly
+b1-c-0004|2|“You’ve got a point there.” What does the speaker mean?|What you said makes sense.|You scored a goal.|You should be shorter.
+b1-c-0005|2|“That’s easier said than done.” What does the speaker think about the plan?|It will be hard to do.|It’s already finished.|It’s easy to explain.
+b1-c-0006|2|“To be honest, it wasn’t my cup of tea.” What did the speaker think of the show?|They didn’t like it much.|They drank tea there.|They loved it.
+@work|At work|Work & jobs
+b1-c-0007|2|Boss: “Could you possibly stay a bit later today?” You can’t.|I’m really sorry, but I have to pick up my son.|No. I go home.|Yes, I possibly could.
+b1-c-0008|2|“I’d like a word with you.” What does your manager want?|To talk to you|To check your spelling|To give you a dictionary
+b1-c-0009|2|“Could you fill me in on what happened?” What does your colleague want?|The information they missed|A form to complete|A cup of coffee
+b1-c-0010|2|Interviewer: “What are your strengths?”|I’m well organised and good with people.|I can lift forty kilos.|I arrive at nine.
+b1-c-0011|2|“Let’s get down to business.” What happens now?|The serious part of the meeting begins.|Everyone goes downstairs.|The shop closes.
+b1-c-0012|2|“I’m snowed under this week.” What’s the problem?|They have too much work.|The weather is bad.|They are on holiday.
+b1-c-0013|2|A customer writes: “I’m still waiting for a reply.” How does the customer feel?|Impatient|Grateful|Amused
+b1-c-0014|2|“I’ll get back to you on that.” When will you get an answer?|Later|Right now|Never
+@social|Social situations|Family & friends
+b1-c-0015|2|“You must come round for dinner some time.”|That would be lovely.|Must I? Why?|I’ve had dinner.
+b1-c-0016|2|“Sorry to keep you waiting.”|Don’t worry, I’ve only just arrived.|Yes, keep waiting.|I’m not a waiter.
+b1-c-0017|2|“I didn’t get the job.”|I’m sorry to hear that. Something better will come along.|Congratulations! When do you start?|It serves you right.
+b1-c-0018|2|“Would you like me to give you a lift?” What is the person offering?|To drive you somewhere|To carry you upstairs|To fix the elevator
+b1-c-0019|2|“Thanks for having me!” When do you say this?|When you leave a friend’s house|When you order food|When you answer the phone
+b1-c-0020|2|“Make yourself at home.” What does your host want?|You to feel relaxed|You to leave|You to clean the house
+b1-c-0021|2|“I’d better be off.” What is the person going to do?|Leave|Sleep|Turn off the light
+b1-c-0022|2|“It’s on me!” your friend says when the bill comes. Who pays?|Your friend|You|You both pay half
+b1-c-0023|2|“Do you mind if I join you?” You’re happy about it.|Not at all, have a seat.|Yes, I do.|I don’t think about it.
+@problems|Complaints and problems|Shopping & money
+b1-c-0024|2|You’re in a noisy hotel room. What’s the best thing to say at reception?|I’m afraid my room is very noisy. Could I change it?|This hotel is terrible. Do something!|My room is quiet noisy.
+b1-c-0025|2|“I’m afraid there’s been a misunderstanding.” What does the speaker want to do?|Explain that something is not right|Stop being afraid|Leave without paying
+b1-c-0026|2|Shop assistant: “I’m sorry, we can only give you a credit note.” What do you get?|Money to spend in that shop only|Your cash back|A written apology
+b1-c-0027|2|“This isn’t what I ordered.” What will a good waiter say?|I do apologise. I’ll change it straight away.|Are you sure? Eat it anyway.|It’s what I like.
+b1-c-0028|2|“The parcel was damaged when it arrived.” What do you ask for?|A replacement|A bigger box|A new address
+@plans|Making plans|Holidays & celebrations
+b1-c-0029|2|“How about Thursday instead?” What is the speaker doing?|Suggesting a different day|Asking what day it is|Cancelling for ever
+b1-c-0030|2|“Let’s play it by ear.” What does the speaker want?|To decide later, when they see what happens|To listen to music|To plan every detail now
+b1-c-0031|2|“I can’t make it on Sunday.” What does this mean?|They can’t come.|They can’t cook.|They will be late.
+b1-c-0032|2|“Can we take a rain check?” What does the speaker want?|To meet another time|To look at the weather|To pay by cheque
+b1-c-0033|2|“I’m in two minds about going.” What’s the situation?|The person can’t decide.|Two people are going.|The person has already gone.
+b1-c-0034|2|“Count me in!” Does the speaker want to come?|Yes|No|They’re not sure
+@travel|On the road|Travel
+b1-c-0035|2|“The next train is subject to delay.” What should you expect?|The train may be late.|The train is early.|The train has a new number.
+b1-c-0036|2|Car hire clerk: “Would you like full insurance?” What does it cover?|Damage to the car|Petrol|Your hotel
+b1-c-0037|2|“Mind the gap.” What should you be careful of?|The space between the train and the platform|A broken window|The price difference
+b1-c-0038|2|“We’re fully booked.” Can you get a room tonight?|No, there are no free rooms.|Yes, if you like books.|Yes, any room you want.
+b1-c-0039|2|“You’d better allow an hour to get there.” What’s the advice?|Leave at least an hour for the journey|Wait an hour before you go|Ask for permission
+@mission|Mission clues: the gallery night|Cities & places
+M|heist
+b1-c-0040|2|Night guard: “Whoever took the vase must have known the code, because the alarm didn’t ring.” Who does the guard suspect?|Somebody who knew the code|Somebody who broke the alarm~He says they knew the code.|Somebody from the street~A stranger wouldn’t know the code.
+b1-c-0041|2|Curator: “The label should say 1682. If it says anything else, it’s a copy.” The label says 1862. What do you know?|It’s a copy.|It’s the real one.~The real label says 1682.|The label is missing.~There is a label, but with another number.
+b1-c-0042|2|Florist: “He paid for the roses, but he left them behind. I think he was following someone.” What did the man leave?|The flowers|The money~He paid, so the florist has it, but he didn’t leave it by mistake.|A person~He was following a person.
+b1-c-0043|2|Postcard: “By the time you read this, I’ll have left the island.” Where is the writer when you read it?|No longer on the island|On the island~They will have left before you read it.|On the way to the island~They are leaving it, not going there.
+b1-c-0044|2|Conductor: “She got off one stop before the terminus.” Where did she leave the tram?|At the last stop but one|At the last stop~The terminus is the last stop. She got off before it.|At the first stop~The terminus is the end, not the start.
+b1-c-0045|3|Restorer: “I wouldn’t have noticed the hidden door if the wind hadn’t moved the curtain.” Did the restorer see the door?|Yes, thanks to the wind|No, the curtain was closed~The wind moved the curtain.|No, there was no wind~There was wind. It moved the curtain.
+b1-c-0046|3|Twin: “One of us always wears a watch, and it isn’t me.” This twin is Ada; her sister is Ida. Who wears a watch?|Ida|Ada~She says it isn’t her.|Neither of them~One of them always wears one.
+b1-c-0047|3|Fisherman: “The boat was supposed to leave at six, but they were still loading boxes at half past.” What do we know?|The boat left later than planned.|The boat left at six.~At half past six they were still loading.|The boat didn’t have any boxes.~They were loading boxes.
+b1-c-0048|2|Note: “Neither the lift nor the main stairs are safe. Use the way the cooks use.” Which way do you go?|Through the kitchen|Up the main stairs~The note says they aren’t safe.|In the lift~The lift isn’t safe either.
+b1-c-0049|3|Guide: “All the rooms on this floor are open to visitors, apart from the one with the blue door.” What’s special about the blue door?|Visitors can’t go in.|It’s the only open room.~It’s the only closed one.|It’s on another floor.~It’s on this floor.

@@ -1,0 +1,11 @@
+@talk4|More talking|Family & friends
+movers-c-0067|1|“How do you spell your name?”|D-A-I-S-Y.|I’m nine.|It’s very nice.
+movers-c-0068|1|“Can you carry this box for me?”|Yes, of course.|It’s a box.|I’m carrying you.
+movers-c-0069|1|“Do you like my drawing?”|Yes, it’s beautiful!|Yes, you do.|I draw a pencil.
+movers-c-0070|1|“Where did you find my glove?”|Behind the sofa.|Last Monday.|It’s blue.
+movers-c-0071|1|“How was the film?”|It was very funny.|It’s at the cinema.|I’m fine.
+movers-c-0072|1|“Which kitten do you want?”|The black one, please.|Yes, I want.|It’s a kitten.
+movers-c-0073|1|“Shall we go by bus?”|No, let’s walk.|Yes, I am.|It was a bus.
+movers-c-0074|1|“Why is Daisy sad?”|She lost her teddy bear.|At school.|She’s my sister.
+movers-c-0075|1|“Who drew this map?”|My cousin did.|In the desk.|It’s for you.
+movers-c-0076|1|“What did you do at the farm?”|I fed the goats.|I’m going to a farm.|A big farm.
