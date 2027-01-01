@@ -91,9 +91,9 @@ body:is([data-if-board="roles"],[data-if-board="cases"]) .mf-join{padding:14px}
 @media (prefers-reduced-motion:reduce){body[data-if-board] *,body[data-if-board] *::before,body[data-if-board] *::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 
 body[data-if-board="room"] .if-board-back{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 14px;border:1px solid #6B829A;border-radius:12px;background:#101B32;color:#F4F7FC;font-weight:700;text-decoration:none}
-body:is([data-if-board="city-story"],[data-if-board="money-story"],[data-if-board="case-story"]){--navy:#101B32;--deep:#101B32;--gold:#E8B94F;--paper:#FBFCFF;--card:#FBFCFF}
-body:is([data-if-board="city-story"],[data-if-board="money-story"],[data-if-board="case-story"]) :is(#dock,.card){border:1px solid #D9E1EC;border-radius:20px;box-shadow:0 12px 40px #101B3240}
-body:is([data-if-board="city-story"],[data-if-board="money-story"],[data-if-board="case-story"]) :is(.rnd,#stat,#clock){border-radius:16px;box-shadow:0 5px 16px #101B3226}
-body:is([data-if-board="city-story"],[data-if-board="money-story"],[data-if-board="case-story"]) :is(.btn,.seg button,.lnk){min-height:44px}
-body:is([data-if-board="city-story"],[data-if-board="money-story"],[data-if-board="case-story"]) .btn{border-radius:14px}
+body:is([data-if-board="city-story"],[data-if-board="money-story"],[data-if-board="case-story"],[data-if-board="class-story"]){--navy:#101B32;--deep:#101B32;--gold:#E8B94F;--paper:#FBFCFF;--card:#FBFCFF}
+body:is([data-if-board="city-story"],[data-if-board="money-story"],[data-if-board="case-story"],[data-if-board="class-story"]) :is(#dock,.card){border:1px solid #D9E1EC;border-radius:20px;box-shadow:0 12px 40px #101B3240}
+body:is([data-if-board="city-story"],[data-if-board="money-story"],[data-if-board="case-story"],[data-if-board="class-story"]) :is(.rnd,#stat,#clock){border-radius:16px;box-shadow:0 5px 16px #101B3226}
+body:is([data-if-board="city-story"],[data-if-board="money-story"],[data-if-board="case-story"],[data-if-board="class-story"]) :is(.btn,.seg button,.lnk){min-height:44px}
+body:is([data-if-board="city-story"],[data-if-board="money-story"],[data-if-board="case-story"],[data-if-board="class-story"]) .btn{border-radius:14px}
 @media(max-width:560px){body[data-if-board="room"] .if-board-back{margin-left:0}body[data-if-board="room"] header .wrap{gap:10px}}
