@@ -37,11 +37,11 @@
   async function vJoin(err) {
     var name = S.name || await prefill();
     document.body.classList.remove('light');
-    show('<form class="join" id="f" novalidate><div class="join-kicker">IF Multiplayer · formerly IF Live</div><h1>Join a class game</h1><p>Enter the six-digit room code or scan the teacher’s QR code.</p>' +
+    show('<form class="join join-modern" id="f" novalidate><div class="join-feature"><div class="join-feature-art">' + L.modeArt('match') + '</div><div class="join-kicker">IF Multiplayer · formerly IF Live</div><h1>Play together.</h1><p>Enter the six-digit room code or scan your teacher’s QR code.</p></div>' +
       '<label class="join-label" for="pin">Room code</label><input class="field pin" id="pin" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="PIN" value="' + esc(S.pin) + '" aria-label="Game PIN">' +
       '<label class="join-label" for="nm">Your name</label><input class="field" id="nm" maxlength="24" autocomplete="given-name" placeholder="Your name" value="' + esc(name) + '" aria-label="Your name">' +
       '<button class="btn big" type="submit">Join game</button><div class="err" id="err">' + esc(err || '') + '</div>' +
-      '<p style="margin-top:26px;color:rgba(255,255,255,.75)">No game PIN?</p><button type="button" class="btn ghost" id="solo" style="margin-top:8px">✨ Practise General English on my own</button></form>');
+      '<div class="join-secondary"><p>Playing alone?</p><button type="button" class="btn ghost" id="solo">Solo English practice <span aria-hidden="true">→</span></button></div></form>');
     $('#solo').onclick = vPractice; teachBar();
     $(S.pin ? '#nm' : '#pin').focus();
     $('#f').onsubmit = function (e) { e.preventDefault(); join($('#pin').value.replace(/\D/g, ''), $('#nm').value.trim()); };
@@ -131,7 +131,7 @@
   function vWait(msg) {
     var inRoom = S.st && S.st.roster && S.st.roster[S.pid];
     var inLobby = inRoom && S.st.phase === 'lobby', ready = inLobby && !!inRoom[2];
-    show('<div class="wait"><div class="pulse"></div><h2>' + (inRoom ? 'You\'re in!' : 'Connecting…') + '</h2><p>' + esc(msg || (inRoom ? 'See your name on the screen? The game starts soon.' : 'Joining game ' + S.pin)) + '</p>' + teamTag() + (inLobby ? '<div class="ready-panel"><p>' + (ready ? 'Ready! Waiting for the host.' : 'Tap ready when you are set.') + '</p><button class="btn big" id="ready" aria-pressed="' + ready + '">' + (ready ? '✓ Ready · undo' : 'I’m ready') + '</button></div>' : '') + '<p style="margin-top:22px"><button class="btn ghost sm" id="snd">' + (L.sfx.off ? '🔇 Sound off' : '🔊 Sound on') + '</button></p></div>');
+    show('<div class="wait room-wait"><div class="wait-art">' + L.modeArt(S.st && S.st.mode || 'match') + '</div><div class="wait-status"><span class="status-dot"></span>' + (inRoom ? 'Joined room' : 'Connecting to room') + '</div><h2>' + (inRoom ? 'You\'re in!' : 'Connecting…') + '</h2><p>' + esc(msg || (inRoom ? 'See your name on the screen? The game starts soon.' : 'Joining game ' + S.pin)) + '</p>' + teamTag() + (inLobby ? '<div class="ready-panel"><p>' + (ready ? 'Ready! Waiting for the host.' : 'Tap ready when you are set.') + '</p><button class="btn big" id="ready" aria-pressed="' + ready + '">' + (ready ? '✓ Ready · undo' : 'I’m ready') + '</button></div>' : '') + '<p style="margin-top:22px"><button class="btn ghost sm" id="snd">' + (L.sfx.off ? '🔇 Sound off' : '🔊 Sound on') + '</button></p></div>');
     var readyBtn = $('#ready');
     if (readyBtn) readyBtn.onclick = function () {
       if (!S.bus || !S.st || S.st.phase !== 'lobby') return;
