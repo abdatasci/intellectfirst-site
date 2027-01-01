@@ -12,7 +12,7 @@ import { createHash, randomBytes } from 'node:crypto';
 
 export const TRIES = 3;
 /** The version of me/canvas.js and me/canvas.css. Raise it here, in me/canvas.js and in me/app.js (CVER) with every change of the player. */
-export const PLAYER = '10';
+export const PLAYER = '11';
 /** Every answer names the player that belongs to this server; the page loads it when it has another one (pv = the page's own version).
     Pages from before 29 Dec 2026 send no pv and cannot do that, so there the teacher reads above the task what to do. */
 export function stamp(r, pv, staff) {
@@ -238,12 +238,13 @@ export async function canvas(ctx, body, want = {}) {
         else if (body.op === 'reveal') {
           if (st.type === 'reveal') { const c = S.shown[st.id] = S.shown[st.id] || {}; if (body.card) { if (!st.cards.some(x => x.id === body.card)) throw no('card'); c[body.card] = 1; } else st.cards.forEach(x => { c[x.id] = 1; }); }
           else if (st.type === 'match' && st.lines) { const all = st.left.length, n = Number.isInteger(body.n) ? body.n : all; S.shown[st.id] = Math.max(S.shown[st.id] || 0, Math.min(all, Math.max(1, n), (S.shown[st.id] || 0) + 1)); if (body.n === undefined) S.shown[st.id] = all; S.board = null; }   // arrows, one at a time; n = which one, so a double tap shows only one
+          else if (st.type === 'gap') { const all = slots(st).length, G = S.gapShown = S.gapShown || {}, prev = S.shown[st.id] ? all : G[st.id] || 0; const n = Number.isInteger(body.n) ? body.n : all; G[st.id] = body.n === undefined ? all : Math.max(prev, Math.min(all, Math.max(1, n), prev + 1)); if (G[st.id] >= all) S.shown[st.id] = 1; S.board = null; }   // partial gap reveals, in reading order. An old player without n still opens all answers.
           else { S.shown[st.id] = 1; S.board = null; }
         }
         else if (body.op === 'show') { if (st.type !== 'write' || !/^[\w:.@-]{1,80}$/.test(body.uid || '')) throw no('show'); S.quote = S.quote || {}; if (S.quote[st.id] === body.uid) delete S.quote[st.id]; else S.quote[st.id] = body.uid; }
         else if (body.op === 'reset') {
           if (body.uid) { if (!/^[\w:.@-]{1,80}$/.test(body.uid)) throw no('uid'); const k = st.id + '|' + body.uid; S.one[k] = (S.one[k] || 0) + 1; if (S.quote && S.quote[st.id] === body.uid) delete S.quote[st.id]; }
-          else { S.resets[st.id] = (S.resets[st.id] || 0) + 1; delete S.shown[st.id]; S.board = null; if (S.quote) delete S.quote[st.id]; }
+          else { S.resets[st.id] = (S.resets[st.id] || 0) + 1; delete S.shown[st.id]; if (S.gapShown) delete S.gapShown[st.id]; S.board = null; if (S.quote) delete S.quote[st.id]; }
         }
         else if (body.op === 'timer') { const n = Math.round(+body.secs || 0); if (n < 0 || n > 3600) throw no('secs'); S.timer = n ? { step: st.id, secs: n, end: now + n * 1000, t: String(body.t || '').slice(0, 60) } : null; }
         else if (body.op === 'play') { if (!st.media) throw no('media'); const p = +body.pos; if (!(p >= 0 && p < 36000)) throw no('pos'); S.play = { step: st.id, on: !!body.on, pos: Math.round(p * 10) / 10, at: now, n: ((S.play || {}).n || 0) + 1 }; }   // the teacher starts, stops or moves the video or podcast for everyone
@@ -265,7 +266,7 @@ export async function canvas(ctx, body, want = {}) {
     return { open: true, staff: true, rev: S.rev, now, ep: epoch(S, st.id, ''), board: !!(S.board && S.board.step === st.id), tried, lesson: { id, title: L.lesson.title, unit: L.lesson.unit, level: L.lesson.level }, at: S.at, max: S.max, wait: !!S.wait, single: !!S.single, timer: S.timer || null, play: S.play || null, card: S.single && st.type === 'roles' ? k.cards[swapOf(S, st, k.cards)[1]] : undefined, before: S.single && st.again ? P.map(p => (fin(p, steps.find(s => s.id === st.again)) || {}).a)[0] : undefined,
       long: !!S.long, began: S.began || 0, since: S.since || 0,
       steps: steps.map(s => ({ id: s.id, type: s.type, stage: s.stage, title: s.title, mins: s.mins, talk: s.talk || 0, ext: !!s.ext, home: HOME[s.home] ? s.home : '', hw: !!(S.home || {})[s.id], on: onWay(S, s), done: P.filter(p => doneOf(p, s)).length })),
-      step: { ...studentStep(st, S.sid + '|teacher'), sets: marked(st) ? setsOf(st, keyOf(st), S.sid + '|teacher') : undefined, n: S.at }, shown: S.shown[st.id] || 0, key: { ...answersFor2(st, k, S.sid + '|teacher'), script: k.script, notes: k.notes, model: k.model, prompts: k.prompts, easier: k.easier, harder: k.harder, solo: k.solo, cards: k.cards, backs: st.type === 'reveal' ? backsOf(st, k) : undefined },
+      step: { ...studentStep(st, S.sid + '|teacher'), sets: marked(st) ? setsOf(st, keyOf(st), S.sid + '|teacher') : undefined, n: S.at }, shown: S.shown[st.id] || 0, gapShown: st.type === 'gap' ? (S.shown[st.id] ? slots(st).length : (S.gapShown || {})[st.id] || 0) : undefined, key: { ...answersFor2(st, k, S.sid + '|teacher'), script: k.script, notes: k.notes, model: k.model, prompts: k.prompts, easier: k.easier, harder: k.harder, solo: k.solo, cards: k.cards, backs: st.type === 'reveal' ? backsOf(st, k) : undefined },
       results: tally(st, steps, S, P, fin), quote: (S.quote || {})[st.id] || '',
       people: P.map(p => { const r = fin(p, st) || {}, m = marked(st) ? mark(st, k, r.a || {}, seed(p.uid)) : {}; return { uid: p.uid, n: p.n, on: now - p.seen < 45e3, done: doneOf(p, st), tries: r.tries || 0, total: slots(st).length, right: Object.values(m).filter(Boolean).length,
         cells: inWords(st, r.a || {}, m, seed(p.uid)), text: st.type === 'write' ? r.a || '' : st.type === 'poll' && r.a != null ? st.options[r.a] : st.type === 'rank' && r.a ? r.a.map(i => (st.items.find(x => x.id === i) || {}).t).join(' › ') : '', group: g[p.uid] || null, all: steps.filter(marked).map(s => { const q = fin(p, s); return { id: s.id, done: doneOf(p, s), right: q ? Object.values(mark(s, keyOf(s), q.a || {}, seed(p.uid))).filter(Boolean).length : 0, total: slots(s).length }; }) }; }) };
@@ -299,6 +300,7 @@ export async function canvas(ctx, body, want = {}) {
   out.mine = r ? { a: r.a, seq: r.seq, tries: r.tries, m: r.m || null, done: !!r.done } : { seq: 0, tries: 0, m: null, done: false };
   if (S.board && S.board.step === st.id && !S.shown[st.id]) out.board = boardOf(st, S.board.a, S.sid + '|teacher');
   if (S.shown[st.id] && st.lines && !closed(S, st)) out.arrows = Object.fromEntries(st.left.slice(0, S.shown[st.id]).map(l => [l.id, answersFor(st, k, seed).pairs[l.id]]));   // only the arrows that the teacher has shown
+  if (st.type === 'gap' && !closed(S, st) && (S.gapShown || {})[st.id]) { const g = answersFor(st, k, seed).gaps; out.gapHints = Object.fromEntries(slots(st).slice(0, S.gapShown[st.id]).map(id => [id, g[id]])); }  // only the gaps already opened; no explanations or other answers
   if (closed(S, st)) { out.answers = answersFor(st, k, seed); out.mine.m = mark(st, k, (r || {}).a || {}, seed); }
   if (st.type === 'reveal') out.backs = Object.fromEntries(Object.keys(S.shown[st.id] || {}).map(c => [c, backsOf(st, k)[c] || '']));
   if (S.single && st.again) { const b = own(rec.st, st.again); if (b && b.ep === epoch(S, st.again, me.uid) && b.a != null) out.before = b.a; }
