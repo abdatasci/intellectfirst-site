@@ -24,7 +24,7 @@ def kind(url):
     if 'expemo.linguahouse.com' in url: return 'cards'
     if '/a/block-quest/' in url: return 'game'
     if 'youtube.com/' in url or 'youtu.be/' in url: return 'video'
-    if 'intellectfirst.com/listen/' in url or 'bbc.co.uk/learningenglish' in url or 'voanews.com/' in url: return 'audio'
+    if 'intellectfirst.com/listen/' in url or 'bbc.co.uk/learningenglish' in url: return 'audio'
     if 'linguahouse.com/r/' in url: return 'play'   # the coursebook's own code: a recording or a video
     return 'read'
 
@@ -40,6 +40,7 @@ LAYOUT = [
     ('pet-teens-', None, (22, 54, 290)),
     ('ge-', 'video', (14, 62, 0)),
     ('ge-a', 'audio', (14, 62, 0)),
+    ('ge-b1-12c', 'audio', (14, 62, 0)),   # a BBC podcast; the other B1 codes are IF's own recordings
     ('', 'game', (6, 34, 200)),
 ]
 
@@ -49,17 +50,11 @@ LAYOUT = [
 NO_BUTTON = {'https://www.linguahouse.com/r/xWn'}
 
 
-def where(path):
-    """lessons/<deck>/7.webp = slide '7'; lessons/<deck>/x/2.webp = added slide 'x2' (me/app.js reads both names)"""
-    d, f = os.path.split(path); x = os.path.basename(d) == 'x'
-    return os.path.basename(os.path.dirname(d) if x else d), ('x' if x else '') + f[:-5]
-
-
 def scan(path):
     im = cv2.imread(path, 0)
     if im is None: return path, []
     f, out = 1600 / im.shape[1], []
-    deck = where(path)[0]
+    deck = os.path.basename(os.path.dirname(path))
     for r in zxingcpp.read_barcodes(im, formats=zxingcpp.BarcodeFormat.QRCode):
         if not r.text.startswith('https://') or r.text in NO_BUTTON: continue
         p = r.position; c = [p.top_left, p.top_right, p.bottom_left, p.bottom_right]
@@ -79,11 +74,11 @@ if __name__ == '__main__':
     decks = [d['id'] for d in json.load(open(os.path.join(LESSONS, 'index.json')))['decks'] if d['id'].startswith(pre)]
     res = json.load(open(OUT)) if pre and os.path.exists(OUT) else {}
     for d in decks: res.pop(d, None)
-    files = [p for d in decks for p in glob.glob(os.path.join(LESSONS, d, '*.webp')) + glob.glob(os.path.join(LESSONS, d, 'x', '*.webp')) if re.search(r'/\d+\.webp$', p)]
+    files = [p for d in decks for p in glob.glob(os.path.join(LESSONS, d, '*.webp')) if re.search(r'/\d+\.webp$', p)]
     with Pool() as pool:
         for path, found in pool.imap_unordered(scan, files, 32):
-            if found: res.setdefault(where(path)[0], {})[where(path)[1]] = found
-    res = {d: {n: res[d][n] for n in sorted(res[d], key=lambda n: (n[0] == "x", int(n.lstrip("x"))))} for d in sorted(res)}
+            if found: res.setdefault(os.path.basename(os.path.dirname(path)), {})[os.path.basename(path)[:-5]] = found
+    res = {d: {n: res[d][n] for n in sorted(res[d], key=int)} for d in sorted(res)}
     with open(OUT, 'w') as fh:
         fh.write('{\n' + ',\n'.join(json.dumps(d) + ':' + json.dumps(v, separators=(',', ':')) for d, v in res.items()) + '\n}\n')
     print(len(files), 'slides read;', sum(len(v) for v in res.values()), 'with a QR code in', len(res), 'lessons')
