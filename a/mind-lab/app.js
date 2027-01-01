@@ -291,7 +291,7 @@
     document.body.appendChild(d);
     d.onclick = function (e) {
       var b = e.target.closest('button'); if (e.target === d || b && b.id === 'lvx') return close(); if (!b) return;
-      if (b.id === 'adult') { S.kopen = 2; save(); close(); return levels(); }
+      if (b.id === 'adult') { S.kopen = 2; save(); $('.klv', d).outerHTML = kidLevels(1); b.remove(); $('.klv button', d).focus(); return; }
       if (b.dataset.l) { S.lv = b.dataset.l; S.lvSet = 1; S.glv = {}; S.wlv = {}; } if (b.dataset.tr) S.tr = b.dataset.tr; save();
       $$('button[data-l],button[data-tr]', d).forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.l ? x.dataset.l === S.lv : x.dataset.tr === S.tr); });
     };
