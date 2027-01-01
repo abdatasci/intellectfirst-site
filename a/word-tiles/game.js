@@ -48,7 +48,7 @@
   function draw(p) { while (p.rack.length < RACK && G.bag.length) p.rack.push(G.bag.pop()); }
   function start(players, opt) {
     G = { players: players.map(function (p) { return { name: p.name, ai: !!p.ai, rack: [], score: 0 }; }), bag: bagNew(), board: new Array(N * N).fill(null), turn: 0, passes: 0, log: [], opt: opt, over: false, first: true };
-    G.players.forEach(draw); place = []; sel = -1; save(); play();
+    G.players.forEach(draw); place = []; sel = -1; pos = null; save(); play();
   }
   var cur = function () { return G.players[G.turn]; };
 
@@ -163,7 +163,7 @@
   function closeModal() { $('#modal').hidden = true; }
   function setup() {
     var saved = null; try { saved = JSON.parse(localStorage.getItem('wordtiles')); } catch (e) {}
-    view().innerHTML = '<div class="setup"><h1>IF Word Tiles</h1><p class="lead">Build crossing English words on the board. Long words and coloured squares score more. <span class="mini">Like Scrabble, with our own board and letters.</span></p>' +
+    view().innerHTML = '<div class="setup"><h1>IF Word Tiles</h1><p class="lead">Build crossing English words on the board. Long words and coloured squares score more.</p><div id="gcard" data-game-card="word-tiles"></div>' +
       (saved && !saved.over ? '<p><button class="btn gold" id="resume">▶ Continue the last game</button></p>' : '') +
       '<div class="card"><h3>Players</h3><div class="seg" id="mode"><button data-v="ai" class="on">Me vs the computer</button><button data-v="2">2 players</button><button data-v="3">3 players</button><button data-v="4">4 players</button></div>' +
       '<div id="names"></div>' +
@@ -172,6 +172,7 @@
       '<label class="chk"><input type="checkbox" id="sent"> Sentence bonus: +' + SENT + ' when you say a good sentence with your word (for class)</label>' +
       '<p><button class="btn gold big" id="go">Start the game</button></p></div>' +
       '<details class="card"><summary>How to play</summary><ol><li>Tap a tile on your rack, then tap a square on the board. Tap a placed tile to take it back.</li><li>The first word must cover the ★. After that, every word must join the words on the board, in one row or one column.</li><li>Every new word you make (also the short words across) must be English. Coloured squares: <b class="b2l">2L</b> letter ×2, <b class="b3l">3L</b> letter ×3, <b class="b2w">2W</b> word ×2, <b class="b3w">3W</b> word ×3.</li><li>Use all 7 tiles in one turn: +' + BINGO + '. A blank tile (?) can be any letter and scores 0.</li><li>Stuck? Swap tiles or pass. The game ends when the bag is empty and someone uses their last tile.</li></ol></details></div>';
+    if (window.IFCard) IFCard.mount($('#gcard'), 'word-tiles');
     var mode = 'ai', level = 'easy';
     function names() { var n = mode === 'ai' ? 1 : +mode; $('#names').innerHTML = Array.from({ length: n }, function (_, i) { return '<input class="field" data-n="' + i + '" maxlength="16" placeholder="Player ' + (i + 1) + ' name" value="' + esc((JSON.parse(localStorage.getItem('wordtiles.names') || '[]')[i]) || '') + '">'; }).join(''); $('#lvl').hidden = mode !== 'ai'; }
     names();
@@ -186,20 +187,37 @@
     var rs = $('#resume'); if (rs) rs.onclick = function () { G = saved; place = []; sel = -1; play(); };
   }
 
-  function boardHtml() {
+  /* The board can be small (all of it) or large (squares of 48 px, easy to tap). On a phone it starts large, on the square where the game is. */
+  var zoom = null, pos = null, focus = C * N + C;
+  var big = function () { if (zoom === null) { var z = null; try { z = localStorage.getItem('wordtiles.zoom'); } catch (e) {} zoom = z === null ? innerWidth < 700 : z === '1'; } return zoom; };
+  function centre(i) { var w = $('#bwrap'), b = w && w.querySelector('[data-c="' + i + '"]'); if (b) { w.scrollLeft = b.offsetLeft + b.offsetWidth / 2 - w.clientWidth / 2; w.scrollTop = b.offsetTop + b.offsetHeight / 2 - w.clientHeight / 2; pos = [w.scrollLeft, w.scrollTop]; } }
+  function boardUi() {
+    var w = $('#bwrap'), bd = $('#board'); if (!w || !bd) return; if (big()) { if (pos) { w.scrollLeft = pos[0]; w.scrollTop = pos[1]; } else centre(G.lastCells && G.lastCells.length ? G.lastCells[0] : C * N + C); } w.onscroll = function () { pos = [w.scrollLeft, w.scrollTop]; };
+    var z = $('#zoom'); if (z) z.onclick = function () { zoom = !zoom; pos = null; try { localStorage.setItem('wordtiles.zoom', zoom ? '1' : '0'); } catch (e) {} play(); $('#zoom').focus(); };
+    bd.onkeydown = function (e) { var d = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -N, ArrowDown: N }[e.key], c = +(e.target.dataset || {}).c; if (!d || isNaN(c)) return; e.preventDefault(); if ((d === -1 && c % N === 0) || (d === 1 && c % N === N - 1) || c + d < 0 || c + d >= N * N) return; focus = c + d; var o = bd.querySelector('[tabindex="0"]'); if (o) o.tabIndex = -1; var n = bd.querySelector('[data-c="' + focus + '"]'); n.tabIndex = 0; n.focus(); };
+  }
+  var BN = { '2L': 'letter times 2', '3L': 'letter times 3', '2W': 'word times 2', '3W': 'word times 3', ST: 'the star, word times 2' };
+  function boardHtml(check) {
+    var mark = {}; if (check && check.words) { check.words.forEach(function (x) { x.cells.forEach(function (i) { if (DICT.has(x.w)) mark[i] = mark[i] || 'good'; else mark[i] = 'bad'; }); }); }
     var mine = {}; place.forEach(function (t) { mine[t.cell] = t; });
     var last = {}; if (G.lastCells) G.lastCells.forEach(function (i) { last[i] = 1; });
-    var h = '<div class="board" id="board">';
+    var h = '<div class="bwrap' + (big() ? ' big' : '') + '" id="bwrap"' + (big() ? ' tabindex="0" role="group" aria-label="The board. Move it with your finger or the scroll bars"' : '') + '><div class="board" id="board">';
     for (var i = 0; i < N * N; i++) {
       var t = G.board[i] || mine[i], b = BONUS[i] || '';
-      h += '<button class="sq ' + (b ? 'b' + b.toLowerCase() : '') + (t ? ' has' : '') + (mine[i] ? ' mine' : '') + (last[i] ? ' last' : '') + '" data-c="' + i + '">' +
-        (t ? '<span class="tile' + (t.b ? ' blank' : '') + '">' + t.l.toUpperCase() + '<small>' + (t.b ? '' : VAL[t.l]) + '</small></span>' : (b === 'ST' ? '★' : b ? '<em>' + b + '</em>' : '')) + '</button>';
+      h += '<button class="sq ' + (b ? 'b' + b.toLowerCase() : '') + (t ? ' has' : '') + (mine[i] ? ' mine' : '') + (last[i] ? ' last' : '') + (mark[i] ? ' ' + mark[i] : '') + '" data-c="' + i + '" tabindex="' + (i === focus ? 0 : -1) + '"><span class="sro">Row ' + (Math.floor(i / N) + 1) + ', column ' + (i % N + 1) + ': ' + (t ? t.l.toUpperCase() : BN[b] || 'empty') + '</span>' +
+        (t ? '<span aria-hidden="true" class="tile' + (t.b ? ' blank' : '') + '">' + t.l.toUpperCase() + '<small>' + (t.b ? '' : VAL[t.l]) + '</small></span>' : (b === 'ST' ? '<em aria-hidden="true">★</em>' : b ? '<em aria-hidden="true">' + b + '</em>' : '')) + '</button>';
     }
-    return h + '</div>';
+    return h + '</div></div>';
   }
   function rackHtml(p) {
     var used = {}; place.forEach(function (t) { used[t.i] = 1; });
-    return '<div class="rack" id="rack">' + p.rack.map(function (l, i) { return '<button class="tile r' + (used[i] ? ' used' : '') + (sel === i ? ' sel' : '') + (l === '?' ? ' blank' : '') + '" data-i="' + i + '">' + (l === '?' ? '?' : l.toUpperCase()) + '<small>' + (l === '?' ? '' : VAL[l]) + '</small></button>'; }).join('') + '</div>';
+    return '<div class="rack" id="rack">' + p.rack.map(function (l, i) { return '<button class="tile r' + (used[i] ? ' used' : '') + (sel === i ? ' sel' : '') + (l === '?' ? ' blank' : '') + '" data-i="' + i + '" aria-pressed="' + (sel === i) + '"' + (used[i] ? ' disabled' : '') + '><span class="sro">' + (l === '?' ? 'Blank tile' : 'Letter ' + l.toUpperCase() + ', ' + VAL[l] + (VAL[l] === 1 ? ' point' : ' points')) + '</span><span aria-hidden="true">' + (l === '?' ? '?' : l.toUpperCase()) + '</span><small aria-hidden="true">' + (l === '?' ? '' : VAL[l]) + '</small></button>'; }).join('') + '</div>';
+  }
+  /* every new word is checked at once, before you play it: green and ✓ if it is in the list, red and ✗ if not */
+  function feedback(e) {
+    if (!e) return cur().ai ? '' : '<span class="hintline">' + (sel >= 0 ? 'Now tap a square on the board.' : 'Tap a letter, then tap a square.') + '</span>'; var t = tilesNow();
+    var W = (e.words || []).map(function (x) { var y = DICT.has(x.w); return '<span class="wchk ' + (y ? 'y' : 'n') + '"><b>' + (y ? '✓ ' : '✗ ') + esc(x.w.toUpperCase()) + '</b> ' + (y ? x.score + (x.score === 1 ? ' point' : ' points') : 'isn’t in the word list') + '</span>'; }).join('');
+    return W + (e.ok ? '<span class="sum">' + (e.score + missionBonus(t, e)) + ' points' + (e.bingo ? ', with +' + BINGO + ' for all 7 tiles' : '') + (missionBonus(t, e) ? ', with +8 for the mission' : '') + '</span>' : e.bad ? '<span class="hintline">Move a letter, or take your tiles back.</span>' : '<span class="hintline">' + esc(e.why) + '</span>');
   }
   function play() {
     if (G.over) return end();
@@ -209,21 +227,22 @@
       '<p class="mini">🎒 ' + G.bag.length + ' tiles left in the bag</p>' +
       '<div class="log"><h3>Moves</h3>' + (G.log.slice(0, 12).map(function (m) { return '<div><b>' + esc(G.players[m.p].name) + '</b> ' + (m.pass ? '<i>' + esc(m.pass) + '</i>' : m.words.map(function (w) { return '<a href="https://dictionary.cambridge.org/dictionary/english/' + encodeURIComponent(w) + '" target="_blank" rel="noopener" title="Look it up">' + esc(w.toUpperCase()) + '</a>'; }).join(', ') + ' <span class="pts">+' + m.score + (m.bingo ? ' 🎉' : '') + (m.mission ? ' · Mission +'+m.mission : '') + (m.sent ? ' 💬+' + SENT : '') + '</span>') + '</div>'; }).join('') || '<p class="mini">No moves yet.</p>') + '</div>' +
       '<p><button class="btn ghost sm" id="quit">New game</button></p></div>' +
-      '<div class="main">' + (missionNow?'<div class="mission-card"><b>'+esc(missionNow.n)+' · +8</b><span>'+esc(missionNow.d)+'</span></div>':'') + boardHtml() +
-      '<div class="turn"><b>' + esc(p.name) + '</b>, your turn' + (preview ? (preview.ok ? ' · <span class="ok">' + preview.words.map(function (x) { return x.w.toUpperCase(); }).join(', ') + ' = ' + preview.score + ' points'+(missionBonus(tilesNow(),preview)?' +8 mission':'')+'</span>' : ' · <span class="no">' + esc(preview.why) + '</span>') : '') + '</div>' +
+      '<div class="main">' + (missionNow?'<div class="mission-card"><b>'+esc(missionNow.n)+' · +8</b><span>'+esc(missionNow.d)+'</span></div>':'') + '<div class="bbar"><button class="btn ghost sm" id="zoom" aria-pressed="' + big() + '">' + (big() ? 'Show the whole board' : 'Make the board larger') + '</button></div>' + boardHtml(preview) +
+      '<div class="turn"><b>' + esc(p.name) + '</b>, your turn</div><div class="check" role="status">' + feedback(preview) + '</div>' +
       (p.ai ? '<div class="thinking">🤖 Thinking…</div>' : rackHtml(p) +
         '<div class="ctrl"><button class="btn gold" id="ok"' + (preview && preview.ok ? '' : ' disabled') + '>Play word</button><button class="btn ghost" id="back">↩ Take back</button><button class="btn ghost" id="mix">🔀 Shuffle</button><button class="btn ghost" id="hint">💡 Hint</button><button class="btn ghost" id="swap"' + (G.bag.length >= RACK ? '' : ' disabled') + '>Swap</button><button class="btn ghost" id="pass">Pass</button></div>') +
       '</div></div>';
     if (G.players.filter(function (x) { return !x.ai; }).length > 1 && !p.ai && !place.length && G.log.length && !play.shown) { play.shown = true; }
     $('#quit').onclick = function () { if (confirm('Stop this game and start a new one?')) { localStorage.removeItem('wordtiles'); setup(); } };
+    var keep = play.at; play.at = null; boardUi(); if (keep) { var fe = document.querySelector(keep); if (fe) fe.focus({ preventScroll: true }); }
     if (p.ai) return setTimeout(aiTurn, 500);
     bind(p);
   }
   function tilesNow() { var t = {}; place.forEach(function (x) { t[x.cell] = { l: x.l, b: x.b }; }); return t; }
   function bind(p) {
-    $('#rack').onclick = function (e) { var b = e.target.closest('[data-i]'); if (!b || b.classList.contains('used')) return; sel = sel === +b.dataset.i ? -1 : +b.dataset.i; play(); };
+    $('#rack').onclick = function (e) { var b = e.target.closest('[data-i]'); if (!b || b.classList.contains('used')) return; sel = sel === +b.dataset.i ? -1 : +b.dataset.i; play.at = '#rack [data-i="' + b.dataset.i + '"]'; play(); };
     $('#board').onclick = function (e) {
-      var b = e.target.closest('[data-c]'); if (!b) return; var c = +b.dataset.c;
+      var b = e.target.closest('[data-c]'); if (!b) return; var c = +b.dataset.c; focus = c; play.at = '#board [data-c="' + c + '"]';
       var k = place.findIndex(function (x) { return x.cell === c; });
       if (k >= 0) { place.splice(k, 1); return play(); }
       if (G.board[c] || sel < 0) { if (sel < 0 && !G.board[c]) toast('First tap a tile on your rack.'); return; }
@@ -250,7 +269,7 @@
     };
   }
   function aiTurn() {
-    var p = cur(), m = aiMove(p, G.opt.level || 'normal');
+    var p = cur(), m = aiMove(p, G.opt.level || 'normal'); pos = null;
     if (!m) { if (G.bag.length >= RACK) { var back = p.rack.splice(0, 3); draw(p); G.bag = shuffle(G.bag.concat(back)); return pass('swapped 3 tiles'); } return pass(); }
     G.lastCells = Object.keys(m.tiles).map(Number); commit(m.tiles, m.ev);
   }
@@ -260,7 +279,7 @@
     var longest = words.slice().sort(function (a, b) { return b.length - a.length; })[0] || '';
     view().innerHTML = '<div class="setup"><h1>🏆 ' + esc(rk[0].name) + ' wins!</h1><div class="card">' + rk.map(function (q, i) { return '<div class="sc' + (i === 0 ? ' on' : '') + '"><b>' + (i + 1) + '. ' + esc(q.name) + '</b><span>' + q.score + '</span></div>'; }).join('') + '</div>' +
       (longest ? '<p>Longest word: <b>' + esc(longest.toUpperCase()) + '</b></p>' : '') + boardHtml() +
-      '<p><button class="btn gold big" id="again">Play again</button></p></div>';
+      '<p><button class="btn gold big" id="again">Play again</button></p></div>'; boardUi();
     $('#again').onclick = function () { localStorage.removeItem('wordtiles'); setup(); };
   }
 

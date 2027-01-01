@@ -28,10 +28,12 @@ const RELAY = `(function(){'use strict';function R(o){var id=Math.random().toStr
   window.AblyPubSub={createClient:function(o){return new R(o)}};window.Ably={Realtime:R}})();`;
 function allowed(t, channel, right) {   // the same check Ably makes: signed by our key, and this channel with this right
   try { const [name, secret] = KEY.split(':'); if (t.keyName !== name) return false; const text = [t.keyName, t.ttl, t.capability, t.clientId, t.timestamp, t.nonce].join('\n') + '\n';
-    return createHmac('sha256', secret).update(text).digest('base64') === t.mac && Date.now() < t.timestamp + t.ttl && (JSON.parse(t.capability)[channel] || []).includes(right); } catch { return false; }
+    return createHmac('sha256', secret).update(text).digest('base64') === t.mac && Date.now() < t.timestamp + t.ttl && Object.entries(JSON.parse(t.capability)).some(([k, v]) => (k === channel || (k.endsWith(':*') && channel.startsWith(k.slice(0, -1)) && channel.length > k.length - 1)) && v.includes(right)); } catch { return false; }
 }
 
+/* BASE=https://deploy-preview-… tests a real preview instead; only for the parts that need no sign-in (rooms: pass, solo, guestpass, print; phase2) */
 export async function serve() {
+  if (process.env.BASE) return { url: process.env.BASE, refused: [], calls: [], close() {} };
   const live = (await import('../../../netlify/functions/live-api.mjs')).default, { tier } = await import('../../../netlify/lib/access.mjs');
   const { getStore } = await import('../online-apply-intl/stub-blobs.mjs');
   for (const p of Object.values(PEOPLE)) if (p.role) await getStore({ name: 'ielts' }).setJSON(`u/${p.id}/profile`, { name: p.name, role: p.role, tier: 'member' });
@@ -61,5 +63,5 @@ export async function serve() {
 /* Playwright and Chrome are not part of the site: PLAYWRIGHT and CHROME say where they are. */
 export async function browser() {
   const { createRequire } = await import('node:module'), { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT || 'playwright');
-  return chromium.launch({ ...(process.env.CHROME ? { executablePath: process.env.CHROME } : {}), args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required'] });
+  return chromium.launch({ ...(process.env.BASE && process.env.HTTPS_PROXY ? { proxy: { server: process.env.HTTPS_PROXY } } : {}), ...(process.env.CHROME ? { executablePath: process.env.CHROME } : {}), args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required'] });
 }

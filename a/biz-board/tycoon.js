@@ -1,6 +1,6 @@
 /* IF City Tycoon — an original property-trading board game for business English (like Monopoly, with IF's own
    28-square board, businesses, prices and "Business News" cards). 2–6 players on one screen, people or computer.
-   Buy businesses, charge rent, own a whole colour to double it, open branches, and stay out of debt.
+   Buy businesses, charge rent, own a whole colour to double it, open branches, and plan your cash. Nobody goes out: the bank helps (29 Dec 2026).
    Every Business News card teaches one business word. Director, 10 Dec 2026. */
 (function () {
   'use strict';
@@ -72,7 +72,7 @@
     return ownsAll(o, s.g) ? base * 2 : base;
   }
   var upCost = function (i) { return Math.round(SQ[i].p / 2); };
-  var worth = function (pi) { var p = G.players[pi], w = p.cash; Object.keys(G.own).forEach(function (i) { if (G.own[i] === pi) w += SQ[i].p + (G.lv[i] || 0) * upCost(i); }); return w; };
+  var worth = function (pi) { var p = G.players[pi], w = p.cash - (p.debt || 0); Object.keys(G.own).forEach(function (i) { if (G.own[i] === pi) w += SQ[i].p + (G.lv[i] || 0) * upCost(i); }); return w; };
   function log(t) { G.log.unshift(t); G.log = G.log.slice(0, 40); }
 
   /* ---------- drawing ---------- */
@@ -98,13 +98,14 @@
     h += '<div class="center"><h2>IF City Tycoon</h2><div class="who"><span class="dot" style="display:inline-block;vertical-align:middle;background:' + p.color + '"></span> <b>' + esc(p.name) + '</b>' + (p.ai ? ' 🤖' : '') + '</div>' +
       '<div class="dice"><span class="die" id="d1">' + B.FACE[G.dice[0]] + '</span><span class="die" id="d2">' + B.FACE[G.dice[1]] + '</span></div>' +
       '<div class="msg">' + (msg || '') + '</div><div class="acts" id="acts">' + (acts || '') + '</div>' +
-      (G.end ? '<p class="mini">⏱ ' + Math.max(0, Math.ceil((G.end - Date.now()) / 60000)) + ' min left</p>' : '') + town() + '</div></div></div>';
+      (G.end > 1 ? '<p class="mini">⏱ ' + Math.max(0, Math.ceil((G.end - Date.now()) / 60000)) + ' min left</p>' : '') + town() + '</div></div></div>';
     h += '<div class="side">' + G.players.map(function (q, pi) {
       var props = Object.keys(G.own).filter(function (i) { return G.own[i] === pi; }).map(Number).sort(function (a, b) { return a - b; });
       return '<div class="pl' + (pi === G.turn ? ' on' : '') + (q.out ? ' out' : '') + '"><h4><span class="dot" style="background:' + q.color + '"></span>' + esc(q.name) + (q.ai ? ' 🤖' : '') + (q.audit ? ' 🧾' : '') + '<span class="cash">' + (q.out ? 'out' : money(q.cash)) + '</span></h4>' +
-        '<div class="props">' + props.map(function (i) { return '<i title="' + esc(SQ[i].n) + '" style="background:' + GRP[SQ[i].g] + '"></i>'; }).join('') + '</div>' + (q.out ? '' : '<div class="mini">Net worth ' + money(worth(pi)) + '</div>') + '</div>';
-    }).join('') + '<div class="log">' + G.log.map(function (t) { return '<div>' + t + '</div>'; }).join('') + '</div><p><button class="btn ghost sm" id="quit">New game</button></p></div></div>';
+        '<div class="props">' + props.map(function (i) { return '<i title="' + esc(SQ[i].n) + '" style="background:' + GRP[SQ[i].g] + '"></i>'; }).join('') + '</div>' + (q.out ? '' : '<div class="mini">Net worth ' + money(worth(pi)) + (q.debt ? ' · bank loan ' + money(q.debt) : '') + '</div>') + '</div>';
+    }).join('') + '<div class="log">' + G.log.map(function (t) { return '<div>' + t + '</div>'; }).join('') + '</div><p><button class="btn ghost sm" id="fin">Finish and see the results</button> <button class="btn ghost sm" id="quit">New game</button></p></div></div>';
     $('#view').innerHTML = h;
+    $('#fin').onclick = function () { if (confirm('Finish the game now and see who is the richest?')) G.end = 1, B.toast('The game finishes after this turn.'); };
     $('#quit').onclick = function () { if (confirm('Stop this game and start a new one?')) { localStorage.removeItem('tycoon'); setup(); } };
     document.querySelectorAll('.sq[data-i]').forEach(function (el) { el.onclick = function () { info(+el.dataset.i); }; });
   }
@@ -119,16 +120,11 @@
   }
 
   /* ---------- money ---------- */
-  function pay(pi, amt, to) {   // to: player index or null (the bank). Sells to the bank if needed; may make the player go out.
+  function pay(pi, amt, to) {   // to: player index or null (the bank). Sells to the bank if needed; after that the bank lends the rest, so nobody goes out.
     var p = G.players[pi];
     p.cash -= amt; if (to != null) G.players[to].cash += amt;
     if (p.cash < 0) raise(pi);
-    if (p.cash < 0) {
-      if (to != null) G.players[to].cash += p.cash;   // they get only what was left
-      p.out = true; log('💥 <b>' + esc(p.name) + '</b> is <b>bankrupt</b> and leaves the game.');
-      Object.keys(G.own).forEach(function (i) { if (G.own[i] === pi) { delete G.own[i]; delete G.lv[i]; } });
-      B.toast(p.name + ' is bankrupt!', 'bad');
-    }
+    if (p.cash < 0) { var need = -p.cash; p.debt = (p.debt || 0) + need; p.cash = 0; log('🏦 The bank lends <b>' + esc(p.name) + '</b> ' + money(need) + '. Half of the money at START pays it back.'); B.toast('The bank lends ' + p.name + ' ' + money(need) + '.'); }
   }
   function raise(pi) {   // sell branches, then businesses, to the bank for half price until the cash is back above 0
     var p = G.players[pi], mine = Object.keys(G.own).filter(function (i) { return G.own[i] === pi; }).map(Number).sort(function (a, b) { return SQ[a].p - SQ[b].p; });
@@ -163,7 +159,7 @@
     var p = cur(), step = n > 0 ? 1 : -1;
     for (var k = 0; k < Math.abs(n); k++) {
       p.pos = (p.pos + step + N) % N;
-      if (p.pos === 0 && step > 0) { p.cash += PASS; log(esc(p.name) + ' passed START: +' + money(PASS) + '.'); }
+      if (p.pos === 0 && step > 0) { p.cash += PASS; log(esc(p.name) + ' passed START: +' + money(PASS) + '.'); if (p.debt) { var back = Math.min(p.debt, PASS / 2); p.debt -= back; p.cash -= back; log(esc(p.name) + ' paid back ' + money(back) + ' to the bank.'); } }
       render('Moving…'); await B.wait(140);
     }
   }
@@ -255,7 +251,7 @@
     if (a.length > 1 && !(G.end && Date.now() > G.end)) return false;
     var rk = a.map(function (p) { return { p: p, w: worth(G.players.indexOf(p)) }; }).sort(function (x, y) { return y.w - x.w; });
     localStorage.removeItem('tycoon');
-    $('#view').innerHTML = '<div class="setup"><h1>🏆 ' + esc(rk[0].p.name) + ' wins!</h1><p class="lead">' + (a.length > 1 ? 'Time is up. The richest player wins.' : 'Everyone else went bankrupt.') + '</p><div class="card">' +
+    $('#view').innerHTML = '<div class="setup"><h1>🏆 ' + esc(rk[0].p.name) + ' wins!</h1><p class="lead">' + 'The richest player wins. Everybody played to the end.' + '</p><div class="card">' +
       rk.map(function (x, i) { return '<div class="prow"><span class="dot" style="background:' + x.p.color + '"></span><b style="flex:1">' + (i + 1) + '. ' + esc(x.p.name) + '</b>' + money(x.w) + '</div>'; }).join('') + '</div>' +
       '<div class="card glossary"><h3>Business words from this game</h3>' + NEWS.map(function (c) { return '<div>• ' + esc(c.w) + '</div>'; }).join('') + '</div><p><button class="btn gold big" id="again">Play again</button></p></div>';
     $('#again').onclick = setup;
@@ -265,12 +261,12 @@
   function setup() {
     var saved = null; try { saved = JSON.parse(localStorage.getItem('tycoon')); } catch (e) {}
     var mins = 30;
-    B.setupForm({ title: 'IF City Tycoon', lead: 'Buy businesses, charge rent and grow your empire — in English.',
+    B.setupForm({ game: 'city', card: 'city-tycoon', home: setup, title: 'IF City Tycoon', lead: 'Buy businesses, charge rent and grow your empire — in English.',
       speakLabel: 'Pitch bonus: +$20 when you tell the class why your new business is a good investment', speakDefault: true,
-      extra: '<label class="chk"><input type="checkbox" id="auction" checked> Sealed auctions: bid on a business when the landing player passes</label><h3>Game length</h3><div class="seg" id="len">' + [[20, '20 min'], [30, '30 min'], [45, '45 min'], [0, 'No limit']].map(function (x) { return '<button data-v="' + x[0] + '"' + (x[0] === mins ? ' class="on"' : '') + '>' + x[1] + '</button>'; }).join('') + '</div>',
+      extra: '<label class="chk"><input type="checkbox" id="auction" checked> Sealed auctions: bid on a business when the landing player passes</label><h3>Game length</h3><div class="seg" id="len">' + [[20, '20 min'], [30, '30 min'], [45, '45 min'], [0, 'Until we stop']].map(function (x) { return '<button data-v="' + x[0] + '"' + (x[0] === mins ? ' class="on"' : '') + '>' + x[1] + '</button>'; }).join('') + '</div>',
       bind: function () { $('#len').onclick = function (e) { var b = e.target.closest('button'); if (!b) return; mins = +b.dataset.v; this.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); }); }; },
       resume: saved ? function () { G = saved; turn(); } : null,
-      rules: '<ol><li>Roll the dice and move. Land on a business nobody owns? You can buy it.</li><li>Land on someone else’s business: pay them rent. Own every business of one colour and the rent doubles.</li><li>Own a whole colour? Open branches (up to 3) to make the rent much higher.</li><li>Pass START: collect $200. 📰 Business News cards bring surprises — and a new business word.</li><li>GO TO AUDIT sends you to the Audit office: roll a double or pay $50 to leave. No rent is collected while you are there.</li><li>Run out of money and your businesses are sold to the bank. Can’t pay? You are out. The last player — or the richest when time is up — wins.</li></ol>'
+      rules: '<ol><li>Roll the dice and move. Land on a business nobody owns? You can buy it.</li><li>Land on someone else’s business: pay them rent. Own every business of one colour and the rent doubles.</li><li>Own a whole colour? Open branches (up to 3) to make the rent much higher.</li><li>Pass START: collect $200. 📰 Business News cards bring surprises — and a new business word.</li><li>GO TO AUDIT sends you to the Audit office: roll a double or pay $50 to leave. No rent is collected while you are there.</li><li>Run out of money and your businesses are sold to the bank. Still not enough? The bank lends you the rest, and you pay it back at START. Nobody goes out. The richest player at the end wins.</li></ol>'
     }, function (ps, opt) {
       opt.mins = mins; opt.auction=$('#auction').checked;
       G = { players: ps.map(function (p) { return { name: p.name, ai: p.ai, color: p.color, cash: START_CASH, pos: 0, audit: 0, out: false }; }), own: {}, lv: {}, turn: 0, dice: [1, 1], log: [], opt: opt,
@@ -279,5 +275,5 @@
     });
   }
   setup();
-  window.__ty = { bidOptions:bidOptions, G: function () { return G; } };
+  window.__ty = { bidOptions:bidOptions, pay:pay, G: function () { return G; } };
 })();

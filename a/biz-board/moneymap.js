@@ -252,7 +252,7 @@
   function setup() {
     var saved = null; try { saved = JSON.parse(localStorage.getItem('moneymap')); } catch (e) {}
     var mins = 40;
-    B.setupForm({ title: 'IF Money Map', lead: 'Get a job, pay your bills, buy assets — and escape the 9-to-5. Learn the English of money.',
+    B.setupForm({ game: 'money', card: 'money-map', home: setup, title: 'IF Money Map', lead: 'Get a job, pay your bills, buy assets — and escape the 9-to-5. Learn the English of money.',
       speakLabel: 'Speaking bonus: +$100 when you explain your decision to the class in English', speakDefault: true,
       extra: '<label class="chk"><input type="checkbox" id="reserve"> Resilient investor: financial freedom also needs two months of emergency savings</label><h3>Game length</h3><div class="seg" id="len">' + [[30, '30 min'], [40, '40 min'], [60, '60 min'], [0, 'No limit']].map(function (x) { return '<button data-v="' + x[0] + '"' + (x[0] === mins ? ' class="on"' : '') + '>' + x[1] + '</button>'; }).join('') + '</div>',
       bind: function () { $('#len').onclick = function (e) { var b = e.target.closest('button'); if (!b) return; mins = +b.dataset.v; this.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); }); }; },
