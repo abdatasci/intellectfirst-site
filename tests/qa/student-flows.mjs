@@ -208,7 +208,7 @@ await step('IF App learner home has coordinated styling; course route does not',
   await pg.goto(BASE + '/app/general/');
   await pg.waitForSelector('#view.if-focus .focus-heading',{timeout:10000});
   assert.equal(await pg.evaluate(() => document.documentElement.scrollWidth - innerWidth),0);
-  assert.deepEqual(await pg.$$eval('.side.nav>a',a=>a.map(x=>x.textContent)),['Learn','Practice','Progress','Account']);
+  assert.deepEqual(await pg.$$eval('.side.nav>a',a=>a.map(x=>x.textContent)),['Learn','Practice','Games','Progress','Account']);
   assert.equal(await pg.locator('.focus-main').count(),1);
   assert.match(await pg.getAttribute('.focus-main','href'),/^#\/lesson\/ge-c1\//);
   await pg.locator('.focus-disclosure summary').last().click();
@@ -259,7 +259,7 @@ await step('Kids and Exams have their own learning paths on phone', async () => 
     await pg.waitForSelector('.focus-main',{timeout:8000});
     assert.equal(await pg.getAttribute('#view','data-learner'),cohort);
     assert.match(await pg.getAttribute('.focus-main','href'),new RegExp('^#/lesson/'+id+'/'));
-    assert.deepEqual(await pg.$$eval('.side.nav>a',a=>a.map(x=>x.textContent)),['Learn','Practice','Progress','Account']);
+    assert.deepEqual(await pg.$$eval('.side.nav>a',a=>a.map(x=>x.textContent)),['Learn','Practice','Games','Progress','Account']);
     assert.equal(await pg.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0);
     if(SHOTS) await pg.screenshot({path:SHOTS+'/'+shotName+'.jpg',type:'jpeg',quality:85});
     await pg.click('.side.nav [data-k="practice"]'); await pg.waitForFunction(() => document.querySelector('.focus-heading h1')?.textContent==='Practise and play');
@@ -278,6 +278,39 @@ await step('imminent verified class gets priority; cancelled or unrelated class 
     await pg.context().close();
   }
   delete FIX.classStu.lessons;
+});
+// Games is a tab of its own in every student layout (director, 30 Dec 2026). Practice and Vocabulary stay separate; archived games stay out.
+await step('Games tab: every student app, screen and language; catalogue, Back, Home, deep link', async () => {
+  const before = writes.length, study = FIX.existing.profile.study;
+  const game = pg => pg.evaluate(() => ({ h: document.querySelector('#view h1')?.textContent, on: document.querySelector('.side.nav [aria-current]')?.dataset.k, over: document.documentElement.scrollWidth - innerWidth,
+    plays: [...new Set([...document.querySelectorAll('#view a[href*="#/play/"]')].map(a => a.getAttribute('href').split('#/play/')[1].split('?')[0]))], arch: IFX_DIR.filter(x => x.s === 'archive').map(x => x.id),
+    cut: [...document.querySelectorAll('.side.nav a')].filter(a => a.scrollWidth > a.clientWidth + 1 || a.getBoundingClientRect().height < 40 || a.getBoundingClientRect().right > innerWidth + 1).map(a => a.textContent) }));
+  for (const [keys, route, least] of [[['ge:B2'], 'general', 12], [['ge:B2'], '', 12], [['be:B2'], 'business', 12], [['ielts'], 'ielts', 12], [['yl:flyers'], 'kids', 5]]) {
+    FIX.existing.profile.study = keys;
+    const at = BASE + '/app/' + (route ? route + '/' : ''), pg = await page('existing', 1440, 900); await pg.goto(at); await pg.waitForSelector('#view.if-focus');
+    for (const [w, h] of [[1440, 900], [1024, 768], [768, 1024], [390, 844], [320, 568]]) {
+      await pg.setViewportSize({ width: w, height: h }); const m = `${route || 'app'} ${w}`, tab = pg.locator('.side.nav [data-k="games"]');
+      assert.equal(await tab.isVisible(), true, m); assert.equal(await tab.textContent(), 'Games'); await tab.click();
+      await pg.waitForSelector('#view .game-grid'); const g = await game(pg);
+      assert.equal(g.h, 'Games', m); assert.equal(g.on, 'games', m); assert.equal(g.over, 0, m + ' sideways'); assert.deepEqual(g.cut, [], m); assert.ok(g.plays.length >= least, m + ' ' + g.plays.length + ' games');
+      assert.deepEqual(g.plays.filter(x => g.arch.includes(x)), [], m + ' archived games'); if (SHOTS && (w === 1440 || w === 390)) await pg.screenshot({ path: `${SHOTS}/games-${route || 'app'}-${w}.jpg`, type: 'jpeg', quality: 75 });
+      await pg.goBack(); await pg.waitForSelector('#view.if-focus .focus-heading'); assert.equal((await game(pg)).on, 'home', m + ' back');
+    }
+    await pg.click('.side.nav [data-k="practice"]'); await pg.waitForFunction(() => document.querySelector('.focus-heading h1')?.textContent === 'Practise and play'); assert.equal((await game(pg)).on, 'practice');
+    await pg.goto('about:blank'); await pg.goto(at + '#/games'); await pg.waitForSelector('.side.nav [data-k="games"][aria-current]'); assert.equal((await game(pg)).h, 'Games', 'deep link');
+    await pg.click('.side.nav [data-k="home"]'); await pg.waitForSelector('#view.if-focus .focus-heading');
+    for (const word of ['Игры', 'Ойындар']) { await pg.click('#lng'); await pg.waitForFunction(w => document.querySelector('.side.nav [data-k="games"]').textContent === w, word); assert.deepEqual((await game(pg)).cut, [], word); }
+    assert.deepEqual(pg.errors, []); await pg.context().close();
+  }
+  FIX.existing.profile.study = study;
+  for (const who of ['classStu', 'parent', 'newAdult']) for (const w of [1440, 768, 390, 320]) {
+    const pg = await page(who, w, 844); await home(pg); const a = pg.locator('.hq-hub-nav [data-section="games"]');
+    assert.equal(await a.isVisible(), true, who + w); assert.equal(await pg.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0, who + w + ' sideways');
+    const box = await a.boundingBox(); assert.ok(box.height >= 40 && box.x >= 0 && box.x + box.width <= w, who + w + ' ' + JSON.stringify(box));
+    if (SHOTS && who === 'classStu') await pg.screenshot({ path: `${SHOTS}/games-account-${w}.jpg`, type: 'jpeg', quality: 75 });
+    await a.click(); await pg.waitForSelector('#view .game-grid'); await pg.goBack(); await pg.waitForSelector('.hq-student-home .hq-hub-nav'); assert.deepEqual(pg.errors, []); await pg.context().close();
+  }
+  assert.equal(writes.length, before, 'nothing saved');
 });
 await browser.close(); srv.close();
 for (const [s, n, d] of log) console.log(`${s.padEnd(4)}  ${n}${d ? '  — ' + d : ''}`);

@@ -12,7 +12,7 @@ import { createHash, randomBytes } from 'node:crypto';
 
 export const TRIES = 3;
 /** The version of me/canvas.js and me/canvas.css. Raise it here, in me/canvas.js and in me/app.js (CVER) with every change of the player. */
-export const PLAYER = '9';
+export const PLAYER = '10';
 /** Every answer names the player that belongs to this server; the page loads it when it has another one (pv = the page's own version).
     Pages from before 29 Dec 2026 send no pv and cannot do that, so there the teacher reads above the task what to do. */
 export function stamp(r, pv, staff) {
@@ -34,6 +34,8 @@ const list = v => Array.isArray(v) ? v : [v];
 const COMMON = ['id', 'type', 'stage', 'title', 'say', 'mins', 'with', 'page', 'img', 'text', 'phrases', 'secs', 'open'];
 const MEDIA = ['kind', 'id', 'src', 'start', 'end', 'title', 'by', 'url', 'captions'];
 const pick = (o, ks) => Object.fromEntries(ks.filter(k => o[k] !== undefined).map(k => [k, o[k]]));
+/** "Play & review", the optional last step: links to IF Games, never to another address. */
+const playOf = l => l.filter(x => /^https:\/\/intellectfirst\.com\/(a|live)\/[\w\-./?=#]*$/.test(x.url)).slice(0, 2).map(x => pick(x, ['name', 'url', 't', 'facts', 'qr']));
 /** Only named fields go out: a field that is not in this list can never reach a student by accident. */
 export function studentStep(st, seed) {
   const s = seed + '|' + st.id, o = pick(st, COMMON);
@@ -49,7 +51,7 @@ export function studentStep(st, seed) {
   if (st.type === 'poll') Object.assign(o, pick(st, ['q', 'options', 'again']));
   if (st.type === 'rank') o.items = mix(st.items, s).map(x => pick(x, ['id', 't']));
   if (st.type === 'roles') Object.assign(o, pick(st, ['size', 'scene', 'task']));
-  if (st.type === 'talk') Object.assign(o, pick(st, ['prompts', 'rounds']));
+  if (st.type === 'talk') { Object.assign(o, pick(st, ['prompts', 'rounds'])); if (st.play) o.play = playOf(st.play); }
   if (st.type === 'write') Object.assign(o, pick(st, ['q', 'words']));
   if (st.type === 'study') o.items = st.items.map(x => pick(x, ['ref', 'what', 'must', 'skip']));
   return o;
@@ -59,6 +61,7 @@ export function studentStep(st, seed) {
 const ONE = ['title', 'say', 'prompts', 'rounds', 'task', 'scene', 'q', 'words', 'secs', 'phrases'];
 const ALONE = { talk: 'Talk about it with your teacher. Then ask your teacher the same questions.', poll: 'Choose one. Then tell your teacher why.', rank: 'Make your own order. Then tell your teacher why the first one is first.', roles: 'You and your teacher have different cards. Read yours, tap “I’m ready”, and then begin.', reveal: 'Say your answer to your teacher before the card turns.' };
 export function forOne(st) {
+  if (st.play) st = { ...st, play: st.play.filter(x => !x.group) };   // a game for a group isn't offered to one student
   if (!['pairs', 'groups', 'class'].includes(st.with) || st.type === 'cover') return st.one ? { ...st, ...pick(st.one, ONE) } : st;
   const o = { ...st, with: 'teacher' }; if (ALONE[st.type]) o.say = ALONE[st.type]; if (st.again) o.say = 'Choose again. Then tell your teacher what changed your mind, or what didn’t.';
   if (st.type === 'talk' && st.rounds && st.rounds.some(r => /partner|pair|group|person|class/i.test(r.t))) o.rounds = st.rounds.map((r, i) => ({ ...r, t: ['First time', 'Second time', 'Third time'][i] || 'Time ' + (i + 1) }));
@@ -218,7 +221,7 @@ export async function canvas(ctx, body, want = {}) {
   const id = open.v.lesson, L = await lessons.get(id), sk = K.s(cls, id); if (!L) { if (hw) throw no('lesson', 404); return { open: false }; }
   const raw = L.lesson.steps, keyOf = st => L.key.steps[st.id] || {}, find = x => { const i = raw.findIndex(s => s.id === x); if (i < 0) throw no('step', 404); return i; };
   let S = (await store.get(sk) || {}).v; if (!S) throw no('lesson', 404); let steps = S.single ? raw.map(forOne) : raw;
-  if (want.media) { const st = me.staff ? steps : steps.filter((s, i) => !hw && i <= S.max || (S.home || {})[s.id]); if (!st.some(s => s.img === want.media || (s.listen && s.listen.audio === want.media) || (s.media && s.media.kind === 'podcast' && s.media.src === want.media) || (s.left || []).some(x => x.img === want.media || x.audio === want.media))) throw no('missing', 404); return { media: await lessons.media(id, want.media) }; }
+  if (want.media) { const st = me.staff ? steps : steps.filter((s, i) => !hw && i <= S.max || (S.home || {})[s.id]); if (!st.some(s => s.img === want.media || (s.play || []).some(x => x.qr === want.media) || (s.listen && s.listen.audio === want.media) || (s.media && s.media.kind === 'podcast' && s.media.src === want.media) || (s.left || []).some(x => x.img === want.media || x.audio === want.media))) throw no('missing', 404); return { media: await lessons.media(id, want.media) }; }
   const people = async () => (await Promise.all((await store.list(`a/${S.sid}/`)).map(async k => { const r = await store.get(k); return r && { uid: k.split('/').pop(), ...r.v }; }))).filter(Boolean).sort((a, b) => (a.first - b.first) || (a.uid < b.uid ? -1 : 1));
 
   /* ----- the teacher ----- */
