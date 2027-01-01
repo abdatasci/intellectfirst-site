@@ -43,7 +43,7 @@
     var m = /^ge-(a1|a2|b1|b2|c1)$/.exec(c.id || ''), lab = m && BY['ifge-' + m[1]];
     if (!lab || labParent(lab) !== c || ownLocked(lab)) return '';
     var s = courseStats(lab);
-    return '<details class="focus-disclosure" data-lab="' + esc(lab.id) + '" style="margin:6px 0 12px"><summary>Activity Lab ' + esc(c.level) + ' · ' + s.d + ' / ' + s.n + ' done</summary><a class="focus-link" href="#/course/' + esc(lab.id) + '">Earlier video lessons: articles, podcasts and films →</a><p class="note">Optional. Your earlier progress is kept here and is counted separately from the course.</p></details>';
+    return '<details class="focus-disclosure" data-lab="' + esc(lab.id) + '" style="margin:6px 0 12px"><summary>Activity Lab ' + esc(c.level) + ' · ' + s.d + ' / ' + s.n + ' ' + L10('done') + '</summary><a class="focus-link" href="#/course/' + esc(lab.id) + '">' + L10('Earlier video lessons: articles, podcasts and films') + ' →</a><p class="note">' + L10('Optional. Your earlier progress is kept here and is counted separately from the course.') + '</p></details>';
   }
   function catalogueExtra(c) {
     var extra = c.id === 'ifge-c1' || (ONE_COURSE && c.id === 'ge-c1') ? BY['ifge-c1x'] : null;

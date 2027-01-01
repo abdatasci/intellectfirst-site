@@ -48,6 +48,9 @@ window.IFShellText = {
   'Attend your lessons (in class or online), do your homework and use the app at least 3 days a week to keep everything free.': ['Посещайте уроки (в классе или онлайн), делайте домашние задания и занимайтесь в приложении хотя бы 3 дня в неделю, чтобы всё оставалось бесплатным.', 'Бәрі тегін болып қалуы үшін сабаққа қатысыңыз (сыныпта немесе онлайн), үй жұмысын орындаңыз және аптасына кемінде 3 күн қолданбада жаттығыңыз.'],
   /* Learn, courses, progress */
   'Optional C1 practice': ['Дополнительная практика C1', 'Қосымша C1 жаттығуы'], 'lessons completed': ['уроков пройдено', 'сабақ аяқталды'],
+  'done': ['пройдено', 'аяқталды'],
+  'Earlier video lessons: articles, podcasts and films': ['Прежние видеоуроки: статьи, подкасты и фильмы', 'Бұрынғы бейнесабақтар: мақалалар, подкасттар және фильмдер'],
+  'Optional. Your earlier progress is kept here and is counted separately from the course.': ['По желанию. Ваш прежний прогресс сохранён здесь и считается отдельно от курса.', 'Міндетті емес. Бұрынғы нәтижеңіз осында сақталған және курстан бөлек есептеледі.'],
   'Articles, podcasts and videos. Your earlier progress is preserved.': ['Статьи, подкасты и видео. Ваш прогресс сохранён.', 'Мақалалар, подкасттар және бейнелер. Бұрынғы нәтижеңіз сақталған.'],
   'English File · class companion. Your previous progress is kept.': ['English File: материалы к урокам в классе. Ваш прогресс сохранён.', 'English File: сыныптағы сабаққа қосымша. Бұрынғы нәтижеңіз сақталған.'],
   'IELTS: four skills': ['IELTS: четыре навыка', 'IELTS: төрт дағды'],
@@ -86,7 +89,7 @@ window.IFShellText = {
   'New adventure': ['Новое приключение', 'Жаңа шытырман оқиға'], 'Exam': ['Экзамен', 'Емтихан'], 'Kids': ['Дети', 'Балалар'],
   'Level:': ['Уровень:', 'Деңгей:'], 'All levels': ['Все уровни', 'Барлық деңгей'],
   /* what each game and vocabulary set is */
-  "Choose your level and topic and play straight away; in class, join your teacher's game": ['Выберите уровень и тему и сразу играйте; в классе присоединяйтесь к игре учителя', 'Деңгей мен тақырыпты таңдап, бірден ойнаңыз; сыныпта мұғалімнің ойынына қосылыңыз'],
+  'Join a class game with a PIN, or practise on your own with quick questions': ['Присоединитесь к игре класса по PIN-коду или тренируйтесь сами с короткими вопросами', 'Сынып ойынына PIN арқылы қосылыңыз немесе қысқа сұрақтармен өзіңіз жаттығыңыз'],
   'Mafia on your phones: a secret card for every player, silent night moves, speaking phrases and votes. Host a game or join with a PIN': ['Мафия на телефонах: тайная карта каждому игроку, ночные ходы, фразы для обсуждения и голосование. Создайте игру или войдите по PIN', 'Телефондағы мафия: әр ойыншыға құпия карта, түнгі жүрістер, сөйлесу тіркестері және дауыс беру. Ойын ашыңыз немесе PIN арқылы қосылыңыз'],
   'Detective cases on your phones: a character card for every player, a notebook, clues on a timer and a final accusation. Host, join with a PIN, or solve a case alone': ['Детективные дела на телефонах: карта персонажа каждому игроку, блокнот, улики по таймеру и обвинение. Создайте игру, войдите по PIN или расследуйте сами', 'Телефондағы детектив істер: әр ойыншыға кейіпкер картасы, дәптер, уақытпен берілетін айғақтар және соңғы айыптау. Ойын ашыңыз, PIN арқылы қосылыңыз немесе өзіңіз шешіңіз'],
   'Everyone gets the same secret place except the spy. Ask each other questions in English to find the spy. One phone, passed round': ['Все знают тайное место, кроме шпиона. Задавайте вопросы на английском, чтобы его найти. Один телефон на всех', 'Тыңшыдан басқаның бәрі құпия орынды біледі. Тыңшыны табу үшін ағылшынша сұрақ қойыңыз. Бәріне бір телефон'],
