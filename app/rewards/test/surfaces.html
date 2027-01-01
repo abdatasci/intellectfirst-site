@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The same points in every app · test version</title><meta name="robots" content="noindex"><link rel="icon" href="/brand/favicon-64.png">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f1e7;color:#14213d;font:16px/1.5 Inter,system-ui,sans-serif}main{max-width:980px;margin:0 auto;padding:22px 16px 90px}h1{font:600 32px/1.15 Fraunces,Georgia,serif;margin:0 0 6px}h2{font:600 20px/1.2 Fraunces,Georgia,serif;margin:0 0 8px}p{margin:6px 0 12px;color:#46556a}a{color:#0b2545}
+.test{background:#0b2545;color:#fff;border-radius:14px;padding:10px 16px;margin-bottom:18px;font-weight:600}#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}section{background:#fff;border:1px solid #e2e6e8;border-radius:22px;padding:20px}.big{font:600 40px/1 Fraunces,Georgia,serif}.local{background:transparent;border-style:dashed;margin-top:14px}small{color:#56657a}
+</style></head><body><main><div class="test">Test version. Made-up people only. No real student, payment or message is used.</div><h1>The same points in every app</h1><p id="who"></p><div id="cards" aria-live="polite"></div>
+<section class="local"><h2>XP on this device</h2><div id="xp"></div><p>Counted by this browser only. XP is for fun: it is not part of the checked points above and never becomes money.</p></section><p><a href="./">Back to the test page</a></p></main>
+<script src="../client.js"></script><script>
+/* Each card asks the server on its own, as a separate app would. The made-up person comes from the signed test token of this tab; the real apps have only the sign-in. */
+(function () {
+  var had = {}, $ = function (s) { return document.querySelector(s); }; try { had = JSON.parse(sessionStorage.getItem('ifr-test')) || {}; } catch (e) {}
+  var send = function (url, o) { o.headers = Object.assign({}, o.headers, { 'X-IF-Demo': had.token || '' }); return fetch(url, o); }, TEXT = { off: 'Not open. This page works on test versions only.', 'signed-out': 'Open the test page first and choose a student.', none: 'Only students have points. Choose a student on the test page.', error: 'Could not load the points. Please try again.' };
+  ['IF English', 'IF Kids', 'IELTS Centre', 'IF Games'].forEach(async function (app) {
+    var c = document.createElement('section'); c.innerHTML = '<h2></h2><div class="big">…</div><p></p>'; c.querySelector('h2').textContent = app; $('#cards').append(c);
+    var r = await IFRewards(send).me(), ok = r.state === 'ok', d = r.data; c.dataset.state = r.state;
+    c.querySelector('.big').textContent = ok ? d.points.balance : ''; c.querySelector('p').textContent = ok ? 'checked practice points · streak: ' + d.streak.days + (d.streak.days === 1 ? ' day' : ' days') : TEXT[r.state]; if (ok) $('#who').textContent = d.learner.name;
+  });
+  var xp = 0; try { xp = Math.max(0, Math.round(+(JSON.parse(localStorage.getItem('ifx.v1')) || {}).xp || 0)); } catch (e) {} $('#xp').textContent = xp + ' XP';
+})();
+</script></body></html>
