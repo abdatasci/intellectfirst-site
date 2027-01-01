@@ -1,0 +1,601 @@
+{
+ "version": 1,
+ "levels": [
+  {
+   "id": "A1",
+   "name": "Beginner",
+   "c": "#e8553d",
+   "books": [
+    {
+     "id": "a1-fox",
+     "t": "The Fox and the Grapes",
+     "src": "Retold from Aesop",
+     "p": [
+      "It is a hot day. A fox walks in the field. He is hungry. He sees a tree. On the tree there are big grapes. The grapes are purple and sweet.",
+      "\"I want those grapes,\" says the fox. He jumps. He cannot get them. He jumps again. No grapes. He jumps and jumps. He is very tired now.",
+      "The fox sits down. He looks at the grapes. \"They are not sweet,\" he says. \"They are sour. I do not want them.\" Then he walks away. But the grapes are sweet. The fox is not honest with himself."
+     ],
+     "g": {
+      "hungry": "wanting food",
+      "grapes": "small round fruit that grows in groups",
+      "sour": "not sweet, like a lemon",
+      "honest": "telling the truth"
+     },
+     "q": [
+      [
+       "Why does the fox jump?",
+       [
+        "To get the grapes",
+        "To play a game",
+        "To catch a bird"
+       ],
+       0
+      ],
+      [
+       "Can the fox get the grapes?",
+       [
+        "Yes",
+        "No",
+        "Only one"
+       ],
+       1
+      ],
+      [
+       "What does the fox say at the end?",
+       [
+        "The grapes are sour",
+        "The grapes are big",
+        "I am happy"
+       ],
+       0
+      ]
+     ]
+    },
+    {
+     "id": "a1-morning",
+     "t": "Amina's Morning",
+     "src": "Original story",
+     "p": [
+      "Amina gets up at six o'clock. She opens the window. The sky is blue. She washes her face and she prays. Then she makes tea.",
+      "Her little brother, Omar, is still in bed. \"Omar, get up!\" she says. \"It is time for school.\" Omar is slow. He cannot find his shoes. Amina finds them under the table.",
+      "They eat bread and eggs together. At seven o'clock they walk to school. Amina likes school. Her favourite lesson is English. Today she has a test. She is a little nervous, but she is ready."
+     ],
+     "g": {
+      "slow": "not fast",
+      "favourite": "the one you like best",
+      "nervous": "a little afraid or worried"
+     },
+     "q": [
+      [
+       "What time does Amina get up?",
+       [
+        "Six o'clock",
+        "Seven o'clock",
+        "Eight o'clock"
+       ],
+       0
+      ],
+      [
+       "Where are Omar's shoes?",
+       [
+        "Under the table",
+        "In the bed",
+        "At school"
+       ],
+       0
+      ],
+      [
+       "What is Amina's favourite lesson?",
+       [
+        "Maths",
+        "English",
+        "Art"
+       ],
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "A2",
+   "name": "Elementary",
+   "c": "#e9962b",
+   "books": [
+    {
+     "id": "a2-lion",
+     "t": "The Lion and the Mouse",
+     "src": "Retold from Aesop",
+     "p": [
+      "One afternoon, a big lion was sleeping under a tree. A small mouse ran across his face, and the lion woke up. He was angry. He caught the mouse in his huge paw.",
+      "\"Please don't eat me!\" cried the mouse. \"Let me go, and one day I will help you.\" The lion laughed. \"How can a tiny mouse help a king like me?\" But he opened his paw, and the mouse ran away.",
+      "A few weeks later, some hunters came to the forest. They put a strong net on the ground, and the lion walked into it. He tried to get out, but he couldn't. He roared loudly.",
+      "The little mouse heard him. She ran to the net and started to bite the ropes. She worked for a long time. Finally, the lion was free. \"You laughed at me,\" said the mouse, \"but now you know. Small friends can be great friends.\""
+     ],
+     "g": {
+      "paw": "an animal's foot",
+      "hunters": "people who catch and kill animals",
+      "net": "material with holes, used to catch animals",
+      "roared": "made the loud sound of a lion"
+     },
+     "q": [
+      [
+       "Why was the lion angry?",
+       [
+        "The mouse woke him up",
+        "He was hungry",
+        "Hunters came"
+       ],
+       0
+      ],
+      [
+       "How did the lion get into trouble?",
+       [
+        "He fell in a river",
+        "He walked into a net",
+        "He fought another lion"
+       ],
+       1
+      ],
+      [
+       "How did the mouse help?",
+       [
+        "She called other lions",
+        "She bit the ropes",
+        "She brought food"
+       ],
+       1
+      ]
+     ]
+    },
+    {
+     "id": "a2-phone",
+     "t": "The Lost Phone",
+     "src": "Original story",
+     "p": [
+      "Last Saturday, Daniel took the bus to the city centre. He wanted to buy a birthday present for his mother. He visited three shops and finally chose a green scarf. It was soft and not too expensive.",
+      "On the bus home, he wanted to call his sister. He put his hand in his pocket. His phone wasn't there! He checked his bag and his jacket. Nothing. Daniel felt sick. All his photos were on that phone.",
+      "He got off the bus and walked back to the shops. In the second shop, the woman at the counter smiled at him. \"Are you looking for this?\" she asked. She was holding his phone. \"You left it next to the scarves.\"",
+      "Daniel was so happy that he bought a second present: a box of chocolates for the kind shop assistant."
+     ],
+     "g": {
+      "present": "a gift",
+      "scarf": "something you wear around your neck",
+      "counter": "the long table in a shop where you pay",
+      "assistant": "a person who works in a shop"
+     },
+     "q": [
+      [
+       "What did Daniel buy for his mother?",
+       [
+        "A scarf",
+        "A phone",
+        "Chocolates"
+       ],
+       0
+      ],
+      [
+       "Where was the phone?",
+       [
+        "On the bus",
+        "In his bag",
+        "In the second shop"
+       ],
+       2
+      ],
+      [
+       "What did he give the shop assistant?",
+       [
+        "Money",
+        "Chocolates",
+        "Flowers"
+       ],
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B1",
+   "name": "Intermediate",
+   "c": "#2f9e62",
+   "books": [
+    {
+     "id": "b1-magi",
+     "t": "The Gift of the Magi",
+     "src": "Retold from O. Henry (1905)",
+     "p": [
+      "Della counted her money three times. One dollar and eighty-seven cents. That was all, and tomorrow was Christmas. She wanted to buy a beautiful present for her husband, Jim, but they were poor, and she had been saving for months.",
+      "Della and Jim had two treasures. One was Jim's gold watch, which had belonged to his father and grandfather. The other was Della's hair. It was long and brown, and it fell below her knees like a waterfall.",
+      "Della looked in the mirror for a long time. Then she put on her old jacket and went out. She stopped at a shop with a sign: \"Hair of all kinds.\" Twenty minutes later, she had twenty dollars and very short hair. With the money, she bought a simple gold chain for Jim's watch.",
+      "When Jim came home, he stared at her strangely. \"You cut your hair?\" he asked quietly. Then he gave her a small package. Inside were two beautiful combs for long hair. He had sold his watch to buy them.",
+      "They had given each other their greatest treasures. And, the story says, they were the wisest givers of all."
+     ],
+     "g": {
+      "treasures": "very valuable things",
+      "chain": "a line of metal rings joined together",
+      "stared": "looked at something for a long time",
+      "combs": "things for holding or tidying hair"
+     },
+     "q": [
+      [
+       "Why did Della sell her hair?",
+       [
+        "To buy Jim a present",
+        "Because it was too long",
+        "To pay the rent"
+       ],
+       0
+      ],
+      [
+       "What did Jim sell?",
+       [
+        "His coat",
+        "His watch",
+        "His books"
+       ],
+       1
+      ],
+      [
+       "What is the main idea of the story?",
+       [
+        "Money brings happiness",
+        "Love means giving what you value most",
+        "Never cut your hair"
+       ],
+       1
+      ]
+     ]
+    },
+    {
+     "id": "b1-league",
+     "t": "The Red-Headed League",
+     "src": "Retold from Arthur Conan Doyle (1891)",
+     "p": [
+      "One autumn morning, a large man with bright red hair came to see Sherlock Holmes in Baker Street. His name was Jabez Wilson, and he owned a small shop in London.",
+      "\"Mr Holmes,\" he began, \"something very strange has happened to me.\" Two months earlier, his young assistant had shown him an advertisement in a newspaper. It said that a rich organisation called the Red-Headed League wanted a man with red hair for an easy job. The pay was four pounds a week.",
+      "Wilson got the job. Every day, from ten until two, he sat in an empty office and copied an encyclopaedia by hand. He was not allowed to leave the room. For eight weeks, everything went well. Then, that morning, he found a card on the locked door: \"The Red-Headed League has ended.\"",
+      "Holmes listened carefully, smiling. \"Tell me about this assistant,\" he said. \"He works for half the normal pay, I think? And he spends a lot of time in your cellar?\" Wilson looked surprised. \"Yes, but how did you know?\" Holmes did not answer. He was already thinking about the bank on the next street."
+     ],
+     "g": {
+      "advertisement": "a public notice that sells something or offers a job",
+      "organisation": "a group of people with a shared purpose",
+      "encyclopaedia": "a book with information on many subjects",
+      "cellar": "a room under a house"
+     },
+     "q": [
+      [
+       "What did Wilson do in the office?",
+       [
+        "Copied a book by hand",
+        "Counted money",
+        "Sold hats"
+       ],
+       0
+      ],
+      [
+       "What happened after eight weeks?",
+       [
+        "He got more pay",
+        "The League closed",
+        "Holmes visited the office"
+       ],
+       1
+      ],
+      [
+       "What does Holmes seem to suspect?",
+       [
+        "Wilson is lying",
+        "The assistant has a secret plan",
+        "The League is real"
+       ],
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B2",
+   "name": "Upper intermediate",
+   "c": "#2b7fc8",
+   "books": [
+    {
+     "id": "b2-heart",
+     "t": "The Tell-Tale Heart",
+     "src": "Retold from Edgar Allan Poe (1843)",
+     "p": [
+      "You think I am mad. Mad men know nothing, but I planned everything with great care, and that is why you must believe I am sane.",
+      "I lived with an old man. I loved him; he had never hurt me, and I did not want his money. It was his eye. One of his eyes was pale blue, with a thin film over it, like the eye of a vulture. Whenever it looked at me, my blood ran cold, and slowly I decided to free myself from that eye forever.",
+      "Every night for a week, at midnight, I opened his door, so slowly that it took me an hour to put my head inside. Every night the eye was closed, so I could not act. On the eighth night, the old man woke and sat up in the dark. I heard a low sound, like a watch wrapped in cotton: the beating of his heart. It grew louder and louder, until I was afraid the neighbours would hear it. I acted.",
+      "When the police arrived at four o'clock, I calmly showed them the house and invited them to sit in the old man's room. I was perfectly at ease. But soon I heard it again, that low, dull, quick sound, growing louder. Why did they not hear it? They were laughing at my fear. I could bear it no longer. \"Enough!\" I screamed. \"Tear up the floor! It is the beating of his hideous heart!\""
+     ],
+     "g": {
+      "sane": "mentally healthy; not mad",
+      "vulture": "a large bird that eats dead animals",
+      "bear": "(here) accept something unpleasant",
+      "hideous": "extremely ugly or frightening"
+     },
+     "q": [
+      [
+       "Why does the narrator turn against the old man?",
+       [
+        "For his money",
+        "Because of his eye",
+        "Because the man hurt him"
+       ],
+       1
+      ],
+      [
+       "Why could he not act for seven nights?",
+       [
+        "The door was locked",
+        "The eye was closed",
+        "The police were there"
+       ],
+       1
+      ],
+      [
+       "What makes him confess?",
+       [
+        "The police find evidence",
+        "He hears a beating heart",
+        "The old man's ghost"
+       ],
+       1
+      ]
+     ]
+    },
+    {
+     "id": "b2-bags",
+     "t": "The Merchant's Two Bags",
+     "src": "Inspired by Aesop's The Two Bags",
+     "p": [
+      "There was once a merchant in Baghdad who carried two bags wherever he went. In the bag on his front he put the faults of other people, so that he could see them all day long. In the bag on his back he put his own faults, where he never had to look at them.",
+      "For years he lived like this, and he became bitter. Every neighbour seemed careless, every customer dishonest, every friend disappointing. He could not understand why people avoided him.",
+      "One day he visited an old scholar who was famous for his patience. The merchant complained for an hour while the scholar poured tea and said nothing. Finally the merchant asked, \"How do you stay so calm in a world full of fools?\"",
+      "The scholar smiled. \"I carry two bags, like you,\" he said. \"But I wear them the other way round. My own faults hang in front of me, so I am busy enough fixing them. Other people's faults hang behind me, and God, who sees everything, can deal with them.\"",
+      "The merchant walked home slowly. That night, for the first time in years, he turned his bags around. It was heavier at first, but within a month his neighbours were greeting him again."
+     ],
+     "g": {
+      "merchant": "a person who buys and sells goods",
+      "faults": "weaknesses or mistakes in a person",
+      "bitter": "angry and disappointed for a long time",
+      "avoided": "stayed away from"
+     },
+     "q": [
+      [
+       "Where did the merchant keep his own faults?",
+       [
+        "In front of him",
+        "On his back",
+        "At home"
+       ],
+       1
+      ],
+      [
+       "How did the merchant feel about other people?",
+       [
+        "Grateful",
+        "Disappointed and bitter",
+        "Afraid"
+       ],
+       1
+      ],
+      [
+       "What changed when he turned the bags around?",
+       [
+        "He became rich",
+        "His neighbours greeted him again",
+        "He moved away"
+       ],
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C1",
+   "name": "Advanced",
+   "c": "#6a4fd0",
+   "books": [
+    {
+     "id": "c1-war",
+     "t": "The Art of War: Laying Plans",
+     "src": "Sun Tzu, translated by Lionel Giles (1910)",
+     "p": [
+      "Sun Tzu said: The art of war is of vital importance to the State. It is a matter of life and death, a road either to safety or to ruin. Hence it is a subject of inquiry which can on no account be neglected.",
+      "The art of war, then, is governed by five constant factors, to be taken into account in one's deliberations, when seeking to determine the conditions obtaining in the field. These are: the Moral Law; Heaven; Earth; the Commander; method and discipline.",
+      "The Moral Law causes the people to be in complete accord with their ruler, so that they will follow him regardless of their lives, undismayed by any danger. Heaven signifies night and day, cold and heat, times and seasons. Earth comprises distances, great and small; danger and security; open ground and narrow passes; the chances of life and death.",
+      "The Commander stands for the virtues of wisdom, sincerity, benevolence, courage and strictness. By method and discipline are to be understood the marshaling of the army in its proper subdivisions, the graduations of rank among the officers, the maintenance of roads by which supplies may reach the army, and the control of military expenditure."
+     ],
+     "g": {
+      "deliberations": "careful thinking and discussion before deciding",
+      "accord": "agreement",
+      "undismayed": "not discouraged or afraid",
+      "benevolence": "kindness and the wish to do good",
+      "expenditure": "money that is spent"
+     },
+     "q": [
+      [
+       "How many constant factors govern the art of war?",
+       [
+        "Three",
+        "Five",
+        "Seven"
+       ],
+       1
+      ],
+      [
+       "What does \"Heaven\" signify?",
+       [
+        "The gods",
+        "Night and day, cold and heat, seasons",
+        "The ruler's family"
+       ],
+       1
+      ],
+      [
+       "Which is NOT listed as a commander's virtue?",
+       [
+        "Courage",
+        "Wealth",
+        "Sincerity"
+       ],
+       1
+      ]
+     ]
+    },
+    {
+     "id": "c1-worry",
+     "t": "Why We Worry",
+     "src": "Original essay",
+     "p": [
+      "Worry is a strange kind of work. It feels productive, as if by turning a problem over and over we were somehow solving it, yet most of the time it leaves us exactly where we started, only more tired. Psychologists describe this as rumination: a loop of repetitive thinking that focuses on what might go wrong rather than on what we can actually do.",
+      "Part of the reason worry is so persistent is that it offers an illusion of control. If I worry about an exam, I feel as though I am preparing for it, even when I am not opening a book. The anxious mind confuses attention with action.",
+      "Many traditions recognised this trap long before modern psychology gave it a name. Contemplative writers, Muslim, Christian and Stoic alike, drew a firm line between effort and outcome: we are responsible for doing our part sincerely, and then we must let go of results that were never ours to command. In Islamic thought this balance is captured in the idea of tawakkul, often summarised in the saying, \"Tie your camel, then trust in God.\"",
+      "Practically, this suggests a simple discipline. When a worry arrives, ask two questions. Is there something I can do about this today? If so, do it, however small the step. If not, the worry is no longer a plan; it is only noise, and it can be set down."
+     ],
+     "g": {
+      "rumination": "thinking about the same problem again and again",
+      "persistent": "continuing for a long time",
+      "illusion": "something that seems real but is not",
+      "contemplative": "given to deep, quiet thought",
+      "tawakkul": "(Arabic) trust in God after making your own effort"
+     },
+     "q": [
+      [
+       "According to the text, why does worry persist?",
+       [
+        "It solves problems",
+        "It gives an illusion of control",
+        "It is enjoyable"
+       ],
+       1
+      ],
+      [
+       "What line did contemplative traditions draw?",
+       [
+        "Between rich and poor",
+        "Between effort and outcome",
+        "Between mind and body"
+       ],
+       1
+      ],
+      [
+       "What should you do if nothing can be done today?",
+       [
+        "Worry more carefully",
+        "Set the worry down",
+        "Ask a friend to worry"
+       ],
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C2",
+   "name": "Mastery",
+   "c": "#25282f",
+   "books": [
+    {
+     "id": "c2-morning",
+     "t": "Meditations: Begin the Morning",
+     "src": "Marcus Aurelius, translated by George Long (1862)",
+     "p": [
+      "Begin the morning by saying to thyself, I shall meet with the busy-body, the ungrateful, arrogant, deceitful, envious, unsocial. All these things happen to them by reason of their ignorance of what is good and evil.",
+      "But I who have seen the nature of the good that it is beautiful, and of the bad that it is ugly, and the nature of him who does wrong, that it is akin to me, not only of the same blood or seed, but that it participates in the same intelligence and the same portion of the divinity, I can neither be injured by any of them, for no one can fix on me what is ugly, nor can I be angry with my kinsman, nor hate him.",
+      "For we are made for co-operation, like feet, like hands, like eyelids, like the rows of the upper and lower teeth. To act against one another then is contrary to nature; and it is acting against one another to be vexed and to turn away."
+     ],
+     "g": {
+      "busy-body": "a person who interferes in other people's affairs",
+      "deceitful": "dishonest; trying to trick people",
+      "akin": "related; of the same kind",
+      "kinsman": "a relative",
+      "vexed": "annoyed or irritated"
+     },
+     "q": [
+      [
+       "Why do people behave badly, according to Marcus?",
+       [
+        "They are evil by nature",
+        "They are ignorant of good and evil",
+        "They are poor"
+       ],
+       1
+      ],
+      [
+       "Why can the wrongdoer not injure him?",
+       [
+        "He is the emperor",
+        "No one can fix what is ugly on him",
+        "He avoids such people"
+       ],
+       1
+      ],
+      [
+       "What image does he use for co-operation?",
+       [
+        "A river",
+        "Feet, hands, eyelids and teeth",
+        "An army"
+       ],
+       1
+      ]
+     ]
+    },
+    {
+     "id": "c2-discipline",
+     "t": "The Discipline of Small Things",
+     "src": "Original essay",
+     "p": [
+      "We tend to imagine self-discipline as a dramatic act of will: the athlete grinding through the final mile, the scholar burning the midnight oil. Such images are flattering, but they are misleading. Discipline is less a matter of heroic resistance than of quiet arrangement, of shaping one's days so thoroughly that the right action becomes the path of least resistance.",
+      "Consider how rarely we fail through a single catastrophic choice. Far more often, we erode our intentions through a thousand negligible concessions: the five minutes that become fifty, the postponed prayer, the unread page. Each concession is trivial; their accumulation is not. Al-Ghazali, writing near the end of the eleventh century, compared the training of the self to the training of a young animal: neither brutality nor indulgence succeeds, only patient, gradual habituation.",
+      "There is a liberating corollary to this. If character is built from small things, then no day is too insignificant to matter, and no failure too large to be repaired. One does not need to become a different person by Monday; one needs only to keep the next small promise. Consistency, not intensity, is what compounds.",
+      "The paradox, then, is that the most profound transformations are assembled from the most unremarkable materials."
+     ],
+     "g": {
+      "erode": "slowly wear away",
+      "negligible": "so small that it does not matter",
+      "concessions": "small things you allow or give up",
+      "habituation": "the process of making something a habit",
+      "corollary": "a result that follows naturally from an idea"
+     },
+     "q": [
+      [
+       "How does the author redefine discipline?",
+       [
+        "Heroic resistance",
+        "Quiet arrangement of one’s days",
+        "Strict punishment"
+       ],
+       1
+      ],
+      [
+       "How do we usually fail, according to the text?",
+       [
+        "Through one catastrophic choice",
+        "Through many small concessions",
+        "Through bad luck"
+       ],
+       1
+      ],
+      [
+       "What compounds, according to the essay?",
+       [
+        "Intensity",
+        "Consistency",
+        "Talent"
+       ],
+       1
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
