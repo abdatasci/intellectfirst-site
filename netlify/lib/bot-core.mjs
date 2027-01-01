@@ -413,11 +413,6 @@ function homeworkLesson(h, cls, now, changes) {
 }
 /** The 3-hour homework reminder is on (director, 30 Dec 2026). To go back to the 5-hour one: Netlify variable HOMEWORK_REMINDERS_3H = off. */
 export const homework3h = () => process.env.HOMEWORK_REMINDERS_3H !== 'off';
-/** Automatic payment reminders to students and parents are PAUSED (director, 1 Jan 2027, until he says otherwise): monthly fees,
-    packages (7 and 3 days before) and his private students' packages. To turn them back on: Netlify variable PAYMENT_REMINDERS = on, then
-    a new deploy. Receipts, Kaspi confirmations, what staff send by hand and the staff's own lists are not affected. */
-export const payReminders = () => process.env.PAYMENT_REMINDERS === 'on';
-export const isPayReminder = r => /^pay/.test(r.kind);
 /** Mark these reminders as sent, before sending them: items = [[who, key], …] → the ones nobody has taken yet. The list is
     saved only if it has not changed meanwhile, so two runs at the same moment never both get the same reminder. */
 export async function claimSent(month, items) {

@@ -15,7 +15,7 @@ import { waReady, waSend, waState, waNumber } from '../lib/whatsapp.mjs';
 import KB from '../lib/public-kb.json';
 import {
   S, U, doc, getProfile, contextFor, reply, allow, tg, tgToken, tgSecret, tgSend, getLinks, saveLinks, uidsByStudent,
-  dueReminders, homework3h, payReminders, isPayReminder, reminderText, local, ymd, upcomingLessons, payStatus, SCHOOL
+  dueReminders, homework3h, reminderText, local, ymd, upcomingLessons, payStatus, SCHOOL
 } from '../lib/bot-core.mjs';
 
 import { isMember } from '../lib/access.mjs';
@@ -194,7 +194,6 @@ export default wall(async (req, context) => {
       const wasSent = async (t, r) => { const mk = ymd(new Date(t)).slice(0, 7); sentDocs[mk] = sentDocs[mk] || (await S().get(`bot/sent/${mk}`, { type: 'json' })) || {}; return (sentDocs[mk][r.uid || 'sid:' + r.studentId] || []).includes(r.key); };
       for (let t = start; t < start + 48 * 3600000; t += 15 * 60000) {
         for (const r of dueReminders({ students, classes, homework, now: new Date(t), hw3h: homework3h() })) {
-          if (isPayReminder(r) && !payReminders()) continue;   // paused
           const k = (r.uid || r.studentId) + r.key; if (seen.has(k)) continue; seen.add(k);
           if (await wasSent(t, r)) continue;
           const s = students.find(x => x.id === r.studentId);

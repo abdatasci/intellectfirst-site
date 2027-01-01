@@ -1,13 +1,13 @@
 // Every 15 minutes: lesson reminders (evening before, 2 hours before), homework (evening before and 3 hours before the lesson), tests
-// (evening before and that morning) and tuition reminders (3 days before, due day, 3 days overdue; held back while a
-// receipt waits for confirmation; all payment reminders are PAUSED since 1 Jan 2027, see payReminders() in bot-core.mjs). Saved as website notifications for students with an account, sent on Telegram to students who
+// (evening before and that morning) and tuition reminders (3 days before, due day, 3 days overdue; paused while a
+// receipt waits for confirmation). Saved as website notifications for students with an account, sent on Telegram to students who
 // connected the bot, and on WhatsApp to the student's (and parent's) phone number from IF Admin.
 const JOIN = {
   en: ["💻 Can't come in person? You can join this lesson online.", '💻 Join online'],
   ru: ['💻 Не получается прийти? К занятию можно подключиться онлайн.', '💻 Подключиться онлайн'],
   kk: ['💻 Келе алмайсыз ба? Сабаққа онлайн қосылуға болады.', '💻 Онлайн қосылу'],
 };
-import { S, doc, getLinks, getProfile, uidsByStudent, loadChanges, dueReminders, homework3h, payReminders, isPayReminder, claimSent, reminderText, tgSend, tgToken, tg, tgSecret, addNote, ymd, hidePrivate, isPrivateClass, DIRECTOR_TID, money } from '../lib/bot-core.mjs';
+import { S, doc, getLinks, getProfile, uidsByStudent, loadChanges, dueReminders, homework3h, claimSent, reminderText, tgSend, tgToken, tg, tgSecret, addNote, ymd, hidePrivate, isPrivateClass, DIRECTOR_TID, money } from '../lib/bot-core.mjs';
 import { waReady, waSend, waNumber } from '../lib/whatsapp.mjs';
 import { loadHomework } from '../lib/homework.mjs';
 import { migrate } from '../lib/migrate.mjs';
@@ -85,8 +85,7 @@ export default async () => {
   const whoOf = r => r.uid || 'sid:' + r.studentId;
   // the 5-hour and the 3-hour homework reminder are the same reminder: whoever got one before the change does not get the other
   const twin = r => r.kind === 'hw3h' ? `h:5:${r.hw.id}:${r.hw.lessonAt}` : r.kind === 'hw5h' ? `h:3:${r.hw.id}:${r.hw.due}:${r.hw.at}` : '';
-  const payOn = payReminders();   // off: nothing about payment goes to students or parents; the director still gets his own copies below
-  const todo = due.filter(r => { if (!payOn && isPayReminder(r)) return false; const l = sent[whoOf(r)] || []; return !l.includes(r.key) && !l.includes(twin(r)); });
+  const todo = due.filter(r => { const l = sent[whoOf(r)] || []; return !l.includes(r.key) && !l.includes(twin(r)); });
   // ten at a time: marked as sent first, then sent, so that a second run at the same moment or a run that stops halfway repeats nothing
   for (let i = 0; i < todo.length; i++) {
     if (i % 10 === 0) { const got = new Set((await claimSent(month, todo.slice(i, i + 10).map(r => [whoOf(r), r.key]))).map(x => x.join('|'))); for (let j = i; j < Math.min(i + 10, todo.length); j++) todo[j].mine = got.delete(whoOf(todo[j]) + '|' + todo[j].key); }
@@ -126,7 +125,7 @@ export default async () => {
       }
       const pkg = +c.pay.pkg, state = done >= pkg ? 'finished' : done === pkg - 1 ? 'oneLeft' : null;
       if (!state || hourL < 10 || hourL >= 21) continue;
-      const key = `pvpkg:${state}:${c.id}:${c.pay.asOf}${payOn ? '' : ':paused'}`;   // own key while paused, so the student is still reminded once it is back on
+      const key = `pvpkg:${state}:${c.id}:${c.pay.asOf}`;
       for (const u of (c.uids || [])) {
         const mine = sent[u] || (sent[u] = []); if (mine.includes(key)) continue; mine.push(key);
         const l = links[u], lang = l?.lang || 'ru', name = ((dirX[u] || {}).name || '').split(' ')[0];
@@ -134,9 +133,9 @@ export default async () => {
         const txt = lang === 'en'
           ? (state === 'oneLeft' ? `💳 Hi ${name}! One lesson is left in your package (${pkg - 1} of ${pkg} done). Please pay for the next package${fee} before your last lesson. Thank you!` : `💳 Hi ${name}! Your package of ${pkg} lessons is finished. Please pay for the next package${fee} to continue. Thank you!`)
           : (state === 'oneLeft' ? `💳 Здравствуйте, ${name}! В вашем абонементе осталось одно занятие (${pkg - 1} из ${pkg}). Пожалуйста, оплатите следующий абонемент${fee} до последнего занятия. Спасибо!` : `💳 Здравствуйте, ${name}! Ваш абонемент из ${pkg} занятий закончился. Пожалуйста, оплатите следующий абонемент${fee}, чтобы продолжить. Спасибо!`);
-        if (payOn && l && tgToken()) await tgSend(l.chatId, txt).catch(e => console.error('pv pay', e.message));
-        if (payOn) await addNote(u, { kind: 'payDue', text: txt }).catch(() => {});
-        if (dl && tgToken()) await tgSend(dl.chatId, `💳 Your private student ${(dirX[u] || {}).name || ''}: ${state === 'oneLeft' ? `1 lesson left (${pkg - 1}/${pkg})` : `package finished (${done}/${pkg})`}. ${!payOn ? 'Payment reminders are paused, so they have not been told.' : l ? 'They have been reminded on Telegram.' : 'Not on the bot yet — please remind them.'}`).catch(() => {});
+        if (l && tgToken()) await tgSend(l.chatId, txt).catch(e => console.error('pv pay', e.message));
+        await addNote(u, { kind: 'payDue', text: txt }).catch(() => {});
+        if (dl && tgToken()) await tgSend(dl.chatId, `💳 Your private student ${(dirX[u] || {}).name || ''}: ${state === 'oneLeft' ? `1 lesson left (${pkg - 1}/${pkg})` : `package finished (${done}/${pkg})`}. ${l ? 'They have been reminded on Telegram.' : 'Not on the bot yet — please remind them.'}`).catch(() => {});
       }
     }
   } catch (e) { console.error('private packages', e.message); }
@@ -149,7 +148,7 @@ export default async () => {
       done.push(r.key + '|' + r.studentId);
       const who = (priv.find(x => x.id === r.studentId) || {}).first || 'Private student';
       const what = { payBefore: 'payment due in 3 days', payDue: 'payment due today', payLate: 'payment 3 days overdue' }[r.kind] || 'payment';
-      await tgSend(dl.chatId, `💳 Your private student ${who}: ${what}${r.pay.fee ? ' — ' + money(r.pay.fee) : ''} for ${r.pay.month}. ${payOn ? 'They have been reminded.' : 'Payment reminders are paused, so they have not been told.'}`).catch(() => {});
+      await tgSend(dl.chatId, `💳 Your private student ${who}: ${what}${r.pay.fee ? ' — ' + money(r.pay.fee) : ''} for ${r.pay.month}. They have been reminded.`).catch(() => {});
     }
   } catch (e) { console.error('private copy', e.message); }
   try { await (await import('../lib/party.mjs')).partyTick(); } catch (e) { console.error('party tick', e.message); }   // Game Night reminders (20, 25, 26 Dec)
