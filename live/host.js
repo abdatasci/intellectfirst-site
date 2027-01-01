@@ -17,7 +17,7 @@
     function cards(ids) {
       return ids.filter(function (k) { return !!L.MODES[k] && known.indexOf(k) === -1; }).map(function (k) {
         known.push(k); var m = L.MODES[k];
-        return '<button data-v="' + k + '" class="' + (CFG.mode === k ? 'on' : '') + '"><span class="mi" aria-hidden="true">' + m.icon + '</span><b>' + esc(m.name) + '</b><small>' + esc(m.tag) + '</small></button>';
+        return '<button data-v="' + k + '" class="' + (CFG.mode === k ? 'on' : '') + '" aria-pressed="' + (CFG.mode === k) + '"><span class="mode-art">' + L.modeArt(k) + '</span><span class="mode-title"><b>' + esc(m.name) + '</b><span class="mode-check" aria-hidden="true">✓</span></span><small>' + esc(m.tag) + '</small></button>';
       }).join('');
     }
     var out = categories.map(function (g) {
@@ -45,7 +45,7 @@
     var h = '<div class="hwrap">';
     if (!ROOMS.ready) h += '<div class="note"><b>Live games need one setting before the first game.</b> Create a free account at ably.com, copy the API key from your app\'s <i>API Keys</i> tab (it looks like <code>xVLyHw.A-pwh7w:…</code>) and add it in Netlify → Project configuration → Environment variables as <code>ABLY_API_KEY</code>. Then redeploy the site.</div>';
     if (resume) h += '<div class="note">Your game <b>' + esc(resume.title) + '</b> (PIN ' + resume.pin + ') is still open. <button class="linkbtn" id="resume">Resume it</button> · <button class="linkbtn" id="drop">Close it</button></div>';
-    h += '<div class="grid2"><div class="panel"><h2>Start a live game</h2><p class="sub">Students join on their phones with the QR code or the PIN. You run the game from this screen; project it in class.</p>' +
+    h += '<div class="grid2"><div class="panel setup-main"><div class="host-hero"><div><span class="live-eyebrow">MULTIPLAYER STUDIO</span><h2>Start a class game</h2><p>Choose your class, game and questions. Players join on their phones with a room code or QR.</p></div><div class="host-hero-art">' + L.modeArt('race') + '</div></div>' +
       '<details class="board-more"><summary>Board games · shared screen, no PIN</summary><div class="seg">' + [['🏙️ City Tycoon', '/a/city-tycoon/'], ['💰 Money Map', '/a/money-map/'], ['🔤 Word Tiles', '/a/word-tiles/'], ['♟️ Chess', '/a/if-english/gameroom/index.html?only=chess#chess'], ['💬 Alias', '/a/if-english/gameroom/index.html?only=alias#alias'], ['🚫 Taboo', '/a/if-english/gameroom/index.html?only=taboo#taboo'], ['🕵️ Spyfall', '/a/if-english/gameroom/index.html?only=spy#spy'], ['🔎 Alibi', '/a/if-english/gameroom/index.html?only=alibi#alibi']].map(function (g) { return '<a class="bgame" href="' + g[1] + '" target="_blank" rel="noopener">' + g[0] + '</a>'; }).join('') + '</div></details>' +
       (GROUPS.length ? '<label class="f">Which group is playing?</label><select class="inp" id="cls"><option value="">Choose a group…</option>' + GROUPS.map(function (c) { return '<option value="' + esc(c.id) + '"' + (c.id === CFG.cls ? ' selected' : '') + '>' + esc(c.label) + (c.cover ? ' (cover)' : '') + (c.book ? ' · ' + esc(c.book) : '') + '</option>'; }).join('') + '<option value="-">Another group or a mixed class</option></select><div id="clsbox"></div>' : '') +
       '<label class="f">Questions from</label><div class="seg" id="src">' + [['gen', 'General English ✨'], ['v', 'Book vocabulary'], ['vg', 'Vocabulary + Grammar'], ['g', 'Grammar'], ['y', 'Young Learners 🧸'], ['chess', 'Chess ♟️'], ['custom', 'My own questions']].map(function (s) { return '<button data-v="' + s[0] + '" class="' + (CFG.source === s[0] ? 'on' : '') + '">' + s[1] + '</button>'; }).join('') + '</div>' +
@@ -71,7 +71,7 @@
     ['src', 'mode', 'teams'].forEach(function (id) {
       $('#' + id).querySelectorAll('button').forEach(function (b) {
         b.onclick = function () {
-          $('#' + id).querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); });
+          $('#' + id).querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); if (id === 'mode') x.setAttribute('aria-pressed', String(x === b)); });
           var v = b.dataset.v;
           if (id === 'src') { CFG.source = v; var kd = v === 'vg' ? 'v' : v; if (v !== 'custom' && v !== 'gen' && v !== 'chess' && (bankOf(CFG.bank) || {}).kind !== kd) { CFG.bank = BANKS.filter(function (x) { return x.kind === kd; })[0].id; CFG.units = []; } srcBox(); }
           if (id === 'mode') { CFG.mode = v; timeBox(); }
@@ -114,7 +114,7 @@
     if (kind === 'book' && p.bank) {
       var b = bankOf(p.bank); if (CFG.bank !== b.id) CFG.units = [];
       CFG.bank = b.id; CFG.source = b.kind === 'v' && CFG.source === 'vg' ? 'vg' : b.kind;
-      if (b.kind === 'y' && ['classic', 'race', 'tug', 'boss', 'balloon', 'kart'].indexOf(CFG.mode) < 0) { CFG.mode = 'tug'; $('#mode').querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x.dataset.v === 'tug'); }); timeBox(); }
+      if (b.kind === 'y' && ['classic', 'race', 'tug', 'boss', 'balloon', 'kart'].indexOf(CFG.mode) < 0) { CFG.mode = 'tug'; $('#mode').querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x.dataset.v === 'tug'); x.setAttribute('aria-pressed', String(x.dataset.v === 'tug')); }); timeBox(); }
     } else if (kind === 'gen' && p.level) { CFG.source = 'gen'; CFG.level = p.level; }
     else return;
     if (!quiet) { CFG.clsPick = CFG.clsPick || {}; CFG.clsPick[c.id] = kind; }
@@ -689,7 +689,7 @@
     if (s.phase === 'lobby') {
       var url = joinUrl(s.pin);
       h += '<div class="lobby"><div class="joincard"><div class="url">Go to <b>' + esc(location.host) + '/live</b></div><div class="pin">' + s.pin + '</div><div class="qr">' + (window.qrcode ? L.qr(url) : '') + '</div><div class="url">or scan with your phone camera</div></div>' +
-        '<div><h1>' + esc(s.title) + '</h1><div class="count">' + s.count + ' player' + (s.count === 1 ? '' : 's') + ' joined</div>';
+        '<div class="lobby-people"><div class="lobby-feature"><div><span class="live-eyebrow">ROOM OPEN</span><h1>' + esc(s.title) + '</h1><p>' + esc(L.mode(s.mode).name) + ' · Waiting for players</p></div><div class="lobby-art">' + L.modeArt(s.mode) + '</div></div><div class="count">' + s.count + ' player' + (s.count === 1 ? '' : 's') + ' joined</div>';
       var rost = Object.entries(s.roster);
       h += '<div class="ready-count">' + rost.filter(function (e) { return e[1][2]; }).length + ' of ' + rost.length + ' ready · the host can start at any time</div>';
       if (s.teams.length) {
