@@ -2,26 +2,28 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<title>IF Live · Join a game</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>IF Multiplayer · Join a game</title>
 <meta name="description" content="Join an IF Academy live class game with the game PIN.">
 <meta name="theme-color" content="#071528">
 <link rel="icon" href="/brand/favicon-64.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;600;700&family=Instrument+Serif&family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@600;700&display=swap">
-<link rel="stylesheet" href="/live/live.css?v=46">
+<link rel="stylesheet" href="/live/live.css?v=49">
 </head>
 <body data-no-nav>
 <header class="top">
-  <a class="brand" href="/"><img src="/brand/if-shield-3d-180.webp" alt=""><span><small>IF Academy</small><b>IF Live</b></span></a>
+  <a class="brand" href="/"><img src="/brand/if-shield-3d-180.webp" alt=""><span><small>IF Academy</small><b>IF Multiplayer</b></span></a>
   <span class="spacer"></span>
   <span class="pill" id="me" hidden></span>
 </header>
+<div class="live-status" id="live-connection" role="status" hidden></div>
+<div class="live-status standing" id="live-standing" aria-live="polite" hidden></div>
 <main class="pwrap" id="view" aria-live="polite"></main>
 <div class="flash" id="flash"></div>
 <script src="/live/vendor/ably.min.js?v=3.1.0"></script>
 <script src="/live/live.js?v=46"></script>
-<script src="/live/player.js?v=55"></script>
+<script src="/live/player.js?v=56"></script>
 <script src="/if-lock.js" defer></script>
 </body>
 </html>
