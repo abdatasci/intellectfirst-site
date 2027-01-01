@@ -1182,9 +1182,10 @@
     return mine().length ? 'ge' : '';
   }
   function focusText(en,ru,kk) { return lang === 'ru' ? ru : lang === 'kk' ? kk : en; }
-  function focusLabel(k) { return {home:focusText('Learn','Учёба','Оқу'),practice:focusText('Practice','Практика','Жаттығу'),progress:focusText('Progress','Прогресс','Ілгерілеу'),account:focusText('Account','Аккаунт','Аккаунт')}[k]; }
+  function focusLabel(k) { return {home:focusText('Learn','Учёба','Оқу'),practice:focusText('Practice','Практика','Жаттығу'),games:focusText('Games','Игры','Ойындар'),progress:focusText('Progress','Прогресс','Ілгерілеу'),account:focusText('Account','Аккаунт','Аккаунт')}[k]; }
+  // Games is a tab of its own (director, 30 Dec 2026): the whole active catalogue, never hidden inside Practice.
   function focusNavMarkup() {
-    return [['home','home','#/'],['practice','games','#/practice'],['progress','courses','#/progress'],['account','apps','/me/#/']].map(function(n){
+    return [['home','home','#/'],['practice','tests','#/practice'],['games','games','#/games'],['progress','courses','#/progress'],['account','apps','/me/#/']].map(function(n){
       return '<a href="'+n[2]+'" data-k="'+n[0]+'"><i>'+IFXPath.nav(n[1])+'</i>'+focusLabel(n[0])+'</a>';
     }).join('');
   }
@@ -1292,7 +1293,7 @@
     if(items.length)h+='<div class="sec"><h2>'+focusText('For your course','Для вашего курса','Курсыңыз үшін')+'</h2></div><div class="grid">'+items.slice(0,3).map(itemCard).join('')+'</div>';
     if(kind==='ielts'&&(!youngLearner()||mine().indexOf('ielts')>=0))h+='<a class="focus-link" href="/a/ielts/">IELTS Exam Centre →</a><details class="focus-disclosure"><summary>'+L10('IELTS skill practice and vocabulary')+'</summary><div class="grid">'+IFX_DIR.filter(function(x){return x.s==='ielts'||(x.s==='vocab'&&(x.tags||[]).indexOf('ielts')>=0);}).map(itemCard).join('')+'</div></details>';
     h+='<details class="focus-disclosure"><summary>'+focusText('Games and missions','Игры и миссии','Ойындар мен тапсырмалар')+'</summary>'+gameShelf(games.filter(function(x){return items.indexOf(x)<0;}))+'</details>';
-    h+='<a class="focus-link" href="/live/"> '+focusText('Join a class game with a PIN','Присоединиться к игре по PIN','PIN арқылы ойынға қосылу')+' →</a>';
+    h+='<a class="focus-link" href="/live/"> '+focusText('Join a class game with a PIN','Присоединиться к игре по PIN','PIN арқылы ойынға қосылу')+' →</a><a class="focus-link" href="#/games">'+focusText('All games','Все игры','Барлық ойындар')+' →</a>';
     if(kind==='ge')h+='<a class="focus-link" href="#/vocab">'+focusText('Vocabulary review','Повторение слов','Сөздерді қайталау')+' →</a><a class="focus-link" href="#/grammar">'+focusText('Grammar practice','Практика грамматики','Грамматика жаттығуы')+' →</a>';
     view().innerHTML=h;
   }
@@ -1327,7 +1328,7 @@
     if ($('#vox')) $('#vox').onclick = function () { var n = IFVoice.toggle(); this.textContent = n === 'male' ? '👨' : '👩'; toast(n === 'male' ? 'British male voice' : 'British female voice'); say(n === 'male' ? 'Hello! This is the British male voice.' : 'Hello! This is the British female voice.'); };
     $('#lng').onclick = function () { lang = { en: 'ru', ru: 'kk', kk: 'en' }[lang]; try { localStorage.setItem('if.lang', lang); } catch (e) {} document.documentElement.lang = lang; frame(); route(); try { window.dispatchEvent(new Event('if:lang')); } catch (e) {} };
   }
-  function setNav(k) { if(focused()){if(['courses','course','lesson','onboard','level'].indexOf(k)>=0)k='home';if(['games','grammar','vocab','tests'].indexOf(k)>=0)k='practice';} var yl = !APP && youngLearner(); $$('.nav a').forEach(function (a) { a.classList.toggle('on', a.dataset.k === k); if(a.dataset.k===k)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current'); if (a.dataset.k === 'ielts') a.hidden = yl; }); var x = $('#stS'); if (x) { x.textContent = visibleStreak(); $('#stX').textContent = S.xp; } }
+  function setNav(k) { if(focused()){if(['courses','course','lesson','onboard','level'].indexOf(k)>=0)k='home';if(['grammar','vocab','tests'].indexOf(k)>=0)k='practice';} var yl = !APP && youngLearner(); $$('.nav a').forEach(function (a) { a.classList.toggle('on', a.dataset.k === k); if(a.dataset.k===k)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current'); if (a.dataset.k === 'ielts') a.hidden = yl; }); var x = $('#stS'); if (x) { x.textContent = visibleStreak(); $('#stX').textContent = S.xp; } }
   var view = function () { return $('#view'); };
 
   /* ---------- what each person studies: one or more courses and levels (from registration, changeable here) ---------- */
