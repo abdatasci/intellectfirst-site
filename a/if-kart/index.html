@@ -1,124 +1,70 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-world="rally">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>IF Kart · IF Academy</title>
 <meta name="description" content="IF Kart: a 3D kart race for English learners. Drive through the gift boxes, answer in English and get a turbo. Starters, Movers, Flyers, A2 Key and B1 PET.">
-<meta name="theme-color" content="#2a1660">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap">
-<style>
-  :root{--pink:#ff4fa3;--purple:#6d3df2;--deep:#2a1660;--gold:#ffc83d;--ok:#22c55e;--bad:#ef4444}
-  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{margin:0;height:100%;overflow:hidden;background:var(--deep);font-family:"Baloo 2","Arial Rounded MT Bold",system-ui,sans-serif;color:#fff;-webkit-user-select:none;user-select:none;touch-action:none;overscroll-behavior:none}
-  #c{position:fixed;inset:0;width:100%;height:100%;display:block}
-  .hud{position:fixed;inset:0;pointer-events:none;z-index:5}
-  .pos{position:absolute;left:14px;top:10px;font-weight:800;line-height:.9;text-shadow:0 3px 0 #b3166a,0 0 10px rgba(0,0,0,.3)}
-  .pos b{font-size:64px;color:#ffe0f0;-webkit-text-stroke:3px #c2187a}.pos small{font-size:20px;margin-left:4px}
-  .gems{position:absolute;left:18px;top:86px;font-size:20px;font-weight:800;text-shadow:0 2px 0 rgba(0,0,0,.4)}
-  .lap{position:absolute;right:14px;top:10px;text-align:right;font-weight:800;font-size:22px;text-shadow:0 2px 0 rgba(0,0,0,.45)}
-  .lap .t{color:var(--gold);font-size:18px}
-  #mini{position:absolute;right:12px;top:72px;width:150px;height:150px;border-radius:18px;background:rgba(42,22,96,.35);border:2px solid rgba(255,255,255,.35)}
-  .lights{position:absolute;left:50%;top:70px;transform:translateX(-50%);display:flex;gap:10px;padding:8px 12px;border-radius:999px;background:#2a1660;border:3px solid var(--gold)}
-  .lights i{width:34px;height:34px;border-radius:50%;background:#5b2a2a;box-shadow:inset 0 -4px 0 rgba(0,0,0,.3)}.lights i.r{background:#ff3b3b}.lights i.g{background:#2bff7a}
-  .big{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);font-size:110px;font-weight:800;color:var(--gold);-webkit-text-stroke:5px #6d3df2;text-shadow:0 8px 0 #2a1660;opacity:0;transition:opacity .2s}
-  .big.on{opacity:1}
-  .toast{position:absolute;left:50%;top:22%;transform:translateX(-50%);padding:8px 18px;border-radius:999px;background:rgba(42,22,96,.85);font-weight:800;font-size:22px;opacity:0;transition:opacity .25s;white-space:nowrap}
-  .toast.on{opacity:1}
-  .cap{position:absolute;left:50%;bottom:128px;transform:translateX(-50%);max-width:min(92vw,560px);padding:8px 16px;border-radius:16px;background:rgba(20,8,50,.78);font-weight:700;font-size:19px;line-height:1.2;text-align:center;opacity:0;transition:opacity .25s}
-  .cap.on{opacity:1}
-  @media (pointer:fine){.cap{bottom:44px}}
-  .ch.md{text-align:left;line-height:1.15}.ch.md small{display:block;font-weight:600;font-size:12px;color:#6b5a99}
-  .lv-in{border:3px solid #e8e0ff;border-radius:16px;padding:10px 14px;font:800 20px "Baloo 2",sans-serif;color:#2a1660;width:100%;max-width:260px;-webkit-user-select:text;user-select:text}
-  .lv-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}.lv-row .go{margin:0;width:auto;flex:1;font-size:20px;padding:12px 16px}
-  .lv-pin{font-size:54px;font-weight:800;letter-spacing:.08em;color:#6d3df2;line-height:1}
-  .lv-who{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.lv-who span{background:#f7f4ff;border:2px solid #e8e0ff;border-radius:999px;padding:3px 12px;font-weight:800}
-  .ctl{position:fixed;z-index:6;display:none}
-  .ctl button{pointer-events:auto;border:0;border-radius:50%;font:800 18px "Baloo 2",sans-serif;color:#fff;background:rgba(109,61,242,.82);box-shadow:0 5px 0 #3a1d9a;width:86px;height:86px;touch-action:none}
-  .ctl button:active,.ctl button.on{transform:translateY(3px);box-shadow:0 2px 0 #3a1d9a;background:rgba(255,79,163,.9)}
-  #ctlL{left:16px;bottom:18px;gap:12px}#ctlR{right:16px;bottom:18px;gap:12px;align-items:flex-end}
-  #ctlL,#ctlR{display:none}
-  body.racing #ctlL,body.racing #ctlR{display:flex}
-  #brake{background:rgba(255,79,163,.85);box-shadow:0 5px 0 #a3135f;width:96px;height:96px}
-  #drift{width:72px;height:72px;font-size:16px;background:rgba(42,22,96,.8)}
-  .keys{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);font-size:14px;opacity:.85;z-index:5;text-align:center;pointer-events:none}
-  @media (pointer:coarse){.keys{display:none}}
-  .top-l{position:fixed;left:12px;bottom:auto;top:auto;z-index:7}
-  #pause{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:7;border:0;background:#2a1660;color:#fff;border:3px solid var(--gold);border-radius:999px;font:800 18px "Baloo 2";padding:2px 14px;display:none;cursor:pointer}
-  body.racing #pause{display:block}
-  .scr{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:14px;overflow:auto;background:radial-gradient(circle at 50% 20%,#6d3df2,#2a1660 70%)}
-  .card{background:#fff;color:#2a1660;border-radius:26px;padding:20px;max-width:880px;width:100%;box-shadow:0 10px 0 #ff4fa3,0 30px 60px rgba(0,0,0,.4)}
-  .card h1{margin:0;font-size:40px;line-height:1;color:var(--purple)}.card h1 span{color:var(--pink)}
-  .card .sub{margin:4px 0 12px;color:#6b5a99;font-weight:600}
-  .lbl{font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:13px;color:#8d7bbf;margin:12px 0 6px}
-  .lvls{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
-  @media(max-width:700px){.lvls{grid-template-columns:repeat(3,1fr)}}
-  .lv{border:0;border-radius:18px;padding:12px 8px;cursor:pointer;color:#fff;font:800 18px "Baloo 2";box-shadow:0 5px 0 rgba(0,0,0,.25);text-align:center}
-  .lv small{display:block;font-weight:600;font-size:12px;opacity:.9}.lv.on{outline:4px solid var(--gold);transform:translateY(-2px)}
-  .chars{display:flex;gap:10px;flex-wrap:wrap}
-  .ch{border:3px solid #e8e0ff;background:#f7f4ff;border-radius:18px;padding:6px 14px;font:800 17px "Baloo 2";cursor:pointer;color:#2a1660}
-  .ch.on{border-color:var(--pink);background:#ffe5f2}
-  .go{margin-top:14px;width:100%;border:0;border-radius:18px;padding:14px;font:800 26px "Baloo 2";color:#fff;background:linear-gradient(90deg,#ff4fa3,#6d3df2);box-shadow:0 6px 0 #3a1d9a;cursor:pointer}
-  .how{font-size:14px;color:#6b5a99;margin-top:10px;line-height:1.35}
-  .q{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;background:rgba(20,8,50,.55);padding:12px}
-  .q .card{max-width:640px;text-align:center;padding:18px 18px 20px}
-  .q .gift{font-size:24px;font-weight:800;color:#6d3df2;margin:-4px 0 2px}
-  .q .pr{font-size:28px;font-weight:800;line-height:1.15;margin:4px 0 10px}.q .pr .em{display:block;font-size:84px;line-height:1.05}
-  .q .opts{display:grid;gap:10px}
-  .q .opts button{border:0;border-radius:16px;padding:12px 14px;font:800 22px "Baloo 2";color:#fff;cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.25);line-height:1.15}
-  .q .opts button.ok{background:var(--ok)!important}.q .opts button.no{background:var(--bad)!important;opacity:.85}
-  .q .opts:has(.pic){grid-template-columns:repeat(3,1fr)}.q .opts button.pic{font-size:46px;line-height:1.1;padding:12px 6px}
-  .q .say{border:0;background:#ede6ff;color:#6d3df2;border-radius:999px;font:800 16px "Baloo 2";padding:4px 14px;cursor:pointer}
-  .res table{width:100%;border-collapse:collapse;margin:8px 0;font-weight:700}.res td{padding:6px 8px;border-bottom:1px solid #eee}.res tr.me{background:#ffe5f2}
-  .row{display:flex;gap:10px;flex-wrap:wrap}.row .go{flex:1;font-size:20px;padding:12px}
-  .ghost{background:#efeaff!important;color:#6d3df2!important;box-shadow:0 6px 0 #cfc3ff!important}
-</style>
+<meta name="theme-color" content="#141433">
+<link rel="stylesheet" href="/a/_shared/ifg/tokens.css">
+<link rel="stylesheet" href="/a/_shared/ifg/kit.css?v=2">
+<link rel="stylesheet" href="kart.css?v=3">
 </head>
-<body data-no-nav>
-<canvas id="c"></canvas>
-<div class="hud" id="hud" hidden>
-  <div class="pos" id="pos"><b>1</b><small>of 6</small></div>
-  <div class="gems" id="gems">💎 0</div>
-  <div class="lap"><div id="lapt">Lap 1/3</div><div class="t" id="time">0:00.0</div></div>
-  <canvas id="mini" width="300" height="300"></canvas>
-  <div class="lights" id="lights"><i></i><i></i><i></i></div>
-  <div class="big" id="big"></div>
-  <div class="toast" id="toast"></div>
-  <div class="cap" id="cap"></div>
-</div>
-<button id="pause" aria-label="Menu">❚❚ Menu</button>
-<div class="ctl" id="ctlL"><button id="left" aria-label="Steer left">◀</button><button id="right" aria-label="Steer right">▶</button></div>
-<div class="ctl" id="ctlR" style="flex-direction:column"><button id="drift">Drift</button><button id="brake">Brake</button></div>
-<div class="keys" id="keys" hidden>← → steer · ↓ brake · Space drift · drive through the 🎁 gift boxes for a turbo</div>
+<body class="ifg garage" data-no-nav>
+<canvas id="c" role="img" aria-label="IF Kart race"></canvas>
+<div id="speed" aria-hidden="true"></div>
+<div id="sides"></div><div id="zone" class="ifg-zone"><p class="hint">Slide your thumb<br>to steer</p></div>
 
-<div class="scr" id="menu">
-  <div class="card">
-    <h1>IF <span>Kart</span> 🏁</h1>
-    <p class="sub">A 3D kart race in English. Drive, drift and listen to the narrator. The English questions come after the race.</p>
-    <div class="lbl">Choose your level</div>
-    <div class="lvls" id="lvls"></div>
-    <div class="lbl">Choose how to play</div>
-    <div class="chars" id="modes"></div>
-    <p id="msg" style="margin:8px 0 0;color:#c2187a;font-weight:700"></p>
-    <div class="lbl">Choose your driver</div>
-    <div class="chars" id="chars"></div>
-    <div id="livebox" style="display:none"></div>
-    <button class="go" id="go">▶ Race!</button>
-    <p class="how" id="how"></p>
+<div class="ifg-hud" id="hud" hidden>
+  <div class="h-l"><div class="ifg-rank" id="pos" role="img" aria-label="Place"></div><ol class="ifg-order" id="order"></ol></div>
+  <div class="h-r"><div class="ifg-chip" id="lapt">Lap 1 of 3</div><div class="ifg-chip" id="time">0:00.0</div><canvas id="mini" width="300" height="300" aria-hidden="true"></canvas></div>
+  <div class="lights" id="lights" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="big" id="big" aria-hidden="true"></div>
+  <div class="toast" id="toast" role="status"></div>
+  <div class="h-b"><div class="ifg-cap" id="cap"></div><div class="ifg-bar" id="turbo" role="img" aria-label="Turbo"><i></i></div></div>
+</div>
+<button id="pause" class="ifg-btn ifg-ico" type="button" aria-label="Pause"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
+<div class="ctl" id="ctlS"><button id="left" class="ifg-pad big" type="button" aria-label="Steer left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button id="right" class="ifg-pad big" type="button" aria-label="Steer right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+<div class="ctl" id="ctlA"><button id="brake" class="ifg-pad" type="button" aria-label="Brake"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8l1 13a5 3 0 0 1-10 0zM9.500 9h5M9.300 12.500h5.400"/></svg><span>Brake</span></button><button id="drift" class="ifg-pad big" type="button" aria-label="Drift"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19c7 0 5-7 9-9s6 1 7-5M4 14c4 0 3-4 5-6M17 3l3 2-2 3"/></svg><span>Drift</span></button></div>
+<div class="keys" id="keys" hidden aria-hidden="true"></div>
+
+<main id="menu">
+  <header class="ga-top"><a class="ifg-btn ifg-ico" href="/games/?game=if-kart" aria-label="All games"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.300" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></a><h1 class="ifg-title">IF Kart</h1><p class="ifg-chip" id="stars"></p><button class="ifg-btn ifg-ico" id="set" type="button" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.300" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.800"/><circle cx="8" cy="17" r="2.800"/></svg></button></header>
+  <div class="ga-panel">
+    <div class="ga-scroll">
+      <h2 class="ifg-h2">Driver</h2><div class="chars" id="chars"></div>
+      <h2 class="ifg-h2">Place</h2><div class="worlds" id="worlds"></div>
+      <h2 class="ifg-h2">English level</h2><div class="lvls" id="lvls"></div>
+      <h2 class="ifg-h2">How to play</h2><div class="modes" id="modes"></div><p class="how" id="how"></p><button class="ifg-pick narr" id="narr" type="button" role="switch" aria-checked="true"><span>A voice talks about your race</span><i aria-hidden="true"></i></button>
+      <div id="livebox" style="display:none"></div>
+      <h2 class="ifg-h2">Your kart</h2><p class="how">These change how your kart looks, never how fast it is. Stars from races open more.</p><p class="msg" id="lkmsg" role="status"></p><div id="looks"></div>
+    </div>
+    <div class="ga-go"><p class="msg" id="msg" role="alert"></p><button class="ifg-btn ifg-go" id="go" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>Race</button></div>
   </div>
-</div>
-<div class="q" id="q"><div class="card"><div class="gift" id="qh">🎁</div><div class="pr" id="qp"></div><div class="opts" id="qo"></div><p style="margin:10px 0 0"><button class="say" id="qs">🔊 Listen</button></p></div></div>
-<div class="scr" id="res" style="display:none"><div class="card res" id="resc"></div></div>
+</main>
+<section class="q" id="q" style="display:none" role="dialog" aria-modal="true" aria-labelledby="qh"><div class="card"><h2 class="ifg-h2" id="qh"></h2><p class="pr" id="qp"></p><div class="opts" id="qo"></div><p class="q-fb" id="qf" role="status"></p><button class="ifg-btn" id="qs" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.300" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L13 19V5L7.500 9.500zM16.500 9a4.500 4.500 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/></svg>Listen</button></div></section>
+<section class="scr" id="res" style="display:none"><div class="card res" id="resc"></div></section>
 
+<script src="/a/_shared/ifg/kit.js?v=3"></script>
+<script>
+/* the cover while things load; a clear way out when the phone cannot draw 3D or a file is lost */
+window.KARTLOAD = IFG.load({ title: 'IF Kart', tip: 'Hold Drift in a long bend, then let go for a boost.', cover: '/a/_shared/ifg/covers/kart.webp' }); KARTLOAD.to(.2);
+window.KARTSTART = IFG.start(KARTLOAD, { name: 'race', flat: 'The 2D race has the same roads, questions and stars.', more: [['All games', '/games/']] });
+</script>
 <script src="/a/block-quest/lib/three-0.160.0.min.js"></script>
+<script>KARTLOAD.to(.55)</script>
 <script src="/a/kids-quest/content.js?v=3"></script>
-<script src="/a/ielts/identity.js?v=20261206"></script>
-<script src="/live/vendor/ably.min.js?v=3.1.0"></script>
-<script src="/live/live.js?v=46"></script>
-<script src="/a/_shared/look3d.js?v=1"></script>
-<script src="/a/_shared/speech.js?v=1"></script>
-<script src="game.js?v=7"></script>
-<script src="live.js?v=1"></script>
+<script data-extra src="/a/ielts/identity.js?v=20261206"></script>
+<script data-extra src="/live/vendor/ably.min.js?v=3.1.0"></script>
+<script data-extra src="/live/live.js?v=46"></script>
+<script data-extra src="/app/pics-img.js?v=1"></script><script data-extra src="/app/pics.js?v=3"></script>
+<script src="/a/_shared/ifg/words.js?v=1"></script>
+<script src="/a/_shared/look3d.js?v=2"></script>
+<script src="/a/_shared/speech.js?v=2"></script>
+<script src="worlds.js?v=1"></script>
+<script src="flat.js?v=1"></script>
+<script>KARTLOAD.to(.8)</script>
+<script src="game.js?v=10"></script>
+<script data-extra src="live.js?v=3"></script>
 </body>
 </html>

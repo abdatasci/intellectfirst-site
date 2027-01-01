@@ -1,14 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-world="club">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>IF Chess Club</title>
 <meta name="description" content="Play chess with people who tell you their plans in English. Understand them, and you can stop them.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#24303f">
+<meta name="theme-color" content="#2a1711">
 <!-- This page opts out of the scripts that scripts/build.mjs adds to other pages: /voice.js (paid voice service), /tg.js (sign-in) and if-nav.js. -->
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800&family=Fraunces:opsz,wght@9..144,700&display=swap">
+<link rel="stylesheet" href="/a/_shared/ifg/tokens.css"><link rel="stylesheet" href="/a/_shared/ifg/kit.css?v=2">
 <style>/*CSS*/</style>
 </head>
 <body data-no-nav>
@@ -20,7 +20,12 @@
   <div id="toast" role="status"></div>
 </div>
 <main id="home" class="scr"></main><div id="panel" class="scr" role="dialog" aria-modal="true"></div>
-<div id="load" class="scr on"><h1>Chess Club</h1><div class="bar"><i id="loadb"></i></div></div>
+<div id="load" class="scr on"></div>
+<script src="/a/_shared/ifg/kit.js?v=3"></script>
+<script>
+window.CHESSLOAD = IFG.load({ title: 'Chess Club', tip: 'Listen to the plan, then stop it.', cover: '/a/_shared/ifg/covers/chess.webp' });
+window.CHESSSTART = IFG.start(CHESSLOAD, { name: 'board', flat: 'The 2D board has the same people, clues and stars.', more: [['Classic chess', '/a/if-english/gameroom/?only=chess#chess'], ['All games', '/games/']] });
+</script>
 <!--SCRIPT-->
 </body>
 </html>

@@ -53,9 +53,10 @@ window.IFLook = (function () {
   function Look(renderer) {
     this.r = renderer; renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.92; renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap; this.ratio = renderer.getPixelRatio(); this.avg = 16; this.n = 0; this.slow = 0; this.k = 0; this.want = 0; this.dir = new T.Vector3(0.4, 0.8, 0.3); this.pm = new T.PMREMGenerator(renderer);
   }
-  /* p: { top, horizon, ground, clouds 0..1, fog: [near, far], range: half-width of the shadow area, az: sun direction, extent } */
+  /* p: { top, horizon, ground, clouds 0..1, fog: [near, far], range: half-width of the shadow area, az: sun direction, extent, mood: { gold, dusk } } */
   Look.prototype.sky = function (scene, p) {
     var self = this; if (this.dome) { this.dome.geometry.dispose(); this.dome.material.dispose(); }
+    var mood = function (m) { return m && { top: C(m.top), hor: C(m.hor), sun: C(m.sun) }; }; this.gold = mood(p.mood && p.mood.gold); this.dusk0 = mood(p.mood && p.mood.dusk);   // a world may bring its own evening colours
     this.p = p; this.scene = scene; this.day = { top: C(p.top), hor: C(p.horizon), gr: C(p.ground) };
     var u = this.u = { uTop: { value: C(p.top) }, uHor: { value: C(p.horizon) }, uSunC: { value: C(0xffffff) }, uGr: { value: C(p.ground) }, uSun: { value: this.dir }, uT: uTime, uCl: { value: p.clouds == null ? 0.5 : p.clouds }, uNight: { value: 0 } };
     var m = new T.ShaderMaterial({ uniforms: u, side: T.BackSide, depthWrite: false, fog: false, vertexShader: 'varying vec3 vD;void main(){vD=position;vec4 q=projectionMatrix*vec4(mat3(viewMatrix)*position,1.);gl_Position=q.xyww;}', fragmentShader: SKY_F });
@@ -65,10 +66,10 @@ window.IFLook = (function () {
     var s = this.sun = new T.DirectionalLight(0xffffff, 3), c = s.shadow.camera, R = p.range || 45; s.castShadow = !this.noShadow; s.shadow.mapSize.set(2048, 2048); c.left = c.bottom = -R; c.right = c.top = R; c.near = 1; c.far = 320; s.shadow.bias = -0.0004; s.shadow.normalBias = 0.05; scene.add(s); scene.add(s.target);
     this.envK = -9; this.k = this.want = 0; this.time(0); return this;
   };
-  var GOLD = { top: C(0x4f86c9), hor: C(0xffc58a), sun: C(0xffc27c) }, DUSK = { top: C(0x27366f), hor: C(0xff9d86), sun: C(0xff8a55) }, NOON = C(0xfff3df);
+  var GOLD0 = { top: C(0x4f86c9), hor: C(0xffc58a), sun: C(0xffc27c) }, DUSK0 = { top: C(0x27366f), hor: C(0xff9d86), sun: C(0xff8a55) }, NOON = C(0xfff3df);
   /* time of day: 0 = day, 0.6 = golden evening, 1 = dusk */
   Look.prototype.time = function (k) {
-    this.k = k; var a = Math.min(1, k / 0.6), b = Math.max(0, (k - 0.6) / 0.4), u = this.u, D = this.day, mix3 = function (o, x, y, z) { o.copy(x).lerp(y, a).lerp(z, b); };
+    this.k = k; var a = Math.min(1, k / 0.6), b = Math.max(0, (k - 0.6) / 0.4), u = this.u, D = this.day, GOLD = this.gold || GOLD0, DUSK = this.dusk0 || DUSK0, mix3 = function (o, x, y, z) { o.copy(x).lerp(y, a).lerp(z, b); };
     mix3(u.uTop.value, D.top, GOLD.top, DUSK.top); u.uTop.value.lerp(D.top, 0.25 * (1 - b)); mix3(u.uHor.value, D.hor, GOLD.hor, DUSK.hor); mix3(u.uSunC.value, NOON, GOLD.sun, DUSK.sun); u.uNight.value = Math.max(0, b * 1.3 - 0.3);
     var el = (52 - 34 * a - 11 * b) * Math.PI / 180, az = (this.p.az == null ? 0.7 : this.p.az) + a * 0.35; this.dir.set(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el));
     this.sun.color.copy(u.uSunC.value); this.sun.intensity = 3.1 - 0.1 * a - 1.5 * b; this.hemi.intensity = 0.55 + 0.35 * a + 0.35 * b; this.hemi.color.copy(u.uTop.value).lerp(C(0xffffff), 0.6); this.scene.fog.color.copy(u.uHor.value); this.r.toneMappingExposure = 0.95 + 0.42 * a + 0.12 * b; this.dusk = b; this.lamps = Math.max(0, a * 0.35 + b);
