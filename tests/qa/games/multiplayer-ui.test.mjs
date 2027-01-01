@@ -36,7 +36,15 @@ onPlayer('ready',{pid:'a',ready:true},'a'); check(calls===3,'idempotent');
 onPlayer('ready',{pid:'a',ready:false},'a'); check(!H.players.a.ready&&calls===6,'undo');
 for (const [name,code] of [['host',host],['player',player]]) { new Function(code); check(true,name+' syntax'); }
 check(!join.includes('user-scalable=no'),'zoom');
-check(join.includes('player.js?v=56')&&hostHtml.includes('host.js?v=66'),'versions');
+check(join.includes('player.js?v=56')&&hostHtml.includes('host.js?v=67'),'versions');
 check(player.includes('if (/[?&]practice\\b/.test(location.search))'),'practice route retained');
 check(player.includes("if (S.pin && L.ls.get('live.p.' + S.pin)"),'reconnect guard retained');
+const shared = read('live/live.js');
+const actual = Function('LIVE', extract(shared,'  LIVE.MODES =', '  /* a question that starts')+'return LIVE.MODES;')({});
+const wanted = {classic:'Class Quiz',race:'Turbo Race',gold:'Treasure Hunt',hack:'Cyber Heist',fish:'Fishing Frenzy',tug:'Tug of War',boss:'Boss Battle',balloon:'Balloon Race',kart:'Kart Race',mine:'Gem Mine',cash:'Vault Heist',match:'Team Talk'};
+check(Object.keys(actual).length === Object.keys(wanted).length,'same 12 legacy mode IDs');
+for (const [key,label] of Object.entries(wanted)) check(actual[key] && actual[key].name === label, key+' public name');
+check(actual.hack.tag === 'Fictional code/vault challenge','fictional subtitle');
+check(join.includes('live.js?v=47')&&hostHtml.includes('live.js?v=47'),'shared cache version');
+check(!host.includes('Back to IF Live')&&!host.includes('<h2>IF Live</h2>'),'brand consistent');
 console.log(count+' IF Multiplayer isolated UI checks passed.');
