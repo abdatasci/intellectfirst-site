@@ -483,3 +483,78 @@ body.heist .cashshop button:not([disabled]){border-color:#4fa35a;box-shadow:0 0 
   .pulse,.chip,.fe,.toast{animation:none}
   .opt,.btn,.flash,.brow .fill{transition:none}
 }
+
+/* Midnight Arena visual system. Only presentation: no canvas or game rules altered. */
+:root{--arena-night:#101B32;--arena-gold:#E8B94F;--arena-surface:#182941;--arena-muted:#b8c5da;--arena-border:#dfe4eb}
+.live-eyebrow{display:block;color:var(--arena-gold);font-size:11px;font-weight:800;letter-spacing:.14em;line-height:1.4;margin-bottom:8px}
+.host-hero,.lobby-feature{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(100px,.65fr);align-items:center;gap:14px;padding:20px;border-radius:20px;background:var(--arena-night);color:#fff;overflow:hidden}
+.host-hero{margin:0 0 20px}
+.setup-main .host-hero h2,.lobby-feature h1{font-family:var(--disp);font-weight:800;line-height:1.12;color:#fff;font-size:clamp(23px,3vw,34px);letter-spacing:-.03em;margin:0 0 8px;overflow-wrap:anywhere}
+.host-hero p,.lobby-feature p{color:#d5deec;font-size:14px;line-height:1.5;margin:0}
+.host-hero-art,.lobby-art,.wait-art,.join-feature-art{min-width:0;line-height:0}
+.mode-art-svg{display:block;width:100%;height:auto;overflow:hidden;border-radius:12px;aspect-ratio:180/84}
+.mode-group{border:none;background:#eef2f6;padding:14px;border-radius:18px}
+.mode-group h3{font-size:18px;font-weight:800;letter-spacing:-.015em}
+.mode-group p{color:#485872;margin:4px 0 12px}
+.mode-group .modes{gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(155px,100%),1fr));align-items:stretch}
+.mode-group .modes button{min-width:0;min-height:124px;display:flex;gap:6px;padding:9px 10px 12px;position:relative;background:#fff;border:1px solid #d5deea;border-radius:15px;box-shadow:0 2px 6px rgba(16,27,50,.08);text-align:left;color:var(--arena-night)}
+.mode-group .modes button:hover{border-color:#8399ba;box-shadow:0 6px 12px rgba(16,27,50,.13)}
+.mode-group .modes button.on{border:2px solid #8b641b;padding:8px 9px 11px;background:#fff9e9;box-shadow:0 0 0 2px rgba(232,185,79,.35)}
+.mode-group .modes button small,.mode-group .modes button.on small{color:#495973;font-size:12px;line-height:1.35}
+.mode-group .mode-art{display:block;width:100%;line-height:0}
+.mode-title{display:flex;width:100%;min-width:0;align-items:flex-start;justify-content:space-between;gap:5px}
+.mode-group .modes button b{font-size:16px;line-height:1.2;overflow-wrap:anywhere}
+.mode-check{visibility:hidden;flex-shrink:0;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--arena-night);color:#fff;font-size:13px;font-weight:900;line-height:1}
+.mode-group .modes button.on .mode-check{visibility:visible}
+.setup-main .seg button,.setup-main .seg a.bgame{min-height:44px}
+.setup-main .inp{min-height:46px}
+.setup-main .btn.big{background:var(--arena-night);font-weight:800}
+body.light .hwrap>.grid2{grid-template-columns:minmax(0,1.8fr) minmax(250px,1fr)}
+.join-modern{max-width:430px;padding:22px;background:var(--arena-night);border:1px solid #3c4f6e;border-radius:24px;box-shadow:0 18px 48px rgba(0,0,0,.26)}
+.join-feature{margin-bottom:20px}
+.join-feature-art{padding:0 0 11px;width:152px;margin:0 auto}
+.join-modern .join-kicker{color:#f5d485;margin-bottom:10px;border-color:#63718c;font-size:11px}
+.join-modern h1,.room-wait h2{font-family:var(--disp);font-weight:800;font-size:clamp(30px,8vw,42px);line-height:1.08;letter-spacing:-.04em}
+.join-modern .join-feature p{font-size:15px;color:#d4deed;margin:10px 0 0}
+.join-modern .field{background:#f8fafc;color:var(--arena-night);border:2px solid #c7d5e7;box-shadow:none;border-radius:14px}
+.join-modern .field:focus{border-color:var(--arena-gold);outline:2px solid #f8d68e;outline-offset:2px}
+.join-modern .btn.big,.room-wait .ready-panel .btn,.lobby-people .ctrl .btn.big{background:var(--arena-gold);color:var(--arena-night);box-shadow:inset 0 -3px 0 rgba(92,59,12,.24);font-weight:800}
+.join-modern .err{font-size:13px;min-height:22px;margin-top:8px}
+.join-secondary{border-top:1px solid #3b506e;padding-top:14px;text-align:center}
+.join-secondary p{color:#cad6e6;font-size:13px;margin:0 0 10px}
+.join-secondary .btn.ghost{min-height:48px;display:flex;justify-content:space-between;width:100%;padding:11px 15px;border-radius:13px;font-size:15px;box-shadow:none;border:1px solid #7890ae;color:#e8f0fc}
+.room-wait{max-width:420px;width:100%;padding:24px 18px;background:var(--arena-night);border:1px solid #405474;border-radius:22px;box-shadow:0 12px 32px rgba(0,0,0,.22)}
+.wait-art{max-width:240px;margin:0 auto 16px}
+.wait-status{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid #547092;border-radius:99px;color:#dbe8f9;font-weight:700;font-size:12px}
+.status-dot{width:9px;height:9px;background:#66d5a5;border-radius:50%;box-shadow:0 0 0 4px rgba(102,213,165,.13)}
+.room-wait h2{margin:16px 0 8px}
+.room-wait p{color:#d4deed;font-size:15px;line-height:1.45}
+.room-wait .ready-panel{border-color:#516685;background:#182941}
+.room-wait .btn.sm{min-height:44px}
+.lobby .joincard{border-radius:20px;box-shadow:0 12px 30px rgba(0,0,0,.22);color:var(--arena-night);padding:22px}
+.lobby .joincard .pin{color:var(--arena-night);font-weight:900;letter-spacing:.08em}
+.lobby-feature{margin-bottom:14px}
+.lobby-people{min-width:0}
+.lobby-people .count{color:#f4d284}
+.lobby-people .ready-count{background:#203650;border-color:#405474;border:1px solid #405474}
+.live-status.standing{background:var(--arena-night);color:#f0f5ff;border-bottom:1px solid #405474;padding:12px 16px;font-weight:700}
+.pq .prompt{border:1px solid rgba(183,204,238,.18);box-shadow:0 8px 18px rgba(0,0,0,.08)}
+@media(max-width:900px){body.light .hwrap>.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+  .host-hero,.lobby-feature{padding:16px;gap:10px;grid-template-columns:minmax(0,1fr) minmax(88px,.5fr)}
+  .mode-group{padding:10px}
+  .mode-group .modes{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .mode-group .modes button{min-height:116px;padding:7px 7px 10px}
+  .mode-group .modes button.on{padding:6px 6px 9px}
+  .mode-group .modes button b{font-size:15px}
+  .mode-group .modes button small{font-size:11px}
+  .mode-check{width:18px;height:18px;font-size:12px}
+  .join-modern{padding:17px;border-radius:20px}
+  .join-feature-art{width:124px}
+  .join-modern .field{margin-bottom:10px}
+  .join-modern .field.pin{font-size:26px}
+  .room-wait{padding:18px 16px}
+  .lobby .joincard{padding:16px}
+}
+@media(max-width:340px){.mode-group .modes{grid-template-columns:1fr}.host-hero,.lobby-feature{grid-template-columns:1fr}.host-hero-art,.lobby-art{max-width:160px}.join-modern{padding:14px}}
+@media(prefers-reduced-motion:reduce){.mode-group .modes button,.mode-group .modes button:hover{transform:none;transition:none}}
