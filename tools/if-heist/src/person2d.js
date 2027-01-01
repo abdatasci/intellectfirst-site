@@ -1,0 +1,36 @@
+/* IF Heist · Classic picture, part 2: people. Each one is a small skeleton in three dimensions (hips, knees, ankles, shoulders, elbows, head) that is turned the way the person walks and then drawn flat, so a step looks right from every side. */
+import { tone } from './art2d.js';
+const K = .74, body = {}, TAU = 7;
+const dark = (c, f) => { const k = c + f; return body[k] || (body[k] = tone(c, f)); };
+/* X, Y = where the feet are on the screen; k = pixels for one metre of a person; r = the way they look; L = look; o = { ph, w (0 stands … 1 walks), wave, hold, crew, t } */
+export function person(g, X, Y, k, r, L, o) {
+  const cs = Math.cos(r), sn = Math.sin(r), w = o.w || 0, ph = o.ph || 0, t = o.t || 0, legs = L.legs || '#33456b';
+  /* s = to the person's side, y = up, f = forward → screen x, screen y, depth */
+  const at = (s, y, f) => { const x = s * cs + f * sn, z = -s * sn + f * cs; return [X + x * k, Y + (z * K - y) * k, z]; };
+  const leg = q => { const a = Math.sin(ph + q) * .56 * w, b = (.08 + .95 * Math.max(0, Math.cos(ph + q))) * w, kf = Math.sin(a) * .43, ky = -Math.cos(a) * .43; return { kf, ky, af: kf + Math.sin(a - b) * .42, ay: ky - Math.cos(a - b) * .42, up: Math.max(0, b - .3) }; };
+  const A = leg(0), B = leg(Math.PI), hip = .07 - Math.min(A.ay, B.ay) + (w < .1 ? Math.sin(t * 1.8 + X * .01) * .006 : 0), lean = .05 * w, sh = hip + .52, sway = Math.sin(ph) * .03 * w, parts = [];
+  const line = (pts, width, col) => { g.strokeStyle = col; g.lineWidth = width * k; g.beginPath(); g.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length; i++) g.lineTo(pts[i][0], pts[i][1]); g.stroke(); }, ball = (p, q, col, sq = 1) => { g.fillStyle = col; g.beginPath(); g.ellipse(p[0], p[1], q * k, q * k * sq, 0, 0, TAU); g.fill(); };
+  g.lineCap = g.lineJoin = 'round';
+  for (const [s, l] of [[-.1, A], [.1, B]]) { const H = at(s, hip, 0), N = at(s, hip + l.ky, l.kf), F = at(s, hip + l.ay, l.af), toe = at(s, hip + l.ay - .02 - l.up * .06, l.af + .17), heel = at(s, hip + l.ay - .02 + l.up * .05, l.af - .04), side = s * cs > 0; parts.push([N[2] - .02, () => { line([heel, toe], .13, '#231c26'); line([at(s, hip + l.ay - .055, l.af - .04), at(s, hip + l.ay - .055 - l.up * .06, l.af + .16)], .05, '#f3e7d2'); line([H, N, F], .19, dark(legs, side ? -.28 : -.05)); line([[H[0] - .035 * k, H[1]], [N[0] - .035 * k, N[1]]], .04, dark(legs, .22)); }]); }
+  for (const [s, q] of [[-1, Math.PI], [1, 0]]) {
+    const a = Math.sin(ph + q) * .62 * w, S = at(s * .23, sh - .04, lean); let E, H; if (o.hold) { E = at(s * .27, sh - .26, .1); H = at(s * .13, sh - .2, .36); } else if (o.wave && s > 0) { const v = Math.sin(t * 9) * .1; E = at(.38, sh + .1, .04); H = at(.36 + v, sh + .38, .06); } else { E = at(s * .285, sh - .27 * Math.cos(a), .27 * Math.sin(a) + lean - .02); H = at(s * .27, sh - .27 * Math.cos(a) - .23 * Math.cos(a + .35 + .35 * w), .27 * Math.sin(a) + .24 * Math.sin(a + .3 + .4 * w)); }
+    const col = dark(L.top, s * cs > 0 ? -.26 : .02); parts.push([(E[2] + H[2]) / 2 + (o.hold ? .1 : 0), () => { ball(H, .062, dark(L.skin, s * cs > 0 ? -.12 : 0)); line([S, E, [E[0] + (H[0] - E[0]) * .78, E[1] + (H[1] - E[1]) * .78]], .135, col); }]);
+  }
+  parts.push([0, () => {
+    const a = at(-.15, sh, lean), b = at(.15, sh, lean), c = at(.115, hip + .02, 0), d = at(-.115, hip + .02, 0), G = g.createLinearGradient(X - .26 * k, 0, X + .28 * k, 0); G.addColorStop(0, dark(L.top, .26)); G.addColorStop(.45, L.top); G.addColorStop(1, dark(L.top, -.34)); g.fillStyle = g.strokeStyle = G; g.lineWidth = .19 * k; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.lineTo(c[0], c[1]); g.lineTo(d[0], d[1]); g.closePath(); g.fill(); g.stroke();
+    if (cs > .25) { const u = at(0, sh + .03, .1 + lean), v = at(0, hip - .02, .1); line([u, v], .022, dark(L.top, -.5)); } line([at(-.13, hip - .03, .02), at(.13, hip - .03, .02)], .075, '#2a2230');
+  }]);
+  if (o.crew) { const P = () => { const u = at(0, sh - .08, -.2), v = at(0, hip + .1, -.2), wide = .16 + .1 * Math.abs(cs); line([[u[0], u[1]], [v[0], v[1]]], wide * 1.7, dark(o.crew, -.42)); line([[u[0] - .03 * k, u[1] + .02 * k], [v[0] - .03 * k, v[1] - .1 * k]], wide, dark(o.crew, -.16)); line([at(-.1, sh - .3, -.27), at(.1, sh - .3, -.27)], .05, '#f3e2bd'); }; parts.push([-.24 * cs - .001, P]); }
+  parts.sort((a, b) => a[0] - b[0]); for (const p of parts) p[1]();
+  /* neck, scarf, head */
+  const hy = sh + .3, C = at(0, hy, lean + .02), R = .19, hair = L.hair, hl = dark(hair, .22), st = L.hairStyle; line([at(0, sh, lean), C], .11, dark(L.skin, -.2)); if (o.crew) { line([at(-.1, sh + .09, lean), at(0, sh + .06, lean + .08), at(.1, sh + .09, lean)], .1, o.crew); if (cs > -.2) { const u = at(.05, sh + .05, .13), v = at(.07 + sway, sh - .15, .15 - .04 * w); line([u, v], .07, dark(o.crew, -.14)); } }
+  const tail = () => { if (st === 'pony') { const u = at(0, hy + .08, -.17), m = at(sway * 1.6, hy - .06, -.29), v = at(sway * 3, hy - .27, -.24); line([u, m, v], .12, hair); line([u, m], .045, hl); } if (st === 'long') { line([at(-.1, hy, -.08), at(-.11 + sway, sh - .1, -.12)], .17, hair); line([at(.1, hy, -.08), at(.11 + sway, sh - .1, -.12)], .17, dark(hair, -.2)); line([at(0, hy, -.1), at(sway, sh - .12, -.14)], .2, hair); } if (st === 'bun') ball(at(0, hy + .2, -.13), .095, hair); };
+  if (cs > 0) tail(); ball(at(0, hy + .035, -.035), R * 1.06, hair); if (st === 'curly') for (let i = 0; i < 7; i++) { const a = i * .9; ball(at(Math.cos(a) * .15, hy + .09 + Math.sin(a) * .1, -.06 + Math.sin(a * 2) * .05), .095, i % 2 ? hair : hl); }
+  if (cs > -.72) {
+    const F = at(0, hy - .015, .055); g.fillStyle = L.skin; g.beginPath(); g.ellipse(F[0], F[1], R * .92 * k, R * .98 * k, 0, 0, TAU); g.fill(); g.save(); g.clip(); g.fillStyle = 'rgba(70,25,50,.2)'; g.beginPath(); g.ellipse(F[0] + .13 * k, F[1] + .05 * k, .13 * k, .24 * k, 0, 0, TAU); g.fill(); const T = at(0, hy + .17, .07); g.fillStyle = hair; g.beginPath(); g.ellipse(T[0] - .02 * k, T[1], .25 * k, .12 * k, sn * .25, 0, TAU); g.fill(); if (Math.abs(sn) > .5) { const q = at(0, hy + .02, -.1); g.beginPath(); g.ellipse(q[0], q[1], .13 * k, .24 * k, 0, 0, TAU); g.fill(); } g.restore();
+    const blink = (t * .37 + X * .001) % 1 > .965, eye = s => Math.cos(r + s * .42) > .06; for (const s of [-1, 1]) if (eye(-s)) { const e = at(s * .078, hy - .015, .175); g.fillStyle = '#fff8ec'; g.beginPath(); g.ellipse(e[0], e[1], .028 * k, (blink ? .006 : .031) * k, 0, 0, TAU); g.fill(); if (!blink) ball([e[0] + sn * .008 * k, e[1]], .023, '#231318'); line([[e[0] - .035 * k, e[1] - .062 * k], [e[0] + .035 * k, e[1] - .065 * k]], .018, dark(hair, -.2)); }
+    if (cs > .1) { const m = at(0, hy - .115, .175); g.strokeStyle = 'rgba(120,40,40,.85)'; g.lineWidth = .02 * k; g.beginPath(); g.arc(m[0], m[1] - .02 * k, .035 * k, .3, 2.84); g.stroke(); } const n = at(0, hy - .055, .215); if (cs > -.1) ball(n, .02, dark(L.skin, -.11)); const e = at(cs > 0 ? .18 * Math.sign(sn || 1) * -1 : 0, hy - .03, -.01); if (Math.abs(sn) > .35 && cs > 0) ball(e, .036, dark(L.skin, -.1));
+  }
+  const H = at(-.05, hy + .15, -.04); g.strokeStyle = hl; g.lineWidth = .025 * k; g.beginPath(); g.arc(H[0], H[1] + .1 * k, .14 * k, 3.6, 4.7); g.stroke(); if (cs <= 0) tail();
+  return hy + R;
+}
