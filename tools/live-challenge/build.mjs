@@ -1,0 +1,5 @@
+/* Builds live/challenge/race-3d.js.  LIBS=<folder with node_modules that has three 0.188.0 and esbuild> node tools/live-challenge/build.mjs */
+import { createRequire } from 'node:module'; import { readFileSync } from 'node:fs'; import { gzipSync } from 'node:zlib'; import { fileURLToPath } from 'node:url'; import { dirname, join } from 'node:path';
+const here = dirname(fileURLToPath(import.meta.url)), libs = process.env.LIBS || here, { build } = createRequire(join(libs, 'x.js'))('esbuild'), out = join(here, '../../live/challenge/race-3d.js');
+await build({ entryPoints: [join(here, 'src/main.js')], bundle: true, minify: true, format: 'esm', target: ['es2020', 'safari15'], legalComments: 'none', nodePaths: [join(libs, 'node_modules')], outfile: out, banner: { js: '/* IF Live challenges: the 3D race. Source: tools/live-challenge. Includes three.js r188 (MIT): see /live/race-world.licenses.txt */' } });
+const js = readFileSync(out); console.log('race-3d.js', (js.length / 1024 | 0) + ' KB,', (gzipSync(js).length / 1024 | 0) + ' KB compressed');
