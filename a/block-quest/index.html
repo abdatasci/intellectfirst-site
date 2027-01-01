@@ -31,7 +31,7 @@
   .lv{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
   .lv button{font:inherit;font-weight:800;border:2px solid #e4dccd;background:#fff;border-radius:12px;padding:10px 16px;cursor:pointer;color:var(--navy)}
   .bay{display:block;margin-top:12px;padding:14px 18px;border-radius:18px;background:#1f6aa8;color:#fff;text-decoration:none}.bay b{display:block;font-size:19px}.bay span{display:block;font-size:14px;line-height:1.4;margin-top:2px}.bay:focus-visible{outline:4px solid var(--gold)}
-  .lvh{flex-basis:100%;font:800 12px Inter,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#8a7a55;margin-top:4px}
+  .lvh{flex-basis:100%;font:800 12px Inter,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#6f6140;margin-top:4px}
   .avd{margin:0 0 12px;border:2px solid #e4dccd;border-radius:14px;padding:8px 12px;background:#fffdf7}.avd summary{cursor:pointer;font-weight:800;color:var(--navy)}
   .avr{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}.avr b{width:76px;font-size:13px;color:#5d6676}
   .avc{width:30px;height:30px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px #c9c2b4;cursor:pointer}.avc.on{box-shadow:0 0 0 3px var(--gold)}
@@ -72,32 +72,54 @@
   @media (max-width:900px){.hud{left:auto;right:10px;transform:none;gap:5px}.hud span{padding:6px 10px;font-size:12px}.top-l button{padding:7px 10px;font-size:13px}}
   @media (max-width:560px){.toast{border-radius:18px;width:max-content;max-width:86vw;font-size:14px}.hud{top:52px;right:auto;left:10px;flex-wrap:wrap}@media (pointer:coarse){#qpanel{top:120px}}}
   .act{position:fixed;right:22px;bottom:150px;z-index:8;display:none}
-  .act button{width:84px;height:84px;border-radius:50%;font-size:30px;padding:0}
+  .act button{width:84px;height:84px;border-radius:50%;font-size:20px;padding:0}
   .touch{display:none}
   @media (pointer:coarse){.touch{display:block}}
   .joy{position:fixed;left:22px;bottom:28px;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.3);z-index:8}
   .joy i{position:absolute;left:40px;top:40px;width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.75)}
   .jump{position:fixed;right:22px;bottom:40px;width:96px;height:96px;border-radius:50%;z-index:8;font:inherit;font-weight:800;font-size:16px;border:0;background:var(--gold);color:#1a1208;box-shadow:0 5px 0 #8a6d2c}
-  .hint{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);font-size:13px;opacity:.8;z-index:5;text-align:center;pointer-events:none}
+  .hint{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);font-size:14px;font-weight:700;text-shadow:0 1px 3px #0b1f3a,0 0 8px #0b1f3a;z-index:5;text-align:center;pointer-events:none}
   @media (pointer:coarse){.hint{display:none}}
+  /* Word Mine: what the people say. Not a window: the village stays in sight above it (phone sideways: beside it) */
+  .talk{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:12;width:min(720px,calc(100vw - 20px));max-height:54dvh;display:flex;flex-direction:column;align-items:stretch;overflow:hidden;background:#fffdf7;color:var(--ink);border:3px solid #fff;border-radius:6px 22px 22px 22px;padding:12px 16px 14px;box-shadow:0 12px 34px rgba(0,0,0,.4)}
+  .talk[hidden],#bag[hidden]{display:none}
+  .talk .head{display:flex;align-items:center;gap:9px;margin-bottom:5px;flex:none}.talk .who{background:var(--c);color:#fff;font-weight:800;font-size:15px;border-radius:8px;padding:4px 12px}
+  .talk p{margin:0 0 3px;font-size:19px;line-height:1.38;font-weight:500}.talk .you{font-size:15px;color:#566072;font-weight:700}.talk .you::before{content:"You: "}.talk .emp{font-size:16px;color:#566072}
+  .talk .own{margin-top:8px}.talk .own>b{display:block;font-size:14px;color:#566072;margin-bottom:5px}
+  .talk .its{display:flex;flex-wrap:wrap;gap:7px}.talk .it{font:700 16px/1.2 Inter,Arial,sans-serif;color:var(--ink);min-height:44px;padding:8px 13px;border:2px solid #c9a24e;border-radius:10px;background:#fff6df;display:inline-flex;align-items:center;gap:7px;text-align:left}
+  .talk .st{background:#e9edf3;border-color:#8f96a3}.talk .it i{font:700 12px Inter,Arial,sans-serif;color:#6b5420;display:none}.talk .st i{color:#566072}
+  .talk button{cursor:pointer;touch-action:manipulation}.talk button:disabled{opacity:.55;cursor:default}.talk button:focus-visible{outline:3px solid #1f6aa8;outline-offset:2px}
+  .talk .do{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;flex:none}
+  .talk .say{flex:0 1 auto;min-height:52px;overflow:auto;touch-action:pan-y}.talk .say:empty{display:none}.talk .own{flex:0 6 auto;min-height:72px;overflow:auto;touch-action:pan-y}.talk ul{overflow:auto;touch-action:pan-y}.talk .do button{font:700 15px/1.25 Inter,Arial,sans-serif;min-height:44px;padding:9px 15px;border:2px solid var(--navy);border-radius:12px;background:#fff;color:var(--navy)}.talk .do .go{background:var(--navy);color:#fff}
+  .talk ul{list-style:none;margin:10px 0 0;padding:0}.talk li{font-size:16px;line-height:1.4;padding:5px 0}.talk li b{background:var(--c);color:#fff;border-radius:6px;padding:2px 8px;margin-right:4px;font-size:13px}
+  .talk.kid{font-family:"IFG Kids",Inter,sans-serif}.talk.kid p{font-size:22px}.talk .pc{flex-direction:column;padding:4px;gap:2px;border-radius:14px;background:#fff;justify-content:center}.talk .pc img{width:86px;height:86px;object-fit:cover;border-radius:10px;display:block}.talk .pc span:empty{display:none}.talk .pc span{font-size:15px}
+  @media (pointer:fine){.talk .it i{display:inline}}
+  .talking .touch,.talking .act,.talking .hint{display:none!important}.talking .toast{bottom:auto;top:64px}
+  @media (max-width:560px){.talking .toast{top:104px}.talk{padding:10px 12px 12px;max-height:56dvh}.talk p{font-size:17px}.talk.kid p{font-size:20px}.talk .it{font-size:15px;padding:7px 11px}.talk .pc{padding:3px}.talk .pc img{width:72px;height:72px}}
+  /* small screens: the bag is one row that slides sideways, so it is never hidden behind the buttons */
+  @media (max-width:560px) and (max-height:700px),(orientation:landscape) and (max-height:520px){.talk .its{flex-wrap:nowrap;overflow-x:auto;touch-action:pan-x;padding-bottom:4px}.talk .it{flex:none}.talk .do{flex-wrap:nowrap;margin-top:6px}.talk .head{margin-bottom:3px}.talk .own{margin-top:4px;flex:none;min-height:0}.talk .own>b{margin-bottom:3px}}
+  @media (max-width:560px) and (max-height:700px){.talk{max-height:60dvh}.talk p{font-size:16px}.talk .do button{font-size:14px;padding:7px 10px}}
+  @media (orientation:landscape) and (max-height:520px){.talk{left:auto;right:10px;bottom:10px;transform:none;width:min(47vw,420px);max-height:calc(100dvh - 60px)}.talk p{font-size:16px}.talk.kid p{font-size:18px}.talk .pc img{width:54px;height:54px}.talk .pc span{font-size:13px}.talk .its{gap:5px}.talk .do button{font-size:14px;padding:7px 11px}.talking .toast{top:auto;bottom:16px;left:25vw;max-width:44vw}}
+  @media (prefers-reduced-motion:reduce){.toast{transition:none}}
 </style>
 </head>
 <body data-no-nav>
 <canvas id="c"></canvas>
-<div class="top-l"><button id="home" title="Home">🏠</button><button id="menu" title="Menu">☰ Menu</button></div>
+<div class="top-l"><button id="home" title="Home">🏠</button><button id="menu" title="Menu">☰ Menu</button><button id="bag" hidden></button></div>
 <div class="hud" id="hud"></div>
 <div class="hint" id="hint"></div>
-<div class="act" id="act"><button class="btn" id="mine" aria-label="Mine">⛏</button></div>
+<div class="act" id="act"><button class="btn" id="mine" >Dig</button></div>
 <div class="touch"><div class="joy" id="joy"><i></i></div><button class="jump" id="jump">Jump</button></div>
 <div class="toast" id="toast"></div>
 <div id="qpanel"></div>
+<div class="talk" id="talk" role="region" aria-label="Conversation" hidden></div>
 
 <div class="screen" id="start">
   <div class="card">
     <h1>IF Block Quest</h1>
-    <p class="sub">3D English games for kids, teens and adults — build your avatar, then mine, run and climb.</p>
+    <p class="sub">3D English games for kids, teens and adults — build your avatar, then help a village, run and climb.</p>
     <div class="grid2">
-      <button class="mode on" data-mode="mine"><span class="ic">⛏️</span><b>Word Mine</b><small>Explore a block island. Find the glowing word blocks, mine them and answer to collect gems.</small></button>
+      <button class="mode on" data-mode="mine"><span class="ic">⛏️</span><b>Word Mine</b><small>Four people on an island need your help. Listen to them, dig up the right things, and watch the village grow.</small></button>
       <button class="mode" data-mode="obby"><span class="ic">🏃</span><b>Grammar Obby</b><small>A parkour course in the sky. Jump onto the platform with the right answer — wrong ones fall!</small></button>
       <button class="mode" data-mode="tower"><span class="ic">🗼</span><b>Tower Climb</b><small>Climb the obby tower: dodge red kill bricks, bounce on green pads, grab coins and answer at every checkpoint.</small></button>
     </div>
@@ -107,7 +129,7 @@
     <select id="crs" aria-label="Course and unit" style="width:100%;margin:0 0 12px;padding:10px 12px;border-radius:12px;border:1px solid rgba(0,0,0,.15);font:600 14px Inter,Arial,sans-serif;background:#fff;color:#1d2b4f"></select>
     <button class="btn" id="play" style="width:100%;font-size:18px">▶ Play</button>
     <button class="view" id="view" type="button"></button>
-    <p class="keys">Computer: <b>W A S D</b> or arrows to move, <b>Space</b> to jump, drag the mouse to turn the camera, <b>E</b> to mine.<br>Phone/tablet: joystick to move, Jump button, swipe to turn the camera.</p>
+    <p class="keys">Computer: <b>W A S D</b> or arrows to move, <b>Space</b> to jump, drag the mouse to turn the camera, <b>E</b> to talk or dig, <b>B</b> for your bag.<br>Phone/tablet: joystick to move, Jump button, swipe to turn the camera.</p>
   </div>
 </div>
 
@@ -141,6 +163,8 @@
 <script src="/a/_shared/speech.js?v=1"></script>
 <script src="/a/_shared/ifg/words.js?v=2"></script>
 <script src="/a/_shared/ifg/pics.js?v=3"></script>
-<script src="game.js?v=15"></script>
+<script src="errands.js?v=1"></script>
+<script src="village.js?v=1"></script>
+<script src="game.js?v=16"></script>
 </body>
 </html>

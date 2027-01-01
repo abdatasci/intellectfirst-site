@@ -1,6 +1,7 @@
 /* IF Block Quest — 3D English games for kids, teens and adults, built on Three.js (WebGL).
    Without WebGL the same scene is drawn in the Classic picture (a/_shared/classic3d.js): same games, questions, saves and scores.
-   Word Mine: a block island with glowing word blocks — mine them and answer to collect gems.
+   Word Mine: a block island where four people need help. Dig the glowing blocks, listen to what the people say, and give them the right thing:
+   they use it at once to build the village (village.js; what they say is in errands.js). No question window here.
    Grammar Obby: a sky parkour course — jump onto the platform with the right answer; wrong ones fall.
    Tower Climb: an obby tower — climb the spiral of colourful stages, dodge the red kill bricks, bounce on jump
    pads, grab coins, and answer at every checkpoint floor to keep climbing.
@@ -24,7 +25,7 @@
   var SAVE = (function () { try { return JSON.parse(localStorage.getItem('ifbq') || '{}'); } catch (e) { return {}; } })();
   var persist = function () { try { localStorage.setItem('ifbq', JSON.stringify(SAVE)); } catch (e) {} };
   var shuffle = function (a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
-  var say = function (t) { if (!t) return; if (isKid(LEVEL)) IFPic.say(t); else IFSay(t); };   // saved natural recordings only (a/_shared/speech.js)
+  var say = function (t) { if (!t) return; if (isKid(LEVEL)) IFPic.say(t); else if (G && G.mode === 'mine') IFPic.say(t, window.IFVoice && IFVoice.get() === 'female' ? 'af' : 'am'); else IFSay(t); };   // saved natural recordings only. Word Mine never asks for a new recording: new ones cost money
   /* The narrator: every message on the screen is also read aloud (the next say() replaces it, so a question or
      an answer is never talked over). Missions give the mine a story: collect 3, 6, 10, 15… gems. */
   var NARR = true; try { NARR = localStorage.getItem('bq.narr') !== '0'; } catch (e) {}
@@ -127,8 +128,9 @@
     hat: ['hair', 'cap', 'crown', 'headphones', 'beanie', 'none']
   };
   var AV = Object.assign({ skin: 0, shirt: 0, pants: 0, hat: 0 }, SAVE.av || {});
-  function makePlayer() {
-    var g = new THREE.Group(), box = function (w, h, d, color, x, y, z) { var m = new THREE.Mesh(IFLook.rbox(w, h, d, Math.min(w, h, d) * .22), mat(color, { roughness: .6 })); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; g.add(m); return m; };
+  var MINE_AV = AV;   // the player's own
+  function makePlayer(AV) {
+    AV = AV || MINE_AV; var g = new THREE.Group(), box = function (w, h, d, color, x, y, z) { var m = new THREE.Mesh(IFLook.rbox(w, h, d, Math.min(w, h, d) * .22), mat(color, { roughness: .6 })); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; g.add(m); return m; };
     var SK = AV_OPT.skin[AV.skin] || AV_OPT.skin[0], SH = AV_OPT.shirt[AV.shirt] || AV_OPT.shirt[0], PA = AV_OPT.pants[AV.pants] || AV_OPT.pants[0], HAT = AV_OPT.hat[AV.hat] || 'hair';
     box(0.5, 0.7, 0.3, PA, -0.14, 0.35, 0); box(0.5, 0.7, 0.3, PA, 0.14, 0.35, 0);                  // legs (one box each side)
     g.children[0].scale.x = 0.5; g.children[1].scale.x = 0.5;
@@ -152,7 +154,7 @@
 
   /* ---------------- input: keyboard, mouse drag, joystick ---------------- */
   var keys = {}, joy = { x: 0, y: 0 }, yaw = 0, pitch = 0.32, wantJump = false, wantMine = false;
-  window.addEventListener('keydown', function (e) { keys[e.code] = true; if (e.code === 'Space') { wantJump = true; e.preventDefault(); } if (e.code === 'KeyE') wantMine = true; });
+  window.addEventListener('keydown', function (e) { keys[e.code] = true; if (e.code === 'Space') { wantJump = true; e.preventDefault(); } if (e.code === 'KeyE') wantMine = true; if (e.code === 'KeyB' && G && G.mode === 'mine' && !paused) VIL.bag(); });
   window.addEventListener('keyup', function (e) { keys[e.code] = false; });
   var drag = null;
   function onCanvas() { canvas.addEventListener('pointerdown', startDrag); if (!renderer.soft) canvas.addEventListener('webglcontextlost', lost3d); }
@@ -160,8 +162,8 @@
   onCanvas();
   window.addEventListener('pointermove', function (e) { if (!drag || drag.id !== e.pointerId) return; yaw -= (e.clientX - drag.x) * 0.006; pitch = Math.max(0.05, Math.min(1.1, pitch + (e.clientY - drag.y) * 0.004)); drag.x = e.clientX; drag.y = e.clientY; });
   window.addEventListener('pointerup', function (e) { if (drag && drag.id === e.pointerId) { if (e.target === canvas && G && G.mode === 'mine' && !paused && Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) < 12) tapBlock(e); drag = null; } });
-  /** A tap on a word block that is near enough mines it, the same as the button. */
-  function tapBlock(e) { var r = new THREE.Raycaster(); r.setFromCamera(new THREE.Vector2(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2), camera); if (r.intersectObjects(G.ores.filter(function (o) { return !o.done; }).map(function (o) { return o.mesh; }), true).length) wantMine = true; }
+  /** A tap on a block or a person that is near enough does the same as the button. */
+  function tapBlock(e) { var r = new THREE.Raycaster(); r.setFromCamera(new THREE.Vector2(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2), camera); if (r.intersectObjects(G.ores.filter(function (o) { return !o.done; }).map(function (o) { return o.mesh; }).concat(VIL.folk.map(function (v) { return v.g; })), true).length) wantMine = true; }
   (function () {
     var J = $('#joy'), knob = J.querySelector('i'), id = null, cx = 0, cy = 0;
     J.addEventListener('pointerdown', function (e) { id = e.pointerId; var r = J.getBoundingClientRect(); cx = r.left + r.width / 2; cy = r.top + r.height / 2; J.setPointerCapture(id); move(e); e.stopPropagation(); });
@@ -246,16 +248,20 @@
 
   /* ================= WORD MINE ================= */
   var N = 30;
-  /* the mine is a word game: pictures first, one or two real sentences in a round */
-  var MINE_MIX = { Starters: ['find', 'name', 'listen', 'find', 'yes', 'name', 'find', 'listen', 'name', 'find'], Movers: ['clue', 'find', 'name', 'listen', 'clue', 'name', 'gap', 'find', 'clue', 'talk'], Flyers: ['clue', 'name', 'listen', 'word', 'clue', 'gap', 'name', 'word', 'clue', 'talk'] };
+  var VIL = BQVillage({ N: N, CUBE: CUBE, mat: mat, put: put, textPlane: textPlane, picPlane: picPlane, person: makePlayer, shuffle: shuffle, esc: escH, beep: beep, say: say, SAVE: SAVE, persist: persist, isKid: isKid,
+    scene: function () { return scene; }, camera: function () { return camera; }, height: heightAt, level: function () { return G ? G.level : LEVEL; }, banks: function () { return KB || []; }, course: function () { return PICK.c; },
+    vocab: function (level) { if (!level) return bank(LEVEL).vocab; var c = PICK; PICK = { c: '', u: '' }; var v = bank(level).vocab; PICK = c; return v; },   // with a level: all its courses, whatever unit is chosen
+    bag: function () { return G && G.bag || []; }, player: function () { return G.p; }, drop: function (m) { scene.remove(m); m.geometry.dispose(); m.material.map.dispose(); m.material.dispose(); },
+    still: function () { for (var k in keys) keys[k] = false; joy.x = joy.y = 0; wantJump = wantMine = false; $('#toast').classList.remove('on'); }, changed: function () { if (G && G.mode === 'mine' && !G.over) { updateMineHud(); if (G.done >= G.total) setTimeout(function () { if (G && G.mode === 'mine' && G.done >= G.total && !G.over) finish(); }, 1200); } }, right: helped });
   function startMine(level) {
     var sun = baseScene({ top: 0x3b8de0, horizon: 0xb4dcf5, ground: 0x3f7f9a, clouds: .55, fog: [70, 330], range: 26, az: .8 });
-    var H = [], i, j;
+    VIL.close(); var H = [], i, j;
     var seed = Math.random() * 100;
     for (i = 0; i < N; i++) { H.push([]); for (j = 0; j < N; j++) {
       var dx = (i - N / 2) / (N / 2), dz = (j - N / 2) / (N / 2), edge = Math.max(0, 1 - Math.hypot(dx, dz) * 0.95);
       var h = Math.round((1.5 + 2.2 * Math.sin(i * 0.33 + seed) + 1.8 * Math.cos(j * 0.27 + seed * 0.7) + 1.2 * Math.sin((i + j) * 0.18)) * edge + edge * 3);
       H[i].push(Math.max(edge > 0.08 ? 1 : 0, Math.min(8, h))); } }
+    VIL.shape(H);
     var tex = { grass: blockTex('#5cb85c', ['#4ca64c', '#6ccc6c', '#58b058'], null), side: blockTex('#8a5a3c', ['#7a4c30', '#9b6a48'], '#5cb85c'), dirt: blockTex('#8a5a3c', ['#7a4c30', '#9b6a48', '#6e4529']), stone: blockTex('#8f96a3', ['#7d8491', '#a2a9b6', '#6f7683']), sand: blockTex('#e8d8a0', ['#dccb8e', '#f0e2b0']) };
     var grassMats = [IFLook.mat({ map: tex.side }), IFLook.mat({ map: tex.side }), IFLook.mat({ map: tex.grass }), IFLook.mat({ map: tex.dirt }), IFLook.mat({ map: tex.side }), IFLook.mat({ map: tex.side })];
     var geo = new THREE.BoxGeometry(1, 1, 1), counts = { grass: 0, dirt: 0, stone: 0, sand: 0 };
@@ -267,110 +273,89 @@
       for (var y2 = Math.max(0, h2 - 3); y2 < h2 - 1; y2++) { var t2 = y2 < h2 - 2 ? 'stone' : 'dirt'; M.makeTranslation(i - N / 2 + 0.5, y2 + 0.5, j - N / 2 + 0.5); inst[t2].setMatrixAt(k[t2]++, M); } }
     var tone = new THREE.Color(); Object.keys(inst).forEach(function (n) { for (var c = 0; c < inst[n].count; c++) { var v = .86 + rr() * .2; inst[n].setColorAt(c, tone.setRGB(v, v, v)); } inst[n].castShadow = inst[n].receiveShadow = true; scene.add(inst[n]); });
     var water = IFLook.water(900, 0x1f86b8, 90); water.position.y = 0.4; scene.add(water); put(scene, new THREE.CircleGeometry(26, 40), mat(0x8fd6d0, { transparent: true, opacity: .45 }), 0, .43, 0).rotation.x = -Math.PI / 2;
-    farIslands(geo, grassMats, tex); var blades = [], blooms = []; for (i = 0; i < N; i++) for (j = 0; j < N; j++) if (H[i][j] > 1) for (var b0 = 0; b0 < 3; b0++) (rr() < .1 ? blooms : blades).push([i - N / 2 + rr(), H[i][j], j - N / 2 + rr()]);
+    farIslands(geo, grassMats, tex); var blades = [], blooms = []; for (i = 0; i < N; i++) for (j = 0; j < N; j++) if (H[i][j] > 1 && !VIL.taken(i, j)) for (var b0 = 0; b0 < 3; b0++) (rr() < .1 ? blooms : blades).push([i - N / 2 + rr(), H[i][j], j - N / 2 + rr()]);
     scene.add(IFLook.tufts(blades, [0x7ccf62, 0x98dc78, 0x68bb52], .55)); if (blooms.length) scene.add(IFLook.tufts(blooms, [0xffffff, 0xffd84a, 0xff8fb8, 0xb9a0ff], .6, true));
     // trees
     var land = H.map(function (c) { return c.slice(); }), trees = [];   // where the leaves are: the camera never stands inside them
-    for (var t = 0; t < 14; t++) { var ti = 3 + (Math.random() * (N - 6) | 0), tj = 3 + (Math.random() * (N - 6) | 0); if (H[ti][tj] < 2 || Math.hypot(ti - N / 2, tj - N / 2) < 5) continue;
+    for (var t = 0; t < 14; t++) { var ti = 3 + (Math.random() * (N - 6) | 0), tj = 3 + (Math.random() * (N - 6) | 0); if (H[ti][tj] < 2 || Math.hypot(ti - N / 2, tj - N / 2) < 5 || VIL.taken(ti, tj, 2)) continue;
       var tr = new THREE.Group(), lf = [mat(0x3b9a48), mat(0x4db157), mat(0x2f8740)], tall = 2 + (t % 2) * .8; put(tr, CUBE, mat(0x74503a), 0, tall / 2, 0, [.5, tall, .5]);
       for (var bx = -2; bx <= 2; bx++) for (var by = 0; by < 4; by++) for (var bz = -2; bz <= 2; bz++) { var rad = by === 3 ? 1 : by === 0 ? 2.3 : 2.5; if (Math.hypot(bx, bz) > rad - rr() * .5 || (!by && !bx && !bz)) continue; if (Math.abs(bx) < 2 && Math.abs(bz) < 2 && by > 0 && by < 2 && (bx || bz) && rr() < .8) continue; put(tr, CUBE, lf[(bx + by + bz + 9) % 3], bx * .58, tall + by * .58, bz * .58, .58); }
       tr.position.set(ti - N / 2 + 0.5, H[ti][tj], tj - N / 2 + 0.5); IFLook.merge(tr, 1e4);
       trees.push({ m: tr, x: tr.position.x, z: tr.position.z, lo: H[ti][tj] + tall - .55, hi: H[ti][tj] + tall + 2.3 }); scene.add(tr); H[ti][tj] += 3; }
-    // word blocks
-    var Q = isKid(level) ? kidQuestions(level, 10, MINE_MIX[level]) : questions(level, 10, false), ores = [], gold = blockTex('#ffcf3f', ['#ffe07a', '#f2b632', '#fff2b0'], null);
+    // glowing blocks with the things in them
+    var D = VIL.deal(level), Q = D.items, ores = [], gold = blockTex('#ffcf3f', ['#ffe07a', '#f2b632', '#fff2b0'], null);
     var oreMat = IFLook.mat({ map: gold, emissive: 0xffa51e, emissiveIntensity: 0.45, roughness: .3 }), halo = new THREE.SpriteMaterial({ color: 0xffc23d, transparent: true, opacity: .55, depthWrite: false, blending: THREE.AdditiveBlending, map: IFLook.tex(64, 64, function (x) { var g = x.createRadialGradient(32, 32, 4, 32, 32, 32); g.addColorStop(0, '#fff'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); }) });
     var used = {};
     for (var q = 0; q < Q.length; q++) {
-      for (var tries = 0; tries < 200; tries++) { var oi = 2 + (Math.random() * (N - 4) | 0), oj = 2 + (Math.random() * (N - 4) | 0); if (H[oi][oj] >= 2 && H[oi][oj] < 7 && !used[oi + ':' + oj] && Math.hypot(oi - N / 2, oj - N / 2) > 3) break; }
-      used[oi + ':' + oj] = 1;
+      for (var tries = 0; tries < 200; tries++) { var oi = 2 + (Math.random() * (N - 4) | 0), oj = 2 + (Math.random() * (N - 4) | 0); if (H[oi][oj] >= 2 && H[oi][oj] === land[oi][oj] && !used[oi + ':' + oj] && !VIL.taken(oi, oj, 0) && Math.hypot(oi - N / 2, oj - N / 2) > 3) break; }
+      for (var ux = -2; ux < 3; ux++) for (var uz = -2; uz < 3; uz++) used[(oi + ux) + ':' + (oj + uz)] = 1;
       var ore = new THREE.Mesh(geo, oreMat); ore.position.set(oi - N / 2 + 0.5, H[oi][oj] + 0.5, oj - N / 2 + 0.5); ore.castShadow = true; var hl = new THREE.Sprite(halo); hl.scale.setScalar(3); ore.add(hl); [[.5, .45, .3], [-.45, .5, -.3], [.2, .6, -.45]].forEach(function (c, n) { var cr = put(ore, new THREE.OctahedronGeometry(.2 + n * .05), oreMat, c[0], c[1], c[2], [1, 1.7, 1]); cr.rotation.set(n, n * 2, .4); }); scene.add(ore);
       var tag = textPlane('?', 0.7, 0.7, { bg: '#0b1f3a', color: '#ffcf3f', border: '#ffcf3f', size: 90 }); tag.position.set(ore.position.x, ore.position.y + 1.2, ore.position.z); scene.add(tag);
-      ores.push({ mesh: ore, tag: tag, i: oi, j: oj, q: Q[q], done: false }); H[oi][oj] += 1;
+      ores.push({ mesh: ore, tag: tag, i: oi, j: oj, item: Q[q], done: false }); H[oi][oj] += 1;
     }
-    if (isKid(level)) ores.slice().sort(function (a, b) { return Math.hypot(a.i - N / 2, a.j - N / 2) - Math.hypot(b.i - N / 2, b.j - N / 2); }).forEach(function (o, k) { o.q = Q[k]; });   // the nearest blocks hold the picture questions
     var player = makePlayer(); scene.add(player);
     var p = { x: 0.5, y: H[N / 2][N / 2] + 0.01, z: 0.5, vy: 0, ground: true };
-    G = { mode: 'mine', level: level, player: player, p: p, H: H, land: land, trees: trees, ores: ores, gems: 0, total: ores.length, sun: sun, t0: performance.now(), done: 0, book: [], boards: [], gold: 0, swing: 0 };
-    if (isKid(level)) guide();
-    mission(); setTimeout(function () { if (G && G.mode === 'mine' && !G.over) toast('Welcome to the Word Mine! Find the glowing blocks and mine them. Your first mission: collect ' + G.goal + ' gems.'); }, 900);
-    $('#hint').textContent = 'Find the glowing gold blocks · walk next to one and press E (or ⛏) to mine it';
+    G = { mode: 'mine', level: level, player: player, p: p, H: H, land: land, trees: trees, ores: ores, gems: 0, total: D.reqs.length, sun: sun, t0: performance.now(), done: 0, book: [], gold: 0, swing: 0, bag: [], village: VIL };
+    VIL.move(D.reqs); if (isKid(level)) guide();
+    mission(); setTimeout(function () { if (G && G.mode === 'mine' && !G.over && !VIL.who) toast('Welcome! Four people live here, and they need your help. Talk to somebody with a yellow “!”.'); }, 900);
+    $('#hint').textContent = 'Talk to the people with a “!” · dig the glowing blocks · E: talk or dig · B: my bag';
     updateMineHud();
   }
-  /** Kids: a light beam on every word block and an arrow over the head that shows the way to the nearest one. */
+  /** Kids: a light beam on every glowing block and an arrow over the head that shows where to go next. */
   function guide() {
     var bm = new THREE.MeshBasicMaterial({ color: 0xffe08a, transparent: true, opacity: .16, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, map: IFLook.tex(8, 64, function (x, w, h) { var g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#000'); g.addColorStop(1, '#fff'); x.fillStyle = g; x.fillRect(0, 0, w, h); }) });
     G.ores.forEach(function (o) { var b = new THREE.Mesh(new THREE.CylinderGeometry(.3, .4, 7, 14, 1, true), bm); b.position.y = 4; o.mesh.add(b); });
     var s = new THREE.Shape(); [[0, .62], [.46, 0], [.17, 0], [.17, -.5], [-.17, -.5], [-.17, 0], [-.46, 0]].forEach(function (p, i) { s[i ? 'lineTo' : 'moveTo'](p[0], p[1]); });
     var ar = new THREE.Mesh(new THREE.ExtrudeGeometry(s, { depth: .14, bevelSize: .03, bevelThickness: .03, bevelSegments: 2 }), new THREE.MeshBasicMaterial({ color: 0xff7a2a })); ar.geometry.rotateX(-Math.PI / 2); G.arrow = ar; scene.add(ar);
   }
-  function guideTick(dt, near) {
-    var p = G.p, best = 1e9, to = null; G.ores.forEach(function (o) { if (o.done) return; var d = Math.hypot(o.mesh.position.x - p.x, o.mesh.position.z - p.z); if (d < best) { best = d; to = o; } });
-    G.arrow.visible = !!to && !near; if (to) { G.arrow.position.set(p.x, p.y + 2.75 + Math.sin(performance.now() / 220) * .07, p.z); G.arrow.rotation.y = Math.atan2(-(to.mesh.position.x - p.x), -(to.mesh.position.z - p.z)); }
-    G.boards.forEach(function (b) { if (b.userData.pop < 1) { b.userData.pop = Math.min(1, b.userData.pop + dt * 1.8); var k = b.userData.pop; b.scale.setScalar(Math.max(.01, k < .7 ? k / .7 * 1.15 : 1.15 - (k - .7) / .3 * .15)); } });
+  function guideTick(near) {
+    var p = G.p, best = 1e9, to = VIL.goal(p); if (!to) G.ores.forEach(function (o) { if (o.done) return; var d = Math.hypot(o.mesh.position.x - p.x, o.mesh.position.z - p.z); if (d < best) { best = d; to = o.mesh.position; } });
+    G.arrow.visible = !!to && !near && !VIL.who; if (to) { G.arrow.position.set(p.x, p.y + 2.75 + Math.sin(performance.now() / 220) * .07, p.z); G.arrow.rotation.y = Math.atan2(-(to.x - p.x), -(to.z - p.z)); }
   }
   /** Block islands on the horizon, so the sea does not look empty. */
   function farIslands(geo, mats, tex) {
     var L = [], S = []; [[-62, -70, 9], [58, -84, 11], [-92, 24, 10], [84, 40, 9], [6, 96, 10], [18, -130, 14]].forEach(function (o, q) { for (var i = -o[2]; i <= o[2]; i++) for (var j = -o[2]; j <= o[2]; j++) { var e = 1 - Math.hypot(i, j) / o[2]; if (e <= 0) continue; var h = Math.round(e * (7 + q % 3 * 3) + 1.6 * Math.sin(i * .8 + q) + 1.3 * Math.cos(j * .7 + q)); if (h > 0) { L.push([o[0] + i * 2, h * 2, o[1] + j * 2]); if (h > 1) S.push([o[0] + i * 2, h * 2 - 2, o[1] + j * 2]); } } });
     [[L, mats], [S, IFLook.mat({ map: tex.stone })]].forEach(function (d) { var im = new THREE.InstancedMesh(geo, d[1], d[0].length), M = new THREE.Matrix4(); d[0].forEach(function (p, i) { M.makeScale(2, 2, 2).setPosition(p[0], p[1] - 1.4, p[2]); im.setMatrixAt(i, M); }); scene.add(im); });
   }
-  /* Kids: the pickaxe swings three times, the block opens, and the picture card comes out. The right picture is put up on
-     the island and fills the picture book. After a wrong answer the block hops to a new place: find it again to win its gem. */
-  function digKid(o) {
+  /** The pickaxe swings three times, the block opens, and there is something in it for the bag. */
+  function dig(o) {
     if (G.digging) return; G.digging = o; var n = 0, g = G; G.player.rotation.y = Math.atan2(-(o.mesh.position.x - G.p.x), -(o.mesh.position.z - G.p.z));
     var hit = function () {
-      if (G !== g || G.over) return; n++; G.swing = 1; beep('dig'); burst(o.mesh.position, 0xffcf3f); o.mesh.scale.setScalar(1 - n * .12);
-      if (n < 3) return setTimeout(hit, 230);
-      setTimeout(function () { if (G !== g) return; ask(o.q, function (first, tries) { if (G !== g) return; G.digging = null; dugKid(o, first); }); }, 260);
+      if (G !== g || G.over) return; n++; G.swing = 1; beep('dig'); burst(o.mesh.position, 0xffcf3f); o.mesh.scale.setScalar(1 - n * .12); if (n < 3) return setTimeout(hit, 230);
+      setTimeout(function () { if (G !== g) return; G.digging = null; o.done = true; burst(o.mesh.position, 0xffcf3f); scene.remove(o.tag); scene.remove(o.mesh); G.H[o.i][o.j] -= 1; G.bag.push(o.item); beep('gem'); found(o); updateMineHud(); }, 200);
     }; hit();
   }
-  function dugKid(o, first) {
-    burst(o.mesh.position, first ? 0xffcf3f : 0x6fd0f5); G.H[o.i][o.j] -= 1; o.mesh.scale.setScalar(1);
-    var w = o.q.w || '', src = o.q.img || (o.q.cards[o.q.a].img) || (w && IFPic.pic(w));
-    if (!first && !o.again) {
-      o.again = true; var s = spot(o); o.i = s[0]; o.j = s[1]; o.mesh.position.set(s[0] - N / 2 + .5, G.H[s[0]][s[1]] + .5, s[1] - N / 2 + .5); o.tag.position.set(o.mesh.position.x, o.mesh.position.y + 1.2, o.mesh.position.z); G.H[s[0]][s[1]] += 1; o.q = turnKid(o.q);
-      toast('The block hops away! Find it again and win the gem.'); return updateMineHud();
-    }
-    o.done = true; G.done++; G.gems++; if (first && !o.again) G.gold = (G.gold || 0) + 1; beep('gem'); scene.remove(o.tag); scene.remove(o.mesh);
-    if (src && w) { board(src, w); G.book.push({ w: w, src: src }); }
-    if (G.goal && G.gems >= G.goal && G.gems < G.total) { var was = G.goal; mission(); toast('Mission complete: ' + was + ' gems! Next mission: ' + G.goal + ' gems.'); } else toast(src && w ? 'One more picture for your island!' : 'You win a gem!');
-    updateMineHud(); if (G.done >= G.total) setTimeout(function () { if (G && G.mode === 'mine' && !G.over) finish(); }, 1200);
+  /** What was in the block rises out of it for a moment: a picture for the young learners, a label for everybody else. */
+  function found(o) {
+    var x = o.item, m = x.img ? picPlane(x.img, 1.3, '#ffcf3f') : textPlane(x.w, 2, .62, { bg: x.stone ? '#e9edf3' : '#fffdf7', border: x.stone ? '#8f96a3' : '#c9a24e', size: 60 }); m.position.copy(o.mesh.position); m.position.y += .6; scene.add(m); G.pop = { m: m, t: 0 };
+    toast(x.stone ? 'A word stone for your bag: ' + x.w : 'In your bag: ' + x.w); say(x.w);
   }
-  /** The same word in a new order the second time, never with the answer in the same place. */
-  function turnKid(q) { var right = q.cards[q.a], c = q.cards.slice(), k = 0; do { c = shuffle(c); } while (c.indexOf(right) === q.a && k++ < 20); var n = Object.assign({}, q, { cards: c, a: c.indexOf(right) }); n.opts = c.map(function (x) { return x.w; }); return n; }
-  function spot(old) { for (var t = 0; t < 300; t++) { var i = 2 + (Math.random() * (N - 4) | 0), j = 2 + (Math.random() * (N - 4) | 0); if (G.H[i][j] >= 2 && G.H[i][j] < 7 && Math.hypot(i - N / 2, j - N / 2) > 3 && Math.hypot(i - old.i, j - old.j) > 5 && [[1, 0], [-1, 0], [0, 1], [0, -1]].some(function (c) { var h = G.H[i + c[0]][j + c[1]]; return h > 0 && Math.abs(h - G.H[i][j]) < 2; }) && !G.ores.some(function (o) { return o !== old && !o.done && Math.abs(o.i - i) < 2 && Math.abs(o.j - j) < 2; })) return [i, j]; } return [old.i, old.j]; }
-  /** Won pictures stand in a ring around the middle of the island. */
-  function board(src, w) {
-    var k = G.book.length, a = k / Math.max(8, G.total) * 6.283 + .3, x = Math.cos(a) * 4.6, z = Math.sin(a) * 4.6, y = Math.max(1, heightAt(x, z)), g = new THREE.Group();
-    put(g, new THREE.CylinderGeometry(.08, .1, 1.3, 8), mat(0x74503a), 0, .65, 0); put(g, IFLook.rbox(1.76, 1.76, .1, .05), mat(0xffcf3f), 0, 2, 0); var pl = picPlane(src, 1.6, '#ffffff'); pl.position.set(0, 2, .07); g.add(pl); var bk = pl.clone(); bk.rotation.y = Math.PI; bk.position.z = -.07; g.add(bk);
-    g.position.set(x, y, z); g.rotation.y = Math.atan2(x, z); g.scale.setScalar(.01); g.userData.pop = 0; scene.add(g); G.boards.push(g);
+  /** Somebody got the right thing. first: nothing wrong was given before it. Asking "Can you explain?" is free. */
+  function helped(r, first) {
+    G.done++; var kid = isKid(G.level); G.bag = G.bag.filter(function (x) { return x !== r.item; }); if (kid || first) G.gems++; if (kid && first) G.gold++; if (r.item.img) { G.book.push({ w: r.item.w, src: r.item.img }); IFPic.mark(G.level, r.q); }
+    burst(new THREE.Vector3(G.p.x, G.p.y + 1.6, G.p.z), 0xffcf3f); beep('gem'); var was = G.goal; if (G.goal && G.gems >= G.goal && G.gems < G.total) { mission(); toast('Mission complete: ' + was + ' gems! Next: ' + G.goal + ' gems.'); } else toast(kid || first ? 'You win a gem!' : 'Well done! A gem is for the first thing you give.');
+    updateMineHud();
   }
   function heightAt(x, z) { var i = Math.floor(x + N / 2), j = Math.floor(z + N / 2); if (i < 0 || j < 0 || i >= N || j >= N) return -5; return G.H[i][j]; }
-  function updateMineHud() { if (isKid(G.level)) return hud('<span>⛏ Word Mine · ' + G.level + '</span><span>💎 ' + G.gems + ' / ' + G.total + '</span><span>⭐ Mission: ' + G.goal + '</span>'); hud('<span>⛏ Word Mine · ' + G.level + '</span><span>💎 ' + G.gems + ' / ' + G.total + '</span><span>' + (G.total - G.done) + ' blocks left</span>'); }
+  function updateMineHud() { hud('<span>⛏ ' + G.level + '</span><span aria-label="Gems">💎 ' + G.gems + ' / ' + G.total + '</span><span>🏠 ' + G.done + ' built</span>'); var b = $('#bag'); b.hidden = false; b.innerHTML = '🎒 My bag <b>' + G.bag.length + '</b>'; }
   function stepMine(dt) {
-    var p = G.p, sp = G.digging ? 0 : 5.2, mv = moveVec();
+    var p = G.p, sp = G.digging || VIL.who ? 0 : 5.2, mv = moveVec();
     var nx = p.x + mv.x * sp * dt, nz = p.z + mv.z * sp * dt;
     // walls: a block more than half a block above the feet stops you; one step up happens by itself
     var hx = heightAt(nx, p.z), hz = heightAt(p.x, nz), up = p.y < .5 && p.ground ? 1 : 0.55;   // out of the shallow water onto the sand by itself
     if (hx <= p.y + up) { if (hx > p.y && p.ground) p.y = hx; p.x = nx; }
     if (hz <= p.y + up) { if (hz > p.y && p.ground) p.y = hz; p.z = nz; }
-    var g = heightAt(p.x, p.z);
-    if (wantJump && p.ground) { p.vy = 8.2; p.ground = false; beep('jump'); }
+    VIL.push(p); var g = heightAt(p.x, p.z);
+    if (wantJump && p.ground && !VIL.who) { p.vy = 8.2; p.ground = false; beep('jump'); }
     p.vy -= 24 * dt; p.y += p.vy * dt;
     if (p.y <= g) { p.y = g; p.vy = 0; p.ground = true; } else p.ground = false;
     if (p.y < -3) { p.x = 0.5; p.z = 0.5; p.y = heightAt(0.5, 0.5) + 2; toast('Splash! Back to the middle.'); }
-    // nearest word block
-    var near = null, best = 9;
+    // the nearest glowing block or person
+    var near = null, best = 9, who = VIL.near(p);
     G.ores.forEach(function (o) { if (o.done) return; var d = Math.hypot(o.mesh.position.x - p.x, o.mesh.position.z - p.z), dy = Math.abs(o.mesh.position.y - (p.y + 0.5)); if (d < 2.3 && dy < 2 && d < best) { best = d; near = o; } o.tag.lookAt(camera.position); o.mesh.rotation.y += dt * 0.4; });
-    $('#act').style.display = near && !G.digging ? 'block' : 'none'; if (G.arrow) guideTick(dt, near);
-    if (near && wantMine && !G.digging) {
-      beep('dig');
-      if (near.q.kid) digKid(near); else ask(near.q, function (first) {
-        near.done = true; G.done++; scene.remove(near.tag); burst(near.mesh.position, first ? 0xffcf3f : 0x8f96a3);
-        scene.remove(near.mesh); G.H[near.i][near.j] -= 1;
-        if (first) { G.gems++; beep('gem'); if (G.goal && G.gems >= G.goal && G.gems < G.total) { var was = G.goal; mission(); toast('⭐ Mission complete: ' + was + ' gems! Next mission: ' + G.goal + ' gems.'); } else toast('💎 +1 gem! ' + (G.goal ? (G.goal - G.gems) + ' more for your mission.' : '')); } else toast('The block crumbled — no gem this time.');
-        updateMineHud(); if (G.done >= G.total) finish();
-      });
-    }
+    if (who && near && best <= who.d) who = null; var busy = G.digging || VIL.who, act = $('#mine'), name = who ? 'Talk' : 'Dig'; $('#act').style.display = (near || who) && !busy ? 'block' : 'none'; if (act.dataset.a !== name) { act.dataset.a = name; act.textContent = name; }
+    if (G.arrow) guideTick(near || who); if (wantMine && !busy) { if (who) VIL.meet(who.v); else if (near) dig(near); }
+    if (G.pop) { var q = G.pop; q.t += dt; q.m.position.y += dt * (q.t < .7 ? 1.7 : 0); q.m.lookAt(camera.position); if (q.t > 2.2) { scene.remove(q.m); G.pop = null; } }
     wantMine = false; wantJump = false;
   }
 
@@ -551,12 +536,13 @@
   var parts = [];
   function burst(pos, color) { for (var i = 0; i < 18; i++) { var m = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.18, 0.18), mat(color)); m.position.copy(pos); m.userData.v = new THREE.Vector3((Math.random() - 0.5) * 6, Math.random() * 6 + 2, (Math.random() - 0.5) * 6); m.userData.life = 1; scene.add(m); parts.push(m); } }
   function finish() {
+    VIL.close(); $('#bag').hidden = true;
     G.over = true; paused = true; beep('win');
     var secs = Math.round((performance.now() - G.t0) / 1000), key = G.mode + ':' + G.level, score = G.mode === 'mine' ? (isKid(G.level) ? G.gold : G.gems) : G.right, total = G.mode === 'mine' ? G.total : G.gates.length;
     var best = SAVE[key] || 0, isBest = score > best; if (isBest) { SAVE[key] = score; persist(); }
     var stars = score >= total * 0.9 ? 3 : score >= total * 0.6 ? 2 : score >= total * 0.3 ? 1 : 0;
-    var box = $('#q'); $('#qk').textContent = G.mode === 'mine' ? 'Word Mine complete' : G.mode === 'tower' ? 'You reached the top!' : 'Course complete';
-    $('#qt').innerHTML = '⭐'.repeat(stars) + '☆'.repeat(3 - stars) + '<br>' + (G.mode === 'mine' && isKid(G.level) ? '💎 ' + G.gems + ' gems · ' + score + ' first try' : G.mode === 'mine' ? '💎 ' + score + ' gems out of ' + total : '✅ ' + score + ' / ' + total + ' first try' + (G.mode === 'tower' ? ' · 🪙 ' + G.got + ' coins' : '') + ' · 💥 ' + G.falls + ' falls') + ' · ⏱ ' + secs + 's' + (isBest ? '<br><small style="color:#1f9d55">New best for ' + G.level + '!</small>' : '');
+    var box = $('#q'); $('#qk').textContent = G.mode === 'mine' ? 'The village is ready' : G.mode === 'tower' ? 'You reached the top!' : 'Course complete';
+    $('#qt').innerHTML = '⭐'.repeat(stars) + '☆'.repeat(3 - stars) + '<br>' + (G.mode === 'mine' && isKid(G.level) ? '💎 ' + G.gems + ' gems · ' + score + ' right the first time' : G.mode === 'mine' ? '💎 ' + score + ' gems out of ' + total + ' · 🏠 ' + G.done + ' built' : '✅ ' + score + ' / ' + total + ' first try' + (G.mode === 'tower' ? ' · 🪙 ' + G.got + ' coins' : '') + ' · 💥 ' + G.falls + ' falls') + ' · ⏱ ' + secs + 's' + (isBest ? '<br><small style="color:#1f9d55">New best for ' + G.level + '!</small>' : '');
     $('#qo').innerHTML = '<button id="again">↻ Play again</button><button id="tomenu">☰ Choose another game or level</button>';
     if (G.book && G.book.length) { var bk = document.createElement('div'); bk.className = 'pbook'; bk.innerHTML = '<b>My pictures</b><div>' + G.book.map(function (x) { return '<figure><img src="' + escH(x.src) + '" alt=""><figcaption>' + escH(x.w) + '</figcaption></figure>'; }).join('') + '</div>'; $('#qo').insertBefore(bk, $('#qo').firstChild); }
     $('#again').onclick = function () { box.style.display = 'none'; begin(G.mode, G.level); };
@@ -572,7 +558,7 @@
     if (G.mode !== 'mine') return max;
     var x0 = G.p.x, y0 = G.p.y + 1.4, z0 = G.p.z, T = G.thin ? [] : G.trees.filter(function (t) { return !inLeaves(t, x0, y0, z0); });
     for (var d = .5; d < max + .2; d += .2) { var x = x0 + dx * d, y = y0 + dy * d, z = z0 + dz * d, w = d > 1 ? .4 : 0, top = Math.max(landAt(x - w, z - w), landAt(x + w, z - w), landAt(x - w, z + w), landAt(x + w, z + w));
-      if (top && y < top + .3 || y < .8 || T.some(function (t) { return inLeaves(t, x, y, z); }) || (d > 3 && G.ores.some(function (o) { var m = o.mesh.position; return !o.done && y < m.y + 1.8 && Math.hypot(x - m.x, z - m.z) < 1.1; }))) return Math.max(.5, d - .3); }
+      if (top && y < top + .3 || y < .8 || T.some(function (t) { return inLeaves(t, x, y, z); }) || (d > 3 && G.ores.concat(VIL.built).some(function (o) { var m = o.mesh.position; return !o.done && y < m.y + 1.8 && Math.hypot(x - m.x, z - m.z) < 1.1; }))) return Math.max(.5, d - .3); }
     return max;
   }
   function camSpot(turn) {
@@ -612,10 +598,13 @@
     if (!paused) (G.mode === 'mine' ? stepMine : stepObby)(dt, now / 1000);   // the tower uses the obby physics
     var p = G.p, pl = G.player, mv = moveVec();
     pl.position.set(p.x, p.y, p.z);
-    if (mv.len > 0.1 && !paused) { var target = Math.atan2(-mv.x, -mv.z); var d = target - pl.rotation.y; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; pl.rotation.y += d * Math.min(1, dt * 12); walkT += dt * 10; }
-    var sw = mv.len > 0.1 && p.ground && !paused ? Math.sin(walkT) * 0.6 : 0;
+    if (mv.len > 0.1 && !paused && !VIL.who) { var target = Math.atan2(-mv.x, -mv.z); var d = target - pl.rotation.y; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; pl.rotation.y += d * Math.min(1, dt * 12); walkT += dt * 10; }
+    if (VIL.who && G.mode === 'mine') { var wy = Math.atan2(-(VIL.who.px - p.x), -(VIL.who.pz - p.z)) - pl.rotation.y; while (wy > Math.PI) wy -= 2 * Math.PI; while (wy < -Math.PI) wy += 2 * Math.PI; pl.rotation.y += wy * Math.min(1, dt * 9); }
+    var sw = mv.len > 0.1 && p.ground && !paused && !VIL.who ? Math.sin(walkT) * 0.6 : 0;
     pl.userData.legs[0].rotation.x = sw; pl.userData.legs[1].rotation.x = -sw; pl.userData.arms[0].rotation.x = -sw; pl.userData.arms[1].rotation.x = sw; if (G.swing > 0) { G.swing = Math.max(0, G.swing - dt * 4.6); pl.userData.arms[1].rotation.x = 2.6 * Math.sin(G.swing * Math.PI); }
-    camera.position.lerp(camSpot(yaw), Math.min(1, dt * 8)); camClear(); camera.lookAt(p.x, p.y + 1.4, p.z);
+    if (G.mode === 'mine') { if (!paused) VIL.tick(dt, p, camera); if (!VIL.who) { camera.position.lerp(camSpot(yaw), Math.min(1, dt * 8)); camClear(); } else { if (!G.aim) G.aim = new THREE.Vector3(p.x, p.y + 1.4, p.z); var tc = VIL.cam(p, camFree); camera.position.lerp(tc.at, Math.min(1, dt * 5)); camClear(); G.aim.lerp(tc.look, Math.min(1, dt * 5)); camera.lookAt(G.aim); } }
+    else camera.position.lerp(camSpot(yaw), Math.min(1, dt * 8));
+    if (G.mode !== 'mine' || !VIL.who) { if (G.aim) { G.aim.lerp(new THREE.Vector3(p.x, p.y + 1.4, p.z), Math.min(1, dt * 9)); camera.lookAt(G.aim); if (G.aim.distanceTo(new THREE.Vector3(p.x, p.y + 1.4, p.z)) < .05) G.aim = null; } else camera.lookAt(p.x, p.y + 1.4, p.z); }
     for (var i = parts.length - 1; i >= 0; i--) { var m = parts[i]; m.userData.v.y -= 15 * dt; m.position.addScaledVector(m.userData.v, dt); m.userData.life -= dt; m.scale.setScalar(Math.max(0.01, m.userData.life)); if (m.userData.life <= 0) { scene.remove(m); parts.splice(i, 1); } }
     lookTick(dt); if (!window.IFBQ.still) renderer.render(scene, camera);
   }
@@ -672,14 +661,15 @@
   }
   function begin(mode, level) {
     if (isKid(level) && !HEARD[level]) return getReady(mode, level);
-    IFPic.close();
+    IFPic.close(); VIL.close(); $('#bag').hidden = true; if (mode !== 'mine') $('#act').style.display = 'none';
     MODE = mode; LEVEL = level; SAVE.mode = mode; SAVE.level = level; persist();
     $('#start').style.display = 'none'; paused = false; yaw = 0; pitch = 0.32;
     parts = []; var qp = $('#qpanel'); if (qp) { qp.style.display = 'none'; qp.dataset.g = ''; } (mode === 'mine' ? startMine : mode === 'tower' ? startTower : startObby)(level);
     camStart();
   }
   $('#play').onclick = function () { begin(MODE, LEVEL); };
-  $('#menu').onclick = function () { IFPic.close(); $('#q').style.display = 'none'; showMenu(); };
+  $('#bag').onclick = function () { if (G && G.mode === 'mine' && !paused) VIL.bag(); };
+  $('#menu').onclick = function () { IFPic.close(); VIL.close(); $('#q').style.display = 'none'; showMenu(); };
   $('#home').onclick = function () { location.href = '/app/#/games'; };
   showMenu();
   window.IFBQ = { begin: begin, state: function () { return G; }, view: function () { return { scene: scene, camera: camera }; }, still: false };

@@ -27,7 +27,7 @@
         ['IF Kart 3D', 'A 3D kart race. Drive through the gift boxes and answer.', '/a/if-kart/?level=' + kartLv],
         ['Kids Quest race', 'A story with kart races and a word mine.', '/a/kids-quest/?level=' + kq]] },
       minecraft: { t: 'Block world games', s: 'Like Minecraft: walk in a block world and mine the word blocks.', c: [
-        ['Block Quest · Word Mine', 'Find the glowing blocks, mine them and collect gems.', bq + '&mode=mine']] },
+        ['Block Quest · Word Mine', 'Listen to four villagers, dig up what they need and build their village.', bq + '&mode=mine']] },
       chess: { t: 'Chess in English', s: 'Play the computer or a friend. Answer English questions to move.', c: [
         ['Chess', 'Every move is said in English. A right answer plays a strong move for you.', '/a/if-english/gameroom/index.html?only=chess#chess']] },
       mindlab: { t: 'IF Mind Lab', s: 'Brain games: words, spelling, listening and memory.', c: [
