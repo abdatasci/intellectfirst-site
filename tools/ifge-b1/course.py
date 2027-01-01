@@ -13,15 +13,15 @@ P3_APP = 'Discuss and decide'
 APP_FILE = 'ifge-b1.js'
 WRITE_LINES = 18
 APP = {'id': 'ifge-b1', 'track': 'general', 'level': 'B1', 'icon': '🎬', 'video': True, 'title': 'IF General English B1 · Video',
-       'sub': 'Real research, BBC podcasts and TED-Ed videos',
-       'blurb': 'The course you study in class: in each unit an IF text about real research, a BBC Learning English podcast and a TED-Ed video, with the key words, the grammar, speaking and writing around them.'}
+       'sub': 'Real research, podcasts and films',
+       'blurb': 'The course you study in class: in each unit an IF text about real research, a real podcast and a short real film, with the key words, the grammar, speaking and writing around them.'}
 APP_HEAD = ('/* IF General English B1 · Video (20 Dec 2026): the app side of the class course in IF Online Classroom (decks ifge-b1-<unit>-<lesson>).\n'
-            '   Built by tools/pet-teens/build.py with tools/ifge-b1/course.py — do not edit by hand. Videos and podcasts play from YouTube or the BBC;\n'
+            '   Built by tools/pet-teens/build.py with tools/ifge-b1/course.py — do not edit by hand. Films and podcasts play from YouTube or VOA;\n'
             '   the readings are IF Academy\'s own texts written from the facts of the credited originals. All questions are IF Academy\'s own. */\n')
 
 # Student booklet (tools/ifge-b1/booklet.py, a link to tools/pet-teens/booklet.py) -> private-materials/ifge-b1-booklet.pdf
 BOOKLET_TITLE = 'IF General English B1'
-BOOKLET_BLURB = 'Worksheets for all 10 units and 30 lessons: IF texts about real research, BBC podcasts and TED-Ed videos, with key words, grammar, speaking and writing.'
+BOOKLET_BLURB = 'Worksheets for all 10 units and 30 lessons: IF texts about real research, podcasts and films, with key words, grammar, speaking and writing.'
 BOOKLET_LEVEL = 'B1 Intermediate · teens and adults'
 
 MEDIA_NOTES = {'article': 'Scan the code on page 1 to read the original article at home. Compare it with the IF text: what extra details does it give?'}

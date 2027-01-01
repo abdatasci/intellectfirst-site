@@ -1,5 +1,5 @@
 /* IF General English B1+ · Video (19 Dec 2026): the app side of the class course in IF Online Classroom (decks ifge-b1p-<unit>-<lesson>).
-   Built by tools/pet-teens/build.py with tools/ifge-b1p/course.py — do not edit by hand. Videos and podcasts play from YouTube or the BBC;
+   Built by tools/pet-teens/build.py with tools/ifge-b1p/course.py — do not edit by hand. Films and podcasts play from YouTube or VOA;
    the readings are IF Academy's own texts written from the facts of the credited originals. All questions are IF Academy's own. */
 IFX.course({
 "id": "ifge-b1p",
@@ -8,8 +8,8 @@ IFX.course({
 "icon": "🎬",
 "video": true,
 "title": "IF General English B1+ · Video",
-"sub": "Real articles, BBC podcasts and TED-Ed videos",
-"blurb": "The course you study in class: in each unit an IF version of a real article, a BBC Learning English podcast and a TED-Ed video, with the key words, the grammar, speaking and writing around them.",
+"sub": "Real articles, podcasts and films",
+"blurb": "The course you study in class: in each unit an IF version of a real article, a real podcast and a short real film, with the key words, the grammar, speaking and writing around them.",
 "units": [
 {
 "id": "u1",
@@ -546,93 +546,95 @@ IFX.course({
 {
 "id": "1.3w",
 "type": "video",
-"title": "1.3 Video: How some friendships last — and others don’t",
-"yt": "kOVdiDUlNsg",
-"intro": "TED-Ed · Iseult Gillespie · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"title": "1.3 Film: Making Friends Not Always Easy for Foreign Students",
+"yt": "LWkjz1ESsec",
+"ok": 1,
+"src": "VOA Learning English · YouTube",
+"intro": "VOA Learning English · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "People usually think strangers like them more than they really do.",
-"a": false,
-"why": "Myth: the “liking gap” is the opposite"
-},
-{
-"t": "tf",
-"q": "A good friend can make a hill look less steep.",
+"q": "Many foreign students in Australia say that they feel lonely.",
 "a": true,
-"why": "Fact: the 2008 study"
+"why": "A newspaper for universities reported it"
 },
 {
 "t": "tf",
-"q": "Long-distance friendships cannot stay strong.",
+"q": "In the US study, everyone had a close American friend.",
 "a": false,
-"why": "Myth: they can, with regular contact"
+"why": "38 per cent had no close friends there"
 },
 {
 "t": "tf",
-"q": "Talking openly is a good way to solve problems between friends.",
+"q": "Some students blamed themselves for having few friends.",
 "a": true,
-"why": "Fact"
+"why": "Many East Asian students did"
+},
+{
+"t": "tf",
+"q": "Local friends make no difference to your stay.",
+"a": false,
+"why": "Students with local friends go home happier"
 },
 {
 "t": "mc",
-"q": "In the 2008 study, what did people with a good friend think about the hill?",
+"q": "What is Australia’s new group of advisers working on?",
 "o": [
-"It was steeper.",
-"It was less steep.",
-"It was too dangerous."
+"cheaper flats for students",
+"a five-year plan for international education",
+"a friendship app"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What is the “liking gap”?",
+"q": "How many international students answered Elisabeth Gareis’s questions?",
 "o": [
-"We think strangers like us less than they actually do.",
-"We like old friends more than new ones.",
-"Friends like the same things."
+"45",
+"454",
+"4,540"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Who was more likely to be happy with their friendships?",
+"o": [
+"students from East Asia",
+"older students",
+"students from English-speaking countries and northern Europe"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What did 30 per cent of the students wish for?",
+"o": [
+"deeper friendships",
+"more parties",
+"fewer friends"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What happened to people who talked to one new person a day for a week?",
+"q": "How did Jessica Stahl collect her answers?",
 "o": [
-"They felt more afraid.",
-"They felt less afraid of rejection and more confident.",
-"They stopped talking to old friends."
+"by phone",
+"online",
+"in classrooms"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "Where can companionship start?",
+"q": "What else do students with local friends have?",
 "o": [
-"only online",
-"in the same class or on the same team",
-"only at work"
+"better jobs",
+"more money",
+"better language skills"
 ],
-"a": 1
-},
-{
-"t": "mc",
-"q": "What helps to keep a friendship strong?",
-"o": [
-"being consistent",
-"meeting only once a year",
-"never disagreeing"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "What is the best way to deal with a problem between friends?",
-"o": [
-"ignore it",
-"talk about it without judging",
-"ask other friends to decide"
-],
-"a": 1
+"a": 2
 }
 ]
 },
@@ -1374,93 +1376,95 @@ IFX.course({
 {
 "id": "2.3w",
 "type": "video",
-"title": "2.3 Video: A day in the life of an ancient Egyptian doctor",
-"yt": "2rvLEJrQm7g",
-"intro": "TED-Ed · Elizabeth Cox · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"title": "2.3 Film: Unwrapping Mummy Mysteries Goes High-Tech",
+"yt": "RQkOjKrWQts",
+"ok": 1,
+"src": "Voice of America · YouTube",
+"intro": "Voice of America · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "Ancient Egyptian doctors used honey and garlic.",
-"a": true,
-"why": "True: part of Peseshet’s supplies"
-},
-{
-"t": "tf",
-"q": "Egyptian doctors had a treatment for every illness.",
+"q": "The girl was about fifteen years old.",
 "a": false,
-"why": "False: some had no treatment"
+"why": "She was five"
 },
 {
 "t": "tf",
-"q": "Doctors in ancient Egypt also used spells.",
+"q": "The scientists did not unwrap the mummy.",
 "a": true,
-"why": "True: for a scorpion sting"
+"why": "The X-rays pass through the wrappings"
 },
 {
 "t": "tf",
-"q": "Some doctors trained as scribes first.",
+"q": "The girl’s skeleton is in good condition.",
 "a": true,
-"why": "True: Peseshet did"
+"why": "They saw no obvious problems"
+},
+{
+"t": "tf",
+"q": "This kind of X-ray is often used on mummies.",
+"a": false,
+"why": "It was the first time"
 },
 {
 "t": "mc",
-"q": "In which city does Peseshet work?",
+"q": "Where is the mummy on show?",
 "o": [
-"Memphis",
-"Alexandria",
-"Thebes"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "How was the temple worker hurt?",
-"o": [
-"He had a broken arm.",
-"He had a bad cough.",
-"He had a snake bite."
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "What does Peseshet do for the boy with the scorpion sting?",
-"o": [
-"She gives him honey only.",
-"She says a spell and tries to cut out the poison.",
-"She sends him home."
+"in a hospital",
+"at a university near Chicago",
+"in a museum in Egypt"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What do the old texts advise for the woman with the hard lump?",
+"q": "What does the scientist compare the X-ray beam to?",
 "o": [
-"an operation",
-"a special diet",
-"to do nothing"
+"a laser pointer",
+"a torch",
+"a knife"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What did the scientists do first?",
+"o": [
+"They took a piece of bone.",
+"They cleaned the mummy.",
+"They made CAT scans of the body."
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "How did Peseshet become a doctor?",
+"q": "Why were the scans useful?",
 "o": [
-"She trained as a scribe and studied medical papyri.",
-"Her father taught her.",
-"She travelled to Greece."
+"They showed which parts to study more closely.",
+"They showed the girl’s face.",
+"They proved her name."
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What was the House of Life?",
+"q": "What would the team like to learn about the Egyptians?",
 "o": [
-"a hospital for kings",
-"the place where she studied the medical papyri",
-"a temple garden"
+"what they ate",
+"how they preserved bodies",
+"how they made jewellery"
 ],
 "a": 1
+},
+{
+"t": "mc",
+"q": "What might happen if the method works well?",
+"o": [
+"The girl will go back to Egypt.",
+"The mummy will be opened.",
+"It could be used for other mummies."
+],
+"a": 2
 }
 ]
 },
@@ -2192,91 +2196,93 @@ IFX.course({
 {
 "id": "3.3w",
 "type": "video",
-"title": "3.3 Video: How to practice effectively...for just about anything",
-"yt": "f2O6mQkFiiw",
-"intro": "TED-Ed · Annie Bosler and Don Greene · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"title": "3.3 Film: Young Violin Maker Keeps Family Tradition Alive",
+"yt": "DzSlN0msnQU",
+"ok": 1,
+"src": "Voice of America · YouTube",
+"intro": "Voice of America · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "Our muscles have their own memory.",
-"a": false,
-"why": "Myth: the changes happen in the brain"
-},
-{
-"t": "tf",
-"q": "The number of hours you practise is the only thing that matters.",
-"a": false,
-"why": "Myth: quality matters too"
-},
-{
-"t": "tf",
-"q": "Starting slowly can help you learn faster.",
+"q": "Some of Richard’s tools are more than a hundred years old.",
 "a": true,
-"why": "Fact"
+"why": "They came from his great-great-grandfather’s workshop"
 },
 {
 "t": "tf",
-"q": "You can improve a skill just by imagining it.",
+"q": "Richard’s father was a violin maker, too.",
+"a": false,
+"why": "He was a violinist and a music critic"
+},
+{
+"t": "tf",
+"q": "It took Richard two weeks to make his first violin.",
+"a": false,
+"why": "About nine months"
+},
+{
+"t": "tf",
+"q": "Some violins cost as much as a flat.",
 "a": true,
-"why": "Fact: the basketball study"
+"why": "Up to 60,000 dollars"
 },
 {
 "t": "mc",
-"q": "What is myelin?",
+"q": "How did Richard feel about his grandfather’s work as a child?",
 "o": [
-"a fatty covering around nerve fibres in the brain",
-"a kind of muscle",
-"a type of exercise"
+"bored",
+"fascinated",
+"afraid"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Who helped him with his first violin?",
+"o": [
+"a mentor",
+"his father",
+"nobody"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What does the video compare myelin to?",
+"q": "What did he spend two months on?",
 "o": [
-"a road map",
-"insulation on electrical cables",
-"a computer screen"
+"choosing the wood",
+"finishing the surface",
+"learning to play it"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "Which animals were used in the studies about repetition and myelin?",
+"q": "What is his first job at the violin company?",
 "o": [
-"dogs",
-"mice",
-"birds"
+"selling violins",
+"teaching children",
+"repairing violins"
 ],
-"a": 1
+"a": 2
 },
 {
 "t": "mc",
-"q": "What does effective practice target?",
+"q": "What must Richard do to become as good as his family, says his boss?",
 "o": [
-"things you can already do well",
-"content or weaknesses at the edge of your ability",
-"only the easiest exercises"
+"keep doing it every day",
+"buy better tools",
+"move to Europe"
 ],
-"a": 1
+"a": 0
 },
 {
 "t": "mc",
-"q": "What is the advice about speed?",
+"q": "According to the violin teacher, when do students fall in love with the sound?",
 "o": [
-"Start fast and slow down.",
-"Start slowly and gradually go faster.",
-"Speed doesn’t matter."
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "What happened in the basketball study?",
-"o": [
-"Only the players who trained physically improved.",
-"Players who only imagined free throws improved almost as much.",
-"Nobody improved."
+"when they win a prize",
+"when they can make a beautiful sound",
+"when they play in an orchestra"
 ],
 "a": 1
 }
@@ -3618,104 +3624,107 @@ IFX.course({
 {
 "id": "5.2l",
 "type": "podcast",
-"title": "5.2 Podcast: Do our pets care about us?",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2022/ep-220210",
-"series": "6 Minute English",
-"intro": "BBC Learning English · 6 Minute English · 10 Feb 2022 · 6 min. Listen once for the main idea, then again for the questions.",
+"title": "5.2 Podcast: Pets, Especially Dogs, Help During Quarantine",
+"page": "https://learningenglish.voanews.com/a/5367802.html",
+"mp3": "https://voa-audio.voanews.eu/vle/2020/04/10/af89be31-1381-42ea-852e-8d05dec68a5a.mp3",
+"series": "VOA Learning English",
+"ok": 1,
+"src": "VOA Learning English",
+"intro": "VOA Learning English. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
 "t": "tf",
-"q": "Dogs come from ancient wolves, which lived in packs.",
+"q": "Pets can give their owners a sense of purpose.",
 "a": true,
-"why": "True"
+"why": ""
 },
 {
 "t": "tf",
-"q": "In the experiment, the cats ignored their owners completely.",
-"a": false,
-"why": "False: they paid close attention"
-},
-{
-"t": "tf",
-"q": "Some cats just carried on grooming.",
+"q": "Dogs probably became pets before cats.",
 "a": true,
-"why": "True"
+"why": ""
 },
 {
 "t": "tf",
-"q": "Dr Hiestand thinks cats don’t feel human distress at all.",
+"q": "Looking after a pet is no work at all.",
 "a": false,
-"why": "False: they show it differently"
+"why": "There is work, but it can be good for us"
+},
+{
+"t": "tf",
+"q": "The expert thinks that worrying at home is good for us.",
+"a": false,
+"why": "It is better to put our energy into something positive"
 },
 {
 "t": "mc",
-"q": "What kind of animal was the star of Skippy?",
+"q": "Who liked it more when the owners stayed at home, according to the jokes online?",
 "o": [
-"a rabbit",
-"a frog",
-"a kangaroo"
+"cats",
+"dogs",
+"fish"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What did people use animals for before they became pets?",
+"o": [
+"food and work",
+"sport and music",
+"travel only"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "How many American homes have a dog?",
+"o": [
+"about 8 per cent",
+"about 38 per cent",
+"about 80 per cent"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What is the speaker’s cat like?",
+"o": [
+"It loves exercise.",
+"It follows people everywhere.",
+"It sleeps a lot and isn’t very affectionate."
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "What was Lassie?",
+"q": "What can dogs help to control?",
 "o": [
-"a cat",
-"a collie dog",
-"a horse"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "How tall was Skippy, according to Sam?",
-"o": [
-"about one metre",
-"over two metres",
-"over five metres"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "What did Dr Karen Hiestand ask pet owners to do?",
-"o": [
-"pretend to be hurt",
-"hide from their pets",
-"give their pets new food"
+"heart rate and blood pressure",
+"body temperature",
+"eyesight"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What did Adrian’s dog do?",
+"q": "How should you stroke a dog so that you both relax?",
 "o": [
-"It barked loudly.",
-"It wagged its tail and yawned.",
-"It ran out of the room."
+"quickly",
+"softly and slowly",
+"only on the head"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What did Adrian’s cat do?",
+"q": "What does “through thick and thin” mean?",
 "o": [
-"It went to sleep.",
-"It stayed on the windowsill and stared at him.",
-"It jumped on his lap."
+"when you gain weight",
+"only in good times",
+"in good times and bad times"
 ],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Where do cats come from, according to Dr Hiestand?",
-"o": [
-"wild cats that hunted alone",
-"animals that lived in large groups",
-"ancient wolves"
-],
-"a": 0
+"a": 2
 }
 ]
 },
@@ -3850,93 +3859,95 @@ IFX.course({
 {
 "id": "5.3w",
 "type": "video",
-"title": "5.3 Video: Which is stronger: Glue or tape?",
-"yt": "HHuTrcXNxOk",
-"intro": "TED-Ed · Elizabeth Cox · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"title": "5.3 Film: Crazy Engineering: Gecko Gripper",
+"yt": "6zasTmmR95E",
+"ok": 1,
+"src": "NASA/JPL · YouTube",
+"intro": "NASA/JPL · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "The oldest glue we know is over 8,000 years old.",
-"a": true,
-"why": "True: from a cave near the Dead Sea"
-},
-{
-"t": "tf",
-"q": "Tape is generally stronger than glue.",
+"q": "The feet of a gecko feel sticky.",
 "a": false,
-"why": "False: glue is generally stronger"
+"why": "They are not sticky to the touch"
 },
 {
 "t": "tf",
-"q": "You can usually peel tape off and use it again.",
+"q": "A gecko’s foot has millions of tiny hairs.",
 "a": true,
-"why": "True: its bonds are reversible"
+"why": "They help it to hold almost anything"
 },
 {
 "t": "tf",
-"q": "Liquid glue is perfect for repairs in space.",
+"q": "The new material can be used again and again.",
+"a": true,
+"why": "You can turn the stickiness on and off"
+},
+{
+"t": "tf",
+"q": "Nobody has tested it without gravity.",
 "a": false,
-"why": "False: it doesn’t work in zero gravity"
+"why": "They tested it on a special plane"
 },
 {
 "t": "mc",
-"q": "What was the ancient glue used for?",
+"q": "What is the problem with Velcro?",
 "o": [
-"building houses",
-"waterproofing baskets and making tools",
-"fixing boats"
+"It is too expensive.",
+"You need two sides, and bits can come off.",
+"It is too heavy for space."
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What two kinds of bonds does glue need?",
+"q": "How fast can a gecko go from the floor to the ceiling?",
 "o": [
-"adhesive and cohesive bonds",
-"hot and cold bonds",
-"wet and dry bonds"
+"in two seconds",
+"in twenty seconds",
+"in two minutes"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Why do many glues have a strong smell?",
+"q": "When does the new material stick?",
 "o": [
-"because of the plants in them",
-"because the solvent evaporates",
-"because they are very old"
+"when it is wet",
+"when it is hot",
+"when you pull it sideways"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What is the special plane’s funny name?",
+"o": [
+"the Flying Gecko",
+"the Vomit Comet",
+"the Space Bus"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "Why can two-part glues be stronger?",
+"q": "How long does each test without gravity last?",
 "o": [
-"They are thicker.",
-"Their parts react chemically instead of just drying.",
-"They contain tape."
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Which glue may form the strongest bonds?",
-"o": [
-"super glue",
-"school glue",
-"flour and water"
+"about 20 seconds",
+"about 20 minutes",
+"about two hours"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Why is duct tape used for repairs in space?",
+"q": "What might future robots do outside the Space Station?",
 "o": [
-"It is cheaper.",
-"Liquid glues don’t work in zero gravity.",
-"Astronauts like the colour."
+"grow plants",
+"take tourists",
+"repair and inspect it"
 ],
-"a": 1
+"a": 2
 }
 ]
 },
@@ -4447,104 +4458,107 @@ IFX.course({
 {
 "id": "6.2l",
 "type": "podcast",
-"title": "6.2 Podcast: Talking at the table",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2024/ep-240502",
-"series": "6 Minute English",
-"intro": "BBC Learning English · 6 Minute English · 2 May 2024 · 6 min. Listen once for the main idea, then again for the questions.",
+"title": "6.2 Podcast: How Do I Continue a Conversation in English?",
+"page": "https://learningenglish.voanews.com/a/5240355.html",
+"mp3": "https://voa-audio.voanews.eu/vle/2020/01/10/40adeb50-c35d-4eeb-b3c7-cf994ff904e3.mp3",
+"series": "VOA Learning English",
+"ok": 1,
+"src": "VOA Learning English",
+"intro": "VOA Learning English. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
 "t": "tf",
-"q": "“Children should be seen and not heard” is a modern saying.",
-"a": false,
-"why": "False: it is old-fashioned"
-},
-{
-"t": "tf",
-"q": "Ambreia’s children did not grow up with a separate adults’ table and kids’ table.",
+"q": "A follow-up question can begin with “where” or “how”.",
 "a": true,
-"why": "True"
+"why": ""
 },
 {
 "t": "tf",
-"q": "Some relatives found the children’s questions a culture shock.",
-"a": true,
-"why": "True"
-},
-{
-"t": "tf",
-"q": "Philippa says we should always play the role our family gives us.",
+"q": "A short “yes” is the best answer to a friend’s question.",
 "a": false,
-"why": "False: be yourself as much as possible"
+"why": "Try to give a longer answer"
+},
+{
+"t": "tf",
+"q": "The teacher says that you need to be brave.",
+"a": true,
+"why": ""
+},
+{
+"t": "tf",
+"q": "The teacher can answer every question from listeners.",
+"a": false,
+"why": "There are too many"
 },
 {
 "t": "mc",
-"q": "How long did it take them?",
+"q": "What does the teacher say comes first?",
 "o": [
-"25 seconds",
-"1 minute 5 seconds",
-"2 minutes 5 seconds"
+"perfect pronunciation",
+"listening carefully",
+"learning new words"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What is often true about the dinner table, according to Beth?",
+"q": "Why do the listener’s conversations end quickly?",
 "o": [
-"It is the only time the whole family is together.",
-"It is where families watch TV.",
-"It is the quietest place in the house."
+"The colleagues are rude.",
+"The listener gets nervous.",
+"There is no time."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Your friend says, “I’ve just been to Canada.” What is a good reply?",
+"o": [
+"“I see.”",
+"“Oh.”",
+"“Where did you go?”"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which questions should you avoid?",
+"o": [
+"questions with a yes or no answer",
+"questions with “how”",
+"questions about travel"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What is Philippa Perry’s job?",
+"q": "What is a better answer than “No, I haven’t”?",
 "o": [
-"a chef",
-"a psychotherapist and author",
-"a teacher"
+"“Why do you ask?”",
+"“No, but I plan to see it soon. How about you?”",
+"“No, never.”"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What does Philippa say people do in groups?",
+"q": "What should you do if your pronunciation is different?",
 "o": [
-"They take on roles, like “the funny one”.",
-"They always argue.",
-"They never listen."
+"Speak slowly and clearly.",
+"Write your message.",
+"Stop talking."
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What is her advice about family labels?",
+"q": "Who should you speak to when you travel?",
 "o": [
-"Believe them completely.",
-"Take them with a pinch of salt and be yourself.",
-"Give everyone a new label."
+"only teachers",
+"only other tourists",
+"someone who doesn’t look too busy"
 ],
-"a": 1
-},
-{
-"t": "mc",
-"q": "What do Ambreia Meadows-Fernandez’s children do at the table?",
-"o": [
-"They eat in silence.",
-"They ask awkward questions.",
-"They sit at a separate kids’ table."
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "How do older relatives react, according to Ambreia?",
-"o": [
-"always badly",
-"a mixed bag, but mostly positive",
-"They never notice."
-],
-"a": 1
+"a": 2
 }
 ]
 },
@@ -4683,93 +4697,95 @@ IFX.course({
 {
 "id": "6.3w",
 "type": "video",
-"title": "6.3 Video: Why do we have to wear sunscreen?",
-"yt": "ZSJITdsTze0",
-"intro": "TED-Ed · Kevin P. Boyd · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"title": "6.3 Film: Algae May Provide Next Generation of Sun Protection",
+"yt": "u1pVQiMC3q0",
+"ok": 1,
+"src": "Voice of America · YouTube",
+"intro": "Voice of America · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "If you don’t get sunburn, you don’t need sunscreen.",
-"a": false,
-"why": "Myth: UVA can still damage skin"
-},
-{
-"t": "tf",
-"q": "Car windows block all the sun’s rays.",
-"a": false,
-"why": "Myth: they block UVB but not UVA"
-},
-{
-"t": "tf",
-"q": "Snow and water can make the sun’s rays stronger.",
+"q": "Some sun creams can damage coral.",
 "a": true,
-"why": "Fact: they reflect them"
+"why": "The artificial chemicals in them are the problem"
 },
 {
 "t": "tf",
-"q": "You should put sunscreen on again every two to three hours.",
+"q": "Seaweed can protect itself from the sun.",
 "a": true,
-"why": "Fact"
+"why": "It makes natural compounds"
+},
+{
+"t": "tf",
+"q": "All seaweed makes exactly the same compounds.",
+"a": false,
+"why": "It depends on where it lives"
+},
+{
+"t": "tf",
+"q": "The new sun cream is already in every shop.",
+"a": false,
+"why": "They still can’t make enough of it"
 },
 {
 "t": "mc",
-"q": "Which rays cause sunburn?",
+"q": "What two problems does the report describe?",
 "o": [
-"UVA",
-"UVB",
-"both equally"
+"high prices and bad smells",
+"skin cancer and damage to coral",
+"dirty beaches and plastic"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "How do physical blockers like zinc oxide work?",
+"q": "Which products could contain the seaweed compounds?",
 "o": [
-"They reflect the rays like a barrier.",
-"They make skin darker.",
-"They cool the skin."
+"only sun cream",
+"toothpaste",
+"hand cream and shampoo"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "How do the scientists’ tests work?",
+"o": [
+"Some algae grow in safe light, others in UV light.",
+"They test the cream on fish.",
+"They ask swimmers."
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What does SPF measure?",
+"q": "What happens under UV light?",
 "o": [
-"how well sunscreen protects against UVB",
-"how long it lasts in the bottle",
-"how waterproof it is"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "What does the video show about the truck driver?",
-"o": [
-"His left side looked older because of sun through the window.",
-"He never used sunscreen.",
-"He worked only at night."
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "When should you avoid the sun, if you can?",
-"o": [
-"between 6 a.m. and 9 a.m.",
-"between 10 a.m. and 4 p.m.",
-"after 6 p.m."
+"The algae die.",
+"The algae make more of the protective compounds.",
+"The algae change shape."
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "Why do sprays need several coats?",
+"q": "What else is seaweed already used for?",
 "o": [
-"They smell bad.",
-"Like spray paint, one coat doesn’t cover everything.",
-"They are cheaper."
+"clothes",
+"building",
+"food"
 ],
-"a": 1
+"a": 2
+},
+{
+"t": "mc",
+"q": "What is the next challenge?",
+"o": [
+"to make enough to sell",
+"to find seaweed",
+"to change its colour"
+],
+"a": 0
 }
 ]
 },
@@ -5517,91 +5533,93 @@ IFX.course({
 {
 "id": "7.3w",
 "type": "video",
-"title": "7.3 Video: What would happen if you didn’t sleep?",
-"yt": "dqONk48l5vY",
-"intro": "TED-Ed · Claudia Aguirre · YouTube · 4 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"title": "7.3 Film: While We Sleep, Our Brains Are Hard at Work",
+"yt": "_DDgWwVFmq4",
+"ok": 1,
+"src": "VOA Learning English · YouTube",
+"intro": "VOA Learning English · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "A student once stayed awake for 11 days.",
-"a": true,
-"why": "True: 264 hours in 1965"
-},
-{
-"t": "tf",
-"q": "Teenagers need less sleep than adults.",
+"q": "The brain stops working when we sleep.",
 "a": false,
-"why": "False: about 10 hours, adults 7 to 8"
+"why": "It may be just as busy as in the day"
 },
 {
 "t": "tf",
-"q": "The brain cleans itself mainly while we sleep.",
+"q": "The brain removes waste at night.",
 "a": true,
-"why": "True: the glymphatic system"
+"why": "It clears what collects in the day"
 },
 {
 "t": "tf",
-"q": "Two thirds of US teenagers are regularly sleep-deprived.",
+"q": "The scientists studied people first.",
+"a": false,
+"why": "They studied mice"
+},
+{
+"t": "tf",
+"q": "Brain cells get smaller during sleep.",
 "a": true,
-"why": "True: an estimated 66%"
+"why": "This helps the waste to leave"
 },
 {
 "t": "mc",
-"q": "How old was Randy Gardner in 1965?",
+"q": "How did the researchers see what was happening?",
 "o": [
-"15",
-"17",
-"21"
+"They asked the sleepers.",
+"They listened to the heart.",
+"They used a coloured dye."
 ],
-"a": 1
+"a": 2
 },
 {
 "t": "mc",
-"q": "What happened to Randy by the second day?",
+"q": "What is the brain’s main job when we are awake?",
 "o": [
-"His eyes stopped focusing.",
-"He fell asleep.",
-"He felt stronger."
+"to process information about the world around us",
+"to clean itself",
+"to rest"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "How did he feel by the third day?",
+"q": "What can the waste include?",
 "o": [
-"calm and relaxed",
-"moody and uncoordinated",
-"very hungry"
+"water and salt",
+"poisons linked to brain diseases",
+"old memories"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "How much sleep do adults need, according to the video?",
+"q": "Why is it good that brain cells shrink?",
 "o": [
-"5 to 6 hours",
-"7 to 8 hours",
-"10 to 11 hours"
+"They use less oxygen.",
+"We dream more.",
+"Waste can leave more effectively."
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Why was this cleaning system not studied earlier?",
+"o": [
+"Nobody was interested.",
+"Scientists needed new imaging technology.",
+"Mice don’t sleep."
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "Which chemicals build up and help us feel sleepy?",
+"q": "What is the next step?",
 "o": [
-"adenosine and melatonin",
-"sugar and salt",
-"vitamin C and iron"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "What does the glymphatic system do?",
-"o": [
-"It clears waste from the brain.",
-"It controls our dreams.",
-"It wakes us up."
+"to look for the same process in people",
+"to build a sleep machine",
+"to sell a medicine"
 ],
 "a": 0
 }
@@ -6109,105 +6127,106 @@ IFX.course({
 },
 {
 "id": "8.2l",
-"type": "podcast",
-"title": "8.2 Podcast: Can we live without plastic?",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2023/ep-231214",
-"series": "6 Minute English",
-"intro": "BBC Learning English · 6 Minute English · 14 Dec 2023 · 6 min. Listen once for the main idea, then again for the questions.",
+"type": "video",
+"title": "8.2 Film: Refill stores tackling problem of single-use plastic packaging",
+"yt": "4mwfBi6j2SY",
+"ok": 1,
+"src": "Voice of America · YouTube",
+"intro": "Voice of America · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "Plastic was invented to replace natural materials like wood, metal and glass.",
+"q": "One customer says that shopping there feels good.",
 "a": true,
-"why": "True"
+"why": ""
 },
 {
 "t": "tf",
-"q": "Plastic is made from fossil fuels.",
-"a": true,
-"why": "True"
-},
-{
-"t": "tf",
-"q": "Organisms that can eat plastic are very common in the sea.",
+"q": "It is always as easy as shopping in a normal supermarket.",
 "a": false,
-"why": "False: they are few and far between"
+"why": "It may not be so easy at first"
 },
 {
 "t": "tf",
-"q": "Dr Mason’s research led to a ban on microbeads in the US.",
+"q": "The second shop makes some of its own products.",
 "a": true,
-"why": "True"
+"why": ""
+},
+{
+"t": "tf",
+"q": "The number of these shops in the USA is falling.",
+"a": false,
+"why": "There are about 1,300, and the number is growing"
 },
 {
 "t": "mc",
-"q": "Which item did plastic first replace?",
+"q": "What do customers have to bring to this shop?",
 "o": [
-"snooker balls",
-"shopping bags",
-"hairbrushes"
+"their own trolley",
+"their own containers",
+"a membership card"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How do you pay for the goods?",
+"o": [
+"by weight",
+"by the bottle",
+"by the hour"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "When was the first plastic-moulding machine used?",
+"q": "Why did the owner open the shop?",
 "o": [
-"in 1872",
-"in 1950",
-"in 1990"
+"She wanted to sell cheap food.",
+"She was tired of seeing so much rubbish.",
+"She lost her job."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How much plastic waste is recycled in the USA, according to Greenpeace?",
+"o": [
+"60 per cent",
+"16 per cent",
+"6 per cent"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "How many containers has the shop refilled in three years?",
+"o": [
+"21,000",
+"2,100",
+"210,000"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "How much plastic waste enters the oceans every year?",
+"q": "What is the cleaning tablet made from?",
 "o": [
-"about 1 million tonnes",
-"about 11 million tonnes",
-"about 100 million tonnes"
+"lemons",
+"sea salt",
+"used cooking oil"
 ],
-"a": 1
+"a": 2
 },
 {
 "t": "mc",
-"q": "What part of plastic pollution comes from single-use plastic?",
+"q": "What saves almost 500 items a year?",
 "o": [
-"about 10%",
-"about 40%",
-"about 90%"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "What is Dr Sherri Mason’s job?",
-"o": [
-"a professor of chemistry",
-"a factory manager",
-"a journalist"
+"a straw that you can use again",
+"a bigger bag",
+"a glass bottle"
 ],
 "a": 0
-},
-{
-"t": "mc",
-"q": "What happens to a paper bag at the side of the road?",
-"o": [
-"It stays there for years.",
-"It decomposes within weeks.",
-"It turns into plastic."
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "What does Beth think is most important?",
-"o": [
-"recycling more",
-"producing less plastic",
-"burning plastic"
-],
-"a": 1
 }
 ]
 },
@@ -7458,7 +7477,7 @@ IFX.course({
 "Photo talk · Imagine a photo of a hand planting a small young tree in dark soil on the grass. Describe it for one minute: who, where, what is happening, how they feel.",
 "Photo talk · Imagine a photo of a river winding through a huge green forest, seen from the air. Describe it for one minute: who, where, what is happening, how they feel.",
 "Discuss and decide · How can we make the school greener? Talk about: plant trees in the playground, a vegetable garden, plants in every classroom, a roof garden, a bird and insect garden, a tree for every new student.",
-"Which fact from the podcast was most interesting?",
+"Which fact from the film worried you most?",
 "Would you like to be a scientist who studies animals? Why?",
 "Photo talk · Imagine a photo of two zebras running across green grass near a lake. Describe it for one minute: who, where, what is happening, how they feel.",
 "Photo talk · Imagine a photo of a giant panda sitting on the ground eating bamboo. Describe it for one minute: who, where, what is happening, how they feel.",
@@ -7466,7 +7485,7 @@ IFX.course({
 "Discuss and decide · Who should the science centre be named after? Talk about: Marie Curie, Isaac Newton, Ada Lovelace, Albert Einstein, a local scientist, Charles Darwin.",
 "Photo talk · Imagine a photo of a busy laboratory bench with bottles, test tubes and scientific equipment. Describe it for one minute: who, where, what is happening, how they feel.",
 "Photo talk · Imagine a photo of a student with headphones working at a long table in a grand old library. Describe it for one minute: who, where, what is happening, how they feel.",
-"What do you think made Marie Curie so successful?",
+"What do you think made Katherine Johnson so successful?",
 "Is it harder or easier to become a scientist today?"
 ],
 "lessons": [
@@ -7749,105 +7768,112 @@ IFX.course({
 },
 {
 "id": "10.2l",
-"type": "podcast",
-"title": "10.2 Podcast: Why are some animals black and white?",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260305",
-"series": "6 Minute English",
-"intro": "BBC Learning English · 6 Minute English · 5 Mar 2026 · 7 min. Listen once for the main idea, then again for the questions.",
+"type": "video",
+"title": "10.2 Film: Penguins in Peril",
+"yt": "NR_gLKy5jwY",
+"ok": 1,
+"cl": [
+[
+15,
+150
+]
+],
+"src": "Voice of America · YouTube",
+"intro": "Voice of America · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "Giant pandas are easy to hide in snowy, rocky mountain forests.",
+"q": "Fishing is one of the pressures on penguins.",
 "a": true,
-"why": "True"
+"why": ""
 },
 {
 "t": "tf",
-"q": "Pandas stand out more on green grass, like in zoos.",
+"q": "The penguins had swum through dirty water.",
 "a": true,
-"why": "True"
+"why": ""
 },
 {
 "t": "tf",
-"q": "Skunks use their colours to hide.",
+"q": "The water near Rio is what the penguins are used to.",
 "a": false,
-"why": "False: they warn others that they are dangerous"
+"why": "It is a very different place for them"
 },
 {
 "t": "tf",
-"q": "Scientists agree that there is one reason why animals are black and white.",
+"q": "The scientist thinks we look after the oceans well.",
 "a": false,
-"why": "False: there is a mix of reasons"
+"why": "We are doing a poor job"
 },
 {
 "t": "mc",
-"q": "Which scientific word describes colours that warn predators that an animal is dangerous or tastes bad?",
+"q": "What is happening to the penguins in this part of Argentina?",
 "o": [
-"camouflage",
-"mimicry",
-"aposematism"
+"There are too many of them.",
+"There are fewer and fewer.",
+"They are moving to the city."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How long has Dee Boersma studied penguins?",
+"o": [
+"three years",
+"thirteen years",
+"more than thirty years"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "Which animals are named at the start of the podcast?",
+"q": "How many pairs were there in the 1960s to 1980s?",
 "o": [
-"zebras, giant pandas and magpies",
-"cows, cats and dogs",
-"orcas, skunks and frogs"
+"200,000",
+"400,000",
+"4 million"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which of these is a cause of the problem?",
+"o": [
+"oil pollution",
+"larger whales",
+"new diseases in Argentina"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What might zebras’ stripes protect them from?",
+"q": "What surprised officials near Rio de Janeiro?",
 "o": [
-"the sun",
-"bites from flies",
-"lions"
+"Penguins were building nests.",
+"Tourists were feeding penguins.",
+"Hundreds of penguins arrived on the beaches."
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What carried the penguins north?",
+"o": [
+"ships",
+"stronger currents",
+"strong winds"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "How did Dr Martin How test his idea?",
+"q": "What does Dee Boersma want?",
 "o": [
-"He painted zebras.",
-"He covered horses in stripes.",
-"He watched zebras at night."
+"an international organisation to study penguins",
+"a large zoo",
+"a ban on tourists everywhere"
 ],
-"a": 1
-},
-{
-"t": "mc",
-"q": "What did he find?",
-"o": [
-"Only zebra stripes stopped flies.",
-"Almost every black-and-white pattern stopped flies.",
-"No patterns stopped flies."
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "How many panda photos did Professor Tim Caro look at?",
-"o": [
-"5",
-"15",
-"50"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "What does Hannah Rowland study?",
-"o": [
-"pandas",
-"penguins",
-"skunks"
-],
-"a": 1
+"a": 0
 }
 ]
 },
@@ -7855,7 +7881,7 @@ IFX.course({
 "id": "10.2g",
 "type": "grammar",
 "title": "10.2 Grammar: Non-defining relative clauses",
-"rule": "<p><b>who (people):</b> Dr Martin How, who is a zoologist, tested the idea on horses. — <i>commas before and after</i></p><p><b>which (things and animals):</b> Pandas, which live in China, are hard to see in the snow. — <i>never that</i></p><p><b>where / whose:</b> Kenya, where I saw my first zebra, is beautiful., Becca, whose favourite animal is the panda, asked the question. — <i>extra information only</i></p>",
+"rule": "<p><b>who (people):</b> Dr Martin How, who is a zoologist, tested the idea on horses. — <i>commas before and after</i></p><p><b>which (things and animals):</b> Pandas, which live in China, are hard to see in the snow. — <i>never that</i></p><p><b>where / whose:</b> Kenya, where I saw my first zebra, is beautiful., Bella, whose favourite animal is the panda, asked the question. — <i>extra information only</i></p>",
 "ex": [
 {
 "t": "gap",
@@ -7981,93 +8007,95 @@ IFX.course({
 {
 "id": "10.3w",
 "type": "video",
-"title": "10.3 Video: The genius of Marie Curie",
-"yt": "w6JFRi0Qm_s",
-"intro": "TED-Ed · Shohini Ghose · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"title": "10.3 Film: About NASA Mathematician Katherine Johnson",
+"yt": "jdqLM20r0qA",
+"ok": 1,
+"src": "NASA · YouTube",
+"intro": "NASA · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "Marie Curie was born in France.",
-"a": false,
-"why": "Myth: she grew up in Warsaw"
-},
-{
-"t": "tf",
-"q": "She discovered two new elements.",
+"q": "Katherine went to college when she was 15.",
 "a": true,
-"why": "Fact: polonium and radium"
+"why": "She was brilliant at maths"
 },
 {
 "t": "tf",
-"q": "She was the first woman to win a Nobel Prize.",
-"a": true,
-"why": "Fact: in 1903"
-},
-{
-"t": "tf",
-"q": "Her papers are still safe to touch without protection.",
+"q": "Everyone treated her fairly.",
 "a": false,
-"why": "Myth: you need protective gear"
+"why": "She faced problems because of her skin colour and because she was a woman"
+},
+{
+"t": "tf",
+"q": "At NASA, a “computer” was once a person.",
+"a": true,
+"why": "Women did the calculations by hand"
+},
+{
+"t": "tf",
+"q": "She stopped working before the Moon landing.",
+"a": false,
+"why": "Her most famous work was on Apollo 11"
 },
 {
 "t": "mc",
-"q": "Why did Marie study at the “Floating University”?",
+"q": "What could she do at school?",
 "o": [
-"It was on a boat.",
-"Women could not go to university in Warsaw.",
-"It was free."
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "What did she study at the Sorbonne in Paris?",
-"o": [
-"physics and mathematics",
-"medicine and biology",
-"history and languages"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Who discovered that uranium gave off strange radiation in 1896?",
-"o": [
-"Pierre Curie",
-"Henri Becquerel",
-"Marie Curie"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Why did she call one new element polonium?",
-"o": [
-"after her home country, Poland",
-"after a Greek word",
-"after her daughter"
+"solve problems before the teacher finished writing them",
+"read in five languages",
+"repair machines"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "In which subject did she win her second Nobel Prize, in 1911?",
+"q": "What changed in 1939?",
 "o": [
-"physics",
-"chemistry",
-"medicine"
+"She joined NASA.",
+"She became one of the first Black students at her university.",
+"She won a medal."
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What did she do during the First World War?",
+"q": "Why did the maths have to be perfect?",
 "o": [
-"She opened mobile X-ray units.",
-"She taught in Poland.",
-"She stopped working."
+"The machines were slow.",
+"She wanted a better job.",
+"The astronauts’ lives depended on it."
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What did John Glenn do in 1962?",
+"o": [
+"He flew around the Earth.",
+"He walked on the Moon.",
+"He became president."
 ],
 "a": 0
+},
+{
+"t": "mc",
+"q": "What did she receive in 2015?",
+"o": [
+"a house",
+"one of the highest honours in the USA",
+"a place on a space flight"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What did she mean by “You are no better than anyone else, and no one is better than you”?",
+"o": [
+"Competition is good.",
+"Nobody can be perfect.",
+"All people are equal."
+],
+"a": 2
 }
 ]
 },
@@ -8570,104 +8598,107 @@ IFX.course({
 {
 "id": "11.2l",
 "type": "podcast",
-"title": "11.2 Podcast: How important is politeness?",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-250605",
-"series": "6 Minute English",
-"intro": "BBC Learning English · 6 Minute English · 5 Jun 2025 · 6 min. Listen once for the main idea, then again for the questions.",
+"title": "11.2 Podcast: Saying ‘No’ Politely",
+"page": "https://learningenglish.voanews.com/a/5701876.html",
+"mp3": "https://voa-audio.voanews.eu/vle/2020/12/16/32f530f3-9da2-4bf5-b8d1-115e9cca9c79.mp3",
+"series": "VOA Learning English",
+"ok": 1,
+"src": "VOA Learning English",
+"intro": "VOA Learning English. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
 "t": "tf",
-"q": "Louise Mullany said politeness depends on how the listener understands the words.",
+"q": "A polite answer doesn’t always include the word “no”.",
 "a": true,
-"why": "True"
+"why": ""
 },
 {
 "t": "tf",
-"q": "Her daughter was ten years old.",
+"q": "Americans are usually afraid to say no.",
 "a": false,
-"why": "False: she was two"
+"why": "Most speak directly"
 },
 {
 "t": "tf",
-"q": "Her daughter ignored the cook at her nursery school.",
+"q": "Ryan needs his bike to get to work.",
 "a": true,
-"why": "True"
+"why": ""
 },
 {
 "t": "tf",
-"q": "Louise was angry with her daughter and punished her.",
+"q": "“I wish I could” means yes.",
 "a": false,
-"why": "False: she made excuses for her"
+"why": "It is a polite way to refuse an invitation"
 },
 {
 "t": "mc",
-"q": "Which British idiom reminds someone to be especially polite?",
+"q": "Which is the simplest polite answer?",
 "o": [
-"mind your As and Bs",
-"mind your Ps and Qs",
-"mind your Xs and Ys"
+"“I don’t want it.”",
+"“No, thank you.”",
+"“Maybe.”"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What reputation does Britain have, according to the podcast?",
+"q": "What does Ryan want to know?",
 "o": [
-"a polite place",
-"a noisy place",
-"an unfriendly place"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Who is Michael Rosen?",
-"o": [
-"a teacher",
-"a poet and children’s author",
-"a professor of English"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "What did a boy in the street call him?",
-"o": [
-"“Mister”",
-"“thingy”",
-"“sir”"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "How did Michael Rosen feel about it?",
-"o": [
-"insulted",
-"angry",
-"pleased"
+"how to order coffee",
+"how to invite people",
+"how to say no politely"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "What does Professor Louise Mullany study?",
+"q": "What does “Not now, but I might have some later” do?",
 "o": [
-"the language of politeness",
-"children’s books",
-"British history"
+"It leaves the door open.",
+"It ends the conversation.",
+"It criticises the teacher."
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Which answer did Neil choose in the quiz?",
+"q": "“Thanks, I’m fine.” What does it mean on a plane?",
 "o": [
-"a",
-"b",
-"c"
+"I feel well.",
+"I don’t want any coffee.",
+"I’d like some coffee."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "When is it harder to say no?",
+"o": [
+"when you are on a plane",
+"when you are in a shop",
+"when a friend asks for a favour"
 ],
 "a": 2
+},
+{
+"t": "mc",
+"q": "What do people usually do when they can’t help a friend?",
+"o": [
+"They explain why.",
+"They say nothing.",
+"They offer money."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "“I wish I could, but I have other plans.” What don’t you need to do?",
+"o": [
+"say sorry",
+"give details",
+"smile"
+],
+"a": 1
 }
 ]
 },
@@ -8801,93 +8832,95 @@ IFX.course({
 {
 "id": "11.3w",
 "type": "video",
-"title": "11.3 Video: How friendship affects your brain",
-"yt": "YmVpwXH4jhA",
-"intro": "TED-Ed · Shannon Odell · YouTube · 6 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"title": "11.3 Film: Teen Brain Development",
+"yt": "EpfnDijz2d8",
+"ok": 1,
+"src": "National Institute on Drug Abuse (NIDA/NIH) · YouTube",
+"intro": "National Institute on Drug Abuse (NIDA/NIH) · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "Teenagers often spend as much time with friends as with their parents.",
+"q": "The brain keeps developing until our mid-twenties.",
 "a": true,
-"why": "Fact"
+"why": "Our experiences shape it"
 },
 {
 "t": "tf",
-"q": "The brain’s reward centre is less active in the teenage years.",
+"q": "A baby’s brain is finished at birth.",
 "a": false,
-"why": "Myth: it is more active"
+"why": "A lot still has to be “programmed”"
 },
 {
 "t": "tf",
-"q": "Our ability to understand other people is finished by age five.",
-"a": false,
-"why": "Myth: it keeps developing in the teen years"
-},
-{
-"t": "tf",
-"q": "Friends often walk at the same speed without noticing.",
+"q": "Small everyday events can change the brain.",
 "a": true,
-"why": "Fact"
+"why": "They can make or break connections"
+},
+{
+"t": "tf",
+"q": "We have no control over how our brain develops.",
+"a": false,
+"why": "Our decisions make a difference"
 },
 {
 "t": "mc",
-"q": "What did the speaker’s friend Priya do after a breakup?",
+"q": "What is the speaker’s complaint at the start?",
 "o": [
-"She went on holiday.",
-"She came over and listened.",
-"She sent a long letter."
+"School is boring.",
+"Adults say no, but don’t explain why.",
+"Friends don’t listen."
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What do scientists call the big change in teenagers’ social lives?",
+"q": "What does a newborn’s brain look like from the outside?",
 "o": [
-"a social reorientation",
-"a friendship test",
-"a brain holiday"
+"a smaller adult brain",
+"a map",
+"a keyboard"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What does the ventral striatum do?",
+"q": "What do the thick bundles of fibres do?",
 "o": [
-"It controls movement.",
-"It is the brain’s reward centre.",
-"It stores memories of school."
+"protect the brain",
+"store food",
+"connect different parts of the brain"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What does the speaker compare harmful habits to?",
+"o": [
+"a slow car",
+"mixing up the letters on a keyboard",
+"a broken window"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What is “Theory of Mind”?",
+"q": "Why is the damage worse for teenagers?",
 "o": [
-"understanding other people’s thoughts and feelings",
-"remembering lots of facts",
-"thinking very quickly"
+"They are weaker.",
+"They sleep more.",
+"The “program” is still being written."
 ],
-"a": 0
+"a": 2
 },
 {
 "t": "mc",
-"q": "When does Theory of Mind begin?",
+"q": "What does the speaker choose at the end?",
 "o": [
-"at about 18 months",
-"at about five years",
-"at about thirteen"
+"to make smarter decisions",
+"to ignore adults",
+"to study computers"
 ],
 "a": 0
-},
-{
-"t": "mc",
-"q": "What is “interpersonal synchrony”?",
-"o": [
-"arguing with friends",
-"people’s actions and feelings becoming coordinated",
-"making new friends online"
-],
-"a": 1
 }
 ]
 },

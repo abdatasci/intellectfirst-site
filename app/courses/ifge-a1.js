@@ -1,5 +1,5 @@
 /* IF General English A1 · Video (20 Dec 2026): the app side of the class course in IF Online Classroom (decks ifge-a1-<unit>-<lesson>).
-   Built by tools/pet-teens/build.py with tools/ifge-a1/course.py — do not edit by hand. Videos and podcasts play from YouTube or the BBC;
+   Built by tools/pet-teens/build.py with tools/ifge-a1/course.py — do not edit by hand. Films and podcasts play from YouTube or VOA;
    the readings are IF Academy's own texts written from the facts of the credited originals. All questions are IF Academy's own. */
 IFX.course({
 "id": "ifge-a1",
@@ -8,8 +8,8 @@ IFX.course({
 "icon": "🎬",
 "video": true,
 "title": "IF General English A1 · Video",
-"sub": "Very easy real-world texts, BBC podcasts and short videos",
-"blurb": "The course you study in class: in each unit an IF text about real research, a BBC Learning English podcast and a TED-Ed video, with the key words, the grammar, speaking and writing around them.",
+"sub": "Very easy real-world texts, podcasts and short films",
+"blurb": "The course you study in class: in each unit an IF text about real research, a real podcast and a short real film, with the key words, the grammar, speaking and writing around them.",
 "units": [
 {
 "id": "u1",
@@ -1131,102 +1131,105 @@ IFX.course({
 {
 "id": "2.2l",
 "type": "podcast",
-"title": "2.2 Podcast: Talking about family",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/240503",
-"series": "6 Minute English",
-"intro": "BBC Learning English · Real Easy English · May 2024 · 6 min. Listen once for the main idea, then again for the questions.",
+"title": "2.2 Podcast: Use Possessive Pronouns to Talk about Friends, Family",
+"page": "https://learningenglish.voanews.com/a/6785136.html",
+"mp3": "https://voa-audio.voanews.eu/vle/2022/10/13/80470000-c0a8-0242-4acd-08daad1f5f55.mp3",
+"series": "VOA Learning English",
+"ok": 1,
+"src": "VOA Learning English",
+"intro": "VOA Learning English. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
 "t": "tf",
-"q": "Beth’s family is very close.",
+"q": "“My” is for one person.",
 "a": true,
-"why": "True: they eat, play games and are loud"
+"why": ""
 },
 {
 "t": "tf",
-"q": "Beth is 32.",
-"a": true,
-"why": "True"
-},
-{
-"t": "tf",
-"q": "Neil and his sister see each other very often.",
+"q": "“His mother” and “her mother” are the same.",
 "a": false,
-"why": "False: they live in different places"
+"why": "“his” is for a man or a boy, “her” for a woman or a girl"
 },
 {
 "t": "tf",
-"q": "Neil was a bit mean to his sister when he was a child.",
+"q": "You can say “our boss”.",
 "a": true,
-"why": "True"
+"why": ""
+},
+{
+"t": "tf",
+"q": "“Their” is for one girl.",
+"a": false,
+"why": "Here it is for two or more people"
 },
 {
 "t": "mc",
-"q": "Beth says her family is…",
+"q": "“___ mother is very kind.” It is the mother of two boys. Which word is right?",
 "o": [
-"big",
-"tiny",
-"average"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Who are the presenters?",
-"o": [
-"Neil and Beth",
-"Phil and Georgie",
-"Becca and Phil"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Beth has got…",
-"o": [
-"no brothers or sisters",
-"one brother",
-"two sisters"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "How many cousins has Beth got?",
-"o": [
-"one",
-"three",
-"five"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "How old are her cousin’s children?",
-"o": [
-"five and two",
-"ten and eight",
-"seventeen and twelve"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "How many sons has Neil’s sister got?",
-"o": [
-"one",
-"two",
-"three"
+"his",
+"her",
+"their"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "How old is Neil’s oldest nephew?",
+"q": "What is the programme about?",
 "o": [
-"12",
-"17",
-"32"
+"words for family and friends",
+"food",
+"a trip with friends"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What does the boy say?",
+"o": [
+"“My father is very old.”",
+"“My father is very kind.”",
+"“My father is very tall.”"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "“Our” is for …",
+"o": [
+"one person",
+"two or more people",
+"animals only"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which pair is for one person?",
+"o": [
+"his and her",
+"their and our",
+"our and his"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What do you do after a question in the programme?",
+"o": [
+"You stop and answer.",
+"You write an email.",
+"You start again."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Who is older in the first exercise?",
+"o": [
+"my sister",
+"my brother",
+"my cousin"
 ],
 "a": 1
 }
@@ -1236,7 +1239,7 @@ IFX.course({
 "id": "2.2g",
 "type": "grammar",
 "title": "2.2 Grammar: Possessive ’s",
-"rule": "<p><b>one person + ’s:</b> Neil’s sister, Beth’s cousin — <i>name + ’s + noun</i></p><p><b>plural + ’:</b> my parents’ house, the girls’ bikes — <i>plural noun ending in s + ’</i></p><p><b>questions:</b> Whose phone is this?, It’s Anna’s. — <i>Whose…? → name + ’s</i></p>",
+"rule": "<p><b>one person + ’s:</b> Nick’s sister, Bella’s cousin — <i>name + ’s + noun</i></p><p><b>plural + ’:</b> my parents’ house, the girls’ bikes — <i>plural noun ending in s + ’</i></p><p><b>questions:</b> Whose phone is this?, It’s Anna’s. — <i>Whose…? → name + ’s</i></p>",
 "ex": [
 {
 "t": "gap",
@@ -1247,9 +1250,9 @@ IFX.course({
 },
 {
 "t": "gap",
-"q": "___ nephew is 17. (Neil)",
+"q": "___ nephew is 17. (Nick)",
 "a": [
-"Neil’s"
+"Nick’s"
 ]
 },
 {
@@ -1282,9 +1285,9 @@ IFX.course({
 },
 {
 "t": "gap",
-"q": "Is this ___ phone? Yes, it’s Beth’s. (Beth)",
+"q": "Is this ___ phone? Yes, it’s Bella’s. (Bella)",
 "a": [
-"Beth’s"
+"Bella’s"
 ]
 },
 {
@@ -1361,92 +1364,106 @@ IFX.course({
 },
 {
 "id": "2.3w",
-"type": "video",
-"title": "2.3 Video: What can DNA tests really tell us about our ancestry?",
-"yt": "YiydsMxOdM8",
-"intro": "TED-Ed · Prosanta Chakrabarty · YouTube · 6 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"type": "podcast",
+"title": "2.3 Podcast: Descent vs. Ancestry",
+"page": "https://learningenglish.voanews.com/a/7229681.html",
+"mp3": "https://voa-audio.voanews.eu/vle/2023/08/18/01000000-0aff-0242-a266-08db9ff707be.mp3",
+"series": "VOA Learning English",
+"ok": 1,
+"src": "VOA Learning English",
+"intro": "VOA Learning English. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
 "t": "tf",
-"q": "You get half your DNA from your mother and half from your father.",
+"q": "Karim likes reading books.",
 "a": true,
-"why": "True"
+"why": ""
 },
 {
 "t": "tf",
-"q": "Two sisters always get the same DNA test result.",
+"q": "“Ancestry” and “descent” have almost the same meaning.",
+"a": true,
+"why": ""
+},
+{
+"t": "tf",
+"q": "The teacher can’t answer Karim’s question.",
 "a": false,
-"why": "False: one is 10% French, the other 0%"
+"why": "She answers it"
 },
 {
 "t": "tf",
-"q": "All people share about 99% of their DNA.",
-"a": true,
-"why": "True"
-},
-{
-"t": "tf",
-"q": "DNA tests are very good at finding your parents.",
-"a": true,
-"why": "True"
+"q": "Ancestors are your children.",
+"a": false,
+"why": "They are people in your family from the past"
 },
 {
 "t": "mc",
-"q": "Who do the DNA test at the start?",
+"q": "What is an ancestor?",
 "o": [
-"two sisters",
-"two brothers",
-"a mother and a son"
+"a person from your family, a long time ago",
+"a young cousin",
+"a good friend"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "One sister is 10% French. The other is…",
+"q": "How old is Karim?",
 "o": [
-"0% French",
-"50% French",
-"100% French"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "How many chromosomes have we got?",
-"o": [
-"23",
-"46",
-"99"
+"15",
+"53",
+"80"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "Without mixing, how much DNA comes from each grandparent?",
+"q": "How long has Karim learned English?",
 "o": [
-"a half",
-"a quarter",
-"all of it"
+"for three weeks",
+"for three years",
+"for thirty years"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "DNA tests compare your DNA with…",
+"q": "The teacher is from …",
 "o": [
-"people living today",
-"only your grandparents",
-"animals"
+"Italy",
+"Uzbekistan",
+"the USA"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Her great-grandfather was from …",
+"o": [
+"Italy",
+"Ireland",
+"France"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What are DNA tests good at?",
+"q": "“Descent” is about your …",
 "o": [
-"finding your parents",
-"finding your country for sure",
-"finding your future"
+"job",
+"family",
+"house"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How do you send the teacher a question?",
+"o": [
+"by email",
+"by letter",
+"by telephone"
 ],
 "a": 0
 }
@@ -1951,102 +1968,105 @@ IFX.course({
 {
 "id": "3.2l",
 "type": "podcast",
-"title": "3.2 Podcast: Talking about your house",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/250117",
-"series": "6 Minute English",
-"intro": "BBC Learning English · Real Easy English · Jan 2025 · 6 min. Listen once for the main idea, then again for the questions.",
+"title": "3.2 Podcast: What an American Home Looks Like",
+"page": "https://learningenglish.voanews.com/a/4806136.html",
+"mp3": "https://voa-audio.voanews.eu/vle/2019/02/27/73cfd7ab-a667-403f-9a1f-d08f64621644.mp3",
+"series": "VOA Learning English",
+"ok": 1,
+"src": "VOA Learning English",
+"intro": "VOA Learning English. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
 "t": "tf",
-"q": "Beth grows vegetables at home.",
+"q": "The two sides of a colonial house are usually the same.",
 "a": true,
-"why": "True: in a small sunny area"
+"why": ""
 },
 {
 "t": "tf",
-"q": "Neil’s old flat was big and quiet.",
+"q": "The first colonial houses are from the 1960s.",
 "a": false,
-"why": "False: it was too small and noisy"
+"why": "From the 1600s"
 },
 {
 "t": "tf",
-"q": "Beth’s neighbours can probably hear her singing.",
+"q": "Some Victorian houses are pink, blue or yellow.",
 "a": true,
-"why": "True"
+"why": ""
 },
 {
 "t": "tf",
-"q": "Beth’s dream house is in the city centre.",
+"q": "The two sides of a Victorian house are the same.",
 "a": false,
-"why": "False: in the countryside"
+"why": "They are different"
 },
 {
 "t": "mc",
-"q": "What has Beth got in her dream house?",
+"q": "What did one company sell in a catalogue?",
 "o": [
-"a swimming pool",
-"a cinema",
-"a big kitchen"
+"houses",
+"horses",
+"gardens"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Who are the presenters?",
+"q": "What shape are many “colonial” houses?",
 "o": [
-"Neil and Beth",
-"Phil and Georgie",
-"Becca and Neil"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Neil and Beth both live in…",
-"o": [
-"a terraced house",
-"a flat",
-"a detached house"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "What is Neil’s garden like?",
-"o": [
-"narrow and long",
-"very big and wide",
-"there isn’t a garden"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "How many bedrooms are there upstairs in Beth’s house?",
-"o": [
-"two",
-"three",
-"four"
+"round",
+"like a box",
+"like a ship"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What is in Beth’s lounge?",
+"q": "Where is the front door?",
 "o": [
-"a fire",
-"a piano",
-"a big TV"
+"in the middle",
+"on the left",
+"at the back"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What is in Neil’s dream house?",
+"q": "How many windows are there at the front?",
 "o": [
-"a games room",
-"a swimming pool",
-"a cinema"
+"one or two",
+"five or seven",
+"twenty"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "“Victorian” houses have the name of a …",
+"o": [
+"city",
+"queen",
+"flower"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How many floors has a Victorian house usually got?",
+"o": [
+"one",
+"two",
+"three"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What do some people say about Victorian houses? They look like …",
+"o": [
+"doll’s houses",
+"schools",
+"trains"
 ],
 "a": 0
 }
@@ -2182,93 +2202,95 @@ IFX.course({
 {
 "id": "3.3w",
 "type": "video",
-"title": "3.3 Video: Why can’t you put metal in a microwave?",
-"yt": "ZExGV6jSuBw",
-"intro": "TED-Ed · Aaron Slepkov · YouTube · 6 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"title": "3.3 Film: What Do Astronauts Eat in Space?",
+"yt": "0nOlFG6XEpo",
+"ok": 1,
+"src": "NASA · YouTube",
+"intro": "NASA · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "The microwave idea started with a sweet in a pocket.",
+"q": "Astronauts can eat chocolate in space.",
 "a": true,
-"why": "True: a candy bar melted in 1945"
+"why": "Chocolate, nuts and dried fruit are snacks"
 },
 {
 "t": "tf",
-"q": "Microwaves heat the water in food.",
-"a": true,
-"why": "True"
-},
-{
-"t": "tf",
-"q": "A fork in a microwave can make sparks.",
-"a": true,
-"why": "True"
-},
-{
-"t": "tf",
-"q": "Soup from a microwave is different from soup from a cooker.",
+"q": "Astronauts eat a lot of bread in space.",
 "a": false,
-"why": "False: it is the same soup"
+"why": "Bread makes crumbs, so they eat tortillas"
+},
+{
+"t": "tf",
+"q": "Astronauts can have fresh apples.",
+"a": true,
+"why": "But only a few"
+},
+{
+"t": "tf",
+"q": "Astronauts have no choice. They all eat the same food.",
+"a": false,
+"why": "They try the food first and say what they want"
 },
 {
 "t": "mc",
-"q": "Who was Percy Spencer?",
+"q": "What do they add to some food before they heat it?",
 "o": [
-"an engineer",
-"a cook",
-"a teacher"
+"milk",
+"water",
+"oil"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What strong flavour do many astronauts love?",
+"o": [
+"hot sauce",
+"sugar",
+"mint"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "When did his candy bar melt?",
+"q": "Why don’t they eat normal bread?",
 "o": [
-"in 1945",
-"in 1985",
-"in 2005"
+"It is very heavy.",
+"It is expensive.",
+"It makes crumbs."
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "How long can you keep the tortillas?",
+"o": [
+"18 days",
+"up to 18 months",
+"18 years"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What do they make with tortillas?",
+"o": [
+"tacos and pizzas",
+"cakes",
+"soup"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What happened in his next tests?",
+"q": "Who tries the new food before it goes to space?",
 "o": [
-"Popcorn popped and an egg exploded.",
-"The plants grew.",
-"The ice got bigger."
+"only doctors",
+"nobody",
+"people on Earth"
 ],
-"a": 0
-},
-{
-"t": "mc",
-"q": "What do microwaves heat in food?",
-"o": [
-"the water",
-"the salt",
-"the plate"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "How far do microwaves go into food?",
-"o": [
-"a few centimetres",
-"a few metres",
-"a few kilometres"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Which thing can make sparks?",
-"o": [
-"a fork",
-"a potato",
-"a cup of water"
-],
-"a": 0
+"a": 2
 }
 ]
 },
@@ -3001,94 +3023,108 @@ IFX.course({
 },
 {
 "id": "4.3w",
-"type": "video",
-"title": "4.3 Video: Why sitting is bad for you",
-"yt": "wUEl8KrMz14",
-"intro": "TED-Ed · Murat Dalkilinç · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"type": "podcast",
+"title": "4.3 Podcast: Stand and Stay",
+"page": "https://learningenglish.voanews.com/a/6413977.html",
+"mp3": "https://voa-audio.voanews.eu/vle/2022/01/26/22cf5d41-cf60-4575-9c88-295469158eb4.mp3",
+"series": "VOA Learning English",
+"ok": 1,
+"src": "VOA Learning English",
+"intro": "VOA Learning English. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
 "t": "tf",
-"q": "Sitting for a short time is OK.",
+"q": "When you stand, you don’t move much.",
 "a": true,
-"why": "True: it can help us rest"
+"why": ""
 },
 {
 "t": "tf",
-"q": "Our body has got about 700 muscles.",
+"q": "“Stand” is only for people.",
+"a": false,
+"why": "A streetlight can stand, too"
+},
+{
+"t": "tf",
+"q": "You can say “Stay at home”.",
 "a": true,
-"why": "True: about 700 skeletal muscles"
+"why": ""
 },
 {
 "t": "tf",
-"q": "Sitting for a long time is good for the brain.",
+"q": "Reyna and Alex are not friends now.",
 "a": false,
-"why": "False: the brain gets less blood and oxygen"
-},
-{
-"t": "tf",
-"q": "The video says: stand up every two hours.",
-"a": false,
-"why": "False: every half hour (30 minutes)"
+"why": "They stayed friends"
 },
 {
 "t": "mc",
-"q": "How many joints has the body got?",
+"q": "“Stand” and “stay” have …",
 "o": [
-"over 36",
-"over 360",
-"over 3,600"
+"the same meaning",
+"different meanings",
+"no meaning"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "When we sit badly, what is the problem for the lungs?",
+"q": "Where does Felix live?",
 "o": [
-"They have less space.",
-"They get bigger.",
-"They get cold."
+"in Spain",
+"in Egypt",
+"in the USA"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What can happen to your arms and legs when you sit a lot?",
+"q": "When you stand, your weight is on your …",
 "o": [
-"They can swell.",
-"They get longer.",
-"They get stronger."
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "How many people die early every year because they don’t move enough?",
-"o": [
-"over 5,000",
-"over 500,000",
-"over 5 million"
+"hands",
+"back",
+"feet"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "What is the first piece of advice?",
+"q": "Why did the employee’s feet hurt?",
 "o": [
-"Sit with a straight back.",
-"Sleep more.",
-"Eat less."
+"She ran all day.",
+"She stood most of the day.",
+"She had bad shoes."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What stands next to the path?",
+"o": [
+"a streetlight",
+"a horse",
+"a car"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What can you do right now?",
+"q": "Which word can you use in the place of “stay”?",
 "o": [
-"stand up and walk",
-"sit on the sofa",
-"watch another video"
+"start",
+"sit",
+"remain"
 ],
-"a": 0
+"a": 2
+},
+{
+"t": "mc",
+"q": "Where did Mahmoud stay for a month?",
+"o": [
+"at home",
+"at a hotel",
+"at a friend’s house"
+],
+"a": 1
 }
 ]
 },
@@ -3121,7 +3157,7 @@ IFX.course({
 },
 {
 "t": "gap",
-"q": "The change in Seattle started ___ 2016.",
+"q": "My English course started ___ 2026.",
 "a": [
 "in"
 ]
@@ -3591,102 +3627,105 @@ IFX.course({
 {
 "id": "5.2l",
 "type": "podcast",
-"title": "5.2 Podcast: Talking about tastes",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/250314",
-"series": "6 Minute English",
-"intro": "BBC Learning English · Real Easy English · Mar 2025 · 6 min. Listen once for the main idea, then again for the questions.",
+"title": "5.2 Podcast: West Virginia Candy Store Has Sweets from All Ages",
+"page": "https://learningenglish.voanews.com/a/4241836.html",
+"mp3": "https://voa-audio.voanews.eu/vle/2018/02/08/7d478a69-953d-46d7-8c74-fb9b7a2941fe.mp3",
+"series": "VOA Learning English",
+"ok": 1,
+"src": "VOA Learning English",
+"intro": "VOA Learning English. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
 "t": "tf",
-"q": "Neil likes kimchi.",
+"q": "The shop sells chocolate.",
 "a": true,
-"why": "True: he likes fermented food"
+"why": ""
 },
 {
 "t": "tf",
-"q": "Georgie loves sour desserts.",
+"q": "The shop’s owner is Bev.",
 "a": false,
-"why": "False: she likes food with lots of sugar"
+"why": "The owner is Susan Benjamin; Bev is a visitor"
 },
 {
 "t": "tf",
-"q": "Georgie hated nuts because of the texture.",
+"q": "Visitors can read about the history of the sweets.",
 "a": true,
-"why": "True: now they are fine"
+"why": ""
 },
 {
 "t": "tf",
-"q": "Georgie eats insects every week.",
+"q": "The shop sells only new sweets.",
 "a": false,
-"why": "False: she has never tried them"
+"why": "The sweets come from different times in history"
 },
 {
 "t": "mc",
-"q": "What unusual food did Neil try in Colombia?",
+"q": "What unusual snack does the shop sell?",
 "o": [
-"ants",
-"snails",
-"frogs"
+"insects",
+"flowers",
+"cheese"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Who are the presenters?",
+"q": "What did people in old Egypt eat?",
 "o": [
-"Neil and Georgie",
-"Neil and Beth",
-"Phil and Becca"
+"ice cream",
+"seeds with honey",
+"lemon cake"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How many products does the shop have?",
+"o": [
+"40",
+"400",
+"4,000"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "In the past, people used sugar as …",
+"o": [
+"medicine",
+"soap",
+"money"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What kind of snack does Neil choose?",
+"q": "What did children chew in the 1800s?",
 "o": [
-"a savoury snack",
-"a sweet snack",
-"no snack"
+"paper",
+"the root of a plant",
+"bread"
 ],
-"a": 0
+"a": 1
 },
 {
 "t": "mc",
-"q": "Which green food is too bitter for Neil?",
+"q": "What do the ants taste like?",
 "o": [
-"rocket",
-"apples",
-"peas"
+"chocolate",
+"honey",
+"a little bitter, like lemon"
 ],
-"a": 0
+"a": 2
 },
 {
 "t": "mc",
-"q": "What sweet food does Georgie like?",
+"q": "When did people eat the small fruit and nut sweets?",
 "o": [
-"chocolate, biscuits and ice cream",
-"lemons",
-"black coffee"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Which dessert doesn’t Georgie like?",
-"o": [
-"lemon tart",
-"chocolate cake",
-"ice cream"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "What did Neil say about the ants?",
-"o": [
-"They were OK, a bit like nuts.",
-"They were terrible.",
-"They were sweet."
+"when they played cards",
+"when they were ill",
+"before bed"
 ],
 "a": 0
 }
@@ -3700,14 +3739,14 @@ IFX.course({
 "ex": [
 {
 "t": "gap",
-"q": "Georgie ___ sweet food. (love)",
+"q": "Gina ___ sweet food. (love)",
 "a": [
 "loves"
 ]
 },
 {
 "t": "gap",
-"q": "Neil ___ like rocket. (negative)",
+"q": "Nick ___ like rocket. (negative)",
 "a": [
 "doesn’t"
 ]
@@ -3822,91 +3861,93 @@ IFX.course({
 {
 "id": "5.3w",
 "type": "video",
-"title": "5.3 Video: The science of spiciness",
-"yt": "qD0_yWgifDM",
-"intro": "TED-Ed · Rose Eveleth · YouTube · 4 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"title": "5.3 Film: Space is Spicier: Peppers Growing on Station",
+"yt": "F3_1xgCbORs",
+"ok": 1,
+"src": "NASA · YouTube",
+"intro": "NASA · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "Spicy is a taste, like sweet or salty.",
-"a": false,
-"why": "False: it is not a taste; it is like heat"
-},
-{
-"t": "tf",
-"q": "A sweet bell pepper has got 0 heat on the Scoville scale.",
+"q": "You can grow peppers on the space station.",
 "a": true,
-"why": "True: 0 units"
+"why": "Astronauts do it"
 },
 {
 "t": "tf",
-"q": "People used spices like mustard thousands of years ago.",
-"a": true,
-"why": "True: about 23,000 years ago"
-},
-{
-"t": "tf",
-"q": "People who love spicy food feel less pain.",
+"q": "The plants grow in a big garden.",
 "a": false,
-"why": "False: they feel the same pain; they just like it more"
+"why": "In a box, about as big as a kitchen oven"
+},
+{
+"t": "tf",
+"q": "A pepper has more vitamin C than an orange.",
+"a": true,
+"why": "The scientist says so"
+},
+{
+"t": "tf",
+"q": "The peppers are ready in one week.",
+"a": false,
+"why": "In about three and a half months"
 },
 {
 "t": "mc",
-"q": "What does the brain think when you eat a chilli?",
+"q": "What is Matt’s job?",
 "o": [
-"My mouth is on fire.",
-"My mouth is cold.",
-"My mouth is sweet."
+"He is a cook.",
+"He is a plant scientist.",
+"He is an astronaut."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What did the astronaut give the plants?",
+"o": [
+"water",
+"salt",
+"milk"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What happens to your body?",
+"q": "How many small plants are there?",
 "o": [
-"You sweat and your heart beats faster.",
-"You sleep.",
-"You get cold."
+"8",
+"48",
+"480"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Where do these peppers come from?",
+"o": [
+"New Mexico, in the USA",
+"Italy",
+"India"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What does menthol (mint) do?",
+"q": "Why did they choose these peppers?",
 "o": [
-"It feels cold.",
-"It feels hot.",
-"It feels sweet."
+"They were cheap.",
+"They are blue.",
+"They have a good flavour and grow well."
 ],
-"a": 0
+"a": 2
 },
 {
 "t": "mc",
-"q": "Why does wasabi burn your nose?",
+"q": "Where do the scientists want to send people?",
 "o": [
-"Its small molecules go up into the nose.",
-"It is very cold.",
-"It is very salty."
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "How hot is the Carolina Reaper?",
-"o": [
-"1.5 to 2 million units",
-"1,200 units",
-"0 units"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "What is one reason for spices in hot countries?",
-"o": [
-"to kill bacteria",
-"to make food cold",
-"to make food sweet"
+"to the Moon and Mars",
+"to the Sun",
+"to New Mexico"
 ],
 "a": 0
 }
@@ -4642,93 +4683,101 @@ IFX.course({
 {
 "id": "6.3w",
 "type": "video",
-"title": "6.3 Video: How playing an instrument benefits your brain",
-"yt": "R0JKCYZ8hng",
-"intro": "TED-Ed · Anita Collins · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"title": "6.3 Film: Teaching Children the Power of Music",
+"yt": "KEODZjPzD10",
+"ok": 1,
+"cl": [
+[
+0,
+128
+]
+],
+"src": "VOA Learning English · YouTube",
+"intro": "VOA Learning English · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "Playing music is like a full-body workout for the brain.",
+"q": "The children write songs with a real musician.",
 "a": true,
-"why": "True"
+"why": "With Paul Reisler"
 },
 {
 "t": "tf",
-"q": "Listening to music doesn’t use the brain.",
+"q": "The group works in only one school.",
 "a": false,
-"why": "False: many parts of the brain work"
+"why": "In schools across the USA"
 },
 {
 "t": "tf",
-"q": "Playing music uses both sides of the brain.",
+"q": "The children sing in a concert.",
 "a": true,
-"why": "True"
+"why": "They gave a concert in Washington"
 },
 {
 "t": "tf",
-"q": "Musicians usually have a bad memory.",
+"q": "The group is new. It started last year.",
 "a": false,
-"why": "False: musicians often have a better memory"
+"why": "It started in 1999"
 },
 {
 "t": "mc",
-"q": "What goes off in musicians’ brains, the video says?",
+"q": "What is the group’s name?",
 "o": [
-"fireworks",
-"lights in a car",
-"an alarm"
+"Kid Pan Alley",
+"Kid Music Box",
+"Orr School"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "How do scientists see the brain at work?",
+"q": "What is Paul’s job?",
 "o": [
-"with scanners",
-"with a camera on the head",
-"with a test on paper"
+"He is a doctor.",
+"He writes songs.",
+"He is a bus driver."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How many students did Paul work with?",
+"o": [
+"35",
+"350",
+"more than 35,000"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "How many songs are there?",
+"o": [
+"22",
+"more than 2,200",
+"22,000"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Where is the school in the film?",
+"o": [
+"in Washington",
+"in London",
+"in New York"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Which three parts of the brain work most when we play?",
+"q": "What does Paul want?",
 "o": [
-"seeing, hearing and moving",
-"eating, sleeping and running",
-"smelling, tasting and touching"
+"quiet children",
+"more tests",
+"creative children"
 ],
-"a": 0
-},
-{
-"t": "mc",
-"q": "What does the left side of the brain do, the video says?",
-"o": [
-"language and maths",
-"creative ideas",
-"nothing"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "What is the corpus callosum?",
-"o": [
-"a bridge between the two sides of the brain",
-"an instrument",
-"a type of music"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "What can musicians do quickly?",
-"o": [
-"make and find memories",
-"run",
-"sleep"
-],
-"a": 0
+"a": 2
 }
 ]
 },
@@ -4736,7 +4785,7 @@ IFX.course({
 "id": "6.3g",
 "type": "grammar",
 "title": "6.3 Grammar: can / can’t",
-"rule": "<p><b>positive:</b> I can play the piano., She can sing very well. — <i>can + verb (no to, no s)</i></p><p><b>negative:</b> Neil can’t read music., I can’t swim. — <i>can’t (cannot) + verb</i></p><p><b>questions:</b> Can you play an instrument? Yes, I can. / No, I can’t., What can you play? — <i>Can + you + verb…?</i></p>",
+"rule": "<p><b>positive:</b> I can play the piano., She can sing very well. — <i>can + verb (no to, no s)</i></p><p><b>negative:</b> Nick can’t read music., I can’t swim. — <i>can’t (cannot) + verb</i></p><p><b>questions:</b> Can you play an instrument? Yes, I can. / No, I can’t., What can you play? — <i>Can + you + verb…?</i></p>",
 "ex": [
 {
 "t": "gap",
@@ -5231,104 +5280,107 @@ IFX.course({
 {
 "id": "7.2l",
 "type": "podcast",
-"title": "7.2 Podcast: Talking about family jobs",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/240920",
-"series": "6 Minute English",
-"intro": "BBC Learning English · Real Easy English · Sep 2024 · 5 min. Listen once for the main idea, then again for the questions.",
+"title": "7.2 Podcast: Ask a Teacher: Asking Someone About Their Job",
+"page": "https://learningenglish.voanews.com/a/4598657.html",
+"mp3": "https://voa-audio.voanews.eu/vle/2018/10/04/182dae23-efde-4fce-b965-eb4cd13bf130.mp3",
+"series": "VOA Learning English",
+"ok": 1,
+"src": "VOA Learning English",
+"intro": "VOA Learning English. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
 "t": "tf",
-"q": "Neil’s parents are retired.",
+"q": "Asking about jobs is normal in the USA.",
 "a": true,
-"why": "True"
+"why": ""
 },
 {
 "t": "tf",
-"q": "Georgie’s mum was a nurse first.",
+"q": "It is polite in every country.",
+"a": false,
+"why": "In some cultures it isn’t, so be careful"
+},
+{
+"t": "tf",
+"q": "“What do you do?” sounds short when people say it fast.",
 "a": true,
-"why": "True"
+"why": ""
 },
 {
 "t": "tf",
-"q": "Georgie’s mum has got straight hair.",
+"q": "After the answer, don’t ask more questions.",
 "a": false,
-"why": "False: she has got curly hair"
-},
-{
-"t": "tf",
-"q": "Neil’s dream job is a doctor.",
-"a": false,
-"why": "False: a sportsman or a rock star"
+"why": "It is good to ask one or two more"
 },
 {
 "t": "mc",
-"q": "What is Georgie’s dream job?",
+"q": "What is the friendly question in the USA?",
 "o": [
-"travel photographer",
-"pop star",
-"doctor"
+"What are you?",
+"What do you do?",
+"What is your job?"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Who asks the question?",
+"o": [
+"Azra",
+"Anna",
+"Alice"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Who are the presenters?",
+"q": "Where is Azra from?",
 "o": [
-"Georgie and Neil",
-"Beth and Neil",
-"Phil and Georgie"
+"the USA",
+"Turkey",
+"Spain"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "In the USA, people ask about jobs …",
+"o": [
+"when they first meet",
+"only at work",
+"never"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Where did Neil’s dad work?",
+"q": "“What do you do for a living?” is about your …",
 "o": [
-"in a bank",
-"in a hospital",
-"in a school"
+"home",
+"free time",
+"work"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "“What are you doing?” is about …",
+"o": [
+"now",
+"every day",
+"last year"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What was Neil’s mum’s last job?",
+"q": "What does one speaker do?",
 "o": [
-"counsellor",
-"nurse",
-"florist"
+"He is a doctor.",
+"He is a musician.",
+"He is a cook."
 ],
-"a": 0
-},
-{
-"t": "mc",
-"q": "What does Neil’s sister do?",
-"o": [
-"She’s a teacher.",
-"She’s a nurse.",
-"She’s a hairdresser."
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "What does Neil’s wife do?",
-"o": [
-"She’s a florist.",
-"She’s an estate agent.",
-"She’s a photographer."
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "What is Georgie’s mum’s job now?",
-"o": [
-"estate agent",
-"nurse",
-"teacher"
-],
-"a": 0
+"a": 1
 }
 ]
 },
@@ -5340,14 +5392,14 @@ IFX.course({
 "ex": [
 {
 "t": "gap",
-"q": "Neil’s sister is ___ teacher.",
+"q": "Nick’s sister is ___ teacher.",
 "a": [
 "a"
 ]
 },
 {
 "t": "gap",
-"q": "Georgie’s mum is ___ estate agent.",
+"q": "Gina’s mum is ___ estate agent.",
 "a": [
 "an"
 ]
@@ -5462,93 +5514,95 @@ IFX.course({
 {
 "id": "7.3w",
 "type": "video",
-"title": "7.3 Video: The science of stage fright (and how to overcome it)",
-"yt": "K93fMnFKwfI",
-"intro": "TED-Ed · Mikael Cho · YouTube · 4 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"title": "7.3 Film: Worried That People Are Laughing at You?",
+"yt": "3SxAO1M4ABU",
+"ok": 1,
+"src": "VOA Learning English · YouTube",
+"intro": "VOA Learning English · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "Stage fright is a natural reaction of the body.",
+"q": "Many people are afraid that others laugh at them.",
 "a": true,
-"why": "True: natural and hormonal"
+"why": "It is a common fear"
 },
 {
 "t": "tf",
-"q": "Our genes have nothing to do with stage fright.",
+"q": "This fear is the same in every country.",
 "a": false,
-"why": "False: genes play a big role"
+"why": "It is different from country to country"
 },
 {
 "t": "tf",
-"q": "Practice helps a lot.",
+"q": "Some shy people don’t go near other people.",
 "a": true,
-"why": "True: practise a lot, long before"
+"why": "Shy people often stay away"
 },
 {
 "t": "tf",
-"q": "Stage fright is worst the day after a presentation.",
+"q": "The scientists asked only a hundred people.",
 "a": false,
-"why": "False: it is worst just before"
+"why": "More than 22,000 people"
 },
 {
 "t": "mc",
-"q": "What happens to your body with stage fright?",
+"q": "You pass a group of people. What do they start to do?",
 "o": [
-"Your hands sweat and your heart races.",
-"You feel very sleepy.",
-"You get very hungry."
+"sing",
+"laugh",
+"run"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "In which country were people the least afraid?",
+"o": [
+"Finland",
+"Thailand",
+"Egypt"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What does your old brain think in a speech?",
+"q": "How many people in Thailand think, “They are laughing at me”?",
 "o": [
-"I’m in danger!",
-"I’m on holiday!",
-"I’m very happy!"
+"8%",
+"18%",
+"80%"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What do some people do with their fear?",
+"o": [
+"They hide it.",
+"They sell it.",
+"They write about it."
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Where did Darwin test fear?",
+"q": "What does the Greek word “gelos” mean?",
 "o": [
-"at the snake exhibit in the London Zoo",
-"at a football match",
-"in a school"
+"fear",
+"laughter",
+"language"
 ],
-"a": 0
+"a": 1
 },
 {
 "t": "mc",
-"q": "What does your body put into the blood?",
+"q": "How many languages did the scientists use?",
 "o": [
-"adrenaline",
-"water",
-"sugar"
+"4",
+"22",
+"42"
 ],
-"a": 0
-},
-{
-"t": "mc",
-"q": "When is stage fright usually worst?",
-"o": [
-"right before a presentation",
-"a week before",
-"after the presentation"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "What should you do in the last minute?",
-"o": [
-"stretch and breathe deeply",
-"eat a big meal",
-"run very fast"
-],
-"a": 0
+"a": 2
 }
 ]
 },
@@ -6051,102 +6105,105 @@ IFX.course({
 {
 "id": "8.2l",
 "type": "podcast",
-"title": "8.2 Podcast: Talking about travel",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/240628",
-"series": "6 Minute English",
-"intro": "BBC Learning English · Real Easy English · Jun 2024 · 5 min. Listen once for the main idea, then again for the questions.",
+"title": "8.2 Podcast: Is It ‘by Train’ or ‘with Train’?",
+"page": "https://learningenglish.voanews.com/a/6221417.html",
+"mp3": "https://voa-audio.voanews.eu/vle/2021/09/10/f86bf5a3-7e91-4674-bd5b-76955e555b2e.mp3",
+"series": "VOA Learning English",
+"ok": 1,
+"src": "VOA Learning English",
+"intro": "VOA Learning English. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
 "t": "tf",
-"q": "Georgie walks across a park.",
+"q": "You can say “I go by car”.",
 "a": true,
-"why": "True"
+"why": ""
 },
 {
 "t": "tf",
-"q": "Georgie never uses public transport.",
+"q": "You say “on a car”.",
 "a": false,
-"why": "False: she uses it when it rains or she is late"
+"why": "You say “in a car”"
 },
 {
 "t": "tf",
-"q": "Neil’s journey takes at least an hour.",
+"q": "Buses and trains are public transport.",
 "a": true,
-"why": "True: sometimes more"
+"why": ""
 },
 {
 "t": "tf",
-"q": "Georgie says her walk is nice when it rains.",
+"q": "You can stand up in a car.",
 "a": false,
-"why": "False: it isn’t nice in the rain"
+"why": "You can only sit, so we use “in”"
 },
 {
 "t": "mc",
-"q": "How does Georgie usually go to work?",
+"q": "Which is right?",
 "o": [
-"She walks.",
-"She drives.",
-"She cycles."
+"I travel with train.",
+"I travel by train.",
+"I travel in train."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Where is Sajjad from?",
+"o": [
+"Iran",
+"India",
+"Italy"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Who are the presenters?",
+"q": "Which is right for walking?",
 "o": [
-"Neil and Georgie",
-"Neil and Beth",
-"Phil and Georgie"
+"by foot",
+"on foot",
+"with foot"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "“I’m ___ the plane now.”",
+"o": [
+"on",
+"by",
+"with"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Why doesn’t Georgie like the tube?",
+"q": "“I’m ___ a taxi.”",
 "o": [
-"There are so many people on it.",
-"It is expensive.",
-"It is dirty."
+"on",
+"in",
+"by"
 ],
-"a": 0
+"a": 1
 },
 {
 "t": "mc",
-"q": "How long does Georgie’s walk to work take?",
+"q": "You can stand up in the bus. So you say …",
 "o": [
-"one hour",
-"thirty minutes",
-"two hours"
+"in the bus",
+"on the bus",
+"with the bus"
 ],
-"a": 0
+"a": 1
 },
 {
 "t": "mc",
-"q": "How long does Georgie’s journey take by tube?",
+"q": "Which word do we never use for transport?",
 "o": [
-"thirty minutes",
-"ten minutes",
-"one hour"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "How does Neil go to work?",
-"o": [
-"by bus and tube, then he walks",
-"by car",
-"by bike"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "What makes Neil’s bus slow?",
-"o": [
-"traffic jams",
-"snow",
-"old buses"
+"with",
+"on",
+"by"
 ],
 "a": 0
 }
@@ -6160,14 +6217,14 @@ IFX.course({
 "ex": [
 {
 "t": "gap",
-"q": "Georgie usually goes to work ___ foot.",
+"q": "Gina usually goes to work ___ foot.",
 "a": [
 "on"
 ]
 },
 {
 "t": "gap",
-"q": "Neil goes to work ___ bus and tube.",
+"q": "Nick goes to work ___ bus and tube.",
 "a": [
 "by"
 ]
@@ -6282,91 +6339,93 @@ IFX.course({
 {
 "id": "8.3w",
 "type": "video",
-"title": "8.3 Video: Newton’s 3 Laws, with a bicycle",
-"yt": "JGO_zDWmkvk",
-"intro": "TED-Ed · Joshua Manley · YouTube · 4 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"title": "8.3 Film: The Joys of Cycling",
+"yt": "qB9YTFD2Q0Q",
+"ok": 1,
+"src": "Voice of America · YouTube",
+"intro": "Voice of America · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "It is harder to start pedalling than to keep going.",
+"q": "Her bike was old, and she repaired it.",
 "a": true,
-"why": "True"
+"why": "It was rusty"
 },
 {
 "t": "tf",
-"q": "Isaac Newton described the laws of motion in the 17th century.",
+"q": "She always rides alone.",
+"a": false,
+"why": "Her friends came, and then many more people"
+},
+{
+"t": "tf",
+"q": "She sells bikes now.",
 "a": true,
-"why": "True"
+"why": "She has a bike shop"
 },
 {
 "t": "tf",
-"q": "A heavier bicycle needs less force.",
+"q": "She doesn’t think cycling is fun.",
 "a": false,
-"why": "False: it needs more force"
-},
-{
-"t": "tf",
-"q": "The wheels push the ground forward.",
-"a": false,
-"why": "False: they push the ground backwards"
+"why": "“it’s just fun”"
 },
 {
 "t": "mc",
-"q": "What does a stopped bicycle do, the first law says?",
+"q": "What was her job before?",
 "o": [
-"It stays stopped.",
-"It starts to move.",
-"It goes backwards."
+"She was a driver.",
+"She was a teacher.",
+"She was a nurse."
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Where does the force come from?",
+"q": "How many people were behind her one Tuesday night?",
 "o": [
-"your legs pushing on the pedals",
-"the wind",
-"the bell"
+"10",
+"100",
+"1,000"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What didn’t many people have?",
+"o": [
+"a bike",
+"a car",
+"a friend"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What happens when you push harder?",
+"q": "How many bikes did she buy first?",
 "o": [
-"You go faster more quickly.",
-"You stop.",
-"Nothing."
+"one",
+"three",
+"a hundred"
 ],
-"a": 0
+"a": 1
 },
 {
 "t": "mc",
-"q": "Why is a 10,000-pound bicycle hard to pedal?",
+"q": "What did she want in the same place two years ago?",
 "o": [
-"It is very heavy.",
-"It is very small.",
-"It has got no wheels."
+"a café",
+"a car wash",
+"a school"
 ],
-"a": 0
+"a": 1
 },
 {
 "t": "mc",
-"q": "Which example shows the third law?",
+"q": "What does she forget when she is on her bike?",
 "o": [
-"a bouncy ball",
-"a cup of tea",
-"a book"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Why doesn’t the Earth move when you ride?",
-"o": [
-"It is really, really big.",
-"It is very fast.",
-"It is cold."
+"She forgets that she is exercising.",
+"her phone",
+"her friends"
 ],
 "a": 0
 }
@@ -7102,93 +7161,95 @@ IFX.course({
 {
 "id": "9.3w",
 "type": "video",
-"title": "9.3 Video: The history of the world according to cats",
-"yt": "Jsj-hDW9bS8",
-"intro": "TED-Ed · Eva-Maria Geigl · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"title": "9.3 Film: When it Comes to Drinking Water, Are Cats and Dogs Different?",
+"yt": "cni2h7AAPNg",
+"ok": 1,
+"src": "VOA Learning English · YouTube",
+"intro": "VOA Learning English · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "The story of cats and people started more than 10,000 years ago.",
+"q": "Cats and dogs drink in different ways.",
 "a": true,
-"why": "True"
+"why": "Each animal has its own way"
 },
 {
 "t": "tf",
-"q": "Farmers didn’t like cats near their grain.",
+"q": "Dogs drink slowly.",
 "a": false,
-"why": "False: cats gave free pest control"
+"why": "Their tongues move very fast"
 },
 {
 "t": "tf",
-"q": "In ancient Egypt, some cats were mummified.",
+"q": "A cat’s tongue only touches the top of the water.",
 "a": true,
-"why": "True: with their owners"
+"why": "It doesn’t go into the water"
 },
 {
 "t": "tf",
-"q": "Modern cats are very different from ancient cats.",
+"q": "Cats and dogs drink like people.",
 "a": false,
-"why": "False: they are very similar"
+"why": "They can’t, because their mouths are different"
 },
 {
 "t": "mc",
-"q": "Why were cats useful on ships?",
+"q": "What is on the floor when a dog drinks?",
 "o": [
-"Animals like rats ate the ropes, and cats caught them.",
-"They kept people warm.",
-"They found fish."
+"food",
+"water",
+"milk"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Where do the scientists work?",
+"o": [
+"at a university",
+"at a zoo",
+"at a pet shop"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Why did wildcats come to the first farms?",
+"q": "The mouths of cats and dogs are …",
 "o": [
-"There were mice near the grain.",
-"Farmers gave them milk.",
-"It was warm there."
+"almost the same",
+"very different",
+"very big"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "How were ancient wildcats different?",
+"q": "Which animal can drink like people?",
 "o": [
-"They were stronger and less social.",
-"They were very small.",
-"They were white."
+"a cat",
+"a dog",
+"an elephant"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What does a dog do with its tongue?",
+"o": [
+"It bends it back.",
+"It doesn’t use it.",
+"It keeps it dry."
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Why did Egyptians love cats?",
+"q": "A cat drinks …",
 "o": [
-"Cats killed dangerous snakes.",
-"Cats were good swimmers.",
-"Cats could sing."
+"fast and loudly",
+"slowly and quietly",
+"only at night"
 ],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Who took Egyptian cats to the Baltic Sea?",
-"o": [
-"Vikings",
-"Romans",
-"farmers"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "What are cats today, the video says?",
-"o": [
-"more or less wild animals",
-"like dogs",
-"very different animals"
-],
-"a": 0
+"a": 1
 }
 ]
 },
@@ -7221,7 +7282,7 @@ IFX.course({
 },
 {
 "t": "gap",
-"q": "Did you watch the video? – Yes, I ___.",
+"q": "Did you watch the film? – Yes, I ___.",
 "a": [
 "did"
 ]
@@ -7691,104 +7752,107 @@ IFX.course({
 {
 "id": "10.2l",
 "type": "podcast",
-"title": "10.2 Podcast: Talking about the beach",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/260529",
-"series": "6 Minute English",
-"intro": "BBC Learning English · Real Easy English · May 2026 · 7 min. Listen once for the main idea, then again for the questions.",
+"title": "10.2 Podcast: Beach, Coast, Shore",
+"page": "https://learningenglish.voanews.com/a/7989017.html",
+"mp3": "https://voa-audio.voanews.eu/vle/2025/02/27/db73cb28-603f-4e9e-0328-08dd4a817621.mp3",
+"series": "VOA Learning English",
+"ok": 1,
+"src": "VOA Learning English",
+"intro": "VOA Learning English. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
 "t": "tf",
-"q": "There are a lot of pebble beaches in the UK.",
+"q": "Ocean beaches are popular.",
 "a": true,
-"why": "True"
+"why": ""
 },
 {
 "t": "tf",
-"q": "Becca goes for a swim to cool down.",
+"q": "Florida has no beaches.",
+"a": false,
+"why": "It has many nice towns and beaches"
+},
+{
+"t": "tf",
+"q": "The coast of California is more than 1,300 kilometres long.",
 "a": true,
-"why": "True: after sunbathing"
+"why": ""
 },
 {
 "t": "tf",
-"q": "Becca loves beach volleyball.",
+"q": "“Beach”, “coast” and “shore” mean the same.",
 "a": false,
-"why": "False: she prefers relaxing"
-},
-{
-"t": "tf",
-"q": "Becca says the UK is never windy.",
-"a": false,
-"why": "False: it is very windy"
+"why": "They are different"
 },
 {
 "t": "mc",
-"q": "What happens to sandwiches at a sandy beach, Neil says?",
+"q": "Which word is for a wide area of land near the sea?",
 "o": [
-"They become crunchy.",
-"They get wet.",
-"Birds eat them."
+"beach",
+"coast",
+"sand"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Where is Doyeon from?",
+"o": [
+"Korea",
+"Japan",
+"China"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Who are the presenters?",
+"q": "What is on a beach?",
 "o": [
-"Neil and Becca",
-"Neil and Georgie",
-"Phil and Beth"
+"snow",
+"sand and small stones",
+"trees only"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "“They will vacation at the beach” means:",
+"o": [
+"They will work there.",
+"They will have a holiday there.",
+"They will live there."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What did she do on the beach?",
+"o": [
+"She went for a walk.",
+"She slept.",
+"She cooked."
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What does Neil like doing at the beach?",
+"q": "What sport do they play on the beach?",
 "o": [
-"swimming and playing football",
-"sleeping",
-"reading only"
+"tennis",
+"golf",
+"football"
 ],
-"a": 0
+"a": 2
 },
 {
 "t": "mc",
-"q": "Why don’t pebble beaches always feel nice, Neil says?",
+"q": "Her mother has lived on the coast for …",
 "o": [
-"They can hurt your feet.",
-"They are cold.",
-"They are noisy."
+"3 years",
+"13 years",
+"30 years"
 ],
-"a": 0
-},
-{
-"t": "mc",
-"q": "What does Becca love doing?",
-"o": [
-"sunbathing",
-"beach volleyball",
-"long walks"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Which beach does Becca prefer for a picnic?",
-"o": [
-"a pebble beach",
-"a sandy beach",
-"no beach"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Where did Becca see a very red sunset?",
-"o": [
-"in Thailand",
-"in Spain",
-"in the UK"
-],
-"a": 0
+"a": 2
 }
 ]
 },

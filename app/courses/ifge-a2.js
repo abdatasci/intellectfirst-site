@@ -1,5 +1,5 @@
 /* IF General English A2 · Video (20 Dec 2026): the app side of the class course in IF Online Classroom (decks ifge-a2-<unit>-<lesson>).
-   Built by tools/pet-teens/build.py with tools/ifge-a2/course.py — do not edit by hand. Videos and podcasts play from YouTube or the BBC;
+   Built by tools/pet-teens/build.py with tools/ifge-a2/course.py — do not edit by hand. Films and podcasts play from YouTube or VOA;
    the readings are IF Academy's own texts written from the facts of the credited originals. All questions are IF Academy's own. */
 IFX.course({
 "id": "ifge-a2",
@@ -8,8 +8,8 @@ IFX.course({
 "icon": "🎬",
 "video": true,
 "title": "IF General English A2 · Video",
-"sub": "Easy real-world texts, BBC podcasts and short videos",
-"blurb": "The course you study in class: in each unit an IF text about real research, a BBC Learning English podcast and a TED-Ed video, with the key words, the grammar, speaking and writing around them.",
+"sub": "Easy real-world texts, podcasts and short films",
+"blurb": "The course you study in class: in each unit an IF text about real research, a real podcast and a short real film, with the key words, the grammar, speaking and writing around them.",
 "units": [
 {
 "id": "u1",
@@ -1362,91 +1362,93 @@ IFX.course({
 {
 "id": "2.3w",
 "type": "video",
-"title": "2.3 Video: How sugar affects the brain",
-"yt": "lEXBxijQREo",
-"intro": "TED-Ed · Nicole Avena · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"title": "2.3 Film: What is the difference between total sugars and added sugars?",
+"yt": "POWuyPkHRls",
+"ok": 1,
+"src": "U.S. Food and Drug Administration · YouTube",
+"intro": "U.S. Food and Drug Administration · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "There is sugar in tomato sauce and yoghurt.",
+"q": "There is sugar in milk and fruit.",
 "a": true,
-"why": "Fact: it is often hidden"
+"why": "Natural sugar"
 },
 {
 "t": "tf",
-"q": "Broccoli makes the brain feel the same as sugar.",
+"q": "“Added sugars” are the natural sugars in fruit.",
 "a": false,
-"why": "Myth: broccoli has no effect"
+"why": "Somebody puts them in when they make the food"
 },
 {
 "t": "tf",
-"q": "Your stomach can tell your brain that you are full.",
+"q": "Honey and syrup count as added sugars.",
 "a": true,
-"why": "Fact"
+"why": "The speaker names both"
 },
 {
 "t": "tf",
-"q": "A piece of cake once in a while is very bad for you.",
+"q": "Food with a lot of added sugar gives you everything your body needs.",
 "a": false,
-"why": "Myth: it won’t hurt you"
+"why": "It makes it harder to get the good things you need"
 },
 {
 "t": "mc",
-"q": "In the example, what does the person take a bite of?",
+"q": "What does the film explain?",
 "o": [
-"cereal",
-"a carrot",
-"a sandwich"
+"words on a food label",
+"a recipe for cake",
+"a new diet for children"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Where are the taste buds?",
+"q": "“Total sugars” are …",
 "o": [
-"on the tongue",
-"in the stomach",
-"in the brain"
+"only natural sugars",
+"only added sugars",
+"natural and added sugars together"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "When are sugars “added”?",
+"o": [
+"when food is made in a factory",
+"when fruit grows",
+"when you wash food"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What question does the brain’s reward system ask?",
+"q": "Which of these is an added sugar?",
 "o": [
-"“Should I do that again?”",
-"“Am I tired?”",
-"“Is it hot?”"
+"the sugar in an apple",
+"the sugar in a packet of table sugar",
+"the sugar in plain milk"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "For which sugars does the label show a percentage for the day?",
+"o": [
+"added sugars",
+"total sugars",
+"no sugars"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What is the name of the brain chemical in the video?",
-"o": [
-"dopamine",
-"vitamin C",
-"sugar"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "What happens if you eat the same healthy meal for many days?",
-"o": [
-"The brain feels less and less reward.",
-"The brain feels more reward.",
-"You get hungry."
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "What is the message at the end?",
+"q": "What is the speaker’s advice?",
 "o": [
 "Never eat sugar.",
-"A little sugar sometimes is OK.",
-"Eat cake every day."
+"Choose food with a lower number for added sugars.",
+"Drink more juice."
 ],
 "a": 1
 }
@@ -1950,103 +1952,104 @@ IFX.course({
 },
 {
 "id": "3.2l",
-"type": "podcast",
-"title": "3.2 Podcast: Talking about the countryside",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/261113",
-"series": "6 Minute English",
-"intro": "BBC Learning English · Real Easy English · Nov 2026 · 6 min. Listen once for the main idea, then again for the questions.",
+"type": "video",
+"title": "3.2 Film: The Shepherd",
+"yt": "u2JtZ3986WE",
+"ok": 1,
+"src": "Voice of America · YouTube",
+"intro": "Voice of America · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "Georgie’s parents live in a big city.",
+"q": "She was the youngest child in her family.",
+"a": true,
+"why": ""
+},
+{
+"t": "tf",
+"q": "Sheep never get into trouble.",
 "a": false,
-"why": "False: they live in a small town"
+"why": "They often do, she says"
 },
 {
 "t": "tf",
-"q": "Georgie doesn’t like the mud.",
+"q": "Some of her sheep are almost like pets.",
 "a": true,
-"why": "True: it makes her shoes dirty"
+"why": ""
 },
 {
 "t": "tf",
-"q": "Neil says some parts of Scotland have bigger mountains.",
-"a": true,
-"why": "True"
-},
-{
-"t": "tf",
-"q": "Georgie’s parents wanted her to start driving when she was 17.",
-"a": true,
-"why": "True: they were tired of driving her everywhere"
+"q": "She throws the wool away.",
+"a": false,
+"why": "She makes things with it"
 },
 {
 "t": "mc",
-"q": "As a teenager, Neil lived in the countryside. How did he feel?",
+"q": "What did she win at a festival?",
 "o": [
-"He loved it.",
-"He was bored.",
-"He was scared."
+"a sheep",
+"a horse",
+"a machine for making wool thread"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Where did she grow up?",
+"o": [
+"in a city",
+"on a farm",
+"by the sea"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "Why is the British countryside so green, says Georgie?",
+"q": "How old was she when she first looked after animals?",
 "o": [
-"There is a lot of rain.",
-"There is a lot of sun.",
-"There are a lot of farms."
+"five",
+"ten",
+"fifteen"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What young animal did Georgie see?",
+"q": "How many horses did she get?",
 "o": [
-"a baby fox",
-"a baby badger",
-"a baby deer"
+"one",
+"two",
+"twelve"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What does Georgie use to learn the names of trees?",
+"q": "What did she quickly decide about the horses?",
 "o": [
-"a booklet of leaf pictures",
-"a phone app",
-"a teacher"
+"Two were enough.",
+"She wanted more.",
+"She didn’t like them."
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Which part of England does Neil say is probably his favourite?",
+"q": "What does a shepherd do, in her opinion?",
 "o": [
-"Cornwall",
-"the Lake District",
-"London"
+"sells sheep",
+"rides horses",
+"watches the sheep and protects them"
 ],
-"a": 1
+"a": 2
 },
 {
 "t": "mc",
-"q": "Where did Neil visit the coast?",
+"q": "Why does she look at different kinds of sheep?",
 "o": [
-"in west Wales",
-"in Scotland",
-"in Devon"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "What do both presenters not like?",
-"o": [
-"narrow country roads",
-"fresh air",
-"small villages"
+"She wants good wool.",
+"She wants big animals.",
+"She wants cheap animals."
 ],
 "a": 0
 }
@@ -2182,91 +2185,93 @@ IFX.course({
 {
 "id": "3.3w",
 "type": "video",
-"title": "3.3 Video: Urbanization and the future of cities",
-"yt": "fKnAJCSGSdk",
-"intro": "TED-Ed · Vance Kite · YouTube · 4 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"title": "3.3 Film: Students Compete Designing Future Cities",
+"yt": "B1_Jdl-IfIU",
+"ok": 1,
+"src": "Voice of America · YouTube",
+"intro": "Voice of America · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "Today, more than half of all people live in cities.",
+"q": "The students built models of cities.",
 "a": true,
-"why": "Fact"
+"why": "Models of cities they want to live in"
 },
 {
 "t": "tf",
-"q": "100 years ago, most people lived in cities.",
+"q": "The winners were from Washington.",
 "a": false,
-"why": "Myth: only about 2 in 10"
+"why": "They were from Austin, Texas"
 },
 {
 "t": "tf",
-"q": "The first people moved from place to place to find food.",
+"q": "Some teams came from other countries.",
 "a": true,
-"why": "Fact"
+"why": "From China, Egypt and Canada"
 },
 {
 "t": "tf",
-"q": "Old cities had no walls.",
+"q": "The students only built. They didn’t write.",
 "a": false,
-"why": "Myth: walls protected them"
+"why": "They also wrote an essay"
 },
 {
 "t": "mc",
-"q": "About a century ago, how many people lived in cities?",
+"q": "How did Hunter feel about the competition?",
 "o": [
-"about 2 in 10",
-"about 5 in 10",
-"about 8 in 10"
+"It was hard but fun.",
+"It was easy.",
+"It was boring."
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What did people learn about 10,000 years ago?",
+"q": "How much money did his team win?",
 "o": [
-"how to grow food",
-"how to build ships",
-"how to make electricity"
+"700 dollars",
+"7,000 dollars",
+"70,000 dollars"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How many teams went to Washington?",
+"o": [
+"4",
+"44",
+"404"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What did the teams do in front of the judges?",
+"o": [
+"They explained their project.",
+"They sang a song.",
+"They took a test."
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Why did people move from the countryside to the cities?",
+"q": "What did the judges say?",
 "o": [
-"for jobs",
-"for the weather",
-"for the beaches"
+"One team was terrible.",
+"Every team was wonderful.",
+"The models were too small."
 ],
-"a": 0
+"a": 1
 },
 {
 "t": "mc",
-"q": "In old cities, why was everything close?",
+"q": "When did the students work on the models?",
 "o": [
-"People had to walk everywhere.",
-"People liked small houses.",
-"There was no money."
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Where might we grow food in future cities?",
-"o": [
-"in skyscrapers and on roofs",
-"only in the countryside",
-"in the sea"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "By the middle of this century, how many people may live in cities?",
-"o": [
-"about 30%",
-"about 50%",
-"about 70%"
+"in English lessons",
+"only in summer",
+"in extra time, after their school work"
 ],
 "a": 2
 }
@@ -2771,104 +2776,107 @@ IFX.course({
 {
 "id": "4.2l",
 "type": "podcast",
-"title": "4.2 Podcast: Talking about embarrassing moments",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/261120",
-"series": "6 Minute English",
-"intro": "BBC Learning English · Real Easy English · Nov 2026 · 8 min. Listen once for the main idea, then again for the questions.",
+"title": "4.2 Podcast: Ask a Teacher: Are You Laughing or Smiling?",
+"page": "https://learningenglish.voanews.com/a/4862360.html",
+"mp3": "https://voa-audio.voanews.eu/vle/2019/04/04/4397c4c4-1dab-4296-aaf6-6fd22c0233b1.mp3",
+"series": "VOA Learning English",
+"ok": 1,
+"src": "VOA Learning English",
+"intro": "VOA Learning English. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
 "t": "tf",
-"q": "After the waving, Neil had nowhere to hide.",
+"q": "“Laugh” and “smile” can be verbs or nouns.",
 "a": true,
-"why": "True: he had to keep walking home"
+"why": ""
 },
 {
 "t": "tf",
-"q": "Neil hates being embarrassed.",
+"q": "When you smile, you make a loud noise.",
 "a": false,
-"why": "False: he quite likes it because it’s funny"
+"why": "You smile silently, with your mouth"
 },
 {
 "t": "tf",
-"q": "Becca sometimes goes red.",
+"q": "The speaker laughed at a comedian on TV.",
 "a": true,
-"why": "True"
+"why": ""
 },
 {
 "t": "tf",
-"q": "Becca thinks she would probably laugh about her dad now.",
-"a": true,
-"why": "True"
+"q": "The teacher says that laughing and smiling are the same.",
+"a": false,
+"why": "Laughing is more social and has a sound"
 },
 {
 "t": "mc",
-"q": "Neil saw two children waving. Who were they waving at?",
+"q": "What is the big difference?",
 "o": [
-"at Neil",
-"at their dad",
-"at a dog"
+"We laugh with a sound.",
+"We smile with a sound.",
+"We laugh only at home."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What does Vicente want to know?",
+"o": [
+"how to be funny",
+"the difference between two verbs",
+"a joke in English"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "How far away were the children when Neil saw them?",
+"q": "What are people more likely to do when they are alone?",
 "o": [
-"about 5 metres",
-"about 50 metres",
-"about 500 metres"
+"laugh",
+"smile",
+"cry"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What happened in the restaurant?",
+"q": "How do Americans often write the sound of laughing?",
 "o": [
-"A boy laughed at Neil’s language.",
-"Neil dropped his food.",
-"Neil forgot his money."
+"ha ha",
+"oh oh",
+"la la"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What did Neil’s son ask him to do in the park?",
+"q": "When do we often laugh?",
 "o": [
-"ride 100 metres in front",
-"sing a song",
-"go home"
+"when we are tired",
+"when something surprises us",
+"when we are angry"
 ],
-"a": 0
+"a": 1
 },
 {
 "t": "mc",
-"q": "What does Becca often forget?",
+"q": "“Laughter is contagious” means …",
 "o": [
-"people’s names",
-"her keys",
-"her phone"
+"laughing is bad for you",
+"one person laughs, and others start to laugh",
+"nobody laughs"
 ],
-"a": 0
+"a": 1
 },
 {
 "t": "mc",
-"q": "What did Becca’s dad do in the clothes shop?",
+"q": "“Laughter is the best medicine” means …",
 "o": [
-"He danced and sang.",
-"He fell over.",
-"He shouted."
+"you should see a doctor",
+"medicine is funny",
+"laughing makes you feel better"
 ],
-"a": 0
-},
-{
-"t": "mc",
-"q": "What happened when Becca made a mistake in another language?",
-"o": [
-"She said a rude word by accident.",
-"She ordered the wrong food.",
-"She got lost."
-],
-"a": 0
+"a": 2
 }
 ]
 },
@@ -3002,93 +3010,95 @@ IFX.course({
 {
 "id": "4.3w",
 "type": "video",
-"title": "4.3 Video: The history of chocolate",
-"yt": "ibjUpk9Iagk",
-"intro": "TED-Ed · Deanna Pucciarelli · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"title": "4.3 Film: One-Man Chocolate Factory Flourishes",
+"yt": "1IrXBeETz44",
+"ok": 1,
+"src": "Voice of America · YouTube",
+"intro": "Voice of America · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "People first ate chocolate as a sweet bar.",
-"a": false,
-"why": "Myth: it was a bitter drink"
-},
-{
-"t": "tf",
-"q": "Cacao beans were once used as money.",
+"q": "His chocolate has only two ingredients.",
 "a": true,
-"why": "Fact: by the Aztecs"
+"why": "Cocoa beans and sugar"
 },
 {
 "t": "tf",
-"q": "In Europe, chocolate was first used as a medicine.",
-"a": true,
-"why": "Fact"
-},
-{
-"t": "tf",
-"q": "Milk chocolate is thousands of years old.",
+"q": "He learned to make chocolate at a big company.",
 "a": false,
-"why": "Myth: it came much later, from Daniel Peter"
+"why": "He taught himself, with the internet and old books"
+},
+{
+"t": "tf",
+"q": "His chocolate won prizes.",
+"a": true,
+"why": "Several awards"
+},
+{
+"t": "tf",
+"q": "Chocolate is his only job.",
+"a": false,
+"why": "He works with computers during the day"
 },
 {
 "t": "mc",
-"q": "What did early people in Mesoamerica mix with cacao?",
+"q": "What does he put in the grinder?",
 "o": [
-"milk and sugar",
-"cornmeal and chili peppers",
-"honey and vanilla"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "How did the Aztecs use cacao beans?",
-"o": [
-"as money",
-"as building stones",
-"as toys"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "When did Hernán Cortés see chocolate at Moctezuma’s court?",
-"o": [
-"in 1419",
-"in 1519",
-"in 1828"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "What did Coenraad van Houten’s machine make?",
-"o": [
-"cocoa powder",
 "milk",
-"chocolate boxes"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "What did Daniel Peter add to make milk chocolate?",
-"o": [
-"fresh cream",
-"powdered milk",
-"goat’s milk"
+"parts of the cocoa beans",
+"nuts"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "Where does a lot of the world’s cocoa come from today?",
+"q": "What does he add to the chocolate?",
 "o": [
-"West Africa",
-"Europe",
-"Australia"
+"sugar",
+"salt",
+"milk powder"
 ],
 "a": 0
+},
+{
+"t": "mc",
+"q": "When did he fall in love with chocolate?",
+"o": [
+"when he tasted a very good dark chocolate",
+"when he was a child",
+"when he was in Africa"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Where did he make his first chocolate?",
+"o": [
+"in a shop",
+"in his kitchen",
+"at school"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Why did he move to the basement?",
+"o": [
+"His wife was angry.",
+"The kitchen was too hot.",
+"Many people wanted his chocolate."
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "How many children has he got?",
+"o": [
+"two",
+"four",
+"eight"
+],
+"a": 1
 }
 ]
 },
@@ -3100,7 +3110,7 @@ IFX.course({
 "ex": [
 {
 "t": "gap",
-"q": "___ you watch the video yesterday?",
+"q": "___ you watch the film yesterday?",
 "a": [
 "Did"
 ]
@@ -3128,7 +3138,7 @@ IFX.course({
 },
 {
 "t": "gap",
-"q": "Did you like the video? Yes, I ___.",
+"q": "Did you like the film? Yes, I ___.",
 "a": [
 "did"
 ]
@@ -3591,102 +3601,105 @@ IFX.course({
 {
 "id": "5.2l",
 "type": "podcast",
-"title": "5.2 Podcast: Talking about online shopping",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/261204",
-"series": "6 Minute English",
-"intro": "BBC Learning English · Real Easy English · Dec 2026 · 8 min. Listen once for the main idea, then again for the questions.",
+"title": "5.2 Podcast: Buy and Purchase",
+"page": "https://learningenglish.voanews.com/a/5386777.html",
+"mp3": "https://voa-audio.voanews.eu/vle/2020/04/22/4477f161-89b0-4748-a267-64fc3b48bf72.mp3",
+"series": "VOA Learning English",
+"ok": 1,
+"src": "VOA Learning English",
+"intro": "VOA Learning English. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
 "t": "tf",
-"q": "One expensive dress was not as good as the photos.",
+"q": "“Buy” and “purchase” have the same meaning.",
 "a": true,
-"why": "True: it was thin and poor quality"
+"why": ""
 },
 {
 "t": "tf",
-"q": "Georgie talked to a person on the phone immediately.",
+"q": "We use the French words for simple, everyday things.",
 "a": false,
-"why": "False: first she talked to robots or AI for a long time"
+"why": "We use them in more formal situations"
 },
 {
 "t": "tf",
-"q": "Becca does her food shopping online.",
+"q": "“I will buy food for the party” is a good sentence.",
 "a": true,
-"why": "True: she finds it convenient"
+"why": ""
 },
 {
 "t": "tf",
-"q": "Georgie thinks tracking apps are useful.",
-"a": true,
-"why": "True: you can see where the van is"
+"q": "“Purchase” is older in English than “buy”.",
+"a": false,
+"why": "“buy” is the old English word; “purchase” came from French"
 },
 {
 "t": "mc",
-"q": "Georgie bought some dresses online. Why?",
+"q": "Which word sounds more formal?",
 "o": [
-"for a winter wedding",
-"for a holiday",
-"for her job"
+"buy",
+"purchase",
+"pay"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Where is Julio from?",
+"o": [
+"Peru",
+"Spain",
+"France"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "How many dresses does Georgie want to keep?",
+"q": "Which word does the teacher choose for a hamburger?",
 "o": [
-"one",
-"two",
-"all of them"
+"buy",
+"purchase",
+"sell"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What does Georgie buy online in big amounts?",
+"q": "Who came to England in the year 1066?",
 "o": [
-"cleaning products and olive oil",
-"bread and milk",
-"books"
+"William, from France",
+"a king from Germany",
+"a queen from Spain"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What does Georgie never buy online?",
+"q": "For 300 years, people in the government spoke …",
 "o": [
-"shoes and perfume",
-"olive oil",
-"dresses"
+"English",
+"French",
+"German"
 ],
-"a": 0
+"a": 1
 },
 {
 "t": "mc",
-"q": "What did Becca buy last time?",
+"q": "How many French words came into English?",
 "o": [
-"refurbished tech",
-"a dress",
-"food for a party"
+"about 100",
+"about 1,000",
+"about 10,000"
 ],
-"a": 0
+"a": 2
 },
 {
 "t": "mc",
-"q": "Why does Becca like shopping for tech online?",
+"q": "Which words are often shorter?",
 "o": [
-"She can learn at her own speed.",
-"It’s always cheaper.",
-"The shop is far away."
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "What happened to Georgie’s Saturday package?",
-"o": [
-"It didn’t arrive.",
-"It was broken.",
-"It was the wrong colour."
+"the old English words",
+"the French words",
+"the new words"
 ],
 "a": 0
 }
@@ -3822,91 +3835,93 @@ IFX.course({
 {
 "id": "5.3w",
 "type": "video",
-"title": "5.3 Video: The life cycle of a t-shirt",
-"yt": "BiSYoeqb_VY",
-"intro": "TED-Ed · Angel Chang · YouTube · 6 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"title": "5.3 Film: New York City Clothing Recycled",
+"yt": "fZQXyKv_MC4",
+"ok": 1,
+"src": "Voice of America · YouTube",
+"intro": "Voice of America · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "About two billion T-shirts are sold every year.",
+"q": "Adam gives some of the money to charity.",
 "a": true,
-"why": "Fact"
+"why": "20 per cent"
 },
 {
 "t": "tf",
-"q": "Machines do all the sewing of T-shirts.",
+"q": "He takes only T-shirts.",
 "a": false,
-"why": "Myth: people sew them"
+"why": "He also takes shoes, hats, curtains, bags and more"
 },
 {
 "t": "tf",
-"q": "A dryer uses more energy than a washing machine.",
+"q": "People sometimes put strange things in the boxes.",
 "a": true,
-"why": "Fact: five to six times more"
+"why": "For example, a teddy bear, books and money"
 },
 {
 "t": "tf",
-"q": "Most cotton in the world is organic.",
+"q": "The old clothes stay in New York.",
 "a": false,
-"why": "Myth: less than 1% is organic"
+"why": "Many go to South America"
 },
 {
 "t": "mc",
-"q": "Which crop uses more pesticides than any other?",
+"q": "Why did Adam start to collect clothes?",
 "o": [
-"cotton",
-"rice",
-"wheat"
+"He wanted to help after his friend’s accident.",
+"He needed a new shirt.",
+"His boss asked him."
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Which country is the biggest exporter of cotton T-shirts now?",
+"q": "Where does he put the big boxes?",
 "o": [
-"China",
-"Bangladesh",
-"India"
+"in schools",
+"in tall apartment buildings",
+"on the beach"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "How do T-shirts travel?",
+"q": "What surprises his friends from other countries?",
 "o": [
-"by ship, train and truck",
-"only by plane",
-"only by bike"
+"the high prices",
+"the small flats",
+"how much people throw away"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What can’t you put in the box?",
+"o": [
+"dirty clothes",
+"shoes",
+"hats"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Who sews T-shirts?",
+"q": "Where do they drive the clothes?",
 "o": [
-"people",
-"robots",
-"the customers"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "How much more energy does a dryer use than a washing machine?",
-"o": [
-"two times",
-"five to six times",
-"ten times"
+"to a shop",
+"to a big warehouse",
+"to the airport"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "Which is one of the video’s ideas?",
+"q": "How do they get money for the clothes?",
 "o": [
-"dry clothes on a line",
-"buy a new T-shirt every week",
-"wash clothes every day"
+"for every kilogram",
+"for every box",
+"for every shirt"
 ],
 "a": 0
 }
@@ -4411,104 +4426,107 @@ IFX.course({
 {
 "id": "6.2l",
 "type": "podcast",
-"title": "6.2 Podcast: Talking about hard jobs",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/260918",
-"series": "6 Minute English",
-"intro": "BBC Learning English · Real Easy English · Sep 2026 · 6 min. Listen once for the main idea, then again for the questions.",
+"title": "6.2 Podcast: The Different Ways to Use the Word ‘Work’",
+"page": "https://learningenglish.voanews.com/a/5774491.html",
+"mp3": "https://voa-audio.voanews.eu/vle/2021/02/11/785cec2b-2fff-4897-ac65-c7f4fb694b17.mp3",
+"series": "VOA Learning English",
+"ok": 1,
+"src": "VOA Learning English",
+"intro": "VOA Learning English. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
 "t": "tf",
-"q": "Neil worked in a hot field all day.",
+"q": "“Work” can be a verb or a noun.",
 "a": true,
-"why": "True"
+"why": ""
 },
 {
 "t": "tf",
-"q": "Neil says you should check the pay before you take a job.",
+"q": "Fred is a customer at the restaurant.",
+"a": false,
+"why": "He has a job there"
+},
+{
+"t": "tf",
+"q": "Two people in the example worked on a project together.",
 "a": true,
-"why": "True: and the cost of getting there"
+"why": ""
 },
 {
 "t": "tf",
-"q": "The problems at Georgie’s company were her fault.",
+"q": "You can use only one small word after “work”.",
 "a": false,
-"why": "False: the company changed its warehouse and delivery company"
-},
-{
-"t": "tf",
-"q": "Neil thinks Georgie’s advice is negative.",
-"a": false,
-"why": "False: he calls it very positive"
+"why": "There are many: at, in, for, with, under, on"
 },
 {
 "t": "mc",
-"q": "Neil picked beans on a farm for a day. What happened with the money?",
+"q": "“I work under her.” What does it mean?",
 "o": [
-"He got $100.",
-"He lost money.",
-"He didn’t get any money."
+"She is my boss.",
+"I am her boss.",
+"My office is downstairs."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Where is Tien from?",
+"o": [
+"China",
+"Vietnam",
+"Japan"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "Where was Neil’s farm job?",
+"q": "Where does Fred work?",
 "o": [
-"in Canada",
-"in Scotland",
-"in Australia"
+"at a restaurant",
+"in a bank",
+"at a school"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "How much did the coach ride to the farm cost?",
+"q": "“What do you do?” is a question about …",
 "o": [
-"$8",
-"$10",
-"$20"
+"your hobby",
+"your day",
+"your job"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "“I work ___ the telecommunications industry.”",
+"o": [
+"in",
+"on",
+"under"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Who is Pamela Jackson?",
+"o": [
+"the speaker’s boss",
+"the teacher",
+"Tien’s friend"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What do you do when you “work out” a meaning?",
+"o": [
+"You forget it.",
+"You find it.",
+"You write it."
 ],
 "a": 1
-},
-{
-"t": "mc",
-"q": "How much did Neil get for his beans?",
-"o": [
-"$8",
-"$10",
-"$18"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "What was Georgie’s job?",
-"o": [
-"customer service on the phone",
-"working in a café",
-"delivering parcels"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Why were the callers angry?",
-"o": [
-"The company had a lot of problems.",
-"Georgie was rude.",
-"The phones didn’t work."
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "What is Georgie’s advice?",
-"o": [
-"Don’t take it to heart.",
-"Find a new job.",
-"Shout back."
-],
-"a": 0
 }
 ]
 },
@@ -4520,7 +4538,7 @@ IFX.course({
 "ex": [
 {
 "t": "gap",
-"q": "After a day in the field, Neil was ___. (exhaust)",
+"q": "After a day in the field, Nick was ___. (exhaust)",
 "a": [
 "exhausted"
 ]
@@ -5231,102 +5249,105 @@ IFX.course({
 {
 "id": "7.2l",
 "type": "podcast",
-"title": "7.2 Podcast: Talking about airports",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/261002",
-"series": "6 Minute English",
-"intro": "BBC Learning English · Real Easy English · Oct 2026 · 6 min. Listen once for the main idea, then again for the questions.",
+"title": "7.2 Podcast: Words to Travel With, Part 2: Airports",
+"page": "https://learningenglish.voanews.com/a/4697903.html",
+"mp3": "https://voa-audio.voanews.eu/vle/2018/12/12/57384861-be09-4a1c-b005-b8686f39f423.mp3",
+"series": "VOA Learning English",
+"ok": 1,
+"src": "VOA Learning English",
+"intro": "VOA Learning English. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
 "t": "tf",
-"q": "Neil doesn’t like flying.",
+"q": "You can’t get on the plane without a boarding pass.",
 "a": true,
-"why": "True: but he likes airports"
+"why": ""
 },
 {
 "t": "tf",
-"q": "Becca enjoys flying.",
-"a": true,
-"why": "True: but not airports"
-},
-{
-"t": "tf",
-"q": "Becca has missed a lot of flights.",
+"q": "“Here you go” means “Go away”.",
 "a": false,
-"why": "False: she has never missed a flight"
+"why": "You say it when you give somebody something"
 },
 {
 "t": "tf",
-"q": "Neil thinks it’s embarrassing to hear your name on the loudspeaker.",
+"q": "At security, you have your documents ready.",
 "a": true,
-"why": "True"
+"why": ""
+},
+{
+"t": "tf",
+"q": "You keep a checked bag with you on the plane.",
+"a": false,
+"why": "You give it to the staff"
 },
 {
 "t": "mc",
-"q": "Which part of the airport does Becca like least?",
+"q": "What do you get at check-in?",
 "o": [
-"security",
-"the shops",
-"the café"
+"a boarding pass",
+"a meal",
+"a passport"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Where is Neil going soon?",
+"q": "What does the speaker say about airports?",
 "o": [
-"Montenegro",
-"Vietnam",
-"Ireland"
+"They are always fun.",
+"They can be difficult places.",
+"They are very quiet."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What is an “ID”?",
+"o": [
+"a ticket",
+"for example, a passport",
+"a small bag"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How can you check in at many airports?",
+"o": [
+"only online",
+"by telephone",
+"with a machine or with a person"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "“Please place your bag on the scale.” Why?",
+"o": [
+"They want to know how heavy it is.",
+"They want to open it.",
+"They want to clean it."
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Why does Neil relax when he gets to the airport?",
+"q": "What is a “carry-on”?",
 "o": [
-"The travel is now “somebody else’s problem”.",
-"He likes the shops.",
-"He sleeps on the plane."
+"a big suitcase",
+"a bag that you keep with you on the plane",
+"a shop at the airport"
 ],
-"a": 0
+"a": 1
 },
 {
 "t": "mc",
-"q": "Where did Neil miss a flight?",
+"q": "“Your bag is too big.” What do you have to do?",
 "o": [
-"in Ireland",
-"in Vietnam",
-"in Montenegro"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Why did he miss it?",
-"o": [
-"He missed the train to the airport.",
-"He forgot his passport.",
-"He slept late."
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Where was Becca travelling from when she nearly missed a flight?",
-"o": [
-"Vietnam",
-"Dublin",
-"Cork"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "How did Becca feel when she was the last person on the plane?",
-"o": [
-"embarrassed",
-"happy",
-"angry"
+"check it",
+"throw it away",
+"buy a new one"
 ],
 "a": 0
 }
@@ -5462,93 +5483,95 @@ IFX.course({
 {
 "id": "7.3w",
 "type": "video",
-"title": "7.3 Video: Why do airlines sell too many tickets?",
-"yt": "ZFNstNKgEDI",
-"intro": "TED-Ed · Nina Klietsch · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"title": "7.3 Film: Los Angeles Volunteers Welcome Arriving Air Passengers",
+"yt": "_4Ens-acxcU",
+"ok": 1,
+"src": "Voice of America · YouTube",
+"intro": "Voice of America · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "Airlines sell more tickets than there are seats.",
+"q": "You can read the sign only from the sky.",
 "a": true,
-"why": "Fact: this is called overbooking"
+"why": "It is under the path of the planes"
 },
 {
 "t": "tf",
-"q": "Everyone with a ticket always comes to the airport.",
+"q": "The sign is only in English.",
 "a": false,
-"why": "Myth: some people don’t show up"
+"why": "It is in four languages"
 },
 {
 "t": "tf",
-"q": "Hotels and doctors overbook too.",
+"q": "The people on the ground are volunteers.",
 "a": true,
-"why": "Fact"
+"why": "Nobody pays them"
 },
 {
 "t": "tf",
-"q": "Overbooking is never a problem for passengers.",
+"q": "The sign says “Goodbye”.",
 "a": false,
-"why": "Myth: some passengers can’t fly"
+"why": "It says “Welcome”"
 },
 {
 "t": "mc",
-"q": "Why do airlines sell extra tickets?",
+"q": "Where were the volunteers?",
 "o": [
-"Some passengers don’t show up.",
-"Planes have secret seats.",
-"Tickets are cheap."
+"near the airport",
+"in the airport shop",
+"on a plane"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "In the example, how many seats are on the plane?",
+"q": "Which languages were on the sign?",
 "o": [
-"108",
-"180",
-"250"
+"Arabic, Spanish, Chinese and English",
+"French, German, Spanish and English",
+"Russian, Chinese, Hindi and English"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What does one woman like about the day?",
+"o": [
+"the free food",
+"You meet new people.",
+"the weather"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "In the example, how many passengers usually show up out of 180?",
+"q": "What does the man from India say?",
 "o": [
-"about 162",
-"about 100",
-"all 180"
+"It is about politics.",
+"We are all human beings.",
+"He wants to go home."
 ],
-"a": 0
+"a": 1
 },
 {
 "t": "mc",
-"q": "What does the airline use to decide how many tickets to sell?",
+"q": "What does another woman say about the world right now?",
 "o": [
-"maths and statistics",
-"the weather",
-"the pilot"
+"It is quiet.",
+"It is very rich.",
+"There is a lot of division."
 ],
-"a": 0
+"a": 2
 },
 {
 "t": "mc",
-"q": "What happens if too many passengers show up?",
+"q": "How often did they show the sign?",
 "o": [
-"The airline has to pay or give them something.",
-"Everyone flies.",
-"The plane gets bigger."
+"only once",
+"for many planes",
+"every year"
 ],
-"a": 0
-},
-{
-"t": "mc",
-"q": "What question does the video ask at the end?",
-"o": [
-"Is overbooking fair?",
-"Which airline is the cheapest?",
-"Why are planes white?"
-],
-"a": 0
+"a": 1
 }
 ]
 },
@@ -6050,103 +6073,104 @@ IFX.course({
 },
 {
 "id": "8.2l",
-"type": "podcast",
-"title": "8.2 Podcast: Talking about the cinema",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/261009",
-"series": "6 Minute English",
-"intro": "BBC Learning English · Real Easy English · Oct 2026 · 7 min. Listen once for the main idea, then again for the questions.",
+"type": "video",
+"title": "8.2 Film: Let’s Learn English Level 2 Lesson 19: Movie Night",
+"yt": "-e3XRPYy-ig",
+"ok": 1,
+"src": "VOA Learning English · YouTube",
+"intro": "VOA Learning English · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "Georgie usually loves action films.",
-"a": false,
-"why": "False: she usually prefers less stressful films"
-},
-{
-"t": "tf",
-"q": "Georgie thinks quiet whispering is OK.",
+"q": "Anna loves the smell of popcorn.",
 "a": true,
-"why": "True: but not loud talking"
+"why": ""
 },
 {
 "t": "tf",
-"q": "Phil can remember the last film he saw at the cinema.",
+"q": "Anna opens her chocolate bar quietly.",
 "a": false,
-"why": "False: he can’t remember it"
+"why": "It makes a lot of noise, and Pete opens it for her"
 },
 {
 "t": "tf",
-"q": "Phil thinks people should put their phones away.",
+"q": "“Would you mind not talking?” is a polite question.",
 "a": true,
-"why": "True"
+"why": ""
+},
+{
+"t": "tf",
+"q": "The other people are angry with Anna.",
+"a": false,
+"why": "They are angry with Pete"
 },
 {
 "t": "mc",
-"q": "How long is it since Phil went to the cinema?",
+"q": "What happens to Pete at the end?",
 "o": [
-"two weeks",
-"two months",
-"about two years"
+"He falls asleep.",
+"He has to leave the cinema.",
+"He buys more popcorn."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Who invited Anna to the cinema?",
+"o": [
+"Pete",
+"the professor",
+"her boss"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What does Pete ask Anna before the film?",
+"o": [
+"“Do you like popcorn?”",
+"“Do you talk during films?”",
+"“Have you got the tickets?”"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What does Anna drink?",
+"o": [
+"water",
+"coffee",
+"a milkshake"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "Where did Georgie watch a film the night before?",
+"q": "What are “previews”?",
 "o": [
-"at home with her housemates",
-"at the cinema",
-"on a plane"
+"short films about new films",
+"tickets",
+"seats"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What kind of film did Georgie see at the cinema?",
+"q": "What does Anna lose under the seat?",
 "o": [
-"an action film",
-"a romantic comedy",
-"a cartoon"
+"her bag",
+"her phone",
+"her popcorn"
 ],
-"a": 0
+"a": 1
 },
 {
 "t": "mc",
-"q": "What doesn’t Georgie like about the cinema?",
+"q": "What do the other people say to Pete?",
 "o": [
-"the seats",
-"the screen",
-"the sound"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Why does Georgie arrive a little early?",
-"o": [
-"to watch the trailers",
-"to buy tickets",
-"to find a good seat"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Who went to the cinema with Phil last time?",
-"o": [
-"his kids",
-"his wife",
-"Georgie"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Why does Phil like watching films at home?",
-"o": [
-"He can talk to people.",
-"It’s cheaper.",
-"His screen is bigger."
+"“Shhh!”",
+"“Hello!”",
+"“Sorry!”"
 ],
 "a": 0
 }
@@ -6167,7 +6191,7 @@ IFX.course({
 },
 {
 "t": "gap",
-"q": "Georgie rarely ___ to the cinema. (go)",
+"q": "Gina rarely ___ to the cinema. (go)",
 "a": [
 "goes"
 ]
@@ -6861,104 +6885,107 @@ IFX.course({
 {
 "id": "9.2l",
 "type": "podcast",
-"title": "9.2 Podcast: Talking about the ocean",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/261030",
-"series": "6 Minute English",
-"intro": "BBC Learning English · Real Easy English · Oct 2026 · 5 min. Listen once for the main idea, then again for the questions.",
+"title": "9.2 Podcast: Researchers: Coastal Marine Life Found Living on Ocean Waste",
+"page": "https://learningenglish.voanews.com/a/6374618.html",
+"mp3": "https://voa-audio.voanews.eu/vle/2021/12/29/cf6d99d5-fe09-4689-8d54-8b09f7a432b0.mp3",
+"series": "VOA Learning English",
+"ok": 1,
+"src": "VOA Learning English",
+"intro": "VOA Learning English. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
 "t": "tf",
-"q": "Becca agrees that dolphins are more beautiful than octopuses.",
-"a": false,
-"why": "False: she disagrees"
-},
-{
-"t": "tf",
-"q": "Neil thinks the oceans are in good condition.",
-"a": false,
-"why": "False: he says they are not"
-},
-{
-"t": "tf",
-"q": "Warmer oceans are a threat, says Neil.",
+"q": "The scientists are from the USA and Canada.",
 "a": true,
-"why": "True"
+"why": ""
 },
 {
 "t": "tf",
-"q": "Neil goes to the sea very often.",
+"q": "The area is small.",
 "a": false,
-"why": "False: he rarely goes near the ocean"
+"why": "It is more than 1.5 million square kilometres"
+},
+{
+"t": "tf",
+"q": "Wind and water can change the size of the area.",
+"a": true,
+"why": ""
+},
+{
+"t": "tf",
+"q": "The coastal animals can’t have babies there.",
+"a": false,
+"why": "They live well and have young"
 },
 {
 "t": "mc",
-"q": "What is Becca’s favourite sea creature?",
+"q": "What surprised the scientists most?",
 "o": [
-"the dolphin",
-"the octopus",
-"the shark"
+"There was no plastic.",
+"Animals from the coast lived far out at sea.",
+"The water was warm."
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "Where does Becca live?",
+"q": "Where is the area with the rubbish?",
 "o": [
-"near the seaside",
-"in the mountains",
-"on a boat"
+"between Hawaii and California",
+"near Canada",
+"between Europe and America"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What can an octopus do with its tentacles?",
+"q": "What is most of the rubbish?",
 "o": [
-"pick things up",
-"fly",
-"sing"
+"glass",
+"paper",
+"plastic"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which things did they find?",
+"o": [
+"bottles and toothbrushes",
+"cars and bikes",
+"books and toys"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What is Neil’s favourite sea creature?",
+"q": "Which animals live on the plastic?",
 "o": [
-"the dolphin",
-"the whale",
-"the shark"
+"dogs",
+"crabs",
+"birds"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What does Mary Crowley’s group do?",
+"o": [
+"It takes rubbish out of the ocean.",
+"It sells fish.",
+"It makes plastic."
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What has Becca seen in videos?",
+"q": "Why are fishing nets so bad?",
 "o": [
-"sea creatures stuck in plastic bottles",
-"dolphins playing football",
-"a shark in a river"
+"They are expensive.",
+"They catch and kill sea animals.",
+"They are heavy."
 ],
-"a": 0
-},
-{
-"t": "mc",
-"q": "What does Becca say is good in some UK places?",
-"o": [
-"They don’t use single-use plastic straws.",
-"They clean the beach every day.",
-"They sell fish."
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "What does Neil try to do?",
-"o": [
-"avoid single-use plastic",
-"swim every day",
-"go to the sea often"
-],
-"a": 0
+"a": 1
 }
 ]
 },
@@ -7092,93 +7119,95 @@ IFX.course({
 {
 "id": "9.3w",
 "type": "video",
-"title": "9.3 Video: Why the octopus brain is so extraordinary",
-"yt": "VLkKiVIBxXU",
-"intro": "TED-Ed · Cláudio L. Guerra · YouTube · 4 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"title": "9.3 Film: Stealth Octopus",
+"yt": "kLvqG1W5KMY",
+"ok": 1,
+"src": "NOAA Ocean Exploration · YouTube",
+"intro": "NOAA Ocean Exploration · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "An octopus has about as many brain cells as a dog.",
+"q": "This octopus is rare.",
 "a": true,
-"why": "Fact: about 500 million"
+"why": "A scientist says it is quite a rare species"
 },
 {
 "t": "tf",
-"q": "Most of an octopus’s brain cells are in its head.",
+"q": "It lives near the beach.",
 "a": false,
-"why": "Myth: only about 10% are in the central brain"
+"why": "It lives in the deep ocean"
 },
 {
 "t": "tf",
-"q": "An octopus can bend its arms at any point.",
+"q": "You can almost see through its body.",
 "a": true,
-"why": "Fact: it has no bones"
+"why": "It is transparent"
 },
 {
 "t": "tf",
-"q": "Octopuses have given scientists ideas for robots.",
-"a": true,
-"why": "Fact: soft, flexible robots"
+"q": "Red is easy to see in the deep ocean.",
+"a": false,
+"why": "There is no red light there, so red animals are almost invisible"
 },
 {
 "t": "mc",
-"q": "What does “cephalopoda” mean in Greek?",
+"q": "What do the scientists say when they see the octopus?",
 "o": [
-"head-feet",
-"eight arms",
-"clever animal"
+"“Oh no!”",
+"“We have a little octopus!”",
+"“Let’s go home!”"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What does the octopus move when it swims?",
+"o": [
+"its “ears”",
+"its tail",
+"its eyes"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "How many brain cells (neurons) does an octopus have?",
+"q": "What colour is it?",
 "o": [
-"about 500 million",
-"about 5,000",
-"about 5 billion"
+"blue",
+"red",
+"green"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What happens to red light in deep water?",
+"o": [
+"It disappears.",
+"It gets brighter.",
+"It turns white."
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Instead of a map of its body, the octopus brain has…",
+"q": "Why is it good to be transparent?",
 "o": [
-"a behaviour library",
-"a list of colours",
-"a second head"
+"You swim faster.",
+"You find food.",
+"Other animals can’t see you."
 ],
-"a": 0
+"a": 2
 },
 {
 "t": "mc",
-"q": "Which can humans NOT do, according to the video?",
+"q": "How do the scientists feel?",
 "o": [
-"bend the knee backwards",
-"bend the elbow",
-"pick up an apple"
+"bored",
+"excited",
+"afraid"
 ],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Which is NOT in the video’s list of octopus skills?",
-"o": [
-"counting to ten",
-"opening a bottle",
-"escaping from a maze"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Why do scientists study octopus intelligence?",
-"o": [
-"to understand intelligence in general",
-"to make better food",
-"to keep them as pets"
-],
-"a": 0
+"a": 1
 }
 ]
 },
@@ -7681,104 +7710,107 @@ IFX.course({
 {
 "id": "10.2l",
 "type": "podcast",
-"title": "10.2 Podcast: Talking about weddings",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/261106",
-"series": "6 Minute English",
-"intro": "BBC Learning English · Real Easy English · Nov 2026 · 6 min. Listen once for the main idea, then again for the questions.",
+"title": "10.2 Podcast: Why Do Married Couples ‘Tie the Knot’?",
+"page": "https://learningenglish.voanews.com/a/7480124.html",
+"mp3": "https://voa-audio.voanews.eu/vle/2024/02/08/01000000-0a00-0242-c078-08dc28f9807d.mp3",
+"series": "VOA Learning English",
+"ok": 1,
+"src": "VOA Learning English",
+"intro": "VOA Learning English. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
 "t": "tf",
-"q": "Georgie last went to a wedding in June.",
+"q": "The programme is for Valentine’s Day.",
 "a": true,
-"why": "True"
+"why": ""
 },
 {
 "t": "tf",
-"q": "A few years ago, Neil went to a wedding almost every week.",
+"q": "“Get hitched” is very formal.",
+"a": false,
+"why": "It is very informal"
+},
+{
+"t": "tf",
+"q": "Finn and Polly will marry next month.",
 "a": true,
-"why": "True: they became repetitive"
+"why": ""
 },
 {
 "t": "tf",
-"q": "Neil’s speech as best man went badly.",
+"q": "In a marriage, you want the knot to open quickly.",
 "a": false,
-"why": "False: it went quite well"
-},
-{
-"t": "tf",
-"q": "Neil’s wedding was very traditional.",
-"a": false,
-"why": "False: it was low key and untraditional"
+"why": "You want it to stay strong"
 },
 {
 "t": "mc",
-"q": "Where did Neil’s wedding party go after the meal?",
+"q": "“To tie the knot” means …",
 "o": [
-"to a karaoke bar",
-"to the beach",
-"to a castle"
+"to get married",
+"to have an argument",
+"to buy new shoes"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Where is Georgie’s next wedding?",
+"q": "What is a “knot”?",
 "o": [
-"in Scotland",
-"in Wales",
-"in Spain"
+"You make it with string or rope.",
+"a wedding dress",
+"a kind of cake"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What does Georgie NOT like about weddings?",
+"q": "What happens in some old weddings?",
 "o": [
-"the hidden costs",
-"the food",
-"meeting people"
+"The guests tie their shoes.",
+"Somebody ties the couple’s hands together.",
+"The couple cut a rope."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What does this tradition show?",
+"o": [
+"The two people belong together.",
+"The couple is rich.",
+"The party is over."
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What does Georgie say about speeches?",
+"q": "When are knots bad?",
 "o": [
-"They can be too long and boring.",
-"They are always short.",
-"Nobody listens."
+"when they are in your hair",
+"when they are on a boat",
+"when they are in a ribbon"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What was Neil once?",
+"q": "Who uses knots a lot?",
 "o": [
-"a best man",
-"a bridesmaid",
-"a wedding singer"
+"teachers",
+"people who sail",
+"drivers"
 ],
-"a": 0
+"a": 1
 },
 {
 "t": "mc",
-"q": "Where was Neil’s wedding ceremony?",
+"q": "How did the friend hear the news?",
 "o": [
-"at a registry office",
-"on a beach",
-"in a big hotel"
+"in an email",
+"at a wedding",
+"while they were bowling"
 ],
-"a": 0
-},
-{
-"t": "mc",
-"q": "What did the guests wear at Neil’s karaoke party?",
-"o": [
-"costumes",
-"suits",
-"swimming costumes"
-],
-"a": 0
+"a": 2
 }
 ]
 },

@@ -1,5 +1,5 @@
 /* IF General English B1 · Video (20 Dec 2026): the app side of the class course in IF Online Classroom (decks ifge-b1-<unit>-<lesson>).
-   Built by tools/pet-teens/build.py with tools/ifge-b1/course.py — do not edit by hand. Videos and podcasts play from YouTube or the BBC;
+   Built by tools/pet-teens/build.py with tools/ifge-b1/course.py — do not edit by hand. Films and podcasts play from YouTube or VOA;
    the readings are IF Academy's own texts written from the facts of the credited originals. All questions are IF Academy's own. */
 IFX.course({
 "id": "ifge-b1",
@@ -8,8 +8,8 @@ IFX.course({
 "icon": "🎬",
 "video": true,
 "title": "IF General English B1 · Video",
-"sub": "Real research, BBC podcasts and TED-Ed videos",
-"blurb": "The course you study in class: in each unit an IF text about real research, a BBC Learning English podcast and a TED-Ed video, with the key words, the grammar, speaking and writing around them.",
+"sub": "Real research, podcasts and films",
+"blurb": "The course you study in class: in each unit an IF text about real research, a real podcast and a short real film, with the key words, the grammar, speaking and writing around them.",
 "units": [
 {
 "id": "u1",
@@ -27,7 +27,7 @@ IFX.course({
 "Discuss and decide · What should you take to the cave? Talk about: a lot of books, a guitar, a notebook and pens, a big lamp, board games, healthy snacks.",
 "Photo talk · Imagine a photo of a person standing in a huge dark cave under beams of sunlight. Describe it for one minute: who, where, what is happening, how they feel.",
 "Photo talk · Imagine a photo of tall office buildings with many lit windows at night. Describe it for one minute: who, where, what is happening, how they feel.",
-"Would you like to take part in an experiment like Siffre’s?",
+"Would you like to spend a week without clocks, phones or daylight? Why or why not?",
 "Should phones have a “night mode” that turns on automatically?"
 ],
 "lessons": [
@@ -311,102 +311,105 @@ IFX.course({
 {
 "id": "1.2l",
 "type": "podcast",
-"title": "1.2 Podcast: Is breakfast the most important meal of the day?",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-251030",
-"series": "6 Minute English",
-"intro": "BBC Learning English · 6 Minute English · 30 Oct 2025 · 6 min. Listen once for the main idea, then again for the questions.",
+"title": "1.2 Podcast: Good Breakfast Equals Good Grades",
+"page": "https://learningenglish.voanews.com/a/4562118.html",
+"mp3": "https://voa-audio.voanews.eu/vle/2018/09/07/a2003535-7b4f-4451-a1fe-669cd8f3bcd5.mp3",
+"series": "VOA Learning English",
+"ok": 1,
+"src": "VOA Learning English",
+"intro": "VOA Learning English. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
 "t": "tf",
-"q": "Phil thought the most popular breakfast was toast.",
+"q": "The report comes out when the new school year starts.",
 "a": true,
-"why": "True"
+"why": ""
 },
 {
 "t": "tf",
-"q": "The survey about cereal was done by a cereal company.",
-"a": true,
-"why": "True"
-},
-{
-"t": "tf",
-"q": "Professor Johnstone thinks breakfast is not important.",
+"q": "In the USA, most young children skip breakfast.",
 "a": false,
-"why": "False: she thinks it is the most important meal"
+"why": "Only about 8 to 12 per cent"
 },
 {
 "t": "tf",
-"q": "A big meal in the morning can help you control your appetite later.",
+"q": "The Canadian study looked at 42,000 students.",
 "a": true,
-"why": "True"
+"why": ""
+},
+{
+"t": "tf",
+"q": "The Welsh researchers checked the grades on the same day.",
+"a": false,
+"why": "Six to 18 months later"
 },
 {
 "t": "mc",
-"q": "According to a survey, what is the most popular breakfast in the UK?",
+"q": "According to the study from Wales, pupils who ate a healthy breakfast were …",
 "o": [
-"eggs",
-"toast",
-"cereal"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "What did Georgie have for breakfast on her way to the office?",
-"o": [
-"porridge",
-"a pastry",
-"eggs"
+"no different",
+"twice as likely to do better than average",
+"always late for school"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What did Phil eat at 6 a.m.?",
+"q": "Why do some people skip breakfast?",
 "o": [
-"a big bowl of porridge",
-"toast",
-"nothing"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "What does the saying “breakfast like a king, dine like a pauper” mean?",
-"o": [
-"Eat a big breakfast and a small dinner.",
-"Eat breakfast with your family.",
-"Never eat dinner."
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Why does food eaten in the evening cause bigger blood sugar spikes?",
-"o": [
-"Evening food is sweeter.",
-"Our metabolism is slower later in the day.",
-"We eat faster in the evening."
+"They aren’t hungry.",
+"They want to save time.",
+"It is too expensive."
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What food did the researcher use as an example?",
+"q": "How many children did the researchers in Wales study?",
 "o": [
-"a bowl of ice cream",
-"a slice of pizza",
-"a chocolate bar"
+"500",
+"5,000",
+"50,000"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What did unhealthy breakfasts, such as crisps or a doughnut, do?",
+"o": [
+"They didn’t seem to help.",
+"They helped in maths.",
+"They made children ill."
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Why do people often skip breakfast, according to Phil?",
+"q": "In the US study, pupils who had breakfast at school …",
 "o": [
-"They don’t like it.",
-"They don’t have time or want to save money.",
-"Doctors tell them to."
+"missed fewer days",
+"went home earlier",
+"ate less at lunch"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "In which subject did they do better?",
+"o": [
+"English",
+"maths",
+"science"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What happens as American pupils get older?",
+"o": [
+"They all eat breakfast.",
+"More of them skip it.",
+"They eat it at school."
 ],
 "a": 1
 }
@@ -416,7 +419,7 @@ IFX.course({
 "id": "1.2g",
 "type": "grammar",
 "title": "1.2 Grammar: Present simple or present continuous?",
-"rule": "<p><b>present simple:</b> I usually have toast for breakfast., Our metabolism slows down in the evening. — <i>habits · facts · routines</i></p><p><b>present continuous:</b> Phil is feeling hungry now., I’m trying to eat more fruit this month. — <i>now · these days · temporary</i></p><p><b>state verbs:</b> I like porridge. (not I’m liking), I don’t know. · She wants a pastry. — <i>like · love · know · want · need · believe</i></p>",
+"rule": "<p><b>present simple:</b> I usually have toast for breakfast., Our metabolism slows down in the evening. — <i>habits · facts · routines</i></p><p><b>present continuous:</b> Paul is feeling hungry now., I’m trying to eat more fruit this month. — <i>now · these days · temporary</i></p><p><b>state verbs:</b> I like porridge. (not I’m liking), I don’t know. · She wants a pastry. — <i>like · love · know · want · need · believe</i></p>",
 "ex": [
 {
 "t": "gap",
@@ -542,93 +545,95 @@ IFX.course({
 {
 "id": "1.3w",
 "type": "video",
-"title": "1.3 Video: How does your body know what time it is?",
-"yt": "Y8ZXOfWUbms",
-"intro": "TED-Ed · Marco A. Sotomayor · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"title": "1.3 Film: Shining a Light on the Body’s Internal Clock",
+"yt": "VXlY4REsS74",
+"ok": 1,
+"src": "National Institutes of Health (NIH) · YouTube",
+"intro": "National Institutes of Health (NIH) · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "Without clocks or daylight, the cave explorer still slept and woke regularly.",
+"q": "Your body runs in cycles of about 24 hours.",
 "a": true,
-"why": "Fact"
+"why": "They are called circadian rhythms"
 },
 {
 "t": "tf",
-"q": "In the cave, two minutes felt shorter and shorter to him.",
+"q": "The body clock is in the heart.",
 "a": false,
-"why": "Myth: counting two minutes took up to five"
+"why": "It is in a tiny part of the brain"
 },
 {
 "t": "tf",
-"q": "Light from screens at night can make it harder to fall asleep.",
+"q": "The body clock gets information from your eyes.",
 "a": true,
-"why": "Fact"
+"why": "It notices light and darkness"
 },
 {
 "t": "tf",
-"q": "The word “circadian” means “about a week”.",
+"q": "Light from a phone at night has no effect on it.",
 "a": false,
-"why": "Myth: it means “about a day”"
+"why": "Artificial light can confuse it"
 },
 {
 "t": "mc",
-"q": "Which sentence best summarises the video?",
+"q": "Who is Michael?",
 "o": [
-"Our bodies have natural clocks that are controlled by the brain and by signals like light.",
-"We can only tell the time with a watch.",
-"Sleep is not important for the brain."
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "When did Michel Siffre go into the cave?",
-"o": [
-"1926",
-"1962",
-"1992"
+"a doctor in a hospital",
+"a student who does research",
+"a TV presenter"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What happened when he counted to 120?",
+"q": "What examples does he give at the start?",
 "o": [
-"It took exactly two minutes.",
-"It took up to five minutes.",
-"He forgot the numbers."
+"feeling hungry or sleepy at the same time",
+"waking up late",
+"dreaming"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Why does the body need to adjust its clock?",
+"o": [
+"People travel a lot.",
+"The length of the day changes with the seasons.",
+"We get older."
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "Which signals help to set our body clock?",
+"q": "What is the job of this small part of the brain?",
 "o": [
-"light, food, noise and temperature",
-"only music",
-"only the time on our phones"
+"to match the body to the sun",
+"to help us see colours",
+"to make us dream"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Around what time does our body temperature rise and make us more awake?",
+"q": "Which of these can confuse your body clock?",
 "o": [
-"10 a.m.",
-"3 p.m.",
-"10 p.m."
+"cold weather",
+"working at night",
+"eating fruit"
 ],
-"a": 0
+"a": 1
 },
 {
 "t": "mc",
-"q": "How many timekeeping systems does the brain have, according to the video?",
+"q": "What does his team hope to do?",
 "o": [
-"one",
-"two",
-"three"
+"build better phones",
+"find treatments for people with problems",
+"make people sleep less"
 ],
-"a": 2
+"a": 1
 }
 ]
 },
@@ -636,18 +641,18 @@ IFX.course({
 "id": "1.3g",
 "type": "grammar",
 "title": "1.3 Grammar: Question forms",
-"rule": "<p><b>word order: (Q) + A + S + I:</b> When did Siffre go into the cave?, How long does it take?, Is he sleeping? — <i>question word · auxiliary · subject · infinitive</i></p><p><b>subject questions:</b> Who went into the cave? (not Who did go), What controls our body clock? — <i>who / what is the subject: no do / does / did</i></p><p><b>question words:</b> What time…? How often…? How long…?, Which…? Whose…? Why…? — <i>how + adjective / adverb</i></p>",
+"rule": "<p><b>word order: (Q) + A + S + I:</b> When did the alarm go off?, How long does it take?, Is he sleeping? — <i>question word · auxiliary · subject · infinitive</i></p><p><b>subject questions:</b> Who went to bed late? (not Who did go), What controls our body clock? — <i>who / what is the subject: no do / does / did</i></p><p><b>question words:</b> What time…? How often…? How long…?, Which…? Whose…? Why…? — <i>how + adjective / adverb</i></p>",
 "ex": [
 {
 "t": "gap",
-"q": "When ___ Michel Siffre go into the cave?",
+"q": "When ___ you go to bed last night?",
 "a": [
 "did"
 ]
 },
 {
 "t": "gap",
-"q": "Who ___ the experiment in 1962? (do)",
+"q": "Who ___ this experiment last year? (do)",
 "a": [
 "did"
 ]
@@ -661,14 +666,14 @@ IFX.course({
 },
 {
 "t": "gap",
-"q": "What ___ our body clock? Light and food. (control)",
+"q": "What ___ our body clock? A tiny part of the brain. (control)",
 "a": [
 "controls"
 ]
 },
 {
 "t": "gap",
-"q": "How ___ did he stay underground?",
+"q": "How ___ did you sleep on Sunday? Nine hours.",
 "a": [
 "long"
 ]
@@ -1362,93 +1367,95 @@ IFX.course({
 {
 "id": "2.3w",
 "type": "video",
-"title": "2.3 Video: The incredible history of China’s terracotta warriors",
-"yt": "mP5p4QbvPtc",
-"intro": "TED-Ed · Megan Campisi and Pen-Pen Chen · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"title": "2.3 Film: Ancient Chinese Warriors Take DC by Storm",
+"yt": "8LRSDfF3dUE",
+"ok": 1,
+"src": "Voice of America · YouTube",
+"intro": "Voice of America · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "The clay soldiers were found by archaeologists in 1974.",
-"a": false,
-"why": "Myth: by farmers digging a well"
-},
-{
-"t": "tf",
-"q": "There are more than 8,000 soldiers.",
+"q": "The clay soldiers are as big as real people.",
 "a": true,
-"why": "Fact"
+"why": "They are life-sized"
 },
 {
 "t": "tf",
-"q": "All the soldiers look the same.",
+"q": "Scientists found the tomb after a long search.",
 "a": false,
-"why": "Myth: each one is different"
+"why": "Farmers found it by chance in 1974"
 },
 {
 "t": "tf",
-"q": "The emperor’s real tomb is still closed.",
+"q": "There are more than soldiers in the tomb.",
 "a": true,
-"why": "Fact"
+"why": "Also musicians, officials, strongmen and others"
+},
+{
+"t": "tf",
+"q": "All the soldiers are above the ground now.",
+"a": false,
+"why": "About 1,000 of perhaps 7,000"
 },
 {
 "t": "mc",
-"q": "Which sentence best summarises the video?",
+"q": "Why did the emperor want the army?",
 "o": [
-"China’s first emperor built a huge clay army to protect him after death.",
-"The soldiers were real people turned into stone.",
-"The army was made last century for tourists."
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "How old was Ying Zheng when he became king?",
-"o": [
-"13",
-"26",
-"36"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "How many kingdoms did he unite?",
-"o": [
-"three",
-"seven",
-"twelve"
+"to win a war",
+"to protect him after his death",
+"to decorate his palace"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "How many soldiers are in the main pit?",
+"q": "How old are the soldiers?",
 "o": [
-"about 600",
-"about 6,000",
-"about 60,000"
+"about 200 years",
+"about 1,000 years",
+"more than 2,000 years"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What does one visitor compare the army to?",
+"o": [
+"a bodyguard",
+"a football team",
+"a family"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Why did the archaeologists leave many soldiers in the ground?",
+"o": [
+"They had no money.",
+"They wanted to protect the site.",
+"They couldn’t find them."
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What happened to the bright paint?",
+"q": "How many figures came to Washington?",
 "o": [
-"It dried and came off in the air.",
-"It turned gold.",
-"Farmers washed it off."
+"15",
+"100",
+"1,000"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Why is the tomb still closed?",
+"q": "What is special about the suit of stone armour?",
 "o": [
-"Archaeologists don’t want to damage it.",
-"Nobody knows where it is.",
-"It is full of water."
+"It is very light.",
+"It was made for the emperor’s son.",
+"It was not made for living soldiers."
 ],
-"a": 0
+"a": 2
 }
 ]
 },
@@ -1474,7 +1481,7 @@ IFX.course({
 },
 {
 "t": "gap",
-"q": "___ I was watching the video, my phone rang.",
+"q": "___ I was watching the film, my phone rang.",
 "a": [
 "While"
 ]
@@ -1668,7 +1675,7 @@ IFX.course({
 "Photo talk · Imagine a photo of a young woman singing into a microphone on a stage. Describe it for one minute: who, where, what is happening, how they feel.",
 "Photo talk · Imagine a photo of a stressed young man holding his head at a desk with a laptop. Describe it for one minute: who, where, what is happening, how they feel.",
 "Is a little pressure good for us?",
-"Which tip from the video would help you most?"
+"What can we learn from the two sportswomen in the film?"
 ],
 "lessons": [
 {
@@ -1950,103 +1957,110 @@ IFX.course({
 },
 {
 "id": "3.2l",
-"type": "podcast",
-"title": "3.2 Podcast: Have you ever seen a whale?",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-251002",
-"series": "6 Minute English",
-"intro": "BBC Learning English · 6 Minute English · 2 Oct 2025 · 6 min. Listen once for the main idea, then again for the questions.",
+"type": "video",
+"title": "3.2 Film: New York City: A New Spot for Whale-Watching",
+"yt": "uOnrMNvb-g8",
+"ok": 1,
+"cl": [
+[
+36,
+168
+]
+],
+"src": "Voice of America · YouTube",
+"intro": "Voice of America · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "Georgie guessed the quiz answer correctly.",
-"a": false,
-"why": "False: she guessed the pygmy right whale"
-},
-{
-"t": "tf",
-"q": "Humans have hunted whales for at least a thousand years.",
+"q": "The whales remember the area because they find food there.",
 "a": true,
-"why": "True"
+"why": ""
 },
 {
 "t": "tf",
-"q": "Recordings of whale songs became popular in the 1970s.",
-"a": true,
-"why": "True"
-},
-{
-"t": "tf",
-"q": "The ban on whaling has not helped any species.",
+"q": "Whales must eat every day.",
 "a": false,
-"why": "False: it has protected many species"
+"why": "They can live without food for up to eight months"
+},
+{
+"t": "tf",
+"q": "Some boats take tourists to see the whales.",
+"a": true,
+"why": ""
+},
+{
+"t": "tf",
+"q": "The speaker is sad that the whales are back.",
+"a": false,
+"why": "He thinks it is fantastic"
 },
 {
 "t": "mc",
-"q": "Which is the smallest kind of whale?",
+"q": "Why have the whales come back?",
 "o": [
-"the beluga whale",
-"the vaquita",
-"the pygmy right whale"
+"The water is warmer.",
+"The water is cleaner, and there is food.",
+"People feed them."
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "Where did Phil see a whale?",
+"q": "Who can help the scientists?",
 "o": [
-"from the coast in Patagonia",
-"from a plane over Canada",
-"in an aquarium"
+"only people with a boat",
+"anyone who takes a photo of a whale",
+"only students"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Why do they collect information about the whales?",
+"o": [
+"so that boats can slow down",
+"so that tourists pay more",
+"so that they can catch them"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "How long can a blue whale be?",
+"q": "How do experts recognise a whale?",
 "o": [
-"up to 3 metres",
-"up to 30 metres",
-"up to 300 metres"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Why were blue whales hard to catch with old wooden boats?",
-"o": [
-"They were too fast.",
-"They lived too deep.",
-"They hid in ice."
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "What did a Norwegian whaler invent around 1870?",
-"o": [
-"a fast sail",
-"an exploding harpoon",
-"a fishing net"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "About how many whales were killed in the 20th century?",
-"o": [
-"30,000",
-"300,000",
-"over three million"
+"by its voice",
+"by its size",
+"by its tail and fins"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "What new dangers do whales face today?",
+"q": "What do they compare a whale’s tail to?",
 "o": [
-"plastic and changes in the ocean",
-"cold winters",
-"too much food"
+"a flag",
+"a person’s fingerprint",
+"a map"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How many whales have they identified?",
+"o": [
+"15",
+"more than 105",
+"1,050"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How do scientists know which species are there?",
+"o": [
+"They record their sounds under the water.",
+"They follow them in planes.",
+"They ask fishermen."
 ],
 "a": 0
 }
@@ -2182,93 +2196,95 @@ IFX.course({
 {
 "id": "3.3w",
 "type": "video",
-"title": "3.3 Video: How to stay calm under pressure",
-"yt": "CqgmozFr_GM",
-"intro": "TED-Ed · Noa Kageyama and Pen-Pen Chen · YouTube · 4 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"title": "3.3 Film: Overcoming Sports Injuries is both Mental, Physical Challenge",
+"yt": "8ZCWFDGZRVo",
+"ok": 1,
+"src": "Voice of America · YouTube",
+"intro": "Voice of America · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "Only beginners choke under pressure.",
-"a": false,
-"why": "Myth: experts choke too"
-},
-{
-"t": "tf",
-"q": "Thinking too much about an easy skill can make you worse at it.",
+"q": "Nicole started basketball when she was four.",
 "a": true,
-"why": "Fact"
+"why": "She loved it from the first time"
 },
 {
 "t": "tf",
-"q": "Practising under stress can help you later.",
-"a": true,
-"why": "Fact"
-},
-{
-"t": "tf",
-"q": "It is better to think about your arms than about where the ball is going.",
+"q": "She has had only one injury.",
 "a": false,
-"why": "Myth: focus on the goal"
+"why": "She has had many, almost every year"
+},
+{
+"t": "tf",
+"q": "Women have some knee injuries more often than men.",
+"a": true,
+"why": "About eight to ten times more often, the surgeon says"
+},
+{
+"t": "tf",
+"q": "Ivy gave up after her injuries.",
+"a": false,
+"why": "She worked for two years and came back"
 },
 {
 "t": "mc",
-"q": "Which sentence best summarises the video?",
+"q": "What kind of family does Nicole come from?",
 "o": [
-"Pressure can make experts fail, but there are ways to stay calm and perform well.",
-"Nerves always help us do better.",
-"Only athletes have problems with pressure."
+"a family that loves sport",
+"a family of doctors",
+"a family of artists"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "In the 2004 study, which students did worse?",
+"q": "What did Nicole break in her second year at university?",
 "o": [
-"the stressed students, on the harder problems",
-"all students, on easy problems",
-"the calm students"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "What happened to the golfers who thought about how they moved?",
-"o": [
-"They played better.",
-"Their accuracy went down.",
-"Nothing changed."
+"her foot",
+"her wrist",
+"her nose"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "Which dart players did worse when they were anxious?",
+"q": "What is the main reason for women’s knee injuries, according to the surgeon?",
 "o": [
-"those who never practised under stress",
-"those who practised every day",
-"the youngest players"
+"They have had less training.",
+"They are not strong.",
+"They play too much."
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Which of these is a pre-performance routine?",
+"q": "What is Ivy’s motto?",
 "o": [
-"taking deep breaths",
-"eating a big meal",
-"watching TV"
+"“Winning is everything.”",
+"“It’s going to hurt, so just get through it.”",
+"“Rest first, play later.”"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What does Ivy’s coach admire?",
+"o": [
+"her hard work and sacrifice",
+"her height",
+"her speed"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What should you focus on, according to the video?",
+"q": "How do both women feel about their injuries now?",
 "o": [
-"the goal, like the flight of the ball",
-"your arms and legs",
-"the crowd"
+"They are angry.",
+"They want to stop.",
+"The injuries have made them stronger."
 ],
-"a": 0
+"a": 2
 }
 ]
 },
@@ -2488,7 +2504,7 @@ IFX.course({
 "Photo talk · Imagine a photo of a young man with headphones looking at his phone in front of a laptop. Describe it for one minute: who, where, what is happening, how they feel.",
 "Photo talk · Imagine a photo of a hand ticking items on a to-do list in a notebook. Describe it for one minute: who, where, what is happening, how they feel.",
 "Is procrastination always bad? Can it ever help?",
-"Which tip from the video will you try first?"
+"Why do people forget their New Year’s promises after a few months?"
 ],
 "lessons": [
 {
@@ -2771,104 +2787,107 @@ IFX.course({
 {
 "id": "4.2l",
 "type": "podcast",
-"title": "4.2 Podcast: Dreaming of being a chef",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260219",
-"series": "6 Minute English",
-"intro": "BBC Learning English · 6 Minute English · Feb 2026 · 6 min. Listen once for the main idea, then again for the questions.",
+"title": "4.2 Podcast: Immigrant from Laos Finds Success with Washington Restaurant",
+"page": "https://learningenglish.voanews.com/a/4424272.html",
+"mp3": "https://voa-audio.voanews.eu/vle/2018/06/04/5f31666f-ef54-417c-9e99-3e670f0243d6.mp3",
+"series": "VOA Learning English",
+"ok": 1,
+"src": "VOA Learning English",
+"intro": "VOA Learning English. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
 "t": "tf",
-"q": "Becca enjoys cooking for herself after a long day at work.",
-"a": false,
-"why": "False: she enjoys cooking for others"
-},
-{
-"t": "tf",
-"q": "Mosaic is now in northern France.",
+"q": "She says that she puts her heart and soul into her cooking.",
 "a": true,
-"why": "True"
+"why": ""
 },
 {
 "t": "tf",
-"q": "Chantel was named Best Female Chef in the World in 2017.",
-"a": true,
-"why": "True"
-},
-{
-"t": "tf",
-"q": "Neil answered the quiz correctly.",
+"q": "Her family left Laos for a holiday.",
 "a": false,
-"why": "False: he chose Enrico Bartolini"
+"why": "They fled because life was very difficult after the war"
+},
+{
+"t": "tf",
+"q": "She was the oldest child.",
+"a": true,
+"why": ""
+},
+{
+"t": "tf",
+"q": "Sticky rice is not important in Lao food.",
+"a": false,
+"why": "The Lao probably eat more of it than anyone else"
 },
 {
 "t": "mc",
-"q": "Who has won the most Michelin stars ever?",
+"q": "Who taught her to cook first?",
 "o": [
-"Italian chef Enrico Bartolini",
-"French chef Joël Robuchon",
-"British chef Gordon Ramsay"
+"a famous chef",
+"her grandmother",
+"her teacher"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "How does Neil feel about cooking after a busy day?",
+"q": "Why did she cook for her brothers and sisters?",
 "o": [
-"He finds it relaxing.",
-"He is too tired.",
-"He never cooks."
+"Her mother was busy with work.",
+"She wanted to earn money.",
+"Nobody liked restaurants."
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Where is chef Chantel Dartnall from?",
+"q": "Where did she learn different kinds of Lao cooking?",
 "o": [
-"France",
-"South Africa",
-"Italy"
+"at a cooking school",
+"in a refugee camp, from neighbours",
+"from books"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "Where did she send her CV?",
+"q": "How old was she in the camp?",
 "o": [
-"to every three-star restaurant in the Michelin Guide",
-"to restaurants near her home",
-"to one hotel in Paris"
+"seven",
+"twelve",
+"twenty"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What kind of restaurant did she work in first, near Washington?",
+"o": [
+"Thai",
+"Chinese",
+"American"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Where was her first job?",
+"q": "What did people in Washington know about Lao food in 2014?",
 "o": [
-"in Pretoria",
-"in a three-star restaurant in London",
-"in a school kitchen"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "How old was she when she opened her restaurant, Mosaic?",
-"o": [
-"21",
-"26",
-"36"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "What is special about her cooking?",
-"o": [
-"It uses edible flowers and herbs.",
-"It is very spicy.",
-"It is only desserts."
+"almost nothing",
+"quite a lot",
+"that it was expensive"
 ],
 "a": 0
+},
+{
+"t": "mc",
+"q": "What does she have to do in her restaurant?",
+"o": [
+"dance",
+"speak Thai",
+"teach Americans about the food and the country"
+],
+"a": 2
 }
 ]
 },
@@ -3002,91 +3021,93 @@ IFX.course({
 {
 "id": "4.3w",
 "type": "video",
-"title": "4.3 Video: Why you procrastinate even when it feels bad",
-"yt": "FWTNMzK9vG4",
-"intro": "TED-Ed · YouTube · 6 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"title": "4.3 Film: Why Are We Drawn to New Year’s Resolutions?",
+"yt": "46v1b_iLhzc",
+"ok": 1,
+"src": "Voice of America · YouTube",
+"intro": "Voice of America · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "People who procrastinate are just lazy.",
-"a": false,
-"why": "Myth: many care a lot about their work"
-},
-{
-"t": "tf",
-"q": "The brain can react to a difficult task like a danger.",
+"q": "People made New Year’s promises in ancient times.",
 "a": true,
-"why": "Fact"
+"why": "The Babylonians did"
 },
 {
 "t": "tf",
-"q": "Being very hard on yourself is the best way to stop.",
+"q": "January has the name of a king.",
 "a": false,
-"why": "Myth: it can make the task feel worse"
+"why": "Of Janus, a Roman god with two faces"
 },
 {
 "t": "tf",
-"q": "Breaking a task into smaller parts can help.",
+"q": "In Brazil, people jump over waves at New Year.",
 "a": true,
-"why": "Fact"
+"why": "Seven waves, with a wish for each"
+},
+{
+"t": "tf",
+"q": "Everyone in the world makes promises at New Year.",
+"a": false,
+"why": "In some countries people make wishes instead"
 },
 {
 "t": "mc",
-"q": "Which sentence best summarises the video?",
+"q": "Which promise is NOT in the film’s first examples?",
 "o": [
-"Procrastination is our body trying to protect us, and kindness to ourselves helps us stop.",
-"Procrastination only happens to lazy people.",
-"Procrastination is always good for us."
+"to lose weight",
+"to save money",
+"to travel more"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What usually happens to the promises?",
+"o": [
+"People forget them after a few months.",
+"People keep them all year.",
+"People write them down."
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What does the amygdala release?",
+"q": "What did the Babylonians promise?",
 "o": [
-"adrenaline",
-"sugar",
-"sleep"
+"to work less",
+"to pay back what they owed",
+"to visit the king"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Why has Janus got two faces?",
+"o": [
+"He looks back at the old year and forward to the new one.",
+"He is both good and bad.",
+"He is a twin."
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Which tasks are we most likely to avoid?",
+"q": "What do American resolutions often focus on?",
 "o": [
-"tasks that make us feel worried or not good enough",
-"tasks we enjoy",
-"very short tasks"
+"helping neighbours",
+"making yourself better",
+"having more parties"
 ],
-"a": 0
+"a": 1
 },
 {
 "t": "mc",
-"q": "What happened when students started studying?",
+"q": "What do people do after the Jewish New Year?",
 "o": [
-"It felt less bad than they expected.",
-"It felt worse.",
-"They stopped after a minute."
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Why does avoiding a task feel good for a short time?",
-"o": [
-"It lowers stress for a moment.",
-"It saves money.",
-"It makes us sleep."
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "What was the traditional advice?",
-"o": [
-"more discipline and strict time management",
-"more holidays",
-"more sleep"
+"They think about the past year and ask for forgiveness.",
+"They open red envelopes.",
+"They go into the sea."
 ],
 "a": 0
 }
@@ -3590,105 +3611,106 @@ IFX.course({
 },
 {
 "id": "5.2l",
-"type": "podcast",
-"title": "5.2 Podcast: What’s it like to be a twin?",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-250828",
-"series": "6 Minute English",
-"intro": "BBC Learning English · 6 Minute English · 28 Aug 2025 · 6 min. Listen once for the main idea, then again for the questions.",
+"type": "video",
+"title": "5.2 Film: NASA HRP Twins Research Study with Craig Kundrot",
+"yt": "cnM_ZVvZA_o",
+"ok": 1,
+"src": "NASA · YouTube",
+"intro": "NASA · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "Twins sometimes roll their eyes at questions about sharing thoughts.",
+"q": "The study also looked at thinking and behaviour.",
 "a": true,
-"why": "True"
+"why": ""
 },
 {
 "t": "tf",
-"q": "Helena De Bres is a twin herself.",
+"q": "The scientists looked only at Scott.",
+"a": false,
+"why": "They compared him with Mark on Earth"
+},
+{
+"t": "tf",
+"q": "The scientists could notice very small changes in Scott.",
 "a": true,
-"why": "True"
+"why": ""
 },
 {
 "t": "tf",
-"q": "Both Jim Twins married a woman called Betty first.",
+"q": "The study is only useful for twins.",
 "a": false,
-"why": "False: both married a woman called Linda"
-},
-{
-"t": "tf",
-"q": "Beth got the quiz answer wrong.",
-"a": false,
-"why": "False: she chose Scarlett Johansson, which was right"
+"why": "It helps to understand how all humans react to spaceflight"
 },
 {
 "t": "mc",
-"q": "Which famous Hollywood star is a twin?",
+"q": "Who had the idea for the study?",
 "o": [
-"Jennifer Lawrence",
-"Angelina Jolie",
-"Scarlett Johansson"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "According to Neil, how many babies are born twins?",
-"o": [
-"one in every 4",
-"one in every 42",
-"one in every 420"
+"a doctor",
+"Scott, one of the twins",
+"a newspaper"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "How many genes do identical twins share?",
+"q": "Which twin went into space?",
 "o": [
-"half",
-"all",
-"none"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "What is one good thing about being a twin, says Karen Dillon?",
-"o": [
-"going through school together",
-"getting more presents",
-"never having arguments"
+"Scott",
+"Mark",
+"both of them"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What happens as twins get older, according to Karen?",
+"q": "What did NASA realise?",
 "o": [
-"People see them less often.",
-"People see “the twin”, not the person.",
-"They forget each other."
+"that twins are dangerous",
+"that this was a unique opportunity",
+"that space is cold"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "How old were the “Jim Twins” when they met again?",
+"q": "What question does the speaker mention?",
 "o": [
-"9",
-"19",
-"39"
+"Are twins happier?",
+"Do our genes or our environment make us who we are?",
+"Is there life in space?"
 ],
-"a": 2
+"a": 1
 },
 {
 "t": "mc",
-"q": "What did both Jims call their dog?",
+"q": "What is the same for both men?",
 "o": [
-"Toy",
-"Jim",
-"Linda"
+"their job",
+"their genes",
+"their location"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which tests did they do?",
+"o": [
+"blood tests",
+"eye tests only",
+"driving tests"
 ],
 "a": 0
+},
+{
+"t": "mc",
+"q": "What lives in your gut and changes with time?",
+"o": [
+"cells from space",
+"bacteria",
+"water"
+],
+"a": 1
 }
 ]
 },
@@ -3822,93 +3844,95 @@ IFX.course({
 {
 "id": "5.3w",
 "type": "video",
-"title": "5.3 Video: What would happen if you didn’t drink water?",
-"yt": "9iMGFqMmUFs",
-"intro": "TED-Ed · Mia Nacamulli · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"title": "5.3 Film: NASA ScienceCasts: Water Recovery on the Space Station",
+"yt": "I-Rc-kS9HPQ",
+"ok": 1,
+"src": "NASA · YouTube",
+"intro": "NASA · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "Babies are more watery than adults.",
+"q": "Sending water into space costs a lot.",
 "a": true,
-"why": "Fact: about 75% compared with 55–60%"
+"why": "It is difficult and expensive"
 },
 {
 "t": "tf",
-"q": "Bones contain no water at all.",
+"q": "Astronauts don’t need much water.",
 "a": false,
-"why": "Myth: they are about 31% water"
+"why": "About a gallon, nearly four litres, a day"
 },
 {
 "t": "tf",
-"q": "Everybody needs exactly eight glasses a day.",
-"a": false,
-"why": "Myth: it depends on weight and environment"
-},
-{
-"t": "tf",
-"q": "It is possible to drink too much water.",
+"q": "The system collects water from people’s breath.",
 "a": true,
-"why": "Fact: it is called hyponatremia"
+"why": "And from their sweat and urine"
+},
+{
+"t": "tf",
+"q": "Half of the water is lost.",
+"a": false,
+"why": "The system can use 98 per cent again"
 },
 {
 "t": "mc",
-"q": "Which sentence best summarises the video?",
+"q": "Why is recycling water so important for the future?",
 "o": [
-"Our bodies need the right amount of water — not too little and not too much.",
-"We should drink as much water as possible.",
-"Water is only important for athletes."
+"People will travel too far to get new supplies.",
+"There is water on the Moon.",
+"Water gets old quickly."
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "How much of an adult’s brain and heart is water?",
+"q": "What collects the water from the air?",
 "o": [
-"about a quarter",
-"about half",
-"almost three quarters"
+"special air conditioners",
+"plants",
+"windows"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What else does the system clean?",
+"o": [
+"food",
+"the crew’s urine",
+"clothes"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What did they add to the system in 2021?",
+"o": [
+"a new window",
+"a part that takes out more water",
+"a second kitchen"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What does NASA save with this system?",
+"o": [
+"time",
+"energy",
+"millions of dollars"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "How much water do we lose every day, for example through sweat?",
+"q": "Where does NASA want to go?",
 "o": [
-"two to three litres",
-"half a litre",
-"ten litres"
+"to the Moon, Mars and further",
+"only to the space station",
+"back to Earth"
 ],
 "a": 0
-},
-{
-"t": "mc",
-"q": "What happens to a dehydrated brain?",
-"o": [
-"It works harder and can shrink for a short time.",
-"It works faster.",
-"Nothing happens."
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "What happens to cells when people drink far too much water?",
-"o": [
-"They swell.",
-"They shrink.",
-"They disappear."
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "What is the recommended daily intake for women?",
-"o": [
-"about 1 litre",
-"about 2–2.7 litres",
-"about 5 litres"
-],
-"a": 1
 }
 ]
 },
@@ -4411,104 +4435,107 @@ IFX.course({
 {
 "id": "6.2l",
 "type": "podcast",
-"title": "6.2 Podcast: Do you have good dining etiquette?",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-251120",
-"series": "6 Minute English",
-"intro": "BBC Learning English · 6 Minute English · 20 Nov 2025 · 6 min. Listen once for the main idea, then again for the questions.",
+"title": "6.2 Podcast: How to Order at an American Restaurant",
+"page": "https://learningenglish.voanews.com/a/4745533.html",
+"mp3": "https://voa-audio.voanews.eu/vle/2019/01/17/60ecb888-df4c-485f-b5f5-66dcdaae68ab.mp3",
+"series": "VOA Learning English",
+"ok": 1,
+"src": "VOA Learning English",
+"intro": "VOA Learning English. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
 "t": "tf",
-"q": "Pippa knows exactly why the elbows rule exists.",
-"a": false,
-"why": "False: she never understood why"
-},
-{
-"t": "tf",
-"q": "Samuel is 19 and comes from Sierra Leone.",
+"q": "“I’ll have a medium tea, please” is a good way to order.",
 "a": true,
-"why": "True"
+"why": ""
 },
 {
 "t": "tf",
-"q": "Aya doesn’t mind loud chewing.",
+"q": "At a full-service restaurant, you order at the counter.",
 "a": false,
-"why": "False: she dislikes it"
+"why": "A server comes to your table"
 },
 {
 "t": "tf",
-"q": "Pippa guessed the quiz answer correctly.",
+"q": "When you have a reservation, you give the name and the time.",
 "a": true,
-"why": "True"
+"why": ""
+},
+{
+"t": "tf",
+"q": "“Will that be all?” means that the restaurant is closing.",
+"a": false,
+"why": "It means “Do you want anything else?”"
 },
 {
 "t": "mc",
-"q": "What was the most common complaint about eating manners from listeners of the BBC programme The Food Chain?",
+"q": "What should you do first when you order?",
 "o": [
-"people eating with their hands",
-"people eating noisily",
-"people burping at the table"
+"say what you want",
+"greet the person",
+"show your money"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What table habit does Phil dislike most?",
+"q": "What was difficult for the speaker in Portugal?",
 "o": [
-"eating noisily",
-"eating with your hands",
-"eating too fast"
+"ordering food",
+"finding a flat",
+"reading the signs"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What rule did Pippa learn as a child?",
+"q": "Why was it difficult?",
 "o": [
-"Don’t put your elbows on the table.",
-"Don’t talk while you eat.",
-"Always finish your plate."
+"The food was bad.",
+"She was afraid that people would laugh.",
+"The restaurants were closed."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "In the USA, “How’s it going?” is …",
+"o": [
+"a question about your health",
+"a friendly way to say hello",
+"a question about your journey"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "“For here or to go?” is a question about …",
+"o": [
+"where you will eat",
+"how you will pay",
+"how long you will stay"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Where do the two students study?",
+"q": "“Party of four?” means …",
 "o": [
-"at a college in London",
-"at a school in Paris",
-"at a university in New York"
+"Is it your birthday?",
+"Are there four of you?",
+"Is it four o’clock?"
 ],
-"a": 0
+"a": 1
 },
 {
 "t": "mc",
-"q": "Why do table manners matter, according to Samuel?",
+"q": "When do you often need a reservation?",
 "o": [
-"First impressions are important.",
-"Food is expensive.",
-"Parents get angry."
+"at a café with a counter",
+"at a busy or formal restaurant",
+"never"
 ],
-"a": 0
-},
-{
-"t": "mc",
-"q": "What does Aya think people should do?",
-"o": [
-"keep a napkin on their lap",
-"eat with their hands",
-"eat in silence"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "What do listeners say about wearing a hat at the table?",
-"o": [
-"It isn’t acceptable.",
-"It’s fashionable.",
-"It’s polite in winter."
-],
-"a": 0
+"a": 1
 }
 ]
 },
@@ -5231,102 +5258,105 @@ IFX.course({
 {
 "id": "7.2l",
 "type": "podcast",
-"title": "7.2 Podcast: Would you like a robot companion?",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-250918",
-"series": "6 Minute English",
-"intro": "BBC Learning English · 6 Minute English · 18 Sep 2025 · 6 min. Listen once for the main idea, then again for the questions.",
+"title": "7.2 Podcast: Robot Helps Sick Children Feel Less Lonely",
+"page": "https://learningenglish.voanews.com/a/3559737.html",
+"mp3": "https://voa-audio.voanews.eu/vle/2016/10/20/c93360d6-c346-43ef-b4f7-79f3e4c462ad.mp3",
+"series": "VOA Learning English",
+"ok": 1,
+"src": "VOA Learning English",
+"intro": "VOA Learning English. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
 "t": "tf",
-"q": "Abi is about 110 cm tall.",
+"q": "Children who are ill for a long time can feel left out.",
 "a": true,
-"why": "True"
+"why": ""
 },
 {
 "t": "tf",
-"q": "Abi has small, quiet eyes.",
+"q": "The robot breaks if it falls off the desk.",
 "a": false,
-"why": "False: she has large, expressive eyes"
+"why": "It is strong and can take a fall"
 },
 {
 "t": "tf",
-"q": "Residents say Abi brings them joy.",
+"q": "The robot has a camera, a microphone and speakers.",
 "a": true,
-"why": "True"
+"why": ""
 },
 {
 "t": "tf",
-"q": "Beth got the quiz answer wrong.",
+"q": "Water destroys the robot.",
 "a": false,
-"why": "False: she said Wall-E, which was right"
+"why": "It is water resistant"
 },
 {
 "t": "mc",
-"q": "Which film robot collects rubbish on an empty Earth in the year 2805?",
+"q": "Where does the robot sit?",
 "o": [
-"Roz",
-"Wall-E",
-"R2D2"
+"at the child’s desk at school",
+"next to the child’s bed",
+"in the doctor’s office"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Who is the robot for?",
+"o": [
+"teachers",
+"children with a long illness",
+"old people"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "Why doesn’t Neil want a robot at home?",
+"q": "Who carries the robot from class to class?",
 "o": [
-"He already has enough people at home.",
-"Robots are too expensive.",
-"He is afraid of robots."
+"the child’s school friends",
+"a nurse",
+"nobody, it walks"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Why do engineers make robots look like friendly cartoon characters?",
+"q": "How does the child control the robot?",
 "o": [
-"so people feel safe with them",
-"so they are cheaper",
-"so they can fly"
+"with a key",
+"with a tablet or phone",
+"by telephone calls to the school"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What can the child do through the robot?",
+"o": [
+"eat lunch",
+"play football",
+"hear the class and speak"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which country is the company from?",
+"o": [
+"Norway",
+"Japan",
+"the USA"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "When did Grace Brown build Abi?",
+"q": "What is the company called?",
 "o": [
-"during five months with no human contact in the pandemic",
-"at university",
-"last summer"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Who does Grace’s company make robots for?",
-"o": [
-"elderly people in care homes",
-"factories",
-"schools"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Abi is modelled on…",
-"o": [
-"a six- or seven-year-old child",
-"a teenager",
-"a pet dog"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "What special thing can Abi do with her hand?",
-"o": [
-"blow bubbles",
-"paint pictures",
-"play the piano"
+"No Isolation",
+"New School",
+"Class Friend"
 ],
 "a": 0
 }
@@ -5462,93 +5492,101 @@ IFX.course({
 {
 "id": "7.3w",
 "type": "video",
-"title": "7.3 Video: Will there ever be a mile-high skyscraper?",
-"yt": "kF54-camgCg",
-"intro": "TED-Ed · Stefan Al · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"title": "7.3 Film: Newest Los Angeles Skyscraper is Earthquake Proof",
+"yt": "TV0gINICYyk",
+"ok": 1,
+"cl": [
+[
+12,
+120
+]
+],
+"src": "Voice of America · YouTube",
+"intro": "Voice of America · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "The mile-high tower from 1956 was built in the end.",
-"a": false,
-"why": "Myth: it was never built"
-},
-{
-"t": "tf",
-"q": "In tall buildings, the upper floors press down on the lower ones.",
+"q": "The building can bend a little.",
 "a": true,
-"why": "Fact"
+"why": "It can sway almost half a metre"
 },
 {
 "t": "tf",
-"q": "Concrete with steel bars inside is very strong.",
-"a": true,
-"why": "Fact"
-},
-{
-"t": "tf",
-"q": "Tall buildings never move in the wind.",
+"q": "It stands on sand.",
 "a": false,
-"why": "Myth: they can sway"
+"why": "It stands on a concrete foundation more than five metres thick"
+},
+{
+"t": "tf",
+"q": "The entrance hall of the hotel is at the top.",
+"a": true,
+"why": "The architects put the lobby there"
+},
+{
+"t": "tf",
+"q": "Glass is a good example of how the building should behave.",
+"a": false,
+"why": "Glass breaks suddenly; the building should bend"
 },
 {
 "t": "mc",
-"q": "Which sentence best summarises the video?",
+"q": "Which world record did the building break?",
 "o": [
-"New materials and ideas have solved old problems, so a mile-high building may soon be possible.",
-"A mile-high building will never be possible.",
-"Tall buildings are too dangerous to build."
+"the tallest hotel",
+"the biggest pour of concrete without a break",
+"the fastest lift"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What do the large steel parts do in an earthquake?",
+"o": [
+"They take in the energy, like shock absorbers.",
+"They make a loud noise.",
+"They hold the windows."
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Who proposed the mile-high skyscraper in 1956?",
+"q": "What sport does the engineer compare it to?",
 "o": [
-"Frank Lloyd Wright",
-"Gustave Eiffel",
-"Stefan Al"
+"surfing",
+"skiing",
+"cycling"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What happens when you bend a paper clip too far?",
+"o": [
+"It breaks at once.",
+"It changes shape but doesn’t break.",
+"It gets longer."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What does “ductile” mean here?",
+"o": [
+"able to bend without breaking",
+"very heavy",
+"very tall"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "How did ancient builders deal with the weight of tall buildings?",
+"q": "Why were the architects not afraid to put the lobby at the top?",
 "o": [
-"They used wide bases and narrower tops.",
-"They used glass walls.",
-"They built underground."
+"The view was cheap.",
+"The computer tests were so good.",
+"The owner wanted it."
 ],
-"a": 0
-},
-{
-"t": "mc",
-"q": "What stops a building from sinking or leaning?",
-"o": [
-"steel piles in the ground",
-"very light walls",
-"a flat roof"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "What is a tuned mass damper?",
-"o": [
-"a heavy weight that moves against the building’s movement",
-"a fast lift",
-"a type of window"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "What has helped with the problem of waiting for lifts?",
-"o": [
-"faster lifts with smarter computer systems",
-"more stairs",
-"fewer floors"
-],
-"a": 0
+"a": 1
 }
 ]
 },
@@ -6579,7 +6617,7 @@ IFX.course({
 "Photo talk · Imagine a photo of a beaver swimming with a stick in its mouth. Describe it for one minute: who, where, what is happening, how they feel.",
 "Photo talk · Imagine a photo of a quiet stream running through a green forest. Describe it for one minute: who, where, what is happening, how they feel.",
 "Discuss and decide · How can the town help wildlife? Talk about: clean the river, plant wild flowers in parks, build bird houses, turn off street lights at night, protect old trees, bring back a lost animal.",
-"Do you think the Silurian hypothesis is possible?",
+"What could scientists learn about you from your bones and your rubbish?",
 "What traces will our civilisation leave in a million years?",
 "Photo talk · Imagine a photo of the shape of a very old sea animal pressed into a grey rock. Describe it for one minute: who, where, what is happening, how they feel.",
 "Photo talk · Imagine a photo of a huge dinosaur skeleton in a museum hall with visitors. Describe it for one minute: who, where, what is happening, how they feel.",
@@ -6871,102 +6909,105 @@ IFX.course({
 {
 "id": "9.2l",
 "type": "podcast",
-"title": "9.2 Podcast: Did a civilisation exist on Earth before humans?",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-251023",
-"series": "6 Minute English",
-"intro": "BBC Learning English · 6 Minute English · 23 Oct 2025 · 6 min. Listen once for the main idea, then again for the questions.",
+"title": "9.2 Podcast: Ancient Bones Reveal Ancient Diet, Lifestyle",
+"page": "https://learningenglish.voanews.com/a/4596447.html",
+"mp3": "https://voa-audio.voanews.eu/vle/2018/10/02/3160fa86-d979-45ec-9cc2-8ddf0771f245.mp3",
+"series": "VOA Learning English",
+"ok": 1,
+"src": "VOA Learning English",
+"intro": "VOA Learning English. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
 "t": "tf",
-"q": "Gavin Schmidt works at NASA.",
+"q": "Fish was between 50 and 70 per cent of their food.",
 "a": true,
-"why": "True"
+"why": ""
 },
 {
 "t": "tf",
-"q": "The conversation comes from the programme CrowdScience.",
+"q": "The bones showed that they ate a lot of deer.",
+"a": false,
+"why": "There was no sign of land animals"
+},
+{
+"t": "tf",
+"q": "The bones are between 7,500 and 10,500 years old.",
 "a": true,
-"why": "True"
+"why": ""
 },
 {
 "t": "tf",
-"q": "Adam says 10,000 years is a very long time in geology.",
+"q": "The discovery changes nothing.",
 "a": false,
-"why": "False: it is the blink of an eye"
-},
-{
-"t": "tf",
-"q": "Phil answered the quiz correctly.",
-"a": false,
-"why": "False: he chose 5.5 billion"
+"why": "People settled much earlier than researchers thought"
 },
 {
 "t": "mc",
-"q": "How old do scientists think the Earth is?",
+"q": "What did they eat most?",
 "o": [
-"3.5 billion years",
-"4.5 billion years",
-"5.5 billion years"
+"fish",
+"deer",
+"bread"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "How many people’s bones did they test?",
+"o": [
+"8",
+"more than 80",
+"800"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "Why does Phil think there is life on other planets?",
+"q": "What did the scientists study in the bones?",
 "o": [
-"There are so many planets.",
-"He has seen a UFO.",
-"Scientists have proved it."
+"their colour",
+"their chemistry",
+"their weight"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What does “You are what you eat” mean here?",
+"o": [
+"Your bones show what you ate.",
+"Eat what you like.",
+"Fish is healthy."
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Who is Adam Frank?",
+"q": "Which other sea animals did people eat?",
 "o": [
-"an American astrophysicist",
-"a BBC presenter",
-"a dinosaur expert"
+"seals and dolphins",
+"whales and sharks",
+"birds"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Why did Adam’s jaw drop?",
+"q": "What did earlier studies say about these people?",
 "o": [
-"Gavin Schmidt asked how he knew there had been no other civilisation.",
-"He saw a fossil.",
-"He won a prize."
+"They grew plants.",
+"They followed big animals from place to place.",
+"They lived in cities."
 ],
-"a": 0
+"a": 1
 },
 {
 "t": "mc",
-"q": "What does the Silurian hypothesis say?",
+"q": "What do scientists believe now?",
 "o": [
-"An advanced civilisation might have existed long ago and left no trace.",
-"Dinosaurs built cities.",
-"Humans are 4.5 billion years old."
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Why might a short civilisation leave few fossils?",
-"o": [
-"Most living things never become fossils.",
-"Fossils were all destroyed by humans.",
-"Fossils only form in water."
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "What human materials will last a long time in the Earth?",
-"o": [
-"plastic and concrete",
-"paper and wood",
-"food and clothes"
+"The people stayed in one place.",
+"The people came from the south.",
+"The people ate only plants."
 ],
 "a": 0
 }
@@ -7102,91 +7143,93 @@ IFX.course({
 {
 "id": "9.3w",
 "type": "video",
-"title": "9.3 Video: How the world’s first metro system was built",
-"yt": "VdZd5zYTKAw",
-"intro": "TED-Ed · Christian Wolmar · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"title": "9.3 Film: Surviving New York Subway Construction",
+"yt": "Mb1GGVJExXA",
+"ok": 1,
+"src": "Voice of America · YouTube",
+"intro": "Voice of America · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "The world’s first underground railway opened in London.",
+"q": "Many shops closed because of the building work.",
 "a": true,
-"why": "Fact: in 1863"
+"why": "Dozens of them"
 },
 {
 "t": "tf",
-"q": "Everybody thought it was a great idea at first.",
+"q": "The shop owners got money from the government.",
 "a": false,
-"why": "Myth: many people doubted it"
+"why": "They say that nobody did"
 },
 {
 "t": "tf",
-"q": "The first tunnels were built by digging a trench and covering it.",
+"q": "The workers use explosives.",
 "a": true,
-"why": "Fact: “cut and cover”"
+"why": "One woman says it is like a bomb"
 },
 {
 "t": "tf",
-"q": "Today only a few cities have a metro.",
+"q": "The project was finished early.",
 "a": false,
-"why": "Myth: more than 160 cities do"
+"why": "The date was moved back"
 },
 {
 "t": "mc",
-"q": "Which sentence best summarises the video?",
+"q": "How long has Francisco had his shop?",
 "o": [
-"Although many people doubted it, London built the first metro, and cities around the world copied it.",
-"The first metro was a failure.",
-"Metros were first built in New York."
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "How many people travelled on the first day, 10 January 1863?",
-"o": [
-"3,000",
-"30,000",
-"300,000"
+"15 years",
+"more than 45 years",
+"100 years"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "Why did London need a new kind of transport?",
+"q": "Why doesn’t he clean his windows any more?",
 "o": [
-"The roads were always full.",
-"There were no roads.",
-"Trains were too expensive."
+"They are dirty again after a week.",
+"He has no water.",
+"He has closed the shop."
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What delayed the building work for several months?",
+"q": "What has happened to his business?",
 "o": [
-"a storm that flooded the sewers",
-"a war",
-"a lack of bricks"
+"It has doubled.",
+"It has fallen by half.",
+"It hasn’t changed."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What does Fay complain about?",
+"o": [
+"the prices",
+"the noise",
+"the traffic"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What did the restaurant owner do to survive?",
+"o": [
+"He borrowed money and lost some workers.",
+"He moved to another street.",
+"He sold his flat."
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What did the Greathead Shield allow?",
+"q": "Who will get something good from the new line?",
 "o": [
-"digging deep tunnels far below the street",
-"building bridges",
-"faster trains"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "When did the first deep “tube” line open?",
-"o": [
-"1863",
-"1890",
-"1920"
+"only tourists",
+"people who own flats near it",
+"nobody"
 ],
 "a": 1
 }
@@ -7922,93 +7965,95 @@ IFX.course({
 {
 "id": "10.3w",
 "type": "video",
-"title": "10.3 Video: The benefits of a bilingual brain",
-"yt": "MMmOLN5zBLY",
-"intro": "TED-Ed · Mia Nacamulli · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"title": "10.3 Film: For the Brain, the Benefits of Being Bilingual",
+"yt": "6TLEJN0xSyA",
+"ok": 1,
+"src": "VOA Learning English · YouTube",
+"intro": "VOA Learning English · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "There are four main language skills: speaking, writing, listening and reading.",
+"q": "Older people with two languages did better than older people with one.",
 "a": true,
-"why": "Fact"
+"why": "They showed better mental skills"
 },
 {
 "t": "tf",
-"q": "You can always tell from someone’s accent how they learnt a language.",
+"q": "The young adults did worst.",
 "a": false,
-"why": "Myth: the difference may not be clear"
+"why": "They did better than both older groups"
 },
 {
 "t": "tf",
-"q": "Before the 1960s, experts thought bilingualism was bad for children.",
+"q": "The study used pictures of the brain.",
 "a": true,
-"why": "Fact"
+"why": "Brain imaging"
 },
 {
 "t": "tf",
-"q": "Learning a language later in life has no benefits.",
+"q": "Speaking two languages can hurt the brain.",
 "a": false,
-"why": "Myth: it is still worth it"
+"why": "It seems to protect it"
 },
 {
 "t": "mc",
-"q": "Which sentence best summarises the video?",
+"q": "When did the bilingual people in the study learn their languages?",
 "o": [
-"Speaking more than one language keeps the brain healthy and active, at any age.",
-"Only children can learn a new language.",
-"Bilingual people are always smarter."
+"in childhood",
+"at university",
+"after the age of 50"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Gabriella learns English and Spanish at the same time as a small child. What type of bilingual is she?",
+"q": "What did people do in the test?",
 "o": [
-"compound",
-"coordinate",
-"subordinate"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "How do Gabriella’s parents learn English?",
-"o": [
-"through their first language",
-"at the same time as Spanish",
-"only from films"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Which part of the brain is usually more dominant for logical tasks?",
-"o": [
-"the left hemisphere",
-"the right hemisphere",
-"neither"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "What may the “workout” of a bilingual brain delay?",
-"o": [
-"Alzheimer’s and dementia",
-"sleep",
-"growing up"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "By up to how many years?",
-"o": [
-"one year",
-"five years",
-"twenty years"
+"They translated texts.",
+"They sorted colours and shapes.",
+"They learned a new language."
 ],
 "a": 1
+},
+{
+"t": "mc",
+"q": "What did the researchers compare?",
+"o": [
+"how well people switched between tasks",
+"how fast people read",
+"how many words people knew"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What did a second language change for the young adults?",
+"o": [
+"a lot",
+"nothing",
+"their memory for colours"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "According to Dr Gold, bilingual people use their brain …",
+"o": [
+"less often",
+"more slowly",
+"more efficiently"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What did an earlier study show about bilingual patients?",
+"o": [
+"They had more damage but thought as well as others.",
+"They were never ill.",
+"They forgot one language."
+],
+"a": 0
 }
 ]
 },

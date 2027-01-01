@@ -1,5 +1,5 @@
 /* IF General English C1 · Video (19 Dec 2026): the app side of the class course in IF Online Classroom (decks ifge-c1-<unit>-<lesson>).
-   Built by tools/pet-teens/build.py with tools/ifge-c1/course.py — do not edit by hand. Videos and podcasts play from YouTube or the BBC;
+   Built by tools/pet-teens/build.py with tools/ifge-c1/course.py — do not edit by hand. Films and podcasts play from YouTube or VOA;
    the readings are IF Academy's own texts written from the facts of the credited originals. All questions are IF Academy's own. */
 IFX.course({
 "id": "ifge-c1",
@@ -8,8 +8,8 @@ IFX.course({
 "icon": "🎬",
 "video": true,
 "title": "IF General English C1 · Video",
-"sub": "Real articles, BBC podcasts and TED-Ed videos",
-"blurb": "The course you study in class: in each unit an IF version of a real article, a BBC Learning English podcast and a TED-Ed video, with the key words, the grammar, speaking and writing around them.",
+"sub": "Real articles, podcasts and films",
+"blurb": "The course you study in class: in each unit an IF version of a real article, a real podcast and a short real film, with the key words, the grammar, speaking and writing around them.",
 "units": [
 {
 "id": "u1",
@@ -1129,104 +1129,113 @@ IFX.course({
 {
 "id": "2.2l",
 "type": "podcast",
-"title": "2.2 Podcast: Restoring trust in science",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2022/ep-220630",
-"series": "6 Minute English",
-"intro": "BBC Learning English · 6 Minute English · 30 Jun 2022 · 6 min. Listen once for the main idea, then again for the questions.",
+"title": "2.2 Podcast: Test Your World With Two Science Terms",
+"page": "https://learningenglish.voanews.com/a/5560796.html",
+"mp3": "https://voa-audio.voanews.eu/vle/2020/08/27/e5bd913b-795f-4a2c-b765-90b47e52f372.mp3",
+"series": "VOA Learning English",
+"ok": 1,
+"cl": [
+[
+0,
+348
+]
+],
+"src": "VOA Learning English",
+"intro": "VOA Learning English. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
 "t": "tf",
-"q": "Galileo was the first astronomer to say that the Earth goes round the Sun.",
-"a": false,
-"why": "False: it was Copernicus, in 1543"
-},
-{
-"t": "tf",
-"q": "Objective truth is not affected by human opinion or emotion.",
+"q": "Scientists were already using litmus hundreds of years ago.",
 "a": true,
-"why": "True"
+"why": ""
 },
 {
 "t": "tf",
-"q": "The astronomer thinks memorising facts is the most important part of science.",
-"a": false,
-"why": "False: knowing how to question things is"
-},
-{
-"t": "tf",
-"q": "Believing something strongly does not make it true.",
+"q": "A litmus test sorts things into categories.",
 "a": true,
-"why": "True"
+"why": ""
+},
+{
+"t": "tf",
+"q": "A man who fails the friend’s test would be a bad partner for anyone.",
+"a": false,
+"why": "He might be perfect for somebody who doesn’t like dogs"
+},
+{
+"t": "tf",
+"q": "“Acid test” is used only in chemistry.",
+"a": false,
+"why": "It is also a job, a match or a difficult situation that proves quality"
 },
 {
 "t": "mc",
-"q": "Who was the first astronomer to have the correct idea that the Earth and the planets go round the Sun?",
+"q": "Which test shows whether something is genuinely good or true?",
 "o": [
-"Nicolaus Copernicus",
-"Isaac Newton",
-"Galileo Galilei"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Who is the scientist the programme hears from?",
-"o": [
-"Neil deGrasse Tyson",
-"Claudia Hammond",
-"Michelle Wong"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "What is his “real mission”?",
-"o": [
-"to sell more books",
-"to encourage scientific thinking among the public",
-"to train astronauts"
+"the litmus test",
+"the acid test",
+"both, in the same way"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What happens in peer review?",
+"q": "What does litmus paper show in a laboratory?",
 "o": [
-"Other scientists check that an experiment was done correctly.",
-"Students vote on the best experiment.",
-"The public pays for research."
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "What do other scientists often do to check a result?",
-"o": [
-"They interview the author.",
-"They repeat the experiment.",
-"They read the newspapers."
+"how strong a metal is",
+"whether a solution is an acid or a base",
+"how old a liquid is"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What does he say about a result nobody else can reproduce?",
+"q": "Where does litmus come from?",
 "o": [
-"It is still a result.",
-"It is not a result.",
-"It should be published quickly."
+"a small plant on rocks and trees",
+"a kind of fish",
+"a mineral in the sea"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What is the presenter’s friend’s litmus test for a new partner?",
+"o": [
+"his job",
+"his taste in food",
+"her dog"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Why was beating the champions an acid test for the team?",
+"o": [
+"It proved how good they were.",
+"It decided who could join the team.",
+"It was their first match."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What is the real test of a restaurant that looks nice?",
+"o": [
+"its prices",
+"whether people will eat the food",
+"its location"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "How is science taught in schools, in his view?",
+"q": "Why isn’t the dog an acid test?",
 "o": [
-"as a set of facts to memorise for exams",
-"through too many experiments",
-"mainly through films"
+"Dogs make mistakes.",
+"She has had too many relationships.",
+"The man never claimed to be perfect, so nothing about him is being proved."
 ],
-"a": 0
+"a": 2
 }
 ]
 },
@@ -1360,93 +1369,95 @@ IFX.course({
 {
 "id": "2.3w",
 "type": "video",
-"title": "2.3 Video: How to spot a misleading graph",
-"yt": "E91bGT9BjYk",
-"intro": "TED-Ed · Lea Gaslowitz · YouTube · 4 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"title": "2.3 Film: Data Visualization at the Census Bureau",
+"yt": "4tq5iE59dEM",
+"ok": 1,
+"src": "U.S. Census Bureau · YouTube",
+"intro": "U.S. Census Bureau · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "If the numbers in a graph are true, the graph cannot mislead.",
-"a": false,
-"why": "Myth: scale and selection can mislead with true numbers"
-},
-{
-"t": "tf",
-"q": "Bar charts are especially misleading when the scale is cut.",
+"q": "Data visualisation means showing numbers as pictures.",
 "a": true,
-"why": "Fact: we assume bar size is proportional to the value"
+"why": "So that people can see what the numbers mean"
 },
 {
 "t": "tf",
-"q": "A rising number of viewers proves that an event is getting more popular.",
+"q": "The specialists only work with printed charts.",
 "a": false,
-"why": "Myth: the population grew too; the share held steady"
+"why": "Many of their charts and maps are interactive"
 },
 {
 "t": "tf",
-"q": "A change of half a degree in ocean temperature is too small to matter.",
+"q": "They used a sports event to interest people in population figures.",
+"a": true,
+"why": "They showed where the players came from"
+},
+{
+"t": "tf",
+"q": "The census takes place every year.",
 "a": false,
-"why": "Myth: it can cause huge damage to sea life"
+"why": "Every ten years"
 },
 {
 "t": "mc",
-"q": "Which sentence best summarises the video?",
+"q": "What can users identify with the help of graphs and maps?",
 "o": [
-"Graphs are less reliable than words.",
-"Graphs can mislead through scale, selection and missing context, so read them carefully.",
-"Most graphs contain invented numbers."
+"mistakes in spelling",
+"patterns, trends and outliers",
+"the names of citizens"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "In the 1992 advert, what did a truck maker claim?",
+"q": "What does Viviana do for people who ask for data?",
 "o": [
-"the cheapest trucks in America",
-"the most reliable trucks in America",
-"the fastest trucks in America"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "What range did the scale on that graph cover?",
-"o": [
-"0 to 100 per cent",
-"50 to 100 per cent",
-"95 to 100 per cent"
+"She sends them to a library.",
+"She teaches them statistics.",
+"She finds it and formats it so that they can read it."
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "What does zooming in on part of the y-axis do to a small difference?",
+"q": "Why do they “take it another step further”?",
 "o": [
-"makes it look much bigger",
-"hides it",
-"makes it disappear"
+"because interactive pictures help users to engage and understand",
+"because printing is expensive",
+"because the law demands it"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What is it called when you choose a time range that hides an important change?",
+"q": "What are “people in the field”?",
 "o": [
-"context",
-"cherry-picking",
-"peer review"
+"farmers",
+"people who work outside the office",
+"football players"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What did the chart of Super Bowl viewers fail to account for?",
+"q": "Why does the census matter to lawmakers and teachers?",
 "o": [
-"the price of tickets",
-"population growth",
-"the weather"
+"Billions in public money are shared out according to it.",
+"It tests what children know.",
+"It decides who can vote."
 ],
-"a": 1
+"a": 0
+},
+{
+"t": "mc",
+"q": "What does “allocate” mean in the film?",
+"o": [
+"collect and count",
+"hide",
+"divide and give out for a special reason"
+],
+"a": 2
 }
 ]
 },
@@ -2179,93 +2190,95 @@ IFX.course({
 {
 "id": "3.3w",
 "type": "video",
-"title": "3.3 Video: How to spot a pyramid scheme",
-"yt": "SBGfHk91Vrk",
-"intro": "TED-Ed · Stacie Bosley · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"title": "3.3 Film: How to Avoid Income Scams",
+"yt": "mEGG3PNyv1M",
+"ok": 1,
+"src": "U.S. Federal Trade Commission · YouTube",
+"intro": "U.S. Federal Trade Commission · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "In a pyramid scheme, most members earn at least a little.",
-"a": false,
-"why": "Myth: the vast majority earn less than they paid in"
-},
-{
-"t": "tf",
-"q": "A pyramid scheme and a Ponzi scheme are the same thing.",
-"a": false,
-"why": "Myth: in a Ponzi scheme members think they have made a real investment"
-},
-{
-"t": "tf",
-"q": "Pyramid schemes often spread through groups where people already trust each other.",
+"q": "Pressure to join quickly is a warning sign.",
 "a": true,
-"why": "Fact: for example religious and immigrant communities"
+"why": "So is a guarantee of success"
 },
 {
 "t": "tf",
-"q": "Victims usually report the scheme quickly.",
+"q": "Some methods of making money are guaranteed.",
 "a": false,
-"why": "Myth: many are embarrassed and blame themselves"
+"why": "There is no such thing"
+},
+{
+"t": "tf",
+"q": "Success stories are good evidence.",
+"a": false,
+"why": "They are often misleading or simply fake"
+},
+{
+"t": "tf",
+"q": "The people who get rich are the sellers of the system.",
+"a": true,
+"why": "That is how the scam works"
 },
 {
 "t": "mc",
-"q": "Which sentence best summarises the video?",
+"q": "What does the lawyer call the promise of big money?",
 "o": [
-"Pyramid schemes only fool careless people.",
-"Pyramid schemes reward recruitment, cannot work for most members and can be recognised by warning signs.",
-"All companies that sell through networks of members are illegal."
+"a fair risk",
+"an income illusion",
+"a golden chance"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What did the company offer in 2004?",
+"q": "How much did one operation take from its victims?",
 "o": [
-"a free holiday",
-"a full-time income for part-time work",
-"cheap medicine"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "What did new members have to do to start?",
-"o": [
-"buy a kit and recruit two more members",
-"pass an exam",
-"sell ten kits"
+"54 million dollars",
+"5.4 million dollars",
+"540,000 dollars"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "How much was the company making by 2013?",
+"q": "What did the customers of that programme actually receive?",
 "o": [
-"$2 million",
-"$20 million",
-"$200 million"
+"a complete business",
+"their money back",
+"training videos and unhelpful coaching"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "How do members of a pyramid scheme mainly make money?",
+"q": "How does the advertisement try to win trust?",
 "o": [
-"by selling products to customers",
-"by recruiting more people",
-"by investing in shares"
+"It shows official documents.",
+"It claims to be honest and free of hype.",
+"It names famous people."
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "How are legitimate multi-level marketing companies different?",
+"q": "What should you add to the company’s name when you search online?",
 "o": [
-"They pay members mainly for selling a product.",
-"They never recruit.",
-"They are always small."
+"“scam”, “complaint” or “review”",
+"“best”, “cheap” or “new”",
+"“jobs”, “address” or “phone”"
 ],
 "a": 0
+},
+{
+"t": "mc",
+"q": "What should you do after you spot a scam?",
+"o": [
+"Keep quiet to avoid trouble.",
+"Join, and then complain.",
+"Warn others and report it."
+],
+"a": 2
 }
 ]
 },
@@ -2998,93 +3011,95 @@ IFX.course({
 {
 "id": "4.3w",
 "type": "video",
-"title": "4.3 Video: The benefits of daydreaming",
-"yt": "oiAQlDBJ88U",
-"intro": "TED-Ed · Elizabeth Cox · YouTube · 4 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"title": "4.3 Film: The Benefits of Walking",
+"yt": "eVhLNdM6D_g",
+"ok": 1,
+"src": "Voice of America · YouTube",
+"intro": "Voice of America · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "We spend less than a tenth of our waking hours daydreaming.",
-"a": false,
-"why": "Myth: between a third and a half"
-},
-{
-"t": "tf",
-"q": "For years, scientists linked the brain activity of daydreaming with rest.",
+"q": "The project started during the pandemic.",
 "a": true,
-"why": "Fact: the name “default mode” suggests nothing is going on"
+"why": "Amy was looking for a change of scenery"
 },
 {
 "t": "tf",
-"q": "A wandering mind always goes to pleasant places.",
+"q": "She had already known her town well.",
 "a": false,
-"why": "Myth: it can brood over negative events"
+"why": "She was surprised by how much she discovered"
 },
 {
 "t": "tf",
-"q": "Creative thinking needs the daydreaming network and the logical network to work together.",
+"q": "Her doctor told her to be active.",
 "a": true,
-"why": "Fact: imaging studies suggest this is crucial"
+"why": "Walking was one of the things that could help her bones"
+},
+{
+"t": "tf",
+"q": "She came home from the walks feeling tired and low.",
+"a": false,
+"why": "She always came back in a better mood"
 },
 {
 "t": "mc",
-"q": "Which sentence best summarises the video?",
+"q": "What did Amy get from the town hall?",
 "o": [
-"Daydreaming is a habit teenagers grow out of.",
-"Daydreaming uses a brain network that, with logical thinking, helps us plan, create and understand others.",
-"The brain is completely at rest when we daydream."
+"a dog licence",
+"a large map with all the streets",
+"permission to walk"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "How much of our waking time do we spend daydreaming?",
+"q": "What struck her most about the town?",
 "o": [
-"about a tenth",
-"between a third and a half",
-"almost all of it"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "What are the brain areas that are active during a task called?",
-"o": [
-"the executive network",
-"the default mode network",
-"the memory network"
+"how close nature is to the houses",
+"how noisy it is",
+"how many shops there are"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What are the areas that become active when the mind wanders called?",
+"q": "What does her neighbour Patty do every day?",
 "o": [
-"the executive network",
-"the default mode network",
-"the rest network"
+"She walks six dogs.",
+"She waters the flowers.",
+"She picks up rubbish."
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What has somebody put out for passers-by?",
+"o": [
+"water for dogs and a first aid kit",
+"free coffee",
+"old books"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What does she say about students and natural light?",
+"o": [
+"It makes them tired.",
+"It is good for learning and mental health.",
+"It is bad for their eyes."
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "According to the evidence, what can daydreaming help people do?",
+"q": "Why did they go out even in the rain?",
 "o": [
-"sleep less",
-"envision ways to reach their goals and navigate relationships",
-"remember phone numbers"
+"The dog insisted.",
+"She had lost a bet.",
+"It was never a question: they were going to discover the town together."
 ],
-"a": 1
-},
-{
-"t": "mc",
-"q": "What do imaging studies suggest is crucial for creative thinking?",
-"o": [
-"no daydreaming at all",
-"the two networks working in sync",
-"only the executive network"
-],
-"a": 1
+"a": 2
 }
 ]
 },
@@ -3586,104 +3601,107 @@ IFX.course({
 {
 "id": "5.2l",
 "type": "podcast",
-"title": "5.2 Podcast: The art of conversation",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2022/ep-221124",
-"series": "6 Minute English",
-"intro": "BBC Learning English · 6 Minute English · 24 Nov 2022 · 6 min. Listen once for the main idea, then again for the questions.",
+"title": "5.2 Podcast: Small Talk May Make Us Happier",
+"page": "https://learningenglish.voanews.com/a/3982130.html",
+"mp3": "https://voa-audio.voanews.eu/vle/2017/08/11/1acf7105-6e23-44de-9142-d9c3130eddee.mp3",
+"series": "VOA Learning English",
+"ok": 1,
+"src": "VOA Learning English",
+"intro": "VOA Learning English. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
 "t": "tf",
-"q": "The record-breaking conversation took place in Latvia.",
+"q": "Talking to a cashier was enough to improve people’s mood.",
 "a": true,
-"why": "True"
+"why": ""
 },
 {
 "t": "tf",
-"q": "For the presenter, good conversation is mainly about speaking well.",
-"a": false,
-"why": "False: listening as much as speaking"
-},
-{
-"t": "tf",
-"q": "Tittle-tattle is kind talk about other people.",
-"a": false,
-"why": "False: it is usually unkind, disapproving or untrue"
-},
-{
-"t": "tf",
-"q": "If you talk over someone, you drown them out by talking more loudly.",
+"q": "Too many questions can make a chat feel like an interview.",
 "a": true,
-"why": "True"
+"why": ""
+},
+{
+"t": "tf",
+"q": "You should open with a deep topic such as politics.",
+"a": false,
+"why": "That would be awkward with a stranger"
+},
+{
+"t": "tf",
+"q": "Good small talk is a gift that can’t be learned.",
+"a": false,
+"why": "It takes practice, like anything"
 },
 {
 "t": "mc",
-"q": "In 2012 a competition in Latvia broke the world record for the longest telephone conversation. How long did it last?",
+"q": "Who felt happier in the studies?",
 "o": [
-"24 hours and 4 minutes",
-"54 hours and 4 minutes",
-"84 hours and 4 minutes"
+"people who sat in silence",
+"people who chatted with strangers",
+"There was no difference."
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "Who is the radio presenter the programme hears from?",
+"q": "Why does the presenter defend small talk?",
 "o": [
-"Nihal Arthanayake",
-"Neil deGrasse Tyson",
-"Andrew Palmer"
+"It fills awkward silences.",
+"It can lead to deeper conversations.",
+"It is a sign of good education."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How can a chat about a colleague’s child help?",
+"o": [
+"It builds empathy and better relations at work.",
+"It shortens the working day.",
+"It helps you get promoted."
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What has social media encouraged us to do, in his view?",
+"q": "What had Chicago commuters said they wanted?",
 "o": [
-"listen more",
-"transmit more than we receive",
-"speak more politely"
+"cheaper tickets",
+"more chances to talk",
+"quiet carriages"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Which question does the presenter prefer?",
+"o": [
+"“Do you like summer?”",
+"“What do you like or dislike about summer?”",
+"“Isn’t summer great?”"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "Who taught him the value of listening?",
+"q": "What does “become a student” mean here?",
 "o": [
-"his teacher",
-"his mother, a nurse who loved talking to people",
-"his first boss"
+"Let the other person teach you something.",
+"Take a course in conversation.",
+"Ask for advice about your studies."
 ],
-"a": 1
+"a": 0
 },
 {
 "t": "mc",
-"q": "Why was conversation a survival instinct for him at school?",
+"q": "Why shouldn’t you start with “What do you do?”",
 "o": [
-"It helped him pass exams.",
-"It helped him make friends and feel protected.",
-"It helped him get a job."
+"It is too long.",
+"It is grammatically wrong.",
+"Some people don’t like their job or don’t want to discuss it."
 ],
-"a": 1
-},
-{
-"t": "mc",
-"q": "What are the two kinds of listening he describes?",
-"o": [
-"fast and slow",
-"listening to reply and listening to understand",
-"polite and rude"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "What does listening to understand help to do?",
-"o": [
-"win arguments",
-"build bridges",
-"save time"
-],
-"a": 1
+"a": 2
 }
 ]
 },
@@ -4405,104 +4423,107 @@ IFX.course({
 {
 "id": "6.2l",
 "type": "podcast",
-"title": "6.2 Podcast: Why sitting is bad for health",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2024/ep-240404",
-"series": "6 Minute English",
-"intro": "BBC Learning English · 6 Minute English · 4 Apr 2024 · 6 min. Listen once for the main idea, then again for the questions.",
+"title": "6.2 Podcast: One Hour of Exercise a Day Fights Damage of Sitting",
+"page": "https://learningenglish.voanews.com/a/3459254.html",
+"mp3": "https://voa-audio.voanews.eu/vle/2016/08/10/977015ba-0044-4306-a19d-700f0bfe7e54.mp3",
+"series": "VOA Learning English",
+"ok": 1,
+"src": "VOA Learning English",
+"intro": "VOA Learning English. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
 "t": "tf",
-"q": "Nine hours of sitting is about 60% of our waking life.",
+"q": "He suggests cycling to work or walking in the middle of the day.",
 "a": true,
-"why": "True"
+"why": ""
 },
 {
 "t": "tf",
-"q": "Our bodies were designed for long periods of sitting.",
-"a": false,
-"why": "False: they were not"
-},
-{
-"t": "tf",
-"q": "Sitting for too long can raise glucose and fat levels in the blood.",
+"q": "Diseases caused by inactivity cost billions every year.",
 "a": true,
-"why": "True"
+"why": ""
 },
 {
 "t": "tf",
-"q": "Only a long gym session can undo the effects of sitting.",
+"q": "If you can’t do a full hour, there is no point in starting.",
 "a": false,
-"why": "False: a few minutes of movement helps"
+"why": "Some exercise every day still reduces the risk"
+},
+{
+"t": "tf",
+"q": "Everyone in the study was equally active.",
+"a": false,
+"why": "From under 5 minutes to 75 minutes a day"
 },
 {
 "t": "mc",
-"q": "On average, how many hours a day do British adults spend sitting?",
+"q": "Who did better in the study?",
 "o": [
-"7 hours",
-"9 hours",
-"12 hours"
+"people who sat less but never exercised",
+"people who sat for eight hours but exercised enough",
+"Both groups were the same."
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "Who is Charlotte Edwardson?",
+"q": "What is a lack of activity compared to?",
 "o": [
-"a doctor in London",
-"a professor of health and behaviour studies at Leicester University",
-"a fitness trainer"
+"drinking",
+"smoking",
+"poor sleep"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "Why do we sit so much more than before, according to her?",
+"q": "How many deaths a year is it linked to?",
 "o": [
-"Technology has removed a lot of everyday movement.",
-"People are lazier.",
-"Chairs are more comfortable."
+"about 5.3 million",
+"about 53,000",
+"about 530 million"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What happens in the body when we sit?",
+"q": "What does the US health agency advise, besides 150 minutes of aerobic exercise a week?",
 "o": [
-"The big leg muscles work harder.",
-"The large leg and buttock muscles are less active and blood circulation falls.",
-"Our heart rate rises."
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "About how much more energy does standing use than sitting?",
-"o": [
-"about 20%",
-"about 50%",
-"about 92%"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "About how much more energy does walking use than sitting?",
-"o": [
-"about 20%",
-"about 50%",
-"about 92%"
+"a daily swim",
+"more sleep",
+"two hours of strengthening your muscles"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "What is the advice at the end?",
+"q": "What kind of research was this?",
 "o": [
-"go to the gym every day",
-"break up sitting of more than 30 minutes with a few minutes of movement",
-"stop sitting completely"
+"an experiment with office chairs",
+"an analysis of 13 earlier studies",
+"interviews with doctors"
 ],
 "a": 1
+},
+{
+"t": "mc",
+"q": "What does the lead writer admit about people with office jobs?",
+"o": [
+"They are lazy.",
+"They should change jobs.",
+"They often have no way to avoid sitting."
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What is his message?",
+"o": [
+"The risks can be reduced or even removed without a gym.",
+"Only sport can save you.",
+"Standing desks are the solution."
+],
+"a": 0
 }
 ]
 },
@@ -4636,91 +4657,93 @@ IFX.course({
 {
 "id": "6.3w",
 "type": "video",
-"title": "6.3 Video: Why do our bodies age?",
-"yt": "GASaqPv0t0g",
-"intro": "TED-Ed · Monica Menesini · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"title": "6.3 Film: More Americans Turning 100 than Ever Before",
+"yt": "yk2LiMTQE6I",
+"ok": 1,
+"src": "Voice of America · YouTube",
+"intro": "Voice of America · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "The oldest person on record lived to more than 120.",
+"q": "One of them plays a whole concert from memory.",
 "a": true,
-"why": "Fact: 122 years"
+"why": "Every week at a community centre"
 },
 {
 "t": "tf",
-"q": "Scientists fully understand how ageing works.",
+"q": "All of them say that marriage was the secret.",
 "a": false,
-"why": "Myth: the exact mechanisms are still poorly understood"
+"why": "One of them chose to stay single"
 },
 {
 "t": "tf",
-"q": "The protective ends of our chromosomes get longer as cells divide.",
-"a": false,
-"why": "Myth: they get shorter"
-},
-{
-"t": "tf",
-"q": "Stem cells become fewer and less effective as we age.",
+"q": "Attitude matters, according to a war veteran.",
 "a": true,
-"why": "Fact: they lose their power to renew the body"
+"why": "You can’t go around complaining"
+},
+{
+"t": "tf",
+"q": "Scientists have found no link with family.",
+"a": false,
+"why": "Brothers, sisters and children of very old people tend to live long, too"
 },
 {
 "t": "mc",
-"q": "Which sentence best summarises the video?",
+"q": "What does the pianist say about music?",
 "o": [
-"Ageing is caused by one faulty gene.",
-"Ageing results from many kinds of damage and decline in our cells, which science is only beginning to understand.",
-"The right diet can stop ageing completely."
+"It pays the bills.",
+"Without it, she wouldn’t want to live.",
+"She started too late."
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "When did the oldest known person die?",
+"q": "What is “the highlight” of the second woman’s life?",
 "o": [
-"1977",
-"1997",
-"2017"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "At about what age is the human body’s capacity set?",
-"o": [
-"70",
-"90",
-"120"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Besides processes inside the body, what drives ageing?",
-"o": [
-"the environment, such as sunlight and toxins",
-"only our genes",
-"the weather"
+"making somebody happy",
+"a letter from the president",
+"travelling"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "How many physiological traits do scientists see as central to ageing?",
+"q": "Why did she never marry, according to her joke?",
 "o": [
-"three",
-"six",
-"nine"
+"She never had time.",
+"Nobody asked her.",
+"Single, she could make all the men happy, not one miserable."
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "Which parts of the cell produce energy?",
+"q": "What values did the man learn growing up in Texas?",
 "o": [
-"telomeres",
-"mitochondria",
-"stem cells"
+"church, school and work",
+"music and dance",
+"money and success"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What false idea did he and his fellow soldiers disprove?",
+"o": [
+"that old people can’t work",
+"that wars are necessary",
+"that Black soldiers were not as good as others"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What is happening to this age group in the USA?",
+"o": [
+"It is shrinking.",
+"It is growing fast.",
+"It is moving south."
 ],
 "a": 1
 }
@@ -5752,7 +5775,7 @@ IFX.course({
 "Hot seat · After a flood, a TV channel interviews a scientist who studies whether climate change made it worse. Student A · the scientist: Your team found that climate change made this rainfall about twice as likely. Explain clearly, avoid exaggerating and answer tricky questions calmly.",
 "Discuss and decide · How can the town prepare for extreme weather? Talk about: higher flood walls by the river, more trees and green roofs, cool rooms for older people in heatwaves, a text-message warning system, tanks to store rainwater, stronger rules for building near rivers.",
 "Explainer · Teach the class: a 3-minute mini-lesson Explain how scientists work out whether climate change made a particular flood or heatwave more likely. Plan: Hook: a recent extreme weather event; The idea: compare our world with a world without warming; How the numbers work: “twice as likely”; What this means for people; Check question for the class.",
-"Why do you think the white paint has been so successful?",
+"Whose job is it to check on older people during a heatwave: families, neighbours or the council?",
 "Should governments pay for homes to be made heat-resistant?",
 "Negotiation · A city has money to paint the roofs of 2,000 low-income homes white before summer. A council officer meets a residents’ leader. Student A · council officer: You can only do 2,000 homes this year. You want to start with the hottest districts. Explain the five-day heatwave plan.",
 "Discuss and decide · How can the neighbourhood stay cool? Talk about: white paint for every roof, trees along every street, air-conditioned rooms in public buildings, free water points, shorter working hours on hot afternoons, a heat-warning text service.",
@@ -6043,104 +6066,107 @@ IFX.course({
 {
 "id": "8.2l",
 "type": "podcast",
-"title": "8.2 Podcast: Heatwaves: can we adapt?",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2023/ep-230824",
-"series": "6 Minute English",
-"intro": "BBC Learning English · 6 Minute English · 24 Aug 2023 · 6 min. Listen once for the main idea, then again for the questions.",
+"title": "8.2 Podcast: Staying Safe in Hot Temperatures",
+"page": "https://learningenglish.voanews.com/a/5947328.html",
+"mp3": "https://voa-audio.voanews.eu/vle/2021/06/30/0022123d-c8a7-405d-af97-b6a8aa7d110e.mp3",
+"series": "VOA Learning English",
+"ok": 1,
+"src": "VOA Learning English",
+"intro": "VOA Learning English. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
 "t": "tf",
-"q": "People in India have been finding ways to keep homes cool for over 5,000 years.",
+"q": "More than 70,000 people died in Europe in the summer of 2003.",
 "a": true,
-"why": "True"
+"why": ""
 },
 {
 "t": "tf",
-"q": "The paint project started in Jodhpur.",
-"a": false,
-"why": "False: it started in Ahmedabad"
-},
-{
-"t": "tf",
-"q": "Before the paint, many families slept on their roofs at night.",
+"q": "You should drink even if you aren’t thirsty.",
 "a": true,
-"why": "True"
+"why": ""
 },
 {
 "t": "tf",
-"q": "The paint is the least successful idea the trust has tried.",
+"q": "Healthy adults don’t need to check on others.",
 "a": false,
-"why": "False: it is the most successful"
+"why": "Check on friends and neighbours, and ask someone to check on you"
+},
+{
+"t": "tf",
+"q": "It is fine to leave a pet in the car for a short time.",
+"a": false,
+"why": "Never leave children or pets in a car"
 },
 {
 "t": "mc",
-"q": "For thousands of years, people in India have used “jaali” to keep their homes cool. What is it?",
+"q": "When does a heatwave become especially dangerous?",
 "o": [
-"a tall house designed to reduce sunlight",
-"a honeycomb pattern used in windows",
-"a system for spraying cool water"
+"at midday",
+"when the nights stay hot",
+"when it rains"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What temperature was recorded in Uttar Pradesh in May 2022?",
+"q": "Why is humid heat worse?",
 "o": [
-"45 °C",
-"47.5 °C",
-"49.2 °C"
+"We drink less.",
+"Sweat dries slowly, so the body can’t cool down.",
+"The sun is stronger."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which of these can weaken your cooling system?",
+"o": [
+"salt and spices",
+"cold milk",
+"alcohol, caffeine and sugar"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "Who does the Mahila Housing Trust help?",
+"q": "Who is most at risk?",
 "o": [
-"poor women who want to make their homes heat-resistant",
-"farmers in the desert",
-"builders on construction sites"
+"people over 65 and children under two",
+"teenagers",
+"athletes"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What makes the houses so hot?",
+"q": "What is typical of heat exhaustion?",
 "o": [
-"They are made of glass.",
-"They have no windows or ventilation, and tin roofs.",
-"They are built underground."
+"hot, dry skin",
+"cold, damp skin and heavy sweating",
+"a temperature above 39.4°C"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "Why does the heat threaten families’ income?",
+"q": "What should you do about heat stroke?",
 "o": [
-"Daily wage earners are not paid when they are too ill to work.",
-"Air conditioning is free.",
-"Shops close in summer."
+"Get medical help immediately.",
+"Sleep for an hour.",
+"Eat something sweet."
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "How much can the white paint lower the temperature in a room?",
+"q": "Why shouldn’t you use the oven on a very hot day?",
 "o": [
-"up to 2 °C",
-"up to 4 °C",
-"up to 10 °C"
+"It wastes money.",
+"Food goes bad.",
+"It makes you and your home hotter."
 ],
-"a": 1
-},
-{
-"t": "mc",
-"q": "How much of the price do families pay?",
-"o": [
-"nothing",
-"15 to 20%",
-"half"
-],
-"a": 1
+"a": 2
 }
 ]
 },
@@ -6274,93 +6300,95 @@ IFX.course({
 {
 "id": "8.3w",
 "type": "video",
-"title": "8.3 Video: What is the tragedy of the commons?",
-"yt": "CxC161GvMPc",
-"intro": "TED-Ed · Nicholas Amendolare · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"title": "8.3 Film: Study Finds Some Ocean Fisheries Are Recovering",
+"yt": "-VPfoALCvoA",
+"ok": 1,
+"src": "VOA Learning English · YouTube",
+"intro": "VOA Learning English · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "In the pond example, the best plan is for each villager to take one fish a day.",
+"q": "The first study was very pessimistic.",
 "a": true,
-"why": "Fact: then the pond refills each night"
+"why": "It warned that ocean fish could be almost gone by the middle of the century"
 },
 {
 "t": "tf",
-"q": "The idea was first described in the twentieth century.",
+"q": "The two scientists never spoke again.",
 "a": false,
-"why": "Myth: in a pamphlet of 1833"
+"why": "They agreed to lead a new study together"
 },
 {
 "t": "tf",
-"q": "In a tragedy of the commons, one person gains while everyone shares the cost.",
+"q": "In some areas the situation is getting better.",
 "a": true,
-"why": "Fact: that is its key feature"
+"why": "In five of the ten areas"
 },
 {
 "t": "tf",
-"q": "The video says people can never solve such problems.",
+"q": "The problem has been solved.",
 "a": false,
-"why": "Myth: humans can solve them by acting together"
+"why": "Almost two-thirds of fish populations still need rebuilding"
 },
 {
 "t": "mc",
-"q": "Which sentence best summarises the video?",
+"q": "What is special about New Zealand and Alaska?",
 "o": [
-"Shared resources always collapse, so everything should be private.",
-"When each person takes a little extra from a shared resource, everyone loses in the end.",
-"The problem only existed in villages in the past."
+"They stopped all fishing.",
+"Neither study found overfishing there.",
+"They refused to take part."
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "How many people share the pond, including you?",
+"q": "Where are better controls still needed?",
 "o": [
-"two",
-"four",
-"twelve"
+"in the North Sea and the Baltic Sea",
+"in Iceland",
+"in southern Australia"
 ],
-"a": 1
+"a": 0
 },
 {
 "t": "mc",
-"q": "How many fish does the pond start with?",
+"q": "Which measure helped fish populations in Kenya?",
 "o": [
-"eight",
-"a dozen",
-"twenty"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "How many fish are left overnight if each villager takes one?",
-"o": [
-"four",
-"six",
-"eight"
+"larger boats",
+"higher prices",
+"nets that let smaller fish escape"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "What was the 1833 pamphlet about?",
+"q": "What happened when rich countries restricted fishing at home?",
 "o": [
-"overfishing at sea",
-"the overgrazing of cattle on village common land",
-"air pollution in cities"
+"Companies moved their boats to poorer countries.",
+"People ate less fish.",
+"The fish came back at once."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What are many African countries selling?",
+"o": [
+"their boats",
+"the right to fish in their waters",
+"research data"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "Who later used the idea in an essay in 1968?",
+"q": "What is the wider lesson of the report?",
 "o": [
-"the ecologist Garrett Hardin",
-"the economist William Forster Lloyd",
-"a village fisherman"
+"Scientists can’t be trusted.",
+"Solving a problem in one place can move it to another.",
+"Fish farms are the only answer."
 ],
-"a": 0
+"a": 1
 }
 ]
 },
@@ -6571,7 +6599,7 @@ IFX.course({
 "Role-play · A city lets young people decide how to spend €100,000. Two members of the youth council have different plans. Student A · youth council member: You want free Wi-Fi and phone charging points in every park. Let young people do their homework outside! Get your partner to support you.",
 "Discuss and decide · How should young people spend the money? Talk about: a skatepark, free Wi-Fi in parks, a music studio in the youth centre, safer bike lanes near schools, a homework café, outdoor sports equipment.",
 "Pitch · A 2-minute pitch: “Students decide!” Your city has given young people €1 million. Pitch one project and win the class vote. Plan: Hook: a problem young people face in your city; Your project in one sentence; Who it helps and how; Cost: how you will spend the money; The ask: why they should vote for you.",
-"Would added sounds really help in a noisy park, or would they annoy people?",
+"Should every city have a quiet garden where noise is not allowed? Who would follow the rule?",
 "Which sounds would you add to a place near you?",
 "Case study · Residents of a city square complain about noise from bars and traffic. The council wants a solution that keeps the square lively. Student A · resident: At night it sounds as if there’s a concert under your window. You can’t sleep and you feel ill. You want the bars to close at 10.",
 "Discuss and decide · How can the city sound better? Talk about: speakers playing nature sounds in parks, lower speed limits at night, quiet carriages on trains and buses, trees along busy roads, fines for noisy motorbikes, free earplugs for night workers.",
@@ -6862,102 +6890,105 @@ IFX.course({
 {
 "id": "9.2l",
 "type": "podcast",
-"title": "9.2 Podcast: Making cities feel quieter",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260521",
-"series": "6 Minute English",
-"intro": "BBC Learning English · 6 Minute English · 21 May 2026 · 6 min. Listen once for the main idea, then again for the questions.",
+"title": "9.2 Podcast: DC’s National Arboretum a Quieter Place to Enjoy Cherry Blossoms",
+"page": "https://learningenglish.voanews.com/a/4342830.html",
+"mp3": "https://voa-audio.voanews.eu/vle/2018/04/11/116b0d1c-d5ab-44ef-8ca8-9350cd131268.mp3",
+"series": "VOA Learning English",
+"ok": 1,
+"src": "VOA Learning English",
+"intro": "VOA Learning English. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
 "t": "tf",
-"q": "Loud noise has been linked to stress and anxiety.",
+"q": "Scientists have copied some of the original trees.",
 "a": true,
-"why": "True"
+"why": ""
 },
 {
 "t": "tf",
-"q": "Mumbai is one of the quietest cities in the world.",
-"a": false,
-"why": "False: one of the noisiest"
-},
-{
-"t": "tf",
-"q": "The Montreal park is close to busy roads.",
+"q": "Two visitors came straight from the airport.",
 "a": true,
-"why": "True"
+"why": ""
 },
 {
 "t": "tf",
-"q": "Soundscapes like this are only used in Canada.",
+"q": "The Spanish family preferred the famous place in the centre.",
 "a": false,
-"why": "False: also in Tokyo and Barcelona"
+"why": "They preferred the garden, with nature all around"
+},
+{
+"t": "tf",
+"q": "The trees don’t flower after a hard winter.",
+"a": false,
+"why": "They flower every year, whatever happens"
 },
 {
 "t": "mc",
-"q": "Sound is measured in decibels. How loud is a whisper?",
+"q": "What is the main purpose of the garden in the report?",
 "o": [
-"3 decibels",
-"13 decibels",
-"30 decibels"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "About how many people around the world live in cities?",
-"o": [
-"two billion",
-"four billion",
-"six billion"
+"to sell plants",
+"research and conservation",
+"to hold concerts"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "According to the WHO, how many people may have hearing loss by 2050?",
+"q": "What is the Tidal Basin like at the height of the season?",
 "o": [
-"about 250 million",
-"about 2.5 billion",
-"about 4 billion"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "How loud does daytime noise in Mumbai regularly get?",
-"o": [
-"30 decibels",
-"50 decibels",
-"80 decibels"
+"quiet and green",
+"closed to visitors",
+"full of colour and full of people"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "Why did the woman from Mumbai find the noise hard to handle?",
+"q": "What does the research team want to do?",
 "o": [
-"She had lived abroad for 12 years and got used to quieter places.",
-"She had hearing loss.",
-"She lived next to the airport."
+"use more species than the few familiar ones",
+"plant only one perfect kind",
+"make the trees flower all year"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What inspired the sound artist?",
+"q": "How do they create a hybrid?",
 "o": [
-"birdsong in a forest",
-"ocean sounds on the Magdalen Islands",
-"music in Tokyo"
+"They cut two trees and join them.",
+"They put pollen from one plant on another.",
+"They change the soil."
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "Where were the speakers hidden in the Montreal park?",
+"q": "What happens to the very best new trees?",
 "o": [
-"in the trees",
-"in the flower beds",
-"under the benches"
+"They stay in the laboratory.",
+"They are sent to Japan.",
+"They get a name and are released to the public."
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Why does the director love two of the “weeping” trees?",
+"o": [
+"They are huge, and their flowers don’t last long.",
+"She planted them herself.",
+"They flower in winter."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Where did the original trees of 1912 come from?",
+"o": [
+"China",
+"Japan",
+"Spain"
 ],
 "a": 1
 }
@@ -7093,91 +7124,93 @@ IFX.course({
 {
 "id": "9.3w",
 "type": "video",
-"title": "9.3 Video: What happens if you cut down all of a city’s trees?",
-"yt": "zarll9bx6FI",
-"intro": "TED-Ed · Stefan Al · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"title": "9.3 Film: Tree City USA",
+"yt": "RTh7HWO34wg",
+"ok": 1,
+"src": "Voice of America · YouTube",
+"intro": "Voice of America · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "Some ancient cities were more crowded than New York is today.",
+"q": "Any town can ask for the title “Tree City”.",
 "a": true,
-"why": "Fact: Uruk, in 3000 BC"
+"why": "But it must meet four official standards"
 },
 {
 "t": "tf",
-"q": "Trees matter for the look of a city, not for its health.",
+"q": "The town never cuts down a tree.",
 "a": false,
-"why": "Myth: they protect water, air and minds"
+"why": "Sometimes it has to, but it tries to replace each one"
 },
 {
 "t": "tf",
-"q": "Hospital patients with a view of trees recover faster.",
+"q": "One oak tree there is more than 300 years old.",
 "a": true,
-"why": "Fact: faster than those facing a brick wall"
+"why": "It dates from 1680"
 },
 {
 "t": "tf",
-"q": "Fewer than half of the world’s people will live in cities by 2050.",
+"q": "The title is given for life.",
 "a": false,
-"why": "Myth: over 65%, it is estimated"
+"why": "The town has earned it seven years in a row"
 },
 {
 "t": "mc",
-"q": "Which sentence best summarises the video?",
+"q": "How many “Tree Cities” are there in the country?",
 "o": [
-"Trees are a luxury that crowded cities cannot afford.",
-"From ancient times to today, trees have been essential to the water, air and health of cities.",
-"Modern technology has made trees unnecessary."
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Why did Uruk’s farmers cut down trees?",
-"o": [
-"to build houses",
-"to make space for more crops",
-"to sell the wood"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "What happened to Uruk’s soil?",
-"o": [
-"It became too salty for farming.",
-"It washed away.",
-"It froze."
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "How much more solar radiation did buildings absorb in 1870s Manhattan?",
-"o": [
-"up to twice as much",
-"up to five times as much",
-"up to nine times as much"
+"about 30",
+"about 300",
+"more than 3,000"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "How was Savannah designed?",
+"q": "What must a town spend?",
 "o": [
-"with no trees at all",
-"so that no neighbourhood was more than a two-minute walk from a park",
-"around one huge central park"
+"at least two dollars per person on its trees",
+"half of its budget",
+"a million dollars a year"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What else must a Tree City have?",
+"o": [
+"a national park",
+"a public day to celebrate trees",
+"a university"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "How many trees has Singapore planted since 1967?",
+"q": "What do trees do in shopping areas?",
 "o": [
-"over 120,000",
-"over 1.2 million",
-"over 12 million"
+"They hide the shops.",
+"They keep people away.",
+"People stay longer and spend more."
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What do leaves do in summer, according to the biologist?",
+"o": [
+"They take dust out of the air.",
+"They use up oxygen.",
+"They attract insects."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "How does the reporter end?",
+"o": [
+"with a warning",
+"by calling trees the perfect neighbours",
+"with a question to the mayor"
 ],
 "a": 1
 }
@@ -7681,104 +7714,117 @@ IFX.course({
 {
 "id": "10.2l",
 "type": "podcast",
-"title": "10.2 Podcast: The power of poetry",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260604",
-"series": "6 Minute English",
-"intro": "BBC Learning English · 6 Minute English · 4 Jun 2026 · 6 min. Listen once for the main idea, then again for the questions.",
+"title": "10.2 Podcast: Americans’ Favorite Poems",
+"page": "https://learningenglish.voanews.com/a/1881877.html",
+"mp3": "https://voa-audio.voanews.eu/lere/2014/04/02/61409cc7-be2d-4d6a-a77a-7dc34af07b3b.mp3",
+"series": "VOA Learning English",
+"ok": 1,
+"cl": [
+[
+0,
+180
+],
+[
+430,
+675
+]
+],
+"src": "VOA Learning English",
+"intro": "VOA Learning English. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
 "t": "tf",
-"q": "Maria believes open mic nights can lift your mood.",
+"q": "The book also contains poems from other countries.",
 "a": true,
-"why": "True"
+"why": ""
 },
 {
 "t": "tf",
-"q": "The Hot Poets perform at events such as the UN climate conference.",
+"q": "Frost’s traveller knows that he will probably never come back.",
 "a": true,
-"why": "True"
+"why": ""
 },
 {
 "t": "tf",
-"q": "The poet says scientists always explain their research clearly.",
+"q": "The mother says that her life has been easy.",
 "a": false,
-"why": "False: jargon can make it impenetrable"
+"why": "It has been “no crystal stair”"
 },
 {
 "t": "tf",
-"q": "The poem about the study is completely serious.",
+"q": "Langston Hughes wrote only poetry.",
 "a": false,
-"why": "False: it is playful but critical"
+"why": "He also wrote novels, stories and plays"
 },
 {
 "t": "mc",
-"q": "Repeating the same first sound in several words, as in “the positive power of poetry”, is called…",
+"q": "Why did Robert Pinsky start the project?",
 "o": [
-"assonance",
-"alliteration",
-"simile"
+"to sell his own poems",
+"to find out which poems people liked best",
+"to choose the next poet laureate"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "Where did the reporter Maria read her poem?",
+"q": "Why was April chosen as the month of poetry?",
 "o": [
-"on the radio",
-"at an open mic night",
-"at a wedding"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Who was her poem written for?",
-"o": [
-"her mother",
-"a close friend who had had a stroke",
-"her students"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "What do the Hot Poets do?",
-"o": [
-"They turn scientific research into poems and perform them.",
-"They write songs for films.",
-"They teach poetry in schools."
+"because of a line by T. S. Eliot",
+"because Frost was born in April",
+"because schools are closed"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What was the study behind the poet’s poem about?",
+"q": "What did a festival in Miami do with poems?",
 "o": [
-"space travel",
-"biodiversity",
-"artificial intelligence"
+"It translated them.",
+"It dropped them from planes and put them on buses.",
+"It painted them on houses."
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What example of jargon is given?",
+"q": "How many poems did Pinsky choose for the book?",
 "o": [
-"“precipitation” for “rain”",
-"“velocity” for “speed”",
-"“illumination” for “light”"
+"five",
+"200",
+"several thousand"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What does the traveller in Frost’s poem do?",
+"o": [
+"He turns back.",
+"He tries both roads.",
+"He takes the road that fewer people have used."
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "In Hughes’s poem, what does the mother compare her life to?",
+"o": [
+"a road in a wood",
+"a staircase with tacks, splinters and bare boards",
+"a river"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What does she want her son to do?",
+"o": [
+"keep climbing and not give up",
+"find an easier life",
+"come home"
 ],
 "a": 0
-},
-{
-"t": "mc",
-"q": "How did the scientist react to the poem?",
-"o": [
-"She found it confusing.",
-"It gave her goosebumps and said what she wished she could say.",
-"She asked for changes."
-],
-"a": 1
 }
 ]
 },
@@ -7912,91 +7958,99 @@ IFX.course({
 {
 "id": "10.3w",
 "type": "video",
-"title": "10.3 Video: Who decides what art means?",
-"yt": "HoXyw909Qu0",
-"intro": "TED-Ed · Hayley Levitt · YouTube · 4 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"title": "10.3 Film: Exhibit at National Portrait Gallery Expands Definition of ‘Celebrity’",
+"yt": "E-ByzJU5x-0",
+"ok": 1,
+"cl": [
+[
+0,
+92
+]
+],
+"src": "Voice of America · YouTube",
+"intro": "Voice of America · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "Experts have agreed for decades on what gives art its meaning.",
-"a": false,
-"why": "Myth: there is no consensus"
-},
-{
-"t": "tf",
-"q": "Some critics argued that the artist’s intention does not matter.",
+"q": "The museum shows only a small part of its collection here.",
 "a": true,
-"why": "Fact: the “Intentional Fallacy”"
+"why": "53 of more than 21,000 portraits"
 },
 {
 "t": "tf",
-"q": "Other thinkers argued that only the artist’s meaning counts.",
-"a": true,
-"why": "Fact"
-},
-{
-"t": "tf",
-"q": "The video gives a final answer to the question.",
+"q": "Every face in the exhibition is easy to recognise.",
 "a": false,
-"why": "Myth: there will probably never be one"
+"why": "Some people are known for their work, not their faces"
+},
+{
+"t": "tf",
+"q": "The curator thinks that fame is changing quickly.",
+"a": true,
+"why": "Because of social media"
+},
+{
+"t": "tf",
+"q": "The visitors are told exactly what to think.",
+"a": false,
+"why": "The museum hopes that they will think critically"
 },
 {
 "t": "mc",
-"q": "Which sentence best summarises the video?",
+"q": "What question does the exhibition raise, besides who is a celebrity?",
 "o": [
-"The meaning of art is whatever the artist says it is.",
-"Thinkers disagree about how far an artist’s intention decides what art means.",
-"Art has no meaning, so interpreting it is a waste of time."
+"how much a portrait costs",
+"how celebrities are made",
+"why people paint"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What is the painting in the example really a copy of?",
+"q": "How does the curator want “celebrity” to be understood?",
 "o": [
-"a famous war painting",
-"the artist’s first-grade art project",
-"a photograph of the night sky"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "What are the silver dots, according to the artist?",
-"o": [
-"stars",
-"pollution",
-"fairies"
+"as film stars only",
+"as people in magazines",
+"as people from many different fields"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "Why did Wimsatt and Beardsley compare art to a pudding?",
+"q": "What does she say about today?",
 "o": [
-"The cook’s intentions don’t change whether we enjoy it.",
-"Art should be sweet and simple.",
-"Both are made to be sold."
+"Almost anyone can become a celebrity.",
+"Nobody is famous for long.",
+"Painting is dead."
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Why would the poem in the sand lose its meaning, for Knapp and Michaels?",
+"q": "Why did the actor and the painter spend many hours together?",
 "o": [
-"The tide would wash it away.",
-"Nobody intended it: it was made by the waves.",
-"It was written in a foreign language."
+"They were making a film.",
+"The actor wanted to learn to paint.",
+"They were old friends."
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What does the middle position compare art to?",
+"q": "Which people with “less recognisable faces” are mentioned?",
 "o": [
-"a conversation",
-"a game",
-"a dessert"
+"two sports stars",
+"a king and a queen",
+"the founders of a technology company and an architect"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What might a visitor do in front of a less familiar portrait?",
+"o": [
+"ask why this person is here",
+"leave the museum",
+"take a selfie"
 ],
 "a": 0
 }

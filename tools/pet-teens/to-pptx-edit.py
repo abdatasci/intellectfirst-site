@@ -28,6 +28,8 @@ _C = _load('course.py') if os.path.exists(os.path.join(HERE, 'course.py')) else 
 P2_CHIP = getattr(_C, 'P2_CHIP', 'PET Part 2'); P3_CHIP = getattr(_C, 'P3_CHIP', 'PET Part 3')
 P3_LANG = getattr(_C, 'P3_LANG', 'Part 3: useful language')
 P3_END = getattr(_C, 'P3_END', ['I agree with you. / I see what you mean, but…', 'I think we both like… best, don’t we?'])
+if getattr(_C, 'PREFIX', '').startswith('ifge-'):      # cleared films and podcasts, as in build.py
+    sys.path.insert(0, os.path.join(ROOT, 'tools/ifge-media')); import apply as _cleared; _cleared.apply(UNITS, _C.PREFIX)
 PX = 12192000 / 1440            # one site pixel in EMU
 def X(v): return Emu(int(v * PX))
 def PTS(px): return Pt(px * 0.6667)
@@ -53,7 +55,7 @@ with sync_playwright() as p:
     src = open(os.path.join(HERE, 'build.py')).read()
     art_src = src[src.index('ART = {'):src.index('}\n', src.index('ART = {')) + 2]
     ns = {}; exec(art_src, ns)
-    br = p.chromium.launch(); pg = br.new_page(viewport={'width': 400, 'height': 400})
+    br = p.chromium.launch(executable_path=os.environ.get('IF_CHROMIUM') or None); pg = br.new_page(viewport={'width': 400, 'height': 400})
     for k, svg in ns['ART'].items():
         pg.set_content(f'<html><body style="margin:0;background:transparent">{svg.replace("<svg ", "<svg width=400 height=400 ")}</body></html>')
         ART[k] = io.BytesIO(pg.screenshot(omit_background=True, clip={'x': 0, 'y': 0, 'width': 400, 'height': 400}))
@@ -221,17 +223,17 @@ def deck(les, exn):
             for i, (q, a, w) in enumerate(b['items']):
                 y = 170 + i * 86
                 box(s, 54, y, 1320, 74); num(s, 76, y + 24, i + 1); text(s, 118, y, 760, 74, q, size=23, anchor=MSO_ANCHOR.MIDDLE)
-                tg = box(s, 890, y + 20, 90, 34, fill=GREEN if a else RED, line=None, radius=0.2); text(s, 0, 0, 0, 0, 'FACT' if a else 'MYTH', size=15, bold=True, color='FFFFFF', align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE, shape=tg)
+                tg = box(s, 890, y + 20, 90, 34, fill=GREEN if a else RED, line=None, radius=0.2); text(s, 0, 0, 0, 0, ('TRUE' if a else 'FALSE') if 'T (true)' in b['instr'] else 'FACT' if a else 'MYTH', size=15, bold=True, color='FFFFFF', align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE, shape=tg)
                 G.append([tg, text(s, 990, y, 375, 74, w, size=16, italic=True, color=GREY, anchor=MSO_ANCHOR.MIDDLE)])
             clicks(s, G)
         elif t == 'media':
-            kind = {'article': 'THE REAL ARTICLE', 'podcast': 'THE REAL PODCAST', 'video': 'THE REAL VIDEO'}[md['type']]
+            kind = {'article': 'THE REAL ARTICLE', 'podcast': 'THE REAL PODCAST', 'video': 'THE REAL FILM' if md.get('ok') else 'THE REAL VIDEO'}[md['type']]
             s = new(eb, b['title'], b['instr'], [('Scan or click', ''), ws])
             box(s, 54, 172, 920, 470); text(s, 90, 200, 860, 26, kind, size=14, bold=True, color=GOLD)
             tl = len(md['title']); text(s, 90, 236, 860, 200 if tl > 60 else 120, md['title'], size=42 if tl <= 45 else 34 if tl <= 60 else 30, font=HF, bold=True)
-            text(s, 90, 450 if tl > 60 else 370, 860, 30, md['src'], size=21, color=GREY)
+            text(s, 90, 450 if tl > 60 else 370, 860, 30, md['src'] + (' · Play ' + ' and '.join(f'{a // 60}:{a % 60:02d}–{z // 60}:{z % 60:02d}' for a, z in md['cl']) if md.get('cl') else ''), size=21, color=GREY)
             pb = box(s, 90, 560, 520, 56, fill=NAVY, line=None, radius=0.15)
-            text(s, 0, 0, 0, 0, '▶  ' + {'article': 'Open the article', 'podcast': 'Play the podcast', 'video': 'Play the video'}[md['type']], size=20, bold=True, color='FFFFFF', align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE, shape=pb)
+            text(s, 0, 0, 0, 0, '▶  ' + {'article': 'Open the article', 'podcast': 'Play the podcast', 'video': 'Play the film' if md.get('ok') else 'Play the video'}[md['type']], size=20, bold=True, color='FFFFFF', align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE, shape=pb)
             pb.click_action.hyperlink.address = md['url']
             box(s, 1000, 172, 374, 470, line='D9C48C', lw=2)
             import qrcode
@@ -436,6 +438,7 @@ if __name__ == '__main__':
         U = UM; od = os.path.join(OUT, f'Unit {U.UNIT["n"]}')
         if not SITE: os.makedirs(od, exist_ok=True)
         for les in U.LESSONS:
+            if os.environ.get('IF_CLEARED_ONLY') and not les['media'].get('ok'): continue
             exn = {bi: bi + 1 for bi in range(len(les['blocks']))}
             prs = deck(les, exn)
             # --site: the copy teachers on the Teacher plan download in IF Classroom → Teaching materials (lessons/<deck>/slides.pptx)

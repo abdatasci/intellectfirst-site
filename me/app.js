@@ -2323,14 +2323,16 @@
   }
   function ifgePod(pst, P) {
     if (!P.ok) { window.open(P.page, '_blank', 'noopener'); return; }
-    var m = ifgeLayer(pst, 'ifpod', '<div class="ifbox"><div class="ifhd"><span>🎧 ' + esc(P.title) + '<small>' + esc((P.src || 'Podcast') + (P.cl ? ' · ' + ifgePart(P)[0] : '')) + '</small></span><button class="ifx" data-x aria-label="Close">×</button></div>' +
-      (P.mp3 ? '<audio controls autoplay preload="auto" src="' + esc(P.mp3 + (P.cl ? '#t=' + P.cl[0].join(',') : '')) + '"></audio><div class="ifspd">Speed <button data-r="0.8">0.8×</button><button data-r="1" class="on">1×</button><button data-r="1.2">1.2×</button><button data-b>↺ 10 s</button></div>'
+    var ps = ifgePart(P), m = ifgeLayer(pst, 'ifpod', '<div class="ifbox"><div class="ifhd"><span>🎧 ' + esc(P.title) + '<small>' + esc((P.src || 'Podcast') + (ps.length === 1 ? ' · ' + ps[0] : '')) + '</small></span><button class="ifx" data-x aria-label="Close">×</button></div>' +
+      (P.mp3 ? '<audio controls autoplay preload="auto" src="' + esc(P.mp3 + (P.cl ? '#t=' + P.cl[0].join(',') : '')) + '"></audio><div class="ifspd">Speed <button data-r="0.8">0.8×</button><button data-r="1" class="on">1×</button><button data-r="1.2">1.2×</button><button data-b>↺ 10 s</button></div>' +
+        (ps.length > 1 ? '<div class="ifspd">' + ps.map(function (t, i) { return '<button data-p="' + i + '"' + (i ? '' : ' class="on"') + '>Part ' + (i + 1) + ' · ' + t + '</button>'; }).join('') + '</div>' : '')
         : '<p class="ifnote">This episode has no download on the BBC site. Play it on the BBC page:</p>') +
       '<p class="ifnote"><a href="' + esc(P.page) + '" target="_blank" rel="noopener">' + esc(P.pageT || 'The page of this episode') + '</a></p></div>',
       function (e) { var a = m && m.querySelector('audio'); if (!a) return; if (e.key === ' ') { if (a.paused) a.play(); else a.pause(); } else if (e.key === 'ArrowLeft') a.currentTime = Math.max(0, a.currentTime - 10); else if (e.key === 'ArrowRight') a.currentTime += 10; });
     m.addEventListener('click', function (e) {
       var a = m.querySelector('audio'), b = e.target.closest('button'); if (!a || !b) return;
       if (b.dataset.r) { a.playbackRate = +b.dataset.r; m.querySelectorAll('[data-r]').forEach(function (x) { x.classList.toggle('on', x === b); }); }
+      if (b.dataset.p) { var sp = a.playbackRate; a.src = P.mp3 + '#t=' + P.cl[+b.dataset.p].join(','); a.playbackRate = sp; a.play(); m.querySelectorAll('[data-p]').forEach(function (x) { x.classList.toggle('on', x === b); }); }
       if (b.hasAttribute('data-b')) a.currentTime = Math.max(0, a.currentTime - 10);
     });
   }

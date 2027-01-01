@@ -1911,22 +1911,24 @@
   var mPart = function (l, i) { return (l.cl || [])[i || 0] || [0, 0]; };
   var mUrl = function (l) { return l.type === 'video' ? 'https://www.youtube.com/watch?v=' + l.yt + (mPart(l)[0] > 3 ? '&t=' + mPart(l)[0] + 's' : '') : l.page; };
   var ytSrc = function (l, i) { var p = mPart(l, i); return esc('https://www.youtube-nocookie.com/embed/' + l.yt + '?rel=0&modestbranding=1&playsinline=1' + (p[0] ? '&start=' + p[0] : '') + (p[1] ? '&end=' + p[1] : '')); };
-  var mSrc = function (l) { var p = mPart(l); return l.mp3 + (p[1] ? '#t=' + p[0] + ',' + p[1] : ''); };
+  var mSrc = function (l, i) { var p = mPart(l, i); return l.mp3 + (p[1] ? '#t=' + p[0] + ',' + p[1] : ''); };
   var mmss = function (n) { return Math.floor(n / 60) + ':' + ('0' + n % 60).slice(-2); };
   var clipNote = function (l) {
     if (!l.cl) return '';
     if (l.cl.length < 2) return '<p class="small" style="text-align:center;margin-top:8px">Your part: ' + mmss(l.cl[0][0]) + ' to ' + mmss(l.cl[0][1]) + '</p>';
     return '<div class="mspd mparts">Play the parts in order ' + l.cl.map(function (p, i) { return '<button class="chip' + (i ? '' : ' on') + '" data-mp="' + i + '">Part ' + (i + 1) + ' · ' + mmss(p[0]) + '–' + mmss(p[1]) + '</button>'; }).join('') + '</div>';
   };
-  function bindParts(l) {   // a film with several cleared parts: each button plays one of them
+  function bindParts(l) {   // a film or podcast with several cleared parts: each button plays one of them
     $$('.mparts [data-mp]').forEach(function (b) { b.onclick = function () {
-      var box = b.closest('.mlesson, .peek'), f = box && box.querySelector('iframe'); if (!f) return;
-      f.src = ytSrc(l, +b.dataset.mp).replace(/&amp;/g, '&') + '&autoplay=1'; box.querySelectorAll('[data-mp]').forEach(function (x) { x.classList.toggle('on', x === b); });
+      var box = b.closest('.mlesson, .peek'), f = box && box.querySelector('iframe'), a = box && box.querySelector('audio'); if (!f && !a) return;
+      if (a) { var r = a.playbackRate; a.src = mSrc(l, +b.dataset.mp); a.playbackRate = r; a.play(); }
+      else f.src = ytSrc(l, +b.dataset.mp).replace(/&amp;/g, '&') + '&autoplay=1';
+      box.querySelectorAll('[data-mp]').forEach(function (x) { x.classList.toggle('on', x === b); });
     }; });
   }
   var mOut = function (l, again) { var yt = l.type === 'video'; return '<p style="text-align:center;margin:' + (again ? '0 0 8px' : '14px 0') + '"><a class="btn ' + (again ? 'ghost sm' : 'gold') + '" href="' + esc(mUrl(l)) + '" target="_blank" rel="noopener">' + (yt ? '🎬 ' : '🎧 ') + (again ? (yt ? 'Watch again' : 'Listen again') : (yt ? 'Watch on YouTube' : 'Listen on the BBC page')) + '</a></p>' + (again ? '' : '<p class="small" style="text-align:center;color:var(--muted)">It opens in a new tab. Then come back here for the questions.</p>'); };
   function drawEx(e) {
-    var v = view(), peek = (L.l.type === 'video' || L.l.type === 'podcast') && !L.l.ok ? mOut(L.l, 1) : L.l.type === 'video' ? '<details class="peek" id="mpk"><summary>Watch again</summary><div class="mframe" data-src="' + ytSrc(L.l) + '"></div>' + clipNote(L.l) + '</details>' : L.l.type === 'podcast' && L.l.mp3 ? '<details class="peek"><summary>🎧 Listen again</summary><audio class="maud" controls preload="none" src="' + esc(mSrc(L.l)) + '" style="width:100%;margin-top:8px"></audio></details>' : L.l.type === 'article' ? '<p style="text-align:center;margin:0 0 8px"><a class="btn ghost sm" href="' + esc(L.l.url) + '" target="_blank" rel="noopener">📰 Open the article again</a></p>' : L.l.type === 'reading' ? '<details class="peek"><summary>📖 Look at the text</summary><div class="txt">' + paras(L.l.text) + '</div></details>' : L.l.type === 'listen' ? '<p style="text-align:center;margin:0 0 8px"><button class="btn ghost sm" id="replay">🎧 Listen again</button></p>' : '';
+    var v = view(), peek = (L.l.type === 'video' || L.l.type === 'podcast') && !L.l.ok ? mOut(L.l, 1) : L.l.type === 'video' ? '<details class="peek" id="mpk"><summary>Watch again</summary><div class="mframe" data-src="' + ytSrc(L.l) + '"></div>' + clipNote(L.l) + '</details>' : L.l.type === 'podcast' && L.l.mp3 ? '<details class="peek"><summary>🎧 Listen again</summary><audio class="maud" controls preload="none" src="' + esc(mSrc(L.l)) + '" style="width:100%;margin-top:8px"></audio>' + clipNote(L.l) + '</details>' : L.l.type === 'article' ? '<p style="text-align:center;margin:0 0 8px"><a class="btn ghost sm" href="' + esc(L.l.url) + '" target="_blank" rel="noopener">📰 Open the article again</a></p>' : L.l.type === 'reading' ? '<details class="peek"><summary>📖 Look at the text</summary><div class="txt">' + paras(L.l.text) + '</div></details>' : L.l.type === 'listen' ? '<p style="text-align:center;margin:0 0 8px"><button class="btn ghost sm" id="replay">🎧 Listen again</button></p>' : '';
     var body = '';
     var vis = (e.pic ? '<div class="qpic">' + PIC(e.pic, 'pic big') + '</div>' : '') + (e.scene ? scene(e.scene) : '');
     var sayBtn = e.say || e.listen ? ' <button class="say" style="width:38px;height:38px;font-size:16px;vertical-align:middle" id="sq" aria-label="Listen">🔊</button>' : '';

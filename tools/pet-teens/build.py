@@ -37,6 +37,11 @@ CFG = dict(PREFIX='pet-teens', BOOK='b-pet-teens', LEVEL_LINE='B1+ · PET · age
                      '   adaptations of CC BY 4.0 articles (credited). All questions are IF Academy\'s own. */\n'))
 if os.path.exists(os.path.join(HERE, 'course.py')): CFG.update({k: v for k, v in vars(_load('course.py')).items() if k.isupper()})
 
+# cleared films and podcasts of the earlier adult lessons (ifge-*): see tools/ifge-media/apply.py
+if CFG['PREFIX'].startswith('ifge-') and os.path.exists(os.path.join(ROOT, 'tools/ifge-media/apply.py')):
+    sys.path.insert(0, os.path.join(ROOT, 'tools/ifge-media')); import apply as _cleared; _cleared.apply(UNITS, CFG['PREFIX'])
+TF = lambda b: 'T (true)' in b['instr']          # a true / false task, not Myth or fact?
+
 def b64(path, mime):
     return f'data:{mime};base64,' + base64.b64encode(open(path, 'rb').read()).decode()
 
@@ -220,13 +225,14 @@ def slides_for(les, exn):
                     rows.append(f'<div class="card row" style="font-size:23px;padding:10px 18px"><span class="n">{i + 1}</span><span>{e(pre)}<span style="position:relative"><span class="gap" style="min-width:{len(a) * 12 + 36}px"></span><span{k(i + 1)} class="ans" style="position:absolute;left:10px;bottom:9px;white-space:nowrap">{e(a)}</span></span>{e(post)}</span></div>')
             add(shead(eb, b['title'], b['instr'] + ' Say the whole sentence before the click.', [('8 min', ''), ('✓ Answers on click', 'gr'), ws]) + f'<div class="body" style="margin-top:10px">{bank}{"".join(rows)}</div>')
         elif t == 'tf':
-            rows = ''.join(f'<div class="card row" style="font-size:24px"><span class="n">{i + 1}</span><span style="flex:1">{e(s)}</span><span{k(i + 1)}><span class="tag{"" if a else " no"}">{"FACT" if a else "MYTH"}</span><span class="why">{e(w)}</span></span></div>' for i, (s, a, w) in enumerate(b['items']))
+            rows = ''.join(f'<div class="card row" style="font-size:24px"><span class="n">{i + 1}</span><span style="flex:1">{e(s)}</span><span{k(i + 1)}><span class="tag{"" if a else " no"}">{("TRUE" if a else "FALSE") if TF(b) else "FACT" if a else "MYTH"}</span><span class="why">{e(w)}</span></span></div>' for i, (s, a, w) in enumerate(b['items']))
             add(shead(eb, b['title'], b['instr'], [('4 min', ''), ('✓ Answers on click', 'gr'), ws]) + f'<div class="body">{rows}</div>')
         elif t == 'media':
-            kind = {'article': '📰 The real article', 'podcast': '🎧 The real podcast', 'video': '🎬 The real video'}[md['type']]
-            play = {'article': 'Open the article', 'podcast': 'Play the podcast here', 'video': 'Play the video here'}[md['type']]
+            kind = {'article': '📰 The real article', 'podcast': '🎧 The real podcast', 'video': '🎬 The real film' if md.get('ok') else '🎬 The real video'}[md['type']]
+            play = {'article': 'Open the article', 'podcast': 'Play the podcast here', 'video': 'Play the film here' if md.get('ok') else 'Play the video here'}[md['type']]
+            part_ = ' · Play ' + ' and '.join(f'{a // 60}:{a % 60:02d}–{z // 60}:{z % 60:02d}' for a, z in md['cl']) if md.get('cl') else ''
             add(shead(eb, b['title'], b['instr'], [('Scan or click', ''), ws]) +
-                f'<div class="body media"><div class="card mbox"><div class="kind">{kind}</div><h2>{e(md["title"])}</h2><div class="src">{e(md["src"])}</div>'
+                f'<div class="body media"><div class="card mbox"><div class="kind">{kind}</div><h2>{e(md["title"])}</h2><div class="src">{e(md["src"] + part_)}</div>'
                 f'<div class="play"><i>▶</i>{play}: the button at the bottom of the slide</div></div>'
                 f'<div class="card qrc"><img src="{qr(md["url"])}"><p>Scan or click to {"read" if md["type"] == "article" else "watch" if md["type"] == "video" else "listen"}</p><u>{e(md["short"])}</u></div></div>')
             M['video' if md['type'] in ('video', 'podcast') else 'article'].append(len(S))
@@ -523,7 +529,7 @@ def worksheet(les, exn):
         elif t == 'tf':
             rows = ''.join(f'<tr><td style="width:6mm"><b>{i + 1}</b></td><td>{e(s)}</td><td style="width:16mm;text-align:center"><span class="bx"></span></td><td style="width:16mm;text-align:center"><span class="bx"></span></td></tr>' for i, (s, a, w) in enumerate(b['items']))
             out.append(sec(no, b['title'], b['ex'], b['instr'], f'<table><tr><th></th><th>Statement</th><th style="text-align:center">Before</th><th style="text-align:center">After</th></tr>{rows}</table>'))
-            key.append((no, b['title'], ' · '.join(f'{i + 1} {"F" if a else "M"} ({w})' for i, (s, a, w) in enumerate(b['items']))))
+            key.append((no, b['title'], ' · '.join(f'{i + 1} {("T" if a else "F") if TF(b) else "F" if a else "M"}' + (f' ({w})' if w else '') for i, (s, a, w) in enumerate(b['items']))))
         elif t == 'media':
             act = {'article': 'Scan the code on page 1 to read the original article at home. It is free and written for young people.',
                    'podcast': 'Scan the code on page 1. The podcast is about six minutes long. Listen once for the main idea.',
@@ -637,7 +643,7 @@ def worksheet(les, exn):
     for item in key:
         no, title, txt = item[0], item[1], item[2]
         kk += f'<div class="it"><b>{no}</b> &nbsp;<b style="color:#1A2744">{e(title)}</b><br>' + (e(txt) if txt else f'<div class="model">{e(item[3])}</div>') + '</div>'
-    kk += f'<div class="it"><b>Media</b><br>{e(md["title"])} · {e(md["src"])} · {e(md["url"])}' + (f' · BBC page: {e(md["page"])}' if md.get('page') else '') + '</div></div>'
+    kk += f'<div class="it"><b>Media</b><br>{e(md["title"])} · {e(md["src"])} · {e(md["url"])}' + (f' · BBC page: {e(md["page"])}' if md.get('page') and not md.get('ok') else '') + '</div></div>'
     out.append(kk)
     return f'<!doctype html><html><head><meta charset="utf-8"><style>{WCSS}</style></head><body>{"".join(out)}</body></html>'
 
@@ -669,6 +675,11 @@ def app_course():
             if md['type'] == 'article':
                 txt = [b for b in B if b['t'] == 'text'][0]
                 lessons.append({'id': n + 'r', 'type': 'reading', 'title': f'{n} Reading: {txt["title"]}', 'text': '\n\n'.join(p[1] for p in txt['paras']) + '\n\n' + txt['credit'], 'ex': tf + mc + les.get('app_ex', [])})
+            elif md.get('ok'):
+                pod = md['type'] == 'podcast'     # the id stays the one the lesson always had ('l' or 'w'), so a tick made before the change stays
+                lessons.append({'id': n + md['aid'], 'type': md['type'], 'title': f'{n} {"Podcast" if pod else "Film"}: {md["title"]}', **({'page': md['page'], 'mp3': md['mp3'], 'series': md['series']} if pod else {'yt': md['yt']}), 'ok': 1, **({'cl': md['cl']} if md.get('cl') else {}),
+                                'src': md['src'], 'intro': md['src'] + '. ' + ('Listen once for the main idea, then again for the questions.' if pod else 'Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.'),
+                                'ex': tf + mc + les.get('app_ex', [])})
             elif md['type'] == 'podcast' and not md.get('yt'):
                 # a BBC episode with no YouTube copy: it plays on the BBC page (or from its MP3 when we have the link)
                 lessons.append({'id': n + 'l', 'type': 'podcast', 'title': f'{n} Podcast: {md["title"]}', 'page': md['page'], **({'mp3': md['mp3']} if md.get('mp3') else {}),
@@ -718,8 +729,9 @@ def main():
     global U
     idx_p = os.path.join(ROOT, 'lessons/index.json'); idx = json.load(open(idx_p))
     media_p = os.path.join(ROOT, 'lessons/ifge-media.json'); media = json.load(open(media_p))
+    done = []
     with sync_playwright() as p:
-        br = p.chromium.launch()
+        br = p.chromium.launch(executable_path=os.environ.get('IF_CHROMIUM') or None)
         sp = br.new_page(viewport={'width': 1440, 'height': 810}, device_scale_factor=2)
         wp = br.new_page()
         only = set(sys.argv[1:])
@@ -727,6 +739,7 @@ def main():
           if only and UM.UNIT['n'] not in only: continue
           U = UM
           for les in UM.LESSONS:
+            if os.environ.get('IF_CLEARED_ONLY') and not les['media'].get('ok'): continue
             deck = CFG['PREFIX'] + '-' + les['id']; out = os.path.join(ROOT, 'lessons', deck)
             exn = {}; n = 0
             for bi, b in enumerate(les['blocks']):
@@ -753,16 +766,23 @@ def main():
                 if d['id'] == deck: decks[i] = entry; break
             else: decks.append(entry)
             md = les['media']; m = {}
-            if md['type'] == 'podcast' and not md.get('yt'):
+            if md.get('ok'): m[md['type']] = {**({'yt': md['yt'], 'src': md['src']} if md['type'] == 'video' else {'page': md['page'], 'mp3': md['mp3'], 'series': md['series'], 'src': md['src']}), 'slides': M['video'], 'title': md['title'], 'ok': 1, **({'cl': md['cl']} if md.get('cl') else {})}
+            elif md['type'] == 'podcast' and not md.get('yt'):
                 m['podcast'] = {'page': md['page'], **({'mp3': md['mp3']} if md.get('mp3') else {}), 'slides': M['video'], 'title': md['title'], 'series': md.get('series', '6 Minute English')}
             elif md['type'] in ('video', 'podcast'):
                 m['video'] = {'yt': md['yt'], 'slides': M['video'], 'title': md['title'], 'src': 'BBC Learning English · YouTube' if md['type'] == 'podcast' else 'TED-Ed · YouTube'}
             else:
                 m['article'] = {'url': md['url'], 'slides': M['article'], 'title': md['title']}
             if M.get('words'): m['words'] = M['words']
-            media[deck] = m
+            media[deck] = m; done.append(deck)
             print(deck, cnt, 'slides', steps, 'clicks', npages, 'student pages', len(PdfReader(os.path.join(priv, 'key.pdf')).pages), 'key pages', flush=True)
         br.close()
+    # several courses may be built at the same time: read both files again and put only this run's lessons into them
+    import fcntl; lock = open('/tmp/if-build.lock', 'w'); fcntl.flock(lock, fcntl.LOCK_EX)
+    new = {d['id']: d for d in (idx['decks'] if isinstance(idx, dict) else idx) if d['id'] in done}
+    idx = json.load(open(idx_p)); decks = idx['decks'] if isinstance(idx, dict) else idx
+    decks[:] = [new.pop(d['id'], d) for d in decks] + list(new.values())
+    now = json.load(open(media_p)); now.update({k: media[k] for k in done}); media = now
     json.dump(idx, open(idx_p, 'w'), ensure_ascii=False, separators=(',', ':'))
     open(media_p, 'w').write(json.dumps(media, ensure_ascii=False, indent=0) + '\n')
     app_course()
