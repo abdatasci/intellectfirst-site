@@ -429,11 +429,23 @@
   /* ---------------- questions ---------------- */
   var BTN = ['#ff4fa3', '#3d8bfd', '#22c55e', '#ff9a3c'];
   /* One question card. head: the small line on top; done(ok) runs after the answer has been shown. */
+  // Illustration selection is presentation-only; never expose the correct answer as alternative text.
+  var PIC_KEYS = {"🐱":"cat","🐶":"dog","🐟":"fish","🐦":"bird","🐴":"horse","🐮":"cow","🦆":"duck","🐸":"frog","🐒":"monkey","🐘":"elephant","🦒":"giraffe","🦁":"lion","🐯":"tiger","🐍":"snake","🐭":"mouse","🐑":"sheep","🐐":"goat","🐊":"crocodile","🕷️":"spider","🐻":"bear","🍎":"apple","🍌":"banana","🍊":"orange","🍇":"grapes","🍋":"lemon","🍐":"pear","🍰":"cake","🍞":"bread","🥚":"egg","🥛":"milk","🧃":"juice","🍕":"pizza","🍔":"burger","🍟":"chips","🍦":"icecream","🍫":"chocolate","🥕":"carrot","🍅":"tomato","🥪":"sandwich","🍚":"rice","🪁":"kite","🪆":"doll","🤖":"robot","🚗":"car","🚌":"bus","🚲":"bike","🚆":"train","✈️":"plane","🚚":"lorry","📖":"book","🖊️":"pen","✏️":"pencil","🎒":"bag","💻":"computer","🕐":"clock","📱":"phone","🎹":"piano","🎩":"hat","👟":"shoe","👗":"dress","👖":"jeans","🧦":"sock","👓":"glasses","🧥":"jacket","☀️":"sun","🌳":"tree","🌸":"flower","🏠":"house","🏫":"school","🛏️":"bed","🪑":"chair","🚪":"door","🪟":"window","👁️":"eye","👂":"ear","👃":"nose","👄":"mouth","✋":"hand","🦶":"foot","👶":"baby","👦":"boy","👧":"girl","👨":"man","👩":"woman","🦘":"kangaroo","🐬":"dolphin","🐋":"whale","🦇":"bat","🦜":"parrot","🐼":"panda","🐧":"penguin","🐰":"rabbit","🐔":"chicken","🐝":"bee","🦋":"butterfly","🐌":"snail","🦈":"shark","🐙":"octopus","🐫":"camel","🧀":"cheese","🍲":"soup","🍍":"pineapple","🍉":"watermelon","🥥":"coconut","🥔":"potato","🌭":"sausage","🍬":"candy","🚁":"helicopter","🏍️":"motorbike","🚕":"taxi","🚢":"ship","🚜":"tractor","🚀":"rocket","🧣":"scarf","🧤":"gloves","👢":"boots","☂️":"umbrella","🎁":"present","🎈":"balloon","🗺️":"map","🎟️":"ticket","⛺":"tent","💡":"lamp","🔦":"torch","💊":"medicine","🌙":"moon","⭐":"star","🌧️":"rain","❄️":"snow","☁️":"cloud","🌈":"rainbow","⛰️":"mountain","🏖️":"beach","🏝️":"island","🏞️":"river","🌲":"forest","🏥":"hospital","📚":"library","🎬":"cinema","🏦":"bank","🌉":"bridge","🚉":"station","🎪":"circus","🦓":"zoo","🧑‍🌾":"farmer","🧑‍🍳":"cook","🏴‍☠️":"pirate","👮":"police","🧑‍🏫":"teacher","🤡":"clown","🏊":"swimming","⛸️":"skating","🎣":"fishing","💃":"dancing","🎤":"singing","🧗":"climbing","😴":"sleeping","🍳":"cooking","😋":"hungry","🥤":"thirsty","🥶":"cold","✉️":"letter","🌬️":"wind","🥵":"hot","🍃":"leaf","🧑‍🚀":"astronaut","🧑‍✈️":"pilot","🧑‍🚒":"firefighter","🪐":"planet","🌋":"volcano","🏜️":"desert","⛈️":"storm","🏛️":"museum","🛫":"airport","🏨":"hotel","🏰":"castle","🌍":"globe","📏":"ruler","✂️":"scissors","🔑":"key","💍":"ring","⌚":"watch","👑":"crown","⛷️":"skiing","🚴":"ridingabike","🧅":"onion","🦉":"owl","🧊":"ice","😮":"surprised","🏀":"basketball","🤒":"ill","🥱":"bored","🥁":"drum","🛋️":"sofa"};
+  var PIC_ALIASES = {"icecream":"icecream","shoe":"shoes","sock":"socks","shirt":"tshirt","jeans":"trousers","eye":"eyes","ear":"ears","hand":"hands","foot":"foot","ridingabike":"ridebike","swimming":"swim","singing":"sing","dancing":"dance"};
+  function visualPic(key, alt) {
+    var name = String(key || '').toLowerCase().replace(/\s+/g,'');
+    name = PIC_ALIASES[name] || name;
+    if (window.KQ_ART && KQ_ART.picNames.indexOf(name) >= 0) {
+      return '<img class="if-question-image" src="' + KQ_ART.pic(name, 240) + '" alt="' + esc(alt) + '">';
+    }
+    if (window.IFX_PIC && IFX_PIC.has(name)) return IFX_PIC(name, 'if-question-image', alt);
+    return '';
+  }
   function showQ(q, head, done) {
     var m = String(q.p).match(/^((?:\p{Extended_Pictographic}|\p{Emoji_Presentation}|‍|️)+)\s*(.*)$/u);
     $('#qh').textContent = head;
-    $('#qp').innerHTML = m ? '<span class="em">' + esc(m[1]) + '</span>' + esc(m[2]) : esc(q.p);
-    $('#qo').innerHTML = q.o.map(function (o, i) { return '<button data-i="' + i + '"' + (/[\p{L}\p{N}]/u.test(o) ? '' : ' class="pic"') + ' style="background:' + BTN[i % 4] + '">' + esc(o) + '</button>'; }).join('');
+    $('#qp').innerHTML = m ? (/^What is it\?$/i.test(m[2].trim()) && visualPic(q.o[q.a], 'Vocabulary picture') || '<span class="em">' + esc(m[1]) + '</span>') + esc(m[2]) : esc(q.p);
+    $('#qo').innerHTML = q.o.map(function (o, i) { return '<button data-i="' + i + '"' + (/[\p{L}\p{N}]/u.test(o) ? '' : ' class="pic"') + ' style="background:' + BTN[i % 4] + '">' + (PIC_KEYS[o] && visualPic(PIC_KEYS[o], 'Picture ' + (i + 1)) || esc(o)) + '</button>'; }).join('');
     $('#q').style.display = 'flex'; if (q.say) say(q.say);
     $('#qs').onclick = function () { say(q.say || q.p); };
     var fin = false;
@@ -507,6 +519,7 @@
     $('#chars').innerHTML = DRIVERS.map(function (d) { return '<button class="ch' + (d === ME ? ' on' : '') + '" data-d="' + d.id + '">' + { cat: '🐱', bunny: '🐰', bear: '🐻', fox: '🦊', panda: '🐼', frog: '🐸' }[d.id] + ' ' + d.name + '</button>'; }).join('');
     $('#modes').innerHTML = [['free', '🏎️ Race first', 'Just drive. English comes after the race.'], ['quiz', '🎁 Quiz race', 'Answer at the gift boxes for a turbo.'], ['online', '🌍 Online race', 'Race against other students\' runs.'], ['live', '👥 Live race', 'Race friends right now with a PIN.']].map(function (m) { return '<button class="ch md' + (MODE === m[0] ? ' on' : '') + '" data-m="' + m[0] + '">' + m[1] + '<small>' + m[2] + '</small></button>'; }).join('') + '<button class="ch md' + (NARR_ON ? ' on' : '') + '" id="narr">' + (NARR_ON ? '🎙 Narrator on' : '🔇 Narrator off') + '<small>The voice that talks about your race.</small></button>';
     [].forEach.call(document.querySelectorAll('[data-m]'), function (b) { b.onclick = function () { if (MODE === 'live' && b.dataset.m !== 'live' && window.KLIVE) KLIVE.leave(); MODE = b.dataset.m; SAVE.mode = MODE; store.set('ifkart', SAVE); $('#msg').textContent = ''; showMenu(); }; });
+    [].forEach.call(document.querySelectorAll('[data-l],[data-d],[data-m],#narr'), function (b) { b.setAttribute('aria-pressed', String(b.classList.contains('on'))); });
     $('#go').style.display = MODE === 'live' ? 'none' : ''; $('#livebox').style.display = MODE === 'live' ? '' : 'none'; if (MODE === 'live' && window.KLIVE) KLIVE.menu();
     $('#narr').onclick = function () { NARR_ON = !NARR_ON; SAVE.narr = NARR_ON ? 1 : 0; store.set('ifkart', SAVE); showMenu(); };
     $('#how').innerHTML = 'Phone: ◀ ▶ to steer, the kart drives by itself, Brake and Drift on the right. Computer: arrow keys, Space to drift.<br>' + (MODE === 'live' ? 'One person hosts and gets a PIN. Everybody else types the PIN and you all race at the same moment, each on your own phone. After 3 laps: a pit stop with 5 questions for 💎.' : MODE === 'online' ? 'You race against real runs by other students at this level (🌍). Your own run is saved for them to race against. After 3 laps: a pit stop with 5 questions for 💎.' : MODE === 'free' ? 'Drive through the 🎁 gift boxes for a turbo. Hold Drift in a turn for a boost. After 3 laps: a pit stop with 5 questions for 💎.' : 'Right answer = turbo and a 💎. Wrong answer = your kart spins. 3 laps — try to finish first!');
@@ -532,7 +545,7 @@
   $('#pause').onclick = function () { if (MODE === 'live' && window.KLIVE) KLIVE.leave(); showMenu(); };
 
   /* ---------------- input ---------------- */
-  addEventListener('keydown', function (e) { keys[e.key] = true; if (e.key === ' ' || e.key.indexOf('Arrow') === 0) e.preventDefault(); });
+  addEventListener('keydown', function (e) { if (paused || !document.body.classList.contains('racing') || (e.target.closest && e.target.closest('button,input,select,a,textarea'))) return; keys[e.key] = true; if (e.key === ' ' || e.key.indexOf('Arrow') === 0) e.preventDefault(); });
   addEventListener('keyup', function (e) { keys[e.key] = false; });
   function hold(id, k) { var b = $('#' + id); var on = function (e) { e.preventDefault(); touch[k] = 1; b.classList.add('on'); }, off = function (e) { e.preventDefault(); touch[k] = 0; b.classList.remove('on'); }; b.addEventListener('pointerdown', on); b.addEventListener('pointerup', off); b.addEventListener('pointerleave', off); b.addEventListener('pointercancel', off); }
   hold('left', 'l'); hold('right', 'r'); hold('brake', 'brake'); hold('drift', 'drift');

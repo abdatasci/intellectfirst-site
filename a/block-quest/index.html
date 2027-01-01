@@ -2,16 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>IF Block Quest · IF Academy</title>
 <meta name="description" content="IF Block Quest: 3D English games for kids, teens and adults — build your avatar, then Word Mine, Grammar Obby and Tower Climb, from Starters to C2.">
-<meta name="theme-color" content="#0b1f3a">
+<meta name="theme-color" content="#101B32">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&display=swap">
 <style>
   :root{--navy:#0b1f3a;--gold:#c9a24e;--ink:#1b2333;--ok:#1f9d55;--bad:#d64545}
   *{box-sizing:border-box}
-  html,body{margin:0;height:100%;overflow:hidden;background:#0b1f3a;font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;color:#fff;-webkit-user-select:none;user-select:none;touch-action:none;overscroll-behavior:none}
+  html,body{margin:0;height:100%;overflow:hidden;background:#0b1f3a;font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;color:#fff;-webkit-user-select:none;user-select:none;touch-action:auto;overscroll-behavior:none}
   #c{position:fixed;inset:0;width:100%;height:100%;display:block}
   .hud{position:fixed;top:10px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:5;pointer-events:none}
   .hud span{background:rgba(11,31,58,.82);border:1px solid rgba(255,255,255,.15);padding:8px 14px;border-radius:999px;font-weight:800;font-size:15px;white-space:nowrap}
@@ -68,8 +68,9 @@
   .hint{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);font-size:13px;opacity:.8;z-index:5;text-align:center;pointer-events:none}
   @media (pointer:coarse){.hint{display:none}}
 </style>
+<link rel="stylesheet" href="/a/_shared/arcade-visual.css?v=1">
 </head>
-<body data-no-nav>
+<body data-no-nav data-if-arcade="block">
 <canvas id="c"></canvas>
 <div class="top-l"><button id="home" title="Home">🏠</button><button id="menu" title="Menu">☰ Menu</button></div>
 <div class="hud" id="hud"></div>
@@ -81,12 +82,11 @@
 
 <div class="screen" id="start">
   <div class="card">
-    <h1>IF Block Quest</h1>
-    <p class="sub">3D English games for kids, teens and adults — build your avatar, then mine, run and climb.</p>
+    <a class="if-toplink" hidden href="/app/#/games">← All games</a><script>if(window.top===window)document.currentScript.previousElementSibling.hidden=false;</script><header class="if-hero"><div><span class="if-eyebrow">IF Arcade · Adventure</span><h1>IF Block Quest</h1><p class="sub">Build your avatar, explore new worlds, and solve English challenges.</p></div><svg aria-hidden="true" viewBox="0 0 300 160" xmlns="http://www.w3.org/2000/svg"><path d="M5 122 149 42 295 114 150 157Z" fill="#152b48"/><g stroke="#112942" stroke-width="3" stroke-linejoin="round"><path d="M29 94l56-31 50 24-55 33z" fill="#83d8b7"/><path d="M29 94v27l51 24v-25z" fill="#438470"/><path d="M80 120l55-33v27l-55 31z" fill="#2c5e63"/><path d="M116 71l61-35 61 30-58 35z" fill="#f4ce79"/><path d="M116 71v37l64 32v-39z" fill="#bd873d"/><path d="M180 101l58-35v39l-58 35z" fill="#996332"/><path d="M208 47l32-19 31 16-32 19z" fill="#bff3fb"/><path d="M208 47v35l31 15V63z" fill="#498bbb"/><path d="M239 63l32-19v37l-32 16z" fill="#306297"/><path d="M144 27l20-13 22 11-21 13z" fill="#d2fff9"/><path d="M144 27v25l21 12V38z" fill="#77d8dd"/><path d="M165 38l21-13v25l-21 14z" fill="#238b98"/></g><path d="M93 42l8 13 14 2-12 9 4 14-14-8-13 8 4-14-12-9 15-2z" fill="#ffe49d"/><path d="M52 32v14M45 39h14M247 12v13M240 18h14" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg></header>
     <div class="grid2">
-      <button class="mode on" data-mode="mine"><span class="ic">⛏️</span><b>Word Mine</b><small>Explore a block island. Find the glowing word blocks, mine them and answer to collect gems.</small></button>
-      <button class="mode" data-mode="obby"><span class="ic">🏃</span><b>Grammar Obby</b><small>A parkour course in the sky. Jump onto the platform with the right answer — wrong ones fall!</small></button>
-      <button class="mode" data-mode="tower"><span class="ic">🗼</span><b>Tower Climb</b><small>Climb the obby tower: dodge red kill bricks, bounce on green pads, grab coins and answer at every checkpoint.</small></button>
+      <button class="mode on" data-mode="mine"><span class="ic"><svg aria-hidden="true" viewBox="0 0 160 72"><rect width="160" height="72" rx="12" fill="#183c50"/><path d="M8 62l22-26 24 11 22-32 30 33 22-13 24 27" fill="#286470"/><path d="M34 24l16-10 17 10-17 11zM34 24v21l16 11V35zM50 35l17-11v20L50 56z" fill="#90f2e5" stroke="#14384c" stroke-width="2"/><path d="M106 18L77 46" stroke="#f2d394" stroke-width="8" stroke-linecap="round"/><path d="M91 15Q113 5 132 28L126 33Q112 20 94 24Z" fill="#b8d5e7" stroke="#15324a" stroke-width="2"/><circle cx="14" cy="12" r="2" fill="#e8b94f"/><circle cx="140" cy="14" r="3" fill="#e8b94f"/></svg></span><b>Word Mine</b><small>Explore a block island. Find the glowing word blocks, mine them and answer to collect gems.</small></button>
+      <button class="mode" data-mode="obby"><span class="ic"><svg aria-hidden="true" viewBox="0 0 160 72"><rect width="160" height="72" rx="12" fill="#277c9d"/><circle cx="127" cy="14" r="10" fill="#ffe5aa"/><path d="M8 19q8-10 15 0q11-8 20 5H8zM95 38q10-11 20 0q12-8 22 5H95z" fill="#c7eef2"/><g stroke="#16384c" stroke-width="2"><path d="M16 53l31-13 32 13-31 13z" fill="#f4df91"/><path d="M16 53v8l32 11v-6z" fill="#bd9352"/><path d="M48 66l31-13v8L48 72z" fill="#8a6f42"/><path d="M74 32l28-12 28 12-28 12z" fill="#b8ffee"/><path d="M74 32v9l28 12v-9z" fill="#5bbfae"/><path d="M102 44l28-12v9l-28 12z" fill="#278c86"/></g><path d="M65 19q11-12 24 0" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="3 7"/><path d="M62 15l4-9 4 9-4 3z" fill="#fff1ab"/></svg></span><b>Grammar Parkour</b><small>A parkour course in the sky. Jump onto the platform with the right answer — wrong ones fall!</small></button>
+      <button class="mode" data-mode="tower"><span class="ic"><svg aria-hidden="true" viewBox="0 0 160 72"><rect width="160" height="72" rx="12" fill="#243a66"/><g stroke="#142b4b" stroke-width="2"><path d="M47 61l34-14 34 14-34 11z" fill="#e8b94f"/><path d="M63 43l18-8 18 8v22l-18 7-18-7z" fill="#48b7bd"/><path d="M63 43l18 8 18-8M81 51v21" fill="none"/><path d="M54 33l27-12 27 12-27 12z" fill="#95f2dd"/><path d="M54 33v8l27 10v-6z" fill="#3ba89d"/><path d="M81 45l27-12v8L81 51z" fill="#257f7d"/><path d="M68 13l13-6 13 6v22l-13 6-13-6z" fill="#e8b94f"/><path d="M68 13l13 6 13-6M81 19v22" fill="none"/></g><path d="M80 9V2l20 3-20 8" fill="#ffe6ad"/><path d="M28 34v-9m-4 4 4-4 4 4M132 45v-13m-4 4 4-4 4 4" stroke="#c5f8ee" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg></span><b>Tower Climb</b><small>Climb the obby tower: dodge red kill bricks, bounce on green pads, grab coins and answer at every checkpoint.</small></button>
     </div>
     <a class="bay" href="bay/"><b>New: Builders’ Bay</b><span>A storm broke the bay. Talk to the people, find the blocks, and build what they need.</span></a>
     <div class="lv" id="levels"></div>
@@ -124,6 +124,6 @@
 <script src="/a/kids-quest/content.js?v=3"></script>
 <script src="/a/_shared/look3d.js?v=1"></script>
 <script src="/a/_shared/speech.js?v=1"></script>
-<script src="game.js?v=11"></script>
+<script src="game.js?v=12"></script>
 </body>
 </html>

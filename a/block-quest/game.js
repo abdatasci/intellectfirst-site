@@ -144,7 +144,7 @@
 
   /* ---------------- input: keyboard, mouse drag, joystick ---------------- */
   var keys = {}, joy = { x: 0, y: 0 }, yaw = 0, pitch = 0.32, wantJump = false, wantMine = false;
-  window.addEventListener('keydown', function (e) { keys[e.code] = true; if (e.code === 'Space') { wantJump = true; e.preventDefault(); } if (e.code === 'KeyE') wantMine = true; });
+  window.addEventListener('keydown', function (e) { if (paused || !G || (e.target.closest && e.target.closest('button,input,select,a,textarea,summary'))) return; keys[e.code] = true; if (e.code === 'Space') { wantJump = true; e.preventDefault(); } if (e.code === 'KeyE') wantMine = true; });
   window.addEventListener('keyup', function (e) { keys[e.code] = false; });
   var drag = null;
   canvas.addEventListener('pointerdown', function (e) { drag = { x: e.clientX, y: e.clientY, id: e.pointerId }; });
@@ -526,16 +526,16 @@
     var lvb = function (l) { var b = SAVE['mine:' + l] || SAVE['obby:' + l] || SAVE['tower:' + l]; return '<button data-lv="' + l + '" class="' + (l === LEVEL ? 'on' : '') + '">' + l + (b ? ' <small>★</small>' : '') + '</button>'; };
     $('#levels').innerHTML = '<span class="lvh">🧒 Kids</span>' + KIDS.map(lvb).join('') + '<span class="lvh">🎧 Teens &amp; adults</span>' + LEVELS.map(lvb).join('');
     avatarPanel();
-    [].forEach.call(document.querySelectorAll('[data-lv]'), function (b) { b.onclick = function () { LEVEL = b.dataset.lv; showMenu(); }; });
+    [].forEach.call(document.querySelectorAll('[data-lv]'), function (b) { b.setAttribute('aria-pressed', String(b.dataset.lv === LEVEL)); b.onclick = function () { LEVEL = b.dataset.lv; showMenu(); }; });
     courseMenu();
-    [].forEach.call(document.querySelectorAll('.mode'), function (b) { b.classList.toggle('on', b.dataset.mode === MODE); b.onclick = function () { MODE = b.dataset.mode; showMenu(); }; });
+    [].forEach.call(document.querySelectorAll('.mode'), function (b) { b.classList.toggle('on', b.dataset.mode === MODE); b.setAttribute('aria-pressed', String(b.dataset.mode === MODE)); b.onclick = function () { MODE = b.dataset.mode; showMenu(); }; });
   }
   function avatarPanel() {
     var el = $('#avatar'); if (!el) return;
     var hex = function (n) { return '#' + ('00000' + n.toString(16)).slice(-6); }, HATS = { hair: '💇 Hair', cap: '🧢 Cap', crown: '👑 Crown', headphones: '🎧 Headphones', beanie: '🧶 Beanie', none: '🙂 Short hair' };
     var row = function (k, label) { return '<div class="avr"><b>' + label + '</b>' + AV_OPT[k].map(function (v, i) { return k === 'hat' ? '<button data-av="' + k + ':' + i + '" class="avt' + (AV[k] === i ? ' on' : '') + '">' + HATS[v] + '</button>' : '<button data-av="' + k + ':' + i + '" class="avc' + (AV[k] === i ? ' on' : '') + '" style="background:' + hex(v) + '" aria-label="' + label + ' ' + (i + 1) + '"></button>'; }).join('') + '</div>'; };
     el.innerHTML = row('skin', 'Skin') + row('shirt', 'Shirt') + row('pants', 'Trousers') + row('hat', 'Head');
-    [].forEach.call(el.querySelectorAll('[data-av]'), function (b) { b.onclick = function () { var v = b.dataset.av.split(':'); AV[v[0]] = +v[1]; SAVE.av = AV; persist(); avatarPanel(); }; });
+    [].forEach.call(el.querySelectorAll('[data-av]'), function (b) { b.setAttribute('aria-pressed', String(b.classList.contains('on'))); b.onclick = function () { var v = b.dataset.av.split(':'); AV[v[0]] = +v[1]; SAVE.av = AV; persist(); avatarPanel(); }; });
   }
   function begin(mode, level) {
     if (isKid(level) && !KB) { loadKids().then(function () { begin(mode, level); }); return; }

@@ -4,7 +4,7 @@
 (function () {
   var W = 960, H = 540, FONT = '"Baloo 2", "Arial Rounded MT Bold", Arial, sans-serif';
   var LANDS = window.KQ_LANDS;
-  var NAVY = 0x13294b, GOLD = 0xc9a24e, INK = '#2d2a3e';
+  var NAVY = 0x101b32, GOLD = 0xe8b94f, INK = '#192b43';
 
   /* ---------- save ---------- */
   var SAVE = (function () { try { return JSON.parse(localStorage.getItem('kq-save') || '{}'); } catch (e) { return {}; } })();
@@ -66,9 +66,9 @@
     var c = s.add.container(x, y), g = s.add.graphics();
     var draw = function (down) {
       g.clear();
-      g.fillStyle(o.shadow != null ? o.shadow : 0x000000, o.shadow != null ? 1 : 0.18).fillRoundedRect(-w / 2, -h / 2 + 6, w, h, o.r || 22);
-      g.fillStyle(o.fill != null ? o.fill : 0xffffff, 1).fillRoundedRect(-w / 2, -h / 2 + (down ? 4 : 0), w, h, o.r || 22);
-      g.lineStyle(o.line ? 4 : 0, o.line || 0, 1); if (o.line) g.strokeRoundedRect(-w / 2, -h / 2 + (down ? 4 : 0), w, h, o.r || 22);
+      g.fillStyle(o.shadow != null ? o.shadow : 0x101b32, o.shadow != null ? .94 : .12).fillRoundedRect(-w / 2, -h / 2 + 5, w, h, o.r || 18);
+      g.fillStyle(o.fill != null ? o.fill : 0xffffff, 1).fillRoundedRect(-w / 2, -h / 2 + (down ? 3 : 0), w, h, o.r || 18);
+      g.lineStyle(o.line ? 3 : 1, o.line || 0xc4d8e2, 1); g.strokeRoundedRect(-w / 2, -h / 2 + (down ? 3 : 0), w, h, o.r || 18);
     };
     draw(false); c.add(g);
     if (o.icon) { var im = s.add.image(o.label === false ? 0 : -w / 2 + h / 2 + 4, 0, o.icon); im.setScale(Math.min((h - 16) / im.height, (o.iconW || h - 16) / im.width)); c.add(im); }
@@ -89,7 +89,7 @@
   }
   function speaker(s, x, y, getText, size) {
     size = size || 56;
-    var b = button(s, x, y, size, size, '', { fill: 0x7c4dff, shadow: 0x4b2bb3, r: size / 2 }, function () { say(getText()); });
+    var b = button(s, x, y, size, size, '', { fill: 0x087e86, shadow: 0x06434c, r: size / 2 }, function () { say(getText()); });
     var t = txt(s, 0, 0, '🔊', size * 0.5, '#fff'); b.add(t);
     return b;
   }
@@ -122,8 +122,9 @@
     Extends: Phaser.Scene, initialize: function () { Phaser.Scene.call(this, 'map'); },
     create: function () {
       var s = this, g = s.add.graphics();
-      g.fillGradientStyle(0x8fd3ff, 0x8fd3ff, 0xd8f0ff, 0xd8f0ff, 1).fillRect(0, 0, W, H);
+      g.fillGradientStyle(0x569ac2, 0x77c8d8, 0xd9f4f4, 0xd9f4f4, 1).fillRect(0, 0, W, H);
       for (var i = 0; i < 26; i++) g.lineStyle(3, 0xffffff, 0.5).beginPath().arc(Math.random() * W, Math.random() * H, 12, Math.PI * 1.1, Math.PI * 1.9).strokePath();
+      g.fillStyle(0x173d51, .16).fillEllipse(W / 2, H / 2 + 28, 905, 470);
       g.fillStyle(0xfff0c2, 1).fillEllipse(W / 2, H / 2 + 20, 900, 470);
       g.fillStyle(0x9fdc8a, 1).fillEllipse(W / 2, H / 2 + 20, 860, 430);
       g.fillStyle(0x8fd07a, 1).fillEllipse(W / 2 - 160, H / 2 + 80, 380, 220);
@@ -131,12 +132,12 @@
       var tint = [0xffd7ec, 0xfff1b8, 0xd9e2ff, 0xf4f8ff, 0x3a2f7a, 0xe9d8b4, 0xdfe5ec, 0xffd9ea, 0xfff0c0, 0xcfe3f2];
       NODES.forEach(function (p, i) { g.fillStyle(tint[i % tint.length], 0.95).fillEllipse(p[0], p[1] + 6, 160, 104); });
       // level columns: Starters → Movers → Flyers → KET → PET
-      var LVC = ['#ff5ca8', '#ff9a3c', '#3d8bfd', '#2f9a68', '#7c4dff'];
+      var LVC = ['#ff5ca8', '#ff9a3c', '#3d8bfd', '#2f9a68', '#087e86'];
       LEVELS.forEach(function (lv, c) {
         var x = COLX[c] || 480, chip = s.add.graphics();
-        chip.fillStyle(0x13294b, 0.2).fillRoundedRect(x - 66, 116, 132, 40, 20);
-        chip.fillStyle(Phaser.Display.Color.HexStringToColor(LVC[c] || '#7c4dff').color, 1).fillRoundedRect(x - 66, 112, 132, 40, 20);
-        txt(s, x, 132, lv === 'KET' ? 'A2 Key' : lv === 'PET' ? 'B1 PET' : lv, 21, '#fff', { stroke: '#13294b', strokeThickness: 4 });
+        chip.fillStyle(0x101b32, 0.2).fillRoundedRect(x - 66, 116, 132, 40, 20);
+        chip.fillStyle(Phaser.Display.Color.HexStringToColor(LVC[c] || '#087e86').color, 1).fillRoundedRect(x - 66, 112, 132, 40, 20);
+        txt(s, x, 132, lv === 'KET' ? 'A2 Key' : lv === 'PET' ? 'B1 PET' : lv, 21, '#fff', { stroke: '#101b32', strokeThickness: 4 });
       });
       [[200, 330], [390, 330], [570, 330], [760, 330], [40, 500], [930, 500]].forEach(function (p) { s.add.image(p[0], p[1], 'c_tree').setScale(0.22); });
       // dashed path
@@ -150,7 +151,7 @@
       if (f >= total) {
         var pip = s.add.image(70, 60, 'c_pip').setScale(0.4);
         s.tweens.add({ targets: pip, y: 46, yoyo: true, repeat: -1, duration: 500, ease: 'Sine.easeOut' });
-        txt(s, 70, 104, 'Pip hatched!', 16, '#fff', { stroke: '#7c4dff', strokeThickness: 5 });
+        txt(s, 70, 104, 'Pip hatched!', 16, '#fff', { stroke: '#087e86', strokeThickness: 5 });
       } else {
         var egg = s.add.image(64, 58, 'c_egg').setScale(0.36);
         if (f >= total / 3) s.add.image(64, 58, 'c_crack').setScale(0.36);
@@ -163,9 +164,9 @@
         var ring = s.add.graphics();
         ring.fillStyle(0x000000, 0.18).fillCircle(0, 8, 46);
         ring.fillStyle(open ? 0xffffff : 0x3b2f7a, 1).fillCircle(0, 0, 46);
-        ring.fillStyle(open ? [0xff7ab8, 0xffc23d, 0x6c8cff, 0x7fd3ff, 0x7c4dff, 0xc9a66b, 0x8aa0b8, 0xff8fc8, 0x3d8bfd, 0x4fa3c7][i % 10] : 0x4d3f99, 1).fillCircle(0, 0, 38);
+        ring.fillStyle(open ? [0xff7ab8, 0xffc23d, 0x6c8cff, 0x7fd3ff, 0x087e86, 0xc9a66b, 0x8aa0b8, 0xff8fc8, 0x3d8bfd, 0x4fa3c7][i % 10] : 0x4d3f99, 1).fillCircle(0, 0, 38);
         c.add(ring);
-        c.add(s.add.image(0, 0, 'p_' + l.words[0][1]).setScale(0.26).setAlpha(open ? 1 : 0.35));
+        c.add(s.add.image(0, 0, 'p_' + l.words[0][1]).setScale(0.32).setAlpha(open ? 1 : 0.35));
         if (!open) c.add(txt(s, 0, 2, '🔒', 40, '#fff'));
         c.add(txt(s, 0, 64, l.name, 19, '#fff', { stroke: INK, strokeThickness: 5 }));
         var fi = feathersIn(l.id);
@@ -178,11 +179,16 @@
       var cur = Math.min(LANDS.length - 1, +SAVE.lastLand || 0);
       var mia = s.add.image(NODES[cur][0] - 58, NODES[cur][1] - 8, 'c_mia').setScale(0.2);
       s.tweens.add({ targets: mia, y: mia.y - 8, yoyo: true, repeat: -1, duration: 500 });
-      // header
-      txt(s, W / 2, 34, 'IF Kids Quest', 40, '#fff', { stroke: '#13294b', strokeThickness: 8 });
-      txt(s, W / 2, 74, 'Feathers: ' + f + ' / ' + total + '  ·  choose your level', 20, '#fff', { stroke: '#13294b', strokeThickness: 6 });
-      var gear = button(s, W - 46, 40, 60, 60, '', { fill: 0x13294b, shadow: 0x0a1630, r: 30 }, function () { s.teacherMenu(); });
+      // header: high-contrast brand band and visible progress (same feather totals).
+      var header = s.add.graphics();
+      header.fillStyle(0x101b32, .94).fillRoundedRect(160, 9, 640, 93, 23);
+      header.fillStyle(0x39536d, 1).fillRoundedRect(W / 2 - 150, 86, 300, 6, 3);
+      if (f > 0) header.fillStyle(GOLD, 1).fillRoundedRect(W / 2 - 150, 86, Math.max(6, 300 * f / total), 6, 3);
+      txt(s, W / 2, 32, 'IF Kids Adventure', 35, '#fff');
+      txt(s, W / 2, 65, 'Feathers: ' + f + ' / ' + total + '  ·  Choose your level', 19, '#d6e8f4');
+      var gear = button(s, W - 46, 40, 60, 60, '', { fill: 0x101b32, shadow: 0x0a1630, r: 30 }, function () { s.teacherMenu(); });
       gear.add(txt(s, 0, 0, '⚙️', 28, '#fff'));
+      if (window.top === window) button(s, 65, 510, 112, 42, '← Games', { fill: NAVY, color: '#fff', size: 15, r: 12 }, function () { location.href = '/app/#/games'; });
       // opened for one level (?level=KET): go straight to that level's first land, once
       var QL = new URLSearchParams(location.search).get('level');
       if (QL && !window.__kqLv) { window.__kqLv = 1; var qi = LANDS.findIndex(function (l) { return l.level.toLowerCase() === QL.toLowerCase(); }); if (qi >= 0) { s.time.delayedCall(250, function () { s.landMenu(qi); }); return; } }
@@ -191,21 +197,21 @@
     landMenu: function (i) {
       var s = this, l = LANDS[i], d = landDone(l.id), layer = s.add.container(0, 0).setDepth(50);
       SAVE.lastLand = i; persist();
-      var dim = s.add.rectangle(W / 2, H / 2, W, H, 0x0b1230, 0.55).setInteractive(); layer.add(dim);
-      var g = s.add.graphics(); g.fillStyle(0xffffff, 1).fillRoundedRect(150, 50, 660, 440, 30); g.lineStyle(6, 0x7c4dff, 1).strokeRoundedRect(150, 50, 660, 440, 30); layer.add(g);
-      layer.add(txt(s, W / 2, 96, l.name, 40, '#13294b'));
-      layer.add(txt(s, W / 2, 134, l.level + ' · ' + l.ru, 20, '#7c4dff'));
+      var dim = s.add.rectangle(W / 2, H / 2, W, H, 0x101b32, 0.55).setInteractive(); layer.add(dim);
+      var g = s.add.graphics(); g.fillStyle(0xffffff, 1).fillRoundedRect(150, 50, 660, 440, 30); g.lineStyle(6, 0x087e86, 1).strokeRoundedRect(150, 50, 660, 440, 30); layer.add(g);
+      layer.add(txt(s, W / 2, 96, l.name, 40, '#101b32'));
+      layer.add(txt(s, W / 2, 134, l.level + ' · ' + l.ru, 20, '#087e86'));
       // word strip: tap to hear
       var ws = l.words.slice(0, 8), step = Math.min(78, 600 / ws.length);
       ws.forEach(function (w, k) {
-        var x = W / 2 - (ws.length - 1) * step / 2 + k * step, im = s.add.image(x, 190, 'p_' + w[1]).setScale(0.28).setInteractive({ useHandCursor: true });
-        im.on('pointerup', function () { say(w[0]); s.tweens.add({ targets: im, scale: 0.34, yoyo: true, duration: 120 }); });
+        var x = W / 2 - (ws.length - 1) * step / 2 + k * step, im = s.add.image(x, 190, 'p_' + w[1]).setScale(0.32).setInteractive({ useHandCursor: true });
+        im.on('pointerup', function () { say(w[0]); s.tweens.add({ targets: im, scale: 0.35, yoyo: true, duration: 120 }); });
         layer.add(im);
       });
       layer.add(txt(s, W / 2, 232, 'Tap a picture to hear the word', 17, '#5d6676'));
       var acts = [['story', '📖  Story', 'StoryS'], ['kart', '🏎️  Word Kart', 'kart'], ['mine', '⛏️  Word Mine', 'mine']];
       acts.forEach(function (a, k) {
-        var b = button(s, W / 2 - 20, 280 + k * 66, 440, 56, a[1] + (d[a[0]] ? '   ✓' : ''), { fill: d[a[0]] ? 0xe7f8e9 : 0xf3eeff, line: d[a[0]] ? 0x4cc76a : 0x7c4dff, size: 26 }, function () {
+        var b = button(s, W / 2 - 20, 280 + k * 66, 440, 62, a[1] + (d[a[0]] ? '   ✓' : ''), { fill: d[a[0]] ? 0xe7f8e9 : 0xeaf4f5, line: d[a[0]] ? 0x4cc76a : 0x087e86, size: 26 }, function () {
           s.scene.start(a[2], { land: i });
         });
         layer.add(b);
@@ -217,10 +223,10 @@
     },
     teacherMenu: function () {
       var s = this, layer = s.add.container(0, 0).setDepth(60);
-      layer.add(s.add.rectangle(W / 2, H / 2, W, H, 0x0b1230, 0.6).setInteractive());
+      layer.add(s.add.rectangle(W / 2, H / 2, W, H, 0x101b32, 0.6).setInteractive());
       var g = s.add.graphics(); g.fillStyle(0xffffff, 1).fillRoundedRect(230, 100, 500, 360, 26); layer.add(g);
-      layer.add(txt(s, W / 2, 150, 'For teachers and parents', 28, '#13294b'));
-      layer.add(button(s, W / 2, 220, 400, 54, SAVE.all ? 'Lock lands again' : 'Open all lands', { fill: 0xf3eeff, line: 0x7c4dff }, function () { SAVE.all = !SAVE.all; persist(); s.scene.restart(); }));
+      layer.add(txt(s, W / 2, 150, 'For teachers and parents', 28, '#101b32'));
+      layer.add(button(s, W / 2, 220, 400, 54, SAVE.all ? 'Lock lands again' : 'Open all lands', { fill: 0xeaf4f5, line: 0x087e86 }, function () { SAVE.all = !SAVE.all; persist(); s.scene.restart(); }));
       layer.add(button(s, W / 2, 290, 400, 54, 'Start again (clear feathers)', { fill: 0xfff0f0, line: 0xe94f64 }, function () { SAVE.done = {}; persist(); s.scene.restart(); }));
       var vb = button(s, W / 2, 360, 400, 54, 'Voice: ' + (window.IFVoice && IFVoice.get() === 'male' ? '👨 British man' : '👩 British woman'), { fill: 0xeef6ff, line: 0x3d8bfd }, function () { if (!window.IFVoice) return; var n = IFVoice.toggle(); vb.label.setText('Voice: ' + (n === 'male' ? '👨 British man' : '👩 British woman')); say(n === 'male' ? 'Hello! I am the British man.' : 'Hello! I am the British woman.'); }); layer.add(vb);
       layer.add(button(s, W / 2, 420, 200, 50, 'Close', { fill: 0xffffff, line: 0xdddddd }, function () { layer.destroy(); }));
@@ -232,23 +238,23 @@
     var first = !landDone(land.id)[kind];
     landDone(land.id)[kind] = 1; persist();
     var layer = s.add.container(0, 0).setDepth(100).setScrollFactor(0);
-    layer.add(s.add.rectangle(W / 2, H / 2, W, H, 0x0b1230, 0.6).setInteractive());
+    layer.add(s.add.rectangle(W / 2, H / 2, W, H, 0x101b32, 0.6).setInteractive());
     var g = s.add.graphics(); g.fillStyle(0xffffff, 1).fillRoundedRect(220, 80, 520, 380, 30); layer.add(g);
     var f = s.add.image(W / 2, 190, 'c_feather').setScale(0.1); layer.add(f);
     s.tweens.add({ targets: f, scale: 1.1, angle: 360, duration: 700, ease: 'Back.easeOut' });
-    layer.add(txt(s, W / 2, 290, first ? 'You found a feather!' : 'Well done!', 36, '#7c4dff'));
-    layer.add(txt(s, W / 2, 330, msg || '', 22, '#13294b'));
+    layer.add(txt(s, W / 2, 290, first ? 'You found a feather!' : 'Well done!', 36, '#087e86'));
+    layer.add(txt(s, W / 2, 330, msg || '', 22, '#101b32'));
     if (stars != null) layer.add(txt(s, W / 2, 368, '⭐'.repeat(stars) + '☆'.repeat(3 - stars), 34, '#ffb000'));
-    layer.add(button(s, W / 2, 418, 260, 56, 'Back to the map', { fill: 0x7c4dff, shadow: 0x4b2bb3, color: '#fff' }, function () { s.scene.start('map'); }));
+    layer.add(button(s, W / 2, 418, 260, 56, 'Back to the map', { fill: 0x087e86, shadow: 0x06434c, color: '#fff' }, function () { s.scene.start('map'); }));
     fixAll(layer); sfx('win'); say(first ? 'You found a feather! Well done!' : 'Well done!');
   }
   function tryAgain(s, land, sceneKey, msg) {
     var layer = s.add.container(0, 0).setDepth(100).setScrollFactor(0);
-    layer.add(s.add.rectangle(W / 2, H / 2, W, H, 0x0b1230, 0.6).setInteractive());
+    layer.add(s.add.rectangle(W / 2, H / 2, W, H, 0x101b32, 0.6).setInteractive());
     var g = s.add.graphics(); g.fillStyle(0xffffff, 1).fillRoundedRect(240, 120, 480, 300, 30); layer.add(g);
     layer.add(txt(s, W / 2, 190, 'Nearly!', 40, '#e94f64'));
-    layer.add(txt(s, W / 2, 240, msg, 22, '#13294b', { wordWrap: { width: 420 } }));
-    layer.add(button(s, W / 2 - 110, 340, 200, 56, 'Try again', { fill: 0x7c4dff, shadow: 0x4b2bb3, color: '#fff' }, function () { s.scene.restart({ land: LANDS.indexOf(land) }); }));
+    layer.add(txt(s, W / 2, 240, msg, 22, '#101b32', { wordWrap: { width: 420 } }));
+    layer.add(button(s, W / 2 - 110, 340, 200, 56, 'Try again', { fill: 0x087e86, shadow: 0x06434c, color: '#fff' }, function () { s.scene.restart({ land: LANDS.indexOf(land) }); }));
     layer.add(button(s, W / 2 + 110, 340, 200, 56, 'Map', { fill: 0xffffff, line: 0xdddddd }, function () { s.scene.start('map'); }));
     fixAll(layer); say('Nearly! Try again.');
   }
@@ -285,10 +291,10 @@
       l.words.forEach(function (w) { vocab[w[0].toLowerCase()] = w[0]; vocab[w[0].toLowerCase() + 's'] = w[0]; });
       s.box.removeAll(true); s.show.removeAll(true);
       var bx = 90, by = 70, bw = 780, bh = 150;
-      var g = s.add.graphics(); g.fillStyle(0x000000, 0.15).fillRoundedRect(bx, by + 6, bw, bh, 26); g.fillStyle(0xffffff, 1).fillRoundedRect(bx, by, bw, bh, 26); g.lineStyle(5, 0x7c4dff, 1).strokeRoundedRect(bx, by, bw, bh, 26);
+      var g = s.add.graphics(); g.fillStyle(0x000000, 0.15).fillRoundedRect(bx, by + 6, bw, bh, 26); g.fillStyle(0xffffff, 1).fillRoundedRect(bx, by, bw, bh, 26); g.lineStyle(5, 0x087e86, 1).strokeRoundedRect(bx, by, bw, bh, 26);
       s.box.add(g);
       var who = { mia: 'Mia', bolt: 'Bolt', narr: 'Story' }[p.who];
-      var tagG = s.add.graphics().fillStyle(0x7c4dff, 1).fillRoundedRect(bx + 24, by - 18, 110, 36, 18); s.box.add(tagG);
+      var tagG = s.add.graphics().fillStyle(0x087e86, 1).fillRoundedRect(bx + 24, by - 18, 110, 36, 18); s.box.add(tagG);
       s.box.add(txt(s, bx + 79, by, who, 20, '#fff'));
       // speaker highlight
       s.mia.setAlpha(p.who === 'bolt' ? 0.75 : 1); s.bolt.setAlpha(p.who === 'mia' ? 0.75 : 1);
@@ -317,16 +323,16 @@
         s.tweens.add({ targets: lab, alpha: 1, duration: 300, delay: 500 + i * 150 });
       });
       if (p.choice) s.choice(p.choice);
-      else s.box.add(button(s, W - 110, H - 50, 170, 60, 'Next ▶', { fill: 0x7c4dff, shadow: 0x4b2bb3, color: '#fff' }, function () { s.next(); }));
+      else s.box.add(button(s, W - 110, H - 50, 170, 60, 'Next ▶', { fill: 0x087e86, shadow: 0x06434c, color: '#fff' }, function () { s.next(); }));
       // progress dots
-      for (var d = 0; d < l.story.length; d++) s.box.add(s.add.circle(W / 2 - (l.story.length - 1) * 11 + d * 22, H - 22, 6, d <= s.step ? 0x7c4dff : 0xffffff));
+      for (var d = 0; d < l.story.length; d++) s.box.add(s.add.circle(W / 2 - (l.story.length - 1) * 11 + d * 22, H - 22, 6, d <= s.step ? 0x087e86 : 0xffffff));
     },
     choice: function (c) {
       var s = this;
-      s.box.add(txt(s, W / 2, 262, c.q, 30, '#fff', { stroke: '#13294b', strokeThickness: 7 }));
+      s.box.add(txt(s, W / 2, 262, c.q, 30, '#fff', { stroke: '#101b32', strokeThickness: 7 }));
       s.time.delayedCall(1800, function () { say(c.q); });
       c.opts.forEach(function (o, i) {
-        var b = button(s, W / 2 + (i ? 190 : -190), 470, 340, 70, o, { fill: 0xffffff, line: 0x7c4dff, size: 28 }, function () {
+        var b = button(s, W / 2 + (i ? 190 : -190), 470, 340, 70, o, { fill: 0xffffff, line: 0x087e86, size: 28 }, function () {
           if (i === c.a) { sfx('good'); b.redraw(0xd9f7df, 0x4cc76a); say(o + ' Yes! Well done.'); s.time.delayedCall(1400, function () { s.next(); }); }
           else { sfx('bad'); b.redraw(0xffe1e1, 0xe94f64); s.cameras.main.shake(120, 0.004); say('Try again.'); }
         });
@@ -365,15 +371,15 @@
       s.kart = s.add.image(W / 2, H - 20, 'c_kart').setOrigin(0.5, 1).setScale(0.82).setDepth(40);
       // HUD
       var hud = s.add.graphics().setDepth(45);
-      hud.fillStyle(0xffffff, 0.95).fillRoundedRect(150, 12, 660, 78, 24); hud.lineStyle(4, 0x7c4dff, 1).strokeRoundedRect(150, 12, 660, 78, 24);
-      s.qText = txt(s, 470, 51, '', s.mode === 'phrase' ? 26 : 30, '#13294b', { wordWrap: { width: 520 } }).setDepth(46);
+      hud.fillStyle(0xffffff, 0.95).fillRoundedRect(150, 12, 660, 78, 24); hud.lineStyle(4, 0x087e86, 1).strokeRoundedRect(150, 12, 660, 78, 24);
+      s.qText = txt(s, 470, 51, '', s.mode === 'phrase' ? 26 : 30, '#101b32', { wordWrap: { width: 520 } }).setDepth(46);
       speaker(s, 770, 51, function () { return s.sayQ(); }, 54).setDepth(46);
       s.hudR = txt(s, W - 14, 118, '', 22, '#fff', { ox: 1, stroke: INK, strokeThickness: 6 }).setDepth(46);
       s.hudG = txt(s, 14, 118, '', 22, '#fff', { ox: 0, stroke: INK, strokeThickness: 6 }).setDepth(46);
       backBtn(s);
       // controls
-      var L = button(s, 80, H - 80, 110, 110, '◀', { fill: 0xffffff, line: 0x7c4dff, r: 55, size: 48, color: '#7c4dff' }, function () { s.steer(-1); }).setDepth(50);
-      var R = button(s, W - 80, H - 80, 110, 110, '▶', { fill: 0xffffff, line: 0x7c4dff, r: 55, size: 48, color: '#7c4dff' }, function () { s.steer(1); }).setDepth(50);
+      var L = button(s, 80, H - 80, 110, 110, '◀', { fill: 0xffffff, line: 0x087e86, r: 55, size: 48, color: '#087e86' }, function () { s.steer(-1); }).setDepth(50);
+      var R = button(s, W - 80, H - 80, 110, 110, '▶', { fill: 0xffffff, line: 0x087e86, r: 55, size: 48, color: '#087e86' }, function () { s.steer(1); }).setDepth(50);
       s.input.keyboard && s.input.keyboard.on('keydown', function (e) { if (e.key === 'ArrowLeft' || e.key === 'a') s.steer(-1); if (e.key === 'ArrowRight' || e.key === 'd') s.steer(1); });
       var sx = null;
       s.input.on('pointerdown', function (p) { sx = p.x; });
@@ -414,7 +420,7 @@
         g.fillStyle(0xffffff, 1).fillRect(-wide / 2 + 14, 0, 12, 90).fillRect(wide / 2 - 26, 0, 12, 90);
         c.add(g);
         if (q.pics) c.add(s.add.image(0, -hgt / 2, picOf(s.land, o)).setScale(0.75));
-        else c.add(txt(s, 0, -hgt / 2, o, s.mode === 'phrase' ? (o.length > 30 ? 22 : 28) : 38, '#13294b', { wordWrap: { width: wide - 30 } }));
+        else c.add(txt(s, 0, -hgt / 2, o, s.mode === 'phrase' ? (o.length > 30 ? 22 : 28) : 38, '#101b32', { wordWrap: { width: wide - 30 } }));
         c.ans = o; c.lane = i - 1; c.wide = wide;
         s.gateLayer.add(c);
         return c;
@@ -531,7 +537,7 @@
       s.cameras.main.startFollow(s.player, true, 0.1, 0.1, 0, 60);
       // HUD fixed to camera
       var hud = s.add.graphics().setScrollFactor(0).setDepth(80);
-      hud.fillStyle(0x13294b, 0.9).fillRoundedRect(110, 12, 740, 60, 22);
+      hud.fillStyle(0x101b32, 0.9).fillRoundedRect(110, 12, 740, 60, 22);
       s.hud = txt(s, W / 2, 42, '', 24, '#fff').setScrollFactor(0).setDepth(81);
       backBtn(s);
       s.input.on('pointerup', function (p) {
@@ -576,7 +582,7 @@
     },
     quiz: function (q) {
       var s = this, l = s.land, layer = s.add.container(0, 0).setScrollFactor(0).setDepth(100), tries = 0;
-      layer.add(s.add.rectangle(W / 2, H / 2, W, H, 0x0b1230, 0.6).setInteractive());
+      layer.add(s.add.rectangle(W / 2, H / 2, W, H, 0x101b32, 0.6).setInteractive());
       var g = s.add.graphics(); g.fillStyle(0xffffff, 1).fillRoundedRect(130, 40, 700, 460, 30); g.lineStyle(6, 0x5fd3ff, 1).strokeRoundedRect(130, 40, 700, 460, 30); layer.add(g);
       layer.add(s.add.image(180, 90, 'c_gem').setScale(0.5));
       var done = function (ok) {
@@ -596,13 +602,13 @@
         else { sfx('bad'); b.redraw(0xffe1e1, 0xe94f64); tries++; if (tries >= 2) { say('The answer is ' + correctText); done(false); } else say('Try again.'); }
       };
       if (q.type === 'order') {
-        layer.add(txt(s, W / 2, 96, 'Put the words in order', 30, '#13294b'));
-        var built = [], target = q.words.join(' '), line = txt(s, W / 2, 200, '…', 32, '#7c4dff', { wordWrap: { width: 620 } }); layer.add(line);
+        layer.add(txt(s, W / 2, 96, 'Put the words in order', 30, '#101b32'));
+        var built = [], target = q.words.join(' '), line = txt(s, W / 2, 200, '…', 32, '#087e86', { wordWrap: { width: 620 } }); layer.add(line);
         layer.add(speaker(s, 780, 96, function () { return target; }, 50));
         var tiles = shuffle(q.words.map(function (w, i) { return { w: w, i: i }; }));
         var per = Math.min(150, 640 / tiles.length);
         tiles.forEach(function (tl, k) {
-          var b = button(s, W / 2 - (tiles.length - 1) * per / 2 + k * per, 320, per - 12, 64, tl.w, { fill: 0xf3eeff, line: 0x7c4dff, size: 24 }, function () {
+          var b = button(s, W / 2 - (tiles.length - 1) * per / 2 + k * per, 320, per - 12, 64, tl.w, { fill: 0xeaf4f5, line: 0x087e86, size: 24 }, function () {
             if (b.used) return;
             if (tl.w === q.words[built.length]) { b.used = true; b.setAlpha(0.3); built.push(tl.w); line.setText(built.join(' ')); say(tl.w);
               if (built.length === q.words.length) { sfx('good'); say(target); done(true); } }
@@ -613,14 +619,14 @@
         fixAll(layer); return;
       }
       var correct = q.type === 'listen' ? q.say : q.type === 'gap' ? q.opts[0] : q.opts.find(function (o) { return picOf(l, o) === 'p_' + q.pic; }) || q.opts[0];
-      if (q.type === 'pic') { layer.add(txt(s, W / 2, 96, 'What is it?', 32, '#13294b')); layer.add(s.add.image(W / 2, 220, 'p_' + q.pic).setScale(0.75)); }
+      if (q.type === 'pic') { layer.add(txt(s, W / 2, 96, 'What is it?', 32, '#101b32')); layer.add(s.add.image(W / 2, 220, 'p_' + q.pic).setScale(0.9)); }
       if (q.type === 'gap') {
-        layer.add(s.add.image(W / 2, 170, 'p_' + q.pic).setScale(0.5));
-        layer.add(txt(s, W / 2, 280, q.t, 34, '#13294b', { wordWrap: { width: 620 } }));
+        layer.add(s.add.image(W / 2, 170, 'p_' + q.pic).setScale(0.65));
+        layer.add(txt(s, W / 2, 280, q.t, 34, '#101b32', { wordWrap: { width: 620 } }));
         layer.add(speaker(s, 780, 96, function () { return q.t.replace('___', correct); }, 50));
       }
       if (q.type === 'listen') {
-        layer.add(txt(s, W / 2, 96, 'Listen and choose', 32, '#13294b'));
+        layer.add(txt(s, W / 2, 96, 'Listen and choose', 32, '#101b32'));
         layer.add(speaker(s, W / 2, 190, function () { return q.say; }, 90));
         s.time.delayedCall(300, function () { say(q.say); });
       }
@@ -629,8 +635,8 @@
         var x = W / 2 + (k - (opts.length - 1) / 2) * 220, b;
         if (q.type === 'listen') {
           b = button(s, x, 380, 190, 170, '', { fill: 0xffffff, line: 0xd9d2f5 }, function () { answer(b, o === correct, correct); });
-          var pk = picOf(l, o); if (pk) b.add(s.add.image(0, -4, pk).setScale(0.6));
-        } else b = button(s, x, 410, 200, 72, o, { fill: 0xf3eeff, line: 0x7c4dff, size: 28 }, function () { answer(b, o === correct, q.type === 'gap' ? q.t.replace('___', correct) : correct); });
+          var pk = picOf(l, o); if (pk) b.add(s.add.image(0, -4, pk).setScale(0.72));
+        } else b = button(s, x, 410, 200, 72, o, { fill: 0xeaf4f5, line: 0x087e86, size: 28 }, function () { answer(b, o === correct, q.type === 'gap' ? q.t.replace('___', correct) : correct); });
         layer.add(b);
       });
       fixAll(layer);
@@ -640,7 +646,7 @@
   /* ---------- start ---------- */
   window.addEventListener('load', function () {
     window.KQ_GAME = new Phaser.Game({
-      type: Phaser.AUTO, parent: 'game', width: W, height: H, backgroundColor: '#2a1f5c',
+      type: Phaser.AUTO, parent: 'game', width: W, height: H, backgroundColor: '#101b32',
       scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
       render: { antialias: true, roundPixels: false },
       input: { activePointers: 2 },
