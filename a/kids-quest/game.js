@@ -538,7 +538,7 @@
     finish: function () {
       var s = this, st = s.score >= 7 ? 3 : s.score >= 5 ? 2 : s.score >= 4 ? 1 : 0;
       if (st) reward(s, s.land, 'kart', s.score + ' gems out of ' + s.total + ' and ' + s.stars + ' stars', st);
-      else tryAgain(s, s.land, 'kart', 'You got ' + s.score + ' gems. Get 4 or more to win a feather.');
+      else tryAgain(s, s.land, 'kart', 'You got ' + s.score + (s.score === 1 ? ' gem' : ' gems') + '. Get 4 or more to win a feather.');
     }
   });
 
@@ -648,7 +648,7 @@
           if (s.found >= s.qs.length) s.time.delayedCall(1400, function () {
             var st = s.right >= 6 ? 3 : s.right >= 5 ? 2 : s.right >= 4 ? 1 : 0;
             if (st) reward(s, l, 'mine', s.right + ' gems out of ' + s.qs.length, st);
-            else tryAgain(s, l, 'mine', 'You got ' + s.right + ' gems on the first try. Get 4 or more to win a feather.');
+            else tryAgain(s, l, 'mine', 'You got ' + s.right + (s.right === 1 ? ' gem' : ' gems') + ' on the first try. Get 4 or more to win a feather.');
           });
         } });
       });

@@ -111,7 +111,7 @@ window.KQ_LANDS = [
     ],
     mine: [
       { type: 'pic', pic: 'scarf', opts: ['scarf', 'hat', 'coat'] },
-      { type: 'listen', say: 'cloud', opts: ['snow', 'rain', 'cloud'] },
+      { type: 'listen', say: 'cloud', opts: ['snow', 'hat', 'cloud'] },
       { type: 'gap', t: 'Put ___ your hat.', pic: 'hat', opts: ['on', 'up', 'at'] },
       { type: 'gap', t: 'It\'s ___ today.', pic: 'rain', opts: ['raining', 'rain', 'rains'] },
       { type: 'order', words: ['I', 'am', 'very', 'cold', 'today.'] },
