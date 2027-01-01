@@ -7139,93 +7139,93 @@ IFX.course({
 {
 "id": "9.3w",
 "type": "video",
-"title": "9.3 Film: Surviving New York Subway Construction",
-"yt": "Mb1GGVJExXA",
+"title": "9.3 Film: How the world’s first metro system was built",
+"yt": "VdZd5zYTKAw",
 "ok": 1,
-"src": "Voice of America · YouTube",
-"intro": "Voice of America · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"src": "TED-Ed · Christian Wolmar · YouTube · 5 min",
+"intro": "TED-Ed · Christian Wolmar · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "Many shops closed because of the building work.",
+"q": "The world’s first underground railway opened in London.",
 "a": true,
-"why": "Dozens of them"
+"why": "Fact: in 1863"
 },
 {
 "t": "tf",
-"q": "The shop owners got money from the government.",
+"q": "Everybody thought it was a great idea at first.",
 "a": false,
-"why": "They say that nobody did"
+"why": "Myth: many people doubted it"
 },
 {
 "t": "tf",
-"q": "The workers use explosives.",
+"q": "The first tunnels were built by digging a trench and covering it.",
 "a": true,
-"why": "One woman says it is like a bomb"
+"why": "Fact: “cut and cover”"
 },
 {
 "t": "tf",
-"q": "The project was finished early.",
+"q": "Today only a few cities have a metro.",
 "a": false,
-"why": "The date was moved back"
+"why": "Myth: more than 160 cities do"
 },
 {
 "t": "mc",
-"q": "How long has Francisco had his shop?",
+"q": "Which sentence best summarises the video?",
 "o": [
-"15 years",
-"more than 45 years",
-"100 years"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Why doesn’t he clean his windows any more?",
-"o": [
-"They are dirty again after a week.",
-"He has no water.",
-"He has closed the shop."
+"Although many people doubted it, London built the first metro, and cities around the world copied it.",
+"The first metro was a failure.",
+"Metros were first built in New York."
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What has happened to his business?",
+"q": "How many people travelled on the first day, 10 January 1863?",
 "o": [
-"It has doubled.",
-"It has fallen by half.",
-"It hasn’t changed."
+"3,000",
+"30,000",
+"300,000"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What does Fay complain about?",
+"q": "Why did London need a new kind of transport?",
 "o": [
-"the prices",
-"the noise",
-"the traffic"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "What did the restaurant owner do to survive?",
-"o": [
-"He borrowed money and lost some workers.",
-"He moved to another street.",
-"He sold his flat."
+"The roads were always full.",
+"There were no roads.",
+"Trains were too expensive."
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Who will get something good from the new line?",
+"q": "What delayed the building work for several months?",
 "o": [
-"only tourists",
-"people who own flats near it",
-"nobody"
+"a storm that flooded the sewers",
+"a war",
+"a lack of bricks"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What did the Greathead Shield allow?",
+"o": [
+"digging deep tunnels far below the street",
+"building bridges",
+"faster trains"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "When did the first deep “tube” line open?",
+"o": [
+"1863",
+"1890",
+"1920"
 ],
 "a": 1
 }
@@ -7961,95 +7961,95 @@ IFX.course({
 {
 "id": "10.3w",
 "type": "video",
-"title": "10.3 Film: For the Brain, the Benefits of Being Bilingual",
-"yt": "6TLEJN0xSyA",
+"title": "10.3 Film: The benefits of a bilingual brain",
+"yt": "MMmOLN5zBLY",
 "ok": 1,
-"src": "VOA Learning English · YouTube",
-"intro": "VOA Learning English · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"src": "TED-Ed · Mia Nacamulli · YouTube · 5 min",
+"intro": "TED-Ed · Mia Nacamulli · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "Older people with two languages did better than older people with one.",
+"q": "There are four main language skills: speaking, writing, listening and reading.",
 "a": true,
-"why": "They showed better mental skills"
+"why": "Fact"
 },
 {
 "t": "tf",
-"q": "The young adults did worst.",
+"q": "You can always tell from someone’s accent how they learnt a language.",
 "a": false,
-"why": "They did better than both older groups"
+"why": "Myth: the difference may not be clear"
 },
 {
 "t": "tf",
-"q": "The study used pictures of the brain.",
+"q": "Before the 1960s, experts thought bilingualism was bad for children.",
 "a": true,
-"why": "Brain imaging"
+"why": "Fact"
 },
 {
 "t": "tf",
-"q": "Speaking two languages can hurt the brain.",
+"q": "Learning a language later in life has no benefits.",
 "a": false,
-"why": "It seems to protect it"
+"why": "Myth: it is still worth it"
 },
 {
 "t": "mc",
-"q": "When did the bilingual people in the study learn their languages?",
+"q": "Which sentence best summarises the video?",
 "o": [
-"in childhood",
-"at university",
-"after the age of 50"
+"Speaking more than one language keeps the brain healthy and active, at any age.",
+"Only children can learn a new language.",
+"Bilingual people are always smarter."
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What did people do in the test?",
+"q": "Gabriella learns English and Spanish at the same time as a small child. What type of bilingual is she?",
 "o": [
-"They translated texts.",
-"They sorted colours and shapes.",
-"They learned a new language."
+"compound",
+"coordinate",
+"subordinate"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "How do Gabriella’s parents learn English?",
+"o": [
+"through their first language",
+"at the same time as Spanish",
+"only from films"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which part of the brain is usually more dominant for logical tasks?",
+"o": [
+"the left hemisphere",
+"the right hemisphere",
+"neither"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What may the “workout” of a bilingual brain delay?",
+"o": [
+"Alzheimer’s and dementia",
+"sleep",
+"growing up"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "By up to how many years?",
+"o": [
+"one year",
+"five years",
+"twenty years"
 ],
 "a": 1
-},
-{
-"t": "mc",
-"q": "What did the researchers compare?",
-"o": [
-"how well people switched between tasks",
-"how fast people read",
-"how many words people knew"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "What did a second language change for the young adults?",
-"o": [
-"a lot",
-"nothing",
-"their memory for colours"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "According to Dr Gold, bilingual people use their brain …",
-"o": [
-"less often",
-"more slowly",
-"more efficiently"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "What did an earlier study show about bilingual patients?",
-"o": [
-"They had more damage but thought as well as others.",
-"They were never ill.",
-"They forgot one language."
-],
-"a": 0
 }
 ]
 },

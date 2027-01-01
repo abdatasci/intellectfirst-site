@@ -1,5 +1,5 @@
 /* IF General English C1 · More videos: the first C1 video course (13 Dec 2026), kept as extra practice when the class course was rebuilt in the B1+/B2 format (19 Dec 2026).
-   Films and podcasts come from US public broadcasters and agencies whose terms allow this use (tools/ifge-media/c1x.json, 1 Jan 2027); articles open on the Guardian.
+   Films and podcasts come from US public broadcasters and agencies, and from TED-Ed in YouTube's own player (tools/ifge-media/c1x.json, 1 Jan 2027); articles open on the Guardian.
    Nothing is copied; the questions and examples are IF Academy's own. */
 IFX.course({
 "id": "ifge-c1x",
@@ -828,103 +828,103 @@ IFX.course({
 {
 "id": "1.3w",
 "type": "video",
-"title": "1.3 Film: US Schools Try New Bilingual Education Method",
-"yt": "S6PwrSSZ3co",
+"title": "1.3 Film: This is what happens in your brain when you can’t recall a word",
+"yt": "wtovy-1-QUM",
 "ok": 1,
-"src": "Voice of America · YouTube",
-"intro": "Voice of America · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"src": "TED-Ed · YouTube",
+"intro": "TED-Ed · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "mc",
 "q": "Which sentence is the best summary of the film?",
 "o": [
-"American schools have decided that all pupils must become fluent in Spanish.",
-"Children from immigrant families are now taught only in their first language.",
-"More American schools teach half the day in another language, though not everyone is convinced."
+"Forgetting names is an early sign that the memory is failing for good.",
+"People who speak several languages should avoid mixing them if they want a good memory.",
+"The word is almost always still in the brain, and the annoying feeling may even help us to find it."
 ],
 "a": 2
 },
 {
 "t": "tf",
-"q": "Some subjects, such as maths, are taught completely in Spanish.",
-"a": true,
-"why": "Later in the day the children switch to English"
-},
-{
-"t": "tf",
-"q": "All the children in the class speak Spanish at home.",
+"q": "Only older people have this experience.",
 "a": false,
-"why": "About half come from English-speaking families"
+"why": "Everyone has it, although it becomes more common with age"
 },
 {
 "t": "tf",
-"q": "The teacher believes that Spanish-speaking children need a strong first language.",
+"q": "It is often easier to recognise a face and remember the person’s job than to remember the name.",
 "a": true,
-"why": "It is the foundation for good English"
+"why": "Names are what trip us up"
 },
 {
 "t": "tf",
-"q": "Language teaching is growing in every American school.",
+"q": "The film says that scientists know exactly what causes the feeling.",
 "a": false,
-"why": "Many schools are cutting languages to save money"
+"why": "It describes several theories and says that the truth may be a mixture"
+},
+{
+"t": "tf",
+"q": "People in this state tend to put more time and effort into finding the answer.",
+"a": true,
+"why": "The feeling of being close seems to motivate us"
 },
 {
 "t": "mc",
-"q": "Why does the teacher like mixing the two groups?",
+"q": "Which layer of a word do some researchers think is the easiest to lose?",
 "o": [
-"They learn from each other.",
-"They need fewer books.",
-"They compete for better marks."
+"how it sounds",
+"the ideas connected with it",
+"what it means"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What is a child under eight, according to the school?",
+"q": "Which kind of word causes the problem most often?",
 "o": [
-"a “language learning machine”",
-"too young for two languages",
-"easily confused by new sounds"
+"proper names",
+"words for everyday objects",
+"verbs of movement"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What do the critics say about bilingual education in the past?",
+"q": "Why does the film mention “The Wizard of Oz”?",
 "o": [
-"It discouraged Hispanic pupils from learning English.",
-"It made English speakers forget their grammar.",
-"It was too expensive for small towns."
+"to show how a wrong but related word can block the right one",
+"to show that faces are harder to remember than names",
+"to show that people remember old films better than new ones"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "“It sounds like a great idea on the surface.” What does the speaker suggest?",
+"q": "What did the study of people in a stressful test show?",
 "o": [
-"It has already been proved.",
-"It may not work so well in practice.",
-"It is better than it sounds."
+"They stopped trying sooner.",
+"They had the problem more often.",
+"They found the words faster."
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "How does one pupil describe learning in this way?",
+"q": "Why might people who speak several languages have this problem more often?",
 "o": [
-"You translate everything in your head.",
-"You just catch on, because everyone around you speaks it.",
-"You learn long lists of words by heart before every lesson."
+"They think about the sound of a word before its meaning.",
+"A word in one language can get in the way of the word in the other.",
+"They know fewer words in each of their languages."
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "Which languages do schools in the county offer in this way?",
+"q": "What does “cueing” mean in the film?",
 "o": [
-"only Spanish",
-"Spanish, French, German and Japanese",
-"Spanish, Chinese and Arabic"
+"waiting calmly and thinking about something different",
+"using small clues, such as memories and letters, to reach the word",
+"asking somebody else to say the word for you"
 ],
 "a": 1
 }
@@ -2657,103 +2657,103 @@ IFX.course({
 {
 "id": "3.1w",
 "type": "video",
-"title": "3.1 Film: Merchants Embrace New Spin on Advertising",
-"yt": "nJqoCF4Npog",
+"title": "3.1 Film: 5 sneaky ways stores get you to spend more",
+"yt": "a_4eFB8pPwI",
 "ok": 1,
-"src": "Voice of America · YouTube",
-"intro": "Voice of America · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"src": "TED-Ed · YouTube",
+"intro": "TED-Ed · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "mc",
 "q": "Which sentence is the best summary of the film?",
 "o": [
-"Sign spinning is a sport that has nothing to do with business.",
-"People who spin signs in the street are a lively and growing form of advertising.",
-"Street advertising is disappearing because drivers cannot read the signs."
+"Consumers are completely irrational, so there is little point in comparing prices.",
+"Retailers design our choices by using our mental shortcuts, so slowing down helps us to choose on our own terms.",
+"Shops use illegal tricks, so governments should control prices more strictly."
 ],
 "a": 1
 },
 {
 "t": "tf",
-"q": "The company now works in eleven countries.",
-"a": true,
-"why": "It has grown from one office to 49 cities"
-},
-{
-"t": "tf",
-"q": "Its most important customers are restaurants.",
+"q": "Economists have always assumed that shoppers behave irrationally.",
 "a": false,
-"why": "They are mainly in the real estate (property) business"
+"why": "Older theory assumed rational consumers"
 },
 {
 "t": "tf",
-"q": "The spinners are trained in classes.",
-"a": true,
-"why": "Many of them are high school students"
-},
-{
-"t": "tf",
-"q": "The faster the sign turns, the better the advertising works.",
+"q": "A “50% off” label proves that you are getting good value.",
 "a": false,
-"why": "Nobody can read it, so they have to pause"
+"why": "The original price may have been inflated"
+},
+{
+"t": "tf",
+"q": "People work harder to avoid a small loss than to win a small gain.",
+"a": true,
+"why": "A 5-cent fee worked better than a 5-cent credit"
+},
+{
+"t": "tf",
+"q": "A higher price can make the same product seem better.",
+"a": true,
+"why": "In a 2008 study the “expensive” wine was the cheap one"
 },
 {
 "t": "mc",
-"q": "Why does Moreno love his job, besides the money?",
+"q": "What is Herbert Simon’s model called?",
 "o": [
-"It is fun and no boss shouts at him.",
-"He meets famous people.",
-"He can sit down whenever he likes."
+"bounded rationality",
+"the framing effect",
+"loss aversion"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What does “our bread and butter” mean here?",
+"q": "What are heuristics?",
 "o": [
-"the simplest trick that we know",
-"the main source of our income",
-"the food we sell"
+"mistakes in the way a price is calculated",
+"mental shortcuts that help us to decide faster",
+"discounts that are offered for a short time"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "Why did the building manager hire the spinners?",
+"q": "With anchoring, what does the first piece of information become?",
 "o": [
-"to keep the street clean",
-"to train his own staff for other jobs",
-"to bring in more possible customers"
+"the first thing that we forget",
+"the reason why we leave the shop",
+"the point that we compare everything else with"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "What do people sometimes say to Stephanie, before she shows them?",
+"q": "Careful language and pricing make one product more appealing. What is this called?",
 "o": [
-"that a girl can’t spin",
-"that she should be at school",
-"that her sign is too small"
+"the framing effect",
+"bounded rationality",
+"loss aversion"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Why is sign spinning difficult?",
+"q": "Why did the 5-cent fee work better than the 5-cent credit?",
 "o": [
-"You have to speak to strangers.",
-"The signs are made of metal, and you carry two at once.",
-"It can be dangerous, and you have to catch the sign."
+"People didn’t notice the credit.",
+"The fee was much larger than the credit.",
+"People dislike losing money more than they enjoy gaining it."
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "What does “stale advertising” mean?",
+"q": "How many different wines did people really taste in the study?",
 "o": [
-"dishonest, because it exaggerates",
-"boring, because it is always the same",
-"expensive, because it is on television"
+"ten",
+"three",
+"five"
 ],
 "a": 1
 }
@@ -5281,103 +5281,103 @@ IFX.course({
 {
 "id": "5.1w",
 "type": "video",
-"title": "5.1 Film: Storytellers Offer Lessons That Entertain",
-"yt": "DMs0TaBXPmk",
+"title": "5.1 Film: 4 ways to tell a great story",
+"yt": "JOs-q7rXqdk",
 "ok": 1,
-"src": "Voice of America · YouTube",
-"intro": "Voice of America · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"src": "TED-Ed · YouTube",
+"intro": "TED-Ed · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "mc",
 "q": "Which sentence is the best summary of the film?",
 "o": [
-"Storytelling is useful only for very young children.",
-"Children prefer picture books to live performances, so storytelling is slowly disappearing from schools.",
-"A well-told story can teach children better than a lesson that tells them what to learn."
+"Stories are useful for entertaining people, but serious talks should be based on facts.",
+"The best speakers always talk about their own lives, because personal stories never fail.",
+"A true, well-built story connects a speaker with the audience, but it must give the listeners something to take away."
 ],
 "a": 2
 },
 {
 "t": "tf",
-"q": "The storyteller uses sounds, rhythm and repetition.",
+"q": "The film suggests that storytelling developed together with the human mind.",
 "a": true,
-"why": "They make the stories come alive"
+"why": "It says that evidence from our ancestors points to this"
 },
 {
 "t": "tf",
-"q": "She explains the message at the end of each story.",
+"q": "A story always needs a happy ending.",
 "a": false,
-"why": "The message should be inside the story"
+"why": "The ending should satisfy, but it can be funny, moving or surprising"
 },
 {
 "t": "tf",
-"q": "Storytellers use their voice and body to show character.",
+"q": "A whole talk can be built around one story.",
 "a": true,
-"why": "A witch and an angel need different voices"
+"why": "The plot then holds the talk together"
 },
 {
 "t": "tf",
-"q": "Storytelling can’t help children with learning disabilities.",
+"q": "Showing your weaknesses on stage makes the audience trust you less.",
 "a": false,
-"why": "One child began to speak more after a story about elephants"
+"why": "Honesty and vulnerability make people want to follow your journey"
 },
 {
 "t": "mc",
-"q": "What does “teaching without preaching” mean?",
+"q": "According to the film, what is a speaker’s first job?",
 "o": [
-"teaching without telling people what they should think",
-"teaching without books",
-"teaching the same subject again and again"
+"to win the trust of the audience",
+"to explain the structure of the talk",
+"to make the audience laugh"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Why does the Arts Council organise the performances?",
+"q": "What role did fire play, according to the film?",
 "o": [
-"Schools no longer have enough books for every child.",
-"The storytellers need practice.",
-"Children learn by taking part, not just by listening."
+"It gave storytellers their most popular subject.",
+"It allowed people to travel to distant lands.",
+"It brought people together after dark, when they shared stories."
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "What does “spin a yarn” mean?",
+"q": "What is the basic pattern of a story?",
 "o": [
-"dance in a circle",
-"make clothes",
-"tell a story"
+"a hero and an enemy slowly become friends",
+"a narrator describes events in the order in which they happened",
+"a character with a goal meets an unexpected obstacle"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "How should an angel’s voice sound?",
+"q": "What happens if a story has too much detail?",
 "o": [
-"soft and smooth",
-"old and cracked",
-"loud and fast"
+"It becomes slow and heavy.",
+"It becomes too emotional.",
+"It sounds invented."
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What does one child like about hearing a story?",
+"q": "What is the “trap” of personal stories?",
 "o": [
-"It is always much shorter than a story in a book.",
-"You don’t have to be quiet.",
-"You can imagine it instead of looking at pictures."
+"They may be too exciting to remember.",
+"They may be copied by other speakers.",
+"They may please the speaker without giving the audience anything useful."
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "Which skill for life does storytelling teach?",
+"q": "Why does the film warn speakers not to exaggerate?",
 "o": [
-"how to communicate in a persuasive way",
-"how to remember dates and names",
-"how to draw"
+"Even a small exaggeration can ruin their reputation.",
+"Audiences prefer simple stories.",
+"It makes the talk too long."
 ],
 "a": 0
 }

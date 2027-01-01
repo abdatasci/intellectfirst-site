@@ -8,6 +8,9 @@ import json, os, re
 HERE = os.path.dirname(os.path.abspath(__file__))
 D = json.load(open(os.path.join(HERE, 'lessons.json')))
 SERIES = 'VOA Learning English'
+# lessons that keep their TED-Ed film and its tasks (director, 1 Jan 2027: quality first, not mostly VOA). TED's policy puts TED-Ed films on YouTube
+# under YouTube's standard terms, so they play in YouTube's own player, unchanged, with the publisher's link beside them.
+KEEP = {'b1-9-3', 'b1-10-3', 'b2-1-3', 'c1-9-3'}
 
 # id: (new title or None, new topic in the tags or None)
 T = {
@@ -15,11 +18,11 @@ T = {
  'a1-6-3': ('Music for every child', None), 'a1-7-2': ('What’s your job?', None), 'a1-8-3': ('Two wheels', 'bicycles'), 'a1-9-3': ('Cats and water', 'cats and dogs'),
  'a2-2-3': ('Hidden sugar', None), 'a2-3-3': ('Cities of the future', 'cities then, now and tomorrow'), 'a2-4-3': ('A small chocolate factory', 'making chocolate'),
  'a2-5-2': ('Buying things', 'shopping'), 'a2-5-3': ('Old clothes, new life', None), 'a2-7-3': ('Welcome to the airport', None),
- 'b1-5-3': ('Every drop counts', 'water'), 'b1-7-3': ('Built to move', None), 'b1-9-2': (None, 'people of the distant past'), 'b1-9-3': (None, 'building a metro line'),
+ 'b1-5-3': ('Every drop counts', 'water'), 'b1-7-3': ('Built to move', None), 'b1-9-2': (None, 'people of the distant past'),
  'b1p-1-3': ('New country, new friends', None), 'b1p-2-3': ('Secrets of a mummy', None), 'b1p-5-3': ('What makes it stick?', None), 'b1p-6-2': ('Keep talking', 'conversation at the table and after it'),
  'b1p-7-3': ('The sleeping brain', None), 'b1p-10-2': ('Black, white and in danger', 'penguins and the sea'), 'b1p-10-3': ('The woman behind the Moon landing', 'a great mathematician'),
  'b1p-11-3': ('Your brain under construction', 'the teenage brain'),
- 'b2-1-3': (None, 'habits and health'), 'b2-2-3': ('Which story is true?', 'real and fake news'), 'b2-3-3': (None, 'specialists and generalists'), 'b2-4-3': (None, 'technology and ethics'),
+ 'b2-2-3': ('Which story is true?', 'real and fake news'), 'b2-3-3': (None, 'specialists and generalists'), 'b2-4-3': (None, 'technology and ethics'),
  'b2-5-3': ('Homesick: building a lost home', 'art, home and memory'), 'b2-6-2': (None, None), 'b2-7-2': ('Lucky food', None), 'b2-7-3': ('Mind over matter', 'the mind, the body and belief'),
  'b2-8-3': ('Journey to the South Pole', 'an expedition today'), 'b2-9-2': (None, None), 'b2-9-3': (None, None), 'b2-10-3': ('The woman who led the computers', 'Dorothy Vaughan and the human computers'),
  'b2-11-3': (None, None), 'b2-12-3': ('Taller than the truth', 'an American tall tale'),
@@ -28,8 +31,6 @@ T = {
 
 # numbers in the film or podcast (b2)
 N = {
- 'b2-1-3': [['70%', 'how much higher the risk of diabetes is in the first six years after giving up smoking'], ['10', 'years until the risk is back to normal'],
-            ['18%', 'how much the risk of death from heart disease rises with each daily hour of television'], ['3', 'the first years, when the risk of diabetes is highest']],
  'b2-4-3': [['June 28', 'the day the handbook came out'], ['about 10 years', 'how long ago the discussions became more serious'],
             ['2019', 'the year the programme was officially created'], ['about 270', 'people who joined the meeting in Rome']],
  'b2-6-2': [['1910', 'the year the museum opened'], ['$73 million', 'the cost of the changes'], ['more than 250', 'Congolese people who were shown to visitors there'], ['80%', 'the part of African art that is in Europe, according to the director']],
@@ -54,16 +55,12 @@ E = {
  'b1-4-3': [('Which tip from the video will you try first?', 'Why do people forget their New Year’s promises after a few months?')],
  'b1-5-2': [('What do you think about the story of the “Jim Twins”?', 'What makes us who we are: our genes or the place where we grow up?')],
  'b1-5-3': [('and our bodies lose two to three litres every day.', 'and we all need a lot of it: an astronaut uses nearly four litres every day, and the space station cleans and uses almost all of it again.')],
- 'b1-9-3': [('Also, cost. Although a metro is very expensive to build, it lasts for more than a hundred years.', 'Also, cost. A metro is very expensive to build, and the film shows that small shops can lose half of their business during the work. However, it lasts for more than a hundred years.'), ('However, my own idea is that small towns', 'My own idea is that small towns')],
  'b1-7-3': [('the video explains that some modern towers use a heavy damper that moves against the building’s movement, so they are safer than we might think.', 'the film explains that one modern tower has large steel parts that take in the energy of an earthquake, so it may be safer than we think.')],
  'b1-9-2': [('Do you think the Silurian hypothesis is possible?', 'What could scientists learn about you from your bones and your rubbish?')],
- 'b1-10-3': [('The video explains that young children can use both sides of the brain for language, so they often learn more naturally.', 'The film is about people who learnt two languages as children. When they are older, they can change from one task to another faster than other people.'),
-             ('The video says that a bilingual brain stays healthier for longer.', 'The film says that two languages may help to protect the brain.')],
  'b1p-6-3': [('Finally, try to stay in the shade in the middle of the day, and wear a hat and sunglasses.', 'Finally, try to stay in the shade in the middle of the day, and check the label: some sun creams can damage coral, so scientists are studying seaweed as a safer idea.')],
  'b1p-10-2': [('Becca, whose favourite animal is the panda, asked the question.', 'Bella, whose favourite animal is the panda, asked the question.'), ('Which fact from the podcast was most interesting?', 'Which fact from the film worried you most?')],
  'b1p-10-3': [('What do you know about Marie Curie?', 'What do you know about the people who sent the first astronauts to the Moon?'), ('What do you think made Marie Curie so successful?', 'What do you think made Katherine Johnson so successful?')],
  'b1p-11-3': [('Scientists say the teenage brain finds time with friends especially rewarding, so shared hobbies are a great way to build friendships.', 'Scientists say the brain keeps developing until our mid-twenties and that everyday experiences can change it, so new hobbies are good for you and for your friendships.')],
- 'b2-1-3': [('The video says intentions alone often fail. Why do you think that is?', 'Many people who give up smoking start to eat more. Why is it so common to swap one habit for another?')],
  'b2-4-3': [('Would you pull the switch? Would you push the man? Why is it different?', 'Should technology companies build something just because they can? Who should say no?'),
             ('Are thought experiments like this useful, or just games?', 'Should religious leaders and philosophers advise technology companies? Why or why not?'),
             ('I wouldn’t push him unless there was no other way.', 'I wouldn’t use it unless there was no other way.'), ('Suppose you were on the bridge. What would you do?', 'Suppose a machine could read your mind. What would you do?')],
@@ -87,10 +84,6 @@ E = {
             ('A housing trust in India has used this method in poor neighbourhoods, where it can lower room temperatures by up to four degrees. Because the trust pays most of the cost, even the poorest families can afford it, and a similar scheme could work here.', 'Light surfaces send back much of the sun’s heat, so the rooms below stay cooler. The work is quick and cheap, and volunteers could help to do it.'),
             ('so that older and low-income residents have somewhere cool to spend the hottest hours.', 'so that older and low-income residents have somewhere cool to spend the hottest hours. This could save lives: according to a recent podcast, more than 70,000 people died in the European heatwave of 2003, and people over 65 are most at risk.')],
  'c1-9-2': [('Would added sounds really help in a noisy park, or would they annoy people?', 'Should every city have a quiet garden where noise is not allowed? Who would follow the rule?')],
- 'c1-9-3': [('Are artificial “trees” like Singapore’s a good idea or just a tourist attraction?', 'Is a title such as “Tree City” a good way to make towns plant more trees, or just good publicity?'),
-            ('Trees soak up stormwater, filter toxins and trap pollution, and their shade keeps buildings cool. In 1870s Manhattan, where few trees grew outside the parks, buildings absorbed up to nine times more solar radiation during deadly heatwaves. Trees also help our minds: hospital patients with a view of trees recover faster than those facing a brick wall.', 'Their leaves take dust out of the air, they turn carbon dioxide into oxygen, and their shade keeps streets cool. A walk under old trees can also be the calmest part of a busy day.'),
-            ('The ancient city of Uruk cut down its trees to grow more crops, and its soil became too salty to farm. Anuradhapura protected its trees and grew to more than twice Uruk’s size. Modern Singapore has planted over 1.2 million trees while remaining one of the most crowded places on Earth.', 'More than 3,000 towns in the United States hold the title “Tree City”. To earn it, a town must spend at least two dollars a year on trees for every resident, and in Vienna, Virginia, the workers try to replace each tree they have to cut down. Business gains, too: people stay longer and spend more in shopping streets with trees.'),
-            ('However, history suggests that this is a false choice.', 'However, experience suggests that this is a false choice.')],
 }
 NAMES = [(r'\bNeil\b', 'Nick'), (r'\bBeth\b', 'Bella'), (r'\bGeorgie\b', 'Gina'), (r'\bBecca\b', 'Bella'), (r'\bPhil\b(?! (?:Hearing|Desforges))', 'Paul')]
 
@@ -185,4 +178,6 @@ def apply(units, prefix):
         if getattr(M, '_cleared', 0): continue
         M._cleared = 1
         for les in M.LESSONS:
-            if f'{lv}-{les["id"]}' in D: lesson(les, f'{lv}-{les["id"]}', lv)
+            lid = f'{lv}-{les["id"]}'
+            if lid in D: lesson(les, lid, lv)
+            elif lid in KEEP: les['media'].update(ok=1, aid='w', src=les['media']['src'] if 'YouTube' in les['media']['src'] else les['media']['src'] + ' · YouTube')

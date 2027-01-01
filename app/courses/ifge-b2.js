@@ -25,7 +25,7 @@ IFX.course({
 "Discuss and decide · How could a workplace help people eat better? Talk about: free fruit every morning, a longer lunch break, a cooking class once a month, no vending machines, cheaper healthy meals in the canteen, a shared kitchen with a fridge.",
 "Discuss and decide · What is the best way to break the habit of checking your phone too often? Talk about: switch off notifications, leave the phone in another room, use an app that limits screen time, ask a friend to check on you, replace it with a new habit, like reading, a reward after a phone-free day.",
 "Advice line · A student podcast has a “habit helpline”. A listener calls in. Student A · the caller: You keep checking your phone in lessons, even when you don’t want to. You tend to do it when you’re bored or stressed. Describe the problem honestly.",
-"Many people who give up smoking start to eat more. Why is it so common to swap one habit for another?",
+"The video says intentions alone often fail. Why do you think that is?",
 "Should schools and workplaces teach people how habits work?",
 "Explainer · Teach the class: a 3-minute mini-lesson Teach your classmates how bad habits work and one method to break them. Plan: Hook: a bad habit most people have; The habit loop: cue, action, reward; An example from real life; The method: change the cue or the place; Check question for the class."
 ],
@@ -556,93 +556,93 @@ IFX.course({
 {
 "id": "1.3w",
 "type": "video",
-"title": "1.3 Film: The Health Risks of Habits: Smoking, Food and Sitting",
-"yt": "wtOkuldYhwY",
+"title": "1.3 Film: Why is it so hard to break a bad habit?",
+"yt": "wr6fQ4KpbRM",
 "ok": 1,
-"src": "VOA Learning English · YouTube",
-"intro": "VOA Learning English · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"src": "TED-Ed · Shannon Odell · YouTube · 5 min",
+"intro": "TED-Ed · Shannon Odell · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "People who stop smoking often put on weight.",
+"q": "When a behaviour leads to a reward, the brain releases dopamine.",
 "a": true,
-"why": "Many replace cigarettes with food"
+"why": "Fact: dopamine helps link the behaviour to the reward"
 },
 {
 "t": "tf",
-"q": "The extra risk after giving up smoking lasts for life.",
+"q": "Good intentions are usually enough to change a habit.",
 "a": false,
-"why": "It is back to normal after ten years"
+"why": "Myth: intentions alone often fail"
 },
 {
 "t": "tf",
-"q": "The researchers say that smokers shouldn’t give up.",
-"a": false,
-"why": "They should stop anyway"
-},
-{
-"t": "tf",
-"q": "Long hours in front of the television are linked to heart disease.",
+"q": "Moving house or starting a new job can be a good time to change habits.",
 "a": true,
-"why": "An Australian study found this"
+"why": "Fact: a new environment removes old cues"
+},
+{
+"t": "tf",
+"q": "Habits are a sign that your brain is lazy.",
+"a": false,
+"why": "Myth: habits save time and mental energy"
 },
 {
 "t": "mc",
-"q": "When is the risk of diabetes highest for people who have given up?",
+"q": "In the video’s example, what makes the person start biting their nails?",
 "o": [
-"in the first three years",
-"after six years",
-"after ten years"
+"a stressful email",
+"a boring film",
+"feeling hungry"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What is the real message of the first study, according to the researchers?",
+"q": "Which three kinds of cue does the video mention?",
 "o": [
-"Give up slowly.",
-"Don’t start at all.",
-"Eat more when you give up."
+"music, smells and colours",
+"location, time of day and emotional state",
+"friends, family and colleagues"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What does high blood sugar lead to over time?",
+"q": "Why are habits useful, according to the video?",
 "o": [
-"better sleep",
-"hearing problems",
-"damage to the heart, kidneys and eyes"
+"They make us more creative.",
+"They help us fall asleep.",
+"They save time and mental energy."
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "What did the second study compare?",
+"q": "In the 2005 study, when did students’ habits change?",
 "o": [
-"the effects of obesity and smoking on quality of life",
-"the cost of food and cigarettes",
-"men and women who smoke"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "By how much does the risk of death from heart disease rise with each daily hour of TV?",
-"o": [
-"8 per cent",
-"18 per cent",
-"80 per cent"
+"during their exams",
+"after they moved to a different university",
+"when they got a part-time job"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What does David Dunstan warn people with a healthy weight about?",
+"q": "When was habit reversal training developed?",
 "o": [
-"eating too little",
-"exercising too hard",
-"sitting for too long"
+"in the 1950s",
+"in the 1970s",
+"in the 2000s"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What is the video’s final advice?",
+"o": [
+"Change everything at once.",
+"Never reward yourself.",
+"Be patient and kind to yourself."
 ],
 "a": 2
 }

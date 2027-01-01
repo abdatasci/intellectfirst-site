@@ -7123,93 +7123,93 @@ IFX.course({
 {
 "id": "9.3w",
 "type": "video",
-"title": "9.3 Film: Tree City USA",
-"yt": "RTh7HWO34wg",
+"title": "9.3 Film: What happens if you cut down all of a city’s trees?",
+"yt": "zarll9bx6FI",
 "ok": 1,
-"src": "Voice of America · YouTube",
-"intro": "Voice of America · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"src": "TED-Ed · Stefan Al · YouTube · 5 min",
+"intro": "TED-Ed · Stefan Al · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "Any town can ask for the title “Tree City”.",
+"q": "Some ancient cities were more crowded than New York is today.",
 "a": true,
-"why": "But it must meet four official standards"
+"why": "Fact: Uruk, in 3000 BC"
 },
 {
 "t": "tf",
-"q": "The town never cuts down a tree.",
+"q": "Trees matter for the look of a city, not for its health.",
 "a": false,
-"why": "Sometimes it has to, but it tries to replace each one"
+"why": "Myth: they protect water, air and minds"
 },
 {
 "t": "tf",
-"q": "One oak tree there is more than 300 years old.",
+"q": "Hospital patients with a view of trees recover faster.",
 "a": true,
-"why": "It dates from 1680"
+"why": "Fact: faster than those facing a brick wall"
 },
 {
 "t": "tf",
-"q": "The title is given for life.",
+"q": "Fewer than half of the world’s people will live in cities by 2050.",
 "a": false,
-"why": "The town has earned it seven years in a row"
+"why": "Myth: over 65%, it is estimated"
 },
 {
 "t": "mc",
-"q": "How many “Tree Cities” are there in the country?",
+"q": "Which sentence best summarises the video?",
 "o": [
-"about 30",
-"about 300",
-"more than 3,000"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "What must a town spend?",
-"o": [
-"at least two dollars per person on its trees",
-"half of its budget",
-"a million dollars a year"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "What else must a Tree City have?",
-"o": [
-"a national park",
-"a public day to celebrate trees",
-"a university"
+"Trees are a luxury that crowded cities cannot afford.",
+"From ancient times to today, trees have been essential to the water, air and health of cities.",
+"Modern technology has made trees unnecessary."
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What do trees do in shopping areas?",
+"q": "Why did Uruk’s farmers cut down trees?",
 "o": [
-"They hide the shops.",
-"They keep people away.",
-"People stay longer and spend more."
+"to build houses",
+"to make space for more crops",
+"to sell the wood"
 ],
-"a": 2
+"a": 1
 },
 {
 "t": "mc",
-"q": "What do leaves do in summer, according to the biologist?",
+"q": "What happened to Uruk’s soil?",
 "o": [
-"They take dust out of the air.",
-"They use up oxygen.",
-"They attract insects."
+"It became too salty for farming.",
+"It washed away.",
+"It froze."
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "How does the reporter end?",
+"q": "How much more solar radiation did buildings absorb in 1870s Manhattan?",
 "o": [
-"with a warning",
-"by calling trees the perfect neighbours",
-"with a question to the mayor"
+"up to twice as much",
+"up to five times as much",
+"up to nine times as much"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "How was Savannah designed?",
+"o": [
+"with no trees at all",
+"so that no neighbourhood was more than a two-minute walk from a park",
+"around one huge central park"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How many trees has Singapore planted since 1967?",
+"o": [
+"over 120,000",
+"over 1.2 million",
+"over 12 million"
 ],
 "a": 1
 }
