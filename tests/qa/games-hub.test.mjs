@@ -98,3 +98,31 @@ test('responsive and accessible design declarations plus preserved existing rout
  assert.match(js,/OLD_IDS\[id\]/);assert.match(js,/PLAYBACK = backPath/);
  assert.match(js,/case 'play': return vPlay\(p\[1\],qs.get\('mode'\),qs.get\('gh'\)\)/);
 });
+
+test('premium original artwork: every category and game has decorative inline SVG, with distinct covers',()=>{
+ const keys=['recommended','all','brain','adventure','language','detective','strategy','multiplayer','young'];
+ const icons=keys.map(key=>{ctx.iconKey=key;return run('hubIcon(iconKey)')});
+ assert.equal(new Set(icons).size,keys.length);
+ for(const icon of icons){assert.match(icon,/^<svg /);assert.match(icon,/aria-hidden="true"/);assert.match(icon,/focusable="false"/);assert.ok(!/https?:|<image|<script/.test(icon))}
+ const rows=run("IFX_DIR.filter(x=>x.s==='games')");
+ const covers=rows.map(row=>{ctx.id=row.id;return run('gameArtwork(id)')});
+ for(const cover of covers){assert.match(cover,/viewBox="0 0 160 108"/);assert.match(cover,/aria-hidden="true"/);assert.match(cover,/focusable="false"/);assert.ok(!/https?:|<image|<script/.test(cover));}
+ assert.ok(new Set(covers).size>=18);
+});
+test('hero, visual badges, semantic controls and category colour themes appear in existing hub markup',()=>{
+ Object.assign(ctx.state,roles.teacher);
+ run("nodes={};gameHub(curatedGames(null),'recommended')");
+ const markup=run('host.innerHTML');
+ assert.match(markup,/gh-hero-art/);assert.match(markup,/gh-intro-copy/);assert.match(markup,/gh-cat-art/);
+ assert.match(markup,/data-gh-cat="brain" aria-pressed="false"/);assert.match(markup,/data-gh-cat="recommended" aria-pressed="true"/);
+ assert.match(run("gameTile(byId('mind-lab'),'brain')"),/data-genre="brain"/);
+ assert.match(run("gameTile(byId('mind-lab'),'brain')"),/class="game-kicker">Brain Training/);
+ for(const cat of ['brain','adventure','language','detective','strategy','multiplayer'])assert.ok(css.includes('data-genre='+cat));
+ assert.match(css,/\.game-tile\[data-genre\] \.game-copy \.game-cta\{[^}]*min-height:44px/);
+ assert.match(css,/prefers-color-scheme:dark/);assert.match(css,/prefers-reduced-motion:reduce/);
+});
+test('light icon and navy/gold brand combinations meet contrast target',()=>{
+ const lum=hex=>{const x=hex.slice(1).match(/../g).map(v=>parseInt(v,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return x[0]*.2126+x[1]*.7152+x[2]*.0722};
+ const ratio=(a,b)=>{const vals=[lum(a),lum(b)].sort((x,y)=>y-x);return (vals[0]+.05)/(vals[1]+.05)};
+ for(const [a,b] of [['#FFFFFF','#101B32'],['#E8B94F','#101B32'],['#234B88','#E7F0FE'],['#80501C','#FCEEDA'],['#155D50','#E3F7F1'],['#673C96','#F2E9FC'],['#3C6030','#EDF5E7'],['#195C78','#E5F4F9'],['#9A4150','#FBE8EA']])assert.ok(ratio(a,b)>=4.5,a+' on '+b);
+});
