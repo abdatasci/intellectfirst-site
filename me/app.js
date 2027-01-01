@@ -1880,12 +1880,12 @@
      everyone else sees the list and the way to the Teacher plan. Booklets, worksheets and answer keys come from the private store
      (/api/school/material, lib/materials.mjs); the PowerPoints are ordinary site files. */
   var MATERIALS = [
-    { book: 'b-ifge-a1', title: 'IF General English A1', sub: 'Teens and adults · very easy real research, BBC podcasts and TED-Ed videos', booklet: 'ifge-a1-booklet', pptx: true },
-    { book: 'b-ifge-a2', title: 'IF General English A2', sub: 'Teens and adults · easy real research, BBC podcasts and TED-Ed videos', booklet: 'ifge-a2-booklet', pptx: true },
-    { book: 'b-ifge-b1', title: 'IF General English B1', sub: 'Teens and adults · real research, BBC podcasts and TED-Ed videos', booklet: 'ifge-b1-booklet', pptx: true },
-    { book: 'b-ifge-b1p', title: 'IF General English B1+', sub: 'Teens and adults · real articles, BBC podcasts and TED-Ed videos', booklet: 'ifge-b1p-booklet', pptx: true },
-    { book: 'b-ifge-b2', title: 'IF General English B2', sub: 'Teens and adults · real articles, BBC podcasts and TED-Ed videos', booklet: 'ifge-b2-booklet', pptx: true },
-    { book: 'b-ifge-c1', title: 'IF General English C1', sub: 'Adults · real articles, BBC podcasts and TED-Ed videos', booklet: 'ifge-c1-booklet', pptx: true },
+    { book: 'b-ifge-a1', title: 'IF General English A1', sub: 'Teens and adults · very easy real research, authentic podcasts and videos', booklet: 'ifge-a1-booklet', pptx: true },
+    { book: 'b-ifge-a2', title: 'IF General English A2', sub: 'Teens and adults · easy real research, authentic podcasts and videos', booklet: 'ifge-a2-booklet', pptx: true },
+    { book: 'b-ifge-b1', title: 'IF General English B1', sub: 'Teens and adults · real research, authentic podcasts and videos', booklet: 'ifge-b1-booklet', pptx: true },
+    { book: 'b-ifge-b1p', title: 'IF General English B1+', sub: 'Teens and adults · real articles, authentic podcasts and videos', booklet: 'ifge-b1p-booklet', pptx: true },
+    { book: 'b-ifge-b2', title: 'IF General English B2', sub: 'Teens and adults · real articles, authentic podcasts and videos', booklet: 'ifge-b2-booklet', pptx: true },
+    { book: 'b-ifge-c1', title: 'IF General English C1', sub: 'Adults · real articles, authentic podcasts and videos', booklet: 'ifge-c1-booklet', pptx: true },
     { book: 'b-pet-teens', title: 'IF PET Teens B1+', sub: 'Ages 12–14 · B1 Preliminary practice with real articles and videos', booklet: 'pet-teens-booklet', pptx: true }
   ];
   function canMaterials() { var p = ME && ME.profile; return staff() || !!(p && p.track === 'tutor' && paidActive(p)); }
