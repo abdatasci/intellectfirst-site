@@ -224,13 +224,32 @@
     cash: { name: 'Bank Heist', icon: '💰', tag: 'Self-paced · crew upgrades', self: true, power: true, unit: 'coins', cur: '💰', blurb: 'Break into the IF National Bank! Every right answer grabs cash for your money bag. Spend it in the crew shop on bigger bags, streak bonuses and getaway multipliers. The richest robber wins!' },
     match: { name: 'Team Match', icon: '🤝', tag: 'Teams · talk together', team: true, unit: 'points', blurb: 'Played in teams. The answers are split across teammates\' phones, so they must talk to find the right one. A wrong answer sends the team back to zero!' }
   };
-  /* a question that starts with a picture (emoji) shows the picture big: Young Learners questions */
-  LIVE.qhtml = function (p, esc) {
+  /* A small sign of an older question as a picture word. Three signs stand for more than one word: the word asked for, or the answer on offer, decides.
+     Nothing certain: '' when `sure` is asked for, else the first word (a wrong answer to look at). */
+  var TWO = { '🧑‍⚕️': { doctor: 'doctor', nurse: 'nurse' }, '🦷': { teeth: 'tooth', tooth: 'tooth', dentist: 'dentist' }, '🍳': { cooking: 'cook', cook: 'cook' }, '🤒': { ill: 'temperature' } };
+  LIVE.sign = function (s, words, sure) {
+    if (!window.IFG_WORD) return ''; var w = IFG_WORD.sign(s), T = TWO[s], hit = []; if (w || !T) return w;
+    (words || []).forEach(function (x) { var y = T[String(x).toLowerCase()]; if (y && hit.indexOf(y) < 0) hit.push(y); });
+    return hit.length === 1 ? hit[0] : sure ? '' : T[Object.keys(T)[0]];
+  };
+  /* a question that starts with a picture (emoji) shows the picture big: Young Learners questions (o: its answers) */
+  LIVE.qhtml = function (p, esc, o) {
     var t = String(p || ''), bd = t.match(/^⟦([^⟧]+)⟧\s*/);
     if (bd) return LIVE.board(bd[1]) + '<span class="qbt">' + esc(t.slice(bd[0].length)) + '</span>';
     var m = t.match(/^((?:\p{Extended_Pictographic}|\p{Emoji_Presentation}|\u200d|\ufe0f)+)\s*(.*)$/u);
+    if (m && m[1] === '📖' && m[2] !== 'What is it?') return '<span class="qkind">Read and choose</span>' + esc(m[2]);
+    var w = m ? LIVE.sign(m[1], o, 1) : ''; if (w) return '<span class="qbig"><img src="' + esc(IFG_WORD(w)) + '" alt=""></span><span class="qbt">' + esc(m[2]) + '</span>';
+    var f = /^Find: (.+)$/.exec(t); if (f) return '<span class="qkind">Find the picture</span>' + esc(f[1]);
     return m ? '<span class="qpic">' + esc(m[1]) + '</span>' + esc(m[2]) : esc(t);
   };
+  /* Young Learners answers: pictures instead of small signs, and a picture above the word when a meaning is asked.
+     Only when every answer has a picture, so that a picture never gives the answer away. */
+  LIVE.pics = function (q) {
+    if (!q || !window.IFG_WORD || !q.o || q.o.length < 2) return null; var p = String(q.p || ''), sign = /^Find: /.test(p), read = /^📖/.test(p) || /^(This|These) (person|animal|people|place|bird|things?) [^_?]+\.$/.test(p); if (!sign && !read) return null;
+    var L = q.o.map(function (o) { var w = sign ? LIVE.sign(o, [p.slice(6)]) : o; return w && IFG_WORD(w) ? { src: IFG_WORD(w), t: sign ? '' : o } : null; }); return L.every(Boolean) ? L : null;
+  };
+  LIVE.ohtml = function (q, k, esc) { var P = LIVE.pics(q); return P ? '<span class="opic"><img src="' + esc(P[k].src) + '" alt="' + (P[k].t ? '' : 'Picture ' + (k + 1)) + '">' + (P[k].t ? '<b>' + esc(P[k].t) + '</b>' : '') + '</span>' : esc(q.o[k]); };
+  LIVE.ocls = function (q) { return LIVE.pics(q) ? ' pics' : ''; };
   LIVE.mode = function (m) { return LIVE.MODES[m] || LIVE.MODES.classic; };
   LIVE.PASSWORDS = ['pancake', 'dragon42', 'lemonade', 'galaxy', 'tiger7', 'banana', 'rocket', 'snowball', 'pizza99', 'thunder', 'unicorn', 'cactus',
     'falcon', 'meteor', 'pixel88', 'cobra', 'jupiter', 'waffle', 'blizzard', 'panda', 'neon77', 'avocado', 'vortex', 'koala', 'laser', 'mango', 'nebula', 'penguin',

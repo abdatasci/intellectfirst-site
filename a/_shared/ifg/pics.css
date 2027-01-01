@@ -1,0 +1,45 @@
+/* The big picture card of the young learners games (pics.js). Pictures fill their cards: at least 100 px high on a phone held sideways, much larger on a tablet. */
+@font-face{font-family:"IFG Kids";font-weight:400 800;font-display:swap;src:url(fonts/baloo2-latin.woff2) format("woff2")}
+.ifp{--ink:#24324f;--gap:12px;position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));background:rgba(18,30,58,.5);font-family:"IFG Kids","Baloo 2",Nunito,system-ui,sans-serif;color:var(--ink);outline:0;-webkit-user-select:none;user-select:none;touch-action:manipulation;text-align:left}
+.ifp *{box-sizing:border-box}.ifp [hidden]{display:none!important}
+.ifp-in{width:min(100%,980px);max-height:100%;overflow:auto;display:flex;flex-direction:column;gap:var(--gap);background:#fff6e3;border-radius:28px;padding:16px 18px;box-shadow:0 0 0 5px #fff,0 18px 0 5px rgba(18,30,58,.22),0 30px 60px rgba(0,0,0,.35);animation:ifp-in .32s cubic-bezier(.2,1.5,.4,1)}
+.ifp-top{display:flex;align-items:center;gap:14px}.ifp-q{flex:1;min-width:0}
+.ifp-k{margin:0;font-weight:700;font-size:15px;line-height:1.2;color:#8a4b12}
+.ifp h2{margin:0;font:800 clamp(21px,3.6vw,36px)/1.15 "IFG Kids","Baloo 2",Nunito,system-ui,sans-serif;color:var(--ink);letter-spacing:0;text-wrap:balance}
+.ifp-gap{display:inline-block;min-width:2.6em;border-bottom:4px solid #e0782a;margin:0 .15em}.ifp-gap span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.ifp-say{flex:none;width:64px;height:64px;border:0;border-radius:50%;background:#2f7fe0;color:#fff;box-shadow:0 5px 0 #1d5aa8;cursor:pointer;padding:14px}.ifp-say svg{display:block;width:100%;height:100%}.ifp-say:active{transform:translateY(4px);box-shadow:0 1px 0 #1d5aa8}
+.t-listen .ifp-say{width:84px;height:84px;padding:18px;animation:ifp-beat 1.4s ease-in-out infinite}
+.ifp-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}.n2 .ifp-cards{grid-template-columns:1fr 1fr}
+.ifp-c{--c:#3a82dc;position:relative;min-width:0;min-height:60px;border:0;border-radius:22px;background:#fff;padding:6px;cursor:pointer;font:inherit;color:inherit;box-shadow:0 0 0 4px var(--c),0 7px 0 4px color-mix(in srgb,var(--c) 65%,#0a1530);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform .12s,opacity .2s,box-shadow .2s;-webkit-tap-highlight-color:transparent;margin:4px 4px 11px}
+.ifp-c.c1{--c:#ee7a2e}.ifp-c.c2{--c:#3f9a4a}.ifp-c.c3{--c:#9a55c8}
+.ifp-c:not(:disabled):active{transform:translateY(5px)}
+.ifp-c:focus-visible,.ifp-say:focus-visible{outline:5px solid #24324f;outline-offset:6px}
+.ifp-c img{display:block;width:100%;height:auto;aspect-ratio:1;max-height:min(48vh,340px);object-fit:cover;border-radius:17px;background:#fff6e3;pointer-events:none}
+.ifp-n{position:absolute;left:-6px;top:-6px;min-width:32px;height:32px;border-radius:16px;background:var(--c);color:#fff;font:800 18px/33px "IFG Kids",sans-serif;text-align:center;box-shadow:0 0 0 3px #fff;z-index:1}.ifp-n{background:color-mix(in srgb,var(--c) 72%,#0a1530)}
+.ifp-w{font-weight:800;font-size:clamp(18px,2.4vw,28px);line-height:1.15;text-align:center;padding:2px 4px;min-height:1.2em}
+.is-pics:not(.t-clue) .ifp-w:empty{min-height:0;padding:0}
+.is-words .ifp-c{flex-direction:row;padding:14px 16px 14px 34px;min-height:72px}.is-words .ifp-n{left:-4px;top:50%;margin-top:-16px}
+.is-words .ifp-w{font-size:clamp(20px,2.8vw,30px);min-height:0}
+.ifp-c.ok{box-shadow:0 0 0 7px #2f9d4c,0 0 0 13px rgba(47,157,76,.3);transform:scale(1.04);z-index:2}.ifp-c.ok .ifp-w{color:#1d6b33}
+.ifp-c.no{animation:ifp-no .4s;opacity:.55}.ifp-c.off{opacity:.35}.ifp-c.hint{animation:ifp-beat 1s ease-in-out infinite}.ifp-c:disabled{cursor:default;color:inherit}
+.ifp-f{margin:0;min-height:1.3em;font-weight:800;font-size:clamp(18px,2.4vw,25px);line-height:1.3;text-align:center}.ifp-f.good{color:#1d6b33}.ifp-f.soft{color:#8a4b12}
+.ifp-big{align-self:center;line-height:0}.ifp-big img{width:min(56vw,46vh,420px);aspect-ratio:1;object-fit:cover;border-radius:24px;box-shadow:0 0 0 5px #fff,0 6px 0 5px #e9d5ac}
+.ifp-star{position:absolute;left:50%;top:45%;width:20px;height:20px;margin:-10px;background:#ffc21f;clip-path:polygon(50% 0,63% 34%,100% 36%,71% 59%,81% 95%,50% 74%,19% 95%,29% 59%,0 36%,37% 34%);animation:ifp-star .9s ease-out forwards;pointer-events:none}
+@keyframes ifp-in{from{transform:scale(.8);opacity:0}}@keyframes ifp-no{25%{transform:translateX(-9px)}50%{transform:translateX(8px)}75%{transform:translateX(-5px)}}
+@keyframes ifp-beat{50%{transform:scale(1.05)}}@keyframes ifp-star{from{transform:rotate(var(--a)) translateY(0) scale(.4)}to{transform:rotate(var(--a)) translateY(calc(var(--d)*-1)) scale(1.2);opacity:0}}
+/* put the words in order */
+.ifp-line{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0;min-height:52px;font-weight:800;font-size:clamp(20px,2.8vw,30px)}.ifp-line span{min-width:54px;height:48px;line-height:46px;padding:0 10px;text-align:center;border-bottom:4px solid #e9b98a}.ifp-line .in{border-radius:14px;background:#e4f5e2;border:2px solid #2f9d4c;color:#1d6b33;line-height:44px}
+.ifp-tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 12px}.ifp-t{min-width:64px;min-height:58px;padding:6px 18px 8px;border:0;border-radius:18px;background:#fff;color:inherit;font:800 clamp(20px,2.8vw,30px)/1.2 "IFG Kids","Baloo 2",sans-serif;box-shadow:0 0 0 4px #3a82dc,0 7px 0 4px #28589a;cursor:pointer;touch-action:manipulation}
+.ifp-t:active{transform:translateY(5px)}.ifp-t:disabled{opacity:.18;cursor:default}.ifp-t.no{animation:ifp-no .4s}.ifp-t.hint{box-shadow:0 0 0 6px #2f9d4c,0 7px 0 6px #1d6b33}.ifp-t:focus-visible{outline:5px solid #24324f;outline-offset:6px}
+.t-order .ifp-big img{width:min(34vw,24vh,240px)}
+/* upright phone: two pictures above, one below, so that each stays big */
+@media (max-width:600px) and (orientation:portrait){.ifp-in{padding:14px 12px}.ifp.is-pics.n3 .ifp-cards{grid-template-columns:repeat(4,1fr)}.ifp.is-pics.n3 .ifp-c{grid-column:span 2}.ifp.is-pics.n3 .ifp-c:nth-child(3){grid-column:2/span 2}.ifp-c img{max-height:26vh}.ifp.is-words .ifp-cards{grid-template-columns:1fr}.is-words.n2 .ifp-cards{grid-template-columns:1fr 1fr}.is-words .ifp-c{margin-bottom:9px;min-height:62px}.ifp-big img{width:min(66vw,34vh)}}
+/* phone held sideways */
+@media (orientation:landscape) and (max-height:520px){.ifp{--gap:7px}.ifp-in{padding:8px 14px 6px;border-radius:22px;width:min(100%,860px)}.ifp-k{font-size:13px}.ifp h2{font-size:clamp(19px,5.6vh,27px)}.ifp-say{width:52px;height:52px;padding:11px}.t-listen .ifp-say{width:58px;height:58px;padding:12px}
+ .is-pics .ifp-c{padding:4px}.is-pics .ifp-c img{height:min(48vh,210px);aspect-ratio:auto;object-fit:contain}.ifp-w{font-size:19px}.ifp-f{font-size:17px;min-height:1.250em}
+ .has-img.is-words .ifp-in{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto 1fr auto;column-gap:18px;align-items:center}.has-img.is-words .ifp-big{grid-row:1/4;grid-column:1}.has-img.is-words .ifp-top,.has-img.is-words .ifp-cards,.has-img.is-words .ifp-f{grid-column:2}
+ .has-img .ifp-big img{width:min(74vh,40vw,300px)}.has-img.is-words .ifp-cards{grid-template-columns:1fr}.is-words .ifp-c{min-height:50px;padding:6px 14px 6px 34px;margin-bottom:8px}.is-words .ifp-w{font-size:20px}.has-img.is-words.n2 .ifp-cards{grid-template-columns:1fr 1fr}}
+/* tablets and computers: everything grows */
+@media (min-width:760px) and (min-height:600px){.ifp-in{padding:26px 30px}.ifp{--gap:18px}.ifp-k{font-size:19px}.ifp-say{width:78px;height:78px;padding:17px}.ifp-n{min-width:40px;height:40px;border-radius:20px;font-size:22px;line-height:41px}.has-img.t-gap .ifp-big img,.has-img.t-talk .ifp-big img{width:min(34vh,300px)}}
+.ifp.calm *,.ifp.calm .ifp-in{animation:none!important;transition:none!important}
+@media (orientation:landscape) and (max-height:520px){.ifp-line{min-height:44px}.ifp-line span{height:42px;line-height:40px}.ifp-line .in{line-height:38px}.ifp-t{min-height:50px;padding:4px 16px 6px}.t-order.has-img .ifp-big{display:none}}

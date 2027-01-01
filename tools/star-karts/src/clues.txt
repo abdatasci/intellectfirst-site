@@ -1,0 +1,91 @@
+# word | group | Starters: what the picture shows | Movers clue | Flyers clue. Original IF text. Each clue fits only its own word.
+apple | food | It is a red fruit with a green leaf. | It is a round fruit. It can be red or green, and it grows on a tree. | Teachers are given one in stories, and people say one a day keeps the doctor away.
+baby | people | It is very young. It has a blue top. | This person is very small and can’t walk or talk yet. | This person has only just joined the family and sleeps for most of the day.
+bag | things | It is blue. You take it to school. | You put your books in it and carry it on your back. | You pack this before a school trip and wear it on your shoulders.
+ball | toys | It is red and white. You can kick it. | You can throw it, catch it or kick it. | You can’t play football, tennis or basketball without one of these.
+banana | food | It is a long yellow fruit. | Monkeys love this long fruit. You take off its skin first. | This fruit has a thick yellow skin that you peel before you eat it.
+bear | animals | It is a big brown animal. | This big brown animal likes honey and sleeps in winter. | This strong animal spends the winter asleep in a cave.
+bed | home | You sleep in it. | You lie down on this at night when you are tired. | It has a pillow and a blanket, and you make it every morning.
+bike | transport | It is blue. It has two wheels. | It has got two wheels, and you ride it with your feet. | You need good balance and a helmet to ride this along a cycle path.
+bird | animals | It is small and blue. It can fly. | It has two legs and two wings, and it sings in the trees. | This creature builds a nest and lays its eggs there.
+boat | transport | It is on the water. | You can go across a lake or down a river in this. | The wind pushes against its sail and moves it across the water.
+book | school | You can read it. | It has a lot of pages, and there is often a story in it. | You can borrow one of these from a library and return it later.
+boy | people | He has a red top and black hair. | He is a child, and one day he will be a man. | He is somebody’s son, and he hasn’t grown up yet.
+bread | food | It is brown. You eat it with butter. | You cut this to make a sandwich or toast. | A baker makes it from flour and water and bakes it early in the morning.
+burger | food | It is hot. It has meat in round bread. | It is meat in round bread, with salad and cheese. | It is a popular fast food: grilled meat inside a soft round roll.
+bus | transport | It is big and yellow. Children go to school in it. | A lot of people sit in this. It comes every ten minutes in the city. | You buy a ticket from the driver and ring the bell before your stop.
+cake | food | It is sweet. There is a strawberry on it. | You eat this on your birthday, and it can have candles on it. | You mix flour, eggs, butter and sugar and bake it for a party.
+camera | things | It is black. You take photos with it. | You use this to take photos on holiday. | A photographer looks through this and says, “Smile, please!”
+car | transport | It is small and red. It has four wheels. | Four or five people can travel in this. Dad drives it. | It has an engine and four seats, and you leave it in a garage at night.
+carrot | food | It is long and orange. Rabbits like it. | This orange vegetable grows under the ground. | People often use this vegetable for a snowman’s nose.
+cat | animals | It is grey and white. It says “miaow”. | This pet likes milk and sleeping, and it runs after mice. | This pet washes itself with its tongue and can see well in the dark.
+chair | home | It is brown. You sit on it. | It has four legs, but it can’t walk. You sit on it. | It is a piece of furniture for one person, and you put it next to a table.
+chips | food | They are hot, long and yellow. | They are hot and made from potatoes. You can eat them with fish. | They are thin pieces of potato that are fried in oil.
+chocolate | food | It is brown and sweet. | It is brown and very sweet. It gets soft in the sun. | It is made from cocoa beans, and it melts in your hand.
+clock | home | It tells you the time. | You look at this on the wall to see what time it is. | It has two hands and a face, but no arms and no eyes.
+computer | things | You can play games and write on it. | You use this to write emails and find things on the internet. | It has a keyboard and a screen, and you can carry this one in a bag.
+cow | animals | It is a big black and white farm animal. | This big farm animal eats grass and gives us milk. | Farmers keep this animal because cheese and butter are made from its milk.
+crocodile | animals | It is long and green. It has a lot of teeth. | It lives in rivers in hot places. It has a long mouth and a lot of teeth. | This dangerous reptile waits in the river with only its eyes above the water.
+dog | animals | It is brown and white. It says “woof”. | This pet loves walks and can bring you a ball. | People call this pet man’s best friend, and it barks at strangers.
+doll | toys | It is a toy. It has a red dress. | This toy looks like a little person, and you can change its clothes. | It is a toy that looks like a small child, but it never gets any older.
+door | home | It is green. You open it and go in. | You open this to go into a room. | You knock on this when you visit a friend.
+dress | clothes | It is pink. A girl can wear it. | A girl can wear this to a party. It isn’t trousers or a skirt. | It is one piece of clothing that covers the body and the top of the legs.
+duck | animals | It is yellow. It can swim and says “quack”. | This bird can swim, and it lives near water. | This bird has special feet that help it to swim on ponds.
+ear | body | You listen with it. | You have two of these on your head, and you hear with them. | People with earache have a pain in this part of the body.
+egg | food | It is white. It comes from a chicken. | A chicken makes this. You can eat it for breakfast. | You can boil, fry or scramble this, and you must break its shell first.
+elephant | animals | It is very big and grey. It has a long nose. | It is the biggest animal on land, and it has big ears. | This enormous animal picks things up with its trunk.
+eye | body | You see with it. | You close two of these when you go to sleep. | It can be blue, green or brown, and it closes when you wink.
+fish | animals | It is orange. It lives in water. | It lives in water and swims, but it has no legs. | It breathes under the water and moves with its tail and fins.
+flower | nature | It is pink. It is in the garden. | It grows in gardens and parks, and it smells nice. | People give a bunch of these to say thank you, and bees visit them too.
+foot | body | It has five toes. | It is at the end of your leg, and you put a shoe on it. | You stand on this part of the body, and you kick a football with it.
+frog | animals | It is small and green. It can jump. | This small green animal can swim and jump a long way. | When it was young, it was a tadpole with a tail.
+giraffe | animals | It is very tall. It has a long neck. | It is the tallest animal, and it eats leaves from high trees. | It is taller than every other animal, and it has brown marks on its coat.
+girl | people | She has a blue dress and long black hair. | She is a child, and one day she will be a woman. | She is somebody’s daughter, and she hasn’t grown up yet.
+glasses | clothes | You wear them on your eyes. | People wear these to see or read better. | An optician tests your eyes and helps you to choose these.
+goat | animals | It is a white farm animal with horns. | This farm animal has horns and a little beard. | This farm animal climbs rocks easily and eats almost anything.
+grapes | food | They are small, round and purple. | They are small, round fruit. People make juice from them. | This fruit grows in bunches, and raisins are made from it.
+guitar | music | You play music on it with your hands. | You hold it in your arms and play music on its strings. | This instrument has six strings, and many rock bands have one.
+hand | body | It has five fingers. | You hold a pen and wave goodbye with this. | You put this up in class when you want to ask a question.
+hat | clothes | It is green. You wear it on your head. | You wear this on your head when it is very sunny. | It protects your head and face from strong sunshine.
+horse | animals | It is big and brown. You can ride it. | You can ride this animal, and it can run very fast. | This animal lives in a stable, and you need a saddle to ride it.
+house | places | A family lives in it. | A family lives in this building. It has a kitchen and bedrooms. | It is a building with a roof, a front door and often a garden.
+ice cream | food | It is cold, sweet and pink. | You eat this cold food in summer, and it can be in a cone. | It is frozen and sweet, so eat it quickly before it melts.
+jacket | clothes | It is yellow. You wear it when it is cold. | You put this on over your clothes when you go outside. | This one has a zip and a hood, and it keeps the wind and the rain out.
+jeans | clothes | They are blue. You wear them on your legs. | They are blue trousers, and people everywhere wear them. | They are trousers made of strong blue cotton.
+juice | food | It is orange. You drink it. | You make this drink from fruit. | You get this drink when you squeeze some oranges.
+kite | toys | It is a toy. It flies in the sky. | You fly this toy when it is windy. | It needs a strong wind and a long string to stay in the air.
+lemon | food | It is a yellow fruit. | This yellow fruit isn’t sweet. You can put it in tea. | This fruit tastes so sour that people make a strange face.
+lion | animals | It is a big yellow cat with a lot of hair. | It is a big, strong cat, and people call it the king of animals. | The male of this wild cat has a thick mane around its head.
+lorry | transport | It is big and long. It takes things to shops. | It is bigger than a car. It takes food and other things to the shops. | It delivers heavy boxes from factories to supermarkets.
+man | people | He has a green top and a beard. | He was a boy, but now he is an adult. | He could be somebody’s uncle, husband or grandfather.
+milk | food | It is white. You drink it. | It is a white drink, and it comes from cows. | It is a drink that is also used to make yoghurt and cheese.
+monkey | animals | It is brown. It likes bananas. | This animal climbs trees and loves bananas. | This clever animal swings from branch to branch in the jungle.
+mouse | animals | It is very small and grey. | This animal is very small, and cats run after it. | This tiny animal loves cheese in cartoons and hides in a hole.
+mouth | body | You eat and speak with it. | Your teeth are in this, and you smile with it. | A dentist asks you to open this wide.
+nose | body | You smell with it. | It is in the middle of your face, and you smell flowers with it. | This gets red and runs when you have a bad cold.
+orange | food | It is a round fruit. Its name is a colour. | It is a round fruit, and its name is a colour too. | This fruit gives us a favourite breakfast drink, and it is full of vitamin C.
+pear | food | It is a green fruit. It isn’t an apple. | This green fruit is small at the top and big at the bottom. | This juicy fruit has the same shape as a light bulb.
+pen | school | It is blue. You write with it. | You write with this, but you can’t rub out the words. | You sign your name with this because its ink stays on the paper.
+pencil | school | It is yellow. You draw with it. | You draw with this, and you can rub out your mistakes. | You need a sharpener when this stops writing well.
+phone | things | You talk to a friend on it. | You use this to call a friend or send a message. | It fits in your pocket, and it rings when someone wants to speak to you.
+piano | music | It is big and brown. You play music on it. | It has black and white keys, and you sit down to play music on it. | This large instrument has eighty-eight keys and is hard to move.
+pizza | food | It is hot. It has cheese and tomato on it. | It is round with cheese and tomato on top, and it comes from Italy. | This Italian food is cut into slices, and you can order it by phone.
+plane | transport | It is white. It flies in the sky. | You go to the airport and fly to another country in this. | A pilot flies this high above the clouds.
+rice | food | It is white, and it is in a bowl. | It is white and very small. People in China eat a lot of it. | It grows in wet fields, and people eat it with chopsticks.
+robot | toys | It is a machine. It can walk and talk. | It isn’t a person, but it can walk, talk and help people. | Factories use these machines to do the same job again and again.
+sandwich | food | It is bread with cheese and salad in it. | You can take this to school for lunch. It is two pieces of bread with food between them. | You make this with two slices of bread, and it is perfect for a picnic.
+school | places | Children learn here. | You learn to read and write in this building. | This building has classrooms, a playground and a head teacher.
+sheep | animals | It is a white farm animal. It says “baa”. | This farm animal has a thick white coat. We make sweaters from it. | We get wool from this animal, and it lives in fields with its lambs.
+shirt | clothes | It is blue and white. You wear it with trousers. | You wear this on the top of your body, and it has buttons. | People in offices often wear this with a tie.
+shoe | clothes | It is red. You wear it on your foot. | You put this on over your sock before you go out. | You tie or fasten this before you go for a walk.
+snake | animals | It is long and green. It has no legs. | This animal is long and thin, and it has no legs. | This reptile moves along the ground without any legs.
+sock | clothes | It is blue and white. You wear it in a shoe. | You put this on your foot before your shoe. | One of these always seems to disappear in the washing machine.
+spider | animals | It is small. It has eight legs. | It is small, and it has eight legs. Some people are afraid of it. | It isn’t an insect, because it has eight legs, and it catches flies in its web.
+star | nature | It is yellow. You see it at night. | You see this in the sky at night. It is very small from here. | There are billions of these in space, and astronomers study them.
+sun | nature | It is yellow and very hot. | It is hot and yellow, and you see it in the sky in the day. | Our planet takes a year to travel around this.
+tiger | animals | It is a big orange and black cat. | It is a big wild cat with black lines on its body. | This wild cat has stripes, and it is an excellent swimmer.
+tomato | food | It is round and red. It goes in a salad. | It is red and round, and we use it to make ketchup. | People think this is a vegetable, but scientists call it a fruit.
+train | transport | It is long. It goes “choo-choo”. | It is very long, and you catch it at a station. | This travels on a railway and leaves from a platform.
+tree | nature | It is brown and green. It is very tall. | Birds live in it, and it has a lot of green leaves. | Its trunk is made of wood, and it drops its leaves in autumn.
+window | home | You look out of it. | You look through this glass to see the weather. | It is made of glass, and you open it to let some fresh air in.
+woman | people | She has a white top and a red scarf. | She was a girl, but now she is an adult. | She could be somebody’s aunt, wife or grandmother.

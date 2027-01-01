@@ -82,7 +82,7 @@ export function split(root) {
     if (list.length < 10) throw new Error(`${page}: only ${list.length} courses`);
     const js = `/* made by scripts/app-split.mjs */\n${page1.pics.map(m => `IFX_PIC.add(${JSON.stringify(m)});\n`).join('')}IFX.outline(${JSON.stringify(list)}, ${JSON.stringify(LZ)});\n`;
     // what is left runs at the start, in the page's own order; voice.js is first, as in <head>, and if-nav.js last
-    const app = tags.filter(m => /^app\/|^(robots|class-access)\.js$|^brand\//.test(m[1]) && !TOOLS(m[1]) && !ARTICLES(m[1])), start = app.filter(m => !CONTENT(m[1])), at = start.findIndex(m => m[1].endsWith('/standards.js'));
+    const app = tags.filter(m => /^app\/|^(robots|class-access)\.js$|^brand\/|^a\/_shared\/ifg\/catalog\.js$/.test(m[1]) && !TOOLS(m[1]) && !ARTICLES(m[1])), start = app.filter(m => !CONTENT(m[1])), at = start.findIndex(m => m[1].endsWith('/standards.js'));
     if (at < 0 || tags.some(m => !app.includes(m) && !TOOLS(m[1]) && !ARTICLES(m[1]) && !/^(tg|voice)\.js$/.test(m[1]))) throw new Error(`${page}: a script the split does not know`);
     const core = pack('core', part(0, 'app/ifx.css') + part(1, 'voice.js') + start.map((m, i) => part(10 + i + (i >= at ? 50 : 0), m[1])).join('') + part(99, 'if-nav.js')), outline = pack('outline-' + name, part(50, `app/outline-${name}.js`, js));
     const size = p => gzipSync(packs.get(p.replace(/\.\w+$/, '')), { level: 9 }).length, loader = `<script>${BOOT.trim()}(${JSON.stringify([core, outline].map(p => [p, size(p)]))});</script>`;

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" data-world="kids">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Star Karts · IF Kids</title>
+<meta name="description" content="Star Karts: a kart race for young learners of English. Drive, collect stars and choose the lane with the right picture. Starters, Movers and Flyers.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#17456E">
+<style>body{margin:0;background:#17456e}#boot{position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;background:#17456e;color:#fff6e3;font:700 18px/1.4 system-ui,sans-serif}#boot b{font-size:34px}#boot button{min-height:52px;padding:0 24px;border:0;border-radius:16px;background:#ffc92e;color:#17304a;font:inherit}#boot [hidden]{display:none}</style>
+</head>
+<body class="ifg menu" data-no-nav>
+<!-- on the screen before any other file has arrived; a file that never comes ends in a button, not in an endless wait -->
+<div id="boot" role="status"><b>Star Karts</b><span>Loading…</span><button type="button" hidden onclick="location.reload()">Try again</button></div>
+<script>setTimeout(function () { if (window.SKOK) return; if (window.SKLOAD) return SKLOAD.fail('The game is slow to arrive.', null, { say: 'Check your internet, then try again. Your stars are safe.' }); var b = document.getElementById('boot'); b.children[1].textContent = 'Your internet is slow. Try again.'; b.children[2].hidden = false; }, 45000);</script>
+<link rel="stylesheet" href="/a/_shared/ifg/tokens.css">
+<link rel="stylesheet" href="/a/_shared/ifg/kit.css?v=2">
+<link rel="stylesheet" href="karts.css?v=1">
+<main id="menu" hidden>
+  <header class="mtop"><a class="ifg-btn ifg-ico" href="/games/" aria-label="All games"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></a><h1 class="ifg-title">Star Karts</h1><p class="ifg-chip" id="total" role="img"></p><button class="ifg-btn ifg-ico" id="set" type="button" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.300" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.800"/><circle cx="8" cy="17" r="2.800"/></svg></button></header>
+  <div class="mhero"><img id="hero" alt="" width="420" height="420"><p id="hname"></p></div>
+  <div class="mset">
+    <section id="wait" hidden></section>
+    <section class="s-lv"><h2 class="ifg-h2" id="h1">Level</h2><div id="levels" role="radiogroup" aria-labelledby="h1"></div></section>
+    <section><h2 class="ifg-h2" id="h2">Driver</h2><div id="drivers" role="radiogroup" aria-labelledby="h2"></div></section>
+    <section class="s-pl"><h2 class="ifg-h2" id="h3">Place</h2><div id="places" role="radiogroup" aria-labelledby="h3"></div></section>
+    <section class="s-ez"><div class="ezr"><span id="ezl">More time to read</span><button class="ifg-sw" id="ease" type="button" role="switch" aria-checked="false" aria-labelledby="ezl"></button></div></section>
+  </div>
+  <div class="mgo"><button class="ifg-btn ifg-go" id="go" type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>Race</button><button class="ifg-btn" id="class" type="button">Class race</button></div>
+</main>
+<div id="game" hidden>
+  <canvas id="c" tabindex="-1" role="img" aria-label="The road, your kart and the stars"></canvas>
+  <div class="hud"><p id="rank" role="img"></p><p class="ifg-chip" id="stars"></p><div id="trk" aria-hidden="true"></div><button class="ifg-btn ifg-ico" id="pause" type="button" aria-label="Pause"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button></div>
+  <p id="big" aria-hidden="true"></p>
+  <p id="hint" hidden></p>
+  <button id="pl" class="ifg-pad big" type="button" aria-label="Steer left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button id="pr" class="ifg-pad big" type="button" aria-label="Steer right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  <section id="ask" hidden aria-label="Question"><div class="qbar"><div aria-live="assertive"><p id="kick"></p><h2 id="q"></h2></div><button id="say" type="button" aria-label="Listen again" hidden><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 12h5l7-6v20l-7-6H5z" fill="currentColor"/><path d="M21 11c2.700 2.600 2.700 7.400 0 10M25 7.500c4.700 4.600 4.700 12.400 0 17" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"/></svg></button><i id="left"></i></div><img id="focal" alt="The picture in the question" hidden><div id="lanes"></div><p id="fb" role="status"></p></section>
+</div>
+<main id="res" hidden></main>
+<main id="teach" hidden></main>
+<script src="/a/_shared/ifg/kit.js?v=3"></script>
+<script>
+window.SKLOAD = IFG.load({ title: 'Star Karts', tip: 'Answer well and your kart gets a turbo.', cover: new URL('art/place-park.webp', location.href).href });
+document.getElementById('boot').remove();
+window.SKSTART = IFG.start(SKLOAD, { name: 'race', flat: 'The 2D race has the same roads, questions and stars.', more: [['All games', '/games/']] });
+</script>
+<script src="/a/_shared/ifg/words.js?v=2"></script>
+<script src="/a/_shared/ifg/pics.js?v=4"></script>
+<script src="/live/bank/select.js?v=1"></script>
+<script async data-extra src="/a/_shared/speech.js?v=2"></script>
+<script type="module" src="game.js?v=2"></script>
+</body>
+</html>

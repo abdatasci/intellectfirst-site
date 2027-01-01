@@ -2171,6 +2171,8 @@
     });
   }
   function gameArtwork(id) {
+    var cover=window.IFG_COVER&&window.IFG_COVER(id);   // painted covers: /a/_shared/ifg/catalog.js
+    if(cover)return '<img class="game-cover" src="'+cover+'" alt="" loading="lazy" decoding="async" width="640" height="360">';
     var shape;
     if (/^chess/.test(id)) shape='<path d="M40 80h75v9H40zM49 76v-8c0-10 18-14 25-29l-14 7-14-8 14-32 20 5 8-9 9 25c25 14 28 37 11 49Z" fill="#f6ddb0" stroke="#0e2037" stroke-width="3"/><circle cx="79" cy="31" r="3" fill="#0e2037"/>';
     else if (/kart|quest|block/.test(id)) shape= id==='block-quest'||id==='bq-kids'?'<path d="M30 34l34-18 34 18-34 19z" fill="#edd7a1"/><path d="M30 34v35l34 19V53z" fill="#9ba8ba"/><path d="M98 34v35L64 88V53z" fill="#51749b"/><path d="M80 14l21-10 21 12-21 12z" fill="#fbf0ca"/>':'<path d="M0 87 L68 13h20l42 74Z" fill="#3f5872"/><path d="M78 35v10m-1 14v14" stroke="#ffd36c" stroke-width="3" stroke-dasharray="6 5"/><path d="M53 56l10-20h31l13 20v15H53z" fill="#e1ba62" stroke="#142b45" stroke-width="3"/><path d="M67 42h22l8 13H61z" fill="#8cb5d9"/><circle cx="65" cy="71" r="7" fill="#112136"/><circle cx="95" cy="71" r="7" fill="#112136"/>';
@@ -2224,7 +2226,7 @@
     if (k === 'games') {
       var gl=curatedGames(APP==='kids'?'kids':APP==='ge'?'ge':null);
       view().innerHTML='<div class="page-h"><div><p class="h-eyebrow">'+esc(t(k))+'</p><h1>'+esc(sc.h)+'</h1><p>'+esc(sc.p)+'</p></div></div>'+
-        (full?'':goalBar())+gamesChip(k)+gameShelf(gl);
+        (full?'':goalBar())+gamesChip(k)+(window.IFG_COVER?'<a class="game-lobby" href="/games/'+(APP==='kids'||kidOnly()?'?for=kids':'')+'"><img src="'+window.IFG_COVER(APP==='kids'||kidOnly()?'kids-quest':'if-kart',true)+'" alt=""><span><b>IF Games</b>Choose on the big screen</span></a>':'')+gameShelf(gl);
       return;
     }
     var extra = '';

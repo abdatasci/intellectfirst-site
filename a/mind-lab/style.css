@@ -272,3 +272,8 @@ h1,h2,h3{font-family:var(--h);letter-spacing:.03em;margin:0}
 .kids .lvls button{color:#fff}.kids .lvls button.on{background:#ffd34d;color:#12306e;box-shadow:none}.kids .exit{background:#fff;color:#12306e}
 
 .caselink{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:22px 26px;margin:18px 0;text-decoration:none;color:#fff;background:linear-gradient(110deg,#12305e,#1c5a86 60%,#1d8a78)}.caselink span{flex:1 1 300px}.caselink small{display:block;color:#ffb488;font-weight:700;font-size:15px}.caselink b{display:block;font-size:26px;line-height:1.2}.caselink em{font-style:normal;font-size:16px;line-height:1.4;display:block;max-width:44em}.caselink .btn{font-style:normal}
+/* kids, inside a word game: the game itself fills the screen, not the headings above it */
+.kids .ifs-how{display:none}.kids .ifs .ifs-title{font-family:var(--h);font-size:20px;margin:0 0 6px}
+.kids .ifs-opts button{min-height:64px;font-size:20px;font-weight:800}.kids .ifs-q{font-size:24px}
+@media (max-width:600px),(max-height:520px){.kids body:has(#wg) .top .brand,.kids body:has(#wg) .lvls,.kids body:has(#wg) .hud .lvl{display:none}.kids body:has(#wg) .hud{padding:6px 10px;margin-bottom:8px}.kids #wg{padding:12px}}
+@media (orientation:landscape) and (max-height:520px){.kids body:has(#wg) .top{display:none}.kids .ifs .ifs-title,.kids .ifs-keys{display:none}.kids body:has(#wg) .hud .gt small{display:none}}

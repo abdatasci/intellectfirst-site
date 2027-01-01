@@ -36,13 +36,13 @@ window.IFSay = (function () {
   function say(text, o) {
     o = o || {}; stop(); var id = turn, told = false, end = function (ok) { if (told) return; told = true; if (id === turn && o.onEnd) o.onEnd(ok); };
     if (!clean(text)) return end(false);
-    if (site) { try { var u = new SpeechSynthesisUtterance(String(text).replace(/___/g, 'blank')); u.lang = 'en-GB'; u.rate = o.rate || .95; if (o.exact) u.ifRate = o.rate; if (o.g) u.ifVoice = o.g === 'm' ? 'male' : 'female'; u.ifNoRobot = true; u.onend = function () { end(!u.ifMissed); }; u.onerror = function () { end(false); }; ss.speak(u); } catch (e) { end(false); } return; }
+    if (site) { try { var u = new SpeechSynthesisUtterance(String(text).replace(/___/g, 'blank')); u.lang = 'en-GB'; u.rate = o.rate || .95; if (o.vol != null) u.volume = o.vol; if (o.exact) u.ifRate = o.rate; if (o.g) u.ifVoice = o.g === 'm' ? 'male' : 'female'; u.ifNoRobot = true; u.onend = function () { end(!u.ifMissed); }; u.onerror = function () { end(false); }; ss.speak(u); } catch (e) { end(false); } return; }
     loaded.then(function () {
       if (id !== turn) return; var list = el && find(text, o.g); if (!list) return end(false);
       return Promise.all(list.map(clip)).then(function (urls) {
         var i = 0; (function next() {
           if (id !== turn) return; if (i >= urls.length) return end(true);
-          el.onended = next; el.onerror = function () { end(false); }; el.src = urls[i++]; el.preservesPitch = el.webkitPreservesPitch = true; el.defaultPlaybackRate = el.playbackRate = o.exact ? o.rate : 1;
+          el.onended = next; el.onerror = function () { end(false); }; el.src = urls[i++]; el.volume = o.vol == null ? 1 : o.vol; el.preservesPitch = el.webkitPreservesPitch = true; el.defaultPlaybackRate = el.playbackRate = o.exact ? o.rate : 1;
           var p = el.play(); if (p) p.catch(function () { if (id === turn) end(false); });
         })();
       });

@@ -680,10 +680,10 @@
       var rv = s.reveal, tot = Math.max(1, s.answered || 0);
       h += '<div class="qhead"><span class="num">Question ' + (s.i + 1) + ' of ' + s.n + '</span><span class="spacer"></span>' +
         (s.phase === 'q' ? '<span class="pill">' + s.answered + ' / ' + s.count + ' answered</span><div class="timer" id="timer" style="--p:' + (s.left / s.dur * 100) + '%"><span>' + Math.ceil(s.left / 1000) + '</span></div>' : '<span class="pill">' + s.answered + ' answered</span>') + '</div>' +
-        '<div class="qtext">' + L.qhtml(s.q.p, esc) + '</div>' +
-        '<div class="answers">' + s.q.o.map(function (o, k) {
+        '<div class="qtext">' + L.qhtml(s.q.p, esc, s.q.o) + '</div>' +
+        '<div class="answers' + L.ocls(s.q) + '">' + s.q.o.map(function (o, k) {
           var cls = rv ? (k === rv.a ? ' right' : ' dim') : '';
-          return '<div class="opt o' + k + cls + '"><span class="sh">' + L.SHAPES[k] + '</span>' + esc(o) + (rv ? '<span class="cnt">' + (k === rv.a ? '✓ ' : '') + rv.counts[k] + '</span><span class="bar" style="width:' + (rv.counts[k] / tot * 100) + '%"></span>' : '') + '</div>';
+          return '<div class="opt o' + k + cls + '"><span class="sh">' + L.SHAPES[k] + '</span>' + L.ohtml(s.q, k, esc) + (rv ? '<span class="cnt">' + (k === rv.a ? '✓ ' : '') + rv.counts[k] + '</span><span class="bar" style="width:' + (rv.counts[k] / tot * 100) + '%"></span>' : '') + '</div>';
         }).join('') + '</div>' +
         '<div class="expl">' + (rv && rv.x ? esc(rv.x) : '') + '</div>';
       if (host) h += '<div class="ctrl" style="justify-content:flex-end">' + (s.phase === 'q' ? '<button class="btn ghost sm" id="skip">Show answer now</button>' : '<button class="btn big" id="toboard">Scores →</button>') + '</div>';

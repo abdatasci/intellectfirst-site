@@ -105,6 +105,7 @@
       if (current !== u) return;
       player.src = url; player.playbackRate = u.ifRate ? Math.max(.6, Math.min(2.2, +u.ifRate)) : TESTP ? Math.max(.8, Math.min(1.15, r < 0.9 ? r + 0.03 : r > 1 ? r : 1)) : r < 0.8 ? 0.85 : r > 1.3 ? 1.2 : 1;   // ifRate: an exact speed (the fast-speech game)
       try { player.preservesPitch = true; } catch (e) {}
+      player.volume = u.volume >= 0 && u.volume <= 1 ? u.volume : 1;
       var p = player.play(); if (p && p.catch) p.catch(function (e) { if (current === u && e && e.name !== 'AbortError') fail(u, {}); });
       var n = queue[0]; if (n && real(n)) load(srcOf(n.text, gOf(n), n.lang, n.ifTemp, n.ifAccent)).catch(function () {});   // the next line, ready before it is needed
     }, function (e) { if (current === u) fail(u, e || {}); });
