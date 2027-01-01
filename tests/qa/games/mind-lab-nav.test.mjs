@@ -10,6 +10,7 @@ const arcade = readFileSync(new URL('../../../a/mind-lab/arcade.js', import.meta
 const cityStart = raw.indexOf('  (function city() {');
 const cityEnd = raw.indexOf('  /* ---------- routing', cityStart);
 assert.ok(cityStart >= 0 && cityEnd > cityStart);
+const labels = {"signal":"Word Focus","search":"Word Search","memory":"Memory Match","fusion":"Energy Merge","hyper":"Speed Reading","speed":"Speed Quiz","gravity":"Falling Words","precise":"Word Choice","learn":"Learn Words","glyph":"Spelling Challenge","write":"Write the Word","spell":"Listen & Spell","scramble":"Unscramble Words","fault":"Grammar Detective","cipher":"Falling Letters","echo":"Sentence Listening","rapid":"Fast Listening","voice":"Speak Clearly","skyline":"Tower Builder","blast":"Asteroid Blast","treasure":"Word Treasure Hunt","fishing":"Word Fishing","race":"Word Race","factory":"Word Factory","cafe":"Word Café","defense":"Monster Defence","boss":"Word Boss Battle","balloon":"Balloon Pop"};
 const source = (raw.slice(0, cityStart) + raw.slice(cityEnd)).replace(
   '  drawLevels(); route();',
   '  drawLevels(); route(); window.TEST={ALL:ALL,sections:sections,todays:todays,route:route,day:day,S:S};'
@@ -46,6 +47,11 @@ for(const search of ['', '?kids=1', '?track=ielts']) {
      assert.ok(sc[3].every(id=>q.el('#view').innerHTML.includes('/'+id+'"')));
    }
    q.location.hash='#/games';T.route();assert.ok(q.el('#view').innerHTML.includes('Search title or skill'));
+   for(const game of T.ALL()){
+     assert.equal(game.t,labels[game.id]);
+     assert.ok(typeof game.g.legacyTitle==='string' && game.g.legacyTitle.length>0);
+     assert.ok(q.el('#view').innerHTML.includes(game.g.legacyTitle.toLowerCase()));
+   }
    q.location.hash='#/progress';T.route();assert.ok(q.el('#view').innerHTML.includes('Skill ratings'));
    q.location.hash='#/settings';T.route();assert.equal(q.el('#mlsettings').hidden,false);
    q.location.hash='#/arcade';T.route();assert.ok(q.el('#view').innerHTML.includes('Arcade challenges'));
