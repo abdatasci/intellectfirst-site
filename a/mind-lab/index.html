@@ -3,29 +3,38 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>IF Mind Lab</title>
-<meta name="description" content="IF Mind Lab: fast, beautiful brain-training games that sharpen focus, speed, reading, writing, listening and speaking in English. A0–C2 for teens and adults, and a Kids edition for young learners.">
+<title>IF Brain Training</title>
+<meta name="description" content="IF Brain Training: daily English practice games for focus, reading, writing, listening and speaking. A0–C2 for teens and adults, and a Kids edition for young learners.">
 <meta name="theme-color" content="#050816">
 <link rel="icon" href="/brand/favicon-64.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Baloo+2:wght@600;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
 <canvas id="city" aria-hidden="true"></canvas>
 <div class="scan" aria-hidden="true"></div>
 <header class="top">
-  <a class="brand" href="#/" aria-label="IF Mind Lab home">
+  <a class="brand" href="#/" aria-label="IF Brain Training home">
     <svg viewBox="0 0 40 40" class="hexlogo" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs><path d="M20 2l16 9v18l-16 9-16-9V11z" fill="none" stroke="url(#lg)" stroke-width="2.4"/><path d="M13 14v12M20 11v18M27 14v12" stroke="url(#lg)" stroke-width="2.4" stroke-linecap="round"/></svg>
-    <span><b>IF MIND LAB</b><small>English brain training</small></span>
+    <span><b>IF BRAIN TRAINING</b><small>English brain training</small></span>
   </a>
-  <nav class="lvls" id="lvrow" aria-label="Level"></nav>
-  <nav class="lvls" id="trks" aria-label="Course"></nav>
+  <span id="ml-context" class="ml-context"></span>
   <a class="exit" href="/app/#/games" title="Back to IF App">✕</a>
 </header>
+<section id="mlsettings" class="ml-settings" aria-label="Training settings" hidden>
+  <div><h2>Starting level</h2><nav class="lvls" id="lvrow" aria-label="Level"></nav></div>
+  <div><h2>Course</h2><nav class="lvls" id="trks" aria-label="Course"></nav></div>
+</section>
 <main id="view" class="view"></main>
+<nav id="mlnav" class="ml-nav" aria-label="Brain Training navigation" hidden>
+  <a href="#/" data-tab="today"><span aria-hidden="true">◉</span>Today</a>
+  <a href="#/games" data-tab="games"><span aria-hidden="true">▦</span>Games</a>
+  <a href="#/progress" data-tab="progress"><span aria-hidden="true">▤</span>Progress</a>
+  <a href="#/settings" data-tab="settings"><span aria-hidden="true">⚙</span>Settings</a>
+</nav>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<script>if(/[?&]kids=1/.test(location.search)){document.documentElement.classList.add('kids');document.title='IF Mind Lab Kids';}</script>
+<script>if(/[?&]kids=1/.test(location.search)){document.documentElement.classList.add('kids');document.title='IF Brain Training Kids';}</script>
 <script src="/robots.js?v=2"></script>
 <script src="words.js?v=1"></script>
 <script src="/a/if-english/shared/717672c16d8c.js?v=gv3"></script>
@@ -34,6 +43,6 @@
 <script src="data-tracks.js?v=1"></script>
 <script src="/a/_shared/speech.js?v=1"></script>
 <script src="arcade.js?v=2"></script>
-<script src="app.js?v=13"></script>
+<script src="app.js?v=14"></script>
 </body>
 </html>
