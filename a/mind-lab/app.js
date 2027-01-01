@@ -140,7 +140,9 @@
     if (KIDS && window.IFG_WORD) { var drawn = pick.filter(function (x) { return IFG_WORD(x[0]); }); if (drawn.length >= 12) pick = drawn; }
     pick = pick.slice(0, n);
     pick.forEach(function (x) { seen[x[0].toLowerCase()] = 1; });
-    return pick.map(function (x) { return { w: x[0], d: x[1], ru: '', dr: '', img: KIDS && window.IFG_WORD ? IFG_WORD(x[0]) || '' : '' }; });
+    // no: pictures that could both be right (a glass and milk) are never offered together
+    var near = function (w) { var P = KIDS && window.IFPic, a = P && P.word(w); return a ? pick.map(function (y) { return y[0]; }).filter(function (v) { var b = P.word(v); return v !== w && b && P.clash(a, b); }) : []; };
+    return pick.map(function (x) { return { w: x[0], d: x[1], ru: '', dr: '', no: near(x[0]), img: KIDS && window.IFG_WORD ? IFG_WORD(x[0]) || '' : '' }; });
   }
   function bankAt(lv) {
     var B = window.ML_WORDS || { levels: {} }, L = (B.levels[lv] || []).filter(function (x) { return x[0].length <= 22; }), i = WL.indexOf(lv);

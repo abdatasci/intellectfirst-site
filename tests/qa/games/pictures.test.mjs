@@ -1,8 +1,8 @@
 /* Big picture cards for the young learners: IF Live with the question bank (Starters, Movers, Flyers) and saved progress in the games.
    Closed copy of the site, no live data.
-     node scripts/build.mjs && PLAYWRIGHT=… CHROME=… node --import ./tests/qa/staff-dashboards/register.mjs tests/qa/games/pictures.test.mjs [Starters|Movers|Flyers|teens|saves …] [folder for pictures] */
+     node scripts/build.mjs && PLAYWRIGHT=… CHROME=… node --import ./tests/qa/staff-dashboards/register.mjs tests/qa/games/pictures.test.mjs [Starters|Movers|Flyers|teens|saves|apart …] [folder for pictures] */
 import { serve, browser } from './server.mjs';
-const S = await serve(), B = await browser(), all = ['Starters', 'Movers', 'Flyers', 'teens', 'saves'], want = process.argv.slice(2).filter(a => all.includes(a)), PICS = process.argv.slice(2).find(a => a.includes('/')); let bad = 0;
+const S = await serve(), B = await browser(), all = ['Starters', 'Movers', 'Flyers', 'teens', 'saves', 'apart'], want = process.argv.slice(2).filter(a => all.includes(a)), PICS = process.argv.slice(2).find(a => a.includes('/')); let bad = 0;
 const ok = (c, m, x) => { console.log((c ? '  ok   ' : '  FAIL ') + m + (c || x === undefined ? '' : ': ' + JSON.stringify(x))); if (!c) bad++; };
 const shot = (p, n) => PICS && p.screenshot({ path: `${PICS}/${n}.png` });
 async function page(w, h, cookie, touch) {
@@ -44,5 +44,27 @@ async function saves() {
   await p.click('#levels [data-lv="Flyers"]'); await p.click('#play'); await p.waitForFunction(() => IFBQ.state() && IFBQ.state().p); const s = await p.evaluate(() => JSON.parse(localStorage.ifbq)); ok(s['mine:Movers'].n === 9 && s['obby:B1'].t === 120 && s.level === 'Flyers', 'Block Quest: going up to Flyers keeps the results of the other levels', s);
   await p.goto(S.url + '/a/kids-quest/'); await p.waitForFunction(() => window.KQ_GAME && KQ_GAME.scene.isActive('map'), null, { timeout: 30000 }); const k = await p.evaluate(() => JSON.parse(localStorage['kq-save'])); ok(k.done.rainbow.kart === 2 && k.done.rainbow.mine === 1 && k.done.toys.story === 1, 'Kids Quest: feathers of the lands are still there', k);
 }
-for (const w of want.length ? want : all) { console.log(w); try { await (w === 'saves' ? saves() : lesson(w)); } catch (e) { ok(false, 'stopped: ' + e.message.split('\n').slice(0, 4).join(' ')); } }
+/* two pictures that could both be right (a glass and a glass of milk, a cloud and a rain cloud) are never offered together */
+async function apart() {
+  const p = await page(740, 360, '', 1); await p.goto(S.url + '/a/kids-quest/'); await p.waitForFunction(() => window.IFPic && window.KQ_LANDS);
+  const r = await p.evaluate(async () => {
+    const B = (await (await fetch('/live/banks.json')).json()).banks, bad = [], n = {}, W = x => IFPic.word(x), C = (a, b) => a !== b && W(a) && W(b) && IFPic.clash(W(a), W(b));
+    for (const l of ['Starters', 'Movers', 'Flyers']) for (let k = 0; k < 40; k++) IFPic.pick(B, l, 10).forEach(q => { if (!/^(find|listen|clue|name)$/.test(q.t)) return; n[l] = (n[l] || 0) + 1; q.cards.forEach(c => { if (C(q.w, c.w)) bad.push(l + ': ' + q.w + ' / ' + c.w); }); });
+    KQ_LANDS.forEach(l => l.mine.concat(l.kart).forEach(q => { if (q.type === 'listen') q.opts.forEach(o => { if (C(q.say, o)) bad.push(l.id + ': ' + q.say + ' / ' + o); }); }));
+    return { bad: [...new Set(bad)], n, know: C('glass', 'milk') && C('cloud', 'rain') && C('thirsty', 'cup') && !C('cat', 'dog') };
+  });
+  ok(r.know && !r.bad.length, `no lookalike pictures in one question (${JSON.stringify(r.n)})`, r.bad.slice(0, 10));
+  await p.goto(S.url + '/a/mind-lab/?kids=1'); await p.waitForFunction(() => window.IFS || window.IFStudy || document.querySelector('#view').children.length); ok(await p.evaluate(() => !!window.IFPic && IFPic.clash('glass', 'juice')), 'Mind Lab Kids knows the lookalikes');
+  // IF Live: every picture question of the young learners really has big pictures, and the right one
+  await p.goto(S.url + '/live/'); await p.waitForFunction(() => window.LIVE && LIVE.sign);
+  const f = await p.evaluate(async () => {
+    const B = (await (await fetch('/live/banks.json')).json()).banks.filter(b => /^y-(starters|movers|flyers)$/.test(b.id)), e = s => s, n = { find: 0, pic: 0 }, bad = [];
+    B.forEach(b => b.units.forEach(u => u.q.forEach(q => { const Q = { p: q[0], o: q[1] };
+      if (/^Find: /.test(Q.p)) { n.find++; const P = LIVE.pics(Q); if (!P || new Set(P.map(x => x.src)).size !== P.length) bad.push(Q.p); }
+      else if (/What is it\?$/.test(Q.p)) { n.pic++; if (!/^(hot|cold|bored)$/.test(Q.o[q[2]]) && !/qbig/.test(LIVE.qhtml(Q.p, e, Q.o))) bad.push(b.id + ' ' + Q.p + ' ' + Q.o[q[2]]); } })));
+    const nurse = LIVE.pics({ p: 'Find: nurse', o: ['🧑‍⚕️', '💊', '🚀', '🐰'] }); return { n, bad: [...new Set(bad)], nurse: !!nurse && /nurse/.test(nurse[0].src) };
+  });
+  ok(f.nurse && !f.bad.length, `IF Live: ${f.n.find} "find the picture" and ${f.n.pic} "what is it?" questions all show big pictures (hot, cold and bored have no drawing yet and keep their big sign)`, f); await p.context().close();
+}
+for (const w of want.length ? want : all) { console.log(w); try { await (w === 'apart' ? apart() : w === 'saves' ? saves() : lesson(w)); } catch (e) { ok(false, 'stopped: ' + e.message.split('\n').slice(0, 4).join(' ')); } }
 const paid = S.calls.filter(c => /voice/.test(c) && !/peek|tmp=1|game%20starts|Good%20luck|Time%20is%20up|[Ww]ell%20done/.test(c)); ok(!paid.length, 'no recording asked for except the narrator\'s own fixed lines', paid.slice(0, 3)); await B.close(); S.close(); console.log(bad ? bad + ' problem(s)' : 'all good'); process.exit(bad ? 1 : 0);
