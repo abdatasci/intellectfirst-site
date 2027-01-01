@@ -31,13 +31,15 @@ const listed = p => (p && isStaff(p.role) && ROSTER.find(r => r.id === p.teacher
 
 /** Does this account teach online (their own switch, or the director's list)? */
 export const teachesOnline = p => !!(p && isStaff(p.role) && (p.online || listed(p)));
+// Native/foreign eligibility must be explicitly verified on the director-maintained roster, not inferred from a name or self-published profile.
+export const speakingEligible = p => { const r = listed(p); return !!(teachesOnline(p) && (r?.native || r?.foreign)); };
 
 function view(uid, p, r) {
   const own = p && p.online ? p : {};   // an account's own texts and photo are public only once its owner has published them
   const t = { uid, name: (r && r.name) || p.name || '', photo: (own.photo && String(own.photo)) || (r ? 'site' : ''), mode: own.teachMode || (r ? 'both' : 'online'),
     levels: own.onlineLevels || '', intro: own.onlineIntro || '', about: own.about || '', education: own.education || '', experience: own.experience || '',
     skillsHard: own.skillsHard || '', skillsSoft: own.skillsSoft || '', hobbies: own.hobbies || '',
-    native: !!((r && r.native) || own.native || /abdoulie/i.test(own.name || '')), certs: (own.certs || []).map(c => ({ title: c.title, issuer: c.issuer || '', year: c.year || '' })) };
+    speakingEligible: !!(r && (r.native || r.foreign)), native: !!((r && r.native) || own.native || /abdoulie/i.test(own.name || '')), certs: (own.certs || []).map(c => ({ title: c.title, issuer: c.issuer || '', year: c.year || '' })) };
   if (r) for (const k of FIELDS) if (!t[k] && r[k]) { t[k] = r[k]; (t.ru = t.ru || {})[k] = r.ru[k]; }
   return t;
 }

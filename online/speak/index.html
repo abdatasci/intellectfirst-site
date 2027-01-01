@@ -56,20 +56,20 @@ main{max-width:900px}
       h += '<div class="step-n">' + t('Teacher', 'Преподаватель') + '</div><h1>' + t('Your speaking sessions', 'Ваши разговорные сессии') + '</h1>';
       var up = T.sessions.filter(function (x) { return x.status === 'booked'; }).sort(function (a, b) { return a.at.localeCompare(b.at); });
       h += '<div class="card"><b>' + t('Booked', 'Записи') + '</b>' + (up.length ? up.map(function (x) { return '<div class="sess" style="margin-top:10px"><span class="when">' + K.when(x.at) + ' · ' + x.mins + ' ' + t('min', 'мин') + '</span><span>' + esc(x.studentName) + ' — ' + esc(deckName(x.deck)) + '</span><span style="flex:1"></span><button class="btn gold sm" data-join="' + x.id + '">🎥 ' + t('Join', 'Войти') + '</button><button class="btn red sm" data-cancel="' + x.id + '">' + t('Cancel', 'Отменить') + '</button></div>'; }).join('') : '<p class="muted">' + t('No bookings yet.', 'Пока нет записей.') + '</p>') + '</div>';
-      h += '<div class="card"><b>' + t('Open slots (30 min each, Kostanay time)', 'Открытые слоты (по 30 мин, время Костаная)') + '</b><p class="muted">' + t('Students book them up to 2 hours before. Add the times you are free.', 'Студенты бронируют не позднее чем за 2 часа. Добавьте свободное время.') + '</p>' +
+      h += '<div class="card"><b>' + t('Open 30-minute blocks (20 min speaking + 10 min buffer; legacy sessions unchanged)', 'Блоки по 30 мин (20 мин общения + 10 мин перерыв; старые сессии без изменений)') + '</b><p class="muted">' + t('Students book them up to 2 hours before. Add the times you are free.', 'Студенты бронируют не позднее чем за 2 часа. Добавьте свободное время.') + '</p>' +
         '<div class="row" style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0"><input class="t" type="date" id="sd" style="width:auto"><input class="t" type="time" id="stm" step="1800" style="width:auto"><button class="btn go sm" style="flex:none" id="sadd">' + t('Add', 'Добавить') + '</button><button class="btn ghost sm" id="sadd4">' + t('+ 4 slots from this time', '+ 4 слота с этого времени') + '</button></div>' +
         '<div class="slots">' + (T.mine.length ? T.mine.map(function (x) { return '<span class="chip' + (x.taken ? ' on' : '') + '">' + K.when(x.at) + (x.taken ? ' · ' + t('booked', 'занято') : ' <a href="#" data-rm="' + x.id + '" title="remove">✕</a>') + '</span>'; }).join('') : '<p class="muted">' + t('No slots yet.', 'Слотов пока нет.') + '</p>') + '</div></div>';
     }
     if (!T || s.plan) {
       h += '<div class="step-n" style="margin-top:' + (T ? '30px' : '0') + '">IF Online</div><h1>' + t('Speaking sessions', 'Разговорные сессии') + '</h1>';
       if (!s.plan || s.plan.kind !== 'speak' || !s.active) {
-        h += '<div class="card">' + (s.plan && !s.active ? t('Your plan has ended. Renew it to book sessions.', 'Ваш тариф закончился. Продлите его, чтобы бронировать сессии.') : t('Speaking sessions come with the "Self-study + speaking" plans: study a unit in the app, then speak about it with a teacher for 15 or 30 minutes.', 'Разговорные сессии входят в тарифы «Самостоятельно + разговорные сессии»: пройдите урок в приложении и поговорите о нём с преподавателем 15 или 30 минут.')) + '<p><a class="btn go" href="/online/apply/?new=1" style="display:inline-flex">' + t('Choose a plan', 'Выбрать тариф') + '</a></p></div>';
+        h += '<div class="card">' + (s.plan && !s.active ? t('Your plan has ended. Renew it to book sessions.', 'Ваш тариф закончился. Продлите его, чтобы бронировать сессии.') : t('Speaking sessions come with the "Self-study + speaking" plans: study a unit in the app, then speak about it for 20 minutes with a native or foreign teacher.', 'Разговорные сессии входят в тарифы «Самостоятельно + разговорные сессии»: пройдите урок в приложении и поговорите о нём 20 минут с носителем языка или иностранным преподавателем.')) + '<p><a class="btn go" href="/online/apply/?new=1" style="display:inline-flex">' + t('Choose a plan', 'Выбрать тариф') + '</a></p></div>';
       } else {
-        h += '<div class="card" style="display:flex;gap:18px;align-items:center;flex-wrap:wrap"><div><div class="big">' + s.plan.credits + '</div><div class="muted">' + t('minutes left this month', 'минут осталось в этом месяце') + '</div></div><div class="muted">= ' + Math.floor(s.plan.credits / 30) + ' × 30 ' + t('min', 'мин') + (s.plan.credits % 30 ? ' + 15' : '') + '<br>' + t('Plan open until', 'Тариф до') + ' ' + K.when(s.plan.until).split(',')[0] + '</div></div>';
+        h += '<div class="card" style="display:flex;gap:18px;align-items:center;flex-wrap:wrap"><div><div class="big">' + s.plan.credits + '</div><div class="muted">' + t('minutes left this month', 'минут осталось в этом месяце') + '</div></div><div class="muted">= ' + Math.floor(s.plan.premiumCredits / 20) + ' × 20 ' + t('min', 'мин') + (s.plan.legacyCredits ? ' · ' + s.plan.legacyCredits + ' ' + t('legacy minutes', 'минут по прежнему тарифу') : '') + '<br>' + t('Plan open until', 'Тариф до') + ' ' + K.when(s.plan.until).split(',')[0] + '</div></div>';
         var mine = s.sessions.filter(function (x) { return x.status === 'booked'; }).sort(function (a, b) { return a.at.localeCompare(b.at); });
         if (mine.length) h += '<div class="card"><b>' + t('Your sessions', 'Ваши сессии') + '</b>' + mine.map(function (x) { return '<div class="sess" style="margin-top:10px"><span class="when">' + K.when(x.at) + ' · ' + x.mins + ' ' + t('min', 'мин') + '</span><span>' + esc(x.teacherName) + ' — ' + esc(deckName(x.deck)) + '</span><span style="flex:1"></span><button class="btn gold sm" data-join="' + x.id + '">🎥 ' + t('Join', 'Войти') + '</button><button class="btn red sm" data-cancel="' + x.id + '">' + t('Cancel', 'Отменить') + '</button></div>'; }).join('') + '<p class="muted">' + t('You can cancel up to 4 hours before; the minutes come back.', 'Отменить можно за 4 часа до начала — минуты вернутся.') + '</p></div>';
         var done = s.sessions.filter(function (x) { return x.status === 'done'; });
-        if (s.plan.credits >= 15) h += '<button class="btn go" id="book" style="width:100%;max-width:360px">🗓 ' + t('Book a speaking session', 'Записаться на разговорную сессию') + '</button>';
+        if (s.plan.premiumCredits >= 20 || s.plan.legacyCredits >= 15) h += '<button class="btn go" id="book" style="width:100%;max-width:360px">🗓 ' + t('Book a speaking session', 'Записаться на разговорную сессию') + '</button>';
         else h += '<div class="note">' + t('No minutes left this month. They renew with your plan.', 'Минуты на этот месяц закончились. Они обновятся с продлением тарифа.') + '</div>';
       }
     }
@@ -85,7 +85,7 @@ main{max-width:900px}
 
   /* booking: teacher → time → length → unit, one screen each */
   function book() {
-    var s = D.student, B = { teacher: s.plan.teacher || '', slot: '', mins: 30, deck: '', lv: (D.level || 'B1').toUpperCase().slice(0, 2) };
+    var s = D.student, B = { teacher: s.plan.teacher || '', slot: '', mins: 20, deck: '', lv: (D.level || 'B1').toUpperCase().slice(0, 2) };
     var teachers = {}; D.slots.forEach(function (x) { teachers[x.teacher] = x.teacherName; });
     if (B.teacher && !teachers[B.teacher]) B.teacher = '';
     function step(n) {
@@ -101,8 +101,8 @@ main{max-width:900px}
         $('main').innerHTML = h; K.choice($('#o'), list.map(function (x) { return { v: x.id, ic: '📅', b: K.when(x.at) }; }), B.slot, function (v) { B.slot = v; step(3); }, 'two');
       } else if (n === 3) {
         h += '<h1>' + t('How long?', 'Сколько минут?') + '</h1><div id="o"></div>'; $('main').innerHTML = h;
-        var o = [{ v: '15', ic: '⚡', b: t('15 minutes', '15 минут'), s: t('Quick practice: warm-up and discussion', 'Быстрая практика: разминка и обсуждение') }];
-        if (s.plan.credits >= 30) o.unshift({ v: '30', ic: '🗣', b: t('30 minutes', '30 минут'), s: t('Full session: warm-up, new words, role-play, discussion', 'Полная сессия: разминка, слова, ролевая игра, обсуждение') });
+        var slot = D.slots.find(function(x){return x.id === B.slot;});
+        var o = (slot ? slot.durations : []).map(function(m){return {v:String(m), ic:'🗣', b:m + ' ' + t('minutes','минут'), s:m===20 ? t('Conversation with a native or foreign teacher','Общение с носителем языка или иностранным преподавателем') : t('Your previous plan entitlement','Сессия по прежнему тарифу')};});
         K.choice($('#o'), o, String(B.mins), function (v) { B.mins = +v; step(4); });
       } else {
         h += '<h1>' + t('Which unit did you study?', 'Какой урок вы прошли?') + '</h1><p class="lead">' + t('The session deck uses its words and grammar. Choose your level, then the unit.', 'Карточки сессии используют слова и грамматику этого урока. Выберите уровень, затем урок.') + '</p><div id="lv"></div><div id="o" style="margin-top:14px"></div>';
@@ -164,7 +164,7 @@ main{max-width:900px}
       head + '<h2>' + t("Let's discuss", 'Обсудим') + '</h2>' + L(d.discuss),
       head + '<h2>' + t('Wrap-up', 'Итог') + '</h2><ul><li>' + t('👍 One thing you did well', '👍 Что получилось') + '</li><li>' + t('🔧 One thing to fix', '🔧 Что исправить') + '</li><li>' + t('📝 Your best sentence today', '📝 Ваша лучшая фраза сегодня') + '</li></ul><p class="muted">' + t('Your teacher sends this to your page after the session.', 'Преподаватель отправит это на вашу страницу после сессии.') + '</p>'
     ];
-    return mins === 15 ? [s[0], s[1], s[5], s[6]] : s;   // 15 minutes: warm-up and discussion only
+    return mins === 15 ? [s[0], s[1], s[5], s[6]] : mins === 20 ? [s[0], s[1], s[2], s[5], s[6]] : s;   // 15 minutes: warm-up and discussion only
   }
   draw();
 })();
