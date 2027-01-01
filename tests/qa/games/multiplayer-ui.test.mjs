@@ -1,0 +1,42 @@
+// Isolated UI contract tests. No network, accounts, Ably or production data.
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+const root = new URL('../../../', import.meta.url);
+const read = p => fs.readFileSync(new URL(p, root), 'utf8');
+const host = read('live/host.js'), player = read('live/player.js');
+const join = read('live/index.html'), hostHtml = read('live/host/index.html');
+const extract = (source, begin, end) => {
+  const i = source.indexOf(begin), j = source.indexOf(end, i);
+  assert(i >= 0 && j > i);
+  return source.slice(i, j);
+};
+let count = 0;
+const check = (v, msg) => { assert(v, msg); count++; };
+const keys = ['classic','race','gold','hack','fish','tug','boss','balloon','kart','mine','cash','match','future'];
+const L = { MODES: Object.fromEntries(keys.map(k => [k, {name:k, icon:'x', tag:'tag'}])) };
+const CFG = {mode:'kart'};
+const cards = Function('L','CFG','esc',extract(host,'  function modeCards()', '  /* ================= setup')+'return modeCards();')(L, CFG, String);
+for (const k of keys) check(cards.split('data-v="'+k+'"').length === 2, 'unique '+k);
+check(cards.includes('data-v="kart" class="on"'), 'selected mode');
+check(cards.includes('More games'), 'future fallback');
+const status = {hidden:false,textContent:''};
+const S = {pid:'p2',st:{phase:'race',mode:'race',board:[['A',100]],you:{p2:[50,2]},teams:[]}};
+const update = Function('S','$','L','ordinal',extract(player,'  function updateStanding()', '  function teamTag()')+'return updateStanding;')(S,()=>status,{mode:()=>({power:false}),fmtN:String},n=>n+'nd');
+update(); check(status.textContent === 'Your rank: 2nd · Leader: A · 100 points','personal leaderboard');
+S.st.teams=['Blue','Gold']; S.st.tboard=[['Gold',80]]; update(); check(status.textContent.includes('Leading team: Gold'),'leading team');
+S.st.phase='lobby'; update(); check(status.hidden,'hidden in lobby');
+S.st.phase='race'; delete S.st.you.p2; update(); check(status.hidden,'hidden without player');
+const H={phase:'lobby',players:{a:{ready:false,score:123},b:{ready:false,score:44}}};
+let calls=0;
+const onPlayer=Function('H','L','save','render','push',extract(host,'  function onPlayer(', '  /* ---------- power modes')+'return onPlayer;')(H,{local:false},()=>calls++,()=>calls++,()=>calls++);
+onPlayer('ready',{pid:'a',ready:true},'a'); check(H.players.a.ready&&calls===3&&H.players.a.score===123,'ready and no score mutation');
+onPlayer('ready',{pid:'b',ready:true},'a'); check(!H.players.b.ready&&calls===3,'spoof blocked');
+onPlayer('ready',{pid:'a',ready:'yes'},'a'); check(calls===3,'invalid type');
+onPlayer('ready',{pid:'a',ready:true},'a'); check(calls===3,'idempotent');
+onPlayer('ready',{pid:'a',ready:false},'a'); check(!H.players.a.ready&&calls===6,'undo');
+for (const [name,code] of [['host',host],['player',player]]) { new Function(code); check(true,name+' syntax'); }
+check(!join.includes('user-scalable=no'),'zoom');
+check(join.includes('player.js?v=56')&&hostHtml.includes('host.js?v=66'),'versions');
+check(player.includes('if (/[?&]practice\\b/.test(location.search))'),'practice route retained');
+check(player.includes("if (S.pin && L.ls.get('live.p.' + S.pin)"),'reconnect guard retained');
+console.log(count+' IF Multiplayer isolated UI checks passed.');
