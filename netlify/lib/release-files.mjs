@@ -21,10 +21,16 @@ export async function releaseFile(name, req, R = RELEASE) {
   if (name === 'finish') {
     const all = Object.entries(R.files).flatMap(([h, p]) => each(p).map(x => [h, x])), there = await Promise.all(all.map(async ([h, path]) => own(R.replaces, h) ? ((await now(path)) || {}).h === h : has(path))), missing = there.filter(x => !x).length;
     if (missing) return Response.json({ error: 'missing', missing }, { status: 409 });
-    for (const [id, m] of Object.entries(R.pdfs)) await st('class-materials').setJSON(id + '~meta', { ...m, at: new Date().toISOString() }, { onlyIfNew: true });   // a newer upload by the director stays
+    // the booklets: a new one, or a new edition of exactly the version the list names ("was"); a newer upload by the director stays
+    const C = st('class-materials'); let kept = [];
+    for (const [id, { was, ...m }] of Object.entries(R.pdfs)) {
+      const r = await C.getWithMetadata(id + '~meta', { type: 'json' }), v = r && r.data && r.data.v; if (v === m.v) continue;
+      if (r && !(was && v === was)) { kept.push(id); continue; }
+      const w = await C.setJSON(id + '~meta', { ...m, at: new Date().toISOString() }, r ? { onlyIfMatch: r.etag } : { onlyIfNew: true }); if (w && w.modified === false) kept.push(id);
+    }
     const L = st('canvas-lessons'), had = (await L.get('index', { type: 'json' })) || [], add = R.lessons.filter(x => !had.includes(x));
     if (add.length) await L.setJSON('index', had.concat(add));
-    return Response.json({ ok: true, files: all.length, lessons: R.lessons.length, pdfs: Object.keys(R.pdfs) });
+    return Response.json({ ok: true, files: all.length, lessons: R.lessons.length, pdfs: Object.keys(R.pdfs), ...(kept.length ? { kept } : {}) });
   }
   const paths = each(own(R.files, name)), old = own(R.replaces, name); if (!paths.length) return Response.json({ error: 'none' }, { status: 404 });
   const todo = [];

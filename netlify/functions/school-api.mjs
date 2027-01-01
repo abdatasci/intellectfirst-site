@@ -3,7 +3,9 @@
 //   store "ielts"  – u/{uid}/profile (shared with the IELTS Centre), u/{uid}/index (IELTS attempts), directory
 //   store "school" – students, classes, teachers, books (one JSON document each)
 //   store "photos" – profile photos by account id
+import { isLab } from '../lib/ge-one.mjs';
 import { getStore } from '@netlify/blobs';
+import { asPage, guard, isClip, mayPlay, ticketCookie, ticketUid } from '../lib/clips.mjs';
 import { DEV_COOKIE, qrLookup, tgAccount, claimQr, pendingQr, makeQr, makeBrowserLink, useBrowserLink } from '../lib/tgauth.mjs';
 import { readFile } from 'node:fs/promises';
 import { createHmac, timingSafeEqual, randomUUID } from 'node:crypto';
@@ -34,6 +36,8 @@ import { uncancel, lessonsOn, loadLog, withEntry, checkIn, saveRegister, setCanc
 
 import { canvas, blobStores, stamp } from '../lib/canvas.mjs';
 import { CLASS_COURSES, courseOf, hasCourse, markOwn, mayOpenMaterial, mayTeach } from '../lib/class-course.mjs';
+const booksOf = c => [c.bookId, c.deckBook].concat(Array.isArray(c.deckBooks) ? c.deckBooks : []).filter(Boolean);
+
 const S = () => getStore({ name: 'school', consistency: 'strong' });
 const U = () => getStore({ name: 'ielts', consistency: 'strong' });
 const P = () => getStore({ name: 'photos', consistency: 'strong' });
@@ -235,6 +239,20 @@ async function soloRooms(profile, mine) {
   return hideDirectorsLessons(add, profile).filter(a => !mineIds.has(a.id) && (profile.role === 'admin' || profile.smm || a.teacherId === profile.teacherId));
 }
 const DIRECTOR_ID = 't-abdoulie';
+/** May this person play this course-book clip now? The rules are in lib/clips.mjs. */
+async function clipOpen(profile, uid) {
+  if (!profile || profile.disabled) return () => false;
+  const director = profile.role === 'admin' && profile.teacherId === DIRECTOR_ID; let classes = [];
+  if (isStaff(profile.role)) { classes = await classesForTeacher(profile); if (profile.teacherId) {
+      const CH = await loadChanges(), day = n => new Date(Date.now() + 5 * 3600e3 + n * 864e5).toISOString().slice(0, 10), from = day(-1), to = day(7);   // a lesson covered this week, not one from last term
+      classes = classes.concat(await coverClasses(profile.teacherId, { cover: Object.fromEntries(Object.entries(CH.cover || {}).filter(([k]) => { const d = k.split('|')[1] || ''; return d >= from && d <= to; })) }));
+    } }
+  else if (profile.role === 'student') {
+    const all = await doc('classes'), s = profile.studentId ? (await doc('students')).find(x => x.id === profile.studentId) : null;
+    if (!profile.studentId || (s && !/withdrawn|finished/i.test(s.status || ''))) classes = addAccountClasses(s ? all.filter(c => inClass(c, s)) : [], profile.studentId || profile.track === 'private' ? all : [], uid);
+  }
+  return key => mayPlay(key, { director, classes });
+}
 /** Classes attached to a student's own account (the director's private classes, c-pv-<uid>). A student can have these and an IF
     Admin record at once (e.g. an individual IELTS student linked by phone): both count (director, 4 Dec 2026). */
 const accountClasses = (classes, uid) => classes.filter(c => Array.isArray(c.uids) && c.uids.includes(uid) && !c.left);
@@ -683,7 +701,7 @@ export default async (req) => {
     return mediaPut(key, url, req);
   }
   // signed media link (see media-sign): works without the sign-in, for the Telegram Mini App's players
-  if (path.startsWith('media/') && method === 'GET' && /^\d+\.[a-f0-9]{32}$/.test(url.searchParams.get('s') || '')) {
+  if (path.startsWith('media/') && method === 'GET' && !isClip(path.slice(6)) && /^\d+\.[a-f0-9]{32}$/.test(url.searchParams.get('s') || '')) {
     const key = path.slice(6), [exp, sig] = url.searchParams.get('s').split('.');
     if (+exp < Date.now() / 1000) return fail(410, 'expired');
     const want = mediaSig(key, exp);
@@ -732,6 +750,7 @@ export default async (req) => {
     let fresh = null; try { fresh = await refreshSession(); } catch {}   // an expired 1-hour token is renewed from the refresh cookie: people stay signed in
     try { user = await getUser(); } catch { user = null; }
     if (!user && fresh) user = await userFromToken(fresh);
+    if (!user && method === 'GET' && path.startsWith('media/') && isClip(path.slice(6))) { const t = ticketUid(req); if (t) user = { id: t, telegram: true }; }   // Telegram's video player
   }
   if (!user) return fail(401, 'signin', req.tgWhy ? { tg: req.tgWhy } : {});
   const uid = user.id;
@@ -1521,6 +1540,10 @@ export default async (req) => {
     await S().setJSON('sealOpen', { until: Date.now() + 20 * 60e3, left: 600, by: profile.name || uid });
     return json({ ok: true });
   }
+  if (path.startsWith('media/') && method === 'GET' && isClip(path.slice(6))) {
+    if (asPage(req) || !(await clipOpen(profile, uid))(path.slice(6))) return fail(403, 'clip');
+    return guard(await serveMedia(path.slice(6), req));
+  }
   if (path.startsWith('media/') && method === 'GET') {
     let ok = isStaff(profile?.role);
     if (!ok && profile?.studentId) {
@@ -1543,9 +1566,15 @@ export default async (req) => {
     if (!ok) return fail(403, 'staff');
     let b = {}; try { b = await req.json(); } catch {}
     const keys = (Array.isArray(b.keys) ? b.keys : []).filter(k => typeof k === 'string' && /^[\w./-]{1,200}$/.test(k) && !k.includes('..') && /\.(mp3|m4a|mp4)$/.test(k)).slice(0, 300);
-    const exp = Math.floor(Date.now() / 1000 / 3600) * 3600 + 6 * 3600, out = {};
-    for (const k of keys) { const g = mediaSig(k, exp); if (g) out[k] = exp + '.' + g; }
-    return json({ s: out });
+    const exp = Math.floor(Date.now() / 1000 / 3600) * 3600 + 6 * 3600, out = {}, clips = keys.filter(isClip), no = [];
+    for (const k of keys) if (!isClip(k)) { const g = mediaSig(k, exp); if (g) out[k] = exp + '.' + g; }
+    if (!clips.length) return json({ s: out });
+    // course-book clips get no link: no = the ones this person may not play now
+    const open = await clipOpen(profile, uid); for (const k of clips) if (!open(k)) no.push(k);
+    // gone = the clips that are not on the site (yet): the lesson shows no button for them
+    const MS = getStore({ name: 'media', consistency: 'strong' }), gone = (await Promise.all(clips.map(async k => await MS.getMetadata(k) || await MS.getMetadata(k + '~meta') ? '' : k))).filter(Boolean);
+    const c = user.telegram && no.length < clips.length ? ticketCookie(uid) : '';
+    return Response.json({ s: out, no, gone }, { headers: { 'Cache-Control': 'no-store', ...(c ? { 'Set-Cookie': c } : {}) } });
   }
   if (path === 'materials' && method === 'GET') {
     // staff, and every IF Academy student who is in a class (they open the slide lessons of their own level in IF Classroom)
@@ -1661,7 +1690,7 @@ export default async (req) => {
     c.pos = c.pos && typeof c.pos === 'object' ? c.pos : {};
     delete c.pos[deck]; c.pos[deck] = n;   // newest last; keep the last 30 lessons
     const ks = Object.keys(c.pos); if (ks.length > 30) ks.slice(0, ks.length - 30).forEach(k => delete c.pos[k]);
-    c.lastDeck = deck;
+    if (!isLab(booksOf(c), deck)) c.lastDeck = deck;   // an extra from the Activity Lab doesn't move the class's place in its course
     await save('classes', all);
     return json({ ok: true });
   }
@@ -1680,9 +1709,10 @@ export default async (req) => {
     else {
       // a lesson from a book the class doesn't use (the teacher looking at another level, 22 Dec 2026): it no longer becomes
       // the class's book, its last lesson or a lesson "done" — the class's book changes only in "Choose the book" (classroom/book)
-      const own = [c.bookId, c.deckBook].concat(Array.isArray(c.deckBooks) ? c.deckBooks : []).filter(Boolean);
-      if (book && own.length && !own.includes(book)) return json({ ok: true, other: true, taught: c.taught });
-      c.lastDeck = deck; if (book && !own.length) { if (/^b-[a-z0-9-]{1,40}$/.test(book)) await (await import('../lib/material-scope.mjs')).bookChosen(c, [book], await doc('books'), uid, isDirector(profile)); c.deckBook = book; } if (deck && !c.taught[deck]) c.taught[deck] = new Date(Date.now() + 5 * 3600e3).toISOString().slice(0, 10);
+      const own = booksOf(c), lab = isLab(own, deck);
+      if (lab) { if (!c.taught[deck]) c.taught[deck] = new Date(Date.now() + 5 * 3600e3).toISOString().slice(0, 10); }
+      else if (book && own.length && !own.includes(book)) return json({ ok: true, other: true, taught: c.taught });
+      if (!lab) { c.lastDeck = deck; if (book && !own.length) { if (/^b-[a-z0-9-]{1,40}$/.test(book)) await (await import('../lib/material-scope.mjs')).bookChosen(c, [book], await doc('books'), uid, isDirector(profile)); c.deckBook = book; } if (deck && !c.taught[deck]) c.taught[deck] = new Date(Date.now() + 5 * 3600e3).toISOString().slice(0, 10); }
     }
     const keys = Object.keys(c.taught); if (keys.length > 400) keys.slice(0, keys.length - 400).forEach(k => delete c.taught[k]);
     await save('classes', all);
