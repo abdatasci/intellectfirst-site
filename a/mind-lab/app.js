@@ -32,7 +32,7 @@
   if (!KIDS && S.glv && !S.lv2) { Object.keys(S.glv).forEach(function (k) { if (!/:w:|^w:/.test(k)) S.glv[k] = S.glv[k] + 2; }); }
   S.lv2 = 1;
   S.lv = LEVELS.indexOf(S.lv) >= 0 ? S.lv : (KIDS ? 'PA1' : 'B1'); S.tr = KIDS ? 'general' : TRACKS[S.tr] ? S.tr : 'general';
-  (function () { var q = (location.search.match(/[?&]track=([a-z]+)/) || [])[1]; if (q && TRACKS[q]) S.tr = q; })();   // opened from IF App IELTS / Business
+  (function () { var q = (location.search.match(/[?&]track=([a-z]+)/) || [])[1]; if (!KIDS && q && TRACKS[q]) S.tr = q; })();   // opened from IF App IELTS / Business
   S.best = S.best || {}; S.rate = S.rate || {}; S.days = S.days || {}; S.plays = S.plays || 0; S.glv = S.glv || {}; S.wlv = S.wlv || {};
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 
@@ -93,7 +93,7 @@
   var LVNAME = KIDS ? { PA1: 'Starters', A1: 'Movers', A2: 'Flyers' } : { A1: 'A0–A1', A2: 'A2', B1: 'B1', B2: 'B2', C1: 'C1', C2: 'C2' };
   function drawLevels() {
     var lr = $('#lvrow'); if (lr) { lr.innerHTML = LEVELS.map(function (l) { return '<button data-l="' + l + '" class="' + (l === S.lv ? 'on' : '') + '" aria-pressed="' + (l === S.lv) + '">' + LVNAME[l] + '</button>'; }).join('');
-      $$('#lvrow button').forEach(function (b) { b.onclick = function () { S.lv = b.dataset.l; S.lvSet = 1; S.glv = {}; S.wlv = {}; save(); drawLevels(); toast('Every game now starts at ' + LVNAME[S.lv] + ' and adapts as you play.'); if (!RUN) route(); }; }); }
+      $$('#lvrow button').forEach(function (b) { b.onclick = function () { S.lv = b.dataset.l; S.lvSet = 1; save(); drawLevels(); toast('Starting level for new games: ' + LVNAME[S.lv] + '. Existing game progress kept.'); if (!RUN) route(); }; }); }
     if (KIDS) { $('#trks').innerHTML = ''; return; }
     $('#trks').innerHTML = Object.keys(TRACKS).map(function (k) { return '<button data-t="' + k + '" class="' + (k === S.tr ? 'on' : '') + '" aria-pressed="' + (k === S.tr) + '">' + TRACKS[k] + '</button>'; }).join('');
     $$('#trks button').forEach(function (b) { b.onclick = function () { S.tr = b.dataset.t; save(); drawLevels(); if (!RUN) route(); else toast('The new content starts with your next game.'); }; });
@@ -147,10 +147,11 @@
     return L;
   }
   function vWord(id) {
+    mlNav(null);
     var g = wgById(id); if (!g || !window.IFStudy) return go('#/');
     hush(); RUN = null;
     var lvi = wlevel(id), words = wordsFor(id, lvi), reported = false;
-    view.innerHTML = '<div class="glass hud"><a class="quit" href="#/" aria-label="Mind Lab" style="display:grid;place-items:center;text-decoration:none">✕</a><div class="gt"><span class="emo">' + g.e + '</span><div><b>' + g.t + '</b><small>' + trk() + SK[g.sk] + '</small></div></div>' +
+    view.innerHTML = '<div class="glass hud"><a class="quit" href="#/" aria-label="Brain Training home" style="display:grid;place-items:center;text-decoration:none">✕</a><div class="gt"><span class="emo">' + g.e + '</span><div><b>' + g.t + '</b><small>' + trk() + SK[g.sk] + '</small></div></div>' +
       '<div class="num lvl"><b>' + WLN[WL[lvi]] + '</b><small>LEVEL</small></div></div><div id="wres"></div><div class="glass ifs-host" id="wg"></div>';
     window.IFResults = { report: function (r) {
       if (reported || !r || !(r.total > 0)) return; reported = true;
@@ -160,7 +161,7 @@
       var target = acc * (300 + lvi * 120), old = S.rate[g.sk] || 0; S.rate[g.sk] = old ? old * .75 + target * .25 : target;
       S.days[day()] = S.days[day()] || {}; S.days[day()][id] = 1; S.plays++; save();
       $('#wres').innerHTML = '<div class="glass wres">' + lvlChange(lvi, nl, WL.map(function (x) { return WLN[x]; })) + '<b>' + r.score + ' / ' + r.total + '</b> · ' + sc + '% ' +
-        '<a class="btn" href="#/w/' + id + '?r=' + Date.now() + '">Next round' + (nl !== lvi ? ' at ' + WLN[WL[nl]] : '') + ' →</a><a class="btn ghost" href="#/">Mind Lab</a></div>';
+        '<a class="btn" href="#/w/' + id + '?r=' + Date.now() + '">Next round' + (nl !== lvi ? ' at ' + WLN[WL[nl]] : '') + ' →</a><a class="btn ghost" href="#/">Brain Training</a></div>';
       $('#wres').scrollIntoView({ behavior: 'smooth', block: 'start' });
     } };
     IFStudy.mount($('#wg'), { words: words, key: 'ml:' + id + ':' + WL[lvi], ru: false, mode: id, title: WLN[WL[lvi]] + ' words' });
@@ -173,12 +174,28 @@
   /* ---------- home: games by skill, like a brain-training app ---------- */
   var ALL = function () { return GAMES.map(function (g) { return { id: g.id, t: g.t, sk: g.sk, kind: 'mind', g: g }; }).concat(WG.map(function (g) { return { id: g.id, t: g.t, sk: g.sk, kind: 'word', g: g }; })); };
   var hrefOf = function (x) { return x.kind === 'word' ? '#/w/' + x.id : '#/play/' + x.id; };
-  function todays() {   // three games a day — one Mind Lab game, one word game, one more — chosen by date so everyone's day has a plan
+  function todays() {
     var d = day(), seed = 0; for (var i = 0; i < d.length; i++) seed = (seed * 31 + d.charCodeAt(i)) % 9973;
     var all = ALL(), mind = all.filter(function (x) { return x.kind === 'mind'; }), word = all.filter(function (x) { return x.kind === 'word'; });
     var a = mind[seed % mind.length], b = word[(seed * 7) % word.length], c = mind[(seed * 3 + 2) % mind.length];
     if (c === a) c = mind[(mind.indexOf(a) + 3) % mind.length];
-    return [a, b, c];
+    var old = S.dailyPlan;
+    if (old && old.date === d && Array.isArray(old.ids) && old.ids.length === 3) {
+      var cached=old.ids.map(function(id){return all.find(function(x){return x.id===id;});});
+      if(cached.every(Boolean)&&new Set(old.ids).size===3)return cached;
+    }
+    var plan=[a,b,c];
+    // Preserve the original plan for a legacy day already in progress.
+    if(!S.days[d] && Object.keys(S.rate).length){
+      function pick(pool,used,offset){
+        var ranked=pool.filter(function(x){return !used.some(function(y){return y.id===x.id||y.sk===x.sk;});});
+        if(!ranked.length)ranked=pool.filter(function(x){return !used.some(function(y){return y.id===x.id;});});
+        ranked.sort(function(x,y){return (S.rate[x.sk]||0)-(S.rate[y.sk]||0)||((pool.indexOf(x)+seed+offset)%pool.length)-((pool.indexOf(y)+seed+offset)%pool.length);});
+        return ranked[0];
+      }
+      a=pick(mind,[],0);b=pick(word,[a],1);c=pick(mind,[a,b],2);plan=[a,b,c];
+    }
+    S.dailyPlan={date:d,ids:plan.map(function(x){return x.id;})};save();return plan;
   }
   function streak() { var n = 0, d = function (k) { return new Date(Date.now() + 5 * 3600e3 - k * 864e5).toISOString().slice(0, 10); }, k = S.days[d(0)] ? 0 : 1; while (S.days[d(k)]) { n++; k++; } return n; }
   function radar() {
@@ -191,48 +208,63 @@
     return '<svg class="radar" viewBox="-40 -6 380 296" role="img" aria-label="Your skill ratings"><defs><linearGradient id="rgr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee" stop-opacity=".55"/><stop offset="1" stop-color="#a78bfa" stop-opacity=".45"/></linearGradient></defs>' + grid + axes +
       '<polygon points="' + poly + '" fill="url(#rgr)" stroke="#67e8f9" stroke-width="2" style="filter:drop-shadow(0 0 8px rgba(34,211,238,.6))"/>' + keys.map(function (k, i) { var p = pt(i, R * val(k)); return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="3.5" fill="#fff"/>'; }).join('') + labels + '</svg>';
   }
-  var GREET = ['Welcome to the Mind Lab. Every game finds your level: answer well and it gets harder; slip, and it steps back. Three games a day is all it takes.', 'Good to see you again. Today\'s workout is ready: three games, about six minutes.', 'Focus, speed, precision. Let\'s train your English brain.'];
-  var SECTIONS = [
-    ['focus', 'Focus & memory', ['signal', 'search', 'memory']],
-    ['speed', 'Speed', ['hyper', 'speed', 'gravity']],
-    ['vocab', 'Vocabulary', ['precise', 'learn', 'blast', 'treasure', 'fishing']],
-    ['write', 'Writing & spelling', ['glyph', 'write', 'spell', 'scramble']],
-    ['listen', 'Listening', ['echo', 'rapid']],
-    ['grammar', 'Grammar', ['fault']],
-    ['speak', 'Speaking', ['voice']],
-    ['neon', 'Neon arcade', ['skyline', 'fusion', 'cipher']],
-    ['arcade', 'Word arcade', ['race', 'factory', 'cafe', 'defense', 'boss', 'balloon']]
+  /* Homepage + catalogue routes: no game IDs or saved data keys changed. */
+  var SECTIONS=[
+    ['focus','Focus & memory','Attention, patterns and recall',['signal','search','memory','fusion'],'#927af9','◎'],
+    ['speed','Reading & speed','Read and respond quickly',['hyper','speed','gravity'],'#46bed9','↯'],
+    ['vocab','Vocabulary','Learn and understand words',['precise','learn'],'#f1ac45','Aa'],
+    ['write','Writing & grammar','Spelling and accurate sentences',['glyph','write','spell','scramble','fault','cipher'],'#ed87b5','✎'],
+    ['listen','Listening','Understand spoken English',['echo','rapid'],'#75b8ff','♫'],
+    ['speak','Speaking','Practise clear spoken sentences',['voice'],'#55d4b8','◉'],
+    ['arcade','Arcade challenges','Longer action and strategy games',['skyline','blast','treasure','fishing','race','factory','cafe','defense','boss','balloon'],'#f4c368','✦']
   ];
-  var SCOL = { focus: ['#22d3ee', '#6366f1'], speed: ['#a78bfa', '#22d3ee'], vocab: ['#fbbf24', '#f472b6'], write: ['#f472b6', '#a78bfa'], listen: ['#38bdf8', '#f472b6'], grammar: ['#fb7185', '#fbbf24'], speak: ['#34d399', '#22d3ee'], arcade: ['#fbbf24', '#22d3ee'], neon: ['#f472b6', '#22d3ee'] };
-  function card(x, sec) {
-    var all = ALL(), it = all.filter(function (y) { return y.id === x; })[0]; if (!it) return '';
-    var col = SCOL[sec], g = it.g, mind = it.kind === 'mind';
-    var lv = mind ? LVN(LVS(g)[glevel(x)]) : WLN[WL[wlevel(x)]], best = S.best[mind ? gkey(x) : wkey(x)];
-    return '<a class="gcard" style="--c1:' + (mind ? g.c1 : col[0]) + ';--c2:' + (mind ? g.c2 : col[1]) + '" href="' + hrefOf(it) + '">' +
-      '<span class="lvb">' + lv + '</span>' + (mind ? emblem(g.id, g.c1, g.c2) : '<span class="emo big">' + g.e + '</span>') +
-      '<span class="sk">' + SK[g.sk] + '</span><h3>' + g.t + '</h3><p>' + esc(g.p) + '</p><span class="best">' + (best ? 'Best: <b>' + best + (mind ? '' : '%') + '</b>' : 'New — tap to start') + '</span></a>';
+  var SCOL={focus:['#22d3ee','#6366f1'],speed:['#a78bfa','#22d3ee'],vocab:['#fbbf24','#f472b6'],write:['#f472b6','#a78bfa'],listen:['#38bdf8','#f472b6'],speak:['#34d399','#22d3ee'],arcade:['#fbbf24','#22d3ee'],other:['#67e8f9','#a78bfa']};
+  function sections() {
+    var list=SECTIONS.slice(), known=[].concat.apply([],list.map(function(s){return s[3];}));
+    var extras=ALL().filter(function(x){return known.indexOf(x.id)<0;}).map(function(x){return x.id;});
+    if(extras.length) list.push(['other','More games','Other available activities',extras,'#67e8f9','+']);
+    return list;
   }
-  function vHome() {
-    hush(); RUN = null;
-    var td = todays(), done = S.days[day()] || {}, st = streak(), total = Object.keys(SK).reduce(function (a, k) { return a + (S.rate[k] || 0); }, 0);
-    var first = td.filter(function (x) { return !done[x.id]; })[0];
-    view.innerHTML =
-      '<section class="hero"><div class="glass intro"><p class="eyebrow">IF Academy · ' + (S.tr === 'general' ? 'General English' : S.tr === 'business' ? 'Business English' : 'IELTS') + '</p><h1>Train your English brain.</h1>' +
-        '<p class="lead">Twenty-five games for focus, speed, vocabulary, writing, listening, grammar and speaking. Every game finds your level by itself: answer well and it gets harder; slip, and it steps back.</p>' +
-        '<div class="chiprow">' + (first ? '<a class="btn" href="' + hrefOf(first) + '">▶ ' + (Object.keys(done).length ? 'Continue today\'s workout' : 'Start today\'s workout') + '</a>' : '<span class="btn gold" style="cursor:default">✓ Today\'s workout done</span>') +
-        '<span class="stat">🔥 <b>' + st + '</b> day' + (st === 1 ? '' : 's') + '</span><span class="stat">⚡ Mind score <b>' + Math.round(total) + '</b></span></div></div>' +
-      '<div class="glass host">' + (window.IFBots ? IFBots.html('f', 'Nova', true) : '') + '<p class="bubble" id="bub">Tap to hear Nova.</p><button class="btn ghost" id="hi">🔊 Brief me</button></div></section>' +
-      (KIDS ? '' : '<a class="glass caselink" href="cases/' + (/^(B2|C)/.test(S.lv || '') ? '?lv=B2' : '?lv=B1') + '"><span><small>New: Case files</small><b>The silent freezer</b><em>Two hours, four people, one missing block of ice. Search the station, find who is hiding something, and decide what is fair.</em></span><i class="btn">▶ Open the case</i></a>') +
-      '<section class="row2"><div class="glass panel"><h2>Today\'s workout</h2><div class="today">' + td.map(function (x) { var g = x.g; return '<a href="' + hrefOf(x) + '" class="' + (done[x.id] ? 'done' : '') + '">' + (x.kind === 'mind' ? emblem(g.id, g.c1, g.c2) : '<span class="emo">' + g.e + '</span>') + '<span class="k">' + g.t + '<small>' + SK[g.sk] + ' · level ' + (x.kind === 'mind' ? LVN(LVS(g)[glevel(x.id)]) : WLN[WL[wlevel(x.id)]]) + '</small></span></a>'; }).join('') + '</div></div>' +
-      '<div class="glass panel"><h2>Your skill map</h2>' + radar() + '</div></section>' +
-      SECTIONS.map(function (sc) { return '<div class="sec" id="s-' + sc[0] + '"><h2>' + sc[1] + '</h2></div><section class="games">' + sc[2].map(function (x) { return card(x, sc[0]); }).join('') + '</section>'; }).join('') +
-      '<p class="note">The word games use every word from the IF App courses — English File, English for Teenagers, Cambridge Starters to PET, IELTS and Business — chosen for your level. Listening uses IF Academy\'s natural British voices. Speaking works best in Chrome, Edge or Safari with a microphone.</p>';
-    $('#hi').onclick = function () { var m = GREET[S.plays % GREET.length]; $('#bub').textContent = m; speak(m, 'f'); };
+  function card(id,sec) {
+    var x=ALL().find(function(y){return y.id===id;}); if(!x)return '';
+    var g=x.g,m=x.kind==='mind',col=SCOL[sec]||SCOL.other,lv=m?LVN(LVS(g)[glevel(id)]):WLN[WL[wlevel(id)]],best=S.best[m?gkey(id):wkey(id)];
+    return '<a class="gcard ml-game" data-search="'+esc(g.t+' '+SK[g.sk]+' '+g.p).toLowerCase()+'" style="--c1:'+(m?g.c1:col[0])+';--c2:'+(m?g.c2:col[1])+'" href="'+hrefOf(x)+'">'+(m?emblem(g.id,g.c1,g.c2):'<span class="emo big" aria-hidden="true">'+g.e+'</span>')+'<div class="ml-card-copy"><span class="sk">'+esc(SK[g.sk])+' · '+esc(lv||S.lv)+'</span><h3>'+esc(g.t)+'</h3><p>'+esc(g.p)+'</p><span class="best">'+(best!=null?'Best: <b>'+best+(m?'':'%')+'</b>':'New game')+'</span></div><span class="ml-chevron" aria-hidden="true">›</span></a>';
+  }
+  function mlNav(active){
+    $('#mlnav').hidden=!active;$('#mlsettings').hidden=active!=='settings';
+    $$('#mlnav a').forEach(function(a){var on=a.dataset.tab===active;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+    $('#ml-context').textContent=LVNAME[S.lv]+' · '+TRACKS[S.tr];
+  }
+  function heading(k,title,sub){return '<div class="ml-heading"><p class="eyebrow">'+esc(k)+'</p><h1>'+esc(title)+'</h1><p>'+esc(sub)+'</p></div>';}
+  function caseLink(){return KIDS?'':'<a class="glass caselink" href="cases/'+(/^(B2|C)/.test(S.lv||'')?'?lv=B2':'?lv=B1')+'"><span><small>Story challenge</small><b>The silent freezer</b><em>Read clues and draw your own conclusions.</em></span><i class="btn">Open case ›</i></a>';}
+  function vHome(){
+    hush();RUN=null;mlNav('today');
+    var td=todays(),done=S.days[day()]||{},completed=td.filter(function(x){return done[x.id];}).length,first=td.find(function(x){return !done[x.id];});
+    view.innerHTML=heading('Your daily practice','Train with purpose.','Three short games for your English skills, chosen for today.')+
+      '<section class="ml-workout glass"><div class="ml-overline"><span>DAILY WORKOUT</span><span class="ml-streak">🔥 '+streak()+' day'+(streak()===1?'':'s')+'</span></div><div class="ml-workout-title"><h2>'+(first?'Your workout':'Workout complete!')+'</h2><strong>'+completed+' / 3</strong></div><div class="ml-track" role="progressbar" aria-label="Daily workout" aria-valuenow="'+completed+'" aria-valuemin="0" aria-valuemax="3"><i style="width:'+completed/3*100+'%"></i></div><div class="today">'+td.map(function(x){var g=x.g;return '<a href="'+hrefOf(x)+'" class="'+(done[x.id]?'done':'')+'">'+(x.kind==='mind'?emblem(g.id,g.c1,g.c2):'<span class="emo" aria-hidden="true">'+g.e+'</span>')+'<span class="k">'+esc(g.t)+'<small>'+esc(SK[g.sk])+' · '+(done[x.id]?'Completed':'Ready')+'</small></span><span class="ml-chevron" aria-hidden="true">'+(done[x.id]?'✓':'›')+'</span></a>';}).join('')+'</div>'+
+      (first?'<a class="btn ml-primary" href="'+hrefOf(first)+'">'+(completed?'Continue workout':'Start workout')+' →</a>':'<a class="btn gold ml-primary" href="#/games">Explore more games →</a>')+'</section>'+
+      '<div class="ml-actions"><a class="glass ml-action" href="#/games"><span>▦</span><b>Explore games</b><small>'+ALL().length+' activities</small></a><a class="glass ml-action" href="#/progress"><span>▤</span><b>Your progress</b><small>'+S.plays+' rounds played</small></a></div><p class="note ml-note">Practice scores reflect game performance, not IQ or medical assessment.</p>';
+  }
+  function vGames(category){
+    mlNav('games');var scs=sections(),sc=scs.find(function(x){return x[0]===category;});
+    view.innerHTML=heading('Game library',sc?sc[1]:'Choose a skill',sc?sc[2]:'Browse by what you want to practise.')+
+      (sc?'<a class="ml-back" href="#/games">‹ All categories</a><div class="games ml-list">'+sc[3].map(function(id){return card(id,sc[0]);}).join('')+'</div>':
+        '<label class="ml-search">Find a game<input type="search" id="ml-search" placeholder="Search title or skill" autocomplete="off"></label><div id="ml-categories" class="ml-categories">'+scs.map(function(s){return '<a class="glass ml-cat" href="#/games/'+s[0]+'" style="--accent:'+s[4]+'"><span class="ml-cat-icon" aria-hidden="true">'+s[5]+'</span><span><b>'+esc(s[1])+'</b><small>'+esc(s[2])+'</small></span><strong>'+s[3].filter(function(id){return ALL().some(function(x){return x.id===id;});}).length+'</strong><span class="ml-chevron" aria-hidden="true">›</span></a>';}).join('')+'</div><div class="games ml-list" id="ml-search-results" hidden>'+scs.map(function(s){return s[3].map(function(id){return card(id,s[0]);}).join('');}).join('')+'</div><p id="ml-count" role="status" hidden></p>'+caseLink());
+    var search=$('#ml-search');if(search)search.oninput=function(){var q=search.value.toLowerCase().trim(),rows=$$('#ml-search-results .ml-game'),count=0;rows.forEach(function(a){var show=a.dataset.search.indexOf(q)>=0;a.hidden=!show;if(show)count++;});$('#ml-categories').hidden=!!q;$('#ml-search-results').hidden=!q;$('#ml-count').hidden=!q;$('#ml-count').textContent=count+' game'+(count===1?'':'s')+' found';};
+  }
+  function vProgress(){
+    mlNav('progress');
+    view.innerHTML=heading('Your activity','Progress, one round at a time','See your practice scores and personal achievements.')+
+      '<div class="ml-actions"><div class="glass ml-action"><span>🔥</span><b>'+streak()+' days</b><small>Current streak</small></div><div class="glass ml-action"><span>✓</span><b>'+S.plays+' rounds</b><small>Practised on this device</small></div></div><section class="glass ml-panel"><h2>Skill ratings</h2><p class="sub">Compare your own practice over time. 0–1,000 scale.</p>'+Object.keys(SK).map(function(k){var n=Math.max(0,Math.min(1000,Math.round(S.rate[k]||0)));return '<div class="ml-rating"><span>'+SK[k]+'</span><strong>'+n+'</strong><div class="ml-track" role="progressbar" aria-label="'+SK[k]+'" aria-valuenow="'+n+'" aria-valuemin="0" aria-valuemax="1000"><i style="width:'+n/10+'%"></i></div></div>';}).join('')+'</section><section class="glass ml-panel"><h2>Personal bests · '+esc(TRACKS[S.tr])+'</h2><div class="ml-bests">'+(ALL().filter(function(x){return S.best[x.kind==='mind'?gkey(x.id):wkey(x.id)]!=null;}).map(function(x){return '<a href="'+hrefOf(x)+'"><span>'+esc(x.t)+'</span><b>'+S.best[x.kind==='mind'?gkey(x.id):wkey(x.id)]+(x.kind==='word'?'%':'')+'</b></a>';}).join('')||'<p class="sub">Complete a round to see your personal best here.</p>')+'</div></section>';
+  }
+  function vSettings(){
+    mlNav('settings');view.innerHTML=heading('Training preferences','Your level and course','Choose a starting level above. Games retain their individual adaptive levels, scores and personal bests.')+'<section class="glass ml-panel"><h2>How it works</h2><p class="sub">Each activity adjusts as you practise. Your saved results and training levels stay on this device.</p><p class="sub">Listening uses saved IF recordings when available. Speaking requires a supported microphone; if unavailable choose another game.</p><p class="sub">Some arcade challenges are timed. You can leave a game any time without losing a completed score.</p><a class="btn ml-primary" href="#/">Back to today</a></section>';
   }
 
   /* ---------- game runner ---------- */
   var RUN = null;
   function vPlay(id) {
+    mlNav(null);
     var g = byId(id); if (!g) return go('#/');
     hush(); RUN = { g: g, L: LVS(g), lvi: glevel(id), lvi0: glevel(id), up: 0, down: 0, used: {}, score: 0, combo: 1, maxCombo: 1, right: 0, wrong: 0, log: [], timers: [], alive: true };
     view.innerHTML = '<div class="glass hud"><button class="quit" id="qt" aria-label="Quit">✕</button><div class="gt">' + emblem(g.id, g.c1, g.c2) + '<div><b>' + g.t + '</b><small>' + trk() + SK[g.sk] + '</small></div></div>' +
@@ -241,9 +273,8 @@
       '<div class="glass arena" id="ar"></div>';
     $('#qt').onclick = function () { stop(); go('#/'); };
     var ar = $('#ar'), n = 3;
-    ar.innerHTML = '<p class="eyebrow">' + trk() + SK[g.sk] + ' · level ' + LVN(RUN.L[RUN.lvi]) + '</p><h2 style="font-size:clamp(22px,4vw,34px)">' + g.t + '</h2><p class="sub" style="max-width:560px">' + esc(g.p) + '</p><div class="countdown" id="cd">3</div>';
-    var cd = setInterval(function () { if (!RUN || RUN.g !== g) return clearInterval(cd); n--; sfx.tick(); if (n > 0) { $('#cd').textContent = n; $('#cd').style.animation = 'none'; void $('#cd').offsetWidth; $('#cd').style.animation = ''; } else { clearInterval(cd); g.run(ar, api()); } }, 750);
-    RUN.timers.push(cd);
+    ar.innerHTML = '<p class="eyebrow">' + trk() + SK[g.sk] + ' · level ' + LVN(RUN.L[RUN.lvi]) + '</p><h2 style="font-size:clamp(22px,4vw,34px)">' + g.t + '</h2><p class="sub" style="max-width:560px">' + esc(g.p) + '</p><div class="countdown" id="cd"><button class="btn" id="ml-start">Ready to start</button></div>';
+    var start=$('#ml-start'); if (start) start.onclick=function(){ start.disabled=true; $('#cd').textContent='3'; var cd = setInterval(function () { if (!RUN || RUN.g !== g) return clearInterval(cd); n--; sfx.tick(); if (n > 0) { $('#cd').textContent = n; $('#cd').style.animation = 'none'; void $('#cd').offsetWidth; $('#cd').style.animation = ''; } else { clearInterval(cd); g.run(ar, api()); } }, 750); RUN.timers.push(cd); };
   }
   function api() {
     var R = RUN;
@@ -290,9 +321,9 @@
     view.innerHTML = '<div class="glass result"><p class="eyebrow">' + trk() + g.t + '</p>' + lvlChange(R.lvi0, R.lvi, R.L.map(LVN)) + (rec ? '<span class="rec">★ NEW PERSONAL BEST</span>' : '') +
       '<div class="big">' + R.score + '</div><p class="sub">' + (acc >= 85 ? 'Outstanding precision.' : acc >= 65 ? 'Strong round — keep the combo alive next time.' : 'Good training. Slow down a little and aim for accuracy.') + '</p>' +
       '<div class="grid3"><div><b>' + acc + '%</b><small>Accuracy</small></div><div><b>' + LVN(R.L[R.lvi]) + '</b><small>Level now</small></div><div><b>×' + (Math.round(R.maxCombo * 4) / 4) + '</b><small>Top combo</small></div><div><b>' + Math.round(S.rate[g.sk]) + '</b><small>' + SK[g.sk] + '</small></div></div>' +
-      '<div class="chiprow" style="justify-content:center"><a class="btn" href="#/play/' + g.id + '?r=' + Date.now() + '">↻ Play again</a>' + (nxt ? '<a class="btn gold" href="' + hrefOf(nxt) + '">Next: ' + nxt.t + ' →</a>' : '<a class="btn gold" href="#/">Session complete ✓</a>') + '<a class="btn ghost" href="#/">Mind Lab</a></div>' +
+      '<div class="chiprow" style="justify-content:center"><a class="btn" href="#/play/' + g.id + '?r=' + Date.now() + '">↻ Play again</a>' + (nxt ? '<a class="btn gold" href="' + hrefOf(nxt) + '">Next: ' + nxt.t + ' →</a>' : '<a class="btn gold" href="#/">Session complete ✓</a>') + '<a class="btn ghost" href="#/">Brain Training</a></div>' +
       (R.log.length ? '<ul class="review">' + R.log.filter(function (x) { return !x.ok; }).slice(0, 6).map(function (x) { return '<li>' + x.t + '</li>'; }).join('') + '</ul>' : '') + '</div>';
-    RUN = null;
+    RUN = null; mlNav('today');
   }
 
   /* ===== 1. SIGNAL LOCK — focus ===== */
@@ -577,7 +608,10 @@
     stop(); RUN = null; window.scrollTo(0, 0); try { if (window.IFStudy) IFStudy.stop(); } catch (e) {}
     if (p[0] === 'play' && p[1]) return vPlay(p[1]);
     if (p[0] === 'w' && p[1]) return vWord(p[1]);
-    if (p[0] === 'arcade') { vHome(); var el = document.getElementById('s-vocab'); if (el) el.scrollIntoView(); return; }   // old links
+    if (p[0] === 'arcade') return vGames('arcade'); // old links remain valid
+    if (p[0] === 'games') return vGames(p[1]);
+    if (p[0] === 'progress') return vProgress();
+    if (p[0] === 'settings') return vSettings();
     vHome();
   }
   addEventListener('hashchange', route);
