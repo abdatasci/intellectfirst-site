@@ -122,6 +122,10 @@
     { id: 'boss', t: 'BOSS BATTLE', e: '🐉', sk: 'vocab', n: 25, p: 'Answer to hit the dragon before it hits you.' },
     { id: 'balloon', t: 'BALLOON POP', e: '🎈', sk: 'vocab', n: 25, p: 'Pop the balloon with the right word.' }
   ];
+  // Display labels are deliberately independent of routing, score and reward IDs.
+  // Former names remain searchable, so existing students can find familiar games.
+  var DISPLAY_NAME = {"signal":"Word Focus","search":"Word Search","memory":"Memory Match","fusion":"Energy Merge","hyper":"Speed Reading","speed":"Speed Quiz","gravity":"Falling Words","precise":"Word Choice","learn":"Learn Words","glyph":"Spelling Challenge","write":"Write the Word","spell":"Listen & Spell","scramble":"Unscramble Words","fault":"Grammar Detective","cipher":"Falling Letters","echo":"Sentence Listening","rapid":"Fast Listening","voice":"Speak Clearly","skyline":"Tower Builder","blast":"Asteroid Blast","treasure":"Word Treasure Hunt","fishing":"Word Fishing","race":"Word Race","factory":"Word Factory","cafe":"Word Café","defense":"Monster Defence","boss":"Word Boss Battle","balloon":"Balloon Pop"};
+  GAMES.concat(WG).forEach(function(g){g.legacyTitle=g.t;g.t=DISPLAY_NAME[g.id]||g.t;});
   var wgById = function (id) { return WG.filter(function (g) { return g.id === id; })[0]; };
   var wkey = function (id) { return (S.tr === 'general' ? '' : S.tr + ':') + 'w:' + id; };
   var wlevel = function (id) { var v = S.wlv[wkey(id)]; return v == null ? Math.max(0, WL.indexOf(S.lv)) : Math.min(v, WMAX); };   // teens and adults start at B1; it adapts from the first round
@@ -228,7 +232,7 @@
   function card(id,sec) {
     var x=ALL().find(function(y){return y.id===id;}); if(!x)return '';
     var g=x.g,m=x.kind==='mind',col=SCOL[sec]||SCOL.other,lv=m?LVN(LVS(g)[glevel(id)]):WLN[WL[wlevel(id)]],best=S.best[m?gkey(id):wkey(id)];
-    return '<a class="gcard ml-game" data-search="'+esc(g.t+' '+SK[g.sk]+' '+g.p).toLowerCase()+'" style="--c1:'+(m?g.c1:col[0])+';--c2:'+(m?g.c2:col[1])+'" href="'+hrefOf(x)+'">'+(m?emblem(g.id,g.c1,g.c2):'<span class="emo big" aria-hidden="true">'+g.e+'</span>')+'<div class="ml-card-copy"><span class="sk">'+esc(SK[g.sk])+' · '+esc(lv||S.lv)+'</span><h3>'+esc(g.t)+'</h3><p>'+esc(g.p)+'</p><span class="best">'+(best!=null?'Best: <b>'+best+(m?'':'%')+'</b>':'New game')+'</span></div><span class="ml-chevron" aria-hidden="true">›</span></a>';
+    return '<a class="gcard ml-game" data-search="'+esc(g.t+' '+g.legacyTitle+' '+SK[g.sk]+' '+g.p).toLowerCase()+'" style="--c1:'+(m?g.c1:col[0])+';--c2:'+(m?g.c2:col[1])+'" href="'+hrefOf(x)+'">'+(m?emblem(g.id,g.c1,g.c2):'<span class="emo big" aria-hidden="true">'+g.e+'</span>')+'<div class="ml-card-copy"><span class="sk">'+esc(SK[g.sk])+' · '+esc(lv||S.lv)+'</span><h3>'+esc(g.t)+'</h3><p>'+esc(g.p)+'</p><span class="best">'+(best!=null?'Best: <b>'+best+(m?'':'%')+'</b>':'New game')+'</span></div><span class="ml-chevron" aria-hidden="true">›</span></a>';
   }
   function mlNav(active){
     $('#mlnav').hidden=!active;$('#mlsettings').hidden=active!=='settings';
