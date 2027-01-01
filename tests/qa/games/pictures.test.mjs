@@ -54,7 +54,17 @@ async function apart() {
     return { bad: [...new Set(bad)], n, know: C('glass', 'milk') && C('cloud', 'rain') && C('thirsty', 'cup') && !C('cat', 'dog') };
   });
   ok(r.know && !r.bad.length, `no lookalike pictures in one question (${JSON.stringify(r.n)})`, r.bad.slice(0, 10));
-  await p.goto(S.url + '/a/mind-lab/?kids=1'); await p.waitForFunction(() => window.IFS || window.IFStudy || document.querySelector('#view').children.length); ok(await p.evaluate(() => !!window.IFPic && IFPic.clash('glass', 'juice')), 'Mind Lab Kids knows the lookalikes'); await p.context().close();
+  await p.goto(S.url + '/a/mind-lab/?kids=1'); await p.waitForFunction(() => window.IFS || window.IFStudy || document.querySelector('#view').children.length); ok(await p.evaluate(() => !!window.IFPic && IFPic.clash('glass', 'juice')), 'Mind Lab Kids knows the lookalikes');
+  // IF Live: every picture question of the young learners really has big pictures, and the right one
+  await p.goto(S.url + '/live/'); await p.waitForFunction(() => window.LIVE && LIVE.sign);
+  const f = await p.evaluate(async () => {
+    const B = (await (await fetch('/live/banks.json')).json()).banks.filter(b => /^y-(starters|movers|flyers)$/.test(b.id)), e = s => s, n = { find: 0, pic: 0 }, bad = [];
+    B.forEach(b => b.units.forEach(u => u.q.forEach(q => { const Q = { p: q[0], o: q[1] };
+      if (/^Find: /.test(Q.p)) { n.find++; const P = LIVE.pics(Q); if (!P || new Set(P.map(x => x.src)).size !== P.length) bad.push(Q.p); }
+      else if (/What is it\?$/.test(Q.p)) { n.pic++; if (!/^(hot|cold|bored)$/.test(Q.o[q[2]]) && !/qbig/.test(LIVE.qhtml(Q.p, e, Q.o))) bad.push(b.id + ' ' + Q.p + ' ' + Q.o[q[2]]); } })));
+    const nurse = LIVE.pics({ p: 'Find: nurse', o: ['🧑‍⚕️', '💊', '🚀', '🐰'] }); return { n, bad: [...new Set(bad)], nurse: !!nurse && /nurse/.test(nurse[0].src) };
+  });
+  ok(f.nurse && !f.bad.length, `IF Live: ${f.n.find} "find the picture" and ${f.n.pic} "what is it?" questions all show big pictures (hot, cold and bored have no drawing yet and keep their big sign)`, f); await p.context().close();
 }
 for (const w of want.length ? want : all) { console.log(w); try { await (w === 'apart' ? apart() : w === 'saves' ? saves() : lesson(w)); } catch (e) { ok(false, 'stopped: ' + e.message.split('\n').slice(0, 4).join(' ')); } }
 const paid = S.calls.filter(c => /voice/.test(c) && !/peek|tmp=1|game%20starts|Good%20luck|Time%20is%20up|[Ww]ell%20done/.test(c)); ok(!paid.length, 'no recording asked for except the narrator\'s own fixed lines', paid.slice(0, 3)); await B.close(); S.close(); console.log(bad ? bad + ' problem(s)' : 'all good'); process.exit(bad ? 1 : 0);
