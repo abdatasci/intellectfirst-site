@@ -136,9 +136,13 @@
     var uniq = {}, pool = all.filter(function (x) { var w = x[0].toLowerCase(); if (uniq[w]) return false; uniq[w] = 1; return true; });
     var sk = S.tr + ':' + lvi, seen = SEEN[sk] || (SEEN[sk] = {}), fresh = pool.filter(function (x) { return !seen[x[0].toLowerCase()]; });
     if (fresh.length < Math.min(n, pool.length)) { seen = SEEN[sk] = {}; fresh = pool; }   // every word at this level has been used: start again
-    var pick = shuffle(fresh).slice(0, n);
+    var pick = shuffle(fresh); if (KIDS && window.IFG_WORD) pick.sort(function (a, b) { return !!IFG_WORD(b[0]) - !!IFG_WORD(a[0]); });   // words with a picture come first
+    if (KIDS && window.IFG_WORD) { var drawn = pick.filter(function (x) { return IFG_WORD(x[0]); }); if (drawn.length >= 12) pick = drawn; }
+    pick = pick.slice(0, n);
     pick.forEach(function (x) { seen[x[0].toLowerCase()] = 1; });
-    return pick.map(function (x) { return { w: x[0], d: x[1], ru: '', dr: '' }; });
+    // no: pictures that could both be right (a glass and milk) are never offered together
+    var near = function (w) { var P = KIDS && window.IFPic, a = P && P.word(w); return a ? pick.map(function (y) { return y[0]; }).filter(function (v) { var b = P.word(v); return v !== w && b && P.clash(a, b); }) : []; };
+    return pick.map(function (x) { return { w: x[0], d: x[1], ru: '', dr: '', no: near(x[0]), img: KIDS && window.IFG_WORD ? IFG_WORD(x[0]) || '' : '' }; });
   }
   function bankAt(lv) {
     var B = window.ML_WORDS || { levels: {} }, L = (B.levels[lv] || []).filter(function (x) { return x[0].length <= 22; }), i = WL.indexOf(lv);

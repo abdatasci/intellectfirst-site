@@ -1,0 +1,36 @@
+@part1|IELTS Speaking Part 1|Family & friends
+ielts-c-0015|2|Examiner: “Where are you from?” Which answer is best?|I’m from a small town in the north, near the mountains. It’s famous for its apples.|From there.|Yes, I am from.
+ielts-c-0016|2|Examiner: “What do you do in your free time?” Which answer develops the idea best?|I play a lot of chess. I joined a club last year, and we meet every Friday.|Free time is when you are free.|Many things. I like many things.
+ielts-c-0017|2|Examiner: “Do you prefer mornings or evenings?” Which answer gives a reason?|Evenings, because that’s when I can finally switch off and relax.|Evenings. I prefer evenings.|Morning comes before evening.
+ielts-c-0018|2|Examiner: “How often do you use public transport?” Which answer fits the question?|Nearly every day. I take the bus to college.|By bus and by train.|It’s cheap and quick.
+ielts-c-0019|2|Examiner: “Did you learn to swim as a child?” Which answer uses the right tense?|Yes, my father taught me when I was six.|Yes, my father is teaching me when I am six.|Yes, my father teaches me.
+ielts-c-0020|2|Examiner: “What kind of music do you listen to?” You rarely listen to music. What’s the best answer?|To be honest, I don’t listen to much, but I enjoy film soundtracks.|None. Next, please.|I don’t know this question.
+ielts-c-0021|2|Examiner: “Is your neighbourhood a good place to live?” Which answer sounds most natural?|On the whole, yes. It’s quiet, although there aren’t many shops.|My neighbourhood is good. My neighbourhood is quiet. My neighbourhood is nice.|Furthermore, neighbourhood moreover good.
+@part2|IELTS Speaking Part 2|School & study
+ielts-c-0022|2|Part 2: how long should you try to speak for?|One to two minutes|Ten seconds|Ten minutes
+ielts-c-0023|2|Part 2: “Describe a person who has helped you.” Which opening is best?|I’d like to talk about my chemistry teacher, who changed the way I study.|Hello. Person is person.|I have no idea, sorry.
+ielts-c-0024|2|Part 2: you make a small grammar mistake and notice it. What should you do?|Correct it quickly and carry on|Stop and start the whole talk again|Apologise several times
+ielts-c-0025|2|Part 2: the topic is “a journey you remember”, but your best journey was quite short. What should you do?|Talk about it and add details about how you felt|Say that you can’t answer|Ask for a different topic card
+ielts-c-0026|2|Part 2: which phrase helps you move to the next point on the card?|As for why I enjoyed it, …|That’s the end of that.|I can’t read the next line.
+ielts-c-0027|2|Part 2: you can’t remember the exact word for something. What’s the best thing to do?|Describe it in other words|Say it in your own language|Stop speaking
+@part3|IELTS Speaking Part 3|School & study
+ielts-c-0028|2|Examiner: “Why do some people dislike big cities?” Which answer is best developed?|Mainly the noise and the cost. In the capital, for example, many families can’t afford a flat.|Because they don’t like them.|I like big cities a lot.
+ielts-c-0029|2|You need a moment to think in Part 3. What could you say?|That’s an interesting question. Let me think for a second.|Wait. Don’t talk.|Your question is too long.
+ielts-c-0030|2|Which phrase introduces a personal opinion?|As far as I’m concerned, …|According to the figures, …|Scientists have proved that …
+ielts-c-0031|2|Which phrase shows that you partly agree?|I agree up to a point, but …|I couldn’t agree more.|That’s completely wrong.
+ielts-c-0032|2|Which sentence compares the past with the present?|People used to write letters, whereas now they send messages.|People have always enjoyed stories.|People should write more letters.
+ielts-c-0033|2|Which sentence talks carefully about the future?|Robots will probably do more of our housework.|Robots cleaned the house yesterday.|Robots are definitely in every house now.
+ielts-c-0034|2|Examiner: “Should museums be free?” Which answer looks at both sides?|Free entry attracts more visitors, but museums also need money to survive.|Yes, they should.|Museums are old.
+ielts-c-0035|2|You didn’t hear one word in the examiner’s question. What do you say?|Sorry, I didn’t catch the last word.|Speak better, please.|No comment.
+ielts-c-0036|2|Which phrase helps you give an example?|Take my own city, for instance.|In conclusion, then.|On the contrary.
+ielts-c-0037|2|Which phrase helps you speak about people in general without saying “all people”?|Most people tend to …|Every single person …|Nobody ever …
+ielts-c-0038|2|Examiner: “How will schools change?” Which answer stays on the question?|I imagine more lessons will move online, and classes will be smaller.|My school was near the park.|I didn’t like my school.
+@write2|IELTS Writing|School & study
+ielts-c-0039|2|Writing Task 2: at least how many words should you write?|250|100|1,000
+ielts-c-0040|2|Writing Task 1 (Academic): what should you do with a chart?|Report the main features and compare them|Give your opinion about the topic|Explain why you like the chart
+ielts-c-0041|2|Which sentence is the best overview of a chart?|Overall, car use rose while bus use fell.|In 1994, the figure was 23.4%.|I think cars are bad.
+ielts-c-0042|2|Which sentence is formal enough for an essay?|A considerable number of children lack exercise.|Loads of kids don’t move much.|Kids, right? They’re so lazy!
+ielts-c-0043|2|“Do you agree or disagree?” What must your essay do?|Make your position clear|Tell a funny story|List facts without an opinion
+ielts-c-0045|2|What should a conclusion do?|Sum up the main points|Introduce a new argument|Copy the question word for word
+ielts-c-0046|2|Which sentence is a careful claim, not an exaggerated one?|Social media may affect some teenagers’ sleep.|Social media destroys every teenager’s life.|Everyone knows phones are evil.
+ielts-c-0047|2|You have 60 minutes for both writing tasks. Which plan is sensible?|About 20 minutes for Task 1 and 40 for Task 2|50 minutes for Task 1 and 10 for Task 2|All 60 minutes for Task 1

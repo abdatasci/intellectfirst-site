@@ -420,3 +420,19 @@ body.heist .cashshop button:not([disabled]){border-color:#4fa35a;box-shadow:0 0 
 
 /* Cyber Heist: strike back after being hacked */
 .revbtn{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:60;background:linear-gradient(90deg,#e0453a,#f2a516);color:#fff;font-weight:900;font-size:18px;padding:16px 22px;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.45);animation:drop .35s ease-out;white-space:nowrap}
+
+/* a short text to read, then the question (question bank) */
+.qread{display:flex;flex-direction:column;gap:12px;width:100%}
+.qpass{font-weight:500;font-size:.82em;line-height:1.5;text-align:left;white-space:pre-line;padding:12px 14px;border-radius:12px;background:rgba(127,127,127,.14)}
+/* Young Learners: big pictures in questions and answers (a/_shared/ifg/words) */
+.qkind{display:block;font-size:.62em;font-weight:700;opacity:.8;margin-bottom:2px}
+.qbig{display:block;line-height:0;text-align:center;margin:0 auto 10px}.qbig img{width:min(34vh,56vw,300px);aspect-ratio:1;object-fit:cover;border-radius:22px;box-shadow:0 0 0 5px #fff}
+.opts.pics{grid-template-columns:1fr 1fr;min-height:0;align-content:center}.opts.pics .opt{padding:8px 8px 13px;justify-content:center}.opic{display:block;width:100%;text-align:center}.opic img{display:block;width:100%;aspect-ratio:1;object-fit:contain;border-radius:12px;background:#fff6e3;margin:auto;max-height:26vh}.opic b{display:block;padding-top:6px;font-size:20px}
+.opts.pics .sh{left:14px;top:14px;transform:none;width:30px;height:30px;line-height:30px;text-align:center;border-radius:50%;background:rgba(18,30,58,.72);font-size:16px;opacity:1;z-index:1}
+.answers.pics{grid-template-columns:repeat(4,1fr)}.answers.pics .opt{display:block;padding:12px 12px 18px;min-height:0}.answers.pics .opt .sh{left:20px;top:20px;transform:none;width:48px;height:48px;line-height:48px;text-align:center;border-radius:50%;background:rgba(18,30,58,.72);opacity:1;z-index:1}.answers.pics .opic img{max-height:29vh}.answers.pics .opic b{font-size:clamp(22px,2.4vw,34px)}.answers.pics .cnt{position:absolute;right:16px;top:16px;background:rgba(18,30,58,.8);border-radius:14px;padding:2px 12px!important;z-index:1}
+@media (min-width:700px){.opts.pics:has(.opt:nth-child(3):last-child){grid-template-columns:repeat(3,1fr)}}
+.prompt:has(.qbig),.qtext:has(.qbig),.qtext:has(.qkind),.prompt:has(.qkind){flex-direction:column}.prompt .qkind{color:#ffd98a}.stage .qbig img{width:min(33vh,400px)}.stage .qtext:has(.qbig){padding:0 4% 6px}
+@media (orientation:landscape) and (max-height:520px){.opts.pics{grid-template-columns:repeat(4,1fr)}.opts.pics:has(.opt:nth-child(3):last-child){grid-template-columns:repeat(3,1fr)}.opic img{max-height:46vh;object-fit:contain}body:has(.pq .qbig) .top,body:has(.pq .opic) .top,body:has(.pq .qbig) header,body:has(.pq .opic) header{display:none}.pq:has(.qbig){display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto 1fr;column-gap:16px;align-items:center}.pq:has(.qbig) .meta{grid-area:1/1/2/3}.pq:has(.qbig) .prompt{grid-area:2/1/4/2}.pq:has(.qbig) .lock{grid-area:2/2}.pq:has(.qbig) .opts{grid-area:3/2}.qbig img{width:min(56vh,36vw)}.pq:has(.qbig) .opts{min-height:0}.pq:has(.qbig) .opt{min-height:56px}.pq:has(.qkind) .opts:not(.pics){min-height:0;grid-auto-rows:minmax(56px,84px)}}
+.pq:has(.qkind,.qbig) .opts:not(.pics) .opt:nth-child(3):last-child,.stage .qtext:has(.qkind,.qbig)~.answers:not(.pics) .opt:nth-child(3):last-child{grid-column:1/-1}
+/* a phone held sideways: the whole question fits, also when it has only words */
+@media (orientation:landscape) and (max-height:520px){.pq{gap:8px}.pq .opts:not(.pics){min-height:0;gap:9px}.pq .opts:not(.pics) .opt{min-height:52px}.pq .prompt:not(:has(.qbig)){min-height:52px;padding:8px 14px}body:has(.pq .opts) .top,body:has(.pq .opts) header{display:none}}

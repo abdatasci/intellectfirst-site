@@ -1,0 +1,9 @@
+@more|More short texts|Travel
+T|The guidebook promised “a gentle stroll suitable for all ages”. Three hours later, halfway up a rock face with a goat for company, we began to suspect that the author had never actually been there.
+b2-r-0026|2|What did the writers discover?|The guidebook was wrong about the walk.|The walk was shorter than expected.|The goat belonged to the author.
+b2-r-0027|2|What is the tone of the text?|Humorous|Formal|Frightened
+T|Airline passengers on overnight flights often find that food tastes of very little. Dry air and low pressure dull our sense of taste by up to a third. Loud engine noise weakens sweet and salty flavours, too, but it seems to strengthen the savoury taste of tomatoes, which may explain why so many people order tomato juice in the sky.
+b2-r-0028|2|Why might tomato juice be popular on planes?|Its flavour comes through better there.|It’s free on most flights.|It helps people sleep.
+b2-r-0029|2|What does the text say about salty food in the air?|It tastes weaker.|It’s bad for you.|It’s stronger than on the ground.
+T|My first landlord had one rule: no visitors after ten. He enforced it by sitting on the stairs with a newspaper. It was three months before I noticed that it was always the same newspaper.
+b2-r-0030|2|What does the final detail suggest?|He was only pretending to read.|He couldn’t afford a new one.|He worked for the newspaper.

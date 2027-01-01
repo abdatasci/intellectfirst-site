@@ -1,0 +1,9 @@
+@more|More short texts|Cities & places
+T|The museum’s most visited object is not a painting but a letter, three lines long, from a soldier to his daughter. The paper has been folded so many times that it has almost come apart. Visitors who have hurried past the Rembrandts stop here, and some of them take off their hats.
+c1-r-0023|2|What makes the letter special to visitors?|Its emotional power|Its length|Its value in money
+c1-r-0024|2|What does the state of the paper suggest?|It was read again and again.|It was badly made.|It was never opened.
+T|It is tempting to see the city’s pigeons as invaders. In fact, it was we who invited them. Bred for centuries to carry messages and fill pies, they were simply abandoned when the telegraph and the chicken arrived. They are not wild birds that moved in; they are staff we never properly dismissed.
+c1-r-0025|2|Why does the writer call pigeons “staff”?|They used to work for people.|They are paid with food.|They follow orders.
+c1-r-0026|2|What is the writer’s attitude to pigeons?|Sympathetic|Disgusted|Frightened
+T|To the residents of 14 Mill Lane: The council apologises for the error in last month’s letter, which stated that your street would be “demolished”. The word should have read “resurfaced”.
+c1-r-0027|2|What will actually happen to the street?|It’ll get a new surface.|It’ll be knocked down.|Nothing

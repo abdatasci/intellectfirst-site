@@ -1,0 +1,45 @@
+@read3|Stories and messages|Mixed
+T|On Sunday morning, Peter wanted to make pancakes for his mum. He put the eggs, the milk and the flour in a bowl. But he put in salt, not sugar! Mum tried one. “Mmm … very interesting,” she said, and she drank three glasses of water.
+movers-r-0013|2|What did Peter do wrong?|He used salt.|He forgot the eggs.|He broke the bowl.
+movers-r-0014|2|Why did Mum drink so much water?|The pancakes were too salty.|It was a very hot day.|She didn’t like milk.
+T|Hi Clare! I’m at my uncle’s house in the mountains. It’s snowing, and there are no shops here! Yesterday we made a snowman with a carrot nose. In the night, a rabbit ate it! See you on Friday. Sally
+movers-r-0015|2|What did the rabbit eat?|The snowman’s nose|Sally’s lunch|The snow
+movers-r-0016|2|Where is Sally staying?|With her uncle|With Clare|In a hotel
+T|Koalas live in Australia. They sleep for about twenty hours every day! They eat leaves, and they don’t often drink water. A baby koala is very small, and it lives in its mother’s pocket.
+movers-r-0017|2|How long do koalas sleep every day?|About twenty hours|About ten hours|About two hours
+movers-r-0018|2|Where does a baby koala live?|In its mother’s pocket|In a hole|Under the leaves
+T|Jim’s class went to the library yesterday. Jim wanted a book about sharks, but another boy had it. The librarian gave Jim a book about whales. “This is better than sharks!” said Jim.
+movers-r-0019|2|What book did Jim get?|A book about whales|A book about sharks|A book about boats
+movers-r-0020|2|Did Jim like his book?|Yes, he did.|No, he didn’t.|He didn’t read it.
+T|Lost! My parrot, Captain. He’s green and yellow, and he can say “Good morning” and “Where’s my dinner?” He flew out of the kitchen window on Tuesday. Please phone Zoe on 555 210.
+movers-r-0021|2|What can Captain do?|Talk|Sing songs|Open windows
+movers-r-0022|2|How did Captain leave the house?|Through a window|Through the front door|In a cage
+movers-r-0023|2|Who wrote the notice?|Zoe|Captain|A policeman
+T|Every Saturday, Grandpa and I go fishing at the lake. Grandpa sits on his chair and sleeps. I watch the water. Last Saturday, I caught a very big fish! Grandpa woke up and said, “Look! I caught a fish!”
+movers-r-0024|2|Who caught the fish?|The child|Grandpa|Nobody
+movers-r-0025|2|What does Grandpa usually do at the lake?|He sleeps.|He swims.|He reads.
+T|Dear Diary, today was my first day at my new school. In the morning, I didn’t know anybody, and I felt sad. At lunch, a girl called Lily asked me to play. Now I have a friend! Tomorrow I’m going to give her a biscuit.
+movers-r-0026|2|How did the writer feel in the morning?|Sad|Happy|Angry
+movers-r-0027|2|What did Lily do?|She asked the writer to play.|She gave the writer a biscuit.|She ran away.
+T|The lift in our building isn’t working today. Mr Hall lives on the ground floor, so he’s happy. Mrs Bird lives on the tenth floor, and she has got three heavy shopping bags. Luckily, Fred is strong, and he likes helping people.
+movers-r-0028|2|Who isn’t happy about the lift?|Mrs Bird|Mr Hall|Nobody
+movers-r-0029|2|What is Fred going to do?|Carry the bags|Repair the lift|Go shopping
+T|Swimming lessons! Every Tuesday and Thursday at 4 o’clock, for children from 7 to 10. Bring a towel and a swimsuit. You must have a shower before you go in the pool. No food, please!
+movers-r-0030|2|Who can go to these lessons?|A girl who is 8|A boy who is 5|A girl who is 12
+movers-r-0031|2|What must you do before you swim?|Have a shower|Have lunch|Buy a ball
+movers-r-0032|2|What mustn’t you bring?|Food|A towel|A swimsuit
+T|One night, a little cloud was tired of the sky. She came down and sat on a field. In the morning, the cows couldn’t see their grass! “Sorry,” said the cloud, and she went up again. She rained a little to say thank you.
+movers-r-0033|2|Why couldn’t the cows see the grass?|The cloud was on the field.|It was night.|The grass was wet.
+movers-r-0034|2|How did the cloud say thank you?|With some rain|With a song|With some snow
+T|Kate has four pets. Her rabbit is older than her cat. Her fish are the youngest. But the oldest is her tortoise. He’s sixty, and Kate’s grandpa played with him when he was a boy!
+movers-r-0035|2|Which pet is the oldest?|The tortoise|The rabbit|The cat
+movers-r-0036|2|Who played with the tortoise a long time ago?|Kate’s grandpa|Kate’s dad|The rabbit
+T|Matt had two tickets for the circus. His sister was ill, so he asked his friend Jack to come. The clowns were great. One clown threw water at Jack, and he got very wet! Matt laughed all the way home.
+movers-r-0037|2|Why did Jack go to the circus?|Matt’s sister was ill.|He bought a ticket.|He was a clown.
+movers-r-0038|2|What happened to Jack?|He got wet.|He got lost.|He fell down.
+T|My town is by the sea. In summer, there are lots of tourists, and the beach is full. In winter, it’s quiet, and the café is closed. I like winter best, because I can hear the birds and the waves.
+movers-r-0039|2|When is the beach full?|In summer|In winter|At night
+movers-r-0040|2|Why does the writer like winter?|It’s quiet.|It’s warm.|The café is open.
+T|To: Mum. The dog is in the garden, and he’s very dirty. I’m washing him now. Can you buy some more shampoo on your way home? We need a big bottle. And a new carpet. Sorry! Daisy
+movers-r-0041|2|What is Daisy doing?|Washing the dog|Buying shampoo|Cleaning the garden
+movers-r-0042|2|Why is Daisy sorry?|The carpet is dirty.|The dog is lost.|She’s late home.

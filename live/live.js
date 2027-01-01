@@ -119,11 +119,11 @@
   LIVE.LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1'];
   LIVE.FOCUS = [['mix', 'Mixed'], ['vocab', 'Vocabulary'], ['grammar', 'Grammar'], ['speaking', 'Everyday English'], ['exam', 'Exam practice']];
   LIVE.TOPICS = ['Daily life', 'Food & drink', 'Travel', 'Family & friends', 'School & study', 'Work & jobs', 'Technology', 'Health & sport', 'Shopping & money', 'Nature & environment', 'Cities & places', 'Films, music & art', 'Feelings', 'Holidays & celebrations'];
-  var LEVEL_BANKS = { A1: ['v-A1', 'v-Movers', 'v-ge-a1', 'g-ge-a1'], A2: ['v-A2', 'v-Flyers', 'v-KET', 'g-A2', 'v-ge-a2', 'g-ge-a2', 'v-teens-a2', 'g-teens-a2'], B1: ['v-B1', 'v-PET', 'v-TeensB1', 'g-B1', 'v-ge-b1', 'g-ge-b1'], B2: ['v-B2', 'v-TeensB2', 'g-B2', 'v-ge-b2', 'g-ge-b2'], C1: ['v-C1', 'v-IELTS', 'g-C1', 'g-IELTS', 'v-ge-c1', 'g-ge-c1'], C2: ['v-ge-c2', 'g-ge-c2', 'v-C1', 'g-C1'] };
+  var LEVEL_BANKS = { A0: ['v-A0', 'g-ge-a1'], Starters: ['y-starters'], Movers: ['y-movers', 'v-Movers'], Flyers: ['y-flyers', 'v-Flyers'], IELTS: ['v-IELTS', 'g-IELTS'], A1: ['v-A1', 'v-Movers', 'v-ge-a1', 'g-ge-a1'], A2: ['v-A2', 'v-Flyers', 'v-KET', 'g-A2', 'v-ge-a2', 'g-ge-a2', 'v-teens-a2', 'g-teens-a2'], B1: ['v-B1', 'v-PET', 'v-TeensB1', 'g-B1', 'v-ge-b1', 'g-ge-b1'], B2: ['v-B2', 'v-TeensB2', 'g-B2', 'v-ge-b2', 'g-ge-b2'], C1: ['v-C1', 'v-IELTS', 'g-C1', 'g-IELTS', 'v-ge-c1', 'g-ge-c1'], C2: ['v-ge-c2', 'g-ge-c2', 'v-C1', 'g-C1'] };
   function seg(id, items, on) { return '<div class="seg" id="' + id + '">' + items.map(function (s) { return '<button type="button" data-v="' + LIVE.esc(s[0]) + '" class="' + (on === s[0] ? 'on' : '') + '">' + LIVE.esc(s[1]) + '</button>'; }).join('') + '</div>'; }
   LIVE.genForm = function (c) {
     var t = LIVE.TOPICS.indexOf(c.topic) >= 0 || !c.topic ? c.topic : '';
-    return '<label class="f">Level</label>' + seg('glv', LIVE.LEVELS.map(function (l) { return [l, l]; }), c.level) +
+    return '<label class="f">Level</label>' + seg('glv', (LIVE.GENLEVELS || LIVE.LEVELS).map(function (l) { return [l, l]; }), c.level) +
       '<label class="f">Focus</label>' + seg('gfo', LIVE.FOCUS, c.focus) +
       '<label class="f">Topic</label>' + seg('gtp', [['', 'Any topic']].concat(LIVE.TOPICS.map(function (x) { return [x, x]; })), t) +
       '<input class="inp" id="gtx" maxlength="100" style="margin-top:8px" placeholder="…or type any topic: Christmas, phrasal verbs with get, job interviews" value="' + LIVE.esc(t ? '' : c.topic || '') + '">';
@@ -224,13 +224,35 @@
     cash: { name: 'Bank Heist', icon: '💰', tag: 'Self-paced · crew upgrades', self: true, power: true, unit: 'coins', cur: '💰', blurb: 'Break into the IF National Bank! Every right answer grabs cash for your money bag. Spend it in the crew shop on bigger bags, streak bonuses and getaway multipliers. The richest robber wins!' },
     match: { name: 'Team Match', icon: '🤝', tag: 'Teams · talk together', team: true, unit: 'points', blurb: 'Played in teams. The answers are split across teammates\' phones, so they must talk to find the right one. A wrong answer sends the team back to zero!' }
   };
-  /* a question that starts with a picture (emoji) shows the picture big: Young Learners questions */
-  LIVE.qhtml = function (p, esc) {
+  /* A small sign of an older question as a picture word. Three signs stand for more than one word: the word asked for, or the answer on offer, decides.
+     Nothing certain: '' when `sure` is asked for, else the first word (a wrong answer to look at). */
+  var TWO = { '🧑‍⚕️': { doctor: 'doctor', nurse: 'nurse' }, '🦷': { teeth: 'tooth', tooth: 'tooth', dentist: 'dentist' }, '🍳': { cooking: 'cook', cook: 'cook' }, '🤒': { ill: 'temperature' } };
+  LIVE.sign = function (s, words, sure) {
+    if (!window.IFG_WORD) return ''; var w = IFG_WORD.sign(s), T = TWO[s], hit = []; if (w || !T) return w;
+    (words || []).forEach(function (x) { var y = T[String(x).toLowerCase()]; if (y && hit.indexOf(y) < 0) hit.push(y); });
+    return hit.length === 1 ? hit[0] : sure ? '' : T[Object.keys(T)[0]];
+  };
+  /* a question that starts with a picture (emoji) shows the picture big: Young Learners questions (o: its answers) */
+  LIVE.qhtml = function (p, esc, o) {
     var t = String(p || ''), bd = t.match(/^⟦([^⟧]+)⟧\s*/);
     if (bd) return LIVE.board(bd[1]) + '<span class="qbt">' + esc(t.slice(bd[0].length)) + '</span>';
+    var nl = t.lastIndexOf('\n'); if (nl > 0) return '<span class="qread"><span class="qpass">' + esc(t.slice(0, nl)) + '</span><span>' + esc(t.slice(nl + 1)) + '</span></span>';   // a short text to read, then the question
     var m = t.match(/^((?:\p{Extended_Pictographic}|\p{Emoji_Presentation}|\u200d|\ufe0f)+)\s*(.*)$/u);
+    if (m && m[1] === '📖' && m[2] !== 'What is it?') return '<span class="qkind">Read and choose</span>' + esc(m[2]);
+    var w = m ? LIVE.sign(m[1], o, 1) : ''; if (w) return '<span class="qbig"><img src="' + esc(IFG_WORD(w)) + '" alt=""></span><span class="qbt">' + esc(m[2]) + '</span>';
+    var f = /^Find: (.+)$/.exec(t); if (f) return '<span class="qkind">Find the picture</span>' + esc(f[1]);
     return m ? '<span class="qpic">' + esc(m[1]) + '</span>' + esc(m[2]) : esc(t);
   };
+  /* Young Learners answers: pictures instead of small signs, and a picture above the word when a meaning is asked.
+     Only when every answer has a picture, so that a picture never gives the answer away. */
+  LIVE.pics = function (q) {
+    if (!q || !window.IFG_WORD || !q.o || q.o.length < 2) return null; var p = String(q.p || ''), sign = /^Find: /.test(p), read = /^📖/.test(p) || /^(This|These) (person|animal|people|place|bird|things?) [^_?]+\.$/.test(p); if (!sign && !read) return null;
+    var L = q.o.map(function (o) { var w = sign ? LIVE.sign(o, [p.slice(6)]) : o; return w && IFG_WORD(w) ? { src: IFG_WORD(w), t: sign ? '' : o } : null; }); return L.every(Boolean) ? L : null;
+  };
+  /* true when every answer has a picture of its own (not "swim, swims, swimming") */
+  LIVE.drawn = function (o) { var had = {}; return !!window.IFG_WORD && o.length > 1 && o.every(function (t) { var u = IFG_WORD(t); if (!u || had[u]) return false; return (had[u] = 1); }); };
+  LIVE.ohtml = function (q, k, esc) { var P = LIVE.pics(q); return P ? '<span class="opic"><img src="' + esc(P[k].src) + '" alt="' + (P[k].t ? '' : 'Picture ' + (k + 1)) + '">' + (P[k].t ? '<b>' + esc(P[k].t) + '</b>' : '') + '</span>' : esc(q.o[k]); };
+  LIVE.ocls = function (q) { return LIVE.pics(q) ? ' pics' : ''; };
   LIVE.mode = function (m) { return LIVE.MODES[m] || LIVE.MODES.classic; };
   LIVE.PASSWORDS = ['pancake', 'dragon42', 'lemonade', 'galaxy', 'tiger7', 'banana', 'rocket', 'snowball', 'pizza99', 'thunder', 'unicorn', 'cactus',
     'falcon', 'meteor', 'pixel88', 'cobra', 'jupiter', 'waffle', 'blizzard', 'panda', 'neon77', 'avocado', 'vortex', 'koala', 'laser', 'mango', 'nebula', 'penguin',

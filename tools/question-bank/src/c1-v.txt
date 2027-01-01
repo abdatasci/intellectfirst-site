@@ -1,0 +1,159 @@
+@adj1|Precise adjectives|Mixed
+O|meticulous|ubiquitous|ambiguous|tedious|lucrative|futile|inevitable|plausible|tangible
+c1-v-0001|2|Her notes were so ___ that every detail of the day was recorded.|meticulous
+c1-v-0002|2|Smartphones are now ___. You see them everywhere.|ubiquitous
+c1-v-0003|2|His answer was ___. It could have meant yes or no.|ambiguous
+c1-v-0004|2|Filling in the same form forty times is a ___ job.|tedious
+c1-v-0005|2|The deal was extremely ___. Both partners became millionaires.|lucrative
+c1-v-0006|2|It’s ___ to argue with him. He never listens.|futile|!tedious
+c1-v-0007|2|With so little training, defeat was ___.|inevitable
+c1-v-0008|2|Her excuse sounded ___, so nobody questioned it.|plausible
+c1-v-0009|3|We’ve seen no ___ results yet, only promises.|tangible
+@adj2|Describing people|Feelings
+O|gullible|tenacious|aloof|versatile|eloquent|ruthless|complacent|diplomatic|temperamental
+c1-v-0010|2|He believed the email about the lost prince. He’s so ___.|gullible
+c1-v-0011|2|She never gives up on a story. She’s a ___ reporter.|tenacious|!ruthless
+c1-v-0012|2|He’s an ___ speaker who can move an audience to tears.|eloquent
+c1-v-0013|2|She can sing, dance and act. She’s a very ___ performer.|versatile
+c1-v-0014|2|He seems cold and distant at parties. He’s rather ___.|aloof
+c1-v-0015|2|He’d sack his own mother to make a profit. He’s ___.|ruthless
+c1-v-0016|2|They won the first game so easily that they became ___ and stopped training.|complacent
+c1-v-0017|2|Tell her gently. You’ll need to be ___.|diplomatic
+@adj3|Mood and atmosphere|Films, music & art
+O|gripping|poignant|bleak|eerie|hilarious|far-fetched|thought-provoking|understated
+c1-v-0018|2|The thriller was so ___ that I read it in one sitting.|gripping|!thought-provoking,hilarious,poignant
+c1-v-0019|2|The empty hospital was silent and ___. I was sure someone was watching us.|eerie|!bleak
+c1-v-0020|2|The farewell scene is deeply ___. Bring tissues.|poignant|!thought-provoking,gripping
+c1-v-0021|2|The plot is ___: a dog becomes president!|far-fetched
+c1-v-0022|2|The novel paints a ___ picture of a future with no water and no hope.|bleak
+c1-v-0023|2|The comedian was ___. My face hurt from laughing.|hilarious
+@verb1|Precise verbs|Work & jobs
+O|undermine|implement|allocate|bolster|scrutinise|streamline|curb|spearhead|jeopardise
+c1-v-0024|2|Constant criticism can ___ a child’s confidence.|undermine|!jeopardise
+c1-v-0025|2|The new system will ___ our work and cut out unnecessary steps.|streamline
+c1-v-0026|2|The government wants to ___ spending, which is out of control.|curb
+c1-v-0027|2|The auditors will ___ every single invoice.|scrutinise
+c1-v-0028|2|One careless email could ___ the entire deal.|jeopardise
+c1-v-0029|2|We need to ___ more money to staff training.|allocate
+c1-v-0030|2|It’s one thing to design a policy and another to ___ it.|implement
+@verb2|Ways of speaking and moving|Family & friends
+O|mumble|stammer|snap|whisper|boast|grumble|stroll|stagger|tiptoe
+c1-v-0031|2|Speak up! Don’t ___ into your scarf.|mumble
+c1-v-0032|2|He loves to ___ about how much money he makes.|boast
+c1-v-0033|2|We had time for a gentle ___ along the river.|stroll
+c1-v-0034|2|I had to ___ past the baby’s room so as not to wake her.|tiptoe|!stroll
+c1-v-0035|2|My neighbours always ___ about the weather, the council and the price of bread.|grumble
+c1-v-0036|2|I saw him ___ out of the ring after the final punch.|stagger
+@phr|Phrasal verbs|Mixed
+O|iron out|water down|gloss over|phase out|bank on|dwell on|tide over|stem from|boil down to
+c1-v-0037|2|We still need to ___ a few details before we sign.|iron out|!gloss over
+c1-v-0038|2|Don’t ___ your mistakes. Learn from them and move on.|dwell on|!gloss over
+c1-v-0039|2|The report tried to ___ the company’s failures, but we noticed.|gloss over
+c1-v-0040|2|They plan to ___ petrol cars by 2035.|phase out
+c1-v-0041|2|I wouldn’t ___ getting a pay rise. Things are tight this year.|bank on
+c1-v-0042|2|All these arguments ___ one thing: money.|boil down to|!stem from
+c1-v-0043|2|His problems ___ an unhappy childhood.|stem from
+@phr2|More phrasal verbs|Work & jobs
+O|fall through|crop up|pan out|opt out|wind down|tip off|chip in|branch out
+c1-v-0044|2|The sale of the house ___ at the last moment, so we’re back at square one.|fell through|cropped up|chipped in|wound down
+c1-v-0045|2|If we all ___ ten euros, we can buy her something special.|chip in
+c1-v-0046|2|Someone ___ the police, who were waiting at the airport.|tipped off|wound down|opted out|panned out
+c1-v-0047|2|I like to ___ with a book after a stressful day.|wind down
+c1-v-0048|2|I’ll be late. A problem has ___ at work.|cropped up|branched out|tipped off|opted out
+c1-v-0049|2|The bakery decided to ___ into catering.|branch out
+c1-v-0050|2|You can ___ of the pension scheme if you don’t want to take part.|opt out
+@coll|Collocations|Mixed
+c1-v-0051|2|The news came as a ___ shock to everyone.|profound|deep-down|strong|hard
+c1-v-0052|2|We have a ___ interest in keeping the peace.|vested|dressed|closed|worn
+c1-v-0053|2|There’s a ___ line between confidence and arrogance.|fine|slim|small|short
+c1-v-0054|2|The evidence ___ doubt on his story.|casts|throws up|makes|puts
+c1-v-0055|2|She ___ to conclusions before hearing both sides.|jumped|ran|fell|hurried
+c1-v-0056|2|The scandal ___ his chances of re-election.|ruined|spoiled up|broke|injured
+c1-v-0057|2|He has a ___ command of Arabic.|good|high|heavy|big
+c1-v-0058|2|They ___ a blind eye to the late arrivals.|turned|closed|shut|gave
+c1-v-0059|2|The talks have reached a ___, and neither side will move.|deadlock|deadline|dead heat|dead weight
+c1-v-0060|2|This matter requires your ___ attention.|immediate|instant|fast|rushed
+c1-v-0061|2|His theory doesn’t stand ___ to close examination.|up|out|by|off
+c1-v-0062|2|We’re ___ painfully slow progress.|making|doing|taking|going
+c1-v-0063|2|The company is ___ on the brink of collapse.|teetering|tottering up|jumping|leaning by
+c1-v-0064|2|They gave us a ___ welcome, with music and flowers.|warm|hot|burning|soft
+c1-v-0065|2|I have a ___ suspicion that he’s lying.|sneaking|sliding|crawling|running
+c1-v-0066|2|The film met with ___ acclaim.|critical|criticising|criticised|critic
+@idiom|Idioms|Mixed
+c1-v-0067|2|I’d take his promises with a pinch of ___.|salt|sugar|pepper|sand
+c1-v-0068|2|The new job is a double-edged ___: more money, less sleep.|sword|knife|blade of|axe
+c1-v-0069|2|She’s got too much on her ___ to help us this week.|plate|table|dish|tray
+c1-v-0070|2|He’s been skating on thin ___ since he insulted the boss.|ice|glass|snow|water
+c1-v-0071|2|Let’s not open that can of ___.|worms|beans|snakes|fish
+c1-v-0072|2|That mistake could be the last ___. She’s already furious.|straw|stone|grass|drop off
+c1-v-0073|2|He always sits on the ___ and never takes sides.|fence|wall|roof|hedge
+c1-v-0074|2|I was going to complain, but I decided to let sleeping ___ lie.|dogs|cats|lions|bears
+c1-v-0075|2|We need to think outside the ___.|box|circle|house|bag
+c1-v-0076|2|It’s time to bite the ___ and tell her the truth.|bullet|apple|bread|stone
+c1-v-0077|2|After ten years in the job, she knows the ___.|ropes|strings|chains|wires
+c1-v-0078|2|I got wind ___ their plans through a friend.|of|about|on|for
+c1-v-0079|2|You’re barking up the wrong ___. I never touched your phone.|tree|bush|pole|wall
+c1-v-0080|2|He’s a ___ off the old block, just like his father.|chip|cut|piece|slice
+@wf|Word formation|Mixed
+c1-v-0081|2|The ___ of the evidence is still being debated.|reliability|reliable|rely|reliably
+c1-v-0082|2|He was ___ dressed for a funeral, in shorts and sandals.|inappropriately|appropriate|inappropriate|appropriateness
+c1-v-0083|2|There is widespread ___ with the current system.|dissatisfaction|dissatisfied|satisfy|unsatisfying
+c1-v-0084|2|Her calm voice was wonderfully ___.|reassuring|reassured|assurance|assuredly
+c1-v-0085|2|The path became ___ after the storm, so we turned back.|impassable|passable|passing|passage
+c1-v-0086|2|They have ___ the dangers of this drug for years.|underestimated|estimation|estimate|inestimable
+c1-v-0087|2|His ___ to compromise ended the talks.|refusal|refuse|refusing of|refusenik’s
+c1-v-0088|2|The two accounts are completely ___. They can’t both be true.|contradictory|contradict|contradiction|contradicting to
+c1-v-0089|2|It’s an ___ long book, but worth it.|exceptionally|exceptional|exception|except
+c1-v-0090|2|She was filled with ___ at the thought of flying.|apprehension|apprehensive|apprehend|apprehensively
+c1-v-0091|2|The museum houses an ___ collection of clocks.|enviable|envious|envy|enviously
+c1-v-0092|2|He’s an ___ liar. You can’t believe a word he says.|incorrigible|correct|incorrect|correction
+@nouns|Abstract nouns|Cities & places
+O|resilience|dilemma|loophole|setback|incentive|backlash|threshold|discrepancy|stigma
+c1-v-0093|2|He avoided tax legally by using a ___ in the law.|loophole
+c1-v-0094|2|There was a public ___ against the new parking charges.|backlash|!stigma
+c1-v-0095|2|There’s a ___ between your figures and mine. One of us has made a mistake.|discrepancy
+c1-v-0096|2|Losing the sponsor was a major ___, but the project survived.|setback
+c1-v-0097|2|I’m in a real ___: if I tell her, she’ll be hurt; if I don’t, she’ll be angry later.|dilemma
+c1-v-0098|2|There is still a ___ attached to mental illness, so people hide it.|stigma
+c1-v-0099|2|The people of the town showed great ___ after the flood and rebuilt it in a year.|resilience
+@academic|Academic words|School & study
+O|hypothesis|correlation|bias|sample|variable|findings|anecdotal|peer review|methodology
+c1-v-0100|2|There’s a strong ___ between income and life expectancy.|correlation
+c1-v-0101|2|The ___ was too small: only nine people took part.|sample
+c1-v-0102|2|The evidence is purely ___, based on a few personal stories.|anecdotal
+c1-v-0103|2|Our ___ is that plants grow faster with music. Now we have to test it.|hypothesis
+c1-v-0104|2|Before publication, every article goes through ___ by other experts.|peer review
+c1-v-0105|2|The ___ suggest that sleep improves memory.|findings
+@register|Formal equivalents|Work & jobs
+c1-v-0106|2|A more formal word for “get” in “get a visa” is ___.|obtain|grab|contain|fetch
+c1-v-0107|2|A more formal word for “ask” in “ask about prices” is ___.|enquire|beg|question to|interrogate
+c1-v-0108|2|A more formal way to say “go up” is to ___.|increase|climb over|uplift|mount in
+c1-v-0109|2|A more formal way to say “put up with” is ___.|tolerate|support|hold|carry
+c1-v-0110|2|A more formal word for “enough” is ___.|sufficient|satisfied|efficient|plentiful of
+c1-v-0111|2|A more formal way to say “find out” is ___.|ascertain|invent|uncover to|entertain
+c1-v-0112|2|A more formal word for “start” is ___.|commence|command|comment|commit
+c1-v-0113|2|A more formal way to say “make up for” a loss is ___.|compensate for|complain of|compose|comply with
+@confuse|Fine distinctions|Mixed
+c1-v-0114|2|The ring had great sentimental value but was ___ in money terms.|worthless|priceless|valueless of|invaluable
+c1-v-0115|2|Your advice was ___. I couldn’t have done it without you.|invaluable|worthless|valueless|unvalued
+c1-v-0116|2|The judge must remain ___, favouring neither side.|disinterested|uninterested|uninteresting|disinteresting
+c1-v-0117|2|The new law will come into ___ in May.|effect|affect|affection|efficiency
+c1-v-0118|2|He gave a ___ account that lasted forty minutes.|lengthy|longish of|tall|long-term
+c1-v-0119|2|She’s an ___ scientist who has won every major prize.|eminent|imminent|immanent|emanating
+c1-v-0120|2|The storm is ___. It will hit the coast within the hour.|imminent|eminent|permanent|remnant
+c1-v-0121|2|I didn’t mean to ___ that you were lying.|imply|infer|refer|implore
+c1-v-0122|2|The two terms are often used ___, but they’re not identical.|interchangeably|changeably|exchangeably|unchangingly
+@people|Politics and society|Cities & places
+O|sanctions|referendum|lobby|refugee|legislation|constituency|welfare|coalition
+c1-v-0123|2|The country voted to leave the union in a ___.|referendum
+c1-v-0124|2|No party won a majority, so three of them formed a ___.|coalition
+c1-v-0125|2|The UN imposed trade ___ on the country.|sanctions
+c1-v-0126|2|New ___ will make it illegal to sell such data.|legislation
+c1-v-0127|2|She fled the war and was given ___ status in Sweden.|refugee
+@health|Mind and body|Health & sport
+c1-v-0128|2|He’s been suffering from ___ and hasn’t slept properly for weeks.|insomnia|amnesia|anaemia|inertia
+c1-v-0129|2|After years of stress he had complete ___ and had to stop working.|burnout|burndown|blackout|breakout
+c1-v-0130|2|She has a ___ of spiders.|phobia|mania|panic|fearful
+c1-v-0131|2|The doctor said the lump was ___, so there was nothing to worry about.|benign|malign|benevolent|beneficial
+c1-v-0132|2|Regular exercise can ___ the symptoms of depression.|alleviate|elevate|allocate|deviate
+c1-v-0133|2|He made a full recovery, ___ all expectations.|exceeding|excelling|exiting|exerting

@@ -1,0 +1,13 @@
+@mix|Useful words|Mixed
+a0-v-0180|1|The sun is in the ___.|sky|sea|house|tree
+a0-v-0181|1|A cat has four ___.|legs|hands|eyes|noses
+a0-v-0182|2|You read this every day. It has news in it.|a newspaper|a menu|a ticket|a map
+a0-v-0183|2|Good night! Sleep ___!|well|good|nice|fine day
+a0-v-0184|2|“Is this your house?” “No, go on. It’s the ___ house, just after this one.”|next|last|first|new
+a0-v-0185|2|I don’t work today. It’s a ___.|holiday|job|lesson|weekdays
+a0-v-0186|2|The film is good, but it’s very ___: three hours!|long|short|tall|big
+a0-v-0187|2|She’s 1.85 m. She’s very ___.|tall|long|high|short
+a0-v-0188|2|Tea with ___ is sweet.|sugar|salt|lemon|water
+a0-v-0189|2|We ___ in a small house near the sea.|live|life|leave|love to
+a0-v-0190|2|The baby is one day old. She’s very ___!|small|tall|old|long
+a0-v-0191|2|Close your ___ and go to sleep.|eyes|ears|nose|hands

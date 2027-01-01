@@ -13,7 +13,7 @@
     c4: { t: 'Connect Four', i: '🔴', d: 'Drop your discs. Four in a row wins.' },
     duel: { t: 'Word Duel', i: '⚡', d: '10 vocabulary questions at your level. Faster correct answers score more.' }
   };
-  var LEVELS = [['v-A1', 'A1'], ['v-A2', 'A2'], ['v-B1', 'B1'], ['v-B2', 'B2'], ['v-C1', 'C1'], ['v-Flyers', 'Flyers (A2)'], ['v-PET', 'PET (B1)'], ['v-IELTS', 'IELTS']];
+  var LEVELS = [['v-A0', 'A0'], ['v-A1', 'A1'], ['v-A2', 'A2'], ['v-B1', 'B1'], ['v-B2', 'B2'], ['v-C1', 'C1'], ['v-C2', 'C2'], ['v-Starters', 'Starters'], ['v-Movers', 'Movers (A1)'], ['v-Flyers', 'Flyers (A2)'], ['v-PET', 'PET (B1)'], ['v-IELTS', 'IELTS']];
   var COLORS = ['#d4ae5a', '#7fb3f0', '#7fd6a8', '#f08f7f', '#c7a2f0', '#f2c94c', '#8fe0e0'];
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -151,7 +151,7 @@
     $$('.opt', s).forEach(function (b) { b.onclick = function () { pick = b.dataset.g; $$('.opt', s).forEach(function (x) { x.classList.toggle('on', x === b); }); $('#lvw', s).hidden = pick !== 'duel' && pick !== 'qchess' && !/^live:/.test(pick); }; });
     $('#cx', s).onclick = function () { s.remove(); };
     $('#send', s).onclick = function () { var lv = $('#lv', s).value; s.remove();
-      if (/^live:/.test(pick)) { var L5 = { 'v-A1': 'A1', 'v-A2': 'A2', 'v-B1': 'B1', 'v-B2': 'B2', 'v-C1': 'C1', 'v-Flyers': 'A2', 'v-PET': 'B1', 'v-IELTS': 'C1' }; return startParty({ mode: pick.slice(5), level: L5[lv] || 'B1', mins: 5 }, [id]); }
+      if (/^live:/.test(pick)) { return startParty({ mode: pick.slice(5), level: lv === 'v-PET' ? 'B1' : lv.slice(2), mins: 5 }, [id]); }
       invite(id, pick, lv); };
   }
 
@@ -204,9 +204,9 @@
   function partySetup() {
     var free = Object.keys(players).filter(function (id) { return players[id].st !== 'busy'; });
     if (!free.length) return flash('Nobody is free to invite right now.');
-    var mode = 'gold', lv = ['A1', 'A2', 'B1', 'B2', 'C1'].indexOf(ME.level) >= 0 ? ME.level : 'B1';
+    var mode = 'gold', PLV = LEVELS.filter(function (l) { return l[0] !== 'v-PET'; }).map(function (l) { return l[0].slice(2); }), lv = PLV.indexOf(ME.level) >= 0 ? ME.level : 'B1';
     var s = sheet('<h3>🎉 Party game</h3><div class="pmodes">' + PMODES.map(function (m) { return '<button class="opt' + (m[0] === mode ? ' on' : '') + '" data-m="' + m[0] + '"><span style="font-size:24px">' + m[1] + '</span><span><b>' + m[2] + '</b><small>' + m[3] + '</small></span></button>'; }).join('') + '</div>' +
-      '<div class="row" style="flex-wrap:nowrap"><label style="flex:1">Level<select id="plv">' + ['A1', 'A2', 'B1', 'B2', 'C1'].map(function (l) { return '<option' + (l === lv ? ' selected' : '') + '>' + l + '</option>'; }).join('') + '</select></label><label style="flex:1">Time<select id="pmin"><option value="3">3 minutes</option><option value="5" selected>5 minutes</option><option value="8">8 minutes</option></select></label></div>' +
+      '<div class="row" style="flex-wrap:nowrap"><label style="flex:1">Level<select id="plv">' + PLV.map(function (l) { return '<option' + (l === lv ? ' selected' : '') + '>' + l + '</option>'; }).join('') + '</select></label><label style="flex:1">Time<select id="pmin"><option value="3">3 minutes</option><option value="5" selected>5 minutes</option><option value="8">8 minutes</option></select></label></div>' +
       '<b>Invite (up to 7)</b><div class="plist">' + free.map(function (id) { return '<label class="pick"><input type="checkbox" value="' + esc(id) + '">' + av(players[id].name, id) + '<span>' + esc(players[id].name || 'Player') + (players[id].lv ? ' <small class="muted">' + esc(players[id].lv) + '</small>' : '') + '</span></label>'; }).join('') + '</div>' +
       '<div class="row"><button class="btn gold" id="psend">Send invitations</button><button class="btn" id="pcx">Cancel</button></div>');
     $$('[data-m]', s).forEach(function (b) { b.onclick = function () { mode = b.dataset.m; $$('[data-m]', s).forEach(function (x) { x.classList.toggle('on', x === b); }); }; });
@@ -311,7 +311,7 @@
     G.ch.enter({ name: ME.name });
     if (G.game === 'chess') { G.chess = new Chess(); G.sel = null; G.last = null; G.log = []; G.qi = G.mine; G.ok = false; G.qmsg = ''; }
     if (o.game === 'c4') { G.cells = []; for (var i = 0; i < 42; i++) G.cells.push(0); G.turn = 0; G.win = null; }
-    if (o.game === 'duel') { G.qs = o.extra.qs; G.i = 0; G.pts = [0, 0]; G.done = [0, 0]; G.right = [0, 0]; G.started = Date.now() + 3000; }
+    if (o.game === 'duel') { G.qs = o.extra.qs; IFQuick.mark(G.qs); G.i = 0; G.pts = [0, 0]; G.done = [0, 0]; G.right = [0, 0]; G.started = Date.now() + 3000; }
     redraw();
     if (o.game === 'duel') duelTick();
   }
@@ -366,7 +366,7 @@
     if (theyAsked) return;   // the player who presses second creates the new game for both
     var o = { gid: rid(), game: G.q ? 'qchess' : G.game, first: G.mine === 0 ? G.opp : ME.id, extra: G.extra }, oppId = G.opp, oname = G.oname, ch = G.ch;
     var go = function () { ch.pub('re', o).then(function () { closeGame(); begin({ gid: o.gid, game: o.game, opp: oppId, oname: oname, first: o.first, extra: o.extra }); }); };
-    if (G.game === 'duel') duelQuestions(G.extra.lv).then(function (qs) { o.extra = { lv: G.extra.lv, qs: qs }; go(); }); else go();
+    if (G.game === 'duel' || G.q) duelQuestions(G.extra.lv, G.q ? 120 : 10).then(function (qs) { if (qs.length) o.extra = { lv: G.extra.lv, qs: qs }; go(); }); else go();
   }
   function closeGame() { if (!G) return; if (G.timer) clearInterval(G.timer); try { G.ch.detach(); } catch (e) {} G = null; }
   function leaveGame() { if (G) send('bye'); closeGame(); LOBBY.update(myStatus()); toast(null); drawLobby(); }
@@ -405,7 +405,7 @@
      Right: they move. Wrong: they lose the turn, unless they are in check (a turn cannot be passed in check). */
   function answerQ(i, Q) {
     if (!G || G.ok || G.over) return;
-    G.qi += 2; var right = Q.o[Q.a];
+    G.qi += 2; IFQuick.mark([Q]); var right = Q.o[Q.a];
     if (i === Q.a) { G.ok = true; G.qmsg = '✅ Correct! Make your move.'; return drawChess(); }
     if (G.chess.in_check()) { G.ok = true; G.qmsg = '❌ The answer was “' + right + '”. You are in check, so you still move.'; return drawChess(); }
     G.qmsg = '❌ The answer was “' + right + '”. You lose this turn.'; send('skip', {}); skipTurn(); G.log.push('You answered wrongly and lost the turn.'); drawChess();
@@ -474,7 +474,12 @@
 
   /* ---------- word duel ---------- */
   var BANKS = null;
+  /* The IF question bank: questions this player has not had come first. PET has its own word list; it also helps out if the bank cannot be loaded. */
   function duelQuestions(lv, n) {
+    if (lv === 'v-PET') return listQuestions(lv, n);
+    return IFQuick.get(lv.slice(2), n || 10, n > 10 ? {} : { short: 28 }).then(function (qs) { return qs.length ? qs : listQuestions(lv, n); }, function () { return listQuestions(lv, n); });
+  }
+  function listQuestions(lv, n) {
     return (BANKS ? Promise.resolve(BANKS) : fetch('/live/banks.json').then(function (r) { return r.json(); }).then(function (d) { BANKS = d.banks || []; return BANKS; })).then(function (banks) {
       var b = banks.filter(function (x) { return x.id === lv; })[0]; if (!b) return [];
       var words = [], seen = {}; b.units.forEach(function (u) { (u.w || []).forEach(function (w) { if (w[1] && !seen[w[0]]) { seen[w[0]] = 1; words.push(w); } }); });
@@ -489,7 +494,7 @@
     if (G.over) body = '<div class="status" id="status">' + esc(G.msg) + '</div><p class="muted">You: ' + G.right[G.mine] + '/10 correct · ' + esc(G.oname) + ': ' + G.right[opp()] + '/10 correct</p>';
     else if (wait) body = '<div class="status" id="status">Get ready… the duel starts in a moment.</div>';
     else if (G.i >= G.qs.length) body = '<div class="status" id="status">Finished! Waiting for ' + esc(G.oname) + '…</div>';
-    else body = '<p class="muted">Question ' + (G.i + 1) + ' of ' + G.qs.length + ' · Which word means…</p><div class="bar"><i id="tbar" style="width:100%"></i></div><div class="q">' + esc(q.p) + '</div><div class="os">' + q.o.map(function (o, k) { return '<button data-k="' + k + '">' + esc(o) + '</button>'; }).join('') + '</div>';
+    else body = '<p class="muted">Question ' + (G.i + 1) + ' of ' + G.qs.length + '' + (q.id ? '' : ' · Which word means…') + '</p><div class="bar"><i id="tbar" style="width:100%"></i></div><div class="q">' + esc(q.p) + '</div><div class="os">' + q.o.map(function (o, k) { return '<button data-k="' + k + '">' + esc(o) + '</button>'; }).join('') + '</div>';
     V.innerHTML = head() + '<div class="duel"><div class="score" id="sc"></div><div class="panel" style="margin-top:12px">' + body + '</div><div style="margin-top:12px">' + tools() + '</div></div>';
     drawDuelScore(); wire();
     G.qStart = Date.now();

@@ -1,0 +1,51 @@
+@verbs|Useful verbs|Mixed
+O|avoid|support|promise|complain|warn|apologise|refuse|encourage|admit
+b1-v-0175|2|The hotel was awful, so we’re going to ___ to the manager.|complain
+b1-v-0176|2|He finally had to ___ that he had made a mistake.|admit|!promise
+b1-v-0177|2|My parents always ___ me to try new things.|encourage
+b1-v-0178|2|You should ___ to her for being so rude.|apologise
+b1-v-0179|2|There were signs to ___ swimmers about the sharks.|warn
+b1-v-0180|2|I leave at six to ___ the traffic.|avoid
+b1-v-0181|2|I ___ I’ll never tell anyone your secret.|promise
+@adj|Useful adjectives|Mixed
+O|ordinary|proper|sharp|empty|narrow|ancient|temporary|rare|suitable
+b1-v-0182|2|Be careful with that knife. It’s very ___.|sharp
+b1-v-0183|2|The street is too ___ for a bus.|narrow
+b1-v-0184|2|This bird is so ___ that few people have ever seen one.|rare
+b1-v-0185|2|It’s only a ___ job. I finish in September.|temporary
+b1-v-0186|2|We visited an ___ temple, over 2,000 years old.|ancient|!ordinary
+b1-v-0187|2|This film isn’t ___ for young children. It’s too violent.|suitable|!proper
+@travel2|At the airport and on the road|Travel
+b1-v-0188|2|We had to ___ our flight because my son was ill.|cancel|refuse|delete|deny
+b1-v-0189|2|Please ___ your seat belts for landing.|fasten|connect|stick|tie up
+b1-v-0190|2|Our flight was ___ for five hours because of fog.|delayed|late|postponed off|waited
+b1-v-0191|2|You can’t take liquids in your ___ luggage.|hand|arm|small of|pocket
+b1-v-0192|2|We ___ a car at the airport and drove to the coast.|hired|lent|borrowed at|earned
+@phr4|Phrasal verbs 4|Daily life
+b1-v-0193|2|Can you ___ up the volume? I can’t hear.|turn|put on|get|make
+b1-v-0194|2|I ___ up smoking two years ago.|gave|took off|stopped|left
+b1-v-0195|2|She ___ up golf when she retired, and now she plays every day.|took|gave|made|did
+b1-v-0196|2|Look ___! There’s a car coming.|out|up|after|for
+b1-v-0197|2|I need to ___ back this shirt. It’s too small.|take|bring me|turn|go
+b1-v-0198|2|Do you want to eat ___ or cook at home?|out|off|over|up
+b1-v-0199|2|My alarm didn’t go ___ this morning.|off|on|out|up
+b1-v-0200|2|We’ve got to get ___ the bus at the next stop.|off|out|down|away
+b1-v-0201|2|Hold ___! I’m not ready yet.|on|up to|off with|in
+@prefix|Prefixes|School & study
+b1-v-0202|2|If something is not legal, it’s ___.|illegal|unlegal|dislegal|inlegal
+b1-v-0203|2|If you’re not patient, you’re ___.|impatient|unpatient|inpatient|dispatient
+b1-v-0204|2|To say you don’t agree, you ___.|disagree|unagree|misagree|inagree
+b1-v-0205|2|If you understand something wrongly, you ___ it.|misunderstand|disunderstand|ununderstand|overunderstand
+b1-v-0206|2|If an answer isn’t correct, it’s ___.|incorrect|uncorrect|discorrect|imcorrect
+b1-v-0207|2|If you cook something for too long, you ___ it.|overcook|uppercook|miscook|outcook
+b1-v-0208|2|If you write something again, you ___ it.|rewrite|overwrite|unwrite|prewrite
+b1-v-0209|2|If a person isn’t honest, they’re ___.|dishonest|unhonest|inhonest|mishonest
+@body|Body and actions|Health & sport
+O|yawn|sneeze|whisper|bite|scratch|kneel|wave|nod
+b1-v-0210|2|Cover your nose with a tissue when you ___.|sneeze
+b1-v-0211|2|People often ___ when they’re tired or bored.|yawn
+b1-v-0212|2|We had to ___ because the baby was asleep.|whisper
+b1-v-0213|2|I ___ my head to say yes.|nod
+b1-v-0214|2|I saw her ___ goodbye from the train window.|wave
+b1-v-0215|2|Don’t worry about the dog. He doesn’t ___.|bite|!scratch
+b1-v-0216|2|Try not to ___ your mosquito bites.|scratch

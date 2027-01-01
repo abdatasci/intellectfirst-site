@@ -1,0 +1,130 @@
+@data2|Describing data|School & study
+ielts-g-0037|2|The chart shows the percentage of people who ___ English in five countries.|speak|speaks|speaking|is speaking
+ielts-g-0038|2|The number of cars on the roads ___ doubled since 1990.|has|have|had|are
+ielts-g-0039|2|A large number of students ___ from abroad.|come|comes|is coming|has come
+ielts-g-0040|2|The amount of waste ___ by 10% last year.|fell|fallen|has fallen|falls
+ielts-g-0041|2|Between 1990 and 2000, there ___ a gradual decline in smoking.|was|has been|is|were
+ielts-g-0042|2|Sales in Asia were three times as high ___ those in Europe.|as|than|like|that
+ielts-g-0043|2|More men than women ___ the gym in 2015.|used|have used|use|were use
+ielts-g-0044|2|The proportion of households ___ a computer reached 80% in 2010.|with|having had|which|by
+ielts-g-0045|2|By the end of the period, the gap ___ to just 2%.|had narrowed|has narrowed|narrows|was narrow
+ielts-g-0046|2|It is estimated that the population ___ 9 billion by 2040.|will have reached|reached|has reached|is reached
+ielts-g-0047|2|In 2005, 15% of adults smoked, ___ with 30% in 1985.|compared|comparing|compare|comparison
+ielts-g-0048|2|Italy produced ___ wine of all the countries shown.|the most|most of|the more|more than
+ielts-g-0049|2|Oil prices rose sharply, ___ gas prices stayed the same.|while|despite|during|as well
+ielts-g-0050|2|The number of flights fell ___ 500 a day to 200.|from|by|at|of
+ielts-g-0051|2|The figure stood ___ 60% in 1995.|at|on|to|with
+ielts-g-0052|2|There were ___ accidents in 2020 than in 2010.|fewer|less|few|little
+ielts-g-0053|2|Teenagers spend twice as ___ time online as adults do.|much|many|more|long of
+ielts-g-0054|2|Neither Spain nor Portugal ___ a significant change.|saw|did not see|not saw|seeing
+ielts-g-0055|2|The average temperature is ___ in July than in January.|much higher|more higher|very higher|highest
+ielts-g-0056|2|Over half of the visitors ___ by train that year.|travelled|have travelled|had been travelled|were travelled
+ielts-g-0057|2|The table gives information ___ water use in four cities.|about|for|of the|at
+ielts-g-0058|2|Overall, it is clear ___ car use increased in every country.|that|which|what|than
+ielts-g-0059|2|The two charts ___ how people spent their free time in 1980 and 2010.|compare|compares|comparing|are compared
+@process2|Describing a process|Technology
+ielts-g-0061|2|Once the bricks ___ dried, they are baked in an oven.|have been|have|are being|had
+ielts-g-0062|2|The bottles are washed before ___ refilled.|being|to be|been|they
+ielts-g-0063|2|Water ___ from the river to the treatment plant.|is pumped|pumps|is pumping|has pumped
+ielts-g-0064|2|After ___ sorted, the letters are sent to different cities.|being|be|been|they
+ielts-g-0065|2|The final stage is ___ the boxes are loaded onto lorries.|when|which|that at|where to
+ielts-g-0066|2|The leaves are left in the sun ___ they are completely dry.|until|by|unless|during
+ielts-g-0067|2|The juice is filtered ___ remove any seeds.|to|for|so|in order
+ielts-g-0068|2|The diagram shows how glass ___.|is recycled|recycles|recycled|is recycling
+ielts-g-0069|2|The paper passes through rollers, ___ press out the water.|which|that they|what|where
+ielts-g-0070|2|The machine is used ___ cutting metal.|for|to|by|in
+ielts-g-0071|2|Rain falls and flows into rivers, ___ carry it back to the sea.|which|where|who|they
+ielts-g-0072|2|The map shows that the old factory ___ by a park since 1990.|has been replaced|replaced|is replaced|has replaced
+ielts-g-0073|2|A new road ___ to the north of the village in 2005.|was built|built|has been built|is built
+@cond2|Conditionals|Nature & environment
+ielts-g-0074|2|If people ___ less meat, more land would be available for crops.|ate|eat|will eat|have eaten
+ielts-g-0076|2|Unless governments ___ now, the problem will get worse.|act|don’t act|will act|acted
+ielts-g-0077|2|If water is heated to 100°C at sea level, it ___.|boils|would boil|boiled|is boiled up
+ielts-g-0078|2|If I ___ the mayor, I would build more cycle lanes.|were|am|would be|had been
+ielts-g-0079|2|Cities would be cleaner if everyone ___ public transport.|used|uses|will use|had use
+ielts-g-0080|2|If the bus had arrived on time, we ___ the start of the talk.|wouldn’t have missed|won’t miss|didn’t miss|hadn’t missed
+ielts-g-0081|2|We will never solve the problem ___ we work together.|unless|if|otherwise|in case
+ielts-g-0082|2|You may borrow the book as long ___ you return it on Friday.|as|that|if|so
+ielts-g-0083|2|___ the factory closed, hundreds of people would lose their jobs.|If|Unless|Without|Whether
+@rel2|Relative clauses|School & study
+ielts-g-0084|2|Students ___ study abroad often become more independent.|who|which|whose|whom they
+ielts-g-0085|2|The city, ___ is over 2,000 years old, attracts many visitors.|which|that|who|where
+ielts-g-0086|2|She is a writer ___ books have been translated into 30 languages.|whose|who|which|that
+ielts-g-0087|2|The town ___ I grew up has changed a lot.|where|which|that|when
+ielts-g-0088|2|There are several reasons ___ people move to cities.|why|which|because|what
+ielts-g-0089|2|He failed the test, ___ surprised everyone.|which|that|what|it
+ielts-g-0090|2|The people with ___ I work are very friendly.|whom|who|that|which
+ielts-g-0091|2|1969 was the year ___ humans first walked on the Moon.|when|which|where|at which
+ielts-g-0092|2|Families ___ in cities often have small homes.|living|live|who living|lived
+ielts-g-0093|2|The bridge, ___ in 1890, is still in use.|built|building|which built|was built
+ielts-g-0094|2|There are two parks, both of ___ are free.|which|them|that|whom
+@essay2|Essay grammar|School & study
+ielts-g-0095|2|It is often said ___ money cannot buy happiness.|that|what|which|as
+ielts-g-0096|2|Many people believe that children ___ a second language at primary school.|should learn|should to learn|must to learn|ought learn
+ielts-g-0097|2|Some argue that ___ should be free for everyone.|education|the educations|an education system of|educations
+ielts-g-0098|2|___ is no doubt that technology has changed our lives.|There|It|That|This
+ielts-g-0099|2|It is important ___ children to play outdoors.|for|to|that|of
+ielts-g-0101|2|The advantages of tourism ___ the disadvantages.|outweigh|outweighs|are outweigh|outweighing
+ielts-g-0102|2|One of the main causes of stress ___ lack of sleep.|is|are|being|have been
+ielts-g-0103|2|Not only ___ jobs, but it also brings in money.|does it create|it creates|creates it|it does create
+ielts-g-0104|2|People tend ___ too much time on their phones.|to spend|spending|spend|to spending
+ielts-g-0105|2|I would rather ___ in the countryside than in a big city.|live|to live|living|lived
+ielts-g-0106|2|There is little point in ___ a law that nobody obeys.|passing|to pass|pass|passed
+ielts-g-0107|2|Children are ___ to advertising than adults.|more vulnerable|vulnerable more|most vulnerable|the more vulnerable
+ielts-g-0108|2|The more we use cars, ___ the air becomes.|the dirtier|dirtier|the dirtiest|more dirty
+ielts-g-0109|2|Many young people cannot afford ___ a home.|to buy|buying|buy|to buying
+ielts-g-0110|2|Working from home saves time, ___ makes it easier to look after children.|and it also|but also it|also that|which also it
+ielts-g-0111|2|No one can deny that ___ poor face more health problems.|the|a|these of|those
+ielts-g-0112|2|Most ___ agree that exercise is good for you.|doctors|of doctors|the doctors|of the doctor
+ielts-g-0113|2|Advice from teachers ___ often ignored.|is|are|were|have been
+ielts-g-0114|2|The news about the economy ___ better than expected.|was|were|are|have been
+ielts-g-0115|2|Research ___ that music can reduce pain.|shows|show|are showing|have shown
+ielts-g-0116|2|It was not until 1920 ___ women gained the vote there.|that|when|which|then
+ielts-g-0117|2|Instead of ___ criminals to prison, some countries use community work.|sending|send|to send|sent
+ielts-g-0118|2|People who live alone may ___ lonely.|feel|feels|to feel|feeling
+ielts-g-0119|2|There has been a lot of discussion ___ whether zoos should be closed.|about|for|to|that
+ielts-g-0120|2|I agree ___ the idea that sport should be compulsory.|with|to|on the|about that
+ielts-g-0121|2|Too ___ pressure can harm a child’s health.|much|many|more|lot of
+ielts-g-0122|2|Few people realise how ___ water they waste.|much|many|lot|long
+ielts-g-0123|2|Taxes on sugary drinks have led ___ healthier choices.|to|for|in|at
+ielts-g-0124|2|Parents have a great influence ___ their children.|on|to|at|for
+ielts-g-0125|2|There is an urgent need ___ affordable housing.|for|to|about|on
+ielts-g-0126|2|The solution ___ this problem is education.|to|about|at|from
+ielts-g-0127|2|There are strong arguments both for and ___ school uniforms.|against|opposite|versus to|contrary
+ielts-g-0129|2|If children read every day, their vocabulary ___ quickly.|grows|grow|growing|is grown
+ielts-g-0130|2|Smoking should ___ in all public places.|be banned|ban|banned|be banning
+ielts-g-0131|2|By making museums free, governments can ___ more people to visit.|encourage|encouraging|to encourage|encouraged
+@tense2|Tenses for Speaking|Family & friends
+ielts-g-0132|2|I ___ in this flat for six years, and I still love it.|’ve been living|live|’m living|was living
+ielts-g-0133|2|When I was a child, I ___ play in the street every day.|used to|use to|was used to|am used to
+ielts-g-0134|2|I’ve wanted to visit Japan ___ I was ten.|since|for|from|until
+ielts-g-0135|2|I’m really looking forward to ___ a break this summer.|having|have|had|be having
+ielts-g-0136|2|If I had more free time, I ___ learn the guitar.|would|will|had|am going to
+ielts-g-0137|2|I wish I ___ speak French, but I can’t.|could|can|would to|will
+ielts-g-0138|2|The person I admire most ___ my grandmother.|is|are|she is|being
+ielts-g-0139|2|It’s the best film I ___ seen.|’ve ever|ever|never have|did ever
+ielts-g-0140|2|By the time I got there, the show ___.|had started|has started|starts|would start
+ielts-g-0141|2|I was walking home when I ___ an old friend.|met|was meeting|have met|had been meeting
+ielts-g-0142|2|This time next year, I ___ at university.|’ll be studying|study|’ve studied|studied
+ielts-g-0143|2|I spend most of my free time ___ to podcasts.|listening|to listen|listen|for listen
+ielts-g-0144|2|My hometown is famous ___ its cheese.|for|of|about|with
+ielts-g-0145|2|I got my hair ___ yesterday. My usual hairdresser did it.|cut|cutting|to cut|be cut
+ielts-g-0146|2|What I like most about my job ___ meeting new people.|is|are|it’s that|being
+ielts-g-0147|2|I would have studied art, but my parents ___ me to choose law.|persuaded|persuade|have persuading|had persuade
+ielts-g-0148|2|I hardly ___ go to the cinema these days.|ever|never|always|not
+ielts-g-0149|2|The food was so good ___ we went back the next day.|that|than|as|which
+@artic|Articles and prepositions|School & study
+ielts-g-0150|2|___ sun gives us light and heat.|The|A|An|One
+ielts-g-0151|2|She is ___ university student.|a|an|the one|some
+ielts-g-0152|2|He takes ___ honest approach to business.|an|a|the an|some
+ielts-g-0153|2|Life in ___ countryside is quieter.|the|a|an|one
+ielts-g-0154|2|Most people learn to read ___ the age of six.|by|until|in|on
+ielts-g-0155|2|The report was written ___ a team of experts.|by|from|with|of
+ielts-g-0156|2|The project was finished ___ spite of the bad weather.|in|on|by|at
+ielts-g-0157|2|Prices depend ___ the season.|on|of|from|in
+ielts-g-0158|2|The island is rich ___ minerals.|in|with|of|by
+ielts-g-0159|2|Access ___ clean water is a basic right.|to|for|of the|on
+ielts-g-0160|2|There has been a rise in demand ___ electric cars.|for|of|to|on
+ielts-g-0161|2|The two reports differ ___ several ways.|in|on|at|from
+ielts-g-0162|2|Children’s lack ___ exercise worries doctors.|of|in|for|on
+ielts-g-0163|2|He was accused ___ stealing company secrets.|of|for|with|to

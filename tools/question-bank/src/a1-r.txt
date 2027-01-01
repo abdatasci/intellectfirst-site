@@ -1,0 +1,58 @@
+@notices|Signs and notices|Cities & places
+T|SWIMMING POOL. Children under 10 must be with an adult. Please shower before you swim.
+a1-r-0001|1|Who can’t swim here alone?|A boy of eight|A girl of twelve|A man of sixty
+a1-r-0002|2|What do you have to do first?|Have a shower|Buy a towel|Find a teacher
+T|SALE! All winter coats half price. This weekend only!
+a1-r-0003|2|A coat was €80 last week. How much is it this Saturday?|€40|€80|€20
+a1-r-0004|1|What can you buy cheaply?|Coats|Shoes|Umbrellas
+T|OUT OF ORDER. Please use the stairs.
+a1-r-0005|2|Where is this notice?|On a lift|On a car|On a menu
+@emails|Emails and messages|Family & friends
+T|Hi Sasha, I can’t come to the cinema tonight. My little brother is ill and Mum is working late, so I’m looking after him. Can we go on Friday? Nick
+a1-r-0006|1|Why can’t Nick go out tonight?|He has to stay with his brother.|He is ill.|He is working late.
+a1-r-0007|2|What does Nick want?|To see the film on another day|To visit Sasha at home|To take his brother to the cinema
+T|Dear Mr Park, thank you for your email. Your room is ready from 2 pm, but you can leave your bags with us in the morning. Breakfast is included. Best wishes, Sea View Hotel
+a1-r-0008|1|What can Mr Park do in the morning?|Leave his bags|Go to his room|Have a free lunch
+a1-r-0009|2|Does Mr Park have to pay more for breakfast?|No, it’s in the price.|Yes, in the morning.|Yes, if he comes early.
+T|Mia, dinner is in the fridge. Put it in the oven for 20 minutes. Don’t give any to the dog! I’m at yoga until nine. Love, Mum
+a1-r-0010|1|Where is Mum?|At a yoga class|In the kitchen|With the dog
+a1-r-0011|2|What does Mia have to do with her dinner?|Make it hot|Put it in the fridge|Give it to the dog
+@stories|Little stories|Travel
+T|Last Sunday Leila took the wrong bus. She didn’t look at the number. After an hour she was at the beach! She had no swimsuit, but she bought an ice cream and watched the sea. “Best mistake of the year,” she told her friends.
+a1-r-0012|1|Why did Leila go to the beach?|She made a mistake.|She wanted to swim.|Her friends were there.
+a1-r-0013|2|How did she feel about the day?|She enjoyed it.|She was angry.|She was bored.
+T|Mr Costa works at night. He bakes bread from midnight to six in the morning. When his children wake up, he has dinner with them and they have breakfast. Then he goes to bed.
+a1-r-0014|1|What is Mr Costa’s job?|He’s a baker.|He’s a waiter.|He’s a teacher.
+a1-r-0015|2|What is strange about the family’s morning?|They eat different meals together.|The children cook dinner.|Nobody eats anything.
+T|Our school trip was to a farm. It rained all day, but nobody was sad. We gave milk to three baby goats, and one of them ate my map! I want to go again.
+a1-r-0016|1|What did the goat eat?|A map|A sandwich|A shoe
+a1-r-0017|2|What was the weather like?|Wet|Sunny|Snowy
+T|I found a wallet in the park yesterday. There was sixty dollars in it and a library card. I took it to the library, and they phoned the woman. She came in ten minutes and gave me a big box of chocolates.
+a1-r-0018|1|How did the library know who to phone?|There was a card in the wallet.|She was in the library.|Her photo was on the wall.
+a1-r-0019|2|What did the woman give the writer?|Chocolates|Sixty dollars|A library card
+@info|Information|Health & sport
+T|City Bikes: take a bike from any station. The first 30 minutes are free. After that, you pay €1 for every hour. Always wear a helmet!
+a1-r-0020|1|You ride for twenty minutes. How much do you pay?|Nothing|€1|€30
+a1-r-0021|2|Where can you get a bike?|At any station|Only at the park|At a shop
+T|Sam does sport every day. On Monday and Wednesday he swims before work. On Tuesday, Thursday and Friday he runs in the evening. At the weekend he plays tennis with his wife. She always wins!
+a1-r-0022|1|When does Sam swim?|In the morning|In the evening|At the weekend
+a1-r-0023|2|Who is better at tennis?|His wife|Sam|They are the same.
+T|Blue whales are the biggest animals in the world. They are longer than two buses. They eat very small sea animals, and a baby whale drinks 200 litres of milk a day.
+a1-r-0024|1|What do adult blue whales eat?|Tiny sea animals|Big fish|Milk
+a1-r-0025|2|What is 200 litres?|A baby’s milk for one day|A baby’s milk for a week|The water in a whale
+T|Coffee comes from a red fruit. Inside the fruit there are two green seeds. People wash them, dry them and cook them. Then they are brown and smell great.
+a1-r-0026|1|What colour is the fruit?|Red|Green|Brown
+a1-r-0027|2|When do the seeds become brown?|When people cook them|When people wash them|When they are on the tree
+@more|More short texts|School & study
+T|ENGLISH CLUB. Every Wednesday, 4–5 pm, Room 7. Come and play games in English! It’s free, but bring a friend. No club in the school holidays.
+a1-r-0028|1|How much does the club cost?|Nothing|Five euros|A friend pays
+a1-r-0029|2|How long is each meeting?|An hour|Four hours|A day
+T|To make a paper hat, take a big piece of paper. First, fold it in half. Next, fold the two top corners to the middle. Then fold the bottom up on both sides. Open it and put it on your head!
+a1-r-0030|2|What do you do after you fold the paper in half?|Fold the corners|Open it|Fold the bottom
+a1-r-0031|1|What do you make?|Something to wear|Something to eat|Something to read
+T|Hello! I’m Yuki, and I’m new in class 5B. I moved here from Osaka in August because my mum got a job at the hospital. I miss my friends, but we talk online every weekend.
+a1-r-0032|1|Why did Yuki move?|For her mother’s job|To be with friends|Because she was ill
+a1-r-0033|2|How does Yuki talk to her old friends?|Online|At school|By letter
+T|Dan has a small flower shop. In winter he sells only ten or twelve flowers a day. But on 14 February he sells three hundred roses! He starts work at 4 am that day, and his sister helps him.
+a1-r-0034|1|Which day is Dan’s busiest?|14 February|1 January|Every day in winter
+a1-r-0035|2|Who helps Dan on that day?|His sister|His wife|Nobody
