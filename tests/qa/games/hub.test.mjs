@@ -35,7 +35,7 @@ const PARTS = {
   },
   async launch() {   // every large card and three short games: one tap opens the right page, one tap brings back the same list
     const YL = ['if-kart', 'kids-quest', 'mind-lab-kids', 'bq-kids'], q = M.games.filter(g => !g.mini || ['ml:signal', 'ml:race', 'ml:echo'].includes(g.k)), src0 = fs.readFileSync('app/ifx.js', 'utf8'), ADV = Object.fromEntries([...src0.matchAll(/'([a-z-]+)':\s?'(\/(?:a|play)\/[^']+\/(?:#\w+)?)'/g)].map(m => [m[1], m[2]]));   // the addresses of the adventures, as the app has them
-    await Promise.all([360, 390, 360, 390].map(async w => { const p = await phone('pupil', w, 800); while (q.length) { const g = q.shift();
+    await Promise.all([360, 390].map(async w => { const p = await phone('pupil', w, 800); while (q.length) { const g = q.shift();
       await p.goto(S.url + (YL.includes(g.id) ? '/app/kids/' : '/app/') + '#/games/all'); const a = p.locator(`.gh-row[data-k="${g.k}"] .gh-main`); await a.waitFor().catch(() => {}); if (!await a.count()) { ok(0, g.k + ': no card'); continue; }
       await a.tap(); await p.waitForSelector('#pw iframe'); const src = new URL(await p.getAttribute('#pw iframe', 'src'), S.url), it = DIR.find(x => x.id === g.id), to = new URL(g.adv || g.go === 'adventure' ? ADV[g.id] : it.href, S.url), ins = M.inside(g.id, g.go) || {};
       const right = src.pathname === to.pathname && (!ins.q || src.search.includes(ins.q)) && (!ins.hash || src.hash === ins.hash); await leave(p); const back = await p.waitForFunction(() => location.hash === '#/games/all' && document.querySelector('.gh-row'), null, { timeout: 5000 }).then(() => 1, () => 0);
