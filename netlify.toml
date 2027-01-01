@@ -5,6 +5,10 @@
   command = "node scripts/build.mjs"
   publish = "dist"
 
+# Demo branch only (preview/app-start-demo): a copy without server code or real data. Production keeps the command above.
+[context.deploy-preview]
+  command = "node scripts/demo-build.mjs"
+
 [functions]
   directory = "netlify/functions"
   node_bundler = "esbuild"

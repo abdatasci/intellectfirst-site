@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>IF App demo</title>
+<style>body{margin:0;background:#f7f4ec;color:#0b2545;font:17px/1.5 system-ui,sans-serif}main{max-width:560px;margin:auto;padding:24px 20px 48px}h1{font-size:28px;margin:8px 0}h2{font-size:20px;margin:28px 0 8px}img{display:block}button,main a{display:flex;align-items:center;width:100%;box-sizing:border-box;min-height:52px;margin:8px 0;padding:8px 16px;border:1px solid #c9c2ae;border-radius:14px;background:#fff;color:inherit;font:inherit;text-align:left;text-decoration:none;cursor:pointer}button[aria-pressed=true]{background:#0b2545;color:#fff;border-color:#0b2545}</style></head>
+<body><main><img src="/brand/if-shield-3d-180.webp" alt="" width="56" height="71"><h1>IF App demo</h1>
+<p>Made-up people and sample progress only. There is no sign-in and no connection to the school's accounts, lessons or payments. Games, tests, My account and English File lessons are not in this demo.</p>
+<h2>1. Who are you?</h2><div id="who"></div>
+<h2>2. Open</h2><a href="/app/general/">IF English</a><a href="/app/general/#/course/ge-b1">Direct link: the B1 course</a><a href="/app/general/#/lesson/ge-b1/u1/v">Direct link: a B1 lesson</a><a href="/app/kids/">IF Kids</a><a href="/app/ielts/">IF Exams</a><a href="/app/">IF App home</a></main>
+<script>(function () { var R = [['visitor', 'Visitor, not signed in'], ['student', 'Student, General English B1'], ['exams', 'IELTS student'], ['child', 'Young learner, Movers'], ['parent', 'Parent of a young learner']], w = document.getElementById('who');
+function pick(k) { Object.keys(localStorage).forEach(function (x) { if (/^(ifx|if\.|demo\.)/.test(x) && x !== 'if.lang') localStorage.removeItem(x); }); localStorage.setItem('demo.role', k); draw(); }
+function draw() { var now = localStorage.getItem('demo.role') || 'visitor'; w.textContent = ''; R.forEach(function (r) { var b = document.createElement('button'); b.type = 'button'; b.textContent = r[1]; b.setAttribute('aria-pressed', r[0] === now); b.onclick = function () { pick(r[0]); }; w.appendChild(b); }); }
+draw(); })();</script></body></html>
