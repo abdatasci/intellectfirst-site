@@ -37,7 +37,7 @@
   }
   /** One row of n equal tiles, for the strip under an interactive lesson on a phone. */
   function fitRow(n, w, h, gap) { var tw = Math.min((w - gap * (n - 1)) / n, h * 16 / 9), x0 = (w - tw * n - gap * (n - 1)) / 2, out = []; for (var i = 0; i < n; i++) out.push({ x: x0 + i * (tw + gap), y: 0, w: tw, h: h }); return out; }
-  var RAIL = .195;   // the camera column's share of the width until somebody drags it
+  var RAIL = .165;   // the camera column's share of the width until somebody drags it
   function box(x, y, w, h) { return { x: x, y: y, w: Math.max(0, w), h: Math.max(0, h) }; }
   var LANE = 48, R169 = 16 / 9;   // the line for the pen and the size buttons, above the slide or on its left
   function shift(a, x, y) { return a.map(function (q) { return box(q.x + x, q.y + y, q.w, q.h); }); }
@@ -67,7 +67,7 @@
       if (o.off) { out.lead = box(x, q, rl, 66); return out; }
       var b = shift(fit(n + 1, rl, H - 2 * q, 6, true), x, q); out.lead = b[0]; out.rest = b.slice(1); return out;
     }
-    var g = 8, rw = o.panel ? Math.max(272, Math.min(440, W * o.rail)) : o.off ? 128 : Math.max(148, Math.min(W * .34, 440, W * o.rail)), mw = W - 3 * g - rw, rx = W - g - rw, full = H - 2 * g, ld = rw * (o.off && !o.panel ? .7 : 9 / 16);
+    var g = 8, rw = o.panel ? Math.max(216, Math.min(440, W * o.rail)) : o.off ? 128 : Math.max(148, Math.min(W * .34, 440, W * o.rail)), mw = W - 3 * g - rw, rx = W - g - rw, full = H - 2 * g, ld = rw * (o.off && !o.panel ? .7 : 9 / 16);
     out.stage = box(g, g, mw, full); out.lane = slideIn(mw, full, tools).lane; out.lead = box(rx, g, rw, ld); if (!o.off || o.panel) out.grip = box(rx - g - 2, g, g + 4, full);
     if (o.off && !o.panel) return out;   // small cameras: only the person who speaks (for a student: the teacher)
     if (o.panel) { var few = o.off ? [] : small(n, rw, n > 3 ? 4 : 3, 12), fh = few.length ? bottom(few) + g : 0; out.rest = shift(few, rx, g + ld + g); out.panel = box(rx, g + ld + g + fh, rw, full - ld - g - fh); return out; }
