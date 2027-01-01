@@ -2,16 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>IF Kart · IF Academy</title>
 <meta name="description" content="IF Kart: a 3D kart race for English learners. Drive through the gift boxes, answer in English and get a turbo. Starters, Movers, Flyers, A2 Key and B1 PET.">
-<meta name="theme-color" content="#2a1660">
+<meta name="theme-color" content="#101B32">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap">
 <style>
   :root{--pink:#ff4fa3;--purple:#6d3df2;--deep:#2a1660;--gold:#ffc83d;--ok:#22c55e;--bad:#ef4444}
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{margin:0;height:100%;overflow:hidden;background:var(--deep);font-family:"Baloo 2","Arial Rounded MT Bold",system-ui,sans-serif;color:#fff;-webkit-user-select:none;user-select:none;touch-action:none;overscroll-behavior:none}
+  html,body{margin:0;height:100%;overflow:hidden;background:var(--deep);font-family:"Baloo 2","Arial Rounded MT Bold",system-ui,sans-serif;color:#fff;-webkit-user-select:none;user-select:none;touch-action:auto;overscroll-behavior:none}
   #c{position:fixed;inset:0;width:100%;height:100%;display:block}
   .hud{position:fixed;inset:0;pointer-events:none;z-index:5}
   .pos{position:absolute;left:14px;top:10px;font-weight:800;line-height:.9;text-shadow:0 3px 0 #b3166a,0 0 10px rgba(0,0,0,.3)}
@@ -74,8 +74,9 @@
   .row{display:flex;gap:10px;flex-wrap:wrap}.row .go{flex:1;font-size:20px;padding:12px}
   .ghost{background:#efeaff!important;color:#6d3df2!important;box-shadow:0 6px 0 #cfc3ff!important}
 </style>
+<link rel="stylesheet" href="/a/_shared/arcade-visual.css?v=1">
 </head>
-<body data-no-nav>
+<body data-no-nav data-if-arcade="kart">
 <canvas id="c"></canvas>
 <div class="hud" id="hud" hidden>
   <div class="pos" id="pos"><b>1</b><small>of 6</small></div>
@@ -94,14 +95,13 @@
 
 <div class="scr" id="menu">
   <div class="card">
-    <h1>IF <span>Kart</span> 🏁</h1>
-    <p class="sub">A 3D kart race in English. Drive, drift and listen to the narrator. The English questions come after the race.</p>
-    <div class="lbl">Choose your level</div>
+    <a class="if-toplink" hidden href="/app/#/games">← All games</a><script>if(window.top===window)document.currentScript.previousElementSibling.hidden=false;</script><header class="if-hero"><div><span class="if-eyebrow">IF Arcade · Racing</span><h1>IF Kart Racing</h1><p class="sub">Take the wheel, collect boosts and master English on the race track.</p></div><svg aria-hidden="true" viewBox="0 0 300 160" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="kart-road" x2="0" y2="1"><stop stop-color="#486e87"/><stop offset="1" stop-color="#142437"/></linearGradient><linearGradient id="kart-body" x2="1" y2="1"><stop stop-color="#ffe29a"/><stop offset="1" stop-color="#d47a25"/></linearGradient></defs><path d="M92 0L212 0 296 159 8 159Z" fill="url(#kart-road)"/><path d="M152 0v30M152 42v25M152 80v80" stroke="#f8eaca" stroke-width="4" stroke-dasharray="14 12"/><path d="M34 140L91 12M266 140L209 12" stroke="#e8b94f" stroke-width="4"/><path d="M20 24h52M11 45h56M240 49h50M248 24h43" stroke="#77d7e6" stroke-width="3" stroke-linecap="round" opacity=".8"/><ellipse cx="149" cy="138" rx="83" ry="15" fill="#071125" opacity=".48"/><g stroke="#101b32" stroke-width="3"><rect x="69" y="61" width="31" height="43" rx="10" fill="#101b32"/><rect x="199" y="61" width="31" height="43" rx="10" fill="#101b32"/><rect x="59" y="107" width="42" height="36" rx="12" fill="#172f48"/><rect x="199" y="107" width="42" height="36" rx="12" fill="#172f48"/><path d="M96 105L106 74Q112 60 130 58H170Q190 61 197 77L205 105 190 133H111Z" fill="url(#kart-body)"/><path d="M117 65L125 41Q149 31 175 41L185 65Z" fill="#9ae2f0"/><path d="M128 43Q149 16 173 43" fill="#e8b94f"/><path d="M123 86L179 86 184 103 116 103Z" fill="#fff4d6"/><path d="M107 114h84l-14 14h-56z" fill="#192b43"/><circle cx="149" cy="95" r="13" fill="#f3c357"/><path d="M145 88h7l-6 7h8l-10 9 2-8h-6z" fill="#152d47" stroke="none"/></g><path d="M77 113H33M75 132H23M224 113h44M225 132h53" stroke="#fff1b7" stroke-width="4" stroke-linecap="round"/></svg></header>
+    <div class="lbl">01 · Choose your level</div>
     <div class="lvls" id="lvls"></div>
-    <div class="lbl">Choose how to play</div>
+    <div class="lbl">02 · Choose how to play</div>
     <div class="chars" id="modes"></div>
     <p id="msg" style="margin:8px 0 0;color:#c2187a;font-weight:700"></p>
-    <div class="lbl">Choose your driver</div>
+    <div class="lbl">03 · Choose your driver</div>
     <div class="chars" id="chars"></div>
     <div id="livebox" style="display:none"></div>
     <button class="go" id="go">▶ Race!</button>
@@ -118,7 +118,10 @@
 <script src="/live/live.js?v=46"></script>
 <script src="/a/_shared/look3d.js?v=1"></script>
 <script src="/a/_shared/speech.js?v=1"></script>
-<script src="game.js?v=7"></script>
+<script src="/app/pics-img.js?v=1"></script>
+<script src="/app/pics.js?v=2"></script>
+<script src="/a/kids-quest/art.js?v=2"></script>
+<script src="game.js?v=8"></script>
 <script src="live.js?v=1"></script>
 </body>
 </html>

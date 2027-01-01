@@ -2153,11 +2153,57 @@
     'taboo':'/a/if-english/gameroom/front-page/', 'spyfall':'/a/if-english/gameroom/secret-guest/',
     'alibi':'/a/if-english/gameroom/one-evening/', 'arena':'/play/districts/'
   };
+  // Each game has one primary catalogue category. Age and play mode are separate filters.
   var GAME_GROUPS = [
-    ['Play solo','Quick practice, challenges and adventures.',['mind-lab','mind-lab-kids','if-kart','block-quest','bq-kids','kids-quest']],
-    ['Board and strategy','Play a friend, learn a tactic or challenge the computer.',['chess','chess-lessons','word-tiles','city-tycoon','money-map','arena']],
-    ['Play together','Class and speaking games for a group.',['live','alias','taboo','spyfall','alibi','mafia-live','mystery-live']]
+    ['brain','Brain Training','Тренировка мозга','Ми жаттығулары','🧠','Memory, focus, speed and language.',['mind-lab','mind-lab-kids']],
+    ['adventure','Action & Adventure','Приключения','Шытырман оқиғалар','🏁','Race, explore and solve challenges.',['if-kart','kart-ket','kart-pet','block-quest','bq-kids','bq-ket','bq-pet','obby-ket','obby-pet','tower-climb','tower-kids','kids-quest','kq-ket','kq-pet','kq-flyers']],
+    ['language','Word & Speaking Games','Словесные и разговорные игры','Сөз және сөйлеу ойындары','💬','Explain, guess and build English words.',['alias','taboo','word-tiles']],
+    ['detective','Detective Games','Детективные игры','Детектив ойындары','🔎','Find clues, question suspects and solve mysteries.',['alibi','spyfall','mafia-live','mystery-live']],
+    ['strategy','Board & Strategy','Настольные и стратегические игры','Үстел және стратегия ойындары','♟','Plan, negotiate, invest and play chess.',['chess','chess-lessons','city-tycoon','money-map']],
+    ['multiplayer','Play Together','Играть вместе','Бірге ойнау','🤝','Join a class room or challenge friends online.',['live','arena']]
   ];
+  var GAME_MODE = {
+    'mind-lab':['solo'],'mind-lab-kids':['solo'],'alias':['group'],'taboo':['group'],'word-tiles':['solo','group'],
+    'alibi':['group'],'spyfall':['group'],'mafia-live':['group','online'],'mystery-live':['solo','group','online'],
+    'chess':['solo','group'],'chess-lessons':['solo'],'city-tycoon':['group'],'money-map':['group'],
+    'live':['solo','group','online'],'arena':['online'],
+    'if-kart':['solo'],'kart-ket':['solo'],'kart-pet':['solo'],'block-quest':['solo'],'bq-kids':['solo'],
+    'bq-ket':['solo'],'bq-pet':['solo'],'obby-ket':['solo'],'obby-pet':['solo'],'tower-climb':['solo'],'tower-kids':['solo'],
+    'kids-quest':['solo'],'kq-ket':['solo'],'kq-pet':['solo'],'kq-flyers':['solo']
+  };
+  var GAME_OLD_NAME = {"live":"IF Live","mafia-live":"Mafia Live","mystery-live":"Mystery Live","spyfall":"Spyfall","alibi":"Alibi","alias":"Alias","taboo":"Taboo","arena":"IF Arena: play online","word-tiles":"Word Tiles","city-tycoon":"City Tycoon","money-map":"Money Map","chess":"Chess","chess-lessons":"Chess lessons and tips","mind-lab":"IF Mind Lab","mind-lab-kids":"IF Mind Lab Kids","if-kart":"IF Kart 3D","kart-ket":"IF Kart 3D · A2 Key","kart-pet":"IF Kart 3D · B1 PET","bq-ket":"Block Quest · A2 Key","obby-ket":"Grammar Obby · A2 Key","kq-ket":"Kids Quest · A2 Key race","bq-pet":"Block Quest · B1 PET","obby-pet":"Grammar Obby · B1 PET","kq-pet":"Kids Quest · B1 PET race","kq-flyers":"Kids Quest · Flyers race","bq-kids":"Block Quest for kids · Starters–Flyers","tower-kids":"Tower Climb for kids · Starters–Flyers","block-quest":"IF Block Quest (3D)","tower-climb":"IF Tower Climb (3D obby)","kids-quest":"IF Kids Quest"};
+  var GAME_VARIANTS = {
+    'block-quest': [['tower-climb','Tower Climb'],['obby-ket','Grammar Parkour · A2 Key'],['obby-pet','Grammar Parkour · B1 Preliminary']],
+    'bq-kids': [['tower-kids','Tower Climb Kids']],
+    'chess': [['chess-lessons','Learn Chess']]
+  };
+  function gameGroup(id){return GAME_GROUPS.filter(function(g){return g[6].indexOf(id)>=0;})[0];}
+  function gameGroupTitle(g){return focusText(g[1],g[2],g[3]);}
+  function modeLabel(mode){return {solo:focusText('Solo','Соло','Жеке'),group:focusText('Group / class','Группа / класс','Топ / сынып'),online:focusText('Online','Онлайн','Онлайн')}[mode]||mode;}
+  function gameBackCategory(c){return c==='all'||c==='recommended'||c==='young'||GAME_GROUPS.some(function(g){return g[0]===c;})?c:'';}
+  function gameRoute(id,mode,back){var q=mode?'mode='+encodeURIComponent(mode):'';back=gameBackCategory(back);if(back)q+=(q?'&':'')+'gh='+encodeURIComponent(back);return '#/play/'+encodeURIComponent(id)+(q?'?'+q:'');}
+  function gamesReturn(back){back=gameBackCategory(back);return '#/games'+(back?'?cat='+encodeURIComponent(back):'');}
+  function isYoungGame(it){return it.tr==='kids'||(it.tags||[]).some(function(t){return /^(kids|starters|movers|flyers)$/.test(t);});}
+  function relatedGames(it){
+    var arr=(GLEVELS[it.id]||[]).filter(function(a){return a[0]!==it.id&&(a[0]!=='bq-kids'||kindKidsForGame(it));}).concat(GAME_VARIANTS[it.id]||[]);
+    if(it.id==='block-quest'&&kindKidsForGame(it))arr.push(['tower-kids','Tower Climb Kids']);
+    // The existing child-specific Block Quest entry exposes its own Tower mode.
+    return arr.filter(function(a,i){return byId(a[0])&&arr.findIndex(function(b){return b[0]===a[0];})===i;});
+  }
+  function gameHubRows(list){return list.filter(function(it){return it.id!=='chess-lessons'||!list.some(function(x){return x.id==='chess';});});}
+  function gamesRecommended(list){
+    var preferred=kidOnly()||APP==='kids'?['mind-lab-kids','if-kart','kids-quest','bq-kids','live']:['mind-lab','block-quest','word-tiles','live','chess','arena'];
+    var usable=list.filter(function(x){return fits(x)&&canOpen(x);}), ordered=preferred.map(function(id){return usable.find(function(x){return x.id===id;});}).filter(Boolean).concat(usable), seen={},cats={};
+    return ordered.filter(function(x){var cat=(gameGroup(x.id)||[])[0]||x.id;if(seen[x.id]||cats[cat])return false;seen[x.id]=cats[cat]=true;return true;}).slice(0,3);
+  }
+  function gameHubMatch(it,mode,level,q){
+    var candidates=[it].concat(relatedGames(it).map(function(a){return byId(a[0]);}).filter(Boolean));
+    return candidates.some(function(x){
+      if(mode!=='all'&&(GAME_MODE[x.id]||[]).indexOf(mode)<0)return false;
+      if(level!=='all'&&(x.lv||[]).indexOf(level)<0)return false;
+      return !q||[x.t,x.id,x.adv,x.d,GAME_OLD_NAME[x.id]].concat(x.tags||[],x.lv||[]).filter(Boolean).join(' ').toLowerCase().indexOf(q)>=0;
+    });
+  }
   function curatedGames(kind) {
     var kidsOK=fullView()||mine().some(function(q){return /^(yl:|maths|ket|pet)/.test(q);});
     var kidsOnly=kind==='kids'||kidOnly();
@@ -2170,38 +2216,101 @@
       return true; // keep previously accessible non-archived games discoverable
     });
   }
+  // Original, resolution-independent IF Games iconography; no external assets or emoji art.
+  function hubIcon(key){
+    var icons={
+      recommended:'<path d="m12 2 2.8 6.5 7 .7-5.3 4.7 1.6 6.9-6.1-3.6-6.1 3.6 1.6-6.9-5.3-4.7 7-.7L12 2Z" fill="currentColor" stroke="none"/>',
+      all:'<rect x="3" y="3" width="7" height="7" rx="1.7"/><rect x="14" y="3" width="7" height="7" rx="1.7"/><rect x="3" y="14" width="7" height="7" rx="1.7"/><rect x="14" y="14" width="7" height="7" rx="1.7"/>',
+      brain:'<path d="M12 5a4 4 0 0 0-7.5 2A4 4 0 0 0 3 14.6 4 4 0 0 0 8 20a4 4 0 0 0 4-2.7M12 5a4 4 0 0 1 7.5 2A4 4 0 0 1 21 14.6 4 4 0 0 1 16 20a4 4 0 0 1-4-2.7V5m-4 4 4 2m4-2-4 2m-5 5 5-2m5 2-5-2"/>',
+      adventure:'<path d="M3 19V5m0 1c6-4 12 4 18 0v9c-6 4-12-4-18 0m5-9v9m6-8v9"/><path d="M8 11h6m0 1h7"/>',
+      language:'<path d="M3 4h15a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-6 4v-4H3a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/><path d="M6 9h9m-9 4h6"/><path d="m20 11 2 0v8l-3-2h-3"/>',
+      detective:'<circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5M8 10.5h5m-2.5-2.5v5"/>',
+      strategy:'<path d="M9 3h7v4l3 4-3 4v3h3v3H5v-3h3v-4l-3-1 2-7 2-3Z"/><circle cx="12" cy="8" r="1" fill="currentColor"/><path d="M8 18h8"/>',
+      multiplayer:'<path d="M5 8h14c2 0 3 2 4 6l.3 2a3 3 0 0 1-5 2l-3-2H9l-3 2a3 3 0 0 1-5-2l.3-2C2 10 3 8 5 8Z"/><path d="M5 13h5m-2.5-2.5v5m8-3.5h.1m3 2h.1M7 5h10"/>',
+      young:'<path d="M12 20V9M12 11C4 11 3 6 3 3c6 0 9 2 9 8Zm0 4c8 0 9-5 9-8-6 0-9 2-9 8Z"/><path d="M6 21h12"/>'
+    };
+    return '<svg class="gh-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+(icons[key]||icons.all)+'</svg>';
+  }
   function gameArtwork(id) {
-    var shape;
-    if (/^chess/.test(id)) shape='<path d="M40 80h75v9H40zM49 76v-8c0-10 18-14 25-29l-14 7-14-8 14-32 20 5 8-9 9 25c25 14 28 37 11 49Z" fill="#f6ddb0" stroke="#0e2037" stroke-width="3"/><circle cx="79" cy="31" r="3" fill="#0e2037"/>';
-    else if (/kart|quest|block/.test(id)) shape= id==='block-quest'||id==='bq-kids'?'<path d="M30 34l34-18 34 18-34 19z" fill="#edd7a1"/><path d="M30 34v35l34 19V53z" fill="#9ba8ba"/><path d="M98 34v35L64 88V53z" fill="#51749b"/><path d="M80 14l21-10 21 12-21 12z" fill="#fbf0ca"/>':'<path d="M0 87 L68 13h20l42 74Z" fill="#3f5872"/><path d="M78 35v10m-1 14v14" stroke="#ffd36c" stroke-width="3" stroke-dasharray="6 5"/><path d="M53 56l10-20h31l13 20v15H53z" fill="#e1ba62" stroke="#142b45" stroke-width="3"/><path d="M67 42h22l8 13H61z" fill="#8cb5d9"/><circle cx="65" cy="71" r="7" fill="#112136"/><circle cx="95" cy="71" r="7" fill="#112136"/>';
-    else if (/tycoon|money/.test(id)) shape='<rect x="34" y="43" width="26" height="43" rx="3" fill="#91aac0"/><rect x="65" y="28" width="27" height="58" rx="3" fill="#c59e59"/><rect x="97" y="9" width="27" height="77" rx="3" fill="#eedaa5"/><path d="M21 51 56 38 82 17 117 5" fill="none" stroke="#e7c87c" stroke-width="4"/>';
-    else if (/mind/.test(id)) shape='<path d="M57 85v-11C15 46 44 8 79 8s62 38 22 66v11" fill="#d4e5f5" stroke="#86abce" stroke-width="2"/><circle cx="78" cy="42" r="23" fill="#e9ca77"/><path d="M78 19v46M55 42h46" stroke="#5d7591" stroke-width="3"/><path d="M61 86h35m-30 7h25" stroke="#e7c87c" stroke-width="4" stroke-linecap="round"/>';
-    else if (/word-tiles/.test(id)) shape='<g font-family="Georgia,serif" font-size="24" text-anchor="middle" font-weight="bold"><rect x="27" y="20" width="42" height="42" rx="5" fill="#efd7a6"/><text x="48" y="48" fill="#172e4c">W</text><rect x="74" y="20" width="42" height="42" rx="5" fill="#e9c076"/><text x="95" y="48" fill="#172e4c">O</text><rect x="74" y="67" width="42" height="42" rx="5" fill="#d7e5ec"/><text x="95" y="95" fill="#172e4c">R</text></g>';
-    else shape='<path d="M19 20h88v40H68L53 76V60H19z" fill="#dce6ec"/><path d="M76 45h51v33H98L86 88V78H76z" fill="#e4bf73"/><path d="M33 36h59M33 45h42" stroke="#617d95" stroke-width="3" stroke-linecap="round"/><path d="M88 58h27M88 66h18" stroke="#87652e" stroke-width="3" stroke-linecap="round"/>';
-    return '<svg class="game-illustration" viewBox="0 0 160 108" aria-hidden="true" focusable="false">'+shape+'</svg>';
+    var shape, ink='#101B32',gold='#E8B94F',cream='#FFF1CA',blue='#A4D7EF',mint='#A7E6D0',violet='#D9C6FF',coral='#FFC6A7';
+    // Composition designed as individual collectible covers.
+    if(/^mind-lab/.test(id)) shape='<g stroke="#101B32" stroke-width="2.8" stroke-linejoin="round"><path d="M79 23c-12-15-33-4-33 10-13 3-17 18-7 27 1 13 13 20 25 17 2 10 12 15 15 6V23Z" fill="'+blue+'"/><path d="M81 23c12-15 33-4 33 10 13 3 17 18 7 27-1 13-13 20-25 17-2 10-12 15-15 6V23Z" fill="'+cream+'"/><path d="M54 38l14 7-8 13 12 10m35-30-14 7 8 13-12 10M80 44l-12 12 12 12 12-12Z" fill="none"/><circle cx="54" cy="37" r="4" fill="'+gold+'"/><circle cx="106" cy="37" r="4" fill="'+gold+'"/><circle cx="80" cy="55" r="6" fill="'+gold+'"/></g><path d="M21 27h13m-7-7v14m101 41h13m-7-7v14" stroke="'+cream+'" stroke-width="2.5" stroke-linecap="round"/>';
+    else if(/kart/.test(id))shape='<g transform="translate(0 3)"><path d="M14 74 66 25h27l52 49-20 8H34Z" fill="#192B42"/><path d="m80 33-1 13m0 10v12" fill="none" stroke="'+cream+'" stroke-width="3" stroke-dasharray="6 4"/><path d="m48 64 10-16h43l13 16v13H48Z" fill="'+gold+'" stroke="'+ink+'" stroke-width="3"/><path d="M64 51h31l8 13H57Z" fill="'+blue+'" stroke="'+ink+'" stroke-width="2"/><rect x="45" y="68" width="14" height="18" rx="6" fill="'+ink+'"/><rect x="103" y="68" width="14" height="18" rx="6" fill="'+ink+'"/><path d="M54 71h8m39 0h8M18 45h27m82 0h21" stroke="'+cream+'" stroke-width="3" stroke-linecap="round"/></g>';
+    else if(/^block-quest$|^bq-/.test(id))shape='<g stroke="'+ink+'" stroke-width="2" stroke-linejoin="round"><path d="m22 48 36-21 36 21-36 21Z" fill="'+mint+'"/><path d="M22 48v31l36 19V69Z" fill="#398B77"/><path d="M94 48v31L58 98V69Z" fill="#1C615A"/><path d="m72 29 30-17 31 17-31 18Z" fill="'+cream+'"/><path d="M72 29v34l30 17V47Z" fill="#B78640"/><path d="M133 29v34l-31 17V47Z" fill="#8A602B"/><path d="m46 24 15-9 15 9-15 9Z" fill="'+gold+'"/></g>';
+    else if(/tower|obby/.test(id))shape='<g stroke="'+ink+'" stroke-width="2"><path d="m37 88 28-17 53 15-28 15Z" fill="'+mint+'"/><path d="M65 70V30l20-12 23 12v44l-23 13Z" fill="'+cream+'"/><path d="M85 40v47l23-13V30Z" fill="#9AAAFF"/><path d="m65 30 20 10 23-10-23-12Z" fill="'+gold+'"/><path d="M56 59h20v7H56Zm34-18h31v7H90ZM48 76h20v7H48Z" fill="'+gold+'"/><circle cx="118" cy="26" r="7" fill="'+cream+'"/></g>';
+    else if(/^kids-quest$|^kq-/.test(id))shape='<g stroke="'+ink+'" stroke-width="2.5" stroke-linejoin="round"><path d="M79 13c-18 15-31 39-24 58l25 9 25-9c7-19-6-43-26-58Z" fill="'+cream+'"/><path d="M55 60 39 79l20-4m46-15 16 19-20-4" fill="'+coral+'"/><circle cx="80" cy="43" r="13" fill="'+blue+'"/><path d="M70 80 80 98l10-18" fill="'+gold+'"/></g><path d="M25 25h12m-6-6v12m95 4h12m-6-6v12" stroke="'+cream+'" stroke-width="3" stroke-linecap="round"/>';
+    else if(/^chess/.test(id))shape='<g stroke="'+ink+'" stroke-width="2.5" stroke-linejoin="round"><path d="m22 80 58-19 57 19-57 21Z" fill="'+blue+'"/><path d="m22 80 15-5 14 5-14 5 15 5 14-5 14 4 15-5-15-5 15-5 14 5 15-5 13 5-57 21Z" fill="#314B67"/><path d="M55 73h48v9H55Z" fill="'+gold+'"/><path d="M60 72c-1-12 8-20 22-29l-15 6-14-6 8-15 16-8 14 4 8-3 8 14c11 9 15 26-5 37Z" fill="'+cream+'"/><circle cx="81" cy="34" r="3" fill="'+ink+'"/></g>';
+    else if(id==='city-tycoon')shape='<g stroke="'+ink+'" stroke-width="2"><path d="M12 88h138v8H12Z" fill="#46695E"/><path d="M30 43h28v45H30Z" fill="'+mint+'"/><path d="M66 21h36v67H66Z" fill="'+cream+'"/><path d="M110 52h22v36h-22Z" fill="'+blue+'"/><path d="M37 53h14m-14 11h14m20-30h24m-24 14h24m-24 14h24m18 2h13m-13 11h13" stroke="#26445B" stroke-width="3"/><path d="m15 34 31-10 22 5 51-16 15 2" fill="none" stroke="'+gold+'" stroke-width="4" stroke-linecap="round"/></g>';
+    else if(id==='money-map')shape='<g stroke="'+ink+'" stroke-width="2.5"><path d="m25 33 36-8 36 9 37-8-5 59-34 7-33-9-33 8Z" fill="'+cream+'"/><path d="m61 25 1 58m35-49-2 58" stroke="#A27235"/><path d="M38 71c15-23 25 8 39-19 10-18 26 6 41-13" stroke="#386C61" stroke-width="4" stroke-linecap="round" fill="none" stroke-dasharray="6 4"/><circle cx="112" cy="44" r="19" fill="'+gold+'"/><path d="M117 36h-8l-4 4 4 4h5l4 4-4 4h-9m6-19v22" stroke="'+ink+'" fill="none"/></g>';
+    else if(id==='word-tiles')shape='<g stroke="'+ink+'" stroke-width="2.5" font-family="system-ui,sans-serif" font-size="24" font-weight="800" text-anchor="middle" fill="'+ink+'"><rect x="31" y="18" width="42" height="42" rx="8" fill="'+cream+'"/><text x="52" y="47" stroke="none">W</text><rect x="78" y="18" width="42" height="42" rx="8" fill="'+gold+'"/><text x="99" y="47" stroke="none">O</text><rect x="78" y="65" width="42" height="33" rx="8" fill="'+mint+'"/><text x="99" y="90" stroke="none">R</text><rect x="31" y="65" width="42" height="33" rx="8" fill="'+blue+'"/><text x="52" y="90" stroke="none">D</text></g>';
+    else if(id==='alias'||id==='taboo')shape='<g stroke="'+ink+'" stroke-width="2.5" stroke-linejoin="round"><path d="M24 24h80v39H72L52 79V63H24Z" fill="'+mint+'"/><path d="M83 47h51v37h-12l-13 12V84H83Z" fill="'+cream+'"/><path d="M39 37h48M39 46h32m56 15h-31m31 8h-22" stroke="#3B716A" stroke-width="3" stroke-linecap="round"/>'+(id==='taboo'?'<circle cx="117" cy="27" r="16" fill="'+coral+'"/><path d="m105 38 24-23" stroke="#8F3332" stroke-width="4"/>':'<path d="M9 12h13m-6-6v12m105 3 10-7" stroke="'+gold+'" stroke-width="3" stroke-linecap="round"/>')+'</g>';
+    else if(id==='mafia-live'||id==='spyfall')shape='<g stroke="'+ink+'" stroke-width="2.5"><path d="M28 34 47 19l46 14 46-14-7 38-39 33L38 64Z" fill="'+violet+'"/><path d="M35 41c13 3 27 3 40 14-11 13-31 7-40-14Zm88 0c-13 3-27 3-40 14 11 13 31 7 40-14Z" fill="'+ink+'"/><path d="M74 73h13" stroke="#573B80" stroke-linecap="round" stroke-width="4"/><circle cx="24" cy="20" r="7" fill="'+gold+'"/></g>';
+    else if(id==='alibi'||id==='mystery-live')shape='<g stroke="'+ink+'" stroke-width="2.5"><path d="M34 22h45l10 11h31v56H34Z" fill="'+cream+'"/><path d="M47 46h45M47 56h32m-32 10h26" stroke="#786444" stroke-width="3" stroke-linecap="round"/><circle cx="107" cy="66" r="20" fill="'+blue+'"/><circle cx="107" cy="66" r="12" fill="#45678D"/><path d="m122 82 20 18" stroke="'+gold+'" stroke-width="9" stroke-linecap="round"/><path d="m100 60 12-4" stroke="'+cream+'" stroke-width="3" stroke-linecap="round"/></g>';
+    else if(id==='live'||id==='arena')shape='<g stroke="'+ink+'" stroke-width="3" stroke-linejoin="round"><path d="M44 32h72c13 0 20 13 25 35 4 16-10 22-20 14l-20-15H59L39 81c-10 8-24 2-20-14 5-22 12-35 25-35Z" fill="'+blue+'"/><path d="M48 42h17v9h9v17H57V59h-9Z" fill="'+cream+'"/><circle cx="110" cy="47" r="6" fill="'+gold+'"/><circle cx="121" cy="58" r="6" fill="'+coral+'"/><path d="M61 18h38m-31-7h23" stroke="'+cream+'" stroke-width="4" stroke-linecap="round"/></g>';
+    else shape='<rect x="32" y="25" width="96" height="63" rx="15" fill="'+cream+'" stroke="'+ink+'" stroke-width="3"/><path d="M52 56h56m-28-19v38" stroke="'+gold+'" stroke-width="5" stroke-linecap="round"/>';
+    if(id==='mind-lab-kids')shape+='<path d="M22 64l4-9 4 9 10 1-8 7 3 10-9-5-8 5 2-10-7-7Z" fill="'+gold+'" stroke="'+ink+'" stroke-width="1.5"/>';
+    if(id==='spyfall')shape+='<path d="M124 11c-8 0-13 6-13 13 0 11 13 20 13 20s13-9 13-20c0-7-5-13-13-13Z" fill="'+gold+'" stroke="'+ink+'" stroke-width="2"/><circle cx="124" cy="24" r="4" fill="'+ink+'"/>';
+    if(id==='alibi')shape+='<circle cx="44" cy="86" r="13" fill="'+gold+'" stroke="'+ink+'" stroke-width="2"/><path d="M44 76v10l7 4" stroke="'+ink+'" stroke-width="2" fill="none" stroke-linecap="round"/>';
+    if(id==='arena')shape+='<path d="m113 18 2-12 11 7 10-7 2 12 9-5-3 19h-35l-3-19Z" fill="'+gold+'" stroke="'+ink+'" stroke-width="2"/>';
+    return '<svg class="game-illustration" viewBox="0 0 160 108" aria-hidden="true" focusable="false"><path d="M15 22 48 3h80l20 24-8 48-36 22H30L10 70Z" fill="#FFFFFF" opacity=".055"/><ellipse cx="80" cy="98" rx="58" ry="7" fill="#061122" opacity=".38"/>'+shape+'</svg>';
   }
   function kindKidsForGame(it){return fullView()||mine().some(function(q){return /^(yl:|maths|ket|pet)/.test(q);});}
-  function gameTile(it) {
-    var modern=GAME_ADVENTURE[it.id], lock=meLoaded&&!canOpen(it), lv=it.lv||[];
-    var label=modern?(it.id==='chess-lessons'?'Learn chess':'Play adventure'):'Play game';
-    return '<article class="game-tile"><a class="card game-main'+(lock?' locked':'')+'" href="#/play/'+esc(it.id)+(modern?'?mode=adventure':'')+'">'+
-      (lock?'<span class="lockb">🔒 Free account</span>':'')+
+  function gameTile(it,back) {
+    var modern=GAME_ADVENTURE[it.id], classicPrimary=it.id==='mind-lab'||it.id==='arena', lock=meLoaded&&!canOpen(it), lv=it.lv||[], primary=modern&&!classicPrimary?'adventure':'';
+    var label=primary?'Play adventure':'Play game', modes=(GAME_MODE[it.id]||[]).map(modeLabel).join(' · ');
+    var related=relatedGames(it),genre=(gameGroup(it.id)||[])[0]||'all', genreTitle=gameGroup(it.id)?gameGroupTitle(gameGroup(it.id)):focusText('Games','Игры','Ойындар');
+    return '<article class="game-tile" data-genre="'+esc(genre)+'" data-game-id="'+esc(it.id)+'"><a class="card game-main'+(lock?' locked':'')+'" href="'+esc(gameRoute(it.id,primary,back))+'">'+
+      (lock?'<span class="lockb">🔒 Account / level</span>':'')+
       '<div class="game-art" data-game="'+esc(it.id)+'">'+gameArtwork(it.id)+'</div>'+
-      '<div class="game-copy"><h3>'+esc(it.adv||it.t)+'</h3><p>'+esc(it.adv?it.t:it.d)+'</p>'+
-      (it.adv?'<p class="game-desc">'+esc(it.d)+'</p>':'')+
+      '<div class="game-copy"><span class="game-kicker">'+esc(genreTitle)+'</span><h3>'+esc(it.t)+'</h3>'+
+      (it.adv?'<p class="game-story">'+esc(it.adv)+(primary?' · Story mode':' · Extra adventure')+'</p>':'')+
+      '<p class="game-desc">'+esc(it.d)+'</p>'+
       '<div class="meta">'+(lv.length?'<span class="tag">'+esc(lv[0]+(lv.length>1?'–'+lv[lv.length-1]:''))+'</span>':'')+
-      '<span class="tag">'+((it.tags||[]).indexOf('class')>=0?'Group / class':'Solo practice')+'</span></div>'+
+      (modes?'<span class="tag">'+esc(modes)+'</span>':'')+'</div>'+
       '<span class="game-cta">'+(lock?'Open details':label)+' →</span></div></a>'+
-      (modern?'<a class="game-classic" href="#/play/'+esc(it.id)+'">Classic '+esc(it.t)+' →</a>':'')+(GLEVELS[it.id]?levelRow(it.id,it.id,false,kindKidsForGame(it)):'')+'</article>';
+      (modern?'<a class="game-classic" href="'+esc(gameRoute(it.id,classicPrimary?'adventure':'',back))+'">'+esc(classicPrimary?it.adv+' · Play adventure':'Original '+it.t)+' →</a>':'')+
+      (related.length?'<details class="game-editions"><summary>'+focusText('Levels & other modes','Уровни и другие режимы','Деңгейлер мен басқа режимдер')+' ('+related.length+')</summary><div>'+related.map(function(a){return '<a class="chip" href="'+esc(gameRoute(a[0],'',back))+'">'+esc(a[1])+'</a>';}).join('')+'</div></details>':'')+'</article>';
   }
-  function gameShelf(list) {
-    var used={},out='';
+  function gameShelf(list,back) {
+    var used={},out='',rowsAll=gameHubRows(list);
     function section(title,desc,rows){if(!rows.length)return '';rows.forEach(function(x){used[x.id]=true;});
-      return '<section class="game-section"><div class="sec"><h2>'+esc(title)+'</h2><p class="sec-d">'+esc(desc)+'</p></div><div class="game-grid">'+rows.map(gameTile).join('')+'</div></section>';
+      return '<section class="game-section"><div class="sec"><h2>'+esc(title)+'</h2><p class="sec-d">'+esc(desc)+'</p></div><div class="game-grid">'+rows.map(function(x){return gameTile(x,back);}).join('')+'</div></section>';
     }
-    GAME_GROUPS.forEach(function(g){var rows=g[2].map(function(id){return list.filter(function(x){return x.id===id;})[0];}).filter(Boolean);out+=section(g[0],g[1],rows);});
-    out+=section('More games','Choose another game to practise.',list.filter(function(x){return !used[x.id];}));
+    GAME_GROUPS.forEach(function(g){var rows=g[6].map(function(id){return rowsAll.find(function(x){return x.id===id;});}).filter(Boolean);out+=section(gameGroupTitle(g),g[5],rows);});
+    out+=section('More games','Choose another game to practise.',rowsAll.filter(function(x){return !used[x.id];}));
     return out;
+  }
+  function gameHub(gl,initial) {
+    var active=gameBackCategory(initial)||'recommended', full=fullView(), title=focusText('Play & practise','Играйте и учитесь','Ойнаңыз және үйреніңіз');
+    var all=gameHubRows(gl), tiles=GAME_GROUPS.filter(function(g){return all.some(function(x){return g[6].indexOf(x.id)>=0;});});
+    var younger=all.some(isYoungGame);
+    if(active==='young'&&!younger)active='all';
+    if(active!=='all'&&active!=='recommended'&&active!=='young'&&!tiles.some(function(g){return g[0]===active;}))active='all';
+    function catButton(key,name,icon){return '<button type="button" class="gh-cat" data-gh-cat="'+key+'" aria-pressed="'+(active===key)+'"><span class="gh-cat-art" aria-hidden="true">'+hubIcon(key)+'</span><b>'+esc(name)+'</b><span class="gh-cat-arrow" aria-hidden="true">›</span></button>';}
+    function opt(v,n){return '<option value="'+esc(v)+'">'+esc(n)+'</option>';}
+    view().innerHTML='<div class="games-hub"><div class="gh-intro"><div class="gh-intro-copy"><p class="h-eyebrow">IF GAMES</p><h1>'+esc(title)+'</h1><p>'+esc(focusText('Pick a skill or a game mode. Your progress stays with you.','Выберите навык или режим игры. Ваш прогресс сохраняется.','Дағдыны немесе ойын режимін таңдаңыз. Ілгерілеуіңіз сақталады.'))+'</p></div><div class="gh-hero-art" aria-hidden="true">'+gameArtwork('live')+'</div></div>'+
+      (full?'':goalBar())+gamesChip('games')+
+      '<div class="gh-tools"><label for="gh-search">'+focusText('Find a game','Найти игру','Ойын іздеу')+'</label><input id="gh-search" type="search" autocomplete="off" placeholder="'+esc(focusText('Game name or skill','Название или навык','Атауы немесе дағды'))+'"><div class="gh-filter-row"><label>'+focusText('Play mode','Режим','Режим')+'<select id="gh-mode">'+opt('all',focusText('Any mode','Все режимы','Барлық режимдер'))+['solo','group','online'].map(function(m){return opt(m,modeLabel(m));}).join('')+'</select></label><label>'+focusText('Level','Уровень','Деңгей')+'<select id="gh-level">'+opt('all',focusText('All levels','Все уровни','Барлық деңгейлер'))+['A1','A2','B1','B2','C1','C2'].map(function(l){return opt(l,l);}).join('')+'</select></label></div></div>'+
+      '<h2 class="gh-heading">'+focusText('Choose a category','Выберите категорию','Санатты таңдаңыз')+'</h2><div class="gh-cats" aria-label="'+esc(focusText('Game categories','Категории игр','Ойын санаттары'))+'">'+
+      catButton('recommended',focusText('For you','Для вас','Сіз үшін'),'★')+catButton('all',focusText('All games','Все игры','Барлық ойындар'),'▦')+
+      tiles.map(function(g){return catButton(g[0],gameGroupTitle(g),g[4]);}).join('')+
+      (younger?catButton('young',focusText('Young Learners','Для детей','Балаларға'),'🌱'):'')+'</div>'+
+      '<p class="gh-status" id="gh-status" role="status" aria-live="polite"></p><div id="gh-results"></div></div>';
+    function render(){
+      var query=$('#gh-search').value.trim().toLowerCase(),mode=$('#gh-mode').value,level=$('#gh-level').value, filterOn=!!query||mode!=='all'||level!=='all';
+      var group=GAME_GROUPS.find(function(g){return g[0]===active;}), base=all, chosen=active;
+      if(active==='young')base=base.filter(isYoungGame);
+      else if(group&&!query)base=base.filter(function(x){return group[6].indexOf(x.id)>=0;});
+      var result=base.filter(function(x){return gameHubMatch(x,mode,level,query);});
+      if(active==='recommended'&&!filterOn)result=gamesRecommended(result);
+      if((active==='recommended'&&filterOn)||(query&&active!=='young'))chosen='all';
+      $('#gh-status').textContent=result.length+' '+focusText('games','игр','ойын')+(active==='recommended'&&!filterOn?' · '+focusText('Recommended for you','Рекомендовано для вас','Сізге ұсынылады'):'');
+      $('#gh-results').innerHTML=result.length?(active==='all'&&!query?gameShelf(result,chosen):'<div class="game-grid">'+result.map(function(x){return gameTile(x,chosen);}).join('')+'</div>'):'<p class="empty">'+focusText('No matches. Try another category, level or game name.','Ничего не найдено. Измените категорию, уровень или название.','Ештеңе табылмады. Басқа санат, деңгей немесе атауды таңдаңыз.')+'</p>';
+      $$('.gh-cat').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.ghCat===active));});
+    }
+    $$('.gh-cat').forEach(function(b){b.onclick=function(){active=b.dataset.ghCat;$('#gh-search').value='';try{history.replaceState(null,'',gamesReturn(active));}catch(e){}render();};});
+    $('#gh-search').oninput=render;$('#gh-mode').onchange=render;$('#gh-level').onchange=render;
+    render();
   }
   function itemCard(it) {
     var lock = meLoaded && !canOpen(it);
@@ -2223,8 +2332,7 @@
     var EDITION = /^(kart|bq|obby|kq)-(ket|pet|flyers)$/;   // KET / PET / Flyers editions of the young learners' games
     if (k === 'games') {
       var gl=curatedGames(APP==='kids'?'kids':APP==='ge'?'ge':null);
-      view().innerHTML='<div class="page-h"><div><p class="h-eyebrow">'+esc(t(k))+'</p><h1>'+esc(sc.h)+'</h1><p>'+esc(sc.p)+'</p></div></div>'+
-        (full?'':goalBar())+gamesChip(k)+gameShelf(gl);
+      gameHub(gl,new URLSearchParams(location.hash.split('?')[1]||'').get('cat'));
       return;
     }
     var extra = '';
@@ -2247,37 +2355,38 @@
   /* one game, several levels: the level is chosen on the game, not from separate entries in the list */
   var GLEVELS = { 'if-kart': [['if-kart', 'All levels'], ['kart-ket', 'A2 Key'], ['kart-pet', 'B1 PET']], 'block-quest': [['block-quest', 'All levels'], ['bq-kids', 'Kids A1'], ['bq-ket', 'A2 Key'], ['bq-pet', 'B1 PET']], 'kids-quest': [['kids-quest', 'All levels'], ['kq-flyers', 'Flyers'], ['kq-ket', 'A2 Key'], ['kq-pet', 'B1 PET']] };
   var GFAMILY = {}; Object.keys(GLEVELS).forEach(function (f) { GLEVELS[f].forEach(function (x) { GFAMILY[x[0]] = f; }); });
-  function levelRow(fam, cur, named, kidsOK) { var L2 = GLEVELS[fam]; if (!L2) return ''; if (kidsOK === false) L2 = L2.filter(function (x) { return x[0] !== 'bq-kids'; }); var g = byId(fam); return '<div class="eds"><b>' + (named && g ? esc(g.t) + ' · level:' : 'Level:') + '</b> ' + L2.filter(function (x) { return byId(x[0]); }).map(function (x) { return '<a class="chip' + (x[0] === cur && !named ? ' on' : '') + '" href="#/play/' + x[0] + '">' + esc(x[1]) + '</a>'; }).join('') + '</div>'; }
-  function vPlay(id, mode) {
+  function levelRow(fam, cur, named, kidsOK, back) { var L2 = GLEVELS[fam]; if (!L2) return ''; if (kidsOK === false) L2 = L2.filter(function (x) { return x[0] !== 'bq-kids'; }); var g = byId(fam); return '<div class="eds"><b>' + (named && g ? esc(g.t) + ' · level:' : 'Level:') + '</b> ' + L2.filter(function (x) { return byId(x[0]); }).map(function (x) { return '<a class="chip' + (x[0] === cur && !named ? ' on' : '') + '" href="' + esc(gameRoute(x[0],'',back)) + '">' + esc(x[1]) + '</a>'; }).join('') + '</div>'; }
+  function vPlay(id, mode, back) {
     if (OLD_IDS[id]) id = OLD_IDS[id];
     if (VREPL[id] && BY[VREPL[id]]) return go('#/words/' + VREPL[id]);
     var it = IFX_DIR.filter(function (x) { return x.id === id; })[0];
     if (!it) return vSection('games');
     setNav(it.s === 'kids' ? 'more' : it.s);
+    var backPath=it.s==='games'?gamesReturn(back):'#/'+(SEC[it.s]?it.s:'more');
     if (!canOpen(it)) {
       if (!meLoaded) { view().innerHTML = '<p style="text-align:center;margin-top:40px">Loading…</p>'; return; }
       if (S.cls && access().signed) { view().innerHTML = '<div class="join"><span class="ic">🏫</span><h2>' + esc(it.t) + '</h2><p>This isn\'t part of your class. You can open everything for your class and level: ' + esc(mine().map(function (k) { return SNAME[k]; }).join(', ')) + '.</p><div class="row" style="justify-content:center"><a class="btn gold" href="#/">Back to my class</a></div></div>'; return; }
       view().innerHTML = '<div class="join"><span class="ic">' + it.icon + '</span><h2>' + esc(it.t) + '</h2>' + (it.adv ? '<p class="advn"><b>New adventure</b> ' + esc(it.adv) + '</p>' : '') + '<p>This is part of the full IF App. Create a free account (it takes a minute) to open it — you also get the first two units of every course and 7 days of full access.</p>' +
         '<div class="row" style="justify-content:center;gap:10px;flex-wrap:wrap"><a class="btn gold" href="' + JOIN + '">Create a free account</a><a class="btn ghost" href="/me/#/login?next=' + encodeURIComponent('/app/#/play/' + it.id) + '">Sign in</a></div>' +
         '<p class="note">🎟 Have a guest pass from IF Academy? <a href="/pass/">Scan your QR code again or type your code</a>: every game opens for 3 days.</p>' +
-        '<p class="note">Free without an account: the first unit of every course, the placement test, joining a class game (IF Live), the IELTS Centre and three vocabulary courses.</p>' +
-        '<a class="chip" href="#/' + (SEC[it.s] ? it.s : 'more') + '">← Back</a></div>';
+        '<p class="note">Free without an account: the first unit of every course, the placement test, joining a class game (IF Multiplayer), the IELTS Centre and three vocabulary courses.</p>' +
+        '<a class="chip" href="' + esc(backPath) + '">← Back</a></div>';
       return;
     }
     if (!useGame(it)) {
       view().innerHTML = '<div class="join"><span class="ic">🎮</span><h2>That\'s ' + GAME_LIMIT + ' games today!</h2><p>The free account includes ' + GAME_LIMIT + ' different games a day, at every level. You can still replay today\'s games (' + gamesToday().ids.map(function (x) { var g = IFX_DIR.filter(function (y) { return y.id === x; })[0]; return g ? '<a href="#/play/' + x + '">' + esc(g.t) + '</a>' : ''; }).filter(Boolean).join(', ') + '), do your lessons, or come back tomorrow.</p>' +
         '<div class="row" style="justify-content:center;gap:10px;flex-wrap:wrap"><a class="btn gold" href="/me/#/upgrade">Unlimited games with full access</a>' + (access().signed ? '' : '<a class="btn ghost" href="' + JOIN + '">Create a free account</a>') + '</div>' +
         '<p class="note">IF Academy students and Abdoulie\'s individual students have unlimited games free with their lessons.</p>' +
-        '<a class="chip" href="#/' + (SEC[it.s] ? it.s : 'more') + '">← Back</a></div>';
+        '<a class="chip" href="' + esc(backPath) + '">← Back</a></div>';
       return;
     }
     if (mode==='adventure' && GAME_ADVENTURE[it.id]) it=Object.assign({},it,{href:GAME_ADVENTURE[it.id]});
     if (/^mind-lab/.test(it.id)) { var mlv = myLevel(); if (mlv) it = Object.assign({}, it, { href: it.href + (it.href.indexOf('?') >= 0 ? '&' : '?') + 'lv=' + mlv }); }   // Mind Lab opens at the student's level
-    view().innerHTML = '<div class="playbar"><a class="chip" href="#/' + (SEC[it.s] ? it.s : 'more') + '">← ' + esc(SEC[it.s] ? t(it.s) : t('more')) + '</a><b>' + it.icon + ' ' + esc(it.t) + '</b><a class="chip" href="' + esc(it.href) + '"' + (window.IF_TG ? '' : ' target="_blank" rel="noopener"') + ' data-gf="1">⛶ Full screen</a></div>' + levelRow(GFAMILY[it.id], it.id) +
+    view().innerHTML = '<div class="playbar"><a class="chip" href="' + esc(backPath) + '">← ' + esc(SEC[it.s] ? t(it.s) : t('more')) + '</a><b>' + it.icon + ' ' + esc(it.t) + '</b><a class="chip" href="' + esc(it.href) + '"' + (window.IF_TG ? '' : ' target="_blank" rel="noopener"') + ' data-gf="1">⛶ Full screen</a></div>' + levelRow(GFAMILY[it.id], it.id,false,undefined,back) +
       (ACT.play = { id: it.id, t: it.t, t0: Date.now() }, '') +
       '<div class="playwrap" id="pw"><iframe src="' + esc(it.href) + '" title="' + esc(it.t) + '" allow="autoplay; fullscreen; microphone" allowfullscreen></iframe>' +
       '<div class="gfx"><button type="button" id="gx" aria-label="Exit game">✕</button><button type="button" id="gf" aria-label="Full screen">⛶</button></div></div>';
-    document.body.classList.add('playing'); PLAYBACK = '#/' + (SEC[it.s] ? it.s : 'more');
+    document.body.classList.add('playing'); PLAYBACK = backPath;
     gameFull(view(), window.matchMedia && matchMedia('(max-width:760px), (pointer:coarse) and (max-height:500px)').matches);
   }
   /* Leaving a game never uses history.back(): a game that changes its own page inside the frame adds steps to the
@@ -2441,7 +2550,7 @@
       case 'join': return focused() && mine().length ? focusHome() : mine().length ? vHome() : vOnboard();
       case 'vocab': return vWords();
       case 'grammar': case 'games': case 'tests': return vSection(p[0]);
-      case 'play': return vPlay(p[1],qs.get('mode'));
+      case 'play': return vPlay(p[1],qs.get('mode'),qs.get('gh'));
       case 'ielts': return vIelts();
       case 'articles': return vArticles(p[1]);
       case 'more': return vMore();
