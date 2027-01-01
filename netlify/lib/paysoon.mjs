@@ -3,7 +3,7 @@
 // P/UA marks); the date is the first lesson of the next package, taken from the timetable (cancellations and moves
 // included). Monthly payers (due day) are added from the website roster. Director and manager only.
 import { getStore } from '@netlify/blobs';
-import { doc, loadChanges, money, payStatus, ymd } from './bot-core.mjs';
+import { doc, loadChanges, money, payReminders, payStatus, ymd } from './bot-core.mjs';
 import { lessonsOn } from './lessons.mjs';
 import { pkgSize, nextPkgSize } from './pkgsize.mjs';
 
@@ -111,6 +111,7 @@ const PTX = {
   kk: (f, g, a, d, n) => `💳 Сәлеметсіз бе, ${f}! «${g}» тобының абонементі жақында аяқталады. Келесі төлем${a ? ' (' + a + ')' : ''} — ${d} күнге дейін (${n} күннен кейін). Рақмет!`
 };
 export async function packageReminders({ links, bySid, roster, send, note, button }) {
+  if (!payReminders()) return 0;   // paused (bot-core.mjs)
   const now = new Date(), h = (now.getUTCHours() + 5) % 24; if (h < 10 || h >= 13) return 0;
   const today = ymd(now), store = getStore({ name: 'school', consistency: 'strong' }), key = 'bot/paysoon-sent/' + today.slice(0, 7);
   const sent = (await store.get(key, { type: 'json' })) || {};
