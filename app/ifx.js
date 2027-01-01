@@ -192,7 +192,7 @@
   /* Free taster without an account: the first unit of every course (above), the placement test and these.
      Everything else asks visitors to create a free account (which also starts the full-access trial). */
   /* Director's rule, 21 Nov 2026: outsiders need a guest pass (QR or code, 3 days) or an account for every game.
-     Only joining a class game with a PIN (IF Live) stays open, because students join it in class. */
+     Only joining a class game with a PIN (IF Multiplayer) stays open, because students join it in class. */
   var FREE_IDS = { 'voc-a1': 1, 'voc-b1': 1, 'voc-ket': 1, 'live': 1, 'placement': 1, 'ielts-centre': 1, 'timetable': 1 };
   /* Guest pass (pass/pass.js saves it on this device): opens every game, with no daily limit, until it ends. */
   function passInfo() { try { var p = JSON.parse(localStorage.getItem('if.pass')); return p && p.until && Date.parse(p.until) > Date.now() ? p : null; } catch (e) { return null; } }
@@ -231,7 +231,7 @@
     return '<div class="taster trial"><div><b>⭐ Full access: ' + left + ' day' + (left > 1 ? 's' : '') + ' left</b><span>Every course, game and test is open during your trial. After it, the free account keeps the first two units of every course and ' + GAME_LIMIT + ' games a day.</span></div><a class="btn ghost" href="/me/#/upgrade">See plans</a></div>';
   }
   /* Free game allowance: without full access, 3 different games a day (any level); reopening one of today's is free.
-     IF Live (joining a class game with a PIN) never counts. Members, students and staff: unlimited. */
+     IF Multiplayer (joining a class game with a PIN) never counts. Members, students and staff: unlimited. */
   var GAME_LIMIT = 3, GKEY = 'ifx.games';
   var counted = function (it) { return it && (it.s === 'games' || it.s === 'grammar' || it.s === 'archive') && it.id !== 'live'; };
   function gamesToday() { var g; try { g = JSON.parse(localStorage.getItem(GKEY)); } catch (e) {} return g && g.d === day() ? g : { d: day(), ids: [] }; }
@@ -1557,8 +1557,8 @@
     return '<a class="step" href="' + esc(x.href) + '"><span class="n">' + n + '</span><span><b>' + esc(x.t) + '</b><span>' + esc(label + ' · ' + x.d) + '</span></span><span class="go">›</span></a>';
   }
   function teacherBox(a) {
-    return '<div class="sec"><h2>👩‍🏫 For teachers</h2></div><div class="card" style="flex-direction:row;gap:16px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:240px"><h3>Teach with IF App</h3><p>Choose a lesson, then press <b>👩‍🏫 Teach mode</b> at the top: big text for the projector, answers shown when you choose. Or host a class game in IF Live.</p></div>' +
-      (a.teacher ? '<div style="display:flex;flex-direction:column;gap:8px;align-items:stretch"><span class="tbadge" style="text-align:center">TEACHER PLAN ACTIVE</span><a class="btn gold" href="#/courses">📚 Choose a lesson to teach</a><a class="btn ghost" href="/live/host/">🎮 Host an IF Live game</a><a class="btn ghost" href="/me/#/materials">⬇ Teaching materials (PowerPoints, worksheets)</a></div>' : '<a class="btn gold" href="/me/#/register/teacher">Get the Teacher plan</a>') + '</div>';
+    return '<div class="sec"><h2>👩‍🏫 For teachers</h2></div><div class="card" style="flex-direction:row;gap:16px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:240px"><h3>Teach with IF App</h3><p>Choose a lesson, then press <b>👩‍🏫 Teach mode</b> at the top: big text for the projector, answers shown when you choose. Or host a class game in IF Multiplayer.</p></div>' +
+      (a.teacher ? '<div style="display:flex;flex-direction:column;gap:8px;align-items:stretch"><span class="tbadge" style="text-align:center">TEACHER PLAN ACTIVE</span><a class="btn gold" href="#/courses">📚 Choose a lesson to teach</a><a class="btn ghost" href="/live/host/">🎮 Host an IF Multiplayer game</a><a class="btn ghost" href="/me/#/materials">⬇ Teaching materials (PowerPoints, worksheets)</a></div>' : '<a class="btn gold" href="/me/#/register/teacher">Get the Teacher plan</a>') + '</div>';
   }
   function courseCard(c) {
     var s = courseStats(c);
@@ -2217,17 +2217,24 @@
     var done = isDone(x.c.id, x.u.id, x.l.id), open = unlocked(x.ui, x.c.id);
     return '<a class="card" href="' + (open ? '#/lesson/' + x.c.id + '/' + x.u.id + '/' + x.l.id : '/me/#/upgrade') + '">' + (open ? '' : '<span class="lock">🔒</span>') + '<span class="ic">' + ICONS[x.l.type] + '</span><h3>' + esc(x.l.title) + '</h3><p>' + esc(x.c.title) + ' · ' + esc(t('unit')) + ' ' + (x.ui + 1) + '</p><div class="meta"><span class="tag ' + tagFor(x.c.track) + '">' + esc(x.c.level) + '</span>' + (done ? '<span class="tag" style="background:var(--ok-bg);color:var(--ok)">✓ ' + S.done[key3(x.c.id, x.u.id, x.l.id)].score + '%</span>' : '') + '</div></a>';
   }
-  function vSection(k, f) {
+  /* The Games hub itself is app/games-hub.js (cards, categories, search); who may see and open what is decided here, as before. */
+  function gamesHub(sub) {
+    var kind = APP === 'kids' ? 'kids' : APP === 'ge' ? 'ge' : null, kids = kind === 'kids' || kidOnly(), lv = myLevel(), gram = byId('gram-centre');
+    IFGames.view(view(), sub, { esc: esc, lang: lang, uid: hubWho(), title: SEC.games.h && t('games'), items: curatedGames(kind).concat(!kids && gram && fits(gram) ? [gram] : []), edition: byId, lock: function (it) { return meLoaded && !canOpen(it); },
+      chip: gamesChip('games'), kids: kids, staff: access().staff, level: lv === 'A0' || lv === 'PA1' ? 'A1' : lv });
+  }
+  function hubWho() {   // an opaque key per account on this device; before the account has answered, the last one seen here
+    try {
+      if (!ME && !meLoaded) return localStorage.getItem('ifx.hub.who') || 'new';
+      var id = ME && ME.user && ME.user.id, w = id ? 'u' + String(id).split('').reduce(function (h, c) { return (h * 33 + c.charCodeAt(0)) >>> 0; }, 5381).toString(36) : 'guest', K = 'ifx.hub.v1:', n = localStorage.getItem(K + 'new'); localStorage.setItem('ifx.hub.who', w);
+      if (n) { if (!localStorage.getItem(K + w)) localStorage.setItem(K + w, n); localStorage.removeItem(K + 'new'); }   // a game opened before the account had answered
+      return w;
+    } catch (e) { return 'guest'; }
+  }
+  function vSection(k, f, sub) {
+    if (k === 'games') { setNav(k); return gamesHub(sub); }
     setNav(k); var sc = SEC[k]; var full = fullView(); f = full ? (f || (mine().length ? 'fit' : 'all')) : 'fit';
     var items = IFX_DIR.filter(function (x) { return x.s === k && (APP ? appItem(x) : match(x, f)); });
-    if (k === 'games') { var TOP = ['mind-lab', 'mind-lab-kids']; items.sort(function (a, b) { var ia = TOP.indexOf(a.id), ib = TOP.indexOf(b.id); return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib); }); }   // IF Mind Lab first
-    var EDITION = /^(kart|bq|obby|kq)-(ket|pet|flyers)$/;   // KET / PET / Flyers editions of the young learners' games
-    if (k === 'games') {
-      var gl=curatedGames(APP==='kids'?'kids':APP==='ge'?'ge':null);
-      view().innerHTML='<div class="page-h"><div><p class="h-eyebrow">'+esc(t(k))+'</p><h1>'+esc(sc.h)+'</h1><p>'+esc(sc.p)+'</p></div></div>'+
-        (full?'':goalBar())+gamesChip(k)+gameShelf(gl);
-      return;
-    }
     var extra = '';
     if (k === 'vocab') { var vl = lessonsOf(['vocab']).filter(function (x) { return f === 'all' || f === 'level' || (f === 'business' ? x.c.track === 'business' : f === 'exam' ? x.c.track === 'exam' : f === 'general' ? x.c.track === 'general' : f === 'fit' ? myCourses().indexOf(x.c) >= 0 : false); }); if (vl.length) extra = '<div class="sec"><h2>Vocabulary lessons</h2></div><div class="grid">' + vl.map(lessonCard).join('') + '</div>'; }
     if (k === 'grammar') { var gl = lessonsOf(['grammar']).filter(function (x) { return f === 'all' || f === 'fit' ? (f === 'all' || myCourses().indexOf(x.c) >= 0) : x.c.level === f; }); if (gl.length) extra = '<div class="sec"><h2>Grammar lessons</h2></div><div class="grid">' + gl.map(lessonCard).join('') + '</div>'; }
@@ -2249,36 +2256,41 @@
   var GLEVELS = { 'if-kart': [['if-kart', 'All levels'], ['kart-ket', 'A2 Key'], ['kart-pet', 'B1 PET']], 'block-quest': [['block-quest', 'All levels'], ['bq-kids', 'Kids A1'], ['bq-ket', 'A2 Key'], ['bq-pet', 'B1 PET']], 'kids-quest': [['kids-quest', 'All levels'], ['kq-flyers', 'Flyers'], ['kq-ket', 'A2 Key'], ['kq-pet', 'B1 PET']] };
   var GFAMILY = {}; Object.keys(GLEVELS).forEach(function (f) { GLEVELS[f].forEach(function (x) { GFAMILY[x[0]] = f; }); });
   function levelRow(fam, cur, named, kidsOK) { var L2 = GLEVELS[fam]; if (!L2) return ''; if (kidsOK === false) L2 = L2.filter(function (x) { return x[0] !== 'bq-kids'; }); var g = byId(fam); return '<div class="eds"><b>' + (named && g ? esc(g.t) + ' · level:' : 'Level:') + '</b> ' + L2.filter(function (x) { return byId(x[0]); }).map(function (x) { return '<a class="chip' + (x[0] === cur && !named ? ' on' : '') + '" href="#/play/' + x[0] + '">' + esc(x[1]) + '</a>'; }).join('') + '</div>'; }
-  function vPlay(id, mode) {
+  function vPlay(id, mode, go0) {
     if (OLD_IDS[id]) id = OLD_IDS[id];
     if (VREPL[id] && BY[VREPL[id]]) return go('#/words/' + VREPL[id]);
     var it = IFX_DIR.filter(function (x) { return x.id === id; })[0];
     if (!it) return vSection('games');
-    setNav(it.s === 'kids' ? 'more' : it.s);
+    var hub = IFGames.back(it.id) || (it.s === 'games' ? '#/games' : ''), home = hub || '#/' + (SEC[it.s] ? it.s : 'more');   // the way back: the page of the Games hub the game was opened from
+    setNav(hub ? 'games' : it.s === 'kids' ? 'more' : it.s);
     if (!canOpen(it)) {
       if (!meLoaded) { view().innerHTML = '<p style="text-align:center;margin-top:40px">Loading…</p>'; return; }
       if (S.cls && access().signed) { view().innerHTML = '<div class="join"><span class="ic">🏫</span><h2>' + esc(it.t) + '</h2><p>This isn\'t part of your class. You can open everything for your class and level: ' + esc(mine().map(function (k) { return SNAME[k]; }).join(', ')) + '.</p><div class="row" style="justify-content:center"><a class="btn gold" href="#/">Back to my class</a></div></div>'; return; }
       view().innerHTML = '<div class="join"><span class="ic">' + it.icon + '</span><h2>' + esc(it.t) + '</h2>' + (it.adv ? '<p class="advn"><b>New adventure</b> ' + esc(it.adv) + '</p>' : '') + '<p>This is part of the full IF App. Create a free account (it takes a minute) to open it — you also get the first two units of every course and 7 days of full access.</p>' +
         '<div class="row" style="justify-content:center;gap:10px;flex-wrap:wrap"><a class="btn gold" href="' + JOIN + '">Create a free account</a><a class="btn ghost" href="/me/#/login?next=' + encodeURIComponent('/app/#/play/' + it.id) + '">Sign in</a></div>' +
         '<p class="note">🎟 Have a guest pass from IF Academy? <a href="/pass/">Scan your QR code again or type your code</a>: every game opens for 3 days.</p>' +
-        '<p class="note">Free without an account: the first unit of every course, the placement test, joining a class game (IF Live), the IELTS Centre and three vocabulary courses.</p>' +
-        '<a class="chip" href="#/' + (SEC[it.s] ? it.s : 'more') + '">← Back</a></div>';
+        '<p class="note">Free without an account: the first unit of every course, the placement test, joining a class game (IF Multiplayer), the IELTS Centre and three vocabulary courses.</p>' +
+        '<a class="chip" href="' + home + '">← Back</a></div>';
       return;
     }
     if (!useGame(it)) {
       view().innerHTML = '<div class="join"><span class="ic">🎮</span><h2>That\'s ' + GAME_LIMIT + ' games today!</h2><p>The free account includes ' + GAME_LIMIT + ' different games a day, at every level. You can still replay today\'s games (' + gamesToday().ids.map(function (x) { var g = IFX_DIR.filter(function (y) { return y.id === x; })[0]; return g ? '<a href="#/play/' + x + '">' + esc(g.t) + '</a>' : ''; }).filter(Boolean).join(', ') + '), do your lessons, or come back tomorrow.</p>' +
         '<div class="row" style="justify-content:center;gap:10px;flex-wrap:wrap"><a class="btn gold" href="/me/#/upgrade">Unlimited games with full access</a>' + (access().signed ? '' : '<a class="btn ghost" href="' + JOIN + '">Create a free account</a>') + '</div>' +
         '<p class="note">IF Academy students and Abdoulie\'s individual students have unlimited games free with their lessons.</p>' +
-        '<a class="chip" href="#/' + (SEC[it.s] ? it.s : 'more') + '">← Back</a></div>';
+        '<a class="chip" href="' + home + '">← Back</a></div>';
       return;
     }
     if (mode==='adventure' && GAME_ADVENTURE[it.id]) it=Object.assign({},it,{href:GAME_ADVENTURE[it.id]});
     if (/^mind-lab/.test(it.id)) { var mlv = myLevel(); if (mlv) it = Object.assign({}, it, { href: it.href + (it.href.indexOf('?') >= 0 ? '&' : '?') + 'lv=' + mlv }); }   // Mind Lab opens at the student's level
-    view().innerHTML = '<div class="playbar"><a class="chip" href="#/' + (SEC[it.s] ? it.s : 'more') + '">← ' + esc(SEC[it.s] ? t(it.s) : t('more')) + '</a><b>' + it.icon + ' ' + esc(it.t) + '</b><a class="chip" href="' + esc(it.href) + '"' + (window.IF_TG ? '' : ' target="_blank" rel="noopener"') + ' data-gf="1">⛶ Full screen</a></div>' + levelRow(GFAMILY[it.id], it.id) +
+    var at = IFGames.inside(it.id, go0), name = at && IFGames.name(it.id, go0) || it.t;   // a place inside the game: one short game of IF Brain Training, or a class PIN
+    if (at && at.q) it = Object.assign({}, it, { href: it.href + (it.href.indexOf('?') >= 0 ? '&' : '?') + at.q });
+    if (at && at.hash) it = Object.assign({}, it, { href: it.href + at.hash });
+    IFGames.opened(it.id, mode, go0, hubWho());
+    view().innerHTML = '<div class="playbar"><a class="chip" href="' + home + '">← ' + esc(hub ? t('games') : SEC[it.s] ? t(it.s) : t('more')) + '</a><b>' + it.icon + ' ' + esc(name) + '</b><a class="chip" href="' + esc(it.href) + '"' + (window.IF_TG ? '' : ' target="_blank" rel="noopener"') + ' data-gf="1">⛶ Full screen</a></div>' + levelRow(GFAMILY[it.id], it.id) +
       (ACT.play = { id: it.id, t: it.t, t0: Date.now() }, '') +
       '<div class="playwrap" id="pw"><iframe src="' + esc(it.href) + '" title="' + esc(it.t) + '" allow="autoplay; fullscreen; microphone" allowfullscreen></iframe>' +
       '<div class="gfx"><button type="button" id="gx" aria-label="Exit game">✕</button><button type="button" id="gf" aria-label="Full screen">⛶</button></div></div>';
-    document.body.classList.add('playing'); PLAYBACK = '#/' + (SEC[it.s] ? it.s : 'more');
+    document.body.classList.add('playing'); PLAYBACK = home;
     gameFull(view(), window.matchMedia && matchMedia('(max-width:760px), (pointer:coarse) and (max-height:500px)').matches);
   }
   /* Leaving a game never uses history.back(): a game that changes its own page inside the frame adds steps to the
@@ -2294,7 +2306,7 @@
     var set = function (v) { document.body.classList.toggle('game-full', !!v); if (!v && (document.fullscreenElement || document.webkitFullscreenElement)) { try { (document.exitFullscreen || document.webkitExitFullscreen).call(document); } catch (e) {} } };
     var fs = root.querySelector('[data-gf]'); if (fs) fs.onclick = function (e) { e.preventDefault(); set(true); native(); };
     pw.querySelector('#gf').onclick = function () { if (document.fullscreenElement || document.webkitFullscreenElement) set(false); else { set(true); native(); } };
-    pw.querySelector('#gx').onclick = function () { if (document.body.classList.contains('game-full')) set(false); else leaveGame(); };
+    pw.querySelector('#gx').onclick = function () { leaveGame(); };   // one tap leaves the game on every screen
     set(on);
   }
   function vIelts() {
@@ -2328,7 +2340,7 @@
       if (hit(c.title + ' ' + u.title + ' ' + u.topic + ' ' + l.title + ' ' + TYPE[l.type] + ' ' + c.level)) R.lessons.push({ c: c, u: u, ui: ui, l: l });
       (l.words || []).forEach(function (w) { if (hit(w.w + ' ' + w.d + ' ' + (w.ru || ''))) R.words.push({ c: c, u: u, l: l, w: w }); });
     }); }); });
-    IFX_DIR.forEach(function (it) { if (focused() && (it.s === 'archive' || (youngLearner() && !(focusKind()==='kids'?it.tr==='kids':fits(it)&&it.tr!=='business'&&(it.tags||[]).some(function(t){return t==='pet'||t==='ket';}))))) return; if (hit(it.t + ' ' + it.d + ' ' + (it.lv || []).join(' ') + ' ' + (it.tags || []).join(' ') + ' ' + it.s)) R.apps.push(it); });
+    IFX_DIR.forEach(function (it) { if (focused() && (it.s === 'archive' || (youngLearner() && !(focusKind()==='kids'?it.tr==='kids':fits(it)&&it.tr!=='business'&&(it.tags||[]).some(function(t){return t==='pet'||t==='ket';}))))) return; if (hit(it.t + ' ' + (it.was || '') + ' ' + it.d + ' ' + (it.lv || []).join(' ') + ' ' + (it.tags || []).join(' ') + ' ' + it.s)) R.apps.push(it); });
     var html = '<div class="page-h"><div><p class="h-eyebrow">Search</p><h1>“' + esc(q) + '”</h1></div></div>';
     if (R.lessons.length) html += '<div class="res-grp"><h3>Lessons</h3>' + R.lessons.slice(0, 12).map(function (x) { return '<a class="res" href="#/lesson/' + x.c.id + '/' + x.u.id + '/' + x.l.id + '"><i>' + ICONS[x.l.type] + '</i><span><b>' + hl(x.l.title) + '</b><small>' + hl(x.c.title + ' · ' + x.u.title) + '</small></span></a>'; }).join('') + '</div>';
     if (R.words.length) html += '<div class="res-grp"><h3>Words</h3>' + R.words.slice(0, 12).map(function (x) { return '<a class="res" href="#/lesson/' + x.c.id + '/' + x.u.id + '/' + x.l.id + '"><i>🔤</i><span><b>' + hl(x.w.w) + '</b> <small>' + hl(x.w.d) + (x.w.ru ? ' · ' + hl(x.w.ru) : '') + ' — ' + esc(x.c.title) + '</small></span></a>'; }).join('') + '</div>';
@@ -2441,8 +2453,9 @@
       case 'words': return vWords(p[1], p[2] && decodeURIComponent(p[2]), p[3]);
       case 'join': return focused() && mine().length ? focusHome() : mine().length ? vHome() : vOnboard();
       case 'vocab': return vWords();
-      case 'grammar': case 'games': case 'tests': return vSection(p[0]);
-      case 'play': return vPlay(p[1],qs.get('mode'));
+      case 'games': return vSection('games', null, p[1]);
+      case 'grammar': case 'tests': return vSection(p[0]);
+      case 'play': return vPlay(p[1],qs.get('mode'),qs.get('go'));
       case 'ielts': return vIelts();
       case 'articles': return vArticles(p[1]);
       case 'more': return vMore();

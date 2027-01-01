@@ -810,9 +810,9 @@
     var p = ME.profile, m0 = ME.membership || {}, r = role(), student = r !== 'guest', paid = paidActive(p), trial = trialOn(p), tutor = p.track === 'tutor';
     var m = tutor ? Object.assign({}, m0, { plans: m0.teacherPlans || {} }) : m0;
     var tick = function (a) { return '<ul class="plist">' + a.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>'; };
-    var free = ['IF App: the first two units of every course', '3 games a day, at every level (Kart, Block Quest, Skill Games, Grammar Game Centre…)', 'Free placement test', 'Join IF Live games with a PIN', '2 AI practice tests a day', '6 rounds of AI practice a day', 'Notifications on Telegram'];
+    var free = ['IF App: the first two units of every course', '3 games a day, at every level (Kart, Block Quest, Skill Games, Grammar Game Centre…)', 'Free placement test', 'Join IF Multiplayer games with a PIN', '2 AI practice tests a day', '6 rounds of AI practice a day', 'Notifications on Telegram'];
     var full = ['Everything in the free account', 'Every unit of every IF App course', 'Unlimited games', 'All Test Centres: A1–C1, KET, PET, Young Learners, Teens', 'IF App: 12 vocabulary courses with audio and games', 'IELTS Centre: AI marking of Writing and Speaking', 'Unlimited AI tests and AI practice', 'AI study assistant', 'Results saved on your profile'];
-    if (tutor) full = ['Every IF App course and lesson, for you and in class', 'Teaching materials to download free: editable PowerPoint lessons, worksheets, answer keys and student booklets', 'Teach mode: big text for the projector, answers shown when you choose', 'IF Live: host class games with a PIN or QR code, with AI questions', 'All Test Centres and the IELTS lessons, Studio and Speaking Lab', 'Vocabulary, grammar and game banks for every level'];
+    if (tutor) full = ['Every IF App course and lesson, for you and in class', 'Teaching materials to download free: editable PowerPoint lessons, worksheets, answer keys and student booklets', 'Teach mode: big text for the projector, answers shown when you choose', 'IF Multiplayer: host class games with a PIN or QR code, with AI questions', 'All Test Centres and the IELTS lessons, Studio and Speaking Lab', 'Vocabulary, grammar and game banks for every level'];
     var L = plansOf(m), base = L.length ? L[0].per : 0, fp = fromPrice(m);
     var act = ME.activity || null, lost = student && ME.access === 'free', need = act ? act.need : 90;
     var actLine = act ? 'This month so far: ' + (act.score == null ? 'nothing recorded yet' : act.score + '% active') + (act.att.of ? ' · attendance ' + act.att.done + '/' + act.att.of : '') + (act.hw.of ? ' · homework ' + act.hw.pct + '%' : '') + (act.app && act.app.days != null ? ' · app use ' + act.app.days + '/' + act.app.of + ' days' : '') + '.' : '';
@@ -867,7 +867,7 @@
       '<div class="chips">' + (st ? statusChip(st.status) : '') + (st && st.appLevel && window.IFClass ? '<span class="chip2">App level: ' + esc(st.appLevel) + ' ' + esc(IFClass.levelName(st.appLevel)) + '</span>' : '') + (p.goals ? '<span class="chip2">Goal: ' + esc(p.goals) + '</span>' : '') + (p.since ? '<span class="chip2 mute">Member since ' + when(p.since) + '</span>' : '') + '<button class="btn ghost sm" id="editbtn" type="button">✏️ Edit profile</button></div></div></section>';
     if (r === 'student' || r === 'guest') h += joinBand(ME.classes);
     if (r === 'admin') { h += '<div id="todo"></div>'; loadTasks().then(function () { drawTasks(); sxBrief(); }); }
-    if (p.smm && r !== 'admin') h += '<div class="panel wide" style="margin:14px 0"><div class="eyebrow">SMM</div><h2 style="margin:4px 0 6px">Today at IF Academy</h2><p class="small" style="margin:0 0 12px">Every lesson with its teacher and room — to plan filming and posts. Every morning at 08:00 the day\'s lessons also come to you on Telegram, and any change during the day.</p><div class="row" style="gap:8px;flex-wrap:wrap"><a class="btn sm" href="#/calendar">📆 Week calendar</a><a class="btn ghost sm" href="/live/">🎮 IF Live (class games to film)</a><a class="btn ghost sm" href="/#apps">IF App</a></div></div>';
+    if (p.smm && r !== 'admin') h += '<div class="panel wide" style="margin:14px 0"><div class="eyebrow">SMM</div><h2 style="margin:4px 0 6px">Today at IF Academy</h2><p class="small" style="margin:0 0 12px">Every lesson with its teacher and room — to plan filming and posts. Every morning at 08:00 the day\'s lessons also come to you on Telegram, and any change during the day.</p><div class="row" style="gap:8px;flex-wrap:wrap"><a class="btn sm" href="#/calendar">📆 Week calendar</a><a class="btn ghost sm" href="/live/">🎮 IF Multiplayer (class games to film)</a><a class="btn ghost sm" href="/#apps">IF App</a></div></div>';
     if ((r === 'teacher' || r === 'admin') && !(p.smm && r !== 'admin')) { h += '<div id="hrs"><p class="sub"><span class="spin"></span> Loading your hours…</p></div>'; loadHours().then(drawHours); }
     h += accessBand(p);
     if (r === 'student' && !st && p.track !== 'private' && !p.alumni) h += '<div class="banner"><b>We have not found your school record yet.</b> Open Account to check that your phone number is the one you gave IF Academy (yours or your parent\'s). If it still does not match, your teacher can link your account.</div>';
@@ -1160,14 +1160,14 @@
   var SX_NAV = {
     teacher: [
       ['Workday', [['home', 'Today', '⌂'], ['calendar', 'Calendar', '▦'], ['classes', 'My classes', '▤']]],
-      ['Teach', [['classroom', 'Online classroom', '▣'], ['materials', 'Teaching materials', '▱'], ['live', 'IF Live', '▷']]],
+      ['Teach', [['classroom', 'Online classroom', '▣'], ['materials', 'Teaching materials', '▱'], ['live', 'IF Multiplayer', '▷']]],
       ['Review', [['activity', 'Student activity', '↗'], ['results', 'Test results', '✓'], ['tests', 'Test centres', '▧'], ['ielts', 'IELTS Centre', '▥']]],
       ['Support', [['teachers', 'Online teachers', '○'], ['assistant', 'Assistant', '◇']]]
     ],
     manager: [
       ['Workday', [['home', 'Today', '⌂'], ['calendar', 'Calendar', '▦'], ['classes', 'Classes', '▤']]],
       ['Office', [['#/admin/overview', 'Manager workspace', '▣'], ['#/admin/students', 'Student records', '▤'], ['#/admin/attendance', 'Attendance', '✓'], ['#/admin/payments', 'Payments', '₸'], ['#/admin/rem', 'Payment reminders', '◷'], ['#/admin/expense', 'Office expense', '+']]],
-      ['Teach', [['classroom', 'Online classroom', '▣'], ['materials', 'Teaching materials', '▱'], ['live', 'IF Live', '▷']]],
+      ['Teach', [['classroom', 'Online classroom', '▣'], ['materials', 'Teaching materials', '▱'], ['live', 'IF Multiplayer', '▷']]],
       ['Review', [['activity', 'Student activity', '↗'], ['results', 'Test results', '✓'], ['tests', 'Test centres', '▧'], ['ielts', 'IELTS Centre', '▥']]],
       ['Support', [['teachers', 'Online teachers', '○'], ['assistant', 'Assistant', '◇']]]
     ],
@@ -1175,7 +1175,7 @@
       ['Workday', [['home', 'Today', '⌂'], ['calendar', 'Calendar', '▦'], ['classes', 'Classes', '▤']]],
       ['School', [['admin', 'School admin', '▣'], ['#/admin/students', 'Students', '▤'], ['#/admin/attendance', 'Attendance', '✓'], ['#/admin/payments', 'Payments', '₸']]],
       ['Reports', [['bi', 'Business Intelligence', '▥'], ['investor', 'Performance', '↗']]],
-      ['Teach', [['classroom', 'Online classroom', '▣'], ['materials', 'Teaching materials', '▱'], ['live', 'IF Live', '▷']]],
+      ['Teach', [['classroom', 'Online classroom', '▣'], ['materials', 'Teaching materials', '▱'], ['live', 'IF Multiplayer', '▷']]],
       ['Review', [['activity', 'Student activity', '↗'], ['results', 'Test results', '✓'], ['tests', 'Test centres', '▧'], ['ielts', 'IELTS Centre', '▥']]],
       ['Support', [['teachers', 'Online teachers', '○'], ['assistant', 'Assistant', '◇']]]
     ]
@@ -1912,7 +1912,7 @@
       (ok ? (staff() ? 'Free for IF Academy teachers.' : 'Included in your Teacher plan' + (p.paidUntil ? ' (until ' + esc(when(p.paidUntil)) + ')' : '') + ': download as many as you need.') :
         tutor ? 'Free to download with the Teacher plan.' : 'For teachers with the Teacher plan.') + '</p></section>';
     if (!ok) h += '<section class="section"><div class="panel wide"><h2>' + (tutor && trialOn(p) ? 'Downloads open with a paid Teacher plan' : 'Download everything with the Teacher plan') + '</h2><p class="sub">' +
-      (tutor && trialOn(p) ? 'During the free trial you can teach every lesson on screen in IF App. Choose a plan to download the PowerPoints, worksheets and booklets.' : 'The Teacher plan includes every IF App course and lesson for your classes, Teach mode and IF Live, and all these materials to download free.') +
+      (tutor && trialOn(p) ? 'During the free trial you can teach every lesson on screen in IF App. Choose a plan to download the PowerPoints, worksheets and booklets.' : 'The Teacher plan includes every IF App course and lesson for your classes, Teach mode and IF Multiplayer, and all these materials to download free.') +
       '</p><div class="row" style="gap:10px;flex-wrap:wrap"><a class="btn gold" href="' + (tutor ? '#/upgrade' : '/me/#/register/teacher') + '">' + (tutor ? 'Choose a Teacher plan' : 'Get the Teacher plan') + '</a></div></div></section>';
     h += '<section class="section"><div class="chips" style="margin-bottom:14px">' + books.map(function (m) { return '<a class="chip' + (m === cur ? ' on' : '') + '" href="#/materials/' + m.book + '">📘 ' + esc(m.title) + ' · ' + m.decks.length + '</a>'; }).join('') + '</div>';
     if (cur) {
@@ -2113,7 +2113,7 @@
       if (!idx.live[book]) lsSet('ifc:book', book);
       try { history.replaceState(null, '', '#/classroom/' + book); } catch (e) {}
       out.innerHTML = '<div class="libhead">' + cover(book) + '<div><div class="eyebrow">' + esc(GROUPS[groupOf(book)][0]) + '</div><h2>' + esc(bname(book)) + '</h2><p class="small">' + byBook[book].length + ' lessons · ' + (idx.live[book] ? 'interactive, 60 minutes and up to 90. They open in the online room of a class that has this course' : 'slides open here and are not downloadable') + '</p>' +
-        (staff() && COURSEBOOKS[book] ? '<div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap"><a class="btn sm" target="_blank" rel="noopener" href="/a/coursebook/?c=' + book.slice(2) + '">📘 Online coursebook ↗</a><button class="btn ghost sm" id="cbpdf" data-c="' + book.slice(2) + '">⬇ Printable PDF</button><a class="btn ghost sm" target="_blank" rel="noopener" href="/a/block-quest/?course=' + book.slice(2) + '">⛏️ Block Quest</a><a class="btn ghost sm" target="_blank" rel="noopener" href="/live/host/?bank=v-' + book.slice(2) + '">🎮 IF Live</a></div>' : '') + '</div></div>' +
+        (staff() && COURSEBOOKS[book] ? '<div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap"><a class="btn sm" target="_blank" rel="noopener" href="/a/coursebook/?c=' + book.slice(2) + '">📘 Online coursebook ↗</a><button class="btn ghost sm" id="cbpdf" data-c="' + book.slice(2) + '">⬇ Printable PDF</button><a class="btn ghost sm" target="_blank" rel="noopener" href="/a/block-quest/?course=' + book.slice(2) + '">⛏️ Block Quest</a><a class="btn ghost sm" target="_blank" rel="noopener" href="/live/host/?bank=v-' + book.slice(2) + '">🎮 IF Multiplayer</a></div>' : '') + '</div></div>' +
         (REPLACED_BY[book] && byBook[REPLACED_BY[book]] ? '<div class="empty" style="margin:12px 0;text-align:left">These slides and this coursebook are being replaced by <b>' + esc(bname(REPLACED_BY[book])) + '</b> (' + byBook[REPLACED_BY[book]].length + ' lessons ready so far). The course in the IF App stays. <a href="#/classroom/' + REPLACED_BY[book] + '">Open the new lessons →</a></div>' : '') +
         (byBook[book].some(function (d) { return d.ws; }) ? '<div class="empty" style="margin:12px 0;text-align:left">' + MATERIALS.filter(function (m) { return m.book === book; }).map(function (m) { return '<div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:8px">' + matBtn(m.booklet, '📘 Student booklet: all ' + byBook[book].filter(function (d) { return d.ws; }).length + ' worksheets (PDF)') + (mayKeys(m.book) ? matBtn(m.booklet + '-key', '🔑 Answer keys, for teachers (PDF)') : '') + '</div>'; }).join('') + '<b>Worksheets (PDF, to print):</b> ' + byBook[book].filter(function (d) { return d.ws; }).map(function (d) { return '<a href="#" data-mat="' + d.id + '-worksheet">' + esc(d.unit + ' ' + d.title) + '</a>' + (d.wk && mayKeys(book) ? ' (<a href="#" data-mat="' + d.id + '-key">answer key</a>)' : ''); }).join(' · ') + '</div>' : '') +
         '<div class="decks">' + byBook[book].map(function (d) { return deckHTML(d); }).join('') + '</div>' + labHTML(book);
@@ -3400,7 +3400,7 @@
         else R.ch.presence.enter({ teacher: true }).catch(function () {});
         if (!teach) R.ch.presence.enter({ student: true }).catch(function () {});
       } catch (e) { $('#rsync').textContent = 'Live sync is not available right now — students can still follow on the shared screen.'; }
-    } else $('#rsync').textContent = teach ? 'Live sync needs the Ably key (the same one as IF Live).' : '';
+    } else $('#rsync').textContent = teach ? 'Live sync needs the Ably key (the same one as IF Multiplayer).' : '';
     if (teach) {
       // the slide picker: the student's own book first (remembered for this class), search across every book
       var q = $('#rdq'), dl = $('#rdl');

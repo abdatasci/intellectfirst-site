@@ -18,7 +18,7 @@ function setup({member=false,gate=true,kids=false,full=false}={}){
     meLoaded:true,canOpen:()=>gate,esc:x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),
     OLD_IDS:{},VREPL:{},BY:{},setNav:()=>{},S:{},JOIN:'/join/',SEC:{games:{}},t:x=>x,
     view:()=>panel,document:{body:{classList:{add(){}}}},gameFull:()=>{},ACT:{},GLEVELS:{},GFAMILY:{},levelRow:()=>'',myLevel:()=>'',PLAYBACK:'',
-    isFree:()=>false};
+    isFree:()=>false,hubWho:()=>'guest',IFGames:{back:()=>'',inside:()=>'',name:()=>'',opened:()=>{}}};
   vm.createContext(cx);
   vm.runInContext(data,cx);cx.IFX_DIR=cx.window.IFX_DIR;
   vm.runInContext(slice('  var GAME_LIMIT =','  function gamesChip(')+slice('  var GAME_ADVENTURE =','  function itemCard(')+slice('  function vPlay(','  /* Leaving a game'),cx);

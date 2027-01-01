@@ -292,9 +292,9 @@ await step('Games tab: every student app, screen and language; catalogue, Back, 
       await pg.setViewportSize({ width: w, height: h }); const m = `${route || 'app'} ${w}`, tab = pg.locator('.side.nav [data-k="games"]');
       assert.equal(await tab.isVisible(), true, m); assert.equal(await tab.textContent(), 'Games'); await tab.click();
       await pg.waitForSelector('#view .game-grid'); const g = await game(pg);
-      assert.equal(g.h, 'Games', m); assert.equal(g.on, 'games', m); assert.equal(g.over, 0, m + ' sideways'); assert.deepEqual(g.cut, [], m); assert.ok(g.plays.length >= least, m + ' ' + g.plays.length + ' games');
+      assert.equal(g.h, 'Games', m); assert.equal(g.on, 'games', m); assert.equal(g.over, 0, m + ' sideways'); assert.deepEqual(g.cut, [], m); assert.ok(await pg.locator('#view .gh-cat').count() >= 4, m + ' categories'); await pg.click('#view .gh-link'); await pg.waitForSelector('#view .gh-row'); g.plays = (await game(pg)).plays; assert.equal((await game(pg)).over, 0, m + ' all games sideways'); assert.ok(g.plays.length >= least, m + ' ' + g.plays.length + ' games');
       assert.deepEqual(g.plays.filter(x => g.arch.includes(x)), [], m + ' archived games'); if (SHOTS && (w === 1440 || w === 390)) await pg.screenshot({ path: `${SHOTS}/games-${route || 'app'}-${w}.jpg`, type: 'jpeg', quality: 75 });
-      await pg.goBack(); await pg.waitForSelector('#view.if-focus .focus-heading'); assert.equal((await game(pg)).on, 'home', m + ' back');
+      await pg.goBack(); await pg.waitForSelector('#view .gh-cats'); await pg.goBack(); await pg.waitForSelector('#view.if-focus .focus-heading'); assert.equal((await game(pg)).on, 'home', m + ' back');
     }
     await pg.click('.side.nav [data-k="practice"]'); await pg.waitForFunction(() => document.querySelector('.focus-heading h1')?.textContent === 'Practise and play'); assert.equal((await game(pg)).on, 'practice');
     await pg.goto('about:blank'); await pg.goto(at + '#/games'); await pg.waitForSelector('.side.nav [data-k="games"][aria-current]'); assert.equal((await game(pg)).h, 'Games', 'deep link');
