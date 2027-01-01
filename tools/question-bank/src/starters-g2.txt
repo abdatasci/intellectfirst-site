@@ -1,0 +1,130 @@
+@be2|I am, you are|Family & friends
+starters-g-0036|1|My name ___ Ben.|is|are|am
+starters-g-0037|1|I ___ not a baby!|am|is|are
+starters-g-0038|1|The kittens ___ under the bed.|are|is|am
+starters-g-0039|1|Mum and Dad ___ in the car.|are|is|am
+starters-g-0040|2|___ you in the kitchen, Tom?|Are|Is|Am
+starters-g-0041|2|___ your brother at school today?|Is|Are|Am
+starters-g-0042|2|“Is that your doll?” “Yes, it ___.”|is|does|has
+starters-g-0043|2|“Are they your crayons?” “No, they ___.”|aren’t|isn’t|don’t
+starters-g-0044|2|Sam and I ___ hungry.|are|am|is
+starters-g-0045|2|This cake ___ very good!|is|are|am
+starters-g-0046|2|The apples ___ red and the pear is green.|are|is|has
+starters-g-0047|2|I’m Kim, and this ___ my cat.|is|am|are
+starters-g-0048|2|My grandma ___ old. She’s young!|isn’t|aren’t|am not
+starters-g-0049|2|“Who ___ those children?” “They’re my cousins.”|are|is|am
+@have2|have got|Mixed
+starters-g-0050|1|We ___ got a big garden.|have|has|are
+starters-g-0051|1|My sister ___ got brown eyes.|has|have|is
+starters-g-0052|2|___ you got a pencil?|Have|Has|Do
+starters-g-0053|2|___ your dad got a red car?|Has|Have|Is
+starters-g-0054|2|“Has it got a tail?” “Yes, it ___.”|has|is|have
+starters-g-0056|2|A spider ___ got eight legs.|has|have|is
+starters-g-0057|2|A snake ___ got legs.|hasn’t|haven’t|isn’t
+starters-g-0058|2|How many brothers ___ Lucy got?|has|have|is
+starters-g-0059|2|I’ve ___ a new teddy bear.|got|get|have
+starters-g-0060|2|Look at the clown. He’s ___ a red nose.|got|get|have
+@can2|can|Health & sport
+starters-g-0061|1|I can ___ to ten in English.|count|counts|counting
+starters-g-0062|1|Ducks ___ swim very well.|can|are|have
+starters-g-0063|2|A baby ___ ride a bike. It’s too small.|can’t|can|isn’t
+starters-g-0064|2|___ your sister skate?|Can|Is|Has
+starters-g-0065|2|“Can they sing?” “Yes, they ___.”|can|are|do
+starters-g-0066|2|I ___ see the board. I’m sitting behind Tom, and he’s very tall.|can’t|can|haven’t
+starters-g-0067|2|He can ___ and dance.|sing|sings|singing
+starters-g-0068|2|What ___ you draw?|can|are|have
+starters-g-0069|2|My cat can climb trees, but my dog ___.|can’t|can|isn’t
+@prep2|Where is it?|Daily life
+starters-g-0070|1|We’re ___ school. We’re reading a story.|at|on|under
+starters-g-0071|1|There’s a fish ___ the water.|in|on|next
+starters-g-0072|2|My shoes are ___ the bed. I can’t see them. Look down!|under|on|between
+starters-g-0073|2|The cat is ___ the wall. It’s up there in the sun.|on|under|in
+starters-g-0074|2|The lamp is next ___ my bed.|to|of|at
+starters-g-0075|2|The number 5 is ___ 4 and 6.|between|under|on
+starters-g-0076|2|The teacher is in ___ of the board.|front|next|behind
+starters-g-0077|2|The dog is ___ the door. I can see its tail, but I can’t see its head.|behind|on|in
+starters-g-0078|2|I go to bed ___ night.|at|on|under
+starters-g-0079|2|Grandpa is sitting ___ a chair.|on|to|between
+starters-g-0080|2|Come and sit next to ___.|me|I|my
+starters-g-0081|2|Lunch is ___ the kitchen table.|on|to|at the
+starters-g-0082|2|Look ___ this picture!|at|on|in
+starters-g-0083|2|This present is ___ you!|for|at|on
+starters-g-0084|2|I live ___ a flat with my mum and dad.|in|on|under
+@now2|What are they doing?|Daily life
+starters-g-0085|1|I’m ___ a book.|reading|read|reads
+starters-g-0086|2|Mum ___ cooking dinner.|is|are|am
+starters-g-0087|2|I ___ writing my name.|am|is|are
+starters-g-0088|2|Look! The cat ___ drinking milk.|is|are|am
+starters-g-0089|2|Lucy and Ann are ___ to school.|walking|walk|walks
+starters-g-0091|2|What ___ Tom doing?|is|are|does
+starters-g-0092|2|“Is she sleeping?” “No, she ___.”|isn’t|doesn’t|can’t
+starters-g-0093|2|The monkeys are ___ bananas.|eating|eat|eats
+starters-g-0094|2|He isn’t ___ TV. He’s playing.|watching|watch|watches
+starters-g-0095|2|The baby is ___ with her toys.|playing|play|plays
+starters-g-0096|2|“What are you doing?” “I’m ___ a cake.”|making|make|makes
+starters-g-0097|2|Look at that boy! He’s ___ a big hat.|wearing|wear|wears
+starters-g-0098|2|Shh! They’re ___ to the teacher.|listening|listen|listens
+@this2|this, that, these, those|Mixed
+starters-g-0099|1|___ is my friend Anna.|This|These|Those
+starters-g-0100|2|Look at ___ birds in the sky!|those|that|this
+starters-g-0101|2|What’s ___ in your hand?|that|those|these
+starters-g-0102|2|Are ___ your glasses here?|these|this|that
+starters-g-0103|2|___ socks are dirty. Put them here.|Those|That|This
+starters-g-0104|2|I like ___ hat.|this|these|those
+@some|a, an, some, many|Food & drink
+starters-g-0105|1|I’ve got ___ orange.|an|a|two
+starters-g-0106|1|She’s got ___ kite.|a|an|two
+starters-g-0107|2|There’s ___ egg on the table.|an|a|some eggs
+starters-g-0108|2|I’d like ___ milk, please.|some|a|an
+starters-g-0109|2|Can I have ___ grapes, please?|some|a|an
+starters-g-0110|2|How ___ cars can you see?|many|much|old
+starters-g-0111|2|One mouse, two ___.|mice|mouses|mouse
+starters-g-0112|2|One man, two ___.|men|mans|man
+starters-g-0113|2|One foot, two ___.|feet|foots|foot
+starters-g-0114|2|One box, three ___.|boxes|box|boxs
+starters-g-0115|2|One baby, two ___.|babies|babys|baby
+starters-g-0116|2|There’s ___ monster under my bed!|a|an|two
+starters-g-0117|2|There are ___ of books at school.|lots|many|some
+@there|There is, there are|Cities & places
+starters-g-0118|1|There ___ a park next to my house.|is|are|has
+starters-g-0119|2|___ there a clock in your classroom?|Is|Are|Has
+starters-g-0120|2|___ there any shoes in the box?|Are|Is|Have
+starters-g-0121|2|How many children are ___ in the picture?|there|they|these
+starters-g-0122|2|“Is there a dog in the garden?” “Yes, there ___.”|is|are|has
+starters-g-0123|2|There ___ a TV in my bedroom. I watch it in the living room.|isn’t|aren’t|hasn’t
+@my|my, your, his, her|Family & friends
+starters-g-0124|1|I’ve got a cat. ___ cat is black.|My|I|Me
+starters-g-0125|2|You’ve got a new bag. I like ___ bag!|your|you|yours
+starters-g-0126|2|We’ve got a ball. It’s ___ ball.|our|we|us
+starters-g-0127|2|The children are putting on ___ shoes.|their|they|them
+starters-g-0128|2|The dog is eating ___ dinner.|its|it|it’s got
+starters-g-0129|2|Where’s Mum? I can’t see ___.|her|she|his
+starters-g-0130|2|Where’s Dad? I can’t see ___.|him|he|his
+starters-g-0131|2|These are Tom’s toys. They’re ___.|his|him|he
+starters-g-0133|2|We like Mr Green, and he likes ___.|us|we|our
+starters-g-0134|2|I love my toys. I play with ___ every day.|them|they|it
+starters-g-0135|2|“___ is this hat?” “It’s Dad’s.”|Whose|Who|Where
+@do|Do you …?|Food & drink
+starters-g-0136|1|I ___ chicken and rice.|like|likes|liking
+starters-g-0137|2|___ you like bananas?|Do|Are|Have
+starters-g-0138|2|___ your sister like milk?|Does|Do|Is
+starters-g-0139|2|He ___ like fish. He never eats it.|doesn’t|don’t|isn’t
+starters-g-0140|2|My brother ___ cakes. He eats them every day.|loves|love|loving
+starters-g-0141|2|What ___ you want for your birthday?|do|are|have
+starters-g-0142|2|I want ___ a drink.|to have|have|having
+starters-g-0143|2|My dog ___ in a box.|sleeps|sleep|sleeping
+starters-g-0144|2|They ___ football in the park on Sundays.|play|plays|playing
+@quest|Question words|Family & friends
+starters-g-0146|1|“___ is your name?” “I’m Sue.”|What|Who|Where
+starters-g-0147|2|“___ is my bag?” “It’s on the chair.”|Where|Who|What
+starters-g-0148|2|“___ is that boy?” “He’s my cousin.”|Who|Where|How
+starters-g-0149|2|“___ colour is your house?” “It’s white.”|What|Who|How
+starters-g-0150|2|“___ dog is yours, the big one or the small one?”|Which|Who|Where
+starters-g-0151|2|“___ do you spell ‘cat’?” “C-A-T.”|How|Who|Where
+@please|Do this, please|School & study
+starters-g-0152|1|___ up, please. The teacher is here.|Stand|Standing|Stands
+starters-g-0153|2|___ open the window. It’s cold!|Don’t|Not|No
+starters-g-0154|2|Let’s ___ to the park.|go|goes|going
+starters-g-0155|2|Please ___ your name here.|write|writes|writing
+starters-g-0156|2|___ touch that! It’s hot.|Don’t|Isn’t|Can
+starters-g-0157|2|___ me your picture, please.|Show|Shows|Showing

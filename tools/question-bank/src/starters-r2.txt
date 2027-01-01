@@ -1,0 +1,48 @@
+@read2|Little texts|Mixed
+T|My name is Anna. I’m eight. I’ve got a baby brother. His name is Max, and he’s one. He can’t walk, but he can smile!
+starters-r-0010|1|How old is Anna?|Eight|One|Nine
+starters-r-0011|2|What can Max do?|Smile|Walk|Run
+T|This is my bedroom. My bed is next to the window. My toys are in a big green box. There’s a robot on my desk.
+starters-r-0012|1|What colour is the toy box?|Green|Blue|White
+starters-r-0013|2|Where is the robot?|On the desk|In the box|Next to the window
+T|It’s Sunday. Nick is at the beach with his family. Nick is swimming. His sister is making a house in the sand. Mum and Dad are eating ice cream.
+starters-r-0014|1|Where is the family?|At the beach|At school|In the garden
+starters-r-0015|2|Who is in the sea?|Nick|His sister|Mum
+starters-r-0016|2|What are Mum and Dad doing?|Eating ice cream|Swimming|Making a house
+T|Look at my monster! He’s blue and very fat. He’s got three eyes and one leg. He doesn’t eat children. He eats socks!
+starters-r-0017|2|How many legs has the monster got?|One|Three|Two
+starters-r-0018|2|What does the monster like to eat?|Socks|Children|Cakes
+T|Sue has got a brown horse. The horse’s name is Star. Star lives on Grandpa’s farm. Sue rides Star on Saturdays.
+starters-r-0019|1|What is Star?|A horse|A farm|A dog
+starters-r-0020|2|When does Sue ride Star?|On Saturdays|On Sundays|At night
+T|Hi, Lucy! Come to my house today. We can play tennis in the garden. Bring your racket! Love, Kim
+starters-r-0021|2|What game can they play?|Tennis|Football|Cards
+starters-r-0022|2|What does Lucy need?|Her racket|Her ball|Her bike
+T|Mrs Black is a teacher. She’s got twenty children in her class. She’s got long black hair and glasses. The children like her because she’s funny.
+starters-r-0023|1|What’s Mrs Black’s job?|She’s a teacher.|She’s a doctor.|She’s a farmer.
+starters-r-0024|2|Why do the children like her?|She’s funny.|She’s got glasses.|She’s old.
+T|Dan’s ball is in the tree! Dan is small, and he can’t get it. His dad is very tall. “Here you are, Dan,” says Dad.
+starters-r-0025|2|Where was the ball?|In the tree|Under a car|In the house
+starters-r-0026|2|Who gets the ball?|Dad|Dan|Mum
+T|We’ve got a duck, two goats and three sheep on our farm. We haven’t got a cow. My goat is white, and my brother’s goat is black.
+starters-r-0027|2|How many sheep are there?|Three|Two|One
+starters-r-0028|2|Which animal isn’t on the farm?|A cow|A duck|A goat
+starters-r-0029|2|What colour is the brother’s goat?|Black|White|Brown
+T|Alex is wearing a yellow T-shirt, blue shorts and one red shoe. He’s looking for the other shoe. Look! The dog has got it.
+starters-r-0030|2|What colour are Alex’s shorts?|Blue|Yellow|Red
+starters-r-0031|2|Where’s the other shoe?|The dog has got it.|It’s in the box.|Alex is wearing it.
+T|Mum is cooking dinner. We’ve got fish and potatoes today. I don’t like fish, but I love potatoes. My cat loves fish. Good!
+starters-r-0032|2|What’s for dinner?|Fish and potatoes|Meat and rice|Eggs and chips
+starters-r-0033|2|Who can eat the fish?|The cat|The dog|The baby
+T|I’m a small animal. I’m green, and I live near water. I can jump, and I can swim. I eat flies. I say “ribbit”.
+starters-r-0034|2|What am I?|A frog|A duck|A crocodile
+starters-r-0035|2|What do I eat?|Flies|Fish|Bananas
+T|Today is Grace’s birthday. She’s nine. She’s got a new bike from Mum and Dad and a book from Grandma. There’s a big chocolate cake!
+starters-r-0036|1|How old is Grace today?|Nine|Seven|Ten
+starters-r-0037|2|Who is the book from?|Grandma|Mum and Dad|Her teacher
+T|Tony walks to school with his friend Jill. Jill’s house is next to the park. Tony’s house is next to the school!
+starters-r-0038|2|Who does Tony walk with?|Jill|His mum|His dog
+starters-r-0039|2|Whose house is next to the school?|Tony’s|Jill’s|The teacher’s
+T|Bill is in the living room. He’s sitting on the floor with a pencil and some paper. “Look, Mum! It’s you!” he says.
+starters-r-0040|2|What is Bill doing?|Drawing Mum|Reading a book|Watching TV
+starters-r-0041|2|Where is Bill sitting?|On the floor|On the sofa|On the bed

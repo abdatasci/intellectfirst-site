@@ -1,0 +1,19 @@
+@more|More words|Mixed
+starters-v-0252|1|A duck says ___.|quack|moo|woof
+starters-v-0253|1|A cow says ___.|moo|quack|meow
+starters-v-0254|1|You find crabs here.|on the beach|in the bath|in the tree
+starters-v-0255|1|A zebra is black and ___.|white|green|pink
+starters-v-0256|1|This is for your phone and your sweets. It’s in your jeans.|a pocket|a hat|a bed
+starters-v-0257|1|A tiger is orange and ___.|black|blue|green
+starters-v-0258|1|You read this. It’s got a lot of pages.|a book|a ball|a lamp
+starters-v-0259|1|You sit in it on the water and go fishing.|a boat|a bus|a bath
+starters-v-0260|1|A snail has got a house on its ___.|back|foot|ear
+starters-v-0261|1|It’s very big and grey. It lives in a river in Africa.|a hippo|a mouse|a cat
+starters-v-0262|1|Ben’s got a ball and big gloves. He’s in the ___.|goal|bath|tree
+starters-v-0263|1|It’s got strings. You play music on it.|a guitar|a drum|a plane
+starters-v-0264|1|It’s a small animal. It eats bananas and jumps in trees.|a monkey|a fish|an elephant
+starters-v-0265|1|It’s a big car for a lot of things. It’s a ___.|lorry|bike|kite
+starters-v-0266|1|A robot is a ___.|toy|fruit|animal
+starters-v-0267|1|Peas are ___.|green|blue|black
+starters-v-0268|1|Your eyes are on your ___.|face|foot|arm
+starters-v-0269|1|A lamp gives us ___.|light|milk|music

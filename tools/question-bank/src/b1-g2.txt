@@ -1,0 +1,23 @@
+@mix|B1 review|Mixed
+b1-g-0181|2|I’d never go there again, even ___ you paid me.|if|when|though
+b1-g-0182|2|Did you use to ___ a bike to school?|ride|rode|riding
+b1-g-0183|2|There’s someone at the door. ___ you see who it is?|Can|Shall|May
+b1-g-0184|2|She has been learning French ___ she was six.|since|for|from
+b1-g-0185|2|It’s ___ to rain. Take a coat.|likely|probably|maybe
+b1-g-0186|2|He asked me ___ I wanted a drink.|whether|that|what
+b1-g-0187|2|The soup smells ___.|delicious|deliciously|well
+b1-g-0188|2|How ___ have you been to the dentist this year?|many times|much time|long times
+b1-g-0189|2|I saw him ___ the road a minute ago.|crossing|to cross|crossed
+b1-g-0190|2|This is ___ expensive phone I’ve ever bought.|the most|most|the more
+b1-g-0191|2|We’ll have to walk, ___ there are no taxis.|as|so|though
+b1-g-0192|2|I spent two hours ___ for my keys.|looking|to look|look
+b1-g-0193|2|She’s much ___ than she was last week.|happier|more happy than|happy
+b1-g-0194|2|You can come with us if you ___.|like|will like|would like it
+b1-g-0195|2|Ask Marta. She’ll know what ___.|to do|do|doing
+b1-g-0196|2|I haven’t got ___ to wear for the wedding.|anything|nothing|something that
+b1-g-0197|2|The man ___ car was stolen called the police.|whose|who|who’s
+b1-g-0198|2|By the end of the course you ___ able to cook ten dishes.|will be|are|have been
+b1-g-0199|2|My brother’s taller than ___.|I am|I do|mine
+b1-g-0200|2|The room was full of people ___ I didn’t know.|–|which|whose
+b1-g-0201|2|She had ___ finished her lunch when the bell rang.|just|yet|still
+b1-g-0202|2|Please don’t make me ___ that again!|eat|to eat|eating

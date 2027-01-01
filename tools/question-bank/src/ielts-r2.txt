@@ -1,0 +1,51 @@
+@tfng2|True, false or not given|Nature & environment
+T|Bamboo is one of the fastest-growing plants on Earth. Some species can grow almost a metre in a day. Although it looks like a tree, it is in fact a type of grass, and it can be harvested without killing the plant.
+ielts-r-0015|2|“Bamboo is a kind of tree.”|False|True|Not given
+ielts-r-0016|2|“Cutting bamboo kills the plant.”|False|True|Not given
+ielts-r-0017|2|“Bamboo is cheaper than wood.”|Not given|True|False
+T|The night train between the two cities was withdrawn in 2009 because of falling passenger numbers. It returned in 2021 after a campaign by students, and tickets for the first month sold out in three days.
+ielts-r-0018|2|“The train stopped running because too few people used it.”|True|False|Not given
+ielts-r-0019|2|“Students travel on the train at a lower price.”|Not given|True|False
+T|For centuries, sailors believed that a red sky in the evening meant good weather. In regions where weather usually arrives from the west, the saying has some scientific basis. Elsewhere, it is of little use.
+ielts-r-0020|2|“The saying about a red sky is equally reliable everywhere.”|False|True|Not given
+ielts-r-0021|2|“There is some truth in the sailors’ belief.”|True|False|Not given
+T|Hotel guests were asked to reuse their towels. When the card in the bathroom said that most guests in that same room had done so, more people agreed than when the card spoke only about protecting nature.
+ielts-r-0022|2|“People were influenced by what earlier guests had done.”|True|False|Not given
+ielts-r-0023|2|“The hotel saved a large amount of money.”|Not given|True|False
+T|The island’s only school has eleven pupils and two teachers. Once children turn twelve, they take a boat to the mainland on Monday and come home on Friday.
+ielts-r-0024|2|“Older children stay on the mainland during the school week.”|True|False|Not given
+ielts-r-0025|2|“The island school will soon close.”|Not given|True|False
+T|Honey found in ancient tombs was still safe to eat after more than 2,000 years. Honey contains very little water and is naturally acidic, so bacteria cannot easily live in it.
+ielts-r-0026|2|“Honey keeps well partly because it contains little water.”|True|False|Not given
+ielts-r-0027|2|“Ancient people put honey in tombs as food for the dead.”|Not given|True|False
+T|Volunteers who walked for twenty minutes before a creative task produced more ideas than those who sat still. It made no difference whether they walked in a park or on a machine facing a blank wall.
+ielts-r-0028|2|“Walking outdoors gave better results than walking indoors.”|False|True|Not given
+ielts-r-0029|2|“Walking helped people to think of ideas.”|True|False|Not given
+@main2|Main idea, detail and inference|Work & jobs
+T|When a supermarket offered shoppers twenty-four kinds of jam to taste, many stopped to look, but few bought anything. When only six kinds were on the table, fewer people stopped, yet far more of them bought a jar.
+ielts-r-0030|2|What is the main point?|Too much choice can put buyers off.|People dislike jam.|Free samples never work.
+ielts-r-0031|2|What did the larger display do better?|It attracted attention.|It sold more jam.|It cost less.
+T|Many companies now let staff choose their own hours. Supporters point to happier workers and lower costs. Yet some managers admit that they find it harder to build a team when colleagues seldom meet.
+ielts-r-0032|2|What concern is mentioned?|Weaker teamwork|Higher costs|Unhappy staff
+ielts-r-0033|2|Which title fits best?|Flexible hours: gains and a drawback|How to become a manager|Why offices are expensive
+T|Until the 1850s, few people in the city questioned the smell of the river. In the hot summer of 1858, however, it became so strong that politicians could no longer work beside it. Within weeks, money was found for new sewers.
+ielts-r-0034|2|What does the writer suggest about the politicians?|They acted when the problem affected them.|They had always wanted new sewers.|They ignored the smell in 1858.
+ielts-r-0035|2|What happened soon after the hot summer began?|Sewers were paid for.|The river was closed to ships.|Politicians moved to another city.
+T|Learning a musical instrument is often said to make children better at mathematics. The evidence is mixed. Children who take music lessons do score higher, but they also tend to come from homes where parents help with schoolwork.
+ielts-r-0036|2|Why is the writer cautious about the claim?|There may be another explanation for the scores.|Music lessons are too expensive.|The children scored badly in maths.
+ielts-r-0037|2|What do children who take music lessons often have?|Parents who support their learning|Less time for schoolwork|Teachers who prefer maths
+T|The ice hotel is rebuilt every winter from blocks cut out of the frozen river. In spring it melts and flows back to where it came from. No two hotels have ever been the same, as different artists design the rooms each year.
+ielts-r-0038|2|What happens to the hotel in spring?|It returns to the river as water.|It is moved to a colder place.|It is repaired by artists.
+ielts-r-0039|2|Why does the hotel look different every year?|New artists design it.|The river changes its course.|Guests vote for changes.
+T|Crows can recognise individual human faces. In one study, researchers wearing a certain mask caught several birds and then freed them. Years later, crows still shouted at anyone in that mask, including birds too young to have seen the event.
+ielts-r-0040|2|What can we infer about the young crows?|They learned the danger from other crows.|They had been caught too.|They were afraid of all people.
+ielts-r-0041|2|What made the crows angry?|The mask|Loud noises|Other birds
+T|Applicants must hold a degree in any subject and have worked with children for at least one year. A driving licence is an advantage but is not required. Applications received after 1 May will not be considered.
+ielts-r-0042|2|What is essential for this job?|A year of experience with children|A driving licence|A degree in education
+ielts-r-0043|2|What will happen to an application sent on 3 May?|It will be ignored.|It will be read later.|It will cost extra.
+T|Self-checkout machines were expected to cut queues and costs. Shoppers use them, but many shops have found that staff are still needed to help, and that more goods leave without being paid for. A few chains are now removing the machines.
+ielts-r-0044|2|Why are some shops removing the machines?|They brought problems and extra losses.|Customers refused to use them.|The machines were too small.
+ielts-r-0045|2|What did shops hope for at first?|Shorter queues|More staff|Higher prices
+T|The writer kept a strict routine. She rose at five, wrote until noon and never read her work the same day. “The evening,” she said, “is too kind to a bad sentence.”
+ielts-r-0046|2|What did she mean by her remark?|She could judge her writing better later.|She wrote her best sentences at night.|She didn’t like working in bad weather.
+ielts-r-0047|2|When did she do her writing?|In the morning|In the evening|After lunch

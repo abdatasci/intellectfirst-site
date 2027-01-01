@@ -1,0 +1,59 @@
+@trends|Trends|School & study
+O|plummeted|fluctuated|plateaued|soared|peaked|recovered|halved
+ielts-v-0001|2|Sales ___, going up and down every few months.|fluctuated
+ielts-v-0002|2|Ticket sales ___ from 900 to 90 in a week.|plummeted
+ielts-v-0003|2|The price ___ from €10 to €95 in a single year.|soared
+ielts-v-0004|2|The figure ___ at 80%, its highest point, in 2008 and then declined.|peaked
+ielts-v-0005|2|After ten years of growth, numbers ___ and stayed the same until 2020.|plateaued
+ielts-v-0006|2|Production ___, from 60,000 tonnes to 30,000.|halved|!plummeted
+ielts-v-0007|2|A small fall is a ___ decrease.|slight|dramatic|steep|rapid
+ielts-v-0008|2|A sudden, very large rise is a ___ increase.|dramatic|marginal|gradual|slight
+ielts-v-0009|2|“Roughly 50%” means ___ 50%.|approximately|exactly|precisely|at least
+ielts-v-0010|2|Three quarters of the class = the ___ of the class.|majority|minority|half|quarter
+@academic|Academic verbs|School & study
+O|contribute to|result from|consist of|benefit from|cope with|account for|interfere with
+ielts-v-0011|2|Exhaust fumes ___ global warming.|contribute to
+ielts-v-0012|2|Many health problems ___ a poor diet.|result from
+ielts-v-0013|2|Young children ___ regular sleep. It helps them grow.|benefit from
+ielts-v-0014|2|Some workers cannot ___ the pressure and leave.|cope with
+ielts-v-0015|2|Noise can ___ students’ concentration.|interfere with
+@linking|Linking words|School & study
+ielts-v-0016|2|Cars pollute the air. ___, they cause noise.|Furthermore|Nevertheless|In contrast|Otherwise
+ielts-v-0017|2|Some praise zoos; ___, others call them cruel.|by contrast|for example|therefore|in addition
+ielts-v-0018|2|Many jobs are now done by machines. ___, some workers need retraining.|Consequently|Similarly|On the contrary|For instance
+ielts-v-0019|2|Some sports, ___ boxing, can be dangerous.|such as|for example of|like as|so as
+ielts-v-0020|2|___, I believe the advantages outweigh the drawbacks.|To conclude|To begin with|For instance|In contrast to
+@paraphrase|Paraphrase|School & study
+ielts-v-0021|2|Closest in meaning to “crucial”:|essential|cruel|unusual|difficult
+ielts-v-0022|2|Closest in meaning to “the elderly”:|older people|older brothers|ancestors|experts
+ielts-v-0023|2|Closest in meaning to “drawback”:|disadvantage|withdrawal|benefit|delay
+ielts-v-0024|2|Closest in meaning to “affluent”:|wealthy|fluent|generous|modern
+ielts-v-0025|2|Closest in meaning to “to curb”:|to limit|to encourage|to measure|to repeat
+ielts-v-0026|2|Closest in meaning to “widespread”:|common|narrow|recent|dangerous
+ielts-v-0027|2|Closest in meaning to “to tackle a problem”:|to deal with it|to ignore it|to create it|to describe it
+ielts-v-0028|2|Closest in meaning to “scarce”:|in short supply|frightening|very cheap|easy to find
+ielts-v-0029|2|Closest in meaning to “detrimental”:|harmful|helpful|detailed|mental
+ielts-v-0030|2|Closest in meaning to “to enhance”:|to improve|to enter|to reduce|to replace
+ielts-v-0031|2|Closest in meaning to “inhabitants”:|residents|visitors|habits|animals
+ielts-v-0032|2|Closest in meaning to “to deter”:|to discourage|to decide|to attract|to destroy
+@topic|Topic vocabulary|Cities & places
+O|urbanisation|tuition fees|life expectancy|commuting|welfare state|obesity|biodiversity|automation
+ielts-v-0033|2|As more people move to cities, ___ puts pressure on housing.|urbanisation
+ielts-v-0034|2|High ___ stop some young people from going to university.|tuition fees
+ielts-v-0035|2|Better medicine has raised ___ to over 80 in Japan.|life expectancy
+ielts-v-0036|2|Fast food and lack of exercise are linked to childhood ___.|obesity
+ielts-v-0037|2|Rainforests are known for their rich ___: thousands of species in one valley.|biodiversity
+ielts-v-0038|2|___ may replace many factory workers with robots.|Automation|Urbanisation|Commuting|Obesity
+@env|Environment and energy|Nature & environment
+O|emissions|carbon tax|solar panels|irrigation|conservation|overfishing|deforestation
+ielts-v-0039|2|More roofs now have ___ to make electricity from sunlight.|solar panels
+ielts-v-0040|2|Because of ___, some seas have almost no cod left.|overfishing
+ielts-v-0041|2|Farmers in dry areas depend on ___ to water their crops.|irrigation
+ielts-v-0042|2|Electric cars could cut ___ of CO2 in cities.|emissions
+ielts-v-0043|2|A ___ makes companies pay for the pollution they produce.|carbon tax
+@speaking|Speaking phrases|Feelings
+ielts-v-0044|2|To gain time politely, say: “That’s an interesting question. ___.”|Let me think for a moment|I don’t want to answer|Next question, please|Repeat everything
+ielts-v-0045|2|“I’m really ___ on hiking” means that I like it.|keen|sharp|hot|strong
+ielts-v-0046|2|“Once in a while” means ___.|occasionally|every day|never|only once
+ielts-v-0047|2|“I’d have to say that …” introduces ___.|an opinion|an order|a question|a number
+ielts-v-0048|2|“It goes back a long way” means that it ___.|has a long history|is far away|is behind us|returns slowly

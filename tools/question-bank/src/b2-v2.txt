@@ -1,0 +1,84 @@
+@adj|Useful adjectives|Mixed
+O|reluctant|accurate|vague|enormous|subtle|awkward|inevitable|thorough|genuine
+b2-v-0155|2|He was ___ to lend me the car after my last accident.|reluctant
+b2-v-0156|2|Her directions were so ___ that we got lost at once. “It’s somewhere near the river,” she’d said.|vague
+b2-v-0157|2|There was an ___ silence after he forgot his host’s name.|awkward|!enormous
+b2-v-0158|2|This watch isn’t very ___. It loses ten minutes a day.|accurate
+b2-v-0159|2|The doctor gave me a ___ examination that lasted an hour.|thorough
+b2-v-0160|2|Is that a ___ Picasso or a copy?|genuine
+b2-v-0161|2|There’s only a ___ difference between the two colours. You have to look very closely.|subtle
+@verbs|Useful verbs|Mixed
+O|hesitate|persuade|predict|reveal|abandon|obtain|assume|struggle|exceed
+b2-v-0162|2|If you have any questions, don’t ___ to call us.|hesitate
+b2-v-0163|2|I managed to ___ my dad to buy a dog.|persuade
+b2-v-0164|2|Never ___ the speed limit.|exceed
+b2-v-0165|2|The crew had to ___ the sinking ship.|abandon
+b2-v-0166|2|Nobody can ___ the lottery numbers.|predict
+b2-v-0167|2|Many families ___ to pay their heating bills.|struggle
+b2-v-0168|2|The magician refused to ___ how he did the trick.|reveal
+b2-v-0169|2|I saw your coat, so I ___ you were home.|assumed|struggled|persuaded|exceeded
+@phr4|Phrasal verbs 4|Daily life
+b2-v-0170|2|Could you turn ___ the heating? I’m boiling!|down|up|on|over
+b2-v-0171|2|I’ve run ___ of ideas.|out|off|away|down
+b2-v-0172|2|She burst ___ laughing when she saw my hat.|out|up|into|off
+b2-v-0173|2|We’re putting ___ my cousins for a few days while their flat is painted.|up|off|away|out
+b2-v-0174|2|I can’t work ___ how to open this box.|out|up|through|on
+b2-v-0175|2|The fire broke ___ at three in the morning.|out|up|down|in
+b2-v-0176|2|He dropped ___ of college after one term.|out|off|away|down
+b2-v-0177|2|Please fill ___ this form in capital letters.|in|on|up of|at
+b2-v-0178|2|She stood ___ for herself when they insulted her.|up|out|in|over
+b2-v-0179|2|I’ll believe you if you swear not to back ___ at the last minute.|out|up|off with|in
+b2-v-0180|2|He finally got ___ to fixing the tap.|round|over|by|through
+b2-v-0181|2|My ears popped when the plane came ___ to land.|in|out|up|over
+b2-v-0182|2|They named the baby ___ her grandmother.|after|for by|from|with
+b2-v-0183|2|Let’s eat ___ tonight. I don’t feel like cooking.|out|up|in|off
+b2-v-0184|2|The noise died ___ after midnight.|down|over|off with|under
+b2-v-0185|2|I came ___ this old photo while I was cleaning.|across|through|over|up
+@study|Learning and thinking|School & study
+O|memorise|concentrate|curriculum|plagiarism|seminar|dissertation|bilingual|literacy|knowledge
+b2-v-0186|2|I can’t ___ with that music playing.|concentrate
+b2-v-0187|2|She grew up ___, speaking Welsh at home and English at school.|bilingual
+b2-v-0188|2|He copied his essay from the internet and was punished for ___.|plagiarism
+b2-v-0189|2|Actors have to ___ hundreds of lines.|memorise
+b2-v-0190|2|Coding is now part of the primary school ___.|curriculum
+b2-v-0191|2|My final-year ___ is 12,000 words on Irish poetry.|dissertation
+@city|City and transport|Cities & places
+O|congestion|infrastructure|suburb|slum|landmark|toll|vibrant|cosmopolitan|derelict
+b2-v-0192|2|Big Ben is London’s most famous ___.|landmark
+b2-v-0193|2|You have to pay a ___ to use this motorway.|toll
+b2-v-0194|2|A new tram line should reduce traffic ___ in the centre.|congestion
+b2-v-0195|2|It’s a ___ city, with people from every corner of the world.|cosmopolitan
+b2-v-0196|2|The country needs better ___: roads, bridges and power stations.|infrastructure
+b2-v-0197|2|The old factory is ___. Nobody has used it for thirty years.|derelict
+@sport|Sport|Health & sport
+O|sponsor|stamina|warm-up|drawback|endurance|penalty|relegated|underdog|equaliser
+b2-v-0198|2|You need a lot of ___ to run a marathon.|stamina|!endurance
+b2-v-0199|2|Everyone loves it when the ___ beats the champion.|underdog
+b2-v-0200|2|She scored the ___ in the last minute, so it ended 1–1.|equaliser
+b2-v-0201|2|After losing thirty matches, the team was ___ to a lower division.|relegated
+b2-v-0202|2|The referee gave a ___ for the foul.|penalty
+b2-v-0203|2|The team’s ___ pays millions to have its name on their shirts.|sponsor
+@home|Home and objects|Daily life
+O|draughty|leak|mould|plumber|electrician|tenant|insulation|renovate|clutter
+b2-v-0204|2|There’s water all over the floor. We must have a ___.|leak
+b2-v-0205|2|Call a ___. The toilet won’t flush.|plumber
+b2-v-0206|2|The windows don’t close properly, so the room is cold and ___.|draughty
+b2-v-0207|2|They bought an old farmhouse and plan to ___ it themselves.|renovate
+b2-v-0208|2|Black ___ grew on the damp bathroom wall.|mould
+b2-v-0209|2|The ___ in the flat upstairs pays €900 a month.|tenant
+b2-v-0210|2|I threw away ten boxes of ___ and now I can see my desk again.|clutter
+@social2|Relationships|Family & friends
+O|acquaintance|sibling|ex-husband|stepmother|soulmate|in-laws|only child|ancestor
+b2-v-0211|2|She has no brothers or sisters. She’s an ___.|only child
+b2-v-0212|2|We’re not close friends. He’s just an ___ from work.|acquaintance
+b2-v-0213|2|My ___ came here from Ireland in 1846.|ancestors|siblings|soulmates|in-laws
+b2-v-0214|2|My father married again when I was ten, so I have a ___.|stepmother|!sibling
+b2-v-0215|2|We’re spending the holidays with my ___, that is, my wife’s parents.|in-laws
+b2-v-0216|2|They divorced in 2018, but she still talks to her ___.|ex-husband|!in-laws,soulmate
+@verbs2|Ways of doing things|Mixed
+O|glance|stare|glimpse|gaze|peer|sip|gulp|chew|swallow
+b2-v-0217|2|He took a small ___ of the hot tea.|sip|!swallow,gulp
+b2-v-0218|2|It’s rude to ___ at people for a long time.|stare|!gaze,peer,glance
+b2-v-0219|2|Always ___ your food well before you swallow it.|chew
+b2-v-0220|2|She had a quick ___ at her watch and went on talking.|glance|!glimpse
+b2-v-0221|2|I only caught a ___ of the star before the car drove off.|glimpse

@@ -1,0 +1,39 @@
+@data|Describing data|School & study
+ielts-g-0001|2|The figure ___ from 20% in 2000 to 45% in 2010.|rose|has risen|rises
+ielts-g-0002|2|By 2015, sales ___ to nearly double their original level.|had climbed|have climbed|climb
+ielts-g-0003|2|There was a sharp ___ the price of oil in 1973.|rise in|rise of|rising on
+ielts-g-0004|2|The number of visitors ___ steadily over the period.|fell|felt|has fallen down
+ielts-g-0005|2|In 2020, women accounted ___ 60% of graduates.|for|of|to
+ielts-g-0006|2|The proportion of people living alone ___ at 30% between 2005 and 2010.|remained stable|remained stably|was remain
+ielts-g-0007|2|The graph shows ___ energy each country used.|how much|how many|how
+ielts-g-0008|2|Unemployment peaked ___ 12% in 2012.|at|to|on
+ielts-g-0009|2|Rents rose more quickly ___ wages.|than|as|from
+ielts-g-0010|2|Coal use dropped ___ a third, from 45% to 30%.|by|to|in
+ielts-g-0011|2|It is predicted that the population ___ 10 million by 2050.|will reach|reaches|has reached
+ielts-g-0012|2|The chart compares three countries ___ terms of car ownership.|in|by|on
+ielts-g-0013|2|Italy had ___ tourists as Greece: 40 million against 20 million.|twice as many|double of|two times more
+ielts-g-0014|2|The least popular activity was chess, ___ only 3% of the votes.|with|by|at
+ielts-g-0015|2|The two lines ___ in 1995, when both stood at 50%.|crossed|have crossed|were cross
+@process|Describing a process|Technology
+ielts-g-0016|2|First, the beans ___ and dried.|are washed|wash|are washing
+ielts-g-0017|2|The mixture is heated ___ it reaches 90°C.|until|by|during
+ielts-g-0018|2|Once the glass ___, it is crushed.|has been sorted|has sorted|is sorting
+ielts-g-0019|2|The water is then pumped into a tank, ___ it is cleaned.|where|which|what
+ielts-g-0020|2|After ___, the bottles are packed into boxes.|being filled|filling them in|been filled
+ielts-g-0021|2|The next stage ___ adding sugar.|involves|is involved|involving
+@essay|Essay grammar|School & study
+ielts-g-0022|2|___ some people prefer city life, others long for the countryside.|While|Despite|However
+ielts-g-0023|2|It is often argued ___ exams cause too much stress.|that|what|about
+ielts-g-0024|2|Governments should invest more ___ public transport.|in|to|at
+ielts-g-0025|2|There are several reasons ___ this trend.|for|of|to
+ielts-g-0026|2|If schools ___ cookery, children would eat more healthily.|taught|teach|had teach
+ielts-g-0027|2|Not only ___ jobs, but it also harms wildlife.|does tourism threaten|tourism threatens|threatens tourism
+ielts-g-0028|2|One solution would be ___ the tax on sugary drinks.|to increase|increase|to increasing
+ielts-g-0029|2|Many people believe that children ___ be given more freedom.|should|ought|are should
+ielts-g-0030|2|The internet has made ___ easier to work from home.|it|that|this is
+ielts-g-0031|2|Crime has ___ effect on local businesses.|an adverse|adverse|a adversely
+ielts-g-0032|2|The more people cycle, ___ pollution there will be.|the less|the fewer|less
+ielts-g-0033|2|Parents, ___ jobs often keep them away from home, may feel guilty.|whose|who|which
+ielts-g-0034|2|This essay will discuss both views ___ giving my own opinion.|before|while to|until
+ielts-g-0035|2|Had the law ___ earlier, many lives could have been saved.|been changed|changed been|be changed
+ielts-g-0036|2|Air travel is far ___ harmful than rail travel.|more|most|much

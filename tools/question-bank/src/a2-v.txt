@@ -1,0 +1,254 @@
+@phrasal|Phrasal verbs|Mixed
+O|get up|turn off|look after|give up|find out|grow up|put away|throw away|try on|run out of
+a2-v-0001|2|Can you ___ my cat while I’m on holiday?|look after
+a2-v-0002|2|Please ___ your phones. The exam is starting.|turn off|!put away,look after
+a2-v-0003|2|My uncle wants to ___ smoking.|give up
+a2-v-0004|2|You can ___ those old papers. We don’t need them.|throw away|!put away
+a2-v-0005|2|These jeans look nice. I’d like to ___ a pair in my size.|try on
+a2-v-0006|2|I want to be a pilot when I ___.|grow up
+a2-v-0007|2|Buy some milk before we ___ it.|run out of
+a2-v-0008|2|Children, ___ your toys! They’re all over the floor.|put away|!throw away,look after
+a2-v-0009|2|I want to ___ who sent me these flowers.|find out
+@phrasal2|More phrasal verbs|Travel
+O|check in|get off|take off|set off|pick up|come back|go away|slow down
+a2-v-0010|2|I’ll ___ you at the airport at six in my car.|pick up
+a2-v-0011|2|Our plane couldn’t ___ because of the snow.|take off|!set off,check in
+a2-v-0012|2|Let’s ___ early, before there’s a lot of traffic.|set off|!take off,go away,check in,get off
+a2-v-0013|2|We have to ___ at the next stop. The museum is right there.|get off
+a2-v-0014|2|You’re driving too fast! Please ___.|slow down
+a2-v-0015|2|When you arrive at the hotel, you ___ at reception.|check in
+@get|Expressions with get|Mixed
+O|get married|get lost|get better|get wet|get angry|get a job|get on well
+a2-v-0016|2|Take a map so you don’t ___.|get lost
+a2-v-0017|2|Anna and Paul are going to ___ in a small church in May.|get married
+a2-v-0018|2|Stay in bed and you’ll ___ soon.|get better
+a2-v-0019|2|You’ll ___ if you go out without an umbrella.|get wet
+a2-v-0020|2|My brother and I are good friends. We ___.|get on well
+a2-v-0021|2|He finished university and now he wants to ___ at a bank.|get a job
+@makedo|make or do|Work & jobs
+O|make|do
+a2-v-0022|1|I have to ___ the shopping before dinner.|do|make|have
+a2-v-0023|2|Did you ___ any mistakes in the test?|make|do|have
+a2-v-0024|2|Could you ___ me a favour?|do|make|give
+a2-v-0025|2|We need to ___ a decision today.|make|do|put
+a2-v-0026|2|I ___ a lot of exercise in summer.|do|make|play
+a2-v-0027|2|It’s easy to ___ friends at this school.|make|do|find out
+a2-v-0028|2|She’s going to ___ a course in photography.|do|make|follow up
+a2-v-0029|2|Can I ___ a phone call?|make|do|speak
+@food2|Food|Food & drink
+O|spicy|sweet|salty|fresh|frozen|raw|sour
+a2-v-0030|2|This curry is so ___! I need some water!|spicy|!salty
+a2-v-0031|2|Lemons are very ___.|sour|!fresh
+a2-v-0032|2|Sushi is often made with ___ fish. Nobody cooks it.|raw|!fresh,frozen
+a2-v-0033|2|These peas are ___. Take them out of the freezer first.|frozen
+a2-v-0034|2|This bread is still warm. It’s really ___.|fresh|!sweet
+a2-v-0035|2|I can’t drink sea water. It’s too ___.|salty
+@cooking|In the kitchen|Food & drink
+O|boil|fry|bake|mix|cut|peel
+a2-v-0036|2|___ the eggs in hot water for eight minutes.|Boil|Bake|Peel|Cut
+a2-v-0037|2|___ the potatoes to take off the skin.|Peel|Mix|Boil|Fry
+a2-v-0038|2|___ the bread in the oven for forty minutes.|Bake|Boil|Fry|Mix
+a2-v-0039|2|___ the fish in a little oil in a pan.|Fry|Bake|Peel|Mix
+a2-v-0040|2|___ the flour and the sugar together with a spoon.|Mix|Peel|Fry|Cut
+@foodthings|Eating out|Food & drink
+a2-v-0041|2|For my ___ I had soup, and then I had fish as a main course.|starter|dessert|snack|side
+a2-v-0042|2|We left the waiter a five-euro ___ because he was so friendly.|tip|bill|receipt|price
+a2-v-0043|2|“Still or ___ water?” “With bubbles, please.”|sparkling|raw|fizzing up|open
+a2-v-0044|2|The meal was ___! I’m going to ask for the recipe.|delicious|hungry|disgusting|terrible
+a2-v-0045|2|I don’t want a big meal, just a ___, like an apple or some nuts.|snack|dish|dinner|menu
+@house|House and home|Daily life
+O|balcony|ceiling|roof|basement|heating|neighbourhood|rent|landlord
+a2-v-0046|2|There’s a bird on the ___ of our house.|roof|!balcony
+a2-v-0047|2|It’s cold. Let’s put the ___ on.|heating
+a2-v-0048|2|We pay €600 a month ___ for this flat.|rent
+a2-v-0049|2|The man who owns our flat is our ___.|landlord
+a2-v-0050|2|The room under the house is the ___.|basement
+a2-v-0051|2|From our ___ on the fifth floor we can see the sea and eat outside.|balcony
+a2-v-0052|2|The lamp hangs from the ___.|ceiling
+a2-v-0053|2|I love this ___. There are lots of parks and the people are nice.|neighbourhood
+@housework|Housework|Daily life
+a2-v-0054|2|I’ll cook and you can do the ___-up.|washing|cleaning|making|laying
+a2-v-0055|2|He never ___ his bed in the morning.|makes|does|tidies on|puts
+a2-v-0056|2|Can you ___ the floor? There’s juice on it.|clean|iron|lay|wash up
+a2-v-0057|2|I need to ___ this shirt. I can’t wear it like this!|iron|sweep|lay|dust
+a2-v-0058|2|Could you ___ the table? Dinner’s ready.|lay|make|do|put
+a2-v-0059|2|It’s your turn to take the ___ out. The bin is full.|rubbish|recipe|laundry|dishes
+@travel|Travel|Travel
+O|luggage|delay|flight|passport control|boarding pass|customs|gate|abroad
+a2-v-0060|2|You show this at the gate before you get on the plane.|boarding pass
+a2-v-0061|2|There’s a two-hour ___ because of the storm.|delay
+a2-v-0062|2|My ___ to Tokyo was twelve hours long.|flight
+a2-v-0063|2|I’ve only got one small bag, so I don’t have much ___.|luggage
+a2-v-0064|2|She’s never been ___. She’s always lived in her own country.|abroad
+a2-v-0065|2|Go to ___ 15. Your plane leaves from there.|gate
+@places|Places|Cities & places
+O|castle|square|harbour|cathedral|statue|fountain|bridge|ruins
+a2-v-0066|2|A king lived in this ___ on the hill.|castle
+a2-v-0067|2|There are fishing boats in the ___.|harbour
+a2-v-0068|2|There’s a ___ of a famous writer in front of the library. It’s made of stone.|statue
+a2-v-0069|2|Children play in the water of the ___ on hot days.|fountain
+a2-v-0070|2|There’s a market in the main ___ every Saturday.|square|!harbour,ruins,castle
+a2-v-0071|2|Only a few old walls are left. They’re the ___ of a Roman house.|ruins
+@cityadj|Describing places|Cities & places
+O|crowded|modern|noisy|polluted|peaceful|dangerous|historic
+a2-v-0072|2|There are too many people here. It’s very ___.|crowded|!noisy,polluted,dangerous
+a2-v-0073|2|The air is dirty. The city is very ___.|polluted|!dangerous
+a2-v-0074|2|I can’t sleep because this street is so ___.|noisy|!crowded,dangerous,polluted
+a2-v-0075|2|There’s no traffic and you can hear only birds. It’s ___.|peaceful
+a2-v-0076|2|Don’t walk there alone at night. It’s ___.|dangerous|!noisy,crowded
+@shopping|Shopping|Shopping & money
+O|refund|discount|cash|sale|bargain|brand|basket|fitting room
+a2-v-0077|2|The jacket was €100, but I got a 20% ___.|discount
+a2-v-0078|2|These boots were only €15! What a ___!|bargain|!discount
+a2-v-0079|2|The camera didn’t work, so the shop gave me a ___.|refund|!discount,bargain
+a2-v-0080|2|I haven’t got my card, so I’ll pay in ___.|cash
+a2-v-0081|2|You can try the trousers on in the ___.|fitting room
+a2-v-0082|2|What ___ is your phone? Is it a Samsung?|brand
+@money|Money|Shopping & money
+a2-v-0083|2|I’m ___ money to buy a bike. I’ve got €80 already.|saving|spending|paying|costing
+a2-v-0084|2|How much did your trainers ___?|cost|pay|spend|buy
+a2-v-0085|2|Can I ___ ten euros? I’ll pay you back tomorrow.|borrow|lend|earn|save
+a2-v-0086|2|Doctors usually ___ more than waiters.|earn|win|gain up|cost
+a2-v-0087|2|I took some money out of the ___ machine.|cash|bank|note|coin
+a2-v-0088|2|He ___ all his pocket money on sweets.|spends|costs|pays|buys
+@jobs|Work|Work & jobs
+O|interview|salary|colleague|part-time|experience|shift|uniform|staff
+a2-v-0089|2|I have a job ___ tomorrow. I’m going to wear a suit.|interview|!shift
+a2-v-0090|2|She works ___, only on Mondays and Tuesdays.|part-time
+a2-v-0091|2|He works at the desk next to mine. He’s my ___.|colleague
+a2-v-0092|2|The job is interesting, but the ___ is low: only €900 a month.|salary
+a2-v-0093|2|Nurses at our hospital wear a blue ___.|uniform
+a2-v-0094|2|I’m on the night ___ this week, from ten to six.|shift
+a2-v-0095|2|Do you have any ___ of working with children?|experience
+@school|School subjects and study|School & study
+O|geography|chemistry|history|biology|maths|art|physical education
+a2-v-0096|2|You learn about countries, rivers and mountains in ___.|geography
+a2-v-0097|2|You learn about the past in ___.|history
+a2-v-0098|2|You learn about plants and animals in ___.|biology|!geography
+a2-v-0099|2|You do sport in ___.|physical education
+a2-v-0100|2|You mix liquids and watch what happens in ___.|chemistry
+a2-v-0101|2|You draw and paint in ___.|art
+@study|Studying|School & study
+a2-v-0102|2|If you don’t study, you’ll ___ the exam.|fail|pass|miss|lose
+a2-v-0103|2|I need to ___ for my history test tomorrow.|revise|remember|remind|repeat after
+a2-v-0104|2|She got the highest ___ in the class: 98%.|mark|point of|number|note
+a2-v-0105|2|Please hand ___ your homework by Friday.|in|on|up|off
+a2-v-0106|2|I don’t understand this word. Can you ___ it to me?|explain|say|describe on|learn
+a2-v-0107|2|In the classroom, Mr Daly ___ us to work in pairs.|told|said|spoke|explained
+@health|Health|Health & sport
+O|bandage|medicine|prescription|ambulance|allergy|flu|appointment|plaster
+a2-v-0108|2|He’s had an accident! Call an ___!|ambulance
+a2-v-0109|2|I’d like to make an ___ to see Dr Mills on Thursday.|appointment
+a2-v-0110|2|I can’t eat nuts. I have an ___.|allergy
+a2-v-0111|2|Take this ___ to the chemist’s and they’ll give you the tablets.|prescription
+a2-v-0112|2|She’s in bed with ___. She’s got a temperature and everything hurts.|flu|!allergy
+a2-v-0113|2|It’s only a small cut on your finger. Put a ___ on it.|plaster
+@fit|Healthy life|Health & sport
+a2-v-0114|2|I go to the gym because I want to keep ___.|fit|healthy up|sport|strong as
+a2-v-0115|2|You should eat more fruit and vegetables and less ___ food.|fast|quick|speed|rapid
+a2-v-0116|2|He put on ___ over Christmas because he ate so much.|weight|heavy|size|kilo
+a2-v-0117|2|I’m on a ___. I can’t eat any cake.|diet|meal|menu|recipe
+a2-v-0118|2|You should warm ___ before you run.|up|on|in|down
+@sport|Sport|Health & sport
+O|court|pitch|referee|coach|team|race|fan|stadium
+a2-v-0119|2|The ___ blew his whistle and stopped the match.|referee|!coach,fan
+a2-v-0120|2|You play tennis on a ___.|court|!stadium,pitch
+a2-v-0121|2|Eighty thousand people can sit in this ___.|stadium|!court,pitch
+a2-v-0122|2|Our ___ makes us run ten kilometres before every training session.|coach|!referee
+a2-v-0123|2|She ran the ___ in under eleven seconds.|race
+a2-v-0124|2|I’m a big ___ of Liverpool. I watch all their games.|fan
+@nature|Nature|Nature & environment
+O|waterfall|cave|valley|volcano|rainforest|cliff|coast|wave
+a2-v-0125|2|Hot rock and smoke came out of the ___.|volcano
+a2-v-0126|2|We slept in a dark ___ in the mountain, with bats over our heads.|cave
+a2-v-0127|2|The river falls forty metres here. It’s a beautiful ___.|waterfall
+a2-v-0128|2|The village is in a green ___ between two mountains.|valley
+a2-v-0129|2|It’s hot and wet, with thousands of kinds of trees and animals. It’s a ___.|rainforest
+a2-v-0130|2|A big ___ knocked me off my surfboard.|wave
+@environment|Environment|Nature & environment
+a2-v-0131|2|We ___ glass, paper and plastic in different bins.|recycle|repair|replay|rewrite
+a2-v-0132|2|Turn off the lights to ___ energy.|save|spend|waste|keep out
+a2-v-0133|2|Pandas are in ___ because people cut down their forests.|danger|dangerous|trouble with|safety
+a2-v-0134|2|Don’t ___ water! Turn off the tap while you brush your teeth.|waste|save|recycle|use up to
+a2-v-0135|2|Wind and ___ power are clean kinds of energy.|solar|sunny|oil|petrol
+a2-v-0136|2|The climate is ___ and the summers are getting hotter.|changing|moving|travelling|turning off
+@tech|Technology|Technology
+O|download|upload|search|delete|attach|charge|log in|click
+a2-v-0137|2|I need to ___ my phone. It’s only got 3%.|charge|!upload
+a2-v-0138|2|Did you ___ the photo to the email? I can’t see it.|attach|!upload
+a2-v-0139|2|___ on this link to see the video.|Click|Charge|Delete|Attach
+a2-v-0140|2|I ___ all my old messages because my phone was full.|deleted|attached|clicked|charged
+a2-v-0141|2|You need a password to ___.|log in|!upload,download,delete,search
+a2-v-0142|2|You can ___ the app from our website for free.|download|!delete,upload,search
+@personality|Personality|Feelings
+O|generous|patient|honest|selfish|brave|polite|organised|cheerful
+a2-v-0143|2|She never gets angry, even when I ask the same question ten times. She’s very ___.|patient|!polite,cheerful
+a2-v-0144|2|He only thinks about himself. He’s ___.|selfish
+a2-v-0145|2|She always tells the truth. She’s ___.|honest
+a2-v-0146|2|He jumped into the river to save a child. He was so ___.|brave|!generous
+a2-v-0147|2|He always says please and thank you. He’s ___.|polite
+a2-v-0148|2|She buys presents for everybody. She’s very ___.|generous
+a2-v-0149|2|She plans everything and makes lists. She’s ___.|organised
+@feelings|Feelings|Feelings
+O|nervous|disappointed|jealous|proud|embarrassed|lonely|relaxed
+a2-v-0150|2|My hands shake and my heart beats fast before every exam. I’m so ___.|nervous
+a2-v-0151|2|I called my teacher “Mum” and everybody laughed. I was so ___.|embarrassed
+a2-v-0152|2|My daughter won a prize. I’m so ___ of her.|proud|!jealous
+a2-v-0153|2|I wanted a bike, but I got socks. I was ___.|disappointed
+a2-v-0154|2|After a week on the beach with no work and no phone, I felt really ___.|relaxed|!lonely
+a2-v-0155|2|He moved to a new city and doesn’t know anybody. He’s ___.|lonely|!nervous
+@ed-ing|-ed or -ing|Films, music & art
+X|-ing describes the thing · -ed describes how you feel
+a2-v-0156|2|The documentary was so ___ that I fell asleep.|boring|bored|bore
+a2-v-0157|2|I’m ___ in learning to cook.|interested|interesting|interest
+a2-v-0158|2|What an ___ match! Nobody knew who would win.|exciting|excited|excite
+a2-v-0159|2|It’s been a ___ day. I want to go to bed.|tiring|tired|tire
+a2-v-0160|2|We were ___ when we saw the bill. It was €300!|shocked|shocking|shock
+@film|Films, books and music|Films, music & art
+O|plot|character|director|soundtrack|chapter|novel|subtitles|audience
+a2-v-0161|2|I’m reading the last ___ of the book tonight.|chapter
+a2-v-0162|2|I don’t speak French, but I can read the ___ at the bottom of the screen.|subtitles
+a2-v-0163|2|Steven Spielberg is a famous film ___.|director
+a2-v-0164|2|The ___ stood up and clapped at the end of the play.|audience
+a2-v-0165|2|My favourite ___ in the story is the old sailor.|character
+a2-v-0166|2|Her new ___ is 600 pages long. I can’t stop reading it.|novel
+@celebrate|Celebrations|Holidays & celebrations
+O|fireworks|costume|guests|decorations|invitation|candles|gift
+a2-v-0167|2|At midnight we watched the ___ in the sky.|fireworks
+a2-v-0168|2|He went to the party in a pirate ___.|costume
+a2-v-0169|2|She closed her eyes and blew out the ___ on her cake.|candles
+a2-v-0170|2|We put lights and other ___ on the tree.|decorations|!candles
+a2-v-0171|2|We invited two hundred ___ to the wedding.|guests
+a2-v-0172|2|I got an ___ to Leo’s party. It says “Bring your swimsuit!”|invitation
+@wordform|Word building|Mixed
+a2-v-0173|2|She’s a famous ___. She’s written ten books.|writer|writing|write|written
+a2-v-0174|2|Thanks for your ___.|help|helpful|helping of|helped
+a2-v-0175|2|He’s very ___. He hasn’t got any friends in this town yet.|unhappy|happily|happiness|unhappiness
+a2-v-0176|2|That was an amazing ___. Who took the photo?|picture|picturing|photographer|photographic
+a2-v-0177|2|It’s ___ to finish all this in one day!|impossible|unpossible|possibly|possibility
+a2-v-0178|2|He’s a good ___. He’s never had an accident.|driver|driving|drive|driven
+a2-v-0179|3|I need some ___ about the course.|information|informations|inform|informative
+a2-v-0180|3|They had a long ___ about politics.|discussion|discuss|discussing|discussed
+@confuse|Easily confused words|Mixed
+a2-v-0181|2|Can you ___ me to phone the bank? I always forget.|remind|remember|repeat|recall to
+a2-v-0182|2|Don’t ___ your coat on the train.|forget|remember to|miss|lose of
+a2-v-0183|2|I’m ___ forward to the holidays.|looking|seeing|watching|going
+a2-v-0184|2|He ___ me how to use the machine.|showed|said|explained|learned
+a2-v-0185|2|The bank ___ me some money for the car.|lent|borrowed|earned|spent
+a2-v-0186|2|He’s very ___. He goes to the gym every day.|strong|heavy|hard|tough on
+a2-v-0187|3|My flat is on the ground ___.|floor|earth|level of|stage
+a2-v-0188|2|I ___ my family. I haven’t seen them for six months.|miss|lose|forget|need of
+@clothes|Clothes and materials|Shopping & money
+O|leather|wool|cotton|gold|glass|wood|plastic
+a2-v-0189|2|Sheep give us ___ for warm jumpers.|wool
+a2-v-0190|2|These shoes are made of ___. It comes from cows.|leather
+a2-v-0191|2|This T-shirt is 100% ___. It comes from a plant.|cotton
+a2-v-0192|2|My wedding ring is made of ___.|gold
+a2-v-0193|2|Be careful! These bottles are made of ___, so they break easily.|glass
+a2-v-0194|2|The table is made of ___ from an old tree.|wood
+@time|Time expressions|Daily life
+a2-v-0195|2|I see my cousins twice a ___, in January and in July.|year|week|month|day
+a2-v-0196|2|I’ll be there ___ five minutes.|in|after of|since|until
+a2-v-0197|2|We were ___ time for the concert, and we even had time for a coffee.|in|at|by|of
+a2-v-0198|2|I go running every ___ day: Monday, Wednesday, Friday and Sunday.|other|two|second of|next
+a2-v-0199|2|The shop is open ___ 9 pm.|until|since|by to|for

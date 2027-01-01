@@ -5,7 +5,7 @@
 window.IFLook = (function () {
   'use strict';
   var T = window.THREE, C = function (c) { return new T.Color(c); }, uTime = { value: 0 };
-  function canvas(w, h, draw) { var c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); return c; }
+  function canvas(w, h, draw) { var c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d', { willReadFrequently: true }), w, h); return c; }   // kept in ordinary memory: when the browser loses the graphics card, pictures that lived on it come back empty
   function tex(w, h, draw, o) { o = o || {}; var t = new T.CanvasTexture(canvas(w, h, draw)); if (!o.data) t.colorSpace = T.SRGBColorSpace; t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 8; if (o.pixel) t.magFilter = T.NearestFilter; if (o.repeat) t.repeat.set(o.repeat[0], o.repeat[1]); return t; }
 
   /* ---------- materials: the same options as before, drawn with real light and soft reflections ---------- */

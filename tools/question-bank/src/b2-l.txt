@@ -1,0 +1,16 @@
+@recorded|Recorded in the IF audio library|Travel
+A|game.if-world.delayed-delegation.announce.aigerim.e63f8e5c38|Attention, please. This is an announcement for passengers travelling to Lisbon on flight IF 318. Owing to the late arrival of the incoming aircraft, this flight will now leave at 19:15, not at 16:05. Please note that boarding will take place at Gate 1, and not at Gate 3 as previously announced.
+b2-l-0001|2|What caused the change to the flight?|Another plane arrived late.|The weather was bad.|The gate was closed.
+A|game.if-world.delayed-delegation.price.lucia.d03ec6c1ff|I do have one room free until six. The problem is that we only rent it for the whole day, and that's four hundred euros.
+b2-l-0002|2|What is the difficulty with the room?|It can’t normally be booked for a few hours.|It isn’t free until six.|It has no video equipment.
+A|game.if-world.delayed-delegation.ngozi.ngozi.06446706d5|So you're our host. We've been standing here for forty minutes, nobody has told us anything, and I have a video call with my board at four. This really isn't what we were promised.
+b2-l-0003|2|What is Ms Okafor’s main complaint?|They have waited with no information.|The host has talked too much.|Her board has cancelled the call.
+A|game.if-world.drone-rescue.ingrid.ingrid.165ae7ff94|Good timing. I've strapped the battery case to the back of your car. Check the light on it before you set off. If it's red, the battery's flat, so you'll need to stop at the café and use Kofi's fast charger. If it's green, it's fully charged, so take it straight to the control tower. Is that clear?
+b2-l-0004|2|When should the driver go to the control tower?|If the battery is fully charged|If the battery is flat|After stopping at the café in any case
+A|game.if-world.delayed-delegation.extra.lucia.7f59fbad6b|There's just one more thing. There's normally a thirty-euro fee for the video equipment.
+b2-l-0005|2|What does Lucía mention?|An extra charge|A discount|A broken screen
+@waiting|Scripts that still need a recording|Daily life
+S|woman|It’s not that I don’t trust you with the car. It’s just that the last person who borrowed it brought it back without a door.
+b2-l-0006|2|Why is she unwilling to lend the car?|She had a bad experience.|She doesn’t trust anyone in the family.|The car has no door now.
+S|man|We’d planned to launch in March. Then it was June. If it’s ready by Christmas, I’ll eat my hat.
+b2-l-0007|2|What does he believe?|It won’t be ready by Christmas.|It will be ready in June.|It was launched in March.

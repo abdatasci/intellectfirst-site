@@ -1,0 +1,193 @@
+@places2|Places|Cities & places
+flyers-v-0066|2|You wait here for your plane.|the airport|the stadium|the chemist’s
+flyers-v-0067|2|You sleep here when you’re on holiday and not at home.|a hotel|an office|a museum
+flyers-v-0068|2|You go here to watch a big football match.|a stadium|a post office|a university
+flyers-v-0069|2|People work here at desks with computers.|an office|a cave|a stable
+flyers-v-0070|2|The fire engine leaves from here when there’s a fire.|the fire station|the bank|the theatre
+flyers-v-0071|2|You eat a meal here, and a waiter brings it to you.|a restaurant|a factory|a gym
+flyers-v-0072|2|You buy a train ticket and wait for your train here.|a railway station|a castle|a chemist’s
+flyers-v-0073|2|Cars go over the river on this.|a bridge|a path|a corner
+flyers-v-0074|2|You learn to ski here, with a teacher: a ski ___.|school|shop|bus
+flyers-v-0075|2|In a city, tall buildings with fifty floors are called ___.|skyscrapers|tents|caves
+flyers-v-0076|2|It’s dry, hot and full of sand. Camels walk across it.|a desert|a jungle|a stream
+flyers-v-0077|2|The land next to the sea is the ___.|coast|roof|hill
+flyers-v-0078|2|You walk on this in a forest. Cars can’t use it.|a path|a motorway|a lift
+flyers-v-0079|2|Drive to the ___ of the road and turn left.|end|finish line|last
+flyers-v-0080|2|You buy newspapers and magazines at this small shop.|a newsagent’s|a butcher’s|a factory
+flyers-v-0081|2|Excuse me, how do I ___ to the museum?|get|arrive|reach at
+flyers-v-0082|2|London is the ___ of England.|capital|country|village
+flyers-v-0083|2|France and Spain are ___.|countries|cities|oceans
+flyers-v-0084|2|You pay here for your night at the hotel, and you get your key.|at reception|in the lift|on the roof
+@jobs3|Jobs|Work & jobs
+flyers-v-0085|2|This person flies planes.|a pilot|a mechanic|a waiter
+flyers-v-0086|2|This person makes new clothes and draws them first.|a designer|a firefighter|an astronaut
+flyers-v-0087|2|This person plans bridges and machines.|an engineer|a journalist|an actor
+flyers-v-0089|2|This person works in a film or a play.|an actor|a dentist|an engineer
+flyers-v-0090|2|This person runs a company.|a manager|a waiter|a pupil
+flyers-v-0091|2|This person catches thieves.|a police officer|a businesswoman|an artist
+flyers-v-0092|2|This person plays the drums in a band.|a drummer|a painter|a mechanic
+flyers-v-0093|2|This person writes letters and answers the phone in an office.|a secretary|a firefighter|a swimmer
+flyers-v-0094|2|This person drives you to the airport in a yellow car, and you pay.|a taxi driver|a pilot|a tennis player
+flyers-v-0095|2|This person studies stars, animals or the weather, and does experiments.|a scientist|an actor|a waiter
+flyers-v-0096|2|This person is on the news on TV. She reads it to us.|a newsreader|a mechanic|a cook
+flyers-v-0097|2|My mum ___ for a big computer company.|works|jobs|does
+@animals3|Animals|Nature & environment
+flyers-v-0098|2|Dogs and wolves have four of these at the end of their legs.|paws|wings|shells
+flyers-v-0099|2|It’s like a big wild dog. It lives in the forest and howls at night.|a wolf|a swan|a camel
+flyers-v-0100|2|It’s small and has got sharp hair on its back. It makes a ball when it’s afraid.|a hedgehog|a butterfly|an eagle
+flyers-v-0101|2|This insect has a hard body and six legs. Some have a horn.|a beetle|a worm|a tortoise
+flyers-v-0102|2|This insect flies at night. It bites you, and you want to scratch!|a mosquito|a swan|a beetle
+flyers-v-0103|2|It’s long and thin. It lives in the ground, and birds eat it.|a worm|a puppy|an octopus
+flyers-v-0104|2|It’s the fastest cat. It has got black spots.|a cheetah|a polar bear|a camel
+flyers-v-0105|2|It’s the tallest bird. It can’t fly, but it can run very fast.|an ostrich|an eagle|a robin
+flyers-v-0106|2|There are no more dinosaurs. They’re ___.|extinct|asleep|lost
+flyers-v-0107|2|Animals that live in the forest and not with people are ___ animals.|wild|tame|furry pet
+flyers-v-0108|2|A spider catches flies in its ___.|web|cave|cage
+flyers-v-0109|2|Chickens, eagles and ostriches all lay ___.|eggs|milk|wool
+flyers-v-0110|2|My cat is covered in soft, white ___.|fur|feathers|wool leaves
+flyers-v-0111|2|Birds’ bodies are covered in ___.|feathers|fur|leaves
+flyers-v-0112|2|___ like ants and beetles have six legs.|Insects|Reptiles|Birds
+@things2|Things|Daily life
+flyers-v-0114|2|You put this on a letter before you send it.|a stamp|a comb|a torch
+flyers-v-0115|2|You need this for your hair.|a brush|a stamp|a ladder
+flyers-v-0116|2|You wash your hands with water and this.|soap|flour|glue
+flyers-v-0117|2|You need this to stay dry when you walk in the rain.|an umbrella|an envelope|a swing
+flyers-v-0118|2|You climb up this to reach a high window.|a ladder|a rucksack|a pillow
+flyers-v-0119|2|You carry this on your back when you go walking in the hills.|a rucksack|a suitcase on wheels|a shelf
+flyers-v-0121|2|You bake cakes in it.|an oven|a fridge|a drawer
+flyers-v-0122|2|You turn it on, and water comes out.|a tap|a shelf|a torch
+flyers-v-0123|2|You stick paper together with this.|glue|soap|jam
+flyers-v-0124|2|You put your head on this at night.|a pillow|a drawer|a swing
+flyers-v-0125|2|You sit on this in the playground and go up and down through the air.|a swing|a desk|a ladder
+flyers-v-0126|2|You look at the date on this. It hangs on the wall.|a calendar|a mirror|an oven
+flyers-v-0128|2|You write your secret thoughts in this every night.|a diary|a dictionary|a menu
+flyers-v-0129|2|You read this in a restaurant before you choose your food.|a menu|a diary|a map
+flyers-v-0130|2|You put your clothes in this when you travel by plane.|a suitcase|an envelope|a drawer
+flyers-v-0131|2|You eat noodles with these in China.|chopsticks|scissors|stamps
+flyers-v-0132|2|You light this on a birthday cake.|a candle|a torch|a lamp post
+flyers-v-0133|2|This is broken. Put it in the ___.|bin|oven|envelope
+flyers-v-0134|2|Clean the board with this ___, please.|cloth|coin|candle
+@food4|Food|Food & drink
+flyers-v-0135|2|You put a little of this black stuff on your food, and it makes you sneeze!|pepper|sugar|butter
+flyers-v-0137|2|It’s small, sweet and flat. You eat it with a cup of tea.|a biscuit|an olive|a pepper
+flyers-v-0138|2|You put this in tea to make it sweet.|sugar|salt|pepper
+flyers-v-0139|2|You eat this with milk in a bowl in the morning.|cereal|pizza|soup
+flyers-v-0140|2|It’s white, thick and made from milk. You can eat it with fruit.|yoghurt|jam|flour
+flyers-v-0141|2|It’s a small red fruit. People eat it with cream.|a strawberry|a pea|an onion
+flyers-v-0142|2|These vegetables are very small, round and green.|peas|carrots|mushrooms
+flyers-v-0143|2|This looks like a small umbrella, and it grows in the forest. Some are dangerous to eat!|a mushroom|a pea|a strawberry
+flyers-v-0144|2|You eat this small meal between breakfast and dinner when you’re hungry.|a snack|a feast|a recipe
+flyers-v-0145|2|This soup ___ delicious!|tastes|touches|sounds
+flyers-v-0146|2|This tells you how to cook something.|a recipe|a ticket|a receipt
+flyers-v-0147|2|Yuck! This milk is five days old. It’s ___.|bad|fresh|sweet
+@mat2|Made of …|Mixed
+flyers-v-0148|2|Bottles for water are often made of ___.|plastic|wool|flour
+flyers-v-0149|2|Cars and keys are made of ___.|metal|paper|wool
+flyers-v-0150|2|The medal for second place is made of ___.|silver|wood|glass
+flyers-v-0151|2|This box is made of thick brown paper. It’s made of ___.|card|metal|gold
+flyers-v-0152|2|Be careful with this vase! It’s glass, and it ___ easily.|breaks|burns|sings
+@adj3|Describing words|Feelings
+flyers-v-0154|2|He never says “please” or “thank you”. He’s ___.|rude|polite|shy
+flyers-v-0156|2|This chair is so soft! It’s very ___.|comfortable|broken|hard
+flyers-v-0157|2|There’s nobody in the street. It’s ___.|empty|full|noisy
+flyers-v-0158|2|I can’t find a seat. The bus is ___.|full|empty|tidy
+flyers-v-0159|2|Pick up your clothes! Your room is ___.|untidy|tidy|empty
+flyers-v-0160|2|The box is very ___. I can carry it with one finger.|light|heavy|dark
+flyers-v-0161|2|This knife is very ___. Don’t cut your finger!|sharp|soft|round
+flyers-v-0164|2|My little brother broke my new phone. I was very ___.|angry|pleased|proud
+flyers-v-0165|2|She worked hard and won the prize. Her parents were very ___ of her.|proud|afraid|tired
+flyers-v-0166|2|The exam starts in five minutes. I feel ___.|nervous|bored|rich
+flyers-v-0167|2|These animals are very ___. We don’t see them often.|rare|common|usual
+flyers-v-0168|2|The pyramids are ___. People built them more than 4,000 years ago.|ancient|modern|young
+flyers-v-0169|2|The film had a ___ ending. Everyone was laughing and dancing.|happy|horrible|sad
+flyers-v-0172|2|The opposite of “deep” is ___.|shallow|short|narrow
+flyers-v-0173|2|The opposite of “the beginning” is ___.|the end|the middle|the start
+flyers-v-0174|2|I like stories about real people. I don’t like stories about dragons. I like ___ stories.|true|magic|false
+@school3|School|School & study
+flyers-v-0175|2|You draw and paint in this lesson.|art|maths|geography
+flyers-v-0176|2|You run and jump in this lesson.|sport|history|music
+flyers-v-0177|2|You learn how to use a computer in this lesson.|IT|art|history
+flyers-v-0178|2|We made a volcano for our science ___.|project|subject|break
+flyers-v-0179|2|Before the exam, you have to ___.|study|laugh|erase
+flyers-v-0180|2|The teacher put my mark on my test. I ___ it! I’m so happy.|passed|failed|missed
+flyers-v-0181|2|If you don’t know a word, ___ it up in a dictionary.|look|find|get
+flyers-v-0182|2|We have fifteen minutes to play between lessons. It’s our ___.|break|homework|timetable
+flyers-v-0183|2|What time is maths today? Look at the ___.|timetable|menu|calendar page
+flyers-v-0184|2|I made one ___ in the spelling test. I forgot the letter E.|mistake|subject|word off
+flyers-v-0185|2|Mix red and yellow, and ___ what happens.|see|look|watch at
+flyers-v-0186|2|Our school has a football ___. We play against other schools.|team|class|group of
+flyers-v-0187|2|Which language do people speak in Spain?|Spanish|Spain|Spaniard
+flyers-v-0188|2|Which language do people speak in Germany?|German|Germany|Dutch
+@time2|Time|Nature & environment
+flyers-v-0190|2|The warmest season is ___.|summer|winter|autumn
+flyers-v-0191|2|It’s twelve o’clock in the day. It’s ___.|midday|midnight|morning
+flyers-v-0192|2|There are sixty minutes in an ___.|hour|day|second
+flyers-v-0193|2|There are sixty seconds in a ___.|minute|hour|week
+flyers-v-0194|2|What’s another way to say 7.45?|a quarter to eight|a quarter past seven|a quarter to seven
+flyers-v-0195|2|What’s another way to say 3.30?|half past three|half past four|three to thirty
+flyers-v-0196|2|What’s another way to say 9.10?|ten past nine|ten to nine|nine to ten
+flyers-v-0197|2|The day after today is ___.|tomorrow|yesterday|tonight
+flyers-v-0199|2|Which month comes after August?|September|July|October
+flyers-v-0200|2|Which month comes before April?|March|May|February
+flyers-v-0201|2|The ___ of the party is 12th July.|date|day time|hour
+@verbs3|Actions|Mixed
+flyers-v-0202|2|Don’t ___ the bus! It leaves in two minutes.|miss|lose|forget
+flyers-v-0203|2|Could you ___ me your pen for a minute? I’ll give it back.|lend|borrow|sell
+flyers-v-0204|2|Can I ___ your pen? I’ll give it back.|borrow|lend|give
+flyers-v-0205|2|We need to ___ for the school trip. Where’s my rucksack?|pack|build|post
+flyers-v-0206|2|Do you know the answer? Then ___ your hand!|put up|put on|put away
+flyers-v-0207|2|When you leave the room, ___ the light off.|turn|open|close
+flyers-v-0208|2|I’d like to ___ how to play the drums.|learn|teach|know to
+flyers-v-0209|2|Please ___ this letter for me on your way to school.|post|build|knock
+flyers-v-0210|2|I ___ football more than tennis.|prefer|want|would
+flyers-v-0211|2|Did you ___ about my birthday? It was yesterday!|forget|remember|know off
+flyers-v-0212|2|Someone is ___ at the door. Can you open it?|knocking|kicking off|whispering
+flyers-v-0213|2|I’m going to ___ my grandma a nice card for her birthday.|make|do|take
+flyers-v-0214|2|The plane will ___ at the airport at six.|land|swim|park up
+flyers-v-0215|2|The thief ___ the painting from the museum.|stole|won|lent
+flyers-v-0216|2|He ___ the ball over the wall, and it broke a window.|threw|caught|kept
+flyers-v-0217|2|Sit down and ___ your seat belt.|fasten|hang|pull off
+flyers-v-0218|2|Let’s ___ the present in blue paper before the party.|wrap|bake|knock
+flyers-v-0219|2|You ___ like your brother. Are you twins?|look|see|watch
+flyers-v-0220|2|That bag feels heavy. ___ it here, on the floor.|Put|Hang|Throw up
+flyers-v-0221|2|Please ___ your room. There are toys everywhere!|tidy|empty out of|paint
+flyers-v-0222|2|I ___ the soup with a spoon.|stirred|chopped|baked
+flyers-v-0223|2|The girl ___ behind a tree, and her friends couldn’t find her.|hid|found|lost
+flyers-v-0224|2|I can ___ a noise. Is there someone outside?|hear|listen|sound
+flyers-v-0225|2|Can you ___ me the way to the station?|tell|say|speak
+flyers-v-0226|2|In the story, the frog ___ into a prince.|turned|changed to|made
+@tech2|Phones and computers|Technology
+flyers-v-0227|2|To open the program, ___ on this picture.|click|knock|kick
+flyers-v-0228|2|You move this with your hand and click with it. It has an animal’s name.|a mouse|a cat|a bat
+flyers-v-0230|2|You see pictures on this part of the computer.|the screen|the mouse|the keyboard
+flyers-v-0231|2|My phone has no power. I need to ___ it.|charge|wash|post
+flyers-v-0232|2|Don’t tell anyone your password. Keep it ___.|secret|open|broken
+flyers-v-0233|2|You put these on your ears to hear music on the bus.|headphones|sunglasses|gloves
+flyers-v-0234|2|You can’t phone me. My phone is ___.|off|down of|away from
+@space2|Space|Nature & environment
+flyers-v-0235|2|Mars, Venus and Earth are ___.|planets|stars|rockets
+flyers-v-0236|2|It’s a star. It gives us light and heat.|the sun|the moon|Mars
+flyers-v-0237|2|People travel to the moon in this.|a rocket|a helicopter|a submarine
+flyers-v-0238|2|You look at stars with this.|a telescope|a microphone|a torch
+flyers-v-0239|2|The sea is very big. The biggest ones are called ___.|oceans|rivers|streams
+flyers-v-0240|2|Fire and hot rock come out of the top of this mountain.|a volcano|an iceberg|a cave
+flyers-v-0241|2|There was a loud noise and a flash of light in the sky. It was a ___.|storm|rainbow|snowflake
+flyers-v-0242|2|You can’t see in front of you, because there’s a cloud near the ground. It’s ___.|foggy|sunny|windy
+@health2|Health|Health & sport
+flyers-v-0243|2|You put this around your leg when you’ve got a big cut.|a bandage|a belt|a scarf
+flyers-v-0244|2|This takes ill people to hospital very quickly.|an ambulance|a lorry|a tram
+flyers-v-0245|2|She fell off her horse, and she’s got a ___ leg.|broken|breaking|cracked up
+flyers-v-0246|2|Eat well, sleep well and do ___.|exercise|exam|medicine
+flyers-v-0247|2|If you have a stomach-ache, you ___ eat sweets.|shouldn’t|should|must
+flyers-v-0248|2|You kick a ball into this to score.|a goal|a racket|a bat
+flyers-v-0249|2|You need these on your feet to go down a snowy mountain.|skis|skates|flippers
+flyers-v-0250|2|The person who wins the race gets a ___.|medal|bandage|ticket
+flyers-v-0251|2|In this sport you try to be the first person to finish.|a race|chess|yoga
+flyers-v-0252|2|You play this game with kings, queens and horses on a black and white board.|chess|cards|volleyball
+@family3|Family and people|Family & friends
+flyers-v-0253|2|Your mother’s husband is your ___.|father|uncle|grandson
+flyers-v-0254|2|My uncle’s wife is my ___.|aunt|sister|cousin
+flyers-v-0255|2|She’s married. That man is her ___.|husband|wife|nephew
+flyers-v-0256|2|Children between 13 and 19 are ___.|teenagers|adults|babies
+flyers-v-0258|2|The people who live next door are our ___.|neighbours|parents|guests
+flyers-v-0259|2|My name’s Emma Brown. “Brown” is my ___.|surname|first name|nickname

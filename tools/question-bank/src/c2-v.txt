@@ -1,0 +1,142 @@
+@adj1|Rare and precise adjectives|Mixed
+O|ephemeral|ostentatious|laconic|obsequious|innocuous|egregious|quixotic|perfunctory|insidious
+c2-v-0001|2|Fame on the internet is ___; it’s gone by Friday.|ephemeral
+c2-v-0002|2|With its gold taps and marble lions, the villa was absurdly ___.|ostentatious
+c2-v-0003|2|His reply was typically ___: “No.”|laconic
+c2-v-0004|2|The question seemed ___, but it made her go pale.|innocuous
+c2-v-0005|2|He gave the document a ___ glance and signed it.|perfunctory
+c2-v-0006|2|It was a ___ plan to sail round the world in a bathtub.|quixotic
+c2-v-0007|2|The waiter was so ___ that his constant bowing made us uncomfortable.|obsequious
+c2-v-0008|3|High blood pressure is ___: it does its damage slowly and silently.|insidious
+c2-v-0009|3|It was an ___ error, and the surgeon lost his licence.|egregious
+@adj2|Character|Feelings
+O|magnanimous|cantankerous|garrulous|taciturn|sanguine|capricious|indefatigable|supercilious|gregarious
+c2-v-0010|2|He was ___ in victory and praised his opponent at length.|magnanimous
+c2-v-0011|2|The old man was so ___ that the whole village avoided him and his temper.|cantankerous
+c2-v-0012|2|Our ___ taxi driver talked without a break for two hours.|garrulous
+c2-v-0013|2|He’s a ___ man; three words is a long speech for him.|taciturn
+c2-v-0014|2|She remains ___ about her chances, despite the poor polls.|sanguine
+c2-v-0015|2|The king was ___: a favourite one day could be in prison the next.|capricious
+c2-v-0016|2|At ninety she’s still campaigning, an ___ defender of the forest.|indefatigable
+c2-v-0017|3|She raised one eyebrow and gave my shoes a ___ look.|supercilious
+@verb1|Precise verbs|Work & jobs
+O|exonerate|extrapolate|procrastinate|exacerbate|relinquish|galvanise|corroborate|circumvent|obfuscate
+c2-v-0018|2|New DNA evidence could ___ a man who has spent ten years in prison.|exonerate
+c2-v-0019|2|Shouting will only ___ the situation.|exacerbate
+c2-v-0020|2|The founder refused to ___ control of the company.|relinquish
+c2-v-0021|2|I always ___: my essay is due tomorrow and I’ve just cleaned the oven.|procrastinate
+c2-v-0022|2|Can anyone ___ your story? Did anybody see you there?|corroborate
+c2-v-0023|2|They set up a company abroad to ___ the tax rules.|circumvent
+c2-v-0024|2|Her speech managed to ___ the crowd into action.|galvanise
+c2-v-0025|3|The report uses jargon to ___ rather than to explain.|obfuscate
+@noun1|Abstract nouns|Cities & places
+O|juxtaposition|anathema|panacea|conundrum|vestige|catalyst|hubris|dichotomy|epitome
+c2-v-0026|2|Technology is not a ___ for every problem in education.|panacea
+c2-v-0027|2|His arrest was the ___ for weeks of protest.|catalyst
+c2-v-0028|2|She was the ___ of elegance.|epitome
+c2-v-0029|2|The architect enjoys the ___ of old stone and new glass.|juxtaposition
+c2-v-0030|2|How to house everyone without building on farmland is a real ___.|conundrum
+c2-v-0031|2|The idea of retiring is ___ to him; he lives for his work.|anathema
+c2-v-0032|2|The last ___ of the old city wall stands behind the car park.|vestige
+c2-v-0033|3|It was sheer ___ to call the ship unsinkable.|hubris
+@idiom1|Idioms|Mixed
+c2-v-0034|2|He’s been burning the ___ at both ends, and it shows.|candle|match|lamp|paper
+c2-v-0035|2|Selling it now would be killing the ___ that lays the golden eggs.|goose|hen|duck|swan
+c2-v-0036|2|He was caught red-___ with the diamonds in his sock.|handed|faced|eyed|fingered
+c2-v-0037|2|It’s six of one and half a ___ of the other.|dozen|score|ten|pair
+c2-v-0038|2|Don’t look a gift ___ in the mouth.|horse|dog|lion|cow
+c2-v-0039|2|She rules the ___ in that household.|roost|barn|castle|nest
+c2-v-0040|2|His apology didn’t cut any ___ with me.|ice|bread|cake|wood
+c2-v-0041|2|Their promises aren’t worth the ___ they’re written on.|paper|ink|wall|book
+c2-v-0042|2|He’s a dark ___. Nobody expected him to win.|horse|cat|night|sheep
+c2-v-0043|2|You can’t have your ___ and eat it.|cake|bread|pie|meal
+c2-v-0044|2|The project has been a white ___ from the start: huge, costly and useless.|elephant|whale|bear|horse
+c2-v-0045|2|She threw in the ___ after three failed attempts.|towel|sponge up|flag|glove
+c2-v-0046|2|He’s always blowing his own ___.|trumpet|horn section|flute|drum
+c2-v-0047|2|The rumour spread like ___.|wildfire|lightning bolt|water|butter
+c2-v-0048|2|We’ll cross that ___ when we come to it.|bridge|road|river|street
+c2-v-0049|2|That idea is a complete non-___.|starter|beginner|opener|runner
+c2-v-0050|2|She took the wind out of his ___ by agreeing at once.|sails|flags|wings|lungs
+c2-v-0051|2|He was left holding the ___ when his partners vanished.|baby|bag of|cat|door
+c2-v-0052|2|Heads will ___ when this gets out.|roll|fall off|jump|turn over
+c2-v-0053|2|They went through the accounts with a fine-tooth ___.|comb|brush|saw|razor
+@idiom2|Expressions|Family & friends
+c2-v-0054|2|She has a real chip on her ___ about not going to university.|shoulder|back|head|arm
+c2-v-0055|2|I’ve been wracking my ___ for his name all day.|brains|head|mind|nerves
+c2-v-0056|2|He wears his heart on his ___.|sleeve|chest|hand|collar
+c2-v-0057|2|We’re not out of the ___ yet.|woods|forest|jungle|fields
+c2-v-0058|2|He paid lip ___ to equality but hired only his friends.|service|word|talk|tax
+c2-v-0059|2|She’s nobody’s ___; you won’t trick her.|fool|friend|business|child
+c2-v-0060|2|I gave him the benefit of the ___.|doubt|trust|question|chance
+c2-v-0061|2|His nose was put out of ___ when she got the part.|joint|place of|line|face
+c2-v-0062|2|It’s a foregone ___ that she’ll win.|conclusion|ending|decision|result
+c2-v-0063|2|They were at each other’s ___ all evening.|throats|noses|ears|faces
+c2-v-0064|2|He sailed close to the ___ with that joke.|wind|rocks|shore|edge
+c2-v-0065|2|Her comments touched a raw ___.|nerve|skin|bone|muscle
+@coll|Collocations|Mixed
+c2-v-0066|2|The two accounts are ___ opposed.|diametrically|circularly|geometrically|squarely of
+c2-v-0067|2|He’s ___ qualified for the job; in fact, he could run the place.|eminently|imminently|heavily|strongly
+c2-v-0068|2|I ___ regret what I said.|bitterly|sourly|sharply|sweetly
+c2-v-0069|2|It was a ___ miscarriage of justice.|gross|fat|wide|thick
+c2-v-0070|2|He has an ___ thirst for knowledge.|insatiable|insoluble|inseparable|incurably
+c2-v-0071|2|The village lies in ___ isolation at the end of the valley.|splendid|excellent|fantastic|brilliant
+c2-v-0072|2|There is a ___ need for clean water.|dire|deadly|dear|dread
+c2-v-0073|2|She spoke with ___ honesty about her failures.|brutal|hostile|violent|rough
+c2-v-0074|2|Negotiations ___ to a halt.|ground|crushed|rolled up|milled
+c2-v-0075|2|They ___ a compromise after twelve hours of talks.|hammered out|nailed up|screwed on|sawed off
+c2-v-0076|2|He ___ his duties with great care.|discharged|unloaded|released|dismissed
+c2-v-0077|2|The plan has been ___ with difficulties from the outset.|fraught|fought|freighted|frayed
+c2-v-0078|2|His remarks ___ a storm of protest.|provoked|convoked|evoked by|invoked
+c2-v-0079|2|She was ___ to tears by the music.|moved|pushed|pulled|carried
+c2-v-0080|2|There’s a ___ of truth in what he says.|grain|corn|piece|drop
+c2-v-0081|2|The news sent a ___ down my spine.|shiver|shake|tremble|wave
+@phr|Phrasal verbs|Work & jobs
+O|bow out|eke out|ride out|hive off|mull over|fob off|whittle down|sound out|bail out
+c2-v-0082|2|He managed to ___ a living by selling firewood.|eke out
+c2-v-0083|2|After thirty years on stage, she decided to ___ gracefully.|bow out
+c2-v-0084|2|The government had to ___ the banks with public money.|bail out
+c2-v-0085|2|Could you ___ the staff before we announce anything? I’d like to know how they feel.|sound out
+c2-v-0086|2|Take a week to ___ the offer before you decide.|mull over
+c2-v-0087|2|We need to ___ the list from sixty candidates to five.|whittle down
+c2-v-0088|2|Don’t let them ___ with feeble excuses.|fob you off|bow you out|ride you out|mull you over
+c2-v-0089|2|Strong firms will ___ the recession.|ride out
+@wf|Word formation|Mixed
+c2-v-0090|2|His account was ___ detailed; it ran to 900 pages.|exhaustively|exhaustedly|exhaustion|exhausting of
+c2-v-0091|2|The ___ of the crime shocked the nation.|brutality|brutally|brute|brutalise
+c2-v-0092|2|The speech was full of ___ and said nothing new.|platitudes|plateaus|latitudes|attitudes
+c2-v-0093|2|Such an attack was wholly ___; nobody could have foreseen it.|unforeseeable|unforeseeing|foresight|foreseen
+c2-v-0094|2|Her ___ of the great actress had us in stitches.|impersonation|personality|impersonal|personify
+c2-v-0095|2|The contract was declared null and ___.|void|avoid|voided of|voiding
+c2-v-0096|2|He suffers from ___ and never leaves the house.|agoraphobia|agriculture|agronomy|aggregation
+c2-v-0097|2|The two species are almost ___, even to specialists.|indistinguishable|undistinguished|distinguished|distinguishing
+@register|Style and register|Films, music & art
+c2-v-0098|2|“The deceased” is a formal way to refer to someone who has ___.|died|disappeared|divorced|retired
+c2-v-0099|2|“He kicked the bucket” is a very ___ way to say that he died.|informal|formal|polite|legal
+c2-v-0100|2|“Collateral damage” is a euphemism for ___.|civilian deaths|car accidents|bank losses|broken contracts
+c2-v-0101|2|“Between jobs” is a gentle way of saying ___.|unemployed|busy|self-employed|on a trip
+c2-v-0102|2|“Economical with the truth” means ___.|not entirely honest|good with money|very brief|careful with facts
+c2-v-0103|2|“To spend a penny” is an old British way of saying ___.|to go to the toilet|to waste money|to post a letter|to be generous
+@confuse|Fine distinctions|School & study
+c2-v-0104|2|Her talk was ___; every sentence was full of meaning.|pithy|pitiful|pitted|piteous
+c2-v-0105|2|He ___ the rules by parking on the pavement in front of the police.|flouted|flaunted|floated|flounced
+c2-v-0106|2|She ___ her wealth with a new sports car every year.|flaunts|flouts|taunts|flounders
+c2-v-0107|2|The king had to ___ the throne.|abdicate|abrogate|advocate|allocate
+c2-v-0108|2|The committee will ___ a new chairperson in May.|elect|erect|elicit|eject
+c2-v-0109|2|We must be ___ and spend no more than we earn.|prudent|prurient|proud|prudish
+c2-v-0110|2|The questionnaire was designed to ___ honest answers.|elicit|illicit|solicit of|evict
+c2-v-0111|2|He was arrested for selling ___ drugs.|illicit|elicit|implicit|explicit
+c2-v-0112|2|The perfume had a ___ effect on him: he fell asleep.|soporific|terrific|specific|prolific
+c2-v-0113|2|She’s a ___ writer, with ninety novels to her name.|prolific|profligate|proficient|profound
+c2-v-0114|2|His ___ spending left the family in ruin.|profligate|prolific|proficient|provident
+c2-v-0115|2|The critic’s ___ review closed the show in a week.|scathing|scalding|scattering|scaling
+c2-v-0116|2|The two companies plan to ___ next year.|merge|emerge|submerge|immerse
+c2-v-0117|2|They sat in ___ silence, each waiting for the other to speak.|stony|rocky|sandy|muddy
+@society|Power and society|Cities & places
+O|nepotism|gerrymandering|rhetoric|plutocracy|disenfranchised|subsidy|autocrat|red tape|whistle-blower
+c2-v-0118|2|He gave jobs to three cousins and a nephew. It was pure ___.|nepotism
+c2-v-0119|2|It took eleven forms to open a café. The ___ is unbelievable.|red tape
+c2-v-0120|2|The ___ who leaked the files had to leave the country.|whistle-blower
+c2-v-0121|2|The speech was stirring ___, but it contained no actual policy.|rhetoric
+c2-v-0122|2|Farmers rely on a government ___ to stay in business.|subsidy
+c2-v-0123|3|The country is ruled by an ___ who tolerates no opposition.|autocrat
+c2-v-0124|3|A state run by the very rich is a ___.|plutocracy

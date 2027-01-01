@@ -230,3 +230,8 @@ a:focus-visible,button:focus-visible{outline:3px solid #2f80ed;outline-offset:2p
 .kids .plan .ico,.kids .row .ico{width:84px;height:84px;border-radius:16px}.kids .plan b,.kids .row b{font-size:19px}.kids .plan .ico{border:1px solid var(--ln)}
 .caselink{display:flex;align-items:center;justify-content:space-between}.caselink b,.caselink small{display:block}.caselink small{color:var(--gr);font-size:14px;margin-top:2px}.caselink i{font-style:normal;font-size:26px}
 html.inapp .brand{display:none}   /* IF App has its own two buttons in that corner */
+/* kids, inside a word game: the game itself fills the screen, not the headings above it */
+.kids .ifs-how{display:none}.kids .ifs .ifs-title{font-family:var(--h);font-size:20px;margin:0 0 6px}
+.kids .ifs-opts button{min-height:64px;font-size:20px;font-weight:800}.kids .ifs-q{font-size:24px}
+@media (max-width:600px),(max-height:520px){.kids body:has(#wg) .top .brand,.kids body:has(#wg) .lvls,.kids body:has(#wg) .hud .lvl{display:none}.kids body:has(#wg) .hud{padding:6px 10px;margin-bottom:8px}.kids #wg{padding:12px}}
+@media (orientation:landscape) and (max-height:520px){.kids body:has(#wg) .top{display:none}.kids .ifs .ifs-title,.kids .ifs-keys{display:none}.kids body:has(#wg) .hud .gt small{display:none}}

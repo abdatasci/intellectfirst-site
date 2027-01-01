@@ -16,7 +16,7 @@ function setup({member=false,gate=true,kids=false,full=false}={}){
   const cx={window:{},IFX_DIR:null,localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)},day:()=> '2026-12-26',
     access:()=>({member,signed:true}),passInfo:()=>null,fullView:()=>full,kidOnly:()=>kids,mine:()=>kids?['yl:starters']:['ge:B1'],
     meLoaded:true,canOpen:()=>gate,esc:x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),
-    OLD_IDS:{},VREPL:{},BY:{},setNav:()=>{},S:{},JOIN:'/join/',SEC:{games:{}},t:x=>x,
+    OLD_IDS:{},VREPL:{},BY:{},setNav:()=>{},S:{},JOIN:'/join/',SEC:{games:{}},t:x=>x,L10:x=>x,
     view:()=>panel,document:{body:{classList:{add(){}}}},gameFull:()=>{},ACT:{},GLEVELS:{},GFAMILY:{},levelRow:()=>'',myLevel:()=>'',PLAYBACK:'',
     isFree:()=>false,hubWho:()=>'guest',IFGames:{back:()=>'',inside:()=>'',name:()=>'',opened:()=>{}}};
   vm.createContext(cx);

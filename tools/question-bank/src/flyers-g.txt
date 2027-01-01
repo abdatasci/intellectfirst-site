@@ -1,0 +1,45 @@
+@perf|have done|Mixed
+flyers-g-0001|1|I’ve ___ finished my homework. Can I play now?|just|yet|ever
+flyers-g-0003|2|She’s ___ her leg, so she can’t play football.|broken|broke|break
+flyers-g-0004|2|We haven’t had lunch ___.|yet|just|already
+flyers-g-0005|2|He’s lived here ___ 2020.|since|for|in
+flyers-g-0006|2|I’ve known Emma ___ five years.|for|since|from
+flyers-g-0007|2|“Have you seen my torch?” “No, I ___.”|haven’t|didn’t|don’t
+@future|Future|Travel
+flyers-g-0008|1|I’m ___ to visit my uncle tomorrow.|going|go|will
+flyers-g-0009|2|I think it ___ snow tomorrow.|will|is|does
+flyers-g-0010|2|What ___ you going to wear?|are|do|will
+flyers-g-0012|2|If you ___ hungry, eat a sandwich.|are|will be|were
+flyers-g-0013|2|One day people ___ on the moon.|might live|might lives|might to live
+@pastc|was doing|Daily life
+flyers-g-0014|2|I was ___ a shower when the phone rang.|having|have|had
+flyers-g-0015|2|They were playing outside when it ___ to rain.|started|starting|starts
+flyers-g-0016|2|What ___ you doing at six o’clock yesterday?|were|was|did
+flyers-g-0017|2|While I was walking home, I ___ a hedgehog.|saw|see|was see
+@shall|should, could, may|School & study
+flyers-g-0018|2|You look tired. You ___ go to bed.|should|shouldn’t|may not
+flyers-g-0019|2|You ___ eat so many sweets. They’re bad for your teeth.|shouldn’t|should|could
+flyers-g-0020|2|___ I borrow your scissors, please?|May|Shall to|Am
+flyers-g-0021|2|Dad ___ to work late yesterday.|had|must|has
+@quest|Questions and tags|Family & friends
+flyers-g-0022|2|“You’re Sophia’s brother, ___ you?”|aren’t|don’t|isn’t
+flyers-g-0023|2|“It’s cold today, ___ it?”|isn’t|doesn’t|wasn’t
+flyers-g-0024|2|How ___ does it take to get to school?|long|much|many
+flyers-g-0025|2|How ___ is it from here to the castle?|far|long time|much
+flyers-g-0026|2|What does the word “enormous” ___?|mean|means|meaning
+@mix|More grammar|Mixed
+flyers-g-0027|2|This box is made ___ wood.|of|by|in
+flyers-g-0028|2|She speaks English ___ well that I thought she was English.|so|such|too
+flyers-g-0029|2|The soup is ___ hot to eat.|too|enough|very
+flyers-g-0030|2|He isn’t old ___ to drive a car.|enough|too|very
+flyers-g-0033|2|I looked for my key, but I couldn’t find it ___.|anywhere|somewhere|nowhere
+flyers-g-0034|2|My bag isn’t as heavy ___ yours.|as|than|like
+flyers-g-0035|2|The film was ___ exciting than the book.|more|most|much
+flyers-g-0038|2|My jacket is old, ___ it’s still warm.|but|because|so
+flyers-g-0039|2|I was tired, ___ I went to bed early.|so|because|but
+flyers-g-0040|2|She gave ___ a drawing of a dragon.|me|I|my
+flyers-g-0041|2|Both ___ my brothers like chess.|of|from|in
+flyers-g-0042|2|The letter was ___ by a famous king.|written|wrote|writing
+flyers-g-0043|2|“I like snow.” “So ___ I.”|do|am|like
+flyers-g-0044|2|He hurt ___ when he fell.|himself|him|his
+flyers-g-0045|2|Let me ___ your new bike!|see|to see|seeing

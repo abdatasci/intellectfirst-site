@@ -1,0 +1,30 @@
+@media|Public language|Cities & places
+c2-c-0036|2|Headline: “PM’s axe hangs over arts”. What is likely?|Cuts to arts funding|A theatre attack|A new sculpture
+c2-c-0037|2|Headline: “Star in custody battle”. What is the story about?|Parents disputing who raises their child|An actor in prison|A film about police
+c2-c-0038|2|“Mistakes were made.” Why might a politician choose this form?|To avoid saying who made them|To take full responsibility|To correct the grammar
+c2-c-0039|2|“We are currently experiencing a higher than usual volume of calls.” What is the practical message?|You’ll have to wait.|The phone is too loud.|Please call someone else.
+c2-c-0040|2|“Sources close to the actress say …” What does this phrase often hide?|The actress or her agent may have supplied the story.|The reporter lives near her.|The story is a legal document.
+c2-c-0041|2|“Terms and conditions apply.” What should you expect?|Some limits on the offer|A free gift|A longer guarantee
+c2-c-0042|2|“Up to 70% off!” What does this guarantee about any one item?|Very little|A 70% reduction|At least 50% off
+c2-c-0043|2|“Doctors hate this one simple trick.” What kind of text is this?|Clickbait|A medical report|A prescription
+@talk|Advanced conversation|Family & friends
+c2-c-0044|2|“I hate to be the bearer of bad news, but …” Best guess: what comes next?|Something unwelcome|A funny story|A request for news
+c2-c-0045|2|“You didn’t hear it from me.” What does the speaker want?|To keep their role secret|To be asked again|To speak louder
+c2-c-0046|2|“That’s rich, coming from you!” What is being pointed out?|Hypocrisy|Wealth|Generosity
+c2-c-0047|2|“I’ll cut to the chase.” What will the speaker do?|Get straight to the main point|Run after someone|Tell the story from the start
+c2-c-0048|2|“She’s in two minds, and I’m in neither.” What does the second part suggest?|The speaker has no opinion or interest.|The speaker has decided firmly.|The speaker agrees with both.
+c2-c-0049|2|“Horses for courses.” What does this proverb mean?|Different people suit different things.|Everyone should study.|Work hard and you’ll win.
+c2-c-0050|2|“He’s all mouth and no trousers.” What’s he like?|He talks big but does little.|He’s badly dressed.|He’s a quiet worker.
+c2-c-0051|2|“It’s neither here nor there.” What does the speaker mean?|It’s unimportant.|It’s lost.|It’s halfway.
+c2-c-0052|2|“Let’s call a spade a spade.” What does the speaker propose?|Speaking plainly|Doing some gardening|Playing cards
+c2-c-0053|2|“You’ve got me there.” What is the speaker admitting?|They have no answer.|They have been arrested.|They are with you.
+c2-c-0054|2|“He could talk the hind legs off a donkey.” What is he like?|Extremely talkative|Cruel to animals|Hard to understand
+c2-c-0055|2|“I wouldn’t touch it with a bargepole.” What is the advice?|Have nothing to do with it|Handle it gently|Buy it at once
+c2-c-0056|2|“You’re splitting hairs.” What is the accusation?|You’re arguing about tiny differences.|You need a haircut.|You’re dividing the family.
+c2-c-0057|2|“That ship has sailed.” What does the speaker mean?|It’s too late for that now.|The holiday has begun.|The goods are on their way.
+c2-c-0058|2|“It’s a moot point.” What does the speaker usually mean?|It’s open to debate, or no longer matters.|It’s certainly true.|It must be kept silent.
+c2-c-0059|2|“She damned the play with faint praise.” What did her review do?|Seemed positive, but showed she disliked it|Praised it to the skies|Refused to mention it
+c2-c-0060|2|“They’ve kicked it into the long grass.” What have officials done with the report?|Put off dealing with it|Published it|Acted on it at once
+c2-c-0061|2|“I’m playing Cupid.” What is the speaker trying to do?|Bring two people together|Shoot arrows|Act in a play
+c2-c-0062|2|“He’s got the gift of the gab.” What is he good at?|Talking persuasively|Choosing presents|Keeping quiet
+c2-c-0063|2|“Discretion is the better part of valour.” When might someone say this?|When avoiding an unnecessary risk|When attacking first|When telling a secret

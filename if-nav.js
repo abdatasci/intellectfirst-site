@@ -4,8 +4,9 @@
   var embedded = false; try { embedded = window.top !== window.self; } catch (e) { embedded = true; }
   var path = location.pathname.replace(/index\.html$/, '');
   var isHome = path === '' || /^\/(ru|kk|learn)?\/?$/.test(path);   // the homepage and its /ru, /kk and /learn views have their own bottom bar
-  var lang = 'en'; try { lang = localStorage.getItem('if_lang') || 'en'; } catch (e) {}
-  var T = { en: ['Back', 'Home'], ru: ['Назад', 'Главная'], kk: ['Артқа', 'Басты бет'] }[lang] || ['Back', 'Home'];
+  var inApp = /^\/app\//.test(path);   // IF App keeps its own language choice (EN / RU / KK in its header)
+  var lang = 'en'; try { lang = localStorage.getItem(inApp ? 'if.lang' : 'if_lang') || 'en'; } catch (e) {}
+  var TT = { en: ['Back', 'Home'], ru: ['Назад', 'Главная'], kk: ['Артқа', 'Басты бет'] }, T = TT[lang] || TT.en;
 
   var css = document.createElement('style');
   css.textContent =
@@ -57,6 +58,11 @@
       bar.appendChild(kq);
     }
     document.body.appendChild(bar);
+    if (inApp) addEventListener('if:lang', function () {
+      try { T = TT[localStorage.getItem('if.lang')] || TT.en; } catch (e) {}
+      ['.back', '.home'].forEach(function (c, i) { var a = bar.querySelector(c); a.setAttribute('aria-label', T[i]); a.querySelector('span').textContent = T[i]; });
+      document.body.appendChild(bar);
+    });
     /* apps that redraw the whole page (IF App) would remove the buttons: put them back */
     setInterval(function () { if (!document.body.contains(bar)) document.body.appendChild(bar); }, 800);
     bar.querySelector('.back').addEventListener('click', function (e) {

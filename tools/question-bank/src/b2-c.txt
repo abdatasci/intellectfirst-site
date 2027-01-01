@@ -1,0 +1,52 @@
+@discuss|Discussion skills|Work & jobs
+b2-c-0001|2|You want to add something while others are speaking. What’s polite?|Sorry to interrupt, but could I just add something?|Stop talking, it’s my turn.|You’ve said enough now.
+b2-c-0002|2|“I take your point, but surely cost matters too.” What is the speaker doing?|Partly agreeing, then adding a doubt|Agreeing completely|Changing the subject
+b2-c-0003|2|“Could you elaborate on that?” What does the speaker want?|More detail|A shorter answer|A different topic
+b2-c-0004|2|“Let’s agree to disagree.” What does this mean?|We won’t change each other’s minds, so let’s stop.|We finally agree.|Let’s vote on it.
+b2-c-0005|2|“With all due respect, …” What usually comes next?|A disagreement|A compliment|A thank-you
+b2-c-0006|2|“Correct me if I’m wrong, but wasn’t the deadline Monday?” What does the speaker think?|The deadline was Monday.|The deadline was wrong.|They were corrected on Monday.
+b2-c-0007|2|“That’s beside the point.” What does the speaker mean?|It isn’t relevant.|It’s very close.|It’s a good argument.
+b2-c-0008|2|“Where do you stand on nuclear energy?” What is the question about?|Your opinion|Your home|Your job
+@tone|Tone and hidden meaning|Feelings
+b2-c-0009|2|“Oh great, another meeting.” How does the speaker feel?|Annoyed|Excited|Grateful
+b2-c-0010|2|“He’s not exactly a hard worker.” What does the speaker mean?|He’s lazy.|He works very precisely.|He works harder than most.
+b2-c-0011|2|“I wouldn’t say no to a slice of cake.” What does the speaker want?|Some cake|No cake|To say something about the cake
+b2-c-0012|2|“You could have told me!” How does the speaker feel?|Annoyed that nobody told them|Happy to know now|Unsure if they were told
+b2-c-0013|2|“It’s not the end of the world.” What is the speaker trying to do?|Make someone feel better|Give a scientific fact|Describe a place
+b2-c-0014|2|“I can’t say I’m surprised.” What does the speaker mean?|They expected this.|They are shocked.|They can’t speak.
+b2-c-0015|2|“If you say so.” What does the speaker probably feel?|Doubt|Joy|Certainty
+b2-c-0016|2|“She means well.” What is probably true?|She made a mistake, but her intentions were good.|She explained it clearly.|She is a rich woman.
+@formal|Formal and informal|Work & jobs
+b2-c-0017|2|Which sentence fits a formal email?|I am writing to enquire about the position.|I wanna know about that job.|Hey, is the job still going?
+b2-c-0018|2|Which ending fits a letter that begins “Dear Sir or Madam”?|Yours faithfully|Lots of love|Cheers
+b2-c-0019|2|“We regret to inform you that …” What kind of news follows?|Bad news|Good news|An invitation
+b2-c-0020|2|Which is the most polite request to a new client?|Would it be possible to move our meeting?|Move the meeting, OK?|I want another day.
+b2-c-0021|2|A friend writes: “Gimme a shout when ur free.” What should you do?|Contact them when you have time|Shout from the window|Give them something for free
+b2-c-0022|2|“Please find attached …” Where would you read this?|In an email with a document|On a shop door|In a love letter
+@negot|Negotiating and solving problems|Shopping & money
+b2-c-0023|2|“Would you be willing to meet us halfway?” What does the speaker want?|A compromise|A lift to the city|A place to meet
+b2-c-0024|2|“That’s our final offer.” What does it mean?|They won’t go any lower or higher.|They’re just starting.|They want a counter-offer.
+b2-c-0025|2|“I’m afraid that’s out of the question.” What’s the answer?|No|Maybe|Yes
+b2-c-0026|2|Customer: “I’ve been passed from one department to another all morning.” Best reply?|I’m sorry about that. Let me deal with it personally.|You should try another department.|It’s still morning.
+b2-c-0027|2|“We’ll waive the delivery charge.” What happens to the charge?|You don’t have to pay it.|You pay it later.|It goes up.
+b2-c-0028|2|“Can you throw in a case?” the buyer asks. What does the buyer want?|A free case with the product|To throw the case away|A case at full price
+@social|Friends and favours|Family & friends
+b2-c-0029|2|“I owe you one!” What does the speaker mean?|You helped me, so I’ll help you in future.|I need to pay you one euro.|You are number one.
+b2-c-0030|2|“Something’s come up, so I won’t be able to make it.” What’s happening?|The person is cancelling.|The person is climbing.|The person has a new idea.
+b2-c-0031|2|“Don’t mention it.” When do people say this?|When someone thanks them|When something is a secret|When they are angry
+b2-c-0032|2|“You shouldn’t have!” says your friend as she opens your present. What does she mean?|Thank you, how kind!|You made a mistake.|I don’t want it.
+b2-c-0033|2|“I’m all ears.” What does the speaker want you to do?|Tell them|Speak more quietly|Look at their ears
+b2-c-0034|2|“No hard feelings?” What does the speaker hope?|That you’re not angry with them|That you don’t feel cold|That the work is easy
+b2-c-0035|2|“Let’s not get ahead of ourselves.” What’s the advice?|Don’t plan too far before you know more|Walk more slowly|Go first
+@mission|Mission clues: Operation Lost Gallery|Cities & places
+M|heist
+b2-c-0036|2|Security chief: “Had the alarm been switched on, we would have caught them.” What do we know?|The alarm was off.|They were caught.~“Would have caught” means they weren’t.|The alarm rang.~“Had it been switched on” means it wasn’t.
+b2-c-0037|2|Porter: “I was told to deliver the crate to the north entrance, only to find it locked.” Where couldn’t he get in?|At the north entrance|At the south entrance~He was sent to the north one.|Nowhere, he got in~“Only to find it locked” means he was disappointed.
+b2-c-0038|2|Expert: “The signature is genuine, but the frame is far more recent than the canvas.” Which part is not original?|The frame|The signature~“Genuine” means real.|The canvas~The canvas is older than the frame.
+b2-c-0039|2|Informant: “Rumour has it the buyer never turned up.” How sure is the informant?|Not sure; it’s what people are saying|Completely sure~“Rumour has it” is not certain.|Sure that the buyer came~The rumour says the buyer didn’t come.
+b2-c-0040|2|Diary: “M. insisted on carrying the tube himself. He wouldn’t let anyone near it.” What do you suspect?|Something valuable was in the tube.|The tube was very heavy.~Then he would have wanted help.|M. had lost the tube.~He was carrying it.
+b2-c-0041|2|Harbour master: “No vessel has left since the storm warning at noon.” It’s 3 pm. Where is the thieves’ boat?|Still in the harbour|Out at sea since one o’clock~Nothing has left since noon.|Sunk in the storm~Nobody says anything about a sinking.
+b2-c-0042|3|Letter: “I’d sooner burn the map than hand it over to the Baron.” What will the writer do?|Keep it from the Baron at any cost|Give it to the Baron soon~“I’d sooner” means “I’d prefer to”.|Sell it to the Baron~The writer refuses to hand it over.
+b2-c-0043|3|Archivist: “All but two of the letters have been catalogued.” There are twenty letters. How many are in the catalogue?|Eighteen|Two~Two are the ones that are missing.|Twenty~“All but two” means not all.
+b2-c-0044|3|Actor: “If it hadn’t been for the accent, I’d have taken him for a local.” What gave the man away?|The way he spoke|His clothes~Only the accent is mentioned.|His local knowledge~The actor thought he wasn’t a local because of his speech.
+b2-c-0045|3|Note: “Trust the cook, whatever the butler may tell you.” What is the warning?|The butler may lie about the cook.|The cook may lie about the butler.~The note says to trust the cook.|Neither can be trusted.~The cook can.

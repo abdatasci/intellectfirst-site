@@ -1,0 +1,43 @@
+@messages|Short messages|Daily life
+T|Hi Ben! I’m at the supermarket. We need bread and eggs. Do we have any milk? Mum
+a0-r-0001|1|Where is Mum?|At the supermarket|At home|At work
+a0-r-0002|2|What does Mum want to know?|Is there milk at home?|Is Ben hungry?|Is the shop open?
+T|DOLPHIN CAFÉ. Open every day 8 am – 6 pm. Closed on Mondays.
+a0-r-0003|1|You can go to the café on …|Sunday at 10 am|Monday at 10 am|Sunday at 7 pm
+T|Dear Anna, thank you for the book. It’s about a boy and his horse. I read it every night in bed. Love, Zoe
+a0-r-0004|1|What is the present?|A book|A horse|A bed
+a0-r-0005|2|When does Zoe read?|In the evening|In the morning|At school
+T|LOST! My cat Mimi. She’s small and white. She has one black foot. Please phone 555 3018.
+a0-r-0006|1|What colour is Mimi?|White, with a black foot|Black, with a white foot|All white
+a0-r-0007|2|What do you do if you see Mimi?|Call the number|Write an email|Take her to school
+@people|People|Family & friends
+T|My name is Omar. I’m from Egypt but I live in Germany. I’m a taxi driver. My wife, Heba, is a nurse. We have a son. He’s four.
+a0-r-0008|1|Where does Omar live now?|In Germany|In Egypt|In a taxi
+a0-r-0009|1|What’s Heba’s job?|She’s a nurse.|She’s a driver.|She’s a teacher.
+a0-r-0010|2|How many children do they have?|One|Two|Four
+T|This is my friend Lena. She’s tall and she has red hair. She plays basketball on Tuesdays and Thursdays. She doesn’t like football.
+a0-r-0011|1|When does Lena play basketball?|Two days a week|Every day|At the weekend
+a0-r-0012|2|What is true about Lena?|She has red hair.|She’s short.|She loves football.
+T|Grandpa gets up at five. He has tea and feeds his chickens. In the afternoon he sleeps for an hour. In the evening he plays chess with me.
+a0-r-0013|1|What does Grandpa do in the afternoon?|He sleeps.|He plays chess.|He feeds the chickens.
+a0-r-0014|2|What does Grandpa do first?|He gets up early.|He plays chess.|He sleeps for an hour.
+@places|Places|Cities & places
+T|My town is small. There’s a school, a park and two shops. There isn’t a cinema. We go to the city for films.
+a0-r-0015|1|What is NOT in the town?|A cinema|A park|A school
+a0-r-0016|2|Why do they go to the city?|To see films|To go to school|To buy food
+T|HOTEL SUN. Rooms: 40 euros. Breakfast: 6 euros. Free wi-fi. No pets, please.
+a0-r-0017|2|You want a room and breakfast. How much is it?|46 euros|40 euros|6 euros
+a0-r-0018|2|What can’t you take to this hotel?|A dog|A phone|A laptop
+T|My room is on the second floor. There’s a bed, a desk and a big window. I can see the river from my bed. My guitar is under the desk.
+a0-r-0019|1|Where is the guitar?|Under the desk|On the bed|Near the window
+a0-r-0020|2|What can the writer see from the bed?|The river|The street|The school
+@routines|Days and food|Food & drink
+T|On Saturdays we make pizza at home. Dad makes the bread, I cut the tomatoes, and my sister puts cheese on top. Mum doesn’t cook on Saturdays. She reads!
+a0-r-0021|1|Who cuts the tomatoes?|The writer|Dad|The sister
+a0-r-0022|2|What does Mum do on Saturdays?|She reads.|She makes bread.|She cuts cheese.
+T|Monday: maths, English, sport. Tuesday: English, music, art. Wednesday: maths, history, sport.
+a0-r-0023|1|Which day has music?|Tuesday|Monday|Wednesday
+a0-r-0024|2|You need your sports shoes on …|Monday and Wednesday|Tuesday|Monday and Tuesday
+T|It’s winter. It’s minus ten and it’s snowing. Alina is wearing a hat, a coat and big boots. She’s happy because there’s no school today.
+a0-r-0025|1|What’s the weather like?|Cold and snowy|Hot and sunny|Warm and wet
+a0-r-0026|2|Why is Alina happy?|She isn’t at school.|She has new boots.|It’s summer.

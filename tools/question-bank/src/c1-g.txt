@@ -1,0 +1,129 @@
+@inversion|Inversion|Mixed
+c1-g-0001|2|Rarely ___ such dedication in someone so young.|have I seen|I have seen|I did see
+c1-g-0002|2|No sooner ___ down than the doorbell rang.|had she sat|she had sat|did she sat
+c1-g-0003|3|Not until the following morning ___ the extent of the damage.|did we realise|we realised|we did realise
+c1-g-0004|2|Under no circumstances ___ this door.|are you to open|you are to open|you open
+c1-g-0005|3|On no account ___ left unattended.|must children be|children must be|must be children
+c1-g-0006|3|Only by working through the night ___ to finish on time.|were they able|they were able|they could be able
+c1-g-0007|3|So loud ___ that the windows shook.|was the explosion|the explosion was|it was the explosion
+c1-g-0008|3|Such ___ her determination that nobody dared to argue.|was|had|did
+c1-g-0009|2|Nowhere else in the world ___ find a view like this.|will you|you will|do you will
+c1-g-0010|3|Seldom ___ asked for his opinion.|is he|he is|does he
+@cond|Advanced conditionals|Mixed
+c1-g-0011|2|___ I known about the strike, I’d have taken the bus.|Had|If|Should
+c1-g-0012|2|___ you change your mind, the offer still stands.|Should|Would|Had
+c1-g-0013|3|___ it not for your support, I’d have given up long ago.|Were|Was|If
+c1-g-0014|2|But ___ his quick thinking, we’d all have been killed.|for|with|because
+c1-g-0015|2|I’ll go along with it, ___ that we review it in June.|on condition|in condition|under condition of
+c1-g-0016|3|If you ___ just wait here a moment, I’ll fetch the manager.|will|had|should to
+c1-g-0017|3|If she’s to pass, she ___ a miracle.|’ll need|needed|would have needed
+c1-g-0018|2|Take the main road; ___ you’ll be stuck behind tractors all day.|otherwise|unless|if so
+c1-g-0019|3|He wouldn’t be in this mess now if he ___ to us.|’d listened|listens|would listen
+@modal|Modality and speculation|Cities & places
+c1-g-0020|2|He ___ well have forgotten. He often does.|may|must|should
+c1-g-0021|3|She ___ have been more helpful. She did everything for us!|couldn’t|mustn’t|needn’t
+c1-g-0022|2|You ___ have gone to all that trouble, but thank you!|needn’t|couldn’t|mustn’t
+c1-g-0023|2|There’s every ___ that the deal will go through.|likelihood|likely|chance of
+c1-g-0024|3|I ___ as well go home; nobody needs me here.|might|should|could be
+c1-g-0025|2|The parcel is ___ to have been lost in transit.|likely|probable|possible
+c1-g-0026|3|They were ___ to have signed yesterday, but the lawyer fell ill.|due|about|bound for
+c1-g-0027|2|He’s ___ to be furious when he finds out. No doubt about it.|bound|about|obliged
+c1-g-0028|3|That ___ be the postman; he always comes about now.|will|shall|is to
+@passive|Passive and reporting|Technology
+c1-g-0029|2|The statue is thought ___ in the fourth century.|to have been carved|to have carved|being carved
+c1-g-0030|2|There ___ to be a secret tunnel under the castle.|is said|says|is saying
+c1-g-0031|3|She narrowly escaped ___ by a taxi.|being run over|to be run over|having run over
+c1-g-0032|3|He resents ___ left out of the decision.|having been|to have been|have been
+c1-g-0033|2|It has yet to ___ whether the drug is safe.|be proved|prove|been proved
+c1-g-0034|2|The proposal was ___ down by the committee.|voted|being voted|vote
+c1-g-0035|3|The minister is alleged ___ bribes for years.|to have been taking|having taken|that he took
+@part|Participle clauses|Travel
+c1-g-0036|2|___ all his money, he had to walk home.|Having lost|Having been lost|Being lost
+c1-g-0037|2|___ in 1720, the house has survived two fires.|Built|Building|Having built
+c1-g-0038|3|___ permitting, the race will start at noon.|Weather|If weather|As weather
+c1-g-0039|2|The lecture over, the students ___ out into the sunshine.|poured|pouring|having poured
+c1-g-0040|2|He lay on the grass, his hat ___ over his eyes.|pulled|pulling|was pulled
+c1-g-0041|3|With everyone ___ at once, I couldn’t hear a word.|talking|talked|to be talking
+c1-g-0042|2|Generally ___, people underestimate how long things take.|speaking|spoken|to speaking
+@cleft|Cleft sentences and emphasis|Feelings
+c1-g-0043|2|___ surprised me most was her honesty.|What|That|Which
+c1-g-0044|2|It wasn’t ___ midnight that we finally got through.|until|before of|since
+c1-g-0045|2|The reason ___ I’m calling is to apologise.|why|because|for
+c1-g-0046|3|All ___ is a bit of peace and quiet.|I want|what I want|that I want it
+c1-g-0047|3|What he did ___ the whole thing up.|was make|was made|made
+c1-g-0048|2|It was only then ___ I understood.|that|when that|which
+@subj|Subjunctive and formal structures|Work & jobs
+c1-g-0049|2|The board insisted that he ___ immediately.|resign|resigns to|to resign
+c1-g-0050|2|It is essential that every child ___ access to clean water.|have|having|to have
+c1-g-0051|2|I’d sooner you ___ smoke in here.|didn’t|don’t|wouldn’t to
+c1-g-0052|3|Be that ___ it may, we still need an answer.|as|how|what
+c1-g-0053|3|If need ___, we’ll work through the weekend.|be|is|will
+c1-g-0054|2|Far be it from me ___ you how to run your life.|to tell|telling|tell
+@relc|Relative clauses|Films, music & art
+c1-g-0055|2|The speed ___ she learns is astonishing.|at which|in which|which
+c1-g-0056|2|He made several promises, none of ___ he kept.|which|them|that
+c1-g-0057|2|She thanked the nurses, without ___ help she would have died.|whose|which|who
+c1-g-0058|3|There are a number of cases ___ this rule doesn’t apply.|where|which|what
+c1-g-0059|3|He arrived at noon, ___ point the meeting had already ended.|by which|at what|on that
+c1-g-0060|2|Whoever ___ this must have been a genius.|designed|has design|did they design
+@nounc|Verb patterns|Mixed
+c1-g-0061|2|I can’t imagine him ___ to such a plan.|agreeing|to agree|agreed
+c1-g-0062|2|She was tempted ___ the letter without reading it.|to burn|burning|burn
+c1-g-0063|2|He was on the verge of ___ when help arrived.|giving up|to give up|give up
+c1-g-0064|2|They tried to talk me into ___ shares.|buying|to buy|buy
+c1-g-0065|3|I’d appreciate ___ if you kept this to yourself.|it|that|–
+c1-g-0066|2|We found ___ impossible to get a straight answer.|it|that|this is
+c1-g-0067|2|He made ___ clear that he was not interested.|it|that|him
+c1-g-0068|3|She’s not one ___ easily.|to give up|giving up|gave up
+c1-g-0069|2|I don’t object to ___ asked, but I do object to being ignored.|being|be|have been to
+c1-g-0070|2|He has a tendency ___ things too seriously.|to take|of taking to|taking
+@tense|Time and tense|Travel
+c1-g-0071|2|It’s the first time in months that we ___ all together.|’ve been|are being|were
+c1-g-0072|2|I ___ on giving you a lift, but my car won’t start.|’d planned|’ve plan|planned to
+c1-g-0073|3|He ___ to have been the greatest player of his generation, but injury ended his career.|was|would|had
+c1-g-0074|3|I was ___ to say something when he interrupted me.|about|due|going for
+c1-g-0075|2|By next March, she ___ here for a decade.|will have been living|will live|has been living
+c1-g-0076|2|Ever since the accident, he ___ terrified of driving.|has been|was|is being
+c1-g-0077|3|I had hoped ___ you there, but you’d already gone.|to see|seeing|see
+@link|Cohesion|Work & jobs
+c1-g-0078|2|She accepted the post, ___ with some reservations.|albeit|although of|despite
+c1-g-0079|2|The plan is risky. ___, it’s the only one we have.|That said|In that|Said that
+c1-g-0080|2|Prices have risen, ___ wages have stood still.|whereas|despite|nevertheless
+c1-g-0081|2|He’s hardly spoken to me since, ___ alone apologised.|let|leave it|much
+c1-g-0082|2|___ his age, he’s remarkably fit.|Given|Giving|To give
+c1-g-0083|3|___ much I admire her, I couldn’t work with her.|However|As|Although
+c1-g-0084|3|Try ___ he might, he couldn’t open the jar.|as|like|if
+c1-g-0085|2|The road was closed; ___, we had to turn back.|consequently|subsequently to|conversely
+c1-g-0086|2|You should apologise, if only ___ the sake of the children.|for|in|on
+c1-g-0087|3|The food was poor, ___ to mention the service.|not|no|without
+@prep|Prepositions|Mixed
+O|in|on|at|of|for|to|with|from|under|beyond
+c1-g-0088|2|The matter is ___ investigation.|under
+c1-g-0089|2|He was acting ___ behalf of his client.|on
+c1-g-0090|2|The building was damaged ___ repair and had to be demolished.|beyond
+c1-g-0091|2|She’s ___ the point of tears.|on|in|under
+c1-g-0092|2|The film falls short ___ expectations.|of
+c1-g-0093|2|He was exempt ___ paying tax.|from
+c1-g-0094|2|She’s totally indifferent ___ criticism.|to
+c1-g-0095|2|The decision is ___ keeping with our policy.|in
+c1-g-0096|2|This law dates ___ the Middle Ages.|from
+c1-g-0097|2|He’s ill at ease ___ strangers.|with
+c1-g-0098|2|We are ___ no obligation to accept.|under
+c1-g-0099|2|I’m ___ a loss to explain it.|at
+c1-g-0100|2|It’s ___ no means certain that they’ll win.|by|in|of
+c1-g-0101|2|She did it ___ of kindness, not for money.|out|because|from out
+c1-g-0102|2|The new rules come ___ force on Monday.|into|to|in the
+@art|Determiners and quantity|Nature & environment
+c1-g-0103|2|There’s precious ___ we can do about it now.|little|few|less
+c1-g-0104|2|Quite a ___ people have complained.|few|little|many
+c1-g-0105|3|Many ___ evening we sat by the fire.|an|the|of
+c1-g-0106|2|Every ___ of the money was spent.|bit|piece|deal
+c1-g-0107|3|He’s ___ of an expert on mushrooms.|something|somewhat|some
+c1-g-0108|2|The vast ___ of voters stayed at home.|majority|most|number
+c1-g-0109|2|Not ___ single person offered to help.|a|the|any
+@comp|Comparison|Mixed
+c1-g-0110|2|The situation is ___ more complicated than it appears.|infinitely|very|too much
+c1-g-0111|2|This is easily ___ book I’ve read all year.|the most absorbing|most absorbing|a more absorbing
+c1-g-0112|3|I’m not ___ interested in the money as in the experience.|so much|as more|more
+c1-g-0113|2|It’s ___ as easy as it looks.|not nearly|nearly not|near not
+c1-g-0114|2|She’s every bit ___ talented as her brother.|as|so|more

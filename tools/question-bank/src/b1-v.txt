@@ -1,0 +1,216 @@
+@phr1|Phrasal verbs 1|Mixed
+O|put off|carry on|turn down|turn up|break down|bring up|give in|set up|call off|look into
+b1-v-0001|2|If it rains, we’ll have to ___ the match. There’ll be no game at all.|call off
+b1-v-0002|2|The salary was too low, so I decided to ___ the job offer.|turn down|!look into
+b1-v-0003|2|Don’t ___ going to the dentist. Go today!|put off
+b1-v-0004|2|Even though he was tired, he decided to ___ working until midnight.|carry on
+b1-v-0005|2|She wants to ___ her own business selling handmade soap.|set up
+b1-v-0006|2|It’s hard to ___ three children on your own.|bring up
+b1-v-0007|2|My old car might ___ on the motorway.|break down
+b1-v-0008|2|The police promised to ___ the problem and find the cause.|look into
+@phr2|Phrasal verbs 2|Family & friends
+O|get on with|look up to|fall out with|make up|split up|get over|let down|take after|go out with
+b1-v-0009|2|I really ___ my grandfather. I want to be like him.|look up to|!take after
+b1-v-0010|2|After their argument, it took them a week to ___ and be friends again.|make up
+b1-v-0011|2|You ___ your mother. You’ve got the same smile.|take after
+b1-v-0012|2|It took me months to ___ the flu.|get over
+b1-v-0013|2|I’m counting on you, so please don’t let me ___!|down|up|off|out
+b1-v-0014|2|I don’t want to ___ my sister over money. We haven’t spoken since Monday.|fall out with|!let down
+b1-v-0015|2|Do you ___ your new flatmates? Are they nice?|get on with|!go out with
+@phr3|Phrasal verbs 3|Travel
+O|drop off|get away|pull over|run into|speed up|end up|hold up|see off
+b1-v-0016|2|The whole family stood on the platform to ___ my cousin, who was moving to Chile.|see off|run into|pull over|speed up
+b1-v-0017|2|The police made us ___ and show our documents.|pull over
+b1-v-0018|2|We took the wrong road and ___ in a tiny village.|ended up|saw off|broke up|got away
+b1-v-0019|2|I need a break. I’d love to ___ for a few days.|get away
+b1-v-0020|2|You never know who you’ll ___ at the market. Yesterday I met my old boss!|run into
+b1-v-0021|2|Can you ___ the kids at school on your way to work?|drop off
+@travel|Travel|Travel
+O|destination|cruise|accommodation|itinerary|backpacker|sightseeing|resort|jet lag|voyage
+b1-v-0022|2|We couldn’t find any cheap ___, so we slept in the car.|accommodation
+b1-v-0023|2|After the flight from Tokyo I couldn’t sleep for three nights. I had terrible ___.|jet lag
+b1-v-0024|2|We spent the day ___: the palace, the old town and two museums.|sightseeing
+b1-v-0025|2|The ___ says we’re in Rome on Monday and Naples on Wednesday.|itinerary
+b1-v-0026|2|Bali is a popular ___ for honeymoons.|destination|!resort
+b1-v-0027|2|They went on a ___ around the Greek islands, on a ship with four restaurants.|cruise|!voyage
+@work|Work|Work & jobs
+O|deadline|promotion|overtime|qualifications|resign|CV|employer|contract|internship
+b1-v-0028|2|I have to finish this by noon tomorrow. The ___ can’t be moved.|deadline
+b1-v-0029|2|She worked so well that she got a ___. Now she’s head of the department.|promotion
+b1-v-0030|2|I did six hours of ___ last week, so I earned some extra money.|overtime
+b1-v-0031|2|Send us your ___ with details of your education and work experience.|CV
+b1-v-0032|2|He’s so unhappy at work that he’s going to ___.|resign
+b1-v-0033|2|Read the ___ carefully before you sign it.|contract
+b1-v-0034|2|She did a three-month ___ at a TV station while she was a student.|internship
+b1-v-0035|2|What ___ do you need to become a nurse?|qualifications
+@workc|Work collocations|Work & jobs
+b1-v-0036|2|We need to ___ a solution before Monday.|find|do|make up to|discover out
+b1-v-0037|2|He was ___ because he kept arriving late.|fired|retired|resigned|applied
+b1-v-0038|2|I’d like to ___ for the position of sales assistant.|apply|ask|request|demand
+b1-v-0039|2|She ___ a living by teaching the violin.|makes|does|gains|wins
+b1-v-0040|2|The company ___ more than two hundred people.|employs|works|jobs|hires to
+b1-v-0041|2|I’m in ___ of the website. If it breaks, they call me.|charge|control over|duty|lead
+b1-v-0042|2|Good managers know how to ___ with difficult customers.|deal|do|handle|treat
+@money|Money|Shopping & money
+O|debt|loan|savings|mortgage|income|tax|invest|afford
+b1-v-0043|2|We’d love a bigger house, but we can’t ___ one.|afford
+b1-v-0044|2|The bank gave him a ___ to start his company.|loan|!mortgage
+b1-v-0045|2|She spent all her ___ on a trip round the world.|savings|!income
+b1-v-0046|2|He owes money to three banks. He’s in serious ___.|debt
+b1-v-0047|2|Part of your salary goes to the government as ___.|tax
+b1-v-0048|2|I’d like to ___ some money in my friend’s restaurant.|invest
+b1-v-0049|2|Many families live on a low ___.|income
+@people|Personality|Feelings
+O|reliable|stubborn|sensible|ambitious|moody|bossy|sociable|modest|sensitive
+b1-v-0050|2|Be careful what you say. He’s ___ and gets hurt easily.|sensitive|!moody
+b1-v-0051|2|If she says she’ll do something, she does it. She’s completely ___.|reliable
+b1-v-0052|2|He never changes his mind, even when he’s wrong. He’s so ___.|stubborn
+b1-v-0053|2|One minute he’s laughing and the next he’s angry. He’s very ___.|moody|!sensitive
+b1-v-0054|2|She wants to run the company one day. She’s ___.|ambitious
+b1-v-0055|2|My older sister always tells everybody what to do. She’s really ___.|bossy
+b1-v-0056|2|He loves parties and meeting new people. He’s very ___.|sociable
+b1-v-0057|2|She won three prizes but never talks about them. She’s very ___.|modest
+@feelings|Strong feelings|Feelings
+O|furious|delighted|terrified|exhausted|starving|astonished|freezing|miserable
+b1-v-0058|2|I haven’t eaten since yesterday. I’m ___!|starving
+b1-v-0059|2|My boss was ___ when he saw the broken window. He shouted at everyone.|furious|!astonished
+b1-v-0060|2|She was ___ when she heard she’d won the scholarship.|delighted
+b1-v-0061|2|I’m ___ of snakes. I can’t even look at a photo of one.|terrified
+b1-v-0062|2|After the marathon, I was ___. I slept for twelve hours.|exhausted|!starving
+b1-v-0063|2|Close the window! It’s ___ in here.|freezing
+@health|Health|Health & sport
+O|injury|symptom|treatment|operation|recover|infection|painkiller|surgeon|dizzy
+b1-v-0064|2|A high temperature is a common ___ of flu.|symptom
+b1-v-0065|2|The ___ operated on his knee for four hours.|surgeon
+b1-v-0066|2|I stood up too fast and felt ___, so I sat down again.|dizzy
+b1-v-0067|2|It took her six months to ___ from the accident.|recover
+b1-v-0068|2|He fell and hurt his ankle, so he can’t play because of the ___.|injury|!operation,infection,treatment
+b1-v-0069|2|Clean the cut well, or you might get an ___.|infection
+b1-v-0070|2|If your headache gets worse, take a ___.|painkiller
+@food|Food|Food & drink
+O|ingredients|recipe|portion|vegan|leftovers|dairy|flavour|homemade
+b1-v-0071|2|He’s ___, so he doesn’t eat meat, fish, eggs or cheese.|vegan
+b1-v-0072|2|Mix all the ___ in a large bowl.|ingredients|!leftovers
+b1-v-0073|2|Milk, butter and yoghurt are ___ products.|dairy
+b1-v-0074|2|We had yesterday’s ___ for lunch, because there was so much food at the party.|leftovers
+b1-v-0075|2|What ___ of ice cream would you like: mint or cherry?|flavour
+b1-v-0076|2|The ___ was enormous! I could only eat half.|portion
+b1-v-0077|2|My aunt gave me her ___ for onion soup.|recipe
+@env|Environment|Nature & environment
+O|pollution|endangered|drought|flood|global warming|wildlife|renewable|rubbish
+b1-v-0078|2|It hasn’t rained for eight months, and there’s a serious ___.|drought
+b1-v-0079|2|Because of ___, the ice at the North Pole is melting.|global warming
+b1-v-0080|2|There are fewer than a hundred of these birds left. They’re ___.|endangered
+b1-v-0081|2|After three days of rain, there was a ___, and people left their homes by boat.|flood
+b1-v-0082|2|Wind and sun are ___ sources of energy.|renewable
+b1-v-0083|2|Air ___ from traffic makes many children ill.|pollution
+b1-v-0084|2|The park is full of ___: deer, foxes and eagles.|wildlife
+@tech|Technology|Technology
+O|device|virus|update|backup|wireless|install|username|artificial intelligence
+b1-v-0085|2|My computer has a ___. It keeps opening strange websites.|virus
+b1-v-0086|2|Always make a ___ of your photos in case you lose your phone.|backup
+b1-v-0087|2|You need to ___ this program before you can edit videos.|install
+b1-v-0088|2|These headphones are ___, so there’s no cable.|wireless
+b1-v-0089|2|The new ___ fixes several problems with the app.|update|!device
+b1-v-0090|2|Many companies use ___ to answer customers’ questions.|artificial intelligence
+@crime|Crime|Cities & places
+O|burglar|pickpocket|witness|judge|victim|evidence|prison|fine
+b1-v-0091|2|A ___ took my wallet on the crowded bus.|pickpocket|!burglar
+b1-v-0092|2|The ___ broke a window and stole their TV.|burglar
+b1-v-0093|2|I got a £60 ___ for parking in the wrong place.|fine
+b1-v-0094|2|The police need more ___ to prove that he did it.|evidence
+b1-v-0095|2|A ___ saw the man running away and described him to the police.|witness|!victim
+b1-v-0096|2|The ___ sent him to prison for two years.|judge
+@media|Media|Films, music & art
+O|headline|episode|broadcast|review|celebrity|advert|channel|journalist
+b1-v-0097|2|The final ___ of the series is on tonight.|episode|!broadcast
+b1-v-0098|2|Did you see the ___ on the front page? It said “CITY UNDER WATER”.|headline|!advert
+b1-v-0099|2|The film got a terrible ___ in the newspaper, but I loved it.|review
+b1-v-0100|2|She’s such a famous ___ that she can’t go shopping without photographers.|celebrity
+b1-v-0101|2|The match will be ___ live on Channel 4.|broadcast
+b1-v-0102|2|I saw an ___ for cheap flights and booked one.|advert
+@edu|Education|School & study
+O|scholarship|degree|term|graduate|lecture|essay|compulsory|tutor
+b1-v-0103|2|She won a ___, so she didn’t have to pay for university.|scholarship
+b1-v-0104|2|I fell asleep during a two-hour ___ about economics.|lecture
+b1-v-0105|2|He has a ___ in engineering from Leeds.|degree|!scholarship
+b1-v-0106|2|School is ___ until the age of sixteen. Everybody has to go.|compulsory
+b1-v-0107|2|You have to write a 1,000-word ___ on Shakespeare.|essay
+b1-v-0108|2|I’ll ___ next June and then look for a job.|graduate
+@house|Houses|Daily life
+O|detached|cottage|suburbs|studio flat|cosy|spacious|furnished|flatmate
+b1-v-0109|2|It’s a ___: one room with a bed, a kitchen corner and a tiny bathroom.|studio flat
+b1-v-0110|2|The flat is ___, so you don’t need to buy a bed or a table.|furnished
+b1-v-0111|2|They live in the ___ and travel to the city centre every day.|suburbs
+b1-v-0112|2|My ___ never does the washing-up, and we share a kitchen!|flatmate
+b1-v-0113|2|The rooms are very ___. You could play football in the living room!|spacious
+b1-v-0114|2|It’s a small, warm, ___ room with a fire and soft chairs.|cosy|!furnished,detached
+@wf1|Word formation: nouns|Mixed
+b1-v-0115|2|There’s no ___ between the two brothers. One is tall and dark, the other short and blond.|similarity|similar|similarly|similarness
+b1-v-0116|2|His ___ to arrive on time annoyed everyone.|failure|failing of|failed|fail
+b1-v-0117|2|We were amazed by her ___.|kindness|kind|kindly|kindship
+b1-v-0118|2|I have no ___ of swimming with sharks!|intention|intend|intentional|intending
+b1-v-0119|2|The ___ of the internet changed our lives.|invention|inventor|invent|inventive
+b1-v-0120|2|He made a quick ___ after the operation.|recovery|recover|recovered|recovering of
+b1-v-0121|2|You need a lot of ___ to work with small children.|patience|patient|patiently|patients
+b1-v-0122|2|What’s the ___ of this suitcase? Is it under 23 kilos?|weight|weigh|weighing|weighty
+b1-v-0123|2|Have you made a ___ yet, sir, or do you need more time to choose?|decision|decide|decisive|deciding
+@wf2|Word formation: adjectives|Mixed
+b1-v-0124|2|That was a very ___ thing to say. You’ve hurt her feelings.|thoughtless|thoughtful|thinking|thought
+b1-v-0125|2|It’s ___ to swim here. There are strong currents.|dangerous|danger|endanger|dangerously
+b1-v-0126|2|The instructions were ___. I had no idea what to do.|useless|useful|user|usefully
+b1-v-0127|2|He’s a very ___ child. He’s always painting or writing stories.|creative|creation|creator|create
+b1-v-0128|2|This chair looks nice, but it’s really ___. My back hurts!|uncomfortable|comfortable|discomfort|comfort
+b1-v-0129|2|I find it ___ that nobody told me.|surprising|surprised|surprise|surprisingly
+b1-v-0130|2|He was found ___ on the kitchen floor, but he soon woke up.|unconscious|conscious|consciousness|unconsciously
+b1-v-0131|2|It was very ___ of you to leave your bag open on the train.|careless|careful|carefully|caring
+@colloc|Collocations|Mixed
+b1-v-0132|2|Could you ___ an eye on my bag for a minute?|keep|hold|make|put on
+b1-v-0133|2|She burst into ___ when she heard the sad news.|tears|cry|laugh|sadness
+b1-v-0134|2|I ___ my best, but I didn’t win.|did|made|gave to|had
+b1-v-0135|2|We had a ___ time at the festival.|great|big|high|strong
+b1-v-0136|2|It’s ___ likely that he’ll come. He hates parties.|hardly|strongly|heavily|deeply
+b1-v-0137|2|There was ___ traffic on the motorway.|heavy|strong|hard|big
+b1-v-0138|2|He’s a ___ smoker. He gets through two packs a day.|heavy|strong|hard|big
+b1-v-0139|2|She has a very ___ accent, so I can’t understand her.|strong|heavy up|hard|high
+b1-v-0140|2|You should take ___ of this offer while it lasts.|advantage|benefit|profit|chance
+b1-v-0141|2|Let’s take a ___. We’ve been working for three hours.|break|pause up|rest of|stop
+b1-v-0142|2|The noise is ___ me crazy!|driving|making|doing|turning up
+b1-v-0143|2|I ___ my temper and shouted at him.|lost|missed|broke|dropped
+b1-v-0144|2|They fell in love at first ___.|sight|look|view|see
+b1-v-0145|2|It ___ me two hours to get home in the snow.|took|lasted|spent|needed for
+@idioms|Everyday idioms|Mixed
+b1-v-0146|2|The exam was a piece of ___. I finished in ten minutes!|cake|bread|pie|sugar
+b1-v-0147|2|I’m feeling a bit under the ___ today. I think I’m getting a cold.|weather|cloud|rain|sky
+b1-v-0148|2|That bag cost an arm and a ___!|leg|hand|head|foot
+b1-v-0149|2|I only see him once in a blue ___.|moon|sun|sky|star
+b1-v-0150|2|It’s raining cats and ___. Take an umbrella!|dogs|birds|mice|cows
+b1-v-0151|2|Let’s call it a ___. We’ve done enough work.|day|night off|time|stop
+b1-v-0152|2|We’re all in the same ___, so let’s help each other.|boat|car|train|bus
+b1-v-0153|2|“Good luck!” “Break a ___!” said the director to the actors.|leg|arm|glass|hand
+@confuse|Confusing words|Mixed
+b1-v-0154|2|The new law will ___ thousands of people.|affect|effect|infect|effort
+b1-v-0155|2|He ___ me not to buy that car.|advised|adviced|suggested|recommended to
+b1-v-0156|2|I’d like to ___ my German before I go to Berlin.|improve|prove|increase up|grow
+b1-v-0157|2|Did anyone ___ my absence yesterday?|notice|note down|remark to|watch
+b1-v-0158|2|The sun ___ in the east.|rises|raises|arises|arrives
+b1-v-0159|2|___, we got lost, but in the end we found the house.|At first|First of|Firstly of|The first
+b1-v-0160|2|She’s ___ than she looks. She’s nearly fifty.|older|elder|oldest|elderly
+b1-v-0161|2|Can you ___ the difference between butter and margarine?|tell|say|speak|talk
+b1-v-0162|2|I ___ to be a doctor, but I changed my mind.|wanted|wished for|hoped for|dreamed
+b1-v-0163|2|Don’t ___ your time on that game!|waste|lose|spend up|miss
+@city|City life|Cities & places
+O|commuter|pedestrian|skyscraper|traffic jam|rush hour|cycle lane|roundabout|outskirts
+b1-v-0164|2|Every ___ knows the 7.45 train is always full.|commuter
+b1-v-0165|2|Sorry I’m late. I was stuck in a ___ for an hour.|traffic jam
+b1-v-0166|2|This area is for ___ only. No cars!|pedestrians|drivers|commuters|roundabouts
+b1-v-0167|2|The new ___ has 85 floors.|skyscraper
+b1-v-0168|2|Turn left at the ___. Go round it and take the third exit.|roundabout
+b1-v-0169|2|Avoid the metro during ___. It’s packed between eight and nine.|rush hour
+@sport|Sport and leisure|Health & sport
+O|opponent|spectator|championship|draw|defeat|tournament|training|amateur
+b1-v-0170|2|The match ended in a ___: 2–2.|draw
+b1-v-0171|2|He shook hands with his ___ after the tennis match.|opponent|!spectator
+b1-v-0172|2|She isn’t paid to play. She’s an ___.|amateur
+b1-v-0173|2|Sixteen teams are playing in the ___ this weekend.|tournament
+b1-v-0174|2|We were very sad after our 5–0 ___.|defeat

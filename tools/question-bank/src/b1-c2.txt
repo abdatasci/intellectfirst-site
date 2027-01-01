@@ -1,0 +1,9 @@
+@more|Everyday English|Daily life
+b1-c-0050|2|“Would you mind turning that down?” What is too loud?|The music or TV|The light|The price
+b1-c-0051|2|“I’m starving!” What does the speaker want?|Food|Sleep|A coat
+b1-c-0052|2|“What a shame!” When would you say this?|When something disappointing happens|When you win a prize|When you meet someone new
+b1-c-0053|2|“Never mind.” What does the speaker mean?|It’s not important.|Don’t think.|I’m very angry.
+b1-c-0054|2|“I haven’t got a clue.” What does the speaker mean?|I don’t know at all.|I’ve lost my glue.|I know the answer.
+b1-c-0055|2|“You’re kidding!” How does the speaker feel?|Surprised|Bored|Sleepy
+b1-c-0056|2|“Hurry up, we’re running late!” What’s the problem?|There isn’t much time.|They are too tired to run.|The race is over.
+b1-c-0057|2|“Cheers, mate!” said after you hold a door open. What does it mean?|Thank you.|Goodbye for ever.|Drink up.

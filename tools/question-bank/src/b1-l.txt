@@ -1,0 +1,17 @@
+@recorded|Recorded in the IF audio library|Travel
+A|game.if-world.drone-rescue.brief.aigerim.cf4cce0002|Hello, driver. This is Aigerim in airport control. Two walkers are lost in the hills, and our rescue drone needs its battery. Please collect it from Ingrid and take it to the drone team. The weather is changing, so listen carefully the first time.
+b1-l-0001|2|Why does the team need the driver?|To bring a battery for the drone|To look for the walkers on foot|To repair the drone
+A|game.if-world.drone-rescue.route-cafe.kofi.02666a1e1b|The drone team's in the cargo yard. Turn right when you leave here and go along Airport Road. When you get to the yellow sign, go straight across. Then turn left into the yard.
+b1-l-0002|2|What should you do at the yellow sign?|Go straight across|Turn left|Turn right
+A|game.if-world.delayed-delegation.announce.aigerim.664568d57b|Attention, please. This is an announcement for passengers travelling to Lisbon on flight IF 318. Owing to the late arrival of the incoming aircraft, this flight will now leave at 18:40, not at 15:25. Please note that boarding will take place at Gate 4, and not at Gate 2 as previously announced.
+b1-l-0003|2|When will the flight leave now?|At 18:40|At 15:25|At 3:18
+b1-l-0004|2|Which gate should passengers go to?|Gate 4|Gate 2|Gate 18
+A|game.if-world.drone-rescue.finish.mei.fd5f65f5f0|Battery in, and she's flying! We've found the walkers, and they're safe. If you hadn't listened so carefully, we'd still be waiting. Thank you!
+b1-l-0005|2|How are the walkers?|They are safe.|They are still lost.|They are badly hurt.
+A|game.if-world.delayed-delegation.hotel.lucia.db4f6901f4|Hello, Hotel Saryarka, Lucía speaking. Yes, we may be able to help with a meeting room. The main entrance is closed for repairs, so please don't stop at the front. Drive round to the courtyard behind the hotel, and I'll meet you there.
+b1-l-0006|2|Why shouldn’t the driver stop at the front of the hotel?|The entrance is being repaired.|The hotel is full.|There are delivery vans there.
+@waiting|Scripts that still need a recording|Daily life
+S|man|I don’t mind the job, and the people are lovely. It’s the journey I can’t stand: two hours each way.
+b1-l-0007|2|What does he dislike?|Travelling to work|His colleagues|The work itself
+S|woman|I thought the concert would be boring, to be honest. I only went because my sister had a spare ticket. Now I’ve got all their albums.
+b1-l-0008|2|What did she think after the concert?|She loved the music.|It was as boring as she expected.|The ticket was too expensive.
