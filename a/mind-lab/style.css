@@ -272,3 +272,95 @@ h1,h2,h3{font-family:var(--h);letter-spacing:.03em;margin:0}
 .kids .lvls button{color:#fff}.kids .lvls button.on{background:#ffd34d;color:#12306e;box-shadow:none}.kids .exit{background:#fff;color:#12306e}
 
 .caselink{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:22px 26px;margin:18px 0;text-decoration:none;color:#fff;background:linear-gradient(110deg,#12305e,#1c5a86 60%,#1d8a78)}.caselink span{flex:1 1 300px}.caselink small{display:block;color:#ffb488;font-weight:700;font-size:15px}.caselink b{display:block;font-size:26px;line-height:1.2}.caselink em{font-style:normal;font-size:16px;line-height:1.4;display:block;max-width:44em}.caselink .btn{font-style:normal}
+
+/* Mobile-first Brain Training shell: existing mini-game visuals are retained. */
+[hidden]{display:none!important}
+:root{--ml-base:#0b1530;--ml-card:#172642;--ml-ink:#f4f7ff;--ml-soft:#c2cce2;--ml-gold:#f9c76b;--ml-space:16px}
+#city,.scan{opacity:.22}
+.top{max-width:760px;padding:14px 16px;gap:8px;align-items:center;flex-wrap:nowrap}
+.top .brand{width:auto;min-width:0;gap:8px}
+.top .brand b{font-family:var(--f);font-size:clamp(12px,3.8vw,16px);letter-spacing:.03em;line-height:1.2}
+.top .brand small{font-size:11px;letter-spacing:0;text-transform:none}
+.top .hexlogo{width:32px;height:32px;flex:none}
+.top .exit{flex:none;min-width:44px;min-height:44px}
+.ml-context{font:600 12px var(--f);color:var(--soft);text-align:right;max-width:78px;line-height:1.3}
+.view{max-width:760px;padding:8px 16px calc(92px + env(safe-area-inset-bottom))}
+.ml-heading{margin:8px 0 20px}
+.ml-heading h1{font-family:var(--f);font-size:clamp(30px,7vw,44px);line-height:1.12;letter-spacing:-.04em}
+.ml-heading p:not(.eyebrow){color:var(--ml-soft);font-size:15px;line-height:1.5;margin:8px 0 0}
+.ml-heading .eyebrow{font-family:var(--f);font-size:12px;letter-spacing:.1em;color:var(--ml-gold);font-weight:700}
+.ml-workout,.ml-panel{background:linear-gradient(145deg,#18294a,#101a32);padding:20px;border-radius:22px;border:1px solid #3f4d65;box-shadow:0 12px 32px #0005}
+.ml-overline,.ml-workout-title{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ml-overline{font-size:12px;letter-spacing:.1em;font-weight:700;color:var(--ml-soft)}
+.ml-streak{font-size:13px;letter-spacing:0;color:var(--ml-gold)}
+.ml-workout-title{margin:14px 0 12px}
+.ml-workout-title h2,.ml-panel h2{font-family:var(--f);letter-spacing:-.02em;font-size:23px}
+.ml-workout-title strong{color:var(--ml-gold);font-size:18px}
+.ml-track{height:9px;background:#374762;border-radius:99px;overflow:hidden}
+.ml-track i{height:100%;display:block;background:linear-gradient(90deg,#f9c76b,#f0e2b2);border-radius:99px}
+.ml-workout .today{margin:16px 0}
+.ml-workout .today a{min-height:68px;background:#0e1a31;border-color:#485875;padding:10px;gap:12px}
+.ml-workout .today .k{font-family:var(--f);letter-spacing:.015em;font-size:15px;font-weight:700;flex:1}
+.ml-workout .today .em{width:36px;height:36px}
+.ml-workout .today .emo{font-size:26px;width:36px;flex:none;text-align:center}
+.ml-workout .today small{font-size:13px;color:var(--ml-soft)}
+.ml-workout .today a.done{opacity:1;border-color:#5d907b}
+.ml-workout .today a.done .k:after{content:none}
+.ml-primary{width:100%;min-height:52px;font:800 16px var(--f);background:var(--ml-gold);color:#18243c;box-shadow:none}
+.ml-primary:hover{box-shadow:0 6px 24px #f9c76b30}
+.ml-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.ml-action{display:grid;gap:6px;min-width:0;padding:16px;background:#182642;border:1px solid #40516b;text-decoration:none;color:var(--ml-ink);box-shadow:none}
+.ml-action span{font-size:24px;color:var(--ml-gold)}
+.ml-action b{font-size:16px}
+.ml-action small{font-size:13px;color:var(--ml-soft)}
+.ml-note{font-size:12px;line-height:1.5;color:var(--ml-soft);margin:18px 0}
+.ml-categories{display:grid;gap:10px}
+.ml-cat{display:grid;grid-template-columns:48px minmax(0,1fr) auto 12px;align-items:center;gap:12px;min-height:76px;padding:12px;background:#16243e;text-decoration:none;border:1px solid #40516b;color:var(--ml-ink);box-shadow:none}
+.ml-cat-icon{display:grid;place-items:center;height:48px;width:48px;border-radius:14px;background:color-mix(in srgb,var(--accent) 23%,#13203a);color:var(--accent);font-size:26px;font-weight:800}
+.ml-cat b,.ml-cat small{display:block}
+.ml-cat b{font:700 16px/1.3 var(--f)}
+.ml-cat small{font:400 12.5px/1.4 var(--f);color:var(--ml-soft);margin-top:3px}
+.ml-cat strong,.ml-chevron{font-size:16px;color:var(--ml-gold)}
+.ml-chevron{margin-left:auto;font-size:24px;font-weight:500;flex:none}
+.ml-search{display:grid;gap:6px;margin-bottom:16px;color:var(--ml-soft);font-size:13px;font-weight:600}
+.ml-search input{width:100%;min-height:48px;background:#101b31;color:var(--ml-ink);border:1px solid #66758d;border-radius:14px;padding:10px 14px;font:16px var(--f)}
+.ml-back{display:inline-flex;align-items:center;min-height:44px;color:var(--ml-gold);text-decoration:none;font-weight:700;margin-bottom:10px}
+.ml-list{grid-template-columns:1fr;gap:10px}
+.ml-game{min-height:100px;display:grid;grid-template-columns:44px minmax(0,1fr) 12px;gap:12px;align-items:center;padding:15px;background:#16243e;border:1px solid #40516b;box-shadow:none}
+.ml-game::before,.ml-game::after{display:none}
+.ml-game .em{width:44px;height:44px;margin:0}
+.ml-game .emo{font-size:32px;text-align:center}
+.ml-game h3,.ml-game .sk,.ml-game .best{font-family:var(--f);letter-spacing:0;line-height:1.3}
+.ml-game h3{font-size:17px;margin-top:3px}
+.ml-game .sk{font-size:11px;font-weight:800;color:var(--ml-gold)}
+.ml-game p{color:var(--ml-soft);font-size:13px;line-height:1.4;margin:4px 0}
+.ml-game .best{font-size:12px;color:#c0ccdf;display:block;padding:0}
+.ml-game:hover{transform:none}
+.ml-game .ml-card-copy{min-width:0}
+.ml-panel{margin:12px 0}
+.ml-panel .sub{line-height:1.5}
+.ml-rating{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;margin-top:16px}
+.ml-rating .ml-track{grid-column:1/-1}
+.ml-rating strong{color:var(--ml-gold)}
+.ml-bests a{display:flex;justify-content:space-between;align-items:center;min-height:44px;border-bottom:1px solid #40516b;color:var(--ml-ink);text-decoration:none;gap:12px}
+.ml-bests b{color:var(--ml-gold)}
+.ml-settings{position:relative;z-index:2;max-width:760px;margin:0 auto;padding:10px 16px 0;display:grid;gap:14px}
+.ml-settings h2{font:700 15px var(--f);margin:0 0 6px}
+.ml-settings .lvls{width:100%;max-width:100%;border-radius:14px;justify-content:flex-start;flex-wrap:wrap;overflow:visible!important}
+.ml-settings .lvls button{min-height:44px;flex:1 0 auto;font:700 13px var(--f);letter-spacing:0}
+.ml-settings .lvls:empty,.ml-settings div:has(#trks:empty){display:none}
+.ml-nav{position:fixed;z-index:10;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;max-width:760px;margin:auto;background:#111b31f5;border-top:1px solid #52617b;padding:6px 12px calc(8px + env(safe-area-inset-bottom));backdrop-filter:blur(8px)}
+.ml-nav a{min-height:56px;display:grid;place-content:center;justify-items:center;gap:4px;color:#b9c9e6;text-decoration:none;font-size:12px;font-weight:650;border-radius:12px}
+.ml-nav a span{font-size:22px;line-height:1.05}
+.ml-nav a.on{background:#2b3c58;color:#ffe0a2}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #ffdc8c;outline-offset:3px}
+.btn,.opt,.quit,.drop,.lvls button{min-height:44px}
+.quit{min-width:44px}
+.countdown button{font:700 16px var(--f);min-height:52px}
+.kids .ml-heading{color:#12306e}.kids .ml-heading p:not(.eyebrow){color:#12306e}.kids .ml-heading .eyebrow{color:#24488e}
+.kids .ml-context,.kids .ml-search,.kids .ml-settings h2,.kids .ml-note{color:#12306e}
+@media(min-width:640px){.ml-categories{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:400px){.top{padding:10px 12px}.top .brand small{display:none}.ml-context{font-size:11px;max-width:64px}.view{padding-left:12px;padding-right:12px}.ml-workout,.ml-panel{padding:15px}.ml-cat{padding:10px;gap:9px;grid-template-columns:42px minmax(0,1fr) auto 10px}.ml-cat-icon{width:42px;height:42px}.ml-cat b{font-size:15px}.ml-game{gap:9px;padding:12px}}
+@media(prefers-reduced-motion:reduce){#city,.scan{display:none}.ml-game,.ml-cat,.ml-action{transition:none!important}}
+
+html:has(#mlnav[hidden]) .view{max-width:1180px}
