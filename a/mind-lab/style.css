@@ -229,3 +229,4 @@ a:focus-visible,button:focus-visible{outline:3px solid #2f80ed;outline-offset:2p
 /* young learners: larger pictures */
 .kids .plan .ico,.kids .row .ico{width:84px;height:84px;border-radius:16px}.kids .plan b,.kids .row b{font-size:19px}.kids .plan .ico{border:1px solid var(--ln)}
 .caselink{display:flex;align-items:center;justify-content:space-between}.caselink b,.caselink small{display:block}.caselink small{color:var(--gr);font-size:14px;margin-top:2px}.caselink i{font-style:normal;font-size:26px}
+html.inapp .brand{display:none}   /* IF App has its own two buttons in that corner */
