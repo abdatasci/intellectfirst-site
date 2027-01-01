@@ -3537,7 +3537,7 @@
       '<div style="padding:0 clamp(12px,2vw,18px) clamp(12px,2vw,18px)"><label class="f" for="hx-n">What was it for?</label><input class="inp" id="hx-n" maxlength="200" required placeholder="e.g. Printer paper, 2 packs">' +
       '<p class="hint">Up to 200 000 ₸ and 45 days back. Salaries, rent and other payments are recorded by the director.</p>' +
       '<button class="btn" type="submit">Submit expense</button><div id="hx-msg" role="status" aria-live="polite" style="margin-top:12px"></div></div></form></section>';
-    var f = $('#hq-exp'), msg = $('#hx-msg');
+    var f = $('#hq-exp'), msg = $('#hx-msg'), key = '', sent = '';   // key: one per filled-in form, so that sending it again after a lost answer saves it once
     f.onsubmit = async function (e) {
       e.preventDefault();
       var body = { date: $('#hx-d').value, cat: $('#hx-c').value, amount: String($('#hx-a').value).replace(/\s/g, ''), desc: $('#hx-n').value };
@@ -3545,11 +3545,12 @@
       if (why) { msg.innerHTML = '<div class="acc warn">' + esc(why) + '</div>'; return; }
       var btn = f.querySelector('button'); btn.disabled = true; msg.innerHTML = '<span class="spin"></span> Sending…';
       try {
-        var r = await api('admin/expense-submit', { method: 'POST', body: { date: body.date, cat: body.cat, amount: +body.amount, desc: body.desc } });
-        f.reset(); $('#hx-d').value = today;
+        var now = JSON.stringify(body); if (!key || sent !== now) { sent = now; key = 'x' + Date.now().toString(36) + Array.from(crypto.getRandomValues(new Uint8Array(12)), function (x) { return (x % 36).toString(36); }).join(''); }
+        var r = await api('admin/expense-submit', { method: 'POST', body: { date: body.date, cat: body.cat, amount: +body.amount, desc: body.desc, key: key } });
+        key = ''; f.reset(); $('#hx-d').value = today;
         msg.innerHTML = '<div class="acc ok"><b>Expense submitted ✓</b><span>Reference ' + esc(r.ref || '') + '. The director sees it in IF Admin.</span></div>';
       } catch (er) {
-        var t = { date: 'Check the date (today or up to 45 days back).', category: 'Choose a category from the list.', amount: 'Check the amount (1 to 200 000 ₸).', description: 'Say what it was for (3 to 200 characters).', limit: 'That is the most for today. Ask the director to add the rest.' }[er.code] || 'Could not send. Please try again.';
+        var t = { date: 'Check the date (today or up to 45 days back).', category: 'Choose a category from the list.', amount: 'Check the amount (1 to 200 000 ₸).', description: 'Say what it was for (3 to 200 characters).', limit: 'That is the most for today. Ask the director to add the rest.' }[er.code] || 'Could not send. Please press the button again without changing anything: it is saved only once.';
         msg.innerHTML = '<div class="acc warn">' + esc(t) + '</div>';
       }
       btn.disabled = false;

@@ -17,6 +17,7 @@ import enc from '../lib/ifadmin-app.json';
 import libCatalog from '../lib/library.json';
 import { chat, run } from '../lib/ifadmin-ai.mjs';
 import { changePayments, hasOp, addOp, payError, readPayments, replaceAll, rowChanges, rowOf, same, saveMonth, stamp, undoRows } from '../lib/paybook.mjs';
+import { addItems, removeItems, replaceExpenses, saveExpenseMonth } from '../lib/expbook.mjs';
 import { refuseDoc } from '../lib/payguard.mjs';
 import { applyTimetable } from '../lib/migrate.mjs';
 import { isInvestor } from '../lib/investor-wall.mjs';
@@ -67,7 +68,7 @@ function syncKeyOk(k) {
 
 const getColl = async c => (await A().get('c/' + c, { type: 'json' })) || {};
 async function putColl(c, map) {
-  if (c === 'payments') throw new Error('payments are saved by lib/paybook.mjs only');
+  if (c === 'payments' || c === 'expenses') throw new Error(c + ' are saved by lib/paybook.mjs and lib/expbook.mjs only');
   await A().setJSON('c/' + c, map); await stamp(c);
   if (c === 'groups') await syncClassTimes(map).catch(e => console.error('class times', e.message));
 }
@@ -88,22 +89,23 @@ async function syncClassTimes(groups) {
 }
 
 /* ---------- payments: refused instead of written over somebody else's change (lib/paybook.mjs) ---------- */
-const payFail = e => { if (!e.code || !['stale', 'busy', 'unsure', 'reload', 'bad', 'undone', 'paid'].includes(e.code)) throw e; console.error('payments', e.code, e.message); return json({ error: 'payment-' + e.code, message: e.message, rows: e.rows || [] }, { stale: 409, undone: 409, paid: 409, reload: 428, bad: 400 }[e.code] || 503); };
+const payFail = (e, what = 'payment') => { if (!e.code || !['stale', 'busy', 'unsure', 'reload', 'bad', 'undone', 'paid'].includes(e.code)) throw e; console.error(what, e.code, e.message); return json({ error: what + '-' + e.code, message: e.message, rows: e.rows || [] }, { stale: 409, undone: 409, paid: 409, reload: 428, bad: 400 }[e.code] || 503); };
 /** No double recording (lib/payguard.mjs): stops a save by anyone but the director. Called with the newest saved months, inside the save itself. */
 const notTwice = (St, before, after) => {
   const no = Object.keys(after).flatMap(m => refuseDoc(before[m], after[m]).map(x => `${(St[x.sid] || {}).n || x.sid} (${m}): ${x.reason}`));
   if (no.length) throw payError('paid', 'Not saved: ' + no.join('; ') + '. If this is a real second payment, ask the director.');
 };
 /** PUT { seen, doc }: the month as the page (or the assistant) had it before, and as it should be. DELETE { seen }. A plain month without "seen" is refused. */
-async function payMonth(req, month, guard) {
+async function payMonth(req, month, guard, c = 'payments') {
   const b = await req.json().catch(() => null); if (b && JSON.stringify(b).length > 1800000) return fail(413, 'big');
   const has = k => b && typeof b === 'object' && !Array.isArray(b) && Object.hasOwn(b, k), okDoc = d => d === null || (d && typeof d === 'object' && !Array.isArray(d)), del = req.method === 'DELETE';
   try {
     if (!has('seen') || !(del || has('doc'))) throw payError('reload', 'This page is out of date. Reload it and enter the change again. Nothing was saved.');
     if (!okDoc(b.seen) || (!del && (!b.doc || !okDoc(b.doc)))) return fail(400, 'doc');
     const St = guard && !del ? await getColl('students') : null;
+    if (c === 'expenses') return json({ ok: true, doc: (await saveExpenseMonth(month, b.seen, del ? null : b.doc)).doc });
     return json({ ok: true, doc: (await saveMonth(month, b.seen, del ? null : b.doc, St && ((now, next) => notTwice(St, { [month]: now }, { [month]: next })))).doc });
-  } catch (e) { return payFail(e); }
+  } catch (e) { return payFail(e, c === 'expenses' ? 'expense' : 'payment'); }
 }
 const seenKey = x => x.month + '/' + x.sid;
 
@@ -138,7 +140,7 @@ export default async (req) => {
     }
     const kd = path.match(/^doc\/([a-z]+)\/(.+)$/);
     if (kd && COLLS.includes(kd[1]) && ID.test(decodeURIComponent(kd[2]))) {
-      const c = kd[1], id = decodeURIComponent(kd[2]); if (c === 'payments' && (method === 'PUT' || method === 'DELETE')) return payMonth(req, id);
+      const c = kd[1], id = decodeURIComponent(kd[2]); if ((c === 'payments' || c === 'expenses') && (method === 'PUT' || method === 'DELETE')) return payMonth(req, id, false, c);
       const map = await getColl(c);
       if (method === 'GET') return map[id] ? json({ id, data: map[id] }) : fail(404, 'doc');
       if (method === 'PUT') {
@@ -689,7 +691,7 @@ export default async (req) => {
   if (d && COLLS.includes(d[1]) && ID.test(decodeURIComponent(d[2]))) {
     const c = d[1], id = decodeURIComponent(d[2]);
     if (!shown(c)) return fail(403, 'director');
-    if (c === 'payments' && (method === 'PUT' || method === 'DELETE')) return payMonth(req, id, !director);
+    if ((c === 'payments' || c === 'expenses') && (method === 'PUT' || method === 'DELETE')) return payMonth(req, id, !director, c);
     const map = await getColl(c);
     if (method === 'PUT') {
       const body = await req.json().catch(() => null);
@@ -733,7 +735,7 @@ export default async (req) => {
     if (had?.undone) return payFail(payError('undone', 'These changes were already undone.')); if (had?.done) return json({ ...had.done, undo: id });
     const before = await loadAll(), copy = () => JSON.parse(JSON.stringify(before)); let D = copy(), res = run(D, b.ops);
     if (!res.touched.size) return json({ lines: res.lines, saved: 0 });
-    const undo = {}; for (const c of res.touched) if (c !== 'payments') undo[c] = before[c];
+    const undo = {}; for (const c of res.touched) if (c !== 'payments' && c !== 'expenses') undo[c] = before[c];
     let entry = { at: new Date().toISOString(), by: user.email, ops: b.ops, before: undo, payRows: [] };
     if (res.touched.has('payments')) {   // first, because it is the part that can be refused; then nothing else is saved either
       try {
@@ -752,7 +754,11 @@ export default async (req) => {
         if (o.repeated) { entry = had || entry; if (entry.lines) res.lines = entry.lines; }
       } catch (e) { return payFail(e); }
     } else await A().setJSON('undo/' + id, entry);
-    for (const c of res.touched) if (c !== 'payments') await putColl(c, D[c]);
+    if (res.touched.has('expenses')) {   // the new ones are added to the newest list, each once for this press; the undo record knows exactly which they are
+      const was = before.expenses, fresh = Object.entries(D.expenses).flatMap(([month, d]) => Object.entries(d?.items || {}).filter(([x]) => !was[month]?.items?.[x]).map(([, item]) => ({ month, item })));
+      try { entry.expItems = (await addItems(fresh.map((x, i) => ({ ...x, op: `${op}:${i}` })))).map(({ month, id, item }) => ({ month, id, item })); await A().setJSON('undo/' + id, entry); } catch (e) { return payFail(payError(e.code === 'busy' && !entry.payRows.length ? 'busy' : 'unsure', (entry.payRows.length ? 'The payment was saved. The expense may not be.' : 'The expense may not be saved.') + ' Press Apply again: nothing is saved twice.', { cause: e }), 'expense'); }
+    }
+    for (const c of res.touched) if (c !== 'payments' && c !== 'expenses') await putColl(c, D[c]);
     // a new group also becomes a website class (teacher, timetable, room): "My classes", check-in and registers use it
     for (const g of D.newGroups || []) {
       try {
@@ -782,10 +788,13 @@ export default async (req) => {
     const b = await req.json().catch(() => ({}));
     const u = /^[\w-]{10,40}$/.test(b.id || '') && await A().get('undo/' + b.id, { type: 'json' });
     if (!u) return fail(404, 'undo');
-    if (Object.keys(u.before || {}).some(c => !shown(c))) return fail(403, 'director');
+    if (Object.keys(u.before || {}).some(c => !shown(c)) || (u.expItems?.length && !shown('expenses'))) return fail(403, 'director');
     if (u.undone) return json({ ok: true });
+    const expFail = e => payFail(e, 'expense');
+    try { if (u.before?.expenses) throw payError('stale', 'These changes were saved before an update. Please correct the expense by hand.', { rows: [] }); if (u.expItems?.length) await removeItems(u.expItems, { dry: true }); } catch (e) { return expFail(e); }   // look before anything is undone
     // payments first: only the rows these changes touched, and only while nobody has changed them since
     try { if (u.before?.payments) throw payError('stale', 'These changes were saved before an update. Please correct the payment by hand.', { rows: [] }); if (u.payRows?.length) await undoRows(u.payRows); } catch (e) { return payFail(e); }
+    try { if (u.expItems?.length) await removeItems(u.expItems); } catch (e) { return expFail(e); }
     for (const [c, m] of Object.entries(u.before || {})) if (COLLS.includes(c)) await putColl(c, m || {});
     await A().setJSON('undo/' + b.id, { at: u.at, by: u.by, undone: new Date().toISOString() });
     return json({ ok: true });
@@ -804,7 +813,8 @@ export default async (req) => {
     for (const c of COLLS) {
       const m = cols[c]; if (c === 'payments' || !m || typeof m !== 'object') continue;
       const clean = cleaned(m);
-      await putColl(c, clean); done[c] = Object.keys(clean).length;
+      if (c === 'expenses') { try { await replaceExpenses(clean, async E => { if (!same(E, prev.expenses)) await A().setJSON(bk + '-expenses', { expenses: E }); }); } catch (e) { return payFail(e, 'expense'); } }   // saved by somebody since the backup copy: kept in a copy of its own
+      else await putColl(c, clean); done[c] = Object.keys(clean).length;
     }
     return json({ restored: done });
   }

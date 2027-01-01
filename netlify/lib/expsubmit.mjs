@@ -3,13 +3,11 @@
 // expense list, totals, other people's expenses or her own earlier ones. She cannot edit, delete, restore or import
 // expenses, and the IF Admin AI cannot add them for her (see netlify/functions/ifadmin-api.mjs). The director keeps the
 // full IF Admin, the bot's "Income & expenses" and the ledger.
-//   POST /api/school/admin/expense-submit {date:'YYYY-MM-DD', cat, amount, desc}   (school-api.mjs: admin accounts)
+//   POST /api/school/admin/expense-submit {date:'YYYY-MM-DD', cat, amount, desc, key?}   (school-api.mjs: admin accounts)
 //   store "ifadmin": c/expenses { 'YYYY-MM': { items: { e<YYYYMM>mNN: {amt, cat, d, desc, fix:false, m, by, sub} } } }
-//   store "school":  expsub/<uid>/<YYYY-MM-DD> → number sent that day (at most DAY_MAX)
-import { getStore } from '@netlify/blobs';
+//   At most DAY_MAX a day per account, counted from the saved items. key (16-40 characters, one per filled-in form): sent twice = saved once.
+import { addItems } from './expbook.mjs';
 
-const A = () => getStore({ name: 'ifadmin', consistency: 'strong' });
-const S = () => getStore({ name: 'school', consistency: 'strong' });
 /** Ordinary office spending only: no salaries, rent, partner withdrawals, investor repayments, taxes or bank fees. */
 export const CATEGORIES = ['Office supplies', 'Stationery & printing', 'Cleaning & household', 'Kitchen & hospitality', 'Small equipment & repairs', 'Transport & delivery', 'Other office expense'];
 export const MAX_AMOUNT = 200000, DAY_MAX = 20, BACK_DAYS = 45;
@@ -18,8 +16,8 @@ const kzDay = (t = Date.now()) => new Date(t + 5 * 3600e3).toISOString().slice(0
 /** Check the form. Returns { ok:true, item } or { ok:false, error }. Pure. */
 export function validate(b, now = Date.now()) {
   if (!b || typeof b !== 'object' || Array.isArray(b)) return { ok: false, error: 'form' };
-  const extra = Object.keys(b).filter(k => !['date', 'cat', 'amount', 'desc'].includes(k));
-  if (extra.length) return { ok: false, error: 'field' };
+  const extra = Object.keys(b).filter(k => !['date', 'cat', 'amount', 'desc', 'key'].includes(k));
+  if (extra.length || (b.key !== undefined && !/^[\w-]{16,40}$/.test(b.key))) return { ok: false, error: 'field' };
   const d = String(b.date || ''), today = kzDay(now), oldest = kzDay(now - BACK_DAYS * 864e5);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || Number.isNaN(Date.parse(d + 'T00:00:00Z')) || d > today || d < oldest) return { ok: false, error: 'date' };
   if (!CATEGORIES.includes(b.cat)) return { ok: false, error: 'category' };
@@ -33,15 +31,10 @@ export function validate(b, now = Date.now()) {
 /** Save one expense for this account. Returns { ok, ref } or { ok:false, error } — no figures in either. */
 export async function submit(uid, name, body, now = Date.now()) {
   const v = validate(body, now); if (!v.ok) return v;
-  const day = kzDay(now), ck = `expsub/${uid}/${day}`, n = +((await S().get(ck, { type: 'json' })) || 0);
-  if (n >= DAY_MAX) return { ok: false, error: 'limit' };
-  const E = (await A().get('c/expenses', { type: 'json' })) || {}, m = v.item.d.slice(0, 7);
-  const doc = E[m] = E[m] || { items: {} }; doc.items = doc.items || {};
-  const pre = 'e' + m.replace('-', '') + 'm'; let k = 0; while (doc.items[pre + String(k).padStart(2, '0')]) k++;
-  const ref = pre + String(k).padStart(2, '0');
-  doc.items[ref] = { ...v.item, fix: false, m: 'Manager', by: String(name || 'Manager').slice(0, 60), sub: uid, at: new Date(now).toISOString() };
-  await A().setJSON('c/expenses', E);
-  const st = (await A().get('stamp', { type: 'json' })) || {}; st.expenses = now; await A().setJSON('stamp', st);
-  await S().setJSON(ck, n + 1);
-  return { ok: true, ref };
+  const day = kzDay(now), m = v.item.d.slice(0, 7), item = { ...v.item, fix: false, m: 'Manager', by: String(name || 'Manager').slice(0, 60), sub: uid, at: new Date(now).toISOString() };
+  const sentToday = E => Object.values(E).flatMap(d => Object.values((d && d.items) || {})).filter(x => x && x.sub === uid && x.at && kzDay(Date.parse(x.at)) === day).length;
+  try {   // counted in the newest list, inside the save, so that quick sends cannot pass the limit
+    const [{ id: ref }] = await addItems([{ month: m, item, mark: 'm', op: body.key ? `form:${uid}:${body.key}` : '' }], E => { if (sentToday(E) >= DAY_MAX) throw Object.assign(new Error('limit'), { code: 'limit' }); });
+    return { ok: true, ref };
+  } catch (e) { if (['limit', 'busy', 'unsure'].includes(e.code)) return { ok: false, error: e.code }; throw e; }
 }
