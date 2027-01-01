@@ -86,7 +86,7 @@
   .talk .head{display:flex;align-items:center;gap:9px;margin-bottom:5px;flex:none}.talk .who{background:var(--c);color:#fff;font-weight:800;font-size:15px;border-radius:8px;padding:4px 12px}
   .talk p{margin:0 0 3px;font-size:19px;line-height:1.38;font-weight:500}.talk .you{font-size:15px;color:#566072;font-weight:700}.talk .you::before{content:"You: "}.talk .emp{font-size:16px;color:#566072}
   .talk .own{margin-top:8px}.talk .own>b{display:block;font-size:14px;color:#566072;margin-bottom:5px}
-  .talk .its{display:flex;flex-wrap:wrap;gap:7px}.talk .it{font:700 16px/1.2 Inter,Arial,sans-serif;color:var(--ink);min-height:44px;padding:8px 13px;border:2px solid #c9a24e;border-radius:10px;background:#fff6df;display:inline-flex;align-items:center;gap:7px;text-align:left}
+  .talk .its{display:flex;flex-wrap:wrap;gap:7px}.talk .it{font:700 16px/1.2 Inter,Arial,sans-serif;color:var(--ink);min-height:44px;min-width:50px;justify-content:center;padding:8px 13px;border:2px solid #c9a24e;border-radius:10px;background:#fff6df;display:inline-flex;align-items:center;gap:7px;text-align:left}
   .talk .st{background:#e9edf3;border-color:#8f96a3}.talk .it i{font:700 12px Inter,Arial,sans-serif;color:#6b5420;display:none}.talk .st i{color:#566072}
   .talk button{cursor:pointer;touch-action:manipulation}.talk button:disabled{opacity:.55;cursor:default}.talk button:focus-visible{outline:3px solid #1f6aa8;outline-offset:2px}
   .talk .do{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;flex:none}
@@ -95,7 +95,7 @@
   .talk.kid{font-family:"IFG Kids",Inter,sans-serif}.talk.kid p{font-size:22px}.talk .pc{flex-direction:column;padding:4px;gap:2px;border-radius:14px;background:#fff;justify-content:center}.talk .pc img{width:86px;height:86px;object-fit:cover;border-radius:10px;display:block}.talk .pc span:empty{display:none}.talk .pc span{font-size:15px}
   @media (pointer:fine){.talk .it i{display:inline}}
   .talking .touch,.talking .act,.talking .hint{display:none!important}.talking .toast{bottom:auto;top:64px}
-  @media (max-width:560px){.talking .toast{top:104px}.talk{padding:10px 12px 12px;max-height:56dvh}.talk p{font-size:17px}.talk.kid p{font-size:20px}.talk .it{font-size:15px;padding:7px 11px}.talk .pc{padding:3px}.talk .pc img{width:72px;height:72px}}
+  @media (max-width:560px){.talking .toast{top:104px}.talk{padding:10px 12px 12px;max-height:56dvh}.talk p{font-size:17px}.talk.kid p{font-size:20px}.talk .it{font-size:15px;padding:7px 11px}.talk .do{gap:6px}.talk .do button{font-size:14px;padding:8px}.talk .pc{padding:3px}.talk .pc img{width:72px;height:72px}}
   /* small screens: the bag is one row that slides sideways, so it is never hidden behind the buttons */
   @media (max-width:560px) and (max-height:700px),(orientation:landscape) and (max-height:520px){.talk .its{flex-wrap:nowrap;overflow-x:auto;touch-action:pan-x;padding-bottom:4px}.talk .it{flex:none}.talk .do{flex-wrap:nowrap;margin-top:6px}.talk .head{margin-bottom:3px}.talk .own{margin-top:4px;flex:none;min-height:0}.talk .own>b{margin-bottom:3px}}
   @media (max-width:560px) and (max-height:700px){.talk{max-height:60dvh}.talk p{font-size:16px}.talk .do button{font-size:14px;padding:7px 10px}}
