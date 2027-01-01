@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en" data-no-nav>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0B2545">
+<title>IF Graded Audiobooks</title>
+<link rel="icon" href="/brand/favicon-64.png">
+<style>
+/* IF Graded Audiobooks, integrated version of the Claude prototype (Dec 2026).
+   Stories: stories.json. Recorded narration: audio.json -> /api/school/media/<key> (members only).
+   Access, level and progress come from the site's own account API; nothing is stored in this page. */
+:root{--bg:#fff;--ink:#0B2545;--mute:#4d5a72;--line:#e3dfd6;--card:#F5F0E6;--gold:#B8923A;--hl:#ffe45c;--hls:#fff4c2;--c:#e8553d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,'Segoe UI',sans-serif;overflow-x:clip}
+.band{padding:clamp(18px,3vw,40px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:Georgia,'Times New Roman',serif;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,4.4vw,46px)}h2{font-size:clamp(23px,3vw,30px)}h3{font-size:19px}
+.who{color:var(--mute);font-size:15px;margin-top:6px}
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+.ladder{list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;align-items:end;height:200px;border-bottom:6px solid var(--ink)}
+.sp{height:130px;border-radius:6px 6px 0 0;background:var(--c);color:#fff;padding:10px;display:flex;flex-direction:column;justify-content:space-between}
+.sp b{font:700 clamp(20px,3vw,28px)/1 Georgia,serif}.sp span{font-size:13px;font-weight:600}
+.sp.now{height:192px}.sp.lock{background:var(--card);color:var(--mute);height:104px}.sp.done{height:118px;opacity:.8}
+.sp i{font-style:normal;font-size:13px;font-weight:700}
+.meter{height:10px;border-radius:9px;background:var(--line);overflow:hidden;margin:8px 0 4px;width:220px;max-width:100%}.meter div{height:100%;background:var(--c)}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;margin-top:16px}
+.book{all:unset;cursor:pointer;display:grid;grid-template-columns:58px 1fr;border:1px solid var(--line);border-radius:10px;overflow:hidden;min-height:140px}
+.book:focus-visible,.book:hover{outline:3px solid var(--c);outline-offset:2px}
+.book[aria-disabled=true]{cursor:not-allowed;opacity:.55;outline:none}
+.book .spine{background:var(--c);color:#fff;writing-mode:vertical-rl;transform:rotate(180deg);display:flex;align-items:center;justify-content:center;font:700 18px Georgia,serif}
+.book .bd{padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.small{font-size:14px;color:var(--mute)}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 9px;border-radius:99px;background:var(--card);color:var(--mute);width:max-content}.tag.ok{background:var(--c);color:#fff}
+.banner{border-radius:10px;background:var(--ink);color:#fff;padding:18px 20px;margin-bottom:20px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+.banner p{margin:0;font-size:17px;font-weight:600;max-width:62ch}
+.banner a{color:#fff}
+a.btn,button,select{font:inherit;font-size:16px;min-height:44px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:0 14px;cursor:pointer}
+a.btn{display:inline-flex;align-items:center;text-decoration:none;font-weight:700;background:var(--gold);border-color:var(--gold);color:#fff}
+button:focus-visible,select:focus-visible,a.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.pri{background:var(--ink);color:#fff;border-color:var(--ink);font-weight:700}
+.bar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.95);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+.bar .in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+.play{width:56px;height:56px;border-radius:50%;background:var(--c);border-color:var(--c);color:#fff;padding:0;display:grid;place-items:center}.play svg{width:24px;height:24px;fill:currentColor}
+.bar label{display:flex;flex-direction:column;font-size:13px;color:var(--mute);font-weight:600}.bar label select{max-width:220px}
+.grow{flex:1}
+.reader{max-width:720px;margin:0 auto}.reader .src{color:var(--mute);font-size:15px;margin:6px 0 22px}
+.txt{font-family:Georgia,'Times New Roman',serif;line-height:1.75}.txt p{margin:0 0 1.1em}
+.s{cursor:pointer;border-radius:3px}.s:hover{background:var(--card)}.s.on{background:var(--hls)}
+.hm-sentence .s.on{background:var(--hl)}.hm-off .s.on{background:none}
+.w.on{background:var(--hl);border-radius:3px;box-shadow:0 0 0 2px var(--hl)}
+.g{text-decoration:underline dotted 2px;text-underline-offset:4px;text-decoration-color:var(--c);cursor:help}
+.pop{position:absolute;z-index:9;max-width:280px;background:var(--ink);color:#fff;padding:10px 12px;border-radius:8px;font-size:15px}
+.quiz{border-top:6px solid var(--c);margin-top:32px;padding-top:18px}
+.quiz fieldset{border:0;padding:0;margin:0 0 16px}.quiz legend{font-weight:700;margin-bottom:6px}
+.quiz label{display:flex;gap:10px;align-items:center;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:8px;margin-bottom:6px;cursor:pointer}
+.quiz input{width:20px;height:20px;accent-color:var(--c)}
+.quiz label.right{border-color:#2e9d5b;background:#e6f4ec}.quiz label.wrong{border-color:#d0453a;background:#fbe9e7}
+.msg{font-weight:600;margin:12px 0}
+.gate{max-width:520px;margin:12vh auto;text-align:center;padding:0 16px}.gate p{color:var(--mute)}
+.reading #ladder{display:none}
+@media(max-width:600px){.ladder{height:150px;gap:5px}.sp{height:96px;padding:7px 5px}.sp.now{height:144px}.sp.lock{height:76px}.sp.done{height:86px}.sp span{display:none}.sp i{font-size:0}.bar label select{max-width:150px}}
+</style>
+</head>
+<body>
+<div id="root"><div class="gate"><h1>IF Graded Audiobooks</h1><p id="boot" role="status">Opening…</p></div></div>
+<div class="pop" id="pop" hidden role="tooltip"></div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const LOCK='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+const PLAY='<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>',PAUSE='<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
+const API='/api/school/';
+const KEY=(lv,id)=>`graded/${lv.toLowerCase()}/${id}`;   // progress key, fits keepsave.mjs LESSON(): course/unit/lesson
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const S=Object.assign({mode:'word',size:20,rate:1,src:'auto',voice:''},ls.get('if-graded-settings',{}));
+let LV=[],AUD={},ME=null,TIER='none',START=0,DONE={},V={view:'shelf',book:null,preview:null},lastLevel=null;
+
+function hdr(){const h={};try{const tg=window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData;if(tg)h['X-TG-Init']=tg}catch(e){}return h}
+async function api(path,opt={}){const r=await fetch(API+path,{credentials:'same-origin',cache:'no-store',...opt,headers:{...hdr(),...(opt.headers||{})}});if(!r.ok)throw Object.assign(new Error('http'),{status:r.status});return r.json()}
+function gate(text,label,href){$('#root').innerHTML=`<div class="gate"><h1>IF Graded Audiobooks</h1><p role="status">${esc(text)}</p>${label?`<a class="btn" href="${esc(href)}">${esc(label)}</a>`:''}</div>`}
+
+/* level: where the account starts (IF Admin / IF App level), then one level up for every level whose stories are all passed */
+function startIndex(p){const lv=String(p.appLevel||p.level||'').toUpperCase();const i=LV.findIndex(l=>l.id===(lv==='A0'?'A1':lv));return i<0?0:i}
+function earned(){let i=START;while(i<LV.length-1&&LV[i].books.every(b=>DONE[KEY(LV[i].id,b.id)]))i++;return i}
+const member=()=>TIER==='member'||TIER==='staff';
+const sample=b=>LV[lvl()].books[0].id===b.id;   // a free account may open the first story of its level
+const lvl=()=>V.preview??earned();
+const allBooks=()=>LV.flatMap(l=>l.books.map(b=>Object.assign(b,{lv:l.id})));
+const words=b=>b.p.join(' ').split(/\s+/).length;
+
+async function boot(){
+  try{const [st,au]=await Promise.all([fetch('stories.json').then(r=>r.json()),fetch('audio.json').then(r=>r.ok?r.json():{}).catch(()=>({}))]);LV=st.levels;AUD=au&&typeof au==='object'?au:{}}
+  catch(e){return gate('The stories could not load. Check the internet and try again.','Try again',location.pathname)}
+  try{ME=await api('me')}catch(e){if(e.status===401||e.status===403)ME=null;else return gate('No connection. Check the internet and try again.','Try again',location.pathname)}
+  if(!ME||!ME.profile)return gate('Sign in to open your level.','Sign in','/me/#/login?next='+encodeURIComponent(location.pathname));
+  TIER=ME.access||'free';START=startIndex(ME.profile);
+  if(member()){try{const g=await api('app/progress');for(const[k,v]of Object.entries(g?.progress?.done||{}))if(k.startsWith('graded/'))DONE[k]=v}catch(e){}}
+  lastLevel=earned();
+  $('#root').innerHTML=`<header class="band" id="head"><div class="top"><div><h1>IF Graded Audiobooks</h1><div class="who" id="who"></div></div><div id="prev"></div></div><ol class="ladder" id="ladder" aria-label="Levels"></ol></header><main id="main"></main>`;
+  drawTop();drawShelf();
+}
+function drawTop(){
+  const L=lvl(),E=earned();document.documentElement.style.setProperty('--c',LV[L].c);
+  $('#ladder').innerHTML=LV.map((l,i)=>{const st=i===L?'now':i<E?'done':i>E?'lock':'done';return `<li class="sp ${st}" style="--c:${l.c}"><div><b>${l.id}</b><br><span>${esc(l.name)}</span></div><i>${i===E?'Your level':i<E?'Completed':LOCK}</i></li>`}).join('');
+  $('#who').textContent=V.preview!=null?`Teacher preview of ${LV[L].id}. Students at this level see these stories.`:member()?`You are at ${LV[E].id}, ${LV[E].name}. Pass every story at your level to move up.`:'Free account: one sample story at your level. Full access opens every story at your level.';
+  $('#prev').innerHTML=TIER==='staff'?`<label class="small">Teacher preview <select id="pv"><option value="">Off</option>${LV.map((l,i)=>`<option value="${i}" ${V.preview===i?'selected':''}>${l.id} ${esc(l.name)}</option>`).join('')}</select></label>`:'';
+}
+function drawShelf(){
+  const L=lvl(),l=LV[L],n=l.books.filter(b=>DONE[KEY(l.id,b.id)]).length;let h='<section class="band">';
+  if(!member())h+=`<div class="banner"><p>With full access you get every story at your level, the checks, and your progress saved to your account.</p><a class="btn" href="/me/">Get full access</a></div>`;
+  else if(V.preview==null&&lastLevel!=null&&earned()>lastLevel){h+=`<div class="banner"><p>Well done. You passed every ${LV[earned()-1].id} story and moved up to ${l.id}, ${esc(l.name)}.</p></div>`;lastLevel=earned()}
+  else if(V.preview==null&&L===LV.length-1&&n===l.books.length)h+=`<div class="banner"><p>You have completed the top level.</p></div>`;
+  h+=`<h2>${l.id} shelf</h2><div class="small">${n} of ${l.books.length} stories passed</div><div class="meter"><div style="width:${n/l.books.length*100}%"></div></div><div class="shelf">`;
+  h+=l.books.map(b=>{const open=member()||sample(b);const ok=DONE[KEY(l.id,b.id)];return `<button class="book" data-b="${esc(b.id)}" ${open?'':'aria-disabled="true"'}><span class="spine">${l.id}</span><span class="bd"><h3>${esc(b.t)}</h3><span class="small">${esc(b.src)}</span><span class="small">About ${Math.max(1,Math.round(words(b)/120))} min · ${words(b)} words${AUD[b.id]?' · recorded':''}</span>${!open?`<span class="tag">${LOCK} Full access</span>`:ok?'<span class="tag ok">Passed</span>':'<span class="tag">Not passed yet</span>'}</span></button>`}).join('');
+  $('#main').innerHTML=h+'</div></section>';
+}
+let sents=[];
+function drawReader(b){
+  sents=[];let k=0;
+  const body=b.p.map(par=>'<p>'+par.split(/(?<=[.!?]["\u201d]?)\s+(?=["\u201c]?[A-Z])/).map(st=>{const i=k++;sents.push({text:st});let out='',m;const re=/\S+/g;
+    while((m=re.exec(st))){const key=m[0].toLowerCase().replace(/^[^a-z]+|[^a-z-]+$/g,''),gl=b.g[key];out+=(m.index&&out?' ':'')+`<span class="w${gl?' g':''}" data-o="${m.index}"${gl?` data-g="${esc(gl)}" tabindex="0"`:''}>${esc(m[0])}</span>`}
+    return `<span class="s" data-i="${i}">${out}</span>`}).join(' ')+'</p>').join('');
+  $('#main').innerHTML=`<div class="bar" id="bar"></div><article class="band reader"><h2>${esc(b.t)}</h2><div class="src">${esc(b.src)} · ${b.lv}</div>
+  <p class="small">Tap any sentence to listen from there. Dotted words show a meaning.</p>
+  <div class="txt hm-${S.mode}" id="txt" style="font-size:${S.size}px">${body}</div>
+  <section class="quiz" id="quiz"><h3>Check your understanding</h3><p class="small">Get at least 2 of 3 right to pass this story.</p>
+  <form id="qf">${b.q.map((q,qi)=>`<fieldset><legend>${qi+1}. ${esc(q[0])}</legend>${q[1].map((a,ai)=>`<label><input type="radio" name="q${qi}" value="${ai}" required> ${esc(a)}</label>`).join('')}</fieldset>`).join('')}
+  <button class="pri" type="submit">Check answers</button></form><div class="msg" id="qmsg" aria-live="polite"></div></section></article>`;
+  drawBar();scrollTo(0,0);
+}
+function srcList(b){const o=[];if(AUD[b.id]&&member())o.push(['rec','Recorded narration']);if('speechSynthesis' in window)o.push(['device','Device voice']);return o}
+function curSrc(b){const o=srcList(b).map(x=>x[0]);return S.src!=='auto'&&o.includes(S.src)?S.src:o[0]||'none'}
+function enVoices(){try{return speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang))}catch(e){return[]}}
+function pickVoice(){const vs=enVoices();return vs.find(v=>v.name===S.voice)||vs.find(v=>/en[-_]GB/i.test(v.lang))||vs[0]||null}
+function drawBar(){const bar=$('#bar');if(!bar||!V.book)return;const b=V.book,src=curSrc(b),vs=enVoices();
+  bar.innerHTML=`<div class="in"><button id="back">Shelf</button><button class="play" id="pp" aria-label="Play">${play.on&&!play.paused?PAUSE:PLAY}</button><button id="rs">From start</button><span class="grow"></span>
+  <label>Voice<select id="src">${srcList(b).map(([v,t])=>`<option value="${v}" ${v===src?'selected':''}>${t}</option>`).join('')||'<option>None available</option>'}</select></label>
+  ${src==='device'&&vs.length?`<label>Reader<select id="dv">${vs.map(v=>`<option value="${esc(v.name)}" ${v.name===pickVoice()?.name?'selected':''}>${esc(v.name.replace(/^(Microsoft|Google)\s/,''))} (${esc(v.lang)})</option>`).join('')}</select></label>`:''}
+  <label>Speed<select id="rt">${[.7,.85,1,1.15,1.3].map(r=>`<option value="${r}" ${r==S.rate?'selected':''}>${r}x</option>`).join('')}</select></label>
+  <label>Highlight<select id="hm">${[['word','Word by word'],['sentence','Sentence'],['off','Off']].map(([v,t])=>`<option value="${v}" ${v===S.mode?'selected':''}>${t}</option>`).join('')}</select></label>
+  <label>Text<select id="sz">${[17,20,23,27].map(z=>`<option value="${z}" ${z==S.size?'selected':''}>${z<18?'Small':z<21?'Medium':z<24?'Large':'Extra large'}</option>`).join('')}</select></label></div>`}
+try{speechSynthesis.onvoiceschanged=()=>{if(V.view==='read')drawBar()}}catch(e){}
+
+/* playback and highlighting */
+const play={on:false,paused:false,i:0,gen:0,src:''};let audio=null,aTimer=0,lastS=-1,lastW=null;
+function clearMarks(){document.querySelectorAll('.s.on,.w.on').forEach(e=>e.classList.remove('on'));lastS=-1;lastW=null}
+function markS(i){if(i===lastS)return;clearMarks();lastS=i;const el=document.querySelector(`.s[data-i="${i}"]`);if(!el)return;el.classList.add('on');const r=el.getBoundingClientRect();if(r.top<90||r.bottom>innerHeight-40)el.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'})}
+function markW(i,c){if(S.mode!=='word')return;markS(i);let t=null;for(const w of document.querySelectorAll(`.s[data-i="${i}"] .w`)){if(+w.dataset.o<=c)t=w;else break}if(t&&t!==lastW){lastW?.classList.remove('on');t.classList.add('on');lastW=t}}
+function halt(){play.gen++;play.on=false;play.paused=false;try{speechSynthesis.cancel()}catch(e){}if(audio)audio.pause();clearInterval(aTimer);clearMarks();setBtn()}
+function setBtn(){const pp=$('#pp');if(pp){pp.innerHTML=play.on&&!play.paused?PAUSE:PLAY;pp.setAttribute('aria-label',play.on&&!play.paused?'Pause':'Play')}}
+function startAt(i){const src=curSrc(V.book);if(src==='none')return note('No voice is available in this browser.');halt();play.on=true;play.i=i;play.src=src;const g=play.gen;setBtn();src==='device'?devFrom(i,g):recFrom(i,g)}
+function devFrom(i,g){if(g!==play.gen)return;if(i>=sents.length)return done();play.i=i;markS(i);const u=new SpeechSynthesisUtterance(sents[i].text);u.rate=S.rate;const v=pickVoice();if(v){u.voice=v;u.lang=v.lang}else u.lang='en-GB';
+  u.onboundary=e=>{if(g===play.gen&&e.name!=='sentence')markW(i,e.charIndex)};u.onend=()=>{if(g===play.gen)devFrom(i+1,g)};
+  u.onerror=e=>{if(g===play.gen&&!/interrupted|canceled/.test(e.error)){halt();note('The device voice stopped: '+e.error)}};speechSynthesis.speak(u)}
+/* recorded narration: audio.json gives {"<storyId>":{"key":"graded/<file>.mp3","marks":[ms at which each sentence starts]}}; without marks, time is spread by sentence length */
+function recFrom(i,g){const a=AUD[V.book.id],file=API+'media/'+encodeURI(a.key),marks=Array.isArray(a.marks)&&a.marks.length===sents.length?a.marks:null;
+  if(!audio||audio.dataset.f!==file){if(audio)audio.pause();audio=new Audio(file);audio.dataset.f=file;audio.preload='auto'}audio.playbackRate=S.rate;
+  const tot=sents.reduce((s,x)=>s+x.text.length,0),cum=[];let c=0;for(const s of sents){cum.push(c);c+=s.text.length}
+  const at=k=>marks?marks[k]/1000:(audio.duration||0)*cum[k]/tot;
+  const go=()=>{audio.currentTime=at(i)||0;audio.play().catch(()=>{halt();note('The recording could not play. Try Device voice.')})};
+  audio.readyState>=1?go():audio.addEventListener('loadedmetadata',go,{once:true});audio.onended=()=>{if(g===play.gen)done()};
+  audio.onerror=()=>{if(g===play.gen){halt();note('The recording could not load. Try Device voice.')}};
+  aTimer=setInterval(()=>{if(g!==play.gen||audio.paused)return;const t=audio.currentTime;let k=0;for(let j=0;j<sents.length;j++)if(at(j)<=t)k=j;play.i=k;markS(k);const st=at(k),en=k+1<sents.length?at(k+1):audio.duration;markW(k,Math.floor((t-st)/Math.max(.1,en-st)*sents[k].text.length))},120)}
+function toggle(){if(!play.on)return startAt(0);play.paused=!play.paused;if(play.src==='device')play.paused?speechSynthesis.pause():speechSynthesis.resume();else play.paused?audio.pause():audio.play();setBtn()}
+function done(){play.on=false;clearInterval(aTimer);clearMarks();setBtn();$('#quiz')?.scrollIntoView({behavior:RM?'auto':'smooth'});note('Well done. Now try the check below.')}
+function note(t){const m=$('#qmsg');if(m)m.textContent=t}
+
+async function savePass(b,score){const k=KEY(b.lv,b.id),v={score,at:Date.now()};DONE[k]=v;
+  for(let i=0;i<3;i++){try{await api('app/progress',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({done:{[k]:v}})});return true}catch(e){await new Promise(r=>setTimeout(r,800*(i+1)))}}
+  return false}
+function open(id){const b=allBooks().find(x=>x.id===id);if(!b||!(member()||sample(b)))return;halt();V.view='read';V.book=b;document.body.classList.add('reading');drawReader(b)}
+function shelf(){halt();V.view='shelf';V.book=null;document.body.classList.remove('reading');drawTop();drawShelf();scrollTo(0,0)}
+
+document.addEventListener('click',e=>{const t=e.target,pop=$('#pop');
+  if(t.closest('.g')){const w=t.closest('.g');pop.textContent=w.textContent.replace(/[^\w'-]/g,'')+': '+w.dataset.g;pop.hidden=false;const r=w.getBoundingClientRect();pop.style.left=Math.max(8,Math.min(r.left+scrollX,innerWidth-296))+'px';pop.style.top=(r.bottom+scrollY+8)+'px';return}
+  pop.hidden=true;const bk=t.closest('.book');if(bk)return open(bk.dataset.b);
+  const s=t.closest('.s');if(s)return startAt(+s.dataset.i);
+  if(t.closest('#pp'))return toggle();if(t.closest('#rs'))return startAt(0);if(t.closest('#back'))return shelf()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#pop').hidden=true;if(e.key===' '&&V.view==='read'&&!/INPUT|SELECT|BUTTON|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();toggle()}if(e.key==='Enter'&&e.target.classList?.contains('g'))e.target.click()});
+document.addEventListener('change',e=>{const t=e.target;
+  if(t.id==='src'){S.src=t.value;halt();drawBar()}else if(t.id==='dv'){S.voice=t.value;if(play.on&&play.src==='device')startAt(play.i)}
+  else if(t.id==='rt'){S.rate=+t.value;if(audio)audio.playbackRate=S.rate;if(play.on&&play.src==='device')startAt(play.i)}
+  else if(t.id==='hm'){S.mode=t.value;$('#txt').className='txt hm-'+S.mode;if(S.mode!=='word'){lastW?.classList.remove('on');lastW=null}}
+  else if(t.id==='sz'){S.size=+t.value;$('#txt').style.fontSize=S.size+'px'}
+  else if(t.id==='pv'){V.preview=t.value===''?null:+t.value;shelf()}
+  ls.set('if-graded-settings',{mode:S.mode,size:S.size,rate:S.rate,src:S.src,voice:S.voice})});
+document.addEventListener('submit',async e=>{if(e.target.id!=='qf')return;e.preventDefault();const b=V.book;let ok=0;
+  b.q.forEach((q,qi)=>{e.target.querySelectorAll(`input[name=q${qi}]`).forEach(inp=>{const lab=inp.closest('label');lab.classList.remove('right','wrong');if(+inp.value===q[2])lab.classList.add('right');else if(inp.checked)lab.classList.add('wrong')});if(e.target.querySelector(`input[name=q${qi}]:checked`)?.value==q[2])ok++});
+  if(ok<2)return note(`${ok} of 3. Listen again and try once more; you need 2.`);
+  if(!member())return note(`${ok} of 3. Well done. With full access this result is saved and counts towards your next level.`);
+  if(V.preview!=null)return note(`${ok} of 3. Teacher preview: not saved.`);
+  note(`${ok} of 3. Saving…`);const saved=await savePass(b,Math.round(ok/3*100));
+  const l=LV.find(x=>x.id===b.lv),left=l.books.filter(x=>!DONE[KEY(l.id,x.id)]).length;
+  note(saved?`${ok} of 3. Story passed and saved.`+(left?` ${left} more at ${l.id} to go.`:' Go back to the shelf to see your next level.'):`${ok} of 3. Passed, but it could not be saved just now. Stay on this page and try the check again in a minute.`);
+  if(!saved)delete DONE[KEY(b.lv,b.id)]});
+boot();
+}
+</script>
+</body>
+</html>

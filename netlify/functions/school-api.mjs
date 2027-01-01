@@ -437,7 +437,7 @@ async function serveMedia(key, req) {
     b = Math.min(b, size - 1, base + buf.byteLength - 1, a + 4 * 1024 * 1024 - 1);
     return new Response(buf.slice(a - base, b - base + 1), { status: 206, headers: { ...hd, 'Content-Range': `bytes ${a}-${b}/${size}`, 'Content-Length': String(b - a + 1) } });
   }
-function MEDIA_KEY_OK(key) { return /^(lessons\/[\w-]+\/audio\.json|lessons\/[\w-]+\/(g\d{1,2}|bk|q2)\/\d{1,3}(-\d{1,3})?\.webp|lessons\/[\w-]+\/q2\/steps\.json|(ef|ff|ket|pet|flyers|kids|teens)\/[\w./-]+)$/.test(key) && !key.includes('..'); }
+function MEDIA_KEY_OK(key) { return /^(lessons\/[\w-]+\/audio\.json|lessons\/[\w-]+\/(g\d{1,2}|bk|q2)\/\d{1,3}(-\d{1,3})?\.webp|lessons\/[\w-]+\/q2\/steps\.json|(ef|ff|ket|pet|flyers|kids|teens)\/[\w./-]+|graded\/[\w-]+\.mp3)$/.test(key) && !key.includes('..'); }
 function failM(code, why) { return new Response(JSON.stringify({ error: why }), { status: code, headers: { 'Content-Type': 'application/json' } }); }
 function mediaSig(key, exp) {
   const k = (globalThis.Netlify?.env?.get('IFADMIN_SYNC_KEY')) || process.env.IFADMIN_SYNC_KEY || '';
@@ -1543,6 +1543,11 @@ export default async (req) => {
   if (path.startsWith('media/') && method === 'GET' && isClip(path.slice(6))) {
     if (asPage(req) || !(await clipOpen(profile, uid))(path.slice(6))) return fail(403, 'clip');
     return guard(await serveMedia(path.slice(6), req));
+  }
+  // IF Graded Audiobooks (app/graded): recorded narration for every account with full access, paid online learners included
+  if (path.startsWith('media/graded/') && method === 'GET') {
+    if (!isMember(profile)) return fail(403, 'member');
+    return serveMedia(path.slice(6), req);
   }
   if (path.startsWith('media/') && method === 'GET') {
     let ok = isStaff(profile?.role);
