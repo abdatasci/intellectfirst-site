@@ -2,7 +2,7 @@
 (function () {
   var $ = function (s) { return document.querySelector(s); }, esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var LEVELS = ['Starters', 'Movers', 'Flyers', 'A1', 'A2', 'B1', 'B2', 'C1'];
-  var SHOW = [['roblox', 'Run and climb (like Roblox)'], ['race', 'Race games'], ['minecraft', 'Block world (like Minecraft)'], ['mindlab', 'IF Mind Lab'], ['chess', 'Chess in English'], ['lessons', 'Words and lessons']];
+  var SHOW = [['roblox', 'Run and climb (like Roblox)'], ['race', 'Race games'], ['minecraft', 'Block world (like Minecraft)'], ['mindlab', 'IF Brain Training'], ['chess', 'Chess in English'], ['lessons', 'Words and lessons']];
   var view = $('#view');
   async function api(path, body, again) {
     var r = await fetch('/api/pass/' + path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), credentials: 'same-origin' } : { credentials: 'same-origin' });

@@ -239,7 +239,7 @@
     play(pin, saved);
   }
   function joinForm(pin, name, err) {
-    view.innerHTML = '<div class="mf-c" style="max-width:420px;margin:0 auto"><p class="mf-eyebrow">IF Live</p><h1 class="mf-h1">Mafia</h1><p class="mf-sub">Enter the game PIN from the host’s screen and your first name.</p>' +
+    view.innerHTML = '<div class="mf-c" style="max-width:420px;margin:0 auto"><p class="mf-eyebrow">IF Multiplayer</p><h1 class="mf-h1">Mafia</h1><p class="mf-sub">Enter the game PIN from the host’s screen and your first name.</p>' +
       '<input class="mf-inp" id="pin" inputmode="numeric" maxlength="6" placeholder="Game PIN" value="' + esc(pin) + '"><input class="mf-inp" id="nm" maxlength="16" placeholder="Your name" value="' + esc(name) + '" autocomplete="given-name">' +
       (err ? '<p style="color:#ff9d94">' + esc(err) + '</p>' : '') + '<button class="btn" id="go" style="width:100%;margin-top:8px">Join the game</button>' +
       '<p class="mf-sub" style="margin-top:22px">Want to start a game?</p><a class="btn ghost" href="?host=1">Host a game</a></div>';
@@ -545,7 +545,7 @@
     $('#snd').hidden = false; $('#snd').textContent = voiceOn ? '🔊' : '🔇';
     $('#snd').onclick = function () { voiceOn = !voiceOn; L.ls.set('mafia.voice', voiceOn); this.textContent = voiceOn ? '🔊' : '🔇'; if (!voiceOn && window.speechSynthesis) speechSynthesis.cancel(); };
     var old = L.ls.get('mafia.host'), resume = old && old.pin && old.brain && Date.now() - old.at < 3 * 3600e3 && old.ph !== 'end';
-    view.innerHTML = '<div class="mf-c" style="max-width:520px;margin:0 auto"><p class="mf-eyebrow">IF Live</p><h1 class="mf-h1">Host Mafia</h1><p class="mf-sub">This screen is the narrator. Put it on the projector, or just hold your phone. Players join with a PIN and get their secret card on their own phone.</p>' +
+    view.innerHTML = '<div class="mf-c" style="max-width:520px;margin:0 auto"><p class="mf-eyebrow">IF Multiplayer</p><h1 class="mf-h1">Host Mafia</h1><p class="mf-sub">This screen is the narrator. Put it on the projector, or just hold your phone. Players join with a PIN and get their secret card on their own phone.</p>' +
       '<button class="btn" id="new" style="width:100%">Start a new game</button>' + (resume ? '<button class="btn ghost" id="res" style="width:100%;margin-top:10px">Continue game ' + old.pin + ' (' + old.players.length + ' players)</button>' : '') +
       '<p id="herr" style="color:#ff9d94;margin-top:12px"></p><p class="mf-sub" style="margin-top:20px">Joining a game?</p><a class="btn ghost" href="?">Enter a PIN</a></div>';
     var open = async function (state) {

@@ -12,3 +12,6 @@ for Ably. Nothing reaches the live site, its data, Ably or ElevenLabs.
     node --import ./tests/qa/staff-dashboards/register.mjs tests/qa/games/answers.test.mjs # IF Live: last, rapid, late and repeated answers (PLAYER_JS=<file> tests another live/player.js)
 
 The other adventures are played to the end by `tools/if-*/check.mjs`. Not covered: real phones and the real Ably service.
+
+## Games hub (1 Jan 2027)
+`hub.test.mjs` checks the Games hub (`app/games-map.js`, `app/games-hub.js`), IF Brain Training and the IF Multiplayer screens at 360 and 390 px. Parts: map, pages, launch, use, brain, kids, multi. A new game needs one entry in `app/games-map.js`; the part `map` fails until it has one.

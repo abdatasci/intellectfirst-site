@@ -3,29 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>IF Mind Lab</title>
-<meta name="description" content="IF Mind Lab: fast, beautiful brain-training games that sharpen focus, speed, reading, writing, listening and speaking in English. A0–C2 for teens and adults, and a Kids edition for young learners.">
-<meta name="theme-color" content="#050816">
+<title>IF Brain Training</title>
+<meta name="description" content="IF Brain Training: a few short games a day for focus, reading speed, vocabulary, spelling, grammar and listening in English. A0–C2 for teens and adults, and a Kids edition for young learners.">
+<meta name="theme-color" content="#f6f1e6">
 <link rel="icon" href="/brand/favicon-64.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Baloo+2:wght@600;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;600;700;800&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
-<body>
-<canvas id="city" aria-hidden="true"></canvas>
-<div class="scan" aria-hidden="true"></div>
+<body data-no-nav>
 <header class="top">
-  <a class="brand" href="#/" aria-label="IF Mind Lab home">
-    <svg viewBox="0 0 40 40" class="hexlogo" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs><path d="M20 2l16 9v18l-16 9-16-9V11z" fill="none" stroke="url(#lg)" stroke-width="2.4"/><path d="M13 14v12M20 11v18M27 14v12" stroke="url(#lg)" stroke-width="2.4" stroke-linecap="round"/></svg>
-    <span><b>IF MIND LAB</b><small>English brain training</small></span>
-  </a>
-  <nav class="lvls" id="lvrow" aria-label="Level"></nav>
-  <nav class="lvls" id="trks" aria-label="Course"></nav>
-  <a class="exit" href="/app/#/games" title="Back to IF App">✕</a>
+  <a class="exit" href="/app/#/games" aria-label="Back to Games">‹<span>Games</span></a>
+  <span class="brand">IF Brain Training</span>
 </header>
 <main id="view" class="view"></main>
+<nav class="tabs" aria-label="IF Brain Training">
+  <a href="#/" data-t="today"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10"/><circle cx="12" cy="12" r="10"/></svg>Today</a>
+  <a href="#/games" data-t="games"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg>All games</a>
+  <a href="#/progress" data-t="progress"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M10 20V4M16 20v-7M21 20H3"/></svg>Progress</a>
+</nav>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<script>if(/[?&]kids=1/.test(location.search)){document.documentElement.classList.add('kids');document.title='IF Mind Lab Kids';}</script>
+<script>if(/[?&]kids=1/.test(location.search)){document.documentElement.classList.add('kids');document.addEventListener('DOMContentLoaded',function(){document.querySelector('.brand').textContent='IF Brain Training Kids'});document.title='IF Brain Training Kids';}</script>
 <script src="/robots.js?v=2"></script>
 <script src="words.js?v=1"></script>
 <script src="/a/if-english/shared/717672c16d8c.js?v=gv3"></script>
@@ -33,7 +30,8 @@
 <script src="data-low.js?v=1"></script>
 <script src="data-tracks.js?v=1"></script>
 <script src="/a/_shared/speech.js?v=1"></script>
+<script src="/app/games-map.js?v=1"></script>
 <script src="arcade.js?v=2"></script>
-<script src="app.js?v=13"></script>
+<script src="app.js?v=14"></script>
 </body>
 </html>

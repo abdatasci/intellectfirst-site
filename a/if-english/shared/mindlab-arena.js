@@ -1,7 +1,7 @@
 /* IF Vocabulary Arenas ⇄ IF Mind Lab.
    Course pages keep studying and class tools: Flashcards, Test, Quick Quiz, My Progress and the team games
    (Alias, Charades, Taboo). The games — Learn, Write, Spell, Scramble, Game Room, Blocks, Match, Gravity, Snake,
-   Tower, 2048 and the IF Arcade — live in IF Mind Lab's Word Arcade, which opens this same page with ?arcade=1:
+   Tower, 2048 and the IF Arcade — live in IF Brain Training's Word Arcade, which opens this same page with ?arcade=1:
    only the games, in the Mind Lab look. Works on every course page by reading the mode buttons, so it fits all the
    arena variants (A1–C1, Teens, KET, PET, IELTS, Movers, Flyers). Loaded after the page's own scripts. */
 (function () {
@@ -44,7 +44,7 @@
       } else {
         btns.forEach(function (b) { if (GAME.test(label(b))) b.style.display = 'none'; });
         var a = M.querySelector('.ml-link');
-        if (!a) { a = document.createElement('a'); a.className = 'ml-link'; a.target = '_top'; a.textContent = '🧠 Games in IF Mind Lab'; M.appendChild(a); }
+        if (!a) { a = document.createElement('a'); a.className = 'ml-link'; a.target = '_top'; a.textContent = '🧠 Games in IF Brain Training'; M.appendChild(a); }
         a.href = '/a/mind-lab/#/';
         if (on && GAME.test(label(on))) { var f = btns.filter(function (b) { return STUDY_FIRST.test(label(b)); })[0]; if (f) setTimeout(function () { f.click(); }, 0); }
       }

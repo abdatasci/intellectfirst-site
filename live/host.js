@@ -21,7 +21,7 @@
       ROOMS = L.local ? { ready: true, rooms: [], recent: [], classes: [] } : await L.api('rooms');
       GROUPS = ROOMS.classes || []; if (CFG.cls && !groupOf(CFG.cls)) CFG.cls = '';
     } catch (e) {
-      view.innerHTML = '<div class="hwrap"><div class="panel"><h2>IF Live</h2><p class="sub">' + (e.status === 401 ? 'Please sign in with your teacher account first.' : e.status === 403 ? 'Hosting live games is for teachers and staff. Ask the director to give your account the Teacher role.' : 'Could not load. Check the connection and try again.') + '</p><a class="btn navy" href="/me/#/login?next=/live/host/">Sign in</a></div></div>';
+      view.innerHTML = '<div class="hwrap"><div class="panel"><h2>IF Multiplayer</h2><p class="sub">' + (e.status === 401 ? 'Please sign in with your teacher account first.' : e.status === 403 ? 'Hosting live games is for teachers and staff. Ask the director to give your account the Teacher role.' : 'Could not load. Check the connection and try again.') + '</p><a class="btn navy" href="/me/#/login?next=/live/host/">Sign in</a></div></div>';
       return;
     }
     var saved = L.ls.get('live.host');
@@ -29,18 +29,18 @@
     var h = '<div class="hwrap">';
     if (!ROOMS.ready) h += '<div class="note"><b>Live games need one setting before the first game.</b> Create a free account at ably.com, copy the API key from your app\'s <i>API Keys</i> tab (it looks like <code>xVLyHw.A-pwh7w:…</code>) and add it in Netlify → Project configuration → Environment variables as <code>ABLY_API_KEY</code>. Then redeploy the site.</div>';
     if (resume) h += '<div class="note">Your game <b>' + esc(resume.title) + '</b> (PIN ' + resume.pin + ') is still open. <button class="linkbtn" id="resume">Resume it</button> · <button class="linkbtn" id="drop">Close it</button></div>';
-    h += '<div class="grid2"><div class="panel"><h2>Start a live game</h2><p class="sub">Students join on their phones with the QR code or the PIN. You run the game from this screen; project it in class.</p>' +
-      '<label class="f">Board games (on this screen, no PIN)</label><div class="seg">' + [['🏙️ City Tycoon', '/a/city-tycoon/'], ['💰 Money Map', '/a/money-map/'], ['🔤 Word Tiles', '/a/word-tiles/'], ['♟️ Chess', '/a/if-english/gameroom/index.html?only=chess#chess'], ['💬 Alias', '/a/if-english/gameroom/index.html?only=alias#alias'], ['🚫 Taboo', '/a/if-english/gameroom/index.html?only=taboo#taboo'], ['🕵️ Spyfall', '/a/if-english/gameroom/index.html?only=spy#spy'], ['🔎 Alibi', '/a/if-english/gameroom/index.html?only=alibi#alibi']].map(function (g) { return '<a class="bgame" href="' + g[1] + '" target="_blank" rel="noopener">' + g[0] + '</a>'; }).join('') + '</div>' +
+    h += '<div class="grid2"><div class="panel"><h2>Host a game</h2><p class="sub">Players join on their phones with the PIN or the QR code. You run the game from this screen.</p>' +
       (GROUPS.length ? '<label class="f">Which group is playing?</label><select class="inp" id="cls"><option value="">Choose a group…</option>' + GROUPS.map(function (c) { return '<option value="' + esc(c.id) + '"' + (c.id === CFG.cls ? ' selected' : '') + '>' + esc(c.label) + (c.cover ? ' (cover)' : '') + (c.book ? ' · ' + esc(c.book) : '') + '</option>'; }).join('') + '<option value="-">Another group or a mixed class</option></select><div id="clsbox"></div>' : '') +
       '<label class="f">Questions from</label><div class="seg" id="src">' + [['gen', 'General English ✨'], ['v', 'Book vocabulary'], ['vg', 'Vocabulary + Grammar'], ['g', 'Grammar'], ['y', 'Young Learners 🧸'], ['chess', 'Chess ♟️'], ['custom', 'My own questions']].map(function (s) { return '<button data-v="' + s[0] + '" class="' + (CFG.source === s[0] ? 'on' : '') + '">' + s[1] + '</button>'; }).join('') + '</div>' +
       '<div id="srcbox"></div>' +
       '<label class="f">Game mode</label><div class="modes" id="mode">' + Object.keys(L.MODES).map(function (k) { var m = L.MODES[k]; return '<button data-v="' + k + '" class="' + (CFG.mode === k ? 'on' : '') + '"><span class="mi">' + m.icon + '</span><b>' + esc(m.name) + '</b><small>' + esc(m.tag) + '</small></button>'; }).join('') + '</div>' +
-      '<p class="mini" style="margin:6px 0 0">Full 3D games to play on their own (homework or a free lesson): <a href="/a/kids-quest/" target="_blank" rel="noopener">🏎️ IF Kids Quest</a> (Young Learners) · <a href="/a/block-quest/" target="_blank" rel="noopener">⛏️ IF Block Quest</a> (teens and adults).</p>' +
       '<p class="mini" id="modehelp" style="margin-top:6px"></p>' +
       '<div id="timebox"></div>' +
-      '<label class="f">Teams</label><div class="seg" id="teams">' + [[0, 'Everyone for themselves'], [2, '2 teams'], [3, '3 teams'], [4, '4 teams']].map(function (s) { return '<button data-v="' + s[0] + '" class="' + (+CFG.teams === s[0] ? 'on' : '') + '">' + s[1] + '</button>'; }).join('') + '</div>' +
-      '<label class="f">Game title</label><input class="inp" id="title" maxlength="80" placeholder="Shown on the screen">' +
-      '<div style="margin-top:18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button class="btn navy big" id="go"' + (ROOMS.ready ? '' : ' disabled') + '>Open the game room</button><span class="mini" id="qcount"></span></div><div class="err" id="err" style="color:var(--bad)"></div></div>';
+      '<details class="more" id="more"' + (innerWidth > 700 || +CFG.teams ? ' open' : '') + '><summary>Teams and title</summary><label class="f">Teams</label><div class="seg" id="teams">' + [[0, 'Everyone for themselves'], [2, '2 teams'], [3, '3 teams'], [4, '4 teams']].map(function (s) { return '<button data-v="' + s[0] + '" class="' + (+CFG.teams === s[0] ? 'on' : '') + '">' + s[1] + '</button>'; }).join('') + '</div>' +
+      '<label class="f">Game title</label><input class="inp" id="title" maxlength="80" placeholder="Shown on the screen"></details>' +
+      '<div class="gobar"><button class="btn navy big" id="go"' + (ROOMS.ready ? '' : ' disabled') + '>Open the game room</button><span class="mini" id="qcount"></span></div><div class="err" id="err" style="color:var(--bad)"></div><details class="more"><summary>Games without a PIN</summary>' +
+      '<label class="f">Board games (on this screen, no PIN)</label><div class="seg">' + [['🏙️ City Tycoon', '/a/city-tycoon/'], ['💰 Money Map', '/a/money-map/'], ['🔤 Word Tiles', '/a/word-tiles/'], ['♟️ Chess', '/a/if-english/gameroom/index.html?only=chess#chess'], ['💬 Alias', '/a/if-english/gameroom/index.html?only=alias#alias'], ['🚫 Taboo', '/a/if-english/gameroom/index.html?only=taboo#taboo'], ['🕵️ Spyfall', '/a/if-english/gameroom/index.html?only=spy#spy'], ['🔎 Alibi', '/a/if-english/gameroom/index.html?only=alibi#alibi']].map(function (g) { return '<a class="bgame" href="' + g[1] + '" target="_blank" rel="noopener">' + g[0] + '</a>'; }).join('') + '</div>' +
+      '<p class="mini" style="margin:6px 0 0">Full 3D games to play on their own (homework or a free lesson): <a href="/a/kids-quest/" target="_blank" rel="noopener">🏎️ IF Kids Quest</a> (Young Learners) · <a href="/a/block-quest/" target="_blank" rel="noopener">⛏️ IF Block Quest</a> (teens and adults).</p>' + '</details></div>';
     h += '<div><div class="panel"><h2>Live now</h2><p class="sub">Games running at the school. Any teacher can watch the live scoreboard.</p><div class="list">' +
       (ROOMS.rooms.length ? ROOMS.rooms.map(function (r) { return '<div class="row"><div style="flex:1"><b>' + esc(r.title) + '</b><div class="mini">' + esc(r.hostName || '') + ' · PIN ' + r.pin + ' · ' + (r.status === 'playing' ? 'playing' : 'waiting for players') + (r.players ? ' · ' + r.players + ' players' : '') + '</div></div><a class="btn sm navy" href="?watch=' + r.pin + '">Watch</a></div>'; }).join('') : '<p class="mini">No games running right now.</p>') + '</div></div>' +
       '<div class="panel"><h2>Recent results</h2><div class="list" id="recent">' + (ROOMS.recent.length ? ROOMS.recent.map(function (r) { return '<div class="row"><div style="flex:1"><b>' + esc(r.title) + '</b><div class="mini">' + new Date(r.at).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) + ' · ' + esc(r.hostName || '') + ' · ' + r.players + ' players' + (r.top.length ? ' · 🏆 ' + esc(r.top[0]) : '') + '</div></div><button class="linkbtn" data-res="' + esc(r.key) + '">Scores</button></div>'; }).join('') : '<p class="mini">Finished games appear here with every student\'s score.</p>') + '</div><div id="resbox"></div></div></div></div></div>';
@@ -107,12 +107,12 @@
   }
   function drawGroup() {
     var box = $('#clsbox'); if (!box) return;
-    var c = groupOf(CFG.cls); if (!c) { box.innerHTML = '<p class="mini" style="margin:6px 0 0">Choose your group and IF Live sets the questions to its course. You can still change everything below.</p>'; return; }
+    var c = groupOf(CFG.cls); if (!c) { box.innerHTML = '<p class="mini" style="margin:6px 0 0">Choose your group and IF Multiplayer sets the questions to its course. You can still change everything below.</p>'; return; }
     var p = planFor(c), b = p.bank && bankOf(p.bank), onBook = b && (CFG.source === b.kind || (b.kind === 'v' && CFG.source === 'vg')) && CFG.bank === b.id, onGen = p.level && CFG.source === 'gen' && CFG.level === p.level;
     var btns = (b ? '<button type="button" data-v="book" class="' + (onBook ? 'on' : '') + '">' + (p.kids ? '🧸 ' : '📘 ') + esc(b.name) + '</button>' : '') + (p.level ? '<button type="button" data-v="gen" class="' + (onGen ? 'on' : '') + '">✨ General English ' + p.level + '</button>' : '');
     box.innerHTML = (btns ? '<label class="f">Course for this group</label><div class="seg" id="clsc">' + btns + '</div>' : '') +
       '<p class="mini" style="margin:6px 0 0">' + (c.book ? 'Coursebook on the school record: <b>' + esc(c.book) + '</b>.' : 'No coursebook is set for this group on the school record.') +
-      (!b && c.book ? ' IF Live has no question set for this book yet' + (p.level ? ', so General English ' + p.level + ' is offered.' : '; choose the questions below.') : !btns ? ' Choose the questions below.' : !onBook && !onGen ? ' You have chosen something else below.' : '') + '</p>';
+      (!b && c.book ? ' IF Multiplayer has no question set for this book yet' + (p.level ? ', so General English ' + p.level + ' is offered.' : '; choose the questions below.') : !btns ? ' Choose the questions below.' : !onBook && !onGen ? ' You have chosen something else below.' : '') + '</p>';
     box.querySelectorAll('#clsc button').forEach(function (x) { x.onclick = function () { useCourse(x.dataset.v); drawGroup(); }; });
   }
   /** The grammar set that goes with a book: the IF course's own grammar, or the grammar of the book's level. */
@@ -347,6 +347,7 @@
       render(); push(); return;
     }
     if (!p || p.kicked) return;
+    if (name === 'ready') { p.ready = !!d.on; if (H.phase === 'lobby') { save(); render(); push(); } return; }   // ready check: for information, the host starts when they like
     if (name === 'ans' && H.phase === 'q' && d.q === H.i && !H.ans[pid]) {
       H.ans[pid] = { c: +d.c, ms: Date.now() - H.qStart };
       var n = Object.keys(H.ans).length; save();
@@ -501,6 +502,7 @@
     var s = { phase: H.phase, mode: H.mode, title: H.title, pin: H.pin, i: H.i, n: H.qs.length, teams: L.TEAMS.slice(0, H.teamsN), roster: roster, you: you,
       board: rk.slice(0, full ? 40 : 10).map(function (p) { return [p.name, p.score, p.team, p.correct, p.answered, p.lf || '', p.pid]; }), tboard: teamBoard(), count: rk.length };
     var q = H.qs[H.i];
+    if (H.phase === 'lobby') s.ready = rk.filter(function (p) { return p.ready; }).map(function (p) { return p.pid; });
     if (H.phase === 'q') { s.q = { p: q.p, o: q.o }; s.left = Math.max(0, H.time * 1000 - (Date.now() - H.qStart)); s.dur = H.time * 1000; s.got = Object.keys(H.ans); s.answered = s.got.length; }
     if (H.phase === 'reveal' || H.phase === 'board') {
       var counts = q.o.map(function () { return 0; }); Object.values(H.ans).forEach(function (a) { if (counts[a.c] != null) counts[a.c]++; });
@@ -610,6 +612,16 @@
   }
   function closeGame() { clearInterval(timers.beat); if (BUS) BUS.close(); BUS = null; H = null; L.ls.set('live.host', null); history.replaceState(null, '', location.pathname + (L.local ? '?bus=local' : '')); vSetup(); }
 
+  /* inviting: the link always; Telegram only for an open game with a real PIN on the live site (no test rooms, no previews) */
+  function invite(s, url) {
+    var tg = !L.local && s.phase === 'lobby' && /^\d{6}$/.test(String(s.pin)) && /(^|\.)intellectfirst\.com$/.test(location.hostname);
+    return '<div class="inv"><button class="btn navy sm" id="cplink">Copy link</button>' + (tg ? '<a class="btn navy sm" id="tglink" target="_blank" rel="noopener" href="https://t.me/share/url?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent('Join my IF Multiplayer game. PIN: ' + s.pin) + '">Send in Telegram</a>' : '') + '</div>';
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('#cplink'); if (!b || !H) return; var u = joinUrl(H.pin), say = function (t) { var x = $('#cplink'); if (x) { x.textContent = t; setTimeout(function () { var y = $('#cplink'); if (y) y.textContent = 'Copy link'; }, 2000); } };
+    if (navigator.clipboard) navigator.clipboard.writeText(u).then(function () { say('Copied'); }, function () { prompt('Copy the link', u); }); else prompt('Copy the link', u);
+  });
+
   /* ================= stage rendering (host and watchers) ================= */
   function render() {
     if (WATCH) return renderStage(ST, false);
@@ -668,12 +680,12 @@
     var h = '<div class="stage">';
     if (s.phase === 'lobby') {
       var url = joinUrl(s.pin);
-      h += '<div class="lobby"><div class="joincard"><div class="url">Go to <b>' + esc(location.host) + '/live</b></div><div class="pin">' + s.pin + '</div><div class="qr">' + (window.qrcode ? L.qr(url) : '') + '</div><div class="url">or scan with your phone camera</div></div>' +
-        '<div><h1>' + esc(s.title) + '</h1><div class="count">' + s.count + ' player' + (s.count === 1 ? '' : 's') + ' joined</div>';
+      h += '<div class="lobby"><div class="joincard"><div class="url">Go to <b>' + esc(location.host) + '/live</b></div><div class="pin">' + s.pin + '</div><div class="qr">' + (window.qrcode ? L.qr(url) : '') + '</div><div class="url">or scan with your phone camera</div>' + (host ? invite(s, url) : '') + '</div>' +
+        '<div><h1>' + esc(s.title) + '</h1><div class="count">' + s.count + ' player' + (s.count === 1 ? '' : 's') + ' joined' + (host && s.count && s.ready ? ' · ' + s.ready.length + ' ready' : '') + '</div>';
       var rost = Object.entries(s.roster);
       if (s.teams.length) {
-        h += '<div class="teams">' + s.teams.map(function (tn, t) { var mem = rost.filter(function (e) { return e[1][1] === t; }); return '<div class="team" style="box-shadow:inset 0 4px 0 ' + L.HEX[t] + '"><h3><span>' + esc(tn) + '</span><span>' + mem.length + '</span></h3><div class="chips">' + mem.map(function (e) { return chip(e, host); }).join('') + '</div></div>'; }).join('') + '</div>';
-      } else h += '<div class="chips">' + rost.map(function (e) { return chip(e, host); }).join('') + '</div>';
+        h += '<div class="teams">' + s.teams.map(function (tn, t) { var mem = rost.filter(function (e) { return e[1][1] === t; }); return '<div class="team" style="box-shadow:inset 0 4px 0 ' + L.HEX[t] + '"><h3><span>' + esc(tn) + '</span><span>' + mem.length + '</span></h3><div class="chips">' + mem.map(function (e) { return chip(e, host, s.ready); }).join('') + '</div></div>'; }).join('') + '</div>';
+      } else h += '<div class="chips">' + rost.map(function (e) { return chip(e, host, s.ready); }).join('') + '</div>';
       if (host) h += '<div class="ctrl" style="margin-top:24px"><button class="btn big" id="begin"' + (s.count ? '' : ' disabled') + '>Start game</button><button class="btn ghost sm" id="cancel">Close room</button><span style="opacity:.7;font-size:14px">' + (s.teams.length ? 'Tap a name to move them to another team. ' : 'Tap a name to remove it. ') + (L.mode(H.mode).self || L.mode(H.mode).team ? L.mode(H.mode).icon + ' ' + L.mode(H.mode).name + ' · ' + H.race + ' min' : H.qs.length + ' questions · ' + H.time + ' s each') + '</span></div>';
       h += '</div></div>';
     } else if (s.phase === 'q' || s.phase === 'reveal') {
@@ -732,7 +744,7 @@
       if (s.tboard.length) h += s.tboard.map(function (t, i) { return '<div class="brow t" style="--c:' + L.HEX[t[2]] + '"><span class="r">' + (i + 1) + '</span><span class="n">' + esc(t[0]) + '</span><span class="s">' + t[1] + (s.mode === 'match' ? ' in a row' : ' avg') + '</span></div>'; }).join('');
       h += '<table class="tbl" style="margin-top:14px"><thead><tr><th>#</th><th>Player</th><th>Points</th><th>Correct</th></tr></thead><tbody>' + b.map(function (p, i) { return '<tr><td>' + (i + 1) + '</td><td>' + esc(p[0]) + (p[2] >= 0 && s.teams.length ? ' <small style="color:' + teamColor(p[2]) + '">' + esc(s.teams[p[2]]) + '</small>' : '') + '</td><td>' + p[1] + '</td><td>' + p[3] + ' / ' + p[4] + '</td></tr>'; }).join('') + '</tbody></table></div>';
       if (host) h += '<div class="ctrl" style="justify-content:center"><span id="savedmsg" style="opacity:.75">' + (L.local ? '' : H.saved ? 'Scores saved to Recent results.' : 'Saving scores…') + '</span><button class="btn big" id="again">New game</button></div>';
-      else h += '<div class="ctrl" style="justify-content:center"><a class="btn" href="/live/host/">Back to IF Live</a></div>';
+      else h += '<div class="ctrl" style="justify-content:center"><a class="btn" href="/live/host/">Back to IF Multiplayer</a></div>';
     }
     h += '</div>';
     view.innerHTML = h;
@@ -750,7 +762,7 @@
       };
     });
   }
-  function chip(e, host) { return host ? '<button class="chip" data-pid="' + esc(e[0]) + '" title="' + (H.teamsN ? 'Move to the next team' : 'Remove') + '">' + esc(e[1][0]) + '</button>' : '<span class="chip">' + esc(e[1][0]) + '</span>'; }
+  function chip(e, host, ready) { var on = ready && ready.indexOf(e[0]) >= 0 ? ' ✓<span class="sr"> ready</span>' : ''; return host ? '<button class="chip' + (on ? ' rd' : '') + '" data-pid="' + esc(e[0]) + '" title="' + (H.teamsN ? 'Move to the next team' : 'Remove') + '">' + esc(e[1][0]) + on + '</button>' : '<span class="chip">' + esc(e[1][0]) + '</span>'; }
 
   /* ================= watch mode ================= */
   async function vWatch(pin) {

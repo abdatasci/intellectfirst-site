@@ -30,8 +30,8 @@
         ['Block Quest · Word Mine', 'Find the glowing blocks, mine them and collect gems.', bq + '&mode=mine']] },
       chess: { t: 'Chess in English', s: 'Play the computer or a friend. Answer English questions to move.', c: [
         ['Chess', 'Every move is said in English. A right answer plays a strong move for you.', '/a/if-english/gameroom/index.html?only=chess#chess']] },
-      mindlab: { t: 'IF Mind Lab', s: 'Brain games: words, spelling, listening and memory.', c: [
-        kid ? ['IF Mind Lab Kids', 'Brain-training games for young learners.', '/a/mind-lab/?kids=1'] : ['IF Mind Lab', 'Brain-training games with English words.', '/a/mind-lab/']] },
+      mindlab: { t: 'IF Brain Training', s: 'Brain games: words, spelling, listening and memory.', c: [
+        kid ? ['IF Brain Training Kids', 'Brain-training games for young learners.', '/a/mind-lab/?kids=1'] : ['IF Brain Training', 'Brain-training games with English words.', '/a/mind-lab/']] },
       lessons: { t: 'Words and lessons', s: 'Learn the words of your level.', c: kid ? [
         [lv + ' words', 'Picture words with games.', '/a/if-english/courses/' + lv + '/index.html'],
         [lv + ' tests', 'Practice tests with listening.', '/a/' + lv.toLowerCase() + '-tests/']] : [

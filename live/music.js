@@ -139,7 +139,7 @@
   function fill() {
     var opts = [['auto', '✨', 'Auto (follows the game)'], ['off', '🔇', 'Off']].concat(Object.keys(TRACKS).map(function (k) { return [k, TRACKS[k].icon, TRACKS[k].name]; }));
     menu.innerHTML = '<div class="mh">Background music</div>' + opts.map(function (o) { return '<button data-v="' + o[0] + '" class="' + (choice === o[0] ? 'on' : '') + '"><span>' + o[1] + '</span>' + o[2] + (o[0] === cur ? ' <small>▶ playing</small>' : '') + '</button>'; }).join('') +
-      '<label class="mv">Volume <input type="range" min="0" max="100" value="' + Math.round(vol * 100) + '"></label><p class="mn">Original music made by IF Live. Plays on this screen only, not on students\' phones.</p>';
+      '<label class="mv">Volume <input type="range" min="0" max="100" value="' + Math.round(vol * 100) + '"></label><p class="mn">Original music made by IF Multiplayer. Plays on this screen only, not on students\' phones.</p>';
     menu.querySelectorAll('button').forEach(function (b) { b.onclick = function () { M.unlock(); M.set(b.dataset.v); fill(); }; });
     menu.querySelector('input').oninput = function () { M.volume(this.value / 100); };
   }

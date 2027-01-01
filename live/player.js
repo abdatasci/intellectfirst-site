@@ -5,7 +5,7 @@
   var qsp = new URLSearchParams(location.search);
   var S = { pin: (qsp.get('pin') || '').replace(/\D/g, ''), name: '', pid: null, uid: null, bus: null, st: null, answered: {}, team: -1, race: null };
 
-  function show(h) { view.innerHTML = h; document.body.classList.toggle('treasure', !!(S.st && S.st.mode === 'gold')); document.body.classList.toggle('heist', !!(S.st && S.st.mode === 'cash')); }
+  function show(h) { vWait.h = ''; view.innerHTML = h; document.body.classList.toggle('treasure', !!(S.st && S.st.mode === 'gold')); document.body.classList.toggle('heist', !!(S.st && S.st.mode === 'cash')); }
   function flash(ok) { var f = $('#flash'); f.className = 'flash ' + (ok ? 'ok' : 'no'); clearTimeout(flash.t); flash.t = setTimeout(function () { f.className = 'flash'; }, 380); }
   function meChip() { var m = $('#me'), M = L.mode(S.st && S.st.mode); m.hidden = !S.name; m.innerHTML = esc(S.name) + (S.st && S.st.you && S.st.you[S.pid] ? ' · <span class="score-chip">' + (M.power ? L.fmtN(S.st.you[S.pid][0]) + ' ' + M.cur : S.st.you[S.pid][0]) + '</span>' : ''); }
   function toast(text, kind) {
@@ -36,11 +36,11 @@
   }
   async function vJoin(err) {
     var name = S.name || await prefill();
-    show('<form class="join" id="f" novalidate><h1>Join the game</h1><p>Enter the PIN on your teacher\'s screen.</p>' +
-      '<input class="field pin" id="pin" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="PIN" value="' + esc(S.pin) + '" aria-label="Game PIN">' +
-      '<input class="field" id="nm" maxlength="24" autocomplete="given-name" placeholder="Your name" value="' + esc(name) + '" aria-label="Your name">' +
-      '<button class="btn big" type="submit">Join</button><div class="err" id="err">' + esc(err || '') + '</div>' +
-      '<p style="margin-top:26px;color:rgba(255,255,255,.75)">No game PIN?</p><button type="button" class="btn ghost" id="solo" style="margin-top:8px">✨ Practise General English on my own</button></form>');
+    show('<form class="join" id="f" novalidate><h1>Join a game</h1><p>Type the PIN from the host\'s screen, or scan the QR code with your camera.</p>' +
+      '<label for="pin">Game PIN</label><input class="field pin" id="pin" inputmode="numeric" autocomplete="off" maxlength="7" placeholder="000000" value="' + esc(S.pin) + '" aria-label="Game PIN">' +
+      '<label for="nm">Your name</label><input class="field" id="nm" maxlength="24" autocomplete="given-name" placeholder="Your name" value="' + esc(name) + '" aria-label="Your name">' +
+      '<button class="btn big" type="submit">Join</button><div class="err" id="err" role="alert">' + esc(err || '') + '</div>' +
+      '<div class="nopin"><p>No PIN?</p><button type="button" class="btn ghost" id="solo">Practise on my own</button></div></form>');
     $('#solo').onclick = vPractice; teachBar();
     $(S.pin ? '#nm' : '#pin').focus();
     $('#f').onsubmit = function (e) { e.preventDefault(); join($('#pin').value.replace(/\D/g, ''), $('#nm').value.trim()); };
@@ -58,7 +58,7 @@
       L.ls.set('live.p.' + pin, r.pid); L.ls.set('live.name', name); L.ls.set('live.last', pin + '|' + Date.now());
       var first = r.token;
       S.bus = await L.connect({ pin: pin, clientId: r.pid, token: async function () { if (first) { var t = first; first = null; return t; } return (await L.api('join', { pin: pin, pid: S.pid })).token; } });
-      S.bus.sub('h', onHost);
+      S.bus.sub('h', onHost); S.bus.onState(onNet);
       hello();
       history.replaceState(null, '', '?pin=' + pin + (L.local ? '&bus=local' : ''));
       meChip(); vWait();
@@ -96,7 +96,7 @@
     if (name === 'qs') { if (raceStart(d) && S.st && S.st.phase === 'race' && !S.busy) vPlay(); return; }   // nothing new for this phone (the questions were sent for a classmate): its question stays on the screen
     if (name === 'ev') return onEvent(d);
     if (name !== 'st') return;
-    var prev = S.st; S.st = d; d.at = Date.now();
+    var prev = S.st; S.st = d; d.at = Date.now(); if (NET.down) onNet('connected');   // a message from the host: this phone is back
     if (d.roster && d.roster[S.pid]) S.team = d.roster[S.pid][1];
     meChip();
     if (d.phase === 'lobby') return vWait();
@@ -107,10 +107,49 @@
     if (d.phase === 'end') { L.ls.set(raceKey(), null); S.busy = false; return vEnd(); }
   }
   function teamTag() { var t = S.team; return t >= 0 && S.st && S.st.teams && S.st.teams.length ? '<div class="teamtag" style="background:' + L.HEX[t] + '">' + esc(S.st.teams[t]) + '</div>' : ''; }
+  /* the waiting room: who is here, who is ready. "I'm ready" only tells the host; the host starts when they like. */
   function vWait(msg) {
-    var inRoom = S.st && S.st.roster && S.st.roster[S.pid];
-    show('<div class="wait"><div class="pulse"></div><h2>' + (inRoom ? 'You\'re in!' : 'Connecting…') + '</h2><p>' + esc(msg || (inRoom ? 'See your name on the screen? The game starts soon.' : 'Joining game ' + S.pin)) + '</p>' + teamTag() + '<p style="margin-top:22px"><button class="btn ghost sm" id="snd">' + (L.sfx.off ? '🔇 Sound off' : '🔊 Sound on') + '</button></p></div>');
-    $('#snd').onclick = function () { L.sfx.off = !L.sfx.off; L.ls.set('live.mute', L.sfx.off || null); this.textContent = L.sfx.off ? '🔇 Sound off' : '🔊 Sound on'; if (!L.sfx.off) L.sfx('ok'); };
+    var d = S.st || {}, me = d.roster && d.roster[S.pid], rd = d.ready || [], lobby = me && d.phase === 'lobby' && !msg;
+    var ids = lobby ? Object.keys(d.roster).sort(function (a, b) { return (b === S.pid) - (a === S.pid); }) : [], more = ids.length - 24;
+    if (lobby && d.ready && S.ready && rd.indexOf(S.pid) < 0 && Date.now() - (S.rsent || 0) > 2500) sendReady();   // the message was lost, or this phone came back
+    var h = '<div class="wait">' + (lobby ? '<div class="ava">' + esc(S.name.slice(0, 1).toUpperCase()) + '</div>' : '<div class="pulse"></div>') + '<h2>' + (me ? 'You\'re in!' : 'Connecting…') + '</h2><p>' + esc(msg || (me ? (lobby ? d.title || '' : 'The game starts soon.') : 'Joining game ' + S.pin)) + '</p>' + teamTag() +
+      (lobby && d.ready ? '<button class="btn big rdy' + (S.ready ? ' on' : '') + '" id="rdy" aria-pressed="' + !!S.ready + '">' + (S.ready ? '✓ Ready' : 'I\'m ready') + '</button><p class="cnt">' + rd.length + ' of ' + ids.length + ' ready. The host starts the game.</p>' : lobby ? '<p class="cnt">The host starts the game.</p>' : '') +
+      (lobby ? '<ul class="here" aria-label="Players here">' + ids.slice(0, 24).map(function (k) { var on = rd.indexOf(k) >= 0; return '<li class="' + (on ? 'on' : '') + (k === S.pid ? ' me' : '') + '">' + esc(d.roster[k][0]) + (k === S.pid ? ' (you)' : '') + (on ? ' ✓<span class="sr"> ready</span>' : '') + '</li>'; }).join('') + (more > 0 ? '<li>+' + more + '</li>' : '') + '</ul>' : '') +
+      '<p class="wfoot"><button class="linkbtn" id="snd">' + (L.sfx.off ? 'Sound is off' : 'Sound is on') + '</button>' + (lobby || !me ? '<button class="linkbtn" id="leave">Leave</button>' : '') + '</p></div>';
+    if (vWait.h === h && view.querySelector('.wait')) return; var f = document.activeElement && document.activeElement.id; show(h); vWait.h = h; if (f && /^(rdy|snd|leave)$/.test(f) && $('#' + f)) $('#' + f).focus({ preventScroll: true });
+    $('#snd').onclick = function () { L.sfx.off = !L.sfx.off; L.ls.set('live.mute', L.sfx.off || null); this.textContent = L.sfx.off ? 'Sound is off' : 'Sound is on'; if (!L.sfx.off) L.sfx('ok'); };
+    if ($('#rdy')) $('#rdy').onclick = function () { S.ready = !S.ready; if (navigator.vibrate) navigator.vibrate(20); sendReady(); var k = d.ready.indexOf(S.pid); if (S.ready && k < 0) d.ready.push(S.pid); if (!S.ready && k >= 0) d.ready.splice(k, 1); vWait(); };
+    if ($('#leave')) $('#leave').onclick = function () { L.ls.set('live.last', ''); if (S.pid) L.ls.set('live.p.' + S.pin, null); location.replace('/live/' + (L.local ? '?bus=local' : '')); };
+  }
+  function sendReady() { S.rsent = Date.now(); S.bus.pub('p', 'ready', { pid: S.pid, on: S.ready ? 1 : 0 }); }
+
+  /* ---------- connection: say what is happening, and that the score is kept ---------- */
+  var NET = { down: false, was: false };
+  function net(t, ok) { var n = $('#net'); if (!n) return; n.hidden = !t; n.className = 'net' + (ok ? ' ok' : ''); if (n.textContent !== (t || '')) n.textContent = t || ''; }
+  function onNet(state) {
+    if (state === 'connected') { clearTimeout(NET.t); if (NET.down) { NET.down = false; net('You are back in the game.', true); hello(); NET.t = setTimeout(function () { net(''); }, 2500); } NET.was = true; return; }
+    if (!NET.was || state === 'initialized' || state === 'closing' || state === 'closed') return;
+    if (state === 'failed') { NET.down = true; return net('The connection was lost. Load the page again to come back. Your score is kept.'); }
+    if (!NET.down) { NET.down = true; clearTimeout(NET.t); NET.t = setTimeout(function () { if (NET.down) net('No connection. Trying again… Your score is kept.'); }, 1500); }   // a short gap is not worth a message
+  }
+  addEventListener('offline', function () { if (S.bus && S.st && S.st.phase !== 'end') { NET.was = true; onNet('disconnected'); } });
+  addEventListener('online', function () { if (S.bus && L.local) onNet('connected'); });
+  setInterval(function () {   // the host's screen sends its state every 5 seconds
+    if (!S.bus || !S.st || S.st.phase === 'end' || NET.down) return; var q = Date.now() - S.st.at > 16000, n = $('#net');
+    if (q) { NET.quiet = true; net('Waiting for the host\'s screen…'); } else if (NET.quiet) { NET.quiet = false; if (n) net(''); }
+  }, 2000);
+
+  /* ---------- place and lead ---------- */
+  function unit(v) { var M = L.mode(S.st.mode); return M.power ? L.fmtN(v) + ' ' + (M.cur || '') : v; }
+  function gap() {   // [place, of, sentence]
+    var d = S.st, y = (d.you || {})[S.pid], b = d.board || []; if (!y) return null; if (d.teams && d.teams.length && d.tboard && d.tboard.length) { var t = d.tboard.filter(function (x) { return x[2] === S.team; })[0], k = d.tboard.indexOf(t); if (t) return [k + 1, d.tboard.length, d.teams[S.team] + (k ? '' : ' leads')]; }
+    var me = y[1], up = b[me - 2], dn = b[me]; if (me === 1) return [1, d.count, dn ? (y[0] > dn[1] ? 'You lead by ' + unit(y[0] - dn[1]) : 'Level with ' + dn[0]) : 'You lead'];
+    return [me, d.count, up ? (up[1] > y[0] ? unit(up[1] - y[0]) + ' behind ' + up[0] : 'Level with ' + up[0]) : ''];
+  }
+  function top3() {
+    var d = S.st, b = (d.board || []).slice(0, 3), y = (d.you || {})[S.pid]; if (!b.length || !y || d.count < 2) return '';
+    var li = function (n, name, sc, me) { return '<li class="' + (me ? 'me' : '') + '"><i>' + n + '</i><b>' + esc(name) + (me ? ' (you)' : '') + '</b><span>' + esc(unit(sc)) + '</span></li>'; };
+    return '<ol class="top3" aria-label="Top players">' + b.map(function (p, i) { return li(i + 1, p[0], p[1], p[6] === S.pid); }).join('') + (y[1] > 3 ? li(y[1], S.name, y[0], 1) : '') + '</ol>';
   }
 
   /* ---------- classic question ---------- */
@@ -148,7 +187,7 @@
     show('<div class="res ' + cls + '"><div class="big">' + title + '</div>' +
       (ok === 1 ? '<div class="gain">+' + y[2] + ' points</div>' : (ok === 0 && y && y[2] < 0 ? '<div class="gain" style="color:#ff8a8a">' + y[2] + ' points</div>' : '') + (right ? '<p>Answer: <b>' + esc(right) + '</b></p>' : '')) +
       (y[4] > 1 ? '<div class="streak">🔥 Streak ' + y[4] + '</div>' : '') +
-      '<div class="rank">' + y[0] + ' points · ' + ordinal(y[1]) + ' place</div>' + teamTag() + '</div>');
+      '<div class="rank">' + y[0] + ' points · ' + ordinal(y[1]) + ' place</div>' + teamTag() + (gap() && gap()[2] ? '<p class="gapl">' + esc(gap()[2]) + '</p>' : '') + top3() + '</div>');
     if (ok != null && d.phase === 'reveal' && !vResult.seen[d.i]) { vResult.seen[d.i] = 1; flash(ok === 1); }
   }
   vResult.seen = {};
@@ -165,7 +204,7 @@
     var power = L.mode(S.st && S.st.mode).power;
     if (R.i >= R.order.length) { R.order = L.shuffle(R.order); R.i = 0; }
     var q = R.qs[R.order[R.i]], long = L.isLong(q.o);
-    show('<div class="pq"><div class="meta"><span id="rk"></span><span class="score-chip" id="rs">' + (power ? L.fmtN(myScore()) + ' ' + L.mode(S.st.mode).cur : R.s) + '</span></div>' + (S.st.mode === 'fish' && S.st.fz ? '<div class="fzline">🌊 FRENZY — catches ×2</div>' : '') +
+    show('<div class="pq"><div class="meta"><span id="rk"></span><span class="score-chip" id="rs">' + (power ? L.fmtN(myScore()) + ' ' + L.mode(S.st.mode).cur : R.s) + '</span></div><div class="gapl" id="gl"></div>' + (S.st.mode === 'fish' && S.st.fz ? '<div class="fzline">🌊 FRENZY — catches ×2</div>' : '') +
       '<div class="prompt">' + L.qhtml(q.p, esc) + '</div><div class="lock" id="lk"></div>' +
       '<div class="opts' + (long ? ' long' : '') + '">' + L.shuffle(q.o.map(function (_, k) { return k; })).map(function (k, pos) { return '<button class="opt o' + pos + '" data-k="' + k + '"><span class="sh">' + L.SHAPES[pos] + '</span>' + esc(q.o[k]) + '</button>'; }).join('') + '</div></div>');
     raceTop();
@@ -259,7 +298,7 @@
   }
   function raceTop() {
     var y = (S.st.you || {})[S.pid], rk = $('#rk');
-    if (rk) rk.textContent = (y ? ordinal(y[1]) + ' place · ' : '') + clock(S.st.left - (Date.now() - S.st.at)) + ' left';
+    var g = gap(); if (rk) { rk.textContent = (g ? ordinal(g[0]) + ' of ' + g[1] + ' · ' : '') + clock(S.st.left - (Date.now() - S.st.at)) + ' left'; var gl = $('#gl'); if (gl) gl.textContent = g && ((S.st.board || [])[0] || [])[1] > 0 ? g[2] : ''; }
   }
   setInterval(function () { if (S.st && S.st.phase === 'race') raceTop(); }, 1000);
 
@@ -483,17 +522,19 @@
     show('<div class="res good"><p>Game over</p><div class="big">' + (y ? ordinal(y[1]) + ' place' : 'Thanks for playing') + '</div>' +
       (y ? '<div class="gain">' + (L.mode(d.mode).power ? L.fmtN(y[0]) + ' ' + L.mode(d.mode).unit : y[0] + ' points') + '</div>' : '') +
       (team ? '<div class="rank">' + esc(d.teams[S.team]) + ' finished ' + ordinal(tb.indexOf(team) + 1) + (tb.indexOf(team) === 0 ? ' 🏆' : '') + '</div>' : '') +
-      '<p style="margin-top:26px"><a class="btn ghost" href="/live/">Join another game</a></p></div>');
+      top3() + '<p style="margin-top:22px"><a class="btn ghost" href="/live/' + (L.local ? '?bus=local' : '') + '">Join another game</a></p></div>');
   }
+
+  addEventListener('keydown', function (e) { if (e.ctrlKey || e.metaKey || e.altKey || /INPUT|TEXTAREA|SELECT/.test((e.target || {}).tagName)) return; var k = '1234'.indexOf(e.key), o = k >= 0 && e.key ? view.querySelectorAll('.pq .opt')[k] : null; if (o && !o.disabled) o.click(); });
 
   /* ---------- solo practice: General English, AI-written ---------- */
   var P = Object.assign({ level: 'B1', focus: 'mix', topic: '', count: 10 }, L.ls.get('live.practice') || {}), BANKS = null;
   function vPractice() {
     document.body.classList.add('light');
     show('<div class="join" style="max-width:560px;text-align:left"><h1 style="text-align:center;color:var(--navy)">Practise English</h1><p style="text-align:center;color:var(--muted)">Choose your level and a topic. AI writes new questions for you every time.</p><div id="pf"></div>' +
-      '<button class="btn navy big" id="pgo" style="margin-top:20px">Start</button><div class="err" id="perr" style="color:var(--bad)"></div><p style="text-align:center;margin-top:16px"><button class="linkbtn" id="pback">📱 Your teacher is running a class game? Join with the PIN</button></p></div>');
+      '<button class="btn navy big" id="pgo" style="margin-top:20px">Start</button><div class="err" id="perr" style="color:var(--bad)"></div><p style="text-align:center;margin-top:16px"><button class="linkbtn" id="pback">Have a game PIN? Join a game</button></p></div>');
     var box = $('#pf'); box.innerHTML = L.genForm(P); L.genWire(box, P); teachBar();
-    $('#pback').onclick = function () { document.body.classList.remove('light'); vJoin(); };
+    $('#pback').onclick = function () { document.body.classList.remove('light'); if (/[?&]practice/.test(location.search)) history.replaceState(null, '', location.pathname); vJoin(); };
     $('#pgo').onclick = startPractice;
   }
   async function startPractice() {
@@ -543,5 +584,5 @@
   if (!S.pin) { var last = String(L.ls.get('live.last') || '').split('|'); if (last[0] && Date.now() - +last[1] < 3 * 3600e3) S.pin = last[0]; }
   if (S.pin && L.ls.get('live.p.' + S.pin) && L.ls.get('live.name')) { show('<div class="wait"><div class="pulse"></div><h2>Rejoining…</h2></div>'); vJoin().then(function () { join(S.pin, L.ls.get('live.name')); }); }
   else if (S.pin) vJoin();
-  else vPractice();   // students choose and play straight away; joining a teacher's game with a PIN is one tap away
+  else vJoin();   // the PIN first; practice on one's own is the button below it, and /live/?practice opens it straight away
 })();
