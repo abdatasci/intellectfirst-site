@@ -208,7 +208,7 @@ await step('IF App learner home has coordinated styling; course route does not',
   await pg.goto(BASE + '/app/general/');
   await pg.waitForSelector('#view.if-focus .focus-heading',{timeout:10000});
   assert.equal(await pg.evaluate(() => document.documentElement.scrollWidth - innerWidth),0);
-  assert.deepEqual(await pg.$$eval('.side.nav>a',a=>a.map(x=>x.textContent)),['Learn','Practice','Progress','Account']);
+  assert.deepEqual(await pg.$$eval('.side.nav>a',a=>a.map(x=>x.textContent)),['Learn','Practice','Games','Progress','Account']);
   assert.equal(await pg.locator('.focus-main').count(),1);
   assert.match(await pg.getAttribute('.focus-main','href'),/^#\/lesson\/ge-c1\//);
   await pg.locator('.focus-disclosure summary').last().click();
@@ -259,7 +259,7 @@ await step('Kids and Exams have their own learning paths on phone', async () => 
     await pg.waitForSelector('.focus-main',{timeout:8000});
     assert.equal(await pg.getAttribute('#view','data-learner'),cohort);
     assert.match(await pg.getAttribute('.focus-main','href'),new RegExp('^#/lesson/'+id+'/'));
-    assert.deepEqual(await pg.$$eval('.side.nav>a',a=>a.map(x=>x.textContent)),['Learn','Practice','Progress','Account']);
+    assert.deepEqual(await pg.$$eval('.side.nav>a',a=>a.map(x=>x.textContent)),['Learn','Practice','Games','Progress','Account']);
     assert.equal(await pg.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0);
     if(SHOTS) await pg.screenshot({path:SHOTS+'/'+shotName+'.jpg',type:'jpeg',quality:85});
     await pg.click('.side.nav [data-k="practice"]'); await pg.waitForFunction(() => document.querySelector('.focus-heading h1')?.textContent==='Practise and play');

@@ -358,6 +358,6 @@ li.cv-ghost{display:flex;align-items:center}li.cv-ghost button{display:none}
 /* "Play & review", the optional last step: one or two IF Games with a QR code and a button */
 .cv-play{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))}
 .cv-play li{display:flex;gap:20px;align-items:flex-start;padding:22px 24px;border-radius:22px;background:#fff;box-shadow:var(--up);color:var(--n)}.cv-play li>div{display:grid;gap:8px;justify-items:start;min-width:0}
-.cv-play img{flex:none;width:150px;height:150px;border-radius:12px}.cv-play h3{margin:0;font:720 24px/1.2 Onest,sans-serif}.cv-play small{font:600 15px/1.3 Onest,sans-serif;color:#56627A}.cv-play p{margin:0;font:560 21px/1.4 Onest,sans-serif}.cv-play b{font-weight:760}.cv-play .cv-b{text-decoration:none;margin-top:4px}
+.cv-play img{flex:none;width:150px;height:150px;border-radius:12px}.cv-play h3{margin:0;font:720 24px/1.2 Onest,sans-serif}.cv-play small{font:600 15px/1.3 Onest,sans-serif;color:#56627A}.cv-play p{margin:0;font:560 21px/1.4 Onest,sans-serif}.cv-play b{font-weight:760}.cv-play .cv-b{text-decoration:none;margin-top:4px;white-space:normal;max-width:100%}
 @container cv (max-width:560px){.cv-play li{padding:16px;gap:14px}.cv-play img{width:92px;height:92px}.cv-play p{font-size:18.5px}}
 @container cv (max-width:350px){.cv-play li{flex-wrap:wrap}.cv-play li>div{flex:1 1 100%;grid-template-columns:minmax(0,1fr)}.cv-play .cv-b{white-space:normal;max-width:100%}}

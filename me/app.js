@@ -1005,8 +1005,16 @@
         if(g[0]==='study') window.scrollTo({top:0,behavior:'auto'}); else section.scrollIntoView({block:'start',behavior:'auto'});
       };
       nav.appendChild(button);
+      if (g[0]==='practice') nav.appendChild(gamesTab());
     });
+    if (!nav.querySelector('[data-section="games"]')) nav.appendChild(gamesTab());
     original.remove();
+    /* Games is a tab of its own (director, 30 Dec 2026). It opens the whole active catalogue in IF App. */
+    function gamesTab() {
+      var a = document.createElement('a'); a.href = '/app/#/games'; a.dataset.section = 'games';
+      a.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8h10a5 5 0 0 1 5 5v1a3 3 0 0 1-5.4 1.8L15.5 14h-7l-1.1 1.8A3 3 0 0 1 2 14v-1a5 5 0 0 1 5-5z"/><path d="M7 11v3M5.5 12.5h3"/></svg><span>Games</span>';
+      return a;
+    }
   }
   /* Tuition on the profile: this month's status; pay by Kaspi and send the receipt to the bot, or report a cash payment */
   async function tuitionBox(el) {
