@@ -10904,103 +10904,103 @@ IFX.course({
 {
 "id": "9.2w",
 "type": "video",
-"title": "9.2 Film: What’s It Like to Become a US Citizen?",
-"yt": "vxGuTrveE90",
+"title": "9.2 Film: What if your president was chosen via lottery?",
+"yt": "DDo4rW0DMpk",
 "ok": 1,
-"src": "Voice of America · YouTube",
-"intro": "Voice of America · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"src": "TED-Ed · YouTube",
+"intro": "TED-Ed · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "mc",
 "q": "Which sentence is the best summary of the film?",
 "o": [
-"Immigrants explain why it is almost impossible to become a citizen.",
-"New citizens describe a day full of joy, and some also feel the loss of their old home.",
-"A judge explains the laws about immigration."
+"Lotteries are clearly fairer than elections and should replace them everywhere.",
+"Ancient Athens chose most officials by lottery, and some thinkers want to try it again, while critics say elections are essential to freedom.",
+"Ancient Athens chose its officials by election, which modern democracies copied."
 ],
 "a": 1
 },
 {
 "t": "tf",
-"q": "More than a hundred people became citizens that day.",
-"a": true,
-"why": "The judge had just sworn them in"
-},
-{
-"t": "tf",
-"q": "The new citizens come from many parts of the world.",
-"a": true,
-"why": "For example Taiwan, Nigeria, El Salvador and Ethiopia"
-},
-{
-"t": "tf",
-"q": "The judge finds the ceremony boring.",
+"q": "In ancient Athens, most public jobs were filled by election.",
 "a": false,
-"why": "She says that it’s hard not to feel excited for everyone"
+"why": "Most were filled by lottery"
 },
 {
 "t": "tf",
-"q": "None of them has mixed feelings.",
+"q": "Athenians thought elections favoured the rich and well-connected.",
+"a": true,
+"why": "So they preferred lotteries"
+},
+{
+"t": "tf",
+"q": "Every adult in Athens could be chosen.",
 "a": false,
-"why": "One person feels that they gave up something big"
+"why": "Women, foreigners and slaves were excluded"
+},
+{
+"t": "tf",
+"q": "The modern proposal would also choose people at random.",
+"a": true,
+"why": "For single-issue assemblies"
 },
 {
 "t": "mc",
-"q": "What do they have to do during the ceremony?",
+"q": "Athens moved away from elected officials between 508 and …",
 "o": [
-"raise their right hand and repeat the words",
-"sing a song from home",
-"answer questions about history and law"
+"322 BCE",
+"1066 CE",
+"1789 CE"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Why did one man leave his country?",
+"q": "Citizens could put their name into the machine from the age of …",
 "o": [
-"He was persecuted for his politics.",
-"He wanted to study.",
-"He had found a better job."
+"30",
+"50",
+"18"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What is one of them looking forward to in November?",
+"q": "Before starting, a chosen citizen had to pass …",
 "o": [
-"a new job",
-"voting",
-"a holiday"
+"a term in the army",
+"a public examination",
+"a vote in the assembly"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "Which freedoms does the last speaker mention?",
+"q": "Most people chosen served for …",
 "o": [
-"freedom of speech and religion",
-"freedom from taxes and rules",
-"freedom to stay at home"
+"a single year",
+"five years",
+"life"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What does “naturalised citizen” mean?",
+"q": "Philosophers pointed out that decision-making requires …",
 "o": [
-"a person who loves nature",
-"a person who became a citizen later in life",
-"a person who was born in the country"
+"money",
+"expertise",
+"youth"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What does one woman say about the same moment?",
+"q": "The modern version is called …",
 "o": [
-"She wishes she had stayed.",
-"There are many new possibilities, too.",
-"She is still waiting for her papers."
+"direct democracy",
+"lottocracy",
+"monarchy"
 ],
 "a": 1
 }

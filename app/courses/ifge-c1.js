@@ -6306,95 +6306,95 @@ IFX.course({
 {
 "id": "8.3w",
 "type": "video",
-"title": "8.3 Film: Study Finds Some Ocean Fisheries Are Recovering",
-"yt": "-VPfoALCvoA",
+"title": "8.3 Film: What is the tragedy of the commons?",
+"yt": "CxC161GvMPc",
 "ok": 1,
-"src": "VOA Learning English · YouTube",
-"intro": "VOA Learning English · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"src": "TED-Ed · Nicholas Amendolare · YouTube · 5 min",
+"intro": "TED-Ed · Nicholas Amendolare · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "The first study was very pessimistic.",
+"q": "In the pond example, the best plan is for each villager to take one fish a day.",
 "a": true,
-"why": "It warned that ocean fish could be almost gone by the middle of the century"
+"why": "Fact: then the pond refills each night"
 },
 {
 "t": "tf",
-"q": "The two scientists never spoke again.",
+"q": "The idea was first described in the twentieth century.",
 "a": false,
-"why": "They agreed to lead a new study together"
+"why": "Myth: in a pamphlet of 1833"
 },
 {
 "t": "tf",
-"q": "In some areas the situation is getting better.",
+"q": "In a tragedy of the commons, one person gains while everyone shares the cost.",
 "a": true,
-"why": "In five of the ten areas"
+"why": "Fact: that is its key feature"
 },
 {
 "t": "tf",
-"q": "The problem has been solved.",
+"q": "The video says people can never solve such problems.",
 "a": false,
-"why": "Almost two-thirds of fish populations still need rebuilding"
+"why": "Myth: humans can solve them by acting together"
 },
 {
 "t": "mc",
-"q": "What is special about New Zealand and Alaska?",
+"q": "Which sentence best summarises the video?",
 "o": [
-"They stopped all fishing.",
-"Neither study found overfishing there.",
-"They refused to take part."
+"Shared resources always collapse, so everything should be private.",
+"When each person takes a little extra from a shared resource, everyone loses in the end.",
+"The problem only existed in villages in the past."
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "Where are better controls still needed?",
+"q": "How many people share the pond, including you?",
 "o": [
-"in the North Sea and the Baltic Sea",
-"in Iceland",
-"in southern Australia"
+"two",
+"four",
+"twelve"
 ],
-"a": 0
+"a": 1
 },
 {
 "t": "mc",
-"q": "Which measure helped fish populations in Kenya?",
+"q": "How many fish does the pond start with?",
 "o": [
-"larger boats",
-"higher prices",
-"nets that let smaller fish escape"
+"eight",
+"a dozen",
+"twenty"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How many fish are left overnight if each villager takes one?",
+"o": [
+"four",
+"six",
+"eight"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "What happened when rich countries restricted fishing at home?",
+"q": "What was the 1833 pamphlet about?",
 "o": [
-"Companies moved their boats to poorer countries.",
-"People ate less fish.",
-"The fish came back at once."
+"overfishing at sea",
+"the overgrazing of cattle on village common land",
+"air pollution in cities"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Who later used the idea in an essay in 1968?",
+"o": [
+"the ecologist Garrett Hardin",
+"the economist William Forster Lloyd",
+"a village fisherman"
 ],
 "a": 0
-},
-{
-"t": "mc",
-"q": "What are many African countries selling?",
-"o": [
-"their boats",
-"the right to fish in their waters",
-"research data"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "What is the wider lesson of the report?",
-"o": [
-"Scientists can’t be trusted.",
-"Solving a problem in one place can move it to another.",
-"Fish farms are the only answer."
-],
-"a": 1
 }
 ]
 },

@@ -7177,95 +7177,95 @@ IFX.course({
 {
 "id": "9.3w",
 "type": "video",
-"title": "9.3 Film: Adaptive athlete",
-"yt": "MxDYZ5sqTzo",
+"title": "9.3 Film: How to get motivated even when you don’t feel like it",
+"yt": "II5h6uJPvvs",
 "ok": 1,
-"src": "Voice of America · YouTube",
-"intro": "Voice of America · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"src": "TED-Ed · 2024 · YouTube · 5 min",
+"intro": "TED-Ed · 2024 · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "Jason decided himself to have his leg removed.",
+"q": "Enjoying an activity helps people keep doing it.",
 "a": true,
-"why": "Doctors could not make it work properly"
+"why": "Fact: intrinsic motivation"
 },
 {
 "t": "tf",
-"q": "He tried a new sport and hated it.",
+"q": "Having more reasons to do something always makes you more motivated.",
 "a": false,
-"why": "He was “hooked” from the first day"
+"why": "Myth: the cadet study"
 },
 {
 "t": "tf",
-"q": "He helps other people who have lost a limb.",
+"q": "Rewards can help with boring tasks.",
 "a": true,
-"why": "He gives them tips, tricks and tools"
+"why": "Fact: e.g. laundry"
 },
 {
 "t": "tf",
-"q": "He thinks a lot about his old life.",
+"q": "Extrinsic rewards always come immediately.",
 "a": false,
-"why": "“That is the old me”; he lives in the present"
+"why": "Myth: they often come later"
 },
 {
 "t": "mc",
-"q": "What was Jason doing when he was injured?",
+"q": "Which is an example of intrinsic motivation in the video?",
 "o": [
-"driving a car",
-"training with the army",
-"playing football"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "When did he get his first artificial leg?",
-"o": [
-"about two months after the operation",
-"after eight months",
-"after two years"
+"playing video games",
+"going to the dentist",
+"working for a bonus"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What makes the start hard for people with a new artificial leg?",
+"q": "What did a 2017 study of New Year’s resolutions find?",
 "o": [
-"the price",
-"the weather",
-"mistrust and discomfort"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "What did he think when he first saw the workouts?",
-"o": [
-"“That looks boring.”",
-"“There’s no way I can do that.”",
-"“I did that at school.”"
+"People focused only on results stuck with them longest.",
+"Enjoying the process predicted who kept going.",
+"Nobody kept their resolutions."
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "How did he get into bobsleigh?",
+"q": "How can studying history be both intrinsic and extrinsic?",
 "o": [
-"Someone sent him a message.",
-"He saw it on television.",
-"His doctor recommended it."
+"curiosity about ancient Egypt and wanting good grades",
+"reading and writing",
+"school and university"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What is his goal now?",
+"q": "What happened to cadets with both kinds of motivation?",
 "o": [
-"to win one more medal and stop",
-"to open a hospital",
-"to get the sport noticed and bring in more people"
+"They were the most successful.",
+"They were less motivated and less likely to graduate.",
+"They left the army to study."
 ],
-"a": 2
+"a": 1
+},
+{
+"t": "mc",
+"q": "When can extrinsic rewards help most?",
+"o": [
+"with tasks you already love",
+"with tedious tasks like laundry",
+"never"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which tip does the video give for low motivation?",
+"o": [
+"Wait until you feel ready.",
+"Make the task more fun, for example with music or a friend.",
+"Do it as late as possible."
+],
+"a": 1
 }
 ]
 },

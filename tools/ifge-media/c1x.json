@@ -3043,73 +3043,73 @@
   ]
  },
  "9.2w": {
-  "title": "What’s It Like to Become a US Citizen?",
-  "yt": "vxGuTrveE90",
-  "src": "Voice of America",
+  "title": "What if your president was chosen via lottery?",
+  "yt": "DDo4rW0DMpk",
+  "src": "TED-Ed",
   "mc": [
    [
     "Which sentence is the best summary of the film?",
-    "New citizens describe a day full of joy, and some also feel the loss of their old home.",
-    "Immigrants explain why it is almost impossible to become a citizen.",
-    "A judge explains the laws about immigration."
+    "Ancient Athens chose most officials by lottery, and some thinkers want to try it again, while critics say elections are essential to freedom.",
+    "Lotteries are clearly fairer than elections and should replace them everywhere.",
+    "Ancient Athens chose its officials by election, which modern democracies copied."
    ],
    [
-    "What do they have to do during the ceremony?",
-    "raise their right hand and repeat the words",
-    "sing a song from home",
-    "answer questions about history and law"
+    "Athens moved away from elected officials between 508 and …",
+    "322 BCE",
+    "1066 CE",
+    "1789 CE"
    ],
    [
-    "Why did one man leave his country?",
-    "He was persecuted for his politics.",
-    "He had found a better job.",
-    "He wanted to study."
+    "Citizens could put their name into the machine from the age of …",
+    "30",
+    "18",
+    "50"
    ],
    [
-    "What is one of them looking forward to in November?",
-    "voting",
-    "a holiday",
-    "a new job"
+    "Before starting, a chosen citizen had to pass …",
+    "a public examination",
+    "a vote in the assembly",
+    "a term in the army"
    ],
    [
-    "Which freedoms does the last speaker mention?",
-    "freedom of speech and religion",
-    "freedom from taxes and rules",
-    "freedom to stay at home"
+    "Most people chosen served for …",
+    "a single year",
+    "five years",
+    "life"
    ],
    [
-    "What does “naturalised citizen” mean?",
-    "a person who became a citizen later in life",
-    "a person who loves nature",
-    "a person who was born in the country"
+    "Philosophers pointed out that decision-making requires …",
+    "expertise",
+    "money",
+    "youth"
    ],
    [
-    "What does one woman say about the same moment?",
-    "There are many new possibilities, too.",
-    "She wishes she had stayed.",
-    "She is still waiting for her papers."
+    "The modern version is called …",
+    "lottocracy",
+    "direct democracy",
+    "monarchy"
    ]
   ],
   "tf": [
    [
-    "More than a hundred people became citizens that day.",
-    true,
-    "the judge had just sworn them in"
-   ],
-   [
-    "The new citizens come from many parts of the world.",
-    true,
-    "for example Taiwan, Nigeria, El Salvador and Ethiopia"
-   ],
-   [
-    "The judge finds the ceremony boring.",
+    "In ancient Athens, most public jobs were filled by election.",
     false,
-    "she says that it’s hard not to feel excited for everyone"
+    "Most were filled by lottery"
    ],
    [
-    "None of them has mixed feelings.",
+    "Athenians thought elections favoured the rich and well-connected.",
+    true,
+    "So they preferred lotteries"
+   ],
+   [
+    "Every adult in Athens could be chosen.",
     false,
-    "one person feels that they gave up something big"
+    "Women, foreigners and slaves were excluded"
+   ],
+   [
+    "The modern proposal would also choose people at random.",
+    true,
+    "For single-issue assemblies"
    ]
   ]
  },

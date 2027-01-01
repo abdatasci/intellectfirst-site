@@ -5510,95 +5510,95 @@ IFX.course({
 {
 "id": "7.3w",
 "type": "video",
-"title": "7.3 Film: Worried That People Are Laughing at You?",
-"yt": "3SxAO1M4ABU",
+"title": "7.3 Film: The science of stage fright (and how to overcome it)",
+"yt": "K93fMnFKwfI",
 "ok": 1,
-"src": "VOA Learning English · YouTube",
-"intro": "VOA Learning English · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"src": "TED-Ed · Mikael Cho · YouTube · 4 min",
+"intro": "TED-Ed · Mikael Cho · YouTube · 4 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "Many people are afraid that others laugh at them.",
+"q": "Stage fright is a natural reaction of the body.",
 "a": true,
-"why": "It is a common fear"
+"why": "True: natural and hormonal"
 },
 {
 "t": "tf",
-"q": "This fear is the same in every country.",
+"q": "Our genes have nothing to do with stage fright.",
 "a": false,
-"why": "It is different from country to country"
+"why": "False: genes play a big role"
 },
 {
 "t": "tf",
-"q": "Some shy people don’t go near other people.",
+"q": "Practice helps a lot.",
 "a": true,
-"why": "Shy people often stay away"
+"why": "True: practise a lot, long before"
 },
 {
 "t": "tf",
-"q": "The scientists asked only a hundred people.",
+"q": "Stage fright is worst the day after a presentation.",
 "a": false,
-"why": "More than 22,000 people"
+"why": "False: it is worst just before"
 },
 {
 "t": "mc",
-"q": "You pass a group of people. What do they start to do?",
+"q": "What happens to your body with stage fright?",
 "o": [
-"sing",
-"laugh",
-"run"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "In which country were people the least afraid?",
-"o": [
-"Finland",
-"Thailand",
-"Egypt"
+"Your hands sweat and your heart races.",
+"You feel very sleepy.",
+"You get very hungry."
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "How many people in Thailand think, “They are laughing at me”?",
+"q": "What does your old brain think in a speech?",
 "o": [
-"8%",
-"18%",
-"80%"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "What do some people do with their fear?",
-"o": [
-"They hide it.",
-"They sell it.",
-"They write about it."
+"I’m in danger!",
+"I’m on holiday!",
+"I’m very happy!"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What does the Greek word “gelos” mean?",
+"q": "Where did Darwin test fear?",
 "o": [
-"fear",
-"laughter",
-"language"
+"at the snake exhibit in the London Zoo",
+"at a football match",
+"in a school"
 ],
-"a": 1
+"a": 0
 },
 {
 "t": "mc",
-"q": "How many languages did the scientists use?",
+"q": "What does your body put into the blood?",
 "o": [
-"4",
-"22",
-"42"
+"adrenaline",
+"water",
+"sugar"
 ],
-"a": 2
+"a": 0
+},
+{
+"t": "mc",
+"q": "When is stage fright usually worst?",
+"o": [
+"right before a presentation",
+"a week before",
+"after the presentation"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What should you do in the last minute?",
+"o": [
+"stretch and breathe deeply",
+"eat a big meal",
+"run very fast"
+],
+"a": 0
 }
 ]
 },

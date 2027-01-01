@@ -3837,93 +3837,93 @@ IFX.course({
 {
 "id": "5.3w",
 "type": "video",
-"title": "5.3 Film: New York City Clothing Recycled",
-"yt": "fZQXyKv_MC4",
+"title": "5.3 Film: The life cycle of a t-shirt",
+"yt": "BiSYoeqb_VY",
 "ok": 1,
-"src": "Voice of America · YouTube",
-"intro": "Voice of America · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"src": "TED-Ed · Angel Chang · YouTube · 6 min",
+"intro": "TED-Ed · Angel Chang · YouTube · 6 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "Adam gives some of the money to charity.",
+"q": "About two billion T-shirts are sold every year.",
 "a": true,
-"why": "20 per cent"
+"why": "Fact"
 },
 {
 "t": "tf",
-"q": "He takes only T-shirts.",
+"q": "Machines do all the sewing of T-shirts.",
 "a": false,
-"why": "He also takes shoes, hats, curtains, bags and more"
+"why": "Myth: people sew them"
 },
 {
 "t": "tf",
-"q": "People sometimes put strange things in the boxes.",
+"q": "A dryer uses more energy than a washing machine.",
 "a": true,
-"why": "For example, a teddy bear, books and money"
+"why": "Fact: five to six times more"
 },
 {
 "t": "tf",
-"q": "The old clothes stay in New York.",
+"q": "Most cotton in the world is organic.",
 "a": false,
-"why": "Many go to South America"
+"why": "Myth: less than 1% is organic"
 },
 {
 "t": "mc",
-"q": "Why did Adam start to collect clothes?",
+"q": "Which crop uses more pesticides than any other?",
 "o": [
-"He wanted to help after his friend’s accident.",
-"He needed a new shirt.",
-"His boss asked him."
+"cotton",
+"rice",
+"wheat"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Where does he put the big boxes?",
+"q": "Which country is the biggest exporter of cotton T-shirts now?",
 "o": [
-"in schools",
-"in tall apartment buildings",
-"on the beach"
+"China",
+"Bangladesh",
+"India"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What surprises his friends from other countries?",
+"q": "How do T-shirts travel?",
 "o": [
-"the high prices",
-"the small flats",
-"how much people throw away"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "What can’t you put in the box?",
-"o": [
-"dirty clothes",
-"shoes",
-"hats"
+"by ship, train and truck",
+"only by plane",
+"only by bike"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Where do they drive the clothes?",
+"q": "Who sews T-shirts?",
 "o": [
-"to a shop",
-"to a big warehouse",
-"to the airport"
+"people",
+"robots",
+"the customers"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "How much more energy does a dryer use than a washing machine?",
+"o": [
+"two times",
+"five to six times",
+"ten times"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "How do they get money for the clothes?",
+"q": "Which is one of the video’s ideas?",
 "o": [
-"for every kilogram",
-"for every box",
-"for every shirt"
+"dry clothes on a line",
+"buy a new T-shirt every week",
+"wash clothes every day"
 ],
 "a": 0
 }

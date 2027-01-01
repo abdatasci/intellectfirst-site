@@ -546,95 +546,95 @@ IFX.course({
 {
 "id": "1.3w",
 "type": "video",
-"title": "1.3 Film: Making Friends Not Always Easy for Foreign Students",
-"yt": "LWkjz1ESsec",
+"title": "1.3 Film: How some friendships last — and others don’t",
+"yt": "kOVdiDUlNsg",
 "ok": 1,
-"src": "VOA Learning English · YouTube",
-"intro": "VOA Learning English · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"src": "TED-Ed · Iseult Gillespie · YouTube · 5 min",
+"intro": "TED-Ed · Iseult Gillespie · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "Many foreign students in Australia say that they feel lonely.",
-"a": true,
-"why": "A newspaper for universities reported it"
-},
-{
-"t": "tf",
-"q": "In the US study, everyone had a close American friend.",
+"q": "People usually think strangers like them more than they really do.",
 "a": false,
-"why": "38 per cent had no close friends there"
+"why": "Myth: the “liking gap” is the opposite"
 },
 {
 "t": "tf",
-"q": "Some students blamed themselves for having few friends.",
+"q": "A good friend can make a hill look less steep.",
 "a": true,
-"why": "Many East Asian students did"
+"why": "Fact: the 2008 study"
 },
 {
 "t": "tf",
-"q": "Local friends make no difference to your stay.",
+"q": "Long-distance friendships cannot stay strong.",
 "a": false,
-"why": "Students with local friends go home happier"
+"why": "Myth: they can, with regular contact"
+},
+{
+"t": "tf",
+"q": "Talking openly is a good way to solve problems between friends.",
+"a": true,
+"why": "Fact"
 },
 {
 "t": "mc",
-"q": "What is Australia’s new group of advisers working on?",
+"q": "In the 2008 study, what did people with a good friend think about the hill?",
 "o": [
-"cheaper flats for students",
-"a five-year plan for international education",
-"a friendship app"
+"It was steeper.",
+"It was less steep.",
+"It was too dangerous."
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "How many international students answered Elisabeth Gareis’s questions?",
+"q": "What is the “liking gap”?",
 "o": [
-"45",
-"454",
-"4,540"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Who was more likely to be happy with their friendships?",
-"o": [
-"students from East Asia",
-"older students",
-"students from English-speaking countries and northern Europe"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "What did 30 per cent of the students wish for?",
-"o": [
-"deeper friendships",
-"more parties",
-"fewer friends"
+"We think strangers like us less than they actually do.",
+"We like old friends more than new ones.",
+"Friends like the same things."
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "How did Jessica Stahl collect her answers?",
+"q": "What happened to people who talked to one new person a day for a week?",
 "o": [
-"by phone",
-"online",
-"in classrooms"
+"They felt more afraid.",
+"They felt less afraid of rejection and more confident.",
+"They stopped talking to old friends."
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What else do students with local friends have?",
+"q": "Where can companionship start?",
 "o": [
-"better jobs",
-"more money",
-"better language skills"
+"only online",
+"in the same class or on the same team",
+"only at work"
 ],
-"a": 2
+"a": 1
+},
+{
+"t": "mc",
+"q": "What helps to keep a friendship strong?",
+"o": [
+"being consistent",
+"meeting only once a year",
+"never disagreeing"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What is the best way to deal with a problem between friends?",
+"o": [
+"ignore it",
+"talk about it without judging",
+"ask other friends to decide"
+],
+"a": 1
 }
 ]
 },

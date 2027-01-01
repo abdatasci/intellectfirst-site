@@ -10,21 +10,21 @@ D = json.load(open(os.path.join(HERE, 'lessons.json')))
 SERIES = 'VOA Learning English'
 # lessons that keep their TED-Ed film and its tasks (director, 1 Jan 2027: quality first, not mostly VOA). TED's policy puts TED-Ed films on YouTube
 # under YouTube's standard terms, so they play in YouTube's own player, unchanged, with the publisher's link beside them.
-KEEP = set('''a1-1-3 a1-6-3 a1-8-3 a1-9-3 a1-10-3 a2-1-3 a2-3-3 a2-4-3 a2-6-3 a2-7-3 a2-8-3 a2-10-3 b1-2-3 b1-3-3 b1-4-3 b1-6-3 b1-7-3 b1-8-3 b1-9-3 b1-10-3 b1p-2-3 b1p-3-3 b1p-4-3 b1p-6-3 b1p-7-3 b1p-8-3 b1p-9-3 b1p-12-3 b2-1-3 b2-2-3 b2-6-3 b2-11-3 c1-1-3 c1-4-3 c1-5-3 c1-6-3 c1-7-3 c1-9-3 c1-10-3'''.split())
+KEEP = set('''a1-1-3 a1-6-3 a1-7-3 a1-8-3 a1-9-3 a1-10-3 a2-1-3 a2-3-3 a2-4-3 a2-5-3 a2-6-3 a2-7-3 a2-8-3 a2-10-3 b1-2-3 b1-3-3 b1-4-3 b1-6-3 b1-7-3 b1-8-3 b1-9-3 b1-10-3 b1p-1-3 b1p-2-3 b1p-3-3 b1p-4-3 b1p-6-3 b1p-7-3 b1p-8-3 b1p-9-3 b1p-12-3 b2-1-3 b2-2-3 b2-6-3 b2-9-3 b2-11-3 c1-1-3 c1-4-3 c1-5-3 c1-6-3 c1-7-3 c1-8-3 c1-9-3 c1-10-3'''.split())
 
 # id: (new title or None, new topic in the tags or None)
 T = {
  'a1-2-3': ('Where does your family come from?', 'family history'), 'a1-3-3': ('Food in space', 'food and the kitchen'), 'a1-4-3': (None, 'standing, staying and moving'),
  'a1-7-2': ('What’s your job?', None), 
  'a2-2-3': ('Hidden sugar', None), 
- 'a2-5-2': ('Buying things', 'shopping'), 'a2-5-3': ('Old clothes, new life', None), 
+ 'a2-5-2': ('Buying things', 'shopping'), 
  'b1-5-3': ('Every drop counts', 'water'), 'b1-9-2': (None, 'people of the distant past'),
- 'b1p-1-3': ('New country, new friends', None), 'b1p-5-3': ('What makes it stick?', None), 'b1p-6-2': ('Keep talking', 'conversation at the table and after it'),
+ 'b1p-5-3': ('What makes it stick?', None), 'b1p-6-2': ('Keep talking', 'conversation at the table and after it'),
  'b1p-10-2': ('Black, white and in danger', 'penguins and the sea'), 'b1p-10-3': ('The woman behind the Moon landing', 'a great mathematician'),
  'b1p-11-3': ('Your brain under construction', 'the teenage brain'),
  'b2-3-3': (None, 'specialists and generalists'), 'b2-4-3': (None, 'technology and ethics'),
  'b2-5-3': ('Homesick: building a lost home', 'art, home and memory'), 'b2-6-2': (None, None), 'b2-7-2': ('Lucky food', None), 'b2-7-3': ('Mind over matter', 'the mind, the body and belief'),
- 'b2-8-3': ('Journey to the South Pole', 'an expedition today'), 'b2-9-2': (None, None), 'b2-9-3': (None, None), 'b2-10-3': ('The woman who led the computers', 'Dorothy Vaughan and the human computers'),
+ 'b2-8-3': ('Journey to the South Pole', 'an expedition today'), 'b2-9-2': (None, None), 'b2-10-3': ('The woman who led the computers', 'Dorothy Vaughan and the human computers'),
  'b2-12-3': ('Taller than the truth', 'an American tall tale'),
  'c1-2-3': ('Pictures of numbers', 'charts, maps and data'), 'c1-3-3': (None, 'income scams'), 'c1-9-2': ('A quieter city', None),
 }
