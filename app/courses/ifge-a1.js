@@ -6342,6 +6342,12 @@ IFX.course({
 "title": "8.3 Film: The Joys of Cycling",
 "yt": "qB9YTFD2Q0Q",
 "ok": 1,
+"cl": [
+[
+8,
+127
+]
+],
 "src": "Voice of America · YouTube",
 "intro": "Voice of America · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
@@ -6371,9 +6377,9 @@ IFX.course({
 },
 {
 "t": "mc",
-"q": "What was her job before?",
+"q": "What work did she do before?",
 "o": [
-"She was a driver.",
+"She did lots of small jobs.",
 "She was a teacher.",
 "She was a nurse."
 ],

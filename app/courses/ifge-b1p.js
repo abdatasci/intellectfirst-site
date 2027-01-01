@@ -2198,7 +2198,6 @@ IFX.course({
 "type": "video",
 "title": "3.3 Film: Young Violin Maker Keeps Family Tradition Alive",
 "yt": "DzSlN0msnQU",
-"ok": 1,
 "src": "Voice of America · YouTube",
 "intro": "Voice of America · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
@@ -7771,7 +7770,6 @@ IFX.course({
 "type": "video",
 "title": "10.2 Film: Penguins in Peril",
 "yt": "NR_gLKy5jwY",
-"ok": 1,
 "cl": [
 [
 15,

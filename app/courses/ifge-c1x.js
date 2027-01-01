@@ -70,7 +70,6 @@ IFX.course({
 "type": "video",
 "title": "1.1 Film: Why Are We Drawn to New Year’s Resolutions?",
 "yt": "46v1b_iLhzc",
-"ok": 1,
 "src": "Voice of America · YouTube",
 "intro": "Voice of America · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
@@ -451,7 +450,6 @@ IFX.course({
 "type": "video",
 "title": "1.2 Film: Zimbabwe’s “Friendship Bench”",
 "yt": "rZP8s1CIVMY",
-"ok": 1,
 "src": "Voice of America · YouTube",
 "intro": "Voice of America · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
@@ -2142,7 +2140,6 @@ IFX.course({
 "type": "video",
 "title": "2.3 Film: What Is Disinformation and Why Is It Important?",
 "yt": "RKDVH4Ig8ZM",
-"ok": 1,
 "src": "Voice of America · YouTube",
 "intro": "Voice of America · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
@@ -3967,6 +3964,16 @@ IFX.course({
 "title": "4.1 Film: Artrepreneur",
 "yt": "yYOZSIUL83U",
 "ok": 1,
+"cl": [
+[
+0,
+262
+],
+[
+371,
+457
+]
+],
 "src": "Voice of America · YouTube",
 "intro": "Voice of America · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
@@ -4046,11 +4053,11 @@ IFX.course({
 },
 {
 "t": "mc",
-"q": "What is the school project about?",
+"q": "What does he say about the building that he bought?",
 "o": [
-"collecting old tools and machines for a museum",
-"bringing practical art skills back into high schools",
-"teaching pupils how to run a bank"
+"It was already a jewellery shop.",
+"He lives in the middle of his work all the time.",
+"He’d like to sell it and move to the country."
 ],
 "a": 1
 },
@@ -7376,7 +7383,6 @@ IFX.course({
 "type": "video",
 "title": "6.3 Film: More Americans Turning 100 than Ever Before",
 "yt": "yk2LiMTQE6I",
-"ok": 1,
 "src": "Voice of America · YouTube",
 "intro": "Voice of America · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
@@ -8291,7 +8297,6 @@ IFX.course({
 "type": "video",
 "title": "7.2 Film: Companion Robot Aims to Fight Social Isolation",
 "yt": "qhvH99-zemA",
-"ok": 1,
 "src": "Voice of America · YouTube",
 "intro": "Voice of America · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
@@ -12611,7 +12616,6 @@ IFX.course({
 "type": "video",
 "title": "10.3 Film: Daring Installation Draws Visitors to Met Museum’s Roof",
 "yt": "2kOYbKdt1XI",
-"ok": 1,
 "src": "Voice of America · YouTube",
 "intro": "Voice of America · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [

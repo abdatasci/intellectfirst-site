@@ -556,7 +556,7 @@
 "cl": [
 [
 0,
-59
+58
 ],
 [
 145,
@@ -699,7 +699,7 @@
 "cl": [
 [
 0,
-78
+77
 ],
 [
 93,
@@ -766,7 +766,7 @@
 "cl": [
 [
 37,
-154
+153
 ]
 ]
 }
@@ -855,7 +855,7 @@
 "cl": [
 [
 0,
-90
+89
 ],
 [
 129,
@@ -1201,7 +1201,7 @@
 "cl": [
 [
 9,
-40
+37
 ],
 [
 51,
@@ -1229,7 +1229,7 @@
 "cl": [
 [
 0,
-56
+55
 ],
 [
 61,
@@ -1255,8 +1255,8 @@
 219
 ],
 [
-271,
-299
+240,
+280
 ]
 ]
 }
@@ -1337,23 +1337,23 @@
 },
 "ge-c2-4c": {
 "video": {
-"title": "Technology addiction grows as the world depends on devices",
+"title": "A Unique Seattle Rehab Helps People Overcome Internet Addiction",
 "slides": [
 8,
 9,
 10
 ],
-"yt": "Ycd73D4Xfrs",
+"yt": "f6DWWB1myUk",
 "src": "Voice of America · YouTube",
 "ok": 1,
 "cl": [
 [
 0,
-60
+57
 ],
 [
-78,
-125
+105,
+160
 ]
 ]
 }

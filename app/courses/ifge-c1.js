@@ -4659,7 +4659,6 @@ IFX.course({
 "type": "video",
 "title": "6.3 Film: More Americans Turning 100 than Ever Before",
 "yt": "yk2LiMTQE6I",
-"ok": 1,
 "src": "Voice of America · YouTube",
 "intro": "Voice of America · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
@@ -7960,7 +7959,6 @@ IFX.course({
 "type": "video",
 "title": "10.3 Film: Exhibit at National Portrait Gallery Expands Definition of ‘Celebrity’",
 "yt": "E-ByzJU5x-0",
-"ok": 1,
 "cl": [
 [
 0,

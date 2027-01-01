@@ -22,7 +22,7 @@ for u in c['units']:
         e=l.pop('ex');l['title']=f"{k[:-1]} {'Film' if v else 'Podcast'}: {d['title']}"
         if v:l['yt']=d['yt'];src=d['src']+' · YouTube'
         else:l['page']=d['page'];l['mp3']=d['mp3'];l['series']=src=d['src']
-        l['ok']=1
+        if d.get('ok',1):l['ok']=1   # 0: opens on the publisher's own page
         if d.get('cl'):l['cl']=d['cl']
         l['src']=src;l['intro']=src+('. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.' if v else (f': “{d["ep"]}”' if d.get('ep') else '')+'. You hear a short part of the programme. Listen once for the main idea, then again for the questions.' if d.get('cl') else '. Listen once for the main idea, then again for the questions.')
         l['ex']=ex;n+=1

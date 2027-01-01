@@ -779,8 +779,7 @@
 "slides": [
 7
 ],
-"title": "More Americans Turning 100 than Ever Before",
-"ok": 1
+"title": "More Americans Turning 100 than Ever Before"
 },
 "words": [
 [
@@ -1334,7 +1333,6 @@
 7
 ],
 "title": "Exhibit at National Portrait Gallery Expands Definition of ‘Celebrity’",
-"ok": 1,
 "cl": [
 [
 0,
@@ -3296,8 +3294,7 @@
 "slides": [
 7
 ],
-"title": "Millennials in Asia Discover Liberating Side of Remote Work",
-"ok": 1
+"title": "Millennials in Asia Discover Liberating Side of Remote Work"
 },
 "words": [
 [
@@ -3752,8 +3749,7 @@
 "slides": [
 7
 ],
-"title": "Frida Kahlo Exhibit Opens at Brooklyn Museum",
-"ok": 1
+"title": "Frida Kahlo Exhibit Opens at Brooklyn Museum"
 },
 "words": [
 [
@@ -4431,7 +4427,17 @@
 7
 ],
 "title": "Conversations, one on one, hope to bring about meaningful discussion",
-"ok": 1
+"ok": 1,
+"cl": [
+[
+0,
+15
+],
+[
+53,
+326
+]
+]
 },
 "words": [
 [
@@ -4971,8 +4977,7 @@
 "slides": [
 7
 ],
-"title": "Young Violin Maker Keeps Family Tradition Alive",
-"ok": 1
+"title": "Young Violin Maker Keeps Family Tradition Alive"
 },
 "words": [
 [
@@ -5870,7 +5875,6 @@
 7
 ],
 "title": "Penguins in Peril",
-"ok": 1,
 "cl": [
 [
 15,
@@ -6461,8 +6465,7 @@
 "slides": [
 7
 ],
-"title": "Ancient Chinese Warriors Take DC by Storm",
-"ok": 1
+"title": "Ancient Chinese Warriors Take DC by Storm"
 },
 "words": [
 [
@@ -6552,7 +6555,6 @@
 7
 ],
 "title": "New York City: A New Spot for Whale-Watching",
-"ok": 1,
 "cl": [
 [
 36,
@@ -6602,8 +6604,7 @@
 "slides": [
 7
 ],
-"title": "Overcoming Sports Injuries is both Mental, Physical Challenge",
-"ok": 1
+"title": "Overcoming Sports Injuries is both Mental, Physical Challenge"
 },
 "words": [
 [
@@ -6739,8 +6740,7 @@
 "slides": [
 7
 ],
-"title": "Why Are We Drawn to New Year’s Resolutions?",
-"ok": 1
+"title": "Why Are We Drawn to New Year’s Resolutions?"
 },
 "words": [
 [
@@ -10010,7 +10010,13 @@
 7
 ],
 "title": "The Joys of Cycling",
-"ok": 1
+"ok": 1,
+"cl": [
+[
+8,
+127
+]
+]
 },
 "words": [
 [

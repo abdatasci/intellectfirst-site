@@ -1928,14 +1928,14 @@
   "cl": [
    [
     0,
-    59
+    58
    ],
    [
     145,
     177
    ]
   ],
-  "src": "Voice of America on YouTube · American English · parts 0:00 to 0:59, 2:25 to 2:57",
+  "src": "Voice of America on YouTube · American English · parts 0:00 to 0:58, 2:25 to 2:57",
   "title": "Schools Ban ChatGPT amid Fears of Artificial Intelligence-Assisted Cheating",
   "intro": "Can a computer do your homework? Teachers in the USA talk about ChatGPT.",
   "gist": [
@@ -2618,10 +2618,10 @@
   "cl": [
    [
     37,
-    154
+    153
    ]
   ],
-  "src": "Voice of America on YouTube · American English · part 0:37 to 2:34",
+  "src": "Voice of America on YouTube · American English · part 0:37 to 2:33",
   "title": "High School Students Learn What is Real or Fake News",
   "intro": "A class in Virginia learns to check the news before believing it.",
   "gist": [
@@ -2943,14 +2943,14 @@
   "cl": [
    [
     0,
-    90
+    89
    ],
    [
     129,
     156
    ]
   ],
-  "src": "Voice of America on YouTube · American English · parts 0:00 to 1:30, 2:09 to 2:36",
+  "src": "Voice of America on YouTube · American English · parts 0:00 to 1:29, 2:09 to 2:36",
   "title": "Mural Artist Kelly Towles: Painting DC Happy",
   "intro": "He grew up in a tiny place in Australia. Now his paintings cover walls all over Washington.",
   "gist": [
@@ -3353,14 +3353,14 @@
   "cl": [
    [
     0,
-    78
+    77
    ],
    [
     93,
     131
    ]
   ],
-  "src": "Voice of America on YouTube · American English · parts 0:00 to 1:18, 1:33 to 2:11",
+  "src": "Voice of America on YouTube · American English · parts 0:00 to 1:17, 1:33 to 2:11",
   "title": "Baby ‘Teacher’ Helps Develop Empathy in Schoolchildren",
   "intro": "The teacher in this classroom is four months old. What can a baby teach schoolchildren?",
   "gist": [
@@ -4736,30 +4736,30 @@
  "ge-c2-4c": {
   "type": "video",
   "ok": 1,
-  "yt": "Ycd73D4Xfrs",
-  "url": "https://www.youtube.com/watch?v=Ycd73D4Xfrs",
+  "yt": "f6DWWB1myUk",
+  "url": "https://www.youtube.com/watch?v=f6DWWB1myUk",
   "series": "Voice of America",
   "cl": [
    [
     0,
-    60
+    57
    ],
    [
-    78,
-    125
+    105,
+    160
    ]
   ],
-  "src": "Voice of America on YouTube · American English · parts 0:00 to 1:00, 1:18 to 2:05",
-  "title": "Technology addiction grows as the world depends on devices",
-  "intro": "We carry them everywhere and sleep beside them. What are our devices doing to us, and what is the simplest remedy?",
+  "src": "Voice of America on YouTube · American English · parts 0:00 to 0:57, 1:45 to 2:40",
+  "title": "A Unique Seattle Rehab Helps People Overcome Internet Addiction",
+  "intro": "On a quiet farm near Seattle, people pay to live without a screen for a month. What do they hope to get back?",
   "gist": [
    {
     "t": "mc",
-    "q": "What is the report’s main concern?",
+    "q": "What is the film mainly about?",
     "o": [
-     "the price of new phones",
-     "the effect of constant connection on our health",
-     "the safety of online banking"
+     "a games company that helps schools",
+     "a place that helps people who can’t switch off their devices",
+     "a farm that teaches young people to grow food"
     ],
     "a": 1
    }
@@ -4767,49 +4767,49 @@
   "ex": [
    {
     "t": "mc",
-    "q": "Which link does the first expert make?",
+    "q": "What did the 2014 study suggest?",
     "o": [
-     "games improve concentration",
-     "light improves mood",
-     "too little sleep makes depression and anxiety more likely"
+     "Most people would like to give up their phones.",
+     "Phones are safer than computers.",
+     "Hundreds of millions of people are addicted to their devices."
     ],
     "a": 2
    },
    {
     "t": "tf",
-    "q": "The longer we live through our screens, the harder it is to do without them.",
+    "q": "During the month on the farm, patients have no phone and no internet.",
     "a": true
    },
    {
     "t": "mc",
-    "q": "What is meant by “digital babysitting”?",
+    "q": "Why did Thomas’s parents bring him to the centre?",
     "o": [
-     "giving a child a phone to keep them quiet",
-     "paying for childcare online",
-     "watching children through a camera"
+     "He had started to feel depressed.",
+     "He had failed his exams.",
+     "He had asked them to."
     ],
     "a": 0
    },
    {
     "t": "tf",
-    "q": "According to the studies, most people are addicted to technology.",
+    "q": "Alex still plays video games at weekends.",
     "a": false
    },
    {
     "t": "mc",
-    "q": "What do guests do at the retreats?",
+    "q": "What does the clinical director say about the people who make apps and games?",
     "o": [
-     "learn to code",
-     "repair old phones",
-     "spend time in nature without their phones"
+     "They don’t use them themselves.",
+     "They didn’t expect any problems.",
+     "They know exactly what they are doing."
     ],
     "a": 2
    },
    {
     "t": "gap",
-    "q": "The simplest solution is to put the phone out of ___.",
+    "q": "She says that technology is addictive by ___.",
     "a": [
-     "sight"
+     "design"
     ]
    }
   ]
@@ -5225,7 +5225,7 @@
   "cl": [
    [
     9,
-    40
+    37
    ],
    [
     51,
@@ -5236,7 +5236,7 @@
     169
    ]
   ],
-  "src": "Voice of America on YouTube · American English · parts 0:09 to 0:40, 0:51 to 1:22, 2:32 to 2:49",
+  "src": "Voice of America on YouTube · American English · parts 0:09 to 0:37, 0:51 to 1:22, 2:32 to 2:49",
   "title": "Music bridges memory gaps for New York Alzheimer’s patients",
   "intro": "His memories are fading, but he still knows every word of the song. What can music reach that medicine can’t?",
   "gist": [
@@ -5310,14 +5310,14 @@
   "cl": [
    [
     0,
-    56
+    55
    ],
    [
     61,
     132
    ]
   ],
-  "src": "Voice of America on YouTube · American English · parts 0:00 to 0:56, 1:01 to 2:12",
+  "src": "Voice of America on YouTube · American English · parts 0:00 to 0:55, 1:01 to 2:12",
   "title": "Digital nomads work remotely from anywhere",
   "intro": "An office in Los Angeles this week, an airport next week. What do digital nomads gain, and what does “local” lose?",
   "gist": [
@@ -5404,11 +5404,11 @@
     219
    ],
    [
-    271,
-    299
+    240,
+    280
    ]
   ],
-  "src": "Voice of America on YouTube · American English · parts 3:16 to 3:39, 4:31 to 4:59",
+  "src": "Voice of America on YouTube · American English · parts 3:16 to 3:39, 4:00 to 4:40",
   "title": "A New York City Icon",
   "intro": "A barber shop in New York was about to close because of the pandemic. Who saved it, and why did it matter so much?",
   "gist": [
@@ -5456,13 +5456,13 @@
    },
    {
     "t": "mc",
-    "q": "What covers the walls?",
+    "q": "What does the manager like about the customers?",
     "o": [
-     "mirrors and posters of films",
-     "maps of New York",
-     "paintings by one of the barbers and photos of customers"
+     "They all come from the same street.",
+     "Very different people sit next to each other.",
+     "They never talk while they wait."
     ],
-    "a": 2
+    "a": 1
    },
    {
     "t": "gap",

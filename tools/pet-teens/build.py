@@ -228,8 +228,8 @@ def slides_for(les, exn):
             rows = ''.join(f'<div class="card row" style="font-size:24px"><span class="n">{i + 1}</span><span style="flex:1">{e(s)}</span><span{k(i + 1)}><span class="tag{"" if a else " no"}">{("TRUE" if a else "FALSE") if TF(b) else "FACT" if a else "MYTH"}</span><span class="why">{e(w)}</span></span></div>' for i, (s, a, w) in enumerate(b['items']))
             add(shead(eb, b['title'], b['instr'], [('4 min', ''), ('✓ Answers on click', 'gr'), ws]) + f'<div class="body">{rows}</div>')
         elif t == 'media':
-            kind = {'article': '📰 The real article', 'podcast': '🎧 The real podcast', 'video': '🎬 The real film' if md.get('ok') else '🎬 The real video'}[md['type']]
-            play = {'article': 'Open the article', 'podcast': 'Play the podcast here', 'video': 'Play the film here' if md.get('ok') else 'Play the video here'}[md['type']]
+            kind = {'article': '📰 The real article', 'podcast': '🎧 The real podcast', 'video': '🎬 The real film' if 'ok' in md else '🎬 The real video'}[md['type']]
+            play = {'article': 'Open the article', 'podcast': 'Play the podcast here', 'video': 'Play the film here' if md.get('ok') else 'Watch the film on YouTube' if 'ok' in md else 'Play the video here'}[md['type']]
             part_ = ' · Play ' + ' and '.join(f'{a // 60}:{a % 60:02d}–{z // 60}:{z % 60:02d}' for a, z in md['cl']) if md.get('cl') else ''
             add(shead(eb, b['title'], b['instr'], [('Scan or click', ''), ws]) +
                 f'<div class="body media"><div class="card mbox"><div class="kind">{kind}</div><h2>{e(md["title"])}</h2><div class="src">{e(md["src"] + part_)}</div>'
@@ -675,9 +675,9 @@ def app_course():
             if md['type'] == 'article':
                 txt = [b for b in B if b['t'] == 'text'][0]
                 lessons.append({'id': n + 'r', 'type': 'reading', 'title': f'{n} Reading: {txt["title"]}', 'text': '\n\n'.join(p[1] for p in txt['paras']) + '\n\n' + txt['credit'], 'ex': tf + mc + les.get('app_ex', [])})
-            elif md.get('ok'):
+            elif 'ok' in md:      # ok 0: cleared tasks, but the film opens on the publisher's own page
                 pod = md['type'] == 'podcast'     # the id stays the one the lesson always had ('l' or 'w'), so a tick made before the change stays
-                lessons.append({'id': n + md['aid'], 'type': md['type'], 'title': f'{n} {"Podcast" if pod else "Film"}: {md["title"]}', **({'page': md['page'], 'mp3': md['mp3'], 'series': md['series']} if pod else {'yt': md['yt']}), 'ok': 1, **({'cl': md['cl']} if md.get('cl') else {}),
+                lessons.append({'id': n + md['aid'], 'type': md['type'], 'title': f'{n} {"Podcast" if pod else "Film"}: {md["title"]}', **({'page': md['page'], 'mp3': md['mp3'], 'series': md['series']} if pod else {'yt': md['yt']}), **({'ok': 1} if md['ok'] else {}), **({'cl': md['cl']} if md.get('cl') else {}),
                                 'src': md['src'], 'intro': md['src'] + '. ' + ('Listen once for the main idea, then again for the questions.' if pod else 'Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.'),
                                 'ex': tf + mc + les.get('app_ex', [])})
             elif md['type'] == 'podcast' and not md.get('yt'):
@@ -736,9 +736,10 @@ def main():
         wp = br.new_page()
         only = set(sys.argv[1:])
         for UM in UNITS:
-          if only and UM.UNIT['n'] not in only: continue
+          if only and UM.UNIT['n'] not in only and not any(o.startswith(UM.UNIT['n'] + '-') for o in only): continue   # "3" = unit 3, "3-2" = one lesson
           U = UM
           for les in UM.LESSONS:
+            if only and UM.UNIT['n'] not in only and les['id'] not in only: continue
             if os.environ.get('IF_CLEARED_ONLY') and not les['media'].get('ok'): continue
             deck = CFG['PREFIX'] + '-' + les['id']; out = os.path.join(ROOT, 'lessons', deck)
             exn = {}; n = 0
@@ -766,7 +767,7 @@ def main():
                 if d['id'] == deck: decks[i] = entry; break
             else: decks.append(entry)
             md = les['media']; m = {}
-            if md.get('ok'): m[md['type']] = {**({'yt': md['yt'], 'src': md['src']} if md['type'] == 'video' else {'page': md['page'], 'mp3': md['mp3'], 'series': md['series'], 'src': md['src']}), 'slides': M['video'], 'title': md['title'], 'ok': 1, **({'cl': md['cl']} if md.get('cl') else {})}
+            if 'ok' in md: m[md['type']] = {**({'yt': md['yt'], 'src': md['src']} if md['type'] == 'video' else {'page': md['page'], 'mp3': md['mp3'], 'series': md['series'], 'src': md['src']}), 'slides': M['video'], 'title': md['title'], **({'ok': 1} if md['ok'] else {}), **({'cl': md['cl']} if md.get('cl') else {})}
             elif md['type'] == 'podcast' and not md.get('yt'):
                 m['podcast'] = {'page': md['page'], **({'mp3': md['mp3']} if md.get('mp3') else {}), 'slides': M['video'], 'title': md['title'], 'series': md.get('series', '6 Minute English')}
             elif md['type'] in ('video', 'podcast'):

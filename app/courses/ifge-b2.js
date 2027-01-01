@@ -1994,7 +1994,6 @@ IFX.course({
 "type": "video",
 "title": "3.2 Film: Millennials in Asia Discover Liberating Side of Remote Work",
 "yt": "NzBNei9jH38",
-"ok": 1,
 "src": "Voice of America · YouTube",
 "intro": "Voice of America · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
@@ -4692,7 +4691,6 @@ IFX.course({
 "type": "video",
 "title": "6.3 Film: Frida Kahlo Exhibit Opens at Brooklyn Museum",
 "yt": "oGV6YYK80Z0",
-"ok": 1,
 "src": "Voice of America · YouTube",
 "intro": "Voice of America · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
@@ -8846,6 +8844,16 @@ IFX.course({
 "title": "11.3 Film: Conversations, one on one, hope to bring about meaningful discussion",
 "yt": "ySrJyN_7SQQ",
 "ok": 1,
+"cl": [
+[
+0,
+15
+],
+[
+53,
+326
+]
+],
 "src": "Voice of America · YouTube",
 "intro": "Voice of America · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
@@ -8857,15 +8865,15 @@ IFX.course({
 },
 {
 "t": "tf",
-"q": "They start with the most difficult political topic.",
+"q": "They spend most of the time attacking each other’s ideas.",
 "a": false,
-"why": "They start with family and favourite food"
+"why": "They listen and look for things that they can agree on"
 },
 {
 "t": "tf",
-"q": "They follow a guide.",
+"q": "One speaker’s family came to America from abroad.",
 "a": true,
-"why": "It helps to keep the conversation respectful"
+"why": "From China, and then from Venezuela"
 },
 {
 "t": "tf",

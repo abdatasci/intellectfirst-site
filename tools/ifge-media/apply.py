@@ -2,6 +2,7 @@
 build.py and booklet.py call apply(UNITS, PREFIX) after loading a course. lessons.json holds, for each of the 87 lessons,
 the film or podcast and the new tasks; T holds new titles and topics; E holds the sentences elsewhere in a lesson that
 spoke about the old BBC / TED-Ed item. Every replacement must be found, otherwise the build stops. Lesson ids never change.
+An item with "ok": 0 (pictures not confirmed as the publisher's own) opens on the publisher's page instead of playing inside.
 Lessons that are not in lessons.json keep their old item, which only opens on the publisher's own page."""
 import json, os, re
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -164,7 +165,7 @@ def lesson(les, lid, lv):
     # the topic words of the lesson's old lang / skills line stay; the medium may change
     if was != d['type']: les['skills'] = les['skills'].replace('listening', '\0').replace('Listening', '\1').replace('\0', 'listening').replace('\1', 'Listening')
     url = d['page'] if pod else 'https://www.youtube.com/watch?v=' + d['yt']
-    les['media'] = {'type': d['type'], 'title': d['title'], 'src': d['src'] + ('' if pod else ' · YouTube'), 'url': url, 'aid': 'l' if was == 'podcast' else 'w', 'short': url.replace('https://www.', '').replace('https://', ''), 'ok': 1,
+    les['media'] = {'type': d['type'], 'title': d['title'], 'src': d['src'] + ('' if pod else ' · YouTube'), 'url': url, 'aid': 'l' if was == 'podcast' else 'w', 'short': url.replace('https://www.', '').replace('https://', ''), 'ok': d.get('ok', 1),
                     **({'page': d['page'], 'mp3': d['mp3'], 'series': SERIES} if pod else {'yt': d['yt']}), **({'cl': d['cl']} if d.get('cl') else {})}
 
 def clock(s): return f'{s // 60}:{s % 60:02d}'
