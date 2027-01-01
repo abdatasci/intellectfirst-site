@@ -55,7 +55,7 @@ const done = async pg => { assert.deepEqual(pg.errors, []); await pg.context().c
 
 const tests = [];
 const test = (name, fn, live = false) => { if (!LIVE || live) tests.push([name, fn]); };
-const NEW = 'menu:home,practice,progress,account';
+const NEW = 'menu:home,practice,games,progress,account';
 
 for (const [who, url] of [['child', '/app/kids/'], ['parent', '/app/kids/'], ['adult', '/app/general/'], [null, '/app/kids/']]) for (const w of [320, 360, 393, 430])
   test(`${who || 'visitor'} ${url} at ${w}px: the level badge ("Movers", "Ages 6–10", "B1") holds its word and does not touch the title`, async () => {
@@ -100,7 +100,7 @@ for (const card of ['ge', 'kids', 'ielts']) for (const w of [1440, 393]) test(`h
   assert.ok((await pg.locator('#view').innerText()).length > 80); await done(pg);
 }, true);
 test('Practice, Progress, courses: tap, refresh on the route, Back', async () => {
-  const pg = await open('adult', '/app/general/'); assert.deepEqual(await nav(pg), ['Learn', 'Practice', 'Progress', 'Account']);
+  const pg = await open('adult', '/app/general/'); assert.deepEqual(await nav(pg), ['Learn', 'Practice', 'Games', 'Progress', 'Account']);
   const h1 = t => pg.waitForFunction(t => document.querySelector('#view h1')?.textContent === t, t);
   await pg.click('.nav [data-k="practice"]'); await h1('Practise and play'); await pg.reload(); await h1('Practise and play'); assert.equal(await pg.getAttribute('.nav [data-k="practice"]', 'aria-current'), 'page');
   await pg.click('.nav [data-k="progress"]'); await h1('My progress'); await pg.reload(); await h1('My progress');
