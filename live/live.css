@@ -420,3 +420,66 @@ body.heist .cashshop button:not([disabled]){border-color:#4fa35a;box-shadow:0 0 
 
 /* Cyber Heist: strike back after being hacked */
 .revbtn{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:60;background:linear-gradient(90deg,#e0453a,#f2a516);color:#fff;font-weight:900;font-size:18px;padding:16px 22px;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.45);animation:drop .35s ease-out;white-space:nowrap}
+
+/* IF Multiplayer: accessible mobile-first entry and grouped game catalogue.
+   Keep the existing gameplay canvas, routes and state machine unchanged. */
+.join-kicker{display:inline-flex;align-items:center;padding:7px 12px;border:1px solid rgba(212,174,90,.5);border-radius:99px;color:#edcc83;font-size:12px;font-weight:700;letter-spacing:.04em;margin-bottom:16px}
+.join-label{display:block;text-align:left;font-size:14px;font-weight:700;letter-spacing:.02em;margin:8px 0}
+.join .field{font-size:20px;min-height:56px;border:1px solid transparent;letter-spacing:normal}
+.join .field.pin{font-size:28px;letter-spacing:.28em}
+.join .err{min-height:25px}
+.join .btn,.ready-panel .btn{min-height:52px}
+.ready-panel{max-width:380px;margin:20px auto 0;padding:16px 18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:18px}
+.ready-panel .btn{margin-top:12px;width:100%}
+.ready-count{display:inline-block;margin:0 0 16px;padding:8px 12px;background:rgba(255,255,255,.08);border-radius:12px;color:#f4d999;font-size:15px}
+.live-status{padding:10px 16px;background:#e6c470;color:#071528;font-size:14px;font-weight:700;text-align:center;overflow-wrap:anywhere}
+.live-status.standing{background:#193154;color:#fff;border-bottom:1px solid rgba(255,255,255,.16)}
+.mode-categories{display:grid;gap:14px}
+.mode-group{border:1px solid var(--line);border-radius:16px;padding:14px;background:#f8f6f1}
+.mode-group h3{font-family:var(--disp);font-size:17px;color:var(--navy)}
+.mode-group p{font-size:13px;color:var(--muted);margin:3px 0 12px}
+.mode-group .modes{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}
+.mode-group .modes button{min-height:80px;padding:14px;min-width:0}
+.mode-group .modes button small{line-height:1.35}
+.board-more{padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff;margin:12px 0}
+.board-more summary{cursor:pointer;line-height:1.6;font-weight:700;color:var(--navy)}
+.board-more .seg{margin-top:12px}
+.board-more .seg a{min-height:44px}
+@media(max-width:600px){
+  .top{padding:10px 12px;gap:8px;flex-wrap:wrap}
+  .brand b{font-size:19px}
+  .brand small{font-size:10px}
+  .brand img{width:26px;height:34px}
+  .top .pill{max-width:100%;overflow-wrap:anywhere;white-space:normal;font-size:12px}
+  .top .btn.sm{min-height:44px}
+  .pwrap{min-height:calc(100dvh - 60px);padding:16px 12px max(16px,env(safe-area-inset-bottom))}
+  .join{max-width:440px}
+  .join h1{font-size:36px}
+  .pq{gap:10px;flex:none}
+  .pq .meta{flex-wrap:wrap;gap:6px}
+  .pq .prompt{min-height:65px;font-size:clamp(18px,5vw,22px);padding:15px}
+  .opts{grid-template-columns:1fr;min-height:0;gap:10px}
+  .opts .opt{min-height:62px;font-size:18px;padding:14px 14px 14px 46px;overflow-wrap:anywhere}
+  .opts .opt .sh{left:12px;font-size:22px}
+  .opts .o0{color:#071528}
+  .opts .o1{background-color:#2564ad}
+  .opts .o2{background-color:#19784e}
+  .res{padding:18px 4px}
+  .res .big{font-size:36px}
+  .hwrap{padding:12px 10px 26px}
+  body.light .panel{padding:14px}
+  .seg button{min-height:44px}
+  .stage{padding:14px 12px}
+  .lobby{gap:16px}
+  .joincard{min-width:0;padding:16px}
+  .joincard .qr{width:min(230px,100%);height:auto;aspect-ratio:1}
+  .joincard .pin{font-size:clamp(39px,12vw,64px)}
+  .lobby h1{font-size:32px}
+  .chips .chip{min-height:44px}
+  .ctrl .btn{min-height:44px}
+  .board .brow{font-size:16px;gap:8px;padding:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  .pulse,.chip,.fe,.toast{animation:none}
+  .opt,.btn,.flash,.brow .fill{transition:none}
+}
